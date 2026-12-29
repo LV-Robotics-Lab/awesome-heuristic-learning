@@ -35,16 +35,30 @@ Run `python tools/compact/check_langid.py /path/to/micro-langid` with Node.js an
 
 ## Speech Commands
 
-[LotusDecoder’s NumPy formula](https://x.com/LotusDecoder/status/2137430865584238683) accepts mono audio, normalized to one second at 16 kHz. It combines short Fourier transforms, weighted time alignment and a 183-byte parameter string to choose a label. The author reports 70.9% balanced accuracy on a speaker-separated split whose individual filenames are unavailable.
+[LotusDecoder’s 562-byte NumPy formula](https://x.com/LotusDecoder/status/2137430865584238683) processes one second of mono audio at 16 kHz. It aligns short Fourier spectra by cumulative energy. A 183-byte string supplies class weights. The program assigns one of 12 labels, including silence and an “other word” class.
 
-For our independent test, save the 562-byte formula including its terminal newline as `golf_formula.py` and the [public test archive](https://s3.amazonaws.com/datasets.huggingface.co/SpeechCommands/v0.01/v0.01_test.tar.gz) as `test.tar.gz` in one directory. The Original tab copies the source. Run the commands below with NumPy and Node. The Python check verifies both file hashes before running the formula.
+[The specified test list](https://x.com/LotusDecoder/status/2137434448136430075) is `testing_list.txt` in the [full Speech Commands v0.01 archive](https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.01.tar.gz). It names 6,835 spoken clips. [Every prediction](speech-list.csv) matched between Chrome 159 and the posted formula. The 10-way evaluation considers only the first ten scores, with the same features and weights.
+
+| Input | Possible answers | Correct | Recall |
+| --- | ---: | ---: | ---: |
+| Ten commands | 10 | 1,918 / 2,567 | 74.72% |
+| Ten commands | 12 | 1,883 / 2,567 | 73.35% |
+| Twenty other words | 12 | 1,437 / 4,268 | 33.67% |
+
+The first and last rows reproduce the two published figures to one decimal place. The author’s 7,092-example test includes 257 extra noise samples. The post names the six source recordings without listing the clip offsets. The reported 70.9% balanced accuracy remains unverified.
+
+A [separate public test archive](https://s3.amazonaws.com/datasets.huggingface.co/SpeechCommands/v0.01/v0.01_test.tar.gz) contains 3,081 files. Both implementations agree on every prediction, with 2,223 correct (72.15% overall, 72.23% mean recall across 12 classes). These sets overlap. The gallery includes the first correct and first missed file in filename order per class. The 22 spoken examples come from the specified list. The two silence examples come from the separate archive. The file picker accepts 16 kHz mono PCM16 WAV files locally.
+
+Save the formula including its terminal newline as `golf_formula.py`. Place both archives in the same directory, named `speech_commands_v0.01.tar.gz` and `test.tar.gz` respectively. Use Python 3.12 with NumPy and Node with Playwright and Chrome. The checks verify the SHA-256 hashes of the program and archives. The browser test sends only PCM samples to the classifier and separately tests the 24 interactive examples in both languages.
 
 ~~~sh
-python tools/compact/speech.py /path/to/speech
+python3 tools/compact/speech.py /path/to/speech --split both
+node tools/compact/check_commands.mjs /path/to/speech/manifest
 node tools/compact/check_commands.mjs /path/to/speech
+node tools/preview.mjs 4198
 ~~~
 
-The JavaScript and NumPy predictions agree for all 3,081 recordings. Of these, 2,223 are correct (72.15% accuracy, 72.23% mean recall across 12 classes). The site includes the first correct and first missed recording by filename for each label. Those 24 illustrate decisions and errors. The file picker processes single-channel 16-bit PCM WAVs at 16 kHz locally.
+In another terminal run `node tools/compact/browser_commands.mjs --data=/path/to/speech`. To test the deployed page, append `https://lv-robotics-lab.github.io/awesome-heuristic-learning/`. Use `--write` with `--split both` to regenerate the prediction table and the gallery examples.
 
 **Audio credit** — Pete Warden, [Speech Commands v0.01](https://huggingface.co/datasets/google/speech_commands), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Original filenames and digests](../../docs/lab/commands/inputs.js). The WAV files have been renamed and their bytes preserved.
 

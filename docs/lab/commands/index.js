@@ -1,5 +1,5 @@
-import {inputs} from './inputs.js';
-import {classify,bytes} from './model.js';
+import {inputs} from './inputs.js?v=list';
+import {classify,bytes} from './model.js?v=list';
 import {verified} from '../upstream.js';
 
 const lines=[
@@ -75,7 +75,7 @@ export async function load({view,zh,signal,restart,seekTo}){
     loading(true);audio.pause();
     const example=inputs.examples[index+(set?12:0)];
     try{
-      const res=await fetch(new URL(inputs.labels[index]+(set?'-miss':'')+'.wav',import.meta.url),{signal});
+      const res=await fetch(new URL(inputs.labels[index]+(set?'-miss':'')+'.wav?v='+example.sha.slice(0,12),import.meta.url),{signal});
       if(!res.ok)throw Error('WAV '+res.status);
       const data=await verified(await res.arrayBuffer(),example.sha);
       if(signal.aborted||request!==token)return;
@@ -107,8 +107,8 @@ export async function load({view,zh,signal,restart,seekTo}){
   const task={lines,dt:2.35,source:'https://x.com/LotusDecoder/status/2137430865584238683',
     raw:'',language:'NumPy',guide:{
       title:t('Which word did you hear?','你听到了哪个词？'),
-      summary:t('One second of speech goes in. Ten words, silence and a catch-all class compete. Listen to a clip and compare the label to the program’s answer. The two sets use the first matching and first missed file per class in filename order.','输入一秒语音。输出有十个口令、静音和其他词三类选项，共十二种。每类按文件名排序，选第一个答对和第一个答错的样本，可直接听录音核对。'),
-      notes:[note,
+      summary:t('The program hears one second of audio and picks the best of 12 answers. Try Mistakes to hear what trips it up. The word clips come from the author’s test list. The two silence examples come from a separate public test set.','输入一秒声音，程序从 12 个答案中选一个。点「识别错误」可以听它在哪些词上出错。单词录音来自作者指定的测试名单，两条静音示例取自另一份公开测试包。'),
+      notes:[note+' '+t('The original formula and Chrome agree on all 6,835 spoken clips.','在全部 6,835 条单词录音上，原始公式与浏览器逐条预测一致。'),
         t('Class 10 is silence. An empty or constant signal skips the feature calculation.','下标 10 是静音。遇到空白或恒定信号，跳过特征计算。'),
         t('50 non-overlapping frames of 320 samples cover one second. Pad short clips with zeros.','分成 50 帧，每帧 320 个采样点，长度不足补零。'),
         t('A Hann window tapers each frame. Add the magnitudes of the Fourier coefficients in 18 bands, starting at bin 3.','逐帧乘汉宁窗做傅里叶变换，从第 3 个频点开始，将幅度汇成 18 段。'),
@@ -118,7 +118,7 @@ export async function load({view,zh,signal,restart,seekTo}){
         t('The 183 bytes are fixed. The source stores them as printable characters. Each hexadecimal pair here recovers one byte.','183 字节是固定参数。原帖用可见字符存储，这里每两个十六进制数字还原一个字节。'),
         t('Each class uses a different exponent. The signed 64-bit overflow is part of the formula.','每个类别使用不同的幂次，保留原公式的有符号 64 位溢出行为。'),
         t('The feature vector has 183 entries. Each row of W gives one class score.','特征有 183 项。W 每行与其点乘，得到一个类别的分数。'),
-        t('Return the largest score’s class. A constant input keeps the silence label.','取最大分数对应的类别。恒定输入保留静音标签。')
+        t('Choose the highest of 12 scores. On the 2,567 commands, that gives 1,883 correct. Limiting the choice to the ten words gives 1,918 correct (74.7%).','从 12 类得分中取最大项。在 2,567 条口令中答对 1,883 条。如果限定在十个口令中选，答对 1,918 条（74.7%）。')
       ]
     },
     reset(){s={}},

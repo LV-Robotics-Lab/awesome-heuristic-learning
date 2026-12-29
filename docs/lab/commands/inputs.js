@@ -27,7 +27,7 @@ export const inputs = {
     },
     {
       "file": "up/0c40e715_nohash_0.wav",
-      "sha": "60ee249c569002900fa30de04a9aed7bb65d0183bad130940625bc10f4dc1096",
+      "sha": "377c03be63d9e1f31f046fe3284063a2e8017d6d7d779cbeb4c74832eb8b01cd",
       "expected": 2
     },
     {
@@ -71,8 +71,8 @@ export const inputs = {
       "expected": 10
     },
     {
-      "file": "bed/1528225c_nohash_2.wav",
-      "sha": "413a4382c387412fba605e2b263ac2fa4ab518f9268b70a59717fe194cf027ab",
+      "file": "bed/105a0eea_nohash_0.wav",
+      "sha": "9912112b50a7e83ab2cb231a1f4f0a295ac3ecc2a9f2ae2af6f0b58987fe4637",
       "expected": 11
     },
     {
@@ -122,7 +122,7 @@ export const inputs = {
     },
     {
       "file": "go/022cd682_nohash_1.wav",
-      "sha": "acafe8204911ed52a5d68024792c25d68926412e6fac3594cda485bd95d5174c",
+      "sha": "14c45064a9437604491c96268c8b618de9676f47fb774505f549634cb573c36e",
       "expected": 8
     },
     {
@@ -131,9 +131,9 @@ export const inputs = {
       "expected": 7
     },
     {
-      "file": "bed/8c7f81df_nohash_0.wav",
-      "sha": "390a329a2eefd1fb3b0ad1794674aed965dc6079b44a63dc80cd61e7635de7e6",
-      "expected": 6
+      "file": "bed/0c40e715_nohash_0.wav",
+      "sha": "e533f251408c898f824d1463928c2be9e19b736ac9d649a3688dd276af24825c",
+      "expected": 2
     }
   ]
 }

@@ -1,6 +1,6 @@
 // Speech Commands 0.01, 562-byte classifier by LotusDecoder. Independent
 // numerical implementation. The 183 unsigned bytes come from the cited post.
-import {inputs} from './inputs.js';
+import {inputs} from './inputs.js?v=list';
 const tau=2*Math.PI;
 export const bytes=Uint8Array.from(inputs.key.match(/../g),v=>parseInt(v,16));
 const pow=(byte,n)=>Number(BigInt.asIntN(64,BigInt(byte)**BigInt(n)));

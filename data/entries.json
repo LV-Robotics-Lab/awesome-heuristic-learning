@@ -1016,8 +1016,8 @@
       "一秒录音得到十二个分数，选出十种口令、静音或其他词。可以听答对的录音，也可以听错例。"
     ],
     "detail": [
-      "Our browser code matches the posted NumPy formula on all 3,081 public v0.01 test recordings. It gets 2,223 right (72.15% accuracy, 72.23% balanced accuracy). The author reports 70.9% balanced accuracy on a separate speaker split. Its exact file list is unavailable. The 562 bytes include 183 parameter bytes and a final newline.",
-      "网页实现与原帖 NumPy 公式在 v0.01 公开测试集的 3,081 段录音上逐条一致。答对 2,223 段，准确率 72.15%，各类别召回率平均 72.23%。作者报告 70.9% 的平衡准确率，采用按说话人隔离的划分，精确文件清单未公开。562 字节包含 183 字节参数和末尾换行。"
+      "Chrome and the 562-byte NumPy program agree on all 6,835 spoken clips in the author’s test list. Given ten choices, the program recognizes 1,918 of 2,567 commands (74.7%). Given all twelve, it identifies 1,437 of 4,268 other words (33.7%). Both match the reported precision. The post omits the start times of the extra silence clips, so the full 70.9% balanced accuracy remains unverified.",
+      "按作者指定的测试名单，Chrome 和 562 字节的 NumPy 原程序在 6,835 条单词录音上逐条一致。限定十个口令时答对 1,918 / 2,567（74.7%）。允许十二种答案时，正确拒绝 1,437 / 4,268 个其他词（33.7%）。两项都与原帖公布的精度一致。额外静音片段的切片起点未公开，尚未验证包含静音的 70.9% 平衡准确率。"
     ],
     "links": {
       "Code": "https://x.com/LotusDecoder/status/2137430865584238683",

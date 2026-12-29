@@ -19,7 +19,8 @@ for(const [i,r] of inputs.examples.entries()){
 console.log('24 clips match');
 if(process.argv[2]){
   const pcm=read(process.argv[2]+'/pcm.bin'),pred=[],labels=read(process.argv[2]+'/labels.bin');
-  assert.equal(digest(labels),'ff5d20445476f932b5299cd1359ad9c90a62807a102a04ba4fe241b263da3b5a');
+  assert.equal(digest(labels),labels.length===6835?'e84ebfbc8d11fca963a3e10265860aee64208f06bad4608bb952cfe5373333c5':
+    'ff5d20445476f932b5299cd1359ad9c90a62807a102a04ba4fe241b263da3b5a');
   let delta=0;
   for(let i=0;i<pcm.length;){
     const next=i+2+2*pcm.readUInt16LE(i);
