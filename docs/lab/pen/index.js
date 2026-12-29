@@ -17,7 +17,7 @@ const camera = {
 };
 
 const lines = [
-  'e = camera_at_release()',
+  'e = pen_state_at_release()  # 6 numbers',
   'v = complex(e[3], e[4]) ** 1e-6',
   'a = -15278875*v.imag - 139.94*e[2] + 18.299',
   'i = round(time / 0.02) % 48',
@@ -122,11 +122,11 @@ export async function load({mj, zh, signal}) {
   const radius = model.geom_size[3*48], half = model.geom_size[3*48+1];
   const packed = raw ? raw.split("'")[1] : null;
   const tr = (en,cn) => zh ? cn : en;
-  let drop, count, phase, pose, result, prior, sum, touched, fixed=false;
+  let drop, count, phase, pose, result, prior, sum, touched, measurement, fixed=null;
   const turns = () => Math.abs(sum) / (2*Math.PI);
 
-  function reset(seed=firstSeed) {
-    const next = drops[Number(seed) - firstSeed];
+  function reset(seed=firstSeed, release) {
+    const next = release ?? drops[Number(seed) - firstSeed];
     if (!next) throw new RangeError('Dex5-S seed must be 845230–845357');
     drop = next;
     mj.mj_resetData(model, data);
@@ -136,7 +136,7 @@ export async function load({mj, zh, signal}) {
     mj.mj_forward(model,data);
     prior = penAxis(data.qpos);
     sum = count = 0;
-    phase = pose = result = null;
+    phase = pose = result = measurement = null;
     touched = false;
   }
 
@@ -162,34 +162,39 @@ export async function load({mj, zh, signal}) {
 
   function* tick() {
     if (result) return true;
-    if (count === 0) {
-      const e = fixed ? reference : observe(data,drop);
-      yield {line:0, value:'z = '+e[2].toFixed(4)};
+    if (count === 0 && fixed !== null) {
+      phase = fixed;
+      yield {line:0, value:phase+' ticks'};
+    } else if (count === 0) {
+      const e = observe(data,drop);
+      measurement = e;
+      yield {line:0, value:'e[2] = '+e[2].toFixed(4)};
       // Principal complex power, retaining the imaginary component used below.
       const angle = Math.atan2(e[4],e[3]), magnitude = Math.hypot(e[3],e[4]);
       const imag = magnitude**1e-6 * Math.sin(angle*1e-6);
       yield {line:1, value:'Im '+imag.toExponential(3)};
       phase = -15278875*imag - 139.94*e[2] + 18.299;
-      yield {line:2, value:phase.toFixed(4)};
+      yield {line:2, value:phase.toFixed(4)+' → '+startTick()};
     }
+    const skip = fixed === null ? 0 : 2;
     const i = Math.round(data.time/dt) % 48;
-    yield {line:3, value:String(i)};
+    yield {line:3-skip, value:String(i)};
     // Python's modulo stays nonnegative, including negative initial phases.
     pose = Math.floor((((phase+i)%48)+48)%48/6);
-    yield {line:4, value:String(pose)};
+    yield {line:4-skip, value:String(pose)};
     const keys = Array.from({length:22}, (_,joint) => joint*8+pose);
     const chars = packed && keys.map(k => packed[k]);
-    yield {line:5, value:chars ? chars.slice(0,5).join('')+'…' : tr('22 targets','22 个目标')};
+    yield {line:5-skip, value:chars ? chars.slice(0,5).join('')+'…' : tr('22 targets','22 个目标')};
     const u = chars ? chars.map(c => (c.charCodeAt(0)+26)%226-127) : keys.map(k => weights[k]);
-    yield {line:6, value:u.slice(0,3).join(', ')+'…'};
+    yield {line:6-skip, value:u.slice(0,3).join(', ')+'…'};
     const ctrl = data.ctrl;
     for (let k=0; k<22; k++) ctrl[k*2] = .014*u[k];
-    yield {line:7, value:'q₀ '+ctrl[0].toFixed(3)+' rad'};
+    yield {line:7-skip, value:'q₀ '+ctrl[0].toFixed(3)+' rad'};
     for (let n=0; n<stepsPerTick && !result; n++) advance();
     count++;
     if (!result && count >= ticksPerDrop)
       result = touched && turns()>=10 ? tr('Pass','通过') : tr('Fail','未通过');
-    yield {line:8, value:data.time.toFixed(3)+' s'};
+    yield {line:8-skip, value:data.time.toFixed(3)+' s'};
     return Boolean(result);
   }
 
@@ -198,13 +203,17 @@ export async function load({mj, zh, signal}) {
       [tr('Result','结果'),result] : [tr('Pose','手势'),pose===null?'—':(pose+1)+' / 8']];
   }
   reset();
-  // The controlled comparison reuses only the first drop's noisy measurement.
-  // The pen state and simulator are reset to the user's selected drop as usual.
-  const reference=observe(data,drop);
   const trace=lines.slice();
-  function fixPhase(on){
-    fixed=on;
-    trace[0]=fixed?'e = reference_observation(845230)':lines[0];
+  // Absolute tick 0 is the beginning of the first encoded pose.
+  // The old fixed comparison used the start chosen for seed 845230 (tick 36).
+  function fixPhase(tick=null){
+    if(tick!==null&&(!Number.isInteger(tick)||tick<0||tick>=48))throw new RangeError('Expected a tick in 0–47');
+    fixed=tick;
+    trace.splice(0,trace.length,...(tick===null ? lines : ['a = '+tick+'  # fixed starting tick', ...lines.slice(3)]));
   }
-  return {model,data,raw,lines:trace,source,tick,reset,readout,camera,dt,fixPhase};
+  function startTick(){
+    return phase===null?null:((Math.floor(phase)%48)+48)%48;
+  }
+  return {model,data,raw,lines:trace,source,tick,reset,readout,camera,dt,fixPhase,startTick,
+    getObservation:()=>measurement, poseIndex:()=>pose, packed, weights};
 }

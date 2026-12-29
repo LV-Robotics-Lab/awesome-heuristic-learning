@@ -37,17 +37,20 @@ function frame(extra={}){
     mj.mj_fwdPosition(model,renderState);
   }
   const pos=Float32Array.from(renderState.geom_xpos),rot=Float32Array.from(renderState.geom_xmat);
-  postMessage({...extra,...runner.state(),pos,rot,xy:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
+  const detail=task.getObservation?{observation:task.getObservation(),phaseTick:task.startTick(),pose:task.poseIndex()}:
+    task.waveState?{wave:task.waveState()}:{};
+  postMessage({...extra,...runner.state(),...detail,pos,rot,xy:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
 }
 async function start({id,zh,seed,fixed}){
-  const mod=await import('./'+id+'/index.js');
+  const mod=await import('./'+id+'/index.js?v=notes1');
   mj=await loadPhysics();
   task=await mod.load({mj,zh,signal:new AbortController().signal,id});
   runner=new Runner(task);
   if(id==='pen'){task.fixPhase(fixed);runner.reset(seed)}
   renderState=new mj.MjData(task.model);
   const {lines,raw,source,camera}=task;
-  frame({start:true,reset:true,lines,raw,source,camera,...geometries(task.model,id)});
+  const constants=id==='pen'?{packed:task.packed,weights:task.weights}:{};
+  frame({start:true,reset:true,lines,raw,source,camera,...constants,...geometries(task.model,id)});
 }
 function fail(e){postMessage({error:String(e?.message||e)})}
 self.onmessage=({data:m})=>{

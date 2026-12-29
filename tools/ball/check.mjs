@@ -34,7 +34,12 @@ try {
       assert.equal(value.line, j);
       assert.equal(typeof value.value, 'string');
       if (j < 6) assert.equal(data.time, rows[i * 22]);
-      if (j === 5) rows.set(data.ctrl, i * 22 + 1);
+      if (j === 5) {
+        const {angle,ctrl}=demo.waveState();
+        assert.equal(angle,8*data.time);
+        assert.deepEqual(ctrl,data.ctrl);
+        rows.set(data.ctrl, i * 22 + 1);
+      }
     }
     const end = it.next();
     assert(end.done);

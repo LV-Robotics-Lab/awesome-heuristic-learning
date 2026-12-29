@@ -1,4 +1,6 @@
 import {Runner} from './runner.js';
+import {annotations} from './inspect.js';
+const sweep=window.penSweep;
 const host=document.getElementById('lab');
 const cases=window.labCases;
 const q=s=>host.querySelector(s);
@@ -13,7 +15,17 @@ const icons={
   pen:'m4 16 12-12 4 4-12 12-5 1ZM13 7l4 4M3 9c0-4 4-6 8-6M21 15c0 4-4 6-8 6',
   ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
-  tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3'
+  tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
+  ant:'M8 10h8v4H8ZM8 10 5 5 2 8m14 2 3-5 3 3M8 14l-3 5-3-3m14-2 3 5 3-3',
+  envpool:'M2 21h20M8 21v-4h8v4m-4-4 4-7-7-6M6 4a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm8 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z',
+  go:'M3 3h18v18H3ZM9 3v3m0 6v9m6-18v9m0 6v3M3 9h3m6 0h9M3 15h9m6 0h3M6 9a3 3 0 1 1 6 0 3 3 0 1 1-6 0Zm6 6a3 3 0 1 1 6 0 3 3 0 1 1-6 0Z',
+  cap:'M2 4h20v14H2ZM8 22l2-4m6 4-2-4M6 13l4-4 3 3 5-5',
+  dsp:'M2 12h3l3-9 5 18 3-9h6',
+  funsearch:'M3 3h18v18H3ZM3 11h18M10 3v8m5 0v10M3 16h12',
+  eoh:'M3 3h8v8H3Zm11 0h7v8h-7ZM3 14h8v7H3Zm14-1 5 4-5 5-4-5Z',
+  sindy:'M12 13C3-5-1 9 6 17c7 7 7-14 13-13 7 1-4 22-7 9Z',
+  pysr:'M4 3v17h17M4 14c5-18 8 14 17-10',
+  left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7'
 };
 const svg=name=>'<svg class="i-'+name+'" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
 const text=(el,s)=>{if(el.textContent!==String(s))el.textContent=String(s)};
@@ -28,49 +40,105 @@ function pretty(line){
   }
   return f;
 }
+// One permanent rail. Replacing the simulation leaves focus and scroll intact.
+const rail=document.createElement('div'),panel=document.createElement('div');
+rail.className='demo-nav';
+rail.setAttribute('role','navigation');
+rail.innerHTML='<button class="prev">'+svg('left')+'</button><div class="lab-tabs">'+
+  keys.map(k=>'<a href="#'+k+'">'+svg(k)+'<span></span></a>').join('')+
+  '</div><button class="next">'+svg('right')+'</button>';
+host.append(rail,panel);
+const strip=q('.lab-tabs'),tabs=[...strip.querySelectorAll('a')],prev=q('.prev'),next=q('.next');
+function scrollHints(){
+  prev.disabled=strip.scrollLeft<1;
+  next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1;
+  strip.classList.toggle('more-left',!prev.disabled);
+  strip.classList.toggle('more-right',!next.disabled);
+}
+function revealTab(a){
+  if(!a)return;
+  const box=strip.getBoundingClientRect(),link=a.getBoundingClientRect();
+  if(link.left<box.left+19)strip.scrollLeft+=link.left-box.left-19;
+  else if(link.right>box.right-19)strip.scrollLeft+=link.right-box.right+19;
+  scrollHints();
+}
+function markTab(id){
+  rail.ariaLabel=tr('Experiments','实验列表');
+  prev.ariaLabel=tr('Scroll to earlier demos','向左滚动');
+  next.ariaLabel=tr('Scroll to later demos','向右滚动');
+  for(const [i,a] of tabs.entries()){
+    const key=keys[i];
+    text(a.lastChild,tr(cases[key][0],cases[key][1]));
+    if(id===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  }
+  revealTab(tabs[keys.indexOf(id)]);
+}
+function shiftTabs(by){
+  strip.scrollBy({left:by*strip.clientWidth*.75,
+    behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+prev.onclick=()=>shiftTabs(-1);next.onclick=()=>shiftTabs(1);
+strip.addEventListener('scroll',scrollHints,{passive:true});
+strip.addEventListener('focusin',e=>revealTab(e.target.closest('a')));
+strip.addEventListener('keydown',e=>{
+  const i=tabs.indexOf(e.target);
+  if(i<0||e.ctrlKey||e.metaKey||e.altKey)return;
+  const j={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[e.key];
+  if(j===undefined)return;
+  e.preventDefault();
+  tabs[Math.min(tabs.length-1,Math.max(0,j))].focus({preventScroll:true});
+});
+const fitRail=()=>revealTab(strip.querySelector('[aria-current]'));
+new ResizeObserver(fitRail).observe(strip);
+document.fonts.ready.then(fitRail);
 let active,close=()=>{},session=0,refreshPlayer=()=>{};
 const recognized=id=>Object.hasOwn(cases,id);
 const fragment=()=>location.hash.slice(1);
-const demoLink=id=>'#'+id;
+const firstDemo=fragment()||'pen';
 function choose(id,scroll=false){
   if(!recognized(id))return;
   if(scroll)document.querySelector('#showcase').scrollIntoView({block:'start'});
   if(active===id)return;
+  if(active&&id!==active){
+    const url=new URL(location.href);
+    url.searchParams.delete('line');
+    if(url.href!==location.href)history.replaceState(null,'',url);
+  }
   close();active=id;
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  const extra=keys.slice(4);
+  markTab(id);
   const source=window.catalog.entries.find(e=>e.id===id);
   const rawKind=['dsp','sindy','pysr'].includes(id)?tr('Formula','公式'):['ant','envpool'].includes(id)?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
-  host.innerHTML='<div class="lab-tabs">'+keys.slice(0,4).map(k=>
-    '<a href="'+demoLink(k)+'" '+(id===k?'aria-current="true"':'')+'>'+svg(k)+tr(cases[k][0],cases[k][1])+'</a>').join('')+
-    '<label class="other '+(extra.includes(id)?'selected':'')+'"><span>'+ (extra.includes(id)?tr(cfg[0],cfg[1]):tr('More demos','更多实验')+' ('+extra.length+')')+'</span>'+svg('down')+
-    '<select aria-label="'+tr('More demos','更多实验')+'"><option disabled '+(extra.includes(id)?'':'selected')+'>'+tr('More demos','更多实验')+'</option>'+
-    extra.map(k=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+tr(cases[k][0],cases[k][1])+'</option>').join('')+'</select></label></div>'+
+  panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head"><strong>'+cfg[2]+'</strong>'+
     (id==='pen'?'<label class="seed"><span>Seed</span> <select aria-label="Seed">'+Array.from({length:128},(_,i)=>'<option value="'+(845230+i)+'">'+(845230+i)+'</option>').join('')+'</select>'+svg('down')+'</label>'+
-      '<label class="phase"><select aria-label="'+tr('Starting phase','起始相位')+'"><option value="measured">'+tr('At release','观测选相')+'</option><option value="fixed">'+tr('Fixed phase','固定相位')+'</option></select>'+svg('down')+'</label>':'')+
+      '<div class="start-method" role="group" aria-label="'+tr('Choose the starting tick','选择起始拍')+'">'+
+      '<button class="measured" aria-pressed="true">'+tr('Read pen once','观测一次')+'</button>'+
+      '<button class="fixed" aria-pressed="false">'+tr('Fixed tick','固定起点')+'</button>'+
+      '<label class="phase" hidden><select aria-label="'+tr('Fixed starting tick, 0 to 47','固定起始拍，0 到 47')+'">'+
+      sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
     (id==='envpool'?'<button class="push">'+tr('Push cart','推车')+'</button>':'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
     '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+cfg[3]+'</span>'+
-    '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
-    '<div class="scrollcode"><div class="listing"></div><pre class="compact" hidden></pre></div>'+
-    '<div class="watch"><span></span><output></output></div></div>'+
+    '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="guide">'+tr('Explain','讲解')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
+    '<div class="scrollcode"><div class="guide-text" hidden></div><div class="listing"></div><pre class="compact" hidden></pre></div>'+
+    '<div class="watch"><span></span><output></output><button class="hint">'+tr('Select a line to explain','点击代码查看注释')+'</button></div></div>'+
     '<div class="tools"><button class="toggle"></button>'+
     '<button class="step">'+svg('step')+'<span>'+tr('Step line','逐行')+'</span></button>'+
     '<button class="reset">'+svg('reset')+'<span>'+tr('Reset','重置')+'</span></button>'+
     '<label class="speed"><select aria-label="'+tr('Playback speed','运行速度')+'"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="trace">'+tr('Line by line','逐行慢放')+'</option></select>'+svg('down')+'</label>'+
     '<span class="runstate"></span><button class="enlarge" aria-label="'+tr('Expand demo','放大实验')+'" title="'+tr('Expand demo','放大实验')+'">'+svg('expand')+'</button></div></div>'+
-    '<div class="lab-note"><span class="blurb"></span><span class="references"><button class="notes">'+(source.media?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><a class="upstream" href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/REPRODUCTIONS.md" target="_blank" rel="noopener noreferrer">'+tr('How it runs','复现说明')+'</a><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
+    '<div class="lab-note"><span class="blurb"></span><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><a class="upstream" href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/REPRODUCTIONS.md" target="_blank" rel="noopener noreferrer">'+tr('How it runs','复现说明')+'</a><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
-    pen:tr('One observation sets the phase. Try both timings on seed 845231.','只观测一次，选定起始相位。换成 845231，对比两种定时方式。'),
+    pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),
     ball:tr('A clock drives all 21 joints. The hand gets no feedback from the sphere.','只用时钟控制 21 个关节，不读取小球的状态。'),
-    mnist:tr('Try a test image or write a digit. The bars show the scores computed in this tab.','选择样本或手写一个数字，观察浏览器算出的十个分值。'),
+    mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
     tanks:tr('Each sample spans four seconds. The 80 bytes count the weights alone.','每个样点相隔四秒。80 字节只计算模型权重。'),
     ant:tr('The released rhythmic gait runs on its own here. The recorded video adds a planner.','此处运行公开的节律步态，作者的对照视频还使用了规划器。'),
     envpool:tr('Push the cart to test the controller’s response to a disturbance.','给小车一个冲量，观察反馈控制如何响应。'),
@@ -83,6 +151,8 @@ function choose(id,scroll=false){
     eoh:tr('Compare this evolved rule with FunSearch on the same stream of items.','在同一批物品上对比这条规则和 FunSearch。')
   };
   text(q('.blurb'),notes[id]||source.summary[+zh]);
+  const intro=q('.guide-text'),scroller=q('.scrollcode'),hint=q('.hint');
+  let fixedTick=null,selected=-1,explainCode;
   let task,runner,worker,stage,ready=false,clock=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,
       busy=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
   q('.original-link').href=source.links.Code||source.links.Notebook||source.links.Paper||Object.values(source.links)[0];
@@ -131,37 +201,79 @@ function choose(id,scroll=false){
     }
     if(id==='mnist'&&task.raw)text(q('.program-size'),task.raw.length+' B');
   }
+  function lineFocus(i){
+    selected=selected===i?-1:i;
+    if(mode==='guide')show('trace',true);
+    markSelection();
+    if(last)paint(last);
+    else explainCode({values:[]},false,selected);
+    if(selected!==-1){
+      const box=rows[i].getBoundingClientRect(),frame=scroller.getBoundingClientRect();
+      if(box.top<frame.top||box.bottom>frame.bottom)scroller.scrollTop+=box.top-frame.top-8;
+    }
+  }
+  function markSelection(){
+    for(const [i,r] of rows.entries()){
+      const open=mode==='guide'||i===selected;
+      r.firstChild.setAttribute('aria-expanded',String(open));
+      r.classList.toggle('picked',mode==='trace'&&i===selected);
+    }
+    hint.hidden=mode!=='trace';
+    text(hint,selected<0?tr('Select a line to explain','点击代码查看注释'):tr('Close note ×','收起注释 ×'));
+  }
+  hint.onclick=()=>selected<0?show('guide'):lineFocus(selected);
   function listing(){
+    selected=-1;
     code.replaceChildren();
     rows=task.lines.map((line,i)=>{
-      const r=document.createElement('div'),num=document.createElement('b'),statement=document.createElement('code');
-      num.textContent=i+1;statement.append(pretty(line));r.append(num,statement);code.append(r);return r;
+      const r=document.createElement('div'),button=document.createElement('button');
+      button.className='statement';
+      button.setAttribute('aria-controls','note-'+id+'-'+i);
+      button.onclick=()=>lineFocus(i);
+      const num=document.createElement('b'),statement=document.createElement('code');
+      num.textContent=i+1;statement.append(pretty(line));
+      button.append(num,statement);r.append(button);code.append(r);return r;
     });
-    originals();
+    explainCode=annotations(id,task,tr,intro,rows);
+    markSelection();originals();
+    explainCode({values:[]},mode==='guide',selected);
+    scroller.scrollTop=0;
   }
   function paint(state){
     if(!alive)return;
     if(state.done&&!last?.done)playing=false;
     if(!last||last.line!==state.line||!rows[state.line]?.classList.contains('on')){
       for(let i=0;i<rows.length;i++)rows[i].classList.toggle('on',i===state.line);
-      const line=rows[state.line],scroller=q('.scrollcode');
-      if(line&&mode==='trace'&&scroller.scrollHeight>scroller.clientHeight){
+      const line=rows[state.line];
+      if(line&&mode==='trace'&&selected<0&&scroller.scrollHeight>scroller.clientHeight){
         const r=line.getBoundingClientRect(),s=scroller.getBoundingClientRect();
         if(r.bottom>s.bottom||r.top<s.top)scroller.scrollTop+=r.top-s.top-scroller.clientHeight*.4;
       }
     }
+    if(mode!=='raw')explainCode(state,mode==='guide',selected);
     text(q('.elapsed'),state.time);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
     text(q('.watch output'),mode==='raw'?(task.raw?(id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='pen'||id==='ball'?'Python':''):''):state.values[state.line]||'');
-    if(buf.children.length!==state.readout.length)buf.innerHTML=state.readout.map(()=>'<span><small></small><b></b></span>').join('');
-    state.readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
+    const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
+    if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
+    readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
     const change=last?.done!==state.done;last=state;
     if(change)buttons();
     if(physics)stage.pose(state);else task.draw();
   }
-  function show(which){
+  function show(which,keep=false){
     if(which==='raw')originals();
-    mode=which;raw.hidden=which!=='raw';code.hidden=which==='raw';
+    if(!keep)selected=-1;
+    mode=which;raw.hidden=which!=='raw';code.hidden=which==='raw';intro.hidden=which!=='guide';
+    bench.classList.toggle('explaining',which==='guide');
+    markSelection();
+    const url=new URL(location.href);
+    url.searchParams.delete('line');
+    if(which==='guide')url.searchParams.set('view','guide');
+    else url.searchParams.delete('view');
+    if(url.href!==location.href)history.replaceState(null,'',url);
+    if(id==='pen')text(q('.program-size'),which==='raw'||fixedTick===null?cfg[3]:tr('Fixed','固定实验'));
+
     for(const el of host.querySelectorAll('.version button'))el.setAttribute('aria-pressed',String(el.dataset.version===which));
     q('.scrollcode').scrollTop=0;
     if(last)paint(last);
@@ -169,7 +281,7 @@ function choose(id,scroll=false){
   function run(action,seconds=0){
     if(!ready)return;
     if(physics){
-      busy=true;worker.postMessage({action,seconds,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:q('.phase select')?.value==='fixed'});
+      busy=true;worker.postMessage({action,seconds,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       if(action==='reset')runner.reset();
       if(action==='step')runner.step();
@@ -195,12 +307,19 @@ function choose(id,scroll=false){
   function refresh(){if(alive&&runner)paint(runner.state())}
   refreshPlayer=()=>{clock=0};
   function loaded(){
-    loading.remove();ready=true;en();listing();buttons();raf=requestAnimationFrame(schedule);
+    loading.remove();ready=true;en();listing();
+    const params=new URL(location.href).searchParams;
+    if(params.get('view')==='guide')show('guide');
+    else if(id===firstDemo&&ticket===1){
+      const i=Number(params.get('line'))-1;
+      if(rows[i])lineFocus(i);
+    }
+    buttons();raf=requestAnimationFrame(schedule);
   }
   async function init(){
     if(physics){
       const studio=import('./studio.js');
-      worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=notes1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -217,9 +336,9 @@ function choose(id,scroll=false){
           busy=false;paint(s);
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id,zh,seed:Number(q('.seed select')?.value)||undefined,fixed:q('.phase select')?.value==='fixed'});
+      worker.postMessage({action:'start',id,zh,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js');
+      const mod=await import('./'+moduleName+'/index.js?v=notes1');
       if(ticket!==session)return;
       task=await mod.load({id,zh,view,signal,restart,refresh});
       if(!alive){task.destroy?.();return}
@@ -230,31 +349,49 @@ function choose(id,scroll=false){
     if(last?.done){run('reset');playing=true}else playing=!playing;
     clock=0;buttons();
   };
-  step.onclick=()=>{playing=false;show('trace');run('step');buttons()};
+  step.onclick=()=>{playing=false;if(mode!=='trace')show('trace');run('step');buttons()};
   reset.onclick=()=>{run('reset');clock=0;buttons()};
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(id==='pen'){
     const options=q('.seed select'),param=new URL(location.href).searchParams.get('seed');
     if([...options.options].some(o=>o.value===param))options.value=param;
-    const phase=q('.phase select');
-    if(new URL(location.href).searchParams.get('phase')==='fixed')phase.value='fixed';
-    function explain(){
-      const fixed=phase.value==='fixed';
-      text(q('.blurb'),fixed?tr('Our comparison uses seed 845230’s timing for every drop. Original shows the unmodified policy.','对照实验固定采用 845230 的起始相位。原始代码页保留作者版本。'):notes.pen);
-      text(q('.program-size'),fixed?tr('Fixed phase test','固定相位实验'):cfg[3]);
+    const phase=q('.phase select'),measured=q('.measured'),fixed=q('.fixed');
+    const value=new URL(location.href).searchParams.get('phase');
+    // Previous links used "fixed" for the first demonstration's tick.
+    if(value==='fixed')fixedTick=36;
+    else if([...phase.options].some(o=>o.value===value))fixedTick=Number(value);
+    phase.value=String(fixedTick??sweep.tick);
+    function describe(){
+      const forced=fixedTick!==null;
+      measured.setAttribute('aria-pressed',String(!forced));fixed.setAttribute('aria-pressed',String(forced));
+      q('.phase').hidden=!forced;
+      fixed.title=tr('Ignore the pen. Start every drop at tick '+phase.value+'.','不读取笔的位置和方向，每次从第 '+phase.value+' 拍开始。');
+      measured.title=tr('Read height and direction once to choose the starting tick.','根据松笔时的高度和朝向选起始拍。');
+      phase.title=tr('★ Tick '+sweep.tick+' worked best on the 128 test drops.','★ 第 '+sweep.tick+' 拍在这 128 次落笔中表现最好。');
+      const rate=sweep.counts[fixedTick];
+      const note=forced?tr(
+        'No pen reading. Every drop starts at tick '+fixedTick+' ('+rate+'/128 passed). ★ marks the best fixed tick.',
+        '不读取笔的状态。每次都从第 '+fixedTick+' 拍开始（成功 '+rate+'/128）。★ 表示最佳固定起点。'):notes.pen;
+      text(q('.blurb'),note);
+      text(q('.program-size'),forced&&mode!=='raw'?tr('Fixed','固定实验'):cfg[3]);
     }
-    explain();
-    options.onchange=phase.onchange=()=>{
+    describe();
+    function setStart(tick){
+      fixedTick=tick;
       const url=new URL(location.href);url.searchParams.set('seed',options.value);
-      if(phase.value==='fixed')url.searchParams.set('phase','fixed');
+      if(fixedTick!==null)url.searchParams.set('phase',String(fixedTick));
       else url.searchParams.delete('phase');
-      explain();show('trace');
       history.replaceState(null,'',url);
+      describe();
+      if(mode==='raw')show('trace');
       playing=true;run('reset');clock=0;buttons();
-    };
+    }
+    options.onchange=()=>setStart(fixedTick);
+    measured.onclick=()=>{if(fixedTick!==null)setStart(null)};
+    fixed.onclick=()=>{if(fixedTick===null)setStart(Number(phase.value));else phase.focus()};
+    phase.onchange=()=>setStart(Number(phase.value));
   }
   if(id==='envpool')q('.push').onclick=()=>{if(last?.done)run('reset');run('kick');playing=true;buttons()};
-  q('.other select').onchange=e=>{location.hash=e.target.value};
   if(physics)q('.home').onclick=()=>stage?.home();
   q('.notes').onclick=()=>{
     window.dispatchEvent(new CustomEvent('notes',{detail:id}));

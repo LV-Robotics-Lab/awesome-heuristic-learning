@@ -33,8 +33,8 @@ RUNNABLE = {'pen','ball','mnist','tanks','ant','envpool','dsp','cap','go','sindy
 PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code'}
 SHORT = {
-    'pen': ('A single observation picks the first of eight hand poses. The hand then repeats the cycle every 960 ms.',
-            '落笔时观测一次，选出第一个手势。之后每 960 毫秒循环八个手势。'),
+    'pen': ('The pen’s height and direction at release set the starting tick of a 960 ms cycle. Eight hand poses then repeat.',
+            '根据落笔时的高度和朝向选定起始拍，之后每 960 毫秒循环八个手势。'),
     'ball': ('A shared sine wave and its phase shifts coordinate 21 joints, with one byte of weights per joint.',
              '共享的正弦波配合相位偏移驱动 21 个关节，每个关节的权重编码为一个字节。'),
     'mnist': ('Two NumPy programs disagree on 453 of 10,000 test digits. Inspect individual predictions in the gallery.',
@@ -80,6 +80,8 @@ def bullet(e, site, lang):
     refs = []
     if key in RUNNABLE:
         refs.append(link(('Run','运行')[lang],site+'#'+key))
+    if key=='pen':
+        refs.append(link(('48 starting ticks','48 个起点对照')[lang],site+'essay/#phase-sweep'))
     if e.get('media'):
         kind = ('Plot','原图') if key=='tanks' else ('Video','原视频')
         refs.append(link(kind[lang],site+('#notes-' if key in RUNNABLE else '#')+key))
@@ -121,8 +123,8 @@ def render(entries,media,results,lang):
         parts.append('## '+title[lang])
         parts.append('\n'.join(bullet(e,site,lang) for e in entries if e['category']==category))
         if category=='control':
-            parts.append(t('Both hand demos run in MuJoCo. Byte counts include controller code and encoded weights. The scene and simulator are separate.',
-                           '两段灵巧手演示都在 MuJoCo 中运行。字节数包括控制代码和编码权重，场景与仿真器另计。'))
+            parts.append(t('Both hands run in MuJoCo. Byte counts include controller code and encoded weights. In the [interactive demos](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?view=guide#pen), choose **Explain** to inspect inputs and variables or select a single line to see its value.',
+                           '两段灵巧手演示都在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。'))
         if category=='recognition':
             scores = {r['source']:r for r in results['entries']}
             rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 原帖 | 作者 | 语言 | 测试准确率 |'),

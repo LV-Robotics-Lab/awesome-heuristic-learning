@@ -19,7 +19,7 @@ For the 128 CPU seeds 845230 through 845357, the complete 48-tick target sequenc
 | 845230 | 30.74 | 30.74 | Pass at 60 s |
 | 845239 | 0.29 | 0.29 | Floor contact at 0.97 s in WASM |
 
-Python checks used NumPy 2.2.6 and the original CPU evaluator. Only these two drops were compared through their terminal outcomes. Contact dynamics can diverge across builds. The author's 1,024-drop score uses a separate experiment.
+These examples use the original CPU evaluator with NumPy 2.2.6. The paired checks below cover both policies. Contact dynamics can diverge across builds. The author’s 1,024-drop score uses a separate experiment.
 
 ## Run all 128 drops
 
@@ -36,21 +36,59 @@ This command uses the bundled numeric targets offline. To use the original packe
 
 ## What does the release observation change?
 
-On the same 128 releases, the original policy passed **111 times (86.72%)**. Fixing the starting phase to that of the first demo seed, 845230, yielded **28 passes (21.88%)**. The [paired results](fixed-phase.csv) show 25 passes for both, 86 for the original alone, 3 for the fixed phase alone and 14 for neither. In the fixed run, 95 pens hit the floor and 5 reached 60 seconds below ten turns.
+The [annotated program](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?view=guide#pen) takes one observation `e`. The simulator adds noise to the position and direction of the pen in the palm frame. It encodes each position component in meters as `0.25 * tanh(4 * component)`. The final three numbers describe the pen’s unit axis. Only `e[2]`, `e[3]` and `e[4]` enter the timing calculation. No image processing is required.
 
-The script verifies that each original 48-tick sequence is a cyclic shift of the first. A shift of 17 means the original begins at index 17 of the reference cycle, 340 ms into its 960 ms period. After resetting each drop, the script replaces the controls before every native physics step with the same repeating reference sequence. Friction, integration and scoring stay unchanged. All five zero-shift trials match their baseline rows, including 30.74 turns on 845230.
+The original `play(e)` returns an empty introduction and 48 sets of 22 target angles. The trace decodes each set as needed. A tick lasts 20 ms, each pose covers six ticks and a full cycle takes 960 ms. The starting tick is `floor(a) % 48` using nonnegative modulo. At control tick `i`, both policies use pose `((start + i) % 48) // 6`. Starting at tick 13 enters pose 2 (zero-based) one tick in. It does not delay the release or wait 260 ms.
 
-- On seed 845231 the 17-tick shift gave 30.74 turns. The fixed sequence dropped the pen at 0.625 s.
-- On 845259 the fixed sequence lasted 60 s but scored 0.15 turns, versus 30.76 with the selected phase.
-- On 845241 the original dropped the pen at 0.515 s. The fixed sequence scored 30.64 turns.
+We fixed the wrist and the 16 mm pen model, and used the same releases, friction, integration, horizon and pass rule for both policies. The fixed policy skips the observation. We tested **all 48 integer offsets** on the default 128 CPU releases, seeds 845230–845357. These cover every distinct shift of the original discrete commands. The comparison asks how well one offset can work for every drop with the same eight poses. It leaves open whether other poses could do better.
 
-The viewer implements the comparison independently by substituting the first release measurement in the phase calculation. Run `node tools/pen/evaluate.mjs --fixed` to evaluate this path. All 128 rows agree with the fixed-target test to the precision shown.
+| Evaluation | One observation | Fixed tick 13 | Gain in percentage points |
+| --- | ---: | ---: | ---: |
+| [Select the best fixed tick](selection.csv) | 111/128 (86.72%) | 61/128 (47.66%) | 39.06 |
+| [Evaluate on fresh seeds](validation.csv) | 894/1,024 (87.30%) | 417/1,024 (40.72%) | 46.58 |
 
-This comparison isolates release-dependent timing against one untuned phase. Both policies run open-loop after release. Finding the best fixed phase and testing hardware performance would require separate experiments.
+Tick 13 was the unique maximum in the [48 scores](phase-summary.csv). We chose the lowest tick in case of ties and reserved the disjoint seeds 1845230–1846253 for validation. No offset was selected on the validation data. The paired gain on fresh drops has an approximate 95% interval of 43.10–50.07 percentage points, using the sample standard error of the within-drop difference in success indicators. This interval measures variation over releases under the simulated setup.
+
+| Pairs | Both passed | Only observed passed | Only fixed passed | Both failed |
+| --- | ---: | ---: | ---: | ---: |
+| Selection | 53 | 58 | 8 | 9 |
+| Validation | 379 | 515 | 38 | 92 |
+
+On every selection seed, replaying the fixed tick chosen by the original matched the complete original result at the recorded precision. In the [full grid](phase-grid.csv), each release had between 1 and 25 successful starting ticks (median 16). That includes all 17 failures of the original rule. These alternatives were found by checking outcomes after the fact. Choosing the right one in advance is a separate problem.
+
+- On [845230](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?seed=845230#pen), one observation chose tick 36 and achieved 30.74 turns. [Tick 13](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?seed=845230&phase=13#pen) dropped the pen at 1.820 seconds.
+- On [845239](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?seed=845239#pen), the same choice of tick 36 led to a drop at 0.970 seconds. [Tick 13](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?seed=845239&phase=13#pen) reached 30.54 turns.
+
+The [interactive chart](https://lv-robotics-lab.github.io/awesome-heuristic-policy/essay/#phase-sweep) plots all 48 results. In the viewer, **Read pen once** runs the original timing rule. **Fixed tick** defaults to 13 and lets you select any tick from 0 to 47. The older URL `?phase=fixed` and `--fixed` command still mean tick 36, the first demo’s timing. This [reference run](fixed-phase.csv) passed 28 of 128. Its `baseline_shift_ticks` column counts forward from 36, while all new tables use absolute ticks from 0.
+
+## Reproduce the comparison
+
+Use Node.js 22.18 or later. The first sweep runs the site’s MuJoCo WebAssembly in Node. Validation also requires the Python environment below to sample fresh initial conditions. These commands rebuild the published CSVs and the chart data. The optional `--source /path/to/unitree/365b.py` on either sweep uses the pinned text, as in the reported runs. The default uses the same decoded targets stored in the viewer.
 
 ~~~sh
+python3 tools/pen/sweep.py --out /tmp/dex5-sweep --workers 4
+python3 tools/pen/sweep.py --out /tmp/dex5-sweep --workers 4 --validate
+python3 tools/pen/report.py /tmp/dex5-sweep
+~~~
+
+To check one fixed start or verify the earlier control by overriding every target with the first drop’s sequence, run the following.
+
+~~~sh
+node tools/pen/evaluate.mjs --tick=13
 node tools/pen/fixed-phase.mjs > /tmp/pen-fixed-phase.csv
 diff -u tools/pen/fixed-phase.csv /tmp/pen-fixed-phase.csv
+~~~
+
+## Native cross-check
+
+The original [CPU evaluator](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree/eval.py) runs the original function and a fixed version that decodes the same characters at tick 13. The script checks the exact SHA-256 of the evaluator, scene and policy before running them. Pass flags matched for all [256 selection episodes](native.csv). Turn counts in the selection set differed by up to 0.05 after rounding to two decimals.
+
+On [2,048 validation episodes](native-validation.csv), 2,047 pass flags agreed. Native MuJoCo gave 895/1,024 observed and 417/1,024 fixed. The browser build gave 894/1,024 and 417/1,024. On seed 1845776 both issued the same commands starting at tick 38. The native hand completed 30.74 effective turns. In WebAssembly the pen hit the floor at 59.145 s after 30.12 turns. Both results repeated in isolated runs. All 1,216,512 first-cycle targets across the two sets agreed with the original Python function. Identical commands do not guarantee identical contacts over a minute of simulation.
+
+~~~sh
+python3 tools/pen/check_native.py /path/to/unitree --targets
+python3 tools/pen/check_native.py /path/to/unitree > /tmp/pen-native.csv
+python3 tools/pen/check_native.py /path/to/unitree --validate > /tmp/pen-native-validation.csv
 ~~~
 
 ## Rebuild the inputs

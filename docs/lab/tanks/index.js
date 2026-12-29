@@ -212,7 +212,7 @@ export async function load({view, zh, signal, restart}) {
   observer.observe(canvas);
   draw();
   return {
-    raw, lines, source, dt: .04, draw,
+    raw, lines, source, P, dt: .04, draw,
     *tick() { return yield* step(state); },
     reset() { state = start(P); dirty = true; wide = false; },
     time: () => (position() * 4) + ' s',

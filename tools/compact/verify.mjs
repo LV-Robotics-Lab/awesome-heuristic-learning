@@ -35,6 +35,18 @@ const X = gunzipSync(imageFile).subarray(16);
 const labels = gunzipSync(labelFile).subarray(8);
 const programs = await digits.parsePrograms(file.toString());
 assert.deepEqual(programs.map(p => p.size), [154, 147, 130]);
+// Verify that the readable trace exposes exactly the payload used at runtime.
+for (const program of programs) {
+  const lines = digits.linesFor(program);
+  const index = lines.findIndex(l => l.startsWith('key = '));
+  assert.equal(index, program.size === 130 ? 7 : 6);
+  const literal = lines[index].split('"')[1];
+  const decoded = Buffer.from(literal, program.size === 130 ? 'hex' : 'ascii');
+  assert.deepEqual([...decoded], [...program.key]);
+  const events = Array.from(digits.infer({},program,X.subarray(0,784)));
+  assert.deepEqual(events.map(e=>e.line),lines.map((_,i)=>i));
+  assert.ok(events[index].value.startsWith(program.key.length+' B'));
+}
 const counts = [0, 0, 0];
 let disagreements = 0;
 const samples = JSON.parse(await readFile(new URL('../../data/samples.json', import.meta.url)));

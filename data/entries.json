@@ -9,8 +9,8 @@
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "One observation of a falling pen sets the starting phase. The fixed-wrist Unitree Dex5-S then cycles through eight poses, holding each for 120 ms.",
-      "宇树 Dex5-S 在笔下落时观测一次，根据高度和朝向选定起始相位。之后手腕固定，八个手势每隔 120 毫秒切换一次。"
+      "The Unitree Dex5-S reads the pen’s height and direction once. Those values choose where to start a 960 ms loop of eight hand poses.",
+      "宇树 Dex5-S 在松笔时读取一次高度和方向，决定从哪一拍进入八个手势组成的 960 毫秒循环。"
     ],
     "links": {
       "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree",
@@ -29,16 +29,16 @@
       "unitree"
     ],
     "metric": [
-      "913 of 1,024 drops succeeded in simulation.",
-      "仿真中 1,024 次落笔成功 913 次。"
+      "Weng reports 913 successes in 1,024 simulated drops.",
+      "作者报告仿真中 1,024 次落笔成功 913 次。"
     ],
     "detail": [
       "The agent used the pen trajectory to score and revise the program. A success requires contact, at least ten effective net turns and no floor contact over 60 seconds. The author reports 89.2% on the 16 mm pen. A 17.6 mm pen lowered success to 84.9%. Changing the grip using a trace of the original pen brought it to 90.1%.",
       "智能体根据笔的运动轨迹给动作打分，反复改写程序。成功条件是碰到笔、60 秒内不落地，且净转动至少 10 个有效圈。作者报告直径 16 mm 时成功率为 89.2%。换成 17.6 mm 的笔后降至 84.9%，根据原笔轨迹调整握法后回升到 90.1%。"
     ],
     "note": [
-      "365 bytes include the eight sets of 22 joint targets. The scene and evaluator are separate. The public CPU script defaults to a different set of 128 drops.",
-      "365 字节包括八组各 22 个关节的目标角，不含场景和评测器。公开的 CPU 脚本默认使用另一组 128 次落笔。"
+      "365 bytes include the eight sets of 22 joint targets. The scene and evaluator are separate. On our own 1,024 fresh drops, measuring once passed 894 times. The best fixed start from a separate 128-drop sweep passed 417 times.",
+      "365 字节包括八组各 22 个关节的目标角，不含场景和评测器。我们用 128 次落笔选出最佳固定起点，在另外 1,024 次落笔上复测。观测一次成功 894 次，固定起点成功 417 次。"
     ]
   },
   {

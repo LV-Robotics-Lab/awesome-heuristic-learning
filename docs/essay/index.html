@@ -8,7 +8,9 @@
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../assets/font.css">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="essay.css">
+  <link rel="stylesheet" href="essay.css?v=phases1">
+  <script defer src="../lab/pen/phase-results.js"></script>
+  <script defer src="phases.js"></script>
 </head>
 <body id="top">
 <header><div class="wrap bar">
@@ -20,7 +22,7 @@
     <div class="label">Heuristic learning</div>
     <h1>Beating Neural Nets <br>with Code<span>.</span></h1>
     <p class="credit">Retold in English by LV Robotics Lab from <a href="https://trinkle23897.github.io/beating-neural-nets/#en">Jiayi Weng’s original essay</a>.</p>
-    <nav class="contents" aria-label="In this essay"><a href="#learning">Learning</a><a href="#robotics">Robot hands</a><a href="#vision">ImageNet</a><a href="#go">Go</a><a href="#reuse">Reuse</a></nav>
+    <nav class="contents" aria-label="In this essay"><a href="#learning">Learning</a><a href="#robotics">Robot hands</a><a href="#phase-sweep">48 starting points</a><a href="#vision">ImageNet</a><a href="#go">Go</a><a href="#reuse">Reuse</a></nav>
   </div>
   <article>
     <p class="lead">Give a language model a Go board and ask where to play. Now give it a different job. Let it spend the next few days writing a Go player that anyone can run, long after the conversation ends. Which use of the model will win more games?</p>
@@ -53,21 +55,39 @@
         <a href="../?seed=845230#pen"><img src="run-pen.jpg" alt="Dex5-S fingers catching a red pen across the palm" width="749" height="558">Spin the pen ↗</a>
         <figcaption>Frames from our MuJoCo runs at about 1.1 seconds. Open either simulation and use <strong>Step line</strong> to see what the controller reads.</figcaption>
       </figure>
-      <p><a href="https://github.com/DavidLXu/revo3-heuristic-learning">Lixin Xu’s Revo3 controller</a> reads a clock. One sine wave and one cosine wave supply a shared rhythm. Each of 21 joints gets its own mixture, so one finger can press while another withdraws. In our 20-second run the sphere turned 5.74 times about the vertical axis. The counter on the screen knows how far the sphere has turned. The 103-byte program never reads that counter.</p>
+      <p><a href="https://github.com/DavidLXu/revo3-heuristic-learning">Lixin Xu’s Revo3 controller</a> reads a clock. One sine wave and one cosine wave supply a shared rhythm. Each of 21 joints gets its own mixture, so one finger can press while another withdraws. In our 20-second run the sphere turned 5.74 times about the vertical axis. The counter on the screen knows how far the sphere has turned. The 103-byte program never reads that counter. In the <a href="../?view=guide#ball">annotated controller</a>, switch between joints to see where each finger is in the same 0.785-second cycle.</p>
       <p>How can the fingers appear to respond? A commanded joint position and the motion you see are different things. When a fingertip meets the sphere, the contact force changes its motion. The next finger meets a sphere that has already moved. The joint actuators, friction and shape of the hand all help determine what happens between two commands. The high-level program can be open-loop with respect to the object while the physical interaction remains quite rich.</p>
       <p>The Dex5-S has a different timing problem. A pen released a little higher reaches the hand a little later. Weng’s controller takes one noisy observation at release and uses the pen’s height and orientation to choose where to enter a sequence of eight hand poses. Each pose lasts 120 milliseconds. Once the sequence starts, the same 960-millisecond cycle repeats. The controller never checks whether the catch worked.</p>
 
-      <h3>What is that one observation worth?</h3>
-      <p>We ran the same 128 simulated drops twice with the 16 mm pen. In one run the program chose the starting point for each drop. In the other we kept the timing it chose for the very first drop, seed 845230. The eight poses, the simulated hand and the scoring rule stayed the same.</p>
-      <figure class="comparison">
-        <div><span>Timing chosen at release</span><strong>111 / 128</strong></div>
-        <div class="track"><i style="width:86.71875%"></i></div>
-        <div><span>Timing fixed to the first drop</span><strong>28 / 128</strong></div>
-        <div class="track fixed"><i style="width:21.875%"></i></div>
-        <figcaption>Successful drops in our paired MuJoCo WebAssembly experiment. We tested one fixed starting phase, chosen without optimization. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/tools/pen/fixed-phase.csv">All 128 pairs</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/tree/main/tools/pen#what-does-the-release-observation-change">Method</a></figcaption>
+      <p>What does “look” mean here? The simulator supplies <a href="../?view=guide#pen">six numbers</a> in the palm’s coordinate system. Three encode the position of the pen’s center. Three describe the direction of the shaft. Both measurements include noise. The program uses just the encoded height and two components of the direction, enough to estimate how the pen lies across the palm. It never receives an image.</p>
+
+      <h3 id="phase-sweep">What is that one observation worth?</h3>
+      <p>Suppose we take the measurement away. We can still give the hand a fair shot by finding the best place in the cycle to start. The fingers receive a new command every 20 milliseconds. With six commands per pose and eight poses, that gives us 48 starting points. Starting at tick 13 means entering the third pose one tick in. The hand moves immediately.</p>
+      <p>We tried every starting point on the same 128 drops of a 16 mm pen. We kept the poses, contact physics and test for success unchanged. <strong>Tick 13 was the best fixed start, with 61 successes in 128 drops.</strong> With one reading to choose a starting tick for each drop, the hand succeeded 111 times.</p>
+      <figure class="sweep">
+        <div class="sweep-title"><strong>Success by starting tick</strong><span>128 drops per tick</span></div>
+        <div class="phase-chart" hidden>
+          <div class="chart-scale" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+          <div class="chart-grid" role="img" aria-label="Success rates for 48 fixed ticks from 17.19 to 47.66 percent. The measured policy passed 86.72 percent.">
+            <div class="bars"></div>
+            <div class="measured-line"><span>One reading · 86.72%</span></div>
+            <div class="ticks" aria-hidden="true"></div>
+          </div>
+          <label class="scrub"><span class="sr-only">Choose a fixed starting tick</span><input type="range" min="0" max="47" step="1" value="13"></label>
+          <div class="pick"><output></output><button type="button">Best tick</button><a href="../?phase=13&amp;seed=845230#pen">Run tick 13 ↗</a></div>
+        </div>
+        <figcaption>Each bar is one fixed start in our MuJoCo simulation. Select a bar or move the slider to try that timing on drop 845230. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/tools/pen/phase-summary.csv">All 48 scores</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/tools/pen/phase-grid.csv">6,144 trials</a></figcaption>
       </figure>
-      <p>Try <a href="../?seed=845231#pen">drop 845231</a>. The observation advances the cycle by 340 milliseconds and the hand completes 30.74 turns. Switch to <a href="../?seed=845231&amp;phase=fixed#pen">Fixed phase</a> and the pen hits the floor in 0.625 seconds. Now try <a href="../?seed=845241#pen">drop 845241</a>. The observed timing loses the pen. The <a href="../?seed=845241&amp;phase=fixed#pen">fixed timing</a> succeeds. Three of the 128 drops went this way.</p>
-      <p>That reversal suggests a useful next experiment. On a failed catch, slide the same motion forward or backward in time. If the catch starts working, the hand already has a usable motion for that drop. The part worth improving first is the rule that chooses when to start it. A failure count alone cannot tell you that.</p>
+      <p>The fixed start had an advantage here. We picked it on the same drops we used to report its score. So we locked in tick 13 and ran both policies on <strong>1,024 fresh drops</strong>. The hand that looked once succeeded on 477 more drops, a gain of 46.58 percentage points.</p>
+      <figure class="comparison">
+        <div><span>One reading per drop</span><strong>894 / 1,024 · 87.30%</strong></div>
+        <div class="track"><i style="width:87.3046875%"></i></div>
+        <div><span>Fixed at tick 13</span><strong>417 / 1,024 · 40.72%</strong></div>
+        <div class="track fixed"><i style="width:40.72265625%"></i></div>
+        <figcaption>Both policies passed 379 drops. The reading helped on 515 and hurt on 38. Both failed on 92. These are our browser simulations on fresh seeds. The native CPU evaluator agreed on 2,047 of 2,048 outcomes. It credited one more success to the hand that looked. Weng’s 1,024 trials above were a separate experiment. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/tools/pen/validation.csv">Paired outcomes</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/tree/main/tools/pen#what-does-the-release-observation-change">Method</a></figcaption>
+      </figure>
+      <p>Two catches show why a single score hides so much. On <a href="../?seed=845230#pen">drop 845230</a> the program chose tick 36 and completed 30.74 turns. Start at <a href="../?seed=845230&amp;phase=13#pen">tick 13</a> and the pen hits the floor after 1.82 seconds. On <a href="../?seed=845239#pen">drop 845239</a> the program chose tick 36 again and lost the pen in under a second. This time <a href="../?seed=845239&amp;phase=13#pen">tick 13</a> worked.</p>
+      <p>For every one of the 128 original drops, at least one of the 48 starts worked. That includes all 17 drops the policy missed. We only know that after trying them all. Could a better rule pick one of those successful starts from the same noisy reading? We can now ask that question while keeping every finger motion exactly as it is.</p>
 
       <h3>Where feedback earns its keep</h3>
       <p>In the <a href="../#ant">walking experiment</a>, the legs also follow a rhythm. The controller reads the body’s heading and how quickly it is turning, then adjusts the hip targets. The rhythm handles the repeated work of taking a step. Feedback handles the error that would accumulate if each step turned the body a little farther off course.</p>
@@ -95,8 +115,9 @@
 
     <hr>
     <h2>Try the idea here</h2>
-    <p>Our collection treats a digit classifier as a one-decision policy. Give it one point for a correct label and zero otherwise. Average reward is then exactly accuracy. A dynamics model plays a different role. It predicts what follows an input, which can help a controller decide what to do next.</p>
-    <p>Use <strong>Live trace</strong> to inspect an expanded calculation and <strong>Step line</strong> to advance one operation. The browser runs JavaScript implementations, with MuJoCo WebAssembly for the 3D scenes. The original programs, formulas and recordings are linked separately. Weng’s benchmark results and our hand simulations use separate evaluations. The <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/REPRODUCTIONS.md">reproduction notes</a> describe exactly what we ran.</p>
+    <p>Our collection treats a digit classifier as a one-decision policy. Give it one point for a correct label and zero otherwise. Average reward is then exactly accuracy. In the <a href="../#mnist">154-byte MNIST program</a>, the 28 × 28 image supplies 57 features. A second set of 57 numbers, the bytes of a string called <code>key</code>, stays the same for every image. Integer powers turn that string into the ten rows of a scoring matrix. The digit with the lowest score wins.</p>
+    <p>A dynamics model plays a different role. It predicts what follows an input, which can help a controller decide what to do next.</p>
+    <p>Select an instruction in <strong>Live trace</strong> to see its variables and the last value it produced. <strong>Explain</strong> opens all the notes. <strong>Step line</strong> advances one operation. The browser runs JavaScript implementations, with MuJoCo WebAssembly for the 3D scenes. The original programs, formulas and recordings are linked separately. Weng’s benchmark results and our hand simulations use separate evaluations. The <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/REPRODUCTIONS.md">reproduction notes</a> describe exactly what we ran.</p>
     <div class="try"><a href="../#ball">Rotate a sphere</a><a href="../#mnist">Write a digit</a><a href="../#tanks">Follow the water</a></div>
   </article>
 </main>

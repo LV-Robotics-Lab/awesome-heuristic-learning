@@ -38,3 +38,35 @@ article [id]{scroll-margin-top:24px}
 .track i{background:var(--orange);height:100%}
 .fixed i{background:#333733}
 @media(max-width:480px){.hands{gap:10px;font-size:13px}.hands figcaption,.comparison{font-size:14px}.intro .contents{gap:8px 15px}.hands img{border-radius:6px}}
+.sweep{margin:1.6em 0;padding:19px 0;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sweep-title,.pick{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 16px}
+.sweep-title strong{font-size:19px;letter-spacing:-.03em}
+.sweep-title span,.pick button,.pick a{font-size:14px}
+.sweep-title span{color:var(--dim)}
+.phase-chart:not([hidden]){display:grid;grid-template-columns:44px minmax(0,1fr);margin:22px 0 13px}
+.chart-scale,.chart-grid{position:relative;height:clamp(163px,27vw,220px)}
+.chart-scale,.ticks{font-size:12px;color:var(--dim);line-height:1}
+.chart-scale span{position:absolute;right:9px;transform:translateY(-50%)}
+.chart-scale span:nth-child(2){top:50%}.chart-scale span:last-child{top:100%}
+.chart-grid{cursor:crosshair;background:linear-gradient(to bottom,var(--line) 1px,transparent 1px) 0 0/100% 50%;border-bottom:1px solid #999d93}
+.bars{display:grid;grid-template-columns:repeat(48,1fr);align-items:end;gap:clamp(1px,.3vw,4px);height:100%}
+.bars i{display:block;background:#848981;border-radius:2px 2px 0 0}
+.bars .best{background:#242922}
+.bars .picked{background:var(--orange)}
+.measured-line{position:absolute;left:0;right:0;border-top:1.5px dashed #b73a15;color:#ac330f}
+.measured-line span{position:absolute;right:0;top:4px;font-size:14px;line-height:1.2;font-weight:570}
+.ticks span{position:absolute;top:calc(100% + 9px);transform:translateX(-50%)}
+.scrub{margin-top:25px;grid-column:2;display:flex;align-items:center}
+.scrub input{width:100%;margin:0;min-height:31px;accent-color:var(--orange);cursor:ew-resize}
+.pick{grid-column:1/-1;margin:10px 0 5px}
+.pick output{font-weight:610;letter-spacing:-.02em;margin-right:auto}
+.pick button{padding:3px 10px;border-radius:5px;border:1px solid #c5c6bd}
+.pick button:hover{color:#ac330f;border-color:#b73a15}
+.comparison,.sweep{font-size:15px}
+@media(max-width:530px){
+  .sweep-title strong{font-size:17px}.sweep-title span,.measured-line span{font-size:12px}
+  .pick output{width:100%}.pick{justify-content:flex-start;gap:10px 18px}
+  .phase-chart:not([hidden]){grid-template-columns:34px minmax(0,1fr);margin-right:4px}
+  .chart-scale,.ticks{font-size:10px}.comparison,.sweep{font-size:14px}
+}
+@media(max-width:380px){.comparison>div:not(.track){flex-wrap:wrap;font-size:13px}}

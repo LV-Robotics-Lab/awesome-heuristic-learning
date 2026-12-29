@@ -1,4 +1,4 @@
-import {sineInference, lines as sineLines} from './sine.js';
+import {sineInference, sineLines} from './sine.js?v=notes1';
 
 // NumPy semantics for the 154 and 147 byte programs. The remote file is data,
 // never a script. Only the packed weights are used for inference.
@@ -112,7 +112,7 @@ function powers(key) {
 }
 
 export function linesFor(program) {
-  if (program.size === 130) return sineLines;
+  if (program.size === 130) return sineLines(program.key);
   return [
     'X = image.reshape(28, 28)',
     'd1 = gradient(X)',
@@ -120,6 +120,7 @@ export function linesFor(program) {
     'Z = X * d2',
     'A = fft.irfftn(Z).T',
     program.size === 154 ? 'f = A[:, :3].flat[:57]' : 'f = A[:3, :3].flat[:]',
+    'key = b"' + String.fromCharCode(...program.key) + '"',
     'W = [*key] ** c_[11:21]',
     'scores = W @ f',
     'p = argmin(scores)'
@@ -143,10 +144,12 @@ export function* infer(state, program, pixels) {
   yield {line: 4, value: '54 × 28 × 2 × 3'};
   state.features = patch.slice(0, program.key.length);
   yield {line: 5, value: 'f[0] ' + state.features[0].toFixed(2)};
-  state.w = powers(program.key);
-  yield {line: 6, value: '10 × ' + program.key.length + ' · int64'};
+  const key = program.key;
+  yield {line: 6, value: key.length + ' B · key[0] = ' + key[0]};
+  state.w = powers(key);
+  yield {line: 7, value: '10 × ' + program.key.length + ' · int64'};
   state.scores = state.w.map(row => row.reduce((s, v, i) => s + v * state.features[i], 0));
-  yield {line: 7, value: 'min ' + Math.min(...state.scores).toExponential(3)};
+  yield {line: 8, value: 'min ' + Math.min(...state.scores).toExponential(3)};
   state.prediction = state.scores.indexOf(Math.min(...state.scores));
-  yield {line: 8, value: 'p = ' + state.prediction};
+  yield {line: 9, value: 'p = ' + state.prediction};
 }

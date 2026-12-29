@@ -47,11 +47,12 @@ export async function load({mj, zh, signal}) {
     const weights = new Float64Array(63);
     const u = new Float64Array(21);
     const dt = model.opt.timestep;
-    let turns, rate;
+    let turns, rate, wave;
     function reset() {
       mj.mj_resetData(model, data);
       mj.mj_forward(model, data);
       turns = rate = 0;
+      wave = null;
     }
     function* tick() {
       const t = 8 * data.time;
@@ -82,6 +83,8 @@ export async function load({mj, zh, signal}) {
 
       const ctrl = data.ctrl;
       for (let j = 0; j < 21; j++) ctrl[j] = .5 + u[j] * 3e-20;
+      // The graph follows the actual actuator update, even when paused mid-tick.
+      wave = {angle:t, ctrl:ctrl.slice()};
       yield {line: 5, value: 'ctrl[0] ' + ctrl[0].toFixed(4)};
 
       mj.mj_step(model, data);
@@ -101,7 +104,7 @@ export async function load({mj, zh, signal}) {
     }
     const camera = {target: [-.085, .006, .019], eye: [.135, .16, .25]};
     reset();
-    return {model, data, raw, lines, source, tick, reset, readout, camera};
+    return {model, data, raw, lines, source, tick, reset, readout, camera, waveState:()=>wave};
   } catch (error) {
     data?.delete();
     model.delete();

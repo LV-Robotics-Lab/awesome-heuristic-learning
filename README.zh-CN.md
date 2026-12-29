@@ -26,7 +26,7 @@
 
 ## 机器人控制
 
-- **[Unitree Dex5-S · 灵巧手转笔](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree)** – 落笔时观测一次，选出第一个手势。之后每 960 毫秒循环八个手势。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#pen) · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#notes-pen) · [方法](https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree) · [任务](https://github.com/Trinkle23897/beating-neural-nets/blob/main/prompts/unitree/TASK.md) · [原帖](https://x.com/Trinkle23897/status/2137789994047852852)
+- **[Unitree Dex5-S · 灵巧手转笔](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree)** – 根据落笔时的高度和朝向选定起始拍，之后每 960 毫秒循环八个手势。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#pen) · [48 个起点对照](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zhessay/#phase-sweep) · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#notes-pen) · [方法](https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree) · [任务](https://github.com/Trinkle23897/beating-neural-nets/blob/main/prompts/unitree/TASK.md) · [原帖](https://x.com/Trinkle23897/status/2137789994047852852)
 - **[BrainCo Revo3 · 掌内转球](https://github.com/DavidLXu/revo3-heuristic-learning)** – 共享的正弦波配合相位偏移驱动 21 个关节，每个关节的权重编码为一个字节。 <sub>Lixin Xu · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#ball) · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#notes-ball) · [控制循环](https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/minimal.py) · [原帖](https://x.com/davidxulixin/status/2137312305897746728)
 - **[MuJoCo 四足行走](https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/mujoco/ant)** – 先由步态程序给出候选动作，再通过短时域规划测试修正量，决定仿真四足机器人的下一步。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#ant) · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#notes-ant) · [原文](https://trinkle23897.github.io/learning-beyond-gradients/)
 - **[EnvPool 启发式策略](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py)** – 面向 Atari 和 MuJoCo 的分任务策略。可对照源码与 11 项 MuJoCo 任务在配对初始条件下的回报。 <sub>EnvPool · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#envpool) · [Atari](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py) · [评测](https://github.com/Trinkle23897/beating-neural-nets/blob/main/results/mujoco11.csv)
@@ -34,7 +34,7 @@
 - **[Code as Policies](https://code-as-policies.github.io/)** – 语言模型组合感知和运动接口，写出生成路径点或根据观测做反馈控制的 Python 程序。 <sub>Liang et al. · 2022</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#cap) · [论文](https://arxiv.org/abs/2209.07753) · [笔记本](https://github.com/google-research/google-research/blob/master/code_as_policies/Interactive_Demo.ipynb)
 - **[Deep Symbolic Policy](https://proceedings.mlr.press/v139/landajuela21a.html)** – 循环神经网络搜索适合控制的数学表达式，得到的公式将观测直接映射到动作。 <sub>Landajuela et al. · 2021</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh#dsp) · [代码](https://github.com/dso-org/deep-symbolic-optimization)
 
-两段灵巧手演示都在 MuJoCo 中运行。字节数包括控制代码和编码权重，场景与仿真器另计。
+两段灵巧手演示都在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。
 
 ## 图像识别
 

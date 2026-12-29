@@ -1,5 +1,5 @@
 import {referenceFile} from '../reference.js';
-import {parsePrograms, infer, linesFor, source, revision} from './engine.js';
+import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=notes1';
 
 const ink = '#f1f2ec', soft = '#b6bcb7', accent = '#ff6538', grid = '#363c39';
 const mono = 'ui-monospace, "SFMono-Regular", Consolas, monospace';
@@ -248,6 +248,7 @@ export async function load({view, zh, signal, restart}) {
   const resize = new ResizeObserver(() => { mark(); draw(); });
   resize.observe(canvas);
   const api = {
+    get key() { return programs[variant].key; },
     lines: linesFor(programs[variant]), raw: programs[variant].raw, source, tick, reset, draw, dt: 1.32,
     time: () => (hand ? tr('Handwriting', '手写') : '#' + current().index) + ' · ' + (variant === 2 ? 'Jelly' : 'NumPy') + ' ' + programs[variant].size + ' B',
     readout: () => [

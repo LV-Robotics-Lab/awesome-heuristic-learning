@@ -1,18 +1,23 @@
 // Mathematical reimplementation of the 130-byte Jelly classifier by
 // aiusecaneverything. See the pinned benchmark in tools/compact/README.md.
 // Uses the code-page values of the 64 bytes in the Jelly string.
-export const lines = [
-  'X = image.reshape(28, 28)',
-  'r = (arange(28) - 14) / 3',
-  'shift = floor((r @ X @ r) * r / X.sum())',
-  'Y = rotate_rows_left(X, shift)',
-  'dx, dy = two_pixel_edges(Y)',
-  'A = jelly_products(dx, dy)',
-  'f = sine_projection(A)[:64]',
-  'W = sin(integer_powers(key, 1, 10))',
-  'scores = W @ f',
-  'p = argmax(scores)'
-];
+export function sineLines(key) {
+  // Show the exact bytes without reinterpreting the Jelly string as UTF-8.
+  const hex = Array.from(key, n => n.toString(16).padStart(2, '0')).join('');
+  return [
+    'X = image.reshape(28, 28)',
+    'r = (arange(28) - 14) / 3',
+    'shift = floor((r @ X @ r) * r / X.sum())',
+    'Y = rotate_rows_left(X, shift)',
+    'dx, dy = two_pixel_edges(Y)',
+    'A = jelly_products(dx, dy)',
+    'f = sine_projection(A)[:64]',
+    'key = bytes.fromhex("' + hex + '")',
+    'W = sin(integer_powers(key, 1, 10))',
+    'scores = W @ f',
+    'p = argmax(scores)'
+  ];
+}
 
 function shiftRows(X, shifts) {
   const Y = new Uint8Array(784);
@@ -89,11 +94,12 @@ export function* sineInference(s, key, pixels) {
   yield {line: 5, value: 'dx² · dx·dy · dy²'};
   s.features = project(fields);
   yield {line: 6, value: 'f[0] ' + s.features[0].toFixed(1)};
+  yield {line: 7, value: key.length + ' B · key[0] = ' + key[0]};
   const W = Array.from({length: 10}, (_, i) =>
     Float64Array.from(key, byte => Math.sin(Number(BigInt(byte) ** BigInt(i + 1)))));
-  yield {line: 7, value: '10 × 64'};
+  yield {line: 8, value: '10 × 64'};
   s.scores = W.map(row => row.reduce((sum, v, i) => sum + v * s.features[i], 0));
-  yield {line: 8, value: 'max ' + Math.max(...s.scores).toExponential(3)};
+  yield {line: 9, value: 'max ' + Math.max(...s.scores).toExponential(3)};
   s.prediction = s.scores.indexOf(Math.max(...s.scores));
-  yield {line: 9, value: 'p = ' + s.prediction};
+  yield {line: 10, value: 'p = ' + s.prediction};
 }
