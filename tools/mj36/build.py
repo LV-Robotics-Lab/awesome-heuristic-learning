@@ -35,7 +35,7 @@ def build(cc, engine, libccd, folder):
     (folder/'ccd/config.h').write_text('#define CCD_DOUBLE\n')
     objects = []
     for src in [*sorted(folder.glob('mj/src/engine/*.c')), *sorted(folder.glob('ccd/src/*.c')),
-                HERE/'world.c', HERE/'trig.c']:
+                HERE/'world.c', HERE/'trig.c', HERE/'plan.c']:
         obj = folder/(src.stem + '.o')
         assert obj not in objects
         # Native Apple arm64 builds contract multiplies inside expressions.
@@ -48,11 +48,32 @@ def build(cc, engine, libccd, folder):
         sp.run([cc, '-O3', '-ffp-contract=off', '-c', '-x', 'ir', '-', '-o', obj],
                check=True, input=ir.replace(b'llvm.fmuladd.', b'llvm.fma.'), cwd=folder)
         objects.append(obj)
+    alternate=objects.pop()
+    assert alternate.stem=='plan'
     result = folder/'engine.wasm'
     sp.run([cc, '-O3', *objects, '-mexec-model=reactor', '-Wl,--allow-undefined',
             '-Wl,-z,stack-size=2097152', '-Wl,--initial-memory=33554432', '-Wl,--strip-all',
             '-Wl,--wrap=sin,--wrap=cos', '-o', result], check=True)
     write('engine.bin', result.read_bytes())
+    # The planning module also accepts mjSTATE_FULLPHYSICS for an isolated
+    # batch of five substeps. Its drawing world uses the unmodified engine.
+    # A trial action can carry a hinge beyond the ordinary gait's range.
+    # Use quadrant reduction for these imagined positions.
+    wide = folder/'wide.o'
+    sp.run([cc, '-std=c11', '-O3', '-ffp-contract=off', '-DMJ_WIDE_HINGES',
+            '-fvisibility=hidden', '-c', HERE/'trig.c', '-o', wide], check=True)
+    objects[objects.index(folder/'trig.o')] = wide
+    objects[objects.index(folder/'world.o')] = alternate
+    sp.run([cc, '-O3', *objects, '-mexec-model=reactor', '-Wl,--allow-undefined',
+            '-Wl,-z,stack-size=2097152', '-Wl,--initial-memory=33554432', '-Wl,--strip-all',
+            '-Wl,--wrap=sin,--wrap=cos', '-o', result], check=True)
+    write('plan.bin', result.read_bytes())
+    fused = HERE.parent/'mj315/fused.c'
+    sp.run([cc, '-O3', *objects, fused, '-msimd128', '-mrelaxed-simd', '-Wl,--wrap=fma',
+            '-mexec-model=reactor', '-Wl,--allow-undefined',
+            '-Wl,-z,stack-size=2097152', '-Wl,--initial-memory=33554432', '-Wl,--strip-all',
+            '-Wl,--wrap=sin,--wrap=cos', '-o', result], check=True)
+    write('fused.bin', result.read_bytes())
 
 
 def model(file, dst):

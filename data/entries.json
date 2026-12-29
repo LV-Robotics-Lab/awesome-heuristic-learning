@@ -496,8 +496,8 @@
     "author": "EnvPool",
     "year": 2026,
     "summary": [
-      "Run six MuJoCo controllers on 256 starts each. In HalfCheetah, switch between two gaits on the same five starts and compare their returns.",
-      "在作者评测的 256 个起点上运行六种 MuJoCo 控制器。另有 HalfCheetah 的五个相同起点，可以切换两套步态并对比得分。"
+      "Run six MuJoCo controllers on 256 starts each. In HalfCheetah, compare two gaits and a tree search planner on five identical starts.",
+      "在作者评测的 256 个起点上运行六种 MuJoCo 控制器。还可以在 HalfCheetah 的五个相同起点上，比较两套步态和树搜索规划器的表现。"
     ],
     "links": {
       "Control": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",

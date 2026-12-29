@@ -48,7 +48,7 @@ function frame(extra={}){
   postMessage({...extra,...task.detail?.(),...runner.state(),...detail,pos,rot,xy:task.camera?.planar?[renderState.qpos[0],0]:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
 }
 async function start({id,zh,seed,fixed,options}){
-  const mod=await import('./'+id+'/index.js?v=revo');
+  const mod=await import('./'+id+'/index.js?v=tree');
   mj=id==='ball'?null:await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
@@ -74,7 +74,7 @@ self.onmessage=({data:m})=>{
         runner.dwell+=m.seconds;
         if(runner.dwell>=.7){runner.dwell=0;task.stepAction(runner)}
       }else if(task.limitAdvance&&m.mode!=='trace'){
-        // Planning a single 50 ms step already requires 4,800 simulated steps.
+        // A single MPC decision already simulates thousands of physics steps.
         // Never queue a burst of decisions to catch up with wall time.
         runner.advance(Math.min(m.seconds,runner.dt/Number(m.mode)),m.mode);
       }else runner.advance(m.seconds,m.mode);

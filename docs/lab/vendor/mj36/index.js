@@ -4,6 +4,8 @@ import {verified} from '../../upstream.js';
 
 const assets={
   engine:'f8d94a26c8365350693a015f1017ac8495059b66f7e4557f4b416635095b9f8c',
+  plan:'ea3b1c3054d4b8ead7d310bd6b098dc5f16a5ca8fd149c2bb58ea7473bc8108b',
+  fused:'f2fa7f2d77c7762505c52a3f76fbb5e02c30da69a6c754853c7a6e1d0f6e2634',
   ant:'3b9409d382ce7f22507721d43af74533e4434ba0f45629879792a3cbca2ea147',
   cheetah:'ede3f1d183fd959d53ae32a562664b3b17f1603b85da7b64d727ecbb82067c3f'
 };
@@ -17,6 +19,14 @@ async function binary(key,signal){
 export async function engine(scene,signal){
   const [wasm,model]=await Promise.all([binary('engine',signal),binary(scene,signal)]);
   return instantiate(wasm,model);
+}
+export async function planningWorld(signal,accelerate=true){
+  const {nativeFMA}=await import('../fma.js');
+  const kind=accelerate&&nativeFMA()?'fused':'plan';
+  const [code,model]=await Promise.all([binary(kind,signal),binary('cheetah',signal)]);
+  const data=instantiate(code,model);
+  if(kind==='fused'&&!nativeFMA(data.probe))return planningWorld(signal,false);
+  return data;
 }
 export function instantiate(wasm,model){
   const mod=new WebAssembly.Module(wasm),imports={};
@@ -36,8 +46,8 @@ export function instantiate(wasm,model){
   return {
     qpos:view('qpos',e.nq()),qvel:view('qvel',e.nv()),ctrl:view('ctrl',e.nu()),
     xpos:view('xpos',3*e.nbody()),cfrc_ext:view('cfrc_ext',6*e.nbody()),
-    math:{sin:e.phase_sin,cos:e.phase_cos,asin:e.pitch_angle,atan2:e.tilt_angle},
+    math:{fma:e.dot_update,sin:e.phase_sin,cos:e.phase_cos,asin:e.pitch_angle,atan2:e.tilt_angle},
     get time(){return e.time()},
-    reset:e.reset,forward:e.forward,step:e.step,post:e.post
+    reset:e.reset,forward:e.forward,step:e.step,post:e.post,imagine:e.imagine,probe:e.probe
   };
 }

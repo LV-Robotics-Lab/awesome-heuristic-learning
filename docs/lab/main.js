@@ -1,5 +1,5 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=editions';
-import {sceneMenu} from './envpool/controls.js?v=joint';
+import {sceneMenu} from './envpool/controls.js?v=tree';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=texture';
 import {annotations} from './inspect.js?v=revo';
@@ -202,10 +202,10 @@ function choose(id,scroll=false,restore=null){
     (id==='ball'?'<label class="pen-grip duration"><select aria-label="'+tr('Simulation duration','仿真时长')+'">'+
       '<option value="10">'+tr('10 s · Original script','10 秒 · 原脚本')+'</option>'+
       '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option></select>'+svg('down')+'</label>':'')+
-    (id==='ball'||pool&&pool.scene!=='ant'?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (id==='ball'||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
-    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
+    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
     '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="guide">'+tr('Explain','讲解')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
     '<div class="scrollcode"><div class="guide-text" hidden></div><div class="listing"></div><pre class="compact" hidden></pre></div>'+
     '<div class="watch"><span></span><output></output><button class="hint">'+tr('Select a line to explain','点击代码查看注释')+'</button></div></div>'+
@@ -450,7 +450,7 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       const studio=import('./studio.js?v=stride');
-      worker=new Worker(new URL('./worker.js?v=revo',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=tree',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -470,7 +470,7 @@ function choose(id,scroll=false,restore=null){
           if(s.finished)buttons();
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg,trial:pool.trial}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg,staged:pool.staged,trial:pool.trial}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'texture':id==='classic'?'contact':id==='tanks'?'rk4':id==='commands'?'list':'elbow'));
       if(ticket!==session)return;
@@ -565,7 +565,7 @@ function choose(id,scroll=false,restore=null){
       if(control==='ant'||control==='double')url.searchParams.delete('control');
       else url.searchParams.set('control',control);
       if(control==='gait'&&method?.startsWith('gait-'))url.searchParams.set('policy',method);
-      else if(control==='cheetah'&&method==='cpg')url.searchParams.set('policy','cpg');
+      else if(control==='cheetah'&&['cpg','staged'].includes(method))url.searchParams.set('policy',method);
       else url.searchParams.delete('policy');
       if(next==='ant'||(control==='cheetah')!==(pool.scene==='cheetah'))url.searchParams.delete('seed');
       if(next!=='ant')url.searchParams.delete('episode');

@@ -1,0 +1,32 @@
+[
+  {
+    "seed": 100,
+    "steps": 1000,
+    "score": 12041.189857475818,
+    "sha256": "355fae0886b60a210dce7f72d1db8a2486c9a22aea004f18b4dd957a31c8527a"
+  },
+  {
+    "seed": 101,
+    "steps": 1000,
+    "score": 11735.02927325886,
+    "sha256": "7266e1d65ffd4172ae9848177f681512d49854777b40b6c584ac6ebbd1011057"
+  },
+  {
+    "seed": 102,
+    "steps": 1000,
+    "score": 11854.710591778263,
+    "sha256": "33cd2210c58ec8b31a6ce8db7d1a9ac980a66144e070fffcefa67d5eca0f5ec5"
+  },
+  {
+    "seed": 103,
+    "steps": 1000,
+    "score": 11767.164473961016,
+    "sha256": "8bee04ba7b1621989fa0dcf0affa58a42c68d546611e5899231e90ebe62d868b"
+  },
+  {
+    "seed": 104,
+    "steps": 1000,
+    "score": 11785.373052623192,
+    "sha256": "b4cf52b3142fd672bab08ee4db2dc170ea2c19f9d71dea60012faf879ef55084"
+  }
+]

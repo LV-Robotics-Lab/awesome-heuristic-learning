@@ -178,25 +178,28 @@ function describe(t,cpg,raw){
     ['a = recover_if_needed(tanh(u), obs)',t('Bound the commands with tanh. When the body is too low and slow or has flipped, use a recovery motion.','用 tanh 限制指令。如果躯干过低且速度不足，或已翻转，切换为恢复动作。')]
   ];
   guide.push(
-    ['d.ctrl[:] = float32(a)',t('Both controllers send six single-precision commands to the same MuJoCo model.','两套策略都向同一个 MuJoCo 模型发送六个单精度指令。')],
+    ['d.ctrl[:] = float32(a)',t('Each controller sends six single-precision commands to the same MuJoCo model.','每套策略都向同一个 MuJoCo 模型发送六个单精度指令。')],
     ['vx = advance_and_measure(d, 5)',t('Simulate five 10 ms physics steps. Divide the change in position by 0.05 s.','仿真五步，每步 10 毫秒。用前进距离除以 0.05 秒得到这段时间的平均速度。')],
     ['reward = vx - .1 * sum(a**2)',t('The return sums 1,000 rewards. Fast forward motion earns points and large commands cost points.','全局累计 1,000 次奖励。向前跑得越快得分越高，驱动指令越大扣分越多。')]
   );
   return {lines:guide.map(v=>v[0]),guide:{title,summary,notes:guide.map(v=>v[1])}};
 }
 
-export async function cheetah({mj,signal,t,cpg,file}){
-  const {engine}=await import('../vendor/mj36/index.js?v=joint');
-  const [data,xml,starts,raw]=await Promise.all([engine('cheetah',signal),file('cheetah.xml.txt'),
-    file('cheetah.json').then(JSON.parse),cpg?null:file('cheetah.py.txt')]);
+export async function cheetah({mj,signal,t,cpg,staged,file}){
+  const {engine,planningWorld}=await import('../vendor/mj36/index.js?v=tree');
+  const [data,xml,starts,raw,plan]=await Promise.all([engine('cheetah',signal),file('cheetah.xml.txt'),
+    file('cheetah.json').then(JSON.parse),cpg||staged?null:file('cheetah.py.txt'),
+    staged?Promise.all([import('./tree.js?v=tree'),file('planner.json').then(JSON.parse),planningWorld(signal)]):null]);
   const model=mj.MjModel.from_xml_string(xml); // geometry for display only
-  const sim=race(data,starts,cpg);
-  const sourceSpec=cpg?{repo:'Trinkle23897/beating-neural-nets',sha:'e474aa969ba603e232554e2f2ac97b1f5824fb5d',
+  const sim=staged?plan[0].tree(data,starts,plan[1],plan[2]):race(data,starts,cpg);
+  const sourceSpec=staged?{repo:'Trinkle23897/learning-beyond-gradients',sha:'7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15',
+    path:'mujoco/halfcheetah/heuristic_halfcheetah_v5.py',excerpt:[[38,38],[198,269],[301,315],[374,443],[462,480],[501,586],[611,679],[722,748]],
+    file:'lbg_halfcheetah.py.txt',digest:'b46cfd59a7cd0770229e98dd16e37db8fe2a3168dda97b4d83e7a1bfcae29fa5'}:cpg?{repo:'Trinkle23897/beating-neural-nets',sha:'e474aa969ba603e232554e2f2ac97b1f5824fb5d',
     path:'env/lbg_halfcheetah.py',excerpt:[[38,38],[198,234],[257,258],[261,261],[301,315],[374,408]],
     file:'lbg_halfcheetah.py.txt',digest:'b46cfd59a7cd0770229e98dd16e37db8fe2a3168dda97b4d83e7a1bfcae29fa5'}:null;
-  const source=cpg?'https://github.com/'+sourceSpec.repo+'/blob/'+sourceSpec.sha+'/'+sourceSpec.path+'#L374-L408':
+  const source=sourceSpec?'https://github.com/'+sourceSpec.repo+'/blob/'+sourceSpec.sha+'/'+sourceSpec.path+(staged?'#L611-L679':'#L374-L408'):
     'https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/mujoco/gym/heuristic.py#L683-L804';
-  return {...sim,...describe(t,cpg,starts.raw),model,raw,sourceSpec,source,
+  return {...sim,...(staged?plan[0].explainTree(t):describe(t,cpg,starts.raw)),model,raw,sourceSpec,source,
     camera:{target:[.1,0,.55],eye:[.65,-2.65,.98],fit:1.17,follow:true,scene:'cheetah',planar:true},
     readout:()=>[[t('Position x','水平位置'),data.qpos[0].toFixed(2)+' m'],
       [t('Return','累计奖励'),sim.metrics().score.toFixed(4)]]};

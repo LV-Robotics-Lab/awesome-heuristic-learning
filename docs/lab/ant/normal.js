@@ -5,10 +5,11 @@ const A=(2549297995355413924n<<64n)+4865540595714422341n;
 const C=141594020766391051164819261345714058667n;
 const first=287820662789174611121686965811335717241n;
 const edge=3.6541528853610088;
-export function noise(){
-  let state=first;
+export function noise(start=first,increment=C){
+  let state=BigInt(start);
+  const inc=BigInt(increment);
   function next(){
-    state=BigInt.asUintN(128,state*A+C);
+    state=BigInt.asUintN(128,state*A+inc);
     const z=BigInt.asUintN(64,(state>>64n)^state);
     const turn=state>>122n;
     return BigInt.asUintN(64,(z>>turn)|(z<<(64n-turn)));

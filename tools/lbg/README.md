@@ -92,9 +92,9 @@ For a shorter check, replace `all` with one or more trial names from [the record
 | ViZDoom D1 | 10 episodes | Mean 0.9441 |
 | ViZDoom D3 | 10 episodes | Mean 557 |
 | Ant, MPC | Five resets with seed 0 | Mean 6,005.521 |
-| HalfCheetah, staged MPC | 100–104 | Mean 11,628.005 |
+| [HalfCheetah, staged MPC](../mj36/README.md#staged-tree-mpc) | 100–104 | Mean 11,836.693 with MuJoCo 3.6.0 |
 
-The Montezuma program plays 86 macros from one initial state. The RAM policies get privileged observations. The ViZDoom policies read pixels. All four Breakout score and step pairs match the appendix. All ten D3 returns match the original individual scores. Ant matches the reported summary at its printed precision. HalfCheetah falls short of the reported 11,836.693. The [browser Ant](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ant) demonstrates the earlier rhythmic policy. The original recording shows the MPC run.
+The Montezuma program plays 86 macros from one initial state. The RAM policies get privileged observations. The ViZDoom policies read pixels. All four Breakout score and step pairs match the appendix. All ten D3 returns match the original individual scores. Ant matches the reported summary at its printed precision. The [HalfCheetah planner](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=cheetah&policy=staged&seed=101#envpool) reproduced the reported 11,836.693 with MuJoCo 3.6.0 and NumPy 2.2.6. A run with MuJoCo 3.15.0 and NumPy 1.26.4 gave 11,628.005. The [Ant demo](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ant) starts with MPC and offers ten earlier controllers in the same menu.
 
 ### Ant planning
 

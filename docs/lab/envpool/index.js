@@ -23,8 +23,8 @@ export async function load({mj,zh,signal,options}){
     return r.text();
   }
   if(options?.scene==='cheetah'){
-    const {cheetah}=await import('./cheetah.js?v=joint');
-    return cheetah({mj,signal,t,cpg:options.cpg,file});
+    const {cheetah}=await import('./cheetah.js?v=tree');
+    return cheetah({mj,signal,t,cpg:options.cpg,staged:options.staged,file});
   }
   const [xml,starts,raw]=await Promise.all([
     file(key==='double'?'scene.xml.txt':key+'.xml.txt'),file(key+'.json'),file(key+'.py.txt')

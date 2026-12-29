@@ -4,6 +4,7 @@ import {START,configs} from './simulation.js?v=stand';
 export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
   const scene=id==='ant'?(key==='gait'?'gait':'ant'):key==='cheetah'||Object.hasOwn(configs,key)?key:'double';
+  const staged=scene==='cheetah'&&search.get('policy')==='staged';
   const cpg=scene==='cheetah'&&search.get('policy')==='cpg';
   // Numbers refer to log lines. Records 2 and 12 repeat 1 and 10.
   const history=[
@@ -26,8 +27,10 @@ export function sceneMenu(id,search,t,svg){
     reach:t('Reacher','机械臂触点'),swim:t('Swimmer','游泳机器人'),ant:t('Ant','四足机器人'),cheetah:'HalfCheetah'
   };
   const notes={
-    cheetah:t('Try both controllers on the same seed. Each has 50 seconds to cover ground using six motors. The score rewards forward speed and charges for effort.',
-      '固定种子，比较两种控制器。机器人有 50 秒，用六个驱动器向前跑。速度越快得分越高，动作幅度越大扣分越多。'),
+    cheetah:staged?t('Before each 50 ms step, the robot scores 509 moves and 1,000 continuations in a second simulator. A full run can take several minutes. Switch to Gallop to compare the same start.',
+      '每走 50 毫秒，机器人先在另一个仿真器里试算 509 个动作和 1,000 个后续选择。完整运行需要几分钟。可切换到奔跑策略，对比同一起点。'):
+      t('Compare three controllers on the same start. Each has 50 seconds to run. Forward speed earns points and strong motor commands cost points.',
+      '固定起点，比较三种控制器。每局仿真 50 秒。速度越快得分越高，动作幅度越大扣分越多。'),
     stand:t('Watch the robot roll up, plant its feet and balance. At the end the torso must be above 1.05 m and upright. All 256 outcomes match. One published return differs by 0.000031.',
       '观察机器人如何卷身、蹬腿，再交替支撑。结束时躯干要高于 1.05 米且保持直立。256 局站立判定全部一致，1 局累计奖励与原表相差约 0.000031。'),
     humanoid:t('The runner uses its height, tilt and joint motion to balance each stride. Try seed 60040211 to see it fall. Orange marks the right limbs and five-metre intervals.',
@@ -46,8 +49,8 @@ export function sceneMenu(id,search,t,svg){
     '<optgroup label="'+t('Compare policies','对比策略')+'">'+opt('ant')+opt('cheetah')+'</optgroup></select>'+svg('down')+'</label>';
   const gaitId=n=>n===10?'gait':'gait-'+n;
   const policies=id==='ant'?[['ant','MPC'],...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
-    scene==='cheetah'?[['gallop',t('Gallop','奔跑')],['cpg','PD–CPG']]:null;
-  const active=id==='ant'?(scene==='gait'?gaitId(trial):scene):cpg?'cpg':'gallop';
+    scene==='cheetah'?[['gallop',t('Gallop','奔跑')],['cpg','PD–CPG'],['staged',t('Tree MPC','树搜索 MPC')]]:null;
+  const active=id==='ant'?(scene==='gait'?gaitId(trial):scene):staged?'staged':cpg?'cpg':'gallop';
   const policy=policies?'<label class="pool-policy"><select aria-label="'+t('Controller','控制器')+'">'+policies.map(([value,title])=>
     '<option value="'+value+'"'+(value===active?' selected':'')+'>'+title+'</option>').join('')+'</select>'+svg('down')+'</label>':'';
   const first=scene==='cheetah'?100:START;
@@ -61,5 +64,5 @@ export function sceneMenu(id,search,t,svg){
     [1,2,3,4,5].map(i=>'<option value="'+i+'"'+(i===reset?' selected':'')+'>'+i+'</option>').join('')+
     '</select>'+svg('down')+'</label>';
   const head=selector+policy+(id==='ant'?episode:seeds+push);
-  return {scene,head,cpg,trial,note:notes[scene]};
+  return {scene,head,cpg,staged,trial,note:notes[scene]};
 }
