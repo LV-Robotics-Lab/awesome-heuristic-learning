@@ -33,4 +33,4 @@ createServer(async (req,res) => {
     if(req.method==='HEAD')return res.end();
     createReadStream(file,{start,end:stop}).on('error',()=>res.destroy()).pipe(res);
   } catch {end(404)}
-}).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port+'/?lang=zh'));
+}).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port+'/'));

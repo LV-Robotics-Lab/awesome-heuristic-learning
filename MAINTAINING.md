@@ -1,12 +1,14 @@
 # Maintaining the collection
 
-[Live site](https://borisguo6.github.io/awesome-heuristic-policy/) · [中文网页](https://borisguo6.github.io/awesome-heuristic-policy/?lang=zh) · [Submission guide](CONTRIBUTING.md)
+[Live site](https://lv-robotics-lab.github.io/awesome-heuristic-policy/) · [中文网页](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh) · [Submission guide](CONTRIBUTING.md)
 
 ## Preview and publish
 
 Run `node tools/preview.mjs` in the repository root and open [the preview](http://127.0.0.1:4176/). You can also open `docs/index.html` directly. The page defaults to English. Use `?lang=zh` to open the Chinese version and add a fragment such as `#mnist` for a specific example.
 
-GitHub Pages serves the static files in `docs/` on the `main` branch. Run `python3 tools/build.py` after changing the inputs. It uses the Python standard library to generate both Markdown files, the four README illustrations, the browser catalog and the font stylesheet.
+Run `python3 tools/build.py` after changing the inputs. It uses the Python standard library to generate both Markdown files, the four README illustrations, the browser catalog and the font stylesheet.
+
+GitHub Pages publishes the tracked files in `docs/` from the `main` branch of [LV-Robotics-Lab/awesome-heuristic-policy](https://github.com/LV-Robotics-Lab/awesome-heuristic-policy). Include the generated files with each update. Keep local media out of the public repository.
 
 ## Data and media
 

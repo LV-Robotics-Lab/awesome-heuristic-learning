@@ -1,6 +1,6 @@
 """Render the bilingual Awesome List from the site catalog."""
-ROOT_URL = 'https://github.com/BorisGuo6/awesome-heuristic-policy'
-SITE = 'https://borisguo6.github.io/awesome-heuristic-policy/'
+ROOT_URL = 'https://github.com/LV-Robotics-Lab/awesome-heuristic-policy'
+SITE = 'https://lv-robotics-lab.github.io/awesome-heuristic-policy/'
 SUGGEST = ROOT_URL + '/issues/new?template=suggest.yml'
 GROUPS = {
     'essays': ('Start here', '从这里读起'),

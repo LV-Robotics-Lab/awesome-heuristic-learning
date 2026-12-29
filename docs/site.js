@@ -8,9 +8,13 @@ let category='all';
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
 const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Discovery','算法发现'],essays:['Essays','文章'],video:['With video','有视频']};
 const labels={Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文'};
-const paths={link:'M5 19 19 5M6 5h13v13',play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
+const paths={play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
-const external=(link,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+link+'">'+name+icon('link')+'</a>';
+function localizedLink(url,label){
+  if(zh||label==='中文'||!url.startsWith('https://trinkle23897.github.io/beating-neural-nets/'))return url;
+  return url.replace('#zh','#en');
+}
+const external=(link,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+localizedLink(link,name)+'">'+name+'</a>';
 const heading=e=>e.name[+zh];
 const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -42,7 +46,7 @@ function gallery(){
     const caption=[tr('Unitree Dex5-S','Unitree Dex5-S'),tr('BrainCo Revo3','BrainCo Revo3'),tr('Three classifiers','三个识别程序'),tr('State prediction','状态预测')][i];
     const metric=isPlot?tr('80 B weights','80 B 参数'):e.size;
     return '<button data-open="'+e.id+'" class="card" aria-label="'+tr('Open ','查看')+heading(e)+'">'+
-    '<span class="image '+e.cover+'">'+picture+'<span class="figure-no">0'+(i+1)+'</span><span class="round">'+icon(isPlot?'expand':'play')+'</span></span>'+
+    '<span class="image '+e.cover+'">'+picture+'<span class="round">'+icon(isPlot?'expand':'play')+'</span></span>'+
     '<span class="card-info"><strong>'+heading(e)+'</strong><span>'+caption+'<i></i><code>'+metric+'</code></span></span></button>'
   }).join('');
   $$('.digit-grid canvas').forEach(c=>drawDigit(c,samples[+c.dataset.digit],[2,5,6].includes(+c.dataset.digit)));
@@ -122,7 +126,7 @@ function setPlayer(e,k,autoplay=true){
   const m=media[k], isClip=m.kind==='video', isPlot=m.kind==='plot', url=localMedia?'media/'+m.file:m.url;
   $$('.choices button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.media===k));
   const stage=$('#player');
-  const original=localMedia?'<a class="save" href="'+url+'" download>'+tr('Original','原文件')+' ↓</a>':
+  const original=localMedia?'<a class="save" href="'+url+'" download>'+tr('Original','原文件')+'</a>':
     isPlot?'':external(url,tr('Original','原文件'));
   stage.innerHTML=(isClip?'<video playsinline controls preload="none" muted></video>':'<img alt="'+(isPlot?tr('Measured and predicted tank output voltage','水箱输出电压实测值与预测值'):heading(e))+'">')+
     '<div class="caption"><span>'+(isPlot?tr('Notebook output · PNG','笔记本输出 · PNG'):m.width+' × '+m.height+' &nbsp; '+format(m.seconds))+'</span>'+
@@ -156,7 +160,9 @@ function setPlayer(e,k,autoplay=true){
   }else{
     if(isClip){
       el.style.aspectRatio=m.width+'/'+m.height;
-      if(m.poster&&!localMedia)el.poster=m.poster;
+      const poster=k==='pen-spin'?media.unitree.poster:m.poster;
+      if(poster&&!localMedia)el.poster=poster;
+      if(!autoplay&&!el.poster)el.preload='metadata';
     }
     el.src=url;
     if(isClip&&autoplay)el.play().catch(()=>{});
@@ -249,4 +255,16 @@ $('#lang').onclick=()=>{
   render()
 };
 drawWave();render();
-if(location.hash)openItem(location.hash.slice(1),false);
+function followFragment(){
+  const id=location.hash.slice(1);
+  if(item(id)||id==='about'){
+    previous='';
+    if(dlg.open)clearPlayer();
+    openItem(id,false);
+  }else if(dlg.open){
+    previous=location.hash;
+    dlg.close();
+  }
+}
+window.addEventListener('hashchange',followFragment);
+followFragment();
