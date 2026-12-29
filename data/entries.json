@@ -393,12 +393,13 @@
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "A gait supplies the nominal action. Short-horizon planning tests corrections before the simulated quadruped takes its next step.",
-      "先由步态程序给出候选动作，再通过短时域规划测试修正量，决定仿真四足机器人的下一步。"
+      "At every 50 ms step, a gait proposes eight motor commands. MuJoCo tests 96 plans and applies the first correction from the best one.",
+      "每 50 毫秒，步态程序给出八个电机指令。MuJoCo 试走 96 个方案，只执行最优方案的第一步修正。"
     ],
     "links": {
       "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
-      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/mujoco/ant"
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/mujoco/ant",
+      "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/lbg/README.md#ant-planning"
     },
     "media": [
       "heuristic_ant_mpc_default_6146_render480"
@@ -407,10 +408,14 @@
       "kind": "named",
       "source": "https://trinkle23897.github.io/learning-beyond-gradients/",
       "why": [
-        "Development changed the gait and added short-horizon planning. The live example isolates the rhythmic gait. Testing alternatives at one step of a planner is a separate operation.",
-        "开发时修改了步态，并加入短时规划。网页单独运行节律步态。规划器在一步里试算多个动作，和开发时修改程序是两件事。"
+        "Weng used trial scores to revise the gait and add short-horizon planning. At run time the program keeps its coefficients fixed and searches for a new sequence of corrections after every observation.",
+        "Weng 根据评测成绩修改步态，加入短时规划。运行时程序的系数固定，每次观测后再搜索一组动作修正量。"
       ]
-    }
+    },
+    "detail": [
+      "The browser runs the planner and the earlier gait from the same five resets. On the first reset, the planner chose the same candidate as Python for all 1,000 matched observations. Running independently, Chrome scored 6,151.010 and Python scored 6,146.208. Their first different choice came at step 86.",
+      "浏览器里的规划版和早期步态共用五个起点。第一局给定相同观测时，1,000 次决策都与 Python 选中同一方案。各自从起点独立仿真，Chrome 得 6,151.010 分，Python 得 6,146.208 分，第 86 步首次选中不同方案。"
+    ]
   },
   {
     "id": "doom",

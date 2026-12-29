@@ -45,16 +45,16 @@ function frame(extra={}){
   postMessage({...extra,...task.detail?.(),...runner.state(),...detail,pos,rot,xy:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
 }
 async function start({id,zh,seed,fixed,options}){
-  const mod=await import('./'+id+'/index.js?v=control');
+  const mod=await import('./'+id+'/index.js?v=planner');
   mj=await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   runner=new Runner(task);
   if(id==='pen'){task.fixPhase(fixed);runner.reset(seed)}
-  if(id==='envpool')runner.reset(seed);
+  if(id==='envpool'||id==='ant')runner.reset(seed);
   renderState=new mj.MjData(task.model);
   const {lines,raw,source,camera}=task;
   const constants=id==='pen'?{packed:task.packed,weights:task.weights,original:task.original}:{};
-  frame({start:true,reset:true,guide:task.guide,lines,raw,source,camera,...constants,...geometries(task.model,id)});
+  frame({start:true,reset:true,sourceSpec:task.sourceSpec,guide:task.guide,lines,raw,source,camera,...constants,...geometries(task.model,id)});
 }
 function fail(e){postMessage({error:String(e?.message||e)})}
 self.onmessage=({data:m})=>{
@@ -69,6 +69,10 @@ self.onmessage=({data:m})=>{
       if(task.stepAction&&m.mode==='trace'){
         runner.dwell+=m.seconds;
         if(runner.dwell>=.7){runner.dwell=0;task.stepAction(runner)}
+      }else if(task.limitAdvance&&m.mode!=='trace'){
+        // Planning a single 50 ms step already requires 4,800 simulated steps.
+        // Never queue a burst of decisions to catch up with wall time.
+        runner.advance(Math.min(m.seconds,runner.dt/Number(m.mode)),m.mode);
       }else runner.advance(m.seconds,m.mode);
     }
     frame({reset:m.action==='reset',trace:m.action==='reset'&&task.fixPhase?task.lines:undefined});

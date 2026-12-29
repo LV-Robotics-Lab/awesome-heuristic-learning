@@ -110,8 +110,8 @@ export function guide(id, lines, t) {
       t('This fourth-order Runge–Kutta update gives the midpoint slopes twice the weight. The next prediction starts from this updated x.','四阶龙格–库塔法给两个中点斜率双倍权重。下一次预测从模型自己更新后的 x 开始。')
     ]);
   if(id==='ant')return pack(t('A rhythm with steering feedback','节律步态加转向反馈'),
-    t('The same pose starts every run. Each step mixes a repeatable leg rhythm with fresh measurements of joint angles, heading and turn rate. This demo runs the gait on its own.',
-      '每次都从相同姿势开始。每步把周期性的迈腿动作和新测得的关节角、航向及转向速度结合起来。这里单独运行步态控制器。'),[
+    t('Each episode has a fixed starting pose. Each step mixes a repeatable leg rhythm with fresh measurements of joint angles, heading and turn rate. This demo runs the gait on its own.',
+      '每一局都有自己的固定起点。每步把周期性的迈腿动作和新测得的关节角、航向及转向速度结合起来。这里单独运行步态控制器。'),[
       t('q is the vector of eight joint angles. yaw is the body’s heading in radians and wz is its z angular velocity.','q 是八个关节角，yaw 是身体的航向角（弧度），wz 是绕 z 轴的角速度。'),
       t('p is an array of four leg phases. LEG_PHASE offsets alternate legs by half a cycle.','p 是四条腿的相位，LEG_PHASE 让相邻腿错开半个周期。'),
       t('hip combines sine waves at one, two and three times the gait frequency, with amplitudes and offsets in HIP.','hip 由步频及其二、三倍频的正弦波合成，HIP 给出幅度、偏移等系数。'),

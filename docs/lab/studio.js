@@ -84,10 +84,12 @@ export function studio(view,id,initial){
     const obj=shapeOf(s,cache,id,settings.scene);
     if(obj){objects.push([s.i,obj]);scene.add(obj)}
   }
-  const followFloor=poolSurface(settings.scene,scene,renderer);
+  let followFloor=poolSurface(settings.scene,scene,renderer);
   if(id==='ant'||(id==='envpool'&&!['reach','swim'].includes(settings.scene))){
     const grid=new T.GridHelper(120,240,0x737875,0x424948);
     grid.rotation.x=PI/2;grid.position.z=-.002;scene.add(grid);
+    // Ant crosses the original 120 m patch during a full episode.
+    if(id==='ant')followFloor=([x,y])=>grid.position.set(20*Math.round(x/20),20*Math.round(y/20),-.002);
     scene.fog=new T.FogExp2(0x1a1d1c,.093);
   }
   if(id==='fivedemos'){

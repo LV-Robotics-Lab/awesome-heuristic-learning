@@ -1,6 +1,7 @@
 // Copyright 2021 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Adapted for browser execution from Jiayi Weng's rhythmic Ant controller.
 // The 17 parameters below are the logged ant_h3_428_v1 gait. No MPC is used.
+import {runAnt} from './experiment.js';
 const source = 'https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant.py#L302-L342';
 const gait = {
   "ankle_amp": 0.3226052803819716,
@@ -88,7 +89,7 @@ function harmonics(phases, wave, joint) {
   ));
 }
 
-export async function load({mj, zh, signal}) {
+export async function load({mj, zh, signal, options}) {
   const response = await fetch(new URL('./scene.xml.txt', import.meta.url), {signal});
   if (!response.ok) throw new Error('Ant scene HTTP ' + response.status);
   const xml = await response.text();
@@ -99,12 +100,7 @@ export async function load({mj, zh, signal}) {
     data = new mj.MjData(model);
     const dt = 5 * model.opt.timestep;
     let phase;
-    function reset() {
-      mj.mj_resetData(model, data);
-      mj.mj_forward(model, data);
-      phase = 0;
-    }
-    function* tick() {
+    function* rhythm() {
       const pos = data.qpos, q = order.map(j => pos[7 + j]);
       const yaw = yawAngle(pos.slice(3, 7)), wz = data.qvel[5];
       yield {line: 0, value: 'yaw ' + yaw.toFixed(3) + ' rad'};
@@ -134,20 +130,11 @@ export async function load({mj, zh, signal}) {
       phase += gait.dphi;
       yield {line: 7, value: phase.toFixed(3) + ' rad'};
 
-      for (let i = 0; i < 5; i++) mj.mj_step(model, data);
-      mj.mj_rnePostConstraint(model, data);
-      yield {line: 8, value: data.time.toFixed(2) + ' s'};
-      return data.time >= 15 - dt * .5 || data.qpos[2] < .2 || data.qpos[2] > 1;
+      return ctrl;
     }
-    function readout() {
-      return [
-        [zh ? '前进距离' : 'X position', data.qpos[0].toFixed(2) + ' m'],
-        [zh ? '前进速度' : 'X velocity', data.qvel[0].toFixed(2) + ' m/s']
-      ];
-    }
-    const camera = {target: [0, 0, .42], eye: [1.45, -3.4, 2.05], follow: true};
-    reset();
-    return {model, data, raw, lines, source, tick, reset, readout, camera, dt};
+    return runAnt({mj, model, data, zh, dt, options, early:{
+      raw, lines, source, rhythm, reset(){phase=0;}
+    }});
   } catch (error) {
     data?.delete();
     model.delete();

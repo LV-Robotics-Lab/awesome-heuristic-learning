@@ -21,7 +21,7 @@ GROUPS = {
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
-    'Code': '代码', 'Method': '方法', 'Task': '任务', 'Loop': '控制循环',
+    'Tests': '复核结果', 'Code': '代码', 'Method': '方法', 'Task': '任务', 'Loop': '控制循环',
     'Rules': '规则', 'Scores': '评测', 'Bench': '测评页', 'Notebook': '笔记本',
     'Essay': '原文', '中文': '中文', 'X': '原帖', 'Control': '控制代码',
     'Prompt': '提示词', 'Other tasks': '其他任务', 'Project': '项目页', 'Paper': '论文',

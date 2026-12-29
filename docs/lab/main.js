@@ -1,7 +1,8 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
-import {sceneMenu} from './envpool/controls.js';
+import {sceneMenu} from './envpool/controls.js?v=planner';
+import {original} from './upstream.js';
 import {Runner} from './runner.js';
-import {annotations} from './inspect.js?v=diameter';
+import {annotations} from './inspect.js?v=episode';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -113,7 +114,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
-    if(active==='envpool')for(const p of ['control','seed'])url.searchParams.delete(p);
+    if(active==='envpool'||active==='ant')for(const p of ['control','seed','episode'])url.searchParams.delete(p);
     if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
     url.searchParams.delete('frame');
@@ -148,7 +149,7 @@ function choose(id,scroll=false,restore=null){
   const pool=id==='envpool'||id==='ant'?sceneMenu(id,search,tr,svg):null;
   const options=id==='fivedemos'?tableOptions(search):undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
-  const rawKind=options?.variant?tr('Base','底本'):['ant','envpool'].includes(id)?tr('Excerpt','原文节选'):tr('Original','原始代码');
+  const rawKind=options?.variant?tr('Base','底本'):(id==='envpool'||pool?.scene==='gait')?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head">'+(pool?.head||'<strong>'+cfg[2]+'</strong>')+
@@ -168,7 +169,7 @@ function choose(id,scroll=false,restore=null){
     (id==='envpool'?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
-    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+cfg[3]+'</span>'+
+    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(id==='ant'?(pool.scene==='gait'?tr('Gait','步态'):tr('96 plans','96 个方案')):cfg[3])+'</span>'+
     '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="guide">'+tr('Explain','讲解')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
     '<div class="scrollcode"><div class="guide-text" hidden></div><div class="listing"></div><pre class="compact" hidden></pre></div>'+
     '<div class="watch"><span></span><output></output><button class="hint">'+tr('Select a line to explain','点击代码查看注释')+'</button></div></div>'+
@@ -188,7 +189,7 @@ function choose(id,scroll=false,restore=null){
     classic:tr('Switch policies on the same starting state. Every action uses the latest position and velocity.','保持起点不变，切换策略比较。每次决策都重新读取位置和速度。'),
     mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
     tanks:tr('The pump feeds the upper tank. The white rim follows the lower sensor. The orange ring shows the model’s prediction.','水泵向上水箱注水。下水箱的白色水位线表示传感器实测值，橙环表示预测值。'),
-    ant:tr('The released rhythmic gait runs on its own here. The recorded video adds a planner.','此处运行公开的节律步态，作者的对照视频还使用了规划器。'),
+    ant:pool?.note,
     envpool:pool?.note,
     go:tr('The 6.2 starter plays both sides until two passes. Squares mark empty points awarded at the end. White gets 7.5 points of komi.','6.2 首版轮流执黑白，连续两次停着后数子。终局小方块标明空点归属，白方加 7.5 目。'),
   };
@@ -326,7 +327,16 @@ function choose(id,scroll=false,restore=null){
     if(physics){stage.pose(state);table?.paint(state)}else task.draw();
   }
   function show(which,keep=false){
-    if(which==='raw')originals();
+    if(which==='raw'){
+      originals();
+      if(task.sourceSpec&&!task.raw&&!task.loadingSource){
+        task.loadingSource=true;
+        raw.prepend(tr('Checking the published source…','正在核对原始代码…')+'\n');
+        original({...task.sourceSpec,signal}).then(bytes=>{
+          if(alive)task.raw=new TextDecoder().decode(bytes);
+        }).catch(()=>{}).finally(()=>{if(alive){task.loadingSource=false;originals()}});
+      }
+    }
     if(!keep)selected=-1;
     mode=which;raw.hidden=which!=='raw';code.hidden=which==='raw';intro.hidden=which!=='guide';
     bench.classList.toggle('explaining',which==='guide');
@@ -395,8 +405,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js?v=control');
-      worker=new Worker(new URL('./worker.js?v=control',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=planner');
+      worker=new Worker(new URL('./worker.js?v=planner',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -414,7 +424,7 @@ function choose(id,scroll=false,restore=null){
           busy=false;paint(s);
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:id==='envpool'?{scene:pool.scene}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v=elbow');
       if(ticket!==session)return;
@@ -490,11 +500,12 @@ function choose(id,scroll=false,restore=null){
     const picker=q('.pool-scene select'),seeds=q('.seed select');
     if(pool.scene==='reach')slider.value='0.25';
     picker.onchange=()=>{
-      const url=new URL(location.href),next=picker.value==='ant'?'ant':'envpool';
+      const url=new URL(location.href),next=['ant','gait'].includes(picker.value)?'ant':'envpool';
       url.hash=next;
-      if(next==='ant'||picker.value==='double')url.searchParams.delete('control');
+      if(picker.value==='ant'||picker.value==='double')url.searchParams.delete('control');
       else url.searchParams.set('control',picker.value);
       if(next==='ant')url.searchParams.delete('seed');
+      else url.searchParams.delete('episode');
       url.searchParams.delete('line');
       history.replaceState(null,'',url);
       const expanded=bench.classList.contains('expanded');
@@ -503,7 +514,7 @@ function choose(id,scroll=false,restore=null){
       if(expanded)q('.enlarge').click();
     };
     if(seeds)seeds.onchange=()=>{
-      const url=new URL(location.href);url.searchParams.set('seed',seeds.value);
+      const url=new URL(location.href);url.searchParams.set(id==='ant'?'episode':'seed',seeds.value);
       history.replaceState(null,'',url);
       run('reset');playing=true;clock=0;buttons();
     };

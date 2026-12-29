@@ -16,7 +16,7 @@ for (const name of ['ant', 'envpool']) {
     assert(paths.some(path=>url.href===new URL(name+'/'+path, files).href));
     return new Response(await readFile(url));
   };
-  const demo = await load({mj, zh: false}).finally(() => { globalThis.fetch = nativeFetch; });
+  const demo = await load({mj, zh: false, options:name==='ant'?{scene:'gait'}:undefined}).finally(() => { globalThis.fetch = nativeFetch; });
   const {model, data} = demo;
   try {
     assert.equal(demo.dt, .05);
@@ -26,7 +26,8 @@ for (const name of ['ant', 'envpool']) {
       assert.deepEqual(Array.from(data.qpos), resetState);
       let minZ = Infinity, maxX = 0, maxPushDisplacement = 0;
       const trace = [];
-      for (let i = 0; i < 300; i++) {
+      const length = name === 'ant' ? 1000 : 300;
+      for (let i = 0; i < length; i++) {
         if (kicks.includes(i)) demo.kick();
         const q = Array.from(data.qpos), v = Array.from(data.qvel);
         const iter = demo.tick();
@@ -38,7 +39,7 @@ for (const name of ['ant', 'envpool']) {
         }
         const result = iter.next();
         assert(result.done);
-        assert.equal(result.value, name === 'ant' && i === 299, name + ' step ' + i + ' ' + JSON.stringify(demo.readout()));
+        assert.equal(result.value, name === 'ant' && i === length-1, name + ' step ' + i + ' ' + JSON.stringify(demo.readout()));
         assert(data.ctrl.every(c => Math.abs(c) <= 1));
         assert.equal(data.qfrc_applied[0], 0);
         minZ = Math.min(minZ, name === 'ant' ? data.qpos[2] : data.site_xpos[2]);
@@ -48,7 +49,7 @@ for (const name of ['ant', 'envpool']) {
       }
       log.push({name, kicks, trace});
       console.log(name, kicks, {minZ, maxX, maxPushDisplacement}, demo.readout());
-      assert(Math.abs(data.time - 15) < 1e-8);
+      assert(Math.abs(data.time - length*.05) < 1e-8);
       if (name === 'ant') {
         assert(minZ >= .2);
         assert(data.qpos[0] > 5);

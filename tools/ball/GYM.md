@@ -1,12 +1,12 @@
 # MuJoCo Ant and EnvPool double pendulum
 
-Both demos load the original MJCF scene and step MuJoCo 3.15.0 WebAssembly locally. Each decision drives five 10 ms integration steps. Each 15-second rollout begins from a fixed state. The reported measurements describe these individual runs. Published benchmark scores aggregate different episodes and initial conditions.
+Both demos load the original MJCF scene and step MuJoCo 3.15.0 WebAssembly locally. Each decision drives five 10 ms integration steps. The Ant check runs a full 1,000-step episode. This short double-pendulum check covers 300 actions. The reported measurements describe these individual runs. Published benchmark scores aggregate different episodes and initial conditions.
 
 ## Ant walking
 
-[Jiayi Weng’s Python controller](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant.py#L180-L271) uses an oscillator to set hip and ankle targets, then steers using torso yaw and yaw rate. The [browser implementation](../../docs/lab/ant/index.js) runs the rhythmic gait with the 17 parameters in [trial ant_h3_428_v1](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant_trials.jsonl#L10). This trial uses equal stance and swing durations, unit scales and a constant phase increment. We disable later adaptations and omit residual MPC. The browser starts from the [model’s reset pose](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/ant_envpool.xml) with phase zero and stops early if the torso leaves the height range 0.2–1.0 m.
+[Jiayi Weng’s Python controller](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant.py#L180-L271) uses an oscillator to set hip and ankle targets, then steers using torso yaw and yaw rate. The [early gait](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait#ant) runs the rhythmic gait with the 17 parameters in [trial ant_h3_428_v1](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant_trials.jsonl#L10). This trial uses equal stance and swing durations, unit scales and a constant phase increment. The early controller disables later adaptations. The default [MPC controller](../lbg/README.md#ant-planning) includes planning. Both start from the same [five EnvPool resets](../../docs/lab/ant/starts.js) with phase zero and stops early if the torso leaves the height range 0.2–1.0 m.
 
-The test run reached x = 28.50 m. The torso stayed at least 0.377 m above the plane to three decimal places. Contact dynamics can make trajectories sensitive to floating-point differences.
+At the first reset the gait reached x = 109.09 m after 50 s. The minimum torso height was 0.375 m to three decimal places. Contact dynamics can make trajectories sensitive to floating-point differences.
 
 ## Double pendulum balance
 
@@ -31,6 +31,6 @@ git clone --depth 1 --branch v1.4.0 https://github.com/sail-sg/envpool.git
 python3 tools/ball/check_gym_numpy.py learning-beyond-gradients envpool
 ```
 
-Across 2,400 Ant actuator values and 600 cart motor values, the largest absolute error against Python with NumPy 2.5.5 was 1.39 × 10⁻¹⁶. This tests controller agreement on matching inputs. Different builds of the physics engine may still produce different state histories.
+Across 8,000 Ant actuator values and 600 cart motor values, the largest absolute error against Python with NumPy 1.26.4 was 1.39 × 10⁻¹⁶. This tests controller agreement on matching inputs. Different builds of the physics engine may still produce different state histories.
 
 Both source programs and scenes carry Apache 2.0 headers. The [Ant license](../../docs/lab/ant/LICENSE.txt) and [EnvPool license](../../docs/lab/envpool/LICENSE.txt) accompany the browser files.

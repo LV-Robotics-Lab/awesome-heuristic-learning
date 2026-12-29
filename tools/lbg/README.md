@@ -89,10 +89,28 @@ For a shorter check, replace `all` with one or more trial names from [the record
 | Montezuma’s Revenge | 10001 | 400 in 1,769 steps |
 | ViZDoom D1 | 10 episodes | Mean 0.9441 |
 | ViZDoom D3 | 10 episodes | Mean 557 |
-| Ant, MPC | 0–4 | Mean 6,005.521 |
+| Ant, MPC | Five resets with seed 0 | Mean 6,005.521 |
 | HalfCheetah, staged MPC | 100–104 | Mean 11,628.005 |
 
 The Montezuma program plays 86 macros from one initial state. The RAM policies get privileged observations. The ViZDoom policies read pixels. All four Breakout score and step pairs match the appendix. All ten D3 returns match the original individual scores. Ant matches the reported summary at its printed precision. HalfCheetah falls short of the reported 11,836.693. The [browser Ant](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ant) demonstrates the earlier rhythmic policy. The original recording shows the MPC run.
+
+### Ant planning
+
+[Run the adaptive controller](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ant) · [Compare the earlier gait](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait#ant) · [Original Python](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant.py#L345-L590)
+
+At each action, the [browser controller](../../docs/lab/ant/mpc.js) proposes a gait from body orientation, joint angles and velocities. It tries the remaining plan from the previous step and 95 adjustments, always perturbing the best plan so far. Each trial simulates ten actions in a separate MuJoCo state. The main simulation executes only the first action, for 50 ms. This takes 4,800 planning steps and five environment steps per decision, so the browser may run slower than real time.
+
+The selector indexes five resets of one EnvPool 1.1.1 environment seeded with 0. Each [reset](../../docs/lab/ant/starts.js) contains 15 positions and 14 velocities. The browser generates its own actions and observations. Both worlds use the original XML and MuJoCo 3.15.0. The test below separates two questions.
+
+- **Same observation.** For the first 1,000 observations from the unmodified Python policy, Chrome 159 chose the same winning plan at every action. Maximum absolute differences were 2.22 × 10⁻¹⁶ across 8,000 commands and less than 1.66 × 10⁻¹¹ across 96,000 candidate scores. The [NumPy sampler](../../docs/lab/ant/normal.js) matched all 7,600,000 normal draws to within 8.89 × 10⁻¹⁶.
+- **Independent simulations.** The first full episode returned 6,151.010 in Chrome and 6,146.208 with Python and EnvPool. The first difference in cumulative return occurred at step 72 and the first different winning plan at step 86, counting from one. Contact and finite precision can change the closed-loop state. The exact native trajectory is not guaranteed across engines.
+
+Use the Python environment above and Node 22 with Playwright and Chrome. Start the preview server in a separate terminal with `node tools/preview.mjs 4198`. The fixture stays outside the site. For the one-episode check omit `--episodes 5` and set `EPISODES=1`.
+
+```sh
+/tmp/lbg/bin/python tools/lbg/ant-native.py ../learning-beyond-gradients /tmp/ant-eval --episodes 5 --noise
+EPISODES=1,2,3,4,5 node tools/lbg/ant-check.mjs /tmp/ant-eval
+```
 
 ### Beating Neural Nets with Code
 
