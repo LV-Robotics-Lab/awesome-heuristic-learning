@@ -9,8 +9,9 @@ let evidence=Object.hasOwn(scopes,params.get('scope'))?params.get('scope'):'all'
 const meanings={
   all:['What changed after a trial? Open an entry to see the evidence.','一次实验后，什么发生了变化？打开条目可查看依据。'],
   named:['The authors use the term for this project or experiment.','作者在实验或项目中使用了 Heuristic Learning 一词。'],
-  loop:['Execution results guide revisions to reusable programs. This is our interpretation.','运行结果指导程序改写。这里按机制归纳，沿用各作者自己的术语。'],
-  related:['Compare how these methods generate, fit or use programs.','可对照这些工作如何生成、拟合或使用程序。'],
+  loop:['A coding agent tests a decision rule, revises it using task feedback and runs it again.','编程智能体根据任务反馈修改决策程序，再次执行验证。这里按过程归类。'],
+  model:['The input is a known pump command. The model predicts the sensor reading.','输入已知的水泵指令，模型预测传感器读数。'],
+  benchmark:['A test for controllers. Each submission has its own development history.','基准评测控制器。各项提交的开发过程需要分别核实。'],
   unknown:['The final program is public. Its discovery process remains unclear.','可查到最终程序，发现过程尚未确认。']
 };
 function changeScope(value){
@@ -24,7 +25,7 @@ function changeScope(value){
 $('#scope').onchange=ev=>changeScope(ev.target.value);
 
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
-const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Discovery','算法发现'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
+const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
 const labels={Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文',Report:'实验分析',History:'迭代记录',Policy:'策略',Prompts:'提示词',Video:'视频',Protocol:'实验设置'};
 const paths={play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
@@ -37,7 +38,7 @@ const heading=e=>e.name[+zh];
 const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const item=id=>entries.find(e=>e.id===id);
-const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,id);
+const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,id==='go'?'go63':id);
 const dlg=$('dialog');
 function drawWave(){
   const o=$('#wave');
@@ -200,7 +201,7 @@ function setPlayer(e,k,autoplay=true){
      tr('An offset after a long dry spell changes the bounce.','长时间没有得分时，稍微偏移接球位置，改变反弹方向。'),
      tr('A shorter lead helps the paddle intercept fast, low balls.','对低位快球减少提前量，避免挡板移动过头。'),
      tr('Correcting late paddle drift clears the last bricks.','修正后期挡板漂移，清除最后几块砖。')];
-    const msg=document.createElement('p');msg.className='note';msg.textContent=k==='breakout'?tr('This 4.9-second clip supplies the observations in the live experiment. The four full runs come from Learning Beyond Gradients.','4.9 秒的原片为在线演示提供观测数据。另四段完整演示来自 Learning Beyond Gradients。'):changes[e.media.indexOf(k)];stage.append(msg);
+    const msg=document.createElement('p');msg.className='note';msg.textContent=k==='breakout'?tr('This short clip accompanies the essay. The four full runs come from Learning Beyond Gradients.','这是文章配套的短片。另四段完整录像来自 Learning Beyond Gradients。'):changes[e.media.indexOf(k)];stage.append(msg);
   }
   const chapters={
     pen:[[0,'Catch','接笔'],[21,'Code','代码'],[41,'Eight poses','八个手势'],[48,'Thicker pen','粗笔测试']],
@@ -243,16 +244,15 @@ function openItem(key,autoplay=true){
     '<p>'+tr('Explore how code can replace neural networks. A program can encode a decision as a formula, a search procedure or a sequence of rules. A neural network may still help write the program. Once written, the program can run on its own.','探索如何用代码替代神经网络。公式、搜索过程或一组规则都可以表示决策。神经网络可以参与编写程序，写好的程序可以独立运行。')+'</p>'+
     '<p>'+tr('Jiayi Weng calls the process of improving a program through feedback Heuristic Learning. A policy is the rule the program uses to choose an action. For example, a paddle can aim for the point where a ball will land. A missed catch can reveal a bounce the rule overlooks.','Jiayi Weng 将根据反馈改进程序的过程称为 Heuristic Learning（启发式学习）。Policy（策略）指程序选择动作的规则。比如，球拍可以向球的预计落点移动。一次漏接可能暴露出规则漏算了一次反弹。')+'</p>'+
     '<p>'+tr('A controller makes a sequence of decisions. A classifier can make just one. Give it an image, let it choose a digit and award one point for a correct answer. Average reward then equals accuracy.','控制器连续做决策，分类器也可以看作只做一次决策。输入图像，选择数字，答对得 1 分，答错得 0 分，平均回报就等于准确率。')+'</p>'+
-    '<p>'+tr('A dynamics model answers a different question. Given an input, how will the system change? We include it here because the program itself makes the prediction inspectable.','动力学模型回答另一个问题。给定输入，系统怎样变化？这类模型也能用一小段可读程序表达，因此与控制和识别并列展示。')+'</p>'+
+    '<p>'+tr('A dynamics model answers a different question. Given an input, how will the system change? The tank model predicts a sensor reading given the pump command. The experiment supplies the command.','动力学模型回答另一个问题。给定输入，系统怎样变化？水箱实验预先给出水泵指令，模型只预测水位传感器的读数。')+'</p>'+
     '<p>'+tr('Entries link to an executable method, source material or a documented experiment. Byte counts describe different things across tasks. Results are from the linked authors or benchmarks unless a separate calculation is identified.','本页收录可追溯到具体程序、原文或实验的工作。不同任务的字节统计范围有所区别。除标明独立复算的项目外，结果来自作者或所链接的测评。')+'</p>'+
     '<p>'+tr('Live trace expands each decision into readable steps. Your browser runs JavaScript, with WebAssembly for MuJoCo physics and the final Go player. The source tab shows the original program, an excerpt or a formula.','逐行视图将每次决策展开为可读的步骤。浏览器运行 JavaScript，MuJoCo 物理仿真和围棋终版使用 WebAssembly。切换右侧标签可对照源码、节选或公式。')+'</p>'+
     '<div class="links">'+external('https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md',tr('Reproduction notes','复现说明'))+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
   } else {
     const attached=e.media||[];
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
-      (e.id==='bnn'&&live('breakout')?'<button class="notes-run" data-run="breakout">'+icon('play')+tr('Run the Breakout controller','运行打砖块策略')+'</button>':'')+
       (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Play against the 6.3 final player','与 6.3 终版对弈')+'</button>':'')+
-      (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Inspect the 6.2 opening','查看 6.2 开局'):tr('Run in browser','浏览器运行'))+'</button>':'')+
+      (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Watch 6.2 play both sides','观看 6.2 自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
       why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
       (attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+mediaLabel(k)+'</button>').join('')+'</div>':'')+

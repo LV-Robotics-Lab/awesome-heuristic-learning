@@ -5,16 +5,17 @@ SUGGEST = ROOT_URL + '/issues/new?template=suggest.yml'
 SCOPES = {
     'named': ('Author calls it HL', '作者称为 HL'),
     'loop': ('Similar process', '机制相近'),
-    'related': ('Related method', '相关方法'),
-    'unknown': ('Process unclear', '过程未确认'),
+    'model': ('Prediction model', '预测模型'),
+    'benchmark': ('Evaluation only', '评测基准'),
+    'unknown': ('Policy only', '仅确认策略'),
 }
 GROUPS = {
     'essays': ('Start here', '从这里读起'),
     'control': ('Robot control', '机器人控制'),
     'recognition': ('Recognition', '图像识别'),
-    'dynamics': ('Dynamics models', '动力学模型'),
+    'dynamics': ('Dynamics and control', '动力学与控制'),
     'games': ('Game playing', '游戏决策'),
-    'discovery': ('Program discovery', '程序发现'),
+    'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
     'Code': '代码', 'Method': '方法', 'Task': '任务', 'Loop': '控制循环',
@@ -37,7 +38,7 @@ CAPTIONS = {
     'mnist': ('3 classifiers', '3 个分类器'),
     'tanks': ('80 B of weights', '80 B 参数'),
 }
-RUNNABLE = {'cifar100','pong100','fivedemos','breakout','pong','pen','ball','mnist','tanks','ant','envpool','dsp','cap','go','sindy','pysr','funsearch','eoh'}
+RUNNABLE = {'cifar100','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code'}
 SHORT = {
@@ -76,8 +77,8 @@ def bullet(e, site, lang):
     if not lang:
         links = {k:v.replace('#zh-appendix-unitree','#en-appendix-unitree').replace('/#zh','/#en')
                  if k != '中文' else v for k,v in links.items()}
-    primary = {'mnist':'Bench','tanks':'Notebook','rho':'Project','cap':'Project',
-               'dsp':'Paper','envpool':'Control','bnn':'中文' if lang else 'Essay'}.get(key, PRIMARY[e['category']])
+    primary = {'mnist':'Bench','tanks':'Notebook','rho':'Project',
+               'envpool':'Control','bnn':'中文' if lang else 'Essay'}.get(key, PRIMARY[e['category']])
     name = e['name'][lang]
     if key in ('pen','ball'):
         name = e['label'][lang] + ' · ' + name
@@ -88,7 +89,7 @@ def bullet(e, site, lang):
     refs = []
     if key=='go':
         refs.append(link(('Play 6.3','对弈 6.3')[lang],site+'#go63'))
-        refs.append(link(('6.2 opening','6.2 开局')[lang],site+'#go'))
+        refs.append(link(('6.2 self-play','6.2 自弈')[lang],site+'#go'))
     elif key in RUNNABLE:
         refs.append(link(('Run','运行')[lang],site+'#'+key))
     if key=='pen':
@@ -112,10 +113,12 @@ def scope_guide(lang):
     descriptions = {
         'named': ('The authors use the term for this experiment or project. Evidence varies by release.',
                   '作者用这个词描述该实验或项目，各项公开证据详略不同。'),
-        'loop': ('Execution results guide changes to reusable code. This is our comparison across research traditions.',
-                 '执行结果指导可复用代码的改写。这是本站按机制做的归纳。'),
-        'related': ('Relevant comparisons include symbolic regression, code generation and reward design.',
-                    '相关对照包括符号回归、代码生成与奖励设计。'),
+        'loop': ('A coding agent tests a decision rule on a task and revises the rule using the results. We use this label when the authors use other terms.',
+                 '编程智能体根据任务反馈修改决策程序，再次执行验证。作者使用其他术语时，本站按这个过程归类。'),
+        'model': ('A predictor estimates the effect of a supplied action. The pump example illustrates the distinction between prediction and control.',
+                  '预测器估计给定动作的后果。水箱展示了预测水位和控制水泵的区别。'),
+        'benchmark': ('The benchmark evaluates policies. Each submission needs its own evidence for how it was developed.',
+                      '基准能评测策略，每份提交是怎样得到的需要单独核实。'),
         'unknown': ('The final program is available but how it was found remains unclear.',
                     '最终程序公开，发现过程仍不明确。')
     }
@@ -145,8 +148,8 @@ def render(entries,media,results,lang):
         showcase(site, lang),
         t('In [Heuristic Learning](https://trinkle23897.github.io/learning-beyond-gradients/), feedback from running a program helps its author improve it. A *policy* is the rule the program uses to choose an action. For example, a missed catch can tell a coding agent that its paddle controller forgot to account for a bounce.',
           '在[启发式学习](https://trinkle23897.github.io/learning-beyond-gradients/)中，作者根据运行反馈改进程序。*策略*是程序选择动作的规则。比如，漏接一次球，可能会让编程智能体发现接球规则漏算了一次反弹。'),
-        t('A neural network can help write a program that then runs on its own. A robot picks actions over time. A classifier picks a label in one step. Score a correct label as 1 and a mistake as 0, and average reward equals accuracy. The list also covers models that predict the effect of an action and methods that discover these programs.',
-          '神经网络可以参与编写程序，写好的程序可以独立运行。机器人连续选择动作，分类器只需选择一次标签。答对得 1 分，答错得 0 分，平均回报就等于准确率。这里也收录预测动作后果的动力学模型，以及自动发现这些程序的方法。'),
+        t('A neural network can help write a program that then runs on its own. A robot picks actions over time. A classifier picks a label in one step. Score a correct label as 1 and a mistake as 0, and average reward equals accuracy. The tank model illustrates a separate question. What happens if we already know the actions?',
+          '神经网络可以参与编写程序，写好的程序可以独立运行。机器人连续选择动作，分类器只需选择一次标签。答对得 1 分，答错得 0 分，平均回报就等于准确率。水箱模型另作对照，展示动作已知时如何预测后果。'),
         '## '+t('What counts as heuristic learning?', '哪些工作属于启发式学习？'),
         t('Look for a change that survives the episode. A robot tightening its grip when an object slips is using feedback control. An agent reviewing the failed grasp, changing the approach in code and testing the new rule is improving the program.',
           '看一次执行结束后留下了什么。抓取过程中发现打滑就收紧手指，属于反馈控制。看完失败录像，改写接近物体的程序并复测，才有了改进程序的过程。'),

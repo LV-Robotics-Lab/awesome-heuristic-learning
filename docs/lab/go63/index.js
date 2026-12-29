@@ -42,7 +42,7 @@ async function readSource(signal){
     }catch{if(signal.aborted)return}
   }
 }
-export function mount({panel,tr:t,signal,svg}){
+export function mount({panel,tr:t,signal,svg,modes}){
   const $=s=>panel.querySelector(s);
   const el=id=>$('[data-match="'+id+'"]');
   const controls=(name,title,css='')=>`<button class="${css}" data-match="${name}">${title}</button>`;
@@ -59,7 +59,7 @@ export function mount({panel,tr:t,signal,svg}){
   ];
   panel.innerHTML=`<div class="go-match">
     <div class="g-main">
-      <div class="g-top"><strong>19×19 Go</strong><span class="g-ply" data-match="ply"></span>
+      <div class="g-top"><strong>19×19 Go</strong>${modes}<span class="g-ply" data-match="ply"></span>
         <div class="g-switch" aria-label="${t('Play as','选择颜色')}" role="group">
           ${sides.map(i=>controls('side'+i,stone(i)+colour(i))).join('')}
         </div>
@@ -127,7 +127,6 @@ export function mount({panel,tr:t,signal,svg}){
   </div>
   <div class="lab-note"><span class="blurb">${t('Jiayi Weng’s final player won 384 of 512 games against Pachi 500. The game runs on this device.','Jiayi Weng 的终版对 Pachi 500 胜 384 局，共 512 局。对弈在你的设备上运行。')}</span>
   <span class="references">
-    <a class="upstream" href="#go">${t('6.2 opening','6.2 开局')}</a>
     <a class="upstream" target="_blank" rel="noopener" href="${upstream}">C++ ↗</a>
     <a class="upstream" target="_blank" rel="noopener" href="${recordURL}">${t('Results','作者评测')} ↗</a>
     <a class="upstream" target="_blank" rel="noopener" href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go">${t('Verification','移植验证')} ↗</a>

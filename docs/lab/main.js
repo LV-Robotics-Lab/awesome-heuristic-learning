@@ -1,12 +1,18 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
 import {Runner} from './runner.js';
-import {annotations} from './inspect.js?v=scope';
+import {annotations} from './inspect.js?v=focus';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
-const cases=window.labCases;
+// One rail entry per task. Source and comparison links keep their own routes.
+const cases={...window.labCases,go:['19×19 Go','围棋','19×19 Go','6.2 starter','go']};
+function goSwitch(id){
+  return '<div class="go-modes" role="group" aria-label="'+tr('Go program','围棋程序')+'">'+
+    [['go63',tr('6.3 · Play','6.3 对弈')],['go',tr('6.2 · Self-play','6.2 自弈')]].map(([key,label])=>
+      '<a href="#'+key+'"'+(id===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
+}
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
-const keys=Object.keys(cases);
+const keys=Object.keys(window.labCases);
 const icons={
   play:'M7 4v16l13-8Z',pause:'M8 5v14M16 5v14',step:'M5 5v14l10-7ZM19 5v14',
   reset:'M4 11a8 8 0 1 1 2 6M4 4v7h7',code:'m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
@@ -19,18 +25,9 @@ const icons={
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   cifar100:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
-  breakout:'M3 3h18v4H3ZM3 9h5m3 0h4m3 0h3M9 20h9M12 14a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
-  pong100:'M3 3v18h18M5 16h4v-5h4V8h4V4h4M15 15h6',
-  pong:'M3 3v11m18-4v11M10 3v2m0 5v3m0 5v3m7-14a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
   ant:'M8 10h8v4H8ZM8 10 5 5 2 8m14 2 3-5 3 3M8 14l-3 5-3-3m14-2 3 5 3-3',
   envpool:'M2 21h20M8 21v-4h8v4m-4-4 4-7-7-6M6 4a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm8 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z',
   go:'M3 3h18v18H3ZM9 3v3m0 6v9m6-18v9m0 6v3M3 9h3m6 0h9M3 15h9m6 0h3M6 9a3 3 0 1 1 6 0 3 3 0 1 1-6 0Zm6 6a3 3 0 1 1 6 0 3 3 0 1 1-6 0Z',
-  cap:'M2 4h20v14H2ZM8 22l2-4m6 4-2-4M6 13l4-4 3 3 5-5',
-  dsp:'M2 12h3l3-9 5 18 3-9h6',
-  funsearch:'M3 3h18v18H3ZM3 11h18M10 3v8m5 0v10M3 16h12',
-  eoh:'M3 3h8v8H3Zm11 0h7v8h-7ZM3 14h8v7H3Zm14-1 5 4-5 5-4-5Z',
-  sindy:'M12 13C3-5-1 9 6 17c7 7 7-14 13-13 7 1-4 22-7 9Z',
-  pysr:'M4 3v17h17M4 14c5-18 8 14 17-10',
   left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7'
 };
 icons.go63=icons.go;
@@ -111,9 +108,9 @@ function choose(id,scroll=false){
     url.searchParams.delete('line');
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
+    if(active==='go')url.searchParams.delete('goSeed');
     url.searchParams.delete('frame');
     if(active==='cifar100')for(const key of ['model','example','rule'])url.searchParams.delete(key);
-    if(active==='pong100')for(const key of ['round','game'])url.searchParams.delete(key);
     if(active==='fivedemos')for(const key of ['task','revision','layout'])url.searchParams.delete(key);
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
@@ -121,14 +118,14 @@ function choose(id,scroll=false){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id);
+  markTab(id==='go'?'go63':id);
   // Interactive tasks that run in response to user input own their controls.
   if(moduleName==='match'){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js').then(({mount})=>{
-      if(!signal.aborted)mount({panel,zh,signal,svg,tr});
+    import('./go63/index.js?v=full').then(({mount})=>{
+      if(!signal.aborted)mount({panel,zh,signal,svg,tr,modes:goSwitch(id)});
     }).catch(error=>{
       if(!signal.aborted){
         panel.textContent=tr('Could not open the board. Reload to retry.','棋盘载入失败，请刷新重试。');
@@ -139,7 +136,7 @@ function choose(id,scroll=false){
   }
   const source=window.catalog.entries.find(e=>e.id===id);
   const options=id==='fivedemos'?tableOptions(new URL(location.href).searchParams):undefined;
-  const rawKind=options?.variant?tr('Base','底本'):['dsp','sindy','pysr'].includes(id)?tr('Formula','公式'):['ant','envpool'].includes(id)?tr('Excerpt','原文节选'):tr('Original','原始代码');
+  const rawKind=options?.variant?tr('Base','底本'):['ant','envpool'].includes(id)?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head"><strong>'+cfg[2]+'</strong>'+
@@ -151,7 +148,7 @@ function choose(id,scroll=false){
       sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
     (id==='envpool'?'<button class="push">'+tr('Push cart','推车')+'</button>':'')+
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
-    (id==='go'?'<a class="go-play" href="#go63">'+tr('Play the 6.3 player','对战 6.3 终版')+' ↗</a>':'')+
+    (id==='go'?goSwitch(id):'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
@@ -169,21 +166,12 @@ function choose(id,scroll=false){
   const notes={
     pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),
     ball:tr('A clock drives all 21 joints. The hand gets no feedback from the sphere.','只用时钟控制 21 个关节，不读取小球的状态。'),
-    pong100:tr('Drag across 100 saved rounds. The orange mark follows your choice. Both policies see the same recorded step. Only 19 snapshots have distinct code.','拖动上方分差曲线切换 100 轮存档，橙线表示所选轮次。两版策略都读取同一帧，存档共有 19 种不同代码。'),
     cifar100:tr('Test image #0 is a mountain. Try the 42-rule and 812-rule programs on it. Green marks the true label. Select Parameters to see the bytes behind each vote.','第 0 张是山。用 42 条和 812 条规则分别试试。绿色表示真实标签，点“参数”可查看投票所用的学习参数。'),
     mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
     tanks:tr('Pump history predicts the lower tank’s sensor voltage every four seconds. White shows the measured level.','根据水泵输入的历史，每四秒预测一次下水箱的水位传感器电压。白线是实测值。'),
-    breakout:tr('White tracks the recorded paddle. Orange shows the controller’s response to the same ball. Try Before bounce and Contact.','白线是录像里的挡板，橙线是程序看到同一条球路后算出的挡板。可对比「撞墙前」和「接球」。'),
-    pong:tr('The EnvPool controller responds to a synthetic incoming ball. Change its height or slope to test the return.','用合成的来球测试 EnvPool 挡板策略。改变起始高度或斜率，看看接球点如何变化。'),
     ant:tr('The released rhythmic gait runs on its own here. The recorded video adds a planner.','此处运行公开的节律步态，作者的对照视频还使用了规划器。'),
     envpool:tr('Push the cart to test the controller’s response to a disturbance.','给小车一个冲量，观察反馈控制如何响应。'),
-    cap:tr('The published program generates drawing paths here. The language model and robot are outside this demo.','运行已发布的轨迹生成程序。此处不调用语言模型或真实机械臂。'),
-    go:tr('The 6.2 starter plays both colors for 24 moves. Open Explain to see its scores. The essay’s 6.3 player also learns from self-play.','6.2 首版轮流执黑白下 24 手。点「讲解」查看各落点的得分。原文中的 6.3 终版还通过自对弈学习。'),
-    sindy:tr('Fit a sparse Lorenz model in this tab, then compare it with a new trajectory from a different start.','浏览器拟合稀疏的洛伦兹方程，再换初始条件对照轨迹。'),
-    pysr:tr('Test the PySR tutorial’s candidate expressions on a new slice. The final option refits the coefficients locally.','在新切片上计算 PySR 教程的候选表达式。最后一项在浏览器重新拟合系数。'),
-    dsp:tr('Compare the published control laws with the gray, uncontrolled pole. Apply a push to test recovery.','灰色为无控制的倒立摆。切换论文中的两个公式，尝试施加扰动。'),
-    funsearch:tr('The published priority rule chooses one bin at a time on a fixed input stream.','在固定到达序列上运行公开的优先级函数，逐个选择箱子。'),
-    eoh:tr('Compare this evolved rule with FunSearch on the same stream of items.','在同一批物品上对比这条规则和 FunSearch。')
+    go:tr('The 6.2 starter plays both sides until two passes. Squares mark empty points awarded at the end. White gets 7.5 points of komi.','6.2 首版轮流执黑白，连续两次停着后数子。终局小方块标明空点归属，白方加 7.5 目。'),
   };
   const how=q('.learned-how');
   how.textContent=tr(...window.catalog.scopes[source.scope.kind]);
@@ -309,7 +297,7 @@ function choose(id,scroll=false){
     if(mode!=='raw')explainCode(state,mode==='guide',selected);
     text(q('.elapsed'),state.time);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
-    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'||id==='pong100'||moduleName==='paddle'?'Python':''):''):state.values[state.line]||'');
+    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'?'Python':''):''):state.values[state.line]||'');
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
@@ -372,9 +360,8 @@ function choose(id,scroll=false){
     loading.remove();ready=true;en();listing();
     const params=new URL(location.href).searchParams;
     if(id==='tanks'&&params.has('sample'))task.seek(Number(params.get('sample')));
-    if((moduleName==='paddle'||id==='pong100')&&params.has('frame'))task.seek(Number(params.get('frame')));
     if(id==='cifar100'&&params.has('rule'))task.seek(Number(params.get('rule')));
-    if(id==='go'&&params.has('move'))task.seek(Number(params.get('move')));
+    if(id==='go'&&params.has('move'))task.seek(params.get('move')==='end'?'end':Number(params.get('move')));
     if(params.get('view')==='guide')show('guide');
     else if(id===firstDemo&&ticket===1){
       const i=Number(params.get('line'))-1;
@@ -405,7 +392,7 @@ function choose(id,scroll=false){
       };
       worker.postMessage({action:'start',id,zh,options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=weights');
+      const mod=await import('./'+moduleName+'/index.js?v=focus');
       if(ticket!==session)return;
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}

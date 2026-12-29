@@ -7,7 +7,6 @@ import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import * as digits from '../../docs/lab/mnist/engine.js';
 import * as tanks from '../../docs/lab/tanks/engine.js';
-import * as dsp from '../../docs/lab/dsp/index.js';
 
 async function get(url, localName, hash) {
   const dir = process.argv[2];
@@ -97,12 +96,3 @@ while (run.k < 1024) {
 assert.equal(run.predicted.length - 50, 974);
 assert(Math.abs(tanks.rmse(run) - .21892315511348423) < 1e-12);
 console.log('Cascaded tanks RMSE', tanks.rmse(run), 'V');
-
-for (const [i, reference] of [1.7641477663062635, 1.2236185639733577].entries()) {
-  const sim = dsp.initialize();
-  while (!sim.done) for (const _ of dsp.update(sim, i)) { /* advance */ }
-  assert.equal(sim.steps, 1000);
-  assert.equal(sim.failed, false);
-  assert(Math.abs(sim.state[0] - reference) < 1e-9);
-  console.log(i === 0 ? 'DSP' : 'DSPo', sim.steps, 'steps, cart at', sim.state[0], 'm');
-}

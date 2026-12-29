@@ -1,4 +1,4 @@
-import {guide} from './guide.js?v=weights';
+import {guide} from './guide.js?v=focus';
 
 function add(parent, tag, className, label) {
   const el=document.createElement(tag);
@@ -228,6 +228,10 @@ function moveScores(box,task,t){
       for(const part of [row.base.toFixed(3),signed(row.tactics),signed(row.noise),row.weight])add(tr,'td','',part);
     }
     const best=d.top[0];
+    if(d.stop){
+      set(result,d.weak?t('Pass · best score below −2.8','停着 · 最佳分低于 −2.8'):t('Pass · already ahead after komi','停着 · 计入贴目后领先'));
+      return;
+    }
     set(result,best.point+' · v ≈ '+best.score.toFixed(5)+' → '+best.weight);
   };
 }
@@ -249,7 +253,6 @@ export function annotations(id,task,t,intro,rows) {
   const scope=catalog.entries.find(e=>e.id===id)?.scope;
   if(scope){
     const detail=add(intro,'details','scope-guide');
-    if(['cap','dsp','funsearch','eoh','sindy','pysr'].includes(id))detail.open=true;
     add(detail,'summary','',t(...catalog.scopes[scope.kind])+' · '+t('Why it’s here','收录依据'));
     const explanation=add(detail,'p','',t(...scope.why)+' ');
     const link=add(explanation,'a','',t('Source ↗','出处 ↗'));

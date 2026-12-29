@@ -1,10 +1,10 @@
-// Independent browser implementation of the 6.2 starter's opening rule.
+// Independent browser implementation of the 6.2 starter's deterministic move rule.
 // Only row-major intersections and deterministic genmove are supported here.
 const N=19, size=N*N;
-export const limit=24;
+export const limit=1536, pass=size, komi=7.5;
 const points=Array.from({length:size},(_,p)=>p);
 const col=p=>p%N, row=p=>Math.floor(p/N);
-export const vertex=p=>'ABCDEFGHJKLMNOPQRST'[col(p)]+(N-row(p));
+export const vertex=p=>p===pass?'pass':'ABCDEFGHJKLMNOPQRST'[col(p)]+(N-row(p));
 const neighbors=points.map(p=>points.filter(q=>Math.abs(col(p)-col(q))+Math.abs(row(p)-row(q))===1));
 const diagonal=points.map(p=>points.filter(q=>Math.abs(col(p)-col(q))===1&&Math.abs(row(p)-row(q))===1));
 const edge=points.map(p=>[9-Math.abs(col(p)-9),9-Math.abs(row(p)-9)].sort((a,b)=>a-b));
@@ -23,10 +23,10 @@ function random(seed){
   };
 }
 export function start(seed=1){
-  if(![1,2,3,4].includes(seed))throw new RangeError('Opening seed must be 1 to 4');
+  if(![1,2,3,4].includes(seed))throw new RangeError('Player seed must be 1 to 4');
   return {
     seed,draw:random(seed),board:new Uint8Array(size),history:new Set(),
-    moves:[],side:1,rank:[],counts:[],choice:null,decision:null,revision:0,played:false,
+    moves:[],passes:0,result:null,side:1,rank:[],counts:[],choice:null,decision:null,revision:0,played:false,
   };
 }
 
@@ -46,12 +46,35 @@ function chains(board){
   return at;
 }
 function distances(board,side){
-  const stones=points.filter(p=>board[p]===side);
-  return points.map(p=>{
-    let best=30;
-    for(const q of stones)best=Math.min(best,Math.abs(row(p)-row(q))+Math.abs(col(p)-col(q)));
-    return best<=10?best:30;
-  });
+  const d=new Uint8Array(size).fill(30),queue=[];
+  for(const p of points)if(board[p]===side){d[p]=0;queue.push(p)}
+  for(const p of queue)if(d[p]<10)for(const q of neighbors[p]){
+    if(d[q]>d[p]+1){d[q]=d[p]+1;queue.push(q)}
+  }
+  return d;
+}
+
+// Score the position as played. A vacant region belongs to one side only
+// when every bordering stone is of that color. No dead-stone adjudication.
+export function area(board){
+  const seen=new Uint8Array(size),counts=[0,0,0],owner=board.slice();
+  for(const p of points){
+    if(board[p]){counts[board[p]]++;continue}
+    if(seen[p])continue;
+    const region=[p];
+    seen[p]=1;
+    let mask=0;
+    for(const i of region)for(const j of neighbors[i]){
+      if(board[j])mask|=board[j];
+      else if(!seen[j]){seen[j]=1;region.push(j)}
+    }
+    if(mask===1||mask===2){
+      counts[mask]+=region.length;
+      for(const i of region)owner[i]=mask;
+    }
+  }
+  const black=counts[1],white=counts[2],margin=black-white-komi;
+  return {black,white,owner,margin,score:(margin>0?'B+':'W+')+Math.abs(margin)};
 }
 function candidate(s,p,groups){
   const {board,side}=s;
@@ -63,7 +86,7 @@ function candidate(s,p,groups){
   const next=board.slice();
   next[p]=side;
   dead.forEach(q=>{next[q]=0});
-  if(s.history.has(next.join('')))return null;
+  if(s.history.has(String.fromCharCode(...next)))return null;
   return {p,adjacent,free,allies,foes,dead,next};
 }
 function shape(s,g,m){
@@ -132,7 +155,7 @@ function tactics(v,t,p,us,them,last){
   if(attack&&liberties>1)add(f(f(1.35)+f(f(.73)*log(attack)))+(opposing>1?f(.4):0));
   if(defend&&liberties>=3)add(f(.9)+f(f(.53)*log(defend)));
   if(pressure&&liberties>=2)add(f(.32)+f(f(.28)*log(pressure)));
-  if(last!=null&&Math.min(us,them)<=3){
+  if(last!=null&&last!==pass&&Math.min(us,them)<=3){
     const a=Math.abs(row(last)-row(p)),b=Math.abs(col(last)-col(p));
     const r=a+b+Math.max(a,b);
     add(r<=3?.65:r<=6?.32:0);
@@ -150,12 +173,14 @@ export const lines=[
   'v = apply_tactics(v, groups, last_move)',
   'v += 0.45 * random_units(len(moves))',
   'n = maximum(1, (100 * exp(.8 * minimum(v, 8))).astype(int))',
+  'stop = best(v) < -2.8 or ahead_after_pass(board)',
   'keep = n >= max(n) // 2',
-  'choice = moves[keep][argmax(n[keep])]',
+  'choice = PASS if stop else best_move(moves, n, keep)',
   'board.play(choice)',
+  'if board.passes == 2: score_area(board, komi=7.5)',
 ];
 export function* step(s){
-  if(s.moves.length>=limit)return true;
+  if(s.result||s.moves.length>=limit)return true;
   const trace=(line,value)=>{s.revision++;return {line,value:String(value)}};
   s.side=1+s.moves.length%2;
   s.played=false;s.rank=[];s.choice=null;
@@ -166,30 +191,43 @@ export function* step(s){
   yield trace(2,moves.length);
   const us=distances(s.board,s.side),them=distances(s.board,3-s.side);
   yield trace(3,'19 × 19 × 2');
-  const opening=f(1-f(s.board.filter(Boolean).length/110));
+  const occupied=s.board.filter(Boolean).length;
+  const opening=Math.max(0,f(1-f(occupied/110)));
   const base=moves.map(({p})=>prior(p,us[p],them[p],opening));
-  yield trace(4,'max '+Math.max(...base).toFixed(3));
+  yield trace(4,'max '+Math.max(-100,...base).toFixed(3));
   const adjusted=moves.map((m,i)=>tactics(base[i],shape(s,groups,m),m.p,us[m.p],them[m.p],s.moves.at(-1)));
-  yield trace(5,'max '+Math.max(...adjusted).toFixed(3));
+  yield trace(5,'max '+Math.max(-100,...adjusted).toFixed(3));
   const v=adjusted.map(x=>f(x+f(f(.45)*s.draw())));
-  yield trace(6,'max '+Math.max(...v).toFixed(3));
+  yield trace(6,'max '+Math.max(-100,...v).toFixed(3));
   const counts=v.map(x=>Math.max(1,Math.trunc(f(100*f(Math.exp(f(f(.8)*Math.min(x,8))))))));
-  const best=Math.max(...counts), min=Math.floor(best/2);
+  const best=Math.max(0,...counts), min=Math.floor(best/2);
   // Record the actual components before the board changes. Inspecting a
   // decision must never draw another random number or alter the opening.
   const top=moves.map((_,i)=>i).sort((i,j)=>counts[j]-counts[i]).slice(0,4);
-  s.decision={move:s.moves.length+1,side:s.side,legal:moves.length,top:top.map(i=>({
+  const weak=Math.max(-100,...v)<f(-2.8);
+  const ahead=!!(s.passes&&occupied>160&&area(s.board).margin*(s.side===1?1:-1)>0);
+  const stop=weak||ahead;
+  s.decision={stop,weak,ahead,move:s.moves.length+1,side:s.side,legal:moves.length,top:top.map(i=>({
     point:vertex(moves[i].p),base:base[i],tactics:adjusted[i]-base[i],
     noise:v[i]-adjusted[i],score:v[i],weight:counts[i]
   }))};
   yield trace(7,'max '+best);
-  s.counts=Array(size).fill(0);
-  moves.forEach(({p},i)=>{if(counts[i]>=min){s.counts[p]=counts[i];s.rank.push(p)}});
-  yield trace(8,s.rank.length);
-  const move=moves[counts.indexOf(best)];
-  s.choice=move.p;
-  yield trace(9,vertex(move.p));
-  s.board=move.next;s.history.add(s.board.join(''));s.moves.push(move.p);s.played=true;
-  yield trace(10,vertex(move.p));
-  return s.moves.length>=limit;
+  yield trace(8,stop?'True':'False');
+  s.counts=Array(size+1).fill(0);
+  if(stop)s.counts[pass]=1;
+  else {
+    moves.forEach(({p},i)=>{if(counts[i]>=min){s.counts[p]=counts[i];s.rank.push(p)}});
+    yield trace(9,s.rank.length);
+  }
+  const move=stop?null:moves[counts.indexOf(best)];
+  s.choice=move?.p??pass;
+  yield trace(10,vertex(s.choice));
+  if(move){
+    s.board=move.next;s.history.add(String.fromCharCode(...s.board));s.passes=0;
+  }else s.passes++;
+  s.moves.push(s.choice);s.played=true;
+  yield trace(11,vertex(s.choice));
+  if(s.passes===2)s.result=area(s.board);
+  yield trace(12,s.result?.score??(s.passes+' / 2'));
+  return !!s.result||s.moves.length>=limit;
 }

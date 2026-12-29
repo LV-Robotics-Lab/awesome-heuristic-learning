@@ -103,3 +103,22 @@
 }
 @media(max-width:375px){.g-ply{display:none}.g-tools{gap:0}.g-tools button{padding-inline:5px}.g-vs>div{gap:5px}.g-report{gap:4px}.g-report [data-match=captures]{font-size:11px}}
 @media(max-width:820px) and (max-height:460px){.g-full{--g-h:315px}}
+
+/* Both Go players share one task tab and a persistent choice inside the board. */
+.go-modes{display:flex;align-items:center;gap:2px;background:#111310;padding:3px;border-radius:7px;white-space:nowrap}
+.go-modes a,.go-match .go-modes a{font-size:13px;color:#c2c9c2;display:flex;align-items:center;min-height:31px;border-radius:5px;padding:4px 10px;text-decoration:none}
+.go-modes a:hover,.go-match .go-modes a:hover{color:white;background:#2a2d2a}
+.go-modes a[aria-current],.go-match .go-modes a[aria-current]{background:#3c403b;color:#fff}
+@media(max-width:1240px){.g-top:has(.go-modes) strong{display:none}}
+@media(max-width:1040px){.g-top:has(.go-modes) .g-ply{display:none}}
+@media(max-width:540px){
+  .go-modes a,.go-match .go-modes a{font-size:12px;padding-inline:7px}
+  .g-top:has(.go-modes){gap:4px;padding-inline:7px}
+  .stage-head:has(.go-modes) strong{display:none}
+}
+@media(max-width:410px){
+  .g-switch .g-stone{display:none}
+  .go-modes a,.go-match .go-modes a{font-size:11.5px;padding-inline:5px}
+  .stage-head:has(.go-modes){padding-inline:6px;gap:5px}
+  .stage-head:has(.go-modes) .elapsed{font-size:11px}
+}

@@ -4,14 +4,11 @@ Found a program worth reading? [Suggest it here](https://github.com/LV-Robotics-
 
 ## What belongs here
 
-- **Policies** that choose actions or labels through an explicit rule, expression, algorithm or executable program.
-- **Dynamics models** that describe how a system changes under a given input.
-- **Discovery methods** that search, synthesize or refine programs using feedback.
-- **Walkthroughs** with a concrete implementation or a documented experiment.
+A policy maps an observation, history or clock to a decision on a concrete task. Show the input, the action or label, and how to tell whether it worked. A classifier can count as a one-step decision rule. A short formula, a coding challenge or a general algorithm search alone does not establish heuristic learning.
 
-A compact neural model can be relevant when its structure or discovery process is the subject of the example. File size alone tells readers little about how a decision is made. Include a primary source and describe any neural components, search, training or external runtime that matters to the result.
+For evidence of learning, look for an execution, feedback, a change to the software by a coding agent, and a new evaluation. The code may be fixed at deployment. Distinguish corrections made while a controller runs from revisions retained across trials. Describe any neural components and what still depends on them.
 
-For the specific experiment, identify the source of feedback and what changed between trials. Use `scope.kind` of `named` when the authors call it heuristic learning, `loop` for a documented comparable process, `related` for a comparison, or `unknown` when the final program is available but its origin is unclear. Give a primary link in `scope.source` and brief English and Chinese reasons in `scope.why`. Distinguish the research process from what the browser runs.
+Give a primary link in `scope.source` and a specific explanation in each language in `scope.why`. Set `scope.kind` to `named` when the authors use the term themselves or `loop` for a documented equivalent cycle applied to a task policy. The other labels keep the evidence explicit. Use `unknown` for policy examples with an unverified development process, `benchmark` for evaluation settings, and `model` for direct comparisons of prediction and control. The last three labels do not establish a learning process.
 
 ## Add a resource by pull request
 

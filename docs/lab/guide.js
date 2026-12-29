@@ -127,21 +127,9 @@ export function guide(id, lines, t) {
       t('Limit u to ±1 and send it to the single cart motor. Neither link has a motor.','把 u 限制到 ±1，再送给小车唯一的电机。两根摆杆都没有电机。'),
       t('Five physics steps advance the scene by 50 ms. A push acts through the simulation, changing the next reading.','五个物理步共推进 50 毫秒。推力作用于仿真小车，改变下一次的测量值。')
     ]);
-  if(id==='dsp')return pack(t('Two numbers balance the pole','两个读数让摆杆保持直立'),
-    t('From the same small tilt, both published rules update the motor every 20 ms using the pole angle and angular speed. The gray pole shows what happens without these corrections.',
-      '两条公开公式从相同的小倾角开始，每 20 毫秒根据杆的角度和角速度更新一次电机指令。灰色摆杆显示没有这些修正时的运动。'),[
-      t('x and v describe the cart. The policy uses only theta (pole angle in radians) and omega (angular speed in rad/s).','x 和 v 描述小车。策略只用 theta（杆的倾角，弧度）和 omega（角速度，弧度/秒）。'),
-      t('tilt weights the present angle. A larger lean calls for a stronger response.','tilt 给当前倾角加权。倾斜越大，相应的修正越强。'),
-      t('damping accounts for the direction and speed of the swing. The two formulas weight it differently.','damping 考虑摆动方向和快慢，两个公式给它的权重不同。'),
-      t('a adds the angle and rate terms to obtain the requested action.','a 将角度项和速度项相加，得到所需动作。'),
-      t('Round a to 32-bit precision, clip to ±1 and scale to a horizontal force of at most 30 N.','把 a 转成 32 位浮点数，限幅到 ±1，再换算为不超过 30 牛顿的水平力。'),
-      t('The environment updates all four state variables over 0.02 seconds using the chosen force.','仿真环境根据推力将四个状态变量推进 0.02 秒。'),
-      t('steps counts the completed control updates. A full run lasts 1,000 updates or 20 seconds.','steps 记录控制更新次数。完整一次为 1,000 步，共 20 秒。'),
-      t('Stop after 1,000 steps or if the cart passes ±2.4 m or the pole tilts beyond ±12°.','达到 1,000 步，或小车位置超出 ±2.4 米，或摆杆倾角超出 ±12° 时停止。')
-    ]);
   if(id==='go')return pack(t('How does it choose the next stone?','下一颗棋子下在哪儿？'),
-    t('The first program written by 6.2 Astra plays both colors for 24 moves. Each turn it reads the board, the side to play and the move history. It scores every legal point and plays the one with the highest weight. The table shows the top four before filtering.',
-      '6.2 Astra 写的第一版程序轮流执黑白，下开局的前 24 手。每次读取棋盘、轮到哪方和走棋历史，给每个合法落点评分，选权重最高的一点。表中列出筛选前权重最高的四个点。'),[
+    t('The first program written by 6.2 Astra plays both colors until two consecutive passes. Each turn it reads the board, the side to play and the move history. It scores every legal point and plays the one with the highest weight. The table shows the top four before filtering.',
+      '6.2 Astra 写的第一版程序轮流执黑白，直到双方连续停着。每次读取棋盘、轮到哪方和走棋历史，给每个合法落点评分，决定落子或停着。表中列出筛选前权重最高的四个点。'),[
       t('side names the player to move. Black goes first.','side 表示轮到哪一方，黑棋先行。'),
       t('groups connects same-color neighbors and tracks their liberties, the empty points beside each chain.','groups 记录相连的同色棋块和每块棋的气，即相邻空点。'),
       t('moves keeps empty points that pass the capture, suicide and repetition checks.','moves 保留经过提子、自杀和重复局面检查的可落子空点。'),
@@ -150,66 +138,11 @@ export function guide(id, lines, t) {
       t('Adjust v for captures, defense, liberties, eye filling and proximity to the last move.','根据提子、防守、气、填眼和上一步的位置调整 v。'),
       t('In the C++ source, draw() supplies random bits. For each legal point, search() adds a number from 0 up to 0.45 to the rule score. Reusing the seed repeats the same opening.','原版 C++ 的 draw() 生成伪随机数。search() 给每个合法点的规则分加一个从 0 到 0.45 之间的扰动。种子相同，开局就相同。'),
       t('Add the position score, tactical adjustment and noise to get v. The formula turns v into an integer weight for ranking. No games are simulated to obtain it.','位置分、战术加分和随机扰动相加得到 v。公式把 v 换成用于排序的整数权重。程序没有模拟对局，也没有估计胜率。'),
+      t('Pass if the best score falls below −2.8. Also pass after the other side passes when more than 160 stones are on the board and this side leads after komi.','最佳得分低于 −2.8 时停着。若对方刚停着、盘上超过 160 子且算上贴目后己方领先，也选择停着。'),
       t('keep marks points with at least half the highest weight, rounded down.','keep 标出权重达到最高权重一半（向下取整）的点。'),
-      t('choice is the first point with the highest retained weight.','choice 取保留点中第一个权重最大的点。'),
-      t('Place the stone, remove captures and save the new board in the position history.','落子、提子，并将新局面存入历史记录。')
-    ]);
-  if(id==='cap')return pack(t('Turn geometry into drawing paths','把几何形状转换成绘图路径'),
-    t('These published commands specify the shape and scale in advance. They produce coordinates on a board. The browser draws between the points without a robot or a language model.',
-      '公开程序预先指定形状和缩放倍数，算出白板上的路径坐标。浏览器在点之间绘制轨迹，不调用真实机械臂或语言模型。'),[
-      t('c converts the middle of the normalized drawing area into the board’s local coordinates.','c 把归一化绘图区的中点转换成白板的局部坐标。'),
-      t('polygon is a regular hexagon centered at c with a radius of 0.05 m.','polygon 是以 c 为中心、半径 0.05 米的正六边形。'),
-      t('loop contains six vertices and repeats the first point at the end to close the path.','loop 存有六个顶点，末尾再重复起点使路径闭合。'),
-      t('Follow each edge in order. The cursor interpolates between the stored points.','依次走过各条边，光标在路径点之间插值移动。'),
-      t('cut connects opposite vertices 0 and 3, dividing the hexagon in half.','cut 连接相对的 0 号和 3 号顶点，将六边形平分。'),
-      t('Move from one endpoint of cut to the other and draw the diagonal.','从 cut 的一个端点走到另一个端点，画出对角线。'),
-      t('Clear the marks but keep the original coordinates for reuse.','擦掉笔迹，保留原坐标供后续使用。'),
-      t('pts takes the outline first and the diagonal second. Each path is scaled separately.','pts 先取轮廓再取对角线，分别缩放两条路径。'),
-      t('m is the coordinate mean of this path. The repeated starting point shifts the outline’s mean slightly.','m 是当前路径的坐标均值。轮廓的起点出现两次，会让均值略有偏移。'),
-      t('Double each point’s displacement from m and add m back to get scaled.','把每个点相对 m 的位移放大两倍，再加回 m，得到 scaled。'),
-      t('Draw this enlarged path. Both paths retain their own center of scaling.','绘制放大后的路径。两条路径各自保留自己的缩放中心。')
-    ]);
-  if(id==='funsearch'||id==='eoh')return pack(
-    id==='funsearch'?t('Choose a bin by its leftover space','按装入后的剩余空间选箱'):t('Balance tight fits against spare room','权衡紧凑装箱和预留空间'),
-    t('The same 500 items arrive one by one. Only the current item and each bin’s free space reach the rule. A placement changes the options for the next item.',
-      '两种规则面对同一批依次到达的 500 个物品。每次只读取当前物品和各箱剩余容量，装入后会改变下一次选择。'),[
-      t('i counts previous placements. x is the size of the next item.','i 是已装入的物品数，x 是下一个物品的大小。'),
-      t('ids lists every bin with at least x free units. Unused bins start with 150 units.','ids 列出所有能装下 x 的箱号。空箱容量为 150。'),
-      ...(id==='funsearch'?[
-        t('gap is the space each candidate would have left after taking the item.','gap 表示每个候选箱放入物品后会剩余多少空间。'),
-        t('cut divides gaps into nine ranges. A gap of two belongs to the first range.','cut 把剩余空间分成九档。恰好剩余 2 时属于第一档。'),
-        t('pts assigns one score to each range. A gap of zero, one or two earns four points.','pts 依次给出各档的分数。剩余量为 0、1 或 2 都得 4 分。'),
-        t('searchsorted finds the first cutoff at least as large as the gap. take retrieves that range’s score.','searchsorted 找到第一个不小于 gap 的分界点，take 取出该档分数。')
-      ]:[
-        t('b stores each feasible bin’s remaining capacity before placement.','b 是各个候选箱放置前的剩余容量。'),
-        t('gap is the capacity that would remain after placing x.','gap 是放入 x 后将剩余的容量。'),
-        t('e grows exponentially with gap, so the first term in the final score falls rapidly as space increases.','e 随 gap 指数增长，使最终分数的第一项随剩余空间增大而迅速下降。'),
-        t('comb multiplies the fraction x/b filled by this item by the square root of the remaining space.','comb 将物品占当前余量的比例 x/b 乘以放置后剩余空间的平方根。'),
-        t('bonus gives an extra half point to bins that would still have room for more than three times x.','如果放置后的余量超过 x 的三倍，bonus 会多给半分。'),
-        t('score adds the tight-fit term, comb and bonus for each feasible bin.','每个候选箱将紧密填充项、comb 和 bonus 相加，得到 score。')
-      ]),
-      t('j is the original index of the highest-scoring bin. The earliest bin wins ties.','j 是得分最高的箱号。并列时取最靠前的箱子。'),
-      t('Commit the choice. Only bin j loses x units of free space.','完成装箱。只有第 j 个箱子的剩余容量减少 x。')
-    ]);
-  if(id==='sindy')return pack(t('Fit equations, then predict a new trajectory','拟合方程，再预测新轨迹'),
-    t('Fit a model from 5,000 simulated Lorenz states starting at (−8, 8, 27). Then start both the model and reference at (8, 7, 15) and let them evolve independently.',
-      '用从 (−8, 8, 27) 出发的 5,000 个洛伦兹系统状态拟合模型。再让模型和参考方程都从 (8, 7, 15) 出发，各自独立演化。'),[
-      t('X holds the training trajectory. W fits three rates to constant, linear and quadratic terms. Refit after dropping coefficients below 0.1 in magnitude.','X 是训练轨迹。W 用常数、一次项和二次项拟合三个变化率，剔除绝对值小于 0.1 的系数后重新拟合。'),
-      t('dx estimates how fast x changes by weighting ten features of the current x, y and z.','dx 用当前 x、y、z 的十个特征加权估算 x 的变化率。'),
-      t('dy uses the second row of W to estimate the rate of change of y.','dy 用 W 的第二行估算 y 的变化率。'),
-      t('dz uses the third row of W for the z component.','dz 用 W 的第三行估算 z 的变化率。'),
-      t('Run five fourth-order Runge–Kutta steps of 0.002 time units. Recompute the rates at each intermediate state.','采用四阶龙格–库塔法推进五步，步长为 0.002，每个中间状态都重新计算变化率。'),
-      t('gap is the 3D distance between prediction and reference. The reference never corrects the prediction.','gap 是预测和参考之间的三维距离。模型不会用参考结果纠正预测。')
-    ]);
-  if(id==='pysr')return pack(t('Test one expression at a time','逐个测试候选公式'),
-    t('Each expression predicts a number for a pair of inputs. The browser tests 401 points on a line. The final option refits three coefficients on separate samples. The full Julia search runs outside this demo.',
-      '每条表达式将两个输入映射为一个预测值。浏览器沿一条直线测试 401 个点，最后一项用另外的样本重新拟合三个系数。完整的 Julia 搜索在演示之外进行。'),[
-      ...(lines.length===6?[t('Fit a, b and c by least squares on 128 generated examples. They weight the square, cosine and constant terms.','在 128 个生成样本上用最小二乘法估计 a、b 和 c，分别对应平方项、余弦项和常数项。')]:[]),
-      t('k indexes the test points. x3 is the input swept along the horizontal axis.','k 是测试点下标，x3 是沿横轴扫描的输入。'),
-      t('Set x0 in proportion to x3 so two inputs can be plotted on a single curve.','令 x0 与 x3 成正比，让两个输入可以用一条曲线展示。'),
-      t('target is the value of the tutorial’s reference equation for this input.','target 是教程中参考方程在这个输入处的值。'),
-      t('y is the value predicted by the selected expression at exactly the same point.','y 是所选表达式在同一个点给出的预测值。'),
-      t('error is the root mean square difference between y and target over the points seen so far.','error 是至今所有测试点上 y 和 target 的均方根误差。')
+      t('Pass when stop is true. Otherwise choose the first point with the highest retained weight.','stop 为真时停着，否则取保留点中第一个权重最大的点。'),
+      t('Pass or place the stone. When placing a stone, remove captures and record the new position.','停着或落子。落子后提掉无气的敌方棋子，保存新局面。'),
+      t('Two successive passes end the game. Count stones and empty regions surrounded by one color. White gets 7.5 extra points. Small squares mark territory.','连续两次停着后终局，统计盘上棋子和仅被同色包围的空点。白方加 7.5 目，小方块标出空点归属。')
     ]);
   throw new Error('Missing guide for '+id);
 }

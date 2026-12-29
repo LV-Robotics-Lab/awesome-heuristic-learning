@@ -1,6 +1,6 @@
 # 19×19 Go
 
-[Play the 6.3 final player](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go63) · [Inspect the 6.2 opening](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go)
+[Play the 6.3 final player](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go63) · [Watch 6.2 play a full game](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go)
 
 ## 6.3 final player
 
@@ -47,7 +47,7 @@ The player and rules are Jiayi Weng’s research release. See the [upstream sour
 
 ## 6.2 starter
 
-This example implements the [6.2 starter policy](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/6.2/start/solution.h) in JavaScript. It uses the [board rules](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/board.h) and [genmove driver](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/main.cc). The scope is the opening, up to 24 alternating moves. The fitted players, model weights, stochastic training sampler, pass logic for late play and territory scoring lie outside this demo.
+This example implements the [6.2 starter policy](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/6.2/start/solution.h) in JavaScript. It uses the [board rules](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/board.h) and [genmove driver](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/main.cc). One starter chooses moves for both sides in deterministic GTP mode. The source also has a separate training mode that samples moves. Use **Play to end** to run the whole game and **SGF** to save it.
 
 For each turn the browser constructs chains, liberties and legal intersections, including captures and positional repetition checks. It applies the starter's position and tactical preferences, consumes a seeded perturbation at each legal intersection, and converts the resulting scores to integer root counts. The interface displays the surviving candidates. The move with the largest count wins, with ties broken in row-major order.
 
@@ -57,17 +57,27 @@ For each turn the browser constructs chains, liberties and legal intersections, 
 
 The threshold is half the largest weight rounded down, or 1,533. F17, D11, H17 and D9 survive. The engine plays F17. Choosing the same seed repeats the random draws, while every move is computed from the position at that turn.
 
+### When the game ends
+
+The starter passes when the best score is below −2.8. After an opponent passes, it also passes if there are more than 160 stones and its side leads after komi. Two consecutive passes end the game. Each side gets its stones plus empty regions bordered by that color alone. White gets 7.5 extra points. The small squares on the final board mark the counted empty points.
+
+| Seed | Moves | Result |
+| --- | ---: | --- |
+| [1](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?goSeed=1&move=end#go) | 368 | W+32.5 |
+| [2](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?goSeed=2&move=end#go) | 377 | B+40.5 |
+| [3](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?goSeed=3&move=end#go) | 365 | B+29.5 |
+| [4](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?goSeed=4&move=end#go) | 397 | W+32.5 |
+
 ### Verify
 
-Run `node tools/go/check.mjs` with Node 22 or later. This compares the four 24-move sequences and a digest of all 34,656 intersection counts with the C++ reference. Only the test stores expected moves. The website computes the position and decision at every step.
+Run `node tools/go/check.mjs` with Node 22 or later. The checksums cover the chosen move, score margin, consecutive passes and all 362 root weights at each of 1,507 decisions across the four seeds. The opening check still covers the first 24 moves in each game independently.
 
-To obtain the move sequences from the upstream checkout at the revision linked above, run the following in its root.
+To compare every value with native C++, set `BNN` to a checkout of the linked revision and run the following from this repository.
 
 ~~~sh
-clang++ -O2 -ffp-contract=off -std=c++17 -Igo -Igo/6.2/start go/main.cc -o /tmp/hp-go-ref
-for seed in 1 2 3 4; do
-  for i in {1..12}; do printf 'genmove B\ngenmove W\n'; done | /tmp/hp-go-ref --seed "$seed"
-done
+clang++ -O2 -ffp-contract=off -std=c++17 -I"$BNN/go" -I"$BNN/go/6.2/start" tools/go/reference62.cc -o /tmp/ahl-62
+/tmp/ahl-62 > /tmp/ahl-62.txt
+node tools/go/check.mjs /tmp/ahl-62.txt
 ~~~
 
-Each seed starts a new process with one player shared by Black and White. To reproduce the root-count checksum, collect `out[point(i)]` for intersections 0 through 360 immediately after the call to `player.search`. Serialize the integer array of shape 4 × 24 × 361 as UTF-8 JSON without spaces or a trailing newline, then compute SHA-256. The comparison uses separate single-precision multiplications and additions. On Apple silicon the default compiler settings changed one root count by one while leaving all moves unchanged.
+The reference uses separate single-precision multiplications and additions. Fused operations can change individual weights.
