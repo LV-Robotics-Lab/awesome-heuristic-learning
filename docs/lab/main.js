@@ -1,5 +1,5 @@
 import {Runner} from './runner.js';
-import {annotations} from './inspect.js?v=weights';
+import {annotations} from './inspect.js?v=activities';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 const cases=window.labCases;
@@ -16,6 +16,8 @@ const icons={
   ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
+  breakout:'M3 3h18v4H3ZM3 9h5m3 0h4m3 0h3M9 20h9M12 14a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  pong:'M3 3v11m18-4v11M10 3v2m0 5v3m0 5v3m7-14a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
   ant:'M8 10h8v4H8ZM8 10 5 5 2 8m14 2 3-5 3 3M8 14l-3 5-3-3m14-2 3 5 3-3',
   envpool:'M2 21h20M8 21v-4h8v4m-4-4 4-7-7-6M6 4a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm8 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z',
   go:'M3 3h18v18H3ZM9 3v3m0 6v9m6-18v9m0 6v3M3 9h3m6 0h9M3 15h9m6 0h3M6 9a3 3 0 1 1 6 0 3 3 0 1 1-6 0Zm6 6a3 3 0 1 1 6 0 3 3 0 1 1-6 0Z',
@@ -105,6 +107,7 @@ function choose(id,scroll=false){
     url.searchParams.delete('line');
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
+    url.searchParams.delete('frame');
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
   close();active=id;
@@ -160,6 +163,8 @@ function choose(id,scroll=false){
     ball:tr('A clock drives all 21 joints. The hand gets no feedback from the sphere.','只用时钟控制 21 个关节，不读取小球的状态。'),
     mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
     tanks:tr('Pump history predicts the lower tank’s sensor voltage every four seconds. White shows the measured level.','根据水泵输入的历史，每四秒预测一次下水箱的水位传感器电压。白线是实测值。'),
+    breakout:tr('White tracks the recorded paddle. Orange shows the controller’s response to the same ball. Try Before bounce and Contact.','白线是录像里的挡板，橙线是程序看到同一条球路后算出的挡板。可对比「撞墙前」和「接球」。'),
+    pong:tr('The EnvPool controller responds to a synthetic incoming ball. Change its height or slope to test the return.','用合成的来球测试 EnvPool 挡板策略。改变起始高度或斜率，看看接球点如何变化。'),
     ant:tr('The released rhythmic gait runs on its own here. The recorded video adds a planner.','此处运行公开的节律步态，作者的对照视频还使用了规划器。'),
     envpool:tr('Push the cart to test the controller’s response to a disturbance.','给小车一个冲量，观察反馈控制如何响应。'),
     cap:tr('The published program generates drawing paths here. The language model and robot are outside this demo.','运行已发布的轨迹生成程序。此处不调用语言模型或真实机械臂。'),
@@ -282,7 +287,7 @@ function choose(id,scroll=false){
     if(mode!=='raw')explainCode(state,mode==='guide',selected);
     text(q('.elapsed'),state.time);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
-    text(q('.watch output'),mode==='raw'?(task.raw?(id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'?'Python':''):''):state.values[state.line]||'');
+    text(q('.watch output'),mode==='raw'?(task.raw?(id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||moduleName==='paddle'?'Python':''):''):state.values[state.line]||'');
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
@@ -345,6 +350,7 @@ function choose(id,scroll=false){
     loading.remove();ready=true;en();listing();
     const params=new URL(location.href).searchParams;
     if(id==='tanks'&&params.has('sample'))task.seek(Number(params.get('sample')));
+    if(moduleName==='paddle'&&params.has('frame'))task.seek(Number(params.get('frame')));
     if(id==='go'&&params.has('move'))task.seek(Number(params.get('move')));
     if(params.get('view')==='guide')show('guide');
     else if(id===firstDemo&&ticket===1){

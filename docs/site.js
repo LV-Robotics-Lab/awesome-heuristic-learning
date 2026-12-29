@@ -106,7 +106,7 @@ function render(){
   filters(); renderList();
 }
 function mediaLabel(k){
-  const names={'pen-spin':tr('Blog','作者博客'),unitree:tr('X post','X 原帖'),revo3:tr('X post','X 原帖'),'revo-gif':tr('Repository GIF','仓库 GIF'),cranmer154:'154 B · NumPy',solstice147:'147 B · NumPy',solstice130:'130 B · Jelly'};
+  const names={breakout:tr('Essay clip','文章片段'),'pen-spin':tr('Blog','作者博客'),unitree:tr('X post','X 原帖'),revo3:tr('X post','X 原帖'),'revo-gif':tr('Repository GIF','仓库 GIF'),cranmer154:'154 B · NumPy',solstice147:'147 B · NumPy',solstice130:'130 B · Jelly'};
   if(names[k])return names[k];
   if(k.includes('score'))return k.match(/score(\d+)/)[1]+tr(' points',' 分');
   if(k.startsWith('d1_'))return 'D1 · Basic';
@@ -179,7 +179,7 @@ function setPlayer(e,k,autoplay=true){
      tr('An offset after a long dry spell changes the bounce.','长时间没有得分时，稍微偏移接球位置，改变反弹方向。'),
      tr('A shorter lead helps the paddle intercept fast, low balls.','对低位快球减少提前量，避免挡板移动过头。'),
      tr('Correcting late paddle drift clears the last bricks.','修正后期挡板漂移，清除最后几块砖。')];
-    const msg=document.createElement('p');msg.className='note';msg.textContent=changes[e.media.indexOf(k)];stage.append(msg);
+    const msg=document.createElement('p');msg.className='note';msg.textContent=k==='breakout'?tr('This 4.9-second clip supplies the observations in the live experiment. The four full runs come from Learning Beyond Gradients.','4.9 秒的原片为在线演示提供观测数据。另四段完整演示来自 Learning Beyond Gradients。'):changes[e.media.indexOf(k)];stage.append(msg);
   }
   const chapters={
     pen:[[0,'Catch','接笔'],[21,'Code','代码'],[41,'Eight poses','八个手势'],[48,'Thicker pen','粗笔测试']],
@@ -224,6 +224,7 @@ function openItem(key,autoplay=true){
   } else {
     const attached=e.media||[];
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
+      (e.id==='bnn'&&live('breakout')?'<button class="notes-run" data-run="breakout">'+icon('play')+tr('Run the Breakout controller','运行打砖块策略')+'</button>':'')+
       (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Play against the 6.3 final player','与 6.3 终版对弈')+'</button>':'')+
       (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Inspect the 6.2 opening','查看 6.2 开局'):tr('Run in browser','浏览器运行'))+'</button>':'')+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+

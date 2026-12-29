@@ -217,19 +217,44 @@
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "Four controller versions show a paddle escaping repetitive trajectories, intercepting fast balls and correcting late drift. The recorded scores rise from 387 to 864.",
-      "四版控制器先后解决球路循环、低位快球拦截和后期挡板漂移，回放得分从 387 提升至 864。"
+      "The controller predicts where a descending ball will land after wall bounces. Compare its decisions on the 294-frame essay clip with the four original runs from 387 to 864 points.",
+      "控制器考虑撞墙后的折返，估计球的落点。对照文章短片的 294 帧逐步检查策略，也可以查看 387 到 864 分的四段原始录像。"
     ],
     "links": {
       "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
-      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/atari/breakout"
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/atari/breakout",
+      "Control": "https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/atari/_paddle.py#L169"
     },
     "media": [
       "heuristic_breakout_score387_tunnel0_render210x160",
       "heuristic_breakout_score507_stuckbreaker_render210x160",
       "heuristic_breakout_score839_fastlead_render210x160",
-      "heuristic_breakout_ci3985ae2_score864_render210x160"
+      "heuristic_breakout_ci3985ae2_score864_render210x160",
+      "breakout"
+    ],
+    "note": [
+      "The browser computes new actions on measured frames. The scores belong to the recorded games.",
+      "网页根据录像观测重新计算动作。原录像的得分独立于网页计算。"
     ]
+  },
+  {
+    "id": "pong",
+    "category": "games",
+    "name": [
+      "Pong interception",
+      "乒乓球接球预测"
+    ],
+    "author": "Jiayi Weng · EnvPool",
+    "year": 2026,
+    "summary": [
+      "Vary the incoming angle to see how a paddle controller predicts the next wall bounce. The live probe uses synthetic coordinates and the EnvPool v1.4.0 raw-screen rule.",
+      "改变来球方向，观察挡板控制器如何预测撞墙后的落点。浏览器用合成坐标测试 EnvPool v1.4.0 的原始画面规则。"
+    ],
+    "links": {
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/atari/pong/heuristic_pong.py",
+      "Control": "https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/atari/_paddle.py#L129",
+      "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/results/atari-openings.csv"
+    }
   },
   {
     "id": "ant",

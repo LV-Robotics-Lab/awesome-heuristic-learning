@@ -4,6 +4,8 @@ window.labCases = {
   ball:['Sphere rotation','转球','BrainCo Revo3','103 B','physics'],
   mnist:['MNIST','数字识别','MNIST','154 / 147 / 130 B','mnist'],
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
+  breakout:['Breakout','打砖块','Breakout','EnvPool','paddle'],
+  pong:['Pong','乒乓球','Pong','EnvPool','paddle'],
   ant:['Ant gait','四足步态','MuJoCo Ant','Rhythmic gait','physics'],
   envpool:['Double pendulum','双倒立摆','EnvPool','Double pendulum','physics'],
   go63:['Play Go · 6.3','围棋对弈 · 6.3','19×19 Go','6.3 final','match'],

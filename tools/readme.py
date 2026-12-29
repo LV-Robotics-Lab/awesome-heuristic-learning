@@ -29,7 +29,7 @@ CAPTIONS = {
     'mnist': ('3 classifiers', '3 个分类器'),
     'tanks': ('80 B of weights', '80 B 参数'),
 }
-RUNNABLE = {'pen','ball','mnist','tanks','ant','envpool','dsp','cap','go','sindy','pysr','funsearch','eoh'}
+RUNNABLE = {'breakout','pong','pen','ball','mnist','tanks','ant','envpool','dsp','cap','go','sindy','pysr','funsearch','eoh'}
 PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code'}
 SHORT = {

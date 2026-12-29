@@ -233,7 +233,7 @@ function moveScores(box,task,t){
 }
 
 export function annotations(id,task,t,intro,rows) {
-  const {title,summary,notes}=guide(id,task.lines,t);
+  const {title,summary,notes}=task.guide??guide(id,task.lines,t);
   if(notes.length!==rows.length)throw new Error('Trace and notes differ for '+id);
   intro.replaceChildren();
   add(intro,'h3','',title);
