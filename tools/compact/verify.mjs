@@ -78,7 +78,7 @@ console.log('JS counts', counts);
 assert.deepEqual(outputs.slice(2).map(o=>createHash('sha256').update(o).digest('hex')),jellyHashes);
 assert.deepEqual(counts, [9511, 9526, 9666, 9666, 9513]);
 assert.equal(disagreements, 453);
-console.log('MNIST', labels.length, counts, 'NumPy disagreements', disagreements);
+console.log('MNIST', labels.length, counts, '154 B vs 147 B model disagreements', disagreements);
 
 const model = await tanks.parseNotebook(nb.toString());
 const {P} = model;
@@ -104,5 +104,5 @@ while (run.k < 1024) {
   if (k === 759) assert.equal(y.toFixed(4), '9.1797');
 }
 assert.equal(run.predicted.length - 50, 974);
-assert(Math.abs(tanks.rmse(run) - .21892315511348423) < 1e-12);
+assert.equal(tanks.rmse(run), .2189231551134843);
 console.log('Cascaded tanks RMSE', tanks.rmse(run), 'V');

@@ -54,6 +54,16 @@ The diagram follows the [benchmark apparatus](https://www.nonlinearbenchmark.org
 
 The [model by xchraf](https://github.com/xchraf/small_ctsubnet/blob/747cfe1dd04c9c17ab8b3fc1e3379c224911162d/small_ctsubnet.ipynb) uses 40 float16 coefficients, or 80 bytes before base64 encoding. This counts model parameters only. [The viewer](../../docs/lab/tanks/engine.js) initializes its state with input and output samples 34 and 49. It predicts the sensor voltage before each state update. The model combines linear dynamics and three rectified features, then takes a fourth-order Runge–Kutta step per sample. Each step represents four physical seconds. The error over samples 50 through 1,023 is **0.218923 V RMSE**. The measurements after initialization are used only for comparison and scoring. Seeking integrates again from the same initial state.
 
+[Check the notebook](check_tanks.py) on the original archive with NumPy 2.2.6. The verifier executes the pinned model and error cells, passing the two validation channels directly from the MATLAB file. The browser receives only the notebook source. On the arm64 reference system Node and Chromium matched every predicted voltage, both state variables before and after each update, all 3,896 derivative vectors and all 974 running RMSE values. The combined reference digest is `fecfd2a6c5d4bfa7e2a0753fdef348c6570369e1646e6e64eed960ce201a5f13`. A different BLAS implementation can change the last bits.
+
+~~~sh
+python3 tools/compact/check_tanks.py CascadedTanksFiles.zip
+# With Playwright and the local preview server running
+python3 tools/compact/check_tanks.py CascadedTanksFiles.zip --browser http://127.0.0.1:4198/
+~~~
+
+The small [multiply-add module](dot.c) preserves the arm64 rounding order of the notebook's two-column matrix products. Regenerate it with `python3 tools/compact/dot.py /path/to/wasi-sdk` using WASI SDK 35.0.
+
 [Inspect the decoded matrix](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?sample=759&line=2#tanks) or [check the predicted voltage](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?sample=759&line=9#tanks) at 3,036 s. The two internal state values are about 0.865267 and 1.669491. Multiplying by the two coefficients in `P[5]` and adding `P[6, 0]` gives 9.1797 V. The 3.3380 V pump input drives the next state update. The lower sensor recorded 9.2203 V at this sample.
 
 The [test channels](../../docs/lab/tanks/measurements.js) are from Maarten Schoukens, Per Mattson, Torbjörn Wigren and Jean-Philippe Noël (2020), [Cascaded Tanks Benchmark Combining Soft and Hard Nonlinearities](https://doi.org/10.4121/12960104.v1), 4TU.ResearchData. Both the original data and this conversion are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). To regenerate the JavaScript arrays from the full-precision MATLAB validation channels, run `python3 tools/compact/tanks.py CascadedTanksFiles.zip` with the [original archive](https://data.4tu.nl/file/d4810b78-6cdd-48fe-8950-9bd601e5f47f/3b697e42-01a4-4979-a370-813a456c36f5).
