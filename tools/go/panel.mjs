@@ -1,5 +1,5 @@
 // Usage: node tools/go/panel.mjs /checkout/go results.jsonl 4
-// A local Chromium run of the 6.3 player. The worker gets ONLY the opposing
+// GO_PLAYER selects the WASM player. The worker gets ONLY the opposing
 // color's moves. Compare the returned actions against the record in Node.
 import {readFileSync,existsSync,appendFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -9,13 +9,16 @@ import {createServer} from 'node:http';
 import {createRequire} from 'node:module';
 import {once} from 'node:events';
 import assert from 'node:assert/strict';
+import {players} from '../../docs/lab/go63/engine.js';
+const config=players[process.env.GO_PLAYER||'63-selected'];
+assert(config?.id,'Unknown GO_PLAYER');
 const {chromium}=createRequire(import.meta.url)('playwright');
 const [base,output,threads='2']=process.argv.slice(2);
 const n=Number(threads);
 assert(Number.isInteger(n)&&n>=1&&n<=8);
-const records=readFileSync(resolve(base,'6.3/endpoint.csv.gz'));
+const records=readFileSync(resolve(base,config.records));
 const hash=buf=>createHash('sha256').update(buf).digest('hex');
-assert.equal(hash(records),'b78a017da06585bde74d9692df314bfcb22dff73c6ceedc0d592cf7ef1eba84a');
+assert.equal(hash(records),config.recordHash);
 const games=gunzipSync(records).toString().trim().split(/\r?\n/).slice(1)
   .filter(line=>line.startsWith('pachi,')).map((line,id)=>{
     const [,seed,color,result,,diff,,trials,moves]=line.split(',');
@@ -25,12 +28,12 @@ assert.equal(games.length,512);
 const contents={
   '/':['text/html','<!doctype html><title>Local Go verification</title>'],
   '/engine.js':['text/javascript',readFileSync(new URL('../../docs/lab/go63/engine.js',import.meta.url))],
-  '/engine.wasm':['application/wasm',readFileSync(new URL('../../docs/lab/go63/player.wasm',import.meta.url))],
-  '/policy.bin':['application/octet-stream',readFileSync(resolve(base,'6.3/selected/policy.bin'))],
+  '/engine.wasm':['application/wasm',readFileSync(new URL('../../docs/lab/go63/'+config.wasm,import.meta.url))],
+  '/policy.bin':['application/octet-stream',config.policySize?readFileSync(resolve(base,config.source+'/policy.bin')):new Uint8Array(0)],
   '/eval.js':['text/javascript',`
 import {openEngine,cap} from "./engine.js";
 const read=async u=>(await fetch(u)).arrayBuffer();
-const engine=await openEngine(...await Promise.all([read("/engine.wasm"),read("/policy.bin")]));
+const engine=await openEngine(...await Promise.all([read("/engine.wasm"),read("/policy.bin")]),"${config.id}");
 onmessage=({data:{id,seed,color,opponent}})=>{
   try{
     engine.reset([],seed);
@@ -54,6 +57,7 @@ onmessage=({data:{id,seed,color,opponent}})=>{
 postMessage({ready:true});`]
 };
 const wasm=hash(contents['/engine.wasm'][1]);
+assert.equal(wasm,config.wasmHash);
 const server=createServer((req,res)=>{
   const pair=contents[req.url];
   if(!pair||!Array.isArray(pair)){res.writeHead(404);res.end();return}
@@ -72,7 +76,7 @@ const browser=await chromium.launch({...(process.env.HP_BROWSER?{channel:process
 try{
   const page=await browser.newPage();
   const version=browser.version();
-  console.log('Chromium',version,wasm,'workers',n,'previously checked',seen.size);
+  console.log(config.id,'Chromium',version,wasm,'workers',n,'previously checked',seen.size);
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   const pending=games.filter(g=>!seen.has(g.id));
   let at=0;

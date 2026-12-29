@@ -1,16 +1,19 @@
-import {START,configs} from './simulation.js';
+import {START,configs} from './simulation.js?v=runners';
 
 // Keep the original #ant and #envpool links. Both routes select the same tab.
 export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
   const scene=id==='ant'?(key==='gait'?'gait':'ant'):Object.hasOwn(configs,key)?key:'double';
   const labels={
+    humanoid:t('Humanoid','人形奔跑'),
     double:t('Double pendulum','双倒立摆'),pole:t('Single pendulum','单倒立摆'),
     reach:t('Reacher','机械臂触点'),swim:t('Swimmer','游泳机器人'),ant:t('Ant · MPC','四足 · MPC'),gait:t('Ant · Gait','四足 · 步态')
   };
   const notes={
-    ant:t('Each action tests 96 plans in MuJoCo. Choose Gait to compare the earlier policy on the same start. Contact dynamics can change the final score.',
-      '每步在 MuJoCo 里试走 96 个方案。切换到步态版，可从同一起点比较。接触动力学的数值差异会影响最终得分。'),
+    humanoid:t('The runner uses its height, tilt and joint motion to balance each stride. Try seed 60040211 to see it fall. Orange marks the right limbs and five-metre intervals.',
+      '机器人读取高度、躯干朝向和关节运动来保持平衡。选择种子 60040211 可观察摔倒。橙色标出右侧肢体，跑道上每隔 5 米有一道橙线。'),
+    ant:t('Each step tests 96 plans. All 5,000 choices matched Python on identical inputs. Independent simulations diverge, first at step 86 on reset 1.',
+      '每步试走 96 个方案。相同观测下 5,000 次选择都与 Python 一致。独立仿真时轨迹有差异，第一局从第 86 步起选出不同方案。'),
     gait:t('The early gait reads the robot’s posture at every step. Choose MPC to run the later controller with planning.',
       '早期步态每一步都会读取机器人的姿态。切到 MPC 可对比后来加入规划的版本。'),
     reach:t('The arm has one second to reach the orange target. Change the seed to move the goal and reset both joints.','机械臂有一秒时间靠近橙色目标。切换种子，改变目标和两个关节的初始状态。'),
@@ -20,7 +23,7 @@ export function sceneMenu(id,search,t,svg){
   };
   const opt=k=>'<option value="'+k+'"'+(scene===k?' selected':'')+'>'+labels[k]+'</option>';
   const selector='<label class="pool-scene"><select aria-label="'+t('MuJoCo environment','MuJoCo 环境')+'">'+
-    '<optgroup label="EnvPool 1.4.0">'+['double','pole','reach','swim'].map(opt).join('')+'</optgroup>'+
+    '<optgroup label="EnvPool 1.4.0">'+['humanoid','double','pole','reach','swim'].map(opt).join('')+'</optgroup>'+
     '<optgroup label="Learning Beyond Gradients">'+opt('ant')+opt('gait')+'</optgroup></select>'+svg('down')+'</label>';
   const seed=Number(search.get('seed'));
   const seeds='<label class="seed"><span>'+t('Seed','种子')+'</span> <select aria-label="'+t('Seed','种子')+'">'+

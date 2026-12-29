@@ -21,6 +21,7 @@ OUT = Path(__file__).resolve().parents[2]/'docs/lab/envpool'
 ASSETS = Path(envpool.__file__).resolve().parents[1]/'envpool_assets/mujoco/assets_gym'
 START = 60_040_000
 TASKS = dict(
+    humanoid=('Humanoid','humanoid',1000,'46fcfbf3e9d28c2187d107a09f921f675a398acc3214905e8a76ff64db9fb9f7'),
     swim=('Swimmer','swimmer',1000,'c35fb1c9374b8107c40aa9c79ea1c6b0962405d02171e6b3041e0b0c62a8d2e6'),
     reach=('Reacher','reacher',50,'9c69af3228528995407be25e2df6641e50c338f9e3fa2b1f183289604a0b2827'),
     pole=('InvertedPendulum','inverted_pendulum',1000,'406c572eac7f88f94c123ffbfa297d4740b1fdc27c3f18ff605db9b0b8736033'),
@@ -32,6 +33,8 @@ def initial(key, obs, info, noise):
     # Each of these three environments draws positions with the same generator,
     # seed and range. Get the full precision angle before sin/cos from the
     # Swimmer reset. Check both trig components independently in every slot.
+    if key == 'humanoid':
+        return np.column_stack((info['x_position'],info['y_position'],obs[:,:45]))
     if key == 'swim':
         return np.column_stack((info['x_position'],info['y_position'],obs))
     if key == 'pole':
@@ -58,16 +61,26 @@ def record(key, seeds, noise):
         q = initial(key,obs,info,noise)
         rows = []
         scores = np.zeros(len(seeds))
+        lengths = np.zeros(len(seeds),dtype=int)
+        flags = [None]*len(seeds)
+        alive = np.ones(len(seeds),bool)
         for i in range(steps):
             action = rule(obs,i)
             obs, reward, terminated, truncated, info = env.step(action,info['env_id'])
             assert np.array_equal(ids,info['env_id'])
-            assert not np.any(terminated)
-            assert np.all(truncated==(i+1==steps))
-            scores += reward
-            rows.append(np.column_stack((action, reward, obs)))
-        flags = [rule._outcome(o,r,False) for o,r in zip(obs,reward)]
-        return q, np.stack(rows,axis=1), scores, flags
+            assert np.all(truncated[alive]==(i+1==steps))
+            scores[alive] += reward[alive]
+            lengths[alive] += 1
+            finished = (terminated | truncated) & alive
+            for j in np.flatnonzero(finished):
+                flags[j] = rule._outcome(obs[j],reward[j],terminated[j])
+            alive[finished] = False
+            # Humanoid reads only root pose, angles and velocities. Omit the
+            # unused inertia, force and other channels from the comparison.
+            inputs = obs[:,:45] if key == 'humanoid' else obs
+            rows.append(np.column_stack((action, reward, inputs)))
+        assert not np.any(alive)
+        return q, np.stack(rows,axis=1), scores, flags, lengths
 
 
 def main():
@@ -76,6 +89,7 @@ def main():
     p.add_argument('folder',type=Path)
     p.add_argument('--batches',type=int,choices=range(1,9),default=8)
     p.add_argument('--publish-inputs',action='store_true')
+    p.add_argument('--only', nargs='+', choices=TASKS)
     args = p.parse_args()
     assert importlib.metadata.version('envpool')=='1.4.0'
     assert mj.__version__=='3.15.0'
@@ -88,6 +102,8 @@ def main():
         assert args.batches==8
     first = {}
     for key, (name, prefix, length, digest) in TASKS.items():
+        if args.only and key not in args.only and not (key == 'swim' and set(args.only) & {'double', 'reach'}):
+            continue
         model = (ASSETS/(prefix+'_envpool.xml')).read_bytes()
         assert sha256(model).hexdigest()==digest
         resets, returns, flags, matches = [], [], [], 0
@@ -97,7 +113,7 @@ def main():
         with (args.folder/(key+'.bin')).open('wb') as f:
             for b in range(args.batches):
                 batch = range(START+b*32,START+(b+1)*32)
-                q, block, scores, outcomes = record(key,batch,first.get(b))
+                q, block, scores, outcomes, lengths = record(key,batch,first.get(b))
                 if key=='swim':
                     first[b]=q.copy()
                 if key=='double':
@@ -109,19 +125,22 @@ def main():
                     for j,seed in enumerate(batch):
                         q[j] = double_reset(seed,q[j])
                         block[j],scores[j],outcomes[j] = double_trace(double,controller,q[j],length)
-                block.astype('<f8',copy=False).tofile(f)
+                for row,n in zip(block,lengths):
+                    row[:n].astype('<f8',copy=False).tofile(f)
                 flags.extend(outcomes)
                 resets.extend(q.tolist())
                 returns.extend(scores.tolist())
-                matches += sum(reference[(name+'-v5',s)]==(score,length,outcome)
-                               for s,score,outcome in zip(batch,scores,outcomes))
+                matches += sum(reference[(name+'-v5',s)]==(score,n,outcome)
+                               for s,score,n,outcome in zip(batch,scores,lengths,outcomes))
         archive = [reference[(name+'-v5',START+j)] for j in range(len(resets))]
         meta = dict(rows=block.shape[-1],steps=length,scores=returns,flags=flags,archive=archive,matched=matches)
         inputs = (json.dumps(resets,separators=(',',':'))+'\n').encode()
         (args.folder/(key+'.json')).write_bytes(inputs)
         (args.folder/(key+'-ref.json')).write_text(json.dumps(meta)+'\n')
         code = inspect.getsource(getattr(control,name).__call__)
-        if args.publish_inputs:
+        if key == 'humanoid':
+            code = inspect.getsource(control._support_torque) + '\n\n' + inspect.getsource(control.Humanoid)
+        if args.publish_inputs and (not args.only or key in args.only):
             assert matches==len(resets), (key,matches)
             (OUT/(key+'.json')).write_bytes(inputs)
             (OUT/('scene.xml.txt' if key=='double' else key+'.xml.txt')).write_bytes(model)

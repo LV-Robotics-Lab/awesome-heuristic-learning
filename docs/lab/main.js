@@ -1,5 +1,5 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
-import {sceneMenu} from './envpool/controls.js?v=planner';
+import {sceneMenu} from './envpool/controls.js?v=runners';
 import {original} from './upstream.js';
 import {Runner} from './runner.js';
 import {annotations} from './inspect.js?v=episode';
@@ -7,10 +7,40 @@ const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
 const cases={...window.labCases,ant:['Ant gait','四足步态','MuJoCo Ant','Rhythmic gait','physics'],go:['19×19 Go','围棋','19×19 Go','6.2 starter','go']};
-function goSwitch(id){
-  return '<div class="go-modes" role="group" aria-label="'+tr('Go program','围棋程序')+'">'+
-    [['go63',tr('6.3 · Play','6.3 对弈')],['go',tr('6.2 · Self-play','6.2 自弈')]].map(([key,label])=>
-      '<a href="#'+key+'"'+(id===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
+const goVariants=['63-selected','63-start','62-selected','62-start'];
+function goControls(id,signal){
+  const current=new URL(location.href);
+  const requested=current.searchParams.get('player');
+  const player=goVariants.includes(requested)?requested:(id==='go'?'62-start':'63-selected');
+  const name=key=>key[0]+'.'+key[1]+' '+(key.endsWith('start')?tr('Starter','初版'):tr('Final','终版'));
+  function link(mode){
+    const u=new URL(location.href);
+    for(const k of ['move','line','goSeed','view'])u.searchParams.delete(k);
+    u.searchParams.set('player',player);
+    u.hash=mode;
+    return u.search+u.hash;
+  }
+  const modes='<select class="g-player" aria-label="'+tr('Go player','围棋版本')+'">'+goVariants.map(key=>
+    '<option value="'+key+'"'+(player===key?' selected':'')+'>'+name(key)+'</option>').join('')+
+    '</select><div class="go-modes" role="group" aria-label="'+tr('Go mode','对局方式')+'">'+
+    [['go63',tr('Play','对弈')],['go',tr('Self-play','自弈')]].map(([key,label])=>
+      '<a href="'+link(key).replaceAll('&','&amp;').replaceAll('"','&quot;')+'"'+(id===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
+  panel.addEventListener('change',event=>{
+    if(!event.target.matches('.g-player'))return;
+    const url=new URL(link(id),location.href);
+    url.searchParams.set('player',event.target.value);
+    history.replaceState(null,'',url);active='';choose(id);
+    panel.querySelector('.g-player')?.focus({preventScroll:true});
+  },{signal});
+  panel.addEventListener('click',event=>{
+    const a=event.target.closest('.go-modes a');
+    if(!a||event.button||event.metaKey||event.altKey||event.ctrlKey||event.shiftKey)return;
+    event.preventDefault();
+    if(a.getAttribute('aria-current'))return;
+    history.pushState(null,'',a.href);
+    choose(a.hash.slice(1));
+  },{signal});
+  return {player,modes,label:name(player),watch:id==='go'};
 }
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
@@ -117,6 +147,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='envpool'||active==='ant')for(const p of ['control','seed','episode'])url.searchParams.delete(p);
     if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
+    if(['go','go63'].includes(active)&&!['go','go63'].includes(id))url.searchParams.delete('player');
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
     if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
@@ -130,12 +161,13 @@ function choose(id,scroll=false,restore=null){
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(id==='go'?'go63':id==='ant'?'envpool':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(moduleName==='match'){
+  const go=['go','go63'].includes(id)?goControls(id,signal):null;
+  if(go&&(id==='go63'||go.player!=='62-start')){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=full').then(({mount})=>{
-      if(!signal.aborted)mount({panel,zh,signal,svg,tr,modes:goSwitch(id)});
+    import('./go63/index.js?v=editions').then(({mount})=>{
+      if(!signal.aborted)mount({panel,zh,signal,svg,tr,...go});
     }).catch(error=>{
       if(!signal.aborted){
         panel.textContent=tr('Could not open the board. Reload to retry.','棋盘载入失败，请刷新重试。');
@@ -152,7 +184,7 @@ function choose(id,scroll=false,restore=null){
   const rawKind=options?.variant?tr('Base','底本'):(id==='envpool'||pool?.scene==='gait')?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
-    '<div class="bench"><div class="stage"><div class="stage-head">'+(pool?.head||'<strong>'+cfg[2]+'</strong>')+
+    '<div class="bench"><div class="stage"><div class="stage-head">'+(go?'':pool?.head||'<strong>'+cfg[2]+'</strong>')+
     (id==='pen'?'<label class="seed"><span>Seed</span> <select aria-label="Seed">'+Array.from({length:128},(_,i)=>'<option value="'+(845230+i)+'">'+(845230+i)+'</option>').join('')+'</select>'+svg('down')+'</label>'+
       '<div class="start-method" role="group" aria-label="'+tr('Choose the starting tick','选择起始拍')+'">'+
       '<button class="measured" aria-pressed="true">'+tr('Read pen once','观测一次')+'</button>'+
@@ -160,7 +192,7 @@ function choose(id,scroll=false,restore=null){
       '<label class="phase" hidden><select aria-label="'+tr('Fixed starting tick, 0 to 47','固定起始拍，0 到 47')+'">'+
       sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick&&grip==='standard'?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
-    (id==='go'?goSwitch(id):'')+
+    (go?go.modes:'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
     (id==='pen'?'<label class="pen-grip"><select aria-label="'+tr('Pen diameter and grip','笔直径与抓握策略')+'">'+
       '<option value="standard">'+tr('16 mm · Original grip','16 mm · 原始抓握')+'</option>'+
@@ -405,8 +437,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js?v=planner');
-      worker=new Worker(new URL('./worker.js?v=planner',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=runners');
+      worker=new Worker(new URL('./worker.js?v=runners',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

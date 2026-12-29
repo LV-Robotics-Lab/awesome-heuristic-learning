@@ -307,8 +307,8 @@ function openItem(key,autoplay=true){
     const attached=[...(e.media||[]),...(e.films||[]).map((_,i)=>'film-'+i)];
     const filmLabel=k=>k.startsWith('film-')?pick(e.films[Number(k.slice(5))].label):mediaLabel(k);
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
-      (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Play against the 6.3 final player','与 6.3 终版对弈')+'</button>':'')+
-      (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Watch 6.2 play both sides','观看 6.2 自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
+      (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Choose an opponent','选择对手')+'</button>':'')+
+      (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Watch self-play','观看自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
       studyLink(e)+(e.id==='pong'?'<section class="pong-studies"></section>':'')+why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
       (groupsOfClips?'<div class="clip-selectors"></div>':attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+filmLabel(k)+'</button>').join('')+'</div>':'')+

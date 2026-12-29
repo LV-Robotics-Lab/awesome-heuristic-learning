@@ -1,4 +1,4 @@
-// Browser adapter for Jiayi Weng's released go/6.3/selected/solution.h.
+// Browser adapter for Jiayi Weng's four released Go players.
 // Source revision, checksums and deterministic build flags are in build.py.
 // The browser verifies the published file before supplying it to this module.
 #include <stdlib.h>  // board.h uses the global integer abs()
@@ -9,9 +9,24 @@
 #include <vector>
 #include <array>
 
+#ifdef GO62_SELECTED
+// capped_log uses log1pf at integers 0..64. The WASI implementation rounds
+// differently at 6, 46 and 48. A double intermediate followed by a single
+// cast agrees with the high-precision value for every entry of this table.
+extern "C" float __wrap_log1pf(float value) {
+  return static_cast<float>(std::log1p(static_cast<double>(value)));
+}
+#endif
+
 namespace {
 using namespace go19;
+#if defined(GO62_START) || defined(GO63_START)
+constexpr size_t policy_size = 0;
+#elif defined(GO62_SELECTED)
+constexpr size_t policy_size = 44283920;
+#else
 constexpr size_t policy_size = 36548684;
+#endif
 struct Input final : std::streambuf {
   explicit Input(std::vector<char>& data) {
     auto begin=data.data();
@@ -40,14 +55,26 @@ EX(allocate) char* allocate_policy() {
 }
 EX(load) int load_policy() {
   if(ready||bytes.size()!=policy_size)return 0;
+#if defined(GO62_START) || defined(GO63_START)
+  ready=true;  // Both upstream Model::load implementations are empty.
+  return 1;
+#else
   Input input(bytes);
   std::istream in(&input);
   model.load(in);
+#if defined(GO62_SELECTED)
+  ready = !in.fail() && input.consumed() && model.current_policy &&
+      model.bins.size()==learner::Features::total && model.ownership.joints.ready();
+  std::vector<char>().swap(bytes);
+  return ready?1:0;
+#else
   ready = in.good() && input.consumed()
       && model.lograte.size()==learner::Feature::Z && model.responses.size()==learner::ReplySize
       && !model.land.forest.nodes.empty() && model.land.territory.size()==learner::Influence::bins;
   std::vector<char>().swap(bytes);
   return ready?model.land.forest.nodes.size():0;
+#endif
+#endif
 }
 EX(reset) int reset_game(uint32_t seed) {
   if(!ready)return 0;
@@ -81,17 +108,30 @@ EX(play) int play_move(int i){
 // Deterministic GTP genmove in upstream go/main.cc picks the first maximum
 // in padded board order, where pass precedes every intersection.
 EX(search) int choose_move(int budget){
-  if(!player||finished()||budget<1||budget>learner::cfg::simax)return -1;
+  if(!player||finished()||budget<1||budget>3072)return -1;
   task::Counts root{};
   sims=player->search(board,history,budget,root);
   if(sims<0||sims>budget)return -1;
   priors.fill(0);
+#if defined(GO62_START)
+  branches=0;
+  for(int p=0;p<extent;++p)if(root[p])++branches;
+#elif defined(GO62_SELECTED)
+  const auto& edges=player->nodes[player->root].children;
+  branches=edges.size();
+  for(const auto& edge:edges)priors[go19::index(edge.move)]=edge.prior;
+#else
+#if defined(GO63_START)
+  const auto* tree=player->pool.empty()?nullptr:player->pool.front().get();
+#else
   const auto* tree=player->tree;
+#endif
   branches=tree?tree->k:0;
   for(int j=0;j<branches;++j) {
     const auto& edge=tree->e[j];
     priors[go19::index(edge.p)]=edge.prior;
   }
+#endif
   int best=-1;
   for(int p=0;p<extent;++p){
     if(root[p]<0||(root[p]&&!board.legal(p,history)))return -1;

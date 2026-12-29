@@ -1,6 +1,26 @@
 // Expanded single-instance pseudocode. Unmodified NumPy methods are in *.py.txt.
 export function explain(key,t){
   const model={
+    humanoid:[
+      t('How does it switch from walking to running?','它怎样从行走过渡到奔跑？'),
+      t('Every 15 ms, 45 numbers describe the torso and joints. The controller changes its stride and distributes corrective torque to the supporting leg. The two legs stay half a cycle apart. Watch the right leg in orange.','每 15 毫秒读取 45 个数，包括躯干和关节状态。控制器改变步幅，让支撑腿承担平衡所需的力矩。双腿相位相差半个周期，橙色的是右腿。'),
+      [
+        ['h, rot, q, v, w, dq = read(obs[:45])',t('Height in metres, orientation quaternion, 17 joint angles, root velocity, angular velocity and 17 joint speeds. The trace shows height and forward velocity.','依次为高度、方向四元数、17 个关节角、躯干线速度、角速度和 17 个关节速度。下方显示高度和前进速度。')],
+        ['roll, pitch, yaw = euler(rot)',t('Recover three angles in radians from the four orientation components.','从四元数求侧倾、俯仰和偏航角，单位为弧度。')],
+        ['ramp, walk, run = schedule(step * .015)',t('Increase stride for 0.849 s. Adjust the gait over seconds 2–4 and 4–6.','前 0.849 秒增大步幅，第 2 到 4 秒和第 4 到 6 秒分段调整步态。')],
+        ['cycle = integrate_cadence(step)',t('Accumulate phase continuously as cadence rises from 2.83 cycles per second to one cycle every 22 actions.','连续累积相位。频率从约每秒 2.83 个周期，逐渐升到每 22 个动作一个周期。')],
+        ['clock, stance = adjust(cycle, h, v, pitch)',t('Use height, speed and pitch to shift the clock by up to 0.045 cycles. Stance is the share of the stride spent supporting the body.','根据高度、速度、俯仰校准节拍，最多前后调整 0.045 个周期。stance 表示支撑期比例。')],
+        ['phase = leg_phases(clock, stance)',t('Right and left foot clocks differ by half a cycle. Each maps stance and swing to separate half circles.','左右脚时钟错开半个周期，支撑期和摆动期分别映射到半圈。')],
+        ['support = support_weights(phase, run)',t('Estimate how much each leg should support the body from phase. These are timing weights, independent of measured contact force.','用相位估算双腿应承担的支撑比例。这里用的是时序权重，未读取实际接触力。')],
+        ['hip = stride_target(phase, v, pitch, q)',t('Aim each hip using stride, trunk tilt and speed. The swing leg reaches farther when the body moves quickly.','根据步幅、躯干俯仰和速度给髋关节设定目标。速度越快，摆动腿向前伸得越远。')],
+        ['knee = flexion_target(phase, v)',t('Bend the swing knee so the foot clears the ground. Values are target angles in radians.','弯曲摆动腿的膝关节以离开地面。这里显示左右膝的目标角，单位为弧度。')],
+        ['tau_hip = balance(q, dq, hip, support)',t('Begin with joint servos. Distribute the remaining torso correction over the hips according to support. The trace shows the two pitch torques.','先计算各关节的伺服力矩，再根据支撑比例把躯干需要的修正力矩分到双髋。下方显示两个俯仰力矩。')],
+        ['tau_knee = extend(knee, h, v, support)',t('The supporting knee also corrects height and vertical speed.','支撑腿的膝关节还根据当前高度和垂直速度调整伸展力矩。')],
+        ['tau = add_spine_and_arms(q, dq, phase)',t('Stabilize the spine and swing the arms opposite the legs. The first three values drive the abdomen.','稳定脊柱，并使手臂与腿反向摆动。前三个力矩控制腹部。')],
+        ['ctrl = clip(tau / gear, -.4, .4)',t('Divide all 17 torques by their motor gains. The four values below drive the right hip and knee.','17 个关节力矩分别除以电机传动系数并限幅。下方显示右髋和右膝的四个指令。')],
+        ['mj_step(m, d, nstep=5)',t('Integrate five 3 ms steps. The test ends when torso height leaves (1, 2) metres or after 1,000 actions. Reward balances forward speed and survival against effort and impact.','每步积分 3 毫秒，共五步。躯干高度离开 1 到 2 米开区间或达到 1000 个动作时结束。前进速度和存活加分，控制消耗与冲击扣分。')]
+      ]
+    ],
     reach:[
       t('Which way should the elbow bend?','肘关节应该往哪边弯？'),
       t('The orange disc marks the target. The turquoise fingertip can approach it with the elbow bent in either direction. Every 20 ms the controller chooses a route, then drives and brakes both joints. The episode lasts 50 actions.','橙色圆点是目标，青色圆点是指尖。肘关节往两个方向弯都可能碰到目标。程序每 20 毫秒选一次路径，同时驱动和制动两个关节，一局共 50 步。'),

@@ -50,11 +50,12 @@ try{
       steps+=r.moves;
       const delta=Math.abs(r.score-ref[0]);
       assert(delta<1e-11,name+' seed '+(START+i)+' delta '+delta);
+      if(scene==='humanoid')assert.equal(delta,0);
       if(delta===0)exact++;
       max=Math.max(max,delta);
     }
     console.log(name,rows.length,'exact',exact,'max absolute difference',max);
   }
-  assert.equal(steps,780800);
+  assert.equal(steps,[...index.entries()].filter(([k])=>Object.values(configs).some(c=>k.startsWith(c.name+'-v5/'))).reduce((n,[,v])=>n+v[1],0));
   console.log('Steps',steps);
 }finally{await browser.close()}

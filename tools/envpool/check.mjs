@@ -22,14 +22,15 @@ for(const key of requested.length?requested:Object.keys(configs)){
   assert.equal(m.scores.length,resets.length);
   assert.equal(m.matched,resets.length);
   assert.equal(m.steps,configs[key].limit);
-  assert.equal(ref.length,m.rows*m.steps*m.scores.length);
+  assert.equal(ref.length,m.rows*m.archive.reduce((total,row)=>total+row[1],0));
   let k=0,actions=0,same=0,totals=0,states=0,maxAction=0,maxObs=0,maxScore=0,maxReward=0,n=0;
   for(let i=0;i<m.scores.length;i++){
     env.reset(START+i);
-    for(let step=0;step<m.steps;step++){
+    const length=m.archive[i][1];
+    for(let step=0;step<length;step++){
       const tick=env.tick();
       let op;do{op=tick.next()}while(!op.done);
-      assert.equal(op.value,step+1===m.steps);
+      assert.equal(op.value,step+1===length);
       const action=env.data.ctrl,obs=env.observation();
       assert.equal(m.rows,action.length+obs.length+1);
       for(const a of action){maxAction=Math.max(maxAction,Math.abs(a-ref[k++]));actions++}
@@ -47,7 +48,14 @@ for(const key of requested.length?requested:Object.keys(configs)){
   assert.equal(ref.length,k);
   summary[key]={steps:n,actions,states,same,totals,maxAction,maxObs,maxReward,maxScore};
   console.log(key,JSON.stringify(summary[key]));
-  for(const delta of [maxAction,maxObs,maxReward,maxScore]){
+  if(key==='humanoid'){
+    // Contact forces magnify float64 rounding. Keep an independent check on
+    // each input and motor. Every float32 reward must nevertheless be exact.
+    assert(maxObs < 2e-11, 'Humanoid observation difference '+maxObs);
+    assert(maxAction < 2e-12, 'Humanoid motor difference '+maxAction);
+    assert.equal(same,n);assert.equal(totals,resets.length);
+    assert.equal(maxReward,0);assert.equal(maxScore,0);
+  }else for(const delta of [maxAction,maxObs,maxReward,maxScore]){
     assert(delta<1e-11,key+' differed by '+delta);
   }
   env.data.delete();

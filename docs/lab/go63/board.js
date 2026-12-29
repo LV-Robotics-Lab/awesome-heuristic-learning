@@ -1,12 +1,12 @@
-import {columns,vertex,pass} from './engine.js';
+import {columns,vertex,pass} from './engine.js?v=editions';
 
 // Board and labels share one coordinate system on every screen size.
 const gap=32, margin=43, span=gap*18, size=span+2*margin;
 const xy=i=>[margin+(i%19)*gap,margin+Math.floor(i/19)*gap];
-export function goBoard(canvas,signal,move,preview,tr){
+export function goBoard(canvas,signal,move,preview,tr,viewOnly=false){
   const g=canvas.getContext('2d');
   let base, state, human=1, active=false, hover=-1, pending=-1, focus=180, hint=-1, key=false;
-  const desc=tr('Go board. Use arrow keys and Enter to play.','围棋盘，方向键选点，回车落子。');
+  const desc=viewOnly?tr('Self-play board','自弈棋盘'):tr('Go board. Use arrow keys and Enter to play.','围棋盘，方向键选点，回车落子。');
   let dpr=0;
   function surface(){
     const pixels=Math.ceil(canvas.clientWidth*Math.min(devicePixelRatio,3));

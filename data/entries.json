@@ -301,8 +301,8 @@
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "Play the final 6.3 C++ program in your browser. It won 384 of 512 held-out games against Pachi 500 in Jiayi Weng’s evaluation. Compare its tree search with the 6.2 starter.",
-      "在浏览器中和 6.3 终版直接下棋。在 Jiayi Weng 的留出评测中，它对 Pachi 500 的 512 局胜了 384 局。可对照 6.2 初始版，看看树搜索如何影响落子。"
+      "Play or watch either release of the 6.2 and 6.3 players. The 6.3 final player won 384 of 512 held-out games against Pachi 500. The 6.2 starter scores points without searching ahead.",
+      "选择 6.2 或 6.3 的初版、终版，亲自下棋或观看自弈。6.3 终版在留出评测中对 Pachi 500 胜了 384 局，共 512 局。6.2 初版只给当前落点评分。"
     ],
     "links": {
       "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",
@@ -313,8 +313,8 @@
       "kind": "named",
       "source": "https://trinkle23897.github.io/beating-neural-nets/#en",
       "why": [
-        "Game records guided changes to the reusable player. In a match, tree search chooses the next move with that player. Search visits within a move do not rewrite its code.",
-        "开发时根据对局记录改进可复用的棋手。对弈时树搜索决定下一手，一次搜索中访问节点不会重写棋手代码。"
+        "Game records guided changes to the reusable player. The 6.2 starter scores moves directly. The other three players use tree search. Their rules stay fixed during play.",
+        "开发时根据对局记录修改程序。6.2 初版直接给落点评分，另外三版使用树搜索。对弈中规则保持不变。"
       ]
     }
   },
@@ -418,8 +418,8 @@
       ]
     },
     "detail": [
-      "The browser runs the planner and the earlier gait from the same five resets. On the first reset, the planner chose the same candidate as Python for all 1,000 matched observations. Running independently, Chrome scored 6,151.010 and Python scored 6,146.208. Their first different choice came at step 86.",
-      "浏览器里的规划版和早期步态共用五个起点。第一局给定相同观测时，1,000 次决策都与 Python 选中同一方案。各自从起点独立仿真，Chrome 得 6,151.010 分，Python 得 6,146.208 分，第 86 步首次选中不同方案。"
+      "Compare the gait and the planner on five resets. On identical observations Chrome and Python chose the same plan 5,000 times out of 5,000. In independent runs their choices first diverged at steps 86, 96, 132, 126 and 107. Chrome averaged 6,036.027 points and Python averaged 6,005.521.",
+      "同一起点可比较步态版与规划版。输入相同观测，Chrome 和 Python 的 5,000 次选优全部一致。各自独立仿真时，五局分别从第 86、96、132、126、107 步开始选出不同方案。Chrome 均分 6,036.027，Python 均分 6,005.521。"
     ]
   },
   {
@@ -496,8 +496,8 @@
     "author": "EnvPool",
     "year": 2026,
     "summary": [
-      "Run four MuJoCo controllers from the same 256 starts per task. The source index covers all eleven tasks and the Atari suite.",
-      "在线运行四种 MuJoCo 控制器，每种都能选择作者评测的 256 个起点。实验索引另列出全部 11 项任务和 Atari 套件。"
+      "Run five MuJoCo controllers on the original 256 starts per task. The source index covers all eleven tasks and the Atari suite.",
+      "在线运行五种 MuJoCo 控制器，每种都能选择作者评测的 256 个起点。实验索引另列出全部 11 项任务和 Atari 套件。"
     ],
     "links": {
       "Control": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
@@ -508,8 +508,8 @@
       "kind": "named",
       "source": "https://trinkle23897.github.io/beating-neural-nets/#en",
       "why": [
-        "Weng describes a campaign of feedback-driven policy revisions. EnvPool distributes the resulting controllers. The browser runs Reacher, Swimmer and both pendulums with their original motor limits and time horizons.",
-        "Weng 记录了根据反馈迭代各项策略的实验，EnvPool 发布了所得控制器。浏览器按原始电机限制和时长运行触点、游泳和两种倒立摆策略。"
+        "Weng describes a campaign of feedback-driven policy revisions. EnvPool distributes the resulting controllers. The browser runs Humanoid, Reacher, Swimmer and both pendulums with their original motor limits and time horizons.",
+        "Weng 记录了根据反馈迭代各项策略的实验，EnvPool 发布了所得控制器。浏览器按原始电机限制和时长运行人形奔跑、机械臂触点、游泳和两种倒立摆策略。"
       ]
     }
   },

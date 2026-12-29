@@ -2,9 +2,22 @@
 
 [Play the 6.3 final player](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go63) · [Watch 6.2 play a full game](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go)
 
+Select a version on the board and switch between **Play** and **Self-play**. Each release includes the initial program and the one selected after training. Both modes use deterministic GTP move selection. Self-play uses a single player for both sides and a default seed of 1. Training used sampled moves.
+
+| Player | How it chooses a move | Weights | Wins vs Pachi 500 | Wins vs GNU Go 10 | Wins vs KataGo S65M |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [6.2 starter](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=62-start#go63) | Rank legal points with tactical rules and a seeded perturbation | None | 0 | 0 | 0 |
+| [6.2 final](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=62-selected#go63) | Pattern tables, ladder reading, rollouts and a reusable search tree | 44,283,920 B | 80 | 81 | 3 |
+| [6.3 starter](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-start#go63) | Up to 96 candidates in a fresh tree with up to 1,650 simulations per turn | None | 1 | 3 | 1 |
+| [6.3 final](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go63) | Learned tables, a tree ensemble and reusable Monte Carlo tree search | 36,548,684 B | 384 | 279 | 64 |
+
+Win counts are from the [author’s 512 games per pairing](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/results/go.csv). The browser downloads the parameters for the selected player on demand and checks both the WASM program and any parameters by SHA-256. It keeps each opponent’s game separately for the current tab.
+
+[Four complete seed-1 games](selfplay.csv) were exported as SGF from the page. A separate native player received only the seed, color to move and genmove requests. All 1,513 moves and all four final scores matched. In self-play the 6.2 starter has a JavaScript trace so you can inspect a move one line at a time. All other games execute the compiled C++ player.
+
 ## 6.3 final player
 
-Choose a color and play on the board. Black starts. Click once with a mouse or tap twice on a touch screen. The arrow keys and Enter work on a focused board. Two passes end a game, with 7.5 points for White. Capture dead stones before passing. The [original rules](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/board.h) count stones and enclosed regions on the board as it stands. The game also supports resignation, undo and SGF export. Undo and restoring a tab replay the board history and restart the search tree from seed `789692860`.
+Choose a color and play on the board. Black starts. Click once with a mouse or tap twice on a touch screen. The arrow keys and Enter work on a focused board. Two passes end a game, with 7.5 points for White. Capture dead stones before passing. The [original rules](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/board.h) count stones and enclosed regions on the board as it stands. The game also supports resignation, undo and SGF export. Undo and restoring a tab replay the board history and recompute earlier engine decisions to restore the search state from seed `789692860`.
 
 Jiayi Weng’s [selected 6.3 Astra player](https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/6.3/selected) uses pattern tables, tactical rules, a fitted evaluation forest and Monte Carlo tree search. The initial weights suggest where to look. The final count decides where to play. Reused visits and endgame rules can affect that count. The model and board run entirely in a Web Worker. The engine receives only the current game. A human opponent never needs to send a move to a server.
 
@@ -28,6 +41,21 @@ node tools/go/check63.mjs /tmp/go-source/go --full
 
 The build compares the result byte for byte with the deployed module. Use `--write` to replace the module after checking the three input hashes. The verification script checks captures, suicide, passes and model integrity, replays 1,532 complete held-out records (546,314 plies) and checks the final score of each. Four unfinished records have no moves. It also recomputes the selected player’s 403 moves in the first pair of Pachi games and compares them with both native C++ and the published moves.
 
+To build and verify all four players, use the pinned checkout above. The 6.2 final player needs room for recursive ladder reading. Its WASM build uses a 16 MiB stack. For its 65-entry logarithm table the adapter computes log1p in double precision and rounds to float once. The WASI float implementation rounds differently at 6, 46 and 48. Without that change, the first divergence occurred in Pachi game 9 on the player’s 112th move. The original solution and parameters are unchanged.
+
+~~~sh
+git -C /tmp/go-source lfs pull -I 'go/*/selected/policy.bin,go/*/endpoint.csv.gz,go/*/cold.csv.gz'
+make -C /tmp/go-source/go players
+for p in 62-start 62-selected 63-start 63-selected
+do
+  python3 tools/go/build.py /tmp/go-source/go "$WASI_SDK_PATH" --player "$p"
+done
+# With node tools/preview.mjs 4198 running in another terminal
+HP_BROWSER=chrome node tools/go/selfplay.mjs /tmp/go-source/go http://127.0.0.1:4198/
+~~~
+
+For local playback without a network connection, use go62-policy.bin and go63-policy.bin under `docs/media/sources/`. Source files there use the same prefixes followed by `-solution.h.txt` for final versions or `-start-solution.h.txt` for starters.
+
 Run the browser comparison with Playwright and Chromium installed. `HP_BROWSER=chrome` selects a local Chrome installation. The optional last argument sets the number of simultaneous workers.
 
 ~~~sh
@@ -38,6 +66,8 @@ python3 tools/go/report.py /tmp/go-source/go /tmp/pachi-comparison.jsonl
 For each game the browser receives the seed, the player’s color and **only Pachi’s moves**. A separate process checks the generated moves, number of simulations and final margin against the published record. This tests the port with recorded responses. It does not re-run Pachi or measure a new win rate.
 
 The [per-game check](verification.csv) covers 512 games in Chrome 159.0.8154.113. All 105,412 generated decisions matched, including passes. Each game matched its original margin and new simulation count, with 118,557,638 new simulations in total. The original player won 190 of 256 games as Black and 194 of 256 as White. The margin column always gives Black’s score minus White’s after komi. The last column fingerprints the ordered array of the selected player’s move indices, serialized as compact JSON.
+
+For another version, set `GO_PLAYER=62-start` for the Node command and add `--player 62-start` to the Python command. Use a separate results file per version. [The 6.2 starter check](verification-62-start.csv) matched all 120,951 decisions without a single tree simulation.
 
 Use an empty results file for a fresh run. The script resumes from completed rows if interrupted. The report checks the WebAssembly fingerprint and compares every row against the pinned upstream record and the table in this repository.
 

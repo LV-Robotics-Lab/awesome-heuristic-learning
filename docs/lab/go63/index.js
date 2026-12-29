@@ -1,15 +1,11 @@
-import {revision,slug,github,policyURL,policySize,pass,vertex,seed,sha256} from './engine.js';
-import {goBoard} from './board.js';
+import {revision,slug,github,players,pass,vertex,seed,sha256} from './engine.js?v=editions';
+import {goBoard} from './board.js?v=editions';
 
-const sourcePath='6.3/selected/solution.h';
-const sourceHash='aa9800673b0643fc1445d5a0c08f0c16034bdacd94a379f6cbc08d6b27244aa6';
-const upstream=github+sourcePath;
+import {guide} from './guide.js?v=editions';
 const recordURL='https://github.com/'+slug+'/blob/'+revision+'/results/go.csv';
-const slot='lv-go63-'+revision;
 const colourChar=i=>i===1?'B':'W';
 const sgfPoint=i=>i===pass?'':String.fromCharCode(97+i%19,97+Math.floor(i/19));
-const actor=(side,human)=>side===human?'Human':'6.3 Astra';
-function getSave(){
+function getSave(slot){
   try{
     const s=JSON.parse(sessionStorage.getItem(slot));
     if(s&&[1,2].includes(s.human)&&Array.isArray(s.moves)&&s.moves.length<=1536&&s.moves.every(i=>Number.isInteger(i)&&i>=0&&i<=pass))return s;
@@ -21,18 +17,20 @@ function result(s,human,resigned){
   const score=s.area-s.komi;
   return s.finished?((score>0?'B':'W')+'+'+Math.abs(score)):'';
 }
-function exportSGF(state,human,resigned){
+function exportSGF(state,human,resigned,program,gameSeed){
+  const actor=side=>side===human?'Human':program;
   const re=result(state,human,resigned);
-  const header=`(;GM[1]FF[4]CA[UTF-8]AP[Heuristic Learning:1]SZ[19]KM[7.5]RU[Chinese]PB[${actor(1,human)}]PW[${actor(2,human)}]${re?'RE['+re+']':''}`;
+  const header=`(;GM[1]FF[4]CA[UTF-8]AP[Heuristic Learning:1]SZ[19]KM[7.5]RU[Chinese]GN[Seed ${gameSeed}]PB[${actor(1)}]PW[${actor(2)}]${re?'RE['+re+']':''}`;
   const data=header+state.moves.map((p,n)=>';'+(n%2?'W':'B')+'['+sgfPoint(p)+']').join('')+')\n';
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([data],{type:'application/x-go-sgf'}));
-  a.download='go-6.3-'+state.ply+'.sgf';a.click();
+  a.download='go-'+program.replace(' ','-')+'-'+state.ply+'.sgf';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
-async function readSource(signal){
+async function readSource(signal,{source,sourceHash,local}){
+  const sourcePath=source+'/solution.h';
   const areas=['https://raw.githubusercontent.com/'+slug+'/'+revision+'/go/'+sourcePath];
-  if(['127.0.0.1','localhost','[::1]'].includes(location.hostname))areas.unshift(new URL('../../media/sources/go63-solution.h.txt',import.meta.url));
+  if(['127.0.0.1','localhost','[::1]'].includes(location.hostname))areas.unshift(new URL('../../media/sources/'+local+'-solution.h.txt',import.meta.url));
   for(const url of areas){
     try{
       const response=await fetch(url,{signal,credentials:'omit'});
@@ -42,7 +40,7 @@ async function readSource(signal){
     }catch{if(signal.aborted)return}
   }
 }
-export function mount({panel,tr:t,signal,svg,modes}){
+export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
   const $=s=>panel.querySelector(s);
   const el=id=>$('[data-match="'+id+'"]');
   const controls=(name,title,css='')=>`<button class="${css}" data-match="${name}">${title}</button>`;
@@ -50,17 +48,23 @@ export function mount({panel,tr:t,signal,svg,modes}){
   const colour=s=>s===1?t('Black','黑棋'):t('White','白棋');
   const point=i=>i===pass?t('Pass','停一手'):vertex(i);
   const sides=[1,2];
-  const sections=[
-    [1132,t('Load the fitted tables and evaluation forest','载入学到的参数表和评估树')],
-    [1322,t('Score nearby patterns and tactical moves','计算局部棋形和战术分数')],
-    [1439,t('Normalize candidate weights','将候选点权重归一化')],
-    [1640,t('Search the board','搜索当前局面')],
-    [1846,t('Read the final counts and handle passes','读取最终计数和停着条件')]
-  ];
-  panel.innerHTML=`<div class="go-match">
+  const config=players[player];
+  const {version,policyURL,policySize,pachi}=config;
+  const weighted=!!policySize;
+  const modelSize=(policySize/1e6).toFixed(1)+' MB';
+  const scoring=!config.max;
+  const slot='lv-go'+(player==='63-selected'?'63':player)+'-'+revision;
+  const {lines:sections,start,rule,count,benchmark,proof}=guide(config,t);
+  const upstream=github+config.source+'/solution.h';
+  const example=new URL(location.href).searchParams;
+  const gameSeed=watch&&[1,2,3,4].includes(+example.get('goSeed'))?+example.get('goSeed'):watch?1:seed;
+  const program=version+(weighted?' Final':' Starter');
+  const modelLabel=weighted?'policy.bin · '+modelSize:t('Rules only','仅规则');
+  const gameText=t('One program chooses both colors using the deterministic genmove rule. It searches the current board for every move.','同一程序轮流执黑、白，按确定性的 genmove 规则，根据当前棋局逐手计算。');
+  panel.innerHTML=`<div class="go-match${watch?' g-watching':''}${scoring?' g-rules':''}">
     <div class="g-main">
-      <div class="g-top"><strong>19×19 Go</strong>${modes}<span class="g-ply" data-match="ply"></span>
-        <div class="g-switch" aria-label="${t('Play as','选择颜色')}" role="group">
+      <div class="g-top">${modes}<span class="g-ply" data-match="ply"></span>
+        <div class="g-switch" ${watch?'hidden':''} aria-label="${t('Play as','选择颜色')}" role="group">
           ${sides.map(i=>controls('side'+i,stone(i)+colour(i))).join('')}
         </div>
       </div>
@@ -68,12 +72,12 @@ export function mount({panel,tr:t,signal,svg,modes}){
         <canvas tabindex="0" data-match="board"></canvas>
         <div class="g-load">
           <strong data-match="status"></strong>
-          <progress data-match="progress" max="${policySize}" value="0"></progress>
+          <progress data-match="progress" max="${policySize||1}" value="0"></progress>
           <span data-match="size"></span>
           <div class="g-retry" hidden>
             ${controls('retry',t('Retry','重试'))}
-            <label>${t('Choose policy.bin','选择 policy.bin')}<input type="file" accept=".bin" data-match="file"></label>
-            <a href="${policyURL}" rel="noopener" target="_blank">${t('Download original','原始参数文件')} ↗</a>
+            <label ${weighted?'':'hidden'}>${t('Choose policy.bin','选择 policy.bin')}<input type="file" accept=".bin" data-match="file"></label>
+            <a ${weighted?'':'hidden'} href="${policyURL}" rel="noopener" target="_blank">${t('Download original','原始参数文件')} ↗</a>
           </div>
         </div>
       </div>
@@ -83,9 +87,9 @@ export function mount({panel,tr:t,signal,svg,modes}){
       </div>
     </div>
     <div class="g-side">
-      <div class="g-top">${svg('code')}<strong>6.3 Astra</strong>
+      <div class="g-top">${svg('code')}<strong>${label}</strong>
         <div class="g-switch" role="group" aria-label="${t('Decision view','决策视图')}">
-          ${controls('live',t('Search','搜索'))}${controls('explain',t('Explain','讲解'))}${controls('source',t('Original','原始代码'))}
+          ${controls('live',scoring?t('Weights','权重'):t('Search','搜索'))}${controls('explain',t('Explain','讲解'))}${controls('source',t('Original','原始代码'))}
         </div>
       </div>
       <div class="g-scroll">
@@ -98,14 +102,15 @@ export function mount({panel,tr:t,signal,svg,modes}){
         <div class="g-section g-copy" data-match="explanation" hidden>
           <h3>${t('What goes into a move?','程序如何选择下一手？')}</h3>
           <p>${t('The program gets the stones, side to play and move history. It checks captures, suicide and positional superko. It can also pass.','程序读取棋盘、轮到哪一方以及历史局面。它检查提子、自杀和全局同形禁着，也允许停一手。')}</p>
-          <p>${t('Local shapes and tactical tests give a prior weight to each candidate. The player explores continuations with Monte Carlo tree search and evaluates positions with learned tables and a forest of decision trees.','程序根据局部棋形和战术规则给候选点分配先验权重，再用蒙特卡洛树搜索推演后续，并用学到的参数表和决策树集合评估局面。')}</p>
-          <p>${t('The highest returned count wins. Counts usually reflect visits. Reused branches can carry earlier visits, and endgame rules can override a count. Neither column measures win probability. The limit is 3,072 new simulations per move.','程序选择最终计数最高的点。计数通常是访问次数，复用的分支可能带有此前的访问，收官规则也能调整计数。两列数值都不能当作胜率。每手最多新做 3,072 次模拟。')}</p>
-          <h3>${t('How to play','对弈规则')}</h3>
-          <p>${t('Click a point or use the arrow keys and Enter. On touch screens, tap again to confirm. Black starts. White receives 7.5 points. Capture dead groups before passing. Two consecutive passes end the game. The engine counts stones and enclosed empty points on the board as it stands.','点击交叉点落子，或用方向键选择后回车。触屏点两次确认。黑先行，白贴 7.5 目。停一手之前请先提净死子。双方连续停着后按盘面上的棋子和围住的空点计分。')}</p>
-          <p>${t('Undo removes your last turn and the reply. Returning to the tab restores the stones and history in this session. Both operations restart the search tree with seed ','悔棋会退回到你上一手之前。同一会话重新打开会恢复棋局。两种操作都会用以下种子重建搜索树 ')}${seed}.</p>
-          <h3>${t('Where 75% comes from','75% 是怎么来的？')}</h3>
-          <p>${t('Jiayi Weng’s selected player won 384 of 512 held-out games against Pachi 500, 279 against GNU Go 10 and 64 against KataGo S65M. Here you face that player locally with the released 36.5 MB model.','在 Jiayi Weng 留出的测试中，终版对三种对手各下 512 局，对 Pachi 500 胜 384 局，对 GNU Go 10 胜 279 局，对 KataGo S65M 胜 64 局。这里你对战的是同一版棋手，在本地读取公开的 36.5 MB 参数。')}</p>
-          <p>${t('Given only Pachi’s replies, the color and the seed, Chrome reproduced all 105,412 decisions across those 512 games.','只提供对手的落子、执子颜色和随机种子，Chrome 中的终版程序在这 512 局里重算的 105,412 手与原记录全部一致。')} <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/go/verification.csv" target="_blank" rel="noopener">${t('Game by game','逐局核对')} ↗</a></p>
+          <p>${rule}</p>
+          <p>${count}</p>
+          <p>${scoring?t('The weights rank moves. They have no units.','权重只表示落点的优先级，没有单位。'):t('Prior is the initial share assigned to a point. Count is the final search output. Neither value estimates the chance of winning.','先验表示推演前分给该点的权重占比，计数是搜索最终输出。两项都不能当作胜率。')}</p>
+          <h3>${watch?t('Self-play','自弈方式'):t('How to play','对弈规则')}</h3>
+          <p>${watch?gameText:t('Click a point or use the arrow keys and Enter. On touch screens, tap again to confirm. Undo and restore recompute past engine turns with the same seed. Each version keeps its own game for this tab.','点交叉点或用方向键选点并回车。触屏点两次确认。悔棋和恢复棋局时会按原种子重算程序走过的每一手。当前标签页分别保存各版本的对局。')}</p>
+          <p>${t('Black starts. White receives 7.5 points. Capture dead groups before passing. After two consecutive passes, the engine counts stones and enclosed empty points on the board as it stands. Seed ','黑先行，白贴 7.5 目。停一手之前请先提净死子。双方连续停着后按盘面上的棋子和围住的空点计分。种子 ')}${gameSeed}.</p>
+          <h3>${player==='63-selected'?t('Where 75% comes from','75% 是怎么来的？'):t('Published games','原始评测')}</h3>
+          <p>${benchmark}</p>
+          ${proof}
           <a target="_blank" rel="noopener" href="${recordURL}">${t('Original results','原始成绩')} ↗</a>
         </div>
         <div data-match="original" class="g-original" hidden>
@@ -117,6 +122,7 @@ export function mount({panel,tr:t,signal,svg,modes}){
       </div>
     </div>
     <div class="g-tools">
+      ${watch?controls('auto',t('Pause','暂停'),'g-primary')+controls('step',t('One move','下一手'))+controls('end',t('Play to end','下到终局')):''}
       ${controls('pass',t('Pass','停一手'),'g-primary')}
       ${controls('commit','','g-primary')+controls('undo',t('Undo','悔棋'))+controls('new',t('New game','新对局'))+controls('resign',t('Resign','认输'))}
       <div class="g-check" hidden><span data-match="confirm"></span>${controls('yes',t('Confirm','确认'),'g-primary')+controls('no',t('Cancel','取消'))}</div>
@@ -125,15 +131,16 @@ export function mount({panel,tr:t,signal,svg,modes}){
       ${controls('zoom',svg('expand'))}
     </div>
   </div>
-  <div class="lab-note"><span class="blurb">${t('Jiayi Weng’s final player won 384 of 512 games against Pachi 500. The game runs on this device.','Jiayi Weng 的终版对 Pachi 500 胜 384 局，共 512 局。对弈在你的设备上运行。')}</span>
+  <div class="lab-note"><span class="blurb">${watch?gameText:t(`This version won ${pachi} of 512 games against Pachi 500. Your game runs on this device.`,`这版程序对战 Pachi 500 的 512 局中胜 ${pachi} 局。对弈在你的设备上运行。`)}</span>
   <span class="references">
     <a class="upstream" target="_blank" rel="noopener" href="${upstream}">C++ ↗</a>
     <a class="upstream" target="_blank" rel="noopener" href="${recordURL}">${t('Results','作者评测')} ↗</a>
     <a class="upstream" target="_blank" rel="noopener" href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go">${t('Verification','移植验证')} ↗</a>
   </span></div>`;
-  const init=getSave();
+  const init=watch?{human:0,moves:[]}:getSave(slot);
   let worker,s,human=init.human,lastMove=null,resigned=!!init.resigned,ready=false,waiting=false,serial=0,ask=null,tap=-1,loaded=false;
-  const board=goBoard(el('board'),signal,play,preview,t);
+  let autoplay=watch,fast=watch&&example.get('move')==='end',timer;
+  const board=goBoard(el('board'),signal,play,preview,t,watch);
   const finished=()=>resigned||s?.finished;
   const canMove=()=>ready&&s&&!waiting&&!finished()&&s.side===human&&!ask;
   function preview(p){
@@ -143,18 +150,19 @@ export function mount({panel,tr:t,signal,svg,modes}){
     if(p>=0)el('commit').textContent=t('Play ','落子 ')+vertex(p);
   }
   function remember(){
-    if(!s)return;
+    if(!s||watch)return;
     try{sessionStorage.setItem(slot,JSON.stringify({human,moves:s.moves,resigned}))}catch{}
   }
   function position(i){return s&&s.ply>=i?point(s.moves[s.ply-1-((s.ply-i)%2)]):'—'}
   function sync(){
     const end=finished();
+    if(watch)el('ply').title=t('Seed ','种子 ')+gameSeed;
     const able=canMove();
     el('ply').textContent=t('Move ','第 ')+(s?.ply??0)+t('',' 手');
     for(const i of sides){
       el('side'+i).setAttribute('aria-pressed',String(i===human));
       el('side'+i).disabled=waiting||!!ask||(!ready&&init.moves.length>0);
-      el('who'+i).textContent=i===human?t('You','你'):'6.3 Astra';
+      el('who'+i).textContent=i===human?t('You','你'):label;
       el('where'+i).textContent=position(i);
     }
     board.sync(s,human,able);
@@ -164,9 +172,15 @@ export function mount({panel,tr:t,signal,svg,modes}){
     el('new').disabled=!ready||waiting;
     el('undo').disabled=!ready||waiting||!s||s.ply<human;
     el('save').disabled=!s?.ply;
+    if(watch){
+      el('auto').disabled=!ready;
+      el('auto').textContent=end?t('Replay','重播'):autoplay?t('Pause','暂停'):t('Resume','继续');
+      el('step').disabled=!ready||waiting||end;
+      el('end').disabled=!ready||end||(autoplay&&fast);
+    }
     el('message').textContent=!s||!ready?t('Preparing game…','正在准备…'):
       end?(resigned?t('Resigned','已认输'):s.passes>=2?t('Two passes','连续停着'):t('Move limit','手数上限'))+' · '+result(s,human,resigned):
-      (s.ply?point(s.moves.at(-1))+' · ':'')+(waiting?t('6.3 is thinking…','6.3 思考中…'):t('Your turn','该你了')+' · '+colour(human));
+      (s.ply?point(s.moves.at(-1))+' · ':'')+(watch?colour(s.side)+' · '+(autoplay?t('Self-play','自弈中'):t('Paused','已暂停')):waiting?version+t(' is thinking…',' 思考中…'):t('Your turn','该你了')+' · '+colour(human));
     el('captures').textContent=t('Captures ','提子 ')+(s?.captures.join(' / ')??'0 / 0');
     el('captures').title=t('Black / White','黑棋 / 白棋');
     drawDecision();
@@ -177,17 +191,17 @@ export function mount({panel,tr:t,signal,svg,modes}){
     const line=(key,value)=>`<div><span>${key}</span><b>${value}</b></div>`;
     if(!r){
       const start=s?.ply>0;
-      info.innerHTML=`<h3>${finished()?t('Game over','对局结束'):waiting?t('Searching continuations…','正在推演…'):start?t('Game restored','已恢复棋局'):t('Play against 6.3','和 6.3 下棋')}</h3>
-        <p>${finished()?t('Save the record below or start a new game.','可以保存棋谱或重新开始。'):start?t('The next reply will show its search details.','下次应手时会显示搜索详情。'):t('Take Black and play anywhere, or choose White to let the program open. On a touch screen, tap twice to place a stone.','执黑可直接落子，选择执白则由程序先行。触屏点击两次确认落子。')}</p>`;
-      table.innerHTML=`<div class="g-proof"><b>384 <small>/ 512</small></b><span>${t('Wins against Pachi 500','对 Pachi 500 的胜局')} · <a href="${recordURL}" target="_blank" rel="noopener">${t('Author’s evaluation','作者评测')} ↗</a></span></div>`;
-      log.innerHTML=line(t('Input','输入'),t('Board + history','棋局和历史'))+line(t('Model','参数'),'policy.bin · 36.5 MB')+line(t('Output','输出'),t('A move or pass','落点或停一手'));
+      info.innerHTML=`<h3>${finished()?t('Game over','对局结束'):waiting?t('Evaluating moves…','正在选择落点…'):start?t('Game restored','已恢复棋局'):watch?t('Self-play','自弈'):t('Play against ','挑战 ')+label}</h3>
+        <p>${finished()?t('Save the record below or start a new game.','可以保存棋谱或重新开始。'):start?t('The next reply will show its search details.','下次应手时会显示搜索详情。'):watch?gameText:t('Take Black and play anywhere, or choose White to let the program open. On a touch screen, tap twice to place a stone.','执黑可直接落子，选择执白则由程序先行。触屏点击两次确认落子。')}</p>`;
+      table.innerHTML=`<div class="g-proof"><b>${pachi} <small>/ 512</small></b><span>${t('Wins against Pachi 500','对 Pachi 500 的胜局')} · <a href="${recordURL}" target="_blank" rel="noopener">${t('Author’s evaluation','作者评测')} ↗</a></span></div>`;
+      log.innerHTML=line(t('Input','输入'),t('Board + history','棋局和历史'))+line(t('Model','参数'),modelLabel)+line(t('Output','输出'),t('A move or pass','落点或停一手'));
       return;
     }
     const order=[...r.counts.keys()].filter(i=>r.counts[i]>0||r.priors[i]>0).sort((a,b)=>r.counts[b]-r.counts[a]||(a===r.choice?-1:b===r.choice?1:r.priors[b]-r.priors[a]));
     const top=order.slice(0,5);
     info.innerHTML=`<h3>${t('Move ','第 ')}${r.ply}${t('',' 手')} · ${colour(r.side)} <em>${point(r.choice)}</em></h3>
-      <p>${t('The player returns a count for each move. The largest count decides the reply.','程序为每个候选点返回一个计数，选择计数最高的应手。')}</p>`;
-    table.innerHTML=`<div class="g-row g-label"><span>${t('Point','落点')}</span><span>${t('Relative count','相对计数')}</span><span>${t('Prior','先验')}</span><span>${t('Count','计数')}</span></div>`+
+      <p>${scoring?t('The largest surviving weight decides the move. Each weight comes directly from the current position.','程序只看当前盘面，根据保留下来的权重，选取权重最高的落点。'):t('The player returns a count for each move. The largest count decides the reply.','程序为每个候选点返回一个计数，选择计数最高的应手。')}</p>`;
+    table.innerHTML=`<div class="g-row g-label"><span>${t('Point','落点')}</span><span>${scoring?t('Relative weight','相对权重'):t('Relative count','相对计数')}</span><span>${t('Prior','先验')}</span><span>${scoring?t('Weight','权重'):t('Count','计数')}</span></div>`+
       top.map(i=>`<button class="g-row ${i===r.choice?'g-choice':''}" data-p="${i}">
         <span>${point(i)}</span><span><i style="width:${100*r.counts[i]/r.counts[r.choice]}%"></i></span>
         <span>${(100*r.priors[i]).toFixed(1)}%</span><span>${r.counts[i]}</span></button>`).join('');
@@ -195,7 +209,7 @@ export function mount({panel,tr:t,signal,svg,modes}){
       b.onmouseenter=b.onfocus=b.onclick=()=>board.hint(+b.dataset.p);
       b.onmouseleave=b.onblur=()=>board.hint(-1);
     }
-    log.innerHTML=line(t('Root candidates','根节点候选数'),r.branches)+line(t('New simulations','新增模拟次数'),r.fresh+' / '+r.budget)+line(t('Search time','搜索耗时'),r.elapsed.toFixed(1)+' ms');
+    log.innerHTML=line(scoring?t('Candidates kept','保留落点数'):t('Root candidates','根节点候选数'),r.branches)+line(t('New simulations','新增模拟次数'),scoring?'0':r.fresh+' / '+r.budget)+line(t('Decision time','决策耗时'),r.elapsed.toFixed(1)+' ms');
   }
   function run(data){
     waiting=true;
@@ -204,8 +218,25 @@ export function mount({panel,tr:t,signal,svg,modes}){
     worker.postMessage({...data,human,id:++serial,over:resigned});
   }
   function reset(moves=[],over=false){
+    clearTimeout(timer);
     resigned=over;lastMove=null;
-    run({type:'reset',moves});
+    run({type:'reset',moves,seed:gameSeed});
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(!watch||!autoplay||!ready||waiting||finished()||signal.aborted||document.hidden)return;
+    timer=setTimeout(()=>run({type:'advance'}),fast?0:430);
+  }
+  if(watch){
+    el('auto').onclick=()=>{
+      if(finished()){autoplay=true;fast=false;reset();return}
+      autoplay=!autoplay;fast=false;sync();schedule();
+    };
+    el('step').onclick=()=>{
+      autoplay=false;fast=false;clearTimeout(timer);run({type:'advance'});
+    };
+    el('end').onclick=()=>{autoplay=fast=true;sync();schedule()};
+    document.addEventListener('visibilitychange',schedule,{signal});
   }
   function play(i){
     if(!canMove())return;
@@ -220,36 +251,40 @@ export function mount({panel,tr:t,signal,svg,modes}){
     $('.g-load').hidden=false;
     el('progress').hidden=true;
     el('status').textContent=message==='policy-hash'?t('The model file did not match.','参数文件校验失败。'):t('Could not load the player.','棋手载入失败。');
-    el('size').textContent=t('Retry or open the released 36.5 MB file.','重试或选择作者发布的 36.5 MB 文件。');
+    el('size').textContent=weighted?t(`Retry or open the released ${modelSize} file.`,`重试或选择作者发布的 ${modelSize} 文件。`):t('Reload the module to try again.','请重试加载程序。');
     $('.g-retry').hidden=false;
     sync();
   }
   function load(file){
     worker?.terminate();ready=false;waiting=false;
-    $('.g-load').hidden=false;el('progress').hidden=false;$('.g-retry').hidden=true;
+    $('.g-load').hidden=false;el('progress').hidden=!weighted;$('.g-retry').hidden=true;
     el('progress').value=0;
-    el('status').textContent=t('Loading 6.3 Astra','载入 6.3 Astra');
-    el('size').textContent=t('One download · 36.5 MB','首次加载 · 36.5 MB');
+    el('status').textContent=t('Loading ','载入 ')+label;
+    el('size').textContent=weighted?t('One download · ','首次加载 · ')+modelSize:modelLabel;
     sync();
-    worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./worker.js?v=editions',import.meta.url),{type:'module'});
     worker.onerror=()=>fail('worker');
     worker.onmessage=({data:d})=>{
       if(signal.aborted||d.id!=null&&d.id!==serial)return;
       if(d.type==='progress'){
         el('progress').value=d.size;
-        el('size').textContent=d.size===policySize?t('Verifying weights…','校验参数…'):(d.size/1e6).toFixed(1)+' / 36.5 MB';
+        el('size').textContent=d.size===policySize?t('Verifying weights…','校验参数…'):(d.size/1e6).toFixed(1)+' / '+modelSize;
       }else if(d.type==='ready'){
         ready=true;$('.g-load').hidden=true;
         reset(s?.moves??init.moves,resigned);
+      }else if(d.type==='restore'){
+        el('message').textContent=t('Restoring game ','重算历史局面 ')+d.n+' / '+d.total;
+      }else if(d.type==='invalid-save'){
+        resigned=false;
       }else if(d.type==='board'||d.type==='move'){
         waiting=!!d.reply;s=d.state;
         if(d.decision)lastMove=d.decision;
-        remember();sync();
+        remember();sync();schedule();
       }else if(d.type==='error')fail(d.message);
     };
-    worker.postMessage({type:'load',file,id:++serial});
+    worker.postMessage({type:'load',player,file,id:++serial});
   }
-  signal.addEventListener('abort',()=>worker?.terminate(),{once:true});
+  signal.addEventListener('abort',()=>{clearTimeout(timer);worker?.terminate()},{once:true});
   el('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0]);e.target.value=''};
   el('retry').onclick=()=>load();
   function check(msg,fn){
@@ -269,10 +304,10 @@ export function mount({panel,tr:t,signal,svg,modes}){
   };
   el('pass').onclick=()=>play(pass);
   el('commit').onclick=()=>play(tap);
-  el('new').onclick=()=>check('new',()=>reset());
+  el('new').onclick=()=>{if(watch){autoplay=true;fast=false;reset()}else check('new',()=>reset())};
   el('resign').onclick=()=>check('resign',()=>{resigned=true;remember();sync()});
   el('undo').onclick=()=>reset(s.moves.slice(0,s.ply-(s.side===human?2:1)));
-  el('save').onclick=()=>exportSGF(s,human,resigned);
+  el('save').onclick=()=>exportSGF(s,human,resigned,program,gameSeed);
   function expand(){
     const big=$('.go-match').classList.toggle('g-full');
     document.body.classList.toggle('big-lab',big);
@@ -301,7 +336,7 @@ export function mount({panel,tr:t,signal,svg,modes}){
     if(which!=='source'||loaded)return;
     loaded=true;
     const pre=el('cpp');pre.textContent=t('Checking original code…','校验原始代码…');
-    const src=await readSource(signal);
+    const src=await readSource(signal,config);
     if(signal.aborted)return;
     if(!src){loaded=false;pre.textContent=t('Source not available here. Open GitHub above.','源码未能载入，可从上方 GitHub 查看。');return}
     const f=document.createDocumentFragment();
@@ -310,7 +345,7 @@ export function mount({panel,tr:t,signal,svg,modes}){
       part.dataset.n=i+1;part.textContent=line+'\n';
       f.append(part);
     }
-    pre.replaceChildren(f);el('jump').value=1640;el('jump').onchange();
+    pre.replaceChildren(f);el('jump').value=start;el('jump').onchange();
   }
   for(const name of ['live','explain','source'])el(name).onclick=()=>view(name);
   view(new URLSearchParams(location.search).get('view')==='guide'?'explain':'live');

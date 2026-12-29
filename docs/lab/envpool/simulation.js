@@ -1,6 +1,7 @@
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Single-environment port of EnvPool 1.4.0 MuJoCo v5 policies and rewards.
 // MJCFs are unmodified. The browser only needs each initial state.
+import {humanoid,center,rewardHumanoid} from './humanoid.js';
 const {sin,cos,sqrt,atan2,abs,min,max,PI,fround}=Math;
 const clip=(x,r=1)=>min(r,max(-r,x));
 const wrap=a=>{const v=(a+PI)%(2*PI);return (v<0?v+2*PI:v)-PI};
@@ -8,6 +9,7 @@ const pair=(a,b)=>a.toFixed(4)+', '+b.toFixed(4);
 const line=(i,value)=>({line:i,value});
 export const START=60040000;
 export const configs={
+  humanoid:{name:'Humanoid',step:5,limit:1000,anchor:'L21-L128',camera:{target:[0,0,.87],eye:[1.23,-3.85,1.35],fit:1.04,follow:true}},
   reach:{name:'Reacher',step:2,limit:50,anchor:'L158-L190',camera:{target:[0,0,0],eye:[0,-.29,1.22],fit:1.18}},
   swim:{name:'Swimmer',step:4,limit:1000,anchor:'L193-L221',camera:{target:[0,0,0],eye:[0,-3.6,5.6],fit:1.22,follow:true}},
   pole:{name:'InvertedPendulum',step:2,limit:1000,anchor:'L131-L140',camera:{target:[0,0,.27],eye:[.19,-1.81,.54],fit:1.68}},
@@ -85,7 +87,7 @@ function* double(d){
   d.ctrl[0]=clip(u);
   yield line(6,d.ctrl[0].toFixed(6));
 }
-const controllers={reach,swim,pole,double};
+const controllers={humanoid,reach,swim,pole,double};
 export function physics(mj,key,xml,resets){
   const config=configs[key];
   const model=mj.MjModel.from_xml_string(xml), data=new mj.MjData(model);
@@ -111,7 +113,7 @@ export function physics(mj,key,xml,resets){
   }
   function* tick(){
     if(over)return true;
-    const x=data.qpos[0],v=data.qvel;
+    const x=key==='humanoid'?center(model,data):data.qpos[0],v=data.qvel;
     yield* controllers[key](data,moves);
     if(push){data.qfrc_applied[0]=push;perturbed=true}
     for(let k=0;k<config.step;k++)mj.mj_step(model,data);
@@ -121,7 +123,10 @@ export function physics(mj,key,xml,resets){
     // The renderer owns a separate MjData and never modifies this state.
     moves++;
     let end=false;
-    if(key==='reach'){
+    if(key==='humanoid'){
+      end=data.qpos[2]<=1||data.qpos[2]>=2;
+      reward=rewardHumanoid(model,data,x,dt,end);
+    }else if(key==='reach'){
       const [a,b]=data.ctrl;
       reward=fround(-distance()-(a*a+b*b));
     }else if(key==='swim'){
@@ -139,20 +144,20 @@ export function physics(mj,key,xml,resets){
     if(!Number.isFinite(reward))throw Error('Non-finite return');
     score+=reward;
     over=end||moves===config.limit;
-    yield line(key==='pole'?3:key==='reach'?14:7,moves+' / '+config.limit+' · '+data.time.toFixed(2)+' s');
+    yield line(key==='humanoid'?13:key==='pole'?3:key==='reach'?14:7,moves+' / '+config.limit+' · '+data.time.toFixed(2)+' s');
     return over;
   }
   function observation(){
     const q=data.qpos,v=data.qvel;
     if(key==='pole')return [...q,...v];
-    if(key==='swim')return [...q.slice(2),...v];
+    if(key==='swim'||key==='humanoid')return [...q.slice(2),...v];
     if(key==='reach')return [cos(q[0]),cos(q[1]),sin(q[0]),sin(q[1]),q[2],q[3],v[0],v[1],diff(0),diff(1)];
     return [q[0],sin(q[1]),sin(q[2]),cos(q[1]),cos(q[2]),...v.map(x=>clip(x,10)),clip(data.qfrc_constraint[0],10)];
   }
   function outcome(){
     if(!over)return null;
     if(key==='reach')return Math.hypot(diff(0),diff(1))<=.02?'reached':'missed';
-    const unhealthy=key==='double'?data.site_xpos[2]<=1:key==='pole'&&abs(data.qpos[1])>.2;
+    const unhealthy=key==='humanoid'?data.qpos[2]<=1||data.qpos[2]>=2:key==='double'?data.site_xpos[2]<=1:key==='pole'&&abs(data.qpos[1])>.2;
     return unhealthy?'unhealthy':'finished';
   }
   const metrics=()=>({score,reward,moves,over,perturbed,outcome:outcome()});

@@ -1,7 +1,7 @@
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Adapted from EnvPool v1.4.0. The JS controller handles one cart at a time.
-import {physics,configs} from './simulation.js';
-import {explain} from './program.js';
+import {physics,configs} from './simulation.js?v=runners';
+import {explain} from './program.js?v=runners';
 const upstream='https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/mujoco/gym/heuristic.py#';
 const lines = [
   'x, s, c = observe_cart_and_links(d)',
@@ -30,7 +30,8 @@ export async function load({mj,zh,signal,options}){
   const {data,config}=sim;
   function readout(){
     const {score,perturbed,outcome}=sim.metrics();
-    const primary=key==='reach'?[outcome==='reached'?t('Reached','已到达'):outcome==='missed'?t('Missed','未到达'):t('Tip to goal','距目标'),(100*sim.distance()).toFixed(2)+' cm']:
+    const primary=key==='humanoid'?[outcome==='unhealthy'?t('Fell at step','跌倒步数'):t('Forward speed','向前速度'),outcome==='unhealthy'?String(sim.metrics().moves):data.qvel[0].toFixed(2)+' m/s']:
+      key==='reach'?[outcome==='reached'?t('Reached','已到达'):outcome==='missed'?t('Missed','未到达'):t('Tip to goal','距目标'),(100*sim.distance()).toFixed(2)+' cm']:
       key==='swim'?[t('Position x','位置 x'),data.qpos[0].toFixed(2)+' m']:
       key==='pole'?[t('Tilt','倾角'),(data.qpos[1]*180/Math.PI).toFixed(3)+'°']:
         [t('Tip height','摆尖高度'),data.site_xpos[2].toFixed(3)+' m'];

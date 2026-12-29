@@ -1,0 +1,101 @@
+{
+  "chrome": "159.0.8154.113",
+  "noise": {
+    "draws": 7600000,
+    "max": 8.881784197001252e-16
+  },
+  "matched": [
+    {
+      "episode": 1,
+      "mode": "matched",
+      "winners": 1000,
+      "actions": 8000,
+      "maxAction": 2.220446049250313e-16,
+      "maxObjective": 1.6562751170567935e-11
+    },
+    {
+      "episode": 2,
+      "mode": "matched",
+      "winners": 1000,
+      "actions": 8000,
+      "maxAction": 2.220446049250313e-16,
+      "maxObjective": 2.4272139853565022e-11
+    },
+    {
+      "episode": 3,
+      "mode": "matched",
+      "winners": 1000,
+      "actions": 8000,
+      "maxAction": 2.220446049250313e-16,
+      "maxObjective": 3.1313618364947615e-11
+    },
+    {
+      "episode": 4,
+      "mode": "matched",
+      "winners": 1000,
+      "actions": 8000,
+      "maxAction": 2.220446049250313e-16,
+      "maxObjective": 2.4769519768597092e-11
+    },
+    {
+      "episode": 5,
+      "mode": "matched",
+      "winners": 1000,
+      "actions": 8000,
+      "maxAction": 2.220446049250313e-16,
+      "maxObjective": 3.5640823625726625e-11
+    }
+  ],
+  "independent": [
+    {
+      "episode": 1,
+      "mode": "closed",
+      "steps": 1000,
+      "firstScoreDifference": 72,
+      "firstWinnerDifference": 86,
+      "native": 6146.207719609141,
+      "browser": 6151.010125443339,
+      "x": 285.6557179115876
+    },
+    {
+      "episode": 2,
+      "mode": "closed",
+      "steps": 1000,
+      "firstScoreDifference": 64,
+      "firstWinnerDifference": 96,
+      "native": 5982.506501974538,
+      "browser": 5984.211912455037,
+      "x": 277.0558443595329
+    },
+    {
+      "episode": 3,
+      "mode": "closed",
+      "steps": 1000,
+      "firstScoreDifference": 90,
+      "firstWinnerDifference": 132,
+      "native": 6028.890159189701,
+      "browser": 6080.963729918003,
+      "x": 281.90675011883474
+    },
+    {
+      "episode": 4,
+      "mode": "closed",
+      "steps": 1000,
+      "firstScoreDifference": 66,
+      "firstWinnerDifference": 126,
+      "native": 5776.804535865784,
+      "browser": 5939.649861097336,
+      "x": 275.1019849381387
+    },
+    {
+      "episode": 5,
+      "mode": "closed",
+      "steps": 1000,
+      "firstScoreDifference": 69,
+      "firstWinnerDifference": 107,
+      "native": 6093.194088846445,
+      "browser": 6024.299528747797,
+      "x": 279.5141897868614
+    }
+  ]
+}

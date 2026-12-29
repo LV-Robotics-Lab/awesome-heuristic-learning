@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {paintLink,poolSurface} from './envpool/stage.js';
+import {paintLink,poolSurface} from './envpool/stage.js?v=runners';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const vec=(a)=>new T.Vector3(...a);
 const PI=Math.PI;
@@ -85,7 +85,7 @@ export function studio(view,id,initial){
     if(obj){objects.push([s.i,obj]);scene.add(obj)}
   }
   let followFloor=poolSurface(settings.scene,scene,renderer);
-  if(id==='ant'||(id==='envpool'&&!['reach','swim'].includes(settings.scene))){
+  if(id==='ant'||(id==='envpool'&&!['reach','swim','humanoid'].includes(settings.scene))){
     const grid=new T.GridHelper(120,240,0x737875,0x424948);
     grid.rotation.x=PI/2;grid.position.z=-.002;scene.add(grid);
     // Ant crosses the original 120 m patch during a full episode.

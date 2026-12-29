@@ -102,8 +102,18 @@ At each action, the [browser controller](../../docs/lab/ant/mpc.js) proposes a g
 
 The selector indexes five resets of one EnvPool 1.1.1 environment seeded with 0. Each [reset](../../docs/lab/ant/starts.js) contains 15 positions and 14 velocities. The browser generates its own actions and observations. Both worlds use the original XML and MuJoCo 3.15.0. The test below separates two questions.
 
-- **Same observation.** For the first 1,000 observations from the unmodified Python policy, Chrome 159 chose the same winning plan at every action. Maximum absolute differences were 2.22 × 10⁻¹⁶ across 8,000 commands and less than 1.66 × 10⁻¹¹ across 96,000 candidate scores. The [NumPy sampler](../../docs/lab/ant/normal.js) matched all 7,600,000 normal draws to within 8.89 × 10⁻¹⁶.
-- **Independent simulations.** The first full episode returned 6,151.010 in Chrome and 6,146.208 with Python and EnvPool. The first difference in cumulative return occurred at step 72 and the first different winning plan at step 86, counting from one. Contact and finite precision can change the closed-loop state. The exact native trajectory is not guaranteed across engines.
+[Compare all five runs](ant-verification.json). When given the same 5,000 observations as the Python controller, Chrome 159 chose the same winning plan on every turn. The maximum absolute error was below 2.23 × 10⁻¹⁶ for 40,000 motor commands and 3.57 × 10⁻¹¹ for 480,000 candidate scores. The [NumPy sampler](../../docs/lab/ant/normal.js) reproduced 7,600,000 normal draws within 8.89 × 10⁻¹⁶.
+
+With each controller driving its own simulation, small numerical differences accumulate. All five runs completed 1,000 actions. The following steps are counted from one.
+
+| Reset | Python return | Chrome return | First different cumulative return | First different choice |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 6,146.208 | 6,151.010 | 72 | 86 |
+| 2 | 5,982.507 | 5,984.212 | 64 | 96 |
+| 3 | 6,028.890 | 6,080.964 | 90 | 132 |
+| 4 | 5,776.805 | 5,939.650 | 66 | 126 |
+| 5 | 6,093.194 | 6,024.300 | 69 | 107 |
+| Mean | 6,005.521 | 6,036.027 | | |
 
 Use the Python environment above and Node 22 with Playwright and Chrome. Start the preview server in a separate terminal with `node tools/preview.mjs 4198`. The fixture stays outside the site. For the one-episode check omit `--episodes 5` and set `EPISODES=1`.
 
