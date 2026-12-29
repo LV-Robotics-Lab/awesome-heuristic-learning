@@ -4,7 +4,7 @@
 
 ## Classic control
 
-A run begins at the full-precision reset state from Gymnasium. The policy sees the float32 observation after every step. The JavaScript implementation computes each action, transition, reward and stopping condition locally. The viewer stores only the 50 initial states per environment. Changing the policy keeps the same seed. At the end it evaluates the other policy from the same reset for a paired comparison.
+For MountainCar and CartPole a run begins at the full-precision reset state from Gymnasium. The policy sees the float32 observation after every step. The JavaScript implementation computes each action, transition, reward and stopping condition locally. The viewer stores only the 50 initial states per environment. Changing the policy keeps the same seed. At the end it evaluates the other policy from the same reset for a paired comparison.
 
 | Environment | Policy | Mean return | Actions checked | Largest absolute state difference |
 | --- | --- | ---: | ---: | ---: |
@@ -51,7 +51,9 @@ LBG_ROOT=../learning-beyond-gradients node tools/lbg/check.mjs /tmp/hl-traces
 
 ### Other environments
 
-The [upstream benchmark](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/heuristic_policy_explainer.md) also covers the Box2D lander and walker. To run these, install Box2D 2.3.10 and pygame-ce 2.5.7 and omit `--only`. Results below are native Python runs on Apple silicon. A matching episode has the same length and a return within 10⁻⁶ of the released ledger.
+[Fly the lander](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=lunar&start=1009#classic) or [try two gaits on terrain 1025](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=walker&start=1025#classic). Both use a browser build of Box2D 2.3.10. All 400 published scores and lengths agree. The [numerical check](box2d/README.md) also compares every action, resulting observation and reward with Python.
+
+The table below records how a **stock Apple silicon Python installation** behaves. The Box2D wheel uses different floating-point calculations. A match here allows a return difference of 10⁻⁶ with equal length. To repeat this baseline, install Box2D 2.3.10 and pygame-ce 2.5.7 and omit `--only` in the Python command above.
 
 | Task | Version | Published mean | Local mean | Episodes matched |
 | --- | --- | ---: | ---: | ---: |
@@ -61,7 +63,7 @@ The [upstream benchmark](https://github.com/Trinkle23897/learning-beyond-gradien
 | LunarLander-v3 | Tuned | 274.8770 | 274.8732 | 0/50 |
 | BipedalWalker-v3 | Improved | 294.4260 | 278.8688 | 0/50 |
 
-The lander and walker remain in the source notes. Their local scores differ from the published ones.
+For the published browser runs, [rebuild the Python kernel](box2d/README.md) with the same rotation calculation as the WebAssembly module. The two local means then agree with 274.8770 and 294.4260 at the precision shown.
 
 ## Two essays
 

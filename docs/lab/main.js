@@ -218,7 +218,7 @@ function choose(id,scroll=false,restore=null){
     cifar100:tr('Test image #0 is a mountain. Try the 42-rule and 812-rule programs on it. Green marks the true label. Select Parameters to see the bytes behind each vote.','第 0 张是山。用 42 条和 812 条规则分别试试。绿色表示真实标签，点“参数”可查看投票所用的学习参数。'),
     langid:tr('Edit the text to test another sentence. Select a language to see which substrings earned points.','输入自己的句子，点选一种语言查看哪些片段得分。'),
     commands:tr('Play a recording and compare the predicted word with its label. Try a mistake or open a 16 kHz mono PCM16 WAV. The file stays on this device.','播放录音，对比预测口令和真实标签。可以试试识别错误的样本，也可选择本地 16 kHz 单声道 PCM16 WAV，文件仅在本机处理。'),
-    classic:tr('Switch policies on the same starting state. Every action uses the latest position and velocity.','保持起点不变，切换策略比较。每次决策都重新读取位置和速度。'),
+    classic:tr('Keep a seed fixed to compare controllers. Each one reads live sensors as the simulation runs.','固定种子切换控制器，观察它们如何根据实时传感器读数做决定。'),
     mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
     tanks:tr('The pump feeds the upper tank. The white rim follows the lower sensor. The orange ring shows the model’s prediction.','水泵向上水箱注水。下水箱的白色水位线表示传感器实测值，橙环表示预测值。'),
     ant:pool?.note,
@@ -458,7 +458,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'texture':'elbow'));
+      const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'texture':id==='classic'?'contact':'elbow'));
       if(ticket!==session)return;
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}

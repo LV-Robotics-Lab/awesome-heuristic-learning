@@ -1,4 +1,5 @@
-import {environment,simulate,height} from './dynamics.js?v=elbow';
+import {environment,simulate,height} from './dynamics.js?v=contact';
+import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js';
 import {tick} from './policy.js?v=elbow';
 import {planner} from './planner.js';
 import {describe} from './program.js?v=elbow';
@@ -9,6 +10,8 @@ const repo='Trinkle23897/learning-beyond-gradients';
 const sha='7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15';
 const specs={
   mountain:['mountain_car','1d39de78991f5fec68d02c763c79513e2f5ea8b9073cbd2ba9819de63d8d0b5d'],
+  lunar:['lunar_lander','d0fe0a7cca52f65604eec67809a5c4887f6d4430ca79c4f3c28e7f2a296f9221'],
+  walker:['bipedal_walker','e7b2784b6b6bb15516c737bf84cd153942ffa6bd3375d25c10b8ad102c0aba33'],
   acro:['acrobot','57444bf57794e53e4efb177d2bc9f3ad9dbea323a1238a549af81760dc137e4c'],
   cart:['cartpole','242a4c00ff37273031fb83c12d7cd22591c5dfddf0eea1f87b07dc523a6bd4cf']
 };
@@ -36,6 +39,10 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
   treeLink.className='upstream tree-link';treeLink.textContent=t('Tree data','决策树参数');
   treeLink.hidden=true;
   view.closest('.bench').parentElement.querySelector('.references').prepend(treeLink);
+  const trialLink=treeLink.cloneNode(false);
+  trialLink.textContent=t('Trial parameters','实验参数');
+  trialLink.hidden=true;
+  treeLink.after(trialLink);
   const viewport=panel.querySelector('.cl-view');
   const el=view.closest('.bench').querySelector('.program-size');
   for(const k of Object.keys(specs))pick.add(new Option(environment[k].name.split('-')[0],k));
@@ -47,7 +54,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
   const inputs=new Map();
   const fetchPolicy=async key=>{
     const [file,digest]=specs[key],path='heuristic_learning/hl_benchmark/policies/'+file+'.py';
-    if(!inputs.has(key)){
+    if(!isBox(key)&&!inputs.has(key)){
       const resp=await fetch(new URL(key+'-resets.json',import.meta.url),{signal});
       if(!resp.ok)throw Error('Reset states unavailable');
       inputs.set(key,await resp.json());
@@ -70,17 +77,22 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
       .then(b=>{tree=JSON.parse(decode.decode(b))}).catch(()=>{treePending=null});
     return treePending;
   }
-  await Promise.all([fetchPolicy('mountain'),fetchPolicy('cart'),fetchPolicy('acro'),
+  const [engine]=await Promise.all([boxEngine(signal),fetchPolicy('mountain'),fetchPolicy('cart'),fetchPolicy('acro'),
     verified(planner().buffer,grid),pick.value==='acro'&&params.get('policy')==='tree'?loadTree():null]);
   if(signal.aborted)throw signal.reason;
   view.append(panel);
-  const scene=studio(viewport);
+  let scene;
   let key,env,policy;
   let last;
-  task={draw,reset(){last=null;env=simulate(key,inputs.get(key)[Number(start.value)-1000])},
+  task={draw,reset(){
+      last=null;
+      const i=Number(start.value)-1000;
+      env=isBox(key)?engine.reset(key,policy,i):simulate(key,inputs.get(key)[i]);
+    },
     time(){return env.steps+' / '+environment[key].limit},
-    tick(){return tick(env,policy,tree)},
+    tick(){return isBox(key)?tickBox(env,policy):tick(env,policy,tree)},
     readout(){
+      if(isBox(key))return meters(env,t);
       const [x,v,a]=env.state;
       if(key==='acro')return [
         [t('Tip height','末端高度'),height(env.state).toFixed(2)+' m'],
@@ -90,10 +102,17 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
         [[t('Cart','小车'),x.toFixed(3)+' m'],[t('Tilt','倾角'),(a*180/Math.PI).toFixed(2)+'°'],[t('Score','得分'),env.score]]:
         [[t('Position','位置'),x.toFixed(3)],[t('Velocity','速度'),v.toFixed(4)],[t('Score','得分'),env.score]];
     },
-    destroy(){treeLink.remove();scene.dispose()}
+    destroy(){treeLink.remove();trialLink.remove();scene?.dispose();engine.dispose()}
   };
   function draw(){
     scene.paint(env);
+    if(isBox(key)){
+      legend(env,policy,t,reading,force,notice);
+      finish.disabled=env.done;
+      panel.dataset.score=String(env.score);
+      panel.dataset.outcome=env.outcome||'';
+      return;
+    }
     const mountain=key==='mountain',acro=key==='acro';
     const names=acro?['−1 N·m','0 N·m','+1 N·m']:mountain?[t('← Left','← 向左'),t('Coast','滑行'),t('Right →','向右 →')]:['← 10 N','10 N →'];
     reading.textContent=acro?t('Goal  h > 1 m','目标  h > 1 米'):mountain?t('Goal  x ≥ 0.5','终点  x ≥ 0.5'):t('Tilt limit  ±12°','倾角限值  ±12°');
@@ -130,8 +149,19 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
   function configure(){
     const update=key!==undefined;
     if(key!==pick.value){
+      if(!scene||isBox(key)!==isBox(pick.value)){
+        scene?.dispose();
+        scene=isBox(pick.value)?boxStudio(viewport):studio(viewport);
+      }
       key=pick.value;scene.select(key);
-      if(key==='acro'){
+      delete panel.dataset.score;
+      delete panel.dataset.outcome;
+      if(isBox(key)){
+        fetchPolicy(key);
+        const choices=boxOptions(key,t);
+        version.replaceChildren(...choices.map(([v,name])=>new Option(name,v)));
+        if(!update&&choices.some(([v])=>v===params.get('policy')))version.value=params.get('policy');
+      }else if(key==='acro'){
         const opt=new Option(t('PPO tree','PPO 蒸馏树'),'tree');
         opt.disabled=!tree;
         version.replaceChildren(new Option(t('Revised','改进版'),'improved'),new Option(t('Initial','初版'),'initial'),opt);
@@ -150,8 +180,10 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
     }
     policy=version.value;
     treeLink.hidden=policy!=='tree';
-    Object.assign(task,runs[key],describe(key,policy,t));
-    task.dt=key==='cart'?.02:key==='acro'?.2:.071;
+    trialLink.hidden=!isBox(key);
+    if(isBox(key))trialLink.href=link('heuristic_learning/results/trials.jsonl#L'+lineFor(key,policy));
+    Object.assign(task,runs[key],isBox(key)?boxProgram(key,policy,t):describe(key,policy,t));
+    task.dt=(isBox(key)||key==='cart') ? .02 : key==='acro' ? .2 : .071;
     el.textContent=environment[key].name.split('-')[0];
     task.reset();
     if(update){

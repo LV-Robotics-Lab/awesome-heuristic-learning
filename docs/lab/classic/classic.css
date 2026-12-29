@@ -32,3 +32,19 @@
   .cl-view[data-scene=acro] .cl-event{top:5px;left:6px;padding:4px 8px}
   .cl-view[data-scene=acro] .cl-event small{font-size:11px}
 }
+
+.cl-view:is([data-scene=lunar],[data-scene=walker]) .cl-event{
+  left:12px;top:11px;transform:none;font-size:13px;padding:6px 11px
+}
+@container stage (max-width:465px){
+  .classic:has(.cl-physical) .cl-controls{display:grid;grid-template-columns:1.36fr 1fr 1.05fr;padding-inline:7px;gap:5px}
+  .classic:has(.cl-physical) select{width:100%;padding-inline:2px;font-size:12px}
+  .classic:has(.cl-physical) .cl-legend{padding-inline:9px;gap:10px}
+  .classic:has(.cl-physical) .cl-legend b{font-size:11px}
+  .cl-view:is([data-scene=lunar],[data-scene=walker]) .cl-event{top:6px;left:7px;font-size:12px;padding:3px 7px}
+}
+@container stage (max-width:355px){
+  .classic:has(.cl-physical) select{font-size:11px}
+  .stage:has(.cl-physical) .measure>span{gap:3px}
+  .stage:has(.cl-physical) .measure :is(small,b){font-size:11px}
+}

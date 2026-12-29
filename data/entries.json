@@ -164,12 +164,12 @@
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "Compare programs that drive a car uphill, steady a pole and swing a two-link arm above its pivot.",
-      "比较小车爬坡、平衡倒立摆和双连杆摆起的不同控制程序。"
+      "Compare controllers on the same terrain or starting state. Land a spacecraft, walk on two legs, climb a hill, balance a pole or swing up a jointed arm.",
+      "在相同地形或起点上切换控制器，观察飞船着陆、双足行走、小车爬坡、单杆平衡和双连杆摆起。"
     ],
     "detail": [
-      "The planner samples a 301 × 301 position and velocity grid for 200 steps. Across 50 held-out starts, MountainCar took 107.64 steps on average, down from 117.98. Both CartPole versions lasted 500 steps. The browser and Python agreed on all 61,281 actions for those two tasks. On Acrobot the revision improved 31 starts and worsened 16. The PPO tree serves as a comparison. All 150 Acrobot scores and lengths match the published records in Chrome. Three initial-policy runs differ in local Python.",
-      "规划器把位置和速度分成 301 × 301 个格点，向前规划 200 步。在 50 个留出起点上，爬坡车的平均步数从 117.98 降到 107.64。单倒立摆的两种策略均坚持到 500 步。这两项中浏览器与本地 Python 的 61,281 次动作逐步一致。双连杆摆起改进版在 31 个起点上更快，在 16 个起点上更慢，另有 PPO 蒸馏树作对照。Chrome 的 150 局得分和步数与原始记录一致，本地 Python 运行初版时有三局不同。"
+      "The walker swaps a fixed rhythm for feedback from its feet. On terrain 1025 one gait falls at step 805 and the next stays upright to step 1,600. The lander reads eight numbers and selects one of four actions. Across the two tasks all 400 scores and lengths match the published trials. MountainCar planning cuts the mean from 117.98 steps to 107.64. Both CartPole rules last 500 steps. On Acrobot the revised rule is faster on 31 starts and slower on 16. Chrome matches the archive on all 150 Acrobot runs. Local Python differs on three.",
+      "双足行走从按节拍摆腿改为根据脚底接触换腿。地形 1025 上，步态 2 在第 805 步摔倒，步态 3 坚持到了第 1,600 步。着陆器每步读 8 个数，从 4 个动作里选一个。两项任务共 400 局，得分和步数都与发布记录一致。爬坡车规划版的平均步数从 117.98 降到 107.64。单倒立摆两版都坚持了 500 步。双连杆改进版在 31 个起点上更快，16 个更慢。Chrome 的 150 局双连杆结果与原记录一致，本地 Python 有三局不同。"
     ],
     "links": {
       "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/hl_benchmark/policies",

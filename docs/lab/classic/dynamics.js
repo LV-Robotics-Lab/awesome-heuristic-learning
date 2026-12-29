@@ -6,6 +6,8 @@ const {PI, fround:f} = Math;
 const clip=(x,l,h)=>Math.max(l,Math.min(h,x));
 
 export const environment={
+  lunar:{name:'LunarLander-v3',limit:1000},
+  walker:{name:'BipedalWalker-v3',limit:1600},
   cart:{name:'CartPole-v1',limit:500},
   mountain:{name:'MountainCar-v0',limit:200},
   acro:{name:'Acrobot-v1',limit:500}

@@ -1,0 +1,10 @@
+Chromium 159.0.8154.113
+lunar-contact 50 returns and lengths, mean 148.78825107667623
+lunar-initial 50 returns and lengths, mean 199.1307651023095
+lunar-tuned 50 returns and lengths, mean 274.8769545076819
+walker-gait1 50 returns and lengths, mean 277.2484075812426
+walker-gait2 50 returns and lengths, mean 284.3692406426002
+walker-improved 50 returns and lengths, mean 294.4259521391457
+walker-initial 50 returns and lengths, mean -129.216324404754
+walker-tuned 50 returns and lengths, mean -120.94521865314002
+Full Python and Chrome trace hashes agree for all 8 policies
