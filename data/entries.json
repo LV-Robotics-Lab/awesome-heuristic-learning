@@ -1,0 +1,484 @@
+[
+  {
+    "id": "pen",
+    "category": "control",
+    "name": [
+      "Pen spinning",
+      "灵巧手转笔"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "One observation of a falling pen sets the starting phase. The fixed-wrist Unitree Dex5-S then cycles through eight poses, holding each for 120 ms.",
+      "宇树 Dex5-S 在笔下落时观测一次，根据高度和朝向选定起始相位。之后手腕固定，八个手势每隔 120 毫秒切换一次。"
+    ],
+    "links": {
+      "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree",
+      "Method": "https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree",
+      "Task": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/prompts/unitree/TASK.md",
+      "X": "https://x.com/Trinkle23897/status/2137789994047852852"
+    },
+    "cover": "pen",
+    "size": "365 B",
+    "label": [
+      "Unitree Dex5-S",
+      "Unitree Dex5-S"
+    ],
+    "media": [
+      "pen-spin",
+      "unitree"
+    ],
+    "metric": [
+      "913 of 1,024 drops succeeded in simulation.",
+      "仿真中 1,024 次落笔成功 913 次。"
+    ],
+    "detail": [
+      "The agent used the pen trajectory to score and revise the program. A success requires contact, at least ten effective net turns and no floor contact over 60 seconds. The author reports 89.2% on the 16 mm pen. A 17.6 mm pen lowered success to 84.9%. Changing the grip using a trace of the original pen brought it to 90.1%.",
+      "智能体根据笔的运动轨迹给动作打分，反复改写程序。成功条件是碰到笔、60 秒内不落地，且净转动至少 10 个有效圈。作者报告直径 16 mm 时成功率为 89.2%。换成 17.6 mm 的笔后降至 84.9%，根据原笔轨迹调整握法后回升到 90.1%。"
+    ],
+    "note": [
+      "365 bytes include the eight sets of 22 joint targets. The scene and evaluator are separate. The public CPU script defaults to a different set of 128 drops.",
+      "365 字节包括八组各 22 个关节的目标角，不含场景和评测器。公开的 CPU 脚本默认使用另一组 128 次落笔。"
+    ]
+  },
+  {
+    "id": "ball",
+    "category": "control",
+    "name": [
+      "Sphere rotation",
+      "掌内转球"
+    ],
+    "author": "Lixin Xu",
+    "year": 2026,
+    "summary": [
+      "A time signal drives 21 joints of the BrainCo Revo3. Each finger rolls the sphere on its forward stroke and relaxes on the way back.",
+      "BrainCo Revo3 的 21 个关节只读取仿真时间。手指向前划动时压住球面，回程时稍稍松开。"
+    ],
+    "links": {
+      "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
+      "Loop": "https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/minimal.py",
+      "X": "https://x.com/davidxulixin/status/2137312305897746728"
+    },
+    "cover": "ball",
+    "size": "103 B",
+    "label": [
+      "BrainCo Revo3",
+      "BrainCo Revo3"
+    ],
+    "media": [
+      "revo3",
+      "revo-gif"
+    ],
+    "metric": [
+      "5.74 revolutions in 20 seconds of simulation.",
+      "作者报告仿真中 20 秒转动 5.74 圈。"
+    ],
+    "detail": [
+      "Xu used SVD and symbolic regression to extract a shared sine and cosine rhythm from a controller tuned by CMA-ES. A discrete search then tuned one byte per joint. The controller receives no measurements of the ball during execution.",
+      "Xu 先用 CMA-ES 优化控制器，再用奇异值分解和符号回归提取共享的正弦、余弦节律，最后搜索每个关节的一个编码字节。运行时不再测量球的位置。"
+    ],
+    "note": [
+      "103 bytes cover the NumPy control snippet and weights. The reported 20 s result spans twice the length of the X demo. The repository GIF lasts 6 s.",
+      "103 字节只计 NumPy 控制片段和权重。20 秒数据来自仓库报告。X 演示约 10 秒，仓库动图为 6 秒。"
+    ]
+  },
+  {
+    "id": "mnist",
+    "category": "recognition",
+    "name": [
+      "MNIST classification",
+      "MNIST 手写数字识别"
+    ],
+    "author": "Miles Cranmer · aiusecaneverything",
+    "year": 2026,
+    "summary": [
+      "One image prompts one decision among ten digits. The NumPy programs combine image derivatives, an inverse Fourier transform and packed weights.",
+      "输入一张图片，在十个数字中做一次选择。两个 NumPy 程序结合图像差分、逆傅里叶变换和压缩权重进行判断。"
+    ],
+    "links": {
+      "154 B": "https://x.com/MilesCranmer/status/2137236204248764563",
+      "147 B": "https://x.com/SolsticeEm73365/status/2137307196853739661",
+      "130 B": "https://x.com/SolsticeEm73365/status/2137352725448818863",
+      "Rules": "https://x.com/MilesCranmer/status/2137489204334506114",
+      "Scores": "https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json",
+      "Bench": "https://paperpaper886.github.io/mnist-byte-golf-bench/"
+    },
+    "cover": "digits",
+    "size": "154 / 147 / 130 B",
+    "label": [
+      "MNIST",
+      "MNIST"
+    ],
+    "media": [
+      "cranmer154",
+      "solstice147",
+      "solstice130"
+    ],
+    "metric": [
+      "Two Python programs disagree on 453 of 10,000 digits.",
+      "两个 Python 程序对 10,000 张图中的 453 张给出了不同答案。"
+    ],
+    "detail": [
+      "The 154 B and 147 B programs correctly classify 9,511 and 9,526 images. Both get 9,324 right. Of the disagreements, only the longer program is right on 187, only the shorter on 202, and neither on 64. Select a digit below to inspect their decisions.",
+      "154 B 和 147 B 程序分别答对 9,511 和 9,526 张，其中 9,324 张都答对。在答案不一致的样本里，187 张只有前者正确，202 张只有后者正确，64 张双方都错。选择下方样本可以查看两个程序的判断。"
+    ],
+    "note": [
+      "The two NumPy scores were independently recomputed on the standard test set. Cranmer allows printable ASCII Python and NumPy only, with no test-set fitting. The benchmark reports 96.66% for a separate 130 B Jelly entry using its own code page.",
+      "两个 NumPy 结果已用标准测试集独立复算。Cranmer 限定 Python、可打印 ASCII、只导入 NumPy，且不在测试集拟合权重。另一个 130 B 程序采用 Jelly 的单字节码页，测评记录为 96.66%，本页未复算该版本。"
+    ]
+  },
+  {
+    "id": "tanks",
+    "category": "dynamics",
+    "name": [
+      "Cascaded tanks",
+      "级联水箱预测"
+    ],
+    "author": "xchraf",
+    "year": 2026,
+    "summary": [
+      "A compact state-space model follows the output of two connected water tanks. Its prediction depends on the input history and a two-dimensional hidden state.",
+      "紧凑的状态空间模型根据输入历史和二维隐状态，预测两个串联水箱的输出电压。"
+    ],
+    "links": {
+      "Notebook": "https://github.com/xchraf/small_ctsubnet/blob/747cfe1dd04c9c17ab8b3fc1e3379c224911162d/small_ctsubnet.ipynb",
+      "Code": "https://github.com/xchraf/small_ctsubnet"
+    },
+    "cover": "tanks",
+    "size": "80 B",
+    "label": [
+      "small_ctsubnet",
+      "small_ctsubnet"
+    ],
+    "media": [
+      "cascaded-tanks"
+    ],
+    "metric": [
+      "0.2189 V root mean square error from sample 50 onward.",
+      "从样本索引 50 起，输出电压的均方根误差为 0.2189 V。"
+    ],
+    "detail": [
+      "The model initializes its state from two earlier input and output pairs. A fourth-order Runge–Kutta step updates the state under each new input. The notebook overlays measured and predicted voltage. Look near 4,000 seconds, where the two curves separate.",
+      "模型通过两组历史输入和输出初始化状态。每读入一个新输入，程序就用四阶 Runge–Kutta 方法更新状态。原笔记本把实测和预测电压画在一起，约 4,000 秒处可以看到两条曲线分开。"
+    ],
+    "note": [
+      "The notebook reports the error. 80 bytes count only 40 decoded float16 values. This model predicts a response to a given input. It does not choose the pump input.",
+      "数值来自作者的笔记本。80 字节只计解码后的 40 个半精度参数。模型预测给定输入下的系统响应，泵的输入由外部给定。"
+    ]
+  },
+  {
+    "id": "bnn",
+    "category": "essays",
+    "name": [
+      "Beating Neural Nets with Code",
+      "Beating Neural Nets with Code"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "How does a coding agent use scores and trajectories to rewrite a program? The essay follows experiments in control, visual classification and Go.",
+      "编程智能体怎样根据得分和轨迹改写程序？文章用控制、视觉分类和围棋展示不同的反馈方式。"
+    ],
+    "links": {
+      "Essay": "https://trinkle23897.github.io/beating-neural-nets/",
+      "中文": "https://trinkle23897.github.io/beating-neural-nets/#zh",
+      "Code": "https://github.com/Trinkle23897/beating-neural-nets",
+      "X": "https://x.com/Trinkle23897/status/2136741783677829219"
+    },
+    "media": [
+      "breakout"
+    ]
+  },
+  {
+    "id": "lbg",
+    "category": "essays",
+    "name": [
+      "Learning Beyond Gradients",
+      "Learning Beyond Gradients"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "A sequence of failed runs shows why modifying a control rule can matter more than tuning its constants. Includes replay videos and reproduction commands.",
+      "从几次具体失败出发，解释什么时候需要改控制逻辑，什么时候只需调参数。附回放与复现命令。"
+    ],
+    "links": {
+      "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients"
+    }
+  },
+  {
+    "id": "breakout",
+    "category": "games",
+    "name": [
+      "Breakout",
+      "打砖块"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "Four controller versions show a paddle escaping repetitive trajectories, intercepting fast balls and correcting late drift. The recorded scores rise from 387 to 864.",
+      "四版控制器先后解决球路循环、低位快球拦截和后期挡板漂移，回放得分从 387 提升至 864。"
+    ],
+    "links": {
+      "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/atari/breakout"
+    },
+    "media": [
+      "heuristic_breakout_score387_tunnel0_render210x160",
+      "heuristic_breakout_score507_stuckbreaker_render210x160",
+      "heuristic_breakout_score839_fastlead_render210x160",
+      "heuristic_breakout_ci3985ae2_score864_render210x160"
+    ]
+  },
+  {
+    "id": "ant",
+    "category": "control",
+    "name": [
+      "MuJoCo Ant",
+      "MuJoCo 四足行走"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "A gait supplies the nominal action. Short-horizon planning tests corrections before the simulated quadruped takes its next step.",
+      "先由步态程序给出候选动作，再通过短时域规划测试修正量，决定仿真四足机器人的下一步。"
+    ],
+    "links": {
+      "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/mujoco/ant"
+    },
+    "media": [
+      "heuristic_ant_mpc_default_6146_render480"
+    ]
+  },
+  {
+    "id": "doom",
+    "category": "games",
+    "name": [
+      "ViZDoom",
+      "ViZDoom"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "Image processing guides movement and supply collection. The two replays show ten parallel starts for each task.",
+      "屏幕图像处理指导移动和补给。两段回放分别展示两个任务各十个初始条件的运行情况。"
+    ],
+    "links": {
+      "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/vizdoom"
+    },
+    "media": [
+      "d1_cv_10seed_render_35fps",
+      "d3_cv_best_10seed_render_35fps"
+    ]
+  },
+  {
+    "id": "montezuma",
+    "category": "games",
+    "name": [
+      "Montezuma’s Revenge",
+      "Montezuma’s Revenge"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "A 400-point trajectory illustrates the challenge of carrying progress across a long sequence of platforming decisions.",
+      "一段 400 分的通关尝试，展示连续多次跳跃和攀爬中，前面的决策如何影响后续进度。"
+    ],
+    "links": {
+      "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/atari/montezuma"
+    },
+    "media": [
+      "montezuma_400_render_seed10001_h264"
+    ]
+  },
+  {
+    "id": "envpool",
+    "category": "control",
+    "name": [
+      "EnvPool heuristic policies",
+      "EnvPool 启发式策略"
+    ],
+    "author": "EnvPool",
+    "year": 2026,
+    "summary": [
+      "Task-specific policies for Atari and MuJoCo. Read the implementation next to returns from matched initial conditions on eleven MuJoCo tasks.",
+      "面向 Atari 和 MuJoCo 的分任务策略。可对照源码与 11 项 MuJoCo 任务在配对初始条件下的回报。"
+    ],
+    "links": {
+      "Control": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
+      "Atari": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
+      "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/results/mujoco11.csv"
+    }
+  },
+  {
+    "id": "go",
+    "category": "games",
+    "name": [
+      "19×19 Go",
+      "十九路围棋"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "Across 300 rounds the coding agent received three win rates per round. The released C++ player combines an evaluation function with search.",
+      "编程智能体每轮收到三个胜率，经过 300 轮改写棋手程序。公开的 C++ 版本结合局面评估和搜索选点。"
+    ],
+    "links": {
+      "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",
+      "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
+      "Prompt": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/prompts/go"
+    }
+  },
+  {
+    "id": "imagenet",
+    "category": "recognition",
+    "name": [
+      "ImageNet classification",
+      "ImageNet 图像分类"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "A learned visual vocabulary and a fitted classifier reach a reported 66.0% top-1 accuracy. The implementation includes parameter files and a refitting pipeline.",
+      "视觉词典和分类器通过训练数据拟合，作者报告 Top-1 准确率为 66.0%。项目提供参数文件和重新拟合流程。"
+    ],
+    "links": {
+      "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",
+      "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet",
+      "Other tasks": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/four-cv-tasks"
+    }
+  },
+  {
+    "id": "rho",
+    "category": "control",
+    "name": [
+      "RHO",
+      "RHO"
+    ],
+    "author": "Elmaaroufi et al.",
+    "year": 2026,
+    "summary": [
+      "HELIX edits a robot policy repository using simulation traces. The CaP-Bench setting executes the resulting code without a language model at run time.",
+      "HELIX 根据仿真轨迹修改机器人策略仓库。CaP-Bench 配置在执行阶段直接运行生成的代码，无需调用语言模型。"
+    ],
+    "links": {
+      "Project": "https://rho-robotics.github.io/",
+      "Paper": "https://arxiv.org/abs/2606.16458",
+      "Optimizer": "https://github.com/KE7/helix"
+    }
+  },
+  {
+    "id": "cap",
+    "category": "control",
+    "name": [
+      "Code as Policies",
+      "Code as Policies"
+    ],
+    "author": "Liang et al.",
+    "year": 2022,
+    "summary": [
+      "A language model composes perception and motion APIs into Python programs that generate waypoints or respond to observations.",
+      "语言模型组合感知和运动接口，写出生成路径点或根据观测做反馈控制的 Python 程序。"
+    ],
+    "links": {
+      "Project": "https://code-as-policies.github.io/",
+      "Paper": "https://arxiv.org/abs/2209.07753",
+      "Notebook": "https://github.com/google-research/google-research/blob/master/code_as_policies/Interactive_Demo.ipynb"
+    }
+  },
+  {
+    "id": "dsp",
+    "category": "control",
+    "name": [
+      "Deep Symbolic Policy",
+      "Deep Symbolic Policy"
+    ],
+    "author": "Landajuela et al.",
+    "year": 2021,
+    "summary": [
+      "A recurrent neural network searches mathematical expressions for control. The resulting formulas map observations directly to actions.",
+      "循环神经网络搜索适合控制的数学表达式，得到的公式将观测直接映射到动作。"
+    ],
+    "links": {
+      "Paper": "https://proceedings.mlr.press/v139/landajuela21a.html",
+      "Code": "https://github.com/dso-org/deep-symbolic-optimization"
+    }
+  },
+  {
+    "id": "pysr",
+    "category": "discovery",
+    "name": [
+      "PySR",
+      "PySR 符号回归"
+    ],
+    "author": "Miles Cranmer",
+    "year": 2023,
+    "summary": [
+      "Evolutionary search and constant optimization fit compact equations to data. Xu used PySR to identify a rhythm for the Revo3 controller.",
+      "进化搜索与常数优化从数据拟合紧凑公式。Xu 用 PySR 提取了 Revo3 控制器的周期运动规律。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2305.01582",
+      "Code": "https://github.com/astroautomata/PySR"
+    }
+  },
+  {
+    "id": "sindy",
+    "category": "dynamics",
+    "name": [
+      "SINDy",
+      "SINDy 系统辨识"
+    ],
+    "author": "Brunton et al.",
+    "year": 2016,
+    "summary": [
+      "Sparse regression selects a few functions from a library to describe how the state of a dynamical system changes over time.",
+      "通过稀疏回归从候选函数库中选出少量项，描述动力系统的状态怎样随时间变化。"
+    ],
+    "links": {
+      "Paper": "https://doi.org/10.1073/pnas.1517384113",
+      "PySINDy": "https://github.com/dynamicslab/pysindy"
+    }
+  },
+  {
+    "id": "funsearch",
+    "category": "discovery",
+    "name": [
+      "FunSearch",
+      "FunSearch"
+    ],
+    "author": "Romera-Paredes et al.",
+    "year": 2023,
+    "summary": [
+      "A language model proposes functions and an evaluator selects promising ones. In online bin packing, the function scores candidate bins for each arriving item.",
+      "语言模型提出函数，评测器筛选得分高的版本。在线装箱时，函数为每件新物品的候选箱子打分。"
+    ],
+    "links": {
+      "Full text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794145/",
+      "Paper": "https://doi.org/10.1038/s41586-023-06924-6",
+      "Code": "https://github.com/google-deepmind/funsearch/tree/main/bin_packing"
+    }
+  },
+  {
+    "id": "eoh",
+    "category": "discovery",
+    "name": [
+      "Evolution of Heuristics",
+      "Evolution of Heuristics"
+    ],
+    "author": "Liu et al.",
+    "year": 2024,
+    "summary": [
+      "The search evolves a written idea alongside its implementation. Examples include routing, scheduling and bin packing.",
+      "搜索同时修改文字描述和代码实现，覆盖路径规划、任务调度与装箱。"
+    ],
+    "links": {
+      "Paper": "https://proceedings.mlr.press/v235/liu24bs.html",
+      "Code": "https://github.com/FeiLiu36/EoH"
+    }
+  }
+]

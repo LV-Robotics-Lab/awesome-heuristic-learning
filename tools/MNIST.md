@@ -1,0 +1,20 @@
+# Checking the MNIST classifiers
+
+These three source files were extracted as byte sequences from the first, second and fourth record in the [benchmark data](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/data.js). All three SHA-256 values matched [results.json](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json), from which the three matching entries were selected. The downloaded submissions and notebook were not executed. The two NumPy classifiers were independently implemented and tested as described below.
+
+- [Miles Cranmer, 154 B](https://x.com/MilesCranmer/status/2137236204248764563) and [self-imposed rules](https://x.com/MilesCranmer/status/2137489204334506114)
+- [aiusecaneverything, 147 B](https://x.com/SolsticeEm73365/status/2137307196853739661)
+- [aiusecaneverything, 130 B](https://x.com/SolsticeEm73365/status/2137352725448818863) uses the Jelly code page.
+- [MNIST test images](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz) and [labels](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz) are the unmodified gzipped files referenced in [bench.py](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/bench.py). Both headers indicate 10,000 samples.
+
+## Attribution and license information
+
+No license file was present in the benchmark repository or in [small_ctsubnet](https://github.com/xchraf/small_ctsubnet/tree/747cfe1dd04c9c17ab8b3fc1e3379c224911162d). The [benchmark credits](https://github.com/paperpaper886/mnist-byte-golf-bench/tree/c3ba9f390b811a86a77c479929c320d5ca96d34e#credits) attribute the programs and weights to their authors and credit Yann LeCun, Corinna Cortes and Christopher J. C. Burges for MNIST. No separate reuse license was found in the posts for the programs, videos, or thumbnails. Accompanying media provenance is recorded in [the media index](../data/media.json).
+
+## Independent check of the NumPy programs
+
+With Python 3 and NumPy installed, run `python3 make_samples.py` beside the four original local files. The script validates file digests, extracts only the packed bytes from the two Python submissions and implements both classifiers. As in the benchmark, each test image is a single 28 × 28 array of unsigned eight-bit pixels. The input has no additional normalization or preprocessing.
+
+The program was run on the 10,000 official MNIST test images with NumPy 1.26.4 and 2.5.4. Both runs yielded 9,511 correct predictions for the 154-byte model and 9,526 for the 147-byte model. Both were correct on 9,324 images. Only the 154-byte classifier was correct on 187 images, only the 147-byte classifier on 202. The two models agreed on the same wrong answer 223 times and predicted different wrong answers 64 times. These are fixed-program test scores. No claim is made about how the authors chose their weights or how the programs generalize.
+
+The 15 records in `samples.json` include the first joint success for each digit, two successes exclusive to each model, and one case where neither was right and the predictions differed. Disagreement cases are chosen in index order within each group with distinct ground-truth digits. Indices are zero-based. Pixels are stored in row-major order. Each prediction and every pixel were checked again against single-image arithmetic and the IDX files. The Jelly program was not run.

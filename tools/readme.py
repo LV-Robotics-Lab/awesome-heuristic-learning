@@ -1,0 +1,136 @@
+"""Render the bilingual Awesome List from the site catalog."""
+ROOT_URL = 'https://github.com/BorisGuo6/awesome-heuristic-policy'
+SITE = 'https://borisguo6.github.io/awesome-heuristic-policy/'
+SUGGEST = ROOT_URL + '/issues/new?template=suggest.yml'
+GROUPS = {
+    'essays': ('Start here', '从这里读起'),
+    'control': ('Robot control', '机器人控制'),
+    'recognition': ('Recognition', '图像识别'),
+    'dynamics': ('Dynamics models', '动力学模型'),
+    'games': ('Game playing', '游戏决策'),
+    'discovery': ('Program discovery', '程序发现'),
+}
+LABELS = {
+    'Code': '代码', 'Method': '方法', 'Task': '任务', 'Loop': '控制循环',
+    'Rules': '规则', 'Scores': '评测', 'Bench': '测评页', 'Notebook': '笔记本',
+    'Essay': '原文', '中文': '中文', 'X': '原帖', 'Control': '控制代码',
+    'Prompt': '提示词', 'Other tasks': '其他任务', 'Project': '项目页', 'Paper': '论文',
+    'Optimizer': '优化器', 'Full text': '全文', 'Demo': '演示',
+}
+TITLES = {
+    'pen': ('Pen spinning', '灵巧手转笔'),
+    'ball': ('Sphere rotation', '掌内转球'),
+    'mnist': ('MNIST', '手写数字识别'),
+    'tanks': ('Cascaded tanks', '级联水箱'),
+}
+CAPTIONS = {
+    'pen': ('8 poses · 365 B', '8 个手势 · 365 B'),
+    'ball': ('21 joints · 103 B', '21 个关节 · 103 B'),
+    'mnist': ('3 classifiers', '3 个分类器'),
+    'tanks': ('80 B of weights', '80 B 参数'),
+}
+PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
+           'dynamics':'Paper', 'control':'Code', 'games':'Code'}
+SHORT = {
+    'pen': ('A single observation picks the first of eight hand poses. The hand then repeats the cycle every 960 ms.',
+            '落笔时观测一次，选出第一个手势。之后每 960 毫秒循环八个手势。'),
+    'ball': ('A shared sine wave and its phase shifts coordinate 21 joints, with one byte of weights per joint.',
+             '共享的正弦波配合相位偏移驱动 21 个关节，每个关节的权重编码为一个字节。'),
+    'mnist': ('Two NumPy programs disagree on 453 of 10,000 test digits. Inspect individual predictions in the gallery.',
+              '两个 NumPy 程序对 10,000 张测试图中的 453 张给出了不同答案。可以在演示页逐张对照。'),
+    'tanks': ('Forty half-precision values parameterize a two-state model of connected tanks. The notebook reports 0.2189 V RMSE from sample 50 onward.',
+              '40 个半精度参数描述串联水箱的双状态模型。作者报告从样本索引 50 起，输出电压的均方根误差为 0.2189 V。'),
+    'bnn': ('Jiayi Weng shows how coding agents revise programs after inspecting trajectories, errors and win rates.',
+            'Jiayi Weng 用转笔、图像识别和围棋展示编程智能体如何根据轨迹、错误和胜率修改程序。'),
+    'lbg': ('Follow a Breakout controller from a repeating ball path to a perfect score, one rule change at a time.',
+            '跟着打砖块控制器逐次修改规则，看它如何打破球路循环，最终拿到满分。'),
+}
+
+
+def link(label, url):
+    return f'[{label}]({url})'
+
+
+def showcase(site, lang):
+    columns = []
+    for key, names in TITLES.items():
+        name = names[lang]
+        columns.append(f'  <td width="25%" align="center"><a href="{site}#{key}">'
+                       f'<img width="240" src=".github/showcase/{key}.svg" alt="{name}">'
+                       f'<br><b>{name}</b></a><br><sub>{CAPTIONS[key][lang]}</sub></td>')
+    return '<table>\n<tr>\n' + '\n'.join(columns) + '\n</tr>\n</table>'
+
+
+def bullet(e, site, lang):
+    key = e['id']
+    links = dict(e['links'])
+    if not lang:
+        links = {k:v.replace('#zh-appendix-unitree','#en-appendix-unitree').replace('/#zh','/#en')
+                 if k != '中文' else v for k,v in links.items()}
+    primary = {'mnist':'Bench','tanks':'Notebook','rho':'Project','cap':'Project',
+               'dsp':'Paper','envpool':'Control','bnn':'中文' if lang else 'Essay'}.get(key, PRIMARY[e['category']])
+    name = e['name'][lang]
+    if key in ('pen','ball'):
+        name = e['label'][lang] + ' · ' + name
+    if key == 'tanks':
+        name += ' · small_ctsubnet'
+    url = links.pop(primary, next(iter(links.values())))
+    text = SHORT.get(key,e['summary'])[lang]
+    refs = []
+    if e.get('media'):
+        kind = ('Plot','曲线') if key=='tanks' else ('Demo','演示')
+        refs.append(link(kind[lang],site+'#'+key))
+    for label, address in links.items():
+        if key=='mnist' and label.endswith(' B'):
+            continue
+        refs.append(link(LABELS.get(label,label) if lang else label, address))
+    if key=='mnist':
+        refs.append(link(('Verification','复算方法')[lang],'tools/MNIST.md'))
+    author = '' if key=='bnn' else e['author']+' · '
+    return (f'- **{link(name,url)}** – {text} '
+            f'<sub>{author}{e["year"]}</sub> · ' + ' · '.join(refs))
+
+
+def render(entries,media,results,lang):
+    def t(en,cn):
+        return (en,cn)[lang]
+    site = SITE + ('?lang=zh' if lang else '')
+    nav = [link(t('Explore the gallery','打开演示页'),site),
+           t('[简体中文](README.zh-CN.md)','[English](README.md)'),
+           link(t('Suggest a project','推荐项目'),SUGGEST),
+           link(t('Contribute','参与贡献'),'CONTRIBUTING.md')]
+    toc = [link(title[lang], '#'+title[lang].lower().replace(' ','-')) for title in GROUPS.values()]
+    toc.append(link(t('Contributing','参与贡献'),t('#contributing','#参与贡献')))
+    by_id = {e['id']:e for e in entries}
+    parts = [
+        '# Awesome Heuristic Policy [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)',
+        t('A curated list of programs that turn observations into decisions, from spinning a pen to recognizing a handwritten digit.',
+          '收集用程序做决策的工作，从灵巧手转笔到手写数字识别。'),
+        '**'+' · '.join(nav)+'**',
+        showcase(site, lang),
+        t('A robot picks actions over time. A classifier picks a label in one step. Score a correct label as 1 and a mistake as 0, and average reward equals accuracy. The list also covers models that predict the effect of an action and methods that discover these programs.',
+          '机器人连续选择动作，分类器只需选择一次标签。答对得 1 分，答错得 0 分，平均回报就等于准确率。这里也收录预测动作后果的动力学模型，以及自动发现这些程序的方法。'),
+        '## '+t('Contents','目录'), ' · '.join(toc),
+    ]
+    for category,title in GROUPS.items():
+        parts.append('## '+title[lang])
+        parts.append('\n'.join(bullet(e,site,lang) for e in entries if e['category']==category))
+        if category=='control':
+            parts.append(t('Both hand demos run in MuJoCo. Byte counts include controller code and encoded weights. The scene and simulator are separate.',
+                           '两段灵巧手演示都在 MuJoCo 中运行。字节数包括控制代码和编码权重，场景与仿真器另计。'))
+        if category=='recognition':
+            scores = {r['source']:r for r in results['entries']}
+            rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 原帖 | 作者 | 语言 | 测试准确率 |'),
+                    '| --- | --- | --- | ---: |']
+            for ref in by_id['mnist']['media']:
+                url = media[ref]['source']
+                score = scores[url]
+                author = {'SolsticeEm73365':'aiusecaneverything'}.get(score['name'],score['name'])
+                language = 'Python + NumPy' if score['language']=='NumPy' else score['language']
+                rows.append(f'| [{score["bytes"]} B]({url}) | {author} | {language} | {score["test"]/results["out_of"]["test"]:.2%} |')
+            parts += ['\n'.join(rows),t('Both Python scores were independently recomputed. The Jelly result comes from the linked benchmark and uses a different byte encoding.',
+                                         '两个 Python 成绩均已独立复算。Jelly 使用不同的字节编码，其成绩来自所链接的测评。')]
+    parts += ['## '+t('Contributing','参与贡献'),
+              t(f'Know a policy worth reading? [Suggest it]({SUGGEST}) with a primary source and a short explanation of the decision rule. See the [contribution guide](CONTRIBUTING.md) for pull requests.',
+                f'遇到了值得一读的策略？欢迎[推荐项目]({SUGGEST})，附上原始来源和一句决策机制说明。提交修改前请参阅[贡献指南](CONTRIBUTING.md)。')]
+    return '\n\n'.join(parts)+'\n'

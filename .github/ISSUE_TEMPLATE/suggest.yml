@@ -1,0 +1,30 @@
+name: Suggest a policy or resource
+description: Share code, a demo or an experiment that belongs in the collection.
+title: "[Suggestion] "
+body:
+  - type: input
+    id: work
+    attributes:
+      label: Project or publication
+      description: Give its name and the original author's name.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: mechanism
+    attributes:
+      label: What does the program do?
+      description: Describe what it reads, what it returns and how the authors built or improved it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Demo and evaluation
+      description: Link the relevant code or video. For a size or score, say exactly what was counted and tested.

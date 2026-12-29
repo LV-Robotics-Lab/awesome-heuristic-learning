@@ -1,0 +1,252 @@
+'use strict'
+const {entries,media,samples}=window.catalog;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const params = new URLSearchParams(location.search);
+let zh = params.get('lang')==='zh';
+const localMedia = location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+let category='all';
+const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
+const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Discovery','算法发现'],essays:['Essays','文章'],video:['With video','有视频']};
+const labels={Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文'};
+const paths={link:'M5 19 19 5M6 5h13v13',play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
+const external=(link,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+link+'">'+name+icon('link')+'</a>';
+const heading=e=>e.name[+zh];
+const sourceLabel=l=>zh?(labels[l]||l):l;
+const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const item=id=>entries.find(e=>e.id===id);
+const dlg=$('dialog');
+function drawWave(){
+  const o=$('#wave');
+  // Each cross-section follows the same periodic path with a small phase offset.
+  let p='';
+  for(let i=0;i<70;i++){
+    const t=i/69, a=t*Math.PI*2, x=54+394*t, y=113+27*Math.cos(a-.41)-5*Math.sin(2*a),
+      rx=31+14*Math.sin(1.65*a+.4),ry=63+14*Math.cos(a+1.1)+11*Math.sin(2*a+.5),
+      rotate=42*Math.sin(a+.32)-15;
+    p+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+rotate+' '+x+' '+y+')"/>';
+  }
+  o.innerHTML='<g stroke="#fc5120" stroke-width="1.36" fill="none">'+p+'</g>';
+}
+function drawDigit(canvas,sample,orange=false){
+  canvas.width=28;canvas.height=28;
+  const ctx=canvas.getContext('2d'), data=ctx.createImageData(28,28);
+  sample.pixels.forEach((value,i)=>data.data.set(orange?[250,79,25,value]:[25,25,24,value],4*i));
+  ctx.putImageData(data,0,0);
+}
+function gallery(){
+  $('.gallery').innerHTML=entries.filter(e=>e.cover).map((e,i)=>{
+    const isPlot=e.id==='tanks';
+    const picture=e.id==='mnist'?'<div class="digit-grid">'+[7,2,1,0,4,9,5,8,6,3,11,12].map(x=>'<canvas data-digit="'+x+'"></canvas>').join('')+'</div>':
+      '<img class="picture" src="'+(isPlot||!localMedia?'assets/'+e.cover+'.svg':'media/preview/'+e.cover+'.jpg')+'" alt="">';
+    const caption=[tr('Unitree Dex5-S','Unitree Dex5-S'),tr('BrainCo Revo3','BrainCo Revo3'),tr('Three classifiers','三个识别程序'),tr('State prediction','状态预测')][i];
+    const metric=isPlot?tr('80 B weights','80 B 参数'):e.size;
+    return '<button data-open="'+e.id+'" class="card" aria-label="'+tr('Open ','查看')+heading(e)+'">'+
+    '<span class="image '+e.cover+'">'+picture+'<span class="figure-no">0'+(i+1)+'</span><span class="round">'+icon(isPlot?'expand':'play')+'</span></span>'+
+    '<span class="card-info"><strong>'+heading(e)+'</strong><span>'+caption+'<i></i><code>'+metric+'</code></span></span></button>'
+  }).join('');
+  $$('.digit-grid canvas').forEach(c=>drawDigit(c,samples[+c.dataset.digit],[2,5,6].includes(+c.dataset.digit)));
+  for(const cover of ['pen','ball']){
+    const el=$('.'+cover+' .picture');
+    if(!el)continue;
+    const loadPoster=()=>{
+      const frame=document.createElement('span'), img=new Image();
+      frame.className='picture poster';
+      img.alt='';
+      img.onload=()=>{frame.append(img);el.replaceWith(frame)};
+      img.src=media[cover==='pen'?'unitree':'revo3'].poster;
+    };
+    if(localMedia){
+      el.onerror=()=>{el.onerror=null;el.src='assets/'+cover+'.svg';loadPoster()};
+    }else loadPoster();
+  }
+}
+function filters(){
+  $('#filters').innerHTML=Object.entries(groups).map(([k,a])=>'<button data-filter="'+k+'" aria-pressed="'+(k===category)+'">'+pick(a)+'</button>').join('');
+}
+function renderList(){
+  const terms=$('#search').value.trim().toLowerCase().split(/\s+/);
+  const visible=entries.filter(e=>{
+    const line=[e.name,e.category,groups[e.category],e.author,e.summary,e.year,e.size,e.label,e.detail,e.note,Object.keys(e.links)].flat().join(' ').toLowerCase();
+    return (category==='all'||e.category===category||(category==='video'&&e.media?.some(k=>media[k].kind==='video')))&&terms.every(q=>line.includes(q));
+  });
+  $('#total').textContent=visible.length;
+  $('#results').textContent=visible.length+tr(' entries',' 条结果');
+  $('#list').innerHTML=visible.map(e=>{
+    const k=e.id==='tanks'?'chart':e.media?'play':e.category==='essays'?'book':'code';
+    const [link,url]=Object.entries(e.links)[0];
+    return '<article><button class="entry" data-open="'+e.id+'"><span class="row-icon">'+icon(k)+'</span>'+
+      '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small></span>'+
+      '<span class="tag">'+pick(groups[e.category])+'</span><span class="summary">'+pick(e.summary)+'</span><time>'+e.year+'</time></button>'+
+      '<div class="go">'+external(url,sourceLabel(link))+'</div></article>'
+  }).join('')||'<div class="empty">'+tr('No entries match these filters.','未找到匹配的条目。')+' <button id="reset">'+tr('Clear filters','清除筛选')+'</button></div>';
+}
+function render(){
+  document.documentElement.lang=tr('en','zh-CN');
+  $$('[data-en]').forEach(el=>el.textContent=tr(el.dataset.en,el.dataset.zh));
+  $('#lang span').textContent=tr('中文','EN');
+  $('#essay').href=item('bnn').links[tr('Essay','中文')];
+  $('#close').ariaLabel=tr('Close','关闭');
+  $('#search').placeholder=tr('Search collection','搜索项目、作者或任务');
+  $('#search').ariaLabel=$('#search').placeholder;
+  const md=$('#markdown');
+  if(md.href.startsWith('blob:')) URL.revokeObjectURL(md.href);
+  md.download=tr('README.md','README.zh-CN.md');
+  md.href=URL.createObjectURL(new Blob([pick(window.catalog.markdown)],{type:'text/markdown;charset=utf-8'}));
+  gallery(); filters(); renderList();
+}
+function mediaLabel(k){
+  const names={'pen-spin':tr('Blog','作者博客'),unitree:tr('X post','X 原帖'),revo3:tr('X post','X 原帖'),'revo-gif':tr('Repository GIF','仓库 GIF'),cranmer154:'154 B · NumPy',solstice147:'147 B · NumPy',solstice130:'130 B · Jelly'};
+  if(names[k])return names[k];
+  if(k.includes('score'))return k.match(/score(\d+)/)[1]+tr(' points',' 分');
+  if(k.startsWith('d1_'))return 'D1 · Basic';
+  if(k.startsWith('d3_'))return 'D3 · Battle';
+  return tr('Replay','回放');
+}
+// Read just the saved PNG in the pinned notebook. No notebook code runs in the page.
+async function notebookPlot(source){
+  const raw=source.replace('https://github.com/','https://raw.githubusercontent.com/').replace('/blob/','/');
+  const response=await fetch(raw,{credentials:'omit'});
+  if(!response.ok)throw new Error('Notebook unavailable');
+  const notebook=await response.json();
+  const png=notebook.cells[2].outputs[0].data['image/png'];
+  return new Blob([Uint8Array.from(atob(png),s=>s.charCodeAt(0))],{type:'image/png'});
+}
+function clearPlayer(){
+  const video=$('#player video'), plot=$('#player .plot-view');
+  if(video){video.onerror=null;video.pause();video.removeAttribute('src');video.load()}
+  if(plot?.href.startsWith('blob:'))URL.revokeObjectURL(plot.href);
+}
+function setPlayer(e,k,autoplay=true){
+  clearPlayer();
+  const m=media[k], isClip=m.kind==='video', isPlot=m.kind==='plot', url=localMedia?'media/'+m.file:m.url;
+  $$('.choices button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.media===k));
+  const stage=$('#player');
+  const original=localMedia?'<a class="save" href="'+url+'" download>'+tr('Original','原文件')+' ↓</a>':
+    isPlot?'':external(url,tr('Original','原文件'));
+  stage.innerHTML=(isClip?'<video playsinline controls preload="none" muted></video>':'<img alt="'+(isPlot?tr('Measured and predicted tank output voltage','水箱输出电压实测值与预测值'):heading(e))+'">')+
+    '<div class="caption"><span>'+(isPlot?tr('Notebook output · PNG','笔记本输出 · PNG'):m.width+' × '+m.height+' &nbsp; '+format(m.seconds))+'</span>'+
+    external(m.source,isPlot?tr('Notebook','笔记本'):tr('Source','来源'))+original+'</div>';
+  const el=stage.firstChild;
+  const failed=()=>{
+    if(!el.isConnected)return;
+    if(localMedia&&!isPlot&&!el.dataset.retried){
+      el.dataset.retried='1';
+      stage.querySelector('.save').outerHTML=external(m.url,tr('Original','原文件'));
+      el.src=m.url;
+      if(isClip&&autoplay)el.play().catch(()=>{});
+      return;
+    }
+    clearPlayer();
+    stage.querySelector('.chapters')?.remove();
+    stage.querySelector('.caption')?.remove();
+    (isPlot?el.parentElement:el).outerHTML='<div class="empty">'+external(m.source,tr('View the original on the author’s page','前往作者页面查看原件'))+'</div>';
+  };
+  el.onerror=failed;
+  if(isPlot){
+    const zoom = document.createElement('a');
+    zoom.className='plot-view';
+    zoom.href=url; zoom.target='_blank'; zoom.rel='noopener';
+    zoom.title=tr('Open full-size plot','查看原图');
+    el.replaceWith(zoom);zoom.appendChild(el);
+    if(localMedia)el.src=url;
+    else notebookPlot(m.source).then(blob=>{
+      if(el.isConnected)el.src=zoom.href=URL.createObjectURL(blob);
+    }).catch(failed);
+  }else{
+    if(isClip){
+      el.style.aspectRatio=m.width+'/'+m.height;
+      if(m.poster&&!localMedia)el.poster=m.poster;
+    }
+    el.src=url;
+    if(isClip&&autoplay)el.play().catch(()=>{});
+  }
+  if(e.id==='breakout'){
+    const changes=[
+     tr('The controller keeps the ball alive but falls into a loop.','能持续接球，却陷入没有新得分的循环。'),
+     tr('An offset after a long dry spell changes the bounce.','长时间没有得分时，稍微偏移接球位置，改变反弹方向。'),
+     tr('A shorter lead helps the paddle intercept fast, low balls.','对低位快球减少提前量，避免挡板移动过头。'),
+     tr('Correcting late paddle drift clears the last bricks.','修正后期挡板漂移，清除最后几块砖。')];
+    const msg=document.createElement('p');msg.className='note';msg.textContent=changes[e.media.indexOf(k)];stage.append(msg);
+  }
+  const chapters={
+    pen:[[0,'Catch','接笔'],[21,'Code','代码'],[41,'Eight poses','八个手势'],[48,'Thicker pen','粗笔测试']],
+    cranmer154:[[0,'Predictions','识别'],[12,'Program','程序'],[23,'Weights','权重']],
+    solstice147:[[0,'Compression','压缩'],[7,'Test digits','测试样本'],[11,'Errors','误判']],
+    solstice130:[[0,'Jelly','Jelly'],[6,'Disagreements','分歧'],[12,'Errors','误判']]
+  }[e.id==='pen'?'pen':k];
+  if(chapters){
+    const jumps=document.createElement('div');jumps.className='chapters';
+    jumps.innerHTML=chapters.map(([sec,en,cn])=>'<button data-time="'+sec+'"><code>'+format(sec)+'</code> '+tr(en,cn)+'</button>').join('');
+    jumps.onclick=ev=>{const b=ev.target.closest('button');if(b){el.currentTime=+b.dataset.time;el.play().catch(()=>{})}};
+    stage.append(jumps);
+  }
+}
+function sampleGrid(){
+  $('#examples').innerHTML='<h3>'+tr('Compare two decisions','对照两个程序的判断')+'</h3><div id="sample-row"></div><div id="digits">'+samples.map((s,i)=>'<button data-index="'+i+'" aria-label="'+tr('Test image ','测试图片 ')+s.index+'"><canvas></canvas></button>').join('')+'</div>'+
+    '<small>'+tr('Ten agreements and five disagreements. Indices start at zero.','前十张都答对，后五张有分歧。样本索引从 0 开始。')+'</small>';
+  $$('#digits canvas').forEach((c,i)=>drawDigit(c,samples[i]));
+  const choose=i=>{
+    const s=samples[i];
+    $('#sample-row').innerHTML='<div><canvas></canvas><small>#'+s.index+'</small></div>'+
+      [[tr('Label','真值'),s.label],['154 B',s.p154],['147 B',s.p147]].map(([label,value])=>'<div><small>'+label+'</small><b class="'+(value===s.label?'right':'wrong')+'">'+value+'</b></div>').join('');
+    drawDigit($('#sample-row canvas'),s);
+    $$('#digits button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  };
+  $('#digits').onclick=ev=>{const b=ev.target.closest('button');if(b)choose(+b.dataset.index)};
+  choose(12);
+}
+function openItem(key,autoplay=true){
+  const e=item(key);
+  const body=$('#content');
+  if(!e&&key!=='about')return;
+  if(key==='about'){
+    body.innerHTML='<h2 id="dialog-title">'+tr('About Heuristic Policy','关于 Heuristic Policy')+'</h2>'+
+    '<p>'+tr('A controller makes a sequence of decisions. A classifier can make just one. Give it an image, let it choose a digit and award one point for a correct answer. Average reward then equals accuracy.','控制器连续做决策，分类器也可以看作只做一次决策。输入图像，选择数字，答对得 1 分，答错得 0 分，平均回报就等于准确率。')+'</p>'+
+    '<p>'+tr('A dynamics model answers a different question. Given an input, how will the system change? We include it here because the program itself makes the prediction inspectable.','动力学模型回答另一个问题。给定输入，系统怎样变化？这类模型也能用一小段可读程序表达，因此与控制和识别并列展示。')+'</p>'+
+    '<p>'+tr('Entries link to an executable method, source material or a documented experiment. Byte counts describe different things across tasks. Results are from the linked authors or benchmarks unless a separate calculation is identified.','本页收录可追溯到具体程序、原文或实验的工作。不同任务的字节统计范围有所区别。除标明独立复算的项目外，结果来自作者或所链接的测评。')+'</p>'+
+    '<div class="links">'+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
+  } else {
+    const attached=e.media||[];
+    body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
+      (attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+mediaLabel(k)+'</button>').join('')+'</div>':'')+
+      (attached.length?'<div id="player"></div>':'')+
+      (e.metric?'<h3>'+pick(e.metric)+'</h3>':'')+'<p>'+pick(e.summary)+'</p>'+
+      (e.detail?'<p>'+pick(e.detail)+'</p>':'')+(e.id==='mnist'?'<div id="examples"></div>':'')+
+      (e.note?'<p class="note">'+pick(e.note)+'</p>':'')+'<div class="links">'+Object.entries(e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
+    if(attached.length)setPlayer(e,attached[0],autoplay);
+    if(attached.length>1)$('.choices').onclick=ev=>{const b=ev.target.closest('button');if(b)setPlayer(e,b.dataset.media)};
+    if(e.id==='mnist')sampleGrid();
+  }
+  dlg.showModal();dlg.scrollTop=0;
+  document.body.classList.add('locked');
+}
+function hashTo(id){
+  const url=new URL(location.href);url.hash=id;
+  try{history.replaceState(null,'',url)}catch(_){}
+}
+let previous='';
+function openByClick(id){previous=location.hash;hashTo(id);openItem(id)}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-open],[data-filter],#reset');
+  if(!b)return;
+  if(b.dataset.open)openByClick(b.dataset.open);
+  else{category=b.dataset.filter||'all';if(b.id==='reset')$('#search').value='';filters();renderList()}
+});
+$('#close').onclick=()=>dlg.close();
+dlg.onclick=ev=>{if(ev.target===dlg)dlg.close()};
+dlg.onclose=()=>{clearPlayer();$('#content').replaceChildren();document.body.classList.remove('locked');hashTo(previous)};
+$('#about').onclick=()=>openByClick('about');
+$('#search').oninput=renderList;
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='/'&&!dlg.open&&document.activeElement!==$('#search')&&!ev.metaKey&&!ev.ctrlKey){
+    ev.preventDefault();$('#search').focus()
+  }
+});
+$('#lang').onclick=()=>{
+  zh=!zh;const url=new URL(location.href);url.searchParams.set('lang',tr('en','zh'));
+  try{history.replaceState(null,'',url)}catch(_){}
+  render()
+};
+drawWave();render();
+if(location.hash)openItem(location.hash.slice(1),false);

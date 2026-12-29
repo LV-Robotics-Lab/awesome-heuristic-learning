@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="184" viewBox="0 0 300 184">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".86" fill="#dfdfdc"/></pattern></defs>
+<rect width="300" height="184" rx="12" fill="#fdfcf9"/>
+<rect width="300" height="184" rx="12" fill="url(#grid)"/>
+<svg x="28" y="8" width="244" height="168" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="shade" cx=".35" cy=".25" r=".76">
+      <stop stop-color="white" stop-opacity=".42"/><stop offset=".35" stop-color="white" stop-opacity=".12"/>
+      <stop offset=".62" stop-color="#343944" stop-opacity=".05"/><stop offset=".9" stop-color="#263344" stop-opacity=".3"/><stop offset="1" stop-color="#191e29" stop-opacity=".51"/>
+    </radialGradient>
+    <clipPath id="globe"><circle cx="110" cy="110" r="68"/></clipPath>
+  </defs>
+  <g transform="rotate(18 110 110)" clip-path="url(#globe)">
+    <rect width="220" height="220" fill="#fff"/>
+    <path fill="#fa5716" fill-rule="evenodd" d="M110 42C91 49 86 162 110 178S27 135 110 42ZM110 42C141 47 150 161 110 178S251 132 110 42ZM110 42C2 85 77 177 110 178H0V42ZM110 42C218 98 163 152 110 178H220V42ZM0 53Q107 83 220 53V20H0ZM0 86Q107 116 220 86v34Q107 150 0 120ZM0 150Q107 174 220 150v40H0Z"/>
+    <circle cx="110" cy="110" r="68" fill="url(#shade)"/>
+  </g>
+  <g stroke="#25282a" stroke-width="1.8">
+    <circle cx="110" cy="110" r="68" stroke-width="1.2"/>
+    <g transform="rotate(-32 110 110)">
+      <path d="M45 91C6 100 4 117 43 128s101 12 139-1 27-28-8-36"/>
+      <path d="m112 130 11 7-11 7"/>
+      <path d="M59 145q52 12 106-1" stroke="#fa5716" stroke-dasharray="3 4"/>
+    </g>
+  </g>
+</svg>
+
+</svg>
