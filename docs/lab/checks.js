@@ -1,0 +1,139 @@
+// A check covers one explicitly named set of runs. Clicking a control in the
+// demo never changes the evidence or implies that a custom input was tested.
+const root='https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/';
+const proofs={
+  '62-start':['120,951','verification-62-start.csv'],
+  '62-selected':['106,219','verification-62-selected.csv'],
+  '63-start':['100,987','verification-63-start.csv'],
+  '63-selected':['105,412','verification.csv']
+};
+function evidence({id,t,player,pool,grip}){
+  // Each result names the quantity checked, its limit, and the underlying files.
+  const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(player){
+    if(id==='go'&&player==='62-start')return row(t('6.2 starter · Self-play','6.2 初版 · 自弈'),
+      t('The JavaScript trace and native C++ agreed on all 1,507 moves and 545,534 move weights across four complete games.',
+        '4 局完整自弈中，逐行展示的 JavaScript 与原生 C++ 的 1,507 手落子和 545,534 个落点权重全部一致。'),
+      t('Both colors use the same rules. Two consecutive passes end a game. These games test agreement with C++. Playing strength requires a separate opponent.',
+        '黑白使用同一策略，双方连续停着后结算。这项核对衡量实现的一致性，不能用来推断对外胜率。'),
+      'go/README.md#62-starter','go/check.mjs',t('Verification code','核验代码'));
+    const [n,report]=proofs[player];
+    const name=player[0]+'.'+player[1]+' '+(player.endsWith('start')?t('starter','初版'):t('final','终版'));
+    return row(name+' · Pachi 500',
+      t(`The browser generated all ${n} of this player’s moves in 512 published games. Every move, final margin and count of new simulations matched.`,
+        `用作者 512 局的种子和对方应手，浏览器独立算出本方的 ${n} 手落子。每手、每局终局分差和新增模拟总数都与记录一致。`),
+      t('The worker sees only the opponent’s past moves and the seed. Verify checks a recorded game. In Play your moves replace the opponent’s.',
+        '核对时只把种子和对手已经下出的棋送入引擎。切换到对弈后，引擎会根据你实际下的棋重新计算。'),
+      'go/README.md#verify-a-published-game','go/'+report,t('512 games','512 局记录'));
+  }
+  if(id==='pen'&&grip!=='standard')return row(t('17.6 mm pen · Two grips','17.6 mm 粗笔 · 两套抓握'),
+    t('On 128 releases per grip, Python and the browser agreed on every pass and failure. The original grip passed 113 times. Changing 62 joint targets raised that to 118.',
+      '两套抓握各测了 128 次释放，Python 和浏览器的成败判断逐次一致。原始抓握成功 113 次，改动 62 个关节目标后成功 118 次。'),
+    t('Turn counts rounded to two decimals differed by up to 0.03. The author’s 1,024 releases use a separate sample.',
+      '圈数保留两位小数后，最大偏差为 0.03 圈。作者视频中的 1,024 次释放使用另一组样本。'),
+    'pen/README.md','pen/grips.csv');
+  if(id==='pen')return row(t('16 mm pen · Starting tick','16 mm 转笔 · 起始拍'),
+    t('A pass requires contact, no floor hit and at least 10 effective turns. Of 48 fixed starts, tick 13 led with 61/128. On 1,024 fresh drops it passed 417 times. Reading the pen once passed 895.',
+      '成功要求碰到笔、全程不落地且有效圈数至少 10 圈。同一组 128 次释放测遍 48 个固定起点，第 13 拍以 61 次成功居首。另外 1,024 次释放中，固定第 13 拍成功 417 次，观测一次成功 895 次。'),
+    t('Native MuJoCo and the browser agreed on all 6,144 sweep outcomes and 2,048 validation outcomes. Rounded turn counts differed by up to 0.14 in the sweep and 0.05 in validation.',
+      '原生和浏览器版 MuJoCo 逐次对照，6,144 次筛选和 2,048 次验证的成败全部一致。圈数保留两位小数，最大差异分别为 0.14 和 0.05 圈。'),
+    'pen/README.md','pen/validation.csv',t('Paired drops','配对结果'));
+  if(id==='ball')return row(t('Revo3 · Joint commands and motion','Revo3 · 关节指令与运动'),
+    t('Python and the browser matched exactly on 210,000 motor commands and all 10,000 samples of position and velocity. The 10 s script made 2.78869 turns.',
+      'Python 与浏览器的 210,000 个电机指令、10,000 步位置和速度逐项完全一致。原脚本运行 10 秒，转了 2.78869 圈。'),
+    t('We continued the same loop to 20 s and measured 5.75509 turns. The author reports 5.74. The source does not specify how turns were counted.',
+      '把同一循环延长到 20 秒，我们测得 5.75509 圈，作者报告 5.74 圈。公开脚本没有给出圈数的计算方法。'),
+    'ball/README.md','ball/native.py',t('Native test','原生核验'));
+  if(id==='fivedemos')return row(t('Five Demos · 3,072 trials','Five Demos · 3,072 次实验'),
+    t('The browser matched every published verdict, failed check, command count and duration. The two failures in the high-noise cube task are included.',
+      '每次实验的成败、失败原因、动作指令数和仿真时长均与原始记录一致，包括高噪声下方块任务的两次失败。'),
+    t('All reported numbers matched in 1,963 trials. The largest differences were 0.03107 mm and 0.07206°. Individual contact paths can differ.',
+      '1,963 次实验的全部报告值完全一致。位置最大偏差 0.03107 毫米，角度最大偏差 0.07206°。接触过程可能有差别。'),
+    'fivedemos/README.md','fivedemos/episodes.csv');
+  if(id==='mnist')return row(t('MNIST · Five classifiers','MNIST · 五种分类程序'),
+    t('All 50,000 predictions on the 10,000 test images matched the NumPy and Jelly programs. The five programs disagree with one another on 919 images.',
+      '5 个程序分别跑完 10,000 张测试图。浏览器的 50,000 个预测都和对应的 NumPy 或 Jelly 原程序一致。程序之间在 919 张图上存在分歧。'),
+    t('Matching a program also reproduces its mistakes. The byte counts use two different languages. Your own drawings are outside this test.',
+      '与原程序一致也包括重复它的错误。字节数涉及两种编程语言。你自己画的数字不在测试集内。'),
+    'compact/README.md#mnist','compact/digits.json',t('Counts and digests','计数与校验值'));
+  if(id==='cifar100')return row(t('CIFAR-100 · Eleven programs','CIFAR-100 · 11 个程序'),
+    t('Each program predicted the same labels as its reference on all 10,000 test images, including misclassifications. That covers 110,000 predictions.',
+      '每个程序在 10,000 张测试图上的预测都和对应参考值逐张一致，含错分样本，共核对了 110,000 个预测。'),
+    t('The 42-rule Python and WebAssembly programs share learned parameters. They give the same 10,000 answers. Uploaded images are outside the comparison.',
+      '42 条规则的 Python 和 WebAssembly 版使用同一套学习参数，10,000 个答案相同。上传的自选图片不在这次核对范围内。'),
+    'cifar100/README.md','cifar100/browser.mjs',t('Browser test','浏览器核验'));
+  if(id==='langid')return row(t('Language ID · 20 languages','语种识别 · 20 种语言'),
+    t('Both original implementations and the browser returned the same 2,368 labels. Of those, 2,212 were correct.',
+      '两个原始实现和浏览器返回了完全相同的 2,368 个预测，其中 2,212 个与真实语言相符。'),
+    t('The check uses the author’s held-out text. For new text the program counts the matching character patterns on your device.',
+      '核对使用作者留出的测试文本。输入新句子时，程序在你的设备上重新统计匹配的字符组合。'),
+    'compact/README.md#language-id','compact/check_langid.py',t('Verification code','核验代码'));
+  if(id==='commands')return row(t('Speech Commands · Test recordings','语音口令 · 测试录音'),
+    t('Chrome matched NumPy on all 6,835 listed speech clips. With ten choices, 1,918 of 2,567 target words were correct (74.72%).',
+      '清单中的 6,835 段语音，Chrome 与 NumPy 的预测全部一致。在十选一的测试里，2,567 条目标口令答对了 1,918 条（74.72%）。'),
+    t('The author also used 257 noise clips without publishing their offsets. The reported 70.9% balanced accuracy remains unverified.',
+      '作者另用了 257 段背景噪声，没有公布截取起点，暂时无法核实原文的 70.9% 平衡准确率。'),
+    'compact/README.md#speech-commands','compact/speech-list.csv',t('Clip predictions','逐条预测'));
+  if(id==='tanks')return row(t('Cascaded tanks · Sensor prediction','级联水箱 · 传感器预测'),
+    t('All 974 predictions and 3,896 integration slopes matched the notebook. The root mean square error against the lower sensor was 0.218923 V.',
+      '974 个预测值和 3,896 次积分斜率均与原始笔记本一致。对比下水箱的真实传感器读数，均方根误差为 0.218923 伏。'),
+    t('The pump input is recorded. After initialization the model predicts the lower sensor without reading it again. The upper tank has no measured level.',
+      '泵的输入来自记录。初始化后模型不再读取下水箱传感器，独立往后预测。上水箱没有实测水位。'),
+    'compact/README.md#cascaded-tanks','compact/check_tanks.py',t('Notebook check','原程序核验'));
+  if(id==='classic')return row(t('Classic control · Five environments','经典控制 · 五个环境'),
+    t('The browser matched all 750 published scores and lengths. For the walker and lander, all 287,049 steps also matched native Python on observations, actions and rewards.',
+      '浏览器跑出的 750 局得分和步数均与原始记录相同。双足行走和登月器还和原生 Python 逐步比对了 287,049 步，观测、动作和奖励一致。'),
+    t('The archive has no intermediate Acrobot states. The initial Acrobot rule diverged in three native runs on this Mac. The browser matched the published outcomes.',
+      'Acrobot 没有公开逐步状态。在这台 Mac 上，原生 Python 的初版规则有三局偏离原始记录。浏览器结果与原始记录一致。'),
+    'lbg/README.md#classic-control','lbg/browser.txt');
+  if(pool?.scene==='ant')return row(t('Ant · Predictive control','四足步态 · 预测控制'),
+    t('Across five starts, the browser and Python agreed on all 5,000 planning decisions, applied motor commands and cumulative rewards.',
+      '在五组起点上，浏览器和 Python 的 5,000 次规划决策、实际电机指令与累计奖励均一致。'),
+    t('The planner tests 96 candidate plans at each step. EnvPool uses a different controller and a separate set of starts.',
+      '规划器每步测试 96 个候选方案。EnvPool 使用不同的控制器和独立的起点集。'),
+    'lbg/README.md','lbg/ant-verification.json');
+  if(pool?.scene==='gait')return row(t('Ant · Ten logged gaits','四足步态 · 十套历史参数'),
+    t('The browser and Python implementations agreed across 50,000 steps. All 50 scores and distances matched the author’s log.',
+      '浏览器和 Python 两份实现核对了 50,000 步，50 组得分和距离均与作者日志相符。'),
+    t('We reconstructed these early gaits from the logged parameters. The later predictive controller has its own source and tests.',
+      '这些早期步态由原始日志中的参数重建。后续预测控制器有独立公开的代码和核对结果。'),
+    'lbg/README.md','lbg/gait.py',t('Parameter reconstruction','参数重建'));
+  if(pool?.scene==='cheetah')return row('HalfCheetah · MuJoCo 3.6.0',
+    t('The three controllers matched their published scores on five starts each. The tree planner also matched all 5,000 selected actions from Python.',
+      '三个控制器分别在五个起点上与原始得分一致。树搜索选出的 5,000 个动作也逐个匹配 Python。'),
+    t('These runs use seeds 100–104. The EnvPool option uses a different simulator version and 256 starts.',
+      '本组使用种子 100 到 104。EnvPool 选项的仿真器版本和起点集不同，共测了 256 个起点。'),
+    'mj36/README.md',pool.staged?'mj36/plan-verification.json':'mj36/episodes.json');
+  if(pool)return row('EnvPool 1.4.0 · MuJoCo 3.11.0',
+    t('All 11 tasks matched the published score, length and outcome on each of 256 starts. That covers 2,816 episodes.',
+      '11 个任务各测 256 个起点，2,816 次运行的总分、步数和终局结果都和发布记录一致。'),
+    t('On identical inputs the site code and Python differed by at most 1.81 × 10⁻¹⁴ across 2,339,427 decisions. The published file contains episode totals only.',
+      '给定相同输入，网站代码与 Python 在 2,339,427 次决策中的最大动作偏差为 1.81 × 10⁻¹⁴。作者的记录只提供整局汇总。'),
+    'envpool/README.md','envpool/actions.json',t('Action comparison','动作对比'));
+  throw Error('Missing reproduction notes for '+id);
+}
+
+export function attachChecks(panel,options){
+  const {t}=options;
+  const {name,match,limit,method,data,label}=evidence(options);
+  const toggle=panel.querySelector('.check-toggle');
+  const box=document.createElement('section');
+  box.id='run-checks';box.className='run-checks';box.hidden=true;
+  box.setAttribute('aria-labelledby','check-title');
+  toggle.setAttribute('aria-controls',box.id);
+  toggle.setAttribute('aria-expanded','false');
+  const link=(path,content)=>' <a href="'+root+'tools/'+path+'" target="_blank" rel="noopener noreferrer">'+content+' ↗</a>';
+  box.innerHTML='<div><strong id="check-title">'+name+'</strong><p>'+match+'</p></div>'+
+    '<div><strong>'+t('Scope','核验范围')+'</strong><p>'+limit+'</p></div>'+
+    '<div class="check-links">'+link(method,t('Method','复现方法'))+link(data,label)+
+    ' <a href="'+root+'REPRODUCTIONS.md" target="_blank" rel="noopener noreferrer">'+t('All experiments','全部实验')+' ↗</a></div>';
+  panel.querySelector('.lab-note').after(box);
+  const open=value=>{
+    toggle.setAttribute('aria-expanded',String(value));
+    box.hidden=!value;
+    if(value)box.scrollIntoView({block:'nearest'});
+  };
+  toggle.onclick=()=>open(box.hidden);
+  const escape=e=>{if(e.key==='Escape'&&!box.hidden){open(false);toggle.focus({preventScroll:true})}};
+  box.onkeydown=toggle.onkeydown=escape;
+}

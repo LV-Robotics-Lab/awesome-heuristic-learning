@@ -145,11 +145,11 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
       ${controls('zoom',svg('expand'))}
     </div>
   </div>
-  <div class="lab-note"><span class="blurb">${watch?gameText:t(`This version won ${pachi} of 512 games against Pachi 500. Your game runs on this device.`,`这版程序对战 Pachi 500 的 512 局中胜 ${pachi} 局。对弈在你的设备上运行。`)}</span>
+  <div class="lab-note"><span class="blurb">${watch?gameText:t(`In the author’s tests, this version won ${pachi} of 512 games against Pachi 500. Your game runs on this device.`,`在作者对 Pachi 500 的测试中，这版程序 512 局胜 ${pachi} 局。对弈在你的设备上运行。`)}</span>
   <span class="references">
     <a class="upstream" target="_blank" rel="noopener" href="${upstream}">C++ ↗</a>
     <a class="upstream" target="_blank" rel="noopener" href="${recordURL}">${t('Results','作者评测')} ↗</a>
-    <a class="upstream" target="_blank" rel="noopener" href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go">${t('Verification','移植验证')} ↗</a>
+    <button type="button" class="upstream check-toggle">${t('Verification','复现核对')}</button>
   </span></div>`;
   const init=watch?{human:0,moves:[]}:getSave(slot);
   let worker,s,human=init.human,lastMove=null,resigned=!!init.resigned,ready=false,waiting=false,serial=0,ask=null,tap=-1,loaded=false;

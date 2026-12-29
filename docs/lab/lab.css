@@ -331,3 +331,17 @@ body.big-lab{overflow:hidden}
   .stage-head:has(.pool-policy) .pool-policy{margin-left:auto}
   .stage-head:has(.pool-policy) .seed{position:absolute;left:9px;top:55px;z-index:2;background:#242927eb}
 }
+
+/* The evidence belongs to the active demo, below its controls. */
+.check-toggle{gap:7px}
+.check-toggle::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:translateY(-1.5px) rotate(45deg)}
+.check-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.references .check-toggle[aria-expanded=true]{color:#ae3b13}
+.run-checks{margin:15px 0 0;padding:18px 22px;background:#f3f2ee;border:1px solid #e5e3dc;border-radius:13px;display:grid;grid-template-columns:1fr 1fr;gap:13px 34px;font-size:14px;line-height:1.55;scroll-margin-block:16px;color:var(--ink)}
+.run-checks[hidden],.big-lab .run-checks{display:none}
+.run-checks strong{font-size:15px;font-weight:620}
+.run-checks p{margin:4px 0 0;color:#4d514d;max-width:70ch}
+.check-links{grid-column:1/-1;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:13px;font-weight:540}
+.check-links a{color:#a4380f;text-decoration:underline;text-decoration-color:#c1aa9d;text-underline-offset:3px}
+.check-links a:hover{text-decoration-color:currentColor}
+@media(max-width:680px){.run-checks{grid-template-columns:1fr;gap:12px;padding:14px 16px}.check-links{column-gap:14px}}

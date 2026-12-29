@@ -1,3 +1,4 @@
+import {attachChecks} from './checks.js?v=measures';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
@@ -176,8 +177,10 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=verify').then(({mount})=>{
-      if(!signal.aborted)mount({panel,zh,signal,svg,tr,...go});
+    import('./go63/index.js?v=measures').then(({mount})=>{
+      if(signal.aborted)return;
+      mount({panel,zh,signal,svg,tr,...go});
+      attachChecks(panel,{id,t:tr,player:go.player});
     }).catch(error=>{
       if(!signal.aborted){
         panel.textContent=tr('Could not open the board. Reload to retry.','棋盘载入失败，请刷新重试。');
@@ -223,7 +226,8 @@ function choose(id,scroll=false,restore=null){
     '<button class="reset">'+svg('reset')+'<span>'+tr('Reset','重置')+'</span></button>'+
     '<label class="speed"><select aria-label="'+tr('Playback speed','运行速度')+'"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="trace">'+tr('Line by line','逐行慢放')+'</option></select>'+svg('down')+'</label>'+
     '<span class="runstate"></span><button class="enlarge" aria-label="'+tr('Expand demo','放大实验')+'" title="'+tr('Expand demo','放大实验')+'">'+svg('expand')+'</button></div></div>'+
-    '<div class="lab-note"><div class="lab-caption"><button class="learned-how"></button><span class="blurb"></span></div><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><a class="upstream" href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md" target="_blank" rel="noopener noreferrer">'+tr('How it runs','复现说明')+'</a><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
+    '<div class="lab-note"><div class="lab-caption"><button class="learned-how"></button><span class="blurb"></span></div><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><button type="button" class="upstream check-toggle">'+tr('Verification','复现核对')+'</button><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
+  attachChecks(panel,{id,t:tr,pool,grip,player:go?.player});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),

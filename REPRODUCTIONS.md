@@ -2,9 +2,11 @@
 
 [Open the demos](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#showcase) · [Read the essay](https://lv-robotics-lab.github.io/awesome-heuristic-learning/essay/) · [Browse the collection](README.md)
 
+The horizontal list has one entry per task or suite. Choose a version inside the task. For example, **19×19 Go** contains the initial and final players from both releases, with options for live play, self-play and checking a recorded game. **Verification** below each demo shows what we compared, which results matched and where the implementations differ.
+
 Scroll the experiment names sideways, or use the arrows at either end. Select any instruction to show its meaning and last value. **Explain** opens the input description and all notes. Pause the program and press **Step line**. The highlighted statement shows the operation that just finished. Its value comes from the current run. **Line by line** shows every operation slowly. At playback speed the simulator can make many decisions between screen updates, so the display samples completed operations.
 
-**Live trace** uses expanded, Python-style notation. The [runner](docs/lab/runner.js) executes local JavaScript implementations. Byte counts describe the authors’ compact programs or weights only. They exclude the expanded trace, simulator and viewer. **Original** displays source text for comparison. **Excerpt** displays a section of a longer program. **Source** links to the upstream work. Author videos and plots open separately.
+**Live trace** uses expanded, Python-style notation. The [runner](docs/lab/runner.js) uses JavaScript and WebAssembly. The [Go engine](docs/lab/go63/engine.js) runs the compiled C++ player. The detailed 6.2 starter trace uses a separate JavaScript implementation. Byte counts describe the authors’ compact programs or weights only. They exclude the expanded trace, simulator and viewer. **Original** displays source text for comparison. **Excerpt** displays a section of a longer program. **Source** links to the upstream work. Author videos and plots open separately.
 
 ## Experiments
 
@@ -28,7 +30,7 @@ The [line-by-line 6.2 starter](https://lv-robotics-lab.github.io/awesome-heurist
 
 ## Controller checks outside the gallery
 
-A decision can match the author’s implementation on a recorded observation even when the original environment is unavailable. These checks verify actions only. The gallery keeps this evidence separate from running an environment.
+A comparison on a recorded observation tests a policy’s response at that moment. A full episode tests how actions affect subsequent observations. The catalog lists these separately from the interactive environments.
 
 - [Breakout and Pong](tools/paddle/) · Python and JavaScript agree on 294 observations measured from the essay clip and 7,230 controlled Pong inputs. [Author’s recordings](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-breakout).
 - [Pong](tools/pong100/) · The [three protocols](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-pong) share one reference entry. The 100-round archive contains 19 distinct policies. All 100 summary rows matched across [570 games](tools/pong100/scores.csv). All 30 final game logs matched byte for byte. A separate test compared 3,256,334 actions on 171,386 recorded observations.
@@ -66,7 +68,7 @@ node tools/go/check.mjs
 node tools/pong100/check.mjs
 ~~~
 
-To open the site locally, run `node tools/preview.mjs` and visit [localhost](http://127.0.0.1:4176/). The 3D scenes require WebGL 2. The MNIST and tank viewers read pinned source files from GitHub to obtain the packed parameters. They validate the inputs and treat the remote files as data. Some other demos also retrieve optional original text. The public gallery uses [author-hosted media](data/media.json).
+To open the site locally, run `node tools/preview.mjs` and visit [localhost](http://127.0.0.1:4176/). With Playwright and Chromium installed, `node tools/gallery.mjs http://127.0.0.1:4176/` checks the horizontal list, version-specific verification notes, evidence links and narrow screens. The 3D scenes require WebGL 2. The MNIST and tank viewers read pinned source files from GitHub to obtain the packed parameters. They validate the inputs and treat the remote files as data. Some other demos also retrieve optional original text. The public gallery uses [author-hosted media](data/media.json).
 
 ## Rendering and credits
 
