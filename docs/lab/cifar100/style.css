@@ -1,0 +1,62 @@
+.stage-head:has(.cf-model){gap:10px;padding-inline:16px}
+.cf-model{font:12px var(--mono);border:1px solid #555c57;color:#edf1ef;background:#303532;border-radius:6px;padding:5px}
+.cf-accuracy{font-size:12px;white-space:nowrap;color:#a1d6c6}
+.cf{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) 39px 51px 19px;gap:7px;padding:17px 22px 12px;font-size:13px;line-height:1.35;background:#171a18}
+.cf-top{display:grid;grid-template-columns:minmax(106px,35%) 1fr;gap:5%;min-height:0}
+.cf-example,.cf-score{display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
+.cf-example{align-items:center;gap:5px;justify-content:center}
+.cf-example canvas{display:block;width:100%;height:calc(100% - 30px);min-height:0;object-fit:contain;image-rendering:pixelated}
+.cf-example div{display:flex;align-items:baseline;gap:8px}
+.cf-example small,.cf-legend small,.cf-footnote,.cf-bottom{font-size:12px;color:#abb6b2}
+.cf-example strong{font-weight:500;color:#98e5bc}
+.cf-legend,.cf-bottom,.cf-row,.cf-scrub,.cf-thumbs{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.cf-row{font-size:13px;line-height:1.3}
+.cf-row span{width:35%;flex-shrink:0;overflow-wrap:anywhere}
+.cf-row>div{flex:1;background:#353935;border-radius:2px}
+.cf-row i{height:7px;display:block;background:#9ea9a3;border-radius:2px}
+.cf-row:nth-child(2) i{background:#ff7037}
+.cf-row.cf-right i{background:#8bd6b0}
+.cf-row.cf-right{color:#94e9bd}
+.cf-row b{font:12px var(--mono);width:4ch;text-align:right}
+.cf-scrub>span{font:12px var(--mono);color:#e1e5e2;white-space:nowrap}
+.cf-scrub input{flex:1;min-width:0;accent-color:#ff6e37;margin:0}
+.cf button,.cf-file,.cf-training{font-size:12px;font-weight:500;line-height:1.4;padding:6px 9px;border:1px solid #515955;border-radius:6px;background:#282d2a;color:#f4f6f5;white-space:nowrap}
+.cf-thumbs{min-width:0;gap:6px}
+.cf-thumbs div{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.cf-thumbs div button{background:transparent;padding:2px;flex-shrink:0;border-radius:5px;border-color:transparent}
+.cf-thumbs canvas{display:block;width:37px;height:37px;image-rendering:pixelated;border-radius:3px}
+.cf-thumbs button[aria-pressed=true]{border-color:#ff783f;box-shadow:inset 0 0 0 1px #ff783f}
+.cf-thumbs .cf-prev,.cf-thumbs .cf-next{font-size:22px;line-height:1;border:0;padding:4px 3px;background:none}
+.cf-bottom{gap:4px;font-size:11.5px}
+.cf-bottom a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cf-params{position:absolute;inset:0;padding:18px;background:#1b1e1d;overflow:auto}
+.cf-params h3{font-size:15px;font-weight:550;color:#ff9e75;margin:6px 0 14px}
+.cf-params p{line-height:1.5;margin:9px 0;font-size:13px;color:#d0dbd5}
+.cf-params .cf-entry{font-family:var(--mono);font-size:12px}
+.cf-params details{margin:15px 0}
+.cf-params summary{cursor:pointer;color:#97d9c5}
+.cf-params pre{color:#daddd8;font:12px/1.5 var(--mono);max-height:135px;overflow:auto}
+.cf-close{float:right}
+.cf-params a{display:inline-block;margin-right:8px}
+@media(min-width:821px){.bench:has(.cf):not(.expanded){--stage:clamp(363px,30vw,415px)}}
+@media(min-width:821px) and (max-width:1000px),(max-width:500px){
+  .stage-head:has(.cf-model){gap:7px;padding-inline:9px}
+  .stage-head:has(.cf-model) strong{display:none}
+  .cf-model,.cf-accuracy,.stage-head:has(.cf-model) .elapsed{font-size:11px}
+  .cf{gap:4px;padding:10px 12px;grid-template-rows:minmax(0,1fr) 34px 44px 18px}
+  .cf-top{gap:10px;grid-template-columns:33% 1fr}
+  .cf-example div{font-size:11px;gap:3px;text-align:center}
+  .cf-example small{display:none}
+  .cf-row,.cf-row b,.cf-footnote,.cf-scrub span,.cf-bottom,.cf button{font-size:11px}
+  .cf-row span{width:43%;line-height:1.05}
+  .cf-scrub,.cf-row{gap:5px}
+  .cf-thumbs canvas{width:31px;height:31px}
+  .cf button{padding:5px}
+  .cf-params{padding:11px}
+  .bench:has(.cf) .measure{gap:4px;justify-content:space-around;padding-inline:6px}
+  .bench:has(.cf) .measure span{align-items:center;flex-direction:column;gap:0}
+  .bench:has(.cf) .measure :is(small,b){font-size:11px}
+}
+@media(max-width:355px){.stage-head:has(.cf-model) .elapsed{display:none}.cf-legend small{display:none}.cf-params h3{font-size:13px}}
+.cf-bytes{color:#ffc2a2;overflow-wrap:anywhere;font:12px/1.6 var(--mono);margin-bottom:6px}
+.cf-params input{width:100%;margin:0;accent-color:#ff7344}

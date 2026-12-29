@@ -1,0 +1,73 @@
+"""Build model parameters and a consecutive sample from CIFAR-100. Never package expected answers."""
+from pathlib import Path
+import csv, hashlib, argparse, json, gzip
+
+SHA='e474aa969ba603e232554e2f2ac97b1f5824fb5d'
+HERE=Path(__file__).resolve().parent
+OUT=HERE.parents[1]/'docs/lab/cifar100'
+MODELS={'py17':'python/triples.py','wasm42':'wasm/predict.c','py167':'python/patches.py','py812':'python/patches.py','cooccur':'python/cooccur.py'}
+
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def table(p):
+    with p.open() as f:return [row for row in csv.DictReader(f,delimiter='\t') if row['split']=='test']
+
+
+def prepare(bnn,cifar,offline):
+    root=bnn/'cifar100/no-imports'
+    images=(cifar/'test.bin').read_bytes()
+    names=(cifar/'fine_label_names.txt').read_bytes()
+    assert digest(images)=='d8b1e6b7b3bee4020055f0699b111f60b1af1e262aeb93a0b659061746f8224a'
+    assert digest(names)=='4a53f81a8af29bb6aa646bfe2c455db1b061edfde82a39c0cfc313ef536c681b'
+    assert images[2:3074]==(root/'results/example.rgb').read_bytes()
+    OUT.mkdir(parents=True,exist_ok=True)
+    def keep(b,name):
+        if offline:
+            dest=OUT.parents[1]/'media/sources'/name
+            dest.parent.mkdir(exist_ok=True,parents=True)
+            dest.write_bytes(b)
+    contract=table(root/'results/payloads.tsv')
+    acc=table(root/'results/scores.tsv')
+    original=(root/'wasm/test.wasm').read_bytes()
+    assert digest(original)=='cf105c9219a2c16ae4c8b15d7094b811a9a7a1c3d5a2e24cb696027629ad9193'
+    keep(original,'cifar-test.wasm.bin')
+    meta={'commit':SHA,'names':names.decode().split(),'wasm':digest(original),'models':{},
+          'test':digest(images),'samples':36}
+    stream=bytearray()
+    with gzip.open(root/'results/predictions.csv.gz','rt') as f:
+        rows=[r for r in csv.DictReader(f) if r['split']=='test']
+    assert len(rows)==10000
+    assert all(int(r['source_row'])==i and int(r['label'])==images[i*3074+1] for i,r in enumerate(rows))
+    for key,path in MODELS.items():
+        source=(root/path).read_bytes()
+        weights=(root/'weights'/('py42' if key=='wasm42' else key)).read_bytes()
+        record=next(r for r in acc if r['model']==key)
+        pred=bytes(int(r[key]) for r in rows)
+        assert digest(pred)==record['prediction_sha256']
+        n=sum(p==images[i*3074+1] for i,p in enumerate(pred))
+        assert n==int(record['correct'])
+        assert any(r['model']==('py42' if key=='wasm42' else key) and digest(weights) in r.values() for r in contract)
+        if key!='wasm42':
+            assert any(r['model']==key and digest(source) in r.values() for r in contract)
+        keep(source,'cifar-'+path.split('/')[-1]+'.txt')
+        meta['models'][key]={'path':path,'sha':digest(source),'offset':len(stream),'size':len(weights),
+                             'total':int(record['deployed_bytes']),'correct':n,'prediction':digest(pred)}
+        stream+=weights
+    sample=images[:3074*meta['samples']]
+    stream+=sample
+    meta['digest']=digest(stream)
+    (OUT/'inputs.bin').write_bytes(gzip.compress(stream,mtime=0))
+    (OUT/'catalog.js').write_text('export const catalog='+json.dumps(meta,separators=(',',':'))+';\n')
+    print('Models',len(MODELS),'sample images',meta['samples'],'verified official labels',len(rows))
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('bnn',type=Path)
+    p.add_argument('cifar',type=Path)
+    p.add_argument('--offline',action='store_true')
+    args=p.parse_args()
+    prepare(args.bnn,args.cifar,args.offline)

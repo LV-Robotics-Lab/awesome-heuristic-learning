@@ -463,6 +463,34 @@
     }
   },
   {
+    "id": "cifar100",
+    "category": "recognition",
+    "name": [
+      "CIFAR-100 under a byte limit",
+      "字节限制下的 CIFAR-100"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "Small rules compare colors and strokes, then vote on 100 labels. Inspect the learned bytes or classify a photo locally.",
+      "比较颜色和局部笔画，给 100 个类别投票。可查看学习参数，或在本机识别自己的照片。"
+    ],
+    "links": {
+      "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports",
+      "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/results/scores.tsv",
+      "Method": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/train.py",
+      "Task": "https://www.cs.toronto.edu/~kriz/cifar.html"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/beating-neural-nets/#en-cifar100",
+      "why": [
+        "Weng describes using HL to write the classifiers. The short program still relies on parameters learned from labeled images. In the 1,696-byte module they occupy 898 bytes.",
+        "Weng 明确称用 HL 编写这组分类器。短程序仍然使用从带标签图像学到的参数。1,696 字节模块中有 898 字节是学习结果。"
+      ]
+    }
+  },
+  {
     "id": "imagenet",
     "category": "recognition",
     "name": [
