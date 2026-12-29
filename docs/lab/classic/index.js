@@ -1,14 +1,15 @@
-import {environment,simulate} from './dynamics.js';
-import {tick} from './policy.js';
+import {environment,simulate,height} from './dynamics.js?v=elbow';
+import {tick} from './policy.js?v=elbow';
 import {planner} from './planner.js';
-import {describe} from './program.js';
-import {studio} from './scenery.js';
+import {describe} from './program.js?v=elbow';
+import {studio} from './scenery.js?v=elbow';
 import {original,verified} from '../upstream.js';
 
 const repo='Trinkle23897/learning-beyond-gradients';
 const sha='7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15';
 const specs={
   mountain:['mountain_car','1d39de78991f5fec68d02c763c79513e2f5ea8b9073cbd2ba9819de63d8d0b5d'],
+  acro:['acrobot','57444bf57794e53e4efb177d2bc9f3ad9dbea323a1238a549af81760dc137e4c'],
   cart:['cartpole','242a4c00ff37273031fb83c12d7cd22591c5dfddf0eea1f87b07dc523a6bd4cf']
 };
 const grid='4e42c75cc884da82220066c17d0224500d6f00842d8192869433678c349f94d2';
@@ -29,6 +30,12 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
       <button>${t('Finish run','跑到终点')}</button></div>`;
   const [pick,version,start]=panel.querySelectorAll('select');
   const [notice,reading,force,finish]=panel.querySelectorAll('.cl-event,.cl-legend span,.cl-legend b,button');
+  const treeFile='heuristic_learning/results/acrobot_tree_policy.json';
+  const treeLink=document.createElement('a');
+  treeLink.href=link(treeFile);treeLink.target='_blank';treeLink.rel='noopener noreferrer';
+  treeLink.className='upstream tree-link';treeLink.textContent=t('Tree data','决策树参数');
+  treeLink.hidden=true;
+  view.closest('.bench').parentElement.querySelector('.references').prepend(treeLink);
   const viewport=panel.querySelector('.cl-view');
   const el=view.closest('.bench').querySelector('.program-size');
   for(const k of Object.keys(specs))pick.add(new Option(environment[k].name.split('-')[0],k));
@@ -56,8 +63,15 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
         }).catch(()=>{}); // The pinned source link remains usable offline.
     }
   };
-  await Promise.all([fetchPolicy('mountain'),fetchPolicy('cart'),
-    verified(planner().buffer,grid)]);
+  let tree,treePending;
+  function loadTree(){
+    treePending??=original({repo,sha,path:treeFile,file:'hl-acrobot_tree_policy.json.txt',
+      digest:'cd1531533b1ab8ed0630e23f41e17caac74e28c25158fc90569d291ac9e713ac',signal})
+      .then(b=>{tree=JSON.parse(decode.decode(b))}).catch(()=>{treePending=null});
+    return treePending;
+  }
+  await Promise.all([fetchPolicy('mountain'),fetchPolicy('cart'),fetchPolicy('acro'),
+    verified(planner().buffer,grid),pick.value==='acro'&&params.get('policy')==='tree'?loadTree():null]);
   if(signal.aborted)throw signal.reason;
   view.append(panel);
   const scene=studio(viewport);
@@ -65,27 +79,43 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
   let last;
   task={draw,reset(){last=null;env=simulate(key,inputs.get(key)[Number(start.value)-1000])},
     time(){return env.steps+' / '+environment[key].limit},
-    tick(){return tick(env,policy)},
+    tick(){return tick(env,policy,tree)},
     readout(){
       const [x,v,a]=env.state;
+      if(key==='acro')return [
+        [t('Tip height','末端高度'),height(env.state).toFixed(2)+' m'],
+        [t('Score','得分'),env.score]
+      ];
       return key==='cart'?
         [[t('Cart','小车'),x.toFixed(3)+' m'],[t('Tilt','倾角'),(a*180/Math.PI).toFixed(2)+'°'],[t('Score','得分'),env.score]]:
         [[t('Position','位置'),x.toFixed(3)],[t('Velocity','速度'),v.toFixed(4)],[t('Score','得分'),env.score]];
     },
-    destroy(){scene.dispose()}
+    destroy(){treeLink.remove();scene.dispose()}
   };
   function draw(){
     scene.paint(env);
-    const mountain=key==='mountain';
-    const names=mountain?[t('← Left','← 向左'),t('Coast','滑行'),t('Right →','向右 →')]:['← 10 N','10 N →'];
-    reading.textContent=mountain?t('Goal  x ≥ 0.5','终点  x ≥ 0.5'):t('Tilt limit  ±12°','倾角限值  ±12°');
-    force.textContent=env.action===null?'—':t('Push ','施力 ')+names[env.action];
+    const mountain=key==='mountain',acro=key==='acro';
+    const names=acro?['−1 N·m','0 N·m','+1 N·m']:mountain?[t('← Left','← 向左'),t('Coast','滑行'),t('Right →','向右 →')]:['← 10 N','10 N →'];
+    reading.textContent=acro?t('Goal  h > 1 m','目标  h > 1 米'):mountain?t('Goal  x ≥ 0.5','终点  x ≥ 0.5'):t('Tilt limit  ±12°','倾角限值  ±12°');
+    force.textContent=env.action===null?'—':(acro?t('Elbow ','肘力矩 '):t('Push ','施力 '))+names[env.action];
     notice.hidden=!env.done;
     if(env.done&&env!==last){
       last=env;
-      const ok=mountain?env.terminal:!env.terminal;
+      const ok=mountain||acro?env.terminal:!env.terminal;
       notice.dataset.ok=ok;
-      notice.textContent=ok?(mountain?t('Goal reached','到达终点'):t('Balanced','保持平衡')):t('Ended','已终止');
+      notice.textContent=ok?(mountain||acro?t('Goal reached','到达终点'):t('Balanced','保持平衡')):t('Ended','已终止');
+      if(acro){
+        if(!ok)notice.textContent=t('Time limit reached','达到步数上限');
+        const result=document.createElement('small');
+        const other=simulate(key,inputs.get(key)[Number(start.value)-1000]);
+        const alt=policy==='improved'?'initial':'improved';
+        while(!other.done)for(const op of tick(other,alt)){}
+        const summary=(label,entry)=>label+' '+(entry.terminal?entry.steps:t('timeout','超时'));
+        const baseline=policy==='tree'?t('PPO tree','蒸馏树'):t('Initial','初版');
+        result.textContent=summary(baseline,policy==='improved'?other:env)+' · '+
+          summary(t('Revised','改进'),policy==='improved'?env:other);
+        notice.append(result);finish.disabled=true;return;
+      }
       const other=simulate(key,inputs.get(key)[Number(start.value)-1000]);
       while(!other.done)for(const line of tick(other,policy==='improved'?'initial':'improved')){}
       const a=policy==='initial'?env.steps:other.steps;
@@ -101,13 +131,27 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
     const update=key!==undefined;
     if(key!==pick.value){
       key=pick.value;scene.select(key);
-      version.replaceChildren(new Option(key==='mountain'?t('Planner','查表规划'):t('Recenter','回中规则'),'improved'),
+      if(key==='acro'){
+        const opt=new Option(t('PPO tree','PPO 蒸馏树'),'tree');
+        opt.disabled=!tree;
+        version.replaceChildren(new Option(t('Revised','改进版'),'improved'),new Option(t('Initial','初版'),'initial'),opt);
+        if(!tree)loadTree().then(()=>{
+          if(signal.aborted||!opt.isConnected)return;
+          opt.disabled=!tree;
+          if(!tree)opt.textContent=t('Tree unavailable','树加载失败');
+        });
+        if(!update&&params.get('policy')==='tree'){
+          if(!tree)throw Error('The verified Acrobot tree could not be loaded');
+          version.value='tree';
+        }
+      }else version.replaceChildren(new Option(key==='mountain'?t('Planner','查表规划'):t('Recenter','回中规则'),'improved'),
         new Option(key==='mountain'?t('Momentum','顺势加速'):t('Balance','平衡规则'),'initial'));
       if(!update&&params.get('policy')==='initial')version.value='initial';
     }
     policy=version.value;
+    treeLink.hidden=policy!=='tree';
     Object.assign(task,runs[key],describe(key,policy,t));
-    task.dt=key==='cart'?.02:.071;
+    task.dt=key==='cart'?.02:key==='acro'?.2:.071;
     el.textContent=environment[key].name.split('-')[0];
     task.reset();
     if(update){

@@ -1,8 +1,9 @@
+import {observe,height} from './dynamics.js?v=elbow';
 import {cell,actionAt} from './planner.js';
 
 const pair=([x,v])=>x.toFixed(5)+'   '+v.toFixed(5);
 function* mountain(env,variant) {
-  const [x,v]=env.state.map(Math.fround);
+  const [x,v]=observe('mountain',env.state);
   yield {line:0,value:pair([x,v])};
   let u;
   if(variant==='improved'){
@@ -21,7 +22,7 @@ function* mountain(env,variant) {
 }
 
 function* cart(env,variant) {
-  const [x,v,a,w]=env.state.map(Math.fround);
+  const [x,v,a,w]=observe('cart',env.state);
   yield {line:0,value:pair([x,v])+'   '+pair([a,w])};
   let guard=false;
   if(variant==='improved'){
@@ -39,8 +40,73 @@ function* cart(env,variant) {
   yield {line:variant==='initial'?3:7,value:pair(env.state)};
 }
 
-export function* tick(env,variant){
+function* acroRule(env,variant) {
+  const [c,s,d,r,v,w]=observe('acro',env.state);
+  yield {line:0,value:pair([c,s])+'   '+pair([d,r])+'   '+pair([v,w])};
+  const a=Math.atan2(s,c),b=Math.atan2(r,d);
+  yield {line:1,value:pair([a,b])+' rad'};
+  const h=height([a,b]);
+  yield {line:2,value:h.toFixed(5)};
+  let cmd,u;
+  if(variant==='initial'){
+    cmd=.75*v+w+.5*Math.sin(a+b);
+    yield {line:3,value:cmd.toFixed(5)};
+    u=cmd>0?2:0;
+    yield {line:4,value:(u-1)+' N·m'};
+    env.step(u);
+    yield {line:5,value:height(env.state).toFixed(5)};
+    return;
+  }
+  if(h>1.25){
+    cmd=1.1*Math.sin(a+b)+.25*(v+w);
+    yield {line:3,value:cmd.toFixed(5)};
+    if(Math.abs(cmd)<.1)u=1;
+  }else{
+    cmd=.75*v+1.8*w+.8*Math.sin(a+b);
+    yield {line:4,value:cmd.toFixed(5)};
+  }
+  if(u===1){
+    env.step(u);
+    yield {line:8,value:height(env.state).toFixed(5)};
+    return;
+  }
+  const k=env.steps+1, recover=k>140&&h<.2;
+  yield {line:5,value:k+'  ·  '+recover};
+  if(recover){
+    cmd+=.9*Math.sin(2*Math.PI*(k%9)/9);
+    yield {line:6,value:cmd.toFixed(5)};
+  }
+  u??=cmd>0?2:0;
+  yield {line:7,value:(u-1)+' N·m'};
+  env.step(u);
+  yield {line:8,value:height(env.state).toFixed(5)};
+}
+
+function* acroTree(env,tree) {
+  const z=observe('acro',env.state);
+  yield {line:0,value:z.map(x=>x.toFixed(3)).join(' ')};
+  let n=0;
+  yield {line:1,value:'n = 0'};
+  while(tree.children_left[n]!==-1){
+    const j=tree.feature[n];
+    yield {line:2,value:'n = '+n+'  ·  j = '+j};
+    const yes=z[j]<=tree.threshold[n];
+    yield {line:3,value:z[j].toFixed(6)+' ≤ '+tree.threshold[n].toFixed(6)+'  ·  '+yes};
+    n=yes?tree.children_left[n]:tree.children_right[n];
+    yield {line:4,value:'n = '+n};
+  }
+  const votes=tree.value[n];
+  yield {line:5,value:votes.map(x=>x.toFixed(4)).join('  ')};
+  const u=tree.classes[votes.indexOf(Math.max(...votes))];
+  yield {line:6,value:(u-1)+' N·m'};
+  env.step(u);
+  yield {line:7,value:height(env.state).toFixed(5)};
+}
+
+export function* tick(env,variant,tree) {
   if(env.key==='mountain')yield* mountain(env,variant);
-  else yield* cart(env,variant);
+  else if(env.key==='cart')yield* cart(env,variant);
+  else if(variant==='tree')yield* acroTree(env,tree);
+  else yield* acroRule(env,variant);
   return env.done;
 }

@@ -1,6 +1,8 @@
+import {acrobot} from './acrobot.js';
 // Expand the policy at the observation boundary and include the environment
 // transition. Keep one note per executed line, including both control branches.
 export function describe(key,version,t){
+  if(key==='acro')return acrobot(version,t);
   const improved=version==='improved';
   const step='obs, r, end, cap, _ = env.step(u)';
   if(key==='mountain'){

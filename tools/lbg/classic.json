@@ -18,5 +18,20 @@
     "steps": 5382,
     "mean": -107.64,
     "sha256": "244384da6d0205d34441cff81bc3395ab5d9e3e3615b197606e7991f79a2bd1d"
+  },
+  "acro-initial": {
+    "steps": 7128,
+    "mean": -141.6,
+    "sha256": "f308d27e67ac059ed129d9abd5da654954b1a25ae77d2c308866d33ade1142c5"
+  },
+  "acro-improved": {
+    "steps": 6227,
+    "mean": -123.58,
+    "sha256": "04602c41d20499d9d9eebdbe34ed12a1c4144c32f6e7caa97267b4634e7237ba"
+  },
+  "acro-tree": {
+    "steps": 4437,
+    "mean": -87.74,
+    "sha256": "1809407361525e99f210172bc788f99525858a59d449ca5a65413c31dc6669bc"
   }
 }

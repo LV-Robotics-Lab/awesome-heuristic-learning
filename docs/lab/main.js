@@ -416,7 +416,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:id==='envpool'?{scene:pool.scene}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=rig');
+      const mod=await import('./'+moduleName+'/index.js?v=elbow');
       if(ticket!==session)return;
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}

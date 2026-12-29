@@ -21,3 +21,14 @@
   .cl-controls{display:grid;grid-template-columns:1.28fr .95fr 1.13fr}
   .cl-controls select{width:100%}
 }
+
+.cl-view[data-scene=acro]{background:radial-gradient(ellipse at 41% 42%,#364145 0,#192629 55%,#121a1c 96%)}
+.cl-view[data-scene=acro] .cl-event{left:15px;top:12px;transform:none;font-size:13px}
+.tree-link[hidden]{display:none}
+@container stage (max-width:420px){
+  .classic:has([data-scene=acro]) .cl-legend{padding-inline:8px;gap:4px}
+  .classic:has([data-scene=acro]) .cl-legend b{font-size:11px}
+  .cl-view[data-scene=acro] .cl-event{max-width:48%;white-space:normal;line-height:1.18}
+  .cl-view[data-scene=acro] .cl-event{top:5px;left:6px;padding:4px 8px}
+  .cl-view[data-scene=acro] .cl-event small{font-size:11px}
+}

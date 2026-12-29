@@ -176,6 +176,65 @@ function balance(root,{box,tube,group,panel}){
     }};
 }
 
+// The yellow line lies in the plane of the tip. The overhead shaft is a
+// passive pivot. Both moving links have unit distance between their hubs.
+function swingUp(root,{group,box,tube,panel}){
+  const steel=0xa5b1b5,bronze=0xf6a957,teal=0x83d4c7,ink=0x26393c,black=0x1b272c;
+  const floor=-2.3;
+  box(root,0,floor-.06,-.25,12,.12,6,0x2a3c40);
+  for(let x=-6;x<=6;x++)box(root,x,floor,-.25,.014,.005,6,0x45565a);
+  for(let z=-3;z<=2;z++)box(root,0,floor,z,12,.005,.012,0x435259);
+  // Cantilever bearing, weighted feet and an open gantry behind the swing.
+  for(const sign of [-1,1]){
+    const x=sign*2.18;
+    box(root,x,floor+.095,-.67,.56,.19,1.55,black);
+    box(root,x,floor+.18,-.67,.39,.16,.87,ink);
+    box(root,x,-.42,-.87,.15,3.54,.19,0x43535b);
+    box(root,x+sign*.046,-.42,-.765,.022,3.47,.02,0x819498);
+    box(root,x,1,-.86,.25,.21,.245,bronze);
+    box(root,x,1.36,-.87,.19,.08,.22,ink);
+    box(root,x,1,-.275,.09,.08,1.18,ink);
+    box(root,x,1,.315,.14,.12,.13,0xffb543);
+    for(let y=-2;y<=1.25;y+=.25){
+      box(root,x-sign*.04,y,-.763,y%1===0?.11:.062,.012,.011,0xb7c8c4);
+    }
+  }
+  box(root,0,0,-.88,4.4,.21,.2,0x495a64);
+  for(const y of [-.08,.08])box(root,0,y,-.765,4.38,.018,.02,0x869799);
+  box(root,0,0,-.71,.46,.42,.14,0x35424b);
+  tube(root,0,0,-.4,.135,.64,0x73868a,'z');
+  tube(root,0,0,-.055,.205,.115,black,'z',48);
+  const top=group(root);
+  // Unit vectors rotate from the downward vertical, so the end height is
+  // exactly -cos(a) - cos(a+b), including at the ±π wrap.
+  function link(parent,color){
+    panel(parent,[[-.097,-.05],[.097,-.05],[.08,-.96],[-.08,-.96]],color,-.045,.045,.012);
+    box(parent,0,-.49,.055,.045,.54,.009,0x405159);
+    for(const y of [-.23,-.75])tube(parent,0,y,.06,.022,.012,steel,'z',8);
+  }
+  link(top,0xe0e4de);
+  tube(top,0,0,.062,.144,.13,0x687e87,'z',40);
+  tube(top,0,0,.135,.097,.04,steel,'z',40);
+  tube(top,0,0,.161,.048,.02,ink,'z',6);
+  tube(top,0,-1,.01,.183,.22,black,'z',40);
+  const elbow=group(top,0,-1,.19);
+  link(elbow,0xf5632d);
+  tube(elbow,0,0,.049,.164,.13,0xff742b,'z',40);
+  tube(elbow,0,0,.13,.12,.035,ink,'z',40);
+  tube(elbow,0,0,.157,.07,.034,steel,'z',16);
+  box(elbow,0,.077,.16,.025,.104,.017,bronze);
+  tube(elbow,0,-1,.048,.129,.126,ink,'z',40);
+  tube(elbow,0,-1,.125,.095,.05,teal,'z',40);
+  tube(elbow,0,-1,.155,.04,.02,0xe3fff2,'z',32);
+  for(let i=0;i<23;i++)box(root,(i-11)*.19,1,.31,.125,.019,.02,0xffbc65);
+  return {target:-.19,width:4.92,height:4.67,oblique:.12,tilt:.047,
+    pose([a,b]){
+      top.rotation.z=a;
+      elbow.rotation.z=b;
+      return 0;
+    }};
+}
+
 export function studio(holder){
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -207,7 +266,7 @@ export function studio(holder){
     select(key){
       if(root){world.remove(root);objects.free()}
       root=new T.Group();objects=parts();world.add(root);
-      setup=key==='mountain'?valley(root,objects):balance(root,objects);
+      setup=({mountain:valley,cart:balance,acro:swingUp})[key](root,objects);
       holder.dataset.scene=key;
     },
     paint(current){env=current;render()},

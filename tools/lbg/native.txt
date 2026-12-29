@@ -1,0 +1,7 @@
+cart-initial 25000 500 published 50/50 native disagreements [] state max 0 one-step max 0
+cart-improved 25000 500 published 50/50 native disagreements [] state max 0 one-step max 0
+mountain-initial 5899 -117.98 published 50/50 native disagreements [] state max 6.661338147750939e-16 one-step max 0
+mountain-improved 5382 -107.64 published 50/50 native disagreements [] state max 9.992007221626409e-16 one-step max 0
+acro-initial 7128 -141.6 published 50/50 native disagreements [ 1000, 1001, 1035 ] state max 11.804106483133314 one-step max 7.105427357601002e-15
+acro-improved 6227 -123.58 published 50/50 native disagreements [] state max 0.06510334579313515 one-step max 3.552713678800501e-15
+acro-tree 4437 -87.74 published 50/50 native disagreements [] state max 0.0000035750675184686997 one-step max 1.7763568394002505e-15

@@ -42,6 +42,7 @@ def main():
     print('Gymnasium', gym.__version__, 'NumPy', np.__version__)
     rows = [json.loads(s) for s in (root / 'results/trials.jsonl').read_text().splitlines()]
     summary = []
+    published = {}
     for key in args.only:
         name, variants = CASES[key]
         seeds = get_seeds('holdout')
@@ -53,6 +54,8 @@ def main():
             ref = next(x for x in reversed(rows) if x['environment'] == name and
                        x['policy_version'] == version and x['seed_range']['split'] == 'holdout'
                        and x['pass_fail'] == 'pass' and len(x['per_episode']) == len(seeds))
+            if strict_browser:
+                published[key+'-'+version] = [[v['steps'],v['score']] for v in ref['per_episode']]
             agent = make_policy(name, version, action_space=env.action_space, config=ref['config'])
             if version == 'improved' and key == 'mountain':
                 from hl_benchmark.policies.mountain_car import MountainCarPolicy
@@ -98,10 +101,13 @@ def main():
             if correct!=len(seeds):
                 print('Differences on', [seed for seed,err in zip(seeds,errors) if err>=1e-6])
         env.close()
-        if args.write and key in ('cart','mountain'):
+        if args.write and strict_browser:
             viewer.mkdir(parents=True, exist_ok=True)
             (viewer/(key+'-resets.json')).write_text(json.dumps(resets,separators=(',',':'))+'\n')
 
+    if args.write and all(key in args.only for key in ('cart','mountain','acro')):
+        out = Path(__file__).with_name('classic-returns.json')
+        out.write_text(json.dumps(published,separators=(',',':'))+'\n')
     if args.checks:
         (args.checks/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
 

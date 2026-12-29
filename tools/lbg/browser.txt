@@ -1,0 +1,8 @@
+Chromium 159.0.8154.113
+cart-initial 50 matches, mean return 500
+cart-improved 50 matches, mean return 500
+mountain-initial 50 matches, mean return -117.98
+mountain-improved 50 matches, mean return -107.64
+acro-initial 50 matches, mean return -141.6
+acro-improved 50 matches, mean return -123.58
+acro-tree 50 matches, mean return -87.74

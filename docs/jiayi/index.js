@@ -54,7 +54,7 @@ function studies(){
     [src('HalfCheetah','lbg','mujoco/halfcheetah/heuristic_halfcheetah_v5.py'),t('The staged planner averaged 11,628.005 on seeds 100–104. The article reports 11,836.693.','分阶段规划器在种子 100–104 上平均为 11,628.005，原文报告 11,836.693。'),link(t('Protocol','实验设置'),docs+'#two-essays')],
     [src('MountainCar','lbg',hl+'mountain_car.py'),t('Momentum took 117.98 steps on average. Planning took 107.64. Both match Python on every action over 50 starts.','顺势加速平均 117.98 步，查表规划 107.64 步。50 个起点上的所有动作与 Python 一致。'),run(t('Run','运行'),'classic','env=mountain')],
     [src('CartPole','lbg',hl+'cartpole.py'),t('Both versions lasted 500 steps on every start. The new guard never fired.','两个版本每次都坚持到 500 步。新增的回中条件从未触发。'),run(t('Run','运行'),'classic','env=cart')],
-    [src('Acrobot','lbg',hl+'acrobot.py'),t('The revised rule and distilled tree matched the 50 returns. The JavaScript joint states drifted.','改进的控制律和蒸馏树都对上了 50 个分数。JavaScript 版的关节状态仍有偏差。'),link(t('Checks','核对'),docs+'#other-environments')],
+    [src('Acrobot','lbg',hl+'acrobot.py'),t('Both rules and a PPO tree match all 150 published returns and lengths in Chrome. The revised rule reaches the goal on seed 1033 but times out on 1021.','初版、改进版和 PPO 蒸馏树在 Chrome 中均复现原始 150 局得分和步数。改进版在 1033 成功，在 1021 超时。'),run(t('Try 1033','试 1033'),'classic','env=acro&start=1033')+' · '+run('1021','classic','env=acro&start=1021')],
     [src('LunarLander','lbg',hl+'lunar_lander.py')+' · '+src('BipedalWalker','lbg',hl+'bipedal_walker.py'),t('Local means of 274.8732 and 278.8688 differ from the original 274.8770 and 294.4260.','本地均分 274.8732 和 278.8688，原始记录为 274.8770 和 294.4260。'),link(t('Checks','核对'),docs+'#other-environments')]
   ];
   const part2=[
