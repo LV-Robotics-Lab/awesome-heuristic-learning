@@ -690,8 +690,17 @@
       "After the gripper hit an earbud case lid, the revised policy nudged the earbud out before grasping it. Both versions include the failing seed.",
       "夹爪撞上耳机盒盖后，新策略先把耳机往外拨，再抓取。两个版本都可以重跑触发失败的初始条件。"
     ],
+    "detail": [
+      "Can a gripper replay a successful sequence after the letters move? Choose Two pushes and compare the three runs on layout 600. With fresh measurements the gripper corrects its reach on all 24 layouts. Repeating the commands that worked on a quiet table fails every time.",
+      "字母被推走以后，夹爪还能照搬一次成功的动作吗？选择「两次扰动」任务的布局 600，对比三次运行。重新测量并修正动作的夹爪在 24 个布局上全部成功。照搬无扰动时的成功指令，24 个布局全部失败。"
+    ],
+    "note": [
+      "Browser and published results agree on all 3,072 verdicts. With triple sensor noise, cube layouts 2187275887 and 2065993757 miss the 90° turn by more than 3°.",
+      "浏览器与作者记录的 3,072 次成败判定全部一致。三倍传感器噪声下，方块任务的 2187275887 和 2065993757 两个布局转动误差都超过了 3°。"
+    ],
     "links": {
       "Code": "https://github.com/YasinOlin/five-demos-mujoco",
+      "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/fivedemos",
       "Protocol": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/docs/protocol.md",
       "Policy": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/policy.py",
       "Video": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/media/demo.mp4"

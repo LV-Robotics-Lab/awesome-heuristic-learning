@@ -48,7 +48,7 @@ function frame(extra={}){
 }
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
-  const mod=await import('./'+(pool?'envpool':id)+'/index.js?v=dex');
+  const mod=await import('./'+(pool?'envpool':id)+'/index.js?v='+(id==='fivedemos'?'layouts':'dex'));
   mj=id==='pen'||id==='ball'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;

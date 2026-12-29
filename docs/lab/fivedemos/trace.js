@@ -69,5 +69,29 @@ export function trace({task,guard,samples:n,rev},t){
   if(task!=='cube'){lines.push('park()');notes.push(park)}
   lines.push('result = judge_after_settling()');
   notes.push(check+' '+t('The tool must clear 55 mm.','夹爪离台高度须达到 55 毫米。'));
-  return {lines,guide:{title,summary:burst+summary,notes}};
+  return {lines,guide:{title,summary:burst+' '+summary,notes}};
+}
+
+export function replayTrace({feedback,clean,tape},t){
+  const times=feedback.events.map(([s,k])=>k+' @ '+s.toFixed(3)+' s').join(' · ');
+  const wait=tape.filter(e=>e===null).length;
+  const lines=[
+    'for args in tape:',
+    '    if args is None: c.step(2)',
+    '    else: c.move(*args)',
+    'for _ in range(40): c.step(6)',
+    'result = judge(c)'
+  ];
+  const notes=[
+    t(`Run B produced ${clean.moves} commands and ${wait} sample delays on this layout. No pose or joint trajectory was recorded.`,`B 组在此布局实时生成了 ${clean.moves} 条指令和 ${wait} 次采样延时。没有记录物体或关节轨迹。`),
+    t('Two physics steps use the same 4 ms as a sensor reading. No measurement reaches the controller.','仿真前进两步，用掉与一次观测相同的 4 毫秒。控制器不读取观测值。'),
+    t('Send the recorded wrist target. The gripper and letters still respond to contact and the pushes.','按 B 组的腕部指令驱动夹爪。接触和推力会实时改变夹爪与字母的位置。'),
+    t('Simulate 480 ms for the letters to settle.','继续仿真 480 毫秒，等待字母静止。'),
+    t('Use the same lift, position and angle tests as run A. Both pushes must displace their target by at least 12 mm.','用 A 组相同的标准检查抬升、位置和角度。两次外力都必须让目标字母移动至少 12 毫米。')
+  ];
+  return {lines,guide:{
+    title:t('Can the same commands recover after two pushes?','原样执行指令，能应对两次推力吗？'),
+    summary:t(`Run A sets the push times. Run B disables the forces and records commands. Run C applies those commands with both forces back on. ${times}`,`A 组确定推力时刻。B 组关闭推力并记录指令。C 组在相同布局上恢复两次推力，照着 B 组执行。${times}`),
+    notes
+  }};
 }

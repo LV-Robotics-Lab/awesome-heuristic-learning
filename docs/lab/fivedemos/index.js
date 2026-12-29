@@ -1,6 +1,8 @@
-import {Table,unpack} from './world.js';
-import {episode} from './policy.js';
-import {trace} from './trace.js?v=editions';
+import {Table,unpack} from './world.js?v=layouts';
+import {episode} from './policy.js?v=layouts';
+import {trace,replayTrace} from './trace.js?v=layouts';
+import {edition,layout} from './layout.js?v=layouts';
+import {paired,prepared,replay} from './pair.js?v=layouts';
 const root='https://github.com/YasinOlin/five-demos-mujoco/blob/443f7e3352bf3539ed4e2a0c7ee99a70fee92655/';
 const mm=x=>x.toFixed(2)+' mm',degrees=x=>Math.abs(x).toFixed(1)+'°';
 const poses={
@@ -16,16 +18,25 @@ async function get(name,signal){
 }
 export async function load({mj,zh,signal,options}){
   const {task,seed,revision}=options,t=(en,cn)=>zh?cn:en;
-  if(!['first','revised'].includes(revision))throw Error('Expected a published Five Demos revision');
-  const base=revision;
-  const [spec,raw]=await Promise.all([get(task+'-'+seed+'.bin',signal),get(base+'.txt',signal)]);
-  const table=new Table(mj,spec,revision),{lines,guide}=trace(table,t);
+  const group=edition(task,seed)?.set;
+  const pair=group==='pair',tapeMode=revision==='replay',clean=revision==='clean';
+  if(!(pair?['feedback','clean','replay']:['first','revised']).includes(revision))throw Error('Expected a published condition');
+  const base=tapeMode?'paired':pair?'revised':revision;
+  const [spec,raw]=await Promise.all([group?layout(task,seed,signal):get(task+'-'+seed+'.bin',signal),get(base+'.txt',signal)]);
+  const check=tapeMode?prepared(mj,spec):null;
+  const table=check?check.c:new Table(mj,spec,base);
+  // B keeps the disturbed layout and camera, changing only the push switch.
+  if(clean)table.task='jepa';
+  const {lines,guide}=check?replayTrace(check,t):trace(table,t);
+  if(clean)guide.summary=t('Run B uses the same initial positions, with both pushes disabled. Run C follows the commands measured here. ','B 组保持相同初始位置，关闭两次推力。C 组将照着此处实时算出的指令执行。')+guide.summary;
+  if(spec.scale===3)guide.summary=t('Stress test. Both noise and sensor bias are tripled. ','压力测试。传感器噪声和固定偏差均放大三倍。')+guide.summary;
+  const actions=()=>check?replay(table,check.tape,t):episode(table,lines.length-1,t);
   const camera=structuredClone(poses[task]||poses.jepa);
   if(task==='cube'){
     const [x,y]=table.xyz('base');
     for(const p of [camera.eye,camera.target]){p[0]+=x*.001;p[1]+=y*.001}
   }
-  let it=episode(table,lines.length-1,t);
+  let it=actions();
   function readout(){
     const result=table.result;
     const flag=result?[t('Result','判分'),result.ok?t('Pass','通过'):t('Fail','失败')]:[t('Move','动作'),table.moves];
@@ -36,11 +47,11 @@ export async function load({mj,zh,signal,options}){
       return [[t('Tip','笔尖'),mm(xy)],[t('Tilt','倾斜'),degrees(tilt)],flag];
     }
     const [xy,yaw]=table.letters();
-    return [[t('Max gap','最大偏差'),mm(xy)],task==='disturb'?[t('Pushes','推力'),table.events.length+' / 2']:[t('Yaw','转角'),degrees(yaw)],flag];
+    return [[t('Max gap','最大偏差'),mm(xy)],task==='disturb'&&!clean?[t('Pushes','推力'),table.events.length+' / 2']:[t('Yaw','转角'),degrees(yaw)],flag];
   }
   return {model:table.model,data:table.data,dt:.004,lines,raw,guide,camera,readout,
-    source:root+(base==='first'?'history/first.py#L29':'policy.py'),
-    reset(){table.reset();it=episode(table,lines.length-1,t)},
+    source:root+(check?'checks.py#L15-L64':base==='first'?'history/first.py#L29':'policy.py'),
+    reset(){table.reset();it=actions()},
     *tick(){
       const e=it.next();
       if(!e.done)yield e.value;
@@ -51,6 +62,7 @@ export async function load({mj,zh,signal,options}){
       return {slides:table.slides.join(' · '),push:e&&table.data.time-e.start<.66?e.name:null,score:table.result};
     },
     compare(){
+      if(pair)return Object.entries(paired(mj,spec)).map(([condition,result])=>({...result,revision:condition}));
       const versions=['first','revised'];
       return versions.map(key=>{
         const s=new Table(mj,spec,key);

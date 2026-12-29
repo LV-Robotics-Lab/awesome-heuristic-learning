@@ -1,4 +1,4 @@
-import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=editions';
+import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=texture';
@@ -459,7 +459,7 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       const studio=import('./studio.js?v=gym11');
-      worker=new Worker(new URL('./worker.js?v=dex',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=layouts',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

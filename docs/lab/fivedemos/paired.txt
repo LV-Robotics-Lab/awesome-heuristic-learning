@@ -1,0 +1,50 @@
+def paired(seed):
+    # Make the exact same initial world three times. In trial A use feedback
+    # under disturbance. In B record the controls needed *without* disturbance.
+    # In C play B's controls while the two pushes from A fire by clock time.
+    a = Table("disturb", seed).play()
+    assert len(a.events) == 2
+    b = Table("disturb", seed)
+    c = Table("disturb", seed)
+    for k in a.items:
+        assert np.array_equal(a.starts[k][0], b.starts[k][0])
+        assert np.array_equal(a.starts[k][0], c.starts[k][0])
+        assert a.starts[k][1] == b.starts[k][1] == c.starts[k][1]
+    b.task = "jepa"  # same model, disable only the two pushes
+    tape = []
+    move, see = b.move, b.see
+
+    def record_move(*args):
+        tape.append(deepcopy(args))
+        return move(*args)
+
+    def record_sample(k):
+        tape.append(None)
+        return see(k)
+
+    b.move, b.see = record_move, record_sample
+    b.play()
+    c.shoves = [
+        (name, t, sign, strength)
+        for (name, _, sign, strength), (t, _, _) in zip(c.shoves, a.events)
+    ]
+    c.error = ""
+    for args in tape:
+        if args is None:
+            c.step(2)  # preserve sampling latency, DO NOT read the measurement
+        else:
+            c.move(*args)
+    for _ in range(40):
+        c.step(6)
+    mj.mj_forward(c.m, c.d)
+    assert len(c.events) == 2
+    assert all(
+        abs(x[0] - y[0]) <= 0.0041 and x[1] == y[1] for x, y in zip(a.events, c.events)
+    )
+    return {
+        "seed": seed,
+        "pushes": [[round(t, 3), k] for t, k, _ in a.events],
+        "feedback": judge(a),
+        "clean": judge(b),
+        "replay": judge(c),
+    }

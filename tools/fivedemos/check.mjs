@@ -3,7 +3,7 @@ import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import init from '../../docs/lab/vendor/mj42/init.js';
-import {Table,unpack} from '../../docs/lab/fivedemos/world.js';
+import {Table,unpack} from '../../docs/lab/fivedemos/world.js?v=layouts';
 import {episode} from '../../docs/lab/fivedemos/policy.js';
 const read=path=>readFileSync(new URL(path,import.meta.url));
 const readBin=path=>Uint8Array.from(gunzipSync(read('../../docs/lab/'+path))).buffer;

@@ -1,6 +1,6 @@
 // Port of run(task, sample, move) by YasinOlin and contributors, MIT.
 // Only the sample and move generators cross the boundary into the simulator.
-import {rot,add,sub,dist,Stop} from './world.js';
+import {rot,add,sub,dist,Stop} from './world.js?v=layouts';
 const Q=Math.PI/2;
 export function* play(table){
   const {task,guard,rev}=table,see=table.see.bind(table),move=table.move.bind(table);

@@ -1,4 +1,5 @@
 // Browser port of Five Demos. See LICENSE.txt. All distances at the policy boundary are mm.
+import {noise as normalStream} from '../ant/normal.js';
 const {sin,cos,abs,max,min,hypot,PI,atan2}=Math;
 export const deg=a=>a*180/PI;
 export const rot=(a,x=1,y=0)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)];
@@ -32,6 +33,7 @@ export class Table {
   reset(){
     const {mj,model:m,data:d,spec}=this;
     mj.mj_resetData(m,d);
+    this.draw=spec.camera?normalStream(...spec.camera):null;
     this.cursor=0;this.bias={};this.hands=[];this.peaks={};this.starts={};
     this.events=[];this.kick=null;this.moves=0;this.both=false;
     this.slides=[];this.result=null;this.error='';
@@ -89,6 +91,7 @@ export class Table {
     }
   }
   noise(scales){
+    if(this.draw){this.cursor+=4;return scales.map(s=>s*this.draw())}
     if(this.cursor+4>this.spec.noise.length)throw Error('Sensor noise exhausted');
     return scales.map(s=>s*this.spec.noise[this.cursor++]);
   }
@@ -99,6 +102,9 @@ export class Table {
       this.step(2);
       this.bias[k]??=this.noise([.12,.12,.12,.002]);
       const noise=add(this.noise([.50,.50,.50,.009]),this.bias[k]);
+      // In the author's stress split both the jitter and the object-specific
+      // bias are multiplied by three, after adding them together.
+      if(this.spec.scale===3)for(let j=0;j<4;j++)noise[j]*=3;
       const [u,v,h]=this.xyz(k),a=this.yaw(k)+noise[3];
       x+=u+noise[0];y+=v+noise[1];z+=h+noise[2];s+=sin(a);c+=cos(a);
       yield {line,value:`${k}  (${f(x/i)}, ${f(y/i)}, ${f(z/i)}) mm`,end:i===this.samples};
