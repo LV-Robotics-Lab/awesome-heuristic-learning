@@ -1,6 +1,7 @@
-import {catalog as c} from './catalog.js?v=prefix';
-import {unpack,prepare,inspect,apply,argmax,wasm} from './rules.js?v=prefix';
-import {describe} from './program.js?v=prefix';
+import {catalog as c} from './catalog.js?v=texture';
+import {unpack,prepare,inspect,apply,argmax,wasm} from './rules.js?v=texture';
+import {describe} from './program.js?v=texture';
+import {encoder,texture,fresh,encode,addBlock,detail,textureGuide} from './texture.js?v=texture';
 import {original,verified} from '../upstream.js';
 const repo='Trinkle23897/beating-neural-nets',folder='cifar100/no-imports/';
 const chinese='苹果 观赏鱼 婴儿 熊 河狸 床 蜜蜂 甲虫 自行车 瓶子 碗 男孩 桥 公交车 蝴蝶 骆驼 罐头 城堡 毛毛虫 牛 椅子 黑猩猩 时钟 云 蟑螂 沙发 螃蟹 鳄鱼 杯子 恐龙 海豚 大象 比目鱼 森林 狐狸 女孩 仓鼠 房屋 袋鼠 键盘 灯 割草机 花豹 狮子 蜥蜴 龙虾 男子 枫树 摩托车 山 鼠 蘑菇 橡树 橙子 兰花 水獭 棕榈树 梨 皮卡车 松树 平原 盘子 罂粟花 豪猪 负鼠 兔子 浣熊 鳐鱼 道路 火箭 玫瑰 海洋 海豹 鲨鱼 鼩鼱 臭鼬 摩天楼 蜗牛 蛇 蜘蛛 松鼠 有轨电车 向日葵 甜椒 桌子 坦克 电话 电视 老虎 拖拉机 火车 鳟鱼 郁金香 海龟 衣柜 鲸 柳树 狼 女子 蠕虫'.split(' ');
@@ -29,15 +30,19 @@ async function localPhoto(file){
 export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}){
   const t=(en,cn)=>zh?cn:en;
   const label=j=>zh?chinese[j]:c.names[j].replaceAll('_',' ');
-  const response=await fetch(new URL('inputs.bin?v=prefix',import.meta.url),{signal});
+  const response=await fetch(new URL('inputs.bin?v=texture',import.meta.url),{signal});
   if(!response.ok)throw Error('Missing CIFAR inputs');
   const buffer=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const data=new Uint8Array(await verified(buffer,c.digest));
   const images=data.subarray(data.length-3074*c.samples);
   const models={};
-  for(const [id,m] of Object.entries(c.models))models[id]=unpack(id,data.subarray(m.offset,m.offset+m.size));
+  for(const [id,m] of Object.entries(c.models))models[id]=(m.texture?texture:unpack)(id,data.subarray(m.offset,m.offset+m.size));
+  const machine=await fetch(new URL('texture.wasm?v=texture',import.meta.url),{signal})
+    .then(r=>r.arrayBuffer()).then(b=>verified(b,c.encoder)).then(encoder).catch(()=>null);
+  if(signal.aborted)throw signal.reason;
   const params=new URL(location.href).searchParams;
-  let key=Object.hasOwn(models,params.get('model'))?params.get('model'):'wasm42',model=models[key],count=model.terms.length;
+  let key=Object.hasOwn(models,params.get('model'))?params.get('model'):'wasm42',model=models[key],count=model.groups??model.terms.length;
+  if(model.texture&&!machine)throw Error(t('Texture models need WebAssembly SIMD.','纹理分类器需要 WebAssembly SIMD。'));
   let example=clamp(params.get('example'),c.samples-1),rgb,truth,started=false,state,active=0,applied=0,best,current,runWasm=null,engine='',final=false;
   const box=document.createElement('div');box.className='cf';
   const bench=view.closest('.bench'),head=bench.querySelector('.stage-head');
@@ -46,9 +51,10 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
   const accuracy=document.createElement('span');accuracy.className='cf-accuracy';
   for(const [k,m] of Object.entries(c.models)){
     const language=k==='wasm42'?'Wasm':k==='prefix1704'?'x86':'Py';
-    const label=m.total.toLocaleString('en-US')+' B · '+models[k].terms.length+' · '+language;
+    const label=m.total.toLocaleString('en-US')+' B · '+(m.texture?k:models[k].terms.length+' · '+language);
     const option=new Option(label,k);
-    option.title=k+' · '+models[k].terms.length+t(' rules',' 条规则');
+    option.title=m.texture?k+' · '+models[k].groups+t(' blocks',' 组'):k+' · '+models[k].terms.length+t(' rules',' 条规则');
+    if(m.texture&&!machine){option.disabled=true;option.title=t('Needs WebAssembly SIMD','需要 WebAssembly SIMD')}
     choose.add(option);
   }
   head.insertBefore(choose,head.lastChild);head.insertBefore(accuracy,head.lastChild);
@@ -77,7 +83,7 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
     <div class="cf-bottom"><a href="https://www.cs.toronto.edu/~kriz/cifar.html" target="_blank" rel="noopener noreferrer">CIFAR-100 ↗</a><span></span></div>
     <section hidden class="cf-params">
       <button class="cf-close">${t('Back to photo','返回图片')}</button>
-      <h3></h3><div class="cf-bytes"><code></code></div>
+      <h3></h3><label class="cf-class" hidden>${t('Class','类别')} <select></select></label><div class="cf-bytes"><code></code></div>
       <input type="range" min="1" aria-label="${t('Inspect rule','查看规则')}"><p class="cf-entry"></p><p class="cf-ids"></p>
       <details><summary>${t('All learned bytes · hex','全部学习参数 · 十六进制')}</summary><pre></pre></details>
       <a class="cf-file">${t('Download weights','下载权重')} ↓</a>
@@ -86,6 +92,9 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
   `;
   view.append(box);
   const rows=Array.from(box.querySelectorAll('.cf-row')),range=q('.cf-scrub input'),sheet=q('.cf-params');
+  const classId=q('.cf-class select');
+  for(let i=0;i<100;i++)classId.add(new Option(i+' · '+label(i),i));
+  classId.onchange=()=>paramsText();
   const elements=Array.from({length:c.samples},(_,i)=>{
     const button=document.createElement('button'),thumb=document.createElement('canvas');
     thumb.width=thumb.height=32;raster(thumb,images.subarray(3074*i+2,3074*(i+1)));
@@ -100,14 +109,34 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
   function source(){
     const {path,sha}=c.models[key];
     task.source=pinned+path;task.raw=sourceCache.get(path)||'';
-    task.language=key==='wasm42'?'C':key==='prefix1704'?'x86-64':'Python';
-    q('.cf-training').href=pinned+(key==='prefix1704'?'native/reorder.c':'python/train.py');
-    if(!task.raw)file(path,path.split('/').pop()+'.txt',sha).then(bytes=>{
-      const raw=new TextDecoder().decode(bytes);sourceCache.set(path,raw);
+    task.language=model.texture?'x86-64 + C':key==='wasm42'?'C':key==='prefix1704'?'x86-64':'Python';
+    q('.cf-training').href=pinned+(model.texture?'native/pairs.c':key==='prefix1704'?'native/reorder.c':'python/train.py');
+    if(task.raw)return;
+    const inputs=[file(path,path.split('/').pop()+'.txt',sha)];
+    if(model.texture)inputs.push(file('native/pairs.c','pairs.c.txt',c.pairsC));
+    Promise.all(inputs).then(all=>{
+      const raw=all.map(bytes=>new TextDecoder().decode(bytes)).join('\n\n');
+      sourceCache.set(path,raw);
       if(!signal.aborted&&path===c.models[key].path){task.raw=raw;sourceChanged()}
     }).catch(()=>{/* Keep the upstream link if direct source retrieval is unavailable. */});
   }
   function paramsText(){
+    if(model.texture){
+      const i=(active||1)-1,cls=+classId.value;
+      const {start,end,shift,word,index,x,vote}=detail(state,i,cls);
+      const at=machine.position(model.spread,index),w=model.h/16;
+      const row=16*Math.floor((at>>8)/w)+((at>>4)&15),col=16*((at>>8)%w)+(at&15);
+      q('.cf-params h3').textContent=c.models[key].size.toLocaleString('en-US')+t(' B learned',' 字节学习参数');
+      q('.cf-params input').value=i+1;
+      q('.cf-bytes code').textContent='['+start+','+end+') '+hex(model.weights.subarray(start,end))+
+        ' · bit '+shift+' · '+word.toString(2).padStart(5,'0');
+      q('.cf-bytes').title=t('Low bit first. Adjacent classes may share a byte.','先读取低位，相邻类别可能共用一个字节。');
+      q('.cf-entry').textContent=t('Block ','组 ')+(i+1)+' / '+count+' · '+label(cls)+' · q['+index+'] = '+x+
+        ' · '+t('matrix cell','矩阵坐标')+' ['+row+', '+col+']';
+      q('.cf-ids').textContent=t('Bias ','初始分 ')+model.bias[cls]+' · '+t('Score before block ','本组前 ')+(state.scores[cls]-vote)+
+        (word<16?' + (':' − (')+x+') = '+state.scores[cls];
+      return;
+    }
     const item=current||inspect(state,0),r=item.row;
     const bytes=c.models[key].size.toLocaleString('en-US');
     q('.cf-params h3').textContent=bytes+(key==='prefix1704'?t(' B · 1,007 read',' 字节 · 读取 1,007'):t(' B learned',' 字节学习参数'));
@@ -122,13 +151,17 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
     q('.cf-ids').textContent=t('This vote affects ','本次投票涉及 ')+r.ids.length+t(' classes. ',' 个类别。')+r.ids.map(label).join(zh?'、':', ');
   }
   function changeModel(k){
-    key=k;model=models[k];count=model.terms.length;choose.value=k;range.max=count;
+    key=k;model=models[k];count=model.groups??model.terms.length;choose.value=k;range.max=count;
+    q('.cf-class').hidden=!model.texture;
+    const unit=model.texture?t('Blocks applied','已计分组数'):t('Rules applied','已投票的规则数');
+    range.setAttribute('aria-label',unit);
+    q('.cf-params input').setAttribute('aria-label',model.texture?t('Inspect block','查看组'):t('Inspect rule','查看规则'));
     q('.cf-params input').max=count;
     const m=c.models[k];
     accuracy.textContent=t('Test ','测试 ')+(m.correct/100).toFixed(2)+'%';
     accuracy.title=m.correct+' / 10,000';
     bench.querySelector('.program-size').textContent=m.total.toLocaleString('en-US')+' B';
-    Object.assign(task,describe(model,t),{dt:Math.min(.15,11/count)});
+    Object.assign(task,model.texture?textureGuide(model,t):describe(model,t),{dt:Math.min(.15,11/count)});
     q('.cf-params pre').textContent=Array.from({length:Math.ceil(model.weights.length/16)},(_,j)=>
       (16*j).toString(16).padStart(4,'0')+'   '+hex(model.weights.subarray(16*j,16*j+16))).join('\n');
     if(handle)URL.revokeObjectURL(handle);
@@ -155,11 +188,35 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
     if(step!=null)loc.searchParams.set('rule',step);else loc.searchParams.delete('rule');
     history.replaceState(null,'',loc);
   }
+  let overlay=null;
   function reset(){
-    state=prepare(model,rgb);active=applied=0;best=null;current=null;final=false;started=false;
-    engine='JS';
+    if(state?.patch||overlay)raster(q('.cf-photo'),rgb);
+    overlay=null;
+    state=model.texture?fresh(model):prepare(model,rgb);active=applied=0;best=null;current=null;final=false;started=false;
+    engine=model.texture?'Wasm':'JS';
   }
   function* tick(){
+    if(model.texture){
+      if(!started){
+        started=true;
+        yield* encode(machine,state,rgb);
+      }
+      const i=applied;
+      active=i+1;
+      yield {line:10,value:'i = '+i};
+      const w=model.words[i*100];
+      yield {line:11,value:'w[0] = '+w.toString(2).padStart(5,'0')+' · 100 × 5 bits'};
+      addBlock(state,i);
+      applied++;best=argmax(state.scores);
+      current=detail(state,i,best);
+      yield {line:12,value:label(best)+' · '+(current.vote>=0?'+':'')+current.vote+' → '+state.scores[best]};
+      if(applied===count){
+        final=true;
+        yield {line:13,value:'#'+best+' · '+label(best)};
+        return true;
+      }
+      return false;
+    }
     if(!started){
       started=true;
       yield {line:0,value:'3 × 32 × 32 · '+(example<0?t('Local photo','本机图片'):'#'+example)};
@@ -193,7 +250,20 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
   }
   function draw(){
     range.value=applied||1;
-    q('.cf-scrub span').textContent=t('Rule ','规则 ')+applied+' / '+count;
+    q('.cf-scrub span').textContent=(model.texture?t('Block ','组 '):t('Rule ','规则 '))+applied+' / '+count;
+    if(overlay!==state.patch&&model.texture){
+      overlay=state.patch;
+      const canvas=q('.cf-photo');
+      raster(canvas,rgb);
+      if(overlay){
+        const {mirror,spacing,radius}=overlay,ctx=canvas.getContext('2d');
+        ctx.fillStyle='#ff7338';
+        for(let j=0;j<16;j++){
+          const x=radius+1+j%4*spacing, y=radius+1+Math.floor(j/4)*spacing;
+          ctx.fillRect(mirror?31-x:x,y,1,1);
+        }
+      }
+    }
     const order=Array.from({length:100},(_,i)=>i).sort((i,j)=>state.scores[j]-state.scores[i]||i-j);
     const lo=Math.min(0,state.scores[order[4]]),hi=Math.max(1,state.scores[order[0]]);
     rows.forEach((el,i)=>{
@@ -204,7 +274,8 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
       el.classList.toggle('cf-right',id===truth&&best!=null);
     });
     const note=q('.cf-footnote');
-    note.textContent=best==null?t('Waiting for votes','等待投票'):truth===null?t('No reference label','没有参考标签'):
+    note.textContent=state.patch?(state.patch.mirror?t('Mirror','镜像'):t('Original','原图'))+' · 4 × 4 · '+state.patch.spacing+' px':
+      best==null?t('Waiting for votes','等待投票'):truth===null?t('No reference label','没有参考标签'):
       (final?t('Final rank','最终名次'):t('Label rank','标签排名'))+'  '+(order.indexOf(truth)+1)+' / 100';
     q('.cf-bottom span').textContent=example<0?t('Local · center crop','仅在本机处理 · 中心裁剪'):t('Test image ','测试图 ')+'#'+example+' · 32 × 32 RGB';
     if(!sheet.hidden)paramsText();
@@ -214,7 +285,7 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
     reset();seekTo(()=>end<count&&applied===end);
   }
   function readout(){
-    return [[final?t('Result','结果'):t('Leader','领先'),best==null?'—':label(best)],[t('Vote','票值'),current?.vote??'—'],
+    return [[final?t('Result','结果'):t('Leader','领先'),best==null?'—':label(best)],[model.texture?t('Leader Δ','领先类得分变化'):t('Vote','票值'),current?.vote??'—'],
       [t('Weights','参数'),model.weights.length.toLocaleString('en-US')+' B']];
   }
   function hide(){sheet.hidden=true}
@@ -224,7 +295,7 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
   q('.cf-prev').onclick=()=>sample((Math.max(0,example)+c.samples-1)%c.samples);
   q('.cf-next').onclick=()=>sample((example+1)%c.samples);
   q('.cf-inspect').onclick=()=>{
-    seek(applied||1);sheet.hidden=false;paramsText();q('.cf-close').focus({preventScroll:true});
+    seek(applied||1);if(model.texture)classId.value=String(best);sheet.hidden=false;paramsText();q('.cf-close').focus({preventScroll:true});
   };
   q('.cf-params input').oninput=e=>{const k=+e.target.value;seek(k);url(k)};
   q('.cf-close').onclick=hide;
@@ -240,7 +311,8 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
     }catch{q('.cf-example strong').textContent=t('Unreadable image','无法读取图片')}
     input.value='';
   };
-  const task={reset,readout,tick,draw,seek,time:()=>key==='wasm42'?engine:key==='prefix1704'?'JS · 53':key,
+  const task={reset,readout,tick,draw,seek,lineDelay:()=>model.texture&&!state.q?0.095:0,
+    time:()=>model.texture||key==='wasm42'?engine:key==='prefix1704'?'JS · 53':key,
     destroy(){if(handle)URL.revokeObjectURL(handle);box.remove()}};
   selectPhoto(example);changeModel(key);
   file('wasm/test.wasm','test.wasm.bin',c.wasm).then(input=>wasm(input,models.wasm42.weights)).then(run=>{

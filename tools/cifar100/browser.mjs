@@ -27,27 +27,45 @@ try{
   await page.locator('.cf-end').click();
   await page.locator('.cf-inspect').click();
   assert.match(await page.locator('.cf-bytes code').textContent(),/^\[988,1007\)/);
+  await page.locator('.cf-close').click();
+  await page.locator('.cf-thumbs div button').nth(11).click();
+  for(const [model,answer] of [['columns256','crocodile'],['pairs256','skunk'],['columns1024','crocodile'],['pairs1024','skunk']]){
+    await page.locator('.cf-model').selectOption(model);
+    await page.locator('.cf-end').click();
+    assert.equal(await page.locator('.cf-row span').first().textContent(),answer);
+  }
+  await page.locator('.cf-inspect').click();
+  assert.equal(await page.locator('.cf-class select').inputValue(),'75');
+  assert.match(await page.locator('.cf-bytes code').textContent(),/^\[64184,64185\) be · bit 3 · 10111/);
+  assert.match(await page.locator('.cf-ids').textContent(),/855 − \(-2\) = 857$/);
+  await page.locator('.cf-class select').selectOption('99');
+  assert.match(await page.locator('.cf-bytes code').textContent(),/^\[64199,64200\)/);
   const rows=await page.evaluate(async()=>{
-    const {catalog:c}=await import('./lab/cifar100/catalog.js?v=prefix');
-    const {unpack,predict,wasm}=await import('./lab/cifar100/rules.js?v=prefix');
+    const {catalog:c}=await import('./lab/cifar100/catalog.js?v=texture');
+    const {unpack,predict,wasm}=await import('./lab/cifar100/rules.js?v=texture');
     const bytes=async x=>new Uint8Array(await (await fetch(x)).arrayBuffer());
+    const {encoder,texture,classify}=await import('./lab/cifar100/texture.js?v=texture');
+    const code=await bytes('./lab/cifar100/texture.wasm?v=texture');
+    const sha=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(await sha(code)!==c.encoder)throw Error('Unexpected encoder');
+    const machine=await encoder(code);
     const test=await bytes('./local-test'),module=await bytes('./local-module');
-    const input=new Uint8Array(await new Response((await fetch('./lab/cifar100/inputs.bin?v=prefix'))
+    const input=new Uint8Array(await new Response((await fetch('./lab/cifar100/inputs.bin?v=texture'))
       .body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    if(await sha(input)!==c.digest)throw Error('Unexpected inputs');
     const out={};
     for(const [key,m] of Object.entries(c.models)){
-      const model=unpack(key,input.subarray(m.offset,m.offset+m.size));
+      const model=(m.texture?texture:unpack)(key,input.subarray(m.offset,m.offset+m.size));
       const run=key==='wasm42'?await wasm(module,model.weights):null;
       const predictions=new Uint8Array(10000);
       let correct=0;
       for(let i=0;i<10000;i++){
         const rgb=test.subarray(i*3074+2,(i+1)*3074);
-        predictions[i]=predict(model,rgb);
+        predictions[i]=m.texture?classify(machine,model,rgb):predict(model,rgb);
         if(run&&run(rgb).best!==predictions[i])throw Error('Wasm disagreement at '+i);
         if(predictions[i]===test[i*3074+1])correct++;
       }
-      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',predictions));
-      out[key]=[correct,Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')];
+      out[key]=[correct,await sha(predictions)];
     }
     return out;
   });

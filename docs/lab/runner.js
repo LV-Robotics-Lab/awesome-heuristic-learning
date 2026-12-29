@@ -52,8 +52,11 @@ export class Runner {
     if(this.done)return;
     const slow=mode==='trace',t=seconds*(slow?1:Number(mode));
     this.elapsed+=t;
-    if(slow||this.dt>=.18){
-      const delay=slow?.52:this.dt/this.task.lines.length;
+    // An image encoder runs once before the per-vote loop. Make that first
+    // pass legible at native speed without stretching thousands of votes.
+    const intro=this.task.lineDelay?.();
+    if(slow||intro||this.dt>=.18){
+      const delay=slow?.52:(intro||this.dt/this.task.lines.length);
       for(let i=0;i<20&&!this.done&&this.elapsed>=delay+this.hold;i++){
         this.elapsed-=delay+this.hold;
         this.hold=0;

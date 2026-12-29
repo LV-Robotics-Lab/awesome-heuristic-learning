@@ -64,3 +64,16 @@
 .stage-head:has(.cf-model) .elapsed{display:none}.cf-legend small{display:none}.cf-params h3{font-size:13px}}
 .cf-bytes{color:#ffc2a2;overflow-wrap:anywhere;font:12px/1.6 var(--mono);margin-bottom:6px}
 .cf-params input{width:100%;margin:0;accent-color:#ff7344}
+
+.cf-model{min-width:0;max-width:100%;text-overflow:ellipsis}
+.cf-class{display:block;font-size:13px;margin:0 0 12px}
+.cf-class[hidden]{display:none}
+.cf-class select{font:12px var(--mono);background:#303532;color:inherit;border:1px solid #626662;padding:4px;border-radius:4px;max-width:75%}
+.cf-score,.cf-row{min-width:0}
+.cf-row b{width:5ch;flex-shrink:0}
+.cf-thumbs .cf-photo-button,.cf-scrub button{white-space:nowrap}
+@media(max-width:355px){
+  .cf-scrub:has(+ .cf-thumbs) button{padding-inline:4px}
+  .cf-scrub>span{font-size:10px}
+  .cf-params h3{clear:right;padding-top:5px}
+}

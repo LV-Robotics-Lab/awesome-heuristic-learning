@@ -6,6 +6,8 @@ SHA='e474aa969ba603e232554e2f2ac97b1f5824fb5d'
 HERE=Path(__file__).resolve().parent
 OUT=HERE.parents[1]/'docs/lab/cifar100'
 MODELS={'py17':'python/triples.py','wasm42':'wasm/predict.c','py42':'python/patches.py','prefix1704':'native/prefix.s','py167':'python/patches.py','py812':'python/patches.py','cooccur':'python/cooccur.py'}
+TEXTURE=['columns256','pairs256','columns1024','pairs1024']
+MODELS.update({k:'native/pairs.s' for k in TEXTURE})
 
 
 def digest(b):
@@ -36,6 +38,14 @@ def prepare(bnn,cifar,offline):
     keep(original,'cifar-test.wasm.bin')
     meta={'commit':SHA,'names':names.decode().split(),'wasm':digest(original),'models':{},
           'test':digest(images),'samples':36}
+    # For the native programs the payload list gives ELF hashes. Pin each
+    # source file separately so the reader can display both original files.
+    classifier=(root/'native/pairs.c').read_bytes()
+    meta['pairsC']=digest(classifier)
+    assert meta['pairsC']=='a56470f4aa7bc5a6b164950ad8986f580a20c51dcbac813b4e0a992840315696'
+    keep(classifier,'cifar-pairs.c.txt')
+    meta['encoder']=digest((OUT/'texture.wasm').read_bytes())
+    assert meta['encoder']=='b45526edbe698ac4efb69ecc9ada5eec074eb898235bfbc673d59bc37b4397f1'
     stream=bytearray()
     with gzip.open(root/'results/predictions.csv.gz','rt') as f:
         rows=[r for r in csv.DictReader(f) if r['split']=='test']
@@ -56,12 +66,17 @@ def prepare(bnn,cifar,offline):
             assert len(weights)==1020 and int(record['deployed_bytes'])==684+len(weights)
         else:
             assert any(r['model']==('py42' if key=='wasm42' else key) and digest(weights) in r.values() for r in contract)
-            if key!='wasm42':
+            if key in TEXTURE:
+                assert digest(source)=='8e3020f26ba07cec6df90b5ef84d7612f59b3b2d9252b55aac8f9393f1e18dbf'
+                assert len(weights)==(16200 if key.endswith('256') else 64200)
+                assert int(record['deployed_bytes'])==len(weights)+(4992 if key.endswith('256') else 5040)
+            elif key!='wasm42':
                 assert any(r['model']==key and digest(source) in r.values() for r in contract)
         keep(source,'cifar-'+path.split('/')[-1]+'.txt')
         offset=meta['models']['wasm42']['offset'] if key=='py42' else len(stream)
         meta['models'][key]={'path':path,'sha':digest(source),'offset':offset,'size':len(weights),
                              'total':int(record['deployed_bytes']),'correct':n,'prediction':digest(pred)}
+        if key in TEXTURE:meta['models'][key]['texture']=True
         if key=='py42':
             assert weights==stream[offset:offset+len(weights)]
             assert digest(pred)==meta['models']['wasm42']['prediction']

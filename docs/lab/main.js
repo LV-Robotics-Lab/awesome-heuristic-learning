@@ -1,7 +1,7 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
 import {sceneMenu} from './envpool/controls.js?v=stand';
 import {original} from './upstream.js';
-import {Runner} from './runner.js';
+import {Runner} from './runner.js?v=texture';
 import {annotations} from './inspect.js?v=episode';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -458,7 +458,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'prefix':'elbow'));
+      const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'texture':'elbow'));
       if(ticket!==session)return;
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}

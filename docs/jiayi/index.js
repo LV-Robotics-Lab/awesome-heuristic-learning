@@ -60,7 +60,7 @@ function studies(){
   const part2=[
     [src(t('Pen spinning','转笔'),'bnn','unitree/365b.py'),t('Choose a starting phase from a reading at release or use one fixed phase on every drop.','可以在松笔时读取一次笔的状态来选相位，也能给所有初始条件固定同一个相位。'),run(t('Run','运行'),'pen')+' · '+link('48 '+t('phases','相位'),'../essay/#phase-sweep')+' · '+link(t('Grips','握法'),'#grips')],
     [src(t('Go 6.2','围棋 6.2'),'bnn','go/6.2/start/solution.h')+' · '+src('6.3','bnn','go/6.3/selected/solution.h'),t('Choose a starter or a final player from either release. Play as Black or White, or let the program play both sides. The 6.3 final player won 75% against Pachi 500.','6.2 和 6.3 都能选择初版或终版，自弈到终局或任选黑白对弈。75% 是 6.3 终版对 Pachi 500 的胜率。'),run(t('Play','对弈'),'go63')+' · '+run(t('Self-play','自弈'),'go')],
-    [src('CIFAR-100','bnn','cifar100/no-imports/README.md'),t('Four entries from the essay run here. The repository also contains a Python twin of the 42-rule program, an x86 interpreter and an 812-rule classifier.','可运行文中主表的四版。另有仓库里的 42 条规则 Python 版、x86 前缀解释器和 812 条规则版。'),run(t('Run','运行'),'cifar100')+' · '+link(t('All eight','主表八版'),'#vision')],
+    [src('CIFAR-100','bnn','cifar100/no-imports/README.md'),t('Run six programs from the essay and five more from the repository. Compare two ways to choose texture features on the same photograph.','可运行主表中的六版及仓库中的另外五版。在同一张照片上比较两种纹理取样方法。'),run(t('Run','运行'),'cifar100')+' · '+link(t('All eight','主表八版'),'#vision')],
     [src('ImageNet','bnn','imagenet/evaluate.py'),t('Versions 6.2 and 6.3 extract image features, pool them and score labels. See the training code and evaluation protocol.','6.2 与 6.3 提取并汇聚图像特征，为类别评分。可查训练代码与评测设置。'),notes(t('Sources','资料'),'imagenet')],
     [src(t('Transfer tests','跨任务验证'),'bnn','four-cv-tasks/scores.csv'),t('Fashion-MNIST, Omniglot, CamVid and NYU Depth V2 compare features with a convolutional network.','在 Fashion-MNIST、Omniglot、CamVid 和 NYU Depth V2 上与卷积网络比较。'),link(t('Files','文件'),fileRoute('four-cv-tasks/'))],
     [src('EnvPool','bnn','env/README.md'),t('The Atari and MuJoCo suites use a later set of policies. The scores below keep their evaluation settings separate.','Atari 与 MuJoCo 使用了后续版本的策略，下方分别列出了测试设置。'),link('MuJoCo','#controls')+' · '+link('Atari','#atari')]
@@ -173,7 +173,7 @@ function arcade(){
 
 function vision(){
   const {refs,programs}=S.article;
-  const runKeys=['py17','wasm42','py167','cooccur'];
+  const runKeys=['py17','wasm42','py167','cooccur','pairs256','pairs1024'];
   const rows=programs.map(([key,bytes,val,test,j])=>[
     link(key,refs[j]),bytes.toLocaleString('en-US'),val,test,runKeys.includes(key)?run(t('Run','运行'),'cifar100','model='+key):link(t('Report','原表'),refs[key==='photos'?6:4])
   ]);
@@ -184,6 +184,10 @@ function vision(){
     table([t('Code','源码'),t('Bytes','字节'),t('Validation','验证集'),t('Test','测试集'),t('Explore','查看')],rows,'numbers')+
     p(t('Rows use the authors’ published scores. Browser versions were checked on all 10,000 test images. Two 1,704-byte programs show the effect of encoding. ','表中数值来自作者的成绩文件。浏览器版本已逐张核对一万张测试图。比较两个同为 1,704 字节的程序，看看编码的影响。')+
       run('py42','cifar100','model=py42')+t(' shares 42 votes with Wasm. ',' 与 Wasm 共用 42 条投票规则。')+run('prefix1704','cifar100','model=prefix1704')+t(' reads 53 complete votes. Also try ',' 读取 53 条完整规则。还可试试 ')+run('py812','cifar100','model=py812')+t(' at 38.15%.','，准确率为 38.15%。')+' '+link(t('Test protocol','测试方法'),docs.replace('/lbg/','/cifar100/')),'muted')+
+    p(t('At 69,240 bytes, ','同为 69,240 字节，')+run('columns1024','cifar100','model=columns1024&example=11&rule=1024')+
+      t(' predicts crocodile on a skunk, while ',' 把臭鼬认作鳄鱼，')+run('pairs1024','cifar100','model=pairs1024&example=11&rule=1024')+
+      t(' gets it right. Their test accuracies are 52.25% and 56.96%. Repeat at 21,192 bytes with ',' 认对了。两者测试准确率分别为 52.25% 和 56.96%。也可比较同为 21,192 字节的 ')+
+      run('columns256','cifar100','model=columns256&example=11&rule=256')+' · '+run('pairs256','cifar100','model=pairs256&example=11&rule=256')+t('.','。'))+
     '<details><summary>'+t('All 23 links from this section','查看这一节中的全部 23 处链接')+'</summary>'+
     p(t('Repeated links keep the reading order. The two pairs models share a file. The papers on neural networks provide comparisons.','链接按文中顺序排列，保留重复引用。两个 pairs 版本共用一份文件。神经网络论文是比较基线。'),'muted')+
     '<ol>'+links.map((title,i)=>'<li>'+link(title,refs[i])+'</li>').join('')+'</ol></details>';
