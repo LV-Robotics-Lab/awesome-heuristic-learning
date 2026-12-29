@@ -74,3 +74,4 @@ if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as tmp:
         build(args.wasi_sdk.resolve()/'bin/clang', args.mujoco, args.libccd, Path(tmp))
     model(OUT.parents[1]/'envpool/cheetah.xml.txt', 'cheetah.bin')
+    model(OUT.parents[1]/'ant/scene.xml.txt', 'ant.bin')

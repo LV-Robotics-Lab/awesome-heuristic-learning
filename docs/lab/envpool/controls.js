@@ -5,6 +5,21 @@ export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
   const scene=id==='ant'?(key==='gait'?'gait':'ant'):key==='cheetah'||Object.hasOwn(configs,key)?key:'double';
   const cpg=scene==='cheetah'&&search.get('policy')==='cpg';
+  // Numbers refer to log lines. Records 2 and 12 repeat 1 and 10.
+  const history=[
+    [1, t('Rhythm','节律'),t('Eight joint angles feed a single wave per joint. The robot has no way to correct a turn.','每个关节按单一波形跟踪目标角。机器人可以修正角度误差，偏航时还不会转向。')],
+    [3, t('Yaw','航向'),t('The first steering rule changes hip targets when the torso turns. Choose gait 1 to remove that feedback.','首次加入航向修正，身体转动会改变髋角目标。切换到步态 1 可去掉这项反馈。')],
+    [4, t('Tuning','调参'),t('This grid search changed the timing, stride and joint gains while retaining the heading correction.','网格搜索调整了步频、步幅和关节增益，保留航向修正。')],
+    [5, t('Stride','步幅'),t('A second search adjusted the stride and the response to joint angle errors.','再次搜索步态参数，改变步幅和对关节误差的响应。')],
+    [6, t('Turn rate','转速'),t('The hips now respond to turn rate as well as heading. Compare gait 5 on the same start.','髋关节开始同时响应转向角速度和航向角。可在相同起点对比步态 5。')],
+    [7, t('Search','搜索'),t('A narrower search retuned the same nine coefficients. The robot observes the same quantities as in gait 6.','缩小搜索范围，重新调整九个系数。观测量与步态 6 相同。')],
+    [8, t('Search','搜索'),t('This is the last single-frequency gait. Switch to 9 and 10 to add higher harmonics.','最后一组单频步态。切换到步态 9 和 10，观察加入高次谐波的效果。')],
+    [9, t('2 waves','双频'),t('A second wave runs at twice the stride frequency, changing how the foot lifts and lands.','加入二倍频波形，改变每步抬脚和落地的动作。')],
+    [10,t('3 waves','三频'),t('Three harmonics set the path of each leg. Heading and turn rate steer the robot. Choose MPC to test corrections before committing a step.','每条腿的目标由三种频率合成，航向角和转速控制转向。切换到 MPC 可观察迈步前的试走。')],
+    [11,t('CEM','交叉熵'),t('This candidate came from a cross-entropy search. It scored below gait 10 on the five resets.','交叉熵搜索选出的一组候选参数，在五个起点上的平均成绩低于步态 10。')]
+  ];
+  const picked=history.find(([n])=>search.get('policy')==='gait-'+n)??history.find(([n])=>n===10);
+  const trial=picked[0];
   const labels={
     humanoid:t('Humanoid','人形奔跑'),stand:t('Stand up','起身站稳'),
     double:t('Double pendulum','双倒立摆'),pole:t('Single pendulum','单倒立摆'),
@@ -17,10 +32,9 @@ export function sceneMenu(id,search,t,svg){
       '观察机器人如何卷身、蹬腿，再交替支撑。结束时躯干要高于 1.05 米且保持直立。256 局站立判定全部一致，1 局累计奖励与原表相差约 0.000031。'),
     humanoid:t('The runner uses its height, tilt and joint motion to balance each stride. Try seed 60040211 to see it fall. Orange marks the right limbs and five-metre intervals.',
       '机器人读取高度、躯干朝向和关节运动来保持平衡。选择种子 60040211 可观察摔倒。橙色标出右侧肢体，跑道上每隔 5 米有一道橙线。'),
-    ant:t('Each step tests 96 plans. All 5,000 choices matched Python on identical inputs. Independent simulations diverge, first at step 86 on reset 1.',
-      '每步试走 96 个方案。相同观测下 5,000 次选择都与 Python 一致。独立仿真时轨迹有差异，第一局从第 86 步起选出不同方案。'),
-    gait:t('The early gait reads the robot’s posture at every step. Choose MPC to run the later controller with planning.',
-      '早期步态每一步都会读取机器人的姿态。切到 MPC 可对比后来加入规划的版本。'),
+    ant:t('Every 50 ms Ant tests 96 plans, takes the first step of the best one and looks again. Chrome matched every action and return across five independent runs.',
+      '每 50 毫秒试走 96 个方案，只执行最佳方案的第一步，再重新观测。浏览器独立跑完五局，每步动作和累计得分都与原程序一致。'),
+    gait:t('Reconstructed from the recorded parameters. ','按作者记录的参数重建。')+picked[2],
     reach:t('The arm has one second to reach the orange target. Change the seed to move the goal and reset both joints.','机械臂有一秒时间靠近橙色目标。切换种子，改变目标和两个关节的初始状态。'),
     swim:t('Three links swim in a viscous fluid. Watch how the last 35 actions change as the 1,000-step limit approaches.','三段连杆在黏性流体中游动。观察临近第 1,000 步时，最后 35 步的动作如何变化。'),
     pole:t('The cart must keep the pole within 0.2 radians of vertical for 1,000 steps. Pushing it changes the test.','小车要在 1,000 步内把倾角控制在 0.2 弧度以内。推车会改变测试条件。'),
@@ -30,8 +44,10 @@ export function sceneMenu(id,search,t,svg){
   const selector='<label class="pool-scene"><select aria-label="'+t('MuJoCo environment','MuJoCo 环境')+'">'+
     '<optgroup label="EnvPool 1.4.0">'+['humanoid','stand','double','pole','reach','swim'].map(opt).join('')+'</optgroup>'+
     '<optgroup label="'+t('Compare policies','对比策略')+'">'+opt('ant')+opt('cheetah')+'</optgroup></select>'+svg('down')+'</label>';
-  const policies=id==='ant'?[['ant','MPC'],['gait',t('Gait','步态')]]:scene==='cheetah'?[['gallop',t('Gallop','奔跑')],['cpg','PD–CPG']]:null;
-  const active=id==='ant'?scene:cpg?'cpg':'gallop';
+  const gaitId=n=>n===10?'gait':'gait-'+n;
+  const policies=id==='ant'?[['ant','MPC'],...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
+    scene==='cheetah'?[['gallop',t('Gallop','奔跑')],['cpg','PD–CPG']]:null;
+  const active=id==='ant'?(scene==='gait'?gaitId(trial):scene):cpg?'cpg':'gallop';
   const policy=policies?'<label class="pool-policy"><select aria-label="'+t('Controller','控制器')+'">'+policies.map(([value,title])=>
     '<option value="'+value+'"'+(value===active?' selected':'')+'>'+title+'</option>').join('')+'</select>'+svg('down')+'</label>':'';
   const first=scene==='cheetah'?100:START;
@@ -45,5 +61,5 @@ export function sceneMenu(id,search,t,svg){
     [1,2,3,4,5].map(i=>'<option value="'+i+'"'+(i===reset?' selected':'')+'>'+i+'</option>').join('')+
     '</select>'+svg('down')+'</label>';
   const head=selector+policy+(id==='ant'?episode:seeds+push);
-  return {scene,head,cpg,note:notes[scene]};
+  return {scene,head,cpg,trial,note:notes[scene]};
 }

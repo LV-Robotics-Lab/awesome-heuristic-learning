@@ -1,8 +1,8 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
-import {sceneMenu} from './envpool/controls.js?v=stride';
+import {sceneMenu} from './envpool/controls.js?v=joint';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=texture';
-import {annotations} from './inspect.js?v=episode';
+import {annotations} from './inspect.js?v=joint';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -181,7 +181,7 @@ function choose(id,scroll=false,restore=null){
   const pool=id==='envpool'||id==='ant'?sceneMenu(id,search,tr,svg):null;
   const options=id==='fivedemos'?tableOptions(search):undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
-  const rawKind=options?.variant?tr('Base','底本'):(id==='envpool'||pool?.scene==='gait')?tr('Excerpt','原文节选'):tr('Original','原始代码');
+  const rawKind=options?.variant?tr('Base','底本'):pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head">'+(go?'':pool?.head||'<strong>'+cfg[2]+'</strong>')+
@@ -198,10 +198,10 @@ function choose(id,scroll=false,restore=null){
       '<option value="standard">'+tr('16 mm · Original grip','16 mm · 原始抓握')+'</option>'+
       '<option value="wide">'+tr('17.6 mm · Original grip','17.6 mm · 原始抓握')+'</option>'+
       '<option value="adjusted">'+tr('17.6 mm · Adjusted grip','17.6 mm · 调整抓握')+'</option></select>'+svg('down')+'</label>':'')+
-    (id==='envpool'?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (pool&&pool.scene!=='ant'?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
-    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(id==='ant'?(pool.scene==='gait'?tr('Gait','步态'):tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
+    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
     '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="guide">'+tr('Explain','讲解')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
     '<div class="scrollcode"><div class="guide-text" hidden></div><div class="listing"></div><pre class="compact" hidden></pre></div>'+
     '<div class="watch"><span></span><output></output><button class="hint">'+tr('Select a line to explain','点击代码查看注释')+'</button></div></div>'+
@@ -251,7 +251,7 @@ function choose(id,scroll=false,restore=null){
     const done=last?.done;
     toggle.innerHTML=(playing&&!done?svg('pause'):svg('play'))+'<span>'+(done?tr('Replay','再来一次'):playing?tr('Pause','暂停'):tr('Run','运行'))+'</span>';
     step.disabled=!!done||!ready;
-    if(id==='envpool')q('.pool-finish').hidden=!!done;
+    if(q('.pool-finish'))q('.pool-finish').hidden=!!done;
     step.title=step.ariaLabel=tr('Advance one line','执行下一行');
     reset.title=reset.ariaLabel=tr('Reset experiment','重置实验');
     status.textContent=done?tr('Finished','已结束'):!playing?tr('Paused','已暂停'):slider.value==='trace'?tr('Line by line','逐行慢放'):tr('Running','运行中');
@@ -442,7 +442,7 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       const studio=import('./studio.js?v=stride');
-      worker=new Worker(new URL('./worker.js?v=stride',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=joint',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -460,7 +460,7 @@ function choose(id,scroll=false,restore=null){
           busy=false;paint(s);
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg,trial:pool.trial}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'texture':id==='classic'?'contact':'elbow'));
       if(ticket!==session)return;
@@ -541,7 +541,8 @@ function choose(id,scroll=false,restore=null){
       url.hash=next;
       if(control==='ant'||control==='double')url.searchParams.delete('control');
       else url.searchParams.set('control',control);
-      if(control==='cheetah'&&method==='cpg')url.searchParams.set('policy','cpg');
+      if(control==='gait'&&method?.startsWith('gait-'))url.searchParams.set('policy',method);
+      else if(control==='cheetah'&&method==='cpg')url.searchParams.set('policy','cpg');
       else url.searchParams.delete('policy');
       if(next==='ant'||(control==='cheetah')!==(pool.scene==='cheetah'))url.searchParams.delete('seed');
       if(next!=='ant')url.searchParams.delete('episode');
@@ -553,7 +554,7 @@ function choose(id,scroll=false,restore=null){
       if(expanded)q('.enlarge').click();
     }
     picker.onchange=()=>changePool(picker.value);
-    if(policy)policy.onchange=()=>changePool(id==='ant'?policy.value:picker.value,policy.value);
+    if(policy)policy.onchange=()=>changePool(id==='ant'?(policy.value==='ant'?'ant':'gait'):picker.value,policy.value);
     if(seeds)seeds.onchange=()=>{
       const url=new URL(location.href);url.searchParams.set(id==='ant'?'episode':'seed',seeds.value);
       history.replaceState(null,'',url);

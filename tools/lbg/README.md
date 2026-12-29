@@ -98,31 +98,68 @@ The Montezuma program plays 86 macros from one initial state. The RAM policies g
 
 ### Ant planning
 
-[Run the adaptive controller](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ant) · [Compare the earlier gait](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait#ant) · [Original Python](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant.py#L345-L590)
+[Run MPC](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ant) · [Try the three-harmonic gait](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait#ant) · [Original controller](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant.py#L345-L590) · [Verification](ant-verification.json)
 
-At each action, the [browser controller](../../docs/lab/ant/mpc.js) proposes a gait from body orientation, joint angles and velocities. It tries the remaining plan from the previous step and 95 adjustments, always perturbing the best plan so far. Each trial simulates ten actions in a separate MuJoCo state. The main simulation executes only the first action, for 50 ms. This takes 4,800 planning steps and five environment steps per decision, so the browser may run slower than real time.
+Every 50 ms the [controller](../../docs/lab/ant/mpc.js) reads the body orientation, joint angles and velocities. It imagines ten actions with the remaining plan from the last step. Then it tries 95 changes, always starting from the best plan so far. Only the first command of the winning plan moves the robot. This costs 4,800 planning steps per real decision, so the browser can run slower than real time.
 
-The selector indexes five resets of one EnvPool 1.1.1 environment seeded with 0. Each [reset](../../docs/lab/ant/starts.js) contains 15 positions and 14 velocities. The browser generates its own actions and observations. Both worlds use the original XML and MuJoCo 3.15.0. The test below separates two questions.
+**Independent simulations.** Chrome and Python start at the same [five resets](../../docs/lab/ant/starts.js) from a single EnvPool 1.1.1 environment seeded with 0. Each reset contains 15 positions and 14 velocities. The browser computes its own observations, actions, contacts and rewards. The [worker](../../docs/lab/ant/experiment.js) advances a [MuJoCo 3.6.0 world](../mj36/) and tests plans in a separate MuJoCo 3.15.0 world. This mirrors the physics embedded in the EnvPool wheel and the planning library used by Python.
 
-[Compare all five runs](ant-verification.json). When given the same 5,000 observations as the Python controller, Chrome 159 chose the same winning plan on every turn. The maximum absolute error was below 2.23 × 10⁻¹⁶ for 40,000 motor commands and 3.57 × 10⁻¹¹ for 480,000 candidate scores. The [NumPy sampler](../../docs/lab/ant/normal.js) reproduced 7,600,000 normal draws within 8.89 × 10⁻¹⁶.
+The MPC tests compare all 27 controller inputs, the winning proposal, all eight applied commands, torso x and y and cumulative reward on every step. All matched across the 5,000 decisions. The mean, minimum and maximum agree with [the article](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/learning-beyond-gradient.en.md#ant-default-mpc-policy) at its reported precision.
 
-With each controller driving its own simulation, small numerical differences accumulate. All five runs completed 1,000 actions. The following steps are counted from one.
+| Reset | Original Python | Chrome | Matched steps |
+| ---: | ---: | ---: | ---: |
+| 1 | 6,146.208 | 6,146.208 | 1,000 |
+| 2 | 5,982.507 | 5,982.507 | 1,000 |
+| 3 | 6,028.890 | 6,028.890 | 1,000 |
+| 4 | 5,776.805 | 5,776.805 | 1,000 |
+| 5 | 6,093.194 | 6,093.194 | 1,000 |
+| **Mean** | **6,005.521** | **6,005.521** | |
 
-| Reset | Python return | Chrome return | First different cumulative return | First different choice |
-| ---: | ---: | ---: | ---: | ---: |
-| 1 | 6,146.208 | 6,151.010 | 72 | 86 |
-| 2 | 5,982.507 | 5,984.212 | 64 | 96 |
-| 3 | 6,028.890 | 6,080.964 | 90 | 132 |
-| 4 | 5,776.805 | 5,939.650 | 66 | 126 |
-| 5 | 6,093.194 | 6,024.300 | 69 | 107 |
-| Mean | 6,005.521 | 6,036.027 | | |
+**Same-input check.** A separate test supplies Python observations to an isolated browser planner. All 40,000 motor values and 5,000 choices matched. Floating-point differences remain inside the search. The absolute error was below 10⁻⁹ over 480,000 candidate scores. The [sampler](../../docs/lab/ant/normal.js) reproduced 7,600,000 normal draws within 8.89 × 10⁻¹⁶.
 
-Use the Python environment above and Node 22 with Playwright and Chrome. Start the preview server in a separate terminal with `node tools/preview.mjs 4198`. The fixture stays outside the site. For the one-episode check omit `--episodes 5` and set `EPISODES=1`.
+#### What changed before planning?
+
+Compare [trial 1](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-1#ant) with [trial 3](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-3#ant) on the same reset. The joint tracking and rhythm are identical. The only new effect is steering from torso heading. The five-episode mean rises from 2,291.876 to 2,718.114. The controller later learns to respond to turn rate and adds harmonics to the leg motion. Search can also produce a worse candidate, as in trial 11.
+
+The [trial log](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant_trials.jsonl#L1-L12) records coefficients, final scores and distances. It omits historical executables and step traces. We reconstructed the early rule in [Python](gait.py) and [JavaScript](../../docs/lab/ant/rhythm.js) using the logged coefficients and the published joint order. One normalization converts torso orientation to a heading. The phase accumulates without wrapping and the bias enters the wave sum first. These details affect rounding during contact. The later MPC program retains its own published normalization and timing.
+
+| Log line | Rule | Parameters | Mean over five resets |
+| --- | --- | ---: | ---: |
+| [1](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-1#ant) | Joint tracking | 7 | 2,291.876 |
+| [3](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-3#ant) | Heading correction | 9 | 2,718.114 |
+| [4](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-4#ant) | Grid search | 9 | 2,857.850 |
+| [5](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-5#ant) | Local search | 9 | 2,905.011 |
+| [6](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-6#ant) | Turn rate feedback | 9 | 2,950.668 |
+| [7](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-7#ant) | Refined gains | 9 | 3,013.762 |
+| [8](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-8#ant) | Refined timing | 9 | 3,025.078 |
+| [9](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-9#ant) | Two harmonics | 13 | 3,129.324 |
+| [10](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait#ant) | Three harmonics | 17 | 3,161.956 |
+| [11](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=gait&policy=gait-11#ant) | Cross-entropy search | 17 | 3,123.637 |
+
+Lines 2 and 12 repeat lines 1 and 10. The [browser data](../../docs/lab/ant/parameters.js) includes only trial names and parameters. Both implementations match all 50 published returns and final x coordinates exactly. They agree with each other step by step for all 50,000 decisions. The stepwise comparison uses our Python reconstruction as its reference. Only the endpoints can be checked directly against the historical records.
+
+#### Run the checks
+
+Use the Python environment above and Node 22 with Playwright and Chrome. Start `node tools/preview.mjs 4198` in another terminal. Keep the temporary reference trajectories outside the site.
 
 ```sh
-/tmp/lbg/bin/python tools/lbg/ant-native.py ../learning-beyond-gradients /tmp/ant-eval --episodes 5 --noise
-EPISODES=1,2,3,4,5 node tools/lbg/ant-check.mjs /tmp/ant-eval
+set -e
+lbg=../learning-beyond-gradients
+py=/tmp/lbg/bin/python
+work=$(mktemp -d)
+export EPISODES=1,2,3,4,5
+"$py" tools/lbg/gait.py "$lbg"
+"$py" tools/lbg/ant-native.py "$lbg" "$work/mpc" --episodes 5 --noise
+node tools/lbg/ant-check.mjs "$work/mpc" > "$work/mpc.log"
+for trial in 1 3 4 5 6 7 8 9 10 11
+do
+  "$py" tools/lbg/ant-native.py "$lbg" "$work/$trial" --episodes 5 --gait "$trial"
+  TRIAL=$trial STRATEGY=gait node tools/lbg/ant-check.mjs "$work/$trial" >> "$work/gaits.log"
+done
+"$py" tools/lbg/ant-report.py "$lbg" "$work/mpc.log" "$work/gaits.log"
 ```
+
+To run just one mode, pass `MODE=closed` or `MODE=matched` to the Node command. To test another host, pass the gallery URL as a second argument. Chrome version and the exact measured errors are part of the report.
 
 ### Beating Neural Nets with Code
 

@@ -1,0 +1,300 @@
+{
+  "reference": "e95d4ab2b841a7b1eec80c48d42be0c1657407fc",
+  "root": "164517766511145820009721750730625900042",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.6.0",
+    "mujoco": "4.2.0"
+  },
+  "successes": 24980,
+  "episodes": 25000,
+  "task_counts_match": true,
+  "source_files_match": 22,
+  "manifest": {
+    "same_bytes": false,
+    "published": "4bf1ae05c6057e0788d9fe3573cc11bbddbf56f7c9c0d2dd3e6a9a6f8f9940d0",
+    "local": "7652d23277890492e1e7ba6bf75cdcbb8ef51e75dbee8f9ccdd2d4c4e1ddc703"
+  },
+  "results": {
+    "same_bytes": false,
+    "published": "1143eb85fd505a45de660f2b85e625a3d2a1336c8e579b698e0ac262f887f39f",
+    "local": "c1a2d1c82c9b9498cf9c0a2b7a1614a52f561a07d0053e433fbb2e55586506ad"
+  },
+  "by_task": {
+    "jepa": {
+      "successes": 4995,
+      "n": 5000,
+      "errors": {
+        "joint6": 3,
+        "no lift": 5,
+        "one hand": 3,
+        "orientation": 5,
+        "position": 5,
+        "arm collision": 2,
+        "arm0_2:arm1_2": 1,
+        "arm1_2:arm0_2": 1,
+        "not withdrawn": 3,
+        "w0:w1": 1,
+        "w1:w0": 1
+      },
+      "lower_bound_delta": -5.551115123125783e-16
+    },
+    "cube": {
+      "successes": 5000,
+      "n": 5000,
+      "errors": {},
+      "lower_bound_delta": 0.0
+    },
+    "marker": {
+      "successes": 4999,
+      "n": 5000,
+      "errors": {
+        "joint6": 1,
+        "no lift": 1,
+        "orientation": 1,
+        "position": 1
+      },
+      "lower_bound_delta": 0.0
+    },
+    "buds": {
+      "successes": 4999,
+      "n": 5000,
+      "errors": {
+        "hinge": 1,
+        "joint6": 1,
+        "no lid contact": 1,
+        "position": 1
+      },
+      "lower_bound_delta": 0.0
+    },
+    "push": {
+      "successes": 4987,
+      "n": 5000,
+      "errors": {
+        "joint6": 6,
+        "no lift": 8,
+        "one hand": 6,
+        "orientation": 8,
+        "position": 8,
+        "timeout": 5,
+        "missed push": 1,
+        "arm collision": 2,
+        "arm0_2:arm1_2": 2,
+        "arm1_2:arm0_2": 2,
+        "not withdrawn": 3
+      },
+      "lower_bound_delta": -1.1102230246251565e-16
+    }
+  },
+  "local_failures": [
+    {
+      "task": "push",
+      "trial": 9,
+      "errors": [
+        "joint6",
+        "no lift",
+        "one hand",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "jepa",
+      "trial": 351,
+      "errors": [
+        "joint6",
+        "no lift",
+        "one hand",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "marker",
+      "trial": 549,
+      "errors": [
+        "joint6",
+        "no lift",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 905,
+      "errors": [
+        "timeout"
+      ]
+    },
+    {
+      "task": "jepa",
+      "trial": 1256,
+      "errors": [
+        "arm collision",
+        "arm0_2:arm1_2",
+        "arm1_2:arm0_2",
+        "no lift",
+        "not withdrawn",
+        "one hand",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "jepa",
+      "trial": 1257,
+      "errors": [
+        "joint6",
+        "no lift",
+        "not withdrawn",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 1489,
+      "errors": [
+        "timeout"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 2139,
+      "errors": [
+        "timeout"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 2391,
+      "errors": [
+        "timeout"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 2562,
+      "errors": [
+        "timeout"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 2590,
+      "errors": [
+        "joint6",
+        "no lift",
+        "one hand",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "buds",
+      "trial": 2632,
+      "errors": [
+        "hinge",
+        "joint6",
+        "no lid contact",
+        "position"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 2831,
+      "errors": [
+        "joint6",
+        "no lift",
+        "one hand",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 2875,
+      "errors": [
+        "joint6",
+        "missed push",
+        "no lift",
+        "one hand",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 3290,
+      "errors": [
+        "arm collision",
+        "arm0_2:arm1_2",
+        "arm1_2:arm0_2",
+        "no lift",
+        "not withdrawn",
+        "one hand",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "jepa",
+      "trial": 3753,
+      "errors": [
+        "joint6",
+        "no lift",
+        "not withdrawn",
+        "one hand",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 4003,
+      "errors": [
+        "joint6",
+        "no lift",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "jepa",
+      "trial": 4048,
+      "errors": [
+        "arm collision",
+        "no lift",
+        "orientation",
+        "position",
+        "w0:w1",
+        "w1:w0"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 4444,
+      "errors": [
+        "joint6",
+        "no lift",
+        "not withdrawn",
+        "one hand",
+        "orientation",
+        "position"
+      ]
+    },
+    {
+      "task": "push",
+      "trial": 4787,
+      "errors": [
+        "arm collision",
+        "arm0_2:arm1_2",
+        "arm1_2:arm0_2",
+        "no lift",
+        "not withdrawn",
+        "orientation",
+        "position"
+      ]
+    }
+  ]
+}

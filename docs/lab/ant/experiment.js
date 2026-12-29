@@ -1,7 +1,7 @@
 // Default adaptive planner and the early rhythmic gait share identical resets,
 // dynamics, rewards, camera and termination conditions. Only the policy changes.
 import {starts} from './starts.js';
-import {makePlanner,observe,step} from './mpc.js';
+import {makePlanner,observe,step} from './mpc.js?v=joint';
 
 const lines=[
   'obs = read_ant(d)',
@@ -55,15 +55,15 @@ function explain(t){
 export function runAnt({mj,model,data,zh,dt,options,early}){
   const t=(a,b)=>zh?b:a;
   const mpc=options?.scene!=='gait';
-  const controller=mpc?makePlanner(mj,model):null;
+  const controller=mpc?makePlanner(mj,model,data.math):null;
   let count,total,world,winner,episode=1;
   function reset(i=episode){
     episode=Number.isInteger(i)&&i>=1&&i<=5?i:1;
     const start=starts[episode-1];
-    mj.mj_resetData(model,data);
+    data.reset();
     data.qpos.set(start.slice(0,15));data.qvel.set(start.slice(15));
-    mj.mj_forward(model,data);
-    controller?.reset();early.reset();
+    data.forward();
+    controller?.reset();early?.reset();
     count=total=0;winner=null;world={vx:data.qvel[0]};
   }
   function* tick(){
@@ -86,8 +86,8 @@ export function runAnt({mj,model,data,zh,dt,options,early}){
       yield {line:7,value:controller.phase.toFixed(4)+' rad'};
       action=controller.act();
       yield {line:8,value:'u[0] = '+action[0].toFixed(4)};
-    } else action=yield* early.rhythm();
-    world=step(mj,model,data,action);
+    } else action=yield* early.run();
+    world=step(data,action);
     total+=world.reward;count++;
     yield {line:mpc?9:8,value:mpc?'r = '+world.reward.toFixed(4):data.time.toFixed(2)+' s'};
     return count>=1000||!world.healthy;
@@ -97,9 +97,9 @@ export function runAnt({mj,model,data,zh,dt,options,early}){
       [t('Return','累计奖励'),total.toFixed(2)]];
   }
   reset();
-  return {model,data,dt,tick,reset,readout,detail:()=>({ant:{episode,count,total,winner,vx:world.vx,x:data.xpos[3],u:data.ctrl.slice()}}),
+  return {model,data,dt,tick,reset,readout,detail:()=>({ant:{episode,count,total,winner,vx:world.vx,x:data.xpos[3],y:data.xpos[4],obs:observe(data),u:data.ctrl.slice()}}),
     camera:{target:[0,0,.42],eye:[1.45,-3.4,2.05],follow:true},
     ...mpc?{lines,guide:explain(t),sourceSpec:spec,limitAdvance:true,
       source:'https://github.com/'+spec.repo+'/blob/'+spec.sha+'/'+spec.path+'#L345-L590'}
-    :{lines:early.lines,raw:early.raw,source:early.source}};
+    :{lines:early.lines,guide:early.guide,raw:early.raw,source:early.source}};
 }

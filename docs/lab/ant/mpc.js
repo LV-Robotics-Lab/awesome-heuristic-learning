@@ -1,24 +1,27 @@
 // Ant-v5, MpcResidualAntAgent, default configuration in the pinned experiment.
-// One shared model and separate MuJoCo data for the world and imagined rollouts.
+// The source runs a separate MuJoCo model for the 96 imagined rollouts.
+// Only the chosen action crosses into the EnvPool dynamics instance.
 import {noise} from './normal.js';
 const clip=(v,b=1)=>Math.max(-b,Math.min(b,v));
 const tau=2*Math.PI;
 const advance=v=>Math.max(.62,Math.min(.72,.660934259732249-.02*(v-5.8)));
 const kp=.8108143632989734;
 const hipSign=[-1,1,1,-1],ankleSign=[1,1,-1,-1];
-function normalize(q,i){
-  const n=Math.sqrt(q[i]*q[i]+q[i+1]*q[i+1]+q[i+2]*q[i+2]+q[i+3]*q[i+3])+1e-12;
+export function normalize(q,i){
+  // NumPy 1.26.4's four-element dot product reduces its two lanes last.
+  const even=q[i]*q[i]+q[i+2]*q[i+2],odd=q[i+1]*q[i+1]+q[i+3]*q[i+3];
+  const n=Math.sqrt(even+odd)+1e-12;
   for(let k=i;k<i+4;k++)q[k]/=n;
 }
 // Match the Python view: in-place normalization also changes subsequent steps.
-function attitude(q,i,out){
+function attitude(q,i,out,math=Math){
   normalize(q,i);
   const w=q[i],x=q[i+1],y=q[i+2],z=q[i+3];
-  out[0]=Math.atan2(2*(w*x+y*z),1-2*(x*x+y*y));
-  out[1]=Math.asin(clip(2*(w*y-z*x)));
-  out[2]=Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z));
+  out[0]=math.atan2(2*(w*x+y*z),1-2*(x*x+y*y));
+  out[1]=math.asin(clip(2*(w*y-z*x)));
+  out[2]=math.atan2(2*(w*z+x*y),1-2*(y*y+z*z));
 }
-function rhythmic(phase,q,v,rpy,u){
+function rhythmic(phase,q,v,rpy,u,math=Math){
   const duty=Math.max(.60,Math.min(.67,.6355364206196007-.01*(v[0]-5.8)));
   const steer=-.12067720879887742*rpy[2]+.04418873596679619*v[5];
   const lateral=-.25536960225655303*rpy[0]+.023293075237761272*v[3];
@@ -28,11 +31,11 @@ function rhythmic(phase,q,v,rpy,u){
     const frac=((phase+(i%2)*Math.PI)%tau)/tau;
     const t=tau*(frac<duty?.5*frac/duty:.5+.5*(frac-duty)/(1-duty));
     const hip=.12217781430672398+(t<Math.PI?1.0479076970107701:1.0031777685985328)*(
-      .5705418365199333*Math.sin(t)+.10975404801587477*Math.sin(2*t+2.0862256065597453)
-        +.04827596673280693*Math.sin(3*t-.49944083263433436));
+      .5705418365199333*math.sin(t)+.10975404801587477*math.sin(2*t+2.0862256065597453)
+        +.04827596673280693*math.sin(3*t-.49944083263433436));
     const ankle=.36651046903486795+(t<Math.PI?.976603459922793:.9374473230114526)*(
-      .26587749767314783*Math.cos(t)-.003434817287963554*Math.cos(2*t+1.2927488104774438)
-        -.06968988354403895*Math.cos(3*t+1.5873441034476188));
+      .26587749767314783*math.cos(t)-.003434817287963554*math.cos(2*t+1.2927488104774438)
+        -.06968988354403895*math.cos(3*t+1.5873441034476188));
     const balance=ankleSign[i]*longitudinal-hipSign[i]*lateral;
     const j=7+(2*i+6)%8;
     u[2*i]=clip(kp*(hipSign[i]*hip+ankleSign[i]*steer-q[j]));
@@ -41,7 +44,7 @@ function rhythmic(phase,q,v,rpy,u){
   return duty;
 }
 
-export function makePlanner(mj,model){
+export function makePlanner(mj,model,math){
   const d=new mj.MjData(model);
   const base=new Float64Array(8),command=new Float64Array(8),obs=new Float64Array(27);
   const score=new Float64Array(96),plan=new Float64Array(80),rpy=new Float64Array(3);
@@ -58,8 +61,10 @@ export function makePlanner(mj,model){
   }
   function begin(input){
     obs.set(input);restore();
-    normalize(obs,1);attitude(obs,1,rpy);
-    duty=rhythmic(phase,d.qpos,d.qvel,rpy,base);
+    // Applied actions use the scalar angle routines. Imagined trajectories
+    // use JS math and a private MuJoCo 3.15.0 scratch world.
+    normalize(obs,1);attitude(obs,1,rpy,math);
+    duty=rhythmic(phase,d.qpos,d.qvel,rpy,base,math);
     best.set(plan);winner=0;
     return duty;
   }
@@ -132,10 +137,9 @@ export function observe(d){
   obs.set(d.qpos.subarray(2));obs.set(d.qvel,13);
   return obs;
 }
-export function step(mj,model,d,action){
+export function step(d,action){
   const x=d.xpos[3];d.ctrl.set(action);
-  for(let i=0;i<5;i++)mj.mj_step(model,d);
-  mj.mj_rnePostConstraint(model,d);
+  d.step(5);d.post();
   const vx=(d.xpos[3]-x)/.05;
   let effort=0,contact=0;
   for(const u of action)effort+=.5*u*u;

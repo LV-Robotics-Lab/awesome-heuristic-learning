@@ -17,6 +17,8 @@ These results apply to Gymnasium HalfCheetah-v5 seeds 100 through 104. The 256-s
 
 The browser gets [five initial states and 32 policy parameters](../../docs/lab/envpool/cheetah.json). It runs the [two controllers](../../docs/lab/envpool/cheetah.js) and integrates every substep. [browser.mjs](browser.mjs) computes fresh digests inside Chrome and separately runs the user interface to the end on all ten settings. Only the test process reads the reference digests and returns. Chrome 159 on Apple silicon matched all 240,000 numerical values.
 
+The same build advances the [Ant environment](../lbg/README.md#ant-planning). In Ant, a separate MuJoCo 3.15.0 instance also scores imagined steps for the planner. The phase functions in [trig.c](trig.c) use extended angle reduction for the unwrapped gait clock. [angle-fit.py](angle-fit.py) computes the tilt polynomial from the arctangent function alone. Run it with `mpmath` installed to verify the coefficients.
+
 ## Reproduce
 
 Use Python 3.12, Node with Playwright and Chrome, and the pinned [source tree](https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d). From the site repository root run

@@ -3,12 +3,13 @@
 import {verified} from '../../upstream.js';
 
 const assets={
-  engine:'8ba321e468e411e1ff0e59a08f8ba7dc1e1252e6f49cb53cd2700dc71842c9eb',
+  engine:'f8d94a26c8365350693a015f1017ac8495059b66f7e4557f4b416635095b9f8c',
+  ant:'3b9409d382ce7f22507721d43af74533e4434ba0f45629879792a3cbca2ea147',
   cheetah:'ede3f1d183fd959d53ae32a562664b3b17f1603b85da7b64d727ecbb82067c3f'
 };
 async function binary(key,signal){
   if(!Object.hasOwn(assets,key))throw Error('Unknown physics asset');
-  const res=await fetch(new URL('./'+key+'.bin',import.meta.url),{signal});
+  const res=await fetch(new URL('./'+key+'.bin?v='+assets[key].slice(0,10),import.meta.url),{signal});
   if(!res.ok)throw Error(key+' HTTP '+res.status);
   const bytes=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   return verified(bytes,assets[key]);
@@ -35,6 +36,7 @@ export function instantiate(wasm,model){
   return {
     qpos:view('qpos',e.nq()),qvel:view('qvel',e.nv()),ctrl:view('ctrl',e.nu()),
     xpos:view('xpos',3*e.nbody()),cfrc_ext:view('cfrc_ext',6*e.nbody()),
+    math:{sin:e.phase_sin,cos:e.phase_cos,asin:e.pitch_angle,atan2:e.tilt_angle},
     get time(){return e.time()},
     reset:e.reset,forward:e.forward,step:e.step,post:e.post
   };

@@ -10,92 +10,362 @@
       "mode": "matched",
       "winners": 1000,
       "actions": 8000,
-      "maxAction": 2.220446049250313e-16,
-      "maxObjective": 1.6562751170567935e-11
+      "maxAction": 0,
+      "maxObjective": 2.913225216616411e-11
     },
     {
       "episode": 2,
       "mode": "matched",
       "winners": 1000,
       "actions": 8000,
-      "maxAction": 2.220446049250313e-16,
-      "maxObjective": 2.4272139853565022e-11
+      "maxAction": 0,
+      "maxObjective": 2.6197710667474894e-11
     },
     {
       "episode": 3,
       "mode": "matched",
       "winners": 1000,
       "actions": 8000,
-      "maxAction": 2.220446049250313e-16,
-      "maxObjective": 3.1313618364947615e-11
+      "maxAction": 0,
+      "maxObjective": 2.4272139853565022e-11
     },
     {
       "episode": 4,
       "mode": "matched",
       "winners": 1000,
       "actions": 8000,
-      "maxAction": 2.220446049250313e-16,
-      "maxObjective": 2.4769519768597092e-11
+      "maxAction": 0,
+      "maxObjective": 2.582112301752204e-11
     },
     {
       "episode": 5,
       "mode": "matched",
       "winners": 1000,
       "actions": 8000,
-      "maxAction": 2.220446049250313e-16,
-      "maxObjective": 3.5640823625726625e-11
+      "maxAction": 0,
+      "maxObjective": 6.483702463810914e-11
     }
   ],
-  "independent": [
+  "closed": [
     {
       "episode": 1,
       "mode": "closed",
       "steps": 1000,
-      "firstScoreDifference": 72,
-      "firstWinnerDifference": 86,
+      "firstObservationDifference": null,
+      "firstActionDifference": null,
+      "firstPositionDifference": null,
+      "firstScoreDifference": null,
+      "firstWinnerDifference": null,
       "native": 6146.207719609141,
-      "browser": 6151.010125443339,
-      "x": 285.6557179115876
+      "browser": 6146.207719609141,
+      "x": 285.43363322275
     },
     {
       "episode": 2,
       "mode": "closed",
       "steps": 1000,
-      "firstScoreDifference": 64,
-      "firstWinnerDifference": 96,
+      "firstObservationDifference": null,
+      "firstActionDifference": null,
+      "firstPositionDifference": null,
+      "firstScoreDifference": null,
+      "firstWinnerDifference": null,
       "native": 5982.506501974538,
-      "browser": 5984.211912455037,
-      "x": 277.0558443595329
+      "browser": 5982.506501974538,
+      "x": 277.0879366118139
     },
     {
       "episode": 3,
       "mode": "closed",
       "steps": 1000,
-      "firstScoreDifference": 90,
-      "firstWinnerDifference": 132,
+      "firstObservationDifference": null,
+      "firstActionDifference": null,
+      "firstPositionDifference": null,
+      "firstScoreDifference": null,
+      "firstWinnerDifference": null,
       "native": 6028.890159189701,
-      "browser": 6080.963729918003,
-      "x": 281.90675011883474
+      "browser": 6028.890159189701,
+      "x": 279.22551359464177
     },
     {
       "episode": 4,
       "mode": "closed",
       "steps": 1000,
-      "firstScoreDifference": 66,
-      "firstWinnerDifference": 126,
+      "firstObservationDifference": null,
+      "firstActionDifference": null,
+      "firstPositionDifference": null,
+      "firstScoreDifference": null,
+      "firstWinnerDifference": null,
       "native": 5776.804535865784,
-      "browser": 5939.649861097336,
-      "x": 275.1019849381387
+      "browser": 5776.804535865784,
+      "x": 267.0837615652705
     },
     {
       "episode": 5,
       "mode": "closed",
       "steps": 1000,
-      "firstScoreDifference": 69,
-      "firstWinnerDifference": 107,
+      "firstObservationDifference": null,
+      "firstActionDifference": null,
+      "firstPositionDifference": null,
+      "firstScoreDifference": null,
+      "firstWinnerDifference": null,
       "native": 6093.194088846445,
-      "browser": 6024.299528747797,
-      "x": 279.5141897868614
+      "browser": 6093.194088846445,
+      "x": 282.73325880279583
     }
-  ]
+  ],
+  "gaits": [
+    {
+      "trial": 1,
+      "name": "ant_lr_cpgpd_v1",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        2578.3129842728376,
+        2753.7457103803754,
+        1662.8214440857992,
+        2141.5004519335926,
+        2322.997748077818
+      ],
+      "x": [
+        83.51732059361186,
+        92.32494715713125,
+        37.699672595887385,
+        61.61848477038506,
+        70.71765992354757
+      ]
+    },
+    {
+      "trial": 3,
+      "name": "ant_yawaxis_kyaw-0.15_v1",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        2723.456525146961,
+        2642.2828403869644,
+        2526.8535787388682,
+        2801.098921701312,
+        2896.8764183223248
+      ],
+      "x": [
+        90.82926440593944,
+        86.82605186429917,
+        80.96001989552137,
+        94.60679419421375,
+        99.43884353664431
+      ]
+    },
+    {
+      "trial": 4,
+      "name": "ant_yawaxis_grid_v2",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        2892.6836433410645,
+        2817.6604307368398,
+        2803.9142513871193,
+        2921.4624904990196,
+        2853.5316340997815
+      ],
+      "x": [
+        99.19063746321991,
+        95.48960220162793,
+        94.71553619230785,
+        100.56094351812419,
+        97.21165907077172
+      ]
+    },
+    {
+      "trial": 5,
+      "name": "ant_localgrid_1897_v1",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        3034.6407130360603,
+        2885.8829806642607,
+        2914.9824828207493,
+        2861.786825876683,
+        2827.762707300484
+      ],
+      "x": [
+        106.3703436829463,
+        99.01926734690123,
+        100.3464023748999,
+        97.68417836717222,
+        96.05131033461609
+      ]
+    },
+    {
+      "trial": 6,
+      "name": "ant_localrandom_6_v1",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        3083.167823255062,
+        2784.7509225215763,
+        2938.4797859331593,
+        2956.1985068060458,
+        2990.741072922945
+      ],
+      "x": [
+        109.0147014194697,
+        94.21320934802604,
+        101.74150487540233,
+        102.60196658437557,
+        104.38727051706316
+      ]
+    },
+    {
+      "trial": 7,
+      "name": "ant_localrandom_494_v1",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        3036.1670973300934,
+        3042.4448905289173,
+        2951.3980464860797,
+        3018.6636646781117,
+        3020.1345441676676
+      ],
+      "x": [
+        106.66674469627577,
+        107.00576710741801,
+        102.38534862708661,
+        105.72859908037788,
+        105.84407805825754
+      ]
+    },
+    {
+      "trial": 8,
+      "name": "ant_localrandom_334_v1",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        3100.472088366747,
+        2952.9424804337323,
+        2989.896163955331,
+        3026.0489469940076,
+        3056.030976369744
+      ],
+      "x": [
+        110.27751392053982,
+        102.99796362815658,
+        104.70871843976312,
+        106.48094192477483,
+        108.04180401207311
+      ]
+    },
+    {
+      "trial": 9,
+      "name": "ant_h2_652_v1",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        3066.282933950424,
+        3143.8405486531556,
+        3108.1593125611544,
+        3125.4446188397706,
+        3202.893034205772
+      ],
+      "x": [
+        109.24794843191155,
+        113.16941829496037,
+        111.25106586421236,
+        112.10436957355383,
+        116.02109259010788
+      ]
+    },
+    {
+      "trial": 10,
+      "name": "ant_h3_428_v1",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        3123.9109751284122,
+        3182.3126779366285,
+        3262.1311382241547,
+        3004.409775108099,
+        3237.0160898827016
+      ],
+      "x": [
+        112.34704483054414,
+        115.30234362878787,
+        119.18930645984551,
+        106.3206084893292,
+        117.95878809459975
+      ]
+    },
+    {
+      "trial": 11,
+      "name": "ant_cem_rank2_serial5_v1",
+      "steps": 5000,
+      "first_differences": {
+        "firstObservationDifference": null,
+        "firstActionDifference": null,
+        "firstPositionDifference": null,
+        "firstScoreDifference": null
+      },
+      "returns": [
+        3244.217986226082,
+        3083.3834774643183,
+        3021.1420344933867,
+        3079.7190384715796,
+        3189.7231533527374
+      ],
+      "x": [
+        117.75440372908042,
+        109.7574399747031,
+        106.57136705990578,
+        109.49828172921515,
+        115.01303009307875
+      ]
+    }
+  ],
+  "steps": 55000,
+  "applied_motor_values": 440000,
+  "archived_gait_scores_and_distances_matched": 50
 }

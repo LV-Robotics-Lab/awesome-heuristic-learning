@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const [dir,base='http://127.0.0.1:4198/']=process.argv.slice(2);
 const episodes=(process.env.EPISODES||'1').split(',').map(Number);
+const gait=process.env.STRATEGY==='gait';
+const trial=Number(process.env.TRIAL||10);
 const maxError=(a,b)=>Math.max(...a.map((x,i)=>Math.abs(x-b[i])));
 const browser=await chromium.launch({channel:process.env.CHANNEL||'chrome',headless:true});
 
@@ -19,7 +21,8 @@ async function matched(page,ref,episode){
     const mj=await init({wasmBinary:new Uint8Array(await new Response(stream).arrayBuffer())});
     const model=mj.MjModel.from_xml_string(await (await fetch('scene.xml.txt')).text());
     const {makePlanner}=await import('./mpc.js');
-    const policy=makePlanner(mj,model);
+    const {engine}=await import('../vendor/mj36/index.js?v=joint');
+    const policy=makePlanner(mj,model,(await engine('ant')).math);
     window.match=obs=>{
       policy.begin(obs);
       const winner=policy.search(),u=Array.from(policy.commit());
@@ -47,37 +50,44 @@ async function matched(page,ref,episode){
 
 async function closed(page,ref,episode){
   // No reference observation, choice, control, reward or trajectory reaches the worker.
-  const rows=await page.evaluate(i=>new Promise((resolve,reject)=>{
-    const worker=new Worker('../worker.js?v=planner',{type:'module'});
+  const rows=await page.evaluate(({i,gait,trial})=>new Promise((resolve,reject)=>{
+    const worker=new Worker('../worker.js?v=joint',{type:'module'});
     const rows=[];
-    let cursor=0;
+    const lines=gait?9:10;
+    let cursor=0,obs;
     function finish(error){worker.terminate();if(error)reject(Error(error));else resolve(rows);}
     worker.onerror=e=>finish(e.message);
     worker.onmessage=({data:s})=>{
       if(s.error)return finish(s.error);
       if(s.start){
-        if(s.lines.length!==10||s.ant.episode!==i||s.ant.count!==0)return finish('Wrong reset');
+        if(s.lines.length!==lines||s.ant.episode!==i||s.ant.count!==0)return finish('Wrong reset');
       }else if(s.done){
         if(s.ant.count!==rows.length)return finish('Wrong final step');
         return finish();
       }else{
-        if(s.line!==cursor%10)return finish('Unexpected line '+s.line);
+        if(s.line===0)obs=Array.from(s.ant.obs);
+        if(s.line!==cursor%lines)return finish('Unexpected line '+s.line);
         cursor++;
-        if(s.line===9){
+        if(s.line===lines-1){
           if(s.ant.count!==rows.length+1||!Number.isFinite(s.ant.total))return finish('Invalid step');
-          rows.push({...s.ant,u:Array.from(s.ant.u)});
+          rows.push({...s.ant,obs,u:Array.from(s.ant.u)});
         }
-        if(cursor>10000)return finish('Did not stop after 1000 steps');
+        if(cursor>1000*lines)return finish('Did not stop after 1000 steps');
       }
       worker.postMessage({action:'step'});
     };
-    worker.postMessage({action:'start',id:'ant',seed:i,zh:false,options:{scene:'ant'}});
-  }),episode);
+    worker.postMessage({action:'start',id:'ant',seed:i,zh:false,options:{scene:gait?'gait':'ant',trial}});
+  }),{i:episode,gait,trial});
   const first=(test)=>{const i=rows.findIndex((r,n)=>!test(r,ref[n]));return i<0?null:i+1};
-  console.log(JSON.stringify({episode,mode:'closed',steps:rows.length,
+  const check={episode,mode:'closed',...(gait?{trial}:{}),steps:rows.length,
+    firstObservationDifference:first((r,b)=>maxError(r.obs,b.obs)===0),
+    firstActionDifference:first((r,b)=>maxError(r.u,b.u)===0),
+    firstPositionDifference:first((r,b)=>r.x===b.x&&r.y===b.y),
     firstScoreDifference:first((r,b)=>r.total===b.score),
     firstWinnerDifference:first((r,b)=>r.winner===b.winner),
-    native:ref.at(-1).score,browser:rows.at(-1).total,x:rows.at(-1).x}));
+    native:ref.at(-1).score,browser:rows.at(-1).total,x:rows.at(-1).x};
+  console.log(JSON.stringify(check));
+  if(Object.keys(check).some(k=>k.startsWith('first')&&check[k]!==null))process.exitCode=1;
   assert.equal(rows.length,1000);
 }
 try {
@@ -94,10 +104,10 @@ try {
     assert(max<1e-14);
   }
   for(const episode of episodes){
-    const file=episode===1?'mpc.jsonl':'mpc-'+episode+'.jsonl';
+    const file=(gait?'gait':'mpc')+(episode===1?'':'-'+episode)+'.jsonl';
     const ref=readFileSync(resolve(dir,file),'utf8').trim().split('\n').map(JSON.parse);
     assert.equal(ref.length,1000);
-    for(const run of [matched,closed]){
+    for(const run of gait?[closed]:[matched,closed]){
       if(process.env.MODE&&process.env.MODE!==run.name)continue;
       const page=await browser.newPage();
       try{

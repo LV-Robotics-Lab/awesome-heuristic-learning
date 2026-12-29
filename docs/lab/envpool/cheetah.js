@@ -186,7 +186,7 @@ function describe(t,cpg,raw){
 }
 
 export async function cheetah({mj,signal,t,cpg,file}){
-  const {engine}=await import('../vendor/mj36/index.js');
+  const {engine}=await import('../vendor/mj36/index.js?v=joint');
   const [data,xml,starts,raw]=await Promise.all([engine('cheetah',signal),file('cheetah.xml.txt'),
     file('cheetah.json').then(JSON.parse),cpg?null:file('cheetah.py.txt')]);
   const model=mj.MjModel.from_xml_string(xml); // geometry for display only

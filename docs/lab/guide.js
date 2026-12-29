@@ -109,19 +109,6 @@ export function guide(id, lines, t) {
       t('d uses c to estimate the slope at the end of the interval.','用 c 走完整步，估计区间末端的变化率 d。'),
       t('This fourth-order Runge–Kutta update gives the midpoint slopes twice the weight. The next prediction starts from this updated x.','四阶龙格–库塔法给两个中点斜率双倍权重。下一次预测从模型自己更新后的 x 开始。')
     ]);
-  if(id==='ant')return pack(t('A rhythm with steering feedback','节律步态加转向反馈'),
-    t('Each episode has a fixed starting pose. Each step mixes a repeatable leg rhythm with fresh measurements of joint angles, heading and turn rate. This demo runs the gait on its own.',
-      '每一局都有自己的固定起点。每步把周期性的迈腿动作和新测得的关节角、航向及转向速度结合起来。这里单独运行步态控制器。'),[
-      t('q is the vector of eight joint angles. yaw is the body’s heading in radians and wz is its z angular velocity.','q 是八个关节角，yaw 是身体的航向角（弧度），wz 是绕 z 轴的角速度。'),
-      t('p is an array of four leg phases. LEG_PHASE offsets alternate legs by half a cycle.','p 是四条腿的相位，LEG_PHASE 让相邻腿错开半个周期。'),
-      t('hip combines sine waves at one, two and three times the gait frequency, with amplitudes and offsets in HIP.','hip 由步频及其二、三倍频的正弦波合成，HIP 给出幅度、偏移等系数。'),
-      t('ankle mixes three cosine waves with a different set of coefficients, ANKLE.','ankle 使用另一组系数 ANKLE，混合三个余弦波。'),
-      t('ky and kw weight heading and angular velocity. steer changes hip targets when the body turns.','ky 和 kw 分别给航向和角速度加权。身体转向时，steer 会改变髋关节目标。'),
-      t('goal lists eight desired angles, accounting for the layout of each leg and the steering adjustment.','goal 按腿的安装方向和转向修正量给出八个目标角。'),
-      t('kp scales the current angle error. Each motor command is limited to the interval from −1 to 1.','kp 放大当前角度误差，每个电机指令都限幅在 −1 到 1 之间。'),
-      t('dphi is the fixed phase increment. The gait clock keeps the same pace while steering responds to feedback.','dphi 是固定的相位增量。转向由反馈调整，步态时钟保持固定节奏。'),
-      t('MuJoCo advances state d for five physics steps before the next observation.','MuJoCo 把状态 d 推进五个物理步，再进行下一次观测。')
-    ]);
   if(id==='envpool')return pack(t('Balance by reading the cart and both links','读取小车和两根摆杆的状态来保持平衡'),
     t('Every 50 ms the controller measures the cart and both hinges again. Push the cart to see how a change in velocity changes the next motor command.',
       '控制器每 50 毫秒重新测量小车和两个铰链。试试「推车」，观察速度变化如何改变下一条电机指令。'),[
