@@ -1,5 +1,5 @@
 import {referenceFile} from '../reference.js';
-import {parseNotebook, start, step, rmse, lines, revision, source} from './engine.js';
+import {parseNotebook, start, step, rmse, linesFor, revision, source} from './engine.js?v=weights';
 import {uVal, yVal} from './measurements.js';
 
 const style = '.hp-tanks';
@@ -111,8 +111,8 @@ function plot(canvas, state, wide, tr) {
   const last = state.predicted[i];
   const u = state.inputs[i] ?? uVal[i];
   [
-    [tr('Measured', '实测电压'), yVal[i], white],
-    [tr('Predicted', '预测电压'), last, orange],
+    [tr(compact?'Measured':'Measured level', '实测水位'), yVal[i], white],
+    [tr(compact?'Predicted':'Predicted level', '预测水位'), last, orange],
     [tr('Pump input', '水泵输入'), u, inputColor]
   ].forEach(([name, v, color], n) => {
     const x = n * w / 3 + 2;
@@ -168,11 +168,12 @@ function plot(canvas, state, wide, tr) {
   }
 }
 
-export async function load({view, zh, signal, restart}) {
+export async function load({view, zh, signal, seekTo}) {
   const tr = (a, b) => zh ? b : a;
   const response = await referenceFile('https://raw.githubusercontent.com/' + revision, {signal, credentials:'omit'});
   if (!response.ok) throw new Error(tr('Cannot load tank weights', '水箱模型参数加载失败'));
-  const {P, raw} = await parseNotebook(await response.text());
+  const model = await parseNotebook(await response.text());
+  const {P, raw} = model;
   signal?.throwIfAborted();
   const root = document.createElement('div');
   root.className = 'hp-tanks';
@@ -198,21 +199,22 @@ export async function load({view, zh, signal, restart}) {
     slider.value = position();
     canvas.setAttribute('aria-label', tr('Tank sensor readings and predictions up to sample ', '实测与预测值至样点 ') + position());
   }
-  function seek(k) {
-    state = start(P);
-    // A seek is another integration from the original initialization, not
-    // a lookup of stored predictions or a reset to a measured state.
-    while (state.k < k) for (const _ of step(state)) { /* no display between samples */ }
-    dirty = true; restart();
+  function seek(k, finish = false) {
+    if (!Number.isInteger(k) || k < begin || k > end) return;
+    state = start(P); dirty = true;
+    // Reintegrate from the initial samples. Stop at the requested readout,
+    // retaining the setup and function values in the same execution trace.
+    seekTo(() => !finish && state.predicted.length > k);
   }
   slider.oninput = () => seek(Number(slider.value));
-  q('.tank-finish').onclick = () => { wide = true; seek(end); };
+  q('.tank-finish').onclick = () => { wide = true; seek(end, true); };
   zoom.onclick = () => { wide = !wide; dirty = true; draw(); };
   const observer = new ResizeObserver(() => { dirty = true; draw(); });
   observer.observe(canvas);
   draw();
   return {
-    raw, lines, source, P, dt: .04, draw,
+    raw, lines: linesFor(model), source, P, dt: .04, draw, seek,
+    get readoutX() { return state.readoutX; },
     *tick() { return yield* step(state); },
     reset() { state = start(P); dirty = true; wide = false; },
     time: () => (position() * 4) + ' s',

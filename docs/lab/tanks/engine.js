@@ -23,7 +23,7 @@ export async function parseNotebook(text) {
   const packed = atob(encoded);
   if (packed.length !== 80) throw new Error('Expected 40 float16 weights');
   const P = Array.from({length: 40}, (_, i) => half(packed.charCodeAt(i * 2) | packed.charCodeAt(i * 2 + 1) << 8));
-  return {raw, P};
+  return {raw, encoded, P};
 }
 
 function dot(v, p, start, stride = 1) {
@@ -46,23 +46,34 @@ export function start(P) {
   return {P, x: pair(init, P, 0), k: 50, predicted: [], inputs: [], sum2: 0};
 }
 
-function rate(x, u, P) {
-  const v = [...x, u, 1];
-  const linear = pair(v, P, 14);
+function* rate(z, u, P, stage) {
+  const v = [...z, u, 1];
+  yield {line: 4, value: stage+' · '+fmt(v)};
   const relu = [22, 26, 30].map(offset => Math.max(0, dot(v, P, offset)));
-  return add(linear, pair(relu, P, 34));
+  yield {line: 5, value: stage+' · '+fmt(relu)};
+  const change = add(pair(v, P, 14), pair(relu, P, 34));
+  yield {line: 6, value: stage+' · '+fmt(change)};
+  return change;
 }
 
-export const lines = [
-  'u = U[k]',
-  'y = x @ P[5] + P[6, 0]',
-  'a = F(x, u)',
-  'b = F(x + a/2, u)',
-  'c = F(x + b/2, u)',
-  'd = F(x + c, u)',
-  'x += (a + 2*b + 2*c + d) / 6',
-  'k += 1'
-];
+export function linesFor({encoded}) {
+  return [
+    'weights = b64decode("' + encoded + '")',
+    "P = frombuffer(weights, '<f2').reshape(20, 2).astype(float)",
+    'x = [U[49], Y[49], U[34], Y[34], 1] @ P[:5]',
+    'def F(z, u):',
+    '    v = [*z, u, 1]',
+    '    h = maximum(0, P[11:17].reshape(3, 4) @ v)',
+    '    return v @ P[7:11] + h @ P[17:]',
+    'for u in U[50:]:',
+    '    y = x @ P[5] + P[6, 0]',
+    '    a = F(x, u)',
+    '    b = F(x + a/2, u)',
+    '    c = F(x + b/2, u)',
+    '    d = F(x + c, u)',
+    '    x += (a + 2*b + 2*c + d) / 6'
+  ];
+}
 const fmt = x => x.map(v => v.toFixed(4)).join(', ');
 
 // The notebook treats one sample (4 physical seconds) as one RK4 step.
@@ -70,24 +81,31 @@ const fmt = x => x.map(v => v.toFixed(4)).join(', ');
 export function* step(s, input = uVal[s.k]) {
   const {x, P, k} = s;
   if (k >= uVal.length) return true;
+  // The verified notebook and initial state are prepared once, before the loop.
+  if (k === 50) {
+    yield {line: 0, value: (P.length * 2)+' B'};
+    yield {line: 1, value: (P.length / 2)+' × 2 · float16 → float'};
+    yield {line: 2, value: fmt(x)};
+    yield {line: 3, value: 'F(z, u) → Δx'};
+  }
   s.inputs[k] = input;
-  yield {line: 0, value: input.toFixed(4) + ' V'};
+  yield {line: 7, value: input.toFixed(4) + ' V'};
   const y = dot(x, P, 10) + P[12];
+  s.readoutX = x;
   s.predicted[k] = y;
   s.sum2 += (y - yVal[k]) ** 2;
-  yield {line: 1, value: y.toFixed(4) + ' V'};
-  const a = rate(x, input, P);
-  yield {line: 2, value: fmt(a)};
-  const b = rate(add(x, a, 0.5), input, P);
-  yield {line: 3, value: fmt(b)};
-  const c = rate(add(x, b, 0.5), input, P);
-  yield {line: 4, value: fmt(c)};
-  const d = rate(add(x, c), input, P);
-  yield {line: 5, value: fmt(d)};
+  yield {line: 8, value: y.toFixed(4) + ' V'};
+  const a = yield* rate(x, input, P, 'a');
+  yield {line: 9, value: fmt(a)};
+  const b = yield* rate(add(x, a, 0.5), input, P, 'b');
+  yield {line: 10, value: fmt(b)};
+  const c = yield* rate(add(x, b, 0.5), input, P, 'c');
+  yield {line: 11, value: fmt(c)};
+  const d = yield* rate(add(x, c), input, P, 'd');
+  yield {line: 12, value: fmt(d)};
   s.x = add(x, add(add(a, d), add(b, c), 2), 1/6);
-  yield {line: 6, value: fmt(s.x)};
+  yield {line: 13, value: fmt(s.x)};
   s.k++;
-  yield {line: 7, value: String(s.k)};
   return s.k === uVal.length;
 }
 

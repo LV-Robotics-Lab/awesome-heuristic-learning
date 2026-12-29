@@ -1,4 +1,4 @@
-import {guide} from './guide.js';
+import {guide} from './guide.js?v=weights';
 
 function add(parent, tag, className, label) {
   const el=document.createElement(tag);
@@ -90,20 +90,25 @@ function joint(box,task,t){
   return update;
 }
 
-function bytes(box,key,line,t){
-  const b=BigInt(key[0]);
-  const copy=add(box,'button','copy-key',t('Copy key','复制 key'));
+function copyCode(box,source,label,t){
+  const copy=add(box,'button','copy-key',label);
   copy.onclick=async()=>{
     try{
-      await navigator.clipboard.writeText(line);
+      await navigator.clipboard.writeText(source.textContent);
       copy.textContent=t('Copied','已复制');
     }catch{
       const selection=getSelection(),range=document.createRange();
-      range.selectNodeContents(box.parentNode.querySelector('.statement code'));
+      range.selectNodeContents(source);
       selection.removeAllRanges();selection.addRange(range);
       copy.textContent=t('Selected','已选中');
     }
   };
+  return copy;
+}
+
+function bytes(box,key,source,t){
+  const b=BigInt(key[0]);
+  copyCode(box,source,t('Copy key','复制 key'),t);
   add(box,'p','legend',t('All '+key.length+' bytes in decimal. Spaces count too.','全部 '+key.length+' 个字节的十进制值，空格也计入。'));
   add(box,'code','payload',Array.from(key).join(' '));
   if(key.length!==64){
@@ -112,9 +117,47 @@ function bytes(box,key,line,t){
   }
 }
 
+// Wrap only between joints. The text itself stays byte-for-byte copyable.
+function packedTargets(source,box,task,t) {
+  source.replaceChildren("packed = ");
+  add(source,'span','str',"'");
+  const columns=Array.from({length:8},()=>[]);
+  for(let j=0;j<22;j++){
+    const group=add(source,'span','str target-group');
+    for(let p=0;p<8;p++)columns[p].push(add(group,'span','',task.packed[j*8+p]));
+  }
+  add(source,'span','str',"'");
+  const controls=add(box,'div','joint');
+  const picker=add(controls,'select');
+  picker.ariaLabel=t('Joint index','关节下标');
+  for(let j=0;j<22;j++)picker.add(new Option(t('Joint ','关节 ')+j,String(j)));
+  const index=add(controls,'code');
+  copyCode(controls,source,t('Copy packed','复制 packed'),t);
+  const angle=add(box,'code','payload');
+  let pose;
+  function inspect(){
+    if(pose==null){
+      set(index,t('Waiting for a pose','等待手势'));
+      angle.hidden=true;
+      return;
+    }
+    const j=Number(picker.value), k=8*j+pose, ch=task.packed[k];
+    angle.hidden=false;
+    set(index,"p = "+pose+" · packed["+k+"] = '"+ch+"'");
+    set(angle,'(('+ch.charCodeAt(0)+' + 26) % 226 − 127) × 0.014 = '+(task.weights[k]*.014).toFixed(3)+' rad');
+  }
+  picker.onchange=inspect;
+  inspect();
+  return s=>{
+    if(pose===s.pose)return;
+    if(pose!=null)for(const ch of columns[pose])ch.classList.remove('target-active');
+    pose=s.pose;
+    if(pose!=null)for(const ch of columns[pose])ch.classList.add('target-active');
+    inspect();
+  };
+}
+
 function poses(box,task,t) {
-  if(task.packed)add(box,'code','payload',"packed = '"+task.packed+"'");
-  else add(box,'p','legend',t('Using the decoded table. The original text is unavailable.','正在使用解码表，暂时无法读取原始字符。'));
   const label=add(box,'p','legend');
   const values=add(box,'code','payload');
   let before=-1;
@@ -127,18 +170,81 @@ function poses(box,task,t) {
   };
 }
 
+function tankMatrix(box,P,t){
+  const groups=new Map([
+    [0,t('Initial state','初始状态')], [5,t('Sensor output','传感器输出')],
+    [7,t('Linear dynamics','线性项')], [11,t('ReLU inputs','ReLU 输入')], [17,t('ReLU outputs','ReLU 输出')]
+  ]);
+  const lines=['P = array(['];
+  for(let i=0;i<20;i++){
+    if(groups.has(i))lines.push('    # '+i+' · '+groups.get(i));
+    lines.push('    ['+P.slice(i*2,i*2+2).join(', ')+'],');
+  }
+  const matrix=add(box,'code','payload matrix',lines.concat('])').join('\n'));
+  const copy=copyCode(box,matrix,t('Copy P','复制 P'),t);
+  box.insertBefore(copy,matrix);
+}
+
+function sensorVoltage(box,task){
+  const [w0,w1,bias]=task.P.slice(10,13);
+  const value=add(box,'code','payload voltage');
+  let previous;
+  return ()=>{
+    const x=task.readoutX;
+    value.hidden=!x;
+    if(!x||x===previous)return;
+    previous=x;
+    set(value,'P[5] = ['+w0+', '+w1+']\nP[6, 0] = '+bias+
+      '\nx ≈ ['+x.map(v=>v.toFixed(6)).join(', ')+']\n'+
+      'y ≈ '+(w0*x[0]).toFixed(6)+' + ('+(w1*x[1]).toFixed(6)+') + '+bias+
+      ' ≈ '+(w0*x[0]+w1*x[1]+bias).toFixed(4)+' V');
+  };
+}
+
+function moveScores(box,task,t){
+  const table=add(box,'table','move-scores');
+  const title=add(table,'caption');
+  const head=add(add(table,'thead'),'tr');
+  for(const label of [t('Point','落点'),t('Base','位置'),t('Tactics','战术'),t('Noise','扰动'),t('Weight','权重')]){
+    add(head,'th','',label).scope='col';
+  }
+  const body=add(table,'tbody');
+  const result=add(box,'code','move-total');
+  const signed=v=>(v>0?'+':'')+v.toFixed(3);
+  let previous;
+  return ()=>{
+    const d=task.decision;
+    table.hidden=result.hidden=!d;
+    if(d===previous)return;
+    previous=d;
+    if(!d)return;
+    const side=d.side===1?t('Black','黑'):t('White','白');
+    set(title,t('Move '+d.move+' · '+side+' · '+d.legal+' legal points',
+      '第 '+d.move+' 手 · '+side+'棋 · '+d.legal+' 个合法落点'));
+    body.replaceChildren();
+    for(const row of d.top){
+      const tr=add(body,'tr');
+      add(tr,'th','',row.point).scope='row';
+      for(const part of [row.base.toFixed(3),signed(row.tactics),signed(row.noise),row.weight])add(tr,'td','',part);
+    }
+    const best=d.top[0];
+    set(result,best.point+' · v ≈ '+best.score.toFixed(5)+' → '+best.weight);
+  };
+}
+
 export function annotations(id,task,t,intro,rows) {
   const {title,summary,notes}=guide(id,task.lines,t);
   if(notes.length!==rows.length)throw new Error('Trace and notes differ for '+id);
   intro.replaceChildren();
   add(intro,'h3','',title);
   add(intro,'p','',summary);
-  const gauges=[];
+  const gauges=[],live=[];
   if(id==='pen'){
     if(!task.lines[0].startsWith('a ='))gauges.push(release(intro,t));
     gauges.push(timing(intro,t));
   }
   if(id==='ball')gauges.push(joint(intro,task,t));
+  if(id==='go')gauges.push(moveScores(intro,task,t));
   const parts=rows.map((row,i)=>{
     const body=add(row,'div','comment');
     body.id='note-'+id+'-'+i;
@@ -151,14 +257,22 @@ export function annotations(id,task,t,intro,rows) {
       const render=release(box,t);
       change=(s,all)=>{box.hidden=all;if(!all)render(s)};
     }
-    if(id==='pen'&&line.includes('packed['))change=poses(body,task,t);
-    if(id==='mnist'&&line.startsWith('key ='))bytes(body,task.key,line,t);
-    if(id==='tanks'&&i===1){
-      add(body,'code','payload','P = [\n'+Array.from({length:20},(_,k)=>'  ['+task.P.slice(2*k,2*k+2).join(', ')+']').join(',\n')+'\n]');
+    const statement=row.querySelector('.statement code');
+    if(id==='pen'&&line.startsWith('packed ='))live.push(packedTargets(statement,body,task,t));
+    if(id==='pen'&&line.startsWith('chars ='))change=poses(body,task,t);
+    if(id==='mnist'&&line.startsWith('key ='))bytes(body,task.key,statement,t);
+    if(id==='tanks'&&line.startsWith('weights ='))copyCode(body,statement,t('Copy weights','复制 weights'),t);
+    if(id==='tanks'&&line.startsWith('P ='))tankMatrix(body,task.P,t);
+    if(id==='tanks'&&line.trimStart().startsWith('y ='))change=sensorVoltage(body,task);
+    if(id==='go'&&line.startsWith('n =')){
+      const box=add(body,'div');
+      const render=moveScores(box,task,t);
+      change=(_,all)=>{box.hidden=all;if(!all)render()};
     }
     return {body,read,change};
   });
   return (state,all,selected)=>{
+    for(const render of live)render(state);
     if(all)gauges.forEach(render=>render(state));
     for(let i=0;i<rows.length;i++){
       const open=all||selected===i;

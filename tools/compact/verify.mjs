@@ -71,9 +71,29 @@ assert.deepEqual(counts, [9511, 9526, 9666]);
 assert.equal(disagreements, 453);
 console.log('MNIST', labels.length, counts, 'NumPy disagreements', disagreements);
 
-const {P} = await tanks.parseNotebook(nb.toString());
+const model = await tanks.parseNotebook(nb.toString());
+const {P} = model;
+const sourceLines = tanks.linesFor(model);
+const literal = sourceLines[0].split('"')[1];
+assert.equal(literal, model.raw.match(/weights = b64decode\(([^)]+)\)/)[1].replace(/["\s]/g, ''));
+assert.equal(Buffer.from(literal, 'base64').length, 80);
+assert.equal(P.length, 40);
+assert.deepEqual(P.slice(10, 13), [-0.0183258056640625, 2.162109375, 5.5859375]);
 const run = tanks.start(P);
-while (run.k < 1024) for (const _ of tanks.step(run)) { /* advance */ }
+const loop = [7, 8, 4, 5, 6, 9, 4, 5, 6, 10, 4, 5, 6, 11, 4, 5, 6, 12, 13];
+assert.equal(sourceLines.length, Math.max(...loop) + 1);
+while (run.k < 1024) {
+  const k = run.k;
+  const x = run.x;
+  const trace = Array.from(tanks.step(run));
+  assert.deepEqual(trace.map(e=>e.line), k === 50 ? [0, 1, 2, 3, ...loop] : loop);
+  assert.equal(run.readoutX, x);
+  const y = x[0]*P[10] + x[1]*P[11] + P[12];
+  assert.equal(run.predicted[k], y);
+  assert.equal(trace.find(e=>e.line===8).value, y.toFixed(4)+' V');
+  if (k === 411) assert.equal(y.toFixed(4), '9.5182');
+  if (k === 759) assert.equal(y.toFixed(4), '9.1797');
+}
 assert.equal(run.predicted.length - 50, 974);
 assert(Math.abs(tanks.rmse(run) - .21892315511348423) < 1e-12);
 console.log('Cascaded tanks RMSE', tanks.rmse(run), 'V');

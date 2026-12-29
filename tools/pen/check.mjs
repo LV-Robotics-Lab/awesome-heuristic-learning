@@ -5,6 +5,21 @@ import {readFileSync} from 'node:fs';
 import {loadLocal} from './load.mjs';
 
 const {mj,sim}=await loadLocal(process.argv[2]);
+assert.equal(sim.packed.length,176);
+assert.equal(Buffer.byteLength(sim.packed),211);
+assert.equal(sim.lines[3], "packed = '"+sim.packed+"'");
+assert.equal(createHash('sha256').update(sim.packed).digest('hex'),
+             '7badf68db9a83d293d3164d0d5c084c8268b5031dd0028faa665e9145f87312e');
+if(sim.raw)assert.equal(sim.packed,sim.raw.split("'")[1]);
+function checkSlice(trace){
+  const p=sim.poseIndex();
+  const chars=trace.at(-4).value;
+  assert.equal(chars.length,22);
+  for(let j=0;j<22;j++){
+    assert.equal(chars[j],sim.packed[p+8*j]);
+    assert.equal(sim.data.ctrl[2*j],.014*((chars.charCodeAt(j)+26)%226-127));
+  }
+}
 // A falling pen can terminate the world before tick 48. Probe the full open-loop
 // sequence with the same release observation and a clock-only integration hook.
 // Restore the actual WASM integrator for the two full physics tests below.
@@ -17,7 +32,8 @@ for(let seed=845230;seed<=845357;seed++){
   for(let i=0;i<48;i++){
     const trace=[...sim.tick()];
     assert.equal(sim.getObservation().length,6);
-    assert.deepEqual(trace.map(x=>x.line),i===0?[0,1,2,3,4,5,6,7,8]:[3,4,5,6,7,8]);
+    assert.deepEqual(trace.map(x=>x.line),i===0?[0,1,2,3,4,5,6,7,8,9]:[4,5,6,7,8,9]);
+    checkSlice(trace);
     for(let k=0;k<22;k++){
       const a=sim.data.ctrl[2*k],u=Math.round(a/.014);
       assert.ok(u>=-127 && u<99);
@@ -56,10 +72,12 @@ if(process.argv[3]){
 for(const invalid of [-1,48,1.5,'0'])assert.throws(()=>sim.fixPhase(invalid),RangeError);
 for(let k=0;k<48;k++){
   sim.fixPhase(k);
+  assert.equal(sim.lines[1], "packed = '"+sim.packed+"'");
   sim.reset(845230+k);
   for(let i=0;i<48;i++){
     const trace=[...sim.tick()];
-    assert.deepEqual(trace.map(x=>x.line),i===0?[0,1,2,3,4,5,6]:[1,2,3,4,5,6]);
+    assert.deepEqual(trace.map(x=>x.line),i===0?[0,1,2,3,4,5,6,7]:[2,3,4,5,6,7]);
+    checkSlice(trace);
     assert.equal(sim.startTick(),k);
     assert.equal(sim.getObservation(),null);
     assert.equal(sim.poseIndex(),Math.floor(((i+k)%48)/6));

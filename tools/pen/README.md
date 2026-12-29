@@ -10,7 +10,7 @@ From the repository root, use Node 22 or later.
 node tools/pen/check.mjs
 ~~~
 
-The self-contained check tests the numeric fallback. To test with the original source as well, pass the path to the pinned `365b.py` as a final argument. The loader authenticates the file by its published-revision digest before reading its 176 packed characters. It never evaluates downloaded Python.
+The self-contained check reconstructs the exact 176-character string from bundled Unicode code points and checks the SHA-256 digest of its 211 UTF-8 bytes. To test with the original source as well, pass the path to the pinned `365b.py` as a final argument. The loader authenticates the file by its published-revision digest before reading its 176 packed characters. It never evaluates downloaded Python.
 
 For the 128 CPU seeds 845230 through 845357, the complete 48-tick target sequence on each drop matches the upstream Python function, including each of its 22 angles. To inspect all 48 commands even when a pen drops early, this sequence check advances only the simulation clock after the release observation. The end-to-end trials below use the full physics integrator. The reference digest is SHA-256 over those targets in seed, tick, joint order, represented by `round(angle / 0.014) + 127` as one byte per angle.
 
@@ -32,7 +32,7 @@ node tools/pen/evaluate.mjs > /tmp/pen-results.csv
 diff -u tools/pen/results.csv /tmp/pen-results.csv
 ~~~
 
-This command uses the bundled numeric targets offline. To use the original packed text, run `node tools/pen/evaluate.mjs /path/to/unitree/365b.py` instead.
+This command decodes the bundled character values offline. To read the same string from the original Python file, run `node tools/pen/evaluate.mjs /path/to/unitree/365b.py` instead.
 
 ## What does the release observation change?
 
@@ -93,6 +93,6 @@ python3 tools/pen/check_native.py /path/to/unitree --validate > /tmp/pen-native-
 
 ## Rebuild the inputs
 
-Check out the linked upstream revision with `git lfs pull -I unitree/scene.npz`. With Python 3.12, NumPy 2.2.6 and MuJoCo 3.15.0, run `python tools/pen/prepare.py /path/to/beating-neural-nets/unitree`. The script extracts the nominal compiled model and friction constants from the pinned archive and decodes the upstream joint targets to signed numbers. It samples release configurations and camera perturbations using the CPU seeds. No positions after release or precomputed actions indexed by time are stored.
+Check out the linked upstream revision with `git lfs pull -I unitree/scene.npz`. With Python 3.12, NumPy 2.2.6 and MuJoCo 3.15.0, run `python tools/pen/prepare.py /path/to/beating-neural-nets/unitree`. The script extracts the nominal compiled model and friction constants from the pinned archive and stores the original character codes for the joint targets. It samples release configurations and camera perturbations using the CPU seeds. No positions after release or precomputed actions indexed by time are stored.
 
-The simulator takes one noisy palm-frame measurement at release. The right-hand trace decodes one pose on demand at each 20 ms control tick, replicating the original loop's choice. Each tick includes four 5 ms physics steps with velocity-dependent friction. The score accumulates the signed cross products of successive projected pen axes, then divides their absolute sum by 2π. A pass requires contact, at least ten effective turns in 60 seconds and no floor hit or simulation warning. A floor hit stops the browser early because the CPU evaluator stops credit at that instant.
+The simulator takes one noisy palm-frame measurement at release. The [packed string](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?line=4#pen) holds eight targets for each of 22 joints. The highlighted character in each group is the one used by the current pose. Select a joint to inspect how its character becomes a target angle in radians. The trace decodes one pose at each 20 ms control tick. Each tick includes four 5 ms physics steps with velocity-dependent friction. The score accumulates the signed cross products of successive projected pen axes, then divides their absolute sum by 2π. A pass requires contact, at least ten effective turns in 60 seconds and no floor hit or simulation warning. A floor hit stops the browser early because the CPU evaluator stops credit at that instant.

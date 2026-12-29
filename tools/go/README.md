@@ -4,6 +4,12 @@ This example implements the [6.2 starter policy](https://github.com/Trinkle23897
 
 For each turn the browser constructs chains, liberties and legal intersections, including captures and positional repetition checks. It applies the starter's position and tactical preferences, consumes a seeded perturbation at each legal intersection, and converts the resulting scores to integer root counts. The interface displays the surviving candidates. The move with the largest count wins, with ties broken in row-major order.
 
+## Reading a move
+
+[Inspect move 24 with seed 1](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?move=24&line=8#go). White has 340 legal points. F17 and D11 start at 3.059. F17 earns 0.5 for diagonal support from E16 with open space and about 0.708 for reducing the liberties of a three-stone black chain. A seeded draw adds about 0.012. The final score of 4.279014 becomes an integer weight of 3,066. The starter computes these weights directly without playing out future games.
+
+The threshold is half the largest weight rounded down, or 1,533. F17, D11, H17 and D9 survive. The engine plays F17. Choosing the same seed repeats the random draws, while every move is computed from the position at that turn.
+
 ## Verify
 
 Run `node tools/go/check.mjs` with Node 22 or later. This compares the four 24-move sequences and a digest of all 34,656 intersection counts with the C++ reference. Only the test stores expected moves. The website computes the position and decision at every step.

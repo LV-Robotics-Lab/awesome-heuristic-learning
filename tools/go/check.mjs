@@ -19,6 +19,26 @@ for(let seed=1;seed<=4;seed++){
     assert.deepEqual(trace.map(x=>x.line),lines.map((_,k)=>k));
     assert.equal(s.counts.length,361);
     assert.equal(s.choice,s.counts.indexOf(Math.max(...s.counts)));
+    const {move,side,top,legal}=s.decision;
+    assert.equal(move,i+1);
+    assert.equal(side,i%2+1);
+    assert.equal(legal,Number(trace[2].value));
+    assert.equal(top[0].point,vertex(s.choice));
+    assert.equal(top[0].weight,s.counts[s.choice]);
+    for(const [j,row] of top.entries()){
+      if(j)assert.ok(top[j-1].weight>=row.weight);
+      assert.ok(Math.abs(row.base+row.tactics+row.noise-row.score)<1e-8);
+      assert.ok(row.noise>=0&&row.noise<=.450001);
+    }
+    if(seed===1&&move===24){
+      assert.equal(legal,340);
+      assert.equal(s.rank.length,4);
+      assert.deepEqual(top.map(row=>[row.point,row.weight]),
+        [['F17',3066],['D11',2386],['H17',1739],['D9',1686]]);
+      assert.equal(top[0].base,top[1].base);
+      assert.equal(top[0].tactics.toFixed(3),'1.208');
+      assert.equal(top[0].noise.toFixed(3),'0.012');
+    }
     refs.push(s.counts);
   }
   assert.equal(s.moves.map(vertex).join(' '),openings[seed-1]);

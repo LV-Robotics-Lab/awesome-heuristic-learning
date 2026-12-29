@@ -42,7 +42,7 @@ function frame(extra={}){
   postMessage({...extra,...runner.state(),...detail,pos,rot,xy:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
 }
 async function start({id,zh,seed,fixed}){
-  const mod=await import('./'+id+'/index.js?v=notes1');
+  const mod=await import('./'+id+'/index.js?v=weights');
   mj=await loadPhysics();
   task=await mod.load({mj,zh,signal:new AbortController().signal,id});
   runner=new Runner(task);

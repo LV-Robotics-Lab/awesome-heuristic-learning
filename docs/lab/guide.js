@@ -20,12 +20,14 @@ export function guide(id, lines, t) {
           t('a combines that angle with the encoded height e[2]. Round down and wrap into 0–47 to find the starting tick. This is the last time the policy uses the pen reading.',
             'a 由投影角和编码后的高度 e[2] 算出。向下取整后对 48 取模得到起始拍。此后策略不再读取笔的状态。')
         ]),
+        t('Each group of eight characters stores one joint’s targets for poses 0–7. The 176 characters occupy 211 UTF-8 bytes within the 365-byte program. The highlighted characters select the current pose.',
+          '每组 8 个字符存一个关节在手势 0–7 下的目标角。176 个字符按 UTF-8 占 211 字节，包含在 365 字节的完整程序内。高亮的是当前手势用到的字符。'),
         t('i counts elapsed 20 ms ticks. It wraps after 48 ticks, so a full cycle takes 0.96 seconds.',
           'i 记录经过了多少个 20 毫秒。每 48 拍归零一次，一圈动作共 0.96 秒。'),
         t('p selects one of eight poses, numbered 0–7 in code. Each spans six ticks (120 ms). The first pose can start partway through.',
           'p 选取八个手势中的一个，代码中编号为 0–7。每个手势持续 6 拍（120 毫秒），开头可以从某个手势中途切入。'),
-        t('packed stores eight target angles per joint. Starting at p and taking every eighth character gives chars, one character for each of 22 joints.',
-          'packed 为每个关节存了八个目标角。从 p 开始每隔八个字符取一个，得到 22 个关节各自的编码 chars。'),
+        t('Start at index p and take every eighth character. The result holds one target for each of the 22 joints.',
+          '从下标 p 开始，每隔 8 个字符取一个。得到的 22 个字符分别对应 22 个关节。'),
         t('ord turns a character into its numeric code. The shift and remainder decode u, a list of 22 signed integers.',
           'ord 取字符的数值编码。平移和取余把它们解码为 22 个带符号的整数 u。'),
         t('Each unit of u represents 0.014 radians. ctrl[::2] writes these target angles to the even actuator slots. Actual angles depend on contact and dynamics.',
@@ -74,16 +76,31 @@ export function guide(id, lines, t) {
       ]);
   }
   if(id==='tanks')return pack(t('Predict the lower tank’s sensor reading','预测下水箱的传感器读数'),
-    t('Pump and sensor samples 34 and 49 initialize two hidden values x. From sample 50 onward the model sees the pump signal. Later sensor readings only score the predictions.',
-      '用第 34 和 49 号样本的水泵与传感器读数初始化两个隐状态 x。从第 50 号样本开始，模型只接收水泵信号。后续传感器读数只用于评分。'),[
-      t('k is the sample index. u is the recorded pump voltage for this four-second interval.','k 是样本下标。u 是这四秒内记录的水泵电压。'),
-      t('P holds 40 half-precision weights. A weighted sum of x plus a bias predicts the sensor voltage y before the update. The two hidden values need not equal the water heights.','P 含有 40 个半精度权重。更新前将 x 加权求和再加偏置，得到预测电压 y。两个隐状态不一定等于两个水位。'),
-      t('F is the learned rate function. a estimates the change from the current state with the pump held at u.','F 是学到的变化率函数。固定水泵输入 u，从当前状态估计变化量 a。'),
+    t('The pump fills the upper tank, which drains into the lower one. After two initial readings the model predicts the lower sensor voltage from pump history alone. The white measurements let you check the orange predictions.',
+      '水泵向上水箱注水，水再流进下水箱。模型用两次读数初始化，之后只根据水泵输入的历史预测下水箱的传感器电压。白线是用于核对的实测值，橙线是预测值。'),[
+      t('The notebook stores its fixed weights as Base64 text. Decoding the text recovers 80 bytes of parameters. The program and the measurements are separate.',
+        '原始笔记本用 Base64 文本保存固定权重。解码后是 80 字节的参数，程序代码和测量数据另计。'),
+      t('Read each pair of bytes as a little-endian float16. Arrange the 40 numbers in 20 rows and two columns. Rows start at 0. The output uses only the first entry in row 6. The second is unused.',
+        '每两个字节按小端顺序读成一个半精度数。把 40 个数排成 20 行、2 列的 P 矩阵，行号从 0 开始。第 6 行只用第一个数作偏置，第二个数没有参与计算。'),
+      t('U records pump voltage and Y records the lower sensor voltage. Rows 0–4 map samples 49 and 34 plus a constant to two hidden values x. They need not equal physical water heights.',
+        'U 是水泵电压，Y 是下水箱的传感器电压。用第 49 和 34 号样点的读数及常数 1 乘 P 的前五行，得到两个隐状态 x。它们不一定等于实际水位。'),
+      t('F estimates how fast both state values change over a four-second sampling interval. Each update calls it four times with different trial states z.',
+        'F 估计两个状态的变化率，以 4 秒的采样间隔为时间单位。每次更新用不同的试算状态 z 调用它四次。'),
+      t('Join the two values of z, the pump voltage u and a constant 1. This last entry lets the model add a bias.',
+        '把 z 的两个分量、水泵电压 u 和常数 1 拼成向量 v。最后的 1 用来加偏置。'),
+      t('Rows 11–16 form three sets of four weights. Each set produces a weighted sum of v. ReLU clips negative results to zero.',
+        '把第 11–16 行重排成三组，每组四个权重。每组对 v 做加权求和，再用 ReLU 把负值截为 0。'),
+      t('Rows 7–10 give the linear part. Rows 17–19 mix the three ReLU outputs into two corrections. Adding them gives the two rates.',
+        '第 7–10 行给出线性项。第 17–19 行把三个 ReLU 输出组合成两个修正量。两项相加得到两个变化率。'),
+      t('Starting at sample 50, read one pump voltage every four seconds. Later sensor measurements only enter the error calculation.',
+        '从第 50 号样点开始，每四秒读一次水泵电压。之后的实测水位信号只用来计算误差。'),
+      t('The @ operator takes a dot product with row 5. Add the bias in row 6 to predict the voltage now, before u changes the next state.',
+        '用 @ 把当前两个隐状态与 P 的第 5 行做点积，再加第 6 行的偏置，预测此刻的传感器电压。当前水泵输入 u 会影响下一步状态。'),
+      t('a is the initial rate. Keep the same pump voltage u for all four evaluations.','a 是起点的变化率。四次试算都用同一个水泵电压 u。'),
       t('b estimates the rate halfway through the interval using the first estimate a.','用第一次估计 a 走半步，在中点估计变化率 b。'),
       t('c takes a second look at the midpoint using b, refining the slope.','改用 b 走半步，再次估算中点的变化率 c。'),
       t('d uses c to estimate the slope at the end of the interval.','用 c 走完整步，估计区间末端的变化率 d。'),
-      t('This fourth-order Runge–Kutta update gives both midpoint slopes twice the weight. It advances x by one sample.','四阶龙格–库塔法给两个中点斜率双倍权重，将状态 x 推进一个样本。'),
-      t('Move k forward by one. Each next prediction starts from the model’s own updated x.','k 加一。下一次预测从模型自己更新后的 x 开始。')
+      t('This fourth-order Runge–Kutta update gives the midpoint slopes twice the weight. The next prediction starts from this updated x.','四阶龙格–库塔法给两个中点斜率双倍权重。下一次预测从模型自己更新后的 x 开始。')
     ]);
   if(id==='ant')return pack(t('A rhythm with steering feedback','节律步态加转向反馈'),
     t('The same pose starts every run. Each step mixes a repeatable leg rhythm with fresh measurements of joint angles, heading and turn rate. This demo runs the gait on its own.',
@@ -122,17 +139,17 @@ export function guide(id, lines, t) {
       t('steps counts the completed control updates. A full run lasts 1,000 updates or 20 seconds.','steps 记录控制更新次数。完整一次为 1,000 步，共 20 秒。'),
       t('Stop after 1,000 steps or if the cart passes ±2.4 m or the pole tilts beyond ±12°.','达到 1,000 步，或小车位置超出 ±2.4 米，或摆杆倾角超出 ±12° 时停止。')
     ]);
-  if(id==='go')return pack(t('Score each legal move again','每一手都重新为合法落点评分'),
-    t('The 6.2 starter plays both colors for 24 moves. It reads the current board and uses seeded randomness, so repeating a seed reproduces the opening.',
-      '6.2 初始程序自对弈 24 手。每一步都读取当前棋盘，随机数由种子决定，所以同一种子可以复现相同开局。'),[
+  if(id==='go')return pack(t('How does it choose the next stone?','下一颗棋子下在哪儿？'),
+    t('The first program written by 6.2 Astra plays both colors for 24 moves. Each turn it reads the board, the side to play and the move history. It scores every legal point and plays the one with the highest weight. The table shows the top four before filtering.',
+      '6.2 Astra 写的第一版程序轮流执黑白，下开局的前 24 手。每次读取棋盘、轮到哪方和走棋历史，给每个合法落点评分，选权重最高的一点。表中列出筛选前权重最高的四个点。'),[
       t('side names the player to move. Black goes first.','side 表示轮到哪一方，黑棋先行。'),
       t('groups connects same-color neighbors and tracks their liberties, the empty points beside each chain.','groups 记录相连的同色棋块和每块棋的气，即相邻空点。'),
       t('moves keeps empty points that pass the capture, suicide and repetition checks.','moves 保留经过提子、自杀和重复局面检查的可落子空点。'),
       t('own and enemy record distances from each point to the nearest stone of either color.','own 和 enemy 分别记录每个点到最近己方和对方棋子的距离。'),
       t('v gives each candidate a starting score using opening preferences and nearby stones.','v 根据开局偏好和周围棋子为候选点给出初始分数。'),
       t('Adjust v for captures, defense, liberties, eye filling and proximity to the last move.','根据提子、防守、气、填眼和上一步的位置调整 v。'),
-      t('A small seeded random number perturbs each score. A new seed can change the opening.','给每个分数加一个由种子产生的小随机数，换种子可以改变开局。'),
-      t('n converts scores to positive integer weights by exponentiation. These counts come from the formula, without a tree search.','n 对分数取指数并转为正整数权重。这些计数来自公式，程序没有做树搜索。'),
+      t('In the C++ source, draw() supplies random bits. For each legal point, search() adds a number from 0 up to 0.45 to the rule score. Reusing the seed repeats the same opening.','原版 C++ 的 draw() 生成伪随机数。search() 给每个合法点的规则分加一个从 0 到 0.45 之间的扰动。种子相同，开局就相同。'),
+      t('Add the position score, tactical adjustment and noise to get v. The formula turns v into an integer weight for ranking. No games are simulated to obtain it.','位置分、战术加分和随机扰动相加得到 v。公式把 v 换成用于排序的整数权重。程序没有模拟对局，也没有估计胜率。'),
       t('keep marks points with at least half the highest weight, rounded down.','keep 标出权重达到最高权重一半（向下取整）的点。'),
       t('choice is the first point with the highest retained weight.','choice 取保留点中第一个权重最大的点。'),
       t('Place the stone, remove captures and save the new board in the position history.','落子、提子，并将新局面存入历史记录。')

@@ -1,6 +1,6 @@
 import {referenceFile} from '../reference.js';
 // Unitree Dex5-S. Model notices in LICENSE.txt. Physics and trace notes in tools/pen.
-import {plant, weights, drops} from './inputs.js';
+import {plant, targetCodes, drops} from './inputs.js?v=targets';
 
 const revision = 'e474aa969ba603e232554e2f2ac97b1f5824fb5d';
 const path = 'Trinkle23897/beating-neural-nets';
@@ -16,10 +16,12 @@ const camera = {
   start: {target: [-.076, 0, .209], eye: [.214, -.297, .777]},
 };
 
-const lines = [
+const prelude = [
   'e = pen_state_at_release()  # 6 numbers',
   'v = complex(e[3], e[4]) ** 1e-6',
   'a = -15278875*v.imag - 139.94*e[2] + 18.299',
+];
+const cycle = [
   'i = round(time / 0.02) % 48',
   'p = int((a + i) % 48 / 6)',
   'chars = packed[p::8]',
@@ -120,7 +122,10 @@ export async function load({mj, zh, signal}) {
   const warnStats = Array.from({length:warnings.size()}, (_,k) => warnings.get(k));
   const staticFriction = model.dof_frictionloss.slice(0,22);
   const radius = model.geom_size[3*48], half = model.geom_size[3*48+1];
-  const packed = raw ? raw.split("'")[1] : null;
+  const packed = raw ? raw.split("'")[1] : String.fromCodePoint(...targetCodes);
+  const weights = Array.from(packed, c => (c.charCodeAt(0)+26)%226-127);
+  const payload = "packed = '" + packed + "'";
+  const byteCount = new TextEncoder().encode(packed).length;
   const tr = (en,cn) => zh ? cn : en;
   let drop, count, phase, pose, result, prior, sum, touched, measurement, fixed=null;
   const turns = () => Math.abs(sum) / (2*Math.PI);
@@ -177,24 +182,24 @@ export async function load({mj, zh, signal}) {
       yield {line:2, value:phase.toFixed(4)+' → '+startTick()};
     }
     const skip = fixed === null ? 0 : 2;
+    if (count === 0) yield {line:3-skip, value:packed.length+tr(' chars',' 个字符')+' · '+byteCount+' B'};
     const i = Math.round(data.time/dt) % 48;
-    yield {line:3-skip, value:String(i)};
+    yield {line:4-skip, value:String(i)};
     // Python's modulo stays nonnegative, including negative initial phases.
     pose = Math.floor((((phase+i)%48)+48)%48/6);
-    yield {line:4-skip, value:String(pose)};
-    const keys = Array.from({length:22}, (_,joint) => joint*8+pose);
-    const chars = packed && keys.map(k => packed[k]);
-    yield {line:5-skip, value:chars ? chars.slice(0,5).join('')+'…' : tr('22 targets','22 个目标')};
-    const u = chars ? chars.map(c => (c.charCodeAt(0)+26)%226-127) : keys.map(k => weights[k]);
-    yield {line:6-skip, value:u.slice(0,3).join(', ')+'…'};
+    yield {line:5-skip, value:String(pose)};
+    const chars = Array.from({length:22}, (_,joint) => packed[joint*8+pose]);
+    yield {line:6-skip, value:chars.join('')};
+    const u = chars.map(c => (c.charCodeAt(0)+26)%226-127);
+    yield {line:7-skip, value:u.slice(0,3).join(', ')+'…'};
     const ctrl = data.ctrl;
     for (let k=0; k<22; k++) ctrl[k*2] = .014*u[k];
-    yield {line:7-skip, value:'q₀ '+ctrl[0].toFixed(3)+' rad'};
+    yield {line:8-skip, value:'q₀ '+ctrl[0].toFixed(3)+' rad'};
     for (let n=0; n<stepsPerTick && !result; n++) advance();
     count++;
     if (!result && count >= ticksPerDrop)
       result = touched && turns()>=10 ? tr('Pass','通过') : tr('Fail','未通过');
-    yield {line:8-skip, value:data.time.toFixed(3)+' s'};
+    yield {line:9-skip, value:data.time.toFixed(3)+' s'};
     return Boolean(result);
   }
 
@@ -203,13 +208,14 @@ export async function load({mj, zh, signal}) {
       [tr('Result','结果'),result] : [tr('Pose','手势'),pose===null?'—':(pose+1)+' / 8']];
   }
   reset();
-  const trace=lines.slice();
+  const trace=[...prelude,payload,...cycle];
   // Absolute tick 0 is the beginning of the first encoded pose.
   // The old fixed comparison used the start chosen for seed 845230 (tick 36).
   function fixPhase(tick=null){
     if(tick!==null&&(!Number.isInteger(tick)||tick<0||tick>=48))throw new RangeError('Expected a tick in 0–47');
     fixed=tick;
-    trace.splice(0,trace.length,...(tick===null ? lines : ['a = '+tick+'  # fixed starting tick', ...lines.slice(3)]));
+    const setup=tick===null ? prelude : ['a = '+tick+'  # fixed starting tick'];
+    trace.splice(0,trace.length,...setup,payload,...cycle);
   }
   function startTick(){
     return phase===null?null:((Math.floor(phase)%48)+48)%48;

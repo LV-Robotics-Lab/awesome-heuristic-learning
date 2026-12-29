@@ -26,7 +26,7 @@ export function start(seed=1){
   if(![1,2,3,4].includes(seed))throw new RangeError('Opening seed must be 1 to 4');
   return {
     seed,draw:random(seed),board:new Uint8Array(size),history:new Set(),
-    moves:[],side:1,rank:[],counts:[],choice:null,revision:0,played:false,
+    moves:[],side:1,rank:[],counts:[],choice:null,decision:null,revision:0,played:false,
   };
 }
 
@@ -149,7 +149,7 @@ export const lines=[
   'v = opening_scores(moves, own, enemy)',
   'v = apply_tactics(v, groups, last_move)',
   'v += 0.45 * random_units(len(moves))',
-  'n = root_counts(v)',
+  'n = maximum(1, (100 * exp(.8 * minimum(v, 8))).astype(int))',
   'keep = n >= max(n) // 2',
   'choice = moves[keep][argmax(n[keep])]',
   'board.play(choice)',
@@ -167,14 +167,21 @@ export function* step(s){
   const us=distances(s.board,s.side),them=distances(s.board,3-s.side);
   yield trace(3,'19 × 19 × 2');
   const opening=f(1-f(s.board.filter(Boolean).length/110));
-  let v=moves.map(({p})=>prior(p,us[p],them[p],opening));
-  yield trace(4,'max '+Math.max(...v).toFixed(3));
-  v=moves.map((m,i)=>tactics(v[i],shape(s,groups,m),m.p,us[m.p],them[m.p],s.moves.at(-1)));
-  yield trace(5,'max '+Math.max(...v).toFixed(3));
-  v=v.map(x=>f(x+f(f(.45)*s.draw())));
+  const base=moves.map(({p})=>prior(p,us[p],them[p],opening));
+  yield trace(4,'max '+Math.max(...base).toFixed(3));
+  const adjusted=moves.map((m,i)=>tactics(base[i],shape(s,groups,m),m.p,us[m.p],them[m.p],s.moves.at(-1)));
+  yield trace(5,'max '+Math.max(...adjusted).toFixed(3));
+  const v=adjusted.map(x=>f(x+f(f(.45)*s.draw())));
   yield trace(6,'max '+Math.max(...v).toFixed(3));
   const counts=v.map(x=>Math.max(1,Math.trunc(f(100*f(Math.exp(f(f(.8)*Math.min(x,8))))))));
   const best=Math.max(...counts), min=Math.floor(best/2);
+  // Record the actual components before the board changes. Inspecting a
+  // decision must never draw another random number or alter the opening.
+  const top=moves.map((_,i)=>i).sort((i,j)=>counts[j]-counts[i]).slice(0,4);
+  s.decision={move:s.moves.length+1,side:s.side,legal:moves.length,top:top.map(i=>({
+    point:vertex(moves[i].p),base:base[i],tactics:adjusted[i]-base[i],
+    noise:v[i]-adjusted[i],score:v[i],weight:counts[i]
+  }))};
   yield trace(7,'max '+best);
   s.counts=Array(size).fill(0);
   moves.forEach(({p},i)=>{if(counts[i]>=min){s.counts[p]=counts[i];s.rank.push(p)}});

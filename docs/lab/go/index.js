@@ -1,5 +1,5 @@
 import {referenceFile} from '../reference.js';
-import {limit,lines,start,step,vertex} from './engine.js';
+import {limit,lines,start,step,vertex} from './engine.js?v=weights';
 
 const source='https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/6.2/start/solution.h';
 const css=`
@@ -68,7 +68,8 @@ function render(canvas,s,tr){
   });
   if(!side)return;
   label(tr('Moves','落子'),sideX,top+14,pale);
-  const rows=Math.min(6,Math.floor((size*.55-22)/23));
+  const sy=top+Math.max(size*.45,Math.min(size*.58,size-116));
+  const rows=Math.min(6,Math.floor((sy-top-39)/23));
   for(let i=0;i<rows;i++){
     const n=s.moves.length-1-i, y=top+41+i*23;
     if(n<0)break;
@@ -76,10 +77,9 @@ function render(canvas,s,tr){
     dot(sideX+36,y,7,n%2?pale:'#050606');c.strokeStyle='#7f8580';c.lineWidth=.8;c.stroke();
     label(vertex(s.moves[n]),sideX+54,y,i===0?color:pale);
   }
-  const sy=top+size*.58;
   c.fillStyle='#3f4741';c.fillRect(sideX,sy-14,w-sideX-5,1);
-  label(tr('Root counts','根节点权重'),sideX,sy+7,pale);
-  const topMoves=s.rank.slice().sort((a,b)=>s.counts[b]-s.counts[a]).slice(0,Math.min(4,Math.floor((size*.42-16)/24)));
+  label(tr('Top weights','落点权重'),sideX,sy+7,pale);
+  const topMoves=s.rank.slice().sort((a,b)=>s.counts[b]-s.counts[a]).slice(0,Math.min(4,Math.max(0,Math.floor((size+top-sy-16)/24))));
   if(!topMoves.length)label('…',sideX,sy+34,dim);
   for(let i=0;i<topMoves.length;i++){
     const p=topMoves[i], y=sy+34+i*24;
@@ -112,7 +112,7 @@ async function reference(signal) {
   }
 }
 
-export async function load({view,zh,signal,restart}) {
+export async function load({view,zh,signal,restart,seekTo}) {
   const raw=await reference(signal);
   signal?.throwIfAborted();
   const tr=(a,b)=>zh?b:a;
@@ -136,12 +136,18 @@ export async function load({view,zh,signal,restart}) {
   observer.observe(canvas);draw();
   return {
     lines,raw,source,dt:.94,draw,reset,
+    get decision(){return s.decision},
+    seek(move){
+      if(!Number.isInteger(move)||move<1||move>limit)return;
+      reset();
+      seekTo(()=>move<limit&&s.moves.length===move);
+    },
     *tick(){return yield* step(s)},
     readout:()=>{
       const p=s.moves.at(-1);
       return [
         [tr('Last move','上一手'),p==null?'—':vertex(p)],
-        [tr('Candidates','候选点'),s.rank.length?String(s.rank.length):'—'],
+        [tr('Shortlist','入选点'),s.rank.length?String(s.rank.length):'—'],
       ];
     },
     time:()=>tr('Move ','手数 ')+s.moves.length+' / '+limit,
