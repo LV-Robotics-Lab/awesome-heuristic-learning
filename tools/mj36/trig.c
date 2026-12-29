@@ -25,14 +25,24 @@ static double cos_series(double z) {
   return p;
 }
 
+static double oscillator(double x, int cosine);
+
 double __wrap_sin(double x) {
+#ifdef MJ_WIDE_HINGES
+  if (fabs(x) > 0.7853981633974483) return oscillator(x, 0);
+#else
   if (fabs(x) > 0.78) return __real_sin(x);
+#endif
   double z = x * x;
   return x + (z * sin_series(z)) * x;
 }
 
 double __wrap_cos(double x) {
+#ifdef MJ_WIDE_HINGES
+  if (fabs(x) > 0.7853981633974483) return oscillator(x, 1);
+#else
   if (fabs(x) > 0.78) return __real_cos(x);
+#endif
   double z = x * x;
   return fma(z, cos_series(z), 1.0);
 }
@@ -59,6 +69,7 @@ static double oscillator(double x, int cosine) {
   return quadrant & 2 ? -v : v;
 }
 
+#ifndef MJ_WIDE_HINGES
 #define EXPORT(name) __attribute__((export_name(#name)))
 EXPORT(phase_sin) double phase_sin(double x) { return oscillator(x, 0); }
 EXPORT(phase_cos) double phase_cos(double x) { return oscillator(x, 1); }
@@ -148,3 +159,4 @@ EXPORT(tilt_angle) double tilt_angle(double y, double x) {
   }
   return copysign(a.hi,y);
 }
+#endif

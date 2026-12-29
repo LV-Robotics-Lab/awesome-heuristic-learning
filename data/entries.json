@@ -78,16 +78,16 @@
       "revo-gif"
     ],
     "metric": [
-      "5.74 revolutions in 20 seconds of simulation.",
-      "作者报告仿真中 20 秒转动 5.74 圈。"
+      "Xu reports 5.74 turns in 20 s. Our 10 s script run gives 2.79 turns. Extending it to 20 s gives 5.76.",
+      "作者报告 20 秒转动 5.74 圈。原脚本运行 10 秒，我们实测 2.79 圈。延长到 20 秒，实测 5.76 圈。"
     ],
     "detail": [
       "Xu used SVD and symbolic regression to extract a shared sine and cosine rhythm from a controller tuned by CMA-ES. A discrete search then tuned one byte per joint. The controller receives no measurements of the ball during execution.",
       "Xu 先用 CMA-ES 优化控制器，再用奇异值分解和符号回归提取共享的正弦、余弦节律，最后搜索每个关节的一个编码字节。运行时不再测量球的位置。"
     ],
     "note": [
-      "103 bytes cover the NumPy control snippet and weights. The reported 20 s result spans twice the length of the X demo. The repository GIF lasts 6 s.",
-      "103 字节只计 NumPy 控制片段和权重。20 秒数据来自仓库报告。X 演示约 10 秒，仓库动图为 6 秒。"
+      "The 103 bytes include the weights and NumPy snippet. For this initial grasp the browser matched the Python run on all 210,000 commands and 10,000 joint position and velocity samples. We count signed rotations about the vertical axis.",
+      "103 字节包含 NumPy 片段和权重。默认抓握下，浏览器的 21 万个驱动指令和 1 万步的位置、速度都与原生 Python 一致。圈数按绕竖直轴的有向旋转计算。"
     ],
     "scope": {
       "kind": "named",

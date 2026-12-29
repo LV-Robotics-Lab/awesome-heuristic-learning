@@ -19,10 +19,10 @@ function geometries(model,id){
     const type=model.geom_type[i];
     if(!type||model.geom_group[i]===3)continue;
     const mesh=model.geom_dataid[i];
-    const name=mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,i)||'';
+    const name=model.geomName?model.geomName(i):mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,i)||'';
     let material=model.geom_matid[i],color=material<0?model.geom_rgba.slice(i*4,i*4+4):model.mat_rgba.slice(material*4,material*4+4);
     if(!color[3])continue;
-    const body=mj.mj_id2name(model,mj.mjtObj.mjOBJ_BODY.value,model.geom_bodyid[i])||'';
+    const body=model.bodyName?model.bodyName(model.geom_bodyid[i]):mj.mj_id2name(model,mj.mjtObj.mjOBJ_BODY.value,model.geom_bodyid[i])||'';
     if(type===7&&!meshes[mesh]){
       const va=model.mesh_vertadr[mesh]*3,fa=model.mesh_faceadr[mesh]*3;
       meshes[mesh]={v:Float32Array.from(model.mesh_vert.subarray(va,va+model.mesh_vertnum[mesh]*3)),
@@ -48,13 +48,14 @@ function frame(extra={}){
   postMessage({...extra,...task.detail?.(),...runner.state(),...detail,pos,rot,xy:task.camera?.planar?[renderState.qpos[0],0]:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
 }
 async function start({id,zh,seed,fixed,options}){
-  const mod=await import('./'+id+'/index.js?v=editions');
-  mj=await loadPhysics(id);
+  const mod=await import('./'+id+'/index.js?v=revo');
+  mj=id==='ball'?null:await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
+  if(task.mj)mj=task.mj;
   runner=new Runner(task);
   if(id==='pen'){task.fixPhase(fixed);runner.reset(seed)}
   if(id==='envpool'||id==='ant')runner.reset(seed);
-  renderState=new mj.MjData(task.model);
+  renderState=mj.renderState??new mj.MjData(task.model);
   const {lines,raw,source,camera}=task;
   const constants=id==='pen'?{packed:task.packed,weights:task.weights,original:task.original}:{};
   frame({start:true,reset:true,sourceSpec:task.sourceSpec,guide:task.guide,lines,raw,source,camera,...constants,...geometries(task.model,id)});
@@ -63,7 +64,7 @@ function fail(e){postMessage({error:String(e?.message||e)})}
 self.onmessage=({data:m})=>{
   try{
     if(m.action==='start')return start(m).catch(fail);
-    if(m.action==='reset'){task.fixPhase?.(m.fixed);runner.reset(m.seed)}
+    if(m.action==='reset'){task.fixPhase?.(m.fixed);task.setDuration?.(m.duration);runner.reset(m.seed)}
     if(m.action==='compare')return postMessage({comparison:task.compare()});
     if(m.action==='step')task.stepAction?task.stepAction(runner):runner.step();
     if(m.action==='finish'){while(!runner.done)runner.step()}
@@ -78,6 +79,6 @@ self.onmessage=({data:m})=>{
         runner.advance(Math.min(m.seconds,runner.dt/Number(m.mode)),m.mode);
       }else runner.advance(m.seconds,m.mode);
     }
-    frame({reset:m.action==='reset',trace:m.action==='reset'&&task.fixPhase?task.lines:undefined});
+    frame({finished:m.action==='finish',reset:m.action==='reset',trace:m.action==='reset'&&task.fixPhase?task.lines:undefined});
   }catch(e){fail(e)}
 };

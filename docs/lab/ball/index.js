@@ -2,39 +2,27 @@
 // from BrainCoTech/RevoSysID. See the adjacent MIT license.
 const source = 'https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/minimal.py';
 
-async function loadScene(mj, signal) {
-  const response = await fetch(new URL('./scene.bin', import.meta.url), {signal});
-  if (!response.ok) throw new Error('Revo3 scene HTTP ' + response.status);
-  const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
-  const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
-  signal?.throwIfAborted();
-  const end = bytes.indexOf(10);
-  const {files, policy} = JSON.parse(new TextDecoder().decode(bytes.subarray(0, end)));
-  const vfs = new mj.MjVFS();
-  try {
-    let offset = end + 1;
-    for (const [filename, size] of files) {
-      vfs.addBuffer(filename, bytes.subarray(offset, offset + size));
-      offset += size;
-    }
-    if (offset !== bytes.length) throw new Error('Incomplete Revo3 bundle');
-    const model = mj.MjModel.from_xml_path('revo3_ball_scene.xml', vfs);
-    return {model, raw: policy};
-  } finally {
-    vfs.delete();
-  }
-}
+import {solver,world} from '../vendor/mj315/index.js?v=revo';
+import {scene,policy} from './model.js?v=revo';
 
-export async function load({mj, zh, signal}) {
-  const {model, raw} = await loadScene(mj, signal);
-  let data;
+export async function load({zh, signal, options={}}) {
+  const [api, modelBytes, {math,raw}] = await Promise.all([
+    solver(signal,options.accelerate),scene(signal),policy(signal)
+  ]);
+  signal?.throwIfAborted();
+  const mj = world(api,modelBytes);
+  const {model,data} = mj;
+  let duration;
+  function setDuration(seconds) {
+    duration = seconds === 20 ? 20 : 10;
+  }
+  setDuration(options.duration);
   try {
     // The packed model has 21 hand hinges, then the free ball joint.
     const literal = raw.match(/\[\*b"([^"]+)"\]/)?.[1];
     if (literal?.length !== 21 || model.nu !== 21 || model.nv !== 27 || model.nbody !== 59) {
       throw new Error('Unexpected Revo3 model or weights');
     }
-    data = new mj.MjData(model);
     const lines = [
       't = 8 * d.time',
       'wave = [3, sin(t), cos(t)]',
@@ -50,7 +38,7 @@ export async function load({mj, zh, signal}) {
     let turns, rate, wave;
     function reset() {
       mj.mj_resetData(model, data);
-      mj.mj_forward(model, data);
+      // minimal.py starts with fresh data, before any forward solve.
       turns = rate = 0;
       wave = null;
     }
@@ -58,7 +46,7 @@ export async function load({mj, zh, signal}) {
       const t = 8 * data.time;
       yield {line: 0, value: t.toFixed(3) + ' rad'};
 
-      const s = Math.sin(t), c = Math.cos(t);
+      const s = math.sine(t), c = math.cosine(t);
       yield {line: 1, value: '[3, ' + s.toFixed(2) + ', ' + c.toFixed(2) + ']'};
 
       const b = Array.from(literal, x => x.charCodeAt(0));
@@ -77,7 +65,7 @@ export async function load({mj, zh, signal}) {
       yield {line: 3, value: '3 × 21 · int64'};
 
       for (let j = 0; j < 21; j++) {
-        u[j] = 3 * weights[j] + s * weights[21 + j] + c * weights[42 + j];
+        u[j] = math.dot(weights[j],weights[21 + j],weights[42 + j],s,c);
       }
       yield {line: 4, value: 'u[0] ' + u[0].toExponential(3)};
 
@@ -94,7 +82,7 @@ export async function load({mj, zh, signal}) {
       rate = (R[k] * v[24] + R[k + 1] * v[25] + R[k + 2] * v[26]) / (2 * Math.PI);
       turns += rate * dt;
       yield {line: 6, value: data.time.toFixed(3) + ' s'};
-      return data.time >= 20 - dt * .5;
+      return data.time >= duration - dt * .5;
     }
     function readout() {
       return [
@@ -104,9 +92,8 @@ export async function load({mj, zh, signal}) {
     }
     const camera = {target: [-.085, .006, .019], eye: [.135, .16, .25]};
     reset();
-    return {model, data, raw, lines, source, tick, reset, readout, camera, waveState:()=>wave};
+    return {mj, model, data, setDuration, raw, lines, source, tick, reset, readout, camera, waveState:()=>wave};
   } catch (error) {
-    data?.delete();
     model.delete();
     throw error;
   }

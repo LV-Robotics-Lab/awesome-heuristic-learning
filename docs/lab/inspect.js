@@ -1,4 +1,4 @@
-import {guide} from './guide.js?v=joint';
+import {guide} from './guide.js?v=revo';
 
 function add(parent, tag, className, label) {
   const el=document.createElement(tag);

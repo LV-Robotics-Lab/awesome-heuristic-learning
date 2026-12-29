@@ -4,29 +4,39 @@
 
 Each character in the 21-byte literal supplies one joint’s three coefficients. Raising each byte to powers 15, 16 and 17 overflows signed 64-bit integers in NumPy. The browser reproduces that wraparound with `BigInt.asIntN`, converts the coefficients to double precision and multiplies by the constant, sine and cosine terms. The ball’s motion is measured only for display. It does not influence the commands.
 
-## Measurement
+## Where the script stops
 
-The simulation starts from MuJoCo reset. One decision advances 2 ms. We extend the original script’s 5,000 steps to 10,000 to match the [20-second experiment](https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/README.md). To measure signed turns, rotate the sphere’s local angular velocity into the world frame and integrate its vertical component divided by 2π. This counts spin about the world Z axis. A tilted or wobbling sphere can travel a greater total angular distance.
+The [original loop](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ball) calls `mj_step` 5,000 times at 2 ms per step. The [20-second run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?duration=20#ball) keeps the same controller and initial grasp and makes 5,000 additional calls. Both choices start from a fresh `MjData`.
 
-With MuJoCo WASM 3.15.0, the default run produced **5.73563 turns**. The ball center stayed between 44.02 and 61.96 mm above the world origin after stepping. The author reports 5.74 turns. This check covers the default initial condition only.
+| Run | Steps | Signed turns | Steps in contact |
+| --- | ---: | ---: | ---: |
+| Original script | 5,000 | 2.78869 | 4,974 |
+| Extended run | 10,000 | 5.75509 | 9,974 |
 
-## Check the result
+The [author reports 5.74 turns](https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/README.md) in 20 s. Neither `minimal.py` nor [viewer.py](https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/viewer.py) specifies a turn counter. We rotate the local angular velocity into world coordinates with the rotation matrix available after each `mj_step` and integrate its signed vertical component divided by 2π. We count a touch when MuJoCo reports a ball–hand contact with nonpositive separation. First contact is step 27. The sphere stays in contact for every remaining step. This test covers the default grasp only.
 
-Run from the repository root with Node.js 22.12 or newer. The second command also requires Python and NumPy.
+## Verification
 
-```sh
-node tools/ball/check.mjs
+[native.py](native.py) checks the source digest, observes the original loop and continues the exact assignment for the extension. [check.mjs](check.mjs) checks all seven line events, the two stopping conditions, reset and contact. The [browser](browser.mjs) and both [WebAssembly solver builds](../mj315/) matched Python on all 210,000 commands and all 10,000 samples of time, 28 positions and 27 velocities. On the arm64 reference system the SHA-256 of these 10,000 rows of 77 little-endian doubles is `89f963d6291b7670304f3183eaaf6a2db0ab4fd4dc2ea478f179105d705cda6a`. Other math libraries may round the same expression differently.
+
+From the repository root, use Node 22.18+, Python 3.12, MuJoCo 3.15.0 and NumPy 2.2.6.
+
+~~~sh
+git clone https://github.com/DavidLXu/revo3-heuristic-learning.git
+git -C revo3-heuristic-learning checkout 02a6f6889383f280f6ab8ff1b3fbbaef496f2983
+python3 tools/ball/native.py revo3-heuristic-learning /tmp/ball.f64
+node tools/ball/check.mjs - /tmp/ball.f64
+node tools/ball/check.mjs - /tmp/ball.f64 --scalar
 python3 tools/ball/check_numpy.py
-```
+~~~
 
-The first command runs the shipped scene and controller, checks the seven execution steps in order, measures the ball motion and verifies reset. The second runs that check and compares all 210,000 commands against the NumPy expression at exactly the same times. The maximum absolute discrepancy with NumPy 2.5.5 was 4.44 × 10⁻¹⁶.
+With Playwright installed and `node tools/preview.mjs 4198` running in a second terminal, run `node tools/ball/browser.mjs`. Give it an HTTPS site root ending in `/` to check a deployment. The test exercises both durations on English desktop and Chinese mobile layouts, then recomputes the trajectory digest inside Chromium.
 
 ## Rebuild the scene
 
-```sh
-git clone https://github.com/DavidLXu/revo3-heuristic-learning.git
-git -C revo3-heuristic-learning checkout 02a6f6889383f280f6ab8ff1b3fbbaef496f2983
+~~~sh
 python3 tools/ball/pack_scene.py revo3-heuristic-learning
-```
+python3 tools/ball/model.py revo3-heuristic-learning /path/to/wasi-sdk --write
+~~~
 
-The packer checks the source digest and collects the original MJCF, 147 meshes and one texture into a single gzip file. Its first line is a JSON manifest with the compact policy and ordered file sizes. The remaining bytes are the unmodified files read into a temporary MuJoCo virtual filesystem. The [MIT license](../../docs/lab/ball/LICENSE.txt) credits Lixin Xu and BrainCoTech, the source of the Revo3 meshes and identified dynamics.
+[pack_scene.py](pack_scene.py) archives the unchanged MJCF, 147 meshes, texture and policy text. [model.py](model.py) uses this archive to verify the inputs before compiling them with Python MuJoCo. The [lossless decoder](../../docs/lab/ball/model.js) reconstructs all 52,867,902 bytes of the binary scene, including every mesh bounding box, then verifies the model digest. The archive and the packed scene contain no trajectory or action log. [wave.c](wave.c) uses WASI SDK 35.0 to reproduce the reference scalar sine, cosine and three-term dot product. Only the model, controller and solver are fetched for simulation.

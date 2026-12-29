@@ -2,7 +2,7 @@ import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=
 import {sceneMenu} from './envpool/controls.js?v=joint';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=texture';
-import {annotations} from './inspect.js?v=joint';
+import {annotations} from './inspect.js?v=revo';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -143,6 +143,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('line');
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
+    if(active==='ball')url.searchParams.delete('duration');
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
@@ -179,7 +180,7 @@ function choose(id,scroll=false,restore=null){
   const source=window.catalog.entries.find(e=>e.id===id);
   const search=new URL(location.href).searchParams;
   const pool=id==='envpool'||id==='ant'?sceneMenu(id,search,tr,svg):null;
-  const options=id==='fivedemos'?tableOptions(search):undefined;
+  const options=id==='fivedemos'?tableOptions(search):id==='ball'?{duration:search.get('duration')==='20'?20:10}:undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
   const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
@@ -198,7 +199,10 @@ function choose(id,scroll=false,restore=null){
       '<option value="standard">'+tr('16 mm · Original grip','16 mm · 原始抓握')+'</option>'+
       '<option value="wide">'+tr('17.6 mm · Original grip','17.6 mm · 原始抓握')+'</option>'+
       '<option value="adjusted">'+tr('17.6 mm · Adjusted grip','17.6 mm · 调整抓握')+'</option></select>'+svg('down')+'</label>':'')+
-    (pool&&pool.scene!=='ant'?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (id==='ball'?'<label class="pen-grip duration"><select aria-label="'+tr('Simulation duration','仿真时长')+'">'+
+      '<option value="10">'+tr('10 s · Original script','10 秒 · 原脚本')+'</option>'+
+      '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option></select>'+svg('down')+'</label>':'')+
+    (id==='ball'||pool&&pool.scene!=='ant'?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
     '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
@@ -233,28 +237,32 @@ function choose(id,scroll=false,restore=null){
   const intro=q('.guide-text'),scroller=q('.scrollcode'),hint=q('.hint');
   let fixedTick=null,selected=-1,explainCode;
   let task,runner,worker,stage,ready=false,clock=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,
-      busy=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
+      busy=false,finishing=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
   q('.original-link').href=source.links.Code||source.links.Notebook||source.links.Paper||Object.values(source.links)[0];
   const toggle=q('.toggle'),step=q('.step'),reset=q('.reset'),status=q('.runstate');
-  const table=options&&tableControls({panel,options,t:tr,
+  const table=id==='fivedemos'&&tableControls({panel,options,t:tr,
     reload(){
       const expanded=bench.classList.contains('expanded');
       active='';choose(id);
       if(expanded)q('.enlarge').click();
     },
     send(action){playing=false;clock=0;buttons();run(action)}
-  });
+  })||null;
   const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.pool-finish,.home')];
-  const en=()=>{for(const el of actions)el.disabled=!ready};
+  const en=()=>{for(const el of actions)el.disabled=!ready||finishing};
   en();
   function buttons(){
     const done=last?.done;
     toggle.innerHTML=(playing&&!done?svg('pause'):svg('play'))+'<span>'+(done?tr('Replay','再来一次'):playing?tr('Pause','暂停'):tr('Run','运行'))+'</span>';
-    step.disabled=!!done||!ready;
-    if(q('.pool-finish'))q('.pool-finish').hidden=!!done;
+    step.disabled=!!done||!ready||finishing;
+    const finish=q('.pool-finish');
+    if(finish){
+      finish.hidden=!!done;
+      text(finish,finishing?tr('Computing…','计算中…'):tr('Run to end','运行到结束'));
+    }
     step.title=step.ariaLabel=tr('Advance one line','执行下一行');
     reset.title=reset.ariaLabel=tr('Reset experiment','重置实验');
-    status.textContent=done?tr('Finished','已结束'):!playing?tr('Paused','已暂停'):slider.value==='trace'?tr('Line by line','逐行慢放'):tr('Running','运行中');
+    status.textContent=finishing?tr('Computing…','计算中…'):done?tr('Finished','已结束'):!playing?tr('Paused','已暂停'):slider.value==='trace'?tr('Line by line','逐行慢放'):tr('Running','运行中');
     bench.classList.toggle('playing',!!(playing&&!done));
   }
   buttons();
@@ -263,7 +271,7 @@ function choose(id,scroll=false,restore=null){
   view.append(loading);text(q('.watch span'),tr('Initializing','初始化'));
   function error(e){
     if(!alive||hasError)return;
-    hasError=true;playing=ready=false;en();buttons();console.warn(id,e);
+    hasError=true;finishing=playing=ready=false;en();buttons();console.warn(id,e);
     const box=document.createElement('div');box.className='failure';
     box.textContent=tr('Could not load this experiment. Check the network and retry.','实验未能载入，请检查网络后重试。');
     if(/WebGL/i.test(String(e)))box.textContent=tr('This 3D view requires WebGL 2.','此三维视图需要浏览器开启 WebGL 2。');
@@ -391,7 +399,7 @@ function choose(id,scroll=false,restore=null){
   function run(action,seconds=0){
     if(!ready)return;
     if(physics){
-      busy=true;worker.postMessage({action,seconds,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      busy=true;worker.postMessage({action,seconds,duration:options?.duration,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       if(action==='reset')runner.reset();
       if(action==='step')runner.step();
@@ -442,7 +450,7 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       const studio=import('./studio.js?v=stride');
-      worker=new Worker(new URL('./worker.js?v=editions',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=revo',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -457,7 +465,9 @@ function choose(id,scroll=false,restore=null){
           if(s.trace&&task.lines[0]!==s.trace[0]){
             task.lines=s.trace;listing();
           }
+          if(s.finished){finishing=false;en()}
           busy=false;paint(s);
+          if(s.finished)buttons();
         }catch(e){error(e)}
       };
       worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg,trial:pool.trial}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
@@ -477,6 +487,19 @@ function choose(id,scroll=false,restore=null){
   step.onclick=()=>{table?.hide();playing=false;if(mode!=='trace')show('trace');run('step');buttons()};
   reset.onclick=()=>{run('reset');clock=0;buttons()};
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
+  if(id==='ball'){
+    const duration=q('.duration select');
+    duration.value=String(options.duration);
+    duration.onchange=()=>{
+      options.duration=Number(duration.value);
+      const url=new URL(location.href);
+      url.hash='ball';
+      url.searchParams.set('duration',duration.value);
+      history.replaceState(null,'',url);
+      if(last?.done)playing=true;
+      run('reset');clock=0;buttons();
+    };
+  }
   if(id==='pen'){
     const options=q('.seed select'),param=new URL(location.href).searchParams.get('seed');
     if([...options.options].some(o=>o.value===param))options.value=param;
@@ -561,8 +584,11 @@ function choose(id,scroll=false,restore=null){
       run('reset');playing=true;clock=0;buttons();
     };
     if(q('.push'))q('.push').onclick=()=>{if(last?.done)run('reset');run('kick');playing=true;buttons()};
-    if(q('.pool-finish'))q('.pool-finish').onclick=()=>{playing=false;run('finish');clock=0;buttons()};
   }
+  if(q('.pool-finish'))q('.pool-finish').onclick=()=>{
+    if(!ready||finishing||last?.done)return;
+    playing=false;finishing=true;en();buttons();clock=0;run('finish');
+  };
   if(physics)q('.home').onclick=()=>stage?.home();
   q('.notes').onclick=()=>{
     window.dispatchEvent(new CustomEvent('notes',{detail:id}));

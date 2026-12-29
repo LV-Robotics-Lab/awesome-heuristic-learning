@@ -37,15 +37,15 @@ export function guide(id, lines, t) {
       ]);
   }
   if(id==='ball')return pack(t('A clock drives 21 joints','用时钟驱动 21 个关节'),
-    t('The scene resets to the same grasp. Time alone sets the commands. The simulator measures sphere rotation for the display, and the policy never sees it.',
-      '每次从同一抓握状态开始。指令完全由时间决定。仿真器测量球的转速供界面显示，策略不读取这些值。'),[
+    t('The clock sets all 21 commands. The sphere first touches the hand on step 27. Contact and spin are measured only for display. The script stops at 10 s. Choose 20 s to run the same controller for twice as long.',
+      '时钟决定全部 21 路指令。第 27 步球第一次碰到手。接触和转速只用于测量，策略看不到它们。原脚本在 10 秒后停止，选 20 秒可让相同的控制器多跑 10 秒。'),[
       t('d is the simulation state. Its time in seconds sets the oscillation angle t at 8 radians per second.','d 是仿真状态。仿真秒数乘以 8，得到振荡相位 t，单位为弧度。'),
       t('wave combines a constant with two waves a quarter of a cycle apart. Mixing them gives each joint its own timing.','wave 包含一个常数和相差四分之一周期的两个波。不同的混合比例让关节错开运动。'),
       t('b holds 21 bytes, one per joint. These are the program’s stored parameters.','b 里有 21 个字节，每个关节对应一个参数。'),
       t('W has three rows. Raise each byte to powers 15, 16 and 17, retaining signed 64-bit wraparound as in NumPy.','W 有三行，每个字节分别取 15、16、17 次幂，保留 NumPy 的 64 位有符号整数回绕行为。'),
       t('The @ operator multiplies wave by W. Each entry of u mixes a bias, sine and cosine for one joint.','@ 表示矩阵乘法。u 的每一项为一个关节组合常量、正弦和余弦。'),
       t('Scale u down and add a base command of 0.5 to produce 21 actuator inputs in d.ctrl.','将 u 缩小再加上基准值 0.5，得到 21 路驱动指令 d.ctrl。'),
-      t('m describes the hand and ball. MuJoCo advances their state d by one physics step, solving for contact and friction.','m 描述手和球。MuJoCo 求解接触与摩擦，将状态 d 推进一个物理步。')
+      t('m describes the hand and ball. MuJoCo computes contact and friction, then advances d by 2 ms. The original loop takes 5,000 steps.','m 描述手和球。MuJoCo 求解接触和摩擦，将状态 d 推进 2 毫秒。原脚本共推进 5,000 步。')
     ]);
   if(id==='mnist'){
     const jelly=lines[7].startsWith('key ='), small=lines[1].startsWith('dx,');

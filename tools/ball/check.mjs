@@ -1,19 +1,23 @@
 // Run the shipped Revo3 demo without a browser using Node 22.12+.
 import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
-import {gunzipSync} from 'node:zlib';
-import init from '../../docs/lab/vendor/mujoco.js';
-import {load} from '../../docs/lab/ball/index.js';
+import {createHash} from 'node:crypto';
+import {load as loadController} from '../../docs/lab/ball/index.js';
 
 const files = new URL('../../docs/lab/', import.meta.url);
-const wasm = await readFile(new URL('vendor/mujoco.bin', files));
-const mj = await init({wasmBinary: gunzipSync(wasm)});
 const nativeFetch = globalThis.fetch;
 globalThis.fetch = async url => {
-  assert.equal(url.href, new URL('ball/scene.bin', files).href);
+  assert.ok(url.href.startsWith(files.href+'ball/') || url.href.startsWith(files.href+'vendor/mj315/'));
   return new Response(await readFile(url));
 };
-const demo = await load({mj, zh: false}).finally(() => { globalThis.fetch = nativeFetch; });
+const options = {accelerate: !process.argv.includes('--scalar')};
+const demo = await loadController({options,zh:false}).finally(() => { globalThis.fetch=nativeFetch; });
+const args = process.argv.slice(2).filter(a=>a!=='--scalar');
+const expected = args[1] ? await readFile(args[1]) : null;
+const truth = expected && new Float64Array(expected.buffer,expected.byteOffset,expected.byteLength/8);
+if(truth)assert.equal(truth.length,10000*78);
+const state = createHash('sha256');
+const step = new Float64Array(77);
 const {model, data} = demo;
 try {
   assert.equal(Buffer.byteLength(demo.raw), 103);
@@ -21,6 +25,20 @@ try {
   assert.equal(model.nmesh, 147);
   assert.equal(model.nu, 21);
   assert.equal(data.time, 0);
+  // The default follows the file's exact stopping condition.
+  for(let i=0;i<5000;i++){
+    const it=demo.tick();
+    let event;
+    do {event=it.next()} while(!event.done);
+    assert.equal(event.value,i===4999);
+  }
+  assert.equal(demo.readout()[0][1],'2.79');
+  const midpoint=data.qpos.slice();
+  demo.setDuration(20);
+  demo.reset();
+  const sphere = Array.from({length:model.ngeom},(_,i)=>i).find(i=>model.geomName(i)==='ball_geom');
+  assert.ok(Number.isInteger(sphere));
+  let contacts=0;
   const rows = new Float64Array(10000 * 22);
   let minHeight = Infinity, maxHeight = 0;
   const start = Array.from(data.qpos);
@@ -44,6 +62,17 @@ try {
     const end = it.next();
     assert(end.done);
     assert.equal(end.value, i === 9999);
+    const touching=demo.mj.contact(sphere);
+    assert.equal(touching,Number(i>=26));
+    contacts+=touching;
+    if(i===4999)assert.deepEqual(data.qpos,midpoint);
+    step[0]=data.time;
+    step.set(data.ctrl,1);
+    step.set(data.qpos,22);
+    step.set(data.qvel,50);
+    state.update(Buffer.from(step.buffer));
+    if(truth)assert.deepEqual(step,truth.subarray(i*78,i*78+77),'Sample '+(i+1));
+    assert.equal(demo.mj.warning(),0);
     minHeight = Math.min(minHeight, data.qpos[23]);
     maxHeight = Math.max(maxHeight, data.qpos[23]);
     const R = data.xmat, v = data.qvel;
@@ -53,13 +82,15 @@ try {
   assert(minHeight > .025 && maxHeight < .08);
   assert(Math.abs(turns - 5.74) < .1);
   assert.equal(demo.readout()[0][1], turns.toFixed(2));
-  console.log({mujoco: mj.mj_versionString(), steps: 10000, turns, minHeight, maxHeight});
+  const digest=state.digest('hex');
+  assert.equal(contacts,9974);
+  assert.equal(digest,'89f963d6291b7670304f3183eaaf6a2db0ab4fd4dc2ea478f179105d705cda6a');
+  console.log({contacts,fused:demo.mj.accelerated,steps:10000,turns,minHeight,maxHeight,digest});
   demo.reset();
   assert.equal(data.time, 0);
   assert.equal(demo.readout()[0][1], '0.00');
   assert.deepEqual(Array.from(data.qpos), start);
-  if (process.argv[2]) await writeFile(process.argv[2], Buffer.from(rows.buffer));
+  if (args[0] && args[0]!=='-') await writeFile(args[0], Buffer.from(rows.buffer));
 } finally {
-  data.delete();
   model.delete();
 }
