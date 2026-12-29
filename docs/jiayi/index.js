@@ -15,7 +15,7 @@ const run=(title,id,args='')=>link(title,back+(args?(zh?'&':'?')+args:'')+'#'+id
 const notes=(title,id)=>link(title,back+'#notes-'+id);
 const docs=gh+'LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/lbg/README.md';
 const bench=link(t('Verification protocol','复核方法'),docs);
-const nav={studies:t('Experiments','实验'),controls:'MuJoCo',atari:'Atari',vision:'CIFAR-100',files:t('Source files','文件索引')};
+const nav={studies:t('Experiments','实验'),grips:t('Pen spinning','转笔'),controls:'MuJoCo',atari:'Atari',vision:'CIFAR-100',files:t('Source files','文件索引')};
 const detail=x=>'<span class="detail">'+x+'</span>';
 const p=(s,cl='')=>'<p class="'+cl+'">'+s+'</p>';
 const h=(x,n=2)=>'<h'+n+'>'+x+'</h'+n+'>';
@@ -58,7 +58,7 @@ function studies(){
     [src('LunarLander','lbg',hl+'lunar_lander.py')+' · '+src('BipedalWalker','lbg',hl+'bipedal_walker.py'),t('Local means of 274.8732 and 278.8688 differ from the original 274.8770 and 294.4260.','本地均分 274.8732 和 278.8688，原始记录为 274.8770 和 294.4260。'),link(t('Checks','核对'),docs+'#other-environments')]
   ];
   const part2=[
-    [src(t('Pen spinning','转笔'),'bnn','unitree/365b.py'),t('Choose a starting phase from a reading at release or use one fixed phase on every drop.','可以在松笔时读取一次笔的状态来选相位，也能给所有初始条件固定同一个相位。'),run(t('Run','运行'),'pen')+' · '+link('48 '+t('phases','相位'),'../essay/#phase-sweep')],
+    [src(t('Pen spinning','转笔'),'bnn','unitree/365b.py'),t('Choose a starting phase from a reading at release or use one fixed phase on every drop.','可以在松笔时读取一次笔的状态来选相位，也能给所有初始条件固定同一个相位。'),run(t('Run','运行'),'pen')+' · '+link('48 '+t('phases','相位'),'../essay/#phase-sweep')+' · '+link(t('Grips','握法'),'#grips')],
     [src(t('Go 6.2','围棋 6.2'),'bnn','go/6.2/start/solution.h')+' · '+src('6.3','bnn','go/6.3/selected/solution.h'),t('Watch the 6.2 starter play to the end or take either colour against the selected 6.3 player. Its 75% result is against Pachi in the published match.','6.2 初版能自弈到终局，6.3 终版支持任选黑白对弈。75% 指对 Pachi 的那组测试。'),run(t('Play','对弈'),'go63')+' · '+run(t('Self-play','自弈'),'go')],
     [src('CIFAR-100','bnn','cifar100/no-imports/README.md'),t('The gallery runs five programs. Four occur in the essay’s main comparison. The fifth is an additional Python variant from the repository.','在线能跑五版，其中四版出现在文章主表，另一版来自仓库的 Python 对照。'),run(t('Run','运行'),'cifar100')+' · '+link(t('All eight','主表八版'),'#vision')],
     [src('ImageNet','bnn','imagenet/evaluate.py'),t('Versions 6.2 and 6.3 extract image features, pool them and score labels. See the training code and evaluation protocol.','6.2 与 6.3 提取并汇聚图像特征，为类别评分。可查训练代码与评测设置。'),notes(t('Sources','资料'),'imagenet')],
@@ -71,6 +71,19 @@ function studies(){
     t(' inserts the article and its appendix from the ','把文章及复现附录填入模板。正文见')+src(t('English','英文'),'lbg','learning-beyond-gradient.en.md')+
     t(' and ','和')+src(t('Chinese sources','中文源码'),'lbg','learning-beyond-gradient.md')+t('. Section A.2 gives the commands.','，命令在附录 A.2。'),'muted')+
     table(labels,rows)+h(names.bnn,3)+table(labels,part2);
+}
+function grips(){
+  const seed=(n,k,label)=>run(label,'pen','seed='+n+(k?'&grip='+k:''));
+  const rows=[
+    ['845275','31',seed(845275,'','30.79'),seed(845275,'wide',t('Dropped · 0.56 s','掉笔 · 0.56 秒')),seed(845275,'adjusted','30.77')],
+    ['845306','37',seed(845306,'','30.71'),seed(845306,'wide','30.72'),seed(845306,'adjusted',t('Dropped · 0.89 s','掉笔 · 0.89 秒'))],
+    [t('Passes','成功次数'),'—','111 / 128','113 / 128','118 / 128']
+  ];
+  $('#grips').innerHTML=h(t('One drop, two grips','同一次落笔，两种握法'))+
+    p(t('Each row starts from the same height, angle and sensor noise. Select a turn count or drop time to run it in MuJoCo. Widening the pen changes the physics. The revised program changes 62 of the 176 target angles while keeping the timing rule.','同一行的高度、朝向、传感器噪声完全相同。点击圈数或掉笔时间可在 MuJoCo 中运行。换粗笔会改变物理模型，调整版程序改了 176 个目标角中的 62 个，起始拍公式不变。'))+
+    table([t('Seed','种子'),t('Tick','起始拍'),t('16 mm · original','16 mm · 原版'),t('17.6 mm · original','17.6 mm · 原版'),t('17.6 mm · adjusted','17.6 mm · 调整版')],rows,'numbers')+
+    p(t('With the wider pen the new grip rescued ten drops and lost five. All 256 pass flags matched the original CPU evaluator. Eleven turn counts differed at two decimal places. The authors used a different set of 1,024 drops.','对粗笔，调整后有 10 次由失败变为成功，也有 5 次由成功变成失败。两组共 256 次判定与原生 CPU 评估器一致，圈数保留两位小数时有 11 次不同。作者视频使用另外 1,024 次落笔。'),'note')+
+    p([src('365b.py','bnn','unitree/365b.py'),src('365b-thick.py','bnn','unitree/365b-thick.py'),link(t('All 256 trials','全部 256 次结果'),docs.replace('lbg/README.md','pen/grips.csv')),link(t('Verification','复核方法'),docs.replace('lbg/README.md','pen/README.md#changing-the-grip'))].join(' · '),'muted');
 }
 function controls(){
   const rows=S.mujoco.map(([name,anchor,author,own,n])=>[
@@ -178,6 +191,7 @@ function files(){
 }
 locale();
 studies();
+grips();
 controls();
 arcade();
 vision();

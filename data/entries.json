@@ -33,8 +33,8 @@
       "作者报告仿真中 1,024 次落笔成功 913 次。"
     ],
     "detail": [
-      "The agent used the pen trajectory to score and revise the program. A success requires contact, at least ten effective net turns and no floor contact over 60 seconds. The author reports 89.2% on the 16 mm pen. A 17.6 mm pen lowered success to 84.9%. Changing the grip using a trace of the original pen brought it to 90.1%.",
-      "智能体根据笔的运动轨迹给动作打分，反复改写程序。成功条件是碰到笔、60 秒内不落地，且净转动至少 10 个有效圈。作者报告直径 16 mm 时成功率为 89.2%。换成 17.6 mm 的笔后降至 84.9%，根据原笔轨迹调整握法后回升到 90.1%。"
+      "The agent used the pen trajectory to score and revise the program. A success requires contact, at least ten effective net turns and no floor contact over 60 seconds. The author reports 89.2% on the 16 mm pen. A 17.6 mm pen lowered success to 84.9%. Changing the grip using a trace of the original pen brought it to 90.1%. On the separate CPU starts the two grips passed 113 and 118 of 128 drops respectively.",
+      "智能体根据笔的运动轨迹给动作打分，反复改写程序。成功条件是碰到笔、60 秒内不落地，且净转动至少 10 个有效圈。作者报告直径 16 mm 时成功率为 89.2%。换成 17.6 mm 的笔后降至 84.9%，根据原笔轨迹调整握法后回升到 90.1%。在单独的 128 个 CPU 测试起点上，两版握法对粗笔分别成功 113 和 118 次。"
     ],
     "note": [
       "365 bytes include the eight sets of 22 joint targets. The scene and evaluator are separate. On our own 1,024 fresh drops, measuring once passed 894 times. The best fixed start from a separate 128-drop sweep passed 417 times.",

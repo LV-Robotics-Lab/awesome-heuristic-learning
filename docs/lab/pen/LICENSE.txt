@@ -1,4 +1,4 @@
-Unitree Dex5-S hand and 16 mm pen scene
+Unitree Dex5-S hand with 16 mm and 17.6 mm pen scenes
 https://github.com/unitreerobotics/unitree_dex5s_pen_spin/tree/c94e1e8496f743f469d14475475166b14923747c
 Compiled scene and joint friction via Jiayi Weng, Beating Neural Nets with Code
 https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree

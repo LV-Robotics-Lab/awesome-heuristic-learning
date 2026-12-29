@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import init from '../../docs/lab/vendor/mujoco.js';
 import {load} from '../../docs/lab/pen/index.js';
 
-export async function loadLocal(path) {
+export async function loadLocal(path, options) {
   const binary = new URL('../../docs/lab/vendor/mujoco.bin',import.meta.url);
   const mj = await init({wasmBinary:gunzipSync(readFileSync(binary))});
   assert.equal(mj.mj_versionString(),'3.15.0');
@@ -16,7 +16,7 @@ export async function loadLocal(path) {
     return original ? new Response(original) : new Response('',{status:404});
   };
   try {
-    const sim = await load({mj,zh:false});
+    const sim = await load({mj,zh:false,options});
     assert.equal(!!sim.raw,!!original);
     return {mj,sim};
   } finally {

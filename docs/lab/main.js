@@ -1,6 +1,6 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
 import {Runner} from './runner.js';
-import {annotations} from './inspect.js?v=rig';
+import {annotations} from './inspect.js?v=diameter';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -102,7 +102,7 @@ let active,close=()=>{},session=0,refreshPlayer=()=>{};
 const recognized=id=>Object.hasOwn(cases,id);
 const fragment=()=>location.hash.slice(1);
 const firstDemo=fragment()||'pen';
-function choose(id,scroll=false){
+function choose(id,scroll=false,restore=null){
   if(!recognized(id))return;
   if(scroll)document.querySelector('#showcase').scrollIntoView({block:'start'});
   if(active===id)return;
@@ -111,6 +111,7 @@ function choose(id,scroll=false){
     url.searchParams.delete('line');
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
+    if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
     if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
     url.searchParams.delete('frame');
@@ -141,7 +142,9 @@ function choose(id,scroll=false){
     return;
   }
   const source=window.catalog.entries.find(e=>e.id===id);
-  const options=id==='fivedemos'?tableOptions(new URL(location.href).searchParams):undefined;
+  const search=new URL(location.href).searchParams;
+  const options=id==='fivedemos'?tableOptions(search):undefined;
+  const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
   const rawKind=options?.variant?tr('Base','底本'):['ant','envpool'].includes(id)?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
@@ -151,11 +154,15 @@ function choose(id,scroll=false){
       '<button class="measured" aria-pressed="true">'+tr('Read pen once','观测一次')+'</button>'+
       '<button class="fixed" aria-pressed="false">'+tr('Fixed tick','固定起点')+'</button>'+
       '<label class="phase" hidden><select aria-label="'+tr('Fixed starting tick, 0 to 47','固定起始拍，0 到 47')+'">'+
-      sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
+      sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick&&grip==='standard'?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
     (id==='envpool'?'<button class="push">'+tr('Push cart','推车')+'</button>':'')+
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
     (id==='go'?goSwitch(id):'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
+    (id==='pen'?'<label class="pen-grip"><select aria-label="'+tr('Pen diameter and grip','笔直径与抓握策略')+'">'+
+      '<option value="standard">'+tr('16 mm · Original grip','16 mm · 原始抓握')+'</option>'+
+      '<option value="wide">'+tr('17.6 mm · Original grip','17.6 mm · 原始抓握')+'</option>'+
+      '<option value="adjusted">'+tr('17.6 mm · Adjusted grip','17.6 mm · 调整抓握')+'</option></select>'+svg('down')+'</label>':'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
     '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+cfg[3]+'</span>'+
@@ -201,7 +208,7 @@ function choose(id,scroll=false){
     },
     send(action){playing=false;clock=0;buttons();run(action)}
   });
-  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.home')];
+  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.home')];
   const en=()=>{for(const el of actions)el.disabled=!ready};
   en();
   function buttons(){
@@ -371,7 +378,11 @@ function choose(id,scroll=false){
     if(id==='tanks'&&params.has('sample'))task.seek(Number(params.get('sample')));
     if(id==='cifar100'&&params.has('rule'))task.seek(Number(params.get('rule')));
     if(id==='go'&&params.has('move'))task.seek(params.get('move')==='end'?'end':Number(params.get('move')));
-    if(params.get('view')==='guide')show('guide');
+    if(restore){
+      show(restore.mode);playing=restore.playing;slider.value=restore.speed;
+      if(restore.selected>=0&&rows[restore.selected])lineFocus(restore.selected);
+      q('.pen-grip select')?.focus({preventScroll:true});
+    }else if(params.get('view')==='guide')show('guide');
     else if(id===firstDemo&&ticket===1){
       const i=Number(params.get('line'))-1;
       if(rows[i])lineFocus(i);
@@ -380,8 +391,8 @@ function choose(id,scroll=false){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js?v=table');
-      worker=new Worker(new URL('./worker.js?v=table',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=diameter');
+      worker=new Worker(new URL('./worker.js?v=diameter',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -399,7 +410,7 @@ function choose(id,scroll=false){
           busy=false;paint(s);
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id,zh,options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v=rig');
       if(ticket!==session)return;
@@ -419,6 +430,18 @@ function choose(id,scroll=false){
   if(id==='pen'){
     const options=q('.seed select'),param=new URL(location.href).searchParams.get('seed');
     if([...options.options].some(o=>o.value===param))options.value=param;
+    const gripPicker=q('.pen-grip select');
+    gripPicker.value=grip;
+    gripPicker.onchange=()=>{
+      const url=new URL(location.href);
+      if(gripPicker.value==='standard')url.searchParams.delete('grip');
+      else url.searchParams.set('grip',gripPicker.value);
+      url.searchParams.set('seed',options.value);url.hash='pen';
+      history.replaceState(null,'',url);
+      const expanded=bench.classList.contains('expanded');
+      active='';choose(id,false,{playing:last?.done?true:playing,mode,selected,speed:slider.value});
+      if(expanded)q('.enlarge').click();
+    };
     const phase=q('.phase select'),measured=q('.measured'),fixed=q('.fixed');
     const value=new URL(location.href).searchParams.get('phase');
     // Previous links used "fixed" for the first demonstration's tick.
@@ -431,12 +454,16 @@ function choose(id,scroll=false){
       q('.phase').hidden=!forced;
       fixed.title=tr('Ignore the pen. Start every drop at tick '+phase.value+'.','不读取笔的位置和方向，每次从第 '+phase.value+' 拍开始。');
       measured.title=tr('Read height and direction once to choose the starting tick.','根据松笔时的高度和朝向选起始拍。');
-      phase.title=tr('★ Tick '+sweep.tick+' worked best on the 128 test drops.','★ 第 '+sweep.tick+' 拍在这 128 次落笔中表现最好。');
+      phase.title=grip!=='standard'?tr('Manual starting tick for the 17.6 mm pen.','手动指定粗笔的起始拍。'):tr('★ Tick '+sweep.tick+' worked best on the 128 test drops.','★ 第 '+sweep.tick+' 拍在这 128 次落笔中表现最好。');
       const rate=sweep.counts[fixedTick];
       const note=forced?tr(
         'No pen reading. Every drop starts at tick '+fixedTick+' ('+rate+'/128 passed). ★ marks the best fixed tick.',
         '不读取笔的状态。每次都从第 '+fixedTick+' 拍开始（成功 '+rate+'/128）。★ 表示最佳固定起点。'):notes.pen;
-      text(q('.blurb'),note);
+      const thickNote=grip==='adjusted'
+        ?tr('Same 17.6 mm pen. The adjusted program changes 62 of 176 joint targets. The timing rule stays the same.','同一支 17.6 毫米的笔。调整版改动了 176 个关节目标中的 62 个，起始拍公式不变。')
+        :tr('The pen is 10% thicker. The program still uses all 176 original joint targets.','笔加粗了 10%，程序保留原来的 176 个关节目标。');
+      text(q('.blurb'),grip==='standard'?note:thickNote+(forced?tr(' Manual start at tick '+fixedTick+'.','当前手动固定在第 '+fixedTick+' 拍。'):''));
+      if(grip!=='standard')text(q('.phase-link'),tr('16 mm · 48 starts','16 mm · 48 起点'));
       text(q('.program-size'),forced&&mode!=='raw'?tr('Fixed','固定实验'):cfg[3]);
     }
     describe();

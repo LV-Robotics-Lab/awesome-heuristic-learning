@@ -33,6 +33,8 @@ A decision can match the author’s implementation on a recorded observation eve
 
 ## How much does the pen reading help?
 
+[Try the wider pen](https://lv-robotics-lab.github.io/awesome-heuristic-learning/jiayi/#grips) to isolate grip from timing. The [paired runs](tools/pen/README.md#changing-the-grip) compare both 365-byte programs at the same 17.6 mm diameter.
+
 [Read the pen once](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?seed=845230#pen) or [start at tick 13](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?seed=845230&phase=13#pen). The hand moves immediately in both runs. Only the initial offset in its 48-tick cycle changes.
 
 | Paired 16 mm drops | Read once | Fixed at tick 13 | Difference |

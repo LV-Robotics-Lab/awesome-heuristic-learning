@@ -122,7 +122,7 @@ function indexHref(anchor=''){
   return (location.protocol==='file:'?'jiayi/index.html':'./jiayi/')+tr('','?lang=zh')+(anchor?'#'+anchor:'');
 }
 function studyLink(e){
-  const section={bnn:'studies',lbg:'studies',ant:'controls',envpool:'controls',cifar100:'vision',imagenet:'studies',pong:'atari',breakout:'atari',doom:'studies',montezuma:'studies',classic:'studies',pen:'studies',go:'studies'}[e.id];
+  const section={bnn:'studies',lbg:'studies',ant:'controls',envpool:'controls',cifar100:'vision',imagenet:'studies',pong:'atari',breakout:'atari',doom:'studies',montezuma:'studies',classic:'studies',pen:'grips',go:'studies'}[e.id];
   return section?'<a class="notes-run" href="'+indexHref(section)+'">'+tr('Explore Jiayi Weng’s experiments ↗','查阅 Jiayi Weng 的实验索引 ↗')+'</a>':'';
 }
 function render(){

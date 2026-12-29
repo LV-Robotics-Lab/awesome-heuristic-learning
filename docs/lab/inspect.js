@@ -124,7 +124,12 @@ function packedTargets(source,box,task,t) {
   const columns=Array.from({length:8},()=>[]);
   for(let j=0;j<22;j++){
     const group=add(source,'span','str target-group');
-    for(let p=0;p<8;p++)columns[p].push(add(group,'span','',task.packed[j*8+p]));
+    for(let p=0;p<8;p++){
+      const k=j*8+p,changed=task.original&&task.original[k]!==task.weights[k];
+      const item=add(group,'span',changed?'target-edited':'',task.packed[k]);
+      if(changed)item.title=t('Joint ','关节 ')+j+' · '+(task.original[k]*.014).toFixed(3)+' → '+(task.weights[k]*.014).toFixed(3)+' rad';
+      columns[p].push(item);
+    }
   }
   add(source,'span','str',"'");
   const controls=add(box,'div','joint');
@@ -133,6 +138,8 @@ function packedTargets(source,box,task,t) {
   for(let j=0;j<22;j++)picker.add(new Option(t('Joint ','关节 ')+j,String(j)));
   const index=add(controls,'code');
   copyCode(controls,source,t('Copy packed','复制 packed'),t);
+  const changed=task.original?.some((v,k)=>v!==task.weights[k]);
+  if(changed)add(box,'p','legend',t('Orange selects the current pose. Underlines show the 62 angles that changed for the wider pen.','橙色标注当前手势，下划线标注粗笔调整版改过的 62 个目标角。'));
   const angle=add(box,'code','payload');
   let pose;
   function inspect(){
@@ -144,7 +151,8 @@ function packedTargets(source,box,task,t) {
     const j=Number(picker.value), k=8*j+pose, ch=task.packed[k];
     angle.hidden=false;
     set(index,"p = "+pose+" · packed["+k+"] = '"+ch+"'");
-    set(angle,'(('+ch.charCodeAt(0)+' + 26) % 226 − 127) × 0.014 = '+(task.weights[k]*.014).toFixed(3)+' rad');
+    set(angle,'(('+ch.charCodeAt(0)+' + 26) % 226 − 127) × 0.014 = '+(task.weights[k]*.014).toFixed(3)+' rad'+
+      (changed?t(' · original ',' · 原始值 ')+(task.original[k]*.014).toFixed(3)+' rad':''));
   }
   picker.onchange=inspect;
   inspect();

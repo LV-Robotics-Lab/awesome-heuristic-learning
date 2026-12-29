@@ -45,14 +45,14 @@ function frame(extra={}){
   postMessage({...extra,...task.detail?.(),...runner.state(),...detail,pos,rot,xy:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
 }
 async function start({id,zh,seed,fixed,options}){
-  const mod=await import('./'+id+'/index.js?v=weights');
+  const mod=await import('./'+id+'/index.js?v=diameter');
   mj=await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   runner=new Runner(task);
   if(id==='pen'){task.fixPhase(fixed);runner.reset(seed)}
   renderState=new mj.MjData(task.model);
   const {lines,raw,source,camera}=task;
-  const constants=id==='pen'?{packed:task.packed,weights:task.weights}:{};
+  const constants=id==='pen'?{packed:task.packed,weights:task.weights,original:task.original}:{};
   frame({start:true,reset:true,guide:task.guide,lines,raw,source,camera,...constants,...geometries(task.model,id)});
 }
 function fail(e){postMessage({error:String(e?.message||e)})}

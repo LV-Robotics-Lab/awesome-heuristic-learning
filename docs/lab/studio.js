@@ -76,6 +76,7 @@ export function studio(view,id,initial){
   const camera=new T.PerspectiveCamera(settings.fov||36,1,.002,140);
   camera.up.set(...(settings.up||[0,0,1]));
   camera.position.copy(vec(settings.eye));
+  const falling=initial.shapes.find(s=>s.i===settings.falling);
   const controls=new OrbitControls(camera,canvas);
   controls.enablePan=false;controls.zoomToCursor=false;
   controls.target.copy(vec(settings.target));
@@ -131,6 +132,29 @@ export function studio(view,id,initial){
       if(settings.start){
         const s=T.MathUtils.smoothstep(parseFloat(frame.time),0,.52);
         target.lerp(vec(settings.start.target),1-s);eye.lerp(vec(settings.start.eye),1-s);
+      }
+      // A high release can start above the nominal hand camera. Fit the
+      // current ends of the pen and the palm until the hand has caught it.
+      if(falling && parseFloat(frame.time)<.45){
+        const i=falling.i, z=p[3*i+2];
+        const rise=Math.max(0,z-.17);
+        const ray=eye.clone().sub(target).normalize();
+        const right=camera.up.clone().cross(ray).normalize();
+        const above=ray.clone().cross(right);
+        const tan=Math.tan(camera.fov*PI/360);
+        let radius=eye.distanceTo(target)+rise*.69;
+        target.z+=rise*.51;
+        const offset=new T.Vector3(p[i*3],p[i*3+1],z).sub(target);
+        const axis=new T.Vector3(R[9*i+2],R[9*i+5],R[9*i+8]);
+        for(const sign of [-1,1]){
+          const tip=offset.clone().addScaledVector(axis,sign*falling.size[1]);
+          const dy=tip.dot(above), dx=tip.dot(right);
+          const margin=falling.size[0]*1.3;
+          const fy=(Math.abs(dy)+margin)/(dy>0?.72:.86);
+          const fx=(Math.abs(dx)+margin)/(.88*camera.aspect);
+          radius=Math.max(radius,tip.dot(ray)+Math.max(fx,fy)/tan/scale);
+        }
+        eye.copy(target).addScaledVector(ray,radius);
       }
       controls.target.copy(target);camera.position.copy(eye.sub(target).multiplyScalar(scale).add(target));
     }

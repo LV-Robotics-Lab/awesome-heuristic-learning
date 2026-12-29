@@ -98,6 +98,7 @@ def bullet(e, site, lang):
     elif key in RUNNABLE:
         refs.append(link(('Run','运行')[lang],site+'#'+key))
     if key=='pen':
+        refs.append(link(('Compare grips','对比握法')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')+'#grips'))
         refs.append(link(('48 starting ticks','48 个起点对照')[lang],SITE+'essay/#phase-sweep'))
     if e.get('media') or e.get('films') or key=='pixel':
         kind = ('Plot','原图') if key=='tanks' else (('GIF','动图') if e.get('films') and all(f['kind']=='gif' for f in e.get('films',[])) and not e.get('media') else ('Video','原视频'))

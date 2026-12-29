@@ -269,3 +269,15 @@ body.big-lab{overflow:hidden}
 @media(max-width:820px){
   .bench:has(.hp-tanks,.target-group):not(.explaining) .scrollcode:has(.listing:not([hidden])){max-height:none}
 }
+
+.pen-grip{position:absolute;top:62px;left:15px;display:flex;align-items:center;background:#1b1e1cee;border:1px solid #444946;border-radius:7px;color:#e2e6df;font-size:12px;font-weight:500}
+.pen-grip select{appearance:none;color:inherit;font:inherit;padding:6px 27px 6px 10px;cursor:pointer;border:0;border-radius:6px;background:transparent}
+.pen-grip select:focus-visible{outline:2px solid var(--action)}
+.pen-grip select option{background:#fff;color:#1c201f}
+.pen-grip svg{pointer-events:none;width:14px;margin-left:-20px}
+.target-edited{text-decoration:underline 1.5px #85d9ca;text-underline-offset:2px}
+.target-edited.target-active{text-decoration-color:#30312c}
+@container stage (max-width:408px){
+  .pen-grip{top:55px;left:9px;font-size:11px}
+  .pen-grip select{padding:5px 21px 5px 6px}
+}

@@ -1,11 +1,13 @@
 import {referenceFile} from '../reference.js';
 // Unitree Dex5-S. Model notices in LICENSE.txt. Physics and trace notes in tools/pen.
 import {plant, targetCodes, drops} from './inputs.js?v=targets';
+import {wideCodes, wideChanges, wideModel} from './thick.js';
 
 const revision = 'e474aa969ba603e232554e2f2ac97b1f5824fb5d';
 const path = 'Trinkle23897/beating-neural-nets';
-const source = 'https://github.com/' + path + '/blob/' + revision + '/unitree/365b.py';
-const digest = '03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b';
+const upstream = 'https://github.com/' + path + '/blob/' + revision + '/unitree/';
+const adjustedDigest = '856e02999b8ace66e52a9cb970f21fcc03d5f7cbc7e811b0c8d4696e3ff6c19e';
+const originalDigest = '03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b';
 const dt = 0.02;
 const firstSeed = 845230;
 const stepsPerTick = 4;
@@ -13,7 +15,7 @@ const ticksPerDrop = 3000;
 
 const camera = {
   target: [-.076, 0, .111], eye: [.100, -.185, .454],
-  start: {target: [-.076, 0, .209], eye: [.214, -.297, .777]},
+  falling: 48,
 };
 
 const prelude = [
@@ -32,15 +34,19 @@ const cycle = [
 
 // A failed external source request should never block the physics simulation.
 // The optional one-liner is verified and displayed as text. No remote code runs.
-async function fetchText(signal) {
+async function sha256(bytes) {
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2,'0')).join('');
+}
+async function fetchText(signal, filename, digest) {
   const controller = new AbortController();
   const cancel = () => controller.abort();
   const timeout = setTimeout(cancel, 3500);
   signal?.addEventListener('abort', cancel, {once:true});
   try {
     const urls = [
-      'https://raw.githubusercontent.com/' + path + '/' + revision + '/unitree/365b.py',
-      'https://trinkle23897.github.io/beating-neural-nets/unitree/365b.py',
+      'https://raw.githubusercontent.com/' + path + '/' + revision + '/unitree/' + filename,
+      'https://trinkle23897.github.io/beating-neural-nets/unitree/' + filename,
     ];
     for (const url of urls) {
       if (controller.signal.aborted) break;
@@ -49,9 +55,7 @@ async function fetchText(signal) {
         if (!res.ok) continue;
         const bytes = await res.arrayBuffer();
         if (bytes.byteLength !== 365) continue;
-        const hash = await crypto.subtle.digest('SHA-256', bytes);
-        const hex = Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2,'0')).join('');
-        if (hex === digest) return new TextDecoder().decode(bytes);
+        if (await sha256(bytes) === digest) return new TextDecoder().decode(bytes);
       } catch {}
     }
     return null;
@@ -61,12 +65,19 @@ async function fetchText(signal) {
   }
 }
 
-async function sceneBytes(signal) {
+async function sceneBytes(signal, thick) {
   const res = await fetch(new URL('./dex5s.bin', import.meta.url), {signal});
   if (!res.ok) throw new Error('Dex5-S model HTTP ' + res.status);
   const stream = res.body.pipeThrough(new DecompressionStream('gzip'));
   const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
   if (bytes.length !== 4793073) throw new Error('Incomplete Dex5-S scene');
+  if (thick) {
+    // Restore the original compiled thick scene, including its inertial parameters.
+    for (const [offset,base64] of wideChanges)
+      bytes.set(Uint8Array.from(atob(base64), c=>c.charCodeAt(0)), offset);
+    if (globalThis.crypto?.subtle && await sha256(bytes) !== wideModel)
+      throw new Error('Incorrect 17.6 mm scene');
+  }
   return bytes;
 }
 
@@ -102,8 +113,13 @@ function hasContact(data) {
   } finally { contacts.delete() }
 }
 
-export async function load({mj, zh, signal}) {
-  const [bytes, raw] = await Promise.all([sceneBytes(signal), fetchText(signal)]);
+export async function load({mj, zh, signal, options}) {
+  const adjusted = options?.grip === 'adjusted';
+  const thick = adjusted || options?.grip === 'wide';
+  const file = adjusted ? '365b-thick.py' : '365b.py';
+  const expected = adjusted ? adjustedDigest : originalDigest;
+  const source = upstream + file;
+  const [bytes, raw] = await Promise.all([sceneBytes(signal,thick), fetchText(signal,file,expected)]);
   signal?.throwIfAborted();
   const vfs = new mj.MjVFS();
   let model;
@@ -122,8 +138,11 @@ export async function load({mj, zh, signal}) {
   const warnStats = Array.from({length:warnings.size()}, (_,k) => warnings.get(k));
   const staticFriction = model.dof_frictionloss.slice(0,22);
   const radius = model.geom_size[3*48], half = model.geom_size[3*48+1];
-  const packed = raw ? raw.split("'")[1] : String.fromCodePoint(...targetCodes);
+  if(Math.abs(radius - (thick ? .0088 : .008)) > 1e-9)throw new Error('Wrong pen radius');
+  const packed = String.fromCodePoint(...(adjusted ? wideCodes : targetCodes));
+  if(raw && raw.split("'")[1] !== packed)throw new Error('Target codes do not match the original');
   const weights = Array.from(packed, c => (c.charCodeAt(0)+26)%226-127);
+  const original = thick ? targetCodes.map(n=>(n+26)%226-127) : null;
   const payload = "packed = '" + packed + "'";
   const byteCount = new TextEncoder().encode(packed).length;
   const tr = (en,cn) => zh ? cn : en;
@@ -221,5 +240,5 @@ export async function load({mj, zh, signal}) {
     return phase===null?null:((Math.floor(phase)%48)+48)%48;
   }
   return {model,data,raw,lines:trace,source,tick,reset,readout,camera,dt,fixPhase,startTick,
-    getObservation:()=>measurement, poseIndex:()=>pose, packed, weights};
+    getObservation:()=>measurement, poseIndex:()=>pose, packed, weights, original};
 }

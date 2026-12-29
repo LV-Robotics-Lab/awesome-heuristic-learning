@@ -96,3 +96,25 @@ python3 tools/pen/check_native.py /path/to/unitree --validate > /tmp/pen-native-
 Check out the linked upstream revision with `git lfs pull -I unitree/scene.npz`. With Python 3.12, NumPy 2.2.6 and MuJoCo 3.15.0, run `python tools/pen/prepare.py /path/to/beating-neural-nets/unitree`. The script extracts the nominal compiled model and friction constants from the pinned archive and stores the original character codes for the joint targets. It samples release configurations and camera perturbations using the CPU seeds. No positions after release or precomputed actions indexed by time are stored.
 
 The simulator takes one noisy palm-frame measurement at release. The [packed string](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?line=4#pen) holds eight targets for each of 22 joints. The highlighted character in each group is the one used by the current pose. Select a joint to inspect how its character becomes a target angle in radians. The trace decodes one pose at each 20 ms control tick. Each tick includes four 5 ms physics steps with velocity-dependent friction. The score accumulates the signed cross products of successive projected pen axes, then divides their absolute sum by 2π. A pass requires contact, at least ten effective turns in 60 seconds and no floor hit or simulation warning. A floor hit stops the browser early because the CPU evaluator stops credit at that instant.
+
+## Changing the grip
+
+[Try both grips](https://lv-robotics-lab.github.io/awesome-heuristic-learning/jiayi/#grips) · [Original](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree/365b.py) · [Adjusted](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree/365b-thick.py) · [Paired results](grips.csv)
+
+Both controllers use the same phase calculation. The adjusted version changes 62 of the 176 joint targets. The selector keeps the seed when switching programs. In the adjusted version, the underlined characters in `packed` are the changed angles. Orange selects the current pose.
+
+The compiled scenes share almost all their bytes. [prepare.py](prepare.py) reads both compiled models from `scene.npz` and records the differences. The browser restores the complete `mjb_thick` model and checks its SHA-256 on secure origins before loading it. The pen geometry in the viewer comes from the same model.
+
+| Model | Targets | Browser passes | Native passes | Pass flags matched | Turn counts matched to 0.01 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 17.6 mm | Original | 113 | 113 | 128/128 | 124/128 |
+| 17.6 mm | Adjusted | 118 | 118 | 128/128 | 121/128 |
+
+On the 128 CPU seeds the new grip saved ten drops, lost five and left the outcome unchanged on the other 113. The authors' [separate 1,024-drop experiment](https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree#try-a-10-thicker-pen) reports 869 and 923 passes. The original 48-start sweep above applies to the 16 mm scene only.
+
+Run the following in the same environment as `prepare.py`. The check calls the authors’ program on the native release observation, compares all 270,336 first-cycle targets, then runs the complete physics trials in native MuJoCo and the browser's WebAssembly module. The browser stops when the pen touches the floor. The native program integrates to 60 seconds and truncates credit at the first floor contact.
+
+~~~sh
+python3 tools/pen/grips.py /path/to/unitree > /tmp/grips.csv
+diff -u tools/pen/grips.csv /tmp/grips.csv
+~~~
