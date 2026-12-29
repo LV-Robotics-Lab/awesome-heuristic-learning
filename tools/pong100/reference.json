@@ -1,0 +1,78 @@
+{
+  "1": {
+    "digest": "f4e9338b13b35bca8c1e4a37826c4ea0aa26e5d2879e8511cab7fce50bb31861",
+    "different": 88100
+  },
+  "2": {
+    "digest": "f26293c5d6f1c4314d7f2a3348458c43a945199f8a22ba44cbe45749f36230d8",
+    "different": 55628
+  },
+  "3": {
+    "digest": "45eb9b7644440aacc633e21c8326c6950aba48e9cabb914d613223e69e5c7cba",
+    "different": 61942
+  },
+  "4": {
+    "digest": "013ba9421f61dc7b4060fe8c24bf75e9b6a719203486665f5d720baffa23fa27",
+    "different": 48560
+  },
+  "6": {
+    "digest": "9d97048a3dbd7a6736635487720a7de8198da8cd6b66c12671ad5accf113ef70",
+    "different": 54396
+  },
+  "7": {
+    "digest": "3d4cd54fc791359d863a1fe4a4bde92e82ff3cc73e635f6b8e79f127f8725fb8",
+    "different": 40967
+  },
+  "10": {
+    "digest": "fc83db666d533e2b718eebc9cf1802df8048e9cd36c45e2be55239f6bb4e15a9",
+    "different": 40963
+  },
+  "17": {
+    "digest": "d618151fabbb851705339e709bb6bf55f4607fa043ceff32b4b80e81c15d0028",
+    "different": 40962
+  },
+  "30": {
+    "digest": "9b686abe8aa8ed9f42b78c805942e379b99e9f93f6c6cd875c6e3aa61cbf6369",
+    "different": 40964
+  },
+  "33": {
+    "digest": "f974a5ab07144df97b39e38cb6f07c8ec6bbb8d1fee4e667cfb49ff465bd9e9b",
+    "different": 40948
+  },
+  "39": {
+    "digest": "feb90e42862cd57638dd0521dbed3d62bdf1672d904d89de81bd0825d79640fc",
+    "different": 35042
+  },
+  "40": {
+    "digest": "efbb15a8fa3e99f6859a15437c412e0b37c4eda76850f060e0af5974389196ad",
+    "different": 35038
+  },
+  "43": {
+    "digest": "941d571a41080f31217f35fa30a3cb4f0445d5a25e4f493601cf32068608a039",
+    "different": 3433
+  },
+  "45": {
+    "digest": "59f31a4294f506584106bc071e871785f1a1821f971b3182397ec3d8150cc3eb",
+    "different": 808
+  },
+  "52": {
+    "digest": "e50dd3fe461ce1e2ca3ae755c18c3a44f2782f321f4194fb286196bfd4dc34f0",
+    "different": 805
+  },
+  "53": {
+    "digest": "4fcd971a7afef19f9dd3b559782077967681d0a5bcb6e310de8e76306e012578",
+    "different": 792
+  },
+  "56": {
+    "digest": "c78eea7d63c5cb21ffc126f7933f82e2751c4e233fc8b4040f54c4a433d42f83",
+    "different": 13
+  },
+  "78": {
+    "digest": "d614cdb20d90c86dd6889e41fb1072df81609ee46dbecaaaafe29c721f0bb976",
+    "different": 7
+  },
+  "81": {
+    "digest": "2151fbdf494818e79cf930a219935dd4f8889283ae5da4f960d62eca572c82eb",
+    "different": 0
+  }
+}

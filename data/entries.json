@@ -923,8 +923,8 @@
     "author": "zpjbtdjm",
     "year": 2026,
     "summary": [
-      "Compare successive interception rules kept in a policy archive. The author reports 30 wins in 30 fixed evaluation games played to 11 points.",
-      "可以逐版查看存档中的拦截规则。作者报告在固定的 30 局 11 分制评测中全部获胜。"
+      "The 100 snapshots contain 19 distinct programs. Compare their choices on a recorded step. The author reports 30 wins on 30 fixed seeds.",
+      "100 份存档包含 19 个不同程序。可比较同一帧上的决策。作者报告在固定的 30 局评测中全部获胜。"
     ],
     "links": {
       "Code": "https://github.com/zpjbtdjm/pong-heuristic-learning",

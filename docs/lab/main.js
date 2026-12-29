@@ -19,6 +19,7 @@ const icons={
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
   breakout:'M3 3h18v4H3ZM3 9h5m3 0h4m3 0h3M9 20h9M12 14a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  pong100:'M3 3v18h18M5 16h4v-5h4V8h4V4h4M15 15h6',
   pong:'M3 3v11m18-4v11M10 3v2m0 5v3m0 5v3m7-14a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
   ant:'M8 10h8v4H8ZM8 10 5 5 2 8m14 2 3-5 3 3M8 14l-3 5-3-3m14-2 3 5 3-3',
   envpool:'M2 21h20M8 21v-4h8v4m-4-4 4-7-7-6M6 4a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm8 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z',
@@ -110,6 +111,7 @@ function choose(id,scroll=false){
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
     url.searchParams.delete('frame');
+    if(active==='pong100')for(const key of ['round','game'])url.searchParams.delete(key);
     if(active==='fivedemos')for(const key of ['task','revision','layout'])url.searchParams.delete(key);
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
@@ -165,6 +167,7 @@ function choose(id,scroll=false){
   const notes={
     pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),
     ball:tr('A clock drives all 21 joints. The hand gets no feedback from the sphere.','只用时钟控制 21 个关节，不读取小球的状态。'),
+    pong100:tr('Drag across 100 saved rounds. The orange mark follows your choice. Both policies see the same recorded step. Only 19 snapshots have distinct code.','拖动上方分差曲线切换 100 轮存档，橙线表示所选轮次。两版策略都读取同一帧，存档共有 19 种不同代码。'),
     mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
     tanks:tr('Pump history predicts the lower tank’s sensor voltage every four seconds. White shows the measured level.','根据水泵输入的历史，每四秒预测一次下水箱的水位传感器电压。白线是实测值。'),
     breakout:tr('White tracks the recorded paddle. Orange shows the controller’s response to the same ball. Try Before bounce and Contact.','白线是录像里的挡板，橙线是程序看到同一条球路后算出的挡板。可对比「撞墙前」和「接球」。'),
@@ -303,7 +306,7 @@ function choose(id,scroll=false){
     if(mode!=='raw')explainCode(state,mode==='guide',selected);
     text(q('.elapsed'),state.time);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
-    text(q('.watch output'),mode==='raw'?(task.raw?(id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'||moduleName==='paddle'?'Python':''):''):state.values[state.line]||'');
+    text(q('.watch output'),mode==='raw'?(task.raw?(id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'||id==='pong100'||moduleName==='paddle'?'Python':''):''):state.values[state.line]||'');
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
@@ -366,7 +369,7 @@ function choose(id,scroll=false){
     loading.remove();ready=true;en();listing();
     const params=new URL(location.href).searchParams;
     if(id==='tanks'&&params.has('sample'))task.seek(Number(params.get('sample')));
-    if(moduleName==='paddle'&&params.has('frame'))task.seek(Number(params.get('frame')));
+    if((moduleName==='paddle'||id==='pong100')&&params.has('frame'))task.seek(Number(params.get('frame')));
     if(id==='go'&&params.has('move'))task.seek(Number(params.get('move')));
     if(params.get('view')==='guide')show('guide');
     else if(id===firstDemo&&ticket===1){
@@ -400,7 +403,7 @@ function choose(id,scroll=false){
     }else{
       const mod=await import('./'+moduleName+'/index.js?v=weights');
       if(ticket!==session)return;
-      task=await mod.load({id,zh,view,signal,restart,refresh,seekTo});
+      task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}
       runner=new Runner(task);loaded();refresh();
     }
