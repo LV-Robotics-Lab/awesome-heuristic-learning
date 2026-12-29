@@ -83,8 +83,8 @@ export function guide(id, lines, t) {
       ]);
   }
   if(id==='tanks')return pack(t('Predict the lower tank’s sensor reading','预测下水箱的传感器读数'),
-    t('The pump fills the upper tank, which drains into the lower one. After two initial readings the model predicts the lower sensor voltage from pump history alone. The white measurements let you check the orange predictions.',
-      '水泵向上水箱注水，水再流进下水箱。模型用两次读数初始化，之后只根据水泵输入的历史预测下水箱的传感器电压。白线是用于核对的实测值，橙线是预测值。'),[
+    t('The pump fills the upper tank, which drains into the lower one. After two initial readings the model predicts the lower sensor voltage from pump history alone. The upper level is unmeasured. Compare the orange prediction with the white line on the lower tank. Both use volts. Impeller motion illustrates the drive signal.',
+      '水泵向上水箱注水，水再流进下水箱。模型用两次读数初始化，之后只根据水泵输入的历史预测下水箱的传感器电压。没有上水箱的水位读数。下水箱的白线是实测值，橙环是预测值，单位均为伏特。叶轮转动仅表示水泵驱动信号。'),[
       t('The notebook stores its fixed weights as Base64 text. Decoding the text recovers 80 bytes of parameters. The program and the measurements are separate.',
         '原始笔记本用 Base64 文本保存固定权重。解码后是 80 字节的参数，程序代码和测量数据另计。'),
       t('Read each pair of bytes as a little-endian float16. Arrange the 40 numbers in 20 rows and two columns. Rows start at 0. The output uses only the first entry in row 6. The second is unused.',

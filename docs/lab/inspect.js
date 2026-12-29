@@ -1,4 +1,4 @@
-import {guide} from './guide.js?v=voices';
+import {guide} from './guide.js?v=rig';
 
 function add(parent, tag, className, label) {
   const el=document.createElement(tag);

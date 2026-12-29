@@ -1,6 +1,6 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
 import {Runner} from './runner.js';
-import {annotations} from './inspect.js?v=voices';
+import {annotations} from './inspect.js?v=rig';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -177,7 +177,7 @@ function choose(id,scroll=false){
     commands:tr('Play a recording and compare the predicted word with its label. Try a mistake or open a 16 kHz mono PCM16 WAV. The file stays on this device.','播放录音，对比预测口令和真实标签。可以试试识别错误的样本，也可选择本地 16 kHz 单声道 PCM16 WAV，文件仅在本机处理。'),
     classic:tr('Switch policies on the same starting state. Every action uses the latest position and velocity.','保持起点不变，切换策略比较。每次决策都重新读取位置和速度。'),
     mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
-    tanks:tr('Pump history predicts the lower tank’s sensor voltage every four seconds. White shows the measured level.','根据水泵输入的历史，每四秒预测一次下水箱的水位传感器电压。白线是实测值。'),
+    tanks:tr('The pump feeds the upper tank. The white rim follows the lower sensor. The orange ring shows the model’s prediction.','水泵向上水箱注水。下水箱的白色水位线表示传感器实测值，橙环表示预测值。'),
     ant:tr('The released rhythmic gait runs on its own here. The recorded video adds a planner.','此处运行公开的节律步态，作者的对照视频还使用了规划器。'),
     envpool:tr('Push the cart to test the controller’s response to a disturbance.','给小车一个冲量，观察反馈控制如何响应。'),
     go:tr('The 6.2 starter plays both sides until two passes. Squares mark empty points awarded at the end. White gets 7.5 points of komi.','6.2 首版轮流执黑白，连续两次停着后数子。终局小方块标明空点归属，白方加 7.5 目。'),
@@ -401,7 +401,7 @@ function choose(id,scroll=false){
       };
       worker.postMessage({action:'start',id,zh,options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=verified');
+      const mod=await import('./'+moduleName+'/index.js?v=rig');
       if(ticket!==session)return;
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}
