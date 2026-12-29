@@ -1,6 +1,7 @@
+import {solver,world} from '../vendor/mj315/index.js?v=dex';
 import {referenceFile} from '../reference.js';
 // Unitree Dex5-S. Model notices in LICENSE.txt. Physics and trace notes in tools/pen.
-import {plant, targetCodes, drops} from './inputs.js?v=targets';
+import {plant, targetCodes, drops, validationHash} from './inputs.js?v=dex';
 import {wideCodes, wideChanges, wideModel} from './thick.js';
 
 const revision = 'e474aa969ba603e232554e2f2ac97b1f5824fb5d';
@@ -65,6 +66,20 @@ async function fetchText(signal, filename, digest) {
   }
 }
 
+async function validationReleases(signal) {
+  const response=await fetch(new URL('./releases.bin?v='+validationHash.slice(0,12),import.meta.url),{signal});
+  if(!response.ok)throw Error('Dex5-S releases HTTP '+response.status);
+  const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if(bytes.byteLength!==1024*19*8||await sha256(bytes)!==validationHash)throw Error('Invalid Dex5-S releases');
+  const file=new DataView(bytes);
+  return seed=>{
+    const row=Number(seed)-1845230;
+    if(!Number.isInteger(row)||row<0||row>=1024)return null;
+    const at=(offset,count)=>Array.from({length:count},(_,i)=>file.getFloat64(8*(19*row+offset+i),true));
+    return {q:at(0,7),offset:at(7,3),rotation:at(10,9)};
+  };
+}
+
 async function sceneBytes(signal, thick) {
   const res = await fetch(new URL('./dex5s.bin', import.meta.url), {signal});
   if (!res.ok) throw new Error('Dex5-S model HTTP ' + res.status);
@@ -78,6 +93,9 @@ async function sceneBytes(signal, thick) {
     if (globalThis.crypto?.subtle && await sha256(bytes) !== wideModel)
       throw new Error('Incorrect 17.6 mm scene');
   }
+  if(!thick && globalThis.crypto?.subtle &&
+     await sha256(bytes)!=='c8e7f83c2552225a2f46370e9b04e6d736e67bd8f725d709502a6dcf58fbcc7b')
+    throw new Error('Incorrect 16 mm scene');
   return bytes;
 }
 
@@ -99,43 +117,23 @@ function observe(data, drop) {
   ];
 }
 
-function hasContact(data) {
-  if (!data.ncon) return false;
-  const contacts = data.contact;
-  try {
-    for (let i=0; i<data.ncon; i++) {
-      const c = contacts.get(i);
-      const touching = c.dist <= 0 && c.geom.includes(48) && !c.geom.includes(0);
-      c.delete();
-      if (touching) return true;
-    }
-    return false;
-  } finally { contacts.delete() }
-}
-
-export async function load({mj, zh, signal, options}) {
+export async function load({zh,signal,options,accelerate=true}) {
   const adjusted = options?.grip === 'adjusted';
   const thick = adjusted || options?.grip === 'wide';
   const file = adjusted ? '365b-thick.py' : '365b.py';
   const expected = adjusted ? adjustedDigest : originalDigest;
   const source = upstream + file;
-  const [bytes, raw] = await Promise.all([sceneBytes(signal,thick), fetchText(signal,file,expected)]);
+  const [bytes,raw,physics,heldOut]=await Promise.all([
+    sceneBytes(signal,thick),fetchText(signal,file,expected),solver(signal,accelerate),validationReleases(signal),
+  ]);
   signal?.throwIfAborted();
-  const vfs = new mj.MjVFS();
-  let model;
-  try {
-    vfs.addBuffer('dex5s.mjb', bytes);
-    model = mj.MjModel.from_binary_path('dex5s.mjb', vfs);
-  } finally { vfs.delete() }
+  const mj=world(physics,bytes);
+  const {model,data}=mj;
   if (model.nq !== 29 || model.nu !== 44 || model.ngeom !== 49 ||
       model.opt.timestep !== dt / stepsPerTick) {
     model.delete();
     throw new Error('Unexpected Dex5-S model. Use MuJoCo 3.15.0');
   }
-  const data = new mj.MjData(model);
-  // The warning vector is owned by MjData. Hold its views, without deleting it.
-  const warnings = data.warning;
-  const warnStats = Array.from({length:warnings.size()}, (_,k) => warnings.get(k));
   const staticFriction = model.dof_frictionloss.slice(0,22);
   const radius = model.geom_size[3*48], half = model.geom_size[3*48+1];
   if(Math.abs(radius - (thick ? .0088 : .008)) > 1e-9)throw new Error('Wrong pen radius');
@@ -150,8 +148,8 @@ export async function load({mj, zh, signal, options}) {
   const turns = () => Math.abs(sum) / (2*Math.PI);
 
   function reset(seed=firstSeed, release) {
-    const next = release ?? drops[Number(seed) - firstSeed];
-    if (!next) throw new RangeError('Dex5-S seed must be 845230–845357');
+    const next = release ?? drops[Number(seed) - firstSeed] ?? heldOut(seed);
+    if (!next) throw new RangeError('Dex5-S seed must be 845230–845357 or 1845230–1846253');
     drop = next;
     mj.mj_resetData(model, data);
     model.dof_frictionloss.set(staticFriction);
@@ -168,17 +166,17 @@ export async function load({mj, zh, signal, options}) {
     const {kinetic, span, speed} = plant;
     const f = model.dof_frictionloss, vel = data.qvel;
     for (let k=0; k<22; k++)
-      f[k] = kinetic[k] + span[k] * Math.exp(-((vel[k]/speed)**2));
+      f[k] = kinetic[k] + span[k] * mj.decay(-((vel[k]/speed)**2));
     mj.mj_step(model,data);
     const axis = penAxis(data.qpos);
     const [x,y,z] = axis;
     const bottom = data.qpos[24] - half*Math.abs(z) - radius*Math.sqrt(Math.max(0,1-z*z));
-    if (!Number.isFinite(bottom) || warnStats.some(w => w.number)) {
+    if (!Number.isFinite(bottom) || mj.warning()) {
       result = tr('Warning','异常');
     } else if (bottom <= 0) {
       result = tr('Dropped','落地');
     } else {
-      if (!touched) touched = hasContact(data);
+      if (!touched) touched = Boolean(mj.contact(48));
       sum += prior[0]*y - prior[1]*x;
       prior = axis;
     }
@@ -239,6 +237,6 @@ export async function load({mj, zh, signal, options}) {
   function startTick(){
     return phase===null?null:((Math.floor(phase)%48)+48)%48;
   }
-  return {model,data,raw,lines:trace,source,tick,reset,readout,camera,dt,fixPhase,startTick,
+  return {mj,model,data,raw,lines:trace,source,tick,reset,readout,camera,dt,fixPhase,startTick,
     getObservation:()=>measurement, poseIndex:()=>pose, packed, weights, original};
 }

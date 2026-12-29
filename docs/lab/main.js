@@ -1,5 +1,5 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=editions';
-import {sceneMenu} from './envpool/controls.js?v=gym11';
+import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=texture';
 import {annotations} from './inspect.js?v=revo';
@@ -8,6 +8,11 @@ const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
 const cases={...window.labCases,ant:['Ant gait','四足步态','MuJoCo Ant','Rhythmic gait','physics'],go:['19×19 Go','围棋','19×19 Go','6.2 starter','go']};
 const goVariants=['63-selected','63-start','62-selected','62-start'];
+function penSeeds(){
+  return [[845230,128,tr('Selection','筛选集')],[1845230,1024,tr('Validation','验证集')]]
+    .map(([first,length,label])=>'<optgroup label="'+label+'">'+
+      Array.from({length},(_,i)=>'<option value="'+(first+i)+'">'+(first+i)+'</option>').join('')+'</optgroup>').join('');
+}
 function goControls(id,signal){
   const current=new URL(location.href);
   const requested=current.searchParams.get('player');
@@ -186,7 +191,7 @@ function choose(id,scroll=false,restore=null){
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head">'+(go?'':pool?.head||'<strong>'+cfg[2]+'</strong>')+
-    (id==='pen'?'<label class="seed"><span>Seed</span> <select aria-label="Seed">'+Array.from({length:128},(_,i)=>'<option value="'+(845230+i)+'">'+(845230+i)+'</option>').join('')+'</select>'+svg('down')+'</label>'+
+    (id==='pen'?'<label class="seed"><span>'+tr('Seed','种子')+'</span> <select aria-label="'+tr('Seed','种子')+'">'+penSeeds()+'</select>'+svg('down')+'</label>'+
       '<div class="start-method" role="group" aria-label="'+tr('Choose the starting tick','选择起始拍')+'">'+
       '<button class="measured" aria-pressed="true">'+tr('Read pen once','观测一次')+'</button>'+
       '<button class="fixed" aria-pressed="false">'+tr('Fixed tick','固定起点')+'</button>'+
@@ -202,7 +207,7 @@ function choose(id,scroll=false,restore=null){
     (id==='ball'?'<label class="pen-grip duration"><select aria-label="'+tr('Simulation duration','仿真时长')+'">'+
       '<option value="10">'+tr('10 s · Original script','10 秒 · 原脚本')+'</option>'+
       '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option></select>'+svg('down')+'</label>':'')+
-    (id==='ball'||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (id==='pen'||id==='ball'||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
     '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
@@ -450,7 +455,7 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       const studio=import('./studio.js?v=gym11');
-      worker=new Worker(new URL('./worker.js?v=gym11',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=dex',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -527,11 +532,18 @@ function choose(id,scroll=false,restore=null){
       q('.phase').hidden=!forced;
       fixed.title=tr('Ignore the pen. Start every drop at tick '+phase.value+'.','不读取笔的位置和方向，每次从第 '+phase.value+' 拍开始。');
       measured.title=tr('Read height and direction once to choose the starting tick.','根据松笔时的高度和朝向选起始拍。');
-      phase.title=grip!=='standard'?tr('Manual starting tick for the 17.6 mm pen.','手动指定粗笔的起始拍。'):tr('★ Tick '+sweep.tick+' worked best on the 128 test drops.','★ 第 '+sweep.tick+' 拍在这 128 次落笔中表现最好。');
+      phase.title=grip!=='standard'?tr('Manual starting tick for the 17.6 mm pen.','手动指定粗笔的起始拍。'):tr('★ Tick '+sweep.tick+' worked best on the 128 selection drops.','★ 第 '+sweep.tick+' 拍在筛选集的 128 次落笔中表现最好。');
       const rate=sweep.counts[fixedTick];
+      const validation=Number(options.value)>=1845230;
+      options.title=validation?tr('Validation · 1,024 new drops','验证集 · 1,024 次新落笔'):tr('Selection · 128 drops','筛选集 · 128 次落笔');
+      const verified=validation&&(fixedTick===sweep.tick||!forced);
+      const test=sweep.validation;
+      const result=verified?(forced?test.fixed:test.observed)+'/'+test.n:rate+'/128';
+      const score=verified?tr('Validation','验证集'):tr('Selection','筛选集');
       const note=forced?tr(
-        'No pen reading. Every drop starts at tick '+fixedTick+' ('+rate+'/128 passed). ★ marks the best fixed tick.',
-        '不读取笔的状态。每次都从第 '+fixedTick+' 拍开始（成功 '+rate+'/128）。★ 表示最佳固定起点。'):notes.pen;
+        'Start at tick '+fixedTick+' without reading the pen. '+score+' · '+result+' passed.',
+        '不读取笔的状态，固定从第 '+fixedTick+' 拍开始。'+score+'通过 '+result+'。'):
+        notes.pen+(validation?tr(' Validation · '+result+' passed.','验证集通过 '+result+'。'):'');
       const thickNote=grip==='adjusted'
         ?tr('Same 17.6 mm pen. The adjusted program changes 62 of 176 joint targets. The timing rule stays the same.','同一支 17.6 毫米的笔。调整版改动了 176 个关节目标中的 62 个，起始拍公式不变。')
         :tr('The pen is 10% thicker. The program still uses all 176 original joint targets.','笔加粗了 10%，程序保留原来的 176 个关节目标。');

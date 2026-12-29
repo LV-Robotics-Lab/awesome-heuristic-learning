@@ -45,14 +45,14 @@ We fixed the wrist and the 16 mm pen model, and used the same releases, friction
 | Evaluation | One observation | Fixed tick 13 | Gain in percentage points |
 | --- | ---: | ---: | ---: |
 | [Select the best fixed tick](selection.csv) | 111/128 (86.72%) | 61/128 (47.66%) | 39.06 |
-| [Evaluate on fresh seeds](validation.csv) | 894/1,024 (87.30%) | 417/1,024 (40.72%) | 46.58 |
+| [Evaluate on fresh seeds](validation.csv) | 895/1,024 (87.40%) | 417/1,024 (40.72%) | 46.68 |
 
-Tick 13 was the unique maximum in the [48 scores](phase-summary.csv). We chose the lowest tick in case of ties and reserved the disjoint seeds 1845230–1846253 for validation. No offset was selected on the validation data. The paired gain on fresh drops has an approximate 95% interval of 43.10–50.07 percentage points, using the sample standard error of the within-drop difference in success indicators. This interval measures variation over releases under the simulated setup.
+Tick 13 was the unique maximum in the [48 scores](phase-summary.csv). We chose the lowest tick in case of ties and reserved the disjoint seeds 1845230–1846253 for validation. No offset was selected on the validation data. The paired gain on fresh drops has an approximate 95% interval of 43.21–50.15 percentage points, using the sample standard error of the within-drop difference in success indicators. This interval measures variation over releases under the simulated setup.
 
 | Pairs | Both passed | Only observed passed | Only fixed passed | Both failed |
 | --- | ---: | ---: | ---: | ---: |
 | Selection | 53 | 58 | 8 | 9 |
-| Validation | 379 | 515 | 38 | 92 |
+| Validation | 380 | 515 | 37 | 92 |
 
 On every selection seed, replaying the fixed tick chosen by the original matched the complete original result at the recorded precision. In the [full grid](phase-grid.csv), each release had between 1 and 25 successful starting ticks (median 16). That includes all 17 failures of the original rule. These alternatives were found by checking outcomes after the fact. Choosing the right one in advance is a separate problem.
 
@@ -81,19 +81,28 @@ diff -u tools/pen/fixed-phase.csv /tmp/pen-fixed-phase.csv
 
 ## Native cross-check
 
-The original [CPU evaluator](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree/eval.py) runs the original function and a fixed version that decodes the same characters at tick 13. The script checks the exact SHA-256 of the evaluator, scene and policy before running them. Pass flags matched for all [256 selection episodes](native.csv). Turn counts in the selection set differed by up to 0.05 after rounding to two decimals.
+Across all [6,144 fixed starts](native-grid.csv), the CPU and WebAssembly runs agreed on every success and failure. There were 6,013 matching turn counts at two decimal places. The largest difference was 0.14 turn. Each solver independently selected tick 13.
 
-On [2,048 validation episodes](native-validation.csv), 2,047 pass flags agreed. Native MuJoCo gave 895/1,024 observed and 417/1,024 fixed. The browser build gave 894/1,024 and 417/1,024. On seed 1845776 both issued the same commands starting at tick 38. The native hand completed 30.74 effective turns. In WebAssembly the pen hit the floor at 59.145 s after 30.12 turns. Both results repeated in isolated runs. All 1,216,512 first-cycle targets across the two sets agreed with the original Python function. Identical commands do not guarantee identical contacts over a minute of simulation.
+The original [CPU evaluator](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree/eval.py) runs the original function and a fixed version that decodes the same characters at tick 13. The script checks the exact SHA-256 of the evaluator, scene and policy before running them. Pass flags matched for all [256 selection episodes](native.csv). Turn counts agreed to two decimals in 247 of these 256 runs. The largest difference was 0.03 turn.
+
+The [validation run](native-validation.csv) matched all 2,048 pass flags. Both solvers recorded 895 successes with one observation and 417 with the fixed start. Rounded turn counts agreed in 976/1,024 observed and 992/1,024 fixed runs. The largest difference was 0.05 turn. All 1,216,512 first-cycle target angles agreed with the original Python function across both sets.
+
+The browser seed menu includes all 128 selection and 1,024 validation releases. Try [1845776](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?seed=1845776#pen) to compare the two catches. The release reading selects tick 38 and the hand completes 30.74 turns. The [fixed start](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?seed=1845776&phase=13#pen) completes 30.51. The [solver check](../mj315/README.md#pen-dynamics) separates friction evaluation from contact integration.
 
 ~~~sh
 python3 tools/pen/check_native.py /path/to/unitree --targets
 python3 tools/pen/check_native.py /path/to/unitree > /tmp/pen-native.csv
 python3 tools/pen/check_native.py /path/to/unitree --validate > /tmp/pen-native-validation.csv
+python3 tools/pen/native_grid.py /path/to/unitree --out /tmp/dex-native
+python3 tools/pen/native_grid.py /path/to/unitree --out /tmp/dex-native --report
+python3 tools/pen/compare.py
 ~~~
+
+The first grid command can resume completed ticks. The report command writes `native-grid.csv`. [compare.py](compare.py) checks the grid, both sets of paired runs and the two grip variants against the CPU columns in this directory. To use new CPU results for the paired checks, compare the two temporary files to `native.csv` and `native-validation.csv` or substitute them in a local copy.
 
 ## Rebuild the inputs
 
-Check out the linked upstream revision with `git lfs pull -I unitree/scene.npz`. With Python 3.12, NumPy 2.2.6 and MuJoCo 3.15.0, run `python tools/pen/prepare.py /path/to/beating-neural-nets/unitree`. The script extracts the nominal compiled model and friction constants from the pinned archive and stores the original character codes for the joint targets. It samples release configurations and camera perturbations using the CPU seeds. No positions after release or precomputed actions indexed by time are stored.
+Check out the linked upstream revision with `git lfs pull -I unitree/scene.npz`. With Python 3.12, NumPy 2.2.6 and MuJoCo 3.15.0, run `python tools/pen/prepare.py /path/to/beating-neural-nets/unitree`. The script extracts the nominal compiled model and friction constants from the pinned archive and stores the original character codes for the joint targets. It samples release configurations and camera perturbations using the CPU seeds. The [validation file](../../docs/lab/pen/releases.bin) stores 19 initial values per release. The browser verifies its digest before reading the selected row. No positions after release or precomputed actions indexed by time are stored.
 
 The simulator takes one noisy palm-frame measurement at release. The [packed string](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?line=4#pen) holds eight targets for each of 22 joints. The highlighted character in each group is the one used by the current pose. Select a joint to inspect how its character becomes a target angle in radians. The trace decodes one pose at each 20 ms control tick. Each tick includes four 5 ms physics steps with velocity-dependent friction. The score accumulates the signed cross products of successive projected pen axes, then divides their absolute sum by 2π. A pass requires contact, at least ten effective turns in 60 seconds and no floor hit or simulation warning. A floor hit stops the browser early because the CPU evaluator stops credit at that instant.
 
@@ -107,10 +116,10 @@ The compiled scenes share almost all their bytes. [prepare.py](prepare.py) reads
 
 | Model | Targets | Browser passes | Native passes | Pass flags matched | Turn counts matched to 0.01 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 17.6 mm | Original | 113 | 113 | 128/128 | 124/128 |
-| 17.6 mm | Adjusted | 118 | 118 | 128/128 | 121/128 |
+| 17.6 mm | Original | 113 | 113 | 128/128 | 126/128 |
+| 17.6 mm | Adjusted | 118 | 118 | 128/128 | 124/128 |
 
-On the 128 CPU seeds the new grip saved ten drops, lost five and left the outcome unchanged on the other 113. The authors' [separate 1,024-drop experiment](https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree#try-a-10-thicker-pen) reports 869 and 923 passes. The original 48-start sweep above applies to the 16 mm scene only.
+On the 128 CPU seeds the new grip saved ten drops, lost five and left the outcome unchanged on the other 113. Rounded turn counts differed by at most 0.03 turn. The authors' [separate 1,024-drop experiment](https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree#try-a-10-thicker-pen) reports 869 and 923 passes. The original 48-start sweep above applies to the 16 mm scene only.
 
 Run the following in the same environment as `prepare.py`. The check calls the authors’ program on the native release observation, compares all 270,336 first-cycle targets, then runs the complete physics trials in native MuJoCo and the browser's WebAssembly module. The browser stops when the pen touches the floor. The native program integrates to 60 seconds and truncates credit at the first floor contact.
 

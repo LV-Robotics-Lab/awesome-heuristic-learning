@@ -26,5 +26,4 @@ for (const [seed,release] of cases) {
   if(outcome!=='Dropped')assert.ok(Math.abs(sim.data.time-60)<1e-7);
   console.log([seed,sim.startTick(),sim.data.time.toFixed(3),turns,outcome].join(','));
 }
-sim.data.delete();
 sim.model.delete();

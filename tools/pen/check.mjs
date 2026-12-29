@@ -52,7 +52,8 @@ if(process.argv[3]){
   assert.equal(extra.length,1024);
   const digest=createHash('sha256').update(Buffer.from(targets));
   for(const [seed,initial,eye,start] of extra){
-    sim.reset(seed,initial);
+    sim.reset(seed);
+    assert.deepEqual([...sim.data.qpos.slice(22)],initial.q);
     for(let i=0;i<48;i++){
       for(const _ of sim.tick()){}
       if(i===0){
@@ -107,5 +108,4 @@ for(const [seed,t,spin,outcome,k] of [
   assert.deepEqual(sim.readout().map(x=>x[1]),[spin,outcome]);
   console.log(seed,k===null?'observed':'tick '+k,t,'seconds,',spin,'turns,',outcome);
 }
-sim.data.delete();
 sim.model.delete();

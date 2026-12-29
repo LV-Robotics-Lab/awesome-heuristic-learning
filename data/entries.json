@@ -37,8 +37,8 @@
       "智能体根据笔的运动轨迹给动作打分，反复改写程序。成功条件是碰到笔、60 秒内不落地，且净转动至少 10 个有效圈。作者报告直径 16 mm 时成功率为 89.2%。换成 17.6 mm 的笔后降至 84.9%，根据原笔轨迹调整握法后回升到 90.1%。在单独的 128 个 CPU 测试起点上，两版握法对粗笔分别成功 113 和 118 次。"
     ],
     "note": [
-      "365 bytes include the eight sets of 22 joint targets. The scene and evaluator are separate. On our own 1,024 fresh drops, measuring once passed 894 times. The best fixed start from a separate 128-drop sweep passed 417 times.",
-      "365 字节包括八组各 22 个关节的目标角，不含场景和评测器。我们用 128 次落笔选出最佳固定起点，在另外 1,024 次落笔上复测。观测一次成功 894 次，固定起点成功 417 次。"
+      "365 bytes include the eight sets of 22 joint targets. The scene and evaluator are separate. On our own 1,024 fresh drops, measuring once passed 895 times. The best fixed start from a separate 128-drop sweep passed 417 times.",
+      "365 字节包括八组各 22 个关节的目标角，不含场景和评测器。我们用 128 次落笔选出最佳固定起点，在另外 1,024 次落笔上复测。观测一次成功 895 次，固定起点成功 417 次。"
     ],
     "scope": {
       "kind": "named",

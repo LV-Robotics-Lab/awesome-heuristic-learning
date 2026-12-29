@@ -42,9 +42,9 @@ A decision can match the author’s implementation on a recorded observation eve
 | Paired 16 mm drops | Read once | Fixed at tick 13 | Difference |
 | --- | ---: | ---: | ---: |
 | [Selection](tools/pen/selection.csv) | 111/128 (86.72%) | 61/128 (47.66%) | 39.06 points |
-| [Fresh validation](tools/pen/validation.csv) | 894/1,024 (87.30%) | 417/1,024 (40.72%) | 46.58 points |
+| [Fresh validation](tools/pen/validation.csv) | 895/1,024 (87.40%) | 417/1,024 (40.72%) | 46.68 points |
 
-We selected tick 13 by trying [all 48 starts](https://lv-robotics-lab.github.io/awesome-heuristic-learning/essay/#phase-sweep) on identical drops and then held it fixed for validation. All 1,216,512 first-cycle target angles matched Python across the two sets. In the [native CPU check](tools/pen/README.md#native-cross-check), the original passed one extra validation seed, 1845776. All other pass flags agreed. The table reports the site’s MuJoCo WebAssembly build running in Node. [Weng’s 1,024-drop result](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree) comes from a separate experiment. Contact dynamics can vary across builds.
+We selected tick 13 by trying [all 48 starts](https://lv-robotics-lab.github.io/awesome-heuristic-learning/essay/#phase-sweep) on identical drops and then held it fixed for validation. All 1,216,512 first-cycle target angles matched Python across the two sets. The [native CPU evaluator](tools/pen/README.md#native-cross-check) agreed on all 2,048 validation outcomes. Turn counts rounded to two decimals agreed in 1,968 of those runs. [Try release 1845776](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?seed=1845776#pen) in either mode. The table reports the site’s MuJoCo WebAssembly build running in Node. [Weng’s 1,024-drop result](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree) comes from a separate experiment. Contact dynamics can vary across builds.
 
 ## Reference material
 

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../assets/font.css">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="essay.css?v=phases1">
-  <script defer src="../lab/pen/phase-results.js"></script>
+  <script defer src="../lab/pen/phase-results.js?v=dex"></script>
   <script defer src="phases.js"></script>
 </head>
 <body id="top">
@@ -76,15 +76,15 @@
           <label class="scrub"><span class="sr-only">Choose a fixed starting tick</span><input type="range" min="0" max="47" step="1" value="13"></label>
           <div class="pick"><output></output><button type="button">Best tick</button><a href="../?phase=13&amp;seed=845230#pen">Run tick 13 ↗</a></div>
         </div>
-        <figcaption>Each bar is one fixed start in our MuJoCo simulation. Select a bar or move the slider to try that timing on drop 845230. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/phase-summary.csv">All 48 scores</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/phase-grid.csv">6,144 trials</a></figcaption>
+        <figcaption>Each bar is one fixed start in our MuJoCo simulation. Select a bar or move the slider to try that timing on drop 845230. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/phase-summary.csv">All 48 scores</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/phase-grid.csv">6,144 trials</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/native-grid.csv">CPU comparison</a></figcaption>
       </figure>
-      <p>The fixed start had an advantage here. We picked it on the same drops we used to report its score. So we locked in tick 13 and ran both policies on <strong>1,024 fresh drops</strong>. The hand that looked once succeeded on 477 more drops, a gain of 46.58 percentage points.</p>
+      <p>The fixed start had an advantage here. We picked it on the same drops we used to report its score. So we locked in tick 13 and ran both policies on <strong>1,024 fresh drops</strong>. The hand that looked once succeeded on 478 more drops, a gain of 46.68 percentage points.</p>
       <figure class="comparison">
-        <div><span>One reading per drop</span><strong>894 / 1,024 · 87.30%</strong></div>
-        <div class="track"><i style="width:87.3046875%"></i></div>
+        <div><span>One reading per drop</span><strong>895 / 1,024 · 87.40%</strong></div>
+        <div class="track"><i style="width:87.40234375%"></i></div>
         <div><span>Fixed at tick 13</span><strong>417 / 1,024 · 40.72%</strong></div>
         <div class="track fixed"><i style="width:40.72265625%"></i></div>
-        <figcaption>Both policies passed 379 drops. The reading helped on 515 and hurt on 38. Both failed on 92. These are our browser simulations on fresh seeds. The native CPU evaluator agreed on 2,047 of 2,048 outcomes. It credited one more success to the hand that looked. Weng’s 1,024 trials above were a separate experiment. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/validation.csv">Paired outcomes</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen#what-does-the-release-observation-change">Method</a></figcaption>
+        <figcaption>Both policies passed 380 drops. The reading helped on 515 and hurt on 37. Both failed on 92. The original CPU evaluator and our WebAssembly simulator agreed on all 2,048 outcomes. Try <a href="../?seed=1845776#pen">a fresh release</a> and switch between the two starts. Weng’s 1,024 trials above were a separate experiment. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/validation.csv">Paired outcomes</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen#what-does-the-release-observation-change">Method</a></figcaption>
       </figure>
       <p>Two catches show why a single score hides so much. On <a href="../?seed=845230#pen">drop 845230</a> the program chose tick 36 and completed 30.74 turns. Start at <a href="../?seed=845230&amp;phase=13#pen">tick 13</a> and the pen hits the floor after 1.82 seconds. On <a href="../?seed=845239#pen">drop 845239</a> the program chose tick 36 again and lost the pen in under a second. This time <a href="../?seed=845239&amp;phase=13#pen">tick 13</a> worked.</p>
       <p>For every one of the 128 original drops, at least one of the 48 starts worked. That includes all 17 drops the policy missed. We only know that after trying them all. Could a better rule pick one of those successful starts from the same noisy reading? We can now ask that question while keeping every finger motion exactly as it is.</p>

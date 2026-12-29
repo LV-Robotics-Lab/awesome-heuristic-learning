@@ -5,7 +5,8 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {loadLocal} from './load.mjs';
 
-const first = 845230, n = 128, period = 48, workers = 4;
+const first = 845230, n = 128, period = 48, workers = Number(process.env.PEN_WORKERS || 4);
+assert.ok(Number.isInteger(workers) && workers > 0 && workers <= 4);
 
 if (isMainThread) {
   const baseline = readFileSync(new URL('./results.csv',import.meta.url),'utf8')
@@ -81,7 +82,6 @@ if (isMainThread) {
     rows.push([seed,shift,sim.data.time.toFixed(3),turns,outcome]);
   }
   mj.mj_step = nativeStep;
-  sim.data.delete();
   sim.model.delete();
   parentPort.postMessage(rows);
 }

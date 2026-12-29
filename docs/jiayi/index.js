@@ -83,7 +83,7 @@ function grips(){
   $('#grips').innerHTML=h(t('One drop, two grips','同一次落笔，两种握法'))+
     p(t('Each row starts from the same height, angle and sensor noise. Select a turn count or drop time to run it in MuJoCo. Widening the pen changes the physics. The revised program changes 62 of the 176 target angles while keeping the timing rule.','同一行的高度、朝向、传感器噪声完全相同。点击圈数或掉笔时间可在 MuJoCo 中运行。换粗笔会改变物理模型，调整版程序改了 176 个目标角中的 62 个，起始拍公式不变。'))+
     table([t('Seed','种子'),t('Tick','起始拍'),t('16 mm · original','16 mm · 原版'),t('17.6 mm · original','17.6 mm · 原版'),t('17.6 mm · adjusted','17.6 mm · 调整版')],rows,'numbers')+
-    p(t('With the wider pen the new grip rescued ten drops and lost five. All 256 pass flags matched the original CPU evaluator. Eleven turn counts differed at two decimal places. The authors used a different set of 1,024 drops.','对粗笔，调整后有 10 次由失败变为成功，也有 5 次由成功变成失败。两组共 256 次判定与原生 CPU 评估器一致，圈数保留两位小数时有 11 次不同。作者视频使用另外 1,024 次落笔。'),'note')+
+    p(t('With the wider pen the new grip rescued ten drops and lost five. All 256 pass flags matched the original CPU evaluator. Six turn counts differed at two decimal places. The authors used a different set of 1,024 drops.','对粗笔，调整后有 10 次由失败变为成功，也有 5 次由成功变成失败。两组共 256 次判定与原生 CPU 评估器一致，圈数保留两位小数时有 6 次不同。作者视频使用另外 1,024 次落笔。'),'note')+
     p([src('365b.py','bnn','unitree/365b.py'),src('365b-thick.py','bnn','unitree/365b-thick.py'),link(t('All 256 trials','全部 256 次结果'),docs.replace('lbg/README.md','pen/grips.csv')),link(t('Verification','复核方法'),docs.replace('lbg/README.md','pen/README.md#changing-the-grip'))].join(' · '),'muted');
 }
 function controls(){

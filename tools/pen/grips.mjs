@@ -58,7 +58,6 @@ for (const grip of ['wide','adjusted']){
     if(rows.length%32===0)console.error(grip,rows.length,'/ 128');
   }
   results[grip]=rows;
-  sim.data.delete();
   sim.model.delete();
 }
 console.log(JSON.stringify(results));

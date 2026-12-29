@@ -47,8 +47,8 @@ export function sceneMenu(id,search,t,svg){
       '每走 50 毫秒，机器人先在另一个仿真器里试算 509 个动作和 1,000 个后续选择。完整运行需要几分钟。可切换到奔跑策略，对比同一起点。'):
       t('Compare three controllers on the same start. Each has 50 seconds to run. Forward speed earns points and strong motor commands cost points.',
       '固定起点，比较三种控制器。每局仿真 50 秒。速度越快得分越高，动作幅度越大扣分越多。'),
-    stand:t('Watch the robot roll up, plant its feet and balance. At the end the torso must be above 1.05 m and upright. All 256 outcomes match. One published return differs by 0.000031.',
-      '观察机器人如何卷身、蹬腿，再交替支撑。结束时躯干要高于 1.05 米且保持直立。256 局站立判定全部一致，1 局累计奖励与原表相差约 0.000031。'),
+    stand:t('Watch the robot roll up, plant its feet and balance. At the end the torso must be above 1.05 m and upright. All 256 outcomes and returns match the archive.',
+      '观察机器人如何卷身、蹬腿，再交替支撑。结束时躯干要高于 1.05 米且保持直立。256 局的站立判定和累计奖励都与原表一致。'),
     humanoid:t('The runner uses its height, tilt and joint motion to balance each stride. Try seed 60040211 to see it fall. Orange marks the right limbs and five-metre intervals.',
       '机器人读取高度、躯干朝向和关节运动来保持平衡。选择种子 60040211 可观察摔倒。橙色标出右侧肢体，跑道上每隔 5 米有一道橙线。'),
     ant:t('Every 50 ms Ant tests 96 plans, takes the first step of the best one and looks again. Chrome matched every action and return across five independent runs.',

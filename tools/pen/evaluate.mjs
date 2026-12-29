@@ -3,7 +3,8 @@ import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads'
 import assert from 'node:assert/strict';
 import {loadLocal} from './load.mjs';
 
-const workers = 4;
+const workers = Number(process.env.PEN_WORKERS || 4);
+assert.ok(Number.isInteger(workers) && workers > 0 && workers <= 4);
 if (isMainThread) {
   const args=process.argv.slice(2);
   const value=args.find(k=>k.startsWith('--tick='));
@@ -39,7 +40,6 @@ if (isMainThread) {
     const [[,turns],[,outcome]] = sim.readout();
     rows.push([seed,sim.data.time.toFixed(3),turns,outcome]);
   }
-  sim.data.delete();
   sim.model.delete();
   parentPort.postMessage(rows);
 }

@@ -1,14 +1,9 @@
 // Offline Node loader for the same model and policy used in the browser.
 import {readFileSync} from 'node:fs';
-import {gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
-import init from '../../docs/lab/vendor/mujoco.js';
 import {load} from '../../docs/lab/pen/index.js';
 
 export async function loadLocal(path, options) {
-  const binary = new URL('../../docs/lab/vendor/mujoco.bin',import.meta.url);
-  const mj = await init({wasmBinary:gunzipSync(readFileSync(binary))});
-  assert.equal(mj.mj_versionString(),'3.15.0');
   const original = path ? readFileSync(path) : null;
   const normalFetch = globalThis.fetch;
   globalThis.fetch = async url => {
@@ -16,9 +11,9 @@ export async function loadLocal(path, options) {
     return original ? new Response(original) : new Response('',{status:404});
   };
   try {
-    const sim = await load({mj,zh:false,options});
+    const sim = await load({zh:false,options,accelerate:process.env.PEN_SCALAR!=='1'});
     assert.equal(!!sim.raw,!!original);
-    return {mj,sim};
+    return {mj:sim.mj,sim};
   } finally {
     globalThis.fetch = normalFetch;
   }

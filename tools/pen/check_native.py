@@ -23,15 +23,28 @@ HERE = Path(__file__).resolve().parent
 
 
 def evaluate(args):
-    player, evaluator, begin = args
+    player, evaluator, begin, *counts = args
+    count = counts[0] if counts else 16
     result = subprocess.run(
         [sys.executable, '-I', str(evaluator), str(player),
-         '--seed', str(begin), '--trials', '16'],
+         '--seed', str(begin), '--trials', str(count)],
         text=True, stdout=subprocess.PIPE, check=True)
     outputs = re.findall(r'^(\d+) +([\d.]+) effective turns +(PASS|FAIL)$',
                          result.stdout, re.MULTILINE)
-    assert [int(item[0]) for item in outputs] == list(range(begin, begin+16))
+    assert [int(item[0]) for item in outputs] == list(range(begin, begin+count))
     return [(int(seed), turns, verdict == 'PASS') for seed, turns, verdict in outputs]
+
+
+def write_fixed(fixed, original, tick):
+    """Keep the original targets and advance one step at every 20 ms tick."""
+    assert 0 <= tick < 48
+    packed = original.read_text().split("'")[1]
+    assert len(packed) == 176
+    fixed.write_text(
+        f'packed = {packed!r}\n'
+        'def play(_):\n'
+        '    return [], [[((ord(c)+26)%226-127)*.014 for c in '
+        f'packed[((i+{tick})%48)//6::8]] for i in range(48)]\n')
 
 
 def check_targets(directory):
@@ -94,13 +107,7 @@ def main():
     with TemporaryDirectory() as tmp:
         fixed = Path(tmp)/'fixed.py'
         original = directory/'365b.py'
-        packed = original.read_text().split("'")[1]
-        assert len(packed) == 176
-        fixed.write_text(
-            f'packed = {packed!r}\n'
-            'def play(_):\n'
-            '    return [], [[((ord(c)+26)%226-127)*.014 for c in '
-            f'packed[((i+{winner})%48)//6::8]] for i in range(48)]\n')
+        write_fixed(fixed, original, winner)
         jobs = [(file, directory/'eval.py', s) for file in (original, fixed)
                 for s in range(begin, begin+size, 16)]
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
