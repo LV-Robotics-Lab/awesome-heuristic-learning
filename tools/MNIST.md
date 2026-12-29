@@ -9,6 +9,10 @@ We extracted five programs from records 1, 2, 4, 5 and 6 in the [benchmark data]
 - [Eugenio, 96 B](https://x.com/ke_vgeniy/status/2137479075799208140) describes [removing deskew and refitting](https://x.com/ke_vgeniy/status/2137479677950230959).
 - [MNIST test images](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz) and [labels](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz) are the unmodified gzipped files referenced in [bench.py](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/bench.py). Both headers indicate 10,000 samples.
 
+## Interactive test
+
+Open [image 290](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?sample=290&model=154#mnist) to compare five predictions on a single image. Select **Test all five** to run the complete test set in the browser. Follow the [interpreter comparison](compact/README.md#check-all-five-programs) to verify each of the 50,000 decisions against the two Python submissions and three Jelly submissions.
+
 ## Attribution and license information
 
 No license file was present in the benchmark repository or in [small_ctsubnet](https://github.com/xchraf/small_ctsubnet/tree/747cfe1dd04c9c17ab8b3fc1e3379c224911162d). The [benchmark credits](https://github.com/paperpaper886/mnist-byte-golf-bench/tree/c3ba9f390b811a86a77c479929c320d5ca96d34e#credits) attribute the programs and weights to their authors and credit Yann LeCun, Corinna Cortes and Christopher J. C. Burges for MNIST. No separate reuse license was found in the posts for the programs, videos, or thumbnails. Accompanying media provenance is recorded in [the media index](../data/media.json).

@@ -11,7 +11,9 @@ The browser reads the first two files as text when the respective example opens.
 
 ## MNIST
 
-The full test set contains 10,000 images. The browser gallery lets you draw a new digit or select any of 15 test samples. These include five cases where the NumPy programs disagree, so a score on this selection would be misleading. The chart displays signed class scores. Their scales differ by program.
+Each of the five programs takes a 28 × 28 image. The chart shows the selected program’s signed class scores. The score scales differ across programs. The gallery starts with 15 examples, including five where the NumPy programs disagree. You can also draw your own.
+
+Select **Test 10,000** to load and verify the official test images and labels. A browser worker runs all five programs on the images. The viewer compares the predictions with the labels, which stay outside the worker. **Next error** finds a mistake by the active program. **Disagreement** finds one of the 919 images on which the predictions differ. On 107 images all five programs are wrong. At [test index 290](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?sample=290&model=154#mnist) the label is 8 and only the 147 B program gets it right. Image indices start at zero.
 
 | Program | Rule | Correct on the full test set |
 | --- | --- | ---: |
@@ -28,6 +30,18 @@ The [NumPy calculations](../../docs/lab/mnist/engine.js) use first and second fi
 The [Jelly calculation](../../docs/lab/mnist/sine.js) uses products of two-pixel differences and sine projections. The 130 and 128 byte programs align the rows and use 64 parameter bytes. The 96 byte program skips alignment, transposes both edge fields, changes the sine basis divisor from ten to eleven and keeps 54 features. The trace shows Python-style equivalents of those operations. Size here uses Jelly’s single-byte code page. The full-test results agree with the [reported Jelly score](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json). The [benchmark’s reference implementation](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/engine.js) documents the handling of unequal-length arrays and the projection order.
 
 Run `python tools/compact/check_jelly.py /path/to/jellylanguage /path/to/data` with NumPy and the dependencies of the [pinned Jelly interpreter](https://github.com/DennisMitchell/jellylanguage/tree/70c9fd93ab009c05dc396f8cc091f72b212fb188). The checker validates the three program hashes and stores one byte per predicted digit in test order. The JavaScript verifier checks SHA-256 over these 10,000 predictions per program. The 130 and 128 byte outputs coincide on every image. This comparison covers the official test images. A blank drawing can leave all scores tied.
+
+### Check all five programs
+
+Put the [benchmark data](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/data.js) and the two [MNIST test archives](../MNIST.md) in one directory. Start `node tools/preview.mjs 4198` in another terminal. The browser check uses Playwright with Chrome. Pass a deployed site URL as the final argument to test that build.
+
+```sh
+python tools/compact/check_digits.py /path/to/data
+python tools/compact/check_jelly.py /path/to/jellylanguage /path/to/data
+node tools/compact/browser_digits.mjs --data=/path/to/data --viewer
+```
+
+The [Python check](check_digits.py) verifies each Python submission byte for byte, then runs it on one unsigned 8-bit image at a time with 64-bit NumPy integers. The [browser check](browser_digits.mjs) compares each prediction from the trace with its interpreter result. All 50,000 agreed. The [digests and counts](digits.json) cover test order. Identical decisions do not imply bitwise equality of intermediate floating-point values.
 
 ## Language ID
 

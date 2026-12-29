@@ -1,4 +1,5 @@
 import {referenceFile} from '../reference.js';
+import {testSet} from './test-set.js?v=compare';
 import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=voices';
 
 const ink = '#f1f2ec', soft = '#b6bcb7', accent = '#ff6538', grid = '#363c39';
@@ -140,7 +141,8 @@ export async function load({view, zh, signal, restart}) {
   let variant = Math.max(0, programs.findIndex(p => p.size === Number(new URL(location.href).searchParams.get('model')))), index = 7, hand = false, active = -1, state = {}, dirty = true;
   let bounds, stroke, manual = false, advance = false;
   const sketch = {pixels: new Uint8Array(784)};
-  const current = () => hand ? sketch : samples[index];
+  let external = null;
+  const current = () => hand ? sketch : external ?? samples[index];
   const mark = () => { dirty = true; };
 
   const thumbnails = samples.map((sample, i) => {
@@ -154,10 +156,46 @@ export async function load({view, zh, signal, restart}) {
     return button;
   });
 
+  const test=testSet({root,programs,tr,signal,
+    select:sample=>{ hand=false; external=sample; setSample(sample.index); begin(true); },
+    examples:()=>{ external=null; setSample(); begin(true); }
+  });
+  function setSample(n) {
+    const url=new URL(location.href);
+    if(n===undefined)url.searchParams.delete('sample');
+    else url.searchParams.set('sample',n);
+    history.replaceState(null,'',url);
+  }
+  // Compare the same test image even if a full pass hasn't been requested.
+  // These five inferences are independent of the active single-line trace.
+  const answers = selectors.map((button,i) => {
+    const result=document.createElement('span');
+    result.className='d-result';
+    result.hidden=true;
+    button.append(result);
+    return result;
+  });
   function sync() {
-    selectors.forEach((b, i) => b.setAttribute('aria-pressed', variant === i));
+    test.update(external?.index,variant);
+    selectors.forEach((b, i) => {
+      b.setAttribute('aria-pressed', variant === i);
+      const answer=answers[i];
+      answer.hidden=!external;
+      const language=programs[i].size<=130?'Jelly':'NumPy';
+      b.title=language;
+      b.removeAttribute('aria-label');
+      if(!external){answer.textContent='';return}
+      const result={};
+      for(const _ of infer(result,programs[i],external.pixels)){}
+      const digit=result.prediction,correct=digit===external.label;
+      answer.textContent=digit;
+      answer.classList.toggle('d-wrong',!correct);
+      b.title=language+' '+programs[i].size+' B · '+tr('Predicted ','预测 ')+digit+
+        ' · '+tr('Label ','标签 ')+external.label;
+      b.setAttribute('aria-label',b.title);
+    });
     thumbnails.forEach((b, i) => b.setAttribute('aria-pressed', !hand && i === index));
-    if (!hand) {
+    if (!hand && !external) {
       const left = thumbnails[index].offsetLeft - thumbnails[0].offsetLeft;
       if (left < strip.scrollLeft || left + thumbnails[index].offsetWidth > strip.scrollLeft + strip.clientWidth)
         strip.scrollLeft = left - strip.clientWidth * .45;
@@ -171,7 +209,7 @@ export async function load({view, zh, signal, restart}) {
   }
 
   function reset() {
-    index = 7; hand = false; manual = false; advance = false; active = -1; state = {}; stroke = null;
+    index = 7; hand = false; manual = !!external; advance = false; active = -1; state = {}; stroke = null;
     sync();
   }
 
@@ -189,10 +227,13 @@ export async function load({view, zh, signal, restart}) {
   });
   next.onclick = () => {
     if (hand) sketch.pixels.fill(0);
+    else if(external)return test.next();
     else index = (index + 1) % samples.length;
     begin(true);
   };
   mode.onclick = () => {
+    test.leave();
+    external=null;setSample();
     hand = !hand;
     if (hand) sketch.pixels.fill(0);
     begin(true);
@@ -237,8 +278,8 @@ export async function load({view, zh, signal, restart}) {
       if (active === api.lines.length - 1) event.hold = .95;
       yield event;
     }
-    advance = !hand;
-    const stop = manual || hand;
+    advance = !hand && !external;
+    const stop = manual || hand || !!external;
     manual = false;
     return stop;
   }
@@ -255,13 +296,15 @@ export async function load({view, zh, signal, restart}) {
     get language() { return variant >= 2 ? 'Jelly' : 'Python + NumPy'; },
     get key() { return programs[variant].key; },
     lines: linesFor(programs[variant]), raw: programs[variant].raw, source, tick, reset, draw, dt: 1.32,
-    time: () => (hand ? tr('Handwriting', '手写') : '#' + current().index) + ' · ' + (variant >= 2 ? 'Jelly' : 'NumPy') + ' ' + programs[variant].size + ' B',
+    time: () => (external ? '' : (hand ? tr('Handwriting', '手写') : '#' + current().index) + ' · ') + (variant >= 2 ? 'Jelly' : 'NumPy') + ' ' + programs[variant].size + ' B',
     readout: () => [
       hand ? [tr('Input', '输入'), '28 × 28'] : [tr('Label', '真值'), String(current().label)],
       [tr('Prediction', '预测'), String(state.prediction ?? '—')]
     ],
-    destroy() { resize.disconnect(); root.remove(); }
+    destroy() { test.destroy(); resize.disconnect(); root.remove(); }
   };
   sync(); draw();
+  const requested=new URL(location.href).searchParams.get('sample');
+  if(requested!==null&&/^\d{1,4}$/.test(requested))await test.open(Number(requested),false);
   return api;
 }

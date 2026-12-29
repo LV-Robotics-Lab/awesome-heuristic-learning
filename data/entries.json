@@ -142,8 +142,8 @@
       "154 B 和 147 B 程序分别答对 9,511 和 9,526 张，其中 9,324 张都答对。在答案不一致的样本里，187 张只有前者正确，202 张只有后者正确，64 张双方都错。选择下方样本可以查看两个程序的判断。"
     ],
     "note": [
-      "We compared the three Jelly programs against the original interpreter on 10,000 digits. Every label matched. The 130 B and 128 B variants give identical answers (96.66%). The 96 B version skips deskewing and uses 54 refit bytes (95.13%). The Jelly code page falls outside Cranmer’s printable Python rules.",
-      "原版 Jelly 解释器与网页代码对 10,000 张图的三组答案逐张一致。130 和 128 字节版给出的答案完全相同（96.66%）。96 字节版去掉倾斜校正，用重新拟合的 54 字节（95.13%）。Jelly 码页不在 Cranmer 规定的可打印 Python 字符范围内。"
+      "All 50,000 browser predictions match the original NumPy and Jelly programs. Select Test 10,000 to find the 919 images where at least two programs disagree. The 130 B and 128 B variants give identical answers (96.66%). The 96 B version skips deskewing and uses 54 refit bytes (95.13%). The Jelly code page falls outside Cranmer’s printable Python rules.",
+      "浏览器对五个程序的 50,000 次预测与原版 NumPy 和 Jelly 逐张一致。点击「测试 1 万张」，可找到五个程序答案不一致的 919 张图。130 和 128 字节版给出的答案完全相同（96.66%）。96 字节版去掉倾斜校正，用重新拟合的 54 字节（95.13%）。Jelly 码页不在 Cranmer 规定的可打印 Python 字符范围内。"
     ],
     "scope": {
       "kind": "unknown",

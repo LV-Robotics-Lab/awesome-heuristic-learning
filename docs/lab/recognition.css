@@ -43,3 +43,49 @@
  .stage-head:has(.li-source){padding-inline:10px;gap:6px}
  .li-caption code{font-size:11px}
 }
+
+/* The full test set reuses the single-image trace and model selector. */
+.hp-digit .d-model button:has(.d-result:not([hidden])){padding:4px clamp(4px,1.35cqw,10px);gap:4px}
+.hp-digit .d-result{color:#a2dac3;font:600 14px/1.15 var(--mono)}
+.hp-digit .d-result::before{content:'→';font-weight:400;margin-right:2px}
+.hp-digit .d-result.d-wrong{color:#ff906b}
+.hp-digit button[aria-pressed=true] .d-result{color:#006343}
+.hp-digit button[aria-pressed=true] .d-wrong{color:#a3350d}
+@container stage (max-width:570px){
+  .hp-digit .d-model button:has(.d-result:not([hidden])){flex-direction:column;gap:1px}
+}
+@container stage (max-width:369px){
+  .hp-digit:has(.d-batch:not([hidden])) .d-model{width:100%;justify-content:space-between}
+  .hp-digit:has(.d-batch:not([hidden])) .d-model button{flex:1}
+  .hp-digit:has(.d-batch:not([hidden])) .d-tools>button{flex:1}
+}
+.d-dataset,.d-dataset label,.hp-digit .d-batch{display:flex;align-items:center;gap:8px}
+.d-dataset button,.hp-digit .d-batch button{font:500 13px Geist,system-ui,sans-serif;cursor:pointer;border-radius:6px;padding:6px 10px;white-space:nowrap;border:1px solid #545854;color:#ecefeb;background:transparent}
+.d-dataset button:hover,.hp-digit .d-batch button:hover{background:#343734}
+.d-dataset button:focus-visible,.d-dataset label:focus-within{outline:2px solid #ff6538;outline-offset:2px}
+.d-dataset label{font:13px var(--mono);background:#101210;color:#aab1aa;border-radius:5px;gap:4px;padding:6px 4px 6px 9px}
+.d-dataset .d-number{font:inherit;color:#fff;min-width:0;width:7ch;background:none;border:none;outline:none;padding:0}
+.hp-digit .d-batch{flex:none;min-height:38px;padding-block:2px;gap:6px}
+.hp-digit .d-batch .d-count{font:13px var(--mono);color:#bcc4bb;margin-right:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hp-digit .d-batch .d-count b{font-size:15px;font-weight:500;color:#f1f2ec}
+.hp-digit .d-batch progress{flex:1;min-width:20px;height:6px;max-width:58%;margin:0 10px;accent-color:#ff6538}
+.hp-digit .d-count:has(b)~.d-run{font-size:18px;line-height:1;padding:3px 8px}
+@container stage (max-width:520px){
+  .hp-digit .d-batch .d-count span{display:none}
+  .hp-digit .d-batch button,.d-dataset button{font-size:12px;padding:6px 7px}
+  .hp-digit .d-batch{gap:4px}
+}
+@container stage (max-width:418px){
+  .stage-head:has(.d-dataset){padding-inline:10px;gap:6px}
+  .stage-head:has(.d-dataset label:not([hidden])) strong{display:none}
+  .stage-head:has(.d-dataset) .elapsed{font-size:11px}
+  .hp-digit .d-batch button{padding-inline:6px}
+  .hp-digit .d-batch .d-count b{font-size:13px}
+  .hp-digit .d-batch progress{margin:0 4px}
+  .d-dataset label{font-size:12px;padding-left:6px}
+}
+@container stage (max-width:340px){
+  .stage-head:has(.d-dataset) strong{display:none}
+  .hp-digit .d-batch button{font-size:11px;padding-inline:4px}
+  .hp-digit .d-batch .d-count{font-size:11px}
+}

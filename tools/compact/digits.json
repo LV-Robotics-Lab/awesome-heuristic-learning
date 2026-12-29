@@ -1,0 +1,38 @@
+{
+  "browser": "159.0.8154.113",
+  "source": "paperpaper886/mnist-byte-golf-bench/c3ba9f390b811a86a77c479929c320d5ca96d34e/data.js",
+  "records": [
+    {
+      "bytes": 154,
+      "matched": 10000,
+      "correct": 9511,
+      "sha256": "acb4d3bee83103f9416531a1b8737912e84c85a869e3886db05356c930c6eae4"
+    },
+    {
+      "bytes": 147,
+      "matched": 10000,
+      "correct": 9526,
+      "sha256": "fc62bc2e3b838b7c9b22eb5fa34b3a8a2186e9efe0da434d97d7f94da109b7c1"
+    },
+    {
+      "bytes": 130,
+      "matched": 10000,
+      "correct": 9666,
+      "sha256": "f7fce0a89262c631682b6e077a3e41d82da720bb2a2917f3d667fd4f996f0cb2"
+    },
+    {
+      "bytes": 128,
+      "matched": 10000,
+      "correct": 9666,
+      "sha256": "f7fce0a89262c631682b6e077a3e41d82da720bb2a2917f3d667fd4f996f0cb2"
+    },
+    {
+      "bytes": 96,
+      "matched": 10000,
+      "correct": 9513,
+      "sha256": "71ccd8002ca662d5b562b632a01dcf12500a43db0ca46672d09c6115b3bdd6dc"
+    }
+  ],
+  "different": 919,
+  "allWrong": 107
+}
