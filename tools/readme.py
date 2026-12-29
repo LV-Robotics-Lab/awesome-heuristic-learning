@@ -2,6 +2,12 @@
 ROOT_URL = 'https://github.com/LV-Robotics-Lab/awesome-heuristic-learning'
 SITE = 'https://lv-robotics-lab.github.io/awesome-heuristic-learning/'
 SUGGEST = ROOT_URL + '/issues/new?template=suggest.yml'
+SCOPES = {
+    'named': ('Author calls it HL', '作者称为 HL'),
+    'loop': ('Similar process', '机制相近'),
+    'related': ('Related method', '相关方法'),
+    'unknown': ('Process unclear', '过程未确认'),
+}
 GROUPS = {
     'essays': ('Start here', '从这里读起'),
     'control': ('Robot control', '机器人控制'),
@@ -16,6 +22,8 @@ LABELS = {
     'Essay': '原文', '中文': '中文', 'X': '原帖', 'Control': '控制代码',
     'Prompt': '提示词', 'Other tasks': '其他任务', 'Project': '项目页', 'Paper': '论文',
     'Optimizer': '优化器', 'Full text': '全文', 'Demo': '演示',
+    'Protocol':'实验设置', 'Report':'实验分析', 'History':'迭代记录',
+    'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
 TITLES = {
     'pen': ('Pen spinning', '灵巧手转笔'),
@@ -75,7 +83,7 @@ def bullet(e, site, lang):
         name = e['label'][lang] + ' · ' + name
     if key == 'tanks':
         name += ' · small_ctsubnet'
-    url = links.pop(primary, next(iter(links.values())))
+    url = links.pop(primary if primary in links else next(iter(links)))
     text = SHORT.get(key,e['summary'])[lang]
     refs = []
     if key=='go':
@@ -95,8 +103,25 @@ def bullet(e, site, lang):
     if key=='mnist':
         refs.append(link(('Verification','复算方法')[lang],'tools/MNIST.md'))
     author = '' if key=='bnn' else e['author']+' · '
+    refs.insert(0,link(SCOPES[e['scope']['kind']][lang],site+'#notes-'+key))
     return (f'- **{link(name,url)}** – {text} '
             f'<sub>{author}{e["year"]}</sub> · ' + ' · '.join(refs))
+
+
+def scope_guide(lang):
+    descriptions = {
+        'named': ('The authors use the term for this experiment or project. Evidence varies by release.',
+                  '作者用这个词描述该实验或项目，各项公开证据详略不同。'),
+        'loop': ('Execution results guide changes to reusable code. This is our comparison across research traditions.',
+                 '执行结果指导可复用代码的改写。这是本站按机制做的归纳。'),
+        'related': ('Relevant comparisons include symbolic regression, code generation and reward design.',
+                    '相关对照包括符号回归、代码生成与奖励设计。'),
+        'unknown': ('The final program is available but how it was found remains unclear.',
+                    '最终程序公开，发现过程仍不明确。')
+    }
+    prefix = SITE + ('?lang=zh&' if lang else '?')
+    return '\n'.join('- **'+link(label[lang],prefix+'scope='+kind+'#collection')+'** — '+descriptions[kind][lang]
+                     for kind,label in SCOPES.items())
 
 
 def render(entries,media,results,lang):
@@ -122,6 +147,10 @@ def render(entries,media,results,lang):
           '在[启发式学习](https://trinkle23897.github.io/learning-beyond-gradients/)中，作者根据运行反馈改进程序。*策略*是程序选择动作的规则。比如，漏接一次球，可能会让编程智能体发现接球规则漏算了一次反弹。'),
         t('A neural network can help write a program that then runs on its own. A robot picks actions over time. A classifier picks a label in one step. Score a correct label as 1 and a mistake as 0, and average reward equals accuracy. The list also covers models that predict the effect of an action and methods that discover these programs.',
           '神经网络可以参与编写程序，写好的程序可以独立运行。机器人连续选择动作，分类器只需选择一次标签。答对得 1 分，答错得 0 分，平均回报就等于准确率。这里也收录预测动作后果的动力学模型，以及自动发现这些程序的方法。'),
+        '## '+t('What counts as heuristic learning?', '哪些工作属于启发式学习？'),
+        t('Look for a change that survives the episode. A robot tightening its grip when an object slips is using feedback control. An agent reviewing the failed grasp, changing the approach in code and testing the new rule is improving the program.',
+          '看一次执行结束后留下了什么。抓取过程中发现打滑就收紧手指，属于反馈控制。看完失败录像，改写接近物体的程序并复测，才有了改进程序的过程。'),
+        scope_guide(lang),
         '## '+t('Contents','目录'), ' · '.join(toc),
     ]
     for category,title in GROUPS.items():

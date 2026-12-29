@@ -245,6 +245,16 @@ export function annotations(id,task,t,intro,rows) {
   }
   if(id==='ball')gauges.push(joint(intro,task,t));
   if(id==='go')gauges.push(moveScores(intro,task,t));
+  const catalog=window.catalog;
+  const scope=catalog.entries.find(e=>e.id===id)?.scope;
+  if(scope){
+    const detail=add(intro,'details','scope-guide');
+    if(['cap','dsp','funsearch','eoh','sindy','pysr'].includes(id))detail.open=true;
+    add(detail,'summary','',t(...catalog.scopes[scope.kind])+' · '+t('Why it’s here','收录依据'));
+    const explanation=add(detail,'p','',t(...scope.why)+' ');
+    const link=add(explanation,'a','',t('Source ↗','出处 ↗'));
+    link.href=scope.source;link.target='_blank';link.rel='noopener noreferrer';
+  }
   const parts=rows.map((row,i)=>{
     const body=add(row,'div','comment');
     body.id='note-'+id+'-'+i;

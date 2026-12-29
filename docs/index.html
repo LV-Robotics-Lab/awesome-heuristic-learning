@@ -8,16 +8,16 @@
   <meta name="description" content="Explore how code can replace neural networks. Run programs in your browser and follow each decision line by line.">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/font.css">
-  <link rel="stylesheet" href="style.css?v=paddle">
-  <link rel="stylesheet" href="lab/lab.css?v=paddle">
+  <link rel="stylesheet" href="style.css?v=scope">
+  <link rel="stylesheet" href="lab/lab.css?v=scope">
   <link rel="stylesheet" href="lab/go63/match.css">
   <link rel="stylesheet" href="lab/paddle/style.css">
-  <script src="lab/cases.js?v=paddle" defer></script>
+  <script src="lab/cases.js?v=scope" defer></script>
   <script src="lab/pen/phase-results.js" defer></script>
-  <script src="catalog.js?v=paddle" defer></script><script src="site.js?v=paddle" defer></script>
+  <script src="catalog.js?v=scope" defer></script><script src="site.js?v=scope" defer></script>
   <script>
     if (location.protocol !== 'file:') {
-      window.addEventListener('DOMContentLoaded', () => import('./lab/main.js?v=paddle'));
+      window.addEventListener('DOMContentLoaded', () => import('./lab/main.js?v=scope'));
     }
   </script>
 </head>
@@ -51,6 +51,11 @@
         <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="search" autocomplete="off"><kbd>/</kbd></label>
       </div>
       <div id="filters"></div>
+      <div class="scope-filter">
+        <label><span data-en="How was it learned?" data-zh="程序是怎么学出来的？"></span>
+          <select id="scope"></select></label>
+        <span id="scope-detail"></span>
+      </div>
       <div id="list"></div>
       <div id="results" role="status" class="sr-only"></div>
     </section>

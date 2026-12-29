@@ -17,7 +17,11 @@ def generate():
     assert {m for e in entries for m in e.get('media',[])} == set(media)
     assert all(len(s['pixels']) == 784 for s in samples)
     illustrations.generate(samples)
-    bundle = {'entries': entries, 'media':media, 'samples':samples}
+    for e in entries:
+        scope=e['scope']
+        assert scope['kind'] in readme.SCOPES and len(scope['why'])==2, e['id']
+        assert all(scope['why']) and scope['source'].startswith('https://'), e['id']
+    bundle = {'entries': entries, 'media':media, 'samples':samples, 'scopes':readme.SCOPES}
     # Embed the download so it works from file URLs and static hosts alike.
     bundle['markdown'] = []
     for i, name in enumerate(('README.md', 'README.zh-CN.md')):

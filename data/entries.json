@@ -39,7 +39,15 @@
     "note": [
       "365 bytes include the eight sets of 22 joint targets. The scene and evaluator are separate. On our own 1,024 fresh drops, measuring once passed 894 times. The best fixed start from a separate 128-drop sweep passed 417 times.",
       "365 字节包括八组各 22 个关节的目标角，不含场景和评测器。我们用 128 次落笔选出最佳固定起点，在另外 1,024 次落笔上复测。观测一次成功 894 次，固定起点成功 417 次。"
-    ]
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/beating-neural-nets/#en",
+      "why": [
+        "The hand looks up 22 joint targets in one of eight poses. During development, spin trajectories helped change the grip. The same table stays fixed throughout a run.",
+        "手每次查表，取出八种手势之一对应的 22 个关节目标角。开发时，转笔轨迹帮助改进了抓握姿势。单次运行中这张表保持不变。"
+      ]
+    }
   },
   {
     "id": "ball",
@@ -80,7 +88,15 @@
     "note": [
       "103 bytes cover the NumPy control snippet and weights. The reported 20 s result spans twice the length of the X demo. The repository GIF lasts 6 s.",
       "103 字节只计 NumPy 控制片段和权重。20 秒数据来自仓库报告。X 演示约 10 秒，仓库动图为 6 秒。"
-    ]
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/DavidLXu/revo3-heuristic-learning",
+      "why": [
+        "Xu calls the project heuristic learning. The documented steps include fitting a teacher, symbolic regression and discrete search over joint bytes. The release gives less detail about how a coding agent revised the program.",
+        "Lixin Xu 的项目名使用了 heuristic learning。仓库描述了优化教师策略、符号回归和关节字节的离散搜索，对编程智能体逐轮改写程序的过程记录较少。"
+      ]
+    }
   },
   {
     "id": "mnist",
@@ -125,7 +141,15 @@
     "note": [
       "Our JavaScript implementations scored 95.11%, 95.26% and 96.66% on all 10,000 test digits. Cranmer allows printable ASCII Python with NumPy only and no test-set fitting. The 130 B Jelly entry uses a separate code page and falls outside those rules.",
       "三个 JavaScript 实现在全部 10,000 张测试图上的准确率分别为 95.11%、95.26% 和 96.66%。Cranmer 限定 Python、可打印 ASCII、只导入 NumPy，且不在测试集拟合权重。130 B 的 Jelly 程序使用独立的单字节码页，不属于这组规则。"
-    ]
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json",
+      "why": [
+        "The published bytes and test scores establish what the classifiers compute. They do not establish which examples, search algorithm or coding-agent iterations produced each key.",
+        "公开字节串和测试分数能说明分类器怎么算。每个 key 用了哪些样本、通过什么算法找到、编程智能体改了几轮，单凭这些资料无法确认。"
+      ]
+    }
   },
   {
     "id": "tanks",
@@ -164,7 +188,15 @@
     "note": [
       "The notebook reports the error. 80 bytes count only 40 decoded float16 values. This model predicts a response to a given input. It does not choose the pump input.",
       "数值来自作者的笔记本。80 字节只计解码后的 40 个半精度参数。模型预测给定输入下的系统响应，泵的输入由外部给定。"
-    ]
+    ],
+    "scope": {
+      "kind": "related",
+      "source": "https://github.com/xchraf/small_ctsubnet/blob/747cfe1dd04c9c17ab8b3fc1e3379c224911162d/small_ctsubnet.ipynb",
+      "why": [
+        "The notebook runs a fitted continuous-time model. Its 80 bytes store 40 parameters. Predicting the next sensor reading and evaluating the error demonstrates system identification. The release does not trace error-driven code revisions.",
+        "笔记本运行已拟合的连续时间模型，80 字节存了 40 个参数。预测传感器读数并评价误差属于系统辨识。公开实现未展示根据误差逐次改写代码的过程。"
+      ]
+    }
   },
   {
     "id": "bnn",
@@ -187,7 +219,15 @@
     },
     "media": [
       "breakout"
-    ]
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/beating-neural-nets/#en",
+      "why": [
+        "The essay separates spending inference on one decision from spending it on a reusable program. Its Go experiment measures these two uses of the same agent separately.",
+        "文章区分了让模型当场做一次决策和让模型改进可复用的程序。围棋实验分别测了这两种用法。"
+      ]
+    }
   },
   {
     "id": "lbg",
@@ -205,6 +245,14 @@
     "links": {
       "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
       "Code": "https://github.com/Trinkle23897/learning-beyond-gradients"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "why": [
+        "Weng names the process. A coding agent inspects failures, changes a rule or the state it remembers, and runs the task again. The revised software carries the lesson into later trials.",
+        "Weng 在这篇文章中给出定义。编程智能体查看失败，改动规则或程序记住的状态，再次运行任务。经验通过修改后的软件保留下来。"
+      ]
     }
   },
   {
@@ -235,7 +283,15 @@
     "note": [
       "The browser computes new actions on measured frames. The scores belong to the recorded games.",
       "网页根据录像观测重新计算动作。原录像的得分独立于网页计算。"
-    ]
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "why": [
+        "Repeated ball paths led to new aiming rules. This viewer uses tracked positions from a published clip to test the later controller. It does not run an Atari emulator or recover the original button presses.",
+        "重复球路促使作者改写瞄准规则。网页用原片里跟踪到的位置测试后续控制器，未运行 Atari 模拟器，也无法从视频还原原始按键。"
+      ]
+    }
   },
   {
     "id": "pong",
@@ -254,6 +310,14 @@
       "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/atari/pong/heuristic_pong.py",
       "Control": "https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/atari/_paddle.py#L129",
       "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/results/atari-openings.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "why": [
+        "Weng describes revising the game logic after observing play. Here the later EnvPool rule receives a controllable synthetic trajectory. The independent 100-round experiment has its own entry.",
+        "Weng 描述了观察比赛后修改规则的过程。这里给后续的 EnvPool 策略输入一条可调的合成球路。另有独立的百轮改写实验。"
+      ]
     }
   },
   {
@@ -275,7 +339,15 @@
     },
     "media": [
       "heuristic_ant_mpc_default_6146_render480"
-    ]
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "why": [
+        "Development changed the gait and added short-horizon planning. The live example isolates the rhythmic gait. Testing alternatives at one step of a planner is a separate operation.",
+        "开发时修改了步态，并加入短时规划。网页单独运行节律步态。规划器在一步里试算多个动作，和开发时修改程序是两件事。"
+      ]
+    }
   },
   {
     "id": "doom",
@@ -297,7 +369,15 @@
     "media": [
       "d1_cv_10seed_render_35fps",
       "d3_cv_best_10seed_render_35fps"
-    ]
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "why": [
+        "Weng used failures and recordings to change how the program located supplies and moved through a scene. This entry links the source runs.",
+        "Weng 根据失败记录和画面修改了寻找补给与移动的程序。此处保留原始运行录像。"
+      ]
+    }
   },
   {
     "id": "montezuma",
@@ -318,7 +398,15 @@
     },
     "media": [
       "montezuma_400_render_seed10001_h264"
-    ]
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "why": [
+        "The earlier experiment shows where hand-coded movement sequences stalled. Later revisions added reusable ways of representing progress. The two articles report different protocols.",
+        "早期实验展示了固定动作序列在哪里遇到瓶颈。后续程序加入了可复用的进度表示。两篇文章的评测设置不同。"
+      ]
+    }
   },
   {
     "id": "envpool",
@@ -337,6 +425,14 @@
       "Control": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
       "Atari": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
       "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/results/mujoco11.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/beating-neural-nets/#en",
+      "why": [
+        "Weng describes a campaign of feedback-driven policy revisions. EnvPool distributes the resulting controllers. The browser steps a specific policy, and the source index links the remaining tasks.",
+        "Weng 记录了根据反馈迭代各项策略的实验，EnvPool 发布了所得控制器。网页逐步执行具体策略，实验索引链接到各任务的实现。"
+      ]
     }
   },
   {
@@ -356,6 +452,14 @@
       "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",
       "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
       "Prompt": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/prompts/go"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/beating-neural-nets/#en",
+      "why": [
+        "Game records guided changes to the reusable player. In a match, tree search chooses the next move with that player. Search visits within a move do not rewrite its code.",
+        "开发时根据对局记录改进可复用的棋手。对弈时树搜索决定下一手，一次搜索中访问节点不会重写棋手代码。"
+      ]
     }
   },
   {
@@ -375,6 +479,14 @@
       "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",
       "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet",
       "Other tasks": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/four-cv-tasks"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://trinkle23897.github.io/beating-neural-nets/#en",
+      "why": [
+        "Agents revised the feature extraction and classification pipeline after evaluations. A fixed version then fits and uses numerical parameters. Its reported accuracy depends on that training.",
+        "智能体依据评测改进特征提取和分类流程。定下来的程序仍需拟合和使用参数，报告的准确率包含这个训练步骤。"
+      ]
     }
   },
   {
@@ -394,6 +506,14 @@
       "Project": "https://rho-robotics.github.io/",
       "Paper": "https://arxiv.org/abs/2606.16458",
       "Optimizer": "https://github.com/KE7/helix"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/abs/2606.16458",
+      "why": [
+        "During development, HELIX uses simulation rewards and execution traces to edit a multi-file policy. The revised code runs on new scenes. The authors call this Robotics Harness Optimization.",
+        "开发时 HELIX 借助仿真奖励和执行轨迹，改写由多个文件组成的策略。更新后的代码用于新场景。作者称之为 Robotics Harness Optimization。"
+      ]
     }
   },
   {
@@ -413,6 +533,14 @@
       "Project": "https://code-as-policies.github.io/",
       "Paper": "https://arxiv.org/abs/2209.07753",
       "Notebook": "https://github.com/google-research/google-research/blob/master/code_as_policies/Interactive_Demo.ipynb"
+    },
+    "scope": {
+      "kind": "related",
+      "source": "https://github.com/google-research/google-research/blob/master/code_as_policies/Interactive_Demo.ipynb",
+      "why": [
+        "The three requests change the drawing task. The model calls geometry and drawing functions. This example gives no evidence that an error in the previous drawing changed a reusable rule.",
+        "三条指令改变了绘图任务。模型调用几何与绘图函数。这个例子没有显示上一次画偏了多少、又如何据此改进可复用的规则。"
+      ]
     }
   },
   {
@@ -431,6 +559,14 @@
     "links": {
       "Paper": "https://proceedings.mlr.press/v139/landajuela21a.html",
       "Code": "https://github.com/dso-org/deep-symbolic-optimization"
+    },
+    "scope": {
+      "kind": "related",
+      "source": "https://proceedings.mlr.press/v139/landajuela21a.html",
+      "why": [
+        "Rewards update a recurrent network that samples formulas using policy gradients. The viewer applies two published CartPole formulas. It runs neither the network nor the training loop.",
+        "训练时用策略梯度，根据奖励更新生成公式的循环神经网络。网页直接运行论文的两条倒立摆控制公式。"
+      ]
     }
   },
   {
@@ -449,6 +585,14 @@
     "links": {
       "Paper": "https://arxiv.org/abs/2305.01582",
       "Code": "https://github.com/astroautomata/PySR"
+    },
+    "scope": {
+      "kind": "related",
+      "source": "https://arxiv.org/abs/2305.01582",
+      "why": [
+        "PySR evolves expression trees and fits constants. It is a close relative under a broad definition of program search. This viewer evaluates tutorial formulas and optionally refits coefficients, without rerunning the evolutionary search.",
+        "PySR 会进化表达式树并拟合常数，按广义程序搜索的定义很接近。网页计算教程中的公式，也可重新拟合系数，未运行完整的进化搜索。"
+      ]
     }
   },
   {
@@ -467,6 +611,14 @@
     "links": {
       "Paper": "https://doi.org/10.1073/pnas.1517384113",
       "PySINDy": "https://github.com/dynamicslab/pysindy"
+    },
+    "scope": {
+      "kind": "related",
+      "source": "https://doi.org/10.1073/pnas.1517384113",
+      "why": [
+        "Sparse regression selects terms from a candidate library using measured derivatives. Here the browser fits the Lorenz equations and tests them from another initial state. No coding agent writes the next version.",
+        "稀疏回归根据状态导数从候选函数库中选项。网页拟合 Lorenz 方程，再换初值检验预测。这里没有编程智能体迭代写程序。"
+      ]
     }
   },
   {
@@ -486,6 +638,14 @@
       "Full text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794145/",
       "Paper": "https://doi.org/10.1038/s41586-023-06924-6",
       "Code": "https://github.com/google-deepmind/funsearch/tree/main/bin_packing"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://doi.org/10.1038/s41586-023-06924-6",
+      "why": [
+        "An evaluator scores candidate programs. The best examples return to the language model to produce new variants. This demo runs one published bin-scoring rule on 500 items.",
+        "评测器给候选程序打分，选出的程序回到语言模型的上下文中，用来写下一版。网页用一条已发现的评分规则为 500 个物品装箱。"
+      ]
     }
   },
   {
@@ -504,6 +664,516 @@
     "links": {
       "Paper": "https://proceedings.mlr.press/v235/liu24bs.html",
       "Code": "https://github.com/FeiLiu36/EoH"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://proceedings.mlr.press/v235/liu24bs.html",
+      "why": [
+        "The search selects successful heuristics and revises both the written idea and the code. Here the published rule places items on the same sequence as FunSearch.",
+        "搜索根据得分选择启发式算法，同时改写自然语言思路和代码。网页执行最终装箱规则，物品顺序与 FunSearch 一致。"
+      ]
+    }
+  },
+  {
+    "id": "enpire",
+    "category": "control",
+    "name": [
+      "ENPIRE",
+      "ENPIRE"
+    ],
+    "author": "Xiao et al.",
+    "year": 2026,
+    "summary": [
+      "The robot repeats a physical task, records the outcome and resets. A coding agent uses the evidence to revise Python skills.",
+      "真机重复执行任务、记录结果并复位，编程智能体据此修改 Python 技能脚本。"
+    ],
+    "links": {
+      "Project": "https://research.nvidia.com/labs/gear/enpire/",
+      "Paper": "https://arxiv.org/abs/2606.19980",
+      "Code": "https://github.com/NVlabs/ENPIRE",
+      "Protocol": "https://github.com/NVlabs/ENPIRE/blob/main/enpire/policy/autoresearch_instruction.md"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/NVlabs/ENPIRE",
+      "why": [
+        "The authors explicitly describe the Code-as-Policy branch as heuristic learning. The same station also supports neural policies trained by other methods.",
+        "作者明确把根据实机反馈改写技能代码的 Code-as-Policy 分支称作启发式学习。同一平台也能训练神经策略，这里只讨论前一个分支。"
+      ]
+    }
+  },
+  {
+    "id": "hymes",
+    "category": "control",
+    "name": [
+      "HyMeS",
+      "HyMeS"
+    ],
+    "author": "Zhao et al.",
+    "year": 2026,
+    "summary": [
+      "A robot needs to remember which steps it has completed. A coding agent revises that memory logic while a vision-language-action model supplies motor skills.",
+      "机器人需要记住已完成哪些步骤。编程智能体修改记忆逻辑，视觉语言动作模型负责执行动作。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2608.09410"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://arxiv.org/abs/2608.09410",
+      "why": [
+        "The paper calls the rollout-driven updates to executable memory management heuristic learning. Low-level skills still come from imitation learning.",
+        "作者将根据执行轨迹修改高层记忆管理程序称为启发式学习。底层技能依然来自模仿学习。"
+      ]
+    }
+  },
+  {
+    "id": "g1",
+    "category": "control",
+    "name": [
+      "G1 motion retargeting",
+      "G1 动作重定向"
+    ],
+    "author": "skywalkertzh",
+    "year": 2026,
+    "summary": [
+      "Convert a person’s motion into 29 joint angles for a Unitree G1. Compare how twelve revisions trade foot sliding against other motion errors.",
+      "把人体动作转换为宇树 G1 的 29 个关节角。逐版比较十二个实现如何在脚滑与其他误差间取舍。"
+    ],
+    "links": {
+      "Code": "https://github.com/skywalkertzh/agent-humanoid-retargeter",
+      "Report": "https://github.com/skywalkertzh/agent-humanoid-retargeter/blob/main/REPORT.md",
+      "History": "https://github.com/skywalkertzh/agent-humanoid-retargeter/blob/main/history.jsonl",
+      "Video": "https://github.com/skywalkertzh/agent-humanoid-retargeter/blob/main/results/compare_holdout.mp4"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/skywalkertzh/agent-humanoid-retargeter/blob/main/REPORT.md",
+      "why": [
+        "The archive pairs changes in foot contact detection and pose correction with measured errors. Evaluation covers motion reconstruction on separate clips of the same recording. It does not establish dynamic balance on hardware.",
+        "逐版记录把触地检测、姿态修正等改动和测量误差对应起来。评测是同一段动捕数据中不同片段的运动学重建，未验证真机动态平衡。"
+      ]
+    }
+  },
+  {
+    "id": "fivedemos",
+    "category": "control",
+    "name": [
+      "Five Demos in MuJoCo",
+      "五项 MuJoCo 操作任务"
+    ],
+    "author": "YasinOlin",
+    "year": 2026,
+    "summary": [
+      "After the gripper hit an earbud case lid, the revised policy nudged the earbud out before grasping it. Both versions include the failing seed.",
+      "夹爪撞上耳机盒盖后，新策略先把耳机往外拨，再抓取。两个版本都可以重跑触发失败的初始条件。"
+    ],
+    "links": {
+      "Code": "https://github.com/YasinOlin/five-demos-mujoco",
+      "Protocol": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/docs/protocol.md",
+      "Policy": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/policy.py",
+      "Video": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/media/demo.mp4"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/docs/protocol.md",
+      "why": [
+        "The public history shows an observed failure, a reusable change and a repeated test on seed 376298603. This is evidence of a development loop. The in-episode regrasp is ordinary feedback control. The source does not identify the editor of each revision.",
+        "公开记录包含失败、可复用的修改，以及在种子 376298603 上的复测。开发阶段的改动构成学习闭环。一次运行中发现没抓稳再抓一次，属于反馈控制。 公开材料没有逐版标明由谁改写。"
+      ]
+    }
+  },
+  {
+    "id": "robosoftware",
+    "category": "control",
+    "name": [
+      "Learning and Transferring Closed-Loop Robot Software",
+      "闭环机器人软件的学习与迁移"
+    ],
+    "author": "Kuroki et al.",
+    "year": 2026,
+    "summary": [
+      "A coding agent uses demonstrations and simulation results to refine RoboCasa policies. It keeps validated programs as examples for new tasks.",
+      "编程智能体依据示范和仿真结果改进 RoboCasa 策略，把通过验证的程序留给后续新任务参考。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2609.19906"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/abs/2609.19906",
+      "why": [
+        "The code changes across trials. The researchers then test whether keeping entire implementations helps the agent acquire different behaviors.",
+        "跨轮次改动的是策略代码。研究进一步检验保留整套实现能否帮助智能体学会其他行为。"
+      ]
+    }
+  },
+  {
+    "id": "logic",
+    "category": "control",
+    "name": [
+      "LOGIC",
+      "LOGIC"
+    ],
+    "author": "Duan et al.",
+    "year": 2026,
+    "summary": [
+      "An agent turns a geometric hypothesis about a manipulation task into a program. A failed rollout can change the hypothesis itself.",
+      "智能体把操作任务的几何假设写成程序。一次失败的执行也可能促使它修改假设本身。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.30258"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/abs/2612.30258",
+      "why": [
+        "Rollouts guide numerical tuning and also change how the agent represents the geometry and generates the next controller. The latter step is why the work belongs here.",
+        "执行反馈既指导参数优化，也会改变智能体表示几何关系和生成下一版控制器的方式。后者是收录的依据。"
+      ]
+    }
+  },
+  {
+    "id": "drive",
+    "category": "control",
+    "name": [
+      "Driving in under 1 KB",
+      "不足 1 KB 的驾驶策略"
+    ],
+    "author": "ziangit",
+    "year": 2026,
+    "summary": [
+      "On a hairpin bend, a second strip of asphalt can mislead a simple steering rule. Follow the change from averaging pixels to tracing the connected road.",
+      "在发卡弯上，另一段路面会干扰转向。可以比较从像素均值改成追踪连通路面的过程。"
+    ],
+    "links": {
+      "Code": "https://github.com/ziangit/beating-driving-nns-with-1kb",
+      "History": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/results/hl_iterations.json",
+      "Policy": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/policies/carracing.py"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/results/hl_iterations.json",
+      "why": [
+        "The authors separate development seeds from held-out seeds. Their history records the problem at a hairpin and the changes in road detection and braking on development tracks.",
+        "作者分开开发和留出种子，日志记录了发卡弯引起的误判，以及开发赛道上路面检测和制动规则的变化。"
+      ]
+    }
+  },
+  {
+    "id": "flow",
+    "category": "dynamics",
+    "name": [
+      "Active flow control",
+      "主动流动控制"
+    ],
+    "author": "Garnier et al.",
+    "year": 2026,
+    "summary": [
+      "Can code regulate a fluid flow from partial measurements? Coding agents tested and revised explicit feedback laws on thirteen simulated control tasks.",
+      "能否根据部分测量值控制流体？编程智能体在十三项仿真控制任务上测试并修改显式反馈律。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2607.11565",
+      "Prompts": "https://github.com/DonsetPG/fluid-heuristic-learning"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://arxiv.org/abs/2607.11565",
+      "why": [
+        "Each agent sees the public benchmark interface. It tests a controller, examines results and revises the implementation. The repository documents task prompts and evaluation budgets.",
+        "智能体只用基准开放的接口测试控制器，分析结果后修改实现。仓库提供了任务提示和评测预算。"
+      ]
+    }
+  },
+  {
+    "id": "hlimage",
+    "category": "recognition",
+    "name": [
+      "HL-ImageNet",
+      "HL-ImageNet"
+    ],
+    "author": "Xisen Wang",
+    "year": 2026,
+    "summary": [
+      "On ten Tiny ImageNet classes, extra verification rules raised training accuracy from 55.4% to 84.0% while validation accuracy fell from 51.9% to 50.5%.",
+      "在 Tiny ImageNet 的十个类别上，增加校验规则后训练准确率从 55.4% 升至 84.0%，验证准确率却从 51.9% 降至 50.5%。"
+    ],
+    "links": {
+      "Code": "https://github.com/xisen-w/hl-imagenet",
+      "Report": "https://github.com/xisen-w/hl-imagenet/blob/main/docs/phase2/lessons.md",
+      "History": "https://github.com/xisen-w/hl-imagenet/blob/main/logs/README.md"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/xisen-w/hl-imagenet",
+      "why": [
+        "Coding agents analyzed misclassifications and wrote new visual features and reranking rules. These are the author’s reproducible Phase 2 comparisons on a ten-class subset.",
+        "编程智能体分析误分类样本，修改视觉特征和重排序规则。这里引用作者第二阶段可复算的十分类子集结果，不能与 ImageNet 千分类直接比较。"
+      ]
+    }
+  },
+  {
+    "id": "pong100",
+    "category": "games",
+    "name": [
+      "100 rounds of Pong",
+      "Pong 百轮实验"
+    ],
+    "author": "zpjbtdjm",
+    "year": 2026,
+    "summary": [
+      "Compare successive interception rules kept in a policy archive. The author reports 30 wins in 30 fixed evaluation games played to 11 points.",
+      "可以逐版查看存档中的拦截规则。作者报告在固定的 30 局 11 分制评测中全部获胜。"
+    ],
+    "links": {
+      "Code": "https://github.com/zpjbtdjm/pong-heuristic-learning",
+      "Report": "https://github.com/zpjbtdjm/pong-heuristic-learning/blob/master/docs/REPORT.md",
+      "Policy": "https://github.com/zpjbtdjm/pong-heuristic-learning/blob/master/pong_policy.py",
+      "History": "https://github.com/zpjbtdjm/pong-heuristic-learning/tree/master/policy_archive"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/zpjbtdjm/pong-heuristic-learning",
+      "why": [
+        "Codex edited the policy, then compared mean point margins on fixed seeds. The same games guided selection, so the score describes those seeds. This is a separate implementation from the EnvPool demo.",
+        "Codex 修改策略后在固定种子上比较场均净胜分。同一组对局用于筛选版本，成绩只描述这组种子。它与网页里的 EnvPool 版本是两套独立实现。"
+      ]
+    }
+  },
+  {
+    "id": "aaarena",
+    "category": "games",
+    "name": [
+      "AAArena",
+      "AAArena"
+    ],
+    "author": "Yang et al.",
+    "year": 2026,
+    "summary": [
+      "Agents choose opponents, analyze replays and rewrite game bots. Twelve games draw on an archive of 1,920 human programs.",
+      "智能体选择对手、分析回放并改写比赛程序。十二款游戏使用 1,920 个人类编写的对战程序作为参照。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2610.12341",
+      "Code": "https://github.com/THU-CST-SAST/AAArena"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://arxiv.org/abs/2610.12341",
+      "why": [
+        "The benchmark evaluates heuristic learning across matches with a fixed budget. A replay can change the program that plays subsequent games.",
+        "这项基准在固定预算下评测跨局的启发式学习。一场回放可以改变下一场实际执行的比赛程序。"
+      ]
+    }
+  },
+  {
+    "id": "reevo",
+    "category": "discovery",
+    "name": [
+      "ReEvo",
+      "ReEvo"
+    ],
+    "author": "Ye et al.",
+    "year": 2024,
+    "summary": [
+      "An LLM compares stronger and weaker programs, writes a short diagnosis, then uses that advice to propose a new heuristic.",
+      "语言模型比较表现较好和较差的程序，写下原因，再用这些建议生成新算法。"
+    ],
+    "links": {
+      "Paper": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4ced59d480e07d290b6f29fc8798f195-Abstract.html",
+      "Code": "https://github.com/ai4co/reevo"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4ced59d480e07d290b6f29fc8798f195-Abstract.html",
+      "why": [
+        "The search turns differences in measured performance into text for crossover and mutation. It retains accumulated advice across generations.",
+        "搜索把得分差异变成指导交叉和变异的文字，并在多代之间保留总结。"
+      ]
+    }
+  },
+  {
+    "id": "alphaevolve",
+    "category": "discovery",
+    "name": [
+      "AlphaEvolve",
+      "AlphaEvolve"
+    ],
+    "author": "Novikov et al.",
+    "year": 2025,
+    "summary": [
+      "Language models propose edits to entire programs. Automated evaluations determine which versions help generate future edits.",
+      "语言模型对完整程序提出修改。自动评测决定哪些版本将作为后续改写的参考。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2506.13131",
+      "Project": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/abs/2506.13131",
+      "why": [
+        "In algorithm design, improvements survive in executable code. The feedback comes from task-specific evaluators that check proposed variants.",
+        "在算法设计实验中，改进以可执行代码的形式保留下来。任务对应的评测器检查各版本并给出反馈。"
+      ]
+    }
+  },
+  {
+    "id": "shinka",
+    "category": "discovery",
+    "name": [
+      "ShinkaEvolve",
+      "ShinkaEvolve"
+    ],
+    "author": "Lange et al.",
+    "year": 2025,
+    "summary": [
+      "The search picks parent programs, proposes mutations with language models and filters near-duplicates before spending more evaluations.",
+      "搜索先选出母程序，让语言模型提出改动，再过滤近似重复的候选，节省评测次数。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2509.19349",
+      "Code": "https://github.com/SakanaAI/ShinkaEvolve"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/abs/2509.19349",
+      "why": [
+        "Tests change which previous solutions the language model sees and which candidate programs persist. The mechanism is program evolution.",
+        "测试决定模型接下来看到哪些解，以及保留哪些候选程序。作者将这套方法称作程序进化。"
+      ]
+    }
+  },
+  {
+    "id": "eureka",
+    "category": "discovery",
+    "name": [
+      "Eureka",
+      "Eureka"
+    ],
+    "author": "Ma et al.",
+    "year": 2023,
+    "summary": [
+      "A language model improves a reward function after inspecting training statistics. Reinforcement learning then uses that reward to train a controller.",
+      "语言模型根据训练统计修改奖励函数。强化学习再用这个奖励训练控制器。"
+    ],
+    "links": {
+      "Project": "https://eureka-research.github.io/",
+      "Paper": "https://arxiv.org/abs/2310.12931"
+    },
+    "scope": {
+      "kind": "related",
+      "source": "https://arxiv.org/abs/2310.12931",
+      "why": [
+        "Reward design has a code revision loop. The robot runs a policy learned by reinforcement learning. This is useful for comparing exactly which part of a system was written as code.",
+        "奖励设计环节确实有改写代码的闭环。机器人最终执行的是强化学习训练出的策略。这个例子适合分辨究竟哪一部分由代码承担。"
+      ]
+    }
+  },
+  {
+    "id": "evogym",
+    "category": "discovery",
+    "name": [
+      "EvoPolicyGym",
+      "EvoPolicyGym"
+    ],
+    "author": "Wang et al.",
+    "year": 2026,
+    "summary": [
+      "Agents repeatedly edit policy files under a fixed interaction budget. Evaluations track how the policy changes and how it performs on unseen cases.",
+      "智能体在固定交互预算内反复修改策略文件，评测跟踪版本变化和未见样本上的表现。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2607.02440",
+      "Code": "https://github.com/Linzwcs/EvoPolicyGym",
+      "Scores": "https://linzwcs.github.io/EvoPolicyGym/results/"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/abs/2607.02440",
+      "why": [
+        "The agent tests a policy, receives bounded feedback, then edits executable software for the next trial. This benchmark measures the improvement process.",
+        "智能体测试策略，在限定范围内获得反馈，再修改下一轮运行的软件。这项基准评测改进过程本身。"
+      ]
+    }
+  },
+  {
+    "id": "genesis",
+    "category": "discovery",
+    "name": [
+      "GenesisBench",
+      "GenesisBench"
+    ],
+    "author": "BenchFlow",
+    "year": 2026,
+    "summary": [
+      "Agents start from a robot controller or planner and can query development results. A separate evaluator runs the submitted artifact on hidden cases.",
+      "智能体从给定的机器人控制器或规划器出发，在开发时查询结果。独立评测器在隐藏样本上运行提交的程序。"
+    ],
+    "links": {
+      "Project": "https://genesisbench.benchflow.ai/",
+      "Code": "https://github.com/benchflow-ai/GenesisBench",
+      "Policy": "https://github.com/benchflow-ai/GenesisBench/blob/main/tasks/simulation_heuristics_ant_v1/starter_policy/policy.py"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/benchflow-ai/GenesisBench",
+      "why": [
+        "This entry concerns the Ant heuristic task, where feedback can guide changes to the executable policy. The benchmark also accepts other kinds of artifacts, including training systems.",
+        "这里讨论 Ant 启发式任务，智能体可按照开发反馈修改执行程序。基准还允许其他类型的成果，包括训练系统。"
+      ]
+    }
+  },
+  {
+    "id": "controlharbor",
+    "category": "discovery",
+    "name": [
+      "ControlHarbor",
+      "ControlHarbor"
+    ],
+    "author": "Wei et al.",
+    "year": 2026,
+    "summary": [
+      "Each submission is a Python controller. Tests ask whether it still meets the specification under disturbances and on held-out seeds.",
+      "每次提交一个 Python 控制器。测试检查它能否在扰动和留出种子下继续满足设计要求。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2611.16867",
+      "Method": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    "scope": {
+      "kind": "related",
+      "source": "https://arxiv.org/abs/2611.16867",
+      "why": [
+        "The benchmark measures controller design across 44 tasks. A submitted function alone cannot reveal how it was developed. The linked earlier experiment gives a concrete example of a feedback-driven rewrite.",
+        "基准考察 44 项控制设计任务。仅凭提交函数无法判断其开发方式，链接中的早期实验具体展示了如何依据反馈改写控制器。"
+      ]
+    }
+  },
+  {
+    "id": "seal",
+    "category": "discovery",
+    "name": [
+      "SEAL",
+      "SEAL"
+    ],
+    "author": "Guo et al.",
+    "year": 2026,
+    "summary": [
+      "What happens when an agent writes both a policy and its tests? An independent check can reject edits that look good on the agent’s own tests.",
+      "当智能体同时写策略和测试，会发生什么？独立检查可以拒绝那些只在自编测试上有效的修改。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2607.24300"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://arxiv.org/abs/2607.24300",
+      "why": [
+        "The authors study heuristic learning with repeated rewrites. Their verifier compares a proposed policy with the previous version on a hidden evaluation and returns a decision.",
+        "作者研究反复改写程序的启发式学习过程。独立验证器在隐藏评测上比较新旧策略，只返回是否接受。"
+      ]
     }
   }
 ]

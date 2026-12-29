@@ -1,5 +1,5 @@
 import {Runner} from './runner.js';
-import {annotations} from './inspect.js?v=activities';
+import {annotations} from './inspect.js?v=scope';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 const cases=window.labCases;
@@ -156,7 +156,7 @@ function choose(id,scroll=false){
     '<button class="reset">'+svg('reset')+'<span>'+tr('Reset','重置')+'</span></button>'+
     '<label class="speed"><select aria-label="'+tr('Playback speed','运行速度')+'"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="trace">'+tr('Line by line','逐行慢放')+'</option></select>'+svg('down')+'</label>'+
     '<span class="runstate"></span><button class="enlarge" aria-label="'+tr('Expand demo','放大实验')+'" title="'+tr('Expand demo','放大实验')+'">'+svg('expand')+'</button></div></div>'+
-    '<div class="lab-note"><span class="blurb"></span><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><a class="upstream" href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md" target="_blank" rel="noopener noreferrer">'+tr('How it runs','复现说明')+'</a><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
+    '<div class="lab-note"><div class="lab-caption"><button class="learned-how"></button><span class="blurb"></span></div><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><a class="upstream" href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md" target="_blank" rel="noopener noreferrer">'+tr('How it runs','复现说明')+'</a><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),
@@ -175,6 +175,10 @@ function choose(id,scroll=false){
     funsearch:tr('The published priority rule chooses one bin at a time on a fixed input stream.','在固定到达序列上运行公开的优先级函数，逐个选择箱子。'),
     eoh:tr('Compare this evolved rule with FunSearch on the same stream of items.','在同一批物品上对比这条规则和 FunSearch。')
   };
+  const how=q('.learned-how');
+  how.textContent=tr(...window.catalog.scopes[source.scope.kind]);
+  how.title=tr('What changed between trials?','每次执行之后，改了什么？');
+  how.onclick=()=>window.dispatchEvent(new CustomEvent('notes',{detail:id}));
   text(q('.blurb'),notes[id]||source.summary[+zh]);
   const intro=q('.guide-text'),scroller=q('.scrollcode'),hint=q('.hint');
   let fixedTick=null,selected=-1,explainCode;

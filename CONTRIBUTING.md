@@ -11,6 +11,8 @@ Found a program worth reading? [Suggest it here](https://github.com/LV-Robotics-
 
 A compact neural model can be relevant when its structure or discovery process is the subject of the example. File size alone tells readers little about how a decision is made. Include a primary source and describe any neural components, search, training or external runtime that matters to the result.
 
+For the specific experiment, identify the source of feedback and what changed between trials. Use `scope.kind` of `named` when the authors call it heuristic learning, `loop` for a documented comparable process, `related` for a comparison, or `unknown` when the final program is available but its origin is unclear. Give a primary link in `scope.source` and brief English and Chinese reasons in `scope.why`. Distinguish the research process from what the browser runs.
+
 ## Add a resource by pull request
 
 1. Check the [gallery](https://lv-robotics-lab.github.io/awesome-heuristic-learning/) for an existing entry. Link a new version to the same task where it makes comparison easier.

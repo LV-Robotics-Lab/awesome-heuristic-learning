@@ -1,13 +1,31 @@
 'use strict'
-const {entries,media,samples}=window.catalog;
+const {entries,media,samples,scopes}=window.catalog;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
 let zh = params.get('lang')==='zh';
 const localMedia = location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 let category='all';
+let evidence=Object.hasOwn(scopes,params.get('scope'))?params.get('scope'):'all';
+const meanings={
+  all:['What changed after a trial? Open an entry to see the evidence.','一次实验后，什么发生了变化？打开条目可查看依据。'],
+  named:['The authors use the term for this project or experiment.','作者在实验或项目中使用了 Heuristic Learning 一词。'],
+  loop:['Execution results guide revisions to reusable programs. This is our interpretation.','运行结果指导程序改写。这里按机制归纳，沿用各作者自己的术语。'],
+  related:['Compare how these methods generate, fit or use programs.','可对照这些工作如何生成、拟合或使用程序。'],
+  unknown:['The final program is public. Its discovery process remains unclear.','可查到最终程序，发现过程尚未确认。']
+};
+function changeScope(value){
+  evidence=value;
+  const url=new URL(location.href);
+  if(value==='all')url.searchParams.delete('scope');
+  else url.searchParams.set('scope',value);
+  try{history.replaceState(null,'',url)}catch(_){}
+  filters();renderList();
+}
+$('#scope').onchange=ev=>changeScope(ev.target.value);
+
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
 const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Discovery','算法发现'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
-const labels={Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文'};
+const labels={Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文',Report:'实验分析',History:'迭代记录',Policy:'策略',Prompts:'提示词',Video:'视频',Protocol:'实验设置'};
 const paths={play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
 function localizedLink(url,label){
@@ -67,12 +85,15 @@ function gallery(){
   }
 }
 function filters(){
+  $('#scope').replaceChildren(...Object.entries({all:['All methods','全部方法'],...scopes}).map(([k,v])=>new Option(pick(v),k,false,k===evidence)));
+  $('#scope-detail').textContent=pick(meanings[evidence]);
   $('#filters').innerHTML=Object.entries(groups).map(([k,a])=>'<button data-filter="'+k+'" aria-pressed="'+(k===category)+'">'+pick(a)+'</button>').join('');
 }
 function renderList(){
   const terms=$('#search').value.trim().toLowerCase().split(/\s+/);
   const visible=entries.filter(e=>{
-    const line=[e.name,e.category,groups[e.category],e.author,e.summary,e.year,e.size,e.label,e.detail,e.note,Object.keys(e.links)].flat().join(' ').toLowerCase();
+    if(evidence!=='all'&&e.scope.kind!==evidence)return false;
+    const line=[e.name,e.scope.why,scopes[e.scope.kind],e.category,groups[e.category],e.author,e.summary,e.year,e.size,e.label,e.detail,e.note,Object.keys(e.links)].flat().join(' ').toLowerCase();
     return (category==='all'||e.category===category||(category==='live'&&live(e.id))||(category==='video'&&e.media?.some(k=>media[k].kind==='video')))&&terms.every(q=>line.includes(q));
   });
   $('#total').textContent=visible.length;
@@ -81,7 +102,7 @@ function renderList(){
     const k=e.id==='tanks'?'chart':e.media?'play':e.category==='essays'?'book':'code';
     const [link,url]=Object.entries(e.links)[0];
     return '<article><button class="entry" data-open="'+e.id+'"><span class="row-icon">'+icon(k)+'</span>'+
-      '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small></span>'+
+      '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small><small class="scope-name" data-kind="'+e.scope.kind+'">'+pick(scopes[e.scope.kind])+'</small></span>'+
       '<span class="tag">'+pick(groups[e.category])+'</span><span class="summary">'+pick(e.summary)+'</span><time>'+e.year+'</time></button>'+
       '<div class="go">'+(live(e.id)?'<a class="run-link" href="#'+(e.id==='go'?'go63':e.id)+'">'+icon('play')+(e.id==='go'?tr('Play','对弈'):tr('Run','运行'))+'</a>':external(url,sourceLabel(link)))+'</div></article>'
   }).join('')||'<div class="empty">'+tr('No entries match these filters.','未找到匹配的条目。')+' <button id="reset">'+tr('Clear filters','清除筛选')+'</button></div>';
@@ -208,6 +229,11 @@ function sampleGrid(){
   $('#digits').onclick=ev=>{const b=ev.target.closest('button');if(b)choose(+b.dataset.index)};
   choose(12);
 }
+function why(e){
+  const evidence=e.scope;
+  return '<div class="evidence"><h3>'+pick(scopes[evidence.kind])+'</h3>'+
+    '<p>'+pick(evidence.why)+' '+external(evidence.source,tr('Evidence ↗','依据 ↗'))+'</p></div>';
+}
 function openItem(key,autoplay=true){
   const e=item(key);
   const body=$('#content');
@@ -227,6 +253,7 @@ function openItem(key,autoplay=true){
       (e.id==='bnn'&&live('breakout')?'<button class="notes-run" data-run="breakout">'+icon('play')+tr('Run the Breakout controller','运行打砖块策略')+'</button>':'')+
       (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Play against the 6.3 final player','与 6.3 终版对弈')+'</button>':'')+
       (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Inspect the 6.2 opening','查看 6.2 开局'):tr('Run in browser','浏览器运行'))+'</button>':'')+
+      why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
       (attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+mediaLabel(k)+'</button>').join('')+'</div>':'')+
       (attached.length?'<div id="player"></div>':'')+
@@ -257,7 +284,7 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-open],[data-filter],#reset');
   if(!b)return;
   if(b.dataset.open)openByClick(b.dataset.open);
-  else{category=b.dataset.filter||'all';if(b.id==='reset')$('#search').value='';filters();renderList()}
+  else{category=b.dataset.filter||'all';if(b.id==='reset'){$('#search').value='';changeScope('all')}else{filters();renderList()}}
 });
 $('#close').onclick=()=>dlg.close();
 dlg.onclick=ev=>{if(ev.target===dlg)dlg.close()};
