@@ -24,7 +24,7 @@ window.pixelArchive = function pixelArchive(entry, metadata, tr) {
     d9_toy_missed:['Missed grasp','漏抓'],d9_toy_replan:['Replan','重新规划'],d9_toy_in:['Placement','放置'],
     d9_dig_wait:['Wait for input','等候输入'],d9_dig_read:['Read a digit','读取数字'],d9_dig_drawn:['Draw','写数字'],
     pcp_dexs0_spray:['Spray painting','喷漆'],pcp_drone_racing:['Drone racing','无人机竞速'],pcp_juggle_pen:['Juggling and pen spinning','颠球与转笔'],
-    pcp_leap_rotate:['Hand rotation','掌内旋转'],pcp_pusht:['Push T','推 T 形块']
+    pcp_leap_rotate:['LEAP · Cube rotation','LEAP · 方块掌内旋转'],pcp_pusht:['Push T','推 T 形块']
   };
   const slugName=id=>names[id]?tr(...names[id]):title(id);
   const {clips,tasks}=metadata;
@@ -44,6 +44,18 @@ window.pixelArchive = function pixelArchive(entry, metadata, tr) {
     const file='assets/news/'+id+'.mp4';
     add(tr('Repository clips','代码库原片'),'https://raw.githubusercontent.com/Jianghanxiao/PixelCodePolicy/'+entry.release+'/'+file,
         slugName(id),entry.links.Code+'/blob/'+entry.release+'/'+file);
+    const film=entry.films.at(-1);
+    if(id==='pcp_leap_rotate'){
+      film.policy=entry.links['LEAP cube'];
+      film.note=tr(
+        'The LEAP hand turns a cube using two RGB cameras and 16 measured joint angles. It executes four targets at 20 Hz before checking again, about five decisions per second. The authors report 179 successes in 200 simulation trials and 195 for their RL expert. The 103 B Revo3 program turns a sphere using time alone.',
+        'LEAP 手读取两路 RGB 图像和 16 个关节实测角度，转动方块。每秒发出 20 组关节指令，每执行 4 组重新决策一次，约每秒 5 次。作者报告仿真成功 179/200，强化学习专家为 195/200。103 B 的 Revo3 则只读时间，转的是球。');
+    }else if(id==='pcp_juggle_pen'){
+      film.policy=entry.links['Pen spinning'];
+      film.note=tr(
+        'In the pen task, two RGB views and 20 joint angles guide a 19-second routine. The hand executes four of 16 targets at 50 Hz before observing again. The authors report 170 successes in 200 simulation trials and 194 for the RL policy.',
+        '视频中的转笔任务持续 19 秒。策略读取两路 RGB 图像和 20 个手指关节角，每次给出 16 组目标，以 50 Hz 执行前 4 组后重新观测。作者报告仿真成功 170/200，强化学习策略为 194/200。');
+    }
   }
   const community=tr('Independent trials','独立实验');
   const towel=tr('Sambhav Gupta · Fold towels','Sambhav Gupta · 叠毛巾');

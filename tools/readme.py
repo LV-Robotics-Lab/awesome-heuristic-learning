@@ -27,7 +27,7 @@ LABELS = {
     'Prompt': '提示词', 'Other tasks': '其他任务', 'Project': '项目页', 'Paper': '论文',
     'Optimizer': '优化器', 'Full text': '全文', 'Demo': '演示',
     'Protocol':'实验设置', 'Report':'实验分析', 'History':'迭代记录',
-    'Tykoo · Commentary':'Tykoo · 观点整理','Challenge':'原挑战','Archive':'压缩包','Folding towels':'叠毛巾',
+    'Tykoo · Commentary':'Tykoo · 观点整理','Challenge':'原挑战','Archive':'压缩包','Folding towels':'叠毛巾','LEAP cube':'LEAP 方块旋转','Pen spinning':'转笔',
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }

@@ -1125,6 +1125,8 @@
     ],
     "links": {
       "Project": "https://jianghanxiao.github.io/pixel-code-policy/",
+      "LEAP cube": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f/sim_tasks/cube_rotation",
+      "Pen spinning": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f/sim_tasks/pen_spinning",
       "Folding towels": "https://x.com/sambhavgupta159/status/2135542016645931126",
       "Code": "https://github.com/Jianghanxiao/PixelCodePolicy",
       "Paper": "https://arxiv.org/abs/2611.40331",
