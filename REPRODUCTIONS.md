@@ -29,7 +29,7 @@ Scroll the experiment names sideways, or use the arrows at either end. Select an
 A decision can match the author’s implementation on a recorded observation even when the original environment is unavailable. These checks verify actions only. The gallery keeps this evidence separate from running an environment.
 
 - [Breakout and Pong](tools/paddle/) · Python and JavaScript agree on 294 observations measured from the essay clip and 7,230 controlled Pong inputs. [Author’s recordings](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-breakout).
-- [100 rounds of Pong](tools/pong100/) · 19 distinct policies on 171,386 recorded observations. All 3,256,334 actions match the corresponding Python functions.
+- [Pong](tools/pong100/) · The [three protocols](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-pong) share one reference entry. The 100-round archive contains 19 distinct policies. All 100 summary rows matched across [570 games](tools/pong100/scores.csv). All 30 final game logs matched byte for byte. A separate test compared 3,256,334 actions on 171,386 recorded observations.
 
 ## How much does the pen reading help?
 

@@ -6,9 +6,21 @@ The archive contains 100 snapshots. Only 19 have distinct source bytes. Snapshot
 
 The point margin is the author's mean over 30 fixed games to 11. These same seeds informed selection. The first snapshot scored −6.40 and the final one +5.43.
 
-The offline check uses the archive's memory-derived coordinates. The separate [EnvPool controller](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#pong) has its own observations and rules.
+[Jiayi Weng’s controller](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-pong) reads game memory. The separate [EnvPool controller](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-pong-pixels) has its own observations and rules.
 
-## Verification
+## Independent runs
+
+[Per-game scores](scores.csv) cover 570 runs, one for each distinct source and seed combination, totaling 2,598,768 actions. The first rule won 1 of 30 games and the last won 30 of 30. The two mean scores and mean margin agree with all 100 rows of the [upstream summary](https://github.com/zpjbtdjm/pong-heuristic-learning/blob/c81573d573b183f02d9437dadf9b63d886655d2d/results/policy_archive_eval.csv) at its reporting precision. For the last rule, every generated game log matched the author’s corresponding log byte for byte. The test set was used during development.
+
+[evaluate.py](evaluate.py) runs the original Python evaluator in a fresh temporary directory for each distinct source. It requests RAM observations without rendering, stops at 11 points and checks seeds 0 through 29. The game and any required assets must already be available to ALE. The site contains only research data and references for Pong.
+
+```sh
+python3.12 -m pip install gymnasium==1.3.0 ale-py==0.12.0 numpy==2.4.6
+python3.12 tools/pong100/evaluate.py ../pong-heuristic-learning /tmp/rounds.csv
+diff tools/pong100/scores.csv /tmp/rounds.csv
+```
+
+## Action verification
 
 ```sh
 git clone https://github.com/zpjbtdjm/pong-heuristic-learning ../pong-heuristic-learning

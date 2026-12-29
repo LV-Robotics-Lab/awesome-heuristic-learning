@@ -1,6 +1,6 @@
 """Validate the collection and build a static site data file for file:// or HTTPS."""
 from pathlib import Path
-import hashlib, json, sys, base64
+import csv, hashlib, json, sys, base64
 import readme
 import illustrations
 
@@ -8,6 +8,30 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 def load(name):
     return json.loads((ROOT / 'data' / (name+'.json')).read_text(encoding='utf-8'))
+
+def pong_results():
+    # Keep the score evidence compact. Never serve an emulator or game assets.
+    meta = (DOCS / 'lab/pong100/archive.js').read_text().split('=', 1)[1]
+    archive = json.loads(meta.strip().rstrip(';'))
+    scores = {}
+    with (ROOT / 'tools/pong100/scores.csv').open() as f:
+        for row in csv.DictReader(f):
+            i = int(row['first_round'])
+            games = scores.setdefault(i, [])
+            assert len(games) == int(row['seed']) and int(row['actions']) > 0
+            game = [int(row[k]) for k in ('player','opponent')]
+            assert 0 <= min(game) < max(game) == 11
+            if i == archive['versions'][-1]:
+                assert row['published_trace_identical'] == '1'
+            games.append(game)
+    assert len(scores) == 19 and set(scores) == set(archive['versions'])
+    assert len(archive['versions']) == len(archive['margins']) == 100
+    for i, published in zip(archive['versions'], archive['margins']):
+        games = scores[i]
+        assert len(games) == 30
+        assert round(sum(a-b for a,b in games)/30, 2) == published
+    return dict(scores=scores, versions=archive['versions'], commit=archive['commit'])
+
 
 def generate():
     entries, media, samples = [load(name) for name in ('entries','media','samples')]
@@ -40,7 +64,7 @@ def generate():
         scope=e['scope']
         assert scope['kind'] in readme.SCOPES and len(scope['why'])==2, e['id']
         assert all(scope['why']) and scope['source'].startswith('https://'), e['id']
-    bundle = {'pixel':load('pixel'), 'entries': entries, 'related':related, 'media':media, 'samples':samples, 'scopes':readme.SCOPES}
+    bundle = {'pong':pong_results(), 'pixel':load('pixel'), 'entries': entries, 'related':related, 'media':media, 'samples':samples, 'scopes':readme.SCOPES}
     # Embed the download so it works from file URLs and static hosts alike.
     bundle['markdown'] = []
     for i, name in enumerate(('README.md', 'README.zh-CN.md')):

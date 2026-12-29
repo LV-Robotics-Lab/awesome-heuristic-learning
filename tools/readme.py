@@ -21,7 +21,7 @@ GROUPS = {
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
-    'Tests': '复核结果', 'Code': '代码', 'Method': '方法', 'Task': '任务', 'Loop': '控制循环',
+    '100 rounds': '百轮实验', 'Tests': '复核结果', 'Code': '代码', 'Method': '方法', 'Task': '任务', 'Loop': '控制循环',
     'Rules': '规则', 'Scores': '评测', 'Bench': '测评页', 'Notebook': '笔记本',
     'Essay': '原文', '中文': '中文', 'X': '原帖', 'Control': '控制代码',
     'Prompt': '提示词', 'Other tasks': '其他任务', 'Project': '项目页', 'Paper': '论文',
@@ -97,6 +97,8 @@ def bullet(e, site, lang):
         refs.append(link(('6.2 self-play','6.2 自弈')[lang],site+'#go'))
     elif key in RUNNABLE:
         refs.append(link(('Run','运行')[lang],site+'#'+key))
+    if key=='pong':
+        refs.append(link(('Compare protocols','对比三种实验')[lang],site+'#notes-pong'))
     if key=='pen':
         refs.append(link(('Compare grips','对比握法')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')+'#grips'))
         refs.append(link(('48 starting ticks','48 个起点对照')[lang],SITE+'essay/#phase-sweep'))

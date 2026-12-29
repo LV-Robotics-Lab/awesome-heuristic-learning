@@ -113,3 +113,22 @@ h3{font-size:20px;line-height:1.35;letter-spacing:-.03em;margin:24px 0 12px;font
 #source-index{font-size:14px;font-weight:500;white-space:nowrap;margin-left:auto;text-decoration:underline;text-decoration-color:#cfcdc5;text-underline-offset:3px}
 #source-index:hover{color:#b5340c}
 @media(max-width:1100px){.scope-filter{flex-wrap:wrap;row-gap:8px}#source-index{margin-left:0}}
+
+.pong-studies .protocol{border-top:1px solid var(--line);padding-top:3px}
+.pong-studies .protocol h3{font-size:18px;margin:14px 0 8px}
+.pong-studies .protocol .links{margin-top:13px}
+.pong-picks,.match-results{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:16px}
+.pong-picks label{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.pong-picks select{font:14px var(--mono);padding:7px;background:transparent;color:inherit;border:1px solid #cecdc6;border-radius:6px}
+.match-results{justify-content:space-between;background:#f3f2ed;padding:16px 20px;border-radius:8px}
+.match-results small,.match-results b{display:block}
+.match-results small{color:#585753}
+.match-results b{font:22px var(--mono);margin-top:5px}
+@media(max-width:520px){
+  .pong-studies .choices{gap:6px}
+  .pong-studies .choices button{padding:6px 9px;font-size:12px}
+  .match-results,.pong-picks{gap:10px}
+  .match-results{padding:12px}
+  .match-results b{font-size:17px}
+  .match-results small{font-size:11px}
+}

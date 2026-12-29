@@ -360,26 +360,31 @@
     "id": "pong",
     "category": "games",
     "name": [
-      "Pong interception",
-      "乒乓球接球预测"
+      "Pong",
+      "Pong 乒乓球"
     ],
-    "author": "Jiayi Weng · EnvPool",
+    "author": "Jiayi Weng · EnvPool · zpjbtdjm",
     "year": 2026,
     "summary": [
-      "Weng’s program reads game memory to intercept the ball. The appendix gives a one-game test starting from seed 0.",
-      "Weng 的程序读取游戏内存来接球。原文附录给出了种子 0 的单局测试。"
+      "Three experiments use different observations and scoring rules. Compare a memory-based controller, a vision policy and 100 rounds of program revision.",
+      "同一任务，三种实验。可以对比读内存接球、从画面判断球路，以及通过 100 轮评测修改接球程序。"
     ],
     "links": {
       "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/atari/pong/heuristic_pong.py",
       "Control": "https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/atari/_paddle.py#L129",
-      "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/results/atari-openings.csv"
+      "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/results/atari-openings.csv",
+      "100 rounds": "https://github.com/zpjbtdjm/pong-heuristic-learning",
+      "Report": "https://github.com/zpjbtdjm/pong-heuristic-learning/blob/c81573d573b183f02d9437dadf9b63d886655d2d/docs/REPORT.md",
+      "Policy": "https://github.com/zpjbtdjm/pong-heuristic-learning/blob/c81573d573b183f02d9437dadf9b63d886655d2d/pong_policy.py",
+      "History": "https://github.com/zpjbtdjm/pong-heuristic-learning/tree/c81573d573b183f02d9437dadf9b63d886655d2d/policy_archive",
+      "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pong100"
     },
     "scope": {
       "kind": "named",
       "source": "https://trinkle23897.github.io/learning-beyond-gradients/",
       "why": [
-        "Weng documents this task in the appendix. The earlier memory-based policy and later EnvPool controller use different observations.",
-        "Weng 在附录给出了此任务的复现方式。早期程序读取游戏内存，后续的 EnvPool 控制器另有画面观测版本。"
+        "Weng reports the controller in the appendix to Learning Beyond Gradients. In a separate experiment, zpjbtdjm used game results to revise a program for 100 rounds. The same 30 games were used for selection and evaluation.",
+        "Weng 在《Learning Beyond Gradients》附录中给出了接球程序。另一位作者 zpjbtdjm 根据比赛结果改了 100 轮程序，筛选版本和评测表现用的是同一组 30 局。"
       ]
     }
   },
@@ -829,34 +834,6 @@
       "why": [
         "Coding agents analyzed misclassifications and wrote new visual features and reranking rules. These are the author’s reproducible Phase 2 comparisons on a ten-class subset.",
         "编程智能体分析误分类样本，修改视觉特征和重排序规则。这里引用作者第二阶段可复算的十分类子集结果，不能与 ImageNet 千分类直接比较。"
-      ]
-    }
-  },
-  {
-    "id": "pong100",
-    "category": "games",
-    "name": [
-      "100 rounds of Pong",
-      "Pong 百轮实验"
-    ],
-    "author": "zpjbtdjm",
-    "year": 2026,
-    "summary": [
-      "The archive preserves 19 distinct decision rules across 100 rounds. The final rule won all 30 games on the fixed evaluation set used for selection.",
-      "100 轮存档共 19 种决策程序。作者报告终版在用于筛选的固定 30 局中全胜。"
-    ],
-    "links": {
-      "Code": "https://github.com/zpjbtdjm/pong-heuristic-learning",
-      "Report": "https://github.com/zpjbtdjm/pong-heuristic-learning/blob/master/docs/REPORT.md",
-      "Policy": "https://github.com/zpjbtdjm/pong-heuristic-learning/blob/master/pong_policy.py",
-      "History": "https://github.com/zpjbtdjm/pong-heuristic-learning/tree/master/policy_archive"
-    },
-    "scope": {
-      "kind": "named",
-      "source": "https://github.com/zpjbtdjm/pong-heuristic-learning",
-      "why": [
-        "Codex edited the policy, then compared mean point margins on fixed seeds. The same games guided selection, so the score describes those seeds. This is a separate implementation from the EnvPool controller.",
-        "Codex 修改策略后在固定种子上比较场均净胜分。同一组对局用于筛选版本，成绩只描述这组种子。它与EnvPool 控制器是两套独立实现。"
       ]
     }
   },

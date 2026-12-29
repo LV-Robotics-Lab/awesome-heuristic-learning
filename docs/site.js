@@ -28,7 +28,7 @@ $('#scope').onchange=ev=>changeScope(ev.target.value);
 
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
 const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
-const labels={'Folding towels':'叠毛巾',Tests:'测试',Credits:'出处与许可',Release:'发布帖','Tykoo · Commentary':'Tykoo · 观点整理',Challenge:'原挑战',Archive:'压缩包',Calibration:'标定',Vision:'视觉',Refit:'权重拟合',Limits:'局限',Data:'数据',Usage:'用法',Comment:'相关讨论',Inspiration:'灵感来源',Context:'背景',Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文',Report:'实验分析',History:'迭代记录',Policy:'策略',Prompts:'提示词',Video:'视频',Protocol:'实验设置'};
+const labels={'100 rounds':'百轮实验','Folding towels':'叠毛巾',Tests:'测试',Credits:'出处与许可',Release:'发布帖','Tykoo · Commentary':'Tykoo · 观点整理',Challenge:'原挑战',Archive:'压缩包',Calibration:'标定',Vision:'视觉',Refit:'权重拟合',Limits:'局限',Data:'数据',Usage:'用法',Comment:'相关讨论',Inspiration:'灵感来源',Context:'背景',Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文',Report:'实验分析',History:'迭代记录',Policy:'策略',Prompts:'提示词',Video:'视频',Protocol:'实验设置'};
 const paths={play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
 function localizedLink(url,label){
@@ -39,7 +39,7 @@ const external=(link,name)=>'<a target="_blank" rel="noopener noreferrer" href="
 const heading=e=>e.name[+zh];
 const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const item=id=>entries.find(e=>e.id===id)||related.find(e=>e.id===id);
+const item=id=>entries.find(e=>e.id===(['pong100','pong-pixels'].includes(id)?'pong':id))||related.find(e=>e.id===id);
 const hasFilm=e=>e.id==='pixel'||e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>v.kind==='x'||v.kind==='video');
 const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,id==='go'?'go63':id==='ant'?'envpool':id);
 const dlg=$('dialog');
@@ -123,6 +123,7 @@ function indexHref(anchor=''){
 }
 function studyLink(e){
   const section={bnn:'studies',lbg:'studies',ant:'controls',envpool:'controls',cifar100:'vision',imagenet:'studies',pong:'atari',breakout:'atari',doom:'studies',montezuma:'studies',classic:'studies',pen:'grips',go:'studies'}[e.id];
+  if(e.id==='pong')return '';
   return section?'<a class="notes-run" href="'+indexHref(section)+'">'+tr('Explore Jiayi Weng’s experiments ↗','查阅 Jiayi Weng 的实验索引 ↗')+'</a>':'';
 }
 function render(){
@@ -308,17 +309,18 @@ function openItem(key,autoplay=true){
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
       (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Play against the 6.3 final player','与 6.3 终版对弈')+'</button>':'')+
       (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Watch 6.2 play both sides','观看 6.2 自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
-      studyLink(e)+why(e)+
+      studyLink(e)+(e.id==='pong'?'<section class="pong-studies"></section>':'')+why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
       (groupsOfClips?'<div class="clip-selectors"></div>':attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+filmLabel(k)+'</button>').join('')+'</div>':'')+
       (attached.length?'<div id="player"></div>':'')+
-      (e.metric?'<h3>'+pick(e.metric)+'</h3>':'')+'<p>'+pick(e.summary)+'</p>'+
+      (e.metric?'<h3>'+pick(e.metric)+'</h3>':'')+(e.id==='pong'?'':'<p>'+pick(e.summary)+'</p>')+
       (e.detail?'<p>'+pick(e.detail)+'</p>':'')+(e.id==='mnist'?'<div id="examples"></div>':'')+
-      (e.note?'<p class="note">'+pick(e.note)+'</p>':'')+'<div class="links">'+Object.entries(e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
+      (e.note?'<p class="note">'+pick(e.note)+'</p>':'')+'<div class="links">'+Object.entries(e.id==='pong'?{Report:e.links.Report,History:e.links.History}:e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
     if(attached.length)setPlayer(e,attached[0],autoplay);
     if(groupsOfClips)pixelSelector($('.clip-selectors'),groupsOfClips,k=>setPlayer(e,k),tr);
     else if(attached.length>1)$('.choices').onclick=ev=>{const b=ev.target.closest('button');if(b)setPlayer(e,b.dataset.media)};
     if(e.id==='mnist')sampleGrid();
+    if(e.id==='pong')pongStudies(e,key);
   }
   dlg.showModal();dlg.scrollTop=0;
   document.body.classList.add('locked');
@@ -376,3 +378,60 @@ function followFragment(){
 }
 window.addEventListener('hashchange',followFragment);
 followFragment();
+
+// One task, three protocols. Only measured scores appear in this reference.
+function pongStudies(entry,key){
+  const box=$('.pong-studies'),{scores,versions,commit}=window.catalog.pong;
+  const t=tr;
+  const modes=[t('Game memory','读取内存'),t('Pixels','读取画面'),t('100 rounds','百轮实验')];
+  const author='https://github.com/zpjbtdjm/pong-heuristic-learning/blob/'+commit+'/';
+  box.innerHTML='<p>'+pick(entry.summary)+'</p><div role="group" aria-label="'+t('Experiment','实验')+'" class="choices">'+
+    modes.map(name=>'<button type="button">'+name+'</button>').join('')+'</div><div class="protocol"></div>';
+  const content=box.querySelector('.protocol');
+  const buttons=[...box.querySelectorAll('.choices button')];
+  const version=label=>String(label).padStart(3,'0');
+  function draw(mode){
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===mode)));
+    if(mode===0){
+      content.innerHTML='<h3>Jiayi Weng · Learning Beyond Gradients</h3><p>'+
+        t('The controller reads ball and paddle positions from game memory, predicts the intercept and chooses the next move. Running the original evaluator with seed 0 returned +21 on one game.',
+          '程序从游戏内存读取球和球拍的位置，预测交点，再决定往哪个方向移动。原评估程序在种子 0 上跑一局，复测得到 +21。')+'</p>'+
+        '<div class="links">'+external(entry.links.Code,t('RAM policy','内存策略'))+
+        external('https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/lbg/README.md#learning-beyond-gradients',t('Reproduction','复现方法'))+'</div>';
+    }else if(mode===1){
+      const href=indexHref().split('#')[0]+t('?','&')+'game=Pong#atari';
+      content.innerHTML='<h3>EnvPool · 1.4.0</h3><p>'+
+        t('This policy locates the ball in a stack of processed frames or a raw RGB image. It estimates velocity across frames and accounts for wall bounces. The published test scored +21 on all 31 starts for each input format.',
+          '程序从预处理后的多帧画面或原始 RGB 图像找球。连续帧给出球速，预测中会考虑墙面反弹。作者分别用两种输入测试，每种 31 个起点，均得 +21。')+'</p>'+
+        '<div class="links">'+external(entry.links.Control,t('Vision policy','视觉策略'))+
+        '<a href="'+href+'">'+t('Compare both inputs','对比两种输入')+' ↗</a></div>';
+    }else{
+      const unique=Object.keys(scores).map(Number).sort((a,b)=>a-b);
+      content.innerHTML='<h3>zpjbtdjm · '+t('First to 11','先得 11 分获胜')+'</h3><p>'+
+        t('The program gets coordinates and their changes. The 100 snapshots contain 19 distinct rules. Each ran on the same 30 seeds with the original evaluator. Select a round and a seed to inspect its score.',
+          '程序读取坐标和坐标的变化量。100 轮存档里有 19 份不同的策略，均用原评测器跑了同一组 30 个种子。选择轮次和种子查看比分。')+'</p>'+
+        '<div class="pong-picks"><label>'+t('Round','轮次')+'<select class="pong-round">'+unique.map(i=>{
+          const end=versions.lastIndexOf(i)+1;
+          return '<option value="'+i+'">'+version(i)+(end===i?'':'–'+version(end))+'</option>';
+        }).join('')+'</select></label><label>'+t('Seed','种子')+'<select class="match-seed">'+
+        scores[1].map((_,i)=>'<option>'+i+'</option>').join('')+'</select></label></div>'+
+        '<div class="match-results" role="status"></div><div class="links"></div>';
+      const round=content.querySelector('.pong-round'),seed=content.querySelector('.match-seed');
+      const read=()=>{
+        const n=Number(round.value),games=scores[n],i=Number(seed.value);
+        const wins=games.filter(([p,q])=>p>q).length,mean=games.reduce((s,[p,q])=>s+p-q,0)/games.length;
+        content.querySelector('.match-results').innerHTML=[
+          [t('Score','本局比分'),games[i].join('–')],
+          [t('Wins','获胜局数'),wins+' / 30'],
+          [t('Mean margin','场均净胜分'),(mean>0?'+':'')+mean.toFixed(2)]
+        ].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+        content.querySelector('.links').innerHTML=external(author+'policy_archive/'+version(n)+'/pong_policy.py',t('Rule','规则')+' '+version(n))+
+          (n===versions[99]?external(author+'eval_traces/pong_policy_trace_'+String(i+1).padStart(2,'0')+'.md',t('Original game log','原始对局记录')):'')+
+          external(entry.links.Tests+'/scores.csv',t('All 570 runs','全部 570 局'));
+      };
+      round.value=String(versions[99]);round.onchange=seed.onchange=read;read();
+    }
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>{draw(i);hashTo(i===2?'notes-pong100':i===1?'notes-pong-pixels':'notes-pong')});
+  draw(key==='pong100'?2:key==='pong-pixels'?1:0);
+}
