@@ -105,6 +105,7 @@ export function mount({panel,tr:t,signal,svg}){
           <p>${t('Undo removes your last turn and the reply. Returning to the tab restores the stones and history in this session. Both operations restart the search tree with seed ','悔棋会退回到你上一手之前。同一会话重新打开会恢复棋局。两种操作都会用以下种子重建搜索树 ')}${seed}.</p>
           <h3>${t('Where 75% comes from','75% 是怎么来的？')}</h3>
           <p>${t('Jiayi Weng’s selected player won 384 of 512 held-out games against Pachi 500, 279 against GNU Go 10 and 64 against KataGo S65M. Here you face that player locally with the released 36.5 MB model.','在 Jiayi Weng 留出的测试中，终版对三种对手各下 512 局，对 Pachi 500 胜 384 局，对 GNU Go 10 胜 279 局，对 KataGo S65M 胜 64 局。这里你对战的是同一版棋手，在本地读取公开的 36.5 MB 参数。')}</p>
+          <p>${t('Given only Pachi’s replies, the color and the seed, Chrome reproduced all 105,412 decisions across those 512 games.','只提供对手的落子、执子颜色和随机种子，Chrome 中的终版程序在这 512 局里重算的 105,412 手与原记录全部一致。')} <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/go/verification.csv" target="_blank" rel="noopener">${t('Game by game','逐局核对')} ↗</a></p>
           <a target="_blank" rel="noopener" href="${recordURL}">${t('Original results','原始成绩')} ↗</a>
         </div>
         <div data-match="original" class="g-original" hidden>

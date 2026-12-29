@@ -32,9 +32,14 @@ Run the browser comparison with Playwright and Chromium installed. `HP_BROWSER=c
 
 ~~~sh
 node tools/go/panel.mjs /tmp/go-source/go /tmp/pachi-comparison.jsonl 2
+python3 tools/go/report.py /tmp/go-source/go /tmp/pachi-comparison.jsonl
 ~~~
 
 For each game the browser receives the seed, the player’s color and **only Pachi’s moves**. A separate process checks the generated moves, number of simulations and final margin against the published record. This tests the port with recorded responses. It does not re-run Pachi or measure a new win rate.
+
+The [per-game check](verification.csv) covers 512 games in Chrome 159.0.8154.113. All 105,412 generated decisions matched, including passes. Each game matched its original margin and new simulation count, with 118,557,638 new simulations in total. The original player won 190 of 256 games as Black and 194 of 256 as White. The margin column always gives Black’s score minus White’s after komi. The last column fingerprints the ordered array of the selected player’s move indices, serialized as compact JSON.
+
+Use an empty results file for a fresh run. The script resumes from completed rows if interrupted. The report checks the WebAssembly fingerprint and compares every row against the pinned upstream record and the table in this repository.
 
 ### Sources and notices
 
