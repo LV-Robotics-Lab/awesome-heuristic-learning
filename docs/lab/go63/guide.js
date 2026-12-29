@@ -27,7 +27,7 @@ export function guide(config,t){
       count:t('The highest returned count wins. Counts usually reflect visits. Reused branches can carry earlier visits, and endgame rules can override a count. The limit is 3,072 new simulations per move.','程序选择最终计数最高的点。计数通常代表访问次数。复用分支时会带入此前的访问，收官时也有规则能调整计数。每手最多新做 3,072 次模拟。')
     }
   }[id];
-  const verified={'63-selected':'105,412','62-start':'120,951'}[id];
+  const verified={'63-selected':'105,412','63-start':'100,987','62-selected':'106,219','62-start':'120,951'}[id];
   const report='https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/go/verification'+(id==='63-selected'?'':'-'+id)+'.csv';
   return {...describe,benchmark:t(
     `Jiayi Weng tested this player against three opponents, 512 games each. It won ${pachi} against Pachi 500, ${gnu} against GNU Go 10 and ${kata} against KataGo S65M.`,

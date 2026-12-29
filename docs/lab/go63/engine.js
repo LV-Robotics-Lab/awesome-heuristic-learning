@@ -18,7 +18,7 @@ export const players={
     version:'6.2',source:'6.2/selected',wasm:'62-selected.wasm',pachi:80,gnu:81,kata:3,
     sourceHash:'81d1ca6352ce902e6d617371443c579c75ac33074b0ded8ff4840ce197d84c56',
     records:'6.2/endpoint.csv.gz',recordHash:'63991af476099ca6a3e51e2a3c5297bd3c2cee94239a0b627a1834ee132513a6',
-    wasmHash:'7fca66ef7814e61aa8600adf0122b6aaac37dc16b9d01ca87a9209b1d8a66366',
+    wasmHash:'cc90786da1619f9832ff217aa8bce27e7742ed1398e6c693c13e8cb4c80a1a39',
     policySize:44283920,policyHash:'cd8ffe04aa6165b9856feb3a7873e7c004c30e346067b033725f89eb4bb7ec78'
   },
   '63-start':{

@@ -1,4 +1,4 @@
-"""Compare Go WebAssembly decisions with all published Pachi 500 games."""
+"""Compare Go WebAssembly decisions with a pinned set of Go games or incomplete records."""
 import argparse
 import collections
 import csv
@@ -22,14 +22,14 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def compare(base, report, player):
+def compare(base, report, player, rival='pachi'):
     source, binary, _ = PLAYERS[player]
     filename = 'endpoint.csv.gz' if source.endswith('selected') else 'cold.csv.gz'
     raw = (base / Path(source).parent / filename).read_bytes()
     if digest(raw) != HASHES[player]:
         raise ValueError('Unexpected game records. Check revision and LFS checkout.')
     records = [row for row in csv.DictReader(io.StringIO(gzip.decompress(raw).decode()))
-               if row['rival'] == 'pachi']
+               if row['rival'] == rival]
     runs = sorted(map(json.loads, report.read_text().splitlines()), key=lambda r: r['id'])
     if len(records) != 512 or [r['id'] for r in runs] != list(range(512)):
         raise ValueError('Expected 512 unique games in the order of the original file')
@@ -37,30 +37,56 @@ def compare(base, report, player):
     out = io.StringIO()
     csvout = csv.writer(out, lineterminator='\n')
     csvout.writerow(['id', 'seed', 'side', 'decisions', 'new_simulations', 'black_minus_white',
-                     'published_result', 'browser_moves_sha256'])
-    wins = collections.Counter()
+                     'published_result', 'browser_moves_sha256'] +
+                    ([] if rival == 'pachi' else ['agreement', 'recorded_plies']))
+    wins, status = collections.Counter(), collections.Counter()
+    prefixes = no_decisions = missing_moves = 0
     decisions = simulations = 0
     for r, g in zip(runs, records, strict=True):
         side = g['side']
+        agreement = g['agreement']
+        status[agreement] += 1
+        interrupted = agreement == 'unfinished'
+        if r.get('rival', 'pachi') != rival:
+            raise ValueError('Wrong opponent')
+        if rival != 'pachi' or 'done' in r:
+            assert r['agreement'] == agreement and r['done'] != interrupted
+            assert r['plies'] == len(g['moves'].split())
         moves = list(map(int, g['moves'].split()))[int(side == 'W')::2]
         fingerprint = digest(json.dumps(moves, separators=(',', ':')).encode())
         expect = dict(wasm=wasm, seed=int(g['seed']), side=side, match=True, prefix=len(moves),
                       decisions=len(moves), moveDigest=fingerprint, expectedDigest=fingerprint,
-                      trials=int(g['trials']), expectedTrials=int(g['trials']),
-                      margin=float(g['diff']), recorded=g['result'])
+                      expectedTrials=None if interrupted else int(g['trials']),
+                      margin=None if interrupted else float(g['diff']), recorded=g['result'])
+        if interrupted:
+            assert not (g['trials'] or g['diff'] or g['peer_diff'])
+            assert g['result'] == 'unresolved'
+            prefixes += len(moves)
+            no_decisions += not moves
+            missing_moves += not g['moves'].strip()
+        else:
+            expect['trials'] = int(g['trials'])
+            # Same rule as the author's arena.judge. Peers may count territory
+            # differently. If they disagree on the winner the game is unresolved.
+            diff, peer = float(g['diff']), float(g['peer_diff'])
+            label = 'exact' if peer == diff else 'margin' if diff * peer > 0 else 'winner'
+            winner = 'B' if diff > 0 else 'W'
+            result = 'unresolved' if label == 'winner' else 'win' if winner == side else 'loss'
+            assert agreement == label and g['result'] == result
         for k, v in expect.items():
             if r[k] != v:
                 raise ValueError(f"Game {r['id']} disagrees on {k}")
-        win = (r['margin'] > 0) == (side == 'B')
-        if win != (r['recorded'] == 'win'):
-            raise ValueError(f"Outcome differs at {r['id']}")
-        wins[side] += win
+        wins[side] += r['recorded'] == 'win'
         decisions += len(moves)
-        simulations += r['trials']
-        csvout.writerow([r['id'], r['seed'], side, len(moves), r['trials'], r['margin'],
-                         r['recorded'], r['moveDigest']])
+        simulations += 0 if interrupted else r['trials']
+        csvout.writerow([r['id'], r['seed'], side, len(moves), expect['expectedTrials'], r['margin'],
+                         r['recorded'], r['moveDigest']] +
+                        ([] if rival == 'pachi' else [agreement, r['plies']]))
     print('Chrome versions', sorted({r['version'] for r in runs}), 'WASM', wasm)
-    print('Matched', len(runs), 'decisions', decisions, 'new simulations', simulations,
+    print('Records', rival, dict(status), 'decisions in prefixes', prefixes,
+          'no decisions', no_decisions, 'empty records', missing_moves)
+    print('Finished games', len(runs)-status['unfinished'], 'all decisions', decisions,
+          'simulations in finished games', simulations,
           'recorded wins', sum(wins.values()), dict(wins))
     return out.getvalue()
 
@@ -71,10 +97,13 @@ if __name__ == '__main__':
     parser.add_argument('results', type=Path)
     parser.add_argument('--write', action='store_true')
     parser.add_argument('--player', choices=PLAYERS, default='63-selected')
+    parser.add_argument('--rival', choices=['pachi','gnu','kata'], default='pachi')
     args = parser.parse_args()
     suffix = '' if args.player == '63-selected' else '-' + args.player
+    if args.rival != 'pachi':
+        suffix = '-' + args.player + '-' + args.rival
     CSV = HERE / ('verification' + suffix + '.csv')
-    contents = compare(args.go, args.results, args.player)
+    contents = compare(args.go, args.results, args.player, args.rival)
     if args.write:
         CSV.write_text(contents)
     elif contents != CSV.read_text():

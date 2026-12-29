@@ -1,4 +1,4 @@
-import {columns,vertex,pass} from './engine.js?v=editions';
+import {columns,vertex,pass} from './engine.js?v=pachi';
 
 // Board and labels share one coordinate system on every screen size.
 const gap=32, margin=43, span=gap*18, size=span+2*margin;

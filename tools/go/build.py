@@ -28,7 +28,7 @@ def main():
     source, name_out, digest = PLAYERS[args.player]
     flags = [] if args.player == '63-selected' else ['-DGO' + args.player.upper().replace('-', '_')]
     if args.player == '62-selected':
-        flags.append('-Wl,--wrap=log1pf')
+        flags.append('-Wl,--wrap=log1pf,--wrap=logf')
     # The 6.2 tactical reader may recurse 48 levels, with a SimBoard per frame.
     stack = 16777216 if args.player == '62-selected' else 2097152
     with TemporaryDirectory() as temp:

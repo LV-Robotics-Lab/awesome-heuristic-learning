@@ -10,6 +10,17 @@
 #include <array>
 
 #ifdef GO62_SELECTED
+// solution.h has two constant lookup tables. Compute log in the 1,025-entry
+// forest odds table with a double intermediate, then round once to float.
+// Calls while loading data are different: the model converts the fitted bin
+// counts to log ratios at runtime, using the ordinary single-precision logf.
+// This distinction is independent of seed, board, or game record.
+static bool reading_model = false;
+extern "C" float __real_logf(float);
+extern "C" float __wrap_logf(float value) {
+  if(reading_model) return __real_logf(value);
+  return static_cast<float>(std::log(static_cast<double>(value)));
+}
 // capped_log uses log1pf at integers 0..64. The WASI implementation rounds
 // differently at 6, 46 and 48. A double intermediate followed by a single
 // cast agrees with the high-precision value for every entry of this table.
@@ -61,7 +72,13 @@ EX(load) int load_policy() {
 #else
   Input input(bytes);
   std::istream in(&input);
+#ifdef GO62_SELECTED
+  reading_model = true;
+#endif
   model.load(in);
+#ifdef GO62_SELECTED
+  reading_model = false;
+#endif
 #if defined(GO62_SELECTED)
   ready = !in.fail() && input.consumed() && model.current_policy &&
       model.bins.size()==learner::Features::total && model.ownership.joints.ready();

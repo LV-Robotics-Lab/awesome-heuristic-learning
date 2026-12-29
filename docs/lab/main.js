@@ -172,7 +172,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=editions').then(({mount})=>{
+    import('./go63/index.js?v=pachi').then(({mount})=>{
       if(!signal.aborted)mount({panel,zh,signal,svg,tr,...go});
     }).catch(error=>{
       if(!signal.aborted){

@@ -1,7 +1,7 @@
-import {revision,slug,github,players,pass,vertex,seed,sha256} from './engine.js?v=editions';
-import {goBoard} from './board.js?v=editions';
+import {revision,slug,github,players,pass,vertex,seed,sha256} from './engine.js?v=pachi';
+import {goBoard} from './board.js?v=pachi';
 
-import {guide} from './guide.js?v=editions';
+import {guide} from './guide.js?v=pachi';
 const recordURL='https://github.com/'+slug+'/blob/'+revision+'/results/go.csv';
 const colourChar=i=>i===1?'B':'W';
 const sgfPoint=i=>i===pass?'':String.fromCharCode(97+i%19,97+Math.floor(i/19));
@@ -262,7 +262,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
     el('status').textContent=t('Loading ','载入 ')+label;
     el('size').textContent=weighted?t('One download · ','首次加载 · ')+modelSize:modelLabel;
     sync();
-    worker=new Worker(new URL('./worker.js?v=editions',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./worker.js?v=pachi',import.meta.url),{type:'module'});
     worker.onerror=()=>fail('worker');
     worker.onmessage=({data:d})=>{
       if(signal.aborted||d.id!=null&&d.id!==serial)return;

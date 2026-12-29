@@ -41,7 +41,7 @@ node tools/go/check63.mjs /tmp/go-source/go --full
 
 The build compares the result byte for byte with the deployed module. Use `--write` to replace the module after checking the three input hashes. The verification script checks captures, suicide, passes and model integrity, replays 1,532 complete held-out records (546,314 plies) and checks the final score of each. Four unfinished records have no moves. It also recomputes the selected player’s 403 moves in the first pair of Pachi games and compares them with both native C++ and the published moves.
 
-To build and verify all four players, use the pinned checkout above. The 6.2 final player needs room for recursive ladder reading. Its WASM build uses a 16 MiB stack. For its 65-entry logarithm table the adapter computes log1p in double precision and rounds to float once. The WASI float implementation rounds differently at 6, 46 and 48. Without that change, the first divergence occurred in Pachi game 9 on the player’s 112th move. The original solution and parameters are unchanged.
+To build and verify all four players, use the pinned checkout above. The 6.2 final player needs room for recursive ladder reading. Its WASM build uses a 16 MiB stack. Two precomputed tables affect search in the 6.2 final player. The WASI `log1pf` implementation rounds differently at 6, 46 and 48 in the 65-entry table. The 1,025-entry forest odds table also depends on how `logf` rounds. A small difference can change a later move. For both constant tables the [adapter](bridge.cc) computes logarithms in double precision and rounds once to float. The fitted bins still use single precision at model load time. The same rule applies to every position and seed. The upstream source and parameter files are unchanged.
 
 ~~~sh
 git -C /tmp/go-source lfs pull -I 'go/*/selected/policy.bin,go/*/endpoint.csv.gz,go/*/cold.csv.gz'
@@ -67,7 +67,16 @@ For each game the browser receives the seed, the player’s color and **only Pac
 
 The [per-game check](verification.csv) covers 512 games in Chrome 159.0.8154.113. All 105,412 generated decisions matched, including passes. Each game matched its original margin and new simulation count, with 118,557,638 new simulations in total. The original player won 190 of 256 games as Black and 194 of 256 as White. The margin column always gives Black’s score minus White’s after komi. The last column fingerprints the ordered array of the selected player’s move indices, serialized as compact JSON.
 
-For another version, set `GO_PLAYER=62-start` for the Node command and add `--player 62-start` to the Python command. Use a separate results file per version. [The 6.2 starter check](verification-62-start.csv) matched all 120,951 decisions without a single tree simulation.
+All four browser players made the same 433,569 decisions as the archived Pachi games. Each run started on an empty board with the published seed and color. The 6.2 starter uses the compiled C++ program for this test.
+
+| Player | Complete games | Matching decisions | New simulations | Published wins |
+| --- | ---: | ---: | ---: | ---: |
+| [6.2 starter](verification-62-start.csv) | 512 | 120,951 | 0 | 0 |
+| [6.2 final](verification-62-selected.csv) | 512 | 106,219 | 183,075,152 | 80 |
+| [6.3 starter](verification-63-start.csv) | 512 | 100,987 | 166,503,150 | 1 |
+| [6.3 final](verification.csv) | 512 | 105,412 | 118,557,638 | 384 |
+
+For another version, set `GO_PLAYER=62-start` for the Node command and add `--player 62-start` to the Python command. Set `GO_RIVAL=kata` or `GO_RIVAL=gnu` and use the corresponding `--rival` argument for the other pairings. Use a separate results file per pairing. The [6.2 starter against KataGo](verification-62-start-kata.csv) matched 131,719 decisions. The [GNU Go records](verification-62-start-gnu.csv) have 494 complete games and 18 interrupted games. Of 131,814 matching decisions, 789 belong to interrupted games. Those checks stop at the last recorded move. The reports preserve any disagreement over scoring and do not infer missing results.
 
 Use an empty results file for a fresh run. The script resumes from completed rows if interrupted. The report checks the WebAssembly fingerprint and compares every row against the pinned upstream record and the table in this repository.
 

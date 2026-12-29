@@ -1,4 +1,4 @@
-import {openEngine, players, seed, sha256} from './engine.js?v=editions';
+import {openEngine, players, seed, sha256} from './engine.js?v=pachi';
 
 // Load only on opening the match. A cache failure (e.g. private mode) never
 // prevents a game. The same digest check applies to files picked by hand.
@@ -57,7 +57,7 @@ onmessage=async ({data})=>{
       const config=players[data.player||'63-selected'];
       ({policySize,policyHash}=config);
       const [binary,model]=await Promise.all([
-        fetch(address('./'+config.wasm)).then(r=>{if(!r.ok)throw Error('wasm');return r.arrayBuffer()}),
+        fetch(address('./'+config.wasm+'?v='+config.wasmHash.slice(0,12))).then(r=>{if(!r.ok)throw Error('wasm');return r.arrayBuffer()}),
         weights(config,data.file)
       ]);
       if(policySize)progress(policySize);
