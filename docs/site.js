@@ -83,7 +83,7 @@ function renderList(){
     return '<article><button class="entry" data-open="'+e.id+'"><span class="row-icon">'+icon(k)+'</span>'+
       '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small></span>'+
       '<span class="tag">'+pick(groups[e.category])+'</span><span class="summary">'+pick(e.summary)+'</span><time>'+e.year+'</time></button>'+
-      '<div class="go">'+(live(e.id)?'<a class="run-link" href="#'+e.id+'">'+icon('play')+tr('Run','运行')+'</a>':external(url,sourceLabel(link)))+'</div></article>'
+      '<div class="go">'+(live(e.id)?'<a class="run-link" href="#'+(e.id==='go'?'go63':e.id)+'">'+icon('play')+(e.id==='go'?tr('Play','对弈'):tr('Run','运行'))+'</a>':external(url,sourceLabel(link)))+'</div></article>'
   }).join('')||'<div class="empty">'+tr('No entries match these filters.','未找到匹配的条目。')+' <button id="reset">'+tr('Clear filters','清除筛选')+'</button></div>';
 }
 function render(){
@@ -219,12 +219,13 @@ function openItem(key,autoplay=true){
     '<p>'+tr('A controller makes a sequence of decisions. A classifier can make just one. Give it an image, let it choose a digit and award one point for a correct answer. Average reward then equals accuracy.','控制器连续做决策，分类器也可以看作只做一次决策。输入图像，选择数字，答对得 1 分，答错得 0 分，平均回报就等于准确率。')+'</p>'+
     '<p>'+tr('A dynamics model answers a different question. Given an input, how will the system change? We include it here because the program itself makes the prediction inspectable.','动力学模型回答另一个问题。给定输入，系统怎样变化？这类模型也能用一小段可读程序表达，因此与控制和识别并列展示。')+'</p>'+
     '<p>'+tr('Entries link to an executable method, source material or a documented experiment. Byte counts describe different things across tasks. Results are from the linked authors or benchmarks unless a separate calculation is identified.','本页收录可追溯到具体程序、原文或实验的工作。不同任务的字节统计范围有所区别。除标明独立复算的项目外，结果来自作者或所链接的测评。')+'</p>'+
-    '<p>'+tr('Live trace expands each decision into readable steps. Your browser runs JavaScript and, for 3D physics, MuJoCo WebAssembly. Open the second tab to compare the original source, an excerpt or a formula.','逐行视图将每次决策展开为可读的步骤。浏览器运行 JavaScript，三维物理仿真使用 MuJoCo WebAssembly。切换右侧标签可对照源码、节选或公式。')+'</p>'+
+    '<p>'+tr('Live trace expands each decision into readable steps. Your browser runs JavaScript, with WebAssembly for MuJoCo physics and the final Go player. The source tab shows the original program, an excerpt or a formula.','逐行视图将每次决策展开为可读的步骤。浏览器运行 JavaScript，MuJoCo 物理仿真和围棋终版使用 WebAssembly。切换右侧标签可对照源码、节选或公式。')+'</p>'+
     '<div class="links">'+external('https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md',tr('Reproduction notes','复现说明'))+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
   } else {
     const attached=e.media||[];
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
-      (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+tr('Run in browser','浏览器运行')+'</button>':'')+
+      (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Play against the 6.3 final player','与 6.3 终版对弈')+'</button>':'')+
+      (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Inspect the 6.2 opening','查看 6.2 开局'):tr('Run in browser','浏览器运行'))+'</button>':'')+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
       (attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+mediaLabel(k)+'</button>').join('')+'</div>':'')+
       (attached.length?'<div id="player"></div>':'')+

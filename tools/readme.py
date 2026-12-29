@@ -78,7 +78,10 @@ def bullet(e, site, lang):
     url = links.pop(primary, next(iter(links.values())))
     text = SHORT.get(key,e['summary'])[lang]
     refs = []
-    if key in RUNNABLE:
+    if key=='go':
+        refs.append(link(('Play 6.3','对弈 6.3')[lang],site+'#go63'))
+        refs.append(link(('6.2 opening','6.2 开局')[lang],site+'#go'))
+    elif key in RUNNABLE:
         refs.append(link(('Run','运行')[lang],site+'#'+key))
     if key=='pen':
         refs.append(link(('48 starting ticks','48 个起点对照')[lang],site+'essay/#phase-sweep'))

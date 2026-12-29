@@ -324,8 +324,8 @@
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "Across 300 rounds the coding agent received three win rates per round. The released C++ player combines an evaluation function with search.",
-      "编程智能体每轮收到三个胜率，经过 300 轮改写棋手程序。公开的 C++ 版本结合局面评估和搜索选点。"
+      "Play the final 6.3 C++ program in your browser. It won 384 of 512 held-out games against Pachi 500 in Jiayi Weng’s evaluation. Compare its tree search with the 6.2 starter.",
+      "在浏览器中和 6.3 终版直接下棋。在 Jiayi Weng 的留出评测中，它对 Pachi 500 的 512 局胜了 384 局。可对照 6.2 初始版，看看树搜索如何影响落子。"
     ],
     "links": {
       "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",

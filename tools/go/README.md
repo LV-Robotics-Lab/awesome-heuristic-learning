@@ -1,16 +1,58 @@
-# 19×19 Go opening
+# 19×19 Go
+
+[Play the 6.3 final player](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go63) · [Inspect the 6.2 opening](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go)
+
+## 6.3 final player
+
+Choose a color and play on the board. Black starts. Click once with a mouse or tap twice on a touch screen. The arrow keys and Enter work on a focused board. Two passes end a game, with 7.5 points for White. Capture dead stones before passing. The [original rules](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/board.h) count stones and enclosed regions on the board as it stands. The game also supports resignation, undo and SGF export. Undo and restoring a tab replay the board history and restart the search tree from seed `789692860`.
+
+Jiayi Weng’s [selected 6.3 Astra player](https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/6.3/selected) uses pattern tables, tactical rules, a fitted evaluation forest and Monte Carlo tree search. The initial weights suggest where to look. The final count decides where to play. Reused visits and endgame rules can affect that count. The model and board run entirely in a Web Worker. The engine receives only the current game. A human opponent never needs to send a move to a server.
+
+In the [original held-out matches](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/results/go.csv), the program won 384/512 against Pachi 500, 279/512 against GNU Go 10 and 64/512 against KataGo S65M. The 75% figure describes the first pairing.
+
+The [WebAssembly adapter](bridge.cc) uses the unmodified upstream `solution.h`, `board.h` and `api.h`. It follows the deterministic move selection in `go/main.cc`. At most 3,072 new simulations are available for a move. The released 36,548,684-byte `policy.bin` stays on the author's GitHub LFS endpoint. The browser fetches it on demand, checks its SHA-256 digest before loading it and caches it when permitted. For a local copy, put that same binary in `docs/media/sources/go63-policy.bin` and the header in `docs/media/sources/go63-solution.h.txt`. A failed download also offers a file picker. No remote source text is executed.
+
+### Build and check
+
+Use [WASI SDK 35.0](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-35), Node 22 or later, Git LFS, Python 3 and a native C++17 compiler. The following commands use a separate checkout and the SDK directory in `WASI_SDK_PATH`.
+
+~~~sh
+GIT_LFS_SKIP_SMUDGE=1 git clone --filter=blob:none --no-checkout https://github.com/Trinkle23897/beating-neural-nets.git /tmp/go-source
+git -C /tmp/go-source sparse-checkout set go
+GIT_LFS_SKIP_SMUDGE=1 git -C /tmp/go-source checkout --detach e474aa969ba603e232554e2f2ac97b1f5824fb5d
+git -C /tmp/go-source lfs pull -I go/6.3/selected/policy.bin,go/6.3/endpoint.csv.gz
+python3 tools/go/build.py /tmp/go-source/go "$WASI_SDK_PATH"
+make -C /tmp/go-source/go 6.3/selected/player
+node tools/go/check63.mjs /tmp/go-source/go --full
+~~~
+
+The build compares the result byte for byte with the deployed module. Use `--write` to replace the module after checking the three input hashes. The verification script checks captures, suicide, passes and model integrity, replays 1,532 complete held-out records (546,314 plies) and checks the final score of each. Four unfinished records have no moves. It also recomputes the selected player’s 403 moves in the first pair of Pachi games and compares them with both native C++ and the published moves.
+
+Run the browser comparison with Playwright and Chromium installed. `HP_BROWSER=chrome` selects a local Chrome installation. The optional last argument sets the number of simultaneous workers.
+
+~~~sh
+node tools/go/panel.mjs /tmp/go-source/go /tmp/pachi-comparison.jsonl 2
+~~~
+
+For each game the browser receives the seed, the player’s color and **only Pachi’s moves**. A separate process checks the generated moves, number of simulations and final margin against the published record. This tests the port with recorded responses. It does not re-run Pachi or measure a new win rate.
+
+### Sources and notices
+
+The player and rules are Jiayi Weng’s research release. See the [upstream source and evaluation instructions](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/REPRODUCE.md). Upstream rights remain with the respective authors. The module links WASI libc and LLVM runtime components. Their notices are in [notices](notices/).
+
+## 6.2 starter
 
 This example implements the [6.2 starter policy](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/6.2/start/solution.h) in JavaScript. It uses the [board rules](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/board.h) and [genmove driver](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/main.cc). The scope is the opening, up to 24 alternating moves. The fitted players, model weights, stochastic training sampler, pass logic for late play and territory scoring lie outside this demo.
 
 For each turn the browser constructs chains, liberties and legal intersections, including captures and positional repetition checks. It applies the starter's position and tactical preferences, consumes a seeded perturbation at each legal intersection, and converts the resulting scores to integer root counts. The interface displays the surviving candidates. The move with the largest count wins, with ties broken in row-major order.
 
-## Reading a move
+### Reading a move
 
 [Inspect move 24 with seed 1](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?move=24&line=8#go). White has 340 legal points. F17 and D11 start at 3.059. F17 earns 0.5 for diagonal support from E16 with open space and about 0.708 for reducing the liberties of a three-stone black chain. A seeded draw adds about 0.012. The final score of 4.279014 becomes an integer weight of 3,066. The starter computes these weights directly without playing out future games.
 
 The threshold is half the largest weight rounded down, or 1,533. F17, D11, H17 and D9 survive. The engine plays F17. Choosing the same seed repeats the random draws, while every move is computed from the position at that turn.
 
-## Verify
+### Verify
 
 Run `node tools/go/check.mjs` with Node 22 or later. This compares the four 24-move sequences and a digest of all 34,656 intersection counts with the C++ reference. Only the test stores expected moves. The website computes the position and decision at every step.
 

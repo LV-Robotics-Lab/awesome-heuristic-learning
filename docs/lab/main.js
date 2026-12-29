@@ -27,6 +27,7 @@ const icons={
   pysr:'M4 3v17h17M4 14c5-18 8 14 17-10',
   left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7'
 };
+icons.go63=icons.go;
 const svg=name=>'<svg class="i-'+name+'" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
 const text=(el,s)=>{if(el.textContent!==String(s))el.textContent=String(s)};
 function pretty(line){
@@ -111,6 +112,21 @@ function choose(id,scroll=false){
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(id);
+  // Interactive tasks that run in response to user input own their controls.
+  if(moduleName==='match'){
+    panel.textContent=tr('Preparing board…','正在准备棋盘…');
+    refreshPlayer=()=>{};
+    close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
+    import('./go63/index.js').then(({mount})=>{
+      if(!signal.aborted)mount({panel,zh,signal,svg,tr});
+    }).catch(error=>{
+      if(!signal.aborted){
+        panel.textContent=tr('Could not open the board. Reload to retry.','棋盘载入失败，请刷新重试。');
+        console.error(error);
+      }
+    });
+    return;
+  }
   const source=window.catalog.entries.find(e=>e.id===id);
   const rawKind=['dsp','sindy','pysr'].includes(id)?tr('Formula','公式'):['ant','envpool'].includes(id)?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
@@ -124,7 +140,7 @@ function choose(id,scroll=false){
       sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
     (id==='envpool'?'<button class="push">'+tr('Push cart','推车')+'</button>':'')+
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
-    (id==='go'?'<span class="signal-path">'+tr('Board position → next move','当前棋局 → 下一手')+'</span>':'')+
+    (id==='go'?'<a class="go-play" href="#go63">'+tr('Play the 6.3 player','对战 6.3 终版')+' ↗</a>':'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+

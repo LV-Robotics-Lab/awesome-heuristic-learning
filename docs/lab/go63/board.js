@@ -1,0 +1,141 @@
+import {columns,vertex,pass} from './engine.js';
+
+// Board and labels share one coordinate system on every screen size.
+const gap=32, margin=43, span=gap*18, size=span+2*margin;
+const xy=i=>[margin+(i%19)*gap,margin+Math.floor(i/19)*gap];
+export function goBoard(canvas,signal,move,preview,tr){
+  const g=canvas.getContext('2d');
+  let base, state, human=1, active=false, hover=-1, pending=-1, focus=180, hint=-1, key=false;
+  const desc=tr('Go board. Use arrow keys and Enter to play.','围棋盘，方向键选点，回车落子。');
+  let dpr=0;
+  function surface(){
+    const pixels=Math.ceil(canvas.clientWidth*Math.min(devicePixelRatio,3));
+    if(!pixels||pixels===canvas.width&&base)return;
+    canvas.width=canvas.height=pixels;
+    dpr=pixels/size;
+    base=document.createElement('canvas');
+    base.width=base.height=pixels;
+    const c=base.getContext('2d');
+    c.scale(dpr,dpr);
+    const wood=c.createLinearGradient(0,0,size,size);
+    wood.addColorStop(0,'#f5d092');wood.addColorStop(.55,'#e4b375');wood.addColorStop(1,'#d09a5d');
+    c.fillStyle=wood;c.fillRect(0,0,size,size);
+    for(let i=0;i<464;i++){
+      const x=i*1.47+Math.sin(i*18)*2;
+      c.lineWidth=1.3+.7*Math.cos(i*15);
+      c.strokeStyle=i%5===0?'#fff8df22':'#a9672e0c';
+      c.beginPath();c.moveTo(x,0);
+      c.bezierCurveTo(x+3*Math.cos(i/90),size/3,x-2+Math.cos(i*.2),size*.67,x+1,size);c.stroke();
+    }
+    c.strokeStyle='#52341ce0';c.lineWidth=1.13;c.beginPath();
+    for(let j=0;j<19;j++){
+      const pos=margin+gap*j;
+      c.moveTo(margin,pos);c.lineTo(margin+span,pos);
+      c.moveTo(pos,margin);c.lineTo(pos,margin+span);
+    }
+    c.stroke();c.lineWidth=1.7;c.strokeRect(margin,margin,span,span);
+    c.fillStyle='#4b301a';c.textAlign='center';c.textBaseline='middle';c.font='500 17px Geist, sans-serif';
+    for(let j=0;j<19;j++){
+      const p=margin+gap*j;
+      for(const side of [19,size-19]){
+        c.fillText(columns[j],p,side+1);
+        c.fillText(19-j,side,p+1);
+      }
+    }
+    for(const x of [3,9,15])for(const y of [3,9,15]){
+      c.beginPath();c.arc(margin+gap*x,margin+gap*y,3.65,0,2*Math.PI);c.fill();
+    }
+    g.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function circle(x,y,r){g.beginPath();g.arc(x,y,r,0,2*Math.PI)}
+  function stone(p,s,alpha=1){
+    const [x,y]=xy(p);
+    g.save();g.globalAlpha=alpha;
+    circle(x+1.7,y+2.2,15.5);g.fillStyle='rgba(67,36,16,.26)';g.fill();
+    const light=g.createRadialGradient(x-5.9,y-7.8,0,x-2.9,y-3.5,19);
+    light.addColorStop(0,s===1?'#66696a':'#fff');
+    light.addColorStop(.35,s===1?'#2d3032':'#fffefb');
+    light.addColorStop(.8,s===1?'#141414':'#e0ddd6');
+    light.addColorStop(1,s===1?'#030404':'#aba99d');
+    g.fillStyle=light;circle(x,y,15.45);g.fill();
+    g.restore();
+  }
+  function draw(){
+    if(!base)return;
+    g.drawImage(base,0,0,size,size);
+    if(state){
+      for(let i=0;i<361;i++)if(state.board[i])stone(i,state.board[i]);
+      const last=state.moves.at(-1);
+      if(last<pass){
+        const [x,y]=xy(last);
+        g.strokeStyle=state.board[last]===1?'#ff8a56':'#db3902';g.lineWidth=3.2;
+        circle(x,y,6);g.stroke();
+      }
+      if(hint>=0&&hint<pass){
+        const [x,y]=xy(hint);
+        circle(x,y,17);g.strokeStyle='#047061';g.lineWidth=4;g.stroke();
+        if(!state.board[hint])stone(hint,3-human,.46);
+      }else if(active){
+        const cur=key?focus:pending>=0?pending:hover;
+        if(cur>=0&&state.legal[cur])stone(cur,human,.55);
+        if(cur>=0&&(key||pending>=0)){
+          const [x,y]=xy(cur);
+          g.strokeStyle='#c8390c';g.lineWidth=3.5;g.strokeRect(x-16,y-16,32,32);
+        }
+      }
+    }
+    canvas.ariaLabel=desc+(key&&state?' '+vertex(focus)+' '+(state.board[focus]===1?tr('Black','黑'):state.board[focus]===2?tr('White','白'):tr('empty','空')):'');
+    canvas.style.cursor=active&&state?.legal[hover]?'pointer':'default';
+  }
+  const resize=()=>{surface();draw()};
+  const watch=new ResizeObserver(resize);watch.observe(canvas);
+  signal.addEventListener('abort',()=>watch.disconnect(),{once:true});
+  function index(e){
+    const box=canvas.getBoundingClientRect();
+    const x=Math.round(((e.clientX-box.left)*size/box.width-margin)/gap);
+    const y=Math.round(((e.clientY-box.top)*size/box.height-margin)/gap);
+    return x<0||y<0||x>18||y>18?-1:y*19+x;
+  }
+  function cancel(){if(pending>=0){pending=-1;preview(-1)}draw()}
+  canvas.onpointermove=e=>{
+    if(!active||e.pointerType==='touch')return;
+    const now=index(e);
+    if(hover===now&&!key)return;
+    hover=now;key=false;draw();
+  };
+  canvas.onpointerleave=()=>{hover=-1;draw()};
+  let touch=false;
+  canvas.onpointerdown=e=>{touch=e.pointerType==='touch';key=false};
+  canvas.onclick=e=>{
+    if(!active||!state)return;
+    const p=index(e);
+    if(p<0)return cancel();
+    key=false;focus=p;
+    if(touch&&p!==pending&&state.legal[p]){pending=p;preview(p);draw();return}
+    cancel();move(p);
+  };
+  canvas.onfocus=()=>{if(canvas.matches(':focus-visible')){key=true;draw()}};
+  canvas.onblur=()=>{key=false;draw()};
+  canvas.onkeydown=e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||!active)return;
+    const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-19,ArrowDown:19}[e.key];
+    if(delta){
+      e.preventDefault();key=true;
+      if((delta!==1||focus%19<18)&&(delta!==-1||focus%19>0))focus=Math.min(360,Math.max(0,focus+delta));
+      cancel();
+    }else if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();cancel();move(focus);
+    }else if(e.key==='Escape'){cancel()}
+  };
+  resize();
+  return {
+    sync(s,side,canMove){
+      if(s?.ply===0||s?.ply===1&&side===2)focus=180;
+      state=s;human=side;active=canMove;
+      if(!active){pending=-1;hover=-1;hint=-1}
+      draw();
+    },
+    hint(i){hint=i;draw()},
+    cancel
+  };
+}
