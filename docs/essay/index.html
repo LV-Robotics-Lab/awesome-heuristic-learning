@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beating Neural Nets with Code · Heuristic Policy</title>
+  <title>Beating Neural Nets with Code · Heuristic Learning</title>
   <meta name="description" content="An English retelling of Jiayi Weng’s experiments in heuristic learning, from feedback and control to ImageNet and Go.">
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../assets/font.css">
@@ -14,8 +14,8 @@
 </head>
 <body id="top">
 <header><div class="wrap bar">
-  <a class="brand" href="../"><img src="../assets/mark.svg" width="30" height="30" alt="">Heuristic Policy</a>
-  <nav><a href="../#showcase">Live demos</a><a href="../#collection">Collection</a><a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy">GitHub</a></nav>
+  <a class="brand" href="../"><img src="../assets/mark.svg" width="30" height="30" alt="">Heuristic Learning</a>
+  <nav><a href="../#showcase">Live demos</a><a href="../#collection">Collection</a><a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning">GitHub</a></nav>
 </div></header>
 <main>
   <div class="intro">
@@ -76,7 +76,7 @@
           <label class="scrub"><span class="sr-only">Choose a fixed starting tick</span><input type="range" min="0" max="47" step="1" value="13"></label>
           <div class="pick"><output></output><button type="button">Best tick</button><a href="../?phase=13&amp;seed=845230#pen">Run tick 13 ↗</a></div>
         </div>
-        <figcaption>Each bar is one fixed start in our MuJoCo simulation. Select a bar or move the slider to try that timing on drop 845230. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/tools/pen/phase-summary.csv">All 48 scores</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/tools/pen/phase-grid.csv">6,144 trials</a></figcaption>
+        <figcaption>Each bar is one fixed start in our MuJoCo simulation. Select a bar or move the slider to try that timing on drop 845230. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/phase-summary.csv">All 48 scores</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/phase-grid.csv">6,144 trials</a></figcaption>
       </figure>
       <p>The fixed start had an advantage here. We picked it on the same drops we used to report its score. So we locked in tick 13 and ran both policies on <strong>1,024 fresh drops</strong>. The hand that looked once succeeded on 477 more drops, a gain of 46.58 percentage points.</p>
       <figure class="comparison">
@@ -84,7 +84,7 @@
         <div class="track"><i style="width:87.3046875%"></i></div>
         <div><span>Fixed at tick 13</span><strong>417 / 1,024 · 40.72%</strong></div>
         <div class="track fixed"><i style="width:40.72265625%"></i></div>
-        <figcaption>Both policies passed 379 drops. The reading helped on 515 and hurt on 38. Both failed on 92. These are our browser simulations on fresh seeds. The native CPU evaluator agreed on 2,047 of 2,048 outcomes. It credited one more success to the hand that looked. Weng’s 1,024 trials above were a separate experiment. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/tools/pen/validation.csv">Paired outcomes</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/tree/main/tools/pen#what-does-the-release-observation-change">Method</a></figcaption>
+        <figcaption>Both policies passed 379 drops. The reading helped on 515 and hurt on 38. Both failed on 92. These are our browser simulations on fresh seeds. The native CPU evaluator agreed on 2,047 of 2,048 outcomes. It credited one more success to the hand that looked. Weng’s 1,024 trials above were a separate experiment. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/pen/validation.csv">Paired outcomes</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen#what-does-the-release-observation-change">Method</a></figcaption>
       </figure>
       <p>Two catches show why a single score hides so much. On <a href="../?seed=845230#pen">drop 845230</a> the program chose tick 36 and completed 30.74 turns. Start at <a href="../?seed=845230&amp;phase=13#pen">tick 13</a> and the pen hits the floor after 1.82 seconds. On <a href="../?seed=845239#pen">drop 845239</a> the program chose tick 36 again and lost the pen in under a second. This time <a href="../?seed=845239&amp;phase=13#pen">tick 13</a> worked.</p>
       <p>For every one of the 128 original drops, at least one of the 48 starts worked. That includes all 17 drops the policy missed. We only know that after trying them all. Could a better rule pick one of those successful starts from the same noisy reading? We can now ask that question while keeping every finger motion exactly as it is.</p>
@@ -117,11 +117,11 @@
     <h2>Try the idea here</h2>
     <p>Our collection treats a digit classifier as a one-decision policy. Give it one point for a correct label and zero otherwise. Average reward is then exactly accuracy. In the <a href="../#mnist">154-byte MNIST program</a>, the 28 × 28 image supplies 57 features. A second set of 57 numbers, the bytes of a string called <code>key</code>, stays the same for every image. Integer powers turn that string into the ten rows of a scoring matrix. The digit with the lowest score wins.</p>
     <p>A dynamics model plays a different role. It predicts what follows an input, which can help a controller decide what to do next.</p>
-    <p>Select an instruction in <strong>Live trace</strong> to see its variables and the last value it produced. <strong>Explain</strong> opens all the notes. <strong>Step line</strong> advances one operation. The browser runs JavaScript implementations, with MuJoCo WebAssembly for the 3D scenes. The original programs, formulas and recordings are linked separately. Weng’s benchmark results and our hand simulations use separate evaluations. The <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/REPRODUCTIONS.md">reproduction notes</a> describe exactly what we ran.</p>
+    <p>Select an instruction in <strong>Live trace</strong> to see its variables and the last value it produced. <strong>Explain</strong> opens all the notes. <strong>Step line</strong> advances one operation. The browser runs JavaScript implementations, with MuJoCo WebAssembly for the 3D scenes. The original programs, formulas and recordings are linked separately. Weng’s benchmark results and our hand simulations use separate evaluations. The <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md">reproduction notes</a> describe exactly what we ran.</p>
     <div class="try"><a href="../#ball">Rotate a sphere</a><a href="../#mnist">Write a digit</a><a href="../#tanks">Follow the water</a></div>
   </article>
 </main>
-<footer class="wrap"><a class="brand" href="../"><img src="../assets/mark.svg" width="24" height="24" alt="">Heuristic Policy</a><a href="https://trinkle23897.github.io/beating-neural-nets/#en">Original essay</a><a href="#top">Back to top</a></footer>
+<footer class="wrap"><a class="brand" href="../"><img src="../assets/mark.svg" width="24" height="24" alt="">Heuristic Learning</a><a href="https://trinkle23897.github.io/beating-neural-nets/#en">Original essay</a><a href="#top">Back to top</a></footer>
 <script>
   if(location.protocol==='file:')for(const a of document.querySelectorAll('a[href^="../"]')){
     a.setAttribute('href',a.getAttribute('href').replace('../','../index.html'));

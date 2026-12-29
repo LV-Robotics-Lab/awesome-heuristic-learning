@@ -1,6 +1,6 @@
 """Render the bilingual Awesome List from the site catalog."""
-ROOT_URL = 'https://github.com/LV-Robotics-Lab/awesome-heuristic-policy'
-SITE = 'https://lv-robotics-lab.github.io/awesome-heuristic-policy/'
+ROOT_URL = 'https://github.com/LV-Robotics-Lab/awesome-heuristic-learning'
+SITE = 'https://lv-robotics-lab.github.io/awesome-heuristic-learning/'
 SUGGEST = ROOT_URL + '/issues/new?template=suggest.yml'
 GROUPS = {
     'essays': ('Start here', '从这里读起'),
@@ -110,11 +110,13 @@ def render(entries,media,results,lang):
     toc.append(link(t('Contributing','参与贡献'),t('#contributing','#参与贡献')))
     by_id = {e['id']:e for e in entries}
     parts = [
-        '# Awesome Heuristic Policy [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)',
+        '# Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)',
         t('Explore how code can replace neural networks. Browse the research, run the programs and see how they were discovered.',
           '探索如何用代码替代神经网络。这里收录可运行的程序、相关实验和自动发现这些程序的方法。'),
         '**'+' · '.join(nav)+'**',
         showcase(site, lang),
+        t('In [Heuristic Learning](https://trinkle23897.github.io/learning-beyond-gradients/), feedback from running a program helps its author improve it. A *policy* is the rule the program uses to choose an action. For example, a missed catch can tell a coding agent that its paddle controller forgot to account for a bounce.',
+          '在[启发式学习](https://trinkle23897.github.io/learning-beyond-gradients/)中，作者根据运行反馈改进程序。*策略*是程序选择动作的规则。比如，漏接一次球，可能会让编程智能体发现接球规则漏算了一次反弹。'),
         t('A neural network can help write a program that then runs on its own. A robot picks actions over time. A classifier picks a label in one step. Score a correct label as 1 and a mistake as 0, and average reward equals accuracy. The list also covers models that predict the effect of an action and methods that discover these programs.',
           '神经网络可以参与编写程序，写好的程序可以独立运行。机器人连续选择动作，分类器只需选择一次标签。答对得 1 分，答错得 0 分，平均回报就等于准确率。这里也收录预测动作后果的动力学模型，以及自动发现这些程序的方法。'),
         '## '+t('Contents','目录'), ' · '.join(toc),
@@ -123,8 +125,8 @@ def render(entries,media,results,lang):
         parts.append('## '+title[lang])
         parts.append('\n'.join(bullet(e,site,lang) for e in entries if e['category']==category))
         if category=='control':
-            parts.append(t('Both hands run in MuJoCo. Byte counts include controller code and encoded weights. In the [interactive demos](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?view=guide#pen), choose **Explain** to inspect inputs and variables or select a single line to see its value.',
-                           '两段灵巧手演示都在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。'))
+            parts.append(t('Both hands run in MuJoCo. Byte counts include controller code and encoded weights. In the [interactive demos](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?view=guide#pen), choose **Explain** to inspect inputs and variables or select a single line to see its value.',
+                           '两段灵巧手演示都在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。'))
         if category=='recognition':
             scores = {r['source']:r for r in results['entries']}
             rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 原帖 | 作者 | 语言 | 测试准确率 |'),

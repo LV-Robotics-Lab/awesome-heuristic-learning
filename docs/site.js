@@ -213,13 +213,14 @@ function openItem(key,autoplay=true){
   const body=$('#content');
   if(!e&&key!=='about')return;
   if(key==='about'){
-    body.innerHTML='<h2 id="dialog-title">'+tr('About Heuristic Policy','关于 Heuristic Policy')+'</h2>'+
+    body.innerHTML='<h2 id="dialog-title">'+tr('About Heuristic Learning','关于 Heuristic Learning')+'</h2>'+
     '<p>'+tr('Explore how code can replace neural networks. A program can encode a decision as a formula, a search procedure or a sequence of rules. A neural network may still help write the program. Once written, the program can run on its own.','探索如何用代码替代神经网络。公式、搜索过程或一组规则都可以表示决策。神经网络可以参与编写程序，写好的程序可以独立运行。')+'</p>'+
+    '<p>'+tr('Jiayi Weng calls the process of improving a program through feedback Heuristic Learning. A policy is the rule the program uses to choose an action. For example, a paddle can aim for the point where a ball will land. A missed catch can reveal a bounce the rule overlooks.','Jiayi Weng 将根据反馈改进程序的过程称为 Heuristic Learning（启发式学习）。Policy（策略）指程序选择动作的规则。比如，球拍可以向球的预计落点移动。一次漏接可能暴露出规则漏算了一次反弹。')+'</p>'+
     '<p>'+tr('A controller makes a sequence of decisions. A classifier can make just one. Give it an image, let it choose a digit and award one point for a correct answer. Average reward then equals accuracy.','控制器连续做决策，分类器也可以看作只做一次决策。输入图像，选择数字，答对得 1 分，答错得 0 分，平均回报就等于准确率。')+'</p>'+
     '<p>'+tr('A dynamics model answers a different question. Given an input, how will the system change? We include it here because the program itself makes the prediction inspectable.','动力学模型回答另一个问题。给定输入，系统怎样变化？这类模型也能用一小段可读程序表达，因此与控制和识别并列展示。')+'</p>'+
     '<p>'+tr('Entries link to an executable method, source material or a documented experiment. Byte counts describe different things across tasks. Results are from the linked authors or benchmarks unless a separate calculation is identified.','本页收录可追溯到具体程序、原文或实验的工作。不同任务的字节统计范围有所区别。除标明独立复算的项目外，结果来自作者或所链接的测评。')+'</p>'+
     '<p>'+tr('Live trace expands each decision into readable steps. Your browser runs JavaScript and, for 3D physics, MuJoCo WebAssembly. Open the second tab to compare the original source, an excerpt or a formula.','逐行视图将每次决策展开为可读的步骤。浏览器运行 JavaScript，三维物理仿真使用 MuJoCo WebAssembly。切换右侧标签可对照源码、节选或公式。')+'</p>'+
-    '<div class="links">'+external('https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/REPRODUCTIONS.md',tr('Reproduction notes','复现说明'))+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
+    '<div class="links">'+external('https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md',tr('Reproduction notes','复现说明'))+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
   } else {
     const attached=e.media||[];
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+

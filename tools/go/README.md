@@ -6,7 +6,7 @@ For each turn the browser constructs chains, liberties and legal intersections, 
 
 ## Reading a move
 
-[Inspect move 24 with seed 1](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?move=24&line=8#go). White has 340 legal points. F17 and D11 start at 3.059. F17 earns 0.5 for diagonal support from E16 with open space and about 0.708 for reducing the liberties of a three-stone black chain. A seeded draw adds about 0.012. The final score of 4.279014 becomes an integer weight of 3,066. The starter computes these weights directly without playing out future games.
+[Inspect move 24 with seed 1](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?move=24&line=8#go). White has 340 legal points. F17 and D11 start at 3.059. F17 earns 0.5 for diagonal support from E16 with open space and about 0.708 for reducing the liberties of a three-stone black chain. A seeded draw adds about 0.012. The final score of 4.279014 becomes an integer weight of 3,066. The starter computes these weights directly without playing out future games.
 
 The threshold is half the largest weight rounded down, or 1,533. F17, D11, H17 and D9 survive. The engine plays F17. Choosing the same seed repeats the random draws, while every move is computed from the position at that turn.
 

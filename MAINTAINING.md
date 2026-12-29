@@ -1,6 +1,6 @@
 # Maintaining the collection
 
-[Live site](https://lv-robotics-lab.github.io/awesome-heuristic-policy/) · [中文网页](https://lv-robotics-lab.github.io/awesome-heuristic-policy/?lang=zh) · [Submission guide](CONTRIBUTING.md)
+[Live site](https://lv-robotics-lab.github.io/awesome-heuristic-learning/) · [中文网页](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh) · [Submission guide](CONTRIBUTING.md)
 
 ## Preview and publish
 
@@ -8,7 +8,7 @@ Run `node tools/preview.mjs` in the repository root and open [the preview](http:
 
 Run `python3 tools/build.py` after changing the inputs. It uses the Python standard library to generate both Markdown files, the four README illustrations, the browser catalog and the font stylesheet.
 
-GitHub Pages publishes the tracked files in `docs/` from the `main` branch of [LV-Robotics-Lab/awesome-heuristic-policy](https://github.com/LV-Robotics-Lab/awesome-heuristic-policy). Include the generated files with each update. Keep local media out of the public repository.
+GitHub Pages publishes the tracked files in `docs/` from the `main` branch of [LV-Robotics-Lab/awesome-heuristic-learning](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning). Include the generated files with each update. Keep local media out of the public repository.
 
 ## Data and media
 
