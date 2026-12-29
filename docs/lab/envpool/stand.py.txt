@@ -1,0 +1,141 @@
+def _support_torque(
+    servo: np.ndarray,
+    balance: np.ndarray,
+    reaction: np.ndarray,
+    sign: np.ndarray | int = 1,
+) -> np.ndarray:
+    """Distribute the missing torso reaction over the weight-bearing hips."""
+    return servo + balance * sign * (reaction - (sign * servo).sum(axis=0))
+
+
+class HumanoidStandup(Heuristic):
+    """Rock onto the feet and alternate support to stay upright."""
+
+    task = "HumanoidStandup-v5"
+
+    def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
+        """Blend the get-up sequence into upright balance on the two feet."""
+        # Brace the waist, knees and arms to settle the initial bounce
+        # before curling up. Mirror the two shoulder motors.
+        t = step - 15
+        if t < 0:
+            preload = np.zeros((len(obs), 17))
+            preload[:, 0] = 0.095
+            preload[:, [5, 9]] = 0.04
+            preload[:, [6, 10]] = 0.075
+            preload[:, 11] = -0.03
+            preload[:, 14] = 0.03
+            preload[:, [13, 16]] = -0.015
+            return preload
+        w, x, y, z = obs[:, 1:5].T
+        q, dq = obs[:, 5:22].T, obs[:, 28:45].T
+        vx, vy, _, wx, wy, wz = obs[:, 22:28].T
+        # The model starts on its back. Up in body coordinates is -x.
+        up = 2 * (w * y - x * z)
+        bank = 2 * (w * x + y * z)
+        incline = 2 * (x * x + y * y) - 1
+        fx, fy = 2 * (x * z + w * y), 2 * (y * z - w * x)
+        side = np.array([[1], [-1]])
+        legs, arms = np.array([3, 7]), np.array([11, 14])
+
+        def ramp(start: float, duration: float) -> float:
+            return max(0, min(1, (t - start) / duration))
+
+        blend = ramp(29.886, 15.623)
+        if blend < 1:
+            curl = ramp(1.7959, 11.468)
+            thrust = ramp(14.31, 8.9373)
+            extend = ramp(15.616, 11.022)
+            brace = ramp(11.782, 3.6146)
+            waist = -0.082639 - 1.3308 * curl + 1.5026 * thrust
+            tilt = np.arctan2(incline, up) + 0.73 * q[1]
+            hip = -2.777 + thrust * (
+                5.6009
+                + 0.24704 * tilt
+                - 0.25428 * wy
+                - 0.046747 * (vx * fx + vy * fy)
+            )
+            knee = (
+                0.76079 - 4.3234 * curl + 6.425 * extend - side * 1.1938 * bank
+            )
+            rise = np.empty_like(q)
+            rise[0] = 2 * (waist - q[1] - 0.08 * dq[1])
+            rise[1] = -3.1537 * q[0] - 0.14717 * dq[0]
+            rise[2] = -2.1025 * q[2] - 0.084098 * dq[2]
+            for joint, angle, gain, damping in (
+                (legs, 0.5108 - 0.1475 * thrust, 2.4256, 0.04),
+                (
+                    legs + 1,
+                    -0.10212 + 0.25913 * thrust - side * 0.44754 * bank,
+                    0.89336,
+                    0.05,
+                ),
+                (legs + 2, hip, 0.64288, 0.035),
+                (legs + 3, knee, 0.96523, 0.035),
+                (arms, -side * (1.0053 + 0.047781 * brace), 1, 0.065),
+                (arms + 1, -0.081865 - 0.78797 * brace, 1, 0.058),
+                (arms + 2, -0.9 * brace, 1, 0.045),
+            ):
+                rise[joint] = gain * (angle - q[joint] - damping * dq[joint])
+            rise = np.clip(rise.T, -0.4, 0.4)
+            if blend == 0:
+                return rise
+
+        roll = np.arctan2(bank, up)
+        pitch = np.arcsin(np.clip(incline, -1, 1))
+        yaw = np.arctan2(fy, fx)
+        forward = vx * np.cos(yaw) + vy * np.sin(yaw)
+        lateral = vy * np.cos(yaw) - vx * np.sin(yaw)
+        phase = (t - 55) * 0.37649 + 0.29767
+        support = np.clip(0.5 + 1.8012 * side * np.sin(phase), 0, 1)
+        swing = 1 - support
+        # First catch the fall with short steps, then extend the legs.
+        # Keep planting the swinging foot in the direction of drift.
+        tall = ramp(100, 96)
+        knee = (
+            0.034847
+            + 0.19 * tall
+            - 0.99972 * np.maximum(0, -side * np.sin(phase + 0.077725))
+        )
+        hip = -0.14693 + 0.1 * tall - 0.96159 * (pitch + q[1]) + 0.21506 * knee
+        hip = hip - 0.89631 * swing * forward
+        hip -= (0.10248 - 0.088 * tall) * side * np.cos(phase)
+        spread = (
+            -0.042446
+            + 0.064 * tall
+            + side * (0.38998 * swing * lateral - 1.5789 * (roll + q[0]))
+        )
+        a = np.empty_like(q)
+        a[0] = 2.1009 * (-0.48086 - 0.14 * tall - q[1]) - 0.086 * dq[1]
+        a[1] = -2 * q[0] - 0.082 * dq[0]
+        a[2] = -2 * q[2] - 0.08 * dq[2]
+        a[legs] = (
+            1.65 * (-0.1863 - q[legs]) - 0.051 * dq[legs] + side * 0.07 * wx
+        )
+        a[legs + 1] = _support_torque(
+            2.1451 * (spread - q[legs + 1]) - 0.10056 * dq[legs + 1],
+            0.55927 * support,
+            2.7713 * roll + 0.71473 * wz,
+            side,
+        )
+        a[legs + 2] = _support_torque(
+            0.49454 * (hip - q[legs + 2]) - 0.023983 * dq[legs + 2],
+            0.56445 * support,
+            0.92919 * (pitch - 0.062297 - 0.088 * tall) + 0.068155 * wy,
+        )
+        # Push through the planted leg once the torso is balanced.
+        knee += ramp(165, 90) * (0.17 * support)
+        a[legs + 3] = 0.9948 * (knee - q[legs + 3]) - 0.032524 * dq[legs + 3]
+        a[arms] = -0.60064 * side - q[arms] - 0.065 * dq[arms]
+        a[arms + 1] = 0.0088436 - q[arms + 1] - 0.058 * dq[arms + 1]
+        a[arms + 2] = -0.90442 - q[arms + 2] - 0.045 * dq[arms + 2]
+        walk = np.clip(a.T, -0.4, 0.4)
+        return (1 - blend) * rise + blend * walk if blend < 1 else walk
+
+    def _outcome(self, obs: np.ndarray, reward: float, terminated: bool) -> str:
+        height, w, x, y, z = obs[:5]
+        return (
+            "standing"
+            if height > 1.05 and 2 * (w * y - x * z) > 0.8
+            else "down"
+        )

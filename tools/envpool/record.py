@@ -21,6 +21,7 @@ OUT = Path(__file__).resolve().parents[2]/'docs/lab/envpool'
 ASSETS = Path(envpool.__file__).resolve().parents[1]/'envpool_assets/mujoco/assets_gym'
 START = 60_040_000
 TASKS = dict(
+    stand=('HumanoidStandup','humanoidstandup',1000,'5e9b070ce9b43cfec28f6934818f63331e323c9cad496d8392f7eb853db34978'),
     humanoid=('Humanoid','humanoid',1000,'46fcfbf3e9d28c2187d107a09f921f675a398acc3214905e8a76ff64db9fb9f7'),
     swim=('Swimmer','swimmer',1000,'c35fb1c9374b8107c40aa9c79ea1c6b0962405d02171e6b3041e0b0c62a8d2e6'),
     reach=('Reacher','reacher',50,'9c69af3228528995407be25e2df6641e50c338f9e3fa2b1f183289604a0b2827'),
@@ -58,7 +59,13 @@ def record(key, seeds, noise):
         obs, info = env.reset()
         ids = np.arange(len(seeds))
         assert np.array_equal(ids,info['env_id'])
-        q = initial(key,obs,info,noise)
+        if key == 'stand':
+            with closing(envpool.make_gymnasium(rule.task, num_envs=len(seeds), seed=list(seeds),
+                                                num_threads=1, exclude_current_positions_from_observation=False)) as complete:
+                q = complete.reset()[0][:,:47].copy()
+                np.testing.assert_array_equal(q[:,2:],obs[:,:45])
+        else:
+            q = initial(key,obs,info,noise)
         rows = []
         scores = np.zeros(len(seeds))
         lengths = np.zeros(len(seeds),dtype=int)
@@ -77,7 +84,7 @@ def record(key, seeds, noise):
             alive[finished] = False
             # Humanoid reads only root pose, angles and velocities. Omit the
             # unused inertia, force and other channels from the comparison.
-            inputs = obs[:,:45] if key == 'humanoid' else obs
+            inputs = obs[:,:45] if key in ('humanoid','stand') else obs
             rows.append(np.column_stack((action, reward, inputs)))
         assert not np.any(alive)
         return q, np.stack(rows,axis=1), scores, flags, lengths
@@ -138,10 +145,17 @@ def main():
         (args.folder/(key+'.json')).write_bytes(inputs)
         (args.folder/(key+'-ref.json')).write_text(json.dumps(meta)+'\n')
         code = inspect.getsource(getattr(control,name).__call__)
-        if key == 'humanoid':
-            code = inspect.getsource(control._support_torque) + '\n\n' + inspect.getsource(control.Humanoid)
+        if key in ('humanoid','stand'):
+            code = inspect.getsource(control._support_torque) + '\n\n' + inspect.getsource(getattr(control,name))
         if args.publish_inputs and (not args.only or key in args.only):
-            assert matches==len(resets), (key,matches)
+            if key=='stand':
+                # Compare to the archive separately. One float32 step reward
+                # at this height spans 2^-15 points between adjacent values.
+                assert all(flag==r[2] and r[1]==length and
+                           abs(score-r[0])<=(2**-15 if START+i==60_040_142 else 0)
+                           for i,(flag,score,r) in enumerate(zip(flags,returns,archive)))
+            else:
+                assert matches==len(resets), (key,matches)
             (OUT/(key+'.json')).write_bytes(inputs)
             (OUT/('scene.xml.txt' if key=='double' else key+'.xml.txt')).write_bytes(model)
             (OUT/(key+'.py.txt')).write_text(code)

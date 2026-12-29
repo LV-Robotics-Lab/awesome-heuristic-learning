@@ -10,7 +10,7 @@ export function paintLink(obj,{name,body,size:[r,h]},scene){
     mesh.position.z=z;obj.add(mesh);
     return mesh;
   };
-  if(scene==='humanoid')return runnerMaterial(obj,name,r,h,add);
+  if(scene==='humanoid'||scene==='stand')return runnerMaterial(obj,name,r,h,add);
   if(scene==='reach'){
     mat.color.set(({link0:0xe0e4df,link1:0xf0743d,root:0xa1adba,fingertip:0x4cdfd1,target:0xff6925})[name]||0x444d53);
     mat.roughness=.48;
@@ -93,7 +93,7 @@ function water(scene){
 }
 
 export function poolSurface(key,scene,renderer){
-  if(key==='humanoid')return track(scene,renderer);
+  if(key==='humanoid'||key==='stand')return track(scene,renderer);
   if(key==='reach')workSurface(scene,renderer);
   if(key==='swim')return water(scene);
 }

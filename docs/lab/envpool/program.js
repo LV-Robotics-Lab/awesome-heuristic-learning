@@ -1,6 +1,27 @@
 // Expanded single-instance pseudocode. Unmodified NumPy methods are in *.py.txt.
 export function explain(key,t){
   const model={
+    stand:[
+      t('How does a robot get up from its back?','仰面倒地的机器人怎样站起来？'),
+      t('The first 15 commands steady the body. Then feedback steers a rocking motion into a two-foot balance controller. The score accumulates torso height at every step, while the verdict uses only the last pose.',
+        '最初 15 步先稳住身体，再利用姿态反馈卷身、伸腿，转入两脚交替支撑。得分逐步累加，受每步躯干高度影响。是否站稳只看最后的姿势。'),
+      [
+        ['t = step - 15',t('Each command lasts 15 ms. The rising motion starts after 225 ms.','一条指令持续 15 毫秒。最初 225 毫秒先做准备。')],
+        ['if t < 0: u = preload()',t('Hold the waist, knees, arms and elbows against the initial bounce. Here are the first seven motor commands.','预先给腰、膝、肩和肘施力，抑制落地反弹。这里显示前七路指令。')],
+        ['q, dq, pose, v = read(obs[:45])',t('Read the torso height and rotation, 17 joint angles and all velocities. The policy needs no camera.','读入躯干高度和朝向、17 个关节角及全部速度。策略不读取图像。')],
+        ['up, bank, incline = axes(pose)',t('Rotate the world vertical into the torso frame. A value of up near one means the torso points upward.','根据四元数计算躯干朝向。up 接近 1 表示躯干直立。')],
+        ['mix = ramp(t, 29.886, 15.623)',t('Move gradually from the rising motion to balancing. Zero selects only the rising motion, one selects only balance.','从起身平滑切换到平衡控制。0 只执行起身，1 只执行平衡。')],
+        ['if mix < 1: ramps = stages(t)',t('Four progress values time the curl, thrust, knee extension and arm brace. Each rises from zero to one.','四个从 0 到 1 的进度分别控制卷身、蹬地、伸膝和手臂支撑。')],
+        ['if mix < 1: rise = get_up(q, dq, pose, v, ramps)',t('Use body tilt and angular speed to set hip targets. Correct the knees in opposite directions when the torso leans sideways.','根据躯干倾斜和角速度调整髋部目标，侧倾时左右膝向相反方向修正。')],
+        ['if mix == 0: u = rise',t('Before the transition, apply only the first controller. Motor commands are limited to ±0.4.','进入过渡段前直接执行起身控制。各指令限制在 ±0.4 以内。')],
+        ['roll, pitch, yaw = angles(pose)',t('Measure roll and pitch in radians. Heading converts the velocity into forward and sideways motion.','以弧度表示侧倾和俯仰。根据朝向把速度分解为前进和横移。')],
+        ['load = support((t - 55)*.37649 + .29767)',t('Alternate support between right and left. A leg with a value near one takes more of the correction.','两脚交替支撑。数值越接近 1，该腿承担的平衡修正越大。')],
+        ['walk = plant_feet(q, dq, load, v)',t('Take short steps to catch the body, then straighten the legs. Drift changes where the swinging foot lands.','先迈小步接住身体，再伸直腿。身体漂移的方向会改变摆动脚的落点。')],
+        ['walk = clip(correct_hips(walk, load, pose), -.4, .4)',t('Share the torque needed to level the torso between the supporting hips.','根据两腿的承重比例分配髋部力矩，纠正侧倾和俯仰。')],
+        ['u = walk if mix == 1 else blend(rise, walk, mix)',t('Mix the two sets of 17 commands during the handover. Once standing, use only the balance controller.','交接时混合两组 17 路指令，之后只用平衡控制器。')],
+        ['mj_step(m, d, nstep=5)',t('Advance five physics steps. After 1,000 actions the torso height must exceed 1.05 m and up must exceed 0.8.','每次推进五个物理步。第 1,000 步后，躯干高度大于 1.05 米且 up 大于 0.8 才判为站稳。')]
+      ]
+    ],
     humanoid:[
       t('How does it switch from walking to running?','它怎样从行走过渡到奔跑？'),
       t('Every 15 ms, 45 numbers describe the torso and joints. The controller changes its stride and distributes corrective torque to the supporting leg. The two legs stay half a cycle apart. Watch the right leg in orange.','每 15 毫秒读取 45 个数，包括躯干和关节状态。控制器改变步幅，让支撑腿承担平衡所需的力矩。双腿相位相差半个周期，橙色的是右腿。'),

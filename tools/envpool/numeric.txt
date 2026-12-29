@@ -1,3 +1,4 @@
+stand {"steps":256000,"actions":4352000,"states":11520000,"same":256000,"totals":255,"maxAction":1.5856296831096017e-10,"maxObs":2.923285391531749e-9,"maxReward":0,"maxScore":0.000030517578125}
 humanoid {"steps":255510,"actions":4343670,"states":11497950,"same":255510,"totals":256,"maxAction":1.1525780330146063e-12,"maxObs":1.7990553491387118e-11,"maxReward":0,"maxScore":0}
 reach {"steps":12800,"actions":25600,"states":128000,"same":12799,"totals":255,"maxAction":4.348870439110919e-15,"maxObs":1.9634874238658173e-14,"maxReward":1.7763568394002505e-15,"maxScore":1.7763568394002505e-15}
 swim {"steps":256000,"actions":512000,"states":2048000,"same":256000,"totals":256,"maxAction":2.1393997684526767e-13,"maxObs":3.4186542485770133e-13,"maxReward":0,"maxScore":0}

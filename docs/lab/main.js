@@ -1,5 +1,5 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
-import {sceneMenu} from './envpool/controls.js?v=runners';
+import {sceneMenu} from './envpool/controls.js?v=stand';
 import {original} from './upstream.js';
 import {Runner} from './runner.js';
 import {annotations} from './inspect.js?v=episode';
@@ -437,8 +437,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js?v=runners');
-      worker=new Worker(new URL('./worker.js?v=runners',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=stand');
+      worker=new Worker(new URL('./worker.js?v=stand',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

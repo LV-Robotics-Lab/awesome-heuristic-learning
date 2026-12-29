@@ -1,15 +1,17 @@
-import {START,configs} from './simulation.js?v=runners';
+import {START,configs} from './simulation.js?v=stand';
 
 // Keep the original #ant and #envpool links. Both routes select the same tab.
 export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
   const scene=id==='ant'?(key==='gait'?'gait':'ant'):Object.hasOwn(configs,key)?key:'double';
   const labels={
-    humanoid:t('Humanoid','人形奔跑'),
+    humanoid:t('Humanoid','人形奔跑'),stand:t('Stand up','起身站稳'),
     double:t('Double pendulum','双倒立摆'),pole:t('Single pendulum','单倒立摆'),
     reach:t('Reacher','机械臂触点'),swim:t('Swimmer','游泳机器人'),ant:t('Ant · MPC','四足 · MPC'),gait:t('Ant · Gait','四足 · 步态')
   };
   const notes={
+    stand:t('Watch the robot roll up, plant its feet and balance. At the end the torso must be above 1.05 m and upright. All 256 outcomes match. One published return differs by 0.000031.',
+      '观察机器人如何卷身、蹬腿，再交替支撑。结束时躯干要高于 1.05 米且保持直立。256 局站立判定全部一致，1 局累计奖励与原表相差约 0.000031。'),
     humanoid:t('The runner uses its height, tilt and joint motion to balance each stride. Try seed 60040211 to see it fall. Orange marks the right limbs and five-metre intervals.',
       '机器人读取高度、躯干朝向和关节运动来保持平衡。选择种子 60040211 可观察摔倒。橙色标出右侧肢体，跑道上每隔 5 米有一道橙线。'),
     ant:t('Each step tests 96 plans. All 5,000 choices matched Python on identical inputs. Independent simulations diverge, first at step 86 on reset 1.',
@@ -23,7 +25,7 @@ export function sceneMenu(id,search,t,svg){
   };
   const opt=k=>'<option value="'+k+'"'+(scene===k?' selected':'')+'>'+labels[k]+'</option>';
   const selector='<label class="pool-scene"><select aria-label="'+t('MuJoCo environment','MuJoCo 环境')+'">'+
-    '<optgroup label="EnvPool 1.4.0">'+['humanoid','double','pole','reach','swim'].map(opt).join('')+'</optgroup>'+
+    '<optgroup label="EnvPool 1.4.0">'+['humanoid','stand','double','pole','reach','swim'].map(opt).join('')+'</optgroup>'+
     '<optgroup label="Learning Beyond Gradients">'+opt('ant')+opt('gait')+'</optgroup></select>'+svg('down')+'</label>';
   const seed=Number(search.get('seed'));
   const seeds='<label class="seed"><span>'+t('Seed','种子')+'</span> <select aria-label="'+t('Seed','种子')+'">'+

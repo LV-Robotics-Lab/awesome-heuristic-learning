@@ -496,8 +496,8 @@
     "author": "EnvPool",
     "year": 2026,
     "summary": [
-      "Run five MuJoCo controllers on the original 256 starts per task. The source index covers all eleven tasks and the Atari suite.",
-      "在线运行五种 MuJoCo 控制器，每种都能选择作者评测的 256 个起点。实验索引另列出全部 11 项任务和 Atari 套件。"
+      "Run six MuJoCo controllers on the original 256 starts per task. The source index covers all eleven tasks and the Atari suite.",
+      "在线运行六种 MuJoCo 控制器，每种都能选择作者评测的 256 个起点。实验索引另列出全部 11 项任务和 Atari 套件。"
     ],
     "links": {
       "Control": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
@@ -508,8 +508,8 @@
       "kind": "named",
       "source": "https://trinkle23897.github.io/beating-neural-nets/#en",
       "why": [
-        "Weng describes a campaign of feedback-driven policy revisions. EnvPool distributes the resulting controllers. The browser runs Humanoid, Reacher, Swimmer and both pendulums with their original motor limits and time horizons.",
-        "Weng 记录了根据反馈迭代各项策略的实验，EnvPool 发布了所得控制器。浏览器按原始电机限制和时长运行人形奔跑、机械臂触点、游泳和两种倒立摆策略。"
+        "Weng describes a campaign of feedback-driven policy revisions. EnvPool distributes the resulting controllers. The browser runs HumanoidStandup, Humanoid, Reacher, Swimmer and both pendulums with their original motor limits and time horizons.",
+        "Weng 记录了根据反馈迭代各项策略的实验，EnvPool 发布了所得控制器。浏览器按原始电机限制和时长运行人形起身、人形奔跑、机械臂触点、游泳和两种倒立摆策略。"
       ]
     }
   },

@@ -1,7 +1,10 @@
 Chromium 159.0.8154.113
+HumanoidStandup seed 60040142 archive 393606.0122718811 Chrome 393606.0122413635
+HumanoidStandup native reward totals checked 256
+HumanoidStandup 256 exact 255 max absolute difference 0.000030517578125
 Humanoid 256 exact 256 max absolute difference 0
 Reacher 256 exact 256 max absolute difference 0
 Swimmer 256 exact 256 max absolute difference 0
 InvertedPendulum 256 exact 256 max absolute difference 0
 InvertedDoublePendulum 256 exact 256 max absolute difference 0
-Steps 1036310
+Steps 1292310
