@@ -248,6 +248,40 @@
     }
   },
   {
+    "id": "smalltts",
+    "category": "generation",
+    "name": [
+      "small-tts · 26 KiB",
+      "small-tts · 26 KiB 语音合成"
+    ],
+    "author": "rockyfellr",
+    "year": 2026,
+    "summary": [
+      "A 26,671-byte Python file reads English aloud. A timing network sets duration and pitch, then a second network predicts the spectrum every 5 ms.",
+      "一个 26,671 字节的 Python 文件就能朗读英文。第一个网络控制时长与音高，第二个网络每 5 毫秒预测一次频谱。"
+    ],
+    "detail": [
+      "We counted 15,178 weights, ran all five upstream tests and matched every PCM sample of the published recording from the README sentence. The source needs no imports. The voice is adapted from CMU ARCTIC SLT 1.05 under CC BY 3.0.",
+      "实测两张网络共 15,178 个权重，官方五项测试全部通过。用 README 的示例句生成了 51,520 个采样点，与原音频逐点一致。推理无需导入模块。声音改编自 CMU ARCTIC SLT 1.05，按 CC BY 3.0 授权。"
+    ],
+    "links": {
+      "X": "https://x.com/rockyfellr/status/2137812655348035979",
+      "Code": "https://github.com/rockyfellr/small-tts/blob/188e97d9be9b269a5145a2b9e09d9b630873cf77/tts.py",
+      "Refit": "https://github.com/rockyfellr/small-tts/blob/188e97d9be9b269a5145a2b9e09d9b630873cf77/train/README.md",
+      "Tests": "https://github.com/rockyfellr/small-tts/blob/188e97d9be9b269a5145a2b9e09d9b630873cf77/test_tts.py",
+      "Credits": "https://github.com/rockyfellr/small-tts/blob/188e97d9be9b269a5145a2b9e09d9b630873cf77/HTS-COPYING.txt",
+      "Release": "https://x.com/rockyfellr/status/2137814154547540298"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The program decodes and evaluates two trained neural networks. Its size comes from compressing the weights and combining them with pronunciation rules. This is a neural compression comparison.",
+        "程序解码并运行两个训练好的神经网络。它靠量化压缩权重，再配合发音规则实现小体积，归入神经网络压缩对照。"
+      ],
+      "source": "https://github.com/rockyfellr/small-tts/blob/188e97d9be9b269a5145a2b9e09d9b630873cf77/train/README.md"
+    }
+  },
+  {
     "id": "hotdog",
     "category": "recognition",
     "name": [

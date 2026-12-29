@@ -615,5 +615,24 @@
         "X 原帖"
       ]
     }
+  ],
+  "smalltts": [
+    {
+      "kind": "x",
+      "source": "https://x.com/rockyfellr/status/2137812655348035979",
+      "label": [
+        "Author’s video",
+        "作者原片"
+      ]
+    },
+    {
+      "kind": "audio",
+      "url": "https://raw.githubusercontent.com/rockyfellr/small-tts/188e97d9be9b269a5145a2b9e09d9b630873cf77/sample.wav",
+      "source": "https://github.com/rockyfellr/small-tts/blob/188e97d9be9b269a5145a2b9e09d9b630873cf77/sample.wav",
+      "label": [
+        "Original WAV",
+        "原始 WAV"
+      ]
+    }
   ]
 }

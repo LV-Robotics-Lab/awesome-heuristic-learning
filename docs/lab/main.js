@@ -26,6 +26,7 @@ const icons={
   commands:'M3 10v4M7 6v12M12 2v20M17 5v14M21 9v6',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   cifar100:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
+  classic:'M2 19 9 7l4 7 3-5 6 10ZM16 9V2m0 0h5l-2 2 2 2h-5',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
   ant:'M8 10h8v4H8ZM8 10 5 5 2 8m14 2 3-5 3 3M8 14l-3 5-3-3m14-2 3 5 3-3',
   envpool:'M2 21h20M8 21v-4h8v4m-4-4 4-7-7-6M6 4a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm8 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z',
@@ -110,6 +111,7 @@ function choose(id,scroll=false){
     url.searchParams.delete('line');
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
+    if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
@@ -173,6 +175,7 @@ function choose(id,scroll=false){
     cifar100:tr('Test image #0 is a mountain. Try the 42-rule and 812-rule programs on it. Green marks the true label. Select Parameters to see the bytes behind each vote.','第 0 张是山。用 42 条和 812 条规则分别试试。绿色表示真实标签，点“参数”可查看投票所用的学习参数。'),
     langid:tr('Edit the text to test another sentence. Select a language to see which substrings earned points.','输入自己的句子，点选一种语言查看哪些片段得分。'),
     commands:tr('Play a recording and compare the predicted word with its label. Try a mistake or open a 16 kHz mono PCM16 WAV. The file stays on this device.','播放录音，对比预测口令和真实标签。可以试试识别错误的样本，也可选择本地 16 kHz 单声道 PCM16 WAV，文件仅在本机处理。'),
+    classic:tr('Switch policies on the same starting state. Every action uses the latest position and velocity.','保持起点不变，切换策略比较。每次决策都重新读取位置和速度。'),
     mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
     tanks:tr('Pump history predicts the lower tank’s sensor voltage every four seconds. White shows the measured level.','根据水泵输入的历史，每四秒预测一次下水箱的水位传感器电压。白线是实测值。'),
     ant:tr('The released rhythmic gait runs on its own here. The recorded video adds a planner.','此处运行公开的节律步态，作者的对照视频还使用了规划器。'),

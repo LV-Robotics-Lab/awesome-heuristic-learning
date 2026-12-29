@@ -27,7 +27,7 @@ LABELS = {
     'Prompt': '提示词', 'Other tasks': '其他任务', 'Project': '项目页', 'Paper': '论文',
     'Optimizer': '优化器', 'Full text': '全文', 'Demo': '演示',
     'Protocol':'实验设置', 'Report':'实验分析', 'History':'迭代记录',
-    'Tykoo · Commentary':'Tykoo · 观点整理','Challenge':'原挑战','Archive':'压缩包',
+    'Tykoo · Commentary':'Tykoo · 观点整理','Challenge':'原挑战','Archive':'压缩包','Folding towels':'叠毛巾',
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
@@ -43,7 +43,7 @@ CAPTIONS = {
     'mnist': ('5 classifiers', '5 个分类器'),
     'tanks': ('80 B of weights', '80 B 参数'),
 }
-RUNNABLE = {'langid','commands','cifar100','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'classic','langid','commands','cifar100','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code'}
 SHORT = {

@@ -155,6 +155,38 @@
     }
   },
   {
+    "id": "classic",
+    "category": "dynamics",
+    "name": [
+      "MountainCar and CartPole",
+      "爬坡车与单倒立摆"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "How can a car with a weak engine reach the flag? Compare momentum with a planner, then test two rules that balance a pole.",
+      "动力不足的小车怎样才能爬到旗帜处？比较顺势加速与查表规划，再试两种平衡单倒立摆的策略。"
+    ],
+    "detail": [
+      "The planner samples a 301 × 301 position and velocity grid for 200 steps. Across 50 held-out starts, MountainCar took 107.64 steps on average, down from 117.98. Both CartPole versions lasted 500 steps. The browser and the Python programs agreed on all 61,281 actions. The 3D scenes show the simulated state.",
+      "规划器把位置和速度分成 301 × 301 个格点，向前规划 200 步。在 50 个留出起点上，爬坡车的平均步数从 117.98 降到 107.64。单倒立摆的两种策略均坚持到 500 步。浏览器与原版 Python 的 61,281 次动作逐步一致，三维场景按仿真状态绘制。"
+    ],
+    "links": {
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/hl_benchmark/policies",
+      "Report": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/heuristic_policy_explainer.md",
+      "Scores": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/trials.jsonl",
+      "Protocol": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/README.md"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The author records structural changes and tests them on reserved seeds. The planner replaces a velocity rule. The pole controller adds an explicit condition for moving back to the centre.",
+        "作者记录了程序结构的修改，并在留出的种子上检验。爬坡车从看速度改为查规划表，单倒立摆则加了一条显式的回中条件。"
+      ],
+      "source": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/heuristic_policy_explainer.md#structural-vs-scalar-changes"
+    }
+  },
+  {
     "id": "tanks",
     "category": "dynamics",
     "name": [

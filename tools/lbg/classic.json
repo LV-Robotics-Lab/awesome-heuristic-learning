@@ -1,0 +1,22 @@
+{
+  "cart-initial": {
+    "steps": 25000,
+    "mean": 500,
+    "sha256": "7cdd3d84394e9b9c3c51dccb898ee8e2efa91401161819133527a8604c301a99"
+  },
+  "cart-improved": {
+    "steps": 25000,
+    "mean": 500,
+    "sha256": "7cdd3d84394e9b9c3c51dccb898ee8e2efa91401161819133527a8604c301a99"
+  },
+  "mountain-initial": {
+    "steps": 5899,
+    "mean": -117.98,
+    "sha256": "a911dbacbaa7dd1983421c5b191ce6ccf412dba8f7bdb9875631ce79fd113b8b"
+  },
+  "mountain-improved": {
+    "steps": 5382,
+    "mean": -107.64,
+    "sha256": "244384da6d0205d34441cff81bc3395ab5d9e3e3615b197606e7991f79a2bd1d"
+  }
+}
