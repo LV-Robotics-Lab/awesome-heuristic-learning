@@ -595,5 +595,25 @@
         "λM · 48 字节"
       ]
     }
+  ],
+  "deng": [
+    {
+      "kind": "x",
+      "source": "https://x.com/Luckystrik59211/status/2137864788151808078",
+      "label": [
+        "Post on X",
+        "X 原帖"
+      ]
+    }
+  ],
+  "cifaraki": [
+    {
+      "kind": "x",
+      "source": "https://x.com/DimitrisPapail/status/2137613380735394068",
+      "label": [
+        "Post on X",
+        "X 原帖"
+      ]
+    }
   ]
 }

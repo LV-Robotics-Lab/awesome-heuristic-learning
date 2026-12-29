@@ -10,6 +10,7 @@ const meanings={
   all:['What changed after a trial? Open an entry to see the evidence.','一次实验后，什么发生了变化？打开条目可查看依据。'],
   named:['The authors use the term for this project or experiment.','作者在实验或项目中使用了 Heuristic Learning 一词。'],
   loop:['A coding agent tests a decision rule, revises it using task feedback and runs it again.','编程智能体根据任务反馈修改决策程序，再次执行验证。这里按过程归类。'],
+  imitation:['A coding agent fits programs to demonstrations and chooses one by validation.','编程智能体从示范中拟合程序，通过验证试验选出候选。'],
   search:['An optimizer tests and replaces parts of a rule using a training score.','优化器按训练得分比较、替换规则中的片段。'],
   model:['The input is a known pump command. The model predicts the sensor reading.','输入已知的水泵指令，模型预测传感器读数。'],
   benchmark:['A test for controllers. Each submission has its own development history.','基准评测控制器。各项提交的开发过程需要分别核实。'],
@@ -27,7 +28,7 @@ $('#scope').onchange=ev=>changeScope(ev.target.value);
 
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
 const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
-const labels={Calibration:'标定',Vision:'视觉',Refit:'权重拟合',Limits:'局限',Data:'数据',Usage:'用法',Comment:'相关讨论',Inspiration:'灵感来源',Context:'背景',Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文',Report:'实验分析',History:'迭代记录',Policy:'策略',Prompts:'提示词',Video:'视频',Protocol:'实验设置'};
+const labels={'Tykoo · Commentary':'Tykoo · 观点整理',Challenge:'原挑战',Archive:'压缩包',Calibration:'标定',Vision:'视觉',Refit:'权重拟合',Limits:'局限',Data:'数据',Usage:'用法',Comment:'相关讨论',Inspiration:'灵感来源',Context:'背景',Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文',Report:'实验分析',History:'迭代记录',Policy:'策略',Prompts:'提示词',Video:'视频',Protocol:'实验设置'};
 const paths={play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
 function localizedLink(url,label){
@@ -39,7 +40,7 @@ const heading=e=>e.name[+zh];
 const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const item=id=>entries.find(e=>e.id===id)||related.find(e=>e.id===id);
-const hasFilm=e=>e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>v.kind==='x'||v.kind==='video');
+const hasFilm=e=>e.id==='pixel'||e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>v.kind==='x'||v.kind==='video');
 const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,id==='go'?'go63':id);
 const dlg=$('dialog');
 function drawWave(){
@@ -109,7 +110,7 @@ function renderList(){
   $('#total').textContent=visible.length;
   $('#results').textContent=visible.length+tr(' entries',' 条结果');
   $('#list').innerHTML=visible.map(e=>{
-    const k=e.id==='tanks'?'chart':e.media||e.films?'play':e.category==='essays'?'book':'code';
+    const k=e.id==='tanks'?'chart':e.media||e.films||e.id==='pixel'?'play':e.category==='essays'?'book':'code';
     const [link,url]=Object.entries(e.links)[0];
     return '<article><button class="entry" data-open="'+e.id+'"><span class="row-icon">'+icon(k)+'</span>'+
       '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small><small class="scope-name" data-kind="'+e.scope.kind+'">'+pick(scopes[e.scope.kind])+'</small></span>'+
@@ -187,8 +188,10 @@ function setPlayer(e,k,autoplay=true){
     const note=document.createElement('div');note.className='caption';
     note.innerHTML='<span>'+(isX?tr('If X is blocked, open the original post.','若 X 嵌入受限，请打开原帖。'):pick(f.label))+'</span>'+
       external(f.source,isX?tr('View on X ↗','原帖 ↗'):tr('Source ↗','出处 ↗'))+
+      (f.policy?external(f.policy,tr('Policy ↗','策略 ↗')):'')+
       (isX?'':external(f.url,tr('Original ↗','原文件 ↗')));
     stage.append(note);
+    if(f.note){const detail=document.createElement('p');detail.className='note';detail.textContent=f.note;stage.append(detail)}
     if(autoplay&&f.kind==='video')el.play().catch(()=>{});
     return;
   }
@@ -291,6 +294,7 @@ function openItem(key,autoplay=true){
     '<p>'+tr('Live trace expands each decision into readable steps. Your browser runs JavaScript, with WebAssembly for MuJoCo physics and the final Go player. The source tab shows the original program, an excerpt or a formula.','逐行视图将每次决策展开为可读的步骤。浏览器运行 JavaScript，MuJoCo 物理仿真和围棋终版使用 WebAssembly。切换右侧标签可对照源码、节选或公式。')+'</p>'+
     '<div class="links">'+external('https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md',tr('Reproduction notes','复现说明'))+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
   } else {
+    const groupsOfClips=e.id==='pixel'?pixelArchive(e,window.catalog.pixel,tr):null;
     const attached=[...(e.media||[]),...(e.films||[]).map((_,i)=>'film-'+i)];
     const filmLabel=k=>k.startsWith('film-')?pick(e.films[Number(k.slice(5))].label):mediaLabel(k);
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
@@ -298,13 +302,14 @@ function openItem(key,autoplay=true){
       (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Watch 6.2 play both sides','观看 6.2 自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
       why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
-      (attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+filmLabel(k)+'</button>').join('')+'</div>':'')+
+      (groupsOfClips?'<div class="clip-selectors"></div>':attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+filmLabel(k)+'</button>').join('')+'</div>':'')+
       (attached.length?'<div id="player"></div>':'')+
       (e.metric?'<h3>'+pick(e.metric)+'</h3>':'')+'<p>'+pick(e.summary)+'</p>'+
       (e.detail?'<p>'+pick(e.detail)+'</p>':'')+(e.id==='mnist'?'<div id="examples"></div>':'')+
       (e.note?'<p class="note">'+pick(e.note)+'</p>':'')+'<div class="links">'+Object.entries(e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
     if(attached.length)setPlayer(e,attached[0],autoplay);
-    if(attached.length>1)$('.choices').onclick=ev=>{const b=ev.target.closest('button');if(b)setPlayer(e,b.dataset.media)};
+    if(groupsOfClips)pixelSelector($('.clip-selectors'),groupsOfClips,k=>setPlayer(e,k),tr);
+    else if(attached.length>1)$('.choices').onclick=ev=>{const b=ev.target.closest('button');if(b)setPlayer(e,b.dataset.media)};
     if(e.id==='mnist')sampleGrid();
   }
   dlg.showModal();dlg.scrollTop=0;

@@ -306,5 +306,37 @@
       ],
       "source": "https://github.com/Gabfuwak/lambda-m/tree/bb0a6a674c2f5fc9f206421bfd073004d4244909"
     }
+  },
+  {
+    "id": "cifaraki",
+    "category": "recognition",
+    "name": [
+      "Cifaraki · CIFAR-10",
+      "Cifaraki · CIFAR-10"
+    ],
+    "author": "Dimitris Papailiopoulos",
+    "year": 2026,
+    "summary": [
+      "The 34,537-byte compressed archive contains inference code and a trained 97,530-parameter convolutional network.",
+      "34,537 字节压缩包包含推理代码和经训练的卷积神经网络，共 97,530 个参数。"
+    ],
+    "detail": [
+      "The archive size and SHA-256 match the release. We ran the released verifier on all 10,000 test images and matched 9,435 correct with ten views and 9,387 with one view. The byte count excludes the Python, NumPy and PyTorch runtimes.",
+      "已核对压缩包大小和 SHA-256。用作者的验证程序跑完 10,000 张测试图，十视图答对 9,435 张，单视图答对 9,387 张。字节数不含 Python、NumPy 和 PyTorch 运行环境。"
+    ],
+    "links": {
+      "X": "https://x.com/DimitrisPapail/status/2137613380735394068",
+      "Code": "https://github.com/anadim/cifaraki",
+      "Scores": "https://github.com/anadim/cifaraki/blob/fb75034fcbc4fad66bb4b0532ca3469a72dbb049/verify.py",
+      "Archive": "https://github.com/anadim/cifaraki/blob/fb75034fcbc4fad66bb4b0532ca3469a72dbb049/artifacts/cifar10_tiniest_34537.tar.gz"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The coding agents improved compression, architecture and training. Inference still uses neural convolutions.",
+        "编程智能体改进架构、训练和压缩，推理仍使用神经网络。"
+      ],
+      "source": "https://github.com/anadim/cifaraki#the-model-and-how-it-was-trained"
+    }
   }
 ]

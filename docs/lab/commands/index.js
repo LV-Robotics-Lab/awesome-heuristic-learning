@@ -47,12 +47,20 @@ export async function load({view,zh,signal,restart,seekTo}){
   const buttons=Array.from(box.querySelectorAll('.sc-sets button')).slice(0,2);
   const words=inputs.labels.map((_,j)=>{
     const b=document.createElement('button');b.textContent=name(j);b.lang=zh&&j>=10?'zh':'en';
-    b.onclick=()=>show(j,miss);q('.sc-wordset').append(b);return b;
+    b.onclick=()=>show(j,wantedSet);q('.sc-wordset').append(b);return b;
   });
-  let pcm,handle,request=0,s={};
+  let pcm,handle,request=0,s={},wantedIndex=i,wantedSet=miss;
+  const finish=q('.sc-note button');
+  function loading(busy){
+    box.setAttribute('aria-busy',busy);
+    finish.disabled=busy;
+    finish.textContent=busy?t('Loading…','载入中…'):t('Finish','算到最后');
+  }
   function clear(){audio.pause();if(handle)URL.revokeObjectURL(handle);handle=null}
   function update(data,index,set,caption,title,local=false){
     pcm=decode(data);clear();i=index;miss=set;
+    wantedIndex=i;wantedSet=miss;
+    loading(false);
     label.textContent=caption;label.title=title;
     audio.src=handle=URL.createObjectURL(new Blob([data],{type:'audio/wav'}));
     audio.ariaLabel=caption;
@@ -63,13 +71,24 @@ export async function load({view,zh,signal,restart,seekTo}){
   }
   async function show(index,set){
     const token=++request;
+    wantedIndex=index;wantedSet=set;
+    loading(true);audio.pause();
     const example=inputs.examples[index+(set?12:0)];
-    const res=await fetch(new URL(inputs.labels[index]+(set?'-miss':'')+'.wav',import.meta.url),{signal});
-    const data=await verified(await res.arrayBuffer(),example.sha);
-    if(signal.aborted||request!==token)return;
-    update(data,index,set,index===11?example.file.split('/')[0]:name(index),example.file);
+    try{
+      const res=await fetch(new URL(inputs.labels[index]+(set?'-miss':'')+'.wav',import.meta.url),{signal});
+      if(!res.ok)throw Error('WAV '+res.status);
+      const data=await verified(await res.arrayBuffer(),example.sha);
+      if(signal.aborted||request!==token)return;
+      update(data,index,set,index===11?example.file.split('/')[0]:name(index),example.file);
+    }catch(error){
+      if(signal.aborted||request!==token)return;
+      if(!pcm)throw error;
+      loading(false);
+      wantedIndex=i;wantedSet=miss;
+      finish.textContent=t('Clip unavailable','录音加载失败');
+    }
   }
-  buttons.forEach((b,k)=>b.onclick=()=>show(Math.max(i,0),!!k));
+  buttons.forEach((b,k)=>b.onclick=()=>show(Math.max(wantedIndex,0),!!k));
   q('.sc-upload').onclick=()=>q('input').click();
   q('input').onchange=async ev=>{
     const f=ev.target.files[0];if(!f)return;
@@ -80,7 +99,7 @@ export async function load({view,zh,signal,restart,seekTo}){
       if(signal.aborted||token!==request)return;
       update(data,-1,false,t('My WAV','我的录音'),f.name,true);
       q('.sc-upload').textContent=t('Open WAV','选择 WAV');
-    }catch{q('.sc-upload').textContent=t('Use mono PCM16 · 16 kHz','需 16 kHz 单声道 PCM16')}
+    }catch{if(token!==request||signal.aborted)return;loading(false);wantedIndex=i;wantedSet=miss;q('.sc-upload').textContent=t('Use mono PCM16 · 16 kHz','需 16 kHz 单声道 PCM16')}
   };
   q('.sc-note button').onclick=()=>{task.reset();seekTo(()=>false)};
   const note=t('Keep the first second of 16 kHz mono PCM16. Local files stay on this device.','取 16 kHz 单声道 PCM16 的第一秒。自选文件留在本机。');

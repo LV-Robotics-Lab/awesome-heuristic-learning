@@ -40,11 +40,11 @@ def generate():
         scope=e['scope']
         assert scope['kind'] in readme.SCOPES and len(scope['why'])==2, e['id']
         assert all(scope['why']) and scope['source'].startswith('https://'), e['id']
-    bundle = {'entries': entries, 'related':related, 'media':media, 'samples':samples, 'scopes':readme.SCOPES}
+    bundle = {'pixel':load('pixel'), 'entries': entries, 'related':related, 'media':media, 'samples':samples, 'scopes':readme.SCOPES}
     # Embed the download so it works from file URLs and static hosts alike.
     bundle['markdown'] = []
     for i, name in enumerate(('README.md', 'README.zh-CN.md')):
-        content = readme.render(entries, media, load('results'), i)
+        content = readme.render(entries, media, load('results'), i, related)
         (ROOT / name).write_text(content, encoding='utf-8')
         bundle['markdown'].append(content)
     font = base64.b64encode((DOCS/'assets/Geist.woff2').read_bytes()).decode()

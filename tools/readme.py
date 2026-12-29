@@ -5,6 +5,7 @@ SUGGEST = ROOT_URL + '/issues/new?template=suggest.yml'
 SCOPES = {
     'named': ('Author calls it HL', '作者称为 HL'),
     'loop': ('Similar process', '机制相近'),
+    'imitation': ('Learned from demonstrations', '示范学习'),
     'search': ('Rule search', '规则搜索'),
     'model': ('Prediction model', '预测模型'),
     'benchmark': ('Evaluation only', '评测基准'),
@@ -26,6 +27,7 @@ LABELS = {
     'Prompt': '提示词', 'Other tasks': '其他任务', 'Project': '项目页', 'Paper': '论文',
     'Optimizer': '优化器', 'Full text': '全文', 'Demo': '演示',
     'Protocol':'实验设置', 'Report':'实验分析', 'History':'迭代记录',
+    'Tykoo · Commentary':'Tykoo · 观点整理','Challenge':'原挑战','Archive':'压缩包',
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
@@ -97,8 +99,8 @@ def bullet(e, site, lang):
         refs.append(link(('Run','运行')[lang],site+'#'+key))
     if key=='pen':
         refs.append(link(('48 starting ticks','48 个起点对照')[lang],site+'essay/#phase-sweep'))
-    if e.get('media') or e.get('films'):
-        kind = ('Plot','原图') if key=='tanks' else (('GIF','动图') if all(f['kind']=='gif' for f in e.get('films',[])) and not e.get('media') else ('Video','原视频'))
+    if e.get('media') or e.get('films') or key=='pixel':
+        kind = ('Plot','原图') if key=='tanks' else (('GIF','动图') if e.get('films') and all(f['kind']=='gif' for f in e.get('films',[])) and not e.get('media') else ('Video','原视频'))
         refs.append(link(kind[lang],site+('#notes-' if key in RUNNABLE else '#')+key))
     for label, address in links.items():
         if key=='mnist' and label.endswith(' B'):
@@ -118,6 +120,8 @@ def scope_guide(lang):
                   '作者用这个词描述该实验或项目，各项公开证据详略不同。'),
         'loop': ('A coding agent tests a decision rule on a task and revises the rule using the results. We use this label when the authors use other terms.',
                  '编程智能体根据任务反馈修改决策程序，再次执行验证。作者使用其他术语时，本站按这个过程归类。'),
+        'imitation': ('A coding agent fits a policy to demonstrations. Validation rollouts select a program.',
+                      '编程智能体从示范中拟合策略，通过验证试验选出程序。'),
         'search': ('An optimizer tests changes to a rule against a training score. The published procedure can run without a coding agent.',
                    '优化器根据训练得分筛选修改后的规则，公开过程可以独立于编程智能体运行。'),
         'model': ('A predictor estimates the effect of a supplied action. The pump example illustrates the distinction between prediction and control.',
@@ -132,7 +136,7 @@ def scope_guide(lang):
                      for kind,label in SCOPES.items())
 
 
-def render(entries,media,results,lang):
+def render(entries,media,results,lang,related=()):
     def t(en,cn):
         return (en,cn)[lang]
     site = SITE + ('?lang=zh' if lang else '')
@@ -181,8 +185,9 @@ def render(entries,media,results,lang):
             parts += ['\n'.join(rows),t('Our [JavaScript implementations](tools/compact/README.md) reproduced all five scores on the full test set. Jelly uses its own single-byte encoding and falls outside the Python rules.',
                                          '五个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。')]
     parts += [t('## Related sources','## 相关资料'),
-              t('The [related sources section]('+site+'#related) separates compressed networks and alternative tasks from the runnable collection. It includes the original [PicoTTS audio]('+site+'#pico) and [398-byte convolutional classifier]('+site+'#hotdog).',
-                '[对照资料]('+site+'#related)单独列出压缩神经网络与不同任务，含 [PicoTTS 的原始音频]('+site+'#pico)和 [398 字节卷积分类器]('+site+'#hotdog)。')]
+              t('These comparisons include compressed neural networks, different scoring rules and illustrative examples. Each link opens a source note with the available original media.',
+                '以下对照资料包括压缩神经网络、评分规则不同的任务和解释性案例。每个链接都可查看原始出处和已有的原始媒体。'),
+              ' · '.join(link(e['name'][lang],site+'#'+e['id']) for e in related)]
     parts += ['## '+t('Contributing','参与贡献'),
               t(f'Know a policy worth reading? [Suggest it]({SUGGEST}) with a primary source and a short explanation of the decision rule. See the [contribution guide](CONTRIBUTING.md) for pull requests.',
                 f'遇到了值得一读的策略？欢迎[推荐项目]({SUGGEST})，附上原始来源和一句决策机制说明。提交修改前请参阅[贡献指南](CONTRIBUTING.md)。')]

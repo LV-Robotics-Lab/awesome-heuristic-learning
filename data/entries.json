@@ -218,7 +218,8 @@
       "Essay": "https://trinkle23897.github.io/beating-neural-nets/#en",
       "中文": "https://trinkle23897.github.io/beating-neural-nets/#zh",
       "Code": "https://github.com/Trinkle23897/beating-neural-nets",
-      "X": "https://x.com/Trinkle23897/status/2136741783677829219"
+      "X": "https://x.com/Trinkle23897/status/2136741783677829219",
+      "Tykoo · Commentary": "https://x.com/tkchen/status/2137912324253982751"
     },
     "media": [
       "breakout"
@@ -1088,6 +1089,71 @@
         "A coding agent revised rules after failures in randomized simulations. The two letter tasks use wrist images to check grasps and can look again. The other three use one overhead photo and follow the resulting motion plan.",
         "编程智能体依据随机仿真的失败情况改写规则。两项字母任务使用腕部图像检查抓取，必要时重新观察。其余三项根据一张俯拍图规划后开环执行。"
       ]
+    }
+  },
+  {
+    "id": "pixel",
+    "category": "control",
+    "name": [
+      "Pixel Code Policy",
+      "Pixel Code Policy 像素策略"
+    ],
+    "author": "Hanxiao Jiang · Chenhao Hong et al.",
+    "year": 2026,
+    "summary": [
+      "A coding agent uses 50 demonstrations per task to fit robot motions and write visual rules. The deployed program takes camera images and runs without a neural network.",
+      "编程智能体根据每项任务的 50 条示范拟合运动、编写视觉规则。部署时程序读取相机图像，推理无需神经网络。"
+    ],
+    "detail": [
+      "Browse the authors’ robot recordings, simulated hands, drone races and RoboTwin trials. The published RoboTwin test logs contain 3,912 successes in 5,000 episodes (78.24%). The authors link 499 recordings from the first ten tests of each task. Each outcome shown here comes from their log. The empty-cup playlist starts at test 2.",
+      "可查看作者的真机录像、仿真灵巧手、无人机竞速和 RoboTwin 测试。按作者测试记录汇总，5,000 个回合中成功 3,912 次（78.24%）。官网从每项前十次测试中列出 499 段录像，成功和失败标签均来自该记录。放空杯任务从测试 2 开始。"
+    ],
+    "links": {
+      "Project": "https://jianghanxiao.github.io/pixel-code-policy/",
+      "Folding towels": "https://x.com/sambhavgupta159/status/2135542016645931126",
+      "Code": "https://github.com/Jianghanxiao/PixelCodePolicy",
+      "Paper": "https://arxiv.org/abs/2611.40331",
+      "RoboTwin": "https://jianghanxiao.github.io/pixel-code-policy/robotwin/index.html",
+      "Protocol": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f#4-pick-the-best-of-the-three-with-validation-rollouts"
+    },
+    "scope": {
+      "kind": "imitation",
+      "why": [
+        "The agent checks its fit on held-out demonstrations. Validation trials then select one of three programs. The chosen program stays fixed during the final test.",
+        "智能体先在留出的示范上检查视觉与运动拟合。再用验证试验从三个候选程序中选一个，最终测试时保持程序不变。"
+      ],
+      "source": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f#4-pick-the-best-of-the-three-with-validation-rollouts"
+    },
+    "release": "5ff98aa107f3326cef1c5fc96ab97d45a1784c9f"
+  },
+  {
+    "id": "deng",
+    "category": "control",
+    "name": [
+      "Five tasks · Jiaxin Deng",
+      "五项桌面任务 · Jiaxin Deng"
+    ],
+    "author": "Jiaxin Deng",
+    "year": 2026,
+    "summary": [
+      "A 12 kB program tackles letter placement, disturbance recovery, a cube, a marker and earbuds in a simplified MuJoCo setup.",
+      "12 kB 程序在简化的 MuJoCo 自建环境中完成字母摆放、扰动恢复、转魔方、插笔和耳机入盒。"
+    ],
+    "detail": [
+      "The author reports tuning on seeds 0–199, then freezing the policy and testing 500 new seeds per task. Reported success is 100%, 99.2%, 99.8%, 100% and 100% in that order. We have the original clip and author’s description. A matching public implementation remains unconfirmed.",
+      "作者称在种子 0–199 上调试，冻结后每项用 500 个新种子测试。五项依次报告 100%、99.2%、99.8%、100% 和 100%。此处保留原片和作者说明，对应的公开实现尚未核实。"
+    ],
+    "links": {
+      "X": "https://x.com/Luckystrik59211/status/2137864788151808078",
+      "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "Deng attributes the policy to a coding agent and calls the process heuristic learning. This simulation has its own task definitions and success checks.",
+        "作者明确称为启发式学习，说明了编程智能体和留出测试。各场景及判定标准由该实验独立定义。"
+      ],
+      "source": "https://x.com/Luckystrik59211/status/2137864788151808078"
     }
   }
 ]

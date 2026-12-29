@@ -23,6 +23,7 @@
 
 - **[作者称为 HL](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&scope=named#collection)** — 作者用这个词描述该实验或项目，各项公开证据详略不同。
 - **[机制相近](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&scope=loop#collection)** — 编程智能体根据任务反馈修改决策程序，再次执行验证。作者使用其他术语时，本站按这个过程归类。
+- **[示范学习](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&scope=imitation#collection)** — 编程智能体从示范中拟合策略，通过验证试验选出程序。
 - **[规则搜索](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&scope=search#collection)** — 优化器根据训练得分筛选修改后的规则，公开过程可以独立于编程智能体运行。
 - **[预测模型](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&scope=model#collection)** — 预测器估计给定动作的后果。水箱展示了预测水位和控制水泵的区别。
 - **[评测基准](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&scope=benchmark#collection)** — 基准能评测策略，每份提交是怎样得到的需要单独核实。
@@ -34,7 +35,7 @@
 
 ## 从这里读起
 
-- **[Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/#zh)** – Jiayi Weng 用转笔、图像识别和围棋展示编程智能体如何根据轨迹、错误和胜率修改程序。 <sub>2026</sub> · [作者称为 HL](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-bnn) · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#bnn) · [原文](https://trinkle23897.github.io/beating-neural-nets/#en) · [代码](https://github.com/Trinkle23897/beating-neural-nets) · [原帖](https://x.com/Trinkle23897/status/2136741783677829219)
+- **[Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/#zh)** – Jiayi Weng 用转笔、图像识别和围棋展示编程智能体如何根据轨迹、错误和胜率修改程序。 <sub>2026</sub> · [作者称为 HL](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-bnn) · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#bnn) · [原文](https://trinkle23897.github.io/beating-neural-nets/#en) · [代码](https://github.com/Trinkle23897/beating-neural-nets) · [原帖](https://x.com/Trinkle23897/status/2136741783677829219) · [Tykoo · 观点整理](https://x.com/tkchen/status/2137912324253982751)
 - **[Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/)** – 跟着打砖块控制器逐次修改规则，看它如何打破球路循环，最终拿到满分。 <sub>Jiayi Weng · 2026</sub> · [作者称为 HL](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-lbg) · [代码](https://github.com/Trinkle23897/learning-beyond-gradients)
 
 ## 机器人控制
@@ -52,6 +53,8 @@
 - **[LOGIC](https://arxiv.org/abs/2612.30258)** – 智能体把操作任务的几何假设写成程序。一次失败的执行也可能促使它修改假设本身。 <sub>Duan et al. · 2026</sub> · [机制相近](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-logic)
 - **[不足 1 KB 的驾驶策略](https://github.com/ziangit/beating-driving-nns-with-1kb)** – 在发卡弯上，另一段路面会干扰转向。可以比较从像素均值改成追踪连通路面的过程。 <sub>ziangit · 2026</sub> · [作者称为 HL](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-drive) · [迭代记录](https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/results/hl_iterations.json) · [策略](https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/policies/carracing.py)
 - **[myjepa · RGB 视觉操作](https://github.com/HaochenZhao/myjepa)** – 双臂排列字母、转动魔方的一层、插入白板笔、将耳机收入盒内。第五项在摆放中途推开字母，考察恢复能力。 <sub>Haochen Zhao · 2026</sub> · [机制相近](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-myjepa) · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#myjepa) · [策略](https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/rgb/policy.py) · [视觉](https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/rgb/vision.py) · [标定](https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/rgb/calibration.py) · [评测](https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/reports/rgb/rgb-test-1798549088498491896/summary.json) · [原帖](https://x.com/zhao_vector/status/2137904726234841173)
+- **[Pixel Code Policy 像素策略](https://github.com/Jianghanxiao/PixelCodePolicy)** – 编程智能体根据每项任务的 50 条示范拟合运动、编写视觉规则。部署时程序读取相机图像，推理无需神经网络。 <sub>Hanxiao Jiang · Chenhao Hong et al. · 2026</sub> · [示范学习](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pixel) · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pixel) · [项目页](https://jianghanxiao.github.io/pixel-code-policy/) · [Folding towels](https://x.com/sambhavgupta159/status/2135542016645931126) · [论文](https://arxiv.org/abs/2611.40331) · [RoboTwin](https://jianghanxiao.github.io/pixel-code-policy/robotwin/index.html) · [实验设置](https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f#4-pick-the-best-of-the-three-with-validation-rollouts)
+- **[五项桌面任务 · Jiaxin Deng](https://x.com/Luckystrik59211/status/2137864788151808078)** – 12 kB 程序在简化的 MuJoCo 自建环境中完成字母摆放、扰动恢复、转魔方、插笔和耳机入盒。 <sub>Jiaxin Deng · 2026</sub> · [作者称为 HL](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-deng) · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#deng) · [原挑战](https://x.com/Trinkle23897/status/2137792253796175998)
 
 两段灵巧手演示都在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。
 
@@ -102,7 +105,9 @@
 
 ## 相关资料
 
-[对照资料](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#related)单独列出压缩神经网络与不同任务，含 [PicoTTS 的原始音频](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pico)和 [398 字节卷积分类器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hotdog)。
+以下对照资料包括压缩神经网络、评分规则不同的任务和解释性案例。每个链接都可查看原始出处和已有的原始媒体。
+
+[life.zip](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#life) · [人脸识别短片](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#sakib) · [MNIST 代码高尔夫 · 993 字节](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#philleo) · [纯 Python 数字挑战](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#purepy) · [七段显示输出](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#segments) · [x86-64 数字挑战](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#machine) · [随机水平对照](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hash) · [计算机图形学示例](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#render) · [PicoTTS 语音合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pico) · [热狗图像分类](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hotdog) · [MNIST · Astra 与 λM](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#astra) · [Cifaraki · CIFAR-10](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cifaraki)
 
 ## 参与贡献
 
