@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {paintLink,poolSurface} from './envpool/stage.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const vec=(a)=>new T.Vector3(...a);
 const PI=Math.PI;
@@ -21,7 +22,7 @@ function modelMesh({v,f}){
   return g;
 }
 const finish=(color,metalness=.18,roughness=.5)=>new T.MeshStandardMaterial({color,metalness,roughness});
-function shapeOf(o,meshes,id){
+function shapeOf(o,meshes,id,scene){
   const [r,h,d]=o.size;
   let geo,mat;
   switch(o.type){
@@ -51,12 +52,7 @@ function shapeOf(o,meshes,id){
     mat.metalness=.05;mat.roughness=.68;
     obj.castShadow=!!o.body&&o.body!=='world'&&!o.body.startsWith('goal');obj.receiveShadow=true;
   }
-  if(id==='envpool'&&o.name==='cpole2')mat.color.set(0x88c7be);
-  if(id==='envpool'&&o.name==='cpole'){
-    // Visual pivot at the distal end of the lower link.
-    const pivot=new T.Mesh(new T.SphereGeometry(.069,24,16),finish(vermilion));
-    pivot.position.z=-h;obj.add(pivot);
-  }
+  if(id==='envpool')paintLink(obj,o,scene);
   if(id==='pen'&&o.type===5){
     // Paint bands only. Collision shape and mass come directly from the MJB.
     for(const end of [-1,1])for(const [offset,len,c] of [[.008,.016,end===1?0x28292e:0xfff7e0],[.018,.002,0xffebd1],[.022,.001,0xffebd1]]){
@@ -85,10 +81,11 @@ export function studio(view,id,initial){
   const cache=Object.fromEntries(Object.entries(initial.meshes).map(([k,v])=>[k,modelMesh(v)]));
   const objects=[];
   for(const s of initial.shapes){
-    const obj=shapeOf(s,cache,id);
+    const obj=shapeOf(s,cache,id,settings.scene);
     if(obj){objects.push([s.i,obj]);scene.add(obj)}
   }
-  if(id==='ant'||id==='envpool'){
+  const followFloor=poolSurface(settings.scene,scene,renderer);
+  if(id==='ant'||(id==='envpool'&&!['reach','swim'].includes(settings.scene))){
     const grid=new T.GridHelper(120,240,0x737875,0x424948);
     grid.rotation.x=PI/2;grid.position.z=-.002;scene.add(grid);
     scene.fog=new T.FogExp2(0x1a1d1c,.093);
@@ -159,6 +156,7 @@ export function studio(view,id,initial){
       controls.target.copy(target);camera.position.copy(eye.sub(target).multiplyScalar(scale).add(target));
     }
     if(settings.follow){
+      followFloor?.(xy);
       const target=vec(settings.target).add(new T.Vector3(xy[0],xy[1],0));
       camera.position.add(target.clone().sub(controls.target));controls.target.copy(target);
     }

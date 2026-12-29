@@ -1,0 +1,25 @@
+    def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
+        """Choose the shorter of the elbow-up and elbow-down paths."""
+        shoulder, elbow = np.arctan2(obs[:, 2:4], obs[:, :2]).T
+        x, y, ds, de = obs[:, 4:8].T
+        # Links of 0.10 and 0.11 m, with a 3 radian elbow limit.
+        cosine = (x * x + y * y - 0.0221) / 0.022
+        bend = np.minimum(3, np.arccos(np.clip(cosine, -1, 1)))
+        offset = np.arctan2(0.11 * np.sin(bend), 0.1 + 0.11 * np.cos(bend))
+        heading = np.arctan2(y, x) - shoulder
+        up = (heading - offset + np.pi) % (2 * np.pi) - np.pi
+        down = (heading + offset + np.pi) % (2 * np.pi) - np.pi
+        positive = np.abs(up) - np.abs(down) < 1.71 * elbow
+        turn = np.where(positive, up, down)
+        fold = np.where(positive, bend, -bend) - elbow
+
+        # Use less torque on long moves and brake more firmly near the goal.
+        gain = (turn**2 + fold**2 + 0.0025) ** -0.3075
+        brake = np.sqrt(gain)
+        a = gain * (0.388 * turn + 0.085 * fold) - brake * (
+            0.0586 * ds + 0.0071 * de
+        )
+        b = gain * (0.325 * fold + 0.085 * turn) - brake * (
+            0.0533 * de + 0.0071 * ds
+        )
+        return np.clip(np.column_stack((a, b)), -1, 1)

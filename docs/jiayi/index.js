@@ -92,8 +92,15 @@ function controls(){
   ]);
   $('#controls').innerHTML=h('MuJoCo · EnvPool 1.4.0')+
     p(t('Each policy ran on seeds 60,040,000 to 60,040,255. An exact episode has the same unrounded return, step count and outcome. Displayed means are rounded. Click a task for the original control law.','每项用种子 60,040,000 至 60,040,255。只有未舍入的回报、步数和终止类型都相同，才计为完全一致。下表均值经舍入，点击任务可读原始控制律。'))+
-    p([src(t('Evaluator','评估程序'),'bnn','env/mujoco_eval.py'),src(t('Author episodes','作者逐局数据'),'bnn','results/mujoco-episodes.csv'),link(t('Local scores','本地结果'),docs.replace('README.md','mujoco.txt')),run(t('Run the double pendulum','运行双倒立摆'),'envpool')].join(' · '),'muted')+
-    table([t('Task','任务'),t('Published','原文均分'),t('Local','复测均分'),t('Exact episodes','精确一致')],rows,'numbers')+
+    p([src(t('Evaluator','评估程序'),'bnn','env/mujoco_eval.py'),src(t('Author episodes','作者逐局数据'),'bnn','results/mujoco-episodes.csv'),link(t('Local scores','本地结果'),docs.replace('README.md','mujoco.txt'))].join(' · '),'muted')+
+    p(t('Run a full episode','运行完整一局')+' · '+[
+      run(t('Double pendulum','双倒立摆'),'envpool'),
+      run(t('Single pendulum','单倒立摆'),'envpool','control=pole'),
+      run(t('Reach a target','机械臂触点'),'envpool','control=reach'),
+      run(t('Swim','游泳机器人'),'envpool','control=swim')
+    ].join(' · '))+
+    p(t('The table shows native EnvPool results on Apple silicon. In the browser, the double pendulum uses the normal draw order of libstdc++ for its initial velocities. All four tasks match the published returns, lengths and outcomes in Chrome 159 across 1,024 episodes.','表中是 Apple 芯片上直接运行 EnvPool 的结果。浏览器版双倒立摆按 libstdc++ 的正态采样次序生成初速度，Chrome 159 中四项共 1,024 局，未舍入的回报、步数和结果全部与原文一致。')+' '+link(t('Browser checks','浏览器复核'),docs.replace('/lbg/','/envpool/')),'note')+
+    table([t('Task','任务'),t('Published','原文均分'),t('Native','原生均分'),t('Native matches','原生一致局数')],rows,'numbers')+
     p(t('The separate five-start HalfCheetah comparison has no online planner. Both policies reproduced all five published returns.','另一个 HalfCheetah 对照不使用在线规划器。两个策略在相同的五个种子上均复现了所有原始回报。')+' '+src(t('Setup','设置'),'bnn','env/halfcheetah.py')+' · '+src(t('Returns','回报'),'bnn','results/halfcheetah.csv'),'note');
 }
 

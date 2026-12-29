@@ -281,3 +281,30 @@ body.big-lab{overflow:hidden}
   .pen-grip{top:55px;left:9px;font-size:11px}
   .pen-grip select{padding:5px 21px 5px 6px}
 }
+
+/* The scene picker keeps all Gym controls in one position in the rail. */
+.pool-scene{display:flex;align-items:center;min-width:0}
+.pool-scene>select{border:0;appearance:none;cursor:pointer;font:inherit;font-weight:550;letter-spacing:-.02em;color:inherit;background:transparent;padding:6px 24px 6px 0;border-radius:4px}
+.pool-scene>select:focus-visible{outline:2px solid var(--action)}
+.pool-scene>select optgroup{background:white;color:#1c201f}
+.pool-scene>svg{width:15px;margin-left:-20px;pointer-events:none}
+.stage-head:has(.pool-scene) .push{white-space:nowrap;padding:6px 10px;color:#e3e7e4}
+.pool-finish{position:absolute;bottom:65px;left:16px;background:#242927e8;color:#e9ede9;font-size:12px;padding:7px 11px;border-radius:7px;border:1px solid #4c5550}
+@container stage (max-width:530px){
+  .stage-head:has(.pool-scene){gap:8px;padding-inline:12px}
+  .stage-head:has(.pool-scene) .seed span{display:none}
+  .stage-head:has(.pool-scene) .seed{padding:5px 6px}
+  .stage-head:has(.pool-scene) .push{padding:6px 8px}
+  .pool-finish{bottom:61px;left:10px}
+}
+@container stage (max-width:465px){
+  .stage-head:has(.pool-scene):has(.push) .elapsed{position:absolute;right:9px;top:57px;background:#1b1f1cd9;padding:4px 6px;border-radius:4px}
+  .stage-head:has(.pool-scene) .push{margin-left:auto}
+}
+@container stage (max-width:380px){
+  .stage-head:has(.pool-scene){gap:6px;padding-inline:9px;font-size:12px}
+  .stage-head:has(.pool-scene) .elapsed{position:absolute;right:9px;top:57px;background:#1b1f1cd9;padding:4px 6px;border-radius:4px}
+  .stage-head:has(.pool-scene) .seed{margin-left:auto}
+  .stage-head:has(.pool-scene) .push{position:absolute;top:57px;left:10px;background:#353d3bea;padding:7px 10px}
+  .pool-finish{font-size:11px;padding:6px 9px}
+}

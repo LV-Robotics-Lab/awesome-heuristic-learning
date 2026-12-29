@@ -12,7 +12,8 @@ for (const name of ['ant', 'envpool']) {
   const {load} = await import(new URL(name + '/index.js', files));
   const nativeFetch = globalThis.fetch;
   globalThis.fetch = async url => {
-    assert.equal(url.href, new URL(name + '/scene.xml.txt', files).href);
+    const paths = ['scene.xml.txt',...(name==='envpool'?['double.json','double.py.txt']:[])];
+    assert(paths.some(path=>url.href===new URL(name+'/'+path, files).href));
     return new Response(await readFile(url));
   };
   const demo = await load({mj, zh: false}).finally(() => { globalThis.fetch = nativeFetch; });
@@ -37,7 +38,7 @@ for (const name of ['ant', 'envpool']) {
         }
         const result = iter.next();
         assert(result.done);
-        assert.equal(result.value, i === 299, name + ' step ' + i + ' ' + JSON.stringify(demo.readout()));
+        assert.equal(result.value, name === 'ant' && i === 299, name + ' step ' + i + ' ' + JSON.stringify(demo.readout()));
         assert(data.ctrl.every(c => Math.abs(c) <= 1));
         assert.equal(data.qfrc_applied[0], 0);
         minZ = Math.min(minZ, name === 'ant' ? data.qpos[2] : data.site_xpos[2]);

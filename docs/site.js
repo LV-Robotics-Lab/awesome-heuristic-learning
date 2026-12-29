@@ -41,7 +41,7 @@ const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const item=id=>entries.find(e=>e.id===id)||related.find(e=>e.id===id);
 const hasFilm=e=>e.id==='pixel'||e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>v.kind==='x'||v.kind==='video');
-const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,id==='go'?'go63':id);
+const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,id==='go'?'go63':id==='ant'?'envpool':id);
 const dlg=$('dialog');
 function drawWave(){
   const o=$('#wave');

@@ -12,7 +12,7 @@ The test run reached x = 28.50 m. The torso stayed at least 0.377 m above the pl
 
 The [EnvPool v1.4.0 feedback law](https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/mujoco/gym/heuristic.py#L143-L155) reconstructs both angles, combines six state components and clamps the cart motor command to [−1, 1]. The [browser implementation](../../docs/lab/envpool/index.js) uses the [original model](https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/third_party/mujoco_gym_xml_patches/inverted_double_pendulum_envpool.xml). It follows the [EnvPool environment](https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/mujoco/gym/inverted_double_pendulum.h) for observation clipping, five physics steps per action and termination when tip height drops to 1 m or below.
 
-The chosen starting position is [0.08 m, 0.095 rad, 0.085 rad]. The initial velocities are [0.06 m/s, 0.05 rad/s, −0.08 rad/s]. The Push control applies an external cart force for one 50 ms interval, alternating between +300 N and −300 N on successive pushes. During the unperturbed run the lowest tip height was 1.173 m. A second run with pushes at 5 and 10 seconds also stayed upright and finished with the cart 6 mm from the origin.
+The default start now uses seed 60040000. The [full check](../envpool/README.md) covers all 256 starts and 1,000 actions per episode. This shorter check looks at the first 15 seconds, first with no intervention and then with pushes at 5 and 10 seconds. Each push applies a force for one 50 ms interval, alternating between +300 N and −300 N. The minimum tip heights were 1.198 m and 1.193 m respectively.
 
 ## Reproduce the checks
 
@@ -31,6 +31,6 @@ git clone --depth 1 --branch v1.4.0 https://github.com/sail-sg/envpool.git
 python3 tools/ball/check_gym_numpy.py learning-beyond-gradients envpool
 ```
 
-Across 2,400 Ant actuator values and 600 cart motor values, the largest absolute error against Python with NumPy 2.5.5 was 1.11 × 10⁻¹⁶. This tests controller agreement on matching inputs. Different builds of the physics engine may still produce different state histories.
+Across 2,400 Ant actuator values and 600 cart motor values, the largest absolute error against Python with NumPy 2.5.5 was 1.39 × 10⁻¹⁶. This tests controller agreement on matching inputs. Different builds of the physics engine may still produce different state histories.
 
 Both source programs and scenes carry Apache 2.0 headers. The [Ant license](../../docs/lab/ant/LICENSE.txt) and [EnvPool license](../../docs/lab/envpool/LICENSE.txt) accompany the browser files.

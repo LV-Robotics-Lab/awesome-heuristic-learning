@@ -10,6 +10,5 @@ window.labCases = {
   commands:['Speech commands','语音口令','Speech Commands','562 B','commands'],
   classic:['Classic control','经典控制','Gymnasium','MountainCar-v0','classic'],
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
-  ant:['Ant gait','四足步态','MuJoCo Ant','Rhythmic gait','physics'],
-  envpool:['Double pendulum','双倒立摆','EnvPool','Double pendulum','physics'],
+  envpool:['MuJoCo','MuJoCo','MuJoCo','EnvPool 1.4','physics'],
 };

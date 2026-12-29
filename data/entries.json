@@ -486,8 +486,8 @@
     "author": "EnvPool",
     "year": 2026,
     "summary": [
-      "Task-specific policies for Atari and MuJoCo. Read the implementation next to returns from matched initial conditions on eleven MuJoCo tasks.",
-      "面向 Atari 和 MuJoCo 的分任务策略。可对照源码与 11 项 MuJoCo 任务在配对初始条件下的回报。"
+      "Run four MuJoCo controllers from the same 256 starts per task. The source index covers all eleven tasks and the Atari suite.",
+      "在线运行四种 MuJoCo 控制器，每种都能选择作者评测的 256 个起点。实验索引另列出全部 11 项任务和 Atari 套件。"
     ],
     "links": {
       "Control": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
@@ -498,8 +498,8 @@
       "kind": "named",
       "source": "https://trinkle23897.github.io/beating-neural-nets/#en",
       "why": [
-        "Weng describes a campaign of feedback-driven policy revisions. EnvPool distributes the resulting controllers. The browser steps a specific policy, and the source index links the remaining tasks.",
-        "Weng 记录了根据反馈迭代各项策略的实验，EnvPool 发布了所得控制器。网页逐步执行具体策略，实验索引链接到各任务的实现。"
+        "Weng describes a campaign of feedback-driven policy revisions. EnvPool distributes the resulting controllers. The browser runs Reacher, Swimmer and both pendulums with their original motor limits and time horizons.",
+        "Weng 记录了根据反馈迭代各项策略的实验，EnvPool 发布了所得控制器。浏览器按原始电机限制和时长运行触点、游泳和两种倒立摆策略。"
       ]
     }
   },

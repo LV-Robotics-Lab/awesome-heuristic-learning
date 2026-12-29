@@ -1,0 +1,24 @@
+    def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
+        """Adjust the first and last strokes of the 1,000-step swim."""
+        yaw, neck, tail, _, vy, spin = obs[:, :6].T
+        start = max(0, 1 - step / 36)
+        finish = max(0, (step - 964) / 36)
+        phase = (
+            2 * np.pi * step / 36.157 + 5.665 - 0.273 * start - 0.9391 * finish
+        )
+        # Lateral velocity times the kick. Counter yaw at the rear hinge.
+        front = (
+            0.5145 * np.sin(phase)
+            + 0.722 * vy
+            + 0.08811 * start
+            - 9.832 * finish
+        )
+        steering = 0.8926 * yaw - 0.5155 * spin - 0.5166 * neck - 2.492 * tail
+        rear = (
+            4.618 * np.sin(phase - 2.663)
+            + steering
+            + vy
+            + 0.9722 * start
+            - 1.802 * finish
+        )
+        return np.clip(np.column_stack((front, rear)), -1, 1)

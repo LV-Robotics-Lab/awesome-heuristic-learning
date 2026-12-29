@@ -1,0 +1,4 @@
+reach {"steps":12800,"actions":25600,"states":128000,"same":12799,"totals":255,"maxAction":4.348870439110919e-15,"maxObs":1.9634874238658173e-14,"maxReward":1.7763568394002505e-15,"maxScore":1.7763568394002505e-15}
+swim {"steps":256000,"actions":512000,"states":2048000,"same":256000,"totals":256,"maxAction":2.1393997684526767e-13,"maxObs":3.4186542485770133e-13,"maxReward":0,"maxScore":0}
+pole {"steps":256000,"actions":256000,"states":1024000,"same":256000,"totals":256,"maxAction":4.85722573273506e-17,"maxObs":8.326672684688674e-17,"maxReward":0,"maxScore":0}
+double {"steps":256000,"actions":256000,"states":2304000,"same":256000,"totals":256,"maxAction":4.9960036108132044e-15,"maxObs":1.84297022087776e-14,"maxReward":0,"maxScore":0}

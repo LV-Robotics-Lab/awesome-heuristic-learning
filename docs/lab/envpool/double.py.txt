@@ -1,0 +1,8 @@
+    def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
+        """Recover the two joint angles and apply upright feedback."""
+        lower, upper = np.arctan2(obs[:, 1:3], obs[:, 3:5]).T
+        speed, lower_rate, upper_rate = obs[:, 5:8].T
+        force = -(0.14356 * obs[:, 0] + 0.25291 * speed)
+        force -= 2.05959 * lower + 6.21395 * upper
+        force -= 0.92724 * lower_rate + 0.91623 * upper_rate
+        return np.clip(force[:, None], -1, 1)

@@ -1,0 +1,5 @@
+    def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
+        """Apply linear feedback about the upright equilibrium."""
+        x, angle, speed, spin = obs.T
+        force = 0.72 * x + 7 * angle + 0.96 * speed + 1.11 * spin
+        return np.clip(force[:, None], -3, 3)

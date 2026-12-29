@@ -1,10 +1,11 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
+import {sceneMenu} from './envpool/controls.js';
 import {Runner} from './runner.js';
 import {annotations} from './inspect.js?v=diameter';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
-const cases={...window.labCases,go:['19×19 Go','围棋','19×19 Go','6.2 starter','go']};
+const cases={...window.labCases,ant:['Ant gait','四足步态','MuJoCo Ant','Rhythmic gait','physics'],go:['19×19 Go','围棋','19×19 Go','6.2 starter','go']};
 function goSwitch(id){
   return '<div class="go-modes" role="group" aria-label="'+tr('Go program','围棋程序')+'">'+
     [['go63',tr('6.3 · Play','6.3 对弈')],['go',tr('6.2 · Self-play','6.2 自弈')]].map(([key,label])=>
@@ -112,6 +113,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
+    if(active==='envpool')for(const p of ['control','seed'])url.searchParams.delete(p);
     if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
     url.searchParams.delete('frame');
@@ -125,7 +127,7 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='go'?'go63':id);
+  markTab(id==='go'?'go63':id==='ant'?'envpool':id);
   // Interactive tasks that run in response to user input own their controls.
   if(moduleName==='match'){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
@@ -143,19 +145,19 @@ function choose(id,scroll=false,restore=null){
   }
   const source=window.catalog.entries.find(e=>e.id===id);
   const search=new URL(location.href).searchParams;
+  const pool=id==='envpool'||id==='ant'?sceneMenu(id,search,tr,svg):null;
   const options=id==='fivedemos'?tableOptions(search):undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
   const rawKind=options?.variant?tr('Base','底本'):['ant','envpool'].includes(id)?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
-    '<div class="bench"><div class="stage"><div class="stage-head"><strong>'+cfg[2]+'</strong>'+
+    '<div class="bench"><div class="stage"><div class="stage-head">'+(pool?.head||'<strong>'+cfg[2]+'</strong>')+
     (id==='pen'?'<label class="seed"><span>Seed</span> <select aria-label="Seed">'+Array.from({length:128},(_,i)=>'<option value="'+(845230+i)+'">'+(845230+i)+'</option>').join('')+'</select>'+svg('down')+'</label>'+
       '<div class="start-method" role="group" aria-label="'+tr('Choose the starting tick','选择起始拍')+'">'+
       '<button class="measured" aria-pressed="true">'+tr('Read pen once','观测一次')+'</button>'+
       '<button class="fixed" aria-pressed="false">'+tr('Fixed tick','固定起点')+'</button>'+
       '<label class="phase" hidden><select aria-label="'+tr('Fixed starting tick, 0 to 47','固定起始拍，0 到 47')+'">'+
       sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick&&grip==='standard'?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
-    (id==='envpool'?'<button class="push">'+tr('Push cart','推车')+'</button>':'')+
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
     (id==='go'?goSwitch(id):'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
@@ -163,6 +165,7 @@ function choose(id,scroll=false,restore=null){
       '<option value="standard">'+tr('16 mm · Original grip','16 mm · 原始抓握')+'</option>'+
       '<option value="wide">'+tr('17.6 mm · Original grip','17.6 mm · 原始抓握')+'</option>'+
       '<option value="adjusted">'+tr('17.6 mm · Adjusted grip','17.6 mm · 调整抓握')+'</option></select>'+svg('down')+'</label>':'')+
+    (id==='envpool'?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
     '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+cfg[3]+'</span>'+
@@ -186,7 +189,7 @@ function choose(id,scroll=false,restore=null){
     mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
     tanks:tr('The pump feeds the upper tank. The white rim follows the lower sensor. The orange ring shows the model’s prediction.','水泵向上水箱注水。下水箱的白色水位线表示传感器实测值，橙环表示预测值。'),
     ant:tr('The released rhythmic gait runs on its own here. The recorded video adds a planner.','此处运行公开的节律步态，作者的对照视频还使用了规划器。'),
-    envpool:tr('Push the cart to test the controller’s response to a disturbance.','给小车一个冲量，观察反馈控制如何响应。'),
+    envpool:pool?.note,
     go:tr('The 6.2 starter plays both sides until two passes. Squares mark empty points awarded at the end. White gets 7.5 points of komi.','6.2 首版轮流执黑白，连续两次停着后数子。终局小方块标明空点归属，白方加 7.5 目。'),
   };
   const how=q('.learned-how');
@@ -208,13 +211,14 @@ function choose(id,scroll=false,restore=null){
     },
     send(action){playing=false;clock=0;buttons();run(action)}
   });
-  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.home')];
+  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.pool-finish,.home')];
   const en=()=>{for(const el of actions)el.disabled=!ready};
   en();
   function buttons(){
     const done=last?.done;
     toggle.innerHTML=(playing&&!done?svg('pause'):svg('play'))+'<span>'+(done?tr('Replay','再来一次'):playing?tr('Pause','暂停'):tr('Run','运行'))+'</span>';
     step.disabled=!!done||!ready;
+    if(id==='envpool')q('.pool-finish').hidden=!!done;
     step.title=step.ariaLabel=tr('Advance one line','执行下一行');
     reset.title=reset.ariaLabel=tr('Reset experiment','重置实验');
     status.textContent=done?tr('Finished','已结束'):!playing?tr('Paused','已暂停'):slider.value==='trace'?tr('Line by line','逐行慢放'):tr('Running','运行中');
@@ -313,7 +317,7 @@ function choose(id,scroll=false,restore=null){
     if(mode!=='raw')explainCode(state,mode==='guide',selected);
     text(q('.elapsed'),state.time);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
-    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'?'Python':''):''):state.values[state.line]||'');
+    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'||id==='envpool'||id==='ant'?'Python':''):''):state.values[state.line]||'');
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
@@ -381,7 +385,7 @@ function choose(id,scroll=false,restore=null){
     if(restore){
       show(restore.mode);playing=restore.playing;slider.value=restore.speed;
       if(restore.selected>=0&&rows[restore.selected])lineFocus(restore.selected);
-      q('.pen-grip select')?.focus({preventScroll:true});
+      q('.pen-grip select,.pool-scene select')?.focus({preventScroll:true});
     }else if(params.get('view')==='guide')show('guide');
     else if(id===firstDemo&&ticket===1){
       const i=Number(params.get('line'))-1;
@@ -391,8 +395,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js?v=diameter');
-      worker=new Worker(new URL('./worker.js?v=diameter',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=control');
+      worker=new Worker(new URL('./worker.js?v=control',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -410,7 +414,7 @@ function choose(id,scroll=false,restore=null){
           busy=false;paint(s);
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:id==='envpool'?{scene:pool.scene}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v=rig');
       if(ticket!==session)return;
@@ -482,7 +486,30 @@ function choose(id,scroll=false,restore=null){
     fixed.onclick=()=>{if(fixedTick===null)setStart(Number(phase.value));else phase.focus()};
     phase.onchange=()=>setStart(Number(phase.value));
   }
-  if(id==='envpool')q('.push').onclick=()=>{if(last?.done)run('reset');run('kick');playing=true;buttons()};
+  if(pool){
+    const picker=q('.pool-scene select'),seeds=q('.seed select');
+    if(pool.scene==='reach')slider.value='0.25';
+    picker.onchange=()=>{
+      const url=new URL(location.href),next=picker.value==='ant'?'ant':'envpool';
+      url.hash=next;
+      if(next==='ant'||picker.value==='double')url.searchParams.delete('control');
+      else url.searchParams.set('control',picker.value);
+      if(next==='ant')url.searchParams.delete('seed');
+      url.searchParams.delete('line');
+      history.replaceState(null,'',url);
+      const expanded=bench.classList.contains('expanded');
+      const speed=picker.value==='reach'?'0.25':pool.scene==='reach'?'1':slider.value;
+      active='';choose(next,false,{playing:last?.done?true:playing,mode,selected:-1,speed});
+      if(expanded)q('.enlarge').click();
+    };
+    if(seeds)seeds.onchange=()=>{
+      const url=new URL(location.href);url.searchParams.set('seed',seeds.value);
+      history.replaceState(null,'',url);
+      run('reset');playing=true;clock=0;buttons();
+    };
+    if(q('.push'))q('.push').onclick=()=>{if(last?.done)run('reset');run('kick');playing=true;buttons()};
+    if(q('.pool-finish'))q('.pool-finish').onclick=()=>{playing=false;run('finish');clock=0;buttons()};
+  }
   if(physics)q('.home').onclick=()=>stage?.home();
   q('.notes').onclick=()=>{
     window.dispatchEvent(new CustomEvent('notes',{detail:id}));
