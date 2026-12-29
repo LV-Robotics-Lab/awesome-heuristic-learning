@@ -48,7 +48,7 @@ function frame(extra={}){
   postMessage({...extra,...task.detail?.(),...runner.state(),...detail,pos,rot,xy:task.camera?.planar?[renderState.qpos[0],0]:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
 }
 async function start({id,zh,seed,fixed,options}){
-  const mod=await import('./'+id+'/index.js?v=joint');
+  const mod=await import('./'+id+'/index.js?v=editions');
   mj=await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   runner=new Runner(task);

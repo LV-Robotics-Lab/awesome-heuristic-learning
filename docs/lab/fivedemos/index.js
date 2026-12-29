@@ -1,6 +1,6 @@
 import {Table,unpack} from './world.js';
 import {episode} from './policy.js';
-import {trace} from './trace.js';
+import {trace} from './trace.js?v=editions';
 const root='https://github.com/YasinOlin/five-demos-mujoco/blob/443f7e3352bf3539ed4e2a0c7ee99a70fee92655/';
 const mm=x=>x.toFixed(2)+' mm',degrees=x=>Math.abs(x).toFixed(1)+'°';
 const poses={
@@ -16,7 +16,8 @@ async function get(name,signal){
 }
 export async function load({mj,zh,signal,options}){
   const {task,seed,revision}=options,t=(en,cn)=>zh?cn:en;
-  const base=revision==='first'?'first':'revised';
+  if(!['first','revised'].includes(revision))throw Error('Expected a published Five Demos revision');
+  const base=revision;
   const [spec,raw]=await Promise.all([get(task+'-'+seed+'.bin',signal),get(base+'.txt',signal)]);
   const table=new Table(mj,spec,revision),{lines,guide}=trace(table,t);
   const camera=structuredClone(poses[task]||poses.jepa);
@@ -50,7 +51,7 @@ export async function load({mj,zh,signal,options}){
       return {slides:table.slides.join(' · '),push:e&&table.data.time-e.start<.66?e.name:null,score:table.result};
     },
     compare(){
-      const versions=task==='pods'?['first','sample','slide','revised']:['first','revised'];
+      const versions=['first','revised'];
       return versions.map(key=>{
         const s=new Table(mj,spec,key);
         try{

@@ -1,4 +1,4 @@
-import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
+import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=editions';
 import {sceneMenu} from './envpool/controls.js?v=joint';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=texture';
@@ -181,7 +181,7 @@ function choose(id,scroll=false,restore=null){
   const pool=id==='envpool'||id==='ant'?sceneMenu(id,search,tr,svg):null;
   const options=id==='fivedemos'?tableOptions(search):undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
-  const rawKind=options?.variant?tr('Base','底本'):pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'?tr('Excerpt','原文节选'):tr('Original','原始代码');
+  const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head">'+(go?'':pool?.head||'<strong>'+cfg[2]+'</strong>')+
@@ -442,7 +442,7 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       const studio=import('./studio.js?v=stride');
-      worker=new Worker(new URL('./worker.js?v=joint',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=editions',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

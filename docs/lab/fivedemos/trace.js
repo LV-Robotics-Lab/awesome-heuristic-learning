@@ -11,8 +11,8 @@ export function trace({task,guard,samples:n,rev},t){
   let title,summary,check;
   if(task==='pods'){
     title=t('Why move an earbud away from the case?','为什么先把耳机推远？');
-    summary=t('A nearby earbud can put the palm in the path of the lid. Compare the two published versions and two controls on layout 376298603. The controls change sampling or add the distance check and slide. Reading more often also changes timing and noise draws.',
-      '耳机太靠近盒子时，手掌可能撞到盒盖。用布局 376298603 比较作者的首版、改版和两组额外对照。对照分别保留增加采样或距离检测与侧推。增加读取也会改变测量时刻与噪声序列。');
+    summary=t('A nearby earbud can put the palm in the path of the lid. On layout 376298603 the first program misses the right socket. The revision doubles the samples per reading and slides an earbud outward if it is within 91 mm of the case center.',
+      '耳机太靠近盒子时，手掌可能撞到盒盖。在布局 376298603 上，首版没有把右耳机放进槽里。改版将每次测量的采样数从 6 次增加到 12 次，耳机距盒中心小于 91 毫米时还会先往外推。');
     add(`p, _, a = see("case", n=${n})`,'p is the case center in millimeters. a is its yaw in radians. The sockets sit 15 mm to either side of p.','p 表示盒子中心，单位毫米。a 是平面朝向角，单位弧度。左右插槽各距中心 15 毫米。');
     if(guard){
       add('for k, s in [("L", -15), ("R", 15)]:','Look up each earbud k and its lateral socket offset s. Measure the distance from the case before trying a grasp.','k 是左右耳机，s 是槽位的左右偏移。抓之前测量耳机到盒子的距离。');
