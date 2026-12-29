@@ -1,0 +1,36 @@
+.tabletop .stage-head{gap:7px;padding-inline:12px}
+.tabletop .stage-head select{font:500 13px var(--sans,system-ui);background:#303532;border:1px solid #484e4a;border-radius:6px;color:#f6f7f4;padding:5px;min-width:0}
+.tabletop .stage-head select:focus-visible,.tabletop .viewport button:focus-visible{outline:2px solid #fb7140}
+.tabletop .measure{gap:15px;justify-content:space-between}
+.tabletop .measure>span{gap:6px}
+.tabletop .table-layout{font:12px var(--mono)}
+.table-actions{position:absolute;bottom:14px;left:14px;display:flex;gap:6px}
+.table-actions button,.table-status,.sheet-close{background:#1b201ff2;color:#eff4f0;border-radius:7px;border:1px solid #505955;padding:7px 11px;font-size:13px;font-weight:500}
+.table-status{position:absolute;left:14px;top:14px;color:#a8ecbd;pointer-events:none}
+.table-sheet{position:absolute;inset:0;background:#191c1af7;color:#f9f9f7;overflow:auto;padding:16px 21px;z-index:2}
+.table-sheet .sheet-close{float:right;padding:4px 8px;font-size:12px}
+.table-sheet h3{font-weight:550;font-size:15px;margin:3px 0 13px}
+.table-sheet table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.table-sheet th,.table-sheet td{padding:6px 0;border-bottom:1px solid #3d423d}
+.table-sheet th{font-size:12px;font-weight:500;color:#b8beba}
+.table-sheet :is(th,td):first-child{text-align:left}
+.table-sheet td button{color:#ffab8a;font-size:inherit}
+.tabletop .miss{color:#ffa283}
+.tabletop .pass{color:#98e5bc}
+.table-sheet p{font-size:12px;line-height:1.4;color:#c7ccc7;margin:10px 0 0}
+@media(min-width:821px){.tabletop:not(.expanded){--stage:clamp(360px,28vw,424px)}}
+@media(min-width:821px) and (max-width:975px),(max-width:485px){
+  .tabletop .stage-head{gap:4px;padding:0 6px}
+  .tabletop .stage-head select{font-size:11.5px;padding:5px 1px}
+  .tabletop .measure{justify-content:space-around;gap:4px;padding-inline:6px}
+  .tabletop .measure small,.tabletop .measure b{font-size:11px}
+  .tabletop .measure>span{gap:3px}
+  .tabletop .elapsed{font-size:10px}
+  .table-actions button,.table-status{padding:7px 9px;font-size:12px}
+  .table-sheet{padding:13px 10px}.table-sheet table{font-size:12px}
+}
+@media(max-width:415px){
+  .tabletop .stage-head select{flex-grow:1}
+  .tabletop .elapsed{position:absolute;right:10px;top:61px;background:#1b201fd9;border-radius:5px;padding:5px}
+  .tabletop .measure>span{flex-direction:column;align-items:center}
+}

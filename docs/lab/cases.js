@@ -2,6 +2,7 @@
 window.labCases = {
   pen: ['Pen spinning','转笔','Unitree Dex5-S','365 B','physics'],
   ball:['Sphere rotation','转球','BrainCo Revo3','103 B','physics'],
+  fivedemos:['Tabletop','桌面操作','MuJoCo','4,796 B','physics'],
   mnist:['MNIST','数字识别','MNIST','154 / 147 / 130 B','mnist'],
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
   breakout:['Breakout','打砖块','Breakout','EnvPool','paddle'],

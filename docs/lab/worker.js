@@ -1,13 +1,16 @@
-import init from './vendor/mujoco.js';
 import {Runner} from './runner.js';
 
 let runner, task, mj, renderState;
-async function loadPhysics(){
-  const r=await fetch(new URL('./vendor/mujoco.bin',import.meta.url));
+async function loadPhysics(id){
+  const table=id==='fivedemos';
+  const [{default:init},r]=await Promise.all([
+    table?import('./vendor/mj42/init.js'):import('./vendor/mujoco.js'),
+    fetch(new URL(table?'./vendor/mj42/mujoco.bin':'./vendor/mujoco.bin',import.meta.url))
+  ]);
   if(!r.ok)throw Error('MuJoCo HTTP '+r.status);
   const wasmBinary=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const module=await init({wasmBinary});
-  if(module.mj_versionString()!=='3.15.0')throw Error('Wrong MuJoCo build');
+  if(module.mj_versionString()!==(table?'4.2.0':'3.15.0'))throw Error('Wrong MuJoCo build');
   return module;
 }
 function geometries(model,id){
@@ -39,27 +42,34 @@ function frame(extra={}){
   const pos=Float32Array.from(renderState.geom_xpos),rot=Float32Array.from(renderState.geom_xmat);
   const detail=task.getObservation?{observation:task.getObservation(),phaseTick:task.startTick(),pose:task.poseIndex()}:
     task.waveState?{wave:task.waveState()}:{};
-  postMessage({...extra,...runner.state(),...detail,pos,rot,xy:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
+  postMessage({...extra,...task.detail?.(),...runner.state(),...detail,pos,rot,xy:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
 }
-async function start({id,zh,seed,fixed}){
+async function start({id,zh,seed,fixed,options}){
   const mod=await import('./'+id+'/index.js?v=weights');
-  mj=await loadPhysics();
-  task=await mod.load({mj,zh,signal:new AbortController().signal,id});
+  mj=await loadPhysics(id);
+  task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   runner=new Runner(task);
   if(id==='pen'){task.fixPhase(fixed);runner.reset(seed)}
   renderState=new mj.MjData(task.model);
   const {lines,raw,source,camera}=task;
   const constants=id==='pen'?{packed:task.packed,weights:task.weights}:{};
-  frame({start:true,reset:true,lines,raw,source,camera,...constants,...geometries(task.model,id)});
+  frame({start:true,reset:true,guide:task.guide,lines,raw,source,camera,...constants,...geometries(task.model,id)});
 }
 function fail(e){postMessage({error:String(e?.message||e)})}
 self.onmessage=({data:m})=>{
   try{
     if(m.action==='start')return start(m).catch(fail);
     if(m.action==='reset'){task.fixPhase?.(m.fixed);runner.reset(m.seed)}
-    if(m.action==='step')runner.step();
+    if(m.action==='compare')return postMessage({comparison:task.compare()});
+    if(m.action==='step')task.stepAction?task.stepAction(runner):runner.step();
+    if(m.action==='finish'){while(!runner.done)runner.step()}
     if(m.action==='kick')task.kick?.();
-    if(m.action==='advance')runner.advance(m.seconds,m.mode);
+    if(m.action==='advance'){
+      if(task.stepAction&&m.mode==='trace'){
+        runner.dwell+=m.seconds;
+        if(runner.dwell>=.7){runner.dwell=0;task.stepAction(runner)}
+      }else runner.advance(m.seconds,m.mode);
+    }
     frame({reset:m.action==='reset',trace:m.action==='reset'&&task.fixPhase?task.lines:undefined});
   }catch(e){fail(e)}
 };

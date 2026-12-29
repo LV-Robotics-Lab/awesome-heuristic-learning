@@ -1,3 +1,4 @@
+import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
 import {Runner} from './runner.js';
 import {annotations} from './inspect.js?v=scope';
 const sweep=window.penSweep;
@@ -12,6 +13,7 @@ const icons={
   expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',down:'m6 9 6 6 6-6',
   orbit:'M18.8 9.5C20 17 9 20 6 14.8S7 3 14 6c7 3 0 11-8 12-11 1 0-9 12-11 8-1 6 4 1 7',
   target:'M12 2v5m10 5h-5M12 22v-5M2 12h5M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0',
+  fivedemos:'M4 3h16M12 3v6M7 9h10l3 5-3 3M7 9l-3 5 3 3M9 15h6v6H9Z',
   pen:'m4 16 12-12 4 4-12 12-5 1ZM13 7l4 4M3 9c0-4 4-6 8-6M21 15c0 4-4 6-8 6',
   ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
@@ -108,6 +110,7 @@ function choose(id,scroll=false){
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
     url.searchParams.delete('frame');
+    if(active==='fivedemos')for(const key of ['task','revision','layout'])url.searchParams.delete(key);
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
   close();active=id;
@@ -131,7 +134,8 @@ function choose(id,scroll=false){
     return;
   }
   const source=window.catalog.entries.find(e=>e.id===id);
-  const rawKind=['dsp','sindy','pysr'].includes(id)?tr('Formula','公式'):['ant','envpool'].includes(id)?tr('Excerpt','原文节选'):tr('Original','原始代码');
+  const options=id==='fivedemos'?tableOptions(new URL(location.href).searchParams):undefined;
+  const rawKind=options?.variant?tr('Base','底本'):['dsp','sindy','pysr'].includes(id)?tr('Formula','公式'):['ant','envpool'].includes(id)?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head"><strong>'+cfg[2]+'</strong>'+
@@ -186,6 +190,14 @@ function choose(id,scroll=false){
       busy=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
   q('.original-link').href=source.links.Code||source.links.Notebook||source.links.Paper||Object.values(source.links)[0];
   const toggle=q('.toggle'),step=q('.step'),reset=q('.reset'),status=q('.runstate');
+  const table=options&&tableControls({panel,options,t:tr,
+    reload(){
+      const expanded=bench.classList.contains('expanded');
+      active='';choose(id);
+      if(expanded)q('.enlarge').click();
+    },
+    send(action){playing=false;clock=0;buttons();run(action)}
+  });
   const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.home')];
   const en=()=>{for(const el of actions)el.disabled=!ready};
   en();
@@ -291,13 +303,13 @@ function choose(id,scroll=false){
     if(mode!=='raw')explainCode(state,mode==='guide',selected);
     text(q('.elapsed'),state.time);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
-    text(q('.watch output'),mode==='raw'?(task.raw?(id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||moduleName==='paddle'?'Python':''):''):state.values[state.line]||'');
+    text(q('.watch output'),mode==='raw'?(task.raw?(id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'||moduleName==='paddle'?'Python':''):''):state.values[state.line]||'');
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
     const change=last?.done!==state.done;last=state;
     if(change)buttons();
-    if(physics)stage.pose(state);else task.draw();
+    if(physics){stage.pose(state);table?.paint(state)}else task.draw();
   }
   function show(which,keep=false){
     if(which==='raw')originals();
@@ -365,17 +377,18 @@ function choose(id,scroll=false){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js');
-      worker=new Worker(new URL('./worker.js?v=weights',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=table');
+      worker=new Worker(new URL('./worker.js?v=table',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
         try{
           if(s.error)return error(s.error);
+          if(s.comparison){busy=false;table.comparison(s.comparison);return}
           if(s.start){
             const {studio:build}=await studio;
             if(!alive)return;
-            stage=build(view,id,s);task=s;loaded();
+            stage=build(view,id,s);task=s;table?.mount();loaded();
           }
           if(s.trace&&task.lines[0]!==s.trace[0]){
             task.lines=s.trace;listing();
@@ -383,7 +396,7 @@ function choose(id,scroll=false){
           busy=false;paint(s);
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id,zh,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id,zh,options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v=weights');
       if(ticket!==session)return;
@@ -393,10 +406,11 @@ function choose(id,scroll=false){
     }
   }
   toggle.onclick=()=>{
+    table?.hide();
     if(last?.done){run('reset');playing=true}else playing=!playing;
     clock=0;buttons();
   };
-  step.onclick=()=>{playing=false;if(mode!=='trace')show('trace');run('step');buttons()};
+  step.onclick=()=>{table?.hide();playing=false;if(mode!=='trace')show('trace');run('step');buttons()};
   reset.onclick=()=>{run('reset');clock=0;buttons()};
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(id==='pen'){

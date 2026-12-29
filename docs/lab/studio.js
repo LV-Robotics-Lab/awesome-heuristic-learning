@@ -46,6 +46,11 @@ function shapeOf(o,meshes,id){
     default:return;
   }
   const obj=new T.Mesh(geo,mat);
+  if(id==='fivedemos'){
+    mat.color.setRGB(o.color[0],o.color[1],o.color[2],T.SRGBColorSpace);
+    mat.metalness=.05;mat.roughness=.68;
+    obj.castShadow=!!o.body&&o.body!=='world'&&!o.body.startsWith('goal');obj.receiveShadow=true;
+  }
   if(id==='envpool'&&o.name==='cpole2')mat.color.set(0x88c7be);
   if(id==='envpool'&&o.name==='cpole'){
     // Visual pivot at the distal end of the lower link.
@@ -87,10 +92,21 @@ export function studio(view,id,initial){
     grid.rotation.x=PI/2;grid.position.z=-.002;scene.add(grid);
     scene.fog=new T.FogExp2(0x1a1d1c,.093);
   }
+  if(id==='fivedemos'){
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+    const key=new T.DirectionalLight(0xfffaee,1.75);
+    key.position.set(-.25,-.36,.89);key.castShadow=true;
+    Object.assign(key.shadow.camera,{left:-.375,right:.375,top:.375,bottom:-.375,near:.04,far:1.7});
+    key.shadow.camera.updateProjectionMatrix();key.shadow.mapSize.set(1024,1024);
+    key.shadow.bias=-.00012;key.shadow.normalBias=.00055;scene.add(key);
+    scene.add(new T.HemisphereLight(0xeaf4ff,0xb4c6d4,1.32));
+    const rim=new T.DirectionalLight(0xe4f1ff,.74);rim.position.set(.3,.4,.3);scene.add(rim);
+  }else{
   scene.add(new T.HemisphereLight(0xf3f4ff,0xababaf,1.45));
   for(const [xyz,col,intensity] of [
     [[.15,-.7,1],0xfff6ed,2.4],[[-1,.5,.33],0xc9e3ff,2.0],[[.6,.8,.23],0xfff8ed,1.2],[[0,0,-1],0xb1c0d6,.55]]){
     const l=new T.DirectionalLight(col,intensity);l.position.copy(vec(xyz));scene.add(l);
+  }
   }
   let current=initial,manual=false,scale=1;
   const render=()=>renderer.render(scene,camera);
@@ -130,14 +146,14 @@ export function studio(view,id,initial){
     renderer.setPixelRatio(Math.min(2,devicePixelRatio));
     renderer.setSize(w,h,false);
     camera.aspect=w/h;camera.updateProjectionMatrix();
-    scale=Math.max(1,1.14/camera.aspect);
+    scale=Math.max(1,(settings.fit||1.14)/camera.aspect);
     pose(current);
   }
   const observer=new ResizeObserver(resize);observer.observe(view);
   resize();
   return {pose,home,destroy(){
     observer.disconnect();controls.dispose();scene.traverse(o=>{
-      o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();
+      o.shadow?.dispose();o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();
     });
     renderer.dispose();renderer.forceContextLoss();canvas.remove();
   }};
