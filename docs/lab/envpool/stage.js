@@ -1,6 +1,6 @@
 import * as T from '../vendor/three.module.min.js';
 
-import {track,runnerMaterial} from './track.js';
+import {track,runnerMaterial} from './track.js?v=stride';
 
 // These are visual materials. Only the source MJCF geoms interact with the solver.
 export function paintLink(obj,{name,body,size:[r,h]},scene){
@@ -11,6 +11,18 @@ export function paintLink(obj,{name,body,size:[r,h]},scene){
     return mesh;
   };
   if(scene==='humanoid'||scene==='stand')return runnerMaterial(obj,name,r,h,add);
+  if(scene==='cheetah'){
+    const fore=name.startsWith('f'),foot=name.endsWith('foot');
+    mat.color.set(foot?0x303c40:fore||name==='head'?0xff6929:0xe6ece9);
+    mat.roughness=.38;mat.metalness=.24;obj.castShadow=obj.receiveShadow=true;
+    // Collisions and link positions use the original eight capsules.
+    if(name==='torso'||name==='head'){
+      for(const sign of [-1,1])add(new T.CylinderGeometry(1.03*r,1.03*r,.023,32).rotateX(Math.PI/2),0x263135,sign*(h-.04));
+    }else{
+      add(new T.CylinderGeometry(1.025*r,1.025*r,.027,32).rotateX(Math.PI/2),foot?0xff7f4f:0x3b464c,-h+.045);
+    }
+    return;
+  }
   if(scene==='reach'){
     mat.color.set(({link0:0xe0e4df,link1:0xf0743d,root:0xa1adba,fingertip:0x4cdfd1,target:0xff6925})[name]||0x444d53);
     mat.roughness=.48;
@@ -93,7 +105,24 @@ function water(scene){
 }
 
 export function poolSurface(key,scene,renderer){
-  if(key==='humanoid'||key==='stand')return track(scene,renderer);
+  if(key==='humanoid'||key==='stand'||key==='cheetah')return track(scene,renderer);
   if(key==='reach')workSurface(scene,renderer);
   if(key==='swim')return water(scene);
+}
+
+// Hinge covers use the six exact joint anchors. They are display meshes only.
+export function axles(scene){
+  return Array.from({length:6},(_,i)=>{
+    const joint=new T.Group();
+    const radius=[.062,.051,.045][i%3];
+    function cap(r,h,color){
+      const drum=new T.Mesh(new T.CylinderGeometry(r,r,h,36),new T.MeshStandardMaterial({color,roughness:.38,metalness:.42}));
+      drum.castShadow=drum.receiveShadow=true;joint.add(drum);
+    }
+    cap(radius,.099,0x273238);
+    cap(radius*.72,.103,0xa6b3b4);
+    cap(radius*.57,.107,0x353e43);
+    cap(radius*.29,.109,i<3?0xf1f0e0:0xff783d);
+    scene.add(joint);return joint;
+  });
 }

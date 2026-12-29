@@ -42,10 +42,13 @@ function frame(extra={}){
   const pos=Float32Array.from(renderState.geom_xpos),rot=Float32Array.from(renderState.geom_xmat);
   const detail=task.getObservation?{observation:task.getObservation(),phaseTick:task.startTick(),pose:task.poseIndex()}:
     task.waveState?{wave:task.waveState()}:{};
-  postMessage({...extra,...task.detail?.(),...runner.state(),...detail,pos,rot,xy:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
+  // HalfCheetah's first three joints translate and rotate the root. The other
+  // six are hinges whose centres can be read directly from forward kinematics.
+  if(task.camera?.scene==='cheetah')detail.pivots=Float32Array.from(renderState.xanchor.subarray(9));
+  postMessage({...extra,...task.detail?.(),...runner.state(),...detail,pos,rot,xy:task.camera?.planar?[renderState.qpos[0],0]:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
 }
 async function start({id,zh,seed,fixed,options}){
-  const mod=await import('./'+id+'/index.js?v=stand');
+  const mod=await import('./'+id+'/index.js?v=stride');
   mj=await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   runner=new Runner(task);

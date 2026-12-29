@@ -39,21 +39,35 @@ export function track(scene,renderer){
   map.anisotropy=4;
   const lane=new T.Mesh(new T.PlaneGeometry(560,5),new T.MeshStandardMaterial({map,roughness:.93}));
   lane.position.set(190,0,-.0008);lane.receiveShadow=true;scene.add(lane);
-  // Distance signs are spaced every five metres, on both sides of the lane.
-  for(const dir of [-1,1]){
-    const markers=new T.Group();scene.add(markers);
-    for(let i=0;i<=32;i++){
-      const mark=document.createElement('canvas');mark.width=256;mark.height=96;
-      const ctx=mark.getContext('2d');
-      ctx.fillStyle='#d8e0d7';ctx.font='600 70px monospace';ctx.textBaseline='middle';ctx.textAlign='center';
-      ctx.fillText(i*5+' m',128,49);
-      const tex=new T.CanvasTexture(mark);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
-      const mesh=new T.Mesh(new T.PlaneGeometry(.74,.2775),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
-      mesh.position.set(i*5-.36,dir*1.56,.0001);mesh.rotation.z=dir>0?Math.PI:0;
-      markers.add(mesh);
-    }
+  // Recycle signs outside the camera view, keeping every visible metre tick
+  // stationary in world coordinates even on the long HalfCheetah course.
+  const signs=[];
+  for(let i=0;i<17;i++){
+    const mark=document.createElement('canvas');mark.width=256;mark.height=96;
+    const ctx=mark.getContext('2d');
+    ctx.fillStyle='#d8e0d7';ctx.font='600 70px monospace';ctx.textBaseline='middle';ctx.textAlign='center';
+    const map=new T.CanvasTexture(mark);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
+    const pair=[-1,1].map(dir=>{
+      const mesh=new T.Mesh(new T.PlaneGeometry(.74,.2775),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}));
+      mesh.position.set(0,dir*1.56,.0001);mesh.rotation.z=dir>0?Math.PI:0;
+      scene.add(mesh);return mesh;
+    });
+    signs.push({ctx,map,pair});
   }
+  let first;
   return ([x,y])=>{
+    lane.position.x=floor.position.x=100*Math.round(x/100);
+    const k=Math.floor(x/5)-8;
+    if(first!==k){
+      first=k;
+      for(let n=k;n<k+signs.length;n++){
+        const sign=signs[(n%signs.length+signs.length)%signs.length];
+        if(sign.index===n)continue;
+        sign.index=n;sign.ctx.clearRect(0,0,256,96);sign.ctx.fillText(n*5+' m',128,49);
+        sign.map.needsUpdate=true;
+        for(const m of sign.pair)m.position.x=n*5-.36;
+      }
+    }
     key.position.set(x+2,y-2,5);key.target.position.set(x,y,.83);
   };
 }

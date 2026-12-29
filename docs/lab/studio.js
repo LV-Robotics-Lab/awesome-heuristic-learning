@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {paintLink,poolSurface} from './envpool/stage.js?v=stand';
+import {paintLink,poolSurface,axles} from './envpool/stage.js?v=stride';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const vec=(a)=>new T.Vector3(...a);
 const PI=Math.PI;
@@ -84,8 +84,9 @@ export function studio(view,id,initial){
     const obj=shapeOf(s,cache,id,settings.scene);
     if(obj){objects.push([s.i,obj]);scene.add(obj)}
   }
+  const pivots=settings.scene==='cheetah'?axles(scene):null;
   let followFloor=poolSurface(settings.scene,scene,renderer);
-  if(id==='ant'||(id==='envpool'&&!['reach','swim','humanoid','stand'].includes(settings.scene))){
+  if(id==='ant'||(id==='envpool'&&!['reach','swim','humanoid','stand','cheetah'].includes(settings.scene))){
     const grid=new T.GridHelper(120,240,0x737875,0x424948);
     grid.rotation.x=PI/2;grid.position.z=-.002;scene.add(grid);
     // Ant crosses the original 120 m patch during a full episode.
@@ -120,6 +121,7 @@ export function studio(view,id,initial){
   function pose(frame){
     const {rot:R,pos:p,xy}=frame;
     current=frame;
+    if(pivots)for(let i=0;i<pivots.length;i++)pivots[i].position.fromArray(frame.pivots,3*i);
     for(const [i,obj] of objects){
       const a=i*9,b=i*3;
       obj.matrix.set(R[a],R[a+1],R[a+2],p[b],R[a+3],R[a+4],R[a+5],p[b+1],

@@ -496,8 +496,8 @@
     "author": "EnvPool",
     "year": 2026,
     "summary": [
-      "Run six MuJoCo controllers on the original 256 starts per task. The source index covers all eleven tasks and the Atari suite.",
-      "在线运行六种 MuJoCo 控制器，每种都能选择作者评测的 256 个起点。实验索引另列出全部 11 项任务和 Atari 套件。"
+      "Run six MuJoCo controllers on 256 starts each. In HalfCheetah, switch between two gaits on the same five starts and compare their returns.",
+      "在作者评测的 256 个起点上运行六种 MuJoCo 控制器。另有 HalfCheetah 的五个相同起点，可以切换两套步态并对比得分。"
     ],
     "links": {
       "Control": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",

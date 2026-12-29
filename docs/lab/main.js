@@ -1,5 +1,5 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
-import {sceneMenu} from './envpool/controls.js?v=stand';
+import {sceneMenu} from './envpool/controls.js?v=stride';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=texture';
 import {annotations} from './inspect.js?v=episode';
@@ -144,7 +144,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
-    if(active==='envpool'||active==='ant')for(const p of ['control','seed','episode'])url.searchParams.delete(p);
+    if(active==='envpool'||active==='ant')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
     if(['go','go63'].includes(active)&&!['go','go63'].includes(id))url.searchParams.delete('player');
@@ -201,7 +201,7 @@ function choose(id,scroll=false,restore=null){
     (id==='envpool'?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
-    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(id==='ant'?(pool.scene==='gait'?tr('Gait','步态'):tr('96 plans','96 个方案')):cfg[3])+'</span>'+
+    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(id==='ant'?(pool.scene==='gait'?tr('Gait','步态'):tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
     '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="guide">'+tr('Explain','讲解')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
     '<div class="scrollcode"><div class="guide-text" hidden></div><div class="listing"></div><pre class="compact" hidden></pre></div>'+
     '<div class="watch"><span></span><output></output><button class="hint">'+tr('Select a line to explain','点击代码查看注释')+'</button></div></div>'+
@@ -365,7 +365,11 @@ function choose(id,scroll=false,restore=null){
         task.loadingSource=true;
         raw.prepend(tr('Checking the published source…','正在核对原始代码…')+'\n');
         original({...task.sourceSpec,signal}).then(bytes=>{
-          if(alive)task.raw=new TextDecoder().decode(bytes);
+          if(alive){
+            const sourceText=new TextDecoder().decode(bytes);
+            task.raw=task.sourceSpec.excerpt?
+              task.sourceSpec.excerpt.map(([a,b])=>sourceText.split('\n').slice(a-1,b).join('\n')).join('\n\n'):sourceText;
+          }
         }).catch(()=>{}).finally(()=>{if(alive){task.loadingSource=false;originals()}});
       }
     }
@@ -437,8 +441,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js?v=stand');
-      worker=new Worker(new URL('./worker.js?v=stand',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=stride');
+      worker=new Worker(new URL('./worker.js?v=stride',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -456,7 +460,7 @@ function choose(id,scroll=false,restore=null){
           busy=false;paint(s);
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'texture':id==='classic'?'contact':'elbow'));
       if(ticket!==session)return;
@@ -531,20 +535,25 @@ function choose(id,scroll=false,restore=null){
   if(pool){
     const picker=q('.pool-scene select'),seeds=q('.seed select');
     if(pool.scene==='reach')slider.value='0.25';
-    picker.onchange=()=>{
-      const url=new URL(location.href),next=['ant','gait'].includes(picker.value)?'ant':'envpool';
+    const policy=q('.pool-policy select');
+    function changePool(control,method){
+      const url=new URL(location.href),next=['ant','gait'].includes(control)?'ant':'envpool';
       url.hash=next;
-      if(picker.value==='ant'||picker.value==='double')url.searchParams.delete('control');
-      else url.searchParams.set('control',picker.value);
-      if(next==='ant')url.searchParams.delete('seed');
-      else url.searchParams.delete('episode');
+      if(control==='ant'||control==='double')url.searchParams.delete('control');
+      else url.searchParams.set('control',control);
+      if(control==='cheetah'&&method==='cpg')url.searchParams.set('policy','cpg');
+      else url.searchParams.delete('policy');
+      if(next==='ant'||(control==='cheetah')!==(pool.scene==='cheetah'))url.searchParams.delete('seed');
+      if(next!=='ant')url.searchParams.delete('episode');
       url.searchParams.delete('line');
       history.replaceState(null,'',url);
       const expanded=bench.classList.contains('expanded');
       const speed=picker.value==='reach'?'0.25':pool.scene==='reach'?'1':slider.value;
       active='';choose(next,false,{playing:last?.done?true:playing,mode,selected:-1,speed});
       if(expanded)q('.enlarge').click();
-    };
+    }
+    picker.onchange=()=>changePool(picker.value);
+    if(policy)policy.onchange=()=>changePool(id==='ant'?policy.value:picker.value,policy.value);
     if(seeds)seeds.onchange=()=>{
       const url=new URL(location.href);url.searchParams.set(id==='ant'?'episode':'seed',seeds.value);
       history.replaceState(null,'',url);

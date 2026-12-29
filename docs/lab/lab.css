@@ -308,3 +308,19 @@ body.big-lab{overflow:hidden}
   .stage-head:has(.pool-scene) .push{position:absolute;top:57px;left:10px;background:#353d3bea;padding:7px 10px}
   .pool-finish{font-size:11px;padding:6px 9px}
 }
+
+/* The policy and the start belong to the selected MuJoCo scene. */
+.pool-policy{display:flex;align-items:center;border-radius:6px;background:#303533;color:#e4e9e4;padding:4px 9px;font-size:12px}
+.pool-policy select{cursor:pointer;appearance:none;background:transparent;font:inherit;color:inherit;border:0;padding:1px 18px 1px 0}
+.pool-policy option{color:#1c201f;background:white}
+.pool-policy svg{width:13px;margin-left:-14px;pointer-events:none}
+.pool-policy:focus-within{outline:2px solid var(--action)}
+.stage-head:has(.pool-policy) .pool-scene select{width:125px}
+.stage-head:has(.pool-policy){gap:10px}
+@media(max-width:560px),(min-width:861px) and (max-width:1120px){
+  .stage-head:has(.pool-policy) .seed span{display:none}
+  .stage-head:has(.pool-policy){gap:6px;padding-inline:10px}
+  .stage-head:has(.pool-policy) .elapsed{position:absolute;right:9px;top:57px;background:#1b1f1cd9;padding:4px 6px;border-radius:4px}
+  .stage-head:has(.pool-policy) .pool-scene select{width:108px}
+  .stage-head:has(.pool-policy) .seed,.pool-policy{padding:5px 6px}
+}
