@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = await realpath(fileURLToPath(new URL('../docs/', import.meta.url)));
 const port = Number(process.argv[2] || 4176);
 const types = {'.bin':'application/octet-stream','.wasm':'application/wasm','.json':'application/json','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
-  '.woff2':'font/woff2','.svg':'image/svg+xml','.mp4':'video/mp4','.jpg':'image/jpeg',
+  '.woff2':'font/woff2','.svg':'image/svg+xml','.wav':'audio/wav','.mp4':'video/mp4','.jpg':'image/jpeg',
   '.png':'image/png','.gif':'image/gif','.txt':'text/plain; charset=utf-8'};
 createServer(async (req,res) => {
   const end = n => {res.writeHead(n); res.end()};

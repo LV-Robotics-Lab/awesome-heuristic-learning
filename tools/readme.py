@@ -5,6 +5,7 @@ SUGGEST = ROOT_URL + '/issues/new?template=suggest.yml'
 SCOPES = {
     'named': ('Author calls it HL', '作者称为 HL'),
     'loop': ('Similar process', '机制相近'),
+    'search': ('Rule search', '规则搜索'),
     'model': ('Prediction model', '预测模型'),
     'benchmark': ('Evaluation only', '评测基准'),
     'unknown': ('Policy only', '仅确认策略'),
@@ -12,7 +13,8 @@ SCOPES = {
 GROUPS = {
     'essays': ('Start here', '从这里读起'),
     'control': ('Robot control', '机器人控制'),
-    'recognition': ('Recognition', '图像识别'),
+    'recognition': ('Recognition', '识别'),
+    'generation': ('Generation', '生成'),
     'dynamics': ('Dynamics and control', '动力学与控制'),
     'games': ('Game playing', '游戏决策'),
     'discovery': ('Policy benchmarks', '策略评测'),
@@ -24,6 +26,7 @@ LABELS = {
     'Prompt': '提示词', 'Other tasks': '其他任务', 'Project': '项目页', 'Paper': '论文',
     'Optimizer': '优化器', 'Full text': '全文', 'Demo': '演示',
     'Protocol':'实验设置', 'Report':'实验分析', 'History':'迭代记录',
+    'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
 TITLES = {
@@ -35,12 +38,12 @@ TITLES = {
 CAPTIONS = {
     'pen': ('8 poses · 365 B', '8 个手势 · 365 B'),
     'ball': ('21 joints · 103 B', '21 个关节 · 103 B'),
-    'mnist': ('3 classifiers', '3 个分类器'),
+    'mnist': ('5 classifiers', '5 个分类器'),
     'tanks': ('80 B of weights', '80 B 参数'),
 }
-RUNNABLE = {'cifar100','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'langid','commands','cifar100','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
-           'dynamics':'Paper', 'control':'Code', 'games':'Code'}
+           'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code'}
 SHORT = {
     'pen': ('The pen’s height and direction at release set the starting tick of a 960 ms cycle. Eight hand poses then repeat.',
             '根据落笔时的高度和朝向选定起始拍，之后每 960 毫秒循环八个手势。'),
@@ -94,8 +97,8 @@ def bullet(e, site, lang):
         refs.append(link(('Run','运行')[lang],site+'#'+key))
     if key=='pen':
         refs.append(link(('48 starting ticks','48 个起点对照')[lang],site+'essay/#phase-sweep'))
-    if e.get('media'):
-        kind = ('Plot','原图') if key=='tanks' else ('Video','原视频')
+    if e.get('media') or e.get('films'):
+        kind = ('Plot','原图') if key=='tanks' else (('GIF','动图') if all(f['kind']=='gif' for f in e.get('films',[])) and not e.get('media') else ('Video','原视频'))
         refs.append(link(kind[lang],site+('#notes-' if key in RUNNABLE else '#')+key))
     for label, address in links.items():
         if key=='mnist' and label.endswith(' B'):
@@ -115,6 +118,8 @@ def scope_guide(lang):
                   '作者用这个词描述该实验或项目，各项公开证据详略不同。'),
         'loop': ('A coding agent tests a decision rule on a task and revises the rule using the results. We use this label when the authors use other terms.',
                  '编程智能体根据任务反馈修改决策程序，再次执行验证。作者使用其他术语时，本站按这个过程归类。'),
+        'search': ('An optimizer tests changes to a rule against a training score. The published procedure can run without a coding agent.',
+                   '优化器根据训练得分筛选修改后的规则，公开过程可以独立于编程智能体运行。'),
         'model': ('A predictor estimates the effect of a supplied action. The pump example illustrates the distinction between prediction and control.',
                   '预测器估计给定动作的后果。水箱展示了预测水位和控制水泵的区别。'),
         'benchmark': ('The benchmark evaluates policies. Each submission needs its own evidence for how it was developed.',
@@ -166,14 +171,18 @@ def render(entries,media,results,lang):
             scores = {r['source']:r for r in results['entries']}
             rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 原帖 | 作者 | 语言 | 测试准确率 |'),
                     '| --- | --- | --- | ---: |']
-            for ref in by_id['mnist']['media']:
-                url = media[ref]['source']
+            for name,url in by_id['mnist']['links'].items():
+                if not name.endswith(' B'):
+                    continue
                 score = scores[url]
-                author = {'SolsticeEm73365':'aiusecaneverything'}.get(score['name'],score['name'])
+                author = {'SolsticeEm73365':'aiusecaneverything', '_Wolfino':'Wolfino','ke_vgeniy':'Eugenio'}.get(score['name'],score['name'])
                 language = 'Python + NumPy' if score['language']=='NumPy' else score['language']
                 rows.append(f'| [{score["bytes"]} B]({url}) | {author} | {language} | {score["test"]/results["out_of"]["test"]:.2%} |')
-            parts += ['\n'.join(rows),t('Our [JavaScript implementations](tools/compact/README.md) reproduced all three scores on the full test set. Jelly uses its own single-byte encoding and falls outside the Python rules.',
-                                         '三个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。')]
+            parts += ['\n'.join(rows),t('Our [JavaScript implementations](tools/compact/README.md) reproduced all five scores on the full test set. Jelly uses its own single-byte encoding and falls outside the Python rules.',
+                                         '五个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。')]
+    parts += [t('## Related sources','## 相关资料'),
+              t('The [related sources section]('+site+'#related) separates compressed networks and alternative tasks from the runnable collection. It includes the original [PicoTTS audio]('+site+'#pico) and [398-byte convolutional classifier]('+site+'#hotdog).',
+                '[对照资料]('+site+'#related)单独列出压缩神经网络与不同任务，含 [PicoTTS 的原始音频]('+site+'#pico)和 [398 字节卷积分类器]('+site+'#hotdog)。')]
     parts += ['## '+t('Contributing','参与贡献'),
               t(f'Know a policy worth reading? [Suggest it]({SUGGEST}) with a primary source and a short explanation of the decision rule. See the [contribution guide](CONTRIBUTING.md) for pull requests.',
                 f'遇到了值得一读的策略？欢迎[推荐项目]({SUGGEST})，附上原始来源和一句决策机制说明。提交修改前请参阅[贡献指南](CONTRIBUTING.md)。')]

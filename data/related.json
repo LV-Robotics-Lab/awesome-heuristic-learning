@@ -1,0 +1,310 @@
+[
+  {
+    "id": "life",
+    "category": "recognition",
+    "name": [
+      "life.zip",
+      "life.zip"
+    ],
+    "author": "Weimin Wu · Yibo Wen et al.",
+    "year": 2026,
+    "summary": [
+      "The 114-byte claim and the repository describe different versions. This is a collection of compact predictors.",
+      "114 字节原帖和仓库对应不同版本。这组工作包含多个小型预测器。"
+    ],
+    "detail": [
+      "The early post describes a collection under 100 kB. The later README lists five programs totaling 196,766 bytes. We keep both posts with the same project and attribute the numbers to their authors.",
+      "早期原帖称整组程序小于 100 kB，后续 README 列出的五个程序共 196,766 字节。两条原帖归在同一项目，数字均为作者报告。"
+    ],
+    "links": {
+      "Code": "https://github.com/Open-SSI/life.zip",
+      "Essay": "https://weiminwu2000.github.io/blog/life-zip.html",
+      "Context": "https://x.com/yibo_02/status/2137397696864342398",
+      "Weimin Wu": "https://x.com/WeiminWu1199089/status/2137398308528070964",
+      "Yibo Wen": "https://x.com/yibo_02/status/2137397448003690606"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This source is included for comparison. It is outside the verified browser collection.",
+        "保留为对照资料，未纳入验证后的浏览器演示。"
+      ],
+      "source": "https://github.com/Open-SSI/life.zip"
+    }
+  },
+  {
+    "id": "sakib",
+    "category": "recognition",
+    "name": [
+      "Face recognition clip",
+      "人脸识别短片"
+    ],
+    "author": "Sakib",
+    "year": 2026,
+    "summary": [
+      "The post shows a result. The evaluation data, decision rule and training procedure remain undocumented.",
+      "原帖展示了效果，缺少评测数据、决策规则和训练过程。"
+    ],
+    "detail": null,
+    "links": {
+      "X": "https://x.com/zsakib_/status/2137584393896259898"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This source is included for comparison. It is outside the verified browser collection.",
+        "保留为对照资料，未纳入验证后的浏览器演示。"
+      ],
+      "source": "https://x.com/zsakib_/status/2137584393896259898"
+    }
+  },
+  {
+    "id": "philleo",
+    "category": "recognition",
+    "name": [
+      "MNIST golf · 993 B",
+      "MNIST 代码高尔夫 · 993 字节"
+    ],
+    "author": "jphilleo",
+    "year": 2026,
+    "summary": [
+      "The compressed Python entry includes a neural network. The author reports 99.25% accuracy.",
+      "压缩后的 Python 程序包含神经网络。作者报告准确率 99.25%。"
+    ],
+    "detail": null,
+    "links": {
+      "Code": "https://github.com/jphilleo/mnist-golf-1000/tree/b0f1844cb754f9d545d58212ddb498da7beac420"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This source is included for comparison. It is outside the verified browser collection.",
+        "保留为对照资料，未纳入验证后的浏览器演示。"
+      ],
+      "source": "https://github.com/jphilleo/mnist-golf-1000/tree/b0f1844cb754f9d545d58212ddb498da7beac420"
+    }
+  },
+  {
+    "id": "purepy",
+    "category": "recognition",
+    "name": [
+      "Pure Python digit challenge",
+      "纯 Python 数字挑战"
+    ],
+    "author": "Turbo Kowalski",
+    "year": 2026,
+    "summary": [
+      "This entry uses a different dependency budget. The screenshot alone leaves the exact test procedure unclear.",
+      "此版本另设依赖限制。单凭截图无法核实完整测试流程。"
+    ],
+    "detail": null,
+    "links": {
+      "X": "https://x.com/TurboKowalski/status/2137317432532312373"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This source is included for comparison. It is outside the verified browser collection.",
+        "保留为对照资料，未纳入验证后的浏览器演示。"
+      ],
+      "source": "https://x.com/TurboKowalski/status/2137317432532312373"
+    }
+  },
+  {
+    "id": "segments",
+    "category": "recognition",
+    "name": [
+      "Seven-segment output",
+      "七段显示输出"
+    ],
+    "author": "Tal Muskal",
+    "year": 2026,
+    "summary": [
+      "A new 24-byte readout builds on the frozen 57-byte key. The goal is to drive seven display segments.",
+      "固定 57 字节原始参数，另训练 24 字节用于驱动七段显示器。任务的输出已经改变。"
+    ],
+    "detail": null,
+    "links": {
+      "X": "https://x.com/tmuskal/status/2137352142776119404"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This source is included for comparison. It is outside the verified browser collection.",
+        "保留为对照资料，未纳入验证后的浏览器演示。"
+      ],
+      "source": "https://x.com/tmuskal/status/2137352142776119404"
+    }
+  },
+  {
+    "id": "machine",
+    "category": "recognition",
+    "name": [
+      "x86-64 digit challenge",
+      "x86-64 数字挑战"
+    ],
+    "author": "Peter Marreck",
+    "year": 2026,
+    "summary": [
+      "The author counts 153 bytes of machine code. That budget differs from the Python source limit, and the test result remains unverified here.",
+      "作者报告 153 字节机器码。计量口径与 Python 源码不同，成绩尚未独立复核。"
+    ],
+    "detail": null,
+    "links": {
+      "X": "https://x.com/pmarreck/status/2137345226050084890"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This source is included for comparison. It is outside the verified browser collection.",
+        "保留为对照资料，未纳入验证后的浏览器演示。"
+      ],
+      "source": "https://x.com/pmarreck/status/2137345226050084890"
+    }
+  },
+  {
+    "id": "hash",
+    "category": "recognition",
+    "name": [
+      "A chance baseline",
+      "随机水平对照"
+    ],
+    "author": "yihong0618",
+    "year": 2026,
+    "summary": [
+      "The joke assigns a digit by reducing a hash modulo ten. A balanced ten-class task gives a chance baseline around 10%. No parameters are learned.",
+      "这条玩笑用哈希值对十取余选数字。十类均衡任务的随机水平约为 10%，没有学习参数。"
+    ],
+    "detail": null,
+    "links": {
+      "X": "https://x.com/yihong0618/status/2137834397055508981"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This source is included for comparison. It is outside the verified browser collection.",
+        "保留为对照资料，未纳入验证后的浏览器演示。"
+      ],
+      "source": "https://x.com/yihong0618/status/2137834397055508981"
+    }
+  },
+  {
+    "id": "render",
+    "category": "generation",
+    "name": [
+      "Computer graphics examples",
+      "计算机图形学示例"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "The public renderer illustrates procedural graphics. Its source alone does not establish a task-driven cycle of policy improvement.",
+      "公开的渲染器展示程序绘图。现有证据不足以确认按任务反馈迭代策略的过程。"
+    ],
+    "detail": null,
+    "links": {
+      "Code": "https://github.com/Trinkle23897/Computational-Graphics-THU-2018",
+      "X": "https://x.com/Trinkle23897/status/2137579905693135005"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This source is included for comparison. It is outside the verified browser collection.",
+        "保留为对照资料，未纳入验证后的浏览器演示。"
+      ],
+      "source": "https://github.com/Trinkle23897/Computational-Graphics-THU-2018"
+    }
+  },
+  {
+    "id": "pico",
+    "category": "generation",
+    "name": [
+      "PicoTTS",
+      "PicoTTS 语音合成"
+    ],
+    "author": "Bojian Yin · @CastileYin",
+    "year": 2026,
+    "summary": [
+      "Two neural voices use different budgets. The earlier voice stores 687 bytes of data. The newer single file contains 10,176 bytes of Python and weights.",
+      "两代神经语音模型采用不同计量口径。旧版 687 字节只算语音数据，新版 10,176 字节包含 Python 程序和权重。"
+    ],
+    "detail": [
+      "The 687 bytes are 610 seed bytes and 77 bytes of scales, biases and header. The synthesis code is external. We verified both file sizes. The 10,176-byte script takes English phonemes and emits 24 kHz audio. The longer listening examples use a separate runtime and 9,944 bytes of weights. All recordings below come from the author.",
+      "旧版包括 610 字节种子和 77 字节缩放因子、偏置及文件头，合成程序另计。两个文件的大小已核对。10,176 字节版本输入英语音素，输出 24 kHz 音频。长录音采用另一套运行时和 9,944 字节权重。这里的录音均来自原作者。"
+    ],
+    "links": {
+      "Code": "https://github.com/byin-cwi/pico-tts-687",
+      "X": "https://x.com/CastileYin/status/2137859217197601148",
+      "687 B": "https://github.com/byin-cwi/pico-tts-687/tree/d512c7cd42459a43e01ce12ddee5745e445bb6f5/legacy-687",
+      "10,176 B": "https://github.com/byin-cwi/pico-tts-687/blob/d512c7cd42459a43e01ce12ddee5745e445bb6f5/picotts10k.py"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "Compact neural network. Kept here to compare how the byte budget is counted.",
+        "小型神经网络，保留作字节统计口径的对照。"
+      ],
+      "source": "https://github.com/byin-cwi/pico-tts-687"
+    }
+  },
+  {
+    "id": "hotdog",
+    "category": "recognition",
+    "name": [
+      "Hot dog classifier",
+      "热狗图像分类"
+    ],
+    "author": "Divam Gupta",
+    "year": 2026,
+    "summary": [
+      "The 398-byte Python classifier packs convolutional kernels into a byte string. It still runs a neural network.",
+      "398 字节的 Python 程序把卷积核压进字节串，推理时仍会运行神经网络。"
+    ],
+    "detail": [
+      "We counted 398 bytes in the posted code, including the embedded parameters. PyTorch provides convolution and max pooling. Each stage also applies a sine nonlinearity and a transpose. The author reports over 90% accuracy. The post omits the test split.",
+      "按原帖代码计数，包含参数共 398 字节。程序使用 PyTorch 的卷积和最大池化，各层还有正弦非线性及转置。作者报告准确率超过 90%，原帖没有给出测试划分。"
+    ],
+    "links": {
+      "X": "https://x.com/divamgupta/status/2137780964273316250"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "Compact neural network. Kept here to compare how the byte budget is counted.",
+        "小型神经网络，保留作字节统计口径的对照。"
+      ],
+      "source": "https://x.com/divamgupta/status/2137780964273316250"
+    }
+  },
+  {
+    "id": "astra",
+    "category": "recognition",
+    "name": [
+      "MNIST · Astra and λM",
+      "MNIST · Astra 与 λM"
+    ],
+    "author": "Prateek Joshi · csgbwk",
+    "year": 2026,
+    "summary": [
+      "Astra encodes a digit classifier in 32 bytes. Its 48-byte predecessor uses a language with a built-in digit operation. Both counts exclude the interpreter.",
+      "Astra 用 32 字节编码数字分类器，前作 λM 的 48 字节程序使用内置的数字识别指令。两个数字均不含解释器。"
+    ],
+    "detail": [
+      "The posted 32 bytes allocate one bit to an instruction, four to an alphabet rotation, sixteen to a seed and 235 to 42 weight choices. Joshi reports 95.18%. The λM author reports 95.35%. The Astra post does not supply all the interpreter operations needed for an independent test.",
+      "原帖给出的 32 字节由 1 位指令、4 位字母表旋转量、16 位种子和 235 位的 42 个权重选择组成。Joshi 报告 95.18%，λM 作者报告 95.35%。Astra 原帖尚缺独立测试需要的完整解释器运算。"
+    ],
+    "links": {
+      "32 B": "https://x.com/PrateekVJoshi/status/2137722802421842348",
+      "48 B": "https://x.com/csgbwk/status/2137662107156095231",
+      "λM": "https://github.com/Gabfuwak/lambda-m/tree/bb0a6a674c2f5fc9f206421bfd073004d4244909"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The language supplies part of the classifier. This changes what a byte measures relative to the NumPy challenge.",
+        "专用语言内置了分类逻辑，与 NumPy 组统计的内容不同。"
+      ],
+      "source": "https://github.com/Gabfuwak/lambda-m/tree/bb0a6a674c2f5fc9f206421bfd073004d4244909"
+    }
+  }
+]

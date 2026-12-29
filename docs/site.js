@@ -1,5 +1,5 @@
 'use strict'
-const {entries,media,samples,scopes}=window.catalog;
+const {entries,media,samples,scopes,related}=window.catalog;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
 let zh = params.get('lang')==='zh';
@@ -10,6 +10,7 @@ const meanings={
   all:['What changed after a trial? Open an entry to see the evidence.','一次实验后，什么发生了变化？打开条目可查看依据。'],
   named:['The authors use the term for this project or experiment.','作者在实验或项目中使用了 Heuristic Learning 一词。'],
   loop:['A coding agent tests a decision rule, revises it using task feedback and runs it again.','编程智能体根据任务反馈修改决策程序，再次执行验证。这里按过程归类。'],
+  search:['An optimizer tests and replaces parts of a rule using a training score.','优化器按训练得分比较、替换规则中的片段。'],
   model:['The input is a known pump command. The model predicts the sensor reading.','输入已知的水泵指令，模型预测传感器读数。'],
   benchmark:['A test for controllers. Each submission has its own development history.','基准评测控制器。各项提交的开发过程需要分别核实。'],
   unknown:['The final program is public. Its discovery process remains unclear.','可查到最终程序，发现过程尚未确认。']
@@ -25,8 +26,8 @@ function changeScope(value){
 $('#scope').onchange=ev=>changeScope(ev.target.value);
 
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
-const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
-const labels={Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文',Report:'实验分析',History:'迭代记录',Policy:'策略',Prompts:'提示词',Video:'视频',Protocol:'实验设置'};
+const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
+const labels={Calibration:'标定',Vision:'视觉',Refit:'权重拟合',Limits:'局限',Data:'数据',Usage:'用法',Comment:'相关讨论',Inspiration:'灵感来源',Context:'背景',Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文',Report:'实验分析',History:'迭代记录',Policy:'策略',Prompts:'提示词',Video:'视频',Protocol:'实验设置'};
 const paths={play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
 function localizedLink(url,label){
@@ -37,7 +38,8 @@ const external=(link,name)=>'<a target="_blank" rel="noopener noreferrer" href="
 const heading=e=>e.name[+zh];
 const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const item=id=>entries.find(e=>e.id===id);
+const item=id=>entries.find(e=>e.id===id)||related.find(e=>e.id===id);
+const hasFilm=e=>e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>v.kind==='x'||v.kind==='video');
 const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,id==='go'?'go63':id);
 const dlg=$('dialog');
 function drawWave(){
@@ -95,12 +97,19 @@ function renderList(){
   const visible=entries.filter(e=>{
     if(evidence!=='all'&&e.scope.kind!==evidence)return false;
     const line=[e.name,e.scope.why,scopes[e.scope.kind],e.category,groups[e.category],e.author,e.summary,e.year,e.size,e.label,e.detail,e.note,Object.keys(e.links)].flat().join(' ').toLowerCase();
-    return (category==='all'||e.category===category||(category==='live'&&live(e.id))||(category==='video'&&e.media?.some(k=>media[k].kind==='video')))&&terms.every(q=>line.includes(q));
+    return (category==='all'||e.category===category||(category==='live'&&live(e.id))||(category==='video'&&hasFilm(e)))&&terms.every(q=>line.includes(q));
   });
+  const more=related.filter(e=>evidence==='all'&&
+    (category==='all'||category===e.category||category==='video'&&hasFilm(e))&&
+    terms.every(q=>[e.name,e.author,e.summary,e.detail,e.category,groups[e.category]].flat().join(' ').toLowerCase().includes(q)));
+  $('#related').hidden=!more.length;
+  $('.related-count').textContent=more.length;
+  if(terms.some(Boolean))$('#related').open=more.length>0;
+  $('.related-items').innerHTML=more.map(e=>'<button data-open="'+e.id+'"><b>'+heading(e)+'</b><span>'+e.author+(hasFilm(e)?' · '+tr('Video','原视频'):'')+'</span><span>'+pick(e.summary)+'</span></button>').join('');
   $('#total').textContent=visible.length;
   $('#results').textContent=visible.length+tr(' entries',' 条结果');
   $('#list').innerHTML=visible.map(e=>{
-    const k=e.id==='tanks'?'chart':e.media?'play':e.category==='essays'?'book':'code';
+    const k=e.id==='tanks'?'chart':e.media||e.films?'play':e.category==='essays'?'book':'code';
     const [link,url]=Object.entries(e.links)[0];
     return '<article><button class="entry" data-open="'+e.id+'"><span class="row-icon">'+icon(k)+'</span>'+
       '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small><small class="scope-name" data-kind="'+e.scope.kind+'">'+pick(scopes[e.scope.kind])+'</small></span>'+
@@ -145,12 +154,44 @@ async function notebookPlot(source){
   return new Blob([Uint8Array.from(atob(png),s=>s.charCodeAt(0))],{type:'image/png'});
 }
 function clearPlayer(){
-  const video=$('#player video'), plot=$('#player .plot-view');
+  const video=$('#player video,#player audio'), plot=$('#player .plot-view');
   if(video){video.onerror=null;video.pause();video.removeAttribute('src');video.load()}
   if(plot?.href.startsWith('blob:'))URL.revokeObjectURL(plot.href);
 }
 function setPlayer(e,k,autoplay=true){
   clearPlayer();
+  if(k.startsWith('film-')){
+    const f=e.films[Number(k.slice(5))],stage=$('#player');
+    $$('.choices button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.media===k));
+    stage.replaceChildren();
+    const isX=f.kind==='x';
+    const el=document.createElement(isX?'iframe':f.kind==='gif'?'img':f.kind);
+    if(isX){
+      el.title=heading(e)+' · '+pick(f.label);
+      el.referrerPolicy='no-referrer';
+      el.allowFullscreen=true;
+      el.src='https://platform.twitter.com/embed/Tweet.html?dnt=true&lang='+tr('en','zh-cn')+'&id='+f.source.split('/').pop();
+    }else{
+      if(f.kind==='audio'){el.controls=true;el.preload='metadata';el.setAttribute('aria-label',pick(f.label))}
+      else if(f.kind==='video'){el.controls=true;el.playsInline=true;el.preload='metadata';el.muted=true}
+      else el.alt=heading(e)+' · '+pick(f.label);
+      el.onerror=()=>{
+        if(!el.isConnected)return;
+        el.remove();
+        const note=document.createElement('p');note.className='note';
+        note.textContent=tr('The embedded file did not load. Open the author’s source below.','嵌入文件加载失败，请从下方进入作者原始页面。');stage.prepend(note);
+      };
+      el.src=f.url;
+    }
+    stage.append(el);
+    const note=document.createElement('div');note.className='caption';
+    note.innerHTML='<span>'+(isX?tr('If X is blocked, open the original post.','若 X 嵌入受限，请打开原帖。'):pick(f.label))+'</span>'+
+      external(f.source,isX?tr('View on X ↗','原帖 ↗'):tr('Source ↗','出处 ↗'))+
+      (isX?'':external(f.url,tr('Original ↗','原文件 ↗')));
+    stage.append(note);
+    if(autoplay&&f.kind==='video')el.play().catch(()=>{});
+    return;
+  }
   const m=media[k], isClip=m.kind==='video', isPlot=m.kind==='plot', url=localMedia?'media/'+m.file:m.url;
   $$('.choices button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.media===k));
   const stage=$('#player');
@@ -231,6 +272,7 @@ function sampleGrid(){
   choose(12);
 }
 function why(e){
+  if(e.scope.kind==='reference')return '<div class="evidence"><h3>'+tr('Related source','相关资料')+'</h3><p>'+pick(e.scope.why)+'</p></div>';
   const evidence=e.scope;
   return '<div class="evidence"><h3>'+pick(scopes[evidence.kind])+'</h3>'+
     '<p>'+pick(evidence.why)+' '+external(evidence.source,tr('Evidence ↗','依据 ↗'))+'</p></div>';
@@ -249,13 +291,14 @@ function openItem(key,autoplay=true){
     '<p>'+tr('Live trace expands each decision into readable steps. Your browser runs JavaScript, with WebAssembly for MuJoCo physics and the final Go player. The source tab shows the original program, an excerpt or a formula.','逐行视图将每次决策展开为可读的步骤。浏览器运行 JavaScript，MuJoCo 物理仿真和围棋终版使用 WebAssembly。切换右侧标签可对照源码、节选或公式。')+'</p>'+
     '<div class="links">'+external('https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md',tr('Reproduction notes','复现说明'))+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
   } else {
-    const attached=e.media||[];
+    const attached=[...(e.media||[]),...(e.films||[]).map((_,i)=>'film-'+i)];
+    const filmLabel=k=>k.startsWith('film-')?pick(e.films[Number(k.slice(5))].label):mediaLabel(k);
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
       (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Play against the 6.3 final player','与 6.3 终版对弈')+'</button>':'')+
       (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Watch 6.2 play both sides','观看 6.2 自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
       why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
-      (attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+mediaLabel(k)+'</button>').join('')+'</div>':'')+
+      (attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+filmLabel(k)+'</button>').join('')+'</div>':'')+
       (attached.length?'<div id="player"></div>':'')+
       (e.metric?'<h3>'+pick(e.metric)+'</h3>':'')+'<p>'+pick(e.summary)+'</p>'+
       (e.detail?'<p>'+pick(e.detail)+'</p>':'')+(e.id==='mnist'?'<div id="examples"></div>':'')+
@@ -292,7 +335,7 @@ dlg.onclose=()=>{clearPlayer();$('#content').replaceChildren();document.body.cla
 $('#about').onclick=()=>openByClick('about');
 $('#search').oninput=renderList;
 document.addEventListener('keydown',ev=>{
-  if(ev.key==='/'&&!dlg.open&&document.activeElement!==$('#search')&&!ev.metaKey&&!ev.ctrlKey){
+  if(ev.key==='/'&&!dlg.open&&!ev.target.closest('textarea,input,select,[contenteditable]')&&!ev.metaKey&&!ev.ctrlKey){
     ev.preventDefault();$('#search').focus()
   }
 });
@@ -305,6 +348,7 @@ drawWave();render();
 function followFragment(){
   const id=location.hash.slice(1);
   if(live(id))return;
+  if(id==='related')$('#related').open=true;
   if(id.startsWith('notes-')&&item(id.slice(6))){
     previous=live(id.slice(6))?'#'+id.slice(6):'';
     openItem(id.slice(6),false);

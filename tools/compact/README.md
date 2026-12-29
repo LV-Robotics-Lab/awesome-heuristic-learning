@@ -18,12 +18,35 @@ The full test set contains 10,000 images. The browser gallery lets you draw a ne
 | [Miles Cranmer, 154 B](https://x.com/MilesCranmer/status/2137236204248764563) | Minimum score | 9,511 |
 | [aiusecaneverything, 147 B](https://x.com/SolsticeEm73365/status/2137307196853739661) | Minimum score | 9,526 |
 | [aiusecaneverything, 130 B](https://x.com/SolsticeEm73365/status/2137352725448818863) | Maximum score | 9,666 |
+| [Wolfino, 128 B](https://x.com/_Wolfino/status/2137360517400588661) | Maximum score | 9,666 |
+| [Eugenio, 96 B](https://x.com/ke_vgeniy/status/2137479075799208140) | Maximum score | 9,513 |
 
-In the [annotated trace](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?line=7#mnist), `key` is a byte string embedded in the classifier. The only per-example input is the 28 × 28 grayscale image. The 154 and 147 byte programs store 57 and 54 bytes respectively, including spaces. Each byte corresponds to one feature. Raising those bytes to powers 11 through 20 gives a row of weights per class. The smallest dot product wins. The 130 byte program instead uses 64 Jelly bytes and chooses the highest score. Its trace displays the byte string in hexadecimal so it can be copied without changing the encoding.
+In the [annotated trace](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?line=7#mnist), `key` is a byte string embedded in the classifier. The only per-example input is the 28 × 28 grayscale image. The 154 and 147 byte programs store 57 and 54 bytes respectively, including spaces. Each byte corresponds to one feature. Raising those bytes to powers 11 through 20 gives a row of weights per class. The smallest dot product wins. The three Jelly programs choose the highest score. Their traces display the byte string in hexadecimal so it can be copied without changing the encoding.
 
 The [NumPy calculations](../../docs/lab/mnist/engine.js) use first and second finite differences. A separable inverse discrete Fourier transform evaluates only the coordinates needed for the 57 or 54 features. Integer powers wrap to signed 64-bit values before scoring. See the [independent Python check](../MNIST.md).
 
-The [Jelly calculation](../../docs/lab/mnist/sine.js) uses row shifts, products of two-pixel differences and sine projections. Sixty-four code-page values determine the weights. The trace shows Python-style equivalents of those operations. Size here uses Jelly’s single-byte code page. The full-test result is for the JavaScript implementation. It matches the aggregate [reported Jelly score](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json). The [benchmark’s reference implementation](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/engine.js) documents the handling of unequal-length arrays and the projection order.
+The [Jelly calculation](../../docs/lab/mnist/sine.js) uses products of two-pixel differences and sine projections. The 130 and 128 byte programs align the rows and use 64 parameter bytes. The 96 byte program skips alignment, transposes both edge fields, changes the sine basis divisor from ten to eleven and keeps 54 features. The trace shows Python-style equivalents of those operations. Size here uses Jelly’s single-byte code page. The full-test results agree with the [reported Jelly score](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json). The [benchmark’s reference implementation](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/engine.js) documents the handling of unequal-length arrays and the projection order.
+
+Run `python tools/compact/check_jelly.py /path/to/jellylanguage /path/to/data` with NumPy and the dependencies of the [pinned Jelly interpreter](https://github.com/DennisMitchell/jellylanguage/tree/70c9fd93ab009c05dc396f8cc091f72b212fb188). The checker validates the three program hashes and stores one byte per predicted digit in test order. The JavaScript verifier checks SHA-256 over these 10,000 predictions per program. The 130 and 128 byte outputs coincide on every image. This comparison covers the official test images. A blank drawing can leave all scores tied.
+
+## Language ID
+
+Run `python tools/compact/check_langid.py /path/to/micro-langid` with Node.js and a checkout of [micro-langid at 306b9e4](https://github.com/krisgale34/micro-langid/tree/306b9e4463ada92012d0cd8b4dd2c09d96bce7ad). The checker pins the source files and held-out rows by SHA-256. It runs both upstream languages and compares every class with [the browser trace](../../docs/lab/langid/model.js). All three predictions agree on 2,368 rows, 2,367 distinct strings. They get 2,212 right (93.41%, macro F1 94.55%). The language with the most matching start positions wins. Ties favor the first language. The upstream byte counts exclude the final newline.
+
+## Speech Commands
+
+[LotusDecoder’s NumPy formula](https://x.com/LotusDecoder/status/2137430865584238683) accepts mono audio, normalized to one second at 16 kHz. It combines short Fourier transforms, weighted time alignment and a 183-byte parameter string to choose a label. The author reports 70.9% balanced accuracy on a speaker-separated split whose individual filenames are unavailable.
+
+For our independent test, save the 562-byte formula including its terminal newline as `golf_formula.py` and the [public test archive](https://s3.amazonaws.com/datasets.huggingface.co/SpeechCommands/v0.01/v0.01_test.tar.gz) as `test.tar.gz` in one directory. The Original tab copies the source. Run the commands below with NumPy and Node. The Python check verifies both file hashes before running the formula.
+
+~~~sh
+python tools/compact/speech.py /path/to/speech
+node tools/compact/check_commands.mjs /path/to/speech
+~~~
+
+The JavaScript and NumPy predictions agree for all 3,081 recordings. Of these, 2,223 are correct (72.15% accuracy, 72.23% mean recall across 12 classes). The site includes the first correct and first missed recording by filename for each label. Those 24 illustrate decisions and errors. The file picker processes single-channel 16-bit PCM WAVs at 16 kHz locally.
+
+**Audio credit** — Pete Warden, [Speech Commands v0.01](https://huggingface.co/datasets/google/speech_commands), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Original filenames and digests](../../docs/lab/commands/inputs.js). The WAV files have been renamed and their bytes preserved.
 
 ## Cascaded tanks
 

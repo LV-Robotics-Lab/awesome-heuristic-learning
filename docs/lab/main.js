@@ -1,6 +1,6 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js';
 import {Runner} from './runner.js';
-import {annotations} from './inspect.js?v=focus';
+import {annotations} from './inspect.js?v=voices';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -22,6 +22,8 @@ const icons={
   fivedemos:'M4 3h16M12 3v6M7 9h10l3 5-3 3M7 9l-3 5 3 3M9 15h6v6H9Z',
   pen:'m4 16 12-12 4 4-12 12-5 1ZM13 7l4 4M3 9c0-4 4-6 8-6M21 15c0 4-4 6-8 6',
   ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18',
+  langid:'M2 5h12M8 2v3M5 8q3 6 8 7M12 5Q11 13 3 17M12 21l5-12 5 12M14 17h6',
+  commands:'M3 10v4M7 6v12M12 2v20M17 5v14M21 9v6',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   cifar100:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
@@ -110,6 +112,8 @@ function choose(id,scroll=false){
     url.searchParams.delete('move');
     if(active==='go')url.searchParams.delete('goSeed');
     url.searchParams.delete('frame');
+    if(active==='mnist')url.searchParams.delete('model');
+    if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
     if(active==='cifar100')for(const key of ['model','example','rule'])url.searchParams.delete(key);
     if(active==='fivedemos')for(const key of ['task','revision','layout'])url.searchParams.delete(key);
     if(url.href!==location.href)history.replaceState(null,'',url);
@@ -167,6 +171,8 @@ function choose(id,scroll=false){
     pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),
     ball:tr('A clock drives all 21 joints. The hand gets no feedback from the sphere.','只用时钟控制 21 个关节，不读取小球的状态。'),
     cifar100:tr('Test image #0 is a mountain. Try the 42-rule and 812-rule programs on it. Green marks the true label. Select Parameters to see the bytes behind each vote.','第 0 张是山。用 42 条和 812 条规则分别试试。绿色表示真实标签，点“参数”可查看投票所用的学习参数。'),
+    langid:tr('Edit the text to test another sentence. Select a language to see which substrings earned points.','输入自己的句子，点选一种语言查看哪些片段得分。'),
+    commands:tr('Play a recording and compare the predicted word with its label. Try a mistake or open a 16 kHz mono PCM16 WAV. The file stays on this device.','播放录音，对比预测口令和真实标签。可以试试识别错误的样本，也可选择本地 16 kHz 单声道 PCM16 WAV，文件仅在本机处理。'),
     mnist:tr('Each 28 × 28 image produces ten scores. The fixed bytes in key come from the selected program.','每张 28 × 28 像素的图片得到十个分数。key 是所选程序自带的固定字节串。'),
     tanks:tr('Pump history predicts the lower tank’s sensor voltage every four seconds. White shows the measured level.','根据水泵输入的历史，每四秒预测一次下水箱的水位传感器电压。白线是实测值。'),
     ant:tr('The released rhythmic gait runs on its own here. The recorded video adds a planner.','此处运行公开的节律步态，作者的对照视频还使用了规划器。'),
@@ -297,7 +303,7 @@ function choose(id,scroll=false){
     if(mode!=='raw')explainCode(state,mode==='guide',selected);
     text(q('.elapsed'),state.time);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
-    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length===130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'?'Python':''):''):state.values[state.line]||'');
+    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'?'Python':''):''):state.values[state.line]||'');
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
@@ -392,7 +398,7 @@ function choose(id,scroll=false){
       };
       worker.postMessage({action:'start',id,zh,options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=focus');
+      const mod=await import('./'+moduleName+'/index.js?v=voices');
       if(ticket!==session)return;
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}
@@ -451,7 +457,7 @@ function choose(id,scroll=false){
   q('.notes').onclick=()=>{
     window.dispatchEvent(new CustomEvent('notes',{detail:id}));
     if(id==='mnist'){
-      const btn=document.querySelector('[data-media="'+({154:'cranmer154',147:'solstice147',130:'solstice130'}[task?.raw?.length])+'"]');
+      const btn=document.querySelector('[data-media="'+({154:'cranmer154',147:'solstice147',130:'solstice130',128:'film-0',96:'film-1'}[task?.raw?.length])+'"]');
       if(btn&&btn.getAttribute('aria-pressed')==='false')btn.click();
     }
   };

@@ -1,0 +1,124 @@
+import {source,model,classify} from './model.js';
+import {original} from '../upstream.js';
+
+const samples=[
+ ['English','英语','Can you hear the rain on the roof?'],
+ ['Français','法语','Il fait très doux ce matin près de la rivière.'],
+ ['Español','西班牙语','¿Quién dejó las llaves en el jardín?'],
+ ['Português','葡萄牙语','O coração da cidade está cheio de música.'],
+ ['Italiano','意大利语','Ogni mattina cammino vicino al lago.'],
+ ['Svenska','瑞典语','Jag tycker om att läsa böcker.'],
+ ['Nederlands','荷兰语','Wij fietsen elke dag door de stad.'],
+ ['Türkçe','土耳其语','Bugün güzel bir gün.'],
+ ['Deutsch','德语','Ich sehe die Sonne hinter den Bäumen.'],
+ ['Dansk','丹麦语','Hvor går vi hen i aften?'],
+ ['Ελληνικά','希腊语','Το φως πέφτει στα δέντρα.'],
+ ['Русский','俄语','На улице идёт дождь.'],
+ ['العربية','阿拉伯语','أين تقع أقرب محطة قطار؟'],
+ ['हिन्दी','印地语','आज मौसम बहुत अच्छा है।'],
+ ['தமிழ்','泰米尔语','இன்று நல்ல நாள்.'],
+ ['ಕನ್ನಡ','卡纳达语','ಇಂದು ಹವಾಮಾನ ಚೆನ್ನಾಗಿದೆ.'],
+ ['മലയാളം','马拉雅拉姆语','ഇന്ന് നല്ല കാലാവസ്ഥയാണ്.'],
+ ['日本語','日语','明日は電車で東京へ行きます。'],
+ ['中文','中文','雨停以后，我们沿着河堤散步。'],
+ ['한국어','韩语','오늘 아침에는 비가 왔어요.']
+];
+export async function load({view,zh,signal,restart,sourceChanged,seekTo}){
+  const t=(a,b)=>zh?b:a;
+  const params=new URL(location.href).searchParams;
+  const file=ext=>'langid_micro.'+ext;
+  const fetchOne=async ext=>new TextDecoder().decode(await original({repo:source.repo,sha:source.sha,
+    path:file(ext),file:'hl-'+file(ext)+'.txt',digest:source[ext],signal}));
+  const raw={js:await fetchOne('js')};
+  const rules=model(raw.js);
+  const panel=document.createElement('div');panel.className='langid';
+  const label=i=>samples[i][+zh];
+  panel.innerHTML=`<div class="li-controls">
+    <select aria-label="${t('Example language','示例语言')}"></select>
+    <button class="li-reset">${t('Use example','填入示例')}</button>
+    <button class="li-finish">${t('Finish','算到最后')}</button></div>
+    <textarea dir="auto" maxlength="1000" spellcheck="false" aria-label="${t('Your text','输入文本')}"></textarea>
+    <div class="li-caption"><span></span><code></code></div><div class="li-text" dir="auto"></div>
+    <div class="li-scores"></div>`;
+  const bench=view.closest('.bench'),head=bench.querySelector('.stage-head');
+  const choose=document.createElement('select');choose.className='li-source';choose.ariaLabel=t('Original implementation','原版程序');
+  choose.add(new Option('JS','js'));choose.add(new Option('Python','py'));choose.options[1].disabled=true;
+  head.insertBefore(choose,head.lastChild);
+  const q=s=>panel.querySelector(s),examples=q('select'),editor=q('textarea');
+  for(const [i,r] of rules.entries())examples.add(new Option(label(i)+' · '+r.code,i));
+  examples.value=String(Math.max(0,rules.findIndex(r=>r.code===params.get('example'))));
+  editor.value=samples[+examples.value][2];
+  view.append(panel);
+  let s,pin=-1;
+  const chips=rules.map((r,i)=>{
+    const b=document.createElement('button');
+    b.title=label(i);b.ariaLabel=label(i);
+    b.innerHTML='<small>'+r.code+'</small><b>·</b>';
+    q('.li-scores').append(b);b.onclick=()=>{pin=pin===i?-1:i;draw()};
+    return b;
+  });
+  const lines=[
+    's = " " + text.lower() + " "',
+    'rules = load_20_patterns()',
+    'best, high = "en", 0',
+    'for code, pattern in rules:',
+    '    rx = compile_lookahead(pattern)',
+    '    n = count_overlaps(rx, s)',
+    '    if n > high:',
+    '        best, high = code, n',
+    'return best'
+  ];
+  const guide={title:t('Which patterns fire?','哪些字符触发了规则？'),
+    summary:t('The program compares 20 counts. Select a language below the text to see its pattern and the starting positions that scored. This trace follows the JavaScript implementation. Both source files include all patterns.','比较 20 个计数。点下方的语言代码可查看该规则和计分的起始位置。逐行版按 JavaScript 版执行，两份原程序均包含所有规则。'),
+    notes:[
+      t('Lowercase and pad the ends so a rule can match a word boundary. Processing stays on this device.','在本机转为小写并给首尾各加一个空格，让词首和词尾也能匹配。'),
+      t('The file stores one regular expression per language in a fixed order. The selector lets you inspect either original file.','每种语言对应一个正则表达式，顺序固定。上方可切换原版代码。'),
+      t('English comes first. An empty input or a string with no matches keeps this default.','英语排在第一。空字符串或没有命中的文本会保留英语。'),
+      t('Each candidate sees the same text, including the padding.','各语言都读取同一份补有空格的文本。'),
+      t('A zero-width lookahead tests a starting position without consuming the following letters.','零宽前瞻会测试当前字符位置，不会跳过后面几个字符。'),
+      t('Two matches may overlap. An optional wildcard before an accented letter can give it two matching starts.','可以重叠命中。某些重音字符前的可选通配符能让相邻两个起点都命中。'),
+      t('Counts represent matches, with no probability calibration.','分数就是匹配次数，没有经过概率校准。'),
+      t('A strict increase replaces the leader. Ties keep the earlier language.','严格超过才更新。平分时保留顺序靠前的语言。'),
+      t('Return a two-letter language code. Short or mixed-language inputs can easily fool the detector.','输出两个字母的语种代号。过短或混合语种的文本容易误判。')
+    ]};
+  function draw(){
+    const i=pin>=0?pin:s.result?s.best:Math.max(0,s.current);
+    q('.li-caption span').textContent=label(i)+' · '+(s.hits[i]?.length??'…');
+    q('.li-caption code').textContent=rules[i].pattern.replaceAll(' ','␣');
+    const value=s.text||' '+editor.value.toLowerCase()+' ',hits=s.hits[i]||[];
+    const out=q('.li-text'),mark=new Set(hits.map(h=>h[0]));
+    const stamp=i+'|'+value+'|'+hits.length;
+    if(out.stamp!==stamp){
+      out.stamp=stamp;out.replaceChildren();
+      let j=0,last=null;
+      for(const text of value){
+        const active=mark.has(j);
+        if(!last||active!==(last.tagName==='MARK')){last=document.createElement(active?'mark':'span');out.append(last)}
+        last.textContent+=text===' '&&active?'·':text;j+=text.length;
+      }
+    }
+    chips.forEach((b,k)=>{
+      b.lastChild.textContent=s.counts[k]??'·';
+      b.classList.toggle('leader',k===s.best&&!!s.text);
+      b.classList.toggle('seen',i===k);b.setAttribute('aria-pressed',pin===k);
+    });
+  }
+  const task={lines,guide,dt:2.9,draw,reset(){pin=-1;s={counts:[],hits:[],best:0,max:0,current:-1}},
+    tick(){return classify(rules,editor.value,s)},
+    time(){return Math.max(0,s.current+1)+' / 20'},
+    readout(){return [[t('Prediction','预测'),s.text?label(s.best):'—'],[t('Matches','命中'),s.max]]}
+  };
+  function changeFile(){
+    const ext=choose.value;task.raw=raw[ext];task.language=ext==='js'?'JavaScript':'Python';
+    task.source='https://github.com/'+source.repo+'/blob/'+source.sha+'/'+file(ext);
+    bench.querySelector('.program-size').textContent=task.raw.trimEnd().length===0?'':(ext==='js'?'497 B':'487 B');
+    sourceChanged();
+  }
+  function run(){task.reset();restart()}
+  examples.onchange=q('.li-reset').onclick=()=>{editor.value=samples[+examples.value][2];run()};
+  editor.oninput=run;choose.onchange=changeFile;
+  q('.li-finish').onclick=()=>{task.reset();seekTo(()=>false)};
+  fetchOne('py').then(text=>{raw.py=text;choose.options[1].disabled=false}).catch(()=>{});
+  task.reset();changeFile();
+  return task;
+}

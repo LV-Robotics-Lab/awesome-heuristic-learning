@@ -1,4 +1,4 @@
-import {guide} from './guide.js?v=focus';
+import {guide} from './guide.js?v=voices';
 
 function add(parent, tag, className, label) {
   const el=document.createElement(tag);
@@ -111,7 +111,7 @@ function bytes(box,key,source,t){
   copyCode(box,source,t('Copy key','复制 key'),t);
   add(box,'p','legend',t('All '+key.length+' bytes in decimal. Spaces count too.','全部 '+key.length+' 个字节的十进制值，空格也计入。'));
   add(box,'code','payload',Array.from(key).join(' '));
-  if(key.length!==64){
+  if(!source.textContent.includes('fromhex')){
     add(box,'p','legend',t('The first weight for digit 0 uses an 11th power.','数字 0 的第一个权重取 11 次幂。'));
     add(box,'code','payload','W[0, 0] = int64('+b+' ** 11) = '+BigInt.asIntN(64,b**11n));
   }

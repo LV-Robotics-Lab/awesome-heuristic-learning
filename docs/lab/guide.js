@@ -48,22 +48,29 @@ export function guide(id, lines, t) {
       t('m describes the hand and ball. MuJoCo advances their state d by one physics step, solving for contact and friction.','m 描述手和球。MuJoCo 求解接触与摩擦，将状态 d 推进一个物理步。')
     ]);
   if(id==='mnist'){
-    const jelly=lines[1].startsWith('r =');
+    const jelly=lines[7].startsWith('key ='), small=lines[1].startsWith('dx,');
     const image=t('X has 28 rows and 28 columns. Each pixel is an integer from 0 (background) to 255 (bright ink).','X 有 28 行、28 列。每个像素取 0（背景）到 255（最亮的笔画）之间的整数。');
     const dot=t('Each row of W votes for one digit. The dot product with f gives ten raw scores, one per candidate.','W 的每行对应一个数字。与 f 做点积，得到十个候选数字的原始分数。');
     return pack(t('From pixels to a digit','从像素到数字'),
       t('The input really is an image. Only the 784 grayscale pixels reach the classifier. The label beside a test image lets you check its answer.',
         '这里的输入确实是图片。分类器只接收 784 个灰度像素。样本旁的真实标签用于核对结果。'),
-      jelly?[image,
+      jelly?[image,...(small?[
+        t('Compare intensities two pixels apart directly on the input. The 96-byte version skips slant correction.','直接比较相隔两格的输入像素，96 字节版省掉了倾斜校正。'),
+        t('Transpose the two differences to match the original Jelly list order.','转置两种差分，恢复原 Jelly 列表的排列顺序。'),
+        t('Square each edge response and multiply the two responses together. Keep unmatched tails in the cross product.','计算两个方向的平方和交叉乘积。交叉项保留长度不等的末端。'),
+        t('B holds five sine patterns. The 96-byte program uses 11 as the divisor.','B 保存五个正弦图案，96 字节版用 11 作分母。'),
+        t('Project along both axes. Five patterns per axis and three edge products produce 75 numbers.','沿两个方向投影，各五种模式乘以三种边缘乘积，得到 75 个数。'),
+        t('Only the first 54 correspond to weight bytes.','只使用与参数字节一一对应的前 54 个特征。')
+      ]:[
         t('r gives the 28 coordinates relative to pixel 14, scaled down by three.','r 是 28 个相对第 14 号像素的坐标，再除以三。'),
         t('The brightness-weighted cross moment estimates slant. shift converts it to an integer displacement for each row.','用像素亮度加权的交叉矩估计笔画倾斜，再用 shift 得到每行的整数位移。'),
         t('Y rolls each row by its shift, wrapping pixels across the edge to straighten the writing.','Y 将每行按 shift 循环平移，使倾斜的笔迹变直。'),
         t('dx and dy compare pixels two positions apart to locate changes across and down the image.','dx 和 dy 比较相隔两格的像素，找出横、纵向的亮度变化。'),
         t('A collects squared edges and their cross products. The array ends follow Jelly’s rules for unequal lengths.','A 收集边缘差分的平方与交叉乘积。长度不等的数组末端按 Jelly 规则处理。'),
-        t('Project A onto sine patterns and keep 64 responses in the feature vector f.','将 A 投影到正弦图案上，保留 64 个响应作为特征向量 f。'),
+        t('Project A onto sine patterns and keep 64 responses in the feature vector f.','将 A 投影到正弦图案上，保留 64 个响应作为特征向量 f。')]),
         t('key is a fixed string from the Jelly program. Each pair of hex digits preserves one byte of its code page. It stays the same for every image.','key 来自 Jelly 程序里的固定字符串。每两个十六进制数字表示代码页中的一个字节。换图片不会改变它。'),
-        t('key contains 64 bytes. Taking sines of integer powers creates the ten rows of W.','key 有 64 字节。对其整数幂取正弦值，构成权重矩阵 W 的十行。'),dot,
-        t('p is the index of the highest score. This 130-byte Jelly program maximizes its score.','p 是分数最高的下标。130 字节的 Jelly 程序取最大值。')
+        t('Each byte generates one column of W. Take the sines of integer powers from 1 through 10.','对每个字节的 1 到 10 次整数幂取正弦值，构成权重矩阵 W 的一列。'),dot,
+        t('p is the index of the highest score. Each Jelly program maximizes its score.','p 是分数最高的下标。三个 Jelly 程序均取最大值。')
       ]:[image,
         t('d1 holds two gradients. Each measures brightness changes along one image axis, revealing stroke edges.','d1 包含两个方向的梯度，分别衡量亮度沿行、列的变化，找出笔画边缘。'),
         t('d2 differentiates d1 across the gradient channels, rows and columns, producing six maps.','d2 对 d1 沿梯度通道、行和列再次求差分，得到六张特征图。'),

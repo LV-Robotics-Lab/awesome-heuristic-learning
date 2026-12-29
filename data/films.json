@@ -1,0 +1,599 @@
+{
+  "langid": [
+    {
+      "label": [
+        "Benchmark",
+        "基准测试"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/krisgale34/micro-langid/306b9e4463ada92012d0cd8b4dd2c09d96bce7ad/micro_langid_benchmark.mp4",
+      "source": "https://github.com/krisgale34/micro-langid/blob/306b9e4463ada92012d0cd8b4dd2c09d96bce7ad/micro_langid_benchmark.mp4"
+    },
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/heydengai/status/2137525329367589094"
+    }
+  ],
+  "commands": [
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/LotusDecoder/status/2137430681869492327"
+    }
+  ],
+  "codegen": [
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/XiaoyuW9401147/status/2137818236578406508"
+    }
+  ],
+  "flow": [
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/pg_dons/status/2056411691026354654"
+    }
+  ],
+  "doom": [
+    {
+      "label": [
+        "D3 · X",
+        "D3 · 原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/Trinkle23897/status/2053284496116703620"
+    }
+  ],
+  "life": [
+    {
+      "label": [
+        "Weimin Wu",
+        "Weimin Wu"
+      ],
+      "kind": "x",
+      "source": "https://x.com/WeiminWu1199089/status/2137398308528070964"
+    },
+    {
+      "label": [
+        "Yibo Wen",
+        "Yibo Wen"
+      ],
+      "kind": "x",
+      "source": "https://x.com/yibo_02/status/2137397448003690606"
+    }
+  ],
+  "sakib": [
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/zsakib_/status/2137584393896259898"
+    }
+  ],
+  "mnist": [
+    {
+      "label": [
+        "128 B · Jelly",
+        "128 B · Jelly"
+      ],
+      "kind": "x",
+      "source": "https://x.com/_Wolfino/status/2137360517400588661"
+    },
+    {
+      "label": [
+        "96 B · Jelly",
+        "96 B · Jelly"
+      ],
+      "kind": "x",
+      "source": "https://x.com/ke_vgeniy/status/2137479075799208140"
+    }
+  ],
+  "rho": [
+    {
+      "label": [
+        "Handover",
+        "双臂交接"
+      ],
+      "kind": "video",
+      "url": "https://rho-robotics.github.io/static/videos/two_arm_handover_reward1.000.mp4",
+      "source": "https://rho-robotics.github.io/"
+    },
+    {
+      "label": [
+        "Lift",
+        "抬方块"
+      ],
+      "kind": "video",
+      "url": "https://rho-robotics.github.io/static/videos/cube_lifting_reward1.000.mp4",
+      "source": "https://rho-robotics.github.io/"
+    },
+    {
+      "label": [
+        "π0.5 vs Rho",
+        "π0.5 与 Rho"
+      ],
+      "kind": "video",
+      "url": "https://rho-robotics.github.io/static/videos/splitscreen_pi05fail_vs_rho_success_LABELED.mp4",
+      "source": "https://rho-robotics.github.io/"
+    },
+    {
+      "label": [
+        "Franka",
+        "Franka"
+      ],
+      "kind": "video",
+      "url": "https://rho-robotics.github.io/static/videos/real_franka_cube_lift.mp4",
+      "source": "https://rho-robotics.github.io/"
+    },
+    {
+      "label": [
+        "Mouse · recovery",
+        "鼠标 · 恢复"
+      ],
+      "kind": "video",
+      "url": "https://rho-robotics.github.io/static/videos/real_kinova_mouse_success_after_displacement.mp4",
+      "source": "https://rho-robotics.github.io/"
+    },
+    {
+      "label": [
+        "Mouse · miss",
+        "鼠标 · 失败"
+      ],
+      "kind": "video",
+      "url": "https://rho-robotics.github.io/static/videos/real_kinova_mouse_failure_displaced.mp4",
+      "source": "https://rho-robotics.github.io/"
+    }
+  ],
+  "enpire": [
+    {
+      "label": [
+        "Overview",
+        "概览"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/website-teaser.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Push T",
+        "推 T 形块"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/pusht-success.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Pin",
+        "插销"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/pin-success.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "GPU",
+        "显卡"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/gpu-success.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Tie",
+        "扎带"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/ziptie-success.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Cut",
+        "剪扎带"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/cut-ziptie-success.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Box rewards",
+        "框奖励"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/ziptie-reward-bbox.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Mask rewards",
+        "掩码奖励"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/ziptie-reward-seg.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Push reset",
+        "推块复位"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/pusht-reset-only-1.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Pin reset",
+        "插销复位"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/pin-reset-only-1.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Tie reset",
+        "扎带复位"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/ziptie-reset-1.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "GPU reset",
+        "显卡复位"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/gpu-reset-1.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Pin fleet",
+        "插销阵列"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/pin-fleet.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Mug 1",
+        "杯子 1"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/robocasa/coffee-setup-mug-seed-1-right.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    },
+    {
+      "label": [
+        "Mug 2",
+        "杯子 2"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/gear/enpire/videos/robocasa/coffee-setup-mug-seed-2-right.mp4",
+      "source": "https://research.nvidia.com/labs/gear/enpire/"
+    }
+  ],
+  "controlharbor": [
+    {
+      "label": [
+        "Cart 15",
+        "小车 15"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/cart_link_achievement_candidate_0015.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Pole",
+        "倒立摆"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/inverted_pendulum_candidate_0004.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Cart baseline",
+        "小车基线"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/cart_link_zero_baseline.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Cart 25",
+        "小车 25"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/cart_link_candidate_0025_achievement_parent.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Cart 6",
+        "小车 6"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/cart_link_terminal_candidate_0006.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Crowd 3",
+        "疏散 3"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/crowd_evacuation_v0_candidate_0003.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Crowd 7",
+        "疏散 7"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/crowd_evacuation_v2_dense_candidate_0007.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Crowd 10",
+        "疏散 10"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/crowd_evacuation_v3_bottleneck_candidate_0010.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Lander baseline",
+        "着陆基线"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/lunar_lander_zero_baseline.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Lander 15",
+        "着陆 15"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/lunar_lander_candidate_0015_achievement.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "Lander 9",
+        "着陆 9"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/lunar_lander_candidate_0009_terminal.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    },
+    {
+      "label": [
+        "PPO",
+        "PPO"
+      ],
+      "kind": "gif",
+      "url": "https://jq-wei.github.io/assets/img/heuristic-learning-control/lunar_lander_sb3_ppo_reference.gif",
+      "source": "https://jq-wei.github.io/blog/2026/heuristic-learning-control-harness/"
+    }
+  ],
+  "evogym": [
+    {
+      "label": [
+        "Balatro",
+        "Balatro"
+      ],
+      "kind": "gif",
+      "url": "https://raw.githubusercontent.com/Linzwcs/EvoPolicyGym/main/site/public/images/blog/balatro-sol-winning-replay.gif",
+      "source": "https://github.com/Linzwcs/EvoPolicyGym"
+    },
+    {
+      "label": [
+        "Crafter",
+        "Crafter"
+      ],
+      "kind": "gif",
+      "url": "https://raw.githubusercontent.com/Linzwcs/EvoPolicyGym/main/site/public/images/home/crafter-deep-iron-combat.gif",
+      "source": "https://github.com/Linzwcs/EvoPolicyGym"
+    },
+    {
+      "label": [
+        "NetHack",
+        "NetHack"
+      ],
+      "kind": "gif",
+      "url": "https://raw.githubusercontent.com/Linzwcs/EvoPolicyGym/main/site/public/images/blog/nle-sol-policy-training-replay.gif",
+      "source": "https://github.com/Linzwcs/EvoPolicyGym"
+    }
+  ],
+  "g1": [
+    {
+      "label": [
+        "Holdout",
+        "留出集"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/skywalkertzh/agent-humanoid-retargeter/main/results/compare_holdout.mp4",
+      "source": "https://github.com/skywalkertzh/agent-humanoid-retargeter/blob/main/results/compare_holdout.mp4"
+    },
+    {
+      "label": [
+        "Development",
+        "开发集"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/skywalkertzh/agent-humanoid-retargeter/main/results/compare_dev.mp4",
+      "source": "https://github.com/skywalkertzh/agent-humanoid-retargeter/blob/main/results/compare_dev.mp4"
+    },
+    {
+      "label": [
+        "Dance",
+        "舞蹈"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/skywalkertzh/agent-humanoid-retargeter/main/results/preview_dance2_subject1.mp4",
+      "source": "https://github.com/skywalkertzh/agent-humanoid-retargeter/blob/main/results/preview_dance2_subject1.mp4"
+    },
+    {
+      "label": [
+        "Fight",
+        "格斗"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/skywalkertzh/agent-humanoid-retargeter/main/results/preview_fight1_subject2.mp4",
+      "source": "https://github.com/skywalkertzh/agent-humanoid-retargeter/blob/main/results/preview_fight1_subject2.mp4"
+    }
+  ],
+  "fivedemos": [
+    {
+      "label": [
+        "Five tasks",
+        "五个任务"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/YasinOlin/five-demos-mujoco/main/media/demo.mp4",
+      "source": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/media/demo.mp4"
+    }
+  ],
+  "pico": [
+    {
+      "label": [
+        "10 KiB · X",
+        "新版原帖"
+      ],
+      "source": "https://x.com/CastileYin/status/2137859217197601148",
+      "kind": "x"
+    },
+    {
+      "label": [
+        "687 B · Video",
+        "旧版视频"
+      ],
+      "source": "https://github.com/byin-cwi/pico-tts-687/blob/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/PicoTTS.mp4",
+      "url": "https://raw.githubusercontent.com/byin-cwi/pico-tts-687/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/PicoTTS.mp4",
+      "kind": "video"
+    },
+    {
+      "label": [
+        "Single file",
+        "单文件试听"
+      ],
+      "source": "https://github.com/byin-cwi/pico-tts-687/blob/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/standalone.wav",
+      "url": "https://raw.githubusercontent.com/byin-cwi/pico-tts-687/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/standalone.wav",
+      "kind": "audio"
+    },
+    {
+      "label": [
+        "687 B · A/B",
+        "旧版对比"
+      ],
+      "source": "https://github.com/byin-cwi/pico-tts-687/blob/d512c7cd42459a43e01ce12ddee5745e445bb6f5/legacy-687/comparison.wav",
+      "url": "https://raw.githubusercontent.com/byin-cwi/pico-tts-687/d512c7cd42459a43e01ce12ddee5745e445bb6f5/legacy-687/comparison.wav",
+      "kind": "audio"
+    },
+    {
+      "label": [
+        "9,944 B",
+        "独立权重"
+      ],
+      "source": "https://github.com/byin-cwi/pico-tts-687/blob/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/hq.wav",
+      "url": "https://raw.githubusercontent.com/byin-cwi/pico-tts-687/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/hq.wav",
+      "kind": "audio"
+    },
+    {
+      "label": [
+        "12 examples",
+        "12 个例句"
+      ],
+      "source": "https://github.com/byin-cwi/pico-tts-687/blob/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/Pico10K-English.wav",
+      "url": "https://raw.githubusercontent.com/byin-cwi/pico-tts-687/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/Pico10K-English.wav",
+      "kind": "audio"
+    },
+    {
+      "label": [
+        "10 KiB · A/B",
+        "新版对比"
+      ],
+      "source": "https://github.com/byin-cwi/pico-tts-687/blob/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/Pico10K-AB.wav",
+      "url": "https://raw.githubusercontent.com/byin-cwi/pico-tts-687/d512c7cd42459a43e01ce12ddee5745e445bb6f5/media/Pico10K-AB.wav",
+      "kind": "audio"
+    }
+  ],
+  "hotdog": [
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "source": "https://x.com/divamgupta/status/2137780964273316250",
+      "kind": "x"
+    }
+  ],
+  "myjepa": [
+    {
+      "label": [
+        "Five tasks",
+        "五项任务"
+      ],
+      "source": "https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/media/five-tasks.mp4",
+      "url": "https://raw.githubusercontent.com/HaochenZhao/myjepa/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/media/five-tasks.mp4",
+      "kind": "video"
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/zhao_vector/status/2137904726234841173",
+      "label": [
+        "Original post",
+        "原帖"
+      ]
+    }
+  ],
+  "astra": [
+    {
+      "kind": "x",
+      "source": "https://x.com/PrateekVJoshi/status/2137722802421842348",
+      "label": [
+        "Astra · 32 B",
+        "Astra · 32 字节"
+      ]
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/csgbwk/status/2137662107156095231",
+      "label": [
+        "λM · 48 B",
+        "λM · 48 字节"
+      ]
+    }
+  ]
+}

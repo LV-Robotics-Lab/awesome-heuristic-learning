@@ -8,17 +8,18 @@
   <meta name="description" content="Explore how code can replace neural networks. Run programs in your browser and follow each decision line by line.">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/font.css">
-  <link rel="stylesheet" href="style.css?v=focus">
-  <link rel="stylesheet" href="lab/lab.css?v=focus">
+  <link rel="stylesheet" href="style.css?v=voices">
+  <link rel="stylesheet" href="lab/lab.css?v=voices">
   <link rel="stylesheet" href="lab/go63/match.css?v=full">
   <link rel="stylesheet" href="lab/fivedemos/style.css">
   <link rel="stylesheet" href="lab/cifar100/style.css">
-  <script src="lab/cases.js?v=focus" defer></script>
+  <link rel="stylesheet" href="lab/recognition.css?v=voices">
+  <script src="lab/cases.js?v=voices" defer></script>
   <script src="lab/pen/phase-results.js" defer></script>
-  <script src="catalog.js?v=focus" defer></script><script src="site.js?v=focus" defer></script>
+  <script src="catalog.js?v=voices" defer></script><script src="site.js?v=voices" defer></script>
   <script>
     if (location.protocol !== 'file:') {
-      window.addEventListener('DOMContentLoaded', () => import('./lab/main.js?v=focus'));
+      window.addEventListener('DOMContentLoaded', () => import('./lab/main.js?v=voices'));
     }
   </script>
 </head>
@@ -59,6 +60,11 @@
       </div>
       <div id="list"></div>
       <div id="results" role="status" class="sr-only"></div>
+      <details id="related">
+        <summary><span data-en="Related sources" data-zh="相关资料"></span> <span class="related-count"></span></summary>
+        <p data-en="Different tasks, compressed networks and unverified claims. These sources are separate from the collection and its results." data-zh="这里保留任务不同、使用压缩神经网络或证据尚不充分的资料。它们单独展示，不计入上方收录和复现结果。"></p>
+        <div class="related-items"></div>
+      </details>
     </section>
   </main>
   <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="24" height="24" alt="">Heuristic Learning</a><a id="markdown" download>Markdown</a><a href="#top" data-en="Back to top" data-zh="回到顶部"></a></footer>

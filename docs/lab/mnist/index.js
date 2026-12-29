@@ -1,5 +1,5 @@
 import {referenceFile} from '../reference.js';
-import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=notes1';
+import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=voices';
 
 const ink = '#f1f2ec', soft = '#b6bcb7', accent = '#ff6538', grid = '#363c39';
 const mono = 'ui-monospace, "SFMono-Regular", Consolas, monospace';
@@ -12,6 +12,7 @@ const css = [
   [' button:focus-visible','outline:2px solid #ff6538;outline-offset:2px'],
   [' .d-tools','display:flex;align-items:center;gap:4px;flex-wrap:wrap'],
   [' .d-model','display:flex;padding:2px;border-radius:7px;background:#282b28;margin-right:auto'],
+  [' .d-model button','padding:0 clamp(4px,1.35cqw,11px);font-size:clamp(12px,3cqw,13px)'],
   [' .d-model button[aria-pressed=true]','background:#edf0eb;color:#171917'],
   [' .d-tools>button','border:1px solid #515651'],
   [' .d-tools>button[aria-pressed=true]','color:#ff8d68;border-color:#ff8d68'],
@@ -76,8 +77,8 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
   }
   if (fh >= 22) {
     const bands = jelly ? [
-      [state.aligned, tr('Align', '校正'), active === 3],
-      [state.magnitude, tr('Edges', '边缘'), active === 4 || active === 5],
+      [jelly === 96 ? state.down : state.aligned, jelly === 96 ? 'dy.T' : tr('Align', '校正'), active === (jelly === 96 ? 2 : 3)],
+      [state.magnitude, tr('Edges', '边缘'), jelly === 96 ? active === 1 || active === 3 : active === 4 || active === 5],
       [state.features, 'sin', active === 6]
     ] : [
       [state.d1?.[0], '∂y', active === 1],
@@ -129,14 +130,14 @@ export async function load({view, zh, signal, restart}) {
   const samples = window.catalog.samples;
   const root = document.createElement('div'); root.className = 'hp-digit';
   root.innerHTML = '<style>' + css + '</style><div class="d-tools">' +
-    '<div class="d-model"><button>154 B</button><button>147 B</button><button title="Jelly">130 B</button></div>' +
+    '<div class="d-model"><button>154 B</button><button>147 B</button><button title="Jelly">130 B</button><button title="Jelly">128 B</button><button title="Jelly">96 B</button></div>' +
     '<button class="d-mode"></button><button class="d-next"></button></div>' +
     '<canvas class="d-display"></canvas><div class="d-strip"></div>';
   view.replaceChildren(root);
   const q = s => root.querySelector(s);
   const canvas = q('.d-display'), strip = q('.d-strip'), mode = q('.d-mode'), next = q('.d-next');
   const selectors = [...root.querySelectorAll('.d-model button')];
-  let variant = 0, index = 7, hand = false, active = -1, state = {}, dirty = true;
+  let variant = Math.max(0, programs.findIndex(p => p.size === Number(new URL(location.href).searchParams.get('model')))), index = 7, hand = false, active = -1, state = {}, dirty = true;
   let bounds, stroke, manual = false, advance = false;
   const sketch = {pixels: new Uint8Array(784)};
   const current = () => hand ? sketch : samples[index];
@@ -180,6 +181,9 @@ export async function load({view, zh, signal, restart}) {
   }
   selectors.forEach((button, i) => button.onclick = () => {
     variant = i;
+    const url = new URL(location.href);
+    url.searchParams.set('model', programs[i].size);
+    history.replaceState(null, '', url);
     api.lines = linesFor(programs[i]); api.raw = programs[i].raw;
     begin(true);
   });
@@ -240,7 +244,7 @@ export async function load({view, zh, signal, restart}) {
   }
   function draw() {
     if (!dirty) return;
-    bounds = plot(canvas, state, current(), hand, active, tr, programs[variant].size === 130);
+    bounds = plot(canvas, state, current(), hand, active, tr, programs[variant].size <= 130 ? programs[variant].size : 0);
     canvas.setAttribute('aria-label', (hand ? tr('Handwriting', '手写输入') : '#' + current().index)
       + ' · ' + tr('prediction ', '预测 ') + (state.prediction ?? '—'));
     dirty = !bounds;
@@ -248,9 +252,10 @@ export async function load({view, zh, signal, restart}) {
   const resize = new ResizeObserver(() => { mark(); draw(); });
   resize.observe(canvas);
   const api = {
+    get language() { return variant >= 2 ? 'Jelly' : 'Python + NumPy'; },
     get key() { return programs[variant].key; },
     lines: linesFor(programs[variant]), raw: programs[variant].raw, source, tick, reset, draw, dt: 1.32,
-    time: () => (hand ? tr('Handwriting', '手写') : '#' + current().index) + ' · ' + (variant === 2 ? 'Jelly' : 'NumPy') + ' ' + programs[variant].size + ' B',
+    time: () => (hand ? tr('Handwriting', '手写') : '#' + current().index) + ' · ' + (variant >= 2 ? 'Jelly' : 'NumPy') + ' ' + programs[variant].size + ' B',
     readout: () => [
       hand ? [tr('Input', '输入'), '28 × 28'] : [tr('Label', '真值'), String(current().label)],
       [tr('Prediction', '预测'), String(state.prediction ?? '—')]

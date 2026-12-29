@@ -105,7 +105,7 @@
       "MNIST classification",
       "MNIST 手写数字识别"
     ],
-    "author": "Miles Cranmer · aiusecaneverything",
+    "author": "Miles Cranmer · aiusecaneverything · Wolfino · Eugenio",
     "year": 2026,
     "summary": [
       "One image prompts one decision among ten digits. The NumPy programs combine image derivatives, an inverse Fourier transform and packed weights.",
@@ -117,10 +117,13 @@
       "130 B": "https://x.com/SolsticeEm73365/status/2137352725448818863",
       "Rules": "https://x.com/MilesCranmer/status/2137489204334506114",
       "Scores": "https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json",
-      "Bench": "https://paperpaper886.github.io/mnist-byte-golf-bench/"
+      "Bench": "https://paperpaper886.github.io/mnist-byte-golf-bench/",
+      "128 B": "https://x.com/_Wolfino/status/2137360517400588661",
+      "96 B": "https://x.com/ke_vgeniy/status/2137479075799208140",
+      "Refit": "https://x.com/ke_vgeniy/status/2137479677950230959"
     },
     "cover": "digits",
-    "size": "154 / 147 / 130 B",
+    "size": "96–154 B",
     "label": [
       "MNIST",
       "MNIST"
@@ -139,8 +142,8 @@
       "154 B 和 147 B 程序分别答对 9,511 和 9,526 张，其中 9,324 张都答对。在答案不一致的样本里，187 张只有前者正确，202 张只有后者正确，64 张双方都错。选择下方样本可以查看两个程序的判断。"
     ],
     "note": [
-      "Our JavaScript implementations scored 95.11%, 95.26% and 96.66% on all 10,000 test digits. Cranmer allows printable ASCII Python with NumPy only and no test-set fitting. The 130 B Jelly entry uses a separate code page and falls outside those rules.",
-      "三个 JavaScript 实现在全部 10,000 张测试图上的准确率分别为 95.11%、95.26% 和 96.66%。Cranmer 限定 Python、可打印 ASCII、只导入 NumPy，且不在测试集拟合权重。130 B 的 Jelly 程序使用独立的单字节码页，不属于这组规则。"
+      "We compared the three Jelly programs against the original interpreter on 10,000 digits. Every label matched. The 130 B and 128 B variants give identical answers (96.66%). The 96 B version skips deskewing and uses 54 refit bytes (95.13%). The Jelly code page falls outside Cranmer’s printable Python rules.",
+      "原版 Jelly 解释器与网页代码对 10,000 张图的三组答案逐张一致。130 和 128 字节版给出的答案完全相同（96.66%）。96 字节版去掉倾斜校正，用重新拟合的 54 字节（95.13%）。Jelly 码页不在 Cranmer 规定的可打印 Python 字符范围内。"
     ],
     "scope": {
       "kind": "unknown",
@@ -391,7 +394,8 @@
     ],
     "links": {
       "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
-      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/vizdoom"
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/vizdoom",
+      "X": "https://x.com/Trinkle23897/status/2053284496116703620"
     },
     "media": [
       "d1_cv_10seed_render_35fps",
@@ -404,7 +408,11 @@
         "Weng used failures and recordings to change how the program located supplies and moved through a scene. This entry links the source runs.",
         "Weng 根据失败记录和画面修改了寻找补给与移动的程序。此处保留原始运行录像。"
       ]
-    }
+    },
+    "detail": [
+      "Weng describes refining D3 with Codex. Both agents act on rendered pixels. We reran ten environments for each release and matched all ten scores for each one. Mean scores were 0.9441 for D1 and 557 for D3. The tasks use different units.",
+      "Weng 在原帖中说明了让 Codex 迭代 D3 的过程。两个程序都观察屏幕像素。我们各重跑十个环境，逐项对上原始分数。D1 均分 0.9441，D3 均分 557，两个任务的计分单位不同。"
+    ]
   },
   {
     "id": "montezuma",
@@ -479,7 +487,8 @@
       "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports",
       "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/results/scores.tsv",
       "Method": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/train.py",
-      "Task": "https://www.cs.toronto.edu/~kriz/cifar.html"
+      "Task": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082"
     },
     "scope": {
       "kind": "named",
@@ -745,7 +754,9 @@
     ],
     "links": {
       "Paper": "https://arxiv.org/abs/2607.11565",
-      "Prompts": "https://github.com/DonsetPG/fluid-heuristic-learning"
+      "Prompts": "https://github.com/DonsetPG/fluid-heuristic-learning",
+      "X": "https://x.com/pg_dons/status/2056411691026354654",
+      "Essay": "https://donsetpg.github.io/#/blog/heuristic-learning-for-fluid-dynamics-a-case-study"
     },
     "scope": {
       "kind": "named",
@@ -939,6 +950,143 @@
       "why": [
         "The authors study heuristic learning with repeated rewrites. Their verifier compares a proposed policy with the previous version on a hidden evaluation and returns a decision.",
         "作者研究反复改写程序的启发式学习过程。独立验证器在隐藏评测上比较新旧策略，只返回是否接受。"
+      ]
+    }
+  },
+  {
+    "id": "langid",
+    "category": "recognition",
+    "name": [
+      "micro-langid",
+      "micro-langid 语种识别"
+    ],
+    "author": "@heydengai · krisgale34",
+    "year": 2026,
+    "summary": [
+      "The program counts overlapping text matches for 20 languages. Change a letter to see which language gains a vote.",
+      "程序统计 20 种语言的文本模式命中次数。改动一个字母，就能看到哪些语言多得一票。"
+    ],
+    "detail": [
+      "We reproduced 2,212 correct labels out of 2,368 rows (93.41%, macro F1 94.55%). The two published implementations and the browser trace agree on every row. The test combines 2,068 Kaggle examples with 300 Chinese, Japanese and Korean examples. One string occurs twice. Sizes exclude the final line feed.",
+      "我们在 2,368 条测试记录中答对 2,212 条（93.41%，宏平均 F1 为 94.55%）。原版 Python、JavaScript 和网页的逐行实现逐条一致。测试集包含 2,068 条 Kaggle 记录和 300 条中日韩样本，其中一段文本重复了一次。字节数不含文件末尾换行。"
+    ],
+    "links": {
+      "Code": "https://github.com/krisgale34/micro-langid",
+      "Method": "https://github.com/krisgale34/micro-langid/blob/306b9e4463ada92012d0cd8b4dd2c09d96bce7ad/train_pack.py",
+      "Project": "https://micro-langid-vtmdmtikuq-ue.a.run.app/",
+      "Comment": "https://x.com/Trinkle23897/status/2137576379797700707",
+      "X": "https://x.com/heydengai/status/2137525329367589094"
+    },
+    "scope": {
+      "kind": "search",
+      "why": [
+        "A training script tries swapping substrings under a byte limit. It keeps changes according to how well the rules separate training languages. The classifier uses the resulting patterns at inference.",
+        "训练脚本在字节上限内尝试替换文本片段，根据区分训练语言的效果取舍。推理时直接使用选好的规则。"
+      ],
+      "source": "https://github.com/krisgale34/micro-langid/blob/306b9e4463ada92012d0cd8b4dd2c09d96bce7ad/train_pack.py"
+    },
+    "size": "497 B JS · 487 B Python"
+  },
+  {
+    "id": "commands",
+    "category": "recognition",
+    "name": [
+      "Speech Commands",
+      "英语语音口令识别"
+    ],
+    "author": "LotusDecoder",
+    "year": 2026,
+    "summary": [
+      "A one-second recording becomes twelve scores for ten commands, silence and other words. Listen to a correct prediction or a mistake.",
+      "一秒录音得到十二个分数，选出十种口令、静音或其他词。可以听答对的录音，也可以听错例。"
+    ],
+    "detail": [
+      "Our browser code matches the posted NumPy formula on all 3,081 public v0.01 test recordings. It gets 2,223 right (72.15% accuracy, 72.23% balanced accuracy). The author reports 70.9% balanced accuracy on a separate speaker split. Its exact file list is unavailable. The 562 bytes include 183 parameter bytes and a final newline.",
+      "网页实现与原帖 NumPy 公式在 v0.01 公开测试集的 3,081 段录音上逐条一致。答对 2,223 段，准确率 72.15%，各类别召回率平均 72.23%。作者报告 70.9% 的平衡准确率，采用按说话人隔离的划分，精确文件清单未公开。562 字节包含 183 字节参数和末尾换行。"
+    ],
+    "links": {
+      "Code": "https://x.com/LotusDecoder/status/2137430865584238683",
+      "Method": "https://x.com/LotusDecoder/status/2137434392440287653",
+      "Limits": "https://x.com/LotusDecoder/status/2137434448136430075",
+      "Usage": "https://x.com/LotusDecoder/status/2137434551811015070",
+      "Data": "https://huggingface.co/datasets/google/speech_commands",
+      "Comment": "https://x.com/Trinkle23897/status/2137446937641247145",
+      "X": "https://x.com/LotusDecoder/status/2137430681869492327"
+    },
+    "scope": {
+      "kind": "unknown",
+      "why": [
+        "The posts describe the signal processing and fixed weights. The public material is sufficient to check inference. A full training history for the weights is unavailable.",
+        "作者给出了信号处理方式和固定权重，可以复算推理。权重的完整训练记录尚未公开。"
+      ],
+      "source": "https://x.com/LotusDecoder/status/2137430865584238683"
+    },
+    "size": "562 B"
+  },
+  {
+    "id": "codegen",
+    "category": "generation",
+    "name": [
+      "Coding Agents Are Capable Generative Models",
+      "编程智能体生成图像"
+    ],
+    "author": "Xiaoyu Wu · Yifei Wang · Chen Wei · Niloofar Mireshghallah",
+    "year": 2026,
+    "summary": [
+      "A program samples a class average and varies its shape, lighting and color. The CIFAR-10 release combines about 90 kB of code with learned statistics in a 15 MB package.",
+      "程序选取类别内的平均图像，再改变形状、光照和颜色。CIFAR-10 发布包共约 15 MB，包括约 90 kB 的代码和训练数据统计量。"
+    ],
+    "detail": [
+      "The authors report FID 17.23 on 5,000 held-out images. Our run of the supplied 100-image check differed by at most 0.01 on the 0–255 scale in the reported mean channel values. Pixel equality and the full FID evaluation remain unverified.",
+      "作者在 5,000 张留出图上报告 FID 17.23。我们运行了原仓库的 100 张样例检查，报告的各通道均值与参考值最大相差 0.01（0–255 标度）。逐像素一致性和完整 FID 评测尚未验证。"
+    ],
+    "links": {
+      "Code": "https://github.com/a-little-hoof/beating-neural-nets-in-generation",
+      "Essay": "https://nicholas0228.github.io/blog/coding-agents/",
+      "Prompts": "https://github.com/a-little-hoof/beating-neural-nets-in-generation/tree/b75b1e1e7ad8233fedb25ea29caede01c42e391c/cifar10/prompts",
+      "X": "https://x.com/XiaoyuW9401147/status/2137818236578406508"
+    },
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "The authors publish prompts from twelve rounds on CIFAR-10. The coding agent revises the generator after inspecting samples and quality measurements. Its output is an image.",
+        "作者公开了 CIFAR-10 的十二轮提示。编程智能体查看样本和质量评测后修改生成程序，最终输出一张图像。"
+      ],
+      "source": "https://github.com/a-little-hoof/beating-neural-nets-in-generation/tree/b75b1e1e7ad8233fedb25ea29caede01c42e391c/cifar10/prompts"
+    }
+  },
+  {
+    "id": "myjepa",
+    "category": "control",
+    "name": [
+      "myjepa · RGB manipulation",
+      "myjepa · RGB 视觉操作"
+    ],
+    "author": "Haochen Zhao",
+    "year": 2026,
+    "size": "4,335 B",
+    "summary": [
+      "Two arms arrange letters, turn a cube face, insert a marker and pack earbuds. The fifth test pushes letters out of place during the task.",
+      "双臂排列字母、转动魔方的一层、插入白板笔、将耳机收入盒内。第五项在摆放中途推开字母，考察恢复能力。"
+    ],
+    "detail": [
+      "The RGB policy, vision and calibration files total 4,335 bytes. Shared inverse kinematics, servo loops and the simulator sit outside that budget. The authors report 24,980 successes in 25,000 tests in a custom marked simulation. Our separate check passed the first two seeds per task and the four sensor tests. The video shows five trials retimed by the author to finish together.",
+      "RGB 策略、视觉和标定三个文件共 4,335 字节，底层逆运动学、伺服控制和模拟器另计。作者在带颜色标记的自建仿真中报告 24,980/25,000 成功。我们单独复跑了每项前两个测试种子和四项传感器检查，均通过。原作者对五段试验录像分别变速以便同时结束。"
+    ],
+    "links": {
+      "Code": "https://github.com/HaochenZhao/myjepa",
+      "Policy": "https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/rgb/policy.py",
+      "Vision": "https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/rgb/vision.py",
+      "Calibration": "https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/rgb/calibration.py",
+      "Scores": "https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/reports/rgb/rgb-test-1798549088498491896/summary.json",
+      "X": "https://x.com/zhao_vector/status/2137904726234841173"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://x.com/zhao_vector/status/2137904726234841173",
+      "why": [
+        "A coding agent revised rules after failures in randomized simulations. The two letter tasks use wrist images to check grasps and can look again. The other three use one overhead photo and follow the resulting motion plan.",
+        "编程智能体依据随机仿真的失败情况改写规则。两项字母任务使用腕部图像检查抓取，必要时重新观察。其余三项根据一张俯拍图规划后开环执行。"
       ]
     }
   }

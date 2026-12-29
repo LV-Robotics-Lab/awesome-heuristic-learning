@@ -1,4 +1,4 @@
-import {sineInference, sineLines} from './sine.js?v=notes1';
+import {sineInference, sineLines} from './sine.js?v=voices';
 
 // NumPy semantics for the 154 and 147 byte programs. The remote file is data,
 // never a script. Only the packed weights are used for inference.
@@ -12,18 +12,20 @@ export async function parsePrograms(text) {
   const hashes = [
     'fc5c9c26a0b8a3070219a59473ef96804cbcdb145dfe48d835455f2bad2e5b39',
     '22345f8d748d5aeabf18893c5cd561295b8d480273e78e7b5d595b988540937a',
-    'c0b0c5049d388a7072de38d568b82fc8e2d2e2e610571c61ae37aa0608d61a55'
+    'c0b0c5049d388a7072de38d568b82fc8e2d2e2e610571c61ae37aa0608d61a55',
+    '619e278345910894f23027f1efe8d1ae3ab550c4775b87d9bdc3e83dd85d6cb6',
+    'e1d593c3e7e9435b7e9160105327a113d70994bfa45dfc28966bbe83bdd53f52'
   ];
   return Promise.all(hashes.map(async (expected, i) => {
-    const entries = records[[0, 1, 3][i]];
+    const entries = records[[0, 1, 3, 4, 5][i]];
     const bytes = Uint8Array.from(entries, record => record[1]);
     const digest = await crypto.subtle.digest('SHA-256', bytes);
     const id = Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2, '0')).join('');
     if (id !== expected) throw new Error('Unexpected MNIST program');
-    if (bytes.length === 130) {
+    if (bytes.length <= 130) {
       const raw = entries.map(row => row[0]).join('');
       const key = Uint8Array.from(entries.filter(row => row[2]), row => row[1]);
-      if (key.length !== 64) throw new Error('Unexpected Jelly payload');
+      if (key.length !== (bytes.length === 96 ? 54 : 64)) throw new Error('Unexpected Jelly payload');
       return {raw, key, size: bytes.length};
     }
     const raw = new TextDecoder().decode(bytes);
@@ -112,7 +114,7 @@ function powers(key) {
 }
 
 export function linesFor(program) {
-  if (program.size === 130) return sineLines(program.key);
+  if (program.size <= 130) return sineLines(program.key);
   return [
     'X = image.reshape(28, 28)',
     'd1 = gradient(X)',
@@ -130,7 +132,7 @@ export function linesFor(program) {
 // Yield at operation boundaries. Components exposed to the view are the
 // intermediate arrays of this invocation and are never read from a prediction table.
 export function* infer(state, program, pixels) {
-  if (program.size === 130) return yield* sineInference(state, program.key, pixels);
+  if (program.size <= 130) return yield* sineInference(state, program.key, pixels);
   state.input = Uint8Array.from(pixels);
   yield {line: 0, value: '28 × 28 · uint8'};
   state.d1 = [derivative(state.input, 28), derivative(state.input, 1)];

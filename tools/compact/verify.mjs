@@ -33,20 +33,21 @@ const [file, nb, imageFile, labelFile] = await Promise.all([
 const X = gunzipSync(imageFile).subarray(16);
 const labels = gunzipSync(labelFile).subarray(8);
 const programs = await digits.parsePrograms(file.toString());
-assert.deepEqual(programs.map(p => p.size), [154, 147, 130]);
+assert.deepEqual(programs.map(p => p.size), [154, 147, 130, 128, 96]);
 // Verify that the readable trace exposes exactly the payload used at runtime.
 for (const program of programs) {
   const lines = digits.linesFor(program);
   const index = lines.findIndex(l => l.startsWith('key = '));
-  assert.equal(index, program.size === 130 ? 7 : 6);
+  assert.equal(index, program.size <= 130 ? 7 : 6);
   const literal = lines[index].split('"')[1];
-  const decoded = Buffer.from(literal, program.size === 130 ? 'hex' : 'ascii');
+  const decoded = Buffer.from(literal, program.size <= 130 ? 'hex' : 'ascii');
   assert.deepEqual([...decoded], [...program.key]);
   const events = Array.from(digits.infer({},program,X.subarray(0,784)));
   assert.deepEqual(events.map(e=>e.line),lines.map((_,i)=>i));
   assert.ok(events[index].value.startsWith(program.key.length+' B'));
 }
-const counts = [0, 0, 0];
+const counts = programs.map(() => 0);
+const outputs = programs.map(() => Buffer.alloc(labels.length));
 let disagreements = 0;
 const samples = JSON.parse(await readFile(new URL('../../data/samples.json', import.meta.url)));
 const gallery = new Map(samples.map(s => [s.index, s]));
@@ -55,6 +56,7 @@ for (let i = 0; i < labels.length; ++i) {
   const results = programs.map((program, j) => {
     const state = {};
     for (const _ of digits.infer(state, program, pixels)) { /* advance */ }
+    outputs[j][i] = state.prediction;
     counts[j] += Number(state.prediction === labels[i]);
     return state.prediction;
   });
@@ -66,7 +68,15 @@ for (let i = 0; i < labels.length; ++i) {
     assert.deepEqual(results.slice(0, 2), [saved.p154, saved.p147]);
   }
 }
-assert.deepEqual(counts, [9511, 9526, 9666]);
+// Byte streams produced independently by tools/compact/check_jelly.py.
+const jellyHashes = [
+  'f7fce0a89262c631682b6e077a3e41d82da720bb2a2917f3d667fd4f996f0cb2',
+  'f7fce0a89262c631682b6e077a3e41d82da720bb2a2917f3d667fd4f996f0cb2',
+  '71ccd8002ca662d5b562b632a01dcf12500a43db0ca46672d09c6115b3bdd6dc'
+];
+console.log('JS counts', counts);
+assert.deepEqual(outputs.slice(2).map(o=>createHash('sha256').update(o).digest('hex')),jellyHashes);
+assert.deepEqual(counts, [9511, 9526, 9666, 9666, 9513]);
 assert.equal(disagreements, 453);
 console.log('MNIST', labels.length, counts, 'NumPy disagreements', disagreements);
 
