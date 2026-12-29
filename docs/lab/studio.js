@@ -1,0 +1,144 @@
+import * as T from './vendor/three.module.min.js';
+import {OrbitControls} from './vendor/OrbitControls.js';
+const vec=(a)=>new T.Vector3(...a);
+const PI=Math.PI;
+const silver=0xdbdfe1,graphite=0x464c54,vermilion=0xff4b19;
+function pattern(){
+  const canvas=document.createElement('canvas');
+  canvas.width=512; canvas.height=256;
+  const g=canvas.getContext('2d');
+  for(let i=0;i<8;i++)for(let j=0;j<4;j++){
+    g.fillStyle=(i+j)%2?'#ff5516':'#fff5dc';g.fillRect(i*64,j*64,64,64);
+  }
+  const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
+  return tex;
+}
+function modelMesh({v,f}){
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.BufferAttribute(v,3));
+  g.setIndex(new T.BufferAttribute(f,1));
+  g.computeVertexNormals();
+  return g;
+}
+const finish=(color,metalness=.18,roughness=.5)=>new T.MeshStandardMaterial({color,metalness,roughness});
+function shapeOf(o,meshes,id){
+  const [r,h,d]=o.size;
+  let geo,mat;
+  switch(o.type){
+    case 7:{
+      geo=meshes[o.mesh];
+      const pad=/rubber|touch|sensor|tip_skin/i.test(o.body);
+      const dark=pad||o.color[0]+o.color[1]+o.color[2]<.88;
+      const color=id==='pen'?(dark?graphite:0xadb6bc):(dark?0x424d62:silver);
+      mat=finish(color,pad?.02:.28,pad?.77:.42);break;
+    }
+    case 2:
+      geo=new T.SphereGeometry(r,64,40).rotateX(PI/2);
+      mat=id==='ball'?new T.MeshStandardMaterial({map:pattern(),roughness:.34}):finish(vermilion);break;
+    case 3:
+      geo=new T.CapsuleGeometry(r,2*h,10,24).rotateX(PI/2);
+      mat=finish(id==='ant'?(o.i%2?0xf75b22:0xe2e0da):[0xd2d4d6,0xd2d4d6,0xff6226][o.i%3]);break;
+    case 5:
+      geo=new T.CylinderGeometry(r,r,h*2,48).rotateX(PI/2);
+      mat=finish(id==='ball'?0x3261d0:vermilion,.08,.35);break;
+    case 6:
+      geo=new T.BoxGeometry(2*r,2*h,2*d);mat=finish(silver);break;
+    default:return;
+  }
+  const obj=new T.Mesh(geo,mat);
+  if(id==='envpool'&&o.name==='cpole2')mat.color.set(0x88c7be);
+  if(id==='envpool'&&o.name==='cpole'){
+    // Visual pivot at the distal end of the lower link.
+    const pivot=new T.Mesh(new T.SphereGeometry(.069,24,16),finish(vermilion));
+    pivot.position.z=-h;obj.add(pivot);
+  }
+  if(id==='pen'&&o.type===5){
+    // Paint bands only. Collision shape and mass come directly from the MJB.
+    for(const end of [-1,1])for(const [offset,len,c] of [[.008,.016,end===1?0x28292e:0xfff7e0],[.018,.002,0xffebd1],[.022,.001,0xffebd1]]){
+      const ring=new T.Mesh(new T.CylinderGeometry(r*1.005,r*1.005,len+.0001,48).rotateX(PI/2),finish(c));
+      ring.position.z=end*(h-offset);obj.add(ring);
+    }
+  }
+  obj.matrixAutoUpdate=false;
+  return obj;
+}
+export function studio(view,id,initial){
+  const settings=initial.camera;
+  const scene=new T.Scene();
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  const canvas=renderer.domElement;
+  canvas.className='robot-view';view.replaceChildren(canvas);
+  const camera=new T.PerspectiveCamera(settings.fov||36,1,.002,140);
+  camera.up.set(...(settings.up||[0,0,1]));
+  camera.position.copy(vec(settings.eye));
+  const controls=new OrbitControls(camera,canvas);
+  controls.enablePan=false;controls.zoomToCursor=false;
+  controls.target.copy(vec(settings.target));
+  const distance=camera.position.distanceTo(controls.target);
+  controls.minDistance=distance*.4;controls.maxDistance=distance*3.5;
+  const cache=Object.fromEntries(Object.entries(initial.meshes).map(([k,v])=>[k,modelMesh(v)]));
+  const objects=[];
+  for(const s of initial.shapes){
+    const obj=shapeOf(s,cache,id);
+    if(obj){objects.push([s.i,obj]);scene.add(obj)}
+  }
+  if(id==='ant'||id==='envpool'){
+    const grid=new T.GridHelper(120,240,0x737875,0x424948);
+    grid.rotation.x=PI/2;grid.position.z=-.002;scene.add(grid);
+    scene.fog=new T.FogExp2(0x1a1d1c,.093);
+  }
+  scene.add(new T.HemisphereLight(0xf3f4ff,0xababaf,1.45));
+  for(const [xyz,col,intensity] of [
+    [[.15,-.7,1],0xfff6ed,2.4],[[-1,.5,.33],0xc9e3ff,2.0],[[.6,.8,.23],0xfff8ed,1.2],[[0,0,-1],0xb1c0d6,.55]]){
+    const l=new T.DirectionalLight(col,intensity);l.position.copy(vec(xyz));scene.add(l);
+  }
+  let current=initial,manual=false,scale=1;
+  const render=()=>renderer.render(scene,camera);
+  controls.addEventListener('start',()=>{manual=true});
+  controls.addEventListener('change',render);
+  function home(){
+    manual=false;
+    controls.target.copy(vec(settings.target));camera.position.copy(vec(settings.eye));
+    pose(current);
+  }
+  function pose(frame){
+    const {rot:R,pos:p,xy}=frame;
+    current=frame;
+    for(const [i,obj] of objects){
+      const a=i*9,b=i*3;
+      obj.matrix.set(R[a],R[a+1],R[a+2],p[b],R[a+3],R[a+4],R[a+5],p[b+1],
+        R[a+6],R[a+7],R[a+8],p[b+2],0,0,0,1);
+      obj.matrixWorldNeedsUpdate=true;
+    }
+    if(!manual){
+      const target=vec(settings.target),eye=vec(settings.eye);
+      if(settings.start){
+        const s=T.MathUtils.smoothstep(parseFloat(frame.time),0,.52);
+        target.lerp(vec(settings.start.target),1-s);eye.lerp(vec(settings.start.eye),1-s);
+      }
+      controls.target.copy(target);camera.position.copy(eye.sub(target).multiplyScalar(scale).add(target));
+    }
+    if(settings.follow){
+      const target=vec(settings.target).add(new T.Vector3(xy[0],xy[1],0));
+      camera.position.add(target.clone().sub(controls.target));controls.target.copy(target);
+    }
+    controls.update();render();
+  }
+  function resize(){
+    const w=view.clientWidth,h=view.clientHeight;
+    if(!w||!h)return;
+    renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;camera.updateProjectionMatrix();
+    scale=Math.max(1,1.14/camera.aspect);
+    pose(current);
+  }
+  const observer=new ResizeObserver(resize);observer.observe(view);
+  resize();
+  return {pose,home,destroy(){
+    observer.disconnect();controls.dispose();scene.traverse(o=>{
+      o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();
+    });
+    renderer.dispose();renderer.forceContextLoss();canvas.remove();
+  }};
+}

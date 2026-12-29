@@ -5,17 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Heuristic Policy · Awesome List</title>
-  <meta name="description" content="An illustrated collection of executable policies for control, recognition and dynamics, with original demos, code, and evaluation notes.">
+  <meta name="description" content="Explore how code can replace neural networks. Run programs in your browser and follow each decision line by line.">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/font.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab/lab.css">
+  <script src="lab/cases.js" defer></script>
   <script src="catalog.js" defer></script><script src="site.js" defer></script>
+  <script>
+    if (location.protocol !== 'file:') {
+      window.addEventListener('DOMContentLoaded', () => import('./lab/main.js'));
+    }
+  </script>
 </head>
 <body id="top">
   <header><div class="wrap bar">
     <a class="brand" href="#top"><img src="assets/mark.svg" width="30" height="30" alt="">Awesome List</a>
     <nav>
-      <a href="#showcase" data-en="Showcase" data-zh="案例"></a>
+      <a href="#showcase" data-en="Live demos" data-zh="在线实验"></a>
       <a href="#collection" data-en="Collection" data-zh="资源库"></a>
       <button id="about" data-en="About" data-zh="关于"></button>
       <a class="repo" href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy" target="_blank" rel="noopener noreferrer">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -26,14 +33,15 @@
     <section class="hero">
       <div>
         <h1>Heuristic Policy<span>.</span></h1>
-        <p data-en="A collection of small programs that control robots, recognize digits and predict how physical systems behave." data-zh="收集能直接读懂的策略程序。看一段代码如何控制灵巧手、识别手写数字，或预测物理系统的变化。"></p>
-        <a id="essay" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14"/></svg><span data-en="Read the essay" data-zh="灵感来源"></span><strong>Beating Neural Nets with Code</strong></a>
+        <p><span data-en="Explore how code can replace neural networks." data-zh="探索如何用代码替代神经网络。">Explore how code can replace neural networks.</span><br><span data-en="Run the programs and follow each decision line by line." data-zh="在浏览器里运行程序，逐行查看它如何做出决策。">Run the programs and follow each decision line by line.</span></p>
+        <a id="essay" href="./essay/"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14"/></svg><span data-en="Read the essay" data-zh="阅读文章"></span><strong>Beating Neural Nets with Code</strong></a>
       </div>
       <svg id="wave" viewBox="0 0 500 230" aria-hidden="true"></svg>
     </section>
     <section id="showcase">
-      <h2 data-en="Showcase" data-zh="案例展示"></h2>
-      <div class="gallery"></div>
+      <h2 class="sr-only" data-en="Live showcase" data-zh="在线实验"></h2>
+      <div id="lab"></div>
+      <div class="gallery" hidden></div>
     </section>
     <section id="collection">
       <div class="section-header"><h2><span data-en="Collection" data-zh="资源库"></span> <span id="total"></span></h2>

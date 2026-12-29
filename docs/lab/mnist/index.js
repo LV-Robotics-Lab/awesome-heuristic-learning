@@ -1,0 +1,261 @@
+import {referenceFile} from '../reference.js';
+import {parsePrograms, infer, linesFor, source, revision} from './engine.js';
+
+const ink = '#f1f2ec', soft = '#b6bcb7', accent = '#ff6538', grid = '#363c39';
+const mono = 'ui-monospace, "SFMono-Regular", Consolas, monospace';
+const style = '.hp-digit';
+const css = [
+  ['','height:100%;width:100%;display:flex;flex-direction:column;padding:14px 16px;gap:12px;background:#171917;color:#f1f2ec;box-sizing:border-box;container-type:inline-size'],
+  [' *','box-sizing:border-box'],
+  [' button','font:500 13px/1.2 Geist,system-ui,sans-serif;cursor:pointer;color:#d5d9d4;border:none;background:transparent;border-radius:5px;min-height:30px;min-width:20px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 clamp(4px,1.7cqw,13px)'],
+  [' button:hover','background:#343734;color:white'],
+  [' button:focus-visible','outline:2px solid #ff6538;outline-offset:2px'],
+  [' .d-tools','display:flex;align-items:center;gap:4px;flex-wrap:wrap'],
+  [' .d-model','display:flex;padding:2px;border-radius:7px;background:#282b28;margin-right:auto'],
+  [' .d-model button[aria-pressed=true]','background:#edf0eb;color:#171917'],
+  [' .d-tools>button','border:1px solid #515651'],
+  [' .d-tools>button[aria-pressed=true]','color:#ff8d68;border-color:#ff8d68'],
+  [' .d-display','display:block;flex:1 1 0;width:100%;min-height:0;touch-action:pan-y'],
+  [' .d-strip','display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;flex-shrink:0;padding:3px 1px'],
+  [' .d-strip button','flex:1 0 26px;padding:0;border:1px solid #424642;aspect-ratio:1;min-height:26px;max-height:44px'],
+  [' .d-strip button[aria-pressed=true]','background:#492c21;border-color:#ff6538'],
+  [' .d-strip canvas','display:block;width:100%;height:100%;max-height:42px']
+].map(([suffix, body]) => style + suffix + '{' + body + '}').join('\n');
+
+// Render a 28 × 28 sample, or a signed field, with nearest-neighbor pixel cells.
+function raster(ctx, data, x, y, width, rows = 28, cols = 28, signed = false) {
+  const size = width / cols;
+  const high = signed ? Math.max(1, ...data.map(Math.abs)) : 255;
+  for (let i = 0; i < rows * cols; i++) {
+    if (!data[i]) continue;
+    ctx.fillStyle = data[i] < 0 ? accent : ink;
+    ctx.globalAlpha = Math.min(1, Math.abs(data[i]) / high);
+    const l = x + i % cols * size, t = y + Math.floor(i / cols) * size;
+    ctx.fillRect(l, t, size - (size >= 4 ? .6 : 0), size - (size >= 4 ? .6 : 0));
+  }
+  ctx.globalAlpha = 1;
+}
+
+function plot(canvas, state, sample, hand, active, tr, jelly) {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (w < 40 || h < 50) return;
+  const ratio = Math.max(2, devicePixelRatio);
+  canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio, ratio);
+  function label(text, x, y, color = soft, size = 13, align = 'left') {
+    ctx.font = '500 ' + size + 'px ' + mono; ctx.fillStyle = color;
+    ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y);
+  }
+  function line(x, y, w, h, color) {
+    ctx.fillStyle = color; ctx.fillRect(x, y, w, h);
+  }
+
+  const narrow = w < 410, small = narrow ? 11 : 13;
+  const width = Math.min(Math.floor(w * .43), Math.floor((h - 34) * .80));
+  const size = Math.floor(width * .91), ox = Math.round((w * .47 - size) / 2);
+  const fh = Math.min(Math.floor(size * .26), Math.floor(h - size - 35));
+  const oy = Math.max(23, Math.round((h - size - fh) / 2));
+  const name = hand ? tr('Handwritten', '手写输入') : tr('Label ', '标签 ') + sample.label;
+  label(name, ox, oy - 15, ink, small);
+  if (!hand) label('#' + sample.index, ox + size, oy - 15, soft, small, 'right');
+
+  line(ox, oy, size, size, '#101210');
+  for (let i = 0; i <= 28; i++) {
+    const p = i * size / 28;
+    line(ox + p, oy, .6, size, '#292e29'); line(ox, oy + p, size, .6, '#292e29');
+  }
+  const border = active === 0 || hand ? accent : '#626860';
+  for (const x of [0, size]) for (const y of [0, size]) {
+    line(ox + x, oy + y, x ? -9 : 9, 1.5, border);
+    line(ox + x, oy + y, 1.5, y ? -9 : 9, border);
+  }
+  raster(ctx, sample.pixels, ox, oy, size);
+  if (hand && !sample.pixels.some(Boolean)) {
+    label(tr('Draw here', '在此手写'), ox + size / 2, oy + size / 2, ink, small, 'center');
+  }
+  if (fh >= 22) {
+    const bands = jelly ? [
+      [state.aligned, tr('Align', '校正'), active === 3],
+      [state.magnitude, tr('Edges', '边缘'), active === 4 || active === 5],
+      [state.features, 'sin', active === 6]
+    ] : [
+      [state.d1?.[0], '∂y', active === 1],
+      [active === 2 ? state.d2?.[2] : state.z?.[2], active === 2 ? '∂²y' : 'X·∂²y', active === 2 || active === 3],
+      [state.features ?? state.patch, 'iFFT', active === 4 || active === 5]
+    ];
+    bands.forEach(([map, title, focus], index) => {
+      const x = ox + (size - fh) * index / 2, y = oy + size + 8;
+      line(x, y, fh, fh, '#212522');
+      if (map) raster(ctx, map, x, y, fh, index === 2 ? 8 : 28, index === 2 ? 8 : 28, true);
+      if (focus) line(x, y, fh, 1.5, accent);
+      label(title, x + fh / 2, y + fh + 9, focus ? accent : soft, small - 1, 'center');
+    });
+  }
+
+  const sx = Math.ceil(.52 * w), end = w - 6;
+  const title = tr('Prediction', '预测数字');
+  label(title, sx, 17, ink, small);
+  const choice = state.prediction;
+  label(choice ?? '·', end - 6, 18, choice == null ? soft : accent, narrow ? 29 : 34, 'right');
+  const y0 = 41, row = (h - y0 - 21) / 10;
+  const max = state.scores ? Math.max(...state.scores.map(Math.abs)) : 1;
+  const exponent = Math.floor(Math.log10(max || 1));
+  const x0 = sx + 18, x1 = end - (narrow ? 0 : 57), center = (x0 + x1) / 2;
+  for (let i = 0; i < 10; i++) {
+    const yy = y0 + (i + .5) * row, selected = choice === i;
+    const value = state.scores?.[i], color = selected ? accent : '#a3ada4';
+    label(i, sx, yy, selected ? accent : ink, small);
+    line(x0, yy - 1, x1 - x0, 1, grid);
+    if (value != null) {
+      const dx = .48 * (x1 - x0) * value / (max || 1);
+      const height = row * .42;
+      line(center, yy - height / 2, dx, height, color);
+      if (!narrow) label((value / 10 ** exponent).toFixed(2), end, yy, color, small, 'right');
+    }
+  }
+  line(center, y0 + 2, 1, row * 10 - 4, '#68706b');
+  label(jelly ? tr('Highest wins', '最大值胜出') : tr('Lowest wins', '最小值胜出'), sx, h - 9, soft, small);
+  if (!narrow && state.scores) label('×10^' + exponent, end, h - 9, soft, small, 'right');
+  return {ox, oy, size};
+}
+
+export async function load({view, zh, signal, restart}) {
+  const tr = (a, b) => zh ? b : a;
+  const response = await referenceFile('https://raw.githubusercontent.com/' + revision, {signal, credentials:'omit'});
+  if (!response.ok) throw new Error(tr('Cannot load MNIST programs', '无法加载 MNIST 原程序'));
+  const programs = await parsePrograms(await response.text());
+  signal?.throwIfAborted();
+  const samples = window.catalog.samples;
+  const root = document.createElement('div'); root.className = 'hp-digit';
+  root.innerHTML = '<style>' + css + '</style><div class="d-tools">' +
+    '<div class="d-model"><button>154 B</button><button>147 B</button><button title="Jelly">130 B</button></div>' +
+    '<button class="d-mode"></button><button class="d-next"></button></div>' +
+    '<canvas class="d-display"></canvas><div class="d-strip"></div>';
+  view.replaceChildren(root);
+  const q = s => root.querySelector(s);
+  const canvas = q('.d-display'), strip = q('.d-strip'), mode = q('.d-mode'), next = q('.d-next');
+  const selectors = [...root.querySelectorAll('.d-model button')];
+  let variant = 0, index = 7, hand = false, active = -1, state = {}, dirty = true;
+  let bounds, stroke, manual = false, advance = false;
+  const sketch = {pixels: new Uint8Array(784)};
+  const current = () => hand ? sketch : samples[index];
+  const mark = () => { dirty = true; };
+
+  const thumbnails = samples.map((sample, i) => {
+    const button = document.createElement('button'), tile = document.createElement('canvas');
+    tile.width = 56; tile.height = 56;
+    raster(tile.getContext('2d'), sample.pixels, 0, 0, 56);
+    button.appendChild(tile); strip.appendChild(button);
+    button.title = tr('Test image ', '测试图 ') + '#' + sample.index;
+    button.setAttribute('aria-label', button.title);
+    button.onclick = () => { hand = false; index = i; begin(true); };
+    return button;
+  });
+
+  function sync() {
+    selectors.forEach((b, i) => b.setAttribute('aria-pressed', variant === i));
+    thumbnails.forEach((b, i) => b.setAttribute('aria-pressed', !hand && i === index));
+    if (!hand) {
+      const left = thumbnails[index].offsetLeft - thumbnails[0].offsetLeft;
+      if (left < strip.scrollLeft || left + thumbnails[index].offsetWidth > strip.scrollLeft + strip.clientWidth)
+        strip.scrollLeft = left - strip.clientWidth * .45;
+    }
+    mode.textContent = hand ? tr('Samples', '样本') : tr('Draw', '手写');
+    mode.setAttribute('aria-pressed', hand);
+    next.textContent = hand ? tr('Clear', '清空') : tr('Next', '下一张');
+    canvas.style.touchAction = hand ? 'none' : 'pan-y';
+    canvas.style.cursor = hand ? 'crosshair' : 'auto';
+    mark();
+  }
+
+  function reset() {
+    index = 7; hand = false; manual = false; advance = false; active = -1; state = {}; stroke = null;
+    sync();
+  }
+
+  function begin(once) {
+    manual = once; advance = false; active = -1; state = {}; stroke = null;
+    sync(); restart();
+  }
+  selectors.forEach((button, i) => button.onclick = () => {
+    variant = i;
+    api.lines = linesFor(programs[i]); api.raw = programs[i].raw;
+    begin(true);
+  });
+  next.onclick = () => {
+    if (hand) sketch.pixels.fill(0);
+    else index = (index + 1) % samples.length;
+    begin(true);
+  };
+  mode.onclick = () => {
+    hand = !hand;
+    if (hand) sketch.pixels.fill(0);
+    begin(true);
+  };
+
+  function point(e) {
+    const r = canvas.getBoundingClientRect();
+    return [(e.clientX - r.left - bounds.ox) / bounds.size * 28,
+            (e.clientY - r.top - bounds.oy) / bounds.size * 28];
+  }
+  function paint(e) {
+    if (!stroke || !bounds) return;
+    const [x, y] = point(e), [x0, y0] = stroke;
+    const steps = Math.max(1, Math.ceil(Math.hypot(x - x0, y - y0) * 2));
+    for (let t = 1; t <= steps; t++) {
+      const a = x0 + (x - x0) * t / steps, b = y0 + (y - y0) * t / steps;
+      for (let i = Math.max(0, Math.floor(b - 2)); i <= Math.min(27, b + 2); i++)
+        for (let j = Math.max(0, Math.floor(a - 2)); j <= Math.min(27, a + 2); j++) {
+          const alpha = Math.min(1, 2 - Math.hypot(j + .5 - a, i + .5 - b));
+          if (alpha > 0) sketch.pixels[i * 28 + j] = Math.max(sketch.pixels[i * 28 + j], Math.round(alpha * 255));
+        }
+    }
+    stroke = [x, y]; state = {}; active = -1; mark(); draw();
+  }
+  canvas.onpointerdown = e => {
+    if (!hand || !bounds || !e.isPrimary || e.button !== 0) return;
+    const p = point(e);
+    if (p.some(v => v < 0 || v >= 28)) return;
+    canvas.setPointerCapture(e.pointerId);
+    stroke = p; paint(e);
+  };
+  canvas.onpointermove = e => { if (e.isPrimary) paint(e); };
+  canvas.onlostpointercapture = () => { if (stroke) begin(true); };
+
+  function* tick() {
+    if (advance && !hand) { index = (index + 1) % samples.length; sync(); }
+    if (hand && (stroke || !sketch.pixels.some(Boolean))) return true;
+    state = {};
+    for (const event of infer(state, programs[variant], current().pixels)) {
+      if (stroke) return true;
+      active = event.line; mark();
+      if (active === api.lines.length - 1) event.hold = .95;
+      yield event;
+    }
+    advance = !hand;
+    const stop = manual || hand;
+    manual = false;
+    return stop;
+  }
+  function draw() {
+    if (!dirty) return;
+    bounds = plot(canvas, state, current(), hand, active, tr, programs[variant].size === 130);
+    canvas.setAttribute('aria-label', (hand ? tr('Handwriting', '手写输入') : '#' + current().index)
+      + ' · ' + tr('prediction ', '预测 ') + (state.prediction ?? '—'));
+    dirty = !bounds;
+  }
+  const resize = new ResizeObserver(() => { mark(); draw(); });
+  resize.observe(canvas);
+  const api = {
+    lines: linesFor(programs[variant]), raw: programs[variant].raw, source, tick, reset, draw, dt: 1.32,
+    time: () => (hand ? tr('Handwriting', '手写') : '#' + current().index) + ' · ' + (variant === 2 ? 'Jelly' : 'NumPy') + ' ' + programs[variant].size + ' B',
+    readout: () => [
+      hand ? [tr('Input', '输入'), '28 × 28'] : [tr('Label', '真值'), String(current().label)],
+      [tr('Prediction', '预测'), String(state.prediction ?? '—')]
+    ],
+    destroy() { resize.disconnect(); root.remove(); }
+  };
+  sync(); draw();
+  return api;
+}

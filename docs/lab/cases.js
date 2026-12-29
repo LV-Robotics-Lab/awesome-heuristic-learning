@@ -1,0 +1,16 @@
+// Stable fragments connect the collection and both READMEs to these runners.
+window.labCases = {
+  pen: ['Pen spinning','转笔','Unitree Dex5-S','365 B','physics'],
+  ball:['Sphere rotation','转球','BrainCo Revo3','103 B','physics'],
+  mnist:['MNIST','数字识别','MNIST','154 / 147 / 130 B','mnist'],
+  tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
+  ant:['Ant gait','四足步态','MuJoCo Ant','Rhythmic gait','physics'],
+  envpool:['Double pendulum','双倒立摆','EnvPool','Double pendulum','physics'],
+  go:['19×19 Go','围棋','19×19 Go','6.2 starter','go'],
+  cap:['Whiteboard','白板绘图','Code as Policies','Waypoints','cap'],
+  dsp:['Symbolic control','符号控制','Deep Symbolic Policy','Control','dsp'],
+  funsearch:['FunSearch','FunSearch','FunSearch','Bin packing','packing'],
+  eoh:['EoH','EoH','EoH','Bin packing','packing'],
+  sindy:['SINDy','SINDy','Lorenz system','SINDy','equations'],
+  pysr:['PySR','PySR','Symbolic regression','PySR','equations']
+};

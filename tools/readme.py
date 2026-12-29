@@ -29,6 +29,7 @@ CAPTIONS = {
     'mnist': ('3 classifiers', '3 个分类器'),
     'tanks': ('80 B of weights', '80 B 参数'),
 }
+RUNNABLE = {'pen','ball','mnist','tanks','ant','envpool','dsp','cap','go','sindy','pysr','funsearch','eoh'}
 PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code'}
 SHORT = {
@@ -77,9 +78,11 @@ def bullet(e, site, lang):
     url = links.pop(primary, next(iter(links.values())))
     text = SHORT.get(key,e['summary'])[lang]
     refs = []
+    if key in RUNNABLE:
+        refs.append(link(('Run','运行')[lang],site+'#'+key))
     if e.get('media'):
-        kind = ('Plot','曲线') if key=='tanks' else ('Demo','演示')
-        refs.append(link(kind[lang],site+'#'+key))
+        kind = ('Plot','原图') if key=='tanks' else ('Video','原视频')
+        refs.append(link(kind[lang],site+('#notes-' if key in RUNNABLE else '#')+key))
     for label, address in links.items():
         if key=='mnist' and label.endswith(' B'):
             continue
@@ -96,6 +99,8 @@ def render(entries,media,results,lang):
         return (en,cn)[lang]
     site = SITE + ('?lang=zh' if lang else '')
     nav = [link(t('Explore the gallery','打开演示页'),site),
+           link(t('Read the essay','英文解读'),SITE+'essay/'),
+           link(t('Reproduction notes','复现说明'),'REPRODUCTIONS.md'),
            t('[简体中文](README.zh-CN.md)','[English](README.md)'),
            link(t('Suggest a project','推荐项目'),SUGGEST),
            link(t('Contribute','参与贡献'),'CONTRIBUTING.md')]
@@ -104,12 +109,12 @@ def render(entries,media,results,lang):
     by_id = {e['id']:e for e in entries}
     parts = [
         '# Awesome Heuristic Policy [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)',
-        t('A curated list of programs that turn observations into decisions, from spinning a pen to recognizing a handwritten digit.',
-          '收集用程序做决策的工作，从灵巧手转笔到手写数字识别。'),
+        t('Explore how code can replace neural networks. Browse the research, run the programs and see how they were discovered.',
+          '探索如何用代码替代神经网络。这里收录可运行的程序、相关实验和自动发现这些程序的方法。'),
         '**'+' · '.join(nav)+'**',
         showcase(site, lang),
-        t('A robot picks actions over time. A classifier picks a label in one step. Score a correct label as 1 and a mistake as 0, and average reward equals accuracy. The list also covers models that predict the effect of an action and methods that discover these programs.',
-          '机器人连续选择动作，分类器只需选择一次标签。答对得 1 分，答错得 0 分，平均回报就等于准确率。这里也收录预测动作后果的动力学模型，以及自动发现这些程序的方法。'),
+        t('A neural network can help write a program that then runs on its own. A robot picks actions over time. A classifier picks a label in one step. Score a correct label as 1 and a mistake as 0, and average reward equals accuracy. The list also covers models that predict the effect of an action and methods that discover these programs.',
+          '神经网络可以参与编写程序，写好的程序可以独立运行。机器人连续选择动作，分类器只需选择一次标签。答对得 1 分，答错得 0 分，平均回报就等于准确率。这里也收录预测动作后果的动力学模型，以及自动发现这些程序的方法。'),
         '## '+t('Contents','目录'), ' · '.join(toc),
     ]
     for category,title in GROUPS.items():
@@ -128,8 +133,8 @@ def render(entries,media,results,lang):
                 author = {'SolsticeEm73365':'aiusecaneverything'}.get(score['name'],score['name'])
                 language = 'Python + NumPy' if score['language']=='NumPy' else score['language']
                 rows.append(f'| [{score["bytes"]} B]({url}) | {author} | {language} | {score["test"]/results["out_of"]["test"]:.2%} |')
-            parts += ['\n'.join(rows),t('Both Python scores were independently recomputed. The Jelly result comes from the linked benchmark and uses a different byte encoding.',
-                                         '两个 Python 成绩均已独立复算。Jelly 使用不同的字节编码，其成绩来自所链接的测评。')]
+            parts += ['\n'.join(rows),t('Our [JavaScript implementations](tools/compact/README.md) reproduced all three scores on the full test set. Jelly uses its own single-byte encoding and falls outside the Python rules.',
+                                         '三个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。')]
     parts += ['## '+t('Contributing','参与贡献'),
               t(f'Know a policy worth reading? [Suggest it]({SUGGEST}) with a primary source and a short explanation of the decision rule. See the [contribution guide](CONTRIBUTING.md) for pull requests.',
                 f'遇到了值得一读的策略？欢迎[推荐项目]({SUGGEST})，附上原始来源和一句决策机制说明。提交修改前请参阅[贡献指南](CONTRIBUTING.md)。')]

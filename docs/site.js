@@ -6,7 +6,7 @@ let zh = params.get('lang')==='zh';
 const localMedia = location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 let category='all';
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
-const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Discovery','算法发现'],essays:['Essays','文章'],video:['With video','有视频']};
+const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Discovery','算法发现'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
 const labels={Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文'};
 const paths={play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
@@ -19,6 +19,7 @@ const heading=e=>e.name[+zh];
 const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const item=id=>entries.find(e=>e.id===id);
+const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,id);
 const dlg=$('dialog');
 function drawWave(){
   const o=$('#wave');
@@ -72,7 +73,7 @@ function renderList(){
   const terms=$('#search').value.trim().toLowerCase().split(/\s+/);
   const visible=entries.filter(e=>{
     const line=[e.name,e.category,groups[e.category],e.author,e.summary,e.year,e.size,e.label,e.detail,e.note,Object.keys(e.links)].flat().join(' ').toLowerCase();
-    return (category==='all'||e.category===category||(category==='video'&&e.media?.some(k=>media[k].kind==='video')))&&terms.every(q=>line.includes(q));
+    return (category==='all'||e.category===category||(category==='live'&&live(e.id))||(category==='video'&&e.media?.some(k=>media[k].kind==='video')))&&terms.every(q=>line.includes(q));
   });
   $('#total').textContent=visible.length;
   $('#results').textContent=visible.length+tr(' entries',' 条结果');
@@ -82,14 +83,14 @@ function renderList(){
     return '<article><button class="entry" data-open="'+e.id+'"><span class="row-icon">'+icon(k)+'</span>'+
       '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small></span>'+
       '<span class="tag">'+pick(groups[e.category])+'</span><span class="summary">'+pick(e.summary)+'</span><time>'+e.year+'</time></button>'+
-      '<div class="go">'+external(url,sourceLabel(link))+'</div></article>'
+      '<div class="go">'+(live(e.id)?'<a class="run-link" href="#'+e.id+'">'+icon('play')+tr('Run','运行')+'</a>':external(url,sourceLabel(link)))+'</div></article>'
   }).join('')||'<div class="empty">'+tr('No entries match these filters.','未找到匹配的条目。')+' <button id="reset">'+tr('Clear filters','清除筛选')+'</button></div>';
 }
 function render(){
   document.documentElement.lang=tr('en','zh-CN');
   $$('[data-en]').forEach(el=>el.textContent=tr(el.dataset.en,el.dataset.zh));
   $('#lang span').textContent=tr('中文','EN');
-  $('#essay').href=item('bnn').links[tr('Essay','中文')];
+  $('#essay').href=location.protocol==='file:'?'essay/index.html':'./essay/';
   $('#close').ariaLabel=tr('Close','关闭');
   $('#search').placeholder=tr('Search collection','搜索项目、作者或任务');
   $('#search').ariaLabel=$('#search').placeholder;
@@ -97,7 +98,12 @@ function render(){
   if(md.href.startsWith('blob:')) URL.revokeObjectURL(md.href);
   md.download=tr('README.md','README.zh-CN.md');
   md.href=URL.createObjectURL(new Blob([pick(window.catalog.markdown)],{type:'text/markdown;charset=utf-8'}));
-  gallery(); filters(); renderList();
+  if(location.protocol==='file:'){
+    $('.gallery').hidden=false;
+    $('#lab').textContent=tr('Offline media · Start the preview server for live execution.','离线媒体 · 启动本地预览服务器即可运行程序。');
+    gallery();
+  }
+  filters(); renderList();
 }
 function mediaLabel(k){
   const names={'pen-spin':tr('Blog','作者博客'),unitree:tr('X post','X 原帖'),revo3:tr('X post','X 原帖'),'revo-gif':tr('Repository GIF','仓库 GIF'),cranmer154:'154 B · NumPy',solstice147:'147 B · NumPy',solstice130:'130 B · Jelly'};
@@ -208,13 +214,17 @@ function openItem(key,autoplay=true){
   if(!e&&key!=='about')return;
   if(key==='about'){
     body.innerHTML='<h2 id="dialog-title">'+tr('About Heuristic Policy','关于 Heuristic Policy')+'</h2>'+
+    '<p>'+tr('Explore how code can replace neural networks. A program can encode a decision as a formula, a search procedure or a sequence of rules. A neural network may still help write the program. Once written, the program can run on its own.','探索如何用代码替代神经网络。公式、搜索过程或一组规则都可以表示决策。神经网络可以参与编写程序，写好的程序可以独立运行。')+'</p>'+
     '<p>'+tr('A controller makes a sequence of decisions. A classifier can make just one. Give it an image, let it choose a digit and award one point for a correct answer. Average reward then equals accuracy.','控制器连续做决策，分类器也可以看作只做一次决策。输入图像，选择数字，答对得 1 分，答错得 0 分，平均回报就等于准确率。')+'</p>'+
     '<p>'+tr('A dynamics model answers a different question. Given an input, how will the system change? We include it here because the program itself makes the prediction inspectable.','动力学模型回答另一个问题。给定输入，系统怎样变化？这类模型也能用一小段可读程序表达，因此与控制和识别并列展示。')+'</p>'+
     '<p>'+tr('Entries link to an executable method, source material or a documented experiment. Byte counts describe different things across tasks. Results are from the linked authors or benchmarks unless a separate calculation is identified.','本页收录可追溯到具体程序、原文或实验的工作。不同任务的字节统计范围有所区别。除标明独立复算的项目外，结果来自作者或所链接的测评。')+'</p>'+
-    '<div class="links">'+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
+    '<p>'+tr('Live trace expands each decision into readable steps. Your browser runs JavaScript and, for 3D physics, MuJoCo WebAssembly. Open the second tab to compare the original source, an excerpt or a formula.','逐行视图将每次决策展开为可读的步骤。浏览器运行 JavaScript，三维物理仿真使用 MuJoCo WebAssembly。切换右侧标签可对照源码、节选或公式。')+'</p>'+
+    '<div class="links">'+external('https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/REPRODUCTIONS.md',tr('Reproduction notes','复现说明'))+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
   } else {
     const attached=e.media||[];
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
+      (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+tr('Run in browser','浏览器运行')+'</button>':'')+
+      (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
       (attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+mediaLabel(k)+'</button>').join('')+'</div>':'')+
       (attached.length?'<div id="player"></div>':'')+
       (e.metric?'<h3>'+pick(e.metric)+'</h3>':'')+'<p>'+pick(e.summary)+'</p>'+
@@ -232,8 +242,15 @@ function hashTo(id){
   try{history.replaceState(null,'',url)}catch(_){}
 }
 let previous='';
-function openByClick(id){previous=location.hash;hashTo(id);openItem(id)}
+function openByClick(id){
+  previous=location.hash;
+  hashTo(live(id)?'notes-'+id:id);
+  openItem(id)
+}
+window.addEventListener('notes',e=>openByClick(e.detail));
 document.addEventListener('click',ev=>{
+  const run=ev.target.closest('[data-run]');
+  if(run){previous='#'+run.dataset.run;dlg.close();window.dispatchEvent(new CustomEvent('selectdemo',{detail:run.dataset.run}));return}
   const b=ev.target.closest('[data-open],[data-filter],#reset');
   if(!b)return;
   if(b.dataset.open)openByClick(b.dataset.open);
@@ -252,12 +269,16 @@ document.addEventListener('keydown',ev=>{
 $('#lang').onclick=()=>{
   zh=!zh;const url=new URL(location.href);url.searchParams.set('lang',tr('en','zh'));
   try{history.replaceState(null,'',url)}catch(_){}
-  render()
+  render();window.dispatchEvent(new CustomEvent('language'));
 };
 drawWave();render();
 function followFragment(){
   const id=location.hash.slice(1);
-  if(item(id)||id==='about'){
+  if(live(id))return;
+  if(id.startsWith('notes-')&&item(id.slice(6))){
+    previous=live(id.slice(6))?'#'+id.slice(6):'';
+    openItem(id.slice(6),false);
+  }else if(item(id)||id==='about'){
     previous='';
     if(dlg.open)clearPlayer();
     openItem(id,false);

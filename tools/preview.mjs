@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = await realpath(fileURLToPath(new URL('../docs/', import.meta.url)));
 const port = Number(process.argv[2] || 4176);
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
+const types = {'.bin':'application/octet-stream','.wasm':'application/wasm','.json':'application/json','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
   '.woff2':'font/woff2','.svg':'image/svg+xml','.mp4':'video/mp4','.jpg':'image/jpeg',
   '.png':'image/png','.gif':'image/gif','.txt':'text/plain; charset=utf-8'};
 createServer(async (req,res) => {
@@ -15,7 +15,7 @@ createServer(async (req,res) => {
   if (!['GET','HEAD'].includes(req.method)) return end(405);
   try {
     const pathname = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
-    const file = await realpath(resolve(root, '.' + (pathname==='/'?'/index.html':pathname)));
+    const file = await realpath(resolve(root, '.' + (pathname.endsWith('/') ? pathname+'index.html' : pathname)));
     if (!file.startsWith(root+sep)||!types[extname(file)]) return end(404);
     const {size}=await stat(file);
     let start=0, stop=size-1;

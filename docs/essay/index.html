@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beating Neural Nets with Code · Heuristic Policy</title>
+  <meta name="description" content="An English retelling of Jiayi Weng’s experiments in heuristic learning, from feedback and control to ImageNet and Go.">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/font.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="essay.css">
+</head>
+<body id="top">
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img src="../assets/mark.svg" width="30" height="30" alt="">Heuristic Policy</a>
+  <nav><a href="../#showcase">Live demos</a><a href="../#collection">Collection</a><a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy">GitHub</a></nav>
+</div></header>
+<main>
+  <div class="intro">
+    <div class="label">Heuristic learning</div>
+    <h1>Beating Neural Nets <br>with Code<span>.</span></h1>
+    <p class="credit">Retold in English by LV Robotics Lab from <a href="https://trinkle23897.github.io/beating-neural-nets/#en">Jiayi Weng’s original essay</a>.</p>
+    <nav class="contents" aria-label="In this essay"><a href="#learning">Learning</a><a href="#robotics">Robot hands</a><a href="#vision">ImageNet</a><a href="#go">Go</a><a href="#reuse">Reuse</a></nav>
+  </div>
+  <article>
+    <p class="lead">Give a language model a Go board and ask where to play. Now give it a different job. Let it spend the next few days writing a Go player that anyone can run, long after the conversation ends. Which use of the model will win more games?</p>
+    <p>Jiayi Weng tried both. The question behind the experiment extends well beyond Go. How much of what we ask a neural network to do could we put into a program that runs on its own?</p>
+    <p>Six months earlier, in <a href="https://trinkle23897.github.io/learning-beyond-gradients/">Learning Beyond Gradients</a>, image recognition had seemed like a natural limit for programs written by coding agents. Then a newer agent, 6.3 Astra, built an ImageNet classifier that exceeded AlexNet’s accuracy. The earlier experiment had measured something important about the programmer. How much had it really told us about the limits of programs?</p>
+
+    <h2 id="learning">What changes when a program learns?</h2>
+    <p>Consider a paddle that follows a ball. At first it misses fast shots. A programmer estimates where the ball will be when it reaches the paddle. Now the paddle hardly misses, but the ball keeps returning to the same patch of empty space. A long stretch without a point suggests another edit. Change the place where the paddle meets the ball, and the next bounce takes a different path.</p>
+    <p>This is the learning loop in Weng’s experiments. Run a policy, examine what happened and revise the rule that produced the behavior. A score tells the programmer whether the edit helped. A trajectory can reveal which edit to try. The next revision can change a threshold, introduce a new state variable or replace an entire algorithm.</p>
+    <p>Neural networks give us a remarkably economical way to teach a machine. A person can label a picture in a second and still have no idea how to write a reliable recognition algorithm. Coding agents change the cost of trying the other route. We can afford to ask several programmers to tackle the same failure independently and test the programs they produce.</p>
+
+    <p>Weng pushes this economic argument to its limit. Imagine a lab where you could assign a million researchers to one problem. Which parts of intelligence would you still need to learn by adjusting the weights of a neural network? He calls the prospect of building a general intelligence out of the programs those researchers might devise <em>heuristic AGI</em>. The experiments start with a much smaller question. How far can a single coding agent get on a task we know how to score?</p>
+
+    <h2>How far can a few rules take a controller?</h2>
+    <p>The control experiments put a boundary around what a policy could see. Each task got its own program. It could use observations, elapsed steps and its own memory. The coding model could leave once the program was written.</p>
+    <figure>
+      <div class="tally"><span>7 higher</span><span>1</span><span>3 lower</span></div>
+      <figcaption>Mean return of the heuristic relative to a Minari neural policy on eleven MuJoCo tasks. The middle segment is a tie. Weng used the same 256 initial states for both policies on each task. <a href="https://github.com/Trinkle23897/beating-neural-nets/blob/main/results/mujoco11.csv">Task results</a></figcaption>
+    </figure>
+    <p>The picture varied by benchmark. Across 57 Atari games the comparison with Agent57 went the other way, with 19 wins, one tie and 37 losses for the heuristics. That comparison also involved different starting conditions and preprocessing. Both the choice of opponent and the way a test is run matter.</p>
+    <p>For the pen task, Weng changed what counted as success. The original Unitree policy had been trained to imitate a demonstration that began with a pen in hand. Weng dropped the pen toward a fixed wrist. To pass, the hand had to make contact, keep the pen off the floor for a minute and complete at least ten effective turns. Spinning backward cancels progress. That first catch changes the problem before the first turn even begins.</p>
+    <p>Weng’s <a href="https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree">365-byte controller</a> passed 913 of 1,024 simulated drops. Increasing the pen diameter from 16 to 17.6 mm cut that to 869. A script then used eight seconds of motion with the original pen to adjust the grip. The new grip passed 923 of the same drops with the thicker pen. What the script reused was a record of how the fingers had made contact. It needed no practice drops with the larger pen. <a href="https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree">Experimental setup</a></p>
+
+    <section id="robotics">
+      <div class="label">From our simulations</div>
+      <h2>When does a hand need to look?</h2>
+      <p>Open the two simulations below and watch each hand for a few seconds. The fingers close around an object, let it roll and make contact again. It is tempting to read every small adjustment as a reaction to slip. Pause the programs at the moment of contact. Where would the information about slip enter either calculation?</p>
+      <figure class="hands">
+        <a href="../#ball"><img src="run-ball.jpg" alt="Revo3 fingertips rolling a checkered sphere" width="749" height="558">Rotate the sphere ↗</a>
+        <a href="../?seed=845230#pen"><img src="run-pen.jpg" alt="Dex5-S fingers catching a red pen across the palm" width="749" height="558">Spin the pen ↗</a>
+        <figcaption>Frames from our MuJoCo runs at about 1.1 seconds. Open either simulation and use <strong>Step line</strong> to see what the controller reads.</figcaption>
+      </figure>
+      <p><a href="https://github.com/DavidLXu/revo3-heuristic-learning">Lixin Xu’s Revo3 controller</a> reads a clock. One sine wave and one cosine wave supply a shared rhythm. Each of 21 joints gets its own mixture, so one finger can press while another withdraws. In our 20-second run the sphere turned 5.74 times about the vertical axis. The counter on the screen knows how far the sphere has turned. The 103-byte program never reads that counter.</p>
+      <p>How can the fingers appear to respond? A commanded joint position and the motion you see are different things. When a fingertip meets the sphere, the contact force changes its motion. The next finger meets a sphere that has already moved. The joint actuators, friction and shape of the hand all help determine what happens between two commands. The high-level program can be open-loop with respect to the object while the physical interaction remains quite rich.</p>
+      <p>The Dex5-S has a different timing problem. A pen released a little higher reaches the hand a little later. Weng’s controller takes one noisy observation at release and uses the pen’s height and orientation to choose where to enter a sequence of eight hand poses. Each pose lasts 120 milliseconds. Once the sequence starts, the same 960-millisecond cycle repeats. The controller never checks whether the catch worked.</p>
+
+      <h3>What is that one observation worth?</h3>
+      <p>We ran the same 128 simulated drops twice with the 16 mm pen. In one run the program chose the starting point for each drop. In the other we kept the timing it chose for the very first drop, seed 845230. The eight poses, the simulated hand and the scoring rule stayed the same.</p>
+      <figure class="comparison">
+        <div><span>Timing chosen at release</span><strong>111 / 128</strong></div>
+        <div class="track"><i style="width:86.71875%"></i></div>
+        <div><span>Timing fixed to the first drop</span><strong>28 / 128</strong></div>
+        <div class="track fixed"><i style="width:21.875%"></i></div>
+        <figcaption>Successful drops in our paired MuJoCo WebAssembly experiment. We tested one fixed starting phase, chosen without optimization. <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/tools/pen/fixed-phase.csv">All 128 pairs</a> · <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/tree/main/tools/pen#what-does-the-release-observation-change">Method</a></figcaption>
+      </figure>
+      <p>Try <a href="../?seed=845231#pen">drop 845231</a>. The observation advances the cycle by 340 milliseconds and the hand completes 30.74 turns. Switch to <a href="../?seed=845231&amp;phase=fixed#pen">Fixed phase</a> and the pen hits the floor in 0.625 seconds. Now try <a href="../?seed=845241#pen">drop 845241</a>. The observed timing loses the pen. The <a href="../?seed=845241&amp;phase=fixed#pen">fixed timing</a> succeeds. Three of the 128 drops went this way.</p>
+      <p>That reversal suggests a useful next experiment. On a failed catch, slide the same motion forward or backward in time. If the catch starts working, the hand already has a usable motion for that drop. The part worth improving first is the rule that chooses when to start it. A failure count alone cannot tell you that.</p>
+
+      <h3>Where feedback earns its keep</h3>
+      <p>In the <a href="../#ant">walking experiment</a>, the legs also follow a rhythm. The controller reads the body’s heading and how quickly it is turning, then adjusts the hip targets. The rhythm handles the repeated work of taking a step. Feedback handles the error that would accumulate if each step turned the body a little farther off course.</p>
+      <p>Try the <a href="../#envpool">double pendulum</a> and press <strong>Push cart</strong>. The push arrives after the motion has begun. An observation taken at release could never tell the controller when you would press the button. Every 50 milliseconds the program reads the cart and both links, including their velocities, and computes a new motor command. A pole leaning left and falling farther left needs a different correction from one at the same angle already swinging back.</p>
+      <p>These examples suggest a way to read a robot policy. Find the last instant at which new information can change its next action. Then ask what could go wrong after that instant. On a physical hand, a late slip, a change in surface friction or a delayed camera frame could change the answer. The simulations give us specific disturbances to test on hardware. They leave the hardware results open.</p>
+    </section>
+
+    <h2 id="vision">How can code recognize an image?</h2>
+    <p>It is easy to see how a programmer might discover a rhythm for a hand. What is the corresponding insight for recognizing a cat in a photograph? This was the problem Weng had once put beyond the reach of a coding agent.</p>
+    <p>The ImageNet experiment set aside pretrained features, neural networks and gradient descent. Two independent coding sessions reached for Fisher vectors and ridge regression. The winning program processes patches at nine scales. It measures local color and edge structure, summarizes how a picture’s patches differ from a learned visual vocabulary, then scores a thousand possible labels.</p>
+    <p>Its most interesting move comes after that first decision. Imagine two photographs that both score highly for Persian cat. One might also score highly for several other fluffy animals. The pattern across those scores could help distinguish a genuine match from a false alarm. For each of the leading 25 candidates, a second classifier examines 512 related scores and revises the ranking.</p>
+    <p>The selected system reached <strong>66.0% top‑1 accuracy</strong> on the official validation set. That puts it between AlexNet at 56.5% and ResNet‑18 at 69.8%. There is plenty of learning inside this program. The training images determine the visual statistics and the fitted coefficients. The coding agent chose how those quantities would be learned and used. The <a href="https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet">released implementation</a> makes both parts visible.</p>
+
+    <h2 id="go">Should the agent play the game?</h2>
+    <p>Against Pachi 500, the model choosing a move on every turn won six of 32 games. The first player it wrote did far worse. It won just once in 512 games. Had the experiment stopped there, direct play would have looked like the obvious choice.</p>
+    <p>Instead, the agent kept revising the player. Monte Carlo tree search explored continuations. Local patterns helped choose promising moves. Tables and trees estimated how territory might end up divided. After each round, the programmer could inspect self-play and three win rates, one per opponent. It never saw the moves in those evaluation games.</p>
+    <p>After 300 rounds and 36,000 self-play games, the selected program won <strong>384 of 512</strong> fresh games against Pachi 500. The two experiments used very different budgets. What makes the result striking is what remains after that work. A reusable <a href="https://github.com/Trinkle23897/beating-neural-nets/tree/main/go">C++ player</a> carries its search procedure and 34.9 MiB of learned information into every subsequent game.</p>
+
+    <h2 id="reuse">What is worth keeping?</h2>
+    <p>Draw a boundary around the weights of a model and the architecture sits outside it. Draw a boundary around a short program and the simulator, numerical library and fitted tables may disappear from the accounting. To understand what a system has learned, it helps to ask where its decisions are stored and what still has to happen each time it runs.</p>
+    <p>Take a decision tree and rewrite each branch as an <em>if</em> statement. The file of learned parameters shrinks, perhaps to nothing. Every decision stays the same. The same ambiguity arises when a coding assistant learns to run tests after an edit. That habit could live in a prompt, a reusable procedure or the network’s weights. A measure of intelligence that counts only one of those places will miss the others.</p>
+    <p>In a separate CIFAR‑100 experiment Weng counted the program along with the rules it had learned. A 1.62 MB version classified 72.07% of test images correctly. Keeping the training images brought the size to 79.93 MB and accuracy to 79.66%. Here we can put a price on remembering examples.</p>
+    <p>Weng carries that idea into robotics. A robot approaching unfamiliar terrain might use the time before contact to design and test a controller in simulation. Next time it could retrieve the controller, check whether the conditions still fit and use it again. A behavior that looks like a reflex could be the result of considerable earlier reasoning.</p>
+    <p>Now return to the lab with a million researchers. Weng imagines that a future neural system could supply those researchers itself. Run many copies in parallel, give each a part of the problem and let them build a successor whose capabilities live entirely in code. Could that successor improve itself by editing individual procedures and testing the effects of each change? A local fix can be fast. Knowing which other behaviors it might break is much harder. The experiments above establish that program revision can produce useful specialists. Whether the same process can build a general intelligence is still open.</p>
+
+    <hr>
+    <h2>Try the idea here</h2>
+    <p>Our collection treats a digit classifier as a one-decision policy. Give it one point for a correct label and zero otherwise. Average reward is then exactly accuracy. A dynamics model plays a different role. It predicts what follows an input, which can help a controller decide what to do next.</p>
+    <p>Use <strong>Live trace</strong> to inspect an expanded calculation and <strong>Step line</strong> to advance one operation. The browser runs JavaScript implementations, with MuJoCo WebAssembly for the 3D scenes. The original programs, formulas and recordings are linked separately. Weng’s benchmark results and our hand simulations use separate evaluations. The <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-policy/blob/main/REPRODUCTIONS.md">reproduction notes</a> describe exactly what we ran.</p>
+    <div class="try"><a href="../#ball">Rotate a sphere</a><a href="../#mnist">Write a digit</a><a href="../#tanks">Follow the water</a></div>
+  </article>
+</main>
+<footer class="wrap"><a class="brand" href="../"><img src="../assets/mark.svg" width="24" height="24" alt="">Heuristic Policy</a><a href="https://trinkle23897.github.io/beating-neural-nets/#en">Original essay</a><a href="#top">Back to top</a></footer>
+<script>
+  if(location.protocol==='file:')for(const a of document.querySelectorAll('a[href^="../"]')){
+    a.setAttribute('href',a.getAttribute('href').replace('../','../index.html'));
+  }
+</script>
+</body>
+</html>

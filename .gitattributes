@@ -1,0 +1,2 @@
+# Preserve upstream generated JavaScript without normalizing its whitespace.
+docs/lab/vendor/mujoco.js -whitespace linguist-vendored

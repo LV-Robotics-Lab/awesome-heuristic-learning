@@ -123,8 +123,8 @@
       "154 B 和 147 B 程序分别答对 9,511 和 9,526 张，其中 9,324 张都答对。在答案不一致的样本里，187 张只有前者正确，202 张只有后者正确，64 张双方都错。选择下方样本可以查看两个程序的判断。"
     ],
     "note": [
-      "The two NumPy scores were independently recomputed on the standard test set. Cranmer allows printable ASCII Python and NumPy only, with no test-set fitting. The benchmark reports 96.66% for a separate 130 B Jelly entry using its own code page.",
-      "两个 NumPy 结果已用标准测试集独立复算。Cranmer 限定 Python、可打印 ASCII、只导入 NumPy，且不在测试集拟合权重。另一个 130 B 程序采用 Jelly 的单字节码页，测评记录为 96.66%，本页未复算该版本。"
+      "Our JavaScript implementations scored 95.11%, 95.26% and 96.66% on all 10,000 test digits. Cranmer allows printable ASCII Python with NumPy only and no test-set fitting. The 130 B Jelly entry uses a separate code page and falls outside those rules.",
+      "三个 JavaScript 实现在全部 10,000 张测试图上的准确率分别为 95.11%、95.26% 和 96.66%。Cranmer 限定 Python、可打印 ASCII、只导入 NumPy，且不在测试集拟合权重。130 B 的 Jelly 程序使用独立的单字节码页，不属于这组规则。"
     ]
   },
   {

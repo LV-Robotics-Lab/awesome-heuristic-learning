@@ -1,0 +1,62 @@
+import init from './vendor/mujoco.js';
+import {Runner} from './runner.js';
+
+let runner, task, mj, renderState;
+async function loadPhysics(){
+  const r=await fetch(new URL('./vendor/mujoco.bin',import.meta.url));
+  if(!r.ok)throw Error('MuJoCo HTTP '+r.status);
+  const wasmBinary=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const module=await init({wasmBinary});
+  if(module.mj_versionString()!=='3.15.0')throw Error('Wrong MuJoCo build');
+  return module;
+}
+function geometries(model,id){
+  const shapes=[],meshes={};
+  for(let i=0;i<model.ngeom;i++){
+    const type=model.geom_type[i];
+    if(!type||model.geom_group[i]===3)continue;
+    const mesh=model.geom_dataid[i];
+    const name=mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,i)||'';
+    let material=model.geom_matid[i],color=material<0?model.geom_rgba.slice(i*4,i*4+4):model.mat_rgba.slice(material*4,material*4+4);
+    if(!color[3])continue;
+    const body=mj.mj_id2name(model,mj.mjtObj.mjOBJ_BODY.value,model.geom_bodyid[i])||'';
+    if(type===7&&!meshes[mesh]){
+      const va=model.mesh_vertadr[mesh]*3,fa=model.mesh_faceadr[mesh]*3;
+      meshes[mesh]={v:Float32Array.from(model.mesh_vert.subarray(va,va+model.mesh_vertnum[mesh]*3)),
+        f:Uint32Array.from(model.mesh_face.subarray(fa,fa+model.mesh_facenum[mesh]*3))};
+    }
+    shapes.push({i,type,name,body,color,mesh,size:model.geom_size.slice(3*i,3*i+3)});
+  }
+  return {shapes,meshes};
+}
+function frame(extra={}){
+  const {model,data}=task;
+  if(renderState.time!==data.time||extra.reset){
+    renderState.qpos.set(data.qpos);
+    renderState.time=data.time;
+    mj.mj_fwdPosition(model,renderState);
+  }
+  const pos=Float32Array.from(renderState.geom_xpos),rot=Float32Array.from(renderState.geom_xmat);
+  postMessage({...extra,...runner.state(),pos,rot,xy:renderState.qpos.slice(0,2)},[pos.buffer,rot.buffer]);
+}
+async function start({id,zh,seed,fixed}){
+  const mod=await import('./'+id+'/index.js');
+  mj=await loadPhysics();
+  task=await mod.load({mj,zh,signal:new AbortController().signal,id});
+  runner=new Runner(task);
+  if(id==='pen'){task.fixPhase(fixed);runner.reset(seed)}
+  renderState=new mj.MjData(task.model);
+  const {lines,raw,source,camera}=task;
+  frame({start:true,reset:true,lines,raw,source,camera,...geometries(task.model,id)});
+}
+function fail(e){postMessage({error:String(e?.message||e)})}
+self.onmessage=({data:m})=>{
+  try{
+    if(m.action==='start')return start(m).catch(fail);
+    if(m.action==='reset'){task.fixPhase?.(m.fixed);runner.reset(m.seed)}
+    if(m.action==='step')runner.step();
+    if(m.action==='kick')task.kick?.();
+    if(m.action==='advance')runner.advance(m.seconds,m.mode);
+    frame({reset:m.action==='reset',trace:m.action==='reset'&&task.fixPhase?task.lines:undefined});
+  }catch(e){fail(e)}
+};

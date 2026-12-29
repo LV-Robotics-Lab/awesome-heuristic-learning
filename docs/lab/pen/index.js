@@ -1,0 +1,210 @@
+import {referenceFile} from '../reference.js';
+// Unitree Dex5-S. Model notices in LICENSE.txt. Physics and trace notes in tools/pen.
+import {plant, weights, drops} from './inputs.js';
+
+const revision = 'e474aa969ba603e232554e2f2ac97b1f5824fb5d';
+const path = 'Trinkle23897/beating-neural-nets';
+const source = 'https://github.com/' + path + '/blob/' + revision + '/unitree/365b.py';
+const digest = '03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b';
+const dt = 0.02;
+const firstSeed = 845230;
+const stepsPerTick = 4;
+const ticksPerDrop = 3000;
+
+const camera = {
+  target: [-.076, 0, .111], eye: [.100, -.185, .454],
+  start: {target: [-.076, 0, .209], eye: [.214, -.297, .777]},
+};
+
+const lines = [
+  'e = camera_at_release()',
+  'v = complex(e[3], e[4]) ** 1e-6',
+  'a = -15278875*v.imag - 139.94*e[2] + 18.299',
+  'i = round(time / 0.02) % 48',
+  'p = int((a + i) % 48 / 6)',
+  'chars = packed[p::8]',
+  'u = [(ord(c)+26)%226 - 127 for c in chars]',
+  'ctrl[::2] = array(u) * 0.014',
+  'for _ in range(4): step_with_friction()',
+];
+
+// A failed external source request should never block the physics simulation.
+// The optional one-liner is verified and displayed as text. No remote code runs.
+async function fetchText(signal) {
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  const timeout = setTimeout(cancel, 3500);
+  signal?.addEventListener('abort', cancel, {once:true});
+  try {
+    const urls = [
+      'https://raw.githubusercontent.com/' + path + '/' + revision + '/unitree/365b.py',
+      'https://trinkle23897.github.io/beating-neural-nets/unitree/365b.py',
+    ];
+    for (const url of urls) {
+      if (controller.signal.aborted) break;
+      try {
+        const res = await referenceFile(url, {signal:controller.signal, credentials:'omit'});
+        if (!res.ok) continue;
+        const bytes = await res.arrayBuffer();
+        if (bytes.byteLength !== 365) continue;
+        const hash = await crypto.subtle.digest('SHA-256', bytes);
+        const hex = Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2,'0')).join('');
+        if (hex === digest) return new TextDecoder().decode(bytes);
+      } catch {}
+    }
+    return null;
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener('abort', cancel);
+  }
+}
+
+async function sceneBytes(signal) {
+  const res = await fetch(new URL('./dex5s.bin', import.meta.url), {signal});
+  if (!res.ok) throw new Error('Dex5-S model HTTP ' + res.status);
+  const stream = res.body.pipeThrough(new DecompressionStream('gzip'));
+  const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+  if (bytes.length !== 4793073) throw new Error('Incomplete Dex5-S scene');
+  return bytes;
+}
+
+function penAxis(q) {
+  const w = q[25], x = q[26], y = q[27], z = q[28];
+  return [1-2*(y*y+z*z), 2*(x*y+w*z), 2*(x*z-w*y)];
+}
+
+// Measure in the fixed palm's local coordinates. These perturbations were
+// sampled with the same NumPy seed as the initial pen state, before any motion.
+function observe(data, drop) {
+  const q = data.qpos, palm = data.xmat.subarray(9,18);
+  const local = (x, y, z) => [0,1,2].map(k => x*palm[k] + y*palm[k+3] + z*palm[k+6]);
+  const pos = local(q[22]-data.xpos[3], q[23]-data.xpos[4], q[24]-data.xpos[5]);
+  const [x,y,z] = local(...penAxis(q)), r = drop.rotation;
+  return [
+    ...pos.map((value,k) => .25*Math.tanh(4*(value+drop.offset[k]))),
+    ...[0,3,6].map(k => r[k]*x + r[k+1]*y + r[k+2]*z),
+  ];
+}
+
+function hasContact(data) {
+  if (!data.ncon) return false;
+  const contacts = data.contact;
+  try {
+    for (let i=0; i<data.ncon; i++) {
+      const c = contacts.get(i);
+      const touching = c.dist <= 0 && c.geom.includes(48) && !c.geom.includes(0);
+      c.delete();
+      if (touching) return true;
+    }
+    return false;
+  } finally { contacts.delete() }
+}
+
+export async function load({mj, zh, signal}) {
+  const [bytes, raw] = await Promise.all([sceneBytes(signal), fetchText(signal)]);
+  signal?.throwIfAborted();
+  const vfs = new mj.MjVFS();
+  let model;
+  try {
+    vfs.addBuffer('dex5s.mjb', bytes);
+    model = mj.MjModel.from_binary_path('dex5s.mjb', vfs);
+  } finally { vfs.delete() }
+  if (model.nq !== 29 || model.nu !== 44 || model.ngeom !== 49 ||
+      model.opt.timestep !== dt / stepsPerTick) {
+    model.delete();
+    throw new Error('Unexpected Dex5-S model. Use MuJoCo 3.15.0');
+  }
+  const data = new mj.MjData(model);
+  // The warning vector is owned by MjData. Hold its views, without deleting it.
+  const warnings = data.warning;
+  const warnStats = Array.from({length:warnings.size()}, (_,k) => warnings.get(k));
+  const staticFriction = model.dof_frictionloss.slice(0,22);
+  const radius = model.geom_size[3*48], half = model.geom_size[3*48+1];
+  const packed = raw ? raw.split("'")[1] : null;
+  const tr = (en,cn) => zh ? cn : en;
+  let drop, count, phase, pose, result, prior, sum, touched, fixed=false;
+  const turns = () => Math.abs(sum) / (2*Math.PI);
+
+  function reset(seed=firstSeed) {
+    const next = drops[Number(seed) - firstSeed];
+    if (!next) throw new RangeError('Dex5-S seed must be 845230–845357');
+    drop = next;
+    mj.mj_resetData(model, data);
+    model.dof_frictionloss.set(staticFriction);
+    data.qpos.fill(0,0,22);
+    data.qpos.set(drop.q,22);
+    mj.mj_forward(model,data);
+    prior = penAxis(data.qpos);
+    sum = count = 0;
+    phase = pose = result = null;
+    touched = false;
+  }
+
+  function advance() {
+    const {kinetic, span, speed} = plant;
+    const f = model.dof_frictionloss, vel = data.qvel;
+    for (let k=0; k<22; k++)
+      f[k] = kinetic[k] + span[k] * Math.exp(-((vel[k]/speed)**2));
+    mj.mj_step(model,data);
+    const axis = penAxis(data.qpos);
+    const [x,y,z] = axis;
+    const bottom = data.qpos[24] - half*Math.abs(z) - radius*Math.sqrt(Math.max(0,1-z*z));
+    if (!Number.isFinite(bottom) || warnStats.some(w => w.number)) {
+      result = tr('Warning','异常');
+    } else if (bottom <= 0) {
+      result = tr('Dropped','落地');
+    } else {
+      if (!touched) touched = hasContact(data);
+      sum += prior[0]*y - prior[1]*x;
+      prior = axis;
+    }
+  }
+
+  function* tick() {
+    if (result) return true;
+    if (count === 0) {
+      const e = fixed ? reference : observe(data,drop);
+      yield {line:0, value:'z = '+e[2].toFixed(4)};
+      // Principal complex power, retaining the imaginary component used below.
+      const angle = Math.atan2(e[4],e[3]), magnitude = Math.hypot(e[3],e[4]);
+      const imag = magnitude**1e-6 * Math.sin(angle*1e-6);
+      yield {line:1, value:'Im '+imag.toExponential(3)};
+      phase = -15278875*imag - 139.94*e[2] + 18.299;
+      yield {line:2, value:phase.toFixed(4)};
+    }
+    const i = Math.round(data.time/dt) % 48;
+    yield {line:3, value:String(i)};
+    // Python's modulo stays nonnegative, including negative initial phases.
+    pose = Math.floor((((phase+i)%48)+48)%48/6);
+    yield {line:4, value:String(pose)};
+    const keys = Array.from({length:22}, (_,joint) => joint*8+pose);
+    const chars = packed && keys.map(k => packed[k]);
+    yield {line:5, value:chars ? chars.slice(0,5).join('')+'…' : tr('22 targets','22 个目标')};
+    const u = chars ? chars.map(c => (c.charCodeAt(0)+26)%226-127) : keys.map(k => weights[k]);
+    yield {line:6, value:u.slice(0,3).join(', ')+'…'};
+    const ctrl = data.ctrl;
+    for (let k=0; k<22; k++) ctrl[k*2] = .014*u[k];
+    yield {line:7, value:'q₀ '+ctrl[0].toFixed(3)+' rad'};
+    for (let n=0; n<stepsPerTick && !result; n++) advance();
+    count++;
+    if (!result && count >= ticksPerDrop)
+      result = touched && turns()>=10 ? tr('Pass','通过') : tr('Fail','未通过');
+    yield {line:8, value:data.time.toFixed(3)+' s'};
+    return Boolean(result);
+  }
+
+  function readout() {
+    return [[tr('Turns','有效圈数'),turns().toFixed(2)], result ?
+      [tr('Result','结果'),result] : [tr('Pose','手势'),pose===null?'—':(pose+1)+' / 8']];
+  }
+  reset();
+  // The controlled comparison reuses only the first drop's noisy measurement.
+  // The pen state and simulator are reset to the user's selected drop as usual.
+  const reference=observe(data,drop);
+  const trace=lines.slice();
+  function fixPhase(on){
+    fixed=on;
+    trace[0]=fixed?'e = reference_observation(845230)':lines[0];
+  }
+  return {model,data,raw,lines:trace,source,tick,reset,readout,camera,dt,fixPhase};
+}
