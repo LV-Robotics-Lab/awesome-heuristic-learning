@@ -161,6 +161,14 @@ done
 
 To run just one mode, pass `MODE=closed` or `MODE=matched` to the Node command. To test another host, pass the gallery URL as a second argument. Chrome version and the exact measured errors are part of the report.
 
+### Atari 57 search results
+
+[Inspect a game](https://lv-robotics-lab.github.io/awesome-heuristic-learning/jiayi/?study=Breakout#search57) from [the early batch](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/learning-beyond-gradient.en.md#atari57). A search had access to a single 160 × 210 RGB frame or to RAM. The [summary](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/atari/atari57/atari57_env_mode_summary.csv) reports three independent searches per input mode and game. It gives the mean and maximum of their best scores. For example, the RAM searches on Breakout averaged 587.67. The highest score was 864.
+
+For each game we subtract the random score and divide by the human score minus the random score using the [inferred constants](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/atari/atari57/atari57_hns_normalization_inferred.csv). Keeping the higher mean for each game gives a median of 0.828 and 26 games at or above the human baseline. Selecting the best individual search gives 1.181 and 36 games. Both calculations select after seeing results. They measure a different quantity from a policy fixed in advance.
+
+[The index generator](../coverage.py) verifies every normalized group mean and maximum, both per-game selection rules and the four published aggregate rows. The release contains summary tables for this batch. The individual programs and trial logs required to rerun all 342 searches are absent. The later evaluation below starts with fixed programs.
+
 ### Beating Neural Nets with Code
 
 Use a separate installation. This later Atari evaluator takes raw RGB or four preprocessed frames and tests 31 initial delays. The program in [openings.py](openings.py) calls the author’s `score` function with each recorded seed and delay. It supports resuming, checks each key against the recorded opening and saves only numbers. For a quick check, pass `--first` or `--games Pong Breakout`.

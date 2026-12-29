@@ -30,7 +30,7 @@ main tbody tr:hover{background:#f4f2ec}
 main .direct{color:#8f300d}
 main .muted{color:var(--dim);font-size:14px}
 main .chooser{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
-.chooser input,.chooser select,main .pages button{min-width:0;font:14px/1.4 Geist,system-ui,sans-serif;border:1px solid #d3d2c9;border-radius:8px;background:#fff;padding:10px 12px;color:#1c1c1b;max-width:100%}
+.chooser input,.chooser select,.search-game select,main .pages button{min-width:0;font:14px/1.4 Geist,system-ui,sans-serif;border:1px solid #d3d2c9;border-radius:8px;background:#fff;padding:10px 12px;color:#1c1c1b;max-width:100%}
 .chooser input{flex:1 1 130px}
 .chooser select{flex:0 1 auto;max-width:39%}
 main .pages{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:12px 0;font:13px var(--mono);color:#50534c;flex-wrap:wrap}
@@ -75,3 +75,8 @@ main .detail{display:block;font-weight:400;font-size:13px;color:var(--dim);margi
 #atari td details summary{color:#a82c07}
 #atari td .detail{white-space:nowrap}
 main footer{justify-content:space-between}
+.search-game{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px;font-size:15px;font-weight:550}
+.search-game select{max-width:100%;font-family:inherit}
+#search57 .numbers .detail{white-space:nowrap}
+#search57 .numbers td:first-child{white-space:normal}
+@media(max-width:520px){#search57 :is(td,th){padding:9px 7px;font-size:13px}#search57 .numbers th{white-space:normal}}

@@ -60,7 +60,7 @@ function studies(){
   ];
   const part2=[
     [src(t('Pen spinning','转笔'),'bnn','unitree/365b.py'),t('Choose a starting phase from a reading at release or use one fixed phase on every drop.','可以在松笔时读取一次笔的状态来选相位，也能给所有初始条件固定同一个相位。'),run(t('Run','运行'),'pen')+' · '+link('48 '+t('phases','相位'),'../essay/#phase-sweep')+' · '+link(t('Grips','握法'),'#grips')],
-    [src(t('Go 6.2','围棋 6.2'),'bnn','go/6.2/start/solution.h')+' · '+src('6.3','bnn','go/6.3/selected/solution.h'),t('Choose a starter or a final player from either release. Play as Black or White, or let the program play both sides. The 6.3 final player won 75% against Pachi 500.','6.2 和 6.3 都能选择初版或终版，自弈到终局或任选黑白对弈。75% 是 6.3 终版对 Pachi 500 的胜率。'),run(t('Play','对弈'),'go63')+' · '+run(t('Self-play','自弈'),'go')],
+    [src(t('Go 6.2','围棋 6.2'),'bnn','go/6.2/start/solution.h')+' · '+src('6.3','bnn','go/6.3/selected/solution.h'),t('Choose a starter or a final player from either release. Play as Black or White, or let the program play both sides. The 6.3 final player won 75% against Pachi 500.','6.2 和 6.3 都能选择初版或终版，自弈到终局或任选黑白对弈。75% 是 6.3 终版对 Pachi 500 的胜率。'),run(t('Play','对弈'),'go63')+' · '+run(t('Self-play','自弈'),'go')+' · '+run(t('Verify','核对原局'),'go-check')],
     [src('CIFAR-100','bnn','cifar100/no-imports/README.md'),t('Run six programs from the essay and five more from the repository. Compare two ways to choose texture features on the same photograph.','可运行主表中的六版及仓库中的另外五版。在同一张照片上比较两种纹理取样方法。'),run(t('Run','运行'),'cifar100')+' · '+link(t('All eight','主表八版'),'#vision')],
     [src('ImageNet','bnn','imagenet/evaluate.py'),t('Versions 6.2 and 6.3 extract image features, pool them and score labels. See the training code and evaluation protocol.','6.2 与 6.3 提取并汇聚图像特征，为类别评分。可查训练代码与评测设置。'),notes(t('Sources','资料'),'imagenet')],
     [src(t('Transfer tests','跨任务验证'),'bnn','four-cv-tasks/scores.csv'),t('Fashion-MNIST, Omniglot, CamVid and NYU Depth V2 compare features with a convolutional network.','在 Fashion-MNIST、Omniglot、CamVid 和 NYU Depth V2 上与卷积网络比较。'),link(t('Files','文件'),fileRoute('four-cv-tasks/'))],
@@ -71,7 +71,7 @@ function studies(){
     h(names.lbg,3)+p(src('site/template.html','lbg','site/template.html')+t(' supplies the layout. The ',' 负责排版。')+src(t('renderer','渲染脚本'),'lbg','render_learning_beyond_gradient.py')+
     t(' inserts the article and its appendix from the ','把文章及复现附录填入模板。正文见')+src(t('English','英文'),'lbg','learning-beyond-gradient.en.md')+
     t(' and ','和')+src(t('Chinese sources','中文源码'),'lbg','learning-beyond-gradient.md')+t('. Section A.2 gives the commands.','，命令在附录 A.2。'),'muted')+
-    table(labels,rows)+h(names.bnn,3)+table(labels,part2);
+    table(labels,rows)+p(link(t('Atari 57 · Recalculate the search results','Atari 57 · 重算搜索结果'),'#search57'))+h(names.bnn,3)+table(labels,part2);
 }
 function grips(){
   const seed=(n,k,label)=>run(label,'pen','seed='+n+(k?'&grip='+k:''));
@@ -148,12 +148,64 @@ function chooser(id,label,modes,columns,data,match,row,n=12){
   next.onclick=()=>{page++; refresh()};
   refresh();
 }
+function searches(){
+  const el=$('#search57');
+  const dir='atari/atari57/';
+  const rows=Object.entries(S.searches).sort(([a],[b])=>a.localeCompare(b,'en'));
+  // Two group means and maxima per game, followed by the published PPO baselines.
+  const stats=rows.map(([name,[random,range,x,xMax,r,rMax,ppo,clean]])=>{
+    const norm=value=>(value-random)/range;
+    return {name,random,range,x,xMax,r,rMax,
+      values:[norm(x),norm(r),norm(Math.max(x,r)),norm(Math.max(xMax,rMax)),ppo,clean]};
+  });
+  const titles=[t('RGB · 3 runs','RGB · 3 次平均'),t('RAM · 3 runs','RAM · 3 次平均'),
+    t('Higher of the two means','两组均值取高'),t('Best of six runs','六次取最高'),'OpenAI Baselines PPO2','CleanRL EnvPool PPO'];
+  const aggregate=titles.map((name,i)=>{
+    const values=stats.map(row=>row.values[i]).sort((a,b)=>a-b);
+    return [name,values[28].toFixed(3),values.filter(x=>x>=1).length+' / 57'];
+  });
+  const file=(title,stem)=>src(title,'lbg',dir+stem+'.csv');
+  el.innerHTML=h(t('Atari 57 · How the score is selected','Atari 57 · 分数是怎么选的'))+
+    p(t('In Learning Beyond Gradients, the author ran three searches per game using a 160 × 210 RGB frame and three with access to RAM. Each search kept its highest score. Taking the better average for each game gives a median of 0.83. Picking one winner from all six raises it to 1.18.',
+      '《Learning Beyond Gradients》里，每个游戏用单帧 160 × 210 的 RGB 图像做三次搜索，允许读取内存再做三次。每次搜索保留最高分。按游戏比较两组均值，取较高者，总体中位数是 0.83。直接挑六次里的最高分，中位数升到 1.18。'))+
+    p(t('A human-normalized score (HNS) of 0 is the random baseline and 1 is the human baseline. The median is the 29th value after sorting the 57 games. The two PPO rows use the published benchmark scores.',
+      '归一化分数 HNS 为 0 代表随机水平，1 代表人类基准。把 57 个游戏的分数排序，第 29 个就是中位数。两组 PPO 数据取自原表。'))+
+    table([t('Selection','统计方式'),t('Median HNS','HNS 中位数'),t('HNS ≥ 1','达到人类基准')],aggregate,'numbers')+
+    '<div class="search-game"><label for="study-game">'+t('Inspect a game','查看单个游戏')+'</label><select id="study-game">'+
+      rows.map(([name])=>'<option>'+text(name)+'</option>').join('')+'</select></div><div class="game-stats" aria-live="polite"></div>'+
+    p(t('This calculation uses the author’s summary tables and inferred normalization constants. The release omits the individual search programs for this batch. The 342 searches have not been rerun. The later essay tests a separate set of ',
+        '此处用作者公布的汇总表和推算的归一化常数重算。仓库未提供这批搜索逐次产出的策略，无法据此重跑 342 次搜索。后一篇文章另有一组')+
+        link(t('executable policies','可执行策略'),'#atari')+t('.','。'),'note')+
+    p([src(t('Search prompt','搜索提示词'),'lbg',dir+'atari57_prompt_template.txt'),
+      file(t('Raw scores','分数汇总'),'atari57_env_mode_summary'),file(t('Normalization','归一化参数'),'atari57_hns_normalization_inferred'),
+      file(t('Per game','逐项对比'),'openrl_atari57_per_game_hns_comparison'),file(t('Medians','中位数'),'openrl_atari57_hns_comparison_summary')].join(' · '),'muted');
+  const select=$('#study-game');
+  select.value=stats.some(s=>s.name===params.get('study'))?params.get('study'):'Breakout';
+  const fmt=n=>Number(n.toFixed(3)).toLocaleString('en-US',{maximumFractionDigits:3});
+  const update=()=>{
+    const {x,r,xMax,rMax,random,range}=stats[select.selectedIndex];
+    const formula=value=>fmt(value)+detail('HNS '+((value-random)/range).toFixed(3));
+    el.querySelector('.game-stats').innerHTML=table([t('Input','输入'),t('Mean of three','三次均值'),t('Highest','最高分')],
+      [['RGB',formula(x),formula(xMax)],['RAM',formula(r),formula(rMax)]],'numbers')+
+      p('HNS = ('+t('score','原始分')+(random<0?' + ':' − ')+fmt(Math.abs(random))+') / '+fmt(range)+
+        t(' · Random ',' · 随机 ')+fmt(random)+t(' · Human ',' · 人类 ')+fmt(random+range),'muted');
+  };
+  select.onchange=()=>{
+    const url=new URL(location.href);
+    url.searchParams.set('study',select.value);
+    url.hash='search57';
+    if(location.protocol!=='file:')history.replaceState(null,'',url);
+    update();
+  };
+  update();
+}
+
 function arcade(){
   const ready=S.atari.every(r=>r[5]!==null);
   const cols=[t('Game · source','游戏与源码'),t('Input','输入'),t('Published','原文均分')];
   if(ready)cols.push(t('Local','本地均分'),t('Exact starts','得分相同'));
   const scored=S.atari.flatMap(r=>r[6]).length;
-  $('#atari').innerHTML=h('Atari · EnvPool 1.4.0')+
+  $('#atari').innerHTML=h('Atari · EnvPool 1.4.0')+p(link(t('Earlier experiment · 342 searches','前作 · 342 次搜索'),'#search57'),'muted')+
     p(t('There are 104 games. Eight have an extra policy for raw RGB frames. The standard policy sees four preprocessed frames. Each mean covers 31 starts with 0–30 initial no-ops. Atari-57 is a subset of the standard runs.','共 104 个游戏，其中 8 个另有直接读取 RGB 图像的策略。标准版输入为预处理后的四帧图像。每组在开局先等待 0 至 30 帧，取 31 局平均。Atari-57 是标准配置的子集。'))+
     p([src(t('Evaluation code','评估脚本'),'bnn','env/atari.py'),src(t('Original scores','原始分数'),'bnn','results/atari-openings.csv'),src('Atari-57','bnn','results/atari57.csv'),...(ready?[link(t('Local scores','本地结果'),docs.replace('README.md','openings.csv'))]:[])].join(' · '),'muted')+
     (ready?p(t('The original evaluator reproduced the published score on ','用原始评估程序逐局重跑，')+'<strong>'+(3472-scored).toLocaleString('en-US')+' / 3,472</strong>'+t(' starts. Open a count to compare any differences by starting delay. Matching scores alone do not prove identical actions.',' 局得分完全相同。点击有偏差的数字可以查看起始延迟及两次得分。得分一致并不能保证每一步动作一致。'),'note'):p(t('These means come from the authors’ score file. They are separate from the RAM policies in the earlier essay.','下表均分取自作者成绩文件，与前一篇文章中读取内存的策略分开统计。'),'note'));
@@ -207,8 +259,9 @@ locale();
 studies();
 grips();
 controls();
+searches();
 arcade();
 vision();
 files();
 const section=location.hash.slice(1);
-if(Object.hasOwn(nav,section))document.getElementById(section).scrollIntoView();
+if(section==='search57'||Object.hasOwn(nav,section))document.getElementById(section).scrollIntoView();
