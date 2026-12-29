@@ -1,6 +1,9 @@
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Adapted from EnvPool v1.4.0. The JS controllers handle one environment at a time.
-import {physics,configs} from './simulation.js?v=stand';
+import {physics,configs} from './simulation.js?v=gym11';
+import {envWorld} from '../vendor/mj311/index.js';
+import {models} from './models.js';
+import {verified} from '../upstream.js';
 import {explain} from './program.js?v=stand';
 const upstream='https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/mujoco/gym/heuristic.py#';
 const lines = [
@@ -16,21 +19,28 @@ const lines = [
 
 export async function load({mj,zh,signal,options}){
   const t=(en,cn)=>zh?cn:en;
-  const key=Object.hasOwn(configs,options?.scene)?options.scene:'double';
+  const key=Object.hasOwn(models,options?.scene)?options.scene:'double';
   async function file(name){
     const r=await fetch(new URL(name,import.meta.url),{signal});
     if(!r.ok)throw Error(name+' HTTP '+r.status);
     return r.text();
   }
   if(options?.scene==='cheetah'){
-    const {cheetah}=await import('./cheetah.js?v=tree');
+    const {cheetah}=await import('./cheetah.js?v=gym11');
     return cheetah({mj,signal,t,cpg:options.cpg,staged:options.staged,file});
   }
-  const [xml,starts,raw]=await Promise.all([
-    file(key==='double'?'scene.xml.txt':key+'.xml.txt'),file(key+'.json'),file(key+'.py.txt')
+  const meta=models[key];
+  const [world,raw]=await Promise.all([
+    envWorld(key,meta.model,signal,options?.scalar),
+    file((key==='stride'?'cheetah':key)+'.py.txt?v='+meta.program.slice(0,12))
   ]);
+  await verified(new TextEncoder().encode(raw),meta.program);
   signal?.throwIfAborted();
-  const sim=physics(mj,key,xml,JSON.parse(starts));
+  if(!Object.hasOwn(configs,key)){
+    const [{variant},{guide}]=await Promise.all([import('./variants.js'),import('./variation-guide.js')]);
+    return variant(key,world,raw,t,upstream,guide);
+  }
+  const sim=physics(world,key);
   const {data,config}=sim;
   function readout(){
     const {score,perturbed,outcome}=sim.metrics();
@@ -42,6 +52,6 @@ export async function load({mj,zh,signal,options}){
         [t('Tip height','摆尖高度'),data.site_xpos[2].toFixed(3)+' m'];
     return [primary,[perturbed?t('After push','有推力干扰'):t('Return','累计奖励'),score.toFixed(key==='pole'?0:4)]];
   }
-  return {...sim,...(explain(key,t)||{lines}),camera:{...config.camera,scene:key},
+  return {mj:world,...sim,...(explain(key,t)||{lines}),camera:{...config.camera,scene:key},
     source:upstream+config.anchor,raw,readout,detail:()=>({pool:sim.metrics()})};
 }

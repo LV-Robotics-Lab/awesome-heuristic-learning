@@ -1,3 +1,8 @@
+class Swimmer(_Survival):
+    """Propagate a body wave down the two hinges and steer along +x."""
+
+    task = "Swimmer-v5"
+
     def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
         """Adjust the first and last strokes of the 1,000-step swim."""
         yaw, neck, tail, _, vy, spin = obs[:, :6].T

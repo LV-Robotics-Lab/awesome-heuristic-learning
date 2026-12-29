@@ -1,0 +1,106 @@
+class Pusher(Heuristic):
+    """Approach from behind the puck, then push it into the goal disk."""
+
+    task = "Pusher-v5"
+
+    def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
+        """Aim the gripper in table coordinates and solve the arm geometry."""
+        tip, puck, goal = np.split(obs[:, 14:], 3, axis=1)
+        dx, dy = (goal - puck)[:, :2].T
+        gap = np.hypot(dx, dy)
+        rx, ry, rz = (puck - tip).T
+
+        # Near the far edge a straight approach runs out of reach. Angle
+        # the wrist inward to catch the puck with the side of the gripper.
+        edge = np.clip((0.72 - dx / 0.17 - dy / 0.16) / 0.86, 0, 1)
+        heading = np.arctan2(np.maximum(0.01345, dy), dx) - 0.5075 * edge
+        cx, cy = np.cos(heading), np.sin(heading)
+        ahead, across = rx * cx + ry * cy, ry * cx - rx * cy
+        push = np.clip((0.1532 - np.sqrt(rx**2 + ry**2 + rz**2)) / 0.1, 0, 1)
+        move = push * np.minimum(1, gap / 0.07)
+        lead = (
+            -0.05961 + 0.03506 * push - 0.09149 * np.maximum(0, 1 - gap / 0.06)
+        )
+        lead += move * (1.085 * ahead - 0.02413 * cx - 0.01863 * cy)
+        offset = move * (-0.3234 * across - 0.006386 + 0.01401 * cx)
+        x = (
+            puck[:, 0]
+            + lead * cx
+            - offset * cy
+            + push * (0.9037 * rx - 0.006118)
+        )
+        y = (
+            puck[:, 1]
+            + lead * cy
+            + offset * cx
+            + push * (0.6176 * ry - 0.01426)
+        )
+        x += edge * (-0.07942 + 0.07747 * push)
+        y += 0.6 + edge * (0.01433 - 0.02979 * push)
+        z = 0.3103 - 0.05132 * abs(cx) - 0.009218 * edge
+        z += (-0.0123 + 0.01384 * push) * cx - 0.01163 * push
+        swivel = np.minimum(
+            1.5, 1.566 + 0.2518 * cx - 0.2379 * push + 0.09774 * edge
+        )
+
+        # The shoulder is offset by 0.10 m. With links of 0.40 and
+        # 0.321 m, solve the reach quadratic for 0.40 + 0.321 cos(bend).
+        c, s = np.cos(swivel), np.sin(swivel)
+        h = (x * x + y * y + z * z + 0.4**2 - 0.321**2 - 0.1**2) / 0.2
+        b = 4 * h + 0.4 * c * c
+        disc = b * b - (15 + c * c) * (
+            h * h + z * z + c * c * (0.4**2 - 0.321**2)
+        )
+        reach = (b - np.sqrt(np.maximum(0, disc))) / (15 + c * c)
+        bend = np.arccos(np.clip((reach - 0.4) / 0.321, -1, 1))
+        sb, cb = np.sin(bend), np.cos(bend)
+        radius = np.sqrt(
+            np.maximum(0, reach**2 + (0.321 * sb * c) ** 2 - z * z)
+        )
+        lift = np.arctan2(z, radius) + np.arctan2(0.321 * c * sb, reach)
+        pan = np.arctan2(y, x) - np.arctan2(0.321 * s * sb, 0.1 + radius)
+        sl, cl = np.sin(lift), np.cos(lift)
+        elbow = np.arctan2(cl * s, sl * sb + cl * c * cb)
+        hand = pan + np.arctan2(s * sb, cl * cb + sl * c * sb)
+
+        roll = (
+            0.9592 * (heading - hand) + 0.7213 - 0.4985 * bend + 1.653 * across
+        )
+        wrist = -0.8779 - 0.0397 * cx - 0.1781 * edge
+        roll = np.clip(np.clip(roll, -1.49, 1.49) + 0.3832 * edge, -1.48, 1.48)
+        elbow += -0.05081 - 0.068 * cx + 0.254 * edge
+        target = np.column_stack((
+            pan,
+            lift,
+            -swivel,
+            -bend,
+            elbow,
+            wrist,
+            roll,
+        ))
+
+        # Stiffen the shoulder on contact while keeping the wrist compliant.
+        group = [0, 0, 1, 1, 2, 2, 2]
+        kp = [2.508, 0.9888, 0.2792] + push[:, None] * [
+            1.773,
+            0.2698,
+            -0.003313,
+        ]
+        kd = [0.9282, 0.2836, 0.02664] + push[:, None] * [
+            0.8385,
+            -0.01728,
+            0.03065,
+        ]
+        return np.clip(
+            kp[:, group] * (target - obs[:, :7]) - kd[:, group] * obs[:, 7:14],
+            -2,
+            2,
+        )
+
+    def _outcome(self, obs: np.ndarray, reward: float, terminated: bool) -> str:
+        # The object and goal have different fixed heights.
+        return (
+            "pushed"
+            if np.linalg.norm(obs[17:19] - obs[20:22]) <= 0.08
+            else "missed"
+        )

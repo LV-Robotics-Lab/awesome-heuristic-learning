@@ -174,7 +174,7 @@ python3.12 -m venv /tmp/bnn
 /tmp/bnn/bin/python ../beating-neural-nets/env/mujoco_eval.py all11
 ```
 
-The [MuJoCo output](mujoco.txt) uses the upstream exact comparison of return, step count and outcome for each of 256 seeds per task. Four tasks matched all starts. The [browser comparison](../envpool/README.md) also tests the double pendulum with the alternative standard-library normal draw order. The remaining tasks show why a close mean is insufficient. The authors recommend setting `NPY_DISABLE_CPU_FEATURES=AVX512F` on Linux x86-64 for Ant. The results here were measured on arm64.
+The [MuJoCo output](mujoco.txt) uses the upstream exact comparison of return, step count and outcome for each of 256 seeds per task. Four tasks matched all starts. This direct run used Apple silicon. For Ant, the authors specify `NPY_DISABLE_CPU_FEATURES=AVX512F` on Linux x86-64. The [browser implementation](../envpool/README.md) uses the published XMLs compiled on Linux with MuJoCo 3.11.0 and generates its own starts with the libstdc++ draw order. It matches all 2,816 archived returns, lengths and outcomes.
 
 The separate five-start HalfCheetah experiment runs a policy from each essay without an online planner. [Run the two policies](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=cheetah&seed=101#envpool) or [compare every step](../mj36/README.md). Its five pairs of returns matched the original CSV byte for byte, with means 4,785.301 and 14,921.292. This result tests a different configuration from staged MPC above.
 

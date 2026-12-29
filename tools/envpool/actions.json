@@ -1,0 +1,90 @@
+{
+  "hopper": {
+    "observation": 11,
+    "motors": 3,
+    "steps": 256000,
+    "commands": 768000,
+    "exact": 768000,
+    "max_abs": 0.0
+  },
+  "walker": {
+    "observation": 17,
+    "motors": 6,
+    "steps": 256000,
+    "commands": 1536000,
+    "exact": 1489897,
+    "max_abs": 7.688294445529209e-15
+  },
+  "pusher": {
+    "observation": 23,
+    "motors": 7,
+    "steps": 25600,
+    "commands": 179200,
+    "exact": 159721,
+    "max_abs": 1.8041124150158794e-14
+  },
+  "stride": {
+    "observation": 17,
+    "motors": 6,
+    "steps": 256000,
+    "commands": 1536000,
+    "exact": 1535999,
+    "max_abs": 1.1102230246251565e-16
+  },
+  "trot": {
+    "observation": 27,
+    "motors": 8,
+    "steps": 253517,
+    "commands": 2028136,
+    "exact": 1960908,
+    "max_abs": 9.159339953157541e-16
+  },
+  "stand": {
+    "observation": 45,
+    "motors": 17,
+    "steps": 256000,
+    "commands": 4352000,
+    "exact": 4302317,
+    "max_abs": 2.7755575615628914e-16
+  },
+  "humanoid": {
+    "observation": 45,
+    "motors": 17,
+    "steps": 255510,
+    "commands": 4343670,
+    "exact": 4325546,
+    "max_abs": 2.942091015256665e-15
+  },
+  "swim": {
+    "observation": 8,
+    "motors": 2,
+    "steps": 256000,
+    "commands": 512000,
+    "exact": 511003,
+    "max_abs": 1.1102230246251565e-16
+  },
+  "reach": {
+    "observation": 10,
+    "motors": 2,
+    "steps": 12800,
+    "commands": 25600,
+    "exact": 21465,
+    "max_abs": 1.936818760928105e-15
+  },
+  "pole": {
+    "observation": 4,
+    "motors": 1,
+    "steps": 256000,
+    "commands": 256000,
+    "exact": 256000,
+    "max_abs": 0.0
+  },
+  "double": {
+    "observation": 9,
+    "motors": 1,
+    "steps": 256000,
+    "commands": 256000,
+    "exact": 254428,
+    "max_abs": 1.1102230246251565e-16
+  }
+}

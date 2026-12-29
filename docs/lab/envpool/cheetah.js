@@ -7,7 +7,8 @@ const f=Math.fround;
 const log=(line,value)=>({line,value});
 const vector=a=>Array.from(a,x=>x.toFixed(3)).join(', ');
 
-function* gallop(d,step){
+export function* gallop(d,step,math){
+  const sin=math?.phase_sin??Math.sin;
   let [,z,pitch,rh,rk,rf,fh,fk]=d.qpos;
   const [vx,vz,omega,drh,drk,drf,dfh,dfk,dff]=d.qvel;
   yield log(0,vector([z,pitch,vx,vz,omega]));
@@ -98,7 +99,7 @@ function* gallop(d,step){
   const tilt=pitch+.05*spin;
   u[0]+=3.986*(tilt-clip(tilt,-.2,.2));
   yield log(5,vector(u));
-  let a=u.map(Math.tanh);
+  let a=u.map(math?.sat??Math.tanh);
   if(z<-.29&&vx<1.8)a=[-1,-1,-1,.4,.7,-.8].map(x=>step%4===0?x:-x);
   if(abs(pitch)>2.06)a=[-.34,-1.61,.37,-1,-1,-.62].map(x=>clip(5*sin(step*1.255-.115*omega+x)));
   yield log(6,vector(a));
@@ -154,7 +155,7 @@ export function race(data,starts,cpg){
   return {data,dt:.05,reset,tick,metrics,detail:()=>({pool:metrics()})};
 }
 
-function describe(t,cpg,raw){
+export function describe(t,cpg,raw){
   const title=cpg?t('Two rhythms and six joint targets','两种节拍，六个关节目标'):t('How do six phases make a gallop?','六个阶段怎样组成一次奔跑？');
   const summary=cpg?t('A phase oscillator sets the target angles. Feedback from each joint corrects the motion every 50 ms. The two frequencies and the 5 × 6 table are fixed during the run.',
     '振荡器生成目标角度，关节反馈每 50 毫秒修正一次动作。两个频率参数和 5 × 6 的系数表在整局内保持不变。'):

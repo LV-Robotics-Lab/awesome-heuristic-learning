@@ -1,3 +1,8 @@
+class InvertedPendulum(_Survival):
+    """Balance the pole and bring the cart back to the origin."""
+
+    task = "InvertedPendulum-v5"
+
     def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
         """Apply linear feedback about the upright equilibrium."""
         x, angle, speed, spin = obs.T

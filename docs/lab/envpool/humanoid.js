@@ -3,10 +3,10 @@
 const show=(a,unit='')=>a.toFixed(3)+unit;
 const values=a=>Array.from(a,x=>show(x)).join(', ');
 const line=(line,value)=>({line,value});
-const {sin,cos,atan2,asin,max,min,PI}=Math;
+const {max,min,PI}=Math;
 const clip=(v,lo,hi)=>max(lo,min(hi,v));
 const gear=[100,100,100,100,100,300,200,100,100,300,200,25,25,25,25,25,25];
-export function* humanoid(d,step){
+export function* humanoid(d,step,{atan2,asin,sin,cos}=Math){
   const q=d.qpos.subarray(7),dq=d.qvel.subarray(6);
   const [,,height,w,x,y,z]=d.qpos,[vx,vy,vz,wx,wy,wz]=d.qvel;
   yield line(0,show(height,' m')+' · '+show(vx,' m/s'));

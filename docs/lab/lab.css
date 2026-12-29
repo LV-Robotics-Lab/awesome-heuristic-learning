@@ -36,6 +36,8 @@
 .seed,.push{color:#c2c6bf;font-size:12px;gap:5px;background:#2d302e;padding:4px 9px;border-radius:6px}
 .seed select,.speed select{border:0;background:transparent;outline:none;appearance:none;color:#f7f9f5;font:13px var(--mono);cursor:pointer;padding-right:20px}
 .seed select option,.speed select option{background:white;color:#171917}
+.stage-head:has(.start-method) .seed select{box-sizing:content-box;width:7.25ch}
+.seed select optgroup{color:#171917;background:#fff}
 .seed svg,.speed svg{pointer-events:none;margin-left:-20px}
 .viewport{position:relative;min-width:0;min-height:0;overflow:hidden}
 .robot-view{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;background:radial-gradient(ellipse 63% 73% at 51% 47%,#353b3a87,transparent),radial-gradient(#353834 .85px,transparent .93px) center/19px 19px,#171a19}
@@ -323,4 +325,9 @@ body.big-lab{overflow:hidden}
   .stage-head:has(.pool-policy) .elapsed{position:absolute;right:9px;top:57px;background:#1b1f1cd9;padding:4px 6px;border-radius:4px}
   .stage-head:has(.pool-policy) .pool-scene select{width:108px}
   .stage-head:has(.pool-policy) .seed,.pool-policy{padding:5px 6px}
+}
+
+@container stage (max-width:349px){
+  .stage-head:has(.pool-policy) .pool-policy{margin-left:auto}
+  .stage-head:has(.pool-policy) .seed{position:absolute;left:9px;top:55px;z-index:2;background:#242927eb}
 }

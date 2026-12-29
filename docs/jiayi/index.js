@@ -87,24 +87,23 @@ function grips(){
     p([src('365b.py','bnn','unitree/365b.py'),src('365b-thick.py','bnn','unitree/365b-thick.py'),link(t('All 256 trials','全部 256 次结果'),docs.replace('lbg/README.md','pen/grips.csv')),link(t('Verification','复核方法'),docs.replace('lbg/README.md','pen/README.md#changing-the-grip'))].join(' · '),'muted');
 }
 function controls(){
-  const rows=S.mujoco.map(([name,anchor,author,own,n])=>[
-    src(name.replace('-v5',''),'ep','envpool/mujoco/gym/heuristic.py'+anchor),
-    String(author),String(own),n+' / 256'
-  ]);
+  const scenes={Ant:'ant',HalfCheetah:'cheetah',Pusher:'pusher',Reacher:'reach',Swimmer:'swim',Hopper:'hopper',Walker2d:'walker',
+    Humanoid:'humanoid',HumanoidStandup:'stand',InvertedPendulum:'pole',InvertedDoublePendulum:'double'};
+  const rows=S.mujoco.map(([name,anchor,author,own,n,browser])=>{
+    const title=name.replace('-v5',''),key=scenes[title];
+    const args='control='+key+(['ant','cheetah'].includes(key)?'&policy=envpool':'');
+    return [run(title,key==='ant'?'ant':'envpool',args),String(author),browser+' / 256',
+      String(own),n+' / 256',src(t('Python','源码'),'ep','envpool/mujoco/gym/heuristic.py'+anchor)];
+  });
   $('#controls').innerHTML=h('MuJoCo · EnvPool 1.4.0')+
-    p(t('Each policy ran on seeds 60,040,000 to 60,040,255. An exact episode has the same unrounded return, step count and outcome. Displayed means are rounded. Click a task for the original control law.','每项用种子 60,040,000 至 60,040,255。只有未舍入的回报、步数和终止类型都相同，才计为完全一致。下表均值经舍入，点击任务可读原始控制律。'))+
-    p([src(t('Evaluator','评估程序'),'bnn','env/mujoco_eval.py'),src(t('Author episodes','作者逐局数据'),'bnn','results/mujoco-episodes.csv'),link(t('Local scores','本地结果'),docs.replace('README.md','mujoco.txt'))].join(' · '),'muted')+
-    p(t('Run a full episode','运行完整一局')+' · '+[
-      run(t('Stand up','人形起身'),'envpool','control=stand'),
-      run(t('Humanoid','人形奔跑'),'envpool','control=humanoid'),
-      run(t('See the fall','看失败样本'),'envpool','control=humanoid&seed=60040211'),
-      run(t('Double pendulum','双倒立摆'),'envpool'),
-      run(t('Single pendulum','单倒立摆'),'envpool','control=pole'),
-      run(t('Reach a target','机械臂触点'),'envpool','control=reach'),
-      run(t('Swim','游泳机器人'),'envpool','control=swim')
-    ].join(' · '))+
-    p(t('The table shows native EnvPool results on Apple silicon. In the browser, the double pendulum uses the normal draw order of libstdc++ for its initial velocities. Chrome 159 matches all 1,536 episode lengths and outcomes and 1,535 published returns. On stand-up seed 60040142, Chrome and native EnvPool both finish 0.00003052 below the archive. Humanoid fell at step 510 on seed 60040211.','表中是 Apple 芯片上直接运行 EnvPool 的结果。浏览器版双倒立摆按 libstdc++ 的正态采样次序生成初速度，Chrome 159 中六项共 1,536 局，步数和结果全部一致，1,535 局的未舍入回报一致。人形起身的种子 60040142 在浏览器和原生环境中都比存档低约 0.00003052 分。人形机器人在种子 60040211 上于第 510 步摔倒。')+' '+link(t('Browser checks','浏览器复核'),docs.replace('/lbg/','/envpool/')),'note')+
-    table([t('Task','任务'),t('Published','原文均分'),t('Native','原生均分'),t('Native matches','原生一致局数')],rows,'numbers')+
+    p(t('Choose a task to run its controller. The browser generates each start from a seed, then computes the actions and physics. All 2,816 episodes matched the published unrounded return, step count and outcome. The table rounds the means.',
+      '点击任务名运行控制器。浏览器从种子生成起点，逐步计算动作与物理状态。2,816 局的未舍入总回报、步数和终止类型都与作者记录一致。表中的均值做了舍入。'))+
+    p([src(t('Evaluator','评估程序'),'bnn','env/mujoco_eval.py'),src(t('Author episodes','作者逐局数据'),'bnn','results/mujoco-episodes.csv'),
+      link(t('Browser checks','浏览器复核'),docs.replace('/lbg/','/envpool/')),link(t('Native runs','原生结果'),docs.replace('README.md','mujoco.txt'))].join(' · '),'muted')+
+    table([t('Run a task','运行任务'),t('Published mean','原文均分'),t('Chrome matches','浏览器一致局数'),t('Mac mean','Mac 均分'),t('Mac matches','Mac 一致局数'),t('Policy','策略')],rows,'numbers')+
+    p(t('The Mac columns come from the original EnvPool wheel on Apple silicon. A different order of random draws changes the initial velocities of the double pendulum. The browser follows Linux x86-64 and libstdc++ on seeds 60040000–60040255. An exact match can include a fall. ',
+      'Mac 两列来自在 Apple 芯片上直接运行的 EnvPool。不同标准库取随机数的顺序会改变双倒立摆初速度。浏览器按 Linux x86-64 和 libstdc++ 的顺序运行种子 60040000 至 60040255。复现也包括失败的局次。')+
+      run(t('Watch Humanoid fall at step 510','看人形机器人在第 510 步摔倒'),'envpool','control=humanoid&seed=60040211'),'note')+
     p(t('Two HalfCheetah programs run without an online planner. Chrome matches the actions, rewards and observations for 10,000 steps on the same five starts. The mean returns are 4,785.301 and 14,921.292. Tree MPC scores 11,836.693. It chose the same action as Python on all 5,000 steps. Three of 7,545,000 candidate scores differed by less than 6 × 10⁻¹³.','两套 HalfCheetah 程序都不做在线规划。固定相同的五个起点，浏览器中 10,000 步的动作、奖励和观测与原程序逐值一致。两套程序平均回报分别为 4,785.301 和 14,921.292。树搜索 MPC 的五局平均回报为 11,836.693。浏览器和 Python 在 5,000 步里选出的动作完全相同。7,545,000 个候选分数中有 3 个相差不到 6 × 10⁻¹³。')+' '+run('PD–CPG','envpool','control=cheetah&policy=cpg&seed=101')+' · '+run('Gallop','envpool','control=cheetah&seed=101')+' · '+run('Tree MPC','envpool','control=cheetah&policy=staged&seed=101')+' · '+link(t('Step checks','逐步复核'),docs.replace('/lbg/','/mj36/'))+' · '+src(t('Setup','设置'),'bnn','env/halfcheetah.py')+' · '+src(t('Returns','回报'),'bnn','results/halfcheetah.csv'),'note');
 }
 

@@ -1,0 +1,100 @@
+class Walker2d(_Survival):
+    """Time each stride from foot clearance and the motion of the other leg."""
+
+    task = "Walker2d-v5"
+
+    def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
+        """Share pitch correction between the feet as they pass each other."""
+        z, pitch = obs[:, :2].T
+        vx, vz, spin = obs[:, 8:11].T
+        # Stack the right and left legs. [::-1] selects the opposite leg.
+        hip, knee, ankle = obs[:, 2:8].reshape(-1, 2, 3).T
+        dh, dk, da = obs[:, 11:].reshape(-1, 2, 3).T
+        height = z - 1.13
+        lean = pitch + 0.04 * spin
+        slow = 7 - vx
+
+        # The lower of the heel and toe sets the support estimate. The
+        # foot has a 6 cm radius. Both models use the same leg geometry.
+        thigh = hip - pitch
+        shin = thigh + knee
+        reach = 0.45 * np.sin(thigh) + 0.50 * np.sin(shin)
+        heel = (
+            z
+            - 0.20 * np.cos(pitch)
+            - 0.45 * np.cos(thigh)
+            - 0.50 * np.cos(shin)
+        )
+        gap = heel + 0.20 * np.minimum(0, np.sin(shin + ankle)) - 0.06
+        load = np.clip(1 - 8 * gap, 0, 1)
+        # One knee bends first to break symmetry. After 0.2 s, use the
+        # foot separation and the predicted hip separation to time the stride.
+        start = np.array([[1], [-1]]) * max(0, 1 - step / 25)
+        lead = np.tanh(3 * (reach - reach[::-1]))
+        advance = hip + 0.0375 * dh
+        swing = np.tanh(2 * (advance - advance[::-1]))
+
+        # Share pitch correction between the loaded and leading legs.
+        drive = -2.989 * hip - 1.903 * knee - 0.103 * dk
+        drive += 1.858 * knee[::-1] + 0.08134 * dk[::-1] - 0.02659 * da[::-1]
+        drive -= 3.375 * reach[::-1]
+        drive -= 0.9855 + 1.798 * pitch - 0.094 * slow + 0.1444 * spin
+        drive += load * (1.104 + 0.1501 * dk - 1.854 * lean + 1.015 * vz)
+        drive += load[::-1] * (1.782 * lean - 0.2242 * slow)
+        drive += lead * (
+            2.946 * lean
+            - 2.43 * height
+            - 0.1287 * vz
+            + 1.06 * knee
+            + 1.73 * ankle
+        )
+        drive += swing * (0.7989 + 0.9646 * knee - 1.047 * ankle)
+
+        # Adjust knee bend to body height and foot support.
+        bend = 1.277 * hip - 1.896 * knee + 1.035 * ankle - 0.2236 * dk
+        bend -= 0.03687 * da
+        bend -= 0.7231 * knee[::-1] + 0.3914 * ankle[::-1] - 0.2525 * dh[::-1]
+        bend -= 4.462 * pitch - 0.2117 * slow + 0.2027 * vz + 0.1621 * spin
+        bend -= 1.74 * start
+        bend -= load * (
+            0.7559
+            + 1.422 * thigh
+            - 0.3005 * ankle
+            - 13.52 * height
+            - 1.124 * lean
+            - 0.8521 * vz
+        )
+        bend -= load[::-1] * (1.025 - 1.399 * lean)
+        bend += lead * (
+            1.698 * lean
+            - 13.34 * height
+            - 1.216 * vz
+            - 0.4182 * slow
+            + 0.9865 * knee
+            + 1.061 * ankle
+        )
+        bend -= swing * (0.6197 + 0.3054 * ankle)
+
+        # Use the opposite knee and the estimated load to time toe-off.
+        toe = 0.6828 * knee + 0.06861 * dk - 0.07498 * da
+        toe += 0.1718 * hip[::-1] + 1.827 * knee[::-1] - 0.01278 * dk[::-1]
+        toe += 0.09559 * spin + 0.9042 * start
+        toe -= load * (
+            0.2436
+            - 1.289 * ankle
+            - 6.285 * height
+            + 2.014 * lean
+            - 0.6747 * vz
+            - 0.3592 * slow
+        )
+        toe -= 0.1721 * slow * load[::-1]
+        toe -= lead * (
+            1.104
+            - 1.02 * lean
+            + 1.793 * height
+            + 0.2928 * vz
+            + 0.6044 * knee
+            - 2.788 * ankle
+        )
+        toe += swing * (0.8552 - 1.055 * knee - 1.956 * ankle)
+        return np.tanh(np.stack((drive, bend, toe)).T.reshape(-1, 6))

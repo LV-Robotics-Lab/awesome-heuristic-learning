@@ -1,6 +1,6 @@
 import * as T from '../vendor/three.module.min.js';
 
-import {track,runnerMaterial} from './track.js?v=stride';
+import {track,runnerMaterial} from './track.js?v=gym11';
 
 // These are visual materials. Only the source MJCF geoms interact with the solver.
 export function paintLink(obj,{name,body,size:[r,h]},scene){
@@ -11,6 +11,38 @@ export function paintLink(obj,{name,body,size:[r,h]},scene){
     return mesh;
   };
   if(scene==='humanoid'||scene==='stand')return runnerMaterial(obj,name,r,h,add);
+  if(scene==='hopper'||scene==='walker'){
+    const left=name.includes('left'),foot=name.startsWith('foot');
+    mat.color.set(name==='torso_geom'?0x99b5b8:foot?(left?0xbd512b:0x29353c):left||scene==='hopper'?0xff7034:0xe4e8e5);
+    mat.roughness=.37;mat.metalness=.25;obj.castShadow=obj.receiveShadow=true;
+    for(const side of [-1,1]){
+      const band=foot?0xf0e5ca:side===-1?0x394549:0x5a696e;
+      add(new T.CylinderGeometry(r*1.02,r*1.02,foot?.015:.023,36).rotateX(Math.PI/2),band,side*(h-.04));
+    }
+    return;
+  }
+  if(scene==='pusher'){
+    mat.roughness=.43;mat.metalness=.18;obj.castShadow=obj.receiveShadow=true;
+    if(body==='goal'){
+      mat.color.set(0x276762);mat.metalness=0;obj.castShadow=false;
+      for(const [radius,tube] of [[r-.003,.003],[.05,.0016]]){
+        const ring=add(new T.TorusGeometry(radius,tube,12,72),0x75f7d6,.0015);
+        ring.material.emissive.set(0x358e83);
+      }
+      for(const a of [0,Math.PI/2])add(new T.BoxGeometry(.032,.003,.001),0xb1ffed,.002).rotation.z=a;
+    }else if(body==='object'){
+      mat.color.set(0xff6723);
+      add(new T.TorusGeometry(r-.01,.002,12,64),0xffdfae,h+.0005);
+      add(new T.CylinderGeometry(r*1.002,r*1.002,.008,56).rotateX(Math.PI/2),0x913d23,-h+.008);
+    }else{
+      const fork=body==='r_wrist_roll_link'||name.startsWith('tip_arm');
+      mat.color.set(fork?0xf4c45c:({sp:0x829297,sl:0x404e58,ef:0x45545f,fr:0x465258,uar:0x465258,e1p:0x1e272c,e2p:0x1e272c})[name]||0xd4dedb);
+      if(['ua','fa','sp'].includes(name))for(const sign of [-1,1]){
+        add(new T.CylinderGeometry(r*1.015,r*1.015,.02,40).rotateX(Math.PI/2),0x34434c,sign*(h-.041));
+      }
+    }
+    return;
+  }
   if(scene==='cheetah'){
     const fore=name.startsWith('f'),foot=name.endsWith('foot');
     mat.color.set(foot?0x303c40:fore||name==='head'?0xff6929:0xe6ece9);
@@ -104,19 +136,42 @@ function water(scene){
   return xy=>{plane.position.set(xy[0],xy[1],-.108)};
 }
 
+// The benchmark uses a plane at z = -0.325 m. Marks are 10 cm apart.
+function bench(scene,renderer){
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const light=new T.DirectionalLight(0xfff7e6,1.7);
+  light.position.set(-.55,-1.26,1.72);light.target.position.set(.3,-.27,-.325);light.castShadow=true;
+  Object.assign(light.shadow.camera,{left:-.95,right:.95,top:.95,bottom:-.95,near:.1,far:4});
+  light.shadow.camera.updateProjectionMatrix();light.shadow.mapSize.set(1024,1024);
+  light.shadow.normalBias=.001;light.shadow.bias=-.00013;
+  scene.add(light,light.target);
+  const cv=document.createElement('canvas');cv.width=cv.height=1024;
+  const g=cv.getContext('2d');
+  g.fillStyle='#364248';g.fillRect(0,0,1024,1024);
+  for(let x=0;x<1024;x+=128)for(let y=0;y<1024;y+=128){
+    g.fillStyle='#45545a';g.fillRect(x,0,1,1024);g.fillRect(0,y,1024,1);
+    g.fillStyle='#6c797b';g.fillRect(x-5,y-1,11,3);g.fillRect(x-1,y-5,3,11);
+  }
+  const map=new T.CanvasTexture(cv);
+  map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(5,5);map.anisotropy=4;
+  const table=new T.Mesh(new T.PlaneGeometry(4,4),new T.MeshStandardMaterial({map,roughness:.8}));
+  table.position.set(0,0,-.325);table.receiveShadow=true;scene.add(table);
+}
+
 export function poolSurface(key,scene,renderer){
-  if(key==='humanoid'||key==='stand'||key==='cheetah')return track(scene,renderer);
+  if(key==='pusher')bench(scene,renderer);
+  if(key==='humanoid'||key==='stand'||key==='cheetah'||key==='hopper'||key==='walker')return track(scene,renderer);
   if(key==='reach')workSurface(scene,renderer);
   if(key==='swim')return water(scene);
 }
 
-// Hinge covers use the six exact joint anchors. They are display meshes only.
-export function axles(scene){
-  return Array.from({length:6},(_,i)=>{
+// Hinge covers follow the original joint anchors and have no collision bodies.
+export function axles(scene,key){
+  return Array.from({length:key==='hopper'?3:6},(_,i)=>{
     const joint=new T.Group();
-    const radius=[.062,.051,.045][i%3];
+    const radius=(key==='cheetah'?[.062,.051,.045]:[.066,.055,.049])[i%3];
     function cap(r,h,color){
-      const drum=new T.Mesh(new T.CylinderGeometry(r,r,h,36),new T.MeshStandardMaterial({color,roughness:.38,metalness:.42}));
+      const drum=new T.Mesh(new T.CylinderGeometry(r,r,h*(key==='cheetah'?1:1.21),36),new T.MeshStandardMaterial({color,roughness:.38,metalness:.42}));
       drum.castShadow=drum.receiveShadow=true;joint.add(drum);
     }
     cap(radius,.099,0x273238);

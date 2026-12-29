@@ -1,0 +1,53 @@
+class Hopper(_Survival):
+    """Use height and vertical velocity to time push-off and landing."""
+
+    task = "Hopper-v5"
+
+    def __call__(self, obs: np.ndarray, step: int) -> np.ndarray:
+        """Pump the leg toward running speed and catch backward rotation."""
+        z, pitch, thigh, knee, ankle, vx, vz, spin, dh, dk, da = obs.T
+        height = z - 1.25
+        shin = pitch - thigh - knee
+        # Twice the excess energy per unit mass over 3 m/s at reset height.
+        energy = vx**2 + vz**2 + 19.6 * height - 9
+        kick = np.clip(11.209 - 12 * z - 0.7796 * vz + 0.89219 * vx, 0, 1)
+        land = np.clip(0.57248 - vz, 0, 1)
+
+        # The hip normally keeps the torso level. Near the hip stop, use
+        # the knee and ankle to arrest the fall before |pitch| reaches 0.2.
+        lean = pitch + 0.024 * spin
+        guard = lean - np.clip(lean, -0.126, 0.126)
+        tip = np.maximum(0, -0.153 - pitch - 0.035 * spin) * np.clip(
+            8 * (0.15 + thigh), 0, 1
+        )
+        hip = -0.58105 - 0.16978 * land - kick * (0.18591 + 0.14901 * shin)
+        hip += (
+            0.0032828 * vx - 0.49153 * vz - 0.6294 * height - 0.013177 * energy
+        )
+        hip += 0.81215 * shin + 0.4729 * knee - 0.029466 * dh
+        hip -= 17.004 * pitch + 0.73278 * spin + 3.9978 * guard
+
+        bend = 1.0102 + 0.35528 * land + kick * (1.8728 + 1.7613 * shin)
+        bend -= (
+            0.69354 * vx + 0.37738 * vz + 1.0998 * height + 0.095995 * energy
+        )
+        bend -= 0.77354 * shin + 1.8775 * knee + 0.12158 * ankle
+        bend -= (
+            0.057892 * dh
+            + 0.11219 * dk
+            + 0.034312 * spin
+            + 11.433 * guard
+            - 11.081 * tip
+        )
+
+        toe = 0.35907 + 3.1808 * land + kick * (-2.5024 + 0.747 * shin)
+        toe += 7.2732 * height - 0.63841 * vx - 0.14923 * vz - 0.012523 * energy
+        toe += 0.29981 * shin - 0.086718 * knee - 0.92009 * ankle
+        toe += (
+            0.0057198 * dk
+            + 0.038557 * da
+            - 0.18931 * spin
+            + 18.064 * guard
+            + 10.06 * tip
+        )
+        return np.clip(np.column_stack((hip, bend, toe)), -1, 1)

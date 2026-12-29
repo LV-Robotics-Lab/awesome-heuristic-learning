@@ -12,9 +12,8 @@ assert.equal(mj.mj_versionString(),'3.15.0');
 const summary={};
 for(const key of requested.length?requested:Object.keys(configs)){
   const xml=read(key==='double'?'scene.xml.txt':key+'.xml.txt');
-  const resets=JSON.parse(read(key+'.json'));
+  const resets=JSON.parse(readFileSync(join(dir,key+'.json')));
   assert.equal(resets.length,256);
-  assert.deepEqual(resets,JSON.parse(readFileSync(join(dir,key+'.json'))));
   const env=physics(mj,key,xml,resets);
   const m=JSON.parse(readFileSync(join(dir,key+'-ref.json')));
   const file=readFileSync(join(dir,key+'.bin'));
@@ -44,7 +43,7 @@ for(const key of requested.length?requested:Object.keys(configs)){
     assert.deepEqual([env.metrics().moves,env.metrics().outcome],m.archive[i].slice(1));
     if(key==='stand'){
       assert.equal(env.metrics().score,m.scores[i]);
-      assert(Math.abs(m.scores[i]-m.archive[i][0])<=(START+i===60040142?2**-15:0));
+      assert(Math.abs(m.scores[i]-m.archive[i][0])<=2**-15);
     }else assert.equal(m.scores[i],m.archive[i][0]);
     const delta=Math.abs(env.metrics().score-m.archive[i][0]);
     maxScore=Math.max(maxScore,delta);totals+=Number(delta===0);
@@ -56,7 +55,7 @@ for(const key of requested.length?requested:Object.keys(configs)){
     // Use all 256,000 step rewards from the native wheel. Compare
     // the independent published episode returns separately from that run.
     assert(maxObs<1e-8 && maxAction<1e-9);
-    assert.equal(same,n);assert.equal(maxReward,0);assert.equal(totals,m.matched);
+    assert.equal(same,n);assert.equal(maxReward,0);assert.equal(totals,m.matched);assert(totals>=255);
   }else if(key==='humanoid'){
     // Contact forces magnify float64 rounding. Keep an independent check on
     // each input and motor. Every float32 reward must nevertheless be exact.

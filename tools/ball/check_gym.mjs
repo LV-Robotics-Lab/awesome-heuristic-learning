@@ -12,11 +12,13 @@ for (const name of ['ant', 'envpool']) {
   const {load} = await import(new URL(name + '/index.js', files));
   const nativeFetch = globalThis.fetch;
   globalThis.fetch = async url => {
-    const paths = ['scene.xml.txt',...(name==='envpool'?['double.json','double.py.txt']:[])];
-    assert(paths.some(path=>url.href===new URL(name+'/'+path, files).href));
+    const paths = name==='ant' ? ['ant/scene.xml.txt','vendor/mj36/engine.bin','vendor/mj36/ant.bin'] :
+      ['envpool/double.bin','envpool/double.py.txt','vendor/mj311/engine.bin',
+        'vendor/mj311/fused.bin','vendor/mj311/scalar.bin'];
+    assert(paths.some(path=>url.pathname===new URL(path, files).pathname),url.href);
     return new Response(await readFile(url));
   };
-  const demo = await load({mj, zh: false, options:name==='ant'?{scene:'gait'}:undefined}).finally(() => { globalThis.fetch = nativeFetch; });
+  const demo = await load({mj, zh: false, options:name==='ant'?{scene:'gait',trial:10}:undefined}).finally(() => { globalThis.fetch = nativeFetch; });
   const {model, data} = demo;
   try {
     assert.equal(demo.dt, .05);
@@ -41,7 +43,7 @@ for (const name of ['ant', 'envpool']) {
         assert(result.done);
         assert.equal(result.value, name === 'ant' && i === length-1, name + ' step ' + i + ' ' + JSON.stringify(demo.readout()));
         assert(data.ctrl.every(c => Math.abs(c) <= 1));
-        assert.equal(data.qfrc_applied[0], 0);
+        if(name==='envpool')assert.equal(data.qfrc_applied[0], 0);
         minZ = Math.min(minZ, name === 'ant' ? data.qpos[2] : data.site_xpos[2]);
         maxX = Math.max(maxX, Math.abs(data.qpos[0]));
         if (i >= kicks[0]) maxPushDisplacement = Math.max(maxPushDisplacement, Math.abs(data.qpos[0]));
@@ -60,7 +62,7 @@ for (const name of ['ant', 'envpool']) {
       }
     }
   } finally {
-    data.delete();
+    data.delete?.();
     model.delete();
   }
 }

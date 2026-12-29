@@ -1,0 +1,85 @@
+{
+  "scalar": true,
+  "scenes": {
+    "HumanoidStandup": {
+      "episodes": 256,
+      "decisions": 256000,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "Humanoid": {
+      "episodes": 256,
+      "decisions": 255510,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "Reacher": {
+      "episodes": 256,
+      "decisions": 12800,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "Swimmer": {
+      "episodes": 256,
+      "decisions": 256000,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "InvertedPendulum": {
+      "episodes": 256,
+      "decisions": 256000,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "InvertedDoublePendulum": {
+      "episodes": 256,
+      "decisions": 256000,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "Hopper": {
+      "episodes": 256,
+      "decisions": 256000,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "Walker2d": {
+      "episodes": 256,
+      "decisions": 256000,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "Pusher": {
+      "episodes": 256,
+      "decisions": 25600,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "HalfCheetah": {
+      "episodes": 256,
+      "decisions": 256000,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    },
+    "Ant": {
+      "episodes": 256,
+      "decisions": 253517,
+      "exact": 256,
+      "max": 0,
+      "differences": []
+    }
+  },
+  "archive": "ed6767bd36ad9f7327c46ee596be247c338cb412312f8d1b9b8b3bb6fa3c0ed1",
+  "browser": "159.0.8154.113",
+  "steps": 2339427
+}

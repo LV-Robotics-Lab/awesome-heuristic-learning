@@ -1,9 +1,14 @@
-import {START,configs} from './simulation.js?v=stand';
+import {START,configs} from './simulation.js?v=gym11';
 
 // Keep the original #ant and #envpool links. Both routes select the same tab.
 export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
-  const scene=id==='ant'?(key==='gait'?'gait':'ant'):key==='cheetah'||Object.hasOwn(configs,key)?key:'double';
+  const env=search.get('policy')==='envpool';
+  const scene=id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
+    key==='cheetah'?(env?'stride':'cheetah'):
+    ['hopper','walker','pusher'].includes(key)||Object.hasOwn(configs,key)?key:'double';
+  const activeScene=scene==='stride'?'cheetah':['gait','trot'].includes(scene)?'ant':scene;
+  const extra=scene==='stride'||scene==='trot';
   const staged=scene==='cheetah'&&search.get('policy')==='staged';
   const cpg=scene==='cheetah'&&search.get('policy')==='cpg';
   // Numbers refer to log lines. Records 2 and 12 repeat 1 and 10.
@@ -22,11 +27,22 @@ export function sceneMenu(id,search,t,svg){
   const picked=history.find(([n])=>search.get('policy')==='gait-'+n)??history.find(([n])=>n===10);
   const trial=picked[0];
   const labels={
+    hopper:t('Hopper','单腿跳'),walker:t('Walker2d','双足走'),pusher:t('Pusher','推圆盘'),
     humanoid:t('Humanoid','人形奔跑'),stand:t('Stand up','起身站稳'),
     double:t('Double pendulum','双倒立摆'),pole:t('Single pendulum','单倒立摆'),
     reach:t('Reacher','机械臂触点'),swim:t('Swimmer','游泳机器人'),ant:t('Ant','四足机器人'),cheetah:'HalfCheetah'
   };
   const notes={
+    hopper:t('One leg controls the hip, knee and ankle. Below 70 cm or at 0.2 rad of tilt, the run ends. Try another seed to change the landing.',
+      '单腿靠髋、膝、踝配合跳跃。躯干不高于 70 厘米或倾角达到 0.2 弧度时结束。切换种子观察落脚的变化。'),
+    walker:t('The feet use the same rule on opposite legs. Watch how each foot takes over as the other leaves the ground.',
+      '双腿使用同一套反馈规则。观察一只脚离地后，另一只脚如何接过支撑任务。'),
+    pusher:t('Push the puck to the ring in 100 actions. The final centres must be within 8 cm on the tabletop. Try a new seed to move the puck.',
+      '用 100 步把圆盘推向目标环。结束时两个中心的水平间距要在 8 厘米以内。切换种子可以换一个圆盘起点。'),
+    stride:t('Gallop runs on 256 EnvPool starts here. The five-start comparison uses Gymnasium resets and rounds the six commands to float32.',
+      '此处用奔跑策略评测 EnvPool 的 256 个起点。五起点对比实验使用 Gymnasium 初始化，并把六个指令转为单精度。'),
+    trot:t('Eight commands steer the body along a diagonal. Only the first 27 sensor values enter the policy. Try another of the 256 EnvPool starts.',
+      '八个电机沿躯干对角线推动机器人。程序只读观测中的前 27 个数值。可切换 EnvPool 的 256 个起点。'),
     cheetah:staged?t('Before each 50 ms step, the robot scores 509 moves and 1,000 continuations in a second simulator. A full run can take several minutes. Switch to Gallop to compare the same start.',
       '每走 50 毫秒，机器人先在另一个仿真器里试算 509 个动作和 1,000 个后续选择。完整运行需要几分钟。可切换到奔跑策略，对比同一起点。'):
       t('Compare three controllers on the same start. Each has 50 seconds to run. Forward speed earns points and strong motor commands cost points.',
@@ -43,14 +59,14 @@ export function sceneMenu(id,search,t,svg){
     pole:t('The cart must keep the pole within 0.2 radians of vertical for 1,000 steps. Pushing it changes the test.','小车要在 1,000 步内把倾角控制在 0.2 弧度以内。推车会改变测试条件。'),
     double:t('Keep the tip above 1 m for 1,000 steps. Try a push to see how the cart recovers, then reset for a clean run.','连续 1,000 步让摆尖高于 1 米。可推车观察如何恢复，重置后回到无干扰测试。')
   };
-  const opt=k=>'<option value="'+k+'"'+(scene===k||scene==='gait'&&k==='ant'?' selected':'')+'>'+labels[k]+'</option>';
+  const opt=k=>'<option value="'+k+'"'+(activeScene===k?' selected':'')+'>'+labels[k]+'</option>';
   const selector='<label class="pool-scene"><select aria-label="'+t('MuJoCo environment','MuJoCo 环境')+'">'+
-    '<optgroup label="EnvPool 1.4.0">'+['humanoid','stand','double','pole','reach','swim'].map(opt).join('')+'</optgroup>'+
-    '<optgroup label="'+t('Compare policies','对比策略')+'">'+opt('ant')+opt('cheetah')+'</optgroup></select>'+svg('down')+'</label>';
+    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
   const gaitId=n=>n===10?'gait':'gait-'+n;
-  const policies=id==='ant'?[['ant','MPC'],...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
-    scene==='cheetah'?[['gallop',t('Gallop','奔跑')],['cpg','PD–CPG'],['staged',t('Tree MPC','树搜索 MPC')]]:null;
-  const active=id==='ant'?(scene==='gait'?gaitId(trial):scene):staged?'staged':cpg?'cpg':'gallop';
+  const envPolicy=['envpool',t('EnvPool · 256','EnvPool · 256 局')];
+  const policies=id==='ant'?[['ant','MPC'],envPolicy,...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
+    activeScene==='cheetah'?[['gallop',t('Gallop','奔跑')],['cpg','PD–CPG'],['staged',t('Tree MPC','树搜索 MPC')],envPolicy]:null;
+  const active=extra?'envpool':id==='ant'?(scene==='gait'?gaitId(trial):scene):staged?'staged':cpg?'cpg':'gallop';
   const policy=policies?'<label class="pool-policy"><select aria-label="'+t('Controller','控制器')+'">'+policies.map(([value,title])=>
     '<option value="'+value+'"'+(value===active?' selected':'')+'>'+title+'</option>').join('')+'</select>'+svg('down')+'</label>':'';
   const first=scene==='cheetah'?100:START;
@@ -63,6 +79,6 @@ export function sceneMenu(id,search,t,svg){
   const episode='<label class="seed"><span>'+t('Episode','局次')+'</span> <select aria-label="'+t('Episode','局次')+'">'+
     [1,2,3,4,5].map(i=>'<option value="'+i+'"'+(i===reset?' selected':'')+'>'+i+'</option>').join('')+
     '</select>'+svg('down')+'</label>';
-  const head=selector+policy+(id==='ant'?episode:seeds+push);
-  return {scene,head,cpg,staged,trial,note:notes[scene]};
+  const head=selector+policy+(id==='ant'&&!extra?episode:seeds+push);
+  return {scene,head,cpg,staged,trial,extra,note:notes[scene]};
 }

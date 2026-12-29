@@ -30,11 +30,11 @@ export async function solver(signal,accelerate=true) {
   e._initialize();
   return e;
 }
-export function world(e,bytes) {
+export function world(e,bytes,version=3015000) {
   const at=e.buffer(bytes.byteLength);
-  if(!at)throw Error('Cannot allocate the hand model');
+  if(!at)throw Error('Cannot allocate the MuJoCo model');
   new Uint8Array(e.memory.buffer,at,bytes.byteLength).set(bytes);
-  if(e.open(at,bytes.byteLength)!==3015000)throw Error('Cannot open the hand model in MuJoCo 3.15.0');
+  if(e.open(at,bytes.byteLength)!==version)throw Error('Cannot open this model with the requested version of MuJoCo');
   const b=e.memory.buffer;
   const view=(key,n,type=Float64Array)=>new type(b,e[key](),n);
   const decoder=new TextDecoder();
@@ -66,7 +66,17 @@ export function world(e,bytes) {
     time:NaN,qpos:view('draw_pos',nq),
     geom_xpos:view('geom_xpos',ng*3),geom_xmat:view('geom_xmat',ng*9),
   };
+  if(version===3011000){
+    model.body_mass=view('body_mass',nb);
+    data.xipos=view('xipos',3*nb);
+    data.qfrc_applied=view('qfrc_applied',nv);
+    data.qfrc_constraint=view('qfrc_constraint',nv);
+    data.cfrc_ext=view('cfrc_ext',6*nb);
+    data.site_xpos=view('site_xpos',3*e.nsite());
+    renderState.xanchor=view('xanchor',3*e.njnt());
+  }
   return {
+    mj_rnePostConstraint:e.post,
     model,data,renderState,accelerated:!!e.probe,contact:e.contact,warning:e.warning,decay:e.decay,
     mj_resetData(){e.reset();data.time=e.time()},
     mj_forward:e.forward,

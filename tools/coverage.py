@@ -105,6 +105,10 @@ def policies(ep, group):
 
 def controls(bnn,ep):
     source=policies(ep,'mujoco/gym')
+    engines=[json.loads((ROOT/'tools/envpool'/f).read_text()) for f in ('browser.json','scalar.json')]
+    digest=hashlib.sha256(bnn.read('results/mujoco-episodes.csv').encode()).hexdigest()
+    assert all(e['archive']==digest and len(e['scenes'])==11 for e in engines)
+    assert [e['scalar'] for e in engines]==[False,True]
     runs=defaultdict(list)
     for r in bnn.table('results/mujoco-episodes.csv'):
         runs[r['task']].append(r)
@@ -122,7 +126,11 @@ def controls(bnn,ep):
         assert abs(score-float(r['heuristic_mean_256']))<.0051
         local,exact=matching[key]
         assert 0<=exact<=256 and (exact!=256 or abs(score-local)<1e-7)
-        result.append([key,source[key],round(score,5),round(local,5),exact])
+        a,b=(e['scenes'][key.removesuffix('-v5')] for e in engines)
+        assert a==b and a['episodes']==a['exact']==256 and not a['differences'] and a['max']==0
+        assert a['decisions']==sum(int(x['steps']) for x in runs[key])
+        result.append([key,source[key],round(score,5),round(local,5),exact,a['exact']])
+    assert all(e['steps']==sum(int(x['steps']) for case in runs.values() for x in case) for e in engines)
     assert len(result)==len(matching)==len(source)==11
     return result
 

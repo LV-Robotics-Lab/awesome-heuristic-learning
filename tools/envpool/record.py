@@ -1,14 +1,13 @@
 """Run EnvPool 1.4.0 on Weng's v5 seed list and save numerical reference traces.
 
-Only initial conditions, original model XML and code excerpts are needed by
-the browser. All actions, rewards and later observations stay in a test folder.
+This six-task reference isolates the older platform-specific solver comparison.
+All initial states, actions, rewards and observations stay in the test folder.
 """
 import argparse
 from contextlib import closing
 import csv
 from hashlib import sha256
 import importlib.metadata
-import inspect
 import json
 from pathlib import Path
 import envpool
@@ -95,7 +94,6 @@ def main():
     p.add_argument('bnn',type=Path)
     p.add_argument('folder',type=Path)
     p.add_argument('--batches',type=int,choices=range(1,9),default=8)
-    p.add_argument('--publish-inputs',action='store_true')
     p.add_argument('--only', nargs='+', choices=TASKS)
     args = p.parse_args()
     assert importlib.metadata.version('envpool')=='1.4.0'
@@ -105,8 +103,6 @@ def main():
         reference = {(r['task'],int(r['seed'])):(float(r['score']),int(r['steps']),r['outcome'])
                      for r in csv.DictReader(f)}
     args.folder.mkdir(exist_ok=True,parents=True)
-    if args.publish_inputs:
-        assert args.batches==8
     first = {}
     for key, (name, prefix, length, digest) in TASKS.items():
         if args.only and key not in args.only and not (key == 'swim' and set(args.only) & {'double', 'reach'}):
@@ -144,21 +140,6 @@ def main():
         inputs = (json.dumps(resets,separators=(',',':'))+'\n').encode()
         (args.folder/(key+'.json')).write_bytes(inputs)
         (args.folder/(key+'-ref.json')).write_text(json.dumps(meta)+'\n')
-        code = inspect.getsource(getattr(control,name).__call__)
-        if key in ('humanoid','stand'):
-            code = inspect.getsource(control._support_torque) + '\n\n' + inspect.getsource(getattr(control,name))
-        if args.publish_inputs and (not args.only or key in args.only):
-            if key=='stand':
-                # Compare to the archive separately. One float32 step reward
-                # at this height spans 2^-15 points between adjacent values.
-                assert all(flag==r[2] and r[1]==length and
-                           abs(score-r[0])<=(2**-15 if START+i==60_040_142 else 0)
-                           for i,(flag,score,r) in enumerate(zip(flags,returns,archive)))
-            else:
-                assert matches==len(resets), (key,matches)
-            (OUT/(key+'.json')).write_bytes(inputs)
-            (OUT/('scene.xml.txt' if key=='double' else key+'.xml.txt')).write_bytes(model)
-            (OUT/(key+'.py.txt')).write_text(code)
         print(key,len(resets),matches,np.mean(returns),block.shape[-1],flush=True)
 
 

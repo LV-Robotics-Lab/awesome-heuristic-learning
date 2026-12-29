@@ -14,7 +14,7 @@ export function track(scene,renderer){
   scene.add(key,key.target);
   const mat=new T.MeshStandardMaterial({color:0x323939,roughness:.95});
   const floor=new T.Mesh(new T.PlaneGeometry(620,160),mat);
-  floor.position.set(190,0,-.003);floor.receiveShadow=true;scene.add(floor);
+  floor.position.set(190,0,-.016);floor.receiveShadow=true;scene.add(floor);
   const cv=document.createElement('canvas');cv.width=2048;cv.height=1024;
   const c=cv.getContext('2d');
   c.fillStyle='#343e40';c.fillRect(0,0,2048,1024);

@@ -1,10 +1,10 @@
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Single-instance port of the HumanoidStandup controller in EnvPool 1.4.0.
-const {atan2,asin,sin,cos,max,min}=Math;
+const {max,min}=Math;
 const clip=(x,lo,hi)=>max(lo,min(hi,x)),motor=x=>clip(x,-.4,.4);
 const fmt=x=>x.toFixed(3),values=a=>Array.from(a,fmt).join(', ');
 const trace=(line,value)=>({line,value});
-export function* stand(d,step){
+export function* stand(d,step,{atan2,asin,sin,cos}=Math){
   const t=step-15;
   yield trace(0,'t = '+t);
   if(t<0){

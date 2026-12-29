@@ -1,5 +1,5 @@
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=editions';
-import {sceneMenu} from './envpool/controls.js?v=tree';
+import {sceneMenu} from './envpool/controls.js?v=gym11';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=texture';
 import {annotations} from './inspect.js?v=revo';
@@ -182,7 +182,7 @@ function choose(id,scroll=false,restore=null){
   const pool=id==='envpool'||id==='ant'?sceneMenu(id,search,tr,svg):null;
   const options=id==='fivedemos'?tableOptions(search):id==='ball'?{duration:search.get('duration')==='20'?20:10}:undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
-  const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'?tr('Excerpt','原文节选'):tr('Original','原始代码');
+  const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'&&pool.scene==='cheetah'?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head">'+(go?'':pool?.head||'<strong>'+cfg[2]+'</strong>')+
@@ -205,7 +205,7 @@ function choose(id,scroll=false,restore=null){
     (id==='ball'||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
-    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
+    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
     '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="guide">'+tr('Explain','讲解')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
     '<div class="scrollcode"><div class="guide-text" hidden></div><div class="listing"></div><pre class="compact" hidden></pre></div>'+
     '<div class="watch"><span></span><output></output><button class="hint">'+tr('Select a line to explain','点击代码查看注释')+'</button></div></div>'+
@@ -449,8 +449,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js?v=stride');
-      worker=new Worker(new URL('./worker.js?v=tree',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=gym11');
+      worker=new Worker(new URL('./worker.js?v=gym11',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -564,11 +564,12 @@ function choose(id,scroll=false,restore=null){
       url.hash=next;
       if(control==='ant'||control==='double')url.searchParams.delete('control');
       else url.searchParams.set('control',control);
-      if(control==='gait'&&method?.startsWith('gait-'))url.searchParams.set('policy',method);
+      if(method==='envpool')url.searchParams.set('policy',method);
+      else if(control==='gait'&&method?.startsWith('gait-'))url.searchParams.set('policy',method);
       else if(control==='cheetah'&&['cpg','staged'].includes(method))url.searchParams.set('policy',method);
       else url.searchParams.delete('policy');
-      if(next==='ant'||(control==='cheetah')!==(pool.scene==='cheetah'))url.searchParams.delete('seed');
-      if(next!=='ant')url.searchParams.delete('episode');
+      if((next==='ant'&&method!=='envpool')||(control==='cheetah'&&method!=='envpool')!==(pool.scene==='cheetah'))url.searchParams.delete('seed');
+      if(next!=='ant'||method==='envpool')url.searchParams.delete('episode');
       url.searchParams.delete('line');
       history.replaceState(null,'',url);
       const expanded=bench.classList.contains('expanded');
@@ -577,9 +578,9 @@ function choose(id,scroll=false,restore=null){
       if(expanded)q('.enlarge').click();
     }
     picker.onchange=()=>changePool(picker.value);
-    if(policy)policy.onchange=()=>changePool(id==='ant'?(policy.value==='ant'?'ant':'gait'):picker.value,policy.value);
+    if(policy)policy.onchange=()=>changePool(id==='ant'?(policy.value.startsWith('gait')?'gait':'ant'):picker.value,policy.value);
     if(seeds)seeds.onchange=()=>{
-      const url=new URL(location.href);url.searchParams.set(id==='ant'?'episode':'seed',seeds.value);
+      const url=new URL(location.href);url.searchParams.set(id==='ant'&&!pool.extra?'episode':'seed',seeds.value);
       history.replaceState(null,'',url);
       run('reset');playing=true;clock=0;buttons();
     };
