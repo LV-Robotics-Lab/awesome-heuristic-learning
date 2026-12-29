@@ -41,7 +41,7 @@ const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const item=id=>entries.find(e=>e.id===(['pong100','pong-pixels'].includes(id)?'pong':id))||related.find(e=>e.id===id);
 const hasFilm=e=>e.id==='pixel'||e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>v.kind==='x'||v.kind==='video');
-const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,id==='go'?'go63':id==='ant'?'envpool':id);
+const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,(id==='go'||id==='go-check')?'go63':id==='ant'?'envpool':id);
 const dlg=$('dialog');
 function drawWave(){
   const o=$('#wave');
@@ -300,7 +300,7 @@ function openItem(key,autoplay=true){
     '<p>'+tr('A controller makes a sequence of decisions. A classifier can make just one. Give it an image, let it choose a digit and award one point for a correct answer. Average reward then equals accuracy.','控制器连续做决策，分类器也可以看作只做一次决策。输入图像，选择数字，答对得 1 分，答错得 0 分，平均回报就等于准确率。')+'</p>'+
     '<p>'+tr('A dynamics model answers a different question. Given an input, how will the system change? The tank model predicts a sensor reading given the pump command. The experiment supplies the command.','动力学模型回答另一个问题。给定输入，系统怎样变化？水箱实验预先给出水泵指令，模型只预测水位传感器的读数。')+'</p>'+
     '<p>'+tr('Entries link to an executable method, source material or a documented experiment. Byte counts describe different things across tasks. Results are from the linked authors or benchmarks unless a separate calculation is identified.','本页收录可追溯到具体程序、原文或实验的工作。不同任务的字节统计范围有所区别。除标明独立复算的项目外，结果来自作者或所链接的测评。')+'</p>'+
-    '<p>'+tr('Live trace expands each decision into readable steps. Your browser runs JavaScript, with WebAssembly for MuJoCo physics and the final Go player. The source tab shows the original program, an excerpt or a formula.','逐行视图将每次决策展开为可读的步骤。浏览器运行 JavaScript，MuJoCo 物理仿真和围棋终版使用 WebAssembly。切换右侧标签可对照源码、节选或公式。')+'</p>'+
+    '<p>'+tr('Live trace expands each decision into readable steps. Your browser runs JavaScript, with WebAssembly for MuJoCo physics and the compiled Go players. The source tab shows the original program, an excerpt or a formula.','逐行视图将每次决策展开为可读的步骤。浏览器运行 JavaScript，MuJoCo 物理仿真和编译后的围棋棋手使用 WebAssembly。切换右侧标签可对照源码、节选或公式。')+'</p>'+
     '<div class="links">'+external('https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/REPRODUCTIONS.md',tr('Reproduction notes','复现说明'))+external(item('bnn').links[tr('Essay','中文')],'Beating Neural Nets with Code')+external(item('lbg').links.Essay,'Learning Beyond Gradients')+'</div>';
   } else {
     const groupsOfClips=e.id==='pixel'?pixelArchive(e,window.catalog.pixel,tr):null;
@@ -309,6 +309,7 @@ function openItem(key,autoplay=true){
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
       (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Choose an opponent','选择对手')+'</button>':'')+
       (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Watch self-play','观看自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
+      (e.id==='go'&&live('go-check')?'<button class="notes-run" data-run="go-check">'+icon('play')+tr('Verify a game','核对原局')+'</button>':'')+
       studyLink(e)+(e.id==='pong'?'<section class="pong-studies"></section>':'')+why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
       (groupsOfClips?'<div class="clip-selectors"></div>':attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+filmLabel(k)+'</button>').join('')+'</div>':'')+

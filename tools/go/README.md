@@ -2,7 +2,7 @@
 
 [Play the 6.3 final player](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go63) · [Watch 6.2 play a full game](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go)
 
-Select a version on the board and switch between **Play** and **Self-play**. Each release includes the initial program and the one selected after training. Both modes use deterministic GTP move selection. Self-play uses a single player for both sides and a default seed of 1. Training used sampled moves.
+Select a version on the board and switch between **Play**, **Self-play** and **Verify**. Each release includes the initial program and the one selected after training. All three modes use deterministic GTP move selection. Self-play uses a single player for both sides and a default seed of 1. Training used sampled moves.
 
 | Player | How it chooses a move | Weights | Wins vs Pachi 500 | Wins vs GNU Go 10 | Wins vs KataGo S65M |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -14,6 +14,16 @@ Select a version on the board and switch between **Play** and **Self-play**. Eac
 Win counts are from the [author’s 512 games per pairing](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/results/go.csv). The browser downloads the parameters for the selected player on demand and checks both the WASM program and any parameters by SHA-256. It keeps each opponent’s game separately for the current tab.
 
 [Four complete seed-1 games](selfplay.csv) were exported as SGF from the page. A separate native player received only the seed, color to move and genmove requests. All 1,513 moves and all four final scores matched. In self-play the 6.2 starter has a JavaScript trace so you can inspect a move one line at a time. All other games execute the compiled C++ player.
+
+## Verify a published game
+
+Open [6.3 final against Pachi, game 1](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-selected&rival=pachi&game=1#go-check). Select an opponent and a game from 1 to 512. Game 1 corresponds to ID 0 in the comparison tables. Changing the version, opponent or game starts from an empty board. Playing a game of your own uses separate state.
+
+The [viewer](../../docs/lab/go63/archive.js) checks the original compressed file by SHA-256. The engine worker receives the seed and the opposing moves one by one. On the selected side’s turn it gets a request to compute a move. Only after that move is committed does the viewer compare it to the record. The trace shows the current position, the last calculated candidate counts and how many of the program’s decisions matched. The first discrepancy stops the run.
+
+**Play to end** also checks the final margin and total new simulations. In the first example the program makes 238 of 476 moves and runs 224,112 simulations. Black wins by 3.5 points. The [last recorded move](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=62-start&rival=gnu&game=12#go-check) in an interrupted game ends the check without awarding a win. A disagreement between the opponent’s score and the arena score is shown separately. An empty record has no decisions to check. The SGF export identifies the recorded side and omits a final result for incomplete or unresolved games.
+
+Run `HP_BROWSER=chrome node tools/go/records.mjs http://127.0.0.1:4198/` to exercise the published-game controls, inspect exactly what the page sends to the engine and check SGF exports. For offline use, copy each compressed game file into `docs/media/sources/` as `go62-start-games.csv.gz` or `go63-start-games.csv.gz` for `cold.csv.gz` and `go62-games.csv.gz` or `go63-games.csv.gz` for `endpoint.csv.gz`.
 
 ## 6.3 final player
 

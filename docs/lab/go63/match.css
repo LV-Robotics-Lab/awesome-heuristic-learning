@@ -136,3 +136,55 @@
 @media(max-width:525px){.g-top:has(.go-modes) .g-ply{display:none}.g-watching .g-top:has(.go-modes) .g-ply{display:block}.g-top:has(.go-modes) .g-stone{display:none}.g-player{font-size:12px;padding-inline:4px}.g-side .g-top strong{font-size:12.5px}}
 @media(max-width:385px){.g-player{font-size:11.5px;padding-inline:2px}.g-top:has(.go-modes){gap:4px;padding-inline:5px}.g-top:has(.go-modes) .g-switch{gap:0}.g-top:has(.go-modes) button{padding-inline:4px}.g-side .g-top strong{font-size:12px}.g-watching .g-top:has(.go-modes) .g-ply{font-size:11px}}
 @media(max-width:350px){.g-top:has(.go-modes) .g-switch button{font-size:0}.g-top:has(.go-modes) .g-switch i{display:inline-block}.g-watching .g-top:has(.go-modes) .g-ply{display:none}.g-player{font-size:12px}}
+
+/* Replay one opponent while the selected player solves its own turns. */
+.g-verify .g-main{grid-template-rows:52px 44px minmax(0,1fr) 54px}
+.g-verify .g-board canvas{width:min(100%,calc(var(--g-h) - 68px))}
+.g-records,.g-records label,.g-compare>div{display:flex;align-items:center;gap:8px}
+.g-records{padding:0 var(--g-pad);border-bottom:1px solid var(--g-line);background:#191c19;font-size:13px;color:#c1c8bf}
+.g-records select{color:#fafaf8;color-scheme:dark;background:#282d29;border:1px solid #50584f;cursor:pointer;border-radius:6px;font:inherit;padding:4px;min-height:29px;max-width:100%;min-width:0}
+.g-records select:focus-visible{outline:2px solid var(--action)}
+.g-records [data-match=checked]{font:13px var(--mono);margin-left:auto;color:#afe4ca;white-space:nowrap}
+.g-compare{margin:-6px 0 18px;border-bottom:1px solid var(--g-line);padding:0 0 12px;color:#c3c9c2;font-size:13px}
+.g-compare:empty{display:none}
+.g-compare>div{justify-content:space-between;margin-block:4px}
+.g-compare b{color:#f5f6f3;font:13px var(--mono)}
+.g-compare[data-flag=ok] b{color:#a6e5c6}
+.g-compare[data-flag=warn] b{color:#ffd290}
+.g-report [data-flag=warn]::before{background:#ffb155}
+.g-verify .g-report [data-match=captures]{white-space:nowrap}
+.g-verify .g-ply{display:none!important}
+.go-match .g-top:has(.go-modes){gap:7px;padding-inline:clamp(7px,1.1vw,18px)}
+@media(max-width:1180px){
+  .g-top:has(.go-modes) .g-switch .g-stone{display:none}
+  .go-match .go-modes a,.go-modes a{padding-inline:7px;font-size:12px}
+  .g-top:has(.go-modes) .g-switch button{padding-inline:6px}
+  .g-top:has(.go-modes) .g-ply{display:none}
+}
+@media(min-width:821px) and (max-width:1020px),(max-width:510px){
+  .g-top:has(.go-modes) .g-switch button{font-size:0;gap:0;min-width:27px}
+  .g-top:has(.go-modes) .g-switch .g-stone{display:inline-block;width:15px;height:15px}
+  .go-match .go-modes a,.go-modes a{padding-inline:5px}
+  .g-records{gap:6px;padding-inline:8px}
+}
+@media(max-width:820px){
+  .g-verify .g-main{grid-template-rows:49px 42px var(--g-h) 43px}
+  .g-verify .g-board canvas{width:calc(var(--g-h) - 14px)}
+  .g-verify .g-compare{margin-top:1px}
+}
+@media(max-width:470px){
+  .stage-head:has(.go-modes) .elapsed,.g-watching .g-top:has(.go-modes) .g-ply{display:none}
+  .go-match .g-top:has(.go-modes){gap:4px;padding-inline:6px}
+  .g-records,.g-records [data-match=checked]{font-size:11.5px}
+  .g-records label{gap:4px}
+  .g-records select{padding:3px 1px}
+  .g-verify .g-report{padding-inline:9px;gap:4px;font-size:12px}
+}
+@media(max-width:374px){
+  .go-match .go-modes a,.go-modes a{padding-inline:4px;font-size:11px}
+  .g-main .g-top:has(.go-modes) .g-switch{gap:0;padding:1px}
+  .g-main .g-top:has(.go-modes) .g-switch button{padding-inline:4px}
+  .g-records{gap:4px;padding-inline:5px}
+  .g-records,.g-records [data-match=checked]{font-size:11px}
+  .g-verify .g-report [data-match=captures]{font-size:11px}
+}

@@ -301,8 +301,8 @@
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "Play or watch either release of the 6.2 and 6.3 players. The 6.3 final player won 384 of 512 held-out games against Pachi 500. The 6.2 starter scores points without searching ahead.",
-      "选择 6.2 或 6.3 的初版、终版，亲自下棋或观看自弈。6.3 终版在留出评测中对 Pachi 500 胜了 384 局，共 512 局。6.2 初版只给当前落点评分。"
+      "Play against any of four players, watch self-play or verify the program’s moves against a published game. The 6.3 final player won 384 of 512 held-out games against Pachi 500. The 6.2 starter scores points without searching ahead.",
+      "四个版本都能对弈、自弈，也能让程序重新计算原局里自己的每一手。6.3 终版在留出评测中对 Pachi 500 胜了 384 局，共 512 局。6.2 初版只给当前落点评分。"
     ],
     "links": {
       "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",

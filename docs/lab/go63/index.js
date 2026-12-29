@@ -1,4 +1,5 @@
 import {revision,slug,github,players,pass,vertex,seed,sha256} from './engine.js?v=pachi';
+import {fetchRecords,rivals,RecordCheck} from './archive.js?v=verify';
 import {goBoard} from './board.js?v=pachi';
 
 import {guide} from './guide.js?v=pachi';
@@ -17,10 +18,12 @@ function result(s,human,resigned){
   const score=s.area-s.komi;
   return s.finished?((score>0?'B':'W')+'+'+Math.abs(score)):'';
 }
-function exportSGF(state,human,resigned,program,gameSeed){
-  const actor=side=>side===human?'Human':program;
-  const re=result(state,human,resigned);
-  const header=`(;GM[1]FF[4]CA[UTF-8]AP[Heuristic Learning:1]SZ[19]KM[7.5]RU[Chinese]GN[Seed ${gameSeed}]PB[${actor(1)}]PW[${actor(2)}]${re?'RE['+re+']':''}`;
+function exportSGF(state,human,resigned,program,gameSeed,test){
+  const game=test?.game;
+  const actor=side=>game&&side!==game.color?game.rival+' (recorded)':side===human?'Human':program;
+  const re=test&&(test.failure||game.outcome==='unresolved'||!test.done)?'':result(state,human,resigned);
+  const detail=game?' · '+game.rival+' #'+(game.id+1)+(test.failure?' · mismatch':game.partial?' · partial':game.outcome==='unresolved'?' · unresolved':''):'';
+  const header=`(;GM[1]FF[4]CA[UTF-8]AP[Heuristic Learning:1]SZ[19]KM[7.5]RU[Chinese]GN[Seed ${gameSeed}${detail}]PB[${actor(1)}]PW[${actor(2)}]${re?'RE['+re+']':''}`;
   const data=header+state.moves.map((p,n)=>';'+(n%2?'W':'B')+'['+sgfPoint(p)+']').join('')+')\n';
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([data],{type:'application/x-go-sgf'}));
@@ -40,7 +43,7 @@ async function readSource(signal,{source,sourceHash,local}){
     }catch{if(signal.aborted)return}
   }
 }
-export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
+export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
   const $=s=>panel.querySelector(s);
   const el=id=>$('[data-match="'+id+'"]');
   const controls=(name,title,css='')=>`<button class="${css}" data-match="${name}">${title}</button>`;
@@ -57,17 +60,25 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
   const {lines:sections,start,rule,count,benchmark,proof}=guide(config,t);
   const upstream=github+config.source+'/solution.h';
   const example=new URL(location.href).searchParams;
-  const gameSeed=watch&&[1,2,3,4].includes(+example.get('goSeed'))?+example.get('goSeed'):watch?1:seed;
+  let games,test;
+  let gameSeed=watch&&[1,2,3,4].includes(+example.get('goSeed'))?+example.get('goSeed'):watch?1:seed;
   const program=version+(weighted?' Final':' Starter');
   const modelLabel=weighted?'policy.bin · '+modelSize:t('Rules only','仅规则');
-  const gameText=t('One program chooses both colors using the deterministic genmove rule. It searches the current board for every move.','同一程序轮流执黑、白，按确定性的 genmove 规则，根据当前棋局逐手计算。');
-  panel.innerHTML=`<div class="go-match${watch?' g-watching':''}${scoring?' g-rules':''}">
+  const gameText=verify?t('The program calculates its moves here. Only the opponent’s replies come from the selected record. Choose Play to end to check every decision and the final score.','我方程序在浏览器里逐手决策。只有对方的落子来自所选棋谱。点击「下到终局」可核对全部决策和终局分差。'):t('One program chooses both colors using the deterministic genmove rule. It searches the current board for every move.','同一程序轮流执黑、白，按确定性的 genmove 规则，根据当前棋局逐手计算。');
+  panel.innerHTML=`<div class="go-match${verify?' g-verify':''}${watch?' g-watching':''}${scoring?' g-rules':''}">
     <div class="g-main">
       <div class="g-top">${modes}<span class="g-ply" data-match="ply"></span>
         <div class="g-switch" ${watch?'hidden':''} aria-label="${t('Play as','选择颜色')}" role="group">
           ${sides.map(i=>controls('side'+i,stone(i)+colour(i))).join('')}
         </div>
       </div>
+      ${verify?`<div class="g-records">
+        <select data-match="rival" aria-label="${t('Recorded opponent','棋谱中的对手')}" disabled>
+          ${Object.entries(rivals).map(([key,name])=>`<option value="${key}">${name}</option>`).join('')}
+        </select>
+        <label>${t('Game','局号')} <select data-match="record" aria-label="${t('Game number from 1 to 512','局号 1 到 512')}" disabled></select></label>
+        <span data-match="checked"></span>
+      </div>`:''}
       <div class="g-board">
         <canvas tabindex="0" data-match="board"></canvas>
         <div class="g-load">
@@ -95,6 +106,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
       <div class="g-scroll">
         <div class="g-section" data-match="search">
           <div class="g-vs">${sides.map(i=>`<div>${stone(i)}<strong data-match="who${i}"></strong><span data-match="where${i}"></span></div>`).join('')}</div>
+          ${verify?'<div class="g-compare" data-match="compare"></div>':''}
           <div data-match="summary"></div>
           <div data-match="candidates"></div>
           <div data-match="process" class="g-process"></div>
@@ -105,9 +117,11 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
           <p>${rule}</p>
           <p>${count}</p>
           <p>${scoring?t('The weights rank moves. They have no units.','权重只表示落点的优先级，没有单位。'):t('Prior is the initial share assigned to a point. Count is the final search output. Neither value estimates the chance of winning.','先验表示推演前分给该点的权重占比，计数是搜索最终输出。两项都不能当作胜率。')}</p>
-          <h3>${watch?t('Self-play','自弈方式'):t('How to play','对弈规则')}</h3>
+          <h3>${verify?t('Checking a published game','核对作者的原局'):watch?t('Self-play','自弈方式'):t('How to play','对弈规则')}</h3>
           <p>${watch?gameText:t('Click a point or use the arrow keys and Enter. On touch screens, tap again to confirm. Undo and restore recompute past engine turns with the same seed. Each version keeps its own game for this tab.','点交叉点或用方向键选点并回车。触屏点两次确认。悔棋和恢复棋局时会按原种子重算程序走过的每一手。当前标签页分别保存各版本的对局。')}</p>
-          <p>${t('Black starts. White receives 7.5 points. Capture dead groups before passing. After two consecutive passes, the engine counts stones and enclosed empty points on the board as it stands. Seed ','黑先行，白贴 7.5 目。停一手之前请先提净死子。双方连续停着后按盘面上的棋子和围住的空点计分。种子 ')}${gameSeed}.</p>
+          ${verify?`<p>${t('We check the compressed record against its published file hash. A separate worker starts with the original color and seed. Its reply is compared after each decision. Play stops at the first mismatch. An interrupted game ends at the last available move and has no result.','网页校验原始棋谱文件的哈希。独立线程从原局的执子颜色和种子开始计算。每次程序走完才比对，第一处不一致就停。原局若中断，只核对至最后一手，不判胜负。')}</p>
+          <p>${t('At the end we also check the number of new simulations and Black’s area minus White’s, including komi. If the opponent counted differently, we show both scores. Game 1 here corresponds to row ID 0 in the verification tables.','终局还会核对新增模拟次数和黑棋扣除白棋贴目后的分差。对手计分不同时会列出两个分差。页面第 1 局对应核对表的编号 0。')}</p>
+          <a target="_blank" rel="noopener" href="${github+config.records}">${t('Source records','原始棋谱')} ↗</a>`:`<p>${t('Black starts. White receives 7.5 points. Capture dead groups before passing. After two consecutive passes, the engine counts stones and enclosed empty points on the board as it stands. Seed ','黑先行，白贴 7.5 目。停一手之前请先提净死子。双方连续停着后按盘面上的棋子和围住的空点计分。种子 ')}${gameSeed}.</p>`}
           <h3>${player==='63-selected'?t('Where 75% comes from','75% 是怎么来的？'):t('Published games','原始评测')}</h3>
           <p>${benchmark}</p>
           ${proof}
@@ -141,13 +155,84 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
   let worker,s,human=init.human,lastMove=null,resigned=!!init.resigned,ready=false,waiting=false,serial=0,ask=null,tap=-1,loaded=false;
   let autoplay=watch,fast=watch&&example.get('move')==='end',timer;
   const board=goBoard(el('board'),signal,play,preview,t,watch);
-  const finished=()=>resigned||s?.finished;
+  const finished=()=>resigned||s?.finished||!!test?.done;
   const canMove=()=>ready&&s&&!waiting&&!finished()&&s.side===human&&!ask;
   function preview(p){
     tap=p;
     el('commit').hidden=p<0;
     el('pass').hidden=p>=0;
     if(p>=0)el('commit').textContent=t('Play ','落子 ')+vertex(p);
+  }
+  // The mode, record and player are linkable. Changing the game resets only
+  // the search state. It never restores the user's separate playing session.
+  function pickRecord(updateURL=false){
+    const rival=el('rival').value,number=+el('record').value;
+    const game=games[rival][number-1];
+    test=new RecordCheck(game);gameSeed=game.seed;
+    if(updateURL){
+      const url=new URL(location.href);
+      url.searchParams.set('rival',rival);url.searchParams.set('game',number);
+      url.searchParams.delete('move');
+      history.replaceState(null,'',url);
+      autoplay=true;fast=false;
+    }
+    reset();
+  }
+  function configureRecords(){
+    const opponent=el('rival'),number=el('record');
+    opponent.value=Object.hasOwn(rivals,example.get('rival'))?example.get('rival'):'pachi';
+    const game=+example.get('game');
+    number.replaceChildren(...Array.from({length:512},(_,i)=>new Option(i+1,i+1)));
+    number.value=Number.isInteger(game)&&game>=1&&game<=512?game:1;
+    number.onchange=opponent.onchange=()=>pickRecord(true);
+    number.disabled=opponent.disabled=false;
+    pickRecord();
+  }
+  function syncRecord(){
+    const counter=el('checked'),hint=el('compare');
+    if(!test){counter.textContent='';hint.textContent='';return}
+    const {game,matched,index,trials,done,failure}=test;
+    const {rival,color,moves,total,partial,agreement}=game;
+    const tally=matched+' / '+total;
+    counter.textContent=t('Matched ','吻合 ')+tally;
+    counter.title=t('Only the program’s moves are counted. Seed ','只统计程序算出的落子。种子 ')+game.seed;
+    const fromProgram=index>0&&(index-1)%2+1===color;
+    const origin=fromProgram?t('Computed','现算'):t('Recorded','原谱');
+    const last=index?origin+' · '+point(moves[index-1]):colour(color)+' · '+label;
+    const status=t('Move ','第 ')+index+t('',' 手');
+    const flag=!!failure||done&&partial?'warn':done?'ok':'';
+    el('message').dataset.flag=hint.dataset.flag=flag;
+    const margin=n=>(n>0?'B+':'W+')+Math.abs(n);
+    const live=colour(color)+' · '+t('Computed','浏览器计算');
+    const recorded=colour(3-color)+' · '+t('Recorded','原谱落子');
+    const note=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;
+    const movesChecked=total?t('Moves matched','落子吻合'):t('No decisions','无可核对决策');
+    let desc=note(live,label)+note(recorded,rival);
+    if(failure){
+      el('message').textContent=status+' · '+t('Mismatch','不一致');
+      const actual=failure==='move'?point(s.moves.at(-1)):failure==='margin'?margin(s.area-s.komi):failure==='trials'?trials:index;
+      const wanted=failure==='move'?point(moves[index-1]):failure==='margin'?margin(game.margin):failure==='trials'?game.trials:moves.length;
+      const reason={move:t('Move','落子'),margin:t('Margin','分差'),trials:t('Simulations','模拟次数'),length:t('Game length','总手数')};
+      desc=note(status,reason[failure])+note(t('Computed / Recorded','现算 / 原谱'),actual+' / '+wanted);
+    }else if(done){
+      if(partial){
+        el('message').textContent=index?t('Record ends at move ','原谱止于第 ')+index+t('',' 手'):t('Empty record','空棋谱');
+        desc=note(movesChecked,tally)+note(t('Incomplete game','原局中断'),t('No result','无结果'));
+      }else{
+        el('message').textContent=agreement==='winner'?t('Disputed score','胜负有分歧'):t('Verified','核对通过')+' · '+margin(game.margin);
+        desc=note(movesChecked,tally)+note(t('Simulations matched','模拟次数吻合'),trials.toLocaleString('en-US'))+
+          (agreement==='exact'?note(t('Margin matched','终局分差吻合'),margin(game.margin)):note(t('Arena / opponent','评测器 / 对方'),margin(game.margin)+' / '+margin(game.peer)));
+      }
+    }else{
+      el('message').textContent=autoplay?last:t('Paused','暂停')+' · '+last;
+      if(index&&fromProgram)desc=note(t('Computed / Recorded','现算 / 原谱'),point(s.moves.at(-1))+' / '+point(moves[index-1]))+note(t('New simulations so far','累计新增模拟'),trials.toLocaleString('en-US'));
+    }
+    hint.innerHTML=desc;
+    el('captures').textContent=index+' / '+moves.length+t(' moves',' 手');
+    el('captures').title=t('Move count · Seed ','总手数 · 种子 ')+gameSeed;
+    el('new').textContent=t('Restart','重来');
+    el('auto').disabled=!ready||!moves.length;
+    if(done&&!index)el('auto').textContent=t('No moves','无落子');
   }
   function remember(){
     if(!s||watch)return;
@@ -162,7 +247,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
     for(const i of sides){
       el('side'+i).setAttribute('aria-pressed',String(i===human));
       el('side'+i).disabled=waiting||!!ask||(!ready&&init.moves.length>0);
-      el('who'+i).textContent=i===human?t('You','你'):label;
+      el('who'+i).textContent=test&&test.game.color!==i?test.game.rival:i===human?t('You','你'):label;
       el('where'+i).textContent=position(i);
     }
     board.sync(s,human,able);
@@ -171,7 +256,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
     el('resign').disabled=!able||!s.ply;
     el('new').disabled=!ready||waiting;
     el('undo').disabled=!ready||waiting||!s||s.ply<human;
-    el('save').disabled=!s?.ply;
+    el('save').disabled=!s?.ply||!!test?.failure;
     if(watch){
       el('auto').disabled=!ready;
       el('auto').textContent=end?t('Replay','重播'):autoplay?t('Pause','暂停'):t('Resume','继续');
@@ -183,12 +268,19 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
       (s.ply?point(s.moves.at(-1))+' · ':'')+(watch?colour(s.side)+' · '+(autoplay?t('Self-play','自弈中'):t('Paused','已暂停')):waiting?version+t(' is thinking…',' 思考中…'):t('Your turn','该你了')+' · '+colour(human));
     el('captures').textContent=t('Captures ','提子 ')+(s?.captures.join(' / ')??'0 / 0');
     el('captures').title=t('Black / White','黑棋 / 白棋');
+    if(verify)syncRecord();
     drawDecision();
   }
   function drawDecision(){
     const r=lastMove;
     const info=el('summary'),table=el('candidates'),log=el('process');
     const line=(key,value)=>`<div><span>${key}</span><b>${value}</b></div>`;
+    if(!r&&test){
+      info.innerHTML=`<h3>${t('Reading the board','读取棋局')}</h3><p>${gameText}</p>`;
+      table.textContent='';
+      log.innerHTML=line(t('Original seed','原局种子'),test.game.seed)+line(t('Model','参数'),modelLabel);
+      return;
+    }
     if(!r){
       const start=s?.ply>0;
       info.innerHTML=`<h3>${finished()?t('Game over','对局结束'):waiting?t('Evaluating moves…','正在选择落点…'):start?t('Game restored','已恢复棋局'):watch?t('Self-play','自弈'):t('Play against ','挑战 ')+label}</h3>
@@ -220,20 +312,22 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
   function reset(moves=[],over=false){
     clearTimeout(timer);
     resigned=over;lastMove=null;
+    if(test){test=new RecordCheck(test.game);s=null}
     run({type:'reset',moves,seed:gameSeed});
   }
   function schedule(){
     clearTimeout(timer);
     if(!watch||!autoplay||!ready||waiting||finished()||signal.aborted||document.hidden)return;
-    timer=setTimeout(()=>run({type:'advance'}),fast?0:430);
+    timer=setTimeout(nextMove,fast?0:430);
   }
+  function nextMove(){if(ready&&!waiting&&!finished())run(test?test.next():{type:'advance'})}
   if(watch){
     el('auto').onclick=()=>{
       if(finished()){autoplay=true;fast=false;reset();return}
       autoplay=!autoplay;fast=false;sync();schedule();
     };
     el('step').onclick=()=>{
-      autoplay=false;fast=false;clearTimeout(timer);run({type:'advance'});
+      autoplay=false;fast=false;clearTimeout(timer);nextMove();
     };
     el('end').onclick=()=>{autoplay=fast=true;sync();schedule()};
     document.addEventListener('visibilitychange',schedule,{signal});
@@ -247,11 +341,19 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
     run({type:'play',move:i});
   }
   function fail(message){
+    clearTimeout(timer);
+    if(verify)el('record').disabled=el('rival').disabled=true;
     waiting=ready=false;
     $('.g-load').hidden=false;
     el('progress').hidden=true;
     el('status').textContent=message==='policy-hash'?t('The model file did not match.','参数文件校验失败。'):t('Could not load the player.','棋手载入失败。');
     el('size').textContent=weighted?t(`Retry or open the released ${modelSize} file.`,`重试或选择作者发布的 ${modelSize} 文件。`):t('Reload the module to try again.','请重试加载程序。');
+    const recordIssue=message.startsWith('record-');
+    if(recordIssue){
+      el('status').textContent=t('Could not verify the game record.','无法核验原始棋谱。');
+      el('size').textContent=t('Check your connection and try again.','请检查网络并重试。');
+    }
+    for(const node of panel.querySelectorAll('.g-retry label,.g-retry a'))node.hidden=!weighted||recordIssue;
     $('.g-retry').hidden=false;
     sync();
   }
@@ -264,20 +366,31 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
     sync();
     worker=new Worker(new URL('./worker.js?v=pachi',import.meta.url),{type:'module'});
     worker.onerror=()=>fail('worker');
-    worker.onmessage=({data:d})=>{
+    worker.onmessage=async({data:d})=>{
       if(signal.aborted||d.id!=null&&d.id!==serial)return;
       if(d.type==='progress'){
         el('progress').value=d.size;
         el('size').textContent=d.size===policySize?t('Verifying weights…','校验参数…'):(d.size/1e6).toFixed(1)+' / '+modelSize;
       }else if(d.type==='ready'){
+        if(verify){
+          el('progress').hidden=true;
+          el('size').textContent=t('Verifying game records…','校验原始棋谱…');
+          try{games??=await fetchRecords(config,signal)}
+          catch{if(!signal.aborted&&serial===d.id)fail('record-download');return}
+          if(signal.aborted||serial!==d.id)return;
+        }
         ready=true;$('.g-load').hidden=true;
-        reset(s?.moves??init.moves,resigned);
+        if(verify)configureRecords();
+        else reset(s?.moves??init.moves,resigned);
       }else if(d.type==='restore'){
         el('message').textContent=t('Restoring game ','重算历史局面 ')+d.n+' / '+d.total;
       }else if(d.type==='invalid-save'){
         resigned=false;
       }else if(d.type==='board'||d.type==='move'){
         waiting=!!d.reply;s=d.state;
+        if(test&&!d.reply&&s.ply){
+          try{test.accept(s,d.decision)}catch{fail('record-sync');return}
+        }
         if(d.decision)lastMove=d.decision;
         remember();sync();schedule();
       }else if(d.type==='error')fail(d.message);
@@ -298,6 +411,10 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
     if(yes)fn();else sync();
   }
   el('yes').onclick=()=>answer(true);el('no').onclick=()=>answer(false);
+  for(const i of sides){
+    const button=el('side'+i);
+    button.title=button.ariaLabel=i===1?t('Play as Black','执黑'):t('Play as White','执白');
+  }
   for(const i of sides)el('side'+i).onclick=()=>{
     if(human===i)return;
     check('new',()=>{human=i;if(ready)reset();else sync()});
@@ -307,7 +424,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch}){
   el('new').onclick=()=>{if(watch){autoplay=true;fast=false;reset()}else check('new',()=>reset())};
   el('resign').onclick=()=>check('resign',()=>{resigned=true;remember();sync()});
   el('undo').onclick=()=>reset(s.moves.slice(0,s.ply-(s.side===human?2:1)));
-  el('save').onclick=()=>exportSGF(s,human,resigned,program,gameSeed);
+  el('save').onclick=()=>exportSGF(s,human,resigned,program,gameSeed,test);
   function expand(){
     const big=$('.go-match').classList.toggle('g-full');
     document.body.classList.toggle('big-lab',big);

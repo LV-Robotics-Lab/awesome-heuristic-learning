@@ -7,6 +7,8 @@ const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
 const cases={...window.labCases,ant:['Ant gait','四足步态','MuJoCo Ant','Rhythmic gait','physics'],go:['19×19 Go','围棋','19×19 Go','6.2 starter','go']};
+cases['go-check']=cases.go63;
+const goModes=['go','go63','go-check'];
 const goVariants=['63-selected','63-start','62-selected','62-start'];
 function penSeeds(){
   return [[845230,128,tr('Selection','筛选集')],[1845230,1024,tr('Validation','验证集')]]
@@ -21,6 +23,7 @@ function goControls(id,signal){
   function link(mode){
     const u=new URL(location.href);
     for(const k of ['move','line','goSeed','view'])u.searchParams.delete(k);
+    if(mode!=='go-check')for(const k of ['rival','game'])u.searchParams.delete(k);
     u.searchParams.set('player',player);
     u.hash=mode;
     return u.search+u.hash;
@@ -28,7 +31,7 @@ function goControls(id,signal){
   const modes='<select class="g-player" aria-label="'+tr('Go player','围棋版本')+'">'+goVariants.map(key=>
     '<option value="'+key+'"'+(player===key?' selected':'')+'>'+name(key)+'</option>').join('')+
     '</select><div class="go-modes" role="group" aria-label="'+tr('Go mode','对局方式')+'">'+
-    [['go63',tr('Play','对弈')],['go',tr('Self-play','自弈')]].map(([key,label])=>
+    [['go63',tr('Play','对弈')],['go',tr('Self-play','自弈')],['go-check',tr('Verify','核对原局')]].map(([key,label])=>
       '<a href="'+link(key).replaceAll('&','&amp;').replaceAll('"','&quot;')+'"'+(id===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
   panel.addEventListener('change',event=>{
     if(!event.target.matches('.g-player'))return;
@@ -45,7 +48,7 @@ function goControls(id,signal){
     history.pushState(null,'',a.href);
     choose(a.hash.slice(1));
   },{signal});
-  return {player,modes,label:name(player),watch:id==='go'};
+  return {player,modes,label:name(player),watch:id!=='go63',verify:id==='go-check'};
 }
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
@@ -153,7 +156,8 @@ function choose(id,scroll=false,restore=null){
     if(active==='envpool'||active==='ant')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
-    if(['go','go63'].includes(active)&&!['go','go63'].includes(id))url.searchParams.delete('player');
+    if(active==='go-check')for(const k of ['rival','game'])url.searchParams.delete(k);
+    if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
     if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
@@ -165,14 +169,14 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='go'?'go63':id==='ant'?'envpool':id);
+  markTab(goModes.includes(id)?'go63':id==='ant'?'envpool':id);
   // Interactive tasks that run in response to user input own their controls.
-  const go=['go','go63'].includes(id)?goControls(id,signal):null;
-  if(go&&(id==='go63'||go.player!=='62-start')){
+  const go=goModes.includes(id)?goControls(id,signal):null;
+  if(go&&(id!=='go'||go.player!=='62-start')){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=pachi').then(({mount})=>{
+    import('./go63/index.js?v=verify').then(({mount})=>{
       if(!signal.aborted)mount({panel,zh,signal,svg,tr,...go});
     }).catch(error=>{
       if(!signal.aborted){
