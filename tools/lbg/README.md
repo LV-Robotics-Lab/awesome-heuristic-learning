@@ -48,3 +48,68 @@ The [upstream benchmark](https://github.com/Trinkle23897/learning-beyond-gradien
 | BipedalWalker-v3 | Improved | 294.4260 | 278.8688 | 0/50 |
 
 The Acrobot tree is a distillation of a PPO comparator. In a separate JavaScript port the improved rule and the tree agreed with all native actions, but numerical differences accumulated in the joint states. The maximum absolute state component difference reached 0.0651 for the improved rule. These three environments stay in the source notes.
+
+## Two essays
+
+[Explore the experiments and original files](https://lv-robotics-lab.github.io/awesome-heuristic-learning/jiayi/) · [Learning Beyond Gradients, appendix A.2](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/learning-beyond-gradient.en.md) · [Beating Neural Nets with Code, evaluation settings](https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/env)
+
+### Learning Beyond Gradients
+
+The [template](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/site/template.html) receives the rendered article in `{body}`. The experiment descriptions and commands live in the Markdown sources. Use the checkout from the classic control instructions. The [argument lists](original.json) select the original scripts. The [runner](original.py) redirects their logs to a temporary directory and limits the ViZDoom runs to a single thread per library.
+
+```sh
+python3.12 -m venv /tmp/lbg
+/tmp/lbg/bin/python -m pip install envpool==1.1.1 numpy==1.26.4 gymnasium==1.2.3 mujoco==3.15.0 opencv-python-headless==4.11.0.86
+/tmp/lbg/bin/python tools/lbg/original.py ../learning-beyond-gradients all
+```
+
+For a shorter check, replace `all` with one or more trial names from [the recorded outputs](observed.json), such as `pong breakout_864`. All runs here used Python 3.12 on Apple silicon. A score check tests the published metric. It cannot establish that two trajectories are identical.
+
+| Experiment | Start | Native result |
+| --- | --- | --- |
+| Pong, RAM | 0 | 21 |
+| Breakout, RAM | 0 | 387 in 27,000 steps |
+| Breakout, RAM | 0 | 507 in 18,317 steps |
+| Breakout, RAM | 0 | 839 in 18,118 steps |
+| Breakout, RAM | 0 | 864 in 53,024 steps |
+| Montezuma’s Revenge | 10001 | 400 in 1,769 steps |
+| ViZDoom D1 | 10 episodes | Mean 0.9441 |
+| ViZDoom D3 | 10 episodes | Mean 557 |
+| Ant, MPC | 0–4 | Mean 6,005.521 |
+| HalfCheetah, staged MPC | 100–104 | Mean 11,628.005 |
+
+The Montezuma program plays 86 macros from one initial state. The RAM policies get privileged observations. The ViZDoom policies read pixels. All four Breakout score and step pairs match the appendix. All ten D3 returns match the original individual scores. Ant matches the reported summary at its printed precision. HalfCheetah falls short of the reported 11,836.693. The [browser Ant](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ant) demonstrates the earlier rhythmic policy. The original recording shows the MPC run.
+
+### Beating Neural Nets with Code
+
+Use a separate installation. This later Atari evaluator takes raw RGB or four preprocessed frames and tests 31 initial delays. The program in [openings.py](openings.py) calls the author’s `score` function with each recorded seed and delay. It supports resuming, checks each key against the recorded opening and saves only numbers. For a quick check, pass `--first` or `--games Pong Breakout`.
+
+```sh
+git clone https://github.com/Trinkle23897/beating-neural-nets.git ../beating-neural-nets
+git -C ../beating-neural-nets checkout e474aa969ba603e232554e2f2ac97b1f5824fb5d
+python3.12 -m venv /tmp/bnn
+/tmp/bnn/bin/python -m pip install envpool==1.4.0 numpy==2.2.6 gymnasium==1.2.3 ale-py==0.11.2 opencv-python-headless==4.12.0.88
+/tmp/bnn/bin/python tools/lbg/openings.py ../beating-neural-nets /tmp/openings.csv
+/tmp/bnn/bin/python ../beating-neural-nets/env/mujoco_eval.py all11
+```
+
+The [MuJoCo output](mujoco.txt) uses the upstream exact comparison of return, step count and outcome for each of 256 seeds per task. Four tasks matched all starts. The remaining tasks show why a close mean is insufficient. The authors recommend setting `NPY_DISABLE_CPU_FEATURES=AVX512F` on Linux x86-64 for Ant. The results here were measured on arm64.
+
+The separate five-start HalfCheetah experiment runs a policy from each essay without an online planner. Its five pairs of returns matched the original CSV byte for byte, with means 4,785.301 and 14,921.292. This result tests a different configuration from staged MPC above.
+
+```sh
+/tmp/bnn/bin/python -m pip install 'gymnasium[mujoco]==1.2.3' mujoco==3.6.0
+mkdir -p /tmp/bnn-comparison
+source_dir=$(cd ../beating-neural-nets && pwd)
+(cd /tmp/bnn-comparison && /tmp/bnn/bin/python "$source_dir/env/halfcheetah.py")
+cmp /tmp/bnn-comparison/runs/halfcheetah.csv "$source_dir/results/halfcheetah.csv"
+```
+
+### Source coverage
+
+The [index generator](../coverage.py) reads both Git trees at pinned commits, enumerates the links from the CIFAR-100 section and maps each task to its EnvPool implementation. The later article snapshot changes the two article files and rendered HTML only. The evaluator and program files match the tested revision. To check the site data, fetch both revisions into the same Beating Neural Nets checkout and fetch EnvPool 1.4.0.
+
+```sh
+git clone --branch v1.4.0 --depth 1 https://github.com/sail-sg/envpool.git ../envpool
+python3 tools/coverage.py ../beating-neural-nets ../learning-beyond-gradients ../envpool --check
+```

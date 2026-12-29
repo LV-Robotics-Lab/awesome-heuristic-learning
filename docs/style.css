@@ -110,3 +110,6 @@ h3{font-size:20px;line-height:1.35;letter-spacing:-.03em;margin:24px 0 12px;font
 .clip-selectors{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-block:14px}
 .clip-selectors select{font:500 14px Geist,system-ui,sans-serif;border:1px solid #d8d7d2;border-radius:9px;padding:9px 12px;background:#faf9f6;color:var(--ink);min-width:0;max-width:100%}
 @media(max-width:615px){.clip-selectors{grid-template-columns:minmax(0,1fr)}}
+#source-index{font-size:14px;font-weight:500;white-space:nowrap;margin-left:auto;text-decoration:underline;text-decoration-color:#cfcdc5;text-underline-offset:3px}
+#source-index:hover{color:#b5340c}
+@media(max-width:1100px){.scope-filter{flex-wrap:wrap;row-gap:8px}#source-index{margin-left:0}}

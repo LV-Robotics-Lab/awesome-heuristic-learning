@@ -98,7 +98,7 @@ def bullet(e, site, lang):
     elif key in RUNNABLE:
         refs.append(link(('Run','运行')[lang],site+'#'+key))
     if key=='pen':
-        refs.append(link(('48 starting ticks','48 个起点对照')[lang],site+'essay/#phase-sweep'))
+        refs.append(link(('48 starting ticks','48 个起点对照')[lang],SITE+'essay/#phase-sweep'))
     if e.get('media') or e.get('films') or key=='pixel':
         kind = ('Plot','原图') if key=='tanks' else (('GIF','动图') if e.get('films') and all(f['kind']=='gif' for f in e.get('films',[])) and not e.get('media') else ('Video','原视频'))
         refs.append(link(kind[lang],site+('#notes-' if key in RUNNABLE else '#')+key))
@@ -142,6 +142,7 @@ def render(entries,media,results,lang,related=()):
     site = SITE + ('?lang=zh' if lang else '')
     nav = [link(t('Explore the gallery','打开演示页'),site),
            link(t('Read the essay','英文解读'),SITE+'essay/'),
+           link(t('Jiayi Weng’s experiments','Jiayi Weng 的实验索引'),SITE+'jiayi/'+('?lang=zh' if lang else '')),
            link(t('Reproduction notes','复现说明'),'REPRODUCTIONS.md'),
            t('[简体中文](README.zh-CN.md)','[English](README.md)'),
            link(t('Suggest a project','推荐项目'),SUGGEST),

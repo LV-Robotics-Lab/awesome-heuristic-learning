@@ -1,0 +1,195 @@
+"""Build the two-essay source index from pinned Git trees and numeric evidence.
+
+Usage: python3 tools/coverage.py BEATING_NEURAL_NETS LEARNING_BEYOND_GRADIENTS ENVPOOL
+Optional: --check (read only). This tool does not execute upstream code.
+"""
+import argparse
+import ast
+import csv
+import hashlib
+import io
+import json
+import math
+import re
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BNN = 'bbf62bc062c414a93d293769867ca0a9adfae2ae'
+EVAL = 'e474aa969ba603e232554e2f2ac97b1f5824fb5d'
+LBG = '7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15'
+EP = '3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74'
+LOCAL = ROOT / 'tools/lbg'
+OUT = ROOT / 'docs/jiayi/records.js'
+
+
+def git(root, *args):
+    return subprocess.check_output(['git', '-C', root, *args]).decode()
+
+
+class Tree:
+    def __init__(self, directory, sha):
+        self.directory = directory
+        self.sha = sha
+        self.blobs = {}
+        for row in git(directory, 'ls-tree', '-r', sha).splitlines():
+            key, name = row.split('\t')
+            self.blobs[name] = key.split()[-1]
+
+    def read(self, path):
+        local = self.directory / path
+        if local.is_file():
+            raw = local.read_bytes()
+            key = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+            if key == self.blobs[path]:
+                return raw.decode()
+        return git(self.directory, 'show', self.sha+':'+path)
+
+    def table(self, path, sep=','):
+        return list(csv.DictReader(io.StringIO(self.read(path)), delimiter=sep))
+
+
+def names(tree, expected):
+    assert len(tree.blobs) == expected, (tree.sha,len(tree.blobs))
+    return list(tree.blobs)
+
+
+def article(bnn):
+    """Enumerate actual link occurrences in the source section, including repeats."""
+    text=bnn.read('beating-neural-nets.en.md')
+    part=text.split('### Beyond Model, Neural Network and LLM\n')[1].split('\n### ')[0]
+    destinations=re.findall(r'\]\(([^)]+)\)',part)
+    # The inline image and its anchor share one URL. Only the latter is a link.
+    assert destinations[8]==destinations[9] and destinations[8].endswith('published.svg')
+    destinations.pop(8)
+    assert len(destinations)==23, destinations
+    def stable(url):
+        if url.startswith('cifar100/'):
+            url='https://github.com/Trinkle23897/beating-neural-nets/blob/main/'+url
+        return url.replace('/main/cifar100/', '/'+BNN+'/cifar100/')
+    urls=list(map(stable,destinations))
+    for url in urls:
+        assert url.startswith('https://')
+        if '/blob/'+BNN+'/' in url:
+            assert url.split('/blob/'+BNN+'/')[1] in bnn.blobs
+    programs=['py17','wasm42','py167','cooccur','pairs256','pairs1024','rules','photos']
+    results=bnn.table('cifar100/no-imports/results/scores.tsv','\t')
+    rows={(r['model'],r['split']):r for r in results}
+    links=[url for url in urls if '/no-imports/native/' in url or '/no-imports/wasm/' in url or '/no-imports/python/' in url]
+    assert len(links)==8 and len(set(links))==7
+    records=[]
+    for i,(key,link) in enumerate(zip(programs,links)):
+        val, test = (rows[key,s] for s in ('val','test'))
+        count=int(test['deployed_bytes'])
+        expected=f'{count:,} B'
+        assert expected+'](' in part
+        assert int(test['images'])==10000
+        records.append([key,count,val['top1'],test['top1'],urls.index(link,15 if i==5 else 0)])
+    assert [r[-1] for r in records]==[10,11,12,13,14,15,17,19]
+    return dict(refs=urls,programs=records)
+
+
+def policies(ep, group):
+    path='envpool/'+group+'/heuristic.py'
+    module=ast.parse(ep.read(path))
+    if group=='mujoco/gym':
+        return {c.name+'-v5':'#L'+str(c.lineno)+'-L'+str(c.end_lineno)
+                for c in module.body if isinstance(c,ast.ClassDef) and not c.name.startswith('_')}
+    registry=next(n.value for n in module.body if isinstance(n,ast.AnnAssign) and n.target.id=='GAMES')
+    imports={n.asname or n.name:i.module.replace('.','/')+'.py'
+             for i in module.body if isinstance(i,ast.ImportFrom) for n in i.names}
+    assert all(imports[k.id] in ep.blobs for k in registry.elts)
+    return {k.id.lower():imports[k.id] for k in registry.elts}
+
+
+def controls(bnn,ep):
+    source=policies(ep,'mujoco/gym')
+    runs=defaultdict(list)
+    for r in bnn.table('results/mujoco-episodes.csv'):
+        runs[r['task']].append(r)
+    matching={}
+    for line in (LOCAL/'mujoco.txt').read_text().splitlines():
+        match=re.fullmatch(r'(\S+) n 256 HL (\S+) \((\d+)/256 exact replays\) NN omitted',line)
+        assert match,line
+        key=match[1]
+        matching[key]=(float(match[2]),int(match[3]))
+    result=[]
+    for r in bnn.table('results/mujoco11.csv'):
+        key=r['task']
+        assert sorted(int(x['seed']) for x in runs[key])==list(range(60040000,60040256))
+        score=sum(float(x['score']) for x in runs[key])/256
+        assert abs(score-float(r['heuristic_mean_256']))<.0051
+        local,exact=matching[key]
+        assert 0<=exact<=256 and (exact!=256 or abs(score-local)<1e-7)
+        result.append([key,source[key],round(score,5),round(local,5),exact])
+    assert len(result)==len(matching)==len(source)==11
+    return result
+
+
+def openings(bnn,ep):
+    source=policies(ep,'atari')
+    def key(r):
+        return r['game'],r['input'],int(r['noops'])
+    all_rows=bnn.table('results/atari-openings.csv')
+    recorded={key(r):r for r in all_rows}
+    assert len(recorded)==len(all_rows)==3472
+    actual={}
+    file=LOCAL/'openings.csv'
+    if file.exists():
+        with file.open() as f:
+            for r in csv.DictReader(f):
+                k=key(r)
+                assert k not in actual and all(recorded[k][n]==r[n] for n in ('seed','score'))
+                actual[k]=float(r['recomputed'])
+                assert math.isfinite(actual[k])
+        assert actual.keys()==recorded.keys()
+    groups=defaultdict(list)
+    for r in all_rows:
+        groups[key(r)[:2]].append(key(r))
+    standard={r['game'] for r in bnn.table('results/atari57.csv')}
+    assert len(standard)==57
+    assert len(groups)==112 and len(source)==104
+    assert {x[0].lower() for x in groups}==source.keys()
+    records=[]
+    for (game,mode),keys in groups.items():
+        assert sorted(k[2] for k in keys)==list(range(31))
+        delta=[[k[2],float(recorded[k]['score']),actual[k]] for k in keys
+               if k in actual and actual[k]!=float(recorded[k]['score'])]
+        records.append([game,mode,source[game.lower()],game in standard,
+                        round(sum(float(recorded[k]['score']) for k in keys)/31,3),
+                        round(sum(actual[k] for k in keys)/31,3) if actual else None,delta])
+    return records
+
+
+def build():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for k in ['bnn','lbg','ep']:
+        parser.add_argument(k,type=Path)
+    parser.add_argument('--check',action='store_true')
+    args=parser.parse_args()
+    bnn=Tree(args.bnn, BNN)
+    evaluated=Tree(args.bnn,EVAL)
+    lbg=Tree(args.lbg,LBG)
+    ep=Tree(args.ep,EP)
+    changed=set(bnn.blobs)^set(evaluated.blobs)
+    changed.update(p for p in bnn.blobs if bnn.blobs[p]!=evaluated.blobs.get(p))
+    assert changed=={'beating-neural-nets.en.md','beating-neural-nets.md','index.html'}
+    assert '{body}' in lbg.read('site/template.html')
+    all_files={'bnn':names(bnn,567),'lbg':names(lbg,128)}
+    for path in [p for p in all_files['lbg'] if p.endswith('.mp4')]:
+        assert any(path.rsplit('/',1)[1] in m.get('file','') for m in
+                   json.loads((ROOT/'data/media.json').read_text()).values()) or path.endswith('/montezuma_400_render_seed10001.mp4')
+    bundle=dict(bnn=BNN,eval=EVAL,lbg=LBG,ep=EP,files=all_files,
+                article=article(bnn),mujoco=controls(bnn,ep),atari=openings(bnn,ep))
+    output='// Generated by tools/coverage.py from pinned source trees.\nwindow.evidence='+json.dumps(bundle,ensure_ascii=False,separators=(',',':'))+';\n'
+    if args.check:
+        assert OUT.read_text()==output
+    else:
+        OUT.parent.mkdir(exist_ok=True)
+        OUT.write_text(output)
+    print('Indexed 695 paths, 23 section links, 11 control tasks and 112 Atari configurations.')
+
+
+if __name__=='__main__':
+    build()

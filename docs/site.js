@@ -118,7 +118,15 @@ function renderList(){
       '<div class="go">'+(live(e.id)?'<a class="run-link" href="#'+(e.id==='go'?'go63':e.id)+'">'+icon('play')+(e.id==='go'?tr('Play','对弈'):tr('Run','运行'))+'</a>':external(url,sourceLabel(link)))+'</div></article>'
   }).join('')||'<div class="empty">'+tr('No entries match these filters.','未找到匹配的条目。')+' <button id="reset">'+tr('Clear filters','清除筛选')+'</button></div>';
 }
+function indexHref(anchor=''){
+  return (location.protocol==='file:'?'jiayi/index.html':'./jiayi/')+tr('','?lang=zh')+(anchor?'#'+anchor:'');
+}
+function studyLink(e){
+  const section={bnn:'studies',lbg:'studies',ant:'controls',envpool:'controls',cifar100:'vision',imagenet:'studies',pong:'atari',breakout:'atari',doom:'studies',montezuma:'studies',classic:'studies',pen:'studies',go:'studies'}[e.id];
+  return section?'<a class="notes-run" href="'+indexHref(section)+'">'+tr('Explore Jiayi Weng’s experiments ↗','查阅 Jiayi Weng 的实验索引 ↗')+'</a>':'';
+}
 function render(){
+  $('#source-index').href=indexHref();
   document.documentElement.lang=tr('en','zh-CN');
   $$('[data-en]').forEach(el=>el.textContent=tr(el.dataset.en,el.dataset.zh));
   $('#lang span').textContent=tr('中文','EN');
@@ -300,7 +308,7 @@ function openItem(key,autoplay=true){
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
       (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Play against the 6.3 final player','与 6.3 终版对弈')+'</button>':'')+
       (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Watch 6.2 play both sides','观看 6.2 自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
-      why(e)+
+      studyLink(e)+why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
       (groupsOfClips?'<div class="clip-selectors"></div>':attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+filmLabel(k)+'</button>').join('')+'</div>':'')+
       (attached.length?'<div id="player"></div>':'')+

@@ -2,7 +2,7 @@
 
 Explore how code can replace neural networks. Browse the research, run the programs and see how they were discovered.
 
-**[Explore the gallery](https://lv-robotics-lab.github.io/awesome-heuristic-learning/) · [Read the essay](https://lv-robotics-lab.github.io/awesome-heuristic-learning/essay/) · [Reproduction notes](REPRODUCTIONS.md) · [简体中文](README.zh-CN.md) · [Suggest a project](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/issues/new?template=suggest.yml) · [Contribute](CONTRIBUTING.md)**
+**[Explore the gallery](https://lv-robotics-lab.github.io/awesome-heuristic-learning/) · [Read the essay](https://lv-robotics-lab.github.io/awesome-heuristic-learning/essay/) · [Jiayi Weng’s experiments](https://lv-robotics-lab.github.io/awesome-heuristic-learning/jiayi/) · [Reproduction notes](REPRODUCTIONS.md) · [简体中文](README.zh-CN.md) · [Suggest a project](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/issues/new?template=suggest.yml) · [Contribute](CONTRIBUTING.md)**
 
 <table>
 <tr>

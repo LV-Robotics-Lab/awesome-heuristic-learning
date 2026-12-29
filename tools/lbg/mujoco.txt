@@ -1,0 +1,11 @@
+Ant-v5 n 256 HL 6496.475909113199 (0/256 exact replays) NN omitted
+HalfCheetah-v5 n 256 HL 14716.601592169343 (0/256 exact replays) NN omitted
+Hopper-v5 n 256 HL 3793.7660640447866 (64/256 exact replays) NN omitted
+Humanoid-v5 n 256 HL 9716.807458736119 (256/256 exact replays) NN omitted
+HumanoidStandup-v5 n 256 HL 393579.08024769276 (255/256 exact replays) NN omitted
+InvertedDoublePendulum-v5 n 256 HL 9359.871718600392 (0/256 exact replays) NN omitted
+InvertedPendulum-v5 n 256 HL 1000.0 (256/256 exact replays) NN omitted
+Pusher-v5 n 256 HL -24.748668738087872 (52/256 exact replays) NN omitted
+Reacher-v5 n 256 HL -3.2896243981095834 (256/256 exact replays) NN omitted
+Swimmer-v5 n 256 HL 378.9852551383767 (256/256 exact replays) NN omitted
+Walker2d-v5 n 256 HL 7407.98153108945 (0/256 exact replays) NN omitted
