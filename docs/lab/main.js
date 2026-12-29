@@ -458,7 +458,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=elbow');
+      const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'prefix':'elbow'));
       if(ticket!==session)return;
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}

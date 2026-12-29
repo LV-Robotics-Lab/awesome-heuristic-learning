@@ -1,6 +1,6 @@
-import {catalog as c} from './catalog.js';
-import {unpack,prepare,inspect,apply,argmax,wasm} from './rules.js';
-import {describe} from './program.js';
+import {catalog as c} from './catalog.js?v=prefix';
+import {unpack,prepare,inspect,apply,argmax,wasm} from './rules.js?v=prefix';
+import {describe} from './program.js?v=prefix';
 import {original,verified} from '../upstream.js';
 const repo='Trinkle23897/beating-neural-nets',folder='cifar100/no-imports/';
 const chinese='苹果 观赏鱼 婴儿 熊 河狸 床 蜜蜂 甲虫 自行车 瓶子 碗 男孩 桥 公交车 蝴蝶 骆驼 罐头 城堡 毛毛虫 牛 椅子 黑猩猩 时钟 云 蟑螂 沙发 螃蟹 鳄鱼 杯子 恐龙 海豚 大象 比目鱼 森林 狐狸 女孩 仓鼠 房屋 袋鼠 键盘 灯 割草机 花豹 狮子 蜥蜴 龙虾 男子 枫树 摩托车 山 鼠 蘑菇 橡树 橙子 兰花 水獭 棕榈树 梨 皮卡车 松树 平原 盘子 罂粟花 豪猪 负鼠 兔子 浣熊 鳐鱼 道路 火箭 玫瑰 海洋 海豹 鲨鱼 鼩鼱 臭鼬 摩天楼 蜗牛 蛇 蜘蛛 松鼠 有轨电车 向日葵 甜椒 桌子 坦克 电话 电视 老虎 拖拉机 火车 鳟鱼 郁金香 海龟 衣柜 鲸 柳树 狼 女子 蠕虫'.split(' ');
@@ -29,7 +29,7 @@ async function localPhoto(file){
 export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}){
   const t=(en,cn)=>zh?cn:en;
   const label=j=>zh?chinese[j]:c.names[j].replaceAll('_',' ');
-  const response=await fetch(new URL('inputs.bin',import.meta.url),{signal});
+  const response=await fetch(new URL('inputs.bin?v=prefix',import.meta.url),{signal});
   if(!response.ok)throw Error('Missing CIFAR inputs');
   const buffer=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const data=new Uint8Array(await verified(buffer,c.digest));
@@ -44,7 +44,13 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
   const choose=document.createElement('select');choose.className='cf-model';
   choose.setAttribute('aria-label',t('Classifier size and number of rules','分类器大小和规则数量'));
   const accuracy=document.createElement('span');accuracy.className='cf-accuracy';
-  for(const [k,m] of Object.entries(c.models))choose.add(new Option(m.total.toLocaleString('en-US')+' B · '+models[k].terms.length+t(' rules',' 条'),k));
+  for(const [k,m] of Object.entries(c.models)){
+    const language=k==='wasm42'?'Wasm':k==='prefix1704'?'x86':'Py';
+    const label=m.total.toLocaleString('en-US')+' B · '+models[k].terms.length+' · '+language;
+    const option=new Option(label,k);
+    option.title=k+' · '+models[k].terms.length+t(' rules',' 条规则');
+    choose.add(option);
+  }
   head.insertBefore(choose,head.lastChild);head.insertBefore(accuracy,head.lastChild);
   const q=s=>box.querySelector(s);
   box.innerHTML=`
@@ -94,7 +100,8 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
   function source(){
     const {path,sha}=c.models[key];
     task.source=pinned+path;task.raw=sourceCache.get(path)||'';
-    task.language=key==='wasm42'?'C':'Python';
+    task.language=key==='wasm42'?'C':key==='prefix1704'?'x86-64':'Python';
+    q('.cf-training').href=pinned+(key==='prefix1704'?'native/reorder.c':'python/train.py');
     if(!task.raw)file(path,path.split('/').pop()+'.txt',sha).then(bytes=>{
       const raw=new TextDecoder().decode(bytes);sourceCache.set(path,raw);
       if(!signal.aborted&&path===c.models[key].path){task.raw=raw;sourceChanged()}
@@ -103,9 +110,9 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
   function paramsText(){
     const item=current||inspect(state,0),r=item.row;
     const bytes=c.models[key].size.toLocaleString('en-US');
-    q('.cf-params h3').textContent=bytes+t(' B learned',' 字节学习参数');
+    q('.cf-params h3').textContent=bytes+(key==='prefix1704'?t(' B · 1,007 read',' 字节 · 读取 1,007'):t(' B learned',' 字节学习参数'));
     const j=(active||1)-1,tri=key==='py17',pair=key==='cooccur';
-    const start=tri?model.weights.length-Math.ceil((j+1)*149/8):pair?101+4*model.bank.length+j*17:100+j*19;
+    const start=tri?model.weights.length-Math.ceil((j+1)*149/8):pair?101+4*model.bank.length+j*17:(key==='prefix1704'?0:100)+j*19;
     const end=tri?model.weights.length-Math.floor(j*149/8):start+(pair?17:19);
     q('.cf-bytes code').textContent='['+start+','+end+')  '+hex(model.weights.slice(start,end));
     q('.cf-bytes').title=tri?t('The 149-bit record shares edge bytes with adjacent rules.','149 位记录的边缘字节与相邻规则共用。'):t('Byte range with the upper bound excluded.','字节范围，右端点不包含在内。');
@@ -233,7 +240,7 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
     }catch{q('.cf-example strong').textContent=t('Unreadable image','无法读取图片')}
     input.value='';
   };
-  const task={reset,readout,tick,draw,seek,time:()=>key==='wasm42'?engine:key,
+  const task={reset,readout,tick,draw,seek,time:()=>key==='wasm42'?engine:key==='prefix1704'?'JS · 53':key,
     destroy(){if(handle)URL.revokeObjectURL(handle);box.remove()}};
   selectPhoto(example);changeModel(key);
   file('wasm/test.wasm','test.wasm.bin',c.wasm).then(input=>wasm(input,models.wasm42.weights)).then(run=>{

@@ -1,9 +1,9 @@
 .stage-head:has(.cf-model){gap:10px;padding-inline:16px}
 .cf-model{font:12px var(--mono);border:1px solid #555c57;color:#edf1ef;background:#303532;border-radius:6px;padding:5px}
 .cf-accuracy{font-size:12px;white-space:nowrap;color:#a1d6c6}
-.cf{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) 39px 51px 19px;gap:7px;padding:17px 22px 12px;font-size:13px;line-height:1.35;background:#171a18}
+.cf{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 39px 51px 19px;gap:7px;padding:17px 22px 12px;font-size:13px;line-height:1.35;background:#171a18}
 .cf-top{display:grid;grid-template-columns:minmax(106px,35%) 1fr;gap:5%;min-height:0}
-.cf-example,.cf-score{display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
+.cf-example,.cf-score{min-width:0;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
 .cf-example{align-items:center;gap:5px;justify-content:center}
 .cf-example canvas{display:block;width:100%;height:calc(100% - 30px);min-height:0;object-fit:contain;image-rendering:pixelated}
 .cf-example div{display:flex;align-items:baseline;gap:8px}
@@ -19,7 +19,7 @@
 .cf-row.cf-right{color:#94e9bd}
 .cf-row b{font:12px var(--mono);width:4ch;text-align:right}
 .cf-scrub>span{font:12px var(--mono);color:#e1e5e2;white-space:nowrap}
-.cf-scrub input{flex:1;min-width:0;accent-color:#ff6e37;margin:0}
+.cf-scrub input{flex:1;width:0;min-width:0;accent-color:#ff6e37;margin:0}
 .cf button,.cf-file,.cf-training{font-size:12px;font-weight:500;line-height:1.4;padding:6px 9px;border:1px solid #515955;border-radius:6px;background:#282d2a;color:#f4f6f5;white-space:nowrap}
 .cf-thumbs{min-width:0;gap:6px}
 .cf-thumbs div{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
@@ -57,6 +57,10 @@
   .bench:has(.cf) .measure span{align-items:center;flex-direction:column;gap:0}
   .bench:has(.cf) .measure :is(small,b){font-size:11px}
 }
-@media(max-width:355px){.stage-head:has(.cf-model) .elapsed{display:none}.cf-legend small{display:none}.cf-params h3{font-size:13px}}
+@media(max-width:355px){
+  .cf{padding-inline:9px}
+  .cf-scrub{gap:4px}
+  .cf-params a{margin:0 3px 4px 0;font-size:11px;padding:5px 6px}
+.stage-head:has(.cf-model) .elapsed{display:none}.cf-legend small{display:none}.cf-params h3{font-size:13px}}
 .cf-bytes{color:#ffc2a2;overflow-wrap:anywhere;font:12px/1.6 var(--mono);margin-bottom:6px}
 .cf-params input{width:100%;margin:0;accent-color:#ff7344}

@@ -26,6 +26,13 @@ export function unpack(key,weights){
       terms.push({ids,refs:[100,112,124].map(o=>get(o,12)),threshold:get(136,7),scale:get(143,6)});
       w>>=149n;
     }
+  }else if(key==='prefix1704'){
+    // The deployed executable ends partway through a mask. The interpreter
+    // reads a record only when all 19 bytes are present. There is no prior.
+    for(let p=0;p+19<=weights.length;p+=19){
+      const ids=classes(Uint8Array.from(weights.subarray(p,p+13)).reverse());
+      terms.push({ids,refs:[...weights.subarray(p+13,p+17)],threshold:weights[p+17],scale:weights[p+18]});
+    }
   }else{
     prior.set(weights.subarray(0,100));
     const pairs=key==='cooccur';

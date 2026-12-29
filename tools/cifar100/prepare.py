@@ -5,7 +5,7 @@ import csv, hashlib, argparse, json, gzip
 SHA='e474aa969ba603e232554e2f2ac97b1f5824fb5d'
 HERE=Path(__file__).resolve().parent
 OUT=HERE.parents[1]/'docs/lab/cifar100'
-MODELS={'py17':'python/triples.py','wasm42':'wasm/predict.c','py167':'python/patches.py','py812':'python/patches.py','cooccur':'python/cooccur.py'}
+MODELS={'py17':'python/triples.py','wasm42':'wasm/predict.c','py42':'python/patches.py','prefix1704':'native/prefix.s','py167':'python/patches.py','py812':'python/patches.py','cooccur':'python/cooccur.py'}
 
 
 def digest(b):
@@ -49,13 +49,24 @@ def prepare(bnn,cifar,offline):
         assert digest(pred)==record['prediction_sha256']
         n=sum(p==images[i*3074+1] for i,p in enumerate(pred))
         assert n==int(record['correct'])
-        assert any(r['model']==('py42' if key=='wasm42' else key) and digest(weights) in r.values() for r in contract)
-        if key!='wasm42':
-            assert any(r['model']==key and digest(source) in r.values() for r in contract)
+        if key=='prefix1704':
+            # payloads.tsv lists the complete ELF file for this model.
+            assert digest(weights)=='c97961983997385baf6ec85608a27a922a318d61eb6fbb0ebcd5eccbb8d474fe'
+            assert digest(source)=='0e1e804f29392e900324b4744bbaec9868985eaa253c80e3f62372af9618a021'
+            assert len(weights)==1020 and int(record['deployed_bytes'])==684+len(weights)
+        else:
+            assert any(r['model']==('py42' if key=='wasm42' else key) and digest(weights) in r.values() for r in contract)
+            if key!='wasm42':
+                assert any(r['model']==key and digest(source) in r.values() for r in contract)
         keep(source,'cifar-'+path.split('/')[-1]+'.txt')
-        meta['models'][key]={'path':path,'sha':digest(source),'offset':len(stream),'size':len(weights),
+        offset=meta['models']['wasm42']['offset'] if key=='py42' else len(stream)
+        meta['models'][key]={'path':path,'sha':digest(source),'offset':offset,'size':len(weights),
                              'total':int(record['deployed_bytes']),'correct':n,'prediction':digest(pred)}
-        stream+=weights
+        if key=='py42':
+            assert weights==stream[offset:offset+len(weights)]
+            assert digest(pred)==meta['models']['wasm42']['prediction']
+        else:
+            stream+=weights
     sample=images[:3074*meta['samples']]
     stream+=sample
     meta['digest']=digest(stream)
