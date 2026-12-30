@@ -16,7 +16,8 @@
       "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree",
       "Method": "https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree",
       "Task": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/prompts/unitree/TASK.md",
-      "X": "https://x.com/Trinkle23897/status/2137789994047852852"
+      "X": "https://x.com/Trinkle23897/status/2137789994047852852",
+      "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271"
     },
     "cover": "pen",
     "size": "365 B",
@@ -65,7 +66,8 @@
     "links": {
       "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
       "Loop": "https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/minimal.py",
-      "X": "https://x.com/davidxulixin/status/2137312305897746728"
+      "X": "https://x.com/davidxulixin/status/2137312305897746728",
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2137314508846862567"
     },
     "cover": "ball",
     "size": "103 B",
@@ -120,7 +122,8 @@
       "Bench": "https://paperpaper886.github.io/mnist-byte-golf-bench/",
       "128 B": "https://x.com/_Wolfino/status/2137360517400588661",
       "96 B": "https://x.com/ke_vgeniy/status/2137479075799208140",
-      "Refit": "https://x.com/ke_vgeniy/status/2137479677950230959"
+      "Refit": "https://x.com/ke_vgeniy/status/2137479677950230959",
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2137361777864372682"
     },
     "cover": "digits",
     "size": "96–154 B",
@@ -531,7 +534,8 @@
       "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/results/scores.tsv",
       "Method": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/train.py",
       "Task": "https://www.cs.toronto.edu/~kriz/cifar.html",
-      "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082"
+      "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082",
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2137075352849789240"
     },
     "scope": {
       "kind": "named",
@@ -715,6 +719,45 @@
     }
   },
   {
+    "id": "so101",
+    "category": "control",
+    "name": [
+      "SO-101 on a real tabletop",
+      "SO-101 桌面真机操作"
+    ],
+    "author": "XuyangZz · sharp richard",
+    "year": 2026,
+    "summary": [
+      "The author reports 30/30 round trips moving a bar between slots with 1 mm clearance per side. In a separate test the arm completed 31/36 rounds of stacking two rings.",
+      "作者报告，单侧间隙 1 毫米的双槽移杆任务完成了 30/30 次往返。另一项双环套杆任务完成了 31/36 轮。"
+    ],
+    "detail": [
+      "Two cameras and joint readings guide the arm. For the rings, it tilts the ring 38° and slides the low edge onto the peg. A 34 KB linear classifier checks the tilt of the flat ring in a wrist image. The program checks each motion and backs off if it gets stuck.",
+      "程序读取两路相机画面和关节读数。套环时，机械臂把环倾斜 38°，让较低的一边贴着杆滑入。一个 34 KB 的线性分类器从腕部图像判断扁环是否倾斜。程序每做完一段动作就检查，卡住会退回。"
+    ],
+    "note": [
+      "These are the author’s hardware recordings. The build logs describe the controller, but we could not verify a public release of the program used for these runs.",
+      "这是作者的真机实验。作者公开了搭建记录和原视频，我们尚未找到这组实测对应的公开控制程序。"
+    ],
+    "links": {
+      "Essay": "https://xuyangzz.github.io/essays/so101-sim-to-real.html",
+      "Slot transfer": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
+      "Ring stacking": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "Cube placement": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
+      "X": "https://x.com/sharpricha65871/status/2137955092813005272",
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2137962565955371132",
+      "Code status": "https://x.com/sharpricha65871/status/2138000745651904853"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "Claude wrote the motion routines. MuJoCo trials and real failures such as a sticking elbow led to changes in the simulator and the Python controller. The author describes this process as Heuristic Learning.",
+        "Claude 编写动作程序。经过 MuJoCo 试验和真机测试，作者把肘关节卡滞等问题加入仿真，再让 Claude 修改 Python 控制程序。作者将这套过程称为 Heuristic Learning。"
+      ],
+      "source": "https://xuyangzz.github.io/essays/so101-sim-to-real.html"
+    }
+  },
+  {
     "id": "robosoftware",
     "category": "control",
     "name": [
@@ -808,7 +851,8 @@
       "Paper": "https://arxiv.org/abs/2607.11565",
       "Prompts": "https://github.com/DonsetPG/fluid-heuristic-learning",
       "X": "https://x.com/pg_dons/status/2056411691026354654",
-      "Essay": "https://donsetpg.github.io/#/blog/heuristic-learning-for-fluid-dynamics-a-case-study"
+      "Essay": "https://donsetpg.github.io/#/blog/heuristic-learning-for-fluid-dynamics-a-case-study",
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2056426750574477491"
     },
     "scope": {
       "kind": "named",
@@ -835,7 +879,10 @@
     "links": {
       "Code": "https://github.com/xisen-w/hl-imagenet",
       "Report": "https://github.com/xisen-w/hl-imagenet/blob/main/docs/phase2/lessons.md",
-      "History": "https://github.com/xisen-w/hl-imagenet/blob/main/logs/README.md"
+      "History": "https://github.com/xisen-w/hl-imagenet/blob/main/logs/README.md",
+      "Correction": "https://x.com/learningPikachu/status/2054189494207693244",
+      "Phase 2": "https://x.com/learningPikachu/status/2058748470299619503",
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2054084570329550933"
     },
     "scope": {
       "kind": "named",
@@ -844,7 +891,11 @@
         "Coding agents analyzed misclassifications and wrote new visual features and reranking rules. These are the author’s reproducible Phase 2 comparisons on a ten-class subset.",
         "编程智能体分析误分类样本，修改视觉特征和重排序规则。这里引用作者第二阶段可复算的十分类子集结果，不能与 ImageNet 千分类直接比较。"
       ]
-    }
+    },
+    "note": [
+      "The author withdrew the original post. The earlier 86.1% came from 230 development images used to tune thresholds. The later experiment uses ten real classes with separate training and validation sets.",
+      "作者已撤下首帖。早期的 86.1% 来自调阈值用的 230 张开发集图像。后续实验使用十个真实类别，训练集和验证集分开。"
+    ]
   },
   {
     "id": "aaarena",
@@ -1080,6 +1131,45 @@
     }
   },
   {
+    "id": "pybot",
+    "category": "generation",
+    "name": [
+      "PyBot",
+      "PyBot 规则对话"
+    ],
+    "author": "Hugging Face",
+    "year": 2026,
+    "summary": [
+      "A message and the conversation so far go to a set of Python modules. Each can suggest a reply. An arbiter selects one and keeps that module’s changes to memory.",
+      "多个 Python 模块读取用户消息和对话历史，各自提出回复。仲裁器选出一条，保留对应模块对记忆的修改。"
+    ],
+    "detail": [
+      "Hugging Face reports a 26% win rate against reference replies on SmolTalkBench. A language model judged the comparisons. The bot generates its replies with rules, patterns and lookup tables.",
+      "据 Hugging Face 报告，PyBot 与参考回答在 SmolTalkBench 上进行比较，胜率为 26%。语言模型担任裁判，机器人本身用规则、模式匹配和查表生成回答。"
+    ],
+    "note": [
+      "Weng described a separate eight-hour experiment in two replies. He named GPT-6.3 Astra Max as the judge. We could not verify a public copy of his revised bot.",
+      "翁家翌在两条回复中提到另一次历时八小时的实验。那次比较由 GPT-6.3 Astra Max 担任裁判，我们尚未找到他改写后的程序。"
+    ],
+    "links": {
+      "Code": "https://github.com/huggingface/pybot",
+      "Runtime": "https://github.com/huggingface/pybot/blob/7d63c7fbebb44c7e466e5c8b5c1f341ab767929e/bot/runtime.py",
+      "Arbiter": "https://github.com/huggingface/pybot/blob/7d63c7fbebb44c7e466e5c8b5c1f341ab767929e/bot/modules/arbiter.py",
+      "Bench": "https://huggingface.co/datasets/HuggingFaceSwarms/SmolTalkBench",
+      "Demo": "https://huggingface.co/spaces/HuggingFaceSwarms/PyBot",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2136956601747800199",
+      "Second reply": "https://x.com/Trinkle23897/status/2136948086408921100"
+    },
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "Coding agents wrote and evaluated over 5,000 versions of the reply rules. The published evaluation tracks how often each version beat the reference answer.",
+        "编程智能体编写并评测了 5,000 多个版本。作者按版本记录了程序回复胜过参考答案的频率。"
+      ],
+      "source": "https://github.com/huggingface/pybot/tree/7d63c7fbebb44c7e466e5c8b5c1f341ab767929e#pybot-can-python-be-a-chatbot"
+    }
+  },
+  {
     "id": "myjepa",
     "category": "control",
     "name": [
@@ -1171,7 +1261,8 @@
     ],
     "links": {
       "X": "https://x.com/Luckystrik59211/status/2137864788151808078",
-      "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998"
+      "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
+      "Task video": "https://x.com/DavidSunok47/status/2135715950850867289"
     },
     "scope": {
       "kind": "named",

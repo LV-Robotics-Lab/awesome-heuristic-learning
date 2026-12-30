@@ -21,6 +21,19 @@ GROUPS = {
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
+    'Runtime': '对话程序',    'Weng’s quote': '翁家翌引用',
+    'Code status': '代码发布说明',
+    'Weng’s reply': '翁家翌回复',
+    'Second reply': '另一条回复',
+    'Slot transfer': '移杆入槽',
+    'Ring stacking': '双环套杆',
+    'Cube placement': '方块搬运',
+    'Correction': '作者更正',
+    'Phase 2': '第二阶段',
+    'Arbiter': '仲裁代码',
+    'Weng on Wu': '翁家翌引用 Wu',
+    'Weng on Wen': '翁家翌引用 Wen',
+    'Task video': '任务视频',
     '100 rounds': '百轮实验', 'Tests': '复核结果', 'Code': '代码', 'Method': '方法', 'Task': '任务', 'Loop': '控制循环',
     'Rules': '规则', 'Scores': '评测', 'Bench': '测评页', 'Notebook': '笔记本',
     'Essay': '原文', '中文': '中文', 'X': '原帖', 'Control': '控制代码',
@@ -79,6 +92,8 @@ def showcase(site, lang):
 def bullet(e, site, lang):
     key = e['id']
     links = dict(e['links'])
+    if key=='so101' and lang:
+        links={k:v.replace('so101-sim-to-real.html','so101-sim-to-real.zh.html').replace('.en.html','.html') for k,v in links.items()}
     if not lang:
         links = {k:v.replace('#zh-appendix-unitree','#en-appendix-unitree').replace('/#zh','/#en')
                  if k != '中文' else v for k,v in links.items()}

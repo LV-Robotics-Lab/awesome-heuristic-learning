@@ -634,5 +634,43 @@
         "原始 WAV"
       ]
     }
+  ],
+  "so101": [
+    {
+      "label": [
+        "Overview",
+        "真机概览"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-sim-to-real/demo.mp4",
+      "source": "https://xuyangzz.github.io/essays/so101-sim-to-real.html"
+    },
+    {
+      "label": [
+        "30 round trips · 30×",
+        "移杆 30 次往返 · 30 倍速"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-slot-swap/rounds30.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html"
+    },
+    {
+      "label": [
+        "Two rings",
+        "双环套杆"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/hero.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html"
+    },
+    {
+      "label": [
+        "Pick and place",
+        "方块搬运"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-cube-plate/hero.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html"
+    }
   ]
 }
