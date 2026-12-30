@@ -239,11 +239,11 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
       '与原程序一致也包括重复它的错误。字节数涉及两种编程语言。你自己画的数字不在测试集内。'),
     'compact/README.md#mnist','compact/digits.json',t('Counts and digests','计数与校验值'));
   if(id==='cifar100')return row(t('CIFAR-100 · Learned rules','CIFAR-100 · 规则分类器'),
-    t('The browser runs the published model on the first 36 test images. It matched all 36 published predictions, including nine errors.',
-      '浏览器在测试集的前 36 张图上运行公布的模型。36 个预测逐张吻合，包括 9 个错例。'),
-    t('The published 72.07% covers 10,000 test images. The browser port uses WebAssembly SIMD and JavaScript. The displayed size covers the original x86 program and weights.',
-      '作者公布的 72.07% 覆盖 10,000 张测试图。浏览器版使用 WebAssembly SIMD 和 JavaScript，显示的字节数为原版 x86 程序和权重之和。'),
-    'cifar100/book/README.md','cifar100/book/check.mjs',t('Verification code','核对代码'));
+    t('The WebAssembly and JavaScript port matched all 10,000 published predictions under Node. It got 7,207 right (72.07%) and repeated all 2,793 errors.',
+      '用 Node 运行 WebAssembly 和 JavaScript 版本，10,000 张测试图的预测逐张与作者一致。答对 7,207 张（72.07%），也复现了全部 2,793 个错例。'),
+    t('Chrome reran the first 36 images and all 14 close calls within five points. All 5,000 class scores matched Node. The byte count covers the original x86 program and weights.',
+      'Chrome 另测前 36 张图，以及前两名分差不超过 5 分的全部 14 张图。5,000 个类别分数均与 Node 一致。字节数包含原版 x86 程序和权重。'),
+    'cifar100/book/README.md','cifar100/book/verification.json',t('Counts and digests','计数与校验值'));
   if(id==='langid')return row(t('Language ID · 20 languages','语种识别 · 20 种语言'),
     t('Both original implementations and the browser returned the same 2,368 labels. Of those, 2,212 were correct.',
       '两个原始实现和浏览器返回了完全相同的 2,368 个预测，其中 2,212 个与真实语言相符。'),
@@ -305,8 +305,11 @@ export function attachChecks(panel,options){
   const {t}=options;
   const {name,match,limit,method,data,label}=evidence(options);
   const toggle=panel.querySelector('.check-toggle');
-  panel.querySelector('#run-checks')?.remove();
+  const prior=panel.querySelector('#run-checks');
+  if(prior?.dataset.method===method&&prior.dataset.result===data)return;
+  prior?.remove();
   const box=document.createElement('section');
+  box.dataset.method=method;box.dataset.result=data;
   box.id='run-checks';box.className='run-checks';box.hidden=true;
   box.setAttribute('aria-labelledby','check-title');
   toggle.setAttribute('aria-controls',box.id);

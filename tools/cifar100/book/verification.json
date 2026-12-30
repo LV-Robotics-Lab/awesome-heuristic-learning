@@ -1,0 +1,62 @@
+{
+  "model": "Trinkle23897/beating-neural-nets/cifar100/no-imports/rules",
+  "commit": "e474aa969ba603e232554e2f2ac97b1f5824fb5d",
+  "test_bin_sha256": "d8b1e6b7b3bee4020055f0699b111f60b1af1e262aeb93a0b659061746f8224a",
+  "weights_sha256": "8e504e08c1b269f6eebc922e813bf2e1510f8891108cef7d218dc6b0eb2f5d27",
+  "wasm_sha256": "b8a109d3505684b472ab5cacb30095f5ad83a11af8a5a7a0d19172c2bd23268b",
+  "order": "Official CIFAR-100 test.bin order, zero-based",
+  "class_ids": "One byte per predicted fine class. Compare with the rules column of results/predictions.csv.gz.",
+  "class_scores": "100 signed little-endian int32 values per image, ascending class ID. The author supplies no per-class scores.",
+  "published": {
+    "count": 10000,
+    "correct": 7207,
+    "class_ids_sha256": "8649b63df916bdd841c7a618a522ed38d9268b175be7f866e5d8eb772eeff5c6"
+  },
+  "portable": {
+    "runtime": "Node v26.15.0",
+    "count": 10000,
+    "correct": 7207,
+    "errors": 2793,
+    "matches_published": 10000,
+    "class_ids_sha256": "8649b63df916bdd841c7a618a522ed38d9268b175be7f866e5d8eb772eeff5c6",
+    "class_scores_sha256": "a9e9cad470551d39c7b8f58f2823e4f3f2d04919bbd5114efa55ac5b86211911"
+  },
+  "gallery": {
+    "runtime": "Chrome 159.0.8154.113",
+    "first": 0,
+    "last": 35,
+    "count": 36,
+    "correct": 27,
+    "errors": 9,
+    "matches_published": 36,
+    "scores_equal_to_node": 3600,
+    "class_ids_sha256": "cf4b2822af71605096f5d0f2dbb91153da079f1b3f299bceb457cc1939cacdaa",
+    "class_scores_sha256": "997d03e0e25cf17566364dce0085a1ad939ec0082ecde3030924147a481fc64e"
+  },
+  "close_calls": {
+    "runtime": "Chrome 159.0.8154.113",
+    "criterion": "Node winner and runner-up differ by at most 5 points",
+    "test_indices": [
+      646,
+      1640,
+      2835,
+      4215,
+      4267,
+      5149,
+      5361,
+      7343,
+      8063,
+      8428,
+      8570,
+      8969,
+      8997,
+      9095
+    ],
+    "tie_indices": [
+      4267,
+      5149
+    ],
+    "matches_published": 14,
+    "scores_equal_to_node": 1400
+  }
+}

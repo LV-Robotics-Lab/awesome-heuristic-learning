@@ -8,7 +8,7 @@ import {settings as koriOptions,controls as koriControls} from './kori/controls.
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js';
-import {attachChecks} from './checks.js?v=demos5';
+import {attachChecks} from './checks.js?v=verify5';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
@@ -332,7 +332,9 @@ function choose(id,scroll=false,restore=null){
     '<label class="speed"><select aria-label="'+tr('Playback speed','运行速度')+'"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="trace">'+tr('Line by line','逐行慢放')+'</option></select>'+svg('down')+'</label>'+
     '<span class="runstate"></span><button class="enlarge" aria-label="'+tr('Expand demo','放大实验')+'" title="'+tr('Expand demo','放大实验')+'">'+svg('expand')+'</button></div></div>'+
     '<div class="lab-note"><div class="lab-caption"><span class="blurb"></span></div><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media||source.films?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><button type="button" class="upstream check-toggle">'+tr('Verification','复现核对')+'</button><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
-  attachChecks(panel,{id,t:tr,pool,grip,sensor,player:go?.player,revision:options?.revision});
+  // The evidence button can be opened before the control module loads.
+  const revision=id==='classic'&&search.get('env')==='acro'?search.get('policy'):options?.revision;
+  attachChecks(panel,{id,t:tr,pool,grip,sensor,player:go?.player,revision});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     agendex:tr('Switch mug positions to compare grasps. Select Cloud to see the sampled surfaces. The controller reads joint angles and point clouds at 120 Hz.',
