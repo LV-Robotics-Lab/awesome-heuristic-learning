@@ -1,0 +1,6 @@
+# Versions used by the native comparison on macOS arm64, Python 3.13.18
+mujoco==4.2.0
+numpy==2.6.0
+opencv-python-headless==4.14.0.94
+scipy==1.18.1
+pillow==13.0.0

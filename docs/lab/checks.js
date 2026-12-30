@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='cbwbt')return row('AgiBot X2 Ultra · MuJoCo 3.11.0',
+    t('The two authored clips, five conditions and three seeds cover 15,000 tracking decisions. Native Python and Chrome completed all 30 runs with timing disabled.',
+      '两个作者编写的动作、五种条件和三个种子，共 15,000 个跟踪决策。关闭计时后，原生 Python 与 Chrome 都完成了 30 局。'),
+    t('On the same sensor packets, 435,000 motor targets differed by 0.01119 rad RMS and up to 0.97693 rad. Live timing uses active browser time. These examples do not measure human motion data or hardware performance.',
+      '相同传感器数据下，435,000 个电机目标的均方根差为 0.01119 弧度，最大差为 0.97693 弧度。计时选项采用浏览器执行耗时。示例没有评估真人动作捕捉数据或 X2 实机。'),
+    'x2/README.md','x2/results.csv');
   if(id==='kori-locomotion'&&pool.scene==='drone')return row('LSY Level 2 · Crazyflow 0.4.0',
     t('On the first 20 paired starts, racer.py finished 3 laps with Fixed and 20 with Update. Update finished 99 of 100 race starts and 32 of 32 standard starts. Chrome matched the native gate and stopping steps on all 152 published flights.',
       '前 20 个配对起点中，固定路线完赛 3 次，修正路线完赛 20 次。修正版在 100 个竞速起点完赛 99 次，在 32 个标准起点全部完赛。Chrome 的过门和停止步数在全部 152 条公开记录上与原生复跑相同。'),
@@ -113,6 +119,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('These are YQ’s synthetic RGB pairs with ideal joint tracking. The test measures target following before contact and cannot score grasping or task completion.',
       '采用 YQ 的合成图像对照和理想关节跟踪。测试衡量接触前的目标跟随能力，无法据此判断抓取或整项任务是否完成。'),
     'gaofive/README.md','gaofive/tang.csv');
+  if(id==='jepa3d')return row('DrErwin · JEPA 3D · 4,489 B',
+    t('Author, native and Chrome each passed 99/100 clean trials and 100/100 with pushes. All three missed J on 70094. The policy uses no external weights.',
+      '作者、原生复现与 Chrome 均在常规开局通过 99/100，扰动通过 100/100，唯一未通过的 70094 都缺 J。外部权重为零。'),
+    t('MuJoCo 4.2.0 runs the arms and blocks. Chrome renders three RGB views locally. Chrome and native ended on the same cycle in 11/200 trials. Pixels can change an action.',
+      'MuJoCo 4.2.0 模拟双臂与积木。Chrome 在本地渲染三路 RGB，像素差异会影响动作。浏览器与原生有 11/200 局在同一周期结束。'),
+    'jepa3d/README.md','jepa3d/results.csv');
   if(id==='jepa4948')return row('PiPER · 4,948 B',
     t('Chrome matched the published verdicts and the local native judge on 17 starts across six settings, including one missed push. All 76 camera requests occurred on the same physics steps.',
       'Chrome 与公开记录、原生评测器在六种设置的 17 个起点上判定一致，含一次推移后未通过的实验。76 次拍照所在的物理子步均相同。'),

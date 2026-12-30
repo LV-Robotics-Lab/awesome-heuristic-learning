@@ -1,0 +1,34 @@
+{
+  "pyodide": {
+    "abi_version": "2026_0",
+    "arch": "wasm32",
+    "platform": "emscripten_5_0_3",
+    "python": "3.14.2"
+  },
+  "sha256": {
+    "calls.js": "477c325c36f27cba9ed7ed809f4517577f4ce14fcd09abeda37aaa6baef3407f",
+    "hlimage/wheels/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf",
+    "hlimage/wheels/opencv_python-4.11.0.86-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "469a8ba6758ec4e0bce12436da977a1db3a953e320927c3f55ca6233a5d20acf",
+    "hlimage/wheels/pillow-12.2.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "e29838b7a756e4ee0f27a9cfa9a387ee0dfa2e9dd44be2dd595130b9f9d93ac3",
+    "hlimage/wheels/scipy-1.18.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "17ee329a957863516d1bb6a6aaa0c60576fac027e9cd3d43de27f58b5b599b50",
+    "jepa2265/simulation.js": "96f5cf6fd5af7a8d4e6b2cbf1d5a8d6d5d8680de687a5809cb2f64cb442530a4",
+    "jepa2265/source.js": "6643ca9b15d476fd1d391a81d156c8926f070deb4d51d5be3abbad4744a899ef",
+    "jepa3d/controller.js": "8ca1c677632877035811de1ebb8ab5611cf1f3f4efcb864512f9c7c4397ae396",
+    "jepa3d/controls.js": "913ff8a0415ebfaeb3983aa9f41e171c92273e1f91f32605e61b36f3b923e26e",
+    "jepa3d/digests.js": "b692a59fe8ad4938a2fdba4f588e967193e0cf8c31b4d10437ff5aca1ffcc910",
+    "jepa3d/index.js": "38605d8b1eef97e2cfd9489ba143e8c0b01265549579cbc7ff676ecbb9673c03",
+    "jepa3d/reported.js": "93d03456ca68601889ecd4cfc7045b6c4dad1e4a59f982a802764500a1ce0577",
+    "jepa3d/sensor.js": "634ca77dee836968a2b6fcb2fd964c943dfe46225cd1ca79f6ac4fe1e3d875b2",
+    "jepa3d/stage.js": "95f6a5dc9a6c2cc78cbba37846c9804fabf0deb7a6915de2a586589b0ceee9ea",
+    "jepa3d/world.js": "e814a490c46c420cc2f3130141dced7eca69897938005df971d3ccc5649f7d2d",
+    "pybot/python/pyodide-lock.json": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+    "pybot/python/pyodide.asm.mjs": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+    "pybot/python/pyodide.asm.wasm": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+    "pybot/python/pyodide.mjs": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70",
+    "pybot/python/python_stdlib.zip": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+    "runner.js": "34d0892e50f673962ba618df3ca0d161debc43701ae21a08f67ef1cf855a5dd3",
+    "upstream.js": "58f396962530d8c1289bac9402fe6dbf2069812ceed4dd860aa960f893997cb9",
+    "vendor/mj42/init.js": "1568ac2412e411a05a0f769dccefd7dead4bfaf50346bd04d654965a9d4daa14",
+    "vendor/mj42/mujoco.bin": "4735b338cf1fe708e3ebe3d73c6d3b3d2b6d4e7f0054ad222b69db58c8a70c42"
+  }
+}

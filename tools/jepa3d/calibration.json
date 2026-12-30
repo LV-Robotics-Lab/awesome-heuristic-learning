@@ -1,0 +1,19 @@
+{
+  "dev": [
+    2000,
+    2011
+  ],
+  "frames": 128,
+  "mae_rgb": [
+    0.65438,
+    2.3344,
+    2.17473
+  ],
+  "native_only": 5,
+  "wasm_only": 2,
+  "both": 403,
+  "center_error_pixels_mean": 0.018941129610224934,
+  "center_error_pixels_p95": 0.03118866716902651,
+  "yaw_error_degrees_mean": 0.22936270550521975,
+  "yaw_error_degrees_above_45": 1
+}

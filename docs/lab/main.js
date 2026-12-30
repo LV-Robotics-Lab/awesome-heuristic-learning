@@ -1,4 +1,5 @@
 import {settings as gaoOptions,controls as gaoControls} from './gaofive/controls.js';
+import {controls as colorControls,settings as colorOptions} from './jepa3d/controls.js';
 import {settings as robotOptions,controls as robotControls} from './jepa4948/controls.js';
 import {sensorOptions,sensorControls} from './cheng/controls.js';
 import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
@@ -14,18 +15,18 @@ import {settings as lettersOptions,controls as lettersControls} from './letters/
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js?v=cube1';
-import {attachChecks} from './checks.js?v=dex8';
+import {attachChecks} from './checks.js?v=color1';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=dex8';
+import {tables,visibleTables,tableParams} from './tables.js?v=color1';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=dex8';
+import {sceneMenu} from './envpool/controls.js?v=color1';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=dex8';
-import {tracePanel} from './trace-panel.js?v=dex8';
-import {annotations} from './inspect.js?v=dex8';
+import {Runner} from './runner.js?v=color1';
+import {tracePanel} from './trace-panel.js?v=color1';
+import {annotations} from './inspect.js?v=color1';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -77,6 +78,7 @@ function goControls(id,signal){
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
 const tableMenus={
+  jepa3d:[colorOptions,colorControls],
   gaofive:[gaoOptions,gaoControls],
   adroit:[adroitOptions,adroitControls],
   transport:[transportOptions,transportControls],
@@ -96,7 +98,7 @@ const tableMenus={
   jepalive:[piperOptions,piperControls],
   jepa2265:[pairOptions,pairControls],
 };
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&!['wuji','dexcuber','hlimage','cifar100','backflip','kori-locomotion'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&!['wuji','dexcuber','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
@@ -225,6 +227,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='agendex')url.searchParams.delete('seed');
     if(active==='ball')for(const k of ['duration','thumb'])url.searchParams.delete(k);
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
+    if(active==='cbwbt')for(const p of ['clip','condition','budget','seed'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='classic')for(const p of ['env','policy','start','threshold','power'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
@@ -245,7 +248,7 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='wuji'||id==='dexcuber'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='wuji'||id==='dexcuber'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
   if(['pybot','hlimage','imagenet','flow','codefield','rps'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
@@ -285,7 +288,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=dex8').then(({mount})=>{
+    import('./go63/index.js?v=color1').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -299,7 +302,7 @@ function choose(id,scroll=false,restore=null){
   }
   const source=window.catalog.entries.find(e=>e.id===id);
   const search=new URL(location.href).searchParams;
-  const pool=id==='kori-locomotion'||id==='envpool'||id==='ant'||id==='backflip'?sceneMenu(id,search,tr,svg):null;
+  const pool=id==='cbwbt'||id==='kori-locomotion'||id==='envpool'||id==='ant'||id==='backflip'?sceneMenu(id,search,tr,svg):null;
   const hand=handControls(id,search,tr,svg);
   const tabletop=tables[id];
   const sensor=id==='jepa999'&&search.get('fixture')==='probe';
@@ -369,6 +372,7 @@ function choose(id,scroll=false,restore=null){
     classic:tr('Keep a seed fixed to compare controllers. Each one reads live sensors as the simulation runs.','固定种子切换控制器，观察它们如何根据实时传感器读数做决定。'),
     mnist:tr('Each program reads one 28 × 28 image. Test all five on 10,000 digits, then step through a mistake. The bytes in key come from the selected program.','输入是 28 × 28 的灰度图，key 是程序自带的字节串。可在 1 万张测试图上运行五个程序，再挑一张错例逐行查看。'),
     tanks:tr('Only the lower tank has a recorded water level. The white line shows the reading. The orange ring predicts it from the pump history.','只有下水箱有水位记录。白线是传感器实测值，橙环是模型根据初始读数和水泵输入预测的水位。'),
+    cbwbt:pool?.note,
     'kori-locomotion':pool?.note,
     ant:pool?.note,
     envpool:pool?.note,
@@ -429,7 +433,7 @@ function choose(id,scroll=false,restore=null){
   }
   buttons();
   const loading=document.createElement('div');loading.className='lab-loading';
-  loading.textContent=pool?.scene==='drone'?tr('Loading Python and flight dynamics…','载入 Python 和飞行动力学…'):sensor||id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||id==='kori-locomotion'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
+  loading.textContent=pool?.scene==='drone'?tr('Loading Python and flight dynamics…','载入 Python 和飞行动力学…'):sensor||id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||id==='cbwbt'||id==='kori-locomotion'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
   view.append(loading);text(q('.watch span'),tr('Initializing','初始化'));
   function error(e){
     if(!alive||hasError)return;
@@ -457,6 +461,7 @@ function choose(id,scroll=false,restore=null){
         raw.append(copy);
       }
     }
+    pool?.originals?.(raw,scroller);
     if(id==='mnist'&&task.raw)text(q('.program-size'),task.raw.length+' B');
   }
   function followLive(){
@@ -630,8 +635,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=dex8');
-      worker=new Worker(new URL('./worker.js?v=dex8',import.meta.url),{type:'module'});
+      const studio=id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=color1');
+      worker=new Worker(new URL('./worker.js?v=color1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -667,7 +672,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=dex8');
+      const mod=await import('./'+moduleName+'/index.js?v=color1');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,
@@ -826,9 +831,16 @@ function choose(id,scroll=false,restore=null){
     const policy=q('.pool-policy select');
     function changePool(control,method){
       const motion=control==='drone'||control==='kori-quad'||control==='swim'&&['steer','blind','pulse'].includes(method);
-      const url=new URL(location.href),next=motion?'kori-locomotion':control==='backflip'?'backflip':['ant','gait'].includes(control)?'ant':'envpool';
+      const url=new URL(location.href),next=control==='x2'?'cbwbt':motion?'kori-locomotion':control==='backflip'?'backflip':['ant','gait'].includes(control)?'ant':'envpool';
       url.hash=next;
-      if(control==='ant'||control==='double'||control==='backflip')url.searchParams.delete('control');
+      if(id==='cbwbt'||next==='cbwbt'){
+        for(const el of bench.querySelectorAll('select[data-x2]')){
+          if(next==='cbwbt')url.searchParams.set(el.dataset.x2,el.value);
+          else url.searchParams.delete(el.dataset.x2);
+        }
+        if(next!==id)url.searchParams.delete('seed');
+      }
+      if(control==='x2'||control==='ant'||control==='double'||control==='backflip')url.searchParams.delete('control');
       else url.searchParams.set('control',control);
       if(motion&&method)url.searchParams.set('policy',method);
       else if(control==='backflip'&&['r02','r01','r00'].includes(method))url.searchParams.set('policy',method);
@@ -846,6 +858,7 @@ function choose(id,scroll=false,restore=null){
       active='';choose(next,false,{playing:last?.done?true:playing,mode,selected:-1,speed});
       if(expanded)q('.enlarge').click();
     }
+    if(id==='cbwbt')for(const el of bench.querySelectorAll('select[data-x2]'))el.onchange=()=>changePool('x2');
     picker.onchange=()=>changePool(picker.value);
     if(policy)policy.onchange=()=>changePool(id==='ant'?(policy.value.startsWith('gait')?'gait':'ant'):picker.value,policy.value);
     if(seeds)seeds.onchange=()=>{

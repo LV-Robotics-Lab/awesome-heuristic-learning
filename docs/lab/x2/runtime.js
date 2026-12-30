@@ -1,0 +1,61 @@
+import {assets} from './assets.js';
+import {bundle,reactor} from './world.js';
+import {runtime} from '../jepa2265/source.js';
+import {fixed} from '../jepa2265/simulation.js';
+
+export async function session(signal,verify=false){
+  const get=name=>fixed(new URL(name,import.meta.url),assets.wrappers[name],signal);
+  const [pack,py,bridge,trace]=await Promise.all([bundle(signal,!verify),runtime(),get('bridge.py'),get('trace.py')]);
+  signal.throwIfAborted();
+  const core=reactor(pack,py);
+  for(const [name,data] of Object.entries(pack.files)){
+    const path='/x2/'+name;
+    py.FS.mkdirTree(path.slice(0,path.lastIndexOf('/')));
+    py.FS.writeFile(path,data);
+  }
+  py.FS.writeFile('/x2/mujoco.py',bridge);
+  py.registerJsModule('x2_abi',core.python);
+  py.runPython("import sys\nsys.path[:0]=['/x2','/x2/controllers/x2']\n"+trace+'\nprepare()');
+  const restart=py.globals.get('restart'),advance=py.globals.get('advance');
+  const data={time:0,qpos:new Float64Array(76)};
+  let state,ref,nframes,length,pushAt;
+  function decode(raw){
+    const [file,n,owner,calls,args,k,init]=JSON.parse(raw);
+    if(init)[state,ref,nframes,length,pushAt]=init;
+    const c=file==='controller.py';
+    const entries=c&&(n===97||n===173)?core.paths():[];
+    for(const {path,n} of entries)calls.push([owner+' › '+path,n]);
+    if(init||!c&&n===159){
+      const b=py._module.HEAPU8.buffer;
+      const d=new Float64Array(b,state,length);
+      data.time=d[length-2];
+      data.qpos.set(d.subarray(0,38));
+      // The reference is a 50 Hz sequence, held for each group of four
+      // integrator steps. The new sample is visible at the scoring boundary.
+      const index=Math.floor(Math.round(data.time/.005)/4);
+      data.qpos.set(new Float64Array(b,ref+index*38*8,38),38);
+    }
+    return {file,n,key:(c?'C':'E')+n,owner,calls,args,k,pushAt,nframes};
+  }
+  function snapshot(){
+    const buf=new Float64Array(py._module.HEAPU8.buffer,state,length);
+    // MuJoCo post-forward observation, in the same order as evaluate.episode(trace=True).
+    return {q:buf.slice(0,38),v:buf.slice(38,75),ctrl:buf.slice(75,106),
+      torque:buf.slice(490,521),time:buf[length-2],ncon:buf[length-1]};
+  }
+  return {
+    files:pack.files,art:pack.art,mj:core.mj,data,snapshot,used:core.used,
+    versions:py.runPython('sys.version.split()[0]+" / NumPy "+np.__version__'),
+    restart(clip,seed,mode,wall){
+      core.begin(wall);
+      const raw=restart(clip,seed,mode,wall);
+      core.suspend();return decode(raw);
+    },
+    next(){
+      core.resume();
+      const raw=advance();
+      core.suspend();return decode(raw);
+    },
+    dispose(){advance.destroy();restart.destroy()}
+  };
+}

@@ -1,0 +1,19 @@
+{
+  "repo": "DrErwin/heuristic-jepa-3d",
+  "commit": "853ad169aab6ade81a75749ee9ff09e9aecff7a8",
+  "sha256": {
+    "README.md": "9bd4e88c1a06d74c9e9a6bfb17d2403da0cca3f10cbd6bb9495526216c18dfe9",
+    "LICENSE": "33e060e4d1b3b3ea606cabf0edd7fbfb735ad97be7be2e086e3d17363f13b62f",
+    "requirements.txt": "3a580013d32d289958e1c37dac2030a7283eae124eaaa462234268acd4065ed2",
+    "results/mj_color_3kb_results.json": "14227f476f5993e55796e0f6ae2c20ea574c4a6b013ca495531bc5f837c506ff",
+    "mj_demo/__init__.py": "f07f2a77974e4b7d4b204b8206cb610f363c6ef5a64a50807c51441b0ede1158",
+    "mj_demo/env_color_jepa.py": "7497d2d85c1b0d0d4e61abeb3a34aba8924ca6e2cbec9aa1b3e26e3d4387d163",
+    "mj_demo/env_mujoco.py": "cd43604e01df376417f1646b3ba00232756c6cb4c43e12f48fcc36c2c8569540",
+    "mj_demo/eval_color_3kb.py": "fc62a1d28edf71dd849c397d7436346fbcb2d78d69e5247db3794f9994303690",
+    "mj_demo/eval_mj.py": "7aa390f1fa2e5d5c8ba86ca5866df25c33a8715a5243db328025f875fcac8769",
+    "mj_demo/mjcf_builder.py": "f88f8e2f177b1cf4947b3023bbf0c2f57589ea30d302a7a917c2380f543a93a7",
+    "mj_demo/policy_color_3kb.py": "e849fdf0e3a51a9bdc44cc044e4354db7643a553ae7f71d337b8b5197e44ac6e",
+    "mj_demo/policy_mj.py": "587b4440191e51ba6ad46ffdd2278e10e8f78d616938d0cfeef46e7e29f26575",
+    "mj_demo/textures.py": "bb38dc5b140e3326d32f53146d4b1a94e80e2c0193855e99ecce1dc8ab10b5c3"
+  }
+}

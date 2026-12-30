@@ -10,8 +10,8 @@ const choices=[
   ['#pen','6,144'],['#ball','210,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#agendex','962'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
   ['?env=walker&policy=feedback#classic','297,074'],
-  ['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],
-  ['#kori-transport','1,024'],['#nero','14,098'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','50,000'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['#langid','2,368'],['#commands','6,835'],
+  ['#cbwbt','15,000'],['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],
+  ['#kori-transport','1,024'],['#jepa3d','4,489'],['#nero','14,098'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','50,000'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['#langid','2,368'],['#commands','6,835'],
   ['#emg','56,600,000'],['#pybot','11,155'],['#classic','287,049'],['?env=acro&policy=treeyeert#classic','634,746'],['#flow','7.425'],['#tanks','0.218923'],['#envpool','2,339,427'],
   ['#go','545,534'],['?player=62-selected#go63','106,219'],['?player=63-start#go-check','100,987'],
   ['?player=62-start#go-check','120,951'],['?grip=adjusted#pen','17.6'],
@@ -57,6 +57,7 @@ try{
       assert.deepEqual(await tabs.evaluateAll(aa=>aa.map(a=>a.hash.slice(1))),tasks);
       assert.equal(await tabs.evaluateAll(aa=>new Set(aa.map(a=>a.offsetTop)).size),1);
       assert.equal(await button.getAttribute('aria-expanded'),'false');
+      assert.equal(await page.locator('dialog[open]').count(),0,'Unexpected project notes on '+url.href);
       await button.click();
       const box=page.locator('#run-checks');
       await box.waitFor();

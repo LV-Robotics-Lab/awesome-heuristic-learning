@@ -2,6 +2,7 @@
 // sensor, policy and simulator together. Aliases retain direct links to a policy.
 const rgb={label:['Brian / JEPA RGB','Brian / JEPA RGB'],dir:'jepa2265',physics:'mj42',runtime:'python',finish:true};
 const programs={
+  jepa3d:{label:['DrErwin · JEPA 3D','DrErwin · JEPA 3D'],dir:'jepa3d',physics:'mj42',runtime:'python',finish:true},
   fivedemos:{label:['Five Demos','五次示范'],dir:'fivedemos',physics:'mj42'},
   jepa2265:rgb,
   jepa1593:{...rgb,alias:'jepa2265'},

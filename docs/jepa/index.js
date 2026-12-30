@@ -80,6 +80,7 @@
     if(Demo)linkset.push([Demo,['Author’s demo ↗','原作者演示 ↗']]);
     if(X)linkset.push([X,['Post ↗','原帖 ↗']]);
     const boundaries={
+      'jepa3d':["Push two letters out of place on layout 70101. Watch each wrist camera as the arms recheck their grip. Chrome and native MuJoCo both missed J on clean layout 70094.", "试试开局 70101，把两个字母推开，再看双臂如何用腕部相机检查抓取。无扰动的 70094 中，Chrome 和原生 MuJoCo 都没放好 J。"],
       'myjepa':['The browser matched the verdicts of 45 selected native trials, including all 20 failures in the 25,000-trial test. The policy uses a wrist image before the final descent.','浏览器复查了 45 个选定开局，全部判定一致，其中包括 25,000 次原生测试里的全部 20 次失败。策略在夹爪最后下落前拍摄腕部图像。'],
       'letters1746':['Chrome and native Python agreed on all 32 selected outcomes, including the 15 published misses. Try forcing the gripper open on A in layout 3640007.','Chrome 与原生 Python 在所选 32 次测试中逐次判定一致，包含作者公布的 15 次失败。可选布局 3640007，观察夹取 A 时被强制张开的夹爪。'],
       'demoparty':['The same 12 trials across four tasks passed in Chrome and native Python. Both versions used all 385 camera frames.','四项任务共 12 个本地开局，Chrome 和原生 Python 均通过，取图总数同为 385 帧。'],

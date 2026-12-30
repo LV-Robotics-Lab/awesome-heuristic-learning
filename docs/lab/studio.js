@@ -1,5 +1,6 @@
-import {tables} from './tables.js?v=dex8';
+import {tables} from './tables.js?v=color1';
 import {adroitStage} from './adroit/studio.js';
+import {paintColor} from './jepa3d/stage.js';
 import {transportStage} from './transport/studio.js';
 import {neroStage} from './nero/studio.js';
 import {podsStage} from './pods499/studio.js';
@@ -110,6 +111,7 @@ export function studio(view,id,initial){
   const objects=[];
   for(const s of initial.shapes){
     const obj=shapeOf(s,cache,id,settings.scene);
+    if(obj&&id==='jepa3d')paintColor(T,obj,s,settings.tiles);
     if(obj){objects.push([s.i,obj]);scene.add(obj)}
   }
   const targets=settings.letterGoals?letterTargets(T,scene,settings.letterGoals):null;

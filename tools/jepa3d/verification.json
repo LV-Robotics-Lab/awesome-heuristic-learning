@@ -1,0 +1,219 @@
+{
+  "source": "e849fdf0e3a51a9bdc44cc044e4354db7643a553ae7f71d337b8b5197e44ac6e",
+  "native": {
+    "mujoco": "4.2.0",
+    "opencv": "4.14.0",
+    "numpy": "2.6.0",
+    "python": "3.13.18",
+    "host": "Darwin arm64",
+    "font": "Arial Bold.ttf",
+    "sha256": "e849fdf0e3a51a9bdc44cc044e4354db7643a553ae7f71d337b8b5197e44ac6e"
+  },
+  "chrome": "159.0.8154.113",
+  "initial_max_abs": 0.0,
+  "settled_max_abs": 4.441e-16,
+  "clean": {
+    "trials": 100,
+    "author": {
+      "passed": 99,
+      "failed": [
+        70094
+      ],
+      "steps": 42946,
+      "slots": 399
+    },
+    "native": {
+      "passed": 99,
+      "failed": [
+        70094
+      ],
+      "steps": 42931,
+      "slots": 399
+    },
+    "chrome": {
+      "passed": 99,
+      "failed": [
+        70094
+      ],
+      "steps": 42265,
+      "slots": 399
+    },
+    "author_native": {
+      "same_verdict": 100,
+      "same_steps": 63,
+      "same_slots": 100,
+      "median_abs_cycle_difference": 0.0,
+      "max_abs_cycle_difference": 205,
+      "largest_differences": [
+        70011
+      ]
+    },
+    "author_chrome": {
+      "same_verdict": 100,
+      "same_steps": 5,
+      "same_slots": 100,
+      "median_abs_cycle_difference": 4.0,
+      "max_abs_cycle_difference": 209,
+      "largest_differences": [
+        70011
+      ]
+    },
+    "native_chrome": {
+      "same_verdict": 100,
+      "same_steps": 7,
+      "same_slots": 100,
+      "median_abs_cycle_difference": 4.0,
+      "max_abs_cycle_difference": 196,
+      "largest_differences": [
+        70073
+      ]
+    },
+    "commands_checked": 42265,
+    "camera_reads": 126795,
+    "solver_steps": 676240,
+    "judge_calls": 42265,
+    "ik_calls": 84530,
+    "det_calls": 22140,
+    "min_area_rect_calls": 64919,
+    "trace_events": 521936,
+    "episodes_with": {
+      "empty_grip_branch": 1,
+      "wrist_reject_branch": 0,
+      "tested_staging": 39
+    }
+  },
+  "perturbed": {
+    "trials": 100,
+    "author": {
+      "passed": 100,
+      "failed": [],
+      "steps": 46654,
+      "slots": 400
+    },
+    "native": {
+      "passed": 100,
+      "failed": [],
+      "steps": 46584,
+      "slots": 400
+    },
+    "chrome": {
+      "passed": 100,
+      "failed": [],
+      "steps": 45965,
+      "slots": 400
+    },
+    "author_native": {
+      "same_verdict": 100,
+      "same_steps": 47,
+      "same_slots": 100,
+      "median_abs_cycle_difference": 1.0,
+      "max_abs_cycle_difference": 37,
+      "largest_differences": [
+        70181
+      ]
+    },
+    "author_chrome": {
+      "same_verdict": 100,
+      "same_steps": 2,
+      "same_slots": 100,
+      "median_abs_cycle_difference": 5.0,
+      "max_abs_cycle_difference": 123,
+      "largest_differences": [
+        70196
+      ]
+    },
+    "native_chrome": {
+      "same_verdict": 100,
+      "same_steps": 4,
+      "same_slots": 100,
+      "median_abs_cycle_difference": 5.0,
+      "max_abs_cycle_difference": 123,
+      "largest_differences": [
+        70196
+      ]
+    },
+    "commands_checked": 45965,
+    "camera_reads": 137895,
+    "solver_steps": 735440,
+    "judge_calls": 45965,
+    "ik_calls": 91930,
+    "det_calls": 24108,
+    "min_area_rect_calls": 68723,
+    "trace_events": 573525,
+    "episodes_with": {
+      "empty_grip_branch": 0,
+      "wrist_reject_branch": 21,
+      "tested_staging": 40
+    }
+  },
+  "overall": {
+    "trials": 200,
+    "author": {
+      "passed": 199,
+      "failed": [
+        70094
+      ],
+      "steps": 89600,
+      "slots": 799
+    },
+    "native": {
+      "passed": 199,
+      "failed": [
+        70094
+      ],
+      "steps": 89515,
+      "slots": 799
+    },
+    "chrome": {
+      "passed": 199,
+      "failed": [
+        70094
+      ],
+      "steps": 88230,
+      "slots": 799
+    },
+    "author_native": {
+      "same_verdict": 200,
+      "same_steps": 110,
+      "same_slots": 200,
+      "median_abs_cycle_difference": 0.0,
+      "max_abs_cycle_difference": 205,
+      "largest_differences": [
+        70011
+      ]
+    },
+    "author_chrome": {
+      "same_verdict": 200,
+      "same_steps": 7,
+      "same_slots": 200,
+      "median_abs_cycle_difference": 4.0,
+      "max_abs_cycle_difference": 209,
+      "largest_differences": [
+        70011
+      ]
+    },
+    "native_chrome": {
+      "same_verdict": 200,
+      "same_steps": 11,
+      "same_slots": 200,
+      "median_abs_cycle_difference": 4.0,
+      "max_abs_cycle_difference": 196,
+      "largest_differences": [
+        70073
+      ]
+    },
+    "commands_checked": 88230,
+    "camera_reads": 264690,
+    "solver_steps": 1411680,
+    "judge_calls": 88230,
+    "ik_calls": 176460,
+    "det_calls": 46248,
+    "min_area_rect_calls": 133642,
+    "trace_events": 1095461,
+    "episodes_with": {
+      "empty_grip_branch": 1,
+      "wrist_reject_branch": 21,
+      "tested_staging": 79
+    }
+  }
+}
