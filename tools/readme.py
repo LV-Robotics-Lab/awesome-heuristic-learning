@@ -210,6 +210,20 @@ def scope_guide(lang):
                      for kind,label in SCOPES.items())
 
 
+def related_sources(related, site, lang):
+    """Keep comparison material browsable without a wall of inline links."""
+    count = len(related)
+    title = (f'Browse {count} related sources', f'浏览 {count} 项相关资料')[lang]
+    parts = [f'<details>\n<summary><b>{title}</b></summary>']
+    for category, names in GROUPS.items():
+        rows = [f'- {link(e["name"][lang], site + "#" + e["id"])} <sub>{e["author"]}</sub>'
+                for e in related if e['category'] == category]
+        if rows:
+            parts.extend([f'**{names[lang]}**', '\n'.join(rows)])
+    parts.append('</details>')
+    return '\n\n'.join(parts)
+
+
 def render(entries,media,results,lang,related,bibtex):
     def t(en,cn):
         return (en,cn)[lang]
@@ -257,12 +271,12 @@ def render(entries,media,results,lang,related,bibtex):
             parts += ['\n'.join(rows),t('Our [JavaScript implementations](tools/compact/README.md) reproduced all ten scores on the full test set. Jelly uses its own single-byte encoding and falls outside the Python rules.',
                                          '十个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。')]
     parts += [t('## Related sources','## 相关资料'),
-              t('These comparisons include compressed neural networks, different scoring rules and illustrative examples. Each link opens a source note with the available original media.',
-                '以下对照资料包括压缩神经网络、评分规则不同的任务和解释性案例。每个链接都可查看原始出处和已有的原始媒体。'),
-              ' · '.join(link(e['name'][lang],site+'#'+e['id']) for e in related)]
+              t('These examples cover compressed networks, alternative scoring rules and other approaches. Each entry links to its sources and any available original media.',
+                '这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。'),
+              related_sources(related, site, lang)]
     parts += ['## '+t('Selection criteria','收录标准'),
-              t('In [heuristic learning](https://trinkle23897.github.io/learning-beyond-gradients/), a coding agent runs a program, inspects the result and revises the code. A gripper closing more tightly when an object slips shows feedback control. Changing the grasp rule after a failed trial and testing it on new objects shows how a program can improve.',
-                '在[启发式学习](https://trinkle23897.github.io/learning-beyond-gradients/)中，编程智能体运行程序，根据结果修改代码并复测。发现物体打滑后收紧夹爪，属于反馈控制。从抓取失败中找出原因，修改抓取规则并用新物体复测，才体现了程序如何改进。'),
+              t('In *Learning Beyond Gradients*, Jiayi Weng describes how a coding agent learns by running a program, inspecting the result and revising the code. He calls this **heuristic learning**. A gripper closing more tightly when an object slips shows feedback control. Changing the grasp rule after a failed trial and testing it on new objects shows how a program can improve.',
+                '翁家翌在《Learning Beyond Gradients》中把编程智能体运行程序、根据结果修改代码并复测的过程称为**启发式学习**。发现物体打滑后收紧夹爪，属于反馈控制。从抓取失败中找出原因，修改抓取规则并用新物体复测，才体现了程序如何改进。'),
               t('A policy chooses an action. A robot makes repeated decisions, while a classifier chooses a label in one step. We also include comparisons that help distinguish how a program was found from what it does at runtime.',
                 '策略决定采取什么动作。机器人连续做决策，分类器一次选出标签。我们也收录对照案例，区分程序的形成过程和运行时的行为。'),
               scope_guide(lang),

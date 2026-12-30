@@ -211,13 +211,57 @@ The [weight-space index](https://lv-robotics-lab.github.io/awesome-heuristic-lea
 
 ## Related sources
 
-These comparisons include compressed neural networks, different scoring rules and illustrative examples. Each link opens a source note with the available original media.
+These examples cover compressed networks, alternative scoring rules and other approaches. Each entry links to its sources and any available original media.
 
-[life.zip](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#life) · [Face recognition clip](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#sakib) · [MNIST golf · 993 B](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#philleo) · [Pure Python digit challenge](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#purepy) · [Seven-segment output](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#segments) · [x86-64 digit challenge](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#machine) · [A chance baseline](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hash) · [Computer graphics examples](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#render) · [PicoTTS](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#pico) · [small-tts · 26 KiB](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#smalltts) · [Hot dog classifier](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hotdog) · [MNIST · Astra and λM](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#astra) · [Cifaraki · CIFAR-10](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#cifaraki) · [Revo3 · Speed tracking](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#revo-feedback) · [LatentBench-Robo · Zero demonstrations](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#latentbench) · [What if the pen spins by itself?](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#penscript) · [EMNIST Letters · Two small networks](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#emnistletters) · [A character built in code](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#codedavatar) · [Bitboard MNIST · v2](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#bitboard) · [Traffic lights in 60 bytes](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#traffic60) · [Tiny Sleep · B_F](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#tiny-sleep) · [A cat in 270 bytes](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#cat270) · [Pedestrian detection in 996 bytes](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ped996) · [Reading its own code](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ocr986) · [One-bit Lily](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#pocket-lily) · [Sonder4’s project index](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#sonder-index)
+<details>
+<summary><b>Browse 26 related sources</b></summary>
+
+**Robot control**
+
+- [Revo3 · Speed tracking](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#revo-feedback) <sub>@changd0u</sub>
+- [What if the pen spins by itself?](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#penscript) <sub>Weihang Guo</sub>
+
+**Recognition**
+
+- [life.zip](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#life) <sub>Weimin Wu · Yibo Wen et al.</sub>
+- [Face recognition clip](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#sakib) <sub>Sakib</sub>
+- [MNIST golf · 993 B](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#philleo) <sub>jphilleo</sub>
+- [Pure Python digit challenge](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#purepy) <sub>Turbo Kowalski</sub>
+- [Seven-segment output](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#segments) <sub>Tal Muskal</sub>
+- [x86-64 digit challenge](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#machine) <sub>Peter Marreck</sub>
+- [A chance baseline](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hash) <sub>yihong0618</sub>
+- [Hot dog classifier](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hotdog) <sub>Divam Gupta</sub>
+- [MNIST · Astra and λM](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#astra) <sub>Prateek Joshi · csgbwk</sub>
+- [Cifaraki · CIFAR-10](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#cifaraki) <sub>Dimitris Papailiopoulos</sub>
+- [EMNIST Letters · Two small networks](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#emnistletters) <sub>Prateek Joshi</sub>
+- [Bitboard MNIST · v2](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#bitboard) <sub>turlockmike</sub>
+- [Tiny Sleep · B_F](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#tiny-sleep) <sub>Cortexa AI</sub>
+- [Pedestrian detection in 996 bytes](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ped996) <sub>Jeet Dhandha</sub>
+- [Reading its own code](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ocr986) <sub>Jeet Dhandha</sub>
+
+**Generation**
+
+- [Computer graphics examples](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#render) <sub>Jiayi Weng</sub>
+- [PicoTTS](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#pico) <sub>Bojian Yin · @CastileYin</sub>
+- [small-tts · 26 KiB](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#smalltts) <sub>rockyfellr</sub>
+- [A character built in code](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#codedavatar) <sub>青龍聖者</sub>
+- [A cat in 270 bytes](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#cat270) <sub>Jeet Dhandha</sub>
+- [One-bit Lily](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#pocket-lily) <sub>@lyang36</sub>
+
+**Learning algorithms**
+
+- [Traffic lights in 60 bytes](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#traffic60) <sub>Mingshuo Cai</sub>
+
+**Policy benchmarks**
+
+- [LatentBench-Robo · Zero demonstrations](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#latentbench) <sub>Weiyang Jin</sub>
+- [Sonder4’s project index](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#sonder-index) <sub>Sonder4</sub>
+
+</details>
 
 ## Selection criteria
 
-In [heuristic learning](https://trinkle23897.github.io/learning-beyond-gradients/), a coding agent runs a program, inspects the result and revises the code. A gripper closing more tightly when an object slips shows feedback control. Changing the grasp rule after a failed trial and testing it on new objects shows how a program can improve.
+In *Learning Beyond Gradients*, Jiayi Weng describes how a coding agent learns by running a program, inspecting the result and revising the code. He calls this **heuristic learning**. A gripper closing more tightly when an object slips shows feedback control. Changing the grasp rule after a failed trial and testing it on new objects shows how a program can improve.
 
 A policy chooses an action. A robot makes repeated decisions, while a classifier chooses a label in one step. We also include comparisons that help distinguish how a program was found from what it does at runtime.
 

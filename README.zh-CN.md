@@ -211,13 +211,57 @@
 
 ## 相关资料
 
-以下对照资料包括压缩神经网络、评分规则不同的任务和解释性案例。每个链接都可查看原始出处和已有的原始媒体。
+这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
-[life.zip](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#life) · [人脸识别短片](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#sakib) · [MNIST 代码高尔夫 · 993 字节](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#philleo) · [纯 Python 数字挑战](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#purepy) · [七段显示输出](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#segments) · [x86-64 数字挑战](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#machine) · [随机水平对照](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hash) · [计算机图形学示例](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#render) · [PicoTTS 语音合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pico) · [small-tts · 26 KiB 语音合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#smalltts) · [热狗图像分类](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hotdog) · [MNIST · Astra 与 λM](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#astra) · [Cifaraki · CIFAR-10](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cifaraki) · [Revo3 · 跟踪指定转速](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#revo-feedback) · [LatentBench-Robo · 零示范控制](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#latentbench) · [如果笔自己会转呢？](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#penscript) · [EMNIST 字母 · 两个小型网络](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#emnistletters) · [用代码建模的角色](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#codedavatar) · [Bitboard MNIST · v2](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#bitboard) · [60 字节红绿灯](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#traffic60) · [Tiny Sleep · B_F](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#tiny-sleep) · [270 字节画猫](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cat270) · [996 字节行人检测](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ped996) · [读取自身源码](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ocr986) · [一比特 Lily](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pocket-lily) · [Sonder4 项目索引](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#sonder-index)
+<details>
+<summary><b>浏览 26 项相关资料</b></summary>
+
+**机器人控制**
+
+- [Revo3 · 跟踪指定转速](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#revo-feedback) <sub>@changd0u</sub>
+- [如果笔自己会转呢？](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#penscript) <sub>Weihang Guo</sub>
+
+**识别**
+
+- [life.zip](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#life) <sub>Weimin Wu · Yibo Wen et al.</sub>
+- [人脸识别短片](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#sakib) <sub>Sakib</sub>
+- [MNIST 代码高尔夫 · 993 字节](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#philleo) <sub>jphilleo</sub>
+- [纯 Python 数字挑战](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#purepy) <sub>Turbo Kowalski</sub>
+- [七段显示输出](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#segments) <sub>Tal Muskal</sub>
+- [x86-64 数字挑战](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#machine) <sub>Peter Marreck</sub>
+- [随机水平对照](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hash) <sub>yihong0618</sub>
+- [热狗图像分类](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hotdog) <sub>Divam Gupta</sub>
+- [MNIST · Astra 与 λM](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#astra) <sub>Prateek Joshi · csgbwk</sub>
+- [Cifaraki · CIFAR-10](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cifaraki) <sub>Dimitris Papailiopoulos</sub>
+- [EMNIST 字母 · 两个小型网络](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#emnistletters) <sub>Prateek Joshi</sub>
+- [Bitboard MNIST · v2](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#bitboard) <sub>turlockmike</sub>
+- [Tiny Sleep · B_F](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#tiny-sleep) <sub>Cortexa AI</sub>
+- [996 字节行人检测](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ped996) <sub>Jeet Dhandha</sub>
+- [读取自身源码](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ocr986) <sub>Jeet Dhandha</sub>
+
+**生成**
+
+- [计算机图形学示例](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#render) <sub>Jiayi Weng</sub>
+- [PicoTTS 语音合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pico) <sub>Bojian Yin · @CastileYin</sub>
+- [small-tts · 26 KiB 语音合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#smalltts) <sub>rockyfellr</sub>
+- [用代码建模的角色](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#codedavatar) <sub>青龍聖者</sub>
+- [270 字节画猫](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cat270) <sub>Jeet Dhandha</sub>
+- [一比特 Lily](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pocket-lily) <sub>@lyang36</sub>
+
+**学习算法**
+
+- [60 字节红绿灯](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#traffic60) <sub>Mingshuo Cai</sub>
+
+**策略评测**
+
+- [LatentBench-Robo · 零示范控制](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#latentbench) <sub>Weiyang Jin</sub>
+- [Sonder4 项目索引](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#sonder-index) <sub>Sonder4</sub>
+
+</details>
 
 ## 收录标准
 
-在[启发式学习](https://trinkle23897.github.io/learning-beyond-gradients/)中，编程智能体运行程序，根据结果修改代码并复测。发现物体打滑后收紧夹爪，属于反馈控制。从抓取失败中找出原因，修改抓取规则并用新物体复测，才体现了程序如何改进。
+翁家翌在《Learning Beyond Gradients》中把编程智能体运行程序、根据结果修改代码并复测的过程称为**启发式学习**。发现物体打滑后收紧夹爪，属于反馈控制。从抓取失败中找出原因，修改抓取规则并用新物体复测，才体现了程序如何改进。
 
 策略决定采取什么动作。机器人连续做决策，分类器一次选出标签。我们也收录对照案例，区分程序的形成过程和运行时的行为。
 
