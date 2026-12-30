@@ -1,4 +1,4 @@
-import {attachChecks} from './checks.js?v=controls';
+import {attachChecks} from './checks.js?v=jets';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
@@ -172,7 +172,7 @@ function choose(id,scroll=false,restore=null){
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
-    if(active==='flow')for(const k of ['compare','fluid'])url.searchParams.delete(k);
+    if(active==='flow')for(const k of ['compare','fluid','inlet','jet','jetRef'])url.searchParams.delete(k);
     if(active==='imagenet')url.searchParams.delete('photo');
     if(active==='hlimage')url.searchParams.delete('pair');
     if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
@@ -190,12 +190,12 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v='+(id==='hlimage'?'progress':id==='flow'?'controls':'1')).then(async ({mount})=>{
+    import('./'+id+'/index.js?v='+(id==='hlimage'?'progress':id==='flow'?'jets':'1')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
         const url=new URL(location.href);
-        url.searchParams.delete('compare');
+        for(const k of ['compare','inlet','jet','jetRef'])url.searchParams.delete(k);
         if(name==='mixing')url.searchParams.delete('fluid');
         else url.searchParams.set('fluid',name);
         history.replaceState(null,'',url);

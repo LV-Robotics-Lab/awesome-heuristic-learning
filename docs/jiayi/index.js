@@ -322,8 +322,8 @@ function discussion(){
        t('Weng suggested solving the tasks in the demonstration with code. Jiaxin Deng used a separate simulation. The interactive version by YasinOlin uses another setup.',
          '翁家翌提出用程序解决视频中的任务。Jiaxin Deng 另建仿真环境，本站可运行的 YasinOlin 版本也有独立设置。')],
       ['flow',t('Flow control · Garnier et al.','流体控制 · Garnier 等'),normal,true,
-       t('Try three of the paper’s thirteen tasks. Change how often the mixing walls switch, check when the sloshing tank stops or run a vibrating cylinder.',
-         '论文研究十三项流体任务，这里可运行三项。改变染料箱换向间隔，检查水箱何时越界，或观察受激振动的圆柱。')]
+       t('Try four tasks from the paper. Change the mixing interval, time five jets to smooth a film, check the moving tank’s height limit or drive a vibrating cylinder.',
+         '论文的十三项流体任务中有四项可运行。改变染料箱换向间隔，调整五个喷口的响应时机，检查水箱何时越界，或观察受激振动的圆柱。')]
     ]],
     [t('Recognition','识别'),[
       ['mnist','MNIST · Miles Cranmer',['154 B',q],true,

@@ -851,12 +851,13 @@
     "author": "Garnier et al.",
     "year": 2026,
     "summary": [
-      "Coding agents tested and revised controllers for thirteen fluid tasks. Try a timer that mixes dye, a tank that reacts to flow and a spring-mounted cylinder driven by a phase schedule.",
-      "编程智能体在十三项流体任务中测试并修改控制器。可运行靠计时混合染料、按水流反馈移动水箱和按相位表激励圆柱的三个程序。"
+      "Coding agents searched for control rules across thirteen fluid tasks. Mix dye with a timer, smooth a liquid film with five jets, steer a moving tank or drive a vibrating cylinder.",
+      "编程智能体在十三项流体任务中搜索控制规则。可以用定时器混合染料，用五个喷口抚平液膜，按流量反馈移动水箱，或按相位表激励圆柱。"
     ],
     "links": {
       "Paper": "https://arxiv.org/abs/2607.11565",
       "Prompts": "https://github.com/DonsetPG/fluid-heuristic-learning",
+      "Algorithm 8": "https://arxiv.org/html/2607.11565v1#alg8",
       "Algorithm 11": "https://arxiv.org/html/2607.11565v1#alg11",
       "Algorithm 12": "https://arxiv.org/html/2607.11565v1#alg12",
       "Algorithm 13": "https://arxiv.org/html/2607.11565v1#alg13",
@@ -869,8 +870,8 @@
       "kind": "named",
       "source": "https://arxiv.org/abs/2607.11565",
       "why": [
-        "The agent tests code in the simulator and uses the outcome to revise it. A learned program can be as simple as moving a different pair of walls every four steps. The sloshing task also shows how early termination can distort a score.",
-        "智能体在模拟器中试验代码，依据结果修改程序。搜索出的规则可以简单到每四步换一对墙。水箱消波还展示了提前终止怎样影响得分。"
+        "The agent tests code in the simulator and uses the outcome to revise it. The dye mixer uses only the clock. The film controller reads 50 upstream flow rates, stores their history and waits 11 steps before responding.",
+        "智能体在模拟器中试验代码，依据结果修改程序。混合染料的程序只看时钟。抚平液膜的程序读取上游 50 个流量值，保留信号历史，等 11 步再响应。"
       ]
     }
   },

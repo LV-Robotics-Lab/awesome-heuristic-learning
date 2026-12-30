@@ -12,7 +12,7 @@ window.labCases = {
   commands:['Speech commands','语音口令','Speech Commands','562 B','commands'],
   pybot:['PyBot','PyBot 对话','PyBot','Python','chat'],
   classic:['Classic control','经典控制','Gymnasium','MountainCar-v0','classic'],
-  flow:['Flow control','流体控制','BEACON','Algorithms 11–13','flow'],
+  flow:['Flow control','流体控制','BEACON','Algorithms 8, 11–13','flow'],
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
   envpool:['MuJoCo','MuJoCo','MuJoCo','EnvPool 1.4','physics'],
 };

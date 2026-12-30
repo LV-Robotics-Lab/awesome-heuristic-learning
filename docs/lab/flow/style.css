@@ -126,3 +126,74 @@
   .mx-repeat li small{font-size:10px}
   .mx-repeat ol{gap:3px}
 }
+
+/* Each film has its own measurements above the liquid. The controls, the two
+   plates and the legend have independent grid rows at all viewport sizes. */
+.bench.mx[data-fluid=film]{--stage:clamp(402px,34vw,490px)}
+.mx[data-fluid=film] .mx-stage{grid-template-rows:38px repeat(2,minmax(0,1fr)) 32px;gap:6px}
+.film-picker,.film-picker div,.film-key,.film-key span{display:flex;align-items:center}
+.film-picker{justify-content:space-between;gap:8px;font-size:13px;color:#c8d3ce}
+.film-picker div{gap:5px}
+.film-picker span{margin-right:4px}
+.film-picker button,.jet-seed{background:#292d2b;border:1px solid #505854;color:#eff4f0;border-radius:6px}
+.jet-seed{appearance:auto;font-size:13px;padding:5px 6px;min-width:0}
+.film-picker button{font:13px var(--mono);width:29px;height:29px}
+.film-picker button[aria-pressed=true]{background:#ff9866;color:#161d19;border-color:transparent}
+.mx[data-fluid=film] .mx-tank{border-top:1px solid var(--border);grid-template-rows:38px minmax(0,1fr);gap:1px}
+.mx[data-fluid=film] .mx-head{justify-content:space-between;gap:8px}
+.mx[data-fluid=film] .mx-head strong{color:#ffab7a}
+.mx[data-fluid=film] .mx-error,.mx[data-fluid=film] .mx-total{flex-direction:row;align-items:baseline;gap:7px}
+.mx[data-fluid=film] .mx-error{margin-left:auto}
+.mx[data-fluid=film] .mx-total{min-width:8em;justify-content:flex-end}
+.mx[data-fluid=film] .mx-tank:has(strong) .mx-total b{color:#ffa778}
+.mx[data-fluid=film] canvas{cursor:pointer;object-fit:fill}
+.film-key{justify-content:center;gap:22px;font-size:12px;color:#c9d7d4;white-space:nowrap}
+.film-key span{gap:6px}
+.film-key span:first-child:before{content:"→";color:#8ed9d6;font:19px var(--mono)}
+.film-key span:nth-child(2):before{content:"•••";letter-spacing:1.5px;color:#ffde9e}
+.film-key span:last-child:before{content:"";width:20px;border-top:1.5px dashed #ffe1a2}
+.film-command{font:13px var(--mono);font-variant-numeric:tabular-nums;color:#ffac84;white-space:nowrap}
+.mx[data-fluid=film] .mx-read output{overflow-wrap:anywhere}
+.mx[data-fluid=film] .mx-read:has(.jet-window){gap:4px;align-content:start}
+.mx[data-fluid=film] .mx-read .jet-window{font-size:12px;line-height:1.35}
+.mx[data-fluid=film] .mx-trace .listing .statement{line-height:1.4;padding-block:3px}
+.mx[data-fluid=film].expanded .mx-trace .listing .statement{padding-block:6px}
+.mx[data-fluid=film] .mx-trace .listing{margin-block:auto}
+@container stage (max-width:475px){
+  .mx[data-fluid=film] .mx-error,.mx[data-fluid=film] .mx-total{flex-direction:column;gap:2px;min-width:0;align-items:end}
+  .mx[data-fluid=film] .mx-total{min-width:68px}
+  .mx[data-fluid=film] .film-key{font-size:11px;gap:12px}
+  .mx[data-fluid=film] .mx-tank{grid-template-rows:42px minmax(0,1fr)}
+  .mx[data-fluid=film] .measure{padding-inline:11px;font-size:12px}
+  .mx[data-fluid=film] .measure>span{gap:4px}
+  .mx[data-fluid=film] .measure small,.mx[data-fluid=film] .measure b,.film-command{font-size:12px}
+  .mx[data-fluid=film] .mx-end{font-size:12px;padding-inline:6px}
+}
+@container stage (max-width:352px){
+  .mx[data-fluid=film] .measure small{display:none}
+  .film-picker div{gap:3px}
+  .film-picker span{margin-right:1px}
+  .jet-seed,.film-picker{font-size:12px}
+  .film-picker button{width:26px;height:27px}
+  .film-key span{gap:3px}
+}
+@media(max-width:820px){
+  .bench.mx[data-fluid=film]{--stage:clamp(380px,88vw,480px)}
+}
+@media(min-width:821px) and (max-height:542px){
+  .bench.mx[data-fluid=film].expanded .stage{overflow:auto}
+  .bench.mx[data-fluid=film].expanded .mx-stage{min-height:326px}
+  .bench.mx[data-fluid=film].expanded .stage{grid-template-rows:50px 330px 50px}
+}
+.mx[data-fluid=film] .mx-read>div{line-height:1.28}
+.mx[data-fluid=film] .mx-read .jet-window{padding-left:10px}
+.mx[data-fluid=film] .editor{grid-template-rows:50px minmax(0,1fr) 110px}
+@media(min-width:821px) and (max-width:1019px){
+  .mx[data-fluid=film] .editor{grid-template-rows:50px minmax(0,1fr) 134px}
+}
+@media(max-width:820px){
+  .mx[data-fluid=film] .editor{grid-template-rows:48px 342px 128px}
+}
+@media(max-width:390px){
+  .mx[data-fluid=film] .editor{grid-template-rows:46px 316px 144px}
+}

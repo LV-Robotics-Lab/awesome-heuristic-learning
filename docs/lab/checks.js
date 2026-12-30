@@ -16,6 +16,12 @@ function evidence({id,t,player,pool,grip,fluid}){
     t('On 90 ImageNetV2 photos the browser matched 90 first choices and 85 ordered top fives from 6.3. The photos cover nine classes. Agreement includes shared mistakes.',
       '另取 ImageNetV2 的 90 张照片在浏览器实跑。与 6.3 原记录相比，首选 90 张一致，前五顺序 85 张一致。这组仅含九类，一致也包括答错的照片。'),
     'imagenet/README.md','imagenet/browser.csv',t('Browser ranks','浏览器排名'));
+  if(id==='flow'&&fluid==='film')return row(t('Falling film · Algorithm 8','液膜消波 · 论文算法 8'),
+    t('We ran the same four seeds for 400 actions each. Average score was −0.382 with the 11-step delay, −2.329 without the delay and −2.239 with jets off. A score of zero means a flat film at the target thickness throughout.',
+      '三组各用相同的四个种子，每次跑满 400 步。延迟 11 步平均得 −0.382，立即响应得 −2.329，关闭喷口得 −2.239。全程厚度都保持为 1 时得 0 分。'),
+    t('We used the coefficients as printed in the paper. Chrome matched the native thickness and flow fields at all 12 resets and all 4,800 actions. The two comparison rules and four seeds are our tests.',
+      '按论文给出的精度取系数。Chrome 在 12 次初始化和 4,800 步上，厚度与流量均与原版一致。两个对照和四个随机种子由本站选定。'),
+    'flow/README.md#falling-film','flow/film.csv',t('Step checks','逐步核对'));
   if(id==='flow'&&fluid==='sloshing')return row(t('Sloshing · Algorithm 11','水箱消波 · 论文算法 11'),
     t('On action 11 the peak height exceeded 2. With feedback the score was −0.419. Over the same 11 actions the unforced tank scored −0.349. The browser matched every height and flow rate in 11 controlled and 200 baseline steps.',
       '第 11 步最高水位超过 2，得分 −0.419。同期不加速的对照得 −0.349。反馈组 11 步、对照组 200 步的水位和流量均与原版一致。'),

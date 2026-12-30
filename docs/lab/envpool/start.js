@@ -4,14 +4,14 @@
 export const START=60_040_000;
 export const COUNT=256;
 
-function stream(seed,log) {
+export function mt19937(seed) {
   const state=new Uint32Array(624);
   state[0]=seed;
   for(let i=1;i<624;i++) {
     const x=state[i-1];
     state[i]=Math.imul(1812433253,x^(x>>>30))+i;
   }
-  let ptr=624,spare=null;
+  let ptr=624;
   function word(){
     if(ptr===624){
       for(let i=0;i<624;i++){
@@ -26,6 +26,12 @@ function stream(seed,log) {
     x^=(x<<15)&0xefc60000;
     return (x^(x>>>18))>>>0;
   }
+  return word;
+}
+
+function stream(seed,log){
+  const word=mt19937(seed);
+  let spare=null;
   function uniform(lo,hi){
     const u=Math.min(1-2**-53,(word()+word()*2**32)/2**64);
     return u*(hi-lo)+lo;

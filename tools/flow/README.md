@@ -1,8 +1,8 @@
 # Flow control in BEACON
 
-[Mixing](#mixing-dye-with-a-clock) · [Sloshing](#sloshing) · [Vortex oscillator](#vortex-oscillator)
+[Mixing](#mixing-dye-with-a-clock) · [Falling film](#falling-film) · [Sloshing](#sloshing) · [Vortex oscillator](#vortex-oscillator)
 
-The three experiments implement Algorithms 13, 11 and 12 from the paper. We test their published rules in BEACON. We have not rerun the coding-agent search or the other ten tasks.
+The four experiments implement Algorithms 13, 8, 11 and 12. We test the published controllers in BEACON. The coding-agent search and the remaining nine tasks are outside this reproduction.
 
 ## Mixing dye with a clock
 
@@ -97,6 +97,56 @@ node tools/flow/sweep.mjs http://127.0.0.1:4214/
 For each interval [sweep.py](sweep.py) starts a fresh episode. After every action it hashes the four arrays in the order concentration, horizontal velocity, vertical velocity and pressure using the layout above. A second digest covers the ordered 100 raw 32-byte digests. [sweep.mjs](sweep.mjs) performs the same check from the browser’s independently computed states. The comparison file stays in Node. Chrome 159 matched all 10,000 field checkpoints against BEACON. Across 100 intervals, the largest absolute differences were 1.07 × 10⁻¹⁴ for total return and 4.86 × 10⁻¹⁶ for the final mean absolute error.
 
 The simulation advances 250 solver updates of 0.002 s per action. It preserves BEACON’s staggered velocities, pressure boundary conditions, in-place dye update order and initial dye slice `[25:75,25:75]` on a 102 × 102 array. The view shows the 100 × 100 interior. Color interpolation and conversion to display precision occur only after each snapshot. Changing speed changes how often the page paints, while every numerical update still runs.
+
+## Falling film
+
+[Compare jet timing](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?fluid=film&jetRef=instant#flow) · [Turn off the lower jets](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?fluid=film#flow) · [Checkpoints](film.csv) · [Algorithm 8](https://arxiv.org/html/2607.11565v1#alg8)
+
+A ripple travels downstream before it reaches a jet. Each jet has ten probes upstream, and each probe reports mass flow. The controller estimates the shape of the disturbance from those readings. It stores the estimate for 11 actions, or 0.55 s, before responding. In the upper film you can watch the surface flatten as the wave passes successive jets. Select a jet and pause on line 4 to inspect its actual readings.
+
+The [authors’ task](https://github.com/DonsetPG/fluid-heuristic-learning/blob/3a947219d30c27f0de5067fe54561a401cfd1d12/all_prompt_markdowns/heuristic-learning__beacon_hl_goals__01_SHKADOV_HL.md) is to hold the thickness near 1. The five commands change the flow around five points on the wall. Each signal combines the mean flow deviation, a difference between the ends of the window, the bend near the middle and the final reading. The gain falls by 5% at each successive jet. A small deadband suppresses weak commands, and the controller retains 84% of the preceding command.
+
+### What does the delay contribute?
+
+We changed only the signal lookup, from `history[max(0, t - 11)]` to `history[t]`. The immediate rule keeps the same features, gains, limits and smoothing. A second comparison sets all five inputs to zero. The three programs start from the same wave and see the same inlet perturbations for each seed. The table gives total rewards, where zero is best.
+
+| Seed | Extra reset steps | Delay 11 | No delay | Jets off |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 197 | −0.456351 | −2.588533 | −2.310300 |
+| 1 | 68 | −0.344083 | −2.007062 | −2.217025 |
+| 2 | 28 | −0.286064 | −2.160615 | −2.201032 |
+| 3 | 121 | −0.440291 | −2.560155 | −2.227907 |
+| **Mean** | | **−0.381697** | **−2.329091** | **−2.239066** |
+
+For these four seeds, delaying the response reduced the mean cumulative squared thickness penalty by 83.0% compared with leaving the jets off. The immediate controller did worse than the idle one on seeds 0 and 3. Other gains could favor other delays. These are our paired trials with the paper’s coefficients.
+
+**Reading the scene.** The dots mark the ten upstream probes for the selected jet. Jet 1 maps to Python index 0. A cool arrow shows a command that increases local flow, a warm arrow one that reduces it. The solver adds a positive command to the right-hand side that the time integrator then subtracts. The dashed line marks unit thickness. The view enlarges the thickness and shows the portion of the film around the jets. The shading follows the slope of the computed one-dimensional field.
+
+**Scoring.** At each action boundary, BEACON checks 50 cells downstream of each jet. The page shows the root mean square of the 250 deviations from thickness 1. The environment multiplies the squared value by the spatial step of 0.2 and subtracts it from the return. The score sums 400 of these penalties. The instantaneous error and the total score answer different questions.
+
+### Running the film check
+
+The [browser solver](../../docs/lab/flow/film.js) and [Python driver](film.py) follow the constants printed in Algorithm 8 and use the oldest available signal during startup. For an even window of ten values, the sixth reading supplies the midpoint as in the [authors’ example](https://github.com/DonsetPG/DonsetPG.github.io/blob/3c36e949a97afe562818758816c572677959fd42/src/content/posts/heuristic-learning-for-fluid-dynamics-a-case-study.html#L183-L211). The blog prints additional digits and omits the startup convention. The two versions need not generate identical commands.
+
+[BEACON](https://github.com/jviquerat/beacon/blob/0a8a2387580f7dc699da0484d9fd42c7f56cfd0e/beacon/shkadov/shkadov.py) initializes from [a field of thicknesses and flow rates](https://github.com/jviquerat/beacon/blob/0a8a2387580f7dc699da0484d9fd42c7f56cfd0e/beacon/shkadov/init_field.dat). [film.bin](../../docs/lab/flow/film.bin) contains the first 1,100 thicknesses followed by the first 1,100 flow rates in little-endian binary64. For each seed we use the same number of extra unforced reset steps as Python’s `random.randint(0, 400)` and generate NumPy RandomState’s uniform inlet noise from a separate MT19937 stream. The simulator performs 50 two-step Adams–Bashforth updates per action. It interpolates the command over the first 20. The inlet noise continues from reset through the episode.
+
+Use the [environment above](#reproduction) and keep the two tasks’ initialization files in separate directories.
+
+```sh
+beacon=https://raw.githubusercontent.com/jviquerat/beacon/0a8a2387580f7dc699da0484d9fd42c7f56cfd0e/beacon
+mkdir -p "$work/shkadov"
+for f in shkadov.py init_field.dat; do
+  curl -fL "$beacon/shkadov/$f" -o "$work/shkadov/$f"
+done
+MPLBACKEND=Agg NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  "$work/env/bin/python" tools/flow/film.py "$work/shkadov" "$work/film"
+cmp docs/lab/flow/film.bin "$work/film/film.bin"
+diff -u tools/flow/film.csv "$work/film/film.csv"
+node tools/flow/film.mjs http://127.0.0.1:4214/
+node tools/flow/film-ui.mjs http://127.0.0.1:4214/
+```
+
+The [browser test](film.mjs) checks both fields after every reset and action in the same byte order as the initialization. The reference CSV stays outside the browser. Chrome 159 matched all 4,812 field digests and all 24,000 scalar commands. The maximum absolute difference in return was below 5 × 10⁻¹⁶. The [interface test](film-ui.mjs) checks both languages, jet selection, step controls, the two reference settings and small screens.
 
 ## Sloshing
 

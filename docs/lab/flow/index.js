@@ -1,6 +1,8 @@
 import {lines as mixLines} from './engine.js';
 import {drawControl} from './scenes.js';
 import {experiment,detail} from './panels.js';
+import {filmPanel,filmStage,attachFilm} from './film-panel.js';
+import {drawFilm} from './film-scene.js';
 import {tank,scale} from './render.js';
 
 const mixPaper='https://arxiv.org/html/2607.11565v1#alg13';
@@ -11,18 +13,19 @@ const fixed=n=>n.toFixed(3).replace('-','−');
 
 export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
   const query=new URL(location.href).searchParams;
-  const fluid=['vortex','sloshing'].includes(query.get('fluid'))?query.get('fluid'):'mixing';
-  const spec=experiment(fluid,t);
+  const fluid=['vortex','sloshing','film'].includes(query.get('fluid'))?query.get('fluid'):'mixing';
+  const isFilm=fluid==='film';
+  const spec=isFilm?filmPanel(t):experiment(fluid,t);
   const lines=spec?.lines??mixLines,paper=spec?.paper??mixPaper;
   const dwell=n=>n===100?t('Fixed pair','固定方向'):n===1?t('Every step','每步换向'):t('Every '+n+' steps','每 '+n+' 步换向');
-  const labels={mixing:t('Dye mixing','染料混合'),sloshing:t('Sloshing tank','水箱消波'),vortex:t('Vortex oscillator','涡激振动')};
+  const labels={mixing:t('Dye mixing','染料混合'),film:t('Falling film','液膜消波'),sloshing:t('Sloshing tank','水箱消波'),vortex:t('Vortex oscillator','涡激振动')};
   const choices=Object.entries(labels).map(([k,v])=>`<option value="${k}" ${k===fluid?'selected':''}>${v}</option>`).join('');
   const compareMenu=()=>`<select aria-label="${t('Change the wall interval on the right','调整右箱换向间隔')}">
     ${[100,...Array.from({length:99},(_,i)=>i+1)].map(n=>`<option value="${n}">${dwell(n)}</option>`).join('')}
   </select>`;
   const caption=spec?.cap??t('Mix the dye to a uniform mint green. The left tank switches walls every four steps. Try six on the right. Mean error measures unevenness now. Score accumulates the penalties.',
       '让染料混成均匀的薄荷绿。左箱只看时钟，每 4 步换一对墙。试试把右箱设为每 6 步。平均偏差看当前，得分累计每步的扣分。');
-  const intro={
+  const intro=spec?.intro??{
     mixing:[
       t('Mix the dye as quickly as possible','尽快把染料混匀'),
       t('Step number t. The program cannot see the tank.','只有步号 t，程序看不到箱内的水。'),
@@ -65,12 +68,13 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
           <span class="elapsed"></span>
         </div>
         <div class="mx-stage">
-          <div class="mx-boxes">${chamber(true)}${chamber(false)}</div>
+          ${isFilm?filmStage(t):`<div class="mx-boxes">${chamber(true)}${chamber(false)}</div>
           ${spec?`<div class="mx-key"><span>${spec.legend}</span><span>${spec.accent}</span></div>`:
             `<div class="mx-legend"><span>0</span><i></i><span>1</span><em></em><span>${t('Target','目标浓度')} 0.25</span></div>`}
-          <div class="mx-results">${readout()}${readout()}</div>
+          <div class="mx-results">${readout()}${readout()}</div>`}
         </div>
         <div class="measure"><span><small>${t('Action','动作')}</small><b></b></span>
+          ${isFilm?'<output class="film-command"></output>':''}
           <button class="mx-end">${t('Run to end','运行到结束')}</button></div>
       </section>
       <section class="editor">
@@ -102,7 +106,7 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
               ${spec.notes.map(note=>'<p>'+note+'</p>').join('')}
               <a href="${paper}" ${outside}>${t('Algorithm ','论文算法 ')+spec.number} ↗</a>
               <a href="${spec.source}" ${outside}>BEACON ↗</a>
-              <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/docs/lab/flow/models.js" ${outside}>${t('Browser solver','浏览器求解器')} ↗</a>`:
+              <a href="https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/docs/lab/flow/${isFilm?'film':'models'}.js" ${outside}>${t('Browser solver','浏览器求解器')} ↗</a>`:
             `<h3>${t('Algorithm 13 · BEACON mixing-v0','算法 13 · BEACON mixing-v0')}</h3>
             <p>${t('Garnier and colleagues gave coding agents a budget to try different ways to stir a square cavity. The published controller keeps one pair of opposite walls moving for four actions, then switches to the other pair. It never reads the dye sensors.',
             'Garnier 等人给编程智能体一定的试验预算，让它寻找搅拌方腔中液体的方法。论文给出的程序每四步切换一对相对的壁面，不读取染料传感器。')}</p>
@@ -140,9 +144,10 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
         <a class="upstream" ${outside} href="${paper}">${t('Source','原始出处')} ↗</a>
       </span>
     </div>`;
-  const main=$('.bench'),compare=$('.mx-head select'),speed=$('.speed select');
+  const main=$('.bench'),compare=spec?null:$('.mx-head select'),speed=$('.speed select');
   const toggle=$('.toggle'),step=$('.step'),end=$('.mx-end');
-  const draw=all('canvas').map(c=>spec?drawControl(c,fluid):tank(c)),deltas=all('.mx-error b'),scores=all('.mx-total b');
+  const film=isFilm?attachFilm(panel,query,()=>reset(true),()=>{if(state)paint(state)},t):null;
+  const draw=all('canvas').map(c=>film?drawFilm(c,film,signal):spec?drawControl(c,fluid):tank(c)),deltas=all('.mx-error b'),scores=all('.mx-total b');
   const descriptions=spec?.guide??[
     t('Action 1 moves the top wall right and the bottom wall left. Action 2 moves the right wall up and the left wall down.',
       '动作 1 让上壁向右、下壁向左。动作 2 让右壁向上、左壁向下。'),
@@ -212,12 +217,12 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
   let session=0,busy=false,running=false,jump=false,visible=true,last=0,frame=0;
   let state=null,values=[],err=false,inspect=null,pending=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const worker=new Worker(new URL('./worker.js?v=controls',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=jets',import.meta.url),{type:'module'});
   const viewport=new IntersectionObserver(([x])=>{visible=x.isIntersecting;last=0});
   viewport.observe(main);
   function lineValue(e){
     if(e.line<0)return '';
-    if(spec)return detail(e);
+    if(spec)return film?.read(e)??detail(e);
     if(e.line===6)return e.progress===250?'r = '+fixed(e.value):e.progress+' / 250';
     return ['word','D','score','t','k','a','r','score'][e.line]+' = '+
       (e.line===7?fixed(e.value):e.value);
@@ -225,6 +230,7 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
   function note(i){
     listing.forEach((row,j)=>row.classList.toggle('inspected',inspect===j));
     $('.mx-read b').textContent=i<0?t('Input','输入'):t('Line '+(i+1),'第 '+(i+1)+' 行');
+    $('.mx-read output').classList.toggle('jet-window',isFilm&&i===3);
     $('.mx-read output').textContent=i<0?(spec?.input??t('Step number','步号')):values[i]||'—';
     $('.mx-read p').textContent=fluid==='sloshing'&&i===10&&!state?.fields[0].limit?
       t('Stop if the height leaves the allowed range or after 200 actions.','如果水位越界，或已经执行了 200 步，就停止。'):
@@ -248,11 +254,12 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
     const time=s.updates*.002;
     for(let j=0;j<2;j++){
       const f=s.fields[j];draw[j](f,time);
-      deltas[j].textContent=spec?spec.measure(f):f.delta.toFixed(4);
+      deltas[j].textContent=film?film.measure(f):spec?spec.measure(f):f.delta.toFixed(4);
       scores[j].textContent=fixed(f.total);
     }
     $('.elapsed').textContent=spec?spec.time(s):time.toFixed(2)+' s / 50 s';
     if(spec){
+      film?.paint(s);
       knots.forEach((el,j)=>el.classList.toggle('hot',s.index>=0&&(j===s.index||j===s.index+1)));
       if(fluid==='sloshing'){
         const crossed=s.fields[0].limit;
@@ -272,7 +279,7 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
       const direction=s.fields[0].action;
       $('.mx-repeat b').textContent=direction===1?t('Top and bottom','上壁和下壁'):direction===2?t('Left and right','左壁和右壁'):t('Wall pair','移动壁面');
     }
-    $('.measure b').textContent=(s.event.line<3?0:s.t+1)+' / '+(spec?.stepCount??100);
+    $('.measure b').textContent=(s.event.line<(isFilm?2:3)?0:s.t+1)+' / '+(spec?.stepCount??100);
     const i=s.event.line;
     values=s.values.map(lineValue);
     listing.forEach((row,j)=>row.classList.toggle('on',i===j));
@@ -288,7 +295,7 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
   }
   function request(action,ms=0){
     busy=true;
-    worker.postMessage({session,action,fluid,hold:Number(compare?.value),ms});
+    worker.postMessage({session,action,fluid,hold:Number(compare?.value),ms,...film?.options()});
   }
   function reset(on){
     session++;values=[];state=null;last=0;pending=0;inspect=null;err=false;

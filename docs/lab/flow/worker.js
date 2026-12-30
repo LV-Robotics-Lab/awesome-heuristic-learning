@@ -1,5 +1,5 @@
 import {Pair} from './engine.js';
-import {Experiment,readRelease} from './dynamics.js';
+import {Experiment,readRelease} from './dynamics.js?v=jets';
 
 async function mixing(){
   const r=await fetch(new URL('./mixing.wasm',import.meta.url));
@@ -15,10 +15,10 @@ self.onmessage=async ({data:q})=>{
     if(q.action==='reset'){
       session=q.session;
       if(mix)solver??=mixing();
-      if(fluid==='sloshing')initial??=readRelease();
+      if(fluid==='sloshing'||fluid==='film')initial??=readRelease(fluid);
       const data=await (mix?solver:initial);
       if(q.session!==session)return;
-      pair=mix?new Pair(data,q.hold):new Experiment(fluid,data);
+      pair=mix?new Pair(data,q.hold):new Experiment(fluid,data,q.seed,q.reference);
     }else{
       if(!pair||session!==q.session)return;
       if(q.action==='line')pair.line();

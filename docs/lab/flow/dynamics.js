@@ -1,4 +1,5 @@
 import {Tank,Cylinder} from './models.js';
+import {Film,filmTrace} from './film.js';
 
 // Values printed in Algorithm 12. One copy feeds both the trace and the solver.
 export const knots=[-.2568,-.3801,-.4728,-.5179,-.5573,-.5804,-.6006,-.6100,-.6143,
@@ -32,19 +33,20 @@ const clip=x=>Math.min(1,Math.max(-1,x));
 const event=(line,key,value)=>({line,key,value});
 
 export class Experiment{
-  constructor(name,initial){
+  constructor(name,initial,seed=0,reference='off'){
     this.tank=name==='sloshing';
-    if(!this.tank&&name!=='vortex')throw Error('Unknown experiment');
-    const Model=this.tank?Tank:Cylinder;
-    this.paper=new Model(initial);
-    this.other=new Model(initial);
+    this.film=name==='film';
+    if(!this.tank&&!this.film&&name!=='vortex')throw Error('Unknown experiment');
+    const Model=this.film?Film:this.tank?Tank:Cylinder;
+    this.paper=new Model(initial,seed);
+    this.other=new Model(initial,seed);
     this.t=this.ms=this.updates=0;
     this.index=-1;
     this.done=false;
     this.event={line:-1};
     this.values=[];
-    this.trace=this.tank?this.sloshing():this.vortex();
-    this.stepLine=this.tank?9:6;
+    this.trace=this.film?filmTrace(this,reference):this.tank?this.sloshing():this.vortex();
+    this.stepLine=this.film?14:this.tank?9:6;
   }
   *sloshing(){
     const env=this.paper,base=this.other;
@@ -120,7 +122,7 @@ export class Experiment{
     while(this.event.progress)this.next();
   }
   finishBatch(){
-    const target=this.paper.count+(this.tank?1:32);
+    const target=this.paper.count+(this.film?10:this.tank?1:32);
     while(!this.done&&this.paper.count<target)this.next();
   }
   advance(ms){
@@ -128,7 +130,7 @@ export class Experiment{
     // Different presentation clocks. Physics and controller time never change.
     while(!this.done){
       const n=this.event.line;
-      const hold=n<0?0:n<3?200:this.tank?(n===9?12:82):(n===6?6:5);
+      const hold=n<0?0:this.film?(n<2?160:n===14?6:3):n<3?200:this.tank?(n===9?12:82):(n===6?6:5);
       if(this.ms<hold)break;
       this.ms-=hold;this.next();
     }
@@ -140,17 +142,21 @@ export class Experiment{
 }
 
 // Binary64 arrays from the official pre-excited state, no later trajectory.
-export async function readRelease(){
-  const r=await fetch(new URL('./release.bin',import.meta.url));
-  if(!r.ok)throw Error('Tank initialization failed');
+export async function readRelease(name='sloshing'){
+  const film=name==='film';
+  const r=await fetch(new URL(film?'./film.bin':'./release.bin',import.meta.url));
+  if(!r.ok)throw Error('Initial field could not be loaded');
   const b=await r.arrayBuffer();
-  if(b.byteLength!==3200)throw Error('Truncated tank initialization');
+  const n=film?2200:400;
+  if(b.byteLength!==n*8)throw Error('Truncated initial field');
   if(globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',b);
     const hex=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
-    if(hex!=='bb228d3087cec0dd3c51537d97a07c50ec535433811fd1e153bb8cbb8c4c45f0')
-      throw Error('Tank initialization differs from the published field');
+    const expected=film?'51f711e845972bde8d3288a5dca12e516216af02211826c60b8ba6705a420159':
+      'bb228d3087cec0dd3c51537d97a07c50ec535433811fd1e153bb8cbb8c4c45f0';
+    if(hex!==expected)
+      throw Error('Initial field differs from the reference');
   }
   const view=new DataView(b);
-  return Float64Array.from({length:400},(_,i)=>view.getFloat64(8*i,true));
+  return Float64Array.from({length:n},(_,i)=>view.getFloat64(8*i,true));
 }
