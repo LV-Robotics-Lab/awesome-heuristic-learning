@@ -10,31 +10,35 @@ export async function load({mj,zh=false,options=settings(new URLSearchParams()),
   signal=new AbortController().signal,compare=false}){
   const t=(en,cn)=>zh?cn:en;
   const {task}=options,ball=task==='relocate',config=tasks[task];
-  const [sim,code]=await Promise.all([world(mj,task,signal),controller(task,signal,compare)]);
-  const {lines,guide,emit}=script(ball,t);
+  const pulse=!ball&&options.revision==='pulse';
+  const [sim,code]=await Promise.all([world(mj,task,signal),controller(pulse?'pulse':task,signal,compare)]);
+  const {lines,guide,emit}=script(ball,t,pulse);
   let start,index,revision,clock,first,hits,score,reading,stage,at,path,initial,final;
   function reset(value){
     const {layout,revision:rev}=value?.revision?value:options;
-    if(!Object.hasOwn(config.versions,rev)||!Number.isInteger(layout)||layout<1||layout>64)throw Error('Invalid trial');
+    if((rev==='pulse')!==pulse||!Object.hasOwn(config.versions,rev)||!Number.isInteger(layout)||layout<1||layout>64)throw Error('Invalid trial');
     index=layout-1;revision=rev;
     sim.reset(layout);code.restart(revision);
     clock=hits=score=0;first=start=-1;stage='reach';at=null;path=[];
     reading=sim.grade();initial=sim.observe();final=initial;
   }
   reset();
-  const checkpoint=()=>ball?start>=0&&clock>=start+45:clock>=56;
+  const checkpoint=()=>ball?start>=0&&clock>=start+45:clock>=(pulse?115:56);
   function* runPolicy(obs){
     let lifting=false;
     path=[];at=null;
     code.begin(obs,clock);
     for(;;){
-      const [n,values,visited]=code.next();
-      path.push(...visited);at=n||null;
+      const [n,values,visited,span]=code.next();
+      path.push(...visited);at=span?{line:2,span}:n||null;
       if(ball){
         if(n===26){start=values[0];stage='lower'}
         if(n===36&&!lifting)stage='close';
         if(n===30){lifting=true;stage='lift'}
         if(n===39)stage='soften';
+      }else if(pulse&&n===1){
+        const [,grip,lift,swing]=values;
+        stage=swing>=.5?'swing':lift>=.5?'lift':grip>=.5?'close':'reach';
       }else if(n===24)stage='close';else if(n===27)stage='swing';
       yield emit(n,display(n,values,t));
       if(!n)return values;
@@ -60,8 +64,8 @@ export async function load({mj,zh=false,options=settings(new URLSearchParams()),
     path=[];at=null;
     // The previous step's returned observation is the sole input to this call.
     const obs=final;
-    yield emit('observe',ball?coords(obs.slice(-9,-6)):coords(obs.slice(-4,-1)));
-    const a=yield* nested(ball?'Relocate.__call__':'Hammer.__call__',runPolicy(obs));
+    yield emit('observe',pulse?'t = '+clock+' · '+mm(obs.at(-2)):ball?coords(obs.slice(-9,-6)):coords(obs.slice(-4,-1)));
+    const a=yield* nested(pulse?'f':ball?'Relocate.__call__':'Hammer.__call__',runPolicy(obs));
     yield* nested('env.step',step(a));
     return clock>=200;
   }

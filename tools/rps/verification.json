@@ -1,0 +1,287 @@
+{
+  "source": "muto404/1-byte-rock-paper-scissors",
+  "revision": "8c147a564befdd72fac26aa94c41db32c96ee10b",
+  "prepared_sha256": {
+    "dev.json": "aafd360c9294ac40d2593dae90c06a6a3f6ca7407757e01f34bc64033f6aa34b",
+    "fit.json": "6d2c039abab8a898e7b1d7c2f538016a64a81de024b1098588389686ef4f0733",
+    "test.json": "51f06507ad76250dfbc79bea84b767c7a89a47be1431faa9dc2d2510fdc65cb7",
+    "transfer.json": "7aaa056c55ccad0b47c13d7bfe16c16e6f6c19d87dc92aa7ed081fa684c14f57"
+  },
+  "game": "The standalone 19-byte cycle.js drives the counter. The 34-byte decoder and one-byte parameter check the revealed forecast.",
+  "measurement": "Next-throw accuracy on recorded play. Primary and transfer rates are unweighted means of the respective dataset accuracies.",
+  "digest": "SHA-256 of the test then transfer predictions. Preserve -1 at warm-up and skipped positions. Join positions without separators, then records with a vertical bar.",
+  "comparison": "check.mjs compares against play/session.mjs. replay.mjs compares the original frozen digest and per-dataset scores. browser.mjs exercises the game controls and source views.",
+  "check": {
+    "revision": "8c147a564befdd72fac26aa94c41db32c96ee10b",
+    "cycle": "60ac303ad31b765d8b1c7b43016309c05e0117473999bd9c1b511b7a531b3e23",
+    "decoder": "de2c6307b4b640a89410c0187aa2ac044d3cbb8b0892c7b3d018026422bfcef8",
+    "packed": "09fc96082d34c2dfc1295d92073b5ea1dc8ef8da95f14dfded011ffb96d3e54b",
+    "visits": 30,
+    "fullMatches": 18,
+    "fiveRoundPrefixes": 729,
+    "rounds": 4185,
+    "seals": 4167,
+    "reviews": 3438,
+    "demos": {
+      "0": {
+        "hit": 29,
+        "n": 29
+      },
+      "120": {
+        "hit": 29,
+        "n": 29
+      },
+      "01": {
+        "hit": 0,
+        "n": 29
+      },
+      "0112": {
+        "hit": 14,
+        "n": 29
+      },
+      "022001": {
+        "hit": 4,
+        "n": 29
+      },
+      "012210": {
+        "hit": 10,
+        "n": 29
+      }
+    }
+  },
+  "browser": {
+    "browser": "159.0.8154.113",
+    "locales": [
+      {
+        "lang": "en",
+        "viewports": [
+          1366,
+          1040,
+          821,
+          820,
+          390,
+          320
+        ],
+        "scripts": [
+          {
+            "pattern": "120",
+            "hit": 29,
+            "n": 29
+          },
+          {
+            "pattern": "0",
+            "hit": 29,
+            "n": 29
+          },
+          {
+            "pattern": "01",
+            "hit": 0,
+            "n": 29
+          }
+        ],
+        "manual": {
+          "rounds": 30,
+          "stops": 296,
+          "seals": 29,
+          "checks": 29,
+          "correct": 15
+        }
+      },
+      {
+        "lang": "zh-CN",
+        "viewports": [
+          1366,
+          1040,
+          821,
+          820,
+          390,
+          320
+        ],
+        "scripts": [
+          {
+            "pattern": "120",
+            "hit": 29,
+            "n": 29
+          },
+          {
+            "pattern": "0",
+            "hit": 29,
+            "n": 29
+          },
+          {
+            "pattern": "01",
+            "hit": 0,
+            "n": 29
+          }
+        ],
+        "manual": {
+          "rounds": 30,
+          "stops": 296,
+          "seals": 29,
+          "checks": 29,
+          "correct": 15
+        }
+      }
+    ]
+  },
+  "replay": {
+    "browser": "159.0.8154.113",
+    "revision": "8c147a564befdd72fac26aa94c41db32c96ee10b",
+    "cycle": "p=>a=>(p=8/a|p/4)%3",
+    "decoder": "x=>a=>x>>(x>>6)+(x=x%64+a*64)/64&3",
+    "byte": 36,
+    "sha256": "668e7e9083b17fe6facaac2d99a29badac58b56d7669437a6c29832d36b49812",
+    "calls": 321308,
+    "resets": 362,
+    "sites": {
+      "v1": {
+        "records": 44,
+        "n": 13109,
+        "hit": 5585,
+        "n10": 390,
+        "hit10": 173,
+        "n30": 1255,
+        "hit30": 547
+      },
+      "v3": {
+        "records": 50,
+        "n": 13365,
+        "hit": 6165,
+        "n10": 435,
+        "hit10": 203,
+        "n30": 1377,
+        "hit30": 620
+      },
+      "v2": {
+        "records": 269,
+        "n": 68876,
+        "hit": 42845,
+        "n10": 2294,
+        "hit10": 1095,
+        "n30": 7333,
+        "hit30": 3773
+      },
+      "pairs": {
+        "records": 92,
+        "n": 9108,
+        "hit": 3501,
+        "n10": 828,
+        "hit10": 308,
+        "n30": 2668,
+        "hit30": 1016
+      },
+      "fixed": {
+        "records": 196,
+        "n": 19404,
+        "hit": 9906,
+        "n10": 1764,
+        "hit10": 739,
+        "n30": 5684,
+        "hit30": 2593
+      },
+      "rotate": {
+        "records": 72,
+        "n": 21528,
+        "hit": 8913,
+        "n10": 648,
+        "hit10": 248,
+        "n30": 2088,
+        "hit30": 822
+      },
+      "komai": {
+        "records": 500,
+        "n": 24500,
+        "hit": 10857,
+        "n10": 4500,
+        "hit10": 1964,
+        "n30": 14500,
+        "hit30": 6384
+      },
+      "level": {
+        "records": 52,
+        "n": 2548,
+        "hit": 1374,
+        "n10": 468,
+        "hit10": 207,
+        "n30": 1508,
+        "hit30": 720
+      },
+      "arai": {
+        "records": 497,
+        "n": 148602,
+        "hit": 70327,
+        "n10": 4473,
+        "hit10": 1971,
+        "n30": 14413,
+        "hit30": 6452
+      }
+    },
+    "fit": {
+      "records": 192,
+      "positions": 52644,
+      "candidates": 64,
+      "valid": 21,
+      "best": {
+        "w": 36,
+        "labels": [
+          0,
+          2,
+          1,
+          0,
+          2
+        ],
+        "hits": [
+          6883,
+          16433
+        ],
+        "points": 522234752,
+        "score": 0.4344199813744554
+      },
+      "runnerUp": {
+        "w": 37,
+        "labels": [
+          1,
+          2,
+          1,
+          0,
+          2
+        ],
+        "hits": [
+          6758,
+          15998
+        ],
+        "points": 510464232,
+        "score": 0.4246286967853217
+      }
+    },
+    "records": 1772,
+    "scored": 321040,
+    "main": {
+      "datasets": [
+        "v3",
+        "v2",
+        "pairs",
+        "fixed",
+        "rotate"
+      ],
+      "n": 132281,
+      "rate": 0.4784517990284389
+    },
+    "transfer": {
+      "datasets": [
+        "komai",
+        "level",
+        "arai"
+      ],
+      "n": 175650,
+      "rate": 0.4852155836121943
+    },
+    "historical": {
+      "datasets": [
+        "v1"
+      ],
+      "n": 13109,
+      "rate": 0.4260431764436647
+    }
+  }
+}

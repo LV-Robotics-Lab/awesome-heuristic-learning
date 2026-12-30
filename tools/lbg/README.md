@@ -34,6 +34,36 @@ The [revised rule](https://github.com/Trinkle23897/learning-beyond-gradients/blo
 
 [The browser check](browser.txt) compares the displayed lengths and scores to the [published ledger](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/trials.jsonl) one episode at a time. The ledger contains no intermediate joint states. [The native comparison](native.txt) runs the original Python implementation on Apple silicon. One-step integration starting from each native state differs by at most 7.11 × 10⁻¹⁵. With the simulator running freely those differences can grow. On the initial rule, three local Python episodes diverge from both the browser and the published scores. For the revised rule and tree all 10,664 actions match local Python, but the maximum absolute joint state differences reach 0.0651 and 0.00000358. The numerical probes run separately from the live environment.
 
+### Six lines of Python
+
+[Run the controller](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=acro&policy=treeyeert&start=1000#classic) · [Read treeyeert’s account](https://seventianyu.github.io/content/Six_Lines_of_Python_Beat_a_Neural_Network_Why_52.html) · [Published code](../../docs/lab/classic/threshold.py.txt) · [Native results](threshold.json) · [Portable arithmetic results](rounded.json)
+
+Select **Next flip** on seed 1000. The arm has completed 58 steps. The rule initially chooses positive torque while the elbow turns in the opposite direction. The correction reverses the command to −1 N·m. The arrow turns mint. Step once to see the action index, then again to advance the two links. The first switch can happen later than step 52 or never.
+
+The author's six-line program combines two angular velocities with the sine of the shoulder angle and the cosine of the relative elbow angle. The author compared alternative decisions in simulation and searched 1,512 combinations of three cutoffs. Only the 178-byte version is reproduced here. Its code and the author's larger controller have different scopes.
+
+The following independent comparison uses the same 50 Gymnasium starts, seeds 1000–1049, in every cell. It counts decisions through the first success or the 500-step timeout. The column headers give the elbow torque magnitude. The menu changes only the time gate or motor strength. **Original** always contains the six published lines.
+
+| First eligible step | 1.0 N·m | 1.1 N·m |
+| --- | ---: | ---: |
+| 52 | 70.24 | 93.92 |
+| 21 | 82.70 | 75.10 |
+| Never | 72.14 | 91.82 |
+
+All 300 native runs reached the goal. In independent browser rollouts, **299 of 300 action sequences matched**. On [seed 1033 with the stronger motor](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=acro&policy=treeyeert&start=1033&power=110#classic), the 52-step rule finished in 423 steps on the test machine and reached the 500-step limit in the browser. This changes that cell’s mean to 95.46. Try step 21 on the same start. In the complete sweep over 0–75 and off, the fastest mean was 69.86 at 50 on the standard motor. Several thresholds, including 21, tied at 75.10 with the stronger motor. These are in-sample comparisons on the stated 50 seeds.
+
+Even a tiny numeric difference can change the late trajectory of an unstable arm. The first check leaves Gymnasium untouched. A separate [rounding control](rounding.py) fixes binary64 rounding for sine and cosine with MPFR and evaluates squares by multiplication. With that convention the JavaScript and Python action sequences matched on 7,700 rollouts and 634,746 decisions. The browser uses live sensor values. Neither file of results is a runtime input.
+
+```sh
+python -m pip install gymnasium==1.2.3 numpy==1.26.4 gmpy2==2.2.1
+python tools/lbg/threshold.py /tmp/native.json
+python tools/lbg/threshold.py /tmp/rounded.json --rounded
+node tools/lbg/threshold.mjs
+node tools/lbg/threshold-ui.mjs http://127.0.0.1:4216/
+```
+
+The Node check compares each ordered batch of 50 action sequences by digest and checks individual actions for all six visible settings. The UI test uses Chrome and Playwright Core with the site running at the address shown. It reads the displayed scores, lengths, flip counts and verdicts for all 300 configurations and checks both languages.
+
 ### Run the comparison
 
 Use a clean checkout of the pinned source and Python 3.12. The benchmark imports and runs the upstream policy code.

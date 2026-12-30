@@ -1,0 +1,5045 @@
+{
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049
+  ],
+  "summary": [
+    {
+      "threshold": 52,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.24,
+      "changes": 40,
+      "reward": -3462,
+      "ticks": 3512,
+      "sha256": "2669b6d3d1a3e09de267f79ac3625e967189352212ab6c6372a8dd68e9ad9fc8"
+    },
+    {
+      "threshold": null,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.14,
+      "changes": 0,
+      "reward": -3557,
+      "ticks": 3607,
+      "sha256": "eb0fd2912e4a966c127b5e79f88d298573fd1676db2143684fb58e5131688696"
+    },
+    {
+      "threshold": 0,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 1,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 2,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 3,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 4,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 5,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 6,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 7,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 8,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 9,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 10,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 11,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 12,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 13,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 14,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 15,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 16,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 17,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 363,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "0f3013bff0f0ea39fa1b48b8653cc1085481d830862ca0cfddd6a9a227b1953c"
+    },
+    {
+      "threshold": 18,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 82.7,
+      "changes": 368,
+      "reward": -4085,
+      "ticks": 4135,
+      "sha256": "ff0ef5d1ea644f2205efd34d4d6729d9147747a4fcf10a8c4f5ae63743737efb"
+    },
+    {
+      "threshold": 19,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 82.7,
+      "changes": 368,
+      "reward": -4085,
+      "ticks": 4135,
+      "sha256": "ff0ef5d1ea644f2205efd34d4d6729d9147747a4fcf10a8c4f5ae63743737efb"
+    },
+    {
+      "threshold": 20,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 82.7,
+      "changes": 368,
+      "reward": -4085,
+      "ticks": 4135,
+      "sha256": "ff0ef5d1ea644f2205efd34d4d6729d9147747a4fcf10a8c4f5ae63743737efb"
+    },
+    {
+      "threshold": 21,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 82.7,
+      "changes": 368,
+      "reward": -4085,
+      "ticks": 4135,
+      "sha256": "ff0ef5d1ea644f2205efd34d4d6729d9147747a4fcf10a8c4f5ae63743737efb"
+    },
+    {
+      "threshold": 22,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 82.7,
+      "changes": 368,
+      "reward": -4085,
+      "ticks": 4135,
+      "sha256": "ff0ef5d1ea644f2205efd34d4d6729d9147747a4fcf10a8c4f5ae63743737efb"
+    },
+    {
+      "threshold": 23,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 82.7,
+      "changes": 368,
+      "reward": -4085,
+      "ticks": 4135,
+      "sha256": "ff0ef5d1ea644f2205efd34d4d6729d9147747a4fcf10a8c4f5ae63743737efb"
+    },
+    {
+      "threshold": 24,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 84.7,
+      "changes": 350,
+      "reward": -4185,
+      "ticks": 4235,
+      "sha256": "83f7527df6ae8ada8e62c93eaaae86d9d94bb971666fa81b6440ab76b9b587c6"
+    },
+    {
+      "threshold": 25,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 85.56,
+      "changes": 356,
+      "reward": -4228,
+      "ticks": 4278,
+      "sha256": "52044fdfdad878653fa62daaa4c09dda6b90f79beadc59dd43eae4cb5576b4c8"
+    },
+    {
+      "threshold": 26,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 85.56,
+      "changes": 356,
+      "reward": -4228,
+      "ticks": 4278,
+      "sha256": "52044fdfdad878653fa62daaa4c09dda6b90f79beadc59dd43eae4cb5576b4c8"
+    },
+    {
+      "threshold": 27,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 85.56,
+      "changes": 356,
+      "reward": -4228,
+      "ticks": 4278,
+      "sha256": "52044fdfdad878653fa62daaa4c09dda6b90f79beadc59dd43eae4cb5576b4c8"
+    },
+    {
+      "threshold": 28,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 85.56,
+      "changes": 356,
+      "reward": -4228,
+      "ticks": 4278,
+      "sha256": "52044fdfdad878653fa62daaa4c09dda6b90f79beadc59dd43eae4cb5576b4c8"
+    },
+    {
+      "threshold": 29,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 85.56,
+      "changes": 356,
+      "reward": -4228,
+      "ticks": 4278,
+      "sha256": "52044fdfdad878653fa62daaa4c09dda6b90f79beadc59dd43eae4cb5576b4c8"
+    },
+    {
+      "threshold": 30,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 87.6,
+      "changes": 312,
+      "reward": -4330,
+      "ticks": 4380,
+      "sha256": "3820117254e7e533c34cfbccf08a5e98fb3f7eb3e163a87bb7c341554dc977e6"
+    },
+    {
+      "threshold": 31,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 89.28,
+      "changes": 295,
+      "reward": -4414,
+      "ticks": 4464,
+      "sha256": "119763e423b9b5a08a8b75649d441c6bcd9bb157f25b0ad8df5ea9a7559121eb"
+    },
+    {
+      "threshold": 32,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 89.28,
+      "changes": 295,
+      "reward": -4414,
+      "ticks": 4464,
+      "sha256": "119763e423b9b5a08a8b75649d441c6bcd9bb157f25b0ad8df5ea9a7559121eb"
+    },
+    {
+      "threshold": 33,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 89.28,
+      "changes": 295,
+      "reward": -4414,
+      "ticks": 4464,
+      "sha256": "119763e423b9b5a08a8b75649d441c6bcd9bb157f25b0ad8df5ea9a7559121eb"
+    },
+    {
+      "threshold": 34,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 89.28,
+      "changes": 295,
+      "reward": -4414,
+      "ticks": 4464,
+      "sha256": "119763e423b9b5a08a8b75649d441c6bcd9bb157f25b0ad8df5ea9a7559121eb"
+    },
+    {
+      "threshold": 35,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 89.28,
+      "changes": 295,
+      "reward": -4414,
+      "ticks": 4464,
+      "sha256": "119763e423b9b5a08a8b75649d441c6bcd9bb157f25b0ad8df5ea9a7559121eb"
+    },
+    {
+      "threshold": 36,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 83.44,
+      "changes": 272,
+      "reward": -4122,
+      "ticks": 4172,
+      "sha256": "fe4c9bb8168387b055ffdb0acccfe48ae2a6b8f54f0754b580db96199466b51e"
+    },
+    {
+      "threshold": 37,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 78.12,
+      "changes": 216,
+      "reward": -3856,
+      "ticks": 3906,
+      "sha256": "2e4d1e3fae4dfc78d3a0caa2cd5914ea634fa632adf6d1a01ceea35e35a1eb7f"
+    },
+    {
+      "threshold": 38,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 78.12,
+      "changes": 216,
+      "reward": -3856,
+      "ticks": 3906,
+      "sha256": "2e4d1e3fae4dfc78d3a0caa2cd5914ea634fa632adf6d1a01ceea35e35a1eb7f"
+    },
+    {
+      "threshold": 39,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 78.12,
+      "changes": 216,
+      "reward": -3856,
+      "ticks": 3906,
+      "sha256": "2e4d1e3fae4dfc78d3a0caa2cd5914ea634fa632adf6d1a01ceea35e35a1eb7f"
+    },
+    {
+      "threshold": 40,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 78.12,
+      "changes": 216,
+      "reward": -3856,
+      "ticks": 3906,
+      "sha256": "2e4d1e3fae4dfc78d3a0caa2cd5914ea634fa632adf6d1a01ceea35e35a1eb7f"
+    },
+    {
+      "threshold": 41,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 78.12,
+      "changes": 216,
+      "reward": -3856,
+      "ticks": 3906,
+      "sha256": "2e4d1e3fae4dfc78d3a0caa2cd5914ea634fa632adf6d1a01ceea35e35a1eb7f"
+    },
+    {
+      "threshold": 42,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 78.12,
+      "changes": 216,
+      "reward": -3856,
+      "ticks": 3906,
+      "sha256": "2e4d1e3fae4dfc78d3a0caa2cd5914ea634fa632adf6d1a01ceea35e35a1eb7f"
+    },
+    {
+      "threshold": 43,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 75.6,
+      "changes": 170,
+      "reward": -3730,
+      "ticks": 3780,
+      "sha256": "6706f1170863b48a39e05a4d66293dfdc1cfa3b9da1b0f4d571cb02f20598042"
+    },
+    {
+      "threshold": 44,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.1,
+      "changes": 111,
+      "reward": -3455,
+      "ticks": 3505,
+      "sha256": "9e3240f19fdc5ea204f7b859b116320a6984711757fd44c1c29276a042dd6f72"
+    },
+    {
+      "threshold": 45,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.1,
+      "changes": 111,
+      "reward": -3455,
+      "ticks": 3505,
+      "sha256": "9e3240f19fdc5ea204f7b859b116320a6984711757fd44c1c29276a042dd6f72"
+    },
+    {
+      "threshold": 46,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.1,
+      "changes": 111,
+      "reward": -3455,
+      "ticks": 3505,
+      "sha256": "9e3240f19fdc5ea204f7b859b116320a6984711757fd44c1c29276a042dd6f72"
+    },
+    {
+      "threshold": 47,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.1,
+      "changes": 111,
+      "reward": -3455,
+      "ticks": 3505,
+      "sha256": "9e3240f19fdc5ea204f7b859b116320a6984711757fd44c1c29276a042dd6f72"
+    },
+    {
+      "threshold": 48,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.1,
+      "changes": 111,
+      "reward": -3455,
+      "ticks": 3505,
+      "sha256": "9e3240f19fdc5ea204f7b859b116320a6984711757fd44c1c29276a042dd6f72"
+    },
+    {
+      "threshold": 49,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.1,
+      "changes": 111,
+      "reward": -3455,
+      "ticks": 3505,
+      "sha256": "9e3240f19fdc5ea204f7b859b116320a6984711757fd44c1c29276a042dd6f72"
+    },
+    {
+      "threshold": 50,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 69.86,
+      "changes": 74,
+      "reward": -3443,
+      "ticks": 3493,
+      "sha256": "217331ad720b5389c656ecdef77357c9bcb7c82e32f2cd4090a36c5439e0e888"
+    },
+    {
+      "threshold": 51,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.24,
+      "changes": 40,
+      "reward": -3462,
+      "ticks": 3512,
+      "sha256": "2669b6d3d1a3e09de267f79ac3625e967189352212ab6c6372a8dd68e9ad9fc8"
+    },
+    {
+      "threshold": 53,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.24,
+      "changes": 40,
+      "reward": -3462,
+      "ticks": 3512,
+      "sha256": "2669b6d3d1a3e09de267f79ac3625e967189352212ab6c6372a8dd68e9ad9fc8"
+    },
+    {
+      "threshold": 54,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.24,
+      "changes": 40,
+      "reward": -3462,
+      "ticks": 3512,
+      "sha256": "2669b6d3d1a3e09de267f79ac3625e967189352212ab6c6372a8dd68e9ad9fc8"
+    },
+    {
+      "threshold": 55,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.24,
+      "changes": 40,
+      "reward": -3462,
+      "ticks": 3512,
+      "sha256": "2669b6d3d1a3e09de267f79ac3625e967189352212ab6c6372a8dd68e9ad9fc8"
+    },
+    {
+      "threshold": 56,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.24,
+      "changes": 40,
+      "reward": -3462,
+      "ticks": 3512,
+      "sha256": "2669b6d3d1a3e09de267f79ac3625e967189352212ab6c6372a8dd68e9ad9fc8"
+    },
+    {
+      "threshold": 57,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.24,
+      "changes": 40,
+      "reward": -3462,
+      "ticks": 3512,
+      "sha256": "2669b6d3d1a3e09de267f79ac3625e967189352212ab6c6372a8dd68e9ad9fc8"
+    },
+    {
+      "threshold": 58,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 70.98,
+      "changes": 39,
+      "reward": -3499,
+      "ticks": 3549,
+      "sha256": "be71802635d4fb19b88594e9b7ea932d186a91f4d4a6c2defd591cc55a133c79"
+    },
+    {
+      "threshold": 59,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 74.62,
+      "changes": 37,
+      "reward": -3681,
+      "ticks": 3731,
+      "sha256": "e34605af3ca1514fc61e605faea423003da5eb6fbf82ef83500a817c17c99482"
+    },
+    {
+      "threshold": 60,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.68,
+      "changes": 35,
+      "reward": -3584,
+      "ticks": 3634,
+      "sha256": "9b9ccd3980f27f8dbd05e017616d92bee29849e29e2eef8c14c8520c8683d412"
+    },
+    {
+      "threshold": 61,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.68,
+      "changes": 35,
+      "reward": -3584,
+      "ticks": 3634,
+      "sha256": "9b9ccd3980f27f8dbd05e017616d92bee29849e29e2eef8c14c8520c8683d412"
+    },
+    {
+      "threshold": 62,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.68,
+      "changes": 35,
+      "reward": -3584,
+      "ticks": 3634,
+      "sha256": "9b9ccd3980f27f8dbd05e017616d92bee29849e29e2eef8c14c8520c8683d412"
+    },
+    {
+      "threshold": 63,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.68,
+      "changes": 35,
+      "reward": -3584,
+      "ticks": 3634,
+      "sha256": "9b9ccd3980f27f8dbd05e017616d92bee29849e29e2eef8c14c8520c8683d412"
+    },
+    {
+      "threshold": 64,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.68,
+      "changes": 35,
+      "reward": -3584,
+      "ticks": 3634,
+      "sha256": "9b9ccd3980f27f8dbd05e017616d92bee29849e29e2eef8c14c8520c8683d412"
+    },
+    {
+      "threshold": 65,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.68,
+      "changes": 34,
+      "reward": -3584,
+      "ticks": 3634,
+      "sha256": "481b1eb822fbdc27ce80d2dd3555fdd575b9c42b4003632b601f3c01ed02d250"
+    },
+    {
+      "threshold": 66,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.68,
+      "changes": 34,
+      "reward": -3584,
+      "ticks": 3634,
+      "sha256": "481b1eb822fbdc27ce80d2dd3555fdd575b9c42b4003632b601f3c01ed02d250"
+    },
+    {
+      "threshold": 67,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.54,
+      "changes": 20,
+      "reward": -3577,
+      "ticks": 3627,
+      "sha256": "1cc0ed49a938c6b5c8a5184a8879abfb6c3806cfff69fa8ffcb67e314dee2516"
+    },
+    {
+      "threshold": 68,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72,
+      "changes": 13,
+      "reward": -3550,
+      "ticks": 3600,
+      "sha256": "529726f6045f1c0ad6a617098fb24e60703be69f2157a937706a1700e5a3c7db"
+    },
+    {
+      "threshold": 69,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72,
+      "changes": 13,
+      "reward": -3550,
+      "ticks": 3600,
+      "sha256": "529726f6045f1c0ad6a617098fb24e60703be69f2157a937706a1700e5a3c7db"
+    },
+    {
+      "threshold": 70,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72,
+      "changes": 13,
+      "reward": -3550,
+      "ticks": 3600,
+      "sha256": "529726f6045f1c0ad6a617098fb24e60703be69f2157a937706a1700e5a3c7db"
+    },
+    {
+      "threshold": 71,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72,
+      "changes": 13,
+      "reward": -3550,
+      "ticks": 3600,
+      "sha256": "529726f6045f1c0ad6a617098fb24e60703be69f2157a937706a1700e5a3c7db"
+    },
+    {
+      "threshold": 72,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 72.3,
+      "changes": 15,
+      "reward": -3565,
+      "ticks": 3615,
+      "sha256": "e2b4f0bd3dc3657f3e6d418dafb4b430602b48f0d8eb3b385608c21eda9f715c"
+    },
+    {
+      "threshold": 73,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 71.92,
+      "changes": 13,
+      "reward": -3546,
+      "ticks": 3596,
+      "sha256": "a01d5e904b927c3db442ae25b70082c985c0356ae6ef484d157466f79f1fc4dc"
+    },
+    {
+      "threshold": 74,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 71.92,
+      "changes": 12,
+      "reward": -3546,
+      "ticks": 3596,
+      "sha256": "bd57a48e21a18b1636028d86eb6f18c3c4520ecf90399bea2662440e9d324e44"
+    },
+    {
+      "threshold": 75,
+      "motor": 1,
+      "reached": 50,
+      "mean_steps": 71.92,
+      "changes": 12,
+      "reward": -3546,
+      "ticks": 3596,
+      "sha256": "bd57a48e21a18b1636028d86eb6f18c3c4520ecf90399bea2662440e9d324e44"
+    },
+    {
+      "threshold": 52,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 95.46,
+      "changes": 136,
+      "reward": -4724,
+      "ticks": 4773,
+      "sha256": "6e5b7e0b17fc3cf8562764df0e656550842647292a6e559df648065e29459302"
+    },
+    {
+      "threshold": null,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 91.82,
+      "changes": 0,
+      "reward": -4541,
+      "ticks": 4591,
+      "sha256": "aa71e8c5f05466e92239a72dc09f2c82ed32050d114a75ca55af53c2f5e73d06"
+    },
+    {
+      "threshold": 0,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 1,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 2,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 3,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 4,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 5,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 6,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 7,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 8,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 9,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 10,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 11,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 12,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 13,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 14,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 15,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 16,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 17,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 84.3,
+      "changes": 341,
+      "reward": -4165,
+      "ticks": 4215,
+      "sha256": "019a056b5649847dd47bfa1fe81412964aa3a40c9da87c1c945b962b4e26927c"
+    },
+    {
+      "threshold": 18,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 79.56,
+      "changes": 316,
+      "reward": -3928,
+      "ticks": 3978,
+      "sha256": "6f59ce80ca338cb3eba03c85f548779a08c44dee0098b92b8ee274e14e9e9622"
+    },
+    {
+      "threshold": 19,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 75.1,
+      "changes": 310,
+      "reward": -3705,
+      "ticks": 3755,
+      "sha256": "1d83f4d08bd2f34cfb1a6f8c33e9c9251f59923d1f8db7357061ddd41822fc8f"
+    },
+    {
+      "threshold": 20,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 75.1,
+      "changes": 310,
+      "reward": -3705,
+      "ticks": 3755,
+      "sha256": "1d83f4d08bd2f34cfb1a6f8c33e9c9251f59923d1f8db7357061ddd41822fc8f"
+    },
+    {
+      "threshold": 21,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 75.1,
+      "changes": 310,
+      "reward": -3705,
+      "ticks": 3755,
+      "sha256": "1d83f4d08bd2f34cfb1a6f8c33e9c9251f59923d1f8db7357061ddd41822fc8f"
+    },
+    {
+      "threshold": 22,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 75.1,
+      "changes": 310,
+      "reward": -3705,
+      "ticks": 3755,
+      "sha256": "1d83f4d08bd2f34cfb1a6f8c33e9c9251f59923d1f8db7357061ddd41822fc8f"
+    },
+    {
+      "threshold": 23,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 75.1,
+      "changes": 310,
+      "reward": -3705,
+      "ticks": 3755,
+      "sha256": "1d83f4d08bd2f34cfb1a6f8c33e9c9251f59923d1f8db7357061ddd41822fc8f"
+    },
+    {
+      "threshold": 24,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 78.62,
+      "changes": 303,
+      "reward": -3881,
+      "ticks": 3931,
+      "sha256": "e3af90b1d3f191c2f51887c08d63c2bc1ec881d3c5a434a07bf5a32d47a4ae4e"
+    },
+    {
+      "threshold": 25,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 88.14,
+      "changes": 322,
+      "reward": -4357,
+      "ticks": 4407,
+      "sha256": "cd8d5d53fffc710dd7b5b8cb9006b730f61ea0dcb394441b53b774c5d54ba40d"
+    },
+    {
+      "threshold": 26,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 88.14,
+      "changes": 322,
+      "reward": -4357,
+      "ticks": 4407,
+      "sha256": "cd8d5d53fffc710dd7b5b8cb9006b730f61ea0dcb394441b53b774c5d54ba40d"
+    },
+    {
+      "threshold": 27,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 88.14,
+      "changes": 322,
+      "reward": -4357,
+      "ticks": 4407,
+      "sha256": "cd8d5d53fffc710dd7b5b8cb9006b730f61ea0dcb394441b53b774c5d54ba40d"
+    },
+    {
+      "threshold": 28,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 88.14,
+      "changes": 322,
+      "reward": -4357,
+      "ticks": 4407,
+      "sha256": "cd8d5d53fffc710dd7b5b8cb9006b730f61ea0dcb394441b53b774c5d54ba40d"
+    },
+    {
+      "threshold": 29,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 88.14,
+      "changes": 322,
+      "reward": -4357,
+      "ticks": 4407,
+      "sha256": "cd8d5d53fffc710dd7b5b8cb9006b730f61ea0dcb394441b53b774c5d54ba40d"
+    },
+    {
+      "threshold": 30,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 86.86,
+      "changes": 294,
+      "reward": -4293,
+      "ticks": 4343,
+      "sha256": "859e64c2ed2d8267a493fe62ee44ee8e91ed2b4e7cc158d32d199433f59d895b"
+    },
+    {
+      "threshold": 31,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 77.1,
+      "changes": 222,
+      "reward": -3805,
+      "ticks": 3855,
+      "sha256": "db12dc77a8a1d057e883d388b03b7729ea2db10b80cca16aa18c4795b02124fd"
+    },
+    {
+      "threshold": 32,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 77.1,
+      "changes": 222,
+      "reward": -3805,
+      "ticks": 3855,
+      "sha256": "db12dc77a8a1d057e883d388b03b7729ea2db10b80cca16aa18c4795b02124fd"
+    },
+    {
+      "threshold": 33,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 77.1,
+      "changes": 222,
+      "reward": -3805,
+      "ticks": 3855,
+      "sha256": "db12dc77a8a1d057e883d388b03b7729ea2db10b80cca16aa18c4795b02124fd"
+    },
+    {
+      "threshold": 34,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 77.1,
+      "changes": 222,
+      "reward": -3805,
+      "ticks": 3855,
+      "sha256": "db12dc77a8a1d057e883d388b03b7729ea2db10b80cca16aa18c4795b02124fd"
+    },
+    {
+      "threshold": 35,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 77.1,
+      "changes": 222,
+      "reward": -3805,
+      "ticks": 3855,
+      "sha256": "db12dc77a8a1d057e883d388b03b7729ea2db10b80cca16aa18c4795b02124fd"
+    },
+    {
+      "threshold": 36,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 80.46,
+      "changes": 205,
+      "reward": -3973,
+      "ticks": 4023,
+      "sha256": "0673a2c66bb81c4164fbcc0360cf9c7871fb2bb6464f1d803e2dccc7a37d02d8"
+    },
+    {
+      "threshold": 37,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 81.98,
+      "changes": 138,
+      "reward": -4049,
+      "ticks": 4099,
+      "sha256": "3cec6b7a5f9ac66de135e50ca242855f9ca23307ae1bac301ccee06e8684ef1b"
+    },
+    {
+      "threshold": 38,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 81.56,
+      "changes": 123,
+      "reward": -4028,
+      "ticks": 4078,
+      "sha256": "0e3d3600a21ef06a1a07e570452eb2a51f80805056fd9c7f96181edaacc0efe5"
+    },
+    {
+      "threshold": 39,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 81.56,
+      "changes": 123,
+      "reward": -4028,
+      "ticks": 4078,
+      "sha256": "0e3d3600a21ef06a1a07e570452eb2a51f80805056fd9c7f96181edaacc0efe5"
+    },
+    {
+      "threshold": 40,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 81.56,
+      "changes": 123,
+      "reward": -4028,
+      "ticks": 4078,
+      "sha256": "0e3d3600a21ef06a1a07e570452eb2a51f80805056fd9c7f96181edaacc0efe5"
+    },
+    {
+      "threshold": 41,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 81.56,
+      "changes": 123,
+      "reward": -4028,
+      "ticks": 4078,
+      "sha256": "0e3d3600a21ef06a1a07e570452eb2a51f80805056fd9c7f96181edaacc0efe5"
+    },
+    {
+      "threshold": 42,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 81.56,
+      "changes": 123,
+      "reward": -4028,
+      "ticks": 4078,
+      "sha256": "0e3d3600a21ef06a1a07e570452eb2a51f80805056fd9c7f96181edaacc0efe5"
+    },
+    {
+      "threshold": 43,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 86.98,
+      "changes": 143,
+      "reward": -4300,
+      "ticks": 4349,
+      "sha256": "6aa285440828a23da18245e1b006316a98ba0fbdcb8863236d8362b18f4ed753"
+    },
+    {
+      "threshold": 44,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 88.38,
+      "changes": 132,
+      "reward": -4370,
+      "ticks": 4419,
+      "sha256": "a5aee3e54eb03c43e9ec8abe1466289ed3b47ed09957b41df1198c5ad772d775"
+    },
+    {
+      "threshold": 45,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 88.38,
+      "changes": 132,
+      "reward": -4370,
+      "ticks": 4419,
+      "sha256": "a5aee3e54eb03c43e9ec8abe1466289ed3b47ed09957b41df1198c5ad772d775"
+    },
+    {
+      "threshold": 46,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 88.38,
+      "changes": 132,
+      "reward": -4370,
+      "ticks": 4419,
+      "sha256": "a5aee3e54eb03c43e9ec8abe1466289ed3b47ed09957b41df1198c5ad772d775"
+    },
+    {
+      "threshold": 47,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 88.38,
+      "changes": 132,
+      "reward": -4370,
+      "ticks": 4419,
+      "sha256": "a5aee3e54eb03c43e9ec8abe1466289ed3b47ed09957b41df1198c5ad772d775"
+    },
+    {
+      "threshold": 48,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 88.38,
+      "changes": 132,
+      "reward": -4370,
+      "ticks": 4419,
+      "sha256": "a5aee3e54eb03c43e9ec8abe1466289ed3b47ed09957b41df1198c5ad772d775"
+    },
+    {
+      "threshold": 49,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 88.38,
+      "changes": 132,
+      "reward": -4370,
+      "ticks": 4419,
+      "sha256": "a5aee3e54eb03c43e9ec8abe1466289ed3b47ed09957b41df1198c5ad772d775"
+    },
+    {
+      "threshold": 50,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 88.38,
+      "changes": 132,
+      "reward": -4370,
+      "ticks": 4419,
+      "sha256": "a5aee3e54eb03c43e9ec8abe1466289ed3b47ed09957b41df1198c5ad772d775"
+    },
+    {
+      "threshold": 51,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 94.54,
+      "changes": 136,
+      "reward": -4678,
+      "ticks": 4727,
+      "sha256": "1cd714da428aaaac0d285a87975d02694c2bc4c9cfead9b29ebf1ff1899bf8cc"
+    },
+    {
+      "threshold": 53,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 95.46,
+      "changes": 136,
+      "reward": -4724,
+      "ticks": 4773,
+      "sha256": "6e5b7e0b17fc3cf8562764df0e656550842647292a6e559df648065e29459302"
+    },
+    {
+      "threshold": 54,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 95.46,
+      "changes": 136,
+      "reward": -4724,
+      "ticks": 4773,
+      "sha256": "6e5b7e0b17fc3cf8562764df0e656550842647292a6e559df648065e29459302"
+    },
+    {
+      "threshold": 55,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 95.46,
+      "changes": 136,
+      "reward": -4724,
+      "ticks": 4773,
+      "sha256": "6e5b7e0b17fc3cf8562764df0e656550842647292a6e559df648065e29459302"
+    },
+    {
+      "threshold": 56,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 95.46,
+      "changes": 136,
+      "reward": -4724,
+      "ticks": 4773,
+      "sha256": "6e5b7e0b17fc3cf8562764df0e656550842647292a6e559df648065e29459302"
+    },
+    {
+      "threshold": 57,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 95.46,
+      "changes": 136,
+      "reward": -4724,
+      "ticks": 4773,
+      "sha256": "6e5b7e0b17fc3cf8562764df0e656550842647292a6e559df648065e29459302"
+    },
+    {
+      "threshold": 58,
+      "motor": 1.1,
+      "reached": 49,
+      "mean_steps": 95.46,
+      "changes": 136,
+      "reward": -4724,
+      "ticks": 4773,
+      "sha256": "6e5b7e0b17fc3cf8562764df0e656550842647292a6e559df648065e29459302"
+    },
+    {
+      "threshold": 59,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 87.78,
+      "changes": 112,
+      "reward": -4339,
+      "ticks": 4389,
+      "sha256": "126b34c423dc1361d3d5912f69bfe9865852ffe077d3044664a8b5a66336bbf7"
+    },
+    {
+      "threshold": 60,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 89.14,
+      "changes": 108,
+      "reward": -4407,
+      "ticks": 4457,
+      "sha256": "d8d901bd4ea20fd3cba710547eb921e389c3f0a58461e4ba6a67207308c997ee"
+    },
+    {
+      "threshold": 61,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 93.6,
+      "changes": 95,
+      "reward": -4630,
+      "ticks": 4680,
+      "sha256": "49dc1cae7f3c866be744133ba05c7acedecffd6909503cc5d480a39cf0f111ac"
+    },
+    {
+      "threshold": 62,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 93.26,
+      "changes": 87,
+      "reward": -4613,
+      "ticks": 4663,
+      "sha256": "992238381860976a73d0c26257eba3045e391cfaa300b75b4b68da25693e6c6d"
+    },
+    {
+      "threshold": 63,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 93.26,
+      "changes": 87,
+      "reward": -4613,
+      "ticks": 4663,
+      "sha256": "992238381860976a73d0c26257eba3045e391cfaa300b75b4b68da25693e6c6d"
+    },
+    {
+      "threshold": 64,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 93.26,
+      "changes": 87,
+      "reward": -4613,
+      "ticks": 4663,
+      "sha256": "992238381860976a73d0c26257eba3045e391cfaa300b75b4b68da25693e6c6d"
+    },
+    {
+      "threshold": 65,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 95.64,
+      "changes": 94,
+      "reward": -4732,
+      "ticks": 4782,
+      "sha256": "de42294d168cc90ab4271c0b180bef977cbdb344791de08bb276b7d60dd15b48"
+    },
+    {
+      "threshold": 66,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 95.54,
+      "changes": 92,
+      "reward": -4727,
+      "ticks": 4777,
+      "sha256": "bc185e3108b7ed152ae62183eb6e17ed8f962c7dc2bc1f407201da8d65138722"
+    },
+    {
+      "threshold": 67,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 94.44,
+      "changes": 82,
+      "reward": -4672,
+      "ticks": 4722,
+      "sha256": "06fdc83c09b1c30afd8054ecb996a2e738f0abfcea7677b5f35e35e220ab94b0"
+    },
+    {
+      "threshold": 68,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 94.84,
+      "changes": 85,
+      "reward": -4692,
+      "ticks": 4742,
+      "sha256": "76e1073cdd1f5d3dd2be36ff0d60cc5bcc374bbd272f22a3b3d5210cd8d720b5"
+    },
+    {
+      "threshold": 69,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 95.26,
+      "changes": 77,
+      "reward": -4713,
+      "ticks": 4763,
+      "sha256": "01c8f1e9f5dd2827d293bbbc9677624947b7d26f1ef16000a6d08882a27ae037"
+    },
+    {
+      "threshold": 70,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 95.1,
+      "changes": 73,
+      "reward": -4705,
+      "ticks": 4755,
+      "sha256": "e15c089d7b91a37fe318ef91e9bad468788fa90e03f170ed9454e1e965776b1a"
+    },
+    {
+      "threshold": 71,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 95.1,
+      "changes": 73,
+      "reward": -4705,
+      "ticks": 4755,
+      "sha256": "e15c089d7b91a37fe318ef91e9bad468788fa90e03f170ed9454e1e965776b1a"
+    },
+    {
+      "threshold": 72,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 95.1,
+      "changes": 73,
+      "reward": -4705,
+      "ticks": 4755,
+      "sha256": "e15c089d7b91a37fe318ef91e9bad468788fa90e03f170ed9454e1e965776b1a"
+    },
+    {
+      "threshold": 73,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 95.22,
+      "changes": 72,
+      "reward": -4711,
+      "ticks": 4761,
+      "sha256": "8bb72932ff93be5971de6a42449955e0dff0a31eb706657966954764d9ff2c83"
+    },
+    {
+      "threshold": 74,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 95.22,
+      "changes": 72,
+      "reward": -4711,
+      "ticks": 4761,
+      "sha256": "a797c9da76838658a98d5beea852920a8ce185df14baa91ce595d1a3a207a2f5"
+    },
+    {
+      "threshold": 75,
+      "motor": 1.1,
+      "reached": 50,
+      "mean_steps": 95.22,
+      "changes": 70,
+      "reward": -4711,
+      "ticks": 4761,
+      "sha256": "2b8a67678f496489ba9bdb6f5bf5ada691877786efeec7ca1739dca6032f8424"
+    }
+  ],
+  "examples": {
+    "1-52": [
+      {
+        "seed": 1000,
+        "steps": 65,
+        "flips": [
+          58,
+          64
+        ],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000000020202020202"
+      },
+      {
+        "seed": 1001,
+        "steps": 90,
+        "flips": [
+          58,
+          67
+        ],
+        "score": -89,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202020200000000000000000002020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1002,
+        "steps": 63,
+        "flips": [
+          57
+        ],
+        "score": -62,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202"
+      },
+      {
+        "seed": 1003,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1004,
+        "steps": 105,
+        "flips": [
+          67,
+          104
+        ],
+        "score": -104,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000020202020202020202020200000000000000000000000000000000000000000000000000000000000000000000000002"
+      },
+      {
+        "seed": 1005,
+        "steps": 73,
+        "flips": [
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1006,
+        "steps": 73,
+        "flips": [
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1007,
+        "steps": 72,
+        "flips": [
+          57
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1008,
+        "steps": 73,
+        "flips": [
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1009,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1010,
+        "steps": 72,
+        "flips": [
+          57
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1011,
+        "steps": 74,
+        "flips": [
+          73
+        ],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202000000000000000000"
+      },
+      {
+        "seed": 1012,
+        "steps": 64,
+        "flips": [
+          58
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020000000000"
+      },
+      {
+        "seed": 1013,
+        "steps": 73,
+        "flips": [
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020000000000000202020202020202"
+      },
+      {
+        "seed": 1014,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1015,
+        "steps": 65,
+        "flips": [
+          58,
+          64
+        ],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000000020202020202"
+      },
+      {
+        "seed": 1016,
+        "steps": 73,
+        "flips": [
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1017,
+        "steps": 75,
+        "flips": [
+          67
+        ],
+        "score": -74,
+        "terminal": 1,
+        "actions": "020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000000000000002020202000000"
+      },
+      {
+        "seed": 1018,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1019,
+        "steps": 72,
+        "flips": [
+          57
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1020,
+        "steps": 90,
+        "flips": [
+          58,
+          67
+        ],
+        "score": -89,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202020200000000000000000002020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1021,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1022,
+        "steps": 65,
+        "flips": [
+          58
+        ],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000000020202020202"
+      },
+      {
+        "seed": 1023,
+        "steps": 65,
+        "flips": [
+          64
+        ],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1024,
+        "steps": 75,
+        "flips": [
+          58,
+          67,
+          71
+        ],
+        "score": -74,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202020200000000000000000002020202000000"
+      },
+      {
+        "seed": 1025,
+        "steps": 72,
+        "flips": [
+          57
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020000000000000202020202020202"
+      },
+      {
+        "seed": 1026,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202000000000000000000"
+      },
+      {
+        "seed": 1027,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1028,
+        "steps": 73,
+        "flips": [
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020000000000000202020202020202"
+      },
+      {
+        "seed": 1029,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1030,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1031,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1032,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000020202020202020202"
+      },
+      {
+        "seed": 1033,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1034,
+        "steps": 72,
+        "flips": [
+          57
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020000000000000202020202020202"
+      },
+      {
+        "seed": 1035,
+        "steps": 73,
+        "flips": [
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020000000000000202020202020202"
+      },
+      {
+        "seed": 1036,
+        "steps": 73,
+        "flips": [
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1037,
+        "steps": 72,
+        "flips": [
+          57
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202000000000000000000"
+      },
+      {
+        "seed": 1038,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1039,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1040,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1041,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000020202020202020202"
+      },
+      {
+        "seed": 1042,
+        "steps": 64,
+        "flips": [
+          58
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020000000000"
+      },
+      {
+        "seed": 1043,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1044,
+        "steps": 72,
+        "flips": [
+          58
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202000000000000000202020202020200000000000000000002020202020200000000000000"
+      },
+      {
+        "seed": 1045,
+        "steps": 72,
+        "flips": [
+          58
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202020200000000000002020202020202"
+      },
+      {
+        "seed": 1046,
+        "steps": 72,
+        "flips": [
+          57
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1047,
+        "steps": 64,
+        "flips": [
+          58
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020000000000"
+      },
+      {
+        "seed": 1048,
+        "steps": 73,
+        "flips": [
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020000000000000202020202020202"
+      },
+      {
+        "seed": 1049,
+        "steps": 63,
+        "flips": [
+          57
+        ],
+        "score": -62,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000000202020202"
+      }
+    ],
+    "1-None": [
+      {
+        "seed": 1000,
+        "steps": 89,
+        "flips": [],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202020200000000020202020202020202000000020202020202"
+      },
+      {
+        "seed": 1001,
+        "steps": 85,
+        "flips": [],
+        "score": -84,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000000002020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1002,
+        "steps": 85,
+        "flips": [],
+        "score": -84,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202020200000000000202020202020202020202000000"
+      },
+      {
+        "seed": 1003,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1004,
+        "steps": 97,
+        "flips": [],
+        "score": -96,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202020202000000000000000000000000000000000000000000000000000000000202"
+      },
+      {
+        "seed": 1005,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1006,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1007,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1008,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1009,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1010,
+        "steps": 80,
+        "flips": [],
+        "score": -79,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000020202020202000000000000000202020202020200000000000000000202020202020202020000000002020202020202020200"
+      },
+      {
+        "seed": 1011,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202000000000000000002"
+      },
+      {
+        "seed": 1012,
+        "steps": 103,
+        "flips": [],
+        "score": -102,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000000002020202020202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1013,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1014,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1015,
+        "steps": 81,
+        "flips": [],
+        "score": -80,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202000000000000000202020202020200000000000000000202020202020202020000000002020202020202020200"
+      },
+      {
+        "seed": 1016,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1017,
+        "steps": 100,
+        "flips": [],
+        "score": -99,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000000000020202020000000000000000000002020202020000000002020000000000000002"
+      },
+      {
+        "seed": 1018,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1019,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1020,
+        "steps": 85,
+        "flips": [],
+        "score": -84,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000000002020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1021,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1022,
+        "steps": 76,
+        "flips": [],
+        "score": -75,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000000020202020202020202000000000002020202"
+      },
+      {
+        "seed": 1023,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000002"
+      },
+      {
+        "seed": 1024,
+        "steps": 88,
+        "flips": [],
+        "score": -87,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000000002020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1025,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1026,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202000000000000000000"
+      },
+      {
+        "seed": 1027,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1028,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1029,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1030,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1031,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1032,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000020202020202020202"
+      },
+      {
+        "seed": 1033,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1034,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1035,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000"
+      },
+      {
+        "seed": 1036,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1037,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1038,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1039,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1040,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1041,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000020202020202020202"
+      },
+      {
+        "seed": 1042,
+        "steps": 96,
+        "flips": [],
+        "score": -95,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202020000000000000000000202020202000000000000000000020202020202020000020202000000"
+      },
+      {
+        "seed": 1043,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1044,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1045,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1046,
+        "steps": 64,
+        "flips": [],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1047,
+        "steps": 100,
+        "flips": [],
+        "score": -99,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000000000020202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1048,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1049,
+        "steps": 85,
+        "flips": [],
+        "score": -84,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000002020202020202020200000000000002020202020202020202000000"
+      }
+    ],
+    "1-21": [
+      {
+        "seed": 1000,
+        "steps": 93,
+        "flips": [
+          36,
+          43,
+          50,
+          59,
+          76,
+          92
+        ],
+        "score": -92,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000020202020202000000000000000000000002020202020200000000000000000200"
+      },
+      {
+        "seed": 1001,
+        "steps": 80,
+        "flips": [
+          36,
+          43,
+          50,
+          59,
+          68,
+          69
+        ],
+        "score": -79,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202020000000000000002000002020202020202020202"
+      },
+      {
+        "seed": 1002,
+        "steps": 77,
+        "flips": [
+          29,
+          35,
+          42,
+          43,
+          50,
+          58,
+          76
+        ],
+        "score": -76,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000000202020202020000000000000000020202020202020000000000000000020202020202000000000000000000000200"
+      },
+      {
+        "seed": 1003,
+        "steps": 100,
+        "flips": [
+          23,
+          29,
+          36,
+          42,
+          43,
+          50,
+          58,
+          66,
+          67
+        ],
+        "score": -99,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020200000000000000000202020202020202020000000000000000000000000000000000000000000000000000000000000002"
+      },
+      {
+        "seed": 1004,
+        "steps": 73,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020200000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1005,
+        "steps": 71,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          51,
+          60
+        ],
+        "score": -70,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020200000000000000000002020202020202020202"
+      },
+      {
+        "seed": 1006,
+        "steps": 104,
+        "flips": [
+          30,
+          36,
+          43,
+          50,
+          59,
+          67,
+          68
+        ],
+        "score": -103,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000000000202020202020202020000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1007,
+        "steps": 78,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          59,
+          68
+        ],
+        "score": -77,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000000000020202020202000002000000000000000000"
+      },
+      {
+        "seed": 1008,
+        "steps": 155,
+        "flips": [
+          30,
+          36,
+          37,
+          43,
+          44,
+          51,
+          59,
+          60,
+          88,
+          90,
+          102,
+          139,
+          141,
+          142
+        ],
+        "score": -154,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020200000000000000000002020202020202020202020202020202000000000000000000000000020000000000000000000200000002000000000000000200000202000000000000000200000202000002000000000200000200000000000000000000020000020200"
+      },
+      {
+        "seed": 1009,
+        "steps": 64,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          58
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020200000000000000000202020202"
+      },
+      {
+        "seed": 1010,
+        "steps": 72,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          58,
+          59,
+          66
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000000000020202020202020000000000"
+      },
+      {
+        "seed": 1011,
+        "steps": 65,
+        "flips": [
+          30,
+          36,
+          43,
+          59
+        ],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000000000202020202"
+      },
+      {
+        "seed": 1012,
+        "steps": 89,
+        "flips": [
+          36,
+          43,
+          50,
+          58,
+          59,
+          66,
+          75,
+          76
+        ],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202020000000000000002020202020202020202000000000000000000000000"
+      },
+      {
+        "seed": 1013,
+        "steps": 79,
+        "flips": [
+          30,
+          36,
+          43,
+          44,
+          51,
+          60
+        ],
+        "score": -78,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020202000000000000020202020202020200000000000000020202020202020202000000000000000000000000000000000202"
+      },
+      {
+        "seed": 1014,
+        "steps": 65,
+        "flips": [
+          36,
+          43,
+          50,
+          58,
+          59
+        ],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202020000000000"
+      },
+      {
+        "seed": 1015,
+        "steps": 100,
+        "flips": [
+          36,
+          43,
+          50,
+          59,
+          78,
+          79,
+          80,
+          81,
+          85,
+          94
+        ],
+        "score": -99,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000002020202020200000000000000000000020200000000000000000200000000000002000000000202"
+      },
+      {
+        "seed": 1016,
+        "steps": 78,
+        "flips": [
+          30,
+          36,
+          43,
+          44,
+          51,
+          59,
+          60
+        ],
+        "score": -77,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000000202020202020000000000000000020202020202020000000000000000000202020202020000000000000000000000"
+      },
+      {
+        "seed": 1017,
+        "steps": 73,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          58
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000002020202020202020000000000000202020202020202"
+      },
+      {
+        "seed": 1018,
+        "steps": 91,
+        "flips": [
+          36,
+          43,
+          50,
+          59,
+          67,
+          68,
+          89
+        ],
+        "score": -90,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000002020202020202020200000000000000000002020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1019,
+        "steps": 77,
+        "flips": [
+          23,
+          29,
+          36,
+          42,
+          43,
+          50,
+          58,
+          59,
+          66,
+          67
+        ],
+        "score": -76,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202020000000000000202020202020200000000000000020202020202020000000000000000000202020202020202000000000000000000"
+      },
+      {
+        "seed": 1020,
+        "steps": 77,
+        "flips": [
+          36,
+          43,
+          50,
+          59
+        ],
+        "score": -76,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202020000000000000202020202020202020202"
+      },
+      {
+        "seed": 1021,
+        "steps": 89,
+        "flips": [
+          29,
+          35,
+          42,
+          49,
+          57,
+          58,
+          66
+        ],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000000202020202020000000000000002020202020202000000000000000000020202020202020200000000000000000000000000000000000000000202"
+      },
+      {
+        "seed": 1022,
+        "steps": 91,
+        "flips": [
+          30,
+          36,
+          37,
+          44,
+          51,
+          59,
+          60,
+          87,
+          88
+        ],
+        "score": -90,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000000020202020202020000000000000002020202020202000000000000000000020202020202020202020202020202020000000000000000000000000202"
+      },
+      {
+        "seed": 1023,
+        "steps": 90,
+        "flips": [
+          36,
+          43,
+          50,
+          58,
+          67,
+          88
+        ],
+        "score": -89,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000000202020202020200000000000000020202020202020200000000000000000002020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1024,
+        "steps": 78,
+        "flips": [
+          36,
+          43,
+          50,
+          59,
+          77
+        ],
+        "score": -77,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000000202020202020200000000000000020202020202020202000000000000020202020202020202000002"
+      },
+      {
+        "seed": 1025,
+        "steps": 77,
+        "flips": [
+          23,
+          29,
+          36,
+          42,
+          43,
+          50,
+          58,
+          59,
+          66,
+          67
+        ],
+        "score": -76,
+        "terminal": 1,
+        "actions": "0202020202000000000000020202020202000000000000000202020202020000000000000002020202020202000000000000000202020202020202020000000000000000020202020202020202"
+      },
+      {
+        "seed": 1026,
+        "steps": 74,
+        "flips": [
+          24,
+          30,
+          36,
+          43
+        ],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020200000000000002020202020200000000000000020202020202020000000000000000020202020202020000000000000000"
+      },
+      {
+        "seed": 1027,
+        "steps": 89,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          59,
+          66,
+          78,
+          79
+        ],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202020000000000000202020202020200000000000000020202020202020000000000000000000202020202020200000000000000000000000202000000000000000000"
+      },
+      {
+        "seed": 1028,
+        "steps": 94,
+        "flips": [
+          30,
+          36,
+          43,
+          44,
+          51,
+          59,
+          60,
+          88,
+          92
+        ],
+        "score": -93,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020202000000000000020202020202020200000000000000020202020202020202000000000000000000000000000000000202020202020202020202020000000202"
+      },
+      {
+        "seed": 1029,
+        "steps": 100,
+        "flips": [
+          23,
+          29,
+          36,
+          42,
+          43,
+          50,
+          58,
+          66,
+          67,
+          99
+        ],
+        "score": -99,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000002020202020202020000000000000000000202020202020202020202020202020202020202020202020202020202020200"
+      },
+      {
+        "seed": 1030,
+        "steps": 75,
+        "flips": [
+          23,
+          29,
+          36,
+          42,
+          43,
+          50,
+          58,
+          67
+        ],
+        "score": -74,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000000002020202020202020200000000020202"
+      },
+      {
+        "seed": 1031,
+        "steps": 73,
+        "flips": [
+          23,
+          29,
+          35,
+          42,
+          49,
+          57
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000000202020202020202"
+      },
+      {
+        "seed": 1032,
+        "steps": 74,
+        "flips": [
+          24,
+          30,
+          43,
+          44,
+          59
+        ],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000002020202020200000000000002020202020202020000000000000202020202020202020000000000000202020202020202"
+      },
+      {
+        "seed": 1033,
+        "steps": 73,
+        "flips": [
+          23,
+          29,
+          42,
+          57
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000000202020202020202"
+      },
+      {
+        "seed": 1034,
+        "steps": 70,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          59
+        ],
+        "score": -69,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000002020202020202020200000000000000000000"
+      },
+      {
+        "seed": 1035,
+        "steps": 95,
+        "flips": [
+          36,
+          43,
+          50,
+          59,
+          66,
+          67,
+          75,
+          77,
+          78,
+          79,
+          80,
+          84,
+          85
+        ],
+        "score": -94,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202020000000000000000020202020202020200020202020202020202000202020202020202"
+      },
+      {
+        "seed": 1036,
+        "steps": 79,
+        "flips": [
+          36,
+          43,
+          50,
+          59,
+          78
+        ],
+        "score": -78,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000002020202020200000000000000000000020200"
+      },
+      {
+        "seed": 1037,
+        "steps": 95,
+        "flips": [
+          23,
+          29,
+          36,
+          42,
+          43,
+          50,
+          58,
+          59,
+          66,
+          67
+        ],
+        "score": -94,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202020000000000000202020202020200000000000000020202020202020000000000000000000202020202020202000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1038,
+        "steps": 73,
+        "flips": [
+          23,
+          29,
+          35,
+          42,
+          49,
+          57
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020200000000000002020202020200000000000000020202020202020000000000000000020202020202020000000000000000"
+      },
+      {
+        "seed": 1039,
+        "steps": 99,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          58,
+          59,
+          66,
+          78,
+          80,
+          81,
+          91,
+          92,
+          95
+        ],
+        "score": -98,
+        "terminal": 1,
+        "actions": "020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000020202020202020202000000000000000202020202020202020000020002020202020202020202020202020202000002"
+      },
+      {
+        "seed": 1040,
+        "steps": 64,
+        "flips": [
+          23,
+          29,
+          36,
+          42,
+          43,
+          50,
+          58
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000002020202020202020000000000"
+      },
+      {
+        "seed": 1041,
+        "steps": 79,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          51,
+          59,
+          60,
+          67,
+          68
+        ],
+        "score": -78,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000020202020202020202000000000000000002020202020202000002"
+      },
+      {
+        "seed": 1042,
+        "steps": 95,
+        "flips": [
+          36,
+          43,
+          50,
+          59,
+          76,
+          81,
+          89,
+          92
+        ],
+        "score": -94,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202020000000000000202020202020202020202000000000202020202020200020202020000"
+      },
+      {
+        "seed": 1043,
+        "steps": 64,
+        "flips": [
+          23,
+          29,
+          36,
+          42,
+          43,
+          50,
+          58
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020200000000000000000202020202"
+      },
+      {
+        "seed": 1044,
+        "steps": 91,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          51,
+          60,
+          88
+        ],
+        "score": -90,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000000000020202020202020202020202020202020000000000000002000000000202"
+      },
+      {
+        "seed": 1045,
+        "steps": 85,
+        "flips": [
+          30,
+          36,
+          43,
+          44,
+          51,
+          60
+        ],
+        "score": -84,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020202000000000000020202020202020200000000000000020202020202020202000000000000000000000000000000020202020202020202"
+      },
+      {
+        "seed": 1046,
+        "steps": 79,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          59,
+          68,
+          78
+        ],
+        "score": -78,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020200000000000000000002020202020200000200000000000000000200"
+      },
+      {
+        "seed": 1047,
+        "steps": 78,
+        "flips": [
+          36,
+          43,
+          50,
+          59,
+          77
+        ],
+        "score": -77,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000000202020202020200000000000000020202020202020202000000000000020202020202020202020002"
+      },
+      {
+        "seed": 1048,
+        "steps": 79,
+        "flips": [
+          30,
+          36,
+          43,
+          44,
+          51,
+          60,
+          76
+        ],
+        "score": -78,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020202000000000000020202020202020200000000000000020202020202020202000000000000000000000000000000020202"
+      },
+      {
+        "seed": 1049,
+        "steps": 72,
+        "flips": [
+          23,
+          29,
+          36,
+          42,
+          43,
+          50,
+          58,
+          59,
+          66
+        ],
+        "score": -71,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000000000020202020202020000000000"
+      }
+    ],
+    "1.1-52": [
+      {
+        "seed": 1000,
+        "steps": 94,
+        "flips": [
+          60,
+          93
+        ],
+        "score": -93,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000000020202020202020202020202020202020202020202020202020202020202020200"
+      },
+      {
+        "seed": 1001,
+        "steps": 89,
+        "flips": [
+          61,
+          65,
+          82,
+          85
+        ],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020202000000000202020202020202000000000000000200000000020202"
+      },
+      {
+        "seed": 1002,
+        "steps": 81,
+        "flips": [
+          59
+        ],
+        "score": -80,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000000020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1003,
+        "steps": 64,
+        "flips": [
+          58,
+          59
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000002020202"
+      },
+      {
+        "seed": 1004,
+        "steps": 109,
+        "flips": [
+          60,
+          107,
+          108
+        ],
+        "score": -108,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020000000000000000000000020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1005,
+        "steps": 85,
+        "flips": [
+          61
+        ],
+        "score": -84,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000000000202020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1006,
+        "steps": 131,
+        "flips": [
+          60,
+          61,
+          68,
+          74,
+          85,
+          100,
+          111,
+          114,
+          123,
+          124,
+          127,
+          130
+        ],
+        "score": -130,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000000020202020202020000000000020202020202020002020202000000000000000000000000000002020202020202020202000202020200020202020202020202020202000002"
+      },
+      {
+        "seed": 1007,
+        "steps": 82,
+        "flips": [
+          60,
+          80
+        ],
+        "score": -81,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020000000000000000000000020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1008,
+        "steps": 84,
+        "flips": [
+          61
+        ],
+        "score": -83,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000000002020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1009,
+        "steps": 82,
+        "flips": [
+          60,
+          80
+        ],
+        "score": -81,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020000000000000000000000020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1010,
+        "steps": 87,
+        "flips": [
+          59
+        ],
+        "score": -86,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000000020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1011,
+        "steps": 99,
+        "flips": [
+          60,
+          98
+        ],
+        "score": -98,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202000000000000000202020202020202000000000000000000000202020202020200000000000000000000000000000000000000000000000000000000000002"
+      },
+      {
+        "seed": 1012,
+        "steps": 79,
+        "flips": [
+          59,
+          60,
+          67
+        ],
+        "score": -78,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202020202000000000000000202020202020202020202"
+      },
+      {
+        "seed": 1013,
+        "steps": 94,
+        "flips": [
+          60,
+          61,
+          92
+        ],
+        "score": -93,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000002020202020202020202020000000000000000000000000000000000000000000000000000000000000202"
+      },
+      {
+        "seed": 1014,
+        "steps": 76,
+        "flips": [
+          59
+        ],
+        "score": -75,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000002020202020202020200000000000000020202020202020202"
+      },
+      {
+        "seed": 1015,
+        "steps": 143,
+        "flips": [
+          60,
+          126,
+          140
+        ],
+        "score": -142,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000002020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020000000200000000000000000200000200"
+      },
+      {
+        "seed": 1016,
+        "steps": 70,
+        "flips": [
+          60
+        ],
+        "score": -69,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000000020202020202020202"
+      },
+      {
+        "seed": 1017,
+        "steps": 86,
+        "flips": [
+          60,
+          63,
+          72,
+          75
+        ],
+        "score": -85,
+        "terminal": 1,
+        "actions": "0202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020200000200000202020202020202000202020200000202020202020202"
+      },
+      {
+        "seed": 1018,
+        "steps": 75,
+        "flips": [
+          60
+        ],
+        "score": -74,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020202020000000000020202020202020202"
+      },
+      {
+        "seed": 1019,
+        "steps": 89,
+        "flips": [
+          60
+        ],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000002020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1020,
+        "steps": 88,
+        "flips": [
+          65,
+          85
+        ],
+        "score": -87,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000002020202020202020202000000000002020202020202020000000000000002000000000202"
+      },
+      {
+        "seed": 1021,
+        "steps": 78,
+        "flips": [
+          59,
+          76,
+          77
+        ],
+        "score": -77,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000000020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1022,
+        "steps": 58,
+        "flips": [],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000"
+      },
+      {
+        "seed": 1023,
+        "steps": 65,
+        "flips": [
+          59
+        ],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020000000000"
+      },
+      {
+        "seed": 1024,
+        "steps": 85,
+        "flips": [
+          60,
+          83
+        ],
+        "score": -84,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000002020202020202020202000000000000000000000000000000000000000000000202"
+      },
+      {
+        "seed": 1025,
+        "steps": 91,
+        "flips": [
+          59
+        ],
+        "score": -90,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202020200000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1026,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000202020202020200000000000000"
+      },
+      {
+        "seed": 1027,
+        "steps": 68,
+        "flips": [
+          60
+        ],
+        "score": -67,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000000002020202000000"
+      },
+      {
+        "seed": 1028,
+        "steps": 89,
+        "flips": [
+          60
+        ],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020200000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1029,
+        "steps": 77,
+        "flips": [
+          59,
+          75,
+          76
+        ],
+        "score": -76,
+        "terminal": 1,
+        "actions": "0202020202000000000000020202020202000000000000020202020202000000000000000202020202020000000000000000020202020202020202020000000000000000000000000000000202"
+      },
+      {
+        "seed": 1030,
+        "steps": 73,
+        "flips": [
+          58,
+          59,
+          67
+        ],
+        "score": -72,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000002020202020202020000000000"
+      },
+      {
+        "seed": 1031,
+        "steps": 64,
+        "flips": [
+          58
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020000000000"
+      },
+      {
+        "seed": 1032,
+        "steps": 98,
+        "flips": [
+          61,
+          97
+        ],
+        "score": -97,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020202000000000000000202020202020202020202000000000000000000000000000000000000000000000000000000000000000000000002"
+      },
+      {
+        "seed": 1033,
+        "steps": 500,
+        "flips": [
+          58,
+          60,
+          61,
+          62,
+          74,
+          85,
+          86,
+          90,
+          113,
+          125,
+          151,
+          152,
+          160,
+          172,
+          177,
+          207,
+          219,
+          222,
+          279,
+          281,
+          282,
+          292,
+          293,
+          326,
+          393,
+          450,
+          462,
+          465,
+          467,
+          468,
+          490
+        ],
+        "score": -500,
+        "terminal": 0,
+        "actions": "0202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020202000202020202020200020202020202020002020200020202020202020202000202020202020202020002020200020202020200020200020202000202000202000202020002020002020002020002020200020200020200020200020202020202020202020202020200020200020200020202020202020202020002020002020002020202020202000202000202000202020200020200020200020202020202020202020202020002020202000202000202000202020200020200020200020200020202020002020002020002020202000200020200020200020202020202020202020202000202000202020202000202020202020200020200020200020202020002020002020002020202020202000202000202000202020202020200020200020200020202020002020002020002020202000202000202000202000202020200020200020200020200020202020202020002020002020202020202000202000202000202020200020200020200020202020002020002020002020002020002020002020002020202020002020002020002020202020202020202020202020202000202000202000202000202020202020200020200020202"
+      },
+      {
+        "seed": 1034,
+        "steps": 139,
+        "flips": [
+          59
+        ],
+        "score": -138,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1035,
+        "steps": 90,
+        "flips": [
+          60,
+          70,
+          73,
+          84,
+          85
+        ],
+        "score": -89,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020202020000000000000002020002020000000000000000020000000002020000"
+      },
+      {
+        "seed": 1036,
+        "steps": 89,
+        "flips": [
+          60,
+          61
+        ],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000000020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1037,
+        "steps": 69,
+        "flips": [
+          59
+        ],
+        "score": -68,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000000020202020202020202"
+      },
+      {
+        "seed": 1038,
+        "steps": 64,
+        "flips": [
+          58,
+          59
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000002020202"
+      },
+      {
+        "seed": 1039,
+        "steps": 68,
+        "flips": [
+          60,
+          64
+        ],
+        "score": -67,
+        "terminal": 1,
+        "actions": "0202020202000000000000020202020202000000000000020202020202000000000000000202020202020200000000000000020202020202020202020200000000020202"
+      },
+      {
+        "seed": 1040,
+        "steps": 100,
+        "flips": [
+          58,
+          77,
+          87,
+          90
+        ],
+        "score": -99,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020000000000000202020202020202020000000202020202020200020202000002020202020202020200"
+      },
+      {
+        "seed": 1041,
+        "steps": 66,
+        "flips": [
+          60
+        ],
+        "score": -65,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020202020000000000"
+      },
+      {
+        "seed": 1042,
+        "steps": 179,
+        "flips": [
+          60
+        ],
+        "score": -178,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1043,
+        "steps": 64,
+        "flips": [
+          58
+        ],
+        "score": -63,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000202020202"
+      },
+      {
+        "seed": 1044,
+        "steps": 69,
+        "flips": [
+          61
+        ],
+        "score": -68,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000000002020202000000"
+      },
+      {
+        "seed": 1045,
+        "steps": 87,
+        "flips": [
+          60,
+          61,
+          68,
+          70,
+          71,
+          72,
+          73,
+          77,
+          86
+        ],
+        "score": -86,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020202020200000000000000020000000000000000020000000000000000"
+      },
+      {
+        "seed": 1046,
+        "steps": 148,
+        "flips": [
+          59
+        ],
+        "score": -147,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020000000000000000000002020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1047,
+        "steps": 84,
+        "flips": [
+          60
+        ],
+        "score": -83,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020202020000000000000000000000000000000000000000000002"
+      },
+      {
+        "seed": 1048,
+        "steps": 70,
+        "flips": [
+          60,
+          61
+        ],
+        "score": -69,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000002020202020202020202020000000000000000"
+      },
+      {
+        "seed": 1049,
+        "steps": 80,
+        "flips": [
+          59
+        ],
+        "score": -79,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000000202020202020202020202020202020202020202"
+      }
+    ],
+    "1.1-None": [
+      {
+        "seed": 1000,
+        "steps": 110,
+        "flips": [],
+        "score": -109,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000202020202020202020202020202020202020202020202020202020202020202020202020200000000000000020200000202"
+      },
+      {
+        "seed": 1001,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020200000000020202020202020202"
+      },
+      {
+        "seed": 1002,
+        "steps": 87,
+        "flips": [],
+        "score": -86,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000002020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1003,
+        "steps": 82,
+        "flips": [],
+        "score": -81,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000020202020202020200000000000000000002020202020202"
+      },
+      {
+        "seed": 1004,
+        "steps": 93,
+        "flips": [],
+        "score": -92,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000000020202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1005,
+        "steps": 87,
+        "flips": [],
+        "score": -86,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000000202020202020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1006,
+        "steps": 70,
+        "flips": [],
+        "score": -69,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000002020202020202020000"
+      },
+      {
+        "seed": 1007,
+        "steps": 82,
+        "flips": [],
+        "score": -81,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020000000000000000000002020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1008,
+        "steps": 84,
+        "flips": [],
+        "score": -83,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000000202020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1009,
+        "steps": 83,
+        "flips": [],
+        "score": -82,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000000202020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1010,
+        "steps": 87,
+        "flips": [],
+        "score": -86,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000002020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1011,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000202020202"
+      },
+      {
+        "seed": 1012,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020202000000000000000202020202020202"
+      },
+      {
+        "seed": 1013,
+        "steps": 117,
+        "flips": [],
+        "score": -116,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1014,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202000000000000"
+      },
+      {
+        "seed": 1015,
+        "steps": 173,
+        "flips": [],
+        "score": -172,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200"
+      },
+      {
+        "seed": 1016,
+        "steps": 70,
+        "flips": [],
+        "score": -69,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000002020202020202020202"
+      },
+      {
+        "seed": 1017,
+        "steps": 93,
+        "flips": [],
+        "score": -92,
+        "terminal": 1,
+        "actions": "020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000002020202020202020000000000000002020202020202000000020202000002020202020200000202020000"
+      },
+      {
+        "seed": 1018,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020000000000"
+      },
+      {
+        "seed": 1019,
+        "steps": 82,
+        "flips": [],
+        "score": -81,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000002020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1020,
+        "steps": 83,
+        "flips": [],
+        "score": -82,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020200000000020202020202020202000000000000000002"
+      },
+      {
+        "seed": 1021,
+        "steps": 77,
+        "flips": [],
+        "score": -76,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000020202020202000000000000000202020202020202000000000000000000020202020202020202020202020202020200"
+      },
+      {
+        "seed": 1022,
+        "steps": 58,
+        "flips": [],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020200000000000002020202020202000000000000000202020202020202000000000000"
+      },
+      {
+        "seed": 1023,
+        "steps": 83,
+        "flips": [],
+        "score": -82,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202000000000000000000020202020202020202020202020202"
+      },
+      {
+        "seed": 1024,
+        "steps": 125,
+        "flips": [],
+        "score": -124,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020202020202020202000000000000"
+      },
+      {
+        "seed": 1025,
+        "steps": 258,
+        "flips": [],
+        "score": -257,
+        "terminal": 1,
+        "actions": "020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000002020202020202020200000000000000000000000000000000000000000000000000000002020202020202020200000002020202020202020002020000020202020202020002020000020202020202020002020000020200020202020002020000020200020202020202020002020000020202020202000202000002020002020202000202000202000202020202020200020200020202020202020002000002020202020202020200020002020002000202020202020200020200020200020202020202000200000200000000000002"
+      },
+      {
+        "seed": 1026,
+        "steps": 74,
+        "flips": [],
+        "score": -73,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000000202020202020200000000000000"
+      },
+      {
+        "seed": 1027,
+        "steps": 76,
+        "flips": [],
+        "score": -75,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020000000000000000000002020202000000000000000000000202"
+      },
+      {
+        "seed": 1028,
+        "steps": 85,
+        "flips": [],
+        "score": -84,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000002020202020202020200000000000000000000000000000000000000000000000202"
+      },
+      {
+        "seed": 1029,
+        "steps": 76,
+        "flips": [],
+        "score": -75,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000002020202020200000000000000000202020202020202020000000000000000000000000000000000"
+      },
+      {
+        "seed": 1030,
+        "steps": 132,
+        "flips": [],
+        "score": -131,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020200000000000002020202020200000000000000020202020202020200000000000000000202020202020202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1031,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1032,
+        "steps": 94,
+        "flips": [],
+        "score": -93,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202020000000000000002020202020202020202000000000000000000000000000000000000000000000000000000000000000002"
+      },
+      {
+        "seed": 1033,
+        "steps": 109,
+        "flips": [],
+        "score": -108,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202000000000000000202020202020200000000020202020202020002020000000202020202020002020000000000000000000000"
+      },
+      {
+        "seed": 1034,
+        "steps": 150,
+        "flips": [],
+        "score": -149,
+        "terminal": 1,
+        "actions": "020202020200000000000002020202020200000000000002020202020200000000000000020202020202020000000000000002020202020202020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1035,
+        "steps": 89,
+        "flips": [],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020000000000000002020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1036,
+        "steps": 96,
+        "flips": [],
+        "score": -95,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202000000000000000202020202020202000000000000000000020202020202020202020202020202020202020202020200000000000002000000020202"
+      },
+      {
+        "seed": 1037,
+        "steps": 77,
+        "flips": [],
+        "score": -76,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000020202020202000000000000000202020202020202000000000000000000020202020202020202020202020202020200"
+      },
+      {
+        "seed": 1038,
+        "steps": 88,
+        "flips": [],
+        "score": -87,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020000000000000002020202020202020000000000000000020202020202020200000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1039,
+        "steps": 76,
+        "flips": [],
+        "score": -75,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202020200000000020202020202020202020000"
+      },
+      {
+        "seed": 1040,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020200000000000000"
+      },
+      {
+        "seed": 1041,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020000000000"
+      },
+      {
+        "seed": 1042,
+        "steps": 132,
+        "flips": [],
+        "score": -131,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202000000000000020202020202020000000000000000020202020202020202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1043,
+        "steps": 65,
+        "flips": [],
+        "score": -64,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000020202020202000000000000000202020202020202000000000000000002020202020202"
+      },
+      {
+        "seed": 1044,
+        "steps": 69,
+        "flips": [],
+        "score": -68,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000000202020202000000"
+      },
+      {
+        "seed": 1045,
+        "steps": 70,
+        "flips": [],
+        "score": -69,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000002020202020202020200000000000000000200"
+      },
+      {
+        "seed": 1046,
+        "steps": 145,
+        "flips": [],
+        "score": -144,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020000000000000000000202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200000200000000000000020000020202020202000002020202020202000002"
+      },
+      {
+        "seed": 1047,
+        "steps": 107,
+        "flips": [],
+        "score": -106,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020000000000000202020202020200000000000000000202020202020202020000000000000000000000000000000000000000000000000000000000000202020202020202020000020200000002"
+      },
+      {
+        "seed": 1048,
+        "steps": 79,
+        "flips": [],
+        "score": -78,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020200000000000002020202020202000000000000000002020202020202020200000000000000000000000000000000000000"
+      },
+      {
+        "seed": 1049,
+        "steps": 80,
+        "flips": [],
+        "score": -79,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000000020202020202020202020202020202020202020202"
+      }
+    ],
+    "1.1-21": [
+      {
+        "seed": 1000,
+        "steps": 245,
+        "flips": [
+          30,
+          36,
+          37,
+          44,
+          52,
+          61,
+          99,
+          111,
+          123,
+          146,
+          161,
+          172,
+          198,
+          211,
+          213,
+          214,
+          227,
+          238,
+          239,
+          241,
+          243
+        ],
+        "score": -244,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020000000000000002020202020202000000000000000202020202020202000000000000000000020202020000000000000000000202020202020202020202000000020202020202020202000202020002020202020202020200020202020202020200020200020200020202020002020002020002020202000202020202000202020202020200020200020202020202020002020002020200020202020202000202000002020202020202020200020200020200020202020202020202020202020002000202020202020002020002020002020202020202020202000202"
+      },
+      {
+        "seed": 1001,
+        "steps": 70,
+        "flips": [
+          30,
+          37,
+          44,
+          52,
+          53,
+          60,
+          61
+        ],
+        "score": -69,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000002020202020202020000000000000000"
+      },
+      {
+        "seed": 1002,
+        "steps": 92,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          59,
+          60
+        ],
+        "score": -91,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202020000000000000202020202020200000000000000020202020202020000000000000000000002020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "seed": 1003,
+        "steps": 68,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          60
+        ],
+        "score": -67,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202020000000000000202020202020200000000000000020202020202020000000000000000000002020202000000"
+      },
+      {
+        "seed": 1004,
+        "steps": 58,
+        "flips": [
+          23,
+          36,
+          43
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020200000000000000"
+      },
+      {
+        "seed": 1005,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202020000000000"
+      },
+      {
+        "seed": 1006,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000"
+      },
+      {
+        "seed": 1007,
+        "steps": 81,
+        "flips": [
+          23,
+          29,
+          30,
+          36,
+          37,
+          43,
+          44,
+          51,
+          52,
+          60
+        ],
+        "score": -80,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000020202020202020200000000000000000202020202020202020202020202020202020200"
+      },
+      {
+        "seed": 1008,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202020000000000"
+      },
+      {
+        "seed": 1009,
+        "steps": 58,
+        "flips": [
+          23,
+          29,
+          36,
+          43
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020200000000000000"
+      },
+      {
+        "seed": 1010,
+        "steps": 78,
+        "flips": [
+          23,
+          30,
+          36,
+          43,
+          44,
+          51,
+          60
+        ],
+        "score": -77,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000000202020202020000000000000000020202020202020000000000000000000202020202020202020202020202020202"
+      },
+      {
+        "seed": 1011,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000"
+      },
+      {
+        "seed": 1012,
+        "steps": 103,
+        "flips": [
+          30,
+          36,
+          37,
+          43,
+          44,
+          51,
+          52,
+          60,
+          87
+        ],
+        "score": -102,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000202020202020202000000000002020202020202020200000000000000000200000000020202020202020202020202020202"
+      },
+      {
+        "seed": 1013,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000000202020202"
+      },
+      {
+        "seed": 1014,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          51
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000020202020202"
+      },
+      {
+        "seed": 1015,
+        "steps": 89,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          61,
+          86
+        ],
+        "score": -88,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020200000000000000000000020202020000000000000000000202020202020200020202020000"
+      },
+      {
+        "seed": 1016,
+        "steps": 69,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          61
+        ],
+        "score": -68,
+        "terminal": 1,
+        "actions": "000000000000020202020202000000000000020202020202020000000000000202020202020200000000000000020202020202020000000000000000000002020202000000"
+      },
+      {
+        "seed": 1017,
+        "steps": 58,
+        "flips": [
+          23,
+          29,
+          36,
+          43
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000002020202020202"
+      },
+      {
+        "seed": 1018,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000020202020202"
+      },
+      {
+        "seed": 1019,
+        "steps": 85,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          61,
+          82
+        ],
+        "score": -84,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000000000000202020202020202020202020202020202020202000000"
+      },
+      {
+        "seed": 1020,
+        "steps": 129,
+        "flips": [
+          30,
+          37,
+          44,
+          52,
+          59,
+          60,
+          71,
+          74,
+          84,
+          96,
+          109,
+          112,
+          121,
+          122,
+          125,
+          127
+        ],
+        "score": -128,
+        "terminal": 1,
+        "actions": "020202020202000000000000020202020202000000000000020202020202020000000000000002020202020202000000000000000002020202020202020000000000000000020200020200000000000000020000000202000000000000020000000202000000000000000000020000000002000000000000000000000000020000"
+      },
+      {
+        "seed": 1021,
+        "steps": 84,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          60
+        ],
+        "score": -83,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000000000000202020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1022,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202020000000000"
+      },
+      {
+        "seed": 1023,
+        "steps": 76,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          51,
+          61,
+          74,
+          75
+        ],
+        "score": -75,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000020202020202020202020000000202020202020202020202"
+      },
+      {
+        "seed": 1024,
+        "steps": 100,
+        "flips": [
+          30,
+          36,
+          37,
+          44,
+          52,
+          93,
+          94,
+          97
+        ],
+        "score": -99,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000202020202020202000000000000000000000000000000000000000000000202020202020202020202020202020000"
+      },
+      {
+        "seed": 1025,
+        "steps": 82,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          60,
+          80
+        ],
+        "score": -81,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000002020202020202020202000000000000000000000000000000000000000202"
+      },
+      {
+        "seed": 1026,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "00000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000"
+      },
+      {
+        "seed": 1027,
+        "steps": 66,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          51
+        ],
+        "score": -65,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202020000000000000202020202020202"
+      },
+      {
+        "seed": 1028,
+        "steps": 58,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000000202020202"
+      },
+      {
+        "seed": 1029,
+        "steps": 84,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          60
+        ],
+        "score": -83,
+        "terminal": 1,
+        "actions": "020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000020202020202020202020000000000000000000000000000000000000000000202"
+      },
+      {
+        "seed": 1030,
+        "steps": 68,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          60
+        ],
+        "score": -67,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202020000000000000202020202020200000000000000020202020202020000000000000000000002020202000000"
+      },
+      {
+        "seed": 1031,
+        "steps": 58,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000002020202020202"
+      },
+      {
+        "seed": 1032,
+        "steps": 67,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -66,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1033,
+        "steps": 58,
+        "flips": [
+          23,
+          29,
+          36,
+          43
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000002020202020202"
+      },
+      {
+        "seed": 1034,
+        "steps": 81,
+        "flips": [
+          23,
+          29,
+          30,
+          36,
+          37,
+          43,
+          44,
+          51,
+          52,
+          60,
+          80
+        ],
+        "score": -80,
+        "terminal": 1,
+        "actions": "020202020200000000000002020202020200000000000000020202020202020000000000000002020202020202000000000000000002020202020202020000000000000000000000000000000000000002"
+      },
+      {
+        "seed": 1035,
+        "steps": 58,
+        "flips": [
+          30,
+          36,
+          37,
+          44,
+          51
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000020202020202"
+      },
+      {
+        "seed": 1036,
+        "steps": 59,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52,
+          58
+        ],
+        "score": -58,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020202000000000000"
+      },
+      {
+        "seed": 1037,
+        "steps": 83,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          60
+        ],
+        "score": -82,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202020000000000000202020202020200000000000000020202020202020000000000000000000002020202020202020202020202020202020202020000"
+      },
+      {
+        "seed": 1038,
+        "steps": 75,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          50,
+          60,
+          74
+        ],
+        "score": -74,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202000000000000000000000202020000000000000000000200"
+      },
+      {
+        "seed": 1039,
+        "steps": 58,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          51
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000000020202020202"
+      },
+      {
+        "seed": 1040,
+        "steps": 58,
+        "flips": [
+          23,
+          29,
+          36,
+          43
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000002020202020202"
+      },
+      {
+        "seed": 1041,
+        "steps": 67,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -66,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1042,
+        "steps": 58,
+        "flips": [
+          30,
+          36,
+          37,
+          44,
+          52
+        ],
+        "score": -57,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000000202020202"
+      },
+      {
+        "seed": 1043,
+        "steps": 68,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          60,
+          64
+        ],
+        "score": -67,
+        "terminal": 1,
+        "actions": "0000000000020202020202000000000000020202020202020000000000000202020202020200000000000000020202020202020000000000000000000002020202000000"
+      },
+      {
+        "seed": 1044,
+        "steps": 59,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -58,
+        "terminal": 1,
+        "actions": "0000000000000202020202020000000000000202020202020200000000000002020202020202000000000000000202020202020202000000000000"
+      },
+      {
+        "seed": 1045,
+        "steps": 67,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -66,
+        "terminal": 1,
+        "actions": "02020202020200000000000002020202020200000000000000020202020202000000000000000202020202020200000000000000000202020202020000000000000000"
+      },
+      {
+        "seed": 1046,
+        "steps": 81,
+        "flips": [
+          23,
+          29,
+          30,
+          36,
+          37,
+          43,
+          44,
+          51,
+          52,
+          60
+        ],
+        "score": -80,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000000202020202020200000000000000020202020202020200000000000000000202020202020202020202020202020202020200"
+      },
+      {
+        "seed": 1047,
+        "steps": 161,
+        "flips": [
+          30,
+          37,
+          44,
+          52,
+          60,
+          159
+        ],
+        "score": -160,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000202020202020200000000000000020202020202020000000000000000020202020202020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000202"
+      },
+      {
+        "seed": 1048,
+        "steps": 59,
+        "flips": [
+          24,
+          30,
+          37,
+          44,
+          52
+        ],
+        "score": -58,
+        "terminal": 1,
+        "actions": "0202020202020000000000000202020202020000000000000002020202020200000000000000020202020202020000000000000000020202020202"
+      },
+      {
+        "seed": 1049,
+        "steps": 57,
+        "flips": [
+          23,
+          29,
+          36,
+          43,
+          51
+        ],
+        "score": -56,
+        "terminal": 1,
+        "actions": "000000000002020202020200000000000002020202020202000000000000020202020202020000000000000002020202020202020000000000"
+      }
+    ]
+  }
+}

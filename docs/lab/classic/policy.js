@@ -1,5 +1,6 @@
+import {thresholdTick} from './threshold.js';
 import {invoke,nested} from '../calls.js';
-import {observe,height} from './dynamics.js?v=elbow';
+import {observe,height} from './dynamics.js?v=torque';
 import {cell,actionAt} from './planner.js';
 
 const pair=([x,v])=>x.toFixed(5)+'   '+v.toFixed(5);
@@ -111,6 +112,7 @@ function* acroTree(env,tree) {
 export function* tick(env,variant,tree) {
   if(env.key==='mountain')yield* nested('mountain',mountain(env,variant));
   else if(env.key==='cart')yield* nested('cart',cart(env,variant));
+  else if(variant==='treeyeert')yield* thresholdTick(env);
   else if(variant==='tree')yield* nested('acroTree',acroTree(env,tree));
   else yield* nested('acroRule',acroRule(env,variant));
   return env.done;

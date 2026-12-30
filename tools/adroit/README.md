@@ -22,6 +22,16 @@ The [original ball scores](https://github.com/koriyoshi2041/heuristic-learning-e
 
 Continuous states can diverge between runtimes. The largest absolute total reward differences from the published data were 2.28 × 10⁻¹² or less on Relocate and 0.000757 or less on Hammer. The largest discrepancy among the saved final observation components was 3.42 × 10⁻⁵ or less on Hammer. These components include angles and positions. Relocate stayed within the seven-decimal rounding of the recorded components. The result file reports maximum absolute component differences across both reruns against the published values. Tests cover the listed starts and models. They do not establish equivalence on every trajectory or performance on a physical robot.
 
+## Advay’s 286-byte controller
+
+[Try Advay’s controller on the same nail](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=hammer&layout=2&revision=pulse#kori-adroit) · [Two-line program](../../docs/lab/adroit/pulse.py.txt) · [Original post](https://x.com/advay_c/status/2138148505688461650) · [Results for each start](pulse.csv)
+
+Select **Advay · 286 B** on seed 10001. The nail first reaches the target at step 141 and stays there for 60 steps. The height-sensitive controller in the table reaches it at step 78. Both pass at step 200.
+
+Five smooth switches centered at decisions 10, 35, 88, 121 and 146 shape the grip, lift, swing and recovery. At each decision the formula reads one sensor value, the nail height `x[-2]` in meters. It adjusts the first arm target using `z = 0.37 − 1.85 × height`. All other commands depend only on elapsed steps. In **Original**, each calculation lights up within the same Python line. **Calls** records five evaluations of `math.tanh` for each decision. The 286 bytes include the final newline.
+
+In our independent run, all 1,024 seeds from 0 to 1023 passed at the final step and spent more than 25 steps within tolerance. The post does not give a seed list. We also tested the 64 shared hammer seeds from 10000 to 10063 in Python and Chrome. Both passed every start and agreed on the first hit, successful step count and both verdicts. All 12,800 instrumented actions matched the published function on the same observations. The maximum absolute difference in total reward was under 1.9 × 10⁻⁹.
+
 ## What runs
 
 Both controllers read simulator observations directly. The browser runs the published [Relocate](https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/relocate.py) and [Hammer](https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/hammer.py) policies, including the shared `finger` routine. The versions are fixed programs. Their comparisons show how the authors’ revisions change behavior. No training or policy search takes place while the experiment runs.
@@ -58,6 +68,9 @@ server=$!
 trap 'kill "$server"' EXIT
 nice -n 12 node tools/adroit/browser.mjs http://127.0.0.1:8000/ "$work/browser.jsonl"
 nice -n 12 "$py" -B tools/adroit/compare.py "$work/study" "$work" "$work/browser.jsonl" --out "$work/results.csv"
+nice -n 12 "$py" -B tools/adroit/pulse.py "$work/pulse.csv"
+nice -n 12 node tools/adroit/browser.mjs http://127.0.0.1:8000/ "$work/pulse.jsonl" --pulse
+nice -n 12 "$py" -B tools/adroit/pulse.py "$work/pulse.csv" "$work/pulse.jsonl"
 nice -n 12 node tools/adroit/worker.mjs http://127.0.0.1:8000/docs/
 nice -n 12 node tools/adroit/ui.mjs http://127.0.0.1:8000/docs/
 ```

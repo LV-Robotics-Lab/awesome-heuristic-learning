@@ -1,0 +1,6 @@
+def action(obs, t):
+    _, s, d, _, u, v = map(float, obs)
+    a = 1 if v-u+3*s+(u+v)*d > 0 else -1
+    if t >= 52 and a*v < -0.75 and d >= -0.875:
+        a = -a
+    return 1+a

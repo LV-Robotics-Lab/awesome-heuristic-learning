@@ -36,7 +36,9 @@ export function sourceTrace(panel,t,file,second=''){
       last=null;
     }
     clear();
-    const n=suspended??lines?.at(-1);
+    const n=suspended?.line??suspended??lines?.at(-1);
+    const span=suspended?.span;
+    const cursor=span?n+'-'+span.join('-'):n;
     if(!offsets?.has(n)){last=null;return}
     const name=(n<0?second:file).split('/').at(-1)+' · L'+Math.abs(n);
     out.textContent=name;
@@ -47,7 +49,11 @@ export function sourceTrace(panel,t,file,second=''){
       const pair=offsets.get(id);
       if(!pair)continue;
       const r=document.createRange();
-      r.setStart(text,pair[0]);r.setEnd(text,pair[1]);
+      if(id===n&&span){
+        r.setStart(text,pair[0]+span[0]);r.setEnd(text,pair[0]+span[1]);
+      }else{
+        r.setStart(text,pair[0]);r.setEnd(text,pair[1]);
+      }
       ranges.set(id,r);
     }
     const focus=ranges.get(n);
@@ -58,11 +64,11 @@ export function sourceTrace(panel,t,file,second=''){
     }
     // Step within Original or switch into it while paused. A repaint of the
     // same suspended line must not undo a manual scroll.
-    if(n!==last){
+    if(cursor!==last){
       const line=focus.getBoundingClientRect(),box=scroller.getBoundingClientRect();
       if(line.top<box.top||line.bottom>box.bottom)
         scroller.scrollTop+=line.top-box.top-box.height*.32;
-      last=n;
+      last=cursor;
     }
   };
 }

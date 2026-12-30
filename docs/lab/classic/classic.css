@@ -48,3 +48,20 @@
   .stage:has(.cl-physical) .measure>span{gap:3px}
   .stage:has(.cl-physical) .measure :is(small,b){font-size:11px}
 }
+
+.classic:has(.cl-threshold:not([hidden])){grid-template-rows:46px 38px minmax(0,1fr) 45px}
+.cl-threshold:not([hidden]){display:flex;gap:7px;padding:0 16px 7px;background:#171a19}
+.cl-threshold select,.cl-flip{min-width:0;border:1px solid #46544e;color:#e6f2ea;border-radius:7px;background:#24312c;font-weight:500;line-height:1.2;font-family:inherit;font-size:13px;padding:0 8px;cursor:pointer}
+.cl-flip{margin-left:auto;color:#b2ebd6}
+.cl-flip:disabled{cursor:default;opacity:.52}
+.cl-threshold[data-flip=on]~.cl-legend b{color:#9af6ce}
+@container stage (max-width:475px){
+  .cl-threshold:not([hidden]){padding-inline:9px;gap:5px}
+  .cl-threshold select,.cl-flip{font-size:12px;padding-inline:5px}
+  .cl-threshold:not([hidden])~.cl-legend b{white-space:normal;line-height:1.1}
+}
+@container stage (max-width:350px){
+  .cl-legend{line-height:1.2}
+  .cl-threshold:not([hidden])~.cl-legend button{font-size:11px;flex-shrink:0}
+  .cl-threshold:not([hidden])~.cl-legend span{font-size:11px}
+}

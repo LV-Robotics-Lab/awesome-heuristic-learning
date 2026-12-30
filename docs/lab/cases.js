@@ -15,7 +15,9 @@ window.labCases = {
   jepa4948:['PiPER','PiPER','5 KB Robot','4,948 B','physics'],
   jepa999:['Cheng','Cheng','Zhenglin Cheng','999 B','physics'],
   code2jepa:['Code2JEPA','Code2JEPA','Code2JEPA','3,517 B','physics'],
+  'kori-locomotion':['Swim & recover','游动与恢复','Kori · MuJoCo','Python','physics'],
   'kori-adroit':['Adroit Hand','Adroit 灵巧手','Relocate · Hammer','Python','physics'],
+  'kori-fetch':['Fetch','Fetch 机械臂','Slide · Push · Pick','12,078 B','physics'],
   'kori-five':['PiPER','PiPER','11M-ACT','5,035 B','physics'],
   'demoparty':['YAM','双臂','DemoParty','26,071 B','physics'],
   'myjepa':['MyJEPA','MyJEPA','Haochen Zhao','4,335 B','physics'],
@@ -33,4 +35,5 @@ window.labCases = {
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
   backflip:['Backflip','单腿后空翻','Hopper-v5','223 B','physics'],
   envpool:['MuJoCo','MuJoCo','MuJoCo','EnvPool 1.4','physics'],
+  rps:['Rock paper scissors','石头剪刀布','muto404','19 B','rps'],
 };

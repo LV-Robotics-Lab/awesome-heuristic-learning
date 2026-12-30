@@ -3,22 +3,23 @@ import {settings as robotOptions,controls as robotControls} from './jepa4948/con
 import {sensorOptions,sensorControls} from './cheng/controls.js';
 import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
 import {settings as adroitOptions,controls as adroitControls} from './adroit/controls.js';
+import {settings as fetchOptions,controls as fetchControls} from './fetch/controls.js';
 import {settings as koriOptions,controls as koriControls} from './kori/controls.js';
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js';
-import {attachChecks} from './checks.js?v=table4';
+import {attachChecks} from './checks.js?v=demos5';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=table4';
+import {tables,visibleTables,tableParams} from './tables.js?v=demos5';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=flip';
+import {sceneMenu} from './envpool/controls.js?v=demos5';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=paths';
 import {tracePanel} from './trace-panel.js';
-import {annotations} from './inspect.js?v=table4';
+import {annotations} from './inspect.js?v=demos5';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -72,6 +73,7 @@ const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
 const tableMenus={
   gaofive:[gaoOptions,gaoControls],
   adroit:[adroitOptions,adroitControls],
+  fetch:[fetchOptions,fetchControls],
   kori:[koriOptions,koriControls],
   demoparty:[yamOptions,yamControls],
   myjepa:[myOptions,myControls],
@@ -82,7 +84,7 @@ const tableMenus={
   jepalive:[piperOptions,piperControls],
   jepa2265:[pairOptions,pairControls],
 };
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&!['wuji','hlimage','cifar100','backflip'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&!['wuji','hlimage','cifar100','backflip','kori-locomotion'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
@@ -110,6 +112,7 @@ const icons={
   agendex:'M4 7h12v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3ZM16 9h2a3 3 0 0 1 0 6h-2M7 2v2m5-2v2',
   fivedemos:'M4 3h16M12 3v6M7 9h10l3 5-3 3M7 9l-3 5 3 3M9 15h6v6H9Z',
   pen:'m4 16 12-12 4 4-12 12-5 1ZM13 7l4 4M3 9c0-4 4-6 8-6M21 15c0 4-4 6-8 6',
+  rps:'M9 14 21 4M9 10l12 10M9 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   g1walk:'M13 3a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0M5 13l3-5 5-1 2 4 4 2M13 7l-2 7 5 3 1 5M11 14l-3 5-5 1',
   ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18',
   langid:'M2 5h12M8 2v3M5 8q3 6 8 7M12 5Q11 13 3 17M12 21l5-12 5 12M14 17h6',
@@ -208,8 +211,8 @@ function choose(id,scroll=false,restore=null){
     if(active==='agendex')url.searchParams.delete('seed');
     if(active==='ball')for(const k of ['duration','thumb'])url.searchParams.delete(k);
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
-    if(active==='envpool'||active==='ant'||active==='backflip')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
-    if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
+    if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
+    if(active==='classic')for(const p of ['env','policy','start','threshold','power'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
     if(active==='go-check')for(const k of ['rival','game'])url.searchParams.delete(k);
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
@@ -228,9 +231,9 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='wuji'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='wuji'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['pybot','hlimage','imagenet','flow','codefield'].includes(id)){
+  if(['pybot','hlimage','imagenet','flow','codefield','rps'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -268,7 +271,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=table4').then(({mount})=>{
+    import('./go63/index.js?v=demos5').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -282,7 +285,7 @@ function choose(id,scroll=false,restore=null){
   }
   const source=window.catalog.entries.find(e=>e.id===id);
   const search=new URL(location.href).searchParams;
-  const pool=id==='envpool'||id==='ant'||id==='backflip'?sceneMenu(id,search,tr,svg):null;
+  const pool=id==='kori-locomotion'||id==='envpool'||id==='ant'||id==='backflip'?sceneMenu(id,search,tr,svg):null;
   const hand=handControls(id,search,tr,svg);
   const tabletop=tables[id];
   const sensor=id==='jepa999'&&search.get('fixture')==='probe';
@@ -314,6 +317,7 @@ function choose(id,scroll=false,restore=null){
       '<option value="dot">'+tr('10 s · Flip one thumb bit','10 秒 · 拇指改一位')+'</option></select>'+svg('down')+'</label>':'')+
     (hand?.overlay||'')+
     (id==='agendex'||tabletop?.finish||sensor||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (pool?.scene==='kori-quad'?'<button class="grasp-jump">'+tr('Go to fault','跳到干扰')+'</button>':'')+
     (id==='agendex'?'<button class="grasp-jump">'+tr('Inspect grip','查看抓握调整')+'</button>':'')+
     (walker?.pad||'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
@@ -328,7 +332,7 @@ function choose(id,scroll=false,restore=null){
     '<label class="speed"><select aria-label="'+tr('Playback speed','运行速度')+'"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="trace">'+tr('Line by line','逐行慢放')+'</option></select>'+svg('down')+'</label>'+
     '<span class="runstate"></span><button class="enlarge" aria-label="'+tr('Expand demo','放大实验')+'" title="'+tr('Expand demo','放大实验')+'">'+svg('expand')+'</button></div></div>'+
     '<div class="lab-note"><div class="lab-caption"><span class="blurb"></span></div><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media||source.films?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><button type="button" class="upstream check-toggle">'+tr('Verification','复现核对')+'</button><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
-  attachChecks(panel,{id,t:tr,pool,grip,sensor,player:go?.player});
+  attachChecks(panel,{id,t:tr,pool,grip,sensor,player:go?.player,revision:options?.revision});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     agendex:tr('Switch mug positions to compare grasps. Select Cloud to see the sampled surfaces. The controller reads joint angles and point clouds at 120 Hz.',
@@ -343,6 +347,7 @@ function choose(id,scroll=false,restore=null){
     classic:tr('Keep a seed fixed to compare controllers. Each one reads live sensors as the simulation runs.','固定种子切换控制器，观察它们如何根据实时传感器读数做决定。'),
     mnist:tr('Each program reads one 28 × 28 image. Test all five on 10,000 digits, then step through a mistake. The bytes in key come from the selected program.','输入是 28 × 28 的灰度图，key 是程序自带的字节串。可在 1 万张测试图上运行五个程序，再挑一张错例逐行查看。'),
     tanks:tr('Only the lower tank has a recorded water level. The white line shows the reading. The orange ring predicts it from the pump history.','只有下水箱有水位记录。白线是传感器实测值，橙环是模型根据初始读数和水泵输入预测的水位。'),
+    'kori-locomotion':pool?.note,
     ant:pool?.note,
     envpool:pool?.note,
     backflip:pool?.note,
@@ -401,7 +406,7 @@ function choose(id,scroll=false,restore=null){
   }
   buttons();
   const loading=document.createElement('div');loading.className='lab-loading';
-  loading.textContent=sensor||id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
+  loading.textContent=sensor||id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||id==='kori-locomotion'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
   view.append(loading);text(q('.watch span'),tr('Initializing','初始化'));
   function error(e){
     if(!alive||hasError)return;
@@ -602,8 +607,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=table4');
-      worker=new Worker(new URL('./worker.js?v=table4',import.meta.url),{type:'module'});
+      const studio=id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=demos5');
+      worker=new Worker(new URL('./worker.js?v=demos5',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -628,12 +633,14 @@ function choose(id,scroll=false,restore=null){
           if(s.finished||s.checkpoint)buttons();
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=table4');
+      const mod=await import('./'+moduleName+'/index.js?v=demos5');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
-      task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
+      task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,
+        verify(revision){if(alive&&id==='classic')attachChecks(panel,{id,t:tr,revision})},
+        sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}
       runner=new Runner(task);loaded();refresh();
     }
@@ -771,17 +778,24 @@ function choose(id,scroll=false,restore=null){
   if(pool){
     const picker=q('.pool-scene select'),seeds=q('.seed select');
     if(pool.scene==='reach')slider.value='0.25';
+    if(pool.scene==='kori-quad')q('.grasp-jump').onclick=()=>{
+      if(!ready||finishing)return;
+      playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
+    };
     const policy=q('.pool-policy select');
     function changePool(control,method){
-      const url=new URL(location.href),next=control==='backflip'?'backflip':['ant','gait'].includes(control)?'ant':'envpool';
+      const motion=control==='kori-quad'||control==='swim'&&['steer','blind','pulse'].includes(method);
+      const url=new URL(location.href),next=motion?'kori-locomotion':control==='backflip'?'backflip':['ant','gait'].includes(control)?'ant':'envpool';
       url.hash=next;
       if(control==='ant'||control==='double'||control==='backflip')url.searchParams.delete('control');
       else url.searchParams.set('control',control);
-      if(control==='backflip'&&['r02','r01','r00'].includes(method))url.searchParams.set('policy',method);
+      if(motion&&method)url.searchParams.set('policy',method);
+      else if(control==='backflip'&&['r02','r01','r00'].includes(method))url.searchParams.set('policy',method);
       else if(method==='envpool')url.searchParams.set('policy',method);
       else if(control==='gait'&&method?.startsWith('gait-'))url.searchParams.set('policy',method);
       else if(control==='cheetah'&&['cpg','staged'].includes(method))url.searchParams.set('policy',method);
       else url.searchParams.delete('policy');
+      if((motion||id==='kori-locomotion')&&(next!==id||control!==(pool.scene==='kori-swim'?'swim':pool.scene)))url.searchParams.delete('seed');
       if((next==='backflip')!==(pool.scene==='backflip')||(next==='ant'&&method!=='envpool')||(control==='cheetah'&&method!=='envpool')!==(pool.scene==='cheetah'))url.searchParams.delete('seed');
       if(next!=='ant'||method==='envpool')url.searchParams.delete('episode');
       url.searchParams.delete('line');

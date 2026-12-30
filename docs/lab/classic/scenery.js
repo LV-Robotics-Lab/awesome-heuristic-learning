@@ -178,7 +178,7 @@ function balance(root,{box,tube,group,panel}){
 
 // The yellow line lies in the plane of the tip. The overhead shaft is a
 // passive pivot. Both moving links have unit distance between their hubs.
-function swingUp(root,{group,box,tube,panel}){
+function swingUp(root,{group,box,tube,panel,shape}){
   const steel=0xa5b1b5,bronze=0xf6a957,teal=0x83d4c7,ink=0x26393c,black=0x1b272c;
   const floor=-2.3;
   box(root,0,floor-.06,-.25,12,.12,6,0x2a3c40);
@@ -227,8 +227,25 @@ function swingUp(root,{group,box,tube,panel}){
   tube(elbow,0,-1,.125,.095,.05,teal,'z',40);
   tube(elbow,0,-1,.155,.04,.02,0xe3fff2,'z',32);
   for(let i=0;i<23;i++)box(root,(i-11)*.19,1,.31,.125,.019,.02,0xffbc65);
+  // The arrow follows the physical elbow, showing torque in the plane of motion.
+  function arrow(color){
+    const ring=group(root,0,0,.5);
+    shape(ring,new T.TorusGeometry(.315,.028,8,32,Math.PI*1.25),color,0,0,0);
+    const tip=new T.ConeGeometry(.082,.165,18);
+    const angle=1.25*Math.PI;
+    const head=shape(ring,tip,color,.315*Math.cos(angle),.315*Math.sin(angle),0);
+    head.rotation.z=angle;
+    return ring;
+  }
+  const active=arrow(0xffba77),reversed=arrow(0x88ffd5);
   return {target:-.19,width:4.92,height:4.67,oblique:.12,tilt:.047,
-    pose([a,b]){
+    pose([a,b],state){
+      const command=state.reversed?state.preview:(state.pending??state.action??1)-1;
+      active.visible=state.threshold!=null&&!state.reversed&&command!==0;
+      reversed.visible=state.threshold!=null&&state.reversed;
+      const ring=state.reversed?reversed:active;
+      ring.position.set(Math.sin(a),-Math.cos(a),.5);
+      ring.scale.y=command<0?-1:1;
       top.rotation.z=a;
       elbow.rotation.z=b;
       return 0;
@@ -256,7 +273,7 @@ export function studio(holder){
     }
     const size=Math.max(setup.height,setup.width*h/w);
     cam.top=size/2;cam.bottom=-size/2;cam.right=w/h*cam.top;cam.left=-cam.right;
-    const target=setup.pose(env.state)||0;
+    const target=setup.pose(env.state,env)||0;
     cam.position.set(target+setup.oblique*8,setup.target+setup.tilt*8,8);
     cam.lookAt(target,setup.target,0);cam.updateProjectionMatrix();
     renderer.render(world,cam);

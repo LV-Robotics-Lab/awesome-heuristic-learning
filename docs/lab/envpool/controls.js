@@ -1,13 +1,14 @@
+import {motionMenu,motionHead,swimPolicies} from '../korimove/menu.js';
 import {START,configs} from './simulation.js?v=paths';
 
 // Keep the original #ant and #envpool links. Both routes select the same tab.
 export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
   const env=search.get('policy')==='envpool';
-  const scene=id==='backflip'?'backflip':id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
+  const scene=id==='kori-locomotion'?(key==='swim'?'kori-swim':'kori-quad'):id==='backflip'?'backflip':id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
     key==='cheetah'?(env?'stride':'cheetah'):
     ['hopper','walker','pusher'].includes(key)||Object.hasOwn(configs,key)?key:'double';
-  const activeScene=scene==='stride'?'cheetah':['gait','trot'].includes(scene)?'ant':scene;
+  const activeScene=scene==='kori-swim'?'swim':scene==='stride'?'cheetah':['gait','trot'].includes(scene)?'ant':scene;
   const extra=scene==='stride'||scene==='trot';
   const staged=scene==='cheetah'&&search.get('policy')==='staged';
   const cpg=scene==='cheetah'&&search.get('policy')==='cpg';
@@ -27,6 +28,7 @@ export function sceneMenu(id,search,t,svg){
   const picked=history.find(([n])=>search.get('policy')==='gait-'+n)??history.find(([n])=>n===10);
   const trial=picked[0];
   const labels={
+    'kori-quad':t('Quadruped','四足奔跑'),
     backflip:t('Backflip','后空翻'),hopper:t('Hopper','单腿跳'),walker:t('Walker2d','双足走'),pusher:t('Pusher','推圆盘'),
     humanoid:t('Humanoid','人形奔跑'),stand:t('Stand up','起身站稳'),
     double:t('Double pendulum','双倒立摆'),pole:t('Single pendulum','单倒立摆'),
@@ -62,14 +64,15 @@ export function sceneMenu(id,search,t,svg){
   };
   const opt=k=>'<option value="'+k+'"'+(activeScene===k?' selected':'')+'>'+labels[k]+'</option>';
   const selector='<label class="pool-scene"><select aria-label="'+t('MuJoCo environment','MuJoCo 环境')+'">'+
-    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','backflip','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
+    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','backflip','kori-quad','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
+  if(id==='kori-locomotion')return motionMenu(scene,selector,search,t,svg);
   const gaitId=n=>n===10?'gait':'gait-'+n;
   const envPolicy=['envpool',t('EnvPool · 256','EnvPool · 256 局')];
   const versions=[['golf','223 B'],['r02','855 B'],['r01','814 B'],['r00','124 B']];
   const [round,bytes]=versions.find(a=>a[0]===search.get('policy'))||versions[0];
-  const policies=id==='backflip'?versions.map(([key,n])=>[key,key+' · '+n]):id==='ant'?[['ant','MPC'],envPolicy,...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
+  const policies=scene==='swim'?swimPolicies(t):id==='backflip'?versions.map(([key,n])=>[key,key+' · '+n]):id==='ant'?[['ant','MPC'],envPolicy,...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
     activeScene==='cheetah'?[['gallop',t('Gallop','奔跑')],['cpg','PD–CPG'],['staged',t('Tree MPC','树搜索 MPC')],envPolicy]:null;
-  const active=id==='backflip'?round:extra?'envpool':id==='ant'?(scene==='gait'?gaitId(trial):scene):staged?'staged':cpg?'cpg':'gallop';
+  const active=scene==='swim'?'envpool':id==='backflip'?round:extra?'envpool':id==='ant'?(scene==='gait'?gaitId(trial):scene):staged?'staged':cpg?'cpg':'gallop';
   const policy=policies?'<label class="pool-policy"><select aria-label="'+t('Controller','控制器')+'">'+policies.map(([value,title])=>
     '<option value="'+value+'"'+(value===active?' selected':'')+'>'+title+'</option>').join('')+'</select>'+svg('down')+'</label>':'';
   const first=id==='backflip'?1000:scene==='cheetah'?100:START;
@@ -82,6 +85,6 @@ export function sceneMenu(id,search,t,svg){
   const episode='<label class="seed"><span>'+t('Episode','局次')+'</span> <select aria-label="'+t('Episode','局次')+'">'+
     [1,2,3,4,5].map(i=>'<option value="'+i+'"'+(i===reset?' selected':'')+'>'+i+'</option>').join('')+
     '</select>'+svg('down')+'</label>';
-  const head=selector+policy+(id==='ant'&&!extra?episode:seeds+push);
+  const head=(scene==='swim'?motionHead(selector):selector)+policy+(id==='ant'&&!extra?episode:seeds+push);
   return {scene,head,cpg,staged,trial,extra,note:notes[scene],...id==='backflip'?{bytes,round}:{}};
 }

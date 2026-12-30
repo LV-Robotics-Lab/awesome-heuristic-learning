@@ -117,13 +117,34 @@ try{
     const trail=await item('.exec-list').innerText();
     assert.equal((trail.match(/› finger/g)||[]).length,1);assert.match(trail,/Hammer\.__call__/);
     await click('.exec-button');
+    await trial('revision','pulse');
+    assert.equal(await item('.program-size').innerText(),'286 B');
+    for(const width of [320,390,834,1366])await fit(width);
+    await click('.step');await watch('.watch output','mm');
+    await click('[data-version=raw]');
+    await click('.step');await watch('.watch output','f.py · L2');
+    assert.match(await item('.compact').textContent(),/def f\(t,x\)/);
+    const mark=await page.evaluate(()=>[...CSS.highlights.get('piper-current')].map(r=>r.toString()));
+    assert.equal(mark.length,1);
+    assert.match(mark[0],/tanh/);assert.doesNotMatch(mark[0],/return/);
+    await snap('pulse-source-'+lang);
+    await click('[data-version=trace]');
+    await click('.adroit-jump');await watch('.elapsed','1.150');
+    await snap('pulse-swing-'+lang);
+    await finish(60,141,true);
+    await click('.exec-button');
+    assert.match(await item('.exec-list').innerText(),/math\.tanh\s*×\s*5/);
+    await click('.exec-button');
+    await page.locator('.check-toggle').click();
+    assert.match(await page.locator('#run-checks').innerText(),/1,024/);
+    await page.locator('.check-toggle').click();
     await trial('revision','fixed');await finish(0,-1,false);
     await trial('layout','1');await finish(123,78,true);
     await trial('task','relocate');
     assert.equal(await item('.table-layout').inputValue(),'7');
     await page.locator('.check-toggle').click();
     assert.match(await page.locator('#run-checks').innerText(),/64,000/);
-    console.log(lang,'passes two tasks, five revisions, pause, step, branches, Python highlights and four widths');
+    console.log(lang,'passes two tasks, six revisions, pause, step, branches, Python highlights and four widths');
   }
   assert.deepEqual(errors,[]);
 }finally{await browser.close()}

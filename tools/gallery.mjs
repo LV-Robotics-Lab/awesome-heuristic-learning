@@ -5,12 +5,13 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','g1walk','agendex','fivedemos','mnist','imagenet','codefield','langid','commands','pybot','classic','flow','tanks','envpool'];
+const tasks=['pen','ball','go63','g1walk','agendex','fivedemos','mnist','imagenet','codefield','langid','commands','pybot','classic','flow','tanks','envpool','rps'];
 const choices=[
-  ['#pen','6,144'],['#ball','210,000'],['#go63','105,412'],['#g1walk','551,000'],['#agendex','962'],['#fivedemos','3,072'],
+  ['#pen','6,144'],['#ball','210,000'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#agendex','962'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
-  ['#kori-adroit','64,000'],['?fixture=probe&task=push#jepa999','500'],['#kori-five','2,460'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','50,000'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['#langid','2,368'],['#commands','6,835'],
-  ['#pybot','11,155'],['#classic','287,049'],['#flow','7.425'],['#tanks','0.218923'],['#envpool','2,339,427'],
+  ['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],
+  ['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#kori-five','2,460'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','50,000'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['#langid','2,368'],['#commands','6,835'],
+  ['#pybot','11,155'],['#classic','287,049'],['?env=acro&policy=treeyeert#classic','634,746'],['#flow','7.425'],['#tanks','0.218923'],['#envpool','2,339,427'],
   ['#go','545,534'],['?player=62-selected#go63','106,219'],['?player=63-start#go-check','100,987'],
   ['?player=62-start#go-check','120,951'],['?grip=adjusted#pen','17.6'],
   ['#ant','5,000'],['?control=gait#ant','50,000'],['?control=cheetah&policy=staged#envpool','5,000'],

@@ -281,21 +281,23 @@
       "Classic control with Gymnasium",
       "Gymnasium 经典控制"
     ],
-    "author": "Jiayi Weng",
+    "author": "Jiayi Weng · treeyeert",
     "year": 2026,
     "summary": [
       "Compare controllers on the same terrain or starting state. Land a spacecraft, walk on two legs, climb a hill, balance a pole or swing up a jointed arm.",
       "在相同地形或起点上切换控制器，观察飞船着陆、双足行走、小车爬坡、单杆平衡和双连杆摆起。"
     ],
     "detail": [
-      "The walker swaps a fixed rhythm for feedback from its feet. On terrain 1025 one gait falls at step 805 and the next stays upright to step 1,600. The lander reads eight numbers and selects one of four actions. Across the two tasks all 400 scores and lengths match the published trials. MountainCar planning cuts the mean from 117.98 steps to 107.64. Both CartPole rules last 500 steps. On Acrobot the revised rule is faster on 31 starts and slower on 16. Chrome matches the archive on all 150 Acrobot runs. Local Python differs on three.",
-      "双足行走从按节拍摆腿改为根据脚底接触换腿。地形 1025 上，步态 2 在第 805 步摔倒，步态 3 坚持到了第 1,600 步。着陆器每步读 8 个数，从 4 个动作里选一个。两项任务共 400 局，得分和步数都与发布记录一致。爬坡车规划版的平均步数从 117.98 降到 107.64。单倒立摆两版都坚持了 500 步。双连杆改进版在 31 个起点上更快，16 个更慢。Chrome 的 150 局双连杆结果与原记录一致，本地 Python 有三局不同。"
+      "The walker swaps a fixed rhythm for feedback from its feet. On terrain 1025 one gait falls at step 805 and the next stays upright to step 1,600. The lander reads eight numbers and selects one of four actions. Across the two tasks all 400 scores and lengths match the published trials. MountainCar planning cuts the mean from 117.98 steps to 107.64. Both CartPole rules last 500 steps. On Acrobot the revised rule is faster on 31 starts and slower on 16. Chrome matches the archive on all 150 Acrobot runs. Local Python differs on three. A separate 178-byte Acrobot controller by treeyeert reverses an elbow decision after a clock threshold. Under the standard motor it averaged 70.24 steps on these 50 starts.",
+      "双足行走从按节拍摆腿改为根据脚底接触换腿。地形 1025 上，步态 2 在第 805 步摔倒，步态 3 坚持到了第 1,600 步。着陆器每步读 8 个数，从 4 个动作里选一个。两项任务共 400 局，得分和步数都与发布记录一致。爬坡车规划版的平均步数从 117.98 降到 107.64。单倒立摆两版都坚持了 500 步。双连杆改进版在 31 个起点上更快，16 个更慢。Chrome 的 150 局双连杆结果与原记录一致，本地 Python 有三局不同。 treeyeert 独立给出的 178 字节双连杆控制器在达到时间阈值后会有条件地反向施力。使用标准力矩，在同样 50 个开局上平均用 70.24 步。"
     ],
     "links": {
       "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/hl_benchmark/policies",
       "Report": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/heuristic_policy_explainer.md",
       "Scores": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/trials.jsonl",
-      "Protocol": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/README.md"
+      "Protocol": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/README.md",
+      "treeyeert · 178 B": "https://seventianyu.github.io/content/Six_Lines_of_Python_Beat_a_Neural_Network_Why_52.html",
+      "Acrobot · X": "https://x.com/treeyeert123/status/2138201283068907674"
     },
     "scope": {
       "kind": "named",
@@ -1870,13 +1872,48 @@
     "topic": "solved-jepa"
   },
   {
+    "id": "kori-locomotion",
+    "category": "control",
+    "name": [
+      "Quadruped recovery and swimmer steering",
+      "四足恢复与游动转向"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "size": "Python",
+    "summary": [
+      "A quadruped slows its first strides after a motor fault. A three-link swimmer corrects its heading with two rows of coefficients.",
+      "四足机器人在电机干扰后减小起跑幅度。三段式游泳机器人用两行系数修正朝向。"
+    ],
+    "detail": [
+      "The authors tested a 0.8 s override on 40 drops. Continuing the gait recovered twice. Posture feedback recovered 37 times, and a gentler restart recovered all 40. The browser can give different outcomes on individual drops. In Swimmer, removing heading feedback drops the mean return from 355.95 to 150.28 on 40 replication starts.",
+      "作者在 40 次抛落中施加 0.8 秒电机干扰。沿用原步态只恢复 2 次，姿态反馈恢复 37 次，缓启恢复 40 次。浏览器个别开局的结果会有差异。游泳任务的 40 个复核开局中，去掉朝向反馈后平均回报从 355.95 降为 150.28。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/quadruped/restart.py",
+      "Gait": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/quadruped/gait.json",
+      "Recovery results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/supplement/quadruped.csv",
+      "Swimmer": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/swimmer/policy.py",
+      "Feedback tests": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/swimmer/USAGE.md",
+      "Steering results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/swimmer/replication.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/quadruped/USAGE.md",
+      "why": [
+        "The authors change feedback and startup amplitude on paired starts. Both tasks have executable controllers and fixed MuJoCo test panels.",
+        "作者在相同的开局下调整反馈与起步幅度。两个任务均提供可执行的控制器和固定的 MuJoCo 测试组。"
+      ]
+    }
+  },
+  {
     "id": "kori-adroit",
     "category": "control",
     "name": [
       "Adroit Hand · Grasp and swing",
       "Adroit 灵巧手 · 抓握与挥锤"
     ],
-    "author": "BIGPINE6000 · koriyoshi2041",
+    "author": "BIGPINE6000 · koriyoshi2041 · Advay",
     "year": 2026,
     "size": "Python",
     "summary": [
@@ -1884,8 +1921,8 @@
       "抓取位置偏移 18 毫米，手指就能包住球。抬手后减轻握力，球才留得住。换成锤子时，手根据钉高调整挥动角度。"
     ],
     "detail": [
-      "On the same 64 starts, the number of balls still inside the target at step 200 rose from 1 with a centered grasp to 46 with an offset and 64 with a lighter grip after lifting. On 64 other starts, adjusting hammer pitch to the nail height raised final successes from 34 to 64. Both controllers read simulator state.",
-      "同样的 64 个开局中，居中抓取只有 1 次在第 200 步仍然达标，偏置抓取提高到 46 次，抬起后放松达到 64 次。另一组 64 个开局中，根据钉高调整挥锤俯仰角，末步成功次数从 34 提高到 64。两种控制器都直接读取仿真器状态。"
+      "On the same 64 starts, the number of balls still inside the target at step 200 rose from 1 with a centered grasp to 46 with an offset and 64 with a lighter grip after lifting. On 64 other starts, adjusting hammer pitch to the nail height raised final successes from 34 to 64. Both controllers read simulator state. Advay’s independent 286-byte controller reads just the nail height and step index. It also finished successfully on all 64 hammer starts.",
+      "同样的 64 个开局中，居中抓取只有 1 次在第 200 步仍然达标，偏置抓取提高到 46 次，抬起后放松达到 64 次。另一组 64 个开局中，根据钉高调整挥锤俯仰角，末步成功次数从 34 提高到 64。两种控制器都直接读取仿真器状态。 Advay 独立写出的 286 字节控制器只读取钉高与步数，在同样的 64 个敲钉开局中也全部成功。"
     ],
     "links": {
       "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/USAGE.md",
@@ -1893,7 +1930,8 @@
       "Hammer": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/hammer.py",
       "Helper": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/door.py",
       "Ball results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/relocate_final.csv",
-      "Nail results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/hammer_holdout.csv"
+      "Nail results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/hammer_holdout.csv",
+      "Advay · 286 B": "https://x.com/advay_c/status/2138148505688461650"
     },
     "scope": {
       "kind": "named",
@@ -1901,6 +1939,40 @@
       "why": [
         "The authors compare executable changes to the grasp offset, grip timing and swing angle on fixed trials. The simulator supplies observations during each run.",
         "作者在固定开局上比较了调整抓取偏置、握力时机和挥锤角度后的可执行控制器。每次运行时直接从仿真器读取观测。"
+      ]
+    }
+  },
+  {
+    "id": "kori-fetch",
+    "category": "control",
+    "name": [
+      "Fetch · Slide, push and lift",
+      "Fetch · 滑盘、推块与抓放"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "size": "12,078 B",
+    "summary": [
+      "A puck needs a longer stroke than the arm can deliver. The controller taps it into range, measures its new position and aims again. The same program pushes and lifts blocks.",
+      "滑盘离目标太远，一次击打够不到。控制器先轻敲让它靠近，读出新位置再瞄准。同一份程序也能推块和抓放。"
+    ],
+    "detail": [
+      "The study reports 317 of 512 final hits with a distance-based strike and 501 with the revised policy, which taps and re-aims on 52 starts. On 128 pushes, direct, axis and braking policies finish 48, 125 and 128 times within 50 mm. Both pick policies finish all 128 trials. Starting the carry earlier moves median first success from step 20 to 17. The controller sees simulator positions.",
+      "原实验中，按距离击打在 512 次中末步达标 317 次。改进版达标 501 次，其中 52 个开局启用轻敲和重瞄。128 次推块中，直推、分轴、减速三版分别有 48、125、128 次在末步距目标小于 50 毫米。两版抓放的 128 次均成功，提前搬运令首次达标步数中位数从 20 降到 17。控制器读取仿真器提供的位置。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/fetch/arm.py",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/fetch/USAGE.md",
+      "Scores": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/fetch/scores.csv",
+      "Subset": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/fetch/single.csv",
+      "Model": "https://github.com/Farama-Foundation/Gymnasium-Robotics/tree/v1.4.3/gymnasium_robotics/envs/assets/fetch"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/fetch/USAGE.md",
+      "why": [
+        "The authors compare executable changes to striking, braking and grasp timing on paired starts. The viewer runs the resulting policies with position feedback.",
+        "作者在相同开局上对照击打方式、减速与抓握时机的改动。页面运行各版控制器，按位置反馈更新动作。"
       ]
     }
   },
@@ -2204,6 +2276,48 @@
       "source": "https://x.com/Luckystrik59211/status/2137864788151808078"
     },
     "topic": "solved-jepa"
+  },
+  {
+    "id": "rps",
+    "category": "games",
+    "name": [
+      "Rock paper scissors · Two-Throw Rule",
+      "石头剪刀布 · 两拳规则"
+    ],
+    "author": "muto404",
+    "year": 2026,
+    "summary": [
+      "If your last two throws match, the program predicts a repeat. If they differ, it predicts the missing throw. Try breaking the pattern in a 30-round match.",
+      "前两拳一样，程序就猜你会重复。两拳不同，它就猜你会出剩下的一种。试试看能否在 30 拳里打破规律。"
+    ],
+    "detail": [
+      "The 19-byte program treats the throw before your opener as rock. It predicts your next throw, then locks in the move that beats it. A separate 34-byte decoder reads the same rule from one byte. Two bits remember your previous throw and six bits encode the predictions.",
+      "19 字节程序假设开局前你出过一次石头。它先预测你的下一拳，再锁定能赢的出拳。另一种写法用 34 字节解码器读取一个字节。高两位记住你的上一拳，低六位编码预测规则。"
+    ],
+    "metric": [
+      "47.85% next-throw accuracy averaged across five held-out datasets",
+      "五个留出数据集的下一拳预测准确率等权平均为 47.85%"
+    ],
+    "note": [
+      "The five datasets contain 132,281 scored forecasts. Chrome also reproduced the author’s prediction digest across all nine datasets, including the transfer and historical comparisons. The opening move in a live game counts toward wins only.",
+      "五个主测试集共有 132,281 次计分预测。Chrome 也复现了九个数据集（含迁移和历史对照）的预测摘要。实时对局的第一拳只计胜负。"
+    ],
+    "size": "19 B",
+    "links": {
+      "Code": "https://github.com/muto404/1-byte-rock-paper-scissors",
+      "X": "https://x.com/muto404/status/2137857333221003636",
+      "Method": "https://x.com/muto404/status/2137868336838889802",
+      "Demo": "https://onebyte.muto404.com/?lang=en",
+      "Benchmark": "https://github.com/muto404/1-byte-rock-paper-scissors/blob/8c147a564befdd72fac26aa94c41db32c96ee10b/docs/benchmarks.md"
+    },
+    "scope": {
+      "kind": "search",
+      "why": [
+        "Offline searches over modular formulas and state machines found the same rule on training games. A search over JavaScript expressions then compressed that rule to 19 bytes.",
+        "作者用训练对局分别搜索模运算公式和状态机，得到了相同的规则。随后搜索 JavaScript 表达式，将规则压缩到 19 字节。"
+      ],
+      "source": "https://github.com/muto404/1-byte-rock-paper-scissors/blob/8c147a564befdd72fac26aa94c41db32c96ee10b/docs/discovery.md"
+    }
   },
   {
     "id": "tiny2048",

@@ -7,9 +7,33 @@ const proofs={
   '63-start':['100,987','104,497','115,471'],
   '63-selected':['105,412','83,383','84,416']
 };
-function evidence({id,t,player,pool,grip,fluid,sensor}){
+function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='kori-locomotion'&&pool.scene==='kori-swim')return row('Swimmer-v5 · MuJoCo 4.2',
+    t('Chrome ran three policies on 80 starts. Across all 240,000 decisions, native Python on the same observations differed by less than 4 × 10⁻¹⁵ per command. Episode returns agreed within 6 × 10⁻¹⁰.',
+      'Chrome 用三个策略各跑了 80 个开局。在相同观测下，240,000 次决策与原生 Python 的单项动作差异小于 4 × 10⁻¹⁵，整局回报差异小于 6 × 10⁻¹⁰。'),
+    t('The source reports 160 of these runs. The additional 80 remove feedback on the holdout set. EnvPool uses a separate policy and different starts.',
+      '原作者报告了其中 160 局。另 80 局在留出集上去掉了部分或全部反馈。EnvPool 选项使用不同的策略和开局。'),
+    'korimove/README.md','korimove/swimmer.csv');
+  if(id==='kori-locomotion')return row('Quadruped Run · MuJoCo 4.2',
+    t('Continue, Recover and Ease regained speed on 2, 37 and 40 of 40 drops in the study and native runs. Chrome reached 1, 37 and 40. Seven individual outcomes changed.',
+      '同一组 40 次抛落，继续、恢复和缓启三种策略在作者记录和原生运行中分别恢复了 2、37 和 40 次。Chrome 为 1、37 和 40 次，有 7 局判定不同。'),
+    t('Across 60,000 decisions the Python policies differed by less than 5 × 10⁻¹⁶ per command on identical observations. Contact trajectories can diverge. This view measures the current browser run.',
+      '60,000 次决策中，相同观测下的 Python 策略单项动作差异小于 5 × 10⁻¹⁶。接触轨迹可能分开。页面显示本次浏览器实测结果。'),
+    'korimove/README.md','korimove/quadruped.csv');
+  if(id==='kori-fetch')return row('Fetch · Slide, Push & Pick',
+    t('The native Python runs match all 1,664 published trials. Chrome agrees on 1,662 final outcomes. Within the browser, all 83,200 actions match the unmodified controller on identical input.',
+      '原生 Python 复现与作者的 1,664 次记录全部相符。浏览器有 1,662 次末步判定一致。同一浏览器观测下，83,200 个动作与未改动的控制器完全一致。'),
+    t('The policy reads simulator state. Two slide shots differ at step 50, version 1 on seed 60424 and version 8 on 60138. The browser scores 318 and 502 hits out of 512, versus 317 and 501 in the study. 8* is a local ablation on 52 of those starts. Robot assets load from Gymnasium Robotics.',
+      '控制器直接读取仿真状态。滑盘版本 1 的种子 60424 和版本 8 的种子 60138 在第 50 步判定不同。每组 512 次，浏览器分别达标 318 和 502 次，作者记录为 317 和 501 次。8* 为其中 52 个开局的本地消融对照。机器人模型从 Gymnasium Robotics 载入。'),
+    'fetch/README.md','fetch/results.csv');
+  if(id==='kori-adroit'&&revision==='pulse')return row('Adroit · Advay · 286 B',
+    t('Native MuJoCo drove the nail home on 1,024 of 1,024 starts. On a separate 64 shared starts, Chrome and Python agreed on the first hit, hit count and both verdicts. All 12,800 actions matched the original function on the same observation.',
+      '原生 MuJoCo 在 1,024 个开局中全部敲到位。另外 64 个共用开局，Chrome 和 Python 的首次达标步数、达标次数与两项判定完全一致。相同输入下 12,800 个动作与原函数相同。'),
+    t('We used seeds 0–1023 and 10000–10063. The post does not list its seeds. The 26 actuator commands depend only on the decision index and observed nail height.',
+      '本次使用种子 0–1023 与 10000–10063，原帖未列出种子。26 个执行器指令只取决于步数和观测到的钉高。'),
+    'adroit/README.md#advays-286-byte-controller','adroit/pulse.csv');
   if(id==='kori-adroit')return row('Adroit · Relocate & Hammer',
     t('Across 320 runs, Chrome and native MuJoCo agreed with the study on the first success, total successful steps, final verdict and whether more than 25 steps succeeded. All 64,000 actions matched the unmodified controller on the same input.',
       '320 次实验中，Chrome、原生 MuJoCo 与作者记录的首次成功步数、累计达标步数、末步判定以及是否超过 25 个达标步全部一致。在相同输入下，64,000 个动作与未改动的控制器完全一致。'),
@@ -71,6 +95,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor}){
     t('The original Python controls reconstructed grippers. Scene, contacts and checks are local. A separate 500-pair test measured approach tracking alone.',
       '原版 Python 控制本站重建的夹爪。场景、接触和判据属于本地实验。另有 500 对输入只检查接近阶段的追踪。'),
     'code2jepa/README.md','code2jepa/browser.json');
+  if(id==='rps')return row(t('Rock paper scissors · Two-Throw Rule','石头剪刀布 · 两拳规则'),
+    t('Chrome reproduced the author’s prediction digest for 321,040 scored throws. Across the five primary datasets, mean accuracy was 47.85%. Both encodings agreed on all 30 reachable state transitions.',
+      'Chrome 在 321,040 次计分预测上复现了作者公布的预测摘要。五个主测试数据集等权平均准确率为 47.85%。两种编码在全部 30 种可达状态转移上都给出相同预测。'),
+    t('The accuracy measures recorded human throws. A live match starts with a random move and has 29 forecasts in 30 rounds. Players can change their strategy.',
+      '准确率来自人类对局记录。在线对局首拳随机，30 拳共预测 29 次。你可以随时换打法。'),
+    'rps/README.md','rps/verification.json');
   if(id==='codefield')return row('Code Field · Lego',
     t('All nine programs reproduced the vertex coordinates and triangle connectivity. The largest discrepancy across 621 point queries was below 5 × 10⁻¹⁶. Cycles reproduced averages of 18.4040, 26.6694 and 30.0354 dB for 500 B, 10 kB and 30 kB.',
       '九个程序的顶点坐标和三角形连接关系都与 Python 一致。621 次点查询的最大偏差小于 5 × 10⁻¹⁶。Cycles 复算 500 B、10 kB 和 30 kB 三档均值为 18.4040、26.6694 和 30.0354 dB。'),
@@ -232,6 +262,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor}){
     t('The pump input is recorded. After initialization the model predicts the lower sensor without reading it again. The upper tank has no measured level.',
       '泵的输入来自记录。初始化后模型不再读取下水箱传感器，独立往后预测。上水箱没有实测水位。'),
     'compact/README.md#cascaded-tanks','compact/check_tanks.py',t('Notebook check','原程序核验'));
+  if(id==='classic'&&revision==='treeyeert')return row('Acrobot · treeyeert · 178 B',
+    t('The original six lines and the browser chose identical actions on all 50 standard starts. For all six settings, 299 of 300 trajectories matched unmodified Gymnasium. With consistent rounding, all 634,746 actions across 7,700 runs matched.',
+      '原始六行代码与网页在标准的 50 个开局上每步动作相同。六组对照共 300 局，299 局与原生 Gymnasium 完全一致。统一浮点舍入后，7,700 局共 634,746 个动作全部一致。'),
+    t('Seed 1033 at 1.1 N·m with the 52-step switch finishes in 423 steps natively, while the browser reaches the 500-step limit. The corresponding averages are 93.92 and 95.46 steps. These 50 starts differ from the author’s study.',
+      '力矩 1.1 N·m、阈值 52 时，种子 1033 在本机第 423 步达标，网页到第 500 步超时。这两组平均分别为 93.92 和 95.46 步。这是我们的 50 个开局，与作者的测试集不同。'),
+    'lbg/README.md#six-lines-of-python','lbg/threshold.json');
   if(id==='classic')return row(t('Classic control · Five environments','经典控制 · 五个环境'),
     t('The browser matched all 750 published scores and lengths. For the walker and lander, all 287,049 steps also matched native Python on observations, actions and rewards.',
       '浏览器跑出的 750 局得分和步数均与原始记录相同。双足行走和登月器还和原生 Python 逐步比对了 287,049 步，观测、动作和奖励一致。'),
@@ -269,6 +305,7 @@ export function attachChecks(panel,options){
   const {t}=options;
   const {name,match,limit,method,data,label}=evidence(options);
   const toggle=panel.querySelector('.check-toggle');
+  panel.querySelector('#run-checks')?.remove();
   const box=document.createElement('section');
   box.id='run-checks';box.className='run-checks';box.hidden=true;
   box.setAttribute('aria-labelledby','check-title');

@@ -6,7 +6,9 @@ export {settings};
 export function controls(ctx){
   const {panel,t,options,reload,send}=ctx;
   const {task,revision,layout}=options,ball=task==='relocate',def=tasks[task];
-  const mark=sourceTrace(panel,t,task+'.py','door.py');
+  const pulse=revision==='pulse';
+  const mark=pulse?sourceTrace(panel,t,'f.py'):sourceTrace(panel,t,task+'.py','door.py');
+  if(pulse)panel.querySelector('.program-size').textContent='286 B';
   const pick=menus(ctx,(key,value)=>{
     const u=new URL(location.href);
     u.searchParams.set('task',task);u.searchParams.set('layout',String(layout));
@@ -27,11 +29,13 @@ export function controls(ctx){
     document.head.append(link);
   }
   panel.querySelector('.bench').classList.add('adroit');
-  panel.querySelector('.blurb').textContent=ball?t(
+  panel.querySelector('.blurb').textContent=pulse?t(
+    'Advay’s 286 B program reads the nail height and times the strike with five smooth switches. Try all three controllers on the same nail.',
+    'Advay 的 286 B 程序读取钉高，用五个平滑开关控制挥锤时机。可以在同一根钉子上依次试三种控制器。'):ball?t(
     'Move the orange ball inside the green sphere. Step 200 decides the result. On seed 20006, compare the offset grasp with the lighter grip after lifting.',
     '把橙球移入绿色目标球。第 200 步决定结果。用种子 20006 对照偏置抓取与抬起后放松，观察球是否滑出目标。'):t(
-    'Press the nail to within 10 mm of its goal by step 200. Try seed 10001 with both policies. Only one corrects the swing using nail height.',
-    '第 200 步时，钉子须距目标小于 10 毫米。用种子 10001 对照两种控制器，观察读出钉高后挥锤方向的变化。');
+    'Press the nail to within 10 mm of its goal by step 200. Try seed 10001 with Height, Fixed and Advay’s 286 B rule. Two of the three read the nail height.',
+    '第 200 步时，钉子须距目标小于 10 毫米。用种子 10001 对照三种控制器，观察读取钉高如何改变挥锤方向。');
   const phase=document.createElement('span'),jump=document.createElement('button');
   phase.className='adroit-state';jump.className='adroit-jump';jump.type='button';
   jump.textContent=ball?t('Before lift','抬手前'):t('Before swing','挥锤前');

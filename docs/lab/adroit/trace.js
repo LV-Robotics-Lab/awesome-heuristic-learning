@@ -2,14 +2,18 @@ const f=(x,d=3)=>x.toFixed(d);
 const list=x=>'['+x.map(v=>f(v)).join(', ')+']';
 const mm=x=>f(x*1000,1)+' mm';
 
-export function script(ball,t){
+export function script(ball,t,pulse=false){
   const plan=[
-    ['observe','o, t',ball?t(
+    ['observe',pulse?'t, x': 'o, t',pulse?t('t counts 10 ms commands from zero. x is the 46-value hand observation. The only entry used is the height of the nail tip.','t 从零起，每次控制递增一，间隔 10 毫秒。x 是 46 维观测，程序只用钉子顶端的高度。'):ball?t(
       'Read 30 hand coordinates and three relative positions. The displayed vector points from the ball to the palm. The controller gets a simulator observation every 10 ms.',
       '每 10 毫秒读取一次仿真观测，包括手的 30 个坐标和三组相对位置。显示的向量从球心指向掌心。'):t(
       'Gymnasium provides 46 observations. This controller reads only three of them, the position of the nail. Its clock counts decisions from zero.',
       '仿真提供 46 个观测值。控制器只读取其中的钉子位置三个数。决策时钟从零开始。')],
-    ...(ball?[
+    ...(pulse?[
+      [1,'d,g,j,b,c = [.5+.5*tanh((t-i)/10) for i in (10,35,88,121,146)]',t('Five smooth transitions start the approach, grip, lift, swing and follow-through. Each reaches 0.5 on the numbered command. Read their current values in order.','这五个平滑开关依次负责接近、握紧、抬起、挥动和收尾。它们在对应的控制步取值 0.5。下方按顺序显示当前值。')],
+      [2,'z = .37 - 1.85*x[-2]',t('Read the nail height in meters and convert it into a pitch correction. With a nail 1 cm higher, z decreases by 0.0185.','读取以米计的钉子高度，换算为俯仰修正量。钉子高 1 厘米，z 减小 0.0185。')],
+      [3,'p = [0, 1.25*g+.5*j-1] + [2*g-1]*2',t('Four numbers move one finger. The program uses the same pattern for three fingers, then inserts an extra command before using it once more.','四个数控制一根手指。三根手指重复同一组数，插入一个独立关节指令后，再用一次。')]
+    ]:ball?[
       [16,'self.phase = 0',t('Only the first call initializes the approach and saves the palm-to-target vector.','只有第一次调用会初始化接近阶段，并保存掌心与目标的相对位置。')],
       [17,'vx, vy, vz = (o[-6:-3] - self.prev) * 100',t('Estimate palm velocity in metres per second from two observations. The first estimate is zero.','相邻观测的位移乘以 100，估算掌心速度，单位为米每秒。初始速度为零。')],
       [21,'offset = 0.0 if self.mode == "center" else 0.018',t('Center approaches the ball head-on. The other two controllers aim 18 mm to one side, leaving room for the fingers.','居中策略直接对准球心。另两种策略偏移 18 毫米，给手指留出空间。')],
@@ -30,7 +34,7 @@ export function script(ball,t){
       [28,'ay = -0.096 if t < 88 else -0.3',t('The sideways swing changes at decision 88. Both policies use the same timing.','第 88 步改变横向摆动目标。两种策略采用相同的时间表。')],
       [31,'curl = [1, 1, 1]',t('Keep a closed grip for the swing. The return statement calls the shared finger helper once.','摆动时保持握紧。返回动作时调用一次共用的手指辅助函数。')]
     ]),
-    [0,ball?'return [*arm, *hand]':'return [(ax + 0.075) / 0.325, ay / 0.3, *wr, *finger(curl, thumb)]',t('Return the original Python controller’s ordered action vector. No actuator has moved yet.','原 Python 控制器返回有序动作向量，此时执行器还没有运动。')],
+    [0,pulse?'return [.17+.28*d+(z-.45)*j+(.12-z)*c, .04*j-.51*b+.39*c, .5-1.5*b+1.5*c, .12+.12*d-.19*j, *3*p, .75*g-1, *p, .44*g, 1.15*g+.85*j-1, -.66*g, .62*g, 1-.73*g-.42*j]':ball?'return [*arm, *hand]':'return [(ax + 0.075) / 0.325, ay / 0.3, *wr, *finger(curl, thumb)]',t('Return the original Python controller’s ordered action vector. No actuator has moved yet.','原 Python 控制器返回有序动作向量，此时执行器还没有运动。')],
     ['clip','a = float32(action).clip(-1, 1)',t('Cast to float32 and clip to the normalized action limits, as in trial.py. The count shows commands outside the limits before clipping.','照 trial.py 转为单精度并限制在归一化动作范围内。显示裁剪前超界的指令数。')],
     ['scale','ctrl = mean + a * range',t('Convert the normalized vector to the real actuator ranges in the original model. The values show the first two targets.','根据原模型的执行器范围换算控制量，显示前两个目标。')],
     ['physics','do_simulation(ctrl, 5)',t('Advance five 2 ms MuJoCo steps. Contacts, friction and motion are simulated live. Recompute constraint forces as Gymnasium does.','连续运行五次 2 毫秒的 MuJoCo 物理步，实时计算接触、摩擦和运动。随后按 Gymnasium 的做法更新约束力。')],
@@ -41,8 +45,8 @@ export function script(ball,t){
       'The nail tip must be less than 10 mm from its final target. The trial continues through step 200 even after a successful strike.',
       '钉子的目标点与最终位置须相距小于 10 毫米。即使已经命中，仍继续运行到第 200 步。')]
   ];
-  const title=ball?t('A lighter grip after lifting','抬手后减轻握力'):t('A swing matched to the nail','按钉高调整挥锤动作');
-  const summary=ball?t('Keep the same start while changing the approach offset and final grip. Each policy observes the ball and the palm directly.','保持开局不变，调整接近偏移和最后的握力。每种策略都能直接读取球和掌心的相对位置。'):
+  const title=pulse?t('Five smooth switches and a height reading','五个平滑开关与一次高度读数'):ball?t('A lighter grip after lifting','抬手后减轻握力'):t('A swing matched to the nail','按钉高调整挥锤动作');
+  const summary=pulse?t('Advay tuned grip, lift and swing by search. The timing stays fixed. The first actuator responds to the nail height with gain j − c, strongest between lift and follow-through.','Advay 用搜索调节握紧、抬手和挥锤。时间表固定，第一个关节按 j − c 的比例使用高度修正，抬手到收尾之间最明显。'):ball?t('Keep the same start while changing the approach offset and final grip. Each policy observes the ball and the palm directly.','保持开局不变，调整接近偏移和最后的握力。每种策略都能直接读取球和掌心的相对位置。'):
     t('The hand reaches and closes on a clock. During the swing only the height-aware version uses the nail position to correct its pitch.','手按时间表接近并握紧锤柄。挥动时，只有反馈策略读取钉高并修正俯仰。');
   return {lines:plan.map(x=>x[1]),guide:{title,summary,notes:plan.map(x=>x[2])},
     emit:(key,value)=>({line:plan.findIndex(x=>x[0]===key),value})};

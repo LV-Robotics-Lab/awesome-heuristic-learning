@@ -1,10 +1,11 @@
 import {nested} from '../calls.js';
-import {environment,simulate,height} from './dynamics.js?v=contact';
+import {environment,simulate,height} from './dynamics.js?v=torque';
 import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=paths';
-import {tick} from './policy.js?v=paths';
+import {tick} from './policy.js?v=torque';
 import {planner} from './planner.js';
 import {describe} from './program.js?v=elbow';
-import {studio} from './scenery.js?v=elbow';
+import {studio} from './scenery.js?v=torque';
+import {thresholdProgram,digest,article} from './threshold.js';
 import {original,verified} from '../upstream.js';
 
 const repo='Trinkle23897/learning-beyond-gradients';
@@ -19,7 +20,7 @@ const specs={
 const grid='4e42c75cc884da82220066c17d0224500d6f00842d8192869433678c349f94d2';
 const decode=new TextDecoder();
 const link=(path)=>'https://github.com/'+repo+'/blob/'+sha+'/'+path;
-export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
+export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify}){
   const t=(a,b)=>zh?b:a;
   const params=new URL(location.href).searchParams;
   const panel=document.createElement('div');
@@ -29,11 +30,27 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
     <select aria-label="${t('Policy','策略')}"></select>
     <select aria-label="${t('Holdout seed','测试种子')}"></select>
     </div>
+    <div class="cl-threshold" hidden>
+      <select aria-label="${t('Correction starts at step','启用修正的步数')}">
+        <option value="52">${t('Step 52','第 52 步')}</option>
+        <option value="21">${t('Step 21','第 21 步')}</option>
+        <option value="off">${t('Off','关闭修正')}</option>
+      </select>
+      <select aria-label="${t('Elbow torque','肘部力矩')}">
+        <option value="100">1.0 N·m</option><option value="110">1.1 N·m</option>
+      </select>
+      <button class="cl-flip">${t('Next flip','下一次反向')}</button>
+    </div>
     <div class="cl-view"><div class="cl-event" hidden></div></div>
     <div class="cl-legend"><span></span><b></b>
       <button>${t('Finish run','跑到终点')}</button></div>`;
-  const [pick,version,start]=panel.querySelectorAll('select');
-  const [notice,reading,force,finish]=panel.querySelectorAll('.cl-event,.cl-legend span,.cl-legend b,button');
+  const [pick,version,start,threshold,motor]=panel.querySelectorAll('select');
+  const comparison=panel.querySelector('.cl-threshold'),jump=panel.querySelector('.cl-flip');
+  if(['21','off'].includes(params.get('threshold')))threshold.value=params.get('threshold');
+  if(params.get('power')==='110')motor.value='110';
+  const clock=()=>threshold.value==='off'?Infinity:Number(threshold.value);
+  const alternate={source:article,raw:'',language:'Python'};
+  const [notice,reading,force,finish]=panel.querySelectorAll('.cl-event,.cl-legend span,.cl-legend b,.cl-legend button');
   const treeFile='heuristic_learning/results/acrobot_tree_policy.json';
   const treeLink=document.createElement('a');
   treeLink.href=link(treeFile);treeLink.target='_blank';treeLink.rel='noopener noreferrer';
@@ -50,7 +67,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
   if(Object.hasOwn(specs,params.get('env')))pick.value=params.get('env');
   for(let seed=1000;seed<1050;seed++)start.add(new Option(t('Seed ','种子 ')+seed,seed));
   if(/^(10[0-4]\d)$/.test(params.get('start')))start.value=params.get('start');
-  let task;
+  let task,key,env,policy;
   const runs={};
   const inputs=new Map();
   const fetchPolicy=async key=>{
@@ -67,7 +84,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
         .then(b=>{
           if(signal.aborted)return;
           meta.raw=decode.decode(b);
-          if(task&&pick.value===key){task.raw=meta.raw;sourceChanged()}
+          if(task&&pick.value===key&&policy!=='treeyeert'){task.raw=meta.raw;sourceChanged()}
         }).catch(()=>{}); // The pinned source link remains usable offline.
     }
   };
@@ -83,12 +100,20 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
   if(signal.aborted)throw signal.reason;
   view.append(panel);
   let scene;
-  let key,env,policy;
+  fetch(new URL('threshold.py.txt',import.meta.url),{signal}).then(r=>r.arrayBuffer())
+    .then(bytes=>verified(bytes,digest)).then(bytes=>{
+      alternate.raw=decode.decode(bytes);
+      if(task&&policy==='treeyeert'&&!signal.aborted){task.raw=alternate.raw;sourceChanged()}
+    }).catch(()=>{}); // Keep the primary source link if offline.
   let last;
   task={draw,reset(){
       last=null;
       const i=Number(start.value)-1000;
       env=isBox(key)?engine.reset(key,policy,i):simulate(key,inputs.get(key)[i]);
+      if(policy==='treeyeert'){
+        env.strength=Number(motor.value)/100;
+        env.threshold=clock();
+      }
     },
     time(){return env.steps+' / '+environment[key].limit},
     tick(){return isBox(key)?nested('tickBox',tickBox(env,policy)):tick(env,policy,tree)},
@@ -96,6 +121,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
       if(isBox(key))return meters(env,t);
       const [x,v,a]=env.state;
       if(key==='acro')return [
+        ...(policy==='treeyeert'?[[t('Flips','反向'),env.flips]]:[]),
         [t('Tip height','末端高度'),height(env.state).toFixed(2)+' m'],
         [t('Score','得分'),env.score]
       ];
@@ -115,10 +141,18 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
       return;
     }
     const mountain=key==='mountain',acro=key==='acro';
-    const names=acro?['−1 N·m','0 N·m','+1 N·m']:mountain?[t('← Left','← 向左'),t('Coast','滑行'),t('Right →','向右 →')]:['← 10 N','10 N →'];
+    const unit=env.strength===1.1?'1.1 N·m':'1 N·m';
+    const names=acro?['−'+unit,'0 N·m','+'+unit]:mountain?[t('← Left','← 向左'),t('Coast','滑行'),t('Right →','向右 →')]:['← 10 N','10 N →'];
     reading.textContent=acro?t('Goal  h > 1 m','目标  h > 1 米'):mountain?t('Goal  x ≥ 0.5','终点  x ≥ 0.5'):t('Tilt limit  ±12°','倾角限值  ±12°');
     force.textContent=env.pending!=null?t('Next ','待执行 ')+names[env.pending]:
       env.action===null?'—':(acro?t('Elbow ','肘力矩 '):t('Push ','施力 '))+names[env.action];
+    if(policy==='treeyeert'){
+      jump.disabled=env.done||env.threshold===Infinity;
+      comparison.dataset.flip=env.reversed?'on':'off';
+      if(env.reversed){
+        force.textContent=t('Flipped ','已反向 ')+(env.preview>0?'+':'−')+unit;
+      }
+    }
     notice.hidden=!env.done;
     if(env.done&&env!==last){
       last=env;
@@ -129,6 +163,16 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
         if(!ok)notice.textContent=t('Time limit reached','达到步数上限');
         const result=document.createElement('small');
         const other=simulate(key,inputs.get(key)[Number(start.value)-1000]);
+        if(policy==='treeyeert'){
+          const off=env.threshold===Infinity;
+          Object.assign(other,{strength:env.strength,threshold:off?52:Infinity});
+          // Compute the comparison in an isolated world on this exact seed.
+          while(!other.done)for(const op of tick(other,policy)){}
+          const steps=run=>run.terminal?run.steps:t('timeout','超时');
+          const own=off?t('Off','关闭'):'t ≥ '+env.threshold;
+          result.textContent=own+' '+steps(env)+' · '+(off?'t ≥ 52':t('Off','关闭'))+' '+steps(other);
+          notice.append(result);finish.disabled=true;return;
+        }
         const alt=policy==='improved'?'initial':'improved';
         while(!other.done)for(const op of tick(other,alt)){}
         const summary=(label,entry)=>label+' '+(entry.terminal?entry.steps:t('timeout','超时'));
@@ -166,7 +210,9 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
       }else if(key==='acro'){
         const opt=new Option(t('PPO tree','PPO 蒸馏树'),'tree');
         opt.disabled=!tree;
-        version.replaceChildren(new Option(t('Revised','改进版'),'improved'),new Option(t('Initial','初版'),'initial'),opt);
+        version.replaceChildren(new Option(t('Revised','改进版'),'improved'),new Option(t('Initial','初版'),'initial'),opt,
+          new Option('178 B','treeyeert'));
+        if(!update&&params.get('policy')==='treeyeert')version.value='treeyeert';
         if(!tree)loadTree().then(()=>{
           if(signal.aborted||!opt.isConnected)return;
           opt.disabled=!tree;
@@ -184,18 +230,31 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
     treeLink.hidden=policy!=='tree';
     trialLink.hidden=!isBox(key);
     if(isBox(key))trialLink.href=link('heuristic_learning/results/trials.jsonl#L'+lineFor(key,policy));
-    Object.assign(task,runs[key],isBox(key)?boxProgram(key,policy,t):describe(key,policy,t));
+    const six=policy==='treeyeert';
+    comparison.hidden=!six;
+    const changed=six&&(threshold.value!=='52'||motor.value!=='100');
+    Object.assign(task,six?alternate:runs[key],six?thresholdProgram(t,clock(),Number(motor.value)/100):
+      isBox(key)?boxProgram(key,policy,t):describe(key,policy,t));
+    verify?.(six?policy:null);
     task.dt=(isBox(key)||key==='cart') ? .02 : key==='acro' ? .2 : .071;
-    el.textContent=environment[key].name.split('-')[0];
+    el.textContent=six?(changed?t('Variant','对照组'):'178 B'):environment[key].name.split('-')[0];
     task.reset();
     if(update){
       const url=new URL(location.href);
       for(const [p,v] of Object.entries({env:key,policy,start:start.value}))url.searchParams.set(p,v);
+      for(const [name,value,standard] of [['threshold',threshold.value,'52'],['power',motor.value,'100']]){
+        if(six&&value!==standard)url.searchParams.set(name,value);
+        else url.searchParams.delete(name);
+      }
       url.searchParams.delete('line');history.replaceState(null,'',url);restart();
     }
   }
   configure();
-  pick.onchange=version.onchange=start.onchange=configure;
+  pick.onchange=version.onchange=start.onchange=threshold.onchange=motor.onchange=configure;
+  jump.onclick=()=>{
+    const n=env.flips;
+    seekTo(()=>env.flips>n,true);
+  };
   finish.onclick=()=>{task.reset();seekTo(()=>false)};
   return task;
 }

@@ -93,6 +93,11 @@
       row.id=e.id;row.dataset.group=group;row.dataset.search=[...name,...e.name,...e.detail,e.id,...e.files].join(' ').toLowerCase();
       heading.append(anchor('#'+e.id,e.name));
       const ref=[[file(e.guide),['Protocol ↗','实验设置 ↗']],...e.files.filter(f=>f!==e.guide).map(f=>[file(f),f.split('/').pop()])];
+      if(window.labCases['kori-locomotion']&&['swimmer','quad'].includes(e.id))
+        ref.unshift([local('','kori-locomotion','control='+(e.id==='swimmer'?'swim':'kori-quad')),
+          e.id==='quad'?['Test the restart →','测试恢复方式 →']:['Try steering →','测试转向 →'],'run']);
+      if(window.labCases['kori-fetch']&&['slide','push','pick'].includes(e.id))
+        ref.unshift([local('','kori-fetch','task='+e.id),['Run Fetch →','运行机械臂 →'],'run']);
       if(window.labCases['kori-adroit']&&['hammer','relocate'].includes(e.id))
         ref.unshift([local('','kori-adroit','task='+e.id),
           e.id==='hammer'?['Swing the hammer →','挥锤 →']:['Lift the ball →','搬球 →'],'run']);

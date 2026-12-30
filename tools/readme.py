@@ -69,7 +69,7 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-RUNNABLE = {'kori-adroit','jepa999','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'algorithms':'Paper','essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code', 'weights':'Project'}
 SHORT = {
@@ -125,6 +125,10 @@ def bullet(e, site, lang):
     refs = []
     if key=='kori':
         refs.append(link(('39 experiments','39 项实验')[lang],SITE+'experiments/'+('?lang=zh' if lang else '')))
+    if key=='classic':
+        refs.append(link(('178 B Acrobot','178 B 摆起')[lang],SITE+('?lang=zh&' if lang else '?')+'env=acro&policy=treeyeert#classic'))
+    if key=='kori-adroit':
+        refs.append(link(('286 B hammer','286 B 挥锤')[lang],SITE+('?lang=zh&' if lang else '?')+'task=hammer&revision=pulse#kori-adroit'))
     if key=='kori-five':
         refs.append(link(('Compare paired starts','对照实验')[lang],SITE+'experiments/'+('?lang=zh' if lang else '')+'#act'))
     if key=='go':
@@ -132,7 +136,10 @@ def bullet(e, site, lang):
         refs.append(link(('6.2 self-play','6.2 自弈')[lang],site+'#go'))
         refs.append(link(('Pachi rematch','Pachi 重赛')[lang],SITE+('?lang=zh&' if lang else '?')+'player=63-selected&rival=rerun&game=1#go-check'))
     elif key in RUNNABLE:
-        refs.append(link(('Run','运行')[lang],site+'#'+key))
+        label=('Quadruped','四足') if key=='kori-locomotion' else ('Run','运行')
+        refs.append(link(label[lang],site+'#'+key))
+        if key=='kori-locomotion':
+            refs.append(link(('Swimmer','游动')[lang],SITE+('?lang=zh&' if lang else '?')+'control=swim#kori-locomotion'))
     if key=='bnn':
         refs.append(link(('Experiment index','实验索引')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')))
     if key=='lbg':

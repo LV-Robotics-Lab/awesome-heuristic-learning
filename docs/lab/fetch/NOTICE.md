@@ -1,0 +1,11 @@
+# Fetch controller and model credits
+
+The executable policy in [arm.py.txt](arm.py.txt) is a byte-for-byte copy of [arm.py](https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/fetch/arm.py), copyright 2026 Heuristic Learning Experiments contributors. See the [policy license](LICENSE-Policy.txt). The same authors provide the [task protocol](https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/fetch/USAGE.md) and paired evaluation records. The viewer adds pause points and execution tracing in memory. Selecting **8* · Single** runs a local modification with the tap branch disabled at line 193. Its code tab shows that change. The original file remains available above.
+
+The environment bridge follows [Gymnasium Robotics 1.4.3](https://github.com/Farama-Foundation/Gymnasium-Robotics/tree/v1.4.3/gymnasium_robotics/envs/fetch) and its [MuJoCo utilities](https://github.com/Farama-Foundation/Gymnasium-Robotics/blob/v1.4.3/gymnasium_robotics/utils/mujoco_utils.py). See the [Farama software license](LICENSE-Farama.txt). Starting states were obtained by resetting the three environments with the published seeds.
+
+## Robot assets
+
+The browser reads the original Fetch scene files and meshes on demand from the [Gymnasium Robotics 1.4.3 release](https://pypi.org/project/gymnasium-robotics/1.4.3/#files). It checks each member against its recorded length and SHA-256 digest. The viewer uses custom materials, a tabletop grid, a wireframe goal and a trail of observed object positions. This directory contains file locations and digests. Robot geometry, textures and the wheel remain at their original sources.
+
+OpenAI adapted the Fetch Robotics models. The model assets have their own terms. See the [Farama asset notices](https://github.com/Farama-Foundation/Gymnasium-Robotics/blob/v1.4.3/gymnasium_robotics/envs/assets/LICENSE.md) and the [Fetch Robotics description package](https://github.com/fetchrobotics/fetch_ros/blob/indigo-devel/fetch_description/package.xml). The original package identifies its license as [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).

@@ -12,6 +12,7 @@ const programs={
   jepa999:{label:['Cheng · 999 B','Cheng · 999 B'],dir:'code2jepa',physics:'mj42',runtime:'python',custom:true},
   code2jepa:{label:['Code2JEPA','Code2JEPA'],dir:'code2jepa',physics:'mj42',runtime:'python',custom:true},
   'kori-adroit':{label:['Adroit Hand','Adroit 灵巧手'],dir:'adroit',physics:'mj42',runtime:'python',custom:true,finish:true},
+  'kori-fetch':{label:['Fetch','Fetch 机械臂'],dir:'fetch',physics:'mj42',runtime:'python',custom:true,finish:true},
   'kori-five':{label:['11M-ACT','11M-ACT'],dir:'kori',physics:'mj42',runtime:'python',finish:true},
   'demoparty':{label:['DemoParty · YAM','DemoParty · YAM'],dir:'demoparty',runtime:'python',finish:true},
   'myjepa':{label:['MyJEPA · PiPER','MyJEPA · PiPER'],dir:'myjepa',physics:'mj42',finish:true},

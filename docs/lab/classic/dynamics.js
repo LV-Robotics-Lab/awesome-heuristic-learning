@@ -42,8 +42,8 @@ function wrap(x){
   while(x< -PI)x+=2*PI;
   return x;
 }
-function acroStep(state,u) {
-  const torque=u-1, dt=.2;
+function acroStep(state,u,strength=1) {
+  const torque=(u-1)*strength, dt=.2;
   const slope=(d,h)=>{
     const next=state.map((x,i)=>x+h*d[i]);
     return invoke('derivative',()=>derivative(next,torque));
@@ -61,11 +61,11 @@ export function observe(key,s){
   return [cos(a),sin(a),cos(b),sin(b),v,w].map(f);
 }
 export function simulate(key,initial){
-  return {key, state:initial.slice(),steps:0,score:0, action:null, done:false, terminal:false,
+  return {key, state:initial.slice(),strength:1,flips:0,reversed:false,steps:0,score:0, action:null, done:false, terminal:false,
     step(u) {
       if(this.done||!Number.isInteger(u)||u<0||u>(key==='cart'?1:2))throw Error('Invalid transition');
       const advance=({cart:cartStep,mountain:carStep,acro:acroStep})[key];
-      const s=this.state=invoke(advance.name,()=>advance(this.state,u));
+      const s=this.state=invoke(advance.name,()=>advance(this.state,u,this.strength));
       const end=this.terminal=key==='mountain'?s[0]>=.5&&s[1]>=0:
         key==='cart'?Math.abs(s[0])>2.4||Math.abs(s[2])>12*2*PI/360:invoke('height',()=>height(s))>1;
       this.action=u;this.pending=null;

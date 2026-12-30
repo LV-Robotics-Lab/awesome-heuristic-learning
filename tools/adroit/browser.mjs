@@ -20,8 +20,9 @@ try{
     if(out)appendFileSync(out,JSON.stringify(r)+'\n');
     if(quick||(++n)%16===0)console.log(r.task,r.mode,r.seed,r.first,r.success_steps,r.last,r.return,r.fingers);
   });
-  for(const task of ['relocate','hammer']){
-    await page.evaluate(async ({task,quick})=>{
+  const pulse=process.argv.includes('--pulse');
+  for(const task of pulse?['hammer']:['relocate','hammer']){
+    await page.evaluate(async ({task,quick,pulse})=>{
       await new Promise((resolve,reject)=>{
         const w=new Worker('./probe.mjs',{type:'module'});
         let pending=Promise.resolve();
@@ -31,8 +32,8 @@ try{
           else if(data.done){w.terminate();resolve(pending)}
           else pending=pending.then(()=>window.record(data));
         };
-        w.postMessage({task,quick});
+        w.postMessage({task,quick,pulse});
       });
-    },{task,quick});
+    },{task,quick,pulse});
   }
 }finally{await browser.close()}

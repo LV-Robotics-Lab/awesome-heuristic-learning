@@ -1,0 +1,28 @@
+.fetch-arm .fetch-state,.fetch-arm .fetch-jump,.fetch-arm .fetch-angle{
+  position:absolute;z-index:2;color:#f4f9fa;font:540 12px/1.25 Geist,sans-serif;
+  background:#172729de;border:1px solid #eaf7f32d;border-radius:7px;padding:6px 10px;
+  max-width:calc(100% - 24px);white-space:nowrap
+}
+.fetch-arm .fetch-state{left:12px;top:12px;pointer-events:none;font-variant-numeric:tabular-nums}
+.fetch-arm .fetch-state.reached{background:#006451ee;color:#e5fff3}
+.fetch-arm .fetch-jump{left:53%;transform:translateX(-50%);bottom:15px;cursor:pointer}
+.fetch-arm .fetch-angle{right:12px;top:12px;cursor:pointer}
+.fetch-arm .fetch-jump:hover,.fetch-arm .fetch-angle:hover{background:#354648}
+.fetch-arm .fetch-jump[hidden]{display:none}
+.fetch-arm .fetch-jump:focus-visible,.fetch-arm .fetch-angle:focus-visible{outline:2px solid #ff6934}
+@media(max-width:500px){
+ .fetch-arm .fetch-state,.fetch-arm .fetch-jump,.fetch-arm .fetch-angle{font-size:11px;padding:5px 8px}
+ .fetch-arm .fetch-state{left:8px;top:8px}
+ .fetch-arm .fetch-angle{right:8px;top:8px}
+ .fetch-arm .fetch-jump{bottom:10px;left:55%}
+}
+/* Keep the complete command and the active Python path readable on phones. */
+@container editor (max-width:504px){
+ .fetch-arm .watch{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:2px 8px}
+ .fetch-arm .watch output{grid-column:1/-1;grid-row:2;font-size:11.5px;line-height:1.18}
+ .fetch-arm .watch .hint{grid-column:2;grid-row:1}
+ .fetch-arm .exec-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;
+   grid-template-rows:24px 29px;align-items:center;gap:1px 6px}
+ .fetch-arm .exec-bar .exec-path{grid-column:1/-1;grid-row:2;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+ .fetch-arm .exec-bar .exec-button{grid-column:2;grid-row:1}
+}
