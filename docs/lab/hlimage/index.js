@@ -436,7 +436,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   }
   function guard(){
     clearTimeout(watchdog);
-    if(busy&&(!ready||!paused))watchdog=setTimeout(()=>problem(new Error('Timeout'),t('Python timed out. Try again.','运行超时，请重试。')),90000);
+    if(busy&&(!ready||!paused))watchdog=setTimeout(()=>problem(new Error('Timeout'),t('Python timed out. Try again.','运行超时，请重试。')),ready?90000:240000);
   }
   function hold(value,once=false){
     if(!busy||!canPause||!ready)return;
@@ -455,7 +455,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     reset();
     busy=true;paused=once;progress=t('Preparing files…','准备文件…');
     if(!python){
-      const w=python=new Worker(resource('./worker.js'),{type:'module'});
+      const w=python=new Worker(resource('./worker.js?v=progress'),{type:'module'});
       const fail=e=>problem(e,t('Could not run Python. Check the connection and retry.','Python 未能运行，请检查网络后重试。'));
       w.onerror=fail;
       w.onmessage=({data:d})=>{
@@ -467,6 +467,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
           else fail(Error(d.message));
           return;
         }
+        if(d.type==='progress')progress=t('Packages','依赖包')+' · '+d.n+' / '+d.total;
         if(d.type==='packages')progress=t('Loading packages…','正在加载依赖…');
         if(d.type==='source')progress=t('Source files','源文件')+' · '+d.n+' / '+d.total;
         if(d.type==='importing')progress=t('Importing classifier…','正在导入分类器…');

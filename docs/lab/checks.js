@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='flow')return row(t('Dye mixing · Algorithm 13','染料混合 · 论文算法 13'),
+    t('The four-step switch scored −7.425 over 100 actions. Switching every step scored −13.372. Keeping the horizontal walls moving scored −17.493. All three runs matched the native dye, velocity and pressure fields after every action.',
+      '100 个动作后，每 4 步换向得 −7.425 分，每步换向得 −13.372 分，一直驱动上下壁得 −17.493 分。三种方案的染料、速度与压力场在每个动作后都与原版一致。'),
+    t('We implemented the paper’s switching rule in BEACON mixing-v0. The two comparisons are ours. This test covers one deterministic initial patch and does not rerun the coding agent.',
+      '按论文的换向规则在 BEACON mixing-v0 中运行。两组对照由本站设置。这里只核对固定初始染料块，不涉及编程智能体的搜索过程。'),
+    'flow/README.md','flow/fields.csv',t('Field checks','逐步核对'));
   if(id==='hlimage')return row(t('HL-ImageNet · Phase 2','HL-ImageNet · 第二阶段'),
     t('Chrome and native Python agreed on all 4,000 Tiny ImageNet photos before and after verification. The last eight checks raised training accuracy from 55.35% to 84.00%. Validation accuracy fell from 51.90% to 50.55%.',
       '对 4,000 张 Tiny ImageNet 照片，Chrome 和原生 Python 在附加检查前后的分类逐张一致。八轮额外检查把训练准确率从 55.35% 提到 84.00%，验证准确率从 51.90% 降至 50.55%。'),

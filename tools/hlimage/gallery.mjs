@@ -15,14 +15,15 @@ try{
   const bench=page.locator('.bench.hlimage');
   const btn=selector=>bench.locator(selector);
   const done=async()=>{
-    await page.waitForFunction(()=>!!document.querySelector('.hi-review:not([hidden]),.hi-summary[title]:not([title=""])'),null,{timeout:120000});
-    assert.ok(!(await btn('.hi-summary').getAttribute('title')));
+    await page.waitForFunction(()=>!!document.querySelector('.hi-review:not([hidden]),.hi-summary[title]:not([title=""])'),null,{timeout:300000});
+    assert.equal((await btn('.hi-summary').getAttribute('title'))||'','');
   };
   const assertReady=async()=>{
     await bench.locator('.toggle:enabled').waitFor({timeout:70000});
-    assert.ok(!(await btn('.hi-summary').getAttribute('title')));
+    assert.equal((await btn('.hi-summary').getAttribute('title'))||'','');
     assert.equal(await page.locator('.lab-tabs a[aria-current]').getAttribute('href'),'#cifar100');
-    assert.equal(await page.locator('.lab-tabs a').count(),12);
+    assert.equal(await page.locator('.lab-tabs a[href="#cifar100"]').count(),1);
+    assert.equal(await page.locator('.lab-tabs a[href="#hlimage"]').count(),0);
   };
   const fit=async width=>{
     await page.setViewportSize({width,height:900});
@@ -34,8 +35,8 @@ try{
   await assertReady();
   for(const width of [320,375,820,821,1024,1440])await fit(width);
   await btn('.step').click();
-  await bench.locator('.hi-trace .on, .hi-summary[title]:not([title=""])').first().waitFor({timeout:120000});
-  assert.ok(!(await btn('.hi-summary').getAttribute('title')));
+  await bench.locator('.hi-trace .on, .hi-summary[title]:not([title=""])').first().waitFor({timeout:300000});
+  assert.equal((await btn('.hi-summary').getAttribute('title'))||'','');
   if(await btn('.hi-review').isHidden()){
     const first=await btn('.hi-trace .on b').textContent();
     await btn('.step').click();

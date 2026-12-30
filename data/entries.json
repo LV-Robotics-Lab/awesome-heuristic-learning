@@ -846,12 +846,14 @@
     "author": "Garnier et al.",
     "year": 2026,
     "summary": [
-      "Can code regulate a fluid flow from partial measurements? Coding agents tested and revised explicit feedback laws on thirteen simulated control tasks.",
-      "能否根据部分测量值控制流体？编程智能体在十三项仿真控制任务上测试并修改显式反馈律。"
+      "Coding agents tried controllers on thirteen fluid tasks. In dye mixing, a program switches between horizontal and vertical wall motion every two seconds. Its only input is the action count.",
+      "编程智能体在十三项流体控制任务中试验并改写程序。混合染料时，程序只读步号，每两秒切换一次横向和纵向壁面运动。"
     ],
     "links": {
       "Paper": "https://arxiv.org/abs/2607.11565",
       "Prompts": "https://github.com/DonsetPG/fluid-heuristic-learning",
+      "Algorithm 13": "https://arxiv.org/html/2607.11565v1#alg13",
+      "BEACON": "https://github.com/jviquerat/beacon/blob/0a8a2387580f7dc699da0484d9fd42c7f56cfd0e/beacon/mixing/mixing.py",
       "X": "https://x.com/pg_dons/status/2056411691026354654",
       "Essay": "https://donsetpg.github.io/#/blog/heuristic-learning-for-fluid-dynamics-a-case-study",
       "Weng’s quote": "https://x.com/Trinkle23897/status/2056426750574477491"
@@ -860,8 +862,8 @@
       "kind": "named",
       "source": "https://arxiv.org/abs/2607.11565",
       "why": [
-        "Each agent sees the public benchmark interface. It tests a controller, examines results and revises the implementation. The repository documents task prompts and evaluation budgets.",
-        "智能体只用基准开放的接口测试控制器，分析结果后修改实现。仓库提供了任务提示和评测预算。"
+        "Each agent sees the public benchmark interface. It tests a controller, examines results and revises the implementation. The published mixing controller repeats a short schedule. Only the search uses feedback about mixing quality.",
+        "智能体只用基准开放的接口测试控制器，分析结果后修改实现。论文中的混合控制器执行固定的换向周期，只有搜索阶段用到混合效果的反馈。"
       ]
     }
   },

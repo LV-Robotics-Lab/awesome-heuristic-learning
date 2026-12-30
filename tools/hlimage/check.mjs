@@ -31,14 +31,22 @@ const totals={train:[0,0],val:[0,0]};
 try{
   const page=await browser.newPage();
   console.log('Engine',browser.version());
+  page.on('console', message=>console.log(message.text()));
   page.on('requestfailed', r=>console.warn(r.url(),r.failure()?.errorText));
   await page.goto(new URL('source.json',base).href);
   await page.evaluate(()=>{
     const w=new Worker('./worker.js',{type:'module'});
     window.evaluateImage=image=>new Promise((resolve,reject)=>{
-      const timer=setTimeout(()=>reject(Error('Prediction timeout')),150000);
+      let timer;
+      const watch=()=>{
+        clearTimeout(timer);
+        timer=setTimeout(()=>reject(Error('Prediction timeout')),300000);
+      };
+      watch();
       w.onerror=e=>reject(Error(e.message));
       w.onmessage=({data:d})=>{
+        if(['source','packages','progress','importing','ready'].includes(d.type))watch();
+        if(d.type==='progress')console.log('Python dependencies',d.n,'/',d.total);
         if(d.type==='ready')window.versions=d.versions;
         if(d.type==='error')reject(Error(d.message));
         if(d.type==='result'){
@@ -64,6 +72,7 @@ try{
     }
     if((start+batch.length)%100===0||start===0)console.log(new Date().toISOString(),start+batch.length,totals);
   }
+  assert.deepEqual(totals,{train:[2000,2000],val:[2000,2000]});
   const csv=lines.join('\n')+'\n';
   await writeFile(output,csv);
   console.log(createHash('sha256').update(csv).digest('hex'),totals);

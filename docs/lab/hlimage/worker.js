@@ -29,6 +29,18 @@ async function code(){
   await Promise.all([download(),download(),download()]);
   return files;
 }
+// Let the host distinguish a slow first download from a stuck classifier.
+// Resource timing observes the unmodified, integrity-checked Pyodide fetches.
+function watchPackages(){
+  if(!self.PerformanceObserver)return;
+  const done=new Set(),prefix=url('./wheels/');
+  const observer=new PerformanceObserver(list=>{
+    for(const {name} of list.getEntries())if(name.startsWith(prefix))done.add(name);
+    if(done.size)emit('progress',{n:done.size,total:13});
+  });
+  observer.observe({entryTypes:['resource']});
+  return observer;
+}
 async function boot(){
   const pyRoot=url('../pybot/python/');
   const [python,source,monitor,hsv,pyramid]=await Promise.all([
@@ -42,8 +54,11 @@ async function boot(){
       stdout:()=>{},stderr:()=>{}
     }).then(async py=>{
       emit('packages');
-      await py.loadPackage(['scikit-image','opencv-python'],{checkIntegrity:true,messageCallback:()=>{},
-        errorCallback:message=>{throw Error(message)}});
+      const timer=watchPackages();
+      try{
+        await py.loadPackage(['scikit-image','opencv-python'],{checkIntegrity:true,messageCallback:()=>{},
+          errorCallback:message=>{throw Error(message)}});
+      }finally{timer?.disconnect()}
       emit('installed');
       return py;
     }),code(),read(url('./observe.py')).then(r=>r.text()),read(url('./hsv.py')).then(r=>r.text()),

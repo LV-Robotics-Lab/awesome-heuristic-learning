@@ -1,4 +1,4 @@
-import {attachChecks} from './checks.js?v=hlimage';
+import {attachChecks} from './checks.js?v=flow';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
@@ -78,6 +78,7 @@ const icons={
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   cifar100:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
   classic:'M2 19 9 7l4 7 3-5 6 10ZM16 9V2m0 0h5l-2 2 2 2h-5',
+  flow:'M3 6q2-4 6 0t6 0 6 0M3 12q2-4 6 0t6 0 6 0M3 18q2-4 6 0t6 0 6 0',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
   ant:'M8 10h8v4H8ZM8 10 5 5 2 8m14 2 3-5 3 3M8 14l-3 5-3-3m14-2 3 5 3-3',
   envpool:'M2 21h20M8 21v-4h8v4m-4-4 4-7-7-6M6 4a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm8 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z',
@@ -171,6 +172,7 @@ function choose(id,scroll=false,restore=null){
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
+    if(active==='flow')url.searchParams.delete('compare');
     if(active==='hlimage')url.searchParams.delete('pair');
     if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
     if(active==='cifar100')for(const key of ['model','example','rule'])url.searchParams.delete(key);
@@ -183,11 +185,11 @@ function choose(id,scroll=false,restore=null){
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(goModes.includes(id)?'go63':id==='ant'?'envpool':id==='hlimage'?'cifar100':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(id==='pybot'||id==='hlimage'){
+  if(id==='pybot'||id==='hlimage'||id==='flow'){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v=1').then(async ({mount})=>{
+    import('./'+id+'/index.js?v='+(id==='hlimage'?'progress':'1')).then(async ({mount})=>{
       if(signal.aborted)return;
       await mount({panel,signal,svg,tr,pretty,imagePicker});
       if(!signal.aborted)attachChecks(panel,{id,t:tr});
