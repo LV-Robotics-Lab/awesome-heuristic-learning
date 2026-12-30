@@ -1,4 +1,5 @@
 # Preserve upstream generated JavaScript without normalizing its whitespace.
+docs/lab/throw/scene.js -whitespace linguist-vendored
 docs/lab/vendor/mujoco.js -whitespace linguist-vendored
 docs/lab/vendor/mj42/init.js -whitespace linguist-vendored
 docs/lab/pybot/python/* -whitespace linguist-vendored

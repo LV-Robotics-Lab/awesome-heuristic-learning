@@ -3673,12 +3673,11 @@
     "author": "cooleryu",
     "year": 2026,
     "summary": [
-      "A 128 × 128 RGB frame tells the controller which task to perform. A wrist that obscured a block led to a change in the approach.",
-      "从一张 128 × 128 的 RGB 图判断任务。手腕挡住积木后，作者调整了接近路线。"
+      "One RGB image identifies the task. When a ram hits a block, the arm looks again and adjusts where it will grasp.",
+      "程序先用一张 RGB 图判断任务。撞杆推开方块后，机械臂再次看图，调整抓取位置。"
     ],
     "links": {
-      "Code": "https://github.com/cooleryu/hl-jepa",
-      "Policy": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/policy.py",
+      "Code": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/policy.py",
       "Readable": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/policy_readable.py",
       "Trials": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/policy_work/trials_4_5.jsonl",
       "Evaluation": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/eval/benchmark.py"
@@ -3746,13 +3745,13 @@
       "Panda 仿真机械臂没能投中移动的杯子。下一次根据这次飞行轨迹修改松爪时机。"
     ],
     "links": {
-      "Code": "https://github.com/Misakago/make-it-miss",
+      "Code": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/src/sim/learn.ts",
       "Demo": "https://make-it-miss.togetherconsider.workers.dev/",
-      "Update": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/src/sim/learn.ts"
+      "Results": "https://github.com/Misakago/make-it-miss/tree/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/tools/fixed-wait"
     },
     "detail": [
-      "The author’s example starts with a 122.4 mm miss. The revised predictor opens the gripper 140 ms later. The ball then passes through the rim 5.6 mm from its center. The site lets you inspect the flight and retry.",
-      "作者展示的第一次投掷偏了 122.4 毫米。更新预测器后晚 140 毫秒松手，球穿过杯口时距中心 5.6 毫米。原网页可以查看飞行轨迹并重试。"
+      "The first throw misses the cup by 122.4 mm. The learned rule and a fixed 140 ms delay both bring that down to 5.6 mm on the same start. On 120 two-ball trials the fitted arm catches both balls 105 times. The fixed delay succeeds 97 times.",
+      "第一次投掷偏离杯心 122.4 毫米。拟合新规则和固定等 140 毫秒在原地重试时都只偏了 5.6 毫米。换成 120 个双球开局，拟合版两球都接住了 105 次，固定等待版接住了 97 次。"
     ],
     "scope": {
       "kind": "named",

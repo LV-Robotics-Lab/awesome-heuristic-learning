@@ -1,5 +1,6 @@
 // Stable fragments connect the collection and both READMEs to these runners.
 window.labCases = {
+  hl3550:['Tabletop','桌面操作','cooleryu · RGB','3,550 B','physics'],
   jepa3d:['Tabletop','桌面操作','DrErwin · JEPA 3D','4,489 B','physics'],
   'jepa-fivecpu':['Tabletop','桌面操作','Gao · Five on CPU','4,918 B','physics'],
   jepa4868:['Tabletop','桌面操作','Tang · Approach','4,868 B','physics'],
@@ -27,6 +28,7 @@ window.labCases = {
   'airpods499':['SCARA','SCARA','AirPods','499 B','physics'],
   'jepa-hl':['PiPER','PiPER','JEPA-HL','4,856 B','physics'],
   'kori-five':['PiPER','PiPER','11M-ACT','5,035 B','physics'],
+  'one-miss':['Learn from a miss','从失投中学习','Franka Panda','100 Hz','physics'],
   letters1746:['JEPA letters','JEPA 拼字','Ken Wu','1,746 B','physics'],
   'demoparty':['YAM','双臂','DemoParty','26,071 B','physics'],
   'myjepa':['MyJEPA','MyJEPA','Haochen Zhao','4,335 B','physics'],

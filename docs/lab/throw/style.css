@@ -1,0 +1,28 @@
+.throw-lab .viewport{background:#191f21}
+.throw-tag,.throw-fit{position:absolute;top:12px;left:12px;background:#15201ee6;border:1px solid #42534e;
+  color:#e6ede9;padding:7px 10px;font-size:12px;border-radius:7px;line-height:1.4;pointer-events:none}
+.throw-tag b{color:#c2ddd7;font-weight:550}
+.throw-tag b:not(:empty){margin-right:8px}
+.throw-tag[data-result=pass] b,.throw-fit .chosen{color:#94edbb}
+.throw-tag[data-result=miss] b{color:#ffa587}
+.throw-fit{left:auto;right:12px;background:#15201ef5;min-width:150px}
+.throw-fit strong{display:block;font-weight:550;margin-bottom:4px}
+.throw-fit div{display:flex;justify-content:space-between;gap:12px;padding-block:2px}
+.throw-fit b{font:12px var(--mono)}
+.throw-lab .stage .measure{gap:5px;justify-content:space-between}
+.throw-lab .stage-head .table-source{max-width:135px}
+@container stage (max-width:580px){
+  .throw-lab .stage-head .table-source{max-width:none}
+  .throw-lab .stage-head:not(:has(.table-layout)) .table-revision{grid-column:2/4}
+  .throw-lab .measure span{flex-direction:column;align-items:center;gap:3px}
+}
+@container stage (max-width:455px){
+  .throw-tag,.throw-fit{font-size:11px;top:8px;left:8px;padding:5px 7px}
+  .throw-fit{right:8px;left:auto;top:43px;min-width:127px}
+  .throw-fit b{font-size:11px}
+  .throw-fit div{padding:0}
+}
+@container stage (max-width:325px){
+  .throw-lab .stage-head{grid-template-columns:1fr 1.23fr .78fr}
+  .throw-lab .measure small,.throw-lab .measure b{font-size:10.5px}
+}

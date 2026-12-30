@@ -1,5 +1,5 @@
-import {tables} from './tables.js?v=color1';
-import {Runner} from './runner.js?v=color1';
+import {tables} from './tables.js?v=throw2';
+import {Runner} from './runner.js?v=throw2';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){

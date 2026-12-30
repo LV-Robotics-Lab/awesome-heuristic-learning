@@ -1,0 +1,33 @@
+{
+  "pyodide": {
+    "abi_version": "2026_0",
+    "arch": "wasm32",
+    "platform": "emscripten_5_0_3",
+    "python": "3.14.2"
+  },
+  "sha256": {
+    "calls.js": "477c325c36f27cba9ed7ed809f4517577f4ce14fcd09abeda37aaa6baef3407f",
+    "hl3550/arena.py": "555a99a144cdfc62be824176a5adced89835b312bdd4fdb9beba7a909f044a31",
+    "hl3550/bridge.py": "ec23aed964553a599f9c3edf73cea191f7bb7f76c0ae831b882d04c3e52dd388",
+    "hl3550/controller.js": "5db398b6433032321d7733f56c165e5d2e785dc20e35228b4c452f7155495de6",
+    "hl3550/digests.js": "f8ee9bd3a7fe9c1a6637d2fa7b17645e1e5a5fb54935fbc59b812ecdcd06c3f8",
+    "hl3550/explain.js": "6bed0d159fb7cc1ae8fb871c89bcda873667405ca24ff5e7a88097e6778f83e2",
+    "hl3550/index.js": "4ac214401e0fdf10337b85411a6b8d5bf294980ea4c633cbcbd515045b0b8552",
+    "hl3550/policy.py": "45d2169e5d0374e834f1a7a36807981a46da5ec22260f953981186ccc0dda871",
+    "hl3550/sensor.bin": "26bd32ff55e61ae6616304537374ef922c0e56f4da2b9eac9521d3e352af83b4",
+    "hl3550/sensor.js": "71ef408fdf78f69493fac4d18a31d7ec964bae95df370009fa99acae258a9aae",
+    "hl3550/world.js": "8a9655e1b97acc45507a239b234e8e48486bca94d7ce61f2ebe46b222c62b0d5",
+    "hlimage/wheels/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf",
+    "jepa2265/simulation.js": "96f5cf6fd5af7a8d4e6b2cbf1d5a8d6d5d8680de687a5809cb2f64cb442530a4",
+    "jepa2265/source.js": "6643ca9b15d476fd1d391a81d156c8926f070deb4d51d5be3abbad4744a899ef",
+    "pybot/python/pyodide-lock.json": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+    "pybot/python/pyodide.asm.mjs": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+    "pybot/python/pyodide.asm.wasm": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+    "pybot/python/pyodide.mjs": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70",
+    "pybot/python/python_stdlib.zip": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+    "runner.js": "34d0892e50f673962ba618df3ca0d161debc43701ae21a08f67ef1cf855a5dd3",
+    "upstream.js": "58f396962530d8c1289bac9402fe6dbf2069812ceed4dd860aa960f893997cb9",
+    "vendor/mj42/init.js": "1568ac2412e411a05a0f769dccefd7dead4bfaf50346bd04d654965a9d4daa14",
+    "vendor/mj42/mujoco.bin": "4735b338cf1fe708e3ebe3d73c6d3b3d2b6d4e7f0054ad222b69db58c8a70c42"
+  }
+}

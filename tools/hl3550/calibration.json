@@ -1,0 +1,62 @@
+{
+  "development_seeds": [
+    0,
+    7
+  ],
+  "modes": [
+    "nominal",
+    "perturbed"
+  ],
+  "tasks": [
+    {
+      "task": 0,
+      "frames": 20,
+      "mae_rgb": 0.1489,
+      "mae_bright": 1.1527,
+      "correct_class_on_both": 4,
+      "initial": 4,
+      "max_abs_initial_action": 0.0,
+      "max_abs_initial_xy_mm": 0.0
+    },
+    {
+      "task": 1,
+      "frames": 16,
+      "mae_rgb": 0.08468,
+      "mae_bright": 0.66206,
+      "correct_class_on_both": 4,
+      "initial": 4,
+      "max_abs_initial_action": 0.00198,
+      "max_abs_initial_xy_mm": 0.195322
+    },
+    {
+      "task": 2,
+      "frames": 20,
+      "mae_rgb": 0.09551,
+      "mae_bright": 0.52878,
+      "correct_class_on_both": 4,
+      "initial": 4,
+      "max_abs_initial_action": 0.005851,
+      "max_abs_initial_xy_mm": 0.297112
+    },
+    {
+      "task": 3,
+      "frames": 39,
+      "mae_rgb": 0.06259,
+      "mae_bright": 0.42492,
+      "correct_class_on_both": 4,
+      "initial": 4,
+      "max_abs_initial_action": 0.0,
+      "max_abs_initial_xy_mm": 0.0
+    },
+    {
+      "task": 4,
+      "frames": 20,
+      "mae_rgb": 0.09313,
+      "mae_bright": 0.34531,
+      "correct_class_on_both": 4,
+      "initial": 4,
+      "max_abs_initial_action": 0.0,
+      "max_abs_initial_xy_mm": 0.192916
+    }
+  ]
+}

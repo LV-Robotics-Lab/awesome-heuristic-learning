@@ -1,0 +1,208 @@
+{
+  "policy": {
+    "path": "policy.py",
+    "raw_bytes": 3550,
+    "official_max_bytes": 5000,
+    "official_byte_compliant": true,
+    "line_count": 73,
+    "imports_used": [
+      "math",
+      "numpy"
+    ],
+    "entrypoint": "act",
+    "arity": 3,
+    "ast_gate_passed": true,
+    "zero_task_id_enforced": true
+  },
+  "benchmark": {
+    "split": "holdout",
+    "seed_start": 10000,
+    "seed_end": 10199,
+    "seeds_per_task": 200,
+    "tasks_evaluated": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "modes_evaluated": [
+      "nominal",
+      "perturbed"
+    ],
+    "total_episodes": 2000,
+    "min_success_rate": 0.99,
+    "workers": 1,
+    "wall_seconds": 233.595,
+    "episodes_per_sec": 8.56
+  },
+  "latency": {
+    "single_core_mean_ms_per_step": 0.0265,
+    "single_core_p50_ms_per_step": 0.0067,
+    "single_core_p99_ms_per_step": 0.215,
+    "single_core_steps_timed": 621,
+    "parallel_in_loop_mean_ms_per_step": 0.0178,
+    "total_policy_steps": 247989
+  },
+  "aggregate": {
+    "nominal_passed": 1000,
+    "nominal_total": 1000,
+    "nominal_pct": 100.0,
+    "perturbed_passed": 1000,
+    "perturbed_total": 1000,
+    "perturbed_pct": 100.0,
+    "combined_passed": 2000,
+    "combined_total": 2000,
+    "combined_pct": 100.0,
+    "avg_steps": 123.99,
+    "subset_pass": true,
+    "official_benchmark_pass": true
+  },
+  "tasks": {
+    "0": {
+      "task_id": 0,
+      "task_name": "JEPA Letter Block Placement",
+      "modes": {
+        "nominal": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 139.4,
+          "meets_gate": true,
+          "meets_995_target": true
+        },
+        "perturbed": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 138.29,
+          "meets_gate": true,
+          "meets_995_target": true
+        }
+      },
+      "combined_passed": 400,
+      "combined_total": 400,
+      "combined_pct": 100.0,
+      "avg_steps": 138.85,
+      "status": "PASS"
+    },
+    "1": {
+      "task_id": 1,
+      "task_name": "Rubik's Cube Top-Layer 90\u00b0 Rotation",
+      "modes": {
+        "nominal": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 89.77,
+          "meets_gate": true,
+          "meets_995_target": true
+        },
+        "perturbed": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 89.7,
+          "meets_gate": true,
+          "meets_995_target": true
+        }
+      },
+      "combined_passed": 400,
+      "combined_total": 400,
+      "combined_pct": 100.0,
+      "avg_steps": 89.73,
+      "status": "PASS"
+    },
+    "2": {
+      "task_id": 2,
+      "task_name": "Precision Marker Insertion",
+      "modes": {
+        "nominal": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 145.08,
+          "meets_gate": true,
+          "meets_995_target": true
+        },
+        "perturbed": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 144.97,
+          "meets_gate": true,
+          "meets_995_target": true
+        }
+      },
+      "combined_passed": 400,
+      "combined_total": 400,
+      "combined_pct": 100.0,
+      "avg_steps": 145.02,
+      "status": "PASS"
+    },
+    "3": {
+      "task_id": 3,
+      "task_name": "Live Mid-Flight Perturbation Recovery",
+      "modes": {
+        "nominal": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 115.44,
+          "meets_gate": true,
+          "meets_995_target": true
+        },
+        "perturbed": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 115.55,
+          "meets_gate": true,
+          "meets_995_target": true
+        }
+      },
+      "combined_passed": 400,
+      "combined_total": 400,
+      "combined_pct": 100.0,
+      "avg_steps": 115.5,
+      "status": "PASS"
+    },
+    "4": {
+      "task_id": 4,
+      "task_name": "Precision AirPods Insertion",
+      "modes": {
+        "nominal": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 130.76,
+          "meets_gate": true,
+          "meets_995_target": true
+        },
+        "perturbed": {
+          "passed": 200,
+          "total": 200,
+          "success_rate": 1.0,
+          "success_pct": 100.0,
+          "avg_steps": 130.99,
+          "meets_gate": true,
+          "meets_995_target": true
+        }
+      },
+      "combined_passed": 400,
+      "combined_total": 400,
+      "combined_pct": 100.0,
+      "avg_steps": 130.88,
+      "status": "PASS"
+    }
+  }
+}

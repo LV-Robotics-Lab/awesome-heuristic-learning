@@ -49,8 +49,8 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
   if(id==='jepa2985')return row('PiPER · MuJoCo 4.2.0',
     t('The browser runs the unchanged 2,985 B Python program. Each of the five tasks has 300 paired starts. The second start shifts each free item exactly 5 mm in a sampled direction.',
       '浏览器运行未改写的 2,985 字节 Python 程序。五项任务各有 300 对开局。每对中的第二次把每件可动的物体沿随机方向平移 5 毫米。'),
-    t('Native MuJoCo reproduced all 3,000 passes. Chrome matched the first ten pairs per task, 100 of 100. The controller receives poses and joint feedback directly. An arm must push the passive lid after seating the earbud.',
-      '原生 MuJoCo 复测 3,000 次全部通过。Chrome 核对了每项前 10 对开局，100 次均通过。程序直接读取仿真位姿和关节反馈。放好耳机后，机械臂还须推动被动盒盖。'),
+    t('Chrome and native MuJoCo passed all 3,000 trials at the same stopping times. Final position errors differed by at most 0.157 mm. The controller receives poses and joint feedback directly. An arm must push the passive lid after seating the earbud.',
+      'Chrome 和原生 MuJoCo 的 3,000 局都通过，逐局结束时刻一致，最终位置误差最多相差 0.157 毫米。程序直接读取仿真位姿和关节反馈。放好耳机后，机械臂还须推动被动盒盖。'),
     'moyi/README.md','moyi/results.csv');
   if(id==='kori-fetch')return row('Fetch · Slide, Push & Pick',
     t('The native Python runs match all 1,664 published trials. Chrome agrees on 1,662 final outcomes. Within the browser, all 83,200 actions match the unmodified controller on identical input.',
@@ -119,6 +119,18 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('These are YQ’s synthetic RGB pairs with ideal joint tracking. The test measures target following before contact and cannot score grasping or task completion.',
       '采用 YQ 的合成图像对照和理想关节跟踪。测试衡量接触前的目标跟随能力，无法据此判断抓取或整项任务是否完成。'),
     'gaofive/README.md','gaofive/tang.csv');
+  if(id==='one-miss')return row('Make It Miss · Franka Panda',
+    t('The original practice throw missed by 122.4 mm. The new forecast and a fixed wait of 140 ms both passed 5.6 mm from the center. In two-ball trial 012, they missed the center by 0.9 mm and 130.3 mm respectively.',
+      '练习初投偏离杯心 122.4 毫米。拟合版和固定等 140 毫秒的版本均偏约 5.6 毫米。换成双球第 012 局，两者分别偏 0.9 和 130.3 毫米。'),
+    t('With a fixed wait, the arm caught 88 of 96 singles and completed 97 of 120 pairs. The fitted rule scored 96 and 105. Both read simulated state. The fit uses one throw and six separate checks.',
+      '固定等待版单球成功 88/96，双球 97/120。拟合版分别为 96/96 和 105/120。两者都直读仿真状态。拟合只用一次失投，另用六对开局验证。'),
+    'throw/README.md','throw/results.csv');
+  if(id==='hl3550')return row('cooleryu · HL-JEPA · 3,550 B',
+    t('The author, our native run and Chrome each passed 2,000/2,000 trials across five tasks. The native and browser runs finished on the same cycle in 1,867 trials.',
+      '作者、原生复现和 Chrome 在五项任务上均通过 2,000/2,000 局。原生与浏览器有 1,867 局在同一控制周期结束。'),
+    t('MuJoCo 4.2 runs the arm. Chrome renders RGB locally. All 400 impacts led to a new grasp estimate. The other four routines read just the first frame. The program has no external weights.',
+      'MuJoCo 4.2 模拟机械臂，Chrome 本地渲染 RGB。400 次撞击后程序都重新估计了抓点。其余四项只读取首帧。程序没有外部权重。'),
+    'hl3550/README.md','hl3550/results.csv');
   if(id==='jepa3d')return row('DrErwin · JEPA 3D · 4,489 B',
     t('Author, native and Chrome each passed 99/100 clean trials and 100/100 with pushes. All three missed J on 70094. The policy uses no external weights.',
       '作者、原生复现与 Chrome 均在常规开局通过 99/100，扰动通过 100/100，唯一未通过的 70094 都缺 J。外部权重为零。'),

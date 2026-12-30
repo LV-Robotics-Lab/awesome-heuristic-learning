@@ -1,0 +1,17 @@
+{
+  "repo": "cooleryu/hl-jepa",
+  "commit": "39f7363f161ce67c906683f6381406cecad07782",
+  "sha256": {
+    "LICENSE": "74c5e2a09c3d6fdc250a77bb3e8dcfa522c7dffbaaed66971fdac9de26864b0d",
+    "README.md": "cd5a1470658d293861a9f8f934b838d7b4d908320407bcb5ddaad7ede31f29c4",
+    "REPRODUCE.md": "05518749a0fae56559e63c3e37a10d8b0d2fc6e49a96fc1ff445d2e38252ccb2",
+    "env/__init__.py": "ad7cbf2d08b400324a6048daf78014bbf26cfa7be79cf02ffc128380b3745157",
+    "env/arena.py": "555a99a144cdfc62be824176a5adced89835b312bdd4fdb9beba7a909f044a31",
+    "eval/__init__.py": "1a2275858ba121ef71b831d617e56aeae47f6bdc41851822dcc0df0e1f777fe7",
+    "eval/benchmark.py": "8a45641c1f0a039ca409404bbbee8bbe7241ce396501ec47c798916423866c3c",
+    "policy.py": "45d2169e5d0374e834f1a7a36807981a46da5ec22260f953981186ccc0dda871",
+    "policy_readable.py": "1990794cec4de695b7b6754313000b3ce4c3f2d0ebb69b70229f2c87181bb22c",
+    "pyproject.toml": "a7070d2b8762bb3c4c9c4941600cffd4b88b54cc2206f3a07470824f8ff19f3c",
+    "uv.lock": "e4aab544b620e6b010571c335d89134406d90f0ac70968ded494679a0ccc0e0b"
+  }
+}

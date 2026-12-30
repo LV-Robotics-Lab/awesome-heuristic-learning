@@ -1,0 +1,289 @@
+{
+  "browser": "159.0.8154.113",
+  "holdout": {
+    "total": 2000,
+    "native": 2000,
+    "chrome": 2000,
+    "same_verdict": 2000,
+    "same_cycle": 1867,
+    "max_gap": 10,
+    "native_steps": 247989,
+    "chrome_steps": 247965,
+    "distinct_images_read": [
+      1,
+      56
+    ]
+  },
+  "per_task": {
+    "slot": {
+      "nominal": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 196,
+        "max_gap": 10,
+        "native_steps": 27880,
+        "chrome_steps": 27870,
+        "distinct_images_read": [
+          1,
+          1
+        ]
+      },
+      "perturbed": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 198,
+        "max_gap": 1,
+        "native_steps": 27659,
+        "chrome_steps": 27661,
+        "distinct_images_read": [
+          1,
+          1
+        ]
+      }
+    },
+    "turn": {
+      "nominal": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 198,
+        "max_gap": 1,
+        "native_steps": 17953,
+        "chrome_steps": 17955,
+        "distinct_images_read": [
+          1,
+          1
+        ]
+      },
+      "perturbed": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 196,
+        "max_gap": 1,
+        "native_steps": 17940,
+        "chrome_steps": 17938,
+        "distinct_images_read": [
+          1,
+          1
+        ]
+      }
+    },
+    "marker": {
+      "nominal": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 188,
+        "max_gap": 6,
+        "native_steps": 29016,
+        "chrome_steps": 29012,
+        "distinct_images_read": [
+          1,
+          1
+        ]
+      },
+      "perturbed": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 181,
+        "max_gap": 4,
+        "native_steps": 28993,
+        "chrome_steps": 28982,
+        "distinct_images_read": [
+          1,
+          1
+        ]
+      }
+    },
+    "impact": {
+      "nominal": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 191,
+        "max_gap": 9,
+        "native_steps": 23089,
+        "chrome_steps": 23092,
+        "distinct_images_read": [
+          44,
+          56
+        ]
+      },
+      "perturbed": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 180,
+        "max_gap": 9,
+        "native_steps": 23109,
+        "chrome_steps": 23127,
+        "distinct_images_read": [
+          41,
+          56
+        ]
+      }
+    },
+    "earbud": {
+      "nominal": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 163,
+        "max_gap": 8,
+        "native_steps": 26153,
+        "chrome_steps": 26153,
+        "distinct_images_read": [
+          1,
+          1
+        ]
+      },
+      "perturbed": {
+        "total": 200,
+        "native": 200,
+        "chrome": 200,
+        "same_verdict": 200,
+        "same_cycle": 176,
+        "max_gap": 7,
+        "native_steps": 26197,
+        "chrome_steps": 26175,
+        "distinct_images_read": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "reset_checks": 80,
+  "max_abs_initial_qpos": 2.5740273689337374e-06,
+  "max_abs_sampled_physical_params": 8.881784197001252e-16,
+  "max_abs_initial_xy_mm": 1.626476929687517,
+  "max_abs_first_action": 0.49899109635243516,
+  "largest_action_difference": {
+    "task": "impact",
+    "mode": "perturbed",
+    "seed": 10104,
+    "index": 3,
+    "native": 0.24975185978169231,
+    "chrome": -0.24923923657074284
+  },
+  "largest_qpos_difference": {
+    "task": "impact",
+    "mode": "perturbed",
+    "seed": 10047,
+    "index": 22,
+    "native": -1.3671003153641888e-06,
+    "chrome": 1.2069270535695484e-06
+  },
+  "both_identified": 2000,
+  "chrome_counts": {
+    "acts": 247965,
+    "solves": 1983720,
+    "ik": 1983720,
+    "grades": 247965,
+    "renders": 247965,
+    "strikes": 400,
+    "imagesRead": 21473,
+    "retry": 0,
+    "ops": 2577042,
+    "span": 840487
+  },
+  "paths": [
+    "tick › Arena.step",
+    "tick › Arena.step › Arena._evaluate_task",
+    "tick › Arena.step › Arena._render_ego_rgb",
+    "tick › Arena.step › Arena._render_ego_rgb › Renderer.render",
+    "tick › Arena.step › Arena._trigger_task3_perturbation",
+    "tick › Arena.step › _solve_arm_ik",
+    "tick › Arena.step › math.hypot",
+    "tick › Arena.step › mj_step",
+    "tick › Arena.step › np.clip",
+    "tick › act",
+    "tick › act › C",
+    "tick › act › C › np.where",
+    "tick › act › G",
+    "tick › act › G › C",
+    "tick › act › G › C › np.where",
+    "tick › act › G › P",
+    "tick › act › P",
+    "tick › act › Q",
+    "tick › act › Q › np.angle",
+    "tick › act › math.atan2",
+    "tick › act › math.cos",
+    "tick › act › math.hypot",
+    "tick › act › math.sin",
+    "tick › act › np.where"
+  ],
+  "operations": [
+    "cartesian",
+    "center",
+    "channels",
+    "clip",
+    "command",
+    "fire",
+    "grade",
+    "hit",
+    "ik",
+    "infer",
+    "lock",
+    "masks",
+    "motion",
+    "phase",
+    "physics",
+    "plan",
+    "position",
+    "red",
+    "reread",
+    "rgb",
+    "slew",
+    "speed",
+    "stable",
+    "track",
+    "update",
+    "yaw"
+  ],
+  "impact": {
+    "contacts": 400,
+    "displaced": 400,
+    "replanned": 400,
+    "same_fire": 400,
+    "fire_cycle": [
+      25,
+      36
+    ],
+    "lock_t": [
+      35,
+      50
+    ],
+    "moved_before_lock": 400,
+    "contact_to_displacement": [
+      1,
+      2
+    ],
+    "displacement_to_lock": [
+      3,
+      22
+    ],
+    "active_camera_frames": [
+      41,
+      56
+    ],
+    "travel6_mm": [
+      10.074236539889403,
+      42.056611665151145
+    ]
+  },
+  "misses": []
+}

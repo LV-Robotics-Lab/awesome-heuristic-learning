@@ -2,6 +2,7 @@
 // sensor, policy and simulator together. Aliases retain direct links to a policy.
 const rgb={label:['Brian / JEPA RGB','Brian / JEPA RGB'],dir:'jepa2265',physics:'mj42',runtime:'python',finish:true};
 const programs={
+  hl3550:{label:['cooleryu · RGB','cooleryu · RGB'],dir:'hl3550',physics:'mj42',runtime:'python',custom:true,finish:true},
   jepa3d:{label:['DrErwin · JEPA 3D','DrErwin · JEPA 3D'],dir:'jepa3d',physics:'mj42',runtime:'python',finish:true},
   fivedemos:{label:['Five Demos','五次示范'],dir:'fivedemos',physics:'mj42'},
   jepa2265:rgb,
@@ -20,6 +21,7 @@ const programs={
   'airpods499':{label:['AirPods · 499 B','双耳归仓 · 499 B'],dir:'pods499',physics:'mj42',runtime:'python',finish:true,custom:true},
   'jepa-hl':{label:['JEPA-HL · RGB','JEPA-HL · RGB'],dir:'gain',physics:'mj42',runtime:'python',finish:true},
   'kori-five':{label:['11M-ACT','11M-ACT'],dir:'kori',physics:'mj42',runtime:'python',finish:true},
+  'one-miss':{label:['Panda · Throw','Panda · 投球'],dir:'throw',physics:'mj42',custom:true,finish:true},
   letters1746:{label:['Ken Wu · JEPA','Ken Wu · 拼字'],dir:'letters',runtime:'python',finish:true},
   'demoparty':{label:['DemoParty · YAM','DemoParty · YAM'],dir:'demoparty',runtime:'python',finish:true},
   'myjepa':{label:['MyJEPA · PiPER','MyJEPA · PiPER'],dir:'myjepa',physics:'mj42',finish:true},

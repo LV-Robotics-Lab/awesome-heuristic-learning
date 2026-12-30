@@ -18,7 +18,7 @@ The original model and seeded resets supply the geometry, starting poses and dis
 
 The author froze the program before sampling 300 seeds for each task. The [plan](https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/results/plan.json) pairs each seed with a second, shifted start. [Per-start results](results.csv) show status and position errors. A value of 1 means pass. The CSV preserves the seed as a decimal integer. Import that column as text in spreadsheets with a 15-digit precision limit.
 
-Our native rerun matched all 3,000 published verdicts and stopping times. All passed. The largest difference in reported final position error was 0.142 mm. We checked the first ten pairs per task in Chrome. All 100 verdicts and stopping times matched across 907,660 physics steps. Final position errors differed from the native rerun by at most 0.043 mm. Empty Chrome cells indicate starts outside this comparison. These are simulations with direct state access.
+Our native rerun matched all 3,000 published verdicts and stopping times. All passed. The largest difference in reported final position error was 0.142 mm. Chrome repeated all 3,000 runs over 27,111,990 physics steps. Every verdict and stopping time matched the native rerun. The largest difference between their final position errors was 0.157 mm. These are simulations with direct state access.
 
 ## Reproduce
 
@@ -30,8 +30,8 @@ git -C /tmp/moyi-source checkout 96ac344547080e2eaefc57a8f58d8e3678247c67
 python3 tools/moyi/prepare.py /tmp/moyi-source
 (cd /tmp/moyi-source && python3 score.py --replay results/plan.json --out /tmp/moyi-native --jobs 1)
 HP_BROWSER=chrome node tools/moyi/screen.mjs
-HP_BROWSER=chrome node tools/moyi/batch.mjs /tmp/moyi-browser.jsonl 10
-python3 tools/moyi/report.py /tmp/moyi-source /tmp/moyi-native /tmp/moyi-browser.jsonl --count 10
+HP_BROWSER=chrome node tools/moyi/batch.mjs /tmp/moyi-browser.jsonl 300
+python3 tools/moyi/report.py /tmp/moyi-source /tmp/moyi-native /tmp/moyi-browser.jsonl --count 300
 ```
 
 See the [workcell and program license](../../docs/lab/moyi/LICENSE.txt), [PiPER license](../../docs/lab/moyi/PiPER-LICENSE.txt) and [shared display credits](../copula/README.md).

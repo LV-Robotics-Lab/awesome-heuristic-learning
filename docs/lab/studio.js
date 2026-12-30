@@ -1,6 +1,7 @@
-import {tables} from './tables.js?v=color1';
+import {tables} from './tables.js?v=throw2';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
+import {hlStage} from './hl3550/studio.js';
 import {transportStage} from './transport/studio.js';
 import {neroStage} from './nero/studio.js';
 import {podsStage} from './pods499/studio.js';
@@ -86,6 +87,7 @@ function shapeOf(o,meshes,id,scene){
   return obj;
 }
 export function studio(view,id,initial){
+  if(id==='hl3550')return hlStage(view,initial);
   if(id==='kori-adroit')return adroitStage(view,initial);
   if(id==='kori-transport')return transportStage(view,initial);
   if(id==='nero')return neroStage(view,initial);

@@ -1,4 +1,6 @@
+import {settings as hlOptions,controls as hlControls} from './hl3550/controls.js';
 import {settings as gaoOptions,controls as gaoControls} from './gaofive/controls.js';
+import {controls as throwControls,settings as throwOptions} from './throw/controls.js';
 import {controls as colorControls,settings as colorOptions} from './jepa3d/controls.js';
 import {settings as robotOptions,controls as robotControls} from './jepa4948/controls.js';
 import {sensorOptions,sensorControls} from './cheng/controls.js';
@@ -15,18 +17,18 @@ import {settings as lettersOptions,controls as lettersControls} from './letters/
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js?v=cube1';
-import {attachChecks} from './checks.js?v=color1';
+import {attachChecks} from './checks.js?v=throw2';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=color1';
+import {tables,visibleTables,tableParams} from './tables.js?v=throw2';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=color1';
+import {sceneMenu} from './envpool/controls.js?v=throw2';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=color1';
-import {tracePanel} from './trace-panel.js?v=color1';
-import {annotations} from './inspect.js?v=color1';
+import {Runner} from './runner.js?v=throw2';
+import {tracePanel} from './trace-panel.js?v=throw2';
+import {annotations} from './inspect.js?v=throw2';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -78,6 +80,7 @@ function goControls(id,signal){
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
 const tableMenus={
+  hl3550:[hlOptions,hlControls],
   jepa3d:[colorOptions,colorControls],
   gaofive:[gaoOptions,gaoControls],
   adroit:[adroitOptions,adroitControls],
@@ -88,6 +91,7 @@ const tableMenus={
   pods499:[podsOptions,podsControls],
   gain:[gainOptions,gainControls],
   kori:[koriOptions,koriControls],
+  throw:[throwOptions,throwControls],
   letters:[lettersOptions,lettersControls],
   demoparty:[yamOptions,yamControls],
   myjepa:[myOptions,myControls],
@@ -288,7 +292,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=color1').then(({mount})=>{
+    import('./go63/index.js?v=throw2').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -635,8 +639,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=color1');
-      worker=new Worker(new URL('./worker.js?v=color1',import.meta.url),{type:'module'});
+      const studio=id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=throw2');
+      worker=new Worker(new URL('./worker.js?v=throw2',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -672,7 +676,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=color1');
+      const mod=await import('./'+moduleName+'/index.js?v=throw2');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,
