@@ -73,6 +73,51 @@ window.postLinks = {
     "Weng’s reply": "https://x.com/Trinkle23897/status/2136956601747800199",
     "Second reply": "https://x.com/Trinkle23897/status/2136948086408921100"
   },
+  "jepa2265": {
+    "Code": "https://github.com/brian-muen/2265",
+    "X": "https://x.com/brianmuen/status/2137909978983747622",
+    "Correction": "https://x.com/brianmuen/status/2138197753528254863",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+  },
+  "jepa4948": {
+    "Code": "https://github.com/ziangit/5kb-robot",
+    "X": "https://x.com/lonietzzz/status/2137836300619370619",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+  },
+  "jepa-jiufeng": {
+    "Code": "https://github.com/CoreSheep/code-to-jepa-without-nn",
+    "X": "https://x.com/jiufeng0924/status/2137948968050975193",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+  },
+  "jepa-fivecpu": {
+    "Code": "https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa",
+    "X": "https://x.com/GaoYipeng/status/2137851072702255502",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+  },
+  "jepa-copula": {
+    "Code": "https://github.com/copula-lab/intact-zero-hl",
+    "X": "https://x.com/JiarenCai/status/2137975218140479567",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+  },
+  "jepa999": {
+    "X": "https://x.com/cheng_zhenglin/status/2137841881212150237",
+    "Code status": "https://x.com/cheng_zhenglin/status/2137875146916655169",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+  },
+  "code2jepa": {
+    "Code": "https://github.com/LinghaoChan/code2jepa/blob/main/code2jepa.py",
+    "X": "https://x.com/Evan_THU/status/2137812814526099468",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+  },
+  "jepa4868": {
+    "X": "https://x.com/ZenghaoTang/status/2137949095679443322",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+  },
+  "intact5kb": {
+    "Code": "https://github.com/ZhiyaoWen999/intact-zero-5kb",
+    "X": "https://x.com/WWWWzy3/status/2137816504498590143",
+    "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998"
+  },
   "deng": {
     "X": "https://x.com/Luckystrik59211/status/2137864788151808078",
     "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
