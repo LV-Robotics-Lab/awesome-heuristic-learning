@@ -5,9 +5,9 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','fivedemos','mnist','cifar100','langid','commands','pybot','classic','flow','tanks','envpool'];
+const tasks=['pen','ball','go63','g1walk','fivedemos','mnist','cifar100','langid','commands','pybot','classic','flow','tanks','envpool'];
 const choices=[
-  ['#pen','6,144'],['#ball','210,000'],['#go63','105,412'],['#fivedemos','3,072'],
+  ['#pen','6,144'],['#ball','210,000'],['#go63','105,412'],['#g1walk','551,000'],['#fivedemos','3,072'],
   ['#mnist','50,000'],['#imagenet','32,997'],['#hlimage','4,000'],['#cifar100','110,000'],['#langid','2,368'],['#commands','6,835'],
   ['#pybot','11,155'],['#classic','287,049'],['#flow','7.425'],['#tanks','0.218923'],['#envpool','2,339,427'],
   ['#go','545,534'],['?player=62-selected#go63','106,219'],['?player=63-start#go-check','100,987'],
@@ -25,7 +25,7 @@ try{
   for(const width of [1440,375,320]){
     await page.setViewportSize({width,height:width===1440?920:810});
     const zh=width!==1440;
-    for(const [route,expected] of width===320?choices.slice(0,4):choices){
+    for(const [route,expected] of width===320?choices.slice(0,5):choices){
       const url=new URL(route,base);
       if(zh)url.searchParams.set('lang','zh');
       await page.goto('about:blank');

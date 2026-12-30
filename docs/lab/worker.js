@@ -18,6 +18,7 @@ function geometries(model,id){
   for(let i=0;i<model.ngeom;i++){
     const type=model.geom_type[i];
     if(!type||model.geom_group[i]===3)continue;
+    if(id==='g1walk'&&(type!==7||model.geom_group[i]!==2))continue;
     const mesh=model.geom_dataid[i];
     const name=model.geomName?model.geomName(i):mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,i)||'';
     let material=model.geom_matid[i],color=material<0?model.geom_rgba.slice(i*4,i*4+4):model.mat_rgba.slice(material*4,material*4+4);
@@ -49,7 +50,7 @@ function frame(extra={}){
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const mod=await import('./'+(pool?'envpool':id)+'/index.js?v='+(id==='fivedemos'?'layouts':'dex'));
-  mj=id==='pen'||id==='ball'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
+  mj=id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
   runner=new Runner(task);
@@ -65,6 +66,7 @@ self.onmessage=({data:m})=>{
   try{
     if(m.action==='start')return start(m).catch(fail);
     if(m.action==='reset'){task.fixPhase?.(m.fixed);task.setDuration?.(m.duration);runner.reset(m.seed)}
+    if(m.action==='advance'||m.action==='step')task.drive?.(m.keys??null);
     if(m.action==='compare')return postMessage({comparison:task.compare()});
     if(m.action==='step')task.stepAction?task.stepAction(runner):runner.step();
     if(m.action==='finish'){while(!runner.done)runner.step()}

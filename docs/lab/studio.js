@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {paintLink,poolSurface,axles} from './envpool/stage.js?v=gym11';
+import {floor as walkFloor} from './g1walk/floor.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const vec=(a)=>new T.Vector3(...a);
 const PI=Math.PI;
@@ -52,6 +53,12 @@ function shapeOf(o,meshes,id,scene){
     mat.metalness=.05;mat.roughness=.68;
     obj.castShadow=!!o.body&&o.body!=='world'&&!o.body.startsWith('goal');obj.receiveShadow=true;
   }
+  if(id==='g1walk'){
+    mat.color.set(o.color[0]<.4?0x262b34:0xe3e8f0);
+    mat.roughness=o.color[0]<.4?.48:.34;
+    mat.metalness=o.color[0]<.4?.16:.20;
+    obj.castShadow=obj.receiveShadow=true;
+  }
   if(id==='envpool')paintLink(obj,o,scene);
   if(id==='pen'&&o.type===5){
     // Paint bands only. Collision shape and mass come directly from the MJB.
@@ -102,6 +109,8 @@ export function studio(view,id,initial){
     key.shadow.bias=-.00012;key.shadow.normalBias=.00055;scene.add(key);
     scene.add(new T.HemisphereLight(0xeaf4ff,0xb4c6d4,1.32));
     const rim=new T.DirectionalLight(0xe4f1ff,.74);rim.position.set(.3,.4,.3);scene.add(rim);
+  }else if(id==='g1walk'){
+    followFloor=walkFloor(scene,renderer);
   }else{
   scene.add(new T.HemisphereLight(0xf3f4ff,0xababaf,1.45));
   for(const [xyz,col,intensity] of [
@@ -160,7 +169,7 @@ export function studio(view,id,initial){
       controls.target.copy(target);camera.position.copy(eye.sub(target).multiplyScalar(scale).add(target));
     }
     if(settings.follow){
-      followFloor?.(xy);
+      followFloor?.(xy,frame.reset);
       const target=vec(settings.target).add(new T.Vector3(xy[0],xy[1],0));
       camera.position.add(target.clone().sub(controls.target));controls.target.copy(target);
     }
@@ -179,6 +188,7 @@ export function studio(view,id,initial){
   resize();
   return {pose,home,destroy(){
     observer.disconnect();controls.dispose();scene.traverse(o=>{
+      if(o.isInstancedMesh)o.dispose();
       o.shadow?.dispose();o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();
     });
     renderer.dispose();renderer.forceContextLoss();canvas.remove();

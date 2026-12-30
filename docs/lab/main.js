@@ -1,4 +1,5 @@
-import {attachChecks} from './checks.js?v=jets';
+import {attachChecks} from './checks.js?v=g1';
+import {keyboardUI,bindKeyboard} from './g1walk/keys.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
@@ -71,6 +72,7 @@ const icons={
   target:'M12 2v5m10 5h-5M12 22v-5M2 12h5M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0',
   fivedemos:'M4 3h16M12 3v6M7 9h10l3 5-3 3M7 9l-3 5 3 3M9 15h6v6H9Z',
   pen:'m4 16 12-12 4 4-12 12-5 1ZM13 7l4 4M3 9c0-4 4-6 8-6M21 15c0 4-4 6-8 6',
+  g1walk:'M13 3a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0M5 13l3-5 5-1 2 4 4 2M13 7l-2 7 5 3 1 5M11 14l-3 5-5 1',
   ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18',
   langid:'M2 5h12M8 2v3M5 8q3 6 8 7M12 5Q11 13 3 17M12 21l5-12 5 12M14 17h6',
   commands:'M3 10v4M7 6v12M12 2v20M17 5v14M21 9v6',
@@ -241,6 +243,7 @@ function choose(id,scroll=false,restore=null){
   const pool=id==='envpool'||id==='ant'?sceneMenu(id,search,tr,svg):null;
   const options=id==='fivedemos'?tableOptions(search):id==='ball'?{duration:search.get('duration')==='20'?20:10}:undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
+  const walker=id==='g1walk'?keyboardUI(tr):null;
   const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'&&pool.scene==='cheetah'?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
@@ -252,7 +255,7 @@ function choose(id,scroll=false,restore=null){
       '<label class="phase" hidden><select aria-label="'+tr('Fixed starting tick, 0 to 47','固定起始拍，0 到 47')+'">'+
       sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick&&grip==='standard'?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
-    (go?go.modes:'')+
+    (go?go.modes:'')+(walker?.head||'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
     (id==='pen'?'<label class="pen-grip"><select aria-label="'+tr('Pen diameter and grip','笔直径与抓握策略')+'">'+
       '<option value="standard">'+tr('16 mm · Original grip','16 mm · 原始抓握')+'</option>'+
@@ -262,6 +265,7 @@ function choose(id,scroll=false,restore=null){
       '<option value="10">'+tr('10 s · Original script','10 秒 · 原脚本')+'</option>'+
       '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option></select>'+svg('down')+'</label>':'')+
     (id==='pen'||id==='ball'||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (walker?.pad||'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
     '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
@@ -278,6 +282,7 @@ function choose(id,scroll=false,restore=null){
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),
+    g1walk:tr('Hold ↑ to take over. Steer with arrows or WASD, hold Shift to sprint. G1 corrects its balance every 2 ms.', '按住 ↑ 接管，用方向键或 WASD 行走和转向，按住 Shift 加速。G1 每 2 毫秒根据实测姿态和速度调整平衡。'),
     ball:tr('A clock drives all 21 joints. The hand gets no feedback from the sphere.','只用时钟控制 21 个关节，不读取小球的状态。'),
     cifar100:tr('Test image #0 is a mountain. Try the 42-rule and 812-rule programs on it. Green marks the true label. Select Parameters to see the bytes behind each vote.','第 0 张是山。用 42 条和 812 条规则分别试试。绿色表示真实标签，点“参数”可查看投票所用的学习参数。'),
     langid:tr('Edit the text to test another sentence. Select a language to see which substrings earned points.','输入自己的句子，点选一种语言查看哪些片段得分。'),
@@ -308,7 +313,14 @@ function choose(id,scroll=false,restore=null){
     },
     send(action){playing=false;clock=0;buttons();run(action)}
   })||null;
-  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.pool-finish,.home')];
+  const drive=walker&&bindKeyboard({panel,t:tr,signal,ready:()=>ready&&!finishing,
+    resume(fromStart){
+      if(fromStart||last?.done)run('reset');
+      if(slider.value==='trace')slider.value='1';
+      if(!playing||fromStart){playing=true;clock=0;buttons()}
+    }
+  });
+  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.pool-finish,.home,.g1-key')];
   const en=()=>{for(const el of actions)el.disabled=!ready||finishing};
   en();
   function buttons(){
@@ -417,8 +429,9 @@ function choose(id,scroll=false,restore=null){
     }
     if(mode!=='raw')explainCode(state,mode==='guide',selected);
     text(q('.elapsed'),state.time);
+    drive?.paint(state);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
-    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='fivedemos'||id==='envpool'||id==='ant'?'Python':''):''):state.values[state.line]||'');
+    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='g1walk'||id==='fivedemos'||id==='envpool'||id==='ant'?'Python':''):''):state.values[state.line]||'');
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
@@ -459,7 +472,7 @@ function choose(id,scroll=false,restore=null){
   function run(action,seconds=0){
     if(!ready)return;
     if(physics){
-      busy=true;worker.postMessage({action,seconds,duration:options?.duration,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      busy=true;worker.postMessage({action,seconds,keys:drive?.keys(),duration:options?.duration,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       if(action==='reset')runner.reset();
       if(action==='step')runner.step();
@@ -509,8 +522,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js?v=gym11');
-      worker=new Worker(new URL('./worker.js?v=layouts',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=g1');
+      worker=new Worker(new URL('./worker.js?v=g1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -542,11 +555,12 @@ function choose(id,scroll=false,restore=null){
   }
   toggle.onclick=()=>{
     table?.hide();
-    if(last?.done){run('reset');playing=true}else playing=!playing;
+    if(last?.done){drive?.reset();run('reset');playing=true}else playing=!playing;
+    if(!playing)drive?.clear();
     clock=0;buttons();
   };
   step.onclick=()=>{table?.hide();playing=false;if(mode!=='trace')show('trace');run('step');buttons()};
-  reset.onclick=()=>{run('reset');clock=0;buttons()};
+  reset.onclick=()=>{drive?.reset();run('reset');clock=0;buttons()};
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(id==='ball'){
     const duration=q('.duration select');
@@ -675,9 +689,9 @@ function choose(id,scroll=false,restore=null){
   }
   q('.enlarge').onclick=expand;
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&bench.classList.contains('expanded'))expand();
+    if(e.key==='Escape'&&bench.classList.contains('expanded')){e.preventDefault();expand()}
   },{signal});
-  const observer=new IntersectionObserver(([v])=>{visible=v.isIntersecting;clock=0});
+  const observer=new IntersectionObserver(([v])=>{visible=v.isIntersecting;if(!visible)drive?.clear();clock=0});
   observer.observe(bench);
   close=()=>{
     alive=false;ctrl.abort();observer.disconnect();cancelAnimationFrame(raf);worker?.terminate();

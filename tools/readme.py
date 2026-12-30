@@ -79,7 +79,7 @@ CAPTIONS = {
     'mnist': ('5 classifiers', '5 个分类器'),
     'tanks': ('80 B of weights', '80 B 参数'),
 }
-RUNNABLE = {'flow','imagenet','hlimage','pybot','classic','langid','commands','cifar100','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','cifar100','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code', 'weights':'Project'}
 SHORT = {

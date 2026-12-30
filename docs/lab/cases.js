@@ -3,6 +3,7 @@ window.labCases = {
   pen: ['Pen spinning','转笔','Unitree Dex5-S','365 B','physics'],
   ball:['Sphere rotation','转球','BrainCo Revo3','103 B','physics'],
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
+  g1walk:['G1 walking','G1 行走','Unitree G1','816 B','physics'],
   fivedemos:['Tabletop','桌面操作','MuJoCo','4,796 B','physics'],
   mnist:['MNIST','数字识别','MNIST','96–154 B','mnist'],
   imagenet:['ImageNet · 6.3','ImageNet · 6.3','ImageNet · 6.3','62.18 MiB','imagenet'],
