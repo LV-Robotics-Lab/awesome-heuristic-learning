@@ -1,0 +1,172 @@
+// The worker receives only the RGB crop. Published ranks and labels live in
+// the page and in the comparison test, outside the prediction process.
+import {digest} from './image.js';
+
+export const source='https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/imagenet/6.3/model/';
+export const weightsURL='https://media.githubusercontent.com/media/Trinkle23897/beating-neural-nets/e474aa969ba603e232554e2f2ac97b1f5824fb5d/imagenet/6.3/model/data.pt';
+const expected='a4464d7572c30c4390dc0676ef354e207d60446f52ada644ebe590c4a21ff001';
+export const bytes=65197749;
+export const sizes=[480,384,288,204,144,102,72,51,36];
+export const lines=[
+  'im = rectangle(rgb, short=480)',
+  'd, head = load_weights()',
+  'for n in sizes:',
+  '    patches += describe(im, n)',
+  'for flip in (False, True):',
+  '    add_residuals(patches, d, flip)',
+  'x = code(pool(residuals))',
+  'q = unit(x - head.center)',
+  's = q @ unpack(head).T * head.gain',
+  'z = s / std(s)',
+  'z += .25 * correct_top25(z) - freq',
+  'return top5(z)'
+];
+
+async function download(target,progress){
+  // Resume interrupted transfers at the last byte read. A stall timeout
+  // resets on progress, so a slow connection still has time to finish.
+  let offset=0,last=-1;
+  for(let attempt=0;attempt<2;attempt++){
+    const controller=new AbortController();
+    let timer;
+    function watch(){
+      clearTimeout(timer);
+      timer=setTimeout(()=>controller.abort(),45000);
+    }
+    try{
+      watch();
+      const headers=offset?{Range:'bytes='+offset+'-'}:{};
+      const response=await fetch(weightsURL,{headers,credentials:'omit',
+        referrerPolicy:'no-referrer',signal:controller.signal});
+      if(response.status===200)offset=0;
+      else if(!offset||response.status!==206)throw Error('Weights HTTP '+response.status);
+      const reader=response.body.getReader();
+      for(;;){
+        const {value,done}=await reader.read();
+        if(done)break;
+        if(offset+value.length>bytes)throw Error('Unexpected file length');
+        target.set(value,offset);offset+=value.length;
+        const percentage=Math.floor(100*offset/bytes);
+        if(percentage!==last){progress(percentage);last=percentage}
+        watch();
+      }
+      if(offset!==bytes)throw Error('Incomplete weights');
+      return;
+    }catch(e){
+      if(attempt)throw e;
+      if(offset>=bytes)offset=0;
+    }finally{
+      clearTimeout(timer);controller.abort();
+    }
+  }
+}
+
+export async function load(progress=()=>{},buffer=null){
+  const wasm=await fetch(new URL('./photo.wasm',import.meta.url));
+  if(!wasm.ok)throw Error('Could not load WebAssembly');
+  const {instance}=await WebAssembly.instantiate(await wasm.arrayBuffer());
+  const engine=instance.exports;
+  const target=new Uint8Array(engine.memory.buffer,engine.weights(),bytes);
+  if(buffer){
+    if(buffer.byteLength!==bytes)throw Error('Incorrect file length');
+    target.set(new Uint8Array(buffer));
+  }else{
+    await download(target,progress);
+  }
+  if(await digest(target)!==expected)throw Error('The model digest differs from the reference');
+  engine.unpack();
+  return engine;
+}
+
+function colors(bins,rows,cols){
+  // Encode the dominant signed direction by hue and the original pooled
+  // magnitude by brightness. The display colors never enter the solver.
+  const hue=[[255,100,63],[255,189,74],[200,225,107],[84,225,159],
+    [84,209,235],[95,148,255],[163,131,245],[247,106,178]];
+  const rgba=new Uint8ClampedArray(rows*cols*4);
+  for(let i=0;i<rows*cols;i++){
+    const p=i*11;
+    let magnitude=0,k=0;
+    for(let j=0;j<8;j++){
+      magnitude+=bins[p+j];
+      if(bins[p+j]>bins[p+k])k=j;
+    }
+    const amplitude=1-Math.exp(-magnitude/31);
+    for(let j=0;j<3;j++)rgba[i*4+j]=13+amplitude*hue[k][j];
+    rgba[i*4+3]=255;
+  }
+  return {rgba,width:cols,height:rows};
+}
+
+const summary=(w,h,n)=>[Math.floor(n*h/1440),Math.floor(n*w/1440)];
+export function* run(e,input,visual=true){
+  const {width,height,data}=input;
+  if(!e.reset(height,width)||data.length!==width*height*3)throw Error('Incorrect input dimensions');
+  const memory=e.memory.buffer;
+  new Uint8Array(memory,e.input(),data.length).set(data);
+  const vec=(ptr,len)=>new Float32Array(memory,ptr,len);
+  const ids=(ptr,len)=>Array.from(new Int32Array(memory,ptr,len));
+  const top=(indices,ptr)=>indices.map(id=>({id,score:vec(ptr,1000)[id]}));
+  const counts=[];
+  let total=0;
+  for(let k=0;k<sizes.length;k++){
+    const n=sizes[k];
+    yield {line:2,n};
+    const count=e.scale(k);
+    counts.push(count);
+    total+=count;
+    const [rows,cols]=summary(width,height,n);
+    if(count!==(rows-3)*(cols-3))throw Error('Grid size mismatch');
+    const edge=visual?colors(vec(e.histogram(k),rows*cols*11),rows,cols):null;
+    yield {line:3,n,count,total,edge};
+  }
+  for(let side=0;side<2;side++){
+    yield {line:4,side};
+    let done=0;
+    for(const [k,count] of counts.entries()){
+      for(let i=0;i<count;i+=1536){
+        const stop=Math.min(i+1536,count);
+        if(!e.assign(side,k,i,stop))throw Error('Patch aggregation failed');
+        done+=stop-i;
+        const event={line:5,side,n:sizes[k],done,total,partial:done<total};
+        if(!side&&k===0&&stop===count&&visual){
+          const [rows,cols]=summary(width,height,sizes[k]);
+          const patches=e.matches(0);
+          const data=new Uint8Array(memory,patches,count*8).slice();
+          event.map={data,width:cols-3,height:rows-3};
+        }
+        yield event;
+      }
+    }
+  }
+  const x=vec(e.pool(),239072);
+  yield {line:6,count:x.length,preview:Array.from(x.subarray(0,5))};
+  yield {line:7,preview:Array.from(vec(e.center(),5))};
+  for(let i=0;i<1000;i+=50){
+    if(!e.score(i,i+50))throw Error('Class score failed');
+    yield {line:8,done:i+50,total:1000,partial:i<950};
+  }
+  const pre=ids(e.standardize(),25);
+  yield {line:9,pre:top(pre.slice(0,5),e.base())};
+  const order=ids(e.rerank(),5);
+  yield {line:10,change:pre.filter(i=>vec(e.adjust(),1000)[i]!==0).length};
+  const final=top(order,e.final());
+  if(final.some(a=>!Number.isFinite(a.score)))throw Error('Non-finite scores');
+  yield {line:11,final};
+}
+
+
+// Read only the requested class and pattern. See Word and Term in photo.cpp.
+export function inspect(e,label,word){
+  const ptr=e.inspect(label,word);
+  if(!ptr)throw Error('Invalid class or pattern');
+  const buf=e.memory.buffer,bytesView=new Uint8Array(buf,e.weights(),bytes);
+  const f=new Float32Array(buf,ptr,8+241*10),u=new Uint32Array(buf,ptr,f.length);
+  const terms=Array.from({length:241},(_,j)=>{
+    const i=8+j*10,offset=u[i+1];
+    return {feature:u[i],offset,bits:j<64?1:2,byte:bytesView[offset],shift:u[i+2],
+      code:u[i+3],step:u[i+4],x:f[i+5],center:f[i+6],q:f[i+7],weight:f[i+8],term:f[i+9]};
+  });
+  return {label,word,gain:f[0],raw:f[1],base:f[2],adjust:f[3],freq:f[4],score:f[5],
+    contribution:f[6],scale:u[7],terms};
+}

@@ -557,12 +557,17 @@
     ],
     "author": "Jiayi Weng",
     "year": 2026,
+    "detail": [
+      "Run 6.3 with the original weights on a new photo or choose one of 90 ImageNetV2 examples. In Chrome the first choice matched the published result for all 90, including wrong answers. All five ranks matched on 85. The 6.2 option shows the author’s records.",
+      "用原始权重运行 6.3，可以选自己的照片，也能试 90 张 ImageNetV2 样本。Chrome 的首选在 90 张上与原记录一致，包括答错的图片。85 张的前五顺序也一致。6.2 选项展示作者的原始记录。"
+    ],
     "summary": [
-      "A learned visual vocabulary and a fitted classifier reach a reported 66.0% top-1 accuracy. The implementation includes parameter files and a refitting pipeline.",
-      "视觉词典和分类器通过训练数据拟合，作者报告 Top-1 准确率为 66.0%。项目提供参数文件和重新拟合流程。"
+      "Version 6.3 uses a learned vocabulary of 992 visual patterns to choose among 1,000 labels. It got 32,997 of 50,000 ImageNet validation photos right.",
+      "6.3 用学到的 992 个视觉模式给 1,000 个类别打分。在作者的 ImageNet 验证集上，50,000 张照片中首选答对了 32,997 张。"
     ],
     "links": {
-      "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",
+      "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/imagenet",
+      "Essay": "https://trinkle23897.github.io/beating-neural-nets/#en",
       "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet",
       "Other tasks": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/four-cv-tasks"
     },

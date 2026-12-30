@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='imagenet')return row(t('ImageNet · 6.3','ImageNet · 6.3'),
+    t('In the published ImageNet validation records, 6.3 got 32,997 of 50,000 first choices right. Relative to 6.2 it corrected 6,109 images and missed 2,760 that 6.2 got right.',
+      '在作者的 ImageNet 验证记录中，6.3 的首选答对了 32,997 / 50,000 张。相对 6.2 新增 6,109 张正确，也有 2,760 张由对变错。'),
+    t('On 90 ImageNetV2 photos the browser matched 90 first choices and 85 ordered top fives from 6.3. The photos cover nine classes. Agreement includes shared mistakes.',
+      '另取 ImageNetV2 的 90 张照片在浏览器实跑。与 6.3 原记录相比，首选 90 张一致，前五顺序 85 张一致。这组仅含九类，一致也包括答错的照片。'),
+    'imagenet/README.md','imagenet/browser.csv',t('Browser ranks','浏览器排名'));
   if(id==='flow')return row(t('Dye mixing · Algorithm 13','染料混合 · 论文算法 13'),
     t('The four-step switch scored −7.425 over 100 actions. Switching every step scored −13.372. Keeping the horizontal walls moving scored −17.493. All three runs matched the native dye, velocity and pressure fields after every action.',
       '100 个动作后，每 4 步换向得 −7.425 分，每步换向得 −13.372 分，一直驱动上下壁得 −17.493 分。三种方案的染料、速度与压力场在每个动作后都与原版一致。'),

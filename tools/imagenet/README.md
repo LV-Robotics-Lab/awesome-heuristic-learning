@@ -1,0 +1,91 @@
+# ImageNet 6.3 in the browser
+
+Try [a giant panda](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=11#imagenet), [a mistake](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=13#imagenet), or your own photo. Pick **Run** to calculate five scores. Use the menu above the predictions to compare the browser result before and after reranking with either version of Jiayi Weng's published predictions.
+
+## What does the program learn?
+
+The code fixes how to cut up a photograph, measure edges and color, and combine local evidence. Training determines which patterns to recognize and how they contribute to each class. The visual vocabulary and the scoring rules need [the released 62.18 MiB checkpoint](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/imagenet/6.3/model/data.pt).
+
+1. A central RGB crop has a short side of 480 pixels. At nine scales, each patch covers four by four cells. Select **Edges** to see the strongest local direction in color and its magnitude in brightness.
+2. The recognizer assigns a soft vote to each of 992 patterns. **Patches** shows the strongest assignment at the largest scale. Move the pointer or use the arrow keys. This is a local match. It describes one patch within the photograph.
+3. Each pattern aggregates count, 120 mean and 120 variance terms from the original and reflected descriptors. Together these produce 239,072 signed bytes. Subtract a learned center and normalize the vector.
+4. The first classifier unpacks coefficients from one-bit and two-bit planes. **Weights** shows the byte offset in `data.pt`, the bits, scale values, decoded coefficient and its contribution to the dot product. Pick a pattern from the photo or by number. Change the class and the same image features receive different weights.
+5. Scores are divided by their standard deviation. A learned adjustment uses other class scores to refine the top 25, with a separate frequency term for every class. Read the results as relative scores.
+
+The [trace](../../docs/lab/imagenet/engine.js) advances with actual [WebAssembly operations](photo.cpp). It uses expanded notation. **Original** fetches and verifies the author's [Python](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/imagenet/6.3/model/model.py). Only 6.3 runs here. The browser uses fixed offsets from a known checkpoint, verifies its length and SHA-256 before use and never deserializes Python objects. You may select that same file locally under **Original**. No photo you choose from disk is uploaded. The worker takes the RGB crop as input. Truth labels and archived predictions remain on the page outside the classifier.
+
+## Two separate checks
+
+**Published predictions.** [Recount](recount.py) joins both versions on filename, verifies identical photo hashes and maps labels to WordNet IDs. [The paired counts](outcomes.csv) come from the released CSVs. No local run over all 60,000 photos is implied.
+
+| Set | Metric | 6.2 correct | 6.3 correct | Gained | Lost |
+|---|---|---:|---:|---:|---:|
+| ImageNet validation, 50,000 | Top 1 | 29,648 | 32,997 | 6,109 | 2,760 |
+| | Top 5 | 39,727 | 41,948 | 4,147 | 1,926 |
+| ImageNetV2 Matched Frequency, 10,000 | Top 1 | 4,420 | 5,212 | 1,336 | 544 |
+| | Top 5 | 6,522 | 7,143 | 1,136 | 515 |
+
+**Fresh inference.** We take every complete non-metadata JPEG in the first 12 MiB of the [pinned ImageNetV2 archive](https://huggingface.co/datasets/vaishaal/ImageNetV2/tree/d626240be2538720e83103a0e1178d24aca8b12c). This yields 90 images in archive order, ten from each of nine classes. They provide a test of the implementation and are too clustered to estimate accuracy. Each JPEG must match the SHA-256 recorded by the author. The browser fetches one JPEG at a time using a byte range. The photos and weights are not redistributed here.
+
+| Implementation | First choice agrees with published 6.3 | Same five in the same order |
+|---|---:|---:|
+| [Python on CPU](native.csv) | 90/90 | 84/90 |
+| [WebAssembly in Chrome](browser.csv) | 90/90 | 85/90 |
+
+Chrome 159 on Apple silicon and Pillow agreed byte for byte on all decoded RGB buffers and all 90 resized crops. The two implementations agree with each other on 90 first choices and 85 ordered lists. See `before` and `after` in [browser.csv](browser.csv) for the effect of the final adjustment. A match with the author can include agreement on a wrong answer.
+
+The [upstream evaluation](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/REPRODUCE.md#imagenet) uses CUDA. The CPU run imports the pinned model unchanged and maps the checkpoint to the CPU. For the CUDA-only `mm` and `bmm` calls with half inputs and float output, the runner promotes the rounded half inputs before multiplication. The WebAssembly implementation uses SIMD, preserves half precision at conversion boundaries and accumulates locally. Matrix reductions and floating-point results can differ. The Python and browser records retain differences in rank. In Chrome, 89 of 90 photos had the same set of five labels as the published result. On [photo 17](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=17#imagenet) the set differed. On photos 1, 11, 28, 54 and 90 the [browser check](check.mjs) reconstructs all 239,072 terms of the winning class from the weight inspector and verifies that they reproduce its raw score. Neither test measures GPU latency or retrains the model.
+
+## Repeat the comparison
+
+Run the commands from this repository's root. Python reference environment used here was CPython 3.12.15, PyTorch 2.16.0, NumPy 2.2.6 and Pillow 12.2.0. Browser checks use Playwright and Chrome. The archive has a `.tar.gz` suffix but contains an uncompressed tar stream at this revision.
+
+```sh
+work=$(mktemp -d)
+rev=e474aa969ba603e232554e2f2ac97b1f5824fb5d
+root="https://raw.githubusercontent.com/Trinkle23897/beating-neural-nets/$rev"
+src="$work/src/imagenet"
+for v in 6.2 6.3; do
+  mkdir -p "$src/$v/evaluation"
+  for file in valid.csv.gz v2.csv.gz classes.csv; do
+    curl -fsSL "$root/imagenet/$v/evaluation/$file" -o "$src/$v/evaluation/$file"
+  done
+done
+mkdir -p "$src/6.3/model"
+curl -fsSL "$root/imagenet/6.3/model/model.py" -o "$src/6.3/model/model.py"
+curl -fsSL "https://media.githubusercontent.com/media/Trinkle23897/beating-neural-nets/$rev/imagenet/6.3/model/data.pt" -o "$src/6.3/model/data.pt"
+curl -fsSL --range 0-12582911 --max-filesize 12582912 \
+  "https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/d626240be2538720e83103a0e1178d24aca8b12c/imagenetv2-matched-frequency.tar.gz" \
+  -o "$work/v2-head.tar"
+curl -fsSL https://raw.githubusercontent.com/pytorch/vision/v0.24.0/torchvision/models/_meta.py \
+  -o "$work/metadata.py"
+
+python3 tools/imagenet/recount.py "$work/src" "$work/outcomes.csv"
+cmp tools/imagenet/outcomes.csv "$work/outcomes.csv"
+python3 tools/imagenet/reference.py "$src/6.3" "$work/v2-head.tar" "$work/native.csv"
+python3 tools/imagenet/manifest.py "$src" "$work/metadata.py" "$work/native.csv" \
+  --output "$work/examples.json"
+cmp docs/lab/imagenet/examples.json "$work/examples.json"
+python3 tools/imagenet/layout.py "$src/6.3/model/data.pt" > "$work/layout.h"
+cmp tools/imagenet/layout.h "$work/layout.h"
+```
+
+Use `--cuda` with `reference.py` on a suitable GPU to run the original CUDA path. [Class names](https://github.com/pytorch/vision/blob/v0.24.0/torchvision/models/_meta.py) follow TorchVision v0.24.0, with the [BSD 3-clause notice](LICENSE-torchvision.txt). [Manifest generation](manifest.py) reads them as literals and checks that both synset files agree.
+
+To build the WebAssembly module, point `WASI_SDK_PATH` to WASI SDK 35. To use the checked-in module, skip the compile step.
+
+```sh
+"$WASI_SDK_PATH/bin/clang++" tools/imagenet/photo.cpp -std=c++17 \
+  -ffp-contract=off -fno-fast-math -O3 -msimd128 -mbulk-memory \
+  -fno-exceptions -fno-rtti -fno-math-errno -Wall -Wextra \
+  -mexec-model=reactor -Wl,--strip-all -o docs/lab/imagenet/photo.wasm
+python3 -m http.server 4214 --directory docs --bind 127.0.0.1 &
+server=$!
+export HP_BROWSER=chrome
+node tools/imagenet/check.mjs "$work/v2-head.tar" "$work/browser.csv" http://127.0.0.1:4214/
+cmp tools/imagenet/browser.csv "$work/browser.csv"
+node tools/imagenet/gallery.mjs "$work/v2-head.tar" http://127.0.0.1:4214/
+kill "$server"
+```
+
+Set `WEIGHTS="$src/6.3/model/data.pt"` in the browser check environment to supply the same checkpoint via Playwright. It still has to pass the in-browser digest check. `PIXELS_ONLY=1` skips all model downloads and checks JPEG and resize hashes only.

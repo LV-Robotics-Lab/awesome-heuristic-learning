@@ -5,6 +5,7 @@ window.labCases = {
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
   fivedemos:['Tabletop','桌面操作','MuJoCo','4,796 B','physics'],
   mnist:['MNIST','数字识别','MNIST','96–154 B','mnist'],
+  imagenet:['ImageNet · 6.3','ImageNet · 6.3','ImageNet · 6.3','62.18 MiB','imagenet'],
   hlimage:['HL-ImageNet','HL-ImageNet','HL-ImageNet','Python','hlimage'],
   cifar100:['Image classification','图像分类','CIFAR-100','1,696 B','cifar100'],
   langid:['Language ID','语种识别','micro-langid','497 B','langid'],

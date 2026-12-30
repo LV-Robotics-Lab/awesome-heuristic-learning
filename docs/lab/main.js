@@ -1,4 +1,4 @@
-import {attachChecks} from './checks.js?v=flow';
+import {attachChecks} from './checks.js?v=photos';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
@@ -53,12 +53,12 @@ function goControls(id,signal){
 }
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
-const keys=Object.keys(window.labCases).filter(id=>id!=='hlimage');
+const keys=Object.keys(window.labCases).filter(id=>!['hlimage','imagenet'].includes(id));
 function imagePicker(id){
   const select=document.createElement('select');
   select.className='image-picker';
   select.setAttribute('aria-label',tr('Image classification experiment','图像分类实验'));
-  for(const key of ['cifar100','hlimage'])select.add(new Option(cases[key][2],key));
+  for(const key of ['cifar100','imagenet','hlimage'])select.add(new Option(cases[key][2],key));
   select.value=id;
   select.onchange=()=>{location.hash=select.value};
   return select;
@@ -173,6 +173,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
     if(active==='flow')url.searchParams.delete('compare');
+    if(active==='imagenet')url.searchParams.delete('photo');
     if(active==='hlimage')url.searchParams.delete('pair');
     if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
     if(active==='cifar100')for(const key of ['model','example','rule'])url.searchParams.delete(key);
@@ -183,9 +184,9 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(goModes.includes(id)?'go63':id==='ant'?'envpool':id==='hlimage'?'cifar100':id);
+  markTab(goModes.includes(id)?'go63':id==='ant'?'envpool':['hlimage','imagenet'].includes(id)?'cifar100':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(id==='pybot'||id==='hlimage'||id==='flow'){
+  if(['pybot','hlimage','imagenet','flow'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
