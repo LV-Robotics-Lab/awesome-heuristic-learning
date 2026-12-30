@@ -362,3 +362,44 @@ body.big-lab{overflow:hidden}
   .stage-head:has(.hand-modes)>strong{display:none}
   .hand-modes button{padding:6px 8px}
 }
+
+/* The fingers, die and cube share one slot on the horizontal rail. */
+.dex-options,.dex-form,.dex-hud{position:absolute;left:15px;display:flex;align-items:center;gap:6px}
+.dex-options{top:62px}
+.dex-options select,.dex-options button,.dex-form button{height:31px;padding:4px 8px;border:1px solid #4b534e;border-radius:6px;background:#252b28ef;color:#f6f6f4;font:12px Geist,sans-serif}
+.dex-options select{cursor:pointer;max-width:132px}
+.dex-options .dex-word{width:122px}
+.dex-options option,.dex-options optgroup{background:#242a27}
+.dex-options select:focus-visible,.dex-form input:focus-visible{outline:2px solid var(--action)}
+.dex-options button[aria-pressed=true],.dex-form button[type=submit]{background:#6c351f;border-color:#874427;color:#ffceae}
+.dex-form{z-index:2;top:102px;padding:14px;display:grid;gap:10px;background:#161916fa;box-shadow:0 8px 24px #0005;border:1px solid #434944;border-radius:9px;width:min(355px,calc(100% - 30px));font-size:12px}
+.dex-form label,.dex-form input{display:block;width:100%}
+.dex-form input{margin:6px 0;padding:7px;background:#0e110f;border:1px solid #515553;color:#fff;font:14px var(--mono)}
+.dex-form span{display:flex;justify-content:flex-end;gap:6px}
+.dex-hud{bottom:66px;left:auto;right:64px;gap:9px;padding:4px 9px;color:#bed9d3;font:12px var(--mono);height:32px;letter-spacing:-.02em;border-radius:6px;background:#0c0f0de3;pointer-events:none}
+.dex-hud b{min-width:2ch;color:#ff9064}
+.dex-hud b.bad{color:#ff7567}
+.dex-meter{display:flex;align-items:center;gap:5px;font-size:10px}
+.dex-meter>span{display:flex;gap:2px;align-items:end}
+.dex-meter i{display:block;height:18px;width:4px;background:#ff8759;border-radius:2px;transform-origin:bottom}
+@container stage (max-width:550px){
+  .stage-head:has(.hand-modes)>strong{display:none}
+  .stage-head:has(.hand-modes){padding-inline:11px;gap:3px}
+  .dex-options{left:10px;top:57px;gap:5px}
+  .dex-hud{bottom:61px;right:55px;padding:3px 5px;gap:6px}
+  .stage:has(.dex-options) .measure>span{display:grid;gap:0}
+  .stage:has(.dex-options) .measure{justify-content:space-between;gap:3px;padding-inline:12px}
+}
+@container stage (max-width:476px){
+  .dex-hud{top:95px;left:10px;right:auto;height:23px;font-size:11px;gap:8px}
+  .dex-meter i{height:14px}
+}
+@container stage (max-width:370px){
+  .hand-modes button{padding:5px;font-size:11px}
+  .stage-head:has(.hand-modes){padding-inline:6px}
+  .stage-head:has(.hand-modes) .elapsed{font-size:10px}
+  .dex-options select,.dex-options button{height:28px;font-size:11px;padding:3px 4px}
+  .dex-options .dex-word{width:94px}
+  .stage:has(.dex-options) .measure b{font-size:11px}
+  .dex-hud{top:90px}
+}

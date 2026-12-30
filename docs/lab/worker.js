@@ -1,5 +1,5 @@
-import {tables} from './tables.js?v=letters8';
-import {Runner} from './runner.js?v=letters8';
+import {tables} from './tables.js?v=dex8';
+import {Runner} from './runner.js?v=dex8';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){
@@ -60,10 +60,11 @@ async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const sensor=id==='jepa999'&&options?.fixture==='probe';
   const mod=await import('./'+(options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v=states');
-  mj=options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
+  mj=options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
   runner=new Runner(task);
+  if(task.prime)runner.step();
   if(id==='pen'){task.fixPhase(fixed);runner.reset(seed)}
   if(id==='envpool'||id==='ant')runner.reset(seed);
   renderModel=task.model;
@@ -76,7 +77,7 @@ function fail(e){postMessage({error:String(e?.message||e)})}
 self.onmessage=({data:m})=>{
   try{
     if(m.action==='start')return start(m).catch(fail);
-    if(m.action==='reset'){task.fixPhase?.(m.fixed);task.setDuration?.(m.duration);task.setThumb?.(m.thumb);runner.reset(m.seed)}
+    if(m.action==='reset'){task.fixPhase?.(m.fixed);task.setDuration?.(m.duration);task.setThumb?.(m.thumb);runner.reset(m.seed);if(task.prime)runner.step()}
     if(m.action==='advance'||m.action==='step')task.drive?.(m.keys??null);
     if(m.action==='compare')return postMessage({comparison:task.compare()});
     if(m.action==='step')runner.step();

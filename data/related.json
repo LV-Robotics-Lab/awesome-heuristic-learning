@@ -517,5 +517,32 @@
         "原帖报告成品网格指标。另收录的青龙工具链说明智能体如何按照检查结果改写建模程序。图中角色的完整工程尚未公开。"
       ]
     }
+  },
+  {
+    "id": "bitboard",
+    "category": "recognition",
+    "name": [
+      "Bitboard MNIST · v2",
+      "Bitboard MNIST · v2"
+    ],
+    "author": "turlockmike",
+    "year": 2026,
+    "summary": [
+      "Binary shape tests feed a linear digit classifier. A gradient-trained readout is still present in the integer implementation.",
+      "二值形状检测结果输入线性数字分类器。整数实现保留了梯度训练出的读出权重。"
+    ],
+    "links": {
+      "Code": "https://github.com/turlockmike/bitboard-mnist",
+      "Training": "https://github.com/turlockmike/bitboard-mnist/blob/af854d48ed4324a1700d82be27b74473cb11bf89/scripts/train_v2.py#L132-L155",
+      "Inference": "https://github.com/turlockmike/bitboard-mnist/blob/af854d48ed4324a1700d82be27b74473cb11bf89/model/bitboard_v2_linear.h",
+      "Evaluation": "https://github.com/turlockmike/bitboard-mnist/blob/af854d48ed4324a1700d82be27b74473cb11bf89/EVALUATION.md"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The v2 script fits its classifier with AdamW. The C implementation shows why an integer prediction alone cannot establish how the weights were found.",
+        "v2 用 AdamW 拟合分类头。仅凭整数推理代码无法推断权重是怎样得到的。"
+      ]
+    }
   }
 ]

@@ -243,6 +243,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The physics runs differ in floating-point rounding. The largest target difference was 1.04 × 10⁻⁷ rad. We checked the published command sequence in simulation. Manual driving and hardware remain untested by this comparison.',
       '两套物理求解器的浮点舍入有差异，关节目标最大偏差为 1.04 × 10⁻⁷ 弧度。这里只核对作者给定的指令序列，手动操作和真机表现另计。'),
     'g1walk/README.md','g1walk/check.mjs',t('Comparison code','核验程序'));
+  if(id==='dexcuber')return row(t('DexCuber · Two Wuji hands','DexCuber · 双舞肌手'),
+    t('The first solve takes 1,944 physics steps. Across seven tests all 147 final position components and every check matched the original solve loop.',
+      '默认局面需要 1,944 个物理步。七次测试中，末态 147 个位置分量和所有验收结果都与原程序一致。'),
+    t('The author recorded 158/160. Both archived failures (#24 and #159) passed in the current release’s own worker and here. The hands use idealized wrists and simulator state.',
+      '作者记录为 158/160。原表的第 24 和第 159 局未通过，本次在作者当前发布的程序和本站都通过了。模型使用理想化手腕和仿真真值。'),
+    'dexcuber/README.md','dexcuber/examples.jsonl',t('Control checks','控制核验'));
   if(id==='wuji')return row(t('Wuji · Two balls and a die','舞肌 · 双球与骰子'),
     t('From the same validation start, Clock makes 1.26 turns and loses the balls. Pinky makes 50.62 turns in 60 s. We compared 20 runs across all four programs, checking every command, state and contact summary against native MuJoCo.',
       '同一个验证起点，Clock 转 1.26 圈后掉球，Pinky 在 60 秒内转 50.62 圈。四个程序共核对 20 次运行，逐步比较了原生 MuJoCo 的控制量、状态和接触摘要。'),

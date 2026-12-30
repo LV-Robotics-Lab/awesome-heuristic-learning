@@ -1,0 +1,24 @@
+{
+  "commit": "85e30ef9ea4cb16255b27fcfc05bee8c66182ec8",
+  "sha256": {
+    "LICENSE": "578c78a126e125234872c6f11655525d6769e8f071849607aa4c01a20018a1a3",
+    "NOTICES.txt": "d470450fb6c2df344e7b71b81431a67f659a81bf431f3df12423d9700c12069d",
+    "THIRD_PARTY.md": "01ac8f31ae77df8fc85f9e4cb6ed907d6f2d96aa26d386c71ffa731b8394b56d",
+    "mujoco.js": "b4012b5ca6a8910bc4118321d57a335c04d9ae05b7bec2c08db2ee0fa1c83186",
+    "manifest.json": "934fa4de7822a4283d08977cc707e1c73d6e92a78fb757df53263e8bb869afeb",
+    "src/planner.mjs": "6dd14d5d12982fa63a0db0312dc9451b71f22c098ce0142d8c309833524d2807",
+    "src/observe.js": "2bff4f28a0a74f6e94790f2c179cdbeadeaf4b1fdc4457ec415cc597313e46a1",
+    "src/servo.js": "be154422b1676a32c01432bf344a4dfb096a0499cce05c79ca4885d97591dd5c",
+    "src/search.js": "e8ace777e362cacd478fed72573ddc0c68c97e2bb42be02c388c8221656fc319",
+    "src/anchor.js": "b86510dcd0a0b640a6802f3a00021f1048126dbf30f500c82f7f71e36dd14a3b",
+    "src/audit.js": "68c7a9fa4f91179ecd32fdf3a88e5b477fbb0e02e75d29de236a8aeb67929845",
+    "src/worker.js": "9bda5adca54e18bd611f0d38150378fa11e42af19b59f38ae0ffe1e0628bcb9c",
+    "mujoco.wasm": "d0a496a9b0d1cc780857fdf5026980ae653da850e840919ca58ac0cfbb248889",
+    "hand.xml.gz": "e02785cd52d139239d8b232703712b8bc706c61b3d82cfe5e0f84419dd22aaa4",
+    "policy.gz": "2755fb1ba4e2daefe333cfa8becc1a4b12f1b854bb8f16d54cfb2a73aea241d7",
+    "actions.bin.gz": "f8ebfa22976aa034493b75be81accbf1fb526c8f886964f23b02d5eb20c13f63",
+    "fingers.bin.gz": "1396524ba092ecbe23aa9057375b7362ae3be4fce04663b23043a10c8967a9c8",
+    "index.html": "f9a8ac32f30f463320877309d20d561e335ed2813dedf233ef245c9b53718855",
+    "trials.csv": "f2009b7de8e9aa5eb904feb9a6897c45a453729e3209dbfbd55573d9160a0875"
+  }
+}

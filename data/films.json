@@ -1986,5 +1986,60 @@
       "url": "https://raw.githubusercontent.com/moyi-dong/jepa-2985/96ac344547080e2eaefc57a8f58d8e3678247c67/media/demo.webp",
       "source": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/media/demo.webp"
     }
+  ],
+  "cbwbt": [
+    {
+      "label": [
+        "Tracking compared with SuperMimic",
+        "与 SuperMimic 并排对比"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/fxxie2/cbwbt_blog/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/site/films/side_by_side.mp4",
+      "source": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/site/films/side_by_side.mp4"
+    }
+  ],
+  "codetrack": [
+    {
+      "label": [
+        "Simulation and a real Unitree G1",
+        "仿真与真实宇树 G1"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/Huy-Quang-Dao/codeTrack/d8d49ca71bb942029c98166ef3deeb31d15816c5/media/sim_vs_real.mp4",
+      "source": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/media/sim_vs_real.mp4"
+    }
+  ],
+  "zero-nn-g1": [
+    {
+      "label": [
+        "G1 · Rising from a prone fall",
+        "G1 从俯卧起身"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/ottoctrl/zero-nn-humanoid/86726ac1c7bb0800e167e36335677295d4e6c6f1/docs/media/unitree_g1_prone_standup.mp4",
+      "source": "https://github.com/ottoctrl/zero-nn-humanoid/blob/86726ac1c7bb0800e167e36335677295d4e6c6f1/docs/media/unitree_g1_prone_standup.mp4"
+    }
+  ],
+  "hl3550": [
+    {
+      "label": [
+        "Five tasks from RGB",
+        "单路 RGB 的五项任务"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/cooleryu/hl-jepa/39f7363f161ce67c906683f6381406cecad07782/output/hl_showcase_1080p60.mp4",
+      "source": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/output/hl_showcase_1080p60.mp4"
+    }
+  ],
+  "make-it-miss": [
+    {
+      "label": [
+        "Five tasks · Two starting distributions",
+        "五项任务与两组开局"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/Misakago/make-it-miss/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/public/five/film.mp4",
+      "source": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/public/five/film.mp4"
+    }
   ]
 }

@@ -7,7 +7,7 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
 const tasks=['pen','ball','go63','g1walk','agendex','fivedemos','mnist','imagenet','codefield','langid','commands','emg','pybot','classic','flow','tanks','envpool','rps'];
 const choices=[
-  ['#pen','6,144'],['#ball','210,000'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#agendex','962'],['#fivedemos','3,072'],
+  ['#pen','6,144'],['#ball','210,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#agendex','962'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],

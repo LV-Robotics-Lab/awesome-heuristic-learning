@@ -3532,5 +3532,235 @@
         "试验日志保留了仿真、控制器修订与真机抛掷反馈。"
       ]
     }
+  },
+  {
+    "id": "dexcuber",
+    "category": "control",
+    "name": [
+      "DexCuber",
+      "DexCuber"
+    ],
+    "author": "8august8",
+    "year": 2026,
+    "summary": [
+      "Two Wuji hands solve a scrambled cube. One finger starts a half turn and the next finger finishes it.",
+      "两只舞肌手还原乱序魔方。转半圈时，食指拨第一下，中指接着拨完第二下。"
+    ],
+    "links": {
+      "Code": "https://github.com/8august8/dexcuber",
+      "Demo": "https://8august8.github.io/dexcuber/",
+      "Planner": "https://github.com/8august8/dexcuber/blob/85e30ef9ea4cb16255b27fcfc05bee8c66182ec8/src/search.js",
+      "Servo": "https://github.com/8august8/dexcuber/blob/85e30ef9ea4cb16255b27fcfc05bee8c66182ec8/src/servo.js",
+      "Tests": "https://github.com/8august8/dexcuber/blob/85e30ef9ea4cb16255b27fcfc05bee8c66182ec8/trials.csv"
+    },
+    "detail": [
+      "The planner reads 54 stickers, chooses a grip and schedules reusable gestures. A 1 kHz servo drives 52 actuators. A separate observer checks every quarter turn. The author reports 158 first-attempt solves on 160 held-out scrambles with direct simulator state and idealized wrists.",
+      "程序从 54 张贴纸选握法、排手势。伺服控制器每秒更新 1,000 次，驱动 52 个执行器。独立观察器逐次验收转面。作者报告在 160 个留出局面上首次尝试成功 158 个，使用仿真真值和理想化手腕。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/8august8/dexcuber/blob/85e30ef9ea4cb16255b27fcfc05bee8c66182ec8/README.md#how-a-finger-trick-becomes-code",
+      "why": [
+        "The author described a two-finger U2 to a coding agent. The agent revised the controller after inspecting missed turns and contact forces in MuJoCo.",
+        "作者向编程智能体描述如何用两指完成 U2，智能体在 MuJoCo 中检查漏转和接触力，再修改控制器。"
+      ]
+    }
+  },
+  {
+    "id": "cbwbt",
+    "category": "control",
+    "name": [
+      "Code-based whole-body tracking · X2 Ultra",
+      "Code-based whole-body tracking · X2 Ultra"
+    ],
+    "author": "fxxie2",
+    "year": 2026,
+    "summary": [
+      "An AgiBot X2 Ultra follows a motion reference while a feedback controller places its feet and times the next jump.",
+      "智元 X2 Ultra 跟随参考动作，反馈控制器决定落脚位置和起跳时机。"
+    ],
+    "links": {
+      "Code": "https://github.com/fxxie2/cbwbt_blog",
+      "Project": "https://fxxie2.github.io/cbwbt_blog/",
+      "Policy": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/controller.py",
+      "Planner": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/plan.c"
+    },
+    "detail": [
+      "Coding agents changed the program after simulated trials. The controller uses two small tables computed from the robot model for flips and handstands. The project also compares a learned controller and tests impacts during motion.",
+      "编程智能体根据仿真试验修改控制程序。空翻和倒立用到两张由机器人模型算出的小表。项目还与学习策略对比，并在运动中测试突然撞击。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/fxxie2/cbwbt_blog",
+      "why": [
+        "The authors describe which rules and model-based tables the coding agents improved through repeated trials.",
+        "作者说明了编程智能体怎样结合落脚规则与模型计算的表格，按仿真结果逐轮改进控制器。"
+      ]
+    }
+  },
+  {
+    "id": "codetrack",
+    "category": "control",
+    "name": [
+      "CodeTrack · Unitree G1",
+      "CodeTrack · Unitree G1"
+    ],
+    "author": "Huy-Quang Dao",
+    "year": 2026,
+    "summary": [
+      "A C++ feedback law tracks 18.6 seconds of dance. The authors report two hardware completions and 70 simulation completions.",
+      "C++ 反馈控制器跟踪 18.6 秒舞蹈。作者报告真机完成两次，仿真完成 70 次。"
+    ],
+    "links": {
+      "Code": "https://github.com/Huy-Quang-Dao/codeTrack",
+      "Method": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/docs/METHOD.md",
+      "Rules": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/include/codetrack/Rules.h",
+      "Tests": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/results/sim_gate_dance1_subject3.csv"
+    },
+    "detail": [
+      "Coding agents revised the law and constants after simulation failures. A trained standing policy runs before and after the hardware dance. The published tracker handles the dance itself. The user must supply the motion clip separately.",
+      "编程智能体根据仿真失败修改规则和常数。真机跳舞前后使用训练好的站立策略，跳舞时由公开的跟踪器接管。复现还需自行提供参考动作。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/Huy-Quang-Dao/codeTrack",
+      "why": [
+        "The controller was revised and the constants searched in simulation, then the feedback law was tested on hardware.",
+        "控制器在仿真中改写并搜索常数，随后在真机上测试反馈控制律。"
+      ]
+    }
+  },
+  {
+    "id": "zero-nn-g1",
+    "category": "control",
+    "name": [
+      "Zero NN Humanoid · G1",
+      "Zero NN Humanoid · G1"
+    ],
+    "author": "ottoctrl",
+    "year": 2026,
+    "summary": [
+      "One 95-line walker coordinates a 29-joint G1. Separate controllers get it back on its feet after a fall.",
+      "95 行行走程序协调 G1 的 29 个关节。另有专门控制器让它跌倒后重新站起。"
+    ],
+    "links": {
+      "Code": "https://github.com/ottoctrl/zero-nn-humanoid",
+      "Project": "https://ottoctrl.github.io/zero-nn-humanoid/",
+      "Walk": "https://github.com/ottoctrl/zero-nn-humanoid/blob/86726ac1c7bb0800e167e36335677295d4e6c6f1/g1_hl/g1_standalone.py",
+      "Search": "https://github.com/ottoctrl/zero-nn-humanoid/blob/86726ac1c7bb0800e167e36335677295d4e6c6f1/g1_hl/optimize.py",
+      "Recovery": "https://github.com/ottoctrl/zero-nn-humanoid/blob/86726ac1c7bb0800e167e36335677295d4e6c6f1/g1_hl/g1_fall_recovery_walk.py"
+    },
+    "detail": [
+      "The project uses derivative-free parameter search inside a fixed physical structure. Walking, getting up and crossing obstacles have separate scripts and evaluation conditions. The author reports 64 of 64 unseen starts on the flat walking test.",
+      "项目在已有的物理控制结构中用无梯度搜索调整参数。步行、起身和越障使用不同脚本和测试条件。作者报告平地行走在 64 个未见开局上全部通过。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/ottoctrl/zero-nn-humanoid",
+      "why": [
+        "The search adjusts a structured controller. Code for walking and recovery and the optimization loop are separate.",
+        "搜索调整结构化控制器的参数，项目分别公开了步行、起身和优化流程。"
+      ]
+    }
+  },
+  {
+    "id": "hl3550",
+    "category": "control",
+    "name": [
+      "hl-jepa · One camera",
+      "hl-jepa · One camera"
+    ],
+    "author": "cooleryu",
+    "year": 2026,
+    "summary": [
+      "A 128 × 128 RGB frame tells the controller which task to perform. A wrist that obscured a block led to a change in the approach.",
+      "从一张 128 × 128 的 RGB 图判断任务。手腕挡住积木后，作者调整了接近路线。"
+    ],
+    "links": {
+      "Code": "https://github.com/cooleryu/hl-jepa",
+      "Policy": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/policy.py",
+      "Readable": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/policy_readable.py",
+      "Trials": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/policy_work/trials_4_5.jsonl",
+      "Evaluation": "https://github.com/cooleryu/hl-jepa/blob/39f7363f161ce67c906683f6381406cecad07782/eval/benchmark.py"
+    },
+    "detail": [
+      "The release pairs a compact policy with a readable version and development logs. The author reports 2,000 passes across five tasks on 200 held-out seeds per task, each run with standard and perturbed physics in a custom MuJoCo environment.",
+      "项目同时发布压缩程序、易读版本和开发记录。作者在自建 MuJoCo 环境中每项任务用 200 个留出种子，各测常规和扰动两种设置，报告五项任务共 2,000 次全部成功。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/cooleryu/hl-jepa",
+      "why": [
+        "The recorded iterations isolate wrist occlusion and a late release error, then test changes to the approach and gripper width.",
+        "迭代记录定位了手腕遮挡和松爪误差，再分别检验接近方式和夹爪宽度的修改。"
+      ]
+    },
+    "size": "3,550 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "make-it-miss",
+    "category": "control",
+    "name": [
+      "Make It Miss · Five tasks",
+      "Make It Miss · Five tasks"
+    ],
+    "author": "Misakago",
+    "year": 2026,
+    "summary": [
+      "A second push scatters the letters again. Inspecting misses led to eight prototypes and a single RGB controller.",
+      "第二次推动再次打乱字母。分析失败轨迹后，作者用八个原型迭代出一个 RGB 控制器。"
+    ],
+    "links": {
+      "Code": "https://github.com/Misakago/make-it-miss",
+      "Demo": "https://make-it-miss.togetherconsider.workers.dev/five/",
+      "Policy": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/five/policy.py",
+      "Verify": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/five/verify.py"
+    },
+    "detail": [
+      "The program was frozen before a public seed draw. The author reports 49,999 successes in 50,000 simulations across five tasks, each with standard and shifted starts. The web release also has a live inspector.",
+      "作者在公开抽种子前冻结程序。五项任务各含常规和偏移开局，作者报告 50,000 次仿真成功 49,999 次。原网页可检查实时执行。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Misakago/make-it-miss",
+      "why": [
+        "The release documents a two-push failure, the successive edits, frozen policy and evaluation.",
+        "项目记录了二次推动导致的失败、修改过程、冻结策略和评测。"
+      ]
+    },
+    "size": "4,050 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "one-miss",
+    "category": "control",
+    "name": [
+      "Make It Miss · Moving cup",
+      "Make It Miss · Moving cup"
+    ],
+    "author": "Misakago",
+    "year": 2026,
+    "summary": [
+      "A simulated Panda arm misses a moving cup. The next throw uses the observed flight to change when the gripper opens.",
+      "Panda 仿真机械臂没能投中移动的杯子。下一次根据这次飞行轨迹修改松爪时机。"
+    ],
+    "links": {
+      "Code": "https://github.com/Misakago/make-it-miss",
+      "Demo": "https://make-it-miss.togetherconsider.workers.dev/",
+      "Update": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/src/sim/learn.ts"
+    },
+    "detail": [
+      "The author’s example starts with a 122.4 mm miss. The revised predictor opens the gripper 140 ms later. The ball then passes through the rim 5.6 mm from its center. The site lets you inspect the flight and retry.",
+      "作者展示的第一次投掷偏了 122.4 毫米。更新预测器后晚 140 毫秒松手，球穿过杯口时距中心 5.6 毫米。原网页可以查看飞行轨迹并重试。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Misakago/make-it-miss",
+      "why": [
+        "The position error of a missed throw changes the next prediction.",
+        "用漏投的位置误差修改下一次落点预测。"
+      ]
+    }
   }
 ]

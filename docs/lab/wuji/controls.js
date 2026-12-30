@@ -1,15 +1,18 @@
+import {menu as cubeMenu} from '../dexcuber/menu.js';
 import {isWuji,startPicker,validSeed} from './menu.js';
 
 export function handControls(id,query,t,svg){
-  if(id!=='ball'&&id!=='wuji')return;
+  const cube=id==='dexcuber';
+  if(!cube&&id!=='ball'&&id!=='wuji')return;
   const name=isWuji(query.get('wuji'))?query.get('wuji'):'pinky';
   const single=id==='ball', balls=name==='pinky'||name==='clock';
   const seed=validSeed(name,query.get('wujiSeed'));
   const options=single?null:{wuji:name,seed};
-  const selected=single?'ball':balls?'pinky':'paced';
-  const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['paced',t('Flip die','骰子')]];
+  const selected=cube?'dexcuber':single?'ball':balls?'pinky':'paced';
+  const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['paced',t('Flip die','骰子')],['dexcuber',t('Cube','魔方')]];
   const tabs=family.map(([value,label])=>'<button type="button" data-hand="'+value+'" aria-pressed="'+(selected===value)+'">'+label+'</button>');
   const head='<div class="hand-modes" role="group" aria-label="'+t('Hand task','掌内操作')+'">'+tabs.join('')+'</div>';
+  if(cube)return cubeMenu(head,query,t,svg);
   if(single)return {head,overlay:''};
   const list=balls?[['pinky',t('Pinky · Feedback','Pinky · 小指反馈')],['clock',t('Clock · Timed','Clock · 定时')]]:
     [['paced',t('Paced · Nine holds','Paced · 九次停顿')],['lite',t('Lite · Continuous','Lite · 连续翻转')]];
