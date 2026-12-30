@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=ink396';
+import {tables} from './tables.js?v=evodrive';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
 import {hlStage} from './hl3550/studio.js';

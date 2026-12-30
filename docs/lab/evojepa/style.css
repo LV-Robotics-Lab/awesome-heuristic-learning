@@ -1,0 +1,41 @@
+.evojepa.tabletop .stage-head .table-layout{flex:0 1 87px;min-width:68px}
+.evojepa .viewport{container-type:size}
+.evojepa .viewport .evo-jump,.evojepa .evo-view{
+  position:absolute;top:10px;overflow:hidden;border:1px solid #61706980;
+  background:#15201df5;color:#e6eee9;border-radius:7px;box-shadow:0 2px 8px #151a191c}
+.evojepa .viewport .evo-jump{right:10px;font-size:12px;color:#ffddc8;padding:6px 10px}
+.evojepa .evo-view{left:10px;width:clamp(101px,22%,139px);font:11px/1.25 var(--mono,monospace)}
+.evojepa .viewport .evo-image{position:relative;display:block;padding:0;color:inherit;width:100%;cursor:zoom-in}
+.evojepa .evo-image canvas{display:block;aspect-ratio:1280/840;width:100%;height:auto}
+.evojepa .evo-image .evo-overlay{position:absolute;inset:0 0 auto;pointer-events:none}
+.evojepa .evo-when{display:block;line-height:21px;text-align:center}
+.evojepa .evo-view[data-open=false] :is(.evo-toolbar,.evo-summary){display:none}
+.evojepa .evo-view[data-open=true]{
+  left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  width:min(95%,calc(152.38cqh - 116px));max-height:99%;overflow:auto}
+.evojepa .evo-view[data-open=true] .evo-image{cursor:zoom-out}
+.evojepa .evo-view[data-open=true] .evo-when{
+  position:absolute;left:6px;top:6px;padding:1px 6px;background:#13201de6;border-radius:4px}
+.evojepa .evo-view .evo-toolbar{display:flex;align-items:center;gap:5px;padding:5px}
+.evojepa .evo-toolbar button{
+  border:1px solid #43544f;background:#23322e;color:#deebe7;border-radius:4px;
+  font-size:11px;padding:4px 7px;min-height:25px;white-space:nowrap}
+.evojepa .evo-toolbar button[aria-pressed=true]{border-color:#8bc9b2;color:#c0ffe8;background:#29443e}
+.evojepa .evo-toolbar button:disabled{opacity:.47}
+.evojepa .evo-toolbar button.evo-close{margin-left:auto;font-size:18px;line-height:18px;padding:2px 8px}
+.evojepa .evo-summary{display:block;font-size:11px;line-height:21px;text-align:center;padding:0 3px 3px;color:#cff0e2}
+.evojepa .viewport:has(.evo-view[data-open=true])~:is(.pool-finish,.home),
+.evojepa .viewport:has(.evo-view[data-open=true]) :is(.evo-jump,.piper-push){visibility:hidden}
+@container stage (max-width:580px){
+  .evojepa.tabletop .stage-head .table-layout{max-width:none;min-width:0}
+  .evojepa .evo-view[data-open=false]{left:7px;top:7px;width:clamp(78px,21%,104px);font-size:10px}
+  .evojepa .evo-view[data-open=false] .evo-when{line-height:17px}
+  .evojepa .viewport .evo-jump{right:7px;top:7px;font-size:11px;padding:6px 8px}
+  .evojepa .evo-toolbar button{padding-inline:6px}
+}
+@container stage (max-width:370px){
+  .evojepa.tabletop .stage-head select{font-size:11px;padding-inline:1px}
+  .evojepa .evo-view .evo-toolbar{gap:3px}
+  .evojepa .evo-view .evo-summary{font-size:10px}
+  .evojepa .viewport .piper-push{left:50%;bottom:58px}
+}

@@ -7,6 +7,10 @@ import {solver,world} from '../vendor/mj315/index.js?v=contacts';
 import {scene,policy} from './model.js?v=joint5';
 
 export async function load({zh, signal, options={}}) {
+  if(options.ballPolicy==='91'){
+    const {load91}=await import('./revo91.js');
+    return load91({zh,signal,options});
+  }
   const [api, modelBytes, {math,raw}] = await Promise.all([
     solver(signal,options.accelerate),scene(signal),policy(signal)
   ]);

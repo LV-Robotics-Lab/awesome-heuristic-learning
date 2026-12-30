@@ -80,7 +80,8 @@ const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const item=id=>entries.find(e=>e.id===(['pong100','pong-pixels'].includes(id)?'pong':id))||related.find(e=>e.id===id);
 const hasFilm=e=>e.id==='pixel'||e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>['x','video','gif','webp'].includes(v.kind));
-const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,(id==='go'||id==='go-check')?'go63':id==='ant'?'envpool':id);
+const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,(id==='go'||id==='go-check')?'go63':id==='ant'?'envpool':id==='revo91'?'ball':id);
+const revoRun=()=>tr('?','?lang=zh&')+'ballPolicy=91#ball';
 const dlg=$('dialog');
 function drawWave(){
   const o=$('#wave');
@@ -154,7 +155,7 @@ function renderList(){
     return '<article><button class="entry" data-open="'+e.id+'"><span class="row-icon">'+icon(k)+'</span>'+
       '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small></span>'+
       '<span class="tag">'+pick(groups[e.category])+'</span><span class="summary">'+pick(e.summary)+'</span><time>'+e.year+'</time></button>'+
-      '<div class="go">'+(live(e.id)?'<a class="run-link" href="#'+(e.id==='go'?'go63':e.id)+'">'+icon('play')+(e.id==='go'?tr('Play','对弈'):tr('Run','运行'))+'</a>':external(url,sourceLabel(link)))+'</div></article>'
+      '<div class="go">'+(live(e.id)?'<a class="run-link" href="'+(e.id==='revo91'?revoRun():'#'+(e.id==='go'?'go63':e.id))+'">'+icon('play')+(e.id==='go'?tr('Play','对弈'):tr('Run','运行'))+'</a>':external(url,sourceLabel(link)))+'</div></article>'
   }).join('')||'<div class="empty">'+tr('No entries match these filters.','未找到匹配的条目。')+' <button id="reset">'+tr('Clear filters','清除筛选')+'</button></div>';
 }
 function indexHref(anchor=''){
@@ -441,6 +442,7 @@ function openByClick(id){
 window.addEventListener('notes',e=>openByClick(e.detail));
 document.addEventListener('click',ev=>{
   const run=ev.target.closest('[data-run]');
+  if(run?.dataset.run==='revo91'){location.assign(revoRun());return}
   if(run){previous='#'+run.dataset.run;dlg.close();window.dispatchEvent(new CustomEvent('selectdemo',{detail:run.dataset.run}));return}
   const b=ev.target.closest('[data-open],[data-filter],#reset');
   if(!b)return;
@@ -466,14 +468,14 @@ $('#lang').onclick=()=>{
 drawWave();render();
 function followFragment(){
   const id=location.hash.slice(1);
-  if(live(id))return;
+  if(live(id)&&id!=='revo91')return;
   if(id==='related')$('#related').open=true;
   if(id.startsWith('notes-so101/')){
     previous='';
     if(dlg.open)clearPlayer();
     openItem('so101',false,id.slice('notes-so101/'.length));
   }else if(id.startsWith('notes-')&&item(id.slice(6))){
-    previous=live(id.slice(6))?'#'+id.slice(6):'';
+    previous=id!=='notes-revo91'&&live(id.slice(6))?'#'+id.slice(6):'';
     openItem(id.slice(6),false);
   }else if(item(id)||id==='about'||id==='citation'){
     previous='';

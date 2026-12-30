@@ -7,6 +7,7 @@ const programs={
   fivedemos:{label:['Five Demos','五次示范'],dir:'fivedemos',physics:'mj42'},
   jepa2265:rgb,
   jepa1593:{...rgb,alias:'jepa2265'},
+  evojepa:{label:['zirui · 2,867 B','zirui · 2,867 B'],dir:'evojepa',physics:'mj42',runtime:'python',finish:true},
   jepa4948:{label:['5 KB Robot','5 KB Robot'],dir:'jepa4948',physics:'mj42',runtime:'python',finish:true},
   'jepa-jiufeng':{label:['Trinkle / INTACT','Trinkle / INTACT'],dir:'jepalive',runtime:'python',finish:true},
   'five4564':{label:['Five · 4,564 B','五项 · 4,564 B'],dir:'five4564',physics:'mj42',runtime:'python',custom:true,finish:true},

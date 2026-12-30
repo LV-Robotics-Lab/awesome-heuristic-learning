@@ -155,6 +155,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('These are YQ’s synthetic RGB pairs with ideal joint tracking. The test measures target following before contact and cannot score grasping or task completion.',
       '采用 YQ 的合成图像对照和理想关节跟踪。测试衡量接触前的目标跟随能力，无法据此判断抓取或整项任务是否完成。'),
     'gaofive/README.md','gaofive/tang.csv');
+  if(id==='drive')return row('CarRacing-v3 · 996 B · Box2D',
+    t('Chrome matched all 100 published returns and step counts. It averaged 895.7781 with 53 scores of at least 900. Across 116 tracks the browser and Python agreed on 105,626 actions and 96,330,912 sampled green values.',
+      '保留集 100 条赛道的回报与步数逐条吻合作者记录，平均 895.7781，其中 53 条达到 900。共 116 条赛道，浏览器和 Python 的 105,626 组动作与 96,330,912 个绿色采样值都一致。'),
+    t('This JavaScript port samples the pixels the driver needs. The overhead view is an illustration. Both engines averaged 904.7507 on development seeds 0–15. The author’s history lists 908.75.',
+      'JavaScript 移植版只生成策略所需的像素，俯视图为独立绘制。0–15 号开发赛道上两个实现的平均回报均为 904.7507，作者的迭代记录写的是 908.75。'),
+    'drive/README.md','drive/results.csv');
   if(id==='air-hockey')return row('AirHockeyArm-v0 · 3R · 30 Hz',
     t('Python and Chrome agreed on every contact frame, rail frame, goal and stopping step across 60 development runs. Predict, Chase and Random scored 20, 1 and 3 goals in 20 starts each.',
       '开发集 60 局中，Python 与 Chrome 每局的进球、接触帧、触墙帧和终止步均一致。预判、追球和随机各跑 20 局，分别进球 20、1 和 3 次。'),
@@ -185,6 +191,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('MuJoCo 4.2.0 runs the arms and blocks. Chrome renders three RGB views locally. Chrome and native ended on the same cycle in 11/200 trials. Pixels can change an action.',
       'MuJoCo 4.2.0 模拟双臂与积木。Chrome 在本地渲染三路 RGB，像素差异会影响动作。浏览器与原生有 11/200 局在同一周期结束。'),
     'jepa3d/README.md','jepa3d/results.csv');
+  if(id==='evojepa')return row('zirui · evocode',
+    t('The author reports 2,999/3,000 on the final test. Push #440 has no feasible shove. Both releases passed seven selected starts each in native MuJoCo and Chrome.',
+      '作者报告最终版测试通过 2,999/3,000。推移 #440 找不到可行推力。两版在原生 MuJoCo 和 Chrome 均各通过七个选定起点。'),
+    t('The policy reads RGB twice. The second image moves from cycle 201 to 207. On identical RGB, commands agreed within 3 × 10⁻¹⁴. With separate renderers, joint angles differed by up to 0.01955 rad.',
+      '策略只读两帧图像，第二帧从第 201 拍延至 207 拍。同图指令误差小于 3 × 10⁻¹⁴。独立渲染时，关节角差最大约 0.01955 弧度。'),
+    'evojepa/README.md','evojepa/verification.json');
   if(id==='jepa4948')return row('PiPER · 4,948 B',
     t('Chrome matched the published verdicts and the local native judge on 17 starts across six settings, including one missed push. All 76 camera requests occurred on the same physics steps.',
       'Chrome 与公开记录、原生评测器在六种设置的 17 个起点上判定一致，含一次推移后未通过的实验。76 次拍照所在的物理子步均相同。'),
@@ -339,6 +351,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The 512 paired test trials belong to the authors. The browser computes the selected trial from its seed. Noise and delay draws are fixed for each release.',
       '512 组配对测试来自作者。网页根据起点实时仿真。每个起点的噪声和延迟采样固定。'),
     'wuji/README.md','wuji/native.json',t('Native runs','原生记录'));
+  if(id==='revo91')return row(t('Revo3 · One byte per joint','Revo3 · 每个关节一个字节'),
+    t('Chrome matched all 130,000 native steps, including 2,730,000 motor commands. The 91-byte controller made 11.62 turns from the original start and passed all ten offsets with 10.30–12.28 turns.',
+      'Chrome 和原生程序的 130,000 个模拟步完全一致，包含 2,730,000 个电机指令。91 字节版在原始开局转了 11.62 圈，十个偏移开局全部通过，净转 10.30 至 12.28 圈。'),
+    t('These 20 s runs use MuJoCo 4.2.0 and skip the first 0.4 s of rotation. Low amplitude and static are separate controls. The 103-byte program uses a different engine and counter.',
+      '实验使用 MuJoCo 4.2.0，每次 20 秒，前 0.4 秒不计圈。小振幅和静态是单独的对照。103 字节版使用不同的引擎和计圈方法。'),
+    'revo91/README.md','revo91/report.json');
   if(id==='ball')return row(t('Revo3 · Joint commands and motion','Revo3 · 关节指令与运动'),
     t('Python and the browser matched exactly on 210,000 motor commands and all 10,000 samples of position and velocity. The 10 s script made 2.78869 turns. Changing one bit of the thumb byte gave 0.13259 turns in 5,000 matching steps.',
       'Python 与浏览器的 210,000 个电机指令、10,000 步位置和速度逐项完全一致。原脚本运行 10 秒，转了 2.78869 圈。只改拇指编码的一位，转数就降到 0.13259 圈，5,000 步仍与 Python 一致。'),

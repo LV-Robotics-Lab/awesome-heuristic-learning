@@ -2,6 +2,7 @@ import {settings as hlOptions,controls as hlControls} from './hl3550/controls.js
 import {settings as gaoOptions,controls as gaoControls} from './gaofive/controls.js';
 import {controls as throwControls,settings as throwOptions} from './throw/controls.js';
 import {controls as colorControls,settings as colorOptions} from './jepa3d/controls.js';
+import {settings as evoOptions,controls as evoControls} from './evojepa/controls.js';
 import {settings as robotOptions,controls as robotControls} from './jepa4948/controls.js';
 import {sensorOptions,sensorControls} from './cheng/controls.js';
 import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
@@ -20,19 +21,20 @@ import {settings as missfiveOptions,controls as missfiveControls} from './missfi
 import {settings as lettersOptions,controls as lettersControls} from './letters/controls.js';
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
+import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {handControls} from './wuji/controls.js?v=cube1';
-import {attachChecks} from './checks.js?v=ink396';
+import {attachChecks} from './checks.js?v=evodrive';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=ink396';
+import {tables,visibleTables,tableParams} from './tables.js?v=evodrive';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=ink396';
+import {sceneMenu} from './envpool/controls.js?v=evodrive';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=ink396';
-import {tracePanel} from './trace-panel.js?v=ink396';
-import {annotations} from './inspect.js?v=ink396';
+import {Runner} from './runner.js?v=evodrive';
+import {tracePanel} from './trace-panel.js?v=evodrive';
+import {annotations} from './inspect.js?v=evodrive';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -105,6 +107,7 @@ const tableMenus={
   demoparty:[yamOptions,yamControls],
   myjepa:[myOptions,myControls],
   fivedemos:[tableOptions,tableControls],
+  evojepa:[evoOptions,evoControls],
   jepa4948:[robotOptions,robotControls],
   code2jepa:[codeOptions,contactControls],
   copula:[copulaOptions,copulaControls],
@@ -176,6 +179,7 @@ const icons={
   commands:'M3 10v4M7 6v12M12 2v20M17 5v14M21 9v6',
   emg:'M2 13h4l2-6 3 11 3-8 2 3h5M8 3h8M8 21h8',
   pybot:'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h10M7 12h6',
+  drive:'M3 14l2-7h14l2 7v5h-3v-2H6v2H3z M4 12h16 M6 14h2m8 0h2',
   'tiny-return':'M22 8a6 6 0 0 1-2 4l-4 4a4 4 0 0 1-6 0L5 11a4 4 0 0 1 0-6l2-2a6 6 0 0 1 9 0l4 4M6 12l-4 5q-1 1 2 4l5-5m11 2a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   maskless:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M6 13c0-4 2-6 5-6 4 0 7 3 7 5s-2 5-5 5c-4 0-7-1-7-4Z',
@@ -273,9 +277,10 @@ function choose(id,scroll=false,restore=null){
     if(active==='five4564')for(const k of ['condition','seed'])url.searchParams.delete(k);
     if(active==='agendex')url.searchParams.delete('seed');
     if(active==='tiny-return')for(const p of ['match','shot'])url.searchParams.delete(p);
+    if(active==='drive')for(const k of ['track','traffic','scenario'])url.searchParams.delete(k);
     if(active==='air-hockey')for(const p of ['hockey','hockeySeed'])url.searchParams.delete(p);
     if(active==='billiards')for(const p of ['group','seed'])url.searchParams.delete(p);
-    if(active==='ball')for(const k of ['duration','thumb'])url.searchParams.delete(k);
+    if(active==='ball')for(const k of ['duration','thumb','ballPolicy','ballTrial'])url.searchParams.delete(k);
     if(active==='kori-load')for(const p of ['seed','mass','motion'])url.searchParams.delete(p);
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
     if(active==='cbwbt')for(const p of ['clip','condition','budget','seed'])url.searchParams.delete(p);
@@ -344,7 +349,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=ink396').then(({mount})=>{
+    import('./go63/index.js?v=evodrive').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -356,15 +361,16 @@ function choose(id,scroll=false,restore=null){
     });
     return;
   }
-  const source=window.catalog.entries.find(e=>e.id===id);
   const search=new URL(location.href).searchParams;
+  const entry=id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
+  const source=window.catalog.entries.find(e=>e.id===entry);
   const pool=id==='cbwbt'||id==='kori-locomotion'||id==='envpool'||id==='ant'||id==='backflip'?sceneMenu(id,search,tr,svg):null;
   const hand=handControls(id,search,tr,svg);
   const tabletop=tables[id];
   const sensor=id==='jepa999'&&search.get('fixture')==='probe';
   const menu=sensor?[sensorOptions,sensorControls]:tableMenus[tabletop?.dir];
   const loadStudy=id==='kori-load';
-  const options=loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'?hand.options:menu?menu[0](search,id):id==='ball'?{thumb:search.get('thumb')==='dot'?'dot':'comma',duration:search.get('thumb')!=='dot'&&search.get('duration')==='20'?20:10}:undefined;
+  const options=loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
   const loadUI=loadStudy?loadControls(options,tr,svg):null;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
   const walker=id==='g1walk'?keyboardUI(tr):null;
@@ -384,10 +390,7 @@ function choose(id,scroll=false,restore=null){
     (go?go.modes:'')+(walker?.head||'')+(hand?.head||'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
     (loadStudy||id==='pen'?gripMenu(loadStudy?options.mass:grip,tr,svg):'')+(loadUI?.jump||'')+
-    (id==='ball'?'<label class="pen-grip duration"><select aria-label="'+tr('Sphere rotation trial','转球实验')+'">'+
-      '<option value="10">'+tr('10 s · Original script','10 秒 · 原脚本')+'</option>'+
-      '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option>'+
-      '<option value="dot">'+tr('10 s · Flip one thumb bit','10 秒 · 拇指改一位')+'</option></select>'+svg('down')+'</label>':'')+
+    (id==='ball'?ballMenu(tr,svg):'')+
     (hand?.overlay||'')+
     (id==='agendex'||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (pool?.scene==='drone'?'<button class="grasp-jump">'+tr('Gate 2','查看 2 号门')+'</button>':'')+
@@ -396,7 +399,7 @@ function choose(id,scroll=false,restore=null){
     (walker?.pad||'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
-    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):pool?.bytes||hand?.size||cfg[3])+'</span>'+
+    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):pool?.bytes||hand?.size||(id==='ball'&&options.size)||cfg[3])+'</span>'+
     '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="guide">'+tr('Explain','讲解')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
     '<div class="scrollcode"><div class="guide-text" hidden></div><div class="listing"></div><pre class="compact" hidden></pre></div>'+
     '<div class="watch"><span></span><output></output><button class="hint">'+tr('Select a line to explain','点击代码查看注释')+'</button></div></div>'+
@@ -410,7 +413,7 @@ function choose(id,scroll=false,restore=null){
   const specialWalker=id==='classic'&&search.get('env')==='walker'&&
     ['feedback','nofoot','gym'].includes(search.get('policy'));
   const revision=specialWalker?'koriwalker':id==='classic'&&search.get('env')==='acro'?search.get('policy'):options?.revision;
-  attachChecks(panel,{id,t:tr,pool,grip,sensor,player:go?.player,revision});
+  attachChecks(panel,{id:entry,t:tr,pool,grip,sensor,player:go?.player,revision});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     agendex:tr('Switch mug positions to compare grasps. Select Cloud to see the sampled surfaces. The controller reads joint angles and point clouds at 120 Hz.',
@@ -436,6 +439,7 @@ function choose(id,scroll=false,restore=null){
     loopback:tr('Compare the anchor with the compiled controller on the same start. The pale outline runs the other policy. Scores are continuous.',
       '保持相同起点，对比基础策略和编译后的控制器。浅色轮廓是另一套策略的实时结果。原版采用连续评分。'),
     classic:tr('Keep a seed fixed to compare controllers. Each one reads live sensors as the simulation runs.','固定种子切换控制器，观察它们如何根据实时传感器读数做决定。'),
+    drive:tr('Try Split lanes on track 2. Cyan follows the connected road. Orange shows where averaging across separate strips would aim.','在 2 号赛道上选择“双路面”。青色标出连通路面，橙色示意对两段路面一起取均值时的偏差。'),
     'air-hockey':tr('Seed 10 has two contacts. Choose First contact to see a bump. Choose Launch to see how the simulator directs a powerful strike toward goal center.',
       '10 号开局有两次接触。点「首次接触」看普通碰撞，点「首次发射」看仿真器怎样把强力出击改向球门中心。'),
     'tiny-return':tr('The arm plans when its opponent strikes and corrects the swing once at the bounce. Orange shows a trial, mint follows the ball. The 1,547-byte program compresses to 864 bytes.',
@@ -626,6 +630,7 @@ function choose(id,scroll=false,restore=null){
     const lineLabel=inspecting?tr('Scene at line ','画面停在第 '):tr('Line ','第 ');
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):lineLabel+(state.line+1)+tr('',' 行'));
     text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='g1walk'||!!tables[id]||id==='envpool'||id==='backflip'||id==='ant'?'Python':''):''):state.values[state.line]||'');
+    if(entry==='revo91')task.paint91(state);
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
@@ -721,8 +726,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=ink396');
-      worker=new Worker(new URL('./worker.js?v=ink396',import.meta.url),{type:'module'});
+      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=evodrive');
+      worker=new Worker(new URL('./worker.js?v=evodrive',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -741,7 +746,9 @@ function choose(id,scroll=false,restore=null){
               try{await stage.ready}finally{loading.remove()}
               if(!alive)return;
             }
-            task=s;table?.mount();loaded();
+            task=s;
+            if(entry==='revo91')bindOriginal91(task,panel,tr,signal);
+            table?.mount();loaded();
           }
           if(s.resetLines&&s.resetLines.some((line,i)=>task.lines[i]!==line)){
             task.lines=s.resetLines;listing();
@@ -758,7 +765,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=ink396');
+      const mod=await import('./'+moduleName+'/index.js?v=evodrive');
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='mnist'||id==='ink396'){
@@ -794,7 +801,7 @@ function choose(id,scroll=false,restore=null){
     function switchHand(name,seed,settings={}){
       const target=name==='dexcuber'||name==='ball'?name:'wuji';
       const url=new URL(location.href);
-      for(const key of ['line','thumb','duration','wuji','wujiSeed','scramble','planner'])url.searchParams.delete(key);
+      for(const key of ['line','thumb','duration','ballPolicy','ballTrial','wuji','wujiSeed','scramble','planner'])url.searchParams.delete(key);
       if(target==='wuji'&&name!=='pinky')url.searchParams.set('wuji',name);
       if(seed!=null)url.searchParams.set('wujiSeed',String(seed));
       if(settings.scramble&&settings.scramble!=='flick')url.searchParams.set('scramble',settings.scramble);
@@ -835,28 +842,18 @@ function choose(id,scroll=false,restore=null){
       run('reset');clock=0;buttons();
     };
   }
-  if(id==='ball'){
-    const duration=q('.duration select');
-    duration.value=options.thumb==='dot'?'dot':String(options.duration);
-    function thumbLabel(){
-      text(q('.blurb'),options.thumb==='dot'?tr('One bit changed the thumb command. Compare both 10 s runs from the same grasp. Original keeps Xu’s exact code.',
-        '只改了拇指编码的一位。切换两个 10 秒实验可比较同一次抓握，原始代码保留 Xu 的原版。'):notes.ball);
-    }
-    thumbLabel();
-    duration.onchange=()=>{
-      options.thumb=duration.value==='dot'?'dot':'comma';
-      options.duration=duration.value==='20'?20:10;
-      thumbLabel();
-      const url=new URL(location.href);
-      url.hash='ball';
-      url.searchParams.delete('thumb');url.searchParams.delete('duration');
-      if(options.thumb==='dot')url.searchParams.set('thumb','dot');
-      else if(options.duration===20)url.searchParams.set('duration','20');
-      history.replaceState(null,'',url);
+  if(id==='ball')bindTrials({
+    select:q('.duration select'),options,t:tr,note:q('.blurb'),description:notes.ball,
+    reload(){
+      const expanded=bench.classList.contains('expanded');
+      active='';choose('ball',false,{playing:last?.done?true:playing,mode,selected:-1,speed:slider.value});
+      if(expanded)q('.enlarge').click();
+    },
+    reset(){
       if(last?.done)playing=true;
       run('reset');clock=0;buttons();
-    };
-  }
+    }
+  });
   if(id==='pen'){
     const options=q('.seed select'),param=new URL(location.href).searchParams.get('seed');
     if([...options.options].some(o=>o.value===param))options.value=param;
@@ -973,7 +970,7 @@ function choose(id,scroll=false,restore=null){
   };
   if(physics)q('.home').onclick=()=>stage?.home();
   q('.notes').onclick=()=>{
-    window.dispatchEvent(new CustomEvent('notes',{detail:id}));
+    window.dispatchEvent(new CustomEvent('notes',{detail:entry}));
     if(id==='mnist'){
       const btn=document.querySelector('[data-media="'+({154:'cranmer154',147:'solstice147',130:'solstice130',128:'film-0',96:'film-1',78:'film-2'}[task?.raw?.length])+'"]');
       if(btn&&btn.getAttribute('aria-pressed')==='false')btn.click();

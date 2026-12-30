@@ -45,7 +45,9 @@ function timing(box,t){
 }
 
 function joint(box,task,t){
-  const literal=task.lines[2].match(/\[\*b"([^"]+)"\]/)[1];
+  const newer=task.guide?.revo91;
+  if(newer?.fixed)return ()=>{};
+  const literal=newer?.literal??task.lines[2].match(/\[\*b"([^"]+)"\]/)[1];
   const controls=add(box,'div','joint');
   const picker=add(controls,'select');
   picker.ariaLabel=t('Actuator','控制通道');
@@ -60,26 +62,38 @@ function joint(box,task,t){
   svg.innerHTML='<path class="axis" d="M 4 40 H 396"/><path class="curve"/><circle r="4"/>';
   box.append(svg);
   const marker=svg.querySelector('circle'), curve=svg.querySelector('.curve');
-  add(box,'p','legend',t('One cycle takes π/4 s, about 0.785 s. The dot tracks the actual motor command. Change the joint to see its timing.',
-    '一个周期是 π/4 秒，约 0.785 秒。圆点表示实际控制指令。切换关节可以比较动作节奏。'));
-  add(box,'p','legend',literal[5]==='.'?
-    t('Channel 5 drives the thumb. Here the period (46) replaces the original comma (44). Original shows Xu’s unmodified source. Switch to the 10 s original for a paired run.',
-      '第 5 号通道控制拇指。这里把逗号（44）改成了句点（46）。原始代码保留 Xu 的逗号，切换回 10 秒原脚本可以配对比较。'):
-    t('The sixth byte is the thumb’s CMR channel. Try the one-bit change. A comma (44) becomes a period (46), so all three coefficients for this joint change.',
-      '第六个字节对应拇指的 CMR 通道。试试改一位，把逗号（44）变成句点（46）。这个关节的三个系数都会改变。'));
+  if(newer){
+    add(box,'p','legend',t('One cycle takes π/8 s, about 0.393 s. The dot tracks the last command written to this channel.',
+      '一个周期是 π/8 秒，约 0.393 秒。圆点标出这个通道最近写入的指令。'));
+  }else{
+    add(box,'p','legend',t('One cycle takes π/4 s, about 0.785 s. The dot tracks the actual motor command. Change the joint to see its timing.',
+      '一个周期是 π/4 秒，约 0.785 秒。圆点表示实际控制指令。切换关节可以比较动作节奏。'));
+    add(box,'p','legend',literal[5]==='.'?
+      t('Channel 5 drives the thumb. Here the period (46) replaces the original comma (44). Original shows Xu’s unmodified source. Switch to the 10 s original for a paired run.',
+        '第 5 号通道控制拇指。这里把逗号（44）改成了句点（46）。原始代码保留 Xu 的逗号，切换回 10 秒原脚本可以配对比较。'):
+      t('The sixth byte is the thumb’s CMR channel. Try the one-bit change. A comma (44) becomes a period (46), so all three coefficients for this joint change.',
+        '第六个字节对应拇指的 CMR 通道。试试改一位，把逗号（44）变成句点（46）。这个关节的三个系数都会改变。'));
+  }
   const tau=2*Math.PI;
   let last, j, y;
   function draw(){
     j=Number(picker.value);
     const b=literal.charCodeAt(j);
-    set(source,'b['+j+'] = '+JSON.stringify(literal[j])+' → '+b);
-    const [offset,sine,cosine]=[15n,16n,17n].map(p=>Number(BigInt.asIntN(64,BigInt(b)**p))*3e-20);
-    const mean=.5+3*offset;
-    const amp=Math.max(1e-9,Math.hypot(sine,cosine));
+    set(source,(newer?'x[':'b[')+j+'] = '+JSON.stringify(literal[j])+' → '+b);
+    let mean,amp,at;
+    if(newer){
+      mean=b/80-.4; amp=newer.amplitude;
+      at=angle=>mean+amp*Math.sin(b+angle);
+    }else{
+      const [offset,sine,cosine]=[15n,16n,17n].map(p=>Number(BigInt.asIntN(64,BigInt(b)**p))*3e-20);
+      mean=.5+3*offset;
+      amp=Math.max(1e-9,Math.hypot(sine,cosine));
+      at=angle=>mean+Math.sin(angle)*sine+Math.cos(angle)*cosine;
+    }
     y=u=>40-31*(u-mean)/amp;
     curve.setAttribute('d',Array.from({length:161},(_,i)=>{
       const a=i*tau/160;
-      return (i?'L':'M')+(4+392*i/160)+' '+y(mean+Math.sin(a)*sine+Math.cos(a)*cosine);
+      return (i?'L':'M')+(4+392*i/160)+' '+y(at(a));
     }).join(' '));
     update(last);
   }
@@ -266,7 +280,8 @@ export function annotations(id,task,t,intro,rows) {
   if(id==='ball')gauges.push(joint(intro,task,t));
   if(id==='go')gauges.push(moveScores(intro,task,t));
   const catalog=window.catalog;
-  const scope=catalog.entries.find(e=>e.id===id)?.scope;
+  const entry=task.guide?.revo91?'revo91':id;
+  const scope=catalog.entries.find(e=>e.id===entry)?.scope;
   if(scope){
     const detail=add(intro,'details','scope-guide');
     add(detail,'summary','',t('Why it’s here','收录依据'));
