@@ -8,6 +8,7 @@ import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
 import {settings as adroitOptions,controls as adroitControls} from './adroit/controls.js';
 import {settings as transportOptions,controls as transportControls} from './transport/controls.js';
 import {settings as neroOptions,controls as neroControls} from './nero/controls.js';
+import {settings as wangOptions,controls as wangControls} from './camera4999/controls.js';
 import {settings as lihuaOptions,controls as lihuaControls} from './piper3658/controls.js';
 import {settings as moyiOptions,controls as moyiControls} from './moyi/controls.js';
 import {settings as fetchOptions,controls as fetchControls} from './fetch/controls.js';
@@ -19,18 +20,18 @@ import {settings as lettersOptions,controls as lettersControls} from './letters/
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js?v=cube1';
-import {attachChecks} from './checks.js?v=loads';
+import {attachChecks} from './checks.js?v=cam4';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=loads';
+import {tables,visibleTables,tableParams} from './tables.js?v=cam4';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=loads';
+import {sceneMenu} from './envpool/controls.js?v=cam4';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=loads';
-import {tracePanel} from './trace-panel.js?v=loads';
-import {annotations} from './inspect.js?v=loads';
+import {Runner} from './runner.js?v=cam4';
+import {tracePanel} from './trace-panel.js?v=cam4';
+import {annotations} from './inspect.js?v=cam4';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -89,6 +90,7 @@ const tableMenus={
   adroit:[adroitOptions,adroitControls],
   transport:[transportOptions,transportControls],
   nero:[neroOptions,neroControls],
+  camera4999:[wangOptions,wangControls],
   piper3658:[lihuaOptions,lihuaControls],
   moyi:[moyiOptions,moyiControls],
   fetch:[fetchOptions,fetchControls],
@@ -165,6 +167,7 @@ const icons={
   codefield:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M16.5 4.5l-9 5v10',
   imagenet:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
   classic:'M2 19 9 7l4 7 3-5 6 10ZM16 9V2m0 0h5l-2 2 2 2h-5',
+  loopback:'M12 2C9 5 8 8 8 14h8c0-6-1-9-4-12ZM8 9l-4 4v5l4-3m8-6 4 4v5l-4-3m-6 2 2 5 2-5M12 8v1',
   flow:'M3 6q2-4 6 0t6 0 6 0M3 12q2-4 6 0t6 0 6 0M3 18q2-4 6 0t6 0 6 0',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
   ant:'M8 10h8v4H8ZM8 10 5 5 2 8m14 2 3-5 3 3M8 14l-3 5-3-3m14-2 3 5 3-3',
@@ -258,6 +261,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
     if(active==='cbwbt')for(const p of ['clip','condition','budget','seed'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
+    if(active==='loopback')for(const k of ['bench','controller','stress','seed'])url.searchParams.delete(k);
     if(active==='classic')for(const p of ['env','policy','start','threshold','power'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
     if(active==='go-check')for(const k of ['rival','game'])url.searchParams.delete(k);
@@ -318,7 +322,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=loads').then(({mount})=>{
+    import('./go63/index.js?v=cam4').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -407,6 +411,8 @@ function choose(id,scroll=false,restore=null){
     commands:tr('Play a recording and compare the predicted word with its label. Try a mistake or open a 16 kHz mono PCM16 WAV. The file stays on this device.','播放录音，对比预测口令和真实标签。可以试试识别错误的样本，也可选择本地 16 kHz 单声道 PCM16 WAV，文件仅在本机处理。'),
     emg:tr('Start with a synthetic pulse or open a local EMG recording. The decoder needs a known starting pose. Tap a joint to inspect its four weights on the illustrative hand.',
       '从合成方波自检开始，或导入本地肌电记录。解码器需要已知的起始姿势。点击示意手模型上的关节，查看对应的四个权重。'),
+    loopback:tr('Compare the anchor with the compiled controller on the same start. The pale outline runs the other policy. Scores are continuous.',
+      '保持相同起点，对比基础策略和编译后的控制器。浅色轮廓是另一套策略的实时结果。原版采用连续评分。'),
     classic:tr('Keep a seed fixed to compare controllers. Each one reads live sensors as the simulation runs.','固定种子切换控制器，观察它们如何根据实时传感器读数做决定。'),
     mnist:tr('Each program reads one 28 × 28 image. Test all five on 10,000 digits, then step through a mistake. The bytes in key come from the selected program.','输入是 28 × 28 的灰度图，key 是程序自带的字节串。可在 1 万张测试图上运行五个程序，再挑一张错例逐行查看。'),
     tanks:tr('Only the lower tank has a recorded water level. The white line shows the reading. The orange ring predicts it from the pump history.','只有下水箱有水位记录。白线是传感器实测值，橙环是模型根据初始读数和水泵输入预测的水位。'),
@@ -511,6 +517,7 @@ function choose(id,scroll=false,restore=null){
       }
     }
     pool?.originals?.(raw,scroller);
+    if(task?.liveSource)task.originals?.(raw,scroller);
     if(id==='mnist'&&task.raw)text(q('.program-size'),task.raw.length+' B');
   }
   function followLive(){
@@ -686,8 +693,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=loads');
-      worker=new Worker(new URL('./worker.js?v=loads',import.meta.url),{type:'module'});
+      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=cam4');
+      worker=new Worker(new URL('./worker.js?v=cam4',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -723,7 +730,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=loads');
+      const mod=await import('./'+moduleName+'/index.js?v=cam4');
       if(ticket!==session)return;
       if(id==='commands')panel.querySelector('.stage-head strong').replaceWith(speechPicker(id));
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
@@ -741,7 +748,7 @@ function choose(id,scroll=false,restore=null){
     if(!playing)drive?.clear();
     clock=0;buttons();
   };
-  step.onclick=()=>{table?.hide?.();playing=false;if(mode!=='trace'&&!(mode==='raw'&&(table?.liveSource||stage?.liveSource)))show('trace');run('step');buttons()};
+  step.onclick=()=>{table?.hide?.();playing=false;if(mode!=='trace'&&!(mode==='raw'&&(table?.liveSource||stage?.liveSource||task?.liveSource)))show('trace');run('step');buttons()};
   reset.onclick=()=>{drive?.reset();run('reset');clock=0;buttons()};
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(hand){

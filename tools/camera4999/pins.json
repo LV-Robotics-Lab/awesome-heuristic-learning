@@ -1,0 +1,16 @@
+{
+  "policy.py": "ad331ad9cdfd486eebac4d1750e728b4f4e95a01882d512e2c15c23aea4d9f68",
+  "LICENSE": "c308f22eb1b9015d33b375744365f9900c6beece135fe2e0cb8090f4a2cb26dc",
+  "README.md": "3f2b6076332597bb78a883134df569919f021a4a4f8a72b644180a9f5f0a1667",
+  "arena/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "arena/episode.py": "9447cbc5e21a5992f769d7e5224e85a4d9cd0a97ce963033a4ccf04a6b75328c",
+  "arena/evaluate.py": "200dc5a2897cdf87b09c10ee5ec6bb15070a58a524769a5394064a55429a242a",
+  "arena/robot.py": "f1384a0f8cf90d86b00d1cb0de666ec282e19420f7fa4a5f5492bc34f411870e",
+  "arena/scene.py": "be4041569ece55c37fc15262859e4b94eb848ee28c03769039446252a092aa14",
+  "arena/tasks.py": "d0212880454123a3b51cef66114eb2f8e93fe6eb9b2c30dfcacff412df583435",
+  "tools/fetch_arm_model.sh": "5422532c08fd9ce6b4a6f1cfed45896cae2706de715c319adbd276970b05d2af",
+  "requirements.txt": "ad35a9ac37ec394e7be61956e7a0920c0d6f7029fae4fd7bda12ca6068b6b115",
+  "third_party/mujoco_menagerie/agilex_piper/LICENSE": "e32d78fd3761052ab0b2bb42fef8a7a9ad3f298d315d305333c349d2aff1f134",
+  "third_party/mujoco_menagerie/agilex_piper/piper.xml": "acda99733d0fc09ec8f750cf14dd8e1548414d4e51ec670c8ed88def3b410a97",
+  "assets": "08b1b01dd42c7c8ce24dcadd2f4fe3460be631796f8803bf81e466c1f4acaf99"
+}

@@ -1,0 +1,448 @@
+"""Scene construction: two PiPER arms, cameras, and the objects of each task.
+
+Frame: x points away from the robot bases, y to the robot's left, z up; the table top is z = 0.
+"""
+
+from __future__ import annotations
+
+import math
+import warnings
+from pathlib import Path
+
+import mujoco
+import numpy as np
+
+PIPER_XML = (
+    Path(__file__).resolve().parent.parent
+    / "third_party/mujoco_menagerie/agilex_piper/piper.xml"
+)
+
+ARMS = ("L", "R")
+BASE_Y = {"L": 0.22, "R": -0.22}
+TCP_OFFSET = 0.12  # along link6 z: the centre of the fingertip pad
+FINGER_STROKE = 0.035  # per finger; full opening is twice this
+
+TOP_CAMERA_POS = (0.32, 0.0, 1.05)
+TOP_CAMERA_FOVY = 34.0
+IMAGE_SIZE = (480, 640)  # rows, columns
+
+# Stiffer than the Menagerie defaults, which leave the wrist several millimetres off target.
+JOINT_GAINS = ((400, 30), (400, 30), (400, 30), (200, 12), (120, 6), (120, 6))
+GRIPPER_KP, GRIPPER_KV, GRIPPER_FORCE = 800.0, 20.0, 12.0
+
+TIMESTEP = 0.001
+STIFF_SOLREF = [0.004, 1.0]
+STIFF_SOLIMP = [0.99, 0.999, 0.0005, 0.5, 2.0]
+
+MARKS, MARK_RADIUS = ((0.60, 0.34), (0.60, -0.34), (0.06, 0.08), (0.06, -0.08)), 0.012
+MARK_COLOR = (0.75, 0.10, 0.85)
+
+BOX = mujoco.mjtGeom.mjGEOM_BOX
+CYLINDER = mujoco.mjtGeom.mjGEOM_CYLINDER
+PLANE = mujoco.mjtGeom.mjGEOM_PLANE
+HINGE = mujoco.mjtJoint.mjJNT_HINGE
+
+# ---------------------------------------------------------------- letters
+
+LETTER_H, LETTER_W, STROKE, LETTER_T = 0.070, 0.050, 0.013, 0.012
+LETTER_COLORS = {
+    "J": (0.10, 0.30, 0.85),
+    "E": (0.10, 0.62, 0.20),
+    "P": (0.85, 0.15, 0.20),
+    "A": (0.95, 0.78, 0.08),
+}
+LETTER_SLOT_X = 0.30
+LETTER_SLOT_Y = {"J": 0.105, "E": 0.035, "P": -0.035, "A": -0.105}
+
+
+def letter_strokes(letter: str) -> list[tuple[float, float, float, float, float]]:
+    """Boxes of a letter in its own frame: (centre x, centre y, half x, half y, angle).
+
+    The letter reads upright with +y up and +x to the right; the origin is the bounding-box centre.
+    """
+    h, w, s = LETTER_H / 2, LETTER_W / 2, STROKE / 2
+    if letter == "E":
+        arm = w - s
+        return [
+            (-w + s, 0, s, h, 0),
+            (s, h - s, arm, s, 0),
+            (s - 0.004, 0, arm - 0.004, s, 0),
+            (s, -h + s, arm, s, 0),
+        ]
+    if letter == "P":
+        arm = w - s
+        return [
+            (-w + s, 0, s, h, 0),
+            (s, h - s, arm, s, 0),
+            (s, 0, arm, s, 0),
+            (w - s, (h - s) / 2, s, (h + s) / 2, 0),
+        ]
+    if letter == "J":
+        return [
+            (w - s, 0, s, h, 0),
+            (-s, -h + s, w - s, s, 0),
+            (-w + s, -h + 2 * s + 0.009, s, 0.009, 0),
+        ]
+    if letter == "A":
+        run = w - s
+        length = math.hypot(run, 2 * h)
+        tilt = math.asin(run / length)
+        bar_y = -0.012
+        bar_half = run * (h - bar_y) / (2 * h)
+        return [
+            (run / 2, 0, s, length / 2, tilt),
+            (-run / 2, 0, s, length / 2, -tilt),
+            (0, bar_y, bar_half, 0.005, 0),
+        ]
+    raise ValueError(letter)
+
+
+# ---------------------------------------------------------------- cube
+
+CUBE_EDGE = 0.057
+CUBE_LAYER = CUBE_EDGE / 3
+CUBE_FACE_COLORS = {
+    # White sits on a hinge-axis end, which never faces up: a white face on a white table
+    # gives an overhead camera nothing to see.
+    (0, 0, 1): (0.05, 0.25, 0.80),
+    (0, 0, -1): (0.95, 0.85, 0.05),
+    (1, 0, 0): (0.80, 0.08, 0.10),
+    (-1, 0, 0): (0.95, 0.38, 0.05),
+    (0, 1, 0): (0.95, 0.95, 0.95),
+    (0, -1, 0): (0.05, 0.60, 0.20),
+}
+
+# ---------------------------------------------------------------- markers and cup
+
+MARKER_RADIUS, MARKER_LENGTH = 0.009, 0.135
+MARKER_CAP_COLORS = ((0.85, 0.10, 0.12), (0.10, 0.20, 0.80))
+CUP_INNER_RADIUS, CUP_WALL, CUP_HEIGHT = 0.033, 0.004, 0.090
+CUP_COLOR = (0.15, 0.62, 0.25)
+
+# ---------------------------------------------------------------- earbuds and case
+
+BUD_HEAD = 0.016
+BUD_STEM, BUD_STEM_LENGTH = 0.007, 0.018
+STAND_SIZE, STAND_HEIGHT = 0.090, 0.040
+CASE_X, CASE_Y, CASE_HEIGHT = 0.064, 0.036, 0.024
+WELL_PITCH = 0.030
+WELL_HOLE = 0.011
+SEAT_SIZE, SEAT_DEPTH = 0.019, 0.002
+LID_RISE = 0.017
+LID_OPEN_ANGLE = 1.9
+MAT_COLOR = (0.12, 0.30, 0.62)
+
+
+def _rgba(rgb, alpha=1.0):
+    return [rgb[0], rgb[1], rgb[2], alpha]
+
+
+def _z_quat(angle: float) -> list[float]:
+    return [math.cos(angle / 2), 0, 0, math.sin(angle / 2)]
+
+
+def _solid(body, half, pos, rgb, *, quat=(1, 0, 0, 0), density=600.0, friction=1.0, name=""):
+    return body.add_geom(
+        name=name,
+        type=BOX,
+        size=list(half),
+        pos=list(pos),
+        quat=list(quat),
+        rgba=_rgba(rgb),
+        density=density,
+        friction=[friction, 0.02, 0.0005],
+        condim=4,
+    )
+
+
+def _paint(body, half, pos, rgb):
+    """A visual-only patch that never collides and has no mass."""
+    return body.add_geom(
+        type=BOX,
+        size=list(half),
+        pos=list(pos),
+        rgba=_rgba(rgb),
+        contype=0,
+        conaffinity=0,
+        density=0,
+    )
+
+
+def _free_body(spec, name):
+    body = spec.worldbody.add_body(name=name)
+    body.add_freejoint(name=name)
+    return body
+
+
+def _add_letters(spec):
+    for letter in "JEPA":
+        body = _free_body(spec, letter)
+        for cx, cy, hx, hy, angle in letter_strokes(letter):
+            _solid(
+                body,
+                (hx, hy, LETTER_T / 2),
+                (cx, cy, 0),
+                LETTER_COLORS[letter],
+                quat=_z_quat(angle),
+            )
+
+
+def _add_cube(spec):
+    edge, layer = CUBE_EDGE / 2, CUBE_LAYER / 2
+    gap = 0.0002
+    core = _free_body(spec, "cube")
+    slabs = {"cube": (core, 0.0)}
+    for name, offset in (("cube_left", CUBE_LAYER), ("cube_right", -CUBE_LAYER)):
+        slab = core.add_body(name=name, pos=[0, offset, 0])
+        slab.add_joint(
+            name=name,
+            type=HINGE,
+            axis=[0, 1, 0],
+            frictionloss=0.02,
+            damping=0.002,
+            armature=0.00002,
+        )
+        slabs[name] = (slab, offset)
+    black = (0.05, 0.05, 0.05)
+    sticker, inset = 0.0003, 0.0015
+    for name, (slab, offset) in slabs.items():
+        _solid(slab, (edge, layer - gap, edge), (0, 0, 0), black, density=450.0)
+        for normal, color in CUBE_FACE_COLORS.items():
+            nx, ny, nz = normal
+            if ny and (offset == 0 or ny * offset < 0):
+                continue
+            half = [edge - inset, layer - inset, edge - inset]
+            axis = 0 if nx else 1 if ny else 2
+            half[axis] = sticker
+            reach = (layer if ny else edge) + sticker
+            _paint(slab, half, (nx * reach, ny * reach, nz * reach), color)
+
+
+def _add_markers_and_cup(spec):
+    for index, cap in enumerate(MARKER_CAP_COLORS):
+        body = _free_body(spec, f"marker{index}")
+        body.add_geom(
+            type=CYLINDER,
+            size=[MARKER_RADIUS, MARKER_LENGTH / 2, 0],
+            rgba=_rgba((0.93, 0.93, 0.93)),
+            density=600.0,
+            friction=[1.0, 0.02, 0.0005],
+            condim=4,
+        )
+        body.add_geom(
+            type=CYLINDER,
+            size=[MARKER_RADIUS + 0.0004, 0.017, 0],
+            pos=[0, 0, MARKER_LENGTH / 2 - 0.0166],
+            rgba=_rgba(cap),
+            contype=0,
+            conaffinity=0,
+            density=0,
+        )
+    cup = _free_body(spec, "cup")
+    segments = 12
+    mid = CUP_INNER_RADIUS + CUP_WALL / 2
+    half_width = (CUP_INNER_RADIUS + CUP_WALL) * math.tan(math.pi / segments)
+    for k in range(segments):
+        angle = 2 * math.pi * k / segments
+        _solid(
+            cup,
+            (CUP_WALL / 2, half_width, CUP_HEIGHT / 2),
+            (mid * math.cos(angle), mid * math.sin(angle), CUP_HEIGHT / 2),
+            CUP_COLOR,
+            quat=_z_quat(angle),
+            density=900.0,
+        )
+    cup.add_geom(
+        type=CYLINDER,
+        size=[CUP_INNER_RADIUS + CUP_WALL, 0.002, 0],
+        pos=[0, 0, 0.002],
+        rgba=_rgba(CUP_COLOR),
+        density=2500.0,
+        friction=[1.0, 0.02, 0.0005],
+    )
+
+
+def _add_earbuds_and_case(spec):
+    spec.worldbody.add_geom(
+        type=BOX,
+        size=[0.21, 0.36, 0.0005],
+        pos=[0.33, 0, 0.0004],
+        rgba=_rgba(MAT_COLOR),
+        contype=0,
+        conaffinity=0,
+    )
+    white = (0.96, 0.96, 0.96)
+    for index in range(2):
+        bud = _free_body(spec, f"bud{index}")
+        head = BUD_HEAD / 2
+        _solid(bud, (head, head, head), (0, 0, head), white, density=700.0)
+        _solid(
+            bud,
+            (BUD_STEM / 2, BUD_STEM / 2, BUD_STEM_LENGTH / 2),
+            (0, 0, -BUD_STEM_LENGTH / 2),
+            white,
+            density=700.0,
+        )
+
+    case = _free_body(spec, "case")
+    gray, shell = (0.30, 0.30, 0.32), (0.90, 0.90, 0.88)
+    _solid(case, (STAND_SIZE / 2, STAND_SIZE / 2, STAND_HEIGHT / 2), (0, 0, STAND_HEIGHT / 2), gray,
+           density=2500.0)
+    floor = 0.003
+    top = STAND_HEIGHT + CASE_HEIGHT
+    seat_floor = top - SEAT_DEPTH
+    _solid(case, (CASE_X / 2, CASE_Y / 2, floor / 2), (0, 0, STAND_HEIGHT + floor / 2), shell)
+    # The body of the case is a solid block with one stem hole per earbud, built from the
+    # bars left between and around the holes.
+    hole, block_bottom = WELL_HOLE / 2, STAND_HEIGHT + floor
+    block_half_z = (seat_floor - block_bottom) / 2
+    block_z = block_bottom + block_half_z
+    edges_x = [-CASE_X / 2, -WELL_PITCH / 2 - hole, -WELL_PITCH / 2 + hole,
+               WELL_PITCH / 2 - hole, WELL_PITCH / 2 + hole, CASE_X / 2]
+    for k in (0, 2, 4):
+        x0, x1 = edges_x[k], edges_x[k + 1]
+        _solid(case, ((x1 - x0) / 2, CASE_Y / 2, block_half_z), ((x0 + x1) / 2, 0, block_z), shell)
+    for sign in (-1, 1):
+        x = sign * WELL_PITCH / 2
+        for side in (-1, 1):
+            depth = (CASE_Y / 2 - hole) / 2
+            _solid(case, (hole, depth, block_half_z), (x, side * (hole + depth), block_z), shell)
+    # A low rim around both seats keeps a seated head from sliding off.
+    rim = SEAT_DEPTH / 2
+    rim_z = seat_floor + rim
+    seat = SEAT_SIZE / 2
+    outer_x = WELL_PITCH / 2 + seat
+    lip_x = (CASE_X / 2 - outer_x) / 2
+    for sign in (-1, 1):
+        _solid(case, (lip_x, CASE_Y / 2, rim), (sign * (outer_x + lip_x), 0, rim_z), shell)
+    lip_y = (CASE_Y / 2 - seat) / 2
+    for side in (-1, 1):
+        _solid(case, (outer_x, lip_y, rim), (0, side * (seat + lip_y), rim_z), shell)
+    middle = WELL_PITCH / 2 - seat
+    _solid(case, (middle, seat, rim), (0, 0, rim_z), shell)
+
+    lid = case.add_body(name="lid", pos=[0, CASE_Y / 2 + 0.002, top])
+    lid.add_joint(
+        name="lid",
+        type=HINGE,
+        axis=[-1, 0, 0],  # a positive angle swings the lid up and back
+        range=[0, math.degrees(LID_OPEN_ANGLE)],  # the compiler reads ranges in degrees
+        damping=0.0005,
+        frictionloss=0.0004,
+    )
+    plate = 0.0015
+    depth = CASE_Y + 0.004
+    _solid(lid, (CASE_X / 2, depth / 2, plate), (0, -depth / 2, LID_RISE), shell, density=500.0)
+    _solid(lid, (CASE_X / 2, plate, LID_RISE / 2), (0, -plate, LID_RISE / 2), shell, density=500.0)
+    _solid(lid, (CASE_X / 2, plate, LID_RISE / 2), (0, -depth + plate, LID_RISE / 2), shell,
+           density=500.0)
+
+
+TASK_BUILDERS = {
+    "letters": _add_letters,
+    "cube": _add_cube,
+    "markers": _add_markers_and_cup,
+    "earbuds": _add_earbuds_and_case,
+}
+
+
+def _tune_arm(spec, arm: str) -> None:
+    for index, (kp, kv) in enumerate(JOINT_GAINS, start=1):
+        actuator = spec.actuator(f"{arm}_joint{index}")
+        actuator.gainprm[0] = kp
+        actuator.biasprm[1] = -kp
+        actuator.biasprm[2] = -kv
+    # The Menagerie gripper drives one finger and drags the other through a soft constraint,
+    # which lets a held object sit a centimetre off centre. Driving the gap itself squeezes
+    # both fingers equally, like the real coupled mechanism.
+    gap = spec.add_tendon(name=f"{arm}_gap")
+    gap.wrap_joint(f"{arm}_joint7", 1.0)
+    gap.wrap_joint(f"{arm}_joint8", -1.0)
+    gripper = spec.actuator(f"{arm}_gripper")
+    gripper.trntype = mujoco.mjtTrn.mjTRN_TENDON
+    gripper.target = f"{arm}_gap"
+    gripper.inheritrange = 0
+    gripper.ctrlrange = [0, 2 * FINGER_STROKE]
+    gripper.gainprm[0] = GRIPPER_KP
+    gripper.biasprm[1] = -GRIPPER_KP
+    gripper.biasprm[2] = -GRIPPER_KV
+    gripper.forcerange = [-GRIPPER_FORCE, GRIPPER_FORCE]
+    for finger in ("joint7", "joint8"):
+        joint = spec.joint(f"{arm}_{finger}")
+        joint.solref_limit = STIFF_SOLREF
+        joint.solimp_limit = STIFF_SOLIMP
+    for equality in spec.equalities:
+        equality.solref = STIFF_SOLREF
+        equality.solimp = STIFF_SOLIMP
+    for finger in ("link7", "link8"):
+        for geom in spec.body(f"{arm}_{finger}").geoms:
+            if geom.type == BOX:
+                geom.friction = [1.6, 0.05, 0.001]
+                geom.condim = 4
+                geom.rgba = [0.08, 0.08, 0.08, 1]
+                geom.group = 2
+    wrist = spec.body(f"{arm}_link6")
+    wrist.add_site(name=f"{arm}_tcp", pos=[0, 0, TCP_OFFSET], size=[0.002, 0, 0])
+    wrist.add_camera(name=arm, pos=[0.06, 0, 0.03], quat=[0, 1, 0, 0], fovy=70)
+
+
+def build_spec(scene: str) -> mujoco.MjSpec:
+    """The full scene for one of TASK_BUILDERS, uncompiled."""
+    spec = mujoco.MjSpec()
+    spec.option.timestep = TIMESTEP
+    spec.option.disableflags |= mujoco.mjtDisableBit.mjDSBL_AUTORESET
+    spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+    spec.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
+    spec.option.impratio = 10
+    # MuJoCo's default contacts give several millimetres under the grip force on gram-scale
+    # parts; these values stay stable at a 1 ms step.
+    spec.option.enableflags |= mujoco.mjtEnableBit.mjENBL_OVERRIDE
+    spec.option.o_solref = STIFF_SOLREF
+    spec.option.o_solimp = STIFF_SOLIMP
+    spec.option.o_margin = 0.0
+    spec.visual.global_.offwidth = IMAGE_SIZE[1]
+    spec.visual.global_.offheight = IMAGE_SIZE[0]
+    spec.visual.headlight.ambient = [0.35, 0.35, 0.35]
+    spec.visual.headlight.diffuse = [0.25, 0.25, 0.25]
+
+    world = spec.worldbody
+    world.add_geom(
+        name="table",
+        type=PLANE,
+        size=[1.2, 1.2, 0.05],
+        rgba=[0.90, 0.90, 0.88, 1],
+        friction=[1.0, 0.02, 0.0005],
+        condim=4,
+    )
+    # Four registration marks at fixed places, clear of the workspace, for a policy to work out
+    # where the camera really is.
+    for x, y in MARKS:
+        world.add_geom(type=CYLINDER, size=[MARK_RADIUS, 0.0003, 0], pos=[x, y, 0.0003],
+                       rgba=_rgba(MARK_COLOR), contype=0, conaffinity=0)
+    world.add_light(name="lamp", pos=[0.3, 0.1, 1.6], dir=[0, 0, -1], diffuse=[0.6, 0.6, 0.6])
+    world.add_camera(
+        name="top",
+        pos=list(TOP_CAMERA_POS),
+        quat=_z_quat(-math.pi / 2),
+        fovy=TOP_CAMERA_FOVY,
+    )
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for arm in ARMS:
+            frame = world.add_frame(pos=[0, BASE_Y[arm], 0])
+            spec.attach(mujoco.MjSpec.from_file(str(PIPER_XML)), prefix=f"{arm}_", frame=frame)
+    for arm in ARMS:
+        _tune_arm(spec, arm)
+
+    TASK_BUILDERS[scene](spec)
+    return spec
+
+
+def build_model(scene: str) -> mujoco.MjModel:
+    model = build_spec(scene).compile()
+    return model
+
+
+def yaw_quat(angle: float) -> np.ndarray:
+    return np.array(_z_quat(angle))

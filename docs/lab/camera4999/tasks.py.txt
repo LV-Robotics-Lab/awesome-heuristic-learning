@@ -1,0 +1,300 @@
+"""The five tasks: how each one starts, what disturbs it, and what counts as done."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from typing import Callable
+
+import mujoco
+import numpy as np
+
+from . import scene
+
+# Straight-down grasps reach 0.45 m from an arm's base; every pinch point in here is inside that.
+WORKSPACE_X = (0.18, 0.36)
+WORKSPACE_Y = (-0.24, 0.24)
+LETTER_CLEARANCE = 0.100
+LETTER_POSITION_TOLERANCE = 0.010
+LETTER_YAW_TOLERANCE = math.radians(8)
+LETTER_UPRIGHT_YAW = -math.pi / 2  # the letter's own +y points away from the robot
+
+CUBE_TURN_TOLERANCE = math.radians(4)
+CUBE_MAX_YAW = math.radians(40)
+BUD_TILT_TOLERANCE = math.radians(12)
+BUD_SEATED_DEPTH = 0.012
+LID_CLOSED = 0.10
+UPRIGHT = 0.97
+
+
+def wrap(angle: float) -> float:
+    return (angle + math.pi) % (2 * math.pi) - math.pi
+
+
+def quat_multiply(a, b) -> np.ndarray:
+    out = np.empty(4)
+    mujoco.mju_mulQuat(out, np.asarray(a, dtype=float), np.asarray(b, dtype=float))
+    return out
+
+
+def axis_quat(axis, angle: float) -> np.ndarray:
+    out = np.empty(4)
+    mujoco.mju_axisAngle2Quat(out, np.asarray(axis, dtype=float), angle)
+    return out
+
+
+class World:
+    """Read and write object state by name."""
+
+    def __init__(self, model: mujoco.MjModel, data: mujoco.MjData):
+        self.model, self.data = model, data
+
+    def place(self, name: str, position, quat) -> None:
+        start = self.model.joint(name).qposadr[0]
+        self.data.qpos[start:start + 3] = position
+        self.data.qpos[start + 3:start + 7] = quat
+
+    def position(self, name: str) -> np.ndarray:
+        return self.data.body(name).xpos
+
+    def rotation(self, name: str) -> np.ndarray:
+        return self.data.body(name).xmat.reshape(3, 3)
+
+    def yaw(self, name: str) -> float:
+        rotation = self.rotation(name)
+        return math.atan2(rotation[1, 0], rotation[0, 0])
+
+    def hinge(self, name: str) -> float:
+        return float(self.data.qpos[self.model.joint(name).qposadr[0]])
+
+    def set_hinge(self, name: str, angle: float) -> None:
+        self.data.qpos[self.model.joint(name).qposadr[0]] = angle
+
+    def kick(self, name: str, linear, spin: float) -> None:
+        start = self.model.joint(name).dofadr[0]
+        self.data.qvel[start:start + 3] = linear
+        self.data.qvel[start + 3:start + 6] = (0.0, 0.0, spin)
+
+    def in_frame(self, name: str, point) -> np.ndarray:
+        return self.rotation(name).T @ (np.asarray(point) - self.position(name))
+
+
+def scatter(rng: np.random.Generator, count: int, clearance: float,
+            x_range=WORKSPACE_X, y_range=WORKSPACE_Y, taken=()) -> list[np.ndarray]:
+    """Random table positions at least ``clearance`` apart from each other and from ``taken``."""
+    points = [np.asarray(p, dtype=float) for p in taken]
+    fresh = []
+    while len(fresh) < count:
+        candidate = np.array([rng.uniform(*x_range), rng.uniform(*y_range)])
+        if all(np.linalg.norm(candidate - p) >= clearance for p in points):
+            points.append(candidate)
+            fresh.append(candidate)
+    return fresh
+
+
+# ---------------------------------------------------------------- letters
+
+def start_letters(world: World, rng: np.random.Generator) -> None:
+    for letter, (x, y) in zip("JEPA", scatter(rng, 4, LETTER_CLEARANCE)):
+        world.place(letter, (x, y, scene.LETTER_T / 2 + 0.0005),
+                    scene.yaw_quat(rng.uniform(-math.pi, math.pi)))
+
+
+# A letter lying face down shows its mirror image. E and A are their own mirror images, so they
+# still read correctly; the turn that maps the face-down pose onto the same-looking upright one
+# is listed here. J and P face down read wrong.
+MIRRORED_YAW = {"E": 0.0, "A": math.pi}
+
+
+def letter_in_slot(world: World, letter: str) -> bool:
+    position = world.position(letter)
+    slot = (scene.LETTER_SLOT_X, scene.LETTER_SLOT_Y[letter])
+    facing = world.rotation(letter)[2, 2]
+    yaw = world.yaw(letter)
+    if facing < 0:
+        if letter not in MIRRORED_YAW:
+            return False
+        facing, yaw = -facing, yaw + MIRRORED_YAW[letter]
+    return (
+        math.hypot(position[0] - slot[0], position[1] - slot[1]) < LETTER_POSITION_TOLERANCE
+        and abs(wrap(yaw - LETTER_UPRIGHT_YAW)) < LETTER_YAW_TOLERANCE
+        and position[2] < scene.LETTER_T
+        and facing > UPRIGHT
+    )
+
+
+def letters_done(world: World) -> bool:
+    return all(letter_in_slot(world, letter) for letter in "JEPA")
+
+
+@dataclass
+class Push:
+    after_placed: int
+    delay: float
+    distance: float
+    spin: float
+    armed_at: float | None = None
+    done: bool = False
+
+
+class LetterPushes:
+    """Flicks a letter across the table each time the arrangement reaches a set stage."""
+
+    def __init__(self, rng: np.random.Generator):
+        self.rng = rng
+        stages = sorted(rng.choice([1, 2, 3], size=int(rng.integers(1, 3)), replace=False)) + [4]
+        self.pushes = [
+            Push(int(stage), rng.uniform(0.2, 2.0), rng.uniform(0.04, 0.10),
+                 rng.choice([-1, 1]) * rng.uniform(3.0, 10.0))
+            for stage in stages
+        ]
+
+    def pending(self) -> bool:
+        return any(not push.done for push in self.pushes)
+
+    def step(self, world: World, now: float, touching_robot: Callable[[str], bool]) -> None:
+        push = next((p for p in self.pushes if not p.done), None)
+        if push is None:
+            return
+        if push.armed_at is None:
+            placed = sum(letter_in_slot(world, l) and not touching_robot(l) for l in "JEPA")
+            if placed >= push.after_placed:
+                push.armed_at = now
+            return
+        if now - push.armed_at < push.delay:
+            return
+        resting = [l for l in "JEPA" if world.position(l)[2] < scene.LETTER_T
+                   and not touching_robot(l)]
+        if not resting:
+            return
+        letter = str(self.rng.choice(resting))
+        origin = world.position(letter)[:2]
+        for _ in range(40):
+            heading = self.rng.uniform(-math.pi, math.pi)
+            direction = np.array([math.cos(heading), math.sin(heading)])
+            landing = origin + push.distance * direction
+            if (WORKSPACE_X[0] + 0.03 < landing[0] < WORKSPACE_X[1] - 0.03
+                    and WORKSPACE_Y[0] + 0.03 < landing[1] < WORKSPACE_Y[1] - 0.03):
+                break
+        else:  # nowhere in the workspace to land: push toward its middle instead
+            middle = np.array([sum(WORKSPACE_X) / 2, sum(WORKSPACE_Y) / 2])
+            direction = (middle - origin) / np.linalg.norm(middle - origin)
+        speed = math.sqrt(2 * 9.81 * push.distance)
+        world.kick(letter, (*(speed * direction), 0.0), push.spin)
+        push.done = True
+
+
+# ---------------------------------------------------------------- cube
+
+def start_cube(world: World, rng: np.random.Generator) -> None:
+    yaw = rng.uniform(-CUBE_MAX_YAW, CUBE_MAX_YAW)
+    roll = axis_quat((0, 1, 0), int(rng.integers(4)) * math.pi / 2)
+    world.place("cube", (rng.uniform(0.24, 0.38), rng.uniform(-0.10, 0.10),
+                         scene.CUBE_EDGE / 2 + 0.0005),
+                quat_multiply(scene.yaw_quat(yaw), roll))
+
+
+def cube_done(world: World) -> bool:
+    turns = sorted(abs(wrap(world.hinge(name))) for name in ("cube_left", "cube_right"))
+    resting = world.position("cube")[2] < scene.CUBE_EDGE / 2 + 0.003
+    axis_level = abs(world.rotation("cube")[2, 1]) < 0.05
+    return (
+        turns[0] < CUBE_TURN_TOLERANCE
+        and abs(turns[1] - math.pi / 2) < CUBE_TURN_TOLERANCE
+        and resting
+        and axis_level
+    )
+
+
+# ---------------------------------------------------------------- markers
+
+def start_markers(world: World, rng: np.random.Generator) -> None:
+    cup = scatter(rng, 1, 0.0, x_range=(0.22, 0.40), y_range=(-0.15, 0.15))[0]
+    world.place("cup", (*cup, 0.0005), scene.yaw_quat(rng.uniform(-math.pi, math.pi)))
+    for index, (x, y) in enumerate(scatter(rng, 2, 0.10, taken=[cup])):
+        world.place(f"marker{index}", (x, y, scene.MARKER_LENGTH / 2 + 0.0005),
+                    scene.yaw_quat(rng.uniform(-math.pi, math.pi)))
+
+
+def markers_done(world: World) -> bool:
+    """Both markers stand inside the cup, which is upright on the table."""
+    if world.rotation("cup")[2, 2] < UPRIGHT or abs(world.position("cup")[2]) > 0.005:
+        return False
+    for index in range(2):
+        name = f"marker{index}"
+        axis = world.rotation(name)[:, 2]
+        ends = [world.in_frame("cup", world.position(name) + sign * axis * scene.MARKER_LENGTH / 2)
+                for sign in (-1, 1)]
+        bottom = min(ends, key=lambda end: end[2])
+        inside = math.hypot(bottom[0], bottom[1]) < scene.CUP_INNER_RADIUS
+        if not (inside and 0.0 < bottom[2] < 0.03):
+            return False
+    return True
+
+
+# ---------------------------------------------------------------- earbuds
+
+def start_earbuds(world: World, rng: np.random.Generator) -> None:
+    case = np.array([rng.uniform(0.27, 0.37), rng.uniform(-0.07, 0.07)])
+    # The hinge side of the case faces away from the robot.
+    world.place("case", (*case, 0.0005),
+                scene.yaw_quat(-math.pi / 2 + rng.uniform(-0.5, 0.5)))
+    world.set_hinge("lid", scene.LID_OPEN_ANGLE)
+    for index, (x, y) in enumerate(scatter(rng, 2, 0.13, taken=[case])):
+        lying = quat_multiply(
+            scene.yaw_quat(rng.uniform(-math.pi, math.pi)),
+            quat_multiply(axis_quat((0, 1, 0), math.pi / 2),
+                          axis_quat((0, 0, 1), int(rng.integers(4)) * math.pi / 2)),
+        )
+        world.place(f"bud{index}", (x, y, scene.BUD_HEAD / 2 + 0.001), lying)
+
+
+def bud_seat(world: World, name: str) -> int | None:
+    """Which well (0 or 1) the earbud is seated in, if either."""
+    axis = world.rotation(name)[:, 2]
+    if axis @ world.rotation("case")[:, 2] < math.cos(BUD_TILT_TOLERANCE):
+        return None
+    tip = world.in_frame("case", world.position(name) - axis * scene.BUD_STEM_LENGTH)
+    seat_floor = scene.STAND_HEIGHT + scene.CASE_HEIGHT - scene.SEAT_DEPTH
+    deep_enough = scene.STAND_HEIGHT < tip[2] < seat_floor - BUD_SEATED_DEPTH
+    if not deep_enough or abs(tip[1]) > scene.WELL_HOLE / 2:
+        return None
+    for well, sign in enumerate((-1, 1)):
+        if abs(tip[0] - sign * scene.WELL_PITCH / 2) < scene.WELL_HOLE / 2:
+            return well
+    return None
+
+
+def earbuds_done(world: World) -> bool:
+    seats = {bud_seat(world, f"bud{index}") for index in range(2)}
+    upright = world.rotation("case")[2, 2] > UPRIGHT
+    return upright and seats == {0, 1} and world.hinge("lid") < LID_CLOSED
+
+
+# ---------------------------------------------------------------- registry
+
+@dataclass(frozen=True)
+class Task:
+    name: str
+    scene: str
+    time_limit: float
+    start: Callable[[World, np.random.Generator], None]
+    done: Callable[[World], bool]
+    pushes: bool = False
+    movable: tuple[str, ...] = field(default_factory=tuple)
+
+
+TASKS = {
+    task.name: task
+    for task in (
+        Task("letters", "letters", 150.0, start_letters, letters_done,
+             movable=tuple("JEPA")),
+        Task("letters_push", "letters", 260.0, start_letters, letters_done, pushes=True,
+             movable=tuple("JEPA")),
+        Task("cube", "cube", 90.0, start_cube, cube_done, movable=("cube",)),
+        Task("markers", "markers", 90.0, start_markers, markers_done,
+             movable=("marker0", "marker1", "cup")),
+        Task("earbuds", "earbuds", 120.0, start_earbuds, earbuds_done,
+             movable=("bud0", "bud1", "case")),
+    )
+}

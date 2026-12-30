@@ -1,0 +1,21 @@
+{
+  "LICENSE": "6bf55294289da43adfd673ce6d1bfc0ec34e7248088a8c7ac12d3f697befb7d3",
+  "NOTICE": "88a8630061590cd04789459853ff96e6864cfa16be5b5a9a1c07efb537e2ff13",
+  "benchmarks/results/v11_multitarget_proof.json": "aac9ed4f427d06e6a13797ccb1a663e3b9fa22f62256d602069e9c1befd98124",
+  "benchmarks/verify_v11_proof.py": "cac6d3d69765209fc20437aeb209d19407dcb4b253486c848561000f2a8a3360",
+  "loopback_hl/__init__.py": "81a945d639e43717e0de452eb49ad5290a849c2d304fca2bdef4e0955adbed36",
+  "loopback_hl/__main__.py": "b7b9cd167cf7f04656d6c66590e738e1165b220cc17e947607ebd61508f082b3",
+  "loopback_hl/_sandbox_worker.py": "4672b601309f090272d0c1de8dcf32032ae9b24c07933e04fc15a8767ffbd30a",
+  "loopback_hl/adapters.py": "8065de8d8cc9dfb4a2efe307d6940478e2d1ced00a4b59f13f075ce389d2e088",
+  "loopback_hl/audit.py": "75b9fcba803ec8058a867e00b55a1d832b3323a8566517ab9ba3c76439508de1",
+  "loopback_hl/benchmarking.py": "9c2f75cce44a4cd0e8c9157ffc2cf54ae0250dd0002019ebc5b8f6b005575c47",
+  "loopback_hl/cli.py": "7f2e5ddf2adbe437aeba4a39e310d858407ff2b1995d8a95fc991b9b4039633b",
+  "loopback_hl/compiler.py": "ccda892b3a99c8aedff6cf6a9f4acc86979f16ed430a255ab6093099053b012f",
+  "loopback_hl/complex_tasks.py": "5c2c688a5f8e14965542acfba49efcbe20b2d671eb85309dba62dbe7cebabc39",
+  "loopback_hl/core.py": "6f259ad1f28b3ac03cf5e46c953fd1e0d3ea8a916ab2658c3dc811dec0b6f93a",
+  "loopback_hl/harness.py": "57898bc4b693ac775349e2a3950d687bba487cd90ff44fdcf7a892946297ddf3",
+  "loopback_hl/llm.py": "0a5b1959881e3a353482ebe96074697802568192c24e0df9b373501f3ce87d0b",
+  "loopback_hl/sandbox.py": "814b0f22a32f57a87c1af15e59a4ba3ab6c6100efa3b150f6a688652a4aa7468",
+  "loopback_hl/targets.py": "66a5606dc93e7937f26b1cb0985111300d7a27c9da2f4a542de3bd2c23b55338",
+  "loopback_hl/tasks.py": "7934e5730bcee2ac0d41a21c9c3ccf76e3e5bbee3cc6c486ed83485ffd038ff7"
+}

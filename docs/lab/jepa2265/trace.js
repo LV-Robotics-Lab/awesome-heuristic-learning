@@ -19,8 +19,24 @@ export function sourceTrace(panel,t,file,second=''){
   const raw=panel.querySelector('.compact'),out=panel.querySelector('.watch output');
   const scroller=panel.querySelector('.scrollcode'),marks=globalThis.CSS?.highlights;
   const visited='piper-visits',current='piper-current';
-  let text,offsets,last;
+  let text,offsets,last,active;
+  function reveal(){
+    if(!active||raw.hidden||active.startContainer!==raw.firstChild)return;
+    const line=active.getBoundingClientRect(),box=scroller.getBoundingClientRect();
+    if(line.top<box.top||line.bottom>box.bottom)
+      scroller.scrollTop+=line.top-box.top-box.height*.32;
+  }
+  // When paused, a narrow column can rewrap a minified line without
+  // changing the interpreter position. Scroll only after an actual resize.
+  if(globalThis.ResizeObserver){
+    const observer=new ResizeObserver(()=>{
+      if(!scroller.isConnected){observer.disconnect();return}
+      reveal();
+    });
+    observer.observe(scroller);
+  }
   function clear(){
+    active=null;
     marks?.delete(visited);marks?.delete(current);
     out.removeAttribute('title');
   }
@@ -64,10 +80,9 @@ export function sourceTrace(panel,t,file,second=''){
     }
     // Step within Original or switch into it while paused. A repaint of the
     // same suspended line must not undo a manual scroll.
+    active=focus;
     if(cursor!==last){
-      const line=focus.getBoundingClientRect(),box=scroller.getBoundingClientRect();
-      if(line.top<box.top||line.bottom>box.bottom)
-        scroller.scrollTop+=line.top-box.top-box.height*.32;
+      reveal();
       last=cursor;
     }
   };

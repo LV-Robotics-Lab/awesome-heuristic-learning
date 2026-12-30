@@ -4341,5 +4341,36 @@
         "作者说明灵感来自《Learning Beyond Gradients》，并公开了编程智能体修改策略的记录。"
       ]
     }
+  },
+  {
+    "id": "loopback",
+    "category": "control",
+    "name": [
+      "Loopback HL",
+      "Loopback HL"
+    ],
+    "author": "Stefan Rohringer",
+    "year": 2026,
+    "summary": [
+      "Compare a controller with its proposed fixes under power loss, sensor noise and delays.",
+      "在动力衰减、传感噪声和延迟下，对比初始控制器与修正方案。"
+    ],
+    "links": {
+      "Code": "https://github.com/StefanRohringer/loopback-hl/blob/e61c144dabfe36b26b4c840a96a801c1f357a0b1/loopback_hl/compiler.py",
+      "Lander": "https://github.com/StefanRohringer/loopback-hl/blob/e61c144dabfe36b26b4c840a96a801c1f357a0b1/loopback_hl/complex_tasks.py",
+      "Project": "https://github.com/StefanRohringer/loopback-hl"
+    },
+    "detail": [
+      "A compiler tests small changes to a baseline control rule. Follow two rockets through the same loss of thrust, then try a submarine update that looks good until the sensor rounds a reading. The four simulations use the released Python programs and continuous scores.",
+      "编译器试验对基础规则的小幅修正。看两枚火箭同时遭遇推力衰减，再试一个碰到传感器读数取整就失效的潜艇修正方案。四项仿真运行公开的 Python 程序，采用连续评分。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/StefanRohringer/loopback-hl/blob/e61c144dabfe36b26b4c840a96a801c1f357a0b1/README.md",
+      "why": [
+        "The authors describe the benchmark as heuristic learning. This example evaluates the built-in proposals in the two-round release test.",
+        "作者明确使用启发式学习一词。此处运行发布版两轮测试的内置候选方案。"
+      ]
+    }
   }
 ]

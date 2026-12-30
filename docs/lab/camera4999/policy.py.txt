@@ -1,0 +1,75 @@
+import numpy as n
+m=1e3;A=n.mean;U=len;F=None;Z=abs;V=lambda z,h=0:n.r_[z.real,z.imag,h/m];D=V(0,-m);Y=0,1,0;J=V(.31,180);E=lambda a:n.exp(1j*n.radians(a));L=n.angle;W=lambda a:(a+180)%360-180;S=lambda z:1-2*(z.imag<0);q=n.median;M=lambda z:q(z.real)+1j*q(z.imag)
+def B(z,k=1):
+ x=A(z);v=z-x;a=n.exp(.5j*L(A(v*v)));v/=a
+ if A(v.real**3)*k.real<A(v.imag**3)*k.imag if k else a.imag>0:a=-a
+ return x,a
+def play(r):
+ R=r.run;k=.32
+ def I():nonlocal g,b,d;i=r.see().astype(int);d,g,b=n.rollaxis(i,2);h=i.max(2);v=7*h>8*i.min(2)+64;v[:70]=v[400:]=0;w=v&(d>=g)&(d>b);y=12*g>7*d+5*b;return v&(b>d)&(b>g),v&(g>d)&(g>=b),w&~y,w&y
+ H=[t.sum()for t in I()];x,y=n.indices(g.shape);N=k+(239.5+319.5j-x-1j*y)*(1.05/785);z=N[n.minimum(d,b)-g>50];l=[];t=[]
+ for x,y in(.6,.34),(.6,-.34),(.06,.08),(.06,-.08):u,v,_=V(A(z[((z.real-k)*(x-k)>0)&(z.imag*y>0)]));l+=[[u,v,1,0,0,0,-u*x,-v*x],[0,0,0,u,v,1,-u*y,-v*y]];t+=[x,y]
+ a,b,c,d,e,f,g,i=n.linalg.solve(l,t);u,v=N.real,N.imag;K=(a*u+b*v+c+1j*(d*u+e*v+f))/(g*u+i*v+1)-k;P=lambda t,h:k+K[t]*(1-h/m/1.05)
+ def G(t,p=F,a=F,c=F,w=F):
+  (0,r.L,r.R)[s](p,a,c,w and w/m)
+  for i in t.real,t.imag:i and R(i/100)
+ def Q(z,i=0):z-=.22j*(i or s);return z/Z(z)
+ def T(t,w=30):G(t,(.14,s*.36,.1),D,(-s,0,0),w)
+ def X(x=.5,y=.75**.5,*_):a=V(x-s*1j,-y*m)/2**.5;return a,a*[1,-1,1],s*V(y,x*m)
+ if H[0]>20000:
+  def C(t,w=F,i=.17):G(t,(.24,i*s,.14),(.4,-s*.2,-1),Y,w)
+  e=E(15)
+  while 1:
+   I();t=(b>d+25)&(b>g)&(g>d);x,y=n.where(t);j=t^t;j[x[0]+60:x[-1]-15,y.min()+75:y.max()-75]=1;j&=~t;z=P(j,64);c=M(z);h=Z(z-c)<.05;v=g[j];x,o=B(z[h&(8*v>7*v[h].max())],0);z=P(j,12);z=z[Z(z-c)>.09];f=[]
+   while U(z)>40:h=Z(z-z[0])<.045;u,w=B(z[h]);f+=[(u+.0024*w,w)];z=z[~h]
+   u,y=V(o),V(1j*o)
+   if not f:break
+   z,i=f[0];s=S(z);p=z+.015*i;v=Q(p);l=2*(-145<=s*L(v/i,1)<=55)-1;G(70,(.24,s*.17,.12),(.3,0,-1),Y,21);G(65,V(p,140),V(.4*v,-m),V(1j*v));G(65,V(p,45),D,V(l*1j*i));G(40+38j,V(p,16.5));G(32+14j,w=2);G(44,V(p,65));G(52,V(p,150),V(.46*v,-m))
+   G(85,(.27,s*.11,.14),(.38,-s*.2,-1),V(E(90-s*30)));a,b,c=X();v=e.real*b+e.imag*a;h=J-.008*b;p=J+.015*b;G(0,p-.0085*a,a,-l*c);s=-s;C(96,28,.16);G(82+40j,h-.068*v,v,c);G(56+48j,h-.012*v);G(36+12j,w=7);s=-s;G(26+12j,w=28);G(52,p-.075*a);C(85);T(0);s=-s
+   p=x+.015*(-1)**(U(f)==2)*o;v=V(Q(p));p=V(p);a=v@u;b,c=((i:=n.sign(a))*u,i*y)if Z(a)>v@y else(y,-u);a=e.real*D+e.imag*b;G(94,p-.145*D,D+.55*v,c);t=p-.012*a;G(62+52j,t-.095*D,a,c);G(54+32j,t-.078*D);G(26+14j,w=22);G(44,t-.1*D);G(52,p-.16*D,D+.5*v);C(75);T(74)
+  s=S(x);C(80,0)
+  def H(t,i,h=103):G(t,V(x,h)+i*y,D+.42*V(Q(x)),-u)
+  H(88,.07,150);H(52+30j,.07);H(85,.024);H(48,.006);H(40+28j,.001);H(58,.001,150);C(75);T(74)
+ elif min(H)>250:
+  N=n.arange;C=lambda p,f=0:[j for j in(l if f else h)if j!=z and(Z(p-j[0]),0)<(.09,f)]
+  H=lambda f=0:min((p for p in n.r_[.2+N(-2,3)*.095j,.3-.215j,.3+.215j]if not C(p,f)),key=lambda p:Z(p-x))
+  O=lambda z:90+L(z-s*.22j,1)
+  def X(p,t,z=40,b=F,w=F):
+   nonlocal a,v
+   if b==F:b=v
+   d=b-v;j=1+int(Z(O(p)-O(a)-d)/120)
+   for f in N(1,j+1)/j:q=a+f*(p-a);G(t/j,V(q,z),D,V(E(O(q)-(v+f*d))),w)
+   a,v=p,b
+  while 1:
+   l=[];h=[]
+   for j,(o,c,t,i,b)in zip(I(),[(56.8,5.1+.05j,.00582-.01038j,-.02j,.0185),(90,1j,-.00429,.0285j,-.0185),(56.2,-3.3-.34j,-.0033+.00801j,.014j,-.0185),(90,1.4,-.00302j,-.022j,-.012j)]):
+    if U(z:=P(j,9))<50:break
+    x,a=B(z[Z(z-M(z))<.06],c);a*=E(-o);x-=t*a
+    if x!=x:break
+    y=.3+(3-2*U(l))*35j/m;o=L(a,1);l+=[(x,o,i,b,y)]
+    if Z(x-y)>=.006 or Z(W(o+90))>=4:h+=l[-1:]
+   if U(l)<4 or not h:R(.3);continue
+   for z in h:
+    if not C(p:=z[4]):y=-90;break
+   else:z=h[0];z=C(z[4])[0];x,y=z[:2];p=H()
+   x,i,b,c,_=z;q=x+b*E(i);p+=b*E(y)
+   for s in -S(-q),S(-q):
+    j=176
+    for f in 0,180:
+     u=W(O(q)-(i+f));w=W(O(p)-(y+f));e=max(Z(u),Z(w))
+     if Z(w-u)<300 and e<j:j,g,d=e,u,w
+    if j<176:break
+   a=t=.14+s*.36j;v=o=-45*s;X(q,100,40,g,70);X(q,60,17);G(40,w=30)
+   if r.width("_LR"[s])<.04:X(q,40,w=70);c*=E(i);p=H(1)+c;X(x+c,60,w=0);X(x+c,50,26);X(p,120,26)
+   else:X(q,40);X(p,100,b=d);X(p,60,17.5);G(30,w=58)
+   X(p,40);X(t,90,100,o)
+ elif H[1]>800>50>H[3]:
+  while 1:
+   a,b,c,_=I();x=A(P(b,45));h=[p for j in(c,a)if Z(x-(p:=A(P(j,125))))>.04]
+   if not h:break
+   p=h[0];s=S(p);u=x+.014*(2*U(h)-3)*Q(x,S(h[-1]))
+   def O(p,z,t,w=F):a=Q(p);G(t,V(p,z),V(a,-m),V(1j*a),w)
+   j=.18+.36j*s;O(j,200,70,40);O(p,200,110);O(p,115,65+35j);G(50+15j,w=6);O(p,270,85);O(u,270,150+20j);O(u,165,85+25j);G(25,w=40);O(j,220,80);T(70,F)
+ else:
+  z=P(max(I(),key=n.sum),57);z=z[Z(z-M(z))<.05];s=S(x:=A(z));c=s*E(L(-A((z-x)**4),1)/4);p=x+.0095j*c;v=p-.22j*s;G(62,(.26,s*.16,.09),D,Y);G(72+16j,V(p,90),V(max(0,2-.74/Z(v))*v,-m),V(c));h=V(p,46);G(44,h,D,V(c));G(30+18j,V(p,28.5));G(32+12j,w=35);d=s,0,0;G(30,h);G(60,(.3,s*.055,.075),c=d);a,b,c=X(*V(1j*E(-30)));G(80,J+.0095*b,a,c);s=-s;q=J-.08*b;G(78+22j,q,b,c);G(42+24j,J-.031*b);G(30+12j,w=35);G(80+24j,c=s*a);G(32+12j,w=70);G(42,q);G(76,(.2,.26*s,.1),D,d);s=-s;x=.28+.055j*s;G(80+20j,V(x,75),D,d);G(54+18j,V(x,(.0285+.001)*m));G(32+14j,w=70);G(50,V(x,95))
+ while 1:R(.3)

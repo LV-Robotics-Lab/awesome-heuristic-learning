@@ -1,0 +1,98 @@
+{
+  "anchor": {
+    "contract": {
+      "action_dim": 3,
+      "action_high": 1.0,
+      "action_low": -1.0,
+      "description": "Discrete 3-action submarine corridor centering with a half-integer quantized edge pixel (161.5 rounding boundary) and continuous lateral margin/velocity sensors.",
+      "descriptor_dim": 8,
+      "name": "quantized_corridor",
+      "obs_dim": 6,
+      "output_mode": "discrete_logits"
+    },
+    "fn_name": "anchor_h0",
+    "sha256": "1c51180dde1e20533ac6d126d4587cf61773419c4dc575bfd15e14ea3d863330",
+    "source_code": "def anchor_h0(obs):\n    err = obs[1]\n    if err > 0.36:\n        return [0.45, 0.2, 0.0]\n    if err < -0.36:\n        return [0.0, 0.2, 0.45]\n    return [0.1, 0.55, 0.1]\n"
+  },
+  "config": {
+    "block_size_k": 1,
+    "decay_lambda": 0.75,
+    "max_active_deltas": 8,
+    "max_total_complexity": 64,
+    "reader_temperature": 1.0,
+    "rms_eps": 1e-06
+  },
+  "genesis_hash": "40cef2dea1225ddca5769d1909baabbe1f75f026b6e6a4606e1aada5564a0238",
+  "head_hash": "9858601721b72afd5e1553fc8838541ec57c645c5b73e6043f9e0ea2818ebf6d",
+  "records": [
+    {
+      "ast_nodes": 76,
+      "brittleness_gap": -0.006482161620233962,
+      "clean_score": 0.6390067289219348,
+      "created_at_utc": "2026-12-30T20:12:03.879871Z",
+      "cyclomatic_complexity": 1,
+      "delta_id": "delta_0000",
+      "descriptor": [
+        -0.1633040602633136,
+        0.8143523923967249,
+        0.8102797756500048,
+        -0.16666666666666663,
+        0.6410769611853464,
+        0.09966799462495582,
+        0.4707613747638067,
+        -0.45765285319733945
+      ],
+      "fn_name": "delta",
+      "metadata": {
+        "category": "robust",
+        "name": "robust_smooth_margin_pd",
+        "stage": 1
+      },
+      "parent_hash": "40cef2dea1225ddca5769d1909baabbe1f75f026b6e6a4606e1aada5564a0238",
+      "rationale": "Smooth multi-pixel contrast-gated proportional-derivative corridor centering.",
+      "record_hash": "52862bc354e02bc46a7466d1c3d80846c87e521a1132422dcdf76628850c4cc6",
+      "rejection_reason": null,
+      "robustness_score": 0.619142354224252,
+      "sha256": "492543df5b356cada6e267334839175f973406ceebece7bf1544494464c4f182",
+      "source_code": "def delta(obs):\n    err = obs[1]\n    vel = obs[2]\n    gate = tanh(2.0 * obs[3])\n    ctrl = gate * (err + 0.68 * vel)\n    return [3.6 * ctrl, 0.35 - 3.2 * fabs(ctrl), -3.6 * ctrl]\n",
+      "status": "ACCEPTED",
+      "step": 0,
+      "train_score_diff": 0.22675629507904144
+    },
+    {
+      "ast_nodes": 105,
+      "brittleness_gap": 0.33109239190878537,
+      "clean_score": 0.7878486085342579,
+      "created_at_utc": "2026-12-30T20:12:03.963709Z",
+      "cyclomatic_complexity": 2,
+      "delta_id": "delta_0001",
+      "descriptor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fn_name": "delta",
+      "metadata": {
+        "category": "brittle",
+        "failure_mode": "rounding_cliff_162",
+        "name": "brittle_pixel_cliff"
+      },
+      "parent_hash": "52862bc354e02bc46a7466d1c3d80846c87e521a1132422dcdf76628850c4cc6",
+      "rationale": "Brittle pixel-threshold heuristic branching on quantized edge pixel >= 162.0.",
+      "record_hash": "9858601721b72afd5e1553fc8838541ec57c645c5b73e6043f9e0ea2818ebf6d",
+      "rejection_reason": "brittleness gap 0.331092 exceeds the cap 0.200000; robustness 0.230757 regressed below the baseline 0.619142",
+      "robustness_score": 0.23075663599352894,
+      "sha256": "ba007124921dc13edeb682fd1c9ba98c3f325bce3e33ee665e1f48da145f1b7c",
+      "source_code": "def delta(obs):\n    px = obs[0]\n    err = obs[1]\n    vel = obs[2]\n    drift = obs[4]\n    ctrl = err + 0.78 * vel + 1.1 * drift\n    if px >= 162.0:\n        return [5.5 * ctrl, 0.45 - 5.2 * fabs(ctrl), -5.5 * ctrl]\n    return [-6.0 * ctrl, -0.6, 6.0 * ctrl]\n",
+      "status": "REJECTED_AUDIT",
+      "step": 1,
+      "train_score_diff": 0.11524068221143458
+    }
+  ],
+  "schema_version": 1
+}

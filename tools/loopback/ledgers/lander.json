@@ -1,0 +1,90 @@
+{
+  "anchor": {
+    "contract": {
+      "action_dim": 2,
+      "action_high": 1.0,
+      "action_low": -1.0,
+      "description": "Complex 10-D nonlinear 2D precision rocket lander with wind shear, mid-descent engine degradation, 25% sticky thrusters, and a quantized radar rounding cliff.",
+      "descriptor_dim": 8,
+      "name": "sensor_fusion_lander",
+      "obs_dim": 10,
+      "output_mode": "continuous"
+    },
+    "fn_name": "anchor_h0",
+    "sha256": "92ee833e5f4249e5115b3b326c00cb21e674637b691ee09fb4289cb95427b960",
+    "source_code": "def anchor_h0(obs):\n    throttle = 0.35 - 0.60 * obs[3] - 0.10 * obs[1]\n    torque = -0.35 * obs[4] - 0.25 * obs[5]\n    return [throttle, torque]\n"
+  },
+  "config": {
+    "block_size_k": 1,
+    "decay_lambda": 0.75,
+    "max_active_deltas": 8,
+    "max_total_complexity": 64,
+    "reader_temperature": 1.0,
+    "rms_eps": 1e-06
+  },
+  "genesis_hash": "64229425c400c1ffae84c217519fec61fcaf282d3b3743523f2554a267aa3af9",
+  "head_hash": "fcdb745ced1aa96702e7496d21f8ffb6f2a6d3419d259e5819d4315854f17e13",
+  "records": [
+    {
+      "ast_nodes": 167,
+      "brittleness_gap": -0.0042517249533756685,
+      "clean_score": 0.4430045946630434,
+      "created_at_utc": "2026-12-30T20:12:03.397631Z",
+      "cyclomatic_complexity": 1,
+      "delta_id": "delta_0000",
+      "descriptor": [
+        0.5199209731311611,
+        0.6787861611490238,
+        0.5320529139546135,
+        0.625,
+        0.9315516846152082,
+        0.09966799462495582,
+        0.5268601767561106,
+        0.5129124638184429
+      ],
+      "fn_name": "delta",
+      "metadata": {},
+      "parent_hash": "64229425c400c1ffae84c217519fec61fcaf282d3b3743523f2554a267aa3af9",
+      "rationale": "Cascaded attitude + altitude PD lander compensator with wind feedforward",
+      "record_hash": "434b7c0f24549a69be12ed6c70e8d910fc4e2688b166b3a9902b8393189cb752",
+      "rejection_reason": null,
+      "robustness_score": 0.42418163925428676,
+      "sha256": "f3f835abd724534bc986ed0f846f40aa93aefa51cf5b673434ff7c2a6b6408f9",
+      "source_code": "def delta(obs):\n    x, y, vx, vy, th, om, w, px, h, t = obs\n    des_y = max(0.0, 0.95 * (1.0 - t))\n    des_th = max(-0.45, min(0.45, -0.55 * x - 1.15 * vx - 2.0 * w))\n    thr = (0.45 - 1.4 * (y - des_y) - 2.1 * vy) / max(0.65, h)\n    trq = 2.2 * (des_th - th) - 1.4 * om\n    return [thr - (0.35 - 0.60 * vy - 0.10 * y), trq - (-0.35 * th - 0.25 * om)]\n",
+      "status": "ACCEPTED",
+      "step": 0,
+      "train_score_diff": 0.4131357672798658
+    },
+    {
+      "ast_nodes": 167,
+      "brittleness_gap": -0.0020531023653532765,
+      "clean_score": 0.5183951858529366,
+      "created_at_utc": "2026-12-30T20:12:03.494506Z",
+      "cyclomatic_complexity": 1,
+      "delta_id": "delta_0001",
+      "descriptor": [
+        0.5199209731311611,
+        0.6787861611490238,
+        0.5320529139546135,
+        0.625,
+        0.9315516846152082,
+        0.09966799462495582,
+        0.5268601767561106,
+        0.5129124638184429
+      ],
+      "fn_name": "delta",
+      "metadata": {},
+      "parent_hash": "434b7c0f24549a69be12ed6c70e8d910fc4e2688b166b3a9902b8393189cb752",
+      "rationale": "Cascaded attitude + altitude PD lander compensator with wind feedforward",
+      "record_hash": "fcdb745ced1aa96702e7496d21f8ffb6f2a6d3419d259e5819d4315854f17e13",
+      "rejection_reason": null,
+      "robustness_score": 0.4966870121491406,
+      "sha256": "f3f835abd724534bc986ed0f846f40aa93aefa51cf5b673434ff7c2a6b6408f9",
+      "source_code": "def delta(obs):\n    x, y, vx, vy, th, om, w, px, h, t = obs\n    des_y = max(0.0, 0.95 * (1.0 - t))\n    des_th = max(-0.45, min(0.45, -0.55 * x - 1.15 * vx - 2.0 * w))\n    thr = (0.45 - 1.4 * (y - des_y) - 2.1 * vy) / max(0.65, h)\n    trq = 2.2 * (des_th - th) - 1.4 * om\n    return [thr - (0.35 - 0.60 * vy - 0.10 * y), trq - (-0.35 * th - 0.25 * om)]\n",
+      "status": "ACCEPTED",
+      "step": 1,
+      "train_score_diff": 0.12566420652199006
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,409 @@
+#!/usr/bin/env python3
+"""Standalone zero-token policy compiled by loopback-hl 1.1.0 (stdlib only)."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+from math import (
+    acos,
+    asin,
+    atan,
+    atan2,
+    ceil,
+    copysign,
+    cos,
+    cosh,
+    degrees,
+    e,
+    exp,
+    fabs,
+    floor,
+    hypot,
+    isfinite,
+    isinf,
+    isnan,
+    log,
+    log2,
+    log10,
+    log1p,
+    pi,
+    radians,
+    sin,
+    sinh,
+    sqrt,
+    tan,
+    tanh,
+    tau,
+    trunc,
+)
+from pathlib import Path
+from typing import Any
+
+_ARTIFACT_BODY_SHA256 = "5dc5991688ff5c4b5b4a813aeb251c4f7cc49cf797410594fe9cf4de64b499ba"
+
+PROVENANCE_MANIFEST: dict[str, Any] = json.loads(
+    r"""{
+  "action_dim": 3,
+  "active_deltas": [
+    {
+      "ast_nodes": 76,
+      "cyclomatic_complexity": 1,
+      "delta_id": "delta_0000",
+      "fn_name": "delta",
+      "sha256": "492543df5b356cada6e267334839175f973406ceebece7bf1544494464c4f182",
+      "step": 0,
+      "weight": 0.75
+    }
+  ],
+  "anchor_fn_name": "anchor_h0",
+  "anchor_sha256": "1c51180dde1e20533ac6d126d4587cf61773419c4dc575bfd15e14ea3d863330",
+  "contract": {
+    "action_dim": 3,
+    "action_high": 1.0,
+    "action_low": -1.0,
+    "description": "Discrete 3-action submarine corridor centering with a half-integer quantized edge pixel (161.5 rounding boundary) and continuous lateral margin/velocity sensors.",
+    "descriptor_dim": 8,
+    "name": "quantized_corridor",
+    "obs_dim": 6,
+    "output_mode": "discrete_logits"
+  },
+  "decay_lambda": 0.75,
+  "dynamic_routing": true,
+  "generator": "loopback-hl",
+  "latest_audit": null,
+  "ledger_genesis_hash": "40cef2dea1225ddca5769d1909baabbe1f75f026b6e6a4606e1aada5564a0238",
+  "ledger_head_hash": "9858601721b72afd5e1553fc8838541ec57c645c5b73e6043f9e0ea2818ebf6d",
+  "license": "MIT",
+  "loopback_config": {
+    "block_size_k": 1,
+    "decay_lambda": 0.75,
+    "max_active_deltas": 8,
+    "max_total_complexity": 64,
+    "reader_temperature": 1.0,
+    "rms_eps": 1e-06
+  },
+  "obs_dim": 6,
+  "output_mode": "discrete_logits",
+  "query": null,
+  "target": "python",
+  "task_name": "quantized_corridor",
+  "version": "1.1.0"
+}"""
+)
+
+OBS_DIM: int = 6
+ACTION_DIM: int = 3
+OUTPUT_MODE: str = 'discrete_logits'
+ACTION_LOW: float = -1.0
+ACTION_HIGH: float = 1.0
+DYNAMIC_ROUTING: bool = True
+_ROUTING_TABLE: dict[str, Any] | None = {'descriptor_dim': 8, 'budget_b_s': 0.75, 'reader_temperature': 1.0, 'log_priors': [-0.2876820724517809], 'norm_keys': [[-0.3095740009865072, 1.5437603199865035, 1.5360398979790293, -0.31594846293405693, 1.215283683053678, 0.18893969823284787, 0.8924179965920896, -0.8675682931505102]]}
+
+_GOLDEN_PROBES: list[list[float]] = [[161.0, 0.4133062218300577, 0.10318176117612099, 0.8341143161661689, -0.0144649949824222, 0.0], [161.5, 0.013529665642330269, -0.03802634501983429, 0.9067597178069545, -0.011801236435264352, 0.25], [162.0, -0.028083655017173026, 0.03335281578201249, 0.931622577039067, 0.00028121134904341566, 0.5], [161.0, -0.2617945867203554, 0.10232168166288957, 0.8736737993350663, -0.014969619518253567, 0.75]]
+_GOLDEN_RAWS: list[list[float]] = [[1.665712020939416, -0.618132907501703, -1.215712020939416], [0.06843834659717234, 0.7844451969752644, 0.13156165340282766], [0.08609596005647795, 0.800140853383536, 0.11390403994352206], [-0.38840063089922594, 0.37836610586735475, 0.5884006308992259]]
+_GOLDEN_ACTIONS: list[Any] = [0, 1, 1, 2]
+
+_MAX_RANGE_LEN: int = 10_000
+_MAX_POW_EXP: float = 64.0
+_ORIG_RANGE = range
+_ORIG_POW = pow
+
+
+def _safe_range(*args: int) -> range:
+    for val in args:
+        if isinstance(val, bool) or not isinstance(val, int):
+            raise TypeError("range() arguments must be integers")
+    rng = _ORIG_RANGE(*args)
+    if len(rng) > _MAX_RANGE_LEN:
+        raise ValueError("range() exceeds maximum compiled policy length")
+    return rng
+
+
+def _safe_pow(base: float, exponent: float) -> float:
+    if isinstance(base, bool) or isinstance(exponent, bool):
+        raise TypeError("pow() does not accept booleans")
+    b_val = float(base)
+    e_val = float(exponent)
+    if not (math.isfinite(b_val) and math.isfinite(e_val)):
+        raise ValueError("pow() requires finite arguments")
+    if abs(e_val) > _MAX_POW_EXP:
+        raise ValueError("pow() exponent exceeds compiled policy cap")
+    out = float(_ORIG_POW(b_val, e_val))
+    if not math.isfinite(out):
+        raise ValueError("pow() produced non-finite result")
+    return out
+
+
+range = _safe_range  # noqa: A001
+pow = _safe_pow  # noqa: A001
+
+
+def _validate_obs(obs: Any) -> tuple[float, ...]:
+    if isinstance(obs, (str, bytes, bytearray)) or not isinstance(obs, (list, tuple)):
+        raise TypeError(f"obs must be a list or tuple of floats, got {type(obs).__name__}")
+    if len(obs) != OBS_DIM:
+        raise ValueError(f"Expected obs_dim={OBS_DIM}, got {len(obs)}")
+    cleaned: list[float] = []
+    for idx, item in enumerate(obs):
+        if isinstance(item, bool) or not isinstance(item, (int, float)):
+            raise TypeError(f"obs[{idx}] must be a real number")
+        val = float(item)
+        if not math.isfinite(val):
+            raise ValueError(f"obs[{idx}] must be finite, got {val}")
+        cleaned.append(0.0 if val == 0.0 else val)
+    return tuple(cleaned)
+
+
+def _normalize_vec(raw: Any, expected_dim: int) -> list[float]:
+    if isinstance(raw, (str, bytes, bytearray)) or not isinstance(raw, (list, tuple)):
+        raise TypeError("Policy function must return a list or tuple of floats")
+    vec: list[float] = []
+    for item in raw:
+        if isinstance(item, bool) or not isinstance(item, (int, float)):
+            raise TypeError("Policy output elements must be real numbers")
+        val = float(item)
+        if not math.isfinite(val):
+            raise ValueError("Policy output elements must be finite")
+        vec.append(0.0 if val == 0.0 else val)
+    if len(vec) != expected_dim:
+        if vec and all(v == 0.0 for v in vec):
+            return [0.0] * expected_dim
+        raise ValueError(f"Expected action_dim={expected_dim}, got {len(vec)}")
+    return vec
+
+
+def _build_anchor_h0() -> Any:
+    def anchor_h0(obs):
+        err = obs[1]
+        if err > 0.36:
+            return [0.45, 0.2, 0.0]
+        if err < -0.36:
+            return [0.0, 0.2, 0.45]
+        return [0.1, 0.55, 0.1]
+    return anchor_h0
+
+def _build_delta_0000() -> Any:
+    def delta(obs):
+        err = obs[1]
+        vel = obs[2]
+        gate = tanh(2.0 * obs[3])
+        ctrl = gate * (err + 0.68 * vel)
+        return [3.6 * ctrl, 0.35 - 3.2 * fabs(ctrl), -3.6 * ctrl]
+    return delta
+
+_DELTA_FN_0000 = _build_delta_0000()
+
+anchor_h0 = _build_anchor_h0()
+
+_ACTIVE_DELTAS: tuple[tuple[Any, float], ...] = (
+    (_DELTA_FN_0000, 0.75),
+)
+
+
+
+def _compute_dynamic_weights(obs_tuple: tuple[float, ...]) -> list[float]:
+    table = _ROUTING_TABLE
+    if table is None or not _ACTIVE_DELTAS:
+        return []
+    desc_dim = int(table["descriptor_dim"])
+    q_vec = [
+        math.tanh(math.fsum(obs_tuple[i] for i in _ORIG_RANGE(slot, len(obs_tuple), desc_dim)))
+        for slot in _ORIG_RANGE(desc_dim)
+    ]
+    q_vec = [0.0 if v == 0.0 else v for v in q_vec]
+    q_max = max(abs(v) for v in q_vec)
+    sqrt_d = math.sqrt(float(desc_dim))
+    tau = float(table["reader_temperature"])
+    log_priors: list[float] = table["log_priors"]
+    norm_keys: list[list[float]] = table["norm_keys"]
+    logits: list[float] = []
+    for idx in _ORIG_RANGE(len(_ACTIVE_DELTAS)):
+        if q_max == 0.0:
+            z_val = 0.0
+        else:
+            k_vec = norm_keys[idx]
+            unit_dot = (
+                math.fsum((q_vec[s] / q_max) * k_vec[s] for s in _ORIG_RANGE(desc_dim)) / sqrt_d
+            )
+            z_val = 0.0 if unit_dot == 0.0 else (unit_dot * q_max) / tau
+        logits.append(z_val + log_priors[idx])
+    max_logit = max(logits)
+    exps = [math.exp(lv - max_logit) for lv in logits]
+    denom = math.fsum(exps)
+    budget_bs = float(table["budget_b_s"])
+    return [budget_bs * (ev / denom) for ev in exps]
+
+
+def predict_raw(obs: list[float] | tuple[float, ...]) -> tuple[float, ...]:
+    """Compute composed Loopback raw output h_0(x) + sum_i c_i(x) * delta_i(x)."""
+    obs_tuple = _validate_obs(obs)
+    base = _normalize_vec(anchor_h0(obs_tuple), ACTION_DIM)
+    if not _ACTIVE_DELTAS:
+        return tuple(base)
+    if DYNAMIC_ROUTING and _ROUTING_TABLE is not None:
+        dyn_w = _compute_dynamic_weights(obs_tuple)
+        weighted = [
+            (_normalize_vec(fn(obs_tuple), ACTION_DIM), dyn_w[i])
+            for i, (fn, _sw) in enumerate(_ACTIVE_DELTAS)
+        ]
+    else:
+        weighted = [(_normalize_vec(fn(obs_tuple), ACTION_DIM), w) for fn, w in _ACTIVE_DELTAS]
+    out: list[float] = []
+    for coord in _ORIG_RANGE(ACTION_DIM):
+        terms = [base[coord]]
+        for dvec, weight in weighted:
+            prod = weight * dvec[coord]
+            if not math.isfinite(prod):
+                raise ValueError("Non-finite weighted delta contribution")
+            terms.append(prod)
+        total = math.fsum(terms)
+        if not math.isfinite(total):
+            raise ValueError("Non-finite composed raw output")
+        out.append(0.0 if total == 0.0 else total)
+    return tuple(out)
+
+
+def act(obs: list[float] | tuple[float, ...]) -> int | tuple[float, ...]:
+    """Project raw policy output into a clamped continuous tuple or discrete action int."""
+    raw = predict_raw(obs)
+    if OUTPUT_MODE == "continuous":
+        clamped: list[float] = []
+        for val in raw:
+            bounded = min(max(val, ACTION_LOW), ACTION_HIGH)
+            clamped.append(0.0 if bounded == 0.0 else bounded)
+        return tuple(clamped)
+    best_idx = 0
+    best_val = raw[0]
+    for idx in _ORIG_RANGE(1, ACTION_DIM):
+        if raw[idx] > best_val:
+            best_val = raw[idx]
+            best_idx = idx
+    return best_idx
+
+
+def _verify_file_integrity() -> bool:
+    file_path = globals().get("__file__")
+    if not isinstance(file_path, str) or not file_path:
+        return True
+    p = Path(file_path)
+    if not p.is_file():
+        return True
+    text = p.read_text(encoding="utf-8")
+    marker = f'_ARTIFACT_BODY_SHA256 = "{_ARTIFACT_BODY_SHA256}"'
+    if marker not in text:
+        return False
+    canonical = text.replace(marker, '_ARTIFACT_BODY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"', 1)
+    digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    return digest == _ARTIFACT_BODY_SHA256
+
+
+def self_test() -> bool:
+    """Verify file integrity and golden outputs embedded at compile time."""
+    if not _verify_file_integrity():
+        return False
+    if not isinstance(PROVENANCE_MANIFEST, dict):
+        return False
+    for probe, exp_raw, exp_act in zip(_GOLDEN_PROBES, _GOLDEN_RAWS, _GOLDEN_ACTIONS):
+        got_raw = predict_raw(probe)
+        if len(got_raw) != len(exp_raw):
+            return False
+        for g_val, e_val in zip(got_raw, exp_raw):
+            if not math.isfinite(g_val) or abs(g_val - e_val) > 1e-9:
+                return False
+        got_act = act(probe)
+        if isinstance(exp_act, int):
+            if got_act != exp_act:
+                return False
+        else:
+            if not isinstance(got_act, tuple) or len(got_act) != len(exp_act):
+                return False
+            for ga_val, ea_val in zip(got_act, exp_act):
+                if abs(ga_val - ea_val) > 1e-9:
+                    return False
+    return True
+
+
+def _reject_nonfinite_json(token: str) -> Any:
+    raise ValueError(f"Non-finite JSON constant rejected: {token}")
+
+
+def _cli_main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Standalone compiled loopback-hl policy artifact."
+    )
+    parser.add_argument(
+        "--self-test",
+        action="store_true",
+        help="Run embedded provenance and golden-output self-test.",
+    )
+    parser.add_argument(
+        "--predict",
+        type=str,
+        default=None,
+        help="JSON observation vector, e.g. '[0.1, -0.2, ...]'.",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit machine-readable RFC 8259 JSON.",
+    )
+    args = parser.parse_args(argv)
+
+    if args.self_test:
+        ok = False
+        try:
+            ok = self_test()
+        except Exception as exc:
+            if args.json:
+                print(
+                    json.dumps({"ok": False, "passed": False, "error": str(exc)}),
+                    flush=True,
+                )
+            else:
+                print(f"SELF-TEST FAILED: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(
+                json.dumps(
+                    {
+                        "ok": ok,
+                        "passed": ok,
+                        "task_name": PROVENANCE_MANIFEST.get("task_name"),
+                        "active_deltas": len(_ACTIVE_DELTAS),
+                        "sha256": _ARTIFACT_BODY_SHA256,
+                    },
+                    allow_nan=False,
+                ),
+                flush=True,
+            )
+        elif ok:
+            print("SELF-TEST PASSED")
+        else:
+            print("SELF-TEST FAILED: file integrity or golden output mismatch", file=sys.stderr)
+        return 0 if ok else 1
+
+    if args.predict is not None:
+        try:
+            parsed_obs = json.loads(args.predict, parse_constant=_reject_nonfinite_json)
+            raw_vec = predict_raw(parsed_obs)
+            action_out = act(parsed_obs)
+        except Exception as exc:
+            print(f"Prediction error: {exc}", file=sys.stderr)
+            return 2
+        payload = {
+            "raw": list(raw_vec),
+            "action": action_out if isinstance(action_out, int) else list(action_out),
+        }
+        print(json.dumps(payload, allow_nan=False), flush=True)
+        return 0
+
+    parser.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_cli_main())

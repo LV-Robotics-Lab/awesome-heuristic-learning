@@ -1,0 +1,98 @@
+{
+  "anchor": {
+    "contract": {
+      "action_dim": 2,
+      "action_high": 1.0,
+      "action_low": -1.0,
+      "description": "Planar 2D momentum navigation around a central hazard to a goal with normalized step clock, testing closed-loop feedback against 25% sticky actions and OOD starts.",
+      "descriptor_dim": 8,
+      "name": "sticky_navigation",
+      "obs_dim": 8,
+      "output_mode": "continuous"
+    },
+    "fn_name": "anchor_h0",
+    "sha256": "24bfce818d3ce155e93d15f5013aa5191c9a318f8c6affd78f61b1be8cf8ce68",
+    "source_code": "def anchor_h0(obs):\n    return [0.35 * obs[0] - 2.0 * obs[2], 0.35 * obs[1] - 2.0 * obs[3]]\n"
+  },
+  "config": {
+    "block_size_k": 1,
+    "decay_lambda": 0.75,
+    "max_active_deltas": 8,
+    "max_total_complexity": 64,
+    "reader_temperature": 1.0,
+    "rms_eps": 1e-06
+  },
+  "genesis_hash": "80d7e62bd4b172b5b44760ac9bb06a69ffb437f376b5da6e9f9d71897110ce4d",
+  "head_hash": "27c632134d1fa90db2fcae21cb52f597961186cdbd9951f6151f8c1af6e1afc9",
+  "records": [
+    {
+      "ast_nodes": 123,
+      "brittleness_gap": 0.062255905483389995,
+      "clean_score": 0.7331177477066697,
+      "created_at_utc": "2026-12-30T20:12:04.263759Z",
+      "cyclomatic_complexity": 3,
+      "delta_id": "delta_0000",
+      "descriptor": [
+        0.10085318385898591,
+        0.40780648066794867,
+        0.3977600162100917,
+        0.25,
+        0.8425793256589296,
+        0.2913126124515909,
+        0.30820915326612275,
+        -0.1156511340360972
+      ],
+      "fn_name": "delta",
+      "metadata": {
+        "category": "robust",
+        "name": "robust_hazard_waypoint_pd",
+        "stage": 1
+      },
+      "parent_hash": "80d7e62bd4b172b5b44760ac9bb06a69ffb437f376b5da6e9f9d71897110ce4d",
+      "rationale": "Closed-loop lateral waypoint bypass and PD velocity damping around hazard.",
+      "record_hash": "6ce24e7ca5740cbb0a218759b4cd661202d99c4687819e86f130e27e2998a432",
+      "rejection_reason": null,
+      "robustness_score": 0.6239573391640383,
+      "sha256": "5ea414c768d535619bebcf35611a837160a1001ef40c1b2482b6cc63eb672348",
+      "source_code": "def delta(obs):\n    dxg = obs[0]\n    dyg = obs[1]\n    vx = obs[2]\n    vy = obs[3]\n    hx = obs[4]\n    hy = obs[5]\n    side = 1.0 if hy >= 0.0 else -1.0\n    ty = 0.48 * side if hx < 0.16 else 0.0\n    ey = ty - hy\n    return [0.65 * dxg - 2.4 * vx, 1.15 * ey - 0.35 * dyg - 2.2 * vy]\n",
+      "status": "ACCEPTED",
+      "step": 0,
+      "train_score_diff": 0.48785816327492304
+    },
+    {
+      "ast_nodes": 129,
+      "brittleness_gap": 0.042012726741060824,
+      "clean_score": 0.6257674750743842,
+      "created_at_utc": "2026-12-30T20:12:04.349971Z",
+      "cyclomatic_complexity": 6,
+      "delta_id": "delta_0001",
+      "descriptor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fn_name": "delta",
+      "metadata": {
+        "category": "brittle",
+        "failure_mode": "open_loop_step_schedule",
+        "name": "brittle_open_loop_clock"
+      },
+      "parent_hash": "6ce24e7ca5740cbb0a218759b4cd661202d99c4687819e86f130e27e2998a432",
+      "rationale": "Open-loop deadbeat clock schedule memorized to clean seed-0 spawn and zero stickiness.",
+      "record_hash": "27c632134d1fa90db2fcae21cb52f597961186cdbd9951f6151f8c1af6e1afc9",
+      "rejection_reason": "Clean training score diff (-0.058743) below minimum improvement (1.00e-09)",
+      "robustness_score": 0.5597330721781324,
+      "sha256": "bfbe88aea346380bff4b7335705ec52253e3d931d41aa480af4bbe0eaed7b8ba",
+      "source_code": "def delta(obs):\n    tau = obs[7]\n    cx = -0.466667 * obs[0] + 2.666667 * obs[2]\n    cy = -0.466667 * obs[1] + 2.666667 * obs[3]\n    ux = 1.40 if tau < 0.25 else (-0.6961 if tau < 0.46875 else 0.0)\n    if tau < 0.09375:\n        uy = 1.40\n    elif tau < 0.25:\n        uy = -1.40\n    elif tau < 0.3125:\n        uy = 0.80\n    else:\n        uy = 0.0\n    return [cx + ux, cy + uy]\n",
+      "status": "REJECTED_AUDIT",
+      "step": 1,
+      "train_score_diff": -0.058743496258259364
+    }
+  ],
+  "schema_version": 1
+}

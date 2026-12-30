@@ -1,0 +1,240 @@
+"""Cartesian control of both arms and the handle a policy is given.
+
+A policy sets a tool pose and finger opening per arm, then calls ``run`` to move there.
+It can read camera images and its own tool poses, and nothing else.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import mujoco
+import numpy as np
+
+from . import scene
+
+CONTROL_DT = 0.02
+MAX_LINEAR_SPEED = 0.6  # m/s
+MAX_ANGULAR_SPEED = 3.0  # rad/s
+MAX_FINGER_SPEED = 0.2  # m/s of opening
+ROTATION_WEIGHT = 0.15  # metres per radian in the IK residual
+IK_DAMPING = 1e-4
+IK_ITERATIONS = 3
+IK_MAX_STEP = 0.25
+
+# Parked pose: tool pointing down beside each base, clear of the overhead camera's view.
+PARK_Q = {
+    "L": np.array([0.7783, 1.3461, -0.7850, 0.0, 1.0970, -0.7926]),
+    "R": np.array([-0.7783, 1.3461, -0.7850, 0.0, 1.0970, 0.7926]),
+}
+DOWN = np.array([0.0, 0.0, -1.0])
+FORWARD = np.array([1.0, 0.0, 0.0])
+
+
+class EpisodeOver(BaseException):
+    """Raised inside a policy when the episode has ended. Not an Exception on purpose."""
+
+
+def frame_from_axes(approach, closing) -> np.ndarray:
+    """Tool rotation whose z axis is ``approach`` and whose y axis is nearest ``closing``."""
+    z = np.asarray(approach, dtype=float)
+    z = z / np.linalg.norm(z)
+    y = np.asarray(closing, dtype=float)
+    y = y - (y @ z) * z
+    norm = np.linalg.norm(y)
+    if norm < 1e-6:
+        raise ValueError("closing axis is parallel to the approach axis")
+    y = y / norm
+    return np.column_stack([np.cross(y, z), y, z])
+
+
+def rotation_vector(matrix: np.ndarray) -> np.ndarray:
+    quat = np.empty(4)
+    mujoco.mju_mat2Quat(quat, np.ascontiguousarray(matrix).reshape(9))
+    out = np.empty(3)
+    mujoco.mju_quat2Vel(out, quat, 1.0)
+    return out
+
+
+def rotation_from_vector(vector: np.ndarray) -> np.ndarray:
+    angle = np.linalg.norm(vector)
+    if angle < 1e-12:
+        return np.eye(3)
+    quat = np.empty(4)
+    mujoco.mju_axisAngle2Quat(quat, vector / angle, angle)
+    out = np.empty(9)
+    mujoco.mju_quat2Mat(out, quat)
+    return out.reshape(3, 3)
+
+
+@dataclass
+class ArmTarget:
+    position: np.ndarray
+    rotation: np.ndarray
+    width: float
+
+    def copy(self) -> "ArmTarget":
+        return ArmTarget(self.position.copy(), self.rotation.copy(), self.width)
+
+
+class ArmIndex:
+    """Where one arm's joints, actuators and tool site live in the model."""
+
+    def __init__(self, model: mujoco.MjModel, arm: str):
+        joints = [model.joint(f"{arm}_joint{i}") for i in range(1, 7)]
+        self.qpos = np.array([j.qposadr[0] for j in joints])
+        self.dof = np.array([j.dofadr[0] for j in joints])
+        self.lower = np.array([j.range[0] for j in joints])
+        self.upper = np.array([j.range[1] for j in joints])
+        self.ctrl = np.array([model.actuator(f"{arm}_joint{i}").id for i in range(1, 7)])
+        self.gripper_ctrl = model.actuator(f"{arm}_gripper").id
+        self.finger_qpos = model.joint(f"{arm}_joint7").qposadr[0]
+        self.site = model.site(f"{arm}_tcp").id
+
+
+class Controller:
+    """Differential inverse kinematics that turns tool targets into joint commands."""
+
+    def __init__(self, model: mujoco.MjModel, data: mujoco.MjData):
+        self.model, self.data = model, data
+        self.kin = mujoco.MjData(model)
+        self.arms = {arm: ArmIndex(model, arm) for arm in scene.ARMS}
+        self.q = {arm: PARK_Q[arm].copy() for arm in scene.ARMS}
+        self._jacp = np.zeros((3, model.nv))
+        self._jacr = np.zeros((3, model.nv))
+        self.target: dict[str, ArmTarget] = {}
+        self.goal: dict[str, ArmTarget] = {}
+
+    def solve(self, wanted: dict[str, ArmTarget], iterations: int = IK_ITERATIONS) -> None:
+        """Move the commanded joint angles toward the wanted tool poses."""
+        model, kin = self.model, self.kin
+        for _ in range(iterations):
+            for arm, index in self.arms.items():
+                kin.qpos[index.qpos] = self.q[arm]
+            mujoco.mj_kinematics(model, kin)
+            mujoco.mj_comPos(model, kin)
+            for arm, index in self.arms.items():
+                target = wanted[arm]
+                mujoco.mj_jacSite(model, kin, self._jacp, self._jacr, index.site)
+                jac = np.vstack([self._jacp[:, index.dof], ROTATION_WEIGHT * self._jacr[:, index.dof]])
+                current = kin.site_xmat[index.site].reshape(3, 3)
+                residual = np.concatenate([
+                    target.position - kin.site_xpos[index.site],
+                    ROTATION_WEIGHT * rotation_vector(target.rotation @ current.T),
+                ])
+                step = jac.T @ np.linalg.solve(jac @ jac.T + IK_DAMPING * np.eye(6), residual)
+                size = np.abs(step).max()
+                if size > IK_MAX_STEP:
+                    step *= IK_MAX_STEP / size
+                self.q[arm] = np.clip(self.q[arm] + step, index.lower, index.upper)
+
+    def reset(self) -> None:
+        """Place both arms at the parked pose, out of the overhead camera's way."""
+        self.kin.qpos[:] = self.data.qpos
+        self.q = {arm: PARK_Q[arm].copy() for arm in scene.ARMS}
+        for arm, index in self.arms.items():
+            self.kin.qpos[index.qpos] = self.q[arm]
+            self.data.qpos[index.qpos] = self.q[arm]
+            self.data.qpos[index.finger_qpos] = scene.FINGER_STROKE
+            self.data.qpos[index.finger_qpos + 1] = -scene.FINGER_STROKE
+        mujoco.mj_kinematics(self.model, self.kin)
+        self.target = {
+            arm: ArmTarget(self.kin.site_xpos[index.site].copy(),
+                           self.kin.site_xmat[index.site].reshape(3, 3).copy(),
+                           2 * scene.FINGER_STROKE)
+            for arm, index in self.arms.items()
+        }
+        self.goal = {arm: target.copy() for arm, target in self.target.items()}
+        self.write_controls()
+
+    def write_controls(self) -> None:
+        for arm, index in self.arms.items():
+            self.data.ctrl[index.ctrl] = self.q[arm]
+            self.data.ctrl[index.gripper_ctrl] = self.target[arm].width
+
+    def duration_for(self, requested: float) -> float:
+        """The requested duration, lengthened if it would exceed a speed limit."""
+        needed = requested
+        for arm in scene.ARMS:
+            start, goal = self.target[arm], self.goal[arm]
+            needed = max(
+                needed,
+                np.linalg.norm(goal.position - start.position) / MAX_LINEAR_SPEED,
+                np.linalg.norm(rotation_vector(goal.rotation @ start.rotation.T)) / MAX_ANGULAR_SPEED,
+                abs(goal.width - start.width) / MAX_FINGER_SPEED,
+            )
+        return needed
+
+    def waypoints(self, duration: float):
+        """Yield once per control tick while easing every arm from its target to its goal."""
+        ticks = max(1, int(round(duration / CONTROL_DT)))
+        start = {arm: target.copy() for arm, target in self.target.items()}
+        turn = {arm: rotation_vector(self.goal[arm].rotation @ start[arm].rotation.T)
+                for arm in scene.ARMS}
+        for tick in range(1, ticks + 1):
+            u = tick / ticks
+            ease = u * u * (3 - 2 * u)
+            for arm in scene.ARMS:
+                a, b = start[arm], self.goal[arm]
+                self.target[arm] = ArmTarget(
+                    a.position + ease * (b.position - a.position),
+                    rotation_from_vector(ease * turn[arm]) @ a.rotation,
+                    a.width + ease * (b.width - a.width),
+                )
+            self.solve(self.target)
+            self.write_controls()
+            yield
+
+    def measured_pose(self, arm: str) -> tuple[np.ndarray, np.ndarray]:
+        site = self.arms[arm].site
+        return self.data.site_xpos[site].copy(), self.data.site_xmat[site].reshape(3, 3).copy()
+
+    def measured_width(self, arm: str) -> float:
+        finger = self.arms[arm].finger_qpos
+        return float(self.data.qpos[finger] - self.data.qpos[finger + 1])
+
+
+def make_handle(controller: Controller, advance, render, clock):
+    """The object handed to a policy. It closes over the simulator and exposes none of it."""
+
+    def setter(arm):
+        def set_goal(p=None, a=None, c=None, w=None):
+            goal = controller.goal[arm]
+            if p is not None:
+                goal.position = np.asarray(p, dtype=float).copy()
+            if a is not None or c is not None:
+                approach = goal.rotation[:, 2] if a is None else a
+                closing = goal.rotation[:, 1] if c is None else c
+                goal.rotation = frame_from_axes(approach, closing)
+            if w is not None:
+                goal.width = float(np.clip(w, 0.0, 2 * scene.FINGER_STROKE))
+        return set_goal
+
+    class Handle:
+        __slots__ = ()
+        L = staticmethod(setter("L"))
+        R = staticmethod(setter("R"))
+
+        @staticmethod
+        def run(t=0.0):
+            advance(float(t))
+
+        @staticmethod
+        def see(camera="top"):
+            if camera not in ("top", "L", "R"):
+                raise ValueError("cameras are 'top', 'L' and 'R'")
+            return render(camera)
+
+        @staticmethod
+        def pose(arm):
+            return controller.measured_pose(arm)
+
+        @staticmethod
+        def width(arm):
+            return controller.measured_width(arm)
+
+        @staticmethod
+        def time():
+            return clock()
+
+    return Handle()

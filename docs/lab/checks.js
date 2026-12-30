@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='loopback')return row('Loopback HL 1.1.0 · Python',
+    t('Across four simulators, Chrome and native Python agreed on all 16 audit decisions and 556 action repeats. Across 384 episodes and 13,248 control steps, the largest score difference was 3.06 × 10⁻¹² or less.',
+      '在四个模拟器中，Chrome 和原生 Python 的 16 项扰动审核结果及 556 次动作沿用全部一致。共核验 384 局、13,248 个控制步，整局得分最大误差不超过 3.06 × 10⁻¹²。'),
+    t('The programs use two rounds of built-in proposals. Separate diagnostics show the first lander update and three rejected proposals. These simulations test fixed controllers without model calls or hardware.',
+      '控制器来自两轮内置候选。额外诊断展示着陆器的第一次更新，以及另三项被拒候选。仿真测试使用冻结程序，不调用语言模型，也不涉及实机。'),
+    'loopback/README.md','loopback/results.csv');
   if(id==='cbwbt')return row('AgiBot X2 Ultra · MuJoCo 3.11.0',
     t('The two authored clips, five conditions and three seeds cover 15,000 tracking decisions. Native Python and Chrome completed all 30 runs with timing disabled.',
       '两个作者编写的动作、五种条件和三个种子，共 15,000 个跟踪决策。关闭计时后，原生 Python 与 Chrome 都完成了 30 局。'),
@@ -46,6 +52,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='camera4999')return row('Camera-only Arms · MuJoCo 4.2.0',
+    t('The 4,999 B Python program picks a routine from a noisy overhead RGB frame. It also measures finger separation when handling letters. It gets no task label, object pose or flick alert.',
+      '4,999 字节的 Python 程序用带噪的俯视 RGB 图像选择动作。搬运字母时，它还会读取两指间距。程序不会收到任务名、物体位姿或拨动提醒。'),
+    t('All five tasks passed in native MuJoCo and Chrome at seed 500. With flicks at seed 601 both timed out. At seed 593 native MuJoCo timed out and Chrome finished in 97.18 s. WebGL camera pixels and physics can differ.',
+      '种子 500 下，原生 MuJoCo 和 Chrome 都通过了五个任务。拨动拼字时，种子 601 在两端均超时。种子 593 在原生环境中超时，Chrome 用 97.18 秒完成。两端渲染像素和物理计算可能存在差异。'),
+    'camera4999/README.md','camera4999/checks.json');
   if(id==='piper3658')return row('PiPER Heuristics · MuJoCo 4.2.0',
     t('The original 3,658 B Python program passed all 2,500 held-out trials in native Python and Chrome. All durations agreed. Chrome matched every published field on 1,465 trials. The largest difference in final position error was 0.060 mm.',
       '原始 3,658 字节 Python 程序在原生 Python 和 Chrome 中均通过全部 2,500 次留出测试，时长都与原记录一致。Chrome 有 1,465 次所有字段都一致，最终位置误差的最大差值为 0.060 毫米。'),

@@ -1,0 +1,98 @@
+{
+  "anchor": {
+    "contract": {
+      "action_dim": 1,
+      "action_high": 1.0,
+      "action_low": -1.0,
+      "description": "Continuous 1D multi-regime nonlinear oscillator regulator testing bounded Loopback decay against Plain-Loop iterative gain blow-up.",
+      "descriptor_dim": 8,
+      "name": "regime_stabilizer",
+      "obs_dim": 6,
+      "output_mode": "continuous"
+    },
+    "fn_name": "anchor_h0",
+    "sha256": "0bec132ad289e8f5f0dd25c16f26e3d2c5c26a46adf175fb635ef57f5fe44f25",
+    "source_code": "def anchor_h0(obs):\n    return [-0.30 * obs[0] - 0.06 * obs[1]]\n"
+  },
+  "config": {
+    "block_size_k": 1,
+    "decay_lambda": 0.75,
+    "max_active_deltas": 8,
+    "max_total_complexity": 64,
+    "reader_temperature": 1.0,
+    "rms_eps": 1e-06
+  },
+  "genesis_hash": "628438c0f4f8253a34a7680553190e3053153bcc6fd885e5578b4b35c8cf3185",
+  "head_hash": "b84343542f525829b720200a7f7d9018b451d6c25e19ac45029ceca5e5d0089f",
+  "records": [
+    {
+      "ast_nodes": 27,
+      "brittleness_gap": 0.01030506575982626,
+      "clean_score": 0.9381813855242555,
+      "created_at_utc": "2026-12-30T20:12:04.655993Z",
+      "cyclomatic_complexity": 1,
+      "delta_id": "delta_0000",
+      "descriptor": [
+        -0.12927137779458842,
+        0.2870739683478713,
+        0.2591798425619158,
+        0.0,
+        0.26362483547220333,
+        0.09966799462495582,
+        -0.12927137779458842,
+        0.7368430923627729
+      ],
+      "fn_name": "delta",
+      "metadata": {
+        "category": "robust",
+        "name": "robust_pd_stage_1",
+        "stage": 1
+      },
+      "parent_hash": "628438c0f4f8253a34a7680553190e3053153bcc6fd885e5578b4b35c8cf3185",
+      "rationale": "Stage-1 proportional-derivative stabilizing residual damping.",
+      "record_hash": "1e6de32088acd2cb2d613be80176db0f57e2558175f9c2f76057d7dad3354a58",
+      "rejection_reason": null,
+      "robustness_score": 0.9171699812436773,
+      "sha256": "b274034cf80728944d5e6acafe43ff85f3c148da5ae20cfce1fb6c0fb76b17b5",
+      "source_code": "def delta(obs):\n    return [-0.42 * obs[0] - 0.34 * obs[1]]\n",
+      "status": "ACCEPTED",
+      "step": 0,
+      "train_score_diff": 0.3745723029000848
+    },
+    {
+      "ast_nodes": 81,
+      "brittleness_gap": 0.6706765089206056,
+      "clean_score": 0.974401031974681,
+      "created_at_utc": "2026-12-30T20:12:04.739073Z",
+      "cyclomatic_complexity": 3,
+      "delta_id": "delta_0001",
+      "descriptor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fn_name": "delta",
+      "metadata": {
+        "category": "brittle",
+        "failure_mode": "ood_and_quantization_cliff",
+        "name": "brittle_regime_cliff"
+      },
+      "parent_hash": "1e6de32088acd2cb2d613be80176db0f57e2558175f9c2f76057d7dad3354a58",
+      "rationale": "Brittle in-domain deadbeat canceler gated on quantized pixel >= 162.0 and |x| < 0.85.",
+      "record_hash": "b84343542f525829b720200a7f7d9018b451d6c25e19ac45029ceca5e5d0089f",
+      "rejection_reason": "brittleness gap 0.670677 exceeds the cap 0.200000; robustness 0.152364 regressed below the baseline 0.917170",
+      "robustness_score": 0.15236354376156314,
+      "sha256": "daa572b94225202260161d22290a8261f2e97016346ecca83b7ad1ccd8ce7549",
+      "source_code": "def delta(obs):\n    if obs[5] >= 162.0 and fabs(obs[0]) < 0.85:\n        return [-1.20 * obs[0] - 0.88 * obs[1] - 0.22 * obs[3] - obs[4]]\n    return [0.95 * copysign(1.0, obs[0])]\n",
+      "status": "REJECTED_AUDIT",
+      "step": 1,
+      "train_score_diff": 0.023678477588620517
+    }
+  ],
+  "schema_version": 1
+}

@@ -9,6 +9,7 @@ const programs={
   jepa1593:{...rgb,alias:'jepa2265'},
   jepa4948:{label:['5 KB Robot','5 KB Robot'],dir:'jepa4948',physics:'mj42',runtime:'python',finish:true},
   'jepa-jiufeng':{label:['Trinkle / INTACT','Trinkle / INTACT'],dir:'jepalive',runtime:'python',finish:true},
+  'camera4999':{label:['Camera · 4,999 B','相机 · 4,999 B'],dir:'camera4999',physics:'mj42',runtime:'python',finish:true},
   'piper3658':{label:['PiPER · 3,658 B','PiPER · 3,658 B'],dir:'piper3658',physics:'mj42',runtime:'python',custom:true,finish:true},
   'jepa2985':{label:['JEPA · 2,985 B','JEPA · 2,985 B'],dir:'moyi',physics:'mj42',runtime:'python',custom:true,finish:true},
   'jepa-copula':{label:['Copula Lab','Copula Lab'],dir:'copula',physics:'mj42',custom:true},

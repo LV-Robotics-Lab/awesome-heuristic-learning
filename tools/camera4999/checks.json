@@ -1,0 +1,977 @@
+{
+  "arm": "https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/agilex_piper",
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "commit": "dfa176ce4135643c7e819e3f65dc32d6b5a5418c",
+    "files": {
+      "LICENSE.txt": [
+        1065,
+        "c308f22eb1b9015d33b375744365f9900c6beece135fe2e0cb8090f4a2cb26dc"
+      ],
+      "PiPER-LICENSE.txt": [
+        1065,
+        "e32d78fd3761052ab0b2bb42fef8a7a9ad3f298d315d305333c349d2aff1f134"
+      ],
+      "bridge.py": [
+        16362,
+        "a5f8eb7aafd7f3c4588ea5e71588e9b0fb1398344622a29360ae853b2ee6c9ac"
+      ],
+      "cube.bin": [
+        159925,
+        "ace5054e7ceda157f4b1dcf6657a09045c96c47b4b1a26d288d6c85421ec6ee8"
+      ],
+      "earbuds.bin": [
+        169272,
+        "fb1ad79334a0eab9d0a744e8cdff931ccec52545f594e092be2771ba4af66161"
+      ],
+      "episode.py.txt": [
+        10497,
+        "9447cbc5e21a5992f769d7e5224e85a4d9cd0a97ce963033a4ccf04a6b75328c"
+      ],
+      "letters.bin": [
+        164841,
+        "6873ed22af570409117f9a6a1e2249f98086390158dc04ee6f5ef1c1e7e893d6"
+      ],
+      "markers.bin": [
+        164036,
+        "7fc2438a171d46fbc85e7f8490bfcff93a96979159eff81faeccd4e87d96def1"
+      ],
+      "policy.py.txt": [
+        4999,
+        "ad331ad9cdfd486eebac4d1750e728b4f4e95a01882d512e2c15c23aea4d9f68"
+      ],
+      "robot.py.txt": [
+        9363,
+        "f1384a0f8cf90d86b00d1cb0de666ec282e19420f7fa4a5f5492bc34f411870e"
+      ],
+      "scene.py.txt": [
+        15345,
+        "be4041569ece55c37fc15262859e4b94eb848ee28c03769039446252a092aa14"
+      ],
+      "tasks.py.txt": [
+        11558,
+        "d0212880454123a3b51cef66114eb2f8e93fe6eb9b2c30dfcacff412df583435"
+      ]
+    },
+    "mujoco": "4.2.0",
+    "numpy": "2.4.6",
+    "python": "3.14.2",
+    "requestedANGLE": "swiftshader",
+    "samples": 4,
+    "shadow": 4096
+  },
+  "cases": [
+    {
+      "checkpoint": {
+        "at": {
+          "line": 14,
+          "span": [
+            2,
+            33
+          ]
+        },
+        "op": "goal",
+        "tick": 121,
+        "time": "2.42 s"
+      },
+      "chrome": {
+        "counts": {
+          "control": 612,
+          "goal": 19,
+          "rgb": 2,
+          "run": 31,
+          "state": 612,
+          "width": 0
+        },
+        "firstMaskBGRY": [
+          43,
+          46,
+          1740,
+          29
+        ],
+        "firstMeanRGB": [
+          156.687,
+          154.8891,
+          160.1876
+        ],
+        "firstRGB_sha256": "b63f5efbe4df97f13658874bdfa7acd87949729917a427bdbf972e43e4ec33ef",
+        "kicks": [],
+        "reason": "done",
+        "seconds": 12.24,
+        "sha256": {
+          "control": "e0ab4366be618dbb46e609caf77651020de0d5fd1e1a786e76a1cdc14e8ae5ab",
+          "goal": "9d5e5781de3b5156f901f75c524951b382b18f1c45193715e95edd2fe2ef1973",
+          "rgb": "4a9f55d0393b8343c7ae7bf6d278e721c3c4d033a66bb6190dbfbb99a0d2c878",
+          "run": "1b57843aeb64421b9fe039cedb9011542fdcf6f396d74d8aa1c28d8e1d35065a",
+          "state": "c667071b432c4688f6464ef2f0fe3d12b3e24cecc99cfbe32d830968d281b434",
+          "width": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "directCompileEqualsStepped": true,
+      "maxAbsSettledQpos": 3.835780970629088e-09,
+      "native": {
+        "counts": {
+          "control": 612,
+          "goal": 19,
+          "rgb": 2,
+          "run": 31,
+          "state": 612,
+          "width": 0
+        },
+        "firstMaskBGRY": [
+          35,
+          39,
+          1739,
+          23
+        ],
+        "firstMeanRGB": [
+          156.1423,
+          154.3507,
+          159.6384
+        ],
+        "firstRGB_sha256": "3b4cca0d0d3b0137b5a42e829e1876617c2c06d96d1f1a4e2bacffe8574acf2f",
+        "kicks": [],
+        "reason": "done",
+        "seconds": 12.24,
+        "sha256": {
+          "control": "e474fd39261df1ae7dbf6ccbc3b4326c476a19f15a18b6d36c5c9d238de00117",
+          "goal": "852a9c97f46ad1b7fb5dd1df403c967f486ec1400d1478a6303841ebdcad5d74",
+          "rgb": "620c31b4594854b42b99c9e444c8b7710b927ae6d70f7b1fa0306d1f6c79d2ea",
+          "run": "1b57843aeb64421b9fe039cedb9011542fdcf6f396d74d8aa1c28d8e1d35065a",
+          "state": "82de7c6dcd9fabaacda797dd3f68011ea60ec34a9423b68873876504bf4e86d0",
+          "width": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "nativeOnChromeInputs": {
+        "goals": 19,
+        "maxOpeningM": 0,
+        "maxPositionM": 0,
+        "maxRequestS": 0,
+        "maxRotationElement": 8.326672684688674e-17,
+        "requests": 31,
+        "rgb": 2,
+        "width": 0
+      },
+      "operationCounts": {
+        "blue": 1,
+        "control": 612,
+        "four": 1,
+        "goal": 19,
+        "green": 1,
+        "judge": 612,
+        "masks": 2,
+        "physics": 612,
+        "result": 1,
+        "run": 31,
+        "see": 2,
+        "solve": 1
+      },
+      "sameArmSequence": true,
+      "seed": 500,
+      "task": "cube",
+      "verdictAgrees": true
+    },
+    {
+      "checkpoint": {
+        "at": {
+          "line": 14,
+          "span": [
+            2,
+            33
+          ]
+        },
+        "op": "goal",
+        "tick": 413,
+        "time": "8.26 s"
+      },
+      "chrome": {
+        "counts": {
+          "control": 1876,
+          "goal": 57,
+          "rgb": 4,
+          "run": 73,
+          "state": 1876,
+          "width": 0
+        },
+        "firstMaskBGRY": [
+          163889,
+          1,
+          0,
+          0
+        ],
+        "firstMeanRGB": [
+          99.3556,
+          111.4429,
+          133.4044
+        ],
+        "firstRGB_sha256": "6d283fd0c515962f95b727cfc4d75a9c2e6b57d5c3506d3d275c380178b3d434",
+        "kicks": [],
+        "reason": "done",
+        "seconds": 37.52,
+        "sha256": {
+          "control": "1106b922d0e74d9b14297f752cc1d8de7296f652723b8d012c75cbfbd547d12c",
+          "goal": "6e493a20f05936045cd8aee298a974d8f7f2cff7cc7abd159cf363ae7983a502",
+          "rgb": "8fb4385bafe971cf697d2568a7f303e705190b1b80b3848afc3774ad72214b67",
+          "run": "7324ed9c27aa7e5e51bb920d04ab898d3d8bfee45a2363a6b1f7491965b9dd12",
+          "state": "e5ed49abed9a49e1c79742dab39c94b03acba66b18df64ad87c2d525699a7b93",
+          "width": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "directCompileEqualsStepped": true,
+      "maxAbsSettledQpos": 7.558077080860315e-11,
+      "native": {
+        "counts": {
+          "control": 1877,
+          "goal": 57,
+          "rgb": 4,
+          "run": 73,
+          "state": 1877,
+          "width": 0
+        },
+        "firstMaskBGRY": [
+          163889,
+          1,
+          0,
+          0
+        ],
+        "firstMeanRGB": [
+          99.2586,
+          111.3659,
+          133.3658
+        ],
+        "firstRGB_sha256": "ec12d1b4e1b57b0f6f12eac4a57fbf6c72ff7d5e994ff910f810e251e65769f4",
+        "kicks": [],
+        "reason": "done",
+        "seconds": 37.54,
+        "sha256": {
+          "control": "976ad12a062a6cceacce86cfd490fcec36ff4dd61b8c8ebc51fecd8b45e23f15",
+          "goal": "0a7bb9cfe9f0d3fc5a6a4a05d9d8571f210bff4d8973e32590af5337b04e03e4",
+          "rgb": "65b870dd880ef775384d4999ea03aeea1c123627830947003c934b1594bf4abf",
+          "run": "7324ed9c27aa7e5e51bb920d04ab898d3d8bfee45a2363a6b1f7491965b9dd12",
+          "state": "26aea7e8c5a175b04db02f19fbadd252d544b8a1d0ce35543580c84af1887f1f",
+          "width": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "nativeOnChromeInputs": {
+        "goals": 57,
+        "maxOpeningM": 0,
+        "maxPositionM": 5.551115123125783e-17,
+        "maxRequestS": 0,
+        "maxRotationElement": 4.85722573273506e-16,
+        "requests": 73,
+        "rgb": 4,
+        "width": 0
+      },
+      "operationCounts": {
+        "axis": 6,
+        "blue": 1,
+        "control": 1876,
+        "goal": 57,
+        "judge": 1876,
+        "masks": 4,
+        "physics": 1876,
+        "result": 1,
+        "run": 73,
+        "see": 4,
+        "solve": 1
+      },
+      "sameArmSequence": true,
+      "seed": 500,
+      "task": "earbuds",
+      "verdictAgrees": true
+    },
+    {
+      "checkpoint": {
+        "at": {
+          "line": 63,
+          "span": [
+            6,
+            23
+          ]
+        },
+        "op": "width",
+        "tick": 100,
+        "time": "2.00 s"
+      },
+      "chrome": {
+        "counts": {
+          "control": 1421,
+          "goal": 53,
+          "rgb": 6,
+          "run": 53,
+          "state": 1421,
+          "width": 5
+        },
+        "firstMaskBGRY": [
+          1094,
+          1376,
+          1258,
+          1118
+        ],
+        "firstMeanRGB": [
+          161.3665,
+          170.7996,
+          168.2611
+        ],
+        "firstRGB_sha256": "4976281dedd9ef5e1c45e52f44820e18fcb61e504633f797bbf15490f3a60516",
+        "kicks": [],
+        "reason": "done",
+        "seconds": 28.42,
+        "sha256": {
+          "control": "443e7985619413dc91193932b8f72bfe02a0d3be55318d4507cf1c910c8f2896",
+          "goal": "1fc7c283d8d9aa7cb3e5983967858e9e0e0d9df1858c9a22b484c6a8e2d8fa2c",
+          "rgb": "c0c723907f6423ea2425fbd1e0c484707ff25733486136aad882c82d02785eb4",
+          "run": "0ea77ebf09b924d8deee8ca959a74493ac1cd70b5f77e239be594106b2f9e857",
+          "state": "81fdc840fef3691d33a4d1c920f5925b353b89da2dfcc8cf031cbeff6299054c",
+          "width": "bc60f104a2a3f482e840139997c420a40607777a19f3578b2abc604e7b16040c"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "directCompileEqualsStepped": true,
+      "maxAbsSettledQpos": 2.994049452809122e-12,
+      "native": {
+        "counts": {
+          "control": 1388,
+          "goal": 50,
+          "rgb": 6,
+          "run": 50,
+          "state": 1388,
+          "width": 5
+        },
+        "firstMaskBGRY": [
+          1120,
+          1397,
+          1270,
+          1120
+        ],
+        "firstMeanRGB": [
+          160.8126,
+          170.2225,
+          167.6948
+        ],
+        "firstRGB_sha256": "9e69126677f46df927d99fbd2df77b5918fdc1db05c22b4d68bcef1b28ed517b",
+        "kicks": [],
+        "reason": "done",
+        "seconds": 27.76,
+        "sha256": {
+          "control": "016b38f607f9a31c3eb9ef8171063d3ca53d776f041011cd3889065129c2b5ba",
+          "goal": "99d122a8e197009d5ad795f9c1066637ef759dbd265838b4ff16e9c53a031eba",
+          "rgb": "5434b0aa37db2b7ecf2f050ef820593e9eca569dd522539573d62e6aae021cb7",
+          "run": "8f21aa0ef314d1e8b7706f74a5323a08b32297ba4a5b52d3bbb9164d222005f2",
+          "state": "6a4c8a9cef81165ed6d5ea0a5022dbbf560e197f2d268fb3fbace5161a13acfe",
+          "width": "88f1a9299af471f0434b8cf9ba4ddbb34e64a0a5318b5688fd6dddcd10b664ac"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "nativeOnChromeInputs": {
+        "goals": 53,
+        "maxOpeningM": 0,
+        "maxPositionM": 2.7755575615628914e-17,
+        "maxRequestS": 0,
+        "maxRotationElement": 7.771561172376096e-16,
+        "requests": 53,
+        "rgb": 6,
+        "width": 5
+      },
+      "operationCounts": {
+        "axis": 20,
+        "blue": 1,
+        "control": 1421,
+        "four": 1,
+        "goal": 53,
+        "judge": 1421,
+        "masks": 6,
+        "physics": 1421,
+        "result": 1,
+        "run": 53,
+        "see": 6,
+        "solve": 1,
+        "width": 5
+      },
+      "sameArmSequence": false,
+      "seed": 500,
+      "task": "letters",
+      "verdictAgrees": true
+    },
+    {
+      "checkpoint": {
+        "at": {
+          "line": 15,
+          "span": [
+            31,
+            39
+          ]
+        },
+        "op": "judge",
+        "tick": 585,
+        "time": "11.70 s"
+      },
+      "chrome": {
+        "counts": {
+          "control": 2599,
+          "goal": 91,
+          "rgb": 10,
+          "run": 91,
+          "state": 2599,
+          "width": 9
+        },
+        "firstMaskBGRY": [
+          1006,
+          1468,
+          1346,
+          1109
+        ],
+        "firstMeanRGB": [
+          173.1521,
+          175.7237,
+          177.2486
+        ],
+        "firstRGB_sha256": "fb355ff3c2bc6d05b596d1c52ad887ac0d9588497fc83e03d2ba8af40b971251",
+        "kicks": [
+          [
+            "E",
+            11.7
+          ],
+          [
+            "J",
+            17.34
+          ],
+          [
+            "J",
+            34.92
+          ]
+        ],
+        "reason": "done",
+        "seconds": 51.98,
+        "sha256": {
+          "control": "35465a09959dc48ee1b59b7c6d9c9a07ff2e489f7813f41700ea12ec81334c41",
+          "goal": "520274719dbbf1d09488a5703f94450a40cf110bcede6331fa7daf355621894b",
+          "rgb": "857c89423640510a0d7db8ce616ee87bcd2d43e06d45d3f2030bff81178ac210",
+          "run": "8f732552f1e391316c60d3686c165188bbe32aa8d08c540d2df8e02a42b61a89",
+          "state": "1d86d671c43243eababa1f92ca4964e600ec63140b254d2750ea7e7bffddea0c",
+          "width": "bea18564f4b2c00b28a487eff8b8a57f726a58ab6b7a46c6b0250b558d377fd5"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "directCompileEqualsStepped": true,
+      "maxAbsSettledQpos": 2.994049452809122e-12,
+      "native": {
+        "counts": {
+          "control": 2599,
+          "goal": 91,
+          "rgb": 10,
+          "run": 91,
+          "state": 2599,
+          "width": 9
+        },
+        "firstMaskBGRY": [
+          1011,
+          1484,
+          1367,
+          1124
+        ],
+        "firstMeanRGB": [
+          172.6212,
+          175.1842,
+          176.702
+        ],
+        "firstRGB_sha256": "d276a19fecc344d7f471e64fb96f9c34da56ad63f61a3d6da3895965141ab684",
+        "kicks": [
+          [
+            "E",
+            11.7
+          ],
+          [
+            "J",
+            17.34
+          ],
+          [
+            "J",
+            34.92
+          ]
+        ],
+        "reason": "done",
+        "seconds": 51.98,
+        "sha256": {
+          "control": "88ef1d40534fdc57f85c996d722cdad9c14eb84a7451622e9aa52e042a52a477",
+          "goal": "d91e10427be4f6a44c38051c0a97deac8003920d54f29680ee8b6454173a659d",
+          "rgb": "45f87e6ed57f48d4fae034486b04f20e0a6d05944607f4ebb5c18f98eeb60a7a",
+          "run": "8f732552f1e391316c60d3686c165188bbe32aa8d08c540d2df8e02a42b61a89",
+          "state": "04deeee610f009ed4b083766ae8f094361affc7d7932fc472129b8b90cd923ea",
+          "width": "e2a2ed0dd41425c85837fb6eb01e8aecfb8cc1e299d0830bdffb681d38f56dc6"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "nativeOnChromeInputs": {
+        "goals": 91,
+        "maxOpeningM": 0,
+        "maxPositionM": 1.1102230246251565e-16,
+        "maxRequestS": 0,
+        "maxRotationElement": 3.885780586188048e-16,
+        "requests": 91,
+        "rgb": 10,
+        "width": 9
+      },
+      "operationCounts": {
+        "axis": 36,
+        "blue": 1,
+        "control": 2599,
+        "four": 1,
+        "goal": 91,
+        "judge": 2599,
+        "masks": 10,
+        "physics": 2599,
+        "result": 1,
+        "run": 91,
+        "see": 10,
+        "solve": 1,
+        "width": 9
+      },
+      "sameArmSequence": true,
+      "seed": 500,
+      "task": "letters_push",
+      "verdictAgrees": true
+    },
+    {
+      "checkpoint": {
+        "at": {
+          "line": 15,
+          "span": [
+            31,
+            39
+          ]
+        },
+        "op": "judge",
+        "tick": 599,
+        "time": "11.98 s"
+      },
+      "chrome": {
+        "counts": {
+          "control": 4859,
+          "goal": 163,
+          "rgb": 18,
+          "run": 163,
+          "state": 4859,
+          "width": 17
+        },
+        "firstMaskBGRY": [
+          1051,
+          1304,
+          1299,
+          1118
+        ],
+        "firstMeanRGB": [
+          174.2487,
+          168.6863,
+          170.7245
+        ],
+        "firstRGB_sha256": "7e3b939415e9f472f62b95ca4533c94e08e4185b17fd347fa97adb30c4dc2e02",
+        "kicks": [
+          [
+            "P",
+            11.98
+          ],
+          [
+            "E",
+            23.88
+          ],
+          [
+            "P",
+            63.52
+          ]
+        ],
+        "reason": "done",
+        "seconds": 97.18,
+        "sha256": {
+          "control": "81ff380812ef220364ae9c9c0fffde75eff51927f47d652f1662904b9b9b94d1",
+          "goal": "04949b3fd1a66b37125a31c75c621eb2de6891e9c0af66303beedf5dc7111613",
+          "rgb": "149d006df101909d5732a7f4e4a4a93c2260ef3aaa0fc0fc18da93508a77636c",
+          "run": "faee6b80c2b693bdd74a495d3da35f4a0f6beda93a0508682e3afa65867fba0a",
+          "state": "0e52427837dc92ffdaf429c67fde7d2ec042667dad92c355507897967c44e23f",
+          "width": "e10ccc904ea2eab98340fb7982f883044b3d8565f6a8482e8b4f8c8fa2934324"
+        },
+        "success": true,
+        "widthsBelow40mm": 1
+      },
+      "directCompileEqualsStepped": true,
+      "maxAbsSettledQpos": 2.994049452809122e-12,
+      "native": {
+        "counts": {
+          "control": 13000,
+          "goal": 429,
+          "rgb": 45,
+          "run": 429,
+          "state": 13000,
+          "width": 44
+        },
+        "firstMaskBGRY": [
+          1065,
+          1308,
+          1317,
+          1131
+        ],
+        "firstMeanRGB": [
+          173.8288,
+          168.2711,
+          170.3041
+        ],
+        "firstRGB_sha256": "79aae21c0b6fa7415c8b181ef6fcfb0c74e885b9550e9bfba5bbb72f5197f730",
+        "kicks": [
+          [
+            "P",
+            11.98
+          ],
+          [
+            "E",
+            106.34
+          ],
+          [
+            "P",
+            134.32
+          ]
+        ],
+        "reason": "out of time",
+        "seconds": 260.0,
+        "sha256": {
+          "control": "b2294afb0fa9f534021fce6b08395693c494c91828938194e7dde69256239e81",
+          "goal": "cbc318b608db2731940e7ab7e18c7b40382d7c637ff51bee6b5f1d680fc4fb92",
+          "rgb": "447774194f19a39514ad9d27e639cb4a09bd2f67c11252069fe908f28081a2df",
+          "run": "a3e5c671bdb1fe422bdead38f1069c95960a21017bcca45ebdf1fb35f86fe068",
+          "state": "1aaab8efd1d9da627158e32488f25a95042bcd6c73244a0636f74a93dd88341a",
+          "width": "7dec9d4f20c8cc683bacc26b2fed4e52c21475f5d6709bc54c0f9cae3460650d"
+        },
+        "success": false,
+        "widthsBelow40mm": 26
+      },
+      "nativeOnChromeInputs": {
+        "goals": 163,
+        "maxOpeningM": 0,
+        "maxPositionM": 5.551115123125783e-17,
+        "maxRequestS": 0,
+        "maxRotationElement": 9.020562075079397e-16,
+        "requests": 163,
+        "rgb": 18,
+        "width": 17
+      },
+      "operationCounts": {
+        "axis": 68,
+        "blue": 1,
+        "control": 4859,
+        "four": 1,
+        "goal": 163,
+        "judge": 4859,
+        "masks": 18,
+        "physics": 4859,
+        "result": 1,
+        "run": 163,
+        "see": 18,
+        "solve": 1,
+        "width": 17
+      },
+      "sameArmSequence": false,
+      "seed": 593,
+      "task": "letters_push",
+      "verdictAgrees": false
+    },
+    {
+      "checkpoint": {
+        "at": {
+          "line": 15,
+          "span": [
+            31,
+            39
+          ]
+        },
+        "op": "judge",
+        "tick": 516,
+        "time": "10.32 s"
+      },
+      "chrome": {
+        "counts": {
+          "control": 13000,
+          "goal": 52,
+          "rgb": 776,
+          "run": 822,
+          "state": 13000,
+          "width": 5
+        },
+        "firstMaskBGRY": [
+          992,
+          1362,
+          1254,
+          1115
+        ],
+        "firstMeanRGB": [
+          144.6958,
+          144.6406,
+          146.526
+        ],
+        "firstRGB_sha256": "7a61c2dd3cd868c9f2f4f758c3e87474473bfaa82ce1df656bcd529091fa820a",
+        "kicks": [
+          [
+            "P",
+            10.32
+          ],
+          [
+            "J",
+            24.14
+          ]
+        ],
+        "reason": "out of time",
+        "seconds": 260.0,
+        "sha256": {
+          "control": "511ae8c1dd619576b4b4e3293ba57695c78e2cb9a4e1391e01c98e16c820a6aa",
+          "goal": "80d8ca665681d31739f5de64fbe59513cf41835eb2e43b96e1a2914dfd283d26",
+          "rgb": "aaccb501f68d057e5691b132dcec3ebfcefcc60e5da449d973c34271de02760c",
+          "run": "6f60cc711ddf86be6731cf0354dc9f9f9e1f8168d1184a8bdff6365617d6d9a9",
+          "state": "853a4b3a6dd477d00f578eafe75d0115ae653d0939b3f9070f0e7291df047d2f",
+          "width": "2e0e9b2007a83f92f64144c6727d92a32cfe3544a045386b11750c81b999e2a1"
+        },
+        "success": false,
+        "widthsBelow40mm": 0
+      },
+      "directCompileEqualsStepped": true,
+      "maxAbsSettledQpos": 2.994049452809122e-12,
+      "native": {
+        "counts": {
+          "control": 13000,
+          "goal": 52,
+          "rgb": 776,
+          "run": 822,
+          "state": 13000,
+          "width": 5
+        },
+        "firstMaskBGRY": [
+          1013,
+          1369,
+          1274,
+          1128
+        ],
+        "firstMeanRGB": [
+          144.269,
+          144.2165,
+          146.0932
+        ],
+        "firstRGB_sha256": "4dc226af249c8c0d94471a39a351299b746e8afbeb9dfbc7cfec46a8cf2affd3",
+        "kicks": [
+          [
+            "P",
+            10.32
+          ],
+          [
+            "J",
+            24.14
+          ]
+        ],
+        "reason": "out of time",
+        "seconds": 260.0,
+        "sha256": {
+          "control": "27484d15381c903c47042547ceba0c07007afcf80086c7a421b07b53a8401435",
+          "goal": "a444f35759a40c7f4a3d0e541e299d920cc48d149d54f9b61fe2c6007bebdb52",
+          "rgb": "d167d875ccec2c78aabd138210192ff4a27198f6c7bdd9a3438a624f2a3bbb2f",
+          "run": "6f60cc711ddf86be6731cf0354dc9f9f9e1f8168d1184a8bdff6365617d6d9a9",
+          "state": "2296316b4ce14ba3036053392a0af182220f6287bb0e6ec165fb1ec301ea9b4c",
+          "width": "d5495c17f00a70ac6350623c99af6bd7ace489fff8217eae445a17d40c93c7a4"
+        },
+        "success": false,
+        "widthsBelow40mm": 0
+      },
+      "nativeOnChromeInputs": null,
+      "operationCounts": {
+        "axis": 28,
+        "blue": 1,
+        "control": 13000,
+        "four": 1,
+        "goal": 52,
+        "judge": 13000,
+        "masks": 776,
+        "physics": 13000,
+        "result": 1,
+        "run": 822,
+        "see": 776,
+        "solve": 1,
+        "width": 5
+      },
+      "sameArmSequence": true,
+      "seed": 601,
+      "task": "letters_push",
+      "verdictAgrees": true
+    },
+    {
+      "checkpoint": {
+        "at": {
+          "line": 14,
+          "span": [
+            2,
+            33
+          ]
+        },
+        "op": "goal",
+        "tick": 140,
+        "time": "2.80 s"
+      },
+      "chrome": {
+        "counts": {
+          "control": 854,
+          "goal": 20,
+          "rgb": 3,
+          "run": 28,
+          "state": 854,
+          "width": 0
+        },
+        "firstMaskBGRY": [
+          316,
+          3107,
+          231,
+          0
+        ],
+        "firstMeanRGB": [
+          160.3699,
+          160.3819,
+          163.3032
+        ],
+        "firstRGB_sha256": "a4f44ed2def51302dfd3793f783bb3a4124df9bc5d4213083fa812eedc59de69",
+        "kicks": [],
+        "reason": "done",
+        "seconds": 17.08,
+        "sha256": {
+          "control": "7a0ed9e575ecadd080fbd5fcac8ef3697418e4b24df00a1e9f797a18e8a6a3f8",
+          "goal": "8bc1f907364432bcc54c64d8322a9f338d854e3e44df09c3ab955e287919f723",
+          "rgb": "d927c8e665b346121867278e0f7d7ff30a092f8621e650e6a6ed0e81c99aa45e",
+          "run": "cbc5cdf4184cefc24947774c8108b85ab6efe8dbae9ab253c4fe9b5571b7812d",
+          "state": "62a84115558d92decce2b7a63a0a82b4fe5d250b38ac0faca20a422893379e7b",
+          "width": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "directCompileEqualsStepped": true,
+      "maxAbsSettledQpos": 4.697066069425659e-10,
+      "native": {
+        "counts": {
+          "control": 855,
+          "goal": 20,
+          "rgb": 3,
+          "run": 28,
+          "state": 855,
+          "width": 0
+        },
+        "firstMaskBGRY": [
+          313,
+          3109,
+          231,
+          0
+        ],
+        "firstMeanRGB": [
+          159.7571,
+          159.7575,
+          162.6697
+        ],
+        "firstRGB_sha256": "f231de0442be07305352ee9df8ca31145ce18370a3b16777fa4185d43ed20df7",
+        "kicks": [],
+        "reason": "done",
+        "seconds": 17.1,
+        "sha256": {
+          "control": "a44aad358e581474fd74ed536d633bacfba017e085a3311d03bb31f83a0d4aa0",
+          "goal": "0571ea1933b5f555d673e5fdd9dd7065097195de88ddddc4e66a6e76ecf99e3b",
+          "rgb": "1d2e81c826a2794a843cdbc887dee41d17a5992a9d9cfbdc0d2ee665bef19ac3",
+          "run": "cbc5cdf4184cefc24947774c8108b85ab6efe8dbae9ab253c4fe9b5571b7812d",
+          "state": "2ecaa9e3e96c4188ba83f081ad44b8aa9ff34a037cbcabe4b7c3ac8a484c0381",
+          "width": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "nativeOnChromeInputs": {
+        "goals": 20,
+        "maxOpeningM": 0,
+        "maxPositionM": 2.7755575615628914e-17,
+        "maxRequestS": 0,
+        "maxRotationElement": 1.1102230246251565e-16,
+        "requests": 28,
+        "rgb": 3,
+        "width": 0
+      },
+      "operationCounts": {
+        "blue": 1,
+        "control": 854,
+        "four": 1,
+        "goal": 20,
+        "green": 1,
+        "judge": 854,
+        "masks": 3,
+        "physics": 854,
+        "result": 1,
+        "run": 28,
+        "see": 3,
+        "solve": 1
+      },
+      "sameArmSequence": true,
+      "seed": 500,
+      "task": "markers",
+      "verdictAgrees": true
+    }
+  ],
+  "commonInput": {
+    "goals": 403,
+    "maxOpeningM": 0,
+    "maxPositionM": 1.1102230246251565e-16,
+    "maxRequestS": 0,
+    "maxRotationElement": 9.020562075079397e-16,
+    "requests": 439,
+    "rgb": 43,
+    "width": 31
+  },
+  "commonInputPairs": 6,
+  "native": {
+    "commit": "dfa176ce4135643c7e819e3f65dc32d6b5a5418c",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.13.18"
+  },
+  "nativeScan": {
+    "earbuds": {
+      "failures": [],
+      "inclusiveSeeds": [
+        500,
+        619
+      ],
+      "total": 120,
+      "verdicts": {
+        "done": 120
+      }
+    },
+    "letters_push": {
+      "failures": [
+        593,
+        601
+      ],
+      "inclusiveSeeds": [
+        500,
+        619
+      ],
+      "total": 120,
+      "verdicts": {
+        "done": 118,
+        "out of time": 2
+      }
+    }
+  },
+  "paired": 7,
+  "policyBytes": 4999,
+  "sameVerdicts": 6,
+  "sourceSHA256": "ad331ad9cdfd486eebac4d1750e728b4f4e95a01882d512e2c15c23aea4d9f68",
+  "upstream": "https://github.com/weivwang/camera-only-arms/tree/dfa176ce4135643c7e819e3f65dc32d6b5a5418c"
+}
