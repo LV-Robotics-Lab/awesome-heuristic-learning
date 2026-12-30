@@ -2,9 +2,15 @@
 // Check the text rectangles too. CSS grids can fit even when text spills out.
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
-const {chromium}=createRequire(import.meta.url)('playwright');
+// HP_BROWSER can be a Chromium channel (e.g. chrome), webkit or firefox.
+const pw=createRequire(import.meta.url)('playwright');
+const channel=process.env.HP_BROWSER;
+const other=channel==='webkit'||channel==='firefox';
+const mobile=process.env.HP_TOUCH==='1';
 const base=process.argv[2]||'http://127.0.0.1:4214/';
-const browser=await chromium.launch({channel:process.env.HP_BROWSER||undefined,headless:true});
+const browser=other?await pw[channel].launch({headless:true}):
+  await pw.chromium.launch({channel:channel||undefined,headless:true});
+console.log(browser.browserType().name(),browser.version());
 const main=[
   [1440,900],[1280,684],[1140,704],[1024,748],[912,760],[821,730],
   [820,780],[705,734],[560,779],[430,932],[375,810],[320,600]
@@ -56,7 +62,13 @@ function bounds({fluid,short}){
     }
   }else{
     for(const row of p.querySelectorAll('.mx-tank')){
-      above(row.querySelector('.mx-head').getBoundingClientRect(),row.querySelector('canvas').getBoundingClientRect(),'jet readings');
+      const head=row.querySelector('.mx-head').getBoundingClientRect();
+      const canvas=row.querySelector('canvas').getBoundingClientRect();
+      above(head,canvas,'jet readings');
+      for(const readout of row.querySelectorAll('.mx-error,.mx-total')){
+        within(readout.getBoundingClientRect(),head,'film metric');
+        for(const child of readout.children)above(child.getBoundingClientRect(),canvas,'film text');
+      }
     }
     above(key,box('.measure'),'jet legend');
   }
@@ -64,7 +76,8 @@ function bounds({fluid,short}){
   return {failures,gap};
 }
 try{
-  const page=await browser.newPage({reducedMotion:'reduce'});
+  const page=await browser.newPage({reducedMotion:'reduce',
+    ...(mobile?{isMobile:true,hasTouch:true,deviceScaleFactor:2}:{})});
   const failed=[];
   page.on('pageerror',e=>failed.push(e.message));
   let count=0,min=Infinity;

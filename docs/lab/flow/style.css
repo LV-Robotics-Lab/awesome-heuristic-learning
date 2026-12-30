@@ -239,9 +239,12 @@
   .mx.expanded .mx-trace .listing .statement,.mx[data-fluid=film].expanded .mx-trace .listing .statement{padding-block:3px}
   .bench.mx.expanded[data-fluid=film] .stage{grid-template-rows:38px minmax(201px,1fr) 34px}
   .mx.expanded[data-fluid=film] .mx-stage{grid-template-rows:28px repeat(2,minmax(0,1fr)) 22px;padding:2px 9px 0;gap:2px}
-  .mx.expanded[data-fluid=film] .mx-tank{grid-template-rows:29px minmax(0,1fr);gap:1px}
+  /* The two label lines must fit even with WebKit's taller monospace
+     metrics. Leave the smallest landscape canvas its full drawing area. */
+  .mx.expanded[data-fluid=film] .mx-tank{grid-template-rows:clamp(29px,10dvh - 3px,34px) minmax(0,1fr);gap:1px}
   .mx.expanded[data-fluid=film] .mx-head{gap:4px}
-  .mx.expanded[data-fluid=film] .mx-error,.mx.expanded[data-fluid=film] .mx-total{gap:1px;font-size:11px}
+  .mx.expanded[data-fluid=film] :is(.mx-error,.mx-total){gap:1px;font-size:11px;line-height:13px}
+  .mx.expanded[data-fluid=film] :is(.mx-error,.mx-total) b{line-height:13px}
   .mx.expanded .film-key span:first-child:before{line-height:1}
   .mx.expanded .film-picker button,.mx.expanded .jet-seed{height:25px;padding-block:2px}
 }
