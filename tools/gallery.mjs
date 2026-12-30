@@ -11,7 +11,7 @@ const choices=[
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#cbwbt','15,000'],['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],
-  ['#kori-transport','1,024'],['#jepa3d','4,489'],['#one-miss','122.4'],['#hl3550','3,550'],['#nero','14,098'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','50,000'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['#langid','2,368'],['#commands','6,835'],
+  ['#kori-transport','1,024'],['#jepa3d','4,489'],['#one-miss','122.4'],['#hl3550','3,550'],['#nero','14,098'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['#make-it-miss','49,999'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','50,000'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['#langid','2,368'],['#commands','6,835'],
   ['#emg','56,600,000'],['#pybot','11,155'],['#classic','287,049'],['?env=acro&policy=treeyeert#classic','634,746'],['#flow','7.425'],['#tanks','0.218923'],['#envpool','2,339,427'],
   ['#go','545,534'],['?player=62-selected#go63','106,219'],['?player=63-start#go-check','100,987'],
   ['?player=62-start#go-check','120,951'],['?grip=adjusted#pen','17.6'],
@@ -94,16 +94,17 @@ try{
       for(const href of sources)assert.ok(href.startsWith('https://x.com/')||
         (id==='pybot'&&href==='https://github.com/huggingface/pybot')||
         (id==='deng'&&href===new URL((lang==='zh'?'?lang=zh':'')+'#fivedemos',base).href)||
+        (id==='deng'&&href===new URL('jepa/'+(lang==='zh'?'?lang=zh':''),base).href)||
         (id==='so101'&&href.startsWith(base)&&new URL(href).hash.startsWith('#notes-so101/')),href);
       const weng=sources.filter(h=>h.includes('/Trinkle23897/status/'));
       if(id==='pybot')assert.equal(weng.length,2);
       else quotes+=weng.length;
-      assert.equal(weng.length,['pybot','life'].includes(id)?2:1,id);
+      assert.equal(weng.length,['pybot','life','pen'].includes(id)?2:1,id);
       const prefix=lang==='zh'?'?lang=zh':'';
       assert.equal(notes,new URL(prefix+'#notes-'+id,base).href);
       if(run)assert.equal(run,new URL(prefix+'#'+id,base).href);
     }
-    assert.equal(quotes,13);
+    assert.equal(quotes,14);
     const checkbox=page.locator('.thread-toggle input');
     for(const width of [1440,820,375,320]){
       await page.setViewportSize({width,height:820});

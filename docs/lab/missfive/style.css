@@ -1,0 +1,95 @@
+.missfive.tabletop .stage-head .table-source{max-width:163px}
+.missfive.tabletop .stage-head .table-layout{min-width:94px;max-width:124px}
+.missfive.tabletop .stage-head select{min-width:0}
+.missfive.tabletop .stage-head select:disabled{opacity:.76;cursor:default}
+.missfive .stage-head .elapsed{margin-left:auto}
+.missfive .listing .statement b{min-width:4.2ch}
+.missfive .stage:has(.piper-camera[aria-expanded=true]) :is(.pool-finish,.home){visibility:hidden}
+.missfive .viewport{container:missfive / size}
+.missfive .measure{padding-inline:10px;gap:10px;justify-content:space-around}
+.missfive .measure>span{gap:6px}
+.missfive .watch output{line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.missfive .viewport .piper-camera{
+  left:9px;top:9px;width:clamp(92px,17%,126px);font-size:10.5px
+}
+.missfive .viewport .piper-camera[aria-expanded=true]{
+  width:min(94cqw,calc((100cqh - 48px) * 1.354),1042px);left:50%;
+  transform:translateX(-50%);font-size:12px
+}
+.missfive-tools{
+  position:absolute;right:9px;top:9px;display:flex;align-items:center;gap:6px;
+  max-width:calc(100% - 130px);flex-wrap:wrap;justify-content:end;pointer-events:none
+}
+.missfive .piper-camera[aria-expanded=true]+.missfive-tools{visibility:hidden}
+.missfive-tools button,.five-force{
+  background:#202a29ee;color:#f6fcf5;border:1px solid #64726e;
+  padding:6px 9px;border-radius:6px;cursor:pointer;font-size:12px;line-height:1.2;
+  white-space:nowrap;pointer-events:auto
+}
+.missfive-tools button:hover{background:#3c4946}
+.missfive-tools button[disabled]{opacity:.6}
+.missfive-tools .five-inspect{color:#bee9d9}
+.missfive-tools .five-force{pointer-events:none;cursor:auto;color:#ffd9b6;font-feature-settings:"tnum"}
+.missfive-tools .five-force.active{background:#75351b;color:white}
+.missfive-inspector{
+  background:#1b2321;color:#eef5f1;max-height:82dvh;overflow-y:auto;
+  width:min(96vw,525px);max-width:96vw;padding:0;border:1px solid #53665f;border-radius:12px;
+  font:14px/1.45 var(--sans,system-ui);font-variant-numeric:tabular-nums
+}
+.missfive-inspector::backdrop{background:#05110dbb}
+.missfive-inspector header{
+  position:sticky;top:0;background:#25302b;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:12px 16px;border-bottom:1px solid #44544c
+}
+.missfive-inspector h3,.missfive-inspector h4{margin:0;color:#f9fcf9;font-weight:550;font-size:15px}
+.missfive-inspector h4{font-size:14px;margin:15px 0 6px}
+.missfive-inspector button,.missfive-inspector input,.missfive-inspector select{
+  padding:6px 8px;color:#b6f0db;background:#1c2621;border:1px solid #4c7162;
+  border-radius:6px;font:13px/1.25 var(--sans,system-ui)
+}
+.missfive-inspector input,.missfive-inspector select{color:white}
+.missfive-inspector form{display:flex;align-items:end;gap:7px;flex-wrap:wrap}
+.missfive-inspector label{display:flex;flex-direction:column;gap:4px;color:#bcd0c8;font-size:12px}
+.missfive-inspector input{width:19ch;font-family:var(--mono);letter-spacing:-.02em}
+.missfive-inspector section{padding:12px 16px 15px}
+.missfive-inspector p{font-size:13px;color:#c8d7d1;margin:8px 0}
+.missfive-inspector details{margin:12px 0}
+.missfive-inspector summary{color:#ace5cf;cursor:pointer}
+.missfive-inspector ol{padding:0;list-style:none;max-height:250px;overflow:auto;overscroll-behavior:contain}
+.missfive-inspector li{padding:7px 0;border-bottom:1px solid #374840}
+.missfive-inspector li strong{font-size:13px;font-weight:500}
+.missfive-inspector li code{display:block;color:#ccdbd3;font:12px/1.6 var(--mono);overflow-wrap:anywhere}
+.missfive-inspector table{font:12.5px/1.5 var(--mono);width:100%;border-collapse:collapse}
+.missfive-inspector th,.missfive-inspector td{
+  padding:5px;border-bottom:1px solid #35453f;text-align:right;font-weight:400
+}
+.missfive-inspector th{font:12px var(--sans,system-ui);color:#92dcbe}
+.missfive-inspector tr>:first-child{text-align:left;padding-left:1px}
+@container stage (max-width:696px){
+  .missfive.tabletop .stage-head:has(.table-revision){
+    display:grid;grid-template-columns:1.05fr 1fr 1.04fr 1.21fr;gap:5px;padding:7px 10px
+  }
+  .missfive.tabletop .stage-head .table-source{grid-column:1/4;grid-row:1;justify-self:stretch}
+  .missfive.tabletop .stage-head .elapsed{grid-column:4;grid-row:1;justify-self:end;position:static;padding:0}
+  .missfive.tabletop .stage-head select:not(.table-source){grid-row:2}
+  .missfive.tabletop .stage-head:has(.table-revision) select{
+    width:100%;min-width:0;max-width:none;font-size:12px;padding:5px 3px
+  }
+}
+@container stage (max-width:480px){
+  .missfive .measure>span{flex-direction:column;align-items:center;gap:4px}
+  .missfive .measure b,.missfive .measure small{font-size:12px}
+  .missfive .viewport .piper-camera{width:85px;font-size:9px;top:6px;left:6px}
+  .missfive-tools{top:6px;right:6px;gap:4px;max-width:calc(100% - 108px)}
+  .missfive-tools button,.five-force{font-size:11px;padding:5px 7px}
+}
+@container stage (max-width:396px){
+  .missfive.tabletop .stage-head:has(.table-revision){gap:3px;padding:5px}
+  .missfive.tabletop .stage-head:has(.table-revision) select{font-size:10.5px;padding-inline:1px}
+  .missfive-tools button,.five-force{font-size:10px;padding-inline:5px}
+}
+@media(max-width:400px){
+  .missfive-inspector section{padding:10px}
+  .missfive-inspector input{font-size:12px}
+  .missfive-inspector td,.missfive-inspector th{font-size:11px;padding:4px 2px}
+}

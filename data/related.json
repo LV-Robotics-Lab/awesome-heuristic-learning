@@ -544,5 +544,57 @@
         "v2 用 AdamW 拟合分类头。仅凭整数推理代码无法推断权重是怎样得到的。"
       ]
     }
+  },
+  {
+    "id": "traffic60",
+    "category": "algorithms",
+    "name": [
+      "Traffic lights in 60 bytes",
+      "60 字节红绿灯"
+    ],
+    "author": "Mingshuo Cai",
+    "year": 2026,
+    "summary": [
+      "A traffic rule cut waiting by 19.2% against the initial rule. Against a tuned timer it saved 65 seconds across 1,410 cars.",
+      "与最初的规则相比，等待时间减少了 19.2%。和调好参数的定时器相比，1,410 辆车总共只节省 65 秒。"
+    ],
+    "links": {
+      "X": "https://x.com/MingshuoCai/status/2137474439961079872"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The post reports successive tests but gives too little detail to reconstruct the rule or attribute its revisions.",
+        "原帖报告多轮测试，缺少足够信息还原规则及其修改过程。"
+      ]
+    }
+  },
+  {
+    "id": "tiny-sleep",
+    "category": "recognition",
+    "name": [
+      "Tiny Sleep · B_F",
+      "Tiny Sleep · B_F"
+    ],
+    "author": "Cortexa AI",
+    "year": 2026,
+    "summary": [
+      "A 522-byte model combines wrist motion and heart rate with Viterbi decoding to label four sleep stages minute by minute.",
+      "模型用 522 字节参数，结合手腕运动、心率和维特比解码，按分钟预测四种睡眠阶段。"
+    ],
+    "links": {
+      "Code": "https://github.com/Cortexa-AI/tiny-sleep",
+      "Model": "https://github.com/Cortexa-AI/tiny-sleep/blob/fc6ac34d8ba605f3a2369f253844b9adb7b1231c/models/B_F.bin",
+      "Method": "https://github.com/Cortexa-AI/tiny-sleep/blob/fc6ac34d8ba605f3a2369f253844b9adb7b1231c/python/tiny_sleep/models.py",
+      "Card": "https://github.com/Cortexa-AI/tiny-sleep/blob/fc6ac34d8ba605f3a2369f253844b9adb7b1231c/MODEL_CARD.md",
+      "X": "https://x.com/billyma128/status/2137993077625389355"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The authors ran 91 explorations on the same cohort. The symbolic B_F model scored κ = 0.492 in five folds grouped by participant across 31 people. Neural variants in the repository use a different model family.",
+        "作者在同一批数据上进行了 91 次探索。符号模型 B_F 在 31 人按受试者分组的五折评测中达到 κ = 0.492。仓库也另有神经网络模型。"
+      ]
+    }
   }
 ]

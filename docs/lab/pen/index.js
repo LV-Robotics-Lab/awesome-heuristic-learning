@@ -31,7 +31,7 @@ const cycle = [
   'chars = packed[p::8]',
   'u = [(ord(c)+26)%226 - 127 for c in chars]',
   'ctrl[::2] = array(u) * 0.014',
-  'for _ in range(4): step_with_friction()',
+  'step_with_friction(max_steps=4)',
 ];
 
 // A failed external source request should never block the physics simulation.

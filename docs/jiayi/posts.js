@@ -3,7 +3,8 @@ window.postLinks = {
   "pen": {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree",
     "X": "https://x.com/Trinkle23897/status/2137789994047852852",
-    "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271"
+    "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271",
+    "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609"
   },
   "ball": {
     "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
@@ -131,6 +132,10 @@ window.postLinks = {
     "X": "https://x.com/Luckystrik59211/status/2137864788151808078",
     "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
     "Task video": "https://x.com/DavidSunok47/status/2135715950850867289"
+  },
+  "turntable-letters": {
+    "X": "https://x.com/ziang_cao/status/2137888749824639213",
+    "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998"
   },
   "life": {
     "Code": "https://github.com/Open-SSI/life.zip",

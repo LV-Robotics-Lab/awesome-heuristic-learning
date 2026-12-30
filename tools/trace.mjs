@@ -162,6 +162,7 @@ try{
     await q('.exec-list li button').nth(7).click();
     assert.equal(await q('.listing .picked .current').textContent(),visits[0][2]);
     assert.match(await q('.exec-path').textContent(),/rate\(a\)/);
+    assert.match(await q('.watch span').textContent(),/^画面停在第 \d+ 行$/);
     await step();
     assert.equal(await q('.exec-bar').getAttribute('data-cycle'),'2');
     await check('#flow',8,/basin.solve › this.env.run/,/basin.score/);

@@ -29,6 +29,7 @@ window.labCases = {
   'jepa-hl':['PiPER','PiPER','JEPA-HL','4,856 B','physics'],
   'kori-five':['PiPER','PiPER','11M-ACT','5,035 B','physics'],
   'one-miss':['Learn from a miss','从失投中学习','Franka Panda','100 Hz','physics'],
+  'make-it-miss':['Five RGB tasks','RGB 五项','Misakago','4,050 B','physics'],
   letters1746:['JEPA letters','JEPA 拼字','Ken Wu','1,746 B','physics'],
   'demoparty':['YAM','双臂','DemoParty','26,071 B','physics'],
   'myjepa':['MyJEPA','MyJEPA','Haochen Zhao','4,335 B','physics'],

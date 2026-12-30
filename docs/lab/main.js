@@ -13,22 +13,23 @@ import {settings as fetchOptions,controls as fetchControls} from './fetch/contro
 import {settings as podsOptions,controls as podsControls} from './pods499/controls.js';
 import {settings as gainOptions,controls as gainControls} from './gain/controls.js';
 import {settings as koriOptions,controls as koriControls} from './kori/controls.js';
+import {settings as missfiveOptions,controls as missfiveControls} from './missfive/controls.js';
 import {settings as lettersOptions,controls as lettersControls} from './letters/controls.js';
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js?v=cube1';
-import {attachChecks} from './checks.js?v=throw2';
+import {attachChecks} from './checks.js?v=shove';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=throw2';
+import {tables,visibleTables,tableParams} from './tables.js?v=shove';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=throw2';
+import {sceneMenu} from './envpool/controls.js?v=shove';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=throw2';
-import {tracePanel} from './trace-panel.js?v=throw2';
-import {annotations} from './inspect.js?v=throw2';
+import {Runner} from './runner.js?v=shove';
+import {tracePanel} from './trace-panel.js?v=shove';
+import {annotations} from './inspect.js?v=shove';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -92,6 +93,7 @@ const tableMenus={
   gain:[gainOptions,gainControls],
   kori:[koriOptions,koriControls],
   throw:[throwOptions,throwControls],
+  missfive:[missfiveOptions,missfiveControls],
   letters:[lettersOptions,lettersControls],
   demoparty:[yamOptions,yamControls],
   myjepa:[myOptions,myControls],
@@ -258,7 +260,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v='+(id==='imagenet'?'stream':'views')).then(async ({mount})=>{
+    import('./'+id+'/index.js?v='+(id==='imagenet'?'mirror':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -292,7 +294,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=throw2').then(({mount})=>{
+    import('./go63/index.js?v=shove').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -542,7 +544,9 @@ function choose(id,scroll=false,restore=null){
     if(mode!=='raw')explainCode(state,mode==='guide',selected,visit);
     text(q('.elapsed'),state.time);
     drive?.paint(state);
-    text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
+    const inspecting=mode==='trace'&&selected>=0&&(selected!==state.line||(visit&&visit!==state.trace.ops.at(-1)));
+    const lineLabel=inspecting?tr('Scene at line ','画面停在第 '):tr('Line ','第 ');
+    text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):lineLabel+(state.line+1)+tr('',' 行'));
     text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='g1walk'||!!tables[id]||id==='envpool'||id==='backflip'||id==='ant'?'Python':''):''):state.values[state.line]||'');
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
@@ -639,8 +643,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=throw2');
-      worker=new Worker(new URL('./worker.js?v=throw2',import.meta.url),{type:'module'});
+      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=shove');
+      worker=new Worker(new URL('./worker.js?v=shove',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -676,7 +680,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=throw2');
+      const mod=await import('./'+moduleName+'/index.js?v=shove');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,

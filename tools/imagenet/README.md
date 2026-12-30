@@ -100,6 +100,7 @@ node tools/imagenet/check.mjs "$work/v2-head.tar" "$work/browser.csv" http://127
 cmp tools/imagenet/browser.csv "$work/browser.csv"
 node tools/imagenet/gallery.mjs "$work/v2-head.tar" http://127.0.0.1:4214/
 node tools/imagenet/stages.mjs http://127.0.0.1:4214/
+node tools/imagenet/probe-preview.mjs docs/lab/imagenet/preview.js docs/lab/imagenet/photo.wasm "$src/6.3/model/data.pt"
 node tools/imagenet/streaming.mjs "$work/v2-head.tar" "$src/6.3/model/data.pt" http://127.0.0.1:4214/
 kill "$server"
 ```

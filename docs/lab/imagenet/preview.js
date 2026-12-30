@@ -9,7 +9,7 @@ function surface(width,height,rgba){
 const fmt=n=>n.toLocaleString('en-US');
 export function display(canvas,readout,t,onPattern){
   const ctx=canvas.getContext('2d');
-  let crop,mode='photo',pointer,edge,firstEdge,map,inProgress,firstMap,point;
+  let crop,mode='photo',pointer,edge,firstEdge,map,inProgress,firstMap,point,paintPatch;
   function showPhoto(mirror=false){
     ctx.save();
     if(mirror){ctx.translate(crop.width,0);ctx.scale(-1,1)}
@@ -47,12 +47,14 @@ export function display(canvas,readout,t,onPattern){
       ctx.strokeStyle=side?'#96e5cf':'#ffc386';ctx.lineWidth=2;
       ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
     }
-    const k=pointer==null?point:Math.min(pointer,stop-1);
+    if(pointer!=null)pointer=Math.min(pointer,stop-1);
+    const k=pointer??point;
     const c=k%cols,r=Math.floor(k/cols);
     const x=ox+c*step,y=oy+r*step;
     ctx.lineWidth=5;ctx.strokeStyle='#102424';ctx.strokeRect(x,y,4*step,4*step);
     ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.strokeRect(x,y,4*step,4*step);
     ctx.restore();
+    paintPatch?.({x,y,step},side);
     onPattern(map.id[2*k+1]);
     readout.textContent=t('Pattern ','模式 ')+map.id[2*k+1]+' · '+
       (100*map.conf[2*k]).toFixed(1)+'%'+(pointer==null?'':' · ('+c+','+r+')');
@@ -81,8 +83,9 @@ export function display(canvas,readout,t,onPattern){
     render();
   };
   return {
+    setPatchPainter(fn){paintPatch=fn},
     clear(){
-      crop=edge=firstEdge=map=inProgress=firstMap=pointer=point=null;
+      paintPatch=crop=edge=firstEdge=map=inProgress=firstMap=pointer=point=null;
       mode='photo';canvas.tabIndex=-1;
       ctx.clearRect(0,0,canvas.width,canvas.height);
       readout.textContent='';
@@ -126,17 +129,13 @@ export function display(canvas,readout,t,onPattern){
       const center=(Math.floor(mid/width)*width)+Math.floor(width/2);
       point=center>=start&&center<stop?center:mid;
       pointer=null;
-      const step=map.step;
-      return {col:point%width,row:Math.floor(point/width),step,
-        word:map.id[point*2+1],conf:map.conf[point*2],
-        x:(crop.width-(width+3)*step)/2+(point%width)*step,
-        y:(crop.height-(height+3)*step)/2+Math.floor(point/width)*step};
     },
     show(which,auto=false){
       mode=which;
       if(!auto){
         if(mode==='edge'&&firstEdge)edge=firstEdge;
-        if(mode==='map'&&firstMap){
+        // While inspecting a live batch, keep its scale and mirror pass.
+        if(mode==='map'&&firstMap&&!paintPatch){
           map=firstMap;pointer=null;
           point=Math.min(map.stop-1,Math.floor(map.height/2)*map.width+Math.floor(map.width/2));
         }
@@ -169,6 +168,7 @@ export function pipeline(root,t,photo,layer){
     });
   }
   function clear(){
+    photo.setPatchPainter(null);
     fields=[];colors=null;live.hidden=false;ranks.hidden=truth.hidden=true;
     title.textContent=number.textContent=text.textContent=caption.textContent='';
     ctx.clearRect(0,0,w,h);phase(-1);delete root.dataset.stage;delete root.dataset.pending;
@@ -259,6 +259,7 @@ export function pipeline(root,t,photo,layer){
   }
   function draw(e){
     delete root.dataset.pending;
+    photo.setPatchPainter(e.line===5?patch:null);
     root.dataset.stage=e.line;
     live.hidden=e.line>=8;
     if(e.line<8)ranks.hidden=truth.hidden=true;
@@ -287,8 +288,8 @@ export function pipeline(root,t,photo,layer){
           e.side?'2 / 2':'1 / 2',fmt(e.total)+t(' patches',' 个图块'),
           t('Each patch votes across 992 learned patterns.','每个图块给 992 个已学习模式分配权重。'));break;
       case 5:{
-        const p=photo.accumulate(e);
-        patch(p,e.side);layer('map',true);phase(2,(e.side+e.done/e.total)/2);
+        photo.accumulate(e);
+        layer('map',true);phase(2,(e.side+e.done/e.total)/2);
         brief(e.side?t('Mirrored patch','镜像图块'):t('Original patch','原始图块'),
           fmt(e.done),'/ '+fmt(e.total)+' · '+e.n+' px',
           t('The inset enlarges the outlined 4 × 4 cells.','小图放大了白框里的 4 × 4 个格子。'));break;

@@ -32,8 +32,8 @@ export function guide(id, lines, t) {
           'ord 取字符的数值编码。平移和取余把它们解码为 22 个带符号的整数 u。'),
         t('Each unit of u represents 0.014 radians. ctrl[::2] writes these target angles to the even actuator slots. Actual angles depend on contact and dynamics.',
           'u 的每个单位代表 0.014 弧度。ctrl[::2] 将目标角写入偶数编号的控制通道。实际关节角还取决于接触和动力学。'),
-        t('MuJoCo advances four 5 ms steps, updating friction from joint speed. The simulator tracks turns and drops for scoring. The hand never reads those scores.',
-          'MuJoCo 连续推进四个 5 毫秒物理步，按关节速度更新摩擦。仿真器统计圈数和掉笔，策略不读取评分。')
+        t('MuJoCo takes up to four 5 ms steps, updating friction from joint speed. A drop or a simulation warning stops the loop early. The hand never reads the score.',
+          'MuJoCo 最多推进四个 5 毫秒物理步，按关节速度更新摩擦。笔落地或仿真出现警告时提前结束。策略不读取评分。')
       ]);
   }
   if(id==='ball')return pack(t('A clock drives 21 joints','用时钟驱动 21 个关节'),

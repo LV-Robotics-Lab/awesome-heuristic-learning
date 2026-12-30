@@ -88,6 +88,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('Chrome matched 2,459 of 2,460 native verdicts. Letters passed on strong start 59 in Chrome and stopped early in native MuJoCo. The program reads simulator poses.',
       'Chrome 与原生仿真有 2,459 / 2,460 次判定一致。字母强扰动第 59 个开局在 Chrome 中通过，原生仿真提前终止。程序直接读取仿真位姿。'),
     'kori/README.md','kori/browser.json');
+  if(id==='make-it-miss')return row('Misakago · Make It Miss · MuJoCo 4.2.0',
+    t('The archive has 49,999 passes in 50,000 trials. The live trace matched the original synchronous browser loop in 66 checks, including images and 1,968 moves.',
+      '作者归档中有 49,999 / 50,000 次通过。逐步版与原始同步浏览器程序的 66 组对照全部匹配，包含 RGB 图像和 1,968 条动作指令。'),
+    t('Each browser renderer agreed with native MuJoCo on 32 of 33 verdicts. Trial 1372 failed natively and passed in both browser runs. In a separate sample of 100 seeds per task, both simulations passed all 500.',
+      '两种浏览器渲染方式各有 32 / 33 组与原生 MuJoCo 判定相同。第 1372 次原生失败，浏览器都通过。另按任务各抽 100 个开局，两边仿真均通过全部 500 例。'),
+    'missfive/README.md','missfive/results.csv');
   if(id==='letters1746')return row('Ken Wu · Foreloop · MuJoCo 4.1.0',
     t('Chrome, native Python and Ken Wu’s records agreed on all 32 selected strict and fine verdicts. The checks span ten modes and every published miss. On identical images and prior commands, all 358,400 targets matched bit for bit.',
       '共 32 次对照，覆盖十种模式及作者全部失败样本。Chrome、原生 Python 和作者记录的严格与精细判定逐次一致。给定相同图像和上次指令，358,400 个目标值逐位相同。'),

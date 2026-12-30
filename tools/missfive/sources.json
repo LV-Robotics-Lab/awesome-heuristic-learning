@@ -1,0 +1,21 @@
+{
+  "LICENSE": "295cdb4364b782931c914f5ca8c47fac87c732fa7e448b788a47aa5b25728212",
+  "NOTICE": "a3c968f1357f36493b535626a834f9f74c3d8d170d53648842dde7947667b17d",
+  "five/bench.py": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+  "five/cube.py": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+  "five/earbuds.py": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+  "five/history/01_once.py": "a6f8ad5efabe705b64cd240a40ee1c1603abc2bfe49236e164bb3f78977664b7",
+  "five/history/02_rescan.py": "ab6cb9356e80eb2241c9b675093109f5841c1ac1cf22c52638d720f0375b64e8",
+  "five/isolated.py": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+  "five/letters.py": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+  "five/pens.py": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+  "five/policy.py": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+  "five/robot.py": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+  "src/five/live/adapter.py": "3274dcf28718c57b001d067e3ef17efc30b86b561950b8942ece243da7b38dc2",
+  "src/five/live/cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+  "src/five/live/five.worker.ts": "8ff28b2c332af058c6904b9573437fcc4ebe2ef817eaf49800aa5eaf49941452",
+  "src/five/live/index.ts": "42ca63b3bb90e1cf1eed0493c5a53a37d5e8776d18e536c287a5e49fd9962fdc",
+  "src/five/live/measure.ts": "bac04e7b650058d5ed367974a3446bb63bfce860ec335aa4f57e14318760a362",
+  "src/five/live/sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982",
+  "src/five/live/trace.ts": "ed88cac02cfab6fde1f20a2aabb6df716fb7234880199f6f1c6c02cb40186fc9"
+}

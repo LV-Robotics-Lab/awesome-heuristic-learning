@@ -1,7 +1,7 @@
 import {tracePanel} from '../trace-panel.js';
 import {source,lines,bytes,dictionaryBytes} from './engine.js?v=stream';
 import {decode,digest,rectangle} from './image.js?v=views';
-import {display,pipeline} from './preview.js?v=stream';
+import {display,pipeline} from './preview.js?v=mirror';
 import {CallLog,invoke} from '../calls.js';
 import {weights} from './weights.js';
 

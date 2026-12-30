@@ -17,7 +17,8 @@
       "Method": "https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree",
       "Task": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/prompts/unitree/TASK.md",
       "X": "https://x.com/Trinkle23897/status/2137789994047852852",
-      "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271"
+      "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271",
+      "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609"
     },
     "cover": "pen",
     "size": "365 B",
@@ -3759,6 +3760,356 @@
       "why": [
         "The position error of a missed throw changes the next prediction.",
         "用漏投的位置误差修改下一次落点预测。"
+      ]
+    }
+  },
+  {
+    "id": "pen-smoothing",
+    "category": "discovery",
+    "name": [
+      "Smoothing the eight pen poses",
+      "转笔手势平滑测试"
+    ],
+    "author": "Christopher Bryan",
+    "year": 2026,
+    "summary": [
+      "With an artificial 1.0 N·m limit per actuator, smoothing four frames raised the pass count from 9 to 57 on 64 fresh drops.",
+      "给每个执行器人为施加 1.0 N·m 上限后，四帧平滑将 64 次新落笔中的通过数从 9 次提高到 57 次。"
+    ],
+    "links": {
+      "Report": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md",
+      "Code": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation",
+      "Protocol": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/confirm_force_protocol.json",
+      "Evaluator": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/run.py"
+    },
+    "detail": [
+      "All three policies face the same drops. The baseline jumps directly between poses. A second program eases into each target without looking again. A third uses feedback to correct timing and passed 50 of the 64 trials. The cap changes the test, so these scores apply only to the limited hand.",
+      "三种程序使用相同的开局。原版直接切换手势，第二种在手势间插值，无须再次观测。第三种根据反馈修正节拍，通过 50 次。限力改变了评测条件，不能直接和原始手的成功率比较。"
+    ],
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md",
+      "why": [
+        "This experiment changes the hand and compares existing controller variants on matched starts.",
+        "此处改变手的力矩上限，在相同开局下对比控制器变体。"
+      ]
+    }
+  },
+  {
+    "id": "elf3",
+    "category": "control",
+    "name": [
+      "ELF3 walking",
+      "ELF3 行走"
+    ],
+    "author": "MineSunshineone",
+    "year": 2026,
+    "summary": [
+      "A 43 kg humanoid uses inertial and joint readings to estimate its velocity, shift weight and choose where to step.",
+      "一台 43 公斤的人形机器人从惯性与关节读数估计速度和双脚承重，实时调整落脚点。"
+    ],
+    "links": {
+      "Code": "https://github.com/MineSunshineone/elf3-heuristic-learning",
+      "Policy": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/magic.py",
+      "Source": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/policy/heuristic_walk.py",
+      "Results": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/reports/scorecard.json"
+    },
+    "detail": [
+      "After each fall the developer inspected the sensor traces, edited the rules and reran the same seeds. The full program passed 12 of 12 basic starts, 33 of 48 randomized starts, 27 of 48 independent flat trials and 24 of 48 trials including slopes. An older hardware clip shows a person helping the robot.",
+      "每次跌倒后开发者回看传感器记录、修改公式，再以相同种子重跑。完整程序在基础平地通过 12/12，随机平地 33/48，独立平地验证 27/48，含坡度扰动 24/48。早期实机录像中有人扶着机器人。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/MineSunshineone/elf3-heuristic-learning",
+      "why": [
+        "The author describes this as heuristic learning and distinguishes the full feedback controller from a short steady walking formula.",
+        "作者使用了启发式学习这个名称，并且区分了完整反馈控制器和匀速步态简式。"
+      ]
+    }
+  },
+  {
+    "id": "rulerua",
+    "category": "control",
+    "name": [
+      "RuleRUA",
+      "RuleRUA"
+    ],
+    "author": "Weimin Wu",
+    "year": 2026,
+    "summary": [
+      "A Panda arm uses color and depth to pick up a parcel and press two controls in RUABench.",
+      "在 RUABench 中，Panda 机械臂借助颜色和深度信息抓取包裹、探测按钮。"
+    ],
+    "links": {
+      "Code": "https://github.com/WeiminWu2000/RUA-Rule",
+      "Report": "https://github.com/WeiminWu2000/RUA-Rule/blob/43c4edcedcba06729926c448d9ddf9ee2ff8bf6d/REPORT.md",
+      "Policy": "https://github.com/WeiminWu2000/RUA-Rule/blob/43c4edcedcba06729926c448d9ddf9ee2ff8bf6d/rulerua/controller.py",
+      "X": "https://x.com/WeiminWu1199089/status/2137887197185413450"
+    },
+    "detail": [
+      "The first revision lost the parcel at the rim and had no action for pressing. Shorter moves and grip recovery improved the first score from 50 to 100. Adding a press raised the second from 0 to 100. Each pair comes from a single development start at 1× speed.",
+      "早期版本在边沿松开包裹，也没有按压动作。缩短移动距离并修正抓取恢复逻辑后，取件从 50 分升到 100 分。新增按压动作后，探测按钮从 0 分升到 100 分。每项只比较了同一个开发开局，仿真为 1 倍速。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/WeiminWu2000/RUA-Rule",
+      "why": [
+        "The repository describes RuleRUA as heuristic learning. The report connects two failures to specific code changes.",
+        "仓库用启发式学习描述 RuleRUA。报告将两次失败与具体修改对应起来。"
+      ]
+    }
+  },
+  {
+    "id": "allen-jepa",
+    "category": "control",
+    "name": [
+      "Code Solve JEPA",
+      "Code Solve JEPA"
+    ],
+    "author": "allen-yi-95",
+    "year": 2026,
+    "summary": [
+      "Five MuJoCo controllers use camera images and robot encoders to decide what to do next.",
+      "五个 MuJoCo 控制器从相机图像和机器人编码器读数决定下一步动作。"
+    ],
+    "links": {
+      "Code": "https://github.com/allen-yi-95/code-solve-jepa",
+      "Runs": "https://github.com/allen-yi-95/code-solve-jepa/blob/7dd10adba8be65619b4b8ea1572ec8b7e526697e/examples/films.json",
+      "Policy": "https://github.com/allen-yi-95/code-solve-jepa/blob/7dd10adba8be65619b4b8ea1572ec8b7e526697e/policies/earbud/policy.py",
+      "Simulator": "https://github.com/allen-yi-95/code-solve-jepa/blob/7dd10adba8be65619b4b8ea1572ec8b7e526697e/sim/original.py",
+      "Use terms": "https://github.com/allen-yi-95/code-solve-jepa/blob/7dd10adba8be65619b4b8ea1572ec8b7e526697e/NOTICE.md"
+    },
+    "detail": [
+      "Each recording links a particular policy and initial state to its observations, actions and score. The author selected five passing development cases. Those five cases cannot estimate performance on unseen starts.",
+      "每段录像都可追溯到对应的策略、初态、观测、动作和得分。作者选出了五个通过的开发案例，仅凭它们无法估计新开局的通过率。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/allen-yi-95/code-solve-jepa",
+      "why": [
+        "The release documents the inputs and commands for each example. The files leave the program revision process open.",
+        "公开文件可核对每个例子的输入和指令，程序的迭代过程还不明确。"
+      ]
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "aloha-fold",
+    "category": "control",
+    "name": [
+      "ALOHA folds and packs a shirt",
+      "ALOHA 折衣装盒"
+    ],
+    "author": "ZhongYeah1",
+    "year": 2026,
+    "summary": [
+      "A pair of arms adjusts recorded human motions to the shirt, folds it into a box and shuts the magnetic lid.",
+      "双臂按衣服的位置修正示范动作，折叠衣服、装盒，再合上磁吸盖。"
+    ],
+    "links": {
+      "Code": "https://github.com/ZhongYeah1/aloha-fold-and-box",
+      "Policy": "https://github.com/ZhongYeah1/aloha-fold-and-box/blob/23acdc1c4120ae7efa89e793f930191218867ad8/policy.py",
+      "Vision": "https://github.com/ZhongYeah1/aloha-fold-and-box/blob/23acdc1c4120ae7efa89e793f930191218867ad8/see.py",
+      "Motions": "https://github.com/ZhongYeah1/aloha-fold-and-box/blob/23acdc1c4120ae7efa89e793f930191218867ad8/skills.npz"
+    },
+    "detail": [
+      "An overhead camera locates the objects. The program checks gripper load for cloth, rechecks the table after each step and repeats failed motions. The recorded skills and camera calibration are part of the setup.",
+      "俯视相机定位物体，程序根据夹爪负载判断是否抓住布料。每一步后重新观察桌面，必要时重试。系统还需要录制的技能和相机标定。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/ZhongYeah1/aloha-fold-and-box",
+      "why": [
+        "The code documents how it adapts demonstrations at runtime. There is no documented test loop for a coding agent fitting the motions.",
+        "代码公开了执行时怎样调整示范，没有足够记录表明编程智能体是如何根据评测拟合这些动作的。"
+      ]
+    }
+  },
+  {
+    "id": "scope-repair",
+    "category": "control",
+    "name": [
+      "SCOPE",
+      "SCOPE"
+    ],
+    "author": "VDIGPKU",
+    "year": 2026,
+    "summary": [
+      "A vision-language model repairs robot programs where execution first stops making progress, then checks the edits against earlier successes.",
+      "视觉语言模型找到机器人操作首次受阻的位置，修改程序，再用过去成功的执行记录检查改动。"
+    ],
+    "links": {
+      "Code": "https://github.com/VDIGPKU/SCOPE",
+      "Search": "https://github.com/VDIGPKU/SCOPE/blob/1439d1a6c71e9a1a58be1ed2f79297f7eb175973/scope/sim/cap/scope/search.py",
+      "Repair": "https://github.com/VDIGPKU/SCOPE/blob/1439d1a6c71e9a1a58be1ed2f79297f7eb175973/scope/sim/cap/scope/repair.py"
+    },
+    "detail": [
+      "The search records calls to perception and action APIs. Replaying saved responses can catch a regression without moving a robot. A physical trial is still needed when an edit would change what the sensors see.",
+      "搜索记录感知和动作接口的调用。重放已有返回值可在机器人不动时发现回归问题。如果修改会改变传感器将看到的内容，仍须实测。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/VDIGPKU/SCOPE",
+      "why": [
+        "The search and repair code uses execution evidence. A pretrained model proposes the edits and perception APIs remain in the loop.",
+        "搜索和修复代码使用执行反馈。预训练模型提出改动，运行时还会调用感知接口。"
+      ]
+    }
+  },
+  {
+    "id": "feng-racing",
+    "category": "control",
+    "name": [
+      "Drone racing in 117 lines",
+      "117 行无人机竞速"
+    ],
+    "author": "@FengChe17411381",
+    "year": 2026,
+    "summary": [
+      "A 7 KB program maps flight state to four motor throttles. Its author reports 97 finishes on 100 unseen simulated tracks.",
+      "7 KB 程序将飞行状态映射为四个电机的油门。作者报告在 100 条未见仿真赛道上完赛 97 次。"
+    ],
+    "links": {
+      "X": "https://x.com/FengChe17411381/status/2138068711852454267"
+    },
+    "detail": [
+      "The author links the idea to Weng’s work and reports a peak speed above 70 km/h. The clip shows racing in simulation. It gives no source or test seeds for repeating the runs.",
+      "作者说明灵感来自翁家翌的工作，报告峰值时速超过 70 公里。原帖展示仿真竞速，没有附可复跑的程序和测试种子。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/FengChe17411381/status/2138068711852454267",
+      "why": [
+        "The author explicitly credits heuristic learning. The test details come from the post.",
+        "作者明确说明受到启发式学习的启发，测试条件来自原帖。"
+      ]
+    },
+    "size": "7 KB"
+  },
+  {
+    "id": "turntable-letters",
+    "category": "control",
+    "name": [
+      "JEPA letters on turntables",
+      "转盘上的 JEPA 字母"
+    ],
+    "author": "Ziang Cao",
+    "year": 2026,
+    "summary": [
+      "Two turntables reverse while the robot reaches for moving letters. Changing the letter shapes left the fingers closing on empty space.",
+      "机器人伸手抓字母时，两个转盘突然反转。字形一变，原本的落指点变成了空隙。"
+    ],
+    "links": {
+      "X": "https://x.com/ziang_cao/status/2137888749824639213",
+      "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998"
+    },
+    "detail": [
+      "The author supplied the failure logs and the shapes of the strokes, then allowed a coding agent to edit a single function. The revised controller completed 19 of 20 development scenarios and 17 of 20 fresh ones.",
+      "作者把失败记录和笔画几何信息交给编程智能体，限定它只能改一个函数。新版控制器在 20 个开发场景中完成 19 个，在 20 个新场景中完成 17 个。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://x.com/ziang_cao/status/2137888749824639213",
+      "why": [
+        "An execution failure led to an edit that the author tested again on fresh scenarios.",
+        "智能体根据抓空的具体记录修改程序，作者随后用新场景复测。"
+      ]
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "flight-lab",
+    "category": "control",
+    "name": [
+      "Flying robots in C++",
+      "C++ 飞行机器人"
+    ],
+    "author": "xinjiu612",
+    "year": 2026,
+    "summary": [
+      "Fly through gates, evade obstacles, track a moving target or explore a map in four browser simulations.",
+      "在作者的四种浏览器仿真里穿越门框、绕开障碍、追踪移动目标或探索地图。"
+    ],
+    "links": {
+      "Article": "https://xinjiu612.github.io/hl-flying-robotics-web/",
+      "Code": "https://github.com/xinjiu612/hl-flying-robotics-web",
+      "Playground": "https://xinjiu612.github.io/hl-flying-robotics-web/#playground?task=2",
+      "Racing": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/wasm_src/racing.cpp"
+    },
+    "detail": [
+      "A coding agent begins with a hover controller. It compiles each revision, inspects flights on public tests and repeats. The author then freezes the program for separate tests. In the flight lab a worker runs the C++ simulators and controllers locally in WebAssembly.",
+      "编程智能体从悬停程序出发，反复编译、试飞并检查公开测试。作者再冻结程序，单独评测。原站用 WebAssembly 在浏览器内执行 C++ 仿真器和控制器。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://xinjiu612.github.io/hl-flying-robotics-web/",
+      "why": [
+        "The article describes how feedback during development changed the deployed code and distinguishes public from sealed tests.",
+        "原文说明程序如何因试飞反馈而改动，并区分开发测试和封存评测。"
+      ]
+    }
+  },
+  {
+    "id": "few-shot-image",
+    "category": "recognition",
+    "name": [
+      "Few-shot ImageNet",
+      "少样本 ImageNet"
+    ],
+    "author": "dangxingyu",
+    "year": 2026,
+    "summary": [
+      "Four agents tested image features on a restricted split. Their classifier reached 22.8% top-1 with five images per class and 50.6% with fifty.",
+      "四个智能体在受限数据划分上测试图像特征。每类用五张图时，首选准确率为 22.8%，用五十张时为 50.6%。"
+    ],
+    "links": {
+      "Code": "https://github.com/dangxingyu/few-shot-imagenet",
+      "Article": "https://dangxingyu.github.io/blog/few-shot-imagenet.html",
+      "Classifier": "https://github.com/dangxingyu/few-shot-imagenet/blob/9c879525f0146afd19c1cf263f4acdb5583cca40/handwritten.py",
+      "Prompt": "https://github.com/dangxingyu/few-shot-imagenet/blob/9c879525f0146afd19c1cf263f4acdb5583cca40/prompts/handwritten.md",
+      "Results": "https://github.com/dangxingyu/few-shot-imagenet/blob/9c879525f0146afd19c1cf263f4acdb5583cca40/results/scores.json"
+    },
+    "detail": [
+      "For each budget the program builds its patch dictionary and fits the final classifier using only the supplied examples. The study trains ResNets on the same split. All versions distinguish 1,000 classes.",
+      "每种样本预算下，程序只用给定图像建立局部图块词典并拟合分类器。作者用同样的数据划分训练 ResNet 进行对照，所有版本都区分 1,000 个类别。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/dangxingyu/few-shot-imagenet/blob/9c879525f0146afd19c1cf263f4acdb5583cca40/prompts/handwritten.md",
+      "why": [
+        "The public prompt asks the agents to report each change and score, share failures and combine their strongest revisions.",
+        "公开提示词要求智能体记录修改和得分，分享失败经验并合并有效改动。"
+      ]
+    }
+  },
+  {
+    "id": "cue-conflict",
+    "category": "discovery",
+    "name": [
+      "Cat or elephant?",
+      "猫还是大象？"
+    ],
+    "author": "ChannelMinusOne",
+    "year": 2026,
+    "summary": [
+      "When texture and shape disagree, which one guides Jiayi Weng’s ImageNet program? On 1,200 conflicting pictures it followed texture 648 times and shape 114 times.",
+      "当纹理与轮廓矛盾时，翁家翌的 ImageNet 程序相信哪一个？在 1,200 张冲突图上，它选了 648 次纹理，114 次轮廓。"
+    ],
+    "links": {
+      "Code": "https://github.com/ChannelMinusOne/cat-or-elephant",
+      "Evaluator": "https://github.com/ChannelMinusOne/cat-or-elephant/blob/37ca8a4dde55249c9981d7dbb22888268814576a/look.py",
+      "Images": "https://github.com/rgeirhos/texture-vs-shape"
+    },
+    "detail": [
+      "The other 438 predictions matched neither. The reported 85% uses the 762 predictions that agreed with one cue. The study also excluded 80 pictures in which both cues agreed.",
+      "另有 438 次两个都没选。原文的 85% 只以选中任一线索的 762 次为分母。还有 80 张图的两种线索相同，未计入这次比较。"
+    ],
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://github.com/ChannelMinusOne/cat-or-elephant",
+      "why": [
+        "This tests a released classifier on a different set of images. No new rule was learned in the test.",
+        "用新的一组图片测试已发布的分类器，评测中不再学习新规则。"
       ]
     }
   }

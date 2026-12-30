@@ -2041,5 +2041,96 @@
       "url": "https://raw.githubusercontent.com/Misakago/make-it-miss/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/public/five/film.mp4",
       "source": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/public/five/film.mp4"
     }
+  ],
+  "elf3": [
+    {
+      "label": [
+        "Walking and push recovery in MuJoCo",
+        "MuJoCo 行走与受推恢复"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/MineSunshineone/elf3-heuristic-learning/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/media/simulation.mp4",
+      "source": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/media/simulation.mp4"
+    },
+    {
+      "label": [
+        "Earlier hardware trial with human support",
+        "早期实机试验，有人扶持"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/MineSunshineone/elf3-heuristic-learning/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/media/hardware.mp4",
+      "source": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/media/hardware.mp4"
+    }
+  ],
+  "rulerua": [
+    {
+      "label": [
+        "Pick Parcel",
+        "抓取包裹"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/WeiminWu2000/RUA-Rule/43c4edcedcba06729926c448d9ddf9ee2ff8bf6d/media/parcel.mp4",
+      "source": "https://github.com/WeiminWu2000/RUA-Rule/blob/43c4edcedcba06729926c448d9ddf9ee2ff8bf6d/media/parcel.mp4"
+    },
+    {
+      "label": [
+        "Probe Buttons",
+        "探测按钮"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/WeiminWu2000/RUA-Rule/43c4edcedcba06729926c448d9ddf9ee2ff8bf6d/media/buttons.mp4",
+      "source": "https://github.com/WeiminWu2000/RUA-Rule/blob/43c4edcedcba06729926c448d9ddf9ee2ff8bf6d/media/buttons.mp4"
+    }
+  ],
+  "feng-racing": [
+    {
+      "label": [
+        "Drone racing",
+        "无人机竞速"
+      ],
+      "kind": "x",
+      "source": "https://x.com/FengChe17411381/status/2138068711852454267"
+    }
+  ],
+  "traffic60": [
+    {
+      "label": [
+        "Simulated intersections",
+        "路口仿真"
+      ],
+      "kind": "x",
+      "source": "https://x.com/MingshuoCai/status/2137474439961079872"
+    }
+  ],
+  "turntable-letters": [
+    {
+      "label": [
+        "Grasping moving letters",
+        "抓取移动中的字母"
+      ],
+      "kind": "x",
+      "source": "https://x.com/ziang_cao/status/2137888749824639213"
+    }
+  ],
+  "tiny-sleep": [
+    {
+      "label": [
+        "Model comparison",
+        "模型对比"
+      ],
+      "kind": "x",
+      "source": "https://x.com/billyma128/status/2137993077625389355"
+    }
+  ],
+  "flight-lab": [
+    {
+      "label": [
+        "Four flight tasks",
+        "四种飞行任务"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xinjiu612/hl-flying-robotics-web/573d03c9f932c813c19d0905353ad37f761f132e/assets/videos/overview_reel.mp4",
+      "source": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/assets/videos/overview_reel.mp4"
+    }
   ]
 }

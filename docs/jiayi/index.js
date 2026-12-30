@@ -406,10 +406,12 @@ function discussion(){
         if(id==='pybot')refs.push(link(t('Second reply','回复二'),urls['Weng’s reply']));
         if(id==='life')refs.push(...pair('Yibo Wen','Weng on Wen','Yibo Wen',t('Weng on Wen','翁家翌引用 Wen')));
         if(id==='deng')refs.push(link(t('Deng’s simulation','Deng 的仿真'),urls.X),
-          link(t('Separate setup by YasinOlin','YasinOlin 的独立环境'),back+'#fivedemos'));
+          link(t('Separate setup by YasinOlin','YasinOlin 的独立环境'),back+'#fivedemos'),
+          link(t('Compare the nine submissions','对比九份投稿'),'../jepa/'+(zh?'?lang=zh':'')));
         if(id==='so101')refs.push(link(t('Code status','代码发布说明'),urls['Code status']),
           notes(t('30 round trips','30 次往返'),'so101/slots/rounds30'),
           notes(t('Three failures','三次失败'),'so101/rings/fails'));
+        if(id==='pen')refs.push(link(t('Learning vs execution','学习与执行'),urls['Weng on feedback']));
         if(id==='mnist')refs.push(link(t('Rules','规则'),urls.Rules));
         if(id==='hlimage')refs.push(link(t('Phase 2','第二阶段'),urls['Phase 2']));
         const target=live?run(t('Run','运行')+' ↗',id):'';
