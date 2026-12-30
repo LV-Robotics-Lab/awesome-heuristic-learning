@@ -1151,23 +1151,29 @@
     "author": "ziangit",
     "year": 2026,
     "summary": [
-      "On a hairpin bend, a second strip of asphalt can mislead a simple steering rule. Follow the change from averaging pixels to tracing the connected road.",
-      "在发卡弯上，另一段路面会干扰转向。可以比较从像素均值改成追踪连通路面的过程。"
+      "Three drivers fit in under 1 KB each. One follows connected asphalt through hairpins. The other two predict gaps in highway traffic and at a roundabout.",
+      "三套驾驶程序各不到 1 KB。一套沿连通路面驶过发卡弯，另外两套预测高速公路与环岛中的车流间隙。"
     ],
     "links": {
       "Code": "https://github.com/ziangit/beating-driving-nns-with-1kb",
-      "History": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/results/hl_iterations.json",
-      "Policy": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/policies/carracing.py",
+      "History": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/10c87b66fed2b8c02708f4b889f26abbb7154330/results/hl_iterations.json",
+      "Racetrack": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/10c87b66fed2b8c02708f4b889f26abbb7154330/policies/carracing.py",
+      "Highway": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/10c87b66fed2b8c02708f4b889f26abbb7154330/policies/highway.py",
+      "Roundabout": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/10c87b66fed2b8c02708f4b889f26abbb7154330/policies/roundabout.py",
       "X": "https://x.com/lonietzzz/status/2137778291356602464"
     },
     "scope": {
       "kind": "named",
-      "source": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/results/hl_iterations.json",
+      "source": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/10c87b66fed2b8c02708f4b889f26abbb7154330/results/hl_iterations.json",
       "why": [
-        "The authors separate development seeds from held-out seeds. Their history records the problem at a hairpin and the changes in road detection and braking on development tracks.",
-        "作者分开开发和留出种子，日志记录了发卡弯引起的误判，以及开发赛道上路面检测和制动规则的变化。"
+        "After testing, the author revised each driver. The new rules follow a connected stretch of asphalt, remember cars that briefly leave view and predict motion along curved lanes. Each task has its own held-out starts.",
+        "开发日志记录了三项根据测试做出的修改，分别是区分不连通的路面、记住刚离开观测范围的车辆、沿环形车道预测交通。三项任务均有独立留出集。"
       ]
-    }
+    },
+    "detail": [
+      "The racing program reads image pixels. On the highway and roundabout, the yellow car reads its own motion and up to four nearby cars once per second. The JavaScript versions matched the original Python decisions in 116 races and 832 traffic episodes. In 256 held-out starts per task, the highway driver crashed 21 times and the roundabout driver six times.",
+      "赛道任务读取图像像素。高速路和环岛上的黄车每秒读取一次自身与最近四辆车的运动状态。三个任务都在本地运行独立的 JavaScript 移植版。116 场赛车和 832 局交通实验中，离散交通动作与赛车控制指令都匹配原版 Python。高速路和环岛各 256 个留出开局仍分别发生了 21 次和 6 次碰撞。"
+    ]
   },
   {
     "id": "flow",

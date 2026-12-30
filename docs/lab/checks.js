@@ -7,7 +7,7 @@ const proofs={
   '63-start':['100,987','104,497','115,471'],
   '63-selected':['105,412','83,383','84,416']
 };
-function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
+function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
   if(id==='tiny-return')return row('Tiny Return · 864 B · MuJoCo 3.3.7',
@@ -155,6 +155,20 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('These are YQ’s synthetic RGB pairs with ideal joint tracking. The test measures target following before contact and cannot score grasping or task completion.',
       '采用 YQ 的合成图像对照和理想关节跟踪。测试衡量接触前的目标跟随能力，无法据此判断抓取或整项任务是否完成。'),
     'gaofive/README.md','gaofive/tang.csv');
+  if(id==='drive'){
+    if(traffic==='highway')return row('highway-fast-v0 · 998 B · HighwayEnv 1.12.2',
+      t('Chrome averaged 26.6725 with 21 crashes on 256 held-out seeds. Every published return, episode length, crash flag and mean speed matched at the stated precision. The browser and Python chose the same 12,080 commands on all 416 seeds.',
+        'Chrome 在 256 个留出种子上平均回报 26.6725，碰撞 21 次。每局回报、步数、碰撞标记和平均车速均按原记录精度吻合。416 个种子上浏览器与 Python 的 12,080 条指令全部一致。'),
+      t('The JavaScript port decides once per second and moves 21 cars at 5 Hz. Both implementations measured 27.4413 on seeds 100–227. The development log lists 27.24.',
+        'JavaScript 移植版每秒决策一次，以 5 Hz 推进 21 辆车。种子 100–227 上两个实现的平均回报均为 27.4413，开发日志记载 27.24。'),
+      'drive/traffic/README.md','drive/traffic/results.csv');
+    if(traffic==='roundabout')return row('roundabout-v0 · 998 B · HighwayEnv 1.12.2',
+      t('Chrome averaged 10.0607 with 6 crashes on 256 held-out seeds. Every published return, episode length, crash flag and mean speed matched at the stated precision. The browser and Python chose the same 4,535 commands on all 416 seeds.',
+        'Chrome 在 256 个留出种子上平均回报 10.0607，碰撞 6 次。每局回报、步数、碰撞标记和平均车速均按原记录精度吻合。416 个种子上浏览器与 Python 的 4,535 条指令全部一致。'),
+      t('The JavaScript port updates five cars at 15 Hz. At very low speed steering differed by up to 0.0021 rad. Position components differed by less than 0.000003 m. Both development groups had crashes despite the zero rate in the log.',
+        'JavaScript 移植版以 15 Hz 推进五辆车。接近停车时转角最大相差 0.0021 弧度，位置各分量误差小于 0.000003 米。开发日志记载零碰撞，本次两组开发集都出现了碰撞。'),
+      'drive/traffic/README.md','drive/traffic/results.csv');
+  }
   if(id==='drive')return row('CarRacing-v3 · 996 B · Box2D',
     t('Chrome matched all 100 published returns and step counts. It averaged 895.7781 with 53 scores of at least 900. Across 116 tracks the browser and Python agreed on 105,626 actions and 96,330,912 sampled green values.',
       '保留集 100 条赛道的回报与步数逐条吻合作者记录，平均 895.7781，其中 53 条达到 900。共 116 条赛道，浏览器和 Python 的 105,626 组动作与 96,330,912 个绿色采样值都一致。'),

@@ -49,11 +49,11 @@ async function getReference(name,signal){
   if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==release.files[name])throw Error('SHA-256');
   return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
 }
-function source(raw,scroll,task,files,t,signal){
+function source(raw,scroll,task,files,t,signal,options){
   raw.replaceChildren();raw.classList.add('dr-source');
   const toolbar=el(raw,'span','dr-files'),picker=el(toolbar,'select');
   picker.ariaLabel=t('Live source or request a reference from GitHub','跟随执行或从 GitHub 读取原文');
-  for(const [key,name] of [
+  for(const [key,name] of options.menu||[
     ['live',t('Follow JS','跟随 JS')],['program.js',t('Driver · JS','策略 · JS')],['car.js',t('Physics · JS','物理 · JS')],
     ['track.js',t('Track · JS','赛道 · JS')],['engine.js',t('Loop · JS','循环 · JS')],
     ['../air-hockey/random.js',t('PCG64 · JS','随机数 · JS')],['policies/carracing.py','GitHub · 996 B'],
@@ -65,24 +65,24 @@ function source(raw,scroll,task,files,t,signal){
   const body=el(raw,'code','dr-lines');
   const watch=raw.closest('.dr-bench').querySelector('.watch');
   const label=watch.querySelector('span'),value=watch.querySelector('output');
-  const start=task.rows.find(r=>r.key==='memory').line;
+  const start=task.rows.find(r=>r.key==='memory')?.line??task.rows[0].line;
   const local=new Map();
   let current='',last,active,version=0;
   function draw(force=false){
     if(raw.hidden)return;
     const row=task.rows[task.live?.line],follow=picker.value==='live';
-    const name=follow?row?.file||'program.js':picker.value;
+    const name=follow?row?.file||options.driver||'program.js':picker.value;
     const remote=name.endsWith('.py'),live=row?.file===name?row:null;
     label.textContent=live?'JS · L'+live.line:remote?t('Reference','参考原文'):t('Source','代码');
     value.textContent=live?task.live.value:remote?t('Python · read only','Python · 只读'):'JavaScript';
     const changed=current!==name;
     if(!force&&!changed&&last===row)return;
     last=row;
-    const top=live?live.line:name==='program.js'?start:name==='evaluate.py'?144:1;
+    const top=live?live.line:name===(options.driver||'program.js')?start:name==='evaluate.py'?(options.scoring||144):1;
     active?.classList.remove('dr-now');active=null;
     if(changed){
       current=name;const ticket=++version;
-      open.href=remote?pythonLink(name)+'#L'+top:new URL(name,import.meta.url).href;
+      open.href=remote?pythonLink(name)+'#L'+top:new URL((options.prefix||'')+name,import.meta.url).href;
       function present(text){
         if(signal.aborted||ticket!==version||!body.isConnected)return;
         const lines=[];
@@ -128,15 +128,15 @@ function source(raw,scroll,task,files,t,signal){
   return {draw,close(){version++;resize.disconnect();local.clear()}};
 }
 
-export function inspector(task,files,t,signal){
+export function inspector(task,files,t,signal,options={}){
   let draw=()=>{},close=()=>{};
   return {
     mount(raw,scroll){
       close();
-      const panel=source(raw,scroll,task,files,t,signal);
+      const panel=source(raw,scroll,task,files,t,signal,options);
       const intro=scroll.querySelector('.guide-text');
       const output=raw.closest('.dr-bench').querySelector('.watch output');
-      const results=report(intro,t,task);
+      const results=(options.report||report)(intro,t,task,el,anchor);
       close=()=>{panel.close();results.remove()};
       draw=()=>{
         if(!intro.hidden&&!results.isConnected)intro.append(results);

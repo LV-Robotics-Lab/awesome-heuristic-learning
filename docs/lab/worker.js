@@ -1,5 +1,5 @@
-import {tables} from './tables.js?v=dex5';
-import {Runner} from './runner.js?v=dex5';
+import {tables} from './tables.js?v=traffic1';
+import {Runner} from './runner.js?v=traffic1';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){
@@ -59,7 +59,7 @@ function frame(extra={}){
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const sensor=id==='jepa999'&&options?.fixture==='probe';
-  const mod=await import('./'+(id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v=dex5');
+  const mod=await import('./'+(id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v=traffic1');
   mj=id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;

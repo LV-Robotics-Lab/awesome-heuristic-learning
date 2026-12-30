@@ -24,19 +24,19 @@ import {settings as myOptions,controls as myControls} from './myjepa/controls.js
 import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
-import {handControls} from './wuji/controls.js?v=dex5';
-import {attachChecks} from './checks.js?v=dex5';
+import {handControls} from './wuji/controls.js?v=traffic1';
+import {attachChecks} from './checks.js?v=traffic1';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=dex5';
+import {tables,visibleTables,tableParams} from './tables.js?v=traffic1';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=dex5';
+import {sceneMenu} from './envpool/controls.js?v=traffic1';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=dex5';
-import {tracePanel} from './trace-panel.js?v=dex5';
-import {annotations} from './inspect.js?v=dex5';
+import {Runner} from './runner.js?v=traffic1';
+import {tracePanel} from './trace-panel.js?v=traffic1';
+import {annotations} from './inspect.js?v=traffic1';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -352,7 +352,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=dex5').then(({mount})=>{
+    import('./go63/index.js?v=traffic1').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -416,7 +416,8 @@ function choose(id,scroll=false,restore=null){
   const specialWalker=id==='classic'&&search.get('env')==='walker'&&
     ['feedback','nofoot','gym'].includes(search.get('policy'));
   const revision=specialWalker?'koriwalker':id==='classic'&&search.get('env')==='acro'?search.get('policy'):options?.revision;
-  attachChecks(panel,{id:entry,t:tr,pool,grip,sensor,player:go?.player,revision});
+  const traffic=id==='drive'?search.get('traffic'):null;
+  attachChecks(panel,{id:entry,t:tr,pool,grip,sensor,player:go?.player,revision,traffic});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     agendex:tr('Switch mug positions to compare grasps. Select Cloud to see the sampled surfaces. The controller reads joint angles and point clouds at 120 Hz.',
@@ -443,7 +444,7 @@ function choose(id,scroll=false,restore=null){
     loopback:tr('Compare the anchor with the compiled controller on the same start. The pale outline runs the other policy. Scores are continuous.',
       '保持相同起点，对比基础策略和编译后的控制器。浅色轮廓是另一套策略的实时结果。原版采用连续评分。'),
     classic:tr('Keep a seed fixed to compare controllers. Each one reads live sensors as the simulation runs.','固定种子切换控制器，观察它们如何根据实时传感器读数做决定。'),
-    drive:tr('Try Split lanes on track 2. Cyan follows the connected road. Orange shows where averaging across separate strips would aim.','在 2 号赛道上选择“双路面”。青色标出连通路面，橙色示意对两段路面一起取均值时的偏差。'),
+    drive:traffic==='highway'||traffic==='roundabout'?tr('Watch how the yellow car chooses its next move from the nearest four vehicles.','看看黄色车怎样根据最近四辆车的状态做决定。'):tr('Try Split lanes on track 2. Cyan follows the connected road. Orange shows where averaging across separate strips would aim.','在 2 号赛道上选择“双路面”。青色标出连通路面，橙色示意对两段路面一起取均值时的偏差。'),
     'air-hockey':tr('Seed 10 has two contacts. Choose First contact to see a bump. Choose Launch to see how the simulator directs a powerful strike toward goal center.',
       '10 号开局有两次接触。点「首次接触」看普通碰撞，点「首次发射」看仿真器怎样把强力出击改向球门中心。'),
     'tiny-return':tr('The arm plans when its opponent strikes and corrects the swing once at the bounce. Orange shows a trial, mint follows the ball. The 1,547-byte program compresses to 864 bytes.',
@@ -731,8 +732,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=dex5');
-      worker=new Worker(new URL('./worker.js?v=dex5',import.meta.url),{type:'module'});
+      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=traffic1');
+      worker=new Worker(new URL('./worker.js?v=traffic1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -771,7 +772,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=dex5');
+      const mod=await import('./'+moduleName+'/index.js?v=traffic1');
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='mnist'||id==='ink396'){

@@ -1,0 +1,64 @@
+.dr-pickers [data-dr=task]{background:#203d3c;border-color:#527b70;color:#cef2df}
+.dr-bench .stage-head{gap:9px}
+.rt-screen .dr-board{grid-template-columns:minmax(0,1fr) clamp(181px,35%,248px)}
+.rt-screen .dr-side{min-width:0}
+.rt-input,.rt-plan,.rt-metrics{display:grid;min-width:0}
+.rt-input{grid-template-rows:auto minmax(0,1fr);gap:5px}
+.rt-input table{width:100%;height:100%;table-layout:fixed;border-spacing:0;
+  text-align:right;font:500 11px/1.2 var(--mono);color:#d4eff1;letter-spacing:-.035em}
+.rt-input table th{font-weight:500;color:#81dfcc}
+.rt-input table th:first-child{width:16px;text-align:center}
+.rt-input table thead th{color:#9ab9bd}
+.rt-input tr:first-child>th:first-child,.rt-input tbody tr:first-child td{color:#ffd98b}
+.rt-input tr td,.rt-input tr th{padding:1px 2px;border-top:1px solid #37484c}
+.rt-input tr.rt-empty{color:#779299}
+.rt-input tr.rt-focus{background:#285655}
+.rt-input tr.rt-focus>*{color:#e2ffeb}
+.rt-plan{gap:6px}
+.rt-plan .dr-caption{border-top:1px solid #486468;padding-block:9px 2px;gap:4px}
+.rt-plan .dr-caption span{color:#ffe1a1}
+.rt-metrics{gap:4px}
+.rt-metrics>div{display:flex;align-items:center;justify-content:space-between;color:#bed3d1}
+.rt-metrics b{font:500 12px/1.25 var(--mono);color:#e7efee;white-space:nowrap}
+.rt-screen .dr-controls button{padding-inline:8px}
+@container dr-stage (width < 542px){
+  .rt-screen .dr-controls button{padding-inline:6px;font-size:12px}
+  .rt-screen .dr-controls{gap:4px}
+  .dr-bench .stage-head{gap:6px}
+}
+@container dr-stage (width < 475px){
+  .rt-screen .dr-board{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 142px}
+  .rt-screen .dr-side{grid-template-rows:1fr;grid-template-columns:1.35fr 1fr;gap:16px;padding:9px 11px}
+  .rt-screen .dr-controls button{padding-inline:5px;font-size:11.5px}
+  .rt-plan .dr-caption{padding:0;border:0}
+  .rt-plan .dr-caption b{font-size:12px}
+  .rt-metrics{gap:3px}
+  .dr-pickers select{font-size:12px;padding-inline:4px}
+}
+@container dr-stage (width < 421px){
+  .dr-bench .elapsed{display:none}
+  .dr-bench .dr-phase b{display:inline}
+  .dr-bench .stage-head{justify-content:center}
+  .rt-screen .dr-controls button{padding-inline:4px;font-size:11px}
+  .rt-screen .dr-controls{gap:3px}
+  .rt-metrics b,.rt-input table{font-size:10.5px}
+  .rt-screen .dr-side{padding-inline:7px;gap:10px}
+}
+@container dr-stage (width < 377px){
+  .rt-screen .dr-controls{display:grid;grid-template-columns:1.15fr 1fr 1.18fr 1fr 1fr 1fr 1fr;gap:2px}
+  .rt-screen .dr-controls button{font-size:10.5px;padding-inline:1px}
+  .rt-screen .dr-controls button.dr-map{margin:0}
+  .rt-plan .dr-caption b,.rt-plan .dr-caption span{font-size:10.5px}
+  .rt-screen .dr-side{grid-template-columns:1.25fr 1fr}
+  .rt-input table th:first-child{width:12px}
+  .rt-input tr td,.rt-input tr th{padding:1px}
+}
+@container dr-stage (width < 341px){
+  .rt-screen .dr-controls{grid-template-columns:repeat(4,1fr);gap:3px}
+  .rt-screen .dr-controls button{height:23px;font-size:11px}
+  .rt-screen .dr-controls button.rt-alt{grid-column:span 2}
+  .rt-screen .dr-side{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+  .dr-pickers select{font-size:11px;padding-inline:2px}
+  .rt-plan .dr-caption b,.rt-plan .dr-caption span,.rt-metrics b,.rt-input table{font-size:10px}
+  .rt-input tr td,.rt-input tr th{padding:1px 0}
+}

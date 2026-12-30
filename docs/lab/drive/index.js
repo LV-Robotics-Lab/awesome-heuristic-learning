@@ -1,11 +1,11 @@
 import {kernels} from './car.js';
 import {average,experiment,scripts,settings,split,tracks} from './engine.js';
 import {arena} from './arena.js';
-import {inspector} from './inspect.js';
+import {inspector} from './inspect.js?v=traffic1';
 import {explain} from './guide.js';
 
-function styleSheet(){
-  const href=new URL('./style.css',import.meta.url).href;
+function styleSheet(file){
+  const href=new URL(file,import.meta.url).href;
   if(document.querySelector('link[href="'+href+'"]'))return;
   const css=document.createElement('link');
   css.rel='stylesheet';css.href=href;document.head.append(css);
@@ -29,15 +29,38 @@ function label(task,t){
 }
 
 export async function load({view,zh,signal,restart,seekTo}){
-  styleSheet();
+  styleSheet('./style.css');
+  styleSheet('./traffic/style.css');
   const t=(en,cn)=>zh?cn:en;
-  const [api,files]=await Promise.all([kernels(signal),scripts(signal)]);
-  signal.throwIfAborted();
-  const task=experiment(api,files,settings(new URL(location.href).searchParams));
+  const params=new URL(location.href).searchParams;
+  const kind=params.get('traffic');
   const bench=view.closest('.bench'),head=bench.querySelector('.stage-head');
   bench.classList.add('dr-bench');
   const pickers=document.createElement('div');
-  pickers.className='dr-pickers';(head.querySelector('strong')||head.firstElementChild).after(pickers);
+  pickers.className='dr-pickers';
+  head.querySelector('strong').replaceWith(pickers);
+  const family=document.createElement('select');
+  family.dataset.dr='task';
+  family.title=family.ariaLabel=t('Driving task','驾驶任务');
+  family.add(new Option(t('CarRacing','赛道'),'car'));
+  family.add(new Option(t('Highway','高速路'),'highway'));
+  family.add(new Option(t('Roundabout','环岛'),'roundabout'));
+  family.value=['highway','roundabout'].includes(kind)?kind:'car';
+  pickers.append(family);
+  family.onchange=()=>{
+    const url=new URL(location.href);
+    for(const p of ['traffic','track','scenario','line'])url.searchParams.delete(p);
+    if(family.value!=='car')url.searchParams.set('traffic',family.value);
+    location.assign(url);
+  };
+  if(family.value!=='car'){
+    const traffic=await import('./traffic/index.js');
+    signal.throwIfAborted();
+    return traffic.load({view,t,signal,restart,seekTo,pickers,params});
+  }
+  const [api,files]=await Promise.all([kernels(signal),scripts(signal)]);
+  signal.throwIfAborted();
+  const task=experiment(api,files,settings(params));
   const size=bench.querySelector('.program-size');
   size.textContent=t('996 B → JS','996 B → JS');
   size.title=t('996 bytes of Python in the release. The browser runs a JavaScript implementation.',
