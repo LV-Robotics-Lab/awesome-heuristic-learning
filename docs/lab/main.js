@@ -618,7 +618,16 @@ function choose(id,scroll=false,restore=null){
           if(s.start){
             const {studio:build}=await studio;
             if(!alive)return;
-            stage=build(view,id==='backflip'?'envpool':id,s);task=s;table?.mount();loaded();
+            stage=build(view,id==='backflip'?'envpool':id,s);
+            // Some arms load visual meshes asynchronously. Keep the worker at
+            // its initial pose until the stage can paint the first operation.
+            if(stage.ready){
+              loading.textContent=tr('Loading robot meshes…','载入机械臂模型…');
+              view.append(loading);
+              try{await stage.ready}finally{loading.remove()}
+              if(!alive)return;
+            }
+            task=s;table?.mount();loaded();
           }
           if(s.resetLines&&s.resetLines.some((line,i)=>task.lines[i]!==line)){
             task.lines=s.resetLines;listing();

@@ -37,7 +37,7 @@ The comparison covers all 500 released input pairs and 1,000 first approaches. A
 
 ### Compare the displayed scene with the worker
 
-[frames.mjs](frames.mjs) compares Three.js world transforms and camera pixels with positions, rotations and images from the worker. It checks the active line, value, clock and measurements after manual steps, live updates, resets and replays. The number of sampled frames depends on rendering speed.
+For Copula Lab the test delays the PiPER visual module and checks that execution and reset stay disabled until the renderer is ready. [frames.mjs](frames.mjs) compares Three.js world transforms and camera pixels with positions, rotations and images from the worker. It checks the active line, value, clock and measurements after manual steps, live updates, resets and replays. The number of sampled frames depends on rendering speed.
 
 ```sh
 HP_BROWSER=chrome node tools/jepa-trace/frames.mjs http://127.0.0.1:8000/

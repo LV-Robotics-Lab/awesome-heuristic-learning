@@ -109,6 +109,19 @@ try{
     page.setDefaultTimeout(75000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
+    // On a cold cache the worker may be ready well before the renderer.
+    // Hold only the visual module, never the policy or the simulator.
+    let resume,meshRequested,requestedMesh=false;
+    if(id==='jepa-copula'){
+      const gate=new Promise(done=>{resume=done});
+      meshRequested=new Promise(resolve=>{
+        page.route('**/copula/appearance.js*',async route=>{
+          requestedMesh=true;resolve();
+          await gate;
+          await route.continue();
+        }).catch(e=>errors.push(String(e)));
+      });
+    }
     await page.addInitScript(observe);
     await page.goto(base+'?'+params+'&lang='+(i%2?'zh':'en')+'#'+id,{waitUntil:'domcontentloaded'});
     const btn=s=>page.locator('.bench '+s);
@@ -118,6 +131,15 @@ try{
       const report=await snapshot();
       assert.deepEqual(report.issues,[],id+' '+report.issues.join(', '));
     };
+    if(meshRequested){
+      try{
+        await Promise.race([meshRequested,page.waitForTimeout(30000)]);
+        assert.ok(requestedMesh,id+' did not request its visual module');
+        await btn('.lab-loading').filter({hasText:/meshes|机械臂模型/}).waitFor({timeout:5000});
+        assert.ok(await btn('.step').isDisabled(),id+' advanced without meshes');
+        assert.ok(await btn('.reset').isDisabled(),id+' reset before meshes');
+      }finally{resume()}
+    }
     await btn('.step:enabled').waitFor();
     if(await btn('.toggle').evaluate(b=>b.closest('.bench').classList.contains('playing')))
       await btn('.toggle').click();
