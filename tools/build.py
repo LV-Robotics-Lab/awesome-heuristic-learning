@@ -3,7 +3,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import csv, hashlib, json, sys, base64
 import readme
-import illustrations
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -101,7 +100,6 @@ def generate():
     assert all(v.startswith('https://') for e in entries for v in e['links'].values())
     assert {m for e in entries for m in e.get('media',[])} == set(media)
     assert all(len(s['pixels']) == 784 for s in samples)
-    illustrations.generate(samples)
     for e in entries:
         scope=e['scope']
         assert scope['kind'] in readme.SCOPES and len(scope['why'])==2, e['id']
@@ -115,10 +113,16 @@ def generate():
     for i, name in enumerate(('README.md', 'README.zh-CN.md')):
         content = readme.render(entries, media, load('results'), i, related, bundle['bibtex'])
         anchor = ('citation', '引用')[i]
-        assert f'[![BibTeX](.github/bibtex.svg)](#{anchor})' in content.splitlines()[0]
+        intro, first, _ = content.partition('<details>\n<summary><b>'+('Contents','目录')[i]+'</b></summary>')
+        assert first and len(intro.splitlines()) <= 6 and '<table' not in intro
+        buttons = readme.navigation(i)
+        assert len({target for _,_,target in buttons}) == len(buttons) == 4
+        for label,icon,target in buttons:
+            assert (ROOT / '.github' / (icon+'.svg')).is_file()
+            assert intro.count(f'[![{label}](.github/{icon}.svg)]({target})') == 1
+        assert content.count(f'](#{anchor})') == 1
         assert '\n## ' + ('Citation', '引用')[i] + '\n' in content
         assert content.count('```bibtex\n' + bundle['bibtex'] + '\n```') == 1
-        assert (ROOT / '.github/bibtex.svg').is_file()
         (ROOT / name).write_text(content, encoding='utf-8')
         bundle['markdown'].append(content)
     font = base64.b64encode((DOCS/'assets/Geist.woff2').read_bytes()).decode()

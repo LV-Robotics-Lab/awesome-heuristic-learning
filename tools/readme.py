@@ -69,18 +69,6 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-TITLES = {
-    'pen': ('Pen spinning', '灵巧手转笔'),
-    'ball': ('Sphere rotation', '掌内转球'),
-    'mnist': ('MNIST', '手写数字识别'),
-    'tanks': ('Cascaded tanks', '级联水箱'),
-}
-CAPTIONS = {
-    'pen': ('8 poses · 365 B', '8 个手势 · 365 B'),
-    'ball': ('21 joints · 103 B', '21 个关节 · 103 B'),
-    'mnist': ('5 classifiers', '5 个分类器'),
-    'tanks': ('80 B of weights', '80 B 参数'),
-}
 RUNNABLE = {'code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'algorithms':'Paper','essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code', 'weights':'Project'}
@@ -104,14 +92,15 @@ def link(label, url):
     return f'[{label}]({url})'
 
 
-def showcase(site, lang):
-    columns = []
-    for key, names in TITLES.items():
-        name = names[lang]
-        columns.append(f'  <td width="25%" align="center"><a href="{site}#{key}">'
-                       f'<img width="240" src=".github/showcase/{key}.svg" alt="{name}">'
-                       f'<br><b>{name}</b></a><br><sub>{CAPTIONS[key][lang]}</sub></td>')
-    return '<table>\n<tr>\n' + '\n'.join(columns) + '\n</tr>\n</table>'
+def navigation(lang):
+    """Return the four header links, with accessible text for image-free readers."""
+    zh = '?lang=zh' if lang else ''
+    return [
+        (('Run demos','运行演示')[lang], 'demos'+('-zh' if lang else ''), SITE+zh),
+        (('Read the essay','阅读英文文章')[lang], 'essay'+('-zh' if lang else ''), SITE+'essay/'),
+        ('BibTeX', 'bibtex', ('#citation','#引用')[lang]),
+        ('English','en','README.md') if lang else ('简体中文','zh','README.zh-CN.md'),
+    ]
 
 
 def bullet(e, site, lang):
@@ -144,7 +133,9 @@ def bullet(e, site, lang):
         refs.append(link(('Pachi rematch','Pachi 重赛')[lang],SITE+('?lang=zh&' if lang else '?')+'player=63-selected&rival=rerun&game=1#go-check'))
     elif key in RUNNABLE:
         refs.append(link(('Run','运行')[lang],site+'#'+key))
-    if key in ('lbg','bnn'):
+    if key=='bnn':
+        refs.append(link(('Experiment index','实验索引')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')))
+    if key=='lbg':
         refs.append(link(('Projects on X','X 上的相关项目')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')+'#discussion'))
     if key=='breakout':
         refs.append(link(('62 vision scores','62 局视觉测试')[lang],SITE+'jiayi/?'+('lang=zh&' if lang else '')+'game=Breakout#atari'))
@@ -153,18 +144,32 @@ def bullet(e, site, lang):
     if key=='pen':
         refs.append(link(('Compare grips','对比握法')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')+'#grips'))
         refs.append(link(('48 starting ticks','48 个起点对照')[lang],SITE+'essay/#phase-sweep'))
-    if e.get('media') or e.get('films') or key=='pixel':
-        kind = ('Plot','原图') if key=='tanks' else (('GIF','动图') if e.get('films') and all(f['kind']=='gif' for f in e.get('films',[])) and not e.get('media') else ('Video','原视频'))
-        refs.append(link(kind[lang],site+('#notes-' if key in RUNNABLE else '#')+key))
-    for label, address in links.items():
-        if key=='mnist' and label.endswith(' B'):
-            continue
-        refs.append(link(LABELS.get(label,label) if lang else label, address))
+    # The catalog preserves every source, benchmark, and video. Keep each
+    # reference list short here and keep the primary source on the work title.
     if key=='mnist':
         refs.append(link(('Verification','复算方法')[lang],'tools/MNIST.md'))
-    author = '' if key=='bnn' else e['author']+' · '
+    if key in ('pong','go'):
+        return format_row(e, name, url, text, refs)
+    extra = {k:v for k,v in links.items() if v!=url and not (key=='mnist' and k.endswith(' B'))}
+    for label in ('Paper','Code'):
+        if label in extra and len(refs)<2:
+            refs.append(link(LABELS[label] if lang else label, extra.pop(label)))
+    if e.get('media') or e.get('films') or key=='pixel':
+        kind = ('Plot','原图') if key=='tanks' else (('GIF','动图') if e.get('films') and all(f['kind']=='gif' for f in e.get('films',[])) and not e.get('media') else ('Video','原视频'))
+        title = (('Media & sources','媒体及来源') if extra else kind)[lang]
+        refs.append(link(title,site+'#notes-'+key))
+    elif len(extra)>2-len(refs) and extra:
+        refs.append(link(('Sources','更多来源')[lang],site+'#notes-'+key))
+    else:
+        for label, address in extra.items():
+            refs.append(link(LABELS.get(label,label) if lang else label, address))
+    return format_row(e, name, url, text, refs)
+
+
+def format_row(e, name, url, text, refs):
+    author = '' if e['id']=='bnn' else e['author']+' · '
     return (f'- **{link(name,url)}** – {text} '
-            f'<sub>{author}{e["year"]}</sub>' + ''.join(' · ' + ref for ref in refs))
+            f'<sub>{author}{e["year"]}</sub>' + ''.join(' · ' + ref for ref in dict.fromkeys(refs)))
 
 
 def scope_guide(lang):
@@ -195,38 +200,27 @@ def render(entries,media,results,lang,related,bibtex):
     def t(en,cn):
         return (en,cn)[lang]
     site = SITE + ('?lang=zh' if lang else '')
-    nav = [link(t('Explore the gallery','打开演示页'),site),
-           link(t('Read the essay','英文解读'),SITE+'essay/'),
-           link(t('Compare JEPA policies','JEPA 策略对比'),SITE+'jepa/'+('?lang=zh' if lang else '')),
-           link(t('39 experiments','39 项实验'),SITE+'experiments/'+('?lang=zh' if lang else '')),
-           link(t('Jiayi Weng’s experiments','Jiayi Weng 的实验索引'),SITE+'jiayi/'+('?lang=zh' if lang else '')),
-           link(t('Reproduction notes','复现说明'),'REPRODUCTIONS.md'),
-           t('[简体中文](README.zh-CN.md)','[English](README.md)'),
-           link(t('Suggest a project','推荐项目'),SUGGEST),
-           link(t('Contribute','参与贡献'),'CONTRIBUTING.md')]
+    nav = [link(f'![{label}](.github/{icon}.svg)', dest) for label,icon,dest in navigation(lang)]
     toc = [link(title[lang], '#'+title[lang].lower().replace(' ','-')) for title in GROUPS.values()]
-    toc.append(link(t('Citation','引用'),t('#citation','#引用')))
-    toc.append(link(t('Contributing','参与贡献'),t('#contributing','#参与贡献')))
+    toc += [link(t('Related sources','相关资料'),t('#related-sources','#相关资料')),
+            link(t('Selection criteria','收录标准'),t('#selection-criteria','#收录标准')),
+            link(t('Contributing','参与贡献'),t('#contributing','#参与贡献'))]
     by_id = {e['id']:e for e in entries}
     parts = [
-        '# <img alt="" src="docs/assets/mark.svg" width="32" align="absmiddle"> Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ' +
-        link('![BibTeX](.github/bibtex.svg)', t('#citation','#引用')),
-        t('Explore how code can replace neural networks. Browse the research, run the programs and see how they were discovered.',
-          '探索如何用代码替代神经网络。这里收录可运行的程序、相关实验和自动发现这些程序的方法。'),
-        '**'+' · '.join(nav)+'**',
-        showcase(site, lang),
-        t('In [Heuristic Learning](https://trinkle23897.github.io/learning-beyond-gradients/), feedback from running a program helps its author improve it. A *policy* is the rule the program uses to choose an action. For example, a missed catch can tell a coding agent that its paddle controller forgot to account for a bounce.',
-          '在[启发式学习](https://trinkle23897.github.io/learning-beyond-gradients/)中，作者根据运行反馈改进程序。*策略*是程序选择动作的规则。比如，漏接一次球，可能会让编程智能体发现接球规则漏算了一次反弹。'),
-        t('A neural network can help write a program that then runs on its own. A robot picks actions over time. A classifier picks a label in one step. Score a correct label as 1 and a mistake as 0, and average reward equals accuracy. The tank model illustrates a separate question. What happens if we already know the actions?',
-          '神经网络可以参与编写程序，写好的程序可以独立运行。机器人连续选择动作，分类器只需选择一次标签。答对得 1 分，答错得 0 分，平均回报就等于准确率。水箱模型另作对照，展示动作已知时如何预测后果。'),
-        '## '+t('What counts as heuristic learning?', '哪些工作属于启发式学习？'),
-        t('Look for a change that survives the episode. A robot tightening its grip when an object slips is using feedback control. An agent reviewing the failed grasp, changing the approach in code and testing the new rule is improving the program.',
-          '看一次执行结束后留下了什么。抓取过程中发现打滑就收紧手指，属于反馈控制。看完失败录像，改写接近物体的程序并复测，才有了改进程序的过程。'),
-        scope_guide(lang),
-        '## '+t('Contents','目录'), ' · '.join(toc),
+        '# <img alt="" src="docs/assets/mark.svg" width="32" align="absmiddle"> Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)',
+        t('A curated list of experiments in replacing neural networks with code.',
+          '探索如何用代码替代神经网络，收录相关研究、程序与可交互的实验。'),
+        ' '.join(nav),
+        '<details>\n<summary><b>'+t('Contents','目录')+'</b></summary>',
+        '\n'.join('- '+item for item in toc),
+        '</details>',
     ]
     for category,title in GROUPS.items():
         parts.append('## '+title[lang])
+        if category=='control':
+            jepa = SITE+'jepa/'+('?lang=zh' if lang else '')
+            parts.append(t(f'[Compare JEPA policies]({jepa}) on the same five tasks. Check the inputs and test conditions before comparing success rates.',
+                           f'[对比 JEPA 策略]({jepa})在五项任务中的表现。比较成功率时，请留意各方案使用的输入和测试条件。'))
         parts.append('\n'.join(bullet(e,site,lang) for e in entries if e['category']==category))
         if category=='control':
             parts.append(t('The pen, Revo3 and Wuji controllers run in MuJoCo. Byte counts include controller code and encoded weights. In the [interactive demos](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?view=guide#pen), choose **Explain** to inspect inputs and variables or select a single line to see its value.',
@@ -248,6 +242,14 @@ def render(entries,media,results,lang,related,bibtex):
               t('These comparisons include compressed neural networks, different scoring rules and illustrative examples. Each link opens a source note with the available original media.',
                 '以下对照资料包括压缩神经网络、评分规则不同的任务和解释性案例。每个链接都可查看原始出处和已有的原始媒体。'),
               ' · '.join(link(e['name'][lang],site+'#'+e['id']) for e in related)]
+    parts += ['## '+t('Selection criteria','收录标准'),
+              t('In [heuristic learning](https://trinkle23897.github.io/learning-beyond-gradients/), a coding agent runs a program, inspects the result and revises the code. A gripper closing more tightly when an object slips shows feedback control. Changing the grasp rule after a failed trial and testing it on new objects shows how a program can improve.',
+                '在[启发式学习](https://trinkle23897.github.io/learning-beyond-gradients/)中，编程智能体运行程序，根据结果修改代码并复测。发现物体打滑后收紧夹爪，属于反馈控制。从抓取失败中找出原因，修改抓取规则并用新物体复测，才体现了程序如何改进。'),
+              t('A policy chooses an action. A robot makes repeated decisions, while a classifier chooses a label in one step. We also include comparisons that help distinguish how a program was found from what it does at runtime.',
+                '策略决定采取什么动作。机器人连续做决策，分类器一次选出标签。我们也收录对照案例，区分程序的形成过程和运行时的行为。'),
+              scope_guide(lang),
+              t('See the [reproduction notes](REPRODUCTIONS.md) for the inputs, test conditions and limits of the browser demos.',
+                '各项演示的输入、测试条件和复现局限见[复现说明](REPRODUCTIONS.md)。')]
     parts += ['## '+t('Citation','引用'),
               t('If you use the collection or our browser implementations, cite the project below. Please also cite the original authors of each method or result you use.',
                 '如使用本合集或网页复现，请引用本项目。涉及具体方法或实验结果时，请同时引用原作者的工作。'),

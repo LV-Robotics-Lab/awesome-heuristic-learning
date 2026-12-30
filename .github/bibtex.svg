@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="86" height="20" viewBox="0 0 86 20" role="img" aria-labelledby="title">
-  <title id="title">Cite this list with BibTeX</title>
-  <rect width="86" height="20" rx="4" fill="#242725"/>
-  <path d="M4 0h20v20H4Q0 20 0 16V4Q0 0 4 0Z" fill="#f9612f"/>
-  <g fill="#1c1c1b">
-    <path id="quote" d="M6 15v-4q0-5 5-6v2q-2.7.7-2.7 3H11v5z"/>
-    <path d="M13 15v-4q0-5 5-6v2q-2.7.7-2.7 3H18v5z"/>
-  </g>
-  <text x="55" y="14.1" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#fff">BibTeX</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="30" viewBox="0 0 72 30" role="img" aria-labelledby="title">
+  <title id="title">BibTeX</title>
+  <rect x=".5" y=".5" width="71" height="29" rx="6" fill="#222623" stroke="#535853"/>
+  <g transform="translate(6 7)"><path d="M1.4 12.8V9q0-5 5.4-6.2v2.3q-2.9.9-2.9 3h2.9v4.7Zm7.7 0V9q0-5 5.4-6.2v2.3q-2.9.9-2.9 3h2.9v4.7Z" fill="#ff996c"/></g>
+  <text x="46" y="19.3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="12" font-weight="600" fill="#f7f8f6">BibTeX</text>
 </svg>
