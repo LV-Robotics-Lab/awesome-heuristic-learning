@@ -770,6 +770,46 @@
     }
   },
   {
+    "id": "code-general-tracking",
+    "category": "control",
+    "name": [
+      "Code-General-Tracking · G1",
+      "Code-General-Tracking · G1 动作跟踪"
+    ],
+    "author": "Jingbo Wang",
+    "year": 2026,
+    "summary": [
+      "An AI-written motion tracker for Unitree G1 estimates body state and optimizes a plan online, without a neural policy.",
+      "AI 编写的 G1 动作跟踪器估计躯干状态并在线优化控制计划，执行不依赖神经策略。"
+    ],
+    "detail": [
+      "The controller reads joints, IMU, its previous command and a 0.9 s reference preview, with a Riccati preview and a 0.4 s iLQR rollout. It runs every 20 ms; reported compute is 5–7 ms on one core. The authors report 169, 163 and 162 of 194 ten-second LAFAN1 motion windows kept, versus 159 for SONIC. These are three sensitivity cases (changed cost weight or evaluator), not identical repeated trials.",
+      "控制器读取关节、IMU、上次指令及 0.9 秒参考动作，通过 Riccati 预览和 0.4 秒 iLQR 预测完成在线优化。每 20 ms 更新，作者报告单核计算耗时 5–7 ms。194 段十秒 LAFAN1 动作窗口中，三种设置分别通过 169、163、162 段，SONIC 为 159 段；三种设置改变代价权重或评测器，不是相同设置的重复试验。"
+    ],
+    "note": [
+      "Perfect sensors, reference-matched initial pose and velocity, no push disturbances or real-robot test. The 194 windows come from 24 named recordings; without the 30 scheduled fall/get-up windows, code retains 148–152 of 164 versus SONIC 153. Tracking a get-up reference is not push recovery. Source is publicly viewable but all rights are reserved until a license is selected.",
+      "理想传感器，初始姿态和速度与参考匹配，未测外力扰动及真机。194 个窗口来自 24 段有名源记录；排除 30 个预设摔倒爬起窗口后，代码通过 148–152/164，SONIC 为 153/164。跟踪爬起参考动作不等于从突发扰动中恢复。源码可公开阅读，但选定许可证之前保留所有权利。"
+    ],
+    "links": {
+      "Code": "https://github.com/wangjingbo1219/Code-General-Tracking",
+      "Scores": "https://github.com/wangjingbo1219/Code-General-Tracking/blob/main/benchmark/results.json",
+      "中文": "https://github.com/wangjingbo1219/Code-General-Tracking/blob/main/README_zh.md",
+      "Baseline": "https://github.com/NVlabs/GR00T-WholeBodyControl"
+    },
+    "label": [
+      "G1 · state feedback",
+      "G1 · 状态反馈"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/wangjingbo1219/Code-General-Tracking",
+      "why": [
+        "Claude wrote the model-based tracker. The released code and evaluations show the deployed controller, but do not establish a complete logged agentic discovery loop.",
+        "Claude 编写了模型控制器；公开代码与测试展示最终控制器，但未提供完整可核验的智能体搜索过程。"
+      ]
+    }
+  },
+  {
     "id": "fivedemos",
     "category": "control",
     "name": [
@@ -1647,6 +1687,48 @@
       "source": "https://github.com/YolandaXZhu/ARISE-harness"
     },
     "topic": "solved-jepa"
+  },
+  {
+    "id": "drill",
+    "category": "control",
+    "name": [
+      "Drill · Local program improvement",
+      "Drill · 局部程序改进"
+    ],
+    "author": "Junqi Jing, Yuyang Wang, Mingyuan Jia et al.",
+    "year": 2026,
+    "summary": [
+      "A coding agent learns long-horizon robot programs by verifying stages, rerunning just the failed stage from a saved rest state, and performing bounded local retries without a model call.",
+      "编码智能体将长程机器人程序拆成可检查阶段；从保存的静止状态局部重练失败步骤，并在执行时以有限次局部重试处理小失败，无需调用大模型。"
+    ],
+    "detail": [
+      "The project compares six simulation benchmarks (four best among the reported comparisons, including two hard subsets). For seven-move Hanoi the reported time within 32 episodes is 7.1 h versus 17.2 h, with success 53.9% versus 31.1%. In four published timing examples the speedup is 1.7–2.4×; the other three finish with lower success than the prior comparator.",
+      "项目页报告六个仿真基准（四项在所列比较中最高，其中包括两个困难子集）。七步汉诺塔在 32 回合内的耗时 7.1 小时对 17.2 小时，成功率 53.9% 对 31.1%。四项耗时对照加速 1.7–2.4 倍；另外三项的成功率低于前作。"
+    ],
+    "note": [
+      "Author-reported real-robot tests over 20 trials each: Piper Hanoi 20/20 and pen insertion 15/20; Sharpa table clearing 20/20 and cola grasp without knocking down bottles 15/20; Astribot bowl stacking 20/20. Demonstrations and DexFly integration are not evidence of universal zero-data or zero-neural-network control. Paper coming soon, preliminary simulation code released; complete real-robot branches not released. Not independently reproduced.",
+      "作者报告每项 20 次真机测试：Piper 汉诺塔 20/20、插笔 15/20；Sharpa 清桌 20/20、取可乐且不碰倒瓶子 15/20；Astribot 叠碗 20/20。方法使用示范且结合 DexFly，不能概括为零数据或完全无神经网络控制。论文尚未发布，仿真核心代码 v1 已公开，完整真机分支尚待发布；本站未独立复现。"
+    ],
+    "links": {
+      "Project": "https://yuankjing.github.io/Drill-project-page/",
+      "Code": "https://github.com/YuanKJing/Drill-code",
+      "Method": "https://yuankjing.github.io/Drill-project-page/#method",
+      "Scores": "https://yuankjing.github.io/Drill-project-page/#experiments",
+      "Video": "https://yuankjing.github.io/Drill-project-page/#demos",
+      "Demo": "https://yuankjing.github.io/Drill-project-page/#film"
+    },
+    "label": [
+      "Stage-local learning & retry",
+      "阶段局部学习与重试"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://yuankjing.github.io/Drill-project-page/#method",
+      "why": [
+        "The agent writes testable stages, diagnoses a failed stage from execution logs, edits it, reconstructs a rest state for local retest, and verifies the full program. A deployed retry stays within its program rather than invoking the agent.",
+        "智能体编写可验证的阶段，根据执行日志诊断失败并改写，从重建的静止状态局部测试，最后验证完整程序；部署时小失败由程序自行重试。"
+      ]
+    }
   },
   {
     "id": "intact5kb",

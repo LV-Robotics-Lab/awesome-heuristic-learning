@@ -1402,5 +1402,232 @@
       "kind": "x",
       "source": "https://x.com/WWWWzy3/status/2137816504498590143"
     }
+  ],
+  "drill": [
+    {
+      "label": [
+        "Piper: seven-move Hanoi",
+        "Piper：七步汉诺塔"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/hanoi-rollout-layout.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Piper: single-arm Hanoi",
+        "Piper：单臂汉诺塔"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/single-arm-hanoi.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Piper: towel folding",
+        "Piper：叠毛巾"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/towel-fold-live-drill.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Piper: whiteboard wiping",
+        "Piper：擦白板"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/whiteboard-erase-live-drill.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Piper: pen into holder",
+        "Piper：插笔"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/pen-holder-live-drill.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Piper: tubes into rack",
+        "Piper：试管入架"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/tube-rack-live-drill.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Piper: pouring water",
+        "Piper：倒水"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/cup-pour-live-drill.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Sharpa: table clearing",
+        "Sharpa：清桌"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/table-to-box-hand-types.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Sharpa: hand type change",
+        "Sharpa：切换手型"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/bottle-into-box-hand-change.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Sharpa: cola between bottles",
+        "Sharpa：瓶间取可乐"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/cola-into-box-between-bottles.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Sharpa: grasp adjustment",
+        "Sharpa：调整抓取"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/cola-into-box-replan.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Sharpa: small objects",
+        "Sharpa：小物体"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/small-into-box-over-budget.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Astribot: bartending",
+        "Astribot：长程调酒"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/astribot-bartending.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Astribot: bowl stacking",
+        "Astribot：叠碗"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/astribot-stack-bowls.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Astribot: cup transport",
+        "Astribot：端杯"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/astribot-cup-to-kettle.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#demos"
+    },
+    {
+      "label": [
+        "Simulation: retry in place",
+        "仿真：原地重试"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/mech-retry.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "label": [
+        "Simulation: exhausted retry budget",
+        "仿真：重试次数耗尽"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/mech-stop.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "label": [
+        "Simulation: full replay",
+        "仿真：从头运行"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/mech-start.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "label": [
+        "Simulation: saved stage replay",
+        "仿真：从保存状态开始"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/mech-saved.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "label": [
+        "Simulation: full program verification",
+        "仿真：完整程序验证"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/mech-whole.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "label": [
+        "DexJoCo: Hanoi",
+        "DexJoCo：汉诺塔"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/result-hanoi.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "label": [
+        "DexJoCo: block stacking",
+        "DexJoCo：堆积木"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/result-stack.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "label": [
+        "DexJoCo: cook and pack",
+        "DexJoCo：烹饪打包"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/result-cook.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "label": [
+        "RoboTwin: hanging a mug",
+        "RoboTwin：挂杯"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/hanging_mug.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "label": [
+        "LIBERO: mug into microwave",
+        "LIBERO：杯子放进微波炉"
+      ],
+      "kind": "video",
+      "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/lb-kitchen6_mug_microwave.mp4",
+      "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    }
   ]
 }
