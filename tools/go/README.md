@@ -25,6 +25,69 @@ The [viewer](../../docs/lab/go63/archive.js) checks the original compressed file
 
 Run `HP_BROWSER=chrome node tools/go/records.mjs http://127.0.0.1:4198/` to exercise the published-game controls, inspect exactly what the page sends to the engine and check SGF exports. For offline use, copy each compressed game file into `docs/media/sources/` as `go62-start-games.csv.gz` or `go63-start-games.csv.gz` for `cold.csv.gz` and `go62-games.csv.gz` or `go63-games.csv.gz` for `endpoint.csv.gz`.
 
+## A new match against Pachi 500
+
+[Check our first game](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-selected&rival=rerun&game=1#go-check) · [Check the author’s first game](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-selected&rival=pachi&game=1#go-check)
+
+We ran the browser’s 6.3 final player against Pachi 12.90. The [author’s 384/512](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/results/go.csv) and [our 358/512 (69.92%)](rematch.csv) come from separate matches. Both use 256 seeds with one game per color. Our Pachi binary differs from the author’s. All four data files match [the reference hashes](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/opponents.sha256). See [the build fingerprints](rematch.json).
+
+| 6.3 final | Black | White | Combined |
+| --- | ---: | ---: | ---: |
+| Author’s games | 190 / 256 | 194 / 256 | 384 / 512 |
+| Browser against Pachi | 170 / 256 | 188 / 256 | 358 / 512 |
+
+For the same seed and color, 6.3 won both games in 275 cases and lost both in 45. In 109 cases it won only the original game. In 83 it won only the rematch. All 512 move sequences differed. In every game, Pachi was the first to choose a different move.
+
+In game 1, the player opened at the same point in both matches. Pachi changed its very first reply. The published game ended with Black ahead by 3.5 points. In our game White won by 10.5. Switching between the two series keeps the game number, seed and player color fixed.
+
+**During the match**, [the runner](rematch.py) uses the author’s [paired match protocol](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/match.py) and unmodified [referee](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/arena.py). The [GTP adapter](live.mjs) gives Chrome the seed and the incoming commands. Only the engine module, WebAssembly player and policy file are available to that page. Pachi runs as a separate native process. Neither player gets the recorded game. Each side generates new moves from an empty board. The player may add up to 3,072 simulations per move. Pachi uses 500 playouts, one search thread, no DCNN and no resignation. Both engines and the independent referee use 7.5 komi and area scoring. An unfinished game or disagreement over the winner contributes zero wins and stays in the denominator.
+
+**After the match**, the [native check](rematch_check.py) runs Weng’s C++ player with the same single-precision math functions as the browser. It receives the seed, player color and Pachi’s moves. It reproduced all 108,599 decisions. Both implementations agreed on the final margins and 123,496,524 new simulations across the 512 finished games. The report uses zero-based game IDs and one-based move numbers. An empty `first_changed_ply` means no move changed against the original within the available record. The gallery’s Verify mode repeats the check in the browser from [our compressed records](../../docs/lab/go63/rematch.csv.gz). It runs the selected player again with the responses from that series.
+
+### Why game 20 can change
+
+[Check the 20th game in the browser](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-selected&rival=rerun&game=20&move=172#go-check) · [Builds](match_math.sh) · [Comparison](check_math.py)
+
+White played J13 on move 172. When we replayed only Black’s moves into a native build on Apple silicon, White chose E13. The [player](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/6.3/selected/solution.h#L1467-L1481) uses exponentials to turn differences between candidate scores into priorities. A small rounding difference can change which branch gets the next simulation.
+
+We compiled the player once, then linked the same object file against four combinations of the system math library and the [math functions from WASI SDK 35](https://github.com/WebAssembly/wasi-libc/tree/1b72a152edb329d7b8400d03d5db85ede3dd13ac/libc-top-half/musl/src/math). All checks use seed 1452522833 and the same Pachi replies. The checker stops on the first disagreement.
+
+| Native math | E13 visits | J13 visits | New simulations | Move 172 | Result of the comparison |
+|---|---:|---:|---:|---|---|
+| System | 801 | 729 | 1,984 | E13 | First difference |
+| WASI `logf` | 801 | 729 | 1,984 | E13 | First difference |
+| WASI `expf` | 615 | 857 | 1,792 | J13 | Full game matched |
+| WASI `expf` and `logf` | 615 | 857 | 1,792 | J13 | Full game matched |
+
+The visit counts include reused search branches. The last column shows whether the native player matched the browser through the end of the game. In both matching builds, all 202 choices, the total of 244,166 new simulations and the final margin of B+7.5 agreed. Changing just the single-precision exponential was sufficient on this game. The full comparison uses **both** WASI functions. The standard macOS executable can disagree. These checks ran after the match. Neither Pachi’s responses nor the browser’s decisions were changed.
+
+### Check or repeat the match
+
+Use the pinned Go checkout from the build instructions below, including `6.3/endpoint.csv.gz` and `6.3/selected/policy.bin`. The checker reads our game file and does not need Pachi to verify the recorded match. The native build script targets Apple silicon and checks the pinned library sources. Use a new output file when changing native executables.
+
+~~~sh
+git clone https://github.com/WebAssembly/wasi-libc.git /tmp/go-libc
+git -C /tmp/go-libc checkout --detach 1b72a152edb329d7b8400d03d5db85ede3dd13ac
+sh tools/go/match_math.sh /tmp/go-source/go /tmp/go-libc /tmp/go-math
+python3 -B tools/go/check_math.py /tmp/go-source/go /tmp/go-math --game 20
+python3 -B tools/go/check_math.py /tmp/go-source/go /tmp/go-math --game 20 --ply 172
+python3 -B tools/go/rematch_check.py /tmp/go-source/go --engine /tmp/go-math/both --native /tmp/go-native.jsonl
+~~~
+
+The browser computes every preceding move on the program’s side before pausing at the linked position. The native inspection uses `genmove` on those earlier turns and `sample` only at turn 172 to read the counts. In [the original player](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/main.cc#L63-L91) both commands search before selecting a point. The inspection discards the sample. The full-game checks use `genmove` throughout.
+
+For a fresh match, install Playwright and Chrome. The commands below reproduce our macOS arm64 build with Apple Clang 21. The TLS flag enables compiler thread-local storage. Binary hashes include build-specific information. New matches can differ even with the same seeds.
+
+~~~sh
+git clone https://github.com/pasky/pachi.git /tmp/pachi-source
+git -C /tmp/pachi-source checkout --detach f86fc61f6bf10d8ce91ab97e22f3a8bba3098622
+make -C /tmp/pachi-source -j1 MAC=1 DCNN=0 JOSEKIFIX=0 XCFLAGS="-ffp-contract=off -UNO_THREAD_LOCAL" all
+HP_BROWSER=chrome python3 -B tools/go/rematch.py /tmp/go-source/go /tmp/pachi-source /tmp/new-games.jsonl
+python3 -B tools/go/rematch_check.py /tmp/go-source/go --engine /tmp/go-math/both --input /tmp/new-games.jsonl --native /tmp/new-native.jsonl
+~~~
+
+Use `--begin 0 --end 1` on the match command for just the first pair of games. Both commands resume from their own files. Use a fresh path for a different build. To publish a new series, supply all disjoint logs after `--input` and add `--export`. The checker requires all 512 games and rewrites the compressed records, fingerprints and results. The viewer pins the published archive hash and win count in [archive.js](../../docs/lab/go63/archive.js).
+
 ## 6.3 final player
 
 Choose a color and play on the board. Black starts. Click once with a mouse or tap twice on a touch screen. The arrow keys and Enter work on a focused board. Two passes end a game, with 7.5 points for White. Capture dead stones before passing. The [original rules](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/board.h) count stones and enclosed regions on the board as it stands. The game also supports resignation, undo and SGF export. Undo and restoring a tab replay the board history and recompute earlier engine decisions to restore the search state from seed `789692860`.
@@ -73,22 +136,34 @@ node tools/go/panel.mjs /tmp/go-source/go /tmp/pachi-comparison.jsonl 2
 python3 tools/go/report.py /tmp/go-source/go /tmp/pachi-comparison.jsonl
 ~~~
 
-For each game the browser receives the seed, the player’s color and **only Pachi’s moves**. A separate process checks the generated moves, number of simulations and final margin against the published record. This tests the port with recorded responses. It does not re-run Pachi or measure a new win rate.
+For the Pachi check the browser receives the seed, the player’s color and **only Pachi’s moves**. A separate process checks the generated moves, number of simulations and final margin against the published record. This tests the port with recorded responses. It does not re-run Pachi or measure a new win rate.
 
 The [per-game check](verification.csv) covers 512 games in Chrome 159.0.8154.113. All 105,412 generated decisions matched, including passes. Each game matched its original margin and new simulation count, with 118,557,638 new simulations in total. The original player won 190 of 256 games as Black and 194 of 256 as White. The margin column always gives Black’s score minus White’s after komi. The last column fingerprints the ordered array of the selected player’s move indices, serialized as compact JSON.
 
-All four browser players made the same 433,569 decisions as the archived Pachi games. Each run started on an empty board with the published seed and color. The 6.2 starter uses the compiled C++ program for this test.
+### All three opponents
 
-| Player | Complete games | Matching decisions | New simulations | Published wins |
-| --- | ---: | ---: | ---: | ---: |
-| [6.2 starter](verification-62-start.csv) | 512 | 120,951 | 0 | 0 |
-| [6.2 final](verification-62-selected.csv) | 512 | 106,219 | 183,075,152 | 80 |
-| [6.3 starter](verification-63-start.csv) | 512 | 100,987 | 166,503,150 | 1 |
-| [6.3 final](verification.csv) | 512 | 105,412 | 118,557,638 | 384 |
+Each cell links to a per-game report and gives the number of decisions that Chrome reproduced, including passes. Each column uses 512 records per player. Only the opponent’s moves come from the record.
 
-For another version, set `GO_PLAYER=62-start` for the Node command and add `--player 62-start` to the Python command. Set `GO_RIVAL=kata` or `GO_RIVAL=gnu` and use the corresponding `--rival` argument for the other pairings. Use a separate results file per pairing. The [6.2 starter against KataGo](verification-62-start-kata.csv) matched 131,719 decisions. The [GNU Go records](verification-62-start-gnu.csv) have 494 complete games and 18 interrupted games. Of 131,814 matching decisions, 789 belong to interrupted games. Those checks stop at the last recorded move. The reports preserve any disagreement over scoring and do not infer missing results.
+| Browser player | Pachi 500 | GNU Go 10 | KataGo S65M |
+|---|---:|---:|---:|
+| 6.2 starter | [120,951](verification-62-start.csv) | [131,814](verification-62-start-gnu.csv) | [131,719](verification-62-start-kata.csv) |
+| 6.2 final | [106,219](verification-62-selected.csv) | [95,537](verification-62-selected-gnu.csv) | [102,448](verification-62-selected-kata.csv) |
+| 6.3 starter | [100,987](verification-63-start.csv) | [104,497](verification-63-start-gnu.csv) | [115,471](verification-63-start-kata.csv) |
+| 6.3 final | [105,412](verification.csv) | [83,383](verification-63-selected-gnu.csv) | [84,416](verification-63-selected-kata.csv) |
 
-Use an empty results file for a fresh run. The script resumes from completed rows if interrupted. The report checks the WebAssembly fingerprint and compares every row against the pinned upstream record and the table in this repository.
+Across 6,144 records, the browser reproduced all 1,282,854 available decisions. In the 6,044 completed games, the final margins and the counts of new simulations matched the arena records for every game. These games used 1,360,464,755 new simulations in total.
+
+- **Incomplete records.** GNU Go stopped early in 100 games. We checked the 4,198 decisions available across 96 of those games. Four empty records have no moves to verify. In both cases the result remains unresolved.
+- **Scoring differences.** In 263 completed games the opponent reported a different margin but the same winner. In seven more the engines disagreed on the winner. The original evaluation treats these seven as unresolved. A match with the arena’s recorded margin does not settle a scoring dispute.
+
+To check the published CSVs against the four upstream game files without starting an engine, run `python3 -B tools/go/summary.py /tmp/go-source/go`. This compares the SHA-256 digest of each ordered move list, the seed, side, result, search count and final margin. It requires both `cold.csv.gz` and `endpoint.csv.gz` for each release.
+
+For a new run select `GO_PLAYER` from `62-start`, `62-selected`, `63-start` or `63-selected`. Set `GO_RIVAL` to `pachi`, `gnu` or `kata`. Give each pairing a separate output path. To test a short prefix, set `GO_GAMES=2` on the Node command. Omit that limit when resuming the same file to run the full panel. The Python report requires all 512 rows and checks the WebAssembly fingerprint.
+
+~~~sh
+GO_PLAYER=63-selected GO_RIVAL=gnu node tools/go/panel.mjs /tmp/go-source/go /tmp/63-selected-gnu.jsonl 1
+python3 -B tools/go/report.py /tmp/go-source/go /tmp/63-selected-gnu.jsonl --player 63-selected --rival gnu
+~~~
 
 ### Sources and notices
 

@@ -27,11 +27,10 @@ export function guide(config,t){
       count:t('The highest returned count wins. Counts usually reflect visits. Reused branches can carry earlier visits, and endgame rules can override a count. The limit is 3,072 new simulations per move.','程序选择最终计数最高的点。计数通常代表访问次数。复用分支时会带入此前的访问，收官时也有规则能调整计数。每手最多新做 3,072 次模拟。')
     }
   }[id];
-  const verified={'63-selected':'105,412','63-start':'100,987','62-selected':'106,219','62-start':'120,951'}[id];
-  const report='https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/go/verification'+(id==='63-selected'?'':'-'+id)+'.csv';
+  const report='https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/go/README.md#all-three-opponents';
   return {...describe,benchmark:t(
     `Jiayi Weng tested this player against three opponents, 512 games each. It won ${pachi} against Pachi 500, ${gnu} against GNU Go 10 and ${kata} against KataGo S65M.`,
     `Jiayi Weng 用这版程序分别对战三个对手，每组 512 局。对 Pachi 500 胜 ${pachi} 局，对 GNU Go 10 胜 ${gnu} 局，对 KataGo S65M 胜 ${kata} 局。`),
-    proof:verified?`<p>${t(`Given Pachi’s moves, the color and the seed, Chrome matched all ${verified} decisions in the 512 recorded games. These checks use the recorded opponent replies.`,`只给定 Pachi 的落子、执子颜色和种子，Chrome 在这 512 局中重新算出的 ${verified} 手全部吻合。对手应手取自原棋谱。`)} <a href="${report}" target="_blank" rel="noopener">${t('Check each game','逐局核对')} ↗</a></p>`:''
+    proof:`<p>${t('Against the three recorded opponents, Chrome reproduced every available decision. A game with an incomplete record stops at its last move.','把三个对手的应手逐步送入程序，Chrome 重算出的本方决策与现有记录全部吻合，残谱核对至最后一手。')} <a href="${report}" target="_blank" rel="noopener">${t('See the comparisons','查看逐局对照')} ↗</a></p>`
   };
 }

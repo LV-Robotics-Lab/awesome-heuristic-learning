@@ -52,6 +52,9 @@ try{
     assert((await find('checked').innerText()).endsWith(n+' / '+n));
     assert.equal(await page.locator('.lab-tabs [aria-current]').count(),1);
     const [init,...commands]=await page.evaluate(()=>window.sent);
+    assert.equal(await find('rival').inputValue(),rival);
+    const results=await find('results').getAttribute('href');
+    assert(results.endsWith(rival==='rerun'?'/tools/go/rematch.csv':'/results/go.csv'));
     assert.equal(init.type,'reset');
     assert.deepEqual(init.moves,[]);
     assert.equal(commands.length,plies);
@@ -67,6 +70,7 @@ try{
       const [file]=await Promise.all([page.waitForEvent('download'),find('save').click()]);
       const sgf=readFileSync(await file.path(),'utf8');
       assert(sgf.includes(' (recorded)]'));
+      assert.equal(sgf.includes('Pachi 500 · rerun (recorded)]'),rival==='rerun');
       assert.equal(sgf.match(/;[BW]\[/g).length,plies);
       if(flag==='ok')assert(sgf.includes('RE['+score+']'));
       else assert(!sgf.includes('RE['));
@@ -78,6 +82,32 @@ try{
   await check('63-start','gnu',2,2,24,48,'warn','48','zh');
   await check('62-selected','pachi',455,1,198,396,'ok','W+30.5');
   await check('63-selected','pachi',1,1,238,476,'ok','B+3.5','zh');
+  await check('63-selected','rerun',1,1,183,366,'ok','W+10.5');
+  await check('63-selected','rerun',2,2,191,383,'ok','W+25.5','zh');
   await check('63-selected','gnu',248,2,0,0,'warn','Empty record');
+  // A shared position must be reached from the empty board. The running
+  // program supplies White's 86 decisions, including the disputed move.
+  const seek=new URL('?player=63-selected&rival=rerun&game=20&move=172#go-check',base);
+  await page.goto(seek.href,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('[data-match=auto]')?.textContent==='Resume'&&
+    document.querySelector('[data-match=captures]')?.textContent.includes('172 / 404'),null,{timeout:90000});
+  const log=await page.evaluate(()=>window.sent);
+  assert.equal(log.length,173);
+  assert.deepEqual(log[0].moves,[]);
+  for(const [index,msg] of log.slice(1).entries()){
+    assert.equal(msg.type,index%2?'advance':'play');
+    assert.equal('move' in msg,index%2===0);
+  }
+  assert((await find('checked').textContent()).endsWith('86 / 202'));
+  assert((await find('message').textContent()).includes('J13'));
+  const top=await find('candidates').locator('[data-p]').evaluateAll(rows=>
+    rows.slice(0,2).map(r=>[r.children[0].textContent,+r.children[3].textContent]));
+  assert.deepEqual(top,[['J13',857],['E13',615]]);
+  const comparison=await find('summary').innerText();
+  assert(comparison.includes('801')&&comparison.includes('729'));
+  await find('step').click();
+  await page.waitForFunction(()=>document.querySelector('[data-match=captures]')?.textContent.includes('173 / 404'));
+  assert(!(await find('summary').innerText()).includes('801'));
+  console.log('Game 20, move 172',top);
   assert.deepEqual(errors,[]);
 }finally{await browser.close()}

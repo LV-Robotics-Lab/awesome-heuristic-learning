@@ -1,5 +1,6 @@
 // Usage: node tools/go/panel.mjs /checkout/go results.jsonl 4
 // GO_PLAYER selects the WASM player. GO_RIVAL selects pachi, gnu or kata.
+// GO_GAMES limits a fresh check to the first N games. Omit it to resume all 512.
 // The only moves sent to the worker are the opposing
 // color's moves. Compare the returned actions against the record in Node.
 import {readFileSync,existsSync,appendFileSync} from 'node:fs';
@@ -32,6 +33,9 @@ const games=gunzipSync(records).toString().trim().split(/\r?\n/).slice(1)
       moves:moves.trim()?moves.trim().split(/\s+/).map(Number):[]};
   });
 assert.equal(games.length,512);
+const limit=Number(process.env.GO_GAMES??games.length);
+assert(Number.isInteger(limit)&&limit>0&&limit<=games.length,'GO_GAMES must be 1 to 512');
+games.length=limit;
 const contents={
   '/':['text/html','<!doctype html><title>Local Go verification</title>'],
   '/engine.js':['text/javascript',readFileSync(new URL('../../docs/lab/go63/engine.js',import.meta.url))],
@@ -78,7 +82,8 @@ if(existsSync(output)){
     const row=JSON.parse(line);
     assert.equal(row.wasm,wasm);
     assert.equal(row.rival??'pachi',rival);
-    assert(Number.isInteger(row.id)&&row.id>=0&&row.id<games.length&&!seen.has(row.id));
+    assert(Number.isInteger(row.id)&&row.id>=0&&row.id<games.length&&!seen.has(row.id),
+      'The log contains a duplicate or out-of-range game. Use the original limit or a fresh log.');
     seen.set(row.id,row);
   }
 }

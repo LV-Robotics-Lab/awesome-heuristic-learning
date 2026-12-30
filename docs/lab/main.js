@@ -1,4 +1,4 @@
-import {attachChecks} from './checks.js?v=joint5';
+import {attachChecks} from './checks.js?v=panels';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=paths';
@@ -34,12 +34,13 @@ function goControls(id,signal){
   const modes='<select class="g-player" aria-label="'+tr('Go player','围棋版本')+'">'+goVariants.map(key=>
     '<option value="'+key+'"'+(player===key?' selected':'')+'>'+name(key)+'</option>').join('')+
     '</select><div class="go-modes" role="group" aria-label="'+tr('Go mode','对局方式')+'">'+
-    [['go63',tr('Play','对弈')],['go',tr('Self-play','自弈')],['go-check',tr('Verify','核对原局')]].map(([key,label])=>
+    [['go63',tr('Play','对弈')],['go',tr('Self-play','自弈')],['go-check',tr('Verify','核对棋谱')]].map(([key,label])=>
       '<a href="'+link(key).replaceAll('&','&amp;').replaceAll('"','&quot;')+'"'+(id===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
   panel.addEventListener('change',event=>{
     if(!event.target.matches('.g-player'))return;
     const url=new URL(link(id),location.href);
     url.searchParams.set('player',event.target.value);
+    if(event.target.value!=='63-selected'&&url.searchParams.get('rival')==='rerun')url.searchParams.set('rival','pachi');
     history.replaceState(null,'',url);active='';choose(id);
     panel.querySelector('.g-player')?.focus({preventScroll:true});
   },{signal});
@@ -227,7 +228,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=paths').then(({mount})=>{
+    import('./go63/index.js?v=second').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});

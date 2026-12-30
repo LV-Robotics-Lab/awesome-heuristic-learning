@@ -2,10 +2,10 @@
 // demo never changes the evidence or implies that a custom input was tested.
 const root='https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/';
 const proofs={
-  '62-start':['120,951','verification-62-start.csv'],
-  '62-selected':['106,219','verification-62-selected.csv'],
-  '63-start':['100,987','verification-63-start.csv'],
-  '63-selected':['105,412','verification.csv']
+  '62-start':['120,951','131,814','131,719'],
+  '62-selected':['106,219','95,537','102,448'],
+  '63-start':['100,987','104,497','115,471'],
+  '63-selected':['105,412','83,383','84,416']
 };
 function evidence({id,t,player,pool,grip,fluid}){
   // Each result names the quantity checked, its limit, and the underlying files.
@@ -59,14 +59,14 @@ function evidence({id,t,player,pool,grip,fluid}){
       t('Both colors use the same rules. Two consecutive passes end a game. These games test agreement with C++. Playing strength requires a separate opponent.',
         '黑白使用同一策略，双方连续停着后结算。这项核对衡量实现的一致性，不能用来推断对外胜率。'),
       'go/README.md#62-starter','go/check.mjs',t('Verification code','核验代码'));
-    const [n,report]=proofs[player];
+    const [pachi,gnu,kata]=proofs[player];
     const name=player[0]+'.'+player[1]+' '+(player.endsWith('start')?t('starter','初版'):t('final','终版'));
-    return row(name+' · Pachi 500',
-      t(`The browser generated all ${n} of this player’s moves in 512 published games. Every move, final margin and count of new simulations matched.`,
-        `用作者 512 局的种子和对方应手，浏览器独立算出本方的 ${n} 手落子。每手、每局终局分差和新增模拟总数都与记录一致。`),
-      t('The worker sees only the opponent’s past moves and the seed. Verify checks a recorded game. In Play your moves replace the opponent’s.',
-        '核对时只把种子和对手已经下出的棋送入引擎。切换到对弈后，引擎会根据你实际下的棋重新计算。'),
-      'go/README.md#verify-a-published-game','go/'+report,t('512 games','512 局记录'));
+    return row(name+' · '+t('Recorded opponents','按棋谱核对'),
+      t(`The browser matched every available move by this player against Pachi (${pachi}), GNU Go (${gnu}) and KataGo (${kata}). Each pairing has 512 records.`,
+        `各用 512 份棋谱，浏览器重算本方对 Pachi 的 ${pachi} 手、对 GNU Go 的 ${gnu} 手、对 KataGo 的 ${kata} 手，与现有记录逐手吻合。`),
+      t('The engine gets a seed and the opponent’s replies. A completed game also checks the margin and search count. Interrupted games stop at the last recorded move.',
+        '引擎按种子和对手应手计算。完整对局另核对分差和新增模拟次数，中断的棋局只核对到最后一手。'),
+      'go/README.md#all-three-opponents','go/'+(player==='63-selected'?'verification':'verification-'+player)+'.csv',t('Pachi records','Pachi 逐局对照'));
   }
   if(id==='pen'&&grip!=='standard')return row(t('17.6 mm pen · Two grips','17.6 mm 粗笔 · 两套抓握'),
     t('On 128 releases per grip, Python and the browser agreed on every pass and failure. The original grip passed 113 times. Changing 62 joint targets raised that to 118.',

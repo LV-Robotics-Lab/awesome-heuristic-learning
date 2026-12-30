@@ -22,14 +22,27 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def compare(base, report, player, rival='pachi'):
-    source, binary, _ = PLAYERS[player]
+def table_path(player, rival):
+    if rival == 'pachi':
+        suffix = '' if player == '63-selected' else '-' + player
+    else:
+        suffix = '-' + player + '-' + rival
+    return HERE / ('verification' + suffix + '.csv')
+
+
+def records_for(base, player, rival):
+    source, _, _ = PLAYERS[player]
     filename = 'endpoint.csv.gz' if source.endswith('selected') else 'cold.csv.gz'
     raw = (base / Path(source).parent / filename).read_bytes()
     if digest(raw) != HASHES[player]:
         raise ValueError('Unexpected game records. Check revision and LFS checkout.')
-    records = [row for row in csv.DictReader(io.StringIO(gzip.decompress(raw).decode()))
-               if row['rival'] == rival]
+    return [row for row in csv.DictReader(io.StringIO(gzip.decompress(raw).decode()))
+            if row['rival'] == rival]
+
+
+def compare(base, report, player, rival='pachi'):
+    _, binary, _ = PLAYERS[player]
+    records = records_for(base, player, rival)
     runs = sorted(map(json.loads, report.read_text().splitlines()), key=lambda r: r['id'])
     if len(records) != 512 or [r['id'] for r in runs] != list(range(512)):
         raise ValueError('Expected 512 unique games in the order of the original file')
@@ -99,10 +112,9 @@ if __name__ == '__main__':
     parser.add_argument('--player', choices=PLAYERS, default='63-selected')
     parser.add_argument('--rival', choices=['pachi','gnu','kata'], default='pachi')
     args = parser.parse_args()
-    suffix = '' if args.player == '63-selected' else '-' + args.player
-    if args.rival != 'pachi':
-        suffix = '-' + args.player + '-' + args.rival
-    CSV = HERE / ('verification' + suffix + '.csv')
+    if not __debug__:
+        raise RuntimeError('Python assertions are required')
+    CSV = table_path(args.player, args.rival)
     contents = compare(args.go, args.results, args.player, args.rival)
     if args.write:
         CSV.write_text(contents)

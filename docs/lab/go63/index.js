@@ -1,8 +1,8 @@
 import {revision,slug,github,players,pass,vertex,seed,sha256} from './engine.js?v=pachi';
-import {fetchRecords,rivals,RecordCheck} from './archive.js?v=verify';
+import {fetchRecords,rivals,RecordCheck,fetchRematch,rematchWins,rematchData} from './archive.js?v=second';
 import {goBoard} from './board.js?v=pachi';
 
-import {guide} from './guide.js?v=pachi';
+import {guide} from './guide.js?v=panels';
 const recordURL='https://github.com/'+slug+'/blob/'+revision+'/results/go.csv';
 const colourChar=i=>i===1?'B':'W';
 const sgfPoint=i=>i===pass?'':String.fromCharCode(97+i%19,97+Math.floor(i/19));
@@ -64,6 +64,12 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
   let gameSeed=watch&&[1,2,3,4].includes(+example.get('goSeed'))?+example.get('goSeed'):watch?1:seed;
   const program=version+(weighted?' Final':' Starter');
   const modelLabel=weighted?'policy.bin · '+modelSize:t('Rules only','仅规则');
+  const canRerun=player==='63-selected';
+  const rerunName=t('Pachi · rerun','Pachi · 重赛');
+  const freshText=t(`The browser player faced Pachi 500 twice per seed, once per color. It won ${rematchWins}/512. Our Pachi 12.90 binary differs from the author’s. Here, Pachi’s moves come from that rerun.`,
+    `我们让浏览器程序和 Pachi 500 在全部 256 个种子上交换黑白重赛，胜 ${rematchWins}/512。本地编译的 Pachi 12.90 与作者使用的可执行文件不同。这里逐手重算本方，对方按重赛棋谱落子。`);
+  const compareLink='?player=63-selected&amp;rival=rerun&amp;game=20&amp;move=172'+t('','&amp;lang=zh')+'#go-check';
+  const mathNotes=rematchData.replace('rematch.csv','README.md#why-game-20-can-change');
   const gameText=verify?t('The program calculates its moves here. Only the opponent’s replies come from the selected record. Choose Play to end to check every decision and the final score.','我方程序在浏览器里逐手决策。只有对方的落子来自所选棋谱。点击「下到终局」可核对全部决策和终局分差。'):t('One program chooses both colors using the deterministic genmove rule. It searches the current board for every move.','同一程序轮流执黑、白，按确定性的 genmove 规则，根据当前棋局逐手计算。');
   panel.innerHTML=`<div class="go-match${verify?' g-verify':''}${watch?' g-watching':''}${scoring?' g-rules':''}">
     <div class="g-main">
@@ -75,6 +81,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
       ${verify?`<div class="g-records">
         <select data-match="rival" aria-label="${t('Recorded opponent','棋谱中的对手')}" disabled>
           ${Object.entries(rivals).map(([key,name])=>`<option value="${key}">${name}</option>`).join('')}
+          ${canRerun?`<option value="rerun">${rerunName}</option>`:''}
         </select>
         <label>${t('Game','局号')} <select data-match="record" aria-label="${t('Game number from 1 to 512','局号 1 到 512')}" disabled></select></label>
         <span data-match="checked"></span>
@@ -123,13 +130,15 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
           <p>${rule}</p>
           <p>${count}</p>
           <p>${scoring?t('The weights rank moves. They have no units.','权重只表示落点的优先级，没有单位。'):t('Prior is the initial share assigned to a point. Count is the final search output. Neither value estimates the chance of winning.','先验表示推演前分给该点的权重占比，计数是搜索最终输出。两项都不能当作胜率。')}</p>
-          <h3>${verify?t('Checking a published game','核对作者的原局'):watch?t('Self-play','自弈方式'):t('How to play','对弈规则')}</h3>
+          <h3>${verify?t('Checking a recorded game','核对棋谱'):watch?t('Self-play','自弈方式'):t('How to play','对弈规则')}</h3>
           <p>${watch?gameText:t('Click a point or use the arrow keys and Enter. On touch screens, tap again to confirm. Undo and restore recompute past engine turns with the same seed. Each version keeps its own game for this tab.','点交叉点或用方向键选点并回车。触屏点两次确认。悔棋和恢复棋局时会按原种子重算程序走过的每一手。当前标签页分别保存各版本的对局。')}</p>
           ${verify?`<p>${t('We check the compressed record against its published file hash. A separate worker starts with the original color and seed. Its reply is compared after each decision. Play stops at the first mismatch. An interrupted game ends at the last available move and has no result.','网页校验原始棋谱文件的哈希。独立线程从原局的执子颜色和种子开始计算。每次程序走完才比对，第一处不一致就停。原局若中断，只核对至最后一手，不判胜负。')}</p>
           <p>${t('At the end we also check the number of new simulations and Black’s area minus White’s, including komi. If the opponent counted differently, we show both scores. Game 1 here corresponds to row ID 0 in the verification tables.','终局还会核对新增模拟次数和黑棋扣除白棋贴目后的分差。对手计分不同时会列出两个分差。页面第 1 局对应核对表的编号 0。')}</p>
-          <a target="_blank" rel="noopener" href="${github+config.records}">${t('Source records','原始棋谱')} ↗</a>`:`<p>${t('Black starts. White receives 7.5 points. Capture dead groups before passing. After two consecutive passes, the engine counts stones and enclosed empty points on the board as it stands. Seed ','黑先行，白贴 7.5 目。停一手之前请先提净死子。双方连续停着后按盘面上的棋子和围住的空点计分。种子 ')}${gameSeed}.</p>`}
+          <a target="_blank" rel="noopener" href="${github+config.records}">${t('Author’s games','作者原谱')} ↗</a>${canRerun?` · <a target="_blank" rel="noopener" href="${rematchData}">${t('Our rerun','重赛记录')} ↗</a>`:''}`:`<p>${t('Black starts. White receives 7.5 points. Capture dead groups before passing. After two consecutive passes, the engine counts stones and enclosed empty points on the board as it stands. Seed ','黑先行，白贴 7.5 目。停一手之前请先提净死子。双方连续停着后按盘面上的棋子和围住的空点计分。种子 ')}${gameSeed}.</p>`}
           <h3>${player==='63-selected'?t('Where 75% comes from','75% 是怎么来的？'):t('Published games','原始评测')}</h3>
           <p>${benchmark}</p>
+          ${canRerun?`<p>${t(`In a separate match against a local build of Pachi 12.90, this page’s engine won ${rematchWins} of 512 games. Choose Verify → Pachi · rerun to check its moves.`,`使用本地编译的 Pachi 12.90 重新对弈，网页引擎共胜 ${rematchWins}/512。选择「核对棋谱」中的「Pachi · 重赛」可逐局检查。`)} <a target="_blank" rel="noopener" href="${rematchData}">${t('Results','逐局结果')} ↗</a></p>
+          <p><a href="${compareLink}" target="_blank" rel="noopener">${t('Inspect move 172 in game 20','查看第 20 局第 172 手')} ↗</a> ${t('The same player chooses two different points when we change the math library.','同一份程序，换用不同的数学库，这一手就选了不同的落点。')}</p>`:''}
           ${proof}
           <a target="_blank" rel="noopener" href="${recordURL}">${t('Original results','原始成绩')} ↗</a>
         </div>
@@ -154,12 +163,16 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
   <div class="lab-note"><span class="blurb">${watch?gameText:t(`In the author’s tests, this version won ${pachi} of 512 games against Pachi 500. Your game runs on this device.`,`在作者对 Pachi 500 的测试中，这版程序 512 局胜 ${pachi} 局。对弈在你的设备上运行。`)}</span>
   <span class="references">
     <a class="upstream" target="_blank" rel="noopener" href="${upstream}">C++ ↗</a>
-    <a class="upstream" target="_blank" rel="noopener" href="${recordURL}">${t('Results','作者评测')} ↗</a>
+    <a class="upstream" data-match="results" target="_blank" rel="noopener" href="${recordURL}">${t('Results','作者评测')} ↗</a>
     <button type="button" class="upstream check-toggle">${t('Verification','复现核对')}</button>
   </span></div>`;
   const init=watch?{human:0,moves:[]}:getSave(slot);
   let worker,s,human=init.human,lastMove=null,resigned=!!init.resigned,ready=false,waiting=false,serial=0,ask=null,tap=-1,loaded=false;
-  let autoplay=watch,fast=watch&&example.get('move')==='end',timer;
+  // Numeric links seek by computing every turn from the empty board.
+  // Stop only after accepting the requested move and checking its record.
+  const target=Number(example.get('move'));
+  let stopAt=verify&&Number.isSafeInteger(target)&&target>0?target:0;
+  let autoplay=watch,fast=watch&&(example.get('move')==='end'||stopAt>0),timer;
   const board=goBoard(el('board'),signal,play,preview,t,watch);
   const finished=()=>resigned||s?.finished||!!test?.done;
   const canMove=()=>ready&&s&&!waiting&&!finished()&&s.side===human&&!ask;
@@ -174,19 +187,28 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
   function pickRecord(updateURL=false){
     const rival=el('rival').value,number=+el('record').value;
     const game=games[rival][number-1];
+    const rerun=rival==='rerun';
+    $('.lab-note .blurb').textContent=rerun?freshText:gameText;
+    el('results').href=rerun?rematchData:recordURL;
+    el('results').textContent=(rerun?t('Rerun scores','重赛成绩'):t('Results','作者评测'))+' ↗';
     test=new RecordCheck(game);gameSeed=game.seed;
     if(updateURL){
       const url=new URL(location.href);
       url.searchParams.set('rival',rival);url.searchParams.set('game',number);
       url.searchParams.delete('move');
       history.replaceState(null,'',url);
-      autoplay=true;fast=false;
+      autoplay=true;fast=false;stopAt=0;
     }
     reset();
   }
+  function enableRecords(){
+    for(const opt of el('rival').options)opt.disabled=!Object.hasOwn(games,opt.value);
+  }
   function configureRecords(){
     const opponent=el('rival'),number=el('record');
-    opponent.value=Object.hasOwn(rivals,example.get('rival'))?example.get('rival'):'pachi';
+    const requested=example.get('rival');
+    enableRecords();
+    opponent.value=Object.hasOwn(games,requested)?requested:Object.keys(games)[0];
     const game=+example.get('game');
     number.replaceChildren(...Array.from({length:512},(_,i)=>new Option(i+1,i+1)));
     number.value=Number.isInteger(game)&&game>=1&&game<=512?game:1;
@@ -203,23 +225,23 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
     counter.textContent=t('Matched ','吻合 ')+tally;
     counter.title=t('Only the program’s moves are counted. Seed ','只统计程序算出的落子。种子 ')+game.seed;
     const fromProgram=index>0&&(index-1)%2+1===color;
-    const origin=fromProgram?t('Computed','现算'):t('Recorded','原谱');
+    const origin=fromProgram?t('Computed','现算'):t('Recorded','棋谱');
     const last=index?origin+' · '+point(moves[index-1]):colour(color)+' · '+label;
     const status=t('Move ','第 ')+index+t('',' 手');
     const flag=!!failure||done&&partial?'warn':done?'ok':'';
     el('message').dataset.flag=hint.dataset.flag=flag;
     const margin=n=>(n>0?'B+':'W+')+Math.abs(n);
     const live=colour(color)+' · '+t('Computed','浏览器计算');
-    const recorded=colour(3-color)+' · '+t('Recorded','原谱落子');
+    const recorded=colour(3-color)+' · '+t('Recorded','棋谱落子');
     const note=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;
     const movesChecked=total?t('Moves matched','落子吻合'):t('No decisions','无可核对决策');
-    let desc=note(live,label)+note(recorded,rival);
+    let desc=note(live,label)+note(recorded,game.key==='rerun'?rerunName:rival);
     if(failure){
       el('message').textContent=status+' · '+t('Mismatch','不一致');
       const actual=failure==='move'?point(s.moves.at(-1)):failure==='margin'?margin(s.area-s.komi):failure==='trials'?trials:index;
       const wanted=failure==='move'?point(moves[index-1]):failure==='margin'?margin(game.margin):failure==='trials'?game.trials:moves.length;
       const reason={move:t('Move','落子'),margin:t('Margin','分差'),trials:t('Simulations','模拟次数'),length:t('Game length','总手数')};
-      desc=note(status,reason[failure])+note(t('Computed / Recorded','现算 / 原谱'),actual+' / '+wanted);
+      desc=note(status,reason[failure])+note(t('Computed / Recorded','现算 / 棋谱'),actual+' / '+wanted);
     }else if(done){
       if(partial){
         el('message').textContent=index?t('Record ends at move ','原谱止于第 ')+index+t('',' 手'):t('Empty record','空棋谱');
@@ -231,7 +253,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
       }
     }else{
       el('message').textContent=autoplay?last:t('Paused','暂停')+' · '+last;
-      if(index&&fromProgram)desc=note(t('Computed / Recorded','现算 / 原谱'),point(s.moves.at(-1))+' / '+point(moves[index-1]))+note(t('New simulations so far','累计新增模拟'),trials.toLocaleString('en-US'));
+      if(index&&fromProgram)desc=note(t('Computed / Recorded','现算 / 棋谱'),point(s.moves.at(-1))+' / '+point(moves[index-1]))+note(t('New simulations so far','累计新增模拟'),trials.toLocaleString('en-US'));
     }
     hint.innerHTML=desc;
     el('captures').textContent=index+' / '+moves.length+t(' moves',' 手');
@@ -253,7 +275,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
     for(const i of sides){
       el('side'+i).setAttribute('aria-pressed',String(i===human));
       el('side'+i).disabled=waiting||!!ask||(!ready&&init.moves.length>0);
-      el('who'+i).textContent=test&&test.game.color!==i?test.game.rival:i===human?t('You','你'):label;
+      el('who'+i).textContent=test&&test.game.color!==i?(test.game.key==='rerun'?rerunName:test.game.rival):i===human?t('You','你'):label;
       el('where'+i).textContent=position(i);
     }
     board.sync(s,human,able);
@@ -267,7 +289,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
       el('auto').disabled=!ready;
       el('auto').textContent=end?t('Replay','重播'):autoplay?t('Pause','暂停'):t('Resume','继续');
       el('step').disabled=!ready||waiting||end;
-      el('end').disabled=!ready||end||(autoplay&&fast);
+      el('end').disabled=!ready||end||(autoplay&&fast&&!stopAt);
     }
     el('message').textContent=!s||!ready?t('Preparing game…','正在准备…'):
       end?(resigned?t('Resigned','已认输'):s.passes>=2?t('Two passes','连续停着'):t('Move limit','手数上限'))+' · '+result(s,human,resigned):
@@ -299,7 +321,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
     if(!r&&test){
       info.innerHTML=`<h3>${t('Reading the board','读取棋局')}</h3><p>${gameText}</p>`;
       table.textContent='';
-      log.innerHTML=line(t('Original seed','原局种子'),test.game.seed)+line(t('Model','参数'),modelLabel);
+      log.innerHTML=line(t('Seed','种子'),test.game.seed)+line(t('Model','参数'),modelLabel);
       return;
     }
     if(!r){
@@ -314,6 +336,14 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
     const top=order.slice(0,5);
     info.innerHTML=`<h3>${t('Move ','第 ')}${r.ply}${t('',' 手')} · ${colour(r.side)} <em>${point(r.choice)}</em></h3>
       <p>${scoring?t('The largest surviving weight decides the move. Each weight comes directly from the current position.','程序只看当前盘面，根据保留下来的权重，选取权重最高的落点。'):t('The player returns a count for each move. The largest count decides the reply.','程序为每个候选点返回一个计数，选择计数最高的应手。')}</p>`;
+    if(test?.game.key==='rerun'&&test.game.id===19&&test.index===172&&!test.failure){
+      // This note is a separate native measurement. The counts and choice
+      // above and below always come from the live worker.
+      info.querySelector('p').innerHTML=t(
+        'With the macOS math library, E13 led J13 by 801 visits to 729. Switching just the single-precision exponential changed the choice.',
+        '用 macOS 数学库时，E13 的访问数为 801，超过 J13 的 729。只换单精度指数函数，选择就变了。'
+      )+` <a href="${mathNotes}" target="_blank" rel="noopener">${t('Four builds','四组对照')} ↗</a>`;
+    }
     table.innerHTML=`<div class="g-row g-label"><span>${t('Point','落点')}</span><span>${scoring?t('Relative weight','相对权重'):t('Relative count','相对计数')}</span><span>${t('Prior','先验')}</span><span>${scoring?t('Weight','权重'):t('Count','计数')}</span></div>`+
       top.map(i=>`<button class="g-row ${i===r.choice?'g-choice':''}" data-p="${i}">
         <span>${point(i)}</span><span><i style="width:${100*r.counts[i]/r.counts[r.choice]}%"></i></span>
@@ -344,13 +374,14 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
   function nextMove(){if(ready&&!waiting&&!finished())run(test?test.next():{type:'advance'})}
   if(watch){
     el('auto').onclick=()=>{
+      stopAt=0;
       if(finished()){autoplay=true;fast=false;reset();return}
       autoplay=!autoplay;fast=false;sync();schedule();
     };
     el('step').onclick=()=>{
-      autoplay=false;fast=false;clearTimeout(timer);nextMove();
+      stopAt=0;autoplay=false;fast=false;clearTimeout(timer);nextMove();
     };
-    el('end').onclick=()=>{autoplay=fast=true;sync();schedule()};
+    el('end').onclick=()=>{stopAt=0;autoplay=fast=true;sync();schedule()};
     document.addEventListener('visibilitychange',schedule,{signal});
   }
   function play(i){
@@ -396,8 +427,26 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
         if(verify){
           el('progress').hidden=true;
           el('size').textContent=t('Verifying game records…','校验原始棋谱…');
-          try{games??=await fetchRecords(config,signal)}
-          catch{if(!signal.aborted&&serial===d.id)fail('record-download');return}
+          try{
+            if(!games){
+              // A slow or unavailable second archive cannot hold up the
+              // requested game. Only enable a series once its hash checks.
+              const published=()=>fetchRecords(config,signal);
+              const local=async()=>({rerun:await fetchRematch(signal)});
+              const preferLocal=canRerun&&example.get('rival')==='rerun';
+              const records=await (preferLocal?local:published)();
+              if(signal.aborted||serial!==d.id)return;
+              games=records;
+              if(canRerun){
+                const more=preferLocal?published:local;
+                more().then(extra=>{
+                  if(signal.aborted||games!==records)return;
+                  Object.assign(games,extra);
+                  enableRecords();
+                },()=>{}); // The unavailable series stays disabled.
+              }
+            }
+          }catch{if(!signal.aborted&&serial===d.id)fail('record-download');return}
           if(signal.aborted||serial!==d.id)return;
         }
         ready=true;$('.g-load').hidden=true;
@@ -411,6 +460,10 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
         waiting=!!d.reply;s=d.state;
         if(test&&!d.reply&&s.ply){
           try{test.accept(s,d.decision)}catch{fail('record-sync');return}
+          if(stopAt&&test.index===stopAt){
+            stopAt=0;
+            fast=autoplay=false;
+          }
         }
         drawCalls(d.calls);
         if(d.decision)lastMove=d.decision;
@@ -443,7 +496,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
   };
   el('pass').onclick=()=>play(pass);
   el('commit').onclick=()=>play(tap);
-  el('new').onclick=()=>{if(watch){autoplay=true;fast=false;reset()}else check('new',()=>reset())};
+  el('new').onclick=()=>{if(watch){stopAt=0;autoplay=true;fast=false;reset()}else check('new',()=>reset())};
   el('resign').onclick=()=>check('resign',()=>{resigned=true;remember();sync()});
   el('undo').onclick=()=>reset(s.moves.slice(0,s.ply-(s.side===human?2:1)));
   el('save').onclick=()=>exportSGF(s,human,resigned,program,gameSeed,test);
