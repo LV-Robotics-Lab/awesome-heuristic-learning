@@ -21,6 +21,14 @@ try{
     assert.equal(await p.locator('html').getAttribute('lang'),lang==='en'?'en':'zh-CN');
     if(path==='jepa'){
       assert.equal(await p.locator('tbody tr').count(),9);
+      const intact=p.locator('#intact5kb');
+      assert.equal(await intact.getAttribute('data-group'),'runs');
+      const runner=new URL(await intact.locator('a.run').getAttribute('href'),p.url());
+      assert.equal(runner.hash,'#jepa-jiufeng');
+      assert.equal(runner.searchParams.get('task'),'tracking');
+      assert.equal(runner.searchParams.get('revision'),'scheduled');
+      assert.equal(runner.searchParams.get('layout'),'40100');
+      assert.equal(runner.searchParams.get('lang'),lang==='zh'?'zh':null);
       const bad=await p.evaluate(()=>Array.from(document.querySelectorAll('a[href]')).flatMap(a=>{
         const u=new URL(a.href);
         if(u.origin!==location.origin||!u.hash||u.pathname===location.pathname)return [];

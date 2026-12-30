@@ -8,7 +8,7 @@ const base=process.argv[2]||'http://127.0.0.1:4198/';
 const tasks=['pen','ball','go63','g1walk','agendex','fivedemos','tiny-return','drive','mnist','imagenet','maskless','codefield','langid','commands','emg','pybot','classic','loopback','flow','tanks','envpool','rps'];
 const choices=[
   ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#agendex','962'],['#fivedemos','3,072'],
-  ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
+  ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['#jepa-jiufeng','0.70'],['?task=tracking&revision=scheduled&layout=40100#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#cbwbt','15,000'],['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],
   ['#kori-transport','1,024'],['#jepa3d','4,489'],['#one-miss','122.4'],['#hl3550','3,550'],['#kori-load','168'],['#kws','23'],['#loopback','384'],['#camera4999','4,999'],['#tiny-return','610'],['#billiards','600'],['#air-hockey','60'],['#five4564','4,564'],['#maskless','236'],['#ink396','3,920,000'],['#drive','105,626'],['?traffic=highway#drive','12,080'],['?traffic=roundabout#drive','4,535'],['#evojepa','2,999'],['#dex-keypoints','12,960'],['#nero','14,098'],['#piper3658','3,658'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['#make-it-miss','49,999'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','100,000'],['?model=86#mnist','100,000'],['?model=78#mnist','1,317'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['#langid','2,368'],['#commands','6,835'],
@@ -81,6 +81,20 @@ try{
     const url=new URL('jiayi/'+(lang==='zh'?'?lang=zh':'')+'#discussion',base);
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.locator('#discussion .thread-list').first().waitFor();
+    const vision=await page.locator('#vision').evaluate(node=>({
+      shown:[...node.querySelectorAll('a.go-link')].map(a=>a.href),
+      sources:[...node.querySelectorAll('details a')].map(a=>a.href),
+      programs:node.querySelectorAll('details tbody tr').length,
+      refs:window.evidence.article.refs
+    }));
+    assert.equal(vision.programs,8);
+    assert.equal(vision.sources.length,new Set(vision.sources).size);
+    for(const url of vision.refs)assert.ok(vision.sources.includes(url),url);
+    assert.deepEqual(vision.shown.map(s=>new URL(s).searchParams.get('example')),['1','0']);
+    for(const url of vision.shown){
+      assert.equal(new URL(url).hash,'#cifar100');
+      assert.ok(!new URL(url).searchParams.has('model'));
+    }
     const list=page.locator('#discussion li');
     const items=await list.evaluateAll(rows=>rows.map(r=>({
       id:r.dataset.project,sources:[...r.querySelectorAll('.thread-posts a')].map(a=>a.href),

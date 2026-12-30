@@ -27,7 +27,7 @@ import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=traffic1';
 import {attachChecks} from './checks.js?v=traffic1';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
-import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
+import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {tables,visibleTables,tableParams} from './tables.js?v=traffic1';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';

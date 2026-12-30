@@ -3444,15 +3444,15 @@
       "year": 2026,
       "category": "cross",
       "reason": [
-        "A 27B model diagnoses errors in its own graded answers, tries self-edits on practice questions and reverts failures. One reported edit gained 6.6 points on unseen problems.",
-        "一个 27B 模型分析自己的答题失误，在练习题上测试自我修改并撤销失败方案。论文报告其中一次修改在新题上提高 6.6 个百分点。"
+        "A 27B model diagnoses errors in its own graded answers, tries self-edits on practice questions and reverts failures. One edit raised accuracy by 6.6 percentage points on 490 held-out problems.",
+        "一个 27B 模型分析自己的答题失误，在练习题上测试自我修改并撤销失败方案。作者报告，其中一次修改在 490 道留出题上将准确率提高了 6.6 个百分点。"
       ],
       "source": "https://arxiv.org/abs/2611.21885",
       "evidence": "https://arxiv.org/abs/2611.21885",
       "material": null,
       "locator": [
-        "Repair log · turns 33, 35, 38",
-        "修复记录第 33、35、38 轮"
+        "Tables 7 and 13 · Repair log, turns 33, 35, 38",
+        "表 7、表 13 及修复记录第 33、35、38 轮"
       ],
       "duplicateOf": null
     },

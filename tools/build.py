@@ -112,6 +112,10 @@ def generate():
     bundle = {'pong':pong_results(), 'pixel':load('pixel'), 'entries': entries, 'related':related, 'media':media, 'samples':samples, 'scopes':readme.SCOPES}
     # Embed the download so it works from file URLs and static hosts alike.
     bundle['bibtex'] = (DOCS / 'awesome-heuristic-learning.bib').read_text(encoding='utf-8').strip()
+    ids = {e['id'] for e in entries}
+    for key, variant in readme.VARIANTS.items():
+        assert key in ids and variant['demo'] in readme.RUNNABLE
+    bundle['variants'] = readme.VARIANTS
     bundle['markdown'] = []
     for i, name in enumerate(('README.md', 'README.zh-CN.md')):
         content = readme.render(entries, media, load('results'), i, related, bundle['bibtex'])

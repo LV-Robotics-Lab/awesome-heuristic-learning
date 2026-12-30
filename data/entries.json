@@ -2724,8 +2724,8 @@
       "一个 270 亿参数的语言模型查看自己的错误和隐藏状态，提出权重改动，再让改动后的模型与原版做对照。"
     ],
     "detail": [
-      "The authors report a 6.6 percentage point gain on 490 unseen problems in a prespecified paired test. The separate repair experiment starts with a damaged model. Both posts refer to the same study.",
-      "作者报告，在预先设定的 490 道未见题配对测试中，准确率上升了 6.6 个百分点。另一个修复实验从受损模型开始。两条原帖指向同一研究。"
+      "The authors report a gain of 6.6 percentage points on 490 held-out problems in a prespecified paired test. Eight used the same numbers and answers as practice problems, with different wording. The gain remained significant after their removal. The separate repair experiment starts with a damaged model.",
+      "作者报告，在预先设定的 490 道留出题配对测试中，准确率提高了 6.6 个百分点。其中 8 道题与练习题的数字和答案相同，去掉这 8 道题后提升仍显著。另一个修复实验从受损模型开始。"
     ],
     "links": {
       "Project": "https://www.jiajunfan.com/projects/self-rewriting/",

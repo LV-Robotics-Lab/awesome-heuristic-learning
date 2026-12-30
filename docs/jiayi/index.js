@@ -61,7 +61,7 @@ function studies(){
   const part2=[
     [src(t('Pen spinning','转笔'),'bnn','unitree/365b.py'),t('Choose a starting phase from a reading at release or use one fixed phase on every drop.','可以在松笔时读取一次笔的状态来选相位，也能给所有初始条件固定同一个相位。'),run(t('Run','运行'),'pen')+' · '+link('48 '+t('phases','相位'),'../essay/#phase-sweep')+' · '+link(t('Grips','握法'),'#grips')],
     [src(t('Go 6.2','围棋 6.2'),'bnn','go/6.2/start/solution.h')+' · '+src('6.3','bnn','go/6.3/selected/solution.h'),t('Against Pachi 500, the 6.3 final player won 384/512 (75%) in Weng’s tests and 358/512 in a new match with our local Pachi build. The browser can verify both series move by move.','6.3 终版在作者对 Pachi 500 的评测中胜 384/512 局（75%）。与本地编译的 Pachi 重赛，浏览器版胜 358/512 局。两组棋谱均可逐手核对。'),run(t('Play','对弈'),'go63')+' · '+run(t('Self-play','自弈'),'go')+' · '+run(t('Verify','原谱'),'go-check')+' · '+run(t('Rematch','重赛'),'go-check','player=63-selected&rival=rerun&game=1')],
-    [src('CIFAR-100','bnn','cifar100/no-imports/README.md'),t('Run six programs from the essay and five more from the repository. Compare two ways to choose texture features on the same photograph.','可运行主表中的六版及仓库中的另外五版。在同一张照片上比较两种纹理取样方法。'),run(t('Run','运行'),'cifar100')+' · '+link(t('All eight','主表八版'),'#vision')],
+    [src('CIFAR-100','bnn','cifar100/no-imports/README.md'),t('Follow a photograph through 289 pages of votes. The 1.62 MB rules program classified 7,207 of 10,000 test images correctly.','跟着一张照片看完 289 页投票。1.62 MB 的规则程序把10,000 张测试图中答对 7,207 张。'),run(t('Run','运行'),'cifar100')+' · '+link(t('Results','成绩'),'#vision')],
     [src('ImageNet','bnn','imagenet/evaluate.py'),t('Run 6.3 with its original weights. Reranking gets the terrier right but turns the salamander into a lobster. Switch to the published 6.2 or 6.3 rankings for the same photo.','用原始权重运行 6.3。重排后，梗犬识别对了，火蝾螈却被认成了龙虾。可切换到同一张照片在 6.2 或 6.3 的原始排名。'),run(t('Terrier','梗犬'),'imagenet','photo=54')+' · '+run(t('Salamander','火蝾螈'),'imagenet','photo=28')+' · '+notes(t('Sources','资料'),'imagenet')],
     [src(t('Transfer tests','跨任务验证'),'bnn','four-cv-tasks/scores.csv'),t('Fashion-MNIST, Omniglot, CamVid and NYU Depth V2 compare features with a convolutional network.','在 Fashion-MNIST、Omniglot、CamVid 和 NYU Depth V2 上与卷积网络比较。'),link(t('Files','文件'),fileRoute('four-cv-tasks/'))],
     [src('EnvPool','bnn','env/README.md'),t('The Atari and MuJoCo suites use a later set of policies. The scores below keep their evaluation settings separate.','Atari 与 MuJoCo 使用了后续版本的策略，下方分别列出了测试设置。'),link('MuJoCo','#controls')+' · '+link('Atari','#atari')]
@@ -303,24 +303,37 @@ function arcade(){
 
 function vision(){
   const {refs,programs}=S.article;
-  const runKeys=['py17','wasm42','py167','cooccur','pairs256','pairs1024'];
   const rows=programs.map(([key,bytes,val,test,j])=>[
-    link(key,refs[j]),bytes.toLocaleString('en-US'),val,test,runKeys.includes(key)?run(t('Run','运行'),'cifar100','model='+key):link(t('Report','原表'),refs[key==='photos'?6:4])
+    key==='pairs1024'?key:link(key,refs[j]),bytes.toLocaleString('en-US'),val,test
   ]);
-  const links=['SqueezeNet','Wenhao Chai · SWE-bench','Dmitry Rybin · CIFAR challenge','CIFAR-100 dataset','1.62 MB · no photos','ResNet-20','79.93 MB · with photos','Wide ResNet-28-10 · dropout',t('Published figure','原图'),t('CIFAR-100 appendix','CIFAR-100 附录'),'758 B','1,696 B','4,079 B','16,380 B','21,192 B','69,240 B','ResNet-20','1,624,148 B','ResNet-164','79,925,292 B','Wide ResNet-28-10 · dropout','Wide ResNet-28-10 · AutoAugment + SAM','PyramidNet + ShakeDrop · AutoAugment + SAM'];
+  // Keep all 23 occurrences in the article index. Show each source once.
+  const used=new Set(programs.map(row=>refs[row[4]]));
+  const sources=[];
+  for(const [i,label] of [
+    [0,'SqueezeNet'],[1,'Wenhao Chai · SWE-bench'],[2,'Dmitry Rybin · CIFAR challenge'],
+    [3,'CIFAR-100 dataset'],[4,t('Results without training photos','不带训练图的成绩')],
+    [5,'ResNet-20'],[6,t('Results with training photos','带训练图的成绩')],
+    [7,'Wide ResNet-28-10 · dropout'],[8,t('Published figure','原图')],
+    [9,t('CIFAR-100 appendix','CIFAR-100 附录')],[18,'ResNet-164'],
+    [21,'Wide ResNet and PyramidNet · AutoAugment + SAM']
+  ]){
+    if(used.has(refs[i]))continue;
+    used.add(refs[i]);
+    sources.push(link(label,refs[i]));
+  }
   $('#vision').innerHTML=h('CIFAR-100')+
+    p(t('The rules program gets ','规则程序把')+run(t('forest #1','森林图 #1'),'cifar100','example=1')+
+      t(' right. On ','分对了，却把')+run(t('mountain #0','山景图 #0'),'cifar100','example=0')+
+      t(' it chooses bridge. Inspect the last votes to see how the two scores differ.','认成了桥梁。打开最后一页投票，能看到两类分数的差距。'))+
+    p(t('The 1,624,148-byte program scored 72.07% on the test set. Under Node, the browser port matched the published predictions on all 10,000 images, including the mistakes. Chrome checked 36 gallery photos and 14 close calls. All 5,000 class scores matched Node. ',
+        '1,624,148 字节的程序在测试集上准确率为 72.07%。网页实现用 Node 复算了全部 10,000 张图片，预测类别与作者记录逐张一致，包括错例。Chrome 另测 36 张图库照片和 14 张比分接近的图片，5,000 个分类分数与 Node 完全相同。')+
+      link(t('Verification','复核方法'),docs.replace('/lbg/','/cifar100/book/')),'muted')+
+    '<details><summary>'+t('Eight published results and their sources','原文的八组成绩和出处')+'</summary>'+
     p(t('In ','在 ')+link('Beyond Model, Neural Network and LLM',published('bnn')+'-llms')+
-      t(', the author compares programs by the bytes a fresh process needs to predict a class. The numbers include learned weights. The last program also carries examples. Neural baselines in the article count weights alone.',' 一节里，作者计算一个全新进程为了分类所需的字节，包含学到的权重。最后一版还要带上样本。文中用作对照的神经网络只计算权重。'))+
-    table([t('Code','源码'),t('Bytes','字节'),t('Validation','验证集'),t('Test','测试集'),t('Explore','查看')],rows,'numbers')+
-    p(t('Rows use the authors’ published scores. Browser versions were checked on all 10,000 test images. Two 1,704-byte programs show the effect of encoding. ','表中数值来自作者的成绩文件。浏览器版本已逐张核对一万张测试图。比较两个同为 1,704 字节的程序，看看编码的影响。')+
-      run('py42','cifar100','model=py42')+t(' shares 42 votes with Wasm. ',' 与 Wasm 共用 42 条投票规则。')+run('prefix1704','cifar100','model=prefix1704')+t(' reads 53 complete votes. Also try ',' 读取 53 条完整规则。还可试试 ')+run('py812','cifar100','model=py812')+t(' at 38.15%.','，准确率为 38.15%。')+' '+link(t('Test protocol','测试方法'),docs.replace('/lbg/','/cifar100/')),'muted')+
-    p(t('At 69,240 bytes, ','同为 69,240 字节，')+run('columns1024','cifar100','model=columns1024&example=11&rule=1024')+
-      t(' predicts crocodile on a skunk, while ',' 把臭鼬认作鳄鱼，')+run('pairs1024','cifar100','model=pairs1024&example=11&rule=1024')+
-      t(' gets it right. Their test accuracies are 52.25% and 56.96%. Repeat at 21,192 bytes with ',' 认对了。两者测试准确率分别为 52.25% 和 56.96%。也可比较同为 21,192 字节的 ')+
-      run('columns256','cifar100','model=columns256&example=11&rule=256')+' · '+run('pairs256','cifar100','model=pairs256&example=11&rule=256')+t('.','。'))+
-    '<details><summary>'+t('All 23 links from this section','查看这一节中的全部 23 处链接')+'</summary>'+
-    p(t('Repeated links keep the reading order. The two pairs models share a file. The papers on neural networks provide comparisons.','链接按文中顺序排列，保留重复引用。两个 pairs 版本共用一份文件。神经网络论文是比较基线。'),'muted')+
-    '<ol>'+links.map((title,i)=>'<li>'+link(title,refs[i])+'</li>').join('')+'</ol></details>';
+      t(', Weng counts the bytes needed for inference, including learned weights. The photos model also carries training examples. The two pairs models use the same source file. Only the rules model runs in this gallery.',
+      ' 一节里，翁家翌统计推理所需的字节数，其中包括学到的权重。photos 还携带训练样本。两个 pairs 版本共用一份代码。本站演示运行的是 rules 版本。'))+
+    table([t('Program','程序'),t('Bytes','字节'),t('Validation','验证集'),t('Test','测试集')],rows,'numbers')+
+    '<ul>'+sources.map(source=>'<li>'+source+'</li>').join('')+'</ul></details>';
 }
 function files(){
   const data=Object.entries(S.files).flatMap(([key,list])=>list.map(path=>[key,path]));

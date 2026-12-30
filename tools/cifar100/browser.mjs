@@ -21,6 +21,14 @@ try{
     assert.equal(createHash('sha256').update(body).digest('hex'),hash);
     await page.route(new URL('local-'+file,base).href,r=>r.fulfill({body,contentType:'application/octet-stream'}));
   }
+  // The live gallery runs only the 72.07% rules model. Exercise the old
+  // interface in this isolated test page without exposing a public route.
+  await page.route('**/lab/cifar100/book/index.js*',route=>route.fulfill({
+    contentType:'text/javascript',body:"export {load} from '../index.js';"
+  }));
+  await page.route('**/lab/cifar100/book/style.css*',route=>route.fulfill({
+    contentType:'text/css',body:"@import url('../style.css');"
+  }));
   await page.goto(base+'?model=prefix1704&rule=53#cifar100',{waitUntil:'domcontentloaded'});
   await page.locator('.cf-end').waitFor();
   assert.equal(await page.locator('.cf-model option').count(),Object.keys(c.models).length);

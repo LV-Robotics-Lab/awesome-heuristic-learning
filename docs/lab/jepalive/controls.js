@@ -17,7 +17,8 @@ export function controls({panel,options,t,reload}){
     p.set(key,value);p.delete('line');
     if(key==='task'){
       p.set('layout',seeds[value][index]);
-      p.delete('revision');
+      if(value==='tracking'&&index===2)p.set('revision','scheduled');
+      else p.delete('revision');
     }else{
       // Explicitly preserve the scene when comparing the trigger rules.
       p.set('task',task);
