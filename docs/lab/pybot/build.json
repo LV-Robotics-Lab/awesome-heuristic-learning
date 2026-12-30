@@ -1,0 +1,16 @@
+{
+  "commit": "7d63c7fbebb44c7e466e5c8b5c1f341ab767929e",
+  "pythonSources": 528,
+  "compiler": "3.14.11",
+  "pyodide": "314.0.8",
+  "sourceSha256": "1d2b6b6f7b58c9f68d2eb4482562dbc1e02779f7b22393eba6a379554f9fde05",
+  "artifacts": {
+    "bot-7d63c7f.bin": "815f47f6c4bbac09468b8f5d028a10bf3ea7765909f70e4c8da3b07249e86731",
+    "runtime.txt": "2b97af50f028856fdea64133c0c524cd6f10f0c875784ed9a331e3b8a1697b55",
+    "python/pyodide.mjs": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70",
+    "python/pyodide.asm.mjs": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+    "python/pyodide.asm.wasm": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+    "python/pyodide-lock.json": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+    "python/python_stdlib.zip": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+  }
+}

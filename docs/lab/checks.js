@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='pybot')return row(t('PyBot · Public release','PyBot · 公开版'),
+    t('We tested five conversations in Chrome and native Python. All 20 replies, 45 candidates and 11,155 executed line numbers in turn() matched in order.',
+      '在 Chrome 和本机 Python 中分别运行 5 段对话。20 条回答、45 条候选回复和 turn() 中的 11,155 次执行行记录按顺序逐项一致。'),
+    t('This tests the published Hugging Face code. Weng’s revised bot and the full SmolTalkBench evaluation are outside this check.',
+      '核对范围是 Hugging Face 的公开代码，未验证翁家翌的改写版或完整的 SmolTalkBench 评测。'),
+    'pybot/README.md','pybot/native.json',t('Test conversations','测试对话'));
   if(player){
     if(id==='go'&&player==='62-start')return row(t('6.2 starter · Self-play','6.2 初版 · 自弈'),
       t('The JavaScript trace and native C++ agreed on all 1,507 moves and 545,534 move weights across four complete games.',

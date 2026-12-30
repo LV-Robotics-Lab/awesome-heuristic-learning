@@ -1,4 +1,4 @@
-import {attachChecks} from './checks.js?v=measures';
+import {attachChecks} from './checks.js?v=pybot';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
@@ -65,6 +65,7 @@ const icons={
   ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18',
   langid:'M2 5h12M8 2v3M5 8q3 6 8 7M12 5Q11 13 3 17M12 21l5-12 5 12M14 17h6',
   commands:'M3 10v4M7 6v12M12 2v20M17 5v14M21 9v6',
+  pybot:'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h10M7 12h6',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   cifar100:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
   classic:'M2 19 9 7l4 7 3-5 6 10ZM16 9V2m0 0h5l-2 2 2 2h-5',
@@ -172,6 +173,22 @@ function choose(id,scroll=false,restore=null){
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(goModes.includes(id)?'go63':id==='ant'?'envpool':id);
   // Interactive tasks that run in response to user input own their controls.
+  if(id==='pybot'){
+    panel.textContent=tr('Opening the conversation…','正在准备对话…');
+    refreshPlayer=()=>{};
+    close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
+    import('./pybot/index.js?v=1').then(async ({mount})=>{
+      if(signal.aborted)return;
+      await mount({panel,signal,svg,tr,pretty});
+      if(!signal.aborted)attachChecks(panel,{id,t:tr});
+    }).catch(error=>{
+      if(!signal.aborted){
+        panel.textContent=tr('Could not load the conversation. Reload to retry.','无法加载对话，请刷新重试。');
+        console.error(error);
+      }
+    });
+    return;
+  }
   const go=goModes.includes(id)?goControls(id,signal):null;
   if(go&&(id!=='go'||go.player!=='62-start')){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');

@@ -1,0 +1,268 @@
+{
+  "revision": "7d63c7fbebb44c7e466e5c8b5c1f341ab767929e",
+  "python": "3.14.11",
+  "seed": 42,
+  "modules": [
+    109,
+    16,
+    97,
+    2
+  ],
+  "sessions": [
+    [
+      {
+        "text": "hi, i'm Sam",
+        "module": "chat",
+        "reply": "cb20191ca55d8e843c223200c4ad068f660d5d2f3ba9b25ffbbd23fc0c19c771",
+        "candidates": [
+          "chat",
+          "greeting"
+        ],
+        "proposals": "a3c9dada7381eedb0d8a5b9daf8b639f489b147c7279ed1920cdf7cfce2434fd",
+        "lineEvents": 558,
+        "trace": "07586ae5225a3c822ae5cf6b37be3c2aa64e05b14e86e8eff8db16a8c0287492"
+      },
+      {
+        "text": "my kettle is full of limescale, how do i get rid of it?",
+        "module": "answers",
+        "reply": "95bb692bac6bc890a4d665b85c433bc7c46889af1e68ca093614c4f48ec21af6",
+        "candidates": [
+          "answers",
+          "bulky",
+          "greeting"
+        ],
+        "proposals": "e08353895f73057bc36977ad275adae58a1b3b87f528d0055e2ae4313c43587c",
+        "lineEvents": 559,
+        "trace": "6ac340f1ea35c8c2195d358e8148c3e413831bc9e13ba99c3381e8d60ac0ff5b"
+      },
+      {
+        "text": "how long does that take",
+        "module": "answers",
+        "reply": "176b0417f7c389d7156ba80640515f54189c7c351737c9e1df9becd9783c329d",
+        "candidates": [
+          "answers",
+          "greeting"
+        ],
+        "proposals": "486177f1911d3b7b67fcc6f6762d17b9e1ebe9b3c975ccbb11f119565152a5ff",
+        "lineEvents": 557,
+        "trace": "cf28d2f8a6279d150b6ff209c60cf6edf341c3397a9f887de707e1cc96aa8b62"
+      },
+      {
+        "text": "what's my name?",
+        "module": "memory_store",
+        "reply": "87367ebf7fdea9190fdda01cfc1ba834fbe433cb86a42b5fc15b99abf1034f78",
+        "candidates": [
+          "memory_store",
+          "greeting"
+        ],
+        "proposals": "00d25b655b4219ff45440ea1c96d878bd7fb3eda86e71dd906433f1f5e3dcc1e",
+        "lineEvents": 557,
+        "trace": "7a7c284261740ba8708cc8a12686371c8f6023a8645955462421ec54074bd63b"
+      }
+    ],
+    [
+      {
+        "text": "hello",
+        "module": "chat",
+        "reply": "d655c9c0118ad2685b973e6710001b1301be6c4c51f8e9988a254436bf452867",
+        "candidates": [
+          "chat",
+          "greeting"
+        ],
+        "proposals": "c25127968fc7a973864353ca6a9db460336f14b704a070fb27af5dbc03f17b28",
+        "lineEvents": 558,
+        "trace": "07586ae5225a3c822ae5cf6b37be3c2aa64e05b14e86e8eff8db16a8c0287492"
+      },
+      {
+        "text": "what is 17 + 25?",
+        "module": "answers",
+        "reply": "bf5461834d375e4cd7267d149c47260857de018dfe9972de0ce1972ca2c5b608",
+        "candidates": [
+          "answers",
+          "greeting"
+        ],
+        "proposals": "e5fd071888ecaf0bddef4b44d5e07f1967fc6b1bd65bc03e7e9b31bc10458aec",
+        "lineEvents": 557,
+        "trace": "cf28d2f8a6279d150b6ff209c60cf6edf341c3397a9f887de707e1cc96aa8b62"
+      },
+      {
+        "text": "what is the capital of France?",
+        "module": "answers",
+        "reply": "1506d467a9b544652680b51c79354feb013f78ee77dcccb16b45f941306ed8a5",
+        "candidates": [
+          "answers",
+          "greeting"
+        ],
+        "proposals": "6416a8b25243081f6067cc8503e21a5688afe58530883c43fbed46528c1ccf76",
+        "lineEvents": 557,
+        "trace": "cf28d2f8a6279d150b6ff209c60cf6edf341c3397a9f887de707e1cc96aa8b62"
+      },
+      {
+        "text": "thank you",
+        "module": "chat",
+        "reply": "c8eef8ffe2335274777b6e4c997d7dc2f558b994a69e60107dfde2b7ed3601c7",
+        "candidates": [
+          "chat",
+          "greeting"
+        ],
+        "proposals": "4ea5fe3fbabdb5d816eff710364b9c9d38e93fc568b11096fa9bdfab57fbea70",
+        "lineEvents": 557,
+        "trace": "5e4d6617da0497354fd1441e60596a9e7f7350a1ffb42c3b4d8e5e1481c39bd7"
+      }
+    ],
+    [
+      {
+        "text": "My name is Nina.",
+        "module": "chat",
+        "reply": "3a08d151db10cee3a08937368d0ba1dd166f23003ebe5f61926260fbedf05605",
+        "candidates": [
+          "chat",
+          "greeting"
+        ],
+        "proposals": "82c67077be54cac457677820e2649fd227dbfe10331346f7a7de0aa5e76e4ce7",
+        "lineEvents": 558,
+        "trace": "07586ae5225a3c822ae5cf6b37be3c2aa64e05b14e86e8eff8db16a8c0287492"
+      },
+      {
+        "text": "What's my name?",
+        "module": "memory_store",
+        "reply": "d7bfbc23ec0f8542d0ab213340a35e9e349a1d57ebaf4c8f0199e545dea8df71",
+        "candidates": [
+          "memory_store",
+          "attribute_said_again",
+          "greeting"
+        ],
+        "proposals": "da8855c0f6a1bff36a5acea499fe3665b01dd8721b9d00a5946b17c9746796a8",
+        "lineEvents": 559,
+        "trace": "48cc18c7442b6b6dde97572106c01d146763a8dbc90cec96c03fda5e907ee847"
+      },
+      {
+        "text": "I live in London.",
+        "module": "chat",
+        "reply": "dbadcc2a2877e6126eed6d74ccb857f41bc6920c6ede637245f46bcf002c0ec8",
+        "candidates": [
+          "chat",
+          "greeting"
+        ],
+        "proposals": "22ddab8370d3760e54debaf44f7593d423a5462d042898e1533fa510469b32e3",
+        "lineEvents": 557,
+        "trace": "5e4d6617da0497354fd1441e60596a9e7f7350a1ffb42c3b4d8e5e1481c39bd7"
+      },
+      {
+        "text": "Where do I live?",
+        "module": "memory_store",
+        "reply": "ca8fabf9d0a392081545aca4f7abfbe67e8ef44ca2560b601ab1033a536009c1",
+        "candidates": [
+          "memory_store",
+          "greeting"
+        ],
+        "proposals": "596135b131dbe0cfa4bb35bd62deb4f7437a35cc119802c125732801d8e0ed1e",
+        "lineEvents": 557,
+        "trace": "7a7c284261740ba8708cc8a12686371c8f6023a8645955462421ec54074bd63b"
+      }
+    ],
+    [
+      {
+        "text": "Why do onions make you cry?",
+        "module": "answers",
+        "reply": "54fa62cbd7281537608e77ae7f1001ea0985f772b949fc4e6f05448ea5c7c4b8",
+        "candidates": [
+          "answers",
+          "the_shape_of_the_answer",
+          "greeting"
+        ],
+        "proposals": "9168c303a2cf7223a3a58fbcfce9c0b5d8689ee657c072499f29d27ec3257ecf",
+        "lineEvents": 560,
+        "trace": "e1971067b7aec627d628e2c00cba600e9b49f5f1fedae1a13781ac5de3b7536a"
+      },
+      {
+        "text": "Why is the sky blue?",
+        "module": "answers",
+        "reply": "79f5a95f812736690d8e34eaa095020ed48df5d2f631fe66316e15df6a3e5b73",
+        "candidates": [
+          "answers",
+          "the_shape_of_the_answer",
+          "greeting"
+        ],
+        "proposals": "30343128686b024693aa364a7c629932274a9518c99106d530eeb6ec698eb3ea",
+        "lineEvents": 559,
+        "trace": "c33f9fcb48f4759123ad84bc3b21e84edb2bd218745d182b0b371110c0a37efe"
+      },
+      {
+        "text": "Why is grass green?",
+        "module": "answers",
+        "reply": "e62e5ef24f1ab1e6799a383bcf3ebe14ab719c65e9a69f7aa4ffdf7368f8d15a",
+        "candidates": [
+          "answers",
+          "the_shape_of_the_answer",
+          "greeting"
+        ],
+        "proposals": "1a1d0ff3ac704a1dbd00a7d11cbdfac444b6fe376a49bcdae366007e2687134a",
+        "lineEvents": 559,
+        "trace": "c33f9fcb48f4759123ad84bc3b21e84edb2bd218745d182b0b371110c0a37efe"
+      },
+      {
+        "text": "bye",
+        "module": "chat",
+        "reply": "b1af3fa729a15944e3316db2078d3cbfb8675179e8d1b77c6e56a57d4fa5a5f1",
+        "candidates": [
+          "chat",
+          "greeting"
+        ],
+        "proposals": "92b4f46b74ccf63c57f98d9daa95179f689c57334b570213f7d1c4649af33c98",
+        "lineEvents": 557,
+        "trace": "5e4d6617da0497354fd1441e60596a9e7f7350a1ffb42c3b4d8e5e1481c39bd7"
+      }
+    ],
+    [
+      {
+        "text": "How many days are in a week?",
+        "module": "answers",
+        "reply": "6e51e739e1e3cd9f7692530da5507dc9d513ba17881900d2761ee0066e768a36",
+        "candidates": [
+          "answers",
+          "greeting"
+        ],
+        "proposals": "9650ee7300632ab6984ac92425167bcd5ac474393d64ed8fe92930b87fcc4a08",
+        "lineEvents": 558,
+        "trace": "354ae059529160a09a6a54f9c272d20a85e6e73c9804d2e0846449171201bacb"
+      },
+      {
+        "text": "How many minutes are in an hour?",
+        "module": "answers",
+        "reply": "300a1eeae6ec8736f1fb3604c9451b76f57e7b7dd58aadfaa0d728356bc78dde",
+        "candidates": [
+          "answers",
+          "greeting"
+        ],
+        "proposals": "9e75807dfd2ac19996af422322ebf19b6ccc9664bd92d18c81734c406cdb90c1",
+        "lineEvents": 557,
+        "trace": "cf28d2f8a6279d150b6ff209c60cf6edf341c3397a9f887de707e1cc96aa8b62"
+      },
+      {
+        "text": "What is 6 times 7?",
+        "module": "answers",
+        "reply": "bf5461834d375e4cd7267d149c47260857de018dfe9972de0ce1972ca2c5b608",
+        "candidates": [
+          "answers",
+          "greeting"
+        ],
+        "proposals": "e5fd071888ecaf0bddef4b44d5e07f1967fc6b1bd65bc03e7e9b31bc10458aec",
+        "lineEvents": 557,
+        "trace": "cf28d2f8a6279d150b6ff209c60cf6edf341c3397a9f887de707e1cc96aa8b62"
+      },
+      {
+        "text": "What is 144 divided by 12?",
+        "module": "answers",
+        "reply": "2fa7b1912279f9600a31c116e0a35da8c3f216f3692971164f529b1dc362dbf8",
+        "candidates": [
+          "answers",
+          "greeting"
+        ],
+        "proposals": "6e49665ab67e734befa99ea861a3a5d57026ad0d3dfb1162f9832255a66905cb",
+        "lineEvents": 557,
+        "trace": "cf28d2f8a6279d150b6ff209c60cf6edf341c3397a9f887de707e1cc96aa8b62"
+      }
+    ]
+  ]
+}

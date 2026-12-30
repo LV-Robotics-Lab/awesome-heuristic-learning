@@ -1146,8 +1146,8 @@
       "多个 Python 模块读取用户消息和对话历史，各自提出回复。仲裁器选出一条，保留对应模块对记忆的修改。"
     ],
     "detail": [
-      "Hugging Face reports a 26% win rate against reference replies on SmolTalkBench. A language model judged the comparisons. The bot generates its replies with rules, patterns and lookup tables.",
-      "据 Hugging Face 报告，PyBot 与参考回答在 SmolTalkBench 上进行比较，胜率为 26%。语言模型担任裁判，机器人本身用规则、模式匹配和查表生成回答。"
+      "The browser runs the public Python release. Its replies and all 45 candidate texts matched native Python over 20 test turns. Hugging Face reports a 26% win rate against reference replies on SmolTalkBench. A language model judged the comparisons. The bot generates its replies with rules, patterns and lookup tables.",
+      "浏览器运行公开的 Python 版本。20 轮测试的最终回答和 45 条候选文本均与本机 Python 一致。据 Hugging Face 报告，PyBot 与参考回答在 SmolTalkBench 上进行比较，胜率为 26%。语言模型担任裁判，机器人本身用规则、模式匹配和查表生成回答。"
     ],
     "note": [
       "Weng described a separate eight-hour experiment in two replies. He named GPT-6.3 Astra Max as the judge. We could not verify a public copy of his revised bot.",
@@ -1155,6 +1155,7 @@
     ],
     "links": {
       "Code": "https://github.com/huggingface/pybot",
+      "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pybot",
       "Runtime": "https://github.com/huggingface/pybot/blob/7d63c7fbebb44c7e466e5c8b5c1f341ab767929e/bot/runtime.py",
       "Arbiter": "https://github.com/huggingface/pybot/blob/7d63c7fbebb44c7e466e5c8b5c1f341ab767929e/bot/modules/arbiter.py",
       "Bench": "https://huggingface.co/datasets/HuggingFaceSwarms/SmolTalkBench",
