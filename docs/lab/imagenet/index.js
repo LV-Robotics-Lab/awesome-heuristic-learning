@@ -1,7 +1,8 @@
 import {tracePanel} from '../trace-panel.js';
-import {source,lines,bytes} from './engine.js?v=paths';
-import {decode,digest,rectangle} from './image.js';
-import {display} from './preview.js';
+import {source,lines,bytes} from './engine.js?v=views';
+import {decode,digest,rectangle} from './image.js?v=views';
+import {display,pipeline} from './preview.js?v=views';
+import {CallLog,invoke} from '../calls.js';
 import {weights} from './weights.js';
 
 const dataset='https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/d626240be2538720e83103a0e1178d24aca8b12c/imagenetv2-matched-frequency.tar.gz';
@@ -55,16 +56,26 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
         </div>
       </div>
       <div class="im-space">
+        <div class="im-stages" aria-label="${t('Classifier stages','分类步骤')}">
+          ${[t('Pixels','像素'),t('Edges','边缘'),t('Patches','图块'),t('Features','特征'),t('Scores','打分'),t('Top 5','前五')].map(x=>'<span>'+x+'</span>').join('')}
+        </div>
         <div class="im-grid">
           <div class="im-slide">
             <canvas aria-label="${t('Classifier input, gradients and visual patterns','分类器输入、梯度和图案')}"></canvas>
             <div class="im-message"></div>
           </div>
           <div class="im-info">
-            <div class="im-ranks">
+            <div class="im-live">
+              <span class="im-live-title"></span>
+              <strong class="im-live-number"></strong>
+              <canvas width="300" height="198" aria-hidden="true"></canvas>
+              <span class="im-live-detail"></span>
+            </div>
+            <div class="im-ranks" hidden>
+              <div class="im-scores"></div>
               <select aria-label="${t('Result to display','显示结果')}">
-                <option value="here" disabled>${t('Browser','浏览器')}</option>
-                <option value="v63" selected>${t('Author · 6.3','原作 · 6.3')}</option>
+                <option value="here" selected>${t('Browser','浏览器')}</option>
+                <option value="v63">${t('Author · 6.3','原作 · 6.3')}</option>
                 <option value="v62">${t('Author · 6.2','原作 · 6.2')}</option>
                 <option value="before" disabled>${t('Before rerank','重排前')}</option>
               </select>
@@ -131,8 +142,8 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       <div class="im-selection-stats" aria-live="polite"></div>
       <div><small>${t('Fixed sample (90 photos, nine classes): 57/90 Top‑1 (63.3%), 72/90 Top‑5 (80%). Previous browser runs matched these counts. Author 6.3: ImageNet 50k 65.99% Top‑1 / 83.90% Top‑5; ImageNetV2 10k 52.12% / 71.43%. The fixed sample is not a random benchmark.',
         '固定样本（90 张、9 类）：Top‑1 57/90（63.3%），Top‑5 72/90（80%），此前浏览器复跑计数相同。作者 6.3：ImageNet 5 万张 Top‑1 65.99% / Top‑5 83.90%；ImageNetV2 1 万张 52.12% / 71.43%。固定样本不是随机评测。')}</small></div>
-      <div><small>${t('Run computes a new result locally. Edges and Patches show measured features; uploaded photos stay on this device.',
-        '点击运行在本机重新计算；边缘与图块展示特征。自行上传的照片不离开此设备。')}</small></div>
+      <div><small>${t('The browser extracts features and scores 1,000 classes on your device. Your photos stay local.',
+        '浏览器在本机提取特征、计算 1,000 个类别的分数。自行上传的照片不离开此设备。')}</small></div>
     </div>
     <span class="references">
       <button class="notes">${t('Project details','项目资料')}</button>
@@ -144,6 +155,10 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   const speed=$('.speed select'),step=$('.step'),toggle=$('.toggle'),file=$('input[type=file]');
   $('.stage-head').prepend(imagePicker('imagenet'));
   const panelImage=display($('canvas'),$('.im-layers output'),t,id=>params.select(id));
+  const visuals=pipeline(main,t,panelImage,layer);
+  const cropLog=new CallLog();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let raw=null,pending=null,held=null,requestAuto=false;
   const layers=all('[data-layer]');
   const viewKeys=all('[data-mode]');
   const hint=$('.im-progress'),message=$('.im-message');
@@ -153,8 +168,8 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   const details=[
     t('A center crop keeps the short side at 480 pixels. The classifier reads the RGB pixels. The published answers stay outside the worker.',
       '从中心裁剪并把短边缩放到 480 像素。分类器读取 RGB 像素，原作者的答案不传给计算程序。'),
-    t('d stores 992 visual patterns. head stores the compressed class weights and reranking terms. The browser verifies the original data.pt before reading its arrays.',
-      'd 存放 992 个视觉模式，head 存放压缩的分类权重和重排参数。先校验原始 data.pt，再读取数组。'),
+    t('data.pt stores a dictionary fitted by clustering and EM, plus class weights solved from labeled training examples. The agent designed the algorithm. It did not write each value.',
+      'data.pt 里有聚类与 EM 拟合的 992 个模式，以及用标注图像求解的分类权重。智能体设计了算法，文件里的数值来自训练数据。'),
     t('The short side takes nine sizes from 480 down to 36 pixels. This lets the same pattern appear at different scales.',
       '短边从 480 到 36 像素共九个尺度，让不同大小的相似图案能被同一个模式识别。'),
     t('Each patch spans 4 × 4 cells. The program measures color, position and gradients. Edge hue shows the strongest direction and brightness shows the total gradient.',
@@ -193,7 +208,14 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   const desc=document.createElement('p');
   desc.textContent=t('This is an expanded trace of a WebAssembly port. Source opens the author’s Python and the parameter file.',
     '这里逐行显示 WebAssembly 移植版的展开逻辑。「原始代码」提供作者的 Python 和参数文件。');
-  $('.im-guide').prepend(desc);
+  const about=document.createElement('p');
+  about.textContent=t('The agent improved the program using evaluation results. It sampled 32,768 training images to fit the pattern dictionary, then refit the classifier on 1,281,167 labeled images. This version uses a linear solve and reranking. The gradients in line 4 measure pixel changes. ',
+    '智能体根据评测改进程序。它用 32,768 张训练图片拟合视觉字典，最后用 1,281,167 张有标签图片重估分类器。这版用线性求解和重排，第 4 行的梯度衡量像素变化。');
+  const training=document.createElement('a');
+  training.href=source.replace('/model/','/training/freeze.md');
+  training.textContent=t('Training protocol ↗','训练流程 ↗');training.target='_blank';training.rel='noopener noreferrer';
+  about.append(training);
+  $('.im-guide').prepend(desc,about);
   const params=weights({panel,t,label,open(){
     setView('guide');layer('map');
   },request(label,word){
@@ -220,16 +242,16 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       const on=b.dataset.mode===next;b.setAttribute('aria-pressed',String(on));
       $('.im-'+b.dataset.mode).hidden=!on;
     });
-    if(next!=='trace'){calls.close();pause()}
+    if(next!=='trace'){requestAuto=false;calls.close();pause()}
     inspect();
     if(next==='source')original();
   }
   viewKeys.forEach(b=>b.onclick=()=>setView(b.dataset.mode));
-  function layer(next){
+  function layer(next,auto=false){
     layers.forEach(b=>b.setAttribute('aria-pressed',String(next===b.dataset.layer)));
-    panelImage.show(next);
+    panelImage.show(next,auto);
   }
-  layers.forEach(b=>b.onclick=()=>layer(b.dataset.layer));
+  layers.forEach(b=>b.onclick=()=>{pause();layer(b.dataset.layer)});
 
   function explain(e){
     if(!e)return '—';
@@ -249,16 +271,16 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     }
   }
   function inspect(){
-    const i=selected??at;
+    const active=pending??at,i=selected??active;
     $('.im-line b').textContent=i<0?t('Input','输入'):t('Line '+(i+1),'第 '+(i+1)+' 行');
 
     $('.im-line p').textContent=details[Math.max(0,i)];
     listing.forEach((div,j)=>{
-      div.classList.toggle('on',j===at);
+      div.classList.toggle('on',j===active);
       div.classList.toggle('inspected',j===selected);
     });
     const visit=calls.paint({trace:execution,line:at,values:byLine.map(explain)},view==='trace',listing,selected??-1);
-    $('.im-line output').textContent=visit?.value??(i<0?'RGB':explain(byLine[i]));
+    $('.im-line output').textContent=pending===i?percent+'%':(visit?.value??(i<0?'RGB':explain(byLine[i])));
     if(view==='trace'&&!calls.expanded&&i>=0){
       const box=$('.im-trace'),el=listing[i],a=el.getBoundingClientRect(),b=box.getBoundingClientRect();
       if(a.top<b.top)box.scrollTop-=b.top-a.top+4;
@@ -271,10 +293,10 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     toggle.innerHTML=svg(busy?'pause':'play')+'<span>'+label+'</span>';
     toggle.disabled=decoding||!loaded;
     $('.reset').disabled=decoding||!loaded;
-    step.disabled=!!final||!photo||!!problem||mode==='line';
+    step.disabled=!!final||!raw||!!problem||mode==='line';
     group.disabled=decoding||!loaded;
     $('.im-upload').disabled=!loaded;
-    $('.im-load').disabled=!loaded||!photo;
+    $('.im-load').disabled=!loaded||!raw;
     for(const key of ['.im-next','.im-prev'])$(key).disabled=decoding||!loaded;
     main.classList.toggle('playing',busy);
     $('.runstate').textContent=decoding?t('Opening','读取中'):problem?t('Unavailable','未就绪'):
@@ -283,10 +305,10 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   function progress(){
     const warn=problem||(failed?t('JPEG decoding differs from the reference.','图片解码与原版不同。'):'');
     hint.textContent=warn||(decoding?t('Opening photo…','正在读取照片…'):
-      !ready&&at>=0?t('Weights','参数')+' · '+percent+'%':
+      !ready&&pending===1?t('Weights','参数')+' · '+percent+'%':
       !ready&&localWeights?t('Local data.pt selected','已选择本机 data.pt'):
       !ready?t('First run downloads '+mb+' MiB.','首次运行需下载 '+mb+' MiB。'):
-      !photo?'':row?t('ImageNetV2 · Photo ','ImageNetV2 · 图片 ')+(idx+1)+' / 90':
+      !raw?'':row?t('ImageNetV2 · Photo ','ImageNetV2 · 图片 ')+(idx+1)+' / 90':
         t('Private photo · local only','本地照片 · 不上传'));
     hint.classList.toggle('warning',!!warn);
   }
@@ -303,9 +325,15 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     const scope=tour?t('Curated demonstration (not a benchmark)','精选演示（非评测集）'):label(row.label)+' · '+t('fixed class sample','该类固定样本');
     out.textContent=scope+' · '+t('Author 6.3','原作 6.3')+': Top‑1 '+s.one+'/'+s.n+' · Top‑5 '+s.five+'/'+s.n;
   }
-  function ranking(){
-    const items=rank.value==='here'?final:rank.value==='before'?pre:
+  function ranking(e){
+    if(!final&&!e)return;
+    const live=!final;
+    $('.im-ranks').hidden=false;rank.hidden=live;
+    const heading=$('.im-scores');heading.hidden=!live;
+    if(live)heading.textContent=e.line===8?fmt(e.done)+' / 1,000':e.line===9?t('Standardized','归一化得分'):t('Updated scores','修正得分');
+    const items=live?(e.leaders||e.corrections||e.pre):rank.value==='here'?final:rank.value==='before'?pre:
       row?.[rank.value]?.map(id=>({id}));
+    const limit=Math.max(1e-12,...items.map(x=>Math.abs(x.score||0)));
     const list=$('.im-ranks ol');list.replaceChildren();
     for(let i=0;i<5;i++){
       const el=document.createElement('li'),item=items?.[i];
@@ -313,19 +341,24 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       text.textContent=item?label(item.id):'—';
       if(item){
         el.title=classes[item.id].join(' · ')+' (#'+item.id+')';
-        if(row?.label===item.id)el.classList.add('hit');
+        if(!live&&row?.label===item.id)el.classList.add('hit');
       }
       const value=document.createElement('b');
-      if(item&&Number.isFinite(item.score))value.textContent=item.score.toFixed(2);
+      if(item&&Number.isFinite(item.score)){
+        value.textContent=item.score.toFixed(2);
+        el.style.setProperty('--score',100*Math.abs(item.score)/limit+'%');
+        el.classList.toggle('negative',item.score<0);
+      }
       el.append(text,value);list.append(el);
     }
-    $('.im-truth').hidden=!row;
-    $('.im-truth strong').textContent=row?label(row.label):'';
+    $('.im-truth').hidden=live||!row;
+    $('.im-truth strong').textContent=!live&&row?label(row.label):'';
     let feedback='';
-    if(rank.value==='before')feedback=t('Browser scores before the top 25 are adjusted.','浏览器中前 25 名重排之前的分数。');
+    if(live)feedback=e.line===8?t('Current leaders among the classes scored so far.','当前只比较已经计算的类别。'):e.line===9?t('Scores divided by their standard deviation.','分数已除以标准差。'):t('Scores updated. The rows keep their previous order until sorting.','得分已修正，排序前保留原顺序。');
+    else if(rank.value==='before')feedback=t('Browser scores before the top 25 are adjusted.','浏览器中前 25 名重排之前的分数。');
     else if(rank.value==='v62'||rank.value==='v63'){
       feedback=t('Published ranking for this photo.','此图的原始排名。');
-      if(!final)feedback+=' '+t('Run 6.3 to compare.','点击「运行」对比 6.3。');
+
     }else if(final){
       if(!row)feedback=t('Five highest class scores for your photo.','本地照片得分最高的五类。');
       else if(failed)feedback=t('Different decoded pixels. Check the labels manually.','解码像素有差异，请直接比较类别。');
@@ -335,23 +368,26 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     }else if(photo)feedback=t('Run to compute the top five on this device.','点击「运行」，在本机计算得分最高的五类。');
     $('.im-summary').textContent=feedback;
   }
-  rank.onchange=ranking;
+  rank.onchange=()=>ranking();
   function pause(){
     clearTimeout(timer);mode='idle';controls();
   }
   function reset(){
-    session++;clearTimeout(timer);waiting=false;
+    session++;clearTimeout(timer);waiting=false;pending=held=photo=null;
     execution={seq:0,complete:false,ops:[],visited:[]};
     byLine=[];pre=final=null;at=-1;selected=null;problem='';mode='idle';
     rank.options[0].disabled=false;
     rank.options[1].disabled=rank.options[2].disabled=!row;
     rank.options[3].disabled=true;
-    rank.value=row?'v63':'here';
+    rank.value='here';$('.im-ranks ol').replaceChildren();$('.im-truth strong').textContent='';
     layers[1].disabled=layers[2].disabled=true;
-    params.reset();panelImage.clear();if(photo)panelImage.setImage(photo);layer('photo');
+    params.reset();panelImage.clear();visuals.clear();
+    if(raw){panelImage.setImage(raw);visuals.input()}
+    layer('photo');
     $('.im-trace').scrollTop=0;inspect();progress();ranking();controls();
   }
-  async function choose(number,local){
+  async function choose(number,local,manual=false){
+    raw=null;requestAuto=manual||(!reduced.matches&&view==='trace');
     abort?.abort();abort=new AbortController();
     idx=number;
     row=local?null:photos[idx];custom=!!local;photo=null;decoding=true;failed=false;
@@ -369,11 +405,11 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       const buf=local?new Uint8Array(await local.arrayBuffer()):await sample(row,abort.signal);
       if(signal.aborted||job!==session)return;
       const {rgb,width,height}=await decode(buf);
-      const image=rectangle(rgb,width,height);
-      const mismatch=!local&&(await digest(rgb)!==row.rgb||await digest(image.data)!==row.crop);
+      const mismatch=!local&&await digest(rgb)!==row.rgb;
       if(signal.aborted||job!==session)return;
-      failed=mismatch;photo=image;decoding=false;message.textContent='';
-      panelImage.setImage(photo);ranking();
+      failed=mismatch;raw={data:rgb,width,height};decoding=false;message.textContent='';
+      panelImage.setImage(raw);visuals.input();
+      if(requestAuto)start('play');
     }catch(e){
       if(signal.aborted||job!==session)return;
       decoding=false;problem=t('Choose a different photo or retry.','请换图或重试。');
@@ -384,22 +420,25 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
 
   const byNumber=v=>Math.max(0,Math.min(89,Number(v)||0));
   function update(e){
-    if(e.edge){panelImage.setEdges(e.edge);layers[1].disabled=false;delete e.edge}
-    if(e.map){panelImage.setMatches(e.map);layers[2].disabled=false;delete e.map}
-    if(e.pre){
-      pre=e.pre;rank.options[3].disabled=false;
-      rank.value='before';ranking();
-    }
-    if(e.final){
-      final=e.final;params.ready(final);rank.value='here';ranking();
-    }
+    pending=null;
+    if(e.line===1){ready=true;localWeights=null}
+    if(e.line===3)layers[1].disabled=false;
+    if(e.line===5)layers[2].disabled=false;
+    if(e.line>=8&&e.line<11)layer('photo',true);
+    visuals.draw(e);
+    delete e.edge;delete e.batch;delete e.field;
+    if(e.pre){pre=e.pre;rank.options[3].disabled=false}
+    if(e.final){final=e.final;params.ready(final);rank.value='here'}
+    if(e.line>=8)ranking(e);
     at=e.line;byLine[at]=e;
     execution.seq=1;execution.visited[at]=1;execution.complete=!!e.final;
     execution.ops.push({line:at,value:explain(e),owner:e.owner||'advance',calls:e.calls});
     inspect();
-    if(e.final||mode==='line'&&!e.partial)pause();
-    else if(mode!=='idle'){
-      const delay=e.partial?0:speed.value==='slow'?770:speed.value==='fast'?0:180;
+    if(e.final||mode==='line')pause();
+    else if(mode==='play'){
+      // One worker reply per atomic call, even when a loop stays on one line.
+      const dwell=[370,370,65,235,310,e.partial?13:190,700,700,88,800,950,0][at];
+      const delay=speed.value==='fast'?0:speed.value==='slow'?Math.max(165,dwell*2.5):dwell;
       timer=setTimeout(advance,delay);
     }
     progress();controls();
@@ -413,25 +452,46 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     hint.title=String(reason);pause();progress();
   }
   function makeWorker(){
-    const w=new Worker(new URL('./worker.js?v=paths',import.meta.url),{type:'module'});
+    const w=new Worker(new URL('./worker.js?v=views',import.meta.url),{type:'module'});
     w.onmessage=({data:d})=>{
       if(signal.aborted||d.session!==session||w!==worker)return;
       if(d.detail){params.update(d.detail);return}
       if(d.error){failure(d.error);return}
-      if('percent' in d){percent=d.percent;progress();return}
+      if('percent' in d){
+        if(mode==='idle')return;
+        percent=d.percent;progress();visuals.loading(percent,mb,!!localWeights);inspect();return;
+      }
       waiting=false;
-      if(d.ev.line===1){ready=true;localWeights=null}
-      update(d.ev);
+      // Pause and inspector must freeze both sides even if a worker finishes mid-call.
+      if(mode==='idle')held=d.ev;
+      else update(d.ev);
     };
     w.onerror=e=>{if(w===worker)failure(e.message)};
     return w;
   }
   function advance(){
-    if(mode==='idle'||waiting||signal.aborted||!photo||final)return;
+    if(mode==='idle'||waiting||signal.aborted||!raw||final)return;
     if(document.hidden||document.querySelector('dialog[open]')){
       timer=setTimeout(advance,250);return;
     }
-    if(at===-1){rank.value='here';ranking();update({line:0});return}
+    if(held){const ev=held;held=null;update(ev);return}
+    if(at===-1){
+      const {data,width,height}=raw;
+      function* prepare(){
+        photo=invoke('rectangle',()=>rectangle(data,width,height));
+        yield cropLog.emit(0);
+      }
+      const first=cropLog.next(prepare(),'advance').value;
+      panelImage.setImage(photo);layer('photo',true);
+      const job=session;
+      if(row&&!failed)digest(photo.data).then(hash=>{
+        if(job===session&&!signal.aborted&&hash!==row.crop){failed=true;progress()}
+      });
+      update(first);return;
+    }
+    if(at===0&&!ready){
+      pending=1;visuals.loading(percent,mb,!!localWeights);progress();inspect();
+    }
     waiting=true;
     try{
       worker??=makeWorker();
@@ -439,8 +499,8 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     }catch(e){failure(e)}
   }
   function start(next){
-    if(problem&&!photo){choose(idx);return}
-    if(!photo)return;
+    if(problem&&!raw){choose(idx,null,true);return}
+    if(!raw)return;
     if(final||problem)reset();
     selected=null;clearTimeout(timer);
     setView('trace');mode=next;controls();advance();
@@ -450,14 +510,14 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   $('.reset').onclick=()=>{
     if(decoding||!loaded)return;
     if(!ready&&worker){worker.terminate();worker=null;percent=0}
-    if(!photo)choose(idx);
+    if(!raw)choose(idx);
     else reset();
   };
   const binary=$('.im-binary');
   $('.im-load').onclick=()=>binary.click();
   binary.onchange=()=>{
     const f=binary.files[0];binary.value='';
-    if(!f||!photo)return;
+    if(!f||!raw)return;
     if(f.size!==bytes){
       hint.textContent=t('Expected a 65,197,749-byte data.pt.','data.pt 应为 65,197,749 字节。');
       hint.classList.add('warning');return;

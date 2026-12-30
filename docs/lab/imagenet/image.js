@@ -1,3 +1,5 @@
+import {invoke} from '../calls.js';
+
 // Match the center crop and Pillow's separable BILINEAR resize. Each pass
 // rounds channels to bytes before the next pass. Coordinates are pixel edges.
 function axis(n,target,start,end){
@@ -37,8 +39,10 @@ export function rectangle(src,w,h){
   if(units===6){x=Math.trunc(x);y=Math.trunc(y)}
   const width=w>=h?80*units:480,height=w>=h?480:80*units;
   const tmp=new Uint8Array(width*h*3),data=new Uint8Array(width*height*3);
-  pass(src,tmp,h,width,axis(w,width,x,x+dx),3,3,w*3,width*3);
-  pass(tmp,data,width,height,axis(h,height,y,y+dy),width*3,width*3,3,3);
+  const horizontal=invoke('axis',()=>axis(w,width,x,x+dx));
+  invoke('pass',()=>pass(src,tmp,h,width,horizontal,3,3,w*3,width*3));
+  const vertical=invoke('axis',()=>axis(h,height,y,y+dy));
+  invoke('pass',()=>pass(tmp,data,width,height,vertical,width*3,width*3,3,3));
   return {width,height,data};
 }
 export async function digest(bytes){

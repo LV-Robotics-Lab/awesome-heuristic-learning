@@ -1,0 +1,133 @@
+/* Keep every control scoped to this bench. */
+.bench.codefield{--stage:clamp(348px,29vw,442px)}
+.codefield .stage,.codefield .editor{grid-template-columns:minmax(0,1fr)}
+.codefield .editor{grid-template-rows:50px minmax(0,1fr) 100px}
+.codefield :is(.stage-head,.editor-head,.measure){padding-inline:15px;gap:8px}
+.codefield .stage-head{justify-content:space-between}
+.codefield .stage-head select,.hcf-source select,.hcf-params input,.hcf-index{
+  font:12px var(--mono);color:#f0f2f0;background:#2d322e;border:1px solid #414843;
+  padding:6px 8px;border-radius:6px;min-width:0;max-width:100%;cursor:pointer}
+.hcf-index,.hcf-params input{cursor:text}
+.codefield .stage-head select{font-weight:530}
+.codefield .version button{font-size:12px;padding:5px 8px}
+.codefield :is(select,input,button,canvas):focus-visible{outline:2px solid #fdac86;outline-offset:1px}
+.hcf-viewport{position:relative;min-width:0;min-height:0;overflow:hidden;background:white;color:#28332f}
+.hcf-viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.hcf-viewport canvas:active{cursor:grabbing}
+.hcf-viewport canvas:focus-visible{outline-offset:-3px}
+.hcf-camera,.hcf-angle,.hcf-legend{position:absolute;left:12px;top:11px;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:7px;background:#fffffff2;font-size:12px;font-weight:550}
+.hcf-camera{border:1px solid #d6ddd7;box-shadow:0 1px 2px #0000000b}
+.codefield button.hcf-camera:hover:not(:disabled){color:#bd4018;border-color:#d59170}
+.hcf-camera svg:not(#wave){height:14px;width:14px}
+.hcf-angle{pointer-events:none;top:auto;bottom:8px;font:11px var(--mono);color:#546159;padding-inline:3px}
+.hcf-legend{pointer-events:none;left:auto;right:10px;top:auto;bottom:7px;font:11px var(--mono);gap:10px}
+.hcf-legend span{display:flex;align-items:center;gap:4px}
+.hcf-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:100%;background:#ff5217}
+.hcf-legend span+span::before{background:#0591dc}
+.hcf-load{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:13px;font-size:14px;background:#f6f6f2;padding:15px;text-align:center}
+.hcf-load strong{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.hcf-load span{color:#54675c;overflow-wrap:anywhere;font:12px/1.6 var(--mono)}
+.hcf-load progress{accent-color:var(--action);width:min(78%,285px);height:10px}
+.hcf-load button{color:#bd4018;text-decoration:underline}
+.hcf-building :is(.hcf-body,.hcf-camera,.hcf-angle,.hcf-legend){visibility:hidden}
+.codefield .measure{justify-content:space-between;gap:10px}
+.codefield .measure label,.hcf-params,.hcf-files,.hcf-credit{display:flex;align-items:center;gap:7px}
+.codefield .measure label{font-size:12px;flex:none;color:#c0c7c1}
+.hcf-index{width:58px;padding:4px 5px}
+.hcf-auto{font-size:12px;font-weight:550;background:#303531;border-radius:5px;color:#d7dfd9;padding:5px 8px}
+.hcf-auto[aria-pressed=true]{color:#b0eace;background:#284437}
+.hcf-slider{min-width:30px;flex:1;accent-color:#f97b54;cursor:pointer;max-width:265px}
+.hcf-effect{font:12px var(--mono);white-space:nowrap;min-width:11ch;text-align:right;color:#ffb391}
+.hcf-body,.hcf-trace,.hcf-body>.hcf-source{height:100%;min-height:0;min-width:0}
+.hcf-trace{display:flex;flex-direction:column}
+.hcf-trace .exec-view{flex:1}
+.hcf-trace .scrollcode{padding-block:5px}
+.hcf-trace .listing .statement{padding-block:2px;line-height:1.30}
+.hcf-trace .listing b{width:39px}
+.hcf-trace .listing .statement code{font-size:clamp(11.5px,1.0vw,14px)}
+.hcf-trace .listing .statement:hover{background:#353c37}
+.hcf-watch{border-top:1px solid var(--border);padding:11px 16px;overflow:auto;scrollbar-width:thin}
+.hcf-watch>div{display:flex;gap:10px;font:12px/1.5 var(--mono)}
+.hcf-watch b{font-weight:500;color:#b0b9b3}
+.hcf-watch output{white-space:pre-wrap;overflow-wrap:anywhere;color:#ffaf8b;font-variant-numeric:tabular-nums}
+.hcf-watch p{font-size:12px;line-height:1.5;color:#bdc5bf;margin:5px 0 0}
+.hcf-guide,.hcf-read{height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#525751 transparent;overscroll-behavior:contain}
+.hcf-guide,.hcf-weights{padding:15px 17px;color:#c8d0ca;font-size:13px;line-height:1.6}
+.hcf-guide h3,.hcf-guide h4,.hcf-weights h3{font-size:15px;line-height:1.5;font-weight:580;color:#f4f6f4;margin:0 0 6px;letter-spacing:-.02em}
+.hcf-guide p{margin:0 0 17px}
+.hcf-guide table{width:100%;font:12px/1.7 var(--mono);border-spacing:0;margin-bottom:10px}
+.hcf-guide :is(td,th){padding:3px;text-align:right;border-bottom:1px solid var(--border)}
+.hcf-guide :is(td,th):first-child{text-align:left}
+.hcf-guide [aria-current]{background:#314238;color:#c8f1df}
+.hcf-guide button,.hcf-guide a,.hcf-source a{color:#ffad8b;text-decoration:underline;text-underline-offset:3px}
+.hcf-source{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.hcf-files,.hcf-credit{padding:8px 14px;font-size:12px;gap:13px;border-bottom:1px solid var(--border)}
+.hcf-credit{font-size:11px;border-bottom:0;border-top:1px solid var(--border);color:var(--faint);justify-content:space-between}
+.hcf-credit a{color:#c6cfc8}
+.hcf-files select{margin-right:auto}
+.hcf-files a{white-space:nowrap}
+.hcf-source pre{margin:0;padding:14px;font:12px/1.65 var(--mono);white-space:pre;color:#e0e6e0}
+.hcf-params{flex-wrap:wrap;gap:9px;margin-top:8px}
+.hcf-params input{width:82px}
+.hcf-params span{font:12px var(--mono);color:var(--faint)}
+.hcf-bits{margin:10px 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.hcf-bits button{padding:4px 1px;background:#343a36;border-radius:4px;font:12px/1.6 var(--mono)}
+.hcf-bits button[aria-pressed=true]{background:#5b3225;color:#ffbd9f}
+.hcf-weights output,.hcf-selected{font:12px/1.65 var(--mono);overflow-wrap:anywhere;color:#ffc0a8}
+.hcf-selected{white-space:pre-wrap;color:#b2dac7;margin-top:11px}
+.hcf-stats{font-variant-numeric:tabular-nums;font-weight:550}
+@container editor (max-width:440px){
+  .codefield .editor-head{gap:5px;padding-inline:10px}
+  .codefield .editor-head .program-size{display:none}
+  .hcf-watch{padding:8px 11px}
+  .hcf-trace .listing b{width:32px}
+}
+@container stage (max-width:390px){
+  .codefield :is(.stage-head,.measure){gap:5px;padding-inline:8px}
+  .codefield .stage-head select{padding:5px 2px;font-size:11px;letter-spacing:-.03em}
+  .codefield .stage-head .version button{padding-inline:6px;font-size:11px}
+  .hcf-slider{width:55px}
+  .hcf-auto{padding-inline:5px}
+  .codefield .measure label{gap:4px;font-size:11px}
+  .hcf-index{width:49px;font-size:11px;padding:4px}
+  .hcf-effect{font-size:11px}
+  .hcf-camera,.hcf-angle,.hcf-legend{font-size:10.5px;padding:4px 5px}
+  .hcf-camera,.hcf-angle{left:7px}
+  .hcf-camera{top:6px}
+}
+@media(max-width:820px){
+  .bench.codefield{--stage:clamp(286px,84vw,450px)}
+  .codefield .editor{grid-template-rows:48px 332px 98px}
+  .codefield.expanded .editor{grid-template-rows:48px minmax(310px,44vh) 103px}
+  .codefield .editor-head{justify-content:space-between}
+  .codefield .editor-head .version button{padding-inline:7px}
+  .hcf-trace .listing .statement code{font-size:12px}
+  .hcf-watch{padding:9px 11px}
+}
+@media(max-width:415px){
+  .codefield .editor-head strong,.codefield .editor-head svg{display:none}
+  .codefield .editor-head .program-size{display:block;white-space:nowrap;font-size:11px}
+  .codefield .editor-head .version button{padding-inline:6px;font-size:11px}
+  .hcf-files,.hcf-credit{padding:7px 8px;gap:8px}
+  .hcf-files a{font-size:11px}
+  .hcf-guide table,.hcf-watch output,.hcf-credit{font-size:10.5px}
+}
+@media(max-width:340px){
+  .codefield .editor-head .program-size{display:none}
+  .codefield .editor-head .version{margin-inline:auto}
+  .codefield .stage-head select{font-size:10px}
+}
+@media(min-width:821px){
+  .codefield.expanded .hcf-trace .listing .statement code{font-size:var(--code-size)}
+  .codefield.expanded .hcf-guide{padding:24px;font-size:15px}
+  .codefield.expanded .hcf-watch output,.codefield.expanded .hcf-watch p{font-size:14px}
+}
+.codefield .speed{position:relative}
+.codefield .speed svg:not(#wave){position:absolute;right:3px;width:13px;margin-left:0}
+@media(max-width:680px){.codefield .speed{min-width:56px}}
+.bench.codefield:not(.expanded) .hcf-trace .listing button.statement{padding-block:2px;line-height:1.25}
+.bench.codefield:not(.expanded) .hcf-trace .listing button.statement code{line-height:1.25}
+.codefield:not(.expanded) .hcf-trace .listing>div{line-height:normal}
+@media(min-width:821px) and (max-width:1190px){
+  .bench.codefield:not(.expanded) .hcf-trace .listing button.statement{padding-block:1.5px}
+}

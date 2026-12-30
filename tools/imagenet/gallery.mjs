@@ -16,6 +16,17 @@ try{
   const page=await browser.newPage({reducedMotion:'reduce'});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
+  if(process.env.JPEG_FIXTURES){
+    await page.route('https://huggingface.co/datasets/vaishaal/ImageNetV2/**',async r=>{
+      const request=r.request();
+      if(request.method()==='OPTIONS')return r.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'range'}});
+      const [,a,b]=request.headers().range.match(/bytes=(\d+)-(\d+)/);
+      assert(+b<data.length);
+      return r.fulfill({status:206,body:data.subarray(+a,+b+1),headers:{
+        'access-control-allow-origin':'*','content-range':'bytes '+a+'-'+b+'/*'
+      }});
+    });
+  }
   if(process.env.WEIGHTS){
     await page.route('https://media.githubusercontent.com/**/imagenet/6.3/model/data.pt',r=>
       r.fulfill({path:process.env.WEIGHTS,headers:{'access-control-allow-origin':'*'}}));
@@ -56,19 +67,17 @@ try{
   }
   await page.goto(new URL('#imagenet',base).href,{waitUntil:'domcontentloaded'});
   await until('.runstate','Ready');
-  assert.equal(await q('.im-truth strong').textContent(),'giant panda');
-  assert.equal(await q('.im-ranks select').inputValue(),'v63');
+  assert.ok(await q('.im-truth').isHidden());
+  assert.ok(await q('.im-ranks').isHidden());
+  assert.equal(await q('.im-ranks select').inputValue(),'here');
   assert.equal(await q('.im-group').inputValue(),'showcase');
   assert.equal(await q('.im-nav span').textContent(),'1 / 10');
   assert.match(await page.locator('.im-selection-stats').textContent(),/Curated demonstration \(not a benchmark\).*Top.1 8\/10.*Top.5 9\/10/);
   assert.equal(new URL(page.url()).searchParams.get('gallery'),'showcase');
-  assert.equal(await ranks('v63'),native[10][9]);
-  assert.equal(await ranks('v62'),(await page.evaluate(async()=>(
-    await (await fetch('lab/imagenet/examples.json')).json()).photos[10].v62)).join(' '));
-  assert.deepEqual(await q('.image-picker option').evaluateAll(oo=>oo.map(o=>o.value)),['cifar100','imagenet','hlimage']);
-  assert.equal(await page.locator('.lab-tabs a').count(),14);
-  assert.equal(await page.locator('.lab-tabs a[aria-current]').getAttribute('href'),'#cifar100');
-  const canvas=()=>q('canvas').evaluate(el=>el.toDataURL());
+  assert.deepEqual(await q('.image-picker option').evaluateAll(oo=>oo.map(o=>o.value)),['imagenet','cifar100','hlimage']);
+  assert.equal(await page.locator('.lab-tabs a[href$="#imagenet"]').count(),1);
+  assert.equal(await page.locator('.lab-tabs a[aria-current]').getAttribute('href'),'#imagenet');
+  const canvas=()=>q('.im-slide canvas').evaluate(el=>el.toDataURL());
   const original=await canvas();
   await q('.step').click();
   await until('.runstate','Paused');
@@ -85,6 +94,10 @@ try{
   assert(operations.filter(c=>c.includes('e.assign')).length>=18);
   assert(operations.at(-1).includes('e.final'));
   await q('.exec-button').click();
+  assert.equal(await q('.im-truth strong').textContent(),'giant panda');
+  assert.equal(await ranks('v63'),native[10][9]);
+  assert.equal(await ranks('v62'),(await page.evaluate(async()=>(
+    await (await fetch('lab/imagenet/examples.json')).json()).photos[10].v62)).join(' '));
   assert.equal(await ranks('before'),out[10][1]);
   assert.equal(await ranks('here'),out[10][2]);
   assert.equal(await q('li.hit').count(),1);
@@ -96,7 +109,7 @@ try{
   assert.notEqual(edge,await canvas());
   assert.notEqual(original,await canvas());
   const coords=await q('.im-layers output').innerText();
-  await q('canvas').focus();await page.keyboard.press('ArrowRight');
+  await q('.im-slide canvas').focus();await page.keyboard.press('ArrowRight');
   assert.notEqual(coords,await q('.im-layers output').innerText());
   await q('.im-inspect').click();
   const details=q('.im-weights');
@@ -142,7 +155,7 @@ try{
   // Chrome may re-request the favicon after history.replaceState.
   const icon=new URL('assets/mark.svg',base).href;
   const track=r=>{
-    if(r.url()!==icon||r.method()!=='GET'||r.postDataBuffer()!=null)requests.push(r.url());
+    if(r.url().split('?')[0]!==icon||r.method()!=='GET'||r.postDataBuffer()!=null)requests.push(r.url());
   };
   page.on('request',track);
   const [,offset,bytes]=native[21];

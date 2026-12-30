@@ -4,7 +4,7 @@
 
 The controller measures an object, chooses where to grip, then measures again. Each reading advances the simulation by 4 ms. A short burst averages position and circular heading. A move sends seven servo targets to one wrist. The simulator handles contact, friction and gravity. The score uses the settled state after another 480 ms.
 
-**Compare** starts a separate world for each version in your browser. Select a row to watch its approach. **Step line** finishes one sensor burst or one wrist command. A high-level instruction such as `lift` can stay highlighted for several commands. **Original** shows the policy section verbatim. The earbud and cube examples offer both published policies. The test layouts use the revised policy.
+**Compare** starts a separate world for each version in your browser. Select a row to watch its approach. **Step line** shows one 4 ms sample or one 4 ms wrist update. A high-level instruction such as `lift` stays highlighted across those updates. In paired run C, fetching a recorded command and judging the final state each take their own line with no extra physics step. The push label follows the applied force, then briefly names the displaced letter. **Original** shows the policy section verbatim. The earbud and cube examples offer both published policies. The test layouts use the revised policy.
 
 ## Earbud clearance
 

@@ -15,8 +15,8 @@ export function trace({task,guard,samples:n,rev},t){
       '耳机太靠近盒子时，手掌可能撞到盒盖。在布局 376298603 上，首版没有把右耳机放进槽里。改版将每次测量的采样数从 6 次增加到 12 次，耳机距盒中心小于 91 毫米时还会先往外推。');
     add(`p, _, a = see("case", n=${n})`,'p is the case center in millimeters. a is its yaw in radians. The sockets sit 15 mm to either side of p.','p 表示盒子中心，单位毫米。a 是平面朝向角，单位弧度。左右插槽各距中心 15 毫米。');
     if(guard){
-      add('for k, s in [("L", -15), ("R", 15)]:','Look up each earbud k and its lateral socket offset s. Measure the distance from the case before trying a grasp.','k 是左右耳机，s 是槽位的左右偏移。抓之前测量耳机到盒子的距离。');
-      add('    if dist(see(k), p) < 91: slide(k, 24)','Close the jaws, come down beside the earbud and push it 24 mm radially away from p. The rest of the policy measures its new pose.','夹爪合拢，降到耳机旁边，沿远离盒子的方向侧推 24 毫米。后续抓取会重新观测耳机。');
+      add('    x = see(k).xy  # L, R','Look up each earbud k and its lateral socket offset s. Measure the distance from the case before trying a grasp.','k 是左右耳机，s 是槽位的左右偏移。抓之前测量耳机到盒子的距离。');
+      add('    if dist(x, p) < 91: slide(k, 24)','Close the jaws, come down beside the earbud and push it 24 mm radially away from p. The rest of the policy measures its new pose.','夹爪合拢，降到耳机旁边，沿远离盒子的方向侧推 24 毫米。后续抓取会重新观测耳机。');
     }
     add(guard?'    q, yaw = lift(k)':'for k, s in sockets: lift(k)',lift);
     add('    turn_upright_and_align(p + rot(a, s))','Rotate the wrist by 90° and line up with the socket in the case frame.','将手腕旋转 90°，让耳机对准盒子坐标系中的插槽。');
@@ -79,14 +79,14 @@ export function replayTrace({feedback,clean,tape},t){
     'for args in tape:',
     '    if args is None: c.step(2)',
     '    else: c.move(*args)',
-    'for _ in range(40): c.step(6)',
+    'for _ in range(120): c.step(2)',
     'result = judge(c)'
   ];
   const notes=[
     t(`Run B produced ${clean.moves} commands and ${wait} sample delays on this layout. No pose or joint trajectory was recorded.`,`B 组在此布局实时生成了 ${clean.moves} 条指令和 ${wait} 次采样延时。没有记录物体或关节轨迹。`),
     t('Two physics steps use the same 4 ms as a sensor reading. No measurement reaches the controller.','仿真前进两步，用掉与一次观测相同的 4 毫秒。控制器不读取观测值。'),
     t('Send the recorded wrist target. The gripper and letters still respond to contact and the pushes.','按 B 组的腕部指令驱动夹爪。接触和推力会实时改变夹爪与字母的位置。'),
-    t('Simulate 480 ms for the letters to settle.','继续仿真 480 毫秒，等待字母静止。'),
+    t('Each visit advances two 2 ms steps. The full 120 visits cover 480 ms of settling.','每次执行两步，每步 2 毫秒。共执行 120 次，等待字母静置 480 毫秒。'),
     t('Use the same lift, position and angle tests as run A. Both pushes must displace their target by at least 12 mm.','用 A 组相同的标准检查抬升、位置和角度。两次外力都必须让目标字母移动至少 12 毫米。')
   ];
   return {lines,guide:{

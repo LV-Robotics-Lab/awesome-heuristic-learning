@@ -3,8 +3,9 @@ import {invoke} from '../calls.js';
 // numerical implementation. The 183 unsigned bytes come from the cited post.
 import {inputs} from './inputs.js?v=list';
 const tau=2*Math.PI;
-export const bytes=Uint8Array.from(inputs.key.match(/../g),v=>parseInt(v,16));
-const pow=(byte,n)=>Number(BigInt.asIntN(64,BigInt(byte)**BigInt(n)));
+const decodeKey=hex=>Uint8Array.from(hex.match(/../g),v=>parseInt(v,16));
+export const bytes=decodeKey(inputs.key);
+const pow=(byte,n)=>BigInt.asIntN(64,BigInt(byte)**BigInt(n));
 const bands=Array.from({length:18},(_,i)=>Math.floor((i+3)**2/3));
 const hann=Float64Array.from({length:320},(_,i)=>.5-.5*Math.cos(tau*i/319));
 const real=Float64Array.from(hann,(_,i)=>Math.cos(tau*i/320));
@@ -57,51 +58,69 @@ function center(h){
     for(let i=0;i<10;i++)h[i*18+b]-=sum/20;
   }
 }
-export function* classify(samples,s){
-  const x=new Float64Array(16000);
-  let min=Infinity,max=-Infinity;
-  for(let i=0;i<Math.min(samples.length,16000);i++){
-    x[i]=samples[i]/32768;
-    min=Math.min(min,x[i]);max=Math.max(max,x[i]);
+function energy(a){
+  const e=new Float64Array(50);
+  let total=0;
+  for(let i=0;i<50;i++){
+    let sum=0;for(let j=0;j<18;j++)sum+=a[i*18+j];
+    e[i]=sum+.01;total+=e[i];
   }
-  yield {line:0,value:samples.length+' · int16'};
+  for(let i=0;i<50;i++)e[i]/=total/50;
+  return e;
+}
+function warp(a,e){
+  const h=new Float64Array(180);
+  let cumulative=0;
+  for(let t=0;t<50;t++){
+    cumulative+=e[t];
+    for(let i=0;i<10;i++){
+      const z=(2+i*5+e[t]/2-cumulative)/5;
+      const w=Math.exp(-z*z)*e[t]**.6;
+      for(let j=0;j<18;j++)h[i*18+j]+=w*Math.log(a[t*18+j]+.003);
+    }
+  }
+  return h;
+}
+export function* classify(samples,s){
+  // Test the original samples before padding. A padded constant is not flat.
+  Object.assign(s,{bands:null,energy:null,pooled:null,features:null,key:null,
+    weights:null,scores:null,guess:null,result:null,active:null});
+  const emit=(line,value,hold=0)=>{s.phase=line;return {line,value,hold}};
+  const n=Math.min(samples.length,16000);
+  const x=s.signal=invoke('pcm16',()=>Float64Array.from(samples.subarray(0,n),v=>v/32768));
+  yield emit(0,n+' · int16');
   s.guess=10;
-  yield {line:1,value:'min '+min.toFixed(4)+'   max '+max.toFixed(4)};
-  if(min<max){
-    yield {line:2,value:'50 × 320'};
-    const a=s.bands=invoke('spectrum',()=>spectrum(x));
-    yield {line:3,value:'50 × 18 · '+a[0].toFixed(4)};
-    const e=s.energy=new Float64Array(50);
-    let total=0;
-    for(let i=0;i<50;i++){
-      let sum=0;for(let j=0;j<18;j++)sum+=a[i*18+j];
-      e[i]=sum+.01;total+=e[i];
-    }
-    for(let i=0;i<50;i++)e[i]/=total/50;
-    const peak=Math.max(...e);
-    yield {line:4,value:'max '+peak.toFixed(4)};
-    const h=s.pooled=new Float64Array(180);
-    let cumulative=0;
-    for(let t=0;t<50;t++){
-      cumulative+=e[t];
-      for(let i=0;i<10;i++){
-        const z=(2+i*5+e[t]/2-cumulative)/5;
-        const w=Math.exp(-z*z)*e[t]**.6;
-        for(let j=0;j<18;j++)h[i*18+j]+=w*Math.log(a[t*18+j]+.003);
-      }
-    }
-    yield {line:5,value:'10 × 18 · '+h[0].toFixed(4)};
-    invoke('center',()=>center(h));
-    const f=s.features=[...h,6,peak,9/peak];
-    yield {line:6,value:f.length+' · '+f[0].toFixed(4)};
-    yield {line:7,value:bytes.length+' B'};
-    const W=Array.from({length:12},(_,i)=>Float64Array.from(bytes,b=>invoke('pow',()=>pow(b,i+11))));
-    yield {line:8,value:'12 × 183 · '+W[0][0].toExponential(5)};
-    s.scores=W.map(row=>row.reduce((sum,w,i)=>sum+w*f[i],0));
-    yield {line:9,value:'max '+Math.max(...s.scores).toExponential(5)};
-    s.guess=s.scores.indexOf(Math.max(...s.scores));
+  yield emit(1,'10 · '+inputs.labels[10]);
+  let min=Infinity,max=-Infinity;
+  for(const v of x){min=Math.min(min,v);max=Math.max(max,v)}
+  s.active=min<max;
+  yield emit(2,n?min.toFixed(4)+' < '+max.toFixed(4)+'   '+s.active:'0 · false',.13);
+  if(s.active){
+    const frames=s.signal=invoke('pad_or_crop',()=>{const f=new Float64Array(16000);f.set(x);return f});
+    yield emit(3,'50 × 320');
+    const a=s.bands=invoke('spectrum',()=>spectrum(frames));
+    yield emit(4,'50 × 18 · '+a[0].toFixed(4),.16);
+    const e=s.energy=invoke('energy',()=>energy(a));
+    yield emit(5,'max '+Math.max(...e).toFixed(4));
+    const h=s.pooled=invoke('warp',()=>warp(a,e));
+    yield emit(6,'10 × 18 · '+h[0].toFixed(4));
+    const f=s.features=invoke('append_peak_features',()=>{
+      const v=h.slice(),peak=Math.max(...e);
+      invoke('center',()=>center(v));
+      return [...v,6,peak,9/peak];
+    });
+    yield emit(7,f.length+' · '+f[0].toFixed(4));
+    const key=s.key=invoke('decodeKey',()=>decodeKey(inputs.key));
+    yield emit(8,key.length+' B');
+    // Keep the signed integers intact for inspection. Cast at the dot product.
+    const W=s.weights=Array.from({length:12},(_,i)=>Array.from(key,b=>invoke('pow',()=>pow(b,i+11))));
+    yield emit(9,'12 × 183 · '+W[0][0],.16);
+    s.scores=invoke('matvec',()=>W.map(row=>invoke('dot',()=>row.reduce((sum,w,i)=>sum+Number(w)*f[i],0))));
+    yield emit(10,'max '+Math.max(...s.scores).toExponential(5),.19);
+    s.guess=invoke('argmax',()=>s.scores.indexOf(Math.max(...s.scores)));
+    yield emit(11,s.guess+' · '+inputs.labels[s.guess]);
   }
   s.result=s.guess;
-  yield {line:10,value:s.guess+' · '+inputs.labels[s.guess]};
+  yield emit(12,s.result+' · '+inputs.labels[s.result]);
   return true;
 }

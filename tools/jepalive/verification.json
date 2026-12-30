@@ -1,0 +1,1731 @@
+{
+  "summary": {
+    "cases": 15,
+    "from_author": 12,
+    "extra_comparisons": 3,
+    "matched_verdicts": 15,
+    "matched_durations": 15,
+    "equal_python_lines": 14,
+    "equal_rgb_times": 14,
+    "equal_controls": 1,
+    "equal_final_metrics": 10,
+    "max_trigger_shift_s": 0.7,
+    "chrome_steps": 17994,
+    "chrome_line_visits": 105869,
+    "chrome_observations": 399,
+    "chrome_suspensions": 74496,
+    "native_equal_actions": 17191
+  },
+  "cases": [
+    {
+      "task": "tracking",
+      "seed": 2104918589,
+      "revision": "reactive",
+      "group": "standard",
+      "published": true,
+      "offsets_mm": [
+        -7.570276,
+        -0.30079
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          180,
+          320,
+          339,
+          324
+        ],
+        "line_visits": 12146,
+        "line_sha256": "0116f1dda4589379438ef4dace3819c67da8eb2e07b4a95a406503645e2651bb",
+        "rgb_count": 126,
+        "rgb_centiseconds_sha256": "de47edc18cfb69ea4c262bf5fc03675f71e111f7ad9e4fc6644f60d069338df4",
+        "triggers_s": [
+          3,
+          9.18,
+          18.16,
+          26.24
+        ],
+        "cycles": [
+          [
+            true,
+            4,
+            2.39,
+            0.03
+          ],
+          [
+            true,
+            4,
+            3.13,
+            0
+          ],
+          [
+            true,
+            4,
+            2.95,
+            0.02
+          ],
+          [
+            true,
+            4,
+            2.19,
+            0.03
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.19,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.03,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 126,
+          "pts": 130,
+          "loc": 134,
+          "detect": 126,
+          "act": 1536,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "a3f466417a9c12e08b6a54a47e4a10010e9f1cbf312d426dc8d59da6bf22d4e1"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          181,
+          321,
+          339,
+          324
+        ],
+        "line_visits": 12146,
+        "line_sha256": "0116f1dda4589379438ef4dace3819c67da8eb2e07b4a95a406503645e2651bb",
+        "rgb_count": 126,
+        "rgb_centiseconds_sha256": "de47edc18cfb69ea4c262bf5fc03675f71e111f7ad9e4fc6644f60d069338df4",
+        "triggers_s": [
+          3,
+          9.18,
+          18.16,
+          26.24
+        ],
+        "cycles": [
+          [
+            true,
+            4,
+            2.39,
+            0.03
+          ],
+          [
+            true,
+            4,
+            3.13,
+            0
+          ],
+          [
+            true,
+            4,
+            2.95,
+            0.02
+          ],
+          [
+            true,
+            4,
+            2.19,
+            0.03
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.19,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.03,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 126,
+          "pts": 130,
+          "loc": 134,
+          "detect": 126,
+          "act": 1536,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "72752fa5824a2847fbccf8a93b4dfbda430b5aa451df0873d96702ec2555f7f2",
+        "suspensions": 7091,
+        "tracked_calls": 77457,
+        "python_calls": 3695
+      }
+    },
+    {
+      "task": "tracking",
+      "seed": 2104918589,
+      "revision": "scheduled",
+      "group": "standard",
+      "published": null,
+      "offsets_mm": [
+        -7.570276,
+        -0.30079
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          170,
+          319,
+          338,
+          324
+        ],
+        "line_visits": 6153,
+        "line_sha256": "223d3452e65e8ad0152a75c6e3d38173d289a8aaf4dee8677815ce25bdbecf48",
+        "rgb_count": 4,
+        "rgb_centiseconds_sha256": "a544f0e2a09e682698000b8de9b2a1c639c92a745b4364f9be4199eccab11239",
+        "triggers_s": [],
+        "cycles": [
+          [
+            true,
+            4,
+            2.39,
+            0.03
+          ],
+          [
+            true,
+            4,
+            3.13,
+            0
+          ],
+          [
+            true,
+            4,
+            2.95,
+            0.02
+          ],
+          [
+            true,
+            4,
+            2.19,
+            0.03
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.19,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.03,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "act": 1533,
+          "look": 4,
+          "pts": 4,
+          "loc": 8,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "56ecced08292777792cea1a110e1560a37af6b3bfe179f502c75db8e9b1a68e5"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          170,
+          320,
+          338,
+          324
+        ],
+        "line_visits": 6153,
+        "line_sha256": "223d3452e65e8ad0152a75c6e3d38173d289a8aaf4dee8677815ce25bdbecf48",
+        "rgb_count": 4,
+        "rgb_centiseconds_sha256": "a544f0e2a09e682698000b8de9b2a1c639c92a745b4364f9be4199eccab11239",
+        "triggers_s": [],
+        "cycles": [
+          [
+            true,
+            4,
+            2.39,
+            0.03
+          ],
+          [
+            true,
+            4,
+            3.13,
+            0
+          ],
+          [
+            true,
+            4,
+            2.95,
+            0.02
+          ],
+          [
+            true,
+            4,
+            2.19,
+            0.03
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.19,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.03,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 4,
+          "pts": 4,
+          "loc": 8,
+          "act": 1533,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "e40d27acab43f25344279839b7278f17924f575b8ac0dc7b87f0e630ce079082",
+        "suspensions": 6591,
+        "tracked_calls": 74787,
+        "python_calls": 1650
+      }
+    },
+    {
+      "task": "tracking",
+      "seed": 2060916916,
+      "revision": "reactive",
+      "group": "shifted",
+      "published": true,
+      "offsets_mm": [
+        -19.46437,
+        -16.709441
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          187,
+          320,
+          339,
+          324
+        ],
+        "line_visits": 11947,
+        "line_sha256": "226b0a9a2649b06314fa8e5611766b18cc11e95e9188028f6c9500084e9bfe2a",
+        "rgb_count": 119,
+        "rgb_centiseconds_sha256": "42e33a7e4b4114b13dc3fae4f312e9f3bc8d7e08bf2c754cebd63f82cabe1f08",
+        "triggers_s": [
+          3,
+          9.18,
+          18.06,
+          25.54
+        ],
+        "cycles": [
+          [
+            true,
+            4,
+            2.39,
+            0.03
+          ],
+          [
+            true,
+            4,
+            2.45,
+            0.01
+          ],
+          [
+            true,
+            4,
+            1.92,
+            0.01
+          ],
+          [
+            true,
+            4,
+            5.22,
+            0.05
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 5.22,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.05,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 119,
+          "pts": 123,
+          "loc": 127,
+          "detect": 119,
+          "act": 1501,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "312fef02fbc73599be79e4fe3396b563243c94ad0fca56d88441c3a46985a442"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          187,
+          321,
+          339,
+          324
+        ],
+        "line_visits": 12152,
+        "line_sha256": "0ec62ee22d8fcc57a7152eac9b5d4a54668d3d2cb7dcf0cc661630632f4f8b0c",
+        "rgb_count": 126,
+        "rgb_centiseconds_sha256": "de47edc18cfb69ea4c262bf5fc03675f71e111f7ad9e4fc6644f60d069338df4",
+        "triggers_s": [
+          3,
+          9.18,
+          18.16,
+          26.24
+        ],
+        "cycles": [
+          [
+            true,
+            4,
+            2.58,
+            0.03
+          ],
+          [
+            true,
+            4,
+            2.98,
+            0.01
+          ],
+          [
+            true,
+            4,
+            2.29,
+            0.01
+          ],
+          [
+            true,
+            4,
+            2.34,
+            0.03
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.34,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.03,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 126,
+          "pts": 130,
+          "loc": 134,
+          "detect": 126,
+          "act": 1536,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "a7f63b8a2f2df091714d82f4e74d264a22c9402a93771e2c231056ebfda68bfb",
+        "suspensions": 7091,
+        "tracked_calls": 77457,
+        "python_calls": 3695
+      }
+    },
+    {
+      "task": "tracking",
+      "seed": 2060916916,
+      "revision": "scheduled",
+      "group": "shifted",
+      "published": null,
+      "offsets_mm": [
+        -19.46437,
+        -16.709441
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          169,
+          319,
+          338,
+          324
+        ],
+        "line_visits": 6153,
+        "line_sha256": "223d3452e65e8ad0152a75c6e3d38173d289a8aaf4dee8677815ce25bdbecf48",
+        "rgb_count": 4,
+        "rgb_centiseconds_sha256": "a544f0e2a09e682698000b8de9b2a1c639c92a745b4364f9be4199eccab11239",
+        "triggers_s": [],
+        "cycles": [
+          [
+            true,
+            4,
+            2.39,
+            0.03
+          ],
+          [
+            true,
+            4,
+            2.45,
+            0.01
+          ],
+          [
+            true,
+            4,
+            1.92,
+            0.01
+          ],
+          [
+            true,
+            4,
+            2.49,
+            0.06
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.49,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.06,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "act": 1533,
+          "look": 4,
+          "pts": 4,
+          "loc": 8,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "f658f6913c37fd423531c019453fb6c92a2e206da092ad3095b1ddd4adefa355"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          168,
+          320,
+          338,
+          324
+        ],
+        "line_visits": 6153,
+        "line_sha256": "223d3452e65e8ad0152a75c6e3d38173d289a8aaf4dee8677815ce25bdbecf48",
+        "rgb_count": 4,
+        "rgb_centiseconds_sha256": "a544f0e2a09e682698000b8de9b2a1c639c92a745b4364f9be4199eccab11239",
+        "triggers_s": [],
+        "cycles": [
+          [
+            true,
+            4,
+            2.58,
+            0.03
+          ],
+          [
+            true,
+            4,
+            2.98,
+            0.01
+          ],
+          [
+            true,
+            4,
+            2.29,
+            0.01
+          ],
+          [
+            true,
+            4,
+            2.34,
+            0.03
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.34,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.03,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 4,
+          "pts": 4,
+          "loc": 8,
+          "act": 1533,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "8052fda760a22cffb263c8616b5ad48dcc8b5f66d3a79174ed654c0d5afed6eb",
+        "suspensions": 6591,
+        "tracked_calls": 74787,
+        "python_calls": 1650
+      }
+    },
+    {
+      "task": "tracking",
+      "seed": 40100,
+      "revision": "reactive",
+      "group": "intact",
+      "published": null,
+      "offsets_mm": [
+        -11.168105,
+        -7.03369
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          182,
+          320,
+          339,
+          324
+        ],
+        "line_visits": 12148,
+        "line_sha256": "31765282c1e34653b38238f1569166102d5eac07d8d0a5384bf771b93da5cbbe",
+        "rgb_count": 126,
+        "rgb_centiseconds_sha256": "6a315cd9f8c63f1da0b877edc04f3e98a342443a4e5107597544ee4fcd23b370",
+        "triggers_s": [
+          3,
+          9.18,
+          18.06,
+          26.24
+        ],
+        "cycles": [
+          [
+            true,
+            4,
+            1.95,
+            0.03
+          ],
+          [
+            true,
+            4,
+            3.29,
+            0
+          ],
+          [
+            true,
+            4,
+            1.56,
+            0.01
+          ],
+          [
+            true,
+            4,
+            2.39,
+            0.02
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.39,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.02,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 126,
+          "pts": 130,
+          "loc": 134,
+          "detect": 126,
+          "act": 1536,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "42ef7f2805eceba3d9066ecae9a1469bf0d31763042f25cafa22589c95236395"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          181,
+          321,
+          339,
+          324
+        ],
+        "line_visits": 12148,
+        "line_sha256": "31765282c1e34653b38238f1569166102d5eac07d8d0a5384bf771b93da5cbbe",
+        "rgb_count": 126,
+        "rgb_centiseconds_sha256": "6a315cd9f8c63f1da0b877edc04f3e98a342443a4e5107597544ee4fcd23b370",
+        "triggers_s": [
+          3,
+          9.18,
+          18.06,
+          26.24
+        ],
+        "cycles": [
+          [
+            true,
+            4,
+            1.95,
+            0.03
+          ],
+          [
+            true,
+            4,
+            3.29,
+            0
+          ],
+          [
+            true,
+            4,
+            1.56,
+            0.01
+          ],
+          [
+            true,
+            4,
+            2.39,
+            0.02
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.39,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.02,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 126,
+          "pts": 130,
+          "loc": 134,
+          "detect": 126,
+          "act": 1536,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "cc9181420372851eb706181f7148bdb102dbcad445144e366948cc625902ba6b",
+        "suspensions": 7091,
+        "tracked_calls": 77457,
+        "python_calls": 3695
+      }
+    },
+    {
+      "task": "tracking",
+      "seed": 40100,
+      "revision": "scheduled",
+      "group": "intact",
+      "published": true,
+      "offsets_mm": [
+        -11.168105,
+        -7.03369
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          168,
+          319,
+          338,
+          324
+        ],
+        "line_visits": 6153,
+        "line_sha256": "223d3452e65e8ad0152a75c6e3d38173d289a8aaf4dee8677815ce25bdbecf48",
+        "rgb_count": 4,
+        "rgb_centiseconds_sha256": "a544f0e2a09e682698000b8de9b2a1c639c92a745b4364f9be4199eccab11239",
+        "triggers_s": [],
+        "cycles": [
+          [
+            true,
+            4,
+            1.95,
+            0.03
+          ],
+          [
+            true,
+            4,
+            3.29,
+            0
+          ],
+          [
+            true,
+            4,
+            1.56,
+            0.01
+          ],
+          [
+            true,
+            4,
+            2.39,
+            0.02
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.39,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.02,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "act": 1533,
+          "look": 4,
+          "pts": 4,
+          "loc": 8,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "45d59de13396358716e7e067c324d053830a4a8a538b845f850351fcd994712c"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 1625,
+        "first_masks_px": [
+          168,
+          320,
+          338,
+          324
+        ],
+        "line_visits": 6153,
+        "line_sha256": "223d3452e65e8ad0152a75c6e3d38173d289a8aaf4dee8677815ce25bdbecf48",
+        "rgb_count": 4,
+        "rgb_centiseconds_sha256": "a544f0e2a09e682698000b8de9b2a1c639c92a745b4364f9be4199eccab11239",
+        "triggers_s": [],
+        "cycles": [
+          [
+            true,
+            4,
+            1.95,
+            0.03
+          ],
+          [
+            true,
+            4,
+            3.29,
+            0
+          ],
+          [
+            true,
+            4,
+            1.56,
+            0.01
+          ],
+          [
+            true,
+            4,
+            2.39,
+            0.02
+          ]
+        ],
+        "end": {
+          "error_mm": {
+            "J": 2.39,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "angle_deg": {
+            "J": 0.02,
+            "E": 0,
+            "P": 0,
+            "A": 0
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 4,
+          "pts": 4,
+          "loc": 8,
+          "act": 1533,
+          "ik": 32,
+          "go": 36,
+          "stop": 1
+        },
+        "controls_sha256": "cb80052675ab024c452e2a19ad7c4eef7e5c5890836c649fdd9ea9113e056757",
+        "suspensions": 6591,
+        "tracked_calls": 74787,
+        "python_calls": 1650
+      }
+    },
+    {
+      "task": "jepa",
+      "seed": 2124638313,
+      "revision": "scheduled",
+      "group": "standard",
+      "published": true,
+      "offsets_mm": [
+        -5.909638,
+        -10.566245,
+        5.128544,
+        -1.730896,
+        7.884671,
+        11.108145,
+        -11.218441,
+        -10.098636
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 1233,
+        "first_masks_px": [
+          165,
+          229,
+          252,
+          238
+        ],
+        "line_visits": 7758,
+        "line_sha256": "f32cbed06333075e387ba726f301ecbcd9667b49987a7d350aefd2f7a56a6567",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "error_mm": {
+            "J": 1.2,
+            "E": 0.9,
+            "P": 0.61,
+            "A": 1.07
+          },
+          "angle_deg": {
+            "J": 0.02,
+            "E": 0,
+            "P": 0.07,
+            "A": 0.04
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 5,
+          "ik": 32,
+          "go": 32,
+          "act": 1208,
+          "stop": 1
+        },
+        "controls_sha256": "cca26adf0115cfd29aac9ff72054730029abff621209e3a4bd5120eee72a47c9"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 1233,
+        "first_masks_px": [
+          164,
+          229,
+          252,
+          241
+        ],
+        "line_visits": 7758,
+        "line_sha256": "f32cbed06333075e387ba726f301ecbcd9667b49987a7d350aefd2f7a56a6567",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "error_mm": {
+            "J": 1.26,
+            "E": 0.9,
+            "P": 0.61,
+            "A": 1.08
+          },
+          "angle_deg": {
+            "J": 0.02,
+            "E": 0,
+            "P": 0.07,
+            "A": 0.04
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 5,
+          "act": 1208,
+          "ik": 32,
+          "go": 32,
+          "stop": 1
+        },
+        "controls_sha256": "9f34e9eeef662fbf74f4f8fbec2cfe1bf69d47f0373458de497f615939a96a96",
+        "suspensions": 5010,
+        "tracked_calls": 32196,
+        "python_calls": 1312
+      }
+    },
+    {
+      "task": "jepa",
+      "seed": 2075800917,
+      "revision": "scheduled",
+      "group": "shifted",
+      "published": true,
+      "offsets_mm": [
+        -2.625772,
+        19.398775,
+        13.040321,
+        -4.882196,
+        -13.402397,
+        0.01513,
+        -8.539247,
+        4.036156
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 1233,
+        "first_masks_px": [
+          156,
+          229,
+          256,
+          229
+        ],
+        "line_visits": 7758,
+        "line_sha256": "f32cbed06333075e387ba726f301ecbcd9667b49987a7d350aefd2f7a56a6567",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "error_mm": {
+            "J": 1.3,
+            "E": 0.9,
+            "P": 0.6,
+            "A": 0.98
+          },
+          "angle_deg": {
+            "J": 0.02,
+            "E": 0,
+            "P": 0.12,
+            "A": 0.04
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 5,
+          "ik": 32,
+          "go": 32,
+          "act": 1208,
+          "stop": 1
+        },
+        "controls_sha256": "7c53d41a1689a12c26a909bea3dc0aa2db93e6e85f68f1cd06caff21a1cca754"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 1233,
+        "first_masks_px": [
+          156,
+          229,
+          256,
+          230
+        ],
+        "line_visits": 7758,
+        "line_sha256": "f32cbed06333075e387ba726f301ecbcd9667b49987a7d350aefd2f7a56a6567",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "error_mm": {
+            "J": 1.37,
+            "E": 0.92,
+            "P": 0.6,
+            "A": 0.81
+          },
+          "angle_deg": {
+            "J": 0.01,
+            "E": 0.01,
+            "P": 0.12,
+            "A": 0.08
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 5,
+          "act": 1208,
+          "ik": 32,
+          "go": 32,
+          "stop": 1
+        },
+        "controls_sha256": "d6f900b2e2750ecd18f394416d9c9ad50b69e259abea8892b91bd82b818c5d09",
+        "suspensions": 5010,
+        "tracked_calls": 32196,
+        "python_calls": 1312
+      }
+    },
+    {
+      "task": "jepa",
+      "seed": 40100,
+      "revision": "scheduled",
+      "group": "intact",
+      "published": true,
+      "offsets_mm": [
+        -11.168105,
+        -7.03369,
+        10.030599,
+        -11.39368,
+        5.215005,
+        8.222002,
+        1.019475,
+        -6.805221
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 1233,
+        "first_masks_px": [
+          161,
+          234,
+          253,
+          237
+        ],
+        "line_visits": 7758,
+        "line_sha256": "f32cbed06333075e387ba726f301ecbcd9667b49987a7d350aefd2f7a56a6567",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "error_mm": {
+            "J": 0.98,
+            "E": 0.76,
+            "P": 0.63,
+            "A": 0.81
+          },
+          "angle_deg": {
+            "J": 0.03,
+            "E": 0.52,
+            "P": 0.08,
+            "A": 0.08
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 5,
+          "ik": 32,
+          "go": 32,
+          "act": 1208,
+          "stop": 1
+        },
+        "controls_sha256": "c3c20c937c8cc7cf965e544d497fb8e761384e4c1d83a2f647fafa026ae30fa7"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 1233,
+        "first_masks_px": [
+          160,
+          234,
+          253,
+          242
+        ],
+        "line_visits": 7758,
+        "line_sha256": "f32cbed06333075e387ba726f301ecbcd9667b49987a7d350aefd2f7a56a6567",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "error_mm": {
+            "J": 1.09,
+            "E": 0.74,
+            "P": 0.63,
+            "A": 0.65
+          },
+          "angle_deg": {
+            "J": 0.02,
+            "E": 0.5,
+            "P": 0.08,
+            "A": 0.16
+          },
+          "aligned": 4
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 5,
+          "act": 1208,
+          "ik": 32,
+          "go": 32,
+          "stop": 1
+        },
+        "controls_sha256": "e1a23f658993e2bc0b23d9cb069b2385b3b78e4646355124490a0d1eaebaad86",
+        "suspensions": 5010,
+        "tracked_calls": 32196,
+        "python_calls": 1312
+      }
+    },
+    {
+      "task": "marker",
+      "seed": 2109262037,
+      "revision": "scheduled",
+      "group": "standard",
+      "published": true,
+      "offsets_mm": [
+        -0.50733,
+        8.913434,
+        -5.951251,
+        -7.007541
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 795,
+        "first_masks_px": [
+          88,
+          0,
+          119,
+          0
+        ],
+        "line_visits": 4909,
+        "line_sha256": "3317537181fb4feca33fd39ea2576b2681d2b4fabb69c9ad88470fd9853f6a81",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "in_cup": {
+            "navy": true,
+            "red": true
+          }
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 2,
+          "ik": 18,
+          "go": 18,
+          "act": 770,
+          "stop": 1
+        },
+        "controls_sha256": "e8204d2c272aab7a9d156b311d84b867fd818820240618604fe2ffcba3db3683"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 795,
+        "first_masks_px": [
+          86,
+          0,
+          122,
+          0
+        ],
+        "line_visits": 4909,
+        "line_sha256": "3317537181fb4feca33fd39ea2576b2681d2b4fabb69c9ad88470fd9853f6a81",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "in_cup": {
+            "navy": true,
+            "red": true
+          }
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 2,
+          "act": 770,
+          "ik": 18,
+          "go": 18,
+          "stop": 1
+        },
+        "controls_sha256": "8d67d233ce8d579b9090ab7ac7235a3e0775c8ef4806788b8a3cbd8964527020",
+        "suspensions": 3227,
+        "tracked_calls": 20732,
+        "python_calls": 829
+      }
+    },
+    {
+      "task": "marker",
+      "seed": 2117010780,
+      "revision": "scheduled",
+      "group": "shifted",
+      "published": true,
+      "offsets_mm": [
+        -18.891936,
+        10.512657,
+        0.783998,
+        3.832354
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 795,
+        "first_masks_px": [
+          89,
+          0,
+          118,
+          0
+        ],
+        "line_visits": 4909,
+        "line_sha256": "3317537181fb4feca33fd39ea2576b2681d2b4fabb69c9ad88470fd9853f6a81",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "in_cup": {
+            "navy": true,
+            "red": true
+          }
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 2,
+          "ik": 18,
+          "go": 18,
+          "act": 770,
+          "stop": 1
+        },
+        "controls_sha256": "06983c8f3b866e16722c9eeacbb22ff90e52ac0b036a99b0323238b35cf0fa5e"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 795,
+        "first_masks_px": [
+          85,
+          0,
+          122,
+          0
+        ],
+        "line_visits": 4909,
+        "line_sha256": "3317537181fb4feca33fd39ea2576b2681d2b4fabb69c9ad88470fd9853f6a81",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "in_cup": {
+            "navy": true,
+            "red": true
+          }
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 2,
+          "act": 770,
+          "ik": 18,
+          "go": 18,
+          "stop": 1
+        },
+        "controls_sha256": "959bbba6d886ffc24b1d7574ad981460237d02aeb4e1cbe917a4b3fcfc596b53",
+        "suspensions": 3227,
+        "tracked_calls": 20732,
+        "python_calls": 829
+      }
+    },
+    {
+      "task": "marker",
+      "seed": 40100,
+      "revision": "scheduled",
+      "group": "intact",
+      "published": true,
+      "offsets_mm": [
+        -11.168105,
+        -7.03369,
+        10.030599,
+        -11.39368
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 795,
+        "first_masks_px": [
+          90,
+          0,
+          120,
+          0
+        ],
+        "line_visits": 4909,
+        "line_sha256": "3317537181fb4feca33fd39ea2576b2681d2b4fabb69c9ad88470fd9853f6a81",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "in_cup": {
+            "navy": true,
+            "red": true
+          }
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 2,
+          "ik": 18,
+          "go": 18,
+          "act": 770,
+          "stop": 1
+        },
+        "controls_sha256": "4844519878806c17833ad561d51fbad1d6d1536c15852eab3d4d106fa6009e30"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 795,
+        "first_masks_px": [
+          89,
+          0,
+          123,
+          0
+        ],
+        "line_visits": 4909,
+        "line_sha256": "3317537181fb4feca33fd39ea2576b2681d2b4fabb69c9ad88470fd9853f6a81",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "in_cup": {
+            "navy": true,
+            "red": true
+          }
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 2,
+          "act": 770,
+          "ik": 18,
+          "go": 18,
+          "stop": 1
+        },
+        "controls_sha256": "d2709ffbf6ad03d16844f6fda2e7730e883164c3e8015efdd5772f93a46862e5",
+        "suspensions": 3227,
+        "tracked_calls": 20732,
+        "python_calls": 829
+      }
+    },
+    {
+      "task": "cube",
+      "seed": 2066731734,
+      "revision": "scheduled",
+      "group": "standard",
+      "published": true,
+      "offsets_mm": [
+        -0.181882,
+        -0.864335
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 720,
+        "first_masks_px": [
+          0,
+          0,
+          260,
+          258
+        ],
+        "line_visits": 4321,
+        "line_sha256": "75c0e4dc92c67060a05c0404d160826992aeaca5104220a5519d04329094f666",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "turn_deg": 90,
+          "center_z_mm": 28.5
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 1,
+          "ik": 8,
+          "go": 15,
+          "act": 695,
+          "stop": 1
+        },
+        "controls_sha256": "f2bbe2e3a2203d1edd81dcf16a365e535cf7ee577e43c8a57ec7c03c8601786b"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 720,
+        "first_masks_px": [
+          0,
+          0,
+          260,
+          258
+        ],
+        "line_visits": 4321,
+        "line_sha256": "75c0e4dc92c67060a05c0404d160826992aeaca5104220a5519d04329094f666",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "turn_deg": 90,
+          "center_z_mm": 28.5
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 1,
+          "act": 695,
+          "ik": 8,
+          "go": 15,
+          "stop": 1
+        },
+        "controls_sha256": "f2bbe2e3a2203d1edd81dcf16a365e535cf7ee577e43c8a57ec7c03c8601786b",
+        "suspensions": 2913,
+        "tracked_calls": 19117,
+        "python_calls": 734
+      }
+    },
+    {
+      "task": "cube",
+      "seed": 2129273315,
+      "revision": "scheduled",
+      "group": "shifted",
+      "published": true,
+      "offsets_mm": [
+        -0.705359,
+        -13.956159
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 720,
+        "first_masks_px": [
+          0,
+          0,
+          261,
+          263
+        ],
+        "line_visits": 4321,
+        "line_sha256": "75c0e4dc92c67060a05c0404d160826992aeaca5104220a5519d04329094f666",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "turn_deg": 90,
+          "center_z_mm": 28.5
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 1,
+          "ik": 8,
+          "go": 15,
+          "act": 695,
+          "stop": 1
+        },
+        "controls_sha256": "677d9260ffc2c585c6a86a70509a08cf40673e2a04afa1d7e2cc0209725dfb27"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 720,
+        "first_masks_px": [
+          0,
+          0,
+          261,
+          263
+        ],
+        "line_visits": 4321,
+        "line_sha256": "75c0e4dc92c67060a05c0404d160826992aeaca5104220a5519d04329094f666",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "turn_deg": 90,
+          "center_z_mm": 28.5
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 1,
+          "act": 695,
+          "ik": 8,
+          "go": 15,
+          "stop": 1
+        },
+        "controls_sha256": "554824d9ba385a19886c99b263de5b9dac474524ac3dcf434e14c4fa272aa6a3",
+        "suspensions": 2913,
+        "tracked_calls": 19116,
+        "python_calls": 734
+      }
+    },
+    {
+      "task": "cube",
+      "seed": 40100,
+      "revision": "scheduled",
+      "group": "intact",
+      "published": true,
+      "offsets_mm": [
+        -11.168105,
+        -7.03369
+      ],
+      "native": {
+        "verdict": true,
+        "steps": 720,
+        "first_masks_px": [
+          0,
+          0,
+          259,
+          261
+        ],
+        "line_visits": 4321,
+        "line_sha256": "75c0e4dc92c67060a05c0404d160826992aeaca5104220a5519d04329094f666",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "turn_deg": 90,
+          "center_z_mm": 28.5
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 1,
+          "ik": 8,
+          "go": 15,
+          "act": 695,
+          "stop": 1
+        },
+        "controls_sha256": "f28e2a55ab6dd4995732b3f23915bb31719ecdc1d5a0ee11bd6ca666a5e23a26"
+      },
+      "chrome": {
+        "verdict": true,
+        "steps": 720,
+        "first_masks_px": [
+          0,
+          0,
+          259,
+          261
+        ],
+        "line_visits": 4321,
+        "line_sha256": "75c0e4dc92c67060a05c0404d160826992aeaca5104220a5519d04329094f666",
+        "rgb_count": 1,
+        "rgb_centiseconds_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "triggers_s": [],
+        "cycles": [],
+        "end": {
+          "turn_deg": 90,
+          "center_z_mm": 28.5
+        },
+        "error": "",
+        "events": {
+          "look": 1,
+          "pts": 1,
+          "loc": 1,
+          "act": 695,
+          "ik": 8,
+          "go": 15,
+          "stop": 1
+        },
+        "controls_sha256": "836eb28846b0daa0b7f5524446d2ebd8f9efc77bbba0a646d97af118e9f5ab45",
+        "suspensions": 2913,
+        "tracked_calls": 19116,
+        "python_calls": 734
+      }
+    }
+  ]
+}

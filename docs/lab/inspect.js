@@ -268,7 +268,7 @@ export function annotations(id,task,t,intro,rows) {
   const scope=catalog.entries.find(e=>e.id===id)?.scope;
   if(scope){
     const detail=add(intro,'details','scope-guide');
-    add(detail,'summary','',t(...catalog.scopes[scope.kind])+' · '+t('Why it’s here','收录依据'));
+    add(detail,'summary','',t('Why it’s here','收录依据'));
     const explanation=add(detail,'p','',t(...scope.why)+' ');
     const link=add(explanation,'a','',t('Source ↗','出处 ↗'));
     link.href=scope.source;link.target='_blank';link.rel='noopener noreferrer';
@@ -286,6 +286,14 @@ export function annotations(id,task,t,intro,rows) {
       change=(s,all)=>{box.hidden=all;if(!all)render(s)};
     }
     const statement=row.querySelector('.statement code');
+    if(id==='backflip'&&line.trimStart().startsWith('packed =')){
+      const [prefix,str]=line.split(' = ');
+      const value=JSON.parse(str),groups=[];
+      statement.replaceChildren(prefix+' = "');
+      for(let k=0;k<value.length;k+=3)groups.push(add(statement,'span','str',value.slice(k,k+3)));
+      statement.append('"');
+      live.push(state=>groups.forEach((g,k)=>g.classList.toggle('target-active',k===state.backflip?.pulse)));
+    }
     if(id==='wuji'&&line.startsWith('packed ='))live.push(inspectWuji(statement,body,task,t));
     if(id==='pen'&&line.startsWith('packed ='))live.push(packedTargets(statement,body,task,t));
     if(id==='pen'&&line.startsWith('chars ='))change=poses(body,task,t);

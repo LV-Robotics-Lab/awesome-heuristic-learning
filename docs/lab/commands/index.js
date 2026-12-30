@@ -1,20 +1,23 @@
 import {nested} from '../calls.js';
 import {inputs} from './inputs.js?v=list';
-import {classify,bytes} from './model.js?v=paths';
+import {classify,bytes} from './model.js?v=branch';
+import {plot} from './plots.js';
 import {verified} from '../upstream.js';
 
 const lines=[
   "x = pcm16.astype(float) / 32768",
   "p = 10  # default for flat audio",
-  "x = pad_or_crop(x, 16000).reshape(50, 320)",
-  "a = pool_18(abs(rfft(x * hann(320))))",
-  "e = normalize(a.sum(axis=1) + .01)",
-  "h = warp(e) @ log(a + .003)",
-  "f = append_peak_features(center(h), e)",
-  "key = bytes.fromhex('"+inputs.key+"')",
-  "W = int64_powers(key, range(11, 23))",
-  "scores = W @ f",
-  "p = argmax(scores)"
+  "if x.size and x.min() < x.max():",
+  "    x = pad_or_crop(x, 16000).reshape(50, 320)",
+  "    a = pool_18(abs(rfft(x * hann(320))))",
+  "    e = normalize(a.sum(axis=1) + .01)",
+  "    h = warp(e) @ log(a + .003)",
+  "    f = append_peak_features(center(h), e)",
+  "    key = bytes.fromhex(packed)",
+  "    W = int64_powers(key, range(11, 23))",
+  "    scores = W @ f",
+  "    p = argmax(scores)",
+  "return p"
 ];
 function decode(buf){
   const data=new DataView(buf),u=i=>data.getUint32(i,true),w=i=>data.getUint16(i,true);
@@ -41,10 +44,15 @@ export async function load({view,zh,signal,restart,seekTo}){
     <div class="sc-deck"><div><small>${t('Recording','录音')}</small><strong></strong></div>
       <audio preload="auto" controls></audio>
       <div><small>${t('Prediction','预测')}</small><strong></strong></div></div>
+    <div class="sc-signal">
+      <div><select aria-label="${t('Inspect an array','检查中间数组')}"></select><output></output></div>
+      <canvas tabindex="0" role="img"></canvas>
+    </div>
     <div class="sc-wordset"></div>
     <div class="sc-note"><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/google/speech_commands">Speech Commands v0.01 · CC BY 4.0 ↗</a>
        <button>${t('Finish','算到最后')}</button></div>`;
   const q=x=>box.querySelector(x),audio=q('audio'),label=q('.sc-deck strong'),guess=q('.sc-deck div:last-child strong');
+  const chart=plot(q('.sc-signal'),t,name);
   const buttons=Array.from(box.querySelectorAll('.sc-sets button')).slice(0,2);
   const words=inputs.labels.map((_,j)=>{
     const b=document.createElement('button');b.textContent=name(j);b.lang=zh&&j>=10?'zh':'en';
@@ -68,7 +76,7 @@ export async function load({view,zh,signal,restart,seekTo}){
     words.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',!local&&j===Number(miss)));
     task.reset();
-    restart();
+    restart({preservePause:true});
   }
   async function show(index,set){
     const token=++request;
@@ -100,37 +108,40 @@ export async function load({view,zh,signal,restart,seekTo}){
       if(signal.aborted||token!==request)return;
       update(data,-1,false,t('My WAV','我的录音'),f.name,true);
       q('.sc-upload').textContent=t('Open WAV','选择 WAV');
-    }catch{if(token!==request||signal.aborted)return;loading(false);wantedIndex=i;wantedSet=miss;q('.sc-upload').textContent=t('Use mono PCM16 · 16 kHz','需 16 kHz 单声道 PCM16')}
+    }catch{if(token!==request||signal.aborted)return;loading(false);wantedIndex=i;wantedSet=miss;q('.sc-upload').textContent=t('16 kHz mono','16 kHz 单声道')}
   };
-  q('.sc-note button').onclick=()=>{task.reset();seekTo(()=>false)};
+  q('.sc-note button').onclick=()=>seekTo(()=>false,true);
   const note=t('Keep the first second of 16 kHz mono PCM16. Local files stay on this device.','取 16 kHz 单声道 PCM16 的第一秒。自选文件留在本机。');
   q('.sc-upload').title=note;
-  const task={lines,dt:2.35,source:'https://x.com/LotusDecoder/status/2137430865584238683',
+  const task={lines,dt:3.25,source:'https://x.com/LotusDecoder/status/2137430865584238683',
     raw:'',language:'NumPy',guide:{
       title:t('Which word did you hear?','你听到了哪个词？'),
       summary:t('The program hears one second of audio and picks the best of 12 answers. Try Mistakes to hear what trips it up. The word clips come from the author’s test list. The two silence examples come from a separate public test set.','输入一秒声音，程序从 12 个答案中选一个。点「识别错误」可以听它在哪些词上出错。单词录音来自作者指定的测试名单，两条静音示例取自另一份公开测试包。'),
       notes:[note+' '+t('The original formula and Chrome agree on all 6,835 spoken clips.','在全部 6,835 条单词录音上，原始公式与浏览器逐条预测一致。'),
         t('Class 10 is silence. An empty or constant signal skips the feature calculation.','下标 10 是静音。遇到空白或恒定信号，跳过特征计算。'),
+        t('Compare the smallest and largest samples before adding zeros. A flat clip goes directly to the default result.','在末尾补零前比较最大与最小采样值。两者相等时直接返回默认类别。'),
         t('50 non-overlapping frames of 320 samples cover one second. Pad short clips with zeros.','分成 50 帧，每帧 320 个采样点，长度不足补零。'),
         t('A Hann window tapers each frame. Add the magnitudes of the Fourier coefficients in 18 bands, starting at bin 3.','逐帧乘汉宁窗做傅里叶变换，从第 3 个频点开始，将幅度汇成 18 段。'),
         t('e is the sum of magnitudes plus 0.01 per frame, divided by its mean over time.','e 是每帧幅度和加 0.01，再除以全段均值。'),
         t('Ten windows are placed along cumulative sound energy. This gives louder parts of the word more space.','沿累计能量放置十个窗口。发音响亮的片段在表示中占更多空间。'),
         t('Subtract the mean in each row and half the column mean. Append 6, peak energy and 9 divided by that peak.','减去每行均值，再减去列均值的一半，拼上 6、最大能量和 9 除以最大能量。'),
-        t('The 183 bytes are fixed. The source stores them as printable characters. Each hexadecimal pair here recovers one byte.','183 字节是固定参数。原帖用可见字符存储，这里每两个十六进制数字还原一个字节。'),
-        t('Each class uses a different exponent. The signed 64-bit overflow is part of the formula.','每个类别使用不同的幂次，保留原公式的有符号 64 位溢出行为。'),
+        t('The original stores 183 bytes as printable characters. Select Key to inspect them. Click the plot or use the arrow keys to move.','原版用可见字符存储 183 个字节。选择「字节」，点击图形或使用方向键逐项查看。'),
+        t('Each class uses a different exponent. Select Weights to see the signed 64-bit result after overflow. Blue means negative, green means positive.','每类使用不同的指数。选择「权重」查看溢出后的有符号 64 位整数。蓝色为负，绿色为正。'),
         t('The feature vector has 183 entries. Each row of W gives one class score.','特征有 183 项。W 每行与其点乘，得到一个类别的分数。'),
-        t('Choose the highest of 12 scores. On the 2,567 commands, that gives 1,883 correct. Limiting the choice to the ten words gives 1,918 correct (74.7%).','从 12 类得分中取最大项。在 2,567 条口令中答对 1,883 条。如果限定在十个口令中选，答对 1,918 条（74.7%）。')
+        t('Choose the highest of 12 scores. On the 2,567 commands, that gives 1,883 correct. Limiting the choice to the ten words gives 1,918 correct (74.7%).','从 12 类得分中取最大项。在 2,567 条口令中答对 1,883 条。如果限定在十个口令中选，答对 1,918 条（74.7%）。'),
+        t('Return the class. A constant signal never visits the score or argmax lines.','返回类别。恒定信号会跳过评分和取最大值这两行。')
       ]
     },
     reset(){s={}},
     tick(){return nested('classify',classify(pcm,s))},
     draw(){
+      chart.update(s,pcm);
       guess.textContent=s.result==null?'…':name(s.result);
       guess.dataset.hit=s.result==null||i<0?'':String(i===s.result);
     },
     time(){return (pcm.length/16000).toFixed(2)+' s'},
     readout(){return [[t('Samples','采样点'),pcm.length],[t('Weights','参数'),bytes.length+' B'],[t('Class','类别'),s.result??'—']]},
-    destroy(){clear()}
+    destroy(){chart.close();clear()}
   };
   const literal=String.fromCharCode(...bytes);
   const program=['from numpy import*',"x=array(X,'d')",'p=10','if x.size and-1e99<x.min()<x.max()<1e99:',

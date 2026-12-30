@@ -180,6 +180,43 @@
     }
   },
   {
+    "id": "agendex",
+    "category": "control",
+    "name": [
+      "AgenDexGrasp · Picking up a mug",
+      "AgenDexGrasp · 抓起马克杯"
+    ],
+    "author": "Xin Fei et al.",
+    "year": 2026,
+    "summary": [
+      "An xArm7 reaches for a mug with an XHand. Try two mug placements to see when the fingers switch from pinching to wrapping around the cup.",
+      "xArm7 带着 XHand 去抓一个侧倒的杯子。换个摆放位置，看看手指何时从捏取转为包握。"
+    ],
+    "detail": [
+      "The shared policy reads sampled surfaces of the target and surroundings and the robot’s joint positions. It updates the approach, grip and lift while the arm moves. Inspect grip stops at 1.85 s to show how finger lag and sideways motion change the command.",
+      "共享策略读取杯子和周围环境的点云以及关节位置，边移动边调整接近、抓握和抬升动作。点“检查抓握”可停在 1.85 秒，查看手指滞后和侧向移动如何影响指令。"
+    ],
+    "note": [
+      "The browser runs the released MuJoCo example on placements 20000 and 20001. Both clear the 121-sample contact and lift requirement. The six videos cover the authors’ wider experiments. The ten-task Isaac Sim benchmark uses a different protocol.",
+      "浏览器运行公开的 MuJoCo 示例，两个起点 20000 和 20001 都满足连续 121 次接触及抬升要求。六段原视频还展示了其他实验。论文的十项 Isaac Sim 测试采用另一套评测协议。"
+    ],
+    "size": "A077",
+    "links": {
+      "Code": "https://github.com/ForthgoerGa/AgenDexGrasp/tree/d0ca3214d900e2d0169bf88c6ff218debdd81a1c/experiments/cross_embodiment",
+      "Paper": "https://arxiv.org/abs/2612.37328",
+      "Project": "https://nus-lins-lab.github.io/AgenDexGraspWeb/",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/agendex/README.md"
+    },
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "The coding agent evaluates Python grasp policies in simulation and revises them with trial feedback. The browser runs the resulting shared policy with its online grip adjustments.",
+        "编程智能体在仿真中评估 Python 抓取策略，再根据结果修改程序。浏览器运行已选出的共享策略，包括它在执行过程中对抓握的修正。"
+      ],
+      "source": "https://github.com/ForthgoerGa/AgenDexGrasp/blob/d0ca3214d900e2d0169bf88c6ff218debdd81a1c/README.md"
+    }
+  },
+  {
     "id": "mnist",
     "category": "recognition",
     "name": [
@@ -596,6 +633,43 @@
         "Weng describes how task feedback guided revisions to each program. EnvPool distributes the resulting controllers. The browser computes the motor commands, contacts and rewards from the selected seed.",
         "Weng 记录了如何依据任务反馈修改程序，EnvPool 发布了所得控制器。浏览器按所选种子独立计算电机指令、接触和奖励。"
       ]
+    }
+  },
+  {
+    "id": "backflip",
+    "category": "control",
+    "name": [
+      "Three backflips on one leg",
+      "单腿连续后空翻"
+    ],
+    "author": "ljding94",
+    "year": 2026,
+    "summary": [
+      "A 69-character string holds 23 sets of hip, knee and ankle commands. Between jumps, a balance rule reads tilt and speed. The 223-byte program landed three flips on all 100 held-out starts.",
+      "69 个字符编码了 23 组髋、膝和踝指令。跳跃之间靠倾角和速度保持平衡。223 字节的程序在 100 个留出起点上都完成了三次后空翻。"
+    ],
+    "detail": [
+      "After 90 steps of balancing, the hopper applies each triple of motor commands for 40 ms. The longer program and its 223-byte encoding produce identical actions. Try round 1 on the same start to see what happens when the robot skips the preparation for takeoff.",
+      "先平衡 90 步，再把每组三个电机指令保持 40 毫秒。可读版和压缩版的动作逐步相同。换成第一轮策略，在同一起点观察缺少起跳准备的后果。"
+    ],
+    "note": [
+      "The custom test disables early termination on tilt. Success requires a verified landing and no crash in eight seconds. Chrome and native MuJoCo matched for four controllers on seeds 1000–1099. The published video also shows a separate visual model.",
+      "本任务关闭了 Hopper 因倾斜而提前终止的检查。8 秒内须至少一次有效落地且全程无摔倒。四版控制器在种子 1000–1099 的浏览器结果均与原生 MuJoCo 一致。原视频还展示了单独的可视化模型。"
+    ],
+    "size": "223 B",
+    "links": {
+      "Code": "https://github.com/ljding94/backflip-hl/blob/246784b86fe5e134da53671ef436b5a848d010c1/policy_golf.py",
+      "Evaluation": "https://github.com/ljding94/backflip-hl/blob/246784b86fe5e134da53671ef436b5a848d010c1/eval_backflip.py",
+      "Log": "https://github.com/ljding94/backflip-hl/blob/246784b86fe5e134da53671ef436b5a848d010c1/docs/research/hl-evolution-log.md",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/hopper/README.md"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The author reports searching for pulses with CMA-ES, changing the reward to value landing and recovery, then adding a preparation phase. A final encoding shrinks the program without changing its actions.",
+        "作者用 CMA-ES 搜索脉冲，把着陆和恢复加入评分，再增加起跳准备。最后将程序压缩，执行动作保持不变。"
+      ],
+      "source": "https://github.com/ljding94/backflip-hl/blob/246784b86fe5e134da53671ef436b5a848d010c1/docs/research/hl-evolution-log.md"
     }
   },
   {
@@ -1339,7 +1413,8 @@
       "Calibration": "https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/rgb/calibration.py",
       "Scores": "https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/reports/rgb/rgb-test-1798549088498491896/summary.json",
       "X": "https://x.com/zhao_vector/status/2137904726234841173",
-      "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/myjepa/README.md"
+      "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/myjepa/README.md",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
     },
     "scope": {
       "kind": "loop",
@@ -1636,12 +1711,14 @@
       "翁家翌随后独立重建评测报告常规与扰动均 100%；两者属于不同评测。"
     ],
     "note": [
-      "No verified repository or complete protocol located yet. The original post is the reference.",
-      "暂未核实完整仓库及实验方案，以原始帖文为依据。"
+      "The source image decodes to 4,868 bytes of Python. A separate first-approach check passed 460 of 500 shifted starts. It stops before contact.",
+      "原帖图片可解码为 4,868 字节 Python 程序。另一项初次接近测试在 500 个平移开局中通过了 460 个，检测在接触前结束。"
     ],
     "links": {
       "X": "https://x.com/ZenghaoTang/status/2137949095679443322",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041",
+      "Source image": "https://pbs.twimg.com/media/HauFWRlXIAAGQ3F.jpg?name=orig",
+      "Probe": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/docs/comparison.md#cheng-and-the-other-two-additions"
     },
     "size": "4,868 B",
     "scope": {

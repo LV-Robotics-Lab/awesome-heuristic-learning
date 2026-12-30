@@ -1,0 +1,1299 @@
+[
+  {
+    "task": "cube",
+    "revision": "center",
+    "seed": 4550856862919352,
+    "shifted": false,
+    "result": {
+      "seed": 4550856862919352,
+      "passed": true,
+      "seconds": 4.85,
+      "max_error_mm": 0.435,
+      "clearance_mm": 113.97,
+      "drift_mm": 1e-06,
+      "degrees": 90.418,
+      "dual_steps": 671,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.418
+    },
+    "first": [
+      1.4751090780720094e-05,
+      1.857604943566729,
+      -0.8721037240372764,
+      0.0,
+      -0.8978885687977194,
+      0.0,
+      0.035,
+      -1.4730455644221805e-05,
+      1.8576323552667873,
+      -0.8721390252477634,
+      0.0,
+      -0.8978673029278996,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2425
+    },
+    "phase_digest": "5c7e597a52cffdfa425a58d94aadd1a2ae7e79b88c82dd7e7d2c134213062ecd",
+    "transitions": 9
+  },
+  {
+    "task": "cube",
+    "revision": "center",
+    "seed": 4966766067680023,
+    "shifted": true,
+    "result": {
+      "seed": 4966766067680023,
+      "passed": true,
+      "seconds": 4.85,
+      "max_error_mm": 2.509,
+      "clearance_mm": 111.88,
+      "drift_mm": 1e-06,
+      "degrees": 90.437,
+      "dual_steps": 668,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.437
+    },
+    "first": [
+      5.175838184004683e-05,
+      1.8577874493010347,
+      -0.8723390391554364,
+      0.0,
+      -0.8977466289096372,
+      0.0,
+      0.035,
+      -5.265357710998529e-05,
+      1.857450749095149,
+      -0.8719054359211168,
+      0.0,
+      -0.8980078337414057,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2425
+    },
+    "phase_digest": "5c7e597a52cffdfa425a58d94aadd1a2ae7e79b88c82dd7e7d2c134213062ecd",
+    "transitions": 9
+  },
+  {
+    "task": "cube",
+    "revision": "center",
+    "seed": 3634764163474567,
+    "shifted": false,
+    "result": {
+      "seed": 3634764163474567,
+      "passed": true,
+      "seconds": 4.85,
+      "max_error_mm": 0.283,
+      "clearance_mm": 113.98,
+      "drift_mm": 1e-06,
+      "degrees": 90.372,
+      "dual_steps": 675,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.372
+    },
+    "first": [
+      -6.36311892440506e-08,
+      1.8575981119932747,
+      -0.8720949285921467,
+      0.0,
+      -0.8978938657414324,
+      0.0,
+      0.035,
+      6.349818861024478e-08,
+      1.8576391702535067,
+      -0.8721478040389745,
+      0.0,
+      -0.8978620129516977,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2425
+    },
+    "phase_digest": "5c7e597a52cffdfa425a58d94aadd1a2ae7e79b88c82dd7e7d2c134213062ecd",
+    "transitions": 9
+  },
+  {
+    "task": "cube",
+    "revision": "center",
+    "seed": 8289684325858918,
+    "shifted": true,
+    "result": {
+      "seed": 8289684325858918,
+      "passed": true,
+      "seconds": 4.85,
+      "max_error_mm": 2.592,
+      "clearance_mm": 112.31,
+      "drift_mm": 1e-06,
+      "degrees": 90.391,
+      "dual_steps": 669,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.391
+    },
+    "first": [
+      -0.00011933177631562233,
+      1.8575106720282673,
+      -0.8719824362563153,
+      0.0,
+      -0.8979615580976612,
+      0.0,
+      0.035,
+      0.00011801853458634579,
+      1.8577282884890147,
+      -0.8722626877201999,
+      0.0,
+      -0.8977927302175417,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2425
+    },
+    "phase_digest": "5c7e597a52cffdfa425a58d94aadd1a2ae7e79b88c82dd7e7d2c134213062ecd",
+    "transitions": 9
+  },
+  {
+    "task": "jepa",
+    "revision": "center",
+    "seed": 5361199164339312,
+    "shifted": false,
+    "result": {
+      "seed": 5361199164339312,
+      "passed": true,
+      "seconds": 18.87,
+      "max_error_mm": 0.78,
+      "clearance_mm": 255.2,
+      "drift_mm": 0.0,
+      "min_lift_mm": 85.13,
+      "min_grip_steps": 1004,
+      "yaw_error_deg": 0.0873
+    },
+    "first": [
+      -0.6474460198426691,
+      1.7993109287558433,
+      -1.0119359637357674,
+      0.0,
+      0.8702742596061355,
+      0.9181783345556348,
+      0.011,
+      0.6427755714781465,
+      1.7999568074344778,
+      -1.0130907791485289,
+      0.0,
+      0.8711802985089476,
+      -0.9280207553167501,
+      0.035
+    ],
+    "calls": {
+      "plan": 179,
+      "step": 9435
+    },
+    "phase_digest": "f3ddf0be345cd58c4b8fa05a796f53da92c68df1f1fc89201f63604ef53877c2",
+    "transitions": 37
+  },
+  {
+    "task": "jepa",
+    "revision": "center",
+    "seed": 5446258050968363,
+    "shifted": true,
+    "result": {
+      "seed": 5446258050968363,
+      "passed": true,
+      "seconds": 18.87,
+      "max_error_mm": 0.74,
+      "clearance_mm": 255.54,
+      "drift_mm": 0.0,
+      "min_lift_mm": 86.77,
+      "min_grip_steps": 1004,
+      "yaw_error_deg": 0.049
+    },
+    "first": [
+      -0.6522694981945216,
+      1.7999568074344778,
+      -1.0130907791485289,
+      0.0,
+      0.8711802985089476,
+      0.9185268286003749,
+      0.035,
+      0.6405303940346069,
+      1.798491282654562,
+      -1.0112993895297326,
+      0.0,
+      0.8701636171100833,
+      -0.9256030312567788,
+      0.011
+    ],
+    "calls": {
+      "plan": 179,
+      "step": 9435
+    },
+    "phase_digest": "f3ddf0be345cd58c4b8fa05a796f53da92c68df1f1fc89201f63604ef53877c2",
+    "transitions": 37
+  },
+  {
+    "task": "disturb",
+    "revision": "center",
+    "seed": 2917267018619208,
+    "shifted": false,
+    "result": {
+      "seed": 2917267018619208,
+      "passed": true,
+      "push_mm": 34.58,
+      "push_target": "placed",
+      "push_index": 0,
+      "push_step": 4855,
+      "seconds": 23.5,
+      "max_error_mm": 0.629,
+      "clearance_mm": 255.12,
+      "drift_mm": 0.0,
+      "min_lift_mm": 84.39,
+      "min_grip_steps": 1005,
+      "yaw_error_deg": 0.0921
+    },
+    "first": [
+      -0.6522694981945216,
+      1.7999568074344778,
+      -1.0130907791485289,
+      0.0,
+      0.8711802985089476,
+      0.9185268286003749,
+      0.035,
+      0.6382982347461076,
+      1.798760786944247,
+      -1.0114892507324222,
+      0.0,
+      0.8701756168063599,
+      -0.927663657953902,
+      0.011
+    ],
+    "calls": {
+      "plan": 180,
+      "step": 11750
+    },
+    "phase_digest": "31a8a3889551622cbea228ef2a97ade59fe93409e5e2500d303886b6e9344248",
+    "transitions": 46
+  },
+  {
+    "task": "disturb",
+    "revision": "center",
+    "seed": 8145926883898834,
+    "shifted": true,
+    "result": {
+      "seed": 8145926883898834,
+      "passed": true,
+      "push_mm": 31.92,
+      "push_target": "placed",
+      "push_index": 2,
+      "push_step": 7128,
+      "seconds": 23.5,
+      "max_error_mm": 0.818,
+      "clearance_mm": 255.2,
+      "drift_mm": 0.0,
+      "min_lift_mm": 84.41,
+      "min_grip_steps": 1003,
+      "yaw_error_deg": 0.0932
+    },
+    "first": [
+      -0.6472005610520966,
+      1.7991121218390975,
+      -1.0117656672915207,
+      0.0,
+      0.8702274981727842,
+      0.9178414739748918,
+      0.011,
+      0.6427755714781465,
+      1.7999568074344778,
+      -1.0130907791485289,
+      0.0,
+      0.8711802985089476,
+      -0.9280207553167501,
+      0.035
+    ],
+    "calls": {
+      "plan": 180,
+      "step": 11750
+    },
+    "phase_digest": "4e8679707c56f21b521c2df73707cb298ded7cd967e3d83e45ded4ce5db05fbe",
+    "transitions": 46
+  },
+  {
+    "task": "disturb",
+    "revision": "center",
+    "seed": 6191498160217375,
+    "shifted": false,
+    "result": {
+      "seed": 6191498160217375,
+      "passed": true,
+      "push_mm": 41.33,
+      "push_target": "active",
+      "push_index": 0,
+      "push_step": 189,
+      "seconds": 20.03,
+      "max_error_mm": 0.894,
+      "clearance_mm": 255.21,
+      "drift_mm": 0.0,
+      "min_lift_mm": 86.33,
+      "min_grip_steps": 1004,
+      "yaw_error_deg": 0.0879
+    },
+    "first": [
+      -0.6494847548639299,
+      1.798501881578277,
+      -1.0113064863462886,
+      0.0,
+      0.8701636252611666,
+      0.9153829808388256,
+      0.011,
+      0.6427755714781465,
+      1.7999568074344778,
+      -1.0130907791485289,
+      0.0,
+      0.8711802985089476,
+      -0.9280207553167501,
+      0.035
+    ],
+    "calls": {
+      "plan": 180,
+      "step": 10015
+    },
+    "phase_digest": "0985e090db32bb95b58201bf693ca52cfb0f76cabd7235c69efdb41035d7e3f8",
+    "transitions": 39
+  },
+  {
+    "task": "disturb",
+    "revision": "center",
+    "seed": 6690292256532419,
+    "shifted": true,
+    "result": {
+      "seed": 6690292256532419,
+      "passed": true,
+      "push_mm": 33.09,
+      "push_target": "placed",
+      "push_index": 2,
+      "push_step": 7160,
+      "seconds": 23.5,
+      "max_error_mm": 0.776,
+      "clearance_mm": 255.52,
+      "drift_mm": 0.0,
+      "min_lift_mm": 84.41,
+      "min_grip_steps": 1006,
+      "yaw_error_deg": 0.0503
+    },
+    "first": [
+      -0.6522694981945216,
+      1.7999568074344778,
+      -1.0130907791485289,
+      0.0,
+      0.8711802985089476,
+      0.9185268286003749,
+      0.035,
+      0.6384937272220907,
+      1.7988927754711952,
+      -1.0115893192030851,
+      0.0,
+      0.8701903751570277,
+      -0.9271120944649528,
+      0.011
+    ],
+    "calls": {
+      "plan": 180,
+      "step": 11750
+    },
+    "phase_digest": "4e8679707c56f21b521c2df73707cb298ded7cd967e3d83e45ded4ce5db05fbe",
+    "transitions": 46
+  },
+  {
+    "task": "marker",
+    "revision": "center",
+    "seed": 5093889503939302,
+    "shifted": false,
+    "result": {
+      "seed": 5093889503939302,
+      "passed": true,
+      "seconds": 10.45,
+      "max_error_mm": 0.117,
+      "clearance_mm": 298.03,
+      "drift_mm": 0.0,
+      "min_lift_mm": 191.33,
+      "min_grip_steps": 1171,
+      "insertion_steps": [
+        1785,
+        4310
+      ],
+      "upright": 2
+    },
+    "first": [
+      -0.00067479444657563,
+      1.8094163487804678,
+      -1.14712259414288,
+      0.0,
+      0.9962328873751991,
+      -0.000996788817080152,
+      0.035,
+      0.0,
+      1.8081301160834307,
+      -1.1460471406627417,
+      0.0,
+      0.9959633513742077,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 2,
+      "step": 5225
+    },
+    "phase_digest": "83ecb77163d57b42f598563baaaca9cf191ccd74b9d2a5f3362394968d5af41a",
+    "transitions": 19
+  },
+  {
+    "task": "marker",
+    "revision": "center",
+    "seed": 5347397421470269,
+    "shifted": true,
+    "result": {
+      "seed": 5347397421470269,
+      "passed": true,
+      "seconds": 10.45,
+      "max_error_mm": 0.136,
+      "clearance_mm": 298.08,
+      "drift_mm": 0.0,
+      "min_lift_mm": 191.39,
+      "min_grip_steps": 1171,
+      "insertion_steps": [
+        1785,
+        4310
+      ],
+      "upright": 2
+    },
+    "first": [
+      -0.0005783284224665161,
+      1.8094123528721107,
+      -1.1471179771001585,
+      0.0,
+      0.99623045046377,
+      8.280045891014172e-05,
+      0.035,
+      0.0,
+      1.8081301160834307,
+      -1.1460471406627417,
+      0.0,
+      0.9959633513742077,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 2,
+      "step": 5225
+    },
+    "phase_digest": "83ecb77163d57b42f598563baaaca9cf191ccd74b9d2a5f3362394968d5af41a",
+    "transitions": 19
+  },
+  {
+    "task": "pods",
+    "revision": "center",
+    "seed": 509811280168490,
+    "shifted": false,
+    "result": {
+      "seed": 509811280168490,
+      "passed": true,
+      "seconds": 5.82,
+      "max_error_mm": 0.269,
+      "clearance_mm": 194.54,
+      "drift_mm": 0.0,
+      "min_lift_mm": 161.32,
+      "min_grip_steps": 1458,
+      "tilt_deg": 0.0321,
+      "yaw_error_deg": 0.335
+    },
+    "first": [
+      -0.25807090188638737,
+      1.8686668647550866,
+      -1.3966458932619354,
+      0.0,
+      1.186006186143468,
+      -0.25645138547289675,
+      0.0107,
+      -0.22208400076634094,
+      1.6573249788367965,
+      -0.8489593625980125,
+      0.0,
+      0.8496807105561126,
+      2.9195086528234526,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2910
+    },
+    "phase_digest": "8a6bd146f919e6dec68beb043f907a7f7b4e4bf8009eb7c8df9e9300110ebc25",
+    "transitions": 11
+  },
+  {
+    "task": "pods",
+    "revision": "center",
+    "seed": 5275714301956177,
+    "shifted": true,
+    "result": {
+      "seed": 5275714301956177,
+      "passed": true,
+      "seconds": 5.82,
+      "max_error_mm": 0.32,
+      "clearance_mm": 194.7,
+      "drift_mm": 0.0,
+      "min_lift_mm": 161.39,
+      "min_grip_steps": 1458,
+      "tilt_deg": 0.0321,
+      "yaw_error_deg": 1.6396
+    },
+    "first": [
+      -0.2576379964140276,
+      1.8685843278020797,
+      -1.3965635597025883,
+      0.0,
+      1.1859721893108834,
+      -0.258799172414995,
+      0.0107,
+      -0.22208400076634094,
+      1.6573249788367965,
+      -0.8489593625980125,
+      0.0,
+      0.8496807105561126,
+      2.9195086528234526,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2910
+    },
+    "phase_digest": "8a6bd146f919e6dec68beb043f907a7f7b4e4bf8009eb7c8df9e9300110ebc25",
+    "transitions": 11
+  },
+  {
+    "task": "cube",
+    "revision": "fixed",
+    "seed": 217789319714092,
+    "shifted": true,
+    "result": {
+      "seed": 217789319714092,
+      "passed": false,
+      "seconds": 3.89,
+      "max_error_mm": 26.82,
+      "clearance_mm": 107.24,
+      "drift_mm": 4e-06,
+      "degrees": 88.498,
+      "dual_steps": 0,
+      "initial_deg": -90.0,
+      "remaining_deg": 1.502,
+      "reason": "right layer not restored"
+    },
+    "first": [
+      0.0,
+      1.8577876702748906,
+      -0.8739191101310146,
+      0.0,
+      -0.8957660242163528,
+      0.0,
+      0.035,
+      0.0,
+      1.8576976930052667,
+      -0.8737989114207344,
+      0.0,
+      -0.8958412495110013,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 1945
+    },
+    "phase_digest": "f990acd1c095e30d945c9937926e34e27b9108b28d7e42cf2bb785ee2703cb66",
+    "transitions": 7
+  },
+  {
+    "task": "cube",
+    "revision": "measured",
+    "seed": 217789319714092,
+    "shifted": true,
+    "result": {
+      "seed": 217789319714092,
+      "passed": false,
+      "seconds": 4.41,
+      "max_error_mm": 5.555,
+      "clearance_mm": 112.64,
+      "drift_mm": 1e-06,
+      "degrees": 90.504,
+      "dual_steps": 675,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.504,
+      "reason": "face turn or bimanual grip"
+    },
+    "first": [
+      -0.00015308469505760126,
+      1.8576210760674878,
+      -0.8721244978879852,
+      0.0,
+      -0.8978760555760694,
+      0.0,
+      0.035,
+      0.00015310899620328468,
+      1.8576185592279928,
+      -0.8721212566036052,
+      0.0,
+      -0.8978780082032103,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2205
+    },
+    "phase_digest": "998077313d593a3c1db0ecf0c5257ccce8fe42f6131908e88b0cfe9816e89f37",
+    "transitions": 8
+  },
+  {
+    "task": "cube",
+    "revision": "center",
+    "seed": 217789319714092,
+    "shifted": true,
+    "result": {
+      "seed": 217789319714092,
+      "passed": true,
+      "seconds": 4.85,
+      "max_error_mm": 2.832,
+      "clearance_mm": 113.35,
+      "drift_mm": 1e-06,
+      "degrees": 90.397,
+      "dual_steps": 672,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.397
+    },
+    "first": [
+      -0.00015308469505760126,
+      1.8576210760674878,
+      -0.8721244978879852,
+      0.0,
+      -0.8978760555760694,
+      0.0,
+      0.035,
+      0.00015310899620328468,
+      1.8576185592279928,
+      -0.8721212566036052,
+      0.0,
+      -0.8978780082032103,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2425
+    },
+    "phase_digest": "5c7e597a52cffdfa425a58d94aadd1a2ae7e79b88c82dd7e7d2c134213062ecd",
+    "transitions": 9
+  },
+  {
+    "task": "cube",
+    "revision": "fixed",
+    "seed": 203272153215242,
+    "shifted": true,
+    "result": {
+      "seed": 203272153215242,
+      "passed": true,
+      "seconds": 3.89,
+      "max_error_mm": 3.951,
+      "clearance_mm": 110.65,
+      "drift_mm": 1e-06,
+      "degrees": 90.513,
+      "dual_steps": 580,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.513
+    },
+    "first": [
+      0.0,
+      1.8577876702748906,
+      -0.8739191101310146,
+      0.0,
+      -0.8957660242163528,
+      0.0,
+      0.035,
+      0.0,
+      1.8576976930052667,
+      -0.8737989114207344,
+      0.0,
+      -0.8958412495110013,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 1945
+    },
+    "phase_digest": "f990acd1c095e30d945c9937926e34e27b9108b28d7e42cf2bb785ee2703cb66",
+    "transitions": 7
+  },
+  {
+    "task": "cube",
+    "revision": "measured",
+    "seed": 203272153215242,
+    "shifted": true,
+    "result": {
+      "seed": 203272153215242,
+      "passed": false,
+      "seconds": 4.41,
+      "max_error_mm": 4.569,
+      "clearance_mm": 109.91,
+      "drift_mm": 1e-06,
+      "degrees": 90.518,
+      "dual_steps": 666,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.518,
+      "reason": "face turn or bimanual grip"
+    },
+    "first": [
+      3.8424421896061066e-05,
+      1.857785061646526,
+      -0.8723359563905967,
+      0.0,
+      -0.8977484911525944,
+      0.0,
+      0.035,
+      -3.9079872587947234e-05,
+      1.8574529964322197,
+      -0.8719083223729934,
+      0.0,
+      -0.8980060999248745,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2205
+    },
+    "phase_digest": "998077313d593a3c1db0ecf0c5257ccce8fe42f6131908e88b0cfe9816e89f37",
+    "transitions": 8
+  },
+  {
+    "task": "cube",
+    "revision": "center",
+    "seed": 203272153215242,
+    "shifted": true,
+    "result": {
+      "seed": 203272153215242,
+      "passed": true,
+      "seconds": 4.85,
+      "max_error_mm": 2.395,
+      "clearance_mm": 111.97,
+      "drift_mm": 1e-06,
+      "degrees": 90.434,
+      "dual_steps": 666,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.434
+    },
+    "first": [
+      3.8424421896061066e-05,
+      1.857785061646526,
+      -0.8723359563905967,
+      0.0,
+      -0.8977484911525944,
+      0.0,
+      0.035,
+      -3.9079872587947234e-05,
+      1.8574529964322197,
+      -0.8719083223729934,
+      0.0,
+      -0.8980060999248745,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2425
+    },
+    "phase_digest": "5c7e597a52cffdfa425a58d94aadd1a2ae7e79b88c82dd7e7d2c134213062ecd",
+    "transitions": 9
+  },
+  {
+    "task": "cube",
+    "revision": "fixed",
+    "seed": 86909442218096,
+    "shifted": true,
+    "result": {
+      "seed": 86909442218096,
+      "passed": false,
+      "reason": "unstable base",
+      "seconds": 0.882
+    },
+    "first": [
+      0.0,
+      1.8577876702748906,
+      -0.8739191101310146,
+      0.0,
+      -0.8957660242163528,
+      0.0,
+      0.035,
+      0.0,
+      1.8576976930052667,
+      -0.8737989114207344,
+      0.0,
+      -0.8958412495110013,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 441
+    },
+    "phase_digest": "d7ccc36bc4de79642c62706506d1227d1688fe45deb32641bf8d097457ef3c7a",
+    "transitions": 3
+  },
+  {
+    "task": "cube",
+    "revision": "measured",
+    "seed": 86909442218096,
+    "shifted": true,
+    "result": {
+      "seed": 86909442218096,
+      "passed": false,
+      "seconds": 4.41,
+      "max_error_mm": 4.102,
+      "clearance_mm": 112.5,
+      "drift_mm": 1e-06,
+      "degrees": 90.507,
+      "dual_steps": 668,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.507,
+      "reason": "face turn or bimanual grip"
+    },
+    "first": [
+      0.00011037321682028436,
+      1.8576436843238062,
+      -0.8721536193952409,
+      0.0,
+      -0.8978585083658681,
+      0.0,
+      0.035,
+      -0.00011064590130462808,
+      1.8575948318937716,
+      -0.8720907058984713,
+      0.0,
+      -0.8978964085857426,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2205
+    },
+    "phase_digest": "998077313d593a3c1db0ecf0c5257ccce8fe42f6131908e88b0cfe9816e89f37",
+    "transitions": 8
+  },
+  {
+    "task": "cube",
+    "revision": "center",
+    "seed": 86909442218096,
+    "shifted": true,
+    "result": {
+      "seed": 86909442218096,
+      "passed": true,
+      "seconds": 4.85,
+      "max_error_mm": 2.235,
+      "clearance_mm": 113.22,
+      "drift_mm": 1e-06,
+      "degrees": 90.418,
+      "dual_steps": 671,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.418
+    },
+    "first": [
+      0.00011037321682028436,
+      1.8576436843238062,
+      -0.8721536193952409,
+      0.0,
+      -0.8978585083658681,
+      0.0,
+      0.035,
+      -0.00011064590130462808,
+      1.8575948318937716,
+      -0.8720907058984713,
+      0.0,
+      -0.8978964085857426,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2425
+    },
+    "phase_digest": "5c7e597a52cffdfa425a58d94aadd1a2ae7e79b88c82dd7e7d2c134213062ecd",
+    "transitions": 9
+  },
+  {
+    "task": "cube",
+    "revision": "fixed",
+    "seed": 32808457665634,
+    "shifted": true,
+    "result": {
+      "seed": 32808457665634,
+      "passed": true,
+      "seconds": 3.89,
+      "max_error_mm": 1.586,
+      "clearance_mm": 112.78,
+      "drift_mm": 1e-06,
+      "degrees": 90.514,
+      "dual_steps": 589,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.514
+    },
+    "first": [
+      0.0,
+      1.8577876702748906,
+      -0.8739191101310146,
+      0.0,
+      -0.8957660242163528,
+      0.0,
+      0.035,
+      0.0,
+      1.8576976930052667,
+      -0.8737989114207344,
+      0.0,
+      -0.8958412495110013,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 1945
+    },
+    "phase_digest": "f990acd1c095e30d945c9937926e34e27b9108b28d7e42cf2bb785ee2703cb66",
+    "transitions": 7
+  },
+  {
+    "task": "cube",
+    "revision": "measured",
+    "seed": 32808457665634,
+    "shifted": true,
+    "result": {
+      "seed": 32808457665634,
+      "passed": true,
+      "seconds": 4.41,
+      "max_error_mm": 3.98,
+      "clearance_mm": 111.52,
+      "drift_mm": 1e-06,
+      "degrees": 90.469,
+      "dual_steps": 667,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.469
+    },
+    "first": [
+      -9.702983427767819e-05,
+      1.857692160646336,
+      -0.8722160957849032,
+      0.0,
+      -0.897820840695567,
+      0.0,
+      0.035,
+      9.775617467158086e-05,
+      1.8575461938569973,
+      -0.8720281165444991,
+      0.0,
+      -0.8979340822521567,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2205
+    },
+    "phase_digest": "998077313d593a3c1db0ecf0c5257ccce8fe42f6131908e88b0cfe9816e89f37",
+    "transitions": 8
+  },
+  {
+    "task": "cube",
+    "revision": "center",
+    "seed": 32808457665634,
+    "shifted": true,
+    "result": {
+      "seed": 32808457665634,
+      "passed": true,
+      "seconds": 4.85,
+      "max_error_mm": 2.032,
+      "clearance_mm": 112.88,
+      "drift_mm": 1e-06,
+      "degrees": 90.426,
+      "dual_steps": 670,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.426
+    },
+    "first": [
+      -9.702983427767819e-05,
+      1.857692160646336,
+      -0.8722160957849032,
+      0.0,
+      -0.897820840695567,
+      0.0,
+      0.035,
+      9.775617467158086e-05,
+      1.8575461938569973,
+      -0.8720281165444991,
+      0.0,
+      -0.8979340822521567,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2425
+    },
+    "phase_digest": "5c7e597a52cffdfa425a58d94aadd1a2ae7e79b88c82dd7e7d2c134213062ecd",
+    "transitions": 9
+  },
+  {
+    "task": "cube",
+    "revision": "fixed",
+    "seed": 217789319714092,
+    "shifted": false,
+    "result": {
+      "seed": 217789319714092,
+      "passed": true,
+      "seconds": 3.89,
+      "max_error_mm": 0.223,
+      "clearance_mm": 114.04,
+      "drift_mm": 1e-06,
+      "degrees": 90.513,
+      "dual_steps": 588,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.513
+    },
+    "first": [
+      0.0,
+      1.8577876702748906,
+      -0.8739191101310146,
+      0.0,
+      -0.8957660242163528,
+      0.0,
+      0.035,
+      0.0,
+      1.8576976930052667,
+      -0.8737989114207344,
+      0.0,
+      -0.8958412495110013,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 1945
+    },
+    "phase_digest": "f990acd1c095e30d945c9937926e34e27b9108b28d7e42cf2bb785ee2703cb66",
+    "transitions": 7
+  },
+  {
+    "task": "cube",
+    "revision": "measured",
+    "seed": 217789319714092,
+    "shifted": false,
+    "result": {
+      "seed": 217789319714092,
+      "passed": true,
+      "seconds": 4.41,
+      "max_error_mm": 0.583,
+      "clearance_mm": 113.93,
+      "drift_mm": 1e-06,
+      "degrees": 90.505,
+      "dual_steps": 675,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.505
+    },
+    "first": [
+      -1.633512187771731e-05,
+      1.8576243841371893,
+      -0.8721287583435566,
+      0.0,
+      -0.8978734888495048,
+      0.0,
+      0.035,
+      1.6344724503313576e-05,
+      1.8576129160833106,
+      -0.8721139896051782,
+      0.0,
+      -0.8978823857145042,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2205
+    },
+    "phase_digest": "998077313d593a3c1db0ecf0c5257ccce8fe42f6131908e88b0cfe9816e89f37",
+    "transitions": 8
+  },
+  {
+    "task": "cube",
+    "revision": "center",
+    "seed": 217789319714092,
+    "shifted": false,
+    "result": {
+      "seed": 217789319714092,
+      "passed": true,
+      "seconds": 4.85,
+      "max_error_mm": 0.273,
+      "clearance_mm": 114.09,
+      "drift_mm": 1e-06,
+      "degrees": 90.373,
+      "dual_steps": 667,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.373
+    },
+    "first": [
+      -1.633512187771731e-05,
+      1.8576243841371893,
+      -0.8721287583435566,
+      0.0,
+      -0.8978734888495048,
+      0.0,
+      0.035,
+      1.6344724503313576e-05,
+      1.8576129160833106,
+      -0.8721139896051782,
+      0.0,
+      -0.8978823857145042,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2425
+    },
+    "phase_digest": "5c7e597a52cffdfa425a58d94aadd1a2ae7e79b88c82dd7e7d2c134213062ecd",
+    "transitions": 9
+  },
+  {
+    "task": "pods",
+    "revision": "center",
+    "seed": 4872946492012544,
+    "shifted": false,
+    "result": {
+      "seed": 4872946492012544,
+      "passed": false,
+      "seconds": 5.82,
+      "max_error_mm": 0.304,
+      "clearance_mm": 196.3,
+      "drift_mm": 0.0,
+      "min_lift_mm": 161.41,
+      "min_grip_steps": 1458,
+      "tilt_deg": 0.0321,
+      "yaw_error_deg": 3.5716,
+      "reason": "earbud not seated"
+    },
+    "first": [
+      -0.25788429175919725,
+      1.8686208988362598,
+      -1.3965999112467795,
+      0.0,
+      1.1859870906806163,
+      -0.2578751818298783,
+      0.0107,
+      -0.22208400076634094,
+      1.6573249788367965,
+      -0.8489593625980125,
+      0.0,
+      0.8496807105561126,
+      2.9195086528234526,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2910
+    },
+    "phase_digest": "8a6bd146f919e6dec68beb043f907a7f7b4e4bf8009eb7c8df9e9300110ebc25",
+    "transitions": 11
+  },
+  {
+    "task": "cube",
+    "revision": "fixed",
+    "seed": 93274951783776,
+    "shifted": true,
+    "result": {
+      "seed": 93274951783776,
+      "passed": false,
+      "seconds": 3.89,
+      "max_error_mm": 163.251,
+      "clearance_mm": 178.89,
+      "drift_mm": 1e-06,
+      "degrees": 90.0,
+      "dual_steps": 0,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.0,
+      "reason": "face turn or bimanual grip"
+    },
+    "first": [
+      0.0,
+      1.8577876702748906,
+      -0.8739191101310146,
+      0.0,
+      -0.8957660242163528,
+      0.0,
+      0.035,
+      0.0,
+      1.8576976930052667,
+      -0.8737989114207344,
+      0.0,
+      -0.8958412495110013,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 1945
+    },
+    "phase_digest": "f990acd1c095e30d945c9937926e34e27b9108b28d7e42cf2bb785ee2703cb66",
+    "transitions": 7
+  },
+  {
+    "task": "cube",
+    "revision": "measured",
+    "seed": 141849536572822,
+    "shifted": true,
+    "result": {
+      "seed": 141849536572822,
+      "passed": false,
+      "seconds": 4.41,
+      "max_error_mm": 4.008,
+      "clearance_mm": 112.62,
+      "drift_mm": 1e-06,
+      "degrees": 90.407,
+      "dual_steps": 667,
+      "initial_deg": -90.0,
+      "remaining_deg": 0.407,
+      "reason": "face turn or bimanual grip"
+    },
+    "first": [
+      -0.00011066186017359616,
+      1.8576377611519157,
+      -0.8721459888147154,
+      0.0,
+      -0.8978631068300686,
+      0.0,
+      0.035,
+      0.00011087318112665452,
+      1.8576007568352604,
+      -0.8720983336345377,
+      0.0,
+      -0.8978918151714013,
+      0.0,
+      0.035
+    ],
+    "calls": {
+      "plan": 1,
+      "step": 2205
+    },
+    "phase_digest": "998077313d593a3c1db0ecf0c5257ccce8fe42f6131908e88b0cfe9816e89f37",
+    "transitions": 8
+  }
+]

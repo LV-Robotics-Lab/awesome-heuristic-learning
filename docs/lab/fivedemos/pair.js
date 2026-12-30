@@ -33,7 +33,9 @@ function sampleTape(table,tape){
 // This is not an animation or a state trace. The table integrates every step,
 // including the two forces applied at A's times and every missed grasp.
 export function* replay(table,tape,t=(en)=>en){
+  let index=0;
   for(const args of tape){
+    yield {line:0,value:++index+' / '+tape.length+' · '+(args===null?'None':t('move','移动')),sameTick:true};
     if(args===null){
       invoke('table.step',()=>table.step(2));
       yield {line:1,value:t('4 ms · no measurement','4 ms · 不读取观测'),end:true};
@@ -41,7 +43,7 @@ export function* replay(table,tape,t=(en)=>en){
   }
   for(let i=0;i<120;i++){
     invoke('table.step',()=>table.step(2));
-    if(i<119)yield {line:3,value:t('Settling…','等待物体静止…')};
+    yield {line:3,value:(i+1)+' / 120 · '+table.data.time.toFixed(3)+' s',sameTick:i===119};
   }
   const result=invoke('table.judge',()=>table.judge());
   yield {line:4,value:result.ok?t('Pass','通过'):result.fail[0],end:true,final:true};

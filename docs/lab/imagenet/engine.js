@@ -62,8 +62,9 @@ async function download(target,progress){
   }
 }
 
-export async function load(progress=()=>{},buffer=null){
-  const wasm=await fetch(new URL('./photo.wasm',import.meta.url));
+export async function load(progress=()=>{},buffer=null,entered=()=>{}){
+  entered('WebAssembly.instantiate');
+  const wasm=await fetch(new URL('./photo.wasm?v=views',import.meta.url));
   if(!wasm.ok)throw Error('Could not load WebAssembly');
   const {instance}=await WebAssembly.instantiate(await wasm.arrayBuffer());
   const engine=instance.exports;
@@ -72,9 +73,12 @@ export async function load(progress=()=>{},buffer=null){
     if(buffer.byteLength!==bytes)throw Error('Incorrect file length');
     target.set(new Uint8Array(buffer));
   }else{
+    entered('download');
     await download(target,progress);
   }
+  entered('digest');
   if(await digest(target)!==expected)throw Error('The model digest differs from the reference');
+  entered('engine.unpack');
   engine.unpack();
   return engine;
 }
@@ -112,17 +116,17 @@ export function* run(e,input,visual=true){
   let total=0;
   for(let k=0;k<sizes.length;k++){
     const n=sizes[k];
-    yield {line:2,n};
+    yield {line:2,n,k};
     const count=invoke('e.scale',()=>e.scale(k));
     counts.push(count);
     total+=count;
     const [rows,cols]=summary(width,height,n);
     if(count!==(rows-3)*(cols-3))throw Error('Grid size mismatch');
     const edge=visual?colors(vec(e.histogram(k),rows*cols*11),rows,cols):null;
-    yield {line:3,n,count,total,edge};
+    yield {line:3,k,n,count,total,edge};
   }
   for(let side=0;side<2;side++){
-    yield {line:4,side};
+    yield {line:4,side,total};
     let done=0;
     for(const [k,count] of counts.entries()){
       for(let i=0;i<count;i+=1536){
@@ -130,27 +134,40 @@ export function* run(e,input,visual=true){
         if(!invoke('e.assign',()=>e.assign(side,k,i,stop)))throw Error('Patch aggregation failed');
         done+=stop-i;
         const event={line:5,side,n:sizes[k],done,total,partial:done<total};
-        if(!side&&k===0&&stop===count&&visual){
+        if(visual){
+          // Only read rows already evaluated in this pass. Later batches
+          // may still contain the preceding view or the previous image.
           const [rows,cols]=summary(width,height,sizes[k]);
-          const patches=e.matches(0);
-          const data=new Uint8Array(memory,patches,count*8).slice();
-          event.map={data,width:cols-3,height:rows-3};
+          const data=new Uint8Array(memory,e.matches(k)+i*8,(stop-i)*8).slice();
+          event.batch={data,k,start:i,stop,width:cols-3,height:rows-3};
         }
         yield event;
       }
     }
   }
   const x=vec(invoke('e.pool',()=>e.pool()),239072);
-  yield {line:6,count:x.length,preview:Array.from(x.subarray(0,5))};
-  yield {line:7,preview:Array.from(vec(invoke('e.center',()=>e.center()),5))};
+  yield {line:6,count:x.length,preview:Array.from(x.subarray(0,5)),
+    field:visual?vec(e.energy(),992).slice():null};
+  const query=vec(invoke('e.center',()=>e.center()),239072);
+  yield {line:7,preview:Array.from(query.subarray(0,5)),
+    field:visual?query.subarray(0,992).slice():null};
   for(let i=0;i<1000;i+=50){
     if(!invoke('e.score',()=>e.score(i,i+50)))throw Error('Class score failed');
-    yield {line:8,done:i+50,total:1000,partial:i<950};
+    let leaders;
+    if(visual){
+      const seen=vec(e.raw(),i+50);
+      const best=Array.from(seen.keys()).sort((a,b)=>seen[b]-seen[a]||a-b).slice(0,5);
+      leaders=top(best,e.raw());
+    }
+    yield {line:8,done:i+50,total:1000,partial:i<950,leaders};
   }
   const pre=ids(invoke('e.standardize',()=>e.standardize()),25);
   yield {line:9,pre:top(pre.slice(0,5),e.base())};
   const order=ids(invoke('e.rerank',()=>e.rerank()),5);
-  yield {line:10,change:pre.filter(i=>vec(e.adjust(),1000)[i]!==0).length};
+  yield {line:10,change:pre.filter(i=>vec(e.adjust(),1000)[i]!==0).length,
+    corrections:visual?top(pre.slice(0,5),e.base()).map(item=>({
+      ...item,adjust:vec(e.adjust(),1000)[item.id],score:vec(e.final(),1000)[item.id]
+    })):null};
   const final=top(order,invoke('e.final',()=>e.final()));
   if(final.some(a=>!Number.isFinite(a.score)))throw Error('Non-finite scores');
   yield {line:11,final};

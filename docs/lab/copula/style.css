@@ -1,0 +1,46 @@
+.copula .stage-head .table-layout{max-width:110px}
+.copula .stage-head .table-revision{max-width:118px}
+.copula .table-actions button{font-size:12px;white-space:nowrap;padding:7px 9px}
+.copula .table-status{max-width:calc(100% - 105px);font-size:12px;padding:6px 9px;overflow-wrap:anywhere}
+.copula .piper-moving{color:#f7f3ee}
+.copula .piper-seed{font:12px var(--mono,monospace);color:#cdd6d0;overflow-wrap:anywhere;clear:both;margin:6px 0 10px}
+.copula .piper-reason{font-size:12px;margin-top:3px;color:#ffb79d}
+.copula .piper-edit{display:grid;grid-template-columns:min(35%,112px) minmax(0,1fr);gap:20px;align-items:center;margin:12px 4px 16px}
+.copula .piper-input label,.copula .piper-input output{display:block}
+.copula .piper-input label{font:12px var(--mono,monospace);margin-bottom:6px}
+.copula .piper-input input{width:100%;accent-color:#ff7e50;cursor:pointer}
+.copula .piper-pad{position:relative;aspect-ratio:1;border-radius:5px;background-color:#2e3735;border:1px solid #5d6966;cursor:crosshair;touch-action:none;background-image:linear-gradient(#68767177 1px,transparent 1px),linear-gradient(to right,#68767177 1px,transparent 1px);background-size:25% 25%}
+.copula .piper-pad:before{content:"";position:absolute;inset:25%;border:1px dashed #bac4be;border-radius:50%}
+.copula .piper-pad span{position:absolute;width:13px;height:13px;background:#fb6436;border:1px solid #ffeadc;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.copula .piper-actions{display:flex;gap:7px;flex-wrap:wrap}
+.copula .piper-actions button{font-size:12px;color:#f3f5f4;border:1px solid #515754;padding:6px 10px;border-radius:5px}
+.copula .piper-actions button.piper-apply{background:#f67744;border-color:#f67744;color:#1a1b19}
+@container stage (max-width:450px){
+ .copula .table-sheet{padding:12px}
+ .copula .table-sheet table{font-size:11.5px}
+ .copula .table-sheet :is(td,th){padding:5px 0}
+ .copula .table-actions{bottom:13px;left:9px;gap:4px}
+ .copula .table-actions button,.copula .piper-actions button{padding:7px;font-size:11.5px}
+ .copula .table-status{top:9px;left:9px;font-size:11.5px}
+ .copula .measure>span{flex-direction:column;align-items:center;gap:2px}
+ .copula .piper-edit{gap:14px}
+ .copula .piper-actions{gap:4px}
+}
+@container stage (max-width:325px){
+ .copula .table-actions button,.copula .piper-actions button{font-size:11px;padding:7px 5px}
+ .copula .table-actions{gap:3px;left:6px;bottom:13px}
+ .copula .stage-head .table-revision{max-width:88px}
+ .copula .table-sheet{padding:9px}
+ .copula .table-sheet table{font-size:11px}
+ .copula .piper-seed{font-size:11px}
+}
+.copula .table-sheet{background:#191c1a}
+.copula .table-sheet .sheet-close{position:sticky;top:0}
+.copula .stage:has(.table-sheet:not([hidden])) .home{visibility:hidden}
+@container stage (max-width:370px){
+ .copula .stage:has(.table-sheet:not([hidden])) .elapsed{visibility:hidden}
+ .copula .table-sheet h3{margin:2px 0 6px}
+ .copula .table-sheet p{margin-top:6px}
+ .copula .piper-edit{margin:9px 4px 10px}
+ .copula .piper-seed{margin:4px 0}
+}

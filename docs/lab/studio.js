@@ -1,3 +1,4 @@
+import {copulaStage} from './copula/stage.js';
 import {paintWuji,wujiLighting} from './wuji/paint.js';
 import * as T from './vendor/three.module.min.js';
 import {paintLink,poolSurface,axles} from './envpool/stage.js?v=gym11';
@@ -50,7 +51,7 @@ function shapeOf(o,meshes,id,scene){
   }
   const obj=new T.Mesh(geo,mat);
   if(id==='wuji')paintWuji(obj,o);
-  if(id==='fivedemos'){
+  if(id==='fivedemos'||id==='jepa-jiufeng'){
     mat.color.setRGB(o.color[0],o.color[1],o.color[2],T.SRGBColorSpace);
     mat.metalness=.05;mat.roughness=.68;
     obj.castShadow=!!o.body&&o.body!=='world'&&!o.body.startsWith('goal');obj.receiveShadow=true;
@@ -73,6 +74,7 @@ function shapeOf(o,meshes,id,scene){
   return obj;
 }
 export function studio(view,id,initial){
+  if(id==='jepa-copula')return copulaStage(view,initial);
   const settings=initial.camera;
   const scene=new T.Scene();
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
@@ -102,7 +104,7 @@ export function studio(view,id,initial){
     if(id==='ant')followFloor=([x,y])=>grid.position.set(20*Math.round(x/20),20*Math.round(y/20),-.002);
     scene.fog=new T.FogExp2(0x1a1d1c,.093);
   }
-  if(id==='fivedemos'){
+  if(id==='fivedemos'||id==='jepa-jiufeng'){
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
     const key=new T.DirectionalLight(0xfffaee,1.75);
     key.position.set(-.25,-.36,.89);key.castShadow=true;
@@ -144,7 +146,7 @@ export function studio(view,id,initial){
     if(!manual){
       const target=vec(settings.target),eye=vec(settings.eye);
       if(settings.start){
-        const s=T.MathUtils.smoothstep(parseFloat(frame.time),0,.52);
+        const s=T.MathUtils.smoothstep(parseFloat(frame.time),0,settings.start.duration??.52);
         target.lerp(vec(settings.start.target),1-s);eye.lerp(vec(settings.start.eye),1-s);
       }
       // A high release can start above the nominal hand camera. Fit the

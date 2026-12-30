@@ -1629,5 +1629,72 @@
       "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/lb-kitchen6_mug_microwave.mp4",
       "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
     }
+  ],
+  "agendex": [
+    {
+      "label": [
+        "Object grasps",
+        "抓取物体"
+      ],
+      "kind": "video",
+      "url": "https://nus-lins-lab.github.io/AgenDexGraspWeb/assets/video/general.mp4",
+      "source": "https://nus-lins-lab.github.io/AgenDexGraspWeb/"
+    },
+    {
+      "label": [
+        "Wuji Hand",
+        "舞肌灵巧手"
+      ],
+      "kind": "video",
+      "url": "https://nus-lins-lab.github.io/AgenDexGraspWeb/assets/video/general_wuji.mp4",
+      "source": "https://nus-lins-lab.github.io/AgenDexGraspWeb/"
+    },
+    {
+      "label": [
+        "Tiny objects",
+        "微小物体"
+      ],
+      "kind": "video",
+      "url": "https://nus-lins-lab.github.io/AgenDexGraspWeb/assets/video/tiny.mp4",
+      "source": "https://nus-lins-lab.github.io/AgenDexGraspWeb/"
+    },
+    {
+      "label": [
+        "Clutter",
+        "杂乱场景"
+      ],
+      "kind": "video",
+      "url": "https://nus-lins-lab.github.io/AgenDexGraspWeb/assets/video/clutter.mp4",
+      "source": "https://nus-lins-lab.github.io/AgenDexGraspWeb/"
+    },
+    {
+      "label": [
+        "Moving objects",
+        "移动物体"
+      ],
+      "kind": "video",
+      "url": "https://nus-lins-lab.github.io/AgenDexGraspWeb/assets/video/dynamic.mp4",
+      "source": "https://nus-lins-lab.github.io/AgenDexGraspWeb/"
+    },
+    {
+      "label": [
+        "Different hands",
+        "多种灵巧手"
+      ],
+      "kind": "video",
+      "url": "https://nus-lins-lab.github.io/AgenDexGraspWeb/assets/video/embodiments.mp4",
+      "source": "https://nus-lins-lab.github.io/AgenDexGraspWeb/"
+    }
+  ],
+  "backflip": [
+    {
+      "label": [
+        "Three backflips · Seed 1000",
+        "三次后空翻 · 种子 1000"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/ljding94/backflip-hl/246784b86fe5e134da53671ef436b5a848d010c1/artifacts/backflip_hl_demo.mp4",
+      "source": "https://github.com/ljding94/backflip-hl/blob/246784b86fe5e134da53671ef436b5a848d010c1/artifacts/backflip_hl_demo.mp4"
+    }
   ]
 }

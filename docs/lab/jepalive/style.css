@@ -1,0 +1,22 @@
+.piper .stage-head .table-layout{flex:1;max-width:126px;font-size:12px}
+.piper .measure>span{flex-wrap:wrap;justify-content:center;line-height:1.05}
+.piper-camera,.piper-push{position:absolute;border:1px solid #4d5854;overflow:hidden;border-radius:6px;
+  background:#19211ef2;color:#f1f4f1;box-shadow:0 2px 9px #151a1922;font:11px var(--mono)}
+.piper .viewport .piper-camera:not([hidden]){display:block;line-height:1.25}
+.piper .viewport :is(.piper-camera,.piper-push)[hidden]{display:none}
+.piper-camera{top:10px;left:10px;width:clamp(89px,18%,130px);padding:0;cursor:zoom-in}
+.piper-camera[aria-expanded=true]{width:min(322px,96%,calc(var(--stage)*1.225 - 36px));z-index:3;cursor:zoom-out}
+.piper-camera canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.piper-camera span{display:block;padding:4px 0;font-variant-numeric:tabular-nums;text-align:center}
+.piper-push{bottom:16px;left:50%;transform:translateX(-50%);color:#ffd4bb;pointer-events:none;padding:6px 9px}
+@container stage (max-width:460px){
+  .piper .stage-head select.table-task,.piper .stage-head select.table-revision{flex-grow:0}
+  .piper .stage-head .table-layout{font-size:11px}
+  .piper .measure>span{flex-direction:column;align-items:center;gap:3px}
+  .piper-camera{top:7px;left:7px;font-size:10px}
+  .piper-push{bottom:14px;font-size:10px}
+}
+@container stage (max-width:340px){
+  .piper .stage-head .table-layout{font-size:10px}
+  .piper-push{left:57%}
+}

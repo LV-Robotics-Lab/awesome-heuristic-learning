@@ -1,0 +1,132 @@
+[
+  {
+    "index": 20000,
+    "chrome_version": "159.0.8154.113",
+    "native_runtime": {
+      "python": "3.12.15",
+      "architecture": "arm64",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "mujoco": "4.0.1",
+      "trimesh": "5.2.1"
+    },
+    "native_matches_simulate_npz": true,
+    "equal_events": {
+      "lift_contact_checks": 481,
+      "line_visits": 4260,
+      "call_paths": 1116
+    },
+    "ordered_trace_sha256": "bb2d2e87cefe831a6bd3dcee2ddfd5885314229d6e0f40eaa94ecf832ef8cd11",
+    "gate_sha256": "aa280f0175fcdea2b21f851bea69289f33d5251be6517d762d7398f33114d4cf",
+    "native": {
+      "best": 161,
+      "success": true,
+      "feasible": true,
+      "warnings": 0,
+      "first_qualifying_tick": 320,
+      "first_success_tick": 440,
+      "peak_lift_mm": 166.8941306218863,
+      "final_lift_mm": 166.61160917521772,
+      "gain_before": 0.6604913705490338,
+      "gain_after": 0.625472456768544,
+      "correction_mm": [
+        -0.04904802699456923,
+        5.795885691895819,
+        0.0
+      ],
+      "joint_history_sha256": "59bca4df018fe1d408598a387a5cc44e89a8226037175445dc8e21842eef18cd"
+    },
+    "chrome": {
+      "best": 161,
+      "success": true,
+      "feasible": true,
+      "warnings": 0,
+      "first_qualifying_tick": 320,
+      "first_success_tick": 440,
+      "peak_lift_mm": 167.1271934751694,
+      "final_lift_mm": 166.75286375190555,
+      "gain_before": 0.6604913802178856,
+      "gain_after": 0.6286314612521688,
+      "correction_mm": [
+        -0.04777230060426518,
+        5.8406472639944695,
+        0
+      ],
+      "joint_history_sha256": "2c670a7fbb50de71f92bbc9623f97b0aaf3bb8aa10156fa3a0c4cb3adf0b8b3f"
+    },
+    "maximum_difference": {
+      "position_mm": 9.567761133314896,
+      "position_tick": 411,
+      "lift_mm": 1.0585172627061434,
+      "rotation_matrix": 0.11071309566391402,
+      "joint_angle_rad": 0.2189116770908699,
+      "target_rad": 0.1280805752099523,
+      "cloud_centroid_mm": 9.598357688687322
+    }
+  },
+  {
+    "index": 20001,
+    "chrome_version": "159.0.8154.113",
+    "native_runtime": {
+      "python": "3.12.15",
+      "architecture": "arm64",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "mujoco": "4.0.1",
+      "trimesh": "5.2.1"
+    },
+    "native_matches_simulate_npz": true,
+    "equal_events": {
+      "lift_contact_checks": 481,
+      "line_visits": 4260,
+      "call_paths": 1117
+    },
+    "ordered_trace_sha256": "a46d47025a59dd72ce64ccb325270db391219ffe07f82aca064c541eebd63c75",
+    "gate_sha256": "e2fe7a24a7c870a8f44163c348174e8ceaf6770f8a9fa1c72172d5c8e74f4256",
+    "native": {
+      "best": 166,
+      "success": true,
+      "feasible": true,
+      "warnings": 0,
+      "first_qualifying_tick": 315,
+      "first_success_tick": 435,
+      "peak_lift_mm": 179.6012047081656,
+      "final_lift_mm": 178.94644628172261,
+      "gain_before": 0.6604913705490338,
+      "gain_after": 0.6604913705490338,
+      "correction_mm": [
+        -5.738401480357425,
+        3.511698802000751,
+        0.0
+      ],
+      "joint_history_sha256": "c1ae319556ea2c3db01ed2b919a4c0ebb460f74bac869092dc3912cb7be80d3a"
+    },
+    "chrome": {
+      "best": 166,
+      "success": true,
+      "feasible": true,
+      "warnings": 0,
+      "first_qualifying_tick": 315,
+      "first_success_tick": 435,
+      "peak_lift_mm": 179.4805244603896,
+      "final_lift_mm": 178.7415198565947,
+      "gain_before": 0.6604913802178856,
+      "gain_after": 0.6604913802178856,
+      "correction_mm": [
+        -5.473515475159729,
+        3.4061230559103706,
+        0
+      ],
+      "joint_history_sha256": "da65d365fb05b201069afa447a6669f12991f7893de7d135d7e2a91d7a1b39d0"
+    },
+    "maximum_difference": {
+      "position_mm": 0.7452112828935392,
+      "position_tick": 235,
+      "lift_mm": 0.41382080073062294,
+      "rotation_matrix": 0.012098573866006046,
+      "joint_angle_rad": 0.018340456683979323,
+      "target_rad": 0.018340459197880854,
+      "cloud_centroid_mm": 0.744162045993206
+    }
+  }
+]

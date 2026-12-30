@@ -1,5 +1,5 @@
 import {nested} from '../calls.js';
-import {source,model,classify} from './model.js?v=paths';
+import {source,model,classify} from './model.js?v=branch';
 import {original} from '../upstream.js';
 
 const samples=[
@@ -40,7 +40,7 @@ export async function load({view,zh,signal,restart,sourceChanged,seekTo}){
     <button class="li-finish">${t('Finish','算到最后')}</button></div>
     <textarea dir="auto" maxlength="1000" spellcheck="false" aria-label="${t('Your text','输入文本')}"></textarea>
     <div class="li-caption"><span></span><code></code></div><div class="li-text" dir="auto"></div>
-    <div class="li-scores"></div>`;
+    <output class="li-decision"></output><div class="li-scores"></div>`;
   const bench=view.closest('.bench'),head=bench.querySelector('.stage-head');
   const choose=document.createElement('select');choose.className='li-source';choose.ariaLabel=t('Original implementation','原版程序');
   choose.add(new Option('JS','js'));choose.add(new Option('Python','py'));choose.options[1].disabled=true;
@@ -60,7 +60,7 @@ export async function load({view,zh,signal,restart,sourceChanged,seekTo}){
   });
   const lines=[
     's = " " + text.lower() + " "',
-    'rules = load_20_patterns()',
+    'rules = patterns.entries()',
     'best, high = "en", 0',
     'for code, pattern in rules:',
     '    rx = compile_lookahead(pattern)',
@@ -86,28 +86,38 @@ export async function load({view,zh,signal,restart,sourceChanged,seekTo}){
     const i=pin>=0?pin:s.result?s.best:Math.max(0,s.current);
     q('.li-caption span').textContent=label(i)+' · '+(s.hits[i]?.length??'…');
     q('.li-caption code').textContent=rules[i].pattern.replaceAll(' ','␣');
-    const value=s.text||' '+editor.value.toLowerCase()+' ',hits=s.hits[i]||[];
+    const decision=q('.li-decision'),c=s.comparison;
+    if(s.result)decision.textContent=t('Return ','返回 ')+s.result+' · '+s.max+t(' matches',' 次命中');
+    else if(c){
+      const action=c.better?(s.max===c.n?t('new high','更新最高分'):t('update next','下一步更新'))
+        :c.n===c.high?t('tie, keep ','平分，保留 ')+c.leader:t('keep ','保留 ')+c.leader;
+      decision.textContent=c.code+' '+c.n+' > '+c.high+'  '+(c.better?'✓':'✕')+' · '+action;
+    }else if(s.current>=0)decision.textContent=rules[s.current].code+' · '+(s.counts[s.current]??'…')+'   /   '+t('high ','最高分 ')+s.max;
+    else decision.textContent=s.best>=0?t('Start with en · 0','初始值 en · 0'):t('Compare 20 overlapping patterns','逐一检查 20 条可重叠命中的规则');
+    const value=s.text??editor.value,hits=s.hits[i]||[];
     const out=q('.li-text'),mark=new Set(hits.map(h=>h[0]));
     const stamp=i+'|'+value+'|'+hits.length;
     if(out.stamp!==stamp){
       out.stamp=stamp;out.replaceChildren();
       let j=0,last=null;
       for(const text of value){
-        const active=mark.has(j);
+        const active=mark.has(j)||(text.length===2&&mark.has(j+1));
         if(!last||active!==(last.tagName==='MARK')){last=document.createElement(active?'mark':'span');out.append(last)}
         last.textContent+=text===' '&&active?'·':text;j+=text.length;
       }
     }
     chips.forEach((b,k)=>{
       b.lastChild.textContent=s.counts[k]??'·';
-      b.classList.toggle('leader',k===s.best&&!!s.text);
+      b.classList.toggle('leader',k===s.best);
       b.classList.toggle('seen',i===k);b.setAttribute('aria-pressed',pin===k);
     });
   }
-  const task={lines,guide,dt:2.9,draw,reset(){pin=-1;s={counts:[],hits:[],best:0,max:0,current:-1}},
+  // A complete pass visits four lines per rule plus strict improvements.
+  const task={lines,guide,dt:3.825,lineDelay(){return .045},draw,
+    reset(){pin=-1;s={counts:[],hits:[],tested:0,best:-1,current:-1}},
     tick(){return nested('classify',classify(rules,editor.value,s))},
-    time(){return Math.max(0,s.current+1)+' / 20'},
-    readout(){return [[t('Prediction','预测'),s.text?label(s.best):'—'],[t('Matches','命中'),s.max]]}
+    time(){return s.tested+' / '+rules.length},
+    readout(){return [[s.result?t('Prediction','预测'):t('Leader','当前领先'),s.best>=0?label(s.best):'—'],[t('Matches','命中'),s.max??'—']]}
   };
   function changeFile(){
     const ext=choose.value;task.raw=raw[ext];task.language=ext==='js'?'JavaScript':'Python';
@@ -115,10 +125,10 @@ export async function load({view,zh,signal,restart,sourceChanged,seekTo}){
     bench.querySelector('.program-size').textContent=task.raw.trimEnd().length===0?'':(ext==='js'?'497 B':'487 B');
     sourceChanged();
   }
-  function run(){task.reset();restart()}
+  function run(){task.reset();restart({preservePause:true})}
   examples.onchange=q('.li-reset').onclick=()=>{editor.value=samples[+examples.value][2];run()};
   editor.oninput=run;choose.onchange=changeFile;
-  q('.li-finish').onclick=()=>{task.reset();seekTo(()=>false)};
+  q('.li-finish').onclick=()=>seekTo(()=>false,true);
   fetchOne('py').then(text=>{raw.py=text;choose.options[1].disabled=false}).catch(()=>{});
   task.reset();changeFile();
   return task;

@@ -4,7 +4,7 @@ import {START,configs} from './simulation.js?v=paths';
 export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
   const env=search.get('policy')==='envpool';
-  const scene=id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
+  const scene=id==='backflip'?'backflip':id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
     key==='cheetah'?(env?'stride':'cheetah'):
     ['hopper','walker','pusher'].includes(key)||Object.hasOwn(configs,key)?key:'double';
   const activeScene=scene==='stride'?'cheetah':['gait','trot'].includes(scene)?'ant':scene;
@@ -27,12 +27,13 @@ export function sceneMenu(id,search,t,svg){
   const picked=history.find(([n])=>search.get('policy')==='gait-'+n)??history.find(([n])=>n===10);
   const trial=picked[0];
   const labels={
-    hopper:t('Hopper','单腿跳'),walker:t('Walker2d','双足走'),pusher:t('Pusher','推圆盘'),
+    backflip:t('Backflip','后空翻'),hopper:t('Hopper','单腿跳'),walker:t('Walker2d','双足走'),pusher:t('Pusher','推圆盘'),
     humanoid:t('Humanoid','人形奔跑'),stand:t('Stand up','起身站稳'),
     double:t('Double pendulum','双倒立摆'),pole:t('Single pendulum','单倒立摆'),
     reach:t('Reacher','机械臂触点'),swim:t('Swimmer','游泳机器人'),ant:t('Ant','四足机器人'),cheetah:'HalfCheetah'
   };
   const notes={
+    backflip:t('Compare the four policies from the same start. The final controller rotates three times in eight seconds. A landing only counts after a stable hold.','在同一起点下比较四版控制器。终版在 8 秒内翻转三次，落地后还要保持稳定才计分。'),
     hopper:t('One leg controls the hip, knee and ankle. Below 70 cm or at 0.2 rad of tilt, the run ends. Try another seed to change the landing.',
       '单腿靠髋、膝、踝配合跳跃。躯干不高于 70 厘米或倾角达到 0.2 弧度时结束。切换种子观察落脚的变化。'),
     walker:t('The feet use the same rule on opposite legs. Watch how each foot takes over as the other leaves the ground.',
@@ -61,18 +62,20 @@ export function sceneMenu(id,search,t,svg){
   };
   const opt=k=>'<option value="'+k+'"'+(activeScene===k?' selected':'')+'>'+labels[k]+'</option>';
   const selector='<label class="pool-scene"><select aria-label="'+t('MuJoCo environment','MuJoCo 环境')+'">'+
-    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
+    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','backflip','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
   const gaitId=n=>n===10?'gait':'gait-'+n;
   const envPolicy=['envpool',t('EnvPool · 256','EnvPool · 256 局')];
-  const policies=id==='ant'?[['ant','MPC'],envPolicy,...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
+  const versions=[['golf','223 B'],['r02','855 B'],['r01','814 B'],['r00','124 B']];
+  const [round,bytes]=versions.find(a=>a[0]===search.get('policy'))||versions[0];
+  const policies=id==='backflip'?versions.map(([key,n])=>[key,key+' · '+n]):id==='ant'?[['ant','MPC'],envPolicy,...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
     activeScene==='cheetah'?[['gallop',t('Gallop','奔跑')],['cpg','PD–CPG'],['staged',t('Tree MPC','树搜索 MPC')],envPolicy]:null;
-  const active=extra?'envpool':id==='ant'?(scene==='gait'?gaitId(trial):scene):staged?'staged':cpg?'cpg':'gallop';
+  const active=id==='backflip'?round:extra?'envpool':id==='ant'?(scene==='gait'?gaitId(trial):scene):staged?'staged':cpg?'cpg':'gallop';
   const policy=policies?'<label class="pool-policy"><select aria-label="'+t('Controller','控制器')+'">'+policies.map(([value,title])=>
     '<option value="'+value+'"'+(value===active?' selected':'')+'>'+title+'</option>').join('')+'</select>'+svg('down')+'</label>':'';
-  const first=scene==='cheetah'?100:START;
+  const first=id==='backflip'?1000:scene==='cheetah'?100:START;
   const seed=Number(search.get('seed'));
   const seeds='<label class="seed"><span>'+t('Seed','种子')+'</span> <select aria-label="'+t('Seed','种子')+'">'+
-    Array.from({length:scene==='cheetah'?5:256},(_,i)=>'<option'+(seed===first+i?' selected':'')+'>'+(first+i)+'</option>').join('')+
+    Array.from({length:id==='backflip'?100:scene==='cheetah'?5:256},(_,i)=>'<option'+(seed===first+i?' selected':'')+'>'+(first+i)+'</option>').join('')+
     '</select>'+svg('down')+'</label>';
   const push=scene==='double'||scene==='pole'?'<button class="push">'+t('Push cart','推车')+'</button>':'';
   const reset=Number(search.get('episode'));
@@ -80,5 +83,5 @@ export function sceneMenu(id,search,t,svg){
     [1,2,3,4,5].map(i=>'<option value="'+i+'"'+(i===reset?' selected':'')+'>'+i+'</option>').join('')+
     '</select>'+svg('down')+'</label>';
   const head=selector+policy+(id==='ant'&&!extra?episode:seeds+push);
-  return {scene,head,cpg,staged,trial,extra,note:notes[scene]};
+  return {scene,head,cpg,staged,trial,extra,note:notes[scene],...id==='backflip'?{bytes,round}:{}};
 }

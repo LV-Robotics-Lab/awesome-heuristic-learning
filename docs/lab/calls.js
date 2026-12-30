@@ -18,15 +18,22 @@ export class CallLog {
   }
 }
 
-export function invoke(name,fn){
-  if(!current)return fn();
-  const parent=current.path;
-  const path=parent+' › '+name;
-  current.path=path;
+// A foreign runtime can report a frame entry while a traced call is active.
+// Paths come from the running interpreter, with no second invocation.
+export function entered(name){
+  if(!current)return;
+  const path=current.path+' › '+name;
   const calls=current.calls??=[];
   const last=calls.at(-1);
   if(last?.path===path)last.n++;
   else calls.push({path,n:1});
+  return path;
+}
+
+export function invoke(name,fn){
+  if(!current)return fn();
+  const parent=current.path;
+  current.path=entered(name);
   try{return fn()}
   finally{current.path=parent}
 }

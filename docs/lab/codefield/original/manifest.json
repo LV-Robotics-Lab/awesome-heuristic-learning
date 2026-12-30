@@ -1,0 +1,70 @@
+{
+  "revision": "634381d0dc3d430b50be6ea196e5d86e6b270e22",
+  "files": {
+    "LICENSE": {
+      "bytes": 1069,
+      "sha256": "214e178a9e99a41fe5b042bae7193c28841480b97238a17e18b79aee6be51ad9",
+      "path": "LICENSE"
+    },
+    "psnr.csv": {
+      "bytes": 11139,
+      "sha256": "4652530fa96ad845cdf6307bcb5d95573a8d8bcee88b32db56db9ffe76c1b45f",
+      "path": "psnr.csv"
+    },
+    "renderer.py": {
+      "bytes": 1810,
+      "sha256": "e00a64e51bdb1ed5500c48a411f467a8b4938356e023ebce7bec102f1248d31e",
+      "path": "renderer.py"
+    },
+    "render.py": {
+      "bytes": 2476,
+      "sha256": "7591425db69d0261027091022b3493485f274a1ad82e565aa005d7c673957d31",
+      "path": "render.py"
+    },
+    "500B.py": {
+      "bytes": 496,
+      "sha256": "3ce3cf3b814d65ca31fa318d561506ea765befa875fecabccbb493a2e2d2924e",
+      "path": "fields/500B/world.py"
+    },
+    "5kB.py": {
+      "bytes": 4959,
+      "sha256": "ec54498a03394e46141a6869f5bc52494a5350f679d587c66696375b57184618",
+      "path": "fields/5kB/world.py"
+    },
+    "6kB.py": {
+      "bytes": 5988,
+      "sha256": "e041bcd13c5bdf0bae5500603c9c480d5cb6c54dff6d81595c29194592df4d62",
+      "path": "fields/6kB/world.py"
+    },
+    "7kB.py": {
+      "bytes": 6920,
+      "sha256": "fe241b75605d16fc9c4848f49bca3a74a93e84c629704449d14b9dfe87dd67ea",
+      "path": "fields/7kB/world.py"
+    },
+    "8kB.py": {
+      "bytes": 7697,
+      "sha256": "12133aa253131b00d1ccce5700a255920830f4355f814ed261b39db4990e3509",
+      "path": "fields/8kB/world.py"
+    },
+    "9kB.py": {
+      "bytes": 8950,
+      "sha256": "087d495a9aad46578ab0f3e7502dd013f809cb62661b43565f0c672dc43e4e67",
+      "path": "fields/9kB/world.py"
+    },
+    "10kB.py": {
+      "bytes": 9926,
+      "sha256": "f8bb73b44f7d9b2ceb4955fbefdfa0378744ccfe800411f0833ca468eae09316",
+      "path": "fields/10kB/world.py"
+    },
+    "20kB.py": {
+      "bytes": 19952,
+      "sha256": "ca4b3472f73ae8567fa164939f9b06ac381ffc3d5b5d3a8e68eb5543280692ae",
+      "path": "fields/20kB/world.py"
+    },
+    "30kB.py": {
+      "bytes": 29879,
+      "sha256": "f9e73c8f5caed5b61ab48893e0812707a3bf3fe6d07a7bd49fe1ffec8d6c9905",
+      "path": "fields/30kB/world.py"
+    }
+  }
+}

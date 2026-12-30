@@ -33,6 +33,12 @@ export async function load({mj,zh,signal,options}){
   if(spec.scale===3)guide.summary=t('Stress test. Both noise and sensor bias are tripled. ','压力测试。传感器噪声和固定偏差均放大三倍。')+guide.summary;
   const actions=()=>check?nested('replay',replay(table,check.tape,t)):nested('episode',episode(table,lines.length-1,t));
   const camera=structuredClone(poses[task]||poses.jepa);
+  // Begin with the physical wrist(s) in frame during sensing and approach.
+  // Interpolate only as simulation time advances, never on a paused line.
+  camera.start=task==='cube'?{eye:[.235,-.562,.43],target:[0,.06,.093],duration:1.16}:
+    task==='marker'?{eye:[.085,-.58,.425],target:[-.018,.02,.1],duration:1.16}:
+    task==='pods'?{eye:[.05,-.531,.505],target:[-.025,.063,.116],duration:1.25}:
+    {eye:[.02,-.544,.955],target:[-.012,.034,.076],duration:1.1};
   if(task==='cube'){
     const [x,y]=table.xyz('base');
     for(const p of [camera.eye,camera.target]){p[0]+=x*.001;p[1]+=y*.001}
@@ -54,13 +60,20 @@ export async function load({mj,zh,signal,options}){
     source:root+(check?'checks.py#L15-L64':base==='first'?'history/first.py#L29':'policy.py'),
     reset(){table.reset();it=actions()},
     *tick(){
-      const e=it.next();
-      if(!e.done)yield e.value;
-      return e.done||e.value.final;
+      // A 4 ms cycle can also contain zero-time control decisions.
+      // Expose those to the stepper without charging an extra physics tick.
+      for(;;){
+        const e=it.next();
+        if(e.done)return true;
+        yield e.value;
+        if(!e.value.sameTick)return !!e.value.final;
+      }
     },
     detail(){
       const e=table.events.at(-1);
-      return {slides:table.slides.join(' · '),push:e&&table.data.time-e.start<.66?e.name:null,score:table.result};
+      const push=table.kick?.name??null;
+      return {slides:table.slides.join(' · '),push,score:table.result,
+        pushed:!push&&e&&table.data.time-e.start<.66?e.name:null};
     },
     compare(){
       if(pair)return Object.entries(paired(mj,spec)).map(([condition,result])=>({...result,revision:condition}));

@@ -10,6 +10,30 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='codefield')return row('Code Field · Lego',
+    t('All nine programs reproduced the vertex coordinates and triangle connectivity. The largest discrepancy across 621 point queries was below 5 × 10⁻¹⁶. Cycles reproduced averages of 18.4040, 26.6694 and 30.0354 dB for 500 B, 10 kB and 30 kB.',
+      '九个程序的顶点坐标和三角形连接关系都与 Python 一致。621 次点查询的最大偏差小于 5 × 10⁻¹⁶。Cycles 复算 500 B、10 kB 和 30 kB 三档均值为 18.4040、26.6694 和 30.0354 dB。'),
+    t('One scene. The scores use 100 validation views per model, also used for model selection. WebGL renders the mesh here. Five color coefficients differ by at most 3.73 × 10⁻⁹ across the two largest models.',
+      '单个场景，每档分数来自 100 个也用于模型选择的验证视角。页面实时用 WebGL 渲染网格。最大两档共五个颜色系数不同，偏差至多 3.73 × 10⁻⁹。'),
+    'codefield/README.md','codefield/results.json');
+  if(id==='backflip')return row('Hopper-v5 · Backflip',
+    t('Four programs on 100 starts each. All 400,000 actions, state sequences and contact masks agreed with the Python run. Both final versions landed three clean flips on every start.',
+      '四个程序，各自运行 100 个起点。400,000 步动作、状态序列和接触掩码与 Python 版本一致。两个终版每局都完成三次有效翻转。'),
+    t('The custom evaluator requires a credited landing and no crash in eight seconds. Seeds 1000–1099 use small reset noise. The two earlier controllers scored 0/100.',
+      '独立评测要求 8 秒内至少一次有效落地并全程无摔倒。种子 1000–1099 只含小幅初始噪声。早期两版均为 0/100。'),
+    'hopper/README.md','hopper/report.json');
+  if(id==='jepa-copula')return row('Copula Lab · PiPER',
+    t('We checked 32 starts against Python across 128,536 physics steps. The historical earbud miss is included. Its angle error exceeds the release threshold despite a position error of only 0.304 mm.',
+      '选取 32 个起点，逐步核对 Python 的 128,536 个物理步。保留了一个早期耳机错例，位置误差仅 0.304 毫米，朝向误差仍超过阈值。'),
+    t('The browser runs the controller in MuJoCo. Trials near a 4 mm boundary can change verdict under floating-point rounding. Moving the object by hand changes the experiment.',
+      '浏览器在 MuJoCo 中执行控制器。4 毫米阈值附近，浮点舍入可能改变判定。手动移动物体后属于自定义试验。'),
+    'copula/README.md','copula/native.json');
+  if(id==='agendex')return row('AgenDexGrasp · XHand × xArm7',
+    t('Chrome and native Python agreed on all 962 lift-and-contact checks and 8,520 line visits in Controller.step. The longest streaks were 161 and 166 samples. Both cleared the 121-sample threshold.',
+      'Chrome 与原生 Python 的 962 次举升接触判定和 Controller.step 中 8,520 次执行行记录逐项一致。最长连续达标 161 和 166 个采样点，均达到 121 个的要求。'),
+    t('Mug placements 20000 and 20001 in MuJoCo with the shared policy. Mug positions differed by up to 9.57 mm and 0.75 mm respectively. The paper’s ten-task Isaac Sim benchmark uses a separate protocol.',
+      '仅核对共享策略下 MuJoCo 的 20000、20001 两个杯子位置。杯子位置最大偏差分别为 9.57 mm 和 0.75 mm。论文的十项 Isaac Sim 基准另有评测协议。'),
+    'agendex/README.md','agendex/comparison.json');
   if(id==='imagenet')return row(t('ImageNet · 6.3','ImageNet · 6.3'),
     t('Author 6.3: ImageNet Top‑1 32,997/50,000 (65.99%), Top‑5 41,948/50,000 (83.90%). ImageNetV2 Top‑1 5,212/10,000 (52.12%), Top‑5 7,143/10,000 (71.43%).',
       '作者 6.3：ImageNet Top‑1 32,997/50,000（65.99%）、Top‑5 41,948/50,000（83.90%）；ImageNetV2 Top‑1 5,212/10,000（52.12%）、Top‑5 7,143/10,000（71.43%）。'),
@@ -98,6 +122,12 @@ function evidence({id,t,player,pool,grip,fluid}){
     t('We continued the same loop to 20 s and measured 5.75509 turns. The author reports 5.74. The source does not specify how turns were counted.',
       '把同一循环延长到 20 秒，我们测得 5.75509 圈，作者报告 5.74 圈。公开脚本没有给出圈数的计算方法。'),
     'ball/README.md','ball/native.py',t('Native test','原生核验'));
+  if(id==='jepa-jiufeng')return row('PiPER · Trinkle × INTACT',
+    t('Chrome matched native MuJoCo on the outcome and duration of all 15 runs, including 12 published starts and three extra pairings. Fourteen runs also matched every Python line visit and camera timestamp.',
+      'Chrome 与原生 MuJoCo 的 15 次实验结果及时长全部一致，含 12 个公开组合和 3 个额外配对。其中 14 次的 Python 执行行序列和相机时间戳也逐项一致。'),
+    t('The WebGL camera can change edge pixels. The largest trigger shift was 0.70 s. Ten runs matched all rounded final metrics, and one matched every actuator value. These examples cover four tasks.',
+      'WebGL 相机的边缘像素可能不同，触发时刻最大相差 0.70 秒。10 次的末态指标按原精度取整后全部一致，1 次的所有执行器指令完全一致。这里核对四类任务。'),
+    'jepalive/README.md','jepalive/verification.json');
   if(id==='fivedemos')return row(t('Five Demos · 3,072 trials','Five Demos · 3,072 次实验'),
     t('The browser matched every published verdict, failed check, command count and duration. The two failures in the high-noise cube task are included.',
       '每次实验的成败、失败原因、动作指令数和仿真时长均与原始记录一致，包括高噪声下方块任务的两次失败。'),
@@ -110,12 +140,12 @@ function evidence({id,t,player,pool,grip,fluid}){
     t('Matching a program also reproduces its mistakes. The byte counts use two different languages. Your own drawings are outside this test.',
       '与原程序一致也包括重复它的错误。字节数涉及两种编程语言。你自己画的数字不在测试集内。'),
     'compact/README.md#mnist','compact/digits.json',t('Counts and digests','计数与校验值'));
-  if(id==='cifar100')return row(t('CIFAR-100 · Eleven programs','CIFAR-100 · 11 个程序'),
-    t('Each program predicted the same labels as its reference on all 10,000 test images, including misclassifications. That covers 110,000 predictions.',
-      '每个程序在 10,000 张测试图上的预测都和对应参考值逐张一致，含错分样本，共核对了 110,000 个预测。'),
-    t('The 42-rule Python and WebAssembly programs share learned parameters. They give the same 10,000 answers. Uploaded images are outside the comparison.',
-      '42 条规则的 Python 和 WebAssembly 版使用同一套学习参数，10,000 个答案相同。上传的自选图片不在这次核对范围内。'),
-    'cifar100/README.md','cifar100/browser.mjs',t('Browser test','浏览器核验'));
+  if(id==='cifar100')return row(t('CIFAR-100 · Learned rules','CIFAR-100 · 规则分类器'),
+    t('The browser runs the published model on the first 36 test images. It matched all 36 published predictions, including nine errors.',
+      '浏览器在测试集的前 36 张图上运行公布的模型。36 个预测逐张吻合，包括 9 个错例。'),
+    t('The published 72.07% covers 10,000 test images. The browser port uses WebAssembly SIMD and JavaScript. The displayed size covers the original x86 program and weights.',
+      '作者公布的 72.07% 覆盖 10,000 张测试图。浏览器版使用 WebAssembly SIMD 和 JavaScript，显示的字节数为原版 x86 程序和权重之和。'),
+    'cifar100/book/README.md','cifar100/book/check.mjs',t('Verification code','核对代码'));
   if(id==='langid')return row(t('Language ID · 20 languages','语种识别 · 20 种语言'),
     t('Both original implementations and the browser returned the same 2,368 labels. Of those, 2,212 were correct.',
       '两个原始实现和浏览器返回了完全相同的 2,368 个预测，其中 2,212 个与真实语言相符。'),

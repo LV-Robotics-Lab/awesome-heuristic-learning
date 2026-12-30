@@ -73,6 +73,11 @@ window.postLinks = {
     "Weng’s reply": "https://x.com/Trinkle23897/status/2136956601747800199",
     "Second reply": "https://x.com/Trinkle23897/status/2136948086408921100"
   },
+  "myjepa": {
+    "Code": "https://github.com/HaochenZhao/myjepa",
+    "X": "https://x.com/zhao_vector/status/2137904726234841173",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+  },
   "jepa2265": {
     "Code": "https://github.com/brian-muen/2265",
     "X": "https://x.com/brianmuen/status/2137909978983747622",

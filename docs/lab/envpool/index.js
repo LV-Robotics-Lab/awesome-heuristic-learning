@@ -18,6 +18,7 @@ const lines = [
 ];
 
 export async function load({mj,zh,signal,options}){
+  if(options?.scene==='backflip')return (await import('../hopper/index.js')).load({zh,signal,options});
   const t=(en,cn)=>zh?cn:en;
   const key=Object.hasOwn(models,options?.scene)?options.scene:'double';
   async function file(name){

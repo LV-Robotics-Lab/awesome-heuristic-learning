@@ -123,7 +123,8 @@ export function controls({panel,options,t,reload,send}){
       result.fail.includes('turn_error_deg')?t('Turn error ','转角误差 ')+result.metrics.turn_error_deg.toFixed(2)+'° > 3°':
       result.fail.includes('xy_mm')?t('Gap ','偏差 ')+result.metrics.xy_mm.toFixed(1)+' mm > 4 mm':
       result.fail.includes('R_tip_mm')?t('Right earbud missed','右耳机未入槽'):result.fail[0]:
-      s.push?t('Push on ','外力推 ')+s.push:s.slides?t('Slide · ','已执行侧推 · ')+s.slides:'';
+      s.push?t('Push on ','外力推 ')+s.push:s.pushed?t('Pushed ','已推移 ')+s.pushed:
+      s.slides?t('Slide target · ','侧推对象 · ')+s.slides:'';
     info.hidden=!info.textContent;
   }
   return {mount,paint,comparison,hide};

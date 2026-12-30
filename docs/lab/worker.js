@@ -1,8 +1,8 @@
 import {Runner} from './runner.js?v=paths';
 
-let runner, task, mj, renderState;
+let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){
-  const table=id==='fivedemos';
+  const table=id==='fivedemos'||id==='jepa-copula';
   const [{default:init},r]=await Promise.all([
     table?import('./vendor/mj42/init.js'):import('./vendor/mujoco.js'),
     fetch(new URL(table?'./vendor/mj42/mujoco.bin':'./vendor/mujoco.bin',import.meta.url))
@@ -36,12 +36,16 @@ function geometries(model,id){
 }
 function frame(extra={}){
   const {model,data}=task;
+  if(task.visual&&extra.reset&&renderModel!==model){
+    renderState.delete();renderState=new mj.MjData(model);renderModel=model;
+  }
   if(renderState.time!==data.time||extra.reset){
     renderState.qpos.set(data.qpos);
     renderState.time=data.time;
     mj.mj_fwdPosition(model,renderState);
   }
-  const pos=Float32Array.from(renderState.geom_xpos),rot=Float32Array.from(renderState.geom_xmat);
+  const pos=Float32Array.from(task.visual?renderState.xpos:renderState.geom_xpos);
+  const rot=Float32Array.from(task.visual?renderState.xmat:renderState.geom_xmat);
   const detail=task.getObservation?{observation:task.getObservation(),phaseTick:task.startTick(),pose:task.poseIndex()}:
     task.waveState?{wave:task.waveState()}:{};
   // Planar runners have three root coordinates before the limb hinges.
@@ -50,17 +54,18 @@ function frame(extra={}){
 }
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
-  const mod=await import('./'+(pool?'envpool':id)+'/index.js?v=hands');
-  mj=id==='wuji'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
-  task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
+  const mod=await import('./'+(pool?'envpool':id==='jepa-jiufeng'?'jepalive':id==='jepa-copula'?'copula':id)+'/index.js?v=states');
+  mj=id==='jepa-jiufeng'||id==='wuji'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
+  task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
   runner=new Runner(task);
   if(id==='pen'){task.fixPhase(fixed);runner.reset(seed)}
   if(id==='envpool'||id==='ant')runner.reset(seed);
-  renderState=mj.renderState??new mj.MjData(task.model);
+  renderModel=task.model;
+  renderState=mj.renderState??new mj.MjData(renderModel);
   const {lines,raw,source,camera}=task;
   const constants=id==='pen'?{packed:task.packed,weights:task.weights,original:task.original}:{};
-  frame({start:true,reset:true,sourceSpec:task.sourceSpec,guide:task.guide,lines,raw,source,camera,...constants,...geometries(task.model,id)});
+  frame({start:true,reset:true,language:task.language,sourceSpec:task.sourceSpec,guide:task.guide,lines,raw,source,camera,...constants,...(task.visual||geometries(task.model,id))});
 }
 function fail(e){postMessage({error:String(e?.message||e)})}
 self.onmessage=({data:m})=>{
@@ -71,6 +76,11 @@ self.onmessage=({data:m})=>{
     if(m.action==='compare')return postMessage({comparison:task.compare()});
     if(m.action==='step')runner.step();
     if(m.action==='finish'){while(!runner.done)runner.step()}
+    if(m.action==='checkpoint'&&task.checkpoint){
+      runner.reset(m.seed);
+      while(!runner.done&&!task.checkpoint())runner.step();
+      return frame({checkpoint:true,reset:true});
+    }
     if(m.action==='kick')task.kick?.();
     if(m.action==='advance'){
       if(task.limitAdvance&&m.mode!=='trace'){

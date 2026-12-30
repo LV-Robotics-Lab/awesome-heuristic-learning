@@ -284,7 +284,9 @@ void mix(int side,int i,Match &best){
         v[j]=d < -104.f ? 0 : expf(d);
         sum+=v[j];
     }
-    if(!side)best={1.f/sum,nearest};
+    // Read only by the viewer, which snapshots each batch before the next call.
+    // Store the mirrored descriptor's actual match on pass two as well.
+    best={1.f/sum,nearest};
     for(int j=0;j<words;j++){
         const float w=half((v[j]/sum)*focus[i]);
         if(w==0)continue;
