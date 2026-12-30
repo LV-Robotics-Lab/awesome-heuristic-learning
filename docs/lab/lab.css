@@ -143,6 +143,9 @@ body.big-lab{overflow:hidden}
 @media(min-width:821px) and (max-height:850px){.hero{padding:23px 0}.hero h1{font-size:clamp(54px,4.5vw,68px)}.hero p{margin:9px 0}.bench{--stage:clamp(293px,39vh,336px)}.lab-tabs a{min-height:50px}.listing .statement{padding-top:4px;padding-bottom:4px}.scrollcode{padding:8px 0}}
 /* Starting a cycle and choosing a drop are independent controls. */
 .stage{container:stage / inline-size}
+.stage .sport-picker{font:inherit;font-weight:550;background:#282e29;color:#f4f5f2;border:1px solid #505952;border-radius:6px;height:32px;padding:0 6px;cursor:pointer;max-width:100%}
+.stage .sport-picker:focus-visible{outline:2px solid #ff723c;outline-offset:1px}
+@container stage (max-width:500px){.stage .sport-picker{font-size:12px;padding:0 3px}}
 .stage-head>strong{white-space:nowrap}
 .stage-head:has(.start-method){gap:10px;padding-inline:15px}
 .start-method,.phase{display:flex;align-items:center}

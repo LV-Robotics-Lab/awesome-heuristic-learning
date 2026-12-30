@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='tiny-return')return row('Tiny Return · 864 B · MuJoCo 3.3.7',
+    t('On all 610 shots, Chrome matched the published verdict and the native C++ and Python result. The robot returned 143 of 217 Pro shots and 250 of 393 Elite shots. Both plans, impact times and collision times were checked.',
+      '610 球逐一核对，Chrome 的判定与作者记录、原生 C++ 和 Python 结果全部相符。职业组成功回球 143/217，精英组 250/393。另核对了两次规划、击球和碰撞时刻。'),
+    t('The browser runs a JavaScript port of the 864-byte variant with a separate MuJoCo contact model. Two real match observations drive each attempt. The intervening path is reconstructed. These are simulated returns.',
+      '浏览器运行 864 字节版本的 JavaScript 移植及独立的 MuJoCo 接触模型。每球使用真实比赛中的两次观测，中间球路由物理模型补算。回球成绩来自仿真。'),
+    'tt864/README.md','tt864/results.csv');
   if(id==='loopback')return row('Loopback HL 1.1.0 · Python',
     t('Across four simulators, Chrome and native Python agreed on all 16 audit decisions and 556 action repeats. Across 384 episodes and 13,248 control steps, the largest score difference was 3.06 × 10⁻¹² or less.',
       '在四个模拟器中，Chrome 和原生 Python 的 16 项扰动审核结果及 556 次动作沿用全部一致。共核验 384 局、13,248 个控制步，整局得分最大误差不超过 3.06 × 10⁻¹²。'),
@@ -55,8 +61,8 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
   if(id==='camera4999')return row('Camera-only Arms · MuJoCo 4.2.0',
     t('The 4,999 B Python program picks a routine from a noisy overhead RGB frame. It also measures finger separation when handling letters. It gets no task label, object pose or flick alert.',
       '4,999 字节的 Python 程序用带噪的俯视 RGB 图像选择动作。搬运字母时，它还会读取两指间距。程序不会收到任务名、物体位姿或拨动提醒。'),
-    t('All five tasks passed in native MuJoCo and Chrome at seed 500. With flicks at seed 601 both timed out. At seed 593 native MuJoCo timed out and Chrome finished in 97.18 s. WebGL camera pixels and physics can differ.',
-      '种子 500 下，原生 MuJoCo 和 Chrome 都通过了五个任务。拨动拼字时，种子 601 在两端均超时。种子 593 在原生环境中超时，Chrome 用 97.18 秒完成。两端渲染像素和物理计算可能存在差异。'),
+    t('All five tasks passed in native MuJoCo and Chrome at seed 500. With flicks at seed 601 both timed out. Native MuJoCo timed out with flicks at 593 and earbuds at 817. Chrome finished in 97.18 s and 37.46 s respectively. WebGL camera pixels and physics can differ.',
+      '种子 500 下，原生 MuJoCo 和 Chrome 都通过了五个任务。拨动拼字时，种子 601 在两端均超时。拨动拼字 593、耳机 817 在原生环境下超时，Chrome 分别用 97.18 秒与 37.46 秒完成。两端渲染像素和物理计算可能存在差异。'),
     'camera4999/README.md','camera4999/checks.json');
   if(id==='piper3658')return row('PiPER Heuristics · MuJoCo 4.2.0',
     t('The original 3,658 B Python program passed all 2,500 held-out trials in native Python and Chrome. All durations agreed. Chrome matched every published field on 1,465 trials. The largest difference in final position error was 0.060 mm.',
@@ -143,6 +149,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('These are YQ’s synthetic RGB pairs with ideal joint tracking. The test measures target following before contact and cannot score grasping or task completion.',
       '采用 YQ 的合成图像对照和理想关节跟踪。测试衡量接触前的目标跟随能力，无法据此判断抓取或整项任务是否完成。'),
     'gaofive/README.md','gaofive/tang.csv');
+  if(id==='billiards')return row('CharlieDreemur · Franka Panda · 4,494 B',
+    t('Chrome ran all 600 layouts with the original policy, one native RGB frame per shot and MuJoCo 4.2. Native Python scored 592/600 and Chrome 593/600. The author reports 593/600. Chrome agrees with 592 published verdicts.',
+      'Chrome 对 600 个布局运行原始策略，每次输入一张原生 RGB 图像，使用 MuJoCo 4.2 模拟击球。原生 Python 成功 592/600，Chrome 成功 593/600。作者记录成功 593/600，Chrome 与其中 592 局判定一致。'),
+    t('Both featured shots succeeded. Browser and native verdicts agree on 599 layouts. The initial velocity components differ by at most 6.66e-16 m/s, but impacts can produce different ball paths. The cue is fixed to the hand.',
+      '两次指定击球均成功。浏览器与原生复跑有 599 个布局判定一致。初速度分量偏差最大为 6.66e-16 米/秒，碰撞后球路仍可能分开。球杆刚性固定在手上。'),
+    'billiards/README.md','billiards/browser.json');
   if(id==='one-miss')return row('Make It Miss · Franka Panda',
     t('The original practice throw missed by 122.4 mm. The new forecast and a fixed wait of 140 ms both passed 5.6 mm from the center. In two-ball trial 012, they missed the center by 0.9 mm and 130.3 mm respectively.',
       '练习初投偏离杯心 122.4 毫米。拟合版和固定等 140 毫秒的版本均偏约 5.6 毫米。换成双球第 012 局，两者分别偏 0.9 和 130.3 毫米。'),

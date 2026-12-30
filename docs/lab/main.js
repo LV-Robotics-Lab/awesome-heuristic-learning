@@ -20,18 +20,18 @@ import {settings as lettersOptions,controls as lettersControls} from './letters/
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js?v=cube1';
-import {attachChecks} from './checks.js?v=cam4';
+import {attachChecks} from './checks.js?v=sport1';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=cam4';
+import {tables,visibleTables,tableParams} from './tables.js?v=sport1';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=cam4';
+import {sceneMenu} from './envpool/controls.js?v=sport1';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=cam4';
-import {tracePanel} from './trace-panel.js?v=cam4';
-import {annotations} from './inspect.js?v=cam4';
+import {Runner} from './runner.js?v=sport1';
+import {tracePanel} from './trace-panel.js?v=sport1';
+import {annotations} from './inspect.js?v=sport1';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -109,7 +109,18 @@ const tableMenus={
   jepalive:[piperOptions,piperControls],
   jepa2265:[pairOptions,pairControls],
 };
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&!['kori-load','wuji','dexcuber','kws','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
+const sports=['tiny-return','billiards'];
+function sportPicker(id){
+  const select=document.createElement('select');
+  select.className='sport-picker';
+  select.setAttribute('aria-label',tr('Robot sport','机器人球类项目'));
+  const labels={'tiny-return':tr('Table tennis','乒乓球'),billiards:tr('Billiards','台球')};
+  for(const key of sports)select.add(new Option(labels[key],key));
+  select.value=id;
+  select.onchange=()=>{location.hash=select.value};
+  return select;
+}
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['kori-load','wuji','dexcuber','kws','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
@@ -163,6 +174,7 @@ const icons={
   commands:'M3 10v4M7 6v12M12 2v20M17 5v14M21 9v6',
   emg:'M2 13h4l2-6 3 11 3-8 2 3h5M8 3h8M8 21h8',
   pybot:'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h10M7 12h6',
+  'tiny-return':'M22 8a6 6 0 0 1-2 4l-4 4a4 4 0 0 1-6 0L5 11a4 4 0 0 1 0-6l2-2a6 6 0 0 1 9 0l4 4M6 12l-4 5q-1 1 2 4l5-5m11 2a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   codefield:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M16.5 4.5l-9 5v10',
   imagenet:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
@@ -256,6 +268,8 @@ function choose(id,scroll=false,restore=null){
     if(active==='dexcuber')for(const k of ['scramble','planner'])url.searchParams.delete(k);
     if(active==='wuji')for(const k of ['wuji','wujiSeed'])url.searchParams.delete(k);
     if(active==='agendex')url.searchParams.delete('seed');
+    if(active==='tiny-return')for(const p of ['match','shot'])url.searchParams.delete(p);
+    if(active==='billiards')for(const p of ['group','seed'])url.searchParams.delete(p);
     if(active==='ball')for(const k of ['duration','thumb'])url.searchParams.delete(k);
     if(active==='kori-load')for(const p of ['seed','mass','motion'])url.searchParams.delete(p);
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
@@ -282,9 +296,9 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(sports.includes(id)?sports[0]:id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['kws','pybot','hlimage','imagenet','flow','codefield','rps'].includes(id)){
+  if(['kws','pybot','hlimage','imagenet','flow','codefield','rps','billiards'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -303,6 +317,7 @@ function choose(id,scroll=false,restore=null){
       };
       await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,switchFluid});
       if(!signal.aborted){
+        if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
         attachChecks(panel,{id,t:tr,fluid:panel.querySelector('[data-fluid]')?.dataset.fluid});
         if(id==='flow'&&restore){
           if(restore.expanded)panel.querySelector('.enlarge').click();
@@ -322,7 +337,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=cam4').then(({mount})=>{
+    import('./go63/index.js?v=sport1').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -414,6 +429,8 @@ function choose(id,scroll=false,restore=null){
     loopback:tr('Compare the anchor with the compiled controller on the same start. The pale outline runs the other policy. Scores are continuous.',
       '保持相同起点，对比基础策略和编译后的控制器。浅色轮廓是另一套策略的实时结果。原版采用连续评分。'),
     classic:tr('Keep a seed fixed to compare controllers. Each one reads live sensors as the simulation runs.','固定种子切换控制器，观察它们如何根据实时传感器读数做决定。'),
+    'tiny-return':tr('The arm plans when its opponent strikes and corrects the swing once at the bounce. Orange shows a trial, mint follows the ball. The 1,547-byte program compresses to 864 bytes.',
+      '对手击球时规划挥拍，球落台时再修正一次。橙色表示候选方案，薄荷绿色表示球路。精简后的程序为 1,547 字节，经 Brotli 压缩后为 864 字节。'),
     mnist:tr('Each program reads one 28 × 28 image. Test all five on 10,000 digits, then step through a mistake. The bytes in key come from the selected program.','输入是 28 × 28 的灰度图，key 是程序自带的字节串。可在 1 万张测试图上运行五个程序，再挑一张错例逐行查看。'),
     tanks:tr('Only the lower tank has a recorded water level. The white line shows the reading. The orange ring predicts it from the pump history.','只有下水箱有水位记录。白线是传感器实测值，橙环是模型根据初始读数和水泵输入预测的水位。'),
     cbwbt:pool?.note,
@@ -693,8 +710,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=cam4');
-      worker=new Worker(new URL('./worker.js?v=cam4',import.meta.url),{type:'module'});
+      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=sport1');
+      worker=new Worker(new URL('./worker.js?v=sport1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -730,8 +747,9 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=cam4');
+      const mod=await import('./'+moduleName+'/index.js?v=sport1');
       if(ticket!==session)return;
+      if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='commands')panel.querySelector('.stage-head strong').replaceWith(speechPicker(id));
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,

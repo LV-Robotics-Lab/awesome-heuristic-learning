@@ -1,0 +1,16 @@
+Franka Emika Panda
+Google DeepMind MuJoCo Menagerie
+https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/franka_emika_panda
+Based on the Franka Emika robot description in franka_ros.
+Apache License 2.0, reproduced in LICENSE.
+
+The robot-billiards release includes the original Menagerie Panda.
+The browser dynamics subset replaces 58 display-only mesh geoms with
+noncolliding inert placeholders to retain exact geom ordering. The XML
+omits unused mesh declarations. collision.bin concatenates the original
+12 mesh files referenced by collision geoms without changing their bytes.
+The scene, tool and contact parameters are constructed at runtime.
+
+Display meshes are read from the existing gallery bundle ../../throw/panda.bin.
+See ../../throw/PANDA-LICENSE.txt and ../../throw/PANDA-NOTICE.txt for the
+separate Make It Miss mesh conversion, compression and licensing details.

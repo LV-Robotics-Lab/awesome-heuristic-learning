@@ -1,0 +1,43 @@
+{
+  "pro": {
+    "total": 217,
+    "legal": 143,
+    "matches": 217,
+    "impactTimes": 217,
+    "collisionTimes": 217,
+    "alignment": 217,
+    "maxGainChange": [
+      4.216686666502767e-9,
+      1.009055206058207e-8
+    ],
+    "maxPositionDelta": 1.3013590760557747e-9,
+    "maxMetricDelta": 3.2145841544206633e-9,
+    "steps": 260894,
+    "audited": 185839,
+    "events": 64614,
+    "invalid": []
+  },
+  "elite": {
+    "total": 393,
+    "legal": 250,
+    "matches": 393,
+    "impactTimes": 393,
+    "collisionTimes": 393,
+    "alignment": 393,
+    "maxGainChange": [
+      1.6107644218443795e-7,
+      1.6107644218443795e-7
+    ],
+    "maxPositionDelta": 8.854375677103121e-9,
+    "maxMetricDelta": 7.498069232170224e-8,
+    "steps": 497717,
+    "audited": 334917,
+    "events": 120499,
+    "invalid": [
+      [
+        258,
+        18
+      ]
+    ]
+  }
+}

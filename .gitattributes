@@ -7,5 +7,6 @@ docs/lab/pybot/LICENSE-*.txt -whitespace linguist-vendored
 docs/lab/pybot/runtime.txt -whitespace linguist-vendored
 
 # These files are checked byte for byte by the browser.
+docs/lab/loopback/loopback_hl/core.py whitespace=-blank-at-eof linguist-vendored
 docs/lab/jepalive/bridge.py -whitespace
 docs/lab/hopper/evaluator.py.txt -whitespace

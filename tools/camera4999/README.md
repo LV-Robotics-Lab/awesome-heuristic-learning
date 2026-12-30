@@ -38,10 +38,11 @@ The tests used MuJoCo 4.2.0 on both sides. Native Python 3.13.18 ran NumPy 2.6.0
 | [Markers #500](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=markers&layout=500#camera4999) | Pass · 17.10 s | Pass · 17.08 s | 3 | 0 |
 | [Flicks #593](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=letters_push&layout=593#camera4999) | Timeout · 260.00 s | Pass · 97.18 s | 18 | 17 |
 | [Flicks #601](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=letters_push&layout=601#camera4999) | Timeout · 260.00 s | Timeout · 260.00 s | 776 | 5 |
+| [Earbuds #817](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=earbuds&layout=817#camera4999) | Timeout · 120.00 s | Pass · 37.46 s | 4 | 0 |
 
-- The native and browser verdicts agreed on 6 of 7 selected cases. With flicks at seed 593, both first moved P at 11.98 s. The second flick followed the state of the arrangement, at 106.34 s natively and 23.88 s in Chrome. Only the browser run recovered before the time limit. At seed 601 both reached the limit after 776 camera reads and five finger-gap readings each.
-- On every listed Chrome start, direct and stepped execution agreed on the full records. For the 6 cases with no more than 32 images, native Python also received exactly the same 43 Chrome RGB frames and 31 gap measurements. The 403 resulting target commands and 439 movement requests matched in arm order, opening and requested time. The largest absolute error was 1.11e-16 m per position component and 9.021e-16 per rotation matrix element. The 32-frame limit applies only to this in-memory test. Every camera read still runs in both physical simulations.
-- A separate search for difficult cases used the two tasks with failures in the published table. Earbuds passed 120/120 starts on seeds 500 through 619. Flicks passed 118/120 starts on seeds 500 through 619. Failures occurred at #593, #601.
+- The native and browser verdicts agreed on 6 of 8 selected cases. With flicks at seed 593, both first moved P at 11.98 s. The second flick followed the state of the arrangement, at 106.34 s natively and 23.88 s in Chrome. Only the browser run recovered before the time limit. At seed 601 both reached the limit after 776 camera reads and five finger-gap readings each. Earbuds seed 817 timed out in native MuJoCo and passed under SwiftShader.
+- On every listed Chrome start, direct and stepped execution agreed on the full records. For the 7 cases with no more than 32 images, native Python also received exactly the same 47 Chrome RGB frames and 31 gap measurements. The 460 resulting target commands and 512 movement requests matched in arm order, opening and requested time. The largest absolute error was 1.11e-16 m per position component and 9.021e-16 per rotation matrix element. The 32-frame limit applies only to this in-memory test. Every camera read still runs in both physical simulations.
+- A separate native search for difficult cases used the two tasks with failures in the published table. Earbuds passed 317/318 starts on seeds 500 through 817. Failures occurred at #817. Flicks passed 118/120 starts on seeds 500 through 619. Failures occurred at #593, #601.
 
 The browser check runs each selected episode twice. One execution goes through the same stepping interface used by the viewer. A second pass compiles the untouched 4,999 source bytes and calls the original `Episode.run` in CPython, with the same browser camera and MuJoCo bindings. It compares the full result and observation records, including SHA-256 streams for RGB frames, width returns, targets, requested durations, actuator controls and the joint position and velocity vectors at control writes. It also compares the initial and final generalized positions and the actual kicks. Neither execution reads expected trajectories.
 
@@ -69,8 +70,8 @@ OUT=$(mktemp -d)
 URL=http://127.0.0.1:4384/
 nice -n 12 "$CAMERA_PYTHON" "$T/prepare.py" "$CAMERA_SOURCE"
 nice -n 12 "$CAMERA_PYTHON" "$T/native.py" "$CAMERA_SOURCE" "$OUT/scan" --tasks letters_push earbuds --start 500 --stop 620
-nice -n 12 "$CAMERA_PYTHON" "$T/native.py" "$CAMERA_SOURCE" "$OUT/scan" --tasks earbuds --start 620 --stop 1000 --stop-after-failure
-set -- cube/500 markers/500 letters/500 earbuds/500 letters_push/500 letters_push/593 letters_push/601
+nice -n 12 "$CAMERA_PYTHON" "$T/native.py" "$CAMERA_SOURCE" "$OUT/scan" --tasks earbuds --start 620 --stop 818
+set -- cube/500 markers/500 letters/500 earbuds/500 letters_push/500 letters_push/593 letters_push/601 earbuds/817
 nice -n 12 "$CAMERA_PYTHON" "$T/observe.py" "$CAMERA_SOURCE" "$OUT/pairs" "$@"
 nice -n 12 node "$T/browser.mjs" "$URL" "$OUT/pairs" "$@"
 nice -n 12 "$CAMERA_PYTHON" "$T/compare.py" "$CAMERA_SOURCE" "$OUT/pairs" "$OUT/scan" "$OUT/checks.json"

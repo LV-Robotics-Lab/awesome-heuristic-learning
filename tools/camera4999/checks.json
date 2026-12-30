@@ -291,6 +291,119 @@
     {
       "checkpoint": {
         "at": {
+          "line": 14,
+          "span": [
+            2,
+            33
+          ]
+        },
+        "op": "goal",
+        "tick": 412,
+        "time": "8.24 s"
+      },
+      "chrome": {
+        "counts": {
+          "control": 1873,
+          "goal": 57,
+          "rgb": 4,
+          "run": 73,
+          "state": 1873,
+          "width": 0
+        },
+        "firstMaskBGRY": [
+          164914,
+          0,
+          0,
+          0
+        ],
+        "firstMeanRGB": [
+          107.8458,
+          123.2519,
+          150.2191
+        ],
+        "firstRGB_sha256": "2d481ee57b9549bbdfb9dc3830d54625bc1e100de53c6b545361f949f7ac6a1c",
+        "kicks": [],
+        "reason": "done",
+        "seconds": 37.46,
+        "sha256": {
+          "control": "1652bf715a1917bb1cffe092b89ded99c5772b4655704cfe34b924e1e9eecd13",
+          "goal": "fcd1ef40365304d85e7c495c7575980875391a173e15c776c0e33a8c6f04b106",
+          "rgb": "f98d5bf98d8453b5f062008a9b1a82fcc0ce0ffa046748c3211e6069d964cbd7",
+          "run": "7324ed9c27aa7e5e51bb920d04ab898d3d8bfee45a2363a6b1f7491965b9dd12",
+          "state": "9f9e40b614ad6fa86bc9ae77ccc23e205a5172fa1c4c774ad15708928afb1391",
+          "width": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "success": true,
+        "widthsBelow40mm": 0
+      },
+      "directCompileEqualsStepped": true,
+      "maxAbsSettledQpos": 2.994049452809122e-12,
+      "native": {
+        "counts": {
+          "control": 6000,
+          "goal": 84,
+          "rgb": 5,
+          "run": 323,
+          "state": 6000,
+          "width": 0
+        },
+        "firstMaskBGRY": [
+          164928,
+          0,
+          0,
+          0
+        ],
+        "firstMeanRGB": [
+          107.7667,
+          123.1635,
+          150.13
+        ],
+        "firstRGB_sha256": "37d25c691cbceac30060f357fe3b0ce6ce45591e5cee8ef26989098d1a3b1d92",
+        "kicks": [],
+        "reason": "out of time",
+        "seconds": 120.0,
+        "sha256": {
+          "control": "d084965b53bde9a7ae66dbda16b226c2558a860dab3c2c52d0f1fa4e54a24530",
+          "goal": "370a32cbf49c8549389760ded310c69d11defa4a3f6954900440afdd30e00759",
+          "rgb": "57365db932ac0abeacff3845e57f95db227dac20515b52c03063c538f8027c49",
+          "run": "2687f6edeb5dae4b99ceaf05d2fa2cca8f108ce6adfd68f1c639f40aa79c5c82",
+          "state": "6f349aea5ca4e4f956c29b3e216d903b4d8aebd5dcdfff90582af3b959a0c44b",
+          "width": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "success": false,
+        "widthsBelow40mm": 0
+      },
+      "nativeOnChromeInputs": {
+        "goals": 57,
+        "maxOpeningM": 0,
+        "maxPositionM": 1.3877787807814457e-17,
+        "maxRequestS": 0,
+        "maxRotationElement": 2.220446049250313e-16,
+        "requests": 73,
+        "rgb": 4,
+        "width": 0
+      },
+      "operationCounts": {
+        "axis": 6,
+        "blue": 1,
+        "control": 1873,
+        "goal": 57,
+        "judge": 1873,
+        "masks": 4,
+        "physics": 1873,
+        "result": 1,
+        "run": 73,
+        "see": 4,
+        "solve": 1
+      },
+      "sameArmSequence": false,
+      "seed": 817,
+      "task": "earbuds",
+      "verdictAgrees": false
+    },
+    {
+      "checkpoint": {
+        "at": {
           "line": 63,
           "span": [
             6,
@@ -925,16 +1038,16 @@
     }
   ],
   "commonInput": {
-    "goals": 403,
+    "goals": 460,
     "maxOpeningM": 0,
     "maxPositionM": 1.1102230246251565e-16,
     "maxRequestS": 0,
     "maxRotationElement": 9.020562075079397e-16,
-    "requests": 439,
-    "rgb": 43,
+    "requests": 512,
+    "rgb": 47,
     "width": 31
   },
-  "commonInputPairs": 6,
+  "commonInputPairs": 7,
   "native": {
     "commit": "dfa176ce4135643c7e819e3f65dc32d6b5a5418c",
     "mujoco": "4.2.0",
@@ -943,14 +1056,17 @@
   },
   "nativeScan": {
     "earbuds": {
-      "failures": [],
+      "failures": [
+        817
+      ],
       "inclusiveSeeds": [
         500,
-        619
+        817
       ],
-      "total": 120,
+      "total": 318,
       "verdicts": {
-        "done": 120
+        "done": 317,
+        "out of time": 1
       }
     },
     "letters_push": {
@@ -969,7 +1085,7 @@
       }
     }
   },
-  "paired": 7,
+  "paired": 8,
   "policyBytes": 4999,
   "sameVerdicts": 6,
   "sourceSHA256": "ad331ad9cdfd486eebac4d1750e728b4f4e95a01882d512e2c15c23aea4d9f68",
