@@ -238,6 +238,44 @@ done
 
 The two diagnostic outputs stay separate from [the main results](openings.csv). Each CSV should start empty when changing a library build.
 
+### Comparing the two builds
+
+[Inspect Seaquest](https://lv-robotics-lab.github.io/awesome-heuristic-learning/jiayi/?game=Seaquest#atari) · [Paired scores](resize-panel.csv) · [Analysis](resize_panel.py)
+
+The stock evaluation disagreed with the author on 106 starts across 11 games. For each of those games we reran **all 31 starts** with both local OpenCV builds. The policy, initial delay and seed were the same for each pair. The table counts exact score matches out of 31. These games were selected because they showed discrepancies, so the change in agreement only describes this subset.
+
+| Game | Stock | Fusion allowed | Fusion off |
+|---|---:|---:|---:|
+| Assault | 20 | 20 | 31 |
+| Asterix | 10 | 10 | 10 |
+| Asteroids | 24 | 24 | 31 |
+| Centipede | 26 | 26 | 31 |
+| Darkchambers | 29 | 29 | 31 |
+| ElevatorAction | 29 | 29 | 30 |
+| FishingDerby | 30 | 30 | 30 |
+| Gravitar | 29 | 29 | 31 |
+| KingKong | 0 | 0 | 0 |
+| Seaquest | 8 | 8 | 31 |
+| Solaris | 30 | 30 | 31 |
+| **All 341 starts** | **235** | **235** | **287** |
+
+Fusing a multiplication and an addition rounds once. Separate operations can round twice. The two local builds differ only in whether Clang can fuse these operations in `resize.cpp`. Both the stock package and the build allowing fusion gave the same score at every start. Turning fusion off brought 52 more scores into agreement while preserving every previous match. All 31 Seaquest scores then matched. Across the subset, 54 scores still differed. The evidence does not explain those differences. The main table continues to report the stock run.
+
+To repeat the paired test, start from the same working directory and virtual environment as the single-start test. Use a fresh file for each build. The final command compares the keys, seeds and reported scores with the stock table and prints the counts above.
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for dir in on nofma/lib/python3
+do
+  PYTHONPATH="$PWD/$dir" python3 "$TOOLS/openings.py" "$BNN" "$dir/paired.csv" \
+    --input NoFrameskip --games Asterix KingKong Seaquest Assault Asteroids \
+    Centipede Gravitar Darkchambers ElevatorAction FishingDerby Solaris
+done
+python3 "$TOOLS/resize_panel.py" --on on/paired.csv --off nofma/lib/python3/paired.csv
+~~~
+
+To inspect the published comparison without running any episodes, use `python3 tools/lbg/resize_panel.py` from the repository root.
+
 ### Source coverage
 
 The [index generator](../coverage.py) reads both Git trees at pinned commits, enumerates the links from the CIFAR-100 section and maps each task to its EnvPool implementation. The later article snapshot changes the two article files and rendered HTML only. The evaluator and program files match the tested revision. To check the site data, fetch both revisions into the same Beating Neural Nets checkout and fetch EnvPool 1.4.0.

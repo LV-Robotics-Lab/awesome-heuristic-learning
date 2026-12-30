@@ -109,6 +109,8 @@ main footer{justify-content:space-between}
   #atari .episode-head button{margin-left:auto}
   #atari .episode-scroll :is(td,th){padding:6px 4px;font-size:12px}
 }
+#atari .build-picker{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;text-align:left;font-size:13px;margin-bottom:10px}
+#atari .build-picker select{max-width:100%;padding:4px 8px;font:inherit;border:1px solid var(--line);background:var(--paper,#fff);color:var(--ink);border-radius:5px}
 #atari .episode-ref{text-align:left;margin:0 0 10px;font-size:13px;font-weight:450;color:var(--dim)}
 
 .thread-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#3f413e;font-size:14px;margin-top:6px}

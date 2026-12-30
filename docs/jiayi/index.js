@@ -217,6 +217,10 @@ function arcade(){
   const suite=data.filter(d=>d.agent!=null);
   const compare=key=>[1,0,-1].map(x=>suite.filter(d=>Math.sign(d[key]-d.agent)===x).length).join(' / ');
   const method=link(t('Why scores can differ','分数为何不同'),docs+'#a-one-pixel-difference');
+  const tests=data.filter(d=>d.mode==='NoFrameskip'&&Object.hasOwn(S.resize,d.game));
+  const matches=(d,col)=>d.scores.filter(([,score],i)=>score===S.resize[d.game][i][col]).length;
+  const tested=tests.reduce((s,d)=>s+d.scores.length,0);
+  const totalHits=col=>tests.reduce((s,d)=>s+matches(d,col),0);
   section.innerHTML=h('Atari · EnvPool 1.4.0')+p(link(t('Earlier experiment · 342 searches','前作 · 342 次搜索'),'#search57'),'muted')+
     p(t('We ran the author’s evaluator on 104 games. The standard policy reads four preprocessed frames. Eight games also have a policy that reads raw RGB. Each test starts with 0–30 idle frames. Atari-57 is a subset of the standard runs.',
         '我们用作者的评估程序重跑了 104 个游戏。标准策略读取预处理后的四帧图像，其中 8 个游戏另有直接读取 RGB 图像的策略。每组在开局等待 0 到 30 帧。Atari-57 是标准配置的子集。'))+
@@ -224,6 +228,10 @@ function arcade(){
        link(t('Local scores','本地结果'),docs.replace('README.md','openings.csv'))].join(' · '),'muted')+
     p('<strong>'+number(scored)+' / '+number(total)+'</strong>'+t(' scores matched exactly on Apple silicon. Open a count to see the seed and both scores for each start. Equal scores can come from different moves. ',
         ' 局在 Apple 芯片上得分完全相同。点击计数可核对每局的种子和两次得分。得分相同并不保证动作序列相同。')+method,'note');
+  section.insertAdjacentHTML('beforeend',p(t(
+    `We also tested all ${tested} starts in the ${tests.length} games with discrepancies. With fused multiply-add allowed during image resizing, ${totalHits(0)} scores matched. With it disabled, ${totalHits(1)} matched. Open a count in one of these games to switch builds. The main table keeps the stock results. `,
+    `针对有偏差的 ${tests.length} 个游戏，我们用两种编译设置分别重跑了全部 ${tested} 个起点。缩放图像时允许乘加融合，有 ${totalHits(0)} 局与原分一致，禁用后有 ${totalHits(1)} 局一致。展开这些游戏的计数可切换版本。主表保留默认安装的结果。`
+  )+link(t('Paired scores','逐局对照'),docs.replace('README.md','resize-panel.csv')),'muted'));
   section.insertAdjacentHTML('beforeend',p(t('Against the published Agent57 means, the original 57-game results were higher, equal or lower in ','与 Agent57 发表的均分相比，按高于、等于、低于的顺序，原文 57 项分别为 ')+
     '<b>'+compare('reported')+'</b>'+t(' games. The local counts are ',' 项，本地重跑为 ')+'<b>'+compare('local')+'</b>'+
     t('. Starting conditions and preprocessing differ across studies.',' 项。两项研究的起始条件和图像预处理不同。'),'muted'));
@@ -245,16 +253,22 @@ function arcade(){
     const cell=row.insertCell();
     cell.colSpan=cols.length;
     const label=text(d.game+' · '+input(d)),all=t('All starts','全部起点');
+    const builds=tests.includes(d)?[
+      [t('Stock','默认安装'),d.exact],
+      [t('Fusion allowed','允许乘加融合'),matches(d,0)],
+      [t('Fusion off','禁用乘加融合'),matches(d,1)]
+    ]:null;
     cell.innerHTML='<div class="episode-head"><strong>'+label+'</strong>'+
       (d.exact===d.scores.length?'':'<label><input type="checkbox"> '+t('Differences only','只看偏差')+'</label>')+
       '<button type="button">'+t('Close','收起')+'</button></div>'+
       (d.agent==null?'':p(t('Earlier RGB search, best of three','前作 RGB 三次搜索最高分')+' · '+number(S.searches[d.game][3])+
         t('　Agent57 mean','　Agent57 均分')+' · '+number(d.agent),'episode-ref'))+
+      (builds?'<label class="build-picker">'+t('Local OpenCV','本地 OpenCV')+'<select>'+
+        builds.map(([name,n])=>'<option>'+name+' · '+n+' / '+d.scores.length+'</option>').join('')+
+        '</select></label>':'')+
       '<div class="episode-scroll" role="region" tabindex="0" aria-label="'+label+' · '+all+'"><table><thead><tr>'+
         [t('Wait','等待帧'),t('Seed','种子'),t('Published','原分'),t('Local','本地'),t('Change','差值')].map(a=>'<th scope="col">'+a+'</th>').join('')+
-      '</tr></thead><tbody>'+d.scores.map(([seed,a,b],i)=>
-        '<tr'+(a!==b?' class="differs"':'')+'><th scope="row">'+i+'</th><td>'+seed+'</td><td>'+number(a)+'</td><td>'+number(b)+'</td><td>'+
-          (b>a?'+':'')+number(b-a)+'</td></tr>').join('')+'</tbody></table></div>';
+      '</tr></thead><tbody></tbody></table></div>';
     btn.closest('tr').after(row);
     btn.setAttribute('aria-expanded','true');
     const check=cell.querySelector('input');
@@ -262,6 +276,21 @@ function arcade(){
       cell.classList.toggle('diff-only',check.checked);
       cell.querySelector('.episode-scroll').scrollTop=0;
     };
+    const picker=cell.querySelector('.build-picker select');
+    const showScores=()=>{
+      const build=picker?.selectedIndex||0;
+      cell.querySelector('tbody').innerHTML=d.scores.map(([seed,a,stock],i)=>{
+        const b=build?S.resize[d.game][i][build-1]:stock;
+        return '<tr'+(a!==b?' class="differs"':'')+'><th scope="row">'+i+'</th><td>'+seed+'</td><td>'+number(a)+'</td><td>'+number(b)+'</td><td>'+
+               (b>a?'+':'')+number(b-a)+'</td></tr>';
+      }).join('');
+      if(check){
+        check.disabled=builds?.[build][1]===d.scores.length;
+        if(check.disabled){check.checked=false;check.onchange()}
+      }
+    };
+    if(picker)picker.onchange=showScores;
+    showScores();
     cell.querySelector('button').onclick=()=>{expand(btn);btn.focus()};
     cell.onkeydown=e=>{if(e.key==='Escape'){expand(btn);btn.focus()}};
     cell.scrollIntoView({block:'nearest'});
