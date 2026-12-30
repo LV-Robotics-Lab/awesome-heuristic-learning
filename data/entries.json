@@ -874,11 +874,16 @@
     ],
     "author": "Xisen Wang",
     "year": 2026,
+    "detail": [
+      "We ran both programs on 4,000 Tiny ImageNet photos across ten classes. Extra rules raised training accuracy from 55.35% to 84.00%. Validation accuracy fell from 51.90% to 50.55%. Sorting filenames alphabetically reproduced all 40 published image statistics.",
+      "我们对 Tiny ImageNet 十类共 4,000 张照片分别运行了两个版本。增加规则后，训练准确率从 55.35% 升至 84.00%，验证准确率从 51.90% 降至 50.55%。按文件名字典序划分时，40 个图像统计值全部对上。"
+    ],
     "summary": [
-      "On ten Tiny ImageNet classes, extra verification rules raised training accuracy from 55.4% to 84.0% while validation accuracy fell from 51.9% to 50.5%.",
-      "在 Tiny ImageNet 的十个类别上，增加校验规则后训练准确率从 55.4% 升至 84.0%，验证准确率却从 51.9% 降至 50.5%。"
+      "Extra checks fixed 579 training errors and overturned six correct answers. On 2,000 validation photos they fixed 167 errors and introduced 194.",
+      "附加规则在训练集上改对了 579 张、改错了 6 张。在 2,000 张验证图片上，改对了 167 张，却改错了 194 张。"
     ],
     "links": {
+      "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/hlimage",
       "Code": "https://github.com/xisen-w/hl-imagenet",
       "Report": "https://github.com/xisen-w/hl-imagenet/blob/main/docs/phase2/lessons.md",
       "History": "https://github.com/xisen-w/hl-imagenet/blob/main/logs/README.md",
