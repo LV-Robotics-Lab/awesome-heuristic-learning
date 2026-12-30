@@ -10,21 +10,22 @@ import {settings as fetchOptions,controls as fetchControls} from './fetch/contro
 import {settings as podsOptions,controls as podsControls} from './pods499/controls.js';
 import {settings as gainOptions,controls as gainControls} from './gain/controls.js';
 import {settings as koriOptions,controls as koriControls} from './kori/controls.js';
+import {settings as lettersOptions,controls as lettersControls} from './letters/controls.js';
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js';
-import {attachChecks} from './checks.js?v=pods8';
+import {attachChecks} from './checks.js?v=letters8';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=pods8';
+import {tables,visibleTables,tableParams} from './tables.js?v=letters8';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=pods8';
+import {sceneMenu} from './envpool/controls.js?v=letters8';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=pods8';
-import {tracePanel} from './trace-panel.js?v=pods8';
-import {annotations} from './inspect.js?v=pods8';
+import {Runner} from './runner.js?v=letters8';
+import {tracePanel} from './trace-panel.js?v=letters8';
+import {annotations} from './inspect.js?v=letters8';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -85,6 +86,7 @@ const tableMenus={
   pods499:[podsOptions,podsControls],
   gain:[gainOptions,gainControls],
   kori:[koriOptions,koriControls],
+  letters:[lettersOptions,lettersControls],
   demoparty:[yamOptions,yamControls],
   myjepa:[myOptions,myControls],
   fivedemos:[tableOptions,tableControls],
@@ -282,7 +284,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=pods8').then(({mount})=>{
+    import('./go63/index.js?v=letters8').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -625,8 +627,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=pods8');
-      worker=new Worker(new URL('./worker.js?v=pods8',import.meta.url),{type:'module'});
+      const studio=pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=letters8');
+      worker=new Worker(new URL('./worker.js?v=letters8',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -662,7 +664,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=pods8');
+      const mod=await import('./'+moduleName+'/index.js?v=letters8');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,

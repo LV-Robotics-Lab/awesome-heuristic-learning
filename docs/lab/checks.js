@@ -82,6 +82,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('Chrome matched 2,459 of 2,460 native verdicts. Letters passed on strong start 59 in Chrome and stopped early in native MuJoCo. The program reads simulator poses.',
       'Chrome 与原生仿真有 2,459 / 2,460 次判定一致。字母强扰动第 59 个开局在 Chrome 中通过，原生仿真提前终止。程序直接读取仿真位姿。'),
     'kori/README.md','kori/browser.json');
+  if(id==='letters1746')return row('Ken Wu · Foreloop · MuJoCo 4.1.0',
+    t('Chrome, native Python and Ken Wu’s records agreed on all 32 selected strict and fine verdicts. The checks span ten modes and every published miss. On identical images and prior commands, all 358,400 targets matched bit for bit.',
+      '共 32 次对照，覆盖十种模式及作者全部失败样本。Chrome、原生 Python 和作者记录的严格与精细判定逐次一致。给定相同图像和上次指令，358,400 个目标值逐位相同。'),
+    t('The author reports 785 fine passes in 800 trials. Rendering and contact can change the path. One intervention check differed and two runs displaced J at different times.',
+      '作者报告完整 800 次测试中有 785 次通过精细标准。渲染与接触会影响轨迹，有一次干扰有效性判定不同，另两次移动 J 的时刻不同。'),
+    'letters/README.md','letters/results.csv');
   if(id==='demoparty')return row('DemoParty · YAM',
     t('Chrome and the native Python judge both passed 12 local runs across four tasks. Image counts and the order of control phases matched in every run.',
       '四项任务的 12 次本地运行在 Chrome 和原生 Python 评测中均通过。每次的图像总数和控制阶段顺序均一致。'),

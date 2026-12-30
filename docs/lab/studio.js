@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=pods8';
+import {tables} from './tables.js?v=letters8';
 import {adroitStage} from './adroit/studio.js';
 import {transportStage} from './transport/studio.js';
 import {neroStage} from './nero/studio.js';

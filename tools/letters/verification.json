@@ -1,0 +1,1580 @@
+{
+  "totals": {
+    "trials": 20,
+    "strict": 17,
+    "precise": 17,
+    "strictMatches": 20,
+    "fineMatches": 20,
+    "validityMatches": 19,
+    "releaseStrictMatches": 20,
+    "releaseFineMatches": 20,
+    "triggerTimesMatch": 18,
+    "cameraCalls": 1000,
+    "commands": 16000,
+    "traceVisits": 139758,
+    "engineSteps": 384720,
+    "imageValues": 150528000,
+    "identicalImageValues": 146179383,
+    "identicalCommands": 13090,
+    "identicalActions": 205922,
+    "identicalPlans": 817,
+    "equalContacts": 15359,
+    "sameInputTargets": 224000,
+    "sameInputExact": 224000,
+    "sameInputBits": 224000,
+    "sameInputMaxDelta": 0.0,
+    "meanAbsChannelError": 1.442923462744473,
+    "maxJointDeltaRad": 1.6996548175811768,
+    "maxGapDeltaMM": 42.000001668930054
+  },
+  "trials": [
+    {
+      "seed": 3640001,
+      "mode": "normal",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [],
+      "browserEvents": [],
+      "meanAbsChannelError": 0.0012680697278911566,
+      "maxAbsChannelError": 18,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "54-False",
+        "54-True",
+        "59-False"
+      ],
+      "webTraceSHA256": "e5cb00475747388523c1b929baa16f4bcea7792a1aa094bfe445d1bf1a4fa876",
+      "paths": 37
+    },
+    {
+      "seed": 3640001,
+      "mode": "aHold",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          220,
+          "blockA",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          220,
+          "blockA",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0009365699404761905,
+      "maxAbsChannelError": 18,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False"
+      ],
+      "webTraceSHA256": "9cc8f807d3866239cc496b70f2f76f20db38f7808c0492a4283890ea6bbef830",
+      "paths": 38
+    },
+    {
+      "seed": 3640001,
+      "mode": "aOpen",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          220,
+          "blockA",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          220,
+          "blockA",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0009420174319727891,
+      "maxAbsChannelError": 19,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False"
+      ],
+      "webTraceSHA256": "8d69caee8892f5a83852c7efde851ac73550a6b65a1011bfcb07fec5c4d7ba01",
+      "paths": 38
+    },
+    {
+      "seed": 3640001,
+      "mode": "pHold",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0005641475340136054,
+      "maxAbsChannelError": 23,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "7162a162f9fecea13ba8961069cb57a44d571a49ab77f1c0d1be25fbad92bf9c",
+      "paths": 38
+    },
+    {
+      "seed": 3640001,
+      "mode": "p2",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0005641475340136054,
+      "maxAbsChannelError": 23,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "51db7aa79ebc1ac72dd07d60c0ea3b9b21a372cb7e769e909ee03d806cdc65b1",
+      "paths": 38
+    },
+    {
+      "seed": 3640001,
+      "mode": "revoke",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 1
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          236,
+          "revoke",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          236,
+          "revoke",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.001363467261904762,
+      "maxAbsChannelError": 18,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "54-False",
+        "54-True",
+        "59-False"
+      ],
+      "webTraceSHA256": "5f1666b9da94cc968ecf94c0b66d8f0ebdaba7230c4b2cbfb9610f684c39a1db",
+      "paths": 38
+    },
+    {
+      "seed": 3640001,
+      "mode": "combo",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 1
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ],
+        [
+          316,
+          "revoke",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ],
+        [
+          316,
+          "revoke",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0005765040391156463,
+      "maxAbsChannelError": 23,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "8a95b12efb4a2ca5df48c82b5210a48d6c602e48d6d891caf6aeed150eb0c300",
+      "paths": 38
+    },
+    {
+      "seed": 3640001,
+      "mode": "holdA",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 1
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          380,
+          "revoke",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          380,
+          "revoke",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0005985597363945578,
+      "maxAbsChannelError": 23,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "26d84a8c4ab02c770aaa23bcaa7719c498bca31e9f7d95e0ff7d986baa673cfd",
+      "paths": 38
+    },
+    {
+      "seed": 3640001,
+      "mode": "missA",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 1
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          380,
+          "revoke",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          380,
+          "revoke",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0005812872023809524,
+      "maxAbsChannelError": 23,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "4f8cca4ca2b2e07b96dc089b7c8fc4c52b993618ca58c10f5731947e33d7447b",
+      "paths": 38
+    },
+    {
+      "seed": 3640001,
+      "mode": "stack",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 1
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ],
+        [
+          192,
+          "shiftP",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          396,
+          "revoke",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          28,
+          "block",
+          1
+        ],
+        [
+          92,
+          "block",
+          1
+        ],
+        [
+          192,
+          "shiftP",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          396,
+          "revoke",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0006652582908163265,
+      "maxAbsChannelError": 23,
+      "firstHeadMaxDelta": 7,
+      "sameCommands": 800,
+      "maxJointDeltaRad": 0.0,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 10,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "52536228b4ca77ea384368d853ab964ffc64726e9fae6346dce64f0feb5f17e4",
+      "paths": 38
+    },
+    {
+      "seed": 3640007,
+      "mode": "normal",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [],
+      "browserEvents": [],
+      "meanAbsChannelError": 0.001929342049319728,
+      "maxAbsChannelError": 27,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 658,
+      "maxJointDeltaRad": 0.0010094940662384033,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "10227d5c44fdc4d4607b73ae122515a05780f804e9e0d25b4460174b6ffab480",
+      "paths": 37
+    },
+    {
+      "seed": 3640007,
+      "mode": "aHold",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          236,
+          "blockA",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          236,
+          "blockA",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0024040710034013606,
+      "maxAbsChannelError": 33,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 595,
+      "maxJointDeltaRad": 0.0010094940662384033,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "ef140f32151fa826177e41974bbde923b415844cc70d3056a74ab6c76c46eca1",
+      "paths": 38
+    },
+    {
+      "seed": 3640007,
+      "mode": "aOpen",
+      "native": {
+        "strict": 0,
+        "precise": 0,
+        "valid": 0,
+        "done": 3,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 0,
+        "precise": 0,
+        "valid": 1,
+        "done": 3,
+        "renew": 0
+      },
+      "release": {
+        "strict": 0,
+        "precise": 0,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          236,
+          "blockA",
+          0
+        ]
+      ],
+      "browserEvents": [
+        [
+          236,
+          "blockA",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 7.937084130527211,
+      "maxAbsChannelError": 207,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 129,
+      "maxJointDeltaRad": 1.6364963054656982,
+      "maxGapDeltaMM": 42.000001668930054,
+      "sameGripOverride": 273,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "35467206ca935a87c6c91f974df9ba0b3fea588e63c557e51196f225ee5e0195",
+      "paths": 38
+    },
+    {
+      "seed": 3640007,
+      "mode": "pHold",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0018820418792517006,
+      "maxAbsChannelError": 45,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 674,
+      "maxJointDeltaRad": 0.0010443776845932007,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "597ddde4fc82246aac5710a17015e9025cedfedc5a7dd31248a3f12f8e8c381e",
+      "paths": 38
+    },
+    {
+      "seed": 3640007,
+      "mode": "p2",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 0
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 0
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0017296449829931973,
+      "maxAbsChannelError": 45,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 674,
+      "maxJointDeltaRad": 0.0010443776845932007,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "4a156b0d04c60407cad932c5042e8ab992b8f6cd98b27e758c9601c8e1f34ea2",
+      "paths": 38
+    },
+    {
+      "seed": 3640007,
+      "mode": "revoke",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 1
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          252,
+          "revoke",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          252,
+          "revoke",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0019427614795918368,
+      "maxAbsChannelError": 27,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 658,
+      "maxJointDeltaRad": 0.0010094940662384033,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "1b63d709b5e6e70f0f33812ffd686ff213026327d7133377d02d32f7fdea2466",
+      "paths": 38
+    },
+    {
+      "seed": 3640007,
+      "mode": "combo",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 1
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ],
+        [
+          316,
+          "revoke",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ],
+        [
+          316,
+          "revoke",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0017426658163265307,
+      "maxAbsChannelError": 45,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 674,
+      "maxJointDeltaRad": 0.0010443776845932007,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "c478d377275a70b5379748b9b57bf1e969f17ae8f9cca7929bd1f9a7de6d520e",
+      "paths": 38
+    },
+    {
+      "seed": 3640007,
+      "mode": "holdA",
+      "native": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "browser": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "done": 4,
+        "renew": 1
+      },
+      "release": {
+        "strict": 1,
+        "precise": 1,
+        "valid": 1,
+        "renew": 1
+      },
+      "sameTriggerTimes": true,
+      "nativeEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          380,
+          "revoke",
+          1
+        ]
+      ],
+      "browserEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          380,
+          "revoke",
+          1
+        ]
+      ],
+      "meanAbsChannelError": 0.0023275403911564626,
+      "maxAbsChannelError": 45,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 610,
+      "maxJointDeltaRad": 0.0010443776845932007,
+      "maxGapDeltaMM": 0.0,
+      "sameGripOverride": 800,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "b45859f6dd6236fbd6ba98cd2b32c006d57dad69510df9de82a00fd43f0237b9",
+      "paths": 38
+    },
+    {
+      "seed": 3640007,
+      "mode": "missA",
+      "native": {
+        "strict": 0,
+        "precise": 0,
+        "valid": 0,
+        "done": 3,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 0,
+        "precise": 0,
+        "valid": 0,
+        "done": 3,
+        "renew": 0
+      },
+      "release": {
+        "strict": 0,
+        "precise": 0,
+        "valid": 0,
+        "renew": 0
+      },
+      "sameTriggerTimes": false,
+      "nativeEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          0
+        ],
+        [
+          316,
+          "revoke",
+          0
+        ]
+      ],
+      "browserEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          572,
+          "revoke",
+          0
+        ]
+      ],
+      "meanAbsChannelError": 10.607844919217687,
+      "maxAbsChannelError": 207,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 209,
+      "maxJointDeltaRad": 1.6996548175811768,
+      "maxGapDeltaMM": 42.000001668930054,
+      "sameGripOverride": 324,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "247c045cceba7a4ee0a89161772f8f47b7d7f2e164f528b3e1ab2a5a4eba2eef",
+      "paths": 38
+    },
+    {
+      "seed": 3640007,
+      "mode": "stack",
+      "native": {
+        "strict": 0,
+        "precise": 0,
+        "valid": 0,
+        "done": 3,
+        "renew": 0
+      },
+      "browser": {
+        "strict": 0,
+        "precise": 0,
+        "valid": 0,
+        "done": 3,
+        "renew": 0
+      },
+      "release": {
+        "strict": 0,
+        "precise": 0,
+        "valid": 0,
+        "renew": 0
+      },
+      "sameTriggerTimes": false,
+      "nativeEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ],
+        [
+          192,
+          "shiftP",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          0
+        ],
+        [
+          332,
+          "revoke",
+          0
+        ]
+      ],
+      "browserEvents": [
+        [
+          76,
+          "block",
+          1
+        ],
+        [
+          140,
+          "block",
+          1
+        ],
+        [
+          192,
+          "shiftP",
+          1
+        ],
+        [
+          300,
+          "blockA",
+          1
+        ],
+        [
+          588,
+          "revoke",
+          0
+        ]
+      ],
+      "meanAbsChannelError": 10.291522108843537,
+      "maxAbsChannelError": 207,
+      "firstHeadMaxDelta": 15,
+      "sameCommands": 209,
+      "maxJointDeltaRad": 1.6996548175811768,
+      "maxGapDeltaMM": 42.000001668930054,
+      "sameGripOverride": 323,
+      "sameInputMaxDelta": 0.0,
+      "policiesIdentical": true,
+      "firstFrameChanges": 30,
+      "observedBranches": [
+        "39-False",
+        "39-True",
+        "47-False",
+        "47-True",
+        "49-False",
+        "49-True",
+        "51-False",
+        "51-True",
+        "54-False",
+        "54-True",
+        "59-False",
+        "59-True"
+      ],
+      "webTraceSHA256": "dd464ad94d5613e82b3f0f6db1a8ae03bc353da78b160fac32a5152bb1465a28",
+      "paths": 38
+    }
+  ]
+}

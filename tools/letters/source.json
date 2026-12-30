@@ -1,0 +1,32 @@
+{
+  "foreloop": {
+    "assets/letters.xml": "1086a0b97212d0155bc74b701c95b39eb9429cae9a0ffdb7071b00086b82b575",
+    "assets/piper_description.urdf": "c1a5c29ae9b91160557ed02bddd47365a71f0eb1653abb4997eb34f124021486",
+    "simulation/piper.py": "9c0d29873b1e77391eafacc4f7c744a0800222cd3b92cf93c7b758ccde507180",
+    "simulation/letters.py": "41a1fa1e6f63209d590970a3f0487134954f51ce4dcbea92237642013134967e",
+    "simulation/shaders/render.vert": "691fa6c6b35ebb24275eb0f26d76b680810d6e18a39fa15584e78277e0dbe67a",
+    "simulation/shaders/render.frag": "7ac91211d97972199981749375ea7091fbaa55f4188b737df9cc5573afa45a09",
+    "simulation/shaders/shadow.frag": "8af5c06645fa71054c04cf66dd8f78133e5bacaa811db4e9f0d340f26b11f1fd",
+    "utils.py": "bff2728092ed73f084943b6e124ba15a02b083b384d40f6adc039d1b5db478c5",
+    "simulation/optics.py": "d43c4c20dc176086a8dfb8e42f18aba4fbef0906851ff79cb3742b81fb5c5068",
+    "simulation/env.py": "dd79b40a40cc18fc2fbe81dbbd03109d635e589648fbf007fe0bba3048a3273f",
+    "simulation/rollout.py": "521ba12080fc2a5082b2c8f095810db941fda6f2066ff16cc9b1624c21047223",
+    "policy/loader.py": "2c5492ffbc0a5f56cddb244cc75745b9caa904002dbd7f8caed2db34f00b666d",
+    "assets/LICENSE": "e32d78fd3761052ab0b2bb42fef8a7a9ad3f298d315d305333c349d2aff1f134",
+    "hardware/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/wire.py": "382c790797d009c75da900b1c4078524695723831911da3ce84d505ddb3cbce9",
+    "simulation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "simulation/camera.py": "03595ea1f71ca30f0dce462818dfc9074c3d33050863a0be8a0a94ad9c72fa32",
+    "simulation/cube.py": "eac0da3052dff0bd11bb931af2b3906ce798b42893c14cec4cf391851125b64f"
+  },
+  "release": {
+    "policy.py": "d12983aaeddeee16659847ea712a4d052328927cf859b582203388395a7d4dec",
+    "readable.py": "ebd73688a01291bb002bc58d307d44ca00cbe4339481d4e1143fa46f9a98a491",
+    "evaluate.py": "d1bd627b857b9f533b450f6f947eaf865153517882acc1cad6f90c0c6b02ed22",
+    "LICENSE": "a943a7266badb08f2481813f758d56938a259fad35612734d080bf390e69181e"
+  },
+  "npm": {
+    "mujoco.wasm": "b4b59d8129e7435b1f756cbdd58b8b20bb52f79026efbb84866a18dc6483d42b",
+    "mujoco.js": "34ac064deba9c3444404fe1d0515c5b03666a3465160faf4fe2169eb3caed4ce"
+  }
+}

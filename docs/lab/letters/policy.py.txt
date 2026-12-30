@@ -1,0 +1,28 @@
+from math import*
+import numpy as np
+E=lambda t:np.exp(1j*t)
+v,u=np.mgrid[-111.5:112,-111.5:112]/112
+t=.705/(.7643+.1947*v)
+T=t*(.4024*u-.0072*v+.02+1j*(.6446-.0125*u-.2306*v))-0.473j
+L=(.0087-0.0136j,.93,.025+0.014j,0,.52),(-.0044-0.0039j,-1.555,-.026-0.0175j,0,.52),(-.0069+0.0077j,.959,-.025-0.023j,0,.52),(-0.01j,-1.548,.0172-0.003j,.349,.31)
+class Policy:
+	def __init__(s):s.k=[0,0];s.j=[0,2];s.x=[-.33,.33];s.p=[(0,0)]*4;s.n=[0]*4
+	def __call__(s,I,q):
+		q=q.reshape(2,7);s.h=getattr(s,'h',q);r,g,b=I[0].transpose(2,0,1)/1.;o=[];D=[]
+		for(i,m)in enumerate((b-g-25,np.minimum(g-r,g-b)-20,r-np.maximum(g,b)-70,np.minimum(r,g)-b-30)):
+			w=np.clip(m/40,0,1)*t**3;n=w.sum()+1e-09;c=(w*T).sum()/n;a=np.angle((w*(T-c)**2).sum()*E(-2*L[i][1]))/2;c-=E(a)*L[i][0];o+=[c];s.n[i]=s.n[i]or n
+			if n>.94*s.n[i]and(s.j[i//2]!=i or s.k[i//2]<2):s.p[i]=c,a
+			c,a=s.p[i];D+=[abs(c-i*.112+.168+0.1j)<.004 and abs(a)<.055]
+		R=np.repeat(q[None],16,0)
+		for i in(0,1):
+			k=s.k[i];j=s.j[i]
+			if k==0:
+				j=2*i+D[2*i]
+				if D[j]or j==3 and not(D[0]and D[1]and s.k[0]==0):k=6
+			if k==3 and abs(o[j]-s.p[j][0])<.03:k=6
+			G=j*.112-.168-0.1j,0
+			if k==5:s.p[j]=G
+			P,S,g=L[j][2:];p,a=G if k>2 else s.p[j];p=.66*i-.33 if k>5 else p+P*E(a)
+			if k in(0,3)and abs(p-s.x[1-i])<.17:continue
+			s.x[i]=p;s.j[i]=j;s.k[i]=(k+1)%6*(k<6);l=k%3==1;z=.0408-.079*l;x=p+.322-.644*i+0.226j;d=abs(x);b=acos(min(1,(d*d+z*z-.1446)/.14349));f=atan2(z,d)+atan2(.25171*sin(b),.28503+.25171*cos(b));y=np.angle(x)-pi/2;f=s.h[i]if k>5 else np.array([y,3.0057-f,b-2.831,0,1.4834+f-b,y-a-S,g*(k in(0,4,5))]);y=np.mgrid[1:17][:,None]/16;y=np.clip(np.where(np.arange(7)<6,y/(1-.2*(k%3>0)),(y-.6*l)/(1-.6*l)),0,1);R[:,i]=q[i]+(f-q[i])*y*y*(3-2*y)
+		return R.reshape(16,14).astype('f')

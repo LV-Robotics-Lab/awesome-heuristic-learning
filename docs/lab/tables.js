@@ -19,6 +19,7 @@ const programs={
   'airpods499':{label:['AirPods · 499 B','双耳归仓 · 499 B'],dir:'pods499',physics:'mj42',runtime:'python',finish:true,custom:true},
   'jepa-hl':{label:['JEPA-HL · RGB','JEPA-HL · RGB'],dir:'gain',physics:'mj42',runtime:'python',finish:true},
   'kori-five':{label:['11M-ACT','11M-ACT'],dir:'kori',physics:'mj42',runtime:'python',finish:true},
+  letters1746:{label:['Ken Wu · JEPA','Ken Wu · 拼字'],dir:'letters',runtime:'python',finish:true},
   'demoparty':{label:['DemoParty · YAM','DemoParty · YAM'],dir:'demoparty',runtime:'python',finish:true},
   'myjepa':{label:['MyJEPA · PiPER','MyJEPA · PiPER'],dir:'myjepa',physics:'mj42',finish:true},
   jepa4868:{label:['Tang · Approach','Tang · 接近测试'],dir:'gaofive',finish:true},

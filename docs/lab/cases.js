@@ -24,6 +24,7 @@ window.labCases = {
   'airpods499':['SCARA','SCARA','AirPods','499 B','physics'],
   'jepa-hl':['PiPER','PiPER','JEPA-HL','4,856 B','physics'],
   'kori-five':['PiPER','PiPER','11M-ACT','5,035 B','physics'],
+  letters1746:['JEPA letters','JEPA 拼字','Ken Wu','1,746 B','physics'],
   'demoparty':['YAM','双臂','DemoParty','26,071 B','physics'],
   'myjepa':['MyJEPA','MyJEPA','Haochen Zhao','4,335 B','physics'],
   fivedemos:['Tabletop','桌面操作','MuJoCo','4,796 B','physics'],
