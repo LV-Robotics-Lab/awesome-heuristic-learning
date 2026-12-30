@@ -28,7 +28,7 @@ function changeScope(value){
 $('#scope').onchange=ev=>changeScope(ev.target.value);
 
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
-const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],weights:['Weight space','权重空间'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
+const groups={all:['All','全部'],control:['Robotics','机器人'],jepa:['Solved JEPA & related','Solved JEPA 专题'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],weights:['Weight space','权重空间'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
 const labels={
   'Feature walkthrough':'特征解读',
   'One bit':'改一位',
@@ -136,7 +136,7 @@ function renderList(){
   const visible=entries.filter(e=>{
     if(evidence!=='all'&&e.scope.kind!==evidence)return false;
     const line=[e.name,e.scope.why,scopes[e.scope.kind],e.category,groups[e.category],e.author,e.summary,e.year,e.size,e.label,e.detail,e.note,Object.keys(e.links)].flat().join(' ').toLowerCase();
-    return (category==='all'||e.category===category||(category==='live'&&live(e.id))||(category==='video'&&hasFilm(e)))&&terms.every(q=>line.includes(q));
+    return (category==='all'||e.category===category||(category==='jepa'&&e.topic==='solved-jepa')||(category==='live'&&live(e.id))||(category==='video'&&hasFilm(e)))&&terms.every(q=>line.includes(q));
   });
   const more=related.filter(e=>evidence==='all'&&
     (category==='all'||category===e.category||category==='video'&&hasFilm(e))&&
