@@ -31,6 +31,8 @@ try{
       await page.goto('about:blank');
       await page.goto(url.href,{waitUntil:'domcontentloaded'});
       const button=page.locator('button.check-toggle');
+      // Some demos attach their evidence after fetching the example index.
+      await page.locator('button.check-toggle[aria-expanded]').waitFor({state:'attached'});
       assert.equal(await button.textContent(),zh?'复现核对':'Verification');
       const tabs=page.locator('.lab-tabs a');
       assert.deepEqual(await tabs.evaluateAll(aa=>aa.map(a=>a.hash.slice(1))),tasks);

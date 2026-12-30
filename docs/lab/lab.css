@@ -334,6 +334,7 @@ body.big-lab{overflow:hidden}
 
 /* The evidence belongs to the active demo, below its controls. */
 .check-toggle{gap:7px}
+.check-toggle:not([aria-expanded]){visibility:hidden}
 .check-toggle::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:translateY(-1.5px) rotate(45deg)}
 .check-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 .references .check-toggle[aria-expanded=true]{color:#ae3b13}
