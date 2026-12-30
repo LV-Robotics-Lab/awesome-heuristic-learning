@@ -8,7 +8,8 @@ window.postLinks = {
   "ball": {
     "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
     "X": "https://x.com/davidxulixin/status/2137312305897746728",
-    "Weng’s quote": "https://x.com/Trinkle23897/status/2137314508846862567"
+    "Weng’s quote": "https://x.com/Trinkle23897/status/2137314508846862567",
+    "One bit": "https://x.com/CmlCodes/status/2137641353094082644"
   },
   "mnist": {
     "154 B": "https://x.com/MilesCranmer/status/2137236204248764563",
@@ -18,7 +19,8 @@ window.postLinks = {
     "128 B": "https://x.com/_Wolfino/status/2137360517400588661",
     "96 B": "https://x.com/ke_vgeniy/status/2137479075799208140",
     "Refit": "https://x.com/ke_vgeniy/status/2137479677950230959",
-    "Weng’s quote": "https://x.com/Trinkle23897/status/2137361777864372682"
+    "Weng’s quote": "https://x.com/Trinkle23897/status/2137361777864372682",
+    "Feature walkthrough": "https://x.com/AIchanyi/status/2137781727196266581"
   },
   "bnn": {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets",

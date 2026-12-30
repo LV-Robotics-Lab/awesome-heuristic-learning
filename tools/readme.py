@@ -7,6 +7,7 @@ SCOPES = {
     'loop': ('Similar process', '机制相近'),
     'imitation': ('Learned from demonstrations', '示范学习'),
     'search': ('Rule search', '规则搜索'),
+    'wsp': ('WSP × HL', 'WSP × HL'),
     'model': ('Prediction model', '预测模型'),
     'benchmark': ('Evaluation only', '评测基准'),
     'unknown': ('Policy only', '仅确认策略'),
@@ -18,9 +19,30 @@ GROUPS = {
     'generation': ('Generation', '生成'),
     'dynamics': ('Dynamics and control', '动力学与控制'),
     'games': ('Game playing', '游戏决策'),
+    'weights': ('Weight-space programming', '权重空间编程'),
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
+    'Feature walkthrough': '特征解读',
+    'One bit': '改一位',
+    'Balls': '双球',
+    'Dice': '骰子',
+    'Trials': '试验记录',
+    'Links': '作者链接',
+    'Baseline': '基线',
+    'Benchmark': '基准',
+    'Release': '发布版本',
+    'Motion': '运动定义',
+    'Check': '检查脚本',
+    'Iterations': '迭代记录',
+    'Loss': '失败棋局',
+    'Voxel constraint': '体素限制',
+    'Field': '场程序',
+    'Search': '搜索过程',
+    'Photos': '原帖图片',
+    'Modeling tools': '建模工具',
+    'Discussion': '讨论',
+
     'What counts as a model?': '模型有多大？',
     'Runtime': '对话程序',    'Weng’s quote': '翁家翌引用',
     'Code status': '代码发布说明',
@@ -59,7 +81,7 @@ CAPTIONS = {
 }
 RUNNABLE = {'flow','imagenet','hlimage','pybot','classic','langid','commands','cifar100','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
-           'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code'}
+           'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code', 'weights':'Project'}
 SHORT = {
     'pen': ('The pen’s height and direction at release set the starting tick of a 960 ms cycle. Eight hand poses then repeat.',
             '根据落笔时的高度和朝向选定起始拍，之后每 960 毫秒循环八个手势。'),
@@ -149,6 +171,8 @@ def scope_guide(lang):
                       '编程智能体从示范中拟合策略，通过验证试验选出程序。'),
         'search': ('An optimizer tests changes to a rule against a training score. The published procedure can run without a coding agent.',
                    '优化器根据训练得分筛选修改后的规则，公开过程可以独立于编程智能体运行。'),
+        'wsp': ('A model tests changes to network weights and uses the results to decide what to change or keep. The deployed result is a neural network.',
+                '模型试运行改过权重的网络，依据结果决定下一次修改或保留哪些改动。最终运行的是神经网络。'),
         'model': ('A predictor estimates the effect of a supplied action. The pump example illustrates the distinction between prediction and control.',
                   '预测器估计给定动作的后果。水箱展示了预测水位和控制水泵的区别。'),
         'benchmark': ('The benchmark evaluates policies. Each submission needs its own evidence for how it was developed.',
@@ -195,8 +219,8 @@ def render(entries,media,results,lang,related=()):
         parts.append('## '+title[lang])
         parts.append('\n'.join(bullet(e,site,lang) for e in entries if e['category']==category))
         if category=='control':
-            parts.append(t('Both hands run in MuJoCo. Byte counts include controller code and encoded weights. In the [interactive demos](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?view=guide#pen), choose **Explain** to inspect inputs and variables or select a single line to see its value.',
-                           '两段灵巧手演示都在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。'))
+            parts.append(t('The pen, Revo3 and Wuji controllers run in MuJoCo. Byte counts include controller code and encoded weights. In the [interactive demos](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?view=guide#pen), choose **Explain** to inspect inputs and variables or select a single line to see its value.',
+                           '转笔、Revo3 和 Wuji 灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。'))
         if category=='recognition':
             scores = {r['source']:r for r in results['entries']}
             rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 原帖 | 作者 | 语言 | 测试准确率 |'),

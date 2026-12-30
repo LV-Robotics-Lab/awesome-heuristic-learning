@@ -10,6 +10,8 @@ For evidence of learning, look for an execution, feedback, a change to the softw
 
 Give a primary link in `scope.source` and a specific explanation in each language in `scope.why`. Set `scope.kind` to `named` when the authors use the term themselves or `loop` for a documented equivalent cycle applied to a task policy. The other labels keep the evidence explicit. Use `unknown` for policy examples with an unverified development process, `benchmark` for evaluation settings, and `model` for direct comparisons of prediction and control. The last three labels do not establish a learning process.
 
+Use `wsp` for the overlap with weight-space programming. A model or agent must propose a change to a network, test it and use the outcome to select or revise the next candidate. State what evidence the agent saw and what was ultimately deployed. Ordinary training, a single weight conversion or a benchmark score alone does not meet this criterion.
+
 ## Add a resource by pull request
 
 1. Check the [gallery](https://lv-robotics-lab.github.io/awesome-heuristic-learning/) for an existing entry. Link a new version to the same task where it makes comparison easier.

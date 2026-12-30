@@ -67,7 +67,8 @@
       "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
       "Loop": "https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/minimal.py",
       "X": "https://x.com/davidxulixin/status/2137312305897746728",
-      "Weng’s quote": "https://x.com/Trinkle23897/status/2137314508846862567"
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2137314508846862567",
+      "One bit": "https://x.com/CmlCodes/status/2137641353094082644"
     },
     "cover": "ball",
     "size": "103 B",
@@ -84,8 +85,8 @@
       "作者报告 20 秒转动 5.74 圈。原脚本运行 10 秒，我们实测 2.79 圈。延长到 20 秒，实测 5.76 圈。"
     ],
     "detail": [
-      "Xu used SVD and symbolic regression to extract a shared sine and cosine rhythm from a controller tuned by CMA-ES. A discrete search then tuned one byte per joint. The controller receives no measurements of the ball during execution.",
-      "Xu 先用 CMA-ES 优化控制器，再用奇异值分解和符号回归提取共享的正弦、余弦节律，最后搜索每个关节的一个编码字节。运行时不再测量球的位置。"
+      "Xu used SVD and symbolic regression to extract a shared sine and cosine rhythm from a controller tuned by CMA-ES. A discrete search then tuned one byte per joint. The controller receives no measurements of the ball during execution. Chandan Kumar changed a comma to a period in the sixth byte, which drives the thumb CMR joint. We reran both variants for 10 s. Net vertical rotation fell from 2.789 to 0.133 turns (the post reports 0.12), with contact on 4,974 of 5,000 steps in both trials.",
+      "Xu 先用 CMA-ES 优化控制器，再用奇异值分解和符号回归提取共享的正弦、余弦节律，最后搜索每个关节的一个编码字节。运行时不再测量球的位置。 Chandan Kumar 把第六个字节里的逗号换成句点，对应拇指的 CMR 关节。我们将两版各跑 10 秒，绕竖直轴净转数从 2.789 降到 0.133（原帖为 0.12）。两次都是 5,000 步中有 4,974 步保持接触。"
     ],
     "note": [
       "The 103 bytes include the weights and NumPy snippet. For this initial grasp the browser matched the Python run on all 210,000 commands and 10,000 joint position and velocity samples. We count signed rotations about the vertical axis.",
@@ -98,6 +99,84 @@
         "Xu calls the project heuristic learning. The documented steps include fitting a teacher, symbolic regression and discrete search over joint bytes. The release gives less detail about how a coding agent revised the program.",
         "Lixin Xu 的项目名使用了 heuristic learning。仓库描述了优化教师策略、符号回归和关节字节的离散搜索，对编程智能体逐轮改写程序的过程记录较少。"
       ]
+    }
+  },
+  {
+    "id": "wuji",
+    "category": "control",
+    "name": [
+      "Wuji Hand · Two balls and a die",
+      "Wuji 灵巧手 · 转双球与翻骰子"
+    ],
+    "author": "dipsy",
+    "year": 2026,
+    "summary": [
+      "Can a finger tell when to change poses? On the same 512 MuJoCo starts, a clock kept two balls circling for a minute in 489 trials. Two little-finger angles raised this to 505.",
+      "什么时候换手势？在同一批 512 个 MuJoCo 初始状态中，按时钟切换有 489 次能连续转双球一分钟，加入两个小指关节角度后增至 505 次。"
+    ],
+    "detail": [
+      "Clock and Pinky share four poses for 20 joints. At a timing check, Pinky can advance by 33 ticks (66 ms). In the released test records, 16 starts changed from failure to success and seven failed both ways. The authors chose Pinky for this comparison after evaluation. The clip uses a validation start.",
+      "Clock 与 Pinky 共用四组手势，每组有 20 个关节目标。Pinky 在指定时刻可把相位提前 33 步（66 毫秒）。逐个配对后，有 16 个起点从失败变成成功，7 个起点两版都失败。作者在评测后选定了 Pinky 作为对照，视频采用验证集起点。"
+    ],
+    "note": [
+      "Both dice routines use time alone. Lite flipped continuously in 247/256 trials. Paced held nine prescribed stops for at least 120 ms each in 230/256 trials. These tests used different starts and criteria. All four rates come from the release records.",
+      "两种翻骰子程序都只读时间。Lite 有 247/256 次达到连续翻转要求。Paced 有 230/256 次依序完成九次停顿，每次至少 120 毫秒。两组起点和判据不同，四项数字均据作者公开记录复算。"
+    ],
+    "size": "144 / 208 / 171 / 218 B",
+    "links": {
+      "Code": "https://github.com/ImDipsy/heuristic-hands",
+      "Balls": "https://github.com/ImDipsy/heuristic-hands/blob/45ec5ddd429d387a174d81a9b6acdc2f13886058/baoding/README.md",
+      "Dice": "https://github.com/ImDipsy/heuristic-hands/blob/45ec5ddd429d387a174d81a9b6acdc2f13886058/dice/README.md",
+      "Trials": "https://github.com/ImDipsy/heuristic-hands/blob/45ec5ddd429d387a174d81a9b6acdc2f13886058/REPRODUCE.md",
+      "X": "https://x.com/DipsyXavier/status/2137858501645148417",
+      "Pinky": "https://x.com/DipsyXavier/status/2137859232645157054",
+      "Paced": "https://x.com/DipsyXavier/status/2137865892407246914"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The author describes the 218-byte Paced search as heuristic learning with Astra 6.3 Max. For the other three programs the release gives the controllers and trial records. Their runtime inputs differ.",
+        "作者明确称 218 字节的 Paced 由 Astra 6.3 Max 通过启发式学习找到。仓库还公开了另外三段程序及其试验记录。它们运行时读取的信号各有不同。"
+      ],
+      "source": "https://x.com/DipsyXavier/status/2137865892407246914"
+    }
+  },
+  {
+    "id": "g1walk",
+    "category": "control",
+    "name": [
+      "Unitree G1 · Locomotion",
+      "宇树 G1 · 行走与转向"
+    ],
+    "author": "Lixin Xu",
+    "year": 2026,
+    "summary": [
+      "Steer a simulated G1 with the arrow keys. Trunk orientation and measured velocity change its next step, even if the command stays the same.",
+      "用方向键控制仿真里的 G1。即便按键不变，躯干朝向和实测速度也会改变下一步动作。"
+    ],
+    "detail": [
+      "Two commands request forward speed and turning. The program rotates the measured velocity into the body frame, advances a gait phase and corrects the leg targets for tilt and sideways drift. It commands all 29 joints every 2 ms.",
+      "两个指令分别指定前进速度和转向。程序把实测速度转换到身体坐标系，推进步态相位，再针对倾斜和侧滑修正双腿目标。每 2 毫秒输出 29 个关节的指令。"
+    ],
+    "note": [
+      "The 816 bytes include the NumPy import and twelve encoded constants. Model loading, state initialization, the keyboard and MuJoCo stepping are outside that count. The separate G1 retargeting project follows human motion.",
+      "816 字节包括 NumPy 导入和 12 个编码常数。模型加载、状态初始化、键盘输入和 MuJoCo 步进另计。另一个 G1 动作重定向项目跟随人的动作。"
+    ],
+    "size": "816 B",
+    "links": {
+      "Code": "https://github.com/DavidLXu/g1-heuristic-learning",
+      "Demo": "https://davidlxu.github.io/g1-heuristic-learning/",
+      "Loop": "https://github.com/DavidLXu/g1-heuristic-learning/blob/5f46cce8d5ef7f24faa5c3469204b6073acebc75/minimal.py",
+      "X": "https://x.com/davidxulixin/status/2138002034632856012",
+      "Links": "https://x.com/davidxulixin/status/2138003846274392297"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "Xu describes using PySR and CMA-ES to find a gait across walking speeds. The release supplies the final controller and simulator. It does not include a complete search history.",
+        "作者称用 PySR 和 CMA-ES 寻找跨速度的步态。仓库公开了最终控制器和仿真，尚未给出完整的搜索过程。"
+      ],
+      "source": "https://github.com/DavidLXu/g1-heuristic-learning/blob/5f46cce8d5ef7f24faa5c3469204b6073acebc75/README.md#how-it-works"
     }
   },
   {
@@ -123,7 +202,8 @@
       "128 B": "https://x.com/_Wolfino/status/2137360517400588661",
       "96 B": "https://x.com/ke_vgeniy/status/2137479075799208140",
       "Refit": "https://x.com/ke_vgeniy/status/2137479677950230959",
-      "Weng’s quote": "https://x.com/Trinkle23897/status/2137361777864372682"
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2137361777864372682",
+      "Feature walkthrough": "https://x.com/AIchanyi/status/2137781727196266581"
     },
     "cover": "digits",
     "size": "96–154 B",
@@ -1290,6 +1370,189 @@
         "作者明确称为启发式学习，说明了编程智能体和留出测试。各场景及判定标准由该实验独立定义。"
       ],
       "source": "https://x.com/Luckystrik59211/status/2137864788151808078"
+    }
+  },
+  {
+    "id": "tiny2048",
+    "category": "games",
+    "name": [
+      "2048 · Expectimax in 337 bytes",
+      "2048 · 337 字节的期望搜索"
+    ],
+    "author": "Neel Ahuja",
+    "year": 2026,
+    "summary": [
+      "When the board fills up, fewer empty squares make deeper search affordable. The solver spends more effort on the likely branches.",
+      "棋盘越满，新方块可出现的位置越少，程序就能往后多看几步。它把算力留给更可能出现的局面。"
+    ],
+    "detail": [
+      "The first 10,000 games all reached 2048. The next 10,000 include one loss after 469 moves, with 512 as the largest tile. The evaluator spawns 2s and 4s in a 9 to 1 ratio. The program weighs them 4 to 1 to give awkward 4s more influence.",
+      "首批一万局全部达到 2048。第二批一万局有一局在第 469 步后失败，最大方块为 512。实际生成 2 和 4 的概率比为 9 比 1。估值时程序用 4 比 1，增加了较难处理的 4 的影响。"
+    ],
+    "metric": [
+      "19,999 wins in 20,000 games in the published logs",
+      "作者记录的 20,000 局中有 19,999 局获胜"
+    ],
+    "note": [
+      "The post matches the 337-byte function. The game engine is separate. The large runs used fast C++ equivalents, including the 340-byte predecessor in the first batch. The author reports identical choices for both Python versions on 341 boards.",
+      "原帖代码与 337 字节函数一致，游戏环境另计。大规模评测使用 C++ 等价实现，首批对应 340 字节前身。作者称两版 Python 在对照的 341 个局面上选择相同。"
+    ],
+    "size": "337 B",
+    "links": {
+      "Code": "https://github.com/neelTheCoder/tiny-2048",
+      "Iterations": "https://github.com/neelTheCoder/tiny-2048/blob/5777d6a9ea489d36350f9353a21442c61d4ba4bc/ITERATIONS.md",
+      "Loss": "https://github.com/neelTheCoder/tiny-2048/blob/5777d6a9ea489d36350f9353a21442c61d4ba4bc/results/lost_game.txt",
+      "X": "https://x.com/neelahuja123/status/2137975408578482280",
+      "Method": "https://x.com/neelahuja123/status/2137975411904807367"
+    },
+    "scope": {
+      "kind": "search",
+      "why": [
+        "Ahuja credits Opus 5.6 and records ten iterations. Practice games selected the evaluation function, slide approximation and search cutoff. Expectimax is the decision rule at play time.",
+        "作者提到 Opus 5.6 的帮助，并记录了十次迭代。候选程序在练习局中比较估值函数、滑动近似和搜索截断条件。对局时执行的是期望搜索。"
+      ],
+      "source": "https://github.com/neelTheCoder/tiny-2048/blob/5777d6a9ea489d36350f9353a21442c61d4ba4bc/search/README.md"
+    }
+  },
+  {
+    "id": "voxelpoints",
+    "category": "generation",
+    "name": [
+      "Voxel views and point classification",
+      "体素新视角与点云分类"
+    ],
+    "author": "Leo Chenghui Li",
+    "year": 2026,
+    "summary": [
+      "Li reports two experiments with Opus 5.6. A 59,083-byte voxel representation scored 32.06 dB on view synthesis. A separate 250-byte point classifier scored 91.0%.",
+      "作者报告了两个 Opus 5.6 实验。59,083 字节的体素表示在新视角合成上达到 32.06 dB，另一段 250 字节的点云分类程序达到 91.0%。"
+    ],
+    "note": [
+      "The quoted inference times use different GPUs. Scores here and in Heuristic Code Field have no confirmed common evaluation protocol.",
+      "原帖对比的推理时间使用了不同 GPU。这里与 Heuristic Code Field 的评测协议尚未确认一致。"
+    ],
+    "links": {
+      "X": "https://x.com/leo_chenghui/status/2138029247583473830",
+      "Voxel constraint": "https://x.com/leo_chenghui/status/2138071857920352545"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "Li calls these programs HL and describes restricting the first search to voxels. The public post gives outcomes and a video. We could not verify a code release, the evaluation splits or a revision log.",
+        "作者明确使用 HL，并说明第一个实验限定了体素表示。现有原帖包含结果和视频，尚未核实程序源码、评测划分和迭代记录。"
+      ],
+      "source": "https://x.com/leo_chenghui/status/2138029247583473830"
+    }
+  },
+  {
+    "id": "codefield",
+    "category": "generation",
+    "name": [
+      "Heuristic Code Field",
+      "Heuristic Code Field · 场景表示"
+    ],
+    "author": "Yuxi Xiao",
+    "year": 2026,
+    "summary": [
+      "How much of an excavator survives a byte limit? For one Lego scene, nine Python fields range from a 496-byte silhouette to 29,879 bytes with individual track links.",
+      "给定字节预算，挖掘机还能留下多少细节？同一乐高场景有九段 Python 表示，从 496 字节的轮廓到 29,879 字节的独立履带片。"
+    ],
+    "detail": [
+      "Each term multiplies three one-dimensional curves. The largest fields also use a small nonlinear network for color. The byte counts cover the field code and its coefficients. A shared renderer and camera parameters sit outside the budget.",
+      "每一项把三个方向的一维曲线相乘。较大的版本还用小型非线性网络计算颜色。字节数包括场程序和系数，共用渲染器与相机参数另计。"
+    ],
+    "metric": [
+      "30.035 dB over 100 validation views at 800 × 800",
+      "100 张 800 × 800 验证视图的均值为 30.035 dB"
+    ],
+    "note": [
+      "We recomputed all nine means from the author’s per-view scores. The same validation views selected the candidates. The 200 test views were kept separate.",
+      "依据作者逐视图记录复算了九档均值。候选程序也用这批验证视图筛选，另有 200 张测试视图未参与。"
+    ],
+    "size": "496–29,879 B",
+    "links": {
+      "Code": "https://github.com/henry123-boy/heuristic-code-field",
+      "Essay": "https://henry123-boy.github.io/blogs/beyond-human-abstractions/",
+      "PSNR": "https://github.com/henry123-boy/heuristic-code-field/blob/634381d0dc3d430b50be6ea196e5d86e6b270e22/psnr.csv",
+      "Field": "https://github.com/henry123-boy/heuristic-code-field/blob/634381d0dc3d430b50be6ea196e5d86e6b270e22/fields/30kB/world.py",
+      "X": "https://x.com/YuxiXiaohenry/status/2138040038772662619",
+      "Search": "https://x.com/YuxiXiaohenry/status/2138083000248397902"
+    },
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "Coding agents revised curve representations, quantization and decoding rules. Numerical optimizers fitted the coefficients. The search over executable representations is the relevant step here.",
+        "编程智能体改写曲线表示、量化和解码规则，数值优化器拟合系数。这里收录的是根据结果搜索可执行表示的过程。"
+      ],
+      "source": "https://henry123-boy.github.io/blogs/beyond-human-abstractions/"
+    }
+  },
+  {
+    "id": "wisp",
+    "category": "weights",
+    "name": [
+      "WISP · Dexterous manipulation",
+      "WISP · 灵巧操作"
+    ],
+    "author": "Ziqian Wang et al.",
+    "year": 2026,
+    "summary": [
+      "After four trials on an Allegro hand, a vision-language model had written a neural policy for rotating a tennis ball. The team reports 30 successes in 30 subsequent hardware tests.",
+      "经过四次真机试跑，视觉语言模型写出了在 Allegro 手中旋转网球的神经策略。作者报告随后 30 次真机测试全部成功。"
+    ],
+    "detail": [
+      "The 16-joint hand senses contact at its fingertips. The hardware example maps live observations to targets at 20 Hz. The real tasks also include turning a screwdriver, threading a nut, spinning a pipe and opening a bottle.",
+      "16 关节的灵巧手带有指尖压力传感器。真机示例以 20 Hz 把实时观测变成关节目标，还展示了转螺丝刀、拧螺母、转管和开瓶盖。"
+    ],
+    "note": [
+      "The 67.5% tennis result is from simulation, with a 20-second hold and at least half a turn. Its starts and success rule differ from the hardware evaluation. These are the authors’ recordings and numbers.",
+      "网球的 67.5% 来自仿真，要求保持 20 秒并至少转半圈。初始条件和成功判据与真机实验不同。视频和成绩来自作者。"
+    ],
+    "links": {
+      "Project": "https://um-arm-lab.github.io/wisp/",
+      "Paper": "https://arxiv.org/abs/2612.29333",
+      "Code status": "https://github.com/UM-ARM-Lab/wisp",
+      "X": "https://x.com/ZiqianWang55/status/2137930812150743469"
+    },
+    "scope": {
+      "kind": "wsp",
+      "why": [
+        "Between trials the model reviews video and sensor traces, then revises the network and its weights. During a trial the small network runs locally on current observations. No gradient fitting is reported.",
+        "两次试跑之间，模型查看视频和传感器记录，改写网络结构和权重。执行时由小型网络根据当前观测在本地控制，作者称全程未用梯度拟合。"
+      ],
+      "source": "https://um-arm-lab.github.io/wisp/"
+    }
+  },
+  {
+    "id": "rewrite",
+    "category": "weights",
+    "name": [
+      "Self-Rewriting",
+      "Self-Rewriting · 自我改写"
+    ],
+    "author": "Jiajun Fan et al.",
+    "year": 2026,
+    "summary": [
+      "A 27B language model looks at its own mistakes and hidden states, proposes a weight edit and tests the edited copy against its previous version.",
+      "一个 270 亿参数的语言模型查看自己的错误和隐藏状态，提出权重改动，再让改动后的模型与原版做对照。"
+    ],
+    "detail": [
+      "The authors report a 6.6 percentage point gain on 490 unseen problems in a prespecified paired test. The separate repair experiment starts with a damaged model. Both posts refer to the same study.",
+      "作者报告，在预先设定的 490 道未见题配对测试中，准确率上升了 6.6 个百分点。另一个修复实验从受损模型开始。两条原帖指向同一研究。"
+    ],
+    "links": {
+      "Project": "https://www.jiajunfan.com/projects/self-rewriting/",
+      "Paper": "https://arxiv.org/abs/2611.21885",
+      "X": "https://x.com/FanJiajun67938/status/2123183386801889776",
+      "Discussion": "https://x.com/FanJiajun67938/status/2137933682094575866"
+    },
+    "scope": {
+      "kind": "wsp",
+      "why": [
+        "The model uses practice problems to decide whether to commit or revert each edit. Accepted changes persist in its parameters. The experiment uses no gradient training.",
+        "模型用练习题决定是否保留每次改动，未通过则撤回。通过的变化留在参数中，实验没有采用梯度训练。"
+      ],
+      "source": "https://arxiv.org/abs/2611.21885v3"
     }
   }
 ]

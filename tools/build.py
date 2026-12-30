@@ -1,5 +1,6 @@
 """Validate the collection and build a static site data file for file:// or HTTPS."""
 from pathlib import Path
+from urllib.parse import urlsplit
 import csv, hashlib, json, sys, base64
 import readme
 import illustrations
@@ -71,7 +72,7 @@ def generate():
                 if f['kind']=='x':
                     assert f['source'].startswith('https://x.com/') and f['source'].split('/')[-1].isdigit()
                 else:
-                    assert f['url'].startswith('https://') and f['url'].endswith(('.gif','.mp4','.webm','.wav'))
+                    assert f['url'].startswith('https://') and urlsplit(f['url']).path.endswith(('.gif','.mp4','.webm','.wav'))
                 url = f.get('url',f['source'])
                 assert url not in seen, url
                 seen.add(url)

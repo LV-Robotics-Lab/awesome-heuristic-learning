@@ -375,5 +375,147 @@
       ],
       "source": "https://github.com/anadim/cifaraki#the-model-and-how-it-was-trained"
     }
+  },
+  {
+    "id": "revo-feedback",
+    "category": "control",
+    "name": [
+      "Revo3 · Speed tracking",
+      "Revo3 · 跟踪指定转速"
+    ],
+    "author": "@changd0u",
+    "year": 2026,
+    "summary": [
+      "A 434-byte controller adjusts finger frequency as the ball speeds up or slows down. Ball position and joint state help stabilize the grasp in MuJoCo.",
+      "434 字节的控制器按球的转速调节手指动作频率，还用球的位置和关节状态来稳定抓握。演示运行在 MuJoCo。"
+    ],
+    "note": [
+      "The source post has a demonstration. We could not verify a public implementation of this variant.",
+      "原帖有演示视频，尚未核实这个变体的公开实现。"
+    ],
+    "size": "434 B",
+    "links": {
+      "X": "https://x.com/changd0u/status/2137742169662431544",
+      "Baseline": "https://github.com/DavidLXu/revo3-heuristic-learning"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The author learned a differentiable dynamics model, then tuned gains by backpropagating through short simulated trajectories. The post documents feedback control and gradient fitting. It gives no program search trace.",
+        "作者先学习可微动力学模型，再对短时预测轨迹反向传播以调节增益。原帖说明了闭环控制和梯度拟合，未给出程序搜索记录。"
+      ]
+    }
+  },
+  {
+    "id": "latentbench",
+    "category": "discovery",
+    "name": [
+      "LatentBench-Robo · Zero demonstrations",
+      "LatentBench-Robo · 零示范控制"
+    ],
+    "author": "Weiyang Jin",
+    "year": 2026,
+    "summary": [
+      "Jin reports 79.0% on ten 3D control tasks and 95.8% on a separate generalization measure using RGB, proprioception and language.",
+      "作者称只用 RGB、本体感觉和语言，在十项三维控制任务上得到 79.0%，另一条赛道的泛化成功率为 95.8%。"
+    ],
+    "note": [
+      "The linked snapshot contains the benchmark and expert routines. We could not match the claimed policy and three-seed logs to those results. Both numbers are author reports.",
+      "链接所对应的仓库版本中可见基准和专家程序，尚未找到能与两项成绩匹配的策略和三组种子日志。两个数字均来自原帖。"
+    ],
+    "links": {
+      "X": "https://x.com/JinWeiyang18434/status/2137946839488016513",
+      "Benchmark": "https://github.com/WayneJin0918/LatentLab",
+      "Release": "https://github.com/WayneJin0918/LatentLab/blob/29e9e5e04b7de894c88b6732b6264dac408b753f/README.md"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The post describes a policy with no demonstrations or fitted weights. Solving endpoint tasks alone does not establish that it learned dynamics. The discovery loop is undocumented.",
+        "原帖介绍了一种无需示范或拟合权重的策略。完成目标动作不足以证明学到了动力学。策略发现过程未公开。"
+      ]
+    }
+  },
+  {
+    "id": "penscript",
+    "category": "control",
+    "name": [
+      "What if the pen spins by itself?",
+      "如果笔自己会转呢？"
+    ],
+    "author": "Weihang Guo",
+    "year": 2026,
+    "summary": [
+      "The hand moves and the pen turns at 45 rpm. Change all 22 finger trajectories and the angle of the pen stays exactly the same.",
+      "手在动，笔也以每分钟 45 圈旋转。改变全部 22 个关节的轨迹，笔的角度逐帧完全相同。"
+    ],
+    "note": [
+      "The author’s motion check confirms five turns in 400 frames at 60 Hz. The one-byte setting controls the fingers.",
+      "运行作者的动作检查可见，60 Hz 下 400 帧转五圈。单字节参数只控制手指。"
+    ],
+    "links": {
+      "Code": "https://github.com/WeihangGuo/pen-spin",
+      "Motion": "https://github.com/WeihangGuo/pen-spin/blob/349949350f61a9599b301fe753fba5e41f591b44/demo/motion.py",
+      "Check": "https://github.com/WeihangGuo/pen-spin/blob/349949350f61a9599b301fe753fba5e41f591b44/check_motion.py",
+      "X": "https://x.com/Weihang404/status/2138101688502456477",
+      "Release": "https://x.com/Weihang404/status/2138101700586078357"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The script sets the pen angle directly from time. There is no contact in the model. The comparison shows why a video alone cannot establish that a hand learned to spin a pen.",
+        "脚本直接按时间设置笔的角度，模型中没有手与笔的接触。这个对照解释了为什么仅凭视频无法证明手学会了转笔。"
+      ]
+    }
+  },
+  {
+    "id": "emnistletters",
+    "category": "recognition",
+    "name": [
+      "EMNIST Letters · Two small networks",
+      "EMNIST 字母 · 两个小型网络"
+    ],
+    "author": "Prateek Joshi",
+    "year": 2026,
+    "summary": [
+      "Two networks identified 19,772 out of 20,800 handwritten letters, or 95.06%, according to the author.",
+      "作者报告，两个小型网络在 20,800 个手写字母中答对 19,772 个，准确率 95.06%。"
+    ],
+    "size": "18,956 B",
+    "links": {
+      "X": "https://x.com/PrateekVJoshi/status/2138037989758636138"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This is a neural compression comparison on letters. The post counts both networks and weights in 18,956 bytes. It describes no feedback-guided search over programs.",
+        "这是用手写字母测试神经网络压缩的对照。作者将两个网络和权重合计为 18,956 字节。原帖未说明有根据评测反馈改写程序的过程。"
+      ]
+    }
+  },
+  {
+    "id": "codedavatar",
+    "category": "generation",
+    "name": [
+      "A character built in code",
+      "用代码建模的角色"
+    ],
+    "author": "青龍聖者",
+    "year": 2026,
+    "summary": [
+      "The author shows a VRM avatar with fewer than 12,000 triangles and reports no degenerate faces. The original post contains four still images.",
+      "作者展示了一个少于 12,000 个三角形的 VRM 角色，并报告没有退化面。原帖附四张静态图片。"
+    ],
+    "links": {
+      "Photos": "https://x.com/bdsqlsz/status/2132888863458869557",
+      "Modeling tools": "https://github.com/sdbds/qinglong-CPP3Dmodeling-skills"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The images demonstrate procedural modeling. A mesh check by itself does not document a program revision driven by its result. The author also shares separate modeling tools.",
+        "这是程序化建模的对照。仅有网格检查结果，尚不能确认智能体根据检查结果改写程序。另附作者分享的建模工具。"
+      ]
+    }
   }
 ]

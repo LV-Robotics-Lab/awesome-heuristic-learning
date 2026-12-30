@@ -954,5 +954,291 @@
       "kind": "x",
       "source": "https://x.com/UnitreeRobotics/status/2137506962111955271"
     }
+  ],
+  "wuji": [
+    {
+      "label": [
+        "All four · 12 s",
+        "四种动作 · 12 秒"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/ImDipsy/heuristic-hands/45ec5ddd429d387a174d81a9b6acdc2f13886058/figures/demo.mp4",
+      "source": "https://github.com/ImDipsy/heuristic-hands/blob/45ec5ddd429d387a174d81a9b6acdc2f13886058/figures/demo.mp4"
+    },
+    {
+      "label": [
+        "First release",
+        "首次展示"
+      ],
+      "kind": "x",
+      "source": "https://x.com/DipsyXavier/status/2137858501645148417"
+    },
+    {
+      "label": [
+        "Two balls · paired",
+        "转双球对照"
+      ],
+      "kind": "x",
+      "source": "https://x.com/DipsyXavier/status/2137859232645157054"
+    },
+    {
+      "label": [
+        "Nine stops",
+        "九次停顿"
+      ],
+      "kind": "x",
+      "source": "https://x.com/DipsyXavier/status/2137865892407246914"
+    },
+    {
+      "label": [
+        "Paced · GIF",
+        "分段翻转 · 动图"
+      ],
+      "kind": "gif",
+      "url": "https://raw.githubusercontent.com/ImDipsy/heuristic-hands/45ec5ddd429d387a174d81a9b6acdc2f13886058/figures/paced.gif",
+      "source": "https://github.com/ImDipsy/heuristic-hands/blob/45ec5ddd429d387a174d81a9b6acdc2f13886058/figures/paced.gif"
+    }
+  ],
+  "g1walk": [
+    {
+      "label": [
+        "Gait sequence",
+        "连续步态"
+      ],
+      "kind": "gif",
+      "url": "https://raw.githubusercontent.com/DavidLXu/g1-heuristic-learning/5f46cce8d5ef7f24faa5c3469204b6073acebc75/demo.gif",
+      "source": "https://github.com/DavidLXu/g1-heuristic-learning/blob/5f46cce8d5ef7f24faa5c3469204b6073acebc75/demo.gif"
+    },
+    {
+      "label": [
+        "Keyboard demo",
+        "按键演示"
+      ],
+      "kind": "x",
+      "source": "https://x.com/davidxulixin/status/2138002034632856012"
+    }
+  ],
+  "revo-feedback": [
+    {
+      "label": [
+        "Requested spin",
+        "目标转速"
+      ],
+      "kind": "x",
+      "source": "https://x.com/changd0u/status/2137742169662431544"
+    }
+  ],
+  "ball": [
+    {
+      "label": [
+        "Thumb · one bit",
+        "拇指 · 改一位"
+      ],
+      "kind": "x",
+      "source": "https://x.com/CmlCodes/status/2137641353094082644"
+    }
+  ],
+  "penscript": [
+    {
+      "label": [
+        "Pen",
+        "转笔"
+      ],
+      "kind": "x",
+      "source": "https://x.com/Weihang404/status/2138101688502456477"
+    },
+    {
+      "label": [
+        "Two hands",
+        "双手"
+      ],
+      "kind": "x",
+      "source": "https://x.com/Weihang404/status/2138101695720952229"
+    },
+    {
+      "label": [
+        "Shirt",
+        "叠衣"
+      ],
+      "kind": "x",
+      "source": "https://x.com/Weihang404/status/2138101698652766604"
+    }
+  ],
+  "tiny2048": [
+    {
+      "label": [
+        "Solver",
+        "决策演示"
+      ],
+      "kind": "x",
+      "source": "https://x.com/neelahuja123/status/2137975408578482280"
+    }
+  ],
+  "emnistletters": [
+    {
+      "label": [
+        "Handwriting",
+        "手写字母"
+      ],
+      "kind": "x",
+      "source": "https://x.com/PrateekVJoshi/status/2138037989758636138"
+    }
+  ],
+  "voxelpoints": [
+    {
+      "label": [
+        "Views and points",
+        "新视角与点云"
+      ],
+      "kind": "x",
+      "source": "https://x.com/leo_chenghui/status/2138029247583473830"
+    }
+  ],
+  "codefield": [
+    {
+      "label": [
+        "Field comparison",
+        "场景对比"
+      ],
+      "kind": "video",
+      "url": "https://henry123-boy.github.io/blogs/beyond-human-abstractions/media/field.mp4",
+      "source": "https://henry123-boy.github.io/blogs/beyond-human-abstractions/"
+    },
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/YuxiXiaohenry/status/2138040038772662619"
+    }
+  ],
+  "wisp": [
+    {
+      "label": [
+        "Tennis ball · real",
+        "真机 · 网球"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/tennis.mp4",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Tennis ball · sim",
+        "仿真 · 网球"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/simulation/tennis.mp4?v=228",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Pushes · sim",
+        "仿真 · 扰动"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/simulation/perturbation.mp4?v=2",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Align · real",
+        "真机 · 对准"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/align.mp4",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Turn · real",
+        "真机 · 拧动"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/turn.mp4",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Thread · real",
+        "真机 · 螺母"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/thread.mp4",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Pipe · real",
+        "真机 · 转管"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/pvc.mp4",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Cap · real",
+        "真机 · 瓶盖"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/bottle.mp4",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Nut comparison",
+        "螺母对照"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/nut-comparison.mp4",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Nut · sim",
+        "仿真 · 螺母"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/simulation/nut.mp4",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Screwdriver · sim",
+        "仿真 · 螺丝刀"
+      ],
+      "kind": "video",
+      "url": "https://um-arm-lab.github.io/wisp/media/simulation/screwdriver.mp4",
+      "source": "https://um-arm-lab.github.io/wisp/"
+    },
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/ZiqianWang55/status/2137930812150743469"
+    }
+  ],
+  "rewrite": [
+    {
+      "label": [
+        "Research film",
+        "研究短片"
+      ],
+      "kind": "video",
+      "url": "https://www.jiajunfan.com/film/video/self-rewriting.mp4",
+      "source": "https://www.jiajunfan.com/projects/self-rewriting/"
+    },
+    {
+      "label": [
+        "Announcement",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/FanJiajun67938/status/2123183386801889776"
+    }
   ]
 }

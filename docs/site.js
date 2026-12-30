@@ -12,6 +12,7 @@ const meanings={
   loop:['A coding agent tests a decision rule, revises it using task feedback and runs it again.','编程智能体根据任务反馈修改决策程序，再次执行验证。这里按过程归类。'],
   imitation:['A coding agent fits programs to demonstrations and chooses one by validation.','编程智能体从示范中拟合程序，通过验证试验选出候选。'],
   search:['An optimizer tests and replaces parts of a rule using a training score.','优化器按训练得分比较、替换规则中的片段。'],
+  wsp:['The model tests weight edits and uses the results to revise a neural network.','模型测试权重改动的效果，再根据结果修改神经网络。'],
   model:['The input is a known pump command. The model predicts the sensor reading.','输入已知的水泵指令，模型预测传感器读数。'],
   benchmark:['A test for controllers. Each submission has its own development history.','基准评测控制器。各项提交的开发过程需要分别核实。'],
   unknown:['The final program is public. Its discovery process remains unclear.','可查到最终程序，发现过程尚未确认。']
@@ -27,8 +28,28 @@ function changeScope(value){
 $('#scope').onchange=ev=>changeScope(ev.target.value);
 
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
-const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
+const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],weights:['Weight space','权重空间'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
 const labels={
+  'Feature walkthrough':'特征解读',
+  'One bit':'改一位',
+  'Balls':'双球',
+  'Dice':'骰子',
+  'Trials':'试验记录',
+  'Links':'作者链接',
+  'Baseline':'基线',
+  'Benchmark':'基准',
+  'Release':'发布版本',
+  'Motion':'运动定义',
+  'Check':'检查脚本',
+  'Iterations':'迭代记录',
+  'Loss':'失败棋局',
+  'Voxel constraint':'体素限制',
+  'Field':'场程序',
+  'Search':'搜索过程',
+  'Photos':'原帖图片',
+  'Modeling tools':'建模工具',
+  'Discussion':'讨论',
+
   'What counts as a model?':'模型有多大？',Runtime:'对话程序',Demo:'在线体验',  'Weng’s quote':'翁家翌引用',
   'Code status':'代码发布说明',
   'Weng’s reply':'翁家翌回复',
