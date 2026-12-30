@@ -14,6 +14,7 @@
     ['jepa4868',4868,['RGB + robot joints','RGB 和关节读数'],'100%','100%']
   ];
   const challenge='https://x.com/Trinkle23897/status/2137792253796175998';
+  const criteria='https://x.com/Trinkle23897/status/2138333168549929306';
   const entry=id=>entries.find(x=>x.id===id);
   const post=id=>entry(id).links['Weng’s reply'];
   const notes=id=>local('','notes-'+id);
@@ -53,7 +54,11 @@
     'The earbud and cube rows isolate the exceptions Weng reported. He gave no separate nominal cube figure. The early 5,099-byte policy used a fixed cube position. The browser also includes a revised 5,081-byte policy. Sizes exclude different helpers and environments.',
     '耳机、魔方两行只列翁家翌报告的例外，常规魔方成绩未单列。早期 5,099 字节版写死了魔方位置，网页另提供修复后的 5,081 字节版。各程序对辅助函数、环境的计量口径不同。']),
     links([[post('jepa2265'),['First six results ↗','首批六人复测 ↗']],[post('jepa999'),['Three more results ↗','补充三人复测 ↗']]]));
-  section.append(wrap,refs);q('main').append(section);
+  const scope=el('p','note',[
+    'Weng’s invitation asked for all five tasks within a day, about 5 KB of code, 99% success and some generalization. He later specified public code and a post that mentioned him or quoted his essay. These are the goals of the challenge. The table includes near misses and covers only the submissions he reported testing.',
+    '翁家翌的挑战目标是一天内用约 5 KB 代码完成五项任务，成功率达到 99%，并能泛化。他后来补充了公开代码、发帖提及他或引用文章等要求。表中保留了接近目标的结果，范围仅限于他公开复测的九份程序。']);
+  scope.append(' ',anchor(criteria,['Submission criteria ↗','征集说明 ↗']));
+  section.append(wrap,refs,scope);q('main').append(section);
   const h=el('h2',null,['Programs and environments','程序和实验环境']);h.id='browse';
   q('main').append(h,el('p','note',[
     'The counts in this section use each project’s own tests unless stated otherwise. Open a program’s verification notes to see which trials were run here. An approach test ends before contact, so it cannot measure grasp success.',

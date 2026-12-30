@@ -1,0 +1,35 @@
+.gain.tabletop .kori-jump{
+  left:auto;right:10px;top:43px;bottom:auto;
+  padding:5px 9px;font-size:12px;
+}
+.gain.tabletop .piper-push{top:10px;bottom:auto;left:auto;right:10px;transform:none}
+.gain.tabletop .stage-head select.table-layout{min-width:66px}
+.gain.tabletop .stage-head select.table-shift{max-width:105px}
+.gain.tabletop .stage-head select{flex:0 1 auto}
+.gain.tabletop .stage-head .elapsed{margin-left:auto}
+@container stage (max-width:634px){
+ .gain.tabletop .stage-head:has(.table-revision){display:grid;grid-template-columns:1fr 1.12fr 1.15fr .82fr;gap:5px;padding:6px 7px}
+ .gain.tabletop .stage-head .table-source{grid-column:1 / 4;grid-row:1;justify-self:start}
+ .gain.tabletop .stage-head .elapsed{grid-row:1;grid-column:4;position:static;justify-self:end;white-space:nowrap;padding:0}
+ .gain.tabletop .stage-head select:not(.table-source){grid-row:2}
+ .gain.tabletop .stage-head:has(.table-revision) select{width:100%;min-width:0;max-width:none;padding:5px 2px;font-size:11.5px}
+}
+@container stage (max-width:356px){
+ .gain.tabletop .stage-head:has(.table-revision){grid-template-columns:1fr 1.06fr 1.06fr .82fr;gap:3px;padding-inline:4px}
+ .gain.tabletop .stage-head:has(.table-revision) select{font-size:10.5px;padding-inline:0}
+ .gain.tabletop .kori-jump,.gain.tabletop .piper-push{font-size:10px;right:6px;padding:5px 7px}
+}
+
+.gain-sensor[aria-expanded=false] :is(.gain-raw,.gain-unscaled,.gain-policy,.gain-numbers){display:none}
+.gain.tabletop .viewport .gain-sensor[aria-expanded=true]:not([hidden]){
+  background:#19211e;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 3px;align-items:center;
+  width:min(96%,calc(var(--stage)*2.42 - 175px));
+}
+.gain.tabletop .gain-sensor[aria-expanded=true] .gain-when{grid-column:1/-1;grid-row:1}
+.gain-sensor .gain-raw{grid-column:1;grid-row:2}
+.gain-sensor .gain-numbers{grid-column:1/-1;color:#fdbe94}
+.gain-sensor .gain-policy{color:#fdbe94}
+.gain .viewport:has(.gain-sensor[aria-expanded=true]) :is(.kori-jump,.piper-push){visibility:hidden}
+@container editor (max-width:360px){
+ .gain .watch output{white-space:normal;overflow-wrap:anywhere;font-size:10.5px;line-height:1.15}
+}

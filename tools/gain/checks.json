@@ -1,0 +1,201 @@
+{
+  "chrome": "159.0.8154.113",
+  "physics": "MuJoCo 4.2.0 WASM",
+  "renderer": "WebGL 2, SwiftShader",
+  "test": "First 100 held-out seeds per task, both original and final policies, manifest order",
+  "program": "https://github.com/HHFBM/jepa-hl/tree/090defc19af493f9e28f71e0b68d6b7ea2cd863d",
+  "reference": "Frozen author logs from native MuJoCo 3.3.7. A matching verdict does not imply matching poses.",
+  "paired": {
+    "seed": {
+      "all": {
+        "count": 500,
+        "browser_pass": 286,
+        "published_pass": 287,
+        "same_verdict": 499,
+        "same_commands_count": 499,
+        "same_camera_schedule": 500,
+        "browser_only_success": 0,
+        "published_only_success": 1
+      },
+      "unit": {
+        "count": 100,
+        "browser_pass": 100,
+        "published_pass": 100,
+        "same_verdict": 100,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 0
+      },
+      "changed": {
+        "count": 400,
+        "browser_pass": 186,
+        "published_pass": 187,
+        "same_verdict": 399,
+        "same_commands_count": 399,
+        "same_camera_schedule": 400,
+        "browser_only_success": 0,
+        "published_only_success": 1
+      },
+      "jepa": {
+        "count": 100,
+        "browser_pass": 31,
+        "published_pass": 31,
+        "same_verdict": 100,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 0
+      },
+      "push": {
+        "count": 100,
+        "browser_pass": 31,
+        "published_pass": 31,
+        "same_verdict": 100,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 0
+      },
+      "pen": {
+        "count": 100,
+        "browser_pass": 91,
+        "published_pass": 92,
+        "same_verdict": 99,
+        "same_commands_count": 99,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 1
+      },
+      "cube": {
+        "count": 100,
+        "browser_pass": 63,
+        "published_pass": 63,
+        "same_verdict": 100,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 0
+      },
+      "airpods": {
+        "count": 100,
+        "browser_pass": 70,
+        "published_pass": 70,
+        "same_verdict": 100,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 0
+      },
+      "different_verdicts": {
+        "jepa": [],
+        "push": [],
+        "pen": [
+          92
+        ],
+        "cube": [],
+        "airpods": []
+      }
+    },
+    "final": {
+      "all": {
+        "count": 500,
+        "browser_pass": 492,
+        "published_pass": 500,
+        "same_verdict": 492,
+        "same_commands_count": 500,
+        "same_camera_schedule": 500,
+        "browser_only_success": 0,
+        "published_only_success": 8
+      },
+      "unit": {
+        "count": 100,
+        "browser_pass": 100,
+        "published_pass": 100,
+        "same_verdict": 100,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 0
+      },
+      "changed": {
+        "count": 400,
+        "browser_pass": 392,
+        "published_pass": 400,
+        "same_verdict": 392,
+        "same_commands_count": 400,
+        "same_camera_schedule": 400,
+        "browser_only_success": 0,
+        "published_only_success": 8
+      },
+      "jepa": {
+        "count": 100,
+        "browser_pass": 95,
+        "published_pass": 100,
+        "same_verdict": 95,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 5
+      },
+      "push": {
+        "count": 100,
+        "browser_pass": 97,
+        "published_pass": 100,
+        "same_verdict": 97,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 3
+      },
+      "pen": {
+        "count": 100,
+        "browser_pass": 100,
+        "published_pass": 100,
+        "same_verdict": 100,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 0
+      },
+      "cube": {
+        "count": 100,
+        "browser_pass": 100,
+        "published_pass": 100,
+        "same_verdict": 100,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 0
+      },
+      "airpods": {
+        "count": 100,
+        "browser_pass": 100,
+        "published_pass": 100,
+        "same_verdict": 100,
+        "same_commands_count": 100,
+        "same_camera_schedule": 100,
+        "browser_only_success": 0,
+        "published_only_success": 0
+      },
+      "different_verdicts": {
+        "jepa": [
+          23,
+          39,
+          50,
+          77,
+          78
+        ],
+        "push": [
+          23,
+          39,
+          94
+        ],
+        "pen": [],
+        "cube": [],
+        "airpods": []
+      }
+    }
+  },
+  "paired_csv_sha256": "d3e54917207239f520ea871b5cdeeea71aec97a1ead4aa3990b8ce6ccecc02ea"
+}

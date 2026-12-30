@@ -61,6 +61,16 @@ export class Runner {
     if(this.done)return;
     const slow=mode==='trace',t=seconds*(slow?1:Number(mode));
     this.elapsed+=t;
+    if(!slow&&this.task.paceByEvent){
+      // A command may hold for one or many solver steps. Only advance
+      // through completed calls, preserving sensor and decision stops.
+      for(let i=0;i<512&&!this.done&&this.elapsed>=this.hold;i++){
+        this.elapsed-=this.hold;
+        this.hold=0;
+        this.next();
+      }
+      return;
+    }
     const intro=this.task.lineDelay?.();
     if(slow||intro||this.dt>=.18){
       const delay=slow?.52:(intro||this.dt/this.task.lines.length);

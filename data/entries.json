@@ -217,6 +217,45 @@
     }
   },
   {
+    "id": "nero",
+    "category": "control",
+    "name": [
+      "GraspByCode · NERO",
+      "GraspByCode · NERO 桌面清理"
+    ],
+    "author": "YusenTheBot",
+    "year": 2026,
+    "summary": [
+      "A wrist camera measures depth twice. If a part moves while the arm approaches, the program can abandon the grip and scan again.",
+      "机械臂接近前后各拍一次腕部深度图。物体若被撞开，程序可以放弃这次夹取，退回重新扫描。"
+    ],
+    "detail": [
+      "The simulation runs the released 14,098 B Python controller with calibrated arm geometry, noisy depth and joint positions. It clusters depth points, solves inverse kinematics and checks the scene again before closing. The evaluator tracks contact on both pads and the final position of each object. The earlier hardware system uses a separate, larger program.",
+      "仿真运行作者发布的 14,098 字节 Python 控制器。程序依据标定几何、带噪深度和关节位置，聚类深度点，求解逆运动学，闭爪前再检查一次场景。评测器跟踪两侧指垫的接触和每件物体的最终位置。早期真机实验另用一套更大的程序。"
+    ],
+    "note": [
+      "Open the wrist view to inspect the point groups. Find replan stops just before the arm retreats.",
+      "点开腕部相机查看深度分组。「定位重规划」会停在手臂撤回之前。"
+    ],
+    "size": "14,098 B",
+    "links": {
+      "Code": "https://github.com/yusenthebot/GraspByCode/blob/87fed3d84505bce26dd6544172fc068b691a1d6f/sim/policy.py",
+      "Readable": "https://github.com/yusenthebot/GraspByCode/blob/87fed3d84505bce26dd6544172fc068b691a1d6f/sim/readable.py",
+      "Study": "https://github.com/yusenthebot/GraspByCode/blob/87fed3d84505bce26dd6544172fc068b691a1d6f/docs/heuristic-learning.md",
+      "Protocol": "https://github.com/yusenthebot/GraspByCode/blob/87fed3d84505bce26dd6544172fc068b691a1d6f/sim/README.md",
+      "Hardware": "https://github.com/yusenthebot/GraspByCode/blob/87fed3d84505bce26dd6544172fc068b691a1d6f/docs/hardware.md",
+      "X": "https://x.com/YusenTheBot/status/2138102343233343809"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/yusenthebot/GraspByCode/blob/87fed3d84505bce26dd6544172fc068b691a1d6f/docs/heuristic-learning.md",
+      "why": [
+        "The author describes using grasp trials to revise geometry, contact and recovery rules.",
+        "作者记录了如何利用抓取试验的反馈修订几何、接触和恢复规则。"
+      ]
+    }
+  },
+  {
     "id": "mnist",
     "category": "recognition",
     "name": [
@@ -1835,6 +1874,40 @@
       "source": "https://x.com/z_code68632/status/2138270706257584404"
     },
     "size": "26,071 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa-hl",
+    "category": "control",
+    "name": [
+      "JEPA-HL · Camera gain",
+      "JEPA-HL · 相机增益"
+    ],
+    "author": "HHFBM",
+    "year": 2026,
+    "summary": [
+      "A push moves the green E by 33 mm. Compare how three Python controllers use head and wrist images to recover under reduced camera gain.",
+      "绿色 E 被推移 33 毫米。在相机增益降低时，对比三个版本的 Python 控制器如何利用俯视及腕部图像恢复排列。"
+    ],
+    "detail": [
+      "Compare three revisions on identical starts. The first revision rescales each color channel. The second lets the arm retry after a wrist-camera warning. The author reports 287 and 500 passes for the original and final controllers on 500 paired trials.",
+      "在同一开局下比较三个版本。第一轮分别归一化三个颜色通道，第二轮允许手臂在腕部相机告警后重试。作者报告，500 组配对试验中初版通过 287 次，终版通过 500 次。"
+    ],
+    "links": {
+      "Code": "https://github.com/HHFBM/jepa-hl/blob/090defc19af493f9e28f71e0b68d6b7ea2cd863d/heldout/policy.py",
+      "Baseline": "https://github.com/HHFBM/jepa-hl/blob/090defc19af493f9e28f71e0b68d6b7ea2cd863d/seed.py",
+      "Protocol": "https://github.com/HHFBM/jepa-hl/blob/090defc19af493f9e28f71e0b68d6b7ea2cd863d/arena.py",
+      "Report": "https://github.com/HHFBM/jepa-hl/blob/090defc19af493f9e28f71e0b68d6b7ea2cd863d/README.md"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The author used two rounds of code revisions after observing failures. Only the task name and RGB images reach the controller. The byte count covers the final Python policy.",
+        "作者观察失败后，进行了两轮源码迭代。策略只接收任务名和 RGB 图像。字节数指终版 Python 策略。"
+      ],
+      "source": "https://github.com/HHFBM/jepa-hl/blob/090defc19af493f9e28f71e0b68d6b7ea2cd863d/README.md"
+    },
+    "size": "4,856 B",
     "topic": "solved-jepa"
   },
   {

@@ -1,5 +1,5 @@
-import {tables} from './tables.js?v=vmas6';
-import {Runner} from './runner.js?v=paths';
+import {tables} from './tables.js?v=nero6';
+import {Runner} from './runner.js?v=nero6';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){
@@ -46,6 +46,8 @@ function frame(extra={}){
     renderState.time=data.time;
     mj.mj_fwdPosition(model,renderState);
   }
+  if(task.renderExtras)task.renderExtras(renderState,extra);
+  if(task.flex)extra.flex=Float32Array.from(renderState.flexvert_xpos);
   const pos=Float32Array.from(task.visual?renderState.xpos:renderState.geom_xpos);
   const rot=Float32Array.from(task.visual?renderState.xmat:renderState.geom_xmat);
   const detail=task.getObservation?{observation:task.getObservation(),phaseTick:task.startTick(),pose:task.poseIndex()}:

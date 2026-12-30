@@ -1,0 +1,334 @@
+{
+  "revision": "87fed3d84505bce26dd6544172fc068b691a1d6f",
+  "policy_sha256": "4bdbc9e1ce235ea569d1a0a88a63c5fd796094741d9a9e261bcc1717832b210f",
+  "author_live_archive": "089006c4f3dd977e9db7b4ca42ea8ffa62f340e5ba98b56393e95d58aee1cebc",
+  "depth": {
+    "pixels": 518400,
+    "object_pixels": 2888,
+    "wrong_ids": 0,
+    "object_max_mm": 0.063777,
+    "over_0_3_mm": 1,
+    "median_mm": 0.0024438
+  },
+  "scenes": {
+    "impact": {
+      "seed": 12,
+      "total": 4,
+      "noise_m": 0.0003,
+      "native": {
+        "seconds": 45.36,
+        "first": 4,
+        "carried": 4,
+        "inside": 4,
+        "closures": 4,
+        "replans": 1,
+        "two_pad_samples": 10766,
+        "all_samples": 10766
+      },
+      "browser": {
+        "seconds": 45.36,
+        "first": 4,
+        "carried": 4,
+        "inside": 4,
+        "closures": 4,
+        "replans": 1,
+        "two_pad_samples": 10766,
+        "all_samples": 10766
+      },
+      "native_replay_max_abs_error": 0.0,
+      "same_closure_order": true,
+      "object_verdict_differences": [],
+      "native_states_sha256": "fdb5e0c7a2d44606431ba034eb6f976ee910ad7cd0cab081260ca711d020b92e"
+    },
+    "test": {
+      "seed": 42,
+      "total": 5,
+      "noise_m": 0.000982,
+      "native": {
+        "seconds": 51.76,
+        "first": 5,
+        "carried": 5,
+        "inside": 5,
+        "closures": 5,
+        "replans": 0,
+        "two_pad_samples": 14495,
+        "all_samples": 14495
+      },
+      "browser": {
+        "seconds": 51.76,
+        "first": 5,
+        "carried": 5,
+        "inside": 5,
+        "closures": 5,
+        "replans": 0,
+        "two_pad_samples": 14495,
+        "all_samples": 14495
+      },
+      "native_replay_max_abs_error": 0.0,
+      "same_closure_order": true,
+      "object_verdict_differences": [],
+      "native_states_sha256": "16f09f24f93b4fcbff1e97f2417bb6bc272f1450ff4d740d9d04149b3680183c"
+    },
+    "difficult": {
+      "seed": 12,
+      "total": 7,
+      "noise_m": 0.0003,
+      "native": {
+        "seconds": 66.74,
+        "first": 7,
+        "carried": 7,
+        "inside": 7,
+        "closures": 7,
+        "replans": 0,
+        "two_pad_samples": 17970,
+        "all_samples": 17970
+      },
+      "browser": {
+        "seconds": 66.74,
+        "first": 7,
+        "carried": 7,
+        "inside": 7,
+        "closures": 7,
+        "replans": 0,
+        "two_pad_samples": 17970,
+        "all_samples": 17970
+      },
+      "native_replay_max_abs_error": 0.0,
+      "same_closure_order": true,
+      "object_verdict_differences": [],
+      "native_states_sha256": "afba537d75eaa9f12558abbe74b6e858f4d83c783ba9d09bb9fb6b9a5fcd8eb3"
+    },
+    "stream": {
+      "seed": 12,
+      "total": 12,
+      "noise_m": 0.0003,
+      "native": {
+        "seconds": 115.14,
+        "first": 12,
+        "carried": 12,
+        "inside": 12,
+        "closures": 12,
+        "replans": 0,
+        "two_pad_samples": 33948,
+        "all_samples": 33948
+      },
+      "browser": {
+        "seconds": 115.14,
+        "first": 12,
+        "carried": 12,
+        "inside": 12,
+        "closures": 12,
+        "replans": 0,
+        "two_pad_samples": 33948,
+        "all_samples": 33948
+      },
+      "native_replay_max_abs_error": 0.0,
+      "same_closure_order": true,
+      "object_verdict_differences": [],
+      "native_states_sha256": "e021cd14654ae4c44e4984c47bcb50a50805ac201b55a255546c64693d225451"
+    },
+    "live": {
+      "seed": 12,
+      "total": 8,
+      "noise_m": 0.0003,
+      "native": {
+        "seconds": 78.64,
+        "first": 8,
+        "carried": 8,
+        "inside": 8,
+        "closures": 8,
+        "replans": 0,
+        "two_pad_samples": 22368,
+        "all_samples": 22368
+      },
+      "browser": {
+        "seconds": 78.6,
+        "first": 8,
+        "carried": 8,
+        "inside": 8,
+        "closures": 8,
+        "replans": 0,
+        "two_pad_samples": 22339,
+        "all_samples": 22343
+      },
+      "native_replay_max_abs_error": 0.0,
+      "same_closure_order": true,
+      "object_verdict_differences": [],
+      "native_states_sha256": "e2dabe98d24e1279ac4b3687f1542c70dab57cb0d830af2b8fa13fd962218eb3"
+    },
+    "desk": {
+      "seed": 12,
+      "total": 8,
+      "noise_m": 0.0003,
+      "native": {
+        "seconds": 79.44,
+        "first": 8,
+        "carried": 8,
+        "inside": 8,
+        "closures": 8,
+        "replans": 0,
+        "two_pad_samples": 22961,
+        "all_samples": 22961
+      },
+      "browser": {
+        "seconds": 77.68,
+        "first": 7,
+        "carried": 7,
+        "inside": 7,
+        "closures": 8,
+        "replans": 0,
+        "two_pad_samples": 21469,
+        "all_samples": 21469
+      },
+      "native_replay_max_abs_error": 0.0,
+      "same_closure_order": true,
+      "object_verdict_differences": [
+        [
+          "Punnet",
+          "inside",
+          true,
+          false
+        ],
+        [
+          "Punnet",
+          "first",
+          true,
+          false
+        ],
+        [
+          "Punnet",
+          "delivered",
+          true,
+          false
+        ]
+      ],
+      "native_states_sha256": "8791dbbd8d2bebc95a7181c67b294aefec4160c22154d7daf552196084ae13db",
+      "differences": {
+        "Punnet": {
+          "native": {
+            "inside": true,
+            "clearance_mm": -0.0123,
+            "drift_mm": 0.3245,
+            "sweeps": 0,
+            "attempts": 1,
+            "first": true,
+            "delivered": true
+          },
+          "browser": {
+            "name": "Punnet",
+            "clearance_mm": -22.2207,
+            "inside": false,
+            "drift_mm": 0.0085,
+            "stable": true,
+            "tries": 1,
+            "first": false,
+            "delivered": false
+          },
+          "native_attempts": [
+            {
+              "name": "Punnet",
+              "rule": "lip",
+              "s": 9.475,
+              "closure": 13.482,
+              "release": 16.819,
+              "attempt": 1,
+              "success": true,
+              "supported": true,
+              "bilateral_samples": 3337,
+              "carry_samples": 3337,
+              "max_gap_ms": 0.0,
+              "min_N": 3.7516,
+              "max_N": 6.7345,
+              "lift_mm": 170.97,
+              "release_xyz_mm": [
+                -439.17,
+                314.27,
+                189.51
+              ],
+              "over_opening": true,
+              "other_contacts": []
+            }
+          ],
+          "browser_attempts": [
+            {
+              "name": "Punnet",
+              "rule": "lip",
+              "success": false,
+              "closure": 13.482000000000001,
+              "release": 16.819,
+              "supported": true,
+              "bilateral_samples": 3337,
+              "carry_samples": 3337,
+              "max_gap_ms": 0,
+              "lift_mm": 170.97,
+              "release_xyz_mm": [
+                -439.17,
+                314.27,
+                189.51
+              ],
+              "over_opening": true
+            }
+          ]
+        }
+      }
+    },
+    "tight": {
+      "seed": 12,
+      "total": 8,
+      "noise_m": 0.0003,
+      "native": {
+        "seconds": 84.86,
+        "first": 8,
+        "carried": 8,
+        "inside": 8,
+        "closures": 8,
+        "replans": 0,
+        "two_pad_samples": 22793,
+        "all_samples": 22793
+      },
+      "browser": {
+        "seconds": 83,
+        "first": 8,
+        "carried": 8,
+        "inside": 8,
+        "closures": 8,
+        "replans": 0,
+        "two_pad_samples": 21201,
+        "all_samples": 21201
+      },
+      "native_replay_max_abs_error": 0.0,
+      "same_closure_order": true,
+      "object_verdict_differences": [],
+      "native_states_sha256": "427e02a5f32ff459d9b43d825e0e8533cf16d0fd66fb4707265ff7965d591558"
+    },
+    "dev": {
+      "seed": 42,
+      "total": 5,
+      "noise_m": 0.000982,
+      "native": {
+        "seconds": 49.72,
+        "first": 5,
+        "carried": 5,
+        "inside": 5,
+        "closures": 5,
+        "replans": 0,
+        "two_pad_samples": 12742,
+        "all_samples": 12742
+      },
+      "browser": {
+        "seconds": 49.72,
+        "first": 5,
+        "carried": 5,
+        "inside": 5,
+        "closures": 5,
+        "replans": 0,
+        "two_pad_samples": 12742,
+        "all_samples": 12742
+      },
+      "native_replay_max_abs_error": 0.0,
+      "same_closure_order": true,
+      "object_verdict_differences": [],
+      "native_states_sha256": "abd41ac70f55e01fbf4eec06eb6188ccb0fd05dde9f01924246c95f399efad44"
+    }
+  }
+}

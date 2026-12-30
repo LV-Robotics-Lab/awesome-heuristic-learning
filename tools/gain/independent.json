@@ -1,0 +1,705 @@
+{
+  "host": "Darwin arm64",
+  "python": "3.12.15",
+  "numpy": "1.26.4",
+  "mujoco": "3.3.7",
+  "runs": [
+    {
+      "case": "airpods-final-1-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "airpods-final-1-heldout",
+        "stopped_for_velocity": false,
+        "shots": 1,
+        "targets": 297,
+        "values": 4752,
+        "max_absolute": 4.440892098500626e-16
+      },
+      "independent": {
+        "native": {
+          "steps": 297,
+          "passed": true,
+          "photos": 1,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 5.9666005524561045
+        },
+        "browser": {
+          "steps": 297,
+          "passed": true,
+          "photos": 1,
+          "jump_mm": 0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 6.2779588984590236
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 0.00022570166630146948,
+        "first_head_RGB": {
+          "mean_abs": 1.1082798032407408,
+          "within_2_fraction": 0.8507392939814815,
+          "within_10_fraction": 0.9994246720679012,
+          "peak": 108
+        }
+      }
+    },
+    {
+      "case": "cube-final-1-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "cube-final-1-heldout",
+        "stopped_for_velocity": false,
+        "shots": 1,
+        "targets": 184,
+        "values": 2944,
+        "max_absolute": 1.3322676295501878e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 184,
+          "passed": true,
+          "photos": 1,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 4.118243169768341
+        },
+        "browser": {
+          "steps": 184,
+          "passed": true,
+          "photos": 1,
+          "jump_mm": 0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 4.1181279283100585
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 0.0,
+        "first_head_RGB": {
+          "mean_abs": 0.5762610918209876,
+          "within_2_fraction": 0.9359804205246913,
+          "within_10_fraction": 0.9915248842592592,
+          "peak": 120
+        }
+      }
+    },
+    {
+      "case": "jepa-final-1-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "jepa-final-1-heldout",
+        "stopped_for_velocity": false,
+        "shots": 5,
+        "targets": 468,
+        "values": 7488,
+        "max_absolute": 3.3306690738754696e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 468,
+          "passed": true,
+          "photos": 5,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 1.9864371979263515
+        },
+        "browser": {
+          "steps": 468,
+          "passed": true,
+          "photos": 5,
+          "jump_mm": 0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 1.9874474312722679
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 2.9616686819663967e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.41758246527777776,
+          "within_2_fraction": 0.9581922743055555,
+          "within_10_fraction": 0.9984787326388889,
+          "peak": 185
+        }
+      }
+    },
+    {
+      "case": "jepa-final-23-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "jepa-final-23-heldout",
+        "stopped_for_velocity": false,
+        "shots": 5,
+        "targets": 468,
+        "values": 7488,
+        "max_absolute": 5.773159728050814e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 468,
+          "passed": true,
+          "photos": 5,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 5.90363641602942
+        },
+        "browser": {
+          "steps": 468,
+          "passed": false,
+          "photos": 5,
+          "jump_mm": 0,
+          "last_ten": 0,
+          "error": "",
+          "peak": 29.73611389567012
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 2.742082541457904e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.31623697916666665,
+          "within_2_fraction": 0.9678634982638888,
+          "within_10_fraction": 0.9985687934027778,
+          "peak": 96
+        }
+      }
+    },
+    {
+      "case": "jepa-final-39-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "jepa-final-39-heldout",
+        "stopped_for_velocity": false,
+        "shots": 5,
+        "targets": 468,
+        "values": 7488,
+        "max_absolute": 3.1086244689504383e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 468,
+          "passed": true,
+          "photos": 5,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 16.413363129042338
+        },
+        "browser": {
+          "steps": 468,
+          "passed": false,
+          "photos": 5,
+          "jump_mm": 0,
+          "last_ten": 0,
+          "error": "",
+          "peak": 13.662837989282062
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 2.7559298229410824e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.3581130642361111,
+          "within_2_fraction": 0.9630577256944445,
+          "within_10_fraction": 0.998681640625,
+          "peak": 108
+        }
+      }
+    },
+    {
+      "case": "jepa-final-50-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "jepa-final-50-heldout",
+        "stopped_for_velocity": false,
+        "shots": 5,
+        "targets": 468,
+        "values": 7488,
+        "max_absolute": 2.4424906541753444e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 468,
+          "passed": true,
+          "photos": 5,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 14.418187060782042
+        },
+        "browser": {
+          "steps": 468,
+          "passed": false,
+          "photos": 5,
+          "jump_mm": 0,
+          "last_ten": 0,
+          "error": "",
+          "peak": 22.004728963961675
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 3.0391546158777662e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.25748914930555555,
+          "within_2_fraction": 0.9784884982638888,
+          "within_10_fraction": 0.9987348090277778,
+          "peak": 114
+        }
+      }
+    },
+    {
+      "case": "jepa-final-77-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "jepa-final-77-heldout",
+        "stopped_for_velocity": false,
+        "shots": 5,
+        "targets": 468,
+        "values": 7488,
+        "max_absolute": 7.327471962526033e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 468,
+          "passed": true,
+          "photos": 5,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 5.932519560757809
+        },
+        "browser": {
+          "steps": 468,
+          "passed": false,
+          "photos": 5,
+          "jump_mm": 0,
+          "last_ten": 0,
+          "error": "",
+          "peak": 14.846159181483838
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 3.0370132500425622e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.3393608940972222,
+          "within_2_fraction": 0.9661555989583334,
+          "within_10_fraction": 0.9984733072916666,
+          "peak": 121
+        }
+      }
+    },
+    {
+      "case": "jepa-final-78-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "jepa-final-78-heldout",
+        "stopped_for_velocity": false,
+        "shots": 5,
+        "targets": 468,
+        "values": 7488,
+        "max_absolute": 4.6629367034256575e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 468,
+          "passed": true,
+          "photos": 5,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 17.0256381530232
+        },
+        "browser": {
+          "steps": 468,
+          "passed": false,
+          "photos": 5,
+          "jump_mm": 0,
+          "last_ten": 0,
+          "error": "",
+          "peak": 14.117833931164428
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 3.071788848000347e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.2999826388888889,
+          "within_2_fraction": 0.9726920572916666,
+          "within_10_fraction": 0.9986577690972223,
+          "peak": 91
+        }
+      }
+    },
+    {
+      "case": "pen-final-1-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "pen-final-1-heldout",
+        "stopped_for_velocity": false,
+        "shots": 1,
+        "targets": 520,
+        "values": 8320,
+        "max_absolute": 8.881784197001252e-16
+      },
+      "independent": {
+        "native": {
+          "steps": 520,
+          "passed": true,
+          "photos": 1,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 3.693222687788285
+        },
+        "browser": {
+          "steps": 520,
+          "passed": true,
+          "photos": 1,
+          "jump_mm": 0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 1.578057420068905
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 5.766269781852171e-06,
+        "first_head_RGB": {
+          "mean_abs": 0.44825303819444445,
+          "within_2_fraction": 0.9518565538194445,
+          "within_10_fraction": 0.9962217881944444,
+          "peak": 111
+        }
+      }
+    },
+    {
+      "case": "pen-seed-92-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "pen-seed-92-heldout",
+        "stopped_for_velocity": true,
+        "shots": 1,
+        "targets": 300,
+        "values": 4800,
+        "max_absolute": 4.440892098500626e-16
+      },
+      "independent": {
+        "native": {
+          "steps": 520,
+          "passed": true,
+          "photos": 1,
+          "jump_mm": 0.0,
+          "last_ten": 10,
+          "error": "",
+          "peak": 2.170162385871765
+        },
+        "browser": {
+          "steps": 300,
+          "passed": false,
+          "photos": 1,
+          "jump_mm": 0,
+          "last_ten": 0,
+          "error": "ValueError velocity/state",
+          "peak": 64.42463573758619
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 5.766269782093297e-06,
+        "first_head_RGB": {
+          "mean_abs": 0.2973220486111111,
+          "within_2_fraction": 0.9688519965277778,
+          "within_10_fraction": 0.9972873263888888,
+          "peak": 89
+        }
+      }
+    },
+    {
+      "case": "push-final-2-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "push-final-2-heldout",
+        "stopped_for_velocity": false,
+        "shots": 7,
+        "targets": 510,
+        "values": 8160,
+        "max_absolute": 7.771561172376096e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 510,
+          "passed": true,
+          "photos": 7,
+          "jump_mm": 33.31534964675349,
+          "last_ten": 10,
+          "error": "",
+          "peak": 2.2184388318269184
+        },
+        "browser": {
+          "steps": 510,
+          "passed": true,
+          "photos": 7,
+          "jump_mm": 33.33093854751865,
+          "last_ten": 10,
+          "error": "",
+          "peak": 2.2186923079747576
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 3.077219781274308e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.29000868055555556,
+          "within_2_fraction": 0.9757541232638889,
+          "within_10_fraction": 0.9986349826388888,
+          "peak": 85
+        }
+      }
+    },
+    {
+      "case": "push-final-23-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "push-final-23-heldout",
+        "stopped_for_velocity": false,
+        "shots": 7,
+        "targets": 510,
+        "values": 8160,
+        "max_absolute": 5.773159728050814e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 510,
+          "passed": true,
+          "photos": 7,
+          "jump_mm": 29.81267930756066,
+          "last_ten": 10,
+          "error": "",
+          "peak": 5.903636415990055
+        },
+        "browser": {
+          "steps": 510,
+          "passed": false,
+          "photos": 7,
+          "jump_mm": 29.835052413828922,
+          "last_ten": 0,
+          "error": "",
+          "peak": 29.736113895440337
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 2.742082541457904e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.31623697916666665,
+          "within_2_fraction": 0.9678634982638888,
+          "within_10_fraction": 0.9985687934027778,
+          "peak": 96
+        }
+      }
+    },
+    {
+      "case": "push-final-39-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "push-final-39-heldout",
+        "stopped_for_velocity": false,
+        "shots": 7,
+        "targets": 510,
+        "values": 8160,
+        "max_absolute": 3.1086244689504383e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 510,
+          "passed": true,
+          "photos": 7,
+          "jump_mm": 25.19306272618636,
+          "last_ten": 10,
+          "error": "",
+          "peak": 16.413363129042338
+        },
+        "browser": {
+          "steps": 510,
+          "passed": false,
+          "photos": 7,
+          "jump_mm": 25.2171503877932,
+          "last_ten": 0,
+          "error": "",
+          "peak": 13.662837989282062
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 2.7559298229410824e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.3581130642361111,
+          "within_2_fraction": 0.9630577256944445,
+          "within_10_fraction": 0.998681640625,
+          "peak": 108
+        }
+      }
+    },
+    {
+      "case": "push-final-94-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "push-final-94-heldout",
+        "stopped_for_velocity": false,
+        "shots": 7,
+        "targets": 510,
+        "values": 8160,
+        "max_absolute": 5.88418203051333e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 510,
+          "passed": true,
+          "photos": 7,
+          "jump_mm": 29.54675911343258,
+          "last_ten": 10,
+          "error": "",
+          "peak": 12.309718962320801
+        },
+        "browser": {
+          "steps": 510,
+          "passed": false,
+          "photos": 7,
+          "jump_mm": 29.519238509530418,
+          "last_ten": 0,
+          "error": "",
+          "peak": 28.3033539389221
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 3.036330179936477e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.2265646701388889,
+          "within_2_fraction": 0.9850911458333333,
+          "within_10_fraction": 0.99859375,
+          "peak": 99
+        }
+      }
+    },
+    {
+      "case": "push-seed-2-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "push-seed-2-heldout",
+        "stopped_for_velocity": false,
+        "shots": 9,
+        "targets": 477,
+        "values": 7632,
+        "max_absolute": 2.220446049250313e-16
+      },
+      "independent": {
+        "native": {
+          "steps": 477,
+          "passed": false,
+          "photos": 9,
+          "jump_mm": 33.31534964617491,
+          "last_ten": 0,
+          "error": "",
+          "peak": 3.497302312624215
+        },
+        "browser": {
+          "steps": 477,
+          "passed": false,
+          "photos": 9,
+          "jump_mm": 33.33093898908913,
+          "last_ten": 0,
+          "error": "",
+          "peak": 3.497302312679176
+        },
+        "native_matches_published_verdict": true,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 3.077219781274308e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.29000868055555556,
+          "within_2_fraction": 0.9757541232638889,
+          "within_10_fraction": 0.9986349826388888,
+          "peak": 85
+        }
+      }
+    },
+    {
+      "case": "push-seed-2-unit",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "push-seed-2-unit",
+        "stopped_for_velocity": false,
+        "shots": 7,
+        "targets": 510,
+        "values": 8160,
+        "max_absolute": 2.220446049250313e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 510,
+          "passed": true,
+          "photos": 7,
+          "jump_mm": 33.315349646395504,
+          "last_ten": 10,
+          "error": "",
+          "peak": 2.196291099750254
+        },
+        "browser": {
+          "steps": 510,
+          "passed": true,
+          "photos": 7,
+          "jump_mm": 33.33093857036255,
+          "last_ten": 10,
+          "error": "",
+          "peak": 2.197394769405501
+        },
+        "native_matches_published_verdict": null,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 3.077219781274308e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.4202571614583333,
+          "within_2_fraction": 0.9581532118055556,
+          "within_10_fraction": 0.9984440104166666,
+          "peak": 126
+        }
+      }
+    },
+    {
+      "case": "push-w-2-heldout",
+      "chrome": "159.0.8154.113",
+      "same_RGB": {
+        "case": "push-w-2-heldout",
+        "stopped_for_velocity": false,
+        "shots": 7,
+        "targets": 510,
+        "values": 8160,
+        "max_absolute": 7.771561172376096e-15
+      },
+      "independent": {
+        "native": {
+          "steps": 510,
+          "passed": true,
+          "photos": 7,
+          "jump_mm": 33.31534964675349,
+          "last_ten": 10,
+          "error": "",
+          "peak": 2.2184388318269184
+        },
+        "browser": {
+          "steps": 510,
+          "passed": true,
+          "photos": 7,
+          "jump_mm": 33.33093854751865,
+          "last_ten": 10,
+          "error": "",
+          "peak": 2.2186923079747576
+        },
+        "native_matches_published_verdict": null,
+        "native_matches_browser_camera_schedule": true,
+        "settled_qpos_max_absolute": 3.077219781274308e-05,
+        "first_head_RGB": {
+          "mean_abs": 0.29000868055555556,
+          "within_2_fraction": 0.9757541232638889,
+          "within_10_fraction": 0.9986349826388888,
+          "peak": 85
+        }
+      }
+    }
+  ]
+}

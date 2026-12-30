@@ -1716,5 +1716,32 @@
       "url": "https://github.com/jiayaoqijia/jepa-rgb/releases/download/v3.0.0/recovery.mp4",
       "source": "https://github.com/jiayaoqijia/jepa-rgb/releases/tag/v3.0.0"
     }
+  ],
+  "nero": [
+    {
+      "label": [
+        "Simulation · 8 objects",
+        "仿真 · 8 件"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/yusenthebot/GraspByCode/87fed3d84505bce26dd6544172fc068b691a1d6f/docs/demo/one-take.mp4",
+      "source": "https://github.com/yusenthebot/GraspByCode/blob/87fed3d84505bce26dd6544172fc068b691a1d6f/docs/demo/one-take.mp4"
+    },
+    {
+      "label": [
+        "Hardware",
+        "真机"
+      ],
+      "kind": "x",
+      "source": "https://x.com/YusenTheBot/status/2125513194894750028"
+    },
+    {
+      "label": [
+        "Development",
+        "开发记录"
+      ],
+      "kind": "x",
+      "source": "https://x.com/YusenTheBot/status/2138102343233343809"
+    }
   ]
 }

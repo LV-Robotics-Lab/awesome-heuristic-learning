@@ -28,6 +28,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The browser runs the Python controllers with NumPy and a 2D implementation of this scenario. Scoring stops at first contact with the goal. Swapping mass on the same start is a separate local test. Its 1,024 trajectories also matched native VMAS.',
       '浏览器用 NumPy 运行 Python 策略，按此场景的二维物理方程推进。箱子首次接触目标即停止计分。保持开局不变、交换箱重是额外的本地对照，另 1,024 条轨迹也与原生 VMAS 一致。'),
     'transport/README.md','transport/results.csv');
+  if(id==='nero')return row('NERO · MuJoCo 4.2.0',
+    t('The 14,098 B program sees noisy depth and joint positions. It checks the proposed grip from a second viewpoint and abandons it if the point clouds differ by more than 16 mm. The object names and contact forces belong only to the evaluator.',
+      '14,098 字节的程序读取带噪深度和关节位置。抓取前变换视点再测一次，点云偏差超过 16 毫米就撤回。物体名称和接触力只对评测器可见。'),
+    t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
+      '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
+    'nero/README.md','nero/verification.json');
   if(id==='kori-fetch')return row('Fetch · Slide, Push & Pick',
     t('The native Python runs match all 1,664 published trials. Chrome agrees on 1,662 final outcomes. Within the browser, all 83,200 actions match the unmodified controller on identical input.',
       '原生 Python 复现与作者的 1,664 次记录全部相符。浏览器有 1,662 次末步判定一致。同一浏览器观测下，83,200 个动作与未改动的控制器完全一致。'),
@@ -46,6 +52,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The hand reads simulator state. The pass condition is measured at step 200. Continuous values can drift, with a maximum absolute difference below 0.00076 in the hammer return.',
       '灵巧手直接读取仿真器状态，按第 200 步判定成功。连续数值会有偏差，钉锤任务的回报总和最大绝对误差小于 0.00076。'),
     'adroit/README.md','adroit/results.csv');
+  if(id==='jepa-hl')return row('JEPA-HL · PiPER RGB',
+    t('The author reports 287 original and 500 final passes on the same 500 trials. Both passed all 100 with unchanged RGB gain.',
+      '作者报告，在同一组 500 局上，初版通过 287 局，终版通过 500 局。增益未变的 100 局两者全部通过。'),
+    t('Chrome passed 286 and 492 on those starts. The requested cameras and timing matched all 1,000 logs. WebGL and MuJoCo 4.2 can differ from native rendering and physics in 3.3.7.',
+      'Chrome 在相同开局上分别通过 286 局和 492 局。1,000 局的相机调用和时机均与原日志相符。WebGL 和 MuJoCo 4.2 的图像与物理过程可能与原生 3.3.7 不同。'),
+    'gain/README.md','gain/checks.json');
   if(id==='kori-five')return row('11M-ACT · PiPER',
     t('In native MuJoCo all 2,460 trial verdicts matched the study. Replaying clean commands failed on all 24 paired starts. Pose feedback recovered all 24.',
       '在原生 MuJoCo 中，2,460 次测试的成败判定全部与作者一致。24 组双推实验中，重放原指令全部失败，读取位姿后全部恢复。'),

@@ -4,23 +4,25 @@ import {sensorOptions,sensorControls} from './cheng/controls.js';
 import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
 import {settings as adroitOptions,controls as adroitControls} from './adroit/controls.js';
 import {settings as transportOptions,controls as transportControls} from './transport/controls.js';
+import {settings as neroOptions,controls as neroControls} from './nero/controls.js';
 import {settings as fetchOptions,controls as fetchControls} from './fetch/controls.js';
+import {settings as gainOptions,controls as gainControls} from './gain/controls.js';
 import {settings as koriOptions,controls as koriControls} from './kori/controls.js';
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js';
-import {attachChecks} from './checks.js?v=vmas6';
+import {attachChecks} from './checks.js?v=nero6';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=vmas6';
+import {tables,visibleTables,tableParams} from './tables.js?v=nero6';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=vmas6';
+import {sceneMenu} from './envpool/controls.js?v=nero6';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=paths';
-import {tracePanel} from './trace-panel.js?v=vmas6';
-import {annotations} from './inspect.js?v=vmas6';
+import {Runner} from './runner.js?v=nero6';
+import {tracePanel} from './trace-panel.js?v=nero6';
+import {annotations} from './inspect.js?v=nero6';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -75,7 +77,9 @@ const tableMenus={
   gaofive:[gaoOptions,gaoControls],
   adroit:[adroitOptions,adroitControls],
   transport:[transportOptions,transportControls],
+  nero:[neroOptions,neroControls],
   fetch:[fetchOptions,fetchControls],
+  gain:[gainOptions,gainControls],
   kori:[koriOptions,koriControls],
   demoparty:[yamOptions,yamControls],
   myjepa:[myOptions,myControls],
@@ -273,7 +277,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=vmas6').then(({mount})=>{
+    import('./go63/index.js?v=nero6').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -613,8 +617,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=vmas6');
-      worker=new Worker(new URL('./worker.js?v=vmas6',import.meta.url),{type:'module'});
+      const studio=id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=nero6');
+      worker=new Worker(new URL('./worker.js?v=nero6',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -650,7 +654,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=vmas6');
+      const mod=await import('./'+moduleName+'/index.js?v=nero6');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,

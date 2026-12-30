@@ -1,0 +1,280 @@
+{
+  "mujoco": "3.3.7",
+  "numpy": "1.26.4",
+  "protocol": "Physics-only diagnostic with fixed commands. No policy receives feedback in this test.",
+  "runs": [
+    {
+      "case": "jepa-final-1-heldout",
+      "browser_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 1.9874474329900707,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 1.9864371979263515,
+        "error": ""
+      },
+      "peak_target_gap": 0.005845212599526528
+    },
+    {
+      "case": "jepa-final-23-heldout",
+      "browser_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 5.8889048185837405,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 5.90363641602942,
+        "error": ""
+      },
+      "peak_target_gap": 0.0027938736677399767
+    },
+    {
+      "case": "jepa-final-39-heldout",
+      "browser_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 17.115013280366025,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 16.413363129042338,
+        "error": ""
+      },
+      "peak_target_gap": 0.0032776600500064035
+    },
+    {
+      "case": "jepa-final-50-heldout",
+      "browser_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 13.96310659117389,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 14.418187060782042,
+        "error": ""
+      },
+      "peak_target_gap": 0.005015039524901788
+    },
+    {
+      "case": "jepa-final-77-heldout",
+      "browser_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 6.02384203141943,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 5.932519560757809,
+        "error": ""
+      },
+      "peak_target_gap": 0.004645801767620528
+    },
+    {
+      "case": "jepa-final-78-heldout",
+      "browser_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 16.6176660797695,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 468,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 0.0,
+        "peak": 17.0256381530232,
+        "error": ""
+      },
+      "peak_target_gap": 0.0028776989051930713
+    },
+    {
+      "case": "pen-seed-92-heldout",
+      "browser_commands": {
+        "commands_checked": 300,
+        "velocity_stop": null,
+        "peak": 1.9856483985957394
+      },
+      "native_commands": {
+        "commands_checked": 300,
+        "velocity_stop": null,
+        "peak": 1.985648398595545
+      }
+    },
+    {
+      "case": "push-final-2-heldout",
+      "browser_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 33.31534964675351,
+        "peak": 2.218692312920444,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 33.31534964675349,
+        "peak": 2.2184388318269184,
+        "error": ""
+      },
+      "peak_target_gap": 0.003044229927445574
+    },
+    {
+      "case": "push-final-23-heldout",
+      "browser_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 29.81267930756066,
+        "peak": 5.888904818529897,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 29.81267930756066,
+        "peak": 5.903636415990055,
+        "error": ""
+      },
+      "peak_target_gap": 0.0027938736677399767
+    },
+    {
+      "case": "push-final-39-heldout",
+      "browser_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 25.193062726186422,
+        "peak": 17.115013280366025,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 25.19306272618636,
+        "peak": 16.413363129042338,
+        "error": ""
+      },
+      "peak_target_gap": 0.0032776600500064035
+    },
+    {
+      "case": "push-final-94-heldout",
+      "browser_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 29.54675911343258,
+        "peak": 6.010687695457425,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 29.54675911343258,
+        "peak": 12.309718962320801,
+        "error": ""
+      },
+      "peak_target_gap": 0.00896249000260152
+    },
+    {
+      "case": "push-seed-2-heldout",
+      "browser_commands": {
+        "steps": 477,
+        "score_check": false,
+        "checks": 0,
+        "jump_mm": 33.31534964617491,
+        "peak": 3.497302312624215,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 477,
+        "score_check": false,
+        "checks": 0,
+        "jump_mm": 33.31534964617491,
+        "peak": 3.497302312624215,
+        "error": ""
+      },
+      "peak_target_gap": 2.220446049250313e-16
+    },
+    {
+      "case": "push-seed-2-unit",
+      "browser_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 33.31534964639557,
+        "peak": 2.197394774349654,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 33.315349646395504,
+        "peak": 2.196291099750254,
+        "error": ""
+      },
+      "peak_target_gap": 0.001894191954639135
+    },
+    {
+      "case": "push-w-2-heldout",
+      "browser_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 33.31534964675351,
+        "peak": 2.218692312920444,
+        "error": ""
+      },
+      "native_commands": {
+        "steps": 510,
+        "score_check": true,
+        "checks": 10,
+        "jump_mm": 33.31534964675349,
+        "peak": 2.2184388318269184,
+        "error": ""
+      },
+      "peak_target_gap": 0.003044229927445574
+    }
+  ]
+}
