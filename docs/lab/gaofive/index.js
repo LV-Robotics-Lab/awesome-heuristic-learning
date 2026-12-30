@@ -72,7 +72,7 @@ export async function load({id,zh,signal,options,read=download(signal),runtime})
       const head=tang?s.head:s.pixels;
       const event={number:s.reads,at:s.at,step:s.clock,seed:s.seed,part:s.name,
         delta:s.delta,pressure:s.pressure||0,cancelled:s.cancelled,score:s.result};
-      if(head&&oldHead!==head){event.rgb=head;oldHead=head}
+      if(head&&oldHead!==head){event.rgb=head;oldHead=head;if(!tang)event.corrected=s.corrected}
       if(s.wrist&&oldWrist!==s.wrist){event.wrist=s.wrist;oldWrist=s.wrist}
       if(!s.wrist)oldWrist=null;
       return {five:event};

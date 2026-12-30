@@ -7,7 +7,7 @@ import {sampleTask} from '../../docs/lab/codefield/trace.js';
 let cases=0,operations=0,worst=0;
 for(const {id,tiny} of ladder){
   const model=decode(fs.readFileSync('docs/lab/codefield/original/'+id+'.py','ascii'),id);
-  const rows=JSON.parse(fs.readFileSync('render-qa/'+id+'.json')).queries;
+  const rows=JSON.parse(fs.readFileSync((process.argv[2]||'render-qa')+'/'+id+'.json')).queries;
   const task=sampleTask(model,s=>s),runner=new Runner(task);
   for(const [x,y,z,az,el,...expected] of rows){
     const s=Math.sin(el);
@@ -24,6 +24,12 @@ for(const {id,tiny} of ladder){
     if(!outside){
       assert.equal(ops[2].owner,'tick › P › values');
       assert.equal(ops[2].calls[0].path,'tick › P › values › '+(tiny?'windowAxis':'interpolate'));
+      if(tiny)for(const op of ops.slice(2,5)){
+        assert.ok(op.calls.some(c=>c.path.endsWith('windowAxis › logistic')&&c.n===19));
+      }
+      const effects=ops[5].calls.filter(c=>c.path.endsWith('strongest › effect'));
+      if(task.preferred===null)assert.equal(effects[0].n,model.rank);
+      else assert.equal(effects.length,0);
       if(!tiny)assert.equal(ops.at(-2).calls[0].path,'tick › P › color › light');
     }
     assert.equal(task.result.length,4);

@@ -1,7 +1,8 @@
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Single-instance port of the HumanoidStandup controller in EnvPool 1.4.0.
+import {invoke} from '../calls.js';
 const {max,min}=Math;
-const clip=(x,lo,hi)=>max(lo,min(hi,x)),motor=x=>clip(x,-.4,.4);
+const clip=(x,lo,hi)=>max(lo,min(hi,x)),motor=x=>invoke('motor',()=>clip(x,-.4,.4));
 const fmt=x=>x.toFixed(3),values=a=>Array.from(a,fmt).join(', ');
 const trace=(line,value)=>({line,value});
 export function* stand(d,step,{atan2,asin,sin,cos}=Math){
@@ -9,7 +10,7 @@ export function* stand(d,step,{atan2,asin,sin,cos}=Math){
   yield trace(0,'t = '+t);
   if(t<0){
     const preload=[.095,0,0,0,0,.04,.075,0,0,.04,.075,-.03,0,-.015,.03,0,-.015];
-    d.ctrl.set(preload);
+    invoke('d.ctrl.set',()=>d.ctrl.set(preload));
     yield trace(1,values(preload.slice(0,7)));
     return;
   }
@@ -19,7 +20,7 @@ export function* stand(d,step,{atan2,asin,sin,cos}=Math){
   const up=2*(w*y-x*z),bank=2*(w*x+y*z),incline=2*(x*x+y*y)-1;
   const fx=2*(x*z+w*y),fy=2*(y*z-w*x);
   yield trace(3,values([up,bank,incline]));
-  const ramp=(start,duration)=>clip((t-start)/duration,0,1);
+  const ramp=(start,duration)=>invoke('ramp',()=>clip((t-start)/duration,0,1));
   const blend=ramp(29.886,15.623);
   yield trace(4,fmt(blend));
   let rise;
@@ -30,7 +31,7 @@ export function* stand(d,step,{atan2,asin,sin,cos}=Math){
     const waist=-.082639-1.3308*curl+1.5026*thrust,tilt=atan2(incline,up)+.73*q[1];
     const hip=-2.777+thrust*(5.6009+.24704*tilt-.25428*wy-.046747*(vx*fx+vy*fy));
     rise=[2*(waist-q[1]-.08*dq[1]),-3.1537*q[0]-.14717*dq[0],-2.1025*q[2]-.084098*dq[2]];
-    const set=(j,target,k,b)=>rise[j]=k*(target-q[j]-b*dq[j]);
+    const set=(j,target,k,b)=>invoke('set',()=>rise[j]=k*(target-q[j]-b*dq[j]));
     for(const s of [1,-1]){
       const j=s===1?3:7,i=s===1?11:14;
       const knee=.76079-4.3234*curl+6.425*extend-s*1.1938*bank;
@@ -43,7 +44,7 @@ export function* stand(d,step,{atan2,asin,sin,cos}=Math){
     rise=rise.map(motor);
     yield trace(6,values(rise.slice(0,7)));
     if(blend===0){
-      d.ctrl.set(rise);
+      invoke('d.ctrl.set',()=>d.ctrl.set(rise));
       yield trace(7,values(rise.slice(0,3)));
       return;
     }
@@ -79,7 +80,7 @@ export function* stand(d,step,{atan2,asin,sin,cos}=Math){
   const walk=a.map(motor);
   yield trace(11,values([walk[4],walk[5],walk[8],walk[9]]));
   const u=blend<1?walk.map((v,i)=>(1-blend)*rise[i]+blend*v):walk;
-  d.ctrl.set(u);
+  invoke('d.ctrl.set',()=>d.ctrl.set(u));
   yield trace(12,values(u.slice(0,7)));
 }
 

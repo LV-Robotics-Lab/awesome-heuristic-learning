@@ -173,8 +173,8 @@
         },
         "controls_sha256": "72752fa5824a2847fbccf8a93b4dfbda430b5aa451df0873d96702ec2555f7f2",
         "suspensions": 7091,
-        "tracked_calls": 77457,
-        "python_calls": 3695
+        "tracked_calls": 86615,
+        "python_calls": 12853
       }
     },
     {
@@ -321,8 +321,8 @@
         },
         "controls_sha256": "e40d27acab43f25344279839b7278f17924f575b8ac0dc7b87f0e630ce079082",
         "suspensions": 6591,
-        "tracked_calls": 74787,
-        "python_calls": 1650
+        "tracked_calls": 78941,
+        "python_calls": 5804
       }
     },
     {
@@ -481,8 +481,8 @@
         },
         "controls_sha256": "a7f63b8a2f2df091714d82f4e74d264a22c9402a93771e2c231056ebfda68bfb",
         "suspensions": 7091,
-        "tracked_calls": 77457,
-        "python_calls": 3695
+        "tracked_calls": 86615,
+        "python_calls": 12853
       }
     },
     {
@@ -629,8 +629,8 @@
         },
         "controls_sha256": "8052fda760a22cffb263c8616b5ad48dcc8b5f66d3a79174ed654c0d5afed6eb",
         "suspensions": 6591,
-        "tracked_calls": 74787,
-        "python_calls": 1650
+        "tracked_calls": 78941,
+        "python_calls": 5804
       }
     },
     {
@@ -789,8 +789,8 @@
         },
         "controls_sha256": "cc9181420372851eb706181f7148bdb102dbcad445144e366948cc625902ba6b",
         "suspensions": 7091,
-        "tracked_calls": 77457,
-        "python_calls": 3695
+        "tracked_calls": 86615,
+        "python_calls": 12853
       }
     },
     {
@@ -937,8 +937,8 @@
         },
         "controls_sha256": "cb80052675ab024c452e2a19ad7c4eef7e5c5890836c649fdd9ea9113e056757",
         "suspensions": 6591,
-        "tracked_calls": 74787,
-        "python_calls": 1650
+        "tracked_calls": 78941,
+        "python_calls": 5804
       }
     },
     {
@@ -1041,8 +1041,8 @@
         },
         "controls_sha256": "9f34e9eeef662fbf74f4f8fbec2cfe1bf69d47f0373458de497f615939a96a96",
         "suspensions": 5010,
-        "tracked_calls": 32196,
-        "python_calls": 1312
+        "tracked_calls": 35956,
+        "python_calls": 5072
       }
     },
     {
@@ -1145,8 +1145,8 @@
         },
         "controls_sha256": "d6f900b2e2750ecd18f394416d9c9ad50b69e259abea8892b91bd82b818c5d09",
         "suspensions": 5010,
-        "tracked_calls": 32196,
-        "python_calls": 1312
+        "tracked_calls": 35956,
+        "python_calls": 5072
       }
     },
     {
@@ -1249,8 +1249,8 @@
         },
         "controls_sha256": "e1a23f658993e2bc0b23d9cb069b2385b3b78e4646355124490a0d1eaebaad86",
         "suspensions": 5010,
-        "tracked_calls": 32196,
-        "python_calls": 1312
+        "tracked_calls": 35956,
+        "python_calls": 5072
       }
     },
     {
@@ -1331,8 +1331,8 @@
         },
         "controls_sha256": "8d67d233ce8d579b9090ab7ac7235a3e0775c8ef4806788b8a3cbd8964527020",
         "suspensions": 3227,
-        "tracked_calls": 20732,
-        "python_calls": 829
+        "tracked_calls": 23119,
+        "python_calls": 3216
       }
     },
     {
@@ -1413,8 +1413,8 @@
         },
         "controls_sha256": "959bbba6d886ffc24b1d7574ad981460237d02aeb4e1cbe917a4b3fcfc596b53",
         "suspensions": 3227,
-        "tracked_calls": 20732,
-        "python_calls": 829
+        "tracked_calls": 23119,
+        "python_calls": 3216
       }
     },
     {
@@ -1495,8 +1495,8 @@
         },
         "controls_sha256": "d2709ffbf6ad03d16844f6fda2e7730e883164c3e8015efdd5772f93a46862e5",
         "suspensions": 3227,
-        "tracked_calls": 20732,
-        "python_calls": 829
+        "tracked_calls": 23119,
+        "python_calls": 3216
       }
     },
     {
@@ -1571,8 +1571,8 @@
         },
         "controls_sha256": "f2bbe2e3a2203d1edd81dcf16a365e535cf7ee577e43c8a57ec7c03c8601786b",
         "suspensions": 2913,
-        "tracked_calls": 19117,
-        "python_calls": 734
+        "tracked_calls": 21252,
+        "python_calls": 2869
       }
     },
     {
@@ -1647,8 +1647,8 @@
         },
         "controls_sha256": "554824d9ba385a19886c99b263de5b9dac474524ac3dcf434e14c4fa272aa6a3",
         "suspensions": 2913,
-        "tracked_calls": 19116,
-        "python_calls": 734
+        "tracked_calls": 21251,
+        "python_calls": 2869
       }
     },
     {
@@ -1723,8 +1723,8 @@
         },
         "controls_sha256": "836eb28846b0daa0b7f5524446d2ebd8f9efc77bbba0a646d97af118e9f5ab45",
         "suspensions": 2913,
-        "tracked_calls": 19116,
-        "python_calls": 734
+        "tracked_calls": 21251,
+        "python_calls": 2869
       }
     }
   ]

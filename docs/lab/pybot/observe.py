@@ -21,7 +21,7 @@ def observe_line(code, line):
     elif line in (109, 110, 111):
         name = values['after'].__module__.rsplit('.', 1)[-1]
     elif line == 100:
-        name = 'arbiter'
+        name = '_choose'
     elif 91 <= line <= 98:
         name = values['name']
     else:

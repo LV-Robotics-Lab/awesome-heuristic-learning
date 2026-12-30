@@ -130,8 +130,10 @@ export function attachFilm(panel,query,refresh,redraw,t){
     },
     paint(s){
       const output=$('.film-command');
-      output.textContent='u['+jet+'] '+number(s.fields[0].u[jet]);
-      output.title=s.fields[0].u.join(', ');
+      const next=s.event.line===13;
+      const u=next?s.event.vector:s.fields[0].u;
+      output.textContent=(next?t('Next ','下一步 '):'')+'u['+jet+'] '+number(u[jet]);
+      output.title=u.join(', ');
     },
     measure:f=>deviation(f).toFixed(4)
   };

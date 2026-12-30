@@ -5,7 +5,7 @@ export function verdict(score,t){
     ok:t('Passed','通过'),solver:t('Solver warning','求解器警告'),grip:t('No loaded lift','未夹起'),
     turn:t('No two-hand turn','未协同转动'),lid:t('Lid open','盖未合上'),
     'lid-contact':t('No push on lid','未推盒盖'),push:t('Push too small','推移不足'),
-    pose:t('Final pose missed','未稳定归位')
+    pose:t('Final pose missed','未稳定归位'),timeout:t('Time limit','达到时限')
   };
   return phrase[score.reason];
 }

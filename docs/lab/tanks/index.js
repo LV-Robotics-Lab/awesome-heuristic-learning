@@ -37,14 +37,15 @@ export async function load({view,zh,signal,seekTo}){
   const viewport=q('.tank-model'),slider=q('input'),zoom=q('.tank-zoom');
   const values=Array.from(root.querySelectorAll('output')),machine=apparatus(viewport);
   let state=fromProgram(model.encoded),focus=false,dirty=true,last='';
-  const position=()=>Math.max(begin,state.predicted.length-1);
+  const position=()=>Math.max(begin,state.inputs.length-1);
   function draw(){
     const i=position(),predicted=state.predicted[i];
-    // Keep all gauges at the last completed readout while the next input loads.
-    const mark=state.predicted.length;
+    // The pump advances on the input row. The prediction and error stay
+    // blank until the output row has actually evaluated this sample.
+    const mark=state.inputs.length+'/'+state.predicted.length;
     if(last===mark&&!dirty)return;
     last=mark;dirty=false;
-    const u=uVal[i],measured=yVal[i];
+    const u=state.inputs[i]??uVal[i],measured=yVal[i];
     const numbers=[u,measured,predicted,Math.abs(measured-predicted)];
     for(let j=0;j<numbers.length;j++)values[j].textContent=fmt(numbers[j]);
     machine.update({u,measured,predicted,phase:phase[i],zoom:focus});

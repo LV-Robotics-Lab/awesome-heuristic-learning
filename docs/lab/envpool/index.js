@@ -47,10 +47,10 @@ export async function load({mj,zh,signal,options}){
     const {score,perturbed,outcome}=sim.metrics();
     const primary=key==='stand'?[outcome==='standing'?t('Standing','站立'):outcome==='down'?t('Down','倒地'):t('Torso height','躯干高度'),data.qpos[2].toFixed(3)+' m']:
       key==='humanoid'?[outcome==='unhealthy'?t('Fell at step','跌倒步数'):t('Forward speed','向前速度'),outcome==='unhealthy'?String(sim.metrics().moves):data.qvel[0].toFixed(2)+' m/s']:
-      key==='reach'?[outcome==='reached'?t('Reached','已到达'):outcome==='missed'?t('Missed','未到达'):t('Tip to goal','距目标'),(100*sim.distance()).toFixed(2)+' cm']:
+      key==='reach'?[outcome==='reached'?t('Reached','已到达'):outcome==='missed'?t('Missed','未到达'):t('Scored gap','计分间距'),(100*sim.distance()).toFixed(2)+' cm']:
       key==='swim'?[t('Position x','位置 x'),data.qpos[0].toFixed(2)+' m']:
       key==='pole'?[t('Tilt','倾角'),(data.qpos[1]*180/Math.PI).toFixed(3)+'°']:
-        [t('Tip height','摆尖高度'),data.site_xpos[2].toFixed(3)+' m'];
+        [t('Scored tip height','计分摆尖高度'),data.site_xpos[2].toFixed(3)+' m'];
     return [primary,[perturbed?t('After push','有推力干扰'):t('Return','累计奖励'),score.toFixed(key==='pole'?0:4)]];
   }
   return {mj:world,...sim,...(explain(key,t)||{lines}),camera:{...config.camera,scene:key},

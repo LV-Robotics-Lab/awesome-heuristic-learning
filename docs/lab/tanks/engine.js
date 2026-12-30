@@ -29,7 +29,7 @@ export async function parseNotebook(text) {
 
 function unpack(packed) {
   if (packed.length !== 80) throw new Error('Expected 40 float16 weights');
-  const P = Array.from({length: 40}, (_, i) => half(packed.charCodeAt(i * 2) | packed.charCodeAt(i * 2 + 1) << 8));
+  const P = Array.from({length: 40}, (_, i) => invoke('half',()=>half(packed.charCodeAt(i * 2) | packed.charCodeAt(i * 2 + 1) << 8)));
   return P;
 }
 
@@ -43,8 +43,8 @@ const madd = ops.madd;
 function pair(v, p, start) {
   let l = 0, r = 0;
   for (let i = 0; i < v.length; i++) {
-    l = madd(v[i], p[start+2*i], l);
-    r = madd(v[i], p[start+2*i+1], r);
+    l = invoke('madd',()=>madd(v[i], p[start+2*i], l));
+    r = invoke('madd',()=>madd(v[i], p[start+2*i+1], r));
   }
   return [l,r];
 }
@@ -78,7 +78,8 @@ function* rate(z, u, P, stage) {
   yield {line: 4, value: stage+' · '+fmt(v)};
   const relu = [22, 26, 30].map(offset => invoke('activation',()=>activation(v, P, offset)));
   yield {line: 5, value: stage+' · '+fmt(relu)};
-  const change = add(invoke('pair',()=>pair(v, P, 14)), invoke('pair',()=>pair(relu, P, 34)));
+  const linear = invoke('pair',()=>pair(v, P, 14)), hidden = invoke('pair',()=>pair(relu, P, 34));
+  const change = invoke('add',()=>add(linear,hidden));
   yield {line: 6, value: stage+' · '+fmt(change)};
   return change;
 }
@@ -135,8 +136,8 @@ export function* step(s, input = uVal[s.k]) {
   const d = yield* nested('rate(d)',F(invoke('add',()=>add(x, c)), input, P, 'd'));
   yield {line: 12, value: fmt(d), slope: d};
   s.x = x.map((xi, j) => xi + (a[j]+2*(b[j]+c[j])+d[j])/6);
-  yield {line: 13, value: fmt(s.x)};
   s.k++;
+  yield {line: 13, value: fmt(s.x)};
   return s.k === uVal.length;
 }
 

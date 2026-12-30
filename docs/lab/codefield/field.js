@@ -26,8 +26,8 @@ export function logistic(m,axis,x,t){
   const j=3*t+axis;
   return 1+Math.exp(Math.abs(Math.abs(x-(axis===0?26:0))-m.p[j])*1.8-m.s[j]*.9);
 }
-export function windowAxis(a,i){
-  for(let t=0;t<19;t++)a.u[i][t]=logistic(a.m,i,a.v[i],t);
+export function windowAxis(a,i,factor=logistic){
+  for(let t=0;t<19;t++)a.u[i][t]=factor(a.m,i,a.v[i],t);
 }
 export function windowProducts(a){
   for(let t=0;t<19;t++){

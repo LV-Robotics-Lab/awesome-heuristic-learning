@@ -47,6 +47,10 @@ function mat(cell,world){
     g.fillStyle='#5e6b77';g.fillRect(10*i,207*sign,.65,sign*w);
   }
   if(cell.task==='letters'||cell.task==='push'){
+    if(cell.cheng){
+      g.fillStyle='#2b3a4c';g.fillRect(-98,-141,196,62);
+      g.lineWidth=.75;g.strokeStyle='#566e85';g.strokeRect(-98,-141,196,62);
+    }
     cell.pieces.forEach((p,i)=>{
       g.save();g.translate(1000*p.goal[0],1000*p.goal[1]);
       for(const border of [true,false])for(const piece of p.shapes){
@@ -56,6 +60,10 @@ function mat(cell,world){
         const a=border?1.9:0;
         g.beginPath();g.roundRect(-w/2-a,-d/2-a,w+2*a,d+2*a,1);g.fill();
         g.restore();
+      }
+      if(cell.cheng){
+        g.scale(1,-1);g.fillStyle='#'+palette[i].toString(16);g.textAlign='center';
+        g.font='bold 19px sans-serif';g.fillText(p.name,0,7);
       }
       g.restore();
     });
@@ -78,7 +86,7 @@ function mat(cell,world){
 }
 
 function tool(cell,nodes,side){
-  const cube=cell.task==='cube',hand=nodes[side<0?'L':'R'];
+  const cube=cell.task==='cube'&&!cell.cheng,hand=nodes[side<0?'L':'R'];
   const base=new T.Group();hand.add(base);
   if(cube)base.rotation.y=side*PI/2;
   // Local +Z joins the cable in the upright tool and the side flange in
@@ -131,16 +139,17 @@ function tool(cell,nodes,side){
   };
 }
 
-function cube(nodes){
+function cube(nodes,top=false){
   const colors=[[0xf3813d,0xe94446],[0x4288f3,0x25bf7f],[0xfbc837,0xf2f5fb]];
   for(const x of [-1,0,1])for(const y of [-1,0,1])for(const z of [-1,0,1]){
-    const index=[x,y,z],p=index.map(i=>i*22),n=nodes[x>0?'face':'core'];
-    block(n,p,[21.8,21.8,21.8],0x111925,1.5);
+    const index=[x,y,z],pitch=top?18:22,p=index.map(i=>i*pitch);
+    const n=nodes[(top?z>0:x>0)?'face':'core'];
+    block(n,p,[pitch-.2,pitch-.2,pitch-.2],0x111925,1.5);
     for(let axis=0;axis<3;axis++){
       const side=index[axis];if(!side)continue;
-      const pos=p.slice(),size=[18.6,18.6,18.6];pos[axis]+=side*10.85;size[axis]=.25;
-      const face=x===1&&axis!==0?3-axis:axis;
-      const sign=x===1&&axis===2?-side:side;
+      const pos=p.slice(),size=Array(3).fill(pitch-3.4);pos[axis]+=side*(pitch/2-.15);size[axis]=.25;
+      const face=top?(z===1&&axis!==2?1-axis:axis):(x===1&&axis!==0?3-axis:axis);
+      const sign=top?(z===1&&axis===0?-side:side):(x===1&&axis===2?-side:side);
       block(n,pos,size,paint(colors[face][sign>0?1:0],.02,.39),.1);
     }
   }
@@ -152,20 +161,22 @@ function marker(cell,nodes,world){
     const pane=shape(world,w,glass,0);pane.castShadow=false;
   }
   const [gx,gy]=cell.pieces[0].goal.map(x=>x*1000);
-  round(world,[gx,gy,1],39.8,2,0x546679);
-  for(const h of [3,78]){
-    const rim=part(world,new T.TorusGeometry(.038,.0019,12,72),[gx,gy,h],0x95c7ef);
+  const radius=cell.cheng?36:38;
+  round(world,[gx,gy,1],radius+1.8,2,0x546679);
+  for(const h of [3,cell.cheng?233:78]){
+    const rim=part(world,new T.TorusGeometry(m(radius),.0019,12,72),[gx,gy,h],0x95c7ef);
     rim.castShadow=false;
   }
   for(const [i,p] of cell.pieces.entries()){
     const node=nodes[p.name],color=i?0xef6641:0x4d89df;
-    round(node,[0,0,0],9,153.4,shell,1);
+    const [r,length]=p.shapes[0].dims,scale=length/154;
+    round(node,[0,0,0],r,length-.6,shell,1);
     for(const [y,h,c] of [[60,34,color],[-72,10,color],[38,3,ink],[33,2,color],[-60,3,color]]){
-      round(node,[0,y,0],9.04,h,c,1);
+      round(node,[0,y*scale,0],r+.04,h*scale,c,1);
     }
-    for(let x=-2;x<=2;x++)round(node,[0,66+x*3,0],9.09,.45,ink,1);
-    block(node,[0,-4,8.9],[4,35,.18],color);
-    block(node,[0,16,8.9],[4,2,.18],rail);
+    for(let x=-2;x<=2;x++)round(node,[0,(66+x*3)*scale,0],r+.09,.45,ink,1);
+    block(node,[0,-4,r-.1],[4,35,.18],color);
+    block(node,[0,16,r-.1],[4,2,.18],rail);
   }
 }
 function earbuds(cell,nodes,world){
@@ -192,17 +203,58 @@ function earbuds(cell,nodes,world){
   round(lid,[0,-28,4.29],3.25,.22,0xd5dfeb);
   round(lid,[0,0,.6],3.5,76,paint(0xc0c8d0,.5,.33),0);
 }
+function tile(node,piece,i){
+  const [w,d,h]=piece.shapes[0].dims;
+  block(node,[0,0,0],[w,d,h],paint(palette[i],.09,.36),2);
+  // Legible ink on both top and front faces. Its 0.1 mm clearance is
+  // purely visual. Contacts and sensing use the single slab underneath.
+  const c=document.createElement('canvas');c.width=c.height=256;
+  const g=c.getContext('2d');g.fillStyle=i===3?'#41301d':'#fffdf5';
+  g.font='bold 228px sans-serif';g.textAlign='center';g.fillText(piece.name,128,211);
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
+  const ink=new T.MeshStandardMaterial({map,transparent:true,depthWrite:false});
+  part(node,new T.PlaneGeometry(.027,.027),[0,0,h/2+.1],ink,false);
+  part(node,new T.PlaneGeometry(.017,.017),[0,-d/2-.1,0],ink,false).rotation.x=PI/2;
+}
+function pods(cell,nodes,world){
+  for(const s of cell.walls)shape(world,s,Math.min(...s.dims)===4?0xb3c4d5:shell,1.1);
+  for(const [i,p] of cell.pieces.entries()){
+    const node=nodes[p.name],tint=i?orange:blue;
+    shape(node,p.shapes[0],0xf6f8fa,4.6);
+    shape(node,p.shapes[1],0xe6edf2,2.6);
+    block(node,[0,-4,-15],[4,.5,13],tint,.24);
+    round(node,[0,0,6.02],4.6,.3,ink);
+    round(node,[0,0,6.26],3.6,.28,rail);
+    round(node,[0,0,6.51],2.3,.28,tint);
+    for(const x of [-1.5,1.5])round(node,[x,0,-25],1,.25,0xeacb83);
+    const [x,y]=p.goal.map(a=>a*1000);
+    round(world,[114+(i?23:-23),28,36.5],3.65,7,0xc9d3dd,0);
+    round(world,[x,y,4.12],7.85,.25,tint);
+    round(world,[x,y,4.35],6.78,.24,0x495569);
+  }
+  const lid=nodes.lid;
+  shape(lid,cell.lid,0xe5eaf1,2.2);
+  for(const s of cell.rims)shape(lid,s,shell,1);
+  for(const x of [-13,13]){
+    round(lid,[x,-28,-1.05],9,.25,0xbecdd9);
+    round(lid,[x,-28,-1.24],7,.21,0x7c94a8);
+  }
+  round(lid,[0,-28,4],4,.5,rail);
+  round(lid,[0,-28,4.28],2.6,.25,0xd5dfeb);
+  round(lid,[0,0,.4],2.8,54,paint(0xc0c8d0,.5,.33),0);
+}
 export function assemble(scene,cell,nodes){
   mat(cell,scene);
   switch(cell.task){
-    case 'cube':cube(nodes);break;
-    case 'bud':earbuds(cell,nodes,scene);break;
+    case 'cube':cube(nodes,cell.cheng);break;
+    case 'bud':(cell.cheng?pods:earbuds)(cell,nodes,scene);break;
     case 'marker':marker(cell,nodes,scene);break;
     default:
       cell.pieces.forEach((piece,i)=>{
+        if(cell.cheng)return tile(nodes[piece.name],piece,i);
         for(const s of piece.shapes)shape(nodes[piece.name],s,paint(palette[i],.05,.39),1.3);
       });
   }
-  const hands=[-1,1].map(side=>tool(cell,nodes,side));
+  const hands=(cell.n===1?[-1]:[-1,1]).map(side=>tool(cell,nodes,side));
   return mask=>hands.forEach(t=>t(mask));
 }

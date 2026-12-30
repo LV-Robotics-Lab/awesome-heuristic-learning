@@ -20,3 +20,5 @@
   .piper .stage-head .table-layout{font-size:10px}
   .piper-push{left:57%}
 }
+::highlight(piper-visits){background:#476546;color:#f2ffe1}
+::highlight(piper-current){background:#ffb370;color:#231a18}

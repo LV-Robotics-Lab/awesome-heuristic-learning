@@ -57,7 +57,7 @@ export function runAnt({mj,model,data,zh,dt,options,early}){
   const t=(a,b)=>zh?b:a;
   const mpc=options?.scene!=='gait';
   const controller=mpc?makePlanner(mj,model,data.math):null;
-  let count,total,world,winner,episode=1;
+  let count,total,world,winner,evaluated,observation,episode=1;
   function reset(i=episode){
     episode=Number.isInteger(i)&&i>=1&&i<=5?i:1;
     const start=starts[episode-1];
@@ -65,22 +65,25 @@ export function runAnt({mj,model,data,zh,dt,options,early}){
     data.qpos.set(start.slice(0,15));data.qvel.set(start.slice(15));
     data.forward();
     controller?.reset();early?.reset();
-    count=total=0;winner=null;world={vx:data.qvel[0]};
+    count=total=0;winner=evaluated=observation=null;world={vx:data.qvel[0]};
   }
   function* tick(){
     let action;
     if(mpc){
-      const obs=invoke('observe',()=>observe(data));
+      const obs=observation=invoke('observe',()=>observe(data));
+      winner=null;evaluated=0;
       yield {line:0,value:'z = '+obs[0].toFixed(4)+' m'};
       invoke('controller.begin',()=>controller.begin(obs));
       yield {line:1,value:'base[0] = '+controller.base[0].toFixed(4)};
       const initial=invoke('controller.warmStart',()=>controller.warmStart());
+      winner=0;evaluated=1;
       yield {line:2,value:initial.toFixed(4)};
       for(let trial=1;trial<=95;trial++){
         yield {line:3,value:trial+' / 95'};
         const delta=invoke('controller.perturb',()=>controller.perturb());
         yield {line:4,value:'Δ[0, 0] = '+delta.toFixed(5)};
         const score=invoke('controller.evaluate',()=>controller.evaluate(trial));
+        evaluated++;
         yield {line:5,value:'#'+trial+'  '+score.toFixed(4)};
         winner=invoke('controller.select',()=>controller.select(trial));
         yield {line:6,value:(winner===trial?'✓ ':'')+'#'+winner+'  '+controller.score[winner].toFixed(4)};
@@ -91,16 +94,20 @@ export function runAnt({mj,model,data,zh,dt,options,early}){
       yield {line:8,value:'u[0] = '+action[0].toFixed(4)};
     } else action=yield* nested('early.run',early.run());
     world=invoke('step',()=>step(data,action));
-    total+=world.reward;count++;
+    total+=world.reward;count++;evaluated=observation=null;
     yield {line:mpc?9:8,value:mpc?'r = '+world.reward.toFixed(4):data.time.toFixed(2)+' s'};
     return count>=1000||!world.healthy;
   }
   function readout(){
-    return [[t('Step','步数'),count+' / 1000'],[t('Speed','速度'),world.vx.toFixed(2)+' m/s'],
+    // All candidates advance a scratch world. During a paused search show
+    // its progress without moving the real Ant or counting simulated reward.
+    const status=evaluated===null?[t('Speed','速度'),world.vx.toFixed(2)+' m/s']:
+      [t('Tested / best','已评估 / 最优'),evaluated+'/96 · '+(winner===null?'—':'#'+winner)];
+    return [[t('Step','步数'),count+' / 1000'],status,
       [t('Return','累计奖励'),total.toFixed(2)]];
   }
   reset();
-  return {model,data,dt,tick,reset,readout,detail:()=>({ant:{episode,count,total,winner,vx:world.vx,x:data.xpos[3],y:data.xpos[4],obs:invoke('observe',()=>observe(data)),u:data.ctrl.slice()}}),
+  return {model,data,dt,tick,reset,readout,detail:()=>({ant:{episode,count,total,winner,evaluated,vx:world.vx,x:data.xpos[3],y:data.xpos[4],obs:observation??observe(data),u:data.ctrl.slice()}}),
     camera:{target:[0,0,.42],eye:[1.45,-3.4,2.05],follow:true},
     ...mpc?{lines,guide:explain(t),sourceSpec:spec,limitAdvance:true,
       source:'https://github.com/'+spec.repo+'/blob/'+spec.sha+'/'+spec.path+'#L345-L590'}

@@ -69,7 +69,7 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-RUNNABLE = {'code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'kori-adroit','jepa999','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'algorithms':'Paper','essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code', 'weights':'Project'}
 SHORT = {
@@ -225,6 +225,10 @@ def render(entries,media,results,lang,related,bibtex):
         if category=='control':
             parts.append(t('The pen, Revo3 and Wuji controllers run in MuJoCo. Byte counts include controller code and encoded weights. In the [interactive demos](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?view=guide#pen), choose **Explain** to inspect inputs and variables or select a single line to see its value.',
                            '转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。'))
+        if category=='weights':
+            wsp = SITE+'wsp/'+('?lang=zh' if lang else '')
+            parts.append(t(f'The [weight-space index]({wsp}) compares 349 works. See which ones use feedback to revise a program and which ones edit a network directly.',
+                           f'[权重空间编程索引]({wsp})涵盖 349 项工作，可按证据区分哪些用反馈修改程序、哪些直接修改网络。'))
         if category=='recognition':
             scores = {r['source']:r for r in results['entries']}
             rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 原帖 | 作者 | 语言 | 测试准确率 |'),

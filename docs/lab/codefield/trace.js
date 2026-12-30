@@ -1,5 +1,5 @@
 import {nested,invoke} from '../calls.js';
-import {workspace,gridCoord,windowAxis,windowProducts,threshold,windowRGB,
+import {workspace,gridCoord,windowAxis,logistic,windowProducts,threshold,windowRGB,
   interpolate,products,contract,normalize,gradient,pos,features,activate,
   coefficients,basis,light} from './field.js';
 
@@ -9,7 +9,7 @@ export function effect(a,t){return a.m.tiny?a.q[t]:a.q[t]*a.m.H[7*t]/8208}
 function strongest(a){
   let choice=0,max=-1;
   for(let k=0;k<a.m.rank;k++){
-    const size=Math.abs(effect(a,k));
+    const size=Math.abs(invoke('effect',()=>effect(a,k)));
     if(size>max){max=size;choice=k}
   }
   return choice;
@@ -42,7 +42,7 @@ export function sampleTask(m,t){
   function* evaluate(){
     if(m.tiny){
       for(let i=0;i<3;i++){
-        invoke('windowAxis',()=>windowAxis(a,i));
+        invoke('windowAxis',()=>windowAxis(a,i,(m,axis,x,k)=>invoke('logistic',()=>logistic(m,axis,x,k))));
         yield {line:2,value:'xyz'[i]+' · '+m.rank+t(' factors',' 个因子')};
       }
       invoke('windowProducts',()=>windowProducts(a));
@@ -61,7 +61,8 @@ export function sampleTask(m,t){
     invoke('products',()=>products(a));
     task.term=task.preferred??invoke('strongest',()=>strongest(a));
     const j=task.term;
-    yield {line:3,value:'q['+j+'] = '+num(a.q[j])+' · Δs '+num(effect(a,j))};
+    const contribution=invoke('effect',()=>effect(a,j));
+    yield {line:3,value:'q['+j+'] = '+num(a.q[j])+' · Δs '+num(contribution)};
     invoke('contract',()=>contract(a));
     yield {line:4,value:'b[0] = '+num(a.b[0])+' · H['+j+',0] = '+m.H[j*7]};
     invoke('normalize',()=>normalize(a));

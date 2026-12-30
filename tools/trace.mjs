@@ -153,7 +153,9 @@ try{
     await q('.exec-bar[data-complete="true"]').waitFor();
     await q('.toggle').click();await q('.exec-button').click();
     assert.equal((await rows()).length,386);
-    count(await paths(),/controller.evaluate › rollout/g,95);
+    const proposals=(await rows()).filter(([line])=>line==='L6');
+    assert.equal(proposals.length,95);
+    for(const [,path] of proposals)assert.match(path,/controller.evaluate › rollout › mj.mj_step ×50/);
     await check('?lang=zh#tanks',23,/step › atob/,/initial › pair/);
     const visits=(await rows()).filter(a=>a[0]==='L6');
     assert.deepEqual(visits.map(x=>x[2][0]),['a','b','c','d']);

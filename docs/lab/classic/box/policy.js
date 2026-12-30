@@ -3,7 +3,7 @@ import {invoke,nested} from '../../calls.js';
 // or states are loaded. The generator pauses after each displayed operation.
 import {trials} from './parameters.js';
 const {abs,min,max,PI,sin}=Math;
-const clip=(x,r=1)=>max(-r,min(r,x));
+const clip=(x,r=1)=>invoke('clip',()=>max(-r,min(r,x)));
 const fmt=x=>x.toFixed(4);
 const show=x=>Array.from(x,v=>v==null?'—':fmt(v)).join('  ');
 const at=(line,value)=>({line,value});
@@ -26,24 +26,27 @@ function* lunar(env,c){
     turn=-c.angular_velocity_gain*w;
     lift=-c.contact_descent_gain*vy;
   }
-  yield at(4,show([turn,lift]));
+  yield at(4,(L||R?'True':'False')+' · '+show([turn,lift]));
   let u,index=5;
   if(c.structural_contact_landing_mode){
     if(L&&R)u=0;
     else if(L!==R&&abs(a)>.05)u=a<0?3:1;
+    if(u!==undefined)env.pending=u;
     yield at(index++,u===undefined?'—':'u = '+u);
     if(u===undefined){
-      if(y<c.low_altitude_y&&abs(vx)<.08&&abs(a)<.1){
+      const near=y<c.low_altitude_y&&abs(vx)<.08&&abs(a)<.1;
+      if(near){
         turn*=.55;
         lift+=.04;
       }
-      yield at(index,show([turn,lift]));
+      yield at(index,(near?'True':'False')+' · '+show([turn,lift]));
     }
     index++;
   }
   if(u===undefined){
     const d=c.engine_deadband;
     u=lift>abs(turn)&&lift>d?2:turn< -d?3:turn>d?1:0;
+    env.pending=u;
     yield at(index,'u = '+u);
   }
   yield at(index+1,invoke('advance',()=>advance(env,u)));
@@ -53,7 +56,7 @@ function* rhythm(env,c){
   const [a,w]=env.state;
   yield at(0,show([a,w]));
   const n=max(2,c.gait_period);
-  const s=sin(2*PI*(env.steps%n)/n);
+  const s=invoke('sin',()=>sin(2*PI*(env.steps%n)/n));
   yield at(1,fmt(s));
   const h=-c.hull_angle_gain*a-c.hull_velocity_gain*w;
   yield at(2,fmt(h));
@@ -67,11 +70,11 @@ function* rhythm(env,c){
 }
 
 function* gait(env,c){
-  const obs=env.state,[a,w,v,vy]=obs;
   const g=env.gait,m=g.moving,s=1-m,M=4+5*m,S=4+5*s;
   const H=[null,null],K=[null,null];
   if(!env.steps)g.knee=c.walker_support_knee_angle;
   yield at(0,'phase = '+g.phase+'   m = '+m+'   s = '+s);
+  const obs=env.state,[a,w,v,vy]=obs;
   yield at(1,show([a,w,v,vy])+'   '+obs[M+4]+' '+obs[S+4]);
 
   // Separate tests are intentional. A single observation can trigger

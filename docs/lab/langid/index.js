@@ -84,7 +84,7 @@ export async function load({view,zh,signal,restart,sourceChanged,seekTo}){
     ]};
   function draw(){
     const i=pin>=0?pin:s.result?s.best:Math.max(0,s.current);
-    q('.li-caption span').textContent=label(i)+' · '+(s.hits[i]?.length??'…');
+    q('.li-caption span').textContent=(pin<0?'':t('Inspecting ','查看 '))+label(i)+' · '+(s.hits[i]?.length??'…');
     q('.li-caption code').textContent=rules[i].pattern.replaceAll(' ','␣');
     const decision=q('.li-decision'),c=s.comparison;
     if(s.result)decision.textContent=t('Return ','返回 ')+s.result+' · '+s.max+t(' matches',' 次命中');
@@ -115,7 +115,12 @@ export async function load({view,zh,signal,restart,sourceChanged,seekTo}){
   // A complete pass visits four lines per rule plus strict improvements.
   const task={lines,guide,dt:3.825,lineDelay(){return .045},draw,
     reset(){pin=-1;s={counts:[],hits:[],tested:0,best:-1,current:-1}},
-    tick(){return nested('classify',classify(rules,editor.value,s))},
+    *tick(){
+      // Inspecting a chip changes only the current view. The next operation
+      // follows its own pattern and keeps the actual leader visible.
+      for(const event of nested('classify',classify(rules,editor.value,s))){pin=-1;yield event}
+      return true;
+    },
     time(){return s.tested+' / '+rules.length},
     readout(){return [[s.result?t('Prediction','预测'):t('Leader','当前领先'),s.best>=0?label(s.best):'—'],[t('Matches','命中'),s.max??'—']]}
   };

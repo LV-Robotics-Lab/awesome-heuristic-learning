@@ -93,6 +93,9 @@
       row.id=e.id;row.dataset.group=group;row.dataset.search=[...name,...e.name,...e.detail,e.id,...e.files].join(' ').toLowerCase();
       heading.append(anchor('#'+e.id,e.name));
       const ref=[[file(e.guide),['Protocol ↗','实验设置 ↗']],...e.files.filter(f=>f!==e.guide).map(f=>[file(f),f.split('/').pop()])];
+      if(window.labCases['kori-adroit']&&['hammer','relocate'].includes(e.id))
+        ref.unshift([local('','kori-adroit','task='+e.id),
+          e.id==='hammer'?['Swing the hammer →','挥锤 →']:['Lift the ball →','搬球 →'],'run']);
       if(e.id==='act')ref.unshift([local('',window.labCases['kori-five']?'kori-five':'notes-kori-five'),['Two pushes →','双次扰动 →'],'run']);
       detail.append(el('p',null,e.detail),links(ref));
       row.append(heading,detail);list.append(row);rows.push(row);

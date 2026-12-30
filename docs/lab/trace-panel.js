@@ -161,7 +161,8 @@ export function pythonPanel(mid,t,rows,focus){
       const e=events[i],line=e[0]-1;
       const {owner,value,paths}=describe(e);
       visited[line]=1;values[line]=value;
-      const past=i<at||finished;
+      // Review stops before the chosen statement just as live stepping does.
+      const past=i<at||(finished&&at===events.length-1);
       ops.push({line,value,owner,calls:past&&paths?.length?paths.map(path=>({path,n:1})):null});
     }
     const seq=ops.length?1:0;

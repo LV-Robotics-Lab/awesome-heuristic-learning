@@ -52,7 +52,7 @@ export async function controller(revision,signal){
   const [py,code,bridge]=await Promise.all([
     runtime(),plaintext(revision,signal),
     fixed(new URL('bridge.py',import.meta.url),
-      '1de5887876320223354f7a6dad8b231ba08113e5ec83f249c5126fc78625f128',signal)
+      'da4db40d4fc9624179a429ff030f379dc0a61b73113da503150a3dd1b8890415',signal)
   ]);
   signal.throwIfAborted();
   py.FS.writeFile('/program.py',code);

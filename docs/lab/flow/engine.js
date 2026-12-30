@@ -13,16 +13,14 @@ export class Basin {
     this.total=0;
     this.rewards=[];
   }
-  choose(t){
-    const k=Math.floor(t/this.hold)%2;
-    this.action=[1,2][k];
+  choose(t,word=[1,2],k=Math.floor(t/this.hold)%2){
+    this.action=word[k];
     return k;
   }
   solve(n){
     if(!invoke('this.env.run',()=>this.env.run(this.action,n)))throw Error('Pressure solver did not converge');
   }
-  score(){
-    const r=invoke('this.env.reward',()=>this.env.reward());
+  score(r=invoke('this.env.reward',()=>this.env.reward())){
     this.total+=r;
     this.rewards.push(r);
     return r;
@@ -62,25 +60,37 @@ export class Pair {
     this.ms=0;
   }
   *episode(){
-    yield {line:0,value:'(1, 2)'};
-    yield {line:1,value:4};
-    yield {line:2,value:0};
+    const {paper:basin,other}=this;
+    const word=[1,2];
+    yield {line:0,value:'('+word.join(', ')+')'};
+    basin.hold=4;
+    yield {line:1,value:basin.hold};
+    basin.total=0;
+    yield {line:2,value:basin.total};
     for(let t=0;t<100;t++){
       this.t=t;
       yield {line:3,value:t};
-      const k=Math.floor(t/this.paper.hold)%2;
+      const k=invoke('Math.floor',()=>Math.floor(t/basin.hold))%2;
       yield {line:4,value:k};
-      for(const basin of this.both)invoke('basin.choose',()=>basin.choose(t));
-      yield {line:5,value:this.paper.action};
+      invoke('basin.choose',()=>basin.choose(t,word,k));
+      invoke('other.choose',()=>other.choose(t,word));
+      yield {line:5,value:basin.action};
       // One env.step holds the same action for 250 solver updates. Yield
       // between blocks for smooth live frames without changing the inputs.
+      let r=null,ref=null;
       for(let batch=0;batch<25;batch++){
-        for(const basin of this.both)invoke('basin.solve',()=>basin.solve(10));
+        invoke('basin.solve',()=>basin.solve(10));
+        invoke('other.solve',()=>other.solve(10));
         this.updates+=10;
-        yield {line:6,value:batch===24?invoke('paper.env.reward',()=>this.paper.env.reward()):null,progress:(batch+1)*10};
+        if(batch===24){
+          r=invoke('basin.env.reward',()=>basin.env.reward());
+          ref=invoke('other.env.reward',()=>other.env.reward());
+        }
+        yield {line:6,value:r,progress:(batch+1)*10};
       }
-      for(const basin of this.both)invoke('basin.score',()=>basin.score());
-      yield {line:7,value:this.paper.total};
+      invoke('basin.score',()=>basin.score(r));
+      invoke('other.score',()=>other.score(ref));
+      yield {line:7,value:basin.total};
     }
   }
   next(){

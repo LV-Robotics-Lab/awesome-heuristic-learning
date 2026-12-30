@@ -1,5 +1,6 @@
 // Gymnasium LunarLander-v3 and BipedalWalker-v3. See Gymnasium-LICENSE.txt
 // one level up, Box2D-LICENSE.txt and ../../ant/NumPy-LICENSE.txt.
+import {invoke} from '../../calls.js';
 const {sin,cos,sqrt,abs,fround:f}=Math;
 const width=20,height=400/30;
 const rays=Array.from({length:10},(_,i)=>[sin(1.5*i/10)*(160/30),-cos(1.5*i/10)*(160/30)]);
@@ -61,7 +62,7 @@ export async function loadBox(bytes){
 }
 
 function impulse(env,action){
-  const rx=(2*env.rng.random()-1)/30,ry=(2*env.rng.random()-1)/30;
+  const rx=(2*invoke('rng.random',()=>env.rng.random())-1)/30,ry=(2*invoke('rng.random',()=>env.rng.random())-1)/30;
   if(!action)return;
   const [x,y,angle]=env.pose,s=sin(angle),c=cos(angle);
   const main=action===2;
@@ -69,12 +70,12 @@ function impulse(env,action){
   const side=main?ry:3*ry+(action-2)*12/30;
   const dx=s*along-c*side,dy=-c*along-s*side;
   const power=main?13:.6;
-  env.kernel.thrust(-dx*power,-dy*power,main?x+dx:x+dx-s*17/30,main?y+dy:y+dy+c*14/30);
+  invoke('kernel.thrust',()=>env.kernel.thrust(-dx*power,-dy*power,main?x+dx:x+dx-s*17/30,main?y+dy:y+dy+c*14/30));
 }
 function lunarStep(env,action){
-  impulse(env,action);
+  invoke('impulse',()=>impulse(env,action));
   const k=env.kernel;
-  const raw=new Float32Array(k.memory.buffer,k.advance(),16);
+  const raw=new Float32Array(k.memory.buffer,invoke('kernel.advance',()=>k.advance()),16);
   env.pose=raw.slice(0,9);
   const state=[(raw[0]-10)/10,(raw[1]-(height/4+18/30))/(height/2),
     raw[9]*(width/2)/50,raw[10]*(height/2)/50,raw[2],20*raw[11]/50,raw[12],raw[13]];
@@ -90,14 +91,14 @@ function lunarStep(env,action){
 }
 function walkerStep(env,action){
   const k=env.kernel;
-  for(let i=0;i<4;i++)k.motor(i,Math.sign(action[i])*(i%2?6:4),80*Math.min(abs(action[i]),1));
-  const raw=new Float32Array(k.memory.buffer,k.advance(),30);
+  for(let i=0;i<4;i++)invoke('kernel.motor',()=>k.motor(i,Math.sign(action[i])*(i%2?6:4),80*Math.min(abs(action[i]),1)));
+  const raw=new Float32Array(k.memory.buffer,invoke('kernel.advance',()=>k.advance()),30);
   env.pose=raw.slice(0,15);
   const [x,y,angle]=raw;
   const state=[angle,2*raw[17]/50,.3*raw[15]*width/50,.3*raw[16]*height/50,
     raw[22],raw[23]/4,raw[24]+1,raw[25]/6,raw[18],
     raw[26],raw[27]/4,raw[28]+1,raw[29]/6,raw[19]];
-  for(const [dx,dy] of rays)state.push(k.ray(x+dx,y+dy));
+  for(const [dx,dy] of rays)state.push(invoke('kernel.ray',()=>k.ray(x+dx,y+dy)));
   const potential=130*x/30-5*abs(angle);
   let reward=potential-env.potential;
   env.potential=potential;
@@ -122,8 +123,8 @@ export function simulateBox(kernel,key,stream,slots){
   const env={key,kernel,rng,terrain,launch,pose:null,outcome:null,steps:0,score:0,done:false,
     potential:0,action:null,gait:{phase:1,moving:0,knee:.1},
     step(action){
-      this.action=action;
-      update(this,action);
+      this.action=action;this.pending=null;
+      invoke(update.name,()=>update(this,action));
       this.steps++;
       this.score+=this.reward;
       if(!this.outcome&&this.steps===(walking?1600:1000))this.outcome='limit';

@@ -34,7 +34,7 @@
     for(const [k,v]of Object.entries(params))if(v)u.searchParams.set(k,v);else u.searchParams.delete(k);
     history.replaceState(null,'',u);updateLanguage();
   }
-  const guides=[['jepa','JEPA','双臂操作'],['experiments','Experiments','实验']];
+  const guides=[['jepa','JEPA','双臂操作'],['experiments','Experiments','实验'],['wsp','WSP','权重编程']];
   function init(id,title,overline,summary,references){
     document.title=pick(title)+' · Heuristic Learning';
     const bar=el('div','bar'),home=anchor(local(),'','brand');

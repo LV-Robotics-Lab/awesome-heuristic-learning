@@ -1,3 +1,4 @@
+import {sourceTrace} from './trace.js';
 import {layouts,settings} from './trials.js';
 export {settings};
 
@@ -80,10 +81,13 @@ export function controls(ctx){
     '切换程序可对比同一起点。Python 仅接收相机图像，点击小窗可查看最近一帧。');
   const sensor=inset(panel,t);
   const camera={head:t('Head','头部'),wrist0:t('Left','左腕'),wrist1:t('Right','右腕')};
+  const mark=sourceTrace(panel,t,revision==='brian'?t('Unpacked','明文'):'compact.py');
   return {
+    liveSource:true,
     mount:sensor.mount,hide:sensor.hide,
     paint(s){
       const p=s.paired;
+      mark(p.visits,p.line);
       if(s.reset||p.at===null)sensor.clear();
       if(p.pixels)sensor.paint(p.pixels,camera[p.which]+' · '+(p.at*.002).toFixed(3)+' s');
       if(p.seed)start.title='#'+layout+' · '+group(layout)+' · '+t('Seed ','种子 ')+p.seed;

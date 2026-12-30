@@ -107,18 +107,20 @@ function mean(q){
   return ((((q[0]-1)+(q[1]-1))+((q[2]-1)+(q[3]-1)))+
     (((q[4]-1)+(q[5]-1))+((q[6]-1)+(q[7]-1)))+(q[8]-1)+(q[9]-1))/10;
 }
-const taper=Float64Array.from({length:5},(_,j)=>.95**j);
 export class Jets{
   constructor(rule='paper'){
     this.rule=rule;
-    this.u=zeros();
+    this.u=invoke('zeros',()=>zeros());
     this.history=[];
+  }
+  get taper(){
+    return this.weights??=invoke('Float64Array.from',()=>Float64Array.from({length:5},(_,j)=>.95**j));
   }
   *lines(obs){
     const t=this.history.length;
-    const windows=Array.from({length:5},(_,j)=>obs.subarray(10*j,10*j+10));
+    const windows=invoke('Array.from',()=>Array.from({length:5},(_,j)=>invoke('obs.subarray',()=>obs.subarray(10*j,10*j+10))));
     yield {line:1,windows};
-    const m=Float64Array.from(windows,mean);
+    const m=invoke('Float64Array.from',()=>Float64Array.from(windows,q=>invoke('mean',()=>mean(q))));
     yield {line:2,vector:m};
     const slope=Float64Array.from(windows,q=>q[9]-q[0]);
     yield {line:3,vector:slope};
@@ -128,20 +130,22 @@ export class Jets{
     yield {line:5,vector:end};
     const s=m.map((x,i)=>x-.5847514*slope[i]+.9217264*bend[i]-.2278599*end[i]);
     yield {line:6,vector:s};
-    this.history.push(s.map(x=>cap(x,5)));
+    const clipped=invoke('s.map',()=>s.map(x=>invoke('cap',()=>cap(x,5))));
+    invoke('history.push',()=>this.history.push(clipped));
     yield {line:7,vector:this.history[t]};
-    const past=this.history[this.rule==='instant'?t:Math.max(0,t-11)];
+    const past=this.history[this.rule==='instant'?t:invoke('Math.max',()=>Math.max(0,t-11))];
     yield {line:8,vector:past};
-    const v=past.map((x,i)=>-.3475133*x*taper[i]+.0263648);
+    const taper=this.taper;
+    const v=invoke('past.map',()=>past.map((x,i)=>-.3475133*x*taper[i]+.0263648));
     yield {line:9,vector:v};
-    const raw=v.map(x=>Math.abs(x)<.05?0:cap(x));
+    const raw=invoke('v.map',()=>v.map(x=>Math.abs(x)<.05?0:invoke('cap',()=>cap(x))));
     yield {line:10,vector:raw};
-    this.u=this.rule==='off'?zeros():this.u.map((x,i)=>cap(.84*x+(1-.84)*raw[i]));
+    this.u=this.rule==='off'?invoke('zeros',()=>zeros()):invoke('u.map',()=>this.u.map((x,i)=>invoke('cap',()=>cap(.84*x+(1-.84)*raw[i]))));
     yield {line:11,vector:this.u};
   }
   act(obs){
     if(this.rule==='off')return this.u;
-    for(const _ of this.lines(obs)){/* compute all five commands */}
+    invoke('Jets.lines',()=>{for(const _ of this.lines(obs)){/* compute all five commands */}});
     return this.u;
   }
 }
@@ -168,16 +172,17 @@ export const filmLines=[
 
 export function* filmTrace(pair,rule){
   const env=pair.paper,ref=pair.other;
-  const jets=new Jets(),other=new Jets(rule);
-  yield {line:0,key:'u',vector:zeros()};
-  yield {line:1,key:'taper',vector:taper};
+  const jets=invoke('new Jets',()=>new Jets()),other=invoke('new Jets',()=>new Jets(rule));
+  yield {line:0,key:'u',vector:jets.u};
+  yield {line:1,key:'taper',vector:jets.taper};
   for(let t=0;t<400;t++){
     pair.t=t;
     yield {line:2,key:'t',value:t};
     for(const e of nested('Jets.lines',jets.lines(invoke('env.observe',()=>env.observe())))){
       yield {...e,key:['','q','m','r','c','e','s','history','past','v','a','u'][e.line],line:e.line+2};
     }
-    invoke('env.command',()=>env.command(jets.u));
+    const command=invoke('u.slice',()=>jets.u.slice());
+    invoke('env.command',()=>env.command(command));
     const refObs=invoke('ref.observe',()=>ref.observe());
     const refAction=invoke('other.act',()=>other.act(refObs));
     invoke('ref.command',()=>ref.command(refAction));

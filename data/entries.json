@@ -1454,8 +1454,8 @@
       "kind": "loop",
       "source": "https://x.com/zhao_vector/status/2137904726234841173",
       "why": [
-        "A coding agent revised rules after failures in randomized simulations. The two letter tasks use wrist images to check grasps and can look again. The other three use one overhead photo and follow the resulting motion plan.",
-        "编程智能体依据随机仿真的失败情况改写规则。两项字母任务使用腕部图像检查抓取，必要时重新观察。其余三项根据一张俯拍图规划后开环执行。"
+        "A coding agent revised rules after failures in randomized simulations. The two letter tasks use a wrist image 29 mm above the planned grasp. If the letter is missing, the arm can back away and look again. The other three use one overhead photo and follow the resulting motion plan.",
+        "编程智能体依据随机仿真的失败情况改写规则。两项字母任务在抓取前 29 毫米处看腕部图像。如未找到字母，手臂就撤回并重新观察。其余三项根据一张俯拍图规划后开环执行。"
       ]
     },
     "topic": "solved-jepa"
@@ -1868,6 +1868,41 @@
     },
     "size": "5,035 B",
     "topic": "solved-jepa"
+  },
+  {
+    "id": "kori-adroit",
+    "category": "control",
+    "name": [
+      "Adroit Hand · Grasp and swing",
+      "Adroit 灵巧手 · 抓握与挥锤"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "size": "Python",
+    "summary": [
+      "An 18 mm shift lets the fingers close around the ball. After lifting, the hand loosens its grip so the ball stays at the goal. In a second task, nail height determines the swing angle.",
+      "抓取位置偏移 18 毫米，手指就能包住球。抬手后减轻握力，球才留得住。换成锤子时，手根据钉高调整挥动角度。"
+    ],
+    "detail": [
+      "On the same 64 starts, the number of balls still inside the target at step 200 rose from 1 with a centered grasp to 46 with an offset and 64 with a lighter grip after lifting. On 64 other starts, adjusting hammer pitch to the nail height raised final successes from 34 to 64. Both controllers read simulator state.",
+      "同样的 64 个开局中，居中抓取只有 1 次在第 200 步仍然达标，偏置抓取提高到 46 次，抬起后放松达到 64 次。另一组 64 个开局中，根据钉高调整挥锤俯仰角，末步成功次数从 34 提高到 64。两种控制器都直接读取仿真器状态。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/USAGE.md",
+      "Relocate": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/relocate.py",
+      "Hammer": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/hammer.py",
+      "Helper": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/door.py",
+      "Ball results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/relocate_final.csv",
+      "Nail results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/hammer_holdout.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/adroit/USAGE.md",
+      "why": [
+        "The authors compare executable changes to the grasp offset, grip timing and swing angle on fixed trials. The simulator supplies observations during each run.",
+        "作者在固定开局上比较了调整抓取偏置、握力时机和挥锤角度后的可执行控制器。每次运行时直接从仿真器读取观测。"
+      ]
+    }
   },
   {
     "id": "arise-harness",

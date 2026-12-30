@@ -76,20 +76,20 @@ export function* randomPolicy(t){
   return u;
 }
 export function* jumps(o,t,program,select){
-  const k=Math.floor((t+230)/320),phase=(t+230)%320;
+  const k=invoke('Math.floor',()=>Math.floor((t+230)/320)),phase=(t+230)%320;
   yield line(1,'k '+k+' · phase '+phase);
   const count=program.packed?23:program.rows.length;
   const jump=k>0&&phase<5*count;
   yield line(2,jump?'True':'False');
   if(jump){
-    const i=Math.floor(phase/5);
+    const i=invoke('Math.floor',()=>Math.floor(phase/5));
     select?.(i);
     yield line(3,(i+1)+' / '+count);
     let block;
     if(program.packed){
       const packed=program.packed;
       yield line(4,'69 B · ['+(3*i)+':'+(3*i+3)+']');
-      block=packed.slice(3*i,3*i+3);
+      block=invoke('packed.slice',()=>packed.slice(3*i,3*i+3));
     }else{
       const pulses=program.rows;
       yield line(4,count+' × 3');
@@ -136,12 +136,13 @@ export function simulate(mj,id,raw,initial=1000){
       yield line(0,'θ '+show(o[1])+' rad · vx '+show(o[5])+' m/s');
       u=yield* nested('policy',jumps(o,moves,program,i=>{pulse=i}));
     }
-    invoke('d.ctrl.set',()=>d.ctrl.set(u.map(trim)));
+    const command=u.map(v=>invoke('clip',()=>trim(v)));
+    invoke('d.ctrl.set',()=>d.ctrl.set(command));
     yield line(first,triplet(d.ctrl));
     invoke('beginContacts',mj.begin);
     for(let j=0;j<4;j++)invoke('mj.mj_step',()=>mj.mj_step(model,d));
     invoke('mj.mj_rnePostConstraint',()=>mj.mj_rnePostConstraint(model,d));
-    lastMask=mj.floorMask();lastCalls=mj.calls();
+    lastMask=invoke('mj.floorMask',()=>mj.floorMask());lastCalls=invoke('mj.calls',()=>mj.calls());
     if(lastCalls!==16)throw Error('Expected 16 RK4 evaluations per action');
     yield line(first+1,d.time.toFixed(3)+' s · '+lastCalls+' RK4');
     invoke('scoreStep',()=>scoreStep(s,lastMask,d.qpos[1],d.qpos[2],moves));

@@ -1,0 +1,75 @@
+/* Shared typography, navigation and color tokens live in guide.css. */
+.mast{margin-top:clamp(30px,4vw,52px)}
+.mast h1{font-size:clamp(33px,4.8vw,64px)}
+.mast .lead{max-width:875px}
+.mast .links{gap:8px 22px}
+.criteria{margin-top:15px;font-size:15px}
+.criteria summary{cursor:pointer;font-weight:560;width:fit-content}
+.criteria summary::marker{color:var(--accent)}
+.criteria[open]{margin-top:22px;padding:17px 20px 21px;background:#f3f1eb;border-radius:10px}
+.criteria[open] summary{margin-bottom:12px}
+.criteria>p,.criteria dl{max-width:940px;color:#424441}
+.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:18px 0}
+.examples>div{border-top:1px solid #c7c9bf;padding-top:10px}
+.examples a{font-size:18px;font-weight:560}
+.examples p{margin-top:5px;font-size:14px}
+.examples p.caption{color:var(--accent);font:13px var(--mono);margin:0 0 4px}
+.criteria dl{display:grid;grid-template-columns:minmax(120px,1fr) 5fr;column-gap:22px;row-gap:9px;padding-block:16px;border-block:1px solid var(--line)}
+.criteria dt{font-weight:600}
+.criteria dd{margin:0}
+.criteria .scope{font-size:14px;margin-top:9px}
+.controls{margin-top:26px}
+.tools{margin:0 0 13px;flex-wrap:nowrap}
+.tools input{flex:1;max-width:540px;min-width:0;background:#fffefa;font-size:16px;padding-inline:13px}
+.tools .total{white-space:nowrap}
+.choices{gap:7px}
+.choices button{display:flex;align-items:center;gap:9px;line-height:1.5;padding:6px 13px}
+.choices .num,.year{font:13px/1.4 var(--mono);color:var(--dim)}
+.choices button[aria-pressed=true] .num{color:#eeeae5}
+.controls .note{margin:15px 0}
+.no-matches{border-top:1px solid var(--line);padding-block:22px;margin-top:20px}
+.reset{font-size:14px;margin-top:14px}
+.rows{margin-top:20px}
+.entry{grid-template-columns:minmax(240px, .88fr) minmax(0, 1.2fr);column-gap:clamp(24px,4.5vw,62px);padding-block:23px}
+.entry,.entry p,.entry a{overflow-wrap:anywhere}
+.entry h3{font-size:clamp(17px,1.49vw,19px);line-height:1.34;letter-spacing:-.02em}
+.entry h3 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.entry .meta{display:flex;align-items:center;gap:12px;margin-bottom:7px}
+.kind{font-size:13px;font-weight:590;color:var(--dim)}
+[data-group=core] .kind{color:var(--accent)}
+[data-group=cross] .kind{color:#11636a}
+[data-group=unclear] .kind{color:#875423}
+.entry .links{gap:6px 17px;font-size:14px}
+.rationale{padding-top:1px}
+.entry .small{line-height:1.45;margin-top:9px}
+.relation{display:block;margin-top:10px;font-size:14px;font-weight:500}
+@media(max-width:980px){
+  .choices button{font-size:13px;gap:7px;padding-inline:10px}
+}
+@media(max-width:730px){
+  .entry{grid-template-columns:minmax(0,1fr);row-gap:13px;padding-block:19px}
+  .entry h3{font-size:18px}
+  .entry .meta{margin-bottom:4px}
+  .examples,.criteria dl{grid-template-columns:1fr;gap:8px}
+  .criteria dt:not(:first-child){margin-top:5px}
+  .criteria[open]{padding:14px}
+  .criteria dd{font-size:14px}
+  .criteria dd,.scope{overflow-wrap:anywhere}
+  .entry .small{font-size:13px}
+  .choices{gap:6px}
+  .choices button{padding:5px 10px}
+  .rows{margin-top:16px}
+  .tools{gap:10px}
+  .tools .total{font-size:12px}
+}
+@media(max-width:540px){
+  .mast h1{font-size:clamp(33px,8.8vw,44px)}
+  .mast .links{gap:6px 12px}
+  .criteria{font-size:14px}
+  .controls{margin-top:21px}
+  .tools{flex-wrap:wrap;gap:7px;margin-bottom:10px}
+  .tools input{flex:1 1 100%;width:100%}
+  .choices button{font-size:13px;gap:6px;padding:5px 9px}
+  .choices .num{font-size:12px}
+  .entry .links{font-size:13px}
+}

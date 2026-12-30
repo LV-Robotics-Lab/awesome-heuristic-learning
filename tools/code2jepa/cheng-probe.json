@@ -1,0 +1,14 @@
+{
+  "total": 500,
+  "matched": 500,
+  "tracked": 500,
+  "max_mm": 5.684341886080802e-14,
+  "scans": 2600,
+  "by_task": {
+    "letters": 100,
+    "push": 100,
+    "cube": 100,
+    "marker": 100,
+    "bud": 100
+  }
+}

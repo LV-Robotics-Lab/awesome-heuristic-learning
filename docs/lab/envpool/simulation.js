@@ -2,6 +2,7 @@ import {invoke,nested} from '../calls.js';
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Single-environment port of EnvPool 1.4.0 MuJoCo v5 policies and rewards.
 // The standard evaluator constructs each reset from a single seed.
+import {kernels} from './kernels.js';
 import {initialize} from './start.js';
 import {stand,rewardStand} from './stand.js?v=gym11';
 import {humanoid,center,rewardHumanoid} from './humanoid.js?v=gym11';
@@ -21,20 +22,20 @@ export const configs={
 };
 
 function* reach(d,i,{sin,cos,atan2,acos}){
-  const [s,e,x,y]=d.qpos;
+  const [s,e]=d.qpos;
   const shoulder=atan2(sin(s),cos(s)),elbow=atan2(sin(e),cos(e));
   yield line(0,pair(shoulder,elbow));
-  const [ds,de]=d.qvel;
-  yield line(1,'xy '+pair(x,y));
+  const [,,x,y]=d.qpos,[ds,de]=d.qvel;
+  yield line(1,'xy '+pair(x,y)+' · dq '+pair(ds,de));
   const cosine=(x*x+y*y-.0221)/.022;
   yield line(2,cosine.toFixed(4));
-  const bend=min(3,acos(clip(cosine)));
+  const bend=min(3,acos(invoke('clip',()=>clip(cosine))));
   yield line(3,bend.toFixed(4)+' rad');
   const offset=atan2(.11*sin(bend),.1+.11*cos(bend));
   yield line(4,offset.toFixed(4)+' rad');
   const heading=atan2(y,x)-shoulder;
   yield line(5,heading.toFixed(4)+' rad');
-  const up=wrap(heading-offset),down=wrap(heading+offset);
+  const up=invoke('wrap',()=>wrap(heading-offset)),down=invoke('wrap',()=>wrap(heading+offset));
   yield line(6,pair(up,down));
   const positive=abs(up)-abs(down)<1.71*elbow;
   yield line(7,positive?'True':'False');
@@ -42,13 +43,14 @@ function* reach(d,i,{sin,cos,atan2,acos}){
   yield line(8,pair(turn,fold));
   const gain=(turn**2+fold**2+.0025)**(-.3075);
   yield line(9,gain.toFixed(5));
-  const brake=sqrt(gain);
+  const brake=invoke('sqrt',()=>sqrt(gain));
   yield line(10,brake.toFixed(5));
   const a=gain*(.388*turn+.085*fold)-brake*(.0586*ds+.0071*de);
   yield line(11,a.toFixed(5));
   const b=gain*(.325*fold+.085*turn)-brake*(.0533*de+.0071*ds);
   yield line(12,b.toFixed(5));
-  invoke('d.ctrl.set',()=>d.ctrl.set([clip(a),clip(b)]));
+  const u=[a,b].map(x=>invoke('clip',()=>clip(x)));
+  invoke('d.ctrl.set',()=>d.ctrl.set(u));
   yield line(13,pair(...d.ctrl));
 }
 function* swim(d,i,{sin}){
@@ -64,7 +66,8 @@ function* swim(d,i,{sin}){
   yield line(4,steering.toFixed(5));
   const rear=4.618*sin(phase-2.663)+steering+vy+.9722*start-1.802*finish;
   yield line(5,rear.toFixed(5));
-  invoke('d.ctrl.set',()=>d.ctrl.set([clip(front),clip(rear)]));
+  const u=[front,rear].map(x=>invoke('clip',()=>clip(x)));
+  invoke('d.ctrl.set',()=>d.ctrl.set(u));
   yield line(6,pair(...d.ctrl));
 }
 function* pole(d){
@@ -72,15 +75,16 @@ function* pole(d){
   yield line(0,pair(x,angle)+' · '+pair(v,w));
   const u=.72*x+7*angle+.96*v+1.11*w;
   yield line(1,u.toFixed(6));
-  d.ctrl[0]=clip(u,3);
+  d.ctrl[0]=invoke('clip',()=>clip(u,3));
   yield line(2,d.ctrl[0].toFixed(6));
 }
 function* double(d,i,{sin,cos,atan2}){
   const [x,a,b]=d.qpos;
-  yield line(0,'x '+x.toFixed(4)+' m');
-  const lower=atan2(sin(a),cos(a)),upper=atan2(sin(b),cos(b));
+  const s=[sin(a),sin(b)],c=[cos(a),cos(b)];
+  yield line(0,'x '+x.toFixed(4)+' m · s '+pair(...s)+' · c '+pair(...c));
+  const lower=atan2(s[0],c[0]),upper=atan2(s[1],c[1]);
   yield line(1,pair(lower,upper));
-  const [v,w1,w2]=d.qvel.map(x=>clip(x,10));
+  const [v,w1,w2]=d.qvel.map(x=>invoke('clip',()=>clip(x,10)));
   yield line(2,'v '+v.toFixed(4)+' m/s');
   let u=-(.14356*x+.25291*v);
   yield line(3,u.toFixed(6));
@@ -88,14 +92,14 @@ function* double(d,i,{sin,cos,atan2}){
   yield line(4,u.toFixed(6));
   u-=.92724*w1+.91623*w2;
   yield line(5,u.toFixed(6));
-  d.ctrl[0]=clip(u);
+  d.ctrl[0]=invoke('clip',()=>clip(u));
   yield line(6,d.ctrl[0].toFixed(6));
 }
 const controllers={stand,humanoid,reach,swim,pole,double};
 export function physics(mj,key,xml,resets){
   const config=configs[key];
   const model=mj.model??mj.MjModel.from_xml_string(xml), data=mj.data??new mj.MjData(model);
-  const math=mj.math??Math,{sin,cos}=math;
+  const math=mj.math??Math,{sin,cos}=math,policy=kernels(math);
   const dt=config.step*model.opt.timestep;
   const body=name=>{
     const id=mj.model?Array.from({length:model.nbody},(_,j)=>model.bodyName(j)).indexOf(name):
@@ -128,10 +132,10 @@ export function physics(mj,key,xml,resets){
   function* tick(){
     if(over)return true;
     const x=key==='humanoid'?invoke('center',()=>center(model,data)):data.qpos[0],v=data.qvel;
-    yield* nested(controllers[key].name,controllers[key](data,moves,math));
-    if(push){data.qfrc_applied[0]=push;perturbed=true}
+    yield* nested(controllers[key].name,controllers[key](data,moves,policy));
+    if(push)invoke('applyPush',()=>{data.qfrc_applied[0]=push;perturbed=true});
     for(let k=0;k<config.step;k++)invoke('mj.mj_step',()=>mj.mj_step(model,data));
-    if(push)data.qfrc_applied[0]=push=0;
+    if(push)invoke('clearPush',()=>{data.qfrc_applied[0]=push=0});
     invoke('mj.mj_rnePostConstraint',()=>mj.mj_rnePostConstraint(model,data));
     // Match the evaluator's reads of xpos and site_xpos after mj_step.
     // The renderer owns a separate MjData and never modifies this state.

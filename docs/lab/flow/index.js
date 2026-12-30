@@ -230,6 +230,7 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
   viewport.observe(main);
   function lineValue(e){
     if(e.line<0)return '';
+    if((fluid==='sloshing'&&e.line===8)||(fluid==='vortex'&&e.line===5))return t('Next ','待执行 ')+detail(e);
     if(spec)return film?.read(e)??detail(e);
     if(e.line===6)return e.progress===250?'r = '+fixed(e.value):e.progress+' / 250';
     return ['word','D','score','t','k','a','r','score'][e.line]+' = '+
@@ -238,7 +239,8 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
   function note(i){
     const visit=record();
     listing.forEach((row,j)=>row.classList.toggle('inspected',inspect===j));
-    $('.mx-read b').textContent=i<0?t('Input','输入'):t('Line '+(i+1),'第 '+(i+1)+' 行');
+    $('.mx-read b').textContent=i<0?t('Input','输入'):inspect===null?t('Line '+(i+1),'第 '+(i+1)+' 行'):
+      t('Inspect L'+(i+1),'查看第 '+(i+1)+' 行');
     $('.mx-read output').classList.toggle('jet-window',isFilm&&i===3);
     $('.mx-read output').textContent=i<0?(spec?.input??t('Step number','步号')):visit?.value||values[i]||'—';
     $('.mx-read p').textContent=fluid==='sloshing'&&i===10&&!state?.fields[0].limit?
@@ -262,14 +264,18 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
   function paint(s){
     const time=s.updates*.002;
     for(let j=0;j<2;j++){
-      const f=s.fields[j];draw[j](f,time);
+      const f=s.fields[j];
+      // The action row has already computed this command. The water stays
+      // at the preceding solver state until env.command and env.integrate.
+      const next=j===0&&fluid==='sloshing'&&s.event.line===8;
+      draw[j](next?{...f,u:s.event.value}:f,time);
       deltas[j].textContent=film?film.measure(f):spec?spec.measure(f):f.delta.toFixed(4);
       scores[j].textContent=fixed(f.total);
     }
     $('.elapsed').textContent=spec?spec.time(s):time.toFixed(2)+' s / 50 s';
     if(spec){
       film?.paint(s);
-      knots.forEach((el,j)=>el.classList.toggle('hot',s.index>=0&&(j===s.index||j===s.index+1)));
+      knots.forEach((el,j)=>el.classList.toggle('hot',s.event.line>=4&&s.index>=0&&(j===s.index||j===s.index+1)));
       if(fluid==='sloshing'){
         const crossed=s.fields[0].limit;
         main.classList.toggle('mx-limit',crossed);

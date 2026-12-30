@@ -7,9 +7,34 @@ const proofs={
   '63-start':['100,987','104,497','115,471'],
   '63-selected':['105,412','83,383','84,416']
 };
-function evidence({id,t,player,pool,grip,fluid}){
+function evidence({id,t,player,pool,grip,fluid,sensor}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='kori-adroit')return row('Adroit · Relocate & Hammer',
+    t('Across 320 runs, Chrome and native MuJoCo agreed with the study on the first success, total successful steps, final verdict and whether more than 25 steps succeeded. All 64,000 actions matched the unmodified controller on the same input.',
+      '320 次实验中，Chrome、原生 MuJoCo 与作者记录的首次成功步数、累计达标步数、末步判定以及是否超过 25 个达标步全部一致。在相同输入下，64,000 个动作与未改动的控制器完全一致。'),
+    t('The hand reads simulator state. The pass condition is measured at step 200. Continuous values can drift, with a maximum absolute difference below 0.00076 in the hammer return.',
+      '灵巧手直接读取仿真器状态，按第 200 步判定成功。连续数值会有偏差，钉锤任务的回报总和最大绝对误差小于 0.00076。'),
+    'adroit/README.md','adroit/results.csv');
+  if(id==='kori-five')return row('11M-ACT · PiPER',
+    t('In native MuJoCo all 2,460 trial verdicts matched the study. Replaying clean commands failed on all 24 paired starts. Pose feedback recovered all 24.',
+      '在原生 MuJoCo 中，2,460 次测试的成败判定全部与作者一致。24 组双推实验中，重放原指令全部失败，读取位姿后全部恢复。'),
+    t('Chrome matched 2,459 of 2,460 native verdicts. Letters passed on strong start 59 in Chrome and stopped early in native MuJoCo. The program reads simulator poses.',
+      'Chrome 与原生仿真有 2,459 / 2,460 次判定一致。字母强扰动第 59 个开局在 Chrome 中通过，原生仿真提前终止。程序直接读取仿真位姿。'),
+    'kori/README.md','kori/browser.json');
+  if(id==='demoparty')return row('DemoParty · YAM',
+    t('Chrome and the native Python judge both passed 12 local runs across four tasks. Image counts and the order of control phases matched in every run.',
+      '四项任务的 12 次本地运行在 Chrome 和原生 Python 评测中均通过。每次的图像总数和控制阶段顺序均一致。'),
+    t('WebGL and the OpenCV build can change the joint targets. Camera and phase times matched in 11 runs. The marker trial with seed 42 took 20 ms longer in Chrome. The author’s 1,200 trials are a separate evaluation.',
+      'WebGL 相机和 OpenCV 版本可影响关节目标。11 次的拍照和阶段切换时刻完全一致。种子 42 的插笔任务在 Chrome 中多用 20 毫秒。作者的 1,200 次试验属于另一组评测。'),
+    'demoparty/README.md','demoparty/verification.json');
+  if(id==='myjepa')return row('Haochen Zhao · MyJEPA',
+    t('The native RGB evaluator passed 24,980 of 25,000 trials. Chrome reproduced all detailed outcomes on 45 selected starts, including all 20 native failures. Both runs issued 68,746 commands and took all 195 images at the same steps.',
+      '原生 RGB 评测通过 24,980 / 25,000 次。浏览器复现了 45 个选定起点的全部判定和错误标签，涵盖原生程序的 20 次失败。末端指令共 68,746 条，各组数量及 195 次读图时刻一致。'),
+    t('The 45 starts are a diagnostic set. Raw RGB matches in 183 of 195 frames. Every pixel used in the 115 wrist votes agrees. Published aggregate totals match the native run, while the raw log digests differ.',
+      '45 个起点用于诊断。195 幅图像中 183 幅逐字节相同，115 次腕部检查用到的所有采样点一致。本机原生运行与作者的总成绩相同，原始日志摘要不同。'),
+    'myjepa/BROWSER.md','myjepa/browser.csv');
+
   if(id==='jepa-fivecpu')return row('Gao Yipeng · MuJoCo 3.3.7',
     t('Chrome and native macOS each passed 498 of 500 trials. Command counts and camera times agree across 254,900 commands. Raw images match at 3,898 of 3,900 reads.',
       'Chrome 和 macOS 原生程序各通过 498 / 500 次试验。254,900 条指令的数量及读图时刻一致，3,900 次读图中有 3,898 帧逐字节一致。'),
@@ -28,6 +53,18 @@ function evidence({id,t,player,pool,grip,fluid}){
     t('The WebGL camera and OpenCV build can change joint angles. Four runs matched every target within 10⁻¹². The largest joint difference was 0.01131 rad. These are selected starts from the 6,000-row holdout.',
       'WebGL 相机和 OpenCV 版本可能改变关节角。4 次的所有指令均在 10⁻¹² 误差内一致，全部运行中最大关节角差为 0.01131 弧度。这里仅选取了 6000 条留出集中的部分起点。'),
     'jepa4948/README.md','jepa4948/verification.json');
+  if(id==='jepa999'&&sensor)return row('Cheng · 10 mm',
+    t('All 500 decisions matched YQ’s paired point-cloud tests. Each of the 1,000 approach points was within 5.7 × 10⁻¹⁴ mm of its reference.',
+      '500 对点云测试的判断与 YQ 全部一致。1,000 个接近点相对参考值的最大偏差小于 5.7 × 10⁻¹⁴ 毫米。'),
+    t('This checks how the grasp target changes after a 10 mm shift. It does not test contact or placement.',
+      '这里只测试物体移动 10 毫米后抓取目标如何变化，未测试接触或放置。'),
+    'code2jepa/CHENG.md','code2jepa/cheng-probe.json');
+  if(id==='jepa999')return row('Cheng · 999 B',
+    t('Chrome and native MuJoCo passed the same 40 local layouts. On identical measured inputs, all 992 calls and 15,684 actuator commands matched within 2 × 10⁻¹⁵.',
+      'Chrome 和原生 MuJoCo 均通过 40 个本地布局。同一批实测输入下，992 次回调和 15,684 条执行器指令的最大差异小于 2 × 10⁻¹⁵。'),
+    t('The 999-byte program calls reconstructed sensors and grippers. This local score cannot verify the original benchmark. A separate push after the last approach scan caused a missed grasp.',
+      '999 字节程序调用本站重建的传感器和夹爪。本地成绩无法验证原始基准。另一次在最后接近扫描后施加推力的测试中，夹爪抓空。'),
+    'code2jepa/CHENG.md','code2jepa/cheng-browser.json');
   if(id==='code2jepa')return row('Code2JEPA · 3,517 B',
     t('Chrome and native MuJoCo agreed on all 40 local verdicts. Both passed 38. Marker layouts 1 and 2 missed. We also checked 31,592 commands on the same observations.',
       'Chrome 与原生 MuJoCo 在 40 个本地布局上判定一致，均通过 38 个。插笔布局 1 和 2 失败。另用相同观测核对了 31,592 对指令。'),

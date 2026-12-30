@@ -9,18 +9,19 @@ const log=(line,value)=>({line,value});
 const vector=a=>Array.from(a,x=>x.toFixed(3)).join(', ');
 
 export function* gallop(d,step,math){
-  const sin=math?.phase_sin??Math.sin;
+  const sin=math?.phase_sin??(v=>invoke('Math.sin',()=>Math.sin(v)));
   let [,z,pitch,rh,rk,rf,fh,fk]=d.qpos;
   const [vx,vz,omega,drh,drk,drf,dfh,dfk,dff]=d.qvel;
   yield log(0,vector([z,pitch,vx,vz,omega]));
-  pitch-=tau*rint(pitch/tau);
+  pitch-=tau*invoke('rint',()=>rint(pitch/tau));
   const spin=omega+.074*(drh+dfh)+.043*(drk+dfk);
   const lean=pitch+.03*spin,height=z+.08+.0288*vz;
   yield log(1,vector([lean,height]));
   const rear=max(0,-height-.516*lean),front=max(0,-height+.516*lean);
-  const slow=15-vx,fast=clip((vx-7)/9,0,1),u=[],phase=step%6;
   yield log(2,vector([rear,front]));
+  const phase=step%6;
   yield log(3,phase);
+  const slow=15-vx,fast=invoke('clip',()=>clip((vx-7)/9,0,1)),u=[];
   if(phase===0){
     u[0] = 3.235 - 0.09454 * drk;
     u[1] = 1.731;
@@ -98,9 +99,9 @@ export function* gallop(d,step,math){
   u[2] += 1.118 * vz * fast;
   u[5] += fast * (0.8901 * vz + 0.4213 * spin);
   const tilt=pitch+.05*spin;
-  u[0]+=3.986*(tilt-clip(tilt,-.2,.2));
+  u[0]+=3.986*(tilt-invoke('clip',()=>clip(tilt,-.2,.2)));
   yield log(5,vector(u));
-  let a=u.map(math?.sat??Math.tanh);
+  let a=u.map(math?.sat??(v=>invoke('Math.tanh',()=>Math.tanh(v))));
   if(z<-.29&&vx<1.8)a=[-1,-1,-1,.4,.7,-.8].map(x=>step%4===0?x:-x);
   if(abs(pitch)>2.06)a=[-.34,-1.61,.37,-1,-1,-.62].map(x=>clip(5*sin(step*1.255-.115*omega+x)));
   yield log(6,vector(a));
@@ -110,13 +111,13 @@ export function* gallop(d,step,math){
 // Jiayi Weng's asymmetric PD–CPG controller. The two raw frequency controls
 // and all thirty target coefficients are exported directly by the Python run.
 function* pattern(d,state,raw){
-  const rate=raw.slice(0,2).map(v=>.5+4.5*(1/(1+Math.exp(-v))));
+  const rate=raw.slice(0,2).map(v=>.5+4.5*(1/(1+invoke('Math.exp',()=>Math.exp(-v)))));
   yield log(0,vector(rate)+' Hz');
   let p=state.phase;
-  for(let i=0;i<10;i++)p=(p+tau*rate[sin(p)>0?1:0]*.005)%tau;
+  for(let i=0;i<10;i++)p=(p+tau*rate[invoke('sin',()=>sin(p))>0?1:0]*.005)%tau;
   state.phase=p;
   yield log(1,p.toFixed(6)+' rad');
-  const v=[1,sin(p),cos(p),sin(2*p),cos(2*p)];
+  const v=[1,invoke('sin',()=>sin(p)),invoke('cos',()=>cos(p)),invoke('sin',()=>sin(2*p)),invoke('cos',()=>cos(2*p))];
   yield log(2,vector(v));
   const goals=Array.from({length:6},(_,j)=>v.reduce((s,x,i)=>s+x*raw[2+i*6+j],0));
   yield log(3,vector(goals));
@@ -124,7 +125,7 @@ function* pattern(d,state,raw){
   yield log(4,vector(errors));
   const u=errors.map((x,j)=>x-.02*d.qvel[j+3]);
   yield log(5,vector(u));
-  const command=u.map(x=>clip(x));
+  const command=u.map(x=>invoke('clip',()=>clip(x)));
   yield log(6,vector(command));
   return command;
 }
@@ -142,7 +143,7 @@ export function race(data,starts,cpg){
     // Gym passes float32 actions to the engine and sums their squared norm
     // in float32. Only the displacements and accumulated return use doubles.
     const a=u.map(f),before=data.qpos[0];
-    data.ctrl.set(a);
+    invoke('data.ctrl.set',()=>data.ctrl.set(a));
     yield log(7,vector(a));
     invoke('data.step',()=>data.step(5));invoke('data.post',()=>data.post());
     const vx=(data.qpos[0]-before)/.05;

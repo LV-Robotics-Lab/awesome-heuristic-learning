@@ -1,5 +1,6 @@
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Single-instance port of Humanoid.__call__ and _support_torque from EnvPool.
+import {invoke} from '../calls.js';
 const show=(a,unit='')=>a.toFixed(3)+unit;
 const values=a=>Array.from(a,x=>show(x)).join(', ');
 const line=(line,value)=>({line,value});
@@ -16,7 +17,7 @@ export function* humanoid(d,step,{atan2,asin,sin,cos}=Math){
   yield line(1,values([roll,pitch,yaw])+' rad');
   const dt=.015,t=step*dt,ramp=min(1,t/.849),walk=clip((t-2)/2,0,1),run=clip((t-4)/2,0,1);
   yield line(2,values([ramp,walk,run]));
-  const target=(a,b,c)=>a+walk*(b-a)+run*(c-b);
+  const target=(a,b,c)=>invoke('target',()=>a+walk*(b-a)+run*(c-b));
   let cycle=-1.045/(2*PI)+2.83008*t;
   cycle+=(2.8756-2.83008)*walk*(t-2-walk);
   cycle+=(1/(22*dt)-2.8756)*run*(t-4-run);
@@ -42,11 +43,11 @@ export function* humanoid(d,step,{atan2,asin,sin,cos}=Math){
   const lateral=support.map((s,i)=>-.0057+(i?-1:1)*((1-s)*.268*vy-(roll+q[2])));
   const lean=target(-.0178,-.0954,.076),h0=target(1.106,1.090,1.036);
   const tau=new Float64Array(17);
-  const balance=(j,angle,kp,kd,reaction,sign)=>{
+  const balance=(j,angle,kp,kd,reaction,sign)=>invoke('balance',()=>{
     const r=kp*(angle[0]-q[j])-kd*dq[j],l=kp*(angle[1]-q[j+4])-kd*dq[j+4];
     const extra=reaction-(r+sign*l);
     tau[j]=r+.9333*support[0]*extra;tau[j+4]=l+.9333*support[1]*sign*extra;
-  };
+  });
   balance(3,lateral,149.6,4.302,332.5*roll+49.09*wx,-1);
   balance(4,[0,0],149.6,4.302,61.12*yaw+4.789*wz,-1);
   balance(5,hip,160.9,14.28,276.5*(pitch-lean)+11.22*wy,1);
@@ -62,7 +63,8 @@ export function* humanoid(d,step,{atan2,asin,sin,cos}=Math){
   tau[12]+=12*.944*stride[0];tau[15]-=12*.944*stride[1];
   tau[13]+=12*.339;tau[16]+=12*.339;
   yield line(11,values(tau.slice(0,3))+' Nm');
-  d.ctrl.set(tau.map((n,j)=>clip(n/gear[j],-.4,.4)));
+  const u=tau.map((n,j)=>invoke('clip',()=>clip(n/gear[j],-.4,.4)));
+  invoke('d.ctrl.set',()=>d.ctrl.set(u));
   yield line(12,values(d.ctrl.slice(3,7)));
 }
 
@@ -74,7 +76,7 @@ export function center(model,d){
 }
 
 export function rewardHumanoid(model,d,x,dt,end){
-  const forward=1.25*((center(model,d)-x)/dt);
+  const forward=1.25*((invoke('center',()=>center(model,d))-x)/dt);
   let effort=0,contact=0;
   for(const u of d.ctrl)effort+=u*u;
   for(const f of d.cfrc_ext)contact+=5e-7*f*f;

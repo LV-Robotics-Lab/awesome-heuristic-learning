@@ -62,7 +62,10 @@ class Suspend(ast.NodeTransformer):
             note = ast.parse("yield 'go', [L, H, I.start]").body[0]
             for part in ast.walk(note):
                 ast.copy_location(part, node.body[1])
-            node.body.insert(1, note)
+            # Stop after the first real assignment. Stopping before it
+            # would highlight t = A[I].copy() before its value exists.
+            assert isinstance(node.body[1], ast.Assign)
+            node.body.insert(2, note)
         return node
 
     def visit_Call(self, node):
@@ -121,7 +124,7 @@ def follow(code, source):
     if code.co_name.startswith('<'):
         return
     events[code] = source + code.co_name
-    mask = monitor.events.PY_START
+    mask = monitor.events.PY_START | monitor.events.PY_RESUME
     if source:
         mask |= monitor.events.LINE
     monitor.set_local_events(tool, code, mask)
@@ -131,6 +134,7 @@ def follow(code, source):
 
 
 monitor.register_callback(tool, monitor.events.PY_START, start)
+monitor.register_callback(tool, monitor.events.PY_RESUME, start)
 monitor.register_callback(tool, monitor.events.LINE, visit)
 for fn in (policy.run, policy.ik, policy.pts, policy.loc):
     follow(fn.__code__, 'policy.')

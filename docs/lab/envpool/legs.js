@@ -1,7 +1,8 @@
 // Copyright 2026 Garena Online Private Limited. Apache-2.0. See LICENSE.txt.
 // Single-environment ports of the EnvPool 1.4.0 NumPy feedback laws.
+import {invoke} from '../calls.js';
 const {max,min,abs}=Math;
-const sat=x=>max(0,min(1,x)),clip=(x,n=1)=>max(-n,min(n,x));
+const sat=x=>invoke('sat',()=>max(0,min(1,x))),clip=(x,n=1)=>invoke('clip',()=>max(-n,min(n,x)));
 const show=a=>Array.from(a,x=>x.toFixed(4)).join(', ');
 const line=(line,...values)=>({line,value:show(values)});
 
@@ -47,14 +48,20 @@ export function* walker(d,step,{phase_sin:sin,phase_cos:cos,sat:tanh}){
     const [dh,dk,da]=v.subarray(3+i*3,6+i*3);
     const thigh=hip-pitch,shin=thigh+knee;
     const reach=.45*sin(thigh)+.50*sin(shin);
-    const heel=z-.20*cos(pitch)-.45*cos(thigh)-.50*cos(shin);
-    const gap=heel+.20*min(0,sin(shin+ankle))-.06;
-    const load=sat(1-8*gap);
-    const start=(1-i*2)*max(0,1-step/25),advance=hip+.0375*dh;
-    return {hip,knee,ankle,dh,dk,da,thigh,reach,heel,gap,load,start,advance};
+    return {hip,knee,ankle,dh,dk,da,thigh,shin,reach};
   });
   yield line(1,...legs.map(v=>v.reach));
+  for(const leg of legs){
+    const {thigh,shin,ankle}=leg;
+    const heel=z-.20*cos(pitch)-.45*cos(thigh)-.50*cos(shin);
+    leg.gap=heel+.20*min(0,sin(shin+ankle))-.06;
+    leg.load=sat(1-8*leg.gap);
+  }
   yield line(2,...legs.map(v=>v.gap),...legs.map(v=>v.load));
+  legs.forEach((leg,i)=>{
+    leg.start=(1-i*2)*max(0,1-step/25);
+    leg.advance=leg.hip+.0375*leg.dh;
+  });
   const lead=tanh(3*(legs[0].reach-legs[1].reach));
   const swing=tanh(2*(legs[0].advance-legs[1].advance));
   yield line(3,legs[0].start,lead,swing);

@@ -75,6 +75,10 @@
     if(Demo)linkset.push([Demo,['Author’s demo ↗','原作者演示 ↗']]);
     if(X)linkset.push([X,['Post ↗','原帖 ↗']]);
     const boundaries={
+      'myjepa':['The browser matched the verdicts of 45 selected native trials, including all 20 failures in the 25,000-trial test. The policy uses a wrist image before the final descent.','浏览器复查了 45 个选定开局，全部判定一致，其中包括 25,000 次原生测试里的全部 20 次失败。策略在夹爪最后下落前拍摄腕部图像。'],
+      'demoparty':['The same 12 trials across four tasks passed in Chrome and native Python. Both versions used all 385 camera frames.','四项任务共 12 个本地开局，Chrome 和原生 Python 均通过，取图总数同为 385 帧。'],
+      'kori-five':['On 24 paired starts, switching from replay to pose feedback recovered the displaced letter every time. Try both with the same layout.','24 组相同开局中，重放指令均失败，使用位姿反馈均成功。可切换两种模式观察被推走的字母。'],
+      'jepa999':['The published program runs with reconstructed point clouds and gripper helpers. It passed 40 local layouts and missed when pushed after the final scan.','原程序由本站重建的点云和夹爪函数驱动。40 个本地布局均通过，最后一次扫描后再推走物体则会抓空。'],
       'jepa-copula':['Chrome passed 5,000/5,000 tests on the revised policy. Try displacing the cube in both versions.','修复版在 Chrome 中通过 5,000/5,000 次测试。可切换版本，手动移开魔方对照。'],
       'jepa-fivecpu':['Chrome and native MuJoCo each finished 498/500. The case lid failed to close in two starts.','本站 Chrome 与原生 MuJoCo 各通过 498/500 次。有两次耳机盒盖未关好。'],
       'jepa4868':['Our browser test checks the first approach on synthetic RGB pairs. It tracks a 10 mm shift in 460/500 pairs.','本站浏览器只测合成 RGB 上的首次接近。500 对图中有 460 对跟上了 10 毫米的平移。'],

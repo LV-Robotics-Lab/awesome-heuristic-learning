@@ -33,7 +33,7 @@
         885,
         930
       ],
-      "call_paths": 36,
+      "call_paths": 40,
       "operations": {
         "need": 370,
         "view": 5,
@@ -115,7 +115,7 @@
         885,
         930
       ],
-      "call_paths": 36,
+      "call_paths": 40,
       "operations": {
         "need": 370,
         "view": 5,
@@ -202,7 +202,7 @@
         1135,
         1180
       ],
-      "call_paths": 37,
+      "call_paths": 41,
       "operations": {
         "need": 370,
         "view": 10,
@@ -289,7 +289,7 @@
         1135,
         1180
       ],
-      "call_paths": 37,
+      "call_paths": 41,
       "operations": {
         "need": 370,
         "view": 8,
@@ -380,7 +380,7 @@
         1385,
         1430
       ],
-      "call_paths": 37,
+      "call_paths": 41,
       "operations": {
         "need": 370,
         "view": 12,
@@ -469,7 +469,7 @@
         1180,
         1225
       ],
-      "call_paths": 37,
+      "call_paths": 41,
       "operations": {
         "need": 370,
         "view": 10,
@@ -558,7 +558,7 @@
         1180,
         1225
       ],
-      "call_paths": 37,
+      "call_paths": 41,
       "operations": {
         "need": 370,
         "view": 10,
@@ -638,7 +638,7 @@
       "camera_steps": [
         0
       ],
-      "call_paths": 34,
+      "call_paths": 38,
       "operations": {
         "need": 772,
         "view": 1,
@@ -724,7 +724,7 @@
         1255,
         2510
       ],
-      "call_paths": 34,
+      "call_paths": 38,
       "operations": {
         "need": 772,
         "view": 3,
@@ -809,7 +809,7 @@
         0,
         1255
       ],
-      "call_paths": 34,
+      "call_paths": 38,
       "operations": {
         "need": 772,
         "view": 2,
@@ -894,7 +894,7 @@
         0,
         1255
       ],
-      "call_paths": 34,
+      "call_paths": 38,
       "operations": {
         "need": 772,
         "view": 2,
@@ -979,7 +979,7 @@
         0,
         1255
       ],
-      "call_paths": 34,
+      "call_paths": 38,
       "operations": {
         "need": 772,
         "view": 2,
@@ -1064,7 +1064,7 @@
         0,
         1255
       ],
-      "call_paths": 34,
+      "call_paths": 38,
       "operations": {
         "need": 772,
         "view": 2,
@@ -1148,7 +1148,7 @@
       "camera_steps": [
         0
       ],
-      "call_paths": 32,
+      "call_paths": 36,
       "operations": {
         "need": 270,
         "view": 1,
@@ -1235,7 +1235,7 @@
       "camera_steps": [
         0
       ],
-      "call_paths": 32,
+      "call_paths": 36,
       "operations": {
         "need": 270,
         "view": 1,
@@ -1322,7 +1322,7 @@
       "camera_steps": [
         0
       ],
-      "call_paths": 35,
+      "call_paths": 39,
       "operations": {
         "need": 370,
         "view": 1,
@@ -1421,7 +1421,7 @@
       "camera_steps": [
         0
       ],
-      "call_paths": 35,
+      "call_paths": 39,
       "operations": {
         "need": 370,
         "view": 1,

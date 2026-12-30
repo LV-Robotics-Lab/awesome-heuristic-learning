@@ -37,7 +37,7 @@ export function* integrate(sim,keys,t){
     yield {line:keys.clear,value:'0 N'};
   }
   invoke('inspect',()=>sim.inspect());
-  const check=sim.cube?degrees(sim.hinge):sim.placed+' / '+sim.peak.length;
+  const check=sim.cube?degrees(sim.hinge):sim.placed+' / '+(sim.count??sim.peak.length);
   yield {line:keys.check,value:check+' · '+sim.stable+' '+t('quiet','静置')};
   if(sim.warning||sim.tick>=sim.scene.limit){
     const result=invoke('judge',()=>sim.judge());
@@ -87,5 +87,6 @@ export function run(mj,options,py,t){
 }
 export async function load({mj,id='code2jepa',options={task:'push',seed:0,offset:[0,0]},zh=false,signal}){
   const t=(en,cn)=>zh?cn:en;
+  if(id==='jepa999')return (await import('./cheng.js')).create(mj,options,signal,t);
   return run(mj,options,await controller(signal),t);
 }

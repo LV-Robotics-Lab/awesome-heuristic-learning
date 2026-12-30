@@ -85,11 +85,15 @@ try{
   await q('.step').click();
   await until('.im-line b','Line 2',300000);
   await until('.runstate','Paused');
-  console.log('Weights ready');
+  assert.equal(await q('.im-line output').textContent(),'Reading data.pt');
+  console.log('Checkpoint transfer started');
   await run(false);
   await q('.exec-button').click();
   const operations=await q('.exec-list li code').allTextContents();
   assert.equal(operations.filter(c=>c.includes('e.scale')).length,9);
+  const ordered=['e.scale','digest(dictionary)','engine.unpack','e.assign','e.pool','digest(data.pt)','e.center','e.score','e.final'];
+  const checkpoints=ordered.map(name=>operations.findIndex(c=>c.includes(name)));
+  assert(checkpoints.every((n,i)=>n>=0&&(!i||n>=checkpoints[i-1])),String(checkpoints));
   assert.equal(operations.filter(c=>c.includes('e.score')).length,20);
   assert(operations.filter(c=>c.includes('e.assign')).length>=18);
   assert(operations.at(-1).includes('e.final'));

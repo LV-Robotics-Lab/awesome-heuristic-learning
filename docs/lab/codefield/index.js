@@ -40,6 +40,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
         <canvas tabindex="0" aria-label="${t('3D loader. Drag to orbit, scroll to zoom or click a surface vertex. Arrow keys rotate. Plus and minus zoom.','三维装载机。拖动旋转，滚动或双指缩放，点选表面。键盘方向键旋转，加减键缩放。')}"></canvas>
         <button class="hcf-camera" aria-label="${t('Restore validation camera 13','回到验证相机 13')}">${svg('reset')} ${t('View 13','视角 13')}</button>
         <span class="hcf-angle"></span>
+        <div class="hcf-probe"><span></span><code></code></div>
         <div class="hcf-legend" hidden><span>+ Δs</span><span>− Δs</span></div>
         <div class="hcf-load" role="status"><strong></strong><progress max="1"></progress><span></span><button hidden>${t('Retry','重试')}</button></div>
       </div>
@@ -139,19 +140,42 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
       return item;
     });
   }
+  const probe=$('.hcf-probe');
+  function vertexReading(state){
+    // The mesh is the full field. Only the marked vertex is being stepped.
+    // A pinned explanation must never advance the query or recolour its result.
+    const line=state.line,result=task.result;
+    probe.dataset.line=line;
+    probe.firstChild.textContent='#'+fmt(task.vertex)+' · L'+(line+1);
+    const output=probe.lastChild;
+    if(result){
+      const rgb='#'+result.slice(1).map(v=>Math.round(255*Math.max(0,Math.min(1,v))).toString(16).padStart(2,'0')).join('');
+      output.textContent='RGB '+rgb;
+      output.style.setProperty('--sample',rgb);
+    }else{
+      output.textContent=line>0?state.values[line]:'';
+      output.style.removeProperty('--sample');
+    }
+    output.classList.toggle('has-colour',!!result);
+    probe.title=state.values[line]||'';
+  }
   function display(follow){
     if(!task||busy)return;
     const state=runner.state();
     const i=pin>=0?pin:state.line;
     state.trace.label='#'+fmt(task.vertex);
     const selected=trace.paint(state,mode==='trace',rows,pin);
-    for(let j=0;j<rows.length;j++)rows[j].classList.toggle('on',j===i);
+    vertexReading(state);
+    for(let j=0;j<rows.length;j++){
+      rows[j].classList.toggle('on',j===state.line);
+      rows[j].classList.toggle('picked',j===pin);
+    }
     if(follow&&i>=0&&!trace.expanded&&mode==='trace'){
       const b=rows[i].getBoundingClientRect(),s=scroll.getBoundingClientRect();
       if(b.top<s.top+6||b.bottom>s.bottom-6)scroll.scrollTop+=b.top-s.top-s.height*.38;
     }
     if(i>=0){
-      headline.textContent='L'+(i+1);
+      headline.textContent=(pin>=0?t('Inspect ','查看 '):'')+'L'+(i+1);
       watch.textContent=selected?.value??state.values[i]??t('Not visited yet','尚未执行');
       note.textContent=task.notes[i];
     }
@@ -159,8 +183,8 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
       index.value=slider.value=task.term;
       $('.hcf-effect').textContent='Δs '+num(effect(task.a,task.term));
       scene.view(layer,task.term);
-      source.probe();
     }
+    source.probe();
     auto.setAttribute('aria-pressed',String(task.preferred==null));
     const [az,el]=scene.pose();
     $('.hcf-angle').textContent=az+'° / '+el+'°';

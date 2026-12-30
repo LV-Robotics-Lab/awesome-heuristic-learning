@@ -34,7 +34,8 @@ class Sensor:
             h.specular.any() or m.light_specular.any() or
             m.light_type[0] != 1 or tuple(m.light_dir[0]) != (0., 0., -1.)):
             raise ValueError('Unsupported camera configuration')
-        frame = js.jepa_camera(*c.lookat, float(c.distance), float(c.azimuth), float(c.elevation),
+        path = stack(sys._getframe(), [])
+        frame = js.jepa_camera(path, *c.lookat, float(c.distance), float(c.azimuth), float(c.elevation),
                                float(m.vis.global_.fovy), *h.ambient, float(h.diffuse[0]),
                                float(m.light_diffuse[0, 0]))
         return np.asarray(frame.to_py(), dtype=np.uint8).reshape(840, 1280, 3)
@@ -73,12 +74,16 @@ calls = {}
 lines = []
 
 
-def report(frame, names):
+def stack(frame, names):
     while frame and frame.f_code in calls:
         names.append(calls[frame.f_code])
         frame = frame.f_back
-    if names:
-        js.jepa_enter(' › '.join(reversed(names)))
+    return ' › '.join(reversed(names))
+
+
+def report(frame, names):
+    if path := stack(frame, names):
+        js.jepa_enter(path)
 
 
 def enter(code, offset):
@@ -107,7 +112,7 @@ def follow(code, prefix):
             if name.startswith('<'):
                 name = name[1:-1] + '@' + str(child.co_firstlineno)
             calls[child] = prefix + name
-            mask = monitor.events.PY_START | monitor.events.LINE
+            mask = monitor.events.PY_START | monitor.events.PY_RESUME | monitor.events.LINE
             if name in {'T', 'R', 'M', 'G'} or name.startswith('lambda'):
                 mask |= monitor.events.CALL
             monitor.set_local_events(tool, child, mask)
@@ -115,10 +120,16 @@ def follow(code, prefix):
 
 
 monitor.register_callback(tool, monitor.events.PY_START, enter)
+monitor.register_callback(tool, monitor.events.PY_RESUME, enter)
 monitor.register_callback(tool, monitor.events.LINE, visit)
 monitor.register_callback(tool, monitor.events.CALL, opencv)
 follow(first, 'brain.')
 follow(second, 'eye.')
+# Include the Python camera adapter when crossing into the live JS sensor.
+# Its lines are outside the two displayed program files.
+for method in (Sensor.update_scene, Sensor.render):
+    calls[method.__code__] = method.__qualname__
+    monitor.set_local_events(tool, method.__code__, monitor.events.PY_START)
 cam = eye.Camera(optics())
 image = None
 

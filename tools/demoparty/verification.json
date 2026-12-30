@@ -1,0 +1,342 @@
+{
+  "summary": {
+    "cases": 12,
+    "native_passes": 12,
+    "browser_passes": 12,
+    "verdict_matches": 12,
+    "cycles_equal": 11,
+    "images_equal": 12,
+    "camera_ticks_equal": 11,
+    "phase_ticks_equal": 11,
+    "phase_order_equal": 12,
+    "browser_images": 385,
+    "browser_cycles": 12342,
+    "browser_lines": 86791
+  },
+  "pairs": [
+    {
+      "task": "jepa",
+      "layout": "default",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        1433,
+        1433
+      ],
+      "images": [
+        31,
+        31
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 1433,
+      "max_rad": 0.0009805121866017785,
+      "max_finger_m": 0.00022979573251705881,
+      "browser_lines": 10063,
+      "browser_call_paths": 51,
+      "msaa": 4
+    },
+    {
+      "task": "cube",
+      "layout": "default",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        919,
+        919
+      ],
+      "images": [
+        16,
+        16
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 919,
+      "max_rad": 1.7763568394002505e-15,
+      "max_finger_m": 0.0,
+      "browser_lines": 6450,
+      "browser_call_paths": 47,
+      "msaa": 4
+    },
+    {
+      "task": "marker",
+      "layout": "default",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        660,
+        660
+      ],
+      "images": [
+        17,
+        17
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 660,
+      "max_rad": 5.232630075902023e-07,
+      "max_finger_m": 5.7440764998639704e-08,
+      "browser_lines": 4638,
+      "browser_call_paths": 67,
+      "msaa": 4
+    },
+    {
+      "task": "airpods",
+      "layout": "default",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        1182,
+        1182
+      ],
+      "images": [
+        71,
+        71
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 1182,
+      "max_rad": 2.3648117775110222e-07,
+      "max_finger_m": 8.60978414257696e-09,
+      "browser_lines": 8346,
+      "browser_call_paths": 130,
+      "msaa": 4
+    },
+    {
+      "task": "jepa",
+      "layout": "42",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        1436,
+        1436
+      ],
+      "images": [
+        32,
+        32
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 1436,
+      "max_rad": 0.0027215747701242188,
+      "max_finger_m": 0.0001604511348010096,
+      "browser_lines": 10085,
+      "browser_call_paths": 51,
+      "msaa": 4
+    },
+    {
+      "task": "cube",
+      "layout": "42",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        919,
+        919
+      ],
+      "images": [
+        16,
+        16
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 919,
+      "max_rad": 8.881784197001252e-16,
+      "max_finger_m": 0.0,
+      "browser_lines": 6450,
+      "browser_call_paths": 47,
+      "msaa": 4
+    },
+    {
+      "task": "marker",
+      "layout": "42",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        661,
+        662
+      ],
+      "images": [
+        17,
+        17
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": false,
+      "phase_ticks_equal": false,
+      "phase_order_equal": true,
+      "compared_ticks": 661,
+      "max_rad": 0.028923452205471323,
+      "max_finger_m": 0.00043093336260155435,
+      "browser_lines": 4652,
+      "browser_call_paths": 67,
+      "msaa": 4
+    },
+    {
+      "task": "airpods",
+      "layout": "42",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        937,
+        937
+      ],
+      "images": [
+        50,
+        50
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 937,
+      "max_rad": 4.961448207829733e-08,
+      "max_finger_m": 1.4299877254542182e-10,
+      "browser_lines": 6610,
+      "browser_call_paths": 120,
+      "msaa": 4
+    },
+    {
+      "task": "jepa",
+      "layout": "1037858385120418",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        1435,
+        1435
+      ],
+      "images": [
+        31,
+        31
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 1435,
+      "max_rad": 0.002840317721046759,
+      "max_finger_m": 0.0001504294101578596,
+      "browser_lines": 10077,
+      "browser_call_paths": 51,
+      "msaa": 4
+    },
+    {
+      "task": "cube",
+      "layout": "1037858385120418",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        920,
+        920
+      ],
+      "images": [
+        16,
+        16
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 920,
+      "max_rad": 1.3322676295501878e-15,
+      "max_finger_m": 0.0,
+      "browser_lines": 6457,
+      "browser_call_paths": 47,
+      "msaa": 4
+    },
+    {
+      "task": "marker",
+      "layout": "1037858385120418",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        662,
+        662
+      ],
+      "images": [
+        17,
+        17
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 662,
+      "max_rad": 0.0048787297929551166,
+      "max_finger_m": 2.4490077561029056e-07,
+      "browser_lines": 4652,
+      "browser_call_paths": 67,
+      "msaa": 4
+    },
+    {
+      "task": "airpods",
+      "layout": "1037858385120418",
+      "native": true,
+      "browser": true,
+      "cycles": [
+        1177,
+        1177
+      ],
+      "images": [
+        71,
+        71
+      ],
+      "retries": [
+        0,
+        0
+      ],
+      "camera_ticks_equal": true,
+      "phase_ticks_equal": true,
+      "phase_order_equal": true,
+      "compared_ticks": 1177,
+      "max_rad": 3.935052137471473e-07,
+      "max_finger_m": 8.266511336563198e-09,
+      "browser_lines": 8311,
+      "browser_call_paths": 130,
+      "msaa": 4
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import {tracePanel} from '../trace-panel.js';
-import {source,lines,bytes} from './engine.js?v=views';
+import {source,lines,bytes,dictionaryBytes} from './engine.js?v=stream';
 import {decode,digest,rectangle} from './image.js?v=views';
-import {display,pipeline} from './preview.js?v=views';
+import {display,pipeline} from './preview.js?v=stream';
 import {CallLog,invoke} from '../calls.js';
 import {weights} from './weights.js';
 
@@ -10,7 +10,7 @@ const modelFile=source.replace('github.com','raw.githubusercontent.com').replace
 const modelHash='975d91b0dd980d7c88977646cca1c3472d02c4d3d7b74466a359ad1ecd4c5f80';
 const safe='target="_blank" rel="noopener noreferrer"';
 const fmt=n=>n.toLocaleString('en-US');
-const mb=(bytes/1048576).toFixed(2);
+const mib=count=>(count/1048576).toFixed(2),mb=mib(bytes);
 // Ten didactic examples from the existing pinned 90-photo archive, across
 // all nine classes. Eight correct, two mistakes (one still inside Top 5).
 // Selection is based on published answers; it is not an accuracy estimate.
@@ -164,24 +164,25 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   const hint=$('.im-progress'),message=$('.im-message');
   let session=0,idx=curatedPhotos[0],tour=true,photo=null,row=null,custom=false,failed=false,problem='',loaded=false;
   let at=-1,byLine=[],timer=0,selected=null,waiting=false,mode='idle',pre=null,final=null,ready=false;
-  let localWeights=null,abort,worker=null,reading=false,retrieved=false,view='trace',percent=0,decoding=true;
+  let localWeights=null,abort,worker=null,reading=false,retrieved=false,view='trace',received=0,decoding=true;
+  let buffered=0,blocked=null;
   const details=[
     t('A center crop keeps the short side at 480 pixels. The classifier reads the RGB pixels. The published answers stay outside the worker.',
       '从中心裁剪并把短边缩放到 480 像素。分类器读取 RGB 像素，原作者的答案不传给计算程序。'),
-    t('data.pt stores a dictionary fitted by clustering and EM, plus class weights solved from labeled training examples. The agent designed the algorithm. It did not write each value.',
-      'data.pt 里有聚类与 EM 拟合的 992 个模式，以及用标注图像求解的分类权重。智能体设计了算法，文件里的数值来自训练数据。'),
+    t('Start streaming data.pt. All nine edge grids use only the RGB crop, so they can run while the checkpoint arrives.',
+      '开始读取 data.pt。九个尺度的边缘计算只需要当前的 RGB 裁图，可以与参数下载同时进行。'),
     t('The short side takes nine sizes from 480 down to 36 pixels. This lets the same pattern appear at different scales.',
       '短边从 480 到 36 像素共九个尺度，让不同大小的相似图案能被同一个模式识别。'),
     t('Each patch spans 4 × 4 cells. The program measures color, position and gradients. Edge hue shows the strongest direction and brightness shows the total gradient.',
       '每个图块覆盖 4 × 4 个小格。程序提取颜色、位置和梯度。边缘图的色相表示最强方向，亮度表示梯度总强度。'),
-    t('Use the original patch descriptors once, then reverse them horizontally and remap their gradient directions.',
-      '先处理原始图块，再左右翻转描述符，并调整梯度方向。'),
+    t('Verify the first '+mib(dictionaryBytes)+' MiB. They contain the learned dictionary for 992 patterns. Match the original patches and then their horizontal reflections.',
+      '校验前 '+mib(dictionaryBytes)+' MiB，其中包含训练得到的 992 个模式。先匹配原图图块，再匹配水平翻转的图块。'),
     t('Each patch votes for patterns. Accumulate the differences in count, mean and variance. In Patches, point to a region to see the strongest pattern and its share of the vote.',
       '每块给各模式分配权重，累积数量、均值和方差的偏差。切到「图块」，指向任一区域可看最匹配的模式及其权重。'),
     t('Combine both views, normalize and round to signed bytes. Each pattern contributes 241 values. Together the 992 patterns give 239,072 features.',
       '合并原图与镜像，归一化并量化为有符号字节。每个模式有 241 项，992 个模式合计 239,072 项。'),
-    t('Subtract the center estimated during training. Divide by the vector length to obtain the input q for the class scores.',
-      '减去用训练集估计的中心，再除以向量长度，得到用于分类的 q。'),
+    t('Verify all '+mb+' MiB before reading the class weights. Subtract the learned center, then divide by the vector length to form q.',
+      '校验完整的 '+mb+' MiB 参数文件后再读取分类权重。减去训练集估计的中心，再除以向量长度，得到 q。'),
     t('For each of the 1,000 classes, unpack the one-bit and two-bit weights, take their dot product with q and apply the class gain.',
       '对 1,000 类逐一解开一位和两位的权重，与 q 做点积，再乘上类别系数。'),
     t('Divide the scores by their standard deviation. Before rerank shows the leaders at this point. These scores are not probabilities.',
@@ -257,7 +258,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     if(!e)return '—';
     switch(e.line){
       case 0:return photo.width+' × '+photo.height+' × 3';
-      case 1:return fmt(bytes)+' B'+(e.cached?t(' · reused',' · 已载入'):'' );
+      case 1:return e.cached?t('Reused data.pt','复用 data.pt'):t('Reading data.pt','正在读取 data.pt');
       case 2:return 'n = '+e.n;
       case 3:return fmt(e.total)+' '+t('patches','个图块');
       case 4:return 'flip = '+(e.side?'True':'False');
@@ -280,7 +281,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       div.classList.toggle('inspected',j===selected);
     });
     const visit=calls.paint({trace:execution,line:at,values:byLine.map(explain)},view==='trace',listing,selected??-1);
-    $('.im-line output').textContent=pending===i?percent+'%':(visit?.value??(i<0?'RGB':explain(byLine[i])));
+    $('.im-line output').textContent=pending===i?amount():(visit?.value??(i<0?'RGB':explain(byLine[i])));
     if(view==='trace'&&!calls.expanded&&i>=0){
       const box=$('.im-trace'),el=listing[i],a=el.getBoundingClientRect(),b=box.getBoundingClientRect();
       if(a.top<b.top)box.scrollTop-=b.top-a.top+4;
@@ -302,10 +303,27 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     $('.runstate').textContent=decoding?t('Opening','读取中'):problem?t('Unavailable','未就绪'):
       final?t('Finished','已完成'):busy?t('Running','运行中'):at<0?t('Ready','就绪'):t('Paused','已暂停');
   }
+  function amount(){
+    const expected=pending===4?dictionaryBytes:bytes;
+    return received>=expected?t('Verifying…','正在校验…'):
+      mib(received)+' / '+mib(expected)+' MiB';
+  }
+  function transfer(){
+    if(mode==='idle')return;
+    received=buffered;
+    if(blocked!==null){
+      pending=blocked;
+      visuals.loading(pending,Math.min(received,pending===4?dictionaryBytes:bytes),
+        pending===4?dictionaryBytes:bytes);
+      inspect();
+    }
+    progress();
+  }
   function progress(){
     const warn=problem||(failed?t('JPEG decoding differs from the reference.','图片解码与原版不同。'):'');
     hint.textContent=warn||(decoding?t('Opening photo…','正在读取照片…'):
-      !ready&&pending===1?t('Weights','参数')+' · '+percent+'%':
+      !ready&&at>=1?(localWeights?t('Local file','本地文件'):t('Weights','参数'))+
+        ' · '+mib(received)+' / '+mb+' MiB':
       !ready&&localWeights?t('Local data.pt selected','已选择本机 data.pt'):
       !ready?t('First run downloads '+mb+' MiB.','首次运行需下载 '+mb+' MiB。'):
       !raw?'':row?t('ImageNetV2 · Photo ','ImageNetV2 · 图片 ')+(idx+1)+' / 90':
@@ -373,7 +391,8 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     clearTimeout(timer);mode='idle';controls();
   }
   function reset(){
-    session++;clearTimeout(timer);waiting=false;pending=held=photo=null;
+    session++;clearTimeout(timer);waiting=false;blocked=pending=held=photo=null;
+    hint.removeAttribute('title');
     execution={seq:0,complete:false,ops:[],visited:[]};
     byLine=[];pre=final=null;at=-1;selected=null;problem='';mode='idle';
     rank.options[0].disabled=false;
@@ -420,8 +439,9 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
 
   const byNumber=v=>Math.max(0,Math.min(89,Number(v)||0));
   function update(e){
-    pending=null;
-    if(e.line===1){ready=true;localWeights=null}
+    pending=blocked=null;received=buffered;
+    if(e.line===1){ready=e.cached;received=buffered=Math.max(buffered,e.received)}
+    if(e.line===7){ready=true;localWeights=null}
     if(e.line===3)layers[1].disabled=false;
     if(e.line===5)layers[2].disabled=false;
     if(e.line>=8&&e.line<11)layer('photo',true);
@@ -445,36 +465,40 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   }
   function failure(reason){
     if(signal.aborted)return;
-    waiting=false;ready=false;worker?.terminate();worker=null;percent=0;
+    waiting=false;ready=false;worker?.terminate();worker=null;buffered=received=0;
+    blocked=pending=null;
     problem=localWeights?t('Check data.pt or retry online.','请检查权重文件或在线重试。'):
       t('Retry, or load data.pt under Original.','请重试或在「原始代码」载入 data.pt。');
     localWeights=null;
-    hint.title=String(reason);pause();progress();
+    hint.title=String(reason);pause();visuals.unavailable();inspect();progress();
   }
   function makeWorker(){
-    const w=new Worker(new URL('./worker.js?v=views',import.meta.url),{type:'module'});
+    const w=new Worker(new URL('./worker.js?v=stream',import.meta.url),{type:'module'});
     w.onmessage=({data:d})=>{
       if(signal.aborted||d.session!==session||w!==worker)return;
       if(d.detail){params.update(d.detail);return}
-      if(d.error){failure(d.error);return}
-      if('percent' in d){
-        if(mode==='idle')return;
-        percent=d.percent;progress();visuals.loading(percent,mb,!!localWeights);inspect();return;
+      if(d.received!==undefined){
+        buffered=d.received;
+        if(d.pending!==undefined)blocked=d.pending;
+        transfer();return;
       }
       waiting=false;
-      // Pause and inspector must freeze both sides even if a worker finishes mid-call.
-      if(mode==='idle')held=d.ev;
+      // An in-flight operation may settle during a pause. Do not paint it
+      // or advance the trace until the user resumes or steps a line.
+      if(mode==='idle')held=d;
+      else if(d.error)failure(d.error);
       else update(d.ev);
     };
     w.onerror=e=>{if(w===worker)failure(e.message)};
     return w;
   }
   function advance(){
-    if(mode==='idle'||waiting||signal.aborted||!raw||final)return;
+    if(mode==='idle'||signal.aborted||!raw||final)return;
+    if(waiting){transfer();return}
     if(document.hidden||document.querySelector('dialog[open]')){
       timer=setTimeout(advance,250);return;
     }
-    if(held){const ev=held;held=null;update(ev);return}
+    if(held){const d=held;held=null;if(d.error)failure(d.error);else update(d.ev);return}
     if(at===-1){
       const {data,width,height}=raw;
       function* prepare(){
@@ -488,9 +512,6 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
         if(job===session&&!signal.aborted&&hash!==row.crop){failed=true;progress()}
       });
       update(first);return;
-    }
-    if(at===0&&!ready){
-      pending=1;visuals.loading(percent,mb,!!localWeights);progress();inspect();
     }
     waiting=true;
     try{
@@ -509,7 +530,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   step.onclick=()=>start('line');
   $('.reset').onclick=()=>{
     if(decoding||!loaded)return;
-    if(!ready&&worker){worker.terminate();worker=null;percent=0}
+    if(!ready&&worker){worker.terminate();worker=null;buffered=received=0}
     if(!raw)choose(idx);
     else reset();
   };
@@ -522,7 +543,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       hint.textContent=t('Expected a 65,197,749-byte data.pt.','data.pt 应为 65,197,749 字节。');
       hint.classList.add('warning');return;
     }
-    worker?.terminate();worker=null;percent=0;ready=false;localWeights=f;
+    worker?.terminate();worker=null;buffered=received=0;ready=false;localWeights=f;
     reset();start('play');
   };
   $('.im-upload').onclick=()=>file.click();

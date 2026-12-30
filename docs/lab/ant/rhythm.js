@@ -11,7 +11,7 @@ const archive='https://github.com/Trinkle23897/learning-beyond-gradients/blob/7c
 function yaw(q,math){
   invoke('normalize',()=>normalize(q,0));
   const [w,x,y,z]=q;
-  return math.atan2(2*(w*z+x*y),1-2*(y*y+z*z));
+  return invoke('atan2',()=>math.atan2(2*(w*z+x*y),1-2*(y*y+z*z)));
 }
 
 export function rhythm(data,id,zh=false){
@@ -32,13 +32,14 @@ export function rhythm(data,id,zh=false){
     'mj_step(m, d, nstep=5)'
   ];
   function wave(angles,fn,key){
+    const trig=key==='hip'?'sin':'cos';
     return angles.map(a=>{
       // Accumulate in log order. Keeping an unwrapped phase matters at
       // foot contact even when wrapped angles are equivalent on paper.
-      let target=p[key+'_bias']+p[key+'_amp']*fn(a);
+      let target=p[key+'_bias']+p[key+'_amp']*invoke(trig,()=>fn(a));
       for(let h=2;h<=n;h++){
         const prefix=key+'_h'+h+'_';
-        target+=p[prefix+'amp']*fn(h*a+p[prefix+'phase']);
+        target+=p[prefix+'amp']*invoke(trig,()=>fn(h*a+p[prefix+'phase']));
       }
       return target;
     });

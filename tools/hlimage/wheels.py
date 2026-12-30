@@ -29,6 +29,7 @@ def main():
 
     visit('scikit-image')
     visit('opencv-python')
+    visit('scikit-learn')  # Cheng’s 999-byte tabletop policy uses DBSCAN.
     dest = TARGET / 'wheels'
     dest.mkdir(parents=True, exist_ok=True)
     for name in sorted(names):

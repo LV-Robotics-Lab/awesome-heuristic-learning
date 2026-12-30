@@ -5,8 +5,9 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[2] / 'docs/lab/envpool'
 HEADER = """// EnvPool 1.4.0. Copyright 2026 Garena Online Private Limited. Apache-2.0.
 // Generated from the packaged Python by tools/envpool/translate.py.
+import {invoke} from '../calls.js';
 const {abs,max,min,sqrt}=Math;
-const clip=(x,lo,hi)=>max(lo,min(hi,x));
+const clip=(x,lo,hi)=>invoke('clip',()=>max(lo,min(hi,x)));
 const log=(line,...v)=>({line,value:v.map(x=>x.toFixed(4)).join(', ')});
 """
 # The solver is single-environment. Split the vector observations and
@@ -22,17 +23,17 @@ export function* trot({qpos:q,qvel:v},step,{phase_sin:sin,tilt_angle:atan2,sat})
 // In the pinned MJCF the tips_arm, object and goal bodies have IDs 10–12.
 export const points=d=>d.xpos.subarray(30,39);
 export function* pusher(d,step,{phase_sin:sin,phase_cos:cos,tilt_angle:atan2,gap_length:hypot,bend_angle:acos}){
-  const [tx,ty,tz,px,py,pz,gx,gy]=points(d);
-  const dx=gx-px,dy=gy-py,rx=px-tx,ry=py-ty,rz=pz-tz;
+  const [tx,ty,tz,px,py,pz,gx,gy]=invoke('points',()=>points(d));
   yield log(0,tx,ty,px,py,gx,gy);
+  const dx=gx-px,dy=gy-py,rx=px-tx,ry=py-ty,rz=pz-tz;
 """,
 }
 END = {
-    'trot': """  const action=torque.map(sat);
-  const compression=max(0,0.43-height-0.022*vz);
+    'trot': """  const compression=max(0,0.43-height-0.022*vz);
   const cap=clip(0.72+0.034*vx-2*compression,0.48,1);
-  for(const i of [2,3,6,7])action[i]=clip(action[i],-cap,cap);
   yield log(6,cap);
+  const action=torque.map(sat);
+  for(const i of [2,3,6,7])action[i]=clip(action[i],-cap,cap);
   return action;
 }
 """,

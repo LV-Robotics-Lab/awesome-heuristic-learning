@@ -3,6 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import csv, hashlib, json, sys, base64
 import readme
+from wsp.generate import generate as generate_wsp
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -106,6 +107,7 @@ def generate():
         assert all(scope['why']) and scope['source'].startswith('https://'), e['id']
     discussion_links(records)
     study_guides(entries)
+    generate_wsp()
     bundle = {'pong':pong_results(), 'pixel':load('pixel'), 'entries': entries, 'related':related, 'media':media, 'samples':samples, 'scopes':readme.SCOPES}
     # Embed the download so it works from file URLs and static hosts alike.
     bundle['bibtex'] = (DOCS / 'awesome-heuristic-learning.bib').read_text(encoding='utf-8').strip()

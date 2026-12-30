@@ -2,7 +2,7 @@
 
 [Watch the authors’ recording](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-myjepa) · [Original policy](https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/rgb/policy.py) · [Published scores](https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/reports/rgb/rgb-test-1798549088498491896/summary.json) · [Local results and failed trial indices](verification.json)
 
-Two six-axis arms work from RGB images in MuJoCo. For the letters, the policy can inspect a wrist view after a grasp and ask for another image. In the push test the scene changes while the arms are moving. The policy receives the ordinary letter instruction in both cases. Vision, calibration and the decision rule occupy 4,335 bytes together. The simulator, camera implementation, inverse kinematics and low-level servo control are separate.
+Two six-axis arms work from RGB images in MuJoCo. For the letters, the policy checks a wrist image before lowering the last 29 mm and closing the gripper. If the letter has moved, it withdraws and asks for another overhead image. In the push test the scene changes while the arms are moving. The policy receives the ordinary letter instruction in both cases. Vision, calibration and the decision rule occupy 4,335 bytes together. The simulator, camera implementation, inverse kinematics and low-level servo control are separate.
 
 The original evaluator ran offline with the published test root. Each task used 5,000 trials. All success counts and counts for each error label agree. A failed trial can have several labels.
 

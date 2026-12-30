@@ -1,3 +1,4 @@
+import {sourceTrace} from '../jepa2265/trace.js';
 import {settings,seeds,conditions} from './trials.js';
 export {settings};
 
@@ -83,10 +84,12 @@ export function controls({panel,options,t,reload}){
   expand(false);
   inset.onclick=()=>expand(inset.getAttribute('aria-expanded')!=='true');
   inset.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();expand(false)}};
+  const mark=sourceTrace(panel,t,'policy.py',reactive?'tracking.py':'');
   let last=-1;
   function mount(){q('.viewport').append(inset,badge)}
   function paint(s){
     const p=s.piper;
+    mark(p.visits);
     if(s.reset||p.rgbAt<0){
       last=-1;inset.hidden=true;expand(false);
     }
@@ -102,5 +105,5 @@ export function controls({panel,options,t,reload}){
     badge.hidden=!p.pressure;
     if(p.pressure)badge.textContent=t('Push ','外力 ')+p.pressure+' / 4';
   }
-  return {mount,paint,hide(){expand(false)}};
+  return {liveSource:true,mount,paint,hide(){expand(false)}};
 }

@@ -50,7 +50,8 @@ export function legend(env,id,t,reading,force,notice){
   const lunar=env.key==='lunar',state=env.state;
   if(lunar){
     reading.textContent=t('Feet down ','支腿触地 ')+(state[6]+state[7])+'/2';
-    force.textContent=env.action==null?'—':[t('Coast','关机'),t('Jet 1','喷口 1'),t('Main jet','主发动机'),t('Jet 3','喷口 3')][env.action];
+    const names=[t('Coast','关机'),t('Jet 1','喷口 1'),t('Main jet','主发动机'),t('Jet 3','喷口 3')];
+    force.textContent=env.pending!=null?t('Next ','待执行 ')+names[env.pending]:env.action==null?'—':names[env.action];
   }else{
     const phase=env.gait.phase;
     reading.textContent=t('Feet down ','脚触地 ')+(state[8]+state[13])+'/2';

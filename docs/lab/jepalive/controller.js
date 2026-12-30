@@ -59,7 +59,7 @@ export async function controller(task,read,signal){
     runtime(),upstream('policy.py',signal),
     read('tracking.py').then(b=>verified(b,'4dc256d095458e9324d03fbf083a57735b7d8c111c27314f7400fc768fcb6fe1')),
     task==='tracking'?upstream('tracking.csv',signal):null,
-    read('bridge.py').then(b=>verified(b,'04a181c6007b2ed1bd92fc8bdcbb2b916157c99b6571f00864953bad85ce1140'))
+    read('bridge.py').then(b=>verified(b,'182dd8a78c3fc5df2c6e68b1ab3549722054b18f6f1dfa2e93d98a1f56c90d5f'))
   ]);
   signal.throwIfAborted();
   py.FS.mkdirTree('/piper');

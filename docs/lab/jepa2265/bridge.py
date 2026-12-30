@@ -41,11 +41,12 @@ def follow(node):
             if name.startswith('<'):
                 name = name[1:-1] + '@' + str(child.co_firstlineno)
             calls[child] = name
-            monitor.set_local_events(tool, child, monitor.events.PY_START | monitor.events.LINE)
+            monitor.set_local_events(tool, child, monitor.events.PY_START | monitor.events.PY_RESUME | monitor.events.LINE)
             follow(child)
 
 
 monitor.register_callback(tool, monitor.events.PY_START, enter)
+monitor.register_callback(tool, monitor.events.PY_RESUME, enter)
 monitor.register_callback(tool, monitor.events.LINE, line)
 follow(code)
 program = reply = None

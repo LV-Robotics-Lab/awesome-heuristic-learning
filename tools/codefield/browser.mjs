@@ -1,7 +1,8 @@
 // Optional UI smoke test. Supply playwright-core and a local Chrome executable.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {chromium} from 'playwright-core';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('playwright-core');
 const data=JSON.parse(fs.readFileSync(new URL('./results.json',import.meta.url)));
 const url=new URL(process.env.LAB_URL||'http://127.0.0.1:8000/');
 url.hash='codefield';url.searchParams.set('budget','10kB');
@@ -25,6 +26,10 @@ try{
       assert.equal(Number(await bench.getAttribute('data-triangles')),ref.triangles);
       assert.equal(Number(await bench.getAttribute('data-vertices')),ref.vertices);
       assert.equal(Number(await q('.exec-bar').getAttribute('data-operations')),id==='500B'?9:15);
+      assert.equal(await q('.hcf-probe').getAttribute('data-line'),id==='500B'?'6':'12');
+      assert.match(await q('.hcf-probe code').textContent(),/^RGB #[a-f0-9]{6}$/);
+      assert(await q('.hcf-probe').evaluate(p=>p.getBoundingClientRect().left>=
+        p.parentNode.querySelector('.hcf-camera').getBoundingClientRect().right));
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       const overflow=await bench.evaluate(el=>[...el.querySelectorAll('button,input,label,.tools,.measure,.stage-head,.editor-head')]
         .filter(node=>node.clientWidth&&node.scrollWidth>node.clientWidth+2).map(n=>n.className));
@@ -35,6 +40,10 @@ try{
     if(width===1366||width===390){
       await q('.exec-button').click();await q('.exec-list li button').nth(3).click();
       assert.match(await q('.hcf-watch output').innerText(),/^y = /);
+      // Inspecting a completed interpolation does not advance or rewind the scene.
+      assert.equal(await q('.listing .on b').textContent(),'13');
+      assert.equal(await q('.listing .picked b').textContent(),'3');
+      assert.equal(await q('.hcf-probe').getAttribute('data-line'),'12');
       await q('[data-mode="guide"]').click();assert.equal(await q('.hcf-guide tbody tr').count(),9);
       await q('[data-mode="source"]').click();
       await q('.hcf-files select').selectOption('weights');
@@ -43,6 +52,15 @@ try{
       assert.match(await q('.hcf-weights output').innerText(),/H\[97\]/);
       await q('[data-mode="trace"]').click();await q('.step').click();
       assert.equal(await q('.hcf-watch b').innerText(),'L1');
+      assert.equal(await q('.hcf-probe code').textContent(),'');
+      assert.equal(await q('.hcf-effect').textContent(),'Δs —');
+      for(const n of [2,3,3,3,4,5,6,7]){
+        await q('.step').click();
+        assert.equal(await q('.listing .on b').textContent(),String(n));
+        assert.equal(await q('.hcf-probe').getAttribute('data-line'),String(n-1));
+        assert.equal(await q('.hcf-probe code').textContent(),await q('.hcf-watch output').textContent());
+        assert.equal((await q('.hcf-effect').textContent())==='Δs —',n<4);
+      }
       await q('.speed select').selectOption('60');await q('.toggle').click();
       await page.waitForSelector('.codefield .exec-bar[data-complete="true"]');
       await q('[data-layer="1"]').click();

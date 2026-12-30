@@ -58,19 +58,20 @@ export function makePlanner(mj,model,math){
   function restore(){
     const q=d.qpos; q[0]=q[1]=0;
     q.set(obs.subarray(0,13),2);d.qvel.set(obs.subarray(13));
-    mj.mj_forward(model,d);
+    invoke('mj.mj_forward',()=>mj.mj_forward(model,d));
   }
   function begin(input){
-    obs.set(input);restore();
+    obs.set(input);invoke('restore',restore);
     // Applied actions use the scalar angle routines. Imagined trajectories
     // use JS math and a private MuJoCo 3.15.0 scratch world.
-    normalize(obs,1);attitude(obs,1,rpy,math);
-    duty=rhythmic(phase,d.qpos,d.qvel,rpy,base,math);
+    invoke('normalize',()=>normalize(obs,1));
+    invoke('attitude',()=>attitude(obs,1,rpy,math));
+    duty=invoke('rhythmic',()=>rhythmic(phase,d.qpos,d.qvel,rpy,base,math));
     best.set(plan);winner=0;
     return duty;
   }
   function rollout(residual){
-    restore();
+    invoke('restore',restore);
     const q=d.qpos,v=d.qvel,ctrl=d.ctrl;
     let total=0,p=phase;
     for(let k=0;k<80;k+=8){
@@ -81,7 +82,7 @@ export function makePlanner(mj,model,math){
         const a=clip(u[j]+residual[k+j]);ctrl[j]=a;cost+=a*a;
       }
       const x=q[0];
-      for(let i=0;i<5;i++)mj.mj_step(model,d);
+      for(let i=0;i<5;i++)invoke('mj.mj_step',()=>mj.mj_step(model,d));
       const vx=(q[0]-x)/.05,z=q[2];
       attitude(q,3,rpy);
       total+=vx+(.2<=z&&z<=1?1:-50);
@@ -100,7 +101,7 @@ export function makePlanner(mj,model,math){
     return score[0]=invoke('rollout',()=>rollout(best));
   }
   function perturb(){
-    for(let j=0;j<80;j++)test[j]=clip(best[j]+.07614211639071694*rng(),.12016284361036686);
+    for(let j=0;j<80;j++)test[j]=clip(best[j]+.07614211639071694*invoke('rng',rng),.12016284361036686);
     // NumPy smooths with the previous unmodified row.
     for(let j=79;j>=8;j--)test[j]=.6*test[j]+.4*test[j-8];
     return test[0];
@@ -120,12 +121,12 @@ export function makePlanner(mj,model,math){
   }
   function search(){warmStart();return improve();}
   function shift(){
-    phase+=advance(obs[13]);
+    phase+=invoke('advance',()=>advance(obs[13]));
     for(let j=0;j<72;j++)plan[j]=.504186948858276*best[j+8];
     plan.fill(0,72);
   }
   function act(){
-    for(let j=0;j<8;j++)command[j]=clip(base[j]+best[j]);
+    for(let j=0;j<8;j++)command[j]=invoke('clip',()=>clip(base[j]+best[j]));
     return command;
   }
   function commit(){shift();return act();}
@@ -139,7 +140,7 @@ export function observe(d){
   return obs;
 }
 export function step(d,action){
-  const x=d.xpos[3];d.ctrl.set(action);
+  const x=d.xpos[3];invoke('d.ctrl.set',()=>d.ctrl.set(action));
   invoke('d.step',()=>d.step(5));invoke('d.post',()=>d.post());
   const vx=(d.xpos[3]-x)/.05;
   let effort=0,contact=0;

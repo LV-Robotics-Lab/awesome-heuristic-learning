@@ -87,23 +87,26 @@ export async function load({zh,signal,options={}}){
   const fmt=v=>(Math.abs(v)<.0005?0:v).toFixed(3);
   const show=(...a)=>a.map(fmt).join('  ');
   const keys=new Set();
-  let p,c,w,v,o,X,Y,V,W,manual,walkT,count,fallen,programStart;
+  let p,c,w,v,o,X,Y,V,W,manual,requested,sampled,walkT,count,fallen,programStart;
   function reset(){
     mj.mj_resetData();
     p=c=w=v=o=X=Y=V=W=walkT=count=0;
-    manual=fallen=false;programStart=lines[0];
+    manual=requested=fallen=false;sampled=null;programStart=lines[0];
     keys.clear();
   }
   function drive(active){
-    manual=active!==null;
+    requested=active!==null;
     keys.clear();if(active)for(const k of active)keys.add(k);
   }
   function* tick(){
+    // Key updates may arrive while the controller is suspended. Commit the
+    // source and command together only on the next input read.
+    manual=requested;sampled=manual?[...keys]:null;
     if(w>.95&&v>.2)walkT+=.002;
     else if(v<=.05)walkT=0;
     programStart=manual?'V, W = keysToVW(keys, d.time, X, v, w, walkT)':'V, W = schedule(d.time)';
     [V,W]=manual?invoke('keysToVW',()=>keysToVW(keys,data.time,X,v,w,walkT)):invoke('schedule',()=>schedule(data.time));
-    yield {line:0,value:(manual?([...keys].join('+')||'∅')+'  ':'')+'V '+fmt(V)+'   W '+fmt(W)};
+    yield {line:0,value:(manual?(sampled.join('+')||'∅')+'  ':'')+'V '+fmt(V)+'   W '+fmt(W)};
     const pos=data.qpos,vel=data.qvel;
     const qw=pos[3],qx=pos[4],qy=pos[5],z=pos[6];
     yield {line:1,value:show(qw,qx,qy,z)};
@@ -164,7 +167,7 @@ export async function load({zh,signal,options={}}){
   function readout(){
     return [[zh?'前进速度':'Forward',fmt(X)+' m/s'],[zh?'骨盆高度':'Hip height',fmt(data.qpos[2])+' m']];
   }
-  function detail(){return {programStart,drive:{manual,V,W,v,o,fallen,phase:p,hip:data.qpos[2]}}}
+  function detail(){return {programStart,drive:{manual,keys:sampled,V,W,v,o,fallen,phase:p,hip:data.qpos[2]}}}
   const camera={target:[0,0,.68],eye:[1.72,-2.22,1.49],fit:.76,fov:36,follow:true,scene:'g1walk'};
   reset();
   return {mj,model,data,source,lines,raw,readout,tick,reset,drive,detail,camera,guide:describe(zh)};

@@ -10,7 +10,19 @@
 .contact-case .contact-slider input{accent-color:#a6c7f2;min-width:0}
 .contact-case .contact-probe{color:inherit;text-decoration:underline}
 .contact-case .contact-path{font:11.5px/1.5 var(--mono);color:#8f9bad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 4px 6px 38px}
+.bench.contact-case:not(.expanded,.explaining) .listing:has(>div:nth-child(14)) .statement{padding-block:1.5px;line-height:1.33}
+.bench.contact-case:not(.expanded,.explaining) .scrollcode:has(.listing:not([hidden])){padding-block:6px}
 ::highlight(contact-lines){background:#476546;color:#f2ffe1}
+::highlight(contact-wait){background:#ffb370;color:#231a18}
+.contact-case .contact-cloud{position:absolute;top:12px;right:12px;background:#1b201ff2;color:#dcecfb;border:1px solid #505955;border-radius:7px;padding:6px 9px;font:500 12px var(--sans,system-ui)}
+.contact-case .contact-cloud:disabled{color:#8d9aa3}
+.contact-case .contact-cloud[aria-pressed=true]{color:#1d2432;background:#e2efff}
+.contact-case .contact-depth{position:absolute;top:46px;right:12px;pointer-events:none;width:min(44%,210px);border-radius:6px;overflow:hidden;border:1px solid #506173;background:#141a22;color:#d7e9fc;text-align:center;font:11px/1.8 var(--mono)}
+.contact-case .contact-depth canvas{width:100%;height:auto;display:block}
+@container stage (max-width:410px){
+  .contact-case .contact-cloud{top:10px;right:8px;font-size:11px}
+  .contact-case .contact-depth{top:41px;right:8px;font-size:9px}
+}
 @media(max-width:450px),(min-width:821px) and (max-width:995px){
  .contact-case .table-actions{gap:3px;left:7px;bottom:11px}
  .contact-case .table-actions button{font-size:11px;padding:7px 6px}

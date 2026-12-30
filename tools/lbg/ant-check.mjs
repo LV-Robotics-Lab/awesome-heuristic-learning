@@ -54,25 +54,35 @@ async function closed(page,ref,episode){
     const worker=new Worker('../worker.js?v=joint',{type:'module'});
     const rows=[];
     const lines=gait?9:10;
-    let cursor=0,obs;
+    const visits=gait?[0,1,2,3,4,5,6,7,8]:
+      [0,1,2,...Array.from({length:95},()=>[3,4,5,6]).flat(),7,8,9];
+    let obs;
     function finish(error){worker.terminate();if(error)reject(Error(error));else resolve(rows);}
     worker.onerror=e=>finish(e.message);
     worker.onmessage=({data:s})=>{
       if(s.error)return finish(s.error);
       if(s.start){
         if(s.lines.length!==lines||s.ant.episode!==i||s.ant.count!==0)return finish('Wrong reset');
-      }else if(s.done){
-        if(s.ant.count!==rows.length)return finish('Wrong final step');
-        return finish();
+      }else if(s.line===0&&!obs){
+        // Capture the observation before planning. A single 50 ms advance
+        // then returns all visited lines, including each of the 95 trials.
+        if(s.trace.ops.length!==1||s.trace.complete||s.ant.count!==rows.length)return finish('Bad observation');
+        obs=Array.from(s.ant.obs);
+        worker.postMessage({action:'advance',mode:'1',seconds:.05});
+        return;
       }else{
-        if(s.line===0)obs=Array.from(s.ant.obs);
-        if(s.line!==cursor%lines)return finish('Unexpected line '+s.line);
-        cursor++;
-        if(s.line===lines-1){
-          if(s.ant.count!==rows.length+1||!Number.isFinite(s.ant.total))return finish('Invalid step');
-          rows.push({...s.ant,obs,u:Array.from(s.ant.u)});
+        const ops=s.trace.ops;
+        if(!obs||s.line!==lines-1||!s.trace.complete||ops.length!==visits.length||
+          visits.some((line,i)=>line!==ops[i].line))return finish('Unexpected visits at '+rows.length);
+        if(!gait){
+          const sims=ops.filter(o=>o.line===2||o.line===5);
+          if(sims.length!==96||sims.some(o=>!o.calls?.some(c=>c.path.endsWith('rollout › mj.mj_step')&&c.n===50)))
+            return finish('Wrong planning budget');
         }
-        if(cursor>1000*lines)return finish('Did not stop after 1000 steps');
+        if(s.ant.count!==rows.length+1||!Number.isFinite(s.ant.total))return finish('Invalid step');
+        rows.push({...s.ant,obs,u:Array.from(s.ant.u)});obs=null;
+        if(s.done)return finish();
+        if(rows.length>=1000)return finish('Did not stop after 1000 steps');
       }
       worker.postMessage({action:'step'});
     };

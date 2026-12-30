@@ -143,7 +143,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   customOption.hidden=true;
   const params=new URL(location.href).searchParams;
   if(Object.hasOwn(pairs,params.get('pair')))select.value=params.get('pair');
-  let python,busy=false,paused=false,canPause=true,ready=false,waiting=false,upload=false;
+  let python,busy=false,paused=false,suspended=false,canPause=true,ready=false,waiting=false,upload=false;
   let active=0,items=[],currentView='trace',serial=0,code=[],cursor=0,watchdog,error='',progress='';
   const rows=new Map();
   const historyView=pythonPanel($('.hi-mid'),t,rows,(i,pos)=>{
@@ -163,12 +163,12 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     const review=!busy&&!!current?.result;
     const title=busy?(paused?t('Resume','继续'):t('Pause','暂停')):
       error?t('Retry','重试'):review?t('Run again','重新运行'):upload?t('Classify','识别'):t('Run both','运行两张');
-    const status=busy?(paused?t('Paused','已暂停'):!ready?t('Loading Python','加载 Python'):t('Running','运行中')):
+    const status=busy?(!ready?t('Loading Python','加载 Python'):paused?(suspended?t('Paused','已暂停'):t('Pausing…','暂停中…')):t('Running','运行中')):
       error?t('Unavailable','未就绪'):waiting?t('Loading','加载中'):!review?t('Ready','就绪'):
       cursor<length-1?t('Reviewing','回看中'):t('Finished','已完成');
     toggle.innerHTML=svg(busy&&!paused?'pause':'play')+'<span>'+title+'</span>';
     toggle.disabled=waiting||(busy&&(!canPause||!ready));
-    step.disabled=waiting||!!error||(busy&&(!ready||!canPause))||(!busy&&!review&&ready&&!canPause)||(review&&cursor>=length-1);
+    step.disabled=waiting||!!error||(busy&&(!ready||!canPause||paused&&!suspended))||(!busy&&!review&&ready&&!canPause)||(review&&cursor>=length-1);
     select.disabled=$('.hi-upload').disabled=busy;
     $('.runstate').textContent=status;
     bench.classList.toggle('playing',busy&&!paused);
@@ -190,8 +190,8 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     currentView=name;
     for(const b of panel.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===name));
     for(const k in views)views[k].hidden=k!==name;
-    record();
     if(name==='trace')focusLine(items[active]?.events[cursor]?.[0]);
+    record();
     if(name==='rule')rules();
     if(name==='source'&&code.length)source.textContent=code.join('\n');
   }
@@ -236,7 +236,11 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       if(busy&&!paused&&canPause)hold(true);
       const i=items[active]?.events.findIndex(e=>e[0]===n);
       if(!busy&&i>=0){review(i);return}
-      readout(n,[]);
+      // Looking ahead changes only the annotation. The displayed line,
+      // values and call path still belong to Python's actual suspension.
+      const current=items[active]?.events[cursor];
+      readout(...(current||[]));
+      if(n!==current?.[0])$('.hi-readout p').textContent='L'+n+' · '+explain(n,t);
     };
     return row;
   }
@@ -260,12 +264,13 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     return Object.entries(branch.values).map(([k,v])=>k+' = '+number(v)).join(' · ');
   }
   function rules(){
-    const item=items[active],events=item?.events||[];
+    const item=items[active],events=item?.events.slice(0,cursor+1)||[];
+    const complete=item?.result&&events.length===item.events.length;
     rule.replaceChildren();
     const swaps=events.filter(event=>event[2]);
     if(!swaps.length){
-      rule.append(element('h3',null,item?.result?t('The first choice held','保留初次判断'):t('What can change a prediction?','什么会让它改判？')),
-        element('p',null,item?.result?t('None of the eight checks moved a new label to first place.','八轮检查中没有其他类别升到第一名。'):
+      rule.append(element('h3',null,complete?t('The first choice held','保留初次判断'):t('What can change a prediction?','什么会让它改判？')),
+        element('p',null,complete?t('None of the eight checks moved a new label to first place.','八轮检查中没有其他类别升到第一名。'):
           t('The extra checks compare specific labels. Run the classifier to see which comparisons actually moved a label into first place.',
            '额外检查会比较特定的候选类别。运行后，这里会显示真正把另一个类别换到第一名的条件。')));
     }
@@ -295,7 +300,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       a.href=link+'#L'+branch.test+'-L'+n;a.target='_blank';a.rel='noopener noreferrer';
       rule.append(a);
     }
-    if(item?.result){
+    if(complete){
       rule.append(element('h4',null,t('Evidence returned by predict()','程序返回的依据')));
       for(const why of item.result.proof)rule.append(element('p','hi-proof',why));
     }
@@ -320,10 +325,11 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     }else item.verdict.textContent=t('Final prediction','最终预测');
   }
   function renderEvent(event){
+    focusLine(event?.[0]);
     record();
-    if(!event){readout();focusLine();return}
-    focusLine(event[0]);readout(...event);
-    if(currentView==='rule'&&event[2])rules();
+    if(!event){readout();return}
+    readout(...event);
+    if(currentView==='rule'&&(event[2]||items[active].events[cursor-1]?.[2]))rules();
   }
   function activate(index){
     if(items[active]?.result)renderItem(items[active],true);
@@ -342,6 +348,12 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     const item=items[active];
     if(busy||!item?.result)return;
     cursor=Math.max(0,Math.min(i,item.events.length-1));
+    // A swap row is inserted only if that branch was reached. During
+    // review hide the assignment and its context until that same event.
+    const seen=new Set(item.events.slice(0,cursor+1).filter(x=>x[2]).map(x=>x[0]));
+    for(const [line,row] of rows)if(row.classList.contains('hi-branch')){
+      row.hidden=row.previousElementSibling.hidden=!seen.has(line);
+    }
     show('trace');
     const event=item.events[cursor];
     renderEvent(event);
@@ -350,20 +362,24 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       renderItem({...item,events:item.events.slice(0,cursor+1)},false);
       item.verdict.textContent=t('Before line '+event[0],'第 '+event[0]+' 行执行前');
     }
-    state();
+    state();describe();
   }
   function describe(){
     summary.replaceChildren();
     if(error){summary.textContent=error;return}
     if(waiting){summary.textContent=t('Loading photos and code…','正在加载图片和代码…');return}
     if(busy){
-      summary.textContent=ready?items[active].caption+' · '+(paused?t('Paused before this line','暂停在当前行前'):t('Running the original Python','运行原版 Python')):
+      summary.textContent=ready?items[active].caption+' · '+(paused&&suspended?t('Paused before this line','暂停在当前行前'):t('Running the original Python','运行原版 Python')):
         t('Preparing Python in this tab…','正在本页启动 Python…');
       return;
     }
     if(!items[active]?.result){
       summary.textContent=upload?t('The ten labels are fixed. Other objects still receive one of them.','候选类别固定，其他物体也会被分到十类之一。'):
         t('What happens when one rule sees two different photos?','同一条规则，放到两张照片上会怎样？');
+      return;
+    }
+    if(cursor<items[active].events.length-1){
+      summary.textContent=t('Reviewing this photo before the selected statement.','正在回看这张照片，停在所选语句执行前。');
       return;
     }
     const common=items[0].events.find(e=>e[2]&&items[1]?.events.some(b=>b[0]===e[0]));
@@ -383,7 +399,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   }
   function cancel(){
     clearTimeout(watchdog);
-    python?.terminate();python=null;busy=ready=paused=false;canPause=true;
+    python?.terminate();python=null;busy=ready=paused=suspended=false;canPause=true;
   }
   function problem(reason,message){
     cancel();
@@ -451,15 +467,16 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   }
   function guard(){
     clearTimeout(watchdog);
-    if(busy&&(!ready||!paused))watchdog=setTimeout(()=>problem(new Error('Timeout'),t('Python timed out. Try again.','运行超时，请重试。')),ready?90000:240000);
+    if(busy&&(!ready||!paused||!suspended))watchdog=setTimeout(()=>problem(new Error('Timeout'),t('Python timed out. Try again.','运行超时，请重试。')),ready?90000:240000);
   }
   function hold(value,once=false){
     if(!busy||!canPause||!ready)return;
-    paused=value;
+    paused=value;suspended=false;
     python.postMessage({type:once?'step':paused?'pause':'resume'});
     guard();state();describe();
   }
   function predict(){
+    suspended=false;
     const {data:image,raw,rgb}=items[active];
     python.postMessage({type:'predict',image,raw,rgb,paused});
     guard();state();describe();
@@ -472,7 +489,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     if(!python){
       const w=python=new Worker(resource('./worker.js?v=paths'),{type:'module'});
       const fail=e=>problem(e,t('Could not run Python. Check the connection and retry.','Python 未能运行，请检查网络后重试。'));
-      w.onerror=fail;
+      w.onerror=e=>{if(w===python&&!signal.aborted)fail(e)};
       w.onmessage=({data:d})=>{
         if(signal.aborted||w!==python)return;
         if(d.type==='error'){
@@ -495,7 +512,9 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
         if(d.type==='event'){
           if(item.events.length)item.events.at(-1)[4]=d.prior;
           item.events.push(d.event);cursor=item.events.length-1;
+          suspended=!!d.paused&&paused;
           renderEvent(d.event);renderItem(item,false);
+          if(suspended){guard();state();describe()}
           return;
         }
         if(d.type==='result'){

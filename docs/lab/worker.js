@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=guides';
+import {tables} from './tables.js?v=table4';
 import {Runner} from './runner.js?v=paths';
 
 let runner, task, mj, renderState, renderModel;
@@ -36,6 +36,7 @@ function geometries(model,id){
   return {shapes,meshes};
 }
 function frame(extra={}){
+  if(task.observationOnly)return postMessage({...extra,...task.detail(),...runner.state()});
   const {model,data}=task;
   if(task.visual&&extra.reset&&renderModel!==model){
     renderState.delete();renderState=new mj.MjData(model);renderModel=model;
@@ -55,15 +56,16 @@ function frame(extra={}){
 }
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
-  const mod=await import('./'+(pool?'envpool':tables[id]?.dir||id)+'/index.js?v=states');
-  mj=(tables[id]&&!tables[id].physics)||id==='wuji'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
+  const sensor=id==='jepa999'&&options?.fixture==='probe';
+  const mod=await import('./'+(sensor?'cheng':pool?'envpool':tables[id]?.dir||id)+'/index.js?v=states');
+  mj=sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
   runner=new Runner(task);
   if(id==='pen'){task.fixPhase(fixed);runner.reset(seed)}
   if(id==='envpool'||id==='ant')runner.reset(seed);
   renderModel=task.model;
-  renderState=mj.renderState??new mj.MjData(renderModel);
+  renderState=task.observationOnly?null:mj.renderState??new mj.MjData(renderModel);
   const {lines,raw,source,camera}=task;
   const constants=id==='pen'?{packed:task.packed,weights:task.weights,original:task.original}:{};
   frame({start:true,reset:true,language:task.language,sourceSpec:task.sourceSpec,guide:task.guide,lines,raw,source,camera,...constants,...(task.visual||geometries(task.model,id))});

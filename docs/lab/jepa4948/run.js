@@ -30,7 +30,7 @@ export async function start(mj,options,signal,t){
     const [need,checks]=invoke('need',()=>code.need());visits=checks;
     yield event('need',t('Cycle ','周期 ')+(1+step/5)+' · '+(need?'True':'False'));
     if(need){
-      frame=invoke('Camera.view',()=>code.see(d.time));
+      frame=invoke('see',()=>code.see(d.time));
       at=step;fresh=true;visits.push(...frame.lines);
       yield event('view','#'+frame.n+' · '+frame.azimuth.toFixed(1)+'° · '+frame.elevation.toFixed(1)+'°');
     }

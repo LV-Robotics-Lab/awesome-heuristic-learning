@@ -221,13 +221,13 @@ function* approach(s,mark,delta){
   function* observe(retry){
     const shift=tracked&&!retry?origin:plus(origin,delta);
     s.pieces=fixture(task,shift,retry);s.revision++;
-    s.left=0;s.head=invoke('render',()=>image(s.pieces));s.reads++;s.plan=true;
+    s.left=0;s.wrist=null;s.head=invoke('render',()=>image(s.pieces));s.reads++;s.plan=true;
     yield mark('head',s.name+' · 320 × 240 · '+s.reads);
     mem={state:s,home:s.q,last:s.q,queue:[]};
     yield* nested('act',plan(task,s.head,mem,mark));
   }
   function step(){
-    s.q=mem.queue.shift();s.clock++;s.revision++;s.plan=false;
+    s.q=mem.queue.shift();s.tip=null;s.clock++;s.revision++;s.plan=false;
     s.left=mem.queue.length;
   }
   yield* nested('observe',observe(false));

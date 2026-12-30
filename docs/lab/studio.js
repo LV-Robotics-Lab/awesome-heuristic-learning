@@ -1,4 +1,6 @@
-import {tables} from './tables.js?v=guides';
+import {tables} from './tables.js?v=table4';
+import {adroitStage} from './adroit/studio.js';
+import {letterTargets} from './kori/targets.js';
 import {contactStage} from './code2jepa/stage.js';
 import {copulaStage} from './copula/stage.js';
 import {paintWuji,wujiLighting} from './wuji/paint.js';
@@ -79,6 +81,7 @@ function shapeOf(o,meshes,id,scene){
   return obj;
 }
 export function studio(view,id,initial){
+  if(id==='kori-adroit')return adroitStage(view,initial);
   if(tables[id]?.dir==='code2jepa')return contactStage(view,initial);
   if(id==='jepa-copula')return copulaStage(view,initial);
   const settings=initial.camera;
@@ -101,6 +104,7 @@ export function studio(view,id,initial){
     const obj=shapeOf(s,cache,id,settings.scene);
     if(obj){objects.push([s.i,obj]);scene.add(obj)}
   }
+  const targets=settings.letterGoals?letterTargets(T,scene,settings.letterGoals):null;
   const pivots=['cheetah','walker','hopper'].includes(settings.scene)?axles(scene,settings.scene):null;
   let followFloor=poolSurface(settings.scene,scene,renderer);
   if(id==='ant'||(id==='envpool'&&!['reach','swim','humanoid','stand','cheetah','walker','hopper','pusher'].includes(settings.scene))){
@@ -142,6 +146,7 @@ export function studio(view,id,initial){
   function pose(frame){
     const {rot:R,pos:p,xy}=frame;
     current=frame;
+    targets?.(frame);
     if(pivots)for(let i=0;i<pivots.length;i++)pivots[i].position.fromArray(frame.pivots,3*i);
     for(const [i,obj] of objects){
       const a=i*9,b=i*3;

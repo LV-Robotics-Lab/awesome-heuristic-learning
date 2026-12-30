@@ -77,7 +77,7 @@ export function original(box,t){
     $('output').textContent=key+'['+n+'] = '+data[n]+'  ·  '+t('decoded integer','解码后的整数');
   }
   function probe(){
-    if(!m||task?.term==null)return;
+    if(!m||task?.term==null){$('.hcf-selected').textContent='';return}
     const a=task.a,j=task.term;
     const vals=a.u.map(u=>u[j]);
     const text=m.tiny?['p = '+vec(m.p.subarray(3*j,3*j+3)),'s = '+vec(m.s.subarray(3*j,3*j+3)),'c = '+vec(m.c.subarray(3*j,3*j+3))]:

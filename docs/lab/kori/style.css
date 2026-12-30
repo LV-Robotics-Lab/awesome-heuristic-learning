@@ -1,0 +1,15 @@
+.kori .stage-head select.table-layout{flex:0 1 67px;min-width:47px}
+.kori-indicator,.kori-jump{position:absolute;left:14px;top:12px;background:#1c2321eb;color:#f5f6ef;font:12px/1.25 var(--mono);border-radius:6px;padding:7px 10px}
+.kori .kori-jump{background:#1c2321eb;color:#f6f7ef;border:1px solid #81918c;cursor:pointer;top:48px;font-family:Geist,sans-serif}
+.kori .kori-jump:hover,.kori-indicator.hit{background:#b6360c;color:white;border-color:#f68854}
+.kori .kori-jump:disabled{cursor:progress;opacity:.7}
+@container stage (max-width:490px){
+ .kori-indicator,.kori .kori-jump{font-size:10px;left:8px;top:9px;padding:6px 7px}
+ .kori .kori-jump{top:39px}
+ .kori .stage-head select.table-layout{flex:0 0 47px}
+ .kori .stage-head select.table-task{flex:1 1 68px}
+ .kori .stage-head select.table-revision{flex:1.7 1 105px}
+}
+@container stage (max-width:390px){
+ .tabletop.kori .stage-head{grid-template-columns:minmax(0,.74fr) minmax(0,1.35fr) 54px}
+}

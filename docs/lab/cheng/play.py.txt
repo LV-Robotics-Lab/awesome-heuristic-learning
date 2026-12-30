@@ -1,0 +1,23 @@
+from numpy import*
+from sklearn.cluster import*
+def play(C,m,Z,G,A,n,p):
+ Z(165,t=24);B=exp(1j);R=lambda y,a=0,k=4:(y.c,a+angle((3-k)*sum(((y.p-y.c)/B**a)**k))/k)
+ x=C(230);h=x.mode(4,80);s=x(h)
+ if n>1:c,a=R(s.r(65));c+=2j;u=.83*h+67;m(c,u,a+p,34,0,c,u-.48*h,a,34,p);Z(-67,1);G(25);A(a);G(34);return
+ X=s.p.real;d=max(X)-73;t=x(233)[40:].c;j,w,z,v=12,5,h/2,125;b=q=0
+ if p:
+  t=x(0).y(-1).rgb(28,7).c;j,w=21,13;P=[];K=dbscan(c_[X,s.p.imag],2)[1]
+  for i in set(K):
+   y=s.sel(K==i);c,a=R(y);u=y.top(.1).p/B**a
+   if ptp(u.real)>.9*h:a+=p*sign(a);u*=1j
+   P+=(std(u.real)/std(u.imag),c,a+p),
+  P.sort()
+ elif t:c,a=R(s[:d],0,2);p=angle(t+350);b=-1.616;P=(t,c+14*B**a,a),
+ else:q=h/19;t=s[d:].c+1j;z=25*q;P=[(t+i*13*q,*R(x(31*q)[:d].y(i)))for i in(-1,1)]
+ for r,c,a in P:
+  m(c,v,a,j)
+  if p<-1:c,a=R(C()(h).box(c,22,52),a);m(c,v,a);r=t-73.5;t+=49
+  Z(z);G(w);Z(v)
+  if b:v=335;m(302*B**p-350,240,p,w,-.74)
+  m(r,v,p,w,b);Z(z+4-151*b);G(j);Z(v)
+ if q:m(t+67j,95,0,6);m(t+57j,56*q);m(t,35*q+11);Z(99)

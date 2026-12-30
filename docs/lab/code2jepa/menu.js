@@ -1,5 +1,6 @@
 import {tasks,layouts} from './fixture.js';
 import {phase,verdict} from './notes.js';
+import {depthView} from './cheng-cloud.js';
 
 export function codeOptions(params,id='code2jepa'){
   const task=tasks.includes(params.get('task'))?params.get('task'):'push';
@@ -19,18 +20,27 @@ function button(name,label,callback){
 }
 // Highlight ranges in the original text node. Do not alter a single byte
 // of the copyable source. Calls can contain repeated visits to the same line.
-function sourceMarks(raw,lines,focus){
+function sourceMarks(raw,lines,focus,waiting){
   const text=raw.firstChild;
   if(!globalThis.Highlight||!CSS.highlights||text?.nodeType!==Node.TEXT_NODE)return;
   CSS.highlights.delete('contact-lines');
-  if(!lines?.length||raw.hidden)return;
+  CSS.highlights.delete('contact-wait');
+  if((!lines?.length&&!waiting)||raw.hidden)return;
   const ranges=[],visited=new Set(lines),code=text.data.split('\n');
   let focusRange;
   let at=0;
   for(const [i,row] of code.entries()){
     if(visited.has(i+1)||i+1===focus){
       const r=document.createRange();r.setStart(text,at);r.setEnd(text,at+row.length);
-      if(i+1===focus)focusRange=r;
+      if(i+1===focus){
+        focusRange=r;
+        if(waiting){
+          const span=document.createRange();
+          span.setStart(text,at+waiting.start);span.setEnd(text,at+waiting.end);
+          const h=new Highlight(span);h.priority=1;
+          CSS.highlights.set('contact-wait',h);focusRange=span;
+        }
+      }
       if(visited.has(i+1))ranges.push(r);
     }
     at+=row.length+1;
@@ -45,8 +55,9 @@ export function controls({panel,options,t,reload,send}){
   }
   const {task,seed,offset,id}=options,cheng=id==='jepa999';
   const q=s=>panel.querySelector(s),view=q('.viewport'),head=q('.stage-head');
+  const cloud=cheng?depthView(view,el,button,t):null;
   const names={letters:t('Letters','拼字'),push:t('Push','推移'),cube:t('Cube','魔方'),
-    marker:t('Markers','插笔'),bud:t('Earbuds','耳机')};
+    marker:cheng?t('Marker','插笔'):t('Markers','插笔'),bud:t('Earbuds','耳机')};
   q('.bench').classList.add('tabletop','contact-case');
   head.querySelector(':scope > strong')?.remove();
   function change(fields){
@@ -118,14 +129,18 @@ export function controls({panel,options,t,reload,send}){
     push.disabled=s.pending||s.done;finish.disabled=false;
     finish.hidden=s.done;
     const lines=s.python?.lines;
+    cloud?.paint(s.cloud);
     const compact=q('.compact');
     inspecting=!compact.hidden;py.setAttribute('aria-pressed',String(inspecting));
     if(s.raw)code=s.raw.split('\n');
     const focus=s.active?.line??(s.active?.anchor&&lines?.includes(25)?25:lines?.at(-1));
-    const mark=sourceMarks(compact,lines,focus);
-    if(scrollOnce&&mark){
-      const r=mark.getBoundingClientRect(),box=q('.scrollcode');
-      box.scrollTop+=r.top-box.getBoundingClientRect().top-box.clientHeight*.38;
+    const waiting=cheng&&s.active?.name?s.active:null;
+    const mark=sourceMarks(compact,lines,focus,waiting);
+    if(mark&&(scrollOnce||cheng&&inspecting&&waiting&&s.python)){
+      const box=q('.scrollcode'),viewport=box.getBoundingClientRect(),highlight=mark.getBoundingClientRect();
+      if(scrollOnce||highlight.top<viewport.top||highlight.bottom>viewport.bottom){
+        box.scrollTop+=highlight.top-viewport.top-box.clientHeight*.38;
+      }
       scrollOnce=false;
     }
     const label=s.score?verdict(s.score,t):s.pending?t('Push queued · press Run','已安排推力 · 点击运行'):
@@ -135,16 +150,18 @@ export function controls({panel,options,t,reload,send}){
     const progress=!s.pending&&!s.applied&&!s.score&&s.active?.j?' '+s.active.j+'/'+s.active.n:'';
     info.textContent=t('Local','本地')+' · '+item+label+progress;
     info.classList.toggle('miss',s.score?.passed===false);
-    const row=q('.listing')?.children[cheng?0:2];
+    const row=q('.listing')?.children[cheng?5:2];
     if(row&&path.parentNode!==row)row.append(path);
-    path.hidden=!lines?.length||s.python?.kind==='Policy';
+    path.hidden=(!lines?.length&&!waiting)||s.python?.kind==='Policy';
     if(!path.hidden){
-      const excerpt=code[focus-1]?.trim();
+      const source=code[focus-1];
+      const excerpt=waiting?source?.slice(waiting.start,waiting.end):source?.trim();
       const stopped=s.active?.line?' ⏸ ':'  ';
       path.textContent=excerpt?'Python · L'+focus+stopped+excerpt:'Python · L'+[...new Set(lines)].join(' ');
       path.title=(s.active?.line?t('Generator suspended at ','生成器暂停在 '):'')+'L'+focus+'  '+(excerpt??'')+'\n'+
-        t('Interpreter line events in order','按执行顺序查看源码行')+'\n'+lines.join(' → ');
+        (lines?.length?t('Interpreter line events in order','按执行顺序查看源码行')+'\n'+lines.join(' → '):
+          t('Waiting for the motion helper','等待动作辅助函数返回'));
     }
   }
-  return {mount(){view.append(actions,info,settings)},paint,hide};
+  return {liveSource:true,mount(){view.append(actions,info,settings);cloud?.mount()},paint,hide};
 }

@@ -48,3 +48,28 @@ done
 ```
 
 The repository-wide `verify.py` is a separate checksum and record analysis. It requires the full study checkout. Its success alone does not establish a simulator reproduction.
+
+## Run it in a browser
+
+[Recover with feedback](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=jepa&revision=push&layout=1#kori-five) · [Replay the clean commands](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=jepa&revision=replay&layout=1#kori-five) · [Summary](browser.json) · [All starts](browser.csv)
+
+Both runs start at the same poses. Use **Jump to push** to see the first displacement. The dashed outlines show the target slots. While the simulation is running, a Python generator can wait on the same line for several commands. **Original** highlights the suspended statement. **Calls** also shows the functions that ran on the way there. Each motion command drives 20 MuJoCo steps, shown in groups of four.
+
+The viewer runs the original controller in CPython with NumPy and SciPy. It loads a pinned XML model and verified meshes, starts and force schedules. No target poses from recorded outcomes or recorded commands enter the controller. In replay mode, a second, undisturbed simulation computes the commands as you watch. The disturbed simulation applies exactly those commands.
+
+In Chrome, all 1,500 primary outcomes agreed with native MuJoCo. On the separate stress test, **959 of 960** verdicts agreed. [Letters, strong, start 59](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=jepa&revision=strong&layout=59#kori-five) passed in Chrome and stopped at the velocity guard on command 499 in native MuJoCo. [Markers, strong, start 48](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=pen&revision=strong&layout=48#kori-five) failed in both, ending after 513 commands in Chrome and 940 natively. The final position differences in those rows compare different stopping times. The columns in the CSV give the count of successful checks in the last ten commands, both verdicts and the largest final displacement of any named object between the two runs. Native positions have five decimal places in meters.
+
+The 24 replay starts are a separate paired experiment. In Chrome, all 24 replay tapes matched the corresponding undisturbed commands byte for byte. None recovered. All 24 feedback runs succeeded. The SHA-256 column hashes 16 little-endian float64 commands per tick, with zeros through the planned horizon for a trial that stopped early.
+
+To regenerate the files from the native checkouts above, use the same Python environment. From the gallery root, serve `docs/` at `http://127.0.0.1:4216/` and make Playwright and Chrome available. `ACT_ROOT` lets the test serve the same pinned XMLs from disk. The regular viewer also verifies the remote files against their pinned digests. The browser test takes a full sweep of independently initialized scenes.
+
+```sh
+"$PY" tools/kori/pack.py "$WORK/study" "$ACT_ROOT"
+HP_BROWSER=chrome node tools/kori/browser.mjs \
+  jepa:replay:1-24 jepa:push,control:1-300 cube:control:1-300 \
+  pen:control:1-300 airpods:control:1-300 \
+  jepa:clean,mild,strong:1-80 pen:clean,mild,strong:1-80 \
+  cube:clean,mild,strong:1-80 airpods:clean,mild,strong:1-80 > "$WORK/browser.jsonl"
+"$PY" tools/kori/browser_report.py "$WORK" "$WORK/comparison"
+HP_BROWSER=chrome node tools/kori/ui.mjs http://127.0.0.1:4216/
+```

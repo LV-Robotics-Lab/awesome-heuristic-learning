@@ -82,6 +82,26 @@ try{
   const q=s=>page.locator(s);
   const cycle=(n,ops)=>q('.exec-bar[data-cycle="'+n+'"]'+(ops?'[data-operations="'+ops+'"]':''));
   const ready=async(n,ops)=>cycle(n,ops).waitFor({timeout:60000});
+  async function checkSource(lines=[]){
+    const found=await page.evaluate(()=>{
+      const raw=document.querySelector('.compact'),node=raw.firstChild;
+      if(raw.hidden||!node.data.startsWith('# cloud_grasp/policy.py\n'))throw Error('Missing policy');
+      const positions=name=>[...(CSS.highlights.get(name)||[])].map(range=>{
+        if(range.startContainer!==node||range.endContainer!==node)throw Error('Non-source range');
+        const n=node.data.slice(0,range.startOffset).split('\n').length-1;
+        if(range.toString()!==node.data.split('\n')[n])throw Error('Partial policy row');
+        return n;
+      });
+      const output=document.querySelector('.watch output');
+      return {focus:positions('piper-current'),recent:positions('piper-visits').sort((a,b)=>a-b),
+        label:output.textContent,overflow:output.scrollWidth>output.clientWidth+1};
+    });
+    const last=lines.at(-1);
+    assert.deepEqual(found.focus,last?[last]:[]);
+    assert.deepEqual(found.recent,[...new Set(lines)].filter(i=>i!==last).sort((a,b)=>a-b));
+    if(last)assert.equal(found.label,'policy.py · L'+last);
+    assert.equal(found.overflow,false,'Clipped source location');
+  }
   const shot=async name=>{
     if(process.env.HP_SCREENSHOTS)await q('.bench').screenshot({path:join(out,name+'.png')});
   };
@@ -112,12 +132,23 @@ try{
   assert.match(await q('.exec-list').textContent(),/Controller.step › Controller.plan › Arm.ik › Arm.fk/);
   await fit();
   await q('.exec-button').click();
+  await q('[data-version="raw"]').click();
+  await checkSource(receipt.trials[0].frames[0].control.lines);
+  for(const n of [4,5,6,7,8,9,1]){
+    await q('.step').click();
+    await page.waitForFunction(n=>Number(document.querySelector('.listing .on b')?.textContent)===n,n);
+    await checkSource(n===1?[]:receipt.trials[0].frames[0].control.lines);
+  }
   await q('.grasp-jump').click();await ready(223,3);
   assert.equal(await q('.elapsed').innerText(),'1.850 s');
   assert.match(await q('.ag-grip-data').innerText(),/0.6605 → 0.6286/);
   await shot('grip');
   await q('.ag-grip-data summary').click();
   assert.match(await q('.ag-grip-data pre').innerText(),/763 +self.adapt/);
+  await q('[data-version="raw"]').click();
+  await checkSource(receipt.trials[0].frames[222].control.lines);
+  await shot('original');
+  await q('[data-version="trace"]').click();
   const pixels=()=>q('.robot-view').evaluate(c=>c.toDataURL().slice(-1024));
   const grip=await pixels();
   await q('.ag-views button').last().click();await shot('cloud');
@@ -151,6 +182,9 @@ try{
   await q('.grasp-jump').click();await ready(223,3);
   await fit();
   await page.setViewportSize({width:375,height:900});await shot('mobile-zh');
+  await q('[data-version="raw"]').click();
+  await checkSource(receipt.trials[1].frames[222].control.lines);
+  await q('[data-version="trace"]').click();
   await q('.toggle').click();
   await ready(481,7);assert.match(await q('.measure').textContent(),/通过166 \/ 121/);
   assert.deepEqual(errors,[]);

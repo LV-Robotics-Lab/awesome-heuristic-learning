@@ -43,7 +43,7 @@ export class Contact {
   reset(){
     const {mj,model:m,data:d,scene}=this;
     mj.mj_resetData(m,d);
-    d.qpos.set(targets(scene.home,this.cube));d.ctrl.set(d.qpos.subarray(0,14));
+    d.qpos.set(targets(scene.home,this.cube&&!scene.cheng));d.ctrl.set(d.qpos.subarray(0,14));
     if(this.bud)d.qpos[d.qpos.length-1]=scene.open??-1.85;
     mj.mj_forward(m,d);
     this.start=this.poses().map(p=>p.slice(0,3));

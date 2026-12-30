@@ -25,7 +25,8 @@ export function* classify(rules,input,s){
     yield {line:3,value:i+' · '+code};
     const re=invoke('RegExp',()=>new RegExp('(?=('+pattern+'))','gs'));
     yield {line:4,value:re.toString()};
-    const hits=invoke('s.text.matchAll',()=>Array.from(s.text.matchAll(re),m=>[m.index,m[1].length]));
+    const matches=invoke('s.text.matchAll',()=>s.text.matchAll(re));
+    const hits=invoke('Array.from',()=>Array.from(matches,m=>[m.index,m[1].length]));
     s.hits[i]=hits;s.counts[i]=hits.length;s.tested++;
     yield {line:5,value:code+' · '+hits.length,hold:hits.length?.065:0};
     const better=hits.length>s.max;

@@ -154,3 +154,5 @@ export function build(options){
   return {version,task,seed,offset,xml,home,pushes,limit:limits[task],...world,
     fingers:grippers.flatMap(g=>g.pieces)};
 }
+
+export {box,cyl,xmlShape,random,effector,si};

@@ -29,16 +29,16 @@ export async function controller(signal){
     upstream('brain',4226,'b1471c48495ec8e7713f3069a40b27ac40f43f73e9f735045ea621f54e7d51fc',signal),
     upstream('eye',722,'200dcbb8570934de62e11dcb86b2bda81929154f175dfb9166455f87189ad408',signal),
     fixed(new URL('bridge.py',import.meta.url),
-      '8573344c6c6a62ce3ac19b7cef458f43511971f0ad1f18814b40f06b9387670c',signal)
+      'e07ae9987e6fec0b2cf9430260761d400cca8cda4dc74773f9e304a0ae7d0a6e',signal)
   ]);
   signal.throwIfAborted();
   py.FS.writeFile('/brain.py',brain);py.FS.writeFile('/eye.py',eye);
   globalThis.jepa_enter=entered;
   let sensor,last;
-  globalThis.jepa_camera=(x,y,z,d,a,e,fov,r,g,b,key,fill)=>{
+  globalThis.jepa_camera=(path,x,y,z,d,a,e,fov,r,g,b,key,fill)=>{
     if(fill!==.55)throw Error('Unexpected light');
     const {pos,rotation}=view(x,y,z,d,a,e);
-    const pixels=invoke('MjRenderer.render',()=>sensor.observe(pos,rotation,Math.fround(fov),[r,g,b,key]));
+    const pixels=invoke(path+' › sensor.observe',()=>sensor.observe(pos,rotation,Math.fround(fov),[r,g,b,key]));
     last={pixels,pos,rotation,azimuth:a,elevation:e,distance:d};
     return pixels;
   };

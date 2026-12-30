@@ -13,9 +13,11 @@ function* mountain(env,variant) {
     const k=Math.min(env.steps,199);
     yield {line:2,value:'t = '+k};
     u=invoke('actionAt',()=>actionAt(k,i,j));
+    env.pending=u;
     yield {line:3,value:'u = '+u};
   }else{
     u=v>=0?2:0;
+    env.pending=u;
     yield {line:1,value:'u = '+u};
   }
   invoke('env.step',()=>env.step(u));
@@ -35,7 +37,7 @@ function* cart(env,variant) {
   }
   const score=guard?x+.6*v:a+.35*w+.05*x+.02*v;
   if(!guard)yield {line:variant==='initial'?1:5,value:score.toFixed(7)};
-  const u=+(guard?score<=0:score>0);
+  const u=env.pending=+(guard?score<=0:score>0);
   yield {line:variant==='initial'?2:guard?3:6,value:u?'+10 N':'−10 N'};
   invoke('env.step',()=>env.step(u));
   yield {line:variant==='initial'?3:7,value:pair(env.state)};
@@ -44,26 +46,26 @@ function* cart(env,variant) {
 function* acroRule(env,variant) {
   const [c,s,d,r,v,w]=invoke('observe',()=>observe('acro',env.state));
   yield {line:0,value:pair([c,s])+'   '+pair([d,r])+'   '+pair([v,w])};
-  const a=Math.atan2(s,c),b=Math.atan2(r,d);
+  const a=invoke('Math.atan2',()=>Math.atan2(s,c)),b=invoke('Math.atan2',()=>Math.atan2(r,d));
   yield {line:1,value:pair([a,b])+' rad'};
   const h=invoke('height',()=>height([a,b]));
   yield {line:2,value:h.toFixed(5)};
   let cmd,u;
   if(variant==='initial'){
-    cmd=.75*v+w+.5*Math.sin(a+b);
+    cmd=.75*v+w+.5*invoke('Math.sin',()=>Math.sin(a+b));
     yield {line:3,value:cmd.toFixed(5)};
-    u=cmd>0?2:0;
+    env.pending=u=cmd>0?2:0;
     yield {line:4,value:(u-1)+' N·m'};
     invoke('env.step',()=>env.step(u));
     yield {line:5,value:invoke('height',()=>height(env.state)).toFixed(5)};
     return;
   }
   if(h>1.25){
-    cmd=1.1*Math.sin(a+b)+.25*(v+w);
+    cmd=1.1*invoke('Math.sin',()=>Math.sin(a+b))+.25*(v+w);
     yield {line:3,value:cmd.toFixed(5)};
     if(Math.abs(cmd)<.1)u=1;
   }else{
-    cmd=.75*v+1.8*w+.8*Math.sin(a+b);
+    cmd=.75*v+1.8*w+.8*invoke('Math.sin',()=>Math.sin(a+b));
     yield {line:4,value:cmd.toFixed(5)};
   }
   if(u===1){
@@ -74,10 +76,11 @@ function* acroRule(env,variant) {
   const k=env.steps+1, recover=k>140&&h<.2;
   yield {line:5,value:k+'  ·  '+recover};
   if(recover){
-    cmd+=.9*Math.sin(2*Math.PI*(k%9)/9);
+    cmd+=.9*invoke('Math.sin',()=>Math.sin(2*Math.PI*(k%9)/9));
     yield {line:6,value:cmd.toFixed(5)};
   }
   u??=cmd>0?2:0;
+  env.pending=u;
   yield {line:7,value:(u-1)+' N·m'};
   invoke('env.step',()=>env.step(u));
   yield {line:8,value:invoke('height',()=>height(env.state)).toFixed(5)};
@@ -98,7 +101,8 @@ function* acroTree(env,tree) {
   }
   const votes=tree.value[n];
   yield {line:5,value:votes.map(x=>x.toFixed(4)).join('  ')};
-  const u=tree.classes[votes.indexOf(Math.max(...votes))];
+  const high=invoke('Math.max',()=>Math.max(...votes));
+  const u=env.pending=tree.classes[invoke('votes.indexOf',()=>votes.indexOf(high))];
   yield {line:6,value:(u-1)+' N·m'};
   invoke('env.step',()=>env.step(u));
   yield {line:7,value:invoke('height',()=>height(env.state)).toFixed(5)};

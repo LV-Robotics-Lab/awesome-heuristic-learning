@@ -10,23 +10,27 @@ export const bytes=65197749;
 export const sizes=[480,384,288,204,144,102,72,51,36];
 export const lines=[
   'im = rectangle(rgb, short=480)',
-  'd, head = load_weights()',
+  'data = start_weights()',
   'for n in sizes:',
   '    patches += describe(im, n)',
-  'for flip in (False, True):',
-  '    add_residuals(patches, d, flip)',
+  'for flip in views(await data.dict):',
+  '    add_residuals(patches, data.dict, flip)',
   'x = code(pool(residuals))',
-  'q = unit(x - head.center)',
-  's = q @ unpack(head).T * head.gain',
+  'q = unit(x - (await data.head).center)',
+  's = q @ unpack(data.head).T * data.head.gain',
   'z = s / std(s)',
   'z += .25 * correct_top25(z) - freq',
   'return top5(z)'
 ];
 
-async function download(target,progress){
-  // Resume interrupted transfers at the last byte read. A stall timeout
-  // resets on progress, so a slow connection still has time to finish.
-  let offset=0,last=-1;
+// layout.h starts the classifier head at this boundary. Every learned
+// value read by unpack(), assign() and pool() is inside this prefix.
+// The prefix and the complete data.pt have independent pinned digests.
+export const dictionaryBytes=1272832;
+const dictionarySHA='7dd536fa5b2dae2886eace5334bac2b22fce76e79afc5723d7e92c69cf571d10';
+
+async function download(target,notify){
+  let offset=0;
   for(let attempt=0;attempt<2;attempt++){
     const controller=new AbortController();
     let timer;
@@ -39,47 +43,103 @@ async function download(target,progress){
       const headers=offset?{Range:'bytes='+offset+'-'}:{};
       const response=await fetch(weightsURL,{headers,credentials:'omit',
         referrerPolicy:'no-referrer',signal:controller.signal});
-      if(response.status===200)offset=0;
+      let position=offset;
+      if(response.status===200)position=0;
       else if(!offset||response.status!==206)throw Error('Weights HTTP '+response.status);
       const reader=response.body.getReader();
       for(;;){
         const {value,done}=await reader.read();
         if(done)break;
-        if(offset+value.length>bytes)throw Error('Unexpected file length');
-        target.set(value,offset);offset+=value.length;
-        const percentage=Math.floor(100*offset/bytes);
-        if(percentage!==last){progress(percentage);last=percentage}
+        if(position+value.length>bytes)throw Error('Unexpected file length');
+        // A server may ignore Range on retry. Never overwrite an already
+        // verified dictionary while the patch solver is still reading it.
+        const skip=Math.min(value.length,offset-position);
+        if(skip<value.length){
+          target.set(value.subarray(skip),offset);
+          offset+=value.length-skip;
+          notify(offset);
+        }
+        position+=value.length;
         watch();
       }
-      if(offset!==bytes)throw Error('Incomplete weights');
+      if(position!==bytes)throw Error('Incomplete weights');
       return;
     }catch(e){
-      if(attempt)throw e;
-      if(offset>=bytes)offset=0;
+      if(attempt||offset>=bytes)throw e;
     }finally{
       clearTimeout(timer);controller.abort();
     }
   }
 }
 
-export async function load(progress=()=>{},buffer=null,entered=()=>{}){
+export async function instantiate(entered=()=>{}){
   entered('WebAssembly.instantiate');
   const wasm=await fetch(new URL('./photo.wasm?v=views',import.meta.url));
   if(!wasm.ok)throw Error('Could not load WebAssembly');
-  const {instance}=await WebAssembly.instantiate(await wasm.arrayBuffer());
-  const engine=instance.exports;
+  return (await WebAssembly.instantiate(await wasm.arrayBuffer())).instance.exports;
+}
+
+// The worker can use the crop-only scale() pass as soon as this returns.
+// Each promise settles to a status. Transfer failures reach the trace at
+// the first operation that requires the missing bytes, even after a pause.
+export function begin(engine,progress=()=>{},buffer=null,entered=()=>{}){
   const target=new Uint8Array(engine.memory.buffer,engine.weights(),bytes);
-  if(buffer){
-    if(buffer.byteLength!==bytes)throw Error('Incorrect file length');
-    target.set(new Uint8Array(buffer));
-  }else{
-    entered('download');
-    await download(target,progress);
+  let first,received=0,ready=false,verified=false,last=-1;
+  const prefix=new Promise(resolve=>{first=resolve});
+  function notify(count){
+    received=count;
+    if(first&&received>=dictionaryBytes){first(null);first=null}
+    const step=received<dictionaryBytes?Math.floor(count*100/dictionaryBytes):100+Math.floor(count*1000/bytes);
+    if(step!==last){progress(received);last=step}
   }
-  entered('digest');
-  if(await digest(target)!==expected)throw Error('The model digest differs from the reference');
-  entered('engine.unpack');
-  engine.unpack();
+  async function upload(){
+    if(!buffer){entered('download');return download(target,notify)}
+    const file=typeof buffer.arrayBuffer==='function';
+    if(file)entered('File.arrayBuffer');
+    const data=file?await buffer.arrayBuffer():buffer;
+    if(data.byteLength!==bytes)throw Error('Incorrect file length');
+    target.set(new Uint8Array(data));notify(bytes);
+  }
+  const transfer=upload().then(()=>null,error=>{
+    if(first)first(error);
+    return error;
+  });
+  return {
+    get received(){return received},
+    get ready(){return ready},
+    get verified(){return verified},
+    async dictionary(record=()=>{}){
+      if(ready)return;
+      const error=await prefix;
+      if(error)throw error;
+      record('digest(dictionary)');
+      if(await digest(target.subarray(0,dictionaryBytes))!==dictionarySHA)
+        throw Error('Dictionary digest differs');
+      record('engine.unpack');
+      engine.unpack();ready=true;
+    },
+    async head(record=()=>{}){
+      if(verified)return;
+      const error=await transfer;
+      if(error)throw error;
+      if(received!==bytes)throw Error('Incomplete weights');
+      record('digest(data.pt)');
+      if(await digest(target)!==expected)throw Error('The model digest differs from the reference');
+      verified=true;
+    }
+  };
+}
+
+// Batch callers can keep the eager API. They use the same two checks.
+export async function load(progress=()=>{},buffer=null,entered=()=>{}){
+  const engine=await instantiate(entered);
+  let last=-1;
+  const job=begin(engine,count=>{
+    const n=Math.floor(100*count/bytes);
+    if(n!==last){progress(n);last=n}
+  },buffer,entered);
+  await job.dictionary(entered);
+  await job.head(entered);
   return engine;
 }
 

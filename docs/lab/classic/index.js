@@ -117,7 +117,8 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
     const mountain=key==='mountain',acro=key==='acro';
     const names=acro?['−1 N·m','0 N·m','+1 N·m']:mountain?[t('← Left','← 向左'),t('Coast','滑行'),t('Right →','向右 →')]:['← 10 N','10 N →'];
     reading.textContent=acro?t('Goal  h > 1 m','目标  h > 1 米'):mountain?t('Goal  x ≥ 0.5','终点  x ≥ 0.5'):t('Tilt limit  ±12°','倾角限值  ±12°');
-    force.textContent=env.action===null?'—':(acro?t('Elbow ','肘力矩 '):t('Push ','施力 '))+names[env.action];
+    force.textContent=env.pending!=null?t('Next ','待执行 ')+names[env.pending]:
+      env.action===null?'—':(acro?t('Elbow ','肘力矩 '):t('Push ','施力 '))+names[env.action];
     notice.hidden=!env.done;
     if(env.done&&env!==last){
       last=env;

@@ -53,9 +53,9 @@ export class Experiment{
   }
   *sloshing(){
     const env=this.paper,base=this.other;
-    const b=Float64Array.from({length:100},(_,i)=>Math.sin(Math.PI*i/99));
+    const b=invoke('Float64Array.from',()=>Float64Array.from({length:100},(_,i)=>invoke('Math.sin',()=>Math.sin(Math.PI*i/99))));
     yield event(0,'b[25]',b[25]);
-    const norm=Math.hypot(...b);
+    const norm=invoke('Math.hypot',()=>Math.hypot(...b));
     for(let j=0;j<100;j++)b[j]/=norm;
     yield event(1,'b[25]',b[25]);
     let prev=0,u=0;
@@ -64,13 +64,13 @@ export class Experiment{
       this.t=t;
       yield event(3,'t',t);
       const obs=invoke('env.observe',()=>env.observe());
-      const p=obs.reduce((sum,q,i)=>sum+q*b[i],0);
+      const p=invoke('obs.reduce',()=>obs.reduce((sum,q,i)=>sum+q*b[i],0));
       yield event(4,'p',p);
       const d=t?p-prev:0;
       yield event(5,'d',d);
       prev=p;
       yield event(6,'prev',prev);
-      const v=clip(-20*d);
+      const v=invoke('clip',()=>clip(-20*d));
       yield event(7,'v',v);
       u=.4*u+.6*v;
       yield event(8,'u',u);
@@ -90,17 +90,18 @@ export class Experiment{
     const env=this.paper,base=this.other;
     const amp=.9999516206;
     yield event(0,'amp',String(amp));
-    yield event(1,'len(K)',knots.length);
-    const x=knots.map((_,i)=>i*(799/(knots.length-1)));
+    const K=knots.slice();
+    yield event(1,'len(K)',K.length);
+    const x=invoke('K.map',()=>K.map((_,i)=>i*(799/(K.length-1))));
     yield event(2,'x[1]',x[1]);
     for(let t=0;t<800;t++){
       this.t=t;
       yield event(3,'t',t);
-      const i=Math.min(knots.length-2,Math.floor(t/x[1]));
-      const phase=t===799?knots.at(-1):knots[i]+(knots[i+1]-knots[i])/(x[i+1]-x[i])*(t-x[i]);
+      const i=Math.min(K.length-2,invoke('Math.floor',()=>Math.floor(t/x[1])));
+      const phase=t===799?K.at(-1):K[i]+(K[i+1]-K[i])/(x[i+1]-x[i])*(t-x[i]);
       this.index=i;
       yield event(4,'phase',phase);
-      const u=[amp,clip(phase)];
+      const u=[amp,invoke('clip',()=>clip(phase))];
       yield event(5,'u',u);
       invoke('env.command',()=>env.command(...u));invoke('base.command',()=>base.command(-1,0));
       for(let j=0;j<5;++j){

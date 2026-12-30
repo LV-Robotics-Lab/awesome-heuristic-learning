@@ -171,7 +171,7 @@ export function pipeline(root,t,photo,layer){
   function clear(){
     fields=[];colors=null;live.hidden=false;ranks.hidden=truth.hidden=true;
     title.textContent=number.textContent=text.textContent=caption.textContent='';
-    ctx.clearRect(0,0,w,h);phase(-1);delete root.dataset.stage;
+    ctx.clearRect(0,0,w,h);phase(-1);delete root.dataset.stage;delete root.dataset.pending;
   }
   function channels(){
     if(colors)return;
@@ -240,21 +240,35 @@ export function pipeline(root,t,photo,layer){
       photo.input().width+' × '+photo.input().height,
       t('One photograph enters the classifier.','分类器只读取当前这张照片。'));
   }
-  function loading(progress,size,local){
+  function loading(line,count,total){
     if(!photo.input())return;
-    phase(0,.15+.85*(progress/100));
-    brief(t('Reading weights','读取权重'),progress+'%',size+' MiB · data.pt',
-      local?t('Checking the selected weights.','正在核对所选权重。'):t('The program learns its pattern dictionary from photos.','程序从训练照片拟合出局部模式。'));
+    const dict=line===4;
+    // Keep the last measured edge grids or pooled field on screen while
+    // the next operation awaits its own checkpoint bytes.
+    root.dataset.pending=line;
+    const status=count===total?t('Checking','校验中'):Math.floor(100*count/total)+'%';
+    caption.textContent=dict?
+      t('Nine edge grids ready. Pattern dictionary ','九个尺度已提取。模式字典 ')+status:
+      t('Pooled features ready. Class weights ','图像特征已汇总。分类权重 ')+status;
+  }
+  function unavailable(){
+    delete root.dataset.pending;
+    if(!photo.input())return;
+    brief(t('Weights unavailable','参数未就绪'),'—',t('Retry or load data.pt','重试或载入 data.pt'),
+      t('The program stopped before producing a prediction.','程序已停止，尚未给出预测。'));
   }
   function draw(e){
+    delete root.dataset.pending;
     root.dataset.stage=e.line;
     live.hidden=e.line>=8;
     if(e.line<8)ranks.hidden=truth.hidden=true;
     switch(e.line){
       case 0:phase(0,.15);input();break;
       case 1:
-        phase(0,1);brief(t('Weights ready','权重就绪'),'992',t('Local patterns','局部模式'),
-          t('The weights came from fitting training data.','权重由训练数据拟合得出。'));break;
+        phase(0,1);
+        brief(e.cached?t('Weights in memory','已载入参数'):t('Reading weights','读取权重'),
+          'RGB',t('9 image scales','9 个图像尺度'),
+          t('The next step reads only the photo.','下一步只需使用当前照片。'));break;
       case 2:
         phase(1,e.k/9);edgeTiles(e.k);
         brief(t('Resize','选择尺度'),e.n+' px',t('Short side','短边'),
@@ -287,5 +301,5 @@ export function pipeline(root,t,photo,layer){
       case 11:phase(5,1);layer('photo',true);break;
     }
   }
-  return {clear,draw,input,loading};
+  return {clear,draw,input,loading,unavailable};
 }

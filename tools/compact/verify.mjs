@@ -88,15 +88,21 @@ assert.equal(literal, model.raw.match(/weights = b64decode\(([^)]+)\)/)[1].repla
 assert.equal(Buffer.from(literal, 'base64').length, 80);
 assert.equal(P.length, 40);
 assert.deepEqual(P.slice(10, 13), [-0.0183258056640625, 2.162109375, 5.5859375]);
-const run = tanks.start(P);
+// Use the same packed entry point as the viewer. The lower-level start(P)
+// skips the first four lines by accepting coefficients already unpacked.
+const run = tanks.fromProgram(model.encoded);
+const initialized = tanks.start(P);
 const loop = [7, 8, 4, 5, 6, 9, 4, 5, 6, 10, 4, 5, 6, 11, 4, 5, 6, 12, 13];
 assert.equal(sourceLines.length, Math.max(...loop) + 1);
 while (run.k < 1024) {
   const k = run.k;
-  const x = run.x;
+  const x = run.x ?? initialized.x;
   const trace = Array.from(tanks.step(run));
   assert.deepEqual(trace.map(e=>e.line), k === 50 ? [0, 1, 2, 3, ...loop] : loop);
-  assert.equal(run.readoutX, x);
+  if (k === 50) {
+    assert.deepEqual(run.P, P);
+    assert.deepEqual(run.readoutX, initialized.x);
+  } else assert.equal(run.readoutX, x);
   const y = x[0]*P[10] + x[1]*P[11] + P[12];
   assert.equal(run.predicted[k], y);
   assert.equal(trace.find(e=>e.line===8).value, y.toFixed(4)+' V');

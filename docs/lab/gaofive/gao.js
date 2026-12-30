@@ -153,13 +153,14 @@ export function* evaluate(world,mark){
   const {task,cv}=world;
   function* see(){
     const raw=invoke('rgb',()=>sensor(world));
-    world.reads++;world.at=world.clock;world.pixels=raw;
+    world.reads++;world.at=world.clock;world.pixels=raw;world.corrected=false;
     yield mark('see','#'+world.reads+' · '+(world.clock/50).toFixed(2)+' s');
     if(!world.calibration){
       const cal=world.calibration=invoke('calibrate',()=>calibrate(raw));
       yield mark('calibrate',fmt([cal.dx,cal.dy])+' px');
     }
     const frame=world.pixels=invoke('correct',()=>correct(cv,raw,world.calibration));
+    world.corrected=true;
     yield mark('correct','600 × 400 · RGB');
     return frame;
   }

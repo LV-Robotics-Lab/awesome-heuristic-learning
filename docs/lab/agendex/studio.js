@@ -1,3 +1,4 @@
+import {sourceTrace} from '../jepa2265/trace.js';
 import * as T from '../vendor/three.module.min.js';
 import {OrbitControls} from '../vendor/OrbitControls.js';
 
@@ -108,6 +109,9 @@ export function studio(view,id,initial){
   let autoPose=false;
   const render=()=>renderer.render(scene,camera);
   const inspect=inspector(view,initial,t);
+  // The first source header precedes policy.py. Its following header marks
+  // the end of the line-number range reported for Controller.step.
+  const mark=sourceTrace(view.closest('.bench'),t,'cloud_grasp/policy.py','cloud_grasp/tri.json');
   const menu=document.createElement('div');
   menu.className='ag-views';menu.setAttribute('role','group');
   menu.setAttribute('aria-label',t('View','视角'));view.append(menu);
@@ -133,6 +137,7 @@ export function studio(view,id,initial){
     current=frame;
     const {rot:R,pos:p,grasp}=frame;
     inspect(frame);
+    mark(grasp.control?.lines);
     buttonState();
     table.visible=cloud;grid.visible=!cloud;
     for(const [idx,points] of Object.entries(cups))points.visible=cloud&&+idx===grasp.index;
@@ -175,7 +180,7 @@ export function studio(view,id,initial){
     pose(current);
   }
   const observer=new ResizeObserver(resize);observer.observe(view);resize();
-  return {pose,home,destroy(){
+  return {pose,home,liveSource:true,destroy(){
     observer.disconnect();controls.dispose();
     scene.traverse(o=>{o.shadow?.dispose();o.geometry?.dispose();o.material?.dispose()});
     renderer.dispose();renderer.forceContextLoss();canvas.remove();menu.remove();

@@ -1,0 +1,15 @@
+.adroit .adroit-state,.adroit .adroit-jump{
+  position:absolute;z-index:2;color:#f6f9f9;font:540 12px/1.25 Geist,sans-serif;
+  background:#182424ce;border:1px solid #eaf7f323;border-radius:7px;padding:6px 10px;
+  max-width:calc(100% - 24px);white-space:nowrap
+}
+.adroit .adroit-state{left:12px;top:12px;pointer-events:none;font-variant-numeric:tabular-nums}
+.adroit .adroit-state.reached{background:#015947ed;color:#e5fff3}
+.adroit .adroit-jump{left:53%;transform:translateX(-50%);bottom:15px;cursor:pointer}
+.adroit .adroit-jump:hover{background:#31403f}
+.adroit .adroit-jump[hidden]{display:none}
+.adroit .adroit-jump:focus-visible{outline:2px solid #ff6934}
+@media(max-width:500px){
+ .adroit .adroit-state,.adroit .adroit-jump{font-size:11px;left:8px;padding:5px 8px}
+ .adroit .adroit-jump{bottom:10px;left:55%}.adroit .adroit-state{top:8px}
+}

@@ -105,18 +105,18 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
   const rows=new Map();
   const historyView=pythonPanel($('.py-mid'),t,rows,(i,pos)=>{
     if(!busy)review(pos);
-    else {pinned=i+1;showEvent(current)}
+    else inspectLine(i+1);
   });
   const live=[];
   function record(){
     const list=busy?live:events;
-    historyView(list,busy?list.length-1:cursor,view==='trace',pinned,
+    historyView(list,busy?list.length-1:cursor,view==='trace',0,
       t('Turn ','第 ')+(busy?count+1:count)+t('',' 轮'),!!result&&!busy,
       ([line,name,n,idx,seen,paths])=>({owner:'turn',paths,value:name||t('Replies ','候选 ')+n}));
   }
   let worker=null,ready=false,busy=false,hold=false,canPause=true,view='trace';
   let count=0,tutorial=0,events=[],options=[],result=null,cursor=0,current=null,pinned=0;
-  let timeout,failed=false,draft='',pending=false;
+  let timeout,failed=false,draft='',pending=false,suspended=false;
   const drawTurns=()=>{$('.py-turns').textContent=count?t('Turns','轮数')+'  '+count:t('English','英语')};
   function example(){
     return input.value.trim()||nextExample[tutorial]||choices[0];
@@ -152,7 +152,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     const rows=options.slice(0,n);
     replies.replaceChildren();
     replies.append(tag('p','py-intro',n?
-      t('Priority sets the order of calls. The arbiter chooses a reply.','优先级决定调用顺序。最终回答由仲裁器选择。'):
+      t('The modules run in priority order. If several reply, the arbiter can choose between them.','各模块按优先级依次运行。若有多个候选，仲裁器可以从中选择。'):
       t('Modules can choose to stay silent. Submitted replies appear here.','模块可以不回答。提出的候选回复会显示在这里。')));
     for(const [i,o] of rows.entries()){
       const article=tag('div',i===chosen?'py-entry py-picked':'py-entry');
@@ -169,7 +169,6 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     $('.version b').textContent=ev?.[2]||0;
     if(view==='file')return;
     const [line,name,n,pick,seen]=ev||[82,'',0,-1,0];
-    const selected=pinned||line;
     if(view==='trace'){
       for(const [i,node] of rows){
         node.classList.toggle('on',i===line&&ev!=null);
@@ -181,11 +180,10 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
         if(y<trace.scrollTop+3||y+node.offsetHeight>trace.scrollTop+trace.clientHeight-4)
           trace.scrollTop=Math.max(0,y-trace.clientHeight*.33);
       }
-      $('.py-readout b').textContent=t('Line ','第 ')+selected+t('',' 行');
-      monitor.textContent=pinned?t('Click the line to unpin','再次点击取消固定'):
-        name||((ev&&pick>=0)?options[pick]?.module||'':ev?t('Proposals','候选')+'  '+n:'runtime.py');
-      monitor.title=monitor.textContent;
-      $('.py-readout p').textContent=ev||pinned?explain(selected,t):inspect;
+      $('.py-readout b').textContent=ev?t('Line ','第 ')+line+t('',' 行'):t('Input','输入');
+      monitor.textContent=name||((ev&&pick>=0)?options[pick]?.module||'':ev?t('Proposals','候选')+'  '+n:'runtime.py');
+      monitor.title=pinned?t('Click the line to unpin','再次点击取消固定'):monitor.textContent;
+      $('.py-readout p').textContent=pinned?'L'+pinned+' · '+explain(pinned,t):ev?explain(line,t):inspect;
       $('.py-readout').classList.toggle('py-unpin',!!pinned);
     }else{
       $('.py-readout b').textContent=seen+' / 97';
@@ -194,12 +192,18 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
         t('The selected module keeps its changes to the conversation.','只有被选中的模块会保留它对对话记忆的修改。');
     }
   }
+  // Inspecting a note should not advance the program or replace the
+  // current line, module and call path with those of a future visit.
+  function inspectLine(i){
+    if(busy&&!hold&&canPause&&ready)setHold(true);
+    pinned=i;showEvent(current);
+  }
   for(let i=82;i<=116;i++){
     const row=tag('div'),b=tag('button','statement'),c=tag('code');
     b.dataset.line=i;b.title=explain(i,t);
     c.append(pretty(lines[i-1]));
     b.append(tag('b','',i),c);row.append(b);trace.append(row);rows.set(i,row);
-    b.onclick=()=>{pinned=pinned===i?0:i;showEvent(current)};
+    b.onclick=()=>inspectLine(pinned===i?0:i);
   }
   $('.py-readout').onclick=()=>{pinned=0;showEvent(current)};
   views.file.textContent=lines.join('\n');
@@ -209,8 +213,8 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     const label=busy?(hold?t('Resume','继续'):t('Pause','暂停')):failed?t('Retry','重试'):
         input.value.trim()?submit:count&&nextExample[tutorial]?t('Follow up','追问'):t('Try example','试一条');
     toggle.innerHTML=svg(busy&&!hold?'pause':'play')+label;
-    toggle.disabled=busy&&!canPause;
-    $('.step').disabled=busy&&!canPause;
+    toggle.disabled=busy&&(!canPause||!ready);
+    $('.step').disabled=busy&&(!canPause||!ready||hold&&!suspended);
     input.disabled=busy;
     $('.py-form button').disabled=busy||!input.value.trim();
     bench.classList.toggle('playing',busy&&!hold);
@@ -219,7 +223,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
       range.max=events.length-1;range.value=cursor;
       $('.py-rewind span').textContent=t('Trace ','记录 ')+(cursor+1)+' / '+events.length;
     }
-    state.textContent=busy?(hold?t('Paused','暂停'):ready?t('Running','运行中'):t('Loading','加载中')):
+    state.textContent=busy?(!ready?t('Loading','加载中'):hold?(suspended?t('Paused','暂停'):t('Pausing…','暂停中…')):t('Running','运行中')):
       failed?t('Interrupted','已中断'):events.length&&cursor<events.length-1?t('Review','回看'):t('Ready','就绪');
     drawTurns();
   }
@@ -229,7 +233,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
   }
   function watchdog(){
     clearTimeout(timeout);
-    if(busy&&(!hold||!ready))timeout=setTimeout(()=>problem(t('The program timed out.','程序运行超时。')),100000);
+    if(busy&&(!hold||!suspended))timeout=setTimeout(()=>problem(t('The program timed out.','程序运行超时。')),100000);
   }
   function problem(text){
     if(signal.aborted)return;
@@ -241,8 +245,9 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     announce(text+' '+t('Retry starts a new conversation.','重试会重新开始对话。'));
   }
   function create(){
-    worker=new Worker(new URL('./worker.js?v=paths',import.meta.url),{type:'module'});
-    worker.onmessage=({data:d})=>{
+    const w=worker=new Worker(new URL('./worker.js?v=paths',import.meta.url),{type:'module'});
+    w.onmessage=({data:d})=>{
+      if(signal.aborted||worker!==w)return;
       if(d.type==='error'){console.warn('PyBot',d.message);problem(t('Could not run PyBot.','PyBot 运行失败。'));return}
       if(d.type==='importing')announce(t('Loading the Python modules…','正在导入 Python 模块…'));
       if(d.type==='ready'){
@@ -255,20 +260,22 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
         announce(t('Reading your message…','正在读取消息…'));
       }
       if(d.type==='proposal'){
-        options.push(d.value);$('.version b').textContent=options.length;
+        options.push(d.value);
       }
       if(d.type==='line'){
         const e=d.event,n=e[4];
         for(const [i,row] of d.chunk.entries())live[d.start+i]=row;
+        suspended=!!d.paused&&hold;
         showEvent(e);
+        if(suspended){draw();watchdog()}
         if(view==='replies')showOptions();
-        if(d.paused||n>0)announce(hold?t('Paused before line ','暂停在第 ')+e[0]+t('',' 行'):
+        if(d.paused||n>0)announce(suspended?t('Paused before line ','暂停在第 ')+e[0]+t('',' 行'):
           e[0]>=99?t('Choosing a reply…','正在选择回复…'):t('Checking modules','查询模块')+'   '+n+' / 97');
         return;
       }
       if(d.type!=='answer')return;
       clearTimeout(timeout);busy=hold=pending=false;result=d.result;count++;
-      events=d.history;cursor=events.length-1;options=result.candidates;
+      pinned=0;events=d.history;cursor=events.length-1;options=result.candidates;
       showEvent(events[cursor]);showOptions();announce('');
       message('bot',result.reply,result.module);
       if(tutorial>=0&&draft===nextExample[tutorial])tutorial++;else tutorial=-1;
@@ -277,15 +284,16 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
       if(!canPause)state.textContent=t('Review available','可回看');
       bottom();
     };
-    worker.onerror=()=>problem(t('The Python worker could not start.','Python 未能启动。'));
+    w.onerror=()=>{if(w===worker)problem(t('The Python worker could not start.','Python 未能启动。'))};
   }
   function send(text,paused=false){
     if(busy||!text)return;
     if(failed)resetAll();
+    if(result)messages.lastElementChild.hidden=false;
     const link=messages.querySelector('.py-module');
     if(link)link.replaceWith(tag('small','',result.module||'fallback'));
     input.value='';draft=text;busy=true;hold=paused;pending=true;
-    pinned=0;live.length=0;events=[];options=[];result=null;current=null;
+    suspended=false;pinned=0;live.length=0;events=[];options=[];result=null;current=null;
     replies.dataset.list='';
     $('.py-welcome').hidden=suggest.hidden=true;
     select('trace');showEvent(null);trace.scrollTop=0;showOptions();
@@ -300,6 +308,12 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
   function review(at){
     if(!events.length)return;
     pinned=0;cursor=at;
+    const end=at===events.length-1;
+    if(result){
+      messages.lastElementChild.hidden=!end;
+      suggest.hidden=!end||!nextExample[tutorial];
+      announce(end?'':t('Reviewing before line ','回看到第 ')+events[at][0]+t(' · replies so far ',' 行执行前 · 已收到候选 ')+events[at][2]);
+    }
     if(view==='file')select('trace');
     showEvent(events[at]);if(view==='replies')showOptions();
     draw();
@@ -320,17 +334,19 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
   suggest.onclick=()=>send(suggest.textContent);
   $('.py-form').onsubmit=e=>{e.preventDefault();if(!input.matches(':disabled'))send(input.value.trim())};
   input.oninput=draw;
-  toggle.onclick=()=>{
-    if(!busy){send(example());return}
-    hold=!hold;worker.postMessage({type:hold?'pause':'play'});draw();watchdog();
-  };
+  function setHold(value){
+    suspended=false;hold=value;
+    if(!hold&&pinned){pinned=0;showEvent(current)}
+    worker.postMessage({type:hold?'pause':'play'});draw();watchdog();
+  }
+  toggle.onclick=()=>busy?setHold(!hold):send(example());
   $('.step').onclick=()=>{
     if(!busy){
       if(input.value.trim()||!events.length)send(example(),true);
       else review((cursor+1)%events.length);
       return;
     }
-    pinned=0;select('trace');hold=true;worker.postMessage({type:'step'});draw();watchdog();
+    suspended=false;pinned=0;select('trace');hold=true;worker.postMessage({type:'step'});draw();watchdog();
   };
   range.oninput=()=>review(Number(range.value));
   $('.reset').onclick=resetAll;

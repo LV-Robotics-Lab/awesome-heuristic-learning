@@ -27,14 +27,14 @@ const css = [
 
 // Render a 28 × 28 sample, or a signed field, with nearest-neighbor pixel cells.
 function raster(ctx, data, x, y, width, rows = 28, cols = 28, signed = false) {
-  const size = width / cols;
+  const size = width / cols, height = width / rows;
   const high = signed ? Math.max(1, ...data.map(Math.abs)) : 255;
   for (let i = 0; i < rows * cols; i++) {
     if (!data[i]) continue;
     ctx.fillStyle = data[i] < 0 ? accent : ink;
     ctx.globalAlpha = Math.min(1, Math.abs(data[i]) / high);
-    const l = x + i % cols * size, t = y + Math.floor(i / cols) * size;
-    ctx.fillRect(l, t, size - (size >= 4 ? .6 : 0), size - (size >= 4 ? .6 : 0));
+    const l = x + i % cols * size, t = y + Math.floor(i / cols) * height;
+    ctx.fillRect(l, t, size - (size >= 4 ? .6 : 0), height - (height >= 4 ? .6 : 0));
   }
   ctx.globalAlpha = 1;
 }
@@ -54,6 +54,7 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
     ctx.fillStyle = color; ctx.fillRect(x, y, w, h);
   }
 
+  canvas.dataset.line=active;
   const narrow = w < 410, small = narrow ? 11 : 13;
   const width = Math.min(Math.floor(w * .43), Math.floor((h - 34) * .80));
   const size = Math.floor(width * .91), ox = Math.round((w * .47 - size) / 2);
@@ -87,10 +88,24 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
       [active === 2 ? state.d2?.[2] : state.z?.[2], active === 2 ? '∂²y' : 'X·∂²y', active === 2 || active === 3],
       [state.features ?? state.patch, 'iFFT', active === 4 || active === 5]
     ];
-    bands.forEach(([map, title, focus], index) => {
+    // Show the current operation’s output. The flattened patch and responses
+    // keep their outer dimension so all entries fit the thumbnail.
+    if(jelly){
+      if(jelly!==96&&active===1)bands[0]=[state.r,'r',true,4,7];
+      if(jelly!==96&&active===2)bands[0]=[state.shifts,tr('Shift','位移'),true,4,7];
+      if(active===(jelly===96?3:5))bands[1]=[state.fields[1],jelly===96?'D·A':'dx·dy',true,28,28];
+      if(jelly===96&&active===4)bands[2]=[state.mode.flat(),'B',true,5,27];
+      if(jelly===96&&active===5)bands[2]=[state.responses,'5×5×3',true,5,15];
+    }else if(active===4)bands[2]=[state.patch,'iFFT',true,4,18];
+    if(active===(jelly?7:6)){
+      const rows=state.key.length===64?8:state.key.length===54?6:3;
+      bands[2]=[state.key,'key',true,rows,state.key.length/rows];
+    }
+    if(active===(jelly?8:7))bands[2]=[state.w.flatMap(a=>Array.from(a)),'W',true,10,state.key.length];
+    bands.forEach(([map, title, focus, rows, cols], index) => {
       const x = ox + (size - fh) * index / 2, y = oy + size + 8;
       line(x, y, fh, fh, '#212522');
-      if (map) raster(ctx, map, x, y, fh, index === 2 ? 8 : 28, index === 2 ? 8 : 28, true);
+      if (map) raster(ctx, map, x, y, fh, rows ?? (index === 2 ? 8 : 28), cols ?? (index === 2 ? 8 : 28), true);
       if (focus) line(x, y, fh, 1.5, accent);
       label(title, x + fh / 2, y + fh + 9, focus ? accent : soft, small - 1, 'center');
     });
@@ -264,6 +279,10 @@ export async function load({view, zh, signal, restart}) {
     const p = point(e);
     if (p.some(v => v < 0 || v >= 28)) return;
     canvas.setPointerCapture(e.pointerId);
+    // Cancel an in-flight classification as soon as the input changes.
+    // Releasing the pointer starts a fresh pass over the completed drawing.
+    state = {}; active = -1; mark();
+    restart({preservePause:true});
     stroke = p; paint(e);
   };
   canvas.onpointermove = e => { if (e.isPrimary) paint(e); };

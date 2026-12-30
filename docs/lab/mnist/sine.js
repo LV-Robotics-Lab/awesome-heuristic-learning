@@ -1,8 +1,8 @@
 import {invoke} from '../calls.js';
 // Frozen Jelly programs from the pinned MNIST bench. The string uses the Jelly code page.
-export function sineLines(key) {
-  // Show the exact bytes without reinterpreting the Jelly string as UTF-8.
-  const hex = Array.from(key, n => n.toString(16).padStart(2, '0')).join('');
+export const hexKey=key=>Array.from(key,n=>n.toString(16).padStart(2,'0')).join('');
+// Show the exact bytes without reinterpreting the Jelly string as UTF-8.
+export function sineLines(key,hex=hexKey(key)) {
   return [
     'X = image.reshape(28, 28)',
     ...(key.length === 54 ? [
@@ -80,8 +80,8 @@ function project(fields, mode, limit) {
   return features;
 }
 
-export function* sineInference(s, key, pixels) {
-  s.input = Uint8Array.from(pixels);
+export function* sineInference(s, key, pixels, packed=hexKey(key)) {
+  s.input = invoke('Uint8Array.from',()=>Uint8Array.from(pixels));
   yield {line: 0, value: '28 × 28 · uint8'};
   if (key.length === 54) {
     const [dx, dy] = invoke('edges',()=>edges(s.input));
@@ -91,15 +91,15 @@ export function* sineInference(s, key, pixels) {
     const down = invoke('transpose',()=>transpose(dy)), along = invoke('transpose',()=>transpose(dx));
     s.down = down;
     yield {line: 2, value: '27×26 · 26×27'};
-    const fields = invoke('products',()=>products([down, along]));
+    const fields = s.fields = invoke('products',()=>products([down, along]));
     yield {line: 3, value: 'down² · down·along · along²'};
-    const mode = invoke('basis',()=>basis(11));
+    const mode = s.mode = invoke('basis',()=>basis(11));
     yield {line: 4, value: '5 × 27'};
-    const responses = invoke('project',()=>project(fields, mode, 75));
+    const responses = s.responses = invoke('project',()=>project(fields, mode, 75));
     yield {line: 5, value: '5 × 5 × 3'};
-    s.features = responses.slice(0, 54);
+    s.features = invoke('responses.slice',()=>responses.slice(0, 54));
   } else {
-    const r = Array.from({length: 28}, (_, i) => (i - 14) / 3);
+    const r = s.r = Array.from({length: 28}, (_, i) => (i - 14) / 3);
     yield {line: 1, value: '28 · float64'};
     let moment = 0, total = 0;
     for (let y = 0; y < 28; y++) {
@@ -110,24 +110,27 @@ export function* sineInference(s, key, pixels) {
       }
       moment += row * r[y];
     }
-    const shifts = r.map(v => total ? Math.floor(moment * v / total) : 0);
+    const shifts = s.shifts = invoke('r.map',()=>r.map(v => total ? Math.floor(moment * v / total) : 0));
     yield {line: 2, value: Math.min(...shifts) + ' … ' + Math.max(...shifts) + ' px'};
     s.aligned = invoke('shiftRows',()=>shiftRows(s.input, shifts));
     yield {line: 3, value: '28 × 28'};
     const pair = invoke('edges',()=>edges(s.aligned));
     s.magnitude = Float64Array.from(pair[0], (v, i) => Math.hypot(v, pair[1][i]));
     yield {line: 4, value: '27×26 · 26×27'};
-    const fields = invoke('products',()=>products(pair));
+    const fields = s.fields = invoke('products',()=>products(pair));
     yield {line: 5, value: 'dx² · dx·dy · dy²'};
-    s.features = invoke('project',()=>project(fields, invoke('basis',()=>basis(10)), 64));
+    const mode = s.mode = invoke('basis',()=>basis(10));
+    s.features = invoke('project',()=>project(fields, mode, 64));
   }
   yield {line: 6, value: 'f[0] ' + s.features[0].toFixed(1)};
-  yield {line: 7, value: key.length + ' B · key[0] = ' + key[0]};
-  const W = Array.from({length: 10}, (_, i) =>
-    Float64Array.from(key, byte => Math.sin(Number(BigInt(byte) ** BigInt(i + 1)))));
+  s.key=invoke('decodeKey',()=>Uint8Array.from(packed.match(/../g),b=>parseInt(b,16)));
+  yield {line: 7, value: s.key.length + ' B · key[0] = ' + s.key[0]};
+  const W = s.w = Array.from({length: 10}, (_, i) =>
+    invoke('Float64Array.from',()=>Float64Array.from(s.key, byte => Math.sin(Number(BigInt(byte) ** BigInt(i + 1))))));
   yield {line: 8, value: '10 × ' + key.length};
-  s.scores = W.map(row => row.reduce((sum, v, i) => sum + v * s.features[i], 0));
+  s.scores = W.map(row => invoke('row.reduce',()=>row.reduce((sum, v, i) => sum + v * s.features[i], 0)));
   yield {line: 9, value: 'max ' + Math.max(...s.scores).toExponential(3)};
-  s.prediction = s.scores.indexOf(Math.max(...s.scores));
+  const best=invoke('Math.max',()=>Math.max(...s.scores));
+  s.prediction = invoke('scores.indexOf',()=>s.scores.indexOf(best));
   yield {line: 10, value: 'p = ' + s.prediction};
 }

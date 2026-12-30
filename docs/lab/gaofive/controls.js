@@ -109,6 +109,7 @@ export function controls({panel,options,t,reload}){
       camera.button.hidden=false;
       camera.caption.textContent=tang?f.part+' · '+(wrist?t('Wrist','腕部'):t('Head','头部')):
         '#'+f.number+' · '+(f.at/50).toFixed(2)+' s';
+      if(!tang)camera.caption.prepend(f.corrected?t('Corrected','已校正'):t('Raw RGB','原始 RGB'),document.createElement('br'));
     }
     if(tang&&f.score){
       vectorPlot(plot.canvas,f.delta,f.score);

@@ -92,19 +92,27 @@ def observe(code, line):
             run_sync(wait)
 
 
-# Collect the actual functions entered from predict, including verification
-# stages whose conditional assignment was skipped. Do not invent a swap.
+# Log actual entries into the project functions that prepare the scene,
+# score the leaves and run the checks. Only join contiguous Python frames.
+# A helper call never implies that its conditional assignment ran.
 def entered(code, offset):
-    parent = sys._getframe(1).f_back
-    if trace and parent and parent.f_code is predict.__code__:
-        trace[-1][4].append('predict › ' + code.co_name)
+    frame = sys._getframe(1)
+    path = []
+    while frame and frame.f_code in children:
+        path.append(children[frame.f_code])
+        frame = frame.f_back
+    if trace and frame and frame.f_code is predict.__code__:
+        trace[-1][4].append(' › '.join(['predict', *reversed(path)]))
 
 
 mon.register_callback(tool, mon.events.LINE, observe)
 mon.register_callback(tool, mon.events.PY_START, entered)
-children = {fn.__code__ for key in predict.__code__.co_names
-            if (fn := predict.__globals__.get(key)) is not None
-            and hasattr(fn, '__code__') and fn.__module__.startswith('hlinet')}
+children = {fn.__code__: fn.__qualname__ for fn in predict.__globals__.values()
+            if hasattr(fn, '__code__') and getattr(fn, '__module__', '').startswith('hlinet')
+            and fn is not predict}
+builder = type(predict.__globals__['_builder'])
+children.update({fn.__code__: fn.__qualname__ for fn in vars(builder).values()
+                 if hasattr(fn, '__code__')})
 
 
 def run(pixels, interactive):

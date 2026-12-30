@@ -46,7 +46,8 @@ function spectrum(x){
   }
   return features;
 }
-function center(h){
+function center(pooled){
+  const h=pooled.slice();
   for(let i=0;i<10;i++){
     let sum=0;
     for(let b=0;b<18;b++)sum+=h[i*18+b];
@@ -57,6 +58,11 @@ function center(h){
     for(let i=0;i<10;i++)sum+=h[i*18+b];
     for(let i=0;i<10;i++)h[i*18+b]-=sum/20;
   }
+  return h;
+}
+function appendPeakFeatures(v,e){
+  const peak=invoke('Math.max',()=>Math.max(...e));
+  return [...v,6,peak,9/peak];
 }
 function energy(a){
   const e=new Float64Array(50);
@@ -104,11 +110,8 @@ export function* classify(samples,s){
     yield emit(5,'max '+Math.max(...e).toFixed(4));
     const h=s.pooled=invoke('warp',()=>warp(a,e));
     yield emit(6,'10 × 18 · '+h[0].toFixed(4));
-    const f=s.features=invoke('append_peak_features',()=>{
-      const v=h.slice(),peak=Math.max(...e);
-      invoke('center',()=>center(v));
-      return [...v,6,peak,9/peak];
-    });
+    const centered=invoke('center',()=>center(h));
+    const f=s.features=invoke('append_peak_features',()=>appendPeakFeatures(centered,e));
     yield emit(7,f.length+' · '+f[0].toFixed(4));
     const key=s.key=invoke('decodeKey',()=>decodeKey(inputs.key));
     yield emit(8,key.length+' B');
@@ -117,7 +120,10 @@ export function* classify(samples,s){
     yield emit(9,'12 × 183 · '+W[0][0],.16);
     s.scores=invoke('matvec',()=>W.map(row=>invoke('dot',()=>row.reduce((sum,w,i)=>sum+Number(w)*f[i],0))));
     yield emit(10,'max '+Math.max(...s.scores).toExponential(5),.19);
-    s.guess=invoke('argmax',()=>s.scores.indexOf(Math.max(...s.scores)));
+    s.guess=invoke('argmax',()=>{
+      const best=invoke('Math.max',()=>Math.max(...s.scores));
+      return invoke('scores.indexOf',()=>s.scores.indexOf(best));
+    });
     yield emit(11,s.guess+' · '+inputs.labels[s.guess]);
   }
   s.result=s.guess;

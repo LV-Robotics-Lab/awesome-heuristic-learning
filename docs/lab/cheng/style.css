@@ -1,0 +1,16 @@
+.probe-status,.probe-deltas{position:absolute;z-index:2;pointer-events:none;background:#121817db;border:1px solid #ffffff26;color:#f7f7f1;border-radius:7px;font:12px/1.4 var(--mono)}
+.probe-status{left:12px;top:12px;padding:5px 8px}
+.probe-deltas{right:12px;bottom:11px;padding:6px 10px}
+.probe-deltas>div{display:grid;align-items:center;gap:6px;grid-template-columns:1fr 16px auto}
+.probe-deltas small{font:12px var(--sans,system-ui);color:#bfcac4}
+.probe-deltas b{font-weight:500;min-width:17ch;text-align:right}
+.probe-deltas span{display:block;text-align:center;font:15px/16px Arial}
+@container stage (max-width:490px){
+ .probe-status,.probe-deltas{font-size:10px;padding:4px 6px}
+ .probe-status{left:7px;top:7px}
+ .probe-deltas{right:7px;bottom:6px}
+ .probe-deltas small{font-size:10px}
+}
+.cheng-sensor .home{bottom:auto;top:calc(var(--probe-head,50px) + 12px)}
+@container stage (max-width:580px){.cheng-sensor .home{top:94px;right:9px}}
+@container stage (max-width:390px){.cheng-sensor .home{top:80px}}

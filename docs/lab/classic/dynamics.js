@@ -1,6 +1,7 @@
 // Gymnasium 1.2.3, classic_control. See Gymnasium-LICENSE.txt.
 // Observations cross the controller boundary as float32, as in the Python API.
 // The continuous state evolves in double precision. No recorded actions or rewards.
+import {invoke} from '../calls.js';
 import {sin, cos} from './trig.js';
 const {PI, fround:f} = Math;
 const clip=(x,l,h)=>Math.max(l,Math.min(h,x));
@@ -43,10 +44,15 @@ function wrap(x){
 }
 function acroStep(state,u) {
   const torque=u-1, dt=.2;
-  const slope=(d,h)=>derivative(state.map((x,i)=>x+h*d[i]),torque);
-  const a=derivative(state,torque),b=slope(a,dt/2),c=slope(b,dt/2),d=slope(c,dt);
+  const slope=(d,h)=>{
+    const next=state.map((x,i)=>x+h*d[i]);
+    return invoke('derivative',()=>derivative(next,torque));
+  };
+  const a=invoke('derivative',()=>derivative(state,torque)),b=invoke('slope',()=>slope(a,dt/2)),
+    c=invoke('slope',()=>slope(b,dt/2)),d=invoke('slope',()=>slope(c,dt));
   const [p,q,v,w]=state.map((x,i)=>x+dt/6*(a[i]+2*b[i]+2*c[i]+d[i]));
-  return [wrap(p),wrap(q),clip(v,-4*PI,4*PI),clip(w,-9*PI,9*PI)];
+  return [invoke('wrap',()=>wrap(p)),invoke('wrap',()=>wrap(q)),
+    invoke('clip',()=>clip(v,-4*PI,4*PI)),invoke('clip',()=>clip(w,-9*PI,9*PI))];
 }
 export const height=([a,b])=>-cos(a)-cos(a+b);
 export function observe(key,s){
@@ -58,10 +64,11 @@ export function simulate(key,initial){
   return {key, state:initial.slice(),steps:0,score:0, action:null, done:false, terminal:false,
     step(u) {
       if(this.done||!Number.isInteger(u)||u<0||u>(key==='cart'?1:2))throw Error('Invalid transition');
-      const s=this.state=({cart:cartStep,mountain:carStep,acro:acroStep})[key](this.state,u);
+      const advance=({cart:cartStep,mountain:carStep,acro:acroStep})[key];
+      const s=this.state=invoke(advance.name,()=>advance(this.state,u));
       const end=this.terminal=key==='mountain'?s[0]>=.5&&s[1]>=0:
-        key==='cart'?Math.abs(s[0])>2.4||Math.abs(s[2])>12*2*PI/360:height(s)>1;
-      this.action=u;
+        key==='cart'?Math.abs(s[0])>2.4||Math.abs(s[2])>12*2*PI/360:invoke('height',()=>height(s))>1;
+      this.action=u;this.pending=null;
       ++this.steps;
       this.done=end||this.steps===environment[key].limit;
       this.reward=key==='cart'?1:key==='acro'&&end?0:-1;

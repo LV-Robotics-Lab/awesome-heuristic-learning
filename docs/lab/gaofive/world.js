@@ -1,5 +1,6 @@
 // The only per-trial assets are a compiled 3.3.7 world, its lights, the
 // overhead camera offset and force schedule. All rollout state lives here.
+import {invoke} from '../calls.js';
 import {verified} from '../upstream.js';
 import {hashes,seeds} from './manifest.js';
 
@@ -114,11 +115,11 @@ export class World {
       if(t===start){d.force[6*b]=fx;d.force[6*b+1]=fy;this.pressure=i+1;this.peak=this.high[0]=0}
       if(t===start+4){d.force[6*b]=d.force[6*b+1]=this.pressure=0}
     }
-    const target=pair?arms(pair):this.cmd.map((v,i)=>v/scale[i%8]*scale[i%8]);
+    const target=pair?invoke('arms',()=>arms(pair)):this.cmd.map((v,i)=>v/scale[i%8]*scale[i%8]);
     const step=target.map((v,i)=>(v-this.cmd[i])/5);
     for(let k=0;k<5;k++){
       for(let j=0;j<16;j++)d.ctrl[j]+=step[j];
-      e.batch(); // Exactly two mj_step calls.
+      invoke('batch',()=>e.batch()); // Exactly two mj_step calls.
     }
     this.cmd=target;
     this.clock++;

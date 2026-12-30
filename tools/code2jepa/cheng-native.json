@@ -1,0 +1,1364 @@
+{
+  "fixture": "cheng-contact-1",
+  "program_sha256": "f34274748530ef92f6d8e7abdb5f6574bacd31a051ed377b9242795296385972",
+  "os": "Darwin",
+  "arch": "arm64",
+  "python": "3.12.15",
+  "numpy": "2.6.0",
+  "sklearn": "1.10.0",
+  "mujoco": "4.2.0",
+  "runs": [
+    {
+      "task": "letters",
+      "seed": 0,
+      "ticks": 618,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.1249362255957745,
+        0.12493717854514444,
+        0.12493716938547396,
+        0.12493775615113192
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0010621548167262453,
+        0.0010334803962975072,
+        0.0007586573211728786,
+        0.000496208152620426
+      ],
+      "shifts": [],
+      "scans": [
+        16410,
+        16410,
+        15480,
+        14462,
+        13352
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 1,
+      "ticks": 649,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.1249371757725837,
+        0.12493668593934727,
+        0.12493718364247636,
+        0.12493775421331298
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.00043486264216708464,
+        0.000876785173057408,
+        0.001305062792083885,
+        0.0010271317978635427
+      ],
+      "shifts": [],
+      "scans": [
+        16409,
+        16409,
+        15479,
+        14460,
+        13350
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 2,
+      "ticks": 621,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493714795183641,
+        0.12493657646413421,
+        0.12493717009947858,
+        0.12493775153188387
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        6.953618467266586e-05,
+        0.0013073304326384877,
+        0.00022582334897053917,
+        0.0009531342479245117
+      ],
+      "shifts": [],
+      "scans": [
+        16411,
+        16411,
+        15482,
+        14462,
+        13351
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 3,
+      "ticks": 625,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493688208636218,
+        0.12493644005188344,
+        0.12493717005563997,
+        0.12493775450254838
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.001103905841524327,
+        0.0010259412731325275,
+        0.0002619794588929784,
+        0.00096201004040194
+      ],
+      "shifts": [],
+      "scans": [
+        16414,
+        16414,
+        15484,
+        14462,
+        13352
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 4,
+      "ticks": 626,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493665380223624,
+        0.12493633245838028,
+        0.12493721241115632,
+        0.1249377545067838
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.00010983497807863007,
+        0.000918427629444458,
+        0.00023762451166396898,
+        0.0009447233901286693
+      ],
+      "shifts": [],
+      "scans": [
+        16412,
+        16412,
+        15482,
+        14461,
+        13351
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 5,
+      "ticks": 623,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493670634625653,
+        0.12493642283536883,
+        0.12493717009625452,
+        0.12493775422534557
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0003112595263788473,
+        0.001140090922452222,
+        0.00020964792033629877,
+        0.0010177001078077647
+      ],
+      "shifts": [],
+      "scans": [
+        16411,
+        16411,
+        15481,
+        14462,
+        13353
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 6,
+      "ticks": 654,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493717227326977,
+        0.12493600980047294,
+        0.12493720553444884,
+        0.12493774923143222
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0010070320599707859,
+        0.0010783036204626128,
+        0.0013839800643831212,
+        0.0009959138240768824
+      ],
+      "shifts": [],
+      "scans": [
+        16409,
+        16409,
+        15479,
+        14462,
+        13351
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 7,
+      "ticks": 637,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493707028906081,
+        0.12493718407150593,
+        0.12493614082388335,
+        0.1249377566819389
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0004167152846014245,
+        0.0002487040510462915,
+        0.0015229256291425899,
+        0.0009310387986954348
+      ],
+      "shifts": [],
+      "scans": [
+        16410,
+        16410,
+        15484,
+        14463,
+        13351
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "ticks": 619,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493695790010205,
+        0.12493717854514669,
+        0.12493716920095026,
+        0.12493775621951465
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0010612569335454335,
+        0.001033480396309505,
+        0.0007586610678897328,
+        0.0004962069857578727
+      ],
+      "shifts": [
+        0.011165802925266463
+      ],
+      "scans": [
+        16410,
+        16407,
+        15480,
+        14462,
+        13352
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "ticks": 650,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493688416280256,
+        0.12493668573086694,
+        0.12493718364247974,
+        0.12493775421331073
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.00040542983694835194,
+        0.0008768038729452726,
+        0.0013050627919980193,
+        0.0010271317978513318
+      ],
+      "shifts": [
+        0.01121179947288381
+      ],
+      "scans": [
+        16409,
+        16411,
+        15479,
+        14460,
+        13350
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "ticks": 620,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493717300481828,
+        0.12493657616521636,
+        0.12493717009947715,
+        0.12493775153189172
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        7.459374787564335e-05,
+        0.0013073483585720972,
+        0.00022582334897532167,
+        0.0009531342479139425
+      ],
+      "shifts": [
+        0.011152193304189095
+      ],
+      "scans": [
+        16411,
+        16412,
+        15482,
+        14462,
+        13351
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 3,
+      "ticks": 626,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493639326657913,
+        0.1249364402090547,
+        0.1249371700556367,
+        0.1249377545025467
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0010576544278419232,
+        0.0010259576292110594,
+        0.0002619794587844118,
+        0.0009620100403968598
+      ],
+      "shifts": [
+        0.011301769011326443
+      ],
+      "scans": [
+        16414,
+        16415,
+        15484,
+        14462,
+        13352
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 4,
+      "ticks": 626,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493696500361628,
+        0.12493633245838655,
+        0.12493721241115631,
+        0.12493775450678825
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.00012429567301365768,
+        0.0009184276294769215,
+        0.0002376245116772289,
+        0.0009447233901242886
+      ],
+      "shifts": [
+        0.0113211810354496
+      ],
+      "scans": [
+        16412,
+        16413,
+        15482,
+        14461,
+        13351
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 5,
+      "ticks": 623,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493686754549216,
+        0.12493642283914885,
+        0.12493717009625883,
+        0.12493775422534346
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0002600645294747143,
+        0.0011400911511291647,
+        0.0002096479203577025,
+        0.001017700107810443
+      ],
+      "shifts": [
+        0.011212721048914619
+      ],
+      "scans": [
+        16411,
+        16410,
+        15481,
+        14462,
+        13353
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 6,
+      "ticks": 654,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493728423053273,
+        0.12493600980047881,
+        0.12493720553446663,
+        0.12493774923142874
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0004934981477433889,
+        0.0010783036204646704,
+        0.0013839800644154599,
+        0.000995913824064914
+      ],
+      "shifts": [
+        0.011153221734252155
+      ],
+      "scans": [
+        16409,
+        16408,
+        15479,
+        14462,
+        13351
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 7,
+      "ticks": 637,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 59,
+      "hinge": null,
+      "peak": [
+        0.12493371444747288,
+        0.12493718407150675,
+        0.12493614082387727,
+        0.12493775668202582
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0003579251648302289,
+        0.0002487040509622027,
+        0.001522925629130817,
+        0.0009310387989921242
+      ],
+      "shifts": [
+        0.011302307171365928
+      ],
+      "scans": [
+        16410,
+        16415,
+        15484,
+        14463,
+        13351
+      ],
+      "callbacks": "Z C m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z m C m Z G Z m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 0,
+      "ticks": 141,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 14,
+      "cap": false,
+      "stable": 48,
+      "hinge": -1.5751543943503492,
+      "peak": [
+        0.027009199773487938
+      ],
+      "grip": [
+        false
+      ],
+      "drift": [
+        0.0018606414065573094
+      ],
+      "shifts": [],
+      "scans": [
+        2916
+      ],
+      "callbacks": "Z C m Z G A G",
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 1,
+      "ticks": 141,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 14,
+      "cap": false,
+      "stable": 48,
+      "hinge": -1.5746865466376563,
+      "peak": [
+        0.027011901620016897
+      ],
+      "grip": [
+        false
+      ],
+      "drift": [
+        0.0018007736625001622
+      ],
+      "shifts": [],
+      "scans": [
+        2917
+      ],
+      "callbacks": "Z C m Z G A G",
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 2,
+      "ticks": 141,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 11,
+      "cap": false,
+      "stable": 48,
+      "hinge": -1.5763894597293346,
+      "peak": [
+        0.027015586187596172
+      ],
+      "grip": [
+        false
+      ],
+      "drift": [
+        0.0017454427973996336
+      ],
+      "shifts": [],
+      "scans": [
+        2916
+      ],
+      "callbacks": "Z C m Z G A G",
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 3,
+      "ticks": 141,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 14,
+      "cap": false,
+      "stable": 48,
+      "hinge": -1.5730477861339256,
+      "peak": [
+        0.027014384879680803
+      ],
+      "grip": [
+        false
+      ],
+      "drift": [
+        0.0017644043393695945
+      ],
+      "shifts": [],
+      "scans": [
+        2919
+      ],
+      "callbacks": "Z C m Z G A G",
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 4,
+      "ticks": 141,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 14,
+      "cap": false,
+      "stable": 48,
+      "hinge": -1.5721252247379223,
+      "peak": [
+        0.027006763840165194
+      ],
+      "grip": [
+        false
+      ],
+      "drift": [
+        0.001839049958754343
+      ],
+      "shifts": [],
+      "scans": [
+        2915
+      ],
+      "callbacks": "Z C m Z G A G",
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 5,
+      "ticks": 141,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 12,
+      "cap": false,
+      "stable": 48,
+      "hinge": -1.5815916118989513,
+      "peak": [
+        0.027012513023482527
+      ],
+      "grip": [
+        false
+      ],
+      "drift": [
+        0.001803423871089441
+      ],
+      "shifts": [],
+      "scans": [
+        2907
+      ],
+      "callbacks": "Z C m Z G A G",
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 6,
+      "ticks": 141,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 14,
+      "cap": false,
+      "stable": 48,
+      "hinge": -1.5695223346281535,
+      "peak": [
+        0.02700716707816818
+      ],
+      "grip": [
+        false
+      ],
+      "drift": [
+        0.0018066221315383593
+      ],
+      "shifts": [],
+      "scans": [
+        2917
+      ],
+      "callbacks": "Z C m Z G A G",
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 7,
+      "ticks": 141,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 14,
+      "cap": false,
+      "stable": 48,
+      "hinge": -1.5689907986472869,
+      "peak": [
+        0.02700930271706348
+      ],
+      "grip": [
+        false
+      ],
+      "drift": [
+        0.0017243824060952338
+      ],
+      "shifts": [],
+      "scans": [
+        2916
+      ],
+      "callbacks": "Z C m Z G A G",
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 0,
+      "ticks": 207,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 51,
+      "hinge": null,
+      "peak": [
+        0.31937420445766695,
+        0.007996661594836614
+      ],
+      "grip": [
+        true,
+        false
+      ],
+      "drift": [
+        0.006688986738550515,
+        0.16051479467665225
+      ],
+      "shifts": [],
+      "scans": [
+        9808
+      ],
+      "callbacks": "Z C m Z G Z m m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 1,
+      "ticks": 206,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 51,
+      "hinge": null,
+      "peak": [
+        0.3194646076189335,
+        0.007996661594836614
+      ],
+      "grip": [
+        true,
+        false
+      ],
+      "drift": [
+        0.006015572731676596,
+        0.162166223888379
+      ],
+      "shifts": [],
+      "scans": [
+        9805
+      ],
+      "callbacks": "Z C m Z G Z m m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 2,
+      "ticks": 203,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 51,
+      "hinge": null,
+      "peak": [
+        0.3193300477276228,
+        0.007996661594836614
+      ],
+      "grip": [
+        true,
+        false
+      ],
+      "drift": [
+        0.006975558442930808,
+        0.17274313331898095
+      ],
+      "shifts": [],
+      "scans": [
+        9806
+      ],
+      "callbacks": "Z C m Z G Z m m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 3,
+      "ticks": 209,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 51,
+      "hinge": null,
+      "peak": [
+        0.3192267648228386,
+        0.007996661594836614
+      ],
+      "grip": [
+        true,
+        false
+      ],
+      "drift": [
+        0.005789329809853416,
+        0.15141571674681617
+      ],
+      "shifts": [],
+      "scans": [
+        9803
+      ],
+      "callbacks": "Z C m Z G Z m m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 4,
+      "ticks": 206,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 51,
+      "hinge": null,
+      "peak": [
+        0.31932341482888915,
+        0.007996661594836614
+      ],
+      "grip": [
+        true,
+        false
+      ],
+      "drift": [
+        0.006332231135282933,
+        0.16200080049004312
+      ],
+      "shifts": [],
+      "scans": [
+        9810
+      ],
+      "callbacks": "Z C m Z G Z m m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 5,
+      "ticks": 203,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 51,
+      "hinge": null,
+      "peak": [
+        0.3190019994552683,
+        0.007996661594836614
+      ],
+      "grip": [
+        true,
+        false
+      ],
+      "drift": [
+        0.006147638371120226,
+        0.17528339064678083
+      ],
+      "shifts": [],
+      "scans": [
+        9812
+      ],
+      "callbacks": "Z C m Z G Z m m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 6,
+      "ticks": 211,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 51,
+      "hinge": null,
+      "peak": [
+        0.31954212163342344,
+        0.007996661594836614
+      ],
+      "grip": [
+        true,
+        false
+      ],
+      "drift": [
+        0.006656154325105733,
+        0.1542015666590625
+      ],
+      "shifts": [],
+      "scans": [
+        9810
+      ],
+      "callbacks": "Z C m Z G Z m m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 7,
+      "ticks": 208,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 51,
+      "hinge": null,
+      "peak": [
+        0.3187111418697703,
+        0.007996661594836614
+      ],
+      "grip": [
+        true,
+        false
+      ],
+      "drift": [
+        0.006714474135728338,
+        0.16451206904952603
+      ],
+      "shifts": [],
+      "scans": [
+        9808
+      ],
+      "callbacks": "Z C m Z G Z m m Z G Z",
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 0,
+      "ticks": 351,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 48,
+      "hinge": 7.909156361034946e-05,
+      "peak": [
+        0.12498661240991446,
+        0.12498661230737931
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.0011727917316886678,
+        0.0011728510681560057
+      ],
+      "shifts": [],
+      "scans": [
+        5162
+      ],
+      "callbacks": "Z C m Z G Z m Z G Z m Z G Z m Z G Z m m m Z",
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 1,
+      "ticks": 346,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 48,
+      "hinge": 7.909156361031385e-05,
+      "peak": [
+        0.12498932284770435,
+        0.12498662723546836
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.0011735932032804232,
+        0.0011726503855481634
+      ],
+      "shifts": [],
+      "scans": [
+        5163
+      ],
+      "callbacks": "Z C m Z G Z m Z G Z m Z G Z m Z G Z m m m Z",
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 2,
+      "ticks": 343,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 48,
+      "hinge": 7.909156361018597e-05,
+      "peak": [
+        0.12498433356954998,
+        0.12498739802509866
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.00117957083815582,
+        0.0011728519966523764
+      ],
+      "shifts": [],
+      "scans": [
+        5161
+      ],
+      "callbacks": "Z C m Z G Z m Z G Z m Z G Z m Z G Z m m m Z",
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 3,
+      "ticks": 349,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 48,
+      "hinge": 7.90915636103999e-05,
+      "peak": [
+        0.12498616425909552,
+        0.12498306291355306
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.001177201537950501,
+        0.001170261443592972
+      ],
+      "shifts": [],
+      "scans": [
+        5163
+      ],
+      "callbacks": "Z C m Z G Z m Z G Z m Z G Z m Z G Z m m m Z",
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 4,
+      "ticks": 346,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 48,
+      "hinge": 7.909156361029357e-05,
+      "peak": [
+        0.12498659343055196,
+        0.12498331218817335
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.0011968102017694876,
+        0.0011758494293310753
+      ],
+      "shifts": [],
+      "scans": [
+        5163
+      ],
+      "callbacks": "Z C m Z G Z m Z G Z m Z G Z m Z G Z m m m Z",
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 5,
+      "ticks": 351,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 48,
+      "hinge": 7.909156361054634e-05,
+      "peak": [
+        0.12498661282298894,
+        0.12496348591656366
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.0011746127151844891,
+        0.0011633861425211509
+      ],
+      "shifts": [],
+      "scans": [
+        5163
+      ],
+      "callbacks": "Z C m Z G Z m Z G Z m Z G Z m Z G Z m m m Z",
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 6,
+      "ticks": 356,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 48,
+      "hinge": 7.909156361029493e-05,
+      "peak": [
+        0.12498458007124198,
+        0.12498309870909105
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.001174945804853069,
+        0.0011727951398815518
+      ],
+      "shifts": [],
+      "scans": [
+        5162
+      ],
+      "callbacks": "Z C m Z G Z m Z G Z m Z G Z m Z G Z m m m Z",
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 7,
+      "ticks": 353,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 48,
+      "hinge": 7.909156361047815e-05,
+      "peak": [
+        0.12497919086541678,
+        0.1249854041618515
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.001240566428192563,
+        0.0011756151908108084
+      ],
+      "shifts": [],
+      "scans": [
+        5163
+      ],
+      "callbacks": "Z C m Z G Z m Z G Z m Z G Z m Z G Z m m m Z",
+      "manual": false
+    }
+  ]
+}

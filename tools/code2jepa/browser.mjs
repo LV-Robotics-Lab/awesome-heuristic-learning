@@ -55,6 +55,13 @@ async function paintCheck(){
       pending:p.pending,active:p.active,score:p.score,python:p.python,op:p.values[p.line],label:document.querySelector('.contact-case .table-status').textContent};
   });
   assert.equal(state.on,state.line);
+  if(id==='jepa999'&&state.active?.name){
+    const check=await page.evaluate(()=>{
+      const a=window.packet.active;
+      return [window.initial.raw.split('\n')[a.line-1].slice(a.start,a.end),document.querySelector('.contact-case .contact-path')?.textContent];
+    });
+    assert.ok(check[1]?.includes(check[0]),'Missing active callback '+JSON.stringify(check));
+  }
   assert.ok(state.max<1e-7,'Rendered matrix differs from worker pose '+state.max);
   return state;
 }
@@ -132,17 +139,62 @@ try{
         await at('.contact-py').click();
       }
     }
-    if(id==='code2jepa')assert.equal(p.tick,1);
+    assert.equal(p.tick,1);
     await run('.reset');
+    if(id==='jepa999'){
+      const href=new URL(await page.locator('.contact-probe').getAttribute('href'));
+      assert.equal(href.hash,'#jepa999');assert.equal(href.searchParams.get('fixture'),'probe');
+      assert.equal(href.searchParams.get('lang'),task==='bud'?'zh':'en');
+      assert.equal(href.searchParams.get('task'),task);
+      p=await advance(24);
+      const before=p.pose;
+      p=await run('.step');
+      assert.equal(p.active?.name,'C');assert.ok(p.python.lines.includes(5));
+      assert.deepEqual(before,p.pose);
+      p=await run('.step');assert.match(keys[p.line],/geometry/);
+      assert.deepEqual(before,p.pose);
+      p=await run('.step');assert.match(keys[p.line],/scan/);
+      assert.deepEqual(before,p.pose);
+      p=await run('.step');assert.match(keys[p.line],/resume/);
+      assert.equal(p.active?.name,'m');assert.deepEqual(before,p.pose);
+      const invoked=p.trace.ops.at(-1).calls.map(c=>c.path);
+      assert.equal(invoked.some(path=>path.endsWith('sklearn.cluster.dbscan')),['push','letters'].includes(task));
+      await at('.contact-py').click();
+      const marks=await page.evaluate(()=>({
+        green:[...CSS.highlights.get('contact-lines')].map(r=>r.toString()),
+        amber:[...CSS.highlights.get('contact-wait')].map(r=>r.toString())
+      }));
+      assert.equal(marks.green.some(l=>l.includes('dbscan(')),['push','letters'].includes(task));
+      assert.ok(marks.amber[0]?.startsWith('m('));
+      await at('.contact-py').click();await run('.reset');
+    }
     const frames=id==='code2jepa'?{push:[16,30,78,121,290],letters:[68,107,570],cube:[70,155,188],bud:[122,398,528],marker:[105,161,372]}:
-      {push:[55,110],letters:[95,190],cube:[75,145],bud:[85,187],marker:[71,123]};
+      {push:[29,53,78,110],letters:[95,190],cube:[75,102,126],bud:[85,187,278,291,300],marker:[71,103,123,156]};
     let prev=0;
     for(const n of frames[task]){
       p=await advance(n-prev);prev=n;
-      if(id==='code2jepa')assert.equal(p.tick,n);
+      assert.equal(p.tick,n);
+      if(id==='jepa999'){
+        if(task==='cube'&&n===75)assert.deepEqual([p.active.name,p.active.line],['A',6]);
+        if(task==='bud'&&n===291)assert.deepEqual([p.active.name,p.active.line],['m',23]);
+        if(task==='marker'&&n===103)assert.deepEqual([p.active.name,p.active.line],['m',21]);
+        if(task==='push'&&n===78)assert.deepEqual([p.active.name,p.active.line],['G',20]);
+      }
       if(task==='push'&&id==='code2jepa'&&n===30)assert.equal(p.active.n,16);
       if(task==='push'&&id==='code2jepa'&&n===290)assert.equal(p.active.line,76);
-      await snap(task,n,n===30||n===155);
+      await snap(task,n,n===30||n===155||n===53||n===102);
+      if(id==='jepa999'&&task==='push'&&n===53){
+        await at('.contact-cloud').click();await snap(task,'cloud');
+        assert.ok(await at('.contact-depth').isVisible());
+        assert.match(await at('.contact-depth span').innerText(),/0.94 s/);
+        await at('.contact-cloud').click();
+        await at('.contact-py').click();
+        await snap(task,'python',true);
+        const waiting=await page.evaluate(()=>[...CSS.highlights.get('contact-wait')].map(r=>r.toString()));
+        assert.deepEqual(waiting,['m(c,v,a)']);
+        assert.equal(await page.evaluate(()=>document.querySelector('.contact-case .compact').firstChild.data===window.initial.raw),true);
+        await at('.contact-py').click();
+      }
     }
     p=await run('.contact-finish');assert.ok(p.score);
     console.log(task,'final',p.score.reason,p.score.ticks,p.score.placed,p.score.hinge);

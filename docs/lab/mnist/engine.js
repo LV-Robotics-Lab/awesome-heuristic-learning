@@ -1,5 +1,5 @@
 import {invoke,nested} from '../calls.js';
-import {sineInference, sineLines} from './sine.js?v=paths';
+import {hexKey, sineInference, sineLines} from './sine.js?v=paths';
 
 // NumPy semantics for the 154 and 147 byte programs. The remote file is data,
 // never a script. Only the packed weights are used for inference.
@@ -27,7 +27,7 @@ export async function parsePrograms(text) {
       const raw = entries.map(row => row[0]).join('');
       const key = Uint8Array.from(entries.filter(row => row[2]), row => row[1]);
       if (key.length !== (bytes.length === 96 ? 54 : 64)) throw new Error('Unexpected Jelly payload');
-      return {raw, key, size: bytes.length};
+      return {raw, key, packed: hexKey(key), size: bytes.length};
     }
     const raw = new TextDecoder().decode(bytes);
     const key = new TextEncoder().encode(raw.match(/b"([^"]+)"/)[1]);
@@ -115,7 +115,7 @@ function powers(key) {
 }
 
 export function linesFor(program) {
-  if (program.size <= 130) return sineLines(program.key);
+  if (program.size <= 130) return sineLines(program.key, program.packed);
   return [
     'X = image.reshape(28, 28)',
     'd1 = gradient(X)',
@@ -133,26 +133,27 @@ export function linesFor(program) {
 // Yield at operation boundaries. Components exposed to the view are the
 // intermediate arrays of this invocation and are never read from a prediction table.
 export function* infer(state, program, pixels) {
-  if (program.size <= 130) return yield* nested('sineInference',sineInference(state, program.key, pixels));
-  state.input = Uint8Array.from(pixels);
+  if (program.size <= 130) return yield* nested('sineInference',sineInference(state, program.key, pixels, program.packed));
+  state.input = invoke('Uint8Array.from',()=>Uint8Array.from(pixels));
   yield {line: 0, value: '28 × 28 · uint8'};
   state.d1 = [invoke('derivative',()=>derivative(state.input, 28)), invoke('derivative',()=>derivative(state.input, 1))];
   yield {line: 1, value: '2 × 28 × 28'};
   state.d2 = invoke('secondOrder',()=>secondOrder(state.d1));
   yield {line: 2, value: '3 × 2 × 28 × 28'};
-  state.z = state.d2.map(d => d.map((v, i) => v * state.input[i]));
+  state.z = state.d2.map(d => invoke('field.map',()=>d.map((v, i) => v * state.input[i])));
   yield {line: 3, value: 'max ' + Math.max(...state.z.map(field => Math.max(...field))).toFixed(1)};
   const patch = invoke('inversePatch',()=>inversePatch(state.z));
   state.patch = patch;
-  yield {line: 4, value: '54 × 28 × 2 × 3'};
-  state.features = patch.slice(0, program.key.length);
+  yield {line: 4, value: 'A[:4, :3] · 4 × 3 × 2 × 3'};
+  state.features = invoke('patch.slice',()=>patch.slice(0, program.key.length));
   yield {line: 5, value: 'f[0] ' + state.features[0].toFixed(2)};
-  const key = program.key;
+  const key = state.key = program.key;
   yield {line: 6, value: key.length + ' B · key[0] = ' + key[0]};
   state.w = invoke('powers',()=>powers(key));
   yield {line: 7, value: '10 × ' + program.key.length + ' · int64'};
-  state.scores = state.w.map(row => row.reduce((s, v, i) => s + v * state.features[i], 0));
+  state.scores = state.w.map(row => invoke('row.reduce',()=>row.reduce((s, v, i) => s + v * state.features[i], 0)));
   yield {line: 8, value: 'min ' + Math.min(...state.scores).toExponential(3)};
-  state.prediction = state.scores.indexOf(Math.min(...state.scores));
+  const best = invoke('Math.min',()=>Math.min(...state.scores));
+  state.prediction = invoke('scores.indexOf',()=>state.scores.indexOf(best));
   yield {line: 9, value: 'p = ' + state.prediction};
 }

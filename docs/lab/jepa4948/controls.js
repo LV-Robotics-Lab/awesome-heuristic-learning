@@ -1,3 +1,4 @@
+import {sourceTrace} from '../jepa2265/trace.js';
 import {menus,inset} from '../jepa2265/controls.js';
 import {starts,settings} from './trials.js';
 export {settings};
@@ -41,11 +42,14 @@ export function controls(ctx){
     ' Select the inset to inspect the last RGB image.','点小窗查看最近一张 RGB 图像。');
   const sensor=inset(panel,t,1280,840);
   const badge=document.createElement('span');badge.className='piper-push';badge.hidden=true;
+  const mark=sourceTrace(panel,t,'brain.py','eye.py');
   return {
+    liveSource:true,
     mount(){sensor.mount();panel.querySelector('.viewport').append(badge)},
     hide:sensor.hide,
     paint(s){
       const p=s.robot5;
+      mark(p.visits);
       if(s.reset||p.at===null)sensor.clear();
       if(p.pixels)sensor.paint(p.pixels,'RGB · '+(p.at*.004).toFixed(2)+' s');
       badge.hidden=!p.pressure;

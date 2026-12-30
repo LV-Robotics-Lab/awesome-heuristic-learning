@@ -1,19 +1,24 @@
 import {settings as gaoOptions,controls as gaoControls} from './gaofive/controls.js';
 import {settings as robotOptions,controls as robotControls} from './jepa4948/controls.js';
+import {sensorOptions,sensorControls} from './cheng/controls.js';
 import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
+import {settings as adroitOptions,controls as adroitControls} from './adroit/controls.js';
+import {settings as koriOptions,controls as koriControls} from './kori/controls.js';
+import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
+import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js';
-import {attachChecks} from './checks.js?v=guides';
+import {attachChecks} from './checks.js?v=table4';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=guides';
+import {tables,visibleTables,tableParams} from './tables.js?v=table4';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
 import {sceneMenu} from './envpool/controls.js?v=flip';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=paths';
 import {tracePanel} from './trace-panel.js';
-import {annotations} from './inspect.js?v=guides';
+import {annotations} from './inspect.js?v=table4';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -66,6 +71,10 @@ const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
 const tableMenus={
   gaofive:[gaoOptions,gaoControls],
+  adroit:[adroitOptions,adroitControls],
+  kori:[koriOptions,koriControls],
+  demoparty:[yamOptions,yamControls],
+  myjepa:[myOptions,myControls],
   fivedemos:[tableOptions,tableControls],
   jepa4948:[robotOptions,robotControls],
   code2jepa:[codeOptions,contactControls],
@@ -225,7 +234,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v=views').then(async ({mount})=>{
+    import('./'+id+'/index.js?v='+(id==='imagenet'?'stream':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -259,7 +268,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=branch').then(({mount})=>{
+    import('./go63/index.js?v=table4').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -276,7 +285,8 @@ function choose(id,scroll=false,restore=null){
   const pool=id==='envpool'||id==='ant'||id==='backflip'?sceneMenu(id,search,tr,svg):null;
   const hand=handControls(id,search,tr,svg);
   const tabletop=tables[id];
-  const menu=tableMenus[tabletop?.dir];
+  const sensor=id==='jepa999'&&search.get('fixture')==='probe';
+  const menu=sensor?[sensorOptions,sensorControls]:tableMenus[tabletop?.dir];
   const options=id==='wuji'?hand.options:menu?menu[0](search,id):id==='ball'?{thumb:search.get('thumb')==='dot'?'dot':'comma',duration:search.get('thumb')!=='dot'&&search.get('duration')==='20'?20:10}:undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
   const walker=id==='g1walk'?keyboardUI(tr):null;
@@ -303,7 +313,7 @@ function choose(id,scroll=false,restore=null){
       '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option>'+
       '<option value="dot">'+tr('10 s · Flip one thumb bit','10 秒 · 拇指改一位')+'</option></select>'+svg('down')+'</label>':'')+
     (hand?.overlay||'')+
-    (id==='agendex'||tabletop?.finish||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (id==='agendex'||tabletop?.finish||sensor||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (id==='agendex'?'<button class="grasp-jump">'+tr('Inspect grip','查看抓握调整')+'</button>':'')+
     (walker?.pad||'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
@@ -318,7 +328,7 @@ function choose(id,scroll=false,restore=null){
     '<label class="speed"><select aria-label="'+tr('Playback speed','运行速度')+'"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="trace">'+tr('Line by line','逐行慢放')+'</option></select>'+svg('down')+'</label>'+
     '<span class="runstate"></span><button class="enlarge" aria-label="'+tr('Expand demo','放大实验')+'" title="'+tr('Expand demo','放大实验')+'">'+svg('expand')+'</button></div></div>'+
     '<div class="lab-note"><div class="lab-caption"><span class="blurb"></span></div><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media||source.films?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><button type="button" class="upstream check-toggle">'+tr('Verification','复现核对')+'</button><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
-  attachChecks(panel,{id,t:tr,pool,grip,player:go?.player});
+  attachChecks(panel,{id,t:tr,pool,grip,sensor,player:go?.player});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     agendex:tr('Switch mug positions to compare grasps. Select Cloud to see the sampled surfaces. The controller reads joint angles and point clouds at 120 Hz.',
@@ -358,7 +368,11 @@ function choose(id,scroll=false,restore=null){
       active='';choose(key);
       if(expanded)q('.enlarge').click();
     },
-    send(action){playing=false;clock=0;buttons();run(action)}
+    send(action){
+      if(!ready||finishing)return;
+      if(action==='checkpoint'){finishing=true;en()}
+      playing=false;clock=0;buttons();run(action);
+    }
   })||null;
   if(table)q('.stage-head').prepend(tablePicker(id));
   const drive=walker&&bindKeyboard({panel,t:tr,signal,ready:()=>ready&&!finishing,
@@ -387,7 +401,7 @@ function choose(id,scroll=false,restore=null){
   }
   buttons();
   const loading=document.createElement('div');loading.className='lab-loading';
-  loading.textContent=id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
+  loading.textContent=sensor||id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
   view.append(loading);text(q('.watch span'),tr('Initializing','初始化'));
   function error(e){
     if(!alive||hasError)return;
@@ -417,7 +431,14 @@ function choose(id,scroll=false,restore=null){
     }
     if(id==='mnist'&&task.raw)text(q('.program-size'),task.raw.length+' B');
   }
+  function followLive(){
+    if(selected<0)return;
+    selected=-1;
+    if(historyView.expanded)historyView.close();
+    markSelection();
+  }
   function lineFocus(i){
+    if(playing&&selected!==i){playing=false;drive?.clear();clock=0;buttons()}
     selected=selected===i?-1:i;
     if(mode==='guide')show('trace',true);
     markSelection();
@@ -526,6 +547,7 @@ function choose(id,scroll=false,restore=null){
   }
   function run(action,seconds=0){
     if(!ready)return;
+    followLive();
     if(physics){
       busy=true;worker.postMessage({action,seconds,keys:drive?.keys(),duration:options?.duration,thumb:options?.thumb,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
@@ -549,11 +571,12 @@ function choose(id,scroll=false,restore=null){
   function restart({preservePause=false}={}){
     if(!alive||!runner)return;
     if(!preservePause||last?.done&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playing=true;
-    runner.dt=task.dt;runner.clear();listing();clock=0;paint(runner.state());buttons();
+    followLive();runner.dt=task.dt;runner.clear();listing();clock=0;paint(runner.state());buttons();
   }
   function refresh(){if(alive&&runner)paint(runner.state())}
   function seekTo(reached,continueCurrent=false){
     if(!alive||!runner)return;
+    followLive();
     if(!continueCurrent)runner.clear();
     playing=false;clock=0;
     while(!runner.done&&!reached())runner.step();
@@ -579,8 +602,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=guides');
-      worker=new Worker(new URL('./worker.js?v=guides',import.meta.url),{type:'module'});
+      const studio=sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=table4');
+      worker=new Worker(new URL('./worker.js?v=table4',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -597,7 +620,8 @@ function choose(id,scroll=false,restore=null){
           }
           if(s.checkpoint){
             finishing=false;en();historyView.close();show('trace');
-            selected=-1;lineFocus(2);
+            selected=-1;
+            if(id==='agendex')lineFocus(2);else markSelection();
           }
           if(s.finished){finishing=false;en()}
           busy=false;paint(s);
@@ -606,7 +630,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=branch');
+      const mod=await import('./'+moduleName+'/index.js?v=table4');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
@@ -616,11 +640,12 @@ function choose(id,scroll=false,restore=null){
   }
   toggle.onclick=()=>{
     table?.hide();
+    if(!playing)followLive();
     if(last?.done){drive?.reset();run('reset');playing=true}else playing=!playing;
     if(!playing)drive?.clear();
     clock=0;buttons();
   };
-  step.onclick=()=>{table?.hide();playing=false;if(mode!=='trace')show('trace');run('step');buttons()};
+  step.onclick=()=>{table?.hide();playing=false;if(mode!=='trace'&&!(mode==='raw'&&(table?.liveSource||stage?.liveSource)))show('trace');run('step');buttons()};
   reset.onclick=()=>{drive?.reset();run('reset');clock=0;buttons()};
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(hand){

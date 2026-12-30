@@ -13,13 +13,18 @@ const delay=ms=>new Promise(done=>setTimeout(done,ms));
 let busy=false,paused=false,wake,ask,clear,history=[],latest=0,monitor=false;
 let engine,number=0;
 const jspi=typeof WebAssembly.Suspending==='function'&&typeof WebAssembly.promising==='function';
-const pulse=new Set([89,97,99,100,101,104,106,115,116]);
+const pulse=new Set([89,97,98,99,100,101,104,106,115,116]);
 
 let sent=0;
-self.entered=path=>history.at(-1)?.[5].push(path);
+self.entered=path=>{
+  const row=history.at(-1);
+  // LINE fires before a statement. Count a dispatch only on entry into the
+  // direct handler, never when copying its inputs or entering a nested call.
+  if(row?.[0]===93&&path.split(' › ').length===2)number++;
+  row?.[5].push(path);
+};
 self.proposal=json=>emit('proposal',{value:JSON.parse(json)});
 self.execution=(line,name,n,picked)=>{
-  if(line===91)number++;
   const event=[line,name,n,picked,number,[]];
   history.push(event);
   const now=performance.now(),highlight=pulse.has(line)||history.length===1;

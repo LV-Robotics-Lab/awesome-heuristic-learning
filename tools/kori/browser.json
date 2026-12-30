@@ -1,0 +1,176 @@
+{
+  "totals": {
+    "trials": 2460,
+    "native_pass": 2218,
+    "browser_pass": 2219,
+    "verdict_matches": 2459,
+    "length_matches": 2458,
+    "last_ten_matches": 2459
+  },
+  "conditions": {
+    "airpods/clean": {
+      "trials": 80,
+      "native_pass": 80,
+      "browser_pass": 80,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "airpods/control": {
+      "trials": 300,
+      "native_pass": 300,
+      "browser_pass": 300,
+      "verdict_matches": 300,
+      "length_matches": 300,
+      "last_ten_matches": 300
+    },
+    "airpods/mild": {
+      "trials": 80,
+      "native_pass": 65,
+      "browser_pass": 65,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "airpods/strong": {
+      "trials": 80,
+      "native_pass": 80,
+      "browser_pass": 80,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "cube/clean": {
+      "trials": 80,
+      "native_pass": 80,
+      "browser_pass": 80,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "cube/control": {
+      "trials": 300,
+      "native_pass": 300,
+      "browser_pass": 300,
+      "verdict_matches": 300,
+      "length_matches": 300,
+      "last_ten_matches": 300
+    },
+    "cube/mild": {
+      "trials": 80,
+      "native_pass": 34,
+      "browser_pass": 34,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "cube/strong": {
+      "trials": 80,
+      "native_pass": 10,
+      "browser_pass": 10,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "jepa/clean": {
+      "trials": 80,
+      "native_pass": 80,
+      "browser_pass": 80,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "jepa/control": {
+      "trials": 300,
+      "native_pass": 300,
+      "browser_pass": 300,
+      "verdict_matches": 300,
+      "length_matches": 300,
+      "last_ten_matches": 300
+    },
+    "jepa/mild": {
+      "trials": 80,
+      "native_pass": 73,
+      "browser_pass": 73,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "jepa/push": {
+      "trials": 300,
+      "native_pass": 300,
+      "browser_pass": 300,
+      "verdict_matches": 300,
+      "length_matches": 300,
+      "last_ten_matches": 300
+    },
+    "jepa/strong": {
+      "trials": 80,
+      "native_pass": 60,
+      "browser_pass": 61,
+      "verdict_matches": 79,
+      "length_matches": 79,
+      "last_ten_matches": 79
+    },
+    "pen/clean": {
+      "trials": 80,
+      "native_pass": 80,
+      "browser_pass": 80,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "pen/control": {
+      "trials": 300,
+      "native_pass": 300,
+      "browser_pass": 300,
+      "verdict_matches": 300,
+      "length_matches": 300,
+      "last_ten_matches": 300
+    },
+    "pen/mild": {
+      "trials": 80,
+      "native_pass": 52,
+      "browser_pass": 52,
+      "verdict_matches": 80,
+      "length_matches": 80,
+      "last_ten_matches": 80
+    },
+    "pen/strong": {
+      "trials": 80,
+      "native_pass": 24,
+      "browser_pass": 24,
+      "verdict_matches": 80,
+      "length_matches": 79,
+      "last_ten_matches": 80
+    }
+  },
+  "verdict_or_duration_differences": [
+    {
+      "task": "jepa",
+      "condition": "strong",
+      "layout": 59,
+      "native": false,
+      "browser": true,
+      "native_steps": 499,
+      "browser_steps": 980
+    },
+    {
+      "task": "pen",
+      "condition": "strong",
+      "layout": 48,
+      "native": false,
+      "browser": false,
+      "native_steps": 940,
+      "browser_steps": 513
+    }
+  ],
+  "paired_starts": {
+    "trials": 24,
+    "clean": 24,
+    "replay": 0,
+    "feedback": 24,
+    "identical_command_tapes": 24
+  },
+  "csv_sha256": "e57bac9ea1120ddd45ec3545ccb9cf9299bef1e099d4bf891db136a72334502b"
+}

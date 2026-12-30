@@ -34,7 +34,16 @@ try{
     const table=['pods','pods&revision=first','marker','cube','cube&revision=first','jepa',
       'disturb','disturb&revision=clean','disturb&revision=replay'].map(s=>({id:'fivedemos',name:'five-'+s,
         options:tableOptions(new URLSearchParams('task='+s))}));
-    return [...wuji,...copula,...table,...ball,...pen,
+    const {models}=await import('./lab/envpool/models.js');
+    const pool=[...Object.keys(models),'gallop','cpg','staged'].map(key=>({id:'envpool',name:'pool-'+key,
+      seed:models[key]?60040000:100,options:{scene:models[key]?key:'cheetah',staged:key==='staged',cpg:key==='cpg'}}));
+    const motion=[
+      {id:'g1walk',name:'g1walk',options:{}},
+      ...['r00','r01','r02','golf'].map(round=>({id:'envpool',name:'flip-'+round,seed:1000,
+        options:{scene:'backflip',round,seed:1000}})),
+      {id:'ant',name:'ant-mpc',seed:1,options:{scene:'ant'}},
+      ...[1,10].map(trial=>({id:'ant',name:'ant-gait-'+trial,seed:1,options:{scene:'gait',trial}}))];
+    return [...motion,...pool,...wuji,...copula,...table,...ball,...pen,
       {id:'pen',name:'pen-fixed',options:{grip:'standard'},fixed:36,seed:845230}];
   });
   await page.evaluate(async()=>{
@@ -48,7 +57,14 @@ try{
       onAfterRender?.call(this,...args);
       if(args[0]?.domElement?.classList.contains('robot-view')){drawnScene=this;draws++}
     };
-    let tableMJ;
+    let tableMJ,antMJ;
+    async function mj315(){
+      if(antMJ)return antMJ;
+      const [{default:load},r]=await Promise.all([
+        import('./lab/vendor/mujoco.js'),fetch('./lab/vendor/mujoco.bin')]);
+      const wasmBinary=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      return antMJ=await load({wasmBinary});
+    }
     async function mj42(){
       if(tableMJ)return tableMJ;
       const [{default:load},r]=await Promise.all([
@@ -69,12 +85,15 @@ try{
     async function start({name,id,seed,fixed=null,options}){
       const table=id==='fivedemos',copula=id==='jepa-copula';
       const mod=await import('./lab/'+(copula?'copula':id)+'/index.js');
-      let mj=table||copula?await mj42():null;
+      const ant=id==='ant',mpc=ant&&options.scene==='ant',flip=options.scene==='backflip';
+      const pool=id==='envpool'&&!flip,cheetah=pool&&options.scene==='cheetah';
+      let mj=table||copula?await mj42():ant||cheetah?await mj315():null;
       const task=await mod.load({id,mj,seed,options,signal:new AbortController().signal,zh:false});
       mj=task.mj||mj;
       const {model:m,data:d}=task,dt=task.dt??m.opt.timestep,physical=m.opt.timestep;
       const draw=mj.renderState??new mj.MjData(m);
       if(id==='pen'){task.fixPhase(fixed);task.reset(seed)}
+      if(ant||id==='envpool')task.reset(seed);
       const worker=new Worker('./lab/worker.js',{type:'module'});
       const ask=(action,props={})=>new Promise((ok,bad)=>{
         worker.onmessage=({data})=>data.error?bad(Error(data.error)):ok(data);
@@ -126,10 +145,31 @@ try{
         for(const call of op.calls??[]){
           paths.add(call.path);
 
-          if(/(?: › |\.)mj_step$/.test(call.path))n+=call.n;
+          if((ant||cheetah)&&/ › (d|data)\.step$/.test(call.path))n+=5*call.n;
+          if(mpc&&call.path.endsWith('rollout › mj.mj_step')){
+            eq(call.n,50,'scratch physics steps');
+            check([2,5].includes(line),'rollout on wrong line');
+            branch.rollouts=(branch.rollouts||0)+1;
+          }else if(/(?: › |\.)mj_step$/.test(call.path))n+=call.n;
         }
         check(Math.abs((d.time-t)-n*physical)<1e-10,
           'Line '+(line+1)+' advances '+(d.time-t)+' s but lists '+n+' MuJoCo steps');
+        if(mpc){
+          const evaluated=task.detail().ant.evaluated;
+          if(line===0)eq(evaluated,0,'fresh candidate list');
+          if(line===2)eq(evaluated,1,'warm start');
+          if(line===5)eq(evaluated,1+Number(e.value.match(/^#(\d+)/)[1]),'completed evaluations');
+          if(line===8)eq(evaluated,96,'full planning horizon');
+          if(line===9)eq(evaluated,null,'evaluation finished');
+        }
+        if(flip){
+          const status=task.metrics();
+          if(line===rows.length-2){
+            eq(n,4,'four physical frames');
+            eq(status.calls,16,'RK4 contacts');
+          }
+          if(task.pulse()!=null)branch.pulse??=task.pulse();
+        }
         if(id==='ball'&&line===5){
           const wave=task.waveState();
           sameArray(wave.ctrl,d.ctrl,'wave reads written controls');
@@ -238,11 +278,13 @@ try{
         inspect(await ask('pause'),'pause');
         eq(pixels(),held,'pause packet moved scene');
       }
-      async function one(){
-        const packet=await ask('step');
+      async function one(keys=null){
+        task.drive?.(keys);
+        const packet=await ask('step',{keys});
         step();inspect(packet,'single line');
       }
       async function live(n){
+        task.drive?.(null);
         check(n>=1&&n<=100,'invalid 1x budget');
         const packet=await ask('advance',{seconds:n*dt+1e-9,mode:'1'});
         ticks(n);inspect(packet,'1x playback');
@@ -250,6 +292,7 @@ try{
       async function jump(cycles){
         // Skip intermediate draws only. Both worlds still execute every line.
         while(cycles>0&&!done){
+          task.drive?.(null);
           const n=Math.min(90,cycles);
           const packet=await ask('advance',{seconds:n*dt+1e-9,mode:'1'});
           ticks(n);cycles-=n;
@@ -274,15 +317,45 @@ try{
         await pause();
         await reset();
         const n=id==='wuji'?task.lines.length+(dt>.01?8:0):id==='ball'?7:id==='pen'?task.lines.length:
-          table?(options.revision==='replay'?3:2):task.lines.length-3;
+          pool?task.lines.length:table?(options.revision==='replay'?3:2):task.lines.length-3;
         for(let i=0;i<n;i++)await one();
         if(!table&&d.time===0)await one();
         await pause();
         await live(1);
-        await live(Math.min(80,Math.ceil(.1/dt)));
+        await live(mpc||options.staged?1:Math.min(80,Math.ceil(.1/dt)));
         if(table)await jump(340); // let the first physical approach develop
         check(first!==pixels(),'canvas identical after the approach');
         await reset();
+        if(pool&&['pole','double'].includes(options.scene)){
+          await one();
+          task.kick();inspect(await ask('kick'),'queued push');
+          eq(current.pool.perturbed,false,'force not yet applied');
+          await pause();await live(1);
+          eq(current.pool.perturbed,true,'push consumed by solver');
+          const pulse=current.trace.ops.flatMap(op=>op.calls||[]).filter(c=>c.path.endsWith('Push'));
+          eq(pulse.map(c=>c.path.split(' › ').at(-1)),['applyPush','clearPush'],'push order');
+          branch.push=true;
+        }
+        if(id==='g1walk'){
+          await jump(280);
+          await one();eq(line,0,'schedule sample');
+          await one(['UP']);
+          eq(current.drive.manual,false,'schedule already sampled');
+          await live(1);
+          await one(['UP']);eq(line,0,'manual command');
+          eq(current.drive.keys,['UP'],'sampled keyboard command');
+          eq(current.drive.V,.52,'forward request');
+          await one(['RIGHT']);eq(current.drive.keys,['UP'],'mid-tick input must wait');
+          await pause();await live(1);await one();
+          eq(current.drive.manual,false,'new automatic tick');
+          branch.manual=true;
+        }
+        if(flip&&options.round!=='r00'){
+          await jump(90);
+          for(let j=0;j<10;j++)await one();
+          eq(current.backflip.pulse,0,'first pulse');
+          await pause();
+        }
         if(id==='wuji'&&options.wuji==='pinky'){
           await jump(355);
           await one();eq(line,0,'Pinky poll');
@@ -335,8 +408,22 @@ try{
           await jump(id==='ball'?26:15);await one();await pause();await live(1);
           if(id==='ball')eq(current.time,'0.054 s','first contact step');
         }
-        await finish();
-        check(current.done,'did not finish');
+        if(options.staged){
+          await one();await pause();await live(1);
+          eq(current.pool.moves,1,'one tree search decision');
+          eq(current.trace.ops.length,10,'all staged controller visits');
+        }else if(mpc){
+          // The full native check runs 1000 decisions. Here we compare the
+          // actual worker geometry before and after the first live decision.
+          for(let i=0;i<9;i++)await one();
+          await pause();await live(1);
+          eq(current.trace.ops.length,386,'all candidate visits');
+          eq(current.ant.count,1,'one committed action');
+          eq(branch.rollouts,3*96,'scratch rollouts across resets');
+        }else{
+          await finish();
+          check(current.done,'did not finish');
+        }
         if(table&&options.revision==='replay'){
           eq(types.get(3),120,'paired settling visits');
           eq(types.get(4),1,'paired scoring visits');
@@ -366,7 +453,7 @@ try{
         if(!mj.renderState)draw.delete();
         if(task.destroy)task.destroy();
         else if(task.mj)task.model.delete();
-        else{task.data.delete();task.model.delete()}
+        else{task.data.delete?.();task.model.delete()}
       }
     }
     window.testController=start;

@@ -1,6 +1,6 @@
 # ImageNet 6.3 in the browser
 
-The default curated demonstration intentionally mixes eight correct first choices and two mistakes across all nine available classes, and is not used to estimate accuracy. Each original class group and every one of the 90 original photo links remains available. Try [a giant panda](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=11#imagenet), [a mistake](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=13#imagenet), or your own photo. Pick **Run** to calculate five scores. Use the menu above the predictions to compare the browser result before and after reranking with either version of Jiayi Weng's published predictions.
+The default curated demonstration intentionally mixes eight correct first choices and two mistakes across all nine available classes, and is not used to estimate accuracy. Each original class group and every one of the 90 original photo links remains available. Try [a giant panda](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=11#imagenet), [a mistake](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=13#imagenet), or your own photo. The demo runs automatically unless the browser requests reduced motion. Pick **Run** or **Step line** to resume a paused trace. Use the menu above the predictions to compare the browser result before and after reranking with either version of Jiayi Weng's published predictions.
 
 ## What does the program learn?
 
@@ -12,7 +12,21 @@ The code fixes how to cut up a photograph, measure edges and color, and combine 
 4. The first classifier unpacks coefficients from one-bit and two-bit planes. **Weights** shows the byte offset in `data.pt`, the bits, scale values, decoded coefficient and its contribution to the dot product. Pick a pattern from the photo or by number. Change the class and the same image features receive different weights.
 5. Scores are divided by their standard deviation. A learned adjustment uses other class scores to refine the top 25, with a separate frequency term for every class. Read the results as relative scores.
 
-The [trace](../../docs/lab/imagenet/engine.js) advances with actual [WebAssembly operations](photo.cpp). It uses expanded notation. **Original** fetches and verifies the author's [Python](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/imagenet/6.3/model/model.py). Only 6.3 runs here. The browser uses fixed offsets from a known checkpoint, verifies its length and SHA-256 before use and never deserializes Python objects. You may select that same file locally under **Original**. No photo you choose from disk is uploaded. The worker takes the RGB crop as input. Truth labels and archived predictions remain on the page outside the classifier.
+The [trace](../../docs/lab/imagenet/engine.js) advances with actual [WebAssembly operations](photo.cpp). It uses expanded notation. **Original** fetches and verifies the author's [Python](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/imagenet/6.3/model/model.py). Only 6.3 runs here. The browser reads fixed tensor offsets from a known checkpoint and never deserializes Python objects. You may select that same file locally under **Original**. No photo you choose from disk is uploaded. The worker takes the RGB crop as input. Truth labels and archived predictions remain on the page outside the classifier.
+
+## What can run while the checkpoint downloads?
+
+The [worker](../../docs/lab/imagenet/worker.js) starts one transfer. It keeps every accepted byte in place, even if a server ignores a resume request and sends the file again. The two SHA-256 checks apply to the exact regions used by the [WebAssembly code](photo.cpp). Local files use the same checks.
+
+| Live operation | Checkpoint requirement |
+| --- | --- |
+| Crop, gradients, nine scales and 4 × 4 patch grids | Only RGB pixels |
+| Match each patch in both orientations and pool 239,072 features | First 1,272,832 bytes verified against `7dd536fa5b2dae2886eace5334bac2b22fce76e79afc5723d7e92c69cf571d10` |
+| Center the signature, score classes, rerank and inspect weights | Full 65,197,749 bytes verified against `a4464d7572c30c4390dc0676ef354e207d60446f52ada644ebe590c4a21ff001` |
+
+The prefix ends where `head::scale` begins in [layout.h](layout.h). The dictionary includes the projection matrices, pattern coefficients, statistics and biases. No class weight enters the patch computation. While either section is pending the viewer keeps the latest measured grids or pooled field on screen. The progress counter reports bytes received. Pausing freezes both panels while network reads can continue. A failed integrity check stops inference before the affected stage. Retry downloads the checkpoint again. **Original → Load data.pt** opens a local copy.
+
+The [controlled transfer test](streaming.mjs) holds the stream at 64 KiB and again at the dictionary boundary. It checks that the edge grids and then the pooled features have appeared, that the trace and both canvases stay fixed during pauses, and that class scores remain absent until verification. It also tests both corrupted sections, a short response followed by an HTTP range request and local-file recovery.
 
 ## Two separate checks
 
@@ -85,6 +99,8 @@ export HP_BROWSER=chrome
 node tools/imagenet/check.mjs "$work/v2-head.tar" "$work/browser.csv" http://127.0.0.1:4214/
 cmp tools/imagenet/browser.csv "$work/browser.csv"
 node tools/imagenet/gallery.mjs "$work/v2-head.tar" http://127.0.0.1:4214/
+node tools/imagenet/stages.mjs http://127.0.0.1:4214/
+node tools/imagenet/streaming.mjs "$work/v2-head.tar" "$src/6.3/model/data.pt" http://127.0.0.1:4214/
 kill "$server"
 ```
 
