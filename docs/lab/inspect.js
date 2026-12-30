@@ -44,11 +44,12 @@ function timing(box,t){
 }
 
 function joint(box,task,t){
-  const literal=task.raw.match(/\[\*b"([^"]+)"\]/)[1];
+  const literal=task.lines[2].match(/\[\*b"([^"]+)"\]/)[1];
   const controls=add(box,'div','joint');
   const picker=add(controls,'select');
   picker.ariaLabel=t('Actuator','控制通道');
   for(let i=0;i<literal.length;i++)picker.add(new Option('ctrl['+i+']',String(i)));
+  picker.value='5';
   const source=add(controls,'code'), live=add(controls,'b');
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 400 80');
@@ -60,6 +61,11 @@ function joint(box,task,t){
   const marker=svg.querySelector('circle'), curve=svg.querySelector('.curve');
   add(box,'p','legend',t('One cycle takes π/4 s, about 0.785 s. The dot tracks the actual motor command. Change the joint to see its timing.',
     '一个周期是 π/4 秒，约 0.785 秒。圆点表示实际控制指令。切换关节可以比较动作节奏。'));
+  add(box,'p','legend',literal[5]==='.'?
+    t('Channel 5 drives the thumb. Here the period (46) replaces the original comma (44). Original shows Xu’s unmodified source. Switch to the 10 s original for a paired run.',
+      '第 5 号通道控制拇指。这里把逗号（44）改成了句点（46）。原始代码保留 Xu 的逗号，切换回 10 秒原脚本可以配对比较。'):
+    t('The sixth byte is the thumb’s CMR channel. Try the one-bit change. A comma (44) becomes a period (46), so all three coefficients for this joint change.',
+      '第六个字节对应拇指的 CMR 通道。试试改一位，把逗号（44）变成句点（46）。这个关节的三个系数都会改变。'));
   const tau=2*Math.PI;
   let last, j, y;
   function draw(){

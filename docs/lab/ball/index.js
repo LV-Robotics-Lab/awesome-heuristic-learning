@@ -3,7 +3,7 @@
 const source = 'https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/minimal.py';
 
 import {solver,world} from '../vendor/mj315/index.js?v=revo';
-import {scene,policy} from './model.js?v=revo';
+import {scene,policy} from './model.js?v=joint5';
 
 export async function load({zh, signal, options={}}) {
   const [api, modelBytes, {math,raw}] = await Promise.all([
@@ -19,10 +19,13 @@ export async function load({zh, signal, options={}}) {
   setDuration(options.duration);
   try {
     // The packed model has 21 hand hinges, then the free ball joint.
-    const literal = raw.match(/\[\*b"([^"]+)"\]/)?.[1];
-    if (literal?.length !== 21 || model.nu !== 21 || model.nv !== 27 || model.nbody !== 59) {
+    const packed = raw.match(/\[\*b"([^"]+)"\]/)?.[1];
+    if (packed?.length !== 21 || packed[5] !== ',' || model.nu !== 21 || model.nv !== 27 || model.nbody !== 59) {
       throw new Error('Unexpected Revo3 model or weights');
     }
+    // The alternate trial changes the sixth byte (thumb_CMR) only. Keep
+    // raw immutable so the original source remains available for comparison.
+    let literal=packed;
     const lines = [
       't = 8 * d.time',
       'wave = [3, sin(t), cos(t)]',
@@ -32,6 +35,11 @@ export async function load({zh, signal, options={}}) {
       'd.ctrl = .5 + u * 3e-20',
       'mj_step(m, d)'
     ];
+    function setThumb(variant){
+      literal=variant==='dot'?packed.slice(0,5)+'.'+packed.slice(6):packed;
+      lines[2]='b = [*b"' + literal + '"]';
+    }
+    setThumb(options.thumb);
     const weights = new Float64Array(63);
     const u = new Float64Array(21);
     const dt = model.opt.timestep;
@@ -50,7 +58,7 @@ export async function load({zh, signal, options={}}) {
       yield {line: 1, value: '[3, ' + s.toFixed(2) + ', ' + c.toFixed(2) + ']'};
 
       const b = Array.from(literal, x => x.charCodeAt(0));
-      yield {line: 2, value: b.length + ' B · ' + b[0] + ' … ' + b[20]};
+      yield {line: 2, value: b.length + ' B · b[5] = ' + b[5]};
 
       // NumPy raises each byte to three powers in signed int64. Preserve
       // wraparound before promoting to float64 for the dot product.
@@ -67,13 +75,13 @@ export async function load({zh, signal, options={}}) {
       for (let j = 0; j < 21; j++) {
         u[j] = math.dot(weights[j],weights[21 + j],weights[42 + j],s,c);
       }
-      yield {line: 4, value: 'u[0] ' + u[0].toExponential(3)};
+      yield {line: 4, value: 'u[5] ' + u[5].toExponential(3)};
 
       const ctrl = data.ctrl;
       for (let j = 0; j < 21; j++) ctrl[j] = .5 + u[j] * 3e-20;
       // The graph follows the actual actuator update, even when paused mid-tick.
       wave = {angle:t, ctrl:ctrl.slice()};
-      yield {line: 5, value: 'ctrl[0] ' + ctrl[0].toFixed(4)};
+      yield {line: 5, value: 'ctrl[5] ' + ctrl[5].toFixed(4)};
 
       mj.mj_step(model, data);
       // Rotate the ball's local angular velocity into the world frame.
@@ -92,7 +100,7 @@ export async function load({zh, signal, options={}}) {
     }
     const camera = {target: [-.085, .006, .019], eye: [.135, .16, .25]};
     reset();
-    return {mj, model, data, setDuration, raw, lines, source, tick, reset, readout, camera, waveState:()=>wave};
+    return {mj, model, data, setDuration, setThumb, raw, lines, source, tick, reset, readout, camera, waveState:()=>wave};
   } catch (error) {
     model.delete();
     throw error;

@@ -12,8 +12,15 @@ The [original loop](https://lv-robotics-lab.github.io/awesome-heuristic-learning
 | --- | ---: | ---: | ---: |
 | Original script | 5,000 | 2.78869 | 4,974 |
 | Extended run | 10,000 | 5.75509 | 9,974 |
+| One thumb bit | 5,000 | 0.13259 | 4,974 |
 
 The [author reports 5.74 turns](https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/README.md) in 20 s. Neither `minimal.py` nor [viewer.py](https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/viewer.py) specifies a turn counter. We rotate the local angular velocity into world coordinates with the rotation matrix available after each `mj_step` and integrate its signed vertical component divided by 2π. We count a touch when MuJoCo reports a ball–hand contact with nonpositive separation. First contact is step 27. The sphere stays in contact for every remaining step. This test covers the default grasp only.
+
+## What changes if you flip a bit?
+
+[Chandan Kumar](https://x.com/CmlCodes/status/2137641353094082644) changed the sixth character from a comma (44) to a period (46). Their XOR is 2. The altered bit changes all three coefficients of the `thumb_CMR` actuator because of the powers and integer overflow. The other 20 command streams stay fixed.
+
+[Try the change](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?thumb=dot#ball) and compare it with the 10 s original. Both begin from the same grasp, touch the sphere for 4,974 steps and keep it in the hand. The net rotation drops to 0.13259 turns under our vertical-axis measurement. Kumar reports 0.12 turns. The Original tab always preserves Xu’s source.
 
 ## Verification
 
@@ -25,6 +32,7 @@ From the repository root, use Node 22.18+, Python 3.12, MuJoCo 3.15.0 and NumPy 
 git clone https://github.com/DavidLXu/revo3-heuristic-learning.git
 git -C revo3-heuristic-learning checkout 02a6f6889383f280f6ab8ff1b3fbbaef496f2983
 python3 tools/ball/native.py revo3-heuristic-learning /tmp/ball.f64
+python3 tools/ball/native.py revo3-heuristic-learning /tmp/ball-dot.f64 --dot
 node tools/ball/check.mjs - /tmp/ball.f64
 node tools/ball/check.mjs - /tmp/ball.f64 --scalar
 python3 tools/ball/check_numpy.py

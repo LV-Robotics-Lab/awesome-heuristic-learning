@@ -32,8 +32,11 @@ def load_inputs(root):
     return source[-2].strip()
 
 
-def run(root):
+def run(root, dot=False):
     line = load_inputs(root)
+    if dot:
+        assert line.count('7,;') == 1 and ord(',') ^ ord('.') == 2
+        line = line.replace('7,;', '7.;')
     frames = []
     contact_steps = []
     original_step = mujoco.mj_step
@@ -52,12 +55,25 @@ def run(root):
     with chdir(root):
         mujoco.mj_step = record
         try:
-            state = run_path('minimal.py')
+            if dot:
+                m = mujoco.MjModel.from_xml_path('revo3_ball_scene.xml')
+                assert 'thumb' in m.actuator(5).name.lower()
+                state = dict(vars(np), m=m, d=mujoco.MjData(m))
+                assignment = compile(line, 'thumb_trial', 'exec')
+                for _ in range(5000):
+                    exec(assignment, state)
+                    record(m, state['d'])
+            else:
+                state = run_path('minimal.py')
         finally:
             mujoco.mj_step = original_step
     assert len(frames) == 5000
     assert state['m'].opt.timestep == .002
     assert state['m'].nq == 28 and state['m'].nv == 27
+    if dot:
+        assert contact_steps == [False]*26+[True]*4974
+        print('Steps with ball-hand contact', sum(contact_steps))
+        return np.asarray(frames, dtype='<f8')
     # Keep the same state and expression for the additional 10 seconds
     # in the 20-second measurement described in the author's README.
     assignment = compile(line, 'minimal.py', 'exec')
@@ -75,10 +91,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkout', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--dot', action='store_true', help='Run the one-bit thumb comparison for 10 s')
     args = parser.parse_args()
     assert (mujoco.__version__, np.__version__) == ('3.15.0', '2.2.6')
-    result = run(args.checkout.resolve())
-    for n in [5000, 10000]:
+    result = run(args.checkout.resolve(), args.dot)
+    for n in range(5000, len(result)+1, 5000):
         print(n, result[:n, -1].sum()*.002, result[:n, 45].min(), result[:n, 45].max())
     core = np.ascontiguousarray(result[:, :77])
     print('time, controls, positions, velocities', sha256(core.tobytes()).hexdigest())

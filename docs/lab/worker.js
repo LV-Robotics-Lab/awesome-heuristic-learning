@@ -49,7 +49,7 @@ function frame(extra={}){
 }
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
-  const mod=await import('./'+(pool?'envpool':id)+'/index.js?v='+(id==='fivedemos'?'layouts':'dex'));
+  const mod=await import('./'+(pool?'envpool':id)+'/index.js?v='+(id==='fivedemos'?'layouts':id==='ball'?'joint5':'dex'));
   mj=id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
@@ -65,7 +65,7 @@ function fail(e){postMessage({error:String(e?.message||e)})}
 self.onmessage=({data:m})=>{
   try{
     if(m.action==='start')return start(m).catch(fail);
-    if(m.action==='reset'){task.fixPhase?.(m.fixed);task.setDuration?.(m.duration);runner.reset(m.seed)}
+    if(m.action==='reset'){task.fixPhase?.(m.fixed);task.setDuration?.(m.duration);task.setThumb?.(m.thumb);runner.reset(m.seed)}
     if(m.action==='advance'||m.action==='step')task.drive?.(m.keys??null);
     if(m.action==='compare')return postMessage({comparison:task.compare()});
     if(m.action==='step')task.stepAction?task.stepAction(runner):runner.step();
@@ -81,6 +81,6 @@ self.onmessage=({data:m})=>{
         runner.advance(Math.min(m.seconds,runner.dt/Number(m.mode)),m.mode);
       }else runner.advance(m.seconds,m.mode);
     }
-    frame({finished:m.action==='finish',reset:m.action==='reset',trace:m.action==='reset'&&task.fixPhase?task.lines:undefined});
+    frame({finished:m.action==='finish',reset:m.action==='reset',trace:m.action==='reset'&&(task.fixPhase||task.setThumb)?task.lines:undefined});
   }catch(e){fail(e)}
 };

@@ -1,10 +1,10 @@
-import {attachChecks} from './checks.js?v=g1';
+import {attachChecks} from './checks.js?v=joint5';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=texture';
-import {annotations} from './inspect.js?v=revo';
+import {annotations} from './inspect.js?v=joint5';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -165,7 +165,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('line');
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
-    if(active==='ball')url.searchParams.delete('duration');
+    if(active==='ball')for(const k of ['duration','thumb'])url.searchParams.delete(k);
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='classic')for(const p of ['env','policy','start'])url.searchParams.delete(p);
@@ -241,7 +241,7 @@ function choose(id,scroll=false,restore=null){
   const source=window.catalog.entries.find(e=>e.id===id);
   const search=new URL(location.href).searchParams;
   const pool=id==='envpool'||id==='ant'?sceneMenu(id,search,tr,svg):null;
-  const options=id==='fivedemos'?tableOptions(search):id==='ball'?{duration:search.get('duration')==='20'?20:10}:undefined;
+  const options=id==='fivedemos'?tableOptions(search):id==='ball'?{thumb:search.get('thumb')==='dot'?'dot':'comma',duration:search.get('thumb')!=='dot'&&search.get('duration')==='20'?20:10}:undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
   const walker=id==='g1walk'?keyboardUI(tr):null;
   const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'&&pool.scene==='cheetah'?tr('Excerpt','原文节选'):tr('Original','原始代码');
@@ -261,9 +261,10 @@ function choose(id,scroll=false,restore=null){
       '<option value="standard">'+tr('16 mm · Original grip','16 mm · 原始抓握')+'</option>'+
       '<option value="wide">'+tr('17.6 mm · Original grip','17.6 mm · 原始抓握')+'</option>'+
       '<option value="adjusted">'+tr('17.6 mm · Adjusted grip','17.6 mm · 调整抓握')+'</option></select>'+svg('down')+'</label>':'')+
-    (id==='ball'?'<label class="pen-grip duration"><select aria-label="'+tr('Simulation duration','仿真时长')+'">'+
+    (id==='ball'?'<label class="pen-grip duration"><select aria-label="'+tr('Sphere rotation trial','转球实验')+'">'+
       '<option value="10">'+tr('10 s · Original script','10 秒 · 原脚本')+'</option>'+
-      '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option></select>'+svg('down')+'</label>':'')+
+      '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option>'+
+      '<option value="dot">'+tr('10 s · Flip one thumb bit','10 秒 · 拇指改一位')+'</option></select>'+svg('down')+'</label>':'')+
     (id==='pen'||id==='ball'||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (walker?.pad||'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
@@ -472,7 +473,7 @@ function choose(id,scroll=false,restore=null){
   function run(action,seconds=0){
     if(!ready)return;
     if(physics){
-      busy=true;worker.postMessage({action,seconds,keys:drive?.keys(),duration:options?.duration,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      busy=true;worker.postMessage({action,seconds,keys:drive?.keys(),duration:options?.duration,thumb:options?.thumb,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       if(action==='reset')runner.reset();
       if(action==='step')runner.step();
@@ -523,7 +524,7 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       const studio=import('./studio.js?v=g1');
-      worker=new Worker(new URL('./worker.js?v=g1',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=joint5',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -535,7 +536,7 @@ function choose(id,scroll=false,restore=null){
             if(!alive)return;
             stage=build(view,id,s);task=s;table?.mount();loaded();
           }
-          if(s.trace&&task.lines[0]!==s.trace[0]){
+          if(s.trace&&s.trace.some((line,i)=>task.lines[i]!==line)){
             task.lines=s.trace;listing();
           }
           if(s.finished){finishing=false;en()}
@@ -564,12 +565,21 @@ function choose(id,scroll=false,restore=null){
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(id==='ball'){
     const duration=q('.duration select');
-    duration.value=String(options.duration);
+    duration.value=options.thumb==='dot'?'dot':String(options.duration);
+    function thumbLabel(){
+      text(q('.blurb'),options.thumb==='dot'?tr('One bit changed the thumb command. Compare both 10 s runs from the same grasp. Original keeps Xu’s exact code.',
+        '只改了拇指编码的一位。切换两个 10 秒实验可比较同一次抓握，原始代码保留 Xu 的原版。'):notes.ball);
+    }
+    thumbLabel();
     duration.onchange=()=>{
-      options.duration=Number(duration.value);
+      options.thumb=duration.value==='dot'?'dot':'comma';
+      options.duration=duration.value==='20'?20:10;
+      thumbLabel();
       const url=new URL(location.href);
       url.hash='ball';
-      url.searchParams.set('duration',duration.value);
+      url.searchParams.delete('thumb');url.searchParams.delete('duration');
+      if(options.thumb==='dot')url.searchParams.set('thumb','dot');
+      else if(options.duration===20)url.searchParams.set('duration','20');
       history.replaceState(null,'',url);
       if(last?.done)playing=true;
       run('reset');clock=0;buttons();

@@ -87,8 +87,8 @@ function evidence({id,t,player,pool,grip,fluid}){
       '两套物理求解器的浮点舍入有差异，关节目标最大偏差为 1.04 × 10⁻⁷ 弧度。这里只核对作者给定的指令序列，手动操作和真机表现另计。'),
     'g1walk/README.md','g1walk/check.mjs',t('Comparison code','核验程序'));
   if(id==='ball')return row(t('Revo3 · Joint commands and motion','Revo3 · 关节指令与运动'),
-    t('Python and the browser matched exactly on 210,000 motor commands and all 10,000 samples of position and velocity. The 10 s script made 2.78869 turns.',
-      'Python 与浏览器的 210,000 个电机指令、10,000 步位置和速度逐项完全一致。原脚本运行 10 秒，转了 2.78869 圈。'),
+    t('Python and the browser matched exactly on 210,000 motor commands and all 10,000 samples of position and velocity. The 10 s script made 2.78869 turns. Changing one bit of the thumb byte gave 0.13259 turns in 5,000 matching steps.',
+      'Python 与浏览器的 210,000 个电机指令、10,000 步位置和速度逐项完全一致。原脚本运行 10 秒，转了 2.78869 圈。只改拇指编码的一位，转数就降到 0.13259 圈，5,000 步仍与 Python 一致。'),
     t('We continued the same loop to 20 s and measured 5.75509 turns. The author reports 5.74. The source does not specify how turns were counted.',
       '把同一循环延长到 20 秒，我们测得 5.75509 圈，作者报告 5.74 圈。公开脚本没有给出圈数的计算方法。'),
     'ball/README.md','ball/native.py',t('Native test','原生核验'));
