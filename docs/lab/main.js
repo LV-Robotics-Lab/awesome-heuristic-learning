@@ -1,4 +1,4 @@
-import {attachChecks} from './checks.js?v=panels';
+import {attachChecks} from './checks.js?v=imagenet-gallery';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=paths';
@@ -177,7 +177,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
     if(active==='flow')for(const k of ['compare','fluid','inlet','jet','jetRef'])url.searchParams.delete(k);
-    if(active==='imagenet')url.searchParams.delete('photo');
+    if(active==='imagenet')for(const key of ['photo','gallery'])url.searchParams.delete(key);
     if(active==='hlimage')url.searchParams.delete('pair');
     if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
     if(active==='cifar100')for(const key of ['model','example','rule'])url.searchParams.delete(key);
@@ -194,7 +194,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v=paths').then(async ({mount})=>{
+    import('./'+id+'/index.js?v=imagenet-gallery').then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;

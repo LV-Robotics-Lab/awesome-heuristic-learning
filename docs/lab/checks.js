@@ -11,10 +11,10 @@ function evidence({id,t,player,pool,grip,fluid}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
   if(id==='imagenet')return row(t('ImageNet · 6.3','ImageNet · 6.3'),
-    t('In the published ImageNet validation records, 6.3 got 32,997 of 50,000 first choices right. Relative to 6.2 it corrected 6,109 images and missed 2,760 that 6.2 got right.',
-      '在作者的 ImageNet 验证记录中，6.3 的首选答对了 32,997 / 50,000 张。相对 6.2 新增 6,109 张正确，也有 2,760 张由对变错。'),
-    t('On 90 ImageNetV2 photos the browser matched 90 first choices and 85 ordered top fives from 6.3. The photos cover nine classes. Agreement includes shared mistakes.',
-      '另取 ImageNetV2 的 90 张照片在浏览器实跑。与 6.3 原记录相比，首选 90 张一致，前五顺序 85 张一致。这组仅含九类，一致也包括答错的照片。'),
+    t('Author 6.3: ImageNet Top‑1 32,997/50,000 (65.99%), Top‑5 41,948/50,000 (83.90%). ImageNetV2 Top‑1 5,212/10,000 (52.12%), Top‑5 7,143/10,000 (71.43%).',
+      '作者 6.3：ImageNet Top‑1 32,997/50,000（65.99%）、Top‑5 41,948/50,000（83.90%）；ImageNetV2 Top‑1 5,212/10,000（52.12%）、Top‑5 7,143/10,000（71.43%）。'),
+    t('On the fixed 90-photo sample, browser Top‑1 was 57/90 (63.3%) and Top‑5 72/90 (80%); all 90 first choices and 85 ordered top fives matched 6.3. Nine classes only, not a randomized benchmark. The curated tour is not part of the reported accuracy.',
+      '固定 90 张照片中，浏览器 Top‑1 57/90（63.3%）、Top‑5 72/90（80%）；与 6.3 原记录首选 90 张一致、前五顺序 85 张一致。仅九类，非随机评测。默认精选演示不用于报告准确率。'),
     'imagenet/README.md','imagenet/browser.csv',t('Browser ranks','浏览器排名'));
   if(id==='flow'&&fluid==='film')return row(t('Falling film · Algorithm 8','液膜消波 · 论文算法 8'),
     t('We ran the same four seeds for 400 actions each. Average score was −0.382 with the 11-step delay, −2.329 without the delay and −2.239 with jets off. A score of zero means a flat film at the target thickness throughout.',
