@@ -140,6 +140,16 @@ try{
     const challenge=page.locator('dialog[open]');
     await challenge.waitFor();
     assert.ok((await challenge.innerText()).includes('90%'));
+    const exported=await page.locator('#markdown').evaluate(async a=>({
+      filename:a.download,body:await (await fetch(a.href)).text()
+    }));
+    assert.equal(exported.filename,lang==='zh'?'README.zh-CN.md':'README.md');
+    const links=Array.from(exported.body.matchAll(/\]\(([^)\s]+)\)/g),m=>m[1]);
+    assert.equal(links.length,new Set(links).size);
+    assert.ok(links.every(href=>/^(?:https:\/\/|#)/.test(href)));
+    assert.equal(links.filter(href=>href.includes('/main/.github/')&&href.endsWith('.svg')).length,4);
+    assert.ok(links.includes(lang==='zh'?'#引用':'#citation'));
+    assert.ok(exported.body.includes('/main/docs/assets/mark.svg"'));
     assert.equal(await challenge.locator('.notes-run,#player').count(),0);
     assert.equal(await challenge.locator('.links a[href^="https://x.com/"]').count(),3);
     assert.ok(await challenge.evaluate(el=>el.scrollWidth<=el.clientWidth+1));

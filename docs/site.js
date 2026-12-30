@@ -180,6 +180,14 @@ function studyLink(e){
     tr('Compare all 62 vision scores ↗','核对两版视觉策略的 62 局得分 ↗')+'</a>';
   return section?'<a class="notes-run" href="'+indexHref(section)+'">'+tr('Explore Jiayi Weng’s experiments ↗','查阅 Jiayi Weng 的实验索引 ↗')+'</a>':'';
 }
+// A downloaded list doesn't have the repository's assets or sibling files.
+function portableReadme(markdown){
+  const repo=$('header .repo').href;
+  const raw=repo.replace('https://github.com/','https://raw.githubusercontent.com/')+'/main/';
+  return markdown.replace('src="docs/assets/mark.svg"','src="'+raw+'docs/assets/mark.svg"')
+    .replace(/\]\((?!https:\/\/|#)([^)\s]+)\)/g,(_,file)=>
+      ']('+(file.endsWith('.md')?repo+'/blob/main/':raw)+file+')');
+}
 function render(){
   $('#source-index').href=indexHref();
   for(const a of $$('[data-guide]'))a.href=guideHref(a.dataset.guide);
@@ -193,7 +201,7 @@ function render(){
   const md=$('#markdown');
   if(md.href.startsWith('blob:')) URL.revokeObjectURL(md.href);
   md.download=tr('README.md','README.zh-CN.md');
-  md.href=URL.createObjectURL(new Blob([pick(window.catalog.markdown)],{type:'text/markdown;charset=utf-8'}));
+  md.href=URL.createObjectURL(new Blob([portableReadme(pick(window.catalog.markdown))],{type:'text/markdown;charset=utf-8'}));
   if(location.protocol==='file:'){
     $('.gallery').hidden=false;
     $('#lab').textContent=tr('Offline media · Start the preview server for live execution.','离线媒体 · 启动本地预览服务器即可运行程序。');

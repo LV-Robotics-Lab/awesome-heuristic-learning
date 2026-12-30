@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
-import csv, hashlib, json, sys, base64
+import csv, hashlib, json, re, sys, base64
 import readme
 from wsp.generate import generate as generate_wsp
 
@@ -122,6 +122,13 @@ def generate():
         anchor = ('citation', '引用')[i]
         intro, first, _ = content.partition('<details>\n<summary><b>'+('Contents','目录')[i]+'</b></summary>')
         assert first and len(intro.splitlines()) <= 6 and '<table' not in intro
+        # Check the generated links, including the four shortcut images.
+        destinations = set()
+        for href in re.findall(r'\]\(([^)\s]+)\)', content):
+            assert href not in destinations, f'{name} repeats a link to {href}'
+            destinations.add(href)
+            if not href.startswith(('https://', '#')):
+                assert (ROOT / href).is_file(), f'{name} links to a missing file: {href}'
         buttons = readme.navigation(i)
         assert len({target for _,_,target in buttons}) == len(buttons) == 4
         # At 320px GitHub leaves 254px for the README. Allow for three spaces.
