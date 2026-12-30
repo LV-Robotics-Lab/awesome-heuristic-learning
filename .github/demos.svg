@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="72" height="30" viewBox="0 0 72 30" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="30" viewBox="0 0 64 30" role="img" aria-labelledby="title">
   <title id="title">Run the demos</title>
-  <rect x=".5" y=".5" width="71" height="29" rx="6" fill="#ff6837" stroke="#ea592a"/>
-  <g transform="translate(6 7)"><path d="M5 2.8v10.4a.7.7 0 0 0 1.06.6l8-5.2a.71.71 0 0 0 0-1.2l-8-5.2A.7.7 0 0 0 5 2.8Z" fill="#1c1f1d"/></g>
-  <text x="46" y="19.3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="12" font-weight="600" fill="#191d1b">Demos</text>
+  <rect x=".5" y=".5" width="63" height="29" rx="6" fill="#ff6837" stroke="#ea592a"/>
+  <g transform="translate(4 8) scale(.875)"><path d="M5 2.8v10.4a.7.7 0 0 0 1.06.6l8-5.2a.71.71 0 0 0 0-1.2l-8-5.2A.7.7 0 0 0 5 2.8Z" fill="#1c1f1d"/></g>
+  <text x="40" y="19.3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="12" font-weight="600" fill="#191d1b">Demos</text>
 </svg>

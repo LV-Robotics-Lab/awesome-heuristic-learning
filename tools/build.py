@@ -1,6 +1,7 @@
 """Validate the collection and build a static site data file for file:// or HTTPS."""
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 import csv, hashlib, json, sys, base64
 import readme
 from wsp.generate import generate as generate_wsp
@@ -119,9 +120,14 @@ def generate():
         assert first and len(intro.splitlines()) <= 6 and '<table' not in intro
         buttons = readme.navigation(i)
         assert len({target for _,_,target in buttons}) == len(buttons) == 4
+        # At 320px GitHub leaves 254px for the README. Allow for three spaces.
+        nav_width = 5 * (len(buttons) - 1)
         for label,icon,target in buttons:
-            assert (ROOT / '.github' / (icon+'.svg')).is_file()
+            asset = ElementTree.parse(ROOT / '.github' / (icon+'.svg')).getroot()
+            nav_width += int(asset.attrib['width'])
+            assert int(asset.attrib['height']) == 30
             assert intro.count(f'[![{label}](.github/{icon}.svg)]({target})') == 1
+        assert nav_width <= 254, f'Navigation wraps on mobile ({nav_width}px)'
         assert content.count(f'](#{anchor})') == 1
         assert '\n## ' + ('Citation', '引用')[i] + '\n' in content
         assert content.count('```bibtex\n' + bundle['bibtex'] + '\n```') == 1
