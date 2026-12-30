@@ -21,6 +21,7 @@ GROUPS = {
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
+    'What counts as a model?': '模型有多大？',
     'Runtime': '对话程序',    'Weng’s quote': '翁家翌引用',
     'Code status': '代码发布说明',
     'Weng’s reply': '翁家翌回复',
@@ -92,6 +93,8 @@ def showcase(site, lang):
 def bullet(e, site, lang):
     key = e['id']
     links = dict(e['links'])
+    if key=='cifar100' and lang:
+        links={k:v.replace('#en-llms','#zh-llms') for k,v in links.items()}
     if key=='so101' and lang:
         links={k:v.replace('so101-sim-to-real.html','so101-sim-to-real.zh.html').replace('.en.html','.html') for k,v in links.items()}
     if not lang:

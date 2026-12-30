@@ -283,7 +283,8 @@
     ],
     "links": {
       "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
-      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients"
+      "Code": "https://github.com/Trinkle23897/learning-beyond-gradients",
+      "X": "https://x.com/Trinkle23897/status/2052596837547495549"
     },
     "scope": {
       "kind": "named",
@@ -535,7 +536,8 @@
       "Method": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/train.py",
       "Task": "https://www.cs.toronto.edu/~kriz/cifar.html",
       "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082",
-      "Weng’s quote": "https://x.com/Trinkle23897/status/2137075352849789240"
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2137075352849789240",
+      "What counts as a model?": "https://trinkle23897.github.io/beating-neural-nets/#en-llms"
     },
     "scope": {
       "kind": "named",

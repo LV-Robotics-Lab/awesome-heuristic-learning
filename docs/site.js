@@ -29,7 +29,7 @@ $('#scope').onchange=ev=>changeScope(ev.target.value);
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
 const groups={all:['All','全部'],control:['Robotics','机器人'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
 const labels={
-  Runtime:'对话程序',Demo:'在线体验',  'Weng’s quote':'翁家翌引用',
+  'What counts as a model?':'模型有多大？',Runtime:'对话程序',Demo:'在线体验',  'Weng’s quote':'翁家翌引用',
   'Code status':'代码发布说明',
   'Weng’s reply':'翁家翌回复',
   'Second reply':'另一条回复',
@@ -46,6 +46,7 @@ const labels={
 const paths={play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
 function localizedLink(url,label){
+  if(zh&&url==='https://trinkle23897.github.io/beating-neural-nets/#en-llms')return url.replace('#en-','#zh-');
   if(zh&&url.startsWith('https://xuyangzz.github.io/'))return url.replace('so101-sim-to-real.html','so101-sim-to-real.zh.html').replace('.en.html','.html');
   if(zh||label==='中文'||!url.startsWith('https://trinkle23897.github.io/beating-neural-nets/'))return url;
   return url.replace('#zh','#en');

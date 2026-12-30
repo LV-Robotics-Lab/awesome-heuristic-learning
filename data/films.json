@@ -604,6 +604,14 @@
         "Post on X",
         "X 原帖"
       ]
+    },
+    {
+      "label": [
+        "Original task · Junhan Sun",
+        "任务原演示 · Junhan Sun"
+      ],
+      "kind": "x",
+      "source": "https://x.com/DavidSunok47/status/2135715950850867289"
     }
   ],
   "cifaraki": [
@@ -671,6 +679,24 @@
       "kind": "video",
       "url": "https://xuyangzz.github.io/images/so101-cube-plate/hero.mp4",
       "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html"
+    },
+    {
+      "label": [
+        "Author’s post on X",
+        "作者 X 原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/sharpricha65871/status/2137955092813005272"
+    }
+  ],
+  "pen": [
+    {
+      "label": [
+        "Unitree · Task announcement",
+        "宇树 · 任务发布"
+      ],
+      "kind": "x",
+      "source": "https://x.com/UnitreeRobotics/status/2137506962111955271"
     }
   ]
 }
