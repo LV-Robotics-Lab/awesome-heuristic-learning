@@ -190,7 +190,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v='+(id==='hlimage'?'progress':'1')).then(async ({mount})=>{
+    import('./'+id+'/index.js?v='+(id==='hlimage'?'progress':id==='flow'?'readouts':'1')).then(async ({mount})=>{
       if(signal.aborted)return;
       await mount({panel,signal,svg,tr,pretty,imagePicker});
       if(!signal.aborted)attachChecks(panel,{id,t:tr});

@@ -17,16 +17,25 @@ try{
     await waitFor('.mx-read b','Line '+i);
     return q('.mx-read output').textContent();
   };
-  const fit=async width=>{
-    await page.setViewportSize({width,height:850});
+  const fit=async (width,height=850)=>{
+    await page.setViewportSize({width,height});
     const bad=await frame.evaluate(el=>{
       const errors=[];
       if(document.documentElement.scrollWidth>innerWidth+1)errors.push('page');
-      for(const e of el.querySelectorAll('.stage,.mx-stage,.mx-boxes,.mx-head,.mx-repeat,.mx-read,.tools,.editor-head,.listing,.mx-total,.mx-error')){
+      for(const e of el.querySelectorAll('.stage,.mx-stage,.mx-boxes,.mx-head,.mx-pair,.mx-results,.mx-repeat,.mx-read,.tools,.editor-head,.listing,.mx-total,.mx-error')){
         if(e.clientWidth&&e.scrollWidth>e.clientWidth+2)errors.push(e.className);
       }
       for(const c of el.querySelectorAll('canvas')){
         if(Math.min(c.clientWidth,c.clientHeight)<116||getComputedStyle(c).objectFit!=='contain')errors.push('tank');
+      }
+      const legend=el.querySelector('.mx-legend').getBoundingClientRect();
+      const foot=el.querySelector('.measure').getBoundingClientRect();
+      for(const c of el.querySelectorAll('canvas')){
+        if(c.getBoundingClientRect().bottom>legend.top+.5)errors.push('canvas covers legend');
+      }
+      for(const field of el.querySelectorAll('.mx-error,.mx-total')){
+        const r=field.getBoundingClientRect();
+        if(r.top<legend.bottom-.5||r.bottom>foot.top+.5)errors.push('metrics overlap');
       }
       return errors;
     });
@@ -47,7 +56,11 @@ try{
   await q('.toggle').click();
   assert.equal(await hashes(),false);
   for (const width of [320,375,600,820,821,1000,1366])await fit(width);
+  await fit(1140,704);
   await q('.enlarge').click();
+  await fit(1140,704);
+  await fit(375,810);
+  await fit(1366);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.mx.expanded').count(),0);
   for(const [compare,score] of [['100','−17.493'],['1','−13.372']]){
@@ -85,6 +98,7 @@ try{
   await waitFor('.runstate','已暂停');
   assert.equal(await q('.mx-head select').inputValue(),'1');
   for(const width of [1366,821,375,320])await fit(width);
+  await fit(1140,704);
   await page.locator('.lab-tabs a[href$="#tanks"]').first().click();
   await frame.waitFor({state:'detached'});
   assert.equal(new URL(page.url()).searchParams.has('compare'),false);

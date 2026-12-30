@@ -17,7 +17,9 @@ export function mount({panel,signal,svg,tr:t,pretty}){
       <option value="100">${t('Fixed pair','固定方向')}</option>
       <option value="1">${t('Switch every step','每步换向')}</option>
     </select>`}</div>
-    <canvas width="600" height="600" role="img" aria-label="${main?t('Dye with the published controller','论文控制器下的染料分布'):t('Dye with comparison controller','对照策略下的染料分布')}"></canvas>
+    <div class="mx-surface"><canvas width="600" height="600" role="img" aria-label="${main?t('Dye with the published controller','论文控制器下的染料分布'):t('Dye with comparison controller','对照策略下的染料分布')}"></canvas></div>
+  </div>`;
+  const readout=()=>`<div class="mx-pair">
     <div class="mx-error"><span>${t('Mean error','平均偏差')}</span> <b>—</b></div>
     <div class="mx-total"><span>${t('Score','得分')}</span> <b>—</b></div>
   </div>`;
@@ -33,6 +35,7 @@ export function mount({panel,signal,svg,tr:t,pretty}){
           <div class="mx-legend">
             <span>0</span><i></i><span>1</span><em></em><span>${t('Target','目标浓度')} 0.25</span>
           </div>
+          <div class="mx-results">${readout()}${readout()}</div>
         </div>
         <div class="measure"><span><small>${t('Action','动作')}</small><b></b></span>
           <button class="mx-end">${t('Run to end','运行到结束')}</button></div>
