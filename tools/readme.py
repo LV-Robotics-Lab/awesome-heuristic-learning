@@ -117,6 +117,8 @@ def bullet(e, site, lang):
         refs.append(link(('Run','运行')[lang],site+'#'+key))
     if key in ('lbg','bnn'):
         refs.append(link(('Projects on X','X 上的相关项目')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')+'#discussion'))
+    if key=='breakout':
+        refs.append(link(('62 vision scores','62 局视觉测试')[lang],SITE+'jiayi/?'+('lang=zh&' if lang else '')+'game=Breakout#atari'))
     if key=='pong':
         refs.append(link(('Compare protocols','对比三种实验')[lang],site+'#notes-pong'))
     if key=='pen':

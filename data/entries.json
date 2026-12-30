@@ -338,7 +338,8 @@
     "links": {
       "Essay": "https://trinkle23897.github.io/learning-beyond-gradients/",
       "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/atari/breakout",
-      "Control": "https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/atari/_paddle.py#L169"
+      "Control": "https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/atari/_paddle.py#L169",
+      "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/lbg/README.md#learning-beyond-gradients"
     },
     "media": [
       "heuristic_breakout_score387_tunnel0_render210x160",
@@ -348,8 +349,8 @@
       "breakout"
     ],
     "note": [
-      "These are the author’s recordings. The controller tests use measured ball positions and do not reproduce a game score.",
-      "这里保存作者的原始录像。控制器核对使用提取的球心位置，未复现整局得分。"
+      "These are Weng’s recordings. In separate offline tests, all four RAM policies matched the published scores and step counts. Two later vision policies each scored 864 at all 31 starts.",
+      "这里展示作者的原始录像。我们另行离线运行了四版读取内存的策略，分数和步数均吻合。后续两版视觉策略各测了 31 个起点，每局都得 864 分。"
     ],
     "scope": {
       "kind": "named",

@@ -141,6 +141,8 @@ function indexHref(anchor=''){
 function studyLink(e){
   const section={bnn:'studies',lbg:'studies',ant:'controls',envpool:'controls',cifar100:'vision',imagenet:'studies',pong:'atari',breakout:'atari',doom:'studies',montezuma:'studies',classic:'studies',pen:'grips',go:'studies'}[e.id];
   if(e.id==='pong')return '';
+  if(e.id==='breakout')return '<a class="notes-run" href="'+indexHref()+tr('?','&amp;')+'game=Breakout#atari">'+
+    tr('Compare all 62 vision scores ↗','核对两版视觉策略的 62 局得分 ↗')+'</a>';
   return section?'<a class="notes-run" href="'+indexHref(section)+'">'+tr('Explore Jiayi Weng’s experiments ↗','查阅 Jiayi Weng 的实验索引 ↗')+'</a>':'';
 }
 function render(){
