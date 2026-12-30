@@ -8,6 +8,7 @@ import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
 import {settings as adroitOptions,controls as adroitControls} from './adroit/controls.js';
 import {settings as transportOptions,controls as transportControls} from './transport/controls.js';
 import {settings as neroOptions,controls as neroControls} from './nero/controls.js';
+import {settings as evOptions,controls as evControls} from './five4564/controls.js';
 import {settings as wangOptions,controls as wangControls} from './camera4999/controls.js';
 import {settings as lihuaOptions,controls as lihuaControls} from './piper3658/controls.js';
 import {settings as moyiOptions,controls as moyiControls} from './moyi/controls.js';
@@ -20,18 +21,18 @@ import {settings as lettersOptions,controls as lettersControls} from './letters/
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js?v=cube1';
-import {attachChecks} from './checks.js?v=sport2';
+import {attachChecks} from './checks.js?v=msfirst';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=sport2';
+import {tables,visibleTables,tableParams} from './tables.js?v=msfirst';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=sport2';
+import {sceneMenu} from './envpool/controls.js?v=msfirst';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=sport2';
-import {tracePanel} from './trace-panel.js?v=sport2';
-import {annotations} from './inspect.js?v=sport2';
+import {Runner} from './runner.js?v=msfirst';
+import {tracePanel} from './trace-panel.js?v=msfirst';
+import {annotations} from './inspect.js?v=msfirst';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -90,6 +91,7 @@ const tableMenus={
   adroit:[adroitOptions,adroitControls],
   transport:[transportOptions,transportControls],
   nero:[neroOptions,neroControls],
+  five4564:[evOptions,evControls],
   camera4999:[wangOptions,wangControls],
   piper3658:[lihuaOptions,lihuaControls],
   moyi:[moyiOptions,moyiControls],
@@ -176,6 +178,7 @@ const icons={
   pybot:'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h10M7 12h6',
   'tiny-return':'M22 8a6 6 0 0 1-2 4l-4 4a4 4 0 0 1-6 0L5 11a4 4 0 0 1 0-6l2-2a6 6 0 0 1 9 0l4 4M6 12l-4 5q-1 1 2 4l5-5m11 2a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
+  maskless:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M6 13c0-4 2-6 5-6 4 0 7 3 7 5s-2 5-5 5c-4 0-7-1-7-4Z',
   codefield:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M16.5 4.5l-9 5v10',
   imagenet:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
   classic:'M2 19 9 7l4 7 3-5 6 10ZM16 9V2m0 0h5l-2 2 2 2h-5',
@@ -267,6 +270,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('move');
     if(active==='dexcuber')for(const k of ['scramble','planner'])url.searchParams.delete(k);
     if(active==='wuji')for(const k of ['wuji','wujiSeed'])url.searchParams.delete(k);
+    if(active==='five4564')for(const k of ['condition','seed'])url.searchParams.delete(k);
     if(active==='agendex')url.searchParams.delete('seed');
     if(active==='tiny-return')for(const p of ['match','shot'])url.searchParams.delete(p);
     if(active==='air-hockey')for(const p of ['hockey','hockeySeed'])url.searchParams.delete(p);
@@ -290,6 +294,7 @@ function choose(id,scroll=false,restore=null){
       for(const key of ['word','set'])url.searchParams.delete(key);
     if(active==='cifar100')for(const key of ['model','example','rule','row','class'])url.searchParams.delete(key);
     if(active==='codefield')url.searchParams.delete('budget');
+    if(active==='maskless')for(const p of ['maskClip','maskMode'])url.searchParams.delete(p);
     if(tables[active])for(const key of tableParams)url.searchParams.delete(key);
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
@@ -299,7 +304,7 @@ function choose(id,scroll=false,restore=null){
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(sports.includes(id)?sports[0]:id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['kws','pybot','hlimage','imagenet','flow','codefield','rps','billiards'].includes(id)){
+  if(['kws','pybot','hlimage','imagenet','flow','maskless','codefield','rps','billiards'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -338,7 +343,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=sport2').then(({mount})=>{
+    import('./go63/index.js?v=msfirst').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -713,8 +718,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=sport2');
-      worker=new Worker(new URL('./worker.js?v=sport2',import.meta.url),{type:'module'});
+      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=msfirst');
+      worker=new Worker(new URL('./worker.js?v=msfirst',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -750,7 +755,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=sport2');
+      const mod=await import('./'+moduleName+'/index.js?v=msfirst');
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='commands')panel.querySelector('.stage-head strong').replaceWith(speechPicker(id));

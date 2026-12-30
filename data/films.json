@@ -2204,5 +2204,86 @@
       "url": "https://raw.githubusercontent.com/study-overflow/Robotics-Final-HeuristicAirhockey/2bd51cd08927dbf120f606d974861609e8b5ed28/videos/offense_showcase.mp4",
       "source": "https://github.com/study-overflow/Robotics-Final-HeuristicAirhockey/blob/2bd51cd08927dbf120f606d974861609e8b5ed28/videos/offense_showcase.mp4"
     }
+  ],
+  "coap": [
+    {
+      "label": [
+        "Code on physical robots",
+        "机器人实测"
+      ],
+      "kind": "x",
+      "source": "https://x.com/kairuicarry/status/2138122533748765048"
+    }
+  ],
+  "table-grid": [
+    {
+      "label": [
+        "Reading the grid",
+        "识别网格"
+      ],
+      "kind": "x",
+      "source": "https://x.com/saidgurbuz/status/2137662528666927576"
+    }
+  ],
+  "hl-code": [
+    {
+      "label": [
+        "Program synthesis",
+        "程序生成"
+      ],
+      "kind": "x",
+      "source": "https://x.com/Chengxing_Xie/status/2137469436512571750"
+    }
+  ],
+  "revo91": [
+    {
+      "label": [
+        "Twenty-second trial",
+        "20 秒试验"
+      ],
+      "kind": "gif",
+      "source": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/revo3/demo.gif",
+      "url": "https://raw.githubusercontent.com/zirui/evocode/40d7a94ca043237208373d194be26032eb807c36/revo3/demo.gif"
+    }
+  ],
+  "cat270": [
+    {
+      "kind": "x",
+      "source": "https://x.com/jeet_dhandha/status/2137823621645238278",
+      "label": [
+        "Generating cat sketches",
+        "生成小猫草图"
+      ]
+    }
+  ],
+  "ped996": [
+    {
+      "kind": "x",
+      "source": "https://x.com/jeet_dhandha/status/2138087392896749928",
+      "label": [
+        "Street crossing",
+        "街边行人"
+      ]
+    }
+  ],
+  "ocr986": [
+    {
+      "kind": "x",
+      "source": "https://x.com/jeet_dhandha/status/2137831324132237375",
+      "label": [
+        "Fixed-grid OCR",
+        "固定网格文字识别"
+      ]
+    }
+  ],
+  "boundary997": [
+    {
+      "kind": "x",
+      "source": "https://x.com/NanXue7/status/2138161444134793262",
+      "label": [
+        "Contours through a moving view",
+        "移动视角中的轮廓"
+      ]
+    }
   ]
 }

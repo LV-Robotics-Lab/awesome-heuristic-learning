@@ -58,6 +58,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='five4564')return row('Five tasks · MuJoCo 4.2.0',
+    t('The 4,564 B controller reads joint state and simulated object poses. Chrome and native Python matched all 1,000 published verdicts. Each passed 500 normal and 499 of 500 shifted starts. The two groups use different seeds.',
+      '4,564 字节程序读取关节状态和仿真物体位姿。Chrome 和原生 Python 的 1,000 次判定都与作者一致。常规组均通过 500 次，平移组均通过 499/500 次。两组使用不同种子。'),
+    t('On 13 starts, all 141,858 commands agreed within 10⁻¹³ on identical inputs. In shifted marker #13, R7 touched marker 1 at 17.748 s in Chrome. The release stopped at 17.718 s and the native run at 17.744 s.',
+      '13 个开局中，同一观测下的 141,858 条指令各分量偏差均小于 10⁻¹³。平移组插笔 #13，Chrome 中右指 R7 在 17.748 秒碰到第一支笔。作者记录和原生运行分别在 17.718、17.744 秒结束。'),
+    'five4564/README.md','five4564/checks.json');
   if(id==='camera4999')return row('Camera-only Arms · MuJoCo 4.2.0',
     t('The 4,999 B Python program picks a routine from a noisy overhead RGB frame. It also measures finger separation when handling letters. It gets no task label, object pose or flick alert.',
       '4,999 字节的 Python 程序用带噪的俯视 RGB 图像选择动作。搬运字母时，它还会读取两指间距。程序不会收到任务名、物体位姿或拨动提醒。'),
@@ -209,6 +215,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The accuracy measures recorded human throws. A live match starts with a random move and has 29 forecasts in 30 rounds. Players can change their strategy.',
       '准确率来自人类对局记录。在线对局首拳随机，30 拳共预测 29 次。你可以随时换打法。'),
     'rps/README.md','rps/verification.json');
+  if(id==='maskless')return row('ZemingL · Maskless · 1,492 / 1,829 B',
+    t('The two original trackers ran on 60 frames each of the puck and chair clips. All 236 output masks matched native Python pixel for pixel in Chrome. The largest posterior difference was 0.00000179.',
+      '两个原始程序分别处理 60 帧圆盘碰撞和 60 帧椅子倒影。Chrome 的 236 张预测掩码与原生 Python 逐像素一致，后验概率最大绝对差为 0.00000179。'),
+    t('With the supplied first masks, Core and Refined scored 96.20 and 98.22 J&F on pucks, 69.99 and 79.84 on the PUMaVOS reflection. These local scores use 58 interior frames per clip. The author reports 56.39 and 57.54 on DAVIS 2017 validation.',
+      '使用随附的首帧标注，基础版和改进版在圆盘上分别得到 96.20 和 98.22 J&F，在 PUMaVOS 倒影上为 69.99 和 79.84。这里各取去掉首尾的 58 帧。作者报告的 DAVIS 2017 验证集成绩为 56.39 和 57.54。'),
+    'maskless/README.md','maskless/browser.json');
   if(id==='codefield')return row('Code Field · Lego',
     t('All nine programs reproduced the vertex coordinates and triangle connectivity. The largest discrepancy across 621 point queries was below 5 × 10⁻¹⁶. Cycles reproduced averages of 18.4040, 26.6694 and 30.0354 dB for 500 B, 10 kB and 30 kB.',
       '九个程序的顶点坐标和三角形连接关系都与 Python 一致。621 次点查询的最大偏差小于 5 × 10⁻¹⁶。Cycles 复算 500 B、10 kB 和 30 kB 三档均值为 18.4040、26.6694 和 30.0354 dB。'),

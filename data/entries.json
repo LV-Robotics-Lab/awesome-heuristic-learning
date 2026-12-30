@@ -4379,5 +4379,332 @@
         "作者明确使用启发式学习一词。此处运行发布版两轮测试的内置候选方案。"
       ]
     }
+  },
+  {
+    "id": "evojepa",
+    "category": "control",
+    "name": [
+      "Two views of JEPA",
+      "两次取景拼 JEPA"
+    ],
+    "author": "zirui",
+    "year": 2026,
+    "summary": [
+      "Two camera frames guide four placements. Both arms move at once, each carrying one letter.",
+      "双臂同时抓取，各搬一个字母。四个字母只用两张照片。"
+    ],
+    "links": {
+      "Code": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/solve_jepa/solution.py",
+      "First version": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/solve_jepa/v1.py",
+      "Protocol": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/solve_jepa/README.md",
+      "Scores": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/solve_jepa/results.jsonl",
+      "Scene": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/solve_jepa/prepare.py"
+    },
+    "detail": [
+      "The program fits the table edges in RGB and estimates the poses of each pair. Known push windows help it time the second photo. The author reports 2,999 of 3,000 test starts across three conditions for letters alone. One start could not admit a safe push and counted as a failure.",
+      "程序在 RGB 图里拟合桌边，估计每对字母的位置和角度。它提前知道推移的时间范围，据此安排第二次拍照。作者仅测拼字，在三种条件下通过 2,999/3,000 次。有一次找不到安全推移的方向，按规则计为失败。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/solve_jepa/README.md",
+      "why": [
+        "The author changed the second observation from tick 201 to 207 and compared development errors with the first controller.",
+        "作者将第二次观测从第 201 拍改到第 207 拍，在开发集上与初版比较误差。"
+      ]
+    },
+    "size": "2,867 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "ink396",
+    "category": "generation",
+    "name": [
+      "MNIST in reverse",
+      "反过来写 MNIST"
+    ],
+    "author": "zirui",
+    "year": 2026,
+    "summary": [
+      "Give the program a digit and 21 noise values. It bends a stroke through nine control points to write a new digit.",
+      "给定数字和 21 个噪声值，程序用九个控制点画出新的手写数字。"
+    ],
+    "links": {
+      "Code": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/diffusion/solution.py",
+      "Protocol": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/diffusion/README.md",
+      "Scores": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/diffusion/results.jsonl",
+      "Evaluator": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/diffusion/evaluate.py"
+    },
+    "detail": [
+      "Each of four versions takes 396 bytes. Six updates damp the noise before it moves the control points and changes slant, width and thickness. The final test reward of 0.94613 compares distributions of generated and real images. It measures similarity across samples, so a single digit has no accuracy score.",
+      "四版程序各占 396 字节。先用六步收敛噪声，再用结果移动控制点，改变倾角、字宽和笔画粗细。终版测试奖励 0.94613 来自生成图和真实样本的分布比较，单张图没有分类准确率。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/diffusion/README.md",
+      "why": [
+        "The author compared four changes to control points and noise against the same development score, then evaluated the final version on separate data.",
+        "作者用同一开发指标比较四版控制点和噪声的变化，最后在独立数据上评估终版。"
+      ]
+    },
+    "size": "396 B"
+  },
+  {
+    "id": "coap",
+    "category": "control",
+    "name": [
+      "Code-Only-as-Policy",
+      "Code-Only-as-Policy"
+    ],
+    "author": "Kairui Hu et al.",
+    "year": 2026,
+    "summary": [
+      "A robot keeps track of objects and its own joints in code. It can reuse the same grasp or retry routine across two-arm tasks.",
+      "用代码记录物体和自身关节状态，让不同双臂任务共用抓取和重试程序。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2610.12369",
+      "Project": "https://etmcode-bit.github.io/",
+      "X": "https://x.com/kairuicarry/status/2138122533748765048"
+    },
+    "detail": [
+      "Code updates the task state from cameras and joint readings and decides when to act or retry. The authors report 70.24% success and a progress score of 75.45 on 42 RoboDojo tasks. The project explains the library with pseudocode and real-robot examples.",
+      "程序读取相机和关节数据，更新任务状态，判断下一步动作和何时重试。作者在 RoboDojo 的 42 项任务上报告成功率 70.24%，进度分 75.45。项目页给出了伪代码和真机案例。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/kairuicarry/status/2138122533748765048",
+      "why": [
+        "Hu connects the work to heuristic learning. Coding agents revise a shared library using the outcome of robot trials.",
+        "编程智能体用机器人试验的结果修改共享代码库。作者明确提及启发式学习。"
+      ]
+    }
+  },
+  {
+    "id": "motaplan",
+    "category": "games",
+    "name": [
+      "MotaPlan",
+      "MotaPlan"
+    ],
+    "author": "hzwer",
+    "year": 2026,
+    "summary": [
+      "Should the player spend a key now or save it for another floor? A route planner weighs doors, monsters and supplies.",
+      "一把钥匙现在用还是留到下一层？程序对比不同路线的门、怪物和补给。"
+    ],
+    "links": {
+      "Code": "https://github.com/hzwer/MotaPlan",
+      "Essay": "https://github.com/hzwer/MotaPlan/blob/188d236caaf71490ab0ea0b16d0e0785e04723ef/ARTICLE.en.md",
+      "中文": "https://github.com/hzwer/MotaPlan/blob/188d236caaf71490ab0ea0b16d0e0785e04723ef/ARTICLE.md",
+      "Decisions": "https://github.com/hzwer/MotaPlan/blob/188d236caaf71490ab0ea0b16d0e0785e04723ef/strategy/decide.js",
+      "X": "https://x.com/hzwer/status/2137835970972295535"
+    },
+    "detail": [
+      "Version 182 first cleared the tower with 8,095 HP. By version 392 the solver kept 23,883 HP. Both are scores on the same tower, with no separate level held out. A further offline search can optimize a route for a chosen objective.",
+      "第 182 版首次通关，剩下 8,095 点生命。第 392 版通关剩下 23,883 点。两次在同一座塔上评估，没有留出其他关卡。离线搜索还能根据指定目标继续改进路线。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/hzwer/status/2137835970972295535",
+      "why": [
+        "The author describes how a coding agent used losing routes to change its heuristics over more than 400 iterations.",
+        "作者记录了编程智能体在四百多轮迭代中，怎样根据失败路线调整启发式规则。"
+      ]
+    }
+  },
+  {
+    "id": "table-grid",
+    "category": "recognition",
+    "name": [
+      "Table structure recognition",
+      "表格结构识别"
+    ],
+    "author": "@saidgurbuz",
+    "year": 2026,
+    "summary": [
+      "Given a cropped table, a small program decides where to draw borders and which cells to merge without reading the words.",
+      "给一张裁好的表格图，程序无需识别文字，就能判断边界在哪、哪些单元格该合并。"
+    ],
+    "links": {
+      "Code": "https://github.com/Saidgurbuz/table-extract-hl",
+      "15,904 B": "https://github.com/Saidgurbuz/table-extract-hl/blob/4b3fe55fdae278868ec80ceccefa34ce51d52c38/table_extract_hl/hl16k.py",
+      "996 B": "https://github.com/Saidgurbuz/table-extract-hl/blob/4b3fe55fdae278868ec80ceccefa34ce51d52c38/table_extract_hl/hl1k.py",
+      "Readable": "https://github.com/Saidgurbuz/table-extract-hl/blob/4b3fe55fdae278868ec80ceccefa34ce51d52c38/docs/readable_hl16k.py",
+      "X": "https://x.com/saidgurbuz/status/2137662528666927576"
+    },
+    "detail": [
+      "The 996-byte version uses strokes and gaps. The larger one uses 117 fitted trees for cuts and 138 for merges. Its exact-grid match was 53.66% on 1,215 Docling images, 25.72% on 731 SynthTabNet images and 40.89% on 768 PubTabNet images. One wrong boundary can fail the whole table.",
+      "996 字节版利用笔画和间隙。大版本用 117 棵决策树判断切分，138 棵判断合并。在 Docling 的 1,215 张、SynthTabNet 的 731 张、PubTabNet 的 768 张图上，整表结构完全匹配率分别为 53.66%、25.72%、40.89%。一条边界出错就可能让整表判错。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/saidgurbuz/status/2137662528666927576",
+      "why": [
+        "Gurbuz credits the heuristic learning challenge. The 15,904-byte budget includes the fitted trees.",
+        "作者明确关联启发式学习挑战。15,904 字节包含拟合出的决策树。"
+      ]
+    },
+    "size": "15,904 B"
+  },
+  {
+    "id": "hl-code",
+    "category": "generation",
+    "name": [
+      "HL-Code",
+      "HL-Code"
+    ],
+    "author": "Chengxing Xie et al.",
+    "year": 2026,
+    "summary": [
+      "A Python synthesizer uses the types in one example to choose rules for writing a short function.",
+      "程序从一组输入输出推断类型，用匹配的规则生成 Python 函数。"
+    ],
+    "links": {
+      "Code": "https://gist.github.com/yitianlian/6025e9b20f884d1d9cb5fa85ba52a996/c0cd5dd63b169d966749def19e061bf74f723082",
+      "X": "https://x.com/Chengxing_Xie/status/2137469436512571750"
+    },
+    "detail": [
+      "The authors derived 897 rules and a sequence decoder from 374 MBPP tasks. With a prompt, one example and up to 32 attempts, the program solved 25 of 90 development tasks. The 7,472 bytes count the packed executable archive.",
+      "作者用 374 道 MBPP 题构建了 897 条规则和一个序列解码器。给定题目和一个例子，每题最多尝试 32 次，在 90 道开发题中解出 25 道。7,472 字节指打包后的可执行归档。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/Chengxing_Xie/status/2137469436512571750",
+      "why": [
+        "The authors describe using heuristic learning for program synthesis. Their archive builder and readable rules are both available.",
+        "作者明确将启发式学习用于代码生成，公开了打包脚本和可读规则。"
+      ]
+    },
+    "size": "7,472 B"
+  },
+  {
+    "id": "dex-keypoints",
+    "category": "control",
+    "name": [
+      "Dex5-S hand retargeting",
+      "Dex5-S 手部重定向"
+    ],
+    "author": "zirui",
+    "year": 2026,
+    "summary": [
+      "How far can a fingertip miss? A rule converts 21 synthetic hand landmarks into 22 joint targets and tests the result with forward kinematics.",
+      "从 21 个合成手部关键点估出 22 个关节角，再用正向运动学测量指尖误差。"
+    ],
+    "links": {
+      "Code": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/dex5s/solution.py",
+      "Protocol": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/dex5s/README.md",
+      "Evaluator": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/dex5s/lab.py",
+      "Baseline": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/dex5s/curl.py"
+    },
+    "detail": [
+      "The author reports mean fingertip errors of 63.46 mm at rest, 17.97 mm from finger curl and 7.38 mm after modelling thumb opposition and finger spread. These are kinematic tests. The inputs are synthetic, with no camera noise, contact or motor model.",
+      "作者报告的测试指尖误差从静止的 63.46 毫米，降至仅估计弯曲时的 17.97 毫米。加上手指侧摆和拇指对掌后为 7.38 毫米。这里用合成输入做运动学测试，不涉及相机噪声、接触和电机动力学。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/dex5s/README.md",
+      "why": [
+        "Development errors led to a correction for the height of the thumb during deep bends.",
+        "开发集显示拇指深屈时高度偏差明显，作者据此加了二次修正项。"
+      ]
+    },
+    "size": "358 B"
+  },
+  {
+    "id": "revo91",
+    "category": "control",
+    "name": [
+      "One byte per joint",
+      "每个关节一个字节"
+    ],
+    "author": "zirui",
+    "year": 2026,
+    "summary": [
+      "A 91-byte Revo3 program reuses each byte to set a joint’s resting angle and timing.",
+      "91 字节的 Revo3 程序把每个关节的基础角度和振荡相位编进同一个字节。"
+    ],
+    "links": {
+      "Code": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/revo3/controller.py",
+      "Protocol": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/revo3/README.md",
+      "History": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/revo3/history.jsonl",
+      "Earlier version": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/revo3/low_amplitude.py"
+    },
+    "detail": [
+      "The author measures signed turns around the world vertical after 0.4 s of a 20 s trial. Increasing the amplitude from 0.22 to 0.30 raised the nominal count from 3.61 to 11.62 turns. All ten starts with small offsets passed. This protocol differs from the original 10 s script.",
+      "作者在 20 秒实验中去掉前 0.4 秒，累计绕世界竖轴的有向转数。将振幅从 0.22 提到 0.30 后，标准开局从 3.61 圈增至 11.62 圈。10 个小偏移开局全部通过。计分条件与早先的 10 秒脚本不同。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/revo3/history.jsonl",
+      "why": [
+        "The repository records candidates and scores for the controller search.",
+        "仓库保留了控制器的候选参数和对应评估记录。"
+      ]
+    },
+    "size": "91 B"
+  },
+  {
+    "id": "evo-bench",
+    "category": "recognition",
+    "name": [
+      "EvoCode · words and digits",
+      "EvoCode · 文本和数字"
+    ],
+    "author": "zirui",
+    "year": 2026,
+    "summary": [
+      "How much data sits outside a short program? Compare phrase votes, character counts and nearest neighbours across four tasks.",
+      "短程序在运行时还需要多少数据？用四项实验比较短语投票、字符计数和近邻分类。"
+    ],
+    "links": {
+      "Code": "https://github.com/zirui/evocode",
+      "MNIST": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/mnist/README.md",
+      "IMDb": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/imdb/README.md",
+      "Languages": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/language-detection/README.md",
+      "enwik8": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/enwik8/README.md"
+    },
+    "detail": [
+      "A 421-byte digit classifier keeps 60,000 MNIST examples available for voting and scores 99.05% on the test set. A 496-byte sentiment classifier learns from 22,500 reviews and scores 93.00% on 2,500 development reviews. Other tasks cover 17 languages and online compression of enwik8.",
+      "421 字节的分类器用 60,000 张 MNIST 训练图投票，测试准确率 99.05%。496 字节的情感分类器从 22,500 条影评学习，在 2,500 条开发集影评上达到 93.00%。另有 17 种语言识别和 enwik8 在线压缩实验。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/zirui/evocode",
+      "why": [
+        "EvoCode describes iterative development with feedback. Each byte budget here counts source only. Protocols specify the data used for fitting.",
+        "项目明确以反馈迭代作为启发式学习过程。这里的字节数只计算源码，各任务分别说明拟合所用数据。"
+      ]
+    }
+  },
+  {
+    "id": "boundary997",
+    "category": "generation",
+    "name": [
+      "Lego contours in 997 bytes",
+      "997 字节积木轮廓"
+    ],
+    "author": "@NanXue7",
+    "year": 2026,
+    "summary": [
+      "The author uses a small program to depict boundaries in the Lego scene from NeRF Synthetic.",
+      "用一小段程序描绘 NeRF Synthetic 积木场景的轮廓。"
+    ],
+    "links": {
+      "X": "https://x.com/NanXue7/status/2138161444134793262",
+      "Cost": "https://x.com/NanXue7/status/2138175762230338019"
+    },
+    "detail": [
+      "The post shows an abstraction of object boundaries. The clip alone cannot establish novel-view image quality or the score of a full scene renderer.",
+      "作者展示了物体边界的抽象表达。单凭视频无法判断新视角下的图像质量或完整场景渲染的评分。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/NanXue7/status/2138161444134793262",
+      "why": [
+        "The author explicitly describes the experiment as heuristic learning. The post specifies a byte budget but no full rendering benchmark.",
+        "作者明确使用了启发式学习一词。原帖提供了字节数，未给出完整的渲染基准。"
+      ]
+    },
+    "size": "997 B"
   }
 ]

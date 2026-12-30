@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=sport2';
+import {tables} from './tables.js?v=msfirst';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
 import {hlStage} from './hl3550/studio.js';
@@ -94,7 +94,7 @@ export function studio(view,id,initial){
   if(id==='airpods499')return podsStage(view,initial);
   if(id==='kori-fetch')return fetchStage(view,initial);
   if(tables[id]?.dir==='code2jepa')return contactStage(view,initial);
-  if(id==='jepa-copula'||id==='jepa2985'||id==='piper3658')return copulaStage(view,initial);
+  if(id==='jepa-copula'||id==='jepa2985'||id==='piper3658'||id==='five4564')return copulaStage(view,initial);
   const settings=initial.camera;
   const scene=new T.Scene();
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});

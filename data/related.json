@@ -597,5 +597,131 @@
         "作者在同一批数据上进行了 91 次探索。符号模型 B_F 在 31 人按受试者分组的五折评测中达到 κ = 0.492。仓库也另有神经网络模型。"
       ]
     }
+  },
+  {
+    "id": "cat270",
+    "category": "generation",
+    "name": [
+      "A cat in 270 bytes",
+      "270 字节画猫"
+    ],
+    "author": "Jeet Dhandha",
+    "year": 2026,
+    "summary": [
+      "A generator learns 15 points from 1,066 sketches, wiggles them, draws ten segments and reflects the result.",
+      "从 1,066 张草图提炼 15 个点，给坐标加扰动，画出十段线，再镜像得到整只猫。"
+    ],
+    "links": {
+      "X": "https://x.com/jeet_dhandha/status/2137823621645238278",
+      "Code": "https://x.com/jeet_dhandha/status/2137823623964668284"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The full program shows how to sample from learned geometry. The post does not document how an agent revised the program against a score.",
+        "代码给出了从已学几何参数生成图像的过程。帖子未提供按评分修改程序的记录。"
+      ]
+    }
+  },
+  {
+    "id": "ped996",
+    "category": "recognition",
+    "name": [
+      "Pedestrian detection in 996 bytes",
+      "996 字节行人检测"
+    ],
+    "author": "Jeet Dhandha",
+    "year": 2026,
+    "summary": [
+      "The detector packs 336 three-bit weights. The author reports 74.40 AP50 on 74 Fudan photos, compared with 94.58 for its YOLO26n teacher.",
+      "检测器打包了 336 个三位权重。作者在 74 张复旦图片上测得 74.40 AP50，教师模型 YOLO26n 为 94.58。"
+    ],
+    "links": {
+      "X": "https://x.com/jeet_dhandha/status/2138087392896749928",
+      "Code": "https://x.com/jeet_dhandha/status/2138087395098800177"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The post describes a neural teacher and threshold tuning. It does not establish an agent rewriting the detector in a feedback loop.",
+        "原帖说明了教师模型和阈值选择，未给出编程智能体按评估结果改写检测器的证据。"
+      ]
+    }
+  },
+  {
+    "id": "ocr986",
+    "category": "recognition",
+    "name": [
+      "Reading its own code",
+      "读取自身源码"
+    ],
+    "author": "Jeet Dhandha",
+    "year": 2026,
+    "summary": [
+      "An OCR program reads a screenshot of its own source. The author reports 2.77% character error on 56 fixed-grid screenshots. Tesseract did better on two held-out fonts.",
+      "OCR 程序读取自己的源码截图。作者在 56 张固定网格截图上测得字符错误率 2.77%。换成两种训练时没见过的字体，Tesseract 表现更好。"
+    ],
+    "links": {
+      "X": "https://x.com/jeet_dhandha/status/2137831324132237375"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The author describes fixing a one-pixel offset. Evidence of a coding agent learning from repeated evaluation is limited.",
+        "作者说明了修正一像素偏移的过程，未说明是否由编程智能体反复评估和修改程序。"
+      ]
+    }
+  },
+  {
+    "id": "pocket-lily",
+    "category": "generation",
+    "name": [
+      "One-bit Lily",
+      "一比特 Lily"
+    ],
+    "author": "@lyang36",
+    "year": 2026,
+    "summary": [
+      "A 4,744-byte Python chatbot carries 18,820 one-bit weights from a pruned and fine-tuned language model.",
+      "4,744 字节的 Python 聊天程序带有 18,820 个一比特权重，来自剪枝和微调后的语言模型。"
+    ],
+    "links": {
+      "Code": "https://github.com/lyang36/pocket_llm/blob/d6cc4db7533635de81b275ffcf11030320c6657a90079b8744c4800373c49510/bit.py",
+      "Project": "https://github.com/lyang36/pocket_llm",
+      "X": "https://x.com/lyang36/status/2138046347395961114"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The runnable file contains a neural decoder. Its size illustrates compression, with a trained model still making the predictions.",
+        "可执行文件中仍由训练好的神经解码器预测下一个词元，适合对照压缩与程序学习。"
+      ]
+    }
+  },
+  {
+    "id": "sonder-index",
+    "category": "discovery",
+    "name": [
+      "Sonder4’s project index",
+      "Sonder4 项目索引"
+    ],
+    "author": "Sonder4",
+    "year": 2026,
+    "summary": [
+      "This independent collection links robot-use agents, program revisions and negative results back to their original posts.",
+      "另一份独立索引，追溯机器人操作智能体、程序迭代和负面结果的原始帖子。"
+    ],
+    "links": {
+      "Index": "https://github.com/Sonder4/Awesome-Heuristic-Learning",
+      "Projects": "https://github.com/Sonder4/Awesome-Heuristic-Learning/blob/be80e0e95944a3fa1a0e57b1f43fa9d3402c8c0d/data/projects.csv",
+      "Posts": "https://github.com/Sonder4/Awesome-Heuristic-Learning/blob/be80e0e95944a3fa1a0e57b1f43fa9d3402c8c0d/data/posts.csv"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "A companion reading list with its own scope. Its project and post indexes link to primary sources.",
+        "延伸阅读索引，收录标准独立，项目表和帖子表均可用于回溯原文。"
+      ]
+    }
   }
 ]

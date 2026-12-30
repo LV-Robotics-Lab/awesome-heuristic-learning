@@ -1,0 +1,501 @@
+{
+  "upstream": "https://github.com/evildoer798/heuristic-learning-five-tasks/tree/5a20842e9496fb78fe7e08a869d981a204645059",
+  "archive_sha256": "4bc07a4001f2c895f864aef8fa0c0847ac839cd5fc34103d11071f1d90fee6b0",
+  "manifest_sha256": "1ba6d6c280b7c5da63aa53bc0142f2bdf86944389af42a75aed8de31fe8dab91",
+  "episodes_sha256": "5c10719e240a02fb34b87009c9186814311754651db3d577675ad490980cbfb1",
+  "submission_bytes": 4564,
+  "decoded_bytes": 10333,
+  "browser_runtime": {
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "mujoco": "4.2.0",
+    "files": {
+      "jepa.bin": "4ecb99ecdcb2717a582b5079d8297f5b55067627906460736bf89fd6f742a2ef",
+      "disturb.bin": "d325e7f3e48d3fd1773dbf35d2e6d8f3c3bdca7666a30a2ab603c4dcdd7a9b87",
+      "marker.bin": "fb24771684c0c40519db8f31ed87ffe1f8426c6c32f82b92c6c93cd8fff5d196",
+      "pods.bin": "13d70c8662ecd9b5a74db813d190c369c5db10d813a536e83a2a7da4e069f792",
+      "cube.bin": "dd88b683fe2617acf7d01a6ee641bff868ada4c887cc319ccd75a8d4e9853481",
+      "LICENSE.txt": "2bce494ced4bcc505b9c367ca8c15185bd4d4a5ce8cf9be53dd1ac369ab24a67",
+      "PiPER-LICENSE.txt": "e32d78fd3761052ab0b2bb42fef8a7a9ad3f298d315d305333c349d2aff1f134",
+      "bridge.py": "830701a5aa7274386d0426c2dd80db58325068e0b3d792176ec5239b5d234987"
+    },
+    "commit": "5a20842e9496fb78fe7e08a869d981a204645059",
+    "policy": "38b1fe2c193237d43d83450ffd201a3700e24610ddccc39b3db0831747c08ea7",
+    "source": "635e6acdc551639e3eaab64049ae140a4f3fb36fc7437bf3b7d26986935d4548",
+    "chrome": "159.0.8154.113"
+  },
+  "native_runtime": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "mujoco": "4.2.0"
+  },
+  "trials": [
+    {
+      "task": "jepa",
+      "condition": "normal",
+      "release": {
+        "passed": 100,
+        "n": 100
+      },
+      "native": {
+        "passed": 100,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 100,
+        "n": 100
+      }
+    },
+    {
+      "task": "jepa",
+      "condition": "shifted",
+      "release": {
+        "passed": 100,
+        "n": 100
+      },
+      "native": {
+        "passed": 100,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 100,
+        "n": 100
+      }
+    },
+    {
+      "task": "disturb",
+      "condition": "normal",
+      "release": {
+        "passed": 100,
+        "n": 100
+      },
+      "native": {
+        "passed": 100,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 100,
+        "n": 100
+      }
+    },
+    {
+      "task": "disturb",
+      "condition": "shifted",
+      "release": {
+        "passed": 100,
+        "n": 100
+      },
+      "native": {
+        "passed": 100,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 100,
+        "n": 100
+      }
+    },
+    {
+      "task": "marker",
+      "condition": "normal",
+      "release": {
+        "passed": 100,
+        "n": 100
+      },
+      "native": {
+        "passed": 100,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 100,
+        "n": 100
+      }
+    },
+    {
+      "task": "marker",
+      "condition": "shifted",
+      "release": {
+        "passed": 99,
+        "n": 100
+      },
+      "native": {
+        "passed": 99,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 99,
+        "n": 100
+      }
+    },
+    {
+      "task": "pods",
+      "condition": "normal",
+      "release": {
+        "passed": 100,
+        "n": 100
+      },
+      "native": {
+        "passed": 100,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 100,
+        "n": 100
+      }
+    },
+    {
+      "task": "pods",
+      "condition": "shifted",
+      "release": {
+        "passed": 100,
+        "n": 100
+      },
+      "native": {
+        "passed": 100,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 100,
+        "n": 100
+      }
+    },
+    {
+      "task": "cube",
+      "condition": "normal",
+      "release": {
+        "passed": 100,
+        "n": 100
+      },
+      "native": {
+        "passed": 100,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 100,
+        "n": 100
+      }
+    },
+    {
+      "task": "cube",
+      "condition": "shifted",
+      "release": {
+        "passed": 100,
+        "n": 100
+      },
+      "native": {
+        "passed": 100,
+        "n": 100
+      },
+      "chrome": {
+        "passed": 100,
+        "n": 100
+      }
+    }
+  ],
+  "native_vs_release": {
+    "tested": 1000,
+    "matches": 1000,
+    "disagreements": [],
+    "exact_evaluator_records": 550,
+    "different_fields": {
+      "clearance_mm": 140,
+      "degrees": 94,
+      "dual_steps": 64,
+      "insertion_steps": 6,
+      "max_error_mm": 355,
+      "min_grip_steps": 177,
+      "min_lift_mm": 14,
+      "remaining_deg": 94,
+      "seconds": 1,
+      "yaw_error_deg": 158
+    },
+    "max_absolute_deltas": {
+      "clearance_mm": 1.86,
+      "degrees": 0.375,
+      "dual_steps": 2,
+      "max_error_mm": 1.054,
+      "min_grip_steps": 56,
+      "min_lift_mm": 3.5,
+      "remaining_deg": 0.375,
+      "seconds": 0.026,
+      "yaw_error_deg": 1.5869
+    }
+  },
+  "chrome_vs_release": {
+    "tested": 1000,
+    "matches": 1000,
+    "disagreements": [],
+    "exact_evaluator_records": 547,
+    "different_fields": {
+      "clearance_mm": 149,
+      "degrees": 99,
+      "dual_steps": 66,
+      "insertion_steps": 5,
+      "max_error_mm": 343,
+      "min_grip_steps": 188,
+      "min_lift_mm": 15,
+      "remaining_deg": 99,
+      "seconds": 1,
+      "yaw_error_deg": 157
+    },
+    "max_absolute_deltas": {
+      "clearance_mm": 0.73,
+      "degrees": 0.375,
+      "dual_steps": 3,
+      "max_error_mm": 0.419,
+      "min_grip_steps": 57,
+      "min_lift_mm": 1.49,
+      "remaining_deg": 0.375,
+      "seconds": 0.03,
+      "yaw_error_deg": 1.2087
+    }
+  },
+  "chrome_vs_native": {
+    "tested": 1000,
+    "matches": 1000,
+    "disagreements": [],
+    "exact_evaluator_records": 565,
+    "different_fields": {
+      "clearance_mm": 130,
+      "degrees": 92,
+      "dual_steps": 61,
+      "insertion_steps": 5,
+      "max_error_mm": 331,
+      "min_grip_steps": 171,
+      "min_lift_mm": 13,
+      "remaining_deg": 92,
+      "seconds": 1,
+      "yaw_error_deg": 158
+    },
+    "max_absolute_deltas": {
+      "clearance_mm": 1.71,
+      "degrees": 0.368,
+      "dual_steps": 2,
+      "max_error_mm": 0.968,
+      "min_grip_steps": 56,
+      "min_lift_mm": 3.5,
+      "remaining_deg": 0.368,
+      "seconds": 0.004,
+      "yaw_error_deg": 1.5869
+    }
+  },
+  "chrome_steps": 10215329,
+  "chrome_operations": 55743937,
+  "op_by_op_trials": 103,
+  "same_inputs": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "mujoco": "4.2.0",
+    "tolerance": 1e-11,
+    "checks": {
+      "pods-normal-1": {
+        "seed": 289525559484914,
+        "steps": 6615,
+        "transitions": 8,
+        "max_start_delta": 0.0,
+        "max_ctrl_delta": 1.0880185641326534e-14,
+        "observation_command_sha256": "ad57c474a8dc4b4089d6217d965665d0441b6da1e5739645eea26b41f4e5f1b1",
+        "checkpoint": {
+          "step": 2420,
+          "at": 123,
+          "kind": "arc",
+          "value": "-3.2 -8.1 135.0 mm"
+        }
+      },
+      "jepa-normal-1": {
+        "seed": 383608194947682,
+        "steps": 13134,
+        "transitions": 37,
+        "max_start_delta": 0.0,
+        "max_ctrl_delta": 6.217248937900877e-15,
+        "observation_command_sha256": "cc7472b04749bd559eb925fb29b487711b4fb17e26cf48dd2787cbafd0d7560f",
+        "checkpoint": {
+          "step": 1449,
+          "at": 40,
+          "kind": "align",
+          "value": "-97.5 -97.7 34.1 mm"
+        }
+      },
+      "disturb-shifted-1": {
+        "seed": 3575784419211396,
+        "steps": 16374,
+        "transitions": 46,
+        "max_start_delta": 0.0,
+        "max_ctrl_delta": 1.4762442570454004e-14,
+        "observation_command_sha256": "fb0b945bfba041de2a3eb7d5bc278b748bd2e3f6574ad388c22b5cb577ab95af",
+        "checkpoint": {
+          "step": 12959,
+          "at": 47,
+          "kind": "revisit",
+          "value": "P · 1 / 3"
+        }
+      },
+      "marker-shifted-1": {
+        "seed": 3605323904992343,
+        "steps": 10975,
+        "transitions": 23,
+        "max_start_delta": 8.881784197001252e-16,
+        "max_ctrl_delta": 1.9095836023552692e-14,
+        "observation_command_sha256": "839063ff3ebbfdf32e2df73ed6658fac41e523f30edf9f0d4a8887ecd1aa7660",
+        "checkpoint": {
+          "step": 2310,
+          "at": 76,
+          "kind": "align",
+          "value": "-40.4 -0.0 192.6 mm"
+        }
+      },
+      "disturb-normal-1": {
+        "seed": 3765016408026606,
+        "steps": 13464,
+        "transitions": 38,
+        "max_start_delta": 0.0,
+        "max_ctrl_delta": 1.1216342524905665e-14,
+        "observation_command_sha256": "d9b3a94417ba1cafcb72f3f8c751f40af96477d5a8f6bb29206b0eebc0852095",
+        "checkpoint": {
+          "step": 10169,
+          "at": 23,
+          "kind": "recover",
+          "value": "L · Retarget · 660 ms"
+        }
+      },
+      "marker-shifted-13": {
+        "seed": 3934075752061555,
+        "steps": 8874,
+        "transitions": 19,
+        "max_start_delta": 8.881784197001252e-16,
+        "max_ctrl_delta": 1.3766765505351941e-14,
+        "observation_command_sha256": "280eef03ff4caf0d699d0bb1b71db17009c33d9a6a4ca9b4c54fea10bea87970",
+        "checkpoint": {
+          "step": 2310,
+          "at": 76,
+          "kind": "align",
+          "value": "-46.1 -0.3 218.9 mm"
+        }
+      },
+      "cube-shifted-1": {
+        "seed": 4224460004688334,
+        "steps": 5265,
+        "transitions": 17,
+        "max_start_delta": 4.440892098500626e-16,
+        "max_ctrl_delta": 3.9968028886505635e-15,
+        "observation_command_sha256": "f0e7be965db55c90505b582834c55b1e1a437575bea8c9bffb0af740cd5f550d",
+        "checkpoint": {
+          "step": 1484,
+          "at": 136,
+          "kind": "turn",
+          "value": "#5 · 800 · R -1.648 rad"
+        }
+      },
+      "pods-shifted-1": {
+        "seed": 5284580505980263,
+        "steps": 6615,
+        "transitions": 8,
+        "max_start_delta": 0.0,
+        "max_ctrl_delta": 4.2243986086987206e-14,
+        "observation_command_sha256": "1448f22f48a348090ece7dc4d774c0be3771eb489fe3977be27c1638b3cd8142",
+        "checkpoint": {
+          "step": 2420,
+          "at": 123,
+          "kind": "arc",
+          "value": "-1.8 -44.3 135.0 mm"
+        }
+      },
+      "marker-normal-1": {
+        "seed": 5611921952023433,
+        "steps": 10975,
+        "transitions": 23,
+        "max_start_delta": 8.881784197001252e-16,
+        "max_ctrl_delta": 2.042810365310288e-14,
+        "observation_command_sha256": "a74a055f447aae7df2b8f140305459d566a28a6e5c85e7ed4e9320cbf04fe6ee",
+        "checkpoint": {
+          "step": 2310,
+          "at": 76,
+          "kind": "align",
+          "value": "-39.8 -0.1 193.2 mm"
+        }
+      },
+      "jepa-shifted-1": {
+        "seed": 5656742768197904,
+        "steps": 13134,
+        "transitions": 37,
+        "max_start_delta": 0.0,
+        "max_ctrl_delta": 3.9968028886505635e-15,
+        "observation_command_sha256": "acc82cbbfe296e76f50d7eba1d27aef455b33e1fa0315bf7f78f4d357b85cce1",
+        "checkpoint": {
+          "step": 1449,
+          "at": 40,
+          "kind": "align",
+          "value": "-97.5 -97.7 34.1 mm"
+        }
+      },
+      "disturb-normal-4": {
+        "seed": 6001211386058399,
+        "steps": 13464,
+        "transitions": 38,
+        "max_start_delta": 0.0,
+        "max_ctrl_delta": 8.881784197001252e-15,
+        "observation_command_sha256": "d6f3274c79016a6c10cbbc9c8f370f1a9c4893366ccc7b5392debc3fb2924598",
+        "checkpoint": {
+          "step": 449,
+          "at": 23,
+          "kind": "recover",
+          "value": "L · Retarget · 660 ms"
+        }
+      },
+      "disturb-normal-2": {
+        "seed": 7394801988588142,
+        "steps": 17704,
+        "transitions": 50,
+        "max_start_delta": 0.0,
+        "max_ctrl_delta": 7.105427357601002e-15,
+        "observation_command_sha256": "0860d8bf66d1da3180030ccc33b3ea29a4474c39523cb8334a5ec1c0ab5d24d7",
+        "checkpoint": {
+          "step": 14289,
+          "at": 47,
+          "kind": "revisit",
+          "value": "J · 1 / 3"
+        }
+      },
+      "cube-normal-1": {
+        "seed": 7910677126055341,
+        "steps": 5265,
+        "transitions": 17,
+        "max_start_delta": 4.440892098500626e-16,
+        "max_ctrl_delta": 3.3306690738754696e-15,
+        "observation_command_sha256": "10e79916b41808890b97c578189c38f4c70ae497821ec95698f98186c1551030",
+        "checkpoint": {
+          "step": 1484,
+          "at": 136,
+          "kind": "turn",
+          "value": "#5 · 800 · R -1.646 rad"
+        }
+      }
+    },
+    "steps": 141858,
+    "max_ctrl_delta": 4.2243986086987206e-14,
+    "max_start_delta": 8.881784197001252e-16
+  },
+  "special_case": {
+    "task": "marker",
+    "condition": "shifted",
+    "layout": 13,
+    "release": {
+      "seed": 3934075752061555,
+      "passed": false,
+      "reason": "wrong arm on marker",
+      "seconds": 17.718
+    },
+    "native": {
+      "seed": 3934075752061555,
+      "passed": false,
+      "reason": "wrong arm on marker",
+      "seconds": 17.744
+    },
+    "chrome": {
+      "seed": 3934075752061555,
+      "passed": false,
+      "reason": "wrong arm on marker",
+      "seconds": 17.748
+    }
+  },
+  "results_csv_sha256": "92db8beffb53eae26a2c61300b2207d034bfc4456469daed0624944f6595a72f"
+}
