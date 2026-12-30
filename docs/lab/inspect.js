@@ -1,3 +1,4 @@
+import {inspectHand} from './dex-keypoints/inspect.js';
 import {inspectWuji} from './wuji/inspect.js';
 import {guide} from './guide.js?v=readout';
 
@@ -277,6 +278,7 @@ export function annotations(id,task,t,intro,rows) {
     if(!task.lines[0].startsWith('a ='))gauges.push(release(intro,t));
     gauges.push(timing(intro,t));
   }
+  if(id==='dex-keypoints')gauges.push(inspectHand(intro,task,t));
   if(id==='ball')gauges.push(joint(intro,task,t));
   if(id==='go')gauges.push(moveScores(intro,task,t));
   const catalog=window.catalog;

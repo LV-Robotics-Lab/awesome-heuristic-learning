@@ -2,7 +2,7 @@ import {invoke} from '../../calls.js';
 import {solver,world} from '../../vendor/mj315/index.js?v=contacts';
 import {verified} from '../../upstream.js';
 import {plant,targetCodes} from '../inputs.js?v=dex';
-import {camera,observe,penAxis,prelude,sceneBytes} from '../index.js?v=secondpass';
+import {camera,observe,penAxis,prelude,sceneBytes} from '../index.js?v=dex5';
 import {models,releases,noiseSha,selector} from './inputs.js';
 import {describe} from './guide.js';
 

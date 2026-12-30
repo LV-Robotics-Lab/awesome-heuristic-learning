@@ -1,0 +1,58 @@
+/* Preserve all five in-hand choices, including the elapsed time on phones. */
+@container stage (max-width:578px) {
+  .stage-head:has(.hand-modes)>strong{display:none}
+  .stage-head:has(.hand-modes){gap:4px;padding-inline:10px}
+}
+@container stage (max-width:450px) {
+  .stage-head:has(.hand-modes){padding-inline:6px}
+  .stage-head .hand-modes button{padding:6px;font-size:12px}
+  .stage-head .hand-modes{gap:0}
+}
+@container stage (max-width:389px) {
+  .stage-head:has(.hand-modes){flex-wrap:wrap;align-content:center;justify-content:center;gap:0}
+  .stage-head .hand-modes{padding:2px;justify-content:space-between;max-width:100%}
+  .stage-head .hand-modes button{padding:4px 6px;font-size:12px}
+  .stage-head .hand-modes~.elapsed{flex-basis:100%;text-align:center;margin:0;font-size:11px;line-height:15px}
+}
+@container stage (max-width:315px) {
+  .stage-head .hand-modes button{padding:5px 4px;font-size:11.5px}
+}
+.dk-controls,.dk-legend,.dk-angle{position:absolute;left:15px;display:flex;align-items:center;gap:6px}
+.dk-controls{top:61px;right:12px}
+.dk-controls select,.dk-angle select,.dk-legend button{cursor:pointer;border:1px solid #49534e;border-radius:6px;background:#202522ef;color:#f2f4ee;font:12px Geist,sans-serif;min-width:0;height:30px;padding:3px 5px}
+.dk-controls option,.dk-controls optgroup,.dk-angle option{color:#f2f4ee;background:#202522}
+.dk-controls select:focus-visible,.dk-angle select:focus-visible,.dk-legend button:focus-visible{outline:2px solid var(--action)}
+.dk-legend{top:97px;gap:10px;font-size:12px;background:#151a18b0;border-radius:6px;padding-right:7px;color:#e4e5df}
+.dk-legend button{height:25px;background:transparent;border-color:#505854}
+.dk-legend button:before,.dk-legend span:before{content:'';display:inline-block;width:7px;height:7px;margin-right:5px;background:#6ff7d6;border-radius:50%}
+.dk-legend span:before{background:#ff763c}
+.dk-legend button[aria-pressed=false]{opacity:.65}
+.dk-legend button[aria-pressed=false]+span{display:none}
+.dk-angle{top:auto;bottom:65px;left:auto;right:59px;gap:7px;color:#ffdf8d;border-radius:6px;background:#181e1bea;padding-right:6px;font:12px var(--mono)}
+.dk-angle select{color:inherit}
+.dk-angle output{min-width:10ch;text-align:right}
+.dk-guide{margin:14px 0;display:grid;gap:10px}
+.dk-scale{display:grid;grid-template-columns:repeat(22,minmax(2px,1fr));gap:3px;height:52px;align-items:end}
+.dk-scale i{height:100%;border-radius:2px;background:#343d37;position:relative}
+.dk-scale b{position:absolute;background:#70ddbf;bottom:0;width:100%;border-radius:2px}
+.dk-scale i[data-clipped] b{background:#f48952}
+.dk-scale i[data-picked]{outline:1.5px solid #ffdb69}
+.dk-guide output{font:12px/1.55 var(--mono);color:#e8e9e1;overflow-wrap:anywhere}
+@container stage (max-width:460px) {
+  .dk-controls,.dk-legend{left:9px}
+  .dk-controls{top:55px;right:9px;gap:5px}
+  .dk-legend{top:91px}
+  .dk-controls select{font-size:11.5px;padding:3px 4px}
+  .dk-angle{right:54px;font-size:11px;bottom:62px;gap:3px}
+  .dk-angle select{width:90px;font-size:11.5px;padding-inline:2px}
+  .stage:has(.dk-controls) .measure{justify-content:space-between;padding-inline:10px;gap:5px}
+  .stage:has(.dk-controls) .measure>span{display:grid;gap:0}
+}
+@container stage (max-width:345px) {
+  .stage:has(.dk-controls) .home{right:8px;bottom:61px}
+  .dk-controls{gap:4px}
+  .dk-controls select{font-size:11px;padding-inline:1px}
+  .dk-angle{right:48px;gap:2px;padding-right:3px}
+  .dk-angle output{min-width:9ch}
+  .dk-angle select{width:80px;font-size:11px}
+}

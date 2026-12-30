@@ -2972,19 +2972,23 @@
     "author": "Jiufeng Li · CoreSheep",
     "year": 2026,
     "summary": [
-      "A coding agent can propose a change between trials. The framework compares both versions on the same starts and stores the decisions.",
-      "智能体在两轮试验之间提议修改代码。框架用相同开局比较前后版本，并保存决策记录。"
+      "Coding agents propose edits between trials. Which starts does a new rule fix, and where does it break a working solution?",
+      "编程智能体在两轮试验之间修改策略。用相同开局对比，就能看到新规则解决了哪些失败，又在哪些地方退步。"
     ],
     "links": {
       "Code": "https://github.com/CoreSheep/trinkle",
       "Loop": "https://github.com/CoreSheep/trinkle/blob/0779d24467019e713f4e2c742dd212280a9e11d3/src/trinkle/loop.py",
       "Protocol": "https://github.com/CoreSheep/trinkle/blob/0779d24467019e713f4e2c742dd212280a9e11d3/docs/feedback.md",
       "Reproduce": "https://github.com/CoreSheep/trinkle/blob/0779d24467019e713f4e2c742dd212280a9e11d3/REPRODUCE.md",
-      "X": "https://x.com/jiufeng0924/status/2138281506824954102"
+      "X": "https://x.com/jiufeng0924/status/2138281506824954102",
+      "Version 0.2": "https://x.com/jiufeng0924/status/2138325044803621168",
+      "Release notes": "https://github.com/CoreSheep/trinkle/releases/tag/v0.2.0",
+      "Paired results": "https://github.com/CoreSheep/trinkle/releases/tag/arcade-v1",
+      "Check results": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/trinkle"
     },
     "detail": [
-      "The release expands the author’s five tabletop tasks with hand control and game experiments. It separates the code editor from the program making real-time decisions. The examples include single-agent and team proposals and a held-out audit.",
-      "项目从作者的五项桌面操作扩展到灵巧手和游戏。改写代码的智能体与实时决策的程序分开运行。示例包含单智能体和多智能体提案，以及留出集复核。"
+      "Trinkle 0.2 lets several agents propose changes to the same program. Each policy stays fixed during a trial. Across three games, the published logs show 881 of 900 passes for the earlier rules and 895 for the selected rules. The change fixed 18 starts and lost four. The comparison tests the rules, so it cannot tell us whether a larger team helped.",
+      "Trinkle 0.2 支持多个智能体同时提出修改方案，每轮运行时策略固定。逐条核对三项游戏的公开记录，原策略通过 881/900，新策略通过 895/900。新策略多过了 18 局，也丢了原本能过的 4 局。这组实验比较的是策略，无法据此判断增加智能体数量有多少帮助。"
     ],
     "scope": {
       "kind": "named",
@@ -4591,8 +4595,8 @@
     "author": "zirui",
     "year": 2026,
     "summary": [
-      "How far can a fingertip miss? A rule converts 21 synthetic hand landmarks into 22 joint targets and tests the result with forward kinematics.",
-      "从 21 个合成手部关键点估出 22 个关节角，再用正向运动学测量指尖误差。"
+      "How close can a robot hand get to a human pose? A 358-byte program maps 21 synthetic landmarks to 22 joint angles.",
+      "用 358 字节的程序把 21 个合成手部关键点映射为 22 个关节角，看看机械手的指尖离目标还有多远。"
     ],
     "links": {
       "Code": "https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/dex5s/solution.py",

@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=secondpass';
+import {tables} from './tables.js?v=dex5';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
 import {hlStage} from './hl3550/studio.js';
@@ -6,6 +6,7 @@ import {transportStage} from './transport/studio.js';
 import {neroStage} from './nero/studio.js';
 import {podsStage} from './pods499/studio.js';
 import {fetchStage} from './fetch/studio.js';
+import {handTargets} from './dex-keypoints/markers.js';
 import {letterTargets} from './kori/targets.js';
 import {contactStage} from './code2jepa/stage.js';
 import {copulaStage} from './copula/stage.js';
@@ -116,7 +117,8 @@ export function studio(view,id,initial){
     if(obj&&id==='jepa3d')paintColor(T,obj,s,settings.tiles);
     if(obj){objects.push([s.i,obj]);scene.add(obj)}
   }
-  const targets=settings.letterGoals?letterTargets(T,scene,settings.letterGoals):null;
+  const targets=id==='dex-keypoints'?handTargets(T,scene,view,()=>renderer.render(scene,camera)):
+    settings.letterGoals?letterTargets(T,scene,settings.letterGoals):null;
   const pivots=['cheetah','walker','hopper'].includes(settings.scene)?axles(scene,settings.scene):null;
   let followFloor=poolSurface(settings.scene,scene,renderer);
   if(id==='ant'||(id==='envpool'&&!['reach','swim','humanoid','stand','cheetah','walker','hopper','pusher'].includes(settings.scene))){

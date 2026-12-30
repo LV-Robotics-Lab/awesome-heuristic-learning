@@ -7,6 +7,7 @@ window.labCases = {
   'kori-load':['Pen spinning','转笔','Unitree Dex5-S','50 Hz','physics'],
   pen: ['Pen spinning','转笔','Unitree Dex5-S','365 B','physics'],
   wuji:['Balls & die','掌内双球','Wuji Hand','208 B','physics'],
+  'dex-keypoints':['Retarget','重定向','Unitree Dex5-S','358 B','physics'],
   dexcuber:['DexCuber','双手魔方','Wuji × 2','CFOP','physics'],
   ball:['In-hand skills','掌内操作','BrainCo Revo3','103 B','physics'],
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],

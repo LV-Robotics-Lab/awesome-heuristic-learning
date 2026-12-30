@@ -119,7 +119,7 @@
 - **[Loopback HL](https://github.com/StefanRohringer/loopback-hl/blob/e61c144dabfe36b26b4c840a96a801c1f357a0b1/loopback_hl/compiler.py)** – 在动力衰减、传感噪声和延迟下，对比初始控制器与修正方案。 <sub>Stefan Rohringer · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#loopback) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-loopback)
 - **[两次取景拼 JEPA](https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/solve_jepa/solution.py)** – 双臂同时抓取，各搬一个字母。四个字母只用两张照片。 <sub>zirui · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#evojepa) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-evojepa)
 - **[Code-Only-as-Policy](https://arxiv.org/abs/2610.12369)** – 用代码记录物体和自身关节状态，让不同双臂任务共用抓取和重试程序。 <sub>Kairui Hu et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-coap)
-- **[Dex5-S 手部重定向](https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/dex5s/solution.py)** – 从 21 个合成手部关键点估出 22 个关节角，再用正向运动学测量指尖误差。 <sub>zirui · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-dex-keypoints)
+- **[Dex5-S 手部重定向](https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/dex5s/solution.py)** – 用 358 字节的程序把 21 个合成手部关键点映射为 22 个关节角，看看机械手的指尖离目标还有多远。 <sub>zirui · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#dex-keypoints) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-dex-keypoints)
 - **[每个关节一个字节](https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/revo3/controller.py)** – 91 字节的 Revo3 程序把每个关节的基础角度和振荡相位编进同一个字节。 <sub>zirui · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&ballPolicy=91#ball) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-revo91)
 
 转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。
@@ -195,7 +195,7 @@
 ## 学习算法
 
 - **[AutoML-Zero](https://proceedings.mlr.press/v119/real20a.html)** – 演化搜索改写三个小程序，分别负责初始化模型、做出预测和根据样本学习。验证集表现决定哪些修改得以保留。 <sub>Esteban Real, Chen Liang, David R. So & Quoc V. Le · 2020</sub> · [代码](https://github.com/google-research/google-research/tree/master/automl_zero) · [arXiv](https://arxiv.org/abs/2003.03384)
-- **[Trinkle](https://github.com/CoreSheep/trinkle)** – 智能体在两轮试验之间提议修改代码。框架用相同开局比较前后版本，并保存决策记录。 <sub>Jiufeng Li · CoreSheep · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-trinkle)
+- **[Trinkle](https://github.com/CoreSheep/trinkle)** – 编程智能体在两轮试验之间修改策略。用相同开局对比，就能看到新规则解决了哪些失败，又在哪些地方退步。 <sub>Jiufeng Li · CoreSheep · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-trinkle)
 - **[Heuristic NLP · 翻译规则](https://github.com/SaladDay/heuristic-nlp)** – 究竟是谁偷了谁，机器人还是月亮？每次只改一条翻译规则，通过回归测试决定是否保留。 <sub>SaladDay · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-nlp-rules)
 
 ## 策略评测

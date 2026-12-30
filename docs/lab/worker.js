@@ -1,9 +1,9 @@
-import {tables} from './tables.js?v=secondpass';
-import {Runner} from './runner.js?v=secondpass';
+import {tables} from './tables.js?v=dex5';
+import {Runner} from './runner.js?v=dex5';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){
-  const table=id==='kori-locomotion'||tables[id]?.physics==='mj42';
+  const table=id==='kori-locomotion'||id==='dex-keypoints'||tables[id]?.physics==='mj42';
   const [{default:init},r]=await Promise.all([
     table?import('./vendor/mj42/init.js'):import('./vendor/mujoco.js'),
     fetch(new URL(table?'./vendor/mj42/mujoco.bin':'./vendor/mujoco.bin',import.meta.url))
@@ -59,7 +59,7 @@ function frame(extra={}){
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const sensor=id==='jepa999'&&options?.fixture==='probe';
-  const mod=await import('./'+(id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v=secondpass');
+  const mod=await import('./'+(id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v=dex5');
   mj=id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;

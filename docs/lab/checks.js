@@ -351,6 +351,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The 512 paired test trials belong to the authors. The browser computes the selected trial from its seed. Noise and delay draws are fixed for each release.',
       '512 组配对测试来自作者。网页根据起点实时仿真。每个起点的噪声和延迟采样固定。'),
     'wuji/README.md','wuji/native.json',t('Native runs','原生记录'));
+  if(id==='dex-keypoints')return row(t('Dex5-S · Synthetic keypoints','Dex5-S · 合成关键点'),
+    t('Chrome matched all six published rewards over 12,960 frames. On the test split the static, curl and full predictors scored 24.6978, 42.4776 and 67.0925. The largest applied-angle difference from native Python was 2.23 × 10⁻¹⁵ radians or less.',
+      'Chrome 在 12,960 帧上复现了全部六个得分。静态、屈伸和完整版在测试集分别得到 24.6978、42.4776 和 67.0925 分。与原生 Python 相比，关节角最大差值小于 2.23 × 10⁻¹⁵ 弧度。'),
+    t('These are synthetic gestures and MuJoCo forward kinematics. The tests cover no camera tracking, motor dynamics or physical contact. Choosing a single hand or gesture gives a subset score.',
+      '这里只验证合成手势与 MuJoCo 正向运动学，不涉及相机跟踪、电机动力学或物理接触。选择单个手型或动作时显示子集得分。'),
+    'dex-keypoints/README.md','dex-keypoints/report.json');
   if(id==='revo91')return row(t('Revo3 · One byte per joint','Revo3 · 每个关节一个字节'),
     t('Chrome matched all 130,000 native steps, including 2,730,000 motor commands. The 91-byte controller made 11.62 turns from the original start and passed all ten offsets with 10.30–12.28 turns.',
       'Chrome 和原生程序的 130,000 个模拟步完全一致，包含 2,730,000 个电机指令。91 字节版在原始开局转了 11.62 圈，十个偏移开局全部通过，净转 10.30 至 12.28 圈。'),

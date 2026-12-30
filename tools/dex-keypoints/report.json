@@ -1,0 +1,176 @@
+{
+  "chrome": "159.0.8154.113",
+  "mujoco": "4.2.0",
+  "native": {
+    "python": "3.12",
+    "numpy": "2.6.0"
+  },
+  "rows": [
+    {
+      "candidate": "solution",
+      "split": "dev",
+      "bytes": 358,
+      "frames": 1440,
+      "reward": 65.6793,
+      "tip_mm": 7.9313,
+      "joint_mm": 5.5048,
+      "opposition_mm": 10.8765,
+      "motion_mm_per_frame": 2.1214,
+      "loss_by_gesture": {
+        "fist": 10.6213,
+        "wave": 10.2959,
+        "spread": 10.2594,
+        "mixed": 10.6274
+      },
+      "clamped": 164,
+      "errors": {
+        "target_mm": 5.684341886080802e-14,
+        "predict_rad": 2.220446049250313e-15,
+        "applied_rad": 2.220446049250313e-15,
+        "sites_mm": 8.526512829121202e-14,
+        "body_m": 5.551115123125783e-17,
+        "rotation": 1.4432899320127035e-15
+      },
+      "reference": "b099860a9ed384223c167d5590a2c52717eeffb65ba15ae996aadba98efcd979"
+    },
+    {
+      "candidate": "solution",
+      "split": "test",
+      "bytes": 358,
+      "frames": 2880,
+      "reward": 67.0925,
+      "tip_mm": 7.38,
+      "joint_mm": 5.417,
+      "opposition_mm": 9.778,
+      "motion_mm_per_frame": 2.1028,
+      "loss_by_gesture": {
+        "fist": 9.9091,
+        "wave": 9.7694,
+        "spread": 9.5507,
+        "mixed": 10.0092
+      },
+      "clamped": 316,
+      "errors": {
+        "target_mm": 5.684341886080802e-14,
+        "predict_rad": 2.220446049250313e-15,
+        "applied_rad": 2.220446049250313e-15,
+        "sites_mm": 8.526512829121202e-14,
+        "body_m": 5.551115123125783e-17,
+        "rotation": 1.4988010832439613e-15
+      },
+      "reference": "853b712d106f251454423c0c642972ca9a2803aa53014127550a14af80055f0f"
+    },
+    {
+      "candidate": "curl",
+      "split": "dev",
+      "bytes": 250,
+      "frames": 1440,
+      "reward": 41.692,
+      "tip_mm": 18.5957,
+      "joint_mm": 8.8128,
+      "opposition_mm": 49.5076,
+      "motion_mm_per_frame": 2.0581,
+      "loss_by_gesture": {
+        "fist": 27.9058,
+        "wave": 27.1083,
+        "spread": 28.4878,
+        "mixed": 28.3812
+      },
+      "clamped": 164,
+      "errors": {
+        "target_mm": 5.684341886080802e-14,
+        "predict_rad": 2.220446049250313e-15,
+        "applied_rad": 2.220446049250313e-15,
+        "sites_mm": 7.105427357601002e-14,
+        "body_m": 5.551115123125783e-17,
+        "rotation": 1.4432899320127035e-15
+      },
+      "reference": "e07ca1cf4a19b843d6efbc377014072e26ad8be690e7744ad0db8f5a428638ee"
+    },
+    {
+      "candidate": "curl",
+      "split": "test",
+      "bytes": 250,
+      "frames": 2880,
+      "reward": 42.4776,
+      "tip_mm": 17.9703,
+      "joint_mm": 8.6546,
+      "opposition_mm": 47.6829,
+      "motion_mm_per_frame": 2.0627,
+      "loss_by_gesture": {
+        "fist": 26.791,
+        "wave": 26.9796,
+        "spread": 27.6069,
+        "mixed": 26.9569
+      },
+      "clamped": 314,
+      "errors": {
+        "target_mm": 5.684341886080802e-14,
+        "predict_rad": 2.220446049250313e-15,
+        "applied_rad": 2.220446049250313e-15,
+        "sites_mm": 8.526512829121202e-14,
+        "body_m": 8.326672684688674e-17,
+        "rotation": 1.4988010832439613e-15
+      },
+      "reference": "3510461bca393f915208454bce092cc1527fbe1b4c06ae6e6548ed8e30e0f84f"
+    },
+    {
+      "candidate": "static",
+      "split": "dev",
+      "bytes": 34,
+      "frames": 1440,
+      "reward": 24.6805,
+      "tip_mm": 63.5087,
+      "joint_mm": 22.3385,
+      "opposition_mm": 70.9339,
+      "motion_mm_per_frame": 3.5333,
+      "loss_by_gesture": {
+        "fist": 70.5753,
+        "wave": 75.7445,
+        "spread": 22.8636,
+        "mixed": 74.9586
+      },
+      "clamped": 0,
+      "errors": {
+        "target_mm": 5.684341886080802e-14,
+        "predict_rad": 0,
+        "applied_rad": 0,
+        "sites_mm": 0,
+        "body_m": 0,
+        "rotation": 0
+      },
+      "reference": "7d30aea44f7d7913882a2069cd689c2be858109fe86d7deb0d1d0bdb1e6f3ff3"
+    },
+    {
+      "candidate": "static",
+      "split": "test",
+      "bytes": 34,
+      "frames": 2880,
+      "reward": 24.6978,
+      "tip_mm": 63.4551,
+      "joint_mm": 22.2833,
+      "opposition_mm": 70.8071,
+      "motion_mm_per_frame": 3.5525,
+      "loss_by_gesture": {
+        "fist": 70.4153,
+        "wave": 75.8065,
+        "spread": 22.3122,
+        "mixed": 75.3814
+      },
+      "clamped": 0,
+      "errors": {
+        "target_mm": 5.684341886080802e-14,
+        "predict_rad": 0,
+        "applied_rad": 0,
+        "sites_mm": 0,
+        "body_m": 0,
+        "rotation": 0
+      },
+      "reference": "d60113399326c0744bcc308bfa4684dcd16f7d4f79963bab81b2c80070fc3521"
+    }
+  ],
+  "pyodide": {
+    "python": "3.14.2",
+    "numpy": "2.4.6"
+  }
+}
