@@ -1,0 +1,2 @@
+// Indexed Crazyflow 0.4.0 vehicle. See LICENSE-Crazyflow.txt.
+export const mesh={"parts":[["pcb",5836,11972],["motors",6020,12104],["prop-guards",12032,24176],["connectors",2088,4392],["connector-pins",4800,9520],["battery",12,20],["battery-holder",984,2052],["PropL",2613,5226],["PropR",2742,5492],["led-diffuser",804,1604]],"size":914520,"sha256":"4fef21da153793f099f14e5459a95e40693f99643d93122d2a5908c3700e93a8"};

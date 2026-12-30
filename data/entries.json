@@ -68,7 +68,8 @@
       "Loop": "https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/minimal.py",
       "X": "https://x.com/davidxulixin/status/2137312305897746728",
       "Weng’s quote": "https://x.com/Trinkle23897/status/2137314508846862567",
-      "One bit": "https://x.com/CmlCodes/status/2137641353094082644"
+      "One bit": "https://x.com/CmlCodes/status/2137641353094082644",
+      "Code post": "https://x.com/davidxulixin/status/2137320362614620582"
     },
     "cover": "ball",
     "size": "103 B",
@@ -1016,8 +1017,8 @@
       "作者报告，单侧间隙 1 毫米的双槽移杆任务完成了 30/30 次往返。另一项双环套杆任务完成了 31/36 轮。"
     ],
     "detail": [
-      "Two cameras and joint readings guide the arm. For the rings, it tilts the ring 38° and slides the low edge onto the peg. A 34 KB linear classifier checks the tilt of the flat ring in a wrist image. The program checks each motion and backs off if it gets stuck.",
-      "程序读取两路相机画面和关节读数。套环时，机械臂把环倾斜 38°，让较低的一边贴着杆滑入。一个 34 KB 的线性分类器从腕部图像判断扁环是否倾斜。程序每做完一段动作就检查，卡住会退回。"
+      "Two cameras and joint readings guide the arm. For the rings, it tilts the ring 38° and slides the low edge onto the peg. A 34 KB linear classifier checks the tilt of the flat ring in a wrist image. The program checks each motion and backs off if it gets stuck. In six of the 30 slot rounds the arm had to retry or straighten the box. The author changed the program between trials and left its thresholds fixed during a run.",
+      "程序读取两路相机画面和关节读数。套环时，机械臂把环倾斜 38°，让较低的一边贴着杆滑入。一个 34 KB 的线性分类器从腕部图像判断扁环是否倾斜。程序每做完一段动作就检查，卡住会退回。插槽测试的 30 轮里有 6 轮靠重插或扶正盒子恢复。作者在试验之间修改程序，单次运行中的阈值保持不变。"
     ],
     "note": [
       "Choose a task to compare the author’s hardware recordings, simulations and joint log replays. The write-ups describe the controller. We could not verify a public release of the program used on the arm.",
@@ -1030,7 +1031,9 @@
       "Cube placement": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
       "X": "https://x.com/sharpricha65871/status/2137955092813005272",
       "Weng’s quote": "https://x.com/Trinkle23897/status/2137962565955371132",
-      "Code status": "https://x.com/sharpricha65871/status/2138000745651904853"
+      "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
+      "Recoveries": "https://x.com/sharpricha65871/status/2138035944112771482",
+      "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574"
     },
     "scope": {
       "kind": "named",
@@ -1393,6 +1396,40 @@
     "size": "562 B"
   },
   {
+    "id": "emg",
+    "category": "recognition",
+    "name": [
+      "micro-emg2pose",
+      "micro-emg2pose 肌电手势跟踪"
+    ],
+    "author": "Alex Zhang · @_d_zhang",
+    "year": 2026,
+    "summary": [
+      "A known hand pose and 16 channels of wrist EMG produce 20 joint angles every 20 ms. Swap two groups of test signals to see which fingers bend.",
+      "输入已知的起始手势与 16 路腕部肌电信号，每 20 毫秒更新 20 个关节角。对调两组测试信号，看看哪些手指会弯曲。"
+    ],
+    "detail": [
+      "Across 283 windows in Meta’s mini validation archive, the browser matched all 56.6 million JavaScript predictions. Mean angle error was 12.55° versus 13.07° for holding the initial pose. The first window favors holding still. The author’s 53,886 test windows are separate. The program and its 80 weights use MITNC-1.0.",
+      "Meta mini 验证集共 283 个有效窗口，浏览器与原版 JavaScript 的 5,660 万个角度值逐位一致。平均角度误差为 12.55°，保持初始姿势为 13.07°。首个窗口反而是保持静止更准。作者的 53,886 个测试窗口另计。程序和 80 个权重采用 MITNC-1.0 许可。"
+    ],
+    "links": {
+      "Code": "https://github.com/superabe/micro-emg2pose/tree/8e36b2884203e15520ab8549aadb91e2d4afad08",
+      "Benchmark": "https://github.com/superabe/micro-emg2pose/blob/8e36b2884203e15520ab8549aadb91e2d4afad08/results/benchmark.json",
+      "Data": "https://github.com/facebookresearch/emg2pose",
+      "Usage": "https://github.com/superabe/micro-emg2pose/blob/8e36b2884203e15520ab8549aadb91e2d4afad08/LICENSE",
+      "X": "https://x.com/_d_zhang/status/2137839054968463744"
+    },
+    "scope": {
+      "kind": "search",
+      "why": [
+        "The author describes fitting 80 quantized coefficients and refining them one character at a time on training windows. The release provides inference and evaluation code. The training search is documented in the README.",
+        "作者说明在训练窗口上拟合 80 个量化系数，再逐个调整字符。仓库发布了推理和评测程序，训练搜索过程见作者说明。"
+      ],
+      "source": "https://github.com/superabe/micro-emg2pose/blob/8e36b2884203e15520ab8549aadb91e2d4afad08/README.md#how-it-works"
+    },
+    "size": "489 B JS · 449 B Python"
+  },
+  {
     "id": "codegen",
     "category": "generation",
     "name": [
@@ -1639,7 +1676,9 @@
       "X": "https://x.com/jiufeng0924/status/2137948968050975193",
       "Protocol": "https://github.com/CoreSheep/code-to-jepa-without-nn/blob/main/REPRODUCE.md",
       "Trials": "https://github.com/CoreSheep/code-to-jepa-without-nn/blob/main/validation/holdout.jsonl",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+      "Release": "https://x.com/jiufeng0924/status/2137950356445556751",
+      "Trinkle": "https://github.com/CoreSheep/trinkle"
     },
     "size": "16.47 KiB / 7 tasks",
     "scope": {
@@ -1949,19 +1988,19 @@
     "id": "kori-locomotion",
     "category": "control",
     "name": [
-      "Quadruped, swimmer and biped",
-      "四足恢复、游动转向与双足行走"
+      "Running, swimming, walking and flight",
+      "四足奔跑、游动、双足行走与飞行"
     ],
     "author": "BIGPINE6000 · koriyoshi2041",
     "year": 2026,
     "size": "Python",
     "summary": [
-      "A quadruped eases back into motion after a fault. A swimmer corrects its heading. A biped uses speed and lean to place its next foot.",
-      "四足机器人在电机干扰后减小起跑幅度。三段式游泳机器人修正朝向。双足机器人根据速度与倾角调整落脚点。"
+      "Change the ground, the motor response or a gate position and see which measurements the program uses to recover.",
+      "改变地形、电机响应或门框位置，观察程序如何利用实测信息调整动作。"
     ],
     "detail": [
-      "The authors tested a 0.8 s override on 40 drops. Continuing the gait recovered twice. Posture feedback recovered 37 times, and a gentler restart recovered all 40. The browser can give different outcomes on individual drops. In Swimmer, removing heading feedback drops the mean return from 355.95 to 150.28 on 40 replication starts. On 80 BipedalWalker terrains, the tuned program finished 77 times and Gymnasium’s heuristic finished 6 times.",
-      "作者在 40 次抛落中施加 0.8 秒电机干扰。沿用原步态只恢复 2 次，姿态反馈恢复 37 次，缓启恢复 40 次。浏览器个别开局的结果会有差异。游泳任务的 40 个复核开局中，去掉朝向反馈后平均回报从 355.95 降为 150.28。80 个双足地形中，调参版走完全程 77 次，环境自带策略 6 次。"
+      "The authors tested a 0.8 s override on 40 drops. Continuing the gait recovered twice. Posture feedback recovered 37 times, and a gentler restart recovered all 40. The browser can give different outcomes on individual drops. In Swimmer, removing heading feedback drops the mean return from 355.95 to 150.28 on 40 replication starts. On 80 BipedalWalker terrains, the tuned program finished 77 times and Gymnasium’s heuristic finished 6 times. On 20 paired race starts, updating the flight path from measured gate and pole locations raised finishes from 3 to 20. The plane of the second gate is crossed twice.",
+      "作者在 40 次抛落中施加 0.8 秒电机干扰。沿用原步态只恢复 2 次，姿态反馈恢复 37 次，缓启恢复 40 次。浏览器个别开局的结果会有差异。游泳任务的 40 个复核开局中，去掉朝向反馈后平均回报从 355.95 降为 150.28。80 个双足地形中，调参版走完全程 77 次，环境自带策略 6 次。在无人机竞速的 20 组成对开局中，用实测门框和立柱位置更新航线后，完赛次数从 3 次增加到 20 次。每圈需穿过 2 号门两次。"
     ],
     "links": {
       "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/quadruped/restart.py",
@@ -1971,7 +2010,9 @@
       "Feedback tests": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/swimmer/USAGE.md",
       "Steering results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/swimmer/replication.csv",
       "Walker": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/locomotion/biped_policy.py",
-      "Walking tests": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/locomotion/USAGE.md"
+      "Walking tests": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/locomotion/USAGE.md",
+      "Drone": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/drone/racer.py",
+      "Race results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/drone/flights.csv"
     },
     "scope": {
       "kind": "named",
@@ -2681,6 +2722,776 @@
         "流程明确要求智能体修改生成程序、重新渲染并再次检查。仅有一次网格校验结果不足以满足这一标准。"
       ],
       "source": "https://github.com/sdbds/qinglong-CPP3Dmodeling-skills/blob/85381e2cc708af4ce76cf07c7e0a715df234d42d/skills/qinglong-cpp3dmodeling-skills/SKILL.md#L117"
+    }
+  },
+  {
+    "id": "cup137",
+    "category": "control",
+    "name": [
+      "Cup catch · two poses",
+      "两种手势接水杯"
+    ],
+    "author": "DragonY_Y",
+    "year": 2026,
+    "summary": [
+      "One number controls how long the hand holds its first pose. The author reports 92.2% retention after 5 seconds and 62.5% after a minute.",
+      "一个数决定第一种手势保持多久。作者报告接住并保持 5 秒的成功率为 92.2%，保持 1 分钟为 62.5%。"
+    ],
+    "links": {
+      "X": "https://x.com/DragonY_Y/status/2138116008275771816",
+      "Apple": "https://x.com/DragonY_Y/status/2138116586720625074"
+    },
+    "detail": [
+      "Each string contains 22 joint targets. The program reads e[2] once to choose a repeat count, then sends the second pose. The same code caught an apple in a follow-up. The post does not give the reset distribution or the number of trials.",
+      "两个字符串各编码 22 个关节目标。程序只读一次 e[2]，据此算出第一种手势的重复次数，再发第二种手势。作者用同一段代码又接了苹果。原帖未列开局分布和试验次数。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/DragonY_Y/status/2138116008275771816",
+      "why": [
+        "The post gives an executable rule and credits Weng’s example. It does not document how the two poses were selected.",
+        "原帖给出了可执行策略，并说明借鉴了翁家翌的例子，但没有说明两组手势是怎样选出的。"
+      ]
+    },
+    "size": "137 B"
+  },
+  {
+    "id": "g1-996",
+    "category": "control",
+    "name": [
+      "G1 · recovering from a push",
+      "G1 · 行走中受推恢复"
+    ],
+    "author": "jingze4042",
+    "year": 2026,
+    "summary": [
+      "The G1 recovered from all 96 pushes at 40 N and 61 of 96 at 60 N. Each push lasted 100 ms.",
+      "G1 在 40 牛推力下 96 次全部恢复，在 60 牛下恢复 61 次。每次推力持续 100 毫秒。"
+    ],
+    "links": {
+      "X": "https://x.com/jingze4042/status/2137995146826588307"
+    },
+    "detail": [
+      "The 996 B Python function sets joint targets. A separate 500 Hz PD controller tracks them. The author reports 96 successful speed trials with randomized conditions. The push test fixes friction at 0.8 and speed at 0.3 m/s and covers twelve directions.",
+      "996 字节的 Python 函数给出关节目标，另有 500 Hz 的关节 PD 控制器负责跟踪。作者报告随机条件下的速度测试 96 次均通过。推力测试把摩擦系数固定为 0.8，行走速度固定为 0.3 米每秒，覆盖 12 个方向。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/jingze4042/status/2137995146826588307",
+      "why": [
+        "The author credits Heuristic Learning and publishes the policy. The post specifies a robustness test but gives no revision history.",
+        "作者提及启发式学习并发布了策略。原帖列出鲁棒性测试条件，未披露策略的迭代过程。"
+      ]
+    },
+    "size": "996 B"
+  },
+  {
+    "id": "maskless",
+    "category": "recognition",
+    "name": [
+      "Maskless · video segmentation",
+      "Maskless · 视频分割"
+    ],
+    "author": "ZemingL",
+    "year": 2026,
+    "summary": [
+      "Given masks on frame one, the 1,492 B program follows each object through the video. It scores 56.39 J&F on DAVIS 2017 validation.",
+      "给出首帧掩码后，1,492 字节的程序逐帧跟踪物体。在 DAVIS 2017 验证集上的 J&F 为 56.39。"
+    ],
+    "links": {
+      "Code": "https://github.com/ZemingL/Maskless/blob/306994860edf42668151c2e1e3fcf6d4d14b67cc/kernel.py",
+      "Readable": "https://github.com/ZemingL/Maskless/blob/306994860edf42668151c2e1e3fcf6d4d14b67cc/kernel_readable.py",
+      "Protocol": "https://github.com/ZemingL/Maskless/blob/306994860edf42668151c2e1e3fcf6d4d14b67cc/KERNEL_PROTOCOL.md",
+      "Study": "https://github.com/ZemingL/Maskless/blob/306994860edf42668151c2e1e3fcf6d4d14b67cc/FOLLOWUP.md",
+      "X": "https://x.com/Organic_Figs/status/2137790680437317960"
+    },
+    "detail": [
+      "The masks tell the program which objects to follow. The original kernel scores 63.78 J&F on 14 SegTrack v2 videos. J measures region overlap and F measures boundary accuracy. Later revisions in the same repository have separate scores.",
+      "掩码指定要跟踪的对象。原始内核在 14 段 SegTrack v2 视频上取得 63.78 J&F。J 衡量区域重合度，F 衡量边界准确度。仓库另有改进版及其单独成绩。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/ZemingL/Maskless/blob/306994860edf42668151c2e1e3fcf6d4d14b67cc/FOLLOWUP.md",
+      "why": [
+        "The repository documents changes to the tracker and evaluates their effects across clips.",
+        "仓库记录了跟踪规则的改动及逐段视频的对照评估。"
+      ]
+    },
+    "size": "1,492 B"
+  },
+  {
+    "id": "denoise761",
+    "category": "recognition",
+    "name": [
+      "Streaming speech denoising",
+      "流式语音降噪"
+    ],
+    "author": "futurelkc",
+    "year": 2026,
+    "summary": [
+      "A searched formula sets the noise suppression gain. The author reports a mean SI-SDR improvement of 5.82 dB on VoiceBank + DEMAND.",
+      "通过搜索得到的公式计算降噪增益。作者报告在 VoiceBank + DEMAND 上平均提升 5.82 dB SI-SDR。"
+    ],
+    "links": {
+      "X": "https://x.com/futurelkc/status/2137605320801472631"
+    },
+    "detail": [
+      "The author reports 20 ms of algorithmic delay. The post gives the gain formula found with PySR and a listening comparison. The 761 B count covers the denoiser, while the visible formula is only its core.",
+      "作者报告算法延迟为 20 毫秒。原帖提供 PySR 搜索得到的增益公式与试听对照。761 字节是整个降噪器的大小，帖内展示的是核心公式。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://x.com/futurelkc/status/2137605320801472631",
+      "why": [
+        "The search yields a signal-processing rule evaluated on speech. The rest of the streaming pipeline is needed for an independent listening test.",
+        "搜索产物是用于语音的信号处理规则。独立复算音频还需要其余流式处理代码。"
+      ]
+    },
+    "size": "761 B"
+  },
+  {
+    "id": "letters-track",
+    "category": "control",
+    "name": [
+      "Two arms · checking the reach",
+      "双臂拼字 · 中途复查"
+    ],
+    "author": "chingswy",
+    "year": 2026,
+    "summary": [
+      "Two arms sort the four JEPA letters. A wrist image can interrupt a reach if the letter has moved.",
+      "双臂摆放 JEPA 四个字母。接近过程中，腕部图像若显示字母移动，程序会中断本次抓取。"
+    ],
+    "links": {
+      "Code": "https://github.com/chingswy/code2policy/blob/fc17747acb13e92e3565230ee38c0614f44f0074/jepa_policy.py",
+      "Example": "https://github.com/chingswy/code2policy/blob/fc17747acb13e92e3565230ee38c0614f44f0074/README.md",
+      "X": "https://x.com/chingswy/status/2137859951288840542"
+    },
+    "detail": [
+      "The released file fits silhouettes to RGB images, compares two candidate heights and returns one action at a time. The supplied example displaces a blue J by 30 pixels. It checks whether to stop and look again. The repository only specifies the letter task.",
+      "公开程序从 RGB 图拟合轮廓、比较两种候选高度，每次返回一个动作。示例把蓝色 J 移动 30 像素，检查程序是否停下重看。仓库只给出了字母排列任务。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/chingswy/code2policy/blob/fc17747acb13e92e3565230ee38c0614f44f0074/jepa_policy.py",
+      "why": [
+        "The author links the challenge and the camera policy. The example tests one decision within a reach.",
+        "作者关联了挑战并给出视觉策略。示例测试伸手过程中的一个决策。"
+      ]
+    },
+    "size": "10,711 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa5100",
+    "category": "control",
+    "name": [
+      "Five tasks · Neon 4",
+      "五项操作 · Neon 4"
+    ],
+    "author": "mylanyuer",
+    "year": 2026,
+    "summary": [
+      "The author reports 993 successes in 1,000 MuJoCo trials with a 5,100 B program.",
+      "作者报告 5,100 字节程序在 1,000 次 MuJoCo 试验里成功 993 次。"
+    ],
+    "links": {
+      "X": "https://x.com/mylanyuer/status/2138126863172247586"
+    },
+    "detail": [
+      "The five tasks share an 80-line Python file. Seeds 20,000 through 20,199 give 200 starts per task. The post reports an aggregate score. It does not break the seven failures down by task.",
+      "五项任务共用 80 行 Python 程序。每项使用 20,000 到 20,199 的 200 个开局。原帖给出合计成绩，没有逐项列出七次失败。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/mylanyuer/status/2138126863172247586",
+      "why": [
+        "The author reports a challenge entry and an unseen-seed test. No independent score follows from the video.",
+        "作者报告了挑战作品和未见种子测试。仅从视频无法独立核验成绩。"
+      ]
+    },
+    "size": "5,100 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "trinkle",
+    "category": "algorithms",
+    "name": [
+      "Trinkle",
+      "Trinkle"
+    ],
+    "author": "Jiufeng Li · CoreSheep",
+    "year": 2026,
+    "summary": [
+      "A coding agent can propose a change between trials. The framework compares both versions on the same starts and stores the decisions.",
+      "智能体在两轮试验之间提议修改代码。框架用相同开局比较前后版本，并保存决策记录。"
+    ],
+    "links": {
+      "Code": "https://github.com/CoreSheep/trinkle",
+      "Loop": "https://github.com/CoreSheep/trinkle/blob/0779d24467019e713f4e2c742dd212280a9e11d3/src/trinkle/loop.py",
+      "Protocol": "https://github.com/CoreSheep/trinkle/blob/0779d24467019e713f4e2c742dd212280a9e11d3/docs/feedback.md",
+      "Reproduce": "https://github.com/CoreSheep/trinkle/blob/0779d24467019e713f4e2c742dd212280a9e11d3/REPRODUCE.md",
+      "X": "https://x.com/jiufeng0924/status/2138281506824954102"
+    },
+    "detail": [
+      "The release expands the author’s five tabletop tasks with hand control and game experiments. It separates the code editor from the program making real-time decisions. The examples include single-agent and team proposals and a held-out audit.",
+      "项目从作者的五项桌面操作扩展到灵巧手和游戏。改写代码的智能体与实时决策的程序分开运行。示例包含单智能体和多智能体提案，以及留出集复核。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/CoreSheep/trinkle/blob/0779d24467019e713f4e2c742dd212280a9e11d3/docs/feedback.md",
+      "why": [
+        "The released loop runs competing policies on paired seeds and uses the results to accept or reject edits.",
+        "公开流程用成对种子运行候选策略，按结果决定是否接受修改。"
+      ]
+    }
+  },
+  {
+    "id": "ruhl",
+    "category": "control",
+    "name": [
+      "RUHL · RoboDojo",
+      "RUHL · RoboDojo"
+    ],
+    "author": "xwzhang221",
+    "year": 2026,
+    "summary": [
+      "An agent revises dual-arm policies after examining failed trials. The authors report 86.4% across 44 completed RoboDojo Agent Track tasks.",
+      "智能体查看失败试验后改写双臂策略。作者报告在完成评测的 44 项 RoboDojo Agent Track 任务上总体为 86.4%。"
+    ],
+    "links": {
+      "Code": "https://github.com/xwzhang221/RUHL",
+      "Project": "https://xwzhang221.github.io/RUHL/",
+      "Protocol": "https://github.com/xwzhang221/RUHL/blob/0edc02506addd3204abd134b6cb9dd9e0c5f8eef/docs/workflow.md",
+      "Inputs": "https://github.com/xwzhang221/RUHL/blob/0edc02506addd3204abd134b6cb9dd9e0c5f8eef/XPolicyLab/policy/RUHL/deploy.py"
+    },
+    "detail": [
+      "Python reads head and wrist RGB, camera calibration, joint state and a language instruction. The deployment interface limits what the policy can read. The reported aggregate covers the released seed-0 evaluations, including memory tasks and precision manipulation.",
+      "Python 读取头部与腕部彩色图像、相机标定、机械臂本体状态和文字指令。部署接口限制策略可见的信息。上述成绩来自公开的 0 号种子评测，涵盖记忆与精细操作等任务。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/xwzhang221/RUHL/blob/0edc02506addd3204abd134b6cb9dd9e0c5f8eef/docs/workflow.md",
+      "why": [
+        "The workflow includes an observation check, failure analysis and policy revision before evaluation.",
+        "流程包含观测检查、失败分析和评测前的策略修订。"
+      ]
+    }
+  },
+  {
+    "id": "hl-extensions",
+    "category": "essays",
+    "name": [
+      "Applications and Extensions of Heuristic Learning",
+      "启发式学习的应用与拓展"
+    ],
+    "author": "Jiachen Zeng, Xiaoxiao Long",
+    "year": 2026,
+    "summary": [
+      "Four studies use camera motion, motion retargeting, arm planning and tracking to test which decisions a short program can take over.",
+      "通过相机运动估计、动作重定向、机械臂规划和多目标跟踪，研究哪些决策能交给短程序处理。"
+    ],
+    "links": {
+      "Essay": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/docs/Heuristic-Learning-EN.pdf",
+      "Code": "https://github.com/giogio444/heuristic-learning",
+      "G1": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/pivot_lite.py",
+      "Baxter": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/baxter.cpp",
+      "Tracking": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/gap_return.py",
+      "Method": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/skills/heuristic-learning/SKILL.en.md"
+    },
+    "detail": [
+      "The authors change how modules share information and replay cases where a rule disagrees with an existing component. For example, the SportsMOT experiment holds the detector fixed and changes how boxes are linked across frames. Its timing comparison covers association only.",
+      "作者同时改动模块之间传递的信息，并复查规则与已有组件决策不同的样本。例如，SportsMOT 实验固定检测器，改写相邻帧之间的框关联规则，计时对比只覆盖关联阶段。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/README.md",
+      "why": [
+        "The authors describe using end-task results to improve both individual rules and the inputs passed between them.",
+        "作者用最终任务表现来改进模块规则及模块之间传递的信息。"
+      ]
+    }
+  },
+  {
+    "id": "nlp-benchmark",
+    "category": "discovery",
+    "name": [
+      "Heuristic-NLP · 15 benchmarks",
+      "Heuristic-NLP · 15 项评测"
+    ],
+    "author": "Heuristic-NLP",
+    "year": 2026,
+    "summary": [
+      "Ten coding agents each write and revise programs for 15 language benchmarks over three rounds.",
+      "十个编程智能体分别用三轮迭代为 15 项语言评测编写程序。"
+    ],
+    "links": {
+      "Project": "https://heuristic-nlp.github.io/",
+      "Code": "https://github.com/heuristic-nlp/heuristic-nlp.github.io",
+      "Protocol": "https://github.com/heuristic-nlp/heuristic-nlp.github.io/blob/50659b404cc4204c4939527e73ab46f8e98f02fd/BENCHMARK_PROMPT.md",
+      "Round one": "https://github.com/heuristic-nlp/heuristic-nlp.github.io/blob/50659b404cc4204c4939527e73ab46f8e98f02fd/Carbon_medium/extractive_qa/iter1.py",
+      "Round three": "https://github.com/heuristic-nlp/heuristic-nlp.github.io/blob/50659b404cc4204c4939527e73ab46f8e98f02fd/Carbon_medium/extractive_qa/iter3.py",
+      "X": "https://x.com/HongyangDu182/status/2138118353910980976"
+    },
+    "detail": [
+      "The rules permit fitting statistics from training data. Round two can use aggregate scores and training errors. In round three the agent can tune on a split of the training data. The repository includes successive programs for translation and extractive question answering.",
+      "规则允许用训练数据拟合统计量。第二轮可用汇总分数和训练集错误，第三轮可从训练集划出验证集调参。仓库保留了机器翻译和抽取式问答等任务的逐版程序。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/heuristic-nlp/heuristic-nlp.github.io/blob/50659b404cc4204c4939527e73ab46f8e98f02fd/BENCHMARK_PROMPT.md",
+      "why": [
+        "The benchmark specifies which feedback is available for each revision and bars neural inference, external pretrained weights and runtime model calls.",
+        "评测规定每一轮能获得的反馈，并禁止神经网络推理、外部预训练权重和运行时模型调用。"
+      ]
+    }
+  },
+  {
+    "id": "nlp-rules",
+    "category": "algorithms",
+    "name": [
+      "Heuristic NLP · translation rules",
+      "Heuristic NLP · 翻译规则"
+    ],
+    "author": "SaladDay",
+    "year": 2026,
+    "summary": [
+      "Which noun did the stealing, the robot or the moon? A regression suite judges one proposed translation rule at a time.",
+      "究竟是谁偷了谁，机器人还是月亮？每次只改一条翻译规则，通过回归测试决定是否保留。"
+    ],
+    "links": {
+      "Code": "https://github.com/SaladDay/heuristic-nlp",
+      "Protocol": "https://github.com/SaladDay/heuristic-nlp/blob/ce4ed4a58464660b6f69a0a493d23137207ed401/BENCHMARK.md",
+      "Engine": "https://github.com/SaladDay/heuristic-nlp/blob/ce4ed4a58464660b6f69a0a493d23137207ed401/src/engine.js",
+      "Examples": "https://github.com/SaladDay/heuristic-nlp/blob/ce4ed4a58464660b6f69a0a493d23137207ed401/bench/public.json"
+    },
+    "detail": [
+      "The English-to-Chinese translator runs in JavaScript. Tests check reference translations and relations between sentence pairs. A rule that improves the score can still fail if it breaks a case the old translator handled correctly.",
+      "英译中程序在 JavaScript 中运行。测试既比较参考译文，也检查句子对之间的关系。即便总分上升，改坏原本正确的例子仍会被拒绝。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/SaladDay/heuristic-nlp/blob/ce4ed4a58464660b6f69a0a493d23137207ed401/BENCHMARK.md",
+      "why": [
+        "The project accepts individual vocabulary or grammar edits only when they meet a fixed evaluation protocol.",
+        "项目依据固定评测协议决定是否接纳单条词汇或语法改动。"
+      ]
+    }
+  },
+  {
+    "id": "hl-tabular",
+    "category": "recognition",
+    "name": [
+      "Heuristic Learning for tabular data",
+      "表格数据上的启发式学习"
+    ],
+    "author": "NJUAgent",
+    "year": 2026,
+    "summary": [
+      "Three fraud predictors turn tabular features into a risk score. One packs 22 weights into an 11-byte string.",
+      "三种程序把表格特征转换为欺诈风险分数。其中一个用 11 字节字符串编码 22 个权重。"
+    ],
+    "links": {
+      "Code": "https://github.com/NJUAgent/Heuristic-Learning-Tabular",
+      "Packed coefficients": "https://github.com/NJUAgent/Heuristic-Learning-Tabular/blob/15103b96bc80495245ba436435323a14a2595aaa/minimal_golf.py",
+      "Formula": "https://github.com/NJUAgent/Heuristic-Learning-Tabular/blob/15103b96bc80495245ba436435323a14a2595aaa/symbolic_full.py",
+      "Distillation": "https://github.com/NJUAgent/Heuristic-Learning-Tabular/blob/15103b96bc80495245ba436435323a14a2595aaa/src/06_pysr_v4_distill.py"
+    },
+    "detail": [
+      "The short string counts only the packed coefficients. The other variants use symbolic regression to fit individual feature effects and pairs. V4 distils predictions from a TabPFN-4 teacher, so its training depends on a neural model even though the deployed formula runs without one.",
+      "短字符串只计算压缩系数的大小。其他版本用符号回归拟合单个特征与成对特征的作用。V4 蒸馏了 TabPFN-4 教师的预测，训练依赖神经模型，部署时则只执行公式。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/NJUAgent/Heuristic-Learning-Tabular/blob/15103b96bc80495245ba436435323a14a2595aaa/README.md",
+      "why": [
+        "The released variants separate the search for equations from the choice of targets used to fit them.",
+        "公开版本可以分别检查公式搜索过程及用于拟合的目标来源。"
+      ]
+    }
+  },
+  {
+    "id": "jepa2985",
+    "category": "control",
+    "name": [
+      "JEPA · 2,985 B",
+      "JEPA · 2,985 字节"
+    ],
+    "author": "moyi-dong",
+    "year": 2026,
+    "summary": [
+      "The controller checks every letter while reaching and redirects the arm when one shifts by more than 10 mm along any axis.",
+      "机械臂接近时检查所有字母，任一字母在某一轴上移动超过 10 毫米就更新计划。"
+    ],
+    "links": {
+      "Code": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/sim/policy.py",
+      "Readable": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/sim/policy_readable.py",
+      "Protocol": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/README.md",
+      "Seeds": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/results/plan.json",
+      "Score": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/sim/eval.py"
+    },
+    "detail": [
+      "The policy reads simulator poses and joint feedback. The author reports 1,500 standard and 1,500 shifted successes on paired seeds in reconstructed Copula scenes. The earbud test adds a passive lid and checks that the arm closes it.",
+      "程序读取仿真位姿和关节反馈。作者在改造的 Copula 场景中，用成对种子测试 1,500 次标准开局和 1,500 次偏移开局，全部通过。耳机测试新增被动盒盖，检查机械臂是否将其合上。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/README.md",
+      "why": [
+        "The author describes revising the controller after an earbud collision and freezing it before drawing paired starts.",
+        "作者记录了耳机碰撞后对程序的修订，并在抽取成对开局前冻结策略。"
+      ]
+    },
+    "size": "2,985 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "piper3658",
+    "category": "control",
+    "name": [
+      "PiPER Heuristics",
+      "PiPER Heuristics"
+    ],
+    "author": "LIHUA919",
+    "year": 2026,
+    "summary": [
+      "A push can move the letter being approached or one already placed. The arms recover in both cases using simulator state.",
+      "外力可能推走当前目标，也可能推走已摆好的字母。双臂依据仿真状态处理这两种情况。"
+    ],
+    "links": {
+      "Code": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/sim/policy.py",
+      "Protocol": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/README.md",
+      "Evaluation": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/eval/holdout.py",
+      "Notice": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/NOTICE.md"
+    },
+    "detail": [
+      "The author reports all 2,500 held-out trials passed across five tasks. In the 500 push trials, 240 pushes hit the active letter and 260 hit an earlier placement. The controller rechecks the row after it finishes the current move.",
+      "作者报告五项任务 2,500 次留出测试全部通过。500 次扰动中，240 次推走当前目标，260 次推走先前放好的字母。程序做完当前动作再复查整排字母。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/README.md",
+      "why": [
+        "Failure cases motivate changes to the controller, which the author then freezes for the holdout.",
+        "作者根据失败案例修改控制程序，随后冻结版本进行留出测试。"
+      ]
+    },
+    "size": "3,658 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "letters1746",
+    "category": "control",
+    "name": [
+      "JEPA letters · 1,746 B",
+      "JEPA 拼字 · 1,746 字节"
+    ],
+    "author": "KenWuqianghao",
+    "year": 2026,
+    "summary": [
+      "A camera and the previous command guide a pair of arms through misses and dropped blocks. The author reports 785 precise placements out of 800 trials.",
+      "程序依据头部相机和上一条命令控制双臂，应对抓空与滑落。作者报告 800 次试验有 785 次达到精细标准。"
+    ],
+    "links": {
+      "Code": "https://github.com/KenWuqianghao/jepa-letters/blob/6cfcd3618db84fabcf90656a986b2e806506cc4f/policy.py",
+      "Readable": "https://github.com/KenWuqianghao/jepa-letters/blob/6cfcd3618db84fabcf90656a986b2e806506cc4f/readable.py",
+      "Protocol": "https://github.com/KenWuqianghao/jepa-letters/blob/6cfcd3618db84fabcf90656a986b2e806506cc4f/README.md",
+      "Evaluation": "https://github.com/KenWuqianghao/jepa-letters/blob/6cfcd3618db84fabcf90656a986b2e806506cc4f/evaluate.py"
+    },
+    "detail": [
+      "The test covers ten modes with 80 starts each on Foreloop’s letter task. Its precise score requires 6 mm and 4°. The policy borrows the expert’s pick-and-place structure and grasp points. The released version reads pixels where the expert reads state.",
+      "测试只覆盖 Foreloop 拼字任务的 10 种模式，每种 80 个开局。精细标准为 6 毫米和 4 度。策略沿用专家程序的抓放结构和抓点，把专家读取的状态替换成图像。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/KenWuqianghao/jepa-letters/blob/6cfcd3618db84fabcf90656a986b2e806506cc4f/README.md",
+      "why": [
+        "The evaluation documents a frozen vision policy and an expert baseline. It does not establish a particular search procedure.",
+        "评测公开了冻结的视觉策略和专家基线，尚不能据此确定具体的搜索过程。"
+      ]
+    },
+    "size": "1,746 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa3d",
+    "category": "control",
+    "name": [
+      "Heuristic-JEPA 3D",
+      "Heuristic-JEPA 3D"
+    ],
+    "author": "DrErwin",
+    "year": 2026,
+    "summary": [
+      "Two arms arrange four colored letters using overhead and wrist images. The compact controller passed 199 of 200 held-out trials in the author’s tests.",
+      "双臂根据俯视和腕部图像排列四个彩色字母。精简版在作者的 200 次留出测试中通过 199 次。"
+    ],
+    "links": {
+      "Code": "https://github.com/DrErwin/heuristic-jepa-3d/blob/853ad169aab6ade81a75749ee9ff09e9aecff7a8/mj_demo/policy_color_3kb.py",
+      "Protocol": "https://github.com/DrErwin/heuristic-jepa-3d/blob/853ad169aab6ade81a75749ee9ff09e9aecff7a8/README.md",
+      "Word task": "https://github.com/DrErwin/heuristic-jepa-3d/blob/853ad169aab6ade81a75749ee9ff09e9aecff7a8/mj_demo/policy_mj.py",
+      "Demo": "https://jepa.erwinwu.cc/"
+    },
+    "detail": [
+      "The 4,489 B policy passed 99 of 100 clean starts and all 100 disturbed starts. The separate word task uses 23,609 B of code and a 511 B visual model. It also changes the font and vocabulary. The two tests answer different questions.",
+      "4,489 字节策略在常规开局通过 99/100，扰动开局通过 100/100。另一个单词任务采用 23,609 字节代码和 511 字节视觉模型，并更改词汇和字体。两组测试的目标不同。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/DrErwin/heuristic-jepa-3d/blob/853ad169aab6ade81a75749ee9ff09e9aecff7a8/README.md",
+      "why": [
+        "The author describes the two visual controllers as heuristic learning and publishes separate tests for each.",
+        "作者把两种视觉程序称为启发式学习，分别公开测试结果。"
+      ]
+    },
+    "size": "4,489 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "revo-pen",
+    "category": "control",
+    "name": [
+      "Revo3 · ten minutes of pen spinning",
+      "Revo3 · 连续转笔十分钟"
+    ],
+    "author": "Lixin Xu",
+    "year": 2026,
+    "summary": [
+      "Xu shows a ten-minute Revo3 pen spin at triple speed. His earlier post describes using GPT-6 to get the pen moving.",
+      "Lixin Xu 的视频以三倍速展示 Revo3 连续转笔十分钟。较早的帖子介绍了用 GPT-6 实现转笔的尝试。"
+    ],
+    "links": {
+      "X": "https://x.com/davidxulixin/status/2128339866559852697",
+      "Earlier post": "https://x.com/davidxulixin/status/2100234085470007645"
+    },
+    "detail": [
+      "The video establishes a long run. It does not specify what the hand senses or how many resets were tried. Weng’s 365 B controller targets a different hand, the Unitree Dex5-S.",
+      "视频展示了长时间连续转笔，没有列出手部观测或重置次数。翁家翌的 365 字节策略控制的是另一只手，宇树 Dex5-S。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/davidxulixin/status/2128339866559852697",
+      "why": [
+        "Xu documents the hand and the use of a coding model. The posts do not provide a controller or evaluation protocol.",
+        "原帖说明手的型号和编程模型，未给出控制器和评测协议。"
+      ]
+    }
+  },
+  {
+    "id": "revo-agent",
+    "category": "control",
+    "name": [
+      "Agentic Dexterity · RevoHarness",
+      "Agentic Dexterity · RevoHarness"
+    ],
+    "author": "Lixin Xu",
+    "year": 2026,
+    "summary": [
+      "An agent writes a controller for each of five fixed layouts. Four tasks succeeded within ten tries. The hammer task reached the limit.",
+      "智能体为五个固定布局分别编写控制器。四项在十次内完成，锤击任务用完十次仍未通过。"
+    ],
+    "links": {
+      "Project": "https://davidlxu.github.io/agenticdexterity-web/?lang=en",
+      "中文": "https://davidlxu.github.io/agenticdexterity-web/?lang=zh",
+      "Measurements": "https://github.com/DavidLXu/agenticdexterity-web/blob/7433869d044058cb20cb6dd42b400227fe0fa865/study.json",
+      "Protocol": "https://github.com/DavidLXu/agenticdexterity-web/blob/7433869d044058cb20cb6dd42b400227fe0fa865/README.md"
+    },
+    "detail": [
+      "The RevoBench pilot records 56 joint targets. Moving the pot succeeded on attempt four, lifting the carton on three, inserting the pen on four and stacking blocks on five. Each trial record covers one layout. The recordings show the last attempt on each task.",
+      "RevoBench 试验记录了 56 个关节目标。搬锅第 4 次成功，提纸盒第 3 次，插笔第 4 次，叠积木第 5 次。每项只测一个布局，录像对应各项的最后一次尝试。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/DavidLXu/agenticdexterity-web/blob/7433869d044058cb20cb6dd42b400227fe0fa865/README.md",
+      "why": [
+        "RevoHarness uses simulation outcomes to revise the controllers. The release includes measurements and replays.",
+        "RevoHarness 使用仿真结果改进控制器，公开了测量数据与回放。"
+      ]
+    }
+  },
+  {
+    "id": "biped282",
+    "category": "control",
+    "name": [
+      "A biped on three surfaces",
+      "双足机器人连续跨越三段地形"
+    ],
+    "author": "Tianyu Fan",
+    "year": 2026,
+    "summary": [
+      "A 282 B feedback rule carries the biped 24.19 m in 30 seconds across a floor, ice and rolling terrain.",
+      "282 字节的反馈策略让双足机器人在 30 秒内走过 24.19 米，依次通过平地、冰面和起伏路段。"
+    ],
+    "links": {
+      "X": "https://x.com/t1anyufan/status/2137491374723526788"
+    },
+    "detail": [
+      "The author credits Jiayi Weng and Lixin Xu. Friction drops from 1 to 0.16 on the ice. The last section undulates by ±10 cm at a friction coefficient of 0.90. The post shows one continuous traversal.",
+      "作者提到翁家翌和 Lixin Xu。平地摩擦系数为 1，在冰面降至 0.16。最后一段高低起伏 ±10 厘米，摩擦系数为 0.90。视频记录了一次连续行走。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/t1anyufan/status/2137491374723526788",
+      "why": [
+        "The author reports one-shot code generation. Closed-loop walking establishes feedback at execution time but leaves the search process unspecified.",
+        "作者描述了一次生成的过程。闭环行走说明执行时使用反馈，无法据此推断策略搜索过程。"
+      ]
+    },
+    "size": "282 B"
+  },
+  {
+    "id": "roborchestra",
+    "category": "control",
+    "name": [
+      "Roborchestra",
+      "Roborchestra"
+    ],
+    "author": "Lixin Xu et al.",
+    "year": 2026,
+    "summary": [
+      "Contact checks in MuJoCo help repair a sequence of violin finger movements. The project reports no gaps over 100 ms after repair across 78 note changes.",
+      "团队用 MuJoCo 接触检测修改小提琴指法。作者报告，修订后的 78 次换音中没有出现超过 100 毫秒的中断。"
+    ],
+    "links": {
+      "Project": "https://davidlxu.github.io/roborchestra/",
+      "X": "https://x.com/davidxulixin/status/2134062825824038933"
+    },
+    "detail": [
+      "The agent revises movements over a phrase and checks that previous successes survive. Other parts of the system use reinforcement learning. The simulation evaluates contact timing and motion.",
+      "智能体在整段乐句上修改动作，并检查原来成功的部分是否保留。系统的其他部分也用到强化学习。仿真评测的是接触时序和运动。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://davidlxu.github.io/roborchestra/",
+      "why": [
+        "The relevant component revises executable finger movements after contact checks. This is a mixed system.",
+        "收录的是根据接触检查修改可执行指法的部分。整套系统包含多种方法。"
+      ]
+    }
+  },
+  {
+    "id": "agencode",
+    "category": "control",
+    "name": [
+      "AGenCode · Allegro Hand",
+      "AGenCode · Allegro 灵巧手"
+    ],
+    "author": "Zixuan Liu et al.",
+    "year": 2026,
+    "summary": [
+      "An agent tests finger controllers in simulation. The frozen policy adjusts 16 joint targets at 20 Hz using geometry, contact and object state.",
+      "智能体在仿真中测试手指控制器。冻结后的策略依据几何、接触与物体状态，以 20 Hz 调整 16 个关节目标。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.20951",
+      "Code": "https://github.com/Panda-Shawn/AGenCode/tree/65adc0951d15b13cf6f4c3e156bbbed5d1d75abd",
+      "Project": "https://agencodeweb.github.io/",
+      "Controller": "https://github.com/Panda-Shawn/AGenCode/blob/65adc0951d15b13cf6f4c3e156bbbed5d1d75abd/tasks/inhand_manipulation/policy/ctrl/zprimg.py",
+      "Parameters": "https://github.com/Panda-Shawn/AGenCode/blob/65adc0951d15b13cf6f4c3e156bbbed5d1d75abd/tasks/inhand_manipulation/policy/params.json",
+      "Evaluation": "https://github.com/Panda-Shawn/AGenCode/blob/65adc0951d15b13cf6f4c3e156bbbed5d1d75abd/tasks/inhand_manipulation/task/tools/eval_prim.py"
+    },
+    "detail": [
+      "The paper reports 94.36% over 4,096 held-out trials with four shapes. The code includes 128 held-out fixtures. The real LEAP hand uses a separate policy with a history of observations.",
+      "论文报告四种形状共 4,096 次留出试验，成功率为 94.36%。代码中有 128 个留出场景文件。真实 LEAP 手另用一套读取历史观测的策略。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/abs/2612.20951",
+      "why": [
+        "The agent can revise control logic and test it before freezing the policy.",
+        "智能体反复修改控制逻辑并测试，随后冻结策略。"
+      ]
+    }
+  },
+  {
+    "id": "pyrua-dex",
+    "category": "control",
+    "name": [
+      "PyRUA-Dex",
+      "PyRUA-Dex"
+    ],
+    "author": "Feixiang Ruan et al.",
+    "year": 2026,
+    "summary": [
+      "Programs assemble finger skills tested in simulation. The authors report physical success on 86 of 110 Sharpa Wave SE trials and 47 of 80 Wuji Hand 2 trials.",
+      "程序串联仿真中测试过的手指技能。作者报告真机试验中 Sharpa Wave SE 成功 86/110，舞肌 Wuji Hand 2 成功 47/80。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2611.33144",
+      "Project": "https://vme0522.github.io/PyRUA-Dex/"
+    },
+    "detail": [
+      "Agents test motion primitives in physics and combine them into longer sequences. The two hardware totals come from separate sets of attempts. The project page provides examples of the motions.",
+      "智能体在物理仿真中试验动作单元，并组合成长序列。两组真机数字对应不同的尝试集合。项目页展示了这些动作。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/abs/2611.33144",
+      "why": [
+        "The paper describes testing and revising motion primitives before composing them. The project site does not provide a complete runnable policy for each task.",
+        "论文描述了动作单元的试验、修改与组合过程。项目页未提供逐项完整可运行的控制程序。"
+      ]
+    }
+  },
+  {
+    "id": "grimodex",
+    "category": "control",
+    "name": [
+      "GrimoDex",
+      "GrimoDex"
+    ],
+    "author": "Wenhui Huang et al.",
+    "year": 2026,
+    "summary": [
+      "The agent revises Python controllers using simulation and touch. The authors report 80.3% on 26 Bench2Dex tasks across 12 configurations.",
+      "智能体利用仿真与触觉反馈修改 Python 控制器。作者报告在 12 种配置、26 个 Bench2Dex 任务上达到 80.3%。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.28344",
+      "Project": "https://oscarhuangwind.github.io/GrimoDex/"
+    },
+    "detail": [
+      "The controller can run on its own once frozen. A disagreement between intended and observed contact helps guide the next program revision. The aggregate covers the combinations studied in the paper.",
+      "策略冻结后可以独立运行。预期接触与实际接触的偏差用于指导下一轮代码改动。汇总结果限于论文实际测试的组合。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/abs/2612.28344",
+      "why": [
+        "The reported procedure uses execution feedback to change the controller before deployment.",
+        "论文中的流程用执行反馈在部署前修改控制程序。"
+      ]
+    }
+  },
+  {
+    "id": "yam-flip",
+    "category": "control",
+    "name": [
+      "Robocurve · bottle flip",
+      "Robocurve · 机械臂翻瓶"
+    ],
+    "author": "Robocurve",
+    "year": 2026,
+    "summary": [
+      "A YAM arm tries to flip a bottle onto its base. In one development run 135 throws ended upright, but only 134 qualified as flips.",
+      "YAM 机械臂尝试抛瓶翻转后直立落地。一次开发记录里有 135 次最终直立，只有 134 次算真正的翻瓶。"
+    ],
+    "links": {
+      "Run": "https://runs.robocurve.org/bottle-flip-2026-12-28/b2237a74/index.html",
+      "Benchmark": "https://robocurve.org/all-runs/?leaderboard=bottle-flip",
+      "X": "https://x.com/robocurve/status/2137661442371498180"
+    },
+    "detail": [
+      "The agent built a MuJoCo model and adjusted its throw using observations from a physical arm. A video review of 342 attempts excluded one bottle that slipped from the opening gripper. The counts describe the search itself. Performance of a frozen controller on new starts remains open.",
+      "智能体搭建 MuJoCo 模型，依据真实机械臂的结果调整投掷。342 次尝试的录像复核排除了一次开爪时滑落恰好直立的情况。这些次数描述搜索过程，未给出冻结程序在新开局上的成绩。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://runs.robocurve.org/bottle-flip-2026-12-28/b2237a74/index.html",
+      "why": [
+        "The run log records simulation, controller changes and feedback from physical throws.",
+        "试验日志保留了仿真、控制器修订与真机抛掷反馈。"
+      ]
     }
   }
 ]

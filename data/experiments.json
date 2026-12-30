@@ -219,13 +219,16 @@
         "LSY 无人机竞速"
       ],
       "detail": [
-        "Inside 70 cm, the drone sees the actual gate center. Updating ten waypoints raised finishes from 3 to 26 of 32 with the same frozen PPO pilot.",
-        "距离门不到 70 厘米时才能看到真实门心。底层 PPO 飞行策略保持冻结，只更新十个航点，32 场中的完赛数从 3 提高到 26。"
+        "Inside 70 cm, the drone sees the actual gate center. Updating ten waypoints raised finishes from 3 to 26 of 32 with the same frozen PPO pilot. In the separate racer.py test, gate and pole feedback raised finishes from 3 to 20 on 20 paired starts.",
+        "距离门不到 70 厘米时才能看到真实门心。冻结 PPO 飞控并修正十个航点，32 场中的完赛数从 3 提高到 26。另一个实验使用 racer.py，根据门位和杆位调整路线后，20 场配对试验中的完赛数从 3 提高到 20。"
       ],
       "guide": "extensions/drone/USAGE.md",
       "files": [
         "extensions/drone/racer.py",
-        "extensions/drone/simulate.py"
+        "extensions/drone/pilots.py",
+        "extensions/drone/simulate.py",
+        "extensions/drone/flights.csv",
+        "extensions/drone/crossings.csv"
       ]
     },
     {

@@ -96,6 +96,9 @@
       if(window.labCases.classic&&e.id==='walker')
         ref.unshift([local('','classic','env=walker&policy=feedback&start=141573682'),
           ['Test foot placement →','对比落脚方式 →'],'run']);
+      if(window.labCases['kori-locomotion']&&e.id==='drone')
+        ref.unshift([local('','kori-locomotion','control=drone&policy=live&seed=250000'),
+          ['Fly racer.py →','运行竞速飞控 →'],'run']);
       if(window.labCases['kori-locomotion']&&['swimmer','quad'].includes(e.id))
         ref.unshift([local('','kori-locomotion','control='+(e.id==='swimmer'?'swim':'kori-quad')),
           e.id==='quad'?['Test the restart →','测试恢复方式 →']:['Try steering →','测试转向 →'],'run']);

@@ -32,6 +32,7 @@ window.labCases = {
   codefield:['Code Field','三维代码场','NeRF Synthetic · Lego','496–29,879 B','codefield'],
   langid:['Language ID','语种识别','micro-langid','497 B','langid'],
   commands:['Speech commands','语音口令','Speech Commands','562 B','commands'],
+  emg:['EMG hand','肌电手势','micro-emg2pose','489 B JS','emg'],
   pybot:['PyBot','PyBot 对话','PyBot','Python','chat'],
   classic:['Classic control','经典控制','Gymnasium','MountainCar-v0','classic'],
   flow:['Flow control','流体控制','BEACON','Algorithms 8, 11–13','flow'],

@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='kori-locomotion'&&pool.scene==='drone')return row('LSY Level 2 · Crazyflow 0.4.0',
+    t('On the first 20 paired starts, racer.py finished 3 laps with Fixed and 20 with Update. Update finished 99 of 100 race starts and 32 of 32 standard starts. Chrome matched the native gate and stopping steps on all 152 published flights.',
+      '前 20 个配对起点中，固定路线完赛 3 次，修正路线完赛 20 次。修正版在 100 个竞速起点完赛 99 次，在 32 个标准起点全部完赛。Chrome 的过门和停止步数在全部 152 条公开记录上与原生复跑相同。'),
+    t('The browser runs the released Python pilot with a numerical port of the simulator. Another 112 Fixed flights use the same starts as Update and are marked separately. The frozen PPO experiment uses a different controller.',
+      '浏览器运行作者的 Python 飞控和移植后的数值模拟器。另外 112 次固定路线复跑与修正版使用相同起点，单独列出。冻结 PPO 实验使用另一套控制器。'),
+    'drone/README.md','drone/results.csv');
   if(id==='kori-locomotion'&&pool.scene==='kori-swim')return row('Swimmer-v5 · MuJoCo 4.2',
     t('Chrome ran three policies on 80 starts. Across all 240,000 decisions, native Python on the same observations differed by less than 4 × 10⁻¹⁵ per command. Episode returns agreed within 6 × 10⁻¹⁰.',
       'Chrome 用三个策略各跑了 80 个开局。在相同观测下，240,000 次决策与原生 Python 的单项动作差异小于 4 × 10⁻¹⁵，整局回报差异小于 6 × 10⁻¹⁰。'),
@@ -268,6 +274,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The check uses the author’s held-out text. For new text the program counts the matching character patterns on your device.',
       '核对使用作者留出的测试文本。输入新句子时，程序在你的设备上重新统计匹配的字符组合。'),
     'compact/README.md#language-id','compact/check_langid.py',t('Verification code','核验代码'));
+  if(id==='emg')return row('micro-emg2pose · 16 × 2 kHz',
+    t('On 283 Meta mini windows, Chrome matched all 56,600,000 angles from the original JavaScript bit for bit. Double-precision NumPy differed by at most 6.67 × 10⁻¹⁶ rad. Mean error was 12.55° versus 13.07° for holding the initial pose.',
+      'Meta mini 中 283 个窗口的 56,600,000 个角度均与原 JavaScript 逐位一致，与双精度 NumPy 的最大误差不超过 6.67 × 10⁻¹⁶ 弧度。平均误差为 12.55°，保持初始姿势为 13.07°。'),
+    t('All 30 recordings are validation data. The author reports 53,886 separate test windows. The 3D hand illustrates angles. Synthetic pulses test the program.',
+      '30 份记录都来自验证集。另行报告的 53,886 个测试窗口来自作者评测。三维手模型只示意关节角，合成方波只用于自检。'),
+    'emg/README.md','emg/proof.json');
   if(id==='commands')return row(t('Speech Commands · Test recordings','语音口令 · 测试录音'),
     t('Chrome matched NumPy on all 6,835 listed speech clips. With ten choices, 1,918 of 2,567 target words were correct (74.72%).',
       '清单中的 6,835 段语音，Chrome 与 NumPy 的预测全部一致。在十选一的测试里，2,567 条目标口令答对了 1,918 条（74.72%）。'),

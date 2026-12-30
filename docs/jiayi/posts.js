@@ -9,7 +9,8 @@ window.postLinks = {
     "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
     "X": "https://x.com/davidxulixin/status/2137312305897746728",
     "Weng’s quote": "https://x.com/Trinkle23897/status/2137314508846862567",
-    "One bit": "https://x.com/CmlCodes/status/2137641353094082644"
+    "One bit": "https://x.com/CmlCodes/status/2137641353094082644",
+    "Code post": "https://x.com/davidxulixin/status/2137320362614620582"
   },
   "mnist": {
     "154 B": "https://x.com/MilesCranmer/status/2137236204248764563",
@@ -43,7 +44,9 @@ window.postLinks = {
   "so101": {
     "X": "https://x.com/sharpricha65871/status/2137955092813005272",
     "Weng’s quote": "https://x.com/Trinkle23897/status/2137962565955371132",
-    "Code status": "https://x.com/sharpricha65871/status/2138000745651904853"
+    "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
+    "Recoveries": "https://x.com/sharpricha65871/status/2138035944112771482",
+    "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574"
   },
   "flow": {
     "X": "https://x.com/pg_dons/status/2056411691026354654",
@@ -92,7 +95,8 @@ window.postLinks = {
   "jepa-jiufeng": {
     "Code": "https://github.com/CoreSheep/code-to-jepa-without-nn",
     "X": "https://x.com/jiufeng0924/status/2137948968050975193",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+    "Release": "https://x.com/jiufeng0924/status/2137950356445556751"
   },
   "jepa-fivecpu": {
     "Code": "https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa",

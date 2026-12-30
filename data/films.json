@@ -1743,5 +1743,226 @@
       "kind": "x",
       "source": "https://x.com/YusenTheBot/status/2138102343233343809"
     }
+  ],
+  "cup137": [
+    {
+      "label": [
+        "Cup",
+        "水杯"
+      ],
+      "kind": "x",
+      "source": "https://x.com/DragonY_Y/status/2138116008275771816"
+    },
+    {
+      "label": [
+        "Apple",
+        "苹果"
+      ],
+      "kind": "x",
+      "source": "https://x.com/DragonY_Y/status/2138116586720625074"
+    }
+  ],
+  "g1-996": [
+    {
+      "label": [
+        "Walking and recovery",
+        "行走与恢复"
+      ],
+      "kind": "x",
+      "source": "https://x.com/jingze4042/status/2137995146826588307"
+    }
+  ],
+  "maskless": [
+    {
+      "label": [
+        "Video and masks",
+        "原图与掩码"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/ZemingL/Maskless/306994860edf42668151c2e1e3fcf6d4d14b67cc/demo/Maskless.mp4",
+      "source": "https://github.com/ZemingL/Maskless/blob/306994860edf42668151c2e1e3fcf6d4d14b67cc/demo/Maskless.mp4"
+    }
+  ],
+  "denoise761": [
+    {
+      "label": [
+        "Listen to the comparison",
+        "听降噪对比"
+      ],
+      "kind": "x",
+      "source": "https://x.com/futurelkc/status/2137605320801472631"
+    }
+  ],
+  "letters-track": [
+    {
+      "label": [
+        "Two-arm reach",
+        "双臂摆放"
+      ],
+      "kind": "x",
+      "source": "https://x.com/chingswy/status/2137859951288840542"
+    }
+  ],
+  "jepa5100": [
+    {
+      "label": [
+        "Five tasks",
+        "五项任务"
+      ],
+      "kind": "x",
+      "source": "https://x.com/mylanyuer/status/2138126863172247586"
+    }
+  ],
+  "piper3658": [
+    {
+      "label": [
+        "Earlier placement",
+        "已摆好的字母"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/LIHUA919/piper-heuristics/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/02-jepa-recovery.mp4",
+      "source": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/02-jepa-recovery.mp4"
+    },
+    {
+      "label": [
+        "Current target",
+        "当前目标"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/LIHUA919/piper-heuristics/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/02b-jepa-replan.mp4",
+      "source": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/02b-jepa-replan.mp4"
+    },
+    {
+      "label": [
+        "Letters",
+        "字母"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/LIHUA919/piper-heuristics/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/01-jepa-arrange.mp4",
+      "source": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/01-jepa-arrange.mp4"
+    },
+    {
+      "label": [
+        "Marker",
+        "白板笔"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/LIHUA919/piper-heuristics/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/03-marker-insert.mp4",
+      "source": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/03-marker-insert.mp4"
+    },
+    {
+      "label": [
+        "Earbud",
+        "耳机"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/LIHUA919/piper-heuristics/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/04-airpods-insert.mp4",
+      "source": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/04-airpods-insert.mp4"
+    },
+    {
+      "label": [
+        "Cube",
+        "魔方"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/LIHUA919/piper-heuristics/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/05-rubiks-turn.mp4",
+      "source": "https://github.com/LIHUA919/piper-heuristics/blob/ef6c4ae88a89514ee3686ba79dee8634691d3392/media/05-rubiks-turn.mp4"
+    }
+  ],
+  "letters1746": [
+    {
+      "label": [
+        "Stack · seed 3640001",
+        "堆叠 · 种子 3640001"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/KenWuqianghao/jepa-letters/6cfcd3618db84fabcf90656a986b2e806506cc4f/stack.mp4",
+      "source": "https://github.com/KenWuqianghao/jepa-letters/blob/6cfcd3618db84fabcf90656a986b2e806506cc4f/stack.mp4"
+    }
+  ],
+  "revo-pen": [
+    {
+      "label": [
+        "Ten minutes at 3×",
+        "十分钟 · 三倍速"
+      ],
+      "kind": "x",
+      "source": "https://x.com/davidxulixin/status/2128339866559852697"
+    },
+    {
+      "label": [
+        "Earlier trial",
+        "早期尝试"
+      ],
+      "kind": "x",
+      "source": "https://x.com/davidxulixin/status/2100234085470007645"
+    }
+  ],
+  "revo-agent": [
+    {
+      "kind": "video",
+      "label": [
+        "Pot · attempt 4",
+        "搬锅 · 第 4 次"
+      ],
+      "source": "https://github.com/DavidLXu/agenticdexterity-web/blob/7433869d044058cb20cb6dd42b400227fe0fa865/media/carry_dutch_oven.mp4",
+      "url": "https://raw.githubusercontent.com/DavidLXu/agenticdexterity-web/7433869d044058cb20cb6dd42b400227fe0fa865/media/carry_dutch_oven.mp4"
+    },
+    {
+      "kind": "video",
+      "label": [
+        "Carton · attempt 3",
+        "提纸盒 · 第 3 次"
+      ],
+      "source": "https://github.com/DavidLXu/agenticdexterity-web/blob/7433869d044058cb20cb6dd42b400227fe0fa865/media/lift_carton.mp4",
+      "url": "https://raw.githubusercontent.com/DavidLXu/agenticdexterity-web/7433869d044058cb20cb6dd42b400227fe0fa865/media/lift_carton.mp4"
+    },
+    {
+      "kind": "video",
+      "label": [
+        "Pen · attempt 4",
+        "插笔 · 第 4 次"
+      ],
+      "source": "https://github.com/DavidLXu/agenticdexterity-web/blob/7433869d044058cb20cb6dd42b400227fe0fa865/media/insert_pen.mp4",
+      "url": "https://raw.githubusercontent.com/DavidLXu/agenticdexterity-web/7433869d044058cb20cb6dd42b400227fe0fa865/media/insert_pen.mp4"
+    },
+    {
+      "kind": "video",
+      "label": [
+        "Blocks · attempt 5",
+        "叠积木 · 第 5 次"
+      ],
+      "source": "https://github.com/DavidLXu/agenticdexterity-web/blob/7433869d044058cb20cb6dd42b400227fe0fa865/media/stack_blocks.mp4",
+      "url": "https://raw.githubusercontent.com/DavidLXu/agenticdexterity-web/7433869d044058cb20cb6dd42b400227fe0fa865/media/stack_blocks.mp4"
+    },
+    {
+      "kind": "video",
+      "label": [
+        "Hammer · attempt 10",
+        "锤击 · 第 10 次"
+      ],
+      "source": "https://github.com/DavidLXu/agenticdexterity-web/blob/7433869d044058cb20cb6dd42b400227fe0fa865/media/hammer.mp4",
+      "url": "https://raw.githubusercontent.com/DavidLXu/agenticdexterity-web/7433869d044058cb20cb6dd42b400227fe0fa865/media/hammer.mp4"
+    }
+  ],
+  "biped282": [
+    {
+      "label": [
+        "Three surfaces",
+        "三段地形"
+      ],
+      "kind": "x",
+      "source": "https://x.com/t1anyufan/status/2137491374723526788"
+    }
+  ],
+  "yam-flip": [
+    {
+      "label": [
+        "Experiment",
+        "实验录像"
+      ],
+      "kind": "x",
+      "source": "https://x.com/robocurve/status/2137661442371498180"
+    }
   ]
 }

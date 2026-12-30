@@ -123,6 +123,7 @@ const icons={
   ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18',
   langid:'M2 5h12M8 2v3M5 8q3 6 8 7M12 5Q11 13 3 17M12 21l5-12 5 12M14 17h6',
   commands:'M3 10v4M7 6v12M12 2v20M17 5v14M21 9v6',
+  emg:'M2 13h4l2-6 3 11 3-8 2 3h5M8 3h8M8 21h8',
   pybot:'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h10M7 12h6',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   codefield:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M16.5 4.5l-9 5v10',
@@ -323,6 +324,7 @@ function choose(id,scroll=false,restore=null){
       '<option value="dot">'+tr('10 s · Flip one thumb bit','10 秒 · 拇指改一位')+'</option></select>'+svg('down')+'</label>':'')+
     (hand?.overlay||'')+
     (id==='agendex'||tabletop?.finish||sensor||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (pool?.scene==='drone'?'<button class="grasp-jump">'+tr('Gate 2','查看 2 号门')+'</button>':'')+
     (pool?.scene==='kori-quad'?'<button class="grasp-jump">'+tr('Go to fault','跳到干扰')+'</button>':'')+
     (id==='agendex'?'<button class="grasp-jump">'+tr('Inspect grip','查看抓握调整')+'</button>':'')+
     (walker?.pad||'')+
@@ -354,6 +356,8 @@ function choose(id,scroll=false,restore=null){
     cifar100:tr('Try forest #1 and mountain #0. Green marks the test label. Parameters shows how any five-bit choice changes a class score.','试试第 1 张森林和第 0 张山景。绿色表示测试标签。打开“参数”可检查任意五位选择怎样改变类分数。'),
     langid:tr('Edit the text to test another sentence. Select a language to see which substrings earned points.','输入自己的句子，点选一种语言查看哪些片段得分。'),
     commands:tr('Play a recording and compare the predicted word with its label. Try a mistake or open a 16 kHz mono PCM16 WAV. The file stays on this device.','播放录音，对比预测口令和真实标签。可以试试识别错误的样本，也可选择本地 16 kHz 单声道 PCM16 WAV，文件仅在本机处理。'),
+    emg:tr('Start with a synthetic pulse or open a local EMG recording. The decoder needs a known starting pose. Tap a joint to inspect its four weights on the illustrative hand.',
+      '从合成方波自检开始，或导入本地肌电记录。解码器需要已知的起始姿势。点击示意手模型上的关节，查看对应的四个权重。'),
     classic:tr('Keep a seed fixed to compare controllers. Each one reads live sensors as the simulation runs.','固定种子切换控制器，观察它们如何根据实时传感器读数做决定。'),
     mnist:tr('Each program reads one 28 × 28 image. Test all five on 10,000 digits, then step through a mistake. The bytes in key come from the selected program.','输入是 28 × 28 的灰度图，key 是程序自带的字节串。可在 1 万张测试图上运行五个程序，再挑一张错例逐行查看。'),
     tanks:tr('Only the lower tank has a recorded water level. The white line shows the reading. The orange ring predicts it from the pump history.','只有下水箱有水位记录。白线是传感器实测值，橙环是模型根据初始读数和水泵输入预测的水位。'),
@@ -416,7 +420,7 @@ function choose(id,scroll=false,restore=null){
   }
   buttons();
   const loading=document.createElement('div');loading.className='lab-loading';
-  loading.textContent=sensor||id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||id==='kori-locomotion'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
+  loading.textContent=pool?.scene==='drone'?tr('Loading Python and flight dynamics…','载入 Python 和飞行动力学…'):sensor||id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||id==='kori-locomotion'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
   view.append(loading);text(q('.watch span'),tr('Initializing','初始化'));
   function error(e){
     if(!alive||hasError)return;
@@ -617,7 +621,7 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=nero6');
+      const studio=pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=nero6');
       worker=new Worker(new URL('./worker.js?v=nero6',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
@@ -632,7 +636,7 @@ function choose(id,scroll=false,restore=null){
             // Some arms load visual meshes asynchronously. Keep the worker at
             // its initial pose until the stage can paint the first operation.
             if(stage.ready){
-              loading.textContent=tr('Loading robot meshes…','载入机械臂模型…');
+              loading.textContent=pool?.scene==='drone'?tr('Loading aircraft…','载入无人机…'):tr('Loading robot meshes…','载入机械臂模型…');
               view.append(loading);
               try{await stage.ready}finally{loading.remove()}
               if(!alive)return;
@@ -797,13 +801,13 @@ function choose(id,scroll=false,restore=null){
   if(pool){
     const picker=q('.pool-scene select'),seeds=q('.seed select');
     if(pool.scene==='reach')slider.value='0.25';
-    if(pool.scene==='kori-quad')q('.grasp-jump').onclick=()=>{
+    if(pool.scene==='kori-quad'||pool.scene==='drone')q('.grasp-jump').onclick=()=>{
       if(!ready||finishing)return;
       playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
     };
     const policy=q('.pool-policy select');
     function changePool(control,method){
-      const motion=control==='kori-quad'||control==='swim'&&['steer','blind','pulse'].includes(method);
+      const motion=control==='drone'||control==='kori-quad'||control==='swim'&&['steer','blind','pulse'].includes(method);
       const url=new URL(location.href),next=motion?'kori-locomotion':control==='backflip'?'backflip':['ant','gait'].includes(control)?'ant':'envpool';
       url.hash=next;
       if(control==='ant'||control==='double'||control==='backflip')url.searchParams.delete('control');

@@ -1,0 +1,45 @@
+.stage-head:has(.dm-scene){gap:8px;padding-inline:14px}
+.stage-head:has(.dm-scene) .elapsed{position:static;padding:0;background:none}
+.stage-head:has(.dm-scene) .dm-scene select{width:100px}
+.stage-head:has(.dm-scene) .seed select{box-sizing:border-box;width:78px}
+.dm-hud{position:absolute;inset:0;pointer-events:none;color:#eefff5;font:12px/1.25 var(--mono)}
+.dm-card,.dm-chart,.dm-cameras{position:absolute;background:#0b1922cf;border:1px solid #94b1b536;border-radius:8px}
+.dm-card{top:12px;left:13px;padding:9px 11px}
+.dm-marks{display:flex;gap:4px;align-items:center;margin-bottom:7px}
+.dm-marks i{font:500 11px/18px var(--mono);color:#b6c3c9;text-align:center;width:19px;border-radius:4px;background:#3e4d54}
+.dm-marks i.active{color:#ffbe8f;background:#644336;box-shadow:inset 0 0 0 1px #e7864e}
+.dm-marks i.passed{color:#beeecf;background:#23514a}
+.dm-card p{font:550 13px/1.25 var(--sans,system-ui);color:#f5fcfc;margin:0 0 3px;letter-spacing:-.012em}
+.dm-card small{font:500 11px/1.15 var(--sans,system-ui);color:#aed0d0;white-space:nowrap}
+.dm-card[data-finish=yes] p{color:#80efd5}
+.dm-card[data-finish=no] p{color:#ff996c}
+.dm-chart{top:12px;right:13px;width:122px;height:auto}
+.dm-cameras{bottom:15px;right:59px;padding:3px;display:flex;gap:1px;pointer-events:auto}
+.dm-cameras button{padding:5px 8px;font:500 12px/1.3 var(--sans,system-ui);color:#c9dadc;border-radius:5px}
+.dm-cameras button[aria-pressed=true]{background:#36515a;color:#f0ffff}
+@container stage (max-width:500px){
+  .stage-head:has(.dm-scene){padding-inline:9px;gap:7px}
+  .stage-head:has(.dm-scene) .elapsed{position:absolute;right:9px;top:57px;padding:4px 6px;border-radius:4px;background:#112027db}
+  .stage-head:has(.dm-scene) .seed{margin-left:auto}
+  .dm-card{top:9px;left:9px;padding:7px 8px}
+  .dm-card p{font-size:12px}
+  .dm-marks{margin-bottom:4px}
+  .dm-marks i{font-size:10px;line-height:16px;width:16px}
+  .dm-chart{width:92px;top:37px;right:9px}
+  .dm-cameras{bottom:12px;right:57px}
+  .dm-cameras button{font-size:11px;padding-inline:5px}
+}
+@container stage (max-width:440px){
+  .dm-cameras{bottom:54px;right:9px}
+  .stage:has(.dm-scene) .measure>span,.viewport:has(.dm-hud)~.measure>span{display:grid;gap:2px}
+}
+@container stage (max-width:349px){
+  .stage-head:has(.dm-scene) .seed{position:static;padding-inline:4px}
+  .stage-head:has(.dm-scene) .seed select{width:72px}
+  .stage-head:has(.dm-scene) .dm-scene select{width:87px}
+  .stage-head:has(.dm-scene){gap:4px;padding-inline:7px}
+  .dm-chart{width:75px}
+  .dm-card small{font-size:10px}
+  .dm-card p{font-size:11px}
+  .viewport:has(.dm-hud)~.grasp-jump{left:98px}
+}

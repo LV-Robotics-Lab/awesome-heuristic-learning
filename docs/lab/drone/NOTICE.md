@@ -1,0 +1,11 @@
+# LSY Drone Racing
+
+The browser runs the Python racing policy with a dedicated implementation of the Level 2 dynamics. The local source, numerical port, and models are credited below.
+
+- [Heuristic Learning Experiments, racer.py](https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/drone/racer.py) by the Heuristic Learning Experiments contributors. The 8,953-byte file is preserved as [racer.py.txt](racer.py.txt). Its [MIT license](LICENSE-Policy.txt) also covers the published flight records used by the validation scripts.
+- [LSY Drone Racing](https://github.com/learnsyslab/lsy_drone_racing/tree/b68b703351f7c964197a1bf8e2d871dc7079674e) by Learning Systems and Robotics Lab. Course dimensions, task logic, sensor rules and native resets follow [Level 2](https://github.com/learnsyslab/lsy_drone_racing/blob/b68b703351f7c964197a1bf8e2d871dc7079674e/config/level2.toml). [MIT license](LICENSE-LSY.txt).
+- [Crazyflow 0.4.0](https://github.com/learnsyslab/crazyflow/tree/c95f69bc54f830e859fee4ac5734bf571acd81f3), Martin Schuck and contributors. Rotor response, first-principles rigid-body dynamics and the Mellinger attitude loop are adapted for this vehicle. [MIT license](LICENSE-Crazyflow.txt).
+- The [cf21B_500 model](https://github.com/learnsyslab/crazyflow/blob/c95f69bc54f830e859fee4ac5734bf571acd81f3/crazyflow/drones/cf21B_500.xml) uses ten [visual meshes](https://github.com/learnsyslab/crazyflow/tree/c95f69bc54f830e859fee4ac5734bf571acd81f3/crazyflow/drones/assets/cf21B) from that release. The mesh packer retains the original triangles and vertex coordinates. The viewer rebuilds normals, animates rotor phase from simulated speed and uses custom materials, floor, light, marker graphics and cameras. The collision shape is a separate 14 × 14 × 4 cm oriented box, visible in orange on impact.
+- The reset keys drive a JavaScript implementation of the partitionable Threefry2x32 sampler used by JAX 0.12.2. The inverse error function uses the polynomial approximation by Mike Giles, [Approximating the erfinv function](https://people.maths.ox.ac.uk/gilesm/files/gems_erfinv.pdf). No random sample arrays, controls, flight paths or outcomes are inputs to the viewer.
+
+[Reproduction and validation](../../../tools/drone/README.md)
