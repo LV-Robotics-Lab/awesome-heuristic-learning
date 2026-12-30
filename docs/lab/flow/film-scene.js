@@ -129,7 +129,8 @@ export function drawFilm(canvas,controller,signal){
         line(X-3,end+4*sign,X,end,color,1.8);
         line(X+3,end+4*sign,X,end,color,1.8);
       }
-      const rad=Math.min(10,h*.082,(spacing*scale-5)/2),cy=Y+length*.65;
+      const rad=Math.min(10,Math.max(6,h*.082),(spacing*scale-5)/2);
+      const cy=Math.min(h-rad-1,Y+length*.65);
       circle(X,cy,rad+1,'#18221f');
       circle(X,cy,rad,picked?'#ff9866':'#3b4643');
       ctx.font='600 '+Math.max(9,Math.min(13,rad*1.32))+'px system-ui';

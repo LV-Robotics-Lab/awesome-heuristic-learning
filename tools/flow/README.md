@@ -83,7 +83,10 @@ In a second terminal, run the numerical comparison and the interaction tests.
 ```sh
 node tools/flow/check.mjs http://127.0.0.1:4214/
 node tools/flow/gallery.mjs http://127.0.0.1:4214/
+node tools/flow/viewport.mjs http://127.0.0.1:4214/
 ```
+
+The [layout check](viewport.mjs) measures the gap between the dye scale and the two sets of readings. It also checks short landscape windows in both languages across all four tasks. The action counter and playback controls stay outside the drawings.
 
 For the full interval comparison, run these commands with the same environment and server.
 

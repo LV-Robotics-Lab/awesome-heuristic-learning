@@ -2,7 +2,7 @@ import {lines as mixLines} from './engine.js';
 import {drawControl} from './scenes.js';
 import {experiment,detail} from './panels.js';
 import {filmPanel,filmStage,attachFilm} from './film-panel.js';
-import {drawFilm} from './film-scene.js';
+import {drawFilm} from './film-scene.js?v=short';
 import {tank,scale} from './render.js';
 
 const mixPaper='https://arxiv.org/html/2607.11565v1#alg13';
