@@ -5,7 +5,7 @@ const gap=32, margin=43, span=gap*18, size=span+2*margin;
 const xy=i=>[margin+(i%19)*gap,margin+Math.floor(i/19)*gap];
 export function goBoard(canvas,signal,move,preview,tr,viewOnly=false){
   const g=canvas.getContext('2d');
-  let base, state, human=1, active=false, hover=-1, pending=-1, focus=180, hint=-1, key=false;
+  let base, state, human=1, active=false, hover=-1, pending=-1, focus=180, hint=-1, hintSide, proposed=null, key=false;
   const desc=viewOnly?tr('Self-play board','自弈棋盘'):tr('Go board. Use arrow keys and Enter to play.','围棋盘，方向键选点，回车落子。');
   let dpr=0;
   function surface(){
@@ -71,10 +71,11 @@ export function goBoard(canvas,signal,move,preview,tr,viewOnly=false){
         g.strokeStyle=state.board[last]===1?'#ff8a56':'#db3902';g.lineWidth=3.2;
         circle(x,y,6);g.stroke();
       }
-      if(hint>=0&&hint<pass){
-        const [x,y]=xy(hint);
-        circle(x,y,17);g.strokeStyle='#047061';g.lineWidth=4;g.stroke();
-        if(!state.board[hint])stone(hint,3-human,.46);
+      const p=hint>=0?hint:proposed?.choice;
+      if(p>=0&&p<pass){
+        const [x,y]=xy(p);
+        if(!state.board[p])stone(p,hint>=0?hintSide:proposed.side,.46);
+        circle(x,y,17);g.strokeStyle=hint>=0?'#047061':'#b83c09';g.lineWidth=4;g.stroke();
       }else if(active){
         const cur=key?focus:pending>=0?pending:hover;
         if(cur>=0&&state.legal[cur])stone(cur,human,.55);
@@ -84,7 +85,11 @@ export function goBoard(canvas,signal,move,preview,tr,viewOnly=false){
         }
       }
     }
-    canvas.ariaLabel=desc+(key&&state?' '+vertex(focus)+' '+(state.board[focus]===1?tr('Black','黑'):state.board[focus]===2?tr('White','白'):tr('empty','空')):'');
+    canvas.dataset.ply=String(state?.ply??0);
+    canvas.dataset.last=state?.moves.length?vertex(state.moves.at(-1)):'';
+    canvas.dataset.proposed=proposed?vertex(proposed.choice):'';
+    canvas.ariaLabel=desc+(state?.ply?' · '+state.ply+' · '+canvas.dataset.last:'')+
+      (proposed?tr(' · Proposed ',' · 待落子 ')+canvas.dataset.proposed:'')+(key&&state?' '+vertex(focus)+' '+(state.board[focus]===1?tr('Black','黑'):state.board[focus]===2?tr('White','白'):tr('empty','空')):'');
     canvas.style.cursor=active&&state?.legal[hover]?'pointer':'default';
   }
   const resize=()=>{surface();draw()};
@@ -129,13 +134,15 @@ export function goBoard(canvas,signal,move,preview,tr,viewOnly=false){
   };
   resize();
   return {
-    sync(s,side,canMove){
+    sync(s,side,canMove,proposal=null){
+      if(state!==s||proposed!==proposal)hint=-1;
+      proposed=proposal;
       if(s?.ply===0||s?.ply===1&&side===2)focus=180;
       state=s;human=side;active=canMove;
       if(!active){pending=-1;hover=-1;hint=-1}
       draw();
     },
-    hint(i){hint=i;draw()},
+    hint(i,side){hint=i;hintSide=side;draw()},
     cancel
   };
 }

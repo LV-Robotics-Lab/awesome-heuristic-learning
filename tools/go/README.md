@@ -15,6 +15,14 @@ Win counts are from the [author’s 512 games per pairing](https://github.com/Tr
 
 [Four complete seed-1 games](selfplay.csv) were exported as SGF from the page. A separate native player received only the seed, color to move and genmove requests. All 1,513 moves and all four final scores matched. In self-play the 6.2 starter has a JavaScript trace so you can inspect a move one line at a time. All other games execute the compiled C++ player.
 
+## Inspect a decision
+
+[Start with an empty board](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-start&move=0&calls=1#go) and choose **Search only**. The outlined stone shows the chosen point on the position that was searched. Click **Play** with the proposed coordinate to commit that same result. In a live match, enable **Pause before the reply**. With the 6.2 starter in self-play, step through the JavaScript calculation instead.
+
+**Engine calls** lists the actual calls made by the worker for that move. A C++ search runs as one WebAssembly call. The verifier also shows its requests and comparisons. A recorded reply or a human move clears the previous candidate ranking. **One move** and **Play to end** apply complete moves without pausing for each proposal.
+
+Run `HP_BROWSER=chrome node tools/go/trace.mjs http://127.0.0.1:4198/` to check board positions, decision colors, calls and search results through the page.
+
 ## Verify a published game
 
 Open [6.3 final against Pachi, game 1](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-selected&rival=pachi&game=1#go-check). Select an opponent and a game from 1 to 512. Game 1 corresponds to ID 0 in the comparison tables. Changing the version, opponent or game starts from an empty board. Playing a game of your own uses separate state.

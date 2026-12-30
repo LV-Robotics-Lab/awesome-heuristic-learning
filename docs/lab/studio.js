@@ -1,3 +1,4 @@
+import {tables} from './tables.js?v=pair';
 import {copulaStage} from './copula/stage.js';
 import {paintWuji,wujiLighting} from './wuji/paint.js';
 import * as T from './vendor/three.module.min.js';
@@ -42,6 +43,9 @@ function shapeOf(o,meshes,id,scene){
     case 3:
       geo=new T.CapsuleGeometry(r,2*h,10,24).rotateX(PI/2);
       mat=finish(id==='ant'?(o.i%2?0xf75b22:0xe2e0da):[0xd2d4d6,0xd2d4d6,0xff6226][o.i%3]);break;
+    case 4:
+      geo=new T.SphereGeometry(1,64,40).rotateX(PI/2).scale(r,h,d);
+      mat=finish(silver);break;
     case 5:
       geo=new T.CylinderGeometry(r,r,h*2,48).rotateX(PI/2);
       mat=finish(id==='ball'?0x3261d0:vermilion,.08,.35);break;
@@ -51,7 +55,7 @@ function shapeOf(o,meshes,id,scene){
   }
   const obj=new T.Mesh(geo,mat);
   if(id==='wuji')paintWuji(obj,o);
-  if(id==='fivedemos'||id==='jepa-jiufeng'){
+  if(tables[id]&&!tables[id].custom){
     mat.color.setRGB(o.color[0],o.color[1],o.color[2],T.SRGBColorSpace);
     mat.metalness=.05;mat.roughness=.68;
     obj.castShadow=!!o.body&&o.body!=='world'&&!o.body.startsWith('goal');obj.receiveShadow=true;
@@ -104,7 +108,7 @@ export function studio(view,id,initial){
     if(id==='ant')followFloor=([x,y])=>grid.position.set(20*Math.round(x/20),20*Math.round(y/20),-.002);
     scene.fog=new T.FogExp2(0x1a1d1c,.093);
   }
-  if(id==='fivedemos'||id==='jepa-jiufeng'){
+  if(tables[id]&&!tables[id].custom){
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
     const key=new T.DirectionalLight(0xfffaee,1.75);
     key.position.set(-.25,-.36,.89);key.castShadow=true;

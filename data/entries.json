@@ -413,6 +413,40 @@
     }
   },
   {
+    "id": "kori",
+    "category": "essays",
+    "name": [
+      "What Heuristic Learning Leaves Behind",
+      "启发式学习留下了什么"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "Can a hand feel a slippery pen before contact? Changing the friction of the entire hand gave away the answer when two fingers touched.",
+      "手还没碰到笔，怎么就知道笔有多滑？改变整只手的摩擦时，两根手指互相碰一下就泄露了答案。"
+    ],
+    "detail": [
+      "The authors isolated the contact between fingers and pen, then subtracted the motion of an empty grasp. With higher friction the revised program kept the pen spinning for a minute in 23 of 128 trials, up from zero. Other studies change actuator delay, drone gates and user preferences to test what a program can recover from experience.",
+      "只改变手指与笔之间的摩擦后，作者用空抓动作作参照提取接触信号。高摩擦下持续转满一分钟的次数由 0 提高到 23/128。其他实验改变执行延迟、无人机门的位置和用户偏好，检验程序能从经验中保留什么。"
+    ],
+    "links": {
+      "Essay": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/README.md",
+      "中文": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/README.zh-CN.md",
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments",
+      "Experiments": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md",
+      "Data": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/DATA.md",
+      "X": "https://x.com/ShuaizhiC54843/status/2138191238205780321"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The authors study how human and agent revisions use traces and counterexamples. Some panels test a fixed program or analyze saved measurements.",
+        "作者研究人和智能体如何利用轨迹和反例修改程序。部分实验只对固定程序或保存的测量值作比较。"
+      ],
+      "source": "https://x.com/ShuaizhiC54843/status/2138211236999512437"
+    }
+  },
+  {
     "id": "go",
     "category": "games",
     "name": [
@@ -1465,6 +1499,40 @@
     "topic": "solved-jepa"
   },
   {
+    "id": "jepa1593",
+    "category": "control",
+    "name": [
+      "JEPA RGB",
+      "JEPA RGB"
+    ],
+    "author": "YQ · jiayaoqijia",
+    "year": 2026,
+    "summary": [
+      "One RGB controller recognizes the task and commands both arms. A third look lets it find a letter that moved after placement.",
+      "同一套策略从 RGB 图像判断任务并控制双臂。第三次观察能发现放好后又被推走的字母。"
+    ],
+    "detail": [
+      "The release passed all 2,100 fresh starts in Brian’s simulator, including 1,350 with shifted layouts. The author separately replayed 1,880 earlier recovery trials. The file occupies 1,593 bytes as released and 1,837 in the upstream checker’s format.",
+      "作者在 Brian 的模拟器中报告 2,100 个新开局全部通过，其中 1,350 个开局有位置变化。另有 1,880 次历史恢复实验，单独统计。发布文件为 1,593 字节，按原评测器的格式计算为 1,837 字节。"
+    ],
+    "links": {
+      "Code": "https://github.com/jiayaoqijia/jepa-rgb",
+      "Policy": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/controller.py",
+      "Protocol": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/docs/protocol.md",
+      "X": "https://x.com/yq_acc/status/2138245333553676494"
+    },
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "Two missed recoveries led to an extra scan. The new controller was tested on historical failures and a fresh set of layouts.",
+        "两次恢复失败促使作者增加一次扫描，再用历史失败样本和新开局检验改动。"
+      ],
+      "source": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/README.md#what-changed-during-development"
+    },
+    "size": "1,593 B",
+    "topic": "solved-jepa"
+  },
+  {
     "id": "jepa4948",
     "category": "control",
     "name": [
@@ -1729,6 +1797,76 @@
       ],
       "source": "https://x.com/ZenghaoTang/status/2137949095679443322"
     },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "demoparty",
+    "category": "control",
+    "name": [
+      "DemoParty · Two YAM arms",
+      "DemoParty · YAM 双臂"
+    ],
+    "author": "cheng-haha · @z_code68632",
+    "year": 2026,
+    "summary": [
+      "An overhead camera and 14 joint readings guide two arms through four tasks. Drag an object in the author’s demo to interrupt a grasp.",
+      "俯视相机与 14 个关节读数引导双臂完成四项任务。在作者的演示里可以拖动物体干扰抓取。"
+    ],
+    "detail": [
+      "The task name and control step accompany the observations. The program emits 14 targets. In MuJoCo the authors report 1,172 of 1,200 successes across randomized starts, two drags and changed geometry. The two-drag and initial-position trials share starts. The size counts policy.py in full.",
+      "策略还接收任务名和控制步编号，输出 14 个电机目标值。作者在随机开局、两次拖动和几何变化三组 MuJoCo 实验中共报告 1,172/1,200 次成功。前两组共用起点。字节数按完整 policy.py 文件计算。"
+    ],
+    "links": {
+      "Code": "https://github.com/cheng-haha/DemoParty",
+      "Demo": "https://cheng-haha.github.io/DemoParty/#play",
+      "Policy": "https://github.com/cheng-haha/DemoParty/blob/1d80b1c23427e8443a91773499082eaf0ce0288f/policy.py",
+      "Evaluator": "https://github.com/cheng-haha/DemoParty/blob/1d80b1c23427e8443a91773499082eaf0ce0288f/judge.py",
+      "X": "https://x.com/z_code68632/status/2138270706257584404"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The authors call this heuristic learning. The controller reads pixels and encoders. The separate judge reads contact and pose.",
+        "作者称该工作为启发式学习。策略读取像素和编码器，独立评测器读取接触和位姿。"
+      ],
+      "source": "https://x.com/z_code68632/status/2138270706257584404"
+    },
+    "size": "26,071 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "kori-five",
+    "category": "control",
+    "name": [
+      "11M-ACT · Two pushes",
+      "11M-ACT · 两次推移"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "Push the J twice. On 24 paired starts, the arms restored the word 24 times with pose updates and zero times by replaying the clean commands.",
+      "把 J 推走两次。在相同的 24 个开局上，重读位姿能恢复全部 24 次，照搬无干扰时的指令则一次也没恢复。"
+    ],
+    "detail": [
+      "At 20 Hz the program receives the task, model, control targets and poses, then returns 16 joint targets. The authors report 300/300 for each of five conditions. The separate 11M-ACT stress test shifts different objects at different times. Cube turns drop from 80/80 to 10/80 under strong disturbances.",
+      "策略读取任务、模型、当前控制目标和物体及夹爪位姿，以 20 Hz 输出 16 个关节目标值。作者报告五种条件各 300/300。另一套 11M-ACT 压力测试会改变受力物体和时机，魔方转面在强扰动下从 80/80 降至 10/80。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/five/controller.py",
+      "Readable": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/five/readable.py",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/five/USAGE.md",
+      "Pairs": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/five/replay.jsonl",
+      "X": "https://x.com/ShuaizhiC54843/status/2138211236999512437"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The authors compare a fixed command tape with feedback on matched perturbations. The byte count includes inverse kinematics and excludes MuJoCo.",
+        "作者在同样的扰动下对比固定指令与反馈控制。字节数包含逆运动学，仿真器另计。"
+      ],
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/five/USAGE.md"
+    },
+    "size": "5,035 B",
     "topic": "solved-jepa"
   },
   {

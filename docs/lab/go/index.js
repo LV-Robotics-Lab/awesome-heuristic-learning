@@ -23,6 +23,12 @@ const css=`
 }
 `;
 
+// step() computes the weights and evaluates the pass conditions in one
+// generator resume. The next event reads that stored flag. Keep the two
+// statements aligned with the actual area() call without editing the engine.
+const traceLines=lines.slice();
+traceLines[7]+='  # also evaluate pass conditions';
+traceLines[8]='stop = decision.stop';
 function render(canvas,s,tr){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(w<120||h<100)return;
@@ -101,7 +107,7 @@ function render(canvas,s,tr){
     label(s.result.score,sideX,sy+79,color,'left',17);
     return;
   }
-  label(tr('Top weights','落点权重'),sideX,sy+7,pale);
+  label((s.played?tr('Move ','第 ')+s.moves.length+tr(' weights',' 手权重'):tr('Top weights','落点权重')),sideX,sy+7,pale);
   const topMoves=s.rank.slice().sort((a,b)=>s.counts[b]-s.counts[a]).slice(0,Math.min(4,Math.max(0,Math.floor((size+top-sy-16)/24))));
   if(!topMoves.length)label('…',sideX,sy+34,dim);
   for(let i=0;i<topMoves.length;i++){
@@ -169,6 +175,9 @@ export async function load({view,zh,signal,restart,seekTo}) {
   function draw(){
     if(s.revision===revision)return;
     revision=s.revision;
+    canvas.dataset.ply=String(s.moves.length);
+    canvas.dataset.last=s.moves.length?vertex(s.moves.at(-1)):'';
+    canvas.dataset.proposed=!s.played&&s.choice!=null?vertex(s.choice):'';
     canvas.setAttribute('aria-label',tr('Go game','围棋自弈')+' · '+s.moves.length+' · '+(s.result?.score||s.moves.slice(-4).map(named).join(' ')));
     for(const b of root.querySelectorAll('[data-seed]'))b.setAttribute('aria-pressed',String(s.seed===Number(b.dataset.seed)));
     finish.disabled=!!s.result;
@@ -179,11 +188,13 @@ export async function load({view,zh,signal,restart,seekTo}) {
   const observer=new ResizeObserver(()=>{revision=-1;draw()});
   observer.observe(canvas);draw();
   return {
-    lines,raw,source,dt:.27,draw,reset,
-    get decision(){return s.decision},
+    lines:traceLines,raw,source,dt:.27,draw,reset,
+    // During the first seven lines of a new turn only the prior turn has
+    // scores. Hide them until the current position has been evaluated.
+    get decision(){return s.decision?.move===s.moves.length+(s.played?0:1)?s.decision:null},
     seek(move){
       if(move==='end'){toEnd();return}
-      if(!Number.isInteger(move)||move<1||move>limit)return;
+      if(!Number.isInteger(move)||move<0||move>limit)return;
       reset();
       seekTo(()=>s.moves.length===move&&s.passes!==2);
     },

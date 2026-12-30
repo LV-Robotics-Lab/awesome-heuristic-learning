@@ -6,6 +6,8 @@ window.labCases = {
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
   g1walk:['G1 walking','G1 行走','Unitree G1','816 B','physics'],
   agendex:['Mug grasp','灵巧抓杯','XHand · xArm7','A077','physics'],
+  jepa2265:['PiPER','PiPER','Brian · RGB','2,265 B','physics'],
+  jepa1593:['PiPER','PiPER','JEPA RGB','1,593 B','physics'],
   'jepa-jiufeng':['PiPER','PiPER','Trinkle · INTACT','3,767 B','physics'],
   'jepa-copula':['PiPER','桌面操作','Copula Lab','5,081 B','physics'],
   fivedemos:['Tabletop','桌面操作','MuJoCo','4,796 B','physics'],

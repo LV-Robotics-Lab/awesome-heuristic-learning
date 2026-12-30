@@ -1,8 +1,9 @@
+import {tables} from './tables.js?v=pair';
 import {Runner} from './runner.js?v=paths';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){
-  const table=id==='fivedemos'||id==='jepa-copula';
+  const table=tables[id]?.physics==='mj42';
   const [{default:init},r]=await Promise.all([
     table?import('./vendor/mj42/init.js'):import('./vendor/mujoco.js'),
     fetch(new URL(table?'./vendor/mj42/mujoco.bin':'./vendor/mujoco.bin',import.meta.url))
@@ -54,8 +55,8 @@ function frame(extra={}){
 }
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
-  const mod=await import('./'+(pool?'envpool':id==='jepa-jiufeng'?'jepalive':id==='jepa-copula'?'copula':id)+'/index.js?v=states');
-  mj=id==='jepa-jiufeng'||id==='wuji'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
+  const mod=await import('./'+(pool?'envpool':tables[id]?.dir||id)+'/index.js?v=states');
+  mj=(tables[id]&&!tables[id].physics)||id==='wuji'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
   runner=new Runner(task);

@@ -81,7 +81,7 @@ CAPTIONS = {
     'mnist': ('5 classifiers', '5 个分类器'),
     'tanks': ('80 B of weights', '80 B 参数'),
 }
-RUNNABLE = {'jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'algorithms':'Paper','essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code', 'weights':'Project'}
 SHORT = {
@@ -191,7 +191,7 @@ def render(entries,media,results,lang,related,bibtex):
     def t(en,cn):
         return (en,cn)[lang]
     site = SITE + ('?lang=zh' if lang else '')
-    nav = [link(t('Explore the gallery','打开演示页'),site), link('BibTeX',t('#citation','#引用')),
+    nav = [link(t('Explore the gallery','打开演示页'),site),
            link(t('Read the essay','英文解读'),SITE+'essay/'),
            link(t('Jiayi Weng’s experiments','Jiayi Weng 的实验索引'),SITE+'jiayi/'+('?lang=zh' if lang else '')),
            link(t('Reproduction notes','复现说明'),'REPRODUCTIONS.md'),
@@ -203,7 +203,8 @@ def render(entries,media,results,lang,related,bibtex):
     toc.append(link(t('Contributing','参与贡献'),t('#contributing','#参与贡献')))
     by_id = {e['id']:e for e in entries}
     parts = [
-        '# <img alt="" src="docs/assets/mark.svg" width="32" align="absmiddle"> Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)',
+        '# <img alt="" src="docs/assets/mark.svg" width="32" align="absmiddle"> Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ' +
+        link('![BibTeX](.github/bibtex.svg)', t('#citation','#引用')),
         t('Explore how code can replace neural networks. Browse the research, run the programs and see how they were discovered.',
           '探索如何用代码替代神经网络。这里收录可运行的程序、相关实验和自动发现这些程序的方法。'),
         '**'+' · '.join(nav)+'**',

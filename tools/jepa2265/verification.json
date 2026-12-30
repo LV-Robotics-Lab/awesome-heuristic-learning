@@ -1,0 +1,2814 @@
+{
+  "summary": {
+    "cases": 17,
+    "runs": 34,
+    "matched": {
+      "verdict": 34,
+      "images": 34,
+      "duration": 15
+    },
+    "max_delta_steps": 4,
+    "total_steps": 322360,
+    "total_images": 234
+  },
+  "trials": [
+    {
+      "case": 84,
+      "task": "jepa",
+      "revision": "brian",
+      "seed": "7203457379817348096",
+      "browser": {
+        "success": true,
+        "frames": [
+          3,
+          4,
+          4
+        ],
+        "steps": 9188,
+        "seconds": 18.376,
+        "stable": true,
+        "mm": 1.4683425517785007,
+        "deg": 0.40200925503453694,
+        "shifts": 0,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.2739180336565975,
+        "frames": [
+          3,
+          4,
+          4
+        ],
+        "mm": 1.4238838831423348,
+        "seconds": 18.38,
+        "shifts": 0,
+        "stable": true,
+        "steps": 9190,
+        "success": true
+      },
+      "delta_steps": -2,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist0",
+          412
+        ],
+        [
+          "wrist0",
+          512
+        ],
+        [
+          "wrist1",
+          2489
+        ],
+        [
+          "wrist1",
+          2589
+        ],
+        [
+          "wrist0",
+          4464
+        ],
+        [
+          "wrist0",
+          4564
+        ],
+        [
+          "wrist1",
+          6491
+        ],
+        [
+          "wrist1",
+          6591
+        ],
+        [
+          "head",
+          8188
+        ],
+        [
+          "head",
+          8288
+        ]
+      ],
+      "call_paths": 34,
+      "operations": {
+        "action": 9188,
+        "ctrl": 9188,
+        "step": 9188,
+        "sample": 918,
+        "request": 11,
+        "see": 11,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 84,
+      "task": "jepa",
+      "revision": "release",
+      "seed": "7203457379817348096",
+      "browser": {
+        "success": true,
+        "frames": [
+          3,
+          2,
+          2
+        ],
+        "steps": 11969,
+        "seconds": 23.938,
+        "stable": true,
+        "mm": 1.3911921910972884,
+        "deg": 0.27001144546174954,
+        "shifts": 0,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.4832415825739474,
+        "frames": [
+          3,
+          2,
+          2
+        ],
+        "mm": 1.4622823275954624,
+        "seconds": 23.936,
+        "shifts": 0,
+        "stable": true,
+        "steps": 11968,
+        "success": true
+      },
+      "delta_steps": 1,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist0",
+          701
+        ],
+        [
+          "wrist0",
+          3222
+        ],
+        [
+          "wrist1",
+          6296
+        ],
+        [
+          "wrist1",
+          8800
+        ],
+        [
+          "head",
+          11039
+        ],
+        [
+          "head",
+          11504
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 7,
+        "see": 7,
+        "action": 11969,
+        "ctrl": 11969,
+        "step": 11969,
+        "sample": 1196,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 13,
+      "task": "jepa",
+      "revision": "brian",
+      "seed": "7275503227349502515",
+      "browser": {
+        "success": true,
+        "frames": [
+          3,
+          6,
+          6
+        ],
+        "steps": 13248,
+        "seconds": 26.496,
+        "stable": true,
+        "mm": 1.3739886533350485,
+        "deg": 0.2307069958149658,
+        "shifts": 0,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.1759111065168349,
+        "frames": [
+          3,
+          6,
+          6
+        ],
+        "mm": 1.416124638816437,
+        "seconds": 26.502,
+        "shifts": 0,
+        "stable": true,
+        "steps": 13251,
+        "success": true
+      },
+      "delta_steps": -3,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist0",
+          393
+        ],
+        [
+          "wrist0",
+          493
+        ],
+        [
+          "wrist1",
+          2283
+        ],
+        [
+          "wrist1",
+          2383
+        ],
+        [
+          "wrist1",
+          4287
+        ],
+        [
+          "wrist1",
+          4387
+        ],
+        [
+          "wrist1",
+          6250
+        ],
+        [
+          "wrist1",
+          6350
+        ],
+        [
+          "wrist0",
+          8154
+        ],
+        [
+          "wrist0",
+          8254
+        ],
+        [
+          "wrist0",
+          10118
+        ],
+        [
+          "wrist0",
+          10218
+        ],
+        [
+          "head",
+          12248
+        ],
+        [
+          "head",
+          12348
+        ]
+      ],
+      "call_paths": 34,
+      "operations": {
+        "action": 13248,
+        "ctrl": 13248,
+        "step": 13248,
+        "sample": 1324,
+        "request": 15,
+        "see": 15,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 13,
+      "task": "jepa",
+      "revision": "release",
+      "seed": "7275503227349502515",
+      "browser": {
+        "success": true,
+        "frames": [
+          3,
+          2,
+          2
+        ],
+        "steps": 11856,
+        "seconds": 23.712,
+        "stable": true,
+        "mm": 2.3262371902492878,
+        "deg": 0.983772061770919,
+        "shifts": 0,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.4961708014222887,
+        "frames": [
+          3,
+          2,
+          2
+        ],
+        "mm": 2.301184952040785,
+        "seconds": 23.72,
+        "shifts": 0,
+        "stable": true,
+        "steps": 11860,
+        "success": true
+      },
+      "delta_steps": -4,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          637
+        ],
+        [
+          "wrist0",
+          3191
+        ],
+        [
+          "wrist1",
+          6159
+        ],
+        [
+          "wrist0",
+          8620
+        ],
+        [
+          "head",
+          10926
+        ],
+        [
+          "head",
+          11391
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 7,
+        "see": 7,
+        "action": 11856,
+        "ctrl": 11856,
+        "step": 11856,
+        "sample": 1185,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 0,
+      "task": "cube_turn",
+      "revision": "brian",
+      "seed": "2393647778024101785",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          0
+        ],
+        "steps": 7562,
+        "seconds": 15.124,
+        "stable": true,
+        "bimanual": true,
+        "turn": 90.00000002121418,
+        "turn_z": 156.94216116802934,
+        "z": 28.49787292711232,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "bimanual": true,
+        "frames": [
+          1,
+          1,
+          0
+        ],
+        "seconds": 15.124,
+        "stable": true,
+        "steps": 7562,
+        "success": true,
+        "turn": 90.00000002923335,
+        "turn_z": 156.93000029625688,
+        "z": 28.49787292711229
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist0",
+          407
+        ]
+      ],
+      "call_paths": 35,
+      "operations": {
+        "action": 7562,
+        "ctrl": 7562,
+        "step": 7562,
+        "sample": 756,
+        "request": 2,
+        "see": 2,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 0,
+      "task": "cube_turn",
+      "revision": "release",
+      "seed": "2393647778024101785",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          0
+        ],
+        "steps": 7490,
+        "seconds": 14.98,
+        "stable": true,
+        "bimanual": true,
+        "turn": 90.00000002331295,
+        "turn_z": 157.08667436055472,
+        "z": 28.49787292711227,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "bimanual": true,
+        "frames": [
+          1,
+          1,
+          0
+        ],
+        "seconds": 14.98,
+        "stable": true,
+        "steps": 7490,
+        "success": true,
+        "turn": 90.00000004056983,
+        "turn_z": 157.08606463257703,
+        "z": 28.49787292711225
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist0",
+          376
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 2,
+        "see": 2,
+        "action": 7490,
+        "ctrl": 7490,
+        "step": 7490,
+        "sample": 749,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 2,
+      "task": "cube_turn",
+      "revision": "brian",
+      "seed": "812946715472103974",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          0
+        ],
+        "steps": 6992,
+        "seconds": 13.984,
+        "stable": true,
+        "bimanual": true,
+        "turn": 89.99999997980758,
+        "turn_z": 156.62929553098002,
+        "z": 28.497874012712664,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "bimanual": true,
+        "frames": [
+          1,
+          1,
+          0
+        ],
+        "seconds": 13.984,
+        "stable": true,
+        "steps": 6992,
+        "success": true,
+        "turn": 89.99999998222604,
+        "turn_z": 156.61578764613574,
+        "z": 28.497874012712522
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist0",
+          441
+        ]
+      ],
+      "call_paths": 35,
+      "operations": {
+        "action": 6992,
+        "ctrl": 6992,
+        "step": 6992,
+        "sample": 699,
+        "request": 2,
+        "see": 2,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 2,
+      "task": "cube_turn",
+      "revision": "release",
+      "seed": "812946715472103974",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          0
+        ],
+        "steps": 6689,
+        "seconds": 13.378,
+        "stable": true,
+        "bimanual": true,
+        "turn": 90.00000002410454,
+        "turn_z": 156.60277342201658,
+        "z": 28.497874012712654,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "bimanual": true,
+        "frames": [
+          1,
+          1,
+          0
+        ],
+        "seconds": 13.378,
+        "stable": true,
+        "steps": 6689,
+        "success": true,
+        "turn": 90.00000002739493,
+        "turn_z": 156.60343635726747,
+        "z": 28.4978740127125
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist0",
+          415
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 2,
+        "see": 2,
+        "action": 6689,
+        "ctrl": 6689,
+        "step": 6689,
+        "sample": 668,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 10,
+      "task": "marker_insertion",
+      "revision": "brian",
+      "seed": "4586107991066951508",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6345,
+        "seconds": 12.69,
+        "stable": true,
+        "black_z": 67.99621599271751,
+        "red_z": 67.99623585921695,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "black_z": 67.99622468797702,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "red_z": 67.99624947843556,
+        "seconds": 12.69,
+        "stable": true,
+        "steps": 6345,
+        "success": true
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist0",
+          314
+        ],
+        [
+          "wrist1",
+          2974
+        ]
+      ],
+      "call_paths": 33,
+      "operations": {
+        "action": 6345,
+        "ctrl": 6345,
+        "step": 6345,
+        "sample": 634,
+        "request": 3,
+        "see": 3,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 10,
+      "task": "marker_insertion",
+      "revision": "release",
+      "seed": "4586107991066951508",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6057,
+        "seconds": 12.114,
+        "stable": true,
+        "black_z": 67.99622269199722,
+        "red_z": 67.99623155547634,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "black_z": 67.99621648494113,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "red_z": 67.99621081835213,
+        "seconds": 12.112,
+        "stable": true,
+        "steps": 6056,
+        "success": true
+      },
+      "delta_steps": 1,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          257
+        ],
+        [
+          "wrist0",
+          3057
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 3,
+        "see": 3,
+        "action": 6057,
+        "ctrl": 6057,
+        "step": 6057,
+        "sample": 605,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 21,
+      "task": "marker_insertion",
+      "revision": "brian",
+      "seed": "6466449124540191759",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6427,
+        "seconds": 12.854,
+        "stable": true,
+        "black_z": 67.99626496798564,
+        "red_z": 67.99623847200151,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "black_z": 67.99622564238793,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "red_z": 67.99621968694036,
+        "seconds": 12.856,
+        "stable": true,
+        "steps": 6428,
+        "success": true
+      },
+      "delta_steps": -1,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist0",
+          293
+        ],
+        [
+          "wrist1",
+          3059
+        ]
+      ],
+      "call_paths": 33,
+      "operations": {
+        "action": 6427,
+        "ctrl": 6427,
+        "step": 6427,
+        "sample": 642,
+        "request": 3,
+        "see": 3,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 21,
+      "task": "marker_insertion",
+      "revision": "release",
+      "seed": "6466449124540191759",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6199,
+        "seconds": 12.398,
+        "stable": true,
+        "black_z": 67.99622359674987,
+        "red_z": 67.99621419594207,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "black_z": 67.99622398955808,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "red_z": 67.9962248873023,
+        "seconds": 12.396,
+        "stable": true,
+        "steps": 6198,
+        "success": true
+      },
+      "delta_steps": 1,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          285
+        ],
+        [
+          "wrist0",
+          3118
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 3,
+        "see": 3,
+        "action": 6199,
+        "ctrl": 6199,
+        "step": 6199,
+        "sample": 619,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 7,
+      "task": "airpods_insertion",
+      "revision": "brian",
+      "seed": "8430767347571309956",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6986,
+        "seconds": 13.972,
+        "stable": true,
+        "x": -0.00034848129012488016,
+        "y": -0.00036166750294475136,
+        "z": 35.356224960746495,
+        "lid": -0.2104057110771005,
+        "mate": 6.591670788277866e-06,
+        "mate_side": -1,
+        "lean": 4.0506475689654176,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 5.052779879686728,
+        "lid": -0.21040571107883158,
+        "mate": 6.591566966756538e-06,
+        "mate_side": -1,
+        "seconds": 13.978,
+        "stable": true,
+        "steps": 6989,
+        "success": true,
+        "x": 0.00039232100906083645,
+        "y": -0.0004880696846552013,
+        "z": 35.3562249597411
+      },
+      "delta_steps": -3,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist1",
+          310
+        ],
+        [
+          "wrist0",
+          811
+        ]
+      ],
+      "call_paths": 33,
+      "operations": {
+        "action": 6986,
+        "ctrl": 6986,
+        "step": 6986,
+        "sample": 698,
+        "request": 3,
+        "see": 3,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 7,
+      "task": "airpods_insertion",
+      "revision": "release",
+      "seed": "8430767347571309956",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6744,
+        "seconds": 13.488,
+        "stable": true,
+        "x": -0.00047756761506967393,
+        "y": -0.0004664729716670202,
+        "z": 35.356224959356325,
+        "lid": -0.2104057110785306,
+        "mate": 6.600065458225397e-06,
+        "mate_side": -1,
+        "lean": 5.387650102036694,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 5.515692173615205,
+        "lid": -0.21040571107956282,
+        "mate": 6.6000653884658604e-06,
+        "mate_side": -1,
+        "seconds": 13.488,
+        "stable": true,
+        "steps": 6744,
+        "success": true,
+        "x": -0.0004892468996295918,
+        "y": -0.0004771520955801911,
+        "z": 35.35622495920281
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          268
+        ],
+        [
+          "wrist0",
+          804
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 3,
+        "see": 3,
+        "action": 6744,
+        "ctrl": 6744,
+        "step": 6744,
+        "sample": 674,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 4,
+      "task": "airpods_insertion",
+      "revision": "brian",
+      "seed": "5563745436838647908",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 7094,
+        "seconds": 14.188,
+        "stable": true,
+        "x": -0.0003695798459464328,
+        "y": -0.00029940253281868223,
+        "z": 35.356224960933424,
+        "lid": -0.21040571107899209,
+        "mate": 1.402772472742627e-07,
+        "mate_side": -1,
+        "lean": 3.83578319368449,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 4.459041399842369,
+        "lid": -0.21040571107820782,
+        "mate": 1.402773800125053e-07,
+        "mate_side": -1,
+        "seconds": 14.188,
+        "stable": true,
+        "steps": 7094,
+        "success": true,
+        "x": -0.00041949452910827745,
+        "y": -0.000359980826753592,
+        "z": 35.3562249603632
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist1",
+          334
+        ],
+        [
+          "wrist0",
+          860
+        ]
+      ],
+      "call_paths": 33,
+      "operations": {
+        "action": 7094,
+        "ctrl": 7094,
+        "step": 7094,
+        "sample": 709,
+        "request": 3,
+        "see": 3,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 4,
+      "task": "airpods_insertion",
+      "revision": "release",
+      "seed": "5563745436838647908",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6891,
+        "seconds": 13.782,
+        "stable": true,
+        "x": -0.0003661205094172004,
+        "y": -0.0003743839896399592,
+        "z": 35.356224960588705,
+        "lid": -0.210405711078357,
+        "mate": 1.4042710556900757e-07,
+        "mate_side": -1,
+        "lean": 4.2236368940577895,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 4.180352419332094,
+        "lid": -0.21040571107847775,
+        "mate": 1.4042714437308173e-07,
+        "mate_side": -1,
+        "seconds": 13.782,
+        "stable": true,
+        "steps": 6891,
+        "success": true,
+        "x": -0.0003660386137518401,
+        "y": -0.00036693571365109534,
+        "z": 35.35622496062877
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          304
+        ],
+        [
+          "wrist0",
+          874
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 3,
+        "see": 3,
+        "action": 6891,
+        "ctrl": 6891,
+        "step": 6891,
+        "sample": 689,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 5,
+      "task": "airpods_insertion",
+      "revision": "brian",
+      "seed": "5975681665869015836",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6970,
+        "seconds": 13.94,
+        "stable": true,
+        "x": -0.00046646082198797956,
+        "y": -0.00042804447557731606,
+        "z": 35.35622495967875,
+        "lid": -0.21040571107737055,
+        "mate": 7.436039624736815e-06,
+        "mate_side": 1,
+        "lean": 5.108543982638629,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 4.777173166702294,
+        "lid": -0.21040571107760905,
+        "mate": 7.436039644806417e-06,
+        "mate_side": 1,
+        "seconds": 13.94,
+        "stable": true,
+        "steps": 6970,
+        "success": true,
+        "x": -0.0004205287411025438,
+        "y": -0.0004168559739694544,
+        "z": 35.35622496003952
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist1",
+          343
+        ],
+        [
+          "wrist0",
+          858
+        ]
+      ],
+      "call_paths": 33,
+      "operations": {
+        "action": 6970,
+        "ctrl": 6970,
+        "step": 6970,
+        "sample": 697,
+        "request": 3,
+        "see": 3,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 5,
+      "task": "airpods_insertion",
+      "revision": "release",
+      "seed": "5975681665869015836",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6779,
+        "seconds": 13.558,
+        "stable": true,
+        "x": -0.0004750141733218527,
+        "y": -0.00046065676547257794,
+        "z": 35.35622495941252,
+        "lid": -0.21040571107777242,
+        "mate": 7.443512928153262e-06,
+        "mate_side": 1,
+        "lean": 5.34000556803389,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 4.083822234298288,
+        "lid": -0.21040571107795492,
+        "mate": 7.4435519363538865e-06,
+        "mate_side": 1,
+        "seconds": 13.556,
+        "stable": true,
+        "steps": 6778,
+        "success": true,
+        "x": -0.00036458056780297454,
+        "y": -0.000351376161868977,
+        "z": 35.356224960716524
+      },
+      "delta_steps": 1,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          314
+        ],
+        [
+          "wrist0",
+          874
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 3,
+        "see": 3,
+        "action": 6779,
+        "ctrl": 6779,
+        "step": 6779,
+        "sample": 677,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 642,
+      "task": "airpods_insertion",
+      "revision": "brian",
+      "seed": "2748691036776492220",
+      "browser": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 7031,
+        "seconds": 14.062,
+        "stable": true,
+        "x": -16.2261127032335,
+        "y": -2.0711968488982846,
+        "z": 36.98823560834921,
+        "lid": -0.21040571107840955,
+        "mate": 0.0003299907565280051,
+        "mate_side": -1,
+        "lean": 80.60354525662589,
+        "clear": true,
+        "target": false,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 80.60354525560314,
+        "lid": -0.21040571107778916,
+        "mate": 0.00016334804620981105,
+        "mate_side": -1,
+        "seconds": 14.058,
+        "stable": true,
+        "steps": 7029,
+        "success": false,
+        "x": -5.833797840029154,
+        "y": -33.94478964035999,
+        "z": 6.9882356083526185
+      },
+      "delta_steps": 2,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist1",
+          310
+        ],
+        [
+          "wrist0",
+          796
+        ]
+      ],
+      "call_paths": 33,
+      "operations": {
+        "action": 7031,
+        "ctrl": 7031,
+        "step": 7031,
+        "sample": 703,
+        "request": 3,
+        "see": 3,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 642,
+      "task": "airpods_insertion",
+      "revision": "release",
+      "seed": "2748691036776492220",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6725,
+        "seconds": 13.45,
+        "stable": true,
+        "x": 0.00042101454923404447,
+        "y": -0.0004936464267251139,
+        "z": 35.35622495953407,
+        "lid": -0.2104057110792357,
+        "mate": 1.0556359012348115e-05,
+        "mate_side": -1,
+        "lean": 5.235621037886213,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 4.085673464554031,
+        "lid": -0.21040571107887707,
+        "mate": 1.0556303518530732e-05,
+        "mate_side": -1,
+        "seconds": 13.452,
+        "stable": true,
+        "steps": 6726,
+        "success": true,
+        "x": 0.00024226489573564436,
+        "y": 0.0004448865035877603,
+        "z": 35.35622496071506
+      },
+      "delta_steps": -1,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          278
+        ],
+        [
+          "wrist0",
+          805
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 3,
+        "see": 3,
+        "action": 6725,
+        "ctrl": 6725,
+        "step": 6725,
+        "sample": 672,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 832,
+      "task": "airpods_insertion",
+      "revision": "brian",
+      "seed": "8202855227628728035",
+      "browser": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 7145,
+        "seconds": 14.29,
+        "stable": true,
+        "x": -95.82220349791649,
+        "y": 133.53660618366993,
+        "z": 6.988235608352611,
+        "lid": -0.21040571107912276,
+        "mate": 1.3996777263127943e-07,
+        "mate_side": 1,
+        "lean": 80.60354525560318,
+        "clear": true,
+        "target": false,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 80.60354525560324,
+        "lid": -0.21040571107789932,
+        "mate": 1.3996764396641073e-07,
+        "mate_side": 1,
+        "seconds": 14.29,
+        "stable": true,
+        "steps": 7145,
+        "success": false,
+        "x": -104.78384172066245,
+        "y": 136.25227647857812,
+        "z": 6.98823560835261
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist1",
+          293
+        ],
+        [
+          "wrist0",
+          790
+        ]
+      ],
+      "call_paths": 33,
+      "operations": {
+        "action": 7145,
+        "ctrl": 7145,
+        "step": 7145,
+        "sample": 714,
+        "request": 3,
+        "see": 3,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 832,
+      "task": "airpods_insertion",
+      "revision": "release",
+      "seed": "8202855227628728035",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6881,
+        "seconds": 13.762,
+        "stable": true,
+        "x": -0.0003770594863219401,
+        "y": -0.00036378958317007104,
+        "z": 35.356224960586445,
+        "lid": -0.21040571107744505,
+        "mate": 1.4016220020358227e-07,
+        "mate_side": 1,
+        "lean": 4.226021230264139,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 5.246578835568746,
+        "lid": -0.21040571107711717,
+        "mate": 1.4016005540378063e-07,
+        "mate_side": 1,
+        "seconds": 13.768,
+        "stable": true,
+        "steps": 6884,
+        "success": true,
+        "x": -0.0004784976025753451,
+        "y": -0.00044015792584062297,
+        "z": 35.35622495952138
+      },
+      "delta_steps": -3,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          250
+        ],
+        [
+          "wrist0",
+          779
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 3,
+        "see": 3,
+        "action": 6881,
+        "ctrl": 6881,
+        "step": 6881,
+        "sample": 688,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 1439,
+      "task": "airpods_insertion",
+      "revision": "brian",
+      "seed": "5716472788746812294",
+      "browser": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6899,
+        "seconds": 13.798,
+        "stable": true,
+        "x": -4.341568711258308,
+        "y": -1.0698569985012867,
+        "z": 36.986487990266276,
+        "lid": -0.21040571107755257,
+        "mate": 0.0005774801197451438,
+        "mate_side": 1,
+        "lean": 80.60708623181146,
+        "clear": true,
+        "target": false,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 80.6072070077036,
+        "lid": -0.21040571110744463,
+        "mate": 0.0006038706287633331,
+        "mate_side": 1,
+        "seconds": 13.794,
+        "stable": true,
+        "steps": 6897,
+        "success": false,
+        "x": -4.339586957347066,
+        "y": -2.0889237042642126,
+        "z": 36.98644131875879
+      },
+      "delta_steps": 2,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist1",
+          331
+        ],
+        [
+          "wrist0",
+          858
+        ]
+      ],
+      "call_paths": 33,
+      "operations": {
+        "action": 6899,
+        "ctrl": 6899,
+        "step": 6899,
+        "sample": 689,
+        "request": 3,
+        "see": 3,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 1439,
+      "task": "airpods_insertion",
+      "revision": "release",
+      "seed": "5716472788746812294",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6695,
+        "seconds": 13.39,
+        "stable": true,
+        "x": 0.0005032436930818562,
+        "y": -0.00046244479722368226,
+        "z": 35.356224959202194,
+        "lid": -0.2104057110792971,
+        "mate": 8.008057154474994e-07,
+        "mate_side": 1,
+        "lean": 5.516123103462573,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 3.9278866653195332,
+        "lid": -0.21040571107768521,
+        "mate": 8.008225550408385e-07,
+        "mate_side": 1,
+        "seconds": 13.382,
+        "stable": true,
+        "steps": 6691,
+        "success": true,
+        "x": 0.0002644338028119364,
+        "y": -0.00040900300895430064,
+        "z": 35.35622496085452
+      },
+      "delta_steps": 4,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          300
+        ],
+        [
+          "wrist0",
+          882
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 3,
+        "see": 3,
+        "action": 6695,
+        "ctrl": 6695,
+        "step": 6695,
+        "sample": 669,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 1481,
+      "task": "airpods_insertion",
+      "revision": "brian",
+      "seed": "6395668792740082844",
+      "browser": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6831,
+        "seconds": 13.662,
+        "stable": true,
+        "x": -5.583726192454485,
+        "y": -2.2608001125763586,
+        "z": 36.98823448921174,
+        "lid": -0.2104057110779765,
+        "mate": 0.00016336186709280706,
+        "mate_side": 1,
+        "lean": 80.60342681102753,
+        "clear": true,
+        "target": false,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 80.6034073318292,
+        "lid": -0.21040571107796563,
+        "mate": 0.0002052315232060731,
+        "mate_side": 1,
+        "seconds": 13.662,
+        "stable": true,
+        "steps": 6831,
+        "success": false,
+        "x": -5.662935190514233,
+        "y": -1.8676716718107684,
+        "z": 36.98823445946136
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist1",
+          293
+        ],
+        [
+          "wrist0",
+          810
+        ]
+      ],
+      "call_paths": 33,
+      "operations": {
+        "action": 6831,
+        "ctrl": 6831,
+        "step": 6831,
+        "sample": 683,
+        "request": 3,
+        "see": 3,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 1481,
+      "task": "airpods_insertion",
+      "revision": "release",
+      "seed": "6395668792740082844",
+      "browser": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 6592,
+        "seconds": 13.184,
+        "stable": true,
+        "x": -0.000406819889015253,
+        "y": -0.000411100722040203,
+        "z": 35.35622496015526,
+        "lid": -0.21040571107826528,
+        "mate": 4.917812406423633e-06,
+        "mate_side": 1,
+        "lean": 4.665902834207808,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "lean": 5.121218437885604,
+        "lid": -0.2104057110784126,
+        "mate": 4.917812384349739e-06,
+        "mate_side": 1,
+        "seconds": 13.184,
+        "stable": true,
+        "steps": 6592,
+        "success": true,
+        "x": -0.0004521383786766364,
+        "y": -0.000445381467210737,
+        "z": 35.35622495966438
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          246
+        ],
+        [
+          "wrist0",
+          806
+        ]
+      ],
+      "call_paths": 30,
+      "operations": {
+        "request": 3,
+        "see": 3,
+        "action": 6592,
+        "ctrl": 6592,
+        "step": 6592,
+        "sample": 659,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 6,
+      "task": "jepa_perturbation",
+      "revision": "brian",
+      "seed": "3232262619813575667",
+      "browser": {
+        "success": true,
+        "frames": [
+          7,
+          8,
+          12
+        ],
+        "steps": 17554,
+        "seconds": 35.108,
+        "stable": true,
+        "mm": 1.6100396172064493,
+        "deg": 0.23009071388579616,
+        "shifts": 2,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.33310783936905053,
+        "frames": [
+          7,
+          8,
+          12
+        ],
+        "mm": 1.7728315042910359,
+        "seconds": 35.116,
+        "shifts": 2,
+        "stable": true,
+        "steps": 17558,
+        "success": true
+      },
+      "delta_steps": -4,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist1",
+          379
+        ],
+        [
+          "wrist1",
+          479
+        ],
+        [
+          "wrist1",
+          579
+        ],
+        [
+          "wrist1",
+          679
+        ],
+        [
+          "wrist0",
+          2723
+        ],
+        [
+          "wrist0",
+          2823
+        ],
+        [
+          "wrist0",
+          4678
+        ],
+        [
+          "wrist0",
+          4778
+        ],
+        [
+          "wrist1",
+          6583
+        ],
+        [
+          "wrist1",
+          6683
+        ],
+        [
+          "wrist0",
+          8456
+        ],
+        [
+          "wrist0",
+          8556
+        ],
+        [
+          "wrist1",
+          10403
+        ],
+        [
+          "wrist1",
+          10503
+        ],
+        [
+          "wrist1",
+          10598
+        ],
+        [
+          "wrist1",
+          10698
+        ],
+        [
+          "head",
+          12311
+        ],
+        [
+          "head",
+          12411
+        ],
+        [
+          "head",
+          12511
+        ],
+        [
+          "head",
+          12611
+        ],
+        [
+          "wrist0",
+          12989
+        ],
+        [
+          "wrist0",
+          13089
+        ],
+        [
+          "wrist1",
+          14894
+        ],
+        [
+          "wrist1",
+          14994
+        ],
+        [
+          "head",
+          16554
+        ],
+        [
+          "head",
+          16654
+        ]
+      ],
+      "call_paths": 36,
+      "operations": {
+        "action": 17554,
+        "ctrl": 17554,
+        "step": 17554,
+        "sample": 1755,
+        "shift": 1137,
+        "request": 27,
+        "see": 27,
+        "carry": 1215,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 6,
+      "task": "jepa_perturbation",
+      "revision": "release",
+      "seed": "3232262619813575667",
+      "browser": {
+        "success": true,
+        "frames": [
+          3,
+          3,
+          2
+        ],
+        "steps": 14205,
+        "seconds": 28.41,
+        "stable": true,
+        "mm": 1.3151687152200917,
+        "deg": 0.3113455377195152,
+        "shifts": 2,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.31068917020621273,
+        "frames": [
+          3,
+          3,
+          2
+        ],
+        "mm": 1.2834922872890515,
+        "seconds": 28.418,
+        "shifts": 2,
+        "stable": true,
+        "steps": 14209,
+        "success": true
+      },
+      "delta_steps": -4,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist0",
+          630
+        ],
+        [
+          "wrist1",
+          3044
+        ],
+        [
+          "wrist0",
+          5772
+        ],
+        [
+          "wrist1",
+          8373
+        ],
+        [
+          "head",
+          10689
+        ],
+        [
+          "wrist0",
+          11419
+        ],
+        [
+          "head",
+          13740
+        ]
+      ],
+      "call_paths": 32,
+      "operations": {
+        "request": 8,
+        "see": 8,
+        "action": 14205,
+        "ctrl": 14205,
+        "step": 14205,
+        "sample": 1420,
+        "shift": 923,
+        "carry": 1214,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 8,
+      "task": "jepa_perturbation",
+      "revision": "brian",
+      "seed": "398196398674030944",
+      "browser": {
+        "success": true,
+        "frames": [
+          5,
+          12,
+          8
+        ],
+        "steps": 17555,
+        "seconds": 35.11,
+        "stable": true,
+        "mm": 1.423676417505902,
+        "deg": 0.3348398654981348,
+        "shifts": 2,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.27449450909591316,
+        "frames": [
+          5,
+          12,
+          8
+        ],
+        "mm": 1.4772530295043287,
+        "seconds": 35.104,
+        "shifts": 2,
+        "stable": true,
+        "steps": 17552,
+        "success": true
+      },
+      "delta_steps": 3,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist0",
+          410
+        ],
+        [
+          "wrist0",
+          510
+        ],
+        [
+          "wrist0",
+          610
+        ],
+        [
+          "wrist0",
+          710
+        ],
+        [
+          "wrist1",
+          2564
+        ],
+        [
+          "wrist1",
+          2664
+        ],
+        [
+          "wrist1",
+          4543
+        ],
+        [
+          "wrist1",
+          4643
+        ],
+        [
+          "wrist0",
+          6487
+        ],
+        [
+          "wrist0",
+          6587
+        ],
+        [
+          "wrist0",
+          6682
+        ],
+        [
+          "wrist0",
+          6782
+        ],
+        [
+          "wrist1",
+          8750
+        ],
+        [
+          "wrist1",
+          8850
+        ],
+        [
+          "wrist0",
+          10670
+        ],
+        [
+          "wrist0",
+          10770
+        ],
+        [
+          "head",
+          12305
+        ],
+        [
+          "head",
+          12405
+        ],
+        [
+          "wrist1",
+          12789
+        ],
+        [
+          "wrist1",
+          12889
+        ],
+        [
+          "wrist0",
+          14916
+        ],
+        [
+          "wrist0",
+          15016
+        ],
+        [
+          "head",
+          16555
+        ],
+        [
+          "head",
+          16655
+        ]
+      ],
+      "call_paths": 36,
+      "operations": {
+        "action": 17555,
+        "ctrl": 17555,
+        "step": 17555,
+        "sample": 1755,
+        "shift": 754,
+        "request": 25,
+        "see": 25,
+        "carry": 1222,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 8,
+      "task": "jepa_perturbation",
+      "revision": "release",
+      "seed": "398196398674030944",
+      "browser": {
+        "success": true,
+        "frames": [
+          3,
+          2,
+          3
+        ],
+        "steps": 14784,
+        "seconds": 29.568,
+        "stable": true,
+        "mm": 2.2589875869055587,
+        "deg": 0.5568363582569823,
+        "shifts": 2,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.5571752697277,
+        "frames": [
+          3,
+          2,
+          3
+        ],
+        "mm": 2.350826854393071,
+        "seconds": 29.568,
+        "shifts": 2,
+        "stable": true,
+        "steps": 14784,
+        "success": true
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist1",
+          632
+        ],
+        [
+          "wrist0",
+          3198
+        ],
+        [
+          "wrist1",
+          6260
+        ],
+        [
+          "wrist0",
+          8694
+        ],
+        [
+          "head",
+          11069
+        ],
+        [
+          "wrist1",
+          11795
+        ],
+        [
+          "head",
+          14319
+        ]
+      ],
+      "call_paths": 32,
+      "operations": {
+        "request": 8,
+        "see": 8,
+        "action": 14784,
+        "ctrl": 14784,
+        "step": 14784,
+        "sample": 1478,
+        "shift": 438,
+        "carry": 1238,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 15,
+      "task": "jepa_perturbation",
+      "revision": "brian",
+      "seed": "1916725073154478561",
+      "browser": {
+        "success": true,
+        "frames": [
+          5,
+          10,
+          8
+        ],
+        "steps": 15627,
+        "seconds": 31.254,
+        "stable": true,
+        "mm": 1.4403311419720863,
+        "deg": 0.19940526273986098,
+        "shifts": 2,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.2920652543922718,
+        "frames": [
+          5,
+          10,
+          8
+        ],
+        "mm": 1.4698516265486758,
+        "seconds": 31.256,
+        "shifts": 2,
+        "stable": true,
+        "steps": 15628,
+        "success": true
+      },
+      "delta_steps": -1,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist0",
+          403
+        ],
+        [
+          "wrist0",
+          503
+        ],
+        [
+          "wrist0",
+          603
+        ],
+        [
+          "wrist0",
+          703
+        ],
+        [
+          "wrist1",
+          2611
+        ],
+        [
+          "wrist1",
+          2711
+        ],
+        [
+          "wrist0",
+          4831
+        ],
+        [
+          "wrist0",
+          4931
+        ],
+        [
+          "wrist0",
+          6769
+        ],
+        [
+          "wrist0",
+          6869
+        ],
+        [
+          "wrist0",
+          6964
+        ],
+        [
+          "wrist0",
+          7064
+        ],
+        [
+          "wrist1",
+          8895
+        ],
+        [
+          "wrist1",
+          8995
+        ],
+        [
+          "wrist1",
+          10796
+        ],
+        [
+          "wrist1",
+          10896
+        ],
+        [
+          "head",
+          12467
+        ],
+        [
+          "head",
+          12567
+        ],
+        [
+          "wrist1",
+          12950
+        ],
+        [
+          "wrist1",
+          13050
+        ],
+        [
+          "head",
+          14627
+        ],
+        [
+          "head",
+          14727
+        ]
+      ],
+      "call_paths": 36,
+      "operations": {
+        "action": 15627,
+        "ctrl": 15627,
+        "step": 15627,
+        "sample": 1562,
+        "shift": 965,
+        "request": 23,
+        "see": 23,
+        "carry": 1147,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 15,
+      "task": "jepa_perturbation",
+      "revision": "release",
+      "seed": "1916725073154478561",
+      "browser": {
+        "success": true,
+        "frames": [
+          3,
+          2,
+          3
+        ],
+        "steps": 14314,
+        "seconds": 28.628,
+        "stable": true,
+        "mm": 1.3954717298994286,
+        "deg": 0.34733246368277176,
+        "shifts": 2,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.3064624395038747,
+        "frames": [
+          3,
+          2,
+          3
+        ],
+        "mm": 1.4288520575869037,
+        "seconds": 28.628,
+        "shifts": 2,
+        "stable": true,
+        "steps": 14314,
+        "success": true
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist0",
+          692
+        ],
+        [
+          "wrist1",
+          3168
+        ],
+        [
+          "wrist0",
+          5974
+        ],
+        [
+          "wrist1",
+          8588
+        ],
+        [
+          "head",
+          10842
+        ],
+        [
+          "wrist1",
+          11578
+        ],
+        [
+          "head",
+          13849
+        ]
+      ],
+      "call_paths": 32,
+      "operations": {
+        "request": 8,
+        "see": 8,
+        "action": 14314,
+        "ctrl": 14314,
+        "step": 14314,
+        "sample": 1431,
+        "shift": 688,
+        "carry": 1146,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 75,
+      "task": "jepa_perturbation",
+      "revision": "brian",
+      "seed": "6444263072026963052",
+      "browser": {
+        "success": true,
+        "frames": [
+          5,
+          8,
+          12
+        ],
+        "steps": 17610,
+        "seconds": 35.22,
+        "stable": true,
+        "mm": 1.5040976009838007,
+        "deg": 0.21904981635875043,
+        "shifts": 2,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.27921685118909556,
+        "frames": [
+          5,
+          8,
+          12
+        ],
+        "mm": 1.6243967409639977,
+        "seconds": 35.22,
+        "shifts": 2,
+        "stable": true,
+        "steps": 17610,
+        "success": true
+      },
+      "delta_steps": 0,
+      "frames_by_step": [
+        [
+          "head",
+          60
+        ],
+        [
+          "wrist0",
+          405
+        ],
+        [
+          "wrist0",
+          505
+        ],
+        [
+          "wrist1",
+          2461
+        ],
+        [
+          "wrist1",
+          2561
+        ],
+        [
+          "wrist1",
+          2661
+        ],
+        [
+          "wrist1",
+          2761
+        ],
+        [
+          "wrist0",
+          4803
+        ],
+        [
+          "wrist0",
+          4903
+        ],
+        [
+          "wrist1",
+          6757
+        ],
+        [
+          "wrist1",
+          6857
+        ],
+        [
+          "wrist1",
+          6952
+        ],
+        [
+          "wrist1",
+          7052
+        ],
+        [
+          "wrist0",
+          8930
+        ],
+        [
+          "wrist0",
+          9030
+        ],
+        [
+          "wrist1",
+          10920
+        ],
+        [
+          "wrist1",
+          11020
+        ],
+        [
+          "head",
+          12508
+        ],
+        [
+          "head",
+          12608
+        ],
+        [
+          "wrist0",
+          12998
+        ],
+        [
+          "wrist0",
+          13098
+        ],
+        [
+          "wrist1",
+          14945
+        ],
+        [
+          "wrist1",
+          15045
+        ],
+        [
+          "head",
+          16610
+        ],
+        [
+          "head",
+          16710
+        ]
+      ],
+      "call_paths": 36,
+      "operations": {
+        "action": 17610,
+        "ctrl": 17610,
+        "step": 17610,
+        "sample": 1761,
+        "shift": 770,
+        "request": 25,
+        "see": 25,
+        "carry": 1214,
+        "stop": 1,
+        "score": 1
+      }
+    },
+    {
+      "case": 75,
+      "task": "jepa_perturbation",
+      "revision": "release",
+      "seed": "6444263072026963052",
+      "browser": {
+        "success": true,
+        "frames": [
+          3,
+          3,
+          2
+        ],
+        "steps": 14426,
+        "seconds": 28.852,
+        "stable": true,
+        "mm": 1.5008785205937036,
+        "deg": 0.34807006597904455,
+        "shifts": 2,
+        "clear": true,
+        "target": true,
+        "warnings": false
+      },
+      "upstream": {
+        "deg": 0.34807006598072165,
+        "frames": [
+          3,
+          3,
+          2
+        ],
+        "mm": 1.5008785204978288,
+        "seconds": 28.848,
+        "shifts": 2,
+        "stable": true,
+        "steps": 14424,
+        "success": true
+      },
+      "delta_steps": 2,
+      "frames_by_step": [
+        [
+          "head",
+          0
+        ],
+        [
+          "wrist0",
+          695
+        ],
+        [
+          "wrist1",
+          3221
+        ],
+        [
+          "wrist0",
+          5934
+        ],
+        [
+          "wrist1",
+          8608
+        ],
+        [
+          "head",
+          10860
+        ],
+        [
+          "wrist0",
+          11598
+        ],
+        [
+          "head",
+          13961
+        ]
+      ],
+      "call_paths": 32,
+      "operations": {
+        "request": 8,
+        "see": 8,
+        "action": 14426,
+        "ctrl": 14426,
+        "step": 14426,
+        "sample": 1442,
+        "shift": 942,
+        "carry": 1242,
+        "stop": 1,
+        "score": 1
+      }
+    }
+  ]
+}

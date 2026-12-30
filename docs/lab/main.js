@@ -1,14 +1,16 @@
 import {handControls} from './wuji/controls.js';
-import {attachChecks} from './checks.js?v=states';
+import {attachChecks} from './checks.js?v=pair';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
+import {tables,visibleTables,tableParams} from './tables.js?v=pair';
+import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
 import {sceneMenu} from './envpool/controls.js?v=flip';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=paths';
 import {tracePanel} from './trace-panel.js';
-import {annotations} from './inspect.js?v=states';
+import {annotations} from './inspect.js?v=pair';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -59,14 +61,19 @@ function goControls(id,signal){
 }
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
-const tableFamilies={'fivedemos':['Five Demos','五次示范'],'jepa-copula':['Copula Lab','Copula Lab'],'jepa-jiufeng':['Trinkle / INTACT','Trinkle / INTACT']};
-const keys=Object.keys(window.labCases).filter(id=>!['wuji','hlimage','cifar100','backflip','jepa-copula','jepa-jiufeng'].includes(id));
+const tableMenus={
+  fivedemos:[tableOptions,tableControls],
+  copula:[copulaOptions,copulaControls],
+  jepalive:[piperOptions,piperControls],
+  jepa2265:[pairOptions,pairControls],
+};
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&!['wuji','hlimage','cifar100','backflip'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
   select.setAttribute('aria-label',tr('Tabletop project','桌面项目'));
-  for(const [key,title] of Object.entries(tableFamilies))select.add(new Option(tr(...title),key));
-  select.value=id;
+  for(const key of visibleTables)select.add(new Option(tr(...tables[key].label),key));
+  select.value=tables[id].alias||id;
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
@@ -199,14 +206,14 @@ function choose(id,scroll=false,restore=null){
     if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
     if(active==='cifar100')for(const key of ['model','example','rule','row','class'])url.searchParams.delete(key);
     if(active==='codefield')url.searchParams.delete('budget');
-    if(Object.hasOwn(tableFamilies,active))for(const key of ['task','revision','layout','shift','offset'])url.searchParams.delete(key);
+    if(tables[active])for(const key of tableParams)url.searchParams.delete(key);
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
   close();active=id;
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='wuji'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'?'envpool':Object.hasOwn(tableFamilies,id)?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='wuji'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
   if(['pybot','hlimage','imagenet','flow','codefield'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
@@ -246,7 +253,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=second').then(({mount})=>{
+    import('./go63/index.js?v=branch').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -262,7 +269,9 @@ function choose(id,scroll=false,restore=null){
   const search=new URL(location.href).searchParams;
   const pool=id==='envpool'||id==='ant'||id==='backflip'?sceneMenu(id,search,tr,svg):null;
   const hand=handControls(id,search,tr,svg);
-  const options=id==='wuji'?hand.options:id==='jepa-copula'?copulaOptions(search):id==='jepa-jiufeng'?piperOptions(search):id==='fivedemos'?tableOptions(search):id==='ball'?{thumb:search.get('thumb')==='dot'?'dot':'comma',duration:search.get('thumb')!=='dot'&&search.get('duration')==='20'?20:10}:undefined;
+  const tabletop=tables[id];
+  const menu=tableMenus[tabletop?.dir];
+  const options=id==='wuji'?hand.options:menu?menu[0](search,id):id==='ball'?{thumb:search.get('thumb')==='dot'?'dot':'comma',duration:search.get('thumb')!=='dot'&&search.get('duration')==='20'?20:10}:undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
   const walker=id==='g1walk'?keyboardUI(tr):null;
   const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'&&pool.scene==='cheetah'?tr('Excerpt','原文节选'):tr('Original','原始代码');
@@ -288,7 +297,7 @@ function choose(id,scroll=false,restore=null){
       '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option>'+
       '<option value="dot">'+tr('10 s · Flip one thumb bit','10 秒 · 拇指改一位')+'</option></select>'+svg('down')+'</label>':'')+
     (hand?.overlay||'')+
-    (id==='agendex'||id==='jepa-jiufeng'||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (id==='agendex'||tabletop?.finish||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (id==='agendex'?'<button class="grasp-jump">'+tr('Inspect grip','查看抓握调整')+'</button>':'')+
     (walker?.pad||'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
@@ -334,10 +343,13 @@ function choose(id,scroll=false,restore=null){
       busy=false,finishing=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
   q('.original-link').href=source.links.Code||source.links.Notebook||source.links.Paper||Object.values(source.links)[0];
   const toggle=q('.toggle'),step=q('.step'),reset=q('.reset'),status=q('.runstate');
-  const table=(id==='jepa-copula'?copulaControls:id==='jepa-jiufeng'?piperControls:id==='fivedemos'?tableControls:null)?.({panel,options,t:tr,
+  const table=menu?.[1]({panel,options,t:tr,
     reload(){
       const expanded=bench.classList.contains('expanded');
-      active='';choose(id);
+      const url=new URL(location.href);
+      const key=tabletop.dir==='jepa2265'?(url.searchParams.get('revision')==='release'?'jepa1593':'jepa2265'):id;
+      if(key!==id){url.hash=key;history.replaceState(null,'',url)}
+      active='';choose(key);
       if(expanded)q('.enlarge').click();
     },
     send(action){playing=false;clock=0;buttons();run(action)}
@@ -369,7 +381,7 @@ function choose(id,scroll=false,restore=null){
   }
   buttons();
   const loading=document.createElement('div');loading.className='lab-loading';
-  loading.textContent=id==='agendex'||id==='jepa-jiufeng'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
+  loading.textContent=id==='agendex'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
   view.append(loading);text(q('.watch span'),tr('Initializing','初始化'));
   function error(e){
     if(!alive||hasError)return;
@@ -467,7 +479,7 @@ function choose(id,scroll=false,restore=null){
     text(q('.elapsed'),state.time);
     drive?.paint(state);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
-    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='g1walk'||Object.hasOwn(tableFamilies,id)||id==='envpool'||id==='backflip'||id==='ant'?'Python':''):''):state.values[state.line]||'');
+    text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='g1walk'||!!tables[id]||id==='envpool'||id==='backflip'||id==='ant'?'Python':''):''):state.values[state.line]||'');
     const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
@@ -481,7 +493,7 @@ function choose(id,scroll=false,restore=null){
       if(task.sourceSpec&&!task.raw&&!task.loadingSource){
         task.loadingSource=true;
         raw.prepend(tr('Checking the published source…','正在核对原始代码…')+'\n');
-        original({...task.sourceSpec,signal}).then(bytes=>{
+        (table?.original||original)({...task.sourceSpec,signal}).then(bytes=>{
           if(alive){
             const sourceText=new TextDecoder().decode(bytes);
             task.raw=task.sourceSpec.excerpt?
@@ -561,8 +573,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=states');
-      worker=new Worker(new URL('./worker.js?v=states',import.meta.url),{type:'module'});
+      const studio=id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=pair');
+      worker=new Worker(new URL('./worker.js?v=pair',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -588,7 +600,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=paths');
+      const mod=await import('./'+moduleName+'/index.js?v=branch');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});

@@ -1696,5 +1696,25 @@
       "url": "https://raw.githubusercontent.com/ljding94/backflip-hl/246784b86fe5e134da53671ef436b5a848d010c1/artifacts/backflip_hl_demo.mp4",
       "source": "https://github.com/ljding94/backflip-hl/blob/246784b86fe5e134da53671ef436b5a848d010c1/artifacts/backflip_hl_demo.mp4"
     }
+  ],
+  "jepa1593": [
+    {
+      "label": [
+        "Five tasks with RGB input",
+        "五项 RGB 操作"
+      ],
+      "kind": "video",
+      "url": "https://github.com/jiayaoqijia/jepa-rgb/releases/download/v3.0.0/five-tasks.mp4",
+      "source": "https://github.com/jiayaoqijia/jepa-rgb/releases/tag/v3.0.0"
+    },
+    {
+      "label": [
+        "Trial 75 · Two scans or three",
+        "第 75 次试验 · 观察两次与三次"
+      ],
+      "kind": "video",
+      "url": "https://github.com/jiayaoqijia/jepa-rgb/releases/download/v3.0.0/recovery.mp4",
+      "source": "https://github.com/jiayaoqijia/jepa-rgb/releases/tag/v3.0.0"
+    }
   ]
 }

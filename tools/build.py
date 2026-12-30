@@ -92,6 +92,11 @@ def generate():
     bundle['markdown'] = []
     for i, name in enumerate(('README.md', 'README.zh-CN.md')):
         content = readme.render(entries, media, load('results'), i, related, bundle['bibtex'])
+        anchor = ('citation', '引用')[i]
+        assert f'[![BibTeX](.github/bibtex.svg)](#{anchor})' in content.splitlines()[0]
+        assert '\n## ' + ('Citation', '引用')[i] + '\n' in content
+        assert content.count('```bibtex\n' + bundle['bibtex'] + '\n```') == 1
+        assert (ROOT / '.github/bibtex.svg').is_file()
         (ROOT / name).write_text(content, encoding='utf-8')
         bundle['markdown'].append(content)
     font = base64.b64encode((DOCS/'assets/Geist.woff2').read_bytes()).decode()

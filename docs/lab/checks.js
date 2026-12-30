@@ -122,6 +122,13 @@ function evidence({id,t,player,pool,grip,fluid}){
     t('We continued the same loop to 20 s and measured 5.75509 turns. The author reports 5.74. The source does not specify how turns were counted.',
       '把同一循环延长到 20 秒，我们测得 5.75509 圈，作者报告 5.74 圈。公开脚本没有给出圈数的计算方法。'),
     'ball/README.md','ball/native.py',t('Native test','原生核验'));
+  if(id==='jepa2265'||id==='jepa1593')return row('Brian × JEPA RGB',
+    t('Both programs ran on the same 17 starts across five tasks. Chrome matched all 34 published verdicts and per-camera image counts, including four starts where the programs disagreed.',
+      '两份程序分别运行同一组 17 个起点，覆盖五类任务。Chrome 的 34 次结果和各相机取帧数均符合公开记录，含两个程序结果不同的四个起点。'),
+    t('Control counts matched exactly in 15 runs. The largest difference was four 2 ms commands. The WebGL camera can differ from native OpenGL. These selected cases do not estimate success rates.',
+      '15 次的指令数完全相同，其余最多相差四条指令，共 8 毫秒。WebGL 与原生 OpenGL 的像素可能不同。这些选定样本不用于估算成功率。'),
+    'jepa2265/README.md','jepa2265/verification.json');
+
   if(id==='jepa-jiufeng')return row('PiPER · Trinkle × INTACT',
     t('Chrome matched native MuJoCo on the outcome and duration of all 15 runs, including 12 published starts and three extra pairings. Fourteen runs also matched every Python line visit and camera timestamp.',
       'Chrome 与原生 MuJoCo 的 15 次实验结果及时长全部一致，含 12 个公开组合和 3 个额外配对。其中 14 次的 Python 执行行序列和相机时间戳也逐项一致。'),

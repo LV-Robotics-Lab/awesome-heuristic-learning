@@ -25,7 +25,8 @@ for(const reason of ['move','length','margin','trials','']){
 }
 assert(new RecordCheck({...tiny,partial:true,moves:[]}).done);
 
-const browser=await chromium.launch({headless:true,channel:process.env.HP_BROWSER||undefined});
+const browser=await chromium.launch({headless:true,channel:process.env.HP_BROWSER||undefined,
+  args:['--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 try{
   const page=await browser.newPage();
   const errors=[];
@@ -40,12 +41,32 @@ try{
     };
   });
   const find=k=>page.locator('[data-match="'+k+'"]');
+  // A large model can take time to fetch. Measure a stalled page separately
+  // from a slow game that keeps producing verified moves. Report load errors
+  // promptly, including when running a source-only checkout offline.
+  async function waitForRecord(target='end'){
+    let last='',progress=Date.now();
+    for(;;){
+      const s=await page.evaluate(()=>{
+        const text=k=>document.querySelector('[data-match="'+k+'"]')?.textContent||'';
+        return {error:!!document.querySelector('.g-retry:not([hidden])'),status:text('status'),size:text('size'),
+          message:text('message'),flag:document.querySelector('[data-match=message]')?.dataset.flag,
+          moves:text('captures'),auto:text('auto')};
+      });
+      if(s.error||errors.length)throw Error(page.url()+' '+JSON.stringify({s,errors}));
+      if(s.flag||target!=='end'&&s.moves.startsWith(target+' / ')&&s.auto==='Resume')return;
+      const now=s.status+s.size+s.moves;
+      if(now!==last){last=now;progress=Date.now()}
+      if(Date.now()-progress>180000)throw Error('No record progress '+page.url()+' '+JSON.stringify(s));
+      await page.waitForTimeout(160);
+    }
+  }
   async function check(player,rival,game,color,n,plies,flag,score,view='en'){
     const u=new URL(base);
     u.hash='go-check';
     u.search=new URLSearchParams({player,rival,game,lang:view,move:'end'});
     await page.goto(u.href,{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>document.querySelector('[data-match=message]')?.dataset.flag,null,{timeout:180000});
+    await waitForRecord();
     assert.equal(await find('message').getAttribute('data-flag'),flag);
     const message=await find('message').innerText();
     assert(message.includes(score),message);
@@ -87,10 +108,10 @@ try{
   await check('63-selected','gnu',248,2,0,0,'warn','Empty record');
   // A shared position must be reached from the empty board. The running
   // program supplies White's 86 decisions, including the disputed move.
-  const seek=new URL('?player=63-selected&rival=rerun&game=20&move=172#go-check',base);
+  const seek=new URL('?lang=en&player=63-selected&rival=rerun&game=20&move=172#go-check',base);
   await page.goto(seek.href,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.querySelector('[data-match=auto]')?.textContent==='Resume'&&
-    document.querySelector('[data-match=captures]')?.textContent.includes('172 / 404'),null,{timeout:90000});
+  await waitForRecord(172);
+  assert.match(await find('captures').textContent(),/172 \/ 404/);
   const log=await page.evaluate(()=>window.sent);
   assert.equal(log.length,173);
   assert.deepEqual(log[0].moves,[]);
@@ -108,6 +129,9 @@ try{
   await find('step').click();
   await page.waitForFunction(()=>document.querySelector('[data-match=captures]')?.textContent.includes('173 / 404'));
   assert(!(await find('summary').innerText()).includes('801'));
+  assert.equal(await find('summary').getAttribute('data-phase'),'recorded');
+  assert.equal(await find('candidates').locator('[data-p]').count(),0);
+  assert.equal(await find('calls').locator('[data-origin=record]').count(),1);
   console.log('Game 20, move 172',top);
   assert.deepEqual(errors,[]);
 }finally{await browser.close()}

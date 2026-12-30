@@ -48,23 +48,27 @@ async function weights(config,file){
   try{await store?.put(key,new Response(data))}catch{/* Storage is optional. */}
   return data;
 }
-let player;
+// A paused search owns the returned decision until it is applied or reset.
+// The page never sends a proposed point back as an answer.
+let player,pending;
 onmessage=async ({data})=>{
   const {type,id}=data;
   // Only record the calls actually made at the browser / engine boundary.
   const calls=[];
   const stateOf=()=>{
     const s=player.state();
-    calls.push({fn:'state',ply:s.ply});
+    calls.push({fn:'state',ply:s.ply,side:s.side,passes:s.passes,finished:s.finished,
+      legal:s.legal.subarray(0,361).reduce((n,x)=>n+x,0)});
     return s;
   };
-  const play=point=>{
+  const play=(point,origin)=>{
     player.play(point);
-    calls.push({fn:'play',point});
+    calls.push({fn:'play',point,origin});
   };
   const search=()=>{
     const r=player.search();
-    calls.push({fn:'search',point:r.choice,ply:r.ply,fresh:r.fresh,branches:r.branches});
+    calls.push({fn:'search',point:r.choice,ply:r.ply,side:r.side,fresh:r.fresh,branches:r.branches,
+      count:r.counts[r.choice],prior:r.priors[r.choice]});
     return r;
   };
   const send=(type,details={})=>postMessage({type,id,...details});
@@ -77,31 +81,48 @@ onmessage=async ({data})=>{
         weights(config,data.file)
       ]);
       if(policySize)progress(policySize);
-      player=await openEngine(binary,model,config.id);
+      player=await openEngine(binary,model,config.id);pending=null;
       send('ready',{trees:player.trees});
       return;
     }
+    if(type==='commit'){
+      if(!pending||'move' in data)throw Error('missing-search');
+      const {decision,prefix}=pending;
+      pending=null;
+      calls.push(...prefix);
+      play(decision.choice,'computed');
+      send('move',{state:stateOf(),decision,calls});
+      return;
+    }
     if(type==='reset'){
+      pending=null;
       // Recompute previous engine turns to restore the random stream and
       // the retained tree. Replaying stones alone changes subsequent decisions.
       try{
         player.reset([],data.seed??seed);
         calls.push({fn:'reset',seed:data.seed??seed});
         for(const [j,m] of data.moves.entries()){
-          if((j%2)+1!==data.human)search();
-          play(m);
+          const ours=(j%2)+1!==data.human;
+          if(ours&&search().choice!==m)throw Error('saved-move');
+          play(m,ours?'recomputed':'saved');
           if(j%16===15)send('restore',{n:j+1,total:data.moves.length});
         }
       }catch{player.reset();calls.push({fn:'reset',seed});send('invalid-save')}
-    }else if(type==='play'){
-      play(data.move);
+    }else if(pending)throw Error('pending-search');
+    else if(type==='play'){
+      play(data.move,data.human?'human':'record');
     }else if(type!=='advance')throw Error('command');
     const state=stateOf();
     const reply=!data.over&&!state.finished&&(data.human?state.side!==data.human:type==='advance');
     send('board',{state,reply,calls});
     if(reply){
       const decision=search();
-      play(decision.choice);
+      if(data.preview){
+        pending={decision,prefix:calls.slice()};
+        send('proposed',{state,decision,calls});
+        return;
+      }
+      play(decision.choice,'computed');
       send('move',{state:stateOf(),decision,calls});
     }
   }catch(err){send('error',{message:err.message})}

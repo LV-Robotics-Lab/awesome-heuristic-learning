@@ -188,3 +188,14 @@
   .g-records,.g-records [data-match=checked]{font-size:11px}
   .g-verify .g-report [data-match=captures]{font-size:11px}
 }
+
+/* A pending search can be inspected without putting a stone on the board. */
+.g-probe{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.g-probe label{display:flex;align-items:center;gap:6px;color:#c7d1c9;font-size:13px;cursor:pointer}
+.g-probe input{margin:0;accent-color:var(--action)}
+.g-probe button{font-size:13px;font-weight:530;border:1px solid #59625a;color:#f4f7ee;border-radius:5px;padding:5px 10px;min-height:31px}
+.g-probe button:last-child:not([hidden]){background:#2a302b}
+.go-match [data-phase=proposed]+.g-probe button{color:#ffaf87;border-color:#a55837}
+.go-match .g-execution [aria-current=step] code{color:#ffaf87}
+.go-match .g-execution [data-match=record-flow]{font:12px/1.5 var(--mono);overflow-wrap:anywhere;color:#f0d4b7}
+@media(max-width:375px){.g-probe label,.g-probe button{font-size:12px}}
