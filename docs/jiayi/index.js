@@ -130,6 +130,9 @@ function chooser(id,label,modes,columns,data,match,row,n=12){
     prev.disabled=page===0;
     next.disabled=start+n>=count;
     display.innerHTML=count?table(columns,results.slice(start,start+n).map(row),id==='atari'?'numbers':''):p(t('No matches. Try a shorter search.','没有匹配项。请试试更短的关键词。'),'muted');
+    if(id==='atari')for(const tr of display.querySelectorAll('tbody tr')){
+      Array.from(tr.cells).forEach((cell,i)=>{cell.dataset.label=columns[i]});
+    }
   };
   const search=()=>{
     page=0;
@@ -201,27 +204,73 @@ function searches(){
 }
 
 function arcade(){
-  const ready=S.atari.every(r=>r[5]!==null);
-  const cols=[t('Game · source','游戏与源码'),t('Input','输入'),t('Published','原文均分')];
-  if(ready)cols.push(t('Local','本地均分'),t('Exact starts','得分相同'));
-  const scored=S.atari.flatMap(r=>r[6]).length;
-  $('#atari').innerHTML=h('Atari · EnvPool 1.4.0')+p(link(t('Earlier experiment · 342 searches','前作 · 342 次搜索'),'#search57'),'muted')+
-    p(t('There are 104 games. Eight have an extra policy for raw RGB frames. The standard policy sees four preprocessed frames. Each mean covers 31 starts with 0–30 initial no-ops. Atari-57 is a subset of the standard runs.','共 104 个游戏，其中 8 个另有直接读取 RGB 图像的策略。标准版输入为预处理后的四帧图像。每组在开局先等待 0 至 30 帧，取 31 局平均。Atari-57 是标准配置的子集。'))+
-    p([src(t('Evaluation code','评估脚本'),'bnn','env/atari.py'),src(t('Original scores','原始分数'),'bnn','results/atari-openings.csv'),src('Atari-57','bnn','results/atari57.csv'),...(ready?[link(t('Local scores','本地结果'),docs.replace('README.md','openings.csv'))]:[])].join(' · '),'muted')+
-    (ready?p(t('The original evaluator reproduced the published score on ','用原始评估程序逐局重跑，')+'<strong>'+(3472-scored).toLocaleString('en-US')+' / 3,472</strong>'+t(' starts. Open a count to compare any differences by starting delay. Matching scores alone do not prove identical actions.',' 局得分完全相同。点击有偏差的数字可以查看起始延迟及两次得分。得分一致并不能保证每一步动作一致。'),'note'):p(t('These means come from the authors’ score file. They are separate from the RAM policies in the earlier essay.','下表均分取自作者成绩文件，与前一篇文章中读取内存的策略分开统计。'),'note'));
-  chooser('atari',t('Find a game','查找游戏'),{all:t('All inputs','全部输入'),standard:t('Standard','标准'),raw:'Raw RGB',suite:'Atari-57',...(ready?{changed:t('Differences','有偏差')}: {})},cols,S.atari,
-    ([game,mode,,suite,,,dif],q,key)=>game.toLowerCase().includes(q.replace(/\s/g,''))&&
-      (key==='all'||key==='standard'&&mode!=='Raw'||key==='raw'&&mode==='Raw'||key==='suite'&&suite&&mode!=='Raw'||key==='changed'&&dif.length>0),
-    ([game,mode,path,,reported,local,dif])=>{
-      const values=[src(game,'ep',path),mode==='Raw'?'Raw RGB':t('Standard','标准'),String(reported)];
-      if(ready){
-        const count=(31-dif.length)+' / 31';
-        values.push(String(local),dif.length?'<details><summary>'+count+'</summary>'+detail(t('Wait · original → local','等待帧 · 原始 → 本地'))+dif.map(([n,a,b])=>detail(n+' · '+a+' → '+b)).join('')+'</details>':count);
-      }
-      return values;
-    });
+  const section=$('#atari');
+  const cols=[t('Game · source','游戏与源码'),t('Input','输入'),t('Published mean','原文均分'),
+    t('Local mean','本地均分'),t('Exact scores','得分相同')];
+  const data=S.atari.map(([game,mode,path,suite,reported,local,scores,agent],id)=>({
+    game,mode,path,suite,reported,local,scores,agent,id,exact:scores.filter(([,a,b])=>a===b).length
+  }));
+  const total=data.reduce((n,d)=>n+d.scores.length,0);
+  const scored=data.reduce((n,d)=>n+d.exact,0);
+  const input=d=>d.mode==='Raw'?'Raw RGB':t('Standard','标准');
+  const number=n=>n.toLocaleString('en-US',{maximumFractionDigits:3});
+  const suite=data.filter(d=>d.agent!=null);
+  const compare=key=>[1,0,-1].map(x=>suite.filter(d=>Math.sign(d[key]-d.agent)===x).length).join(' / ');
+  const method=link(t('Why scores can differ','分数为何不同'),docs+'#a-one-pixel-difference');
+  section.innerHTML=h('Atari · EnvPool 1.4.0')+p(link(t('Earlier experiment · 342 searches','前作 · 342 次搜索'),'#search57'),'muted')+
+    p(t('We ran the author’s evaluator on 104 games. The standard policy reads four preprocessed frames. Eight games also have a policy that reads raw RGB. Each test starts with 0–30 idle frames. Atari-57 is a subset of the standard runs.',
+        '我们用作者的评估程序重跑了 104 个游戏。标准策略读取预处理后的四帧图像，其中 8 个游戏另有直接读取 RGB 图像的策略。每组在开局等待 0 到 30 帧。Atari-57 是标准配置的子集。'))+
+    p([src(t('Evaluation code','评估脚本'),'bnn','env/atari.py'),src(t('Original scores','原始分数'),'bnn','results/atari-openings.csv'),src('Atari-57','bnn','results/atari57.csv'),
+       link(t('Local scores','本地结果'),docs.replace('README.md','openings.csv'))].join(' · '),'muted')+
+    p('<strong>'+number(scored)+' / '+number(total)+'</strong>'+t(' scores matched exactly on Apple silicon. Open a count to see the seed and both scores for each start. Equal scores can come from different moves. ',
+        ' 局在 Apple 芯片上得分完全相同。点击计数可核对每局的种子和两次得分。得分相同并不保证动作序列相同。')+method,'note');
+  section.insertAdjacentHTML('beforeend',p(t('Against the published Agent57 means, the original 57-game results were higher, equal or lower in ','与 Agent57 发表的均分相比，按高于、等于、低于的顺序，原文 57 项分别为 ')+
+    '<b>'+compare('reported')+'</b>'+t(' games. The local counts are ',' 项，本地重跑为 ')+'<b>'+compare('local')+'</b>'+
+    t('. Starting conditions and preprocessing differ across studies.',' 项。两项研究的起始条件和图像预处理不同。'),'muted'));
+  chooser('atari',t('Find a game','查找游戏'),{all:t('All inputs','全部输入'),standard:t('Standard','标准'),raw:'Raw RGB',suite:'Atari-57',changed:t('Differences','有偏差')},cols,data,
+    (d,q,key)=>d.game.toLowerCase().includes(q.replace(/\s/g,''))&&
+      (key==='all'||key==='standard'&&d.mode!=='Raw'||key==='raw'&&d.mode==='Raw'||key==='suite'&&d.suite&&d.mode!=='Raw'||key==='changed'&&d.exact<d.scores.length),
+    d=>[src(d.game,'ep',d.path),input(d),number(d.reported),number(d.local),
+      '<button type="button" class="episode-count'+(d.exact<d.scores.length?' differs':'')+'" data-score="'+d.id+
+      '" aria-expanded="false" aria-label="'+text(d.game+' · '+input(d)+' · '+d.exact+' / '+d.scores.length+t(' exact scores. Inspect all starts.',' 局相同。核对每个起点。'))+'">'+
+      d.exact+' / '+d.scores.length+'</button>']);
+  function expand(btn){
+    const current=btn.getAttribute('aria-expanded')==='true';
+    section.querySelector('.episode-row')?.remove();
+    section.querySelector('.episode-count[aria-expanded="true"]')?.setAttribute('aria-expanded','false');
+    if(current)return;
+    const d=data[+btn.dataset.score];
+    const row=document.createElement('tr');
+    row.className='episode-row';
+    const cell=row.insertCell();
+    cell.colSpan=cols.length;
+    const label=text(d.game+' · '+input(d)),all=t('All starts','全部起点');
+    cell.innerHTML='<div class="episode-head"><strong>'+label+'</strong>'+
+      (d.exact===d.scores.length?'':'<label><input type="checkbox"> '+t('Differences only','只看偏差')+'</label>')+
+      '<button type="button">'+t('Close','收起')+'</button></div>'+
+      (d.agent==null?'':p(t('Earlier RGB search, best of three','前作 RGB 三次搜索最高分')+' · '+number(S.searches[d.game][3])+
+        t('　Agent57 mean','　Agent57 均分')+' · '+number(d.agent),'episode-ref'))+
+      '<div class="episode-scroll" role="region" tabindex="0" aria-label="'+label+' · '+all+'"><table><thead><tr>'+
+        [t('Wait','等待帧'),t('Seed','种子'),t('Published','原分'),t('Local','本地'),t('Change','差值')].map(a=>'<th scope="col">'+a+'</th>').join('')+
+      '</tr></thead><tbody>'+d.scores.map(([seed,a,b],i)=>
+        '<tr'+(a!==b?' class="differs"':'')+'><th scope="row">'+i+'</th><td>'+seed+'</td><td>'+number(a)+'</td><td>'+number(b)+'</td><td>'+
+          (b>a?'+':'')+number(b-a)+'</td></tr>').join('')+'</tbody></table></div>';
+    btn.closest('tr').after(row);
+    btn.setAttribute('aria-expanded','true');
+    const check=cell.querySelector('input');
+    if(check)check.onchange=()=>{
+      cell.classList.toggle('diff-only',check.checked);
+      cell.querySelector('.episode-scroll').scrollTop=0;
+    };
+    cell.querySelector('button').onclick=()=>{expand(btn);btn.focus()};
+    cell.onkeydown=e=>{if(e.key==='Escape'){expand(btn);btn.focus()}};
+    cell.scrollIntoView({block:'nearest'});
+  }
+  section.addEventListener('click',event=>{
+    const button=event.target.closest('.episode-count');
+    if(button)expand(button);
+  });
 }
-
 
 function vision(){
   const {refs,programs}=S.article;

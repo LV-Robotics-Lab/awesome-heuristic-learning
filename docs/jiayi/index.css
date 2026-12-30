@@ -71,12 +71,42 @@ main .detail{display:block;font-weight:400;font-size:13px;color:var(--dim);margi
   #studies td:nth-child(2){grid-row:2;grid-column:span 2;color:#525450}
 }
 #contents a:first-child{display:inline}
-#atari td details{padding:0}
-#atari td details summary{color:#a82c07}
-#atari td .detail{white-space:nowrap}
 main footer{justify-content:space-between}
 .search-game{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px;font-size:15px;font-weight:550}
 .search-game select{max-width:100%;font-family:inherit}
 #search57 .numbers .detail{white-space:nowrap}
 #search57 .numbers td:first-child{white-space:normal}
 @media(max-width:520px){#search57 :is(td,th){padding:9px 7px;font-size:13px}#search57 .numbers th{white-space:normal}}
+
+#atari .episode-count,#atari .episode-head button{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font:inherit;font-weight:550;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#bbb9af;cursor:pointer}
+#atari .episode-count::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#atari .episode-count[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#atari .differs,#atari button.episode-count:hover,#atari .episode-head button:hover{color:var(--link)}
+#atari .episode-row>td{padding:10px 15px 16px;white-space:normal;background:#f4f2ed}
+.episode-head{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:14px;padding:0 0 9px}
+.episode-head strong{flex:1;text-align:left;min-width:12ch}
+.episode-head label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:480}
+.episode-head input{accent-color:#b73a0c}
+.episode-scroll{overflow:auto;max-height:min(47vh,325px);overscroll-behavior:contain;background:var(--paper,#fff);border-radius:7px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+#atari .episode-scroll :is(td,th){text-align:right;white-space:nowrap;border-top:0;font-size:14px;padding:7px 12px;font-weight:450}
+#atari .episode-scroll thead th{position:sticky;top:0;background:#ebe9e3;color:#4d4f49;font-weight:550}
+#atari .episode-scroll tbody th{color:inherit;background:transparent}
+#atari .episode-scroll .differs{background:#fff1e9}
+#atari .diff-only .episode-scroll tbody tr:not(.differs){display:none}
+@media(max-width:700px){
+  #atari .numbers,#atari .numbers>tbody{width:100%;display:block}
+  #atari .numbers>thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #atari .numbers>tbody>tr:not(.episode-row){display:grid;align-items:baseline;grid-template-columns:1fr 1fr auto;gap:6px 12px;padding:13px 0;border-top:1px solid var(--line)}
+  #atari .numbers>tbody>tr>td{display:block;text-align:left;border:0;padding:0;white-space:normal;font-size:14px}
+  #atari .numbers>tbody>tr>td:first-child{grid-column:span 2;font-weight:600}
+  #atari .numbers>tbody>tr>td:is(:nth-child(2),:nth-child(5)){text-align:right}
+  #atari .numbers>tbody>tr>td:nth-child(2){font-size:13px;color:var(--dim)}
+  #atari .numbers>tbody>tr>td:nth-child(n+3)::before{content:attr(data-label);display:block;font-size:12px;color:var(--dim);margin-bottom:3px}
+  #atari .episode-row{display:block}
+  #atari .numbers>tbody>.episode-row>td{padding:10px 6px}
+  #atari .episode-head{font-size:13px;column-gap:12px}
+  #atari .episode-head strong{flex-basis:100%}
+  #atari .episode-head button{margin-left:auto}
+  #atari .episode-scroll :is(td,th){padding:6px 4px;font-size:12px}
+}
+#atari .episode-ref{text-align:left;margin:0 0 10px;font-size:13px;font-weight:450;color:var(--dim)}

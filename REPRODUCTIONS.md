@@ -32,6 +32,7 @@ The [line-by-line 6.2 starter](https://lv-robotics-lab.github.io/awesome-heurist
 
 A comparison on a recorded observation tests a policy’s response at that moment. A full episode tests how actions affect subsequent observations. The catalog lists these separately from the interactive environments.
 
+- [Atari scores](https://lv-robotics-lab.github.io/awesome-heuristic-learning/jiayi/#atari) · We ran the [upstream evaluator](tools/lbg/#beating-neural-nets-with-code) for all 31 initial delays in 112 game and input combinations. On Apple silicon, 3,366 of 3,472 scores matched. The [per-start table](tools/lbg/openings.csv) contains both scores and the seed for each test.
 - [Breakout and Pong](tools/paddle/) · Python and JavaScript agree on 294 observations measured from the essay clip and 7,230 controlled Pong inputs. [Author’s recordings](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-breakout).
 - [Pong](tools/pong100/) · The [three protocols](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-pong) share one reference entry. The 100-round archive contains 19 distinct policies. All 100 summary rows matched across [570 games](tools/pong100/scores.csv). All 30 final game logs matched byte for byte. A separate test compared 3,256,334 actions on 171,386 recorded observations.
 

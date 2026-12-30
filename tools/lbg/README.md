@@ -182,6 +182,15 @@ python3.12 -m venv /tmp/bnn
 /tmp/bnn/bin/python ../beating-neural-nets/env/mujoco_eval.py all11
 ```
 
+[Browse the individual scores](https://lv-robotics-lab.github.io/awesome-heuristic-learning/jiayi/#atari) or download the [full table](openings.csv). On Apple silicon with the stock wheels, 3,366 of 3,472 scores matched exactly. A matching score alone does not establish that every frame or action was identical.
+
+| Policy input | Games | Matching scores | Games matching at all 31 starts |
+|---|---:|---:|---:|
+| Four preprocessed frames | 104 | 3,118 / 3,224 | 93 |
+| Raw RGB | 8 | 248 / 248 | 8 |
+
+The eight RGB games also have four-frame runs. In the 57-game subset, 71 of 1,767 starts differed. The [controlled resize comparison](#a-one-pixel-difference) isolates one possible cause for Seaquest.
+
 The [MuJoCo output](mujoco.txt) uses the upstream exact comparison of return, step count and outcome for each of 256 seeds per task. Four tasks matched all starts. This direct run used Apple silicon. For Ant, the authors specify `NPY_DISABLE_CPU_FEATURES=AVX512F` on Linux x86-64. The [browser implementation](../envpool/README.md) uses the published XMLs compiled on Linux with MuJoCo 3.11.0 and generates its own starts with the libstdc++ draw order. It matches all 2,816 archived returns, lengths and outcomes.
 
 The separate five-start HalfCheetah experiment runs a policy from each essay without an online planner. [Run the two policies](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=cheetah&seed=101#envpool) or [compare every step](../mj36/README.md). Its five pairs of returns matched the original CSV byte for byte, with means 4,785.301 and 14,921.292. This result tests a different configuration from staged MPC above.
@@ -193,6 +202,41 @@ source_dir=$(cd ../beating-neural-nets && pwd)
 (cd /tmp/bnn-comparison && /tmp/bnn/bin/python "$source_dir/env/halfcheetah.py")
 cmp /tmp/bnn-comparison/runs/halfcheetah.csv "$source_dir/results/halfcheetah.csv"
 ```
+
+### A one-pixel difference
+
+The [Seaquest example](https://github.com/sail-sg/envpool/pull/462#issuecomment-8088625760) is sensitive to rounding at the edge of a submarine. The weighted gray value in the author’s test patch is 161.5. We reran the unchanged policy with seed 743519 and no initial wait. Both local builds use the same OpenCV source on Apple silicon. The second compilation changes only `imgproc/src/resize.cpp`. Each episode ran from a reset, with no edits to the observations.
+
+| OpenCV 4.12.0 | Patch value | Score | Synthetic pixels differing from the Linux x86-64 wheel |
+| --- | ---: | ---: | ---: |
+| macOS arm64 wheel | 162 | 569,800 | 66 |
+| Resize with `-ffp-contract=on` | 162 | 569,800 | 66 |
+| Resize with `-ffp-contract=off` | 161 | 615,070 | 0 |
+
+The synthetic test resizes 32 deterministic grayscale arrays with area interpolation and compares 225,792 output bytes. The largest pixel discrepancy was one gray level. We ran the Linux x86-64 wheel under emulation for this numerical test. The author’s published Linux episode scored 615,070. The patch shows how a rounding difference can affect the player. It does not identify the cause of every difference across games.
+
+Run [resize.py](resize.py) with the dependencies above to check the patch and synthetic arrays. The [local build](build-resize.sh) uses Apple Clang 21, CMake 4.5.1 and Ninja. From the repository root, use the Python 3.12 environment above, download the [source distribution](https://pypi.org/project/opencv-python-headless/4.12.0.88/#files) to a clean working directory, and run the following with its path in `WORK`.
+
+~~~sh
+TOOLS="$PWD/tools/lbg"
+BNN="$(cd ../beating-neural-nets && pwd)"
+export PATH="/tmp/bnn/bin:$PATH"
+cd "$WORK"
+src=opencv-python-headless-4.12.0.88.tar.gz
+echo "cfdc017ddf2e59b6c2f53bc12d74b6b0be7ded4ec59083ea70763921af2b6c09  $src" | shasum -a 256 -c - || exit 1
+tar -xzf "$src" opencv-python-headless-4.12.0.88/opencv
+sh "$TOOLS/build-resize.sh"
+python3 "$TOOLS/resize_variant.py"
+python3 "$TOOLS/resize.py" --output stock.bin
+for dir in on nofma/lib/python3
+do
+  PYTHONPATH="$PWD/$dir" python3 "$TOOLS/resize.py" --compare stock.bin
+  PYTHONPATH="$PWD/$dir" python3 "$TOOLS/openings.py" "$BNN" "$dir/seaquest.csv" \
+    --first --input NoFrameskip --games Seaquest
+done
+~~~
+
+The two diagnostic outputs stay separate from [the main results](openings.csv). Each CSV should start empty when changing a library build.
 
 ### Source coverage
 

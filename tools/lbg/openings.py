@@ -18,6 +18,7 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--first', action='store_true', help='Only the zero-no-op opening')
     parser.add_argument('--games', nargs='+', help='Select game names in the original spelling')
+    parser.add_argument('--input', choices=('NoFrameskip','Raw'), help='Only this observation mode')
     parser.add_argument('--part', type=int, default=0)
     parser.add_argument('--parts', type=int, default=1)
     args = parser.parse_args()
@@ -52,6 +53,8 @@ def main():
             if i % args.parts != args.part or key(r) in done:
                 continue
             if args.first and int(r['noops']):
+                continue
+            if args.input and r['input'] != args.input:
                 continue
             if args.games and r['game'] not in args.games:
                 continue
