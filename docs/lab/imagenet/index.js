@@ -10,6 +10,20 @@ const modelHash='975d91b0dd980d7c88977646cca1c3472d02c4d3d7b74466a359ad1ecd4c5f8
 const safe='target="_blank" rel="noopener noreferrer"';
 const fmt=n=>n.toLocaleString('en-US');
 const mb=(bytes/1048576).toFixed(2);
+// Ten didactic examples from the existing pinned 90-photo archive, across
+// all nine classes. Eight correct, two mistakes (one still inside Top 5).
+// Selection is based on published answers; it is not an accuracy estimate.
+export const curatedPhotos=Object.freeze([11,32,21,28,61,1,41,54,74,81].map(i=>i-1));
+export function sampleStats(rows){
+  return rows.reduce((s,r)=>({n:s.n+1,one:s.one+Number(r.v63[0]===r.label),
+    five:s.five+Number(r.v63.includes(r.label))}),{n:0,one:0,five:0});
+}
+export function gallerySelection(url,photos){
+  const item=Number(url.searchParams.get('photo'));
+  const direct=Number.isInteger(item)&&item>0&&item<=photos.length;
+  const tour=!direct||url.searchParams.get('gallery')==='showcase'&&curatedPhotos.includes(item-1);
+  return {index:direct?item-1:curatedPhotos[0],tour};
+}
 
 async function sample(row,signal){
   const response=await fetch(dataset,{credentials:'omit',referrerPolicy:'no-referrer',
@@ -113,8 +127,13 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     </div>
   </div>
   <div class="lab-note">
-    <div class="lab-caption">${t('Choose a photo, then run Jiayi Weng’s 6.3 classifier. Use Edges and Patches to inspect what it measures. Your own photos stay on this device.',
-      '选一张照片，运行翁家翌的 6.3 分类器。在「边缘」和「图块」里查看它提取的特征。本地照片不上传。')}</div>
+    <div class="lab-caption">
+      <div class="im-selection-stats" aria-live="polite"></div>
+      <div><small>${t('Fixed sample (90 photos, nine classes): 57/90 Top‑1 (63.3%), 72/90 Top‑5 (80%). Previous browser runs matched these counts. Author 6.3: ImageNet 50k 65.99% Top‑1 / 83.90% Top‑5; ImageNetV2 10k 52.12% / 71.43%. The fixed sample is not a random benchmark.',
+        '固定样本（90 张、9 类）：Top‑1 57/90（63.3%），Top‑5 72/90（80%），此前浏览器复跑计数相同。作者 6.3：ImageNet 5 万张 Top‑1 65.99% / Top‑5 83.90%；ImageNetV2 1 万张 52.12% / 71.43%。固定样本不是随机评测。')}</small></div>
+      <div><small>${t('Run computes a new result locally. Edges and Patches show measured features; uploaded photos stay on this device.',
+        '点击运行在本机重新计算；边缘与图块展示特征。自行上传的照片不离开此设备。')}</small></div>
+    </div>
     <span class="references">
       <button class="notes">${t('Project details','项目资料')}</button>
       <button class="upstream check-toggle">${t('Verification','复现核对')}</button>
@@ -128,7 +147,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   const layers=all('[data-layer]');
   const viewKeys=all('[data-mode]');
   const hint=$('.im-progress'),message=$('.im-message');
-  let session=0,idx=10,photo=null,row=null,custom=false,failed=false,problem='',loaded=false;
+  let session=0,idx=curatedPhotos[0],tour=true,photo=null,row=null,custom=false,failed=false,problem='',loaded=false;
   let at=-1,byLine=[],timer=0,selected=null,waiting=false,mode='idle',pre=null,final=null,ready=false;
   let localWeights=null,abort,worker=null,reading=false,retrieved=false,view='trace',percent=0,decoding=true;
   const details=[
@@ -276,6 +295,14 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   function label(id){
     return t(classes[id][0],zhClasses[id]||classes[id][0]);
   }
+  function selectionStats(){
+    const out=$('.im-selection-stats');
+    if(!row){out.textContent=t('Your own photo · no known ground truth.','自选照片 · 无已知真实标签。');return}
+    const groupRows=tour?curatedPhotos.map(i=>photos[i]):photos.slice(Math.floor(idx/10)*10,Math.floor(idx/10)*10+10);
+    const s=sampleStats(groupRows);
+    const scope=tour?t('Curated demonstration (not a benchmark)','精选演示（非评测集）'):label(row.label)+' · '+t('fixed class sample','该类固定样本');
+    out.textContent=scope+' · '+t('Author 6.3','原作 6.3')+': Top‑1 '+s.one+'/'+s.n+' · Top‑5 '+s.five+'/'+s.n;
+  }
   function ranking(){
     const items=rank.value==='here'?final:rank.value==='before'?pre:
       row?.[rank.value]?.map(id=>({id}));
@@ -319,7 +346,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     rank.options[0].disabled=false;
     rank.options[1].disabled=rank.options[2].disabled=!row;
     rank.options[3].disabled=true;
-    rank.value='here';
+    rank.value=row?'v63':'here';
     layers[1].disabled=layers[2].disabled=true;
     params.reset();panelImage.clear();if(photo)panelImage.setImage(photo);layer('photo');
     $('.im-trace').scrollTop=0;inspect();progress();ranking();controls();
@@ -328,12 +355,13 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     abort?.abort();abort=new AbortController();
     idx=number;
     row=local?null:photos[idx];custom=!!local;photo=null;decoding=true;failed=false;
-    group.value=custom?'custom':String(Math.floor(idx/10));
-    $('.im-nav span').textContent=custom?'—':(idx%10+1)+' / 10';
+    group.value=custom?'custom':tour?'showcase':String(Math.floor(idx/10));
+    $('.im-nav span').textContent=custom?'—':((tour?curatedPhotos.indexOf(idx):idx%10)+1)+' / 10';
     const url=new URL(location.href);
     if(custom)url.searchParams.delete('photo');else url.searchParams.set('photo',String(idx+1));
+    if(tour&&!custom)url.searchParams.set('gallery','showcase');else url.searchParams.delete('gallery');
     history.replaceState(null,'',url);
-    reset();
+    reset();selectionStats();
     const job=session;
     message.textContent=t('Opening photo…','正在读取照片…');
     try{
@@ -442,9 +470,18 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     const f=file.files[0];file.value='';
     if(f)choose(idx,f);
   };
-  group.onchange=()=>choose(byNumber(Number(group.value)*10));
-  $('.im-prev').onclick=()=>choose((idx+photos.length-1)%photos.length);
-  $('.im-next').onclick=()=>choose((idx+1)%photos.length);
+  group.onchange=()=>{
+    tour=group.value==='showcase';
+    choose(tour?curatedPhotos[0]:byNumber(Number(group.value)*10));
+  };
+  function navigate(direction){
+    if(tour){
+      const at=curatedPhotos.indexOf(idx);
+      choose(curatedPhotos[(at+direction+curatedPhotos.length)%curatedPhotos.length]);
+    }else choose((idx+direction+photos.length)%photos.length);
+  }
+  $('.im-prev').onclick=()=>navigate(-1);
+  $('.im-next').onclick=()=>navigate(1);
   $('.notes').onclick=()=>window.dispatchEvent(new CustomEvent('notes',{detail:'imagenet'}));
   function expand(){
     const on=main.classList.toggle('expanded');
@@ -459,14 +496,15 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     session++;clearTimeout(timer);worker?.terminate();abort?.abort();
   },{once:true});
   reset();
-  const url=new URL(location.href),item=Number(url.searchParams.get('photo'));
+  const url=new URL(location.href);
   const manifest=await fetch(new URL('./examples.json',import.meta.url),{signal});
   if(!manifest.ok)throw Error('Missing ImageNet photo index');
   ({classes,photos}=await manifest.json());
   if(signal.aborted)return;
+  group.add(new Option(t('Curated demo (10)','精选演示（10 张）'),'showcase'));
   for(let j=0;j<9;j++)group.add(new Option(label(photos[j*10].label),String(j)));
   const own=new Option(t('My photo','我的照片'),'custom');
   own.hidden=own.disabled=true;group.add(own);
   loaded=true;
-  choose(Number.isInteger(item)&&item>0&&item<=photos.length?item-1:10);
+  const initial=gallerySelection(url,photos);tour=initial.tour;choose(initial.index);
 }
