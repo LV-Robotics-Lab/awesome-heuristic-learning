@@ -58,9 +58,24 @@ export function tracePanel(scroll,t,focus,options={}){
     button.setAttribute('aria-expanded',String(!list.hidden));
     text(button,t(list.hidden?'Calls':'Code',list.hidden?'调用':'代码'));
   }
+  // Returning from Original or Calls can leave the viewport at line one
+  // even when every new cycle ends on the same line. Reveal it once when
+  // the main listing reopens. Preserve any explicitly selected visit.
+  function reveal(){
+    const row=rows?.[last?.line];
+    if(!row||selected>=0||expanded||!visible||!scroll.classList.contains('scrollcode'))return;
+    const r=row.getBoundingClientRect(),s=scroll.getBoundingClientRect();
+    if(r.bottom>s.bottom||r.top<s.top)scroll.scrollTop+=r.top-s.top-scroll.clientHeight*.4;
+  }
+  if(options.signal){
+    const resize=new ResizeObserver(reveal);
+    resize.observe(scroll);
+    options.signal.addEventListener('abort',()=>resize.disconnect(),{once:true});
+  }
   function open(on){
     expanded=on;display();
     if(last)paint(last,visible,rows,selected);
+    if(!on)reveal();
   }
   button.onclick=()=>open(!expanded);
   list.onkeydown=button.onkeydown=e=>{
@@ -95,7 +110,7 @@ export function tracePanel(scroll,t,focus,options={}){
   function paint(state,on,lines,pinned){
     if(!state?.trace)return;
     last=state;rows=lines;selected=pinned;
-    if(visible!==on){visible=on;display()}
+    if(visible!==on){visible=on;display();reveal()}
     if(!visible){picked=null;return}
     const trace=state.trace,{seq,ops,visited}=trace;
     // An RK stage or a search iteration may visit a line more than once.

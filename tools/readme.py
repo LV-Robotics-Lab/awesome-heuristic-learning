@@ -140,6 +140,7 @@ def bullet(e, site, lang):
         refs.append(link(label[lang],site+'#'+key))
         if key=='kori-locomotion':
             refs.append(link(('Swimmer','游动')[lang],SITE+('?lang=zh&' if lang else '?')+'control=swim#kori-locomotion'))
+            refs.append(link(('Walker','双足')[lang],SITE+('?lang=zh&' if lang else '?')+'env=walker&policy=feedback#classic'))
     if key=='bnn':
         refs.append(link(('Experiment index','实验索引')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')))
     if key=='lbg':

@@ -1,3 +1,4 @@
+import {special,walkerMenu} from '../koriwalker/menu.js';
 import {nested} from '../calls.js';
 import {environment,simulate,height} from './dynamics.js?v=torque';
 import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=paths';
@@ -67,6 +68,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
   if(Object.hasOwn(specs,params.get('env')))pick.value=params.get('env');
   for(let seed=1000;seed<1050;seed++)start.add(new Option(t('Seed ','种子 ')+seed,seed));
   if(/^(10[0-4]\d)$/.test(params.get('start')))start.value=params.get('start');
+  const walker=walkerMenu({panel,pick,version,start,finish,t,params,signal,seekTo});
   let task,key,env,policy;
   const runs={};
   const inputs=new Map();
@@ -84,7 +86,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
         .then(b=>{
           if(signal.aborted)return;
           meta.raw=decode.decode(b);
-          if(task&&pick.value===key&&policy!=='treeyeert'){task.raw=meta.raw;sourceChanged()}
+          if(task&&pick.value===key&&policy!=='treeyeert'&&!special(policy)){task.raw=meta.raw;sourceChanged()}
         }).catch(()=>{}); // The pinned source link remains usable offline.
     }
   };
@@ -95,7 +97,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
       .then(b=>{tree=JSON.parse(decode.decode(b))}).catch(()=>{treePending=null});
     return treePending;
   }
-  const [engine]=await Promise.all([boxEngine(signal),fetchPolicy('mountain'),fetchPolicy('cart'),fetchPolicy('acro'),
+  const [engine]=await Promise.all([boxEngine(signal),walker.preload(),fetchPolicy('mountain'),fetchPolicy('cart'),fetchPolicy('acro'),
     verified(planner().buffer,grid),pick.value==='acro'&&params.get('policy')==='tree'?loadTree():null]);
   if(signal.aborted)throw signal.reason;
   view.append(panel);
@@ -109,14 +111,14 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
   task={draw,reset(){
       last=null;
       const i=Number(start.value)-1000;
-      env=isBox(key)?engine.reset(key,policy,i):simulate(key,inputs.get(key)[i]);
+      env=special(policy)?walker.reset(policy):isBox(key)?engine.reset(key,policy,i):simulate(key,inputs.get(key)[i]);
       if(policy==='treeyeert'){
         env.strength=Number(motor.value)/100;
         env.threshold=clock();
       }
     },
     time(){return env.steps+' / '+environment[key].limit},
-    tick(){return isBox(key)?nested('tickBox',tickBox(env,policy)):tick(env,policy,tree)},
+    tick(){return special(policy)?walker.tick(task.emit):isBox(key)?nested('tickBox',tickBox(env,policy)):tick(env,policy,tree)},
     readout(){
       if(isBox(key))return meters(env,t);
       const [x,v,a]=env.state;
@@ -129,12 +131,13 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
         [[t('Cart','小车'),x.toFixed(3)+' m'],[t('Tilt','倾角'),(a*180/Math.PI).toFixed(2)+'°'],[t('Score','得分'),env.score]]:
         [[t('Position','位置'),x.toFixed(3)],[t('Velocity','速度'),v.toFixed(4)],[t('Score','得分'),env.score]];
     },
-    destroy(){treeLink.remove();trialLink.remove();scene?.dispose();engine.dispose()}
+    destroy(){treeLink.remove();trialLink.remove();scene?.dispose();walker.dispose();engine.dispose()}
   };
   function draw(){
     scene.paint(env);
     if(isBox(key)){
-      legend(env,policy,t,reading,force,notice);
+      if(special(policy))walker.render(reading,force,notice);
+      else legend(env,policy,t,reading,force,notice);
       finish.disabled=env.done;
       panel.dataset.score=String(env.score);
       panel.dataset.outcome=env.outcome||'';
@@ -205,6 +208,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
       if(isBox(key)){
         fetchPolicy(key);
         const choices=boxOptions(key,t);
+        if(key==='walker')choices.push(...walker.choices);
         version.replaceChildren(...choices.map(([v,name])=>new Option(name,v)));
         if(!update&&choices.some(([v])=>v===params.get('policy')))version.value=params.get('policy');
       }else if(key==='acro'){
@@ -229,15 +233,19 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
     policy=version.value;
     treeLink.hidden=policy!=='tree';
     trialLink.hidden=!isBox(key);
-    if(isBox(key))trialLink.href=link('heuristic_learning/results/trials.jsonl#L'+lineFor(key,policy));
+    const custom=walker.configure(policy);
+    trialLink.textContent=custom?t('Experiment guide','实验说明'):t('Trial parameters','实验参数');
+    if(custom)trialLink.href=custom.reference;
+    else if(isBox(key))trialLink.href=link('heuristic_learning/results/trials.jsonl#L'+lineFor(key,policy));
     const six=policy==='treeyeert';
     comparison.hidden=!six;
     const changed=six&&(threshold.value!=='52'||motor.value!=='100');
-    Object.assign(task,six?alternate:runs[key],six?thresholdProgram(t,clock(),Number(motor.value)/100):
+    if(custom)Object.assign(task,custom);
+    else Object.assign(task,six?alternate:runs[key],six?thresholdProgram(t,clock(),Number(motor.value)/100):
       isBox(key)?boxProgram(key,policy,t):describe(key,policy,t));
-    verify?.(six?policy:null);
+    verify?.(custom?'koriwalker':six?policy:null);
     task.dt=(isBox(key)||key==='cart') ? .02 : key==='acro' ? .2 : .071;
-    el.textContent=six?(changed?t('Variant','对照组'):'178 B'):environment[key].name.split('-')[0];
+    el.textContent=custom?(policy==='gym'?'Gymnasium':'Kori · 50 Hz'):six?(changed?t('Variant','对照组'):'178 B'):environment[key].name.split('-')[0];
     task.reset();
     if(update){
       const url=new URL(location.href);
@@ -250,7 +258,8 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
     }
   }
   configure();
-  pick.onchange=version.onchange=start.onchange=threshold.onchange=motor.onchange=configure;
+  pick.onchange=start.onchange=threshold.onchange=motor.onchange=configure;
+  walker.bind(configure,()=>policy);
   jump.onclick=()=>{
     const n=env.flips;
     seekTo(()=>env.flips>n,true);

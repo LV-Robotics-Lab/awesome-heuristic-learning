@@ -262,6 +262,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The pump input is recorded. After initialization the model predicts the lower sensor without reading it again. The upper tank has no measured level.',
       '泵的输入来自记录。初始化后模型不再读取下水箱传感器，独立往后预测。上水箱没有实测水位。'),
     'compact/README.md#cascaded-tanks','compact/check_tanks.py',t('Notebook check','原程序核验'));
+  if(id==='classic'&&revision==='koriwalker')return row('BipedalWalker · Kori · Box2D',
+    t('On 80 terrains the landing controller finished 77 times, the fixed landing rule 72 times and the Gymnasium heuristic 6 times. Chrome and native Python agreed on all 297,074 actions, observations and rewards.',
+      '80 个地形中，落脚修正版走完全程 77 次，固定落脚版 72 次，Gymnasium 自带策略 6 次。Chrome 与原生 Python 的 297,074 步动作、观测和奖励逐项一致。'),
+    t('All 200 comparable study rows matched. We also tested fixed landing on the 40 replication starts. The six braking coefficients for the archived catch variant are missing. The neural TQC result is reported separately.',
+      '与作者可核对的 200 局全部一致。另在 40 个复核开局上测试了固定落脚版。存档中 catch 版本缺少六个制动参数。神经网络 TQC 的结果单独列出。'),
+    'koriwalker/README.md','koriwalker/results.csv');
   if(id==='classic'&&revision==='treeyeert')return row('Acrobot · treeyeert · 178 B',
     t('The original six lines and the browser chose identical actions on all 50 standard starts. For all six settings, 299 of 300 trajectories matched unmodified Gymnasium. With consistent rounding, all 634,746 actions across 7,700 runs matched.',
       '原始六行代码与网页在标准的 50 个开局上每步动作相同。六组对照共 300 局，299 局与原生 Gymnasium 完全一致。统一浮点舍入后，7,700 局共 634,746 个动作全部一致。'),

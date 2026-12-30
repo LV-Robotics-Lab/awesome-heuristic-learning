@@ -8,18 +8,18 @@ import {settings as koriOptions,controls as koriControls} from './kori/controls.
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js';
-import {attachChecks} from './checks.js?v=verify5';
+import {attachChecks} from './checks.js?v=walk6';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=demos5';
+import {tables,visibleTables,tableParams} from './tables.js?v=walk6';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=demos5';
+import {sceneMenu} from './envpool/controls.js?v=walk6';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=paths';
-import {tracePanel} from './trace-panel.js';
-import {annotations} from './inspect.js?v=demos5';
+import {tracePanel} from './trace-panel.js?v=walk6';
+import {annotations} from './inspect.js?v=walk6';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -271,7 +271,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=demos5').then(({mount})=>{
+    import('./go63/index.js?v=walk6').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -333,7 +333,9 @@ function choose(id,scroll=false,restore=null){
     '<span class="runstate"></span><button class="enlarge" aria-label="'+tr('Expand demo','放大实验')+'" title="'+tr('Expand demo','放大实验')+'">'+svg('expand')+'</button></div></div>'+
     '<div class="lab-note"><div class="lab-caption"><span class="blurb"></span></div><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media||source.films?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><button type="button" class="upstream check-toggle">'+tr('Verification','复现核对')+'</button><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
   // The evidence button can be opened before the control module loads.
-  const revision=id==='classic'&&search.get('env')==='acro'?search.get('policy'):options?.revision;
+  const specialWalker=id==='classic'&&search.get('env')==='walker'&&
+    ['feedback','nofoot','gym'].includes(search.get('policy'));
+  const revision=specialWalker?'koriwalker':id==='classic'&&search.get('env')==='acro'?search.get('policy'):options?.revision;
   attachChecks(panel,{id,t:tr,pool,grip,sensor,player:go?.player,revision});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
@@ -360,7 +362,7 @@ function choose(id,scroll=false,restore=null){
   const historyView=tracePanel(scroller,tr,line=>{
     if(playing){playing=false;drive?.clear();buttons()}
     selected=-1;lineFocus(line);
-  });
+  },{signal});
   let fixedTick=null,selected=-1,explainCode;
   let task,runner,worker,stage,ready=false,clock=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,
       busy=false,finishing=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
@@ -609,8 +611,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=demos5');
-      worker=new Worker(new URL('./worker.js?v=demos5',import.meta.url),{type:'module'});
+      const studio=id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=walk6');
+      worker=new Worker(new URL('./worker.js?v=walk6',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -646,7 +648,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=demos5');
+      const mod=await import('./'+moduleName+'/index.js?v=walk6');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,

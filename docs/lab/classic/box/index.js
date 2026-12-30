@@ -43,7 +43,7 @@ export function meters(env,t){
     [t('Offset','偏移'),(x-10).toFixed(2)+' m'],
     [t('Tilt','倾角'),(a*180/Math.PI).toFixed(1)+'°'],score
   ];
-  return [[t('Travel','前进'),(x-14/3).toFixed(2)+' m'],
+  return [[t('Travel','前进'),(x-(env.x0??14/3)).toFixed(2)+' m'],
     [t('Tilt','倾角'),(a*180/Math.PI).toFixed(1)+'°'],score];
 }
 export function legend(env,id,t,reading,force,notice){

@@ -102,7 +102,12 @@ function walkerStep(env,action){
   const potential=130*x/30-5*abs(angle);
   let reward=potential-env.potential;
   env.potential=potential;
-  for(const a of action)reward-=.00035*80*Math.min(abs(a),1);
+  // NumPy 2 preserves the dtype of the Kori policy's scalar action.
+  // The other Classic trials use the original double-precision reward.
+  for(const a of action){
+    const amount=Math.min(abs(a),1);
+    reward=env.numpy2?f(f(reward)-f(f(.00035*80)*amount)):reward-.00035*80*amount;
+  }
   if(raw[20]||x<0){env.outcome='fell';reward=-100}
   if(x>190*(14/30))env.outcome='finish';
   env.state=Float32Array.from(state);

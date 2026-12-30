@@ -281,21 +281,22 @@
       "Classic control with Gymnasium",
       "Gymnasium 经典控制"
     ],
-    "author": "Jiayi Weng · treeyeert",
+    "author": "Jiayi Weng · treeyeert · koriyoshi2041",
     "year": 2026,
     "summary": [
       "Compare controllers on the same terrain or starting state. Land a spacecraft, walk on two legs, climb a hill, balance a pole or swing up a jointed arm.",
       "在相同地形或起点上切换控制器，观察飞船着陆、双足行走、小车爬坡、单杆平衡和双连杆摆起。"
     ],
     "detail": [
-      "The walker swaps a fixed rhythm for feedback from its feet. On terrain 1025 one gait falls at step 805 and the next stays upright to step 1,600. The lander reads eight numbers and selects one of four actions. Across the two tasks all 400 scores and lengths match the published trials. MountainCar planning cuts the mean from 117.98 steps to 107.64. Both CartPole rules last 500 steps. On Acrobot the revised rule is faster on 31 starts and slower on 16. Chrome matches the archive on all 150 Acrobot runs. Local Python differs on three. A separate 178-byte Acrobot controller by treeyeert reverses an elbow decision after a clock threshold. Under the standard motor it averaged 70.24 steps on these 50 starts.",
-      "双足行走从按节拍摆腿改为根据脚底接触换腿。地形 1025 上，步态 2 在第 805 步摔倒，步态 3 坚持到了第 1,600 步。着陆器每步读 8 个数，从 4 个动作里选一个。两项任务共 400 局，得分和步数都与发布记录一致。爬坡车规划版的平均步数从 117.98 降到 107.64。单倒立摆两版都坚持了 500 步。双连杆改进版在 31 个起点上更快，16 个更慢。Chrome 的 150 局双连杆结果与原记录一致，本地 Python 有三局不同。 treeyeert 独立给出的 178 字节双连杆控制器在达到时间阈值后会有条件地反向施力。使用标准力矩，在同样 50 个开局上平均用 70.24 步。"
+      "The walker swaps a fixed rhythm for feedback from its feet. On terrain 1025 one gait falls at step 805 and the next stays upright to step 1,600. The lander reads eight numbers and selects one of four actions. Across the two tasks all 400 scores and lengths match the published trials. MountainCar planning cuts the mean from 117.98 steps to 107.64. Both CartPole rules last 500 steps. On Acrobot the revised rule is faster on 31 starts and slower on 16. Chrome matches the archive on all 150 Acrobot runs. Local Python differs on three. A separate 178-byte Acrobot controller by treeyeert reverses an elbow decision after a clock threshold. Under the standard motor it averaged 70.24 steps on these 50 starts. Kori’s separate walker study uses 80 other terrains. In that test 77 runs reached the finish with the tuned program and 6 with Gymnasium’s heuristic.",
+      "双足行走从按节拍摆腿改为根据脚底接触换腿。地形 1025 上，步态 2 在第 805 步摔倒，步态 3 坚持到了第 1,600 步。着陆器每步读 8 个数，从 4 个动作里选一个。两项任务共 400 局，得分和步数都与发布记录一致。爬坡车规划版的平均步数从 117.98 降到 107.64。单倒立摆两版都坚持了 500 步。双连杆改进版在 31 个起点上更快，16 个更慢。Chrome 的 150 局双连杆结果与原记录一致，本地 Python 有三局不同。 treeyeert 独立给出的 178 字节双连杆控制器在达到时间阈值后会有条件地反向施力。使用标准力矩，在同样 50 个开局上平均用 70.24 步。Kori 的双足实验另用 80 个地形。调参版走完全程 77 次，Gymnasium 自带策略 6 次。"
     ],
     "links": {
       "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/hl_benchmark/policies",
       "Report": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/heuristic_policy_explainer.md",
       "Scores": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/trials.jsonl",
       "Protocol": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/README.md",
+      "Kori · Walker": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/locomotion/biped_policy.py",
       "treeyeert · 178 B": "https://seventianyu.github.io/content/Six_Lines_of_Python_Beat_a_Neural_Network_Why_52.html",
       "Acrobot · X": "https://x.com/treeyeert123/status/2138201283068907674"
     },
@@ -1875,19 +1876,19 @@
     "id": "kori-locomotion",
     "category": "control",
     "name": [
-      "Quadruped recovery and swimmer steering",
-      "四足恢复与游动转向"
+      "Quadruped, swimmer and biped",
+      "四足恢复、游动转向与双足行走"
     ],
     "author": "BIGPINE6000 · koriyoshi2041",
     "year": 2026,
     "size": "Python",
     "summary": [
-      "A quadruped slows its first strides after a motor fault. A three-link swimmer corrects its heading with two rows of coefficients.",
-      "四足机器人在电机干扰后减小起跑幅度。三段式游泳机器人用两行系数修正朝向。"
+      "A quadruped eases back into motion after a fault. A swimmer corrects its heading. A biped uses speed and lean to place its next foot.",
+      "四足机器人在电机干扰后减小起跑幅度。三段式游泳机器人修正朝向。双足机器人根据速度与倾角调整落脚点。"
     ],
     "detail": [
-      "The authors tested a 0.8 s override on 40 drops. Continuing the gait recovered twice. Posture feedback recovered 37 times, and a gentler restart recovered all 40. The browser can give different outcomes on individual drops. In Swimmer, removing heading feedback drops the mean return from 355.95 to 150.28 on 40 replication starts.",
-      "作者在 40 次抛落中施加 0.8 秒电机干扰。沿用原步态只恢复 2 次，姿态反馈恢复 37 次，缓启恢复 40 次。浏览器个别开局的结果会有差异。游泳任务的 40 个复核开局中，去掉朝向反馈后平均回报从 355.95 降为 150.28。"
+      "The authors tested a 0.8 s override on 40 drops. Continuing the gait recovered twice. Posture feedback recovered 37 times, and a gentler restart recovered all 40. The browser can give different outcomes on individual drops. In Swimmer, removing heading feedback drops the mean return from 355.95 to 150.28 on 40 replication starts. On 80 BipedalWalker terrains, the tuned program finished 77 times and Gymnasium’s heuristic finished 6 times.",
+      "作者在 40 次抛落中施加 0.8 秒电机干扰。沿用原步态只恢复 2 次，姿态反馈恢复 37 次，缓启恢复 40 次。浏览器个别开局的结果会有差异。游泳任务的 40 个复核开局中，去掉朝向反馈后平均回报从 355.95 降为 150.28。80 个双足地形中，调参版走完全程 77 次，环境自带策略 6 次。"
     ],
     "links": {
       "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/quadruped/restart.py",
@@ -1895,14 +1896,16 @@
       "Recovery results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/supplement/quadruped.csv",
       "Swimmer": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/swimmer/policy.py",
       "Feedback tests": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/swimmer/USAGE.md",
-      "Steering results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/swimmer/replication.csv"
+      "Steering results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/swimmer/replication.csv",
+      "Walker": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/locomotion/biped_policy.py",
+      "Walking tests": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/locomotion/USAGE.md"
     },
     "scope": {
       "kind": "named",
       "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/quadruped/USAGE.md",
       "why": [
-        "The authors change feedback and startup amplitude on paired starts. Both tasks have executable controllers and fixed MuJoCo test panels.",
-        "作者在相同的开局下调整反馈与起步幅度。两个任务均提供可执行的控制器和固定的 MuJoCo 测试组。"
+        "The authors change feedback and startup amplitude on paired starts. All three tasks have executable controllers and fixed test panels in MuJoCo or Box2D.",
+        "作者在相同的开局下调整反馈与起步幅度。三个任务均提供可执行的控制器与固定的 MuJoCo 或 Box2D 测试组。"
       ]
     }
   },

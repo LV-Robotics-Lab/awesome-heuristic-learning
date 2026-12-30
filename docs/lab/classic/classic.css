@@ -65,3 +65,34 @@
   .cl-threshold:not([hidden])~.cl-legend button{font-size:11px;flex-shrink:0}
   .cl-threshold:not([hidden])~.cl-legend span{font-size:11px}
 }
+
+.kw-loading,.kw-motors{position:absolute;z-index:2;top:10px;right:10px;color:#e1f4ea;background:#112023e3;border-radius:8px;font-size:12px;line-height:1.4;padding:8px 10px}
+.kw-loading{max-width:82%;color:#fff}
+.kw-motors{box-sizing:border-box;width:158px;font-size:11px}
+.kw-motors>div:first-child{margin-bottom:6px;color:#b0c7c3}
+.kw-motors[data-pending=yes]>div:first-child{color:#ffd4a7}
+.kw-channel{display:grid;align-items:center;grid-template-columns:39px minmax(16px,1fr) 35px;gap:4px;margin-bottom:3px}
+.kw-channel span{white-space:nowrap}
+.kw-channel i{height:5px;background:#476465;border-radius:2px;position:relative}
+.kw-channel i::after{content:"";position:absolute;height:9px;top:-2px;left:50%;width:1px;background:#ffffffe0}
+.kw-channel em{position:absolute;top:0;bottom:0;background:#73e5d1}
+.kw-channel:nth-child(n+4) em{background:#ffa378}
+.kw-channel b{font:500 11px var(--mono,monospace);text-align:right}
+.kw-motors button{cursor:pointer;width:100%;padding:4px 0 0;color:#a9efd9;background:none;border:0;border-top:1px solid #ffffff30;font:inherit;font-size:12px;font-weight:500;line-height:1.5;text-align:left}
+.kw-motors button:disabled{opacity:.5;cursor:default}
+.kw-motors button:hover:not(:disabled){color:white}
+@container stage (max-width:465px){
+  .kw-open:has(.cl-physical) .cl-controls{grid-template-columns:1.04fr 1fr 1.05fr}
+  .kw-motors{width:124px;right:6px;top:6px;font-size:10px;padding:6px}
+  .kw-channel{grid-template-columns:35px minmax(10px,1fr) 31px;gap:3px;margin-bottom:2px}
+  .kw-channel b{font-size:10px}
+  .kw-motors button{font-size:11px}
+  .kw-motors>div:first-child{margin-bottom:4px}
+}
+@container stage (max-width:350px){
+  .kw-open:has(.cl-physical) .cl-controls{grid-template-columns:1.11fr .98fr 1fr;padding-inline:5px;gap:4px}
+  .kw-open:has(.cl-physical) .cl-controls select{padding-inline:1px;font-size:11px}
+  .kw-open:has(.cl-physical) .cl-legend{font-size:11px;gap:6px}
+  .kw-motors{width:113px;padding:5px}
+  .kw-motors>div:first-child{letter-spacing:-.2px}
+}
