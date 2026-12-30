@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {upstream} from '../../docs/lab/maskless/manifest.js';
 
 delete process.env.MASKLESS_REFERENCE;
-const {page,origin,close,errors}=await launch();
+const {page,origin,close,errors}=await launch(process.argv.find(s=>/^https?:/.test(s)));
 const inputs=JSON.parse(readFileSync(new URL('../../docs/lab/maskless/inputs.json',import.meta.url)));
 const native=JSON.parse(readFileSync(new URL('./native.json',import.meta.url)));
 const q=s=>page.locator(s),bench=q('.bench.maskless'),canvas=q('.ms-canvas');

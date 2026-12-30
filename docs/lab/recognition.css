@@ -128,3 +128,58 @@
  .sc-note a{font-size:10px}
  .sc-sets button,.li-controls button,.li-controls select{font-size:11px}
 }
+
+/* Both directions share one MNIST tab. Keep the selector visible on phones. */
+.stage-head .digit-picker,.ink396 select{
+  color-scheme:dark;background:#292d29;color:#f0f2ed;min-width:0;
+  font:500 14px/1.2 Geist,system-ui,sans-serif;padding:6px 9px;
+  cursor:pointer;border-radius:6px;border:1px solid #535951
+}
+.stage-head strong:has(.digit-picker){display:flex;gap:10px;align-items:center}
+.ink396{
+  width:100%;height:100%;padding:clamp(9px,2.5cqw,16px);gap:clamp(8px,2cqw,13px);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  color:#f0f2ed;background:#171917;font-size:14px;overflow:hidden
+}
+.ink396,.ink396 *{box-sizing:border-box}
+.ink396 button{
+  border:1px solid #424740;background:#252824;color:inherit;cursor:pointer;
+  padding:0;min-width:0;min-height:30px;border-radius:6px;font:500 15px Geist,system-ui,sans-serif
+}
+.ink396 button:hover{background:#383e37}
+.ink396 button[aria-pressed=true]{background:#ff673d;color:#151814;border-color:#ff673d}
+.ink396 :is(button,select,input):focus-visible,.digit-picker:focus-visible{outline:2px solid #ff8b69;outline-offset:2px}
+.ink-classes{display:grid;gap:clamp(3px,1cqw,8px);grid-template-columns:repeat(10, minmax(0,1fr))}
+.ink-trace{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);min-height:0;gap:clamp(10px,4cqw,28px)}
+.ink396 canvas{height:100%;width:100%;min-width:0;min-height:0;display:block}
+.ink-inspect{display:grid;min-height:0;min-width:0;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+.ink-label,.ink-more{display:flex;align-items:center;gap:7px;min-width:0}
+.ink-label{font-weight:500;justify-content:space-between;line-height:1.3}
+.ink-label span+span{color:#afb7b0;font:12px var(--mono)}
+.ink-bytes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;margin-top:5px}
+.ink-bytes code{text-align:center;background:#30362f;line-height:1.85;color:#f9bb91;border-radius:3px;font-family:var(--mono)}
+.ink-more{gap:10px}
+.ink-more button{font-size:23px;width:32px;height:30px;line-height:1}
+.ink-more input{accent-color:#ff673d;flex:1;min-width:0;cursor:pointer;margin:0}
+.ink-more output{font:13px var(--mono);min-width:8ch;text-align:right}
+.ink396 .ink-model{width:100%}
+@container stage (max-width:520px){
+  .ink396{font-size:13px}
+  .stage-head:has(.digit-picker) strong:has(.digit-picker){display:flex;font-size:0;gap:0}
+  .stage-head .digit-picker{font-size:13px;padding-inline:6px}
+  .stage-head:has(.digit-picker) .elapsed{font-size:11px}
+  .ink396 .ink-model{font-size:12px;padding:6px 3px}
+  .ink-trace{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:9px}
+}
+@container stage (max-width:415px){
+  .stage-head:has(.digit-picker):has(.d-dataset label:not([hidden])) .elapsed{display:none}
+  .stage-head:has(.digit-picker):has(.d-dataset label:not([hidden])) .d-dataset{margin-left:auto}
+  .ink-label span+span{display:none}
+}
+@container stage (max-width:345px){
+  .stage-head:has(.digit-picker) .elapsed{font-size:10.5px}
+  .stage-head:has(.digit-picker) .d-dataset button{padding-inline:4px;font-size:11px}
+  .stage-head .digit-picker{font-size:11px;padding-inline:3px}
+  .ink396 .ink-model{font-size:11px}
+  .ink-classes button{font-size:13px}
+}

@@ -21,18 +21,18 @@ import {settings as lettersOptions,controls as lettersControls} from './letters/
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {handControls} from './wuji/controls.js?v=cube1';
-import {attachChecks} from './checks.js?v=msfirst';
+import {attachChecks} from './checks.js?v=ink396';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=msfirst';
+import {tables,visibleTables,tableParams} from './tables.js?v=ink396';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=msfirst';
+import {sceneMenu} from './envpool/controls.js?v=ink396';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=msfirst';
-import {tracePanel} from './trace-panel.js?v=msfirst';
-import {annotations} from './inspect.js?v=msfirst';
+import {Runner} from './runner.js?v=ink396';
+import {tracePanel} from './trace-panel.js?v=ink396';
+import {annotations} from './inspect.js?v=ink396';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -122,7 +122,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['kori-load','wuji','dexcuber','kws','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['kori-load','wuji','dexcuber','kws','ink396','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
@@ -287,6 +287,7 @@ function choose(id,scroll=false,restore=null){
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
+    if(active==='ink396')for(const p of ['digit','draw','ink'])url.searchParams.delete(p);
     if(active==='flow')for(const k of ['compare','fluid','inlet','jet','jetRef'])url.searchParams.delete(k);
     if(active==='imagenet')for(const key of ['photo','gallery'])url.searchParams.delete(key);
     if(active==='hlimage')url.searchParams.delete('pair');
@@ -302,7 +303,7 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(sports.includes(id)?sports[0]:id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='ink396'?'mnist':sports.includes(id)?sports[0]:id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
   if(['kws','pybot','hlimage','imagenet','flow','maskless','codefield','rps','billiards'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
@@ -343,7 +344,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=msfirst').then(({mount})=>{
+    import('./go63/index.js?v=ink396').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -439,6 +440,8 @@ function choose(id,scroll=false,restore=null){
       '10 号开局有两次接触。点「首次接触」看普通碰撞，点「首次发射」看仿真器怎样把强力出击改向球门中心。'),
     'tiny-return':tr('The arm plans when its opponent strikes and corrects the swing once at the bounce. Orange shows a trial, mint follows the ball. The 1,547-byte program compresses to 864 bytes.',
       '对手击球时规划挥拍，球落台时再修正一次。橙色表示候选方案，薄荷绿色表示球路。精简后的程序为 1,547 字节，经 Brotli 压缩后为 864 字节。'),
+    ink396:tr('Choose a digit and watch nine points turn into handwriting. Compare versions on the same noise sample. The reward measures similarity across a batch of digits.',
+      '选择一个数字，看九个点变成手写体。不同版本可以使用同一份噪声。奖励比较的是两组数字图像的分布。'),
     mnist:tr('Each program reads one 28 × 28 image. Test them on 10,000 digits, then step through a mistake. The bytes in key come from the selected program.','输入是 28 × 28 的灰度图，key 是程序自带的字节串。可在 1 万张测试图上运行所有程序，再挑一张错例逐行查看。'),
     tanks:tr('Only the lower tank has a recorded water level. The white line shows the reading. The orange ring predicts it from the pump history.','只有下水箱有水位记录。白线是传感器实测值，橙环是模型根据初始读数和水泵输入预测的水位。'),
     cbwbt:pool?.note,
@@ -718,8 +721,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=msfirst');
-      worker=new Worker(new URL('./worker.js?v=msfirst',import.meta.url),{type:'module'});
+      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=ink396');
+      worker=new Worker(new URL('./worker.js?v=ink396',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -755,9 +758,19 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=msfirst');
+      const mod=await import('./'+moduleName+'/index.js?v=ink396');
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
+      if(id==='mnist'||id==='ink396'){
+        const picker=document.createElement('select');
+        picker.className='digit-picker';
+        picker.ariaLabel=tr('MNIST task','手写数字任务');
+        picker.add(new Option(tr('Recognize','识别'),'mnist'));
+        picker.add(new Option(tr('Generate','生成'),'ink396'));
+        picker.value=id;
+        picker.onchange=()=>{location.hash=picker.value};
+        panel.querySelector('.stage-head strong').append(picker);
+      }
       if(id==='commands')panel.querySelector('.stage-head strong').replaceWith(speechPicker(id));
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,

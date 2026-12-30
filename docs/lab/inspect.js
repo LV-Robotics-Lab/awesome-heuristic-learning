@@ -298,6 +298,18 @@ export function annotations(id,task,t,intro,rows) {
     if(id==='wuji'&&line.startsWith('packed ='))live.push(inspectWuji(statement,body,task,t));
     if((id==='pen'||id==='kori-load')&&line.startsWith('packed ='))live.push(packedTargets(statement,body,task,t));
     if(id==='pen'&&line.startsWith('chars ='))change=poses(body,task,t);
+    if(id==='ink396'&&line.startsWith('key =')){
+      statement.replaceChildren('key = b"');
+      for(let c=0;c<10;c++){
+        const part=add(statement,'span','str',task.key.slice(9*c,9*c+9));
+        part.title=t('Digit ','数字 ')+c+' · key['+9*c+':'+(9*c+9)+']';
+        if(task.digit===c)part.classList.add('target-active');
+      }
+      statement.append('"');
+      copyCode(body,statement,t('Copy key','复制 key'),t);
+      const codes=Array.from(task.key.slice(9*task.digit,9*task.digit+9),s=>s.charCodeAt(0));
+      add(body,'code','payload',codes.join(' '));
+    }
     if(id==='mnist'&&line.startsWith('key ='))bytes(body,task.key,statement,t);
     if(id==='mnist'&&line.startsWith('W = split_bits')){
       add(body,'p','legend',t('Left to right, each bit selects one feature starting at f[0].','从左到右，每一位对应一个特征，从 f[0] 开始。'));

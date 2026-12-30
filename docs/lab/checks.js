@@ -364,6 +364,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('All reported numbers matched in 1,963 trials. The largest differences were 0.03107 mm and 0.07206°. Individual contact paths can differ.',
       '1,963 次实验的全部报告值完全一致。位置最大偏差 0.03107 毫米，角度最大偏差 0.07206°。接触过程可能有差别。'),
     'fivedemos/README.md','fivedemos/episodes.csv');
+  if(id==='ink396')return row('EvoCode · 396 B · NumPy + SciPy',
+    t('Chrome reproduced 5,000 images from the original inputs. All 3,920,000 grayscale bytes matched Python. We also checked the noise, curve and pixel coordinates.',
+      'Chrome 根据原始输入生成 5,000 张图像。3,920,000 个灰度字节全部与 Python 一致。另核对了噪声、曲线和像素坐标。'),
+    t('The original evaluator reproduced all four development rewards and the final test reward of 0.94613. It compares batches of generated and real images. A single sample has no reward.',
+      '原评测器复现了四版开发奖励，终版测试奖励为 0.94613。评分比较一批生成图与真图的分布，单张图没有这个分数。'),
+    'ink396/README.md','ink396/browser.json');
   if(id==='mnist')return row(t('MNIST · Six classifiers','MNIST · 六种分类程序'),
     t('All 60,000 predictions on the 10,000 test images matched the NumPy and Jelly programs. The six programs disagree on 1,069 images.',
       '6 个程序分别跑完 10,000 张测试图。浏览器的 60,000 个预测都和对应的 NumPy 或 Jelly 原程序一致。程序之间在 1,069 张图上存在分歧。'),

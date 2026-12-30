@@ -1,0 +1,67 @@
+{
+  "browser": "159.0.8154.113",
+  "images": 5000,
+  "pixels": 3920000,
+  "stats": [
+    {
+      "name": "dev1",
+      "nonblank": 1000,
+      "grayDiff": 0,
+      "err": {
+        "noise": 8.881784197001252e-16,
+        "curve": 1.176836406102666e-14,
+        "coordinates": 7.105427357601002e-15,
+        "pixels": 1.1213252548714081e-14
+      },
+      "nativeSHA256": "7ca8e6ebffca0c28832d15ca0a2e66e169f22a762ed2ec8053292d9903de3be7"
+    },
+    {
+      "name": "dev2",
+      "nonblank": 1000,
+      "grayDiff": 0,
+      "err": {
+        "noise": 8.881784197001252e-16,
+        "curve": 1.176836406102666e-14,
+        "coordinates": 7.105427357601002e-15,
+        "pixels": 1.1213252548714081e-14
+      },
+      "nativeSHA256": "4d132b0be26d359403c9448f651cafe93bffbf439c5606ea98711e84f3eeb9b4"
+    },
+    {
+      "name": "dev3",
+      "nonblank": 1000,
+      "grayDiff": 0,
+      "err": {
+        "noise": 8.881784197001252e-16,
+        "curve": 1.201816424156732e-14,
+        "coordinates": 7.105427357601002e-15,
+        "pixels": 1.1213252548714081e-14
+      },
+      "nativeSHA256": "86c04b5833667319d036596098e703f5ec60a089b7ee9c1d46ba00bd7fdd8124"
+    },
+    {
+      "name": "dev4",
+      "nonblank": 1000,
+      "grayDiff": 0,
+      "err": {
+        "noise": 8.881784197001252e-16,
+        "curve": 1.176836406102666e-14,
+        "coordinates": 7.105427357601002e-15,
+        "pixels": 1.199040866595169e-14
+      },
+      "nativeSHA256": "46d537ead72377e62d681cd052ba2d9813f4da23e55d721d6eacf7a73923ac55"
+    },
+    {
+      "name": "test4",
+      "nonblank": 1000,
+      "grayDiff": 0,
+      "err": {
+        "noise": 8.881784197001252e-16,
+        "curve": 1.2656542480726785e-14,
+        "coordinates": 7.105427357601002e-15,
+        "pixels": 1.2545520178264269e-14
+      },
+      "nativeSHA256": "d4f8bb512adb84bb46ab299a18d0d86e4d0fa5df4701f9d876c92030828eaf0f"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ const types={
   '.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.wav':'audio/wav',
   '.wasm':'application/wasm','.json':'application/json','.py':'text/plain',
 };
-export async function launch(){
+export async function launch(site){
   const roots=[process.env.MASKLESS_OVERLAY,here,process.env.AHL_DOCS].filter(Boolean).map(s=>resolve(s)+sep);
   const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE||'playwright-core');
   const server=createServer((req,res)=>{
@@ -35,7 +35,7 @@ export async function launch(){
     createReadStream(path).on('error',e=>res.destroy(e)).pipe(res);
   });
   await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
-  const origin='http://127.0.0.1:'+server.address().port;
+  const origin=site?new URL(site).href.replace(/\/$/,''):'http://127.0.0.1:'+server.address().port;
   const errors=[];
   let browser;
   async function close(){try{await browser?.close()}finally{server.closeAllConnections();server.close()}}
