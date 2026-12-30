@@ -1,13 +1,14 @@
 """Check the actual Jelly programs from the pinned MNIST benchmark.
 
 Supply the upstream interpreter checkout followed by the directory containing
-data.js and both official IDX test files. Only allow the reviewed program hashes.
+data.js, model78.jelly and both official IDX test files. Only allow the reviewed program hashes.
 """
 from pathlib import Path
 import sys, hashlib, json, gzip
 import numpy as np
 
 pins = {
+    78: '2bf7a6792c920fbd598b0cd89c24a6ec6de74e80f11147b2f5445e3dfecbda40',
     130: 'c0b0c5049d388a7072de38d568b82fc8e2d2e2e610571c61ae37aa0608d61a55',
     128: '619e278345910894f23027f1efe8d1ae3ab550c4775b87d9bdc3e83dd85d6cb6',
     96: 'e1d593c3e7e9435b7e9160105327a113d70994bfa45dfc28966bbe83bdd53f52'
@@ -21,8 +22,9 @@ y = np.frombuffer(gzip.decompress((d/'t10k-labels-idx1-ubyte.gz').read_bytes()),
 assert len(x) == len(y) == 10000
 line = next(s for s in (d/'data.js').read_text().splitlines() if s.startswith('window.sweet = '))
 records = json.loads(line.split(' = ',1)[1].rstrip(';'))['records']
-for record in reversed(records[3:6]):
-    program = bytes(r[1] for r in record)
+programs = [(d/'model78.jelly').read_bytes()] + [bytes(r[1] for r in record) for record in reversed(records[3:6])]
+assert [len(p) for p in programs] == [78, 96, 128, 130]
+for program in programs:
     assert hashlib.sha256(program).hexdigest() == pins[len(program)]
     code = ''.join(interpreter.code_page[b] for b in program).replace('¶','\n')
     chain = interpreter.parse_code(code)[-1]

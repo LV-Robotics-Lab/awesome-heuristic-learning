@@ -22,7 +22,8 @@ window.postLinks = {
     "96 B": "https://x.com/ke_vgeniy/status/2137479075799208140",
     "Refit": "https://x.com/ke_vgeniy/status/2137479677950230959",
     "Weng’s quote": "https://x.com/Trinkle23897/status/2137361777864372682",
-    "Feature walkthrough": "https://x.com/AIchanyi/status/2137781727196266581"
+    "Feature walkthrough": "https://x.com/AIchanyi/status/2137781727196266581",
+    "78 B": "https://x.com/AngadBasandrai/status/2137844243133784074"
   },
   "bnn": {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets",

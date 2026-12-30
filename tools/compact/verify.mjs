@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
+import {program78, jelly78} from '../../docs/lab/mnist/binary.js';
 import * as digits from '../../docs/lab/mnist/engine.js';
 import * as tanks from '../../docs/lab/tanks/engine.js';
 
@@ -33,7 +34,8 @@ const [file, nb, imageFile, labelFile] = await Promise.all([
 const X = gunzipSync(imageFile).subarray(16);
 const labels = gunzipSync(labelFile).subarray(8);
 const programs = await digits.parsePrograms(file.toString());
-assert.deepEqual(programs.map(p => p.size), [154, 147, 130, 128, 96]);
+programs.push(await program78(null,await get(raw+jelly78.repo+'/'+jelly78.sha+'/'+jelly78.path,jelly78.path,jelly78.digest)));
+assert.deepEqual(programs.map(p => p.size), [154, 147, 130, 128, 96, 78]);
 // Verify that the readable trace exposes exactly the payload used at runtime.
 for (const program of programs) {
   const lines = digits.linesFor(program);
@@ -43,8 +45,8 @@ for (const program of programs) {
   const decoded = Buffer.from(literal, program.size <= 130 ? 'hex' : 'ascii');
   assert.deepEqual([...decoded], [...program.key]);
   const events = Array.from(digits.infer({},program,X.subarray(0,784)));
-  assert.deepEqual(events.map(e=>e.line),lines.map((_,i)=>i));
-  assert.ok(events[index].value.startsWith(program.key.length+' B'));
+  assert.deepEqual(events.map(e=>e.line),lines.flatMap((_,i)=>program.size===78&&i===1?Array(7).fill(i):[i]));
+  assert.ok(events.find(e=>e.line===index).value.startsWith(program.key.length+' B'));
 }
 const counts = programs.map(() => 0);
 const outputs = programs.map(() => Buffer.alloc(labels.length));
@@ -72,11 +74,12 @@ for (let i = 0; i < labels.length; ++i) {
 const jellyHashes = [
   'f7fce0a89262c631682b6e077a3e41d82da720bb2a2917f3d667fd4f996f0cb2',
   'f7fce0a89262c631682b6e077a3e41d82da720bb2a2917f3d667fd4f996f0cb2',
-  '71ccd8002ca662d5b562b632a01dcf12500a43db0ca46672d09c6115b3bdd6dc'
+  '71ccd8002ca662d5b562b632a01dcf12500a43db0ca46672d09c6115b3bdd6dc',
+  '2de85112b128b076c23ff8fc7ed6eb9f642eb4d7198b86f0c0cb017f1e1b9f4f'
 ];
 console.log('JS counts', counts);
 assert.deepEqual(outputs.slice(2).map(o=>createHash('sha256').update(o).digest('hex')),jellyHashes);
-assert.deepEqual(counts, [9511, 9526, 9666, 9666, 9513]);
+assert.deepEqual(counts, [9511, 9526, 9666, 9666, 9513, 9508]);
 assert.equal(disagreements, 453);
 console.log('MNIST', labels.length, counts, '154 B vs 147 B model disagreements', disagreements);
 

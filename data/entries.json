@@ -303,7 +303,7 @@
       "MNIST classification",
       "MNIST 手写数字识别"
     ],
-    "author": "Miles Cranmer · aiusecaneverything · Wolfino · Eugenio",
+    "author": "Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai",
     "year": 2026,
     "summary": [
       "One image prompts one decision among ten digits. The NumPy programs combine image derivatives, an inverse Fourier transform and packed weights.",
@@ -320,10 +320,12 @@
       "96 B": "https://x.com/ke_vgeniy/status/2137479075799208140",
       "Refit": "https://x.com/ke_vgeniy/status/2137479677950230959",
       "Weng’s quote": "https://x.com/Trinkle23897/status/2137361777864372682",
-      "Feature walkthrough": "https://x.com/AIchanyi/status/2137781727196266581"
+      "Feature walkthrough": "https://x.com/AIchanyi/status/2137781727196266581",
+      "78 B": "https://x.com/AngadBasandrai/status/2137844243133784074",
+      "78 B source": "https://github.com/AngadBasandrai/mnist-78/blob/ad08a42ef3ec24ba9eeae4605375cafee631009e/model78.jelly"
     },
     "cover": "digits",
-    "size": "96–154 B",
+    "size": "78–154 B",
     "label": [
       "MNIST",
       "MNIST"
@@ -342,8 +344,8 @@
       "154 B 和 147 B 程序分别答对 9,511 和 9,526 张，其中 9,324 张都答对。在答案不一致的样本里，187 张只有前者正确，202 张只有后者正确，64 张双方都错。选择下方样本可以查看两个程序的判断。"
     ],
     "note": [
-      "All 50,000 browser predictions match the original NumPy and Jelly programs. Select Test 10,000 to find the 919 images where at least two programs disagree. The 130 B and 128 B variants give identical answers (96.66%). The 96 B version skips deskewing and uses 54 refit bytes (95.13%). The Jelly code page falls outside Cranmer’s printable Python rules.",
-      "浏览器对五个程序的 50,000 次预测与原版 NumPy 和 Jelly 逐张一致。点击「测试 1 万张」，可找到五个程序答案不一致的 919 张图。130 和 128 字节版给出的答案完全相同（96.66%）。96 字节版去掉倾斜校正，用重新拟合的 54 字节（95.13%）。Jelly 码页不在 Cranmer 规定的可打印 Python 字符范围内。"
+      "All 60,000 browser predictions match the NumPy and Jelly originals. The six programs disagree on 1,069 test images. Only the 78 B version gets image #115 right. The 130 B and 128 B programs give identical answers. Jelly uses a separate byte-counting convention from Cranmer’s Python challenge.",
+      "浏览器计算的 60,000 个答案与对应原程序逐张一致。六个程序在 1,069 张图上给出不同答案。测试图 #115 只有 78 字节版答对。130 和 128 字节版每张答案都一样。Jelly 的单字节码页和 Cranmer 的 Python 规则分开计量。"
     ],
     "scope": {
       "kind": "unknown",
@@ -378,7 +380,8 @@
       "Protocol": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/README.md",
       "Kori · Walker": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/locomotion/biped_policy.py",
       "treeyeert · 178 B": "https://seventianyu.github.io/content/Six_Lines_of_Python_Beat_a_Neural_Network_Why_52.html",
-      "Acrobot · X": "https://x.com/treeyeert123/status/2138201283068907674"
+      "Acrobot · X": "https://x.com/treeyeert123/status/2138201283068907674",
+      "178 B code · X": "https://x.com/treeyeert123/status/2138120626321949034"
     },
     "scope": {
       "kind": "named",
@@ -1150,7 +1153,8 @@
     "links": {
       "Code": "https://github.com/ziangit/beating-driving-nns-with-1kb",
       "History": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/results/hl_iterations.json",
-      "Policy": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/policies/carracing.py"
+      "Policy": "https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/policies/carracing.py",
+      "X": "https://x.com/lonietzzz/status/2137778291356602464"
     },
     "scope": {
       "kind": "named",
@@ -2423,7 +2427,8 @@
       "Code": "https://github.com/Jianghanxiao/PixelCodePolicy",
       "Paper": "https://arxiv.org/abs/2611.40331",
       "RoboTwin": "https://jianghanxiao.github.io/pixel-code-policy/robotwin/index.html",
-      "Protocol": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f#4-pick-the-best-of-the-three-with-validation-rollouts"
+      "Protocol": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f#4-pick-the-best-of-the-three-with-validation-rollouts",
+      "X": "https://x.com/jiang_hanxiao/status/2127440223667945863"
     },
     "scope": {
       "kind": "imitation",
@@ -3071,7 +3076,8 @@
       "Protocol": "https://github.com/heuristic-nlp/heuristic-nlp.github.io/blob/50659b404cc4204c4939527e73ab46f8e98f02fd/BENCHMARK_PROMPT.md",
       "Round one": "https://github.com/heuristic-nlp/heuristic-nlp.github.io/blob/50659b404cc4204c4939527e73ab46f8e98f02fd/Carbon_medium/extractive_qa/iter1.py",
       "Round three": "https://github.com/heuristic-nlp/heuristic-nlp.github.io/blob/50659b404cc4204c4939527e73ab46f8e98f02fd/Carbon_medium/extractive_qa/iter3.py",
-      "X": "https://x.com/HongyangDu182/status/2138118353910980976"
+      "X": "https://x.com/HongyangDu182/status/2138118353910980976",
+      "QA results · X": "https://x.com/HongyangDu182/status/2138118722686435416"
     },
     "detail": [
       "The rules permit fitting statistics from training data. Round two can use aggregate scores and training errors. In round three the agent can tune on a split of the training data. The repository includes successive programs for translation and extractive question answering.",
@@ -3135,7 +3141,8 @@
       "Code": "https://github.com/NJUAgent/Heuristic-Learning-Tabular",
       "Packed coefficients": "https://github.com/NJUAgent/Heuristic-Learning-Tabular/blob/15103b96bc80495245ba436435323a14a2595aaa/minimal_golf.py",
       "Formula": "https://github.com/NJUAgent/Heuristic-Learning-Tabular/blob/15103b96bc80495245ba436435323a14a2595aaa/symbolic_full.py",
-      "Distillation": "https://github.com/NJUAgent/Heuristic-Learning-Tabular/blob/15103b96bc80495245ba436435323a14a2595aaa/src/06_pysr_v4_distill.py"
+      "Distillation": "https://github.com/NJUAgent/Heuristic-Learning-Tabular/blob/15103b96bc80495245ba436435323a14a2595aaa/src/06_pysr_v4_distill.py",
+      "X": "https://x.com/LanZheGuo/status/2137553437005168817"
     },
     "detail": [
       "The short string counts only the packed coefficients. The other variants use symbolic regression to fit individual feature effects and pairs. V4 distils predictions from a TabPFN-4 teacher, so its training depends on a neural model even though the deployed formula runs without one.",

@@ -54,7 +54,18 @@ export function guide(id, lines, t) {
     return pack(t('From pixels to a digit','从像素到数字'),
       t('The input really is an image. Only the 784 grayscale pixels reach the classifier. The label beside a test image lets you check its answer.',
         '这里的输入确实是图片。分类器只接收 784 个灰度像素。样本旁的真实标签用于核对结果。'),
-      jelly?[image,...(small?[
+      lines[1].startsWith('for _')?[image,
+        t('Transpose and add neighboring rows seven times. This smooths the strokes and shrinks the grid to 24 × 25.','转置后把相邻两行相加。重复七次，平滑笔画，网格缩成 24 × 25。'),
+        t('The square root reduces the contrast between bright strokes and faint ones.','开平方减小深浅笔画之间的亮度差。'),
+        t('Each pair holds an upward difference and a rightward difference as real and imaginary parts. The unpaired bottom edge stays real.','上下和左右亮度差分别作为实部和虚部。最后一行只有左右差分，Jelly 将它保留为实数。'),
+        t('Squaring doubles the direction angle. The image of Im Z shows where horizontal and vertical changes coincide.','复数平方让角度翻倍。Im Z 显示横竖方向同时变化的位置。'),
+        t('Five sine patterns scan each row. The dot product conjugates the edge values, reversing their imaginary signs.','每行用五种正弦模式投影。点积对边缘值取共轭，虚部变号。'),
+        t('Project again along the other axis. Separate real and imaginary parts to get 50 numbers. Only the first 30 or 31 reach a score.','沿另一方向再投影一次。实部、虚部交错排列成 50 个数，计分时只用前 30 或 31 个。'),
+        t('These 38 bytes come from the original Jelly string. Two hex digits represent one byte.','这 38 字节取自原始 Jelly 字符串。每两位十六进制数表示一个字节。'),
+        t('Read each byte plus one as a base-250 digit. Split the 302 binary digits into two rows of 31 and eight rows of 30.','每个字节加一，按 250 进制读成整数。展开的 302 位分成十行，前两行 31 位，其余各 30 位。'),
+        t('Each 1 keeps a feature and each 0 skips it. Sum the retained values for each digit.','每位为 1 就选中对应特征，为 0 就跳过。每个数字的分数是选中特征的和。'),
+        t('Return every digit tied for the largest sum. Each test image has one winner.','返回分数并列最高的所有数字。测试集每张图都只有一个最高分。')
+      ]:jelly?[image,...(small?[
         t('Compare intensities two pixels apart directly on the input. The 96-byte version skips slant correction.','直接比较相隔两格的输入像素，96 字节版省掉了倾斜校正。'),
         t('Transpose the two differences to match the original Jelly list order.','转置两种差分，恢复原 Jelly 列表的排列顺序。'),
         t('Square each edge response and multiply the two responses together. Keep unmatched tails in the cross product.','计算两个方向的平方和交叉乘积。交叉项保留长度不等的末端。'),
@@ -70,7 +81,7 @@ export function guide(id, lines, t) {
         t('Project A onto sine patterns and keep 64 responses in the feature vector f.','将 A 投影到正弦图案上，保留 64 个响应作为特征向量 f。')]),
         t('key is a fixed string from the Jelly program. Each pair of hex digits preserves one byte of its code page. It stays the same for every image.','key 来自 Jelly 程序里的固定字符串。每两个十六进制数字表示代码页中的一个字节。换图片不会改变它。'),
         t('Each byte generates one column of W. Take the sines of integer powers from 1 through 10.','对每个字节的 1 到 10 次整数幂取正弦值，构成权重矩阵 W 的一列。'),dot,
-        t('p is the index of the highest score. Each Jelly program maximizes its score.','p 是分数最高的下标。三个 Jelly 程序均取最大值。')
+        t('p is the index of the highest score. Each Jelly program maximizes its score.','p 是分数最高的下标。Jelly 程序均取最大值。')
       ]:[image,
         t('d1 holds two gradients. Each measures brightness changes along one image axis, revealing stroke edges.','d1 包含两个方向的梯度，分别衡量亮度沿行、列的变化，找出笔画边缘。'),
         t('d2 differentiates d1 across the gradient channels, rows and columns, producing six maps.','d2 对 d1 沿梯度通道、行和列再次求差分，得到六张特征图。'),

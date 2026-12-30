@@ -535,7 +535,8 @@
       "Code": "https://github.com/turlockmike/bitboard-mnist",
       "Training": "https://github.com/turlockmike/bitboard-mnist/blob/af854d48ed4324a1700d82be27b74473cb11bf89/scripts/train_v2.py#L132-L155",
       "Inference": "https://github.com/turlockmike/bitboard-mnist/blob/af854d48ed4324a1700d82be27b74473cb11bf89/model/bitboard_v2_linear.h",
-      "Evaluation": "https://github.com/turlockmike/bitboard-mnist/blob/af854d48ed4324a1700d82be27b74473cb11bf89/EVALUATION.md"
+      "Evaluation": "https://github.com/turlockmike/bitboard-mnist/blob/af854d48ed4324a1700d82be27b74473cb11bf89/EVALUATION.md",
+      "Earlier version · X": "https://x.com/mike_darmousseh/status/2137820608079491463"
     },
     "scope": {
       "kind": "reference",

@@ -188,5 +188,16 @@
       "sha256": "e1d593c3e7e9435b7e9160105327a113d70994bfa45dfc28966bbe83bdd53f52",
       "checked": "test: original program, Jelly interpreter; other scores: JavaScript port, which gave the same answers on all 10000 test images and on 1149 random other images"
     }
+  ],
+  "additional": [
+    {
+      "name": "Angad Basandrai",
+      "source": "https://x.com/AngadBasandrai/status/2137844243133784074",
+      "program": "https://github.com/AngadBasandrai/mnist-78/blob/ad08a42ef3ec24ba9eeae4605375cafee631009e/model78.jelly",
+      "language": "Jelly",
+      "bytes": 78,
+      "test": 9508,
+      "verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/compact/digits.json"
+    }
   ]
 }

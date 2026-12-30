@@ -51,7 +51,7 @@ export function testSet({root,programs,tr,select,examples,signal}){
   function paint(){
     toggle.textContent=buttonText();
     toggle.title=controller?tr('Cancel download','取消下载'):full?tr('Back to 15 examples','返回 15 张示例'):
-      tr('Load the official test set (1.6 MB) and run all five programs','加载官方测试集（1.6 MB），运行全部五个程序');
+      tr('Load the official test set (1.6 MB) and run every program','加载官方测试集（1.6 MB），运行全部程序');
     slot.lastElementChild.hidden=!full;
     bar.hidden=!(full||controller||error);
     strip.hidden=!bar.hidden;
@@ -66,12 +66,12 @@ export function testSet({root,programs,tr,select,examples,signal}){
       const {correct,errors}=stats.byProgram[variant];
       msg.innerHTML='<b>'+(correct/100).toFixed(2)+'%</b> <span>'+format(correct)+' / 10,000</span>';
       miss.title=tr('Next mistake by this program','本程序预测错误的下一张')+' · '+format(errors.length);
-      split.title=tr('Next image where programs disagree','五个程序预测不一致的下一张')+' · '+format(stats.different.length);
+      split.title=tr('Next image where programs disagree','各程序预测不一致的下一张')+' · '+format(stats.different.length);
     }else{
-      msg.textContent=worker?tr('5 programs','5 个程序')+' · '+Math.floor(progress.value/100)+'%':tr('10,000 test images','10,000 张测试图');
+      msg.textContent=worker?programs.length+tr(' programs',' 个程序')+' · '+Math.floor(progress.value/100)+'%':tr('10,000 test images','10,000 张测试图');
     }
-    run.textContent=worker?tr('Stop','停止'):stats?'↻':tr('Test all five','运行全部程序');
-    run.title=run.ariaLabel=stats?tr('Run all five programs again','重新测试五个程序'):run.textContent;
+    run.textContent=worker?tr('Stop','停止'):stats?'↻':tr('Test all','运行全部程序');
+    run.title=run.ariaLabel=stats?tr('Run all programs again','重新测试全部程序'):run.textContent;
   }
   function update(i,v){
     variant=v;
@@ -109,7 +109,7 @@ export function testSet({root,programs,tr,select,examples,signal}){
     stop();error='';stats=null;progress.value=0;
     const fail=()=>{stop();error=tr('Test interrupted','测试中断');paint()};
     try{
-      const w=worker=new Worker(new URL('./test-worker.js',import.meta.url),{type:'module'});
+      const w=worker=new Worker(new URL('./test-worker.js?v=bits',import.meta.url),{type:'module'});
       w.onerror=e=>{e.preventDefault();if(w===worker)fail()};
       w.onmessage=({data})=>{
         if(worker!==w)return;

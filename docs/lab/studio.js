@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=sport1';
+import {tables} from './tables.js?v=sport2';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
 import {hlStage} from './hl3550/studio.js';

@@ -1,6 +1,7 @@
 {
   "browser": "159.0.8154.113",
   "source": "paperpaper886/mnist-byte-golf-bench/c3ba9f390b811a86a77c479929c320d5ca96d34e/data.js",
+  "extra": "https://github.com/AngadBasandrai/mnist-78/blob/ad08a42ef3ec24ba9eeae4605375cafee631009e/model78.jelly",
   "records": [
     {
       "bytes": 154,
@@ -31,8 +32,14 @@
       "matched": 10000,
       "correct": 9513,
       "sha256": "71ccd8002ca662d5b562b632a01dcf12500a43db0ca46672d09c6115b3bdd6dc"
+    },
+    {
+      "bytes": 78,
+      "matched": 10000,
+      "correct": 9508,
+      "sha256": "2de85112b128b076c23ff8fc7ed6eb9f642eb4d7198b86f0c0cb017f1e1b9f4f"
     }
   ],
-  "different": 919,
-  "allWrong": 107
+  "different": 1069,
+  "allWrong": 74
 }

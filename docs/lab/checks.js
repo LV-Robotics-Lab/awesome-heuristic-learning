@@ -149,6 +149,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('These are YQ’s synthetic RGB pairs with ideal joint tracking. The test measures target following before contact and cannot score grasping or task completion.',
       '采用 YQ 的合成图像对照和理想关节跟踪。测试衡量接触前的目标跟随能力，无法据此判断抓取或整项任务是否完成。'),
     'gaofive/README.md','gaofive/tang.csv');
+  if(id==='air-hockey')return row('AirHockeyArm-v0 · 3R · 30 Hz',
+    t('Python and Chrome agreed on every contact frame, rail frame, goal and stopping step across 60 development runs. Predict, Chase and Random scored 20, 1 and 3 goals in 20 starts each.',
+      '开发集 60 局中，Python 与 Chrome 每局的进球、接触帧、触墙帧和终止步均一致。预判、追球和随机各跑 20 局，分别进球 20、1 和 3 次。'),
+    t('All 19,237 actions matched on identical observations. Chase’s largest return difference in independent runs was about 0.00000172. The simulator redirects strong strikes toward goal center.',
+      '给定相同观测，19,237 次动作全部相同。独立仿真中追球策略的回报差最大约为 0.00000172。强力出击时仿真器会把目标改向球门中心。'),
+    'air-hockey/README.md','air-hockey/results.csv');
   if(id==='billiards')return row('CharlieDreemur · Franka Panda · 4,494 B',
     t('Chrome ran all 600 layouts with the original policy, one native RGB frame per shot and MuJoCo 4.2. Native Python scored 592/600 and Chrome 593/600. The author reports 593/600. Chrome agrees with 592 published verdicts.',
       'Chrome 对 600 个布局运行原始策略，每次输入一张原生 RGB 图像，使用 MuJoCo 4.2 模拟击球。原生 Python 成功 592/600，Chrome 成功 593/600。作者记录成功 593/600，Chrome 与其中 592 局判定一致。'),
@@ -346,9 +352,9 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('All reported numbers matched in 1,963 trials. The largest differences were 0.03107 mm and 0.07206°. Individual contact paths can differ.',
       '1,963 次实验的全部报告值完全一致。位置最大偏差 0.03107 毫米，角度最大偏差 0.07206°。接触过程可能有差别。'),
     'fivedemos/README.md','fivedemos/episodes.csv');
-  if(id==='mnist')return row(t('MNIST · Five classifiers','MNIST · 五种分类程序'),
-    t('All 50,000 predictions on the 10,000 test images matched the NumPy and Jelly programs. The five programs disagree with one another on 919 images.',
-      '5 个程序分别跑完 10,000 张测试图。浏览器的 50,000 个预测都和对应的 NumPy 或 Jelly 原程序一致。程序之间在 919 张图上存在分歧。'),
+  if(id==='mnist')return row(t('MNIST · Six classifiers','MNIST · 六种分类程序'),
+    t('All 60,000 predictions on the 10,000 test images matched the NumPy and Jelly programs. The six programs disagree on 1,069 images.',
+      '6 个程序分别跑完 10,000 张测试图。浏览器的 60,000 个预测都和对应的 NumPy 或 Jelly 原程序一致。程序之间在 1,069 张图上存在分歧。'),
     t('Matching a program also reproduces its mistakes. The byte counts use two different languages. Your own drawings are outside this test.',
       '与原程序一致也包括重复它的错误。字节数涉及两种编程语言。你自己画的数字不在测试集内。'),
     'compact/README.md#mnist','compact/digits.json',t('Counts and digests','计数与校验值'));

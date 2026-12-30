@@ -1,17 +1,18 @@
 # Checking the MNIST classifiers
 
-We extracted five programs from records 1, 2, 4, 5 and 6 in the [benchmark data](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/data.js). All five SHA-256 values matched [results.json](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json). We evaluated the NumPy programs with independent implementations and the Jelly programs with both the original interpreter and the viewer.
+We extracted five programs from records 1, 2, 4, 5 and 6 in the [benchmark data](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/data.js). All five SHA-256 values matched [results.json](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json). The [78-byte program](https://github.com/AngadBasandrai/mnist-78/tree/ad08a42ef3ec24ba9eeae4605375cafee631009e) comes directly from its author. We evaluated the NumPy programs with independent implementations and the Jelly programs with both the original interpreter and the viewer.
 
 - [Miles Cranmer, 154 B](https://x.com/MilesCranmer/status/2137236204248764563) and [self-imposed rules](https://x.com/MilesCranmer/status/2137489204334506114)
 - [aiusecaneverything, 147 B](https://x.com/SolsticeEm73365/status/2137307196853739661)
 - [aiusecaneverything, 130 B](https://x.com/SolsticeEm73365/status/2137352725448818863) uses the Jelly code page.
 - [Wolfino, 128 B](https://x.com/_Wolfino/status/2137360517400588661) shortens the Jelly encoding while retaining the same 64 parameter bytes.
 - [Eugenio, 96 B](https://x.com/ke_vgeniy/status/2137479075799208140) describes [removing deskew and refitting](https://x.com/ke_vgeniy/status/2137479677950230959).
+- [Angad Basandrai, 78 B](https://x.com/AngadBasandrai/status/2137844243133784074) credits @MancerAI_’s 80 B design and reports reducing the number of passes and frequencies and replacing the weights.
 - [MNIST test images](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz) and [labels](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz) are the unmodified gzipped files referenced in [bench.py](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/bench.py). Both headers indicate 10,000 samples.
 
 ## Interactive test
 
-Open [image 290](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?sample=290&model=154#mnist) to compare five predictions on a single image. Select **Test all five** to run the complete test set in the browser. Follow the [interpreter comparison](compact/README.md#check-all-five-programs) to verify each of the 50,000 decisions against the two Python submissions and three Jelly submissions.
+Open [image 290](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?sample=290&model=154#mnist) to compare six predictions on a single image. Select **Test all** to run the complete test set in the browser. Follow the [interpreter comparison](compact/README.md#check-all-six-programs) to verify each of the 60,000 decisions against the two Python submissions and four Jelly submissions.
 
 ## Attribution and license information
 

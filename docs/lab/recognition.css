@@ -44,6 +44,12 @@
  .li-caption code{font-size:11px}
 }
 
+/* Keep the three intermediate fields visible even when model and drawing
+   controls wrap onto two rows. */
+@media(max-width:820px){
+  .bench:has(.hp-digit){--stage:clamp(393px,85vw,415px)}
+  .bench.expanded .stage:has(.hp-digit){min-height:480px}
+}
 /* The full test set reuses the single-image trace and model selector. */
 .hp-digit .d-model button:has(.d-result:not([hidden])){padding:4px clamp(4px,1.35cqw,10px);gap:4px}
 .hp-digit .d-result{color:#a2dac3;font:600 14px/1.15 var(--mono)}

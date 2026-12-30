@@ -41,6 +41,7 @@ try{
     [147,['','∂y','∂²y','X·∂²y','iFFT','iFFT','key','W']],
     [130,['','r','Shift','Align','Edges','dx·dy','sin','key','W']],
     [128,['','r','Shift','Align','Edges','dx·dy','sin','key','W']],
+    [78,['X',...Array.from({length:7},(_,i)=>(i+1)+'/7'),'√X','Re g','Im Z','Re A','sin','key','W']],
     [96,['','Edges','dy.T','D·A','B','5×5×3','sin','key','W']]
   ]){
     await visit('mnist','model='+size);
@@ -49,11 +50,13 @@ try{
         const state=stepOnce(),canvas=document.querySelector('.d-display');
         return {...state,drawn:writes,band:Number(canvas.dataset.line),desc:canvas.ariaLabel};
       });
-      assert.equal(step.line,i);assert.equal(step.band,i);
+      const row=size===78?(i===0?0:Math.max(1,i-6)):i;
+      assert.equal(step.line,row);assert.equal(step.band,row);
+      if(size===78&&i>0&&i<=7)assert.match(step.call,/addPairs/);
       if(expected[i])assert.ok(step.drawn.includes(expected[i]),size+' '+i+' '+step.drawn);
       if(i<expected.length+1)assert.match(step.desc,/prediction —/);
-      else assert.ok(step.desc.endsWith(step.value.slice(-1)));
-      if(i===expected.length)assert.match(step.call,/row.reduce ×10/);
+      else assert.ok(step.desc.endsWith(step.value.match(/\d(?=\]?$)/)[0]));
+      if(i===expected.length)assert.match(step.call,size===78?/vote ×10/:/row.reduce ×10/);
     }
     console.log('MNIST',size,'visible features, key, weights and prediction');
   }

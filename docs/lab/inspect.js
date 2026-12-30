@@ -1,5 +1,5 @@
 import {inspectWuji} from './wuji/inspect.js';
-import {guide} from './guide.js?v=substeps';
+import {guide} from './guide.js?v=bits';
 
 function add(parent, tag, className, label) {
   const el=document.createElement(tag);
@@ -299,6 +299,10 @@ export function annotations(id,task,t,intro,rows) {
     if((id==='pen'||id==='kori-load')&&line.startsWith('packed ='))live.push(packedTargets(statement,body,task,t));
     if(id==='pen'&&line.startsWith('chars ='))change=poses(body,task,t);
     if(id==='mnist'&&line.startsWith('key ='))bytes(body,task.key,statement,t);
+    if(id==='mnist'&&line.startsWith('W = split_bits')){
+      add(body,'p','legend',t('Left to right, each bit selects one feature starting at f[0].','从左到右，每一位对应一个特征，从 f[0] 开始。'));
+      task.bitRows.forEach((row,d)=>add(body,'code','payload',d+'  '+row.join('')));
+    }
     if(id==='tanks'&&line.startsWith('weights ='))copyCode(body,statement,t('Copy weights','复制 weights'),t);
     if(id==='tanks'&&line.startsWith('P ='))tankMatrix(body,task.P,t);
     if(id==='tanks'&&line.trimStart().startsWith('y ='))change=sensorVoltage(body,task);

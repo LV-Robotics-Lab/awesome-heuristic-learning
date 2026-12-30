@@ -19,7 +19,7 @@ function unpack(file,sha,offset){
 const X=unpack('t10k-images-idx3-ubyte.gz','8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6',16);
 const labels=unpack('t10k-labels-idx1-ubyte.gz','f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6',8);
 assert.equal(X.length,784*10000);assert.equal(labels.length,10000);
-const sizes=[154,147,130,128,96];
+const sizes=[154,147,130,128,96,78];
 const refs=sizes.map(n=>readFileSync(join(data,(n>130?'numpy':'jelly')+'-'+n+'.bin')));
 for(const ref of refs)assert.equal(ref.length,10000);
 const browser=await chromium.launch({headless:true,channel:process.env.CHANNEL||'chrome'});
@@ -41,8 +41,10 @@ try{
     const {referenceFile}=await import('./lab/reference.js');
     const result=await referenceFile('https://raw.githubusercontent.com/'+revision,{credentials:'omit'});
     if(!result.ok)throw Error('Source unavailable');
+    const {program78}=await import('./lab/mnist/binary.js');
     const programs=await parsePrograms(await result.text());
-    const length=programs.map(p=>linesFor(p).length);
+    programs.push(await program78(new AbortController().signal));
+    const order=programs.map(p=>linesFor(p).flatMap((_,i)=>p.size===78&&i===1?Array(7).fill(i):[i]));
     window.batch=encoded=>{
       const pixels=Uint8Array.from(atob(encoded),v=>v.charCodeAt(0));
       const outputs=programs.map(()=>[]);
@@ -52,15 +54,15 @@ try{
           const state={};
           let line=0;
           for(const event of infer(state,p,input)){
-            if(event.line!==line++)throw Error('Trace order');
+            if(event.line!==order[j][line++])throw Error('Trace order');
           }
-          if(line!==length[j]||!(state.prediction>=0&&state.prediction<10))throw Error('Incomplete digit');
+          if(line!==order[j].length||!(state.prediction>=0&&state.prediction<10))throw Error('Incomplete digit');
           outputs[j].push(state.prediction);
         });
       }
       return outputs;
     };
-    return {revision,sizes:programs.map(p=>p.size)};
+    return {revision,extra:programs.at(-1).source,sizes:programs.map(p=>p.size)};
   });
   assert.deepEqual(meta.sizes,sizes);
   const predictions=sizes.map(()=>[]);
@@ -79,12 +81,12 @@ try{
     return {bytes:sizes[j],matched:v.length,correct,sha256:digest(Buffer.from(v))};
   });
   assert.deepEqual(errors,[]);
-  assert.deepEqual(records.map(x=>x.correct),[9511,9526,9666,9666,9513]);
+  assert.deepEqual(records.map(x=>x.correct),[9511,9526,9666,9666,9513,9508]);
   const disagreement=Array.from(labels,(truth,i)=>predictions.some(v=>v[i]!==predictions[0][i]));
   const different=disagreement.filter(Boolean).length;
   const allWrong=Array.from(labels,(truth,i)=>predictions.every(v=>v[i]!==truth)).filter(Boolean).length;
-  assert.deepEqual([different,allWrong],[919,107]);
-  const report={browser:browser.version(),source:meta.revision,records,different,allWrong};
+  assert.deepEqual([different,allWrong],[1069,74]);
+  const report={browser:browser.version(),source:meta.revision,extra:meta.extra,records,different,allWrong};
   if(process.argv.includes('--viewer')){
     await page.locator('.d-full').click();
     await page.locator('.d-count b').waitFor({timeout:90000});
@@ -98,7 +100,7 @@ try{
     }
     await page.locator('.d-split').click();
     assert(disagreement[Number(await input.inputValue())]);
-    for(const n of [290,9999,0]){
+    for(const n of [115,290,9999,0]){
       await input.fill(String(n));await input.press('Enter');
       await page.waitForFunction(i=>Number(new URL(location).searchParams.get('sample'))===i,n);
       assert.deepEqual((await page.locator('.d-result').allTextContents()).map(Number),refs.map(v=>v[n]));
@@ -111,7 +113,7 @@ try{
   if(process.argv.includes('--write'))writeFileSync(url,JSON.stringify(report,null,2)+'\n');
   else{
     const {browser:testedWith,...expected}=JSON.parse(readFileSync(url));
-    assert.deepEqual({source:meta.revision,records,different,allWrong},expected);
+    assert.deepEqual({source:meta.revision,extra:meta.extra,records,different,allWrong},expected);
   }
   console.log(report);
 }finally{await browser.close()}

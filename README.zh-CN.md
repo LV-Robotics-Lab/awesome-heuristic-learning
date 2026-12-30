@@ -52,7 +52,7 @@
 - **[SO-101 桌面真机操作](https://xuyangzz.github.io/writing/so101-sim-to-real.zh.html)** – 作者报告，单侧间隙 1 毫米的双槽移杆任务完成了 30/30 次往返。另一项双环套杆任务完成了 31/36 轮。 <sub>XuyangZz · sharp richard · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-so101)
 - **[闭环机器人软件的学习与迁移](https://arxiv.org/abs/2609.19906)** – 编程智能体依据示范和仿真结果改进 RoboCasa 策略，把通过验证的程序留给后续新任务参考。 <sub>Kuroki et al. · 2026</sub>
 - **[LOGIC](https://arxiv.org/abs/2612.30258)** – 智能体把操作任务的几何假设写成程序。一次失败的执行也可能促使它修改假设本身。 <sub>Duan et al. · 2026</sub>
-- **[不足 1 KB 的驾驶策略](https://github.com/ziangit/beating-driving-nns-with-1kb)** – 在发卡弯上，另一段路面会干扰转向。可以比较从像素均值改成追踪连通路面的过程。 <sub>ziangit · 2026</sub> · [迭代记录](https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/results/hl_iterations.json) · [策略](https://github.com/ziangit/beating-driving-nns-with-1kb/blob/main/policies/carracing.py)
+- **[不足 1 KB 的驾驶策略](https://github.com/ziangit/beating-driving-nns-with-1kb)** – 在发卡弯上，另一段路面会干扰转向。可以比较从像素均值改成追踪连通路面的过程。 <sub>ziangit · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-drive)
 - **[myjepa · RGB 视觉操作](https://github.com/HaochenZhao/myjepa)** – 双臂排列字母、转动魔方的一层、插入白板笔、将耳机收入盒内。第五项在摆放中途推开字母，考察恢复能力。 <sub>Haochen Zhao · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#myjepa) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-myjepa)
 - **[Solved JEPA · 2,265 字节](https://github.com/brian-muen/2265)** – 一套 RGB 策略在五项重建任务中自行判断任务，不读取任务 ID。 <sub>brian · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#jepa2265) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jepa2265)
 - **[JEPA RGB](https://github.com/jiayaoqijia/jepa-rgb)** – 同一套策略从 RGB 图像判断任务并控制双臂。第三次观察能发现放好后又被推走的字母。 <sub>YQ · jiayaoqijia · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#jepa1593) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jepa1593)
@@ -115,14 +115,14 @@
 - **[4,564 字节完成五项操作](https://github.com/evildoer798/heuristic-learning-five-tasks/blob/5a20842e9496fb78fe7e08a869d981a204645059/policy.py)** – 一份独立编写的策略复用 Copula Lab 的仿真场景，根据关节反馈和物体位姿决定抓取方式。 <sub>evildoer798 · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-five4564)
 - **[机械臂打台球](https://github.com/CharlieDreemur/robot-billiards/blob/4f9029bc8cb26961badef278b7043b048379390b/solution.py)** – 只看一张俯视图，争取一杆只打进红球。程序在直击、借库和借黄球传球之间选择路线。 <sub>CharlieDreemur · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#billiards) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-billiards)
 - **[Tiny Return 机械臂乒乓球](https://github.com/meiotoufa/tiny-return/blob/bdf2c6ae5a9c967c038fdf976fdf765585b37f12/legacy/864/controller.cpp)** – 移动滑台和六个旋转关节共同挥拍。来球取自真实比赛记录，回球由仿真裁判判定。 <sub>meiotoufa · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#tiny-return) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-tiny-return)
-- **[机械臂气垫球](https://github.com/study-overflow/Robotics-Final-HeuristicAirhockey/blob/2bd51cd08927dbf120f606d974861609e8b5ed28/hl_benchmark/policies/air_hockey.py)** – 三关节机械臂预测冰球何时进入可达范围，瞄准球门并选择出击时机。 <sub>study-overflow · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-air-hockey)
+- **[机械臂气垫球](https://github.com/study-overflow/Robotics-Final-HeuristicAirhockey/blob/2bd51cd08927dbf120f606d974861609e8b5ed28/hl_benchmark/policies/air_hockey.py)** – 三关节机械臂预测冰球何时进入可达范围，瞄准球门并选择出击时机。 <sub>study-overflow · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#air-hockey) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-air-hockey)
 - **[Loopback HL](https://github.com/StefanRohringer/loopback-hl/blob/e61c144dabfe36b26b4c840a96a801c1f357a0b1/loopback_hl/compiler.py)** – 在动力衰减、传感噪声和延迟下，对比初始控制器与修正方案。 <sub>Stefan Rohringer · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#loopback) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-loopback)
 
 转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。
 
 ## 识别
 
-- **[MNIST 手写数字识别](https://paperpaper886.github.io/mnist-byte-golf-bench/)** – 两个 NumPy 程序对 10,000 张测试图中的 453 张给出了不同答案。可以在演示页逐张对照。 <sub>Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#mnist) · [复算方法](tools/MNIST.md) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-mnist)
+- **[MNIST 手写数字识别](https://paperpaper886.github.io/mnist-byte-golf-bench/)** – 两个 NumPy 程序对 10,000 张测试图中的 453 张给出了不同答案。可以在演示页逐张对照。 <sub>Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#mnist) · [复算方法](tools/MNIST.md) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-mnist)
 - **[CIFAR-100 · 规则分类器](https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports)** – 作者的 1.62 MB 规则分类器在 10,000 张 CIFAR-100 测试图片中答对 7,207 张（72.07%），验证集为 72.02%。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cifar100) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-cifar100)
 - **[ImageNet 图像分类](https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet)** – 6.3 用学到的 992 个视觉模式给 1,000 个类别打分。在作者的 ImageNet 验证集上，50,000 张照片中首选答对了 32,997 张。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#imagenet) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-imagenet)
 - **[HL-ImageNet](https://github.com/xisen-w/hl-imagenet)** – 附加规则在训练集上改对了 579 张、改错了 6 张。在 2,000 张验证图片上，改对了 167 张，却改错了 194 张。 <sub>Xisen Wang · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hlimage) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hlimage)
@@ -142,8 +142,9 @@
 | [130 B](https://x.com/SolsticeEm73365/status/2137352725448818863) | aiusecaneverything | Jelly | 96.66% |
 | [128 B](https://x.com/_Wolfino/status/2137360517400588661) | Wolfino | Jelly | 96.66% |
 | [96 B](https://x.com/ke_vgeniy/status/2137479075799208140) | Eugenio | Jelly | 95.13% |
+| [78 B](https://x.com/AngadBasandrai/status/2137844243133784074) | Angad Basandrai | Jelly | 95.08% |
 
-五个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。
+六个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。
 
 ## 生成
 
