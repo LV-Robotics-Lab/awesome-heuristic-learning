@@ -1980,6 +1980,39 @@
     }
   },
   {
+    "id": "kori-transport",
+    "category": "control",
+    "name": [
+      "Transport · Four disks and a box",
+      "Transport · 四个圆盘协作搬箱"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "size": "3,407 B",
+    "summary": [
+      "Four disks push one box. Every 50 steps the controller compares 24 ways to divide the work, then steers each disk around the corners to its assigned side.",
+      "四个圆盘合推一个箱子。控制器每 50 步比较 24 种分工，指挥各圆盘绕开箱角，从指定一侧推动。"
+    ],
+    "detail": [
+      "On 384 paired starts at mass 50, the team and VMAS delivered 371 and 313 boxes by step 1,300. At step 1,900 the counts reached 384 and 373. The team took 639 steps on average with a 1,900-step cap, compared with 862 for VMAS. Its return was slightly lower because progress tracks the center, while a corner can reach the goal first. On 128 fresh starts at mass 70, the final totals were 126 and 111.",
+      "箱重 50 的 384 个配对开局中，团队策略和 VMAS 内置策略在第 1,300 步前分别送达 371 箱和 313 箱。以 1,900 步为上限，两者分别送达 384 箱和 373 箱，平均耗时 639 步和 862 步。团队策略回报略低，因为回报衡量中心距离的变化，箱角却可以先碰到目标。在箱重 70 的另一组 128 个开局中，两者最终分别送达 126 箱和 111 箱。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/transport/policy.py",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/transport/USAGE.md",
+      "Scores": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/transport/scores.csv",
+      "Simulator": "https://github.com/proroklab/VectorizedMultiAgentSimulator/blob/7fd3a7719be3d04ae2bbb3e7bd64929b1a4d8ece/vmas/scenarios/transport.py"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/transport/USAGE.md",
+      "why": [
+        "The study compares an executable joint assignment and routing rule with VMAS’s independent controller on paired starts. Both policies read live simulator observations.",
+        "作者在配对开局中比较可执行的联合分配与绕行规则和 VMAS 独立控制器。两种策略均读取仿真器的实时观测。"
+      ]
+    }
+  },
+  {
     "id": "arise-harness",
     "category": "control",
     "name": [

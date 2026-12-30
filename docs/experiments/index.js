@@ -99,6 +99,8 @@
       if(window.labCases['kori-locomotion']&&['swimmer','quad'].includes(e.id))
         ref.unshift([local('','kori-locomotion','control='+(e.id==='swimmer'?'swim':'kori-quad')),
           e.id==='quad'?['Test the restart →','测试恢复方式 →']:['Try steering →','测试转向 →'],'run']);
+      if(window.labCases['kori-transport']&&e.id==='transport')
+        ref.unshift([local('','kori-transport'),['Run Transport →','协作搬箱 →'],'run']);
       if(window.labCases['kori-fetch']&&['slide','push','pick'].includes(e.id))
         ref.unshift([local('','kori-fetch','task='+e.id),['Run Fetch →','运行机械臂 →'],'run']);
       if(window.labCases['kori-adroit']&&['hammer','relocate'].includes(e.id))

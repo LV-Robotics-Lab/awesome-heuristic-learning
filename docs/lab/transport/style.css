@@ -1,0 +1,42 @@
+.vmas-transport .transport-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;background:#121d22}
+.vmas-transport :is(.transport-state,.transport-jump,.transport-swap,.transport-angle){
+  position:absolute;color:#eaf2f1;font:530 12px/1.22 var(--sans,system-ui);
+  background:#223136ef;border:1px solid #c3eae72e;border-radius:7px;padding:6px 10px;
+  max-width:calc(100% - 16px);white-space:nowrap
+}
+.vmas-transport .transport-state{left:12px;top:12px;pointer-events:none;font-variant-numeric:tabular-nums}
+.vmas-transport .transport-state.reached{background:#00644e;color:#e3fff0}
+.vmas-transport .transport-state.expired{background:#753e34;color:#ffe5c9}
+.vmas-transport .transport-swap{right:12px;top:12px}
+.vmas-transport .transport-swap[aria-pressed=true]{color:#ffba85;border-color:#ff8d5578}
+.vmas-transport .transport-jump{left:50%;transform:translateX(-50%);bottom:15px}
+.vmas-transport .transport-angle{right:61px;bottom:15px}
+.vmas-transport .transport-jump[hidden]{display:none}
+.vmas-transport :is(.transport-jump,.transport-swap,.transport-angle):hover{background:#34484c}
+.vmas-transport .stage-head .table-source{max-width:128px}
+.vmas-transport .stage-head .table-layout{font-variant-numeric:tabular-nums}
+.vmas-transport .program-size{font-size:11.5px}
+.vmas-transport .watch output{overflow-wrap:anywhere}
+@container stage (max-width:480px){
+ .vmas-transport :is(.transport-state,.transport-jump,.transport-swap,.transport-angle){font-size:11px;padding:5px 7px}
+ .vmas-transport .transport-state{left:8px;top:8px}
+ .vmas-transport .transport-swap{right:8px;top:8px}
+ .vmas-transport .transport-angle{right:48px;bottom:11px}
+ .vmas-transport .transport-jump{bottom:11px;left:45%}
+}
+@container stage (max-width:390px){
+ .vmas-transport .stage-head{grid-template-columns:minmax(0,.87fr) minmax(0,.94fr) minmax(0,1.19fr)}
+ .vmas-transport .stage-head .table-source{max-width:none}
+ .vmas-transport .transport-angle{right:45px}
+ .vmas-transport .transport-jump{left:calc(50% - 7px)}
+ .vmas-transport .stage .home{right:7px}
+ .vmas-transport .stage .pool-finish{left:7px;font-size:11px;padding:6px 7px}
+}
+@container editor (max-width:520px){
+ .vmas-transport .watch{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:2px 8px}
+ .vmas-transport .watch output{grid-column:1/-1;grid-row:2;font-size:11.5px;line-height:1.18}
+ .vmas-transport .watch .hint{grid-column:2;grid-row:1}
+ .vmas-transport .exec-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:24px 29px;align-items:center;gap:1px 6px}
+ .vmas-transport .exec-bar .exec-path{grid-column:1/-1;grid-row:2;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+ .vmas-transport .exec-bar .exec-button{grid-column:2;grid-row:1}
+}

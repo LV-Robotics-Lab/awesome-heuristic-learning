@@ -22,6 +22,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('Across 60,000 decisions the Python policies differed by less than 5 × 10⁻¹⁶ per command on identical observations. Contact trajectories can diverge. This view measures the current browser run.',
       '60,000 次决策中，相同观测下的 Python 策略单项动作差异小于 5 × 10⁻¹⁶。接触轨迹可能分开。页面显示本次浏览器实测结果。'),
     'korimove/README.md','korimove/quadruped.csv');
+  if(id==='kori-transport')return row('Transport · VMAS 1.5.2',
+    t('Native VMAS matched all 1,024 published runs. Chrome reproduced the actions, positions, velocities, rewards and delivery flags through 1,900 steps in each run. On mass 50 the team delivered 384 of 384 boxes and the built-in policy delivered 373.',
+      '原生 VMAS 与作者的 1,024 条记录全部一致。Chrome 逐局核对 1,900 步的动作、位置、速度、奖励和送达标志，均与原生运行相符。箱重 50 时团队送达 384/384，内置策略送达 373/384。'),
+    t('The browser runs the Python controllers with NumPy and a 2D implementation of this scenario. Scoring stops at first contact with the goal. Swapping mass on the same start is a separate local test. Its 1,024 trajectories also matched native VMAS.',
+      '浏览器用 NumPy 运行 Python 策略，按此场景的二维物理方程推进。箱子首次接触目标即停止计分。保持开局不变、交换箱重是额外的本地对照，另 1,024 条轨迹也与原生 VMAS 一致。'),
+    'transport/README.md','transport/results.csv');
   if(id==='kori-fetch')return row('Fetch · Slide, Push & Pick',
     t('The native Python runs match all 1,664 published trials. Chrome agrees on 1,662 final outcomes. Within the browser, all 83,200 actions match the unmodified controller on identical input.',
       '原生 Python 复现与作者的 1,664 次记录全部相符。浏览器有 1,662 次末步判定一致。同一浏览器观测下，83,200 个动作与未改动的控制器完全一致。'),

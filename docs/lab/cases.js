@@ -17,6 +17,7 @@ window.labCases = {
   code2jepa:['Code2JEPA','Code2JEPA','Code2JEPA','3,517 B','physics'],
   'kori-locomotion':['Swim & recover','游动与恢复','Kori · MuJoCo','Python','physics'],
   'kori-adroit':['Adroit Hand','Adroit 灵巧手','Relocate · Hammer','Python','physics'],
+  'kori-transport':['Transport','协作搬箱','Four agents · VMAS','3,407 B','physics'],
   'kori-fetch':['Fetch','Fetch 机械臂','Slide · Push · Pick','12,078 B','physics'],
   'kori-five':['PiPER','PiPER','11M-ACT','5,035 B','physics'],
   'demoparty':['YAM','双臂','DemoParty','26,071 B','physics'],

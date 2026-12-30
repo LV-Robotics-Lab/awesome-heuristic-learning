@@ -1,5 +1,6 @@
-import {tables} from './tables.js?v=demos5';
+import {tables} from './tables.js?v=vmas6';
 import {adroitStage} from './adroit/studio.js';
+import {transportStage} from './transport/studio.js';
 import {fetchStage} from './fetch/studio.js';
 import {letterTargets} from './kori/targets.js';
 import {contactStage} from './code2jepa/stage.js';
@@ -83,6 +84,7 @@ function shapeOf(o,meshes,id,scene){
 }
 export function studio(view,id,initial){
   if(id==='kori-adroit')return adroitStage(view,initial);
+  if(id==='kori-transport')return transportStage(view,initial);
   if(id==='kori-fetch')return fetchStage(view,initial);
   if(tables[id]?.dir==='code2jepa')return contactStage(view,initial);
   if(id==='jepa-copula')return copulaStage(view,initial);
