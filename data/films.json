@@ -1240,5 +1240,167 @@
       "kind": "x",
       "source": "https://x.com/FanJiajun67938/status/2123183386801889776"
     }
+  ],
+  "jepa2265": [
+    {
+      "label": [
+        "Original demo",
+        "原始演示"
+      ],
+      "kind": "x",
+      "source": "https://x.com/brianmuen/status/2137909978983747622"
+    },
+    {
+      "label": [
+        "Generalization follow-up",
+        "泛化补测"
+      ],
+      "kind": "x",
+      "source": "https://x.com/brianmuen/status/2138197753528254863"
+    }
+  ],
+  "jepa4948": [
+    {
+      "label": [
+        "First holdout draws",
+        "留出集首组回放"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/ziangit/5kb-robot/main/docs/first-draws.mp4",
+      "source": "https://github.com/ziangit/5kb-robot/blob/main/docs/first-draws.mp4"
+    },
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/lonietzzz/status/2137836300619370619"
+    }
+  ],
+  "jepa-jiufeng": [
+    {
+      "label": [
+        "All seven original demos",
+        "七项原始演示"
+      ],
+      "kind": "video",
+      "url": "https://github.com/CoreSheep/code-to-jepa-without-nn/releases/download/m4-demos-v1/all-seven.mp4",
+      "source": "https://github.com/CoreSheep/code-to-jepa-without-nn/releases/tag/m4-demos-v1"
+    },
+    {
+      "label": [
+        "Original thread",
+        "原始线程"
+      ],
+      "kind": "x",
+      "source": "https://x.com/jiufeng0924/status/2137948968050975193"
+    }
+  ],
+  "jepa-fivecpu": [
+    {
+      "label": [
+        "Original 500-trial overview",
+        "原始试验概览"
+      ],
+      "kind": "video",
+      "url": "https://gaoypeng.github.io/code-solve-jepa/media/demo.mp4?v=12",
+      "source": "https://gaoypeng.github.io/code-solve-jepa/"
+    },
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/GaoYipeng/status/2137851072702255502"
+    }
+  ],
+  "jepa-copula": [
+    {
+      "label": [
+        "Original playground demonstration",
+        "原始实验场演示"
+      ],
+      "kind": "x",
+      "source": "https://x.com/JiarenCai/status/2137975218140479567"
+    }
+  ],
+  "jepa999": [
+    {
+      "label": [
+        "Original demo",
+        "原始演示"
+      ],
+      "kind": "x",
+      "source": "https://x.com/cheng_zhenglin/status/2137841881212150237"
+    }
+  ],
+  "code2jepa": [
+    {
+      "label": [
+        "Original demo",
+        "原始演示"
+      ],
+      "kind": "x",
+      "source": "https://x.com/Evan_THU/status/2137812814526099468"
+    }
+  ],
+  "jepa4868": [
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/ZenghaoTang/status/2137949095679443322"
+    }
+  ],
+  "arise-harness": [
+    {
+      "label": [
+        "Practice and revision",
+        "练习与修改"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/YolandaXZhu/ARISE-harness/main/media/arise_harness_practice.mp4",
+      "source": "https://github.com/YolandaXZhu/ARISE-harness/blob/main/media/arise_harness_practice.mp4"
+    },
+    {
+      "label": [
+        "Original announcement",
+        "原始发布"
+      ],
+      "kind": "x",
+      "source": "https://x.com/YolandaXZhu/status/2138079670637940921"
+    }
+  ],
+  "intact5kb": [
+    {
+      "label": [
+        "Author’s 55-second replay",
+        "作者 55 秒回放"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/ZhiyaoWen999/intact-zero-5kb/0df5431e7e44b763e40d9a66d12c296a73e6da48/INTACT5-Replay-EN.mp4",
+      "source": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/INTACT5-Replay-EN.mp4"
+    },
+    {
+      "label": [
+        "Paired arm assignment",
+        "配对双臂分配"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/ZhiyaoWen999/intact-zero-5kb/0df5431e7e44b763e40d9a66d12c296a73e6da48/results/arms/paired.mp4",
+      "source": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/results/arms/paired.mp4"
+    },
+    {
+      "label": [
+        "Original post",
+        "原帖"
+      ],
+      "kind": "x",
+      "source": "https://x.com/WWWWzy3/status/2137816504498590143"
+    }
   ]
 }

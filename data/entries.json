@@ -804,7 +804,8 @@
         "The public history shows an observed failure, a reusable change and a repeated test on seed 376298603. This is evidence of a development loop. The in-episode regrasp is ordinary feedback control. The source does not identify the editor of each revision.",
         "公开记录包含失败、可复用的修改，以及在种子 376298603 上的复测。开发阶段的改动构成学习闭环。一次运行中发现没抓稳再抓一次，属于反馈控制。 公开材料没有逐版标明由谁改写。"
       ]
-    }
+    },
+    "topic": "solved-jepa"
   },
   {
     "id": "so101",
@@ -1302,7 +1303,501 @@
         "A coding agent revised rules after failures in randomized simulations. The two letter tasks use wrist images to check grasps and can look again. The other three use one overhead photo and follow the resulting motion plan.",
         "编程智能体依据随机仿真的失败情况改写规则。两项字母任务使用腕部图像检查抓取，必要时重新观察。其余三项根据一张俯拍图规划后开环执行。"
       ]
-    }
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa2265",
+    "category": "control",
+    "name": [
+      "Solved JEPA · 2,265 bytes",
+      "Solved JEPA · 2,265 字节"
+    ],
+    "author": "brian",
+    "year": 2026,
+    "summary": [
+      "A single RGB policy selects among five reconstructed manipulation tasks without a task ID.",
+      "一套 RGB 策略在五项重建任务中自行判断任务，不读取任务 ID。"
+    ],
+    "detail": [
+      "The author reports 3,498/3,500 held-out MuJoCo trials; one failure each in disturbed letters and earbuds. The released controller is a compressed Python payload.",
+      "作者报告 MuJoCo 留出测试 3,498/3,500，扰动字母与耳机任务各失败一次。发布程序使用压缩 Python 载荷。"
+    ],
+    "note": [
+      "Later evaluation widened initial orientation from ±37° to ±60° and performance degraded; transfer through an IK converter was task-dependent. The author reports about 250M development tokens. Neither token cost nor the full simulator fits in 2,265 bytes.",
+      "后续测试将初始朝向由 ±37° 扩到 ±60°，效果下降；通过 IK 转换换本体的结果因任务而异。作者称开发约用 2.5 亿 token。代码大小不包括搜索成本和完整仿真。"
+    ],
+    "links": {
+      "Code": "https://github.com/brian-muen/2265",
+      "X": "https://x.com/brianmuen/status/2137909978983747622",
+      "Correction": "https://x.com/brianmuen/status/2138197753528254863",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "size": "2,265 B",
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The author explicitly discusses heuristic learning and later tests generalization.",
+        "作者明确讨论启发式学习及后续泛化测试。"
+      ],
+      "source": "https://x.com/brianmuen/status/2138197753528254863"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa4948",
+    "category": "control",
+    "name": [
+      "5 KB Robot · One RGB camera",
+      "5 KB Robot · 单 RGB 相机"
+    ],
+    "author": "lonietzzz · ziangit",
+    "year": 2026,
+    "summary": [
+      "One controller recognizes the task from RGB and completes five dual-arm MuJoCo tasks.",
+      "单套控制器根据 RGB 判断任务，完成五项 MuJoCo 双臂操作。"
+    ],
+    "detail": [
+      "The frozen controller and camera code passed 5,998/6,000 fresh trials across six conditions; both failures were in push recovery, including one invalid simulator setup.",
+      "冻结后的控制器和相机代码在六种条件下通过 5,998/6,000；两次失败都在推移恢复，其中一次是无效仿真设置。"
+    ],
+    "note": [
+      "Known geometry and intrinsics, no task ID or privileged state; a separate changed-camera-target check reduced marker and earbud scores sharply. No hardware or original evaluator.",
+      "已知几何和相机内参，不读任务 ID 或特权状态；另外修改相机目标图像后，笔与耳机任务成功率大幅下降。未测试真机或原始评测器。"
+    ],
+    "links": {
+      "Code": "https://github.com/ziangit/5kb-robot",
+      "X": "https://x.com/lonietzzz/status/2137836300619370619",
+      "Method": "https://github.com/ziangit/5kb-robot/blob/main/docs/method.md",
+      "Scores": "https://github.com/ziangit/5kb-robot/blob/main/targets/results/holdout.txt",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "size": "4,948 B",
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The author describes Codex iterating on development failures and freezing the resulting code.",
+        "作者描述 Codex 根据开发集失败不断改代码，最后冻结策略。"
+      ],
+      "source": "https://github.com/ziangit/5kb-robot"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa-jiufeng",
+    "category": "control",
+    "name": [
+      "Heuristic learning · Seven tasks",
+      "启发式学习 · 七项任务"
+    ],
+    "author": "Jiufeng Li",
+    "year": 2026,
+    "summary": [
+      "Six robotics tasks and Atari Breakout use fixed Python policies at execution time.",
+      "六项机器人任务和 Atari Breakout 在运行时使用固定 Python 策略。"
+    ],
+    "detail": [
+      "The author reports 996/1,000 frozen held-out trials. Four manipulation tasks read one RGB frame; letter recovery checks at 10 Hz; the pen reads time. Two pen and two Atari trials failed.",
+      "作者报告冻结后留出集 996/1,000。四项操作只读一帧 RGB，字母恢复以 10 Hz 观察，转笔读时间。转笔和 Atari 各失败两次。"
+    ],
+    "note": [
+      "The release’s full seven-policy total is 16.47 KiB, distinct from Weng’s 6,287 B measurement for the challenge. No hardware evidence.",
+      "七项公开策略共 16.47 KiB，不等同于翁家翌统计的挑战 6,287 B。无真机证据。"
+    ],
+    "links": {
+      "Code": "https://github.com/CoreSheep/code-to-jepa-without-nn",
+      "X": "https://x.com/jiufeng0924/status/2137948968050975193",
+      "Protocol": "https://github.com/CoreSheep/code-to-jepa-without-nn/blob/main/REPRODUCE.md",
+      "Trials": "https://github.com/CoreSheep/code-to-jepa-without-nn/blob/main/validation/holdout.jsonl",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "size": "16.47 KiB / 7 tasks",
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The project documents a coding-agent feedback loop and a frozen holdout.",
+        "项目记录代码智能体反馈循环和冻结留出集。"
+      ],
+      "source": "https://github.com/CoreSheep/code-to-jepa-without-nn"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa-fivecpu",
+    "category": "control",
+    "name": [
+      "Five on CPU",
+      "Five on CPU · 五项操作"
+    ],
+    "author": "Yipeng Gao",
+    "year": 2026,
+    "summary": [
+      "Synthetic overhead RGB drives two Cartesian grippers through five tasks.",
+      "利用合成俯视 RGB 控制两个笛卡尔夹爪完成五项任务。"
+    ],
+    "detail": [
+      "The public V1.2 project reports 499/500 held-out trials; the earbud lid exceeded its 4° threshold at 5.43°. Both same-color checks achieved 100/100.",
+      "V1.2 项目报告留出集 499/500；唯一失败是耳机盒盖角度 5.43° 超过 4° 阈值。两项同色检查均 100/100。"
+    ],
+    "note": [
+      "The policy receives the task name and assumes vivid objects, known dimensions and fixed targets. Weng’s independent reconstruction reported 96.67%/96% for the earbud condition.",
+      "策略接收任务名，依赖高饱和物体、已知尺寸及固定目标。翁家翌独立重建的耳机条件常规/扰动为 96.67%/96%。"
+    ],
+    "links": {
+      "Project": "https://gaoypeng.github.io/code-solve-jepa/",
+      "Code": "https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa",
+      "X": "https://x.com/GaoYipeng/status/2137851072702255502",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "size": "4,918 B",
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "The author reports development and frozen held-out evaluations in response to the challenge.",
+        "作者在挑战中报告开发与冻结测试。"
+      ],
+      "source": "https://gaoypeng.github.io/code-solve-jepa/"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa-copula",
+    "category": "control",
+    "name": [
+      "INTACT-Zero-HL · Cube repair",
+      "INTACT-Zero-HL · 魔方修复"
+    ],
+    "author": "Jiaren Cai · Copula Lab",
+    "year": 2026,
+    "summary": [
+      "Five dual-PiPER tasks use contact physics and simulator state; the browser playground allows object displacement.",
+      "五个双 PiPER 任务使用接触物理与仿真状态；浏览器实验场支持移动物体。"
+    ],
+    "detail": [
+      "The 5,099-byte original fixed cube coordinates and failed Weng’s disturbed cube test. The newer 5,081-byte version uses measured pickup plus centering, passing 500/500 per task on standard and extra 5 mm shifted starts (5,000 trials).",
+      "原 5,099 字节版写死魔方坐标，在翁家翌扰动评测中失败。新 5,081 字节版用测量抓取与居中，常规、额外 5 mm 位移均每项 500/500，共 5,000 次。"
+    ],
+    "note": [
+      "Uses privileged simulator poses/joints and goal information, not RGB-only. The separate RGB stacked-letter and six-face cube demos are outside the compact policy score; no hardware.",
+      "使用仿真特权位姿、关节和目标，不是纯 RGB。另有 RGB 叠字恢复和六面魔方演示，均不计入紧凑策略分数；未测真机。"
+    ],
+    "links": {
+      "Code": "https://github.com/copula-lab/intact-zero-hl",
+      "Demo": "https://intact-zero-hl.public-pages.copulaai.com/",
+      "X": "https://x.com/JiarenCai/status/2137975218140479567",
+      "Scores": "https://github.com/copula-lab/intact-zero-hl/blob/main/eval/summary.json",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "size": "5,081 B",
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The release credits Weng’s heuristic learning and documents a measured failure-driven policy repair.",
+        "公开项目注明启发式学习，记录了失败驱动的策略修复。"
+      ],
+      "source": "https://github.com/copula-lab/intact-zero-hl"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa999",
+    "category": "control",
+    "name": [
+      "Five demos · 999-byte policy",
+      "五项演示 · 999 字节策略"
+    ],
+    "author": "Zhenglin Cheng",
+    "year": 2026,
+    "summary": [
+      "A short geometry program uses point-cloud clustering and externally supplied helpers for five tasks.",
+      "短几何程序通过点云聚类和外部辅助函数完成五项任务。"
+    ],
+    "detail": [
+      "The author reports roughly three hours of Astra search and over 99% success; Weng’s independent reconstructed tests report 100% nominal and 99.8% shifted.",
+      "作者称 Astra 搜索约三小时，成功率超过 99%；翁家翌独立重建的测试报告常规 100%、扰动 99.8%。"
+    ],
+    "note": [
+      "Uses scikit-learn DBSCAN and external helpers, not pure RGB or a complete standalone simulator. Code posted in the thread; complete repository not yet independently located.",
+      "使用 scikit-learn DBSCAN 和外部辅助函数，非纯 RGB 或完整独立仿真；原帖公开代码，完整仓库尚未核实。"
+    ],
+    "links": {
+      "X": "https://x.com/cheng_zhenglin/status/2137841881212150237",
+      "Code status": "https://x.com/cheng_zhenglin/status/2137875146916655169",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+    },
+    "size": "999 B",
+    "scope": {
+      "kind": "unknown",
+      "why": [
+        "Original post provides the final code and reports agent time; complete iterative records are unavailable.",
+        "原帖提供最终代码和智能体时间，完整迭代记录尚不可见。"
+      ],
+      "source": "https://x.com/cheng_zhenglin/status/2137841881212150237"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "code2jepa",
+    "category": "control",
+    "name": [
+      "code2jepa.py",
+      "code2jepa.py"
+    ],
+    "author": "Ling-Hao Chen",
+    "year": 2026,
+    "summary": [
+      "An Astra-generated Python policy submitted to the five-demo challenge.",
+      "Astra 生成的 Python 策略参与五项演示挑战。"
+    ],
+    "detail": [
+      "Weng reports 100% on both nominal and shifted reconstructed tests, with a 3,517-byte score. The author links code and a demonstration.",
+      "翁家翌称独立重建的常规和扰动均 100%，代码 3,517 字节。作者提供源码与演示。"
+    ],
+    "note": [
+      "Independent local reconstruction only. Detailed search history and a matched original hardware evaluation are not established.",
+      "仅为独立本地重建，尚无完整搜索记录及匹配的原真机评测。"
+    ],
+    "links": {
+      "Code": "https://github.com/LinghaoChan/code2jepa/blob/main/code2jepa.py",
+      "X": "https://x.com/Evan_THU/status/2137812814526099468",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+    },
+    "size": "3,517 B",
+    "scope": {
+      "kind": "unknown",
+      "why": [
+        "The post provides an agent-authored final program; the revision loop has not been verified.",
+        "原帖提供智能体编写的最终程序，尚未验证迭代环节。"
+      ],
+      "source": "https://x.com/Evan_THU/status/2137812814526099468"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa4868",
+    "category": "control",
+    "name": [
+      "Five demos · 4,868-byte policy",
+      "五项演示 · 4,868 字节策略"
+    ],
+    "author": "Zenghao Tang",
+    "year": 2026,
+    "summary": [
+      "The author reports 998/1,000 held-out trials on the challenge.",
+      "作者报告挑战留出测试 998/1,000。"
+    ],
+    "detail": [
+      "Weng’s independently reconstructed grading later reports 100% on regular and shifted cases. Treat those as separate evaluations.",
+      "翁家翌随后独立重建评测报告常规与扰动均 100%；两者属于不同评测。"
+    ],
+    "note": [
+      "No verified repository or complete protocol located yet. The original post is the reference.",
+      "暂未核实完整仓库及实验方案，以原始帖文为依据。"
+    ],
+    "links": {
+      "X": "https://x.com/ZenghaoTang/status/2137949095679443322",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+    },
+    "size": "4,868 B",
+    "scope": {
+      "kind": "unknown",
+      "why": [
+        "A final score is reported; no verified feedback history.",
+        "已公开结果，尚未核实反馈过程。"
+      ],
+      "source": "https://x.com/ZenghaoTang/status/2137949095679443322"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "arise-harness",
+    "category": "control",
+    "name": [
+      "ARISE Harness · 54 tasks",
+      "ARISE Harness · 54 项任务"
+    ],
+    "author": "Yolanda X. Zhu et al.",
+    "year": 2026,
+    "summary": [
+      "Coding agents revise Graph-as-Policy scripts across robot benchmarks, using calibrated RGB-D and proprioception at runtime.",
+      "代码智能体在机器人基准中迭代 Graph-as-Policy 脚本，运行时使用标定 RGB-D 与本体感知。"
+    ],
+    "detail": [
+      "The repository reports 99.3% average success with 500 held-out scenes per task; 51 of 54 simulator setups are supplied. One program per task.",
+      "仓库报告 54 项任务平均成功率 99.3%，每项 500 个留出场景；公开 51/54 个仿真配置。每项任务独立程序。"
+    ],
+    "note": [
+      "Debug reports can include simulator ground truth, while runtime policy access is checked. This is an independent simulation result, related to Agentic Data Curation, not a new paper.",
+      "调试报告可含仿真真值，运行策略通过接口检查。独立仿真结果，与 Agentic Data Curation 相关，不是新论文。"
+    ],
+    "links": {
+      "Code": "https://github.com/YolandaXZhu/ARISE-harness",
+      "Paper": "https://arxiv.org/abs/2612.06252",
+      "X": "https://x.com/YolandaXZhu/status/2138079670637940921",
+      "Method": "https://github.com/YolandaXZhu/ARISE-harness/tree/main/arise",
+      "Scores": "https://github.com/YolandaXZhu/ARISE-harness/tree/main/programs"
+    },
+    "size": "54 tasks",
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "The harness writes, runs, diagnoses and rewrites policies using development failures, with a separate held-out check.",
+        "框架通过开发场景失败撰写、运行、诊断并修改策略，最后独立留出评估。"
+      ],
+      "source": "https://github.com/YolandaXZhu/ARISE-harness"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "intact5kb",
+    "category": "control",
+    "name": [
+      "INTACT-Zero-5KB · Arm assignment",
+      "INTACT-Zero-5KB · 双臂分配"
+    ],
+    "author": "ZhiyaoWen999",
+    "year": 2026,
+    "summary": [
+      "Four tasks use one RGB snapshot; a fifth uses four images at predefined disturbance times.",
+      "四项任务各读取一帧 RGB；第五项在预设扰动时刻读取四帧。"
+    ],
+    "detail": [
+      "All 88 recorded trials passed, but 12 of 100 planned trials lacked complete records. A paired 384-layout study improved 89/384 to 378/384 with side-based arm assignment and retraction.",
+      "88 个有记录的试验全部通过，但计划的 100 次中有 12 次缺少完整记录。配对 384 场景研究使用按侧分臂加退让，从 89/384 提升至 378/384。"
+    ],
+    "note": [
+      "Task ID supplied; narrow randomized poses, known disturbance schedule, independent simulation. No 99% reliability or hardware claim.",
+      "提供任务 ID；有限的随机位姿、已知扰动时程、独立仿真。不支持 99% 可靠性或真机结论。"
+    ],
+    "links": {
+      "Code": "https://github.com/ZhiyaoWen999/intact-zero-5kb",
+      "X": "https://x.com/WWWWzy3/status/2137816504498590143",
+      "Report": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/ARMS.md",
+      "Trials": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/results/trials.csv",
+      "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998"
+    },
+    "size": "4,430 B",
+    "scope": {
+      "kind": "unknown",
+      "why": [
+        "The release compares policy versions on paired starts; a complete coding-agent revision history is not established.",
+        "公开资料在配对起点上对比策略版本，尚未核实完整的代码智能体迭代过程。"
+      ],
+      "source": "https://github.com/ZhiyaoWen999/intact-zero-5kb"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "heuristic-piper",
+    "category": "control",
+    "name": [
+      "Heuristic Learning with OPEN PiPER",
+      "Heuristic Learning · OPEN PiPER"
+    ],
+    "author": "hrm-666",
+    "year": 2026,
+    "summary": [
+      "Two PiPER arms complete five related tasks in Isaac Sim using RGB-D images and joint feedback.",
+      "双 PiPER 机械臂在 Isaac Sim 中利用 RGB-D 与关节反馈完成五项任务。"
+    ],
+    "detail": [
+      "The project reports 248/250 successes, 50 random seeds per task; both failures are on spelling. Public evaluator and seeded animated replays are available.",
+      "项目报告 248/250 成功，每项 50 个种子，两个失败均为拼字。公开评测器与带种子的动态回放。"
+    ],
+    "note": [
+      "Full per-trial records not supplied in the cited README. Isaac Sim 5.1 simulation; no hardware. The author includes five animated WebP replays on the linked project page.",
+      "README 未给完整逐次记录。Isaac Sim 5.1 仿真，无真机。 项目页含作者的五个原始 WebP 动态回放。"
+    ],
+    "links": {
+      "Code": "https://github.com/hrm-666/heuristic-piper",
+      "Policy": "https://github.com/hrm-666/heuristic-piper/blob/main/policy.py",
+      "Method": "https://github.com/hrm-666/heuristic-piper/blob/main/README.md",
+      "Demo": "https://github.com/hrm-666/heuristic-piper#why-this-experiment"
+    },
+    "size": "~10 KB",
+    "scope": {
+      "kind": "named",
+      "why": [
+        "Authors explicitly frame the work as a heuristic-learning experiment; the release includes the policy and evaluator.",
+        "作者明确将工作定位为启发式学习实验，公开策略和评测器。"
+      ],
+      "source": "https://github.com/hrm-666/heuristic-piper"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa4plus1",
+    "category": "control",
+    "name": [
+      "Solved-JEPA 4+1 · Controller revisions",
+      "Solved-JEPA 4+1 · 控制器迭代"
+    ],
+    "author": "PzMNo1",
+    "year": 2026,
+    "summary": [
+      "An agent-authored controller reuses Copula Lab’s public reconstructed scenes and strict contact evaluator.",
+      "智能体编写控制器复用 Copula Lab 的公开重建场景及接触评测。"
+    ],
+    "detail": [
+      "The v1 policy exceeded 5 KB. The project reports 499/500 v1 held-out and v2 fixes; the v2 README contains conflicting statements about its fresh holdout, so its separate evaluation remains unverified.",
+      "v1 超过 5 KB，项目报告 v1 留出集 499/500 和 v2 修复；v2 README 对新留出集的说明不一致，尚未独立核实其评测。"
+    ],
+    "note": [
+      "Reads simulator state and uses numerical IK. Shared task definition/evaluator, not a new simulation or hardware reproduction.",
+      "读取仿真状态，使用数值 IK。复用任务与评测器，不是独立新仿真或真机复现。"
+    ],
+    "links": {
+      "Code": "https://github.com/PzMNo1/solved-jepa-4plus1-hl",
+      "Report": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/main/RESULTS.md",
+      "Policy": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/main/sim/policy.py"
+    },
+    "size": "20,956 B · v1",
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The repository explicitly describes an automated-agent heuristic learning attempt and records policy fixes.",
+        "仓库明确称为自动智能体启发式学习尝试，记录策略修复。"
+      ],
+      "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "hl-practice4427",
+    "category": "control",
+    "name": [
+      "Heuristic Learning Practice · 4,427 bytes",
+      "Heuristic Learning Practice · 4,427 字节"
+    ],
+    "author": "yokipan77-gif",
+    "year": 2026,
+    "summary": [
+      "Five small task-specific policy files cover visual manipulation and a discrete cube solver.",
+      "五个短任务策略，包含视觉操作和离散魔方求解。"
+    ],
+    "detail": [
+      "The author reports 2,048/2,048 per task for the original unified program; the release contains five extracted policies and checks a single corresponding replay each.",
+      "作者报告原统一程序每项 2,048/2,048；公开的是五份拆分策略，各验证对应单局回放。"
+    ],
+    "note": [
+      "No complete simulator or original held-out records are supplied; do not interpret reported results as independently reproducible. The cube is a discrete solver, unlike physical face-turn tasks.",
+      "未公开完整仿真和原始留出记录；不能视为独立可复现结果。魔方是离散求解器，不同于机器人接触转面。"
+    ],
+    "links": {
+      "Code": "https://github.com/yokipan77-gif/heuristic-learning-practice",
+      "Policy": "https://github.com/yokipan77-gif/heuristic-learning-practice/tree/main/slices",
+      "Method": "https://github.com/yokipan77-gif/heuristic-learning-practice/blob/main/README.md"
+    },
+    "size": "4,427 B",
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The author describes Astra testing and adjusting heuristic rules; the full feedback trace is unavailable.",
+        "作者描述 Astra 反复测试调整启发式规则，完整反馈轨迹尚未公开。"
+      ],
+      "source": "https://github.com/yokipan77-gif/heuristic-learning-practice"
+    },
+    "topic": "solved-jepa"
   },
   {
     "id": "pixel",
@@ -1370,7 +1865,8 @@
         "作者明确称为启发式学习，说明了编程智能体和留出测试。各场景及判定标准由该实验独立定义。"
       ],
       "source": "https://x.com/Luckystrik59211/status/2137864788151808078"
-    }
+    },
+    "topic": "solved-jepa"
   },
   {
     "id": "tiny2048",
