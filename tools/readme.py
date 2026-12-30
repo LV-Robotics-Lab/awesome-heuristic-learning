@@ -3,12 +3,12 @@ ROOT_URL = 'https://github.com/LV-Robotics-Lab/awesome-heuristic-learning'
 SITE = 'https://lv-robotics-lab.github.io/awesome-heuristic-learning/'
 SUGGEST = ROOT_URL + '/issues/new?template=suggest.yml'
 SCOPES = {
-    'named': ('Author calls it HL', '作者称为 HL'),
+    'named': ('Heuristic Learning', '启发式学习'),
     'loop': ('Similar process', '机制相近'),
     'imitation': ('Learned from demonstrations', '示范学习'),
     'search': ('Rule search', '规则搜索'),
     'wsp': ('WSP × HL', 'WSP × HL'),
-    'model': ('Prediction model', '预测模型'),
+    'model': ('System identification', '系统辨识'),
     'benchmark': ('Evaluation only', '评测基准'),
     'unknown': ('Policy only', '仅确认策略'),
 }
@@ -159,9 +159,8 @@ def bullet(e, site, lang):
     if key=='mnist':
         refs.append(link(('Verification','复算方法')[lang],'tools/MNIST.md'))
     author = '' if key=='bnn' else e['author']+' · '
-    refs.insert(0,link(SCOPES[e['scope']['kind']][lang],site+'#notes-'+key))
     return (f'- **{link(name,url)}** – {text} '
-            f'<sub>{author}{e["year"]}</sub> · ' + ' · '.join(refs))
+            f'<sub>{author}{e["year"]}</sub>' + ''.join(' · ' + ref for ref in refs))
 
 
 def scope_guide(lang):
@@ -192,7 +191,7 @@ def render(entries,media,results,lang,related,bibtex):
     def t(en,cn):
         return (en,cn)[lang]
     site = SITE + ('?lang=zh' if lang else '')
-    nav = [link(t('Explore the gallery','打开演示页'),site),
+    nav = [link(t('Explore the gallery','打开演示页'),site), link('BibTeX',t('#citation','#引用')),
            link(t('Read the essay','英文解读'),SITE+'essay/'),
            link(t('Jiayi Weng’s experiments','Jiayi Weng 的实验索引'),SITE+'jiayi/'+('?lang=zh' if lang else '')),
            link(t('Reproduction notes','复现说明'),'REPRODUCTIONS.md'),
@@ -224,7 +223,7 @@ def render(entries,media,results,lang,related,bibtex):
         parts.append('\n'.join(bullet(e,site,lang) for e in entries if e['category']==category))
         if category=='control':
             parts.append(t('The pen, Revo3 and Wuji controllers run in MuJoCo. Byte counts include controller code and encoded weights. In the [interactive demos](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?view=guide#pen), choose **Explain** to inspect inputs and variables or select a single line to see its value.',
-                           '转笔、Revo3 和 Wuji 灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。'))
+                           '转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。'))
         if category=='recognition':
             scores = {r['source']:r for r in results['entries']}
             rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 原帖 | 作者 | 语言 | 测试准确率 |'),

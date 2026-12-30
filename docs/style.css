@@ -15,7 +15,7 @@ h2{letter-spacing:-.05em;font-size:clamp(25px,2.05vw,32px);font-weight:610;line-
 .picture{position:relative;object-fit:contain;max-width:84%;height:74%;mix-blend-mode:multiply;transition:transform .35s}
 .pen .picture{mask-image:radial-gradient(ellipse 57% 56%,#000 81%,transparent 100%);height:81%;transform:translate(-1%,-2%)}.ball .picture{height:76%}.tanks .picture{height:70%}
 .card:hover .picture{transform:scale(1.045)}
-.repo{display:inline-flex;align-items:center;gap:3px}
+.repo{display:inline-flex;align-items:center;gap:6px;font-weight:600;min-height:34px}
 .poster{overflow:hidden;aspect-ratio:1}
 .poster img{position:absolute;width:231.3%;left:-63.3%;top:-27.2%}
 .ball .poster img{width:241.1%;left:-14.5%;top:-26%}
@@ -79,14 +79,10 @@ h3{font-size:20px;line-height:1.35;letter-spacing:-.03em;margin:24px 0 12px;font
 .scope-filter select{font:inherit;color:inherit;border-radius:7px;border:1px solid #cecfc7;background:transparent;padding:5px 10px;cursor:pointer}
 #scope-detail{color:var(--dim);font-size:13px}
 .entry .title{align-content:center}
-.title .scope-name{font-size:12px;color:#585953}
-.title .scope-name[data-kind=named]{color:#ae3816}
-.title .scope-name[data-kind=loop]{color:#216456}
 #content .evidence{margin:18px 0;padding:13px 16px 14px;background:var(--paper);border-radius:10px}
 #content .evidence h3{font-size:14px;margin:0}
 #content .evidence p{margin:3px 0 0;font-size:14px;line-height:1.6}
-.evidence p a,.lab-caption .learned-how{color:#af3611;text-decoration:underline;text-decoration-color:#dcb099;text-underline-offset:3px;white-space:nowrap}
-.lab-caption .learned-how{margin-right:10px;font-size:13px;font-weight:550}
+.evidence p a{color:#af3611;text-decoration:underline;text-decoration-color:#dcb099;text-underline-offset:3px;white-space:nowrap}
 .scope-guide{margin:10px 0 6px;font-size:13px;line-height:1.55}
 .scope-guide summary,.scope-guide a{color:#ffab83;cursor:pointer}
 .scope-guide a{text-decoration:underline;text-underline-offset:3px}
@@ -141,4 +137,13 @@ footer [data-cite]:hover{color:var(--orange)}
 @media(max-width:760px){.bar,nav{gap:15px}#lang{padding-left:12px}}
 @media(max-width:510px){nav #about{display:none}.bibtex{font-size:12px;padding:13px}footer{flex-wrap:wrap;gap:10px}}
 @media(max-width:390px){.bar,nav{gap:10px}nav [data-cite]{display:inline-flex}footer .brand{width:100%}}
-@media(max-width:340px){nav .repo svg{display:none}.bar .brand{font-size:15px}#lang{padding-left:8px}}
+@media(max-width:340px){.bar .brand{font-size:15px}#lang{padding-left:8px}}
+
+nav .cite-action{font-weight:620;display:inline-flex;gap:5px;align-items:center;min-height:34px;padding:0 11px;border-radius:8px;background:#ffede5;color:#a3340e;box-shadow:inset 0 0 0 1px #ffcebb}
+nav .cite-action:hover{background:#ffdac9;color:#832607}
+nav .cite-action svg:not(#wave){width:17px;height:17px;stroke-width:2}
+@media(max-width:860px){.bar,nav{gap:18px}#lang{padding-left:16px}}
+@media(max-width:740px){nav a[href$="#showcase"]{display:none}.bar,nav{gap:13px}}
+@media(max-width:585px){nav #about,nav a[href$="#collection"]{display:none}}
+@media(max-width:451px){nav .repo span{display:none}.repo{min-width:29px}.repo img{width:21px;height:21px}.bar,nav{gap:10px}#lang{padding-left:10px}nav .cite-action{padding:0 9px}}
+@media(max-width:375px){nav .cite-action svg:not(#wave){display:none}.bar,nav{gap:7px}}

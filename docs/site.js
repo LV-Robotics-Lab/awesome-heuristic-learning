@@ -152,7 +152,7 @@ function renderList(){
     const k=e.id==='tanks'?'chart':e.media||e.films||e.id==='pixel'?'play':e.category==='essays'?'book':'code';
     const [link,url]=Object.entries(e.links)[0];
     return '<article><button class="entry" data-open="'+e.id+'"><span class="row-icon">'+icon(k)+'</span>'+
-      '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small><small class="scope-name" data-kind="'+e.scope.kind+'">'+pick(scopes[e.scope.kind])+'</small></span>'+
+      '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small></span>'+
       '<span class="tag">'+pick(groups[e.category])+'</span><span class="summary">'+pick(e.summary)+'</span><time>'+e.year+'</time></button>'+
       '<div class="go">'+(live(e.id)?'<a class="run-link" href="#'+(e.id==='go'?'go63':e.id)+'">'+icon('play')+(e.id==='go'?tr('Play','对弈'):tr('Run','运行'))+'</a>':external(url,sourceLabel(link)))+'</div></article>'
   }).join('')||'<div class="empty">'+tr('No entries match these filters.','未找到匹配的条目。')+' <button id="reset">'+tr('Clear filters','清除筛选')+'</button></div>';
@@ -327,7 +327,7 @@ function sampleGrid(){
 function why(e){
   if(e.scope.kind==='reference')return '<div class="evidence"><h3>'+tr('Related source','相关资料')+'</h3><p>'+pick(e.scope.why)+'</p></div>';
   const evidence=e.scope;
-  return '<div class="evidence"><h3>'+pick(scopes[evidence.kind])+'</h3>'+
+  return '<div class="evidence"><h3>'+tr('How it works','方法与依据')+'</h3>'+
     '<p>'+pick(evidence.why)+' '+external(evidence.source,tr('Evidence ↗','依据 ↗'))+'</p></div>';
 }
 function armRecordings(entry,initial,autoplay){

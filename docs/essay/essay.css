@@ -70,3 +70,12 @@ article [id]{scroll-margin-top:24px}
   .chart-scale,.ticks{font-size:10px}.comparison,.sweep{font-size:14px}
 }
 @media(max-width:380px){.comparison>div:not(.track){flex-wrap:wrap;font-size:13px}}
+.tracking-results table{border-collapse:collapse;width:100%;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.tracking-results caption{text-align:left;font-size:17px;font-weight:610;margin-bottom:9px}
+.tracking-results th,.tracking-results td{border-block:1px solid var(--line);padding:10px 8px;text-align:right}
+.tracking-results th:first-child{text-align:left;padding-left:0}
+.tracking-results tbody th{font-weight:450}
+.tracking-results tbody td{font-weight:580;white-space:nowrap}
+.tracking-results tbody tr:last-child{background:#eef1ed}
+.tracking-results tbody tr:last-child th{padding-left:8px}
+@media(max-width:480px){.tracking-results{font-size:13px}.tracking-results td,.tracking-results th{padding:8px 6px}}

@@ -86,7 +86,7 @@ function evidence({id,t,player,pool,grip,fluid}){
     t('The physics runs differ in floating-point rounding. The largest target difference was 1.04 × 10⁻⁷ rad. We checked the published command sequence in simulation. Manual driving and hardware remain untested by this comparison.',
       '两套物理求解器的浮点舍入有差异，关节目标最大偏差为 1.04 × 10⁻⁷ 弧度。这里只核对作者给定的指令序列，手动操作和真机表现另计。'),
     'g1walk/README.md','g1walk/check.mjs',t('Comparison code','核验程序'));
-  if(id==='wuji')return row(t('Wuji · Two balls and a die','吴极 · 双球与骰子'),
+  if(id==='wuji')return row(t('Wuji · Two balls and a die','舞肌 · 双球与骰子'),
     t('From the same validation start, Clock makes 1.26 turns and loses the balls. Pinky makes 50.62 turns in 60 s. We compared 20 runs across all four programs, checking every command, state and contact summary against native MuJoCo.',
       '同一个验证起点，Clock 转 1.26 圈后掉球，Pinky 在 60 秒内转 50.62 圈。四个程序共核对 20 次运行，逐步比较了原生 MuJoCo 的控制量、状态和接触摘要。'),
     t('The 512 paired test trials belong to the authors. The browser computes the selected trial from its seed. Noise and delay draws are fixed for each release.',
