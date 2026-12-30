@@ -1,5 +1,5 @@
-import {tables} from './tables.js?v=nero6';
-import {Runner} from './runner.js?v=nero6';
+import {tables} from './tables.js?v=pods8';
+import {Runner} from './runner.js?v=pods8';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){

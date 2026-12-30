@@ -1964,5 +1964,27 @@
       "kind": "x",
       "source": "https://x.com/robocurve/status/2137661442371498180"
     }
+  ],
+  "airpods499": [
+    {
+      "label": [
+        "Seed 3 · Author replay",
+        "种子 3 · 作者回放"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/yuefengw/airpods-499b/525fd4095e6bbc0e6113a6e412b72bb547ff8050/docklab/characters/AirPods-499B.mp4",
+      "source": "https://github.com/yuefengw/airpods-499b/blob/525fd4095e6bbc0e6113a6e412b72bb547ff8050/docklab/characters/AirPods-499B.mp4"
+    }
+  ],
+  "jepa2985": [
+    {
+      "kind": "webp",
+      "label": [
+        "Five shifted starts",
+        "五项偏移开局"
+      ],
+      "url": "https://raw.githubusercontent.com/moyi-dong/jepa-2985/96ac344547080e2eaefc57a8f58d8e3678247c67/media/demo.webp",
+      "source": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/media/demo.webp"
+    }
   ]
 }

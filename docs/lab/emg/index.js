@@ -69,13 +69,18 @@ function matrix(node,t,jump){
   };
 }
 
-export function load({view,zh,signal,restart,refresh,seekTo}){
+let styleReady;
+export async function load({view,zh,signal,restart,refresh,seekTo}){
   const t=(en,cn)=>zh?cn:en;
-  if(!document.getElementById('emg-style')){
+  styleReady??=new Promise((resolve,reject)=>{
     const sheet=document.createElement('link');
     sheet.id='emg-style';sheet.rel='stylesheet';sheet.href=new URL('./style.css',import.meta.url);
+    sheet.onload=()=>resolve();
+    sheet.onerror=()=>{sheet.remove();styleReady=null;reject(Error(t('Could not load EMG styles','肌电界面样式加载失败')))};
     document.head.append(sheet);
-  }
+  });
+  await styleReady;
+  signal?.throwIfAborted();
   const root=document.createElement('section');
   const q=s=>root.querySelector(s);
   root.className='emg';

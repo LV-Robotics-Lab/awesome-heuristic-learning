@@ -5,7 +5,7 @@ import {verified} from '../upstream.js';
 const decode=bytes=>new TextDecoder().decode(bytes);
 const cache=new Map();
 
-async function file(path,digest,signal,zipped=false){
+export async function file(path,digest,signal,zipped=false){
   if(cache.has(digest))return cache.get(digest);
   const url=new URL(path+'?v='+digest.slice(0,12),import.meta.url);
   const r=await fetch(url,{signal});
@@ -62,6 +62,10 @@ export async function workcell(options,signal){
   const seed=Number(options.seed??defaults(task));
   const {i,shifted}=initial(task,seed,options.shifted,revision,offset);
   const spec=await template(task,signal);
+  return fromTemplate(spec,task,seed,i,revision,offset,shifted);
+}
+
+export function fromTemplate(spec,task,seed,i,revision,offset,shifted){
   const [poses,shifts,kick]=spec.rows[i];
   const goals=spec.goals.map(g=>g.slice());
   if(task==='pods'){

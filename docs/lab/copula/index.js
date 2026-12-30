@@ -23,13 +23,16 @@ export async function load({mj,zh=false,signal,options={}}){
     workcell(options,signal),source(options.revision??'center',signal),piper(signal)
   ]);
   signal?.throwIfAborted();
+  return createTask(mj,t,scene,original,arms,describe(scene,t));
+}
+
+export function createTask(mj,t,scene,original,arms,ui){
   const {task,goals,bases,seed,revision,shifts,split}=scene;
-  const ui=describe(scene,t);
   const trial=new Trial(mj,scene,ui);
   const {model,data}=trial;
   // Reserve a separate world before the user can suspend inside a policy step.
   // Comparing revisions leaves the live command queue and observations intact.
-  const comparison=trial.cube?new Trial(mj,scene,ui):null;
+  const comparison=trial.cube&&!scene.agent?new Trial(mj,scene,ui):null;
 
   function compare(){
     if(!comparison)throw Error('Cube comparison only');
@@ -52,6 +55,7 @@ export async function load({mj,zh=false,signal,options={}}){
     if(cube)return [[t('Turn','转角'),degrees(data.qpos.at(-1)-model.qpos0.at(-1)).toFixed(1)+'°'],error,
       r?check:[t('Dual grip','双爪'),trial.turnSteps+' / 540']];
     if(marker)return [error,[t('Inserted','入杯'),trial.insertion.filter(i=>i!==null).length+' / 2'],check];
+    if(scene.hinged)return [error,[t('Lid gap','合盖偏差'),degrees(Math.abs(1.94-data.qpos.at(-1))).toFixed(1)+'°'],check];
     if(bud)return [error,r?.yaw_error_deg!=null?[t('Yaw error','偏航误差'),r.yaw_error_deg.toFixed(3)+'°']:
       [t('Lift','抬起'),mm(trial.maxlift[0])],check];
     const aligned=trial.rotations().filter((R,i)=>R[0]>=.998&&R[8]>=.998&&
@@ -61,12 +65,12 @@ export async function load({mj,zh=false,signal,options={}}){
   }
   function detail(){
     const {agent,step,mask,stable,result}=trial;
-    return {phase:agent.phase,item:agent.i,remaining:agent.n,piperStep:step,
+    return {...agent.detail?.(),...(scene.hinged?{lidContact:trial.lidContact,lid:data.qpos.at(-1)}:{}),phase:agent.phase,item:agent.i,remaining:agent.n,piperStep:step,
       push:trial.forceTarget(),mask:mask.slice(),stable,score:result,
       picked:trial.contacts.slice(),pushStep:trial.kickTime,recovered:trial.recovered};
   }
   return {model,data,dt:.002,guide:ui.guide,lines:ui.lines,...original,camera:camera(task),
-    language:'Python',visual:{shapes:[],meshes:{},copula:{arms,task,goals,bases,seed,revision,shifts,split,bodies:model.nbody}},
+    language:'Python',visual:{shapes:[],meshes:{},copula:{arms,task,goals,bases,seed,revision,shifts,split,hinged:scene.hinged,bodies:model.nbody}},
     tick:()=>trial.tick(),reset:()=>trial.reset(),readout,detail,compare,
     destroy(){comparison?.destroy();trial.destroy()}};
 }

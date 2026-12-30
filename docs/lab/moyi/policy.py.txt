@@ -1,0 +1,118 @@
+from math import *
+import numpy as n
+class Policy:
+ def __init__(s,task,bases,goals):
+  s.g=goals
+  t=task[0]
+  s.home=n.array([[0,1.2,-1.6,0,.85,0]]*2)
+  s.home[1,0]=1.35*(t=='j')
+  s.u=n.c_[s.home,[.035]*2]
+  s.plan=s.run(t,bases,s.u)
+  s.phase='start'
+  s.i=0
+ def step(s,q,v,p,R):
+  s.p=p*1000
+  s.r=R
+  next(s.plan,None)
+  u=s.u.copy()
+  a=u[:,:6]
+  a+=(a-q[:16].reshape(2,8)[:,:6])*[14,14,14,10,46,35]-v[:16].reshape(2,8)[:,:6]*[.24,.27,.14,.06,.21,.12]
+  return u.ravel()
+ def run(s,t,B,U):
+  j=t=='j'
+  m=t=='m'
+  def F(i,x,y,z,w=35,a=None):
+   X,Y,Z,b=B[i]
+   x-=X*1000
+   y-=Y*1000
+   r=hypot(x,y)
+   f=atan2(y,x)-1.4165/r
+   h=a is None
+   r-=226.03*h
+   z+=103.03-Z*1000-226.03*h
+   d=hypot(z,r)
+   A,D=285.0312,251.714
+   l=3.04064-atan2(z,r)-acos((d*d+A*A-D*D)/(2*d*A))
+   k=acos((d*d-A*A-D*D)/(2*A*D))-2.86592
+   return [remainder(f-b,tau),l,k,0,1.65806-1.570796*h-l-k,0 if h else remainder(f-a,tau),w/1000]
+  def M(N,u,H=0):
+   a=U[i].copy()
+   d=u-a
+   for k in range(1,N+1):
+    f=k/N
+    U[i]=a+d*(f*f*(3-2*f))
+    yield
+   yield from range(H)
+  if t=='r':
+   x,y,z=s.p[0]
+   i=slice(2)
+   def pair(f,z,w):
+    return [F(k,x*f+b,y*f,z,w) for k,b in enumerate([-3,14])]
+   yield from M(600,pair(1,170,35),120)
+   U[:,6]=0
+   yield from range(220)
+   yield from M(170,pair(.45,170.6,0),80)
+   i=1
+   s.phase='turn'
+   a=U[i].copy()
+   a[5]=-1.58
+   yield from M(920,a,160)
+   s.phase='release'
+   U[:,6]=.035
+   yield from range(240)
+   for i in range(2):
+    a=F(i,150*i-75,0,170)
+    a[5]=U[i,5]
+    yield from M(300,a)
+  else:
+   todo=[(l,0) for l in range(len(s.g))]
+   while todo:
+    l,redo=todo.pop(0)
+    s.i=l
+    i=l*m
+    X,Y,Z,*r=s.g[l]
+    X*=1000
+    Y*=1000
+    u,b,a=r if j else (.025*m,0,0)
+    u*=1000
+    b*=1000
+    a=-abs(a)
+    w=12 if j else 19
+    def pick(z,w=w):
+     r=s.r[l]
+     x,y=s.p[l,:2]+r.reshape(3,3)[:2,:2]@(u,b)
+     return F(i,x,y,z,w,a+atan2(r[3],r[0]))
+    p=s.p
+    s.phase='recover' if redo else 'approach'
+    yield from M(520,pick(65),20)
+    if not redo:s.phase='pick'
+    d=abs(s.p-p).max(1)
+    k=d.argmax()
+    if j and d[k]>10:
+     if k!=l:todo.insert(0,(k,1))
+     else:
+      s.phase='recover'
+      yield from M(230,pick(65),30)
+    yield from M(250,pick(1),90)
+    U[i,6]=0
+    yield from range(220)
+    yield from M(290,pick(76 if j else 106,0),30)
+    def put(z,w=0):
+     if j:return F(i,X+u,Y+b,z,w,a)
+     return F(i,X+(1-2*i)*(7 if m else 6),Y if m else Y*1.01,z,w)
+    yield from M(630,put(76 if j else 241),90)
+    z=1 if j else 91.6 if m else 35.8
+    if not j:yield from M(380,put(z+32),70)
+    yield from M(300,put(z),110)
+    U[i,6]=w/1000
+    yield from range(165)
+    yield from M(300,put(z+80,w),50)
+    if not j:yield from M(350,F(i,X+(1-2*i)*(-83 if m else 7),Y,202),80)
+   if t=='a':
+    s.phase='close'
+    yield from M(430,F(i,X+10,Y+127,102,10),50)
+    yield from M(450,F(i,X+10,Y-33,88,10),100)
+    yield from M(320,F(i,X-70,Y-40,155))
+  U[:,6]=.035
+  yield from range(350)
+  s.phase='done'

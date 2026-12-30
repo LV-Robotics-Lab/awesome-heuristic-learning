@@ -218,6 +218,45 @@
     }
   },
   {
+    "id": "airpods499",
+    "category": "control",
+    "name": [
+      "AirPods in 499 bytes",
+      "499 字节双耳归仓"
+    ],
+    "author": "yuefengw",
+    "year": 2026,
+    "summary": [
+      "A simulated SCARA arm gets one noisy estimate of the earbuds and case. Its only feedback afterward is lift height. Watch a blocked insertion send it to a new spot.",
+      "仿真 SCARA 机械臂只在开局获取一次带噪的双耳与充电盒位姿。此后仅凭升降轴高度，判断耳机是否卡住并选择新的落点。"
+    ],
+    "detail": [
+      "The 499-byte Python program sends six motor targets every 10 ms. Both earbuds must stay seated for the final half second after release. The author reports 499 successes in 512 tests. The simulated fixture is roughly three times life size, with upright earbuds and a fixed open case. No hardware trials are reported.",
+      "499 字节的 Python 程序每 10 毫秒输出六个电机的位置目标。松爪后，两只耳机必须在最后半秒内稳定落座。作者报告 512 组标准试验中成功 499 组。仿真夹具约为实物三倍，耳机直立，盒盖固定开启。作者没有报告真机试验。"
+    ],
+    "note": [
+      "Go to probe stops before the first height check. Open XY search to compare the six motor targets with the measured joints.",
+      "「跳到探孔前」会停在首次读取高度之前。展开探孔位置图，可对比六个电机目标与关节实测值。"
+    ],
+    "size": "499 B",
+    "links": {
+      "Code": "https://github.com/yuefengw/airpods-499b/blob/525fd4095e6bbc0e6113a6e412b72bb547ff8050/docklab/characters/policy499.py",
+      "Readable": "https://github.com/yuefengw/airpods-499b/blob/525fd4095e6bbc0e6113a6e412b72bb547ff8050/docklab/characters/explained.py",
+      "Protocol": "https://github.com/yuefengw/airpods-499b/blob/525fd4095e6bbc0e6113a6e412b72bb547ff8050/docklab/characters/README.md",
+      "Trials": "https://github.com/yuefengw/airpods-499b/blob/525fd4095e6bbc0e6113a6e412b72bb547ff8050/docklab/characters/results/test/499/trials.jsonl",
+      "X": "https://x.com/yuefengw12/status/2138125632211148886",
+      "中文": "https://x.com/yuefengw12/status/2138124831363317824"
+    },
+    "scope": {
+      "kind": "unknown",
+      "why": [
+        "The author credits Jiayi Weng and publishes a compact controller and trial logs. The release does not establish how the rules were discovered. The 499 bytes include the entire Python policy file. NumPy, the pose estimator, physics and scoring are separate.",
+        "作者注明灵感来自翁家翌，并公开了紧凑控制器和逐局日志。公开材料未说明这些规则的具体发现过程。499 字节包含整个 Python 策略文件。NumPy、位姿估计、物理与评分另计。"
+      ],
+      "source": "https://github.com/yuefengw/airpods-499b/blob/525fd4095e6bbc0e6113a6e412b72bb547ff8050/README.md"
+    }
+  },
+  {
     "id": "nero",
     "category": "control",
     "name": [

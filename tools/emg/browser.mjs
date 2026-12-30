@@ -1,5 +1,5 @@
 // HP_BROWSER=chrome node tools/emg/browser.mjs http://127.0.0.1:4198/ [wrist.emg] [sample_left.hdf5]
-// Uses localhost only. Synthetic diagnostics are explicitly separate from recordings.
+// Only the synthetic diagnostics run against the deployed page. Recordings stay on localhost.
 // Copyright (c) 2026 Alex.Zhang for the reference and original test protocol.
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0 — see LICENSE.txt.
 import assert from 'node:assert/strict';
@@ -8,7 +8,11 @@ import {createRequire} from 'node:module';
 import {js,py,packed,notice} from '../../docs/lab/emg/original.js';
 
 const base=new URL(process.argv[2]||'http://127.0.0.1:4198/');
-assert(['127.0.0.1','localhost','[::1]'].includes(base.hostname));
+const local=['127.0.0.1','localhost','[::1]'].includes(base.hostname);
+if(!local){
+  assert.equal(base.href,'https://lv-robotics-lab.github.io/awesome-heuristic-learning/');
+  assert.equal(process.argv.length,3,'Never test local recordings with a remote origin');
+}
 const file=process.argv[3]&&resolve(process.argv[3]);
 const left=process.argv[4]&&resolve(process.argv[4]);
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -40,6 +44,7 @@ async function check(width,zh,detailed=false){
   const click=async s=>q(s).click({timeout:9000});
   const ctl=q('.emg');
   await q('.emg[data-line="-1"]').waitFor();
+  await page.waitForFunction(()=>document.getElementById('emg-style')?.sheet);
   const pulse=await original(page,'pulse');
   const shape=async()=>{
     const clipped=await page.evaluate(()=>{

@@ -1,0 +1,20 @@
+.moyi .stage-head .table-task{max-width:110px}
+.moyi .stage-head .table-layout{max-width:84px}
+.moyi .moyi-phase{max-width:calc(100% - 22px);overflow-wrap:anywhere}
+.moyi .moyi-phase.warning{background:#552b17ec;color:#ffdfca;border-color:#cc774e}
+.moyi-jump{position:absolute;bottom:16px;left:16px;padding:7px 10px;border:1px solid #545d57;
+  border-radius:7px;background:#242927e8;color:#f2f4f2;font-size:12px;line-height:1.3}
+.moyi-jump:hover{border-color:#bfc8c2}
+.moyi .pool-finish{left:125px}
+.moyi:has(.moyi-jump[hidden]) .pool-finish{left:16px}
+@media(max-width:1080px){
+  .moyi-jump{font-size:11px;bottom:11px;left:10px;padding:6px 8px}
+  .moyi .pool-finish{left:104px}
+  .moyi:has(.moyi-jump[hidden]) .pool-finish{left:10px}
+}
+@container stage (max-width:470px){
+  .moyi .moyi-phase{font-size:11px;top:8px;left:8px;padding:6px 8px}
+  .moyi .stage-head select:not(.table-source){max-width:none}
+  .moyi .measure{font-size:11px;gap:4px}
+  .moyi .measure>span{gap:3px}
+}

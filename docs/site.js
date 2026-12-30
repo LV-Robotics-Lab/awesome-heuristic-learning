@@ -79,7 +79,7 @@ const heading=e=>e.name[+zh];
 const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const item=id=>entries.find(e=>e.id===(['pong100','pong-pixels'].includes(id)?'pong':id))||related.find(e=>e.id===id);
-const hasFilm=e=>e.id==='pixel'||e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>v.kind==='x'||v.kind==='video');
+const hasFilm=e=>e.id==='pixel'||e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>['x','video','gif','webp'].includes(v.kind));
 const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,(id==='go'||id==='go-check')?'go63':id==='ant'?'envpool':id);
 const dlg=$('dialog');
 function drawWave(){
@@ -222,7 +222,7 @@ function setPlayer(e,k,autoplay=true){
     $$('.choices button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.media===k));
     stage.replaceChildren();
     const isX=f.kind==='x',url=zh&&f.zhUrl?f.zhUrl:f.url;
-    const el=document.createElement(isX?'iframe':f.kind==='gif'?'img':f.kind);
+    const el=document.createElement(isX?'iframe':['gif','webp'].includes(f.kind)?'img':f.kind);
     if(isX){
       el.title=heading(e)+' · '+pick(f.label);
       el.referrerPolicy='no-referrer';

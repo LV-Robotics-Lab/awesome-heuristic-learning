@@ -188,7 +188,7 @@ function hinge(c,steel,rubber) {
   box(c,steel,[14.8,1.24,2.62],[0,12.92,29.55],.32)
 }
 
-export function chargingCase(item,fixture,scene) {
+export function chargingCase(item,fixture,scene,flap) {
   const enamel=new T.MeshPhysicalMaterial({
     color:0xeeefef,roughness:.183,clearcoat:.75,clearcoatRoughness:.105
   })
@@ -215,9 +215,27 @@ export function chargingCase(item,fixture,scene) {
   housing(c,seam,[[29.91,27.37,13.19],[29.93,27.22,13.02]])
   housing(c,lining,[[29.93,27.22,13.02],[30,27.27,13.07]])
   const wells=liner(c,lining,rubber,false,seating)
-  hinge(c,steel,rubber)
+  if(!flap)hinge(c,steel,rubber)
   const pivot=group(c,0,15.38,30.05)
   pivot.rotation.x=-PI/2-.555
+  if(flap){
+    // The passive lid follows MuJoCo body 21. Its dimensions, hinge
+    // offset and thickness come from the collider in jepa-2985.
+    pivot.visible=false
+    box(flap,enamel,[.072,.066,.005],[0,-.033,0],.0023)
+    box(flap,lining,[.066,.060,.00045],[0,-.033,-.0025],.0002)
+    // The fixture's rear support reaches the same hinge axis as the lid.
+    box(c,steel,[43,15,6],[0,23,6],1.5)
+    box(c,lining,[42,13,39],[0,24,26],3)
+    box(c,rubber,[38,1,3],[0,17.6,16],.45)
+    box(c,steel,[38,7,5],[0,30,45.5],1)
+    for(const x of [-15,15]){
+      box(c,steel,[9,7,6.8],[x,33,46.7],1.5)
+      disc(c,steel,x,33,50,2.8,10).rotation.z=PI/2
+    }
+    mesh(flap,new T.CylinderGeometry(.0026,.0026,.020,32),rubber).rotation.z=PI/2
+    mesh(flap,new T.CylinderGeometry(.0014,.0014,.041,24),steel).rotation.z=PI/2
+  }
   const lid=group(pivot,0,-15.38)
   housing(lid,enamel,[
     [.11,27.39,13.21],[.06,27.54,13.41,1,.18],[.06,28.29,14.34,1,1.02],

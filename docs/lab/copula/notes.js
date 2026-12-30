@@ -1,6 +1,7 @@
 // Executable statements, titles and explanations share stable keys. Each
 // trace row is emitted at the corresponding call site in policy.js or trial.js.
 const reasons={
+  'lid not closed by arm after insertion':'入盒后机械臂未合盖',
   'push target not placed':'受推字母还未归位','non-finite command':'指令非有限值',
   'solver warning':'求解器警告','non-finite state':'状态非有限值','arm collision':'双臂碰撞',
   'arm touched cup':'机械臂碰到杯子','arm touched case':'机械臂碰到耳机盒','unstable base':'魔方主体不稳',

@@ -14,7 +14,7 @@ const HOLD=175;
 
 // A positive event stores (object index, finger bit) plus 1. Bit 0/1 is the
 // left gripper, 2/3 the right. A non-finger link still counts as touching.
-function events(mj,m,{task,goals}){
+function events(mj,m,{task,goals,hinged}){
   const id=name=>mj.mj_name2id(m,mj.mjtObj.mjOBJ_GEOM.value,name);
   const finger=new Uint8Array(m.ngeom);
   ['L7','L8','R7','R8'].forEach((name,i)=>{finger[id(name)]=1<<i});
@@ -27,6 +27,7 @@ function events(mj,m,{task,goals}){
     if((ra<=9&&10<=rb&&rb<=18)||(ra>=10&&1<=rb&&rb<=9))code=-1;
     if(task==='marker'&&rb===21)code=-2;
     if(task==='pods'&&rb===20)code=-3;
+    if(hinged&&rb===21)code=-4;
     if(19<=rb&&rb<19+n)code=1+16*(rb-19)+finger[a];
     if(code)lookup[a*m.ngeom+b]=lookup[b*m.ngeom+a]=code;
   }
@@ -41,7 +42,7 @@ export class Trial {
     this.bud=scene.task==='pods';this.perturb=scene.task==='disturb';
     const m=this.model=mj.MjModel.from_xml_string(scene.xml);
     try{
-      if(m.opt.timestep!==.002||m.nu!==14||m.nq!==16+this.n*7+this.cube)throw Error('Unexpected PiPER workcell');
+      if(m.opt.timestep!==.002||m.nu!==14||m.nq!==16+this.n*7+this.cube+(scene.hinged?1:0))throw Error('Unexpected PiPER workcell');
       this.rules=events(mj,m,scene);
       this.data=new mj.MjData(m);
       this.reset();
@@ -51,7 +52,7 @@ export class Trial {
   reset(){
     const {mj,model:m,data:d,scene,n,cube}=this;
     mj.mj_resetData(m,d);
-    const policy=this.agent=new Policy(scene,this.ui.keys);
+    const policy=this.agent=scene.agent?scene.agent(scene,this.ui.keys):new Policy(scene,this.ui.keys);
     for(let i=0;i<2;i++)d.qpos.set([...policy.home[i],.035,-.035],8*i);
     mj.mj_forward(m,d);
     this.initial=this.positions().map(row=>row.slice());
@@ -61,7 +62,7 @@ export class Trial {
     this.contacts=new Array(n).fill(0);this.maxlift=new Array(n).fill(0);
     this.mask=new Array(n+cube).fill(0);
     this.insertion=new Array(n).fill(null);
-    this.recovered=false;this.kickTime=null;this.delay=scene.kick?.[3];
+    this.lidContact=false;this.recovered=false;this.kickTime=null;this.delay=scene.kick?.[3];
     this.clearance=Infinity;
     this.step=this.stable=this.turnSteps=this.drift=this.peakSpeed=this.slip=0;
   }
@@ -135,6 +136,12 @@ export class Trial {
         const c=contacts.get(i),a=c.geom1,b=c.geom2,addr=c.efc_address;
         c.delete();
         const event=r.lookup[a*m.ngeom+b];
+        // Dong's sim/eval.py adds a passive hinge. Touching the lid only
+        // counts when an arm touches it with the bud within 4 mm of the goal.
+        if(event===-4){
+          if(!this.lidContact&&near(d.xpos,this.scene.goals[0],19)<.004)this.lidContact=true;
+          continue;
+        }
         if(event<0)return this.fail(errors[-event]);
         if(event){
           touching=true;
@@ -205,6 +212,11 @@ export class Trial {
         if(this.insertion.includes(null)||this.insertion[0]>=this.insertion[1])return this.fail('missing sequential insertion');
         Object.assign(r,{insertion_steps:this.insertion.slice(),upright:this.n});
       }else if(this.bud){
+        if(scene.hinged){
+          r.lid_contact=this.lidContact;
+          r.lid_gap_deg=round(deg(abs(d.qpos.at(-1)-1.94)),3);
+          if(!r.lid_contact||r.lid_gap_deg>4)return this.fail('lid not closed by arm after insertion');
+        }
         const yaw=atan2(-R[0][1],R[0][4]),delta=abs(scene.goals[0][3]-yaw);
         if(!this.seated)return this.fail('stem not touching well floor');
         r.tilt_deg=round(deg(acos(min(1,R[0][6]))),4);
@@ -254,7 +266,7 @@ export class Trial {
       yield {line:L.hold,value:this.stable+' / '+HOLD};
       if(!this.result&&this.stable>=HOLD)invoke('judge',()=>this.judge());
     }
-    if(!this.result&&this.step>=5000+3600*this.n)this.fail('timeout');
+    if(!this.result&&this.step>=5000+3600*(this.n+(this.scene.hinged?1:0)))this.fail('timeout');
     if(this.result)yield {line:L.judge,value:ui.verdict(this.result)};
     return !!this.result;
   }

@@ -40,6 +40,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='jepa2985')return row('PiPER · MuJoCo 4.2.0',
+    t('The browser runs the unchanged 2,985 B Python program. Each of the five tasks has 300 paired starts. The second start shifts each free item exactly 5 mm in a sampled direction.',
+      '浏览器运行未改写的 2,985 字节 Python 程序。五项任务各有 300 对开局。每对中的第二次把每件可动的物体沿随机方向平移 5 毫米。'),
+    t('Native MuJoCo reproduced all 3,000 passes. Chrome matched the first ten pairs per task, 100 of 100. The controller receives poses and joint feedback directly. An arm must push the passive lid after seating the earbud.',
+      '原生 MuJoCo 复测 3,000 次全部通过。Chrome 核对了每项前 10 对开局，100 次均通过。程序直接读取仿真位姿和关节反馈。放好耳机后，机械臂还须推动被动盒盖。'),
+    'moyi/README.md','moyi/results.csv');
   if(id==='kori-fetch')return row('Fetch · Slide, Push & Pick',
     t('The native Python runs match all 1,664 published trials. Chrome agrees on 1,662 final outcomes. Within the browser, all 83,200 actions match the unmodified controller on identical input.',
       '原生 Python 复现与作者的 1,664 次记录全部相符。浏览器有 1,662 次末步判定一致。同一浏览器观测下，83,200 个动作与未改动的控制器完全一致。'),
@@ -58,6 +64,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The hand reads simulator state. The pass condition is measured at step 200. Continuous values can drift, with a maximum absolute difference below 0.00076 in the hammer return.',
       '灵巧手直接读取仿真器状态，按第 200 步判定成功。连续数值会有偏差，钉锤任务的回报总和最大绝对误差小于 0.00076。'),
     'adroit/README.md','adroit/results.csv');
+  if(id==='airpods499')return row('AirPods · MuJoCo 3.2.7',
+    t('Chrome and native Python reproduced all 512 published standard verdicts. Both earbuds passed in 499 trials. With identical pose and lift readings, all 1,046,836 six-motor commands agreed within 10⁻¹¹.',
+      'Chrome 和原生 Python 均复现了作者全部 512 组标准试验的判定，其中 499 组双耳均通过。在相同的位姿与升降轴读数下，1,046,836 条六电机指令的各项误差均小于 10⁻¹¹。'),
+    t('The fixture is about three times life size. The simulation supplies initial poses and then only lift height. With heavier buds, less friction and tighter holes the author reports 112 of 128 passes. Native Python passed 111 and Chrome passed 112.',
+      '仿真夹具约为实物三倍。给定初始位姿后，程序只能读取升降轴高度。加重耳机、减小摩擦并缩小孔径后，128 组压力试验中作者报告通过 112 组，原生 Python 通过 111 组，Chrome 通过 112 组。'),
+    'pods499/README.md','pods499/checks.json');
   if(id==='jepa-hl')return row('JEPA-HL · PiPER RGB',
     t('The author reports 287 original and 500 final passes on the same 500 trials. Both passed all 100 with unchanged RGB gain.',
       '作者报告，在同一组 500 局上，初版通过 287 局，终版通过 500 局。增益未变的 100 局两者全部通过。'),

@@ -67,7 +67,7 @@ function arrange(parent,nodes,goals){
   }
 }
 
-export async function appearance({arms,bases,task,goals},nodes){
+export async function appearance({arms,bases,task,goals,hinged},nodes){
   const parent=nodes[0];
   const bud=task==='pods',blocks=task==='jepa'||task==='disturb';
   worktable(parent,{bases,task});
@@ -78,7 +78,7 @@ export async function appearance({arms,bases,task,goals},nodes){
     marker(a,'#193d9a');marker(b,'#cd221e');cup(nodes[21]);
   }else if(bud){
     const {chargingCase}=await import('./airpods.js');
-    const shadow=chargingCase(a,b,parent);
+    const shadow=chargingCase(a,b,parent,hinged?nodes[21]:null);
     const [x,y,z]=goals[0];
     return pos=>{
       shadow.position.set(pos[57],pos[58],.0001);

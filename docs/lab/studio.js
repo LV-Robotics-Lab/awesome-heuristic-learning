@@ -1,7 +1,8 @@
-import {tables} from './tables.js?v=nero6';
+import {tables} from './tables.js?v=pods8';
 import {adroitStage} from './adroit/studio.js';
 import {transportStage} from './transport/studio.js';
 import {neroStage} from './nero/studio.js';
+import {podsStage} from './pods499/studio.js';
 import {fetchStage} from './fetch/studio.js';
 import {letterTargets} from './kori/targets.js';
 import {contactStage} from './code2jepa/stage.js';
@@ -87,9 +88,10 @@ export function studio(view,id,initial){
   if(id==='kori-adroit')return adroitStage(view,initial);
   if(id==='kori-transport')return transportStage(view,initial);
   if(id==='nero')return neroStage(view,initial);
+  if(id==='airpods499')return podsStage(view,initial);
   if(id==='kori-fetch')return fetchStage(view,initial);
   if(tables[id]?.dir==='code2jepa')return contactStage(view,initial);
-  if(id==='jepa-copula')return copulaStage(view,initial);
+  if(id==='jepa-copula'||id==='jepa2985')return copulaStage(view,initial);
   const settings=initial.camera;
   const scene=new T.Scene();
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});

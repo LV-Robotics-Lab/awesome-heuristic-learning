@@ -1,0 +1,75 @@
+.pods499.tabletop .stage-head .table-layout{flex:0 1 105px}
+.pods499.tabletop .stage-head .elapsed{margin-left:auto}
+.pods499 .viewport :is(.pods-jump,.pods-view,.pods-search){
+  position:absolute;top:10px;right:10px;background:#162721ed;color:#e5f1e9;
+  border:1px solid #52685f99;border-radius:7px;padding:6px 10px;font-size:12px;
+}
+.pods499 .viewport .pods-jump{top:46px;color:#ffd6ba}
+.pods499 .viewport .pods-search{
+  cursor:zoom-in;left:10px;right:auto;width:clamp(76px,17%,113px);
+  padding:4px 5px 5px;box-shadow:0 2px 8px #17272220;
+  font:11px/1.3 var(--mono,monospace);font-variant-numeric:tabular-nums;
+}
+.pods499 .viewport .pods-search[aria-expanded=false]{display:block}
+.pods499 .pods-heading{display:block;color:#ffca9e;line-height:20px}
+.pods499 .pods-search canvas{width:100%;height:auto;border-radius:3px;display:block;margin-top:3px}
+.pods499 .pods-search[aria-expanded=false] :is(.pods-xy span,.pods-z,.pods-motors,.pods-units,.pods-close){display:none}
+.pods499 .pods-search[aria-expanded=true]{
+  display:grid;grid-template-columns:40% minmax(0,1fr);align-content:start;
+  gap:6px 8px;left:6px;top:6px;max-height:calc(100% - 12px);overflow-y:auto;
+  width:min(348px,100% - 12px);padding:6px 10px 9px;cursor:zoom-out;
+  background:#12201efa;z-index:3;box-shadow:0 5px 18px #101b1c91;
+}
+.pods499 .pods-search[aria-expanded=true] .pods-heading{grid-column:1/-1;font-size:12px}
+.pods499 .pods-close{position:absolute;top:3px;right:9px;color:#e1ece6;font-size:18px}
+.pods499 .pods-search :is(.pods-xy,.pods-z){color:#b2c8be;display:flex;align-items:center;flex-direction:column}
+.pods499 .pods-coords,.pods499 .pods-last{color:#ffd3b2;margin-top:4px}
+.pods499 .pods-contact{color:#96e4ba;margin-top:9px}
+.pods499 .pods-motors{
+  display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr 1fr 1fr 1fr;
+  row-gap:4px;grid-column:1/-1;border-top:1px solid #394f45;padding-top:7px;
+  font-size:10.5px;
+}
+.pods499 .pods-motors span:nth-child(-n+7),.pods499 .pods-units{color:#accabd}
+.pods499 .pods-units{grid-column:1/-1}
+.pods499 .pods-motors span:nth-child(n+8):nth-child(-n+14){color:#ffd3b2}
+.pods499 .pods-motors span:nth-child(n+15){color:#a0e6bf}
+.pods499 .pods-row{text-align:left}
+.pods499 .viewport:has(.pods-search[aria-expanded=true])~:is(.pool-finish,.home){visibility:hidden}
+.pods499 .viewport:has(.pods-search[aria-expanded=true]) :is(.pods-jump,.pods-view){visibility:hidden}
+.pods499+.lab-note{min-height:47px}
+.lab-note:has(.pods-bytes) .blurb{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pods-bytes,.pods-names,.pods-byte{display:inline-flex}
+.pods-names,.pods-byte{flex-direction:column;line-height:18px}
+.pods-names{font-size:12px;color:#60645d}
+.pods-bytes{font:600 13px/18px var(--mono,monospace);color:#1e3e36}
+.pods-byte{width:16px;border-radius:3px;text-align:center;background:#eaece5}
+.pods-byte.used{background:#fdad77;color:#2c1a10}
+.pods-decode{font-size:13px;font-variant-numeric:tabular-nums}
+@container stage (max-width:520px){
+  .pods499.tabletop .stage-head:has(.table-layout) .table-layout{max-width:none}
+  .pods499 .viewport :is(.pods-jump,.pods-view){padding:6px 7px;font-size:11px;right:7px}
+  .pods499 .viewport .pods-jump{top:43px}
+  .pods499 .viewport .pods-search[aria-expanded=false]{font-size:10px;left:7px}
+  .pods499 .pods-heading{line-height:15px}
+}
+@container stage (max-width:375px){
+  .pods499 .viewport .pods-search[aria-expanded=true]{font-size:10px;padding:4px 6px;gap:3px}
+  .pods499 .pods-motors{font-size:9px}
+  .pods499 .pods-xy canvas{max-width:103px}
+  .pods499 .pods-z canvas{max-width:137px}
+  .pods499.tabletop .measure :is(small,b){font-size:10px}
+}
+@container editor (max-width:360px){
+  .pods499 .watch output{white-space:normal;overflow-wrap:anywhere;font-size:10.5px;line-height:1.15}
+}
+
+.pods499 .pods-search .pods-z[hidden],
+.pods499 .pods-search .pods-eye[hidden],
+.pods499 .pods-search[aria-expanded=false] .pods-eye{display:none}
+.pods499 .pods-eye{display:grid;align-content:center;gap:11px;color:#c8d3cd;font-size:10.5px}
+.pods499 .pods-poses{display:grid;grid-template-columns:auto auto auto auto;row-gap:6px;text-align:right;color:#a0e6bf}
+.pods499 .pods-poses span:nth-child(4n+1){text-align:left;color:#eee}
+@container stage (max-width:360px){
+  .pods499 .pods-eye,.pods499 .pods-units{font-size:9px}
+}

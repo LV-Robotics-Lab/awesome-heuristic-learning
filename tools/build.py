@@ -89,11 +89,11 @@ def generate():
                 if 'zhUrl' in f:
                     assert f['zhUrl'].startswith('https://') and f['zhUrl'].endswith('.mp4')
                 assert len(f['label']) == 2 and f['source'].startswith('https://')
-                assert f['kind'] in ('x','video','gif','audio')
+                assert f['kind'] in ('x','video','gif','webp','audio')
                 if f['kind']=='x':
                     assert f['source'].startswith('https://x.com/') and f['source'].split('/')[-1].isdigit()
                 else:
-                    assert f['url'].startswith('https://') and urlsplit(f['url']).path.endswith(('.gif','.mp4','.webm','.wav'))
+                    assert f['url'].startswith('https://') and urlsplit(f['url']).path.endswith(('.gif','.webp','.mp4','.webm','.wav'))
                 url = f.get('url',f['source'])
                 assert url not in seen, url
                 seen.add(url)

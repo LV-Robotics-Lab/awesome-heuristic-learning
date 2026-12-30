@@ -1,0 +1,134 @@
+{
+  "native": {
+    "python": "3.11.18",
+    "host": "Darwin arm64",
+    "numpy": "2.3.3",
+    "mujoco": "3.2.7"
+  },
+  "physics": "MuJoCo 3.2.7",
+  "upstream": "yuefengw/airpods-499b@525fd4095e6bbc0e6113a6e412b72bb547ff8050",
+  "frozen_sha256": "f69f3800251d9f427f21de5ce636412b39e17a706fb612ae3e496950df40ce17",
+  "policy_sha256": "a1ad8a1ed0d3a05558c14fa734b7aa6ac92e338c261db2ba3e00f05fb10622ed",
+  "test": {
+    "n": 512,
+    "passes": {
+      "release": 499,
+      "native": 499,
+      "chrome": 499
+    },
+    "commands": {
+      "release": 1046836,
+      "native": 1046836,
+      "chrome": 1046836
+    },
+    "chrome_reads": 188084,
+    "chrome_timeouts": 2,
+    "chrome_per_bud": {
+      "ok": 1004,
+      "pose": 5,
+      "rim": 8,
+      "miss": 6,
+      "drop": 1
+    },
+    "max_abs_initial_pose": 0.0,
+    "same_feedback_max_abs_target": 1.7763568394002505e-15,
+    "matched_native_chrome_schedules": 512,
+    "matched_ear_flags": {
+      "release_native": 512,
+      "release_chrome": 512,
+      "native_chrome": 512
+    },
+    "max_control_live_matched_schedule": 0.00018212132724065855,
+    "changed_native": [],
+    "changed_chrome": [],
+    "changed_command_count_native": [],
+    "changed_command_count_chrome": []
+  },
+  "stress": {
+    "n": 128,
+    "passes": {
+      "release": 112,
+      "native": 111,
+      "chrome": 112
+    },
+    "commands": {
+      "release": 309921,
+      "native": 309021,
+      "chrome": 309921
+    },
+    "chrome_reads": 68505,
+    "chrome_timeouts": 7,
+    "chrome_per_bud": {
+      "ok": 226,
+      "pose": 8,
+      "rim": 15,
+      "miss": 7
+    },
+    "max_abs_initial_pose": 0.0,
+    "same_feedback_max_abs_target": 1.7763568394002505e-15,
+    "matched_native_chrome_schedules": 127,
+    "matched_ear_flags": {
+      "release_native": 127,
+      "release_chrome": 128,
+      "native_chrome": 127
+    },
+    "max_control_live_matched_schedule": 0.0001874427913180765,
+    "changed_native": [
+      40101
+    ],
+    "changed_chrome": [],
+    "changed_command_count_native": [
+      40101
+    ],
+    "changed_command_count_chrome": []
+  },
+  "demo": {
+    "n": 1,
+    "passes": {
+      "release": 1,
+      "native": 1,
+      "chrome": 1
+    },
+    "commands": {
+      "release": 2396,
+      "native": 2396,
+      "chrome": 2396
+    },
+    "chrome_reads": 506,
+    "chrome_timeouts": 0,
+    "chrome_per_bud": {
+      "ok": 2
+    },
+    "max_abs_initial_pose": 0.0,
+    "same_feedback_max_abs_target": 1.7763568394002505e-15,
+    "matched_native_chrome_schedules": 1,
+    "matched_ear_flags": {
+      "release_native": 1,
+      "release_chrome": 1,
+      "native_chrome": 1
+    },
+    "max_control_live_matched_schedule": 1.6327878660238326e-08,
+    "changed_native": [],
+    "changed_chrome": [],
+    "changed_command_count_native": [],
+    "changed_command_count_chrome": [],
+    "native_max_abs_target_vs_saved_demo": 1.780543837370807e-08,
+    "native_max_abs_probe_lift_vs_saved_demo": 1.780543837370807e-08,
+    "chrome_max_abs_target_vs_saved_demo": 2.1893654000848528e-08,
+    "chrome_max_abs_probe_lift_vs_saved_demo": 2.1893654000848528e-08
+  },
+  "first_probe_divergence": {
+    "40101": {
+      "after_command": 2978,
+      "ear": 0,
+      "native_lift_mm": 147.98330621882704,
+      "chrome_lift_mm": 144.59866220291943,
+      "native_next": "approach",
+      "chrome_next": "insert"
+    }
+  },
+  "chrome": [
+    "159.0.8154.113"
+  ],
+  "sha256": "c5869be84cc3ead0e3cc29a4574cc039a113287a4a194325a0baea32f9699105"
+}
