@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
-const [root,base='http://127.0.0.1:4216/',select='flick 1630419923 1630420058']=process.argv.slice(2);
+const [root,base='http://127.0.0.1:4216/',select='flick 1630419923 1630420058 1630419917 1630420033']=process.argv.slice(2);
 if(!root||new URL(base).hostname!=='127.0.0.1')throw Error('Provide release checkout and local preview');
 const browser=await chromium.launch({channel:process.env.HP_BROWSER||undefined});
 try{

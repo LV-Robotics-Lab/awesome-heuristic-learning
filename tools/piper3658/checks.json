@@ -1,0 +1,286 @@
+{
+  "versions": {
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "mujoco": "4.2.0",
+    "files": {
+      "cube": "f71d882d0f43770c18e8c76d989982cbce0c4b71c6483c32e098123f0b7249c5",
+      "jepa": "b34f3076142bea932fa900f9880f0555ee41e433fae5276f1accee63966cdd35",
+      "disturb": "7218e94aba2dbc08373a2df84cc0c9e93a1ad73daec8456d9aa3b16775ce230f",
+      "marker": "376821bdab0e86f86cf265922dabb3326a5c2267450f5bf466861cb21e873371",
+      "pods": "7769918957a69ec131f6334e1ef78b49222060180c65ee816facf0f20e9036d3",
+      "source": "d48df1956c85b2e67059f6a2d30d6761de1eb7ce440c62eef3773f30765366f8",
+      "bridge": "f1c65d7f75073005611a705b625d7784c49ff04bb79987320d6256080a879e7e"
+    },
+    "commit": "ef6c4ae88a89514ee3686ba79dee8634691d3392",
+    "chrome": "159.0.8154.113"
+  },
+  "tasks": {
+    "cube": {
+      "trials": 500,
+      "published_passed": 500,
+      "browser_passed": 500,
+      "same_verdict": 500,
+      "same_record": 304,
+      "same_duration": 500,
+      "warnings": 0,
+      "steps": 1477500,
+      "operations": 8960500,
+      "audited_trials": 11,
+      "audited_steps": 32505,
+      "worst_error_mm": 0.919,
+      "differing_fields": {
+        "degrees": 118,
+        "max_error_mm": 99,
+        "remaining_deg": 118,
+        "clearance_mm": 13,
+        "dual_steps": 3
+      },
+      "max_abs_difference": {
+        "degrees": 0.004,
+        "max_error_mm": 0.002,
+        "remaining_deg": 0.004,
+        "clearance_mm": 0.01,
+        "dual_steps": 1
+      },
+      "decisions": {}
+    },
+    "disturb": {
+      "trials": 500,
+      "published_passed": 500,
+      "browser_passed": 500,
+      "same_verdict": 500,
+      "same_record": 135,
+      "same_duration": 500,
+      "warnings": 0,
+      "steps": 8318100,
+      "operations": 58343800,
+      "audited_trials": 12,
+      "audited_steps": 195530,
+      "worst_error_mm": 0.131,
+      "differing_fields": {
+        "max_error_mm": 143,
+        "min_grip_steps": 75,
+        "yaw_error_deg": 328,
+        "min_lift_mm": 14,
+        "push_mm": 2,
+        "clearance_mm": 1
+      },
+      "max_abs_difference": {
+        "max_error_mm": 0.059,
+        "min_grip_steps": 9,
+        "yaw_error_deg": 0.0145,
+        "min_lift_mm": 0.01,
+        "push_mm": 0.01,
+        "clearance_mm": 0.01
+      },
+      "decisions": {
+        "active": 240,
+        "placed": 260
+      }
+    },
+    "jepa": {
+      "trials": 500,
+      "published_passed": 500,
+      "browser_passed": 500,
+      "same_verdict": 500,
+      "same_record": 144,
+      "same_duration": 500,
+      "warnings": 0,
+      "steps": 7307500,
+      "operations": 43959000,
+      "audited_trials": 11,
+      "audited_steps": 160765,
+      "worst_error_mm": 0.124,
+      "differing_fields": {
+        "yaw_error_deg": 310,
+        "max_error_mm": 174,
+        "min_grip_steps": 62,
+        "min_lift_mm": 5
+      },
+      "max_abs_difference": {
+        "yaw_error_deg": 0.0389,
+        "max_error_mm": 0.06,
+        "min_grip_steps": 4,
+        "min_lift_mm": 0.01
+      },
+      "decisions": {}
+    },
+    "marker": {
+      "trials": 500,
+      "published_passed": 500,
+      "browser_passed": 500,
+      "same_verdict": 500,
+      "same_record": 495,
+      "same_duration": 500,
+      "warnings": 0,
+      "steps": 4007500,
+      "operations": 24145000,
+      "audited_trials": 11,
+      "audited_steps": 88165,
+      "worst_error_mm": 0.078,
+      "differing_fields": {
+        "max_error_mm": 5
+      },
+      "max_abs_difference": {
+        "max_error_mm": 0.001
+      },
+      "decisions": {}
+    },
+    "pods": {
+      "trials": 500,
+      "published_passed": 500,
+      "browser_passed": 500,
+      "same_verdict": 500,
+      "same_record": 387,
+      "same_duration": 500,
+      "warnings": 0,
+      "steps": 2047500,
+      "operations": 12379000,
+      "audited_trials": 11,
+      "audited_steps": 45045,
+      "worst_error_mm": 0.051,
+      "differing_fields": {
+        "max_error_mm": 53,
+        "yaw_error_deg": 60,
+        "clearance_mm": 5,
+        "min_lift_mm": 10
+      },
+      "max_abs_difference": {
+        "max_error_mm": 0.001,
+        "yaw_error_deg": 0.0002,
+        "clearance_mm": 0.01,
+        "min_lift_mm": 0.01
+      },
+      "decisions": {}
+    }
+  },
+  "filmed_starts": {
+    "cube": {
+      "task": "cube",
+      "layout": 2,
+      "seed": 7869023101207421,
+      "phase_events": 6,
+      "same_phases": true,
+      "steps": 2955,
+      "checkpoint": {
+        "step": 940,
+        "at": 61,
+        "kind": "turn",
+        "value": "0.0 mm · R -1.58 rad"
+      },
+      "differences": {
+        "degrees": [
+          90.514,
+          90.513
+        ],
+        "max_error_mm": [
+          0.194,
+          0.195
+        ],
+        "remaining_deg": [
+          0.514,
+          0.513
+        ]
+      }
+    },
+    "active": {
+      "task": "disturb",
+      "layout": 296,
+      "seed": 553286983752643,
+      "phase_events": 38,
+      "same_phases": true,
+      "steps": 14915,
+      "checkpoint": {
+        "step": 520,
+        "at": 87,
+        "kind": "retry",
+        "value": "J · 41.19 mm · retry"
+      },
+      "differences": {
+        "yaw_error_deg": [
+          0.0179,
+          0.0129
+        ]
+      }
+    },
+    "placed": {
+      "task": "disturb",
+      "layout": 318,
+      "seed": 7742117114001344,
+      "phase_events": 46,
+      "same_phases": true,
+      "steps": 18225,
+      "checkpoint": {
+        "step": 14440,
+        "at": 72,
+        "kind": "regrip",
+        "value": "E · -40.51 mm · pick"
+      },
+      "differences": {
+        "max_error_mm": [
+          0.064,
+          0.063
+        ]
+      }
+    },
+    "arrange": {
+      "task": "jepa",
+      "layout": 54,
+      "seed": 3312179167369641,
+      "phase_events": 37,
+      "same_phases": true,
+      "steps": 14615,
+      "checkpoint": {
+        "step": 2090,
+        "at": 103,
+        "kind": "slip",
+        "value": "ΔXY -0.004 0.469 mm"
+      },
+      "differences": {
+        "max_error_mm": [
+          0.123,
+          0.084
+        ],
+        "min_grip_steps": [
+          1592,
+          1596
+        ],
+        "yaw_error_deg": [
+          0.0121,
+          0.0272
+        ]
+      }
+    },
+    "markers": {
+      "task": "marker",
+      "layout": 3,
+      "seed": 3464665620272741,
+      "phase_events": 19,
+      "same_phases": true,
+      "steps": 8015,
+      "checkpoint": {
+        "step": 2400,
+        "at": 103,
+        "kind": "slip",
+        "value": "ΔXY 0.026 -0.006 mm"
+      },
+      "differences": {}
+    },
+    "earbud": {
+      "task": "pods",
+      "layout": 5,
+      "seed": 6927893925410391,
+      "phase_events": 10,
+      "same_phases": true,
+      "steps": 4095,
+      "checkpoint": {
+        "step": 2400,
+        "at": 103,
+        "kind": "slip",
+        "value": "ΔXY 0.065 -0.005 mm"
+      },
+      "differences": {}
+    }
+  }
+}

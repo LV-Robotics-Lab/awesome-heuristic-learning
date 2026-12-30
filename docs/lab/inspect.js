@@ -258,6 +258,7 @@ export function annotations(id,task,t,intro,rows) {
   add(intro,'h3','',title);
   add(intro,'p','',summary);
   const gauges=[],live=[];
+  if(id==='kori-load')gauges.push(release(intro,t));
   if(id==='pen'){
     if(!task.lines[0].startsWith('a ='))gauges.push(release(intro,t));
     gauges.push(timing(intro,t));
@@ -280,7 +281,7 @@ export function annotations(id,task,t,intro,rows) {
     add(body,'p','',notes[i]);
     const line=task.lines[i];
     let change;
-    if(id==='pen'&&i===0&&!line.startsWith('a =')){
+    if((id==='pen'||id==='kori-load')&&i===0&&!line.startsWith('a =')){
       const box=add(body,'div','inline-input');
       const render=release(box,t);
       change=(s,all)=>{box.hidden=all;if(!all)render(s)};
@@ -295,7 +296,7 @@ export function annotations(id,task,t,intro,rows) {
       live.push(state=>groups.forEach((g,k)=>g.classList.toggle('target-active',k===state.backflip?.pulse)));
     }
     if(id==='wuji'&&line.startsWith('packed ='))live.push(inspectWuji(statement,body,task,t));
-    if(id==='pen'&&line.startsWith('packed ='))live.push(packedTargets(statement,body,task,t));
+    if((id==='pen'||id==='kori-load')&&line.startsWith('packed ='))live.push(packedTargets(statement,body,task,t));
     if(id==='pen'&&line.startsWith('chars ='))change=poses(body,task,t);
     if(id==='mnist'&&line.startsWith('key ='))bytes(body,task.key,statement,t);
     if(id==='tanks'&&line.startsWith('weights ='))copyCode(body,statement,t('Copy weights','复制 weights'),t);

@@ -57,7 +57,7 @@
       const select=el('select');select.id='weight';select.setAttribute('aria-label',t('Mass','重量'));
       for(const [i,w]of test.weights.entries())select.add(new Option(w+t(' g',' 克'),i));
       select.selectedIndex=mass;
-      select.onchange=()=>{mass=select.selectedIndex;update({grams:test.weights[mass]});draw()};
+      select.onchange=()=>{mass=select.selectedIndex;update({grams:test.weights[mass]});draw();if(penLink)penLink.href=weightTarget()};
       left.append(select);
     }
     function draw(){
@@ -71,8 +71,11 @@
     }
     draw();
     const ref=[[file(test.guide),['Read the protocol ↗','查看实验设置 ↗']]];
+    const weightTarget=()=>local('','kori-load','mass='+test.weights[mass]);
+    if(key==='load'&&window.labCases['kori-load'])ref.unshift([weightTarget(),['Spin this pen →','试试这支笔 →']]);
     if(key==='letters'&&window.labCases['kori-five'])ref.unshift([local('','kori-five'),['Run the arms →','运行双臂 →']]);
     left.append(links(ref));panel.replaceChildren(left,right);
+    const penLink=left.querySelector('a[href$="#kori-load"]');
   }
   for(const [k,change]of Object.entries(changes)){
     const b=el('button',null,change.label);b.value=k;
@@ -93,6 +96,7 @@
       row.id=e.id;row.dataset.group=group;row.dataset.search=[...name,...e.name,...e.detail,e.id,...e.files].join(' ').toLowerCase();
       heading.append(anchor('#'+e.id,e.name));
       const ref=[[file(e.guide),['Protocol ↗','实验设置 ↗']],...e.files.filter(f=>f!==e.guide).map(f=>[file(f),f.split('/').pop()])];
+      if(window.labCases['kori-load']&&e.id==='pen')ref.unshift([local('','kori-load'),['Change pen mass →','换笔重 →'],'run']);
       if(window.labCases.classic&&e.id==='walker')
         ref.unshift([local('','classic','env=walker&policy=feedback&start=141573682'),
           ['Test foot placement →','对比落脚方式 →'],'run']);

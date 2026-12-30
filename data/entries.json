@@ -4112,5 +4112,234 @@
         "用新的一组图片测试已发布的分类器，评测中不再学习新规则。"
       ]
     }
+  },
+  {
+    "id": "kori-load",
+    "category": "control",
+    "name": [
+      "Pen spinning under changing loads",
+      "换笔重转笔"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "The hand feels the pen for 0.96 s. One comparison decides whether the fingers should smooth the rest of the motion.",
+      "手指先感受 0.96 秒的负载，再根据一次比较决定后续动作是否平滑。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/pen_load/smooth.py",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/pen_load/USAGE.md",
+      "Scores": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/pen_load/measurements.csv",
+      "Controller": "https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree"
+    },
+    "detail": [
+      "A lighter pen can slip on a sudden change of pose. Blending consecutive commands helped the 17.5 g pen on the 64 paired releases, but hurt the 70 g pen. The program picks a motion from the median deviation of the finger joints from an empty hand. It never reads the mass.",
+      "在 64 个配对开局中，混合相邻两拍的指令有利于 17.5 克的轻笔，却让 70 克的重笔更容易失手。程序根据指关节与空手校准轨迹的偏差中位数选择动作，不直接读取笔重。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/pen_load/USAGE.md",
+      "why": [
+        "The pen-load study tests a decision rule on the same launches under both schedules. The hand reads the pen at release and uses one subsequent finger measurement window.",
+        "作者在相同落笔条件下对照两套动作。手先读取松笔状态，再用一个短时间窗的手指读数选择策略。"
+      ]
+    }
+  },
+  {
+    "id": "kws",
+    "category": "recognition",
+    "name": [
+      "Keyword Spotting Without Neural Nets",
+      "语音口令识别"
+    ],
+    "author": "swagshaw",
+    "year": 2026,
+    "summary": [
+      "Speech becomes a picture of sound over time. The program lines up the word, measures edges and scores ten commands, silence and other speech.",
+      "先把一秒声音画成时频图，对齐发音，再用边缘特征区分十个指令、静音和其他语音。"
+    ],
+    "links": {
+      "Code": "https://github.com/swagshaw/kws-without-neural-nets/blob/a76b168a8a3f99d0f4fe4d79caaaf6ff1167b4f8/kws.py",
+      "Training": "https://github.com/swagshaw/kws-without-neural-nets/blob/a76b168a8a3f99d0f4fe4d79caaaf6ff1167b4f8/train.py",
+      "Scores": "https://github.com/swagshaw/kws-without-neural-nets/blob/a76b168a8a3f99d0f4fe4d79caaaf6ff1167b4f8/results/test.json",
+      "Demo": "https://swagshaw.github.io/kws-without-neural-nets/"
+    },
+    "detail": [
+      "The program projects 8,036 features to 340 values and scores their quadratic interactions. The author reports 95.96% balanced accuracy on 4,890 Speech Commands v2 test clips. Eigenvectors and a Cholesky solve fit the parameters from labeled data. The released model occupies 6,370,477 bytes.",
+      "程序把 8,036 个特征投影到 340 维，计算二次交互项并打分。作者在 Speech Commands v2 的 4,890 段官方测试录音上报告了 95.96% 的类别平衡准确率。参数来自带标签数据上的特征分解和 Cholesky 求解，模型文件为 6,370,477 字节。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/swagshaw/kws-without-neural-nets/blob/a76b168a8a3f99d0f4fe4d79caaaf6ff1167b4f8/README.md",
+      "why": [
+        "Validation runs guided the alignment and silence rules. Fitting the classifier uses labeled audio and linear algebra with autograd disabled.",
+        "作者根据验证结果改进了对齐和静音判断，关闭自动求导后用带标签音频和线性代数拟合分类器。"
+      ]
+    }
+  },
+  {
+    "id": "camera4999",
+    "category": "control",
+    "name": [
+      "Camera-only Arms",
+      "从俯视图操控双臂"
+    ],
+    "author": "Will Wang",
+    "year": 2026,
+    "summary": [
+      "Two arms infer their task from one overhead camera. A finger-gap reading also helps detect a missed letter grasp.",
+      "双臂通过俯视相机判断任务，抓取字母后还会读一次夹爪开度来检查是否抓空。"
+    ],
+    "links": {
+      "Code": "https://github.com/weivwang/camera-only-arms/blob/dfa176ce4135643c7e819e3f65dc32d6b5a5418c/policy.py",
+      "Readable": "https://github.com/weivwang/camera-only-arms/blob/dfa176ce4135643c7e819e3f65dc32d6b5a5418c/policy_src.py",
+      "Project": "https://github.com/weivwang/camera-only-arms",
+      "Challenge": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "detail": [
+      "One 4,999-byte program includes table calibration, perception and gripper commands. The environment supplies inverse kinematics and servo control. Wang reports 2,487 passes on 2,500 unseen starts, with ten misses on flicked letters and three on earbuds. The 957-byte variant calls external skills.",
+      "4,999 字节包含桌面标定、视觉感知和夹爪指令。仿真环境提供逆运动学及伺服控制。作者报告在 2,500 个新开局中通过 2,487 次，受扰字母任务失败十次，耳机任务失败三次。另一份 957 字节的程序会调用外部技能。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/weivwang/camera-only-arms/blob/dfa176ce4135643c7e819e3f65dc32d6b5a5418c/README.md",
+      "why": [
+        "The entry answers Weng’s small-program challenge. The test varies physical properties, lighting and object positions. No task name is supplied.",
+        "这份小程序回应翁家翌的挑战。测试改变物理参数、光照和物体位置，不向策略提供任务名。"
+      ]
+    },
+    "size": "4,999 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "five4564",
+    "category": "control",
+    "name": [
+      "Five tasks in 4,564 bytes",
+      "4,564 字节完成五项操作"
+    ],
+    "author": "evildoer798",
+    "year": 2026,
+    "summary": [
+      "This independent program uses the Copula Lab workcell. The arms choose a grasp from joint feedback and object poses.",
+      "一份独立编写的策略复用 Copula Lab 的仿真场景，根据关节反馈和物体位姿决定抓取方式。"
+    ],
+    "links": {
+      "Code": "https://github.com/evildoer798/heuristic-learning-five-tasks/blob/5a20842e9496fb78fe7e08a869d981a204645059/policy.py",
+      "Readable": "https://github.com/evildoer798/heuristic-learning-five-tasks/blob/5a20842e9496fb78fe7e08a869d981a204645059/readable_policy.py",
+      "Scores": "https://github.com/evildoer798/heuristic-learning-five-tasks/blob/5a20842e9496fb78fe7e08a869d981a204645059/episodes.jsonl",
+      "Protocol": "https://github.com/evildoer798/heuristic-learning-five-tasks/blob/5a20842e9496fb78fe7e08a869d981a204645059/README.md"
+    },
+    "detail": [
+      "The 4,564 bytes include decompression and inverse kinematics. The readable program takes 17,514 bytes. In the two frozen batches it passed 500 of 500 normal starts and 499 of 500 shifted starts. On seed 3934075752061555 it picked the wrong arm to insert a marker.",
+      "4,564 字节包括解压程序和逆运动学，可读版有 17,514 字节。两批冻结测试中，常规开局通过 500/500，额外偏移 5 毫米的开局通过 499/500。唯一失败的开局是 3934075752061555，程序选错了插笔的机械臂。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/evildoer798/heuristic-learning-five-tasks/blob/5a20842e9496fb78fe7e08a869d981a204645059/README.md",
+      "why": [
+        "The author identifies this as a later independent implementation and documents how rounding a decision threshold broke a branch.",
+        "作者明确将其归为后续独立复现，并记录了阈值舍入导致程序走错分支的实验。"
+      ]
+    },
+    "size": "4,564 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "billiards",
+    "category": "control",
+    "name": [
+      "Robot Billiards",
+      "机械臂打台球"
+    ],
+    "author": "CharlieDreemur",
+    "year": 2026,
+    "summary": [
+      "From one overhead image, the robot aims to pocket only the red ball with a single stroke. It considers a direct hit, a bank and a combination through a yellow ball.",
+      "只看一张俯视图，争取一杆只打进红球。程序在直击、借库和借黄球传球之间选择路线。"
+    ],
+    "links": {
+      "Code": "https://github.com/CharlieDreemur/robot-billiards/blob/4f9029bc8cb26961badef278b7043b048379390b/solution.py",
+      "Controller": "https://github.com/CharlieDreemur/robot-billiards/blob/4f9029bc8cb26961badef278b7043b048379390b/env/run.py",
+      "Project": "https://github.com/CharlieDreemur/robot-billiards"
+    },
+    "detail": [
+      "The 4,494-byte function returns a cue-ball target from a 1,000 × 500 RGB frame. A separate controller drives the Panda arm in MuJoCo. The project reports 198, 198 and 197 successes on three sets of 200 layouts. Ball positions vary while the table, camera and physics stay fixed.",
+      "4,494 字节的选杆程序读取 1,000 × 500 的 RGB 图像，另一个控制器在 MuJoCo 中驱动 Panda 机械臂击球。作者在三组各 200 个布局中分别成功 198、198、197 次。测试改变球位，保持球桌、相机和物理参数不变。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/CharlieDreemur/robot-billiards/blob/4f9029bc8cb26961badef278b7043b048379390b/README.md",
+      "why": [
+        "The author credits Weng’s challenge and separates the shot planner from the robot controller and the scripted opening shots.",
+        "作者说明灵感来自翁家翌的挑战，并将击球规划、机械臂控制与开场演示中的预设击球分别列出。"
+      ]
+    },
+    "size": "4,494 B"
+  },
+  {
+    "id": "tiny-return",
+    "category": "control",
+    "name": [
+      "Tiny Return · Robot table tennis",
+      "Tiny Return 机械臂乒乓球"
+    ],
+    "author": "meiotoufa",
+    "year": 2026,
+    "summary": [
+      "A sliding stage and six rotating joints put the bat in the path of a real match ball. The simulator scores the return.",
+      "移动滑台和六个旋转关节共同挥拍。来球取自真实比赛记录，回球由仿真裁判判定。"
+    ],
+    "links": {
+      "Code": "https://github.com/meiotoufa/tiny-return/blob/bdf2c6ae5a9c967c038fdf976fdf765585b37f12/legacy/864/controller.cpp",
+      "Protocol": "https://github.com/meiotoufa/tiny-return/blob/bdf2c6ae5a9c967c038fdf976fdf765585b37f12/legacy/864/README.md",
+      "Project": "https://github.com/meiotoufa/tiny-return",
+      "Scores": "https://github.com/meiotoufa/tiny-return/blob/bdf2c6ae5a9c967c038fdf976fdf765585b37f12/project/evidence/refit_scores.log",
+      "X": "https://x.com/meiotoufa/status/2137896805451100438"
+    },
+    "detail": [
+      "The earlier controller plans at the opponent’s stroke and revises at the bounce. Its 1,547 bytes of C++ compress to 864 bytes with Brotli. It returned 143 of 217 professional shots. The later planner fits two predictors on 423 shots and revises every 32 ms. Its archive records 753 legal returns in 935 attempts, five noise draws per shot. The 187 shots come from the same seven players and 114 had been used for development under an earlier split.",
+      "早期版本在对手击球和落台时规划。1,547 字节 C++ 经 Brotli 压缩后为 864 字节，217 次职业选手来球合法回击 143 次。新版用 423 球拟合两个预测器，每 32 毫秒重新规划。记录中 187 球各加五组噪声，935 次尝试合法回击 753 次。测试来自同七位选手，旧划分中有 114 球曾用于开发。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/meiotoufa/tiny-return/blob/bdf2c6ae5a9c967c038fdf976fdf765585b37f12/README.md",
+      "why": [
+        "The author compares controller revisions on the same match logs and describes selecting parameters on development rallies. All returns are simulated.",
+        "作者在同一批来球上比较策略版本，并在开发局上选择预测参数。回球均在仿真中完成。"
+      ]
+    },
+    "size": "864 B"
+  },
+  {
+    "id": "air-hockey",
+    "category": "control",
+    "name": [
+      "Heuristic Air Hockey",
+      "机械臂气垫球"
+    ],
+    "author": "study-overflow",
+    "year": 2026,
+    "summary": [
+      "A three-joint arm predicts where a moving puck will cross its reach, aims at the goal and times the strike.",
+      "三关节机械臂预测冰球何时进入可达范围，瞄准球门并选择出击时机。"
+    ],
+    "links": {
+      "Code": "https://github.com/study-overflow/Robotics-Final-HeuristicAirhockey/blob/2bd51cd08927dbf120f606d974861609e8b5ed28/hl_benchmark/policies/air_hockey.py",
+      "Simulator": "https://github.com/study-overflow/Robotics-Final-HeuristicAirhockey/blob/2bd51cd08927dbf120f606d974861609e8b5ed28/hl_benchmark/air_hockey_env.py",
+      "Project": "https://github.com/study-overflow/Robotics-Final-HeuristicAirhockey"
+    },
+    "detail": [
+      "The course project compares four policies in a planar simulator. On 20 development seeds the hand-written baseline scores a goal in 12 episodes and the revised policy in all 20. The comparison uses the same starts that guided development.",
+      "课程项目在平面仿真中比较四种策略。20 个开发种子中，人工基线有 12 局进球，修改后 20 局全部进球。这批开局也用于开发。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/study-overflow/Robotics-Final-HeuristicAirhockey/blob/2bd51cd08927dbf120f606d974861609e8b5ed28/README.md",
+      "why": [
+        "The project credits Learning Beyond Gradients and publishes the coding agent’s changes to the policy.",
+        "作者说明灵感来自《Learning Beyond Gradients》，并公开了编程智能体修改策略的记录。"
+      ]
+    }
   }
 ]

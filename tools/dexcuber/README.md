@@ -28,10 +28,14 @@ A separate [339-byte example](https://github.com/8august8/dexcuber/tree/85e30ef9
 | #24 · 1630419923 | 61 | 32,543 |
 | #159 · 1630420058 | 68 | 38,086 |
 | R U2 R′ with Lookahead | 4 | 1,944 |
+| #18 · 1630419917 | 62 / 77 | 34,219 |
+| #134 · 1630420033 | 57 / 59 | 29,103 |
 
-[Seven comparisons](examples.jsonl) run the gallery and an independent copy of the author's solve loop with shared inputs. The reference replaces resource loading, disables wall-clock sleeps and captures the final state before disposal. The final 147 position components were identical in every pair, as were all audit fields. Each physics step had exactly one trace event on the step line. Stepping other lines never advanced the simulation.
+[Nine comparisons](examples.jsonl) run the gallery and an independent copy of the author's solve loop with shared inputs. The reference replaces resource loading, disables wall-clock sleeps and captures the final state before disposal. The final 147 position components were identical in every pair, as were all audit fields. Each physics step had exactly one trace event on the step line. Stepping other lines never advanced the simulation.
 
-The [author’s CSV](https://github.com/8august8/dexcuber/blob/85e30ef9ea4cb16255b27fcfc05bee8c66182ec8/trials.csv) records 158 of 160 successes. Two starts it marks as failures, [#24](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?scramble=1630419923#dexcuber) and [#159](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?scramble=1630420058#dexcuber), passed in this checkout. The [unmodified distributed physics worker](release.jsonl) also passed both and the short turn. Each of its three reports matched the instrumented solver, including the metrics. Neither comparison establishes why the archived runs differ.
+The [author’s CSV](https://github.com/8august8/dexcuber/blob/85e30ef9ea4cb16255b27fcfc05bee8c66182ec8/trials.csv) records 158 of 160 successes. The [full browser test](held-out.csv) also solved 158, with 156 matching outcomes. All 160 plan lengths agreed. The trace followed 6,354,759 physics steps, including the initial grip.
+
+Two starts the CSV marks as failures, [#24](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?scramble=1630419923#dexcuber) and [#159](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?scramble=1630420058#dexcuber), passed in this checkout. In the opposite direction, [#18](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?scramble=1630419917#dexcuber) failed to land turn 63, and [#134](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?scramble=1630420033#dexcuber) failed on turn 58. The [unmodified worker in the author’s release](release.jsonl) reproduced all four current outcomes, including the two misses. Each of its five reports, including the short turn, matched the instrumented solver and its metrics. These checks do not establish why the archive differs.
 
 ## Repeat the tests
 
@@ -44,8 +48,9 @@ OUT=$(mktemp -d)
 python3 tools/dexcuber/prepare.py "$DEX" --check
 node tools/dexcuber/screen.mjs "$URL" "$OUT/views"
 node tools/dexcuber/release.mjs "$DEX" "$URL" > "$OUT/upstream.log"
-node tools/dexcuber/batch.mjs "$URL" "flick ua ub full 1630419923 1630420058 flick@lookahead" compare > "$OUT/exact.jsonl"
-python3 tools/dexcuber/report.py "$DEX" "$OUT"
+node tools/dexcuber/batch.mjs "$URL" "flick ua ub full 1630419923 1630420058 flick@lookahead 1630419917 1630420033" compare > "$OUT/exact.jsonl"
+node tools/dexcuber/batch.mjs "$URL" all > "$OUT/all.jsonl"
+python3 tools/dexcuber/report.py "$DEX" "$OUT" --full
 ```
 
 `prepare.py` reads the upstream model, gesture tables, loader and solver files. It only extracts the scene and planner tables from the release HTML. The mesh is stored separately. The original sensor and anchor imports point to a small local build of Three.js 0.182.0 math. To regenerate this file, install `three@0.182.0` and `esbuild@0.27.3` in a scratch directory and run these commands there.

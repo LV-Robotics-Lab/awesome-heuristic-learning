@@ -46,6 +46,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='piper3658')return row('PiPER Heuristics · MuJoCo 4.2.0',
+    t('The original 3,658 B Python program passed all 2,500 held-out trials in native Python and Chrome. All durations agreed. Chrome matched every published field on 1,465 trials. The largest difference in final position error was 0.060 mm.',
+      '原始 3,658 字节 Python 程序在原生 Python 和 Chrome 中均通过全部 2,500 次留出测试，时长都与原记录一致。Chrome 有 1,465 次所有字段都一致，最终位置误差的最大差值为 0.060 毫米。'),
+    t('The arms read simulated object poses and joint feedback. Only the evaluator knows the push schedule. On the six ★ starts, all 62,820 browser commands matched native Python on identical observations within 10⁻¹³.',
+      '双臂读取仿真物体位姿和关节反馈，推力时序仅评测器可见。六个 ★ 开局中，将同一观测交给原生 Python 后，62,820 条浏览器指令各分量的偏差均小于 10⁻¹³。'),
+    'piper3658/README.md','piper3658/checks.json');
   if(id==='jepa2985')return row('PiPER · MuJoCo 4.2.0',
     t('The browser runs the unchanged 2,985 B Python program. Each of the five tasks has 300 paired starts. The second start shifts each free item exactly 5 mm in a sampled direction.',
       '浏览器运行未改写的 2,985 字节 Python 程序。五项任务各有 300 对开局。每对中的第二次把每件可动的物体沿随机方向平移 5 毫米。'),
@@ -255,6 +261,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
         '引擎按种子和对手应手计算。完整对局另核对分差和新增模拟次数，中断的棋局只核对到最后一手。'),
       'go/README.md#all-three-opponents','go/'+(player==='63-selected'?'verification':'verification-'+player)+'.csv',t('Pachi records','Pachi 逐局对照'));
   }
+  if(id==='kori-load')return row(t('Change the mass · MuJoCo 3.15.0','换笔重 · MuJoCo 3.15.0'),
+    t('The study used 64 drops per mass. Slow passed 46, 60 and 57. Smoothing passed 55, 59 and 47. Selection from recorded readings passed 53, 59 and 56, or 168 of 192. Its lead over fixed slow motion is uncertain.',
+      '三种重量各 64 局。慢速分别通过 46、60、57 局，平滑通过 55、59、47 局，按记录读数选择通过 53、59、56 局，合计 168/192。相比固定慢速，增益尚不确定。'),
+    t('A pass requires contact and at least ten net effective turns in 60 s without a drop or warning. Chrome matched Python on all 768 command sequences and verdicts. Live sensor uses a new noise draw.',
+      '通过需在 60 秒内接触过笔、净转至少十圈且没有落地或仿真警告。浏览器与原生 Python 的 768 组指令和判定全部一致。实时测量使用新噪声。'),
+    'pen/load/README.md','pen/load/results.csv');
   if(id==='pen'&&grip!=='standard')return row(t('17.6 mm pen · Two grips','17.6 mm 粗笔 · 两套抓握'),
     t('On 128 releases per grip, Python and the browser agreed on every pass and failure. The original grip passed 113 times. Changing 62 joint targets raised that to 118.',
       '两套抓握各测了 128 次释放，Python 和浏览器的成败判断逐次一致。原始抓握成功 113 次，改动 62 个关节目标后成功 118 次。'),
@@ -274,11 +286,11 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
       '两套物理求解器的浮点舍入有差异，关节目标最大偏差为 1.04 × 10⁻⁷ 弧度。这里只核对作者给定的指令序列，手动操作和真机表现另计。'),
     'g1walk/README.md','g1walk/check.mjs',t('Comparison code','核验程序'));
   if(id==='dexcuber')return row(t('DexCuber · Two Wuji hands','DexCuber · 双舞肌手'),
-    t('The first solve takes 1,944 physics steps. Across seven tests all 147 final position components and every check matched the original solve loop.',
-      '默认局面需要 1,944 个物理步。七次测试中，末态 147 个位置分量和所有验收结果都与原程序一致。'),
-    t('The author recorded 158/160. Both archived failures (#24 and #159) passed in the current release’s own worker and here. The hands use idealized wrists and simulator state.',
-      '作者记录为 158/160。原表的第 24 和第 159 局未通过，本次在作者当前发布的程序和本站都通过了。模型使用理想化手腕和仿真真值。'),
-    'dexcuber/README.md','dexcuber/examples.jsonl',t('Control checks','控制核验'));
+    t('The first solve takes 1,944 physics steps. Across nine tests all 147 final position components and every check matched the original solve loop.',
+      '默认局面需要 1,944 个物理步。九次测试中，末态 147 个位置分量和所有验收结果都与原程序一致。'),
+    t('Both runs reached 158/160. Chrome missed #18 and #134, the archive #24 and #159. They agreed on 156 outcomes. The wrists and state observations are idealized.',
+      '同为 158/160，但浏览器第 18、134 局失败，作者记录第 24、159 局失败，逐局一致 156 次。使用理想化手腕和仿真真值。'),
+    'dexcuber/README.md','dexcuber/held-out.csv',t('160 scrambles','160 局明细'));
   if(id==='wuji')return row(t('Wuji · Two balls and a die','舞肌 · 双球与骰子'),
     t('From the same validation start, Clock makes 1.26 turns and loses the balls. Pinky makes 50.62 turns in 60 s. We compared 20 runs across all four programs, checking every command, state and contact summary against native MuJoCo.',
       '同一个验证起点，Clock 转 1.26 圈后掉球，Pinky 在 60 秒内转 50.62 圈。四个程序共核对 20 次运行，逐步比较了原生 MuJoCo 的控制量、状态和接触摘要。'),
@@ -334,6 +346,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('All 30 recordings are validation data. The author reports 53,886 separate test windows. The 3D hand illustrates angles. Synthetic pulses test the program.',
       '30 份记录都来自验证集。另行报告的 53,886 个测试窗口来自作者评测。三维手模型只示意关节角，合成方波只用于自检。'),
     'emg/README.md','emg/proof.json');
+  if(id==='kws')return row(t('swagshaw · 10 commands, silence and other words','swagshaw · 十个口令、静音和其他词'),
+    t('Chrome and native Python returned the same complete ranking for 24 recordings and 4 generated signals. The largest difference across the 12 final scores was about 0.000033. The model matched 23 of the 24 recording labels.',
+      '24 段录音和 4 个合成信号在 Chrome 与原生 Python 中的完整排序一致。12 项最终分数的最大差值约为 0.000033。模型判对了 24 段录音中的 23 段。'),
+    t('These clips are selected from Speech Commands v0.01. The author reports 95.96% class-balanced accuracy on a separate v2 test set of 4,890 examples.',
+      '这里的录音选自 Speech Commands v0.01。作者报告在另一份包含 4,890 条样本的 v2 测试集上取得 95.96% 的类别平衡准确率。'),
+    'kws/README.md','kws/verification.json');
   if(id==='commands')return row(t('Speech Commands · Test recordings','语音口令 · 测试录音'),
     t('Chrome matched NumPy on all 6,835 listed speech clips. With ten choices, 1,918 of 2,567 target words were correct (74.72%).',
       '清单中的 6,835 段语音，Chrome 与 NumPy 的预测全部一致。在十选一的测试里，2,567 条目标口令答对了 1,918 条（74.72%）。'),

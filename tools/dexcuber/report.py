@@ -16,8 +16,8 @@ def save(name, samples):
 
 direct = {item["value"]:item for item in lines('upstream.log')}
 examples = lines('exact.jsonl')
-assert set(direct) == {"flick","1630419923","1630420058"}
-assert len(examples) == len({e["value"] for e in examples}) == 7
+assert set(direct) == {"flick","1630419923","1630420058","1630419917","1630420033"}
+assert len(examples) == len({e["value"] for e in examples}) == 9
 for row in examples:
     assert row["match"] and row["maxDiff"] == 0
     assert row["errors"] == 0

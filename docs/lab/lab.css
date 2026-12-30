@@ -403,3 +403,39 @@ body.big-lab{overflow:hidden}
   .stage:has(.dex-options) .measure b{font-size:11px}
   .dex-hud{top:90px}
 }
+
+/* Pen load keeps the primary grip picker and the decision beside the scene. */
+.stage:has(.load-rule) .stage-head{gap:9px}
+.load-rule,.load-decision{display:inline-flex;align-items:center;gap:4px;color:#eef2ee;background:#272d2bee;font-size:12px;border:1px solid #464b47;border-radius:6px}
+.load-rule select{appearance:none;background:transparent;color:inherit;font:inherit;padding:5px 23px 5px 8px;cursor:pointer;border:none;outline-offset:2px}
+.load-rule select option{color:#171917;background:white}
+.load-rule{position:relative}
+.load-rule svg,.stage:has(.load-rule) .pen-grip svg{width:14px;pointer-events:none;margin:0;position:absolute;right:5px}
+.load-decision{position:absolute;right:15px;top:62px;padding:6px 8px;font-variant-numeric:tabular-nums}
+.load-decision svg{width:14px;height:14px}
+.load-decision.chosen{color:#97d6ce}
+.load-decision:hover{border-color:var(--action)}
+@container stage (max-width:490px){
+  .stage:has(.load-rule) .stage-head strong{display:none}
+  .stage:has(.load-rule) .stage-head{padding:0 10px;gap:6px}
+  .load-decision{top:55px;right:9px;font-size:11px;padding:5px 6px}
+  .stage:has(.load-rule) .measure{gap:12px}
+}
+@container stage (max-width:390px){
+  .stage:has(.load-rule) .seed span{display:none}
+  .stage:has(.load-rule) .measure{gap:9px;padding-inline:9px}
+  .stage:has(.load-rule) .measure>span{gap:4px}
+  .stage:has(.load-rule) .measure small,.stage:has(.load-rule) .measure b{font-size:11px}
+  .stage:has(.load-rule) .elapsed,.load-rule{font-size:11px}
+  .stage:has(.load-rule) .pen-grip select{width:138px}
+}
+@container stage (max-width:335px){
+  .stage:has(.load-rule) .pen-grip select{width:122px}
+  .stage:has(.load-rule) .stage-head{padding:0 6px;gap:4px}
+  .stage:has(.load-rule) .seed{padding:4px}
+  .stage:has(.load-rule) .seed select{font-size:11px}
+  .stage:has(.load-rule) .measure{gap:6px}
+  .stage:has(.load-rule) .measure>span{flex-direction:column;gap:0}
+  .load-rule select{padding-left:5px}
+  .load-decision svg{display:none}
+}

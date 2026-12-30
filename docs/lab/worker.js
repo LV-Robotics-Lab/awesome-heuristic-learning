@@ -1,5 +1,5 @@
-import {tables} from './tables.js?v=shove';
-import {Runner} from './runner.js?v=shove';
+import {tables} from './tables.js?v=loads';
+import {Runner} from './runner.js?v=loads';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){
@@ -59,8 +59,8 @@ function frame(extra={}){
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const sensor=id==='jepa999'&&options?.fixture==='probe';
-  const mod=await import('./'+(id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v=shove');
-  mj=id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
+  const mod=await import('./'+(id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v=loads');
+  mj=id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
   runner=new Runner(task);
@@ -70,7 +70,7 @@ async function start({id,zh,seed,fixed,options}){
   renderModel=task.model;
   renderState=task.observationOnly?null:mj.renderState??new mj.MjData(renderModel);
   const {lines,raw,source,camera}=task;
-  const constants=id==='pen'?{packed:task.packed,weights:task.weights,original:task.original}:{};
+  const constants=id==='pen'||id==='kori-load'?{packed:task.packed,weights:task.weights,original:task.original}:{};
   frame({start:true,reset:true,language:task.language,sourceSpec:task.sourceSpec,guide:task.guide,lines,raw,source,camera,...constants,...(task.visual||geometries(task.model,id))});
 }
 function fail(e){postMessage({error:String(e?.message||e)})}

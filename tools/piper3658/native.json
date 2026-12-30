@@ -1,0 +1,55 @@
+{
+  "versions": {
+    "commit": "ef6c4ae88a89514ee3686ba79dee8634691d3392",
+    "python": "3.12.15",
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "tasks": {
+    "disturb": {
+      "trials": 500,
+      "passed": 500,
+      "steps": 8318100,
+      "warnings": 0,
+      "same_verdict": 500,
+      "same_record": 500,
+      "differing_fields": {}
+    },
+    "jepa": {
+      "trials": 500,
+      "passed": 500,
+      "steps": 7307500,
+      "warnings": 0,
+      "same_verdict": 500,
+      "same_record": 500,
+      "differing_fields": {}
+    },
+    "pods": {
+      "trials": 500,
+      "passed": 500,
+      "steps": 2047500,
+      "warnings": 0,
+      "same_verdict": 500,
+      "same_record": 500,
+      "differing_fields": {}
+    },
+    "marker": {
+      "trials": 500,
+      "passed": 500,
+      "steps": 4007500,
+      "warnings": 0,
+      "same_verdict": 500,
+      "same_record": 500,
+      "differing_fields": {}
+    },
+    "cube": {
+      "trials": 500,
+      "passed": 500,
+      "steps": 1477500,
+      "warnings": 0,
+      "same_verdict": 500,
+      "same_record": 500,
+      "differing_fields": {}
+    }
+  }
+}

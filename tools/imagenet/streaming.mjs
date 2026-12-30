@@ -65,11 +65,18 @@ try{
   });
   // Change just the resource URL, leaving digest checks and all worker logic intact.
   await page.route('**/lab/imagenet/engine.js*',async route=>{
-    const response=await route.fetch();
-    const code=await response.text();
+    // Use the same browser network path as the viewer when checking Pages.
+    // Playwright's APIRequestContext can have different proxy settings.
+    const tab=await browser.newPage();
+    let code;
+    try{
+      const response=await tab.goto(route.request().url(),{waitUntil:'commit'});
+      assert.equal(response.status(),200);
+      code=await response.text();
+    }finally{await tab.close()}
     const changed=code.replace(/export const weightsURL='[^']+';/,'export const weightsURL='+JSON.stringify(fixture)+';');
     assert.notEqual(code,changed);
-    await route.fulfill({response,body:changed});
+    await route.fulfill({status:200,contentType:'text/javascript',body:changed});
   });
   await page.addInitScript(()=>{
     window.events=[];

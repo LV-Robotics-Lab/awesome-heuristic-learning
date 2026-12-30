@@ -15,12 +15,12 @@ const firstSeed = 845230;
 const stepsPerTick = 4;
 const ticksPerDrop = 3000;
 
-const camera = {
+export const camera = {
   target: [-.076, 0, .111], eye: [.100, -.185, .454],
   falling: 48,
 };
 
-const prelude = [
+export const prelude = [
   'e = pen_state_at_release()  # 6 numbers',
   'v = complex(e[3], e[4]) ** 1e-6',
   'a = -15278875*v.imag - 139.94*e[2] + 18.299',
@@ -81,7 +81,7 @@ async function validationReleases(signal) {
   };
 }
 
-async function sceneBytes(signal, thick) {
+export async function sceneBytes(signal, thick) {
   const res = await fetch(new URL('./dex5s.bin', import.meta.url), {signal});
   if (!res.ok) throw new Error('Dex5-S model HTTP ' + res.status);
   const stream = res.body.pipeThrough(new DecompressionStream('gzip'));
@@ -100,14 +100,14 @@ async function sceneBytes(signal, thick) {
   return bytes;
 }
 
-function penAxis(q) {
+export function penAxis(q) {
   const w = q[25], x = q[26], y = q[27], z = q[28];
   return [1-2*(y*y+z*z), 2*(x*y+w*z), 2*(x*z-w*y)];
 }
 
 // Measure in the fixed palm's local coordinates. These perturbations were
 // sampled with the same NumPy seed as the initial pen state, before any motion.
-function observe(data, drop) {
+export function observe(data, drop) {
   const q = data.qpos, palm = data.xmat.subarray(9,18);
   const local = (x, y, z) => [0,1,2].map(k => x*palm[k] + y*palm[k+3] + z*palm[k+6]);
   const pos = local(q[22]-data.xpos[3], q[23]-data.xpos[4], q[24]-data.xpos[5]);

@@ -137,6 +137,10 @@ window.postLinks = {
     "X": "https://x.com/ziang_cao/status/2137888749824639213",
     "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998"
   },
+  "camera4999": {
+    "Code": "https://github.com/weivwang/camera-only-arms/blob/dfa176ce4135643c7e819e3f65dc32d6b5a5418c/policy.py",
+    "Challenge": "https://x.com/Trinkle23897/status/2138156935421755597"
+  },
   "life": {
     "Code": "https://github.com/Open-SSI/life.zip",
     "Context": "https://x.com/yibo_02/status/2137397696864342398",

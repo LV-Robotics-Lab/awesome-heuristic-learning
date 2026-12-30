@@ -82,6 +82,7 @@
     const boundaries={
       'jepa3d':["Push two letters out of place on layout 70101. Watch each wrist camera as the arms recheck their grip. Chrome and native MuJoCo both missed J on clean layout 70094.", "试试开局 70101，把两个字母推开，再看双臂如何用腕部相机检查抓取。无扰动的 70094 中，Chrome 和原生 MuJoCo 都没放好 J。"],
       'hl3550':["On Impact, watch the ram move the block. The controller measures its new position from later images. The other four tasks use just the first RGB frame.", "试试撞击恢复。撞杆移开方块后，程序从后续图像重新定位。其余四项任务只用第一帧 RGB。"],
+      'piper3658':['Try release 318. A push moves E after placement, so the arms return to it. Browser and native verdicts and durations agreed across 2,500 trials. The controller reads simulator poses.','试试第 318 局。外力推走已经摆好的 E，机械臂会回来纠正。浏览器和原生仿真在 2,500 局的成败与时长上均一致。控制器读取仿真位姿。'],
       'myjepa':['The browser matched the verdicts of 45 selected native trials, including all 20 failures in the 25,000-trial test. The policy uses a wrist image before the final descent.','浏览器复查了 45 个选定开局，全部判定一致，其中包括 25,000 次原生测试里的全部 20 次失败。策略在夹爪最后下落前拍摄腕部图像。'],
       'make-it-miss':['Run all five tasks with the same 4,050-byte program. Compare a single photograph with the later programs on Shoves. The archived trials contain one miss in 50,000.','同一份 4,050 字节程序运行五项任务。选“推移”对比只看一次与多次观察。作者的 50,000 次归档中有一次失败。'],
       'letters1746':['Chrome and native Python agreed on all 32 selected outcomes, including the 15 published misses. Try forcing the gripper open on A in layout 3640007.','Chrome 与原生 Python 在所选 32 次测试中逐次判定一致，包含作者公布的 15 次失败。可选布局 3640007，观察夹取 A 时被强制张开的夹爪。'],

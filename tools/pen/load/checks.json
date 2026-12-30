@@ -1,0 +1,103 @@
+{
+  "release_digests_equal_of_64": 51,
+  "slow": {
+    "agree_of_192": {
+      "commands": 192,
+      "touch": 192,
+      "ground": 192,
+      "passed": 192
+    },
+    "max_delta_turns": 0.015507584126190466,
+    "max_delta_radians": 0,
+    "different_branches": [],
+    "passes_native_browser": [
+      [
+        46,
+        46
+      ],
+      [
+        60,
+        60
+      ],
+      [
+        57,
+        57
+      ]
+    ]
+  },
+  "smooth": {
+    "agree_of_192": {
+      "commands": 192,
+      "touch": 192,
+      "ground": 192,
+      "passed": 192
+    },
+    "max_delta_turns": 0.02125150615795235,
+    "max_delta_radians": 0,
+    "different_branches": [],
+    "passes_native_browser": [
+      [
+        55,
+        55
+      ],
+      [
+        59,
+        59
+      ],
+      [
+        47,
+        47
+      ]
+    ]
+  },
+  "record": {
+    "agree_of_192": {
+      "commands": 192,
+      "touch": 192,
+      "ground": 192,
+      "passed": 192
+    },
+    "max_delta_turns": 0.005211487565990325,
+    "max_delta_radians": 0,
+    "different_branches": [],
+    "passes_native_browser": [
+      [
+        53,
+        53
+      ],
+      [
+        59,
+        59
+      ],
+      [
+        56,
+        56
+      ]
+    ]
+  },
+  "sensor": {
+    "agree_of_192": {
+      "commands": 192,
+      "touch": 192,
+      "ground": 192,
+      "passed": 192
+    },
+    "max_delta_turns": 0.005211487565990325,
+    "max_delta_radians": 1.4861376018693306e-14,
+    "different_branches": [],
+    "passes_native_browser": [
+      [
+        53,
+        53
+      ],
+      [
+        60,
+        60
+      ],
+      [
+        57,
+        57
+      ]
+    ]
+  }
+}

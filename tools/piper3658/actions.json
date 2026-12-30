@@ -1,0 +1,88 @@
+{
+  "native": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "mujoco": "4.2.0"
+  },
+  "browser": {
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "mujoco": "4.2.0",
+    "files": {
+      "cube": "f71d882d0f43770c18e8c76d989982cbce0c4b71c6483c32e098123f0b7249c5",
+      "jepa": "b34f3076142bea932fa900f9880f0555ee41e433fae5276f1accee63966cdd35",
+      "disturb": "7218e94aba2dbc08373a2df84cc0c9e93a1ad73daec8456d9aa3b16775ce230f",
+      "marker": "376821bdab0e86f86cf265922dabb3326a5c2267450f5bf466861cb21e873371",
+      "pods": "7769918957a69ec131f6334e1ef78b49222060180c65ee816facf0f20e9036d3",
+      "source": "d48df1956c85b2e67059f6a2d30d6761de1eb7ce440c62eef3773f30765366f8",
+      "bridge": "f1c65d7f75073005611a705b625d7784c49ff04bb79987320d6256080a879e7e"
+    },
+    "commit": "ef6c4ae88a89514ee3686ba79dee8634691d3392",
+    "chrome": "159.0.8154.113"
+  },
+  "tolerance": 1e-11,
+  "trials": {
+    "active": {
+      "task": "disturb",
+      "layout": 296,
+      "steps": 14915,
+      "native_pass": true,
+      "native_release_differences": {},
+      "max_abs_difference": 4.246603069191224e-14,
+      "same_phases_as_release": true,
+      "observation_command_sha256": "d4329a904de06111ad772b0e96a3fed51adb0a32228a24e81276e9876372a1f7"
+    },
+    "placed": {
+      "task": "disturb",
+      "layout": 318,
+      "steps": 18225,
+      "native_pass": true,
+      "native_release_differences": {},
+      "max_abs_difference": 3.9968028886505635e-14,
+      "same_phases_as_release": true,
+      "observation_command_sha256": "032761284a8d2b11f762072f48ad75de11089211ff06b0a04560ea63cc63aefe"
+    },
+    "arrange": {
+      "task": "jepa",
+      "layout": 54,
+      "steps": 14615,
+      "native_pass": true,
+      "native_release_differences": {},
+      "max_abs_difference": 3.9968028886505635e-14,
+      "same_phases_as_release": true,
+      "observation_command_sha256": "c69dcb4a2df44e8f2305087af0844e2516be2f77fea291f86c5576cb5e7a4869"
+    },
+    "earbud": {
+      "task": "pods",
+      "layout": 5,
+      "steps": 4095,
+      "native_pass": true,
+      "native_release_differences": {},
+      "max_abs_difference": 3.9968028886505635e-14,
+      "same_phases_as_release": true,
+      "observation_command_sha256": "4fea4ebfede3a52e98e9a3772f30cb3ba45b41c8631a73f001ffac81dc7a50ae"
+    },
+    "markers": {
+      "task": "marker",
+      "layout": 3,
+      "steps": 8015,
+      "native_pass": true,
+      "native_release_differences": {},
+      "max_abs_difference": 5.995204332975845e-14,
+      "same_phases_as_release": true,
+      "observation_command_sha256": "a06558fa486a9cd3f672975ef93672ddec1845c147bc40d1f6e484158a054d70"
+    },
+    "cube": {
+      "task": "cube",
+      "layout": 2,
+      "steps": 2955,
+      "native_pass": true,
+      "native_release_differences": {},
+      "max_abs_difference": 3.9968028886505635e-14,
+      "same_phases_as_release": true,
+      "observation_command_sha256": "a8b2fca81647fae6d0d2fd5b5545f6f58c062560e22dbe39c76e4aa9a8c06dd1"
+    }
+  },
+  "steps": 62820,
+  "max_abs_difference": 5.995204332975845e-14
+}

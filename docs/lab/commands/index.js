@@ -19,7 +19,7 @@ const lines=[
   "    p = argmax(scores)",
   "return p"
 ];
-function decode(buf){
+export function decode(buf,limit=16000){
   const data=new DataView(buf),u=i=>data.getUint32(i,true),w=i=>data.getUint16(i,true);
   if(buf.byteLength>=44&&u(0)===0x46464952&&u(8)===0x45564157){
     let mono=false;
@@ -27,7 +27,7 @@ function decode(buf){
       const tag=u(i),n=u(i+4);i+=8;
       if(i+n>buf.byteLength)break;
       if(tag===0x20746d66&&n>=16)mono=w(i)===1&&w(i+2)===1&&u(i+4)===16000&&w(i+14)===16;
-      if(tag===0x61746164&&mono&&n>0&&!(n%2))return new Int16Array(buf,i,Math.min(n/2,16000));
+      if(tag===0x61746164&&mono&&n>0&&!(n%2))return new Int16Array(buf,i,Math.min(n/2,limit));
       i+=n+(n%2);
     }
   }
@@ -70,6 +70,8 @@ export async function load({view,zh,signal,restart,seekTo}){
     pcm=decode(data);clear();i=index;miss=set;
     wantedIndex=i;wantedSet=miss;
     loading(false);
+    box.dataset.speechWord=inputs.labels[i]||'';
+    box.dataset.speechSet=miss?'miss':'';
     label.textContent=caption;label.title=title;
     audio.src=handle=URL.createObjectURL(new Blob([data],{type:'audio/wav'}));
     audio.ariaLabel=caption;

@@ -2132,5 +2132,69 @@
       "url": "https://raw.githubusercontent.com/xinjiu612/hl-flying-robotics-web/573d03c9f932c813c19d0905353ad37f761f132e/assets/videos/overview_reel.mp4",
       "source": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/assets/videos/overview_reel.mp4"
     }
+  ],
+  "camera4999": [
+    {
+      "label": [
+        "Five camera-guided tasks",
+        "相机引导的五项任务"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/weivwang/camera-only-arms/dfa176ce4135643c7e819e3f65dc32d6b5a5418c/media/camera_only_five_tasks.mp4",
+      "source": "https://github.com/weivwang/camera-only-arms/blob/dfa176ce4135643c7e819e3f65dc32d6b5a5418c/media/camera_only_five_tasks.mp4"
+    }
+  ],
+  "five4564": [
+    {
+      "label": [
+        "Five tasks at 3× speed",
+        "五项操作，三倍速"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/evildoer798/heuristic-learning-five-tasks/5a20842e9496fb78fe7e08a869d981a204645059/Five-Tasks-Demo.mp4",
+      "source": "https://github.com/evildoer798/heuristic-learning-five-tasks/blob/5a20842e9496fb78fe7e08a869d981a204645059/Five-Tasks-Demo.mp4"
+    }
+  ],
+  "billiards": [
+    {
+      "label": [
+        "Two routes to the same pocket",
+        "两条路线，同一个袋口"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/CharlieDreemur/robot-billiards/4f9029bc8cb26961badef278b7043b048379390b/env/jepa_20s.mp4",
+      "source": "https://github.com/CharlieDreemur/robot-billiards/blob/4f9029bc8cb26961badef278b7043b048379390b/env/jepa_20s.mp4"
+    }
+  ],
+  "tiny-return": [
+    {
+      "label": [
+        "Two plans per shot · 864 B",
+        "两次规划 · 864 字节"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/meiotoufa/tiny-return/bdf2c6ae5a9c967c038fdf976fdf765585b37f12/legacy/864/media/replay.mp4",
+      "source": "https://github.com/meiotoufa/tiny-return/blob/bdf2c6ae5a9c967c038fdf976fdf765585b37f12/legacy/864/media/replay.mp4"
+    },
+    {
+      "label": [
+        "Later planner · 32 ms updates",
+        "新版规划器 · 每 32 毫秒更新"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/meiotoufa/tiny-return/bdf2c6ae5a9c967c038fdf976fdf765585b37f12/media/table-tennis-faoc.mp4",
+      "source": "https://github.com/meiotoufa/tiny-return/blob/bdf2c6ae5a9c967c038fdf976fdf765585b37f12/media/table-tennis-faoc.mp4"
+    }
+  ],
+  "air-hockey": [
+    {
+      "label": [
+        "Interception and shot",
+        "拦截与射门"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/study-overflow/Robotics-Final-HeuristicAirhockey/2bd51cd08927dbf120f606d974861609e8b5ed28/videos/offense_showcase.mp4",
+      "source": "https://github.com/study-overflow/Robotics-Final-HeuristicAirhockey/blob/2bd51cd08927dbf120f606d974861609e8b5ed28/videos/offense_showcase.mp4"
+    }
   ]
 }
