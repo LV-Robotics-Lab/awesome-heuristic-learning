@@ -93,3 +93,36 @@
   .mx .speed select{max-width:68px}
   .mx .speed svg{display:none}
 }
+.mx .mx-kind{max-width:55%;font-size:14px;font-weight:550;letter-spacing:-.02em;padding:5px 6px;color:inherit;cursor:pointer;background:#292e2a;border:1px solid #505954;border-radius:6px;appearance:auto}
+.mx .mx-kind option{background:#222622}
+.mx-key{display:flex;justify-content:center;align-items:center;gap:22px;color:#dce6e2;font-size:12px}
+.mx-key span{display:flex;gap:7px;align-items:center}
+.mx-key span:before{content:'→';color:#83d7d0;font:20px var(--mono)}
+.mx-key span+span:before{content:'↕';color:#ffa06c}
+.mx[data-fluid=sloshing] .mx-key span+span:before{content:'';border-top:1.5px dashed #ffa06c;width:18px}
+.mx-limit .mx-key span+span,.mx-limit .mx-pair:first-child .mx-error b,.mx-limit .runstate{color:#ff996e}
+.mx-knot{display:inline-block;color:#ffac7e;border-radius:2px}
+.mx-knot.hot{background:#ff9d6d;color:#271f1b}
+.mx .mx-body{scroll-padding:8px}
+.mx[data-fluid=vortex] .listing,.mx[data-fluid=sloshing] .listing{margin-block:auto}
+.mx[data-fluid=sloshing]:not(.expanded) .statement{padding-block:4px}
+@container stage (max-width:435px){
+  .mx .stage-head>span:not(.elapsed){display:none}
+  .mx .mx-kind{font-size:13px}
+}
+@container stage (max-width:329px){
+  .mx .stage-head{padding-inline:8px;gap:4px}
+  .mx .elapsed,.mx .mx-kind{font-size:12px}
+  .mx .mx-key{font-size:11px;gap:14px}
+}
+.mx-intro{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+.mx-intro h3{margin:0 0 10px;font-size:16px;line-height:1.3}
+.mx-intro div+div{margin-top:7px}
+.mx-intro b{display:inline-block;margin-right:5px;color:#ffab86;font-weight:550}
+.mx-repeat li{white-space:nowrap;font-size:16px}
+.mx-repeat li small{font:12px var(--mono);vertical-align:1px}
+@media(max-width:382px),(min-width:821px) and (max-width:938px){
+  .mx-repeat li{font-size:13px}
+  .mx-repeat li small{font-size:10px}
+  .mx-repeat ol{gap:3px}
+}

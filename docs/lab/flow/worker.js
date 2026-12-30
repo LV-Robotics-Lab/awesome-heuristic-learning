@@ -1,28 +1,36 @@
 import {Pair} from './engine.js';
+import {Experiment,readRelease} from './dynamics.js';
 
-const module=fetch(new URL('./mixing.wasm',import.meta.url)).then(async r=>{
+async function mixing(){
+  const r=await fetch(new URL('./mixing.wasm',import.meta.url));
   if(!r.ok)throw Error('Solver returned '+r.status);
   return WebAssembly.compile(await r.arrayBuffer());
-});
-let pair,session=0;
-// Main thread only requests a new frame when the previous one has arrived.
+}
+let pair,session=0,solver,initial;
+// A worker belongs to one environment. Load only its initial condition or solver.
 self.onmessage=async ({data:q})=>{
   try{
+    const fluid=q.fluid||'mixing';
+    const mix=fluid==='mixing';
     if(q.action==='reset'){
       session=q.session;
-      const mod=await module;
+      if(mix)solver??=mixing();
+      if(fluid==='sloshing')initial??=readRelease();
+      const data=await (mix?solver:initial);
       if(q.session!==session)return;
-      pair=new Pair(mod,q.hold);
+      pair=mix?new Pair(data,q.hold):new Experiment(fluid,data);
     }else{
       if(!pair||session!==q.session)return;
       if(q.action==='line')pair.line();
       if(q.action==='run')pair.advance(q.ms);
       if(q.action==='end'){
-        const target=pair.paper.rewards.length+1;
-        while(!pair.done&&pair.paper.rewards.length<target)pair.next();
+        if(mix){
+          const target=pair.paper.rewards.length+1;
+          while(!pair.done&&pair.paper.rewards.length<target)pair.next();
+        }else pair.finishBatch();
       }
     }
     const s=pair.snapshot();
-    postMessage({...s,session},s.fields.map(f=>f.dye.buffer));
-  }catch(e){postMessage({session,error:String(e)})}
+    postMessage({...s,session},mix?s.fields.map(f=>f.dye.buffer):[]);
+  }catch(e){postMessage({session:q.session,error:String(e)})}
 };

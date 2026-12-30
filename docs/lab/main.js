@@ -1,4 +1,4 @@
-import {attachChecks} from './checks.js?v=photos';
+import {attachChecks} from './checks.js?v=controls';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
@@ -172,7 +172,7 @@ function choose(id,scroll=false,restore=null){
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
-    if(active==='flow')url.searchParams.delete('compare');
+    if(active==='flow')for(const k of ['compare','fluid'])url.searchParams.delete(k);
     if(active==='imagenet')url.searchParams.delete('photo');
     if(active==='hlimage')url.searchParams.delete('pair');
     if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
@@ -190,10 +190,27 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v='+(id==='hlimage'?'progress':id==='flow'?'readouts':'1')).then(async ({mount})=>{
+    import('./'+id+'/index.js?v='+(id==='hlimage'?'progress':id==='flow'?'controls':'1')).then(async ({mount})=>{
       if(signal.aborted)return;
-      await mount({panel,signal,svg,tr,pretty,imagePicker});
-      if(!signal.aborted)attachChecks(panel,{id,t:tr});
+      const switchFluid=name=>{
+        if(signal.aborted||id!=='flow')return;
+        const url=new URL(location.href);
+        url.searchParams.delete('compare');
+        if(name==='mixing')url.searchParams.delete('fluid');
+        else url.searchParams.set('fluid',name);
+        history.replaceState(null,'',url);
+        const expanded=!!panel.querySelector('.bench.expanded');
+        active='';
+        choose(id,false,{expanded,focus:true});
+      };
+      await mount({panel,signal,svg,tr,pretty,imagePicker,switchFluid});
+      if(!signal.aborted){
+        attachChecks(panel,{id,t:tr,fluid:panel.querySelector('[data-fluid]')?.dataset.fluid});
+        if(id==='flow'&&restore){
+          if(restore.expanded)panel.querySelector('.enlarge').click();
+          if(restore.focus)panel.querySelector('.mx-kind').focus({preventScroll:true});
+        }
+      }
     }).catch(error=>{
       if(!signal.aborted){
         panel.textContent=tr('Could not load this experiment. Reload to retry.','无法加载实验，请刷新重试。');

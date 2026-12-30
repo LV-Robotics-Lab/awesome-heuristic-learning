@@ -321,9 +321,9 @@ function discussion(){
       ['deng',t('Five tabletop tasks','五项桌面任务'),['Task video','Challenge'],false,
        t('Weng suggested solving the tasks in the demonstration with code. Jiaxin Deng used a separate simulation. The interactive version by YasinOlin uses another setup.',
          '翁家翌提出用程序解决视频中的任务。Jiaxin Deng 另建仿真环境，本站可运行的 YasinOlin 版本也有独立设置。')],
-      ['flow',t('Dye mixing · Garnier et al.','染料混合 · Garnier 等'),normal,true,
-       t('The paper covers thirteen flow tasks. Try Algorithm 13 and compare its four-step wall motion with a change of direction at every step.',
-         '论文研究了十三项流体控制任务。可运行算法 13，比较每四步和每一步改变壁面运动方向的效果。')]
+      ['flow',t('Flow control · Garnier et al.','流体控制 · Garnier 等'),normal,true,
+       t('Try three of the paper’s thirteen tasks. Change how often the mixing walls switch, check when the sloshing tank stops or run a vibrating cylinder.',
+         '论文研究十三项流体任务，这里可运行三项。改变染料箱换向间隔，检查水箱何时越界，或观察受激振动的圆柱。')]
     ]],
     [t('Recognition','识别'),[
       ['mnist','MNIST · Miles Cranmer',['154 B',q],true,

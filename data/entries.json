@@ -851,12 +851,14 @@
     "author": "Garnier et al.",
     "year": 2026,
     "summary": [
-      "Coding agents tried controllers on thirteen fluid tasks. In dye mixing, a program switches between horizontal and vertical wall motion every two seconds. Its only input is the action count.",
-      "编程智能体在十三项流体控制任务中试验并改写程序。混合染料时，程序只读步号，每两秒切换一次横向和纵向壁面运动。"
+      "Coding agents tested and revised controllers for thirteen fluid tasks. Try a timer that mixes dye, a tank that reacts to flow and a spring-mounted cylinder driven by a phase schedule.",
+      "编程智能体在十三项流体任务中测试并修改控制器。可运行靠计时混合染料、按水流反馈移动水箱和按相位表激励圆柱的三个程序。"
     ],
     "links": {
       "Paper": "https://arxiv.org/abs/2607.11565",
       "Prompts": "https://github.com/DonsetPG/fluid-heuristic-learning",
+      "Algorithm 11": "https://arxiv.org/html/2607.11565v1#alg11",
+      "Algorithm 12": "https://arxiv.org/html/2607.11565v1#alg12",
       "Algorithm 13": "https://arxiv.org/html/2607.11565v1#alg13",
       "BEACON": "https://github.com/jviquerat/beacon/blob/0a8a2387580f7dc699da0484d9fd42c7f56cfd0e/beacon/mixing/mixing.py",
       "X": "https://x.com/pg_dons/status/2056411691026354654",
@@ -867,8 +869,8 @@
       "kind": "named",
       "source": "https://arxiv.org/abs/2607.11565",
       "why": [
-        "Each agent sees the public benchmark interface. It tests a controller, examines results and revises the implementation. The published mixing controller repeats a short schedule. Only the search uses feedback about mixing quality.",
-        "智能体只用基准开放的接口测试控制器，分析结果后修改实现。论文中的混合控制器执行固定的换向周期，只有搜索阶段用到混合效果的反馈。"
+        "The agent tests code in the simulator and uses the outcome to revise it. A learned program can be as simple as moving a different pair of walls every four steps. The sloshing task also shows how early termination can distort a score.",
+        "智能体在模拟器中试验代码，依据结果修改程序。搜索出的规则可以简单到每四步换一对墙。水箱消波还展示了提前终止怎样影响得分。"
       ]
     }
   },

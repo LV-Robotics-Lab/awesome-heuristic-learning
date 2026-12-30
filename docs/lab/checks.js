@@ -7,7 +7,7 @@ const proofs={
   '63-start':['100,987','verification-63-start.csv'],
   '63-selected':['105,412','verification.csv']
 };
-function evidence({id,t,player,pool,grip}){
+function evidence({id,t,player,pool,grip,fluid}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
   if(id==='imagenet')return row(t('ImageNet · 6.3','ImageNet · 6.3'),
@@ -16,12 +16,24 @@ function evidence({id,t,player,pool,grip}){
     t('On 90 ImageNetV2 photos the browser matched 90 first choices and 85 ordered top fives from 6.3. The photos cover nine classes. Agreement includes shared mistakes.',
       '另取 ImageNetV2 的 90 张照片在浏览器实跑。与 6.3 原记录相比，首选 90 张一致，前五顺序 85 张一致。这组仅含九类，一致也包括答错的照片。'),
     'imagenet/README.md','imagenet/browser.csv',t('Browser ranks','浏览器排名'));
+  if(id==='flow'&&fluid==='sloshing')return row(t('Sloshing · Algorithm 11','水箱消波 · 论文算法 11'),
+    t('On action 11 the peak height exceeded 2. With feedback the score was −0.419. Over the same 11 actions the unforced tank scored −0.349. The browser matched every height and flow rate in 11 controlled and 200 baseline steps.',
+      '第 11 步最高水位超过 2，得分 −0.419。同期不加速的对照得 −0.349。反馈组 11 步、对照组 200 步的水位和流量均与原版一致。'),
+    t('The environment replaces the limit penalty with its usual reward. The early stop makes full-run totals misleading. We used the published rule and public flow probes. We could not verify the authors’ own rollout length.',
+      '环境用常规得分覆盖了越界惩罚，直接比较长短不同的回合总分会误导。这里用论文规则和环境实际返回的流量，未能确认论文作者的回合长度。'),
+    'flow/README.md#sloshing','flow/sloshing.csv',t('Step checks','逐步核对'));
+  if(id==='flow'&&fluid==='vortex')return row(t('Vortex oscillator · Algorithm 12','涡激振动 · 论文算法 12'),
+    t('The 18-point phase schedule scored 62.421 over 800 actions. Without forcing the same oscillator scored 0.006. Across the 1,600 actions the browser matched the four native state variables to within 10⁻¹².',
+      '用 18 个相位设定值跑完 800 步得 62.421 分，关闭激励得 0.006 分。共计 1,600 步，浏览器中 4 个状态量与原版的差值均小于 10⁻¹²。'),
+    t('We used the printed phase values and the four-state BEACON oscillator. The policy reads only time. The blue arrows indicate incoming flow direction. There is no simulated wake field in this model.',
+      '采用论文列出的相位值和 BEACON 的四状态振子。策略只看步号，蓝色箭头指示来流方向，该模型不计算空间尾流场。'),
+    'flow/README.md#vortex-oscillator','flow/vortex.csv',t('Step checks','逐步核对'));
   if(id==='flow')return row(t('Dye mixing · Algorithm 13','染料混合 · 论文算法 13'),
-    t('The four-step switch scored −7.425 over 100 actions. Switching every step scored −13.372. Keeping the horizontal walls moving scored −17.493. All three runs matched the native dye, velocity and pressure fields after every action.',
-      '100 个动作后，每 4 步换向得 −7.425 分，每步换向得 −13.372 分，一直驱动上下壁得 −17.493 分。三种方案的染料、速度与压力场在每个动作后都与原版一致。'),
-    t('We implemented the paper’s switching rule in BEACON mixing-v0. The two comparisons are ours. This test covers one deterministic initial patch and does not rerun the coding agent.',
-      '按论文的换向规则在 BEACON mixing-v0 中运行。两组对照由本站设置。这里只核对固定初始染料块，不涉及编程智能体的搜索过程。'),
-    'flow/README.md','flow/fields.csv',t('Field checks','逐步核对'));
+    t('We varied the switching interval from 1 to 100 steps. Four gave the best 100-step score (−7.425). Six left the smallest final error (0.001619). The browser matched the native dye, velocity and pressure fields on all 10,000 actions.',
+      '换向间隔从 1 步试到 100 步。每 4 步换向的全程得分最高（−7.425），每 6 步换向的最终平均偏差最小（0.001619）。浏览器的染料、速度和压力场在 10,000 步上均与原版一致。'),
+    t('Our interval sweep starts with the same dye square and moves the horizontal walls first. The paper supplies the four-step rule. Other starting shapes, wall orders and feedback policies are outside this test.',
+      '论文给出每 4 步换向的规则。本站固定初始染料块，先动上下壁，遍历等长间隔。结论限于此设置，未覆盖其他形状、换向顺序或反馈策略。'),
+    'flow/README.md','flow/sweep.csv',t('All 100 intervals','100 种间隔'));
   if(id==='hlimage')return row(t('HL-ImageNet · Phase 2','HL-ImageNet · 第二阶段'),
     t('Chrome and native Python agreed on all 4,000 Tiny ImageNet photos before and after verification. The last eight checks raised training accuracy from 55.35% to 84.00%. Validation accuracy fell from 51.90% to 50.55%.',
       '对 4,000 张 Tiny ImageNet 照片，Chrome 和原生 Python 在附加检查前后的分类逐张一致。八轮额外检查把训练准确率从 55.35% 提到 84.00%，验证准确率从 51.90% 降至 50.55%。'),
