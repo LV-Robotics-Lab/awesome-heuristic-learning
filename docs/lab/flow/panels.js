@@ -1,4 +1,4 @@
-import {commands,knots} from './dynamics.js';
+import {commands,knots} from './dynamics.js?v=paths';
 
 const f=x=>x.toFixed(4).replace('-','−');
 export function detail(e){

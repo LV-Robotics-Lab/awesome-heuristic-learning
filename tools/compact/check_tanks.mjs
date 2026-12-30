@@ -9,10 +9,10 @@ const b = readFileSync(reference);
 const expected = new Float64Array(b.buffer,b.byteOffset,b.length/8);
 
 async function simulate({base,text}){
-  const model = await import(new URL('engine.js?v=rk4',base).href);
+  const model = await import(new URL('engine.js?v=paths',base).href);
   const {uVal,yVal} = await import(new URL('measurements.js',base).href);
-  const {P} = await model.parseNotebook(text);
-  const state = model.start(P);
+  const {encoded,P} = await model.parseNotebook(text);
+  const state = model.fromProgram(encoded);
   const rows = [...uVal,...yVal,...P];
   while(state.k<1024){
     const index = state.k;

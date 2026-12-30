@@ -1,5 +1,7 @@
+import {CycleLog} from './cycle.js';
+import {invoke} from '../calls.js';
 import {Tank,Cylinder} from './models.js';
-import {Film,filmTrace} from './film.js';
+import {Film,filmTrace} from './film.js?v=paths';
 
 // Values printed in Algorithm 12. One copy feeds both the trace and the solver.
 export const knots=[-.2568,-.3801,-.4728,-.5179,-.5573,-.5804,-.6006,-.6100,-.6143,
@@ -45,6 +47,7 @@ export class Experiment{
     this.done=false;
     this.event={line:-1};
     this.values=[];
+    this.log=new CycleLog(this.film?'filmTrace':this.tank?'sloshing':'vortex');
     this.trace=this.film?filmTrace(this,reference):this.tank?this.sloshing():this.vortex();
     this.stepLine=this.film?14:this.tank?9:6;
   }
@@ -60,7 +63,7 @@ export class Experiment{
     for(let t=0;t<200;t++){
       this.t=t;
       yield event(3,'t',t);
-      const obs=env.observe();
+      const obs=invoke('env.observe',()=>env.observe());
       const p=obs.reduce((sum,q,i)=>sum+q*b[i],0);
       yield event(4,'p',p);
       const d=t?p-prev:0;
@@ -71,13 +74,13 @@ export class Experiment{
       yield event(7,'v',v);
       u=.4*u+.6*v;
       yield event(8,'u',u);
-      env.command(u);base.command(0);
+      invoke('env.command',()=>env.command(u));invoke('base.command',()=>base.command(0));
       for(let j=0;j<50;++j){
-        env.integrate(j);base.integrate(j);
+        invoke('env.integrate',()=>env.integrate(j));invoke('base.integrate',()=>base.integrate(j));
         this.updates++;
         if(j%2===1&&j<49)yield {line:9,progress:j+1,of:50};
       }
-      env.finish();base.finish();
+      invoke('env.finish',()=>env.finish());invoke('base.finish',()=>base.finish());
       yield event(9,'r',env.reward);
       yield {...event(10,'done',env.done?'True':'False'),end:env.done};
       if(env.done)break;
@@ -99,21 +102,22 @@ export class Experiment{
       yield event(4,'phase',phase);
       const u=[amp,clip(phase)];
       yield event(5,'u',u);
-      env.command(...u);base.command(-1,0);
+      invoke('env.command',()=>env.command(...u));invoke('base.command',()=>base.command(-1,0));
       for(let j=0;j<5;++j){
-        env.integrate();base.integrate();
+        invoke('env.integrate',()=>env.integrate());invoke('base.integrate',()=>base.integrate());
         this.updates++;
         if(j<4)yield {line:6,progress:j+1,of:5};
       }
-      env.finish();base.finish();
+      invoke('env.finish',()=>env.finish());invoke('base.finish',()=>base.finish());
       yield {...event(6,'r',env.reward),end:t===799};
     }
   }
   next(){
     if(this.done)return;
-    const e=this.trace.next().value;
+    const e=this.log.next(this.trace).value;
     this.event=e;
     this.values[e.line]=e;
+    this.log.record(e,this.t,!e.progress&&e.line===(this.tank?10:this.stepLine));
     this.done=!!e.end;
   }
   line(){
@@ -136,7 +140,7 @@ export class Experiment{
     }
   }
   snapshot(){
-    return {t:this.t,values:this.values,event:this.event,done:this.done,updates:this.updates,
+    return {execution:this.log.packet,t:this.t,values:this.values,event:this.event,done:this.done,updates:this.updates,
       index:this.index,fields:[this.paper.view(),this.other.view()]};
   }
 }

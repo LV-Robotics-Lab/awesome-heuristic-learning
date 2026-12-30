@@ -1,3 +1,4 @@
+import {pythonPanel} from '../trace-panel.js';
 import {jpeg,program,read} from './bytes.js';
 
 const resource=path=>new URL(path,import.meta.url);
@@ -145,6 +146,18 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   let python,busy=false,paused=false,canPause=true,ready=false,waiting=false,upload=false;
   let active=0,items=[],currentView='trace',serial=0,code=[],cursor=0,watchdog,error='',progress='';
   const rows=new Map();
+  const historyView=pythonPanel($('.hi-mid'),t,rows,(i,pos)=>{
+    if(items[active]?.result&&!busy)review(pos);
+    else if(rows.get(i+1))rows.get(i+1).firstChild.click();
+  });
+  function record(){
+    const item=items[active];
+    historyView(item?.events||[],cursor,currentView==='trace',0,t('Photo ','图片 ')+(active+1),
+      !!item?.result,([line,top,branch,owner,paths])=>({
+        owner:owner&&owner!=='predict'?'predict › '+owner:'predict',paths,
+        value:top?.length?label(top[0][0],t)+' '+top[0][1].toFixed(3):'RGB'
+      }));
+  }
   function state(){
     const current=items[active],length=current?.events?.length||0;
     const review=!busy&&!!current?.result;
@@ -177,6 +190,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     currentView=name;
     for(const b of panel.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===name));
     for(const k in views)views[k].hidden=k!==name;
+    record();
     if(name==='trace')focusLine(items[active]?.events[cursor]?.[0]);
     if(name==='rule')rules();
     if(name==='source'&&code.length)source.textContent=code.join('\n');
@@ -306,6 +320,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     }else item.verdict.textContent=t('Final prediction','最终预测');
   }
   function renderEvent(event){
+    record();
     if(!event){readout();focusLine();return}
     focusLine(event[0]);readout(...event);
     if(currentView==='rule'&&event[2])rules();
@@ -455,7 +470,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     reset();
     busy=true;paused=once;progress=t('Preparing files…','准备文件…');
     if(!python){
-      const w=python=new Worker(resource('./worker.js?v=progress'),{type:'module'});
+      const w=python=new Worker(resource('./worker.js?v=paths'),{type:'module'});
       const fail=e=>problem(e,t('Could not run Python. Check the connection and retry.','Python 未能运行，请检查网络后重试。'));
       w.onerror=fail;
       w.onmessage=({data:d})=>{
@@ -478,6 +493,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
         }
         const item=items[active];
         if(d.type==='event'){
+          if(item.events.length)item.events.at(-1)[4]=d.prior;
           item.events.push(d.event);cursor=item.events.length-1;
           renderEvent(d.event);renderItem(item,false);
           return;

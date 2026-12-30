@@ -1,6 +1,7 @@
+import {nested} from '../calls.js';
 import {environment,simulate,height} from './dynamics.js?v=contact';
-import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js';
-import {tick} from './policy.js?v=elbow';
+import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=paths';
+import {tick} from './policy.js?v=paths';
 import {planner} from './planner.js';
 import {describe} from './program.js?v=elbow';
 import {studio} from './scenery.js?v=elbow';
@@ -90,7 +91,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged}){
       env=isBox(key)?engine.reset(key,policy,i):simulate(key,inputs.get(key)[i]);
     },
     time(){return env.steps+' / '+environment[key].limit},
-    tick(){return isBox(key)?tickBox(env,policy):tick(env,policy,tree)},
+    tick(){return isBox(key)?nested('tickBox',tickBox(env,policy)):tick(env,policy,tree)},
     readout(){
       if(isBox(key))return meters(env,t);
       const [x,v,a]=env.state;

@@ -1,10 +1,11 @@
 import {attachChecks} from './checks.js?v=joint5';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {sceneMenu} from './envpool/controls.js?v=dex';
+import {sceneMenu} from './envpool/controls.js?v=paths';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=texture';
-import {annotations} from './inspect.js?v=joint5';
+import {Runner} from './runner.js?v=paths';
+import {tracePanel} from './trace-panel.js';
+import {annotations} from './inspect.js?v=paths';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -192,7 +193,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v='+(id==='hlimage'?'progress':id==='flow'?'short':'1')).then(async ({mount})=>{
+    import('./'+id+'/index.js?v=paths').then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -226,7 +227,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=measures').then(({mount})=>{
+    import('./go63/index.js?v=paths').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -301,6 +302,10 @@ function choose(id,scroll=false,restore=null){
   how.onclick=()=>window.dispatchEvent(new CustomEvent('notes',{detail:id}));
   text(q('.blurb'),notes[id]||source.summary[+zh]);
   const intro=q('.guide-text'),scroller=q('.scrollcode'),hint=q('.hint');
+  const historyView=tracePanel(scroller,tr,line=>{
+    if(playing){playing=false;drive?.clear();buttons()}
+    selected=-1;lineFocus(line);
+  });
   let fixedTick=null,selected=-1,explainCode;
   let task,runner,worker,stage,ready=false,clock=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,
       busy=false,finishing=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
@@ -420,15 +425,21 @@ function choose(id,scroll=false,restore=null){
   function paint(state){
     if(!alive)return;
     if(state.done&&!last?.done)playing=false;
+    if(state.programStart&&state.programStart!==task.lines[0]){
+      task.lines[0]=state.programStart;
+      const target=rows[0].querySelector('.statement code');target.replaceChildren(pretty(state.programStart));
+    }
+    const visit=historyView.paint(state,mode==='trace',rows,selected);
     if(!last||last.line!==state.line||!rows[state.line]?.classList.contains('on')){
       for(let i=0;i<rows.length;i++)rows[i].classList.toggle('on',i===state.line);
       const line=rows[state.line];
-      if(line&&mode==='trace'&&selected<0&&scroller.scrollHeight>scroller.clientHeight){
+      if(line&&mode==='trace'&&!historyView.expanded&&selected<0&&!state.trace?.complete&&scroller.scrollHeight>scroller.clientHeight){
         const r=line.getBoundingClientRect(),s=scroller.getBoundingClientRect();
         if(r.bottom>s.bottom||r.top<s.top)scroller.scrollTop+=r.top-s.top-scroller.clientHeight*.4;
       }
     }
-    if(mode!=='raw')explainCode(state,mode==='guide',selected);
+    if(state.trace?.complete&&last&&!last.trace?.complete&&selected<0&&!historyView.expanded&&mode==='trace')scroller.scrollTop=0;
+    if(mode!=='raw')explainCode(state,mode==='guide',selected,visit);
     text(q('.elapsed'),state.time);
     drive?.paint(state);
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):tr('Line ','第 ')+(state.line+1)+tr('',' 行'));
@@ -456,6 +467,7 @@ function choose(id,scroll=false,restore=null){
       }
     }
     if(!keep)selected=-1;
+    if(which!=='trace')historyView.close();
     mode=which;raw.hidden=which!=='raw';code.hidden=which==='raw';intro.hidden=which!=='guide';
     bench.classList.toggle('explaining',which==='guide');
     markSelection();
@@ -524,7 +536,7 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       const studio=import('./studio.js?v=g1');
-      worker=new Worker(new URL('./worker.js?v=joint5',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=paths',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -536,8 +548,8 @@ function choose(id,scroll=false,restore=null){
             if(!alive)return;
             stage=build(view,id,s);task=s;table?.mount();loaded();
           }
-          if(s.trace&&s.trace.some((line,i)=>task.lines[i]!==line)){
-            task.lines=s.trace;listing();
+          if(s.resetLines&&s.resetLines.some((line,i)=>task.lines[i]!==line)){
+            task.lines=s.resetLines;listing();
           }
           if(s.finished){finishing=false;en()}
           busy=false;paint(s);
@@ -546,7 +558,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,cpg:pool.cpg,staged:pool.staged,trial:pool.trial}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'texture':id==='classic'?'contact':id==='tanks'?'rk4':id==='commands'?'list':id==='mnist'?'all':'elbow'));
+      const mod=await import('./'+moduleName+'/index.js?v=paths');
       if(ticket!==session)return;
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});

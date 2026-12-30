@@ -1,6 +1,8 @@
-import {load,run,inspect} from './engine.js';
+import {load,run,inspect} from './engine.js?v=paths';
 
+import {CallLog} from '../calls.js';
 let net,loading,remaining,latest;
+const log=new CallLog();
 self.onmessage=async ({data:req})=>{
   const {session}=req;
   try{
@@ -10,6 +12,7 @@ self.onmessage=async ({data:req})=>{
     }
     if(req.image){
       latest=session;
+      const cold=!net;
       if(!net){
         loading??=(async()=>load(percent=>postMessage({session:latest,percent}),
           req.weights?await req.weights.arrayBuffer():null))();
@@ -17,12 +20,12 @@ self.onmessage=async ({data:req})=>{
       }
       if(latest!==session)return;
       remaining=run(net,req.image);
-      postMessage({session,ev:{line:1}});
+      postMessage({session,ev:{line:1,owner:cold?'load':'worker',cached:!cold}});
       return;
     }
     if(session!==latest||!remaining)return;
-    const {value:ev,done}=remaining.next();
-    if(!done)postMessage({session,ev});
+    const {value:ev,done}=log.next(remaining,'run');
+    if(!done)postMessage({session,ev:{...ev,owner:log.owner||log.path,calls:log.calls}});
   }catch(e){
     loading=null;
     if(latest===session)postMessage({session,error:String(e)});

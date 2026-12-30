@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // Independent browser implementation of the 6.2 starter's deterministic move rule.
 // Only row-major intersections and deterministic genmove are supported here.
 const N=19, size=N*N;
@@ -185,19 +186,19 @@ export function* step(s){
   s.side=1+s.moves.length%2;
   s.played=false;s.rank=[];s.choice=null;
   yield trace(0,s.side===1?'●':'○');
-  const groups=chains(s.board);
+  const groups=invoke('chains',()=>chains(s.board));
   yield trace(1,new Set(groups.filter(Boolean)).size);
-  const moves=points.filter(p=>!s.board[p]).map(p=>candidate(s,p,groups)).filter(Boolean);
+  const moves=points.filter(p=>!s.board[p]).map(p=>invoke('candidate',()=>candidate(s,p,groups))).filter(Boolean);
   yield trace(2,moves.length);
-  const us=distances(s.board,s.side),them=distances(s.board,3-s.side);
+  const us=invoke('distances',()=>distances(s.board,s.side)),them=invoke('distances',()=>distances(s.board,3-s.side));
   yield trace(3,'19 × 19 × 2');
   const occupied=s.board.filter(Boolean).length;
   const opening=Math.max(0,f(1-f(occupied/110)));
-  const base=moves.map(({p})=>prior(p,us[p],them[p],opening));
+  const base=moves.map(({p})=>invoke('prior',()=>prior(p,us[p],them[p],opening)));
   yield trace(4,'max '+Math.max(-100,...base).toFixed(3));
-  const adjusted=moves.map((m,i)=>tactics(base[i],shape(s,groups,m),m.p,us[m.p],them[m.p],s.moves.at(-1)));
+  const adjusted=moves.map((m,i)=>invoke('tactics',()=>tactics(base[i],shape(s,groups,m),m.p,us[m.p],them[m.p],s.moves.at(-1))));
   yield trace(5,'max '+Math.max(-100,...adjusted).toFixed(3));
-  const v=adjusted.map(x=>f(x+f(f(.45)*s.draw())));
+  const v=adjusted.map(x=>f(x+f(f(.45)*invoke('s.draw',()=>s.draw()))));
   yield trace(6,'max '+Math.max(-100,...v).toFixed(3));
   const counts=v.map(x=>Math.max(1,Math.trunc(f(100*f(Math.exp(f(f(.8)*Math.min(x,8))))))));
   const best=Math.max(0,...counts), min=Math.floor(best/2);
@@ -205,7 +206,7 @@ export function* step(s){
   // decision must never draw another random number or alter the opening.
   const top=moves.map((_,i)=>i).sort((i,j)=>counts[j]-counts[i]).slice(0,4);
   const weak=Math.max(-100,...v)<f(-2.8);
-  const ahead=!!(s.passes&&occupied>160&&area(s.board).margin*(s.side===1?1:-1)>0);
+  const ahead=!!(s.passes&&occupied>160&&invoke('area',()=>area(s.board)).margin*(s.side===1?1:-1)>0);
   const stop=weak||ahead;
   s.decision={stop,weak,ahead,move:s.moves.length+1,side:s.side,legal:moves.length,top:top.map(i=>({
     point:vertex(moves[i].p),base:base[i],tactics:adjusted[i]-base[i],
@@ -227,7 +228,7 @@ export function* step(s){
   }else s.passes++;
   s.moves.push(s.choice);s.played=true;
   yield trace(11,vertex(s.choice));
-  if(s.passes===2)s.result=area(s.board);
+  if(s.passes===2)s.result=invoke('area',()=>area(s.board));
   yield trace(12,s.result?.score??(s.passes+' / 2'));
   return !!s.result||s.moves.length>=limit;
 }

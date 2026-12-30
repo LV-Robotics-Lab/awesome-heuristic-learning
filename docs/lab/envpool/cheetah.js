@@ -1,3 +1,4 @@
+import {invoke,nested} from '../calls.js';
 // Copyright 2026 Garena Online Private Limited. Apache-2.0.
 // Scalar port of EnvPool 1.4.0 HalfCheetah.
 const {cos,sin,PI,max,min,abs}=Math,clip=(x,lo=-1,hi=1)=>max(lo,min(hi,x));
@@ -137,13 +138,13 @@ export function race(data,starts,cpg){
     phase={phase:0};moves=score=reward=0;
   }
   function* tick(){
-    const u=cpg?yield* pattern(data,phase,starts.raw):yield* gallop(data,moves);
+    const u=cpg?yield* nested('pattern',pattern(data,phase,starts.raw)):yield* nested('gallop',gallop(data,moves));
     // Gym passes float32 actions to the engine and sums their squared norm
     // in float32. Only the displacements and accumulated return use doubles.
     const a=u.map(f),before=data.qpos[0];
     data.ctrl.set(a);
     yield log(7,vector(a));
-    data.step(5);data.post();
+    invoke('data.step',()=>data.step(5));invoke('data.post',()=>data.post());
     const vx=(data.qpos[0]-before)/.05;
     yield log(8,vx.toFixed(4)+' m/s');
     const cost=f(f(.1)*a.reduce((s,v)=>f(s+f(v*v)),0));
@@ -190,7 +191,7 @@ export async function cheetah({mj,signal,t,cpg,staged,file}){
   const {engine,planningWorld}=await import('../vendor/mj36/index.js?v=tree');
   const [data,xml,starts,raw,plan]=await Promise.all([engine('cheetah',signal),file('cheetah.xml.txt'),
     file('cheetah.json').then(JSON.parse),cpg||staged?null:file('cheetah.py.txt'),
-    staged?Promise.all([import('./tree.js?v=tree'),file('planner.json').then(JSON.parse),planningWorld(signal)]):null]);
+    staged?Promise.all([import('./tree.js?v=paths'),file('planner.json').then(JSON.parse),planningWorld(signal)]):null]);
   const model=mj.MjModel.from_xml_string(xml); // geometry for display only
   const sim=staged?plan[0].tree(data,starts,plan[1],plan[2]):race(data,starts,cpg);
   const sourceSpec=staged?{repo:'Trinkle23897/learning-beyond-gradients',sha:'7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15',

@@ -1,3 +1,4 @@
+import {pythonPanel} from '../trace-panel.js';
 // Text input and all intermediate candidates stay in this tab.
 const source='https://github.com/huggingface/pybot/blob/7d63c7fbebb44c7e466e5c8b5c1f341ab767929e/bot/';
 const nextExample=["hi, i'm Sam","my kettle is full of limescale, how do i get rid of it?","how long does that take","what's my name?"];
@@ -102,6 +103,17 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
   const views={trace,replies,file:$('.py-file')};
   const buttons=[...panel.querySelectorAll('.version button')];
   const rows=new Map();
+  const historyView=pythonPanel($('.py-mid'),t,rows,(i,pos)=>{
+    if(!busy)review(pos);
+    else {pinned=i+1;showEvent(current)}
+  });
+  const live=[];
+  function record(){
+    const list=busy?live:events;
+    historyView(list,busy?list.length-1:cursor,view==='trace',pinned,
+      t('Turn ','第 ')+(busy?count+1:count)+t('',' 轮'),!!result&&!busy,
+      ([line,name,n,idx,seen,paths])=>({owner:'turn',paths,value:name||t('Replies ','候选 ')+n}));
+  }
   let worker=null,ready=false,busy=false,hold=false,canPause=true,view='trace';
   let count=0,tutorial=0,events=[],options=[],result=null,cursor=0,current=null,pinned=0;
   let timeout,failed=false,draft='',pending=false;
@@ -121,7 +133,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     messages.append(line);bottom();
   }
   function select(name){
-    view=name;
+    view=name;record();
     for(const k of Object.keys(views))views[k].hidden=k!==name;
     for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===name));
     if(name==='trace')showEvent(current);
@@ -153,7 +165,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     }
   }
   function showEvent(ev){
-    current=ev;
+    current=ev;record();
     $('.version b').textContent=ev?.[2]||0;
     if(view==='file')return;
     const [line,name,n,pick,seen]=ev||[82,'',0,-1,0];
@@ -229,7 +241,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     announce(text+' '+t('Retry starts a new conversation.','重试会重新开始对话。'));
   }
   function create(){
-    worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./worker.js?v=paths',import.meta.url),{type:'module'});
     worker.onmessage=({data:d})=>{
       if(d.type==='error'){console.warn('PyBot',d.message);problem(t('Could not run PyBot.','PyBot 运行失败。'));return}
       if(d.type==='importing')announce(t('Loading the Python modules…','正在导入 Python 模块…'));
@@ -247,6 +259,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
       }
       if(d.type==='line'){
         const e=d.event,n=e[4];
+        for(const [i,row] of d.chunk.entries())live[d.start+i]=row;
         showEvent(e);
         if(view==='replies')showOptions();
         if(d.paused||n>0)announce(hold?t('Paused before line ','暂停在第 ')+e[0]+t('',' 行'):
@@ -272,7 +285,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     const link=messages.querySelector('.py-module');
     if(link)link.replaceWith(tag('small','',result.module||'fallback'));
     input.value='';draft=text;busy=true;hold=paused;pending=true;
-    pinned=0;events=[];options=[];result=null;current=null;
+    pinned=0;live.length=0;events=[];options=[];result=null;current=null;
     replies.dataset.list='';
     $('.py-welcome').hidden=suggest.hidden=true;
     select('trace');showEvent(null);trace.scrollTop=0;showOptions();

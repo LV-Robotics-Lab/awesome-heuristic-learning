@@ -1,28 +1,29 @@
+import {invoke,nested} from '../calls.js';
 import {observe,height} from './dynamics.js?v=elbow';
 import {cell,actionAt} from './planner.js';
 
 const pair=([x,v])=>x.toFixed(5)+'   '+v.toFixed(5);
 function* mountain(env,variant) {
-  const [x,v]=observe('mountain',env.state);
+  const [x,v]=invoke('observe',()=>observe('mountain',env.state));
   yield {line:0,value:pair([x,v])};
   let u;
   if(variant==='improved'){
-    const [i,j]=cell(x,v);
+    const [i,j]=invoke('cell',()=>cell(x,v));
     yield {line:1,value:'i = '+i+', j = '+j};
     const k=Math.min(env.steps,199);
     yield {line:2,value:'t = '+k};
-    u=actionAt(k,i,j);
+    u=invoke('actionAt',()=>actionAt(k,i,j));
     yield {line:3,value:'u = '+u};
   }else{
     u=v>=0?2:0;
     yield {line:1,value:'u = '+u};
   }
-  env.step(u);
+  invoke('env.step',()=>env.step(u));
   yield {line:variant==='improved'?4:2,value:pair(env.state)};
 }
 
 function* cart(env,variant) {
-  const [x,v,a,w]=observe('cart',env.state);
+  const [x,v,a,w]=invoke('observe',()=>observe('cart',env.state));
   yield {line:0,value:pair([x,v])+'   '+pair([a,w])};
   let guard=false;
   if(variant==='improved'){
@@ -36,16 +37,16 @@ function* cart(env,variant) {
   if(!guard)yield {line:variant==='initial'?1:5,value:score.toFixed(7)};
   const u=+(guard?score<=0:score>0);
   yield {line:variant==='initial'?2:guard?3:6,value:u?'+10 N':'−10 N'};
-  env.step(u);
+  invoke('env.step',()=>env.step(u));
   yield {line:variant==='initial'?3:7,value:pair(env.state)};
 }
 
 function* acroRule(env,variant) {
-  const [c,s,d,r,v,w]=observe('acro',env.state);
+  const [c,s,d,r,v,w]=invoke('observe',()=>observe('acro',env.state));
   yield {line:0,value:pair([c,s])+'   '+pair([d,r])+'   '+pair([v,w])};
   const a=Math.atan2(s,c),b=Math.atan2(r,d);
   yield {line:1,value:pair([a,b])+' rad'};
-  const h=height([a,b]);
+  const h=invoke('height',()=>height([a,b]));
   yield {line:2,value:h.toFixed(5)};
   let cmd,u;
   if(variant==='initial'){
@@ -53,8 +54,8 @@ function* acroRule(env,variant) {
     yield {line:3,value:cmd.toFixed(5)};
     u=cmd>0?2:0;
     yield {line:4,value:(u-1)+' N·m'};
-    env.step(u);
-    yield {line:5,value:height(env.state).toFixed(5)};
+    invoke('env.step',()=>env.step(u));
+    yield {line:5,value:invoke('height',()=>height(env.state)).toFixed(5)};
     return;
   }
   if(h>1.25){
@@ -66,8 +67,8 @@ function* acroRule(env,variant) {
     yield {line:4,value:cmd.toFixed(5)};
   }
   if(u===1){
-    env.step(u);
-    yield {line:8,value:height(env.state).toFixed(5)};
+    invoke('env.step',()=>env.step(u));
+    yield {line:8,value:invoke('height',()=>height(env.state)).toFixed(5)};
     return;
   }
   const k=env.steps+1, recover=k>140&&h<.2;
@@ -78,12 +79,12 @@ function* acroRule(env,variant) {
   }
   u??=cmd>0?2:0;
   yield {line:7,value:(u-1)+' N·m'};
-  env.step(u);
-  yield {line:8,value:height(env.state).toFixed(5)};
+  invoke('env.step',()=>env.step(u));
+  yield {line:8,value:invoke('height',()=>height(env.state)).toFixed(5)};
 }
 
 function* acroTree(env,tree) {
-  const z=observe('acro',env.state);
+  const z=invoke('observe',()=>observe('acro',env.state));
   yield {line:0,value:z.map(x=>x.toFixed(3)).join(' ')};
   let n=0;
   yield {line:1,value:'n = 0'};
@@ -99,14 +100,14 @@ function* acroTree(env,tree) {
   yield {line:5,value:votes.map(x=>x.toFixed(4)).join('  ')};
   const u=tree.classes[votes.indexOf(Math.max(...votes))];
   yield {line:6,value:(u-1)+' N·m'};
-  env.step(u);
-  yield {line:7,value:height(env.state).toFixed(5)};
+  invoke('env.step',()=>env.step(u));
+  yield {line:7,value:invoke('height',()=>height(env.state)).toFixed(5)};
 }
 
 export function* tick(env,variant,tree) {
-  if(env.key==='mountain')yield* mountain(env,variant);
-  else if(env.key==='cart')yield* cart(env,variant);
-  else if(variant==='tree')yield* acroTree(env,tree);
-  else yield* acroRule(env,variant);
+  if(env.key==='mountain')yield* nested('mountain',mountain(env,variant));
+  else if(env.key==='cart')yield* nested('cart',cart(env,variant));
+  else if(variant==='tree')yield* nested('acroTree',acroTree(env,tree));
+  else yield* nested('acroRule',acroRule(env,variant));
   return env.done;
 }

@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // Ant-v5, MpcResidualAntAgent, default configuration in the pinned experiment.
 // The source runs a separate MuJoCo model for the 96 imagined rollouts.
 // Only the chosen action crosses into the EnvPool dynamics instance.
@@ -96,7 +97,7 @@ export function makePlanner(mj,model,math){
     return total-.01*vel;
   }
   function warmStart(){
-    return score[0]=rollout(best);
+    return score[0]=invoke('rollout',()=>rollout(best));
   }
   function perturb(){
     for(let j=0;j<80;j++)test[j]=clip(best[j]+.07614211639071694*rng(),.12016284361036686);
@@ -105,7 +106,7 @@ export function makePlanner(mj,model,math){
     return test[0];
   }
   function evaluate(i){
-    return score[i]=rollout(test);
+    return score[i]=invoke('rollout',()=>rollout(test));
   }
   function select(i){
     if(score[i]>score[winner]){
@@ -139,7 +140,7 @@ export function observe(d){
 }
 export function step(d,action){
   const x=d.xpos[3];d.ctrl.set(action);
-  d.step(5);d.post();
+  invoke('d.step',()=>d.step(5));invoke('d.post',()=>d.post());
   const vx=(d.xpos[3]-x)/.05;
   let effort=0,contact=0;
   for(const u of action)effort+=.5*u*u;

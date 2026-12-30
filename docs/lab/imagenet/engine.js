@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // The worker receives only the RGB crop. Published ranks and labels live in
 // the page and in the comparison test, outside the prediction process.
 import {digest} from './image.js';
@@ -101,7 +102,7 @@ function colors(bins,rows,cols){
 const summary=(w,h,n)=>[Math.floor(n*h/1440),Math.floor(n*w/1440)];
 export function* run(e,input,visual=true){
   const {width,height,data}=input;
-  if(!e.reset(height,width)||data.length!==width*height*3)throw Error('Incorrect input dimensions');
+  if(!invoke('e.reset',()=>e.reset(height,width))||data.length!==width*height*3)throw Error('Incorrect input dimensions');
   const memory=e.memory.buffer;
   new Uint8Array(memory,e.input(),data.length).set(data);
   const vec=(ptr,len)=>new Float32Array(memory,ptr,len);
@@ -112,7 +113,7 @@ export function* run(e,input,visual=true){
   for(let k=0;k<sizes.length;k++){
     const n=sizes[k];
     yield {line:2,n};
-    const count=e.scale(k);
+    const count=invoke('e.scale',()=>e.scale(k));
     counts.push(count);
     total+=count;
     const [rows,cols]=summary(width,height,n);
@@ -126,7 +127,7 @@ export function* run(e,input,visual=true){
     for(const [k,count] of counts.entries()){
       for(let i=0;i<count;i+=1536){
         const stop=Math.min(i+1536,count);
-        if(!e.assign(side,k,i,stop))throw Error('Patch aggregation failed');
+        if(!invoke('e.assign',()=>e.assign(side,k,i,stop)))throw Error('Patch aggregation failed');
         done+=stop-i;
         const event={line:5,side,n:sizes[k],done,total,partial:done<total};
         if(!side&&k===0&&stop===count&&visual){
@@ -139,18 +140,18 @@ export function* run(e,input,visual=true){
       }
     }
   }
-  const x=vec(e.pool(),239072);
+  const x=vec(invoke('e.pool',()=>e.pool()),239072);
   yield {line:6,count:x.length,preview:Array.from(x.subarray(0,5))};
-  yield {line:7,preview:Array.from(vec(e.center(),5))};
+  yield {line:7,preview:Array.from(vec(invoke('e.center',()=>e.center()),5))};
   for(let i=0;i<1000;i+=50){
-    if(!e.score(i,i+50))throw Error('Class score failed');
+    if(!invoke('e.score',()=>e.score(i,i+50)))throw Error('Class score failed');
     yield {line:8,done:i+50,total:1000,partial:i<950};
   }
-  const pre=ids(e.standardize(),25);
+  const pre=ids(invoke('e.standardize',()=>e.standardize()),25);
   yield {line:9,pre:top(pre.slice(0,5),e.base())};
-  const order=ids(e.rerank(),5);
+  const order=ids(invoke('e.rerank',()=>e.rerank()),5);
   yield {line:10,change:pre.filter(i=>vec(e.adjust(),1000)[i]!==0).length};
-  const final=top(order,e.final());
+  const final=top(order,invoke('e.final',()=>e.final()));
   if(final.some(a=>!Number.isFinite(a.score)))throw Error('Non-finite scores');
   yield {line:11,final};
 }

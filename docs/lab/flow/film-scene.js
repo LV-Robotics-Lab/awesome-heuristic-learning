@@ -1,6 +1,6 @@
 // A side view of the computed thickness, with a short extrusion to give the
 // liquid a visible surface. One numerical dimension, no synthetic waves.
-import {first,spacing} from './film.js';
+import {first,spacing} from './film.js?v=paths';
 
 const lo=first-85,hi=first+6*spacing+5;
 export function drawFilm(canvas,controller,signal){

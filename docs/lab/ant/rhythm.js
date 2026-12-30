@@ -1,14 +1,15 @@
+import {invoke} from '../calls.js';
 // Reconstructed from the first twelve evaluation records. The released
 // controller is a later revision with different phase and attitude handling.
 import {gaits} from './parameters.js';
-import {normalize} from './mpc.js?v=joint';
+import {normalize} from './mpc.js?v=paths';
 
 const order=[6,7,0,1,2,3,4,5],offsets=[0,Math.PI,0,Math.PI];
 const hipSign=[-1,1,1,-1],ankleSign=[1,1,-1,-1],headingAxis=[1,1,-1,-1];
 const archive='https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/mujoco/ant/heuristic_ant_trials.jsonl';
 
 function yaw(q,math){
-  normalize(q,0);
+  invoke('normalize',()=>normalize(q,0));
   const [w,x,y,z]=q;
   return math.atan2(2*(w*z+x*y),1-2*(y*y+z*z));
 }
@@ -45,14 +46,14 @@ export function rhythm(data,id,zh=false){
   let phase=0;
   function* run(){
     const q=order.map(j=>data.qpos[7+j]);
-    const direction=steering?yaw(data.qpos.slice(3,7),data.math):0;
+    const direction=steering?invoke('yaw',()=>yaw(data.qpos.slice(3,7),data.math)):0;
     const wz=rate?data.qvel[5]:0;
     yield {line:0,value:steering?'yaw '+direction.toFixed(3)+' rad':'q[0] '+q[0].toFixed(3)+' rad'};
     const a=offsets.map(x=>phase+x);
     yield {line:1,value:'a[0] '+a[0].toFixed(3)+' rad'};
-    const hip=wave(a,data.math.sin,'hip');
+    const hip=invoke('wave',()=>wave(a,data.math.sin,'hip'));
     yield {line:2,value:'hip[0] '+hip[0].toFixed(3)};
-    const ankle=wave(a,data.math.cos,'ankle');
+    const ankle=invoke('wave',()=>wave(a,data.math.cos,'ankle'));
     yield {line:3,value:'ankle[0] '+ankle[0].toFixed(3)};
     const steer=(p.yaw_gain??0)*direction+(p.yaw_rate_gain??0)*wz;
     yield {line:4,value:steer.toFixed(4)+' rad'};

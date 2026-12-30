@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 export const source={
   repo:'krisgale34/micro-langid',sha:'306b9e4463ada92012d0cd8b4dd2c09d96bce7ad',
   js:'1a3dcec0d05ad6e57a1c82a0a88cf6532eb0b0aa00788626a4c562df95c9aa41',
@@ -13,7 +14,7 @@ export function model(js){
 export function* classify(rules,input,s){
   s.counts=new Array(20).fill(null);
   s.best=0;s.max=0;s.current=-1;s.result='';s.hits=[];
-  s.text=' '+input.toLowerCase()+' ';
+  s.text=' '+invoke('input.toLowerCase',()=>input.toLowerCase())+' ';
   yield {line:0,value:s.text.length+' UTF-16'};
   yield {line:1,value:'20 · '+rules.map(r=>r.code).join(' ')};
   yield {line:2,value:'en · 0'};
@@ -21,7 +22,7 @@ export function* classify(rules,input,s){
     s.current=i;
     yield {line:3,value:i+' · '+code};
     yield {line:4,value:'/'+pattern+'/'};
-    const hits=Array.from(s.text.matchAll(re),m=>[m.index,m[1].length]);
+    const hits=Array.from(invoke('s.text.matchAll',()=>s.text.matchAll(re)),m=>[m.index,m[1].length]);
     s.hits[i]=hits;s.counts[i]=hits.length;
     yield {line:5,value:code+' · '+hits.length};
     const better=hits.length>s.max;

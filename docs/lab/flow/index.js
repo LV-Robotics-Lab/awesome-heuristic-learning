@@ -1,8 +1,9 @@
-import {lines as mixLines} from './engine.js';
+import {tracePanel} from '../trace-panel.js';
+import {lines as mixLines} from './engine.js?v=paths';
 import {drawControl} from './scenes.js';
-import {experiment,detail} from './panels.js';
-import {filmPanel,filmStage,attachFilm} from './film-panel.js';
-import {drawFilm} from './film-scene.js?v=short';
+import {experiment,detail} from './panels.js?v=paths';
+import {filmPanel,filmStage,attachFilm} from './film-panel.js?v=paths';
+import {drawFilm} from './film-scene.js?v=paths';
 import {tank,scale} from './render.js';
 
 const mixPaper='https://arxiv.org/html/2607.11565v1#alg13';
@@ -199,6 +200,13 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
     $('.mx-repeat ol').append(cell);
   }
   const cells=all('.mx-repeat li'),knots=all('.mx-knot');
+  const calls=tracePanel($('.mx-body'),t,i=>listing[i].firstChild.click());
+  function record(){
+    const arc=state?.execution;
+    if(!arc)return;
+    const trace={...arc,ops:arc.ops.map(op=>({...op,value:lineValue(op.value)}))};
+    return calls.paint({trace,values,line:state.event.line},!$('.mx-trace').hidden,listing,inspect??-1);
+  }
   const modeButtons=all('[data-mode]');
   for(const button of modeButtons)button.onclick=()=>{
     for(const b of modeButtons){
@@ -206,7 +214,7 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
       $('.mx-'+b.dataset.mode).hidden=b!==button;
     }
     if(button.dataset.mode!=='trace'){
-      $('.mx-body').scrollTop=0;setPlaying(false);
+      calls.close();record();$('.mx-body').scrollTop=0;setPlaying(false);
     }else if(state)paint(state);
   };
   if(compare){
@@ -217,7 +225,7 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
   let session=0,busy=false,running=false,jump=false,visible=true,last=0,frame=0;
   let state=null,values=[],err=false,inspect=null,pending=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const worker=new Worker(new URL('./worker.js?v=jets',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=paths',import.meta.url),{type:'module'});
   const viewport=new IntersectionObserver(([x])=>{visible=x.isIntersecting;last=0});
   viewport.observe(main);
   function lineValue(e){
@@ -228,10 +236,11 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
       (e.line===7?fixed(e.value):e.value);
   }
   function note(i){
+    const visit=record();
     listing.forEach((row,j)=>row.classList.toggle('inspected',inspect===j));
     $('.mx-read b').textContent=i<0?t('Input','输入'):t('Line '+(i+1),'第 '+(i+1)+' 行');
     $('.mx-read output').classList.toggle('jet-window',isFilm&&i===3);
-    $('.mx-read output').textContent=i<0?(spec?.input??t('Step number','步号')):values[i]||'—';
+    $('.mx-read output').textContent=i<0?(spec?.input??t('Step number','步号')):visit?.value||values[i]||'—';
     $('.mx-read p').textContent=fluid==='sloshing'&&i===10&&!state?.fields[0].limit?
       t('Stop if the height leaves the allowed range or after 200 actions.','如果水位越界，或已经执行了 200 步，就停止。'):
       descriptions[i<0?(spec?0:3):i];
@@ -287,7 +296,7 @@ export function mount({panel,signal,svg,tr:t,pretty,switchFluid}){
     note(inspect??i);
     // A constant can wrap across several lines on a narrow screen.
     const scroll=$('.mx-body'),row=listing[i];
-    if(row&&inspect===null&&!$('.mx-trace').hidden&&scroll.scrollHeight>scroll.clientHeight+1){
+    if(row&&!calls.expanded&&inspect===null&&!$('.mx-trace').hidden&&scroll.scrollHeight>scroll.clientHeight+1){
       const rect=row.getBoundingClientRect(),box=scroll.getBoundingClientRect();
       if(rect.bottom>box.bottom)scroll.scrollTop+=rect.bottom-box.bottom+3;
       else if(rect.top<box.top)scroll.scrollTop-=box.top-rect.top+3;

@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // Both samplers read the same tile layout. The browser computes the
 // features from pixels. No feature vectors or decisions are shipped.
 export async function encoder(bytes){
@@ -27,23 +28,23 @@ const show=x=>Number(x).toPrecision(5);
 export function* encode(e,state,rgb){
   const {spread,h}=state.model;
   new Uint8Array(e.memory.buffer,e.pixels(),3072).set(rgb);
-  yield {line:0,value:'32 × 32 · L[16,16] = '+show(e.dye(h))};
+  yield {line:0,value:'32 × 32 · L[16,16] = '+show(invoke('e.dye',()=>e.dye(h)))};
   for(let mirror=0;mirror<=1;mirror++){
     yield {line:1,value:'mirror = '+mirror};
     for(let k=0;k<3;k++){
       const spacing=2*k+2,radius=k===2?2:1;
       state.patch={mirror,spacing,radius};
       yield {line:2,value:'r = '+radius+' · s = '+spacing};
-      yield {line:3,value:'A['+h+' × 256] · A[0,0] = '+show(e.sample(mirror,k))};
-      yield {line:4,value:'G[0,0] = '+show(e.accumulate())};
+      yield {line:3,value:'A['+h+' × 256] · A[0,0] = '+show(invoke('e.sample',()=>e.sample(mirror,k)))};
+      yield {line:4,value:'G[0,0] = '+show(invoke('e.accumulate',()=>e.accumulate()))};
     }
     state.patch=null;
-    yield {line:5,value:'scale = '+show(e.unit())};
-    for(let i=0;i<6;i++)yield {line:6,value:(i+1)+' / 6 · G[0,0] = '+show(e.refine())};
-    yield {line:7,value:'v[0] = '+show(e.selectClues(spread))};
+    yield {line:5,value:'scale = '+show(invoke('e.unit',()=>e.unit()))};
+    for(let i=0;i<6;i++)yield {line:6,value:(i+1)+' / 6 · G[0,0] = '+show(invoke('e.refine',()=>e.refine()))};
+    yield {line:7,value:'v[0] = '+show(invoke('e.selectClues',()=>e.selectClues(spread)))};
   }
-  const scale=e.quantize(spread);
-  state.q=new Int8Array(e.memory.buffer,e.values(spread),h*h/4).slice();
+  const scale=invoke('e.quantize',()=>e.quantize(spread));
+  state.q=new Int8Array(e.memory.buffer,invoke('e.values',()=>e.values(spread)),h*h/4).slice();
   yield {line:8,value:'scale = '+show(scale)+' · q[0] = '+state.q[0]};
   state.scores.set(state.model.bias);
   yield {line:9,value:'100 × int16 · bias[0] = '+state.scores[0]};

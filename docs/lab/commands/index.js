@@ -1,5 +1,6 @@
+import {nested} from '../calls.js';
 import {inputs} from './inputs.js?v=list';
-import {classify,bytes} from './model.js?v=list';
+import {classify,bytes} from './model.js?v=paths';
 import {verified} from '../upstream.js';
 
 const lines=[
@@ -122,7 +123,7 @@ export async function load({view,zh,signal,restart,seekTo}){
       ]
     },
     reset(){s={}},
-    tick(){return classify(pcm,s)},
+    tick(){return nested('classify',classify(pcm,s))},
     draw(){
       guess.textContent=s.result==null?'…':name(s.result);
       guess.dataset.hit=s.result==null||i<0?'':String(i===s.result);

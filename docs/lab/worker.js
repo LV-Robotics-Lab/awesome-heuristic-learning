@@ -1,4 +1,4 @@
-import {Runner} from './runner.js';
+import {Runner} from './runner.js?v=paths';
 
 let runner, task, mj, renderState;
 async function loadPhysics(id){
@@ -49,7 +49,7 @@ function frame(extra={}){
 }
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
-  const mod=await import('./'+(pool?'envpool':id)+'/index.js?v='+(id==='fivedemos'?'layouts':id==='ball'?'joint5':'dex'));
+  const mod=await import('./'+(pool?'envpool':id)+'/index.js?v=paths');
   mj=id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
@@ -68,19 +68,16 @@ self.onmessage=({data:m})=>{
     if(m.action==='reset'){task.fixPhase?.(m.fixed);task.setDuration?.(m.duration);task.setThumb?.(m.thumb);runner.reset(m.seed)}
     if(m.action==='advance'||m.action==='step')task.drive?.(m.keys??null);
     if(m.action==='compare')return postMessage({comparison:task.compare()});
-    if(m.action==='step')task.stepAction?task.stepAction(runner):runner.step();
+    if(m.action==='step')runner.step();
     if(m.action==='finish'){while(!runner.done)runner.step()}
     if(m.action==='kick')task.kick?.();
     if(m.action==='advance'){
-      if(task.stepAction&&m.mode==='trace'){
-        runner.dwell+=m.seconds;
-        if(runner.dwell>=.7){runner.dwell=0;task.stepAction(runner)}
-      }else if(task.limitAdvance&&m.mode!=='trace'){
+      if(task.limitAdvance&&m.mode!=='trace'){
         // A single MPC decision already simulates thousands of physics steps.
         // Never queue a burst of decisions to catch up with wall time.
         runner.advance(Math.min(m.seconds,runner.dt/Number(m.mode)),m.mode);
       }else runner.advance(m.seconds,m.mode);
     }
-    frame({finished:m.action==='finish',reset:m.action==='reset',trace:m.action==='reset'&&(task.fixPhase||task.setThumb)?task.lines:undefined});
+    frame({finished:m.action==='finish',reset:m.action==='reset',resetLines:m.action==='reset'&&(task.fixPhase||task.setThumb)?task.lines:undefined});
   }catch(e){fail(e)}
 };

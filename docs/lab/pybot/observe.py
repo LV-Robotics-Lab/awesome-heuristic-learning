@@ -34,7 +34,30 @@ def observe_line(code, line):
         run_sync(gate)
 
 
+# Mark actual Python frame entries. A selected handler can raise or
+# decline, and _choose can return without ever invoking the arbiter.
+hooks = {fn.__code__: name + "." + fn.__name__
+         for _, _, fn in runtime._OBSERVERS + runtime._HANDLERS + runtime._AFTER
+         for name in [fn.__module__.rsplit('.', 1)[-1]] if hasattr(fn, '__code__')}
+hooks.update({runtime._copy.__code__: '_copy', runtime._choose.__code__: '_choose'})
+if hasattr(runtime._ARBITER, '__code__'):
+    hooks[runtime._ARBITER.__code__] = runtime._ARBITER.__module__.rsplit('.', 1)[-1] + '.choose'
+
+
+def entered(code, offset):
+    frame = sys._getframe(1)
+    stack = []
+    while frame and frame.f_code in hooks:
+        stack.append(hooks[frame.f_code])
+        frame = frame.f_back
+    if frame and frame.f_code is runtime.turn.__code__:
+        js.entered(' › '.join(['turn', *reversed(stack)]))
+
+
 mon.register_callback(tool, mon.events.LINE, observe_line)
+mon.register_callback(tool, mon.events.PY_START, entered)
+for monitored in hooks:
+    mon.set_local_events(tool, monitored, mon.events.PY_START)
 
 
 def reset_session():

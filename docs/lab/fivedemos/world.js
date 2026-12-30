@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // Browser port of Five Demos. See LICENSE.txt. All distances at the policy boundary are mm.
 import {noise as normalStream} from '../ant/normal.js';
 const {sin,cos,abs,max,min,hypot,PI,atan2}=Math;
@@ -86,8 +87,8 @@ export class Table {
   step(n){
     const {mj,model:m,data:d}=this;
     for(let i=0;i<n;i+=2){
-      if(this.task==='disturb')this.disturb();
-      mj.mj_step(m,d);mj.mj_step(m,d);
+      if(this.task==='disturb')invoke('this.disturb',()=>this.disturb());
+      invoke('mj.mj_step',()=>mj.mj_step(m,d));invoke('mj.mj_step',()=>mj.mj_step(m,d));
     }
   }
   noise(scales){
@@ -99,9 +100,9 @@ export class Table {
   *see(line,k){
     let x=0,y=0,z=0,s=0,c=0;
     for(let i=1;i<=this.samples;i++){
-      this.step(2);
-      this.bias[k]??=this.noise([.12,.12,.12,.002]);
-      const noise=add(this.noise([.50,.50,.50,.009]),this.bias[k]);
+      invoke('this.step',()=>this.step(2));
+      this.bias[k]??=invoke('this.noise',()=>this.noise([.12,.12,.12,.002]));
+      const noise=add(invoke('this.noise',()=>this.noise([.50,.50,.50,.009])),this.bias[k]);
       // In the author's stress split both the jitter and the object-specific
       // bias are multiplied by three, after adding them together.
       if(this.spec.scale===3)for(let j=0;j<4;j++)noise[j]*=3;
@@ -122,12 +123,12 @@ export class Table {
         const t=j===n?1:j*(1/n),a=t*t*(3-2*t);
         this.data.ctrl.set(u0.map((v,i)=>v+a*du[i]),7*arm);
       }
-      this.step(2);
+      invoke('this.step',()=>this.step(2));
       const end=j===n+12;
       if(end){
         this.hands[arm]=to;
         for(const k of this.items)this.peaks[k]=max(this.peaks[k],this.xyz(k)[2]);
-        if(this.task==='cube'&&!this.both&&this.xyz('base')[2]>45)this.both=this.held();
+        if(this.task==='cube'&&!this.both&&this.xyz('base')[2]>45)this.both=invoke('this.held',()=>this.held());
       }
       yield {line,value:`#${this.moves}  z ${f(this.data.ctrl[7*arm+2]*1000)}  gap ${f(this.data.ctrl[7*arm+5]*2000)} mm`,end};
     }

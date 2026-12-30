@@ -1,3 +1,4 @@
+import {invoke,nested} from '../calls.js';
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Single-environment port of EnvPool 1.4.0 MuJoCo v5 policies and rewards.
 // The standard evaluator constructs each reset from a single seed.
@@ -47,7 +48,7 @@ function* reach(d,i,{sin,cos,atan2,acos}){
   yield line(11,a.toFixed(5));
   const b=gain*(.325*fold+.085*turn)-brake*(.0533*de+.0071*ds);
   yield line(12,b.toFixed(5));
-  d.ctrl.set([clip(a),clip(b)]);
+  invoke('d.ctrl.set',()=>d.ctrl.set([clip(a),clip(b)]));
   yield line(13,pair(...d.ctrl));
 }
 function* swim(d,i,{sin}){
@@ -63,7 +64,7 @@ function* swim(d,i,{sin}){
   yield line(4,steering.toFixed(5));
   const rear=4.618*sin(phase-2.663)+steering+vy+.9722*start-1.802*finish;
   yield line(5,rear.toFixed(5));
-  d.ctrl.set([clip(front),clip(rear)]);
+  invoke('d.ctrl.set',()=>d.ctrl.set([clip(front),clip(rear)]));
   yield line(6,pair(...d.ctrl));
 }
 function* pole(d){
@@ -126,24 +127,24 @@ export function physics(mj,key,xml,resets){
   }
   function* tick(){
     if(over)return true;
-    const x=key==='humanoid'?center(model,data):data.qpos[0],v=data.qvel;
-    yield* controllers[key](data,moves,math);
+    const x=key==='humanoid'?invoke('center',()=>center(model,data)):data.qpos[0],v=data.qvel;
+    yield* nested(controllers[key].name,controllers[key](data,moves,math));
     if(push){data.qfrc_applied[0]=push;perturbed=true}
-    for(let k=0;k<config.step;k++)mj.mj_step(model,data);
+    for(let k=0;k<config.step;k++)invoke('mj.mj_step',()=>mj.mj_step(model,data));
     if(push)data.qfrc_applied[0]=push=0;
-    mj.mj_rnePostConstraint(model,data);
+    invoke('mj.mj_rnePostConstraint',()=>mj.mj_rnePostConstraint(model,data));
     // Match the evaluator's reads of xpos and site_xpos after mj_step.
     // The renderer owns a separate MjData and never modifies this state.
     moves++;
     let end=false;
     if(key==='humanoid'){
       end=data.qpos[2]<=1||data.qpos[2]>=2;
-      reward=rewardHumanoid(model,data,x,dt,end);
+      reward=invoke('rewardHumanoid',()=>rewardHumanoid(model,data,x,dt,end));
     }else if(key==='stand'){
-      reward=rewardStand(model,data);
+      reward=invoke('rewardStand',()=>rewardStand(model,data));
     }else if(key==='reach'){
       const [a,b]=data.ctrl;
-      reward=fround(-distance()-(a*a+b*b));
+      reward=fround(-invoke('distance',()=>distance())-(a*a+b*b));
     }else if(key==='swim'){
       const [a,b]=data.ctrl;
       reward=fround((data.qpos[0]-x)/dt-.0001*(a*a+b*b));

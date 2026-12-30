@@ -1,3 +1,4 @@
+import {invoke,nested} from '../../calls.js';
 // Live numerical equivalents of Jiayi Weng's pinned policies. No actions
 // or states are loaded. The generator pauses after each displayed operation.
 import {trials} from './parameters.js';
@@ -7,7 +8,7 @@ const fmt=x=>x.toFixed(4);
 const show=x=>Array.from(x,v=>v==null?'—':fmt(v)).join('  ');
 const at=(line,value)=>({line,value});
 const advance=(env,u)=>{
-  env.step(u);
+  invoke('env.step',()=>env.step(u));
   return 'r = '+fmt(env.reward)+'   ∑ = '+fmt(env.score);
 };
 
@@ -45,7 +46,7 @@ function* lunar(env,c){
     u=lift>abs(turn)&&lift>d?2:turn< -d?3:turn>d?1:0;
     yield at(index,'u = '+u);
   }
-  yield at(index+1,advance(env,u));
+  yield at(index+1,invoke('advance',()=>advance(env,u)));
 }
 
 function* rhythm(env,c){
@@ -62,7 +63,7 @@ function* rhythm(env,c){
   yield at(4,show(knees));
   const u=Float32Array.from([hips[0],knees[0],hips[1],knees[1]],v=>clip(v));
   yield at(5,show(u));
-  yield at(6,advance(env,u));
+  yield at(6,invoke('advance',()=>advance(env,u)));
 }
 
 function* gait(env,c){
@@ -118,12 +119,12 @@ function* gait(env,c){
   yield at(10,show([...hip,...knee]));
   const u=Float32Array.from([hip[0],knee[0],hip[1],knee[1]],z=>clip(c.walker_action_scale*z));
   yield at(11,show(u));
-  yield at(12,advance(env,u));
+  yield at(12,invoke('advance',()=>advance(env,u)));
 }
 export function* tickBox(env,id){
   const c=trials[env.key][id].config;
-  if(env.key==='lunar')yield* lunar(env,c);
-  else if(c.structural_state_machine_walker)yield* gait(env,c);
-  else yield* rhythm(env,c);
+  if(env.key==='lunar')yield* nested('lunar',lunar(env,c));
+  else if(c.structural_state_machine_walker)yield* nested('gait',gait(env,c));
+  else yield* nested('rhythm',rhythm(env,c));
   return env.done;
 }

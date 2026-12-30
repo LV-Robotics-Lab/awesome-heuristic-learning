@@ -1,7 +1,8 @@
+import {invoke,nested} from '../calls.js';
 import {catalog as c} from './catalog.js?v=texture';
 import {unpack,prepare,inspect,apply,argmax,wasm} from './rules.js?v=texture';
 import {describe} from './program.js?v=texture';
-import {encoder,texture,fresh,encode,addBlock,detail,textureGuide} from './texture.js?v=texture';
+import {encoder,texture,fresh,encode,addBlock,detail,textureGuide} from './texture.js?v=paths';
 import {original,verified} from '../upstream.js';
 const repo='Trinkle23897/beating-neural-nets',folder='cifar100/no-imports/';
 const chinese='苹果 观赏鱼 婴儿 熊 河狸 床 蜜蜂 甲虫 自行车 瓶子 碗 男孩 桥 公交车 蝴蝶 骆驼 罐头 城堡 毛毛虫 牛 椅子 黑猩猩 时钟 云 蟑螂 沙发 螃蟹 鳄鱼 杯子 恐龙 海豚 大象 比目鱼 森林 狐狸 女孩 仓鼠 房屋 袋鼠 键盘 灯 割草机 花豹 狮子 蜥蜴 龙虾 男子 枫树 摩托车 山 鼠 蘑菇 橡树 橙子 兰花 水獭 棕榈树 梨 皮卡车 松树 平原 盘子 罂粟花 豪猪 负鼠 兔子 浣熊 鳐鱼 道路 火箭 玫瑰 海洋 海豹 鲨鱼 鼩鼱 臭鼬 摩天楼 蜗牛 蛇 蜘蛛 松鼠 有轨电车 向日葵 甜椒 桌子 坦克 电话 电视 老虎 拖拉机 火车 鳟鱼 郁金香 海龟 衣柜 鲸 柳树 狼 女子 蠕虫'.split(' ');
@@ -199,16 +200,16 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
     if(model.texture){
       if(!started){
         started=true;
-        yield* encode(machine,state,rgb);
+        yield* nested('encode',encode(machine,state,rgb));
       }
       const i=applied;
       active=i+1;
       yield {line:10,value:'i = '+i};
       const w=model.words[i*100];
       yield {line:11,value:'w[0] = '+w.toString(2).padStart(5,'0')+' · 100 × 5 bits'};
-      addBlock(state,i);
-      applied++;best=argmax(state.scores);
-      current=detail(state,i,best);
+      invoke('addBlock',()=>addBlock(state,i));
+      applied++;best=invoke('argmax',()=>argmax(state.scores));
+      current=invoke('detail',()=>detail(state,i,best));
       yield {line:12,value:label(best)+' · '+(current.vote>=0?'+':'')+current.vote+' → '+state.scores[best]};
       if(applied===count){
         final=true;
@@ -229,14 +230,14 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
     yield {line:4,value:'i = '+i};
     const row=model.terms[i];
     yield {line:5,value:row.refs.join(', ')+' · u '+row.threshold+' · v '+row.scale};
-    current=inspect(state,i);
+    current=invoke('inspect',()=>inspect(state,i));
     yield {line:6,value:'z = '+current.feature};
     yield {line:7,value:'vote = '+current.vote};
-    apply(state,current);
+    invoke('apply',()=>apply(state,current));
     applied++;
-    best=argmax(state.scores);
+    best=invoke('argmax',()=>argmax(state.scores));
     if(key==='wasm42'&&runWasm){
-      const w=runWasm(rgb,applied);
+      const w=invoke('runWasm',()=>runWasm(rgb,applied));
       if(w.best!==best||w.votes[i]!==current.vote||!state.scores.every((v,j)=>v===w.scores[j]))throw Error('WASM / JS score mismatch');
       best=w.best;engine='Wasm + JS';
     }
@@ -319,7 +320,7 @@ export async function load({view,zh,signal,seekTo,restart,refresh,sourceChanged}
     if(signal.aborted)return;
     runWasm=run;
     if(key==='wasm42'&&applied){
-      const w=runWasm(rgb,applied);
+      const w=invoke('runWasm',()=>runWasm(rgb,applied));
       if(w.best===best&&state.scores.every((v,j)=>v===w.scores[j])){engine='Wasm + JS';refresh()}
     }
   }).catch(()=>{/* The independently checked JavaScript implementation remains active. */});

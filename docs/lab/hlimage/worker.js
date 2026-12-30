@@ -6,9 +6,9 @@ const emit=(type,fields={})=>postMessage({type,...fields});
 const sleep=ms=>new Promise(done=>setTimeout(done,ms));
 let wake,paused=false,ready,ask,canPause=false,executing=false;
 const focus=new Set([159,162,172,178,180,183,185,186,187,188,189,190,191,192,193,195,200]);
-self.on_line=value=>{
+self.on_line=(value,prior)=>{
   const event=JSON.parse(value),line=event[0];
-  emit('event',{event,paused});
+  emit('event',{event,paused,prior:JSON.parse(prior)});
   if(paused)return new Promise(done=>{wake=done});
   if(line>207)return sleep(840);
   if(focus.has(line))return sleep(190);
@@ -61,7 +61,7 @@ async function boot(){
       }finally{timer?.disconnect()}
       emit('installed');
       return py;
-    }),code(),read(url('./observe.py')).then(r=>r.text()),read(url('./hsv.py')).then(r=>r.text()),
+    }),code(),read(url('./observe.py?v=paths')).then(r=>r.text()),read(url('./hsv.py')).then(r=>r.text()),
     read(url('./pyramid.py')).then(r=>r.text())
   ]);
   emit('importing');

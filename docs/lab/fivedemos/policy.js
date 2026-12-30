@@ -1,9 +1,10 @@
+import {invoke,nested} from '../calls.js';
 // Port of run(task, sample, move) by YasinOlin and contributors, MIT.
 // Only the sample and move generators cross the boundary into the simulator.
-import {rot,add,sub,dist,Stop} from './world.js?v=layouts';
+import {rot,add,sub,dist,Stop} from './world.js?v=paths';
 const Q=Math.PI/2;
 export function* play(table){
-  const {task,guard,rev}=table,see=table.see.bind(table),move=table.move.bind(table);
+  const {task,guard,rev}=table,see=(...a)=>nested('see',table.see(...a)),move=(...a)=>nested('move',table.move(...a));
   function* lift(k,u,v,off,w,h,high,line){
     for(let i=0;i<4;i++){
       let [p,,a]=yield* see(line[0],k);
@@ -27,7 +28,7 @@ export function* play(table){
   }
   function* insert(k,g,b,v,w,h,high,drop,lines){
     const [grab,turn,walk,center,release]=lines;
-    const [q,a]=yield* lift(k,0,v,0,w,h,high,grab);
+    const [q,a]=yield* nested('lift',lift(k,0,v,0,w,h,high,grab));
     yield* move(turn,q,high,a,Q,w-2);
     yield* move(walk,g,high,b,Q,w-2);
     yield* move(walk,g,(high+drop)/2+26,b,Q,w-2);
@@ -67,7 +68,7 @@ export function* play(table){
       }
       if(!target){yield* move(7,[230,160],162,0,0,18);return}
       const [k,g]=target,[u,v,off,w]=grips[k];
-      yield* lift(k,u,v,off,w,9,75,[2,3,3,3]);
+      yield* nested('lift',lift(k,u,v,off,w,9,75,[2,3,3,3]));
       let q=add(g,[u,v]);
       yield* move(4,q,75,off,0,w-2);
       const [p,,a]=yield* see(5,k);
@@ -80,7 +81,7 @@ export function* play(table){
   }
   if(task==='marker'){
     const [cup]=yield* see(0,'cup');
-    yield* insert('pen',cup,0,34,8,9,214,114,[[1,2,3,4],5,6,7,8]);
+    yield* nested('insert',insert('pen',cup,0,34,8,9,214,114,[[1,2,3,4],5,6,7,8]));
   }else if(task==='pods'){
     const [p,,a]=yield* see(0,'case');
     for(const [k,s] of [['L',-15],['R',15]]){
@@ -99,7 +100,7 @@ export function* play(table){
       }
       const goal=add(p,rot(a,s));
       const i=guard?3:1;
-      yield* insert(k,goal,a,0,7,8,138,40.5,[[i,i,i,i],i+1,i+1,i+2,i+2]);
+      yield* nested('insert',insert(k,goal,a,0,7,8,138,40.5,[[i,i,i,i],i+1,i+1,i+2,i+2]));
       const [pos,z]=yield* see(i+3,k);
       if(dist(pos,goal)>4||Math.abs(z-34)>2)throw new Stop('earbud not seated: '+k);
     }
@@ -109,15 +110,15 @@ export function* play(table){
 }
 
 export function* episode(table,last,tr=(en)=>en){
-  try{yield* play(table)}catch(e){
+  try{yield* nested('play',play(table))}catch(e){
     if(!(e instanceof Stop))throw e;
     table.error=e.message;
   }
   // Allow the world to settle for 480 ms even when a grasp failed.
   for(let i=0;i<120;i++){
-    table.step(2);
+    invoke('table.step',()=>table.step(2));
     if(i<119)yield {line:last,value:table.error||tr('Settling…','等待物体静止…')};
   }
-  const result=table.judge();
+  const result=invoke('table.judge',()=>table.judge());
   yield {line:last,value:result.ok?tr('Pass','通过'):result.fail[0],end:true,final:true};
 }

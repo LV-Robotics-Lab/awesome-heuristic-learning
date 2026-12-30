@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // Revo3 policy and original scene by Lixin Xu, with meshes and dynamics
 // from BrainCoTech/RevoSysID. See the adjacent MIT license.
 const source = 'https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/minimal.py';
@@ -54,7 +55,7 @@ export async function load({zh, signal, options={}}) {
       const t = 8 * data.time;
       yield {line: 0, value: t.toFixed(3) + ' rad'};
 
-      const s = math.sine(t), c = math.cosine(t);
+      const s = invoke('math.sine',()=>math.sine(t)), c = invoke('math.cosine',()=>math.cosine(t));
       yield {line: 1, value: '[3, ' + s.toFixed(2) + ', ' + c.toFixed(2) + ']'};
 
       const b = Array.from(literal, x => x.charCodeAt(0));
@@ -73,7 +74,7 @@ export async function load({zh, signal, options={}}) {
       yield {line: 3, value: '3 × 21 · int64'};
 
       for (let j = 0; j < 21; j++) {
-        u[j] = math.dot(weights[j],weights[21 + j],weights[42 + j],s,c);
+        u[j] = invoke('math.dot',()=>math.dot(weights[j],weights[21 + j],weights[42 + j],s,c));
       }
       yield {line: 4, value: 'u[5] ' + u[5].toExponential(3)};
 
@@ -83,7 +84,7 @@ export async function load({zh, signal, options={}}) {
       wave = {angle:t, ctrl:ctrl.slice()};
       yield {line: 5, value: 'ctrl[5] ' + ctrl[5].toFixed(4)};
 
-      mj.mj_step(model, data);
+      invoke('mj_step',()=>mj.mj_step(model, data));
       // Rotate the ball's local angular velocity into the world frame.
       // Only its signed vertical component contributes to the counter.
       const v = data.qvel, R = data.xmat, k = R.length - 3;

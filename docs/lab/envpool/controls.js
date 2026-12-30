@@ -1,4 +1,4 @@
-import {START,configs} from './simulation.js?v=gym11';
+import {START,configs} from './simulation.js?v=paths';
 
 // Keep the original #ant and #envpool links. Both routes select the same tab.
 export function sceneMenu(id,search,t,svg){

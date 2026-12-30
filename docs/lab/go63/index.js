@@ -108,6 +108,12 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
           <div class="g-vs">${sides.map(i=>`<div>${stone(i)}<strong data-match="who${i}"></strong><span data-match="where${i}"></span></div>`).join('')}</div>
           ${verify?'<div class="g-compare" data-match="compare"></div>':''}
           <div data-match="summary"></div>
+          <details class="g-execution" data-match="execution" ${new URLSearchParams(location.search).get('calls')==='1'?'open':''} hidden>
+            <summary>${t('Engine calls','引擎调用')} <span data-match="path"></span></summary>
+            <p>${t('The worker records each engine call for this board update. Search returns a move. Play puts it on the board. C++ runs inside WebAssembly.',
+            '这里记录当前更新中浏览器对围棋引擎的每次调用。search 返回候选落点，play 才会落子。C++ 内部计算在 WebAssembly 中完成。')}</p>
+            <ol data-match="calls"></ol>
+          </details>
           <div data-match="candidates"></div>
           <div data-match="process" class="g-process"></div>
         </div>
@@ -271,6 +277,21 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
     if(verify)syncRecord();
     drawDecision();
   }
+  function drawCalls(calls){
+    el('execution').hidden=!calls?.length;
+    if(!calls?.length)return;
+    const entries=calls.map(c=>{
+      const li=document.createElement('li'),fn=document.createElement('code');
+      const arg=c.fn==='reset'?c.seed:c.fn==='play'?point(c.point):'';
+      fn.textContent='player.'+c.fn+'('+arg+')';
+      const result=c.fn==='search'?' → '+point(c.point)+' · '+c.branches+t(' candidates',' 个候选')+' · '+c.fresh+t(' simulations',' 次模拟'):
+        c.fn==='state'?' → '+c.ply+t(' moves',' 手'):'';
+      li.append(fn,result);
+      return li;
+    });
+    el('path').textContent=calls.length>6?calls.length:calls.map(c=>c.fn).join(' → ');
+    el('calls').replaceChildren(...entries);
+  }
   function drawDecision(){
     const r=lastMove;
     const info=el('summary'),table=el('candidates'),log=el('process');
@@ -364,7 +385,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
     el('status').textContent=t('Loading ','载入 ')+label;
     el('size').textContent=weighted?t('One download · ','首次加载 · ')+modelSize:modelLabel;
     sync();
-    worker=new Worker(new URL('./worker.js?v=pachi',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./worker.js?v=paths',import.meta.url),{type:'module'});
     worker.onerror=()=>fail('worker');
     worker.onmessage=async({data:d})=>{
       if(signal.aborted||d.id!=null&&d.id!==serial)return;
@@ -391,6 +412,7 @@ export function mount({panel,tr:t,signal,svg,modes,player,label,watch,verify}){
         if(test&&!d.reply&&s.ply){
           try{test.accept(s,d.decision)}catch{fail('record-sync');return}
         }
+        drawCalls(d.calls);
         if(d.decision)lastMove=d.decision;
         remember();sync();schedule();
       }else if(d.type==='error')fail(d.message);

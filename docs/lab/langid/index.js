@@ -1,4 +1,5 @@
-import {source,model,classify} from './model.js';
+import {nested} from '../calls.js';
+import {source,model,classify} from './model.js?v=paths';
 import {original} from '../upstream.js';
 
 const samples=[
@@ -104,7 +105,7 @@ export async function load({view,zh,signal,restart,sourceChanged,seekTo}){
     });
   }
   const task={lines,guide,dt:2.9,draw,reset(){pin=-1;s={counts:[],hits:[],best:0,max:0,current:-1}},
-    tick(){return classify(rules,editor.value,s)},
+    tick(){return nested('classify',classify(rules,editor.value,s))},
     time(){return Math.max(0,s.current+1)+' / 20'},
     readout(){return [[t('Prediction','预测'),s.text?label(s.best):'—'],[t('Matches','命中'),s.max]]}
   };

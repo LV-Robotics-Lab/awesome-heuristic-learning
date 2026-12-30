@@ -1,4 +1,5 @@
-import {source,lines,bytes} from './engine.js';
+import {tracePanel} from '../trace-panel.js';
+import {source,lines,bytes} from './engine.js?v=paths';
 import {decode,digest,rectangle} from './image.js';
 import {display} from './preview.js';
 import {weights} from './weights.js';
@@ -192,13 +193,16 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       if(!signal.aborted)pre.textContent=t('Could not verify the file. Open model.py above.','文件校验未完成，可从上方直接查看原文件。');
     }finally{reading=false}
   }
+  let execution={seq:0,complete:false,ops:[],visited:[]};
+  const calls=tracePanel($('.im-body'),t,i=>listing[i].firstChild.click());
   function setView(next){
     view=next;
     viewKeys.forEach(b=>{
       const on=b.dataset.mode===next;b.setAttribute('aria-pressed',String(on));
       $('.im-'+b.dataset.mode).hidden=!on;
     });
-    if(next!=='trace')pause();
+    if(next!=='trace'){calls.close();pause()}
+    inspect();
     if(next==='source')original();
   }
   viewKeys.forEach(b=>b.onclick=()=>setView(b.dataset.mode));
@@ -212,7 +216,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     if(!e)return '—';
     switch(e.line){
       case 0:return photo.width+' × '+photo.height+' × 3';
-      case 1:return fmt(bytes)+' B';
+      case 1:return fmt(bytes)+' B'+(e.cached?t(' · reused',' · 已载入'):'' );
       case 2:return 'n = '+e.n;
       case 3:return fmt(e.total)+' '+t('patches','个图块');
       case 4:return 'flip = '+(e.side?'True':'False');
@@ -228,13 +232,15 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   function inspect(){
     const i=selected??at;
     $('.im-line b').textContent=i<0?t('Input','输入'):t('Line '+(i+1),'第 '+(i+1)+' 行');
-    $('.im-line output').textContent=i<0?'RGB':explain(byLine[i]);
+
     $('.im-line p').textContent=details[Math.max(0,i)];
     listing.forEach((div,j)=>{
       div.classList.toggle('on',j===at);
       div.classList.toggle('inspected',j===selected);
     });
-    if(view==='trace'&&i>=0){
+    const visit=calls.paint({trace:execution,line:at,values:byLine.map(explain)},view==='trace',listing,selected??-1);
+    $('.im-line output').textContent=visit?.value??(i<0?'RGB':explain(byLine[i]));
+    if(view==='trace'&&!calls.expanded&&i>=0){
       const box=$('.im-trace'),el=listing[i],a=el.getBoundingClientRect(),b=box.getBoundingClientRect();
       if(a.top<b.top)box.scrollTop-=b.top-a.top+4;
       if(a.bottom>b.bottom)box.scrollTop+=a.bottom-b.bottom+4;
@@ -308,6 +314,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
   }
   function reset(){
     session++;clearTimeout(timer);waiting=false;
+    execution={seq:0,complete:false,ops:[],visited:[]};
     byLine=[];pre=final=null;at=-1;selected=null;problem='';mode='idle';
     rank.options[0].disabled=false;
     rank.options[1].disabled=rank.options[2].disabled=!row;
@@ -358,7 +365,10 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     if(e.final){
       final=e.final;params.ready(final);rank.value='here';ranking();
     }
-    at=e.line;byLine[at]=e;inspect();
+    at=e.line;byLine[at]=e;
+    execution.seq=1;execution.visited[at]=1;execution.complete=!!e.final;
+    execution.ops.push({line:at,value:explain(e),owner:e.owner||'advance',calls:e.calls});
+    inspect();
     if(e.final||mode==='line'&&!e.partial)pause();
     else if(mode!=='idle'){
       const delay=e.partial?0:speed.value==='slow'?770:speed.value==='fast'?0:180;
@@ -375,7 +385,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
     hint.title=String(reason);pause();progress();
   }
   function makeWorker(){
-    const w=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+    const w=new Worker(new URL('./worker.js?v=paths',import.meta.url),{type:'module'});
     w.onmessage=({data:d})=>{
       if(signal.aborted||d.session!==session||w!==worker)return;
       if(d.detail){params.update(d.detail);return}

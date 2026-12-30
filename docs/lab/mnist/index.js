@@ -1,6 +1,7 @@
+import {nested} from '../calls.js';
 import {referenceFile} from '../reference.js';
 import {testSet} from './test-set.js?v=compare';
-import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=voices';
+import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=paths';
 
 const ink = '#f1f2ec', soft = '#b6bcb7', accent = '#ff6538', grid = '#363c39';
 const mono = 'ui-monospace, "SFMono-Regular", Consolas, monospace';
@@ -272,7 +273,7 @@ export async function load({view, zh, signal, restart}) {
     if (advance && !hand) { index = (index + 1) % samples.length; sync(); }
     if (hand && (stroke || !sketch.pixels.some(Boolean))) return true;
     state = {};
-    for (const event of infer(state, programs[variant], current().pixels)) {
+    for (const event of nested('infer',infer(state, programs[variant], current().pixels))) {
       if (stroke) return true;
       active = event.line; mark();
       if (active === api.lines.length - 1) event.hold = .95;

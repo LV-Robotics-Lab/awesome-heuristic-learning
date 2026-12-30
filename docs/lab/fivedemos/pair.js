@@ -1,8 +1,9 @@
+import {invoke,nested} from '../calls.js';
 // Browser implementation of checks.py::paired in five-demos-mujoco.
 // Each condition starts from the same disturbed scene. Only B turns pushes off.
 // Commands recorded inside B exist solely for C. A and B always run the policy.
-import {Table} from './world.js?v=layouts';
-import {episode} from './policy.js?v=layouts';
+import {Table} from './world.js?v=paths';
+import {episode} from './policy.js?v=paths';
 
 export function finish(world,actions){
   try{
@@ -34,15 +35,15 @@ function sampleTape(table,tape){
 export function* replay(table,tape,t=(en)=>en){
   for(const args of tape){
     if(args===null){
-      table.step(2);
+      invoke('table.step',()=>table.step(2));
       yield {line:1,value:t('4 ms · no measurement','4 ms · 不读取观测'),end:true};
-    }else yield* table.move(2,...args);
+    }else yield* nested('move',table.move(2,...args));
   }
   for(let i=0;i<120;i++){
-    table.step(2);
+    invoke('table.step',()=>table.step(2));
     if(i<119)yield {line:3,value:t('Settling…','等待物体静止…')};
   }
-  const result=table.judge();
+  const result=invoke('table.judge',()=>table.judge());
   yield {line:4,value:result.ok?t('Pass','通过'):result.fail[0],end:true,final:true};
 }
 

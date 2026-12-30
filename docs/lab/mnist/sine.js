@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // Frozen Jelly programs from the pinned MNIST bench. The string uses the Jelly code page.
 export function sineLines(key) {
   // Show the exact bytes without reinterpreting the Jelly string as UTF-8.
@@ -83,18 +84,18 @@ export function* sineInference(s, key, pixels) {
   s.input = Uint8Array.from(pixels);
   yield {line: 0, value: '28 × 28 · uint8'};
   if (key.length === 54) {
-    const [dx, dy] = edges(s.input);
+    const [dx, dy] = invoke('edges',()=>edges(s.input));
     s.magnitude = Float64Array.from(dx, (v, i) => Math.hypot(v, dy[i]));
     yield {line: 1, value: '27×26 · 26×27'};
     const transpose = field => Int16Array.from(field, (_, i) => field[i % 28 * 28 + Math.floor(i / 28)]);
-    const down = transpose(dy), along = transpose(dx);
+    const down = invoke('transpose',()=>transpose(dy)), along = invoke('transpose',()=>transpose(dx));
     s.down = down;
     yield {line: 2, value: '27×26 · 26×27'};
-    const fields = products([down, along]);
+    const fields = invoke('products',()=>products([down, along]));
     yield {line: 3, value: 'down² · down·along · along²'};
-    const mode = basis(11);
+    const mode = invoke('basis',()=>basis(11));
     yield {line: 4, value: '5 × 27'};
-    const responses = project(fields, mode, 75);
+    const responses = invoke('project',()=>project(fields, mode, 75));
     yield {line: 5, value: '5 × 5 × 3'};
     s.features = responses.slice(0, 54);
   } else {
@@ -111,14 +112,14 @@ export function* sineInference(s, key, pixels) {
     }
     const shifts = r.map(v => total ? Math.floor(moment * v / total) : 0);
     yield {line: 2, value: Math.min(...shifts) + ' … ' + Math.max(...shifts) + ' px'};
-    s.aligned = shiftRows(s.input, shifts);
+    s.aligned = invoke('shiftRows',()=>shiftRows(s.input, shifts));
     yield {line: 3, value: '28 × 28'};
-    const pair = edges(s.aligned);
+    const pair = invoke('edges',()=>edges(s.aligned));
     s.magnitude = Float64Array.from(pair[0], (v, i) => Math.hypot(v, pair[1][i]));
     yield {line: 4, value: '27×26 · 26×27'};
-    const fields = products(pair);
+    const fields = invoke('products',()=>products(pair));
     yield {line: 5, value: 'dx² · dx·dy · dy²'};
-    s.features = project(fields, basis(10), 64);
+    s.features = invoke('project',()=>project(fields, invoke('basis',()=>basis(10)), 64));
   }
   yield {line: 6, value: 'f[0] ' + s.features[0].toFixed(1)};
   yield {line: 7, value: key.length + ' B · key[0] = ' + key[0]};

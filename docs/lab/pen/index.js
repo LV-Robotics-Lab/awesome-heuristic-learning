@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 import {solver,world} from '../vendor/mj315/index.js?v=dex';
 import {referenceFile} from '../reference.js';
 // Unitree Dex5-S. Model notices in LICENSE.txt. Physics and trace notes in tools/pen.
@@ -167,7 +168,7 @@ export async function load({zh,signal,options,accelerate=true}) {
     const f = model.dof_frictionloss, vel = data.qvel;
     for (let k=0; k<22; k++)
       f[k] = kinetic[k] + span[k] * mj.decay(-((vel[k]/speed)**2));
-    mj.mj_step(model,data);
+    invoke('mj_step',()=>mj.mj_step(model,data));
     const axis = penAxis(data.qpos);
     const [x,y,z] = axis;
     const bottom = data.qpos[24] - half*Math.abs(z) - radius*Math.sqrt(Math.max(0,1-z*z));
@@ -188,12 +189,12 @@ export async function load({zh,signal,options,accelerate=true}) {
       phase = fixed;
       yield {line:0, value:phase+' ticks'};
     } else if (count === 0) {
-      const e = observe(data,drop);
+      const e = invoke('observe',()=>observe(data,drop));
       measurement = e;
       yield {line:0, value:'e[2] = '+e[2].toFixed(4)};
       // Principal complex power, retaining the imaginary component used below.
-      const angle = Math.atan2(e[4],e[3]), magnitude = Math.hypot(e[3],e[4]);
-      const imag = magnitude**1e-6 * Math.sin(angle*1e-6);
+      const angle = invoke('Math.atan2',()=>Math.atan2(e[4],e[3])), magnitude = invoke('Math.hypot',()=>Math.hypot(e[3],e[4]));
+      const imag = magnitude**1e-6 * invoke('Math.sin',()=>Math.sin(angle*1e-6));
       yield {line:1, value:'Im '+imag.toExponential(3)};
       phase = -15278875*imag - 139.94*e[2] + 18.299;
       yield {line:2, value:phase.toFixed(4)+' → '+startTick()};
@@ -212,7 +213,7 @@ export async function load({zh,signal,options,accelerate=true}) {
     const ctrl = data.ctrl;
     for (let k=0; k<22; k++) ctrl[k*2] = .014*u[k];
     yield {line:8-skip, value:'q₀ '+ctrl[0].toFixed(3)+' rad'};
-    for (let n=0; n<stepsPerTick && !result; n++) advance();
+    for (let n=0; n<stepsPerTick && !result; n++) invoke('advance',advance);
     count++;
     if (!result && count >= ticksPerDrop)
       result = touched && turns()>=10 ? tr('Pass','通过') : tr('Fail','未通过');

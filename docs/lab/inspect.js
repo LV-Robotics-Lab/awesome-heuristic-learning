@@ -298,7 +298,7 @@ export function annotations(id,task,t,intro,rows) {
     }
     return {body,read,change};
   });
-  return (state,all,selected)=>{
+  return (state,all,selected,visit)=>{
     for(const render of live)render(state);
     if(all)gauges.forEach(render=>render(state));
     for(let i=0;i<rows.length;i++){
@@ -306,7 +306,9 @@ export function annotations(id,task,t,intro,rows) {
       const {read,body,change}=parts[i];
       if(body.hidden===open)body.hidden=!open;
       if(open){
-        set(read,state.values[i]??t('Not run yet','尚未执行'));
+        const v=state.trace?.visited[i],prior=v&&v!==state.trace.seq;
+        const prefix=prior?t('Last run #','上次执行 #')+v+' · ':'';
+        set(read,prefix+(visit?.line===i?visit.value:state.values[i]??t('Not run yet','尚未执行')));
         change?.(state,all);
       }
     }

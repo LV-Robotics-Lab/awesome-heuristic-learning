@@ -15,15 +15,20 @@ let engine,number=0;
 const jspi=typeof WebAssembly.Suspending==='function'&&typeof WebAssembly.promising==='function';
 const pulse=new Set([89,97,99,100,101,104,106,115,116]);
 
+let sent=0;
+self.entered=path=>history.at(-1)?.[5].push(path);
 self.proposal=json=>emit('proposal',{value:JSON.parse(json)});
 self.execution=(line,name,n,picked)=>{
   if(line===91)number++;
-  const event=[line,name,n,picked,number];
+  const event=[line,name,n,picked,number,[]];
   history.push(event);
   const now=performance.now(),highlight=pulse.has(line)||history.length===1;
   if(highlight || paused || now-latest>=42){
     latest=now;
-    emit('line',{event,at:history.length-1,paused});
+    // Include the previous suspended row again with any calls it made.
+    const start=Math.max(0,sent-1);
+    emit('line',{event,at:history.length-1,paused,start,chunk:history.slice(start)});
+    sent=history.length;
     if(monitor){
       // Suspend the CPython frame at this line until a single step or resume.
       if(paused)return new Promise(done=>{wake=done});
@@ -37,7 +42,7 @@ async function boot(){
   const [runtime,archive,source,manifest]=await Promise.all([
     loadPyodide({indexURL:root,stdout:()=>{},stderr:()=>{}}),
     read('bot-7d63c7f.bin').then(r=>r.arrayBuffer()),
-    read('observe.py').then(r=>r.text()),read('build.json').then(r=>r.json())
+    read('observe.py?v=paths').then(r=>r.text()),read('build.json').then(r=>r.json())
   ]);
   emit('importing');
   if(crypto.subtle){
@@ -68,7 +73,7 @@ self.onmessage=async ({data})=>{
     paused=!!data.paused;
     await (engine??=boot());
     if(!monitor)paused=false;
-    latest=0;number=0;history=[];
+    latest=0;number=0;sent=0;history=[];
     const value=monitor?await ask.callPromising(data.text,true):ask(data.text,false);
     emit('answer',{result:JSON.parse(value),history,monitor});
     busy=false;

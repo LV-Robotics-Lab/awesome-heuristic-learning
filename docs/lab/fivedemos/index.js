@@ -1,8 +1,9 @@
-import {Table,unpack} from './world.js?v=layouts';
-import {episode} from './policy.js?v=layouts';
+import {nested} from '../calls.js';
+import {Table,unpack} from './world.js?v=paths';
+import {episode} from './policy.js?v=paths';
 import {trace,replayTrace} from './trace.js?v=layouts';
 import {edition,layout} from './layout.js?v=layouts';
-import {paired,prepared,replay} from './pair.js?v=layouts';
+import {paired,prepared,replay} from './pair.js?v=paths';
 const root='https://github.com/YasinOlin/five-demos-mujoco/blob/443f7e3352bf3539ed4e2a0c7ee99a70fee92655/';
 const mm=x=>x.toFixed(2)+' mm',degrees=x=>Math.abs(x).toFixed(1)+'°';
 const poses={
@@ -30,7 +31,7 @@ export async function load({mj,zh,signal,options}){
   const {lines,guide}=check?replayTrace(check,t):trace(table,t);
   if(clean)guide.summary=t('Run B uses the same initial positions, with both pushes disabled. Run C follows the commands measured here. ','B 组保持相同初始位置，关闭两次推力。C 组将照着此处实时算出的指令执行。')+guide.summary;
   if(spec.scale===3)guide.summary=t('Stress test. Both noise and sensor bias are tripled. ','压力测试。传感器噪声和固定偏差均放大三倍。')+guide.summary;
-  const actions=()=>check?replay(table,check.tape,t):episode(table,lines.length-1,t);
+  const actions=()=>check?nested('replay',replay(table,check.tape,t)):nested('episode',episode(table,lines.length-1,t));
   const camera=structuredClone(poses[task]||poses.jepa);
   if(task==='cube'){
     const [x,y]=table.xyz('base');
@@ -71,11 +72,6 @@ export async function load({mj,zh,signal,options}){
           return {...s.result,slides:s.slides};
         }finally{s.destroy()}
       });
-    },
-    // One manual step completes the current sensor burst or one wrist command.
-    stepAction(runner){
-      do{runner.step()}while(!runner.done&&!runner.event?.end);
-      if(!runner.done&&runner.event?.final)runner.step();
     }
   };
 }

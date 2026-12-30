@@ -1,5 +1,5 @@
-import {Pair} from './engine.js';
-import {Experiment,readRelease} from './dynamics.js?v=jets';
+import {Pair} from './engine.js?v=paths';
+import {Experiment,readRelease} from './dynamics.js?v=paths';
 
 async function mixing(){
   const r=await fetch(new URL('./mixing.wasm',import.meta.url));

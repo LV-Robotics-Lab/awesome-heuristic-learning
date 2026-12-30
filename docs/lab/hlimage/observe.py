@@ -82,14 +82,29 @@ def observe(code, line):
             if isinstance(frame.get(k), (int, float, np.number)):
                 values[k] = float(frame[k])
         event.append(dict(test=line-distance, values=values))
+    if not swap:
+        event.append(None)
+    event += [code.co_name, []]
     trace.append(event)
     if step:
-        wait = js.on_line(json.dumps(event))
+        wait = js.on_line(json.dumps(event), json.dumps(trace[-2][4] if len(trace) >= 2 else []))
         if wait is not None:
             run_sync(wait)
 
 
+# Collect the actual functions entered from predict, including verification
+# stages whose conditional assignment was skipped. Do not invent a swap.
+def entered(code, offset):
+    parent = sys._getframe(1).f_back
+    if trace and parent and parent.f_code is predict.__code__:
+        trace[-1][4].append('predict › ' + code.co_name)
+
+
 mon.register_callback(tool, mon.events.LINE, observe)
+mon.register_callback(tool, mon.events.PY_START, entered)
+children = {fn.__code__ for key in predict.__code__.co_names
+            if (fn := predict.__globals__.get(key)) is not None
+            and hasattr(fn, '__code__') and fn.__module__.startswith('hlinet')}
 
 
 def run(pixels, interactive):
@@ -99,11 +114,16 @@ def run(pixels, interactive):
     step = interactive
     trace.clear()
     functions = [predict, *stages]
+    for code in children:
+        mon.set_local_events(tool, code, mon.events.PY_START)
     for func in functions:
-        mon.set_local_events(tool, func.__code__, mon.events.LINE)
+        flags = mon.events.LINE | (mon.events.PY_START if func is not predict else 0)
+        mon.set_local_events(tool, func.__code__, flags)
     try:
         result = predict(image, mode='full')
     finally:
+        for code in children:
+            mon.set_local_events(tool, code, 0)
         for func in functions:
             mon.set_local_events(tool, func.__code__, 0)
     before = next(top[0][0] for line, top, *_ in trace if line == 185)

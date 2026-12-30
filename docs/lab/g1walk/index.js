@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // Adapted from Lixin Xu's minimal.py and keyboard adapter. See LICENSE.txt.
 import modelInfo from './model.js';
 import {solver,world} from '../vendor/mj315/index.js?v=revo';
@@ -5,7 +6,8 @@ import {payload} from '../vendor/mj315/payload.js';
 import {verified} from '../upstream.js';
 import {describe} from './notes.js';
 const source='https://github.com/DavidLXu/g1-heuristic-learning/blob/'+modelInfo.commit+'/minimal.py';
-const C=(x,lo,hi)=>Math.min(hi,Math.max(lo,x)),Z=x=>C(x,0,1);
+const C=(x,lo,hi)=>invoke('clip',()=>Math.min(hi,Math.max(lo,x)));
+const Z=x=>invoke('Z',()=>C(x,0,1));
 
 async function math(signal) {
   const hash='7c04d9078430cb51572e9184d1ee488aadfd081b6bbaa9f1d3d405155bb0ebda';
@@ -55,11 +57,11 @@ export async function load({zh,signal,options={}}){
   if(model.nq!==36||model.nv!==35||model.nu!==29||model.opt.timestep!==.002){
     model.delete();throw Error('Expected the G1 29-DoF scene');
   }
-  const fma=arith.mul_add, sin=arith.phase_sin, cos=arith.phase_cos;
+  const fma=(a,b,c)=>invoke('mul_add',()=>arith.mul_add(a,b,c)), sin=arith.phase_sin, cos=arith.phase_cos;
   const raw=modelInfo.raw;
   const key=raw.match(/\[\*b"([^"]+)"\]/)[1];
   const lines=[
-    'V, W = command(d.time)',
+    'V, W = schedule(d.time)',
     'q, x, y, z = d.qpos[3:7]',
     'U = q - 1j*z',
     'x, y, X, Y = (U*r_[2*x+2j*y, d.qvel[:2] @ [U, 1j*U]]).view("d")',
@@ -81,15 +83,15 @@ export async function load({zh,signal,options={}}){
     'd.ctrl = r_[legs.flat, -.2*r_[-o,x,e], c_[.2-.6*h,.2*g,[[0,1.4,0,0,0]]*2].flat]',
     'mj_step(M, d)'
   ];
-  const vals=Array.from(key,ch=>(ch.charCodeAt(0)-35)/64);
+  const decode=bytes=>Array.from(bytes,ch=>(ch.charCodeAt(0)-35)/64);
   const fmt=v=>(Math.abs(v)<.0005?0:v).toFixed(3);
   const show=(...a)=>a.map(fmt).join('  ');
   const keys=new Set();
-  let p,c,w,v,o,X,Y,V,W,manual,walkT,count,fallen;
+  let p,c,w,v,o,X,Y,V,W,manual,walkT,count,fallen,programStart;
   function reset(){
     mj.mj_resetData();
     p=c=w=v=o=X=Y=V=W=walkT=count=0;
-    manual=fallen=false;
+    manual=fallen=false;programStart=lines[0];
     keys.clear();
   }
   function drive(active){
@@ -99,8 +101,9 @@ export async function load({zh,signal,options={}}){
   function* tick(){
     if(w>.95&&v>.2)walkT+=.002;
     else if(v<=.05)walkT=0;
-    [V,W]=manual?keysToVW(keys,data.time,X,v,w,walkT):schedule(data.time);
-    yield {line:0,value:'V '+fmt(V)+'   W '+fmt(W)};
+    programStart=manual?'V, W = keysToVW(keys, d.time, X, v, w, walkT)':'V, W = schedule(d.time)';
+    [V,W]=manual?invoke('keysToVW',()=>keysToVW(keys,data.time,X,v,w,walkT)):invoke('schedule',()=>schedule(data.time));
+    yield {line:0,value:(manual?([...keys].join('+')||'∅')+'  ':'')+'V '+fmt(V)+'   W '+fmt(W)};
     const pos=data.qpos,vel=data.qvel;
     const qw=pos[3],qx=pos[4],qy=pos[5],z=pos[6];
     yield {line:1,value:show(qw,qx,qy,z)};
@@ -112,7 +115,7 @@ export async function load({zh,signal,options={}}){
     const x=fma(ur,2*qx,-ui*(2*qy)),y=fma(ur,2*qy,ui*(2*qx));
     X=fma(ur,re,-ui*im);Y=fma(ur,im,ui*re);
     yield {line:3,value:show(x,y,X,Y)};
-    const [a,B,u,A,m,f,j,n,Q,l,K,G]=vals;
+    const [a,B,u,A,m,f,j,n,Q,l,K,G]=invoke('decode',()=>decode(key));
     yield {line:4,value:'a '+fmt(a)+'   B '+fmt(B)+'   …   G '+fmt(G)};
     const b=Z(-7*v),s=Z(5*Math.abs(o)-9*Math.abs(v)),k=Z(Math.max(v,X)-.5);
     yield {line:5,value:show(b,s,k)};
@@ -132,11 +135,11 @@ export async function load({zh,signal,options={}}){
     yield {line:12,value:show(N,O,e,q)};
     const D=K*k+.3*s+.1*b-l,g=[1,-1];
     yield {line:13,value:'D '+fmt(D)};
-    const sp=sin(p),S=g.map(direction=>Z((direction*sp+D)/(1+D))),T=S.map(r=>1-r);
+    const sp=invoke('phase_sin',()=>sin(p)),S=g.map(direction=>Z((direction*sp+D)/(1+D))),T=S.map(r=>1-r);
     yield {line:14,value:'S  '+show(...S)};
-    const cp=cos(p),P=g.map((d,i)=>Z(v-.5)*Z(d*cp)*T[i]),I=S.map(r=>w*(n+Q*k+.2*s)*r);
+    const cp=invoke('phase_cos',()=>cos(p)),P=g.map((d,i)=>Z(v-.5)*Z(d*cp)*T[i]),I=S.map(r=>w*(n+Q*k+.2*s)*r);
     yield {line:15,value:'I  '+show(...I)};
-    const cp8=cos(p+.8),h=g.map(d=>w*v*(j-.04*v)*d*cp8);
+    const cp8=invoke('phase_cos',()=>cos(p+.8)),h=g.map(d=>w*v*(j-.04*v)*d*cp8);
     yield {line:16,value:show(...h)};
     const R=g.map((d,i)=>.02*d*c+w*S[i]*(.2*Y-x)-.1*T[i]*x),F=T.map(t=>.2*t*e);
     yield {line:17,value:'R  '+show(...R)};
@@ -147,11 +150,11 @@ export async function load({zh,signal,options={}}){
       .12*w*o*(1+s)*(S[i]-.85*T[i]),q+I[i]-.5*P[i],
       -N*q-(G-.3*s)*I[i]+.1*(P[i]+brake)+F[i],-.7*R[i]);
     yield {line:18,value:(zh?'膝关节  ':'Knees  ')+show(legs[3],legs[9])};
-    data.ctrl.set(legs);
-    data.ctrl.set([.2*o,-.2*x,-.2*e],12);
-    for(let i=0;i<2;i++)data.ctrl.set([.2-.6*h[i],.2*g[i],0,1.4,0,0,0],15+7*i);
+    invoke('ctrl.set',()=>data.ctrl.set(legs));
+    invoke('ctrl.set',()=>data.ctrl.set([.2*o,-.2*x,-.2*e],12));
+    for(let i=0;i<2;i++)invoke('ctrl.set',()=>data.ctrl.set([.2-.6*h[i],.2*g[i],0,1.4,0,0,0],15+7*i));
     yield {line:19,value:'29 · '+show(data.ctrl[0],data.ctrl[1])+' …'};
-    mj.mj_step();
+    invoke('mj_step',()=>mj.mj_step());
     if(mj.warning())throw Error('G1 physics warning');
     count++;fallen=data.qpos[2]<.45;
     if(options.debug)options.debug([V,W,x,y,X,Y,b,s,k,L,o,v,E,c,w,p,N,O,e,q,D]);
@@ -161,7 +164,7 @@ export async function load({zh,signal,options={}}){
   function readout(){
     return [[zh?'前进速度':'Forward',fmt(X)+' m/s'],[zh?'骨盆高度':'Hip height',fmt(data.qpos[2])+' m']];
   }
-  function detail(){return {drive:{manual,V,W,v,o,fallen,phase:p,hip:data.qpos[2]}}}
+  function detail(){return {programStart,drive:{manual,V,W,v,o,fallen,phase:p,hip:data.qpos[2]}}}
   const camera={target:[0,0,.68],eye:[1.72,-2.22,1.49],fit:.76,fov:36,follow:true,scene:'g1walk'};
   reset();
   return {mj,model,data,source,lines,raw,readout,tick,reset,drive,detail,camera,guide:describe(zh)};

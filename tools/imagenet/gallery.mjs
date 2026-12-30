@@ -62,7 +62,8 @@ try{
   assert.equal(await ranks('v62'),(await page.evaluate(async()=>(
     await (await fetch('lab/imagenet/examples.json')).json()).photos[10].v62)).join(' '));
   assert.deepEqual(await q('.image-picker option').evaluateAll(oo=>oo.map(o=>o.value)),['cifar100','imagenet','hlimage']);
-  assert.equal(await page.locator('.lab-tabs a').count(),13);
+  assert.equal(await page.locator('.lab-tabs a').count(),14);
+  assert.equal(await page.locator('.lab-tabs a[aria-current]').getAttribute('href'),'#cifar100');
   const canvas=()=>q('canvas').evaluate(el=>el.toDataURL());
   const original=await canvas();
   await q('.step').click();
@@ -73,6 +74,13 @@ try{
   await until('.runstate','Paused');
   console.log('Weights ready');
   await run(false);
+  await q('.exec-button').click();
+  const operations=await q('.exec-list li code').allTextContents();
+  assert.equal(operations.filter(c=>c.includes('e.scale')).length,9);
+  assert.equal(operations.filter(c=>c.includes('e.score')).length,20);
+  assert(operations.filter(c=>c.includes('e.assign')).length>=18);
+  assert(operations.at(-1).includes('e.final'));
+  await q('.exec-button').click();
   assert.equal(await ranks('before'),out[10][1]);
   assert.equal(await ranks('here'),out[10][2]);
   assert.equal(await q('li.hit').count(),1);

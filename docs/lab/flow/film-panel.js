@@ -1,4 +1,4 @@
-import {filmLines,first,spacing,starts} from './film.js';
+import {filmLines,first,spacing,starts} from './film.js?v=paths';
 
 const names=['off','instant'];
 const ids=[1,2,3,4,5];

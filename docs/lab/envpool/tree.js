@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // Staged two-step tree search in HalfCheetah. The rollout world is private.
 // No action, score or trajectory is read from the original evaluations.
 import {bestEight} from './rank.js';
@@ -97,24 +98,24 @@ export function tree(d,starts,rng,scratch,inspect) {
   function* tick() {
     const raw=step>=300&&step<900?fast:slow;
     yield {line:0,value:(step+1)+' / 1000 · '+(raw===fast?'1.18':'1.15')+'×'};
-    const {next,targets}=oscillator(raw,phase,d.math,scratch.math.fma);
-    const base=baseline(d.qpos,targets[0],false);
+    const {next,targets}=invoke('oscillator',()=>oscillator(raw,phase,d.math,scratch.math.fma));
+    const base=invoke('baseline',()=>baseline(d.qpos,targets[0],false));
     yield {line:1,value:vector(base)};
-    const choices=proposals(base,normal);
+    const choices=invoke('proposals',()=>proposals(base,normal));
     yield {line:2,value:choices.length.toString()};
-    const state=observed(d);
+    const state=invoke('observed',()=>observed(d));
     // Clipping may produce identical actions. Reuse their rollout, retaining
     // every index and its multiplicity in the original eight-way selection.
     const unique=new Map();
     const candidates=choices.map((u,i)=>{
       const key=u.join();
-      if(!unique.has(key))unique.set(key,simulateOne(state,u,targets,0));
+      if(!unique.has(key))unique.set(key,invoke('simulateOne',()=>simulateOne(state,u,targets,0)));
       return {i,u,result:unique.get(key)};
     });
-    const top=bestEight(candidates.map(c=>c.result.value)).map(i=>candidates[i]);
+    const top=invoke('bestEight',()=>bestEight(candidates.map(c=>c.result.value))).map(i=>candidates[i]);
     yield {line:3,value:top[7].result.value.toFixed(5)};
     yield {line:4,value:top.map(x=>x.i).join(', ')};
-    const children=top.map(({result:{first}})=>proposals(baseline(first.state.pos,targets[1],true)));
+    const children=top.map(({result:{first}})=>invoke('proposals',()=>proposals(invoke('baseline',()=>baseline(first.state.pos,targets[1],true)))));
     yield {line:5,value:children.length+' × '+children[0].length};
     let winner,which,best=-Infinity;
     const branches=new Map(),values=[];
@@ -124,7 +125,7 @@ export function tree(d,starts,rng,scratch,inspect) {
         const seen=new Map();
         branches.set(first,children[i].map(u=>{
           const key=u.join();
-          if(!seen.has(key))seen.set(key,first.reward+simulateOne(first.state,u,targets,1).value);
+          if(!seen.has(key))seen.set(key,first.reward+invoke('simulateOne',()=>simulateOne(first.state,u,targets,1)).value);
           return seen.get(key);
         }));
       }
@@ -139,7 +140,7 @@ export function tree(d,starts,rng,scratch,inspect) {
     const u=winner.u.map(fround);
     yield {line:7,value:vector(u)};
     const previous=d.qpos[0];
-    d.ctrl.set(u);d.step(5);d.post();
+    invoke('d.ctrl.set',()=>d.ctrl.set(u));invoke('d.step',()=>d.step(5));invoke('d.post',()=>d.post());
     phase=next;step++;
     const velocity=(d.qpos[0]-previous)/.05;
     yield {line:8,value:velocity.toFixed(4)+' m/s'};

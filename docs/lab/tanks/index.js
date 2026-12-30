@@ -1,5 +1,6 @@
+import {nested} from '../calls.js';
 import {referenceFile} from '../reference.js';
-import {parseNotebook, start, step, rmse, linesFor, revision, source} from './engine.js?v=rk4';
+import {parseNotebook, fromProgram, step, rmse, linesFor, revision, source} from './engine.js?v=paths';
 import {uVal, yVal} from './measurements.js';
 import {apparatus} from './apparatus.js';
 
@@ -35,7 +36,7 @@ export async function load({view,zh,signal,seekTo}){
   const q=s=>root.querySelector(s);
   const viewport=q('.tank-model'),slider=q('input'),zoom=q('.tank-zoom');
   const values=Array.from(root.querySelectorAll('output')),machine=apparatus(viewport);
-  let state=start(P),focus=false,dirty=true,last='';
+  let state=fromProgram(model.encoded),focus=false,dirty=true,last='';
   const position=()=>Math.max(begin,state.predicted.length-1);
   function draw(){
     const i=position(),predicted=state.predicted[i];
@@ -53,14 +54,14 @@ export async function load({view,zh,signal,seekTo}){
   }
   function seek(k,finish=false){
     if(!Number.isInteger(k)||k<begin||k>end)return;
-    state=start(P);dirty=true;
+    state=fromProgram(model.encoded);dirty=true;
     // Seeking always reintegrates. A held-out reading never corrects x.
     seekTo(()=>!finish&&state.predicted.length>k);
   }
   slider.oninput=()=>seek(Number(slider.value));
   q('.tank-finish').onclick=()=>seek(end,true);
   q('.tank-worst').onclick=()=>{
-    const ref=start(P);
+    const ref=fromProgram(model.encoded);
     let worst=begin,largest=0;
     for(let i=begin;i<=end;i++){
       for(const event of step(ref)){}
@@ -81,8 +82,8 @@ export async function load({view,zh,signal,seekTo}){
   return {
     raw,lines:linesFor(model),source,P,dt:.04,draw,seek,
     get readoutX(){return state.readoutX},
-    *tick(){return yield* step(state)},
-    reset(){state=start(P);dirty=true},
+    *tick(){return yield* nested('step',step(state))},
+    reset(){state=fromProgram(model.encoded);dirty=true},
     time:()=>position()*4+' s',
     readout:()=>[
       [tr('Sample','样点'),String(position())],

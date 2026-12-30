@@ -1,3 +1,4 @@
+import {invoke,nested} from '../calls.js';
 import {code} from './dot.js';
 import {uVal, yVal} from './measurements.js';
 
@@ -21,10 +22,15 @@ export async function parseNotebook(text) {
     throw new Error('Unexpected tank notebook');
   const raw = JSON.parse(text).cells[1].source.join('');
   const encoded = raw.match(/weights = b64decode\(([^)]+)\)/)[1].replace(/["\s]/g, '');
-  const packed = atob(encoded);
+  // This copy is for the static coefficient table. The live model also
+  // unpacks its own weights when a new rollout starts.
+  return {raw, encoded, P: unpack(atob(encoded))};
+}
+
+function unpack(packed) {
   if (packed.length !== 80) throw new Error('Expected 40 float16 weights');
   const P = Array.from({length: 40}, (_, i) => half(packed.charCodeAt(i * 2) | packed.charCodeAt(i * 2 + 1) << 8));
-  return {raw, encoded, P};
+  return P;
 }
 
 // Mirror the accumulation order in NumPy 2.2.6 on arm64. A row times
@@ -54,17 +60,25 @@ function add(x, dx, factor = 1) {
 }
 
 export function start(P) {
+  return {P, x: initial(P), k: 50, predicted: [], inputs: [], squared: []};
+}
+
+export function fromProgram(encoded) {
+  return {encoded, k: 50, predicted: [], inputs: [], squared: []};
+}
+
+function initial(P) {
   // Samples 34 and 49 are within the initial observation window.
   const init = [uVal[49], yVal[49], uVal[34], yVal[34], 1];
-  return {P, x: pair(init, P, 0), k: 50, predicted: [], inputs: [], squared: []};
+  return invoke('pair',()=>pair(init, P, 0));
 }
 
 function* rate(z, u, P, stage) {
   const v = [...z, u, 1];
   yield {line: 4, value: stage+' · '+fmt(v)};
-  const relu = [22, 26, 30].map(offset => activation(v, P, offset));
+  const relu = [22, 26, 30].map(offset => invoke('activation',()=>activation(v, P, offset)));
   yield {line: 5, value: stage+' · '+fmt(relu)};
-  const change = add(pair(v, P, 14), pair(relu, P, 34));
+  const change = add(invoke('pair',()=>pair(v, P, 14)), invoke('pair',()=>pair(relu, P, 34)));
   yield {line: 6, value: stage+' · '+fmt(change)};
   return change;
 }
@@ -92,15 +106,19 @@ const fmt = x => x.map(v => v.toFixed(4)).join(', ');
 // The notebook treats one sample (4 physical seconds) as one RK4 step.
 // The output is read before advancing. Measured y after 49 is only for scoring.
 export function* step(s, input = uVal[s.k]) {
-  const {x, P, k} = s;
+  const {k} = s;
   if (k >= uVal.length) return true;
-  // The verified notebook and initial state are prepared once, before the loop.
-  if (k === 50) {
-    yield {line: 0, value: (P.length * 2)+' B'};
-    yield {line: 1, value: (P.length / 2)+' × 2 · float16 → float'};
-    yield {line: 2, value: fmt(x)};
+  if (k === 50 && s.encoded) {
+    const packed = invoke('atob',()=>atob(s.encoded));
+    yield {line: 0, value: packed.length+' B'};
+    s.P = invoke('unpack',()=>unpack(packed));
+    yield {line: 1, value: (s.P.length / 2)+' × 2 · float16 → float'};
+    s.x = invoke('initial',()=>initial(s.P));
+    yield {line: 2, value: fmt(s.x)};
+    s.F = rate;
     yield {line: 3, value: 'F(z, u) → Δx'};
   }
+  const {x, P, F=rate} = s;
   s.inputs[k] = input;
   yield {line: 7, value: input.toFixed(4) + ' V'};
   const y = x[0]*P[10] + x[1]*P[11] + P[12];
@@ -108,13 +126,13 @@ export function* step(s, input = uVal[s.k]) {
   s.predicted[k] = y;
   s.squared.push((y - yVal[k]) ** 2);
   yield {line: 8, value: y.toFixed(4) + ' V'};
-  const a = yield* rate(x, input, P, 'a');
+  const a = yield* nested('rate(a)',F(x, input, P, 'a'));
   yield {line: 9, value: fmt(a), slope: a};
-  const b = yield* rate(add(x, a, 0.5), input, P, 'b');
+  const b = yield* nested('rate(b)',F(invoke('add',()=>add(x, a, 0.5)), input, P, 'b'));
   yield {line: 10, value: fmt(b), slope: b};
-  const c = yield* rate(add(x, b, 0.5), input, P, 'c');
+  const c = yield* nested('rate(c)',F(invoke('add',()=>add(x, b, 0.5)), input, P, 'c'));
   yield {line: 11, value: fmt(c), slope: c};
-  const d = yield* rate(add(x, c), input, P, 'd');
+  const d = yield* nested('rate(d)',F(invoke('add',()=>add(x, c)), input, P, 'd'));
   yield {line: 12, value: fmt(d), slope: d};
   s.x = x.map((xi, j) => xi + (a[j]+2*(b[j]+c[j])+d[j])/6);
   yield {line: 13, value: fmt(s.x)};

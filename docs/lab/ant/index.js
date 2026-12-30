@@ -1,7 +1,7 @@
 // Copyright 2021 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Adapted for browser execution from Jiayi Weng's rhythmic Ant controller.
-import {rhythm} from './rhythm.js';
-import {runAnt} from './experiment.js?v=joint';
+import {rhythm} from './rhythm.js?v=paths';
+import {runAnt} from './experiment.js?v=paths';
 import {engine} from '../vendor/mj36/index.js?v=joint';
 
 export async function load({mj, zh, signal, options}) {

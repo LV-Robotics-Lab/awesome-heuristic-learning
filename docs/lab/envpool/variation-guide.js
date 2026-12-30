@@ -1,5 +1,5 @@
 // Reader-facing trace. The original NumPy code is available beside it.
-import {describe} from './cheetah.js?v=tree';
+import {describe} from './cheetah.js?v=paths';
 
 export function guide(key,t){
   if(key==='stride'){

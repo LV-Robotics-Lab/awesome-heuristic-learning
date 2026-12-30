@@ -1,3 +1,4 @@
+import {invoke,nested} from '../calls.js';
 import {mt19937} from '../envpool/start.js?v=words';
 
 // The two random inputs are independent. reset() uses Python's randint(0,400)
@@ -173,19 +174,21 @@ export function* filmTrace(pair,rule){
   for(let t=0;t<400;t++){
     pair.t=t;
     yield {line:2,key:'t',value:t};
-    for(const e of jets.lines(env.observe())){
+    for(const e of nested('Jets.lines',jets.lines(invoke('env.observe',()=>env.observe())))){
       yield {...e,key:['','q','m','r','c','e','s','history','past','v','a','u'][e.line],line:e.line+2};
     }
-    env.command(jets.u);
-    ref.command(other.act(ref.observe()));
+    invoke('env.command',()=>env.command(jets.u));
+    const refObs=invoke('ref.observe',()=>ref.observe());
+    const refAction=invoke('other.act',()=>other.act(refObs));
+    invoke('ref.command',()=>ref.command(refAction));
     for(let j=0;j<50;j++){
-      env.substep(j);
-      ref.substep(j);
+      invoke('env.substep',()=>env.substep(j));
+      invoke('ref.substep',()=>ref.substep(j));
       pair.updates++;
       if(j%10===9&&j!==49)yield {line:14,progress:j+1,of:50};
     }
-    env.finish();
-    ref.finish();
+    invoke('env.finish',()=>env.finish());
+    invoke('ref.finish',()=>ref.finish());
     yield {line:14,key:'reward',value:env.reward,end:t===399};
   }
 }

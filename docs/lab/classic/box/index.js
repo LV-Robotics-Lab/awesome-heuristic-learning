@@ -3,7 +3,7 @@ import {loadBox,simulateBox} from './physics.js';
 import {trials} from './parameters.js';
 export {boxProgram,boxOptions} from './program.js';
 export {boxStudio} from './stage.js';
-export {tickBox} from './policy.js';
+export {tickBox} from './policy.js?v=paths';
 
 export const isBox=k=>k==='lunar'||k==='walker';
 export const lineFor=(k,id)=>trials[k][id].line;

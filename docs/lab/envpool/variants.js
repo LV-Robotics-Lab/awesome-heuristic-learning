@@ -1,9 +1,10 @@
+import {invoke,nested} from '../calls.js';
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // EnvPool supplies the original scene, initial state and NumPy program.
 // The browser generates the entire episode from the selected reset seed.
 import {START,initialize} from './start.js';
 import {hopper,walker} from './legs.js';
-import {gallop} from './cheetah.js?v=gym11';
+import {gallop} from './cheetah.js?v=paths';
 import {trot,pusher,points} from './articulated.js';
 const controllers={hopper,walker,stride:gallop,trot,pusher};
 const {abs,min,max,fround}=Math;
@@ -49,11 +50,11 @@ export function create(key,mj){
   }
   function* tick(){
     if(over)return true;
-    const cmd=yield* control(d,moves,math);
-    d.ctrl.set(cmd);
+    const cmd=yield* nested(control.name,control(d,moves,math));
+    invoke('d.ctrl.set',()=>d.ctrl.set(cmd));
     yield {line:7,value:show(cmd)};
     const x=ant?d.xpos[3]:q[0];
-    for(let k=0;k<step;k++)mj.mj_step();
+    for(let k=0;k<step;k++)invoke('mj.mj_step',()=>mj.mj_step());
     mj.mj_rnePostConstraint();
     const speed=((ant?d.xpos[3]:q[0])-x)/dt;
     yield {line:8,value:arm?distance(3,6).toFixed(5)+' m':speed.toFixed(6)+' m/s'};

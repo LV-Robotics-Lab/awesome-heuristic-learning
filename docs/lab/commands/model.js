@@ -1,3 +1,4 @@
+import {invoke} from '../calls.js';
 // Speech Commands 0.01, 562-byte classifier by LotusDecoder. Independent
 // numerical implementation. The 183 unsigned bytes come from the cited post.
 import {inputs} from './inputs.js?v=list';
@@ -68,7 +69,7 @@ export function* classify(samples,s){
   yield {line:1,value:'min '+min.toFixed(4)+'   max '+max.toFixed(4)};
   if(min<max){
     yield {line:2,value:'50 × 320'};
-    const a=s.bands=spectrum(x);
+    const a=s.bands=invoke('spectrum',()=>spectrum(x));
     yield {line:3,value:'50 × 18 · '+a[0].toFixed(4)};
     const e=s.energy=new Float64Array(50);
     let total=0;
@@ -90,11 +91,11 @@ export function* classify(samples,s){
       }
     }
     yield {line:5,value:'10 × 18 · '+h[0].toFixed(4)};
-    center(h);
+    invoke('center',()=>center(h));
     const f=s.features=[...h,6,peak,9/peak];
     yield {line:6,value:f.length+' · '+f[0].toFixed(4)};
     yield {line:7,value:bytes.length+' B'};
-    const W=Array.from({length:12},(_,i)=>Float64Array.from(bytes,b=>pow(b,i+11)));
+    const W=Array.from({length:12},(_,i)=>Float64Array.from(bytes,b=>invoke('pow',()=>pow(b,i+11))));
     yield {line:8,value:'12 × 183 · '+W[0][0].toExponential(5)};
     s.scores=W.map(row=>row.reduce((sum,w,i)=>sum+w*f[i],0));
     yield {line:9,value:'max '+Math.max(...s.scores).toExponential(5)};

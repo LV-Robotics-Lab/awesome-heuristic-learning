@@ -1,5 +1,6 @@
+import {nested} from '../calls.js';
 import {referenceFile} from '../reference.js';
-import {limit,lines,start,step,vertex,pass,komi} from './engine.js?v=full';
+import {limit,lines,start,step,vertex,pass,komi} from './engine.js?v=paths';
 
 const source='https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/go/6.2/start/solution.h';
 const css=`
@@ -186,7 +187,7 @@ export async function load({view,zh,signal,restart,seekTo}) {
       reset();
       seekTo(()=>s.moves.length===move&&s.passes!==2);
     },
-    *tick(){return yield* step(s)},
+    *tick(){return yield* nested('step',step(s))},
     readout:()=>{
       if(s.result){
         const {black,white,margin}=s.result;

@@ -1,3 +1,5 @@
+import {CycleLog} from './cycle.js';
+import {invoke} from '../calls.js';
 // The worker calls each solver with the clock only. Field reads are for display
 // and scoring only. A run is one independent instance of mixing-v0.
 const cells=102*102;
@@ -17,10 +19,10 @@ export class Basin {
     return k;
   }
   solve(n){
-    if(!this.env.run(this.action,n))throw Error('Pressure solver did not converge');
+    if(!invoke('this.env.run',()=>this.env.run(this.action,n)))throw Error('Pressure solver did not converge');
   }
   score(){
-    const r=this.env.reward();
+    const r=invoke('this.env.reward',()=>this.env.reward());
     this.total+=r;
     this.rewards.push(r);
     return r;
@@ -51,6 +53,7 @@ export class Pair {
     this.other=new Basin(module,other);
     this.both=[this.paper,this.other];
     this.trace=this.episode();
+    this.log=new CycleLog('episode');
     this.done=false;
     this.updates=0;
     this.t=0;
@@ -67,24 +70,25 @@ export class Pair {
       yield {line:3,value:t};
       const k=Math.floor(t/this.paper.hold)%2;
       yield {line:4,value:k};
-      for(const basin of this.both)basin.choose(t);
+      for(const basin of this.both)invoke('basin.choose',()=>basin.choose(t));
       yield {line:5,value:this.paper.action};
       // One env.step holds the same action for 250 solver updates. Yield
       // between blocks for smooth live frames without changing the inputs.
       for(let batch=0;batch<25;batch++){
-        for(const basin of this.both)basin.solve(10);
+        for(const basin of this.both)invoke('basin.solve',()=>basin.solve(10));
         this.updates+=10;
-        yield {line:6,value:batch===24?this.paper.env.reward():null,progress:(batch+1)*10};
+        yield {line:6,value:batch===24?invoke('paper.env.reward',()=>this.paper.env.reward()):null,progress:(batch+1)*10};
       }
-      for(const basin of this.both)basin.score();
+      for(const basin of this.both)invoke('basin.score',()=>basin.score());
       yield {line:7,value:this.paper.total};
     }
   }
   next(){
     if(this.done)return;
-    const item=this.trace.next();
+    const item=this.log.next(this.trace);
     if(item.done){this.done=true;return}
     this.event=item.value;
+    this.log.record(this.event,this.t,this.event.line===7);
     // Fast-forward can cross several lines in one paint. Keep every last
     // assignment so inspection works even for lines between two frames.
     this.values[this.event.line]=this.event;
@@ -106,7 +110,7 @@ export class Pair {
     }
   }
   snapshot(){
-    return {t:this.t,values:this.values,event:this.event,done:this.done,updates:this.updates,
+    return {execution:this.log.packet,t:this.t,values:this.values,event:this.event,done:this.done,updates:this.updates,
       completed:this.paper.rewards.length,fields:this.both.map(b=>b.snapshot())};
   }
 }

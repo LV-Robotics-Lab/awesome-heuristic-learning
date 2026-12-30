@@ -1,4 +1,5 @@
-import {sineInference, sineLines} from './sine.js?v=voices';
+import {invoke,nested} from '../calls.js';
+import {sineInference, sineLines} from './sine.js?v=paths';
 
 // NumPy semantics for the 154 and 147 byte programs. The remote file is data,
 // never a script. Only the packed weights are used for inference.
@@ -50,8 +51,8 @@ function derivative(x, stride) {
 function secondOrder(first) {
   const [row, col] = first;
   const across = Float64Array.from(row, (value, i) => col[i] - value);
-  return [across, across, derivative(row, 28), derivative(col, 28),
-    derivative(row, 1), derivative(col, 1)];
+  return [across, across, invoke('derivative',()=>derivative(row, 28)), invoke('derivative',()=>derivative(col, 28)),
+    invoke('derivative',()=>derivative(row, 1)), invoke('derivative',()=>derivative(col, 1))];
 }
 
 // Only four columns and three rows of the inverse transform can contribute.
@@ -132,23 +133,23 @@ export function linesFor(program) {
 // Yield at operation boundaries. Components exposed to the view are the
 // intermediate arrays of this invocation and are never read from a prediction table.
 export function* infer(state, program, pixels) {
-  if (program.size <= 130) return yield* sineInference(state, program.key, pixels);
+  if (program.size <= 130) return yield* nested('sineInference',sineInference(state, program.key, pixels));
   state.input = Uint8Array.from(pixels);
   yield {line: 0, value: '28 × 28 · uint8'};
-  state.d1 = [derivative(state.input, 28), derivative(state.input, 1)];
+  state.d1 = [invoke('derivative',()=>derivative(state.input, 28)), invoke('derivative',()=>derivative(state.input, 1))];
   yield {line: 1, value: '2 × 28 × 28'};
-  state.d2 = secondOrder(state.d1);
+  state.d2 = invoke('secondOrder',()=>secondOrder(state.d1));
   yield {line: 2, value: '3 × 2 × 28 × 28'};
   state.z = state.d2.map(d => d.map((v, i) => v * state.input[i]));
   yield {line: 3, value: 'max ' + Math.max(...state.z.map(field => Math.max(...field))).toFixed(1)};
-  const patch = inversePatch(state.z);
+  const patch = invoke('inversePatch',()=>inversePatch(state.z));
   state.patch = patch;
   yield {line: 4, value: '54 × 28 × 2 × 3'};
   state.features = patch.slice(0, program.key.length);
   yield {line: 5, value: 'f[0] ' + state.features[0].toFixed(2)};
   const key = program.key;
   yield {line: 6, value: key.length + ' B · key[0] = ' + key[0]};
-  state.w = powers(key);
+  state.w = invoke('powers',()=>powers(key));
   yield {line: 7, value: '10 × ' + program.key.length + ' · int64'};
   state.scores = state.w.map(row => row.reduce((s, v, i) => s + v * state.features[i], 0));
   yield {line: 8, value: 'min ' + Math.min(...state.scores).toExponential(3)};

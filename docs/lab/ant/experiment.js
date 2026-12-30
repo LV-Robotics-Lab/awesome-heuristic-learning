@@ -1,7 +1,8 @@
+import {invoke,nested} from '../calls.js';
 // Default adaptive planner and the early rhythmic gait share identical resets,
 // dynamics, rewards, camera and termination conditions. Only the policy changes.
 import {starts} from './starts.js';
-import {makePlanner,observe,step} from './mpc.js?v=joint';
+import {makePlanner,observe,step} from './mpc.js?v=paths';
 
 const lines=[
   'obs = read_ant(d)',
@@ -34,8 +35,8 @@ function explain(t){
         '前进速度改变支撑期比例，身体朝向和角速度修正关节目标。这里以第一个电机为例显示数值。'),
       t('Try the previous plan with one step removed. At the first step its 10 × 8 corrections are all zero. Each candidate costs 50 MuJoCo steps.',
         '先试上一轮留下的计划。首次规划时，10 × 8 个修正值全为零。每个候选都要推进 50 个 MuJoCo 物理步。'),
-      t('Keep the warm start and test 95 more plans. The next three lines show the final trial and the winner of the entire search.',
-        '保留初始方案，再试 95 个新方案。下面三行分别显示最后一次试走的信息和整个搜索的最优结果。'),
+      t('Keep the warm start and test 95 more plans. The next three lines run once per trial. A check mark means the new plan won.',
+        '保留初始方案，再试 95 个新方案。每个方案都执行下面三行。对勾表示这次试走更新了最优方案。'),
       t('Perturb the best plan so far with NumPy seed 12, clip each correction to ±0.12016 and smooth adjacent steps in a 60/40 mix.',
         '用 NumPy 种子 12 依次扰动当前最优计划。每项限制在约 ±0.12016，再把相邻两步按 60% 和 40% 混合。'),
       t('Score speed, height and stability over ten decisions. Penalize excessive effort, tilted posture and large final joint speeds.',
@@ -69,25 +70,27 @@ export function runAnt({mj,model,data,zh,dt,options,early}){
   function* tick(){
     let action;
     if(mpc){
-      const obs=observe(data);
+      const obs=invoke('observe',()=>observe(data));
       yield {line:0,value:'z = '+obs[0].toFixed(4)+' m'};
-      controller.begin(obs);
+      invoke('controller.begin',()=>controller.begin(obs));
       yield {line:1,value:'base[0] = '+controller.base[0].toFixed(4)};
-      const initial=controller.warmStart();
+      const initial=invoke('controller.warmStart',()=>controller.warmStart());
       yield {line:2,value:initial.toFixed(4)};
-      controller.improve(94);
-      yield {line:3,value:'95 / 95'};
-      const delta=controller.perturb();
-      yield {line:4,value:'Δ[0, 0] = '+delta.toFixed(5)};
-      yield {line:5,value:'#95  '+controller.evaluate(95).toFixed(4)};
-      winner=controller.select(95);
-      yield {line:6,value:'#'+winner+'  '+controller.score[winner].toFixed(4)};
-      controller.shift();
+      for(let trial=1;trial<=95;trial++){
+        yield {line:3,value:trial+' / 95'};
+        const delta=invoke('controller.perturb',()=>controller.perturb());
+        yield {line:4,value:'Δ[0, 0] = '+delta.toFixed(5)};
+        const score=invoke('controller.evaluate',()=>controller.evaluate(trial));
+        yield {line:5,value:'#'+trial+'  '+score.toFixed(4)};
+        winner=invoke('controller.select',()=>controller.select(trial));
+        yield {line:6,value:(winner===trial?'✓ ':'')+'#'+winner+'  '+controller.score[winner].toFixed(4)};
+      }
+      invoke('controller.shift',()=>controller.shift());
       yield {line:7,value:controller.phase.toFixed(4)+' rad'};
-      action=controller.act();
+      action=invoke('controller.act',()=>controller.act());
       yield {line:8,value:'u[0] = '+action[0].toFixed(4)};
-    } else action=yield* early.run();
-    world=step(data,action);
+    } else action=yield* nested('early.run',early.run());
+    world=invoke('step',()=>step(data,action));
     total+=world.reward;count++;
     yield {line:mpc?9:8,value:mpc?'r = '+world.reward.toFixed(4):data.time.toFixed(2)+' s'};
     return count>=1000||!world.healthy;
@@ -97,7 +100,7 @@ export function runAnt({mj,model,data,zh,dt,options,early}){
       [t('Return','累计奖励'),total.toFixed(2)]];
   }
   reset();
-  return {model,data,dt,tick,reset,readout,detail:()=>({ant:{episode,count,total,winner,vx:world.vx,x:data.xpos[3],y:data.xpos[4],obs:observe(data),u:data.ctrl.slice()}}),
+  return {model,data,dt,tick,reset,readout,detail:()=>({ant:{episode,count,total,winner,vx:world.vx,x:data.xpos[3],y:data.xpos[4],obs:invoke('observe',()=>observe(data)),u:data.ctrl.slice()}}),
     camera:{target:[0,0,.42],eye:[1.45,-3.4,2.05],follow:true},
     ...mpc?{lines,guide:explain(t),sourceSpec:spec,limitAdvance:true,
       source:'https://github.com/'+spec.repo+'/blob/'+spec.sha+'/'+spec.path+'#L345-L590'}

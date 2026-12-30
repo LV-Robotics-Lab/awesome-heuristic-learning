@@ -1,6 +1,6 @@
 // The worker has the images and five verified programs. Labels stay in
 // the viewer so no inference, including a retry, ever has access to them.
-import {infer} from './engine.js?v=voices';
+import {infer} from './engine.js?v=paths';
 
 self.onmessage=({data:{programs,images}})=>{
   if(images.length!==784*10000)throw Error('Unexpected image count');

@@ -51,6 +51,22 @@ async function weights(config,file){
 let player;
 onmessage=async ({data})=>{
   const {type,id}=data;
+  // Only record the calls actually made at the browser / engine boundary.
+  const calls=[];
+  const stateOf=()=>{
+    const s=player.state();
+    calls.push({fn:'state',ply:s.ply});
+    return s;
+  };
+  const play=point=>{
+    player.play(point);
+    calls.push({fn:'play',point});
+  };
+  const search=()=>{
+    const r=player.search();
+    calls.push({fn:'search',point:r.choice,ply:r.ply,fresh:r.fresh,branches:r.branches});
+    return r;
+  };
   const send=(type,details={})=>postMessage({type,id,...details});
   try {
     if(type==='load'){
@@ -70,22 +86,23 @@ onmessage=async ({data})=>{
       // the retained tree. Replaying stones alone changes subsequent decisions.
       try{
         player.reset([],data.seed??seed);
+        calls.push({fn:'reset',seed:data.seed??seed});
         for(const [j,m] of data.moves.entries()){
-          if((j%2)+1!==data.human)player.search();
-          player.play(m);
+          if((j%2)+1!==data.human)search();
+          play(m);
           if(j%16===15)send('restore',{n:j+1,total:data.moves.length});
         }
-      }catch{player.reset();send('invalid-save')}
+      }catch{player.reset();calls.push({fn:'reset',seed});send('invalid-save')}
     }else if(type==='play'){
-      player.play(data.move);
+      play(data.move);
     }else if(type!=='advance')throw Error('command');
-    const state=player.state();
+    const state=stateOf();
     const reply=!data.over&&!state.finished&&(data.human?state.side!==data.human:type==='advance');
-    send('board',{state,reply});
+    send('board',{state,reply,calls});
     if(reply){
-      const decision=player.search();
-      player.play(decision.choice);
-      send('move',{state:player.state(),decision});
+      const decision=search();
+      play(decision.choice);
+      send('move',{state:stateOf(),decision,calls});
     }
   }catch(err){send('error',{message:err.message})}
 };

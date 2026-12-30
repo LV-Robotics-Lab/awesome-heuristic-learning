@@ -1,6 +1,6 @@
 // Copyright 2026 Garena Online Private Limited. Apache-2.0, see LICENSE.txt.
 // Adapted from EnvPool v1.4.0. The JS controllers handle one environment at a time.
-import {physics,configs} from './simulation.js?v=gym11';
+import {physics,configs} from './simulation.js?v=paths';
 import {envWorld} from '../vendor/mj311/index.js';
 import {models} from './models.js';
 import {verified} from '../upstream.js';
@@ -26,7 +26,7 @@ export async function load({mj,zh,signal,options}){
     return r.text();
   }
   if(options?.scene==='cheetah'){
-    const {cheetah}=await import('./cheetah.js?v=gym11');
+    const {cheetah}=await import('./cheetah.js?v=paths');
     return cheetah({mj,signal,t,cpg:options.cpg,staged:options.staged,file});
   }
   const meta=models[key];
@@ -37,7 +37,7 @@ export async function load({mj,zh,signal,options}){
   await verified(new TextEncoder().encode(raw),meta.program);
   signal?.throwIfAborted();
   if(!Object.hasOwn(configs,key)){
-    const [{variant},{guide}]=await Promise.all([import('./variants.js'),import('./variation-guide.js')]);
+    const [{variant},{guide}]=await Promise.all([import('./variants.js?v=paths'),import('./variation-guide.js?v=paths')]);
     return variant(key,world,raw,t,upstream,guide);
   }
   const sim=physics(world,key);
