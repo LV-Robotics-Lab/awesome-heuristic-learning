@@ -743,11 +743,11 @@
       "程序读取两路相机画面和关节读数。套环时，机械臂把环倾斜 38°，让较低的一边贴着杆滑入。一个 34 KB 的线性分类器从腕部图像判断扁环是否倾斜。程序每做完一段动作就检查，卡住会退回。"
     ],
     "note": [
-      "These are the author’s hardware recordings. The build logs describe the controller, but we could not verify a public release of the program used for these runs.",
-      "这是作者的真机实验。作者公开了搭建记录和原视频，我们尚未找到这组实测对应的公开控制程序。"
+      "Choose a task to compare the author’s hardware recordings, simulations and joint log replays. The write-ups describe the controller. We could not verify a public release of the program used on the arm.",
+      "选择任务，对照作者的真机录像、仿真和关节日志回放。作者公开了搭建记录，我们尚未找到这组实测对应的公开控制程序。"
     ],
     "links": {
-      "Essay": "https://xuyangzz.github.io/essays/so101-sim-to-real.html",
+      "Essay": "https://xuyangzz.github.io/writing/so101-sim-to-real.html",
       "Slot transfer": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
       "Ring stacking": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
       "Cube placement": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
@@ -761,7 +761,7 @@
         "Claude wrote the motion routines. MuJoCo trials and real failures such as a sticking elbow led to changes in the simulator and the Python controller. The author describes this process as Heuristic Learning.",
         "Claude 编写动作程序。经过 MuJoCo 试验和真机测试，作者把肘关节卡滞等问题加入仿真，再让 Claude 修改 Python 控制程序。作者将这套过程称为 Heuristic Learning。"
       ],
-      "source": "https://xuyangzz.github.io/essays/so101-sim-to-real.html"
+      "source": "https://xuyangzz.github.io/writing/so101-sim-to-real.html"
     }
   },
   {

@@ -115,6 +115,8 @@ def bullet(e, site, lang):
         refs.append(link(('6.2 self-play','6.2 自弈')[lang],site+'#go'))
     elif key in RUNNABLE:
         refs.append(link(('Run','运行')[lang],site+'#'+key))
+    if key in ('lbg','bnn'):
+        refs.append(link(('Projects on X','X 上的相关项目')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')+'#discussion'))
     if key=='pong':
         refs.append(link(('Compare protocols','对比三种实验')[lang],site+'#notes-pong'))
     if key=='pen':

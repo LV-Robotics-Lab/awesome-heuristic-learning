@@ -110,3 +110,18 @@ main footer{justify-content:space-between}
   #atari .episode-scroll :is(td,th){padding:6px 4px;font-size:12px}
 }
 #atari .episode-ref{text-align:left;margin:0 0 10px;font-size:13px;font-weight:450;color:var(--dim)}
+
+.thread-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#3f413e;font-size:14px;margin-top:6px}
+.thread-toggle input{accent-color:var(--link);height:16px;width:16px;margin:0}
+.thread-list{list-style:none;padding:0;margin:12px 0 32px}
+.thread-list li{display:grid;align-items:baseline;grid-template-columns:minmax(178px,30%) 1fr;gap:7px 25px;border-top:1px solid var(--line);padding:15px 0}
+.thread-list li>div:first-child{grid-row:span 2;display:flex;flex-wrap:wrap;gap:7px 16px;align-items:baseline;line-height:1.45;font-size:16px;font-weight:560}
+.thread-list .go-link{font-size:14px}
+.thread-list p{margin:0;font-size:15px;line-height:1.48}
+.thread-posts{color:#83877f;font-size:14px;line-height:1.8}
+.thread-posts a{color:#50534f;white-space:nowrap}
+@media(max-width:690px){
+  .thread-list li{grid-template-columns:1fr}
+  .thread-list li>div:first-child{grid-row:auto;justify-content:space-between}
+  .thread-posts{font-size:13px}
+}

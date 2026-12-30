@@ -55,6 +55,65 @@ try{
       count++;
     }
   }
+  for(const lang of ['en','zh']){
+    const url=new URL('jiayi/'+(lang==='zh'?'?lang=zh':'')+'#discussion',base);
+    await page.goto(url.href,{waitUntil:'domcontentloaded'});
+    await page.locator('#discussion .thread-list').first().waitFor();
+    const list=page.locator('#discussion li');
+    const items=await list.evaluateAll(rows=>rows.map(r=>({
+      id:r.dataset.project,sources:[...r.querySelectorAll('.thread-posts a')].map(a=>a.href),
+      notes:r.querySelector('a').href,run:r.querySelector('.go-link')?.href
+    })));
+    assert.equal(items.length,13);
+    assert.equal(new Set(items.map(r=>r.id)).size,items.length);
+    let quotes=0;
+    for(const {id,notes,run,sources} of items){
+      assert.ok(sources.length>=2);
+      for(const href of sources)assert.ok(href.startsWith('https://x.com/')||
+        (id==='pybot'&&href==='https://github.com/huggingface/pybot')||
+        (id==='deng'&&href===new URL((lang==='zh'?'?lang=zh':'')+'#fivedemos',base).href)||
+        (id==='so101'&&href.startsWith(base)&&new URL(href).hash.startsWith('#notes-so101/')),href);
+      const weng=sources.filter(h=>h.includes('/Trinkle23897/status/'));
+      if(id==='pybot')assert.equal(weng.length,2);
+      else quotes+=weng.length;
+      assert.equal(weng.length,['pybot','life'].includes(id)?2:1,id);
+      const prefix=lang==='zh'?'?lang=zh':'';
+      assert.equal(notes,new URL(prefix+'#notes-'+id,base).href);
+      if(run)assert.equal(run,new URL(prefix+'#'+id,base).href);
+    }
+    assert.equal(quotes,13);
+    const checkbox=page.locator('.thread-toggle input');
+    for(const width of [1440,820,375,320]){
+      await page.setViewportSize({width,height:820});
+      assert.ok(await page.locator('#discussion').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      await checkbox.check();
+      assert.deepEqual(await list.evaluateAll(rr=>rr.map(el=>el.dataset.project)),items.filter(r=>r.run).map(r=>r.id));
+      assert.equal(await list.count(),9);
+      await checkbox.uncheck();
+      assert.equal(await list.count(),items.length);
+    }
+    await page.locator('[data-project=so101] a').first().click();
+    await page.locator('dialog[open]').waitFor();
+    assert.ok((await page.locator('dialog[open]').innerText()).includes('SO-101'));
+    const selects=page.locator('dialog .clip-selectors select');
+    assert.equal(await selects.count(),2);
+    assert.equal(await selects.first().inputValue(),'overview');
+    assert.equal(await selects.first().locator('option').count(),4);
+    await selects.first().selectOption('slots');
+    assert.equal(await selects.last().locator('option').count(),8);
+    const wrist=await page.evaluate(()=>window.catalog.entries.find(e=>e.id==='so101').films.findIndex(f=>f.clip==='slots/wrist-look'));
+    await selects.last().selectOption(String(wrist));
+    assert.ok((await page.locator('#player video').getAttribute('src')).endsWith('wrist-look-'+lang+'.mp4'));
+    await selects.first().selectOption('rings');
+    assert.equal(await selects.last().locator('option').count(),14);
+    await selects.first().selectOption('cube');
+    assert.equal(await selects.last().locator('option').count(),6);
+    await page.goto(new URL((lang==='zh'?'?lang=zh':'')+'#notes-so101/rings/fails',base).href);
+    await page.locator('#player video[src$="/fails.mp4"]').waitFor({state:'attached'});
+    assert.equal(await selects.first().inputValue(),'rings');
+    assert.ok(await page.locator('dialog .clip-selectors').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  }
+  console.log('Checked discussion sources, runnable filters and hardware links in both languages.');
   assert.deepEqual(errors,[]);
   console.log('Verified',count,'routes and widths with one row of',tasks.length,'tasks.');
 }finally{await browser.close()}

@@ -191,7 +191,7 @@ function setPlayer(e,k,autoplay=true){
     const f=e.films[Number(k.slice(5))],stage=$('#player');
     $$('.choices button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.media===k));
     stage.replaceChildren();
-    const isX=f.kind==='x';
+    const isX=f.kind==='x',url=zh&&f.zhUrl?f.zhUrl:f.url;
     const el=document.createElement(isX?'iframe':f.kind==='gif'?'img':f.kind);
     if(isX){
       el.title=heading(e)+' · '+pick(f.label);
@@ -208,14 +208,14 @@ function setPlayer(e,k,autoplay=true){
         const note=document.createElement('p');note.className='note';
         note.textContent=tr('The embedded file did not load. Open the author’s source below.','嵌入文件加载失败，请从下方进入作者原始页面。');stage.prepend(note);
       };
-      el.src=f.url;
+      el.src=url;
     }
     stage.append(el);
     const note=document.createElement('div');note.className='caption';
     note.innerHTML='<span>'+(isX?tr('If X is blocked, open the original post.','若 X 嵌入受限，请打开原帖。'):pick(f.label))+'</span>'+
       external(f.source,isX?tr('View on X ↗','原帖 ↗'):tr('Source ↗','出处 ↗'))+
       (f.policy?external(f.policy,tr('Policy ↗','策略 ↗')):'')+
-      (isX?'':external(f.url,tr('Original ↗','原文件 ↗')));
+      (isX?'':external(url,tr('Original ↗','原文件 ↗')));
     stage.append(note);
     if(f.note){const detail=document.createElement('p');detail.className='note';detail.textContent=f.note;stage.append(detail)}
     if(autoplay&&f.kind==='video')el.play().catch(()=>{});
@@ -306,7 +306,38 @@ function why(e){
   return '<div class="evidence"><h3>'+pick(scopes[evidence.kind])+'</h3>'+
     '<p>'+pick(evidence.why)+' '+external(evidence.source,tr('Evidence ↗','依据 ↗'))+'</p></div>';
 }
-function openItem(key,autoplay=true){
+function armRecordings(entry,initial,autoplay){
+  const stage=$('.clip-selectors'),group=document.createElement('select'),clip=document.createElement('select');
+  const tasks={
+    overview:tr('Overview','总览'),
+    slots:tr('Bar transfer','双槽移杆'),
+    rings:tr('Ring stacking','双环套杆'),
+    cube:tr('Cube to plate','方块入盘')
+  };
+  const recording=entry.films.find(f=>f.clip===initial)||entry.films[0];
+  group.setAttribute('aria-label',tr('SO-101 task','SO-101 任务'));
+  clip.setAttribute('aria-label',tr('Original recording','原始录像'));
+  for(const [value,name] of Object.entries(tasks))group.add(new Option(name,value));
+  group.value=recording.clip.split('/')[0];
+  function fill(){
+    clip.replaceChildren();
+    entry.films.forEach((f,i)=>{
+      if(f.clip.split('/')[0]===group.value)clip.add(new Option(pick(f.label),String(i)));
+    });
+  }
+  fill();
+  clip.value=String(entry.films.indexOf(recording));
+  function change(){
+    const key=entry.films[+clip.value].clip;
+    hashTo('notes-so101'+(key==='overview'?'':'/'+key));
+    setPlayer(entry,'film-'+clip.value,true);
+  }
+  group.onchange=()=>{fill();change()};
+  clip.onchange=change;
+  stage.append(group,clip);
+  setPlayer(entry,'film-'+clip.value,autoplay);
+}
+function openItem(key,autoplay=true,recording=''){
   const e=item(key);
   const body=$('#content');
   if(!e&&key!=='about')return;
@@ -329,13 +360,14 @@ function openItem(key,autoplay=true){
       (e.id==='go'&&live('go-check')?'<button class="notes-run" data-run="go-check">'+icon('play')+tr('Verify a game','核对原局')+'</button>':'')+
       studyLink(e)+(e.id==='pong'?'<section class="pong-studies"></section>':'')+why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+
-      (groupsOfClips?'<div class="clip-selectors"></div>':attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+filmLabel(k)+'</button>').join('')+'</div>':'')+
+      (groupsOfClips||e.id==='so101'?'<div class="clip-selectors"></div>':attached.length>1?'<div class="choices">'+attached.map(k=>'<button data-media="'+k+'">'+filmLabel(k)+'</button>').join('')+'</div>':'')+
       (attached.length?'<div id="player"></div>':'')+
       (e.metric?'<h3>'+pick(e.metric)+'</h3>':'')+(e.id==='pong'?'':'<p>'+pick(e.summary)+'</p>')+
       (e.detail?'<p>'+pick(e.detail)+'</p>':'')+(e.id==='mnist'?'<div id="examples"></div>':'')+
       (e.note?'<p class="note">'+pick(e.note)+'</p>':'')+'<div class="links">'+Object.entries(e.id==='pong'?{Report:e.links.Report,History:e.links.History}:e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
-    if(attached.length)setPlayer(e,attached[0],autoplay);
-    if(groupsOfClips)pixelSelector($('.clip-selectors'),groupsOfClips,k=>setPlayer(e,k),tr);
+    if(attached.length&&e.id!=='so101')setPlayer(e,attached[0],autoplay);
+    if(e.id==='so101')armRecordings(e,recording,autoplay);
+    else if(groupsOfClips)pixelSelector($('.clip-selectors'),groupsOfClips,k=>setPlayer(e,k),tr);
     else if(attached.length>1)$('.choices').onclick=ev=>{const b=ev.target.closest('button');if(b)setPlayer(e,b.dataset.media)};
     if(e.id==='mnist')sampleGrid();
     if(e.id==='pong')pongStudies(e,key);
@@ -382,7 +414,11 @@ function followFragment(){
   const id=location.hash.slice(1);
   if(live(id))return;
   if(id==='related')$('#related').open=true;
-  if(id.startsWith('notes-')&&item(id.slice(6))){
+  if(id.startsWith('notes-so101/')){
+    previous='';
+    if(dlg.open)clearPlayer();
+    openItem('so101',false,id.slice('notes-so101/'.length));
+  }else if(id.startsWith('notes-')&&item(id.slice(6))){
     previous=live(id.slice(6))?'#'+id.slice(6):'';
     openItem(id.slice(6),false);
   }else if(item(id)||id==='about'){

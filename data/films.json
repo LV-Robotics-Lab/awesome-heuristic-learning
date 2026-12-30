@@ -646,39 +646,13 @@
   "so101": [
     {
       "label": [
-        "Overview",
-        "真机概览"
+        "Overview · Real arm",
+        "概览 · 真机"
       ],
       "kind": "video",
       "url": "https://xuyangzz.github.io/images/so101-sim-to-real/demo.mp4",
-      "source": "https://xuyangzz.github.io/essays/so101-sim-to-real.html"
-    },
-    {
-      "label": [
-        "30 round trips · 30×",
-        "移杆 30 次往返 · 30 倍速"
-      ],
-      "kind": "video",
-      "url": "https://xuyangzz.github.io/images/so101-slot-swap/rounds30.mp4",
-      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html"
-    },
-    {
-      "label": [
-        "Two rings",
-        "双环套杆"
-      ],
-      "kind": "video",
-      "url": "https://xuyangzz.github.io/images/so101-ring-stack/hero.mp4",
-      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html"
-    },
-    {
-      "label": [
-        "Pick and place",
-        "方块搬运"
-      ],
-      "kind": "video",
-      "url": "https://xuyangzz.github.io/images/so101-cube-plate/hero.mp4",
-      "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html"
+      "source": "https://xuyangzz.github.io/writing/so101-sim-to-real.html",
+      "clip": "overview"
     },
     {
       "label": [
@@ -686,7 +660,289 @@
         "作者 X 原帖"
       ],
       "kind": "x",
-      "source": "https://x.com/sharpricha65871/status/2137955092813005272"
+      "source": "https://x.com/sharpricha65871/status/2137955092813005272",
+      "clip": "overview/post"
+    },
+    {
+      "label": [
+        "30 round trips · 30×",
+        "30 次往返 · 30 倍速"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-slot-swap/rounds30.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
+      "clip": "slots/rounds30"
+    },
+    {
+      "label": [
+        "First attempt · Wrist camera",
+        "首次试验 · 腕部相机"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-slot-swap/first.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
+      "clip": "slots/first"
+    },
+    {
+      "label": [
+        "Shaking · Joint logs",
+        "抖动对照 · 关节日志回放"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-slot-swap/shake.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
+      "clip": "slots/shake"
+    },
+    {
+      "label": [
+        "First full swap · Camera and log",
+        "首次完整交换 · 实拍与回放"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-slot-swap/hero.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
+      "clip": "slots/hero"
+    },
+    {
+      "label": [
+        "Loose box · Simulation",
+        "未固定槽盒 · 仿真"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-slot-swap/loose.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
+      "clip": "slots/loose"
+    },
+    {
+      "label": [
+        "Contact inside the slot · Simulation",
+        "槽内接触 · 仿真"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-slot-swap/lean.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
+      "clip": "slots/lean"
+    },
+    {
+      "label": [
+        "Sticking elbow · Simulation",
+        "肘关节卡滞 · 仿真"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-slot-swap/wrist-look-en.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
+      "clip": "slots/wrist-look",
+      "zhUrl": "https://xuyangzz.github.io/images/so101-slot-swap/wrist-look-zh.mp4"
+    },
+    {
+      "label": [
+        "Four layouts · Simulation",
+        "四种布局 · 仿真"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-slot-swap/random.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
+      "clip": "slots/random"
+    },
+    {
+      "label": [
+        "31 completed rounds · 40×",
+        "31 次完成的循环 · 40 倍速"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/cycles31.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/cycles31"
+    },
+    {
+      "label": [
+        "One full cycle · Real time",
+        "一个完整循环 · 原速"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/cycle.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/cycle"
+    },
+    {
+      "label": [
+        "Three failures · 2×",
+        "三次失败 · 2 倍速"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/fails.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/fails"
+    },
+    {
+      "label": [
+        "First successful stack · Real arm",
+        "首次成功套环 · 真机"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/hero.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/hero"
+    },
+    {
+      "label": [
+        "Revised motion · Real arm",
+        "改进动作 · 真机"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/second-run.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/second-run"
+    },
+    {
+      "label": [
+        "Approach from above · Simulation",
+        "竖直落下 · 仿真"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/straight.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/straight"
+    },
+    {
+      "label": [
+        "Tilted approach · Sim and real",
+        "倾斜套入 · 仿真与真机"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/scoop.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/scoop"
+    },
+    {
+      "label": [
+        "3 mm offset · Simulation",
+        "3 毫米偏差 · 仿真"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/pair.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/pair"
+    },
+    {
+      "label": [
+        "False success · Simulation",
+        "误判成功 · 仿真"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/fake.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/fake"
+    },
+    {
+      "label": [
+        "Base movement · Real arm",
+        "底座倾斜 · 真机"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/tip.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/tip"
+    },
+    {
+      "label": [
+        "Reset the parts · Real arm",
+        "零件归位 · 真机"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/tidy.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/tidy"
+    },
+    {
+      "label": [
+        "Fallen stack · First attempt",
+        "环摞倒下 · 初次尝试"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/stack-fail.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/stack-fail"
+    },
+    {
+      "label": [
+        "Fallen stack · Recovery",
+        "环摞倒下 · 扶正"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/stack-up.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/stack-up"
+    },
+    {
+      "label": [
+        "Gemini comparison · Real arm",
+        "Gemini 对照 · 真机"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-ring-stack/gemini-run.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
+      "clip": "rings/gemini-run"
+    },
+    {
+      "label": [
+        "Cube to plate · Camera and log",
+        "方块入盘 · 实拍与回放"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-cube-plate/hero.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
+      "clip": "cube/hero"
+    },
+    {
+      "label": [
+        "First success · Real arm",
+        "首次成功 · 真机"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-cube-plate/first.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
+      "clip": "cube/first"
+    },
+    {
+      "label": [
+        "Reach after restart · Joint log",
+        "重启后触桌 · 关节日志"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-cube-plate/second.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
+      "clip": "cube/second"
+    },
+    {
+      "label": [
+        "Release · Joint log at ½×",
+        "释放方块 · 关节日志半速"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-cube-plate/placing.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
+      "clip": "cube/placing"
+    },
+    {
+      "label": [
+        "Two approaches · Simulation",
+        "两种接近方式 · 仿真"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-cube-plate/simpair.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
+      "clip": "cube/simpair"
+    },
+    {
+      "label": [
+        "Finger contact · Simulation",
+        "手指接触 · 仿真"
+      ],
+      "kind": "video",
+      "url": "https://xuyangzz.github.io/images/so101-cube-plate/force.mp4",
+      "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
+      "clip": "cube/force"
     }
   ],
   "pen": [

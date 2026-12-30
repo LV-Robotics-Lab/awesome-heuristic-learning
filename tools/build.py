@@ -33,6 +33,20 @@ def pong_results():
     return dict(scores=scores, versions=archive['versions'], commit=archive['commit'])
 
 
+def discussion_links(records):
+    # Share links with the catalogue so corrections also reach the essay index.
+    items = {}
+    for entry in records:
+        links = entry.get('links', {})
+        if not any(url.startswith('https://x.com/Trinkle23897/status/') for url in links.values()):
+            continue
+        items[entry['id']] = {k:v for k,v in links.items()
+                              if v.startswith('https://x.com/') or k=='Code'}
+    (DOCS/'jiayi/posts.js').write_text(
+        '// Generated from the catalogue by tools/build.py\nwindow.postLinks = ' +
+        json.dumps(items, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
+
+
 def generate():
     entries, media, samples = [load(name) for name in ('entries','media','samples')]
     related, films = load('related'), load('films')
@@ -45,7 +59,13 @@ def generate():
         assert (e['category'] in readme.GROUPS and all(v.startswith('https://') for v in e['links'].values())), e['id']
         if e['id'] in films:
             e['films'] = films[e['id']]
+            if e['id']=='so101':
+                clips = [f['clip'] for f in e['films']]
+                assert clips[0]=='overview' and len(clips)==len(set(clips))
+                assert all(c.split('/')[0] in ('overview','slots','rings','cube') for c in clips)
             for f in e['films']:
+                if 'zhUrl' in f:
+                    assert f['zhUrl'].startswith('https://') and f['zhUrl'].endswith('.mp4')
                 assert len(f['label']) == 2 and f['source'].startswith('https://')
                 assert f['kind'] in ('x','video','gif','audio')
                 if f['kind']=='x':
@@ -64,6 +84,7 @@ def generate():
         scope=e['scope']
         assert scope['kind'] in readme.SCOPES and len(scope['why'])==2, e['id']
         assert all(scope['why']) and scope['source'].startswith('https://'), e['id']
+    discussion_links(records)
     bundle = {'pong':pong_results(), 'pixel':load('pixel'), 'entries': entries, 'related':related, 'media':media, 'samples':samples, 'scopes':readme.SCOPES}
     # Embed the download so it works from file URLs and static hosts alike.
     bundle['markdown'] = []

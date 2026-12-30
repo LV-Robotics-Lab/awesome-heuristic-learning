@@ -15,7 +15,7 @@ const run=(title,id,args='')=>link(title,back+(args?(zh?'&':'?')+args:'')+'#'+id
 const notes=(title,id)=>link(title,back+'#notes-'+id);
 const docs=gh+'LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/lbg/README.md';
 const bench=link(t('Verification protocol','复核方法'),docs);
-const nav={studies:t('Experiments','实验'),grips:t('Pen spinning','转笔'),controls:'MuJoCo',atari:'Atari',vision:'CIFAR-100',files:t('Source files','文件索引')};
+const nav={studies:t('Experiments','实验'),grips:t('Pen spinning','转笔'),controls:'MuJoCo',atari:'Atari',vision:'CIFAR-100',discussion:t('Projects on X','X 上的相关项目'),files:t('Source files','文件索引')};
 const detail=x=>'<span class="detail">'+x+'</span>';
 const p=(s,cl='')=>'<p class="'+cl+'">'+s+'</p>';
 const h=(x,n=2)=>'<h'+n+'>'+x+'</h'+n+'>';
@@ -304,6 +304,95 @@ function files(){
     ([key,path],q,filter)=>path.toLowerCase().includes(q)&&(filter==='all'||filter===key||filter==='video'&&path.endsWith('.mp4')||filter==='code'&&/\.(py|h|c|cpp|hpp|cc|js|ts|s|sh|ipynb|rs)$/i.test(path)),
     ([key,path])=>[label[key],src(path,key,path.split('/').map(encodeURIComponent).join('/'))],18);
 }
+function discussion(){
+  const section=$('#discussion');
+  const q='Weng’s quote',normal=['X',q];
+  const groups=[
+    [t('Robots and physical control','机器人与物理控制'),[
+      ['so101','SO-101 · XuyangZz',normal,false,
+       t('The arm checks two cameras and joint readings while placing objects. The author reports that the arm completed all 30 round trips between two slots. No public controller has been verified.',
+         '机械臂搬运物体时检查两路画面和关节读数。作者报告双槽移杆 30 次往返全部完成。可看真机录像，尚未找到控制程序的公开链接。')],
+      ['pen',t('Pen spinning · Unitree Dex5-S','转笔 · Unitree Dex5-S'),['Task video','X'],true,
+       t('Unitree posted the task. Weng’s 365-byte solution reads the pen once at release, then cycles through eight hand poses.',
+         '宇树发布任务。翁家翌的 365 字节程序只在松笔时读一次笔的状态，选定起点后循环执行八个手势。')],
+      ['ball',t('Sphere rotation · Lixin Xu','转球 · Lixin Xu'),normal,true,
+       t('Xu’s 103-byte controller reads time alone. Compare it with the one measurement used for the pen.',
+         'Lixin Xu 的 103 字节控制器只看时间。可与上面读一次笔状态的策略对照。')],
+      ['deng',t('Five tabletop tasks','五项桌面任务'),['Task video','Challenge'],false,
+       t('Weng suggested solving the tasks in the demonstration with code. Jiaxin Deng used a separate simulation. The interactive version by YasinOlin uses another setup.',
+         '翁家翌提出用程序解决视频中的任务。Jiaxin Deng 另建仿真环境，本站可运行的 YasinOlin 版本也有独立设置。')],
+      ['flow',t('Dye mixing · Garnier et al.','染料混合 · Garnier 等'),normal,true,
+       t('The paper covers thirteen flow tasks. Try Algorithm 13 and compare its four-step wall motion with a change of direction at every step.',
+         '论文研究了十三项流体控制任务。可运行算法 13，比较每四步和每一步改变壁面运动方向的效果。')]
+    ]],
+    [t('Recognition','识别'),[
+      ['mnist','MNIST · Miles Cranmer',['154 B',q],true,
+       t('Cranmer shared a 154-byte digit classifier. We run it on the same handwritten digits as the other entries. The post does not specify how the packed key was fitted.',
+         'Cranmer 的 154 字节程序和其他版本可在同一批手写数字上比较。原帖未说明怎样拟合压缩参数。')],
+      ['cifar100','CIFAR-100 · Jiayi Weng',['Inspiration',q],true,
+       t('Weng shared a Python entry that imports no libraries in response to a discussion of short image classifiers.',
+         '在关于短程序分类器的讨论里，翁家翌贴出了自己无需导入库的 Python 版本。')],
+      ['hlimage','HL-ImageNet · Xisen Wang',['Correction',q],true,
+       t('Wang corrected the early result. The interactive example runs the later Phase 2 release on ten classes. Compare a rule that helped on training images and hurt on validation images.',
+         '作者更正了早期结果。演示运行后来公开的第二阶段十分类程序，可看同一条规则如何在训练集改对、在验证集改错。')],
+      ['langid','micro-langid · @heydengai',['X','Comment'],true,
+       t('A 497-byte program recognizes twenty languages. Edit one letter to see how the votes change.',
+         '497 字节的程序识别 20 种语言。改一个字母，看看哪些语言多得一票。')],
+      ['commands','Speech Commands · LotusDecoder',['X','Comment'],true,
+       t('A one-second recording gets one of twelve labels. Try a wrong prediction to hear which commands the program confuses.',
+         '从一秒录音中选出十二个标签之一。播放一个错例，就能听到程序容易混淆的口令。')]
+    ]],
+    [t('Dialogue','对话'),[
+      ['pybot','PyBot · Hugging Face',['Code','Second reply'],true,
+       t('Weng mentioned a separate experiment in two replies. Run the public Hugging Face program and watch several Python modules compete to answer your message.',
+         '翁家翌在两条回复里谈到另一次实验。这里运行 Hugging Face 的公开程序，可以看多个 Python 模块为同一条消息提出不同回答。')]
+    ]],
+    [t('Related discussions','延伸讨论'),[
+      ['render',t('Computer graphics','图形学'),['Inspiration','X'],false,
+       t('Weng linked to rendering examples. The public material does not establish how feedback changed the program.',
+         '翁家翌给出了渲染示例。公开材料不足以说明评测反馈如何改变了程序。')],
+      ['life','life.zip',['Weimin Wu','Weng on Wu'],false,
+       t('Two posts refer to different versions of one project. The short example and the repository have separate sources.',
+         '两条帖子指向同一项目的不同版本。简短示例与仓库版本分开标注。')]
+    ]]
+  ];
+  section.innerHTML=h(nav.discussion)+p(t(
+    'These threads pair each project with Jiayi Weng’s comment. Some introduce a solution, others pose a challenge. Open the original post to see who built what.',
+    '这里把原作者的发布与翁家翌的评论放在一起。有些帖子提出挑战，有些给出解法。可以直接对照原帖和程序。'))+
+    '<label class="thread-toggle"><input type="checkbox"> '+t('Show only programs I can run here','只看本站可运行的程序')+'</label>';
+  const list=document.createElement('div');
+  section.append(list);
+  function render(){
+    const runnable=section.querySelector('input').checked;
+    list.innerHTML=groups.map(([heading,projects])=>{
+      const threads=projects.filter(p=>!runnable||p[3]).map(([id,name,keys,live,summary])=>{
+        const urls=window.postLinks[id];
+        const pair=(post,comment,label,reply)=>[link(label,urls[post]),link(reply,urls[comment])];
+        const original=id==='hlimage'?t('Correction','原作者更正'):
+          id==='pybot'?t('Public code','公开代码'):id==='life'?'Weimin Wu':
+          keys[0]==='Task video'?t('Task video','原任务视频'):t('Original post','原帖');
+        const reply=id==='pybot'?t('Weng’s first reply','翁家翌回复一'):
+          id==='life'?t('Weng on Wu','翁家翌引用 Wu'):t('Weng’s quote','翁家翌引用');
+        const refs=pair(...keys,original,reply);
+        if(id==='pybot')refs.push(link(t('Second reply','回复二'),urls['Weng’s reply']));
+        if(id==='life')refs.push(...pair('Yibo Wen','Weng on Wen','Yibo Wen',t('Weng on Wen','翁家翌引用 Wen')));
+        if(id==='deng')refs.push(link(t('Deng’s simulation','Deng 的仿真'),urls.X),
+          link(t('Separate setup by YasinOlin','YasinOlin 的独立环境'),back+'#fivedemos'));
+        if(id==='so101')refs.push(link(t('Code status','代码发布说明'),urls['Code status']),
+          notes(t('30 round trips','30 次往返'),'so101/slots/rounds30'),
+          notes(t('Three failures','三次失败'),'so101/rings/fails'));
+        if(id==='mnist')refs.push(link(t('Rules','规则'),urls.Rules));
+        if(id==='hlimage')refs.push(link(t('Phase 2','第二阶段'),urls['Phase 2']));
+        const target=live?run(t('Run','运行')+' ↗',id):'';
+        return '<li data-project="'+id+'"><div>'+notes(name,id)+target+'</div>'+
+          p(text(summary))+'<div class="thread-posts">'+refs.join(' · ')+'</div></li>';
+      });
+      return threads.length?h(heading,3)+'<ul class="thread-list">'+threads.join('')+'</ul>':'';
+    }).join('');
+  }
+  render();
+  section.querySelector('input').onchange=render;
+}
 locale();
 studies();
 grips();
@@ -311,6 +400,7 @@ controls();
 searches();
 arcade();
 vision();
+discussion();
 files();
 const section=location.hash.slice(1);
 if(section==='search57'||Object.hasOwn(nav,section))document.getElementById(section).scrollIntoView();
