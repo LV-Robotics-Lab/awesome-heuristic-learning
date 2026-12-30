@@ -388,11 +388,11 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision}){
     t('The original evaluator reproduced all four development rewards and the final test reward of 0.94613. It compares batches of generated and real images. A single sample has no reward.',
       '原评测器复现了四版开发奖励，终版测试奖励为 0.94613。评分比较一批生成图与真图的分布，单张图没有这个分数。'),
     'ink396/README.md','ink396/browser.json');
-  if(id==='mnist')return row(t('MNIST · Six classifiers','MNIST · 六种分类程序'),
-    t('All 60,000 predictions on the 10,000 test images matched the NumPy and Jelly programs. The six programs disagree on 1,069 images.',
-      '6 个程序分别跑完 10,000 张测试图。浏览器的 60,000 个预测都和对应的 NumPy 或 Jelly 原程序一致。程序之间在 1,069 张图上存在分歧。'),
-    t('Matching a program also reproduces its mistakes. The byte counts use two different languages. Your own drawings are outside this test.',
-      '与原程序一致也包括重复它的错误。字节数涉及两种编程语言。你自己画的数字不在测试集内。'),
+  if(id==='mnist')return row(t('MNIST · Ten classifiers','MNIST · 十种分类程序'),
+    t('All 100,000 predictions matched the original programs. On 1,317 of the 10,000 test images at least two disagree. All ten miss 52 images.',
+      '10 个程序在 10,000 张测试图上的 100,000 个预测都与对应原程序一致。1,317 张图出现分歧，52 张全部答错。'),
+    t('With the same 86 B weights, pass two corrects 66 first guesses and spoils 58. The separately fitted 79 B program gets 28 more right than the 86 B program.',
+      '固定 86 字节版的权重，第二轮纠正 66 张，改错 58 张。独立拟合的单轮 79 字节版比双轮 86 字节版多答对 28 张。'),
     'compact/README.md#mnist','compact/digits.json',t('Counts and digests','计数与校验值'));
   if(id==='cifar100')return row(t('CIFAR-100 · Learned rules','CIFAR-100 · 规则分类器'),
     t('The WebAssembly and JavaScript port matched all 10,000 published predictions under Node. It got 7,207 right (72.07%) and repeated all 2,793 errors.',

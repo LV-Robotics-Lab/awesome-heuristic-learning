@@ -10,29 +10,58 @@ export const jelly78={
 
 // Only the non-ASCII positions used here from DennisMitchell/jellylanguage at
 // 70c9fd93. One glyph per byte. The original source never runs as JavaScript.
-const glyphs={0:'¡',9:'µ',10:'½',11:'¿',12:'€',13:'Æ',15:'Ð',17:'×',22:'æ',28:'÷',
-  30:'œ',31:'þ',130:'²',131:'³',133:'⁵',137:'⁹',138:'⁺',140:'⁼',146:'Ƒ',149:'Ɱ',
-  150:'Ɲ',151:'Ƥ',152:'Ƭ',157:'ɗ',166:'ɼ',168:'ƭ',170:'ȥ',171:'Ạ',177:'Ḳ',186:'Ṿ',
-  203:'Ṗ',216:'ị',219:'ṃ',233:'ḋ',248:'ẏ',249:'ż',253:'’',254:'“'};
-export async function program78(signal,data){
-  const src=new Uint8Array(data ? await verified(data,jelly78.digest) : await original({...jelly78,signal}));
+const glyphs={
+  0:'¡',1:'¢',3:'¤',4:'¥',6:'©',7:'¬',8:'®',9:'µ',10:'½',11:'¿',12:'€',
+  13:'Æ',14:'Ç',15:'Ð',16:'Ñ',17:'×',19:'Œ',22:'æ',27:'ñ',28:'÷',30:'œ',31:'þ',
+  127:'¶',129:'¹',130:'²',131:'³',132:'⁴',133:'⁵',134:'⁶',136:'⁸',137:'⁹',138:'⁺',139:'⁻',
+  140:'⁼',141:'⁽',143:'Ɓ',144:'Ƈ',146:'Ƒ',147:'Ɠ',149:'Ɱ',150:'Ɲ',151:'Ƥ',152:'Ƭ',153:'Ʋ',
+  155:'ɓ',156:'ƈ',157:'ɗ',158:'ƒ',159:'ɠ',166:'ɼ',167:'ʂ',168:'ƭ',170:'ȥ',171:'Ạ',174:'Ẹ',
+  175:'Ḥ',176:'Ị',177:'Ḳ',178:'Ḷ',181:'Ọ',182:'Ṛ',185:'Ụ',186:'Ṿ',188:'Ỵ',189:'Ẓ',191:'Ḃ',
+  192:'Ċ',196:'Ġ',201:'Ṅ',203:'Ṗ',204:'Ṙ',206:'Ṫ',207:'Ẇ',208:'Ẋ',210:'Ż',211:'ạ',212:'ḅ',
+  213:'ḍ',215:'ḥ',216:'ị',218:'ḷ',219:'ṃ',220:'ṇ',222:'ṛ',226:'Ä',227:'ẉ',229:'ẓ',232:'ċ',
+  233:'ḋ',234:'ė',235:'ḟ',236:'ġ',237:'ḣ',241:'ȯ',244:'ṡ',246:'ẇ',248:'ẏ',249:'ż',253:'’',
+  254:'“'
+};
+
+export const binaryPrograms=[
+  {size:78,...jelly78},...[
+    [79,'compact_loop/digit79.jelly','16f12c437c966a2a7d8b14a7cdb8b0204231ca532e0f92bb35adf21b4acc6dc0'],
+    [80,'six/digit80.jelly','d59c2c9c884d28128b1609b8fc1e667ec38919385159cf055768479a4f128ebc'],
+    [85,'digit85.jelly','39ff9378856951706041f54174f39751552ec7a1cf123b56a3ac3f1071c62d16'],
+    [86,'compact_loop/digit86.jelly','21d909346caa0a4e17db7978c83d0d6c71212142dccbde99fad1af2ba945189a']
+  ].map(([size,path,digest])=>({
+    size,repo:'Paulander/mnist-146',sha:'4de54519a4050d3b59e13e2947d1a17180864657',
+    path,file:`digit${size}.jelly.txt`,digest
+  }))
+];
+
+export async function readBinary(spec,signal,data){
+  const {repo,sha,path,size,digest}=spec;
+  const src=new Uint8Array(data ? await verified(data,digest) : await original({...spec,signal}));
   const raw=Array.from(src,b=>glyphs[b]??String.fromCharCode(b)).join('');
-  const key=src.slice(31,69);
-  return {raw,key,packed:hexKey(key),size:78,source:'https://github.com/'+jelly78.repo+'/blob/'+jelly78.sha+'/'+jelly78.path};
+  const key=src.slice(src.indexOf(254)+1,src.indexOf(253));
+  return {raw,key,packed:hexKey(key),size,source:'https://github.com/'+repo+'/blob/'+sha+'/'+path};
 }
 
-export function binaryLines({packed}) {
+export function layout(size){
+  return {rounds:size===78?7:9,bins:size===78?5:size===85?7:6,
+          chunk:size===85?36:size===79||size===86?31:0,feedback:size===86};
+}
+
+export function binaryLines({size,packed}) {
+  const {rounds,bins,chunk,feedback}=layout(size);
   return [
     'X = image.reshape(28, 28)',
-    'for _ in range(7): X = X.T[1:] + X.T[:-1]',
+    `for _ in range(${rounds}): X = X.T[1:] + X.T[:-1]`,
     'Y = sqrt(X)',
     'g = jelly_edges(Y)',
     'Z = g ** 2',
-    'A = sine_project(Z, divisor=10)',
-    'f = real_imag(sine_project(A, divisor=10))',
+    `A = sine_project(Z, modes=${bins}, divisor=10)`,
+    `f = real_imag(sine_project(A, modes=${bins}, divisor=10))`,
     'key = bytes.fromhex("'+packed+'")',
-    'W = split_bits(base250(key), rows=10)',
-    'scores = [w @ f[:len(w)] for w in W]',
+    'W = split_bits(base250(key), '+(chunk?'width='+chunk:'rows=10')+')',
+    ...(feedback?['first = W @ f[:31]','f[:10] += first / 16','scores = W @ f[:31]']:
+                 ['scores = [w @ f[:len(w)] for w in W]']),
     'digits = indices_of_max(scores)'
   ];
 }
@@ -45,12 +74,13 @@ function addPairs(src,h,w){
 
 // Jelly pairs matching rows and columns and carries their unpaired tails over
 // as real values. A missing bottom right corner contributes nothing to the dot.
-function edges(x){
-  const re=new Float64Array(600),im=new Float64Array(600);
-  for(let i=0;i<599;i++){
-    const dx=i%25===24?0:x[i+1]-x[i];
-    re[i]=i>=575?dx:x[i]-x[i+25];
-    if(i<575)im[i]=dx;
+function edges(x,h,w){
+  const last=(h-1)*w;
+  const re=new Float64Array(h*w),im=new Float64Array(h*w);
+  for(let i=0;i<h*w-1;i++){
+    const dx=i%w===w-1?0:x[i+1]-x[i];
+    re[i]=i>=last?dx:x[i]-x[i+w];
+    if(i<last)im[i]=dx;
   }
   return {re,im};
 }
@@ -60,9 +90,9 @@ function square({re,im}){
 
 // ḋ conjugates its second argument. Applying the projection twice restores
 // the original sign of the imaginary part and puts column frequency first.
-function project({re,im},h,w){
-  const a=new Float64Array(5*h),b=new Float64Array(5*h);
-  for(let k=0;k<5;k++){
+function project({re,im},h,w,bins){
+  const a=new Float64Array(bins*h),b=new Float64Array(bins*h);
+  for(let k=0;k<bins;k++){
     for(let j=0;j<w;j++){
       const sin=Math.sin((k+1)*(j+1)/10);
       for(let i=0;i<h;i++){
@@ -80,12 +110,12 @@ function realImag({re,im}){
 export function base250(key){
   return key.reduce((x,b)=>250n*x+BigInt(b+1),0n);
 }
-export function splitBits(n){
+export function splitBits(n,chunk=0){
   const bits=n.toString(2),width=Math.floor(bits.length/10);
   let cursor=0;
   return Array.from({length:10},(_,i)=>{
     const start=cursor;
-    cursor+=width+Number(i<bits.length%10);
+    cursor+=chunk||(width+Number(i<bits.length%10));
     return Uint8Array.from(bits.slice(start,cursor),Number);
   });
 }
@@ -97,35 +127,52 @@ function maxima(scores){
   return scores.flatMap((score,i)=>score===best?[i]:[]);
 }
 
+function addFeedback(f,scores){
+  return f.map((v,i)=>i<10?v+scores[i]/16:v);
+}
+
 export function* binaryInference(s,program,pixels){
+  const {rounds,bins,chunk,feedback}=layout(program.size);
   s.x=invoke('Float64Array.from',()=>Float64Array.from(pixels));
   s.h=28;s.width=28;
   yield {line:0,value:'28 × 28 · uint8'};
-  for(let i=1;i<=7;i++){
+  for(let i=1;i<=rounds;i++){
     s.x=invoke('addPairs',()=>addPairs(s.x,s.h,s.width));
     [s.h,s.width]=[s.width-1,s.h];
     s.pass=i;
-    yield {line:1,value:i+' / 7 · '+s.h+' × '+s.width};
+    yield {line:1,value:`${i} / ${rounds} · ${s.h} × ${s.width}`};
   }
+  const {h,width:w}=s;
   s.x=invoke('sqrt',()=>s.x.map(Math.sqrt));
-  yield {line:2,value:'24 × 25 · max '+Math.max(...s.x).toFixed(1)};
-  s.g=invoke('edges',()=>edges(s.x));
-  yield {line:3,value:'23 × 25 + 24'};
+  yield {line:2,value:`${h} × ${w} · max `+Math.max(...s.x).toFixed(1)};
+  s.g=invoke('edges',()=>edges(s.x,h,w));
+  yield {line:3,value:`${h-1} × ${w} + ${w-1}`};
   s.z=invoke('square',()=>square(s.g));
   yield {line:4,value:'max Re '+Math.max(...s.z.re).toFixed(1)};
-  s.a=invoke('project',()=>project(s.z,24,25));
-  yield {line:5,value:'5 × 24'};
-  const b=invoke('project',()=>project(s.a,5,24));
+  s.a=invoke('project',()=>project(s.z,h,w,bins));
+  yield {line:5,value:`${bins} × ${h}`};
+  const b=invoke('project',()=>project(s.a,bins,h,bins));
   s.features=invoke('realImag',()=>realImag(b));
-  yield {line:6,value:'5 × 5 × 2 · f[0] '+s.features[0].toFixed(2)};
+  yield {line:6,value:`${bins} × ${bins} × 2 · f[0] `+s.features[0].toFixed(2)};
   s.key=program.key;
   yield {line:7,value:s.key.length+' B · key[0] = '+s.key[0]};
   const n=invoke('base250',()=>base250(s.key));
-  s.w=invoke('splitBits',()=>splitBits(n));
-  yield {line:8,value:'302 bits · 2 × 31 + 8 × 30'};
-  s.scores=s.w.map(w=>invoke('vote',()=>vote(w,s.features)));
-  yield {line:9,value:'max '+Math.max(...s.scores).toFixed(1)};
+  s.w=invoke('splitBits',()=>splitBits(n,chunk));
+  const widths=s.w.map(row=>row.length);
+  const groups=[...new Set(widths)].map(len=>widths.filter(k=>k===len).length+' × '+len);
+  yield {line:8,value:n.toString(2).length+' bits · '+groups.join(' + ')};
+  const readout=()=>s.w.map(w=>invoke('vote',()=>vote(w,s.features)));
+  if(feedback){
+    s.first=s.scores=readout();
+    s.firstWinner=s.first.indexOf(Math.max(...s.first));
+    yield {line:9,value:'1 / 2 · max['+s.firstWinner+'] '+s.first[s.firstWinner].toFixed(1)};
+    s.features=invoke('addFeedback',()=>addFeedback(s.features,s.first));
+    yield {line:10,value:'Δf[0] '+(s.first[0]/16).toFixed(2)+' · f[0] '+s.features[0].toFixed(2)};
+  }
+  s.scores=readout();
+  const best=Math.max(...s.scores);
+  yield {line:feedback?11:9,value:(feedback?'2 / 2 · ':'')+'max['+s.scores.indexOf(best)+'] '+best.toFixed(1)};
   s.digits=invoke('maxima',()=>maxima(s.scores));
   s.prediction=s.digits.length===1?s.digits[0]:null;
-  yield {line:10,value:'['+s.digits.join(', ')+']'};
+  yield {line:feedback?12:10,value:'['+s.digits.join(', ')+']'};
 }

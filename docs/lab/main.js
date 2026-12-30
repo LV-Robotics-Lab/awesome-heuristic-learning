@@ -23,18 +23,18 @@ import {settings as yamOptions,controls as yamControls} from './demoparty/contro
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {handControls} from './wuji/controls.js?v=cube1';
-import {attachChecks} from './checks.js?v=evodrive';
+import {attachChecks} from './checks.js?v=secondpass';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=evodrive';
+import {tables,visibleTables,tableParams} from './tables.js?v=secondpass';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
-import {sceneMenu} from './envpool/controls.js?v=evodrive';
+import {sceneMenu} from './envpool/controls.js?v=secondpass';
 import {original} from './upstream.js';
-import {Runner} from './runner.js?v=evodrive';
-import {tracePanel} from './trace-panel.js?v=evodrive';
-import {annotations} from './inspect.js?v=evodrive';
+import {Runner} from './runner.js?v=secondpass';
+import {tracePanel} from './trace-panel.js?v=secondpass';
+import {annotations} from './inspect.js?v=secondpass';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -349,7 +349,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=evodrive').then(({mount})=>{
+    import('./go63/index.js?v=secondpass').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
       attachChecks(panel,{id,t:tr,player:go.player});
@@ -726,8 +726,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=evodrive');
-      worker=new Worker(new URL('./worker.js?v=evodrive',import.meta.url),{type:'module'});
+      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=secondpass');
+      worker=new Worker(new URL('./worker.js?v=secondpass',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -765,7 +765,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=evodrive');
+      const mod=await import('./'+moduleName+'/index.js?v=secondpass');
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='mnist'||id==='ink396'){
@@ -972,7 +972,7 @@ function choose(id,scroll=false,restore=null){
   q('.notes').onclick=()=>{
     window.dispatchEvent(new CustomEvent('notes',{detail:entry}));
     if(id==='mnist'){
-      const btn=document.querySelector('[data-media="'+({154:'cranmer154',147:'solstice147',130:'solstice130',128:'film-0',96:'film-1',78:'film-2'}[task?.raw?.length])+'"]');
+      const btn=document.querySelector('[data-media="'+({154:'cranmer154',147:'solstice147',130:'solstice130',128:'film-0',96:'film-1',78:'film-2',80:'film-3'}[task?.raw?.length])+'"]');
       if(btn&&btn.getAttribute('aria-pressed')==='false')btn.click();
     }
   };

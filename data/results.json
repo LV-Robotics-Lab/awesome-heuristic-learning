@@ -198,6 +198,42 @@
       "bytes": 78,
       "test": 9508,
       "verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/compact/digits.json"
+    },
+    {
+      "name": "MancerAI",
+      "source": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit79.utf8",
+      "program": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit79.jelly",
+      "language": "Jelly",
+      "bytes": 79,
+      "test": 9522,
+      "verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/compact/digits.json"
+    },
+    {
+      "name": "MancerAI",
+      "source": "https://x.com/MancerAI_/status/2137703007429263416",
+      "program": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/six/digit80.jelly",
+      "language": "Jelly",
+      "bytes": 80,
+      "test": 9526,
+      "verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/compact/digits.json"
+    },
+    {
+      "name": "MancerAI",
+      "source": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/digit85.utf8",
+      "program": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/digit85.jelly",
+      "language": "Jelly",
+      "bytes": 85,
+      "test": 9570,
+      "verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/compact/digits.json"
+    },
+    {
+      "name": "MancerAI",
+      "source": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit86.utf8",
+      "program": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit86.jelly",
+      "language": "Jelly",
+      "bytes": 86,
+      "test": 9494,
+      "verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/compact/digits.json"
     }
   ]
 }

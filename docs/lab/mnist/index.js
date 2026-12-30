@@ -1,8 +1,8 @@
-import {program78,base250,splitBits} from './binary.js';
+import {binaryPrograms,readBinary,layout,base250,splitBits} from './binary.js?v=readout';
 import {nested} from '../calls.js';
 import {referenceFile} from '../reference.js';
-import {testSet} from './test-set.js?v=bits';
-import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=bits';
+import {testSet} from './test-set.js?v=readout';
+import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=readout';
 
 const ink = '#f1f2ec', soft = '#b6bcb7', accent = '#ff6538', grid = '#363c39';
 const mono = 'ui-monospace, "SFMono-Regular", Consolas, monospace';
@@ -14,8 +14,8 @@ const css = [
   [' button:hover','background:#343734;color:white'],
   [' button:focus-visible','outline:2px solid #ff6538;outline-offset:2px'],
   [' .d-tools','display:flex;align-items:center;gap:4px;flex-wrap:wrap'],
-  [' .d-model','display:flex;max-width:100%;overflow:auto;scrollbar-width:thin;padding:2px;border-radius:7px;background:#282b28;margin-right:auto'],
-  [' .d-model button','flex-shrink:0;padding:0 clamp(4px,1.35cqw,11px);font-size:clamp(12px,3cqw,13px)'],
+  [' .d-model','display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:clamp(224px,52cqw,340px);max-width:100%;padding:2px;border-radius:7px;background:#282b28;margin-right:auto'],
+  [' .d-model button','padding:0;gap:3px;font-size:clamp(12px,3cqw,13px);font-variant-numeric:tabular-nums'],
   [' .d-model button[aria-pressed=true]','background:#edf0eb;color:#171917'],
   [' .d-tools>button','border:1px solid #515651'],
   [' .d-tools>button[aria-pressed=true]','color:#ff8d68;border-color:#ff8d68'],
@@ -91,10 +91,13 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
     ];
     // Show the current operation’s output. The flattened patch and responses
     // keep their outer dimension so all entries fit the thumbnail.
-    if(jelly===78){
-      bands[0]=[state.x,active<=0?'X':active===1?state.pass+'/7':'√X',active>=0&&active<=2,state.h,state.width];
-      bands[1]=[active===3?state.g.re:state.z?.im,active===3?'Re g':'Im Z',active===3||active===4,24,25];
-      bands[2]=active===5?[state.a.re,'Re A',true,5,24]:[state.features,'sin',active===6,5,10];
+    const bits=jelly>0&&jelly<=86;
+    if(bits){
+      const {rounds,bins}=layout(jelly);
+      bands[0]=[state.x,active<=0?'X':active===1?state.pass+'/'+rounds:'√X',active>=0&&active<=2,state.h,state.width];
+      bands[1]=[active===3?state.g.re:state.z?.im,active===3?'Re g':'Im Z',active===3||active===4,state.h,state.width];
+      bands[2]=active===5?[state.a.re,'Re A',true,bins,state.h]:[state.features,'sin',active===6,bins,2*bins];
+      if(jelly===86&&active===10)bands[2]=[state.features,'f′',true,bins,2*bins];
     }else if(jelly){
       if(jelly!==96&&active===1)bands[0]=[state.r,'r',true,4,7];
       if(jelly!==96&&active===2)bands[0]=[state.shifts,tr('Shift','位移'),true,4,7];
@@ -103,10 +106,13 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
       if(jelly===96&&active===5)bands[2]=[state.responses,'5×5×3',true,5,15];
     }else if(active===4)bands[2]=[state.patch,'iFFT',true,4,18];
     if(active===(jelly?7:6)){
-      const rows=state.key.length===38?2:state.key.length===64?8:state.key.length===54?6:3;
+      const rows=state.key.length===38?2:state.key.length===40||state.key.length===45?5:state.key.length===64?8:state.key.length===54?6:3;
       bands[2]=[state.key,'key',true,rows,state.key.length/rows];
     }
-    if(jelly===78&&active===8)bands[2]=[state.w.flatMap(row=>[...row,...Array(31-row.length).fill(0)]),'W',true,10,31];
+    if(bits&&active===8){
+      const columns=state.w[0].length;
+      bands[2]=[state.w.flatMap(row=>[...row,...Array(columns-row.length).fill(0)]),'W',true,10,columns];
+    }
     else if(active===(jelly?8:7))bands[2]=[state.w.flatMap(a=>Array.from(a)),'W',true,10,state.key.length];
     bands.forEach(([map, title, focus, rows, cols], index) => {
       const x = ox + (size - fh) * index / 2, y = oy + size + 8;
@@ -118,12 +124,14 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
   }
 
   const sx = Math.ceil(.52 * w), end = w - 6;
-  const title = tr('Prediction', '预测数字');
+  const first = jelly===86 && state.first && active<11;
+  const second = jelly===86 && state.first && !first;
+  const title = first ? tr('Pass 1', '第一轮') : second ? tr('Pass 2', '第二轮') : tr('Prediction','预测数字');
   label(title, sx, 17, ink, small);
-  const choice = state.prediction;
+  const choice = first ? state.firstWinner : state.prediction;
   label(state.digits?.length>1?tr('Tie','平分'):choice ?? '·', end - 6, 18, choice == null ? soft : accent, narrow ? 29 : 34, 'right');
   const y0 = 41, row = (h - y0 - 21) / 10;
-  const max = state.scores ? Math.max(...state.scores.map(Math.abs)) : 1;
+  const max = state.scores ? Math.max(...state.scores.map(Math.abs),...(state.first||[]).map(Math.abs)) : 1;
   const exponent = Math.floor(Math.log10(max || 1));
   const x0 = sx + 18, x1 = end - (narrow ? 0 : 57), center = (x0 + x1) / 2;
   for (let i = 0; i < 10; i++) {
@@ -135,11 +143,12 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
       const dx = .48 * (x1 - x0) * value / (max || 1);
       const height = row * .42;
       line(center, yy - height / 2, dx, height, color);
+      if(second)line(center+.48*(x1-x0)*state.first[i]/(max||1)-.7,yy-height*.82,1.4,height*1.64,'#9ed6d1');
       if (!narrow) label((value / 10 ** exponent).toFixed(2), end, yy, color, small, 'right');
     }
   }
   line(center, y0 + 2, 1, row * 10 - 4, '#68706b');
-  label(jelly ? tr('Highest wins', '最大值胜出') : tr('Lowest wins', '最小值胜出'), sx, h - 9, soft, small);
+  label(second ? tr('│ First pass','│ 第一轮') : jelly ? tr('Highest wins', '最大值胜出') : tr('Lowest wins', '最小值胜出'), sx, h - 9, soft, small);
   if (!narrow && state.scores) label('×10^' + exponent, end, h - 9, soft, small, 'right');
   return {ox, oy, size};
 }
@@ -148,11 +157,15 @@ export async function load({view, zh, signal, restart}) {
   const tr = (a, b) => zh ? b : a;
   const [response,extra] = await Promise.all([
     referenceFile('https://raw.githubusercontent.com/' + revision, {signal, credentials:'omit'}),
-    program78(signal).catch(error=>{signal.throwIfAborted();console.warn('MNIST 78 B',error);return null})
+    Promise.all(binaryPrograms.map(spec=>readBinary(spec,signal).catch(error=>{
+      signal.throwIfAborted();
+      console.warn('MNIST '+spec.size+' B',error);
+      return null;
+    })))
   ]);
   if (!response.ok) throw new Error(tr('Cannot load MNIST programs', '无法加载 MNIST 原程序'));
   const programs = await parsePrograms(await response.text());
-  if(extra)programs.push(extra);
+  programs.push(...extra.filter(Boolean));
   signal?.throwIfAborted();
   const samples = window.catalog.samples;
   const root = document.createElement('div'); root.className = 'hp-digit';
@@ -165,9 +178,9 @@ export async function load({view, zh, signal, restart}) {
   const canvas = q('.d-display'), strip = q('.d-strip'), mode = q('.d-mode'), next = q('.d-next');
   const selectors = [...root.querySelectorAll('.d-model button')];
   let variant = Math.max(0, programs.findIndex(p => p.size === Number(new URL(location.href).searchParams.get('model')))), index = 7, hand = false, active = -1, state = {}, dirty = true;
-  if(!extra){
+  if(extra.some(p=>!p)){
     const notice = document.createElement('span');
-    notice.textContent = tr('78 B unavailable','78 B 暂不可用');
+    notice.textContent = binaryPrograms.filter((_,i)=>!extra[i]).map(p=>p.size+' B').join(', ')+tr(' unavailable',' 暂不可用');
     notice.style.cssText = 'color:#ff996b;font-size:12px';
     q('.d-tools').appendChild(notice);
   }
@@ -325,6 +338,7 @@ export async function load({view, zh, signal, restart}) {
   function draw() {
     if (!dirty) return;
     bounds = plot(canvas, state, current(), hand, active, tr, programs[variant].size <= 130 ? programs[variant].size : 0);
+    canvas.setAttribute('aria-description',state.first ? tr('Pass 1','第一轮')+' · '+state.firstWinner : '');
     canvas.setAttribute('aria-label', (hand ? tr('Handwriting', '手写输入') : '#' + current().index)
       + ' · ' + tr('prediction ', '预测 ') + (state.prediction ?? '—'));
     dirty = !bounds;
@@ -334,7 +348,10 @@ export async function load({view, zh, signal, restart}) {
   const api = {
     get language() { return variant >= 2 ? 'Jelly' : 'Python + NumPy'; },
     get source() { return programs[variant].source ?? source; },
-    get bitRows(){ return programs[variant].size===78 ? splitBits(base250(programs[variant].key)) : null; },
+    get bitRows(){
+      const p=programs[variant];
+      return p.size<=86 ? splitBits(base250(p.key),layout(p.size).chunk) : null;
+    },
     get key() { return programs[variant].key; },
     lines: linesFor(programs[variant]), raw: programs[variant].raw, tick, reset, draw, dt: 1.32,
     time: () => (external ? '' : (hand ? tr('Handwriting', '手写') : '#' + current().index) + ' · ') + (variant >= 2 ? 'Jelly' : 'NumPy') + ' ' + programs[variant].size + ' B',

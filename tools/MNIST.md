@@ -8,11 +8,12 @@ We extracted five programs from records 1, 2, 4, 5 and 6 in the [benchmark data]
 - [Wolfino, 128 B](https://x.com/_Wolfino/status/2137360517400588661) shortens the Jelly encoding while retaining the same 64 parameter bytes.
 - [Eugenio, 96 B](https://x.com/ke_vgeniy/status/2137479075799208140) describes [removing deskew and refitting](https://x.com/ke_vgeniy/status/2137479677950230959).
 - [Angad Basandrai, 78 B](https://x.com/AngadBasandrai/status/2137844243133784074) credits @MancerAI_’s 80 B design and reports reducing the number of passes and frequencies and replacing the weights.
+- [MancerAI, 80 B](https://x.com/MancerAI_/status/2137703007429263416) smooths the image nine times. The [search notes](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/six/README.md#how-the-choices-were-made) separate 50,000 fitting images from 10,000 validation images within the training split. The [79 B and 86 B pair](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/README.md) uses a separate set of frozen weights for each readout. The [85 B classifier](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/README.md#how-the-8486-byte-programs-were-chosen) projects onto seven sine modes.
 - [MNIST test images](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz) and [labels](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz) are the unmodified gzipped files referenced in [bench.py](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/bench.py). Both headers indicate 10,000 samples.
 
 ## Interactive test
 
-Open [image 290](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?sample=290&model=154#mnist) to compare six predictions on a single image. Select **Test all** to run the complete test set in the browser. Follow the [interpreter comparison](compact/README.md#check-all-six-programs) to verify each of the 60,000 decisions against the two Python submissions and four Jelly submissions.
+Open [image 290](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?sample=290&model=154#mnist) to compare ten predictions on a single image. Select **Test all** to run the complete test set in the browser. Follow the [interpreter comparison](compact/README.md#check-all-ten-programs) to verify each of the 100,000 decisions against the two Python submissions and eight Jelly submissions.
 
 ## Attribution and license information
 

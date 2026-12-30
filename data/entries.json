@@ -303,11 +303,11 @@
       "MNIST classification",
       "MNIST 手写数字识别"
     ],
-    "author": "Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai",
+    "author": "Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai · MancerAI",
     "year": 2026,
     "summary": [
-      "One image prompts one decision among ten digits. The NumPy programs combine image derivatives, an inverse Fourier transform and packed weights.",
-      "输入一张图片，在十个数字中做一次选择。两个 NumPy 程序结合图像差分、逆傅里叶变换和压缩权重进行判断。"
+      "Draw a digit and watch ten programs turn strokes into scores. One sends its first guesses back through the same weights.",
+      "写一个数字，看十个程序如何给笔画打分。双轮程序把初次得分送回同一组权重。"
     ],
     "links": {
       "154 B": "https://x.com/MilesCranmer/status/2137236204248764563",
@@ -322,7 +322,11 @@
       "Weng’s quote": "https://x.com/Trinkle23897/status/2137361777864372682",
       "Feature walkthrough": "https://x.com/AIchanyi/status/2137781727196266581",
       "78 B": "https://x.com/AngadBasandrai/status/2137844243133784074",
-      "78 B source": "https://github.com/AngadBasandrai/mnist-78/blob/ad08a42ef3ec24ba9eeae4605375cafee631009e/model78.jelly"
+      "78 B source": "https://github.com/AngadBasandrai/mnist-78/blob/ad08a42ef3ec24ba9eeae4605375cafee631009e/model78.jelly",
+      "79 B": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit79.utf8",
+      "80 B": "https://x.com/MancerAI_/status/2137703007429263416",
+      "85 B": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/digit85.utf8",
+      "86 B": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit86.utf8"
     },
     "cover": "digits",
     "size": "78–154 B",
@@ -344,15 +348,15 @@
       "154 B 和 147 B 程序分别答对 9,511 和 9,526 张，其中 9,324 张都答对。在答案不一致的样本里，187 张只有前者正确，202 张只有后者正确，64 张双方都错。选择下方样本可以查看两个程序的判断。"
     ],
     "note": [
-      "All 60,000 browser predictions match the NumPy and Jelly originals. The six programs disagree on 1,069 test images. Only the 78 B version gets image #115 right. The 130 B and 128 B programs give identical answers. Jelly uses a separate byte-counting convention from Cranmer’s Python challenge.",
-      "浏览器计算的 60,000 个答案与对应原程序逐张一致。六个程序在 1,069 张图上给出不同答案。测试图 #115 只有 78 字节版答对。130 和 128 字节版每张答案都一样。Jelly 的单字节码页和 Cranmer 的 Python 规则分开计量。"
+      "All 100,000 predictions match the original programs. On test image #2118 only the 86 B program gets the 6 right. It first guesses 0. The 130 B and 128 B programs agree on every image. Jelly and Python count bytes differently.",
+      "十万个预测都与原程序一致。第 2118 号测试图只有 86 字节版认对了 6，它第一轮也看成了 0。130 字节和 128 字节程序的所有答案都一致。Jelly 与 Python 的字节规则不同。"
     ],
     "scope": {
       "kind": "unknown",
       "source": "https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/results.json",
       "why": [
-        "The published bytes and test scores establish what the classifiers compute. They do not establish which examples, search algorithm or coding-agent iterations produced each key.",
-        "公开字节串和测试分数能说明分类器怎么算。每个 key 用了哪些样本、通过什么算法找到、编程智能体改了几轮，单凭这些资料无法确认。"
+        "MancerAI describes fitting and selecting binary weights on training data. The original posts for the other classifiers vary in how much they disclose about the search.",
+        "MancerAI 记录了如何在训练集上拟合、筛选二值权重。其他作者公开的搜索细节各不相同。"
       ]
     }
   },

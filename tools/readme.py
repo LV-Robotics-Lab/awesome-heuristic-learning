@@ -242,7 +242,7 @@ def render(entries,media,results,lang,related,bibtex):
                            f'[权重空间编程索引]({wsp})涵盖 349 项工作，可按证据区分哪些用反馈修改程序、哪些直接修改网络。'))
         if category=='recognition':
             scores = {r['source']:r for r in results['entries'] + results['additional']}
-            rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 原帖 | 作者 | 语言 | 测试准确率 |'),
+            rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 来源 | 作者 | 语言 | 测试准确率 |'),
                     '| --- | --- | --- | ---: |']
             for name,url in by_id['mnist']['links'].items():
                 if not name.endswith(' B'):
@@ -251,8 +251,8 @@ def render(entries,media,results,lang,related,bibtex):
                 author = {'SolsticeEm73365':'aiusecaneverything', '_Wolfino':'Wolfino','ke_vgeniy':'Eugenio'}.get(score['name'],score['name'])
                 language = 'Python + NumPy' if score['language']=='NumPy' else score['language']
                 rows.append(f'| [{score["bytes"]} B]({url}) | {author} | {language} | {score["test"]/results["out_of"]["test"]:.2%} |')
-            parts += ['\n'.join(rows),t('Our [JavaScript implementations](tools/compact/README.md) reproduced all six scores on the full test set. Jelly uses its own single-byte encoding and falls outside the Python rules.',
-                                         '六个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。')]
+            parts += ['\n'.join(rows),t('Our [JavaScript implementations](tools/compact/README.md) reproduced all ten scores on the full test set. Jelly uses its own single-byte encoding and falls outside the Python rules.',
+                                         '十个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。')]
     parts += [t('## Related sources','## 相关资料'),
               t('These comparisons include compressed neural networks, different scoring rules and illustrative examples. Each link opens a source note with the available original media.',
                 '以下对照资料包括压缩神经网络、评分规则不同的任务和解释性案例。每个链接都可查看原始出处和已有的原始媒体。'),

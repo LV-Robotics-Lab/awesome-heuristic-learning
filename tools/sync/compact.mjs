@@ -41,6 +41,7 @@ try{
     [147,['','∂y','∂²y','X·∂²y','iFFT','iFFT','key','W']],
     [130,['','r','Shift','Align','Edges','dx·dy','sin','key','W']],
     [128,['','r','Shift','Align','Edges','dx·dy','sin','key','W']],
+    ...[79,80,85,86].map(n=>[n,['X',...Array.from({length:9},(_,i)=>(i+1)+'/9'),'√X','Re g','Im Z','Re A','sin','key','W',...(n===86?['','f′']:[])]]),
     [78,['X',...Array.from({length:7},(_,i)=>(i+1)+'/7'),'√X','Re g','Im Z','Re A','sin','key','W']],
     [96,['','Edges','dy.T','D·A','B','5×5×3','sin','key','W']]
   ]){
@@ -50,13 +51,15 @@ try{
         const state=stepOnce(),canvas=document.querySelector('.d-display');
         return {...state,drawn:writes,band:Number(canvas.dataset.line),desc:canvas.ariaLabel};
       });
-      const row=size===78?(i===0?0:Math.max(1,i-6)):i;
+      const count=size===78?7:size<=86?9:1;
+      const row=i===0?0:Math.max(1,i-count+1);
       assert.equal(step.line,row);assert.equal(step.band,row);
-      if(size===78&&i>0&&i<=7)assert.match(step.call,/addPairs/);
+      if(size<=86&&i>0&&i<=count)assert.match(step.call,/addPairs/);
       if(expected[i])assert.ok(step.drawn.includes(expected[i]),size+' '+i+' '+step.drawn);
       if(i<expected.length+1)assert.match(step.desc,/prediction —/);
       else assert.ok(step.desc.endsWith(step.value.match(/\d(?=\]?$)/)[0]));
-      if(i===expected.length)assert.match(step.call,size===78?/vote ×10/:/row.reduce ×10/);
+      if(size===86&&row===10)assert.match(step.call,/addFeedback/);
+      if(i===expected.length||size===86&&row===9)assert.match(step.call,size<=86?/vote ×10/:/row.reduce ×10/);
     }
     console.log('MNIST',size,'visible features, key, weights and prediction');
   }

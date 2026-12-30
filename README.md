@@ -126,7 +126,7 @@ The pen, Revo3 and Wuji controllers run in MuJoCo. Byte counts include controlle
 
 ## Recognition
 
-- **[MNIST classification](https://paperpaper886.github.io/mnist-byte-golf-bench/)** – Two NumPy programs disagree on 453 of 10,000 test digits. Inspect individual predictions in the gallery. <sub>Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai · 2026</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#mnist) · [Verification](tools/MNIST.md) · [Media & sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-mnist)
+- **[MNIST classification](https://paperpaper886.github.io/mnist-byte-golf-bench/)** – Two NumPy programs disagree on 453 of 10,000 test digits. Inspect individual predictions in the gallery. <sub>Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai · MancerAI · 2026</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#mnist) · [Verification](tools/MNIST.md) · [Media & sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-mnist)
 - **[CIFAR-100 · Learned rules](https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports)** – The 1.62 MB rules program classified 7,207 of 10,000 CIFAR-100 test images correctly (72.07%). The author reports 72.02% on validation. <sub>Jiayi Weng · 2026</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#cifar100) · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-cifar100)
 - **[ImageNet classification](https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet)** – Version 6.3 uses a learned vocabulary of 992 visual patterns to choose among 1,000 labels. It got 32,997 of 50,000 ImageNet validation photos right. <sub>Jiayi Weng · 2026</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#imagenet) · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-imagenet)
 - **[HL-ImageNet](https://github.com/xisen-w/hl-imagenet)** – Extra checks fixed 579 training errors and overturned six correct answers. On 2,000 validation photos they fixed 167 errors and introduced 194. <sub>Xisen Wang · 2026</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hlimage) · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-hlimage)
@@ -149,8 +149,12 @@ The pen, Revo3 and Wuji controllers run in MuJoCo. Byte counts include controlle
 | [128 B](https://x.com/_Wolfino/status/2137360517400588661) | Wolfino | Jelly | 96.66% |
 | [96 B](https://x.com/ke_vgeniy/status/2137479075799208140) | Eugenio | Jelly | 95.13% |
 | [78 B](https://x.com/AngadBasandrai/status/2137844243133784074) | Angad Basandrai | Jelly | 95.08% |
+| [79 B](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit79.utf8) | MancerAI | Jelly | 95.22% |
+| [80 B](https://x.com/MancerAI_/status/2137703007429263416) | MancerAI | Jelly | 95.26% |
+| [85 B](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/digit85.utf8) | MancerAI | Jelly | 95.70% |
+| [86 B](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit86.utf8) | MancerAI | Jelly | 94.94% |
 
-Our [JavaScript implementations](tools/compact/README.md) reproduced all six scores on the full test set. Jelly uses its own single-byte encoding and falls outside the Python rules.
+Our [JavaScript implementations](tools/compact/README.md) reproduced all ten scores on the full test set. Jelly uses its own single-byte encoding and falls outside the Python rules.
 
 ## Generation
 

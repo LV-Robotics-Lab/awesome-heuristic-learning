@@ -126,7 +126,7 @@
 
 ## 识别
 
-- **[MNIST 手写数字识别](https://paperpaper886.github.io/mnist-byte-golf-bench/)** – 两个 NumPy 程序对 10,000 张测试图中的 453 张给出了不同答案。可以在演示页逐张对照。 <sub>Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#mnist) · [复算方法](tools/MNIST.md) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-mnist)
+- **[MNIST 手写数字识别](https://paperpaper886.github.io/mnist-byte-golf-bench/)** – 两个 NumPy 程序对 10,000 张测试图中的 453 张给出了不同答案。可以在演示页逐张对照。 <sub>Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai · MancerAI · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#mnist) · [复算方法](tools/MNIST.md) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-mnist)
 - **[CIFAR-100 · 规则分类器](https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports)** – 作者的 1.62 MB 规则分类器在 10,000 张 CIFAR-100 测试图片中答对 7,207 张（72.07%），验证集为 72.02%。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cifar100) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-cifar100)
 - **[ImageNet 图像分类](https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet)** – 6.3 用学到的 992 个视觉模式给 1,000 个类别打分。在作者的 ImageNet 验证集上，50,000 张照片中首选答对了 32,997 张。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#imagenet) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-imagenet)
 - **[HL-ImageNet](https://github.com/xisen-w/hl-imagenet)** – 附加规则在训练集上改对了 579 张、改错了 6 张。在 2,000 张验证图片上，改对了 167 张，却改错了 194 张。 <sub>Xisen Wang · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hlimage) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hlimage)
@@ -141,7 +141,7 @@
 - **[表格结构识别](https://github.com/Saidgurbuz/table-extract-hl)** – 给一张裁好的表格图，程序无需识别文字，就能判断边界在哪、哪些单元格该合并。 <sub>@saidgurbuz · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-table-grid)
 - **[EvoCode · 文本和数字](https://github.com/zirui/evocode)** – 短程序在运行时还需要多少数据？用四项实验比较短语投票、字符计数和近邻分类。 <sub>zirui · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-evo-bench)
 
-| MNIST 原帖 | 作者 | 语言 | 测试准确率 |
+| MNIST 来源 | 作者 | 语言 | 测试准确率 |
 | --- | --- | --- | ---: |
 | [154 B](https://x.com/MilesCranmer/status/2137236204248764563) | Miles Cranmer | Python + NumPy | 95.11% |
 | [147 B](https://x.com/SolsticeEm73365/status/2137307196853739661) | aiusecaneverything | Python + NumPy | 95.26% |
@@ -149,8 +149,12 @@
 | [128 B](https://x.com/_Wolfino/status/2137360517400588661) | Wolfino | Jelly | 96.66% |
 | [96 B](https://x.com/ke_vgeniy/status/2137479075799208140) | Eugenio | Jelly | 95.13% |
 | [78 B](https://x.com/AngadBasandrai/status/2137844243133784074) | Angad Basandrai | Jelly | 95.08% |
+| [79 B](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit79.utf8) | MancerAI | Jelly | 95.22% |
+| [80 B](https://x.com/MancerAI_/status/2137703007429263416) | MancerAI | Jelly | 95.26% |
+| [85 B](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/digit85.utf8) | MancerAI | Jelly | 95.70% |
+| [86 B](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit86.utf8) | MancerAI | Jelly | 94.94% |
 
-六个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。
+十个成绩均用[网页的 JavaScript 实现](tools/compact/README.md)在完整测试集上独立复算。Jelly 采用自己的单字节码页，不属于 Python 规则组。
 
 ## 生成
 

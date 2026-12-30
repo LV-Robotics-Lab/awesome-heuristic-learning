@@ -1,7 +1,13 @@
 {
   "browser": "159.0.8154.113",
   "source": "paperpaper886/mnist-byte-golf-bench/c3ba9f390b811a86a77c479929c320d5ca96d34e/data.js",
-  "extra": "https://github.com/AngadBasandrai/mnist-78/blob/ad08a42ef3ec24ba9eeae4605375cafee631009e/model78.jelly",
+  "extra": [
+    "https://github.com/AngadBasandrai/mnist-78/blob/ad08a42ef3ec24ba9eeae4605375cafee631009e/model78.jelly",
+    "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit79.jelly",
+    "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/six/digit80.jelly",
+    "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/digit85.jelly",
+    "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit86.jelly"
+  ],
   "records": [
     {
       "bytes": 154,
@@ -38,8 +44,32 @@
       "matched": 10000,
       "correct": 9508,
       "sha256": "2de85112b128b076c23ff8fc7ed6eb9f642eb4d7198b86f0c0cb017f1e1b9f4f"
+    },
+    {
+      "bytes": 79,
+      "matched": 10000,
+      "correct": 9522,
+      "sha256": "c2942cde99fc1c43105ae96cfecd39845171dde047b04f29e93e2c491c5d110e"
+    },
+    {
+      "bytes": 80,
+      "matched": 10000,
+      "correct": 9526,
+      "sha256": "eb3d74a83d993dd3a580a69772e20f4cfe46c9320e3daad7eaa2a119da74a506"
+    },
+    {
+      "bytes": 85,
+      "matched": 10000,
+      "correct": 9570,
+      "sha256": "cccaace524deaab59467ca6db5bb3339225f8bd3653cb1dcb7ef4a221947d0f5"
+    },
+    {
+      "bytes": 86,
+      "matched": 10000,
+      "correct": 9494,
+      "sha256": "50508d5748e9b58f756e13cb08e17fdb43a084bb316433c9ee7a0f015182cb0f"
     }
   ],
-  "different": 1069,
-  "allWrong": 74
+  "different": 1317,
+  "allWrong": 52
 }

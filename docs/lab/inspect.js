@@ -1,5 +1,5 @@
 import {inspectWuji} from './wuji/inspect.js';
-import {guide} from './guide.js?v=bits';
+import {guide} from './guide.js?v=readout';
 
 function add(parent, tag, className, label) {
   const el=document.createElement(tag);
