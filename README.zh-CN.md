@@ -202,6 +202,7 @@
 
 - **[EvoPolicyGym](https://arxiv.org/abs/2607.02440)** – 智能体在固定交互预算内反复修改策略文件，评测跟踪版本变化和未见样本上的表现。 <sub>Wang et al. · 2026</sub> · [代码](https://github.com/Linzwcs/EvoPolicyGym) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-evogym)
 - **[GenesisBench](https://genesisbench.benchflow.ai/)** – 智能体从给定的机器人控制器或规划器出发，在开发时查询结果。独立评测器在隐藏样本上运行提交的程序。 <sub>BenchFlow · 2026</sub> · [代码](https://github.com/benchflow-ai/GenesisBench) · [策略](https://github.com/benchflow-ai/GenesisBench/blob/main/tasks/simulation_heuristics_ant_v1/starter_policy/policy.py)
+- **[真机运动控制挑战](https://x.com/Trinkle23897/status/2138391328027443515)** – 仿真里跑通的步态，第一次上真机能成功多少次？翁家翌邀请团队公开零样本迁移成功率，以及根据真机反馈改过几次策略。 <sub>Jiayi Weng · 2026</sub> · [试验要求](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-locomotion-challenge)
 - **[ControlHarbor](https://arxiv.org/abs/2611.16867)** – 每次提交一个 Python 控制器。测试检查它能否在扰动和留出种子下继续满足设计要求。 <sub>Wei et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-controlharbor)
 - **[SEAL](https://arxiv.org/abs/2607.24300)** – 当智能体同时写策略和测试，会发生什么？独立检查可以拒绝那些只在自编测试上有效的修改。 <sub>Guo et al. · 2026</sub>
 - **[Heuristic-NLP · 15 项评测](https://heuristic-nlp.github.io/)** – 十个编程智能体分别用三轮迭代为 15 项语言评测编写程序。 <sub>Heuristic-NLP · 2026</sub> · [代码](https://github.com/heuristic-nlp/heuristic-nlp.github.io) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-nlp-benchmark)

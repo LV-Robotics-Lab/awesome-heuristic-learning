@@ -30,6 +30,7 @@ $('#scope').onchange=ev=>changeScope(ev.target.value);
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
 const groups={all:['All','全部'],control:['Robotics','机器人'],jepa:['Solved JEPA & related','Solved JEPA 专题'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],weights:['Weight space','权重空间'],algorithms:['Learning algorithms','学习算法'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
 const labels={
+  'Simulation question':'仿真提问',
   'Highway':'高速路','Roundabout':'环岛','Racetrack':'赛道',
   'Version 0.2':'0.2 版发布帖','Release notes':'版本说明','Paired results':'配对结果','Check results':'核对试验记录',
   'Head model':'头部代码','Views':'八视图','Experiment':'实验',

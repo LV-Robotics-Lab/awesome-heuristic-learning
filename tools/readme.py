@@ -65,7 +65,7 @@ LABELS = {
     'Prompt': '提示词', 'Other tasks': '其他任务', 'Project': '项目页', 'Paper': '论文',
     'Optimizer': '优化器', 'Full text': '全文', 'Demo': '演示',
     'Protocol':'实验设置', 'Report':'实验分析', 'History':'迭代记录',
-    'Tykoo · Commentary':'Tykoo · 观点整理','Challenge':'原挑战','Archive':'压缩包','Folding towels':'叠毛巾','LEAP cube':'LEAP 方块旋转','Pen spinning':'转笔',
+    'Tykoo · Commentary':'Tykoo · 观点整理','Challenge':'原挑战','Simulation question':'仿真提问','Archive':'压缩包','Folding towels':'叠毛巾','LEAP cube':'LEAP 方块旋转','Pen spinning':'转笔',
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
@@ -157,6 +157,9 @@ def bullet(e, site, lang):
         refs.append(link(('48 starting ticks','48 个起点对照')[lang],SITE+'essay/#phase-sweep'))
     # The catalog preserves every source, benchmark, and video. Keep each
     # reference list short here and keep the primary source on the work title.
+    if key=='locomotion-challenge':
+        refs.append(link(('Trial requirements','试验要求')[lang],site+'#notes-'+key))
+        return format_row(e, name, url, text, refs)
     if key=='mnist':
         refs.append(link(('Verification','复算方法')[lang],'tools/MNIST.md'))
     if key in ('pong','go'):

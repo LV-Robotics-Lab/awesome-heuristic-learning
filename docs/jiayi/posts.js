@@ -61,6 +61,11 @@ window.postLinks = {
     "Phase 2": "https://x.com/learningPikachu/status/2058748470299619503",
     "Weng’s quote": "https://x.com/Trinkle23897/status/2054084570329550933"
   },
+  "locomotion-challenge": {
+    "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
+    "Simulation question": "https://x.com/mike_chong_zh/status/2138392118817444317",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261"
+  },
   "langid": {
     "Code": "https://github.com/krisgale34/micro-langid",
     "Comment": "https://x.com/Trinkle23897/status/2137576379797700707",

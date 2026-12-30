@@ -338,6 +338,9 @@ function discussion(){
   const q='Weng’s quote',normal=['X',q];
   const groups=[
     [t('Robots and physical control','机器人与物理控制'),[
+      ['locomotion-challenge',t('Real-robot locomotion challenge','真机运动控制挑战'),['Challenge','Simulation question'],false,
+       t('Weng invites teams to develop a gait in simulation and test the frozen policy on hardware. The usual target is at least 90% success over ten or more independent trials. Report the first transfer and every change prompted by a real run.',
+         '翁家翌邀请团队在仿真中开发步态，冻结策略后上真机。通常要求至少 10 次独立真机试验，成功率不低于 90%。需报告首次迁移成功率和根据真机反馈修改策略的次数。')],
       ['so101','SO-101 · XuyangZz',normal,false,
        t('The arm checks two cameras and joint readings while placing objects. The author reports that the arm completed all 30 round trips between two slots. No public controller has been verified.',
          '机械臂搬运物体时检查两路画面和关节读数。作者报告双槽移杆 30 次往返全部完成。可看真机录像，尚未找到控制程序的公开链接。')],
@@ -402,7 +405,10 @@ function discussion(){
           keys[0]==='Task video'?t('Task video','原任务视频'):t('Original post','原帖');
         const reply=id==='pybot'?t('Weng’s first reply','翁家翌回复一'):
           id==='life'?t('Weng on Wu','翁家翌引用 Wu'):t('Weng’s quote','翁家翌引用');
-        const refs=pair(...keys,original,reply);
+        const refs=id==='locomotion-challenge'?
+          [...pair(...keys,t('Challenge rules','挑战规则'),t('Question about simulation','关于仿真的提问')),
+            link(t('Weng’s reply','翁家翌回复'),urls['Weng’s reply'])]:
+          pair(...keys,original,reply);
         if(id==='pybot')refs.push(link(t('Second reply','回复二'),urls['Weng’s reply']));
         if(id==='life')refs.push(...pair('Yibo Wen','Weng on Wen','Yibo Wen',t('Weng on Wen','翁家翌引用 Wen')));
         if(id==='deng')refs.push(link(t('Deng’s simulation','Deng 的仿真'),urls.X),

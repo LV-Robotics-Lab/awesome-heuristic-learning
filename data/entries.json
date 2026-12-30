@@ -1329,6 +1329,41 @@
     }
   },
   {
+    "id": "locomotion-challenge",
+    "category": "discovery",
+    "name": [
+      "Real-robot locomotion challenge",
+      "真机运动控制挑战"
+    ],
+    "author": "Jiayi Weng",
+    "year": 2026,
+    "summary": [
+      "How well does a gait transfer from simulation? Weng asks teams to report the first hardware success rate and how often real trials led them to change the code.",
+      "仿真里跑通的步态，第一次上真机能成功多少次？翁家翌邀请团队公开零样本迁移成功率，以及根据真机反馈改过几次策略。"
+    ],
+    "links": {
+      "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
+      "Simulation question": "https://x.com/mike_chong_zh/status/2138392118817444317",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261"
+    },
+    "detail": [
+      "Use a publicly available language model. A coding agent can revise the program entirely in simulation. Show which failures led to which edits and disclose all locomotion logic, including SDK calls. State estimation and basic motor control are allowed. No neural network may perform locomotion, even through a vendor API. Keep the same policy on the robot, allowing interface and sensor calibration changes.",
+      "使用公开可用的大模型，可在仿真中完成全部迭代。展示哪一次失败促成了哪一处修改，公开包括 SDK 调用在内的完整运动逻辑。可以用状态估计和基础电机控制，所有层级的运动策略都禁用神经网络。真机运行相同策略，允许必要的硬件接口适配与传感器标定。"
+    ],
+    "note": [
+      "Define success before testing. The default target is at least 90% across ten or more consecutive independent hardware trials with randomized starts. Special tasks may specify a different criterion in advance. Publish the code revision, simulator, configuration, evaluation, unassisted hardware video and all trial records including failures.",
+      "先定义成功，再冻结策略。通常要求随机初始条件下连续进行至少 10 次独立真机测试，成功率不低于 90%。特殊任务可事先另定合理标准。需公开代码版本、仿真配置、评测程序、无人工遥控的真机视频，以及包含失败的完整记录。"
+    ],
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://x.com/Trinkle23897/status/2138391328027443515",
+      "why": [
+        "These are the challenge rules. A simulation score alone cannot establish performance on a physical robot.",
+        "这里列的是挑战规则。单凭仿真得分无法判断真机表现。"
+      ]
+    }
+  },
+  {
     "id": "controlharbor",
     "category": "discovery",
     "name": [

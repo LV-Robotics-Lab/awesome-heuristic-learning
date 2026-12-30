@@ -86,7 +86,14 @@ try{
       id:r.dataset.project,sources:[...r.querySelectorAll('.thread-posts a')].map(a=>a.href),
       notes:r.querySelector('a').href,run:r.querySelector('.go-link')?.href
     })));
-    assert.equal(items.length,13);
+    assert.equal(items.length,14);
+    const hardware=items.find(r=>r.id==='locomotion-challenge');
+    assert.ok(hardware&&!hardware.run);
+    assert.deepEqual(hardware.sources,[
+      'https://x.com/Trinkle23897/status/2138391328027443515',
+      'https://x.com/mike_chong_zh/status/2138392118817444317',
+      'https://x.com/Trinkle23897/status/2138392604522025261'
+    ]);
     assert.equal(new Set(items.map(r=>r.id)).size,items.length);
     let quotes=0;
     for(const {id,notes,run,sources} of items){
@@ -99,12 +106,12 @@ try{
       const weng=sources.filter(h=>h.includes('/Trinkle23897/status/'));
       if(id==='pybot')assert.equal(weng.length,2);
       else quotes+=weng.length;
-      assert.equal(weng.length,['pybot','life','pen'].includes(id)?2:1,id);
+      assert.equal(weng.length,['pybot','life','pen','locomotion-challenge'].includes(id)?2:1,id);
       const prefix=lang==='zh'?'?lang=zh':'';
       assert.equal(notes,new URL(prefix+'#notes-'+id,base).href);
       if(run)assert.equal(run,new URL(prefix+'#'+id,base).href);
     }
-    assert.equal(quotes,14);
+    assert.equal(quotes,16);
     const checkbox=page.locator('.thread-toggle input');
     for(const width of [1440,820,375,320]){
       await page.setViewportSize({width,height:820});
@@ -115,6 +122,14 @@ try{
       await checkbox.uncheck();
       assert.equal(await list.count(),items.length);
     }
+    await page.locator('[data-project=locomotion-challenge] a').first().click();
+    const challenge=page.locator('dialog[open]');
+    await challenge.waitFor();
+    assert.ok((await challenge.innerText()).includes('90%'));
+    assert.equal(await challenge.locator('.notes-run,#player').count(),0);
+    assert.equal(await challenge.locator('.links a[href^="https://x.com/"]').count(),3);
+    assert.ok(await challenge.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.locator('[data-project=so101] a').first().click();
     await page.locator('dialog[open]').waitFor();
     assert.ok((await page.locator('dialog[open]').innerText()).includes('SO-101'));
