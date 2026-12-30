@@ -1,4 +1,4 @@
-import {attachChecks} from './checks.js?v=pybot';
+import {attachChecks} from './checks.js?v=hlimage';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=dex';
 import {original} from './upstream.js';
@@ -53,7 +53,16 @@ function goControls(id,signal){
 }
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
-const keys=Object.keys(window.labCases);
+const keys=Object.keys(window.labCases).filter(id=>id!=='hlimage');
+function imagePicker(id){
+  const select=document.createElement('select');
+  select.className='image-picker';
+  select.setAttribute('aria-label',tr('Image classification experiment','图像分类实验'));
+  for(const key of ['cifar100','hlimage'])select.add(new Option(cases[key][2],key));
+  select.value=id;
+  select.onchange=()=>{location.hash=select.value};
+  return select;
+}
 const icons={
   play:'M7 4v16l13-8Z',pause:'M8 5v14M16 5v14',step:'M5 5v14l10-7ZM19 5v14',
   reset:'M4 11a8 8 0 1 1 2 6M4 4v7h7',code:'m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
@@ -162,6 +171,7 @@ function choose(id,scroll=false,restore=null){
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
     url.searchParams.delete('frame');
     if(active==='mnist')url.searchParams.delete('model');
+    if(active==='hlimage')url.searchParams.delete('pair');
     if(active==='commands')for(const key of ['word','set'])url.searchParams.delete(key);
     if(active==='cifar100')for(const key of ['model','example','rule'])url.searchParams.delete(key);
     if(active==='fivedemos')for(const key of ['task','revision','layout'])url.searchParams.delete(key);
@@ -171,19 +181,19 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(goModes.includes(id)?'go63':id==='ant'?'envpool':id);
+  markTab(goModes.includes(id)?'go63':id==='ant'?'envpool':id==='hlimage'?'cifar100':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(id==='pybot'){
-    panel.textContent=tr('Opening the conversation…','正在准备对话…');
+  if(id==='pybot'||id==='hlimage'){
+    panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./pybot/index.js?v=1').then(async ({mount})=>{
+    import('./'+id+'/index.js?v=1').then(async ({mount})=>{
       if(signal.aborted)return;
-      await mount({panel,signal,svg,tr,pretty});
+      await mount({panel,signal,svg,tr,pretty,imagePicker});
       if(!signal.aborted)attachChecks(panel,{id,t:tr});
     }).catch(error=>{
       if(!signal.aborted){
-        panel.textContent=tr('Could not load the conversation. Reload to retry.','无法加载对话，请刷新重试。');
+        panel.textContent=tr('Could not load this experiment. Reload to retry.','无法加载实验，请刷新重试。');
         console.error(error);
       }
     });
@@ -504,6 +514,7 @@ function choose(id,scroll=false,restore=null){
     }else{
       const mod=await import('./'+moduleName+'/index.js?v='+(id==='cifar100'?'texture':id==='classic'?'contact':id==='tanks'?'rk4':id==='commands'?'list':id==='mnist'?'all':'elbow'));
       if(ticket!==session)return;
+      if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}
       runner=new Runner(task);loaded();refresh();

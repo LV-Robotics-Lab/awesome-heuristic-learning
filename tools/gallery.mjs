@@ -8,7 +8,7 @@ const base=process.argv[2]||'http://127.0.0.1:4198/';
 const tasks=['pen','ball','go63','fivedemos','mnist','cifar100','langid','commands','pybot','classic','tanks','envpool'];
 const choices=[
   ['#pen','6,144'],['#ball','210,000'],['#go63','105,412'],['#fivedemos','3,072'],
-  ['#mnist','50,000'],['#cifar100','110,000'],['#langid','2,368'],['#commands','6,835'],
+  ['#mnist','50,000'],['#hlimage','4,000'],['#cifar100','110,000'],['#langid','2,368'],['#commands','6,835'],
   ['#pybot','11,155'],['#classic','287,049'],['#tanks','0.218923'],['#envpool','2,339,427'],
   ['#go','545,534'],['?player=62-selected#go63','106,219'],['?player=63-start#go-check','100,987'],
   ['?player=62-start#go-check','120,951'],['?grip=adjusted#pen','17.6'],

@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='hlimage')return row(t('HL-ImageNet · Phase 2','HL-ImageNet · 第二阶段'),
+    t('Chrome and native Python agreed on all 4,000 Tiny ImageNet photos before and after verification. The last eight checks raised training accuracy from 55.35% to 84.00%. Validation accuracy fell from 51.90% to 50.55%.',
+      '对 4,000 张 Tiny ImageNet 照片，Chrome 和原生 Python 在附加检查前后的分类逐张一致。八轮额外检查把训练准确率从 55.35% 提到 84.00%，验证准确率从 51.90% 降至 50.55%。'),
+    t('The six pairs illustrate a rule helping on a training photo and hurting on a validation photo. The classifier has ten labels. A photo of another object still gets one of them.',
+      '六组对照分别展示同一条规则如何把训练图改对、把验证图改错。程序只有十个候选标签，其他物体也会被分到这十类中。'),
+    'hlimage/README.md','hlimage/browser.csv',t('Browser predictions','浏览器逐张预测'));
   if(id==='pybot')return row(t('PyBot · Public release','PyBot · 公开版'),
     t('We tested five conversations in Chrome and native Python. All 20 replies, 45 candidates and 11,155 executed line numbers in turn() matched in order.',
       '在 Chrome 和本机 Python 中分别运行 5 段对话。20 条回答、45 条候选回复和 turn() 中的 11,155 次执行行记录按顺序逐项一致。'),

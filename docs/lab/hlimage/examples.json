@@ -1,0 +1,86 @@
+{
+  "fruit": {
+    "train": {
+      "file": "n07753592_275.JPEG",
+      "truth": "banana",
+      "rgb": "1d3bb2776952f85675b161cbe669e37cd745c46476fae0ee6e14c7be94dcb001",
+      "sha": "c1b8e11e019ac7169b287bd752524201e6a355069e4b6e403f02efe4c5f89a3a"
+    },
+    "val": {
+      "file": "n07747607_369.JPEG",
+      "truth": "orange",
+      "rgb": "60bf1e1affba9b300ce87951450692d067c0242e9f29482275e6d623c0fe7e4e",
+      "sha": "ce88cc3dd6b1adc7ebf79d1a78b5ebd16ade4305b7b7683804c1446d14e456f9"
+    }
+  },
+  "animals": {
+    "train": {
+      "file": "n02099601_167.JPEG",
+      "truth": "golden_retriever",
+      "rgb": "763183c62e17305b3e7726546b4e4da328c0337c3291a0895617ea244ca4b53b",
+      "sha": "dacbb8be88eef350c2f87da9b9d9a64f7626ff503d4692a80cbb02113546a144"
+    },
+    "val": {
+      "file": "n02132136_367.JPEG",
+      "truth": "brown_bear",
+      "rgb": "ee91e9bd66aad4573494af89fa55ccfd53b63f29d0028fa0b57d5654ce7ef014",
+      "sha": "7428d05e019eb8ba4c7d3b8ca831981ec4ac75c0003d9c617bbbb6b74f4de2c7"
+    }
+  },
+  "vehicles": {
+    "train": {
+      "file": "n04146614_196.JPEG",
+      "truth": "school_bus",
+      "rgb": "fe182e73b817aea91991a978bd868f880b88d6b8d4395f1d2323782540e2f70d",
+      "sha": "160c09ec171021745408bf61e054a02adf088aac846924e86db5dcaac48e6e84"
+    },
+    "val": {
+      "file": "n04285008_322.JPEG",
+      "truth": "sports_car",
+      "rgb": "9a2ba6b9625168af94c221ad1d7dfd05900d12c39cbea52e66f14f62edb61509",
+      "sha": "34485c8fc9431e628a3c39125984de5a782ab97f6dd028b9210fa82b7992be25"
+    }
+  },
+  "forest": {
+    "train": {
+      "file": "n02132136_179.JPEG",
+      "truth": "brown_bear",
+      "rgb": "9c5395ba770efe92377daf8c07ba39ef2e5ca65110100703855b656d3ed1546f",
+      "sha": "3b628c52fc411297c3f88baa030e75284871ec81d1821c12daff344cec23facc"
+    },
+    "val": {
+      "file": "n07734744_441.JPEG",
+      "truth": "mushroom",
+      "rgb": "8f05c10ffc8c5bd63818d1f2f9908337876f98ffa58ad1fc88df5b9696f0c42e",
+      "sha": "72c00f3dc830a54cb2ce9e626c37d62328f21193c6e460bb0fb8b1c7c6ff5435"
+    }
+  },
+  "ocean": {
+    "train": {
+      "file": "n01910747_161.JPEG",
+      "truth": "jellyfish",
+      "rgb": "d67007d3eedac4d03239a1b3b0baab06381f8d0b4d0a488a2b6bfc947b3bb0a7",
+      "sha": "a431ddaac06ef93a248fff4a6547f06798c8236d029bcbe69784736e89a00820"
+    },
+    "val": {
+      "file": "n02056570_344.JPEG",
+      "truth": "king_penguin",
+      "rgb": "9f6f9d99266e061ca4f2d518edb525e02a337ea226748fa0dcc688ef7782611f",
+      "sha": "35e542ec3f4e62a03189cd009d53778bcf1d1549338520cfa610c8055f374faa"
+    }
+  },
+  "orange": {
+    "train": {
+      "file": "n04398044_217.JPEG",
+      "truth": "teapot",
+      "rgb": "901e458ffb722e8e36fc474dfb7f68b7f8d1256bc1fb680d5aa1d660f2dcd6f9",
+      "sha": "11b69a7417fbaea72b834d06f98f80e69aca48fb4790cd4ffd2f00835f911666"
+    },
+    "val": {
+      "file": "n07747607_328.JPEG",
+      "truth": "orange",
+      "rgb": "9ee372c944c9b603ad5ff65be76f1372257ed32c5df83fa1db91568d8eae8daf",
+      "sha": "ae2f8f743227c46b28ca5c42b03660a01e65b4b1af541cd08a97a8d903fafe79"
+    }
+  }
+}
