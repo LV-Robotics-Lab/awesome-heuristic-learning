@@ -1,6 +1,6 @@
 # ImageNet 6.3 in the browser
 
-Try [a giant panda](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=11#imagenet), [a mistake](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=13#imagenet), or your own photo. Pick **Run** to calculate five scores. Use the menu above the predictions to compare the browser result before and after reranking with either version of Jiayi Weng's published predictions.
+The default curated demonstration intentionally mixes eight correct first choices and two mistakes across all nine available classes, and is not used to estimate accuracy. Each original class group and every one of the 90 original photo links remains available. Try [a giant panda](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=11#imagenet), [a mistake](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?photo=13#imagenet), or your own photo. Pick **Run** to calculate five scores. Use the menu above the predictions to compare the browser result before and after reranking with either version of Jiayi Weng's published predictions.
 
 ## What does the program learn?
 
@@ -25,7 +25,7 @@ The [trace](../../docs/lab/imagenet/engine.js) advances with actual [WebAssembly
 | ImageNetV2 Matched Frequency, 10,000 | Top 1 | 4,420 | 5,212 | 1,336 | 544 |
 | | Top 5 | 6,522 | 7,143 | 1,136 | 515 |
 
-**Fresh inference.** We take every complete non-metadata JPEG in the first 12 MiB of the [pinned ImageNetV2 archive](https://huggingface.co/datasets/vaishaal/ImageNetV2/tree/d626240be2538720e83103a0e1178d24aca8b12c). This yields 90 images in archive order, ten from each of nine classes. They provide a test of the implementation and are too clustered to estimate accuracy. Each JPEG must match the SHA-256 recorded by the author. The browser fetches one JPEG at a time using a byte range. The photos and weights are not redistributed here.
+**Fresh inference.** We take every complete non-metadata JPEG in the first 12 MiB of the [pinned ImageNetV2 archive](https://huggingface.co/datasets/vaishaal/ImageNetV2/tree/d626240be2538720e83103a0e1178d24aca8b12c). This yields 90 images in archive order, ten from each of nine classes. They provide a test of the implementation and are too clustered to estimate accuracy. Against their dataset labels, the published 6.3 ranks, local CPU ranks and earlier browser ranks each give 57/90 Top‑1 (63.33%) and 72/90 Top‑5 (80%). The Italian greyhound class alone gives 2/10 Top‑1; this is a fixed, single-class group, not the entire model or gallery. The curated demo group is intentionally hand-selected from these photos, so its accuracy is not a benchmark. Each JPEG must match the SHA-256 recorded by the author. The browser fetches one JPEG at a time using a byte range. The photos and weights are not redistributed here.
 
 | Implementation | First choice agrees with published 6.3 | Same five in the same order |
 |---|---:|---:|
@@ -89,3 +89,18 @@ kill "$server"
 ```
 
 Set `WEIGHTS="$src/6.3/model/data.pt"` in the browser check environment to supply the same checkpoint via Playwright. It still has to pass the in-browser digest check. `PIXELS_ONLY=1` skips all model downloads and checks JPEG and resize hashes only.
+
+
+### Independently rerun the curated tour and retained failure
+
+A December 30 check used Node 24 and the same checked-in WebAssembly engine and Pillow 13 RGB decoder. Every source JPEG, decoded RGB buffer, and input crop matched the pinned hashes. All ten curated tour photographs returned the author's exact ordered top five, giving 8/10 correct Top‑1 and 9/10 Top‑5. An additional cowboy hat photograph (#90) reproduced the author's miss. The [11 inference records](node-curated.csv) include before/after predictions and the known labels; timings from Node are not phone/browser or GPU latency. This is a fresh numerical replay of the site engine, not a fresh browser graphics test or new benchmark.
+
+```sh
+# Prepare the archived images and pinned model following the download commands above.
+python3 tools/imagenet/node-inputs.py "$work/v2-head.tar" "$work/rgb"
+node tools/imagenet/node-check.mjs "$work/rgb" "$src/6.3/model/data.pt" "$work/node.csv"   1,11,21,28,32,41,54,61,74,81,90
+# Omit the final comma-separated list to run all 90.
+# The timing column is not expected to match across computers.
+```
+
+The full follow-up retained every one of the 90 photographs, not just the demonstration. [The fresh Node WASM results](node-full.csv) exactly matched the previous browser’s ordered five before and after reranking on all 90. Against the dataset labels, Top‑1 was 51/90 before reranking and 57/90 (63.33%) after reranking; Top‑5 was 72/90 (80.00%) both times. Compared with the published 6.3 results, first choices matched 90/90, Top‑5 label sets matched 89/90, and ordered Top‑5 matched 85/90. All source bytes, decoded RGB buffers and resized crops matched their recorded hashes. These are the same nine archive-order classes, not a new representative ImageNet sample.

@@ -57,7 +57,11 @@ try{
   await page.goto(new URL('#imagenet',base).href,{waitUntil:'domcontentloaded'});
   await until('.runstate','Ready');
   assert.equal(await q('.im-truth strong').textContent(),'giant panda');
-  assert.equal(await q('.im-ranks select').inputValue(),'here');
+  assert.equal(await q('.im-ranks select').inputValue(),'v63');
+  assert.equal(await q('.im-group').inputValue(),'showcase');
+  assert.equal(await q('.im-nav span').textContent(),'1 / 10');
+  assert.match(await page.locator('.im-selection-stats').textContent(),/Curated demonstration \(not a benchmark\).*Top.1 8\/10.*Top.5 9\/10/);
+  assert.equal(new URL(page.url()).searchParams.get('gallery'),'showcase');
   assert.equal(await ranks('v63'),native[10][9]);
   assert.equal(await ranks('v62'),(await page.evaluate(async()=>(
     await (await fetch('lab/imagenet/examples.json')).json()).photos[10].v62)).join(' '));
@@ -119,6 +123,15 @@ try{
   assert.equal(hash(await q('.im-source pre').textContent()),'975d91b0dd980d7c88977646cca1c3472d02c4d3d7b74466a359ad1ecd4c5f80');
   await q('[data-mode=trace]').click();
   await q('.im-next').click();await until('.runstate','Ready');
+  assert.equal(new URL(page.url()).searchParams.get('photo'),'32');
+  assert.equal(await q('.im-nav span').textContent(),'2 / 10');
+  await q('.im-prev').click();await until('.runstate','Ready');
+  assert.equal(new URL(page.url()).searchParams.get('photo'),'11');
+  await q('.im-group').selectOption('1');
+  await until('.runstate','Ready');
+  assert.equal(new URL(page.url()).searchParams.get('gallery'),null);
+  assert.match(await page.locator('.im-selection-stats').textContent(),/giant panda.*Top.1 8\/10.*Top.5 8\/10/);
+  await q('.im-next').click();await until('.runstate','Ready');
   await q('.im-next').click();await until('.runstate','Ready');
   assert.equal(new URL(page.url()).searchParams.get('photo'),'13');
   await run(false);
@@ -153,6 +166,7 @@ try{
   await page.locator('.lab-tabs a[href$="#go63"]').click();
   await frame.waitFor({state:'detached'});
   assert.equal(new URL(page.url()).searchParams.get('photo'),null);
+  assert.equal(new URL(page.url()).searchParams.get('gallery'),null);
   await page.goto(new URL('?lang=zh&photo=42#imagenet',base).href,{waitUntil:'domcontentloaded'});
   await until('.runstate','就绪');
   if(process.env.WEIGHTS){
@@ -167,6 +181,8 @@ try{
   await q('.im-group').selectOption('8');
   await until('.runstate','就绪');
   assert.equal(new URL(page.url()).searchParams.get('photo'),'81');
+  await q('.im-group').selectOption('7');await until('.runstate','就绪');
+  assert.match(await page.locator('.im-selection-stats').textContent(),/意大利灵缇.*Top.1 2\/10.*Top.5 7\/10/);
   assert.deepEqual(errors,[]);
   console.log('English and Chinese, task switches, cancellation, 9 widths passed');
 }finally{await browser.close()}
