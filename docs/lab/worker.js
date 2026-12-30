@@ -18,6 +18,7 @@ function geometries(model,id){
   for(let i=0;i<model.ngeom;i++){
     const type=model.geom_type[i];
     if(!type||model.geom_group[i]===3)continue;
+    if(id==='wuji'&&model.geom_group[i]===2)continue;
     if(id==='g1walk'&&(type!==7||model.geom_group[i]!==2))continue;
     const mesh=model.geom_dataid[i];
     const name=model.geomName?model.geomName(i):mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,i)||'';
@@ -49,8 +50,8 @@ function frame(extra={}){
 }
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
-  const mod=await import('./'+(pool?'envpool':id)+'/index.js?v=paths');
-  mj=id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
+  const mod=await import('./'+(pool?'envpool':id)+'/index.js?v=hands');
+  mj=id==='wuji'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
   runner=new Runner(task);

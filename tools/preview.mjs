@@ -10,7 +10,7 @@ const port = Number(process.argv[2] || 4176);
 const types = {'.gz':'application/gzip','.bin':'application/octet-stream','.wasm':'application/wasm','.json':'application/json','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
   '.mjs':'text/javascript','.whl':'application/octet-stream','.py':'text/plain; charset=utf-8','.zip':'application/zip',
   '.woff2':'font/woff2','.svg':'image/svg+xml','.wav':'audio/wav','.mp4':'video/mp4','.jpg':'image/jpeg',
-  '.png':'image/png','.gif':'image/gif','.txt':'text/plain; charset=utf-8'};
+  '.png':'image/png','.gif':'image/gif','.bib':'text/plain; charset=utf-8','.csv':'text/csv; charset=utf-8','.txt':'text/plain; charset=utf-8'};
 createServer(async (req,res) => {
   const end = n => {res.writeHead(n); res.end()};
   if (!['GET','HEAD'].includes(req.method)) return end(405);

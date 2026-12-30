@@ -3,7 +3,7 @@ import {invoke} from '../calls.js';
 // from BrainCoTech/RevoSysID. See the adjacent MIT license.
 const source = 'https://github.com/DavidLXu/revo3-heuristic-learning/blob/02a6f6889383f280f6ab8ff1b3fbbaef496f2983/minimal.py';
 
-import {solver,world} from '../vendor/mj315/index.js?v=revo';
+import {solver,world} from '../vendor/mj315/index.js?v=contacts';
 import {scene,policy} from './model.js?v=joint5';
 
 export async function load({zh, signal, options={}}) {

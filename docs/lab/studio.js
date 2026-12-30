@@ -1,3 +1,4 @@
+import {paintWuji,wujiLighting} from './wuji/paint.js';
 import * as T from './vendor/three.module.min.js';
 import {paintLink,poolSurface,axles} from './envpool/stage.js?v=gym11';
 import {floor as walkFloor} from './g1walk/floor.js';
@@ -48,6 +49,7 @@ function shapeOf(o,meshes,id,scene){
     default:return;
   }
   const obj=new T.Mesh(geo,mat);
+  if(id==='wuji')paintWuji(obj,o);
   if(id==='fivedemos'){
     mat.color.setRGB(o.color[0],o.color[1],o.color[2],T.SRGBColorSpace);
     mat.metalness=.05;mat.roughness=.68;
@@ -109,6 +111,8 @@ export function studio(view,id,initial){
     key.shadow.bias=-.00012;key.shadow.normalBias=.00055;scene.add(key);
     scene.add(new T.HemisphereLight(0xeaf4ff,0xb4c6d4,1.32));
     const rim=new T.DirectionalLight(0xe4f1ff,.74);rim.position.set(.3,.4,.3);scene.add(rim);
+  }else if(id==='wuji'){
+    wujiLighting(scene,renderer);
   }else if(id==='g1walk'){
     followFloor=walkFloor(scene,renderer);
   }else{

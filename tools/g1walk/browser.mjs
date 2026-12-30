@@ -57,6 +57,23 @@ try{
     await one('.stage').scrollIntoViewIfNeeded();
     const active=async k=>one('.g1-key[data-key='+k+'][aria-pressed=true]').count();
     if(width===1440){
+      // Tab clicks keep focus on the rail in Chromium.
+      const tab=one('.lab-tabs a[aria-current]');
+      await tab.focus();
+      for(const [letter,dir] of [['w','UP'],['s','DOWN'],['a','LEFT'],['d','RIGHT']]){
+        await page.keyboard.down(letter);
+        assert.equal(await active(dir),1);
+        await page.keyboard.up(letter);
+        assert.equal(await active(dir),0);
+      }
+      await page.keyboard.down('Shift');
+      await page.keyboard.down('w');
+      assert.equal(await active('SHIFT'),1);
+      assert.equal(await active('UP'),1);
+      await page.waitForFunction(()=>document.querySelector('.g1-command')?.textContent.includes('1.28'),null,{timeout:20000});
+      await page.keyboard.up('w');
+      await page.keyboard.up('Shift');
+      await one('.reset').click();
       await page.keyboard.down('ArrowUp');
       assert.equal(await active('UP'),1);
       await time(2.3);

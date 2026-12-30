@@ -20,9 +20,11 @@ GROUPS = {
     'dynamics': ('Dynamics and control', '动力学与控制'),
     'games': ('Game playing', '游戏决策'),
     'weights': ('Weight-space programming', '权重空间编程'),
+    'algorithms': ('Learning algorithms', '学习算法'),
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
+    'Head model':'头部代码','Views':'八视图','Experiment':'实验',
     'Feature walkthrough': '特征解读',
     'One bit': '改一位',
     'Balls': '双球',
@@ -79,8 +81,8 @@ CAPTIONS = {
     'mnist': ('5 classifiers', '5 个分类器'),
     'tanks': ('80 B of weights', '80 B 参数'),
 }
-RUNNABLE = {'g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','cifar100','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
-PRIMARY = {'essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
+RUNNABLE = {'wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+PRIMARY = {'algorithms':'Paper','essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code', 'weights':'Project'}
 SHORT = {
     'pen': ('The pen’s height and direction at release set the starting tick of a 960 ms cycle. Eight hand poses then repeat.',
@@ -186,7 +188,7 @@ def scope_guide(lang):
                      for kind,label in SCOPES.items())
 
 
-def render(entries,media,results,lang,related=()):
+def render(entries,media,results,lang,related,bibtex):
     def t(en,cn):
         return (en,cn)[lang]
     site = SITE + ('?lang=zh' if lang else '')
@@ -198,10 +200,11 @@ def render(entries,media,results,lang,related=()):
            link(t('Suggest a project','推荐项目'),SUGGEST),
            link(t('Contribute','参与贡献'),'CONTRIBUTING.md')]
     toc = [link(title[lang], '#'+title[lang].lower().replace(' ','-')) for title in GROUPS.values()]
+    toc.append(link(t('Citation','引用'),t('#citation','#引用')))
     toc.append(link(t('Contributing','参与贡献'),t('#contributing','#参与贡献')))
     by_id = {e['id']:e for e in entries}
     parts = [
-        '# Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)',
+        '# <img alt="" src="docs/assets/mark.svg" width="32" align="absmiddle"> Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)',
         t('Explore how code can replace neural networks. Browse the research, run the programs and see how they were discovered.',
           '探索如何用代码替代神经网络。这里收录可运行的程序、相关实验和自动发现这些程序的方法。'),
         '**'+' · '.join(nav)+'**',
@@ -239,6 +242,12 @@ def render(entries,media,results,lang,related=()):
               t('These comparisons include compressed neural networks, different scoring rules and illustrative examples. Each link opens a source note with the available original media.',
                 '以下对照资料包括压缩神经网络、评分规则不同的任务和解释性案例。每个链接都可查看原始出处和已有的原始媒体。'),
               ' · '.join(link(e['name'][lang],site+'#'+e['id']) for e in related)]
+    parts += ['## '+t('Citation','引用'),
+              t('If you use the collection or our browser implementations, cite the project below. Please also cite the original authors of each method or result you use.',
+                '如使用本合集或网页复现，请引用本项目。涉及具体方法或实验结果时，请同时引用原作者的工作。'),
+              '```bibtex\n'+bibtex+'\n```',
+              link(t('Download BibTeX','下载 BibTeX'),'docs/awesome-heuristic-learning.bib')+' · '+
+              link(t('Copy BibTeX','复制 BibTeX'),site+'#citation')]
     parts += ['## '+t('Contributing','参与贡献'),
               t(f'Know a policy worth reading? [Suggest it]({SUGGEST}) with a primary source and a short explanation of the decision rule. See the [contribution guide](CONTRIBUTING.md) for pull requests.',
                 f'遇到了值得一读的策略？欢迎[推荐项目]({SUGGEST})，附上原始来源和一句决策机制说明。提交修改前请参阅[贡献指南](CONTRIBUTING.md)。')]

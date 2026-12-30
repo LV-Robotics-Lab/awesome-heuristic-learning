@@ -1,3 +1,4 @@
+import {inspectWuji} from './wuji/inspect.js';
 import {guide} from './guide.js?v=revo';
 
 function add(parent, tag, className, label) {
@@ -285,6 +286,7 @@ export function annotations(id,task,t,intro,rows) {
       change=(s,all)=>{box.hidden=all;if(!all)render(s)};
     }
     const statement=row.querySelector('.statement code');
+    if(id==='wuji'&&line.startsWith('packed ='))live.push(inspectWuji(statement,body,task,t));
     if(id==='pen'&&line.startsWith('packed ='))live.push(packedTargets(statement,body,task,t));
     if(id==='pen'&&line.startsWith('chars ='))change=poses(body,task,t);
     if(id==='mnist'&&line.startsWith('key ='))bytes(body,task.key,statement,t);

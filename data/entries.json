@@ -602,19 +602,19 @@
     "id": "cifar100",
     "category": "recognition",
     "name": [
-      "CIFAR-100 under a byte limit",
-      "字节限制下的 CIFAR-100"
+      "CIFAR-100 · Learned rules",
+      "CIFAR-100 · 规则分类器"
     ],
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "Small rules compare colors and strokes, then vote on 100 labels. Inspect the learned bytes or classify a photo locally.",
-      "比较颜色和局部笔画，给 100 个类别投票。可查看学习参数，或在本机识别自己的照片。"
+      "The 1.62 MB rules program classified 7,207 of 10,000 CIFAR-100 test images correctly (72.07%). The author reports 72.02% on validation.",
+      "作者的 1.62 MB 规则分类器在 10,000 张 CIFAR-100 测试图片中答对 7,207 张（72.07%），验证集为 72.02%。"
     ],
     "links": {
       "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports",
       "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/results/scores.tsv",
-      "Method": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/train.py",
+      "Method": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/rules.c",
       "Task": "https://www.cs.toronto.edu/~kriz/cifar.html",
       "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082",
       "Weng’s quote": "https://x.com/Trinkle23897/status/2137075352849789240",
@@ -624,10 +624,15 @@
       "kind": "named",
       "source": "https://trinkle23897.github.io/beating-neural-nets/#en-cifar100",
       "why": [
-        "Weng describes using HL to write the classifiers. The short program still relies on parameters learned from labeled images. In the 1,696-byte module they occupy 898 bytes.",
-        "Weng 明确称用 HL 编写这组分类器。短程序仍然使用从带标签图像学到的参数。1,696 字节模块中有 898 字节是学习结果。"
+        "Weng describes a coding agent developing the rule learner. Supervised training on labeled images chooses the stored votes. Test accuracy here comes from the published native run.",
+        "Weng 描述了编码智能体开发规则学习器的过程。最终投票规则通过有标签图片监督训练。这里的测试准确率来自作者公开的原生评测。"
       ]
-    }
+    },
+    "detail": [
+      "The method makes 1,849,600 five-bit choices. Each selects one of 16 possible votes and its sign. The published test package counts 1,616,308 bytes of learned rules plus 7,840 bytes of executable code.",
+      "训练得到 1,849,600 个五位选择，每个从 16 种候选投票中选择一种，再定正负。作者统计的测试包包括 1,616,308 字节学习规则和 7,840 字节可执行程序。"
+    ],
+    "size": "1,624,148 B"
   },
   {
     "id": "imagenet",
@@ -2131,6 +2136,78 @@
         "模型用练习题决定是否保留每次改动，未通过则撤回。通过的变化留在参数中，实验没有采用梯度训练。"
       ],
       "source": "https://arxiv.org/abs/2611.21885v3"
+    }
+  },
+  {
+    "id": "automl-zero",
+    "category": "algorithms",
+    "name": [
+      "AutoML-Zero",
+      "AutoML-Zero"
+    ],
+    "author": "Esteban Real, Chen Liang, David R. So & Quoc V. Le",
+    "year": 2020,
+    "summary": [
+      "Evolution edits three short programs that initialize a model, make a prediction and learn from an example. Validation accuracy determines which changes survive.",
+      "演化搜索改写三个小程序，分别负责初始化模型、做出预测和根据样本学习。验证集表现决定哪些修改得以保留。"
+    ],
+    "detail": [
+      "An early precedent for learning by program search. A candidate runs Setup once, then Predict and Learn for each training example. Only Predict runs on validation examples. The search can insert, remove or change instructions and compare the resulting learners across tasks.",
+      "这是通过搜索程序来学习的早期先例。每个候选先运行一次 Setup，随后逐个训练样本执行 Predict 和 Learn。验证时只运行 Predict。外层通过插入、删除或改写指令，比较不同学习算法在多项任务上的表现。"
+    ],
+    "note": [
+      "The outer search uses evolution. One of its discoveries was a neural network trained by backpropagation. The paper predates the recent use of the name Heuristic Learning.",
+      "外层是演化搜索，找到的程序之一会用反向传播训练神经网络。这是今天所说的启发式学习的历史先例，论文当时使用的是 AutoML 的术语。"
+    ],
+    "links": {
+      "Paper": "https://proceedings.mlr.press/v119/real20a.html",
+      "Code": "https://github.com/google-research/google-research/tree/master/automl_zero",
+      "arXiv": "https://arxiv.org/abs/2003.03384"
+    },
+    "scope": {
+      "kind": "search",
+      "why": [
+        "The search changes the instructions of the learning algorithm itself. A separate training run evaluates each candidate.",
+        "搜索对象是学习算法本身的指令，每个候选程序都要经过训练与评估。"
+      ],
+      "source": "https://proceedings.mlr.press/v119/real20a.html"
+    }
+  },
+  {
+    "id": "qinglong",
+    "category": "generation",
+    "name": [
+      "Qinglong · revising a 3D model in code",
+      "青龙 · 根据渲染结果修改建模程序"
+    ],
+    "author": "青龍聖者 · sdbds",
+    "year": 2026,
+    "summary": [
+      "A coding agent can revise the C++ model after each render. The workflow allows up to five rounds of repairs and checks before review.",
+      "智能体可根据渲染和几何检查结果修改 C++ 建模程序。送审前最多进行五轮修正与复检。"
+    ],
+    "detail": [
+      "In the public head example, matching surface normals left the visible eye’s overlap score at 0.595. Changing the eye and lash parameters raised it to 0.821. The other eye was occluded. All three versions still required review.",
+      "公开的头部对照中，拟合法线前后，画面右眼的轮廓交并比都为 0.595。单独修改眼位、眼裂与睫毛参数后，交并比升至 0.821。另一只眼被遮挡，三次检查均仍需人工复核。"
+    ],
+    "note": [
+      "The toolkit includes a head driver and measurements. The full character project is private. The score change alone does not establish an autonomous discovery or transfer to a new character.",
+      "作者提供了头部示例代码和测量结果，未公开完整角色工程。分数的变化本身不足以证明参数由智能体自主发现，或修改可以迁移到别的角色。"
+    ],
+    "links": {
+      "Code": "https://github.com/sdbds/qinglong-CPP3Dmodeling-skills",
+      "Method": "https://github.com/sdbds/qinglong-CPP3Dmodeling-skills/blob/85381e2cc708af4ce76cf07c7e0a715df234d42d/skills/qinglong-cpp3dmodeling-skills/SKILL.md#L117",
+      "Experiment": "https://github.com/sdbds/qinglong-CPP3Dmodeling-skills/blob/85381e2cc708af4ce76cf07c7e0a715df234d42d/docs/NORMAL-DRAFT.md#L52",
+      "Head model": "https://github.com/sdbds/qinglong-CPP3Dmodeling-skills/blob/85381e2cc708af4ce76cf07c7e0a715df234d42d/tools/normal-cage-demo.cpp",
+      "Views": "https://github.com/sdbds/qinglong-CPP3Dmodeling-skills/blob/85381e2cc708af4ce76cf07c7e0a715df234d42d/docs/workflow/02-views.png"
+    },
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "The protocol tells an agent to change the generator, render the result and repeat the checks. A file that passes a mesh validator alone would not qualify.",
+        "流程明确要求智能体修改生成程序、重新渲染并再次检查。仅有一次网格校验结果不足以满足这一标准。"
+      ],
+      "source": "https://github.com/sdbds/qinglong-CPP3Dmodeling-skills/blob/85381e2cc708af4ce76cf07c7e0a715df234d42d/skills/qinglong-cpp3dmodeling-skills/SKILL.md#L117"
     }
   }
 ]

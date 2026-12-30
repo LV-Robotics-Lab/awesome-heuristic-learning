@@ -28,8 +28,9 @@ function changeScope(value){
 $('#scope').onchange=ev=>changeScope(ev.target.value);
 
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
-const groups={all:['All','全部'],control:['Robotics','机器人'],jepa:['Solved JEPA & related','Solved JEPA 专题'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],weights:['Weight space','权重空间'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
+const groups={all:['All','全部'],control:['Robotics','机器人'],jepa:['Solved JEPA & related','Solved JEPA 专题'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],weights:['Weight space','权重空间'],algorithms:['Learning algorithms','学习算法'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
 const labels={
+  'Head model':'头部代码','Views':'八视图','Experiment':'实验',
   'Feature walkthrough':'特征解读',
   'One bit':'改一位',
   'Balls':'双球',
@@ -360,11 +361,34 @@ function armRecordings(entry,initial,autoplay){
   stage.append(group,clip);
   setPlayer(entry,'film-'+clip.value,autoplay);
 }
+function citation(body){
+  body.innerHTML=`<h2 id="dialog-title">${tr('Cite this collection','引用本合集')}</h2>
+    <p>${tr('Use this citation for the collection or our browser implementations. Please also cite the original authors of any method, dataset or result you use.','使用本合集或网页复现时可引用下列条目。涉及具体方法、数据集或实验结果时，请同时引用原作者的工作。')}</p>
+    <pre class="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+    <div class="links cite-links"><button type="button" data-copy>${tr('Copy BibTeX','复制 BibTeX')}</button>
+    <a href="awesome-heuristic-learning.bib" download>${tr('Download .bib','下载 .bib')}</a>
+    <span role="status"></span></div>`;
+  const block=body.querySelector('.bibtex'),status=body.querySelector('[role=status]');
+  block.textContent=window.catalog.bibtex;
+  body.querySelector('[data-copy]').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(block.textContent);
+      status.textContent=tr('Copied','已复制');
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(block);
+      const selection=getSelection();
+      selection.removeAllRanges();selection.addRange(range);
+      status.textContent=tr('Text selected. Use ⌘C or Ctrl+C.','文字已选中，可按 ⌘C 或 Ctrl+C 复制。');
+    }
+  };
+}
 function openItem(key,autoplay=true,recording=''){
   const e=item(key);
   const body=$('#content');
-  if(!e&&key!=='about')return;
-  if(key==='about'){
+  if(!e&&key!=='about'&&key!=='citation')return;
+  if(key==='citation')citation(body);
+  else if(key==='about'){
     body.innerHTML='<h2 id="dialog-title">'+tr('About Heuristic Learning','关于 Heuristic Learning')+'</h2>'+
     '<p>'+tr('Explore how code can replace neural networks. A program can encode a decision as a formula, a search procedure or a sequence of rules. A neural network may still help write the program. Once written, the program can run on its own.','探索如何用代码替代神经网络。公式、搜索过程或一组规则都可以表示决策。神经网络可以参与编写程序，写好的程序可以独立运行。')+'</p>'+
     '<p>'+tr('Jiayi Weng calls the process of improving a program through feedback Heuristic Learning. A policy is the rule the program uses to choose an action. For example, a paddle can aim for the point where a ball will land. A missed catch can reveal a bounce the rule overlooks.','Jiayi Weng 将根据反馈改进程序的过程称为 Heuristic Learning（启发式学习）。Policy（策略）指程序选择动作的规则。比如，球拍可以向球的预计落点移动。一次漏接可能暴露出规则漏算了一次反弹。')+'</p>'+
@@ -421,6 +445,7 @@ $('#close').onclick=()=>dlg.close();
 dlg.onclick=ev=>{if(ev.target===dlg)dlg.close()};
 dlg.onclose=()=>{clearPlayer();$('#content').replaceChildren();document.body.classList.remove('locked');hashTo(previous)};
 $('#about').onclick=()=>openByClick('about');
+for(const button of $$('[data-cite]'))button.onclick=()=>openByClick('citation');
 $('#search').oninput=renderList;
 document.addEventListener('keydown',ev=>{
   if(ev.key==='/'&&!dlg.open&&!ev.target.closest('textarea,input,select,[contenteditable]')&&!ev.metaKey&&!ev.ctrlKey){
@@ -444,7 +469,7 @@ function followFragment(){
   }else if(id.startsWith('notes-')&&item(id.slice(6))){
     previous=live(id.slice(6))?'#'+id.slice(6):'';
     openItem(id.slice(6),false);
-  }else if(item(id)||id==='about'){
+  }else if(item(id)||id==='about'||id==='citation'){
     previous='';
     if(dlg.open)clearPlayer();
     openItem(id,false);

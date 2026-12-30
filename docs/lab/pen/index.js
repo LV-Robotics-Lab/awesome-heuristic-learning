@@ -1,5 +1,5 @@
 import {invoke} from '../calls.js';
-import {solver,world} from '../vendor/mj315/index.js?v=dex';
+import {solver,world} from '../vendor/mj315/index.js?v=contacts';
 import {referenceFile} from '../reference.js';
 // Unitree Dex5-S. Model notices in LICENSE.txt. Physics and trace notes in tools/pen.
 import {plant, targetCodes, drops, validationHash} from './inputs.js?v=dex';

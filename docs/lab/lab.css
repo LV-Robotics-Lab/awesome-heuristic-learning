@@ -346,3 +346,19 @@ body.big-lab{overflow:hidden}
 .check-links a{color:#a4380f;text-decoration:underline;text-decoration-color:#c1aa9d;text-underline-offset:3px}
 .check-links a:hover{text-decoration-color:currentColor}
 @media(max-width:680px){.run-checks{grid-template-columns:1fr;gap:12px;padding:14px 16px}.check-links{column-gap:14px}}
+/* One task family, including the original single-sphere URLs. */
+.hand-modes{display:flex;align-items:center;gap:2px;padding:3px;background:#101311;border-radius:8px}
+.hand-modes button{padding:5px 10px;color:#c2c9c3;font-size:12px;line-height:1.2;border-radius:5px;white-space:nowrap}
+.hand-modes button:hover{background:#303731;color:#fff}
+.hand-modes button[aria-pressed=true]{background:#65331e;color:#ffd5bd}
+.stage .wuji-seed{left:auto;right:15px}
+@container stage (max-width:470px){
+  .stage-head:has(.hand-modes){gap:5px;padding-inline:10px}
+  .hand-modes button{padding:5px 7px}
+  .stage .wuji-seed{right:9px}
+  .stage:has(.wuji-seed) .measure>span{display:grid;gap:0}
+}
+@container stage (max-width:380px){
+  .stage-head:has(.hand-modes)>strong{display:none}
+  .hand-modes button{padding:6px 8px}
+}

@@ -5,8 +5,8 @@ export function describe(zh){
     summary:t('Hold ↑ to walk. The request stays steady, yet the hip and ankle targets change as the trunk tilts and the feet push on the floor. The 816 bytes include the NumPy import and 12 encoded constants. Commands, the initial state and the simulator sit outside that count.',
       '按住 ↑ 前进。指令保持不变，身体却会倾斜，脚会蹬地。程序根据实测姿态与速度不断修正髋和踝的目标角。816 字节包括 NumPy 导入与 12 个编码常数，输入指令、初始状态和仿真器另计。'),
     notes:[
-      t('V requests forward speed and W requests a turn. Auto runs the 38 s schedule from minimal.py. Arrows or WASD take over. Hold Shift with ↑ to accelerate after walking. Release to brake.',
-        'V 指定前进速度，W 指定转向。自动模式运行 minimal.py 的 38 秒指令表。按方向键或 WASD 接管，向前走稳后按住 Shift 和 ↑ 加速，松手减速。'),
+      t('V sets forward speed and W sets turn rate. The W key changes V. A and D change the turn rate. Hold Shift + W or tap Sprint and hold ↑. After 1.8 s of steady walking the speed request rises from 0.52 to 1.28 m/s. Turning suspends sprint. Auto restores the 38 s schedule.',
+        '变量 V 指定前进速度，变量 W 指定转速。键盘 W 控制的是 V，A 和 D 控制转速。按住 Shift + W，或点亮快跑再按住 ↑。稳定行走累计 1.8 秒后，请求速度从 0.52 提至 1.28 米/秒。转向时暂停加速。自动模式恢复 38 秒指令表。'),
       t('MuJoCo reports the floating base orientation as a quaternion in w, x, y, z order. The code calls its first component q. These four values come from the simulator every 2 ms.',
         '每 2 毫秒从 MuJoCo 读取一次浮动基座的姿态四元数。分量依次为 w、x、y、z，程序把第一项命名为 q。'),
       t('The complex number U combines the scalar and negative vertical components. Multiplying by it twice approximately undoes the heading when the robot is upright.',

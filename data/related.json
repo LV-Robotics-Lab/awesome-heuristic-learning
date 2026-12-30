@@ -513,8 +513,8 @@
     "scope": {
       "kind": "reference",
       "why": [
-        "The images demonstrate procedural modeling. A mesh check by itself does not document a program revision driven by its result. The author also shares separate modeling tools.",
-        "这是程序化建模的对照。仅有网格检查结果，尚不能确认智能体根据检查结果改写程序。另附作者分享的建模工具。"
+        "The post reports the finished mesh. The separate Qinglong toolkit describes how a coding agent can use checks to revise a generator. The complete project behind these images is unavailable.",
+        "原帖报告成品网格指标。另收录的青龙工具链说明智能体如何按照检查结果改写建模程序。图中角色的完整工程尚未公开。"
       ]
     }
   }

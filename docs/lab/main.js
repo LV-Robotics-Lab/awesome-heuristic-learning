@@ -1,11 +1,12 @@
-import {attachChecks} from './checks.js?v=imagenet-gallery';
-import {keyboardUI,bindKeyboard} from './g1walk/keys.js';
+import {handControls} from './wuji/controls.js';
+import {attachChecks} from './checks.js?v=hands';
+import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {sceneMenu} from './envpool/controls.js?v=paths';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=paths';
 import {tracePanel} from './trace-panel.js';
-import {annotations} from './inspect.js?v=paths';
+import {annotations} from './inspect.js?v=hands';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -56,12 +57,12 @@ function goControls(id,signal){
 }
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
-const keys=Object.keys(window.labCases).filter(id=>!['hlimage','imagenet'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>!['wuji','hlimage'].includes(id));
 function imagePicker(id){
   const select=document.createElement('select');
   select.className='image-picker';
   select.setAttribute('aria-label',tr('Image classification experiment','图像分类实验'));
-  for(const key of ['cifar100','imagenet','hlimage'])select.add(new Option(cases[key][2],key));
+  for(const key of ['imagenet','hlimage'])select.add(new Option(cases[key][2],key));
   select.value=id;
   select.onchange=()=>{location.hash=select.value};
   return select;
@@ -80,7 +81,7 @@ const icons={
   commands:'M3 10v4M7 6v12M12 2v20M17 5v14M21 9v6',
   pybot:'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h10M7 12h6',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
-  cifar100:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
+  imagenet:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
   classic:'M2 19 9 7l4 7 3-5 6 10ZM16 9V2m0 0h5l-2 2 2 2h-5',
   flow:'M3 6q2-4 6 0t6 0 6 0M3 12q2-4 6 0t6 0 6 0M3 18q2-4 6 0t6 0 6 0',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
@@ -167,6 +168,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('line');
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
+    if(active==='wuji')for(const k of ['wuji','wujiSeed'])url.searchParams.delete(k);
     if(active==='ball')for(const k of ['duration','thumb'])url.searchParams.delete(k);
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
@@ -188,7 +190,7 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(goModes.includes(id)?'go63':id==='ant'?'envpool':['hlimage','imagenet'].includes(id)?'cifar100':id);
+  markTab(id==='wuji'?'ball':goModes.includes(id)?'go63':id==='ant'?'envpool':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
   if(['pybot','hlimage','imagenet','flow'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
@@ -243,11 +245,12 @@ function choose(id,scroll=false,restore=null){
   const source=window.catalog.entries.find(e=>e.id===id);
   const search=new URL(location.href).searchParams;
   const pool=id==='envpool'||id==='ant'?sceneMenu(id,search,tr,svg):null;
-  const options=id==='fivedemos'?tableOptions(search):id==='ball'?{thumb:search.get('thumb')==='dot'?'dot':'comma',duration:search.get('thumb')!=='dot'&&search.get('duration')==='20'?20:10}:undefined;
+  const hand=handControls(id,search,tr,svg);
+  const options=id==='wuji'?hand.options:id==='fivedemos'?tableOptions(search):id==='ball'?{thumb:search.get('thumb')==='dot'?'dot':'comma',duration:search.get('thumb')!=='dot'&&search.get('duration')==='20'?20:10}:undefined;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
   const walker=id==='g1walk'?keyboardUI(tr):null;
   const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'&&pool.scene==='cheetah'?tr('Excerpt','原文节选'):tr('Original','原始代码');
-  const mediaName=source.media? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
+  const mediaName=source.media||source.films? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
   panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head">'+(go?'':pool?.head||'<strong>'+cfg[2]+'</strong>')+
     (id==='pen'?'<label class="seed"><span>'+tr('Seed','种子')+'</span> <select aria-label="'+tr('Seed','种子')+'">'+penSeeds()+'</select>'+svg('down')+'</label>'+
@@ -257,7 +260,7 @@ function choose(id,scroll=false,restore=null){
       '<label class="phase" hidden><select aria-label="'+tr('Fixed starting tick, 0 to 47','固定起始拍，0 到 47')+'">'+
       sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick&&grip==='standard'?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
-    (go?go.modes:'')+(walker?.head||'')+
+    (go?go.modes:'')+(walker?.head||'')+(hand?.head||'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
     (id==='pen'?'<label class="pen-grip"><select aria-label="'+tr('Pen diameter and grip','笔直径与抓握策略')+'">'+
       '<option value="standard">'+tr('16 mm · Original grip','16 mm · 原始抓握')+'</option>'+
@@ -267,11 +270,12 @@ function choose(id,scroll=false,restore=null){
       '<option value="10">'+tr('10 s · Original script','10 秒 · 原脚本')+'</option>'+
       '<option value="20">'+tr('20 s · Extended run','20 秒 · 延长运行')+'</option>'+
       '<option value="dot">'+tr('10 s · Flip one thumb bit','10 秒 · 拇指改一位')+'</option></select>'+svg('down')+'</label>':'')+
-    (id==='pen'||id==='ball'||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (hand?.overlay||'')+
+    (id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (walker?.pad||'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
-    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):cfg[3])+'</span>'+
+    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):hand?.size||cfg[3])+'</span>'+
     '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="guide">'+tr('Explain','讲解')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
     '<div class="scrollcode"><div class="guide-text" hidden></div><div class="listing"></div><pre class="compact" hidden></pre></div>'+
     '<div class="watch"><span></span><output></output><button class="hint">'+tr('Select a line to explain','点击代码查看注释')+'</button></div></div>'+
@@ -280,12 +284,13 @@ function choose(id,scroll=false,restore=null){
     '<button class="reset">'+svg('reset')+'<span>'+tr('Reset','重置')+'</span></button>'+
     '<label class="speed"><select aria-label="'+tr('Playback speed','运行速度')+'"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="trace">'+tr('Line by line','逐行慢放')+'</option></select>'+svg('down')+'</label>'+
     '<span class="runstate"></span><button class="enlarge" aria-label="'+tr('Expand demo','放大实验')+'" title="'+tr('Expand demo','放大实验')+'">'+svg('expand')+'</button></div></div>'+
-    '<div class="lab-note"><div class="lab-caption"><button class="learned-how"></button><span class="blurb"></span></div><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><button type="button" class="upstream check-toggle">'+tr('Verification','复现核对')+'</button><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
+    '<div class="lab-note"><div class="lab-caption"><button class="learned-how"></button><span class="blurb"></span></div><span class="references">'+(id==='pen'?'<a class="upstream phase-link" href="./essay/#phase-sweep">'+tr('Compare 48 starts','比较 48 个起点')+'</a>':'')+'<button class="notes">'+(source.media||source.films?svg(id==='tanks'?'expand':'play'):'')+mediaName+'</button><button type="button" class="upstream check-toggle">'+tr('Verification','复现核对')+'</button><a class="upstream original-link" target="_blank" rel="noopener noreferrer">'+tr('Source','原始出处')+'</a></span></div>';
   attachChecks(panel,{id,t:tr,pool,grip,player:go?.player});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),
-    g1walk:tr('Hold ↑ to take over. Steer with arrows or WASD, hold Shift to sprint. G1 corrects its balance every 2 ms.', '按住 ↑ 接管，用方向键或 WASD 行走和转向，按住 Shift 加速。G1 每 2 毫秒根据实测姿态和速度调整平衡。'),
+    wuji:hand?.note,
+    g1walk:tr('W/S move forward and back. A/D turn. Hold Shift + W to sprint once steady. Arrow keys also work.', 'W/S 前进和后退，A/D 左右转。按住 Shift + W，走稳后加速。也可用方向键控制。'),
     ball:tr('A clock drives all 21 joints. The hand gets no feedback from the sphere.','只用时钟控制 21 个关节，不读取小球的状态。'),
     cifar100:tr('Test image #0 is a mountain. Try the 42-rule and 812-rule programs on it. Green marks the true label. Select Parameters to see the bytes behind each vote.','第 0 张是山。用 42 条和 812 条规则分别试试。绿色表示真实标签，点“参数”可查看投票所用的学习参数。'),
     langid:tr('Edit the text to test another sentence. Select a language to see which substrings earned points.','输入自己的句子，点选一种语言查看哪些片段得分。'),
@@ -536,8 +541,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=import('./studio.js?v=g1');
-      worker=new Worker(new URL('./worker.js?v=paths',import.meta.url),{type:'module'});
+      const studio=import('./studio.js?v=hands');
+      worker=new Worker(new URL('./worker.js?v=hands',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -576,6 +581,27 @@ function choose(id,scroll=false,restore=null){
   step.onclick=()=>{table?.hide();playing=false;if(mode!=='trace')show('trace');run('step');buttons()};
   reset.onclick=()=>{drive?.reset();run('reset');clock=0;buttons()};
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
+  if(hand){
+    function switchHand(name,seed){
+      const target=name==='ball'?'ball':'wuji';
+      const url=new URL(location.href);
+      for(const key of ['line','thumb','duration','wuji','wujiSeed'])url.searchParams.delete(key);
+      if(target==='wuji'&&name!=='pinky')url.searchParams.set('wuji',name);
+      if(seed!=null)url.searchParams.set('wujiSeed',String(seed));
+      url.hash=target;history.replaceState(null,'',url);
+      const expanded=bench.classList.contains('expanded');
+      active='';choose(target,false,{playing:last?.done?true:playing,mode,selected:-1,speed:slider.value});
+      if(expanded)q('.enlarge').click();
+    }
+    for(const b of bench.querySelectorAll('[data-hand]')){
+      b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')switchHand(b.dataset.hand)};
+    }
+    if(id==='wuji'){
+      const policy=q('.wuji-variant select'),seed=q('.wuji-seed select');
+      policy.onchange=()=>switchHand(policy.value,seed.value);
+      seed.onchange=()=>switchHand(policy.value,seed.value);
+    }
+  }
   if(id==='ball'){
     const duration=q('.duration select');
     duration.value=options.thumb==='dot'?'dot':String(options.duration);

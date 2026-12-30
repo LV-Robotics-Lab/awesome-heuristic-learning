@@ -1,10 +1,10 @@
 import {invoke} from '../calls.js';
 // Adapted from Lixin Xu's minimal.py and keyboard adapter. See LICENSE.txt.
 import modelInfo from './model.js';
-import {solver,world} from '../vendor/mj315/index.js?v=revo';
+import {solver,world} from '../vendor/mj315/index.js?v=contacts';
 import {payload} from '../vendor/mj315/payload.js';
 import {verified} from '../upstream.js';
-import {describe} from './notes.js';
+import {describe} from './notes.js?v=wasd';
 const source='https://github.com/DavidLXu/g1-heuristic-learning/blob/'+modelInfo.commit+'/minimal.py';
 const C=(x,lo,hi)=>invoke('clip',()=>Math.min(hi,Math.max(lo,x)));
 const Z=x=>invoke('Z',()=>C(x,0,1));

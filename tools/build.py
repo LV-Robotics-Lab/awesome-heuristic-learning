@@ -88,9 +88,10 @@ def generate():
     discussion_links(records)
     bundle = {'pong':pong_results(), 'pixel':load('pixel'), 'entries': entries, 'related':related, 'media':media, 'samples':samples, 'scopes':readme.SCOPES}
     # Embed the download so it works from file URLs and static hosts alike.
+    bundle['bibtex'] = (DOCS / 'awesome-heuristic-learning.bib').read_text(encoding='utf-8').strip()
     bundle['markdown'] = []
     for i, name in enumerate(('README.md', 'README.zh-CN.md')):
-        content = readme.render(entries, media, load('results'), i, related)
+        content = readme.render(entries, media, load('results'), i, related, bundle['bibtex'])
         (ROOT / name).write_text(content, encoding='utf-8')
         bundle['markdown'].append(content)
     font = base64.b64encode((DOCS/'assets/Geist.woff2').read_bytes()).decode()

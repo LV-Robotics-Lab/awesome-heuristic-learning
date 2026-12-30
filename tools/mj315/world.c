@@ -73,3 +73,20 @@ FIELD(data, qpos) FIELD(data, qvel) FIELD(data, qacc) FIELD(data, ctrl)
 FIELD(data, xpos) FIELD(data, xmat)
 FIELD(display, geom_xpos) FIELD(display, geom_xmat)
 SHOW(draw_pos) double *draw_pos(void) { return display->qpos; }
+
+// Read the current contact manifold without advancing data. Separate hand vs
+// object contacts from object vs object contacts, including depth in metres.
+SHOW(ncon) int contact_count(void) { return data->ncon; }
+SHOW(contact_geom) int contact_geom(int i, int side) {
+  if ((unsigned)i >= data->ncon || (unsigned)side > 1) return -1;
+  return data->contact[i].geom[side];
+}
+SHOW(contact_dist) double contact_dist(int i) {
+  if ((unsigned)i >= data->ncon) return 1e10;
+  return data->contact[i].dist;
+}
+
+// A fresh WASM instance defaults to the historical solver's contractions.
+// Opt in before loading a model whose native reference uses arm64 dot blocks.
+int arm64_dot_blocks = 0;
+SHOW(arm64_dot) void arm64_dot(void) { arm64_dot_blocks = 1; }

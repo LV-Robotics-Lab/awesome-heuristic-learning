@@ -43,11 +43,27 @@ def constants():
     return '\n'.join([*lines, '};', ''])
 
 
+def dot_rounding(root):
+    # Arm64 MuJoCo 3.15 vectorizes whole 32-value blocks of mju_dot,
+    # rounding each product before its addition. Its scalar tail contracts.
+    # Keep the original four accumulators, order and scalar tail intact.
+    path = root/'mj/src/engine/engine_util_blas.c'
+    code = path.read_text()
+    loop = '  for (; i <= n_4; i+=4) {'
+    pos = code.index(loop, code.index('mjtNum mju_dot('))
+    body = code[pos+len(loop):code.index('  }', pos)+4]
+    vector = ('  extern int arm64_dot_blocks;\n'
+              '  int separate = arm64_dot_blocks ? n - n%32 : 0;\n'
+              '  for (; i < separate; i += 4) {\n#pragma clang fp contract(off)')
+    path.write_text(code[:pos] + vector + body + code[pos:])
+
+
 def build(cc, mj, ccd, root, save):
     extract(mj, MUJOCO, root/'mj', ['src/engine', 'include', 'LICENSE'])
     extract(ccd, CCD, root/'ccd', ['src', 'BSD-LICENSE'])
     (root/'ccd/config.h').write_text('#define CCD_DOUBLE\n')
     (root/'powers.h').write_text(constants())
+    dot_rounding(root)
     sources = [*sorted(root.glob('mj/src/engine/*.c')), *sorted(root.glob('ccd/src/*.c'))]
     support = [HERE/'world.c', HERE/'friction.c', HERE.parent/'mj36/trig.c']
     objects = []
@@ -55,7 +71,7 @@ def build(cc, mj, ccd, root, save):
         obj = root/(src.stem + '.o')
         assert obj not in objects
         mode = 'off' if src in support else 'on'
-        ir = sp.check_output([cc, '-std=c11', '-O3', f'-ffp-contract={mode}', '-fvisibility=hidden',
+        ir = sp.check_output([cc, '-std=c11', f'-ffile-prefix-map={root}=.', '-O3', f'-ffp-contract={mode}', '-fvisibility=hidden',
                               '-DNDEBUG', '-D_GNU_SOURCE', '-D_POSIX_C_SOURCE=200809L',
                               '-DMJ_WIDE_HINGES', '-Imj/src', '-Imj/include', '-Iccd/src', '-I.',
                               '-S', '-emit-llvm', '-o', '-', src], cwd=root)

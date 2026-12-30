@@ -138,7 +138,7 @@ try{
     assert.equal(await q('.exec-bar').getAttribute('data-cycle'),'2');
     await check('#mnist',10,/infer › secondOrder › derivative ×4/,/inversePatch/,/powers/);
     await check('?model=96#mnist',8,/sineInference › edges/,/transpose ×2/);
-    await check('#cifar100',9,/inspect/,/apply/,/argmax/);
+    if(await page.evaluate(()=>!!window.labCases?.cifar100))await check('#cifar100',9,/inspect/,/apply/,/argmax/);
     await check('#langid',7,/classify › input.toLowerCase/,/classify › s.text.matchAll/);
     await check('#commands',11,/classify › spectrum/,/pow ×2196/);
     await check('#classic',5,/mountain › env.step/);

@@ -132,3 +132,13 @@ h3{font-size:20px;line-height:1.35;letter-spacing:-.03em;margin:24px 0 12px;font
   .match-results b{font-size:17px}
   .match-results small{font-size:11px}
 }
+/* Project citation */
+.bibtex{margin:20px 0 0;background:#1d211f;color:#f6f5ef;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;font:13px/1.65 var(--mono);tab-size:2}
+.cite-links [data-copy]{padding:10px 14px;background:var(--ink);color:var(--paper);border-radius:8px;font-size:13px;line-height:1.2}
+.cite-links [data-copy]:hover{background:#424842}
+.cite-links [role=status]{color:var(--dim);font-size:13px}
+footer [data-cite]:hover{color:var(--orange)}
+@media(max-width:760px){.bar,nav{gap:15px}#lang{padding-left:12px}}
+@media(max-width:510px){nav #about{display:none}.bibtex{font-size:12px;padding:13px}footer{flex-wrap:wrap;gap:10px}}
+@media(max-width:390px){.bar,nav{gap:10px}nav [data-cite]{display:inline-flex}footer .brand{width:100%}}
+@media(max-width:340px){nav .repo svg{display:none}.bar .brand{font-size:15px}#lang{padding-left:8px}}

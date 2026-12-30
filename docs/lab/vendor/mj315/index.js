@@ -1,6 +1,6 @@
 // Single-world MuJoCo 3.15.0 adapter. The two builds differ only in how they
 // evaluate a fused multiply-add. Dispatch only after checking the actual CPU.
-import {hashes,probe} from './build.js?v=dex';
+import {hashes,probe} from './build.js?v=contacts';
 import {verified} from '../../upstream.js';
 
 function fused(madd) {
