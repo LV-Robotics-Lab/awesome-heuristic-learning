@@ -1,16 +1,19 @@
+import {settings as gaoOptions,controls as gaoControls} from './gaofive/controls.js';
+import {settings as robotOptions,controls as robotControls} from './jepa4948/controls.js';
+import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
 import {handControls} from './wuji/controls.js';
-import {attachChecks} from './checks.js?v=pair';
+import {attachChecks} from './checks.js?v=guides';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=pair';
+import {tables,visibleTables,tableParams} from './tables.js?v=guides';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js';
 import {sceneMenu} from './envpool/controls.js?v=flip';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=paths';
 import {tracePanel} from './trace-panel.js';
-import {annotations} from './inspect.js?v=pair';
+import {annotations} from './inspect.js?v=guides';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -62,7 +65,10 @@ function goControls(id,signal){
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
 const tableMenus={
+  gaofive:[gaoOptions,gaoControls],
   fivedemos:[tableOptions,tableControls],
+  jepa4948:[robotOptions,robotControls],
+  code2jepa:[codeOptions,contactControls],
   copula:[copulaOptions,copulaControls],
   jepalive:[piperOptions,piperControls],
   jepa2265:[pairOptions,pairControls],
@@ -381,7 +387,7 @@ function choose(id,scroll=false,restore=null){
   }
   buttons();
   const loading=document.createElement('div');loading.className='lab-loading';
-  loading.textContent=id==='agendex'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
+  loading.textContent=id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
   view.append(loading);text(q('.watch span'),tr('Initializing','初始化'));
   function error(e){
     if(!alive||hasError)return;
@@ -573,8 +579,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=pair');
-      worker=new Worker(new URL('./worker.js?v=pair',import.meta.url),{type:'module'});
+      const studio=id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=guides');
+      worker=new Worker(new URL('./worker.js?v=guides',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

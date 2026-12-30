@@ -86,14 +86,18 @@ export async function physics(mj,base,layout,hash,signal){
   }};
   function contacts(){
     const vec=d.contact,pairs=[];
-    // The vector belongs to MjData. get(i) returns a temporary wrapper.
-    for(let i=0;i<d.ncon;i++){
-      const c=vec.get(i);
-      try{pairs.push([c.geom[0],c.geom[1]])}finally{c.delete()}
-    }
+    // In this build d.contact returns a new vector of current contacts.
+    // Release both temporary wrappers and the vector, even on an early exit.
+    try{
+      for(let i=0,n=vec.size();i<n;i++){
+        const c=vec.get(i);
+        try{pairs.push([c.geom[0],c.geom[1]])}finally{c.delete()}
+      }
+    }finally{vec.delete()}
     return pairs;
   }
   function warnings(){
+    // In contrast, d.warning is a view owned by the data object.
     const vec=d.warning;
     for(let i=0;i<vec.size();i++){
       const w=vec.get(i);

@@ -81,7 +81,7 @@ CAPTIONS = {
     'mnist': ('5 classifiers', '5 个分类器'),
     'tanks': ('80 B of weights', '80 B 参数'),
 }
-RUNNABLE = {'jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','flow','imagenet','hlimage','pybot','classic','langid','commands','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 PRIMARY = {'algorithms':'Paper','essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code', 'weights':'Project'}
 SHORT = {
@@ -134,6 +134,10 @@ def bullet(e, site, lang):
     url = links.pop(primary if primary in links else next(iter(links)))
     text = SHORT.get(key,e['summary'])[lang]
     refs = []
+    if key=='kori':
+        refs.append(link(('39 experiments','39 项实验')[lang],SITE+'experiments/'+('?lang=zh' if lang else '')))
+    if key=='kori-five':
+        refs.append(link(('Compare paired starts','对照实验')[lang],SITE+'experiments/'+('?lang=zh' if lang else '')+'#act'))
     if key=='go':
         refs.append(link(('Play 6.3','对弈 6.3')[lang],site+'#go63'))
         refs.append(link(('6.2 self-play','6.2 自弈')[lang],site+'#go'))
@@ -193,6 +197,8 @@ def render(entries,media,results,lang,related,bibtex):
     site = SITE + ('?lang=zh' if lang else '')
     nav = [link(t('Explore the gallery','打开演示页'),site),
            link(t('Read the essay','英文解读'),SITE+'essay/'),
+           link(t('Compare JEPA policies','JEPA 策略对比'),SITE+'jepa/'+('?lang=zh' if lang else '')),
+           link(t('39 experiments','39 项实验'),SITE+'experiments/'+('?lang=zh' if lang else '')),
            link(t('Jiayi Weng’s experiments','Jiayi Weng 的实验索引'),SITE+'jiayi/'+('?lang=zh' if lang else '')),
            link(t('Reproduction notes','复现说明'),'REPRODUCTIONS.md'),
            t('[简体中文](README.zh-CN.md)','[English](README.md)'),

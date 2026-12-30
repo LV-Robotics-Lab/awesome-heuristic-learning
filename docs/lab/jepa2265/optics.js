@@ -39,6 +39,23 @@ function box(){
     f.push(a,b,c,a,c,d);
   return {v:new Float32Array(v),f:new Uint32Array(f)};
 }
+// MuJoCo subdivides each cuboid face into numquads² patches.
+// Their projected edges matter when OpenCV calibrates from the desk.
+function tiledBox(n){
+  const v=[],f=[];
+  for(let face=0;face<6;face++){
+    const axis=Math.floor(face/2),s=face%2?-1:1;
+    for(let j=0;j<=n;j++){
+      for(let i=0;i<=n;i++){
+        const p=[0,0,0],a=v.length/3,b=a+n+1;
+        p[axis]=s;p[(axis+1)%3]=(2*i/n-1)*s;p[(axis+2)%3]=2*j/n-1;
+        v.push(...p);
+        if(i<n&&j<n)f.push(a,a+1,b+1,a,b+1,b);
+      }
+    }
+  }
+  return {v:new Float32Array(v),f:new Uint32Array(f)};
+}
 function cylinder(n){
   const v=[0,0,-1,0,0,1],f=[];
   for(let i=0;i<n;i++){
@@ -115,7 +132,7 @@ export function camera({meta:m,data:d,visual},free=false){
     for(let j=0;j<v.length;j+=3)radius=Math.max(radius,v[j]**2+v[j+1]**2+v[j+2]**2);
     return {vao,count:f.length,radius:Math.sqrt(radius)};
   }
-  const cube=geometry(box()),round=geometry(cylinder(m.width));
+  const cube=geometry(free?tiledBox(4):box()),round=geometry(cylinder(m.width));
   const meshes=Object.fromEntries(Object.entries(visual.meshes).map(([key,mesh])=>[key,geometry(mesh)]));
   const ball=geometry(sphere(m.width,m.rings));
   const shapes=m.shapes.map(({i,color,size,type,mesh})=>{

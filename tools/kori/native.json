@@ -1,0 +1,127 @@
+{
+  "controller_commit": "1eee18e784b768a96a762386da5f245502f4fa72",
+  "controller_sha256": "b5ea626330b3c5489db3f2d12a0081629df0127ebb8895709b1506f8a7771948",
+  "packages": {
+    "mujoco": "4.2.0",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1"
+  },
+  "platform": "Darwin arm64",
+  "python": "3.12.15",
+  "sim_commit": "8533bf30343477ed0408229fa8af19685395bbd8",
+  "suites": {
+    "episodes": {
+      "changed_verdicts": [],
+      "different_fields": {
+        "end": 98,
+        "vmax": 10
+      },
+      "identical_records": 1401,
+      "observed_sha256": "5f3613a7f1c20436b3eed6d40da5852633cdf963c178dbb083df3fbbeff95b26",
+      "outcomes": {
+        "airpods/control": {
+          "starts": 300,
+          "success": 300
+        },
+        "cube/control": {
+          "starts": 300,
+          "success": 300
+        },
+        "jepa/control": {
+          "starts": 300,
+          "success": 300
+        },
+        "jepa/hard": {
+          "starts": 300,
+          "success": 300
+        },
+        "pen/control": {
+          "starts": 300,
+          "success": 300
+        }
+      },
+      "reference_sha256": "5cc272043a965e312d167cb47f58a8fdb23c4a91be34fdbe360efe75623aab78",
+      "trials": 1500
+    },
+    "external": {
+      "changed_verdicts": [],
+      "different_fields": {
+        "end": 73,
+        "shift_mm": 11,
+        "vmax": 32
+      },
+      "identical_records": 880,
+      "observed_sha256": "9d045eae8570063083ac3d969ec3565024d8a9a47cb302dae0687ca12ca42183",
+      "outcomes": {
+        "airpods/clean": {
+          "starts": 80,
+          "success": 80
+        },
+        "airpods/mild": {
+          "starts": 80,
+          "success": 65
+        },
+        "airpods/strong": {
+          "starts": 80,
+          "success": 80
+        },
+        "cube/clean": {
+          "starts": 80,
+          "success": 80
+        },
+        "cube/mild": {
+          "starts": 80,
+          "success": 34
+        },
+        "cube/strong": {
+          "starts": 80,
+          "success": 10
+        },
+        "jepa/clean": {
+          "starts": 80,
+          "success": 80
+        },
+        "jepa/mild": {
+          "starts": 80,
+          "success": 73
+        },
+        "jepa/strong": {
+          "starts": 80,
+          "success": 60
+        },
+        "pen/clean": {
+          "starts": 80,
+          "success": 80
+        },
+        "pen/mild": {
+          "starts": 80,
+          "success": 52
+        },
+        "pen/strong": {
+          "starts": 80,
+          "success": 24
+        }
+      },
+      "reference_sha256": "ba147d3428e199b8c42f5f2480a4e0ca0c3f8e0b4f6bc682c3ad03ad345494d3",
+      "trials": 960
+    },
+    "replay": {
+      "changed_verdicts": [],
+      "different_fields": {
+        "sha": 24
+      },
+      "identical_records": 0,
+      "observed_sha256": "f1d6c1e507dcfe9ada6e65948c74f1ae7255bea5f53889aa1eaa079564cd8b81",
+      "outcomes": {
+        "paired": {
+          "clean": 24,
+          "feedback": 24,
+          "replay": 0,
+          "starts": 24
+        }
+      },
+      "reference_sha256": "9f908030f293290d434259e1bf3f317183013a2bd7e2ada4cf298403e7810bc1",
+      "trials": 24
+    }
+  }
+}

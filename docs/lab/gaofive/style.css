@@ -1,0 +1,24 @@
+.gaofive .viewport{container-type:size}
+.gaofive .five-camera,.gaofive .five-plot,.gaofive .five-event{
+  position:absolute;top:9px;z-index:1;color:#f2f5f2;background:#19201eeb;
+  border:1px solid #ccdacc35;border-radius:8px;padding:3px;
+  font:500 11px/1.3 var(--sans,system-ui);font-variant-numeric:tabular-nums
+}
+.gaofive .five-camera,.gaofive .five-plot{width:min(26%,144px,30cqh);cursor:zoom-in}
+.gaofive .five-camera{left:9px}
+.gaofive .five-plot,.gaofive .five-event{right:9px}
+.gaofive .five-event{padding:5px 8px;pointer-events:none}
+.gaofive .five-caption{display:block;padding:3px 0 1px}
+.gaofive .five-pixels{display:block;border-radius:5px;width:100%;height:auto;position:static;pointer-events:none}
+.gaofive .viewport button[aria-expanded=true]{width:min(88%,560px,88cqh);cursor:zoom-out;z-index:2}
+.gaofive .stage-head .table-layout{min-width:122px}
+@container stage (max-width:390px){
+  .gaofive .five-camera,.gaofive .five-plot{top:6px;font-size:10px}
+  .gaofive .five-camera{left:6px}
+  .gaofive .five-plot,.gaofive .five-event{right:6px}
+  .gaofive .table-task{padding-inline:2px}
+}
+.gaofive .viewport button.five-camera:not([hidden]),.gaofive .viewport button.five-plot:not([hidden]){
+  display:block;box-sizing:border-box;text-align:center;overflow:hidden
+}
+.gaofive .viewport .five-caption{font:inherit;white-space:nowrap}

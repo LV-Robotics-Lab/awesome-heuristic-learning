@@ -1,5 +1,7 @@
 // Stable fragments connect the collection and both READMEs to these runners.
 window.labCases = {
+  'jepa-fivecpu':['Tabletop','桌面操作','Gao · Five on CPU','4,918 B','physics'],
+  jepa4868:['Tabletop','桌面操作','Tang · Approach','4,868 B','physics'],
   pen: ['Pen spinning','转笔','Unitree Dex5-S','365 B','physics'],
   wuji:['Balls & die','掌内双球','Wuji Hand','208 B','physics'],
   ball:['One & two balls','单球与双球','BrainCo Revo3','103 B','physics'],
@@ -10,6 +12,8 @@ window.labCases = {
   jepa1593:['PiPER','PiPER','JEPA RGB','1,593 B','physics'],
   'jepa-jiufeng':['PiPER','PiPER','Trinkle · INTACT','3,767 B','physics'],
   'jepa-copula':['PiPER','桌面操作','Copula Lab','5,081 B','physics'],
+  jepa4948:['PiPER','PiPER','5 KB Robot','4,948 B','physics'],
+  code2jepa:['Code2JEPA','Code2JEPA','Code2JEPA','3,517 B','physics'],
   fivedemos:['Tabletop','桌面操作','MuJoCo','4,796 B','physics'],
   mnist:['MNIST','数字识别','MNIST','96–154 B','mnist'],
   cifar100:['Image classification','图像分类','CIFAR-100','1,624,148 B','cifar100/book'],

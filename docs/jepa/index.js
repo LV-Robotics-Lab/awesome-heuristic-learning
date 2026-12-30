@@ -1,0 +1,90 @@
+(()=>{
+  const {q,el,t,anchor,local,links,init,filterBar,reveal,pick}=window.guide;
+  const entries=window.catalog.entries.filter(e=>e.topic==='solved-jepa');
+  const direct=id=>Object.hasOwn(window.labCases,id);
+  const sets=[
+    ['jepa2265',2265,['RGB, no task name','RGB，无任务名'],'≥99%','≥99%'],
+    ['myjepa',4335,['RGB + task','RGB 加任务名'],'≥99%','≥99%'],
+    ['jepa4948',4948,['RGB, no task name','RGB，无任务名'],'≥99%','≥99%'],
+    ['jepa-jiufeng',6287,['RGB on the manipulation tasks','操作任务使用 RGB'],'≥99%','≥99%'],
+    ['jepa-fivecpu',4918,['Overhead RGB','俯视 RGB'],'96.67%','96%',['Earbuds','耳机']],
+    ['jepa-copula',5099,['Simulator state, early version','仿真状态，早期版'],'—','0%',['Cube','魔方']],
+    ['jepa999',999,['Point clouds + helpers','点云及外部函数'],'100%','99.8%'],
+    ['code2jepa',3517,['Object and gripper state','物体和夹爪状态'],'100%','100%'],
+    ['jepa4868',4868,['RGB + robot joints','RGB 和关节读数'],'100%','100%']
+  ];
+  const challenge='https://x.com/Trinkle23897/status/2137792253796175998';
+  const entry=id=>entries.find(x=>x.id===id);
+  const post=id=>entry(id).links['Weng’s reply'];
+  const notes=id=>local('','notes-'+id);
+  const action=id=>{
+    if(!direct(id))return [notes(id),['Details','详情']];
+    if(id==='jepa4868')return [local('',id),['Approach →','测接近 →'],'run'];
+    if(id==='jepa-copula')return [local('',id),['Compare →','对比 →'],'run'];
+    return [local('',id),['Run →','运行 →'],'run'];
+  };
+  init('jepa',['Five tabletop tasks','五个桌面操作任务'],
+    ['Solved JEPA / Robot manipulation','Solved JEPA / 机器人操作'],
+    ['Arrange four letters, turn a cube face, put markers in a cup, pack earbuds, then recover after a push. The programs solve different reconstructions of these scenes. What can each one see, and when can it look again?',
+     '排列四个字母、转动魔方一面、把笔插进杯子、放好耳机，再测试字母被推走后能否恢复。各个程序使用不同的重建环境。它们能看到什么，又能在什么时候重新观察？'],
+    [[challenge,['Original challenge ↗','挑战原帖 ↗']],[local('','jepa2265'),['Try two RGB controllers →','对比两种 RGB 策略 →']],['#browse',['All projects ↓','全部项目 ↓']]]);
+  const section=el('section','manifest');
+  section.append(el('h2',null,['Nine submissions tested by Jiayi Weng','翁家翌复测的九份程序']),
+    el('p','note',['In the shifted test the objects start in new positions. The push during a trial is a separate task. Weng measured the sizes and success rates below in his own simulations. The links on the right open the browser implementations or their source notes.',
+    '「换开局」表示改变物体初始位置。运行中推走字母是另一项任务。表中大小和成功率来自翁家翌在自建仿真中的复测。右侧链接进入浏览器实现或资料说明。']));
+  const head=[['Author','作者'],['Bytes','字节'],['Input or scope','输入或范围'],['Usual start','常规'],['Shifted start','换开局'],['Here','本站']];
+  const wrap=el('div','table-wrap'),table=el('table'),header=table.createTHead().insertRow(),body=table.createTBody();
+  table.setAttribute('aria-label',t('Weng’s independent tests','翁家翌独立复测'));
+  for(const h of head){const th=el('th',null,h);th.scope='col';header.append(th)}
+  for(const [id,size,input,before,after,task]of sets){
+    const e=entry(id),url=e.links.X;
+    const row=body.insertRow(),author=el('th');
+    author.scope='row';author.append(anchor(url,'@'+new URL(url).pathname.split('/')[1]));
+    row.append(author,el('td',null,size.toLocaleString('en-US')),el('td',null,input));
+    for(const [i,score]of [before,after].entries()){
+      const cell=el('td',null,score);cell.dataset.label=pick(head[i+3]);
+      if(task)cell.append(el('small',null,task));row.append(cell);
+    }
+    row.insertCell().append(anchor(...action(id)));
+  }
+  wrap.append(table);
+  const refs=el('div','references');
+  refs.append(el('p','note',[
+    'The earbud and cube rows isolate the exceptions Weng reported. He gave no separate nominal cube figure. The early 5,099-byte policy used a fixed cube position. The browser also includes a revised 5,081-byte policy. Sizes exclude different helpers and environments.',
+    '耳机、魔方两行只列翁家翌报告的例外，常规魔方成绩未单列。早期 5,099 字节版写死了魔方位置，网页另提供修复后的 5,081 字节版。各程序对辅助函数、环境的计量口径不同。']),
+    links([[post('jepa2265'),['First six results ↗','首批六人复测 ↗']],[post('jepa999'),['Three more results ↗','补充三人复测 ↗']]]));
+  section.append(wrap,refs);q('main').append(section);
+  const h=el('h2',null,['Programs and environments','程序和实验环境']);h.id='browse';
+  q('main').append(h,el('p','note',[
+    'The counts in this section use each project’s own tests unless stated otherwise. Open a program’s verification notes to see which trials were run here. An approach test ends before contact, so it cannot measure grasp success.',
+    '下方成绩如无特别说明均按各项目自己的测试。打开程序的验证说明可查看本站实际运行范围。接近测试在接触前结束，无法衡量抓取成功率。']));
+  const bind=filterBar(['Availability','查看范围'],[['',['All projects','全部项目']],['runs',['Runs here','本站可运行']],['first',['Approach only','仅测试接近']],['source',['Further reading','资料与外部实验']]],['Find a policy, author or sensor','搜索策略、作者或传感器']);
+  const list=el('div','rows'),rows=[];list.id='field';q('main').append(list);
+  for(const e of entries){
+    const id=e.id,which=sets.find(a=>a[0]===id);
+    const row=el('article','entry'),heading=el('div'),name=el('h3'),info=el('div');
+    row.id=id;
+    row.dataset.group=!direct(id)?'source':id==='jepa4868'?'first':'runs';
+    row.dataset.search=[e.id,e.author,...e.name,...e.summary,...e.detail,...(which?.[2]||[]),which?.[1]||'',...Object.values(e.links)].join(' ').toLowerCase();
+    name.append(anchor('#'+id,e.name));
+    heading.append(name,el('div','by',e.author));
+    const linkset=[action(e.id)];
+    if(direct(id))linkset.push([notes(id),['Details','详情']]);
+    const {Code,Demo,X}=e.links;
+    if(Code)linkset.push([Code,['Code ↗','源码 ↗']]);
+    if(Demo)linkset.push([Demo,['Author’s demo ↗','原作者演示 ↗']]);
+    if(X)linkset.push([X,['Post ↗','原帖 ↗']]);
+    const boundaries={
+      'jepa-copula':['Chrome passed 5,000/5,000 tests on the revised policy. Try displacing the cube in both versions.','修复版在 Chrome 中通过 5,000/5,000 次测试。可切换版本，手动移开魔方对照。'],
+      'jepa-fivecpu':['Chrome and native MuJoCo each finished 498/500. The case lid failed to close in two starts.','本站 Chrome 与原生 MuJoCo 各通过 498/500 次。有两次耳机盒盖未关好。'],
+      'jepa4868':['Our browser test checks the first approach on synthetic RGB pairs. It tracks a 10 mm shift in 460/500 pairs.','本站浏览器只测合成 RGB 上的首次接近。500 对图中有 460 对跟上了 10 毫米的平移。'],
+      'code2jepa':['The original Python policy passed 38/40 trials in our reconstructed gripper scenes. The two misses both involved markers.','原 Python 策略在本站重建的夹爪环境中通过 38/40 次。两次失败都发生在插笔任务。'],
+      'jepa-jiufeng':['The browser runs the Trinkle and INTACT reconstructions. The full seven-task release has a different size.','本站运行 Trinkle 和 INTACT 两套重建环境。完整七任务包的大小另计。'],
+      'jepa1593':['Switch programs on the same PiPER start to compare the cameras and recovery decisions.','在同一个 PiPER 开局上切换两套程序，可对比两者的取帧和恢复决策。']
+    };
+    info.append(el('p',null,e.summary));
+    if(direct(id)&&boundaries[id])info.append(el('p','small',boundaries[id]));
+    info.append(links(linkset));row.append(heading,info);list.append(row);rows.push(row);
+  }
+  bind(rows);reveal();
+})();

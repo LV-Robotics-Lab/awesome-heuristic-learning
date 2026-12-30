@@ -1,0 +1,342 @@
+{
+  "chrome_version": "159.0.8154.113",
+  "mujoco": "4.2.0",
+  "trials": 5600,
+  "steps": 31974352,
+  "published_sha256": "b93e3a26d7cd591522ae8c676ab4e3da1e5c54d7e0dd81ff9d076f64d58d845e",
+  "ordered_result_sha256": "00f5b3553b8a283e9181c2b9e7fc768459308cae56a538ea813bd16feae869c1",
+  "groups": [
+    {
+      "task": "cube",
+      "plan": "standard",
+      "revision": "center",
+      "trials": 500,
+      "steps": 1212500,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 318,
+      "largest_chrome_error_mm": 0.796,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.04,
+        "degrees": 0.254,
+        "drift_mm": 0.0,
+        "dual_steps": 7,
+        "initial_deg": 0.0,
+        "max_error_mm": 0.087,
+        "remaining_deg": 0.254,
+        "seconds": 0.0
+      }
+    },
+    {
+      "task": "jepa",
+      "plan": "standard",
+      "revision": "center",
+      "trials": 500,
+      "steps": 4717500,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 476,
+      "largest_chrome_error_mm": 1.192,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.03,
+        "drift_mm": 0.0,
+        "max_error_mm": 0.001,
+        "min_grip_steps": 0.0,
+        "min_lift_mm": 0.01,
+        "seconds": 0.0,
+        "yaw_error_deg": 0.0204
+      }
+    },
+    {
+      "task": "disturb",
+      "plan": "standard",
+      "revision": "center",
+      "trials": 500,
+      "steps": 5429275,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 473,
+      "same_trigger": 500,
+      "largest_chrome_error_mm": 1.216,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.01,
+        "drift_mm": 0.0,
+        "max_error_mm": 0.001,
+        "min_grip_steps": 2,
+        "min_lift_mm": 0.01,
+        "push_index": 0.0,
+        "push_mm": 0.0,
+        "push_step": 0.0,
+        "seconds": 0.0,
+        "yaw_error_deg": 0.0244
+      },
+      "push_targets": {
+        "placed": 247,
+        "active": 253
+      }
+    },
+    {
+      "task": "marker",
+      "plan": "standard",
+      "revision": "center",
+      "trials": 500,
+      "steps": 2612500,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 493,
+      "same_insertion_steps": 500,
+      "largest_chrome_error_mm": 0.176,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.01,
+        "drift_mm": 0.0,
+        "max_error_mm": 0.011,
+        "min_grip_steps": 0.0,
+        "min_lift_mm": 0.01,
+        "seconds": 0.0,
+        "upright": 0.0
+      }
+    },
+    {
+      "task": "pods",
+      "plan": "standard",
+      "revision": "center",
+      "trials": 500,
+      "steps": 1455000,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 421,
+      "largest_chrome_error_mm": 0.705,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.01,
+        "drift_mm": 5e-06,
+        "max_error_mm": 0.003,
+        "min_grip_steps": 0.0,
+        "min_lift_mm": 0.01,
+        "seconds": 0.0,
+        "tilt_deg": 0.0002,
+        "yaw_error_deg": 0.0482
+      }
+    },
+    {
+      "task": "cube",
+      "plan": "shifted",
+      "revision": "center",
+      "trials": 500,
+      "steps": 1212500,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 271,
+      "largest_chrome_error_mm": 3.314,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.12,
+        "degrees": 0.247,
+        "drift_mm": 1e-06,
+        "dual_steps": 8,
+        "initial_deg": 0.0,
+        "max_error_mm": 0.122,
+        "remaining_deg": 0.247,
+        "seconds": 0.0
+      }
+    },
+    {
+      "task": "jepa",
+      "plan": "shifted",
+      "revision": "center",
+      "trials": 500,
+      "steps": 4717500,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 480,
+      "largest_chrome_error_mm": 1.218,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.01,
+        "drift_mm": 0.0,
+        "max_error_mm": 0.001,
+        "min_grip_steps": 0.0,
+        "min_lift_mm": 0.0,
+        "seconds": 0.0,
+        "yaw_error_deg": 0.0196
+      }
+    },
+    {
+      "task": "disturb",
+      "plan": "shifted",
+      "revision": "center",
+      "trials": 500,
+      "steps": 5426694,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 483,
+      "same_trigger": 500,
+      "largest_chrome_error_mm": 1.288,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.0,
+        "drift_mm": 0.0,
+        "max_error_mm": 0.0,
+        "min_grip_steps": 0.0,
+        "min_lift_mm": 0.01,
+        "push_index": 0.0,
+        "push_mm": 0.0,
+        "push_step": 0.0,
+        "seconds": 0.0,
+        "yaw_error_deg": 0.0243
+      },
+      "push_targets": {
+        "placed": 246,
+        "active": 254
+      }
+    },
+    {
+      "task": "marker",
+      "plan": "shifted",
+      "revision": "center",
+      "trials": 500,
+      "steps": 2612500,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 494,
+      "same_insertion_steps": 500,
+      "largest_chrome_error_mm": 0.185,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.0,
+        "drift_mm": 0.0,
+        "max_error_mm": 0.001,
+        "min_grip_steps": 0.0,
+        "min_lift_mm": 0.0,
+        "seconds": 0.0,
+        "upright": 0.0
+      }
+    },
+    {
+      "task": "pods",
+      "plan": "shifted",
+      "revision": "center",
+      "trials": 500,
+      "steps": 1455000,
+      "published_passes": 500,
+      "chrome_passes": 500,
+      "same_verdict": 500,
+      "same_reason": 500,
+      "same_duration": 500,
+      "all_rounded_fields_equal": 412,
+      "largest_chrome_error_mm": 0.46,
+      "largest_absolute_difference": {
+        "clearance_mm": 0.27,
+        "drift_mm": 0.0,
+        "max_error_mm": 0.051,
+        "min_grip_steps": 0.0,
+        "min_lift_mm": 0.01,
+        "seconds": 0.0,
+        "tilt_deg": 0.0,
+        "yaw_error_deg": 1.1329
+      }
+    },
+    {
+      "task": "cube",
+      "plan": "development",
+      "revision": "fixed",
+      "trials": 200,
+      "steps": 261273,
+      "published_passes": 33,
+      "chrome_passes": 33,
+      "same_verdict": 200,
+      "same_reason": 199
+    },
+    {
+      "task": "cube",
+      "plan": "development",
+      "revision": "measured",
+      "trials": 200,
+      "steps": 377110,
+      "published_passes": 1,
+      "chrome_passes": 2,
+      "same_verdict": 199,
+      "same_reason": 199
+    },
+    {
+      "task": "cube",
+      "plan": "development",
+      "revision": "center",
+      "trials": 200,
+      "steps": 485000,
+      "published_passes": 200,
+      "chrome_passes": 200,
+      "same_verdict": 200,
+      "same_reason": 200
+    }
+  ],
+  "differences": [
+    {
+      "task": "cube",
+      "plan": "development",
+      "revision": "fixed",
+      "published": {
+        "seed": 93274951783776,
+        "passed": false,
+        "reason": "face turn or bimanual grip"
+      },
+      "chrome": {
+        "seed": 93274951783776,
+        "passed": false,
+        "seconds": 3.89,
+        "max_error_mm": 187.809,
+        "clearance_mm": 182.86,
+        "drift_mm": 0,
+        "degrees": 81.205,
+        "dual_steps": 0,
+        "initial_deg": -90,
+        "remaining_deg": 8.795,
+        "reason": "right layer not restored"
+      }
+    },
+    {
+      "task": "cube",
+      "plan": "development",
+      "revision": "measured",
+      "published": {
+        "seed": 141849536572822,
+        "passed": false,
+        "reason": "face turn or bimanual grip"
+      },
+      "chrome": {
+        "seed": 141849536572822,
+        "passed": true,
+        "seconds": 4.41,
+        "max_error_mm": 3.994,
+        "clearance_mm": 112.64,
+        "drift_mm": 1e-06,
+        "degrees": 90.515,
+        "dual_steps": 665,
+        "initial_deg": -90,
+        "remaining_deg": 0.515
+      }
+    }
+  ]
+}

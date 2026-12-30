@@ -1,0 +1,1147 @@
+{
+  "fixture": "tabletop-1",
+  "program_sha256": "07a380b1d2962cd1d71981f16c9c22088e6b36819f3b35501c185fb4a6939d78",
+  "os": "Darwin",
+  "arch": "arm64",
+  "python": "3.12.15",
+  "numpy": "2.5.5",
+  "mujoco": "4.2.0",
+  "runs": [
+    {
+      "task": "letters",
+      "seed": 0,
+      "ticks": 1100,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 232,
+      "hinge": null,
+      "peak": [
+        0.10777602443301217,
+        0.10764185862849567,
+        0.10742132590977656,
+        0.10653729843356041
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        5.753170390618877e-05,
+        5.593503557777588e-05,
+        1.7825597555780163e-05,
+        0.0010848410137190361
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 1,
+      "ticks": 1100,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 232,
+      "hinge": null,
+      "peak": [
+        0.10777940955054205,
+        0.1076433699267291,
+        0.10742254912920114,
+        0.10653738711406392
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        9.257885016555585e-05,
+        8.116749804291282e-05,
+        2.5562654178089066e-05,
+        0.0010969156515064945
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 2,
+      "ticks": 1100,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 232,
+      "hinge": null,
+      "peak": [
+        0.10776933955165965,
+        0.10761196905537504,
+        0.10742706927892828,
+        0.1065372990925781
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.00011947866771668028,
+        3.833847380659383e-05,
+        6.216500279081546e-05,
+        0.0010844518721460125
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 3,
+      "ticks": 1100,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 232,
+      "hinge": null,
+      "peak": [
+        0.10777668059846511,
+        0.10765435380645048,
+        0.10742271828008673,
+        0.10653734268305869
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        6.127599601276596e-05,
+        6.988236530313362e-06,
+        2.6048484116152628e-05,
+        0.0011155662287087465
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 4,
+      "ticks": 1100,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 232,
+      "hinge": null,
+      "peak": [
+        0.10777948115700123,
+        0.10763637255807885,
+        0.1074270074853831,
+        0.10653738413040004
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        9.179883311840665e-05,
+        3.2093882734546645e-05,
+        6.404303113866399e-05,
+        0.0010965554487295315
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 5,
+      "ticks": 1100,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 232,
+      "hinge": null,
+      "peak": [
+        0.10776912534295956,
+        0.10759807942148768,
+        0.10742288865734406,
+        0.10653728910157816
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.0001171730627162479,
+        8.093569730641047e-05,
+        2.6761975487708114e-05,
+        0.001086529691821863
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 6,
+      "ticks": 1100,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 232,
+      "hinge": null,
+      "peak": [
+        0.10777409386535097,
+        0.10763738035757434,
+        0.10742651835270237,
+        0.1065373301094953
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        4.647502163474684e-05,
+        4.153313073746281e-05,
+        6.58023391848898e-05,
+        0.0011173964098985475
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "letters",
+      "seed": 7,
+      "ticks": 1100,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 232,
+      "hinge": null,
+      "peak": [
+        0.10777804846673435,
+        0.10762502437744925,
+        0.10742311043534462,
+        0.10653737217501119
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        7.12337817505769e-05,
+        1.0162634949979304e-06,
+        2.26957645641022e-05,
+        0.0010965682732841505
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "ticks": 1250,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 308,
+      "hinge": null,
+      "peak": [
+        0.10777721072959935,
+        0.10761027901294616,
+        0.10742131863701018,
+        0.10653729843356133
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        6.403879848021771e-05,
+        5.43383892117694e-05,
+        1.7825079318611347e-05,
+        0.0010848410137165876
+      ],
+      "shifts": [
+        0.010564358877246036,
+        0.010575674425430913
+      ],
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "ticks": 1250,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 308,
+      "hinge": null,
+      "peak": [
+        0.10777812106266746,
+        0.10759823681059043,
+        0.1074225520935881,
+        0.10653738711406195
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.00010119820919257235,
+        7.76335105713861e-05,
+        2.556287486424891e-05,
+        0.0010969156515125546
+      ],
+      "shifts": [
+        0.010567091030518958,
+        0.010575673086897722
+      ],
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "ticks": 1250,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 308,
+      "hinge": null,
+      "peak": [
+        0.10776886893629635,
+        0.10758867799652906,
+        0.1074270866674446,
+        0.10653729909257761
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.00012490155613206145,
+        3.5113788736143e-05,
+        6.216574929867927e-05,
+        0.0010844518721495203
+      ],
+      "shifts": [
+        0.010566605095748626,
+        0.010575674843807354
+      ],
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 3,
+      "ticks": 1250,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 308,
+      "hinge": null,
+      "peak": [
+        0.10777796676200566,
+        0.10762828431758212,
+        0.1074227247757776,
+        0.10653734268305727
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        6.797370396032383e-05,
+        4.0029648494458454e-06,
+        2.6048933165511147e-05,
+        0.0011155662287147807
+      ],
+      "shifts": [
+        0.010564365158101476,
+        0.010575674838992634
+      ],
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 4,
+      "ticks": 1250,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 308,
+      "hinge": null,
+      "peak": [
+        0.10777795652819412,
+        0.10763011377315156,
+        0.10742697889383411,
+        0.10653738413040334
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.00010049030756273633,
+        3.0229269961903287e-05,
+        6.40415667341992e-05,
+        0.0010965554487327325
+      ],
+      "shifts": [
+        0.010567192542908152,
+        0.010575673079997322
+      ],
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 5,
+      "ticks": 1250,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 308,
+      "hinge": null,
+      "peak": [
+        0.10776866003175652,
+        0.10757548457737079,
+        0.10742288042787615,
+        0.10653728910157667
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        0.00012302227898897504,
+        7.607927183070545e-05,
+        2.676158475225903e-05,
+        0.0010865296918244453
+      ],
+      "shifts": [
+        0.010566674206371151,
+        0.010575673180288105
+      ],
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 6,
+      "ticks": 1250,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 308,
+      "hinge": null,
+      "peak": [
+        0.10777512182022776,
+        0.1076349810988225,
+        0.10742652223538855,
+        0.1065373301094952
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        5.2535809856962e-05,
+        4.302668829104822e-05,
+        6.580249175604213e-05,
+        0.0011173964098970036
+      ],
+      "shifts": [
+        0.010564496156564492,
+        0.010575674874577059
+      ],
+      "manual": false
+    },
+    {
+      "task": "push",
+      "seed": 7,
+      "ticks": 1250,
+      "passed": true,
+      "reason": "ok",
+      "placed": 4,
+      "turning": 0,
+      "cap": false,
+      "stable": 308,
+      "hinge": null,
+      "peak": [
+        0.10777932914061948,
+        0.10758723888792653,
+        0.10742309689192932,
+        0.10653737217501123
+      ],
+      "grip": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "drift": [
+        7.726410079043212e-05,
+        8.54614012950554e-07,
+        2.269503201202587e-05,
+        0.0010965682732829453
+      ],
+      "shifts": [
+        0.010567291593979686,
+        0.01057567480552743
+      ],
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 0,
+      "ticks": 334,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 29,
+      "cap": false,
+      "stable": 82,
+      "hinge": 1.570796535628106,
+      "peak": [
+        0.15889926118220843
+      ],
+      "grip": [
+        true
+      ],
+      "drift": [
+        0.0034378353371983545
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 1,
+      "ticks": 334,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 29,
+      "cap": false,
+      "stable": 82,
+      "hinge": 1.5707965407425317,
+      "peak": [
+        0.15889926118220385
+      ],
+      "grip": [
+        true
+      ],
+      "drift": [
+        0.003437800823671013
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 2,
+      "ticks": 334,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 29,
+      "cap": false,
+      "stable": 82,
+      "hinge": 1.5707965311184335,
+      "peak": [
+        0.1588992611822167
+      ],
+      "grip": [
+        true
+      ],
+      "drift": [
+        0.0034377872273668366
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 3,
+      "ticks": 334,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 29,
+      "cap": false,
+      "stable": 82,
+      "hinge": 1.5707965385276912,
+      "peak": [
+        0.15889926118220704
+      ],
+      "grip": [
+        true
+      ],
+      "drift": [
+        0.003437853664881122
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 4,
+      "ticks": 334,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 29,
+      "cap": false,
+      "stable": 82,
+      "hinge": 1.5707965349060258,
+      "peak": [
+        0.15889926118221437
+      ],
+      "grip": [
+        true
+      ],
+      "drift": [
+        0.003437787158875417
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 5,
+      "ticks": 334,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 29,
+      "cap": false,
+      "stable": 82,
+      "hinge": 1.570796536396748,
+      "peak": [
+        0.15889926118221162
+      ],
+      "grip": [
+        true
+      ],
+      "drift": [
+        0.003437786729170151
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 6,
+      "ticks": 334,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 29,
+      "cap": false,
+      "stable": 82,
+      "hinge": 1.570796532225551,
+      "peak": [
+        0.15889926118220793
+      ],
+      "grip": [
+        true
+      ],
+      "drift": [
+        0.0034378395541718072
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "cube",
+      "seed": 7,
+      "ticks": 334,
+      "passed": true,
+      "reason": "ok",
+      "placed": 1,
+      "turning": 29,
+      "cap": false,
+      "stable": 82,
+      "hinge": 1.5707965425188524,
+      "peak": [
+        0.1588992611822101
+      ],
+      "grip": [
+        true
+      ],
+      "drift": [
+        0.0034378330773012903
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 0,
+      "ticks": 560,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": false,
+      "stable": 153,
+      "hinge": null,
+      "peak": [
+        0.19038873127675873,
+        0.19038871717041858
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.017936828592611424,
+        0.02383000699339327
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 1,
+      "ticks": 560,
+      "passed": false,
+      "reason": "pose",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 0,
+      "hinge": null,
+      "peak": [
+        0.19038871525855758,
+        0.19038872246507474
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.022342419620533897,
+        0.31116220560078994
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 2,
+      "ticks": 560,
+      "passed": false,
+      "reason": "pose",
+      "placed": 1,
+      "turning": 0,
+      "cap": false,
+      "stable": 0,
+      "hinge": null,
+      "peak": [
+        0.1903886982648085,
+        0.19038873643137955
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.06339166583972813,
+        0.019854620773239965
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 3,
+      "ticks": 560,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": false,
+      "stable": 155,
+      "hinge": null,
+      "peak": [
+        0.19038874646306683,
+        0.1903887185914985
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.01829493140555095,
+        0.024422148694995677
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 4,
+      "ticks": 560,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": false,
+      "stable": 155,
+      "hinge": null,
+      "peak": [
+        0.19038872107029417,
+        0.19038872707289567
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.02186713888026244,
+        0.0244462690136729
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 5,
+      "ticks": 560,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": false,
+      "stable": 148,
+      "hinge": null,
+      "peak": [
+        0.19038871847615652,
+        0.1903887231647896
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.01835815687563189,
+        0.02361947869767
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 6,
+      "ticks": 560,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": false,
+      "stable": 155,
+      "hinge": null,
+      "peak": [
+        0.1903887202735098,
+        0.1903887516338464
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.0178878249485318,
+        0.02551989242919994
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "marker",
+      "seed": 7,
+      "ticks": 560,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": false,
+      "stable": 155,
+      "hinge": null,
+      "peak": [
+        0.19038875470705816,
+        0.190388735395708
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        0.020631016527699875,
+        0.02331608557593137
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 0,
+      "ticks": 705,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 147,
+      "hinge": 0.004838300902053643,
+      "peak": [
+        0.12021982257298731,
+        0.12021982198558477
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        4.767473094441399e-05,
+        4.767455744165339e-05
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 1,
+      "ticks": 705,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 147,
+      "hinge": 0.00483830090205365,
+      "peak": [
+        0.12019943330562208,
+        0.12026917306269899
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        4.829760234676262e-05,
+        3.141363875236824e-05
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 2,
+      "ticks": 705,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 147,
+      "hinge": 0.0048383009020538555,
+      "peak": [
+        0.12025879147278574,
+        0.1200465711227119
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        1.4340897238150429e-05,
+        2.882185496608168e-05
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 3,
+      "ticks": 705,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 147,
+      "hinge": 0.0048383009020534305,
+      "peak": [
+        0.12011794370105902,
+        0.12004902339330671
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        6.129490132936367e-05,
+        3.8119657358506366e-05
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 4,
+      "ticks": 705,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 147,
+      "hinge": 0.004838300902053644,
+      "peak": [
+        0.12017561308303842,
+        0.12006315742060837
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        4.047124192008713e-05,
+        7.224004158374475e-05
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 5,
+      "ticks": 705,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 147,
+      "hinge": 0.004838300902053649,
+      "peak": [
+        0.12023653892909539,
+        0.12026164129826569
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        7.772922576405294e-06,
+        5.4248970657995624e-05
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 6,
+      "ticks": 705,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 147,
+      "hinge": 0.004838300902053432,
+      "peak": [
+        0.12014079209961832,
+        0.12018830307357871
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        9.604764281567051e-05,
+        4.480230552745927e-05
+      ],
+      "shifts": [],
+      "manual": false
+    },
+    {
+      "task": "bud",
+      "seed": 7,
+      "ticks": 705,
+      "passed": true,
+      "reason": "ok",
+      "placed": 2,
+      "turning": 0,
+      "cap": true,
+      "stable": 147,
+      "hinge": 0.00483830090205346,
+      "peak": [
+        0.12010754198054138,
+        0.12015780134066338
+      ],
+      "grip": [
+        true,
+        true
+      ],
+      "drift": [
+        5.234044424937649e-05,
+        7.418310895048135e-05
+      ],
+      "shifts": [],
+      "manual": false
+    }
+  ]
+}

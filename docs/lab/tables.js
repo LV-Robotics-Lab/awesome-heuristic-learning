@@ -3,10 +3,14 @@
 const rgb={label:['Brian / JEPA RGB','Brian / JEPA RGB'],dir:'jepa2265',physics:'mj42',runtime:'python',finish:true};
 const programs={
   fivedemos:{label:['Five Demos','五次示范'],dir:'fivedemos',physics:'mj42'},
-  'jepa-copula':{label:['Copula Lab','Copula Lab'],dir:'copula',physics:'mj42',custom:true},
-  'jepa-jiufeng':{label:['Trinkle / INTACT','Trinkle / INTACT'],dir:'jepalive',runtime:'python',finish:true},
   jepa2265:rgb,
   jepa1593:{...rgb,alias:'jepa2265'},
+  jepa4948:{label:['5 KB Robot','5 KB Robot'],dir:'jepa4948',physics:'mj42',runtime:'python',finish:true},
+  'jepa-jiufeng':{label:['Trinkle / INTACT','Trinkle / INTACT'],dir:'jepalive',runtime:'python',finish:true},
+  'jepa-copula':{label:['Copula Lab','Copula Lab'],dir:'copula',physics:'mj42',custom:true},
+  'jepa-fivecpu':{label:['Gao · Five on CPU','Gao · CPU 五项'],dir:'gaofive',finish:true},
+  code2jepa:{label:['Code2JEPA','Code2JEPA'],dir:'code2jepa',physics:'mj42',runtime:'python',custom:true},
+  jepa4868:{label:['Tang · Approach','Tang · 接近测试'],dir:'gaofive',finish:true},
 };
 export const tables=Object.freeze(Object.assign(Object.create(null),programs));
 export const visibleTables=Object.keys(programs).filter(id=>!tables[id].alias);

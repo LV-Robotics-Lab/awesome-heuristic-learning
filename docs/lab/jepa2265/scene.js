@@ -153,7 +153,7 @@ export class Scene{
   finish(){
     invoke('mj_forward',()=>this.sim.mj.mj_forward(this.m,this.d));
     const u=this.metrics(),target=invoke('task checks',()=>this.target(u));
-    const bodies=this.m.geom_bodyid,pairs=invoke('contacts',()=>this.sim.contacts());
+    const pairs=invoke('contacts',()=>this.sim.contacts()),bodies=this.m.geom_bodyid;
     const touch=pairs.some(([a,b])=>this.robot[bodies[a]]&&this.prop[bodies[b]]||this.robot[bodies[b]]&&this.prop[bodies[a]]);
     const clear=!touch&&this.tip('L')[2]>120&&this.tip('R')[2]>120;
     const stable=this.d.qpos.every(Number.isFinite)&&this.d.qvel.subarray(16).every(x=>Math.abs(x)<.05);

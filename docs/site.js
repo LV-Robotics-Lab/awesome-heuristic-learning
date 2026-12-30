@@ -160,7 +160,12 @@ function renderList(){
 function indexHref(anchor=''){
   return (location.protocol==='file:'?'jiayi/index.html':'./jiayi/')+tr('','?lang=zh')+(anchor?'#'+anchor:'');
 }
+function guideHref(dir){
+  return './'+dir+'/'+(location.protocol==='file:'?'index.html':'')+tr('','?lang=zh');
+}
 function studyLink(e){
+  if(e.id==='kori')return '<a class="notes-run" href="'+guideHref('experiments')+'">'+tr('Browse 39 tasks ↗','浏览 39 项任务 ↗')+'</a>';
+  if(e.topic==='solved-jepa')return '<a class="notes-run" href="'+guideHref('jepa')+'#'+e.id+'">'+tr('Compare JEPA policies ↗','JEPA 策略对比 ↗')+'</a>';
   const section={bnn:'studies',lbg:'studies',ant:'controls',envpool:'controls',cifar100:'vision',imagenet:'studies',pong:'atari',breakout:'atari',doom:'studies',montezuma:'studies',classic:'studies',pen:'grips',go:'studies'}[e.id];
   if(e.id==='pong')return '';
   if(e.id==='breakout')return '<a class="notes-run" href="'+indexHref()+tr('?','&amp;')+'game=Breakout#atari">'+
@@ -169,6 +174,7 @@ function studyLink(e){
 }
 function render(){
   $('#source-index').href=indexHref();
+  for(const a of $$('[data-guide]'))a.href=guideHref(a.dataset.guide);
   document.documentElement.lang=tr('en','zh-CN');
   $$('[data-en]').forEach(el=>el.textContent=tr(el.dataset.en,el.dataset.zh));
   $('#lang span').textContent=tr('中文','EN');

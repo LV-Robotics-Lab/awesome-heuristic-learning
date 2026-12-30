@@ -1,4 +1,5 @@
-import {tables} from './tables.js?v=pair';
+import {tables} from './tables.js?v=guides';
+import {contactStage} from './code2jepa/stage.js';
 import {copulaStage} from './copula/stage.js';
 import {paintWuji,wujiLighting} from './wuji/paint.js';
 import * as T from './vendor/three.module.min.js';
@@ -78,6 +79,7 @@ function shapeOf(o,meshes,id,scene){
   return obj;
 }
 export function studio(view,id,initial){
+  if(tables[id]?.dir==='code2jepa')return contactStage(view,initial);
   if(id==='jepa-copula')return copulaStage(view,initial);
   const settings=initial.camera;
   const scene=new T.Scene();

@@ -1,0 +1,22 @@
+.contact-case .table-status{top:12px;left:12px;max-width:calc(100% - 103px);font:500 12px var(--sans,system-ui);padding:6px 9px;color:#e1efff}
+.contact-case .table-status.miss{color:#ff9975}
+.contact-case .table-actions{gap:5px;left:11px;bottom:13px}
+.contact-case .table-actions button,.contact-case .contact-buttons button{font-size:12px;padding:7px 9px;white-space:nowrap}
+.contact-case .contact-buttons{display:flex;gap:8px;margin-top:10px}
+.contact-case .contact-buttons button{border:1px solid #636b70;border-radius:6px;color:#d8e5ef}
+.contact-case .contact-buttons button:last-child,.contact-case .table-actions button[aria-pressed=true]{background:#e9effd;color:#172231}
+.contact-case .table-actions button:hover,.contact-case .contact-buttons button:hover{border-color:#ccd6e8}
+.contact-case .contact-slider{display:grid;grid-template-columns:1.5em 1fr 5em;align-items:center;gap:10px;font:13px var(--mono);margin:16px 0}
+.contact-case .contact-slider input{accent-color:#a6c7f2;min-width:0}
+.contact-case .contact-probe{color:inherit;text-decoration:underline}
+.contact-case .contact-path{font:11.5px/1.5 var(--mono);color:#8f9bad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 4px 6px 38px}
+::highlight(contact-lines){background:#476546;color:#f2ffe1}
+@media(max-width:450px),(min-width:821px) and (max-width:995px){
+ .contact-case .table-actions{gap:3px;left:7px;bottom:11px}
+ .contact-case .table-actions button{font-size:11px;padding:7px 6px}
+ .contact-case .table-status{top:10px;left:8px;font-size:11px}
+}
+@media(max-width:370px){
+ .contact-case .table-actions{left:5px;gap:2px}
+ .contact-case .table-actions button{font-size:10.5px;padding:6px 4px}
+}

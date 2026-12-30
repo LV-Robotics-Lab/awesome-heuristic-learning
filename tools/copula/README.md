@@ -8,7 +8,7 @@
 
 The cube starts on a fixed stand with one layer turned −90°. The left gripper holds the body while the right turns that layer back. During the turn the body must stay within 4 mm of its starting position. After release it must finish less than 4 mm from the goal. A 5 mm shift separates the start from the goal. Moving halfway gives both checks room.
 
-The default [development case](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=cube&layout=217789319714092#jepa-copula) shifts the cube by approximately −0.1024 mm in X and −4.9990 mm in Y. **Compare** runs the three programs in separate worlds with this same start, leaving the displayed game state and its call trace untouched. These are the final position errors measured in Chrome and in the original Python evaluator.
+The default [development case](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=cube&layout=217789319714092#jepa-copula) shifts the cube by approximately −0.1024 mm in X and −4.9990 mm in Y. **Compare** runs the three programs in separate worlds with this same start, leaving the live state and its call trace untouched. These are the final position errors measured in Chrome and in the original Python evaluator.
 
 | Cube program | Python bytes | Pickup | Chrome | Native | Verdict |
 | --- | ---: | --- | ---: | ---: | --- |
@@ -44,7 +44,25 @@ The [native sample](native.json) contains 32 evaluations with Python 3.12.15, Mu
 
 ### Chrome and the released records
 
-{{MATRIX}}
+[Chrome 159.0.8154.113](chrome.json) stepped MuJoCo 4.2.0 for **31,974,352 steps in 5,600 trials**. The current 5,081-byte program matched all 5,000 published test verdicts, reasons and durations. The fixed, measured and centered cube programs also have a separate historical comparison on 200 common development starts.
+
+Each test row below includes 500 standard starts and 500 shifted starts. The last column counts records in which every reported field matched at the release’s precision. Numerical contact outcomes can differ even when the pass criteria agree.
+
+| Task | Standard passes in Chrome | +5 mm passes in Chrome | Same verdict | All rounded fields equal |
+| --- | ---: | ---: | ---: | ---: |
+| Cube | 500 / 500 | 500 / 500 | 1,000 / 1,000 | 589 / 1,000 |
+| Letters | 500 / 500 | 500 / 500 | 1,000 / 1,000 | 956 / 1,000 |
+| Push | 500 / 500 | 500 / 500 | 1,000 / 1,000 | 956 / 1,000 |
+| Markers | 500 / 500 | 500 / 500 | 1,000 / 1,000 | 987 / 1,000 |
+| Earbud | 500 / 500 | 500 / 500 | 1,000 / 1,000 | 833 / 1,000 |
+
+Across the two test plans, 4,321 of 5,000 records matched every rounded field. All 1,000 pushes matched the release’s target, letter index and trigger step (507 active, 493 already placed). Both insertion steps matched on all 1,000 marker trials. The largest absolute differences were 0.122 mm in reported maximum position error, 0.254° in the cube turn and 0 mm in push distance. The full report separates numerical fields by task and test plan.
+
+| Cube development program | Published passes | Chrome passes | Same verdict | Same reason |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed | 33 / 200 | 33 / 200 | 200 / 200 | 199 / 200 |
+| Measured | 1 / 200 | 2 / 200 | 199 / 200 | 199 / 200 |
+| Centered | 200 / 200 | 200 / 200 | 200 / 200 | 200 / 200 |
 
 Two starts on the historical development set illustrate sensitivity to numerical differences. The evaluator uses its normal thresholds throughout.
 
@@ -95,4 +113,6 @@ The ZIP reader checks the [release archive](https://intact-zero-hl.public-pages.
 
 魔方测试只转动支架上魔方的右层。默认开发起点把魔方平移 5 毫米，依次对比固定抓取、按实测位置抓取、夹紧后向目标移动一半三种程序。手动移位不会改动固定装置和目标。拼字扰动持续 110 毫秒，既可能推走正要抓的字母，也可能推走已放好的字母。程序根据新位置自行补救。RGB 视觉扩展和六面魔方求解不计入本组结果。
 
-{{ZH}}
+Chrome 共运行 5,600 次、31,974,352 个物理步。在作者公开的两组测试中，5 个任务各测 500 个常规起点和 500 个额外平移 5 毫米的起点。5,000 次运行的通过判定、原因和时长均与公开记录一致，其中 4,321 次的全部字段在作者保留的精度下一致。1,000 次推移的触发时刻、字母编号和目标类型全都相同，1,000 次插笔的两次入杯时刻也都一致。
+
+另有 200 个开发起点，分别运行 3 个魔方版本。600 次判定中有 599 次一致。实测位置抓取版的一次落点在 Chrome 中偏差为 3.994 毫米，在原生 Python 中为 4.008 毫米，分处 4 毫米阈值两侧。固定抓取版还有一次均失败但原因不同。详见[完整结果](chrome.json)。

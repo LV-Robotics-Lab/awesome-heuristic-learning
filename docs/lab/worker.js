@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=pair';
+import {tables} from './tables.js?v=guides';
 import {Runner} from './runner.js?v=paths';
 
 let runner, task, mj, renderState, renderModel;

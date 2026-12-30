@@ -10,6 +10,30 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='jepa-fivecpu')return row('Gao Yipeng · MuJoCo 3.3.7',
+    t('Chrome and native macOS each passed 498 of 500 trials. Command counts and camera times agree across 254,900 commands. Raw images match at 3,898 of 3,900 reads.',
+      'Chrome 和 macOS 原生程序各通过 498 / 500 次试验。254,900 条指令的数量及读图时刻一致，3,900 次读图中有 3,898 帧逐字节一致。'),
+    t('The author reports 499/500. The earbud case lid fails on different starts across platforms. Chrome missed starts 50 and 96.',
+      '作者报告 499 / 500。耳机盒盖在不同平台上失败的起点不同，Chrome 第 50 和第 96 次未通过。'),
+    'gaofive/README.md','gaofive/gao.csv');
+  if(id==='jepa4868')return row('Zenghao Tang · RGB',
+    t('The browser reproduces all 1,000 first-approach positions from the 4,868-byte Python policy to within 0.000001 mm. In 460 of 500 pairs, the tool followed a 10 mm target shift within 2.5 mm.',
+      '浏览器复现了 4,868 字节 Python 程序的 1,000 次首次接近位置，误差小于 0.000001 毫米。500 组对照中有 460 组跟随了 10 毫米目标位移，残差在 2.5 毫米以内。'),
+    t('These are YQ’s synthetic RGB pairs with ideal joint tracking. The test measures target following before contact and cannot score grasping or task completion.',
+      '采用 YQ 的合成图像对照和理想关节跟踪。测试衡量接触前的目标跟随能力，无法据此判断抓取或整项任务是否完成。'),
+    'gaofive/README.md','gaofive/tang.csv');
+  if(id==='jepa4948')return row('PiPER · 4,948 B',
+    t('Chrome matched the published verdicts and the local native judge on 17 starts across six settings, including one missed push. All 76 camera requests occurred on the same physics steps.',
+      'Chrome 与公开记录、原生评测器在六种设置的 17 个起点上判定一致，含一次推移后未通过的实验。76 次拍照所在的物理子步均相同。'),
+    t('The WebGL camera and OpenCV build can change joint angles. Four runs matched every target within 10⁻¹². The largest joint difference was 0.01131 rad. These are selected starts from the 6,000-row holdout.',
+      'WebGL 相机和 OpenCV 版本可能改变关节角。4 次的所有指令均在 10⁻¹² 误差内一致，全部运行中最大关节角差为 0.01131 弧度。这里仅选取了 6000 条留出集中的部分起点。'),
+    'jepa4948/README.md','jepa4948/verification.json');
+  if(id==='code2jepa')return row('Code2JEPA · 3,517 B',
+    t('Chrome and native MuJoCo agreed on all 40 local verdicts. Both passed 38. Marker layouts 1 and 2 missed. We also checked 31,592 commands on the same observations.',
+      'Chrome 与原生 MuJoCo 在 40 个本地布局上判定一致，均通过 38 个。插笔布局 1 和 2 失败。另用相同观测核对了 31,592 对指令。'),
+    t('The original Python controls reconstructed grippers. Scene, contacts and checks are local. A separate 500-pair test measured approach tracking alone.',
+      '原版 Python 控制本站重建的夹爪。场景、接触和判据属于本地实验。另有 500 对输入只检查接近阶段的追踪。'),
+    'code2jepa/README.md','code2jepa/browser.json');
   if(id==='codefield')return row('Code Field · Lego',
     t('All nine programs reproduced the vertex coordinates and triangle connectivity. The largest discrepancy across 621 point queries was below 5 × 10⁻¹⁶. Cycles reproduced averages of 18.4040, 26.6694 and 30.0354 dB for 500 B, 10 kB and 30 kB.',
       '九个程序的顶点坐标和三角形连接关系都与 Python 一致。621 次点查询的最大偏差小于 5 × 10⁻¹⁶。Cycles 复算 500 B、10 kB 和 30 kB 三档均值为 18.4040、26.6694 和 30.0354 dB。'),
@@ -23,11 +47,11 @@ function evidence({id,t,player,pool,grip,fluid}){
       '独立评测要求 8 秒内至少一次有效落地并全程无摔倒。种子 1000–1099 只含小幅初始噪声。早期两版均为 0/100。'),
     'hopper/README.md','hopper/report.json');
   if(id==='jepa-copula')return row('Copula Lab · PiPER',
-    t('We checked 32 starts against Python across 128,536 physics steps. The historical earbud miss is included. Its angle error exceeds the release threshold despite a position error of only 0.304 mm.',
-      '选取 32 个起点，逐步核对 Python 的 128,536 个物理步。保留了一个早期耳机错例，位置误差仅 0.304 毫米，朝向误差仍超过阈值。'),
-    t('The browser runs the controller in MuJoCo. Trials near a 4 mm boundary can change verdict under floating-point rounding. Moving the object by hand changes the experiment.',
-      '浏览器在 MuJoCo 中执行控制器。4 毫米阈值附近，浮点舍入可能改变判定。手动移动物体后属于自定义试验。'),
-    'copula/README.md','copula/native.json');
+    t('In Chrome the current policy passed all 5,000 test runs. Verdicts and durations agree with the published results. On 600 trials of earlier revisions one verdict changed near the 4 mm cutoff.',
+      '现行版本在 Chrome 中通过 5,000 次测试，判定和时长与原结果一致。早期版本 600 次测试中，有一次在 4 毫米阈值附近出现判定差异。'),
+    t('A separate step comparison covered 128,536 MuJoCo steps on 32 starts. Moving the object by hand changes the experiment.',
+      '另选 32 个起点，对照 Python 核对了 128,536 个 MuJoCo 物理步。手动移动物体后属于自定义试验。'),
+    'copula/README.md','copula/chrome.json');
   if(id==='agendex')return row('AgenDexGrasp · XHand × xArm7',
     t('Chrome and native Python agreed on all 962 lift-and-contact checks and 8,520 line visits in Controller.step. The longest streaks were 161 and 166 samples. Both cleared the 121-sample threshold.',
       'Chrome 与原生 Python 的 962 次举升接触判定和 Controller.step 中 8,520 次执行行记录逐项一致。最长连续达标 161 和 166 个采样点，均达到 121 个的要求。'),
