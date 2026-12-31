@@ -34,13 +34,13 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=golfarm1';
+import {attachChecks} from './checks.js?v=cgolf1';
 import {g1Family} from './g1flip/controls.js?v=bones1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=golfarm1';
+import {tables,visibleTables,tableParams} from './tables.js?v=cgolf1';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=push2';
@@ -365,7 +365,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='cbwbt')for(const p of ['clip','condition','budget','seed'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='loopback')for(const k of ['bench','controller','stress','seed'])url.searchParams.delete(k);
-    if(active==='classic')for(const p of ['env','policy','start','threshold','power'])url.searchParams.delete(p);
+    if(active==='classic')for(const p of ['env','policy','start','threshold','power','golfPy'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
     if(active==='go-check')for(const k of ['rival','game'])url.searchParams.delete(k);
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
@@ -400,12 +400,25 @@ function choose(id,scroll=false,restore=null){
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(id==='walk977'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='boneseed'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  const classicGolf=id==='classic'&&new URL(location.href).searchParams.get('policy')==='golf';
+  const switchClassic=(env,policy,start)=>{
+    if(signal.aborted||id!=='classic')return;
+    const url=new URL(location.href);
+    for(const key of ['line','frame','env','policy','start','threshold','power','golfPy'])url.searchParams.delete(key);
+    url.searchParams.set('env',env);
+    if(policy)url.searchParams.set('policy',policy);
+    if(start!=null)url.searchParams.set('start',start);
+    const expanded=!!panel.querySelector('.bench.expanded');
+    history.replaceState(null,'',url);
+    active='';choose(id,false,policy==='golf'?{expanded,focus:true}:null);
+    if(expanded&&policy!=='golf')panel.querySelector('.enlarge')?.click();
+  };
   // Interactive tasks that run in response to user input own their controls.
-  if(['walk977','go2','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed'].includes(id)){
+  if(classicGolf||['walk977','go2','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v='+(id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
+    import('./'+(classicGolf?'classic-golf':id)+'/index.js?v='+(classicGolf?'classic1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -438,7 +451,7 @@ function choose(id,scroll=false,restore=null){
         active='';
         choose(id,false,{expanded,focus:true});
       };
-      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,digitPicker,languagePicker,switchFluid,switchPush});
+      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,digitPicker,languagePicker,switchFluid,switchPush,switchClassic});
       if(!signal.aborted){
         if(id==='g1-snowboard'||id==='boneseed'){
           const family=g1Family(id,new URL(location.href).searchParams,tr);
@@ -458,8 +471,12 @@ function choose(id,scroll=false,restore=null){
         if(id==='word-switch')panel.querySelector('.ws-title')?.replaceWith(tablePicker(id));
         if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
         const pushId=id==='pixel'&&panel.querySelector('[data-push-policy]')?.dataset.pushPolicy;
-        const checks=pushId?'pusht'+pushId:id;
+        const checks=classicGolf?'classic-golf':pushId?'pusht'+pushId:id;
         attachChecks(panel,{id:checks,t:tr,fluid:panel.querySelector('[data-fluid]')?.dataset.fluid});
+        if(classicGolf&&restore){
+          if(restore.expanded)panel.querySelector('.enlarge').click();
+          if(restore.focus)panel.querySelector('.cg-task').focus({preventScroll:true});
+        }
         if(id==='pixel'&&restore){
           if(restore.expanded)panel.querySelector('.enlarge').click();
           if(restore.focus)panel.querySelector('.pt-method').focus({preventScroll:true});
@@ -936,7 +953,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v=traffic1');
+      const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'classic1':'traffic1'));
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='mnist'||id==='ink396'){
@@ -945,7 +962,7 @@ function choose(id,scroll=false,restore=null){
       if(id==='langid')panel.querySelector('.stage-head strong').replaceWith(languagePicker(id));
       if(id==='commands')panel.querySelector('.stage-head strong').replaceWith(speechPicker(id));
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
-      task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,
+      task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,switchClassic,
         verify(revision){if(alive&&id==='classic')attachChecks(panel,{id,t:tr,revision})},
         sourceChanged(){if(alive&&ready){originals();refresh()}}});
       if(!alive){task.destroy?.();return}

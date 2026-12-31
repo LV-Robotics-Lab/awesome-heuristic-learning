@@ -293,6 +293,7 @@ def bullet(e, site, lang):
     if key=='policy-golf':
         refs.append(link(('Fetch','机械臂')[lang],site+'#golf-robot'))
         refs.append(link(('Shadow Hand','灵巧手')[lang],SITE+('?lang=zh&' if lang else '?')+'task=hand#golf-robot'))
+        refs.append(link(('Classic control','经典控制')[lang],SITE+('?lang=zh&' if lang else '?')+'env=acro&policy=golf&start=300130#classic'))
         refs.append(link(('26 tasks','26 项实测')[lang],links.pop('Reproduction')))
     if key=='bnn':
         refs.append(link(('Experiment index','实验索引')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')))

@@ -43,4 +43,4 @@ const programs={
 };
 export const tables=Object.freeze(Object.assign(Object.create(null),programs));
 export const visibleTables=Object.keys(programs).filter(id=>!tables[id].alias);
-export const tableParams=['task','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue'];
+export const tableParams=['task','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue','golfPy'];

@@ -43,7 +43,7 @@ nice -n 12 python -IB trace_check.py /tmp/robot-ref
 python -IB ../../fetch/serve.py "$wheel" --port 4393
 ```
 
-In another terminal with the same environment and working directory:
+Keep the server running. Use a second terminal with the same environment and working directory.
 
 ```sh
 OUT=/tmp/robot-web nice -n 12 node browser.cjs reach reach30 pick push slide

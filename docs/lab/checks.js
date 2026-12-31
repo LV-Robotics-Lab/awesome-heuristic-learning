@@ -726,6 +726,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The pump input is recorded. After initialization the model predicts the lower sensor without reading it again. The upper tank has no measured level.',
       '泵的输入来自记录。初始化后模型不再读取下水箱传感器，独立往后预测。上水箱没有实测水位。'),
     'compact/README.md#cascaded-tanks','compact/check_tanks.py',t('Notebook check','原程序核验'));
+  if(id==='classic-golf')return row('Policy Golf · Gymnasium 1.4.0',
+    t('Five policies, 500 starts each. Both browser runtimes matched native Python on all 2,500 verdicts and episode lengths. Given the same 519,521 observations, every applied command matched.',
+      '五项各 500 个开局。两个浏览器运行环境的 2,500 局判定与终止步均和原生 Python 一致。使用相同的 519,521 组观测时，每次实际指令都相同。'),
+    t('Acrobot met the return threshold 458 times. In independent runs, CartPole 300172 chose 40 different actions but kept all 500 points. Pendulum torques can differ slightly. See the separate NumPy 1.26.4 comparison in Method.',
+      'Acrobot 有 458 局达到回报门槛。独立闭环中，CartPole 种子 300172 有 40 次动作不同，仍拿到 500 分。Pendulum 的力矩有微小差异。复现方法中另有 NumPy 1.26.4 对照。'),
+    'classic-golf/README.md','classic-golf/results.csv');
   if(id==='classic'&&revision==='koriwalker')return row('BipedalWalker · Kori · Box2D',
     t('On 80 terrains the landing controller finished 77 times, the fixed landing rule 72 times and the Gymnasium heuristic 6 times. Chrome and native Python agreed on all 297,074 actions, observations and rewards.',
       '80 个地形中，落脚修正版走完全程 77 次，固定落脚版 72 次，Gymnasium 自带策略 6 次。Chrome 与原生 Python 的 297,074 步动作、观测和奖励逐项一致。'),

@@ -1,3 +1,4 @@
+import {golfOptions,golfBytes} from '../classic-golf/menu.js';
 import {special,walkerMenu} from '../koriwalker/menu.js';
 import {nested} from '../calls.js';
 import {environment,simulate,height} from './dynamics.js?v=torque';
@@ -21,7 +22,7 @@ const specs={
 const grid='4e42c75cc884da82220066c17d0224500d6f00842d8192869433678c349f94d2';
 const decode=new TextDecoder();
 const link=(path)=>'https://github.com/'+repo+'/blob/'+sha+'/'+path;
-export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify}){
+export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,switchClassic}){
   const t=(a,b)=>zh?b:a;
   const params=new URL(location.href).searchParams;
   const panel=document.createElement('div');
@@ -65,6 +66,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
   const viewport=panel.querySelector('.cl-view');
   const el=view.closest('.bench').querySelector('.program-size');
   for(const k of Object.keys(specs))pick.add(new Option(environment[k].name.split('-')[0],k));
+  if(switchClassic)pick.append(golfOptions(t));
   if(Object.hasOwn(specs,params.get('env')))pick.value=params.get('env');
   for(let seed=1000;seed<1050;seed++)start.add(new Option(t('Seed ','种子 ')+seed,seed));
   if(/^(10[0-4]\d)$/.test(params.get('start')))start.value=params.get('start');
@@ -196,6 +198,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
     finish.disabled=env.done;
   }
   function configure(){
+    if(pick.value.startsWith('golf-'))return switchClassic(pick.value.slice(5),'golf',300000);
     const update=key!==undefined;
     if(key!==pick.value){
       if(!scene||isBox(key)!==isBox(pick.value)){
@@ -228,8 +231,10 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify})
         }
       }else version.replaceChildren(new Option(key==='mountain'?t('Planner','查表规划'):t('Recenter','回中规则'),'improved'),
         new Option(key==='mountain'?t('Momentum','顺势加速'):t('Balance','平衡规则'),'initial'));
+      if(switchClassic&&golfBytes[key])version.add(new Option('Policy Golf · '+golfBytes[key]+' B','golf'));
       if(!update&&params.get('policy')==='initial')version.value='initial';
     }
+    if(version.value==='golf')return switchClassic(key,'golf',start.value);
     policy=version.value;
     treeLink.hidden=policy!=='tree';
     trialLink.hidden=!isBox(key);

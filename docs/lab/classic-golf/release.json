@@ -1,0 +1,45 @@
+{
+  "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311",
+  "files": {
+    "LICENSE-golf.txt": [
+      1066,
+      "07f76564a408631ee57407bc7eb43a5a9524685fe5746a99e88548df3df7642d"
+    ],
+    "LICENSE-gymnasium.txt": [
+      1104,
+      "7dacaa9772e856aee6943b32ef663d3634d91d72ec7bbc74d136943673f91e18"
+    ],
+    "LICENSE-typing_extensions.txt": [
+      13936,
+      "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    ],
+    "acrobot.py.txt": [
+      22,
+      "76f1c1334f1fcfc829328205176161e0f5eeeac274dd10872af178db258b55dc"
+    ],
+    "cartpole.py.txt": [
+      25,
+      "11b10f1bc86583caf7aae422ffb9ae798d27428c2c26279dc436ef4937e09d6b"
+    ],
+    "common.py.txt": [
+      8146,
+      "fcf9d4893f537debc140eecc9a1bf4d97d95f946535ca2a7d7574efe887b05d3"
+    ],
+    "gym.bin": [
+      227789,
+      "2e15d59842fe77e427e010106bc47b8bd1b5d0be96dce64b7c835e11464c6ac5"
+    ],
+    "mountaincar-cont.py.txt": [
+      20,
+      "c34cdd1830e9bdb311e25a0456673cf8f1a9221fbc64a501f7008f4ca755ad3d"
+    ],
+    "mountaincar.py.txt": [
+      37,
+      "d20434b7886e49b73fe212d10bcbb63a8d91349126b96bcfbe0e49fbe188dc49"
+    ],
+    "pendulum.py.txt": [
+      29,
+      "2776e2cc3d3c1255d100777c3de00085694023747ee6ba2385b837a34a3c1b4d"
+    ]
+  }
+}
