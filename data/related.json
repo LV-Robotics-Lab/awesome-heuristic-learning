@@ -207,7 +207,8 @@
     "links": {
       "Code": "https://github.com/Trinkle23897/Computational-Graphics-THU-2018",
       "X": "https://x.com/Trinkle23897/status/2137579905693135005",
-      "Inspiration": "https://x.com/GarryLing1/status/2137472515161440737"
+      "Inspiration": "https://x.com/GarryLing1/status/2137472515161440737",
+      "Noise comparison": "https://x.com/Trinkle23897/status/2137630468472451553"
     },
     "scope": {
       "kind": "reference",
@@ -458,13 +459,40 @@
       "Motion": "https://github.com/WeihangGuo/pen-spin/blob/349949350f61a9599b301fe753fba5e41f591b44/demo/motion.py",
       "Check": "https://github.com/WeihangGuo/pen-spin/blob/349949350f61a9599b301fe753fba5e41f591b44/check_motion.py",
       "X": "https://x.com/Weihang404/status/2138101688502456477",
-      "Release": "https://x.com/Weihang404/status/2138101700586078357"
+      "Release": "https://x.com/Weihang404/status/2138101700586078357",
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138436972624654705"
     },
     "scope": {
       "kind": "reference",
       "why": [
         "The script sets the pen angle directly from time. There is no contact in the model. The comparison shows why a video alone cannot establish that a hand learned to spin a pen.",
         "脚本直接按时间设置笔的角度，模型中没有手与笔的接触。这个对照解释了为什么仅凭视频无法证明手学会了转笔。"
+      ]
+    }
+  },
+  {
+    "id": "cabinet",
+    "category": "control",
+    "name": [
+      "Online recovery at a cabinet",
+      "卡住的柜门与掉落的柠檬"
+    ],
+    "year": 2026,
+    "author": "@VectorWang2",
+    "summary": [
+      "In one hardware run an agent reacts to a jammed lever and a dropped lemon using feedback that includes force readings. The author reports about 30 minutes for the attempt.",
+      "一次真机尝试中，智能体根据包括力信号在内的反馈，处理了手柄卡住和柠檬掉落。作者称这次操作约花了 30 分钟。"
+    ],
+    "links": {
+      "X": "https://x.com/VectorWang2/status/2138065188083339317",
+      "Follow-up": "https://x.com/VectorWang2/status/2138067827688910994",
+      "Challenge reply": "https://x.com/VectorWang2/status/2138450918483894369"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "The agent stays in the loop. The post documents one manipulation attempt. It provides neither a standalone policy for retesting nor a locomotion benchmark.",
+        "执行中仍需智能体介入。这段记录只涉及一次操作，缺少可单独复测的控制程序与行走测试。"
       ]
     }
   },

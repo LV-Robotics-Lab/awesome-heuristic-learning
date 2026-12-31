@@ -14,7 +14,7 @@ BALLS = [*DEMOS, 7192103241176224, 7512274662489546, 6769068690463615]
 DICE = [0, 3109630861213, 36827279402726, 55198012870139, 68325307983991]
 
 
-def run(name, seed):
+def run(name, seed, mode='standard', probe=None):
     from baoding.simulate import simulate as orbit
     from dice.evaluate import simulate as tumble
 
@@ -39,10 +39,12 @@ def run(name, seed):
             if dist <= 0 and min(a, b) < first <= max(a, b):
                 mask |= 1 << int(max(a, b) - first)
         touch.update(np.asarray([mask, depth], dtype='<f8').tobytes())
+        if probe is not None:
+            probe(d, mask, depth)
 
     mj.mj_step = record
     try:
-        result, _ = (orbit if balls else tumble)(name, seed)
+        result, _ = orbit(name, seed) if balls else tumble(name, seed, mode)
     finally:
         mj.mj_step = step
     assert count == (30000 if balls else 3000)

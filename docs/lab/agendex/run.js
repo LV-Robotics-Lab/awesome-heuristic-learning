@@ -45,7 +45,10 @@ function contact(mj,m,d,meta,force){
     for(let i=0;i<d.ncon;i++){
       const c=contacts.get(i),u=m.geom_bodyid[c.geom1],v=m.geom_bodyid[c.geom2];
       c.delete();
-      if((u===meta.target&&v>=meta.first)||(v===meta.target&&u>=meta.first)){
+      // dynamic_grasping/episode.py excludes the moving conveyor, whose
+      // body ID follows the target. Keep the original static test as written.
+      const other=u===meta.target?v:v===meta.target?u:-1;
+      if(other>=meta.first&&(!meta.kind||other<meta.target)){
         invoke('mj_contactForce',()=>mj.mj_contactForce(m,d,i,force));
         if(force.GetView()[0]>1e-5)return true;
       }
@@ -65,36 +68,67 @@ async function python(io){
     errorCallback:message=>{throw Error(message)}});
   return py;
 }
-export async function createRun({readBytes,seed,io={},zh=false}){
+export async function createRun({readBytes,seed,io={},zh=false,kind}){
   const started=performance.now();
-  const paths=['bridge.py','criterion.py','inputs/manifest.json','inputs/robot.json','inputs/env.bin',
-    ...modules.map(f=>'cloud_grasp/'+f),...samples.flatMap(i=>['inputs/local-'+i+'.bin','inputs/scene-'+i+'.bin'])];
-  const [mj,py,files]=await Promise.all([
+  const extra=kind?['live.py','dynamic_grasping/candidate4.py','dynamic_grasping/candidate4.json',
+    'dynamic_grasping/episode.py','dynamic_grasping/scene.py']:['inputs/env.bin'];
+  const paths=['bridge.py','criterion.py','inputs/manifest.json','inputs/robot.json',...extra,
+    ...modules.map(f=>'cloud_grasp/'+f),
+    ...samples.flatMap(i=>['inputs/local-'+i+'.bin','inputs/'+(kind||'scene')+'-'+i+'.bin'])];
+  const [mj,py,files,motion]=await Promise.all([
     readBytes('mujoco401/mujoco.bin').then(unpack).then(wasmBinary=>loadMujoco({wasmBinary})),
     python(io),
-    Promise.all(paths.map(async p=>[p,await readBytes(p)])).then(Object.fromEntries)
+    Promise.all(paths.map(async p=>[p,await readBytes(p)])).then(Object.fromEntries),
+    kind?import('./motion.js'):null
   ]);
   const meta=JSON.parse(decode(files['inputs/manifest.json']));
   if(mj.mj_versionString()!==meta.version||meta.version!=='4.0.1')throw Error('Expected MuJoCo 4.0.1');
   const scenes=new Map();
   for(const index of samples){
-    const xml=decode(await unpack(files['inputs/scene-'+index+'.bin']));
-    const model=mj.MjModel.from_xml_string(xml);
-    for(const dim of ['nu','nq','ngeom','nbody'])if(model[dim]!==meta[dim])throw Error('XML '+dim);
+    const bytes=await unpack(files['inputs/'+(kind||'scene')+'-'+index+'.bin']);
+    const support=kind?motion.decodeDeck(bytes,kind,index):null;
+    const config=support?.meta||meta;
+    if(config.target!==meta.target||config.first!==meta.first||config.version!==meta.version)
+      throw Error('XHand model mismatch');
+    const model=mj.MjModel.from_xml_string(kind?config.xml:decode(bytes));
+    if(kind)delete config.xml;
+    for(const dim of ['nu','nq','ngeom','nbody'])if(model[dim]!==config[dim])throw Error('XML '+dim);
     if(Math.abs(model.opt.timestep*meta.rate*meta.substeps-1)>1e-12)throw Error('Step duration');
-    interdigit(model,meta);
-    scenes.set(index,{model,data:new mj.MjData(model)});
+    interdigit(model,config);
+    scenes.set(index,{model,data:new mj.MjData(model),support});
   }
   globalThis.grasp_enter=entered;
   py.FS.mkdirTree('/ag/cloud_grasp');
+  if(kind)py.FS.mkdirTree('/ag/dynamic_grasping');
   for(const [path,bytes] of Object.entries(files)){
-    if(!path.includes('scene-'))py.FS.writeFile('/ag/'+path.replace('inputs/',''),bytes);
+    if(!path.startsWith('inputs/'+(kind||'scene')+'-'))py.FS.writeFile('/ag/'+path.replace('inputs/',''),bytes);
+  }
+  // Motion parameters are private to MuJoCo. Python sees just the two
+  // ordered point clouds, joint readings and calibration used upstream.
+  if(kind)for(const [index,s] of scenes){
+    py.FS.writeFile('/ag/env-'+index+'.bin',new Uint8Array(s.support.environment.buffer));
   }
   py.runPython(decode(files['bridge.py']));
   const functions=['reset','project','evaluate','status','report','consecutive','current_cloud'];
+  if(kind)functions.push('ready');
   const api=Object.fromEntries(functions.map(k=>[k,py.globals.get(k)]));
+  const filesInOrder=[...(kind?['dynamic_grasping/candidate4.py']:[]),...modules.map(f=>'cloud_grasp/'+f),
+    ...(kind?extra.slice(2):[])];
+  const force=new mj.DoubleBuffer(6);
+  const common={
+    mj,meta,
+    local:Object.fromEntries(samples.map(i=>[i,new Float32Array(files['inputs/local-'+i+'.bin'].buffer)])),
+    original:filesInOrder.map(file=>'# '+file+'\n'+decode(files[file])).join('\n\n')+
+      '\n\n# simulation/criterion.py\n'+decode(files['criterion.py']),
+    dispose(){
+      for(const f of Object.values(api))f.destroy();
+      for(const s of scenes.values()){s.data.delete();s.model.delete()}
+      force.delete();delete globalThis.grasp_enter;
+    }
+  };
+  if(kind)return motion.startMotion({common,scenes,api,force,contact,warningCount,started,kind,seed,zh});
   const {nu,addr,target,rate,steps}=meta;
-  const q=new Float64Array(nu),force=new mj.DoubleBuffer(6);
+  const q=new Float64Array(nu);
   let t,count,best,z0,current,latest,control,model,data,cloudTick,cloudPose,verdict;
   function reset(index){
     current=scenes.has(index)?index:20000;
@@ -148,25 +182,17 @@ export async function createRun({readBytes,seed,io={},zh=false}){
     return true;
   }
   return {
-    mj,meta,tick,reset,
+    ...common,tick,reset,
     get model(){return model},get data(){return data},get frame(){return latest},
     get index(){return current},get best(){return best},get z0(){return z0},
     get verdict(){return verdict},get cloudPose(){return cloudPose},
     get control(){return control},get cloudTick(){return cloudTick},
     cloud:()=>cloudTick<0?null:Float32Array.from(api.current_cloud()),
-    local:Object.fromEntries(samples.map(i=>[i,new Float32Array(files['inputs/local-'+i+'.bin'].buffer)])),
     environment:new Float32Array(files['inputs/env.bin'].buffer),
-    original:modules.map(file=>'# cloud_grasp/'+file+'\n'+decode(files['cloud_grasp/'+file])).join('\n\n')+
-      '\n\n# simulation/criterion.py\n'+decode(files['criterion.py']),
     result(){
       if(verdict===null)throw Error('Rollout incomplete');
       return {best,success:verdict,elapsed:(performance.now()-started)/1e3,
         report:JSON.parse(api.report()),warnings:warningCount(data)};
-    },
-    dispose(){
-      for(const f of Object.values(api))f.destroy();
-      for(const s of scenes.values()){s.data.delete();s.model.delete()}
-      force.delete();delete globalThis.grasp_enter;
     }
   };
 }

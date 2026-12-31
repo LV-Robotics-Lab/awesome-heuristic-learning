@@ -1,0 +1,68 @@
+{
+  "XHand": {
+    "belt": {
+      "observe": 30,
+      "close_at": 199,
+      "lead": 3,
+      "brake": 58,
+      "coast": 32,
+      "follow": 0.32,
+      "dz_mm": 0,
+      "extra_mm": 0
+    },
+    "bowl": {
+      "settle": 106,
+      "close_at": 228,
+      "follow": 0.45,
+      "dz_mm": 1,
+      "extra_mm": 8,
+      "steep": 73,
+      "drop_gain": 1,
+      "turn": 0.85
+    }
+  },
+  "Shadow": {
+    "belt": {
+      "observe": 30,
+      "close_at": 199,
+      "lead": 3,
+      "brake": 58,
+      "coast": 26,
+      "follow": 0.32,
+      "dz_mm": 2,
+      "extra_mm": 0
+    },
+    "bowl": {
+      "settle": 95,
+      "close_at": 230,
+      "follow": 0.557006,
+      "dz_mm": 0,
+      "extra_mm": -5,
+      "steep": 72,
+      "drop_gain": 0.790936,
+      "turn": 0.625944
+    }
+  },
+  "Wuji": {
+    "belt": {
+      "observe": 30,
+      "close_at": 199,
+      "lead": 3,
+      "brake": 58,
+      "coast": 32,
+      "follow": 0.32,
+      "dz_mm": 0,
+      "extra_mm": 0
+    },
+    "bowl": {
+      "settle": 95,
+      "close_at": 229,
+      "follow": 0.45,
+      "dz_mm": 4,
+      "extra_mm": 8,
+      "steep": 87,
+      "drop_gain": 1,
+      "turn": 0.794001
+    }
+  }
+}

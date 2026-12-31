@@ -30,6 +30,14 @@ $('#scope').onchange=ev=>changeScope(ev.target.value);
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
 const groups={all:['All','全部'],control:['Robotics','机器人'],jepa:['Solved JEPA & related','Solved JEPA 专题'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],weights:['Weight space','权重空间'],algorithms:['Learning algorithms','学习算法'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
 const labels={
+  'R1 response':'R1 作者回应','Follow-up':'后续讨论','Assignment test':'分配测试',
+  'Noise comparison':'噪声对比','Independent analysis':'独立分析','Challenge reply':'挑战回帖',
+  'Pen diameter':'笔的直径','Author’s simulator':'作者模拟器','Analysis post':'分析原帖',
+  'Standing policy':'站立策略','Hardware question':'真机提问','Randomized trials':'随机试验',
+  'Both versions':'两个版本','On hardware safeguards':'真机保护措施','Hardware trials':'真机试验',
+  'Submission rules':'投稿要求','Holdout advice':'留出测试','Offline check':'离线核对',
+  'Teacher vs program':'模型与程序的胜率','Weng’s citation':'翁家翌提及','Simulation':'仿真',
+  'Ring trials':'套环试验','Overview':'概览',
   'Simulation question':'仿真提问',
   'Highway':'高速路','Roundabout':'环岛','Racetrack':'赛道',
   'Version 0.2':'0.2 版发布帖','Release notes':'版本说明','Paired results':'配对结果','Check results':'核对试验记录',

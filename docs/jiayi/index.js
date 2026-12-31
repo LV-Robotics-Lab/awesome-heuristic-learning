@@ -354,6 +354,12 @@ function discussion(){
       ['locomotion-challenge',t('Real-robot locomotion challenge','真机运动控制挑战'),['Challenge','Simulation question'],false,
        t('Weng invites teams to develop a gait in simulation and test the frozen policy on hardware. The usual target is at least 90% success over ten or more independent trials. Report the first transfer and every change prompted by a real run.',
          '翁家翌邀请团队在仿真中开发步态，冻结策略后上真机。通常要求至少 10 次独立真机试验，成功率不低于 90%。需报告首次迁移成功率和根据真机反馈修改策略的次数。')],
+      ['r1',t('Motion tracking · Unitree R1','动作跟踪 · 宇树 R1'),['Challenge reply','Hardware trials'],false,
+       t('Jiahui Lei linked an earlier tracking experiment in a reply. The team completed 12 of 26 hardware attempts across four dances, with both attempts at dance 81 ending in a fall. This record does not establish a frozen gait’s first transfer rate.',
+         'Jiahui Lei 在回复中给出此前的动作跟踪实验。四段舞蹈在真机共尝试 26 次，完成 12 次。第 81 号两次都摔倒了。这个汇总无法说明冻结步态首次迁移的成功率。')],
+      ['codetrack','CodeTrack · Unitree G1',['X','Standing policy'],false,
+       t('The G1 keeps both feet planted during an 18.6-second dance. The authors report two hardware completions and explain that a separate trained policy handles standing before and after the dance.',
+         'G1 双脚留在原地，跟踪 18.6 秒的舞蹈动作。作者报告真机完成两次，并补充说明舞蹈前后的站立由另一套训练好的策略负责。')],
       ['so101','SO-101 · XuyangZz',normal,false,
        t('The arm checks two cameras and joint readings while placing objects. The author reports that the arm completed all 30 round trips between two slots. No public controller has been verified.',
          '机械臂搬运物体时检查两路画面和关节读数。作者报告双槽移杆 30 次往返全部完成。可看真机录像，尚未找到控制程序的公开链接。')],
@@ -363,6 +369,9 @@ function discussion(){
       ['ball',t('Sphere rotation · Lixin Xu','转球 · Lixin Xu'),normal,true,
        t('Xu’s 103-byte controller reads time alone. Compare it with the one measurement used for the pen.',
          'Lixin Xu 的 103 字节控制器只看时间。可与上面读一次笔状态的策略对照。')],
+      ['penscript',t('What moves the pen?','是什么在让笔转？'),['X','Weng’s reply'],false,
+       t('In Weihang’s counterexample, a script turns the pen. Changing the finger motions leaves the angle unchanged. The example shows why the code behind environment calls belongs in a policy review.',
+         '在 Weihang 的反例中，脚本直接让笔旋转。改掉手指轨迹，笔的角度依然逐帧相同。这说明核查策略时需要看环境接口内部做了什么。')],
       ['deng',t('Five tabletop tasks','五项桌面任务'),['Task video','Challenge'],false,
        t('Weng suggested solving the tasks in the demonstration with code. Jiaxin Deng used a separate simulation. The interactive version by YasinOlin uses another setup.',
          '翁家翌提出用程序解决视频中的任务。Jiaxin Deng 另建仿真环境，本站可运行的 YasinOlin 版本也有独立设置。')],
@@ -393,6 +402,15 @@ function discussion(){
          '翁家翌在两条回复里谈到另一次实验。这里运行 Hugging Face 的公开程序，可以看多个 Python 模块为同一条消息提出不同回答。')]
     ]],
     [t('Related discussions','延伸讨论'),[
+      ['go',t('Go · who plays the moves?','围棋 · 谁在落子？'),['Teacher vs program','Independent analysis'],true,
+       t('Weng compares the language model playing directly with a program it wrote. Alan Chen examines what the Go experiment measures. Check the opponent and the search budget before comparing results.',
+         '翁家翌比较了语言模型直接下棋和它写出的程序下棋。Alan Chen 另文分析了这项实验。比较胜率时需核对对手版本和搜索预算。')],
+      ['lambda-star','λ-Star · Code as Policy',['X','Code'],false,
+       t('A reply to the essay links a policy that changes between matches. On a fixed log, you can check the orders the program would issue. Its author measured win rates in separate matches.',
+         '原文下的一条回复给出了在对局间改写的策略。固定观测记录可核对每步发出的指令。胜率来自作者另行进行的实战测试。')],
+      ['wukong-hl',t('Reading the screen · Wukong','从画面决策 · 悟空'),['X','Code'],false,
+       t('A reply in the hardware thread describes how an agent revised movement rules after missed turns in a game. The repository documents the revisions. There are no physical robot trials.',
+         '真机挑战下的一条回复记录了智能体如何根据游戏里转错弯的现象修改移动规则。仓库可查迭代记录，未涉及真机试验。')],
       ['render',t('Computer graphics','图形学'),['Inspiration','X'],false,
        t('Weng linked to rendering examples. The public material does not establish how feedback changed the program.',
          '翁家翌给出了渲染示例。公开材料不足以说明评测反馈如何改变了程序。')],
@@ -402,8 +420,8 @@ function discussion(){
     ]]
   ];
   section.innerHTML=h(nav.discussion)+p(t(
-    'These threads pair each project with Jiayi Weng’s comment. Some introduce a solution, others pose a challenge. Open the original post to see who built what.',
-    '这里把原作者的发布与翁家翌的评论放在一起。有些帖子提出挑战，有些给出解法。可以直接对照原帖和程序。'))+
+    'Follow Jiayi Weng’s posts and replies, then check the projects other authors shared in the discussion. Each result belongs to the experiment linked beside it.',
+    '从翁家翌的发帖与回复，追到讨论中其他作者分享的项目。每项结果都可回到相应的实验记录查看。'))+
     '<label class="thread-toggle"><input type="checkbox"> '+t('Show only programs I can run here','只看本站可运行的程序')+'</label>';
   const list=document.createElement('div');
   section.append(list);
@@ -420,20 +438,30 @@ function discussion(){
           id==='life'?t('Weng on Wu','翁家翌引用 Wu'):t('Weng’s quote','翁家翌引用');
         const refs=id==='locomotion-challenge'?
           [...pair(...keys,t('Challenge rules','挑战规则'),t('Question about simulation','关于仿真的提问')),
-            link(t('Weng’s reply','翁家翌回复'),urls['Weng’s reply'])]:
+            link(t('Weng on simulation','翁家翌谈仿真'),urls['Weng’s reply']),
+            ...pair('Hardware question','On hardware safeguards',t('Hardware safeguards','真机保护提问'),t('Weng’s reply','翁家翌回复'))]:
+          id==='r1'?pair(...keys,t('Lei’s reply','Lei 的回复'),t('Hardware trials','真机试验')):
+          id==='codetrack'?pair(...keys,original,t('Standing policy','站立策略')):
+          id==='penscript'?pair(...keys,original,t('Weng’s reply','翁家翌回复')):
+          id==='go'?pair(...keys,t('Weng on direct play','翁家翌谈模型对弈'),t('Independent analysis','独立分析')):
+          ['lambda-star','wukong-hl'].includes(id)?pair(...keys,t('Author’s reply','作者回复'),t('Code','代码')):
           pair(...keys,original,reply);
+        if(id==='render')refs.push(link(t('Matching noise levels','相同噪声水平'),urls['Noise comparison']));
+        if(id==='go')refs.push(link(t('Chen’s post','Chen 的原帖'),urls['Analysis post']));
         if(id==='pybot')refs.push(link(t('Second reply','回复二'),urls['Weng’s reply']));
         if(id==='life')refs.push(...pair('Yibo Wen','Weng on Wen','Yibo Wen',t('Weng on Wen','翁家翌引用 Wen')));
-        if(id==='deng')refs.push(link(t('Deng’s simulation','Deng 的仿真'),urls.X),
+        if(id==='deng')refs.push(link(t('Unseen starts','未见开局'),urls['Holdout advice']),
+          link(t('Submission rules','投稿条件'),urls['Submission rules']),link(t('Deng’s simulation','Deng 的仿真'),urls.X),
           link(t('Separate setup by YasinOlin','YasinOlin 的独立环境'),back+'#fivedemos'),
           link(t('Compare the nine submissions','对比九份投稿'),'../jepa/'+(zh?'?lang=zh':'')));
         if(id==='so101')refs.push(link(t('Code status','代码发布说明'),urls['Code status']),
           notes(t('30 round trips','30 次往返'),'so101/slots/rounds30'),
           notes(t('Three failures','三次失败'),'so101/rings/fails'));
-        if(id==='pen')refs.push(link(t('Learning vs execution','学习与执行'),urls['Weng on feedback']));
+        if(id==='pen')refs.push(link(t('Learning vs execution','学习与执行'),urls['Weng on feedback']),
+          link(t('A thicker pen','更粗的笔'),urls['Pen diameter']));
         if(id==='mnist')refs.push(link(t('Rules','规则'),urls.Rules));
         if(id==='hlimage')refs.push(link(t('Phase 2','第二阶段'),urls['Phase 2']));
-        const target=live?run(t('Run','运行')+' ↗',id):'';
+        const target=live?run(t('Run','运行')+' ↗',id==='go'?'go63':id):'';
         return '<li data-project="'+id+'"><div>'+notes(name,id)+target+'</div>'+
           p(text(summary))+'<div class="thread-posts">'+refs.join(' · ')+'</div></li>';
       });

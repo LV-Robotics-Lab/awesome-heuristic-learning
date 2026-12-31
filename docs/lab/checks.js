@@ -301,6 +301,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('A separate step comparison covered 128,536 MuJoCo steps on 32 starts. Moving the object by hand changes the experiment.',
       '另选 32 个起点，对照 Python 核对了 128,536 个 MuJoCo 物理步。手动移动物体后属于自定义试验。'),
     'copula/README.md','copula/chrome.json');
+  if(id==='agendex'&&(task==='belt'||task==='bowl'))return row('AgenDexGrasp · candidate4',
+    t('Chrome and native Python passed two conveyor and two bowl trials. On identical inputs, all 219 readiness decisions and 1,924 control call paths matched. Joint targets differed by at most 2.45 × 10⁻⁹ rad.',
+      '传送带与碗内各两局，Chrome 和原生 Python 均通过。输入相同时，原策略的 219 次就绪判定和 1,924 次控制调用路径逐项一致。关节目标误差不超过 2.45 × 10⁻⁹ 弧度。'),
+    t('Independent simulations follow different contact paths. In the bowl, native Python waited 352 and 400 ticks. Chrome waited 476 and 384 ticks at 120 Hz. The four examples use one mug and one hand.',
+      '独立仿真中的接触轨迹有差异。碗内两局，原生 Python 分别等待 352 和 400 拍，Chrome 等待 476 和 384 拍，每秒 120 拍。四局都只用同一只杯子与一款手。'),
+    'agendex/README.md','agendex/motion.json');
   if(id==='agendex')return row('AgenDexGrasp · XHand × xArm7',
     t('Chrome and native Python agreed on all 962 lift-and-contact checks and 8,520 line visits in Controller.step. The longest streaks were 161 and 166 samples. Both cleared the 121-sample threshold.',
       'Chrome 与原生 Python 的 962 次举升接触判定和 Controller.step 中 8,520 次执行行记录逐项一致。最长连续达标 161 和 166 个采样点，均达到 121 个的要求。'),
@@ -389,6 +395,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Native MuJoCo and the browser agreed on all 6,144 sweep outcomes and 2,048 validation outcomes. Rounded turn counts differed by up to 0.14 in the sweep and 0.05 in validation.',
       '原生和浏览器版 MuJoCo 逐次对照，6,144 次筛选和 2,048 次验证的成败全部一致。圈数保留两位小数，最大差异分别为 0.14 和 0.05 圈。'),
     'pen/README.md','pen/validation.csv',t('Paired drops','配对结果'));
+  if(id==='zero-nn-g1')return row('Zero-NN G1 · MuJoCo 4.2.0',
+    t('Chrome and the original Python agreed on all 355 simulation decisions. The three walking and recovery tests passed, followed by 32 direction sequences and 320 double-push trials. Final pelvis coordinates differed by at most 3.14 cm.',
+      'Chrome 与原版 Python 的 355 局仿真判定完全一致。三项行走与起身测试、32 局全向指令、320 局双次扰动均通过。骨盆末态各坐标最大偏差 3.14 厘米。'),
+    t('At 1.20 m/s per push, the published summary reports 48/64. The released evaluator and this port each yielded 64/64 here. Neither figure measures physical hardware.',
+      '每次扰动 1.20 米/秒时，作者汇总为 48/64，本机运行公开评测程序与浏览器移植均为 64/64。这些数据均来自仿真。'),
+    'g1recover/README.md','g1recover/chrome.csv');
   if(id==='g1flip')return row('Unitree G1 · MuJoCo 4.2.0',
     t('All 48 runs passed on the eight calibrated surfaces. We checked each flip at its normal duration and again to 9.5 seconds. The original evaluator reproduced all 2,016 published fields in Chrome and Node.',
       '八种标定地面、三种翻转，分别按原时长和延长至 9.5 秒各跑一次，48 次全部通过。用原始评测程序检查 Chrome 与 Node 的输出，2,016 个字段均与作者公开记录一致。'),
@@ -407,6 +419,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Both runs reached 158/160. Chrome missed #18 and #134, the archive #24 and #159. They agreed on 156 outcomes. The wrists and state observations are idealized.',
       '同为 158/160，但浏览器第 18、134 局失败，作者记录第 24、159 局失败，逐局一致 156 次。使用理想化手腕和仿真真值。'),
     'dexcuber/README.md','dexcuber/held-out.csv',t('160 scrambles','160 局明细'));
+  if(id==='wuji'&&task==='dice')return row(t('Wuji · Paired die releases','舞肌 · 翻骰子配对测试'),
+    t('The same 256 seeds drove Lite and Paced at two release scales. With double offsets, Lite cleared the rolling test on 249 starts, up from 245. Paced cleared the strict test on 185, down from 230.',
+      'Lite 和 Paced 都使用同一批 256 个开局，分别测试两档偏移。偏移加倍后，Lite 的连续翻转通过数从 245 升到 249，Paced 的严格通过数从 230 降到 185。'),
+    t('All 1,024 verdicts match the published simulations and native MuJoCo. Chrome had small rounding differences in two runs. Only the starting position and yaw offsets change. The hand follows a timer. Hardware is untested here.',
+      '1,024 局仿真判定均与作者记录及原生 MuJoCo 一致，Chrome 有两局出现浮点尾差。对照只改变初始位置和偏航角的偏移。两套程序都只看时间，本组未测实机。'),
+    'wuji/README.md#paired-release-test','wuji/paired.json',t('Trial summary','核对摘要'));
   if(id==='wuji')return row(t('Wuji · Two balls and a die','舞肌 · 双球与骰子'),
     t('From the same validation start, Clock makes 1.26 turns and loses the balls. Pinky makes 50.62 turns in 60 s. We compared 20 runs across all four programs, checking every command, state and contact summary against native MuJoCo.',
       '同一个验证起点，Clock 转 1.26 圈后掉球，Pinky 在 60 秒内转 50.62 圈。四个程序共核对 20 次运行，逐步比较了原生 MuJoCo 的控制量、状态和接触摘要。'),
@@ -468,6 +486,18 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Chrome reran the first 36 images and all 14 close calls within five points. All 5,000 class scores matched Node. The byte count covers the original x86 program and weights.',
       'Chrome 另测前 36 张图，以及前两名分差不超过 5 分的全部 14 张图。5,000 个类别分数均与 Node 一致。字节数包含原版 x86 程序和权重。'),
     'cifar100/book/README.md','cifar100/book/verification.json',t('Counts and digests','计数与校验值'));
+  if(id==='nlp-rules')return row(t('SaladDay · English to Chinese','SaladDay · 英译中'),
+    t('Chrome and Node agreed on 186 parses. The release translated both sentences in 16 of 21 public pairs. The minute rule fixed one pair and broke a time substitution.',
+      'Chrome 与 Node 的 186 次解析一致。发布版答对了 21 组公开句对中的 16 组。新增分钟规则修正了一组译文，也破坏了一组时间替换。'),
+    t('The public tests cover 42 sentences and 9 substitutions. The two private tests and the separate corpus of 9,003 sentences were unavailable.',
+      '公开测试包括 42 句和 9 组替换。未公开的两套试题和另行收集的 9,003 句语料未计入。'),
+    'nlp-rules/README.md','nlp-rules/results.json');
+  if(id==='table-grid')return row(t('Table structure · two predictors','表格结构 · 两版程序'),
+    t('On 10 crops and two original programs, Chrome matched all 20 native results down to the boundary pixels and merged cells. On Regional totals, the smaller program found all eight merges. The larger found four.',
+      '在 10 张表格上分别运行两版原程序，Chrome 与原生 Python 的 20 次结果逐条边界和合并格一致。在地区汇总图上，小程序找对全部 8 处合并，大程序只找到 4 处。'),
+    t('These selected examples measure execution agreement. The larger program recovered 40.09% of grids exactly in the author’s three-dataset study. It does not read cell text.',
+      '精选图只核对实现是否一致。作者在三个数据集上测得大程序的整表完全正确率平均为 40.09%。程序不识别文字。'),
+    'table-grid/README.md','table-grid/results.json');
   if(id==='langid')return row(t('Language ID · 20 languages','语种识别 · 20 种语言'),
     t('Both original implementations and the browser returned the same 2,368 labels. Of those, 2,212 were correct.',
       '两个原始实现和浏览器返回了完全相同的 2,368 个预测，其中 2,212 个与真实语言相符。'),

@@ -1,6 +1,7 @@
+import {diceSource} from './dice-source.js';
 import {menu as keypointMenu} from '../dex-keypoints/menu.js';
 import {menu as cubeMenu} from '../dexcuber/menu.js';
-import {isWuji,startPicker,validSeed} from './menu.js';
+import {isWuji,startPicker,validSeed,isPaired,firstPair} from './menu.js';
 
 export function handControls(id,query,t,svg){
   const cube=id==='dexcuber';
@@ -8,8 +9,12 @@ export function handControls(id,query,t,svg){
   if(!cube&&!retarget&&id!=='ball'&&id!=='wuji')return;
   const name=isWuji(query.get('wuji'))?query.get('wuji'):'pinky';
   const single=id==='ball', balls=name==='pinky'||name==='clock';
-  const seed=validSeed(name,query.get('wujiSeed'));
-  const options=single?null:{wuji:name,seed};
+  // Stress belongs to the paired dice split only. Never silently double a
+  // centered start, a seed from Lite's first test or a two-ball release.
+  const stress=!balls&&query.get('wujiWide')==='1';
+  const seed=validSeed(name,query.get('wujiSeed')??(stress?firstPair:null));
+  const wide=stress&&isPaired(seed);
+  const options=single?null:{wuji:name,seed,wide,task:balls?'balls':'dice'};
   const selected=retarget?id:cube?'dexcuber':single?'ball':balls?'pinky':'paced';
   const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['paced',t('Flip die','骰子')],['dexcuber',t('Cube','魔方')],['dex-keypoints',t('Retarget','重定向')]];
   const tabs=family.map(([value,label])=>'<button type="button" data-hand="'+value+'" aria-pressed="'+(selected===value)+'">'+label+'</button>');
@@ -19,13 +24,35 @@ export function handControls(id,query,t,svg){
   if(single)return {head,overlay:''};
   const list=balls?[['pinky',t('Pinky · Feedback','Pinky · 小指反馈')],['clock',t('Clock · Timed','Clock · 定时')]]:
     [['paced',t('Paced · Nine holds','Paced · 九次停顿')],['lite',t('Lite · Continuous','Lite · 连续翻转')]];
-  const overlay='<label class="pen-grip wuji-variant"><select aria-label="'+t('Controller','控制器')+'">'+list.map(([v,label])=>'<option value="'+v+'"'+(name===v?' selected':'')+'>'+label+'</option>').join('')+'</select>'+svg('down')+'</label>'+startPicker(name,seed,t,svg);
+  let overlay='<label class="pen-grip wuji-variant"><select aria-label="'+t('Controller','控制器')+'">'+list.map(([v,label])=>'<option value="'+v+'"'+(name===v?' selected':'')+'>'+label+'</option>').join('')+'</select>'+svg('down')+'</label>'+startPicker(name,seed,t,svg,wide);
+  if(!balls){
+    const paired=isPaired(seed);
+    const opposite=wide?t('1× offset','偏移 1×'):t('2× offset','偏移 2×');
+    const button=paired?opposite:t('Paired 1 · 2×','配对 1 · 2×');
+    overlay+='<button type="button" class="wuji-double" data-seed="'+(paired?seed:firstPair)+'">'+button+'</button>'+
+      '<span class="wuji-drop"></span>';
+  }
   const note={
     pinky:t('Pinky checks two little-finger angles each cycle. Switch to Clock to try the same release without feedback.','Pinky 每个周期检查小指的两个关节角。切到 Clock，看看同一次起动去掉反馈会怎样。'),
     clock:t('Clock cycles through four poses without sensor feedback. Switch to Pinky to compare the same start.','Clock 定时循环四种手势。切到 Pinky，用同一个起点比较小指反馈的作用。'),
-    lite:t('Lite repeats six poses. It only reads the clock. The evaluator tracks the upper face and how the die turns.','Lite 按时间循环六种手势。评测器跟踪骰子的顶面和翻转。'),
-    paced:t('Paced times nine stops and must finish with 3 facing up. The hand never reads the die.','Paced 需要按顺序停九次，最后 3 点向上。控制器看不到骰子的朝向。')
+    lite:t('Lite repeats six poses on a timer. Try a paired release at 1× and 2×. Only the die’s position and yaw offsets double. The program sees neither.',
+      'Lite 定时循环六个手势。选择同一配对起点，对比 1× 和 2×。只有骰子的初始位置和偏航角偏移翻倍，程序看不到这些量。'),
+    paced:t('Paced reads only the clock. The strict test adds nine ordered holds and a final 3 to the rolling test. Compare a paired release at 1× and 2× position and yaw offsets.',
+      'Paced 只看时间。严格评分在连续翻转的基础上，还要求依序停稳九次、最终 3 点朝上。选择同一配对起点，对比位置与偏航角偏移加倍后的结果。')
   }[name];
   const size={clock:144,pinky:208,paced:218,lite:171}[name]+' B';
-  return {head,overlay,options,size,note};
+  function bind(bench,switchHand){
+    const button=bench.querySelector('.wuji-double'),hint=bench.querySelector('.wuji-drop');
+    button.onclick=()=>switchHand(name,button.dataset.seed,{wide:!wide});
+    const source=diceSource(bench,name,t);
+    let painted;
+    return frame=>{
+      source(frame);
+      if(!frame.drop||painted===frame.wujiSeed)return;
+      painted=frame.wujiSeed;
+      const {mm,yaw}=frame.drop;
+      hint.textContent='Δxyz '+mm.map(x=>x.toFixed(2)).join('  ')+' mm · '+t('yaw ','偏航 ')+yaw.toFixed(2)+'°';
+    };
+  }
+  return {head,overlay,options,size,note,liveSource:!balls&&!!globalThis.CSS?.highlights,bind:balls?undefined:bind};
 }

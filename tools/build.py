@@ -40,10 +40,11 @@ def discussion_links(records):
     items = {}
     for entry in records:
         links = entry.get('links', {})
-        if not any(url.startswith('https://x.com/Trinkle23897/status/') for url in links.values()):
+        if entry['id'] not in {'lambda-star', 'wukong-hl', 'codetrack'} and not any(
+                url.startswith('https://x.com/Trinkle23897/status/') for url in links.values()):
             continue
         items[entry['id']] = {k:v for k,v in links.items()
-                              if v.startswith('https://x.com/') or k=='Code'}
+                              if v.startswith('https://x.com/') or k in ('Code','Hardware trials','Independent analysis')}
     (DOCS/'jiayi/posts.js').write_text(
         '// Generated from the catalogue by tools/build.py\nwindow.postLinks = ' +
         json.dumps(items, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')

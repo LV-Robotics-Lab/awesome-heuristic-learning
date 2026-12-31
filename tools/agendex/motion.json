@@ -1,0 +1,354 @@
+{
+  "commit": "d0ca3214d900e2d0169bf88c6ff218debdd81a1c",
+  "native_runtime": {
+    "python": "3.12.15",
+    "architecture": "arm64",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "mujoco": "4.0.1",
+    "trimesh": "5.2.1"
+  },
+  "chrome": "159.0.8154.113",
+  "trials": [
+    {
+      "scene": "belt",
+      "index": 20000,
+      "seed": 202632200,
+      "layout": {
+        "radius": 0.335,
+        "depth": 0.137,
+        "width": 0.52,
+        "half": 0.405,
+        "speed": 0.116
+      },
+      "original_cli": {
+        "index": 20000,
+        "seed": 202632200,
+        "hand": "XHand",
+        "scene": "belt",
+        "success": true,
+        "longest_hold": 165,
+        "wait_frames": 0,
+        "timeout": false
+      },
+      "native": {
+        "wait_frames": 0,
+        "scans": 1,
+        "elapsed_s": 4.0,
+        "estimate_mm_s": 117.10782041913049,
+        "longest_hold": 165,
+        "first_pass_tick": 436,
+        "success": true,
+        "final_lift_mm": 174.63793405148513,
+        "warnings": 0,
+        "commands_sha256": "4812fafe0185942780a9dfefebff47d873491f4217cfb077121d88d2d7866bd0",
+        "paths_sha256": "baa5f9c10fe7e09ea41306fadca8e9134e47a00cf36a8fc08973c8acde477233",
+        "calls": 2848,
+        "lines": 15903
+      },
+      "chrome": {
+        "wait_frames": 0,
+        "scans": 1,
+        "elapsed_s": 4.0,
+        "estimate_mm_s": 117.10782057107518,
+        "longest_hold": 165,
+        "first_pass_tick": 436,
+        "success": true,
+        "final_lift_mm": 174.52322092444754,
+        "warnings": 0,
+        "commands_sha256": "d362765c769bb51c5474c5746ce9ab692755cb1f6a10d18f59dd97d672a30108",
+        "paths_sha256": "baa5f9c10fe7e09ea41306fadca8e9134e47a00cf36a8fc08973c8acde477233",
+        "calls": 2848,
+        "lines": 15903
+      },
+      "by_control_tick": {
+        "max_position_mm": 0.7778999632650704,
+        "max_angle_rad": 0.1470925934638827,
+        "max_target_rad": 0.14248635297264123,
+        "max_cloud_centroid_mm": 0.7846833949506951,
+        "equal_lines": 481,
+        "equal_calls": 481,
+        "equal_contact": 481,
+        "equal_count": 481
+      },
+      "identical_inputs": {
+        "verified_clouds": 482,
+        "matching_ready": 1,
+        "matching_paths": 482,
+        "matching_lines": 482,
+        "support_sha256": "e2cc4deead85f37783a7bac3b9050b2e52cbb9bb05600fde2759329519032b19",
+        "joint_targets": 9139,
+        "max_target_rad": 2.445101454640053e-09,
+        "mean_target_rad": 4.702169361059142e-10,
+        "within_1e-6_rad": 9139
+      },
+      "browser_steps": {
+        "ops": 3850,
+        "checkpoint": [
+          [
+            30,
+            "velocity"
+          ]
+        ],
+        "substeps": 1920,
+        "forwards": 480,
+        "travel": 0.46399426600110777
+      }
+    },
+    {
+      "scene": "belt",
+      "index": 20001,
+      "seed": 202632201,
+      "layout": {
+        "radius": 0.375,
+        "depth": 0.144,
+        "width": 0.42,
+        "half": 0.385,
+        "speed": 0.121
+      },
+      "original_cli": {
+        "index": 20001,
+        "seed": 202632201,
+        "hand": "XHand",
+        "scene": "belt",
+        "success": true,
+        "longest_hold": 166,
+        "wait_frames": 0,
+        "timeout": false
+      },
+      "native": {
+        "wait_frames": 0,
+        "scans": 1,
+        "elapsed_s": 4.0,
+        "estimate_mm_s": 121.00001064419456,
+        "longest_hold": 166,
+        "first_pass_tick": 435,
+        "success": true,
+        "final_lift_mm": 176.78235562179057,
+        "warnings": 0,
+        "commands_sha256": "d0dde8745cda8dbdf04685a1616fa8df19b52897d8c70d2a73b794e6b744c8ce",
+        "paths_sha256": "b38df0c8ba0939e054a0ebb7c124b2a01745c57ef343ec10647b978a752de330",
+        "calls": 2847,
+        "lines": 15903
+      },
+      "chrome": {
+        "wait_frames": 0,
+        "scans": 1,
+        "elapsed_s": 4.0,
+        "estimate_mm_s": 121.00001079642271,
+        "longest_hold": 166,
+        "first_pass_tick": 435,
+        "success": true,
+        "final_lift_mm": 176.1250387499007,
+        "warnings": 0,
+        "commands_sha256": "c9c0f1e16afff4b27ca5f6d8da3f09a390ba48ebf609d37ee30fca57bd377ebc",
+        "paths_sha256": "b38df0c8ba0939e054a0ebb7c124b2a01745c57ef343ec10647b978a752de330",
+        "calls": 2847,
+        "lines": 15903
+      },
+      "by_control_tick": {
+        "max_position_mm": 1.2389965351412249,
+        "max_angle_rad": 0.05208629993541347,
+        "max_target_rad": 0.051353956112149435,
+        "max_cloud_centroid_mm": 1.2283117359499356,
+        "equal_lines": 481,
+        "equal_calls": 481,
+        "equal_contact": 480,
+        "equal_count": 481
+      },
+      "identical_inputs": {
+        "verified_clouds": 482,
+        "matching_ready": 1,
+        "matching_paths": 482,
+        "matching_lines": 482,
+        "support_sha256": "c1e8577eb1af06312149e61e9d1f0c2689a4a654fb8975f31d908557035bbc5a",
+        "joint_targets": 9139,
+        "max_target_rad": 2.2321438031269736e-09,
+        "mean_target_rad": 4.873926354535435e-10,
+        "within_1e-6_rad": 9139
+      },
+      "browser_steps": {
+        "ops": 3850,
+        "checkpoint": [
+          [
+            30,
+            "velocity"
+          ]
+        ],
+        "substeps": 1920,
+        "forwards": 480,
+        "travel": 0.483990576888322
+      }
+    },
+    {
+      "scene": "bowl",
+      "index": 20000,
+      "seed": 202632200,
+      "layout": {
+        "radius": 0.335,
+        "depth": 0.137,
+        "width": 0.52,
+        "half": 0.405,
+        "speed": 0.116
+      },
+      "original_cli": {
+        "index": 20000,
+        "seed": 202632200,
+        "hand": "XHand",
+        "scene": "bowl",
+        "success": true,
+        "longest_hold": 160,
+        "wait_frames": 352,
+        "timeout": false
+      },
+      "native": {
+        "wait_frames": 352,
+        "scans": 89,
+        "elapsed_s": 6.9333333,
+        "estimate_mm_s": 0.0,
+        "longest_hold": 160,
+        "first_pass_tick": 441,
+        "success": true,
+        "final_lift_mm": 187.21516694373136,
+        "warnings": 0,
+        "commands_sha256": "63540811c22978c0029e9407d5eea3fe6a856ac4fd6c77048e027b56d35acff1",
+        "paths_sha256": "acd81bd8fd935d1b69de6d80385208eae2dd6820cae0d915a3f40b5fd59dea1c",
+        "calls": 2906,
+        "lines": 15862
+      },
+      "chrome": {
+        "wait_frames": 476,
+        "scans": 120,
+        "elapsed_s": 7.9666667,
+        "estimate_mm_s": 0,
+        "longest_hold": 160,
+        "first_pass_tick": 441,
+        "success": true,
+        "final_lift_mm": 187.8710644734955,
+        "warnings": 0,
+        "commands_sha256": "76441c0cbdeac4f0ff6966aaa659bee36bddc49974e205ee0f718900761ee6bf",
+        "paths_sha256": "d6062afeb2f06f44584df4e8d413e4ebaaca669ad30187d0d17d04a008df9373",
+        "calls": 2907,
+        "lines": 15862
+      },
+      "by_control_tick": {
+        "max_position_mm": 33.203933234250975,
+        "max_angle_rad": 0.598906994389985,
+        "max_target_rad": 0.5989068747562248,
+        "max_cloud_centroid_mm": 33.17597682916841,
+        "equal_lines": 481,
+        "equal_calls": 480,
+        "equal_contact": 480,
+        "equal_count": 481
+      },
+      "identical_inputs": {
+        "verified_clouds": 601,
+        "matching_ready": 120,
+        "matching_paths": 601,
+        "matching_lines": 601,
+        "support_sha256": "694151c89f5bf6a821ebbbcbb3729fc8fe23fcde1c33e807fe31e1708b20b790",
+        "joint_targets": 9139,
+        "max_target_rad": 2.322333214621608e-09,
+        "mean_target_rad": 5.083491239507498e-10,
+        "within_1e-6_rad": 9139
+      },
+      "browser_steps": {
+        "ops": 4564,
+        "checkpoint": [
+          [
+            145,
+            "register"
+          ]
+        ],
+        "substeps": 3824,
+        "forwards": 956,
+        "travel": 0
+      }
+    },
+    {
+      "scene": "bowl",
+      "index": 20001,
+      "seed": 202632201,
+      "layout": {
+        "radius": 0.375,
+        "depth": 0.144,
+        "width": 0.42,
+        "half": 0.385,
+        "speed": 0.121
+      },
+      "original_cli": {
+        "index": 20001,
+        "seed": 202632201,
+        "hand": "XHand",
+        "scene": "bowl",
+        "success": true,
+        "longest_hold": 160,
+        "wait_frames": 400,
+        "timeout": false
+      },
+      "native": {
+        "wait_frames": 400,
+        "scans": 101,
+        "elapsed_s": 7.3333333,
+        "estimate_mm_s": 0.0,
+        "longest_hold": 160,
+        "first_pass_tick": 441,
+        "success": true,
+        "final_lift_mm": 184.0611353286849,
+        "warnings": 0,
+        "commands_sha256": "c29747b96630379e563b670eeba0d94b8b6141a1d9c278ebccbd97c7316546d7",
+        "paths_sha256": "d6062afeb2f06f44584df4e8d413e4ebaaca669ad30187d0d17d04a008df9373",
+        "calls": 2907,
+        "lines": 15862
+      },
+      "chrome": {
+        "wait_frames": 384,
+        "scans": 97,
+        "elapsed_s": 7.2,
+        "estimate_mm_s": 0,
+        "longest_hold": 161,
+        "first_pass_tick": 440,
+        "success": true,
+        "final_lift_mm": 186.26274577968604,
+        "warnings": 0,
+        "commands_sha256": "a277c7bda93366bb1911c704bc7abe1ffccab67b2ad4cb6494ffe8ac13213bad",
+        "paths_sha256": "acd81bd8fd935d1b69de6d80385208eae2dd6820cae0d915a3f40b5fd59dea1c",
+        "calls": 2906,
+        "lines": 15862
+      },
+      "by_control_tick": {
+        "max_position_mm": 19.471841760002047,
+        "max_angle_rad": 0.5720052507097422,
+        "max_target_rad": 0.5558380096725954,
+        "max_cloud_centroid_mm": 19.156990345185076,
+        "equal_lines": 481,
+        "equal_calls": 480,
+        "equal_contact": 476,
+        "equal_count": 320
+      },
+      "identical_inputs": {
+        "verified_clouds": 578,
+        "matching_ready": 97,
+        "matching_paths": 578,
+        "matching_lines": 578,
+        "support_sha256": "94cc2b04629f7e4c5d3e04a4269a31a10e18ef8d182ee5b7337b078c40798813",
+        "joint_targets": 9139,
+        "max_target_rad": 2.2721464709718475e-09,
+        "mean_target_rad": 5.033826355176895e-10,
+        "within_1e-6_rad": 9139
+      },
+      "browser_steps": {
+        "ops": 4426,
+        "checkpoint": [
+          [
+            145,
+            "register"
+          ]
+        ],
+        "substeps": 3456,
+        "forwards": 864,
+        "travel": 0
+      }
+    }
+  ]
+}

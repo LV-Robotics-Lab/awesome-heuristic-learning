@@ -4,7 +4,8 @@ window.postLinks = {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree",
     "X": "https://x.com/Trinkle23897/status/2137789994047852852",
     "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271",
-    "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609"
+    "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609",
+    "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382"
   },
   "ball": {
     "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
@@ -35,6 +36,12 @@ window.postLinks = {
     "Code": "https://github.com/Trinkle23897/learning-beyond-gradients",
     "X": "https://x.com/Trinkle23897/status/2052596837547495549"
   },
+  "go": {
+    "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
+    "Teacher vs program": "https://x.com/Trinkle23897/status/2137966330502639952",
+    "Independent analysis": "https://alanchen.me/blog/models-that-write-go-programs/",
+    "Analysis post": "https://x.com/AlanJiaqiChen/status/2136990316372844676"
+  },
   "doom": {
     "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/vizdoom",
     "X": "https://x.com/Trinkle23897/status/2053284496116703620"
@@ -42,14 +49,16 @@ window.postLinks = {
   "cifar100": {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports",
     "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082",
-    "Weng’s quote": "https://x.com/Trinkle23897/status/2137075352849789240"
+    "Weng’s quote": "https://x.com/Trinkle23897/status/2137075352849789240",
+    "Both versions": "https://x.com/Trinkle23897/status/2137076470451495129"
   },
   "so101": {
     "X": "https://x.com/sharpricha65871/status/2137955092813005272",
     "Weng’s quote": "https://x.com/Trinkle23897/status/2137962565955371132",
     "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
     "Recoveries": "https://x.com/sharpricha65871/status/2138035944112771482",
-    "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574"
+    "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574",
+    "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056"
   },
   "flow": {
     "X": "https://x.com/pg_dons/status/2056411691026354654",
@@ -61,10 +70,21 @@ window.postLinks = {
     "Phase 2": "https://x.com/learningPikachu/status/2058748470299619503",
     "Weng’s quote": "https://x.com/Trinkle23897/status/2054084570329550933"
   },
+  "lambda-star": {
+    "Code": "https://github.com/sc2musa/lambda-star",
+    "X": "https://x.com/meisah111/status/2136835906573357517"
+  },
+  "wukong-hl": {
+    "Code": "https://github.com/joojie/wukong-hl-bot",
+    "X": "https://x.com/hackthecycle/status/2138412152100888785"
+  },
   "locomotion-challenge": {
     "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
     "Simulation question": "https://x.com/mike_chong_zh/status/2138392118817444317",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261",
+    "On hardware safeguards": "https://x.com/Trinkle23897/status/2138423369695723567",
+    "Hardware question": "https://x.com/mofamulumulu/status/2138402245448532382",
+    "R1 response": "https://x.com/JiahuiLei1998/status/2138442816787497203"
   },
   "langid": {
     "Code": "https://github.com/krisgale34/micro-langid",
@@ -87,60 +107,84 @@ window.postLinks = {
   "myjepa": {
     "Code": "https://github.com/HaochenZhao/myjepa",
     "X": "https://x.com/zhao_vector/status/2137904726234841173",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158578032849206"
   },
   "jepa2265": {
     "Code": "https://github.com/brian-muen/2265",
     "X": "https://x.com/brianmuen/status/2137909978983747622",
     "Correction": "https://x.com/brianmuen/status/2138197753528254863",
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
-    "Test results": "https://x.com/brianmuen/status/2137909983962341675"
+    "Test results": "https://x.com/brianmuen/status/2137909983962341675",
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158527415988479"
   },
   "jepa4948": {
     "Code": "https://github.com/ziangit/5kb-robot",
     "X": "https://x.com/lonietzzz/status/2137836300619370619",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158664582336912"
   },
   "jepa-jiufeng": {
     "Code": "https://github.com/CoreSheep/code-to-jepa-without-nn",
     "X": "https://x.com/jiufeng0924/status/2137948968050975193",
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
-    "Release": "https://x.com/jiufeng0924/status/2137950356445556751"
+    "Release": "https://x.com/jiufeng0924/status/2137950356445556751",
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158720219766906"
   },
   "jepa-fivecpu": {
     "Code": "https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa",
     "X": "https://x.com/GaoYipeng/status/2137851072702255502",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158776540885297"
   },
   "jepa-copula": {
     "Code": "https://github.com/copula-lab/intact-zero-hl",
     "X": "https://x.com/JiarenCai/status/2137975218140479567",
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
-    "Cube update": "https://x.com/JiarenCai/status/2138191007573536931"
+    "Cube update": "https://x.com/JiarenCai/status/2138191007573536931",
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158839744917961"
   },
   "jepa999": {
     "X": "https://x.com/cheng_zhenglin/status/2137841881212150237",
     "Code status": "https://x.com/cheng_zhenglin/status/2137875146916655169",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041",
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138187604009079286"
   },
   "code2jepa": {
     "Code": "https://github.com/LinghaoChan/code2jepa/blob/main/code2jepa.py",
     "X": "https://x.com/Evan_THU/status/2137812814526099468",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041",
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138187641367720185"
   },
   "jepa4868": {
     "X": "https://x.com/ZenghaoTang/status/2137949095679443322",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041",
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138187683872887280"
   },
   "intact5kb": {
     "Code": "https://github.com/ZhiyaoWen999/intact-zero-5kb",
     "X": "https://x.com/WWWWzy3/status/2137816504498590143",
-    "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998"
+    "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
+    "Assignment test": "https://x.com/WWWWzy3/status/2137923732312338530"
   },
   "deng": {
     "X": "https://x.com/Luckystrik59211/status/2137864788151808078",
     "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
-    "Task video": "https://x.com/DavidSunok47/status/2135715950850867289"
+    "Task video": "https://x.com/DavidSunok47/status/2135715950850867289",
+    "Holdout advice": "https://x.com/Trinkle23897/status/2137818220208046514",
+    "Submission rules": "https://x.com/Trinkle23897/status/2138333168549929306"
+  },
+  "codetrack": {
+    "Code": "https://github.com/Huy-Quang-Dao/codeTrack",
+    "X": "https://x.com/QuangHuyDao2203/status/2138238232618054138",
+    "Standing policy": "https://x.com/QuangHuyDao2203/status/2138238512663236780"
+  },
+  "r1": {
+    "Code": "https://github.com/JiahuiLei/Heuristic-Mimic",
+    "Hardware trials": "https://jiahuilei.com/blog/heuristic-mimic/",
+    "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
+    "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
+    "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515"
   },
   "turntable-letters": {
     "X": "https://x.com/ziang_cao/status/2137888749824639213",
@@ -161,6 +205,13 @@ window.postLinks = {
   "render": {
     "Code": "https://github.com/Trinkle23897/Computational-Graphics-THU-2018",
     "X": "https://x.com/Trinkle23897/status/2137579905693135005",
-    "Inspiration": "https://x.com/GarryLing1/status/2137472515161440737"
+    "Inspiration": "https://x.com/GarryLing1/status/2137472515161440737",
+    "Noise comparison": "https://x.com/Trinkle23897/status/2137630468472451553"
+  },
+  "penscript": {
+    "Code": "https://github.com/WeihangGuo/pen-spin",
+    "X": "https://x.com/Weihang404/status/2138101688502456477",
+    "Release": "https://x.com/Weihang404/status/2138101700586078357",
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138436972624654705"
   }
 };

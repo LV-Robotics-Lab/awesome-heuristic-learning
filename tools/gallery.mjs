@@ -5,15 +5,15 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','g1walk','agendex','fivedemos','pixel','tiny-return','drive','mnist','imagenet','maskless','codefield','langid','commands','emg','pybot','classic','loopback','flow','tanks','envpool','rps'];
+const tasks=['pen','ball','go63','g1walk','agendex','fivedemos','pixel','tiny-return','drive','mnist','imagenet','table-grid','maskless','codefield','langid','commands','emg','pybot','classic','loopback','flow','tanks','envpool','rps'];
 const choices=[
-  ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#g1flip','2,016'],['#agendex','962'],['#fivedemos','3,072'],
+  ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#g1flip','2,016'],['#zero-nn-g1','355'],['#agendex','962'],['?graspScene=belt#agendex','219'],['?graspScene=bowl&seed=20001#agendex','219'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['?task=shuffle&layout=27#jepa-copula','54'],
   ['?task=disturb&push=2&layout=20000#jepa-copula','400'],['#jepa4plus1','23,423'],['#giuliano','4,057'],['#jepa1827','7,500'],
   ['#jepa-jiufeng','0.70'],['?task=tracking&revision=scheduled&layout=40100#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#cbwbt','15,000'],['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],
-  ['#kori-transport','1,024'],['#jepa3d','4,489'],['#one-miss','122.4'],['#hl3550','3,550'],['#kori-load','168'],['#kws','23'],['#loopback','384'],['#camera4999','4,999'],['#tiny-return','610'],['#billiards','600'],['#air-hockey','60'],['#five4564','4,564'],['#maskless','236'],['#ink396','3,920,000'],['#drive','105,626'],['?traffic=highway#drive','12,080'],['?traffic=roundabout#drive','4,535'],['#evojepa','2,999'],['#dex-keypoints','12,960'],['#nero','14,098'],['#piper3658','3,658'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['?task=cube&revision=gerald-strong&layout=1#kori-five','2,545'],['#make-it-miss','49,999'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','100,000'],['?model=86#mnist','100,000'],['?model=78#mnist','1,317'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['#langid','2,368'],['#commands','6,835'],
+  ['#kori-transport','1,024'],['#jepa3d','4,489'],['#one-miss','122.4'],['#hl3550','3,550'],['#kori-load','168'],['#kws','23'],['#loopback','384'],['#camera4999','4,999'],['#tiny-return','610'],['#billiards','600'],['#air-hockey','60'],['#five4564','4,564'],['#maskless','236'],['#ink396','3,920,000'],['#drive','105,626'],['?traffic=highway#drive','12,080'],['?traffic=roundabout#drive','4,535'],['#evojepa','2,999'],['#dex-keypoints','12,960'],['#nero','14,098'],['#piper3658','3,658'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['?task=cube&revision=gerald-strong&layout=1#kori-five','2,545'],['#make-it-miss','49,999'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','100,000'],['?model=86#mnist','100,000'],['?model=78#mnist','1,317'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['?wuji=paced&wujiWide=1#wuji','1,024'],['#langid','2,368'],['#nlp-rules','186'],['#table-grid','40.09'],['#commands','6,835'],
   ['#emg','56,600,000'],['#pybot','11,155'],['#pixel','495'],['#classic','287,049'],['?env=acro&policy=treeyeert#classic','634,746'],['#flow','7.425'],['#tanks','0.218923'],['#envpool','2,339,427'],
   ['#go','545,534'],['?player=62-selected#go63','106,219'],['?player=63-start#go-check','100,987'],
   ['?player=62-start#go-check','120,951'],['?grip=adjusted#pen','17.6'],
@@ -102,39 +102,49 @@ try{
       id:r.dataset.project,sources:[...r.querySelectorAll('.thread-posts a')].map(a=>a.href),
       notes:r.querySelector('a').href,run:r.querySelector('.go-link')?.href
     })));
-    assert.equal(items.length,14);
+    assert.equal(items.length,20);
     const hardware=items.find(r=>r.id==='locomotion-challenge');
     assert.ok(hardware&&!hardware.run);
     assert.deepEqual(hardware.sources,[
       'https://x.com/Trinkle23897/status/2138391328027443515',
       'https://x.com/mike_chong_zh/status/2138392118817444317',
-      'https://x.com/Trinkle23897/status/2138392604522025261'
+      'https://x.com/Trinkle23897/status/2138392604522025261',
+      'https://x.com/mofamulumulu/status/2138402245448532382',
+      'https://x.com/Trinkle23897/status/2138423369695723567'
     ]);
     assert.equal(new Set(items.map(r=>r.id)).size,items.length);
+    const expectedWeng={'locomotion-challenge':3,pybot:2,pen:3,deng:3,life:2,render:2,
+      r1:0,codetrack:0,'lambda-star':0,'wukong-hl':0};
+    const linked=await page.evaluate(()=>window.postLinks);
     let quotes=0;
     for(const {id,notes,run,sources} of items){
       assert.ok(sources.length>=2);
       for(const href of sources)assert.ok(href.startsWith('https://x.com/')||
         (id==='pybot'&&href==='https://github.com/huggingface/pybot')||
+        (id==='go'&&href===linked.go['Independent analysis'])||
+        (id==='r1'&&href===linked.r1['Hardware trials'])||
+        (['lambda-star','wukong-hl'].includes(id)&&href===linked[id].Code)||
         (id==='deng'&&href===new URL((lang==='zh'?'?lang=zh':'')+'#fivedemos',base).href)||
         (id==='deng'&&href===new URL('jepa/'+(lang==='zh'?'?lang=zh':''),base).href)||
         (id==='so101'&&href.startsWith(base)&&new URL(href).hash.startsWith('#notes-so101/')),href);
       const weng=sources.filter(h=>h.includes('/Trinkle23897/status/'));
       if(id==='pybot')assert.equal(weng.length,2);
       else quotes+=weng.length;
-      assert.equal(weng.length,['pybot','life','pen','locomotion-challenge'].includes(id)?2:1,id);
+      assert.equal(weng.length,expectedWeng[id]??1,id);
+      assert.equal(new Set(sources).size,sources.length,id);
+      for(const s of sources.filter(s=>s.startsWith('https://x.com/')))assert.ok(Object.values(linked[id]).includes(s),s);
       const prefix=lang==='zh'?'?lang=zh':'';
       assert.equal(notes,new URL(prefix+'#notes-'+id,base).href);
-      if(run)assert.equal(run,new URL(prefix+'#'+id,base).href);
+      if(run)assert.equal(run,new URL(prefix+'#'+(id==='go'?'go63':id),base).href);
     }
-    assert.equal(quotes,16);
+    assert.equal(quotes,23);
     const checkbox=page.locator('.thread-toggle input');
     for(const width of [1440,820,375,320]){
       await page.setViewportSize({width,height:820});
       assert.ok(await page.locator('#discussion').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await checkbox.check();
       assert.deepEqual(await list.evaluateAll(rr=>rr.map(el=>el.dataset.project)),items.filter(r=>r.run).map(r=>r.id));
-      assert.equal(await list.count(),9);
+      assert.equal(await list.count(),10);
       await checkbox.uncheck();
       assert.equal(await list.count(),items.length);
     }
@@ -153,7 +163,7 @@ try{
     assert.ok(links.includes(lang==='zh'?'#引用':'#citation'));
     assert.ok(exported.body.includes('/main/docs/assets/mark.svg"'));
     assert.equal(await challenge.locator('.notes-run,#player').count(),0);
-    assert.equal(await challenge.locator('.links a[href^="https://x.com/"]').count(),3);
+    assert.equal(await challenge.locator('.links a[href^="https://x.com/"]').count(),6);
     assert.ok(await challenge.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.locator('[data-project=so101] a').first().click();

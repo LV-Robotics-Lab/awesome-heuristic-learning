@@ -1,0 +1,48 @@
+{
+  "revision": "ce4ed4a58464660b6f69a0a493d23137207ed401",
+  "baseline": "7c99acac7ca13835b976bbdf03f069a537f4d54f",
+  "proposal": "168f4f8edfd5b52c81f7b3ee2637bfbe9f8e221a",
+  "versions": 3,
+  "pairs": 21,
+  "probes": 9,
+  "uniquePublicInputs": 52,
+  "extraInputs": 10,
+  "matchedTrees": 186,
+  "native": "Node 26.15.0",
+  "browser": "Chrome 159.0.8154.113",
+  "results": {
+    "baseline": {
+      "digest": "95f604cf8cf0357e8409fc63e77ae6795c045b41a7259aa52f9ee9449a10c7a1",
+      "events": 1457,
+      "gate": {
+        "pairs": 14,
+        "sentences": 34,
+        "probes": 9,
+        "protected": 9,
+        "lost": 0
+      }
+    },
+    "proposal": {
+      "digest": "f14a83af4fd4fbce815fc600f8448a3a84b8f99c4546faaf910fe281fc3d031a",
+      "events": 1457,
+      "gate": {
+        "pairs": 15,
+        "sentences": 35,
+        "probes": 9,
+        "protected": 9,
+        "lost": 1
+      }
+    },
+    "release": {
+      "digest": "870a7b833ddfda49e336f41f2cad659c474ca5a371545f920751558d1a247772",
+      "events": 1457,
+      "gate": {
+        "pairs": 16,
+        "sentences": 36,
+        "probes": 9,
+        "protected": 9,
+        "lost": 1
+      }
+    }
+  }
+}

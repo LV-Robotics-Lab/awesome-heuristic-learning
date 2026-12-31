@@ -1,0 +1,35 @@
+// The worker only advances the active iterator on request. There is no timer
+// here, and nothing is sent to a server for inference.
+let driver,session=-1,iterator,chain=Promise.resolve();
+const ctrl=new AbortController();
+async function handle({type,id,seq,payload,count}){
+  if(type==='boot'){
+    const module=id==='nlp-rules'?await import('../nlp-rules/engine.js'):await import('../table-grid/engine.js');
+    driver=await module.init(ctrl.signal);
+    postMessage({type:'ready',info:driver.info});
+    return;
+  }
+  if(type==='check'){
+    postMessage({type,seq,value:await driver.check(payload)});
+    return;
+  }
+  if(type==='start'){
+    session=seq;
+    iterator?.return?.();
+    iterator=await driver.run(payload);
+  }
+  if(seq!==session||!iterator)return;
+  const batch=[];
+  for(let i=0;i<count;i++){
+    const item=await iterator.next();
+    if(item.done)throw Error('Program ended before returning a result');
+    batch.push(item.value);
+    if(item.value.last){iterator.return?.();iterator=null;break}
+  }
+  postMessage({type:'batch',seq,batch});
+}
+self.onmessage=({data})=>{
+  chain=chain.then(()=>handle(data)).catch(error=>{
+    postMessage({type:'error',seq:data.seq,why:String(error.message||error).slice(0,360)});
+  });
+};

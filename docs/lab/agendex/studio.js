@@ -1,3 +1,4 @@
+import {movingSupports,motionInspector} from './deck.js';
 import {sourceTrace} from '../jepa2265/trace.js';
 import * as T from '../vendor/three.module.min.js';
 import {OrbitControls} from '../vendor/OrbitControls.js';
@@ -103,15 +104,17 @@ export function studio(view,id,initial){
   const objects=initial.shapes.map(s=>[s.i,surface(s),s.body]);
   for(const [,mesh] of objects)scene.add(mesh);
   const grid=makeGrid();scene.add(grid);
-  const table=dots(initial.environment,0x74a6ac,.0035);
+  const moving=initial.kind?movingSupports(scene,view,initial,t,surface,dots):null;
+  const table=moving?null:dots(initial.environment,0x74a6ac,.0035);
   const cups=Object.fromEntries(Object.entries(initial.local).map(([i,xyz])=>[i,dots(xyz,0xff8749,.0018)]));
-  scene.add(table,...Object.values(cups));
+  if(table)scene.add(table);
+  scene.add(...Object.values(cups));
   let autoPose=false;
   const render=()=>renderer.render(scene,camera);
-  const inspect=inspector(view,initial,t);
-  // The first source header precedes policy.py. Its following header marks
-  // the end of the line-number range reported for Controller.step.
-  const mark=sourceTrace(view.closest('.bench'),t,'cloud_grasp/policy.py','cloud_grasp/tri.json');
+  const inspect=(moving?motionInspector:inspector)(view,initial,t);
+  const panel=view.closest('.bench');
+  const mark=moving?sourceTrace(panel,t,'dynamic_grasping/candidate4.py','cloud_grasp/policy.py'):
+    sourceTrace(panel,t,'cloud_grasp/policy.py','cloud_grasp/tri.json');
   const menu=document.createElement('div');
   menu.className='ag-views';menu.setAttribute('role','group');
   menu.setAttribute('aria-label',t('View','视角'));view.append(menu);
@@ -126,7 +129,7 @@ export function studio(view,id,initial){
     cameraButtons[key]=button(name,()=>{mode=key;home()});
   }
   const points=button(t('Cloud','点云'),()=>{cloud=!cloud;pose(current)});
-  points.title=t('Show all 8,192 mug samples and 32,768 table samples','查看 8,192 个杯子采样点和 32,768 个桌面采样点');
+  points.title=t('Show all 8,192 mug samples and 32,768 support samples','查看 8,192 个杯子采样点和 32,768 个支撑面采样点');
   function buttonState(){
     for(const [key,button] of Object.entries(cameraButtons))button.setAttribute('aria-pressed',String(mode===key&&!manual));
     points.setAttribute('aria-pressed',String(cloud));
@@ -139,7 +142,8 @@ export function studio(view,id,initial){
     inspect(frame);
     mark(grasp.control?.lines);
     buttonState();
-    table.visible=cloud;grid.visible=!cloud;
+    if(table)table.visible=cloud;
+    moving?.paint(frame,cloud);grid.visible=!cloud;
     for(const [idx,points] of Object.entries(cups))points.visible=cloud&&+idx===grasp.index;
     for(const [i,obj,body] of objects){
       const a=i*9,b=i*3;
@@ -158,13 +162,13 @@ export function studio(view,id,initial){
       obj.visible=!cloud||!(body==='target'||body==='world');
     }
     if(!manual){
-      const sec=parseFloat(frame.time);
+      const sec=moving?Math.max(0,grasp.t/120):parseFloat(frame.time);
       const blend=mode==='arm'?0:mode==='grip'?1:T.MathUtils.smoothstep(sec,.42,1.48);
       const mug=V().fromArray(p,3*initial.target),palm=V().fromArray(p,3*initial.palm);
       const grip=mug.clone().lerp(palm,.42);grip.z+=.012;
       const narrow=camera.aspect<1.22;
-      const center=V(.27,-.035,narrow?.302:.29).lerp(grip,blend);
-      const full=V(.52,-1.23,.41).multiplyScalar(narrow?1.12:1);
+      const center=(moving?V(.31,.015,.28):V(.27,-.035,narrow?.302:.29)).lerp(grip,blend);
+      const full=(moving?V(1.0,-.93,.68):V(.52,-1.23,.41)).multiplyScalar(narrow?1.12:1);
       const delta=V(.335,-.42,.21).multiplyScalar(Math.max(1,1.35*palm.distanceTo(mug)/.255));
       const offset=full.lerp(delta,blend).multiplyScalar(Math.max(1,1.04/camera.aspect));
       controls.target.copy(center);
@@ -182,7 +186,8 @@ export function studio(view,id,initial){
   const observer=new ResizeObserver(resize);observer.observe(view);resize();
   return {pose,home,liveSource:true,destroy(){
     observer.disconnect();controls.dispose();
-    scene.traverse(o=>{o.shadow?.dispose();o.geometry?.dispose();o.material?.dispose()});
+    scene.traverse(o=>{o.shadow?.dispose();o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});
+    moving?.remove();
     renderer.dispose();renderer.forceContextLoss();canvas.remove();menu.remove();
   }};
 }

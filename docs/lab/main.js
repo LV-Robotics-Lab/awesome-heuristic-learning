@@ -1,3 +1,4 @@
+import {graspOptions,graspPicker,graspInspect,graspNote} from './agendex/controls.js';
 import {settings as hlOptions,controls as hlControls} from './hl3550/controls.js';
 import {settings as gaoOptions,controls as gaoControls} from './gaofive/controls.js';
 import {controls as throwControls,settings as throwOptions} from './throw/controls.js';
@@ -27,9 +28,9 @@ import {settings as myOptions,controls as myControls} from './myjepa/controls.js
 import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
-import {handControls} from './wuji/controls.js?v=traffic1';
-import {attachChecks} from './checks.js?v=solve1';
-import {g1Family} from './g1flip/controls.js';
+import {handControls} from './wuji/controls.js?v=trials2';
+import {attachChecks} from './checks.js?v=trials2';
+import {g1Family} from './g1flip/controls.js?v=trials2';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
@@ -134,13 +135,23 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','kori-load','wuji','dexcuber','dex-keypoints','kws','ink396','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','kori-load','wuji','dexcuber','dex-keypoints','kws','ink396','nlp-rules','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
   select.setAttribute('aria-label',tr('Tabletop project','桌面项目'));
   for(const key of visibleTables)select.add(new Option(tr(...tables[key].label),key));
   select.value=tables[id].alias||id;
+  select.onchange=()=>{location.hash=select.value};
+  return select;
+}
+function languagePicker(id){
+  const select=document.createElement('select');
+  select.className='image-picker language-picker';
+  select.setAttribute('aria-label',tr('Language experiment','语言实验'));
+  select.add(new Option(tr('Language ID','语种识别'),'langid'));
+  select.add(new Option(tr('English → 中文','英译中'),'nlp-rules'));
+  select.value=id;
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
@@ -192,6 +203,7 @@ const icons={
   drive:'M3 14l2-7h14l2 7v5h-3v-2H6v2H3z M4 12h16 M6 14h2m8 0h2',
   'tiny-return':'M22 8a6 6 0 0 1-2 4l-4 4a4 4 0 0 1-6 0L5 11a4 4 0 0 1 0-6l2-2a6 6 0 0 1 9 0l4 4M6 12l-4 5q-1 1 2 4l5-5m11 2a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
+  'table-grid':'M3 4h18v16H3zM3 9h18M3 14h18M10 4v16M16 9v11',
   maskless:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M6 13c0-4 2-6 5-6 4 0 7 3 7 5s-2 5-5 5c-4 0-7-1-7-4Z',
   codefield:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M16.5 4.5l-9 5v10',
   imagenet:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
@@ -284,15 +296,16 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('move');
     if(active==='dex-keypoints')for(const k of ['dexHand','dexMove','dexPolicy'])url.searchParams.delete(k);
     if(active==='dexcuber')for(const k of ['scramble','planner'])url.searchParams.delete(k);
-    if(active==='wuji')for(const k of ['wuji','wujiSeed'])url.searchParams.delete(k);
+    if(active==='wuji')for(const k of ['wuji','wujiSeed','wujiWide'])url.searchParams.delete(k);
     if(active==='five4564')for(const k of ['condition','seed'])url.searchParams.delete(k);
-    if(active==='agendex')url.searchParams.delete('seed');
+    if(active==='agendex')for(const p of ['seed','graspScene'])url.searchParams.delete(p);
     if(active==='tiny-return')for(const p of ['match','shot'])url.searchParams.delete(p);
     if(active==='drive')for(const k of ['track','traffic','scenario'])url.searchParams.delete(k);
     if(active==='air-hockey')for(const p of ['hockey','hockeySeed'])url.searchParams.delete(p);
     if(active==='billiards')for(const p of ['group','seed'])url.searchParams.delete(p);
     if(active==='ball')for(const k of ['duration','thumb','ballPolicy','ballTrial'])url.searchParams.delete(k);
     if(active==='kori-load')for(const p of ['seed','mass','motion'])url.searchParams.delete(p);
+    if(active==='zero-nn-g1')for(const k of ['mode','trial','dv'])url.searchParams.delete(k);
     if(active==='g1flip')for(const k of ['ground','turns','hold'])url.searchParams.delete(k);
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
     if(active==='cbwbt')for(const p of ['clip','condition','budget','seed'])url.searchParams.delete(p);
@@ -313,6 +326,8 @@ function choose(id,scroll=false,restore=null){
       for(const key of ['word','set'])url.searchParams.delete(key);
     if(active==='cifar100')for(const key of ['model','example','rule','row','class'])url.searchParams.delete(key);
     if(active==='codefield')url.searchParams.delete('budget');
+    if(active==='nlp-rules')for(const p of ['pairing','grammar','side'])url.searchParams.delete(p);
+    if(active==='table-grid')for(const p of ['grid','gridModel'])url.searchParams.delete(p);
     if(active==='maskless')for(const p of ['maskClip','maskMode'])url.searchParams.delete(p);
     if(tables[active])for(const key of tableParams)url.searchParams.delete(key);
     if(url.href!==location.href)history.replaceState(null,'',url);
@@ -321,9 +336,9 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='g1flip'?'g1walk':id==='ink396'?'mnist':sports.includes(id)?sports[0]:id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'?'g1walk':id==='ink396'?'mnist':sports.includes(id)?sports[0]:id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['kws','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards'].includes(id)){
+  if(['nlp-rules','table-grid','kws','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -340,7 +355,7 @@ function choose(id,scroll=false,restore=null){
         active='';
         choose(id,false,{expanded,focus:true});
       };
-      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,switchFluid});
+      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,languagePicker,switchFluid});
       if(!signal.aborted){
         if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
         attachChecks(panel,{id,t:tr,fluid:panel.querySelector('[data-fluid]')?.dataset.fluid});
@@ -382,7 +397,7 @@ function choose(id,scroll=false,restore=null){
   const menu=sensor?[sensorOptions,sensorControls]:tableMenus[tabletop?.dir];
   const loadStudy=id==='kori-load';
   const family=g1Family(id,search,tr);
-  const options=family?.flip?family.options:loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
+  const options=id==='agendex'?graspOptions(search):family?.flip||family?.recover?family.options:loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
   const posePolicy=id==='kori-five'&&options?.policy==='gerald';
   const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
   const source=window.catalog.entries.find(e=>e.id===entry);
@@ -394,7 +409,7 @@ function choose(id,scroll=false,restore=null){
   panel.innerHTML=
     '<div class="bench"><div class="stage"><div class="stage-head">'+(go?'':pool?.head||'<strong>'+(id==='wuji'?tr('Wuji Hand','舞肌灵巧手'):cfg[2])+'</strong>')+
     (loadUI?.head||'')+
-    (id==='agendex'?'<label class="seed"><span>'+tr('Mug','杯子')+'</span> <select aria-label="'+tr('Mug placement','杯子位置')+'"><option>20000</option><option>20001</option></select>'+svg('down')+'</label>':'')+
+    (id==='agendex'?graspPicker(options,tr)+'<label class="seed"><span>'+tr('Mug','杯子')+'</span> <select aria-label="'+tr('Mug placement','杯子位置')+'"><option>20000</option><option>20001</option></select>'+svg('down')+'</label>':'')+
     (id==='pen'?'<label class="seed"><span>'+tr('Seed','种子')+'</span> <select aria-label="'+tr('Seed','种子')+'">'+penSeeds()+'</select>'+svg('down')+'</label>'+
       '<div class="start-method" role="group" aria-label="'+tr('Choose the starting tick','选择起始拍')+'">'+
       '<button class="measured" aria-pressed="true">'+tr('Read pen once','观测一次')+'</button>'+
@@ -407,14 +422,14 @@ function choose(id,scroll=false,restore=null){
     (loadStudy||id==='pen'?gripMenu(loadStudy?options.mass:grip,tr,svg):'')+(loadUI?.jump||'')+
     (id==='ball'?ballMenu(tr,svg):'')+
     (hand?.overlay||'')+
-    (id==='agendex'||family?.flip||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (id==='agendex'||family?.flip||family?.recover||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (pool?.scene==='drone'?'<button class="grasp-jump">'+tr('Gate 2','查看 2 号门')+'</button>':'')+
     (pool?.scene==='kori-quad'?'<button class="grasp-jump">'+tr('Go to fault','跳到干扰')+'</button>':'')+
-    (id==='agendex'?'<button class="grasp-jump">'+tr('Inspect grip','查看抓握调整')+'</button>':'')+
+    (id==='agendex'?'<button class="grasp-jump">'+graspInspect(options.graspScene,tr)+'</button>':'')+
     (walker?.pad||'')+(family?.extra||'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
-    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):pool?.bytes||hand?.size||(id==='ball'&&options.size)||cfg[3])+'</span>'+
+    '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):pool?.bytes||hand?.size||(id==='agendex'&&options.graspScene!=='static'&&'candidate4')||(id==='ball'&&options.size)||cfg[3])+'</span>'+
     '<div class="version"><button aria-pressed="true" data-version="trace">'+tr('Live trace','逐行执行')+'</button><button aria-pressed="false" data-version="guide">'+tr('Explain','讲解')+'</button><button aria-pressed="false" data-version="raw">'+rawKind+'</button></div></div>'+
     '<div class="scrollcode"><div class="guide-text" hidden></div><div class="listing"></div><pre class="compact" hidden></pre></div>'+
     '<div class="watch"><span></span><output></output><button class="hint">'+tr('Select a line to explain','点击代码查看注释')+'</button></div></div>'+
@@ -429,16 +444,16 @@ function choose(id,scroll=false,restore=null){
     ['feedback','nofoot','gym'].includes(search.get('policy'));
   const revision=specialWalker?'koriwalker':id==='classic'&&search.get('env')==='acro'?search.get('policy'):options?.revision;
   const traffic=id==='drive'?search.get('traffic'):null;
-  attachChecks(panel,{id:posePolicy?id:entry,t:tr,pool,grip,sensor,player:go?.player,revision,traffic,force:options?.force,task:options?.task});
+  attachChecks(panel,{id:posePolicy?id:entry,t:tr,pool,grip,sensor,player:go?.player,revision,traffic,force:options?.force,task:id==='agendex'?options.graspScene:options?.task});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
+    'zero-nn-g1':options?.mode==='push'?tr('Change the trial to change the starting state and push direction. The two velocity increments occur at 2.5 and 5 seconds.','切换局号会同时改变初态和受推方向。第 2.5 秒和第 5 秒各施加一次速度增量。'):options?.mode==='omni'?tr('Observe turning, sidesteps, stopping and reversing. The controller estimates height from its legs.','观察转弯、横移、停步和后退。控制器利用腿部姿态估算高度。'):options?.mode==='walk'?tr('Watch the left and right support weights. Orange dots mark actual contacts.','观察左右支撑权重。橙点标记实际接触。'):tr('Chest orientation chooses whether G1 must roll first. Jump to the handover to inspect both torque commands.','胸口朝向决定是否先翻身。点「起步交接」查看两组力矩如何衔接。'),
     g1flip:family?.options?.turns===1?tr(
       'Choose Landing plan to pause as the controller tries different opening times in a copy of the simulation. The live robot waits for the result.',
       '点「展体预测」，在控制器试算多种伸腿时机时暂停。预测用的是仿真副本，当前机器人等它算完再动。'):tr(
       'Watch the eight foot contacts go dark at liftoff. Both the pelvis and torso must complete every turn before a foot touches down.',
       '腾空时足底八个接触点会全部熄灭。骨盆和躯干都要在脚再次触地前转够圈数。'),
-    agendex:tr('Switch mug positions to compare grasps. Select Cloud to see the sampled surfaces. The controller reads joint angles and point clouds at 120 Hz.',
-      '切换杯子位置来比较抓法。点“点云”查看采样表面。控制器每秒接收 120 次关节角度和点云。'),
+    agendex:graspNote(options?.graspScene,tr),
     'kori-load':options?.mode==='sensor'
       ?tr('A second hand plays the same 48 commands empty. The first hand compares its joint angles against this reference using fresh simulated noise.',
         '另一只手空转相同的 48 拍。持笔手比较两者的关节角，使用本站生成的传感器噪声。')
@@ -482,7 +497,7 @@ function choose(id,scroll=false,restore=null){
   const historyView=tracePanel(scroller,tr,line=>{
     if(playing){playing=false;drive?.clear();buttons()}
     selected=-1;lineFocus(line);
-  },{signal,activeCall:!!tabletop||!!family?.flip});
+  },{signal,activeCall:!!tabletop||!!family?.flip||!!family?.recover});
   let fixedTick=null,selected=-1,explainCode;
   let task,runner,worker,stage,ready=false,clock=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,
       busy=false,finishing=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
@@ -535,7 +550,7 @@ function choose(id,scroll=false,restore=null){
     playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
   });
   let paintHand;
-  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.load-decision,.dex-options select,.dk-controls select,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key,.g1-inspect')];
+  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.wuji-double,.load-decision,.dex-options select,.dk-controls select,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key,.g1-inspect')];
   const en=()=>{for(const el of actions)el.disabled=!ready||finishing};
   en();
   function buttons(){
@@ -764,8 +779,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=solve1');
-      worker=new Worker(new URL('./worker.js?v=solve1',import.meta.url),{type:'module'});
+      const studio=id==='zero-nn-g1'?import('./g1recover/stage.js'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=solve1');
+      worker=new Worker(new URL('./worker.js?v=trials2',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -795,7 +810,7 @@ function choose(id,scroll=false,restore=null){
           if(s.checkpoint){
             finishing=false;en();historyView.close();show('trace',false,false);
             selected=-1;
-            if(id==='agendex')lineFocus(2);else markSelection();
+            if(id==='agendex')lineFocus(s.line);else markSelection();
           }
           if(s.finished){finishing=false;en()}
           busy=false;paint(s);
@@ -817,6 +832,7 @@ function choose(id,scroll=false,restore=null){
         picker.onchange=()=>{location.hash=picker.value};
         panel.querySelector('.stage-head strong').append(picker);
       }
+      if(id==='langid')panel.querySelector('.stage-head strong').replaceWith(languagePicker(id));
       if(id==='commands')panel.querySelector('.stage-head strong').replaceWith(speechPicker(id));
       if(id==='cifar100')panel.querySelector('.stage-head strong').replaceWith(imagePicker(id));
       task=await mod.load({id,zh,view,signal,restart,refresh,seekTo,
@@ -833,17 +849,18 @@ function choose(id,scroll=false,restore=null){
     if(!playing)drive?.clear();
     clock=0;buttons();
   };
-  step.onclick=()=>{table?.hide?.();playing=false;if(mode!=='trace'&&!(mode==='raw'&&(table?.liveSource||stage?.liveSource||task?.liveSource)))show('trace');run('step');buttons()};
+  step.onclick=()=>{table?.hide?.();playing=false;if(mode!=='trace'&&!(mode==='raw'&&(table?.liveSource||stage?.liveSource||hand?.liveSource||task?.liveSource)))show('trace');run('step');buttons()};
   reset.onclick=()=>{drive?.reset();run('reset');clock=0;buttons()};
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(hand){
     function switchHand(name,seed,settings={}){
       const target=name==='dexcuber'||name==='ball'||name==='dex-keypoints'?name:'wuji';
       const url=new URL(location.href);
-      for(const key of ['line','thumb','duration','ballPolicy','ballTrial','dexHand','dexMove','dexPolicy','wuji','wujiSeed','scramble','planner'])url.searchParams.delete(key);
+      for(const key of ['line','thumb','duration','ballPolicy','ballTrial','dexHand','dexMove','dexPolicy','wuji','wujiSeed','wujiWide','scramble','planner'])url.searchParams.delete(key);
       if(target==='dex-keypoints')setKeypoints(url,settings);
       if(target==='wuji'&&name!=='pinky')url.searchParams.set('wuji',name);
       if(seed!=null)url.searchParams.set('wujiSeed',String(seed));
+      if(target==='wuji'&&settings.wide)url.searchParams.set('wujiWide','1');
       if(settings.scramble&&settings.scramble!=='flick')url.searchParams.set('scramble',settings.scramble);
       if(settings.planner==='lookahead')url.searchParams.set('planner',settings.planner);
       url.hash=target;history.replaceState(null,'',url);
@@ -863,8 +880,10 @@ function choose(id,scroll=false,restore=null){
     }
     if(id==='wuji'){
       const policy=q('.wuji-variant select'),seed=q('.wuji-seed select');
-      policy.onchange=()=>switchHand(policy.value,seed.value);
-      seed.onchange=()=>switchHand(policy.value,seed.value);
+      policy.onchange=seed.onchange=()=>{
+        const [release,multiplier]=seed.value.split(':');
+        switchHand(policy.value,release,{wide:multiplier==='2'});
+      };
     }
   }
   if(id==='agendex'){
@@ -872,6 +891,17 @@ function choose(id,scroll=false,restore=null){
     q('.grasp-jump').onclick=()=>{
       if(!ready||finishing)return;
       playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
+    };
+    q('.ag-scene').onchange=event=>{
+      const url=new URL(location.href),next=event.currentTarget.value;
+      if(next==='static')url.searchParams.delete('graspScene');
+      else url.searchParams.set('graspScene',next);
+      url.searchParams.delete('line');
+      url.hash='agendex';history.replaceState(null,'',url);
+      const expanded=bench.classList.contains('expanded');
+      active='';choose(id,false,{playing:last?.done?!matchMedia('(prefers-reduced-motion: reduce)').matches:playing,
+        mode,selected:-1,speed:slider.value,focus:'.ag-scene'});
+      if(expanded)q('.enlarge').click();
     };
     if(search.get('seed')==='20001')seed.value='20001';
     seed.onchange=()=>{

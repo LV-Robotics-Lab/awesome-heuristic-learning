@@ -18,7 +18,8 @@
       "Task": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/prompts/unitree/TASK.md",
       "X": "https://x.com/Trinkle23897/status/2137789994047852852",
       "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271",
-      "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609"
+      "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609",
+      "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382"
     },
     "cover": "pen",
     "size": "365 B",
@@ -121,8 +122,8 @@
       "Clock 与 Pinky 共用四组手势，每组有 20 个关节目标。Pinky 在指定时刻可把相位提前 33 步（66 毫秒）。逐个配对后，有 16 个起点从失败变成成功，7 个起点两版都失败。作者在评测后选定了 Pinky 作为对照，视频采用验证集起点。"
     ],
     "note": [
-      "Both dice routines use time alone. Lite flipped continuously in 247/256 trials. Paced held nine prescribed stops for at least 120 ms each in 230/256 trials. These tests used different starts and criteria. All four rates come from the release records.",
-      "两种翻骰子程序都只读时间。Lite 有 247/256 次达到连续翻转要求。Paced 有 230/256 次依序完成九次停顿，每次至少 120 毫秒。两组起点和判据不同，四项数字均据作者公开记录复算。"
+      "With the same 256 starts, doubling the initial offsets changed Lite’s continuous flips from 245 to 249 passes. Paced’s stricter test requires nine ordered pauses. It went from 230 to 185 passes. Both routines issue the same commands at either offset.",
+      "固定同一组 256 个开局，把初始偏移放大到两倍。Lite 的连续翻转从 245 次通过变为 249 次。Paced 的严格测试额外要求按顺序停顿九次，通过数从 230 降至 185。同一程序在两种偏移下发出的动作指令相同。"
     ],
     "size": "144 / 208 / 171 / 218 B",
     "links": {
@@ -229,16 +230,16 @@
     "author": "Xin Fei et al.",
     "year": 2026,
     "summary": [
-      "An xArm7 reaches for a mug with an XHand. Try two mug placements to see when the fingers switch from pinching to wrapping around the cup.",
-      "xArm7 带着 XHand 去抓一个侧倒的杯子。换个摆放位置，看看手指何时从捏取转为包握。"
+      "An xArm7 with an XHand picks up a mug on a table, intercepts it on a conveyor or waits for it to settle in a bowl.",
+      "xArm7 和 XHand 在桌上抓杯子、在传送带上拦截移动的杯子，或等杯子沿碗壁滑到停稳再伸手。"
     ],
     "detail": [
-      "The shared policy reads sampled surfaces of the target and surroundings and the robot’s joint positions. It updates the approach, grip and lift while the arm moves. Inspect grip stops at 1.85 s to show how finger lag and sideways motion change the command.",
-      "共享策略读取杯子和周围环境的点云以及关节位置，边移动边调整接近、抓握和抬升动作。点“检查抓握”可停在 1.85 秒，查看手指滞后和侧向移动如何影响指令。"
+      "Each time the arm moves, the policy reads sampled surfaces and joint positions. Switch between two starting positions to see how it changes the reach and grip. On the conveyor, compare the mug’s current position with where the hand aims.",
+      "机械臂移动时，程序反复读取杯子与环境的点云和关节位置。切换两种开局，比较手的落点和握法。在传送带上可以对照杯子当前的位置和手瞄准的位置。"
     ],
     "note": [
-      "The browser runs the released MuJoCo example on placements 20000 and 20001. Both clear the 121-sample contact and lift requirement. The six videos cover the authors’ wider experiments. The ten-task Isaac Sim benchmark uses a different protocol.",
-      "浏览器运行公开的 MuJoCo 示例，两个起点 20000 和 20001 都满足连续 121 次接触及抬升要求。六段原视频还展示了其他实验。论文的十项 Isaac Sim 测试采用另一套评测协议。"
+      "Each of the three scenes runs two MuJoCo trials with the released Python policy. Both native Python and Chrome passed the contact and lift test in all six. The paper’s ten-task Isaac Sim benchmark uses a different protocol.",
+      "三个场景各用两种初始摆放运行公开的 Python 策略。在 MuJoCo 的六次试验中，原生 Python 和 Chrome 都通过了接触与抬升检查。论文的十项 Isaac Sim 测试采用另一套评测协议。"
     ],
     "size": "A077",
     "links": {
@@ -563,7 +564,8 @@
       "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments",
       "Experiments": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md",
       "Data": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/DATA.md",
-      "X": "https://x.com/ShuaizhiC54843/status/2138191238205780321"
+      "X": "https://x.com/ShuaizhiC54843/status/2138191238205780321",
+      "Overview": "https://x.com/ShuaizhiC54843/status/2138194152148123741"
     },
     "scope": {
       "kind": "named",
@@ -590,7 +592,10 @@
     "links": {
       "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",
       "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
-      "Prompt": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/prompts/go"
+      "Prompt": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/prompts/go",
+      "Teacher vs program": "https://x.com/Trinkle23897/status/2137966330502639952",
+      "Independent analysis": "https://alanchen.me/blog/models-that-write-go-programs/",
+      "Analysis post": "https://x.com/AlanJiaqiChen/status/2136990316372844676"
     },
     "scope": {
       "kind": "named",
@@ -854,7 +859,8 @@
       "Task": "https://www.cs.toronto.edu/~kriz/cifar.html",
       "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082",
       "Weng’s quote": "https://x.com/Trinkle23897/status/2137075352849789240",
-      "What counts as a model?": "https://trinkle23897.github.io/beating-neural-nets/#en-llms"
+      "What counts as a model?": "https://trinkle23897.github.io/beating-neural-nets/#en-llms",
+      "Both versions": "https://x.com/Trinkle23897/status/2137076470451495129"
     },
     "scope": {
       "kind": "named",
@@ -1118,7 +1124,8 @@
       "Weng’s quote": "https://x.com/Trinkle23897/status/2137962565955371132",
       "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
       "Recoveries": "https://x.com/sharpricha65871/status/2138035944112771482",
-      "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574"
+      "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574",
+      "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056"
     },
     "scope": {
       "kind": "named",
@@ -1313,6 +1320,77 @@
     }
   },
   {
+    "id": "lambda-star",
+    "category": "games",
+    "name": [
+      "λ-Star · Code as Policy",
+      "λ-Star · 用程序决策"
+    ],
+    "author": "Weiyu Ma et al.",
+    "year": 2026,
+    "summary": [
+      "A language model reads match reports and revises a behavior tree and Python rules between games. The final policy won 59 of 60 held-out games against the level 10 opponent.",
+      "语言模型在两局之间阅读战报，修改行为树和 Python 规则。最终策略在对阵 10 级电脑的 60 局留出测试中获胜 59 局。"
+    ],
+    "links": {
+      "Code": "https://github.com/sc2musa/lambda-star",
+      "Paper": "https://github.com/sc2musa/lambda-star/blob/76862b5c3aee432f8220db3477e8d442ecae2011/paper/lambda-star.pdf",
+      "Policy": "https://github.com/sc2musa/lambda-star/blob/76862b5c3aee432f8220db3477e8d442ecae2011/policies/final/policy.py",
+      "Trials": "https://github.com/sc2musa/lambda-star/blob/76862b5c3aee432f8220db3477e8d442ecae2011/results/heldout_games.csv",
+      "Offline check": "https://github.com/sc2musa/lambda-star/blob/76862b5c3aee432f8220db3477e8d442ecae2011/run_policy_offline.py",
+      "X": "https://x.com/meisah111/status/2136835906573357517"
+    },
+    "detail": [
+      "The game is StarCraft II. A fixed model rewrites the program between matches. During play the program alone chooses what to build, where to move and when to attack. On eight maps excluded from training the authors report 136 wins in 159 games.",
+      "这项实验使用《星际争霸 II》。模型在对局之间改程序，局内由程序决定建造、移动和攻击。在训练未见的八张地图上，作者报告了 159 局中的 136 胜。"
+    ],
+    "note": [
+      "The archive includes rejected revisions and a recorded training game. Recomputing commands from its observations checks the program on one fixed input sequence. A change to an action cannot affect the next recorded observation.",
+      "仓库保留了未被选中的修改和一局训练对局的输入。可用这些观测重新计算程序会下达的指令。输入来自固定记录，改动动作不会改变下一帧观测。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/sc2musa/lambda-star/blob/76862b5c3aee432f8220db3477e8d442ecae2011/README.md",
+      "why": [
+        "The game interface supplies match evidence for a coding model to revise a policy. The evaluation separates development games from held-out games.",
+        "模型依据对局反馈修改可执行策略，开发对局与留出测试分开。"
+      ]
+    }
+  },
+  {
+    "id": "wukong-hl",
+    "category": "games",
+    "name": [
+      "Wukong HL bot",
+      "悟空游戏策略"
+    ],
+    "author": "joojie",
+    "year": 2026,
+    "summary": [
+      "A Rust program uses screen cues to decide when to dodge and where to move. The author documents changes after missed turns, glare and repeated attempts to move past obstacles.",
+      "Rust 程序从画面判断何时闪避、往哪里走。作者记录了如何根据走错路、眩光和反复卡住的现象修改策略。"
+    ],
+    "links": {
+      "Code": "https://github.com/joojie/wukong-hl-bot",
+      "Policy": "https://github.com/joojie/wukong-hl-bot/blob/197e45de5a0e6edeba0d1003d69226ede22c6727/src/policy.rs",
+      "Vision": "https://github.com/joojie/wukong-hl-bot/blob/197e45de5a0e6edeba0d1003d69226ede22c6727/src/vision.rs",
+      "Iterations": "https://github.com/joojie/wukong-hl-bot/blob/197e45de5a0e6edeba0d1003d69226ede22c6727/README.md",
+      "X": "https://x.com/hackthecycle/status/2138412152100888785"
+    },
+    "note": [
+      "The pinned policy file is 4,944 bytes. Screen processing and input handling live in other modules. The author has yet to report a frozen multi-run benchmark. The reply describes a game, so it supplies no real-robot trials.",
+      "所链接提交的策略文件为 4,944 字节，画面处理与输入控制另计。作者尚未报告冻结版本的多次独立评测。这条回复展示的是游戏中的尝试，没有真机测试。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/joojie/wukong-hl-bot/blob/197e45de5a0e6edeba0d1003d69226ede22c6727/README.md",
+      "why": [
+        "The author calls this heuristic learning and records how feedback from navigation and combat changed the policy.",
+        "作者将该过程称为启发式学习，并记录了移动和战斗反馈如何改变程序。"
+      ]
+    }
+  },
+  {
     "id": "evogym",
     "category": "discovery",
     "name": [
@@ -1382,15 +1460,18 @@
     "links": {
       "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
       "Simulation question": "https://x.com/mike_chong_zh/status/2138392118817444317",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261",
+      "On hardware safeguards": "https://x.com/Trinkle23897/status/2138423369695723567",
+      "Hardware question": "https://x.com/mofamulumulu/status/2138402245448532382",
+      "R1 response": "https://x.com/JiahuiLei1998/status/2138442816787497203"
     },
     "detail": [
-      "Use a publicly available language model. A coding agent can revise the program entirely in simulation. Show which failures led to which edits and disclose all locomotion logic, including SDK calls. State estimation and basic motor control are allowed. No neural network may perform locomotion, even through a vendor API. Keep the same policy on the robot, allowing interface and sensor calibration changes.",
-      "使用公开可用的大模型，可在仿真中完成全部迭代。展示哪一次失败促成了哪一处修改，公开包括 SDK 调用在内的完整运动逻辑。可以用状态估计和基础电机控制，所有层级的运动策略都禁用神经网络。真机运行相同策略，允许必要的硬件接口适配与传感器标定。"
+      "A public coding model may iterate entirely in simulation. Show a failure, the edit it prompted and the measured change. Disclose the full control stack, including SDK and environment calls. State estimation, motor control and PD loops are allowed. A neural walking controller hidden behind an API is ruled out. Use the same policy on hardware, allowing interface changes and sensor calibration.",
+      "可用公开大模型全程在仿真中改程序。展示一次失败、智能体据此做出的修改和改后的实测变化。运动逻辑要逐层公开，包括环境与 SDK 内部。允许状态估计、底层电机控制和 PD，禁用包括原厂接口和硬编码权重在内的神经网络运动策略。真机运行同一策略，可适配接口、标定传感器。"
     ],
     "note": [
-      "Define success before testing. The default target is at least 90% across ten or more consecutive independent hardware trials with randomized starts. Special tasks may specify a different criterion in advance. Publish the code revision, simulator, configuration, evaluation, unassisted hardware video and all trial records including failures.",
-      "先定义成功，再冻结策略。通常要求随机初始条件下连续进行至少 10 次独立真机测试，成功率不低于 90%。特殊任务可事先另定合理标准。需公开代码版本、仿真配置、评测程序、无人工遥控的真机视频，以及包含失败的完整记录。"
+      "Define success before testing and freeze the policy. The default is at least 90% success over ten or more consecutive independent hardware trials with randomized starts. Special tasks can set a suitable criterion in advance. Publish the commit, setup, evaluation code and every trial, including failures. Show the submitted policy running unassisted on hardware. Report the initial transfer rate separately from later revisions.",
+      "先定义成功，再冻结策略。通常需随机初始化，连续做至少 10 次独立真机试验，成功率不低于 90%。特殊任务可事先另定合理标准。公开提交版本、仿真环境、运行配置、评测代码和含失败的全部记录，用视频等证据核对真机确由提交的策略自主控制。首次迁移成功率与真机反馈后的改动分开报告。"
     ],
     "scope": {
       "kind": "benchmark",
@@ -1654,7 +1735,8 @@
       "Scores": "https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/reports/rgb/rgb-test-1798549088498491896/summary.json",
       "X": "https://x.com/zhao_vector/status/2137904726234841173",
       "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/myjepa/README.md",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158578032849206"
     },
     "scope": {
       "kind": "loop",
@@ -1692,7 +1774,8 @@
       "X": "https://x.com/brianmuen/status/2137909978983747622",
       "Correction": "https://x.com/brianmuen/status/2138197753528254863",
       "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
-      "Test results": "https://x.com/brianmuen/status/2137909983962341675"
+      "Test results": "https://x.com/brianmuen/status/2137909983962341675",
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158527415988479"
     },
     "size": "2,265 B",
     "scope": {
@@ -1805,7 +1888,8 @@
       "X": "https://x.com/lonietzzz/status/2137836300619370619",
       "Method": "https://github.com/ziangit/5kb-robot/blob/main/docs/method.md",
       "Scores": "https://github.com/ziangit/5kb-robot/blob/main/targets/results/holdout.txt",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158664582336912"
     },
     "size": "4,948 B",
     "scope": {
@@ -1846,7 +1930,8 @@
       "Trials": "https://github.com/CoreSheep/code-to-jepa-without-nn/blob/main/validation/holdout.jsonl",
       "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
       "Release": "https://x.com/jiufeng0924/status/2137950356445556751",
-      "Trinkle": "https://github.com/CoreSheep/trinkle"
+      "Trinkle": "https://github.com/CoreSheep/trinkle",
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158720219766906"
     },
     "size": "16.47 KiB / 7 tasks",
     "scope": {
@@ -1884,7 +1969,8 @@
       "Project": "https://gaoypeng.github.io/code-solve-jepa/",
       "Code": "https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa",
       "X": "https://x.com/GaoYipeng/status/2137851072702255502",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158776540885297"
     },
     "size": "4,918 B",
     "scope": {
@@ -1926,7 +2012,8 @@
       "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
       "Push test": "https://github.com/xbsheng/heuristic-learning-robustness-audit/tree/243c261874610b4852f094581a49aaf317eeaf3e",
       "Cube update": "https://x.com/JiarenCai/status/2138191007573536931",
-      "Six-face solver": "https://github.com/copula-lab/intact-zero-hl/tree/220c9d79ebeed0d71e7586128f36a83a58465a45/experiments/cube"
+      "Six-face solver": "https://github.com/copula-lab/intact-zero-hl/tree/220c9d79ebeed0d71e7586128f36a83a58465a45/experiments/cube",
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158839744917961"
     },
     "size": "5,081 B",
     "scope": {
@@ -1963,7 +2050,8 @@
     "links": {
       "X": "https://x.com/cheng_zhenglin/status/2137841881212150237",
       "Code status": "https://x.com/cheng_zhenglin/status/2137875146916655169",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041",
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138187604009079286"
     },
     "size": "999 B",
     "scope": {
@@ -2000,7 +2088,8 @@
     "links": {
       "Code": "https://github.com/LinghaoChan/code2jepa/blob/main/code2jepa.py",
       "X": "https://x.com/Evan_THU/status/2137812814526099468",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041",
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138187641367720185"
     },
     "size": "3,517 B",
     "scope": {
@@ -2038,7 +2127,8 @@
       "X": "https://x.com/ZenghaoTang/status/2137949095679443322",
       "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041",
       "Source image": "https://pbs.twimg.com/media/HauFWRlXIAAGQ3F.jpg?name=orig",
-      "Probe": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/docs/comparison.md#cheng-and-the-other-two-additions"
+      "Probe": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/docs/comparison.md#cheng-and-the-other-two-additions",
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138187683872887280"
     },
     "size": "4,868 B",
     "scope": {
@@ -2073,7 +2163,8 @@
       "Demo": "https://cheng-haha.github.io/DemoParty/#play",
       "Policy": "https://github.com/cheng-haha/DemoParty/blob/1d80b1c23427e8443a91773499082eaf0ce0288f/policy.py",
       "Evaluator": "https://github.com/cheng-haha/DemoParty/blob/1d80b1c23427e8443a91773499082eaf0ce0288f/judge.py",
-      "X": "https://x.com/z_code68632/status/2138270706257584404"
+      "X": "https://x.com/z_code68632/status/2138270706257584404",
+      "Randomized trials": "https://x.com/z_code68632/status/2138273722075418943"
     },
     "scope": {
       "kind": "named",
@@ -2404,7 +2495,8 @@
       "X": "https://x.com/WWWWzy3/status/2137816504498590143",
       "Report": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/ARMS.md",
       "Trials": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/results/trials.csv",
-      "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998"
+      "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
+      "Assignment test": "https://x.com/WWWWzy3/status/2137923732312338530"
     },
     "size": "4,430 B",
     "scope": {
@@ -2520,7 +2612,8 @@
       "Policy": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/policy.py",
       "Protocol": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/METHOD.md",
       "Scores": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/evidence/final/trials.jsonl",
-      "History": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/HISTORY.md"
+      "History": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/HISTORY.md",
+      "X": "https://x.com/Yubin_Shi1101/status/2138374959122833577"
     },
     "size": "4,057 B",
     "scope": {
@@ -2629,7 +2722,9 @@
     "links": {
       "X": "https://x.com/Luckystrik59211/status/2137864788151808078",
       "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
-      "Task video": "https://x.com/DavidSunok47/status/2135715950850867289"
+      "Task video": "https://x.com/DavidSunok47/status/2135715950850867289",
+      "Holdout advice": "https://x.com/Trinkle23897/status/2137818220208046514",
+      "Submission rules": "https://x.com/Trinkle23897/status/2138333168549929306"
     },
     "scope": {
       "kind": "named",
@@ -3295,7 +3390,11 @@
         "The project accepts individual vocabulary or grammar edits only when they meet a fixed evaluation protocol.",
         "项目依据固定评测协议决定是否接纳单条词汇或语法改动。"
       ]
-    }
+    },
+    "note": [
+      "Across three revisions, the browser and Node produced identical parse trees for the same 62 inputs. On the 21 public sentence pairs, the number translated correctly rose from 14 to 16. On nine substitution checks, it fell from nine to eight.",
+      "三个版本各有 62 次输入，浏览器和 Node 得到的解析树逐一相同。21 对公开句子的通过数从 14 增至 16，九项替换检查的通过数从九降至八。"
+    ]
   },
   {
     "id": "hl-tabular",
@@ -3450,7 +3549,8 @@
       "Code": "https://github.com/DrErwin/heuristic-jepa-3d/blob/853ad169aab6ade81a75749ee9ff09e9aecff7a8/mj_demo/policy_color_3kb.py",
       "Protocol": "https://github.com/DrErwin/heuristic-jepa-3d/blob/853ad169aab6ade81a75749ee9ff09e9aecff7a8/README.md",
       "Word task": "https://github.com/DrErwin/heuristic-jepa-3d/blob/853ad169aab6ade81a75749ee9ff09e9aecff7a8/mj_demo/policy_mj.py",
-      "Demo": "https://jepa.erwinwu.cc/"
+      "Demo": "https://jepa.erwinwu.cc/",
+      "X": "https://x.com/ErwinWu000/status/2138205387476349192"
     },
     "detail": [
       "The 4,489 B policy passed 99 of 100 clean starts and all 100 disturbed starts. The separate word task uses 23,609 B of code and a 511 B visual model. It also changes the font and vocabulary. The two tests answer different questions.",
@@ -3789,14 +3889,16 @@
     "author": "Huy-Quang Dao",
     "year": 2026,
     "summary": [
-      "A C++ feedback law tracks 18.6 seconds of dance. The authors report two hardware completions and 70 simulation completions.",
-      "C++ 反馈控制器跟踪 18.6 秒舞蹈。作者报告真机完成两次，仿真完成 70 次。"
+      "A Unitree G1 tracks 18.6 seconds of motion with both feet planted. The authors report two hardware completions and 70 in simulation.",
+      "宇树 G1 双脚不挪步，跟踪一段 18.6 秒的舞蹈。作者报告真机完成两次，仿真完成 70 次。"
     ],
     "links": {
       "Code": "https://github.com/Huy-Quang-Dao/codeTrack",
       "Method": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/docs/METHOD.md",
       "Rules": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/include/codetrack/Rules.h",
-      "Tests": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/results/sim_gate_dance1_subject3.csv"
+      "Tests": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/results/sim_gate_dance1_subject3.csv",
+      "X": "https://x.com/QuangHuyDao2203/status/2138238232618054138",
+      "Standing policy": "https://x.com/QuangHuyDao2203/status/2138238512663236780"
     },
     "detail": [
       "Coding agents revised the law and constants after simulation failures. A trained standing policy runs before and after the hardware dance. The published tracker handles the dance itself. The user must supply the motion clip separately.",
@@ -3808,6 +3910,46 @@
       "why": [
         "The controller was revised and the constants searched in simulation, then the feedback law was tested on hardware.",
         "控制器在仿真中改写并搜索常数，随后在真机上测试反馈控制律。"
+      ]
+    }
+  },
+  {
+    "id": "r1",
+    "category": "control",
+    "name": [
+      "Heuristic Mimic · Unitree R1",
+      "Heuristic Mimic · 宇树 R1"
+    ],
+    "author": "Jiahui Lei",
+    "year": 2026,
+    "summary": [
+      "A Unitree R1 follows four dances in simulation. On hardware the team reports 12 completions in 26 attempts. Both attempts at dance 81 failed.",
+      "宇树 R1 在仿真中完成四段舞蹈。团队报告真机 26 次尝试完成 12 次，第 81 号舞蹈两次都失败。"
+    ],
+    "links": {
+      "Code": "https://github.com/JiahuiLei/Heuristic-Mimic",
+      "Hardware trials": "https://jiahuilei.com/blog/heuristic-mimic/",
+      "Controller": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/controller/runtime/runtime.cc",
+      "Simulation": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/simulation/simulate.py",
+      "Report": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/README.md",
+      "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
+      "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
+      "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515"
+    },
+    "detail": [
+      "The input is a stream of target poses plus the robot’s joint and inertial measurements. Every 40 ms the planner can revise its torque plan. Every 4 ms the tracker corrects it using the estimated state. The simulator advances twice between motor commands.",
+      "输入包括目标姿势序列、关节读数和惯性传感器读数。规划器每 40 毫秒有一次机会更新力矩计划，跟踪器每 4 毫秒根据估计状态修正指令。两次指令之间仿真推进两步。"
+    ],
+    "note": [
+      "The author shared this motion tracker under the locomotion challenge. The release includes the controller and simulator. Hardware requires a separate driver. The 12/26 figure covers all reported attempts and gives no separate zero-shot rate for a frozen policy.",
+      "作者在真机运动控制挑战下分享了这项动作跟踪工作。公开版本包含控制器和仿真器，真机还需独立驱动。12/26 是作者汇总的完成次数，无法由此计算冻结策略第一次上机的成功率。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://jiahuilei.com/blog/heuristic-mimic/",
+      "why": [
+        "A coding agent revised the controller after tracking errors and falls in randomized simulations. The deployed code combines state estimation, model predictive control and feedback.",
+        "编程智能体根据随机化仿真中的摔倒和跟踪误差修改程序。执行时由状态估计、模型预测控制和反馈控制共同决定动作。"
       ]
     }
   },
@@ -3842,7 +3984,11 @@
         "The search adjusts a structured controller. Code for walking and recovery and the optimization loop are separate.",
         "搜索调整结构化控制器的参数，项目分别公开了步行、起身和优化流程。"
       ]
-    }
+    },
+    "note": [
+      "Try a flat walk, two ways to get up, two pushes in one walk or a sequence of turns and steps. In simulation, the released evaluator and this browser version agreed on 355 trials. At 1.20 m/s per push, both passed 64 of 64 here. The author reported 48 of 64 at that setting.",
+      "可选平地行走、仰卧起身、俯卧起身、两次受推或全向行走。原版评测器和浏览器在 355 次仿真中的判定一致。把每次推力造成的速度增量设为 1.20 米/秒，两版在本次复测中均为 64/64，作者报告为 48/64。"
+    ]
   },
   {
     "id": "hl3550",
@@ -4441,7 +4587,9 @@
     "links": {
       "Code": "https://github.com/CharlieDreemur/robot-billiards/blob/4f9029bc8cb26961badef278b7043b048379390b/solution.py",
       "Controller": "https://github.com/CharlieDreemur/robot-billiards/blob/4f9029bc8cb26961badef278b7043b048379390b/env/run.py",
-      "Project": "https://github.com/CharlieDreemur/robot-billiards"
+      "Project": "https://github.com/CharlieDreemur/robot-billiards",
+      "X": "https://x.com/CharlieDreemur/status/2138344949666173245",
+      "Author’s simulator": "https://cuelab-robotics.github.io/"
     },
     "detail": [
       "The 4,494-byte function returns a cue-ball target from a 1,000 × 500 RGB frame. A separate controller drives the Panda arm in MuJoCo. The project reports 198, 198 and 197 successes on three sets of 200 layouts. Ball positions vary while the table, camera and physics stay fixed.",
@@ -4717,7 +4865,11 @@
         "作者明确关联启发式学习挑战。15,904 字节包含拟合出的决策树。"
       ]
     },
-    "size": "15,904 B"
+    "size": "15,904 B",
+    "note": [
+      "Both versions run on the image you choose. The browser reproduced the native output on ten examples per version, including errors. This checks the port. Only comparison with annotated cells measures accuracy.",
+      "选择一张图即可运行两个版本。每版各十个样例的浏览器输出和原生程序一致，也包括原程序的错误。要衡量识别准确率，还要和人工标注的单元格比。"
+    ]
   },
   {
     "id": "hl-code",

@@ -1,6 +1,7 @@
 // Generator yields follow actual operations in the rollout. CPython observes
 // entries and visits in the source controller during one synchronous step.
 import {createRun,unpack} from './run.js';
+import {motionLines,motionSource,explainMotion} from './guide.js';
 const source='https://github.com/ForthgoerGa/AgenDexGrasp/blob/d0ca3214d900e2d0169bf88c6ff218debdd81a1c/experiments/cross_embodiment/cloud_grasp/policy.py#L733-L777';
 const lines=[
   'points = world_object(local, R, pos)',
@@ -59,13 +60,14 @@ async function visuals(readBytes){
   return shapes;
 }
 
-export async function load({zh=false,signal,io,seed}={}){
+export async function load({zh=false,signal,io,seed,options}={}){
+  const kind=['belt','bowl'].includes(options?.graspScene)?options.graspScene:null;
   const readBytes=io?.readBytes??(async name=>{
     const res=await fetch(new URL(name,import.meta.url),{signal});
     if(!res.ok)throw Error(name+' · HTTP '+res.status);
     return new Uint8Array(await res.arrayBuffer());
   });
-  const [run,shapes]=await Promise.all([createRun({readBytes,io,seed,zh}),visuals(readBytes)]);
+  const [run,shapes]=await Promise.all([createRun({readBytes,io,seed,zh,kind}),visuals(readBytes)]);
   const {mj,meta}=run;
   const t=(en,cn)=>zh?cn:en;
   function readout(){
@@ -76,15 +78,17 @@ export async function load({zh=false,signal,io,seed}={}){
     const status=run.verdict===null?t('Best','最长连续'):run.verdict?t('Pass','通过'):t('Miss','未通过');
     return [[t('Lift','举升'),mm.toFixed(1)+' mm'],[status,run.best+' / '+meta.threshold_samples]];
   }
-  const visual={shapes,target:meta.target,palm:meta.first,local:run.local,environment:run.environment,zh};
+  const visual={shapes,target:meta.target,palm:meta.first,local:run.local,environment:run.environment,decks:run.decks,kind,zh};
   return {
     mj,get model(){return run.model},get data(){return run.data},
-    dt:1/meta.rate,lines,raw:run.original,guide:describe(zh),source,language:'Python · shared',visual,
+    dt:1/meta.rate,lines:kind?motionLines:lines,raw:run.original,
+    guide:kind?explainMotion(kind,t):describe(zh),source:kind?motionSource:source,
+    language:kind?'Python · candidate4':'Python · shared',visual,
     camera:{scene:'agendex'},tick:run.tick,reset:run.reset,readout,
-    time:()=>Math.max(0,run.data.time-2).toFixed(3)+' s',
-    // The checkpoint is an actual invocation of adapt(), never a saved state.
-    checkpoint:()=>run.control?.lines.includes(763),
-    detail:()=>({grasp:{index:run.index,t:run.cloudTick,cloudPose:run.cloudPose,count:run.frame?.count??0,best:run.best,control:run.control}}),
-    get frame(){return run.frame},cloud:run.cloud,result:run.result,dispose:run.dispose
+    time:()=>Math.max(0,run.data.time-(kind?0:2)).toFixed(3)+' s',
+    // Each stop comes from the interpreter while executing the live controller.
+    checkpoint:()=>kind?!!run.control?.stop:run.control?.lines.includes(763),
+    detail:()=>({grasp:{index:run.index,t:run.cloudTick,cloudPose:run.cloudPose,count:run.frame?.count??0,best:run.best,control:run.control,...run.motion}}),
+    get frame(){return run.frame},get scan(){return run.scan},cloud:run.cloud,result:run.result,dispose:run.dispose
   };
 }

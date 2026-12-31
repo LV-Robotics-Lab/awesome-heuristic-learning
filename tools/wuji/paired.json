@@ -1,0 +1,633 @@
+{
+  "native": {
+    "commit": "45ec5ddd429d387a174d81a9b6acdc2f13886058",
+    "python": "3.12.15",
+    "mujoco": "3.15.0",
+    "numpy": "2.2.6",
+    "architecture": "arm64",
+    "published_sha256": "78154818e87246ad4a7bac0374a3a94e94abb126f93cbfa044f727fb418d7284"
+  },
+  "chrome": "159.0.8154.113",
+  "results": [
+    {
+      "name": "lite",
+      "mode": "standard",
+      "episodes": 256,
+      "steps": 768000,
+      "numeric_checks": 5376,
+      "published_checks": 6400,
+      "exact_native_published": 6400,
+      "max_chrome_native_error": 1.1368683772161603e-13,
+      "chrome_sha256": {
+        "states": "50985b055509a49f16cf75d67dc8642feba765130c046572f3fae76f0878e732",
+        "contacts": "c8c6563c9a327de85e333800db7f956610d17495836394bf834fc746d44b7921",
+        "controls": "7b68e8cfe01d0fcfd56234e34a9a9acd62c395fb6c0061607a382f35f3e48113"
+      },
+      "native_sha256": {
+        "states": "50985b055509a49f16cf75d67dc8642feba765130c046572f3fae76f0878e732",
+        "contacts": "c8c6563c9a327de85e333800db7f956610d17495836394bf834fc746d44b7921",
+        "controls": "7b68e8cfe01d0fcfd56234e34a9a9acd62c395fb6c0061607a382f35f3e48113"
+      },
+      "different_step_digests": {
+        "states": [],
+        "contacts": []
+      },
+      "published": {
+        "continuous": 245,
+        "strict": 0
+      },
+      "native": {
+        "continuous": 245,
+        "strict": 0
+      },
+      "chrome": {
+        "continuous": 245,
+        "strict": 0
+      },
+      "changed_vs_published": {
+        "success": [],
+        "strict": [],
+        "metrics": []
+      },
+      "selected": [
+        {
+          "number": 1,
+          "seed": 36827279402726,
+          "turns": 2.739710381419725,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-4-1-3-6-4",
+          "failures": ""
+        },
+        {
+          "number": 3,
+          "seed": 55198012870139,
+          "turns": 2.255079456107386,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-2-1-5-6-2-1-5",
+          "failures": ""
+        },
+        {
+          "number": 4,
+          "seed": 48971354072399,
+          "turns": 2.1690580681965774,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-4-1-3-2-3",
+          "failures": ""
+        },
+        {
+          "number": 19,
+          "seed": 41725660553863,
+          "turns": 2.338167534086285,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-4-1-3-6",
+          "failures": ""
+        },
+        {
+          "number": 22,
+          "seed": 64613031588472,
+          "turns": 2.482679827924164,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-5-4-2-3-5",
+          "failures": ""
+        },
+        {
+          "number": 55,
+          "seed": 68325307983991,
+          "turns": 2.465610904492542,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-5-3-2-4",
+          "failures": ""
+        }
+      ]
+    },
+    {
+      "name": "lite",
+      "mode": "stress",
+      "episodes": 256,
+      "steps": 768000,
+      "numeric_checks": 5376,
+      "published_checks": 6400,
+      "exact_native_published": 6400,
+      "max_chrome_native_error": 1.4210854715202004e-14,
+      "chrome_sha256": {
+        "states": "131c74bba5733b4ddc673a2a8da328fae7f5dfb6a18e012c8e72bc05f4fdd843",
+        "contacts": "140203ad3ef962db778a0005d29d4618f80673eff345cb9998a913f9038010a6",
+        "controls": "7b68e8cfe01d0fcfd56234e34a9a9acd62c395fb6c0061607a382f35f3e48113"
+      },
+      "native_sha256": {
+        "states": "131c74bba5733b4ddc673a2a8da328fae7f5dfb6a18e012c8e72bc05f4fdd843",
+        "contacts": "140203ad3ef962db778a0005d29d4618f80673eff345cb9998a913f9038010a6",
+        "controls": "7b68e8cfe01d0fcfd56234e34a9a9acd62c395fb6c0061607a382f35f3e48113"
+      },
+      "different_step_digests": {
+        "states": [],
+        "contacts": []
+      },
+      "published": {
+        "continuous": 249,
+        "strict": 0
+      },
+      "native": {
+        "continuous": 249,
+        "strict": 0
+      },
+      "chrome": {
+        "continuous": 249,
+        "strict": 0
+      },
+      "changed_vs_published": {
+        "success": [],
+        "strict": [],
+        "metrics": []
+      },
+      "selected": [
+        {
+          "number": 1,
+          "seed": 36827279402726,
+          "turns": 2.746803140048928,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-4-1-3-6-4",
+          "failures": ""
+        },
+        {
+          "number": 3,
+          "seed": 55198012870139,
+          "turns": 2.5752879915083486,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-4-1-3-6-4",
+          "failures": ""
+        },
+        {
+          "number": 4,
+          "seed": 48971354072399,
+          "turns": 1.1941997025306286,
+          "continuous": 0,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6",
+          "failures": "escaped|lost_contact|short|interrupted"
+        },
+        {
+          "number": 19,
+          "seed": 41725660553863,
+          "turns": 2.3953790383077607,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-4-1-3-6",
+          "failures": ""
+        },
+        {
+          "number": 22,
+          "seed": 64613031588472,
+          "turns": 2.074958496620049,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-3-5-4-2-3-2-3",
+          "failures": ""
+        },
+        {
+          "number": 55,
+          "seed": 68325307983991,
+          "turns": 2.6246285772486124,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-6-4-1-3-6-4-1-3-6-4",
+          "failures": ""
+        }
+      ]
+    },
+    {
+      "name": "paced",
+      "mode": "standard",
+      "episodes": 256,
+      "steps": 768000,
+      "numeric_checks": 5376,
+      "published_checks": 6400,
+      "exact_native_published": 6400,
+      "max_chrome_native_error": 1.1663114918292194e-11,
+      "chrome_sha256": {
+        "states": "7ac54532a903d3e8c548450dcb2ba566786526d112e00154d5a0ae6b32156da7",
+        "contacts": "8365264e9b013e61f2cb81b9daa8b3a6b2e76f020f40f473884c6d758078bdd1",
+        "controls": "8165c0a29434fcc1d5de2dd4c790a2f713dec694acf63e609da6de2f6d08a2c7"
+      },
+      "native_sha256": {
+        "states": "0c39a08dd533230c3533ce3a6d203a47cdc1eb3914a79ecf7a442bce8c65f447",
+        "contacts": "9ab0c521bb877825442f68dd9e401b6a3be3c9fdf8acf740cdd7b1a8975035ed",
+        "controls": "8165c0a29434fcc1d5de2dd4c790a2f713dec694acf63e609da6de2f6d08a2c7"
+      },
+      "different_step_digests": {
+        "states": [
+          93
+        ],
+        "contacts": [
+          93
+        ]
+      },
+      "published": {
+        "continuous": 244,
+        "strict": 230
+      },
+      "native": {
+        "continuous": 244,
+        "strict": 230
+      },
+      "chrome": {
+        "continuous": 244,
+        "strict": 230
+      },
+      "changed_vs_published": {
+        "success": [],
+        "strict": [],
+        "metrics": []
+      },
+      "selected": [
+        {
+          "number": 1,
+          "seed": 36827279402726,
+          "turns": 2.22735571476346,
+          "continuous": 1,
+          "strict": 1,
+          "ordered_holds": 9,
+          "sequence": "1-3-6-4-1-3-6-4-1-3",
+          "failures": ""
+        },
+        {
+          "number": 3,
+          "seed": 55198012870139,
+          "turns": 2.1945630374791905,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 8,
+          "sequence": "1-3-6-4-1-3-6-4-1-3",
+          "failures": ""
+        },
+        {
+          "number": 4,
+          "seed": 48971354072399,
+          "turns": 2.216227638185603,
+          "continuous": 1,
+          "strict": 1,
+          "ordered_holds": 9,
+          "sequence": "1-3-6-4-1-3-6-4-1-3",
+          "failures": ""
+        },
+        {
+          "number": 19,
+          "seed": 41725660553863,
+          "turns": 2.2424024777481524,
+          "continuous": 1,
+          "strict": 1,
+          "ordered_holds": 9,
+          "sequence": "1-3-6-4-1-3-6-4-1-3",
+          "failures": ""
+        },
+        {
+          "number": 22,
+          "seed": 64613031588472,
+          "turns": 2.225314982826215,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 8,
+          "sequence": "1-3-6-4-1-3-6-4-1-3",
+          "failures": ""
+        },
+        {
+          "number": 55,
+          "seed": 68325307983991,
+          "turns": 1.9730733187736689,
+          "continuous": 0,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-1-3-6-4-1-3-6-4-1",
+          "failures": "short"
+        }
+      ]
+    },
+    {
+      "name": "paced",
+      "mode": "stress",
+      "episodes": 256,
+      "steps": 768000,
+      "numeric_checks": 5376,
+      "published_checks": 6400,
+      "exact_native_published": 6400,
+      "max_chrome_native_error": 6.377121053446899e-13,
+      "chrome_sha256": {
+        "states": "61cff54a7b09166ecef14883ab8cecf91b13f21026f88c1c44ff06ff8f92ded0",
+        "contacts": "63d17891c343c52708b0ebe617402a1d5c54e0c5cae8e561c4f89bed946bbed2",
+        "controls": "8165c0a29434fcc1d5de2dd4c790a2f713dec694acf63e609da6de2f6d08a2c7"
+      },
+      "native_sha256": {
+        "states": "b19db342afbd2bb146ca4d53f21431c4778b050caadc877d38df3426e0cc9d94",
+        "contacts": "63d17891c343c52708b0ebe617402a1d5c54e0c5cae8e561c4f89bed946bbed2",
+        "controls": "8165c0a29434fcc1d5de2dd4c790a2f713dec694acf63e609da6de2f6d08a2c7"
+      },
+      "different_step_digests": {
+        "states": [
+          198
+        ],
+        "contacts": []
+      },
+      "published": {
+        "continuous": 214,
+        "strict": 185
+      },
+      "native": {
+        "continuous": 214,
+        "strict": 185
+      },
+      "chrome": {
+        "continuous": 214,
+        "strict": 185
+      },
+      "changed_vs_published": {
+        "success": [],
+        "strict": [],
+        "metrics": []
+      },
+      "selected": [
+        {
+          "number": 1,
+          "seed": 36827279402726,
+          "turns": 1.9782103085510394,
+          "continuous": 0,
+          "strict": 0,
+          "ordered_holds": 8,
+          "sequence": "1-3-6-4-1-3-6-4-1",
+          "failures": "short"
+        },
+        {
+          "number": 3,
+          "seed": 55198012870139,
+          "turns": 1.989225855825429,
+          "continuous": 0,
+          "strict": 0,
+          "ordered_holds": 8,
+          "sequence": "1-3-6-4-1-3-6-4-1",
+          "failures": "short"
+        },
+        {
+          "number": 4,
+          "seed": 48971354072399,
+          "turns": 1.9650045185264724,
+          "continuous": 0,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-3-1-3-6-4-1-3-6-4-1",
+          "failures": "short"
+        },
+        {
+          "number": 19,
+          "seed": 41725660553863,
+          "turns": 2.231697560792219,
+          "continuous": 1,
+          "strict": 0,
+          "ordered_holds": 8,
+          "sequence": "1-3-6-4-1-3-6-4-1-3",
+          "failures": ""
+        },
+        {
+          "number": 22,
+          "seed": 64613031588472,
+          "turns": 2.201601340652841,
+          "continuous": 1,
+          "strict": 1,
+          "ordered_holds": 9,
+          "sequence": "1-3-6-4-1-3-6-4-1-3",
+          "failures": ""
+        },
+        {
+          "number": 55,
+          "seed": 68325307983991,
+          "turns": 9.908053360287036,
+          "continuous": 0,
+          "strict": 0,
+          "ordered_holds": 0,
+          "sequence": "1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4-6-3-1-4",
+          "failures": "escaped|lost_contact"
+        }
+      ]
+    }
+  ],
+  "changes": {
+    "Lite": {
+      "passBoth": 239,
+      "failBoth": 1,
+      "onlyStandard": [
+        4,
+        31,
+        62,
+        75,
+        179,
+        186
+      ],
+      "onlyDouble": [
+        26,
+        53,
+        81,
+        84,
+        96,
+        130,
+        164,
+        214,
+        219,
+        248
+      ]
+    },
+    "Paced": {
+      "passBoth": 209,
+      "failBoth": 7,
+      "onlyStandard": [
+        1,
+        3,
+        4,
+        8,
+        16,
+        17,
+        29,
+        51,
+        60,
+        65,
+        83,
+        88,
+        96,
+        107,
+        117,
+        121,
+        130,
+        131,
+        137,
+        142,
+        143,
+        149,
+        159,
+        169,
+        179,
+        203,
+        205,
+        206,
+        209,
+        212,
+        214,
+        217,
+        233,
+        237,
+        240
+      ],
+      "onlyDouble": [
+        85,
+        109,
+        170,
+        218,
+        248
+      ]
+    },
+    "Paced strict": {
+      "passBoth": 171,
+      "failBoth": 12,
+      "onlyStandard": [
+        1,
+        4,
+        8,
+        16,
+        17,
+        19,
+        27,
+        28,
+        29,
+        38,
+        40,
+        43,
+        45,
+        51,
+        60,
+        65,
+        83,
+        84,
+        88,
+        97,
+        98,
+        107,
+        110,
+        117,
+        130,
+        131,
+        135,
+        137,
+        139,
+        142,
+        143,
+        149,
+        153,
+        154,
+        159,
+        161,
+        165,
+        169,
+        173,
+        176,
+        179,
+        192,
+        203,
+        204,
+        205,
+        206,
+        208,
+        209,
+        212,
+        214,
+        217,
+        233,
+        236,
+        237,
+        239,
+        240,
+        245,
+        247,
+        255
+      ],
+      "onlyDouble": [
+        22,
+        64,
+        85,
+        109,
+        138,
+        144,
+        170,
+        190,
+        207,
+        211,
+        218,
+        228,
+        248,
+        253
+      ]
+    }
+  },
+  "table_sha256": "7b75d49553c75c423d5f7c35ba421a4b659fc20be5322690b6520326d89f1ac4",
+  "trajectory_differences": [
+    {
+      "program": "paced",
+      "seed": 56559594080738,
+      "mode": "standard",
+      "pair": 93,
+      "state": {
+        "steps": 85,
+        "first": 2916
+      },
+      "contact": {
+        "steps": 83,
+        "first": 2918
+      },
+      "max_joint_rad": 2.885416905407112e-10,
+      "max_die_position_mm": 5.322484571308535e-09,
+      "max_quaternion_component": 1.577182273670985e-10,
+      "max_joint_rad_s": 1.1985769939049096e-08,
+      "max_linear_m_s": 8.51651973184017e-10,
+      "max_angular_rad_s": 6.640172983121348e-08,
+      "changed_masks": 0,
+      "max_penetration_mm": 1.7940917170942636e-09
+    },
+    {
+      "program": "paced",
+      "seed": 62174196440716,
+      "mode": "stress",
+      "pair": 198,
+      "state": {
+        "steps": 4,
+        "first": 747
+      },
+      "contact": {
+        "steps": 0,
+        "first": null
+      },
+      "max_joint_rad": 0.0,
+      "max_die_position_mm": 0.0,
+      "max_quaternion_component": 0.0,
+      "max_joint_rad_s": 5.551115123125783e-17,
+      "max_linear_m_s": 0.0,
+      "max_angular_rad_s": 0.0,
+      "changed_masks": 0,
+      "max_penetration_mm": 0.0
+    }
+  ]
+}

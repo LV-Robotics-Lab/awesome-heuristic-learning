@@ -24,6 +24,14 @@ GROUPS = {
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
+    'R1 response':'R1 作者回应','Follow-up':'后续讨论','Assignment test':'分配测试',
+    'Noise comparison':'噪声对比','Independent analysis':'独立分析','Challenge reply':'挑战回帖',
+    'Pen diameter':'笔的直径','Author’s simulator':'作者模拟器','Analysis post':'分析原帖',
+    'Standing policy':'站立策略','Hardware question':'真机提问','Randomized trials':'随机试验',
+    'Both versions':'两个版本','On hardware safeguards':'真机保护措施','Hardware trials':'真机试验',
+    'Submission rules':'投稿要求','Holdout advice':'留出测试','Offline check':'离线核对',
+    'Teacher vs program':'模型与程序的胜率','Weng’s citation':'翁家翌提及','Simulation':'仿真',
+    'Ring trials':'套环试验','Overview':'概览',
     'Head model':'头部代码','Views':'八视图','Experiment':'实验',
     'Feature walkthrough': '特征解读',
     'One bit': '改一位',
@@ -69,7 +77,7 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-RUNNABLE = {'jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 # Alternate programs share an existing simulation and its tab.
 VARIANTS = {
     'revo91': {'demo': 'ball', 'query': 'ballPolicy=91'},
@@ -136,6 +144,8 @@ def bullet(e, site, lang):
         refs.append(link(('286 B hammer','286 B 挥锤')[lang],SITE+('?lang=zh&' if lang else '?')+'task=hammer&revision=pulse#kori-adroit'))
     if key=='kori-five':
         refs.append(link(('Compare paired starts','对照实验')[lang],SITE+'experiments/'+('?lang=zh' if lang else '')+'#act'))
+    if key=='flight-lab' and 'Playground' in links:
+        refs.append(link(('Author’s simulator','作者模拟器')[lang],links.pop('Playground')))
     if key=='go':
         refs.append(link(('Play 6.3','对弈 6.3')[lang],site+'#go63'))
         refs.append(link(('6.2 self-play','6.2 自弈')[lang],site+'#go'))

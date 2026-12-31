@@ -17,11 +17,12 @@ export async function load({zh=false,signal,options={}}={}){
   const {raw,path}=info.sources[name];
   const source=repo+path;
   const pinky=name==='pinky',paced=name==='paced',balls=pinky||name==='clock';
+  const wide=!balls&&options.wide===true;
   const kind=balls?'balls':'dice',width=balls?4:6,zero=balls?76:58;
   const [packed,schedule]=Array.from(raw.matchAll(/b"([^"]+)"/g),match=>match[1]);
   if(packed.length!==20*width||paced&&schedule?.length!==33)throw Error('Invalid Wuji program');
   const [api,bytes,inputs]=await Promise.all([
-    solver(signal,options.accelerate),scene(kind,signal),draws(kind,signal)
+    solver(signal,options.accelerate),scene(kind,signal),draws(wide?'stress':kind,signal)
   ]);
   signal?.throwIfAborted();
   api.arm64_dot();
@@ -36,11 +37,15 @@ export async function load({zh=false,signal,options={}}={}){
     const sub=balls?1:10,total=balls?30000:3000;
     const {lines,guide}=describe(name,t,packed,schedule);
     const common=lines.length-6;
-    let tickNo,phase,pose,monitor,sensor,last,early,seed,contact,result;
+    let tickNo,phase,pose,monitor,sensor,last,early,seed,contact,result,drop;
     function reset(next){
-      seed=Number(next??seed??options.seed??(balls?demoSeed:0));
+      seed=Number(next??seed??options.seed??(balls?demoSeed:wide?inputs.seeds[0]:0));
       const row=inputs.at(seed);
       release(mj,api,kind,row);
+      if(!balls){
+        const [x,y,z,c,,,s]=data.qpos.subarray(20);
+        drop={wide,mm:[(x+.1)*1000,y*1000,(z-.06)*1000],yaw:Math.atan2(s,c)*360/Math.PI};
+      }
       monitor=balls?orbit(data.qpos):tumble(data.qpos);
       sensor=pinky?encoder(row):null;
       sensor?.save(0,data.qpos);
@@ -131,12 +136,13 @@ export async function load({zh=false,signal,options={}}={}){
       const detail=balls?(pinky?[t('Early / reads','提前 / 读数'),early+' / '+(last?.reads??0)]:
         [t('Max gap','最长脱手'),monitor.gapMS+' ms']):
         (paced?[t('Holds','停顿'),monitor.labels().ordered_holds+' / 9']:[t('Changes','翻面'),String(monitor.changes)]);
-      const status=result?[t('Result','结果'),passed()?t('Pass','通过'):t('Fail','失败')]:
-        balls?[t('Pose','手势'),pose??'—']:[t('Face','顶面'),monitor.top||'—'];
+      const verdict=x=>x?t('Pass','通过'):t('Fail','失败');
+      const status=result?(paced?[t('Roll / strict','连续 / 严格'),verdict(result.success)+' / '+verdict(result.strict)]:
+        [t('Result','结果'),verdict(passed())]):balls?[t('Pose','手势'),pose??'—']:[t('Face','顶面'),monitor.top||'—'];
       return [turns,detail,status];
     }
     function detail(){
-      return {language:'Python',wuji:name,wujiSeed:seed,pose,reading:last,early,
+      return {language:'Python',wuji:name,wujiSeed:seed,drop,pose,reading:last,early,
         faces:balls?null:monitor.faces,holds:balls?null:monitor.labels().holds_ms,
         result};
     }

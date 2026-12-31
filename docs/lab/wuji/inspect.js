@@ -76,6 +76,11 @@ export function inspectWuji(source,body,task,t){
     }
     update(current,pose==null?'—':t('Pose ','手势 ')+pose);
     let info=t('Seed ','种子 ')+(state.wujiSeed??task.wujiSeed);
+    if(state.drop){
+      const {wide,mm,yaw}=state.drop;
+      info+=' · '+(wide?'2×':'1×')+' · Δxyz ['+mm.map(x=>x.toFixed(3)).join(', ')+'] mm · '+
+        t('yaw ','偏航 ')+yaw.toFixed(3)+'°';
+    }
     if(state.reading){
       const r=state.reading;
       info+=' · '+(r.tick*.002).toFixed(3)+' s · '+t('delay ','延迟 ')+2*r.delay+' ms · '+

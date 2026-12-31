@@ -1,0 +1,144 @@
+"""Pack the MIT release and Unitree's BSD model for the G1 browser reproduction."""
+import argparse
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+import mujoco as mj
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+DEST = HERE.parents[1] / "docs/lab/g1recover"
+PINS = json.loads((HERE / "pins.json").read_text())
+PYFILES = ["g1_hl/" + f + ".py" for f in (
+    "g1_fall_recovery_walk", "standup_chains", "policy", "g1_standalone",
+    "lv3_graceful_policy", "eval_lv3", "lv3_terrain", "paths",
+)]
+PARAMS = ["g1_hl/params/best_" + f + ".json" for f in (
+    "prone_standup", "link1_hk", "link2_stand", "lv1_walk", "lv3_graceful",
+)]
+TESTS = ["tests/test_controllers.py"]
+SCENE = "scene_29dof.xml"
+BOT = "g1_29dof.xml"
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def read(root, unitree, *, audit=True):
+    robot = unitree / "unitree_robots/g1"
+    parts = ET.parse(robot / BOT).findall("asset/mesh")
+    names = [part.attrib["file"] for part in parts]
+    models = {name: (robot / "meshes" / name).read_bytes() for name in names}
+    code = {k: (root / k).read_bytes() for k in PYFILES + PARAMS + TESTS}
+    xml = {k: (robot / k).read_bytes() for k in [SCENE, BOT]}
+    files = {**code, **xml, **models, "LICENSE": (root / "LICENSE").read_bytes(),
+             "UNITREE-LICENSE": (unitree / "LICENSE").read_bytes()}
+    hashes = {k: sha(data) for k, data in files.items()}
+    if audit and hashes != PINS["sha256"]:
+        raise ValueError("Pin mismatch " + ", ".join(
+            k for k, h in hashes.items() if PINS["sha256"].get(k) != h
+        ))
+    return code, xml, models, hashes
+
+
+def mesh(data):
+    # MuJoCo only uses the vertex triples, in triangle order. Preserve each
+    # bit (including signed zero), winding and duplicate records. Face normals
+    # and STL attributes are ignored by its importer. Confirm this below.
+    record = np.dtype([("normal", "V12"), ("tri", "V12", (3,)), ("attr", "u2")])
+    raw = np.frombuffer(data, dtype=record, offset=84)
+    assert len(raw) == int.from_bytes(data[80:84], "little")
+    unique, faces = np.unique(raw["tri"].reshape(-1), return_inverse=True)
+    assert len(unique) < 65536
+    r = np.zeros_like(raw)
+    r["tri"] = unique[faces].reshape(-1, 3)
+    assert np.array_equal(r["tri"], raw["tri"])
+    # Differential coding over the flattened index stream. In particular
+    # the second and third vertex often lie near the previous one.
+    delta = np.diff(faces.astype("i4"), prepend=0).astype("<u2")
+    block = unique.tobytes() + delta.tobytes()
+    return len(unique), len(raw), block, data[:84] + r.tobytes()
+
+
+def identical(a, b):
+    fields = []
+    for k in dir(a):
+        if k.startswith("_") or k in ("paths", "mesh_pathadr", "buffer"):
+            continue
+        x, y = getattr(a, k), getattr(b, k)
+        if isinstance(x, np.ndarray):
+            assert x.shape == y.shape and x.dtype == y.dtype and x.tobytes() == y.tobytes(), k
+            fields.append(k)
+    print("Matched native numeric model arrays", len(fields))
+    assert len(fields) > 100
+
+
+def build(root, unitree, write):
+    assert mj.__version__ == "4.2.0"
+    code, xml, meshes, _ = read(root, unitree)
+    f = io.BytesIO()
+    parts, check = [], {}
+    for name, data in meshes.items():
+        pts, tri, block, reconstructed = mesh(data)
+        parts.append([name, pts, tri])
+        f.write(block)
+        check["meshes/" + name] = reconstructed
+    src = mj.MjModel.from_xml_path(str(unitree / "unitree_robots/g1" / SCENE))
+    assert (src.nq, src.nv, src.nu, src.nmesh, src.nbody, src.ngeom, src.opt.timestep) == (36,35,29,36,31,74,.002)
+    same = mj.MjModel.from_xml_string(xml[SCENE].decode(), {BOT: xml[BOT], **check})
+    identical(src, same)
+
+    # The C++ unordered-map traversal used to enumerate collision polygons
+    # can differ between host and WebAssembly. Preserve the host's enumeration
+    # of the very same polygons, without rounding any point or normal.
+    for field in ("mesh_polyvertnum", "mesh_polyvert", "mesh_polymap"):
+        a = getattr(src, field)
+        assert a.min() >= 0 and a.max() < 65536
+        f.write(a.astype("<u2").tobytes())
+    digest = sha(b"".join(getattr(src, name).tobytes() for name in (
+        "mesh_polyvert", "mesh_polyvertadr", "mesh_polyvertnum", "mesh_polynormal", "mesh_polymap"
+    )))
+    model = f.getvalue()
+    # Only PCG64 states at seeding are saved. No states of the robot.
+    seeds = {}
+    for seed in (7777, 4240, 4260, 4280, 4300, 4320):
+        init = np.random.default_rng(seed).bit_generator.state
+        assert init["bit_generator"] == "PCG64"
+        seeds[seed] = [str(init["state"][k]) for k in ("state", "inc")]
+    meta = dict(policy=PINS["policy"], robot=PINS["robot"], parts=parts,
+                digest=sha(model), convex=digest, seeds=seeds)
+    original = {k: v.decode() for k, v in {**code, **xml}.items()}
+    doc = "// Generated by tools/g1recover/prepare.py. Verbatim source text.\n"
+    doc += "export const info=" + json.dumps(meta, separators=(",", ":")) + ";\n"
+    doc += "export const source=" + json.dumps(original, indent=2, ensure_ascii=False) + ";\n"
+    files = {
+        "model.bin": gzip.compress(model, compresslevel=8, mtime=0),
+        "original.js": doc.encode(),
+        "LICENSE.txt": (root / "LICENSE").read_bytes(),
+        "UNITREE-LICENSE.txt": (unitree / "LICENSE").read_bytes(),
+    }
+    if write:
+        DEST.mkdir(parents=True, exist_ok=True)
+    for filename, data in files.items():
+        dest = DEST / filename
+        if write:
+            dest.write_bytes(data)
+        if filename.endswith(".bin"):
+            assert gzip.decompress(dest.read_bytes()) == model
+        else:
+            assert dest.read_bytes() == data
+        print(filename, dest.stat().st_size, "bytes")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkout", type=Path)
+    parser.add_argument("unitree", type=Path)
+    parser.add_argument("--write", action="store_true")
+    a = parser.parse_args()
+    build(a.checkout.resolve(), a.unitree.resolve(), a.write)

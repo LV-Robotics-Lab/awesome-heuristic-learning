@@ -114,6 +114,20 @@ def random_draws(root):
         dice.append([seed, *a[:3], np.cos(drop.yaw/2), np.sin(drop.yaw/2)])
     yield 'dice', np.asarray(dice, dtype='<f8')
 
+    # Only the second test cohort has both programs on the same 256 seeds.
+    # Store the original sin and cos. Doubling a rounded quaternion in JS can
+    # shift the reset by one ulp and alter later collisions.
+    stress = []
+    paired = seeds[257:]
+    for program in ('lite', 'paced'):
+        assert [int(r['seed']) for r in verify.trials(program, 'paced', 'stress')] == paired
+    for i, seed in enumerate(paired, 257):
+        drop = dice_draw(seed, wide=True)
+        offsets = 2 * np.asarray(dice[i][1:4])
+        assert np.array_equal(START + offsets * .003, drop.pos)
+        stress.append([seed, *offsets, np.cos(drop.yaw / 2), np.sin(drop.yaw / 2)])
+    yield 'stress', np.asarray(stress, dtype='<f8')
+
 
 def export(root, write):
     from baoding import scene
@@ -151,7 +165,8 @@ def export(root, write):
         info['sources'][name] = dict(path=path, raw=raw.decode('ascii'))
     seeds = {}
     for name, values in random_draws(root):
-        seeds[name] = list(map(int, values[:, 0]))
+        if name != 'stress':
+            seeds[name] = list(map(int, values[:, 0]))
         data = values.tobytes()
         save(name+'-draws.bin', compress(data))
         info['draws'][name] = dict(shape=values.shape, digest=sha256(data).hexdigest())

@@ -18,3 +18,21 @@
 @container stage (max-width:350px){
   .stage-head:has(~ .grasp-jump) .seed span{display:none}
 }
+.ag-sensing{position:absolute;top:12px;left:15px;pointer-events:none;display:grid;gap:2px;font-size:12px;line-height:1.25;padding:6px 9px;background:#141917e8;border:1px solid #41524e;border-radius:8px;color:#c6d7d5}
+.ag-sensing b{font:12px/1.25 var(--mono);font-variant-numeric:tabular-nums;color:#9de5d3}
+.stage-head:has(.ag-scene){gap:10px;padding-inline:16px}
+.stage-head .ag-scene{font-size:13px;padding:0 5px;height:29px}
+@container stage (max-width:460px){
+  .stage-head:has(.ag-scene){padding-inline:10px;gap:7px}
+  .stage-head:has(.ag-scene) strong{display:none}
+  .ag-sensing{top:9px;left:10px;font-size:11px;padding:5px 6px}
+  .ag-sensing b{font-size:11px}
+  .stage-head .ag-scene{font-size:12px;height:27px}
+}
+@container stage (max-width:360px){
+  .stage-head:has(.ag-scene) .seed span{display:none}
+  .ag-views{right:7px}
+  .ag-views button{padding-inline:6px}
+  .ag-sensing{left:7px}
+  .stage:has(.ag-scene) .grasp-jump{left:105px}
+}

@@ -48,6 +48,8 @@ export function describe(name,t,packed,schedule){
       'Each pose lasts five 20 ms commands. A full cycle takes 600 ms. Missing a flip cannot alter the timing.',
       '每个手势持续五条 20 毫秒指令，一轮共 600 毫秒。漏翻一次也不会改变时序。');
   }
+  if(!balls)summary+=' '+t('The paired die releases use the same random draw at 1× (±3 mm per axis, ±5° yaw) or 2× (±6 mm, ±10°). Select the packed line to check the actual offsets. The browser evaluates the fixed program at each command. The Python evaluator computes those same commands before simulating.',
+    '配对开局使用同一组随机数。1× 时每轴偏移最多 3 毫米、偏航最多 5°，2× 时分别为 6 毫米和 10°。点开 packed 行查看实际偏移量。浏览器逐拍计算固定时序，Python 评测器在仿真前计算同一组指令。');
   line('packed = b"'+packed+'"',
     'Each of 20 joints owns '+width+' consecutive bytes. The original Python includes the entire table. Switch table units to see the bytes or the joint angles.',
     '20 个关节各占连续 '+width+' 个字节。原始 Python 包含整张表，切换表格单位即可查看字节或关节角度。');

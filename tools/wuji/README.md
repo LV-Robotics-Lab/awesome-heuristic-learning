@@ -35,9 +35,40 @@ For this seed the 60 s macOS arm64 reference gives **1.259630** turns for Clock 
 | Paired 3 | 55198012870139 | 2.2551 pass | 2.1946 · 8/9 fail |
 | Paired 55 | 68325307983991 | 2.4656 pass | 1.9731 · 0/9 fail |
 
-Paired 3 passes the underlying continuous task with Paced, but misses an ordered hold. The UI uses Paced’s strict verdict. The [ball](https://github.com/ImDipsy/heuristic-hands/tree/45ec5ddd429d387a174d81a9b6acdc2f13886058/baoding) and [die](https://github.com/ImDipsy/heuristic-hands/tree/45ec5ddd429d387a174d81a9b6acdc2f13886058/dice) evaluators specify the remaining time windows, contact and motion checks.
+Paired 3 passes the underlying continuous task with Paced, but misses an ordered hold. The final indicator shows two verdicts for Paced, continuous followed by strict. The [ball](https://github.com/ImDipsy/heuristic-hands/tree/45ec5ddd429d387a174d81a9b6acdc2f13886058/baoding) and [die](https://github.com/ImDipsy/heuristic-hands/tree/45ec5ddd429d387a174d81a9b6acdc2f13886058/dice) evaluators specify the remaining time windows, contact and motion checks.
 
-The author reports 489/512 for Clock, 505/512 for Pinky and 247/256 on Lite’s original set. On the separate paired dice set, Lite and Paced pass the continuous test on 245/256 and 244/256 starts, respectively. Paced passes the stricter test on 230/256 starts. The 20 selected trials here check implementation fidelity. They do not estimate success rates. The runner accepts the centered release, 128 validation and 512 test seeds for balls, and the centered release plus both sets of 256 die seeds at standard perturbation. The separate double-perturbation experiment is outside this build.
+The author reports 489/512 for Clock, 505/512 for Pinky and 247/256 on Lite’s original set. The 20 selected trials above check implementation fidelity. The runner accepts the centered release, 128 validation and 512 test seeds for balls, and the centered release plus both sets of 256 die seeds at standard perturbation.
+
+## Paired release test
+
+[Try the first pair at 2×](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?wuji=paced&wujiWide=1#wuji). Switch to **1× offset** and run the same program again. The [published experiment](https://github.com/ImDipsy/heuristic-hands/blob/45ec5ddd429d387a174d81a9b6acdc2f13886058/dice/README.md) draws four numbers once per seed. The standard release varies each coordinate by up to 3 mm and yaw by up to 5°. The second release doubles those offsets to at most 6 mm and 10°. Both start with face 1 up. These are MuJoCo tests of a simulated hand. They establish no hardware success rate.
+
+| Measure | 1× | 2× | Pass only at 1× | Pass only at 2× |
+| --- | ---: | ---: | ---: | ---: |
+| Lite continuous | 245/256 | 249/256 | 6 | 10 |
+| Paced continuous | 244/256 | 214/256 | 35 | 5 |
+| Paced strict | 230/256 | 185/256 | 59 | 14 |
+
+Each test uses the same 256 seeds at both scales. A successful roll can still miss a timed stop. The strict test adds a fixed sequence, nine ordered holds and a settled final 3.
+
+* [Pair 1](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?wuji=paced&wujiSeed=36827279402726#wuji) passes both tests at 1×. At 2× the die makes 1.9782 turns, short of the minimum of two.
+* [Pair 19](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?wuji=paced&wujiSeed=41725660553863&wujiWide=1#wuji) still follows the correct face sequence at 2×. It passes the rolling test and misses the first hold.
+* [Pair 22](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?wuji=paced&wujiSeed=64613031588472#wuji) misses the seventh hold at 1×. It clears all nine at 2× with identical servo commands.
+
+The selector offers six pairs. To run another, substitute a seed from [the per-pair results](paired.csv) in the link. Use `wuji=lite` or `wuji=paced`. Include `wujiWide=1` to double the offsets. Only the second die split has this option. The centered release and Lite's first test split keep their original settings. Pressing **Paired 1 · 2×** from either loads the first paired seed.
+
+The [upstream simulation](https://github.com/ImDipsy/heuristic-hands/blob/45ec5ddd429d387a174d81a9b6acdc2f13886058/dice/simulate.py) computes all 300 commands before stepping. Both programs use the 50 Hz tick alone. They ignore the supplied release height and third argument. The browser evaluates the same expression when each command is due. **Original** highlights the timing expression and the 20 selected target bytes. **Live trace** shows the browser operations, including the ten 2 ms physics steps per command. Select `packed` to see the actual offsets, target angles, face history and Paced hold durations. A missed flip does not change the policy.
+
+### What matched
+
+The [published trial table](https://github.com/ImDipsy/heuristic-hands/blob/45ec5ddd429d387a174d81a9b6acdc2f13886058/results/dice/paced/trials.csv), unmodified Python evaluators and Chrome agreed on all 1,024 outcomes across two programs and both release scales. The 25 fields returned by the native evaluator matched the published scores exactly. In Chrome the maximum absolute difference across 21,504 numeric score values was 1.17 × 10⁻¹¹. The other four fields per trial matched as strings. These checks cover scores, excluding auxiliary CSV columns such as peak body and command acceleration.
+
+Native MuJoCo and Chrome each ran 3,072,000 steps. All starting poses and applied control digests matched. The positions and velocities matched byte for byte on 1,022 trials. Two Paced trials had floating-point differences.
+
+* Pair 93 at 1× diverged at step 2,916. The maximum distance between die centers was 5.33 × 10⁻⁹ mm or less. Penetration differed by at most 1.80 × 10⁻⁹ mm.
+* Pair 198 at 2× differed in joint velocity for four steps, by at most 5.56 × 10⁻¹⁷ rad/s.
+
+All hand–die contact masks matched. The [comparison report](paired.json) includes the environment, digest differences, selected outcomes and the pairs that changed verdict. The [CSV](paired.csv) lists the browser results by seed, with turn counts rounded to six decimals. The browser simulation reads neither file.
 
 ## Rebuild and verify
 
@@ -72,6 +103,27 @@ HP_BROWSER=chrome node tools/wuji/browser.mjs http://127.0.0.1:4348/
 ```
 
 This isolated Chrome harness loads the site’s worker, 3D renderer and byte inspector. It checks all 20 complete outcomes, the first feedback branch, 80 or 120 table entries per controller, visible meshes and layouts at 1440, 375 and 320 pixels. Display lighting, textures and colors are visual choices. All object transformations come from the live MuJoCo world.
+
+### Reproduce the paired test
+
+Use the environment, checkout and local server above. The first command creates an empty scratch directory. The final two comparison commands inspect only trials whose state or contact digests differ. Keep the generated files together while checking them.
+
+```sh
+scratch=$(mktemp -d)
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export HP_BROWSER=chrome
+site=http://127.0.0.1:4348/
+nice -n 12 python -B tools/wuji/paired.py "$HANDS" "$scratch/native.json"
+nice -n 12 node tools/wuji/paired.mjs "$site" "$scratch"
+nice -n 12 node tools/wuji/paired.mjs "$site" "$scratch" --probe
+nice -n 12 python -B tools/wuji/differences.py "$HANDS" "$scratch"
+diff -u tools/wuji/paired.csv "$scratch/paired.csv"
+nice -n 12 node tools/wuji/paired_ui.mjs "$site"
+```
+
+The browser worker runs the actual WebAssembly engine and JS policy with the site’s Runner. The reference scores stay in Node. Each physics step checks the call order and records the 20 controls, state and contact summary for hashing. The worker also checks that all commands use the expected time grid. Per-block hashes use the 256 individual lowercase hexadecimal digests in test order, separated by newlines with no trailing newline. The additional stress file contains only 256 release draws. It stores the sine and cosine of half the actual release yaw, as computed by NumPy for the doubled offsets.
+
+The separate UI test exercises both languages at widths from 320 to 1440 pixels. It checks single-step timing, the packed byte highlights, the same release seed at both scales, the two verdicts and navigation back to Pinky.
 
 ## Attribution
 
