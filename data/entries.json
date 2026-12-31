@@ -3367,22 +3367,22 @@
     "id": "jepa-copula",
     "category": "control",
     "name": [
-      "INTACT-Zero-HL · Cube and recovery",
-      "INTACT-Zero-HL · 魔方与抗扰恢复"
+      "INTACT-Zero-HL · PiPER arms",
+      "INTACT-Zero-HL · PiPER 双臂"
     ],
     "author": "Jiaren Cai · Copula Lab",
     "year": 2026,
     "summary": [
-      "Two PiPER arms recenter a cube or recover a displaced letter. A separate program scrambles and solves a six-face cube.",
-      "两台 PiPER 机械臂将魔方对中，或把被推走的字母放回原位。另一个程序能把六面魔方打乱再复原。"
+      "Two PiPER arms turn a cube and arrange letters. Stack two letters, hide one from the overhead camera and see whether a side view helps the gripper separate them.",
+      "两台 PiPER 机械臂转魔方、排字母。把两个字母叠起来，挡住顶视相机，看看有了侧面视角能否把它们分开。"
     ],
     "detail": [
       "The 5,099-byte original fixed cube coordinates and failed Weng’s disturbed cube test. The newer 5,081-byte version uses measured pickup plus centering, passing 500/500 per task on standard and extra 5 mm shifted starts (5,000 trials). A separate audit by xbsheng reverses the Y component of a push while keeping the same letter, start and trigger.",
       "原 5,099 字节版写死魔方坐标，在翁家翌扰动评测中失败。新 5,081 字节版用测量抓取与居中，常规、额外 5 mm 位移均每项 500/500，共 5,000 次。xbsheng 另做了一组对照，保持同一字母、开局和触发条件，只反转推力的 Y 分量。"
     ],
     "note": [
-      "Select Cube · solve to run the follow-up. Search reads all 54 stickers and plans for up to eight turns. The arms read simulated poses and joint states. The five-task score excludes this controller and the RGB stacked-letter experiment. No hardware was tested. The separate Playground extension uses three RGB views to tell when two letters overlap. It is outside the compact program’s score.",
-      "选「魔方复原」可运行后续实验。程序直接读取 54 个色块，搜索最多八步的解法。双臂读取仿真位姿和关节状态。这项实验和 RGB 叠字实验均不计入五项得分，尚未经实机验证。独立的 Playground 扩展用三路 RGB 图像识别重叠字母。这部分没有计入紧凑版成绩。"
+      "Choose Stack · RGB to compare the overhead camera with three views. In the EE test a single view led to 17 empty grasps. With two extra views the arms placed both letters in 19.37 s. Cube · solve reads all 54 stickers and searches up to eight moves. The five-task score covers neither extension. All tests use simulation.",
+      "选「堆叠 · RGB」可对比顶视和三视图。在 EE 开局中，单相机版抓空 17 次。增加两路斜视后，双臂用 19.37 秒放好两个字母。「魔方复原」读取 54 个色块，搜索最多八步的解法。这两项扩展均单独评测，未计入五项得分。所有测试都在仿真中完成。"
     ],
     "links": {
       "Code": "https://github.com/copula-lab/intact-zero-hl",

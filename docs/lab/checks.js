@@ -421,6 +421,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The custom evaluator requires a credited landing and no crash in eight seconds. Seeds 1000–1099 use small reset noise. The two earlier controllers scored 0/100.',
       '独立评测要求 8 秒内至少一次有效落地并全程无摔倒。种子 1000–1099 只含小幅初始噪声。早期两版均为 0/100。'),
     'hopper/README.md','hopper/report.json');
+  if(id==='jepa-copula'&&task==='stack')return row('Copula Lab · RGB · MuJoCo 3.3.8',
+    t('Chrome met all 54 published checks. 52 runs settled. One blank input was rejected. The EE slide timed out after 17 retries with one view and settled in 19.370 s with three.',
+      'Chrome 满足作者 54 项检查。52 组归位，1 组全黑输入被拒绝。EE 移入下层时，单视图空抓重试 17 次后超时，三视图在 19.370 秒归位。'),
+    t('Two local runs with and without tracing matched on every sensor pixel and all 496,860 commands. In 34 cases the estimated rise differed from the published value by up to 0.038 mm. Manual drags are separate.',
+      '本机独立运行原版与逐行版，全部相机像素和 496,860 步控制逐项相同。34 组高度差估计与作者记录有偏差，最大 0.038 毫米。手动拖拽另计。'),
+    'copula-stack/README.md','copula-stack/results.json');
   if(id==='jepa-copula'&&task==='shuffle')return row('Copula Lab · MuJoCo 3.3.8',
     t('Chrome matched the two reference files byte for byte. All 50 development cases passed, covering 234 turns. Disabling alignment, wrist roll or grip caused the three expected failures.',
       'Chrome 的两份结果与作者记录逐字节一致。50 个开发案例全部通过，累计 234 次转面。另 3 次分别禁用抓取对齐、手腕滚转或夹持，均如预期失败。'),

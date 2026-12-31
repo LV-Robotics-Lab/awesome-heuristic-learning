@@ -1,5 +1,6 @@
 // Fits the Tabletop controls contract. The two test plans are disjoint.
 // Picking another controller keeps both the seed and the exact current offset.
+import {stackOptions,stackControls} from './stack/menu.js';
 import {richOptions,richControls} from './richard/menu.js';
 import seeds from './seeds.js';
 import {settings as solveSettings} from '../solve/cases.js';
@@ -9,6 +10,7 @@ import {defaults,planShift,pairSeeds} from './starts.js?v=push1';
 import {verdict} from './notes.js?v=push1';
 
 export function copulaOptions(params){
+  if(params.get('task')==='stack')return stackOptions(params);
   if(params.get('task')==='shuffle')return solveSettings(params);
   if(['richard','richard-base'].includes(params.get('revision')))return richOptions(params);
   const task=Object.hasOwn(seeds,params.get('task'))?params.get('task'):'cube';
@@ -49,7 +51,7 @@ export function controls({panel,options,t,reload,send}){
   const {task,seed,revision,shifted,offset,force,flip}=options;
   const ids=force?pairSeeds(force):seeds[task];
   const cube=task==='cube',q=s=>panel.querySelector(s),view=q('.viewport');
-  const names={cube:t('Cube · turn','魔方转面'),shuffle:t('Cube · solve','魔方复原'),jepa:t('Letters','拼字'),disturb:t('Push','扰动'),
+  const names={cube:t('Cube · turn','魔方转面'),shuffle:t('Cube · solve','魔方复原'),jepa:t('Letters','拼字'),stack:t('Stack · RGB','堆叠 · RGB'),disturb:t('Push','扰动'),
     marker:t('Markers','插笔'),pods:t('Earbud','耳机')};
   if(!options.richard)names.richard=t('Push · 4,897 B','拨回 · 4,897 B');
   const rev={fixed:t('Fixed','固定'),measured:t('Measured','测量'),center:t('Centered','居中')};
@@ -89,8 +91,9 @@ export function controls({panel,options,t,reload,send}){
   }
   select(t('PiPER task','PiPER 任务'),'task',names,task,task=>
     task==='richard'?change({task:'disturb',revision:'richard',layout:'20007',push:2,shift:null,offset:null,seed:null,depth:null,mix:null,pose:null}):
-    options.richard&&task!=='shuffle'?change({task,layout:null,push:task==='disturb'?2:null,shift:null,offset:null}):
+    options.richard&&task!=='shuffle'&&task!=='stack'?change({task,layout:null,push:task==='disturb'?2:null,shift:null,offset:null}):
     change({task,layout:null,revision:null,shift:null,offset:null,push:null,seed:null,depth:null,mix:null,pose:null}));
+  if(task==='stack')return stackControls({options,t,q,view,el,button,change,select,send});
   if(options.richard)return richControls({options,t,q,view,el,button,change,select,send});
   if(task==='shuffle')return solveControls({options,t,q,view,el,button,change,select,send});
   const n=ids.indexOf(seed),custom=!!offset||shifted!==planShift(task,n);

@@ -1,0 +1,551 @@
+{
+  "browser": "159.0.8154.113",
+  "engine": "3.3.8",
+  "seed": 3632321,
+  "rows": [
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 0,
+        "j": -1,
+        "peakMm": 42.296,
+        "heightMm": 4.997,
+        "aimMm": 0,
+        "errorMm": 0,
+        "normalN": 0.069,
+        "support": -1,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9985,
+      "camera": 9985,
+      "after": 12475,
+      "aligned": true,
+      "loadedLifts": [
+        0
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 0,
+        "j": 1,
+        "peakMm": 42.296,
+        "heightMm": 14.995,
+        "aimMm": 0,
+        "errorMm": 0.001,
+        "normalN": 0.069,
+        "support": 1,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9891,
+      "camera": 9891,
+      "after": 12381,
+      "aligned": true,
+      "loadedLifts": [
+        0
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 0,
+        "j": 2,
+        "peakMm": 42.296,
+        "heightMm": 14.997,
+        "aimMm": 2,
+        "errorMm": 0.003,
+        "normalN": 0.069,
+        "support": 2,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9918,
+      "camera": 9918,
+      "after": 12408,
+      "aligned": true,
+      "loadedLifts": [
+        0
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 0,
+        "j": 3,
+        "peakMm": 42.296,
+        "heightMm": 14.989,
+        "aimMm": 0,
+        "errorMm": 0.003,
+        "normalN": 0.069,
+        "support": 3,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9946,
+      "camera": 9946,
+      "after": 12436,
+      "aligned": true,
+      "loadedLifts": [
+        0
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 1,
+        "j": -1,
+        "peakMm": 42.296,
+        "heightMm": 4.998,
+        "aimMm": 0,
+        "errorMm": 0,
+        "normalN": 0.069,
+        "support": -1,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9963,
+      "camera": 9963,
+      "after": 12453,
+      "aligned": true,
+      "loadedLifts": [
+        1
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 1,
+        "j": 0,
+        "peakMm": 42.296,
+        "heightMm": 15.062,
+        "aimMm": 0,
+        "errorMm": 0.078,
+        "normalN": 0.069,
+        "support": 0,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9891,
+      "camera": 9891,
+      "after": 12381,
+      "aligned": true,
+      "loadedLifts": [
+        1
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 1,
+        "j": 2,
+        "peakMm": 42.296,
+        "heightMm": 14.994,
+        "aimMm": 0,
+        "errorMm": 0.002,
+        "normalN": 0.069,
+        "support": 2,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9891,
+      "camera": 9891,
+      "after": 12381,
+      "aligned": true,
+      "loadedLifts": [
+        1
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 1,
+        "j": 3,
+        "peakMm": 42.296,
+        "heightMm": 14.993,
+        "aimMm": 0,
+        "errorMm": 0.004,
+        "normalN": 0.069,
+        "support": 3,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9919,
+      "camera": 9919,
+      "after": 12409,
+      "aligned": true,
+      "loadedLifts": [
+        1
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 2,
+        "j": -1,
+        "peakMm": 42.296,
+        "heightMm": 4.998,
+        "aimMm": 0,
+        "errorMm": 0,
+        "normalN": 0.069,
+        "support": -1,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9944,
+      "camera": 9944,
+      "after": 12434,
+      "aligned": true,
+      "loadedLifts": [
+        2
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 2,
+        "j": 0,
+        "peakMm": 42.296,
+        "heightMm": 15.085,
+        "aimMm": 4,
+        "errorMm": 0.073,
+        "normalN": 0.069,
+        "support": 0,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9917,
+      "camera": 9917,
+      "after": 12407,
+      "aligned": true,
+      "loadedLifts": [
+        2
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 2,
+        "j": 1,
+        "peakMm": 42.296,
+        "heightMm": 14.992,
+        "aimMm": 0,
+        "errorMm": 0.002,
+        "normalN": 0.069,
+        "support": 1,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9891,
+      "camera": 9891,
+      "after": 12381,
+      "aligned": true,
+      "loadedLifts": [
+        2
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 2,
+        "j": 3,
+        "peakMm": 42.296,
+        "heightMm": 14.993,
+        "aimMm": 0,
+        "errorMm": 0.004,
+        "normalN": 0.069,
+        "support": 3,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9892,
+      "camera": 9892,
+      "after": 12382,
+      "aligned": true,
+      "loadedLifts": [
+        2
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 3,
+        "j": -1,
+        "peakMm": 42.296,
+        "heightMm": 4.997,
+        "aimMm": 0,
+        "errorMm": 0,
+        "normalN": 0.069,
+        "support": -1,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9933,
+      "camera": 9933,
+      "after": 12423,
+      "aligned": true,
+      "loadedLifts": [
+        3
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 3,
+        "j": 0,
+        "peakMm": 42.296,
+        "heightMm": 14.988,
+        "aimMm": 2,
+        "errorMm": 0.002,
+        "normalN": 0.069,
+        "support": 0,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9945,
+      "camera": 9945,
+      "after": 12435,
+      "aligned": true,
+      "loadedLifts": [
+        3
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 3,
+        "j": 1,
+        "peakMm": 42.296,
+        "heightMm": 14.993,
+        "aimMm": 0,
+        "errorMm": 0.002,
+        "normalN": 0.069,
+        "support": 1,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9919,
+      "camera": 9919,
+      "after": 12409,
+      "aligned": true,
+      "loadedLifts": [
+        3
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 50,
+      "outcome": {
+        "word": "JEPA",
+        "i": 3,
+        "j": 2,
+        "peakMm": 42.296,
+        "heightMm": 14.992,
+        "aimMm": 0,
+        "errorMm": 0.003,
+        "normalN": 0.069,
+        "support": 2,
+        "success": true,
+        "placed": 4,
+        "reason": null
+      },
+      "before": 9685,
+      "dropped": 9892,
+      "camera": 9892,
+      "after": 12382,
+      "aligned": true,
+      "loadedLifts": [
+        3
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 54,
+      "outcome": {
+        "word": "EE",
+        "i": 1,
+        "j": 0,
+        "peakMm": 42.296,
+        "heightMm": 14.994,
+        "aimMm": 0,
+        "errorMm": 0.001,
+        "normalN": 0.069,
+        "support": 0,
+        "success": true,
+        "placed": 2,
+        "reason": null
+      },
+      "before": 5055,
+      "dropped": 5261,
+      "camera": 5261,
+      "after": 7751,
+      "aligned": true,
+      "loadedLifts": [
+        1
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 55,
+      "outcome": {
+        "word": "AA",
+        "i": 1,
+        "j": 0,
+        "peakMm": 42.296,
+        "heightMm": 14.993,
+        "aimMm": 0,
+        "errorMm": 0.001,
+        "normalN": 0.069,
+        "support": 0,
+        "success": true,
+        "placed": 2,
+        "reason": null
+      },
+      "before": 5055,
+      "dropped": 5261,
+      "camera": 5261,
+      "after": 7751,
+      "aligned": true,
+      "loadedLifts": [
+        1
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "index": 56,
+      "outcome": {
+        "word": "PP",
+        "i": 1,
+        "j": 0,
+        "peakMm": 42.296,
+        "heightMm": 14.995,
+        "aimMm": 0,
+        "errorMm": 0.341,
+        "normalN": 0.069,
+        "support": 0,
+        "success": true,
+        "placed": 2,
+        "reason": null
+      },
+      "before": 5055,
+      "dropped": 5261,
+      "camera": 5261,
+      "after": 7751,
+      "aligned": true,
+      "loadedLifts": [
+        1
+      ],
+      "referenceDifferences": [
+        "errorMm"
+      ],
+      "reference": {
+        "errorMm": 0.339
+      }
+    },
+    {
+      "index": 57,
+      "outcome": {
+        "word": "II",
+        "i": 1,
+        "j": 0,
+        "peakMm": 42.296,
+        "heightMm": 14.995,
+        "aimMm": 0,
+        "errorMm": 0.002,
+        "normalN": 0.069,
+        "support": 0,
+        "success": true,
+        "placed": 2,
+        "reason": null
+      },
+      "before": 5055,
+      "dropped": 5261,
+      "camera": 5261,
+      "after": 7751,
+      "aligned": true,
+      "loadedLifts": [
+        1
+      ],
+      "referenceDifferences": [],
+      "reference": {}
+    }
+  ]
+}

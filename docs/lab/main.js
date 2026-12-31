@@ -35,7 +35,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=penopen1';
+import {attachChecks} from './checks.js?v=stack1';
 import {g1Family} from './g1flip/controls.js?v=o1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -44,7 +44,7 @@ import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=
 import {tables,visibleTables,tableParams} from './tables.js?v=arm1';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
-import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=push2';
+import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=stack1';
 import {sceneMenu} from './envpool/controls.js?v=traffic1';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
@@ -666,7 +666,7 @@ function choose(id,scroll=false,restore=null){
     },
     send(action){
       if(!ready||finishing)return;
-      if(action==='checkpoint'){finishing=true;en()}
+      if(action==='checkpoint'||(action==='finish'&&table?.local)){finishing=true;en()}
       playing=false;clock=0;buttons();run(action);
     }
   })||null;
@@ -880,6 +880,7 @@ function choose(id,scroll=false,restore=null){
   function run(action,seconds=0){
     if(!ready)return;
     followLive();
+    if(table?.local)return stage.run(action,seconds,slider.value);
     if(physics){
       busy=true;worker.postMessage({action,seconds,keys:drive?.keys()??family?.keys?.(action),duration:options?.duration,thumb:options?.thumb,mode:slider.value,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
@@ -933,6 +934,21 @@ function choose(id,scroll=false,restore=null){
     buttons();raf=requestAnimationFrame(schedule);
   }
   async function init(){
+    if(table?.local){
+      // WebGL readback and the spectator share a single calibrated scene.
+      const mod=await table.local();
+      if(!alive)return;
+      table.mount();
+      const local=await mod.load({view,options,t:tr,signal,fail:error,mount:table,render(state){
+        if(!alive)return;
+        if(state.finished||state.checkpoint){finishing=false;en()}
+        if(state.checkpoint){historyView.close();show('trace',false,false);selected=-1;markSelection()}
+        paint(state);
+        if(state.finished||state.checkpoint)buttons();
+      }});
+      if(!alive){local.destroy();return}
+      stage=local;task=stage.task;loaded();paint(stage.state());return;
+    }
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');

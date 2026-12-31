@@ -1,0 +1,4524 @@
+{
+  "ref": "220c9d79ebeed0d71e7586128f36a83a58465a45",
+  "browser": "159.0.8154.113",
+  "engine": "3.3.8",
+  "seed": 3632321,
+  "rows": [
+    {
+      "outcome": {
+        "index": 0,
+        "test": "pair",
+        "word": "EE",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 14.74,
+        "reason": null
+      },
+      "steps": 7370,
+      "exposures": {
+        "top": 25,
+        "side": 14
+      },
+      "equality": {
+        "allRGBPixels": 44928000,
+        "commands": 7370,
+        "controlValues": 103180,
+        "stateValues": 427518
+      },
+      "visits": {
+        "need": 7370,
+        "capture": 25,
+        "clear": 7,
+        "top": 7,
+        "near": 7,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 7370,
+        "correct": 2565,
+        "plan": 178,
+        "begin": 28,
+        "smooth": 7195,
+        "feedback": 7370,
+        "write": 7370,
+        "physics": 7370,
+        "track": 18,
+        "loaded": 313,
+        "finger": 3,
+        "transfer": 3,
+        "separate": 6,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 1,
+        "test": "pair",
+        "word": "EE",
+        "top": 0,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10.283,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 14.74,
+        "reason": null
+      },
+      "steps": 7370,
+      "exposures": {
+        "top": 25,
+        "side": 14
+      },
+      "equality": {
+        "allRGBPixels": 44928000,
+        "commands": 7370,
+        "controlValues": 103180,
+        "stateValues": 427518
+      },
+      "visits": {
+        "need": 7370,
+        "capture": 25,
+        "clear": 7,
+        "top": 7,
+        "near": 7,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 7370,
+        "correct": 2565,
+        "plan": 178,
+        "begin": 28,
+        "smooth": 7195,
+        "feedback": 7370,
+        "write": 7370,
+        "physics": 7370,
+        "track": 18,
+        "loaded": 312,
+        "finger": 3,
+        "transfer": 3,
+        "separate": 6,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 2,
+        "test": "pair",
+        "word": "EE",
+        "top": 1,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0
+        ],
+        "splits": [
+          [
+            1,
+            10.208,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 10.11,
+        "reason": null
+      },
+      "steps": 5055,
+      "exposures": {
+        "top": 19,
+        "side": 12
+      },
+      "equality": {
+        "allRGBPixels": 35712000,
+        "commands": 5055,
+        "controlValues": 70770,
+        "stateValues": 293248
+      },
+      "visits": {
+        "need": 5055,
+        "capture": 19,
+        "clear": 6,
+        "top": 6,
+        "near": 6,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 5055,
+        "correct": 2565,
+        "plan": 177,
+        "begin": 19,
+        "smooth": 4880,
+        "feedback": 5055,
+        "write": 5055,
+        "physics": 5055,
+        "track": 13,
+        "loaded": 208,
+        "finger": 2,
+        "transfer": 2,
+        "separate": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.246,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 3,
+        "test": "pair",
+        "word": "EE",
+        "top": 1,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0
+        ],
+        "splits": [
+          [
+            1,
+            10.283,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 10.11,
+        "reason": null
+      },
+      "steps": 5055,
+      "exposures": {
+        "top": 19,
+        "side": 12
+      },
+      "equality": {
+        "allRGBPixels": 35712000,
+        "commands": 5055,
+        "controlValues": 70770,
+        "stateValues": 293248
+      },
+      "visits": {
+        "need": 5055,
+        "capture": 19,
+        "clear": 6,
+        "top": 6,
+        "near": 6,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 5055,
+        "correct": 2565,
+        "plan": 177,
+        "begin": 19,
+        "smooth": 4880,
+        "feedback": 5055,
+        "write": 5055,
+        "physics": 5055,
+        "track": 13,
+        "loaded": 208,
+        "finger": 2,
+        "transfer": 2,
+        "separate": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 4,
+        "test": "pair",
+        "word": "JEPA",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            0,
+            10.265,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 441,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.23,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 5,
+        "test": "pair",
+        "word": "JEPA",
+        "top": 0,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            0,
+            10.357,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 441,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.388,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 6,
+        "test": "pair",
+        "word": "JEPA",
+        "top": 1,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            1,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 24,
+        "reason": null
+      },
+      "steps": 12000,
+      "exposures": {
+        "top": 37,
+        "side": 18
+      },
+      "equality": {
+        "allRGBPixels": 63360000,
+        "commands": 12000,
+        "controlValues": 168000,
+        "stateValues": 1008084
+      },
+      "visits": {
+        "need": 12000,
+        "capture": 37,
+        "clear": 9,
+        "top": 9,
+        "near": 9,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 12000,
+        "correct": 2565,
+        "plan": 180,
+        "begin": 46,
+        "smooth": 11825,
+        "feedback": 12000,
+        "write": 12000,
+        "physics": 12000,
+        "track": 28,
+        "loaded": 545,
+        "finger": 5,
+        "transfer": 5,
+        "separate": 8,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 7,
+        "test": "pair",
+        "word": "JEPA",
+        "top": 1,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            1,
+            10.283,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 24,
+        "reason": null
+      },
+      "steps": 12000,
+      "exposures": {
+        "top": 37,
+        "side": 18
+      },
+      "equality": {
+        "allRGBPixels": 63360000,
+        "commands": 12000,
+        "controlValues": 168000,
+        "stateValues": 1008084
+      },
+      "visits": {
+        "need": 12000,
+        "capture": 37,
+        "clear": 9,
+        "top": 9,
+        "near": 9,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 12000,
+        "correct": 2565,
+        "plan": 180,
+        "begin": 46,
+        "smooth": 11825,
+        "feedback": 12000,
+        "write": 12000,
+        "physics": 12000,
+        "track": 28,
+        "loaded": 545,
+        "finger": 5,
+        "transfer": 5,
+        "separate": 8,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 8,
+        "test": "pair",
+        "word": "AA",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 14.74,
+        "reason": null
+      },
+      "steps": 7370,
+      "exposures": {
+        "top": 25,
+        "side": 14
+      },
+      "equality": {
+        "allRGBPixels": 44928000,
+        "commands": 7370,
+        "controlValues": 103180,
+        "stateValues": 427518
+      },
+      "visits": {
+        "need": 7370,
+        "capture": 25,
+        "clear": 7,
+        "top": 7,
+        "near": 7,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 7370,
+        "correct": 2565,
+        "plan": 178,
+        "begin": 28,
+        "smooth": 7195,
+        "feedback": 7370,
+        "write": 7370,
+        "physics": 7370,
+        "track": 18,
+        "loaded": 312,
+        "finger": 3,
+        "transfer": 3,
+        "separate": 6,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 9,
+        "test": "pair",
+        "word": "AA",
+        "top": 0,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10.35,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 14.74,
+        "reason": null
+      },
+      "steps": 7370,
+      "exposures": {
+        "top": 25,
+        "side": 14
+      },
+      "equality": {
+        "allRGBPixels": 44928000,
+        "commands": 7370,
+        "controlValues": 103180,
+        "stateValues": 427518
+      },
+      "visits": {
+        "need": 7370,
+        "capture": 25,
+        "clear": 7,
+        "top": 7,
+        "near": 7,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 7370,
+        "correct": 2565,
+        "plan": 178,
+        "begin": 28,
+        "smooth": 7195,
+        "feedback": 7370,
+        "write": 7370,
+        "physics": 7370,
+        "track": 18,
+        "loaded": 312,
+        "finger": 3,
+        "transfer": 3,
+        "separate": 6,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.375,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 10,
+        "test": "pair",
+        "word": "AA",
+        "top": 1,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0
+        ],
+        "splits": [
+          [
+            1,
+            10.208,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 10.11,
+        "reason": null
+      },
+      "steps": 5055,
+      "exposures": {
+        "top": 19,
+        "side": 12
+      },
+      "equality": {
+        "allRGBPixels": 35712000,
+        "commands": 5055,
+        "controlValues": 70770,
+        "stateValues": 293248
+      },
+      "visits": {
+        "need": 5055,
+        "capture": 19,
+        "clear": 6,
+        "top": 6,
+        "near": 6,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 5055,
+        "correct": 2565,
+        "plan": 177,
+        "begin": 19,
+        "smooth": 4880,
+        "feedback": 5055,
+        "write": 5055,
+        "physics": 5055,
+        "track": 13,
+        "loaded": 208,
+        "finger": 2,
+        "transfer": 2,
+        "separate": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.246,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 11,
+        "test": "pair",
+        "word": "AA",
+        "top": 1,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0
+        ],
+        "splits": [
+          [
+            1,
+            10.35,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 10.11,
+        "reason": null
+      },
+      "steps": 5055,
+      "exposures": {
+        "top": 19,
+        "side": 12
+      },
+      "equality": {
+        "allRGBPixels": 35712000,
+        "commands": 5055,
+        "controlValues": 70770,
+        "stateValues": 293248
+      },
+      "visits": {
+        "need": 5055,
+        "capture": 19,
+        "clear": 6,
+        "top": 6,
+        "near": 6,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 5055,
+        "correct": 2565,
+        "plan": 177,
+        "begin": 19,
+        "smooth": 4880,
+        "feedback": 5055,
+        "write": 5055,
+        "physics": 5055,
+        "track": 13,
+        "loaded": 208,
+        "finger": 2,
+        "transfer": 2,
+        "separate": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.375,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 12,
+        "test": "pair",
+        "word": "PP",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10.265,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 14.74,
+        "reason": null
+      },
+      "steps": 7370,
+      "exposures": {
+        "top": 25,
+        "side": 14
+      },
+      "equality": {
+        "allRGBPixels": 44928000,
+        "commands": 7370,
+        "controlValues": 103180,
+        "stateValues": 427518
+      },
+      "visits": {
+        "need": 7370,
+        "capture": 25,
+        "clear": 7,
+        "top": 7,
+        "near": 7,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 7370,
+        "correct": 2565,
+        "plan": 178,
+        "begin": 28,
+        "smooth": 7195,
+        "feedback": 7370,
+        "write": 7370,
+        "physics": 7370,
+        "track": 18,
+        "loaded": 312,
+        "finger": 3,
+        "transfer": 3,
+        "separate": 6,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.23,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 13,
+        "test": "pair",
+        "word": "PP",
+        "top": 0,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10.454,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 14.74,
+        "reason": null
+      },
+      "steps": 7370,
+      "exposures": {
+        "top": 25,
+        "side": 14
+      },
+      "equality": {
+        "allRGBPixels": 44928000,
+        "commands": 7370,
+        "controlValues": 103180,
+        "stateValues": 427518
+      },
+      "visits": {
+        "need": 7370,
+        "capture": 25,
+        "clear": 7,
+        "top": 7,
+        "near": 7,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 7370,
+        "correct": 2565,
+        "plan": 178,
+        "begin": 28,
+        "smooth": 7195,
+        "feedback": 7370,
+        "write": 7370,
+        "physics": 7370,
+        "track": 18,
+        "loaded": 312,
+        "finger": 3,
+        "transfer": 3,
+        "separate": 6,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.466,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 14,
+        "test": "pair",
+        "word": "PP",
+        "top": 1,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0
+        ],
+        "splits": [
+          [
+            1,
+            10.265,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 10.11,
+        "reason": null
+      },
+      "steps": 5055,
+      "exposures": {
+        "top": 19,
+        "side": 12
+      },
+      "equality": {
+        "allRGBPixels": 35712000,
+        "commands": 5055,
+        "controlValues": 70770,
+        "stateValues": 293248
+      },
+      "visits": {
+        "need": 5055,
+        "capture": 19,
+        "clear": 6,
+        "top": 6,
+        "near": 6,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 5055,
+        "correct": 2565,
+        "plan": 177,
+        "begin": 19,
+        "smooth": 4880,
+        "feedback": 5055,
+        "write": 5055,
+        "physics": 5055,
+        "track": 13,
+        "loaded": 208,
+        "finger": 2,
+        "transfer": 2,
+        "separate": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.23,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 15,
+        "test": "pair",
+        "word": "PP",
+        "top": 1,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0
+        ],
+        "splits": [
+          [
+            1,
+            10.454,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 10.11,
+        "reason": null
+      },
+      "steps": 5055,
+      "exposures": {
+        "top": 19,
+        "side": 12
+      },
+      "equality": {
+        "allRGBPixels": 35712000,
+        "commands": 5055,
+        "controlValues": 70770,
+        "stateValues": 293248
+      },
+      "visits": {
+        "need": 5055,
+        "capture": 19,
+        "clear": 6,
+        "top": 6,
+        "near": 6,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 5055,
+        "correct": 2565,
+        "plan": 177,
+        "begin": 19,
+        "smooth": 4880,
+        "feedback": 5055,
+        "write": 5055,
+        "physics": 5055,
+        "track": 13,
+        "loaded": 208,
+        "finger": 2,
+        "transfer": 2,
+        "separate": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.466,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 16,
+        "test": "pair",
+        "word": "II",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10.265,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 14.74,
+        "reason": null
+      },
+      "steps": 7370,
+      "exposures": {
+        "top": 25,
+        "side": 14
+      },
+      "equality": {
+        "allRGBPixels": 44928000,
+        "commands": 7370,
+        "controlValues": 103180,
+        "stateValues": 427518
+      },
+      "visits": {
+        "need": 7370,
+        "capture": 25,
+        "clear": 7,
+        "top": 7,
+        "near": 7,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 7370,
+        "correct": 2565,
+        "plan": 178,
+        "begin": 28,
+        "smooth": 7195,
+        "feedback": 7370,
+        "write": 7370,
+        "physics": 7370,
+        "track": 18,
+        "loaded": 314,
+        "finger": 3,
+        "transfer": 3,
+        "separate": 6,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.23,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 17,
+        "test": "pair",
+        "word": "II",
+        "top": 0,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10.228,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 14.74,
+        "reason": null
+      },
+      "steps": 7370,
+      "exposures": {
+        "top": 25,
+        "side": 14
+      },
+      "equality": {
+        "allRGBPixels": 44928000,
+        "commands": 7370,
+        "controlValues": 103180,
+        "stateValues": 427518
+      },
+      "visits": {
+        "need": 7370,
+        "capture": 25,
+        "clear": 7,
+        "top": 7,
+        "near": 7,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 7370,
+        "correct": 2565,
+        "plan": 178,
+        "begin": 28,
+        "smooth": 7195,
+        "feedback": 7370,
+        "write": 7370,
+        "physics": 7370,
+        "track": 18,
+        "loaded": 314,
+        "finger": 3,
+        "transfer": 3,
+        "separate": 6,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.253,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 18,
+        "test": "pair",
+        "word": "II",
+        "top": 1,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0
+        ],
+        "splits": [
+          [
+            1,
+            10.265,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 10.11,
+        "reason": null
+      },
+      "steps": 5055,
+      "exposures": {
+        "top": 19,
+        "side": 12
+      },
+      "equality": {
+        "allRGBPixels": 35712000,
+        "commands": 5055,
+        "controlValues": 70770,
+        "stateValues": 293248
+      },
+      "visits": {
+        "need": 5055,
+        "capture": 19,
+        "clear": 6,
+        "top": 6,
+        "near": 6,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 5055,
+        "correct": 2565,
+        "plan": 177,
+        "begin": 19,
+        "smooth": 4880,
+        "feedback": 5055,
+        "write": 5055,
+        "physics": 5055,
+        "track": 13,
+        "loaded": 208,
+        "finger": 2,
+        "transfer": 2,
+        "separate": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.23,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 19,
+        "test": "pair",
+        "word": "II",
+        "top": 1,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0
+        ],
+        "splits": [
+          [
+            1,
+            10.228,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 10.11,
+        "reason": null
+      },
+      "steps": 5055,
+      "exposures": {
+        "top": 19,
+        "side": 12
+      },
+      "equality": {
+        "allRGBPixels": 35712000,
+        "commands": 5055,
+        "controlValues": 70770,
+        "stateValues": 293248
+      },
+      "visits": {
+        "need": 5055,
+        "capture": 19,
+        "clear": 6,
+        "top": 6,
+        "near": 6,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 5055,
+        "correct": 2565,
+        "plan": 177,
+        "begin": 19,
+        "smooth": 4880,
+        "feedback": 5055,
+        "write": 5055,
+        "physics": 5055,
+        "track": 13,
+        "loaded": 208,
+        "finger": 2,
+        "transfer": 2,
+        "separate": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.253,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 20,
+        "test": "pair",
+        "word": "CODE",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 3,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            0,
+            10.265,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 444,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.23,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 21,
+        "test": "pair",
+        "word": "CODE",
+        "top": 0,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 3,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            0,
+            10.251,
+            false
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 444,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            0,
+            10.247,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 22,
+        "test": "pair",
+        "word": "CODE",
+        "top": 1,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 3,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            1,
+            10.265,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 24,
+        "reason": null
+      },
+      "steps": 12000,
+      "exposures": {
+        "top": 37,
+        "side": 18
+      },
+      "equality": {
+        "allRGBPixels": 63360000,
+        "commands": 12000,
+        "controlValues": 168000,
+        "stateValues": 1008084
+      },
+      "visits": {
+        "need": 12000,
+        "capture": 37,
+        "clear": 9,
+        "top": 9,
+        "near": 9,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 12000,
+        "correct": 2565,
+        "plan": 180,
+        "begin": 46,
+        "smooth": 11825,
+        "feedback": 12000,
+        "write": 12000,
+        "physics": 12000,
+        "track": 28,
+        "loaded": 547,
+        "finger": 5,
+        "transfer": 5,
+        "separate": 8,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.23,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 23,
+        "test": "pair",
+        "word": "CODE",
+        "top": 1,
+        "yaw": 0.18,
+        "dx": 0,
+        "initialVisible": 3,
+        "firstPick": 1,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            1,
+            10.251,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 24,
+        "reason": null
+      },
+      "steps": 12000,
+      "exposures": {
+        "top": 37,
+        "side": 18
+      },
+      "equality": {
+        "allRGBPixels": 63360000,
+        "commands": 12000,
+        "controlValues": 168000,
+        "stateValues": 1008084
+      },
+      "visits": {
+        "need": 12000,
+        "capture": 37,
+        "clear": 9,
+        "top": 9,
+        "near": 9,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 12000,
+        "correct": 2565,
+        "plan": 180,
+        "begin": 46,
+        "smooth": 11825,
+        "feedback": 12000,
+        "write": 12000,
+        "physics": 12000,
+        "track": 28,
+        "loaded": 547,
+        "finger": 5,
+        "transfer": 5,
+        "separate": 8,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            1,
+            10.247,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 24,
+        "test": "drag",
+        "word": "AA",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 2,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -39.847,
+            -112.371,
+            14.993
+          ],
+          [
+            -39.489,
+            -111.15,
+            4.994
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 561788
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 7,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 411,
+        "finger": 4,
+        "transfer": 4,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 25,
+        "test": "drag",
+        "word": "PP",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 2,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -39.781,
+            -113.113,
+            14.995
+          ],
+          [
+            -39.438,
+            -111.315,
+            4.996
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 561788
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 7,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 411,
+        "finger": 4,
+        "transfer": 4,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 26,
+        "test": "drag",
+        "word": "II",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 2,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -39.711,
+            -112.993,
+            14.994
+          ],
+          [
+            -39.497,
+            -111.191,
+            4.996
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 561788
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 7,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 414,
+        "finger": 4,
+        "transfer": 4,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 27,
+        "test": "drag",
+        "word": "JJ",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 2,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -39.864,
+            -113.005,
+            14.992
+          ],
+          [
+            -39.486,
+            -111.105,
+            4.995
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10.018,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 561788
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 7,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 411,
+        "finger": 4,
+        "transfer": 4,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 28,
+        "test": "drag",
+        "word": "EE",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 2,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -39.932,
+            -112.383,
+            14.994
+          ],
+          [
+            -39.501,
+            -111.145,
+            4.996
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 561788
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 7,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 411,
+        "finger": 4,
+        "transfer": 4,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 29,
+        "test": "drag",
+        "word": "JEPA",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -118.671,
+            -113.055,
+            14.996
+          ],
+          [
+            -118.495,
+            -111.204,
+            4.996
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 28.63,
+        "reason": null
+      },
+      "steps": 14315,
+      "exposures": {
+        "top": 42,
+        "side": 18
+      },
+      "equality": {
+        "allRGBPixels": 69120000,
+        "commands": 14315,
+        "controlValues": 200410,
+        "stateValues": 1202544
+      },
+      "visits": {
+        "need": 14315,
+        "capture": 42,
+        "clear": 9,
+        "top": 9,
+        "near": 9,
+        "separate": 8,
+        "joints": 14315,
+        "plan": 181,
+        "begin": 55,
+        "smooth": 14140,
+        "feedback": 14315,
+        "write": 14315,
+        "physics": 14315,
+        "track": 33,
+        "loaded": 644,
+        "finger": 6,
+        "transfer": 6,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 30,
+        "test": "drag",
+        "word": "CODE",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -118.691,
+            -112.899,
+            14.996
+          ],
+          [
+            -118.441,
+            -111.112,
+            4.996
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 28.63,
+        "reason": null
+      },
+      "steps": 14315,
+      "exposures": {
+        "top": 42,
+        "side": 18
+      },
+      "equality": {
+        "allRGBPixels": 69120000,
+        "commands": 14315,
+        "controlValues": 200410,
+        "stateValues": 1202544
+      },
+      "visits": {
+        "need": 14315,
+        "capture": 42,
+        "clear": 9,
+        "top": 9,
+        "near": 9,
+        "separate": 8,
+        "joints": 14315,
+        "plan": 181,
+        "begin": 55,
+        "smooth": 14140,
+        "feedback": 14315,
+        "write": 14315,
+        "physics": 14315,
+        "track": 33,
+        "loaded": 649,
+        "finger": 6,
+        "transfer": 6,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 31,
+        "test": "drag",
+        "word": "EP",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 2,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -40.029,
+            -112.335,
+            14.994
+          ],
+          [
+            -39.535,
+            -111.095,
+            4.995
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 561788
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 7,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 414,
+        "finger": 4,
+        "transfer": 4,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 32,
+        "test": "drag",
+        "word": "PE",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 2,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -39.774,
+            -112.96,
+            14.99
+          ],
+          [
+            -39.48,
+            -111.186,
+            4.996
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 561788
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 7,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 411,
+        "finger": 4,
+        "transfer": 4,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 33,
+        "test": "drag",
+        "word": "RR",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 2,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -39.83,
+            -113.121,
+            14.994
+          ],
+          [
+            -39.446,
+            -111.267,
+            4.995
+          ]
+        ],
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 561788
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 7,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 411,
+        "finger": 4,
+        "transfer": 4,
+        "startDrag": 2,
+        "push": 400,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 34,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 0,
+        "dx": 0.007,
+        "initialVisible": 4,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 416,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 35,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 2.941592653589793,
+        "dx": 0.007,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 416,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 36,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 3.141592653589793,
+        "dx": 0.007,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 417,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 37,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 3.3415926535897933,
+        "dx": 0.007,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 417,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 38,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 0,
+        "dx": 0.012,
+        "initialVisible": 4,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 416,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 39,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 2.941592653589793,
+        "dx": 0.012,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 416,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 40,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 3.141592653589793,
+        "dx": 0.012,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 417,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 41,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 3.3415926535897933,
+        "dx": 0.012,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 417,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 42,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 0,
+        "dx": 0.02,
+        "initialVisible": 4,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 420,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 43,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 2.941592653589793,
+        "dx": 0.02,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 416,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 44,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 3.141592653589793,
+        "dx": 0.02,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 417,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 45,
+        "test": "offset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 3.3415926535897933,
+        "dx": 0.02,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 417,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 46,
+        "test": "partial",
+        "word": "EE",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 1,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 90,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1
+        ],
+        "splits": [
+          [
+            0,
+            10,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 16.04,
+        "reason": null
+      },
+      "steps": 8020,
+      "exposures": {
+        "top": 33,
+        "side": 36
+      },
+      "equality": {
+        "allRGBPixels": 79488000,
+        "commands": 8020,
+        "controlValues": 112280,
+        "stateValues": 465218
+      },
+      "visits": {
+        "need": 8020,
+        "capture": 33,
+        "clear": 18,
+        "top": 18,
+        "near": 18,
+        "side": 26,
+        "parallax": 26,
+        "wait": 12,
+        "joints": 8020,
+        "hold": 900,
+        "begin": 927,
+        "smooth": 7845,
+        "feedback": 8020,
+        "write": 8020,
+        "physics": 8020,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "correct": 2315,
+        "plan": 178,
+        "track": 15,
+        "loaded": 313,
+        "finger": 3,
+        "transfer": 3,
+        "separate": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 47,
+        "test": "blank",
+        "word": "EE",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [],
+        "splits": [],
+        "aligned": false,
+        "time": 0,
+        "reason": "Markers obscured"
+      },
+      "steps": 0,
+      "exposures": {
+        "top": 1,
+        "side": 2
+      },
+      "equality": {
+        "allRGBPixels": 3456000,
+        "commands": 0,
+        "controlValues": 0,
+        "stateValues": 58
+      },
+      "visits": {
+        "need": 1,
+        "capture": 1,
+        "clear": 1,
+        "top": 1,
+        "reject": 1,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 48,
+        "test": "original",
+        "word": "EE",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 2,
+        "firstPick": 0,
+        "misses": 17,
+        "held": 0,
+        "unsafe": false,
+        "droppedOn": [
+          [
+            -39.932,
+            -112.383,
+            14.994
+          ],
+          [
+            -39.501,
+            -111.145,
+            4.996
+          ]
+        ],
+        "twoFingerLifts": [
+          0
+        ],
+        "splits": [],
+        "aligned": false,
+        "time": 50,
+        "reason": "Time limit"
+      },
+      "steps": 25000,
+      "exposures": {
+        "top": 96,
+        "side": 0
+      },
+      "equality": {
+        "allRGBPixels": 110592000,
+        "commands": 25000,
+        "controlValues": 350000,
+        "stateValues": 1450058
+      },
+      "visits": {
+        "need": 25000,
+        "capture": 96,
+        "oldObservation": 96,
+        "joints": 25000,
+        "oldCommand": 25000,
+        "write": 25000,
+        "physics": 25000,
+        "loaded": 99,
+        "startDrag": 2,
+        "push": 400,
+        "result": 1
+      },
+      "owners": {
+        "need": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › Simulation.disturb",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › needsFrame",
+              "n": 1
+            }
+          ]
+        },
+        "capture": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › readFrame",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › TableCamera.capture",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › TableCamera.capture › View.sync",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › TableCamera.capture › render",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › TableCamera.capture › readRenderTargetPixels",
+              "n": 1
+            }
+          ]
+        },
+        "oldObservation": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › agent.observe",
+              "n": 1
+            }
+          ]
+        },
+        "joints": {
+          "owner": "tick › Simulation.advance",
+          "calls": null
+        },
+        "oldCommand": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › agent.control",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › agent.control › I · joint step",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › agent.control › I · joint step › P · plan",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › agent.control › I · joint step › P · plan › M · blocked",
+              "n": 2
+            }
+          ]
+        },
+        "write": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › ctrl.set",
+              "n": 1
+            }
+          ]
+        },
+        "physics": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › mj_step",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › Simulation.advance(0)",
+              "n": 1
+            }
+          ]
+        },
+        "loaded": {
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › loadedFingers",
+              "n": 1
+            }
+          ]
+        },
+        "startDrag": {
+          "owner": "tick",
+          "calls": null
+        },
+        "push": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › Simulation.disturb",
+              "n": 1
+            }
+          ]
+        },
+        "result": {
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › loadedFingers",
+              "n": 1
+            },
+            {
+              "path": "tick › checkAlignment",
+              "n": 1
+            }
+          ]
+        }
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 49,
+        "test": "preset",
+        "word": "JEPA",
+        "top": 3,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 3,
+        "firstPick": 3,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          3,
+          1,
+          2
+        ],
+        "splits": [
+          [
+            3,
+            10.208,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "side": 2,
+        "parallax": 2,
+        "upper": 1,
+        "dest": 1,
+        "pick": 1,
+        "joints": 9685,
+        "correct": 2565,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 417,
+        "finger": 4,
+        "transfer": 4,
+        "separate": 7,
+        "settle": 175,
+        "result": 1
+      },
+      "owners": {
+        "need": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › Simulation.disturb",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › needsFrame",
+              "n": 1
+            }
+          ]
+        },
+        "capture": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › readFrame",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › TableCamera.capture",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › TableCamera.capture › View.sync",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › TableCamera.capture › render",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › TableCamera.capture › readRenderTargetPixels",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › sideViews",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › sideViews › render",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › sideViews › readRenderTargetPixels",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › sideViews › render",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › readFrame › sideViews › readRenderTargetPixels",
+              "n": 1
+            }
+          ]
+        },
+        "clear": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": null
+        },
+        "top": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › LetterEye.observe › Eye.observe",
+              "n": 1
+            }
+          ]
+        },
+        "near": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": null
+        },
+        "side": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › LetterEye.observe › Eye.observe",
+              "n": 1
+            }
+          ]
+        },
+        "parallax": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": null
+        },
+        "upper": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": null
+        },
+        "dest": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › LetterEye.observe › temporarySpot",
+              "n": 1
+            }
+          ]
+        },
+        "pick": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": null
+        },
+        "joints": {
+          "owner": "tick › Simulation.advance",
+          "calls": null
+        },
+        "correct": {
+          "owner": "tick › Simulation.advance › LetterEye.control",
+          "calls": null
+        },
+        "plan": {
+          "owner": "tick › Simulation.advance › LetterEye.control › Policy.step",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › LetterEye.control › Policy.step › Policy.plan",
+              "n": 1
+            }
+          ]
+        },
+        "begin": {
+          "owner": "tick › Simulation.advance › LetterEye.control › Policy.step",
+          "calls": null
+        },
+        "smooth": {
+          "owner": "tick › Simulation.advance › LetterEye.control › Policy.step",
+          "calls": null
+        },
+        "feedback": {
+          "owner": "tick › Simulation.advance › LetterEye.control › Policy.step",
+          "calls": null
+        },
+        "write": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › ctrl.set",
+              "n": 1
+            }
+          ]
+        },
+        "physics": {
+          "owner": "tick › Simulation.advance",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › mj_step",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › Simulation.advance(0)",
+              "n": 1
+            }
+          ]
+        },
+        "track": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › LetterEye.observe › Eye.observe",
+              "n": 1
+            }
+          ]
+        },
+        "loaded": {
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › loadedFingers",
+              "n": 1
+            }
+          ]
+        },
+        "finger": {
+          "owner": "tick › Simulation.advance › LetterEye.control",
+          "calls": null
+        },
+        "transfer": {
+          "owner": "tick › Simulation.advance › LetterEye.control › Policy.step",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › LetterEye.control › Policy.step › Policy.finish",
+              "n": 1
+            },
+            {
+              "path": "tick › Simulation.advance › LetterEye.control › Policy.step › Policy.finish › Policy.blocked",
+              "n": 1
+            }
+          ]
+        },
+        "separate": {
+          "owner": "tick › Simulation.advance › LetterEye.observe",
+          "calls": [
+            {
+              "path": "tick › Simulation.advance › LetterEye.observe › separateNeighbours",
+              "n": 1
+            }
+          ]
+        },
+        "settle": {
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › loadedFingers",
+              "n": 1
+            }
+          ]
+        },
+        "result": {
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › checkAlignment",
+              "n": 1
+            }
+          ]
+        }
+      },
+      "referenceDifferences": [
+        "splits"
+      ],
+      "reference": {
+        "splits": [
+          [
+            3,
+            10.246,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "outcome": {
+        "index": 50,
+        "test": "clear",
+        "word": "JEPA",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 8,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 416,
+        "finger": 4,
+        "transfer": 4,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 51,
+        "test": "clear",
+        "word": "CODE",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [],
+        "aligned": true,
+        "time": 19.37,
+        "reason": null
+      },
+      "steps": 9685,
+      "exposures": {
+        "top": 31,
+        "side": 16
+      },
+      "equality": {
+        "allRGBPixels": 54144000,
+        "commands": 9685,
+        "controlValues": 135590,
+        "stateValues": 813624
+      },
+      "visits": {
+        "need": 9685,
+        "capture": 31,
+        "clear": 8,
+        "top": 8,
+        "near": 8,
+        "separate": 8,
+        "joints": 9685,
+        "plan": 179,
+        "begin": 37,
+        "smooth": 9510,
+        "feedback": 9685,
+        "write": 9685,
+        "physics": 9685,
+        "track": 23,
+        "loaded": 418,
+        "finger": 4,
+        "transfer": 4,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 52,
+        "test": "clear",
+        "word": "HELLO",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 5,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "splits": [],
+        "aligned": true,
+        "time": 24,
+        "reason": null
+      },
+      "steps": 12000,
+      "exposures": {
+        "top": 37,
+        "side": 18
+      },
+      "equality": {
+        "allRGBPixels": 63360000,
+        "commands": 12000,
+        "controlValues": 168000,
+        "stateValues": 1164097
+      },
+      "visits": {
+        "need": 12000,
+        "capture": 37,
+        "clear": 9,
+        "top": 9,
+        "near": 9,
+        "separate": 9,
+        "joints": 12000,
+        "plan": 180,
+        "begin": 46,
+        "smooth": 11825,
+        "feedback": 12000,
+        "write": 12000,
+        "physics": 12000,
+        "track": 28,
+        "loaded": 526,
+        "finger": 5,
+        "transfer": 5,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    },
+    {
+      "outcome": {
+        "index": 53,
+        "test": "clear",
+        "word": "COPULA",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 6,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "splits": [],
+        "aligned": true,
+        "time": 28.63,
+        "reason": null
+      },
+      "steps": 14315,
+      "exposures": {
+        "top": 42,
+        "side": 18
+      },
+      "equality": {
+        "allRGBPixels": 69120000,
+        "commands": 14315,
+        "controlValues": 200410,
+        "stateValues": 1574760
+      },
+      "visits": {
+        "need": 14315,
+        "capture": 42,
+        "clear": 9,
+        "top": 9,
+        "near": 9,
+        "separate": 9,
+        "joints": 14315,
+        "plan": 181,
+        "begin": 55,
+        "smooth": 14140,
+        "feedback": 14315,
+        "write": 14315,
+        "physics": 14315,
+        "track": 33,
+        "loaded": 639,
+        "finger": 6,
+        "transfer": 6,
+        "settle": 175,
+        "result": 1
+      },
+      "referenceDifferences": [],
+      "reference": {}
+    }
+  ]
+}

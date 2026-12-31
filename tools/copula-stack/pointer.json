@@ -1,0 +1,1146 @@
+{
+  "browser": "159.0.8154.113",
+  "canvas": [
+    820,
+    480
+  ],
+  "seed": 3632321,
+  "baselineCommit": "1486e01367af35d663b88aeab7561d2bb617a713",
+  "rows": [
+    {
+      "label": "recovery",
+      "calls": [
+        {
+          "tick": 7270,
+          "drag": [
+            2,
+            0.039094211437907006,
+            -0.013024630148172275
+          ],
+          "scheduled": [
+            2,
+            0.039094211437907006,
+            -0.013024630148172275
+          ]
+        },
+        {
+          "tick": 7710,
+          "drag": [
+            2,
+            0.11809144670025987,
+            -0.01302463014817229
+          ],
+          "scheduled": [
+            2,
+            0.11809144670025987,
+            -0.01302463014817229
+          ]
+        },
+        {
+          "tick": 8160,
+          "drag": null,
+          "scheduled": null
+        },
+        {
+          "tick": 8210,
+          "drag": [
+            2,
+            0.11674680858817596,
+            -0.11214106890414344
+          ],
+          "scheduled": [
+            2,
+            0.11674680858817596,
+            -0.11214106890414344
+          ]
+        },
+        {
+          "tick": 8630,
+          "drag": null,
+          "scheduled": null
+        },
+        {
+          "tick": 8820,
+          "drag": [
+            1,
+            -0.039802091212707044,
+            -0.005429031862065732
+          ],
+          "scheduled": [
+            1,
+            -0.039802091212707044,
+            -0.005429031862065732
+          ]
+        },
+        {
+          "tick": 9245,
+          "drag": [
+            1,
+            -0.1367998741611517,
+            -0.005429031862065732
+          ],
+          "scheduled": [
+            1,
+            -0.1367998741611517,
+            -0.005429031862065732
+          ]
+        },
+        {
+          "tick": 9490,
+          "drag": null,
+          "scheduled": null
+        }
+      ],
+      "n": 18945,
+      "delta": {
+        "controls": {
+          "n": 265230,
+          "unequal": 0,
+          "maximum": 0
+        },
+        "applied": {
+          "n": 2614410,
+          "unequal": 0,
+          "maximum": 0
+        },
+        "qpos": {
+          "n": 833580,
+          "unequal": 0,
+          "maximum": 0
+        },
+        "qvel": {
+          "n": 757800,
+          "unequal": 0,
+          "maximum": 0
+        }
+      },
+      "samples": [
+        {
+          "raw": {
+            "tick": 7270,
+            "time": 14.54,
+            "phase": "approach",
+            "placed": 3,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 7270,
+            "time": 14.54,
+            "phase": "approach",
+            "placed": 3,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 7710,
+            "time": 15.42,
+            "phase": "lower",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 7710,
+            "time": 15.42,
+            "phase": "lower",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8160,
+            "time": 16.32,
+            "phase": "lift",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8160,
+            "time": 16.32,
+            "phase": "lift",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8210,
+            "time": 16.42,
+            "phase": "transfer",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8210,
+            "time": 16.42,
+            "phase": "transfer",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8630,
+            "time": 17.26,
+            "phase": "place",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8630,
+            "time": 17.26,
+            "phase": "place",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8820,
+            "time": 17.64,
+            "phase": "release",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8820,
+            "time": 17.64,
+            "phase": "release",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9245,
+            "time": 18.49,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9245,
+            "time": 18.49,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9490,
+            "time": 18.98,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9490,
+            "time": 18.98,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9505,
+            "time": 19.01,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9505,
+            "time": 19.01,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9575,
+            "time": 19.15,
+            "phase": "approach",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9575,
+            "time": 19.15,
+            "phase": "approach",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 12000,
+            "time": 24,
+            "phase": "approach",
+            "placed": 1,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 12000,
+            "time": 24,
+            "phase": "approach",
+            "placed": 1,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 16399,
+            "time": 32.798,
+            "phase": "return",
+            "placed": 3,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 16399,
+            "time": 32.798,
+            "phase": "return",
+            "placed": 3,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 18945,
+            "time": 37.89,
+            "phase": "done",
+            "placed": 4,
+            "visible": 4,
+            "reason": null,
+            "done": true
+          },
+          "scheduled": {
+            "tick": 18945,
+            "time": 37.89,
+            "phase": "done",
+            "placed": 4,
+            "visible": 4,
+            "reason": null,
+            "done": true
+          }
+        }
+      ],
+      "raw": {
+        "tick": 18945,
+        "time": 37.89,
+        "phase": "done",
+        "placed": 4,
+        "visible": 4,
+        "reason": null,
+        "done": true,
+        "misses": 0,
+        "success": true
+      },
+      "scheduled": {
+        "index": 58,
+        "test": "pointer",
+        "word": "JEPA",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            3,
+            9.984,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 37.89,
+        "reason": null
+      },
+      "historicalDifferences": []
+    },
+    {
+      "label": "baseline",
+      "calls": [
+        {
+          "tick": 7270,
+          "drag": [
+            2,
+            0.039094211437907006,
+            -0.013024630148172275
+          ],
+          "scheduled": [
+            2,
+            0.039094211437907006,
+            -0.013024630148172275
+          ]
+        },
+        {
+          "tick": 7710,
+          "drag": [
+            2,
+            0.11809144670025987,
+            -0.01302463014817229
+          ],
+          "scheduled": [
+            2,
+            0.11809144670025987,
+            -0.01302463014817229
+          ]
+        },
+        {
+          "tick": 8160,
+          "drag": null,
+          "scheduled": null
+        },
+        {
+          "tick": 8210,
+          "drag": [
+            2,
+            0.11674680858817596,
+            -0.11214106890414344
+          ],
+          "scheduled": [
+            2,
+            0.11674680858817596,
+            -0.11214106890414344
+          ]
+        },
+        {
+          "tick": 8630,
+          "drag": null,
+          "scheduled": null
+        },
+        {
+          "tick": 8820,
+          "drag": [
+            1,
+            -0.039802091212707044,
+            -0.005429031862065732
+          ],
+          "scheduled": [
+            1,
+            -0.039802091212707044,
+            -0.005429031862065732
+          ]
+        },
+        {
+          "tick": 9245,
+          "drag": [
+            1,
+            -0.1367998741611517,
+            -0.005429031862065732
+          ],
+          "scheduled": [
+            1,
+            -0.1367998741611517,
+            -0.005429031862065732
+          ]
+        },
+        {
+          "tick": 9490,
+          "drag": null,
+          "scheduled": null
+        }
+      ],
+      "n": 25000,
+      "delta": {
+        "controls": {
+          "n": 350000,
+          "unequal": 0,
+          "maximum": 0
+        },
+        "applied": {
+          "n": 3450000,
+          "unequal": 0,
+          "maximum": 0
+        },
+        "qpos": {
+          "n": 1100000,
+          "unequal": 0,
+          "maximum": 0
+        },
+        "qvel": {
+          "n": 1000000,
+          "unequal": 0,
+          "maximum": 0
+        }
+      },
+      "samples": [
+        {
+          "raw": {
+            "tick": 7270,
+            "time": 14.54,
+            "phase": "approach",
+            "placed": 3,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 7270,
+            "time": 14.54,
+            "phase": "approach",
+            "placed": 3,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 7710,
+            "time": 15.42,
+            "phase": "lower",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 7710,
+            "time": 15.42,
+            "phase": "lower",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8160,
+            "time": 16.32,
+            "phase": "lift",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8160,
+            "time": 16.32,
+            "phase": "lift",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8210,
+            "time": 16.42,
+            "phase": "transfer",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8210,
+            "time": 16.42,
+            "phase": "transfer",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8630,
+            "time": 17.26,
+            "phase": "place",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8630,
+            "time": 17.26,
+            "phase": "place",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8820,
+            "time": 17.64,
+            "phase": "release",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8820,
+            "time": 17.64,
+            "phase": "release",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9245,
+            "time": 18.49,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9245,
+            "time": 18.49,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9490,
+            "time": 18.98,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9490,
+            "time": 18.98,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9505,
+            "time": 19.01,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9505,
+            "time": 19.01,
+            "phase": "return",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9575,
+            "time": 19.15,
+            "phase": "approach",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9575,
+            "time": 19.15,
+            "phase": "approach",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 12000,
+            "time": 24,
+            "phase": "approach",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 12000,
+            "time": 24,
+            "phase": "approach",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 16399,
+            "time": 32.798,
+            "phase": "grasp",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 16399,
+            "time": 32.798,
+            "phase": "grasp",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 25000,
+            "time": 50,
+            "phase": "approach",
+            "placed": 2,
+            "visible": 3,
+            "reason": "Time limit",
+            "done": true
+          },
+          "scheduled": {
+            "tick": 25000,
+            "time": 50,
+            "phase": "approach",
+            "placed": 2,
+            "visible": 3,
+            "reason": "Time limit",
+            "done": true
+          }
+        }
+      ],
+      "raw": {
+        "tick": 25000,
+        "time": 50,
+        "phase": "approach",
+        "placed": 2,
+        "visible": 3,
+        "reason": "Time limit",
+        "done": true,
+        "misses": 10,
+        "success": false
+      },
+      "scheduled": {
+        "index": 58,
+        "test": "pointer",
+        "word": "JEPA",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 0,
+        "misses": 10,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [],
+        "aligned": false,
+        "time": 50,
+        "reason": "Time limit"
+      },
+      "historicalDifferences": [
+        {
+          "k": 12,
+          "expected": [
+            "00:50.000",
+            "Retry",
+            "2 / 4",
+            "3 / 4 pairs",
+            "Miss"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "collision",
+      "calls": [
+        {
+          "tick": 7270,
+          "drag": [
+            1,
+            -0.1367998741611517,
+            -0.005429031862065732
+          ],
+          "scheduled": [
+            1,
+            -0.1367998741611517,
+            -0.005429031862065732
+          ]
+        },
+        {
+          "tick": 7850,
+          "drag": null,
+          "scheduled": null
+        },
+        {
+          "tick": 8210,
+          "drag": [
+            2,
+            0.11808734150857347,
+            -0.11201351872392676
+          ],
+          "scheduled": [
+            2,
+            0.11808734150857347,
+            -0.11201351872392676
+          ]
+        },
+        {
+          "tick": 8600,
+          "drag": null,
+          "scheduled": null
+        }
+      ],
+      "n": 21260,
+      "delta": {
+        "controls": {
+          "n": 297640,
+          "unequal": 0,
+          "maximum": 0
+        },
+        "applied": {
+          "n": 2933880,
+          "unequal": 0,
+          "maximum": 0
+        },
+        "qpos": {
+          "n": 935440,
+          "unequal": 0,
+          "maximum": 0
+        },
+        "qvel": {
+          "n": 850400,
+          "unequal": 0,
+          "maximum": 0
+        }
+      },
+      "samples": [
+        {
+          "raw": {
+            "tick": 7270,
+            "time": 14.54,
+            "phase": "approach",
+            "placed": 3,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 7270,
+            "time": 14.54,
+            "phase": "approach",
+            "placed": 3,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 7850,
+            "time": 15.7,
+            "phase": "grasp",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 7850,
+            "time": 15.7,
+            "phase": "grasp",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8210,
+            "time": 16.42,
+            "phase": "transfer",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8210,
+            "time": 16.42,
+            "phase": "transfer",
+            "placed": 1,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 8600,
+            "time": 17.2,
+            "phase": "place",
+            "placed": 0,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 8600,
+            "time": 17.2,
+            "phase": "place",
+            "placed": 0,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9295,
+            "time": 18.59,
+            "phase": "return",
+            "placed": 0,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9295,
+            "time": 18.59,
+            "phase": "return",
+            "placed": 0,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9505,
+            "time": 19.01,
+            "phase": "return",
+            "placed": 0,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9505,
+            "time": 19.01,
+            "phase": "return",
+            "placed": 0,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 9575,
+            "time": 19.15,
+            "phase": "approach",
+            "placed": 0,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 9575,
+            "time": 19.15,
+            "phase": "approach",
+            "placed": 0,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 12000,
+            "time": 24,
+            "phase": "approach",
+            "placed": 0,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 12000,
+            "time": 24,
+            "phase": "approach",
+            "placed": 0,
+            "visible": 4,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 16399,
+            "time": 32.798,
+            "phase": "return",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          },
+          "scheduled": {
+            "tick": 16399,
+            "time": 32.798,
+            "phase": "return",
+            "placed": 2,
+            "visible": 3,
+            "reason": null,
+            "done": false
+          }
+        },
+        {
+          "raw": {
+            "tick": 21260,
+            "time": 42.52,
+            "phase": "done",
+            "placed": 4,
+            "visible": 4,
+            "reason": null,
+            "done": true
+          },
+          "scheduled": {
+            "tick": 21260,
+            "time": 42.52,
+            "phase": "done",
+            "placed": 4,
+            "visible": 4,
+            "reason": null,
+            "done": true
+          }
+        }
+      ],
+      "raw": {
+        "tick": 21260,
+        "time": 42.52,
+        "phase": "done",
+        "placed": 4,
+        "visible": 4,
+        "reason": null,
+        "done": true,
+        "misses": 0,
+        "success": true
+      },
+      "scheduled": {
+        "index": 59,
+        "test": "collision",
+        "word": "JEPA",
+        "top": 0,
+        "yaw": 0,
+        "dx": 0,
+        "initialVisible": 4,
+        "firstPick": 0,
+        "misses": 0,
+        "held": 0,
+        "unsafe": false,
+        "twoFingerLifts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "splits": [
+          [
+            3,
+            9.981,
+            true
+          ]
+        ],
+        "aligned": true,
+        "time": 42.52,
+        "reason": null
+      },
+      "historicalDifferences": []
+    }
+  ],
+  "engine": "3.3.8"
+}

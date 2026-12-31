@@ -1,0 +1,180 @@
+{
+  "browser": "159.0.8154.113",
+  "trials": [
+    {
+      "label": "three exposures",
+      "placed": "1 / 4",
+      "state": "Paused",
+      "time": "0.000 s",
+      "status": "Drag a letter",
+      "output": "3 × RGB"
+    },
+    {
+      "label": "height decision",
+      "placed": "1 / 4",
+      "state": "Paused",
+      "time": "0.000 s",
+      "status": "A ↑ 10.2 mm · park",
+      "output": "A · +10.21 mm · park"
+    },
+    {
+      "label": "loaded lift",
+      "placed": "1 / 4",
+      "state": "Paused",
+      "time": "2.300 s",
+      "status": "A · 0.21 N · two fingers",
+      "output": "A · 12 · 68.63 mm"
+    },
+    {
+      "label": "A on P preset",
+      "placed": "4 / 4",
+      "state": "Finished",
+      "time": "19.370 s",
+      "status": "Settled · 3 lifted",
+      "output": "Settled"
+    },
+    {
+      "label": "mouse after completion",
+      "placed": "3 / 4",
+      "state": "Paused",
+      "time": "20.352 s",
+      "status": "Manual · A on P · 14.99 mm",
+      "output": "A on P · 14.99 mm"
+    },
+    {
+      "label": "mouse recovery",
+      "placed": "4 / 4",
+      "state": "Finished",
+      "time": "25.332 s",
+      "status": "Manual · Settled · 1 lifted",
+      "output": "Settled"
+    },
+    {
+      "label": "short drag button",
+      "placed": "3 / 4",
+      "state": "Paused",
+      "time": "25.744 s",
+      "status": "Manual · A on P · 14.99 mm",
+      "output": "A on P · 14.99 mm"
+    },
+    {
+      "label": "EE single camera",
+      "placed": "0 / 2",
+      "state": "Finished",
+      "time": "50.000 s",
+      "status": "Time limit · 17 retries",
+      "output": "Time limit"
+    },
+    {
+      "label": "EE recovery",
+      "placed": "2 / 2",
+      "state": "Finished",
+      "time": "19.370 s",
+      "status": "Settled · 2 lifted",
+      "output": "Settled"
+    },
+    {
+      "label": "camera outage",
+      "placed": "0 / 2",
+      "state": "Paused",
+      "time": "0.000 s",
+      "status": "Separate the letters to reveal the dots",
+      "output": "Separate the letters to reveal the dots"
+    },
+    {
+      "label": "camera return",
+      "placed": "0 / 2",
+      "state": "Paused",
+      "time": "1.800 s",
+      "status": "E1 ↑ 10.0 mm · park",
+      "output": "E1 · +10.00 mm · park"
+    },
+    {
+      "label": "published mouse input at 19.010",
+      "placed": "1 / 4",
+      "state": "Paused",
+      "time": "19.010 s",
+      "status": "Right · A",
+      "output": "Return · 1/4 placed · 3/4 seen"
+    },
+    {
+      "label": "published mouse input at 32.798",
+      "placed": "3 / 4",
+      "state": "Paused",
+      "time": "32.798 s",
+      "status": "Right · P",
+      "output": "Return · 3/4 placed · 3/4 seen"
+    },
+    {
+      "label": "Shift recovery",
+      "placed": "4 / 4",
+      "state": "Finished",
+      "time": "37.890 s",
+      "status": "Settled · 4 lifted",
+      "output": "Settled"
+    },
+    {
+      "label": "touch while paused",
+      "placed": "0 / 4",
+      "state": "已暂停",
+      "time": "0.982 s",
+      "status": "手动 · A 叠在 P · 14.96 mm",
+      "output": "A 叠在 P · 14.96 mm"
+    },
+    {
+      "label": "pause during recovery",
+      "placed": "0 / 4",
+      "state": "已暂停",
+      "time": "1.038 s",
+      "status": "手动 · A ↑ 10.0 mm · 入位",
+      "output": "1.038 s · 38 接触"
+    },
+    {
+      "label": "touch recovery",
+      "placed": "4 / 4",
+      "state": "已结束",
+      "time": "20.352 s",
+      "status": "手动 · 全部归位 · 4 块抬起",
+      "output": "全部归位"
+    },
+    {
+      "label": "blank overhead",
+      "placed": "0 / 2",
+      "state": "已结束",
+      "time": "0.000 s",
+      "status": "首帧标记不可用 · 0 次重试",
+      "output": "首帧标记不可用"
+    },
+    {
+      "label": "return to stack",
+      "placed": "1 / 4",
+      "state": "已暂停",
+      "time": "0.000 s",
+      "status": "可拖动字母",
+      "output": ""
+    }
+  ],
+  "desktop": {
+    "width": 664.4375,
+    "height": 403.1875,
+    "documentOverflow": 0,
+    "overflow": [],
+    "overlap": []
+  },
+  "inspector": {
+    "rgba": [
+      "7db7f7d031cae80bbbf777278a7291ac16dd264f66a5d22f937025425ce08d8a",
+      "d54e2d906a16246aa079b559865dd32a7a268c025343be4c527aa5a9ab2c4fae",
+      "6c7dd1902481135081253bafc8e06fa6ddbb4bd1b783d32f545c8f5ae6259fed"
+    ],
+    "measurement": "Grasp check\nLeft · 35.00 mm · free\nRight · 35.00 mm · free\n\nLifted above 65 mm with both fingers loaded · None yet\n\nEmpty grasp recoveries · 0 Time · 0.000 s\n\nLast estimated rise · A +10.21 mm · 0.000 s\n\nLeft\n-6.13 mm\nOverhead\n0 mm\nRight\n+6.12 mm\n\nThe dashed line marks the overhead tag midpoint. The numbers give the horizontal shift of the measured center (top minus side). A 6 mm shift implies a 10 mm rise.\n\nLeft · Δx -6.13 mm → Δz 10.21 mm\n\nRight · Δx 6.12 mm → Δz 10.21 mm"
+  },
+  "dragContact": "Grasp check\nLeft · 35.00 mm · free\nRight · 35.00 mm · free\n\nLifted above 65 mm with both fingers loaded · None yet\n\nEmpty grasp recoveries · 0 Time · 20.352 s\n\nA on P · 14.99 mm · 20.352 s\n\nSupport load at release check · 0.069 N\n\nLast estimated rise · A +10.00 mm · 20.352 s\n\nLeft\n-6.00 mm\nOverhead\n0 mm\nRight\n+6.00 mm\n\nThe dashed line marks the overhead tag midpoint. The numbers give the horizontal shift of the measured center (top minus side). A 6 mm shift implies a 10 mm rise.\n\nLeft · Δx -6.00 mm → Δz 10.00 mm\n\nRight · Δx 6.00 mm → Δz 10.00 mm",
+  "phone": {
+    "width": 354.890625,
+    "height": 283,
+    "documentOverflow": 0,
+    "overflow": [],
+    "overlap": []
+  }
+}

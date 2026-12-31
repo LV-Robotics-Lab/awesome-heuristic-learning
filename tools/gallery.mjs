@@ -25,6 +25,7 @@ const choices=[
   ['?grip=rehearse-base&seed=845241#pen','384'],
   ['#pen','6,144'],['#ball','210,000'],['#dex5s-pair','740.50'],['?slip=2&orbit=clock#dex5s-pair','740.50'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#cyberdex','124'],['?dexMove=roll#cyberdex','124'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#g1-snowboard','5,166'],['#boneseed','8,700'],['#g1nav','270,652'],['?course=turn&navSeed=42#g1nav','67,663'],['#g1-996','93/96'],['#g1flip','2,016'],['#zero-nn-g1','355'],['#agendex','962'],['?graspScene=belt#agendex','219'],['?graspScene=bowl&seed=20001#agendex','219'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['?task=shuffle&layout=27#jepa-copula','54'],
+  ['?task=stack#jepa-copula','496,860'],['?task=stack&revision=single&layout=28#jepa-copula','19.370'],
   ['?task=disturb&push=2&layout=20000#jepa-copula','400'],['#jepa4plus1','4,391'],['?revision=v2#jepa4plus1','23,423'],
   ['?task=cube&revision=first#jepa4plus1','4,391'],['?revision=state#jepa4plus1','1,449'],['#giuliano','4,057'],['#jepa1827','7,500'],['?task=airpods_insertion&arm=white&layout=first-2&revision=masked#jepa1827','2,880'],
   ['?task=rs-Lift&seed=300000&servo=0#golf-robot','1,982'],['?task=rs-Stack&seed=300025&servo=1#golf-robot','1,982'],['?task=rs-PickPlaceCan&seed=300048&servo=0#golf-robot','1,982'],['?task=rs-NutAssemblySquare&seed=300098&servo=1#golf-robot','1,982'],
