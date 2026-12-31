@@ -1,0 +1,10 @@
+{
+  "program": "digits.ss2",
+  "bytes": 13,
+  "sha256": "db1297c0d09d98cc387c89eafae0c593228f603e60d653efab60452c1dc46ad6",
+  "split": "test",
+  "correct": 9504,
+  "total": 10000,
+  "percent": 95.04,
+  "predictions_sha256": "a7380ba7fee2a59c7f1375631d18614cae28198adfdef6c5025c3fef3afac142"
+}

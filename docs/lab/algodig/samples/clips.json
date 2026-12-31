@@ -1,0 +1,107 @@
+{
+  "words": [
+    "日本",
+    "大学",
+    "公司",
+    "可能",
+    "列表",
+    "政府",
+    "发展",
+    "一些",
+    "学院",
+    "提供"
+  ],
+  "clips": [
+    {
+      "id": 56,
+      "label": 6,
+      "role": "fixed",
+      "sha": "82a8f36b5afd431dbc9ecb738f6f78eec1f8922d0a174850ddaef944e5220901",
+      "source": "206168f321aeac202a4b232fe8162207dbdc5c6dabd71907c6f1ff46cac4404c"
+    },
+    {
+      "id": 450,
+      "label": 6,
+      "role": "broken",
+      "sha": "8103bd6a189d2cc97d450c6eca68cc490e996472186da85d34f0b841ae0b0c3d",
+      "source": "d5e6ad38165c5c4db04d6c5de7b0eee8e379c5eb38a076eeec9d63190b434b84"
+    },
+    {
+      "id": 5,
+      "label": 9,
+      "role": "miss",
+      "sha": "f2e9578d21174a1e48f4a4bd2dcc3df7151b23ee01dc9713aa5b33d5ab4b39c4",
+      "source": "01edfcebee5ca1c18eedddc669157004ddc633123f05841074d387bbb4433396"
+    },
+    {
+      "id": 1,
+      "label": 0,
+      "role": "both",
+      "sha": "fbc02df7390502dd0f59a37902fb0e6f876e26fae8a23401ab9806231f6708c6",
+      "source": "004c24072acc2db05b670638cd5bbf92859957e8f0b7454675cdd775e1dbbf64"
+    },
+    {
+      "id": 2,
+      "label": 1,
+      "role": "both",
+      "sha": "e8f37c05c4e7ef3e1a2967695e752b0f70b305ef13ec0c1c222f79e5c5e2c0e8",
+      "source": "00af58d628919819810fa438a663b7241b4b01e0261884a925f61e6a68523f0c"
+    },
+    {
+      "id": 16,
+      "label": 2,
+      "role": "both",
+      "sha": "ea2c57718d2fc45588cfb73428c0d9a251932714f4be0bf1cded8c38a977785f",
+      "source": "0b9c4c87543464ba0b518222f1633c0c8d503260d1d4b3cecbbccb301bf5f5d9"
+    },
+    {
+      "id": 35,
+      "label": 3,
+      "role": "both",
+      "sha": "6667d36616341b507b5f6ab15e7f76a19bfd7843b7525a4cd8708aedf642f9d1",
+      "source": "1714d759306842d6d371af636b020d08e81819ffe7c8f964b7abd707b84f3892"
+    },
+    {
+      "id": 3,
+      "label": 4,
+      "role": "both",
+      "sha": "bfd97ce184f44aa1a71d20535d9cbac8a1c17022c0e3ccb1f88145542600fa8c",
+      "source": "01088bfa8672fae4ae9cdc7cd16c346c3e2ef745073c79196e472ae9349fc5ef"
+    },
+    {
+      "id": 14,
+      "label": 5,
+      "role": "both",
+      "sha": "ef7eac781d36010f31f44fb2f382d18972bcf7e38f659584772e9152821719e3",
+      "source": "0a22dd5eab76334797931500c9dd9e658777cf762bf528327c6c0bce5a8b13b3"
+    },
+    {
+      "id": 22,
+      "label": 6,
+      "role": "both",
+      "sha": "b2e4401525bfe5d5b1adb4fc85c1c151b2fad494e17ee3ce67985e5c5c30517f",
+      "source": "0ddee0ea9cfbfdeef0b7cd1c35e65302263aa12616161011fe4565c010d4285c"
+    },
+    {
+      "id": 19,
+      "label": 7,
+      "role": "both",
+      "sha": "818a81f4b19c722c7d02d6da06ae6b96e0a6557d852dc971bfd3095de642f556",
+      "source": "0bef62789afdbe844edb9346818541d46ff8fa18e23c429414c97190e2af93e1"
+    },
+    {
+      "id": 11,
+      "label": 8,
+      "role": "both",
+      "sha": "6d5890b3719bff7bccd9f6aa454215f8c650fe6154146d1bcccfe6c0c83b2911",
+      "source": "0587eef7cdbd36d1cd7d57e48c3466f5657c0aa38192f7b92ccc06f408c78caa"
+    },
+    {
+      "id": 17,
+      "label": 9,
+      "role": "both",
+      "sha": "7a4560a4fc1a9b3416fedc24250071cb608c34ad2675f5d8168ea7384578e8ea",
+      "source": "0ba2d406dc6a4dc1b38c3d4aaaedcfec4a737a00e2d735c862203b64956a02e3"
+    }
+  ]
+}

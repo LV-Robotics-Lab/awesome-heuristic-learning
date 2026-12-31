@@ -89,7 +89,8 @@ window.postLinks = {
   },
   "wukong-hl": {
     "Code": "https://github.com/joojie/wukong-hl-bot",
-    "X": "https://x.com/hackthecycle/status/2138412152100888785"
+    "X": "https://x.com/hackthecycle/status/2138412152100888785",
+    "Original post": "https://x.com/hackthecycle/status/2138411241450492192"
   },
   "locomotion-challenge": {
     "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
@@ -202,7 +203,8 @@ window.postLinks = {
     "Hardware trials": "https://jiahuilei.com/blog/heuristic-mimic/",
     "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
     "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
-    "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515"
+    "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
+    "Hardware video": "https://x.com/JiahuiLei1998/status/2138449133363200409"
   },
   "turntable-letters": {
     "X": "https://x.com/ziang_cao/status/2137888749824639213",

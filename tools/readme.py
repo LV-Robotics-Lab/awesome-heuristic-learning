@@ -24,6 +24,12 @@ GROUPS = {
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
+    'Ablations':'消融实验','Benchmarks':'评测','Body trials':'全身实测','Counterexample':'反例',
+    'Decoder':'解码器','English':'英文说明','Environment':'环境','Full body':'全身','Hand':'手部',
+    'Hardware video':'真机视频','Interpreter':'解释器','LiDAR':'激光雷达','Listener':'听音判定',
+    'Original post':'首帖','Policies':'策略','Recording':'动作回放','Revisions':'改写记录',
+    'Specification':'格式规范','Standing test':'站立伸手','Transfer test':'迁移测试','Variants':'版本',
+    'Video guide':'视频说明','Viewer':'查看器','Web source':'网页源码','Workbench':'实验环境',
     'Pen simulation':'转笔仿真','Fresh seeds':'新种子','Comparison':'对照测试','Rehearsal':'预演','Pen':'转笔','Feedback':'反馈',
     'Lookup table':'查找表', 'Near the wrist':'腕部失误', 'PPO retest':'PPO 复测',
     'Robot model':'机器人模型','Dynamics':'动力学','Author reply':'作者回复',
@@ -197,7 +203,7 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-RUNNABLE = {'myo-reach','sharpa-lift','o1','baxter','ocr','g1nav','nerone','mmpga','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'algodig','myo-reach','sharpa-lift','o1','baxter','ocr','g1nav','nerone','mmpga','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 # Alternate programs share an existing simulation and its tab.
 VARIANTS = {
     'zou4': {'demo': 'go2', 'query': 'walk=gerald&test=main&seed=5000000'},

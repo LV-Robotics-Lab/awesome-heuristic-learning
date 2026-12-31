@@ -1,4 +1,4 @@
-import {menu as myoMenu} from '../myo-hand/menu.js';
+import {menu as myoMenu} from '../myo-hand/menu.js?v=body1';
 import {menu as pairMenu} from '../baoding/menu.js';
 import {menu as cyberMenu} from '../cyberdex/menu.js';
 import {diceSource} from './dice-source.js';
@@ -22,7 +22,7 @@ export function handControls(id,query,t,svg){
   const wide=stress&&isPaired(seed);
   const options=single?null:{wuji:name,seed,wide,task:balls?'balls':'dice'};
   const selected=myo?id:baoding?'pinky':retarget||cyber?id:cube?'dexcuber':single?'ball':balls?'pinky':'paced';
-  const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['paced',t('Flip die','骰子')],['cyberdex','CyberDex'],['dexcuber',t('Cube','魔方')],['dex-keypoints',t('Retarget','重定向')],['myo-reach',t('MyoHand','肌肉手')]];
+  const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['paced',t('Flip die','骰子')],['cyberdex','CyberDex'],['dexcuber',t('Cube','魔方')],['dex-keypoints',t('Retarget','重定向')],['myo-reach',t('MyoSuite','肌肉控制')]];
   const tabs=family.map(([value,label])=>'<button type="button" data-hand="'+value+'" aria-pressed="'+(selected===value)+'">'+label+'</button>');
   const head='<div class="hand-modes" role="group" aria-label="'+t('Hand task','掌内操作')+'">'+tabs.join('')+'</div>';
   if(myo)return myoMenu(head,query,t);

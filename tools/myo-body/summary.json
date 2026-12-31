@@ -1,0 +1,279 @@
+{
+  "browser": "159.0.8154.113",
+  "numpy": "2.4.6",
+  "native": {
+    "python": "3.12.15",
+    "system": "Darwin",
+    "arch": "arm64",
+    "versions": {
+      "absl-py": "2.5.1",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "colorednoise": "2.2.0",
+      "etils": "1.15.0",
+      "Farama-Notifications": "0.0.6",
+      "filelock": "4.7.0",
+      "flatten-dict": "0.6.0",
+      "fsspec": "2026.9.0",
+      "glfw": "2.11.1",
+      "gymnasium": "1.2.3",
+      "ml_collections": "1.1.0",
+      "mujoco": "3.11.0",
+      "myo-sim": "0.3.0",
+      "MyoSuite": "3.2.0",
+      "numpy": "2.5.4",
+      "packaging": "26.4",
+      "PyOpenGL": "4.0.0",
+      "PyYAML": "6.0.5",
+      "scipy": "1.18.1",
+      "termcolor": "3.4.0",
+      "typing_extensions": "4.16.0",
+      "zipp": "4.1.2",
+      "musclemimic-models": "1.0.6"
+    },
+    "source": "7c8f7c55e55b8bbab479c88e44971f556128e394"
+  },
+  "operations": 27,
+  "suspensions": {
+    "0": 546,
+    "1": 273,
+    "2": 273,
+    "3": 273,
+    "4": 546,
+    "5": 546,
+    "6": 2184,
+    "7": 546,
+    "8": 546,
+    "9": 2184,
+    "10": 273,
+    "11": 27300,
+    "12": 9555,
+    "13": 9555,
+    "14": 9555,
+    "15": 27300,
+    "16": 27300,
+    "17": 136500,
+    "18": 54600,
+    "19": 54600,
+    "20": 54600,
+    "21": 54600,
+    "22": 54600,
+    "23": 54600,
+    "24": 54600,
+    "25": 54600,
+    "26": 546
+  },
+  "owners": {
+    "trial": 165165,
+    "Controller.__call__": 27573,
+    "choose": 4368,
+    "expand": 2184,
+    "ActivationFeedback.__call__": 191100,
+    "StandingArm.step": 163800,
+    "StandingArm.observe": 109200,
+    "adjust": 28665,
+    "_body": 546
+  },
+  "instrumentedTicks": 54600,
+  "nativeInputTicks": 54600,
+  "random_feedback": {
+    "n": 256,
+    "success": {
+      "author": 254,
+      "native": 254,
+      "browser": 254
+    },
+    "below20": {
+      "author": 242,
+      "native": 242,
+      "browser": 242
+    },
+    "authorNative": [],
+    "nativeBrowser": [],
+    "strictNativeBrowser": [],
+    "nativeSameInputChanged": 5275,
+    "hitChanges": 0,
+    "standingChanges": 0,
+    "contactChanges": 1,
+    "incomplete": 0,
+    "faults": 0,
+    "max": {
+      "target_m": 5.551115123125783e-17,
+      "start_obs": 0,
+      "same_cmd": 0.000004172325134277344,
+      "loop_cmd": 0.000027293339371681213,
+      "excitation": 0.000015795230865478516,
+      "activation": 0.000013661718444635262,
+      "tip_mm": 0.0017434358596801758,
+      "error_mm": 0.0008008508052199659,
+      "root_mm": 0.0003565896913304556,
+      "head_mm": 0.00047495387356377705
+    }
+  },
+  "fixed_feedback": {
+    "n": 1,
+    "success": {
+      "author": 1,
+      "native": 1,
+      "browser": 1
+    },
+    "below20": {
+      "author": 1,
+      "native": 1,
+      "browser": 1
+    },
+    "authorNative": [],
+    "nativeBrowser": [],
+    "strictNativeBrowser": [],
+    "nativeSameInputChanged": 0,
+    "hitChanges": 0,
+    "standingChanges": 0,
+    "contactChanges": 0,
+    "incomplete": 0,
+    "faults": 0,
+    "max": {
+      "target_m": 0,
+      "start_obs": 0,
+      "same_cmd": 0,
+      "loop_cmd": 0.0004552602767944336,
+      "excitation": 0.00032463669776916504,
+      "activation": 0.00030471732771875093,
+      "tip_mm": 0.01780688762664795,
+      "error_mm": 0.017946097672092876,
+      "root_mm": 0.007361976676500959,
+      "head_mm": 0.010575001904600256
+    }
+  },
+  "extra_feedback": {
+    "n": 16,
+    "success": {
+      "native": 16,
+      "browser": 16
+    },
+    "below20": {
+      "native": 15,
+      "browser": 15
+    },
+    "authorNative": [],
+    "nativeBrowser": [],
+    "strictNativeBrowser": [],
+    "nativeSameInputChanged": 425,
+    "hitChanges": 0,
+    "standingChanges": 0,
+    "contactChanges": 0,
+    "incomplete": 0,
+    "faults": 0,
+    "max": {
+      "target_m": 2.7755575615628914e-17,
+      "start_obs": 0,
+      "same_cmd": 5.774199962615967e-7,
+      "loop_cmd": 6.556510925292969e-7,
+      "excitation": 7.152557373046875e-7,
+      "activation": 5.550961011957511e-7,
+      "tip_mm": 0.00011920928955078125,
+      "error_mm": 0.000048110966152314916,
+      "root_mm": 0.000055984010760568026,
+      "head_mm": 0.00006923234852074245
+    }
+  },
+  "random_open": {
+    "n": 256,
+    "success": {
+      "author": 251,
+      "native": 251,
+      "browser": 251
+    },
+    "below20": {
+      "author": 241,
+      "native": 241,
+      "browser": 241
+    },
+    "authorNative": [],
+    "nativeBrowser": [],
+    "strictNativeBrowser": [],
+    "nativeSameInputChanged": 0,
+    "hitChanges": 0,
+    "standingChanges": 0,
+    "contactChanges": 0,
+    "incomplete": 0,
+    "faults": 0,
+    "max": {
+      "target_m": 5.551115123125783e-17,
+      "start_obs": 0,
+      "same_cmd": 0,
+      "loop_cmd": 0,
+      "excitation": 1.1920928955078125e-7,
+      "activation": 1.402902625180502e-7,
+      "tip_mm": 0.00011920928955078125,
+      "error_mm": 0.00003306398866698146,
+      "root_mm": 0.00005600169039610137,
+      "head_mm": 0.00006103962268966256
+    }
+  },
+  "fixed_open": {
+    "n": 1,
+    "success": {
+      "author": 1,
+      "native": 1,
+      "browser": 1
+    },
+    "below20": {
+      "author": 1,
+      "native": 1,
+      "browser": 1
+    },
+    "authorNative": [],
+    "nativeBrowser": [],
+    "strictNativeBrowser": [],
+    "nativeSameInputChanged": 0,
+    "hitChanges": 0,
+    "standingChanges": 0,
+    "contactChanges": 0,
+    "incomplete": 0,
+    "faults": 0,
+    "max": {
+      "target_m": 0,
+      "start_obs": 0,
+      "same_cmd": 0,
+      "loop_cmd": 0,
+      "excitation": 0,
+      "activation": 2.9693159264709834e-8,
+      "tip_mm": 0.00011920928955078125,
+      "error_mm": 0.000028524298500087752,
+      "root_mm": 0.00005600169039610137,
+      "head_mm": 0.00005867358066069528
+    }
+  },
+  "extra_open": {
+    "n": 16,
+    "success": {
+      "native": 16,
+      "browser": 16
+    },
+    "below20": {
+      "native": 15,
+      "browser": 15
+    },
+    "authorNative": [],
+    "nativeBrowser": [],
+    "strictNativeBrowser": [],
+    "nativeSameInputChanged": 0,
+    "hitChanges": 0,
+    "standingChanges": 0,
+    "contactChanges": 0,
+    "incomplete": 0,
+    "faults": 0,
+    "max": {
+      "target_m": 2.7755575615628914e-17,
+      "start_obs": 0,
+      "same_cmd": 0,
+      "loop_cmd": 0,
+      "excitation": 1.4901161193847656e-8,
+      "activation": 2.9800367284948948e-8,
+      "tip_mm": 0.00011920928955078125,
+      "error_mm": 0.000031798919508219115,
+      "root_mm": 0.00005600169039610137,
+      "head_mm": 0.00005970773964136811
+    }
+  }
+}

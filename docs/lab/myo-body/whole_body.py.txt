@@ -1,0 +1,239 @@
+"""Custom world-frame right fingertip reach on a free-root MyoSuite model."""
+
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+from .feedback import ActivationFeedback
+
+CENTER = np.array([-0.250, -0.160, 1.130])
+STEPS = 100
+
+
+def expand(p):
+    """Broadcast a pulse to paired trunk and leg groups and two independent arms."""
+    out = np.full(354, -0.42, "f")
+    out[:24], out[24:186], out[186:210] = p[:3]
+    for a in (274, 314):
+        u = out[a : a + 40]
+        u[:] = p[3]
+        u[14:17], u[17:23], u[[24, 28]] = p[4:7]
+        u[33], u[35], u[37:], u[:6] = p[7:11]
+    out[242:274] = p[11]
+    out[210:242] = p[12:44]
+    return np.clip(out, -1.0, 1.0)
+
+
+@lru_cache(None)
+def read():
+    with np.load(Path(__file__).with_name("anticipate.npz")) as lib:
+        hist = lib["xyz"].astype(float) * 1e-5 + CENTER
+        return {"start": lib["start"], "u": lib["u"], "q": hist[:, -4:], "hist": hist}
+
+
+def choose(lib, goal, caution=0.015, rounds=4, spread=6):
+    """Greedily blend only compatible programs, penalizing distant interpolations."""
+    q, u = lib["q"], lib["u"]
+    err = q - goal
+    peak = np.sqrt((err**2).sum(-1).max(-1))
+    order = np.argsort(peak)
+    # Include parents that are close in action space even if the target is far.
+    seed = order[:spread]
+    a, b = err[seed], u[seed].copy()
+    hist = lib["hist"][seed].copy()
+    ids = order[:96]
+    extra = np.flatnonzero(((u - u[order[0]]) ** 2).sum((1, 2)) < 0.12)
+    ids = np.union1d(ids, extra[:72])
+    deltas = err[ids]
+    programs = u[ids]
+    ratios = np.array([-0.24, -0.12, -0.06, 0.0, 0.08, 0.15, 0.25, 0.375, 0.5, 0.625, 0.75, 0.88])
+    penalties = np.zeros(len(seed))
+    for k in range(rounds):
+        direct = deltas[None] - a[:, None]
+        candidates = a[:, None, None] + ratios[:, None, None, None] * direct[:, None]
+        dist = np.sqrt(np.sum(candidates**2, axis=-1).max(-1))
+        du = programs[None] - b[:, None]
+        gap = np.sum(du**2, axis=(-2, -1))
+        # Charge a premium when the action sequences differ too much.
+        penalty = (1 - ratios[:, None]) * penalties[:, None, None] + (
+            caution * np.abs(ratios * (1 - ratios))[:, None] * gap[:, None]
+        )
+        cost = dist + penalty
+        pick = cost.reshape(len(seed), -1).argmin(1)
+        r, j = np.unravel_index(pick, cost.shape[1:])
+        s = np.arange(len(seed))
+        a = candidates[s, r, j]
+        b += (ratios[r, None, None] * du[s, j]).astype("f")
+        hist += ratios[r, None, None] * (lib["hist"][ids[j]] - hist)
+        penalties = penalty[s, r, j]
+        scores = cost[s, r, j]
+        if k == 0:
+            keep = np.argsort(scores)[:2]
+            hist = hist[keep]
+            seed, a, b, penalties, scores = (
+                seed[keep],
+                a[keep],
+                b[keep],
+                penalties[keep],
+                scores[keep],
+            )
+    best = int(np.argmin(scores))
+    track = hist[best]
+    grid = np.arange(65, 101)
+    timeline = (65, 70, 75, 80, 85, 86, 90, 95, 100)
+    nominal = np.stack([np.interp(grid, timeline, x) for x in track.T], axis=1)
+    return b[best].clip(-1.0, 1.0), nominal
+
+
+# Direct right arm recruitment. One group per movement axis.
+REFLEX_GAINS = np.array(
+    [
+        0.047303,
+        0.028653,
+        0.024237,
+        -0.009507,
+        0.003739,
+        0.006589,
+        0.010651,
+        -0.025595,
+        0.018785,
+        -0.020083,
+        -0.004921,
+        0.005763,
+        0.026849,
+        0.027483,
+        -0.018985,
+        -0.009304,
+        5.309923,
+        5.652293,
+        1.860658,
+        1.420583,
+    ]
+)
+
+
+def adjust(a, delta, nominal, j, memory, gain):
+    target = min(35, max(21, j + round(gain[17])))
+    drift = delta - nominal[j]
+    if j:
+        memory[1] = 0.57 * memory[1] + 0.43 * (drift - memory[0])
+    memory[0] = drift
+    aim = drift + nominal[target] + gain[16] * memory[1]
+    strength = gain[18] if j < 21 else gain[18] * gain[19]
+    x, y, z = np.clip(100.0 * aim, -2.0, 2.0) * strength
+    a = a.copy()
+    a[215] += gain[0] * x
+    a[220] += gain[1] * x
+    a[224] += gain[2] * x
+    a[213] += gain[3] * x
+    a[212] += gain[4] * x
+    a[212] += gain[5] * y
+    a[217] += gain[6] * y
+    a[224] += gain[7] * y
+    a[222] += gain[8] * y
+    a[213] += gain[9] * y
+    a[220] += gain[10] * y
+    a[213] += gain[11] * z
+    a[230] += gain[12] * z
+    a[231] += gain[13] * z
+    a[225] += gain[14] * z
+    a[227] += gain[15] * z
+    return a.clip(-1.0, 1.0)
+
+
+class Controller:
+    def __init__(self, library=None, gain=0.24, reflex=REFLEX_GAINS):
+        self.feedback = ActivationFeedback(354, 5, gain, slow_channels=210)
+        self.lib = read() if library is None else library
+        self.step = 0
+        self.reflex = reflex
+        self.memory = np.zeros((2, 3))
+
+    def __call__(self, obs):
+        if self.step == 0:
+            goal = obs[:3] + obs[3:6]
+            tail, track = choose(self.lib, goal)
+            self.commands = [expand(v) for v in [self.lib["start"], *tail]]
+            self.nominal = goal - track
+        i = self.step
+        self.step += 1
+        a = self.commands[int(i >= 45) + int(i >= 65) + int(i >= 85)]
+        if i >= 65:
+            a = adjust(a, obs[3:6], self.nominal, i - 65, self.memory, self.reflex)
+        return self.feedback(a, obs[6:])
+
+
+def make_env(random=True):
+    """Create a 1 s reach. The original muscles, ground contacts and floating root are intact."""
+    import gymnasium as gym
+    import mujoco as mj
+    import myosuite  # noqa: F401  Register MyoSuite environments.
+    from myosuite.terms.base_action import sigmoid_muscle_activation
+
+    class StandingArm(gym.Env):
+        def __init__(self):
+            self.source = gym.make("myoMuscleMimicFullbody-v0")
+            self.model, self.data = self.source.unwrapped.model, self.source.unwrapped.data
+            m = self.model
+            if not (
+                m.nu == m.na == 354
+                and np.array_equal(m.actuator_actadr, np.arange(354))
+                and np.allclose(m.actuator_dynprm[:210, :2], [0.015, 0.05])
+                and np.allclose(m.actuator_dynprm[210:, :2], [0.01, 0.04])
+                and m.opt.timestep == 0.002
+                and m.actuator(210).name == "DELT1"
+                and m.actuator(274).name == "addbrev_r"
+                and np.all(m.actuator_dyntype == int(mj.mjtDyn.mjDYN_MUSCLE))
+            ):
+                raise ValueError("Unexpected whole body muscle model")
+            self.action_space = gym.spaces.Box(-1.0, 1.0, (354,), dtype=np.float32)
+            self.observation_space = gym.spaces.Box(-np.inf, np.inf, (360,), dtype=np.float32)
+            if mj.mj_name2id(m, mj.mjtObj.mjOBJ_SITE, "IFtip") < 0:
+                raise RuntimeError("Install musclemimic-models==1.0.6 before starting Python.")
+            self.tip = m.site("IFtip").id
+            self.head = m.body("head").id
+
+        def observe(self):
+            d = self.data
+            point = d.site_xpos[self.tip].copy()
+            delta = self.target - point
+            error = float(np.linalg.norm(delta))
+            self.upright &= bool(d.qpos[2] > 0.88 and d.xpos[self.head, 2] > 1.40)
+            info = {
+                "distance_m": error,
+                "solved": self.upright and error < 0.025,
+                "upright": self.upright,
+                "marker_xyz": point,
+                "target_xyz": self.target.copy(),
+                "root_height": float(d.qpos[2]),
+                "head_height": float(d.xpos[self.head, 2]),
+            }
+            return np.r_[point, delta, d.act].astype("f"), info
+
+        def reset(self, *, seed=None, options=None):
+            super().reset(seed=seed)
+            self.source.reset(seed=0)
+            offset = self.np_random.uniform(-0.06, 0.06, 3) if random else np.zeros(3)
+            self.target = np.asarray((options or {}).get("target", CENTER + offset), dtype=float)
+            if self.target.shape != (3,) or not np.isfinite(self.target).all():
+                raise ValueError("Target must be a finite XYZ vector in metres")
+            self.time, self.upright = 0, True
+            return self.observe()
+
+        def step(self, action):
+            a = np.asarray(action, dtype=np.float32)
+            if not self.action_space.contains(a):
+                raise ValueError("Expected 354 normalized muscle commands")
+            self.data.ctrl[:] = sigmoid_muscle_activation(a, np)
+            mj.mj_step(self.model, self.data, 5)
+            mj.mj_kinematics(self.model, self.data)
+            self.time += 1
+            obs, info = self.observe()
+            done = not self.upright or bool(self.data.warning.number.any())
+            return obs, -info["distance_m"], done, self.time >= STEPS, info
+
+        def close(self):
+            self.source.close()
+
+    return StandingArm()

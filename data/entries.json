@@ -328,21 +328,24 @@
     "id": "myo-reach",
     "category": "control",
     "name": [
-      "Heuristic Muscle Control",
-      "启发式肌肉控制"
+      "MyoSuite · Muscle control",
+      "MyoSuite · 肌肉控制"
     ],
     "author": "Siyuan Liu",
     "year": 2026,
     "summary": [
-      "A controller coordinates 39 muscles to place five fingertips on separate targets. It uses measured errors to choose short bursts of muscle activity.",
-      "用 39 块肌肉把五个指尖分别移到目标位置。控制器根据实测偏差选择下一组短脉冲。"
+      "Move five fingertips with 39 muscles or try to stay upright while reaching with a 354-muscle body. Compare a rehearsed reach with one corrected by feedback.",
+      "用 39 块肌肉移动五个指尖，也可以在 354 块肌肉的站立模型上伸手，比较预演动作与反馈修正。"
     ],
     "links": {
       "Code": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/tree/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl",
       "Hand": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl/hand.py",
       "Results": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/results/README.md",
       "Project": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/README.md",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/myo-hand"
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/myo-hand",
+      "Full body": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl/whole_body.py",
+      "Standing test": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?myoTask=body&myoSeed=15970075#myo-reach",
+      "Body trials": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/myo-body"
     },
     "detail": [
       "On 256 random starts, Python and Chrome passed the same 252 on the combined error test. Only 56 kept every fingertip within 20 mm for the last 15 steps. For a separate standing reach with 354 muscles, the authors report 251/256 without correction and 254/256 with feedback.",
@@ -694,6 +697,75 @@
       "why": [
         "The development notes connect falls and sensor failures to changes in the program.",
         "开发记录列出了跌倒、传感器失效和相应的程序改动。"
+      ]
+    }
+  },
+  {
+    "id": "go2-hits",
+    "category": "control",
+    "name": [
+      "Go2 · Three hits",
+      "Go2 · 三次侧撞"
+    ],
+    "author": "Chorispora",
+    "year": 2026,
+    "summary": [
+      "A quadruped crosses an uneven lane as three pendulums strike it. After a blow, the controller briefly relies on acceleration while its feet slip.",
+      "四足机器人穿越起伏跑道，接受三次摆锤侧撞。感到撞击时，程序短暂改用加速度估计侧移，避免被打滑的脚误导。"
+    ],
+    "links": {
+      "Code": "https://github.com/Chorispora/go2-three-hits/blob/d42639ec3598a6a9fe2bf3f7b8f17d4dc64c63f9/policy.cpp",
+      "Revisions": "https://github.com/Chorispora/go2-three-hits/blob/d42639ec3598a6a9fe2bf3f7b8f17d4dc64c63f9/REPRODUCE.md",
+      "Protocol": "https://github.com/Chorispora/go2-three-hits/blob/d42639ec3598a6a9fe2bf3f7b8f17d4dc64c63f9/PROTOCOL.md",
+      "Results": "https://github.com/Chorispora/go2-three-hits/blob/d42639ec3598a6a9fe2bf3f7b8f17d4dc64c63f9/results/frozen/final.csv",
+      "X": "https://x.com/Chorispto/status/2138547121871781892",
+      "Code post": "https://x.com/Chorispto/status/2138547396015796728",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go2-hits"
+    },
+    "detail": [
+      "A 500 Hz controller reads the IMU, joints and foot loads and sends 12 torques. We reran all 500 seeds in four MuJoCo settings and matched every recorded field. One trial exceeded 55° of tilt and another finished 32.9 cm off center. The other 1,998 passed. Hardware performance remains untested.",
+      "500 Hz 控制器读取惯性、关节和足底载荷，输出 12 路力矩。我们在四种 MuJoCo 条件下各复跑 500 个种子，逐项核对原始结果。一局倾斜超过 55°，另一局过线偏离中线 32.9 厘米，其余 1,998 局通过。尚无真机测试。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Chorispora/go2-three-hits/blob/d42639ec3598a6a9fe2bf3f7b8f17d4dc64c63f9/REPRODUCE.md",
+      "why": [
+        "The team traced failed crossings to lateral drift and feet caught between tiles, then revised the controller before the next paired test.",
+        "作者从失败局识别出侧漂和卡脚问题，修正控制器后再做配对评测。"
+      ]
+    }
+  },
+  {
+    "id": "monobow",
+    "category": "control",
+    "name": [
+      "MonoBow · Listen between bow strokes",
+      "MonoBow · 听音调整运弓"
+    ],
+    "author": "Fan Chou",
+    "year": 2026,
+    "summary": [
+      "A simulated robot plays one open violin string. It checks pitch, level and periodicity before deciding whether to try a different bow stroke.",
+      "机器人在仿真中拉响一根小提琴空弦，检查音高、音量与周期性，决定是否换动作重试。"
+    ],
+    "links": {
+      "Code": "https://github.com/fanchou/MonoBow/blob/0a5773319307a4c73debd2081b6f732fec3de8ec/monobow/learner.py",
+      "Listener": "https://github.com/fanchou/MonoBow/blob/0a5773319307a4c73debd2081b6f732fec3de8ec/monobow/listener.py",
+      "Tests": "https://github.com/fanchou/MonoBow/blob/0a5773319307a4c73debd2081b6f732fec3de8ec/ACCEPTANCE.md",
+      "Results": "https://github.com/fanchou/MonoBow/blob/0a5773319307a4c73debd2081b6f732fec3de8ec/evidence/robust-summary.json",
+      "X": "https://x.com/FanChou99460678/status/2138561684486942857",
+      "Code post": "https://x.com/FanChou99460678/status/2138561807644299400"
+    },
+    "detail": [
+      "The first-stage report counts 185 of 196 conditions on the first attempt and 196 with up to three attempts. Each retry resets the simulation with the same disturbance. This test measures two seconds of stable sound on a tuned A string.",
+      "第一阶段报告中，196 种工况有 185 种首弓通过，允许最多三弓后全部通过。每次重试都在相同扰动下重新初始化仿真。这里评测的是已调音 A 弦上两秒的稳定发声。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/FanChou99460678/status/2138561684486942857",
+      "why": [
+        "The author describes an HL experiment. The released learner searches motion parameters within a specified template and evaluates synthesized audio.",
+        "作者将它称作启发式学习实验。公开程序在给定动作模板里搜索参数，根据合成录音评分。"
       ]
     }
   },
@@ -1232,6 +1304,41 @@
     }
   },
   {
+    "id": "strokesum",
+    "category": "recognition",
+    "name": [
+      "StrokeSum v2 · MNIST",
+      "StrokeSum v2 · 手写数字"
+    ],
+    "author": "bookworm1000-cyber",
+    "year": 2026,
+    "summary": [
+      "Eight stroke IDs determine ten digit prototypes. The missing two follow from a sum constraint. Scribble turns the prototypes into a classifier.",
+      "只存八个笔画编号，再用求和约束恢复另外两个。Scribble 解释器用这十个原型识别数字。"
+    ],
+    "links": {
+      "Code": "https://github.com/bookworm1000-cyber/strokesum-13/blob/b7736f395b73ed25fa8f8292ab2c375cd4a5409f/digits.ss2",
+      "Decoder": "https://github.com/bookworm1000-cyber/strokesum-13/blob/b7736f395b73ed25fa8f8292ab2c375cd4a5409f/strokesum.py",
+      "Interpreter": "https://github.com/Karaoki15/scribble/blob/bea8ebf20f82124901677fe88523ce38270a720e/scribble.c",
+      "Training": "https://github.com/bookworm1000-cyber/strokesum-13/blob/b7736f395b73ed25fa8f8292ab2c375cd4a5409f/train.py",
+      "Results": "https://github.com/bookworm1000-cyber/strokesum-13/blob/b7736f395b73ed25fa8f8292ab2c375cd4a5409f/results.json",
+      "Discussion": "https://x.com/dqj5182/status/2138546825284268127",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/strokesum"
+    },
+    "detail": [
+      "We reproduced 9,504 correct predictions on 10,000 MNIST tests and matched the complete prediction digest. The 13 bytes encode eight choices in a custom language. They expand to 20 bytes before Scribble draws and scores the strokes. The interpreter and decoder are counted separately.",
+      "复跑 MNIST 一万张测试图，答对 9,504 张，整组预测的摘要也一致。13 字节是专用语言中八个独立选择的编码，解码后交给 Scribble 绘制与评分的程序有 20 字节。解释器和解码器另计。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/bookworm1000-cyber/strokesum-13/blob/b7736f395b73ed25fa8f8292ab2c375cd4a5409f/train.py",
+      "why": [
+        "A search over the training set chooses the code under a fixed decoder. The interpreter supplies image features and the distance metric.",
+        "在固定解码规则下用训练集搜索编码，图像特征和距离度量由解释器提供。"
+      ]
+    }
+  },
+  {
     "id": "ftlc",
     "category": "recognition",
     "name": [
@@ -1334,6 +1441,103 @@
         "作者记录了程序结构的修改，并在留出的种子上检验。爬坡车从看速度改为查规划表，单倒立摆则加了一条显式的回中条件。"
       ],
       "source": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/heuristic_policy_explainer.md#structural-vs-scalar-changes"
+    }
+  },
+  {
+    "id": "rgb-gauges",
+    "category": "control",
+    "name": [
+      "Acrobot · Learning from failures",
+      "Acrobot · 从失败记录改写程序"
+    ],
+    "author": "重粒子 baryon",
+    "year": 2026,
+    "summary": [
+      "A program reads six colored gauges and chooses an elbow torque. Does showing it trial histories during development help it swing up faster?",
+      "控制器从六条彩色仪表读数，选择肘部力矩。如果改写时能看到试跑记录，摆起来会更快吗？"
+    ],
+    "links": {
+      "Code": "https://github.com/baryon/heuristic-learning-lab/tree/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies",
+      "Method": "https://github.com/baryon/heuristic-learning-lab/blob/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/docs/04-feedback-comparison.zh-CN.md",
+      "Tests": "https://github.com/baryon/heuristic-learning-lab/blob/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/task/judge.py",
+      "X": "https://x.com/lilong/status/2138611266419863820",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/rgb-gauges"
+    },
+    "detail": [
+      "Both groups got two revisions. Across three branches on 300 common starts, rules alone took 70.42 steps on average. Seeing training runs reduced that to 64.53. In 2,800 local runs every policy succeeded. Three step counts differed from the release, all for the starting rule.",
+      "两组都允许改写两轮。三对程序在相同 300 个标准开局上运行，只读规则的平均用 70.42 步，看过训练记录的用 64.53 步。本机 2,800 局全部成功，与原记录相差的 3 个步数均出现在初版。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/baryon/heuristic-learning-lab/blob/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/README.md",
+      "why": [
+        "The experiment varies access to training feedback while holding the number of revisions fixed.",
+        "在允许相同改写次数的情况下，实验单独改变开发时能看到的反馈。"
+      ]
+    }
+  },
+  {
+    "id": "promptpo",
+    "category": "control",
+    "name": [
+      "Prompted Policy Optimization",
+      "Prompted Policy Optimization · 提示优化策略"
+    ],
+    "author": "Hatgis-Kessell and Brunskill",
+    "year": 2026,
+    "summary": [
+      "An LLM revises executable policies using feedback. On Reacher the fifth policy chooses an elbow configuration and uses joint errors to drive the arm.",
+      "语言模型根据反馈改写策略代码。在 Reacher 上，第五轮程序先选定肘部构型，再根据关节偏差驱动机械臂。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2605.30719",
+      "Code": "https://github.com/Stephanehk/PromptPO/blob/d025b783dd6d20cd31f84d42ce19b65388e855a6/train_policy_via_prompting.py",
+      "Policies": "https://github.com/Stephanehk/PromptPO/tree/d025b783dd6d20cd31f84d42ce19b65388e855a6/representitive_policies",
+      "Discussion": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/22",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/promptpo"
+    },
+    "detail": [
+      "We compared two snapshots from six tasks on the same 64 starts per task. Round 5 improved return over round 1 on 63 Reacher starts and 59 Swimmer starts. It lost all 64 comparisons on HalfCheetah. These are local evaluations of released programs.",
+      "六个任务各用相同的 64 个开局比较两版程序。第五轮的回报在 Reacher 有 63 局更高，Swimmer 有 59 局更高，HalfCheetah 则 64 局全部更低。这些数字是本站复测公开程序的结果。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/Stephanehk/PromptPO/blob/d025b783dd6d20cd31f84d42ce19b65388e855a6/train_policy_via_prompting.py",
+      "why": [
+        "The optimizer proposes executable decision rules, evaluates them and feeds the results into a later prompt.",
+        "优化器提出可执行的决策规则，评测后把结果送进下一轮提示。"
+      ]
+    }
+  },
+  {
+    "id": "mountain-velocity",
+    "category": "control",
+    "name": [
+      "MountainCar · Follow the velocity",
+      "山谷小车 · 顺势加速"
+    ],
+    "author": "@yiyeguhu",
+    "year": 2026,
+    "summary": [
+      "Gravity starts the car. The controller pushes in the direction of travel, increasing thrust with speed up to a cap of 0.25.",
+      "小车先靠重力起步，随后按速度方向加力。速度越大，推力越大，上限为 0.25。"
+    ],
+    "links": {
+      "X": "https://x.com/yiyeguhu/status/2138380713531679050",
+      "Environment": "https://gymnasium.farama.org/environments/classic_control/mountain_car_continuous/",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/classic"
+    },
+    "detail": [
+      "The post reports 99.33 mean return. We ran the formula on MountainCarContinuous-v0 with Gymnasium 1.2.3, float32 actions and seeds 0–999. The car reached the summit on every start and averaged 99.3309. The author did not specify seeds.",
+      "原帖报告平均回报 99.33。我们用 Gymnasium 1.2.3 的 MountainCarContinuous-v0 和 float32 动作复算，种子 0–999 全部登顶，平均回报 99.3309。原帖没有指定种子。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/yiyeguhu/status/2138380713531679050",
+      "why": [
+        "The author supplies the complete velocity rule. The development history is unavailable.",
+        "作者给出了完整速度规则，没有披露逐版改动。"
+      ]
     }
   },
   {
@@ -1837,7 +2041,8 @@
       "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/imagenet",
       "Essay": "https://trinkle23897.github.io/beating-neural-nets/#en",
       "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet",
-      "Other tasks": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/four-cv-tasks"
+      "Other tasks": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/four-cv-tasks",
+      "Transfer test": "https://x.com/YunbeiZhang/status/2138510108707656042"
     },
     "scope": {
       "kind": "named",
@@ -1845,6 +2050,40 @@
       "why": [
         "Agents revised the feature extraction and classification pipeline after evaluations. A fixed version then fits and uses numerical parameters. Its reported accuracy depends on that training.",
         "智能体依据评测改进特征提取和分类流程。定下来的程序仍需拟合和使用参数，报告的准确率包含这个训练步骤。"
+      ]
+    }
+  },
+  {
+    "id": "exoplanet",
+    "category": "recognition",
+    "name": [
+      "Transit vetting · Kepler, K2 and TESS",
+      "系外行星 · 凌星候选筛选"
+    ],
+    "author": "Joshwong1908",
+    "year": 2026,
+    "summary": [
+      "Is a dip in starlight a planet transit or a false positive? A 141-byte formula checks the shape of the dip and the difference between odd and even events.",
+      "恒星变暗是行星凌星，还是误报？141 字节程序比较亮度谷的形状，以及奇数次和偶数次事件的差异。"
+    ],
+    "links": {
+      "Code": "https://github.com/Joshwong1908/exoplanet-150b/blob/bd4047df8f05680f8ffcb91a223dd6e67dc85fbe/models/exo_champ.py",
+      "Variants": "https://github.com/Joshwong1908/exoplanet-150b/tree/bd4047df8f05680f8ffcb91a223dd6e67dc85fbe/models_sub1k",
+      "Search": "https://github.com/Joshwong1908/exoplanet-150b/blob/bd4047df8f05680f8ffcb91a223dd6e67dc85fbe/freeze.md",
+      "Data": "https://huggingface.co/datasets/bingbangboom/exoplanet-transit-detection",
+      "X": "https://x.com/Joshzwg/status/2138459625204969550",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/exoplanet"
+    },
+    "detail": [
+      "The period and transit time are known in advance. We reran the four formulas on all 1,534 eligible test stars. The 141-byte version caught 890 of 945 planets and produced 290 false alarms. The 896-byte version caught 871 with 215 false alarms. Their F1 scores were 0.8376 and 0.8577.",
+      "输入已按已知周期和凌星时刻对齐。我们在 1,534 颗符合条件的测试恒星上复算四种公式。945 个真行星候选中，141 字节版找出 890 个、误报 290 个，896 字节版找出 871 个、误报 215 个，F1 分别为 0.8376 和 0.8577。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/Joshwong1908/exoplanet-150b/blob/bd4047df8f05680f8ffcb91a223dd6e67dc85fbe/freeze.md",
+      "why": [
+        "The authors selected exponents and thresholds on training stars, validated the choices and froze the formulas before scoring.",
+        "作者在训练样本上选择指数和阈值，经验证后冻结程序，再在测试集上评分。"
       ]
     }
   },
@@ -2514,7 +2753,8 @@
       "Policy": "https://github.com/joojie/wukong-hl-bot/blob/197e45de5a0e6edeba0d1003d69226ede22c6727/src/policy.rs",
       "Vision": "https://github.com/joojie/wukong-hl-bot/blob/197e45de5a0e6edeba0d1003d69226ede22c6727/src/vision.rs",
       "Iterations": "https://github.com/joojie/wukong-hl-bot/blob/197e45de5a0e6edeba0d1003d69226ede22c6727/README.md",
-      "X": "https://x.com/hackthecycle/status/2138412152100888785"
+      "X": "https://x.com/hackthecycle/status/2138412152100888785",
+      "Original post": "https://x.com/hackthecycle/status/2138411241450492192"
     },
     "note": [
       "The pinned policy file is 4,944 bytes. Screen processing and input handling live in other modules. The author has yet to report a frozen multi-run benchmark. The reply describes a game, so it supplies no real-robot trials.",
@@ -6115,7 +6355,8 @@
       "Report": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/README.md",
       "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
       "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
-      "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515"
+      "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
+      "Hardware video": "https://x.com/JiahuiLei1998/status/2138449133363200409"
     },
     "detail": [
       "The input is a stream of target poses plus the robot’s joint and inertial measurements. Every 40 ms the planner can revise its torque plan. Every 4 ms the tracker corrects it using the estimated state. The simulator advances twice between motor commands.",
@@ -6131,6 +6372,37 @@
       "why": [
         "A coding agent revised the controller after tracking errors and falls in randomized simulations. The deployed code combines state estimation, model predictive control and feedback.",
         "编程智能体根据随机化仿真中的摔倒和跟踪误差修改程序。执行时由状态估计、模型预测控制和反馈控制共同决定动作。"
+      ]
+    }
+  },
+  {
+    "id": "lavira-hw",
+    "category": "control",
+    "name": [
+      "LaViRA · Hardware manipulation",
+      "LaViRA · 真机操作"
+    ],
+    "author": "Hongyu Ding",
+    "year": 2026,
+    "summary": [
+      "The author describes repairing Python manipulation code from real robot failure logs while keeping the visual model frozen.",
+      "作者根据真机失败日志修改 Python 操作程序，视觉语言模型保持冻结。"
+    ],
+    "links": {
+      "X": "https://x.com/hongyu39608/status/2138594916179833179",
+      "Video guide": "https://x.com/hongyu39608/status/2138594921749848476",
+      "Challenge reply": "https://x.com/hongyu39608/status/2138596571533185413"
+    },
+    "detail": [
+      "The post reports about 58 KB of Python and 100 autonomous demonstrations on six robots. A frozen vision-language model is part of the system. The demonstrations do not establish a trial success rate or a zero-network locomotion result.",
+      "原帖报告了约 58 KB 的 Python 程序和六台真机上的 100 次自主演示，系统仍使用冻结的视觉语言模型。演示次数不能推算成功率，也不能当作零神经网络的行走成绩。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/hongyu39608/status/2138594916179833179",
+      "why": [
+        "The author reports using real failures to revise the code. Evidence here is the public hardware demonstration.",
+        "作者说明根据真机失败修改程序，现有证据为公开的硬件演示。"
       ]
     }
   },
@@ -6539,25 +6811,29 @@
     "id": "flight-lab",
     "category": "control",
     "name": [
-      "Flying robots in C++",
-      "C++ 飞行机器人"
+      "Flying robots · Four tasks",
+      "飞行机器人 · 四类任务"
     ],
-    "author": "xinjiu612",
+    "author": "Xijie Huang",
     "year": 2026,
     "summary": [
       "Fly through gates, evade obstacles, track a moving target or explore a map in four browser simulations.",
       "在作者的四种浏览器仿真里穿越门框、绕开障碍、追踪移动目标或探索地图。"
     ],
     "links": {
+      "Code": "https://github.com/xinjiu612/hl-flying-robotics/tree/778e819caa50bb8fb56bb23ba7173f47ce0d7226",
+      "Benchmarks": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/benchmarks/README.md",
+      "Training": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/hl_agent/README.md",
+      "LiDAR": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/ros/src/hl_planner/include/hl_planner/policies/dynamic_lidar_compact.hpp",
+      "Web source": "https://github.com/xinjiu612/hl-flying-robotics-web",
       "Article": "https://xinjiu612.github.io/hl-flying-robotics-web/",
-      "Code": "https://github.com/xinjiu612/hl-flying-robotics-web",
       "Playground": "https://xinjiu612.github.io/hl-flying-robotics-web/#playground?task=2",
       "Racing": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/wasm_src/racing.cpp",
       "X": "https://x.com/xinjiu612/status/2138570401689305156"
     },
     "detail": [
-      "A coding agent begins with a hover controller. It compiles each revision, inspects flights on public tests and repeats. The author then freezes the program for separate tests. In the flight lab a worker runs the C++ simulators and controllers locally in WebAssembly.",
-      "编程智能体从悬停程序出发，反复编译、试飞并检查公开测试。作者再冻结程序，单独评测。原站用 WebAssembly 在浏览器内执行 C++ 仿真器和控制器。"
+      "The project ships Python and ROS 1 entry points, benchmark drivers and prompts. Starting from hover, an agent compiles revisions and tests them on public trials. The author reports 62/64 blind trials for compact LiDAR avoidance and 44/48 for the racing performance controller. The browser playground has its own cases.",
+      "主仓库包含 Python、ROS 1、测试环境和提示词。智能体从悬停起步，编译修改后的代码并在公开场景试飞。作者报告小型激光雷达避障版盲测通过 62/64，竞速性能版为 44/48。浏览器练习场另有自己的测试场景。"
     ],
     "scope": {
       "kind": "named",
@@ -6726,6 +7002,70 @@
       "why": [
         "The author released the score and described dropping features. The post leaves the search procedure and the English evaluation split open.",
         "作者公布了打分函数并提到精简特征，尚未说明具体的搜索过程以及英文评测划分。"
+      ]
+    }
+  },
+  {
+    "id": "algodig",
+    "category": "recognition",
+    "name": [
+      "AlgoDig · Ten Chinese words",
+      "AlgoDig · 十个中文词"
+    ],
+    "author": "nickfast2025",
+    "year": 2026,
+    "summary": [
+      "Can a recording of 发展 sound like 大学 to a classifier? Split a word into thirds and watch the scores change.",
+      "为什么把「发展」识别成「大学」？把声音分成三段，观察十个词怎样重新排序。"
+    ],
+    "links": {
+      "Code": "https://github.com/nickfast2025/AlgoDig/tree/10e7b09ab0c0fc0b288639a5928705198028f13a/digs/001-fisher/replication",
+      "Method": "https://github.com/nickfast2025/AlgoDig/blob/10e7b09ab0c0fc0b288639a5928705198028f13a/digs/001-fisher/README.md",
+      "Results": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/algodig",
+      "Example": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?digClip=56#algodig",
+      "Counterexample": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?digClip=450#algodig"
+    },
+    "detail": [
+      "We fitted both Fisher models on 2,109 MSWC recordings and tested on 530 recordings from other speakers. Adding three regions fixed 23 errors and introduced four, taking the score from 477 to 496 correct. All 530 browser rankings for each model match our Python run. The authors released aggregates only.",
+      "用 2,109 条 MSWC 录音重训两种 Fisher 模型，另用不同说话人的 530 条录音测试。增加三段特征后改对 23 条，改错 4 条，答对数从 477 升到 496。每个模型的 530 次浏览器排序都与本机 Python 一致。原作者只公开了汇总统计。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/nickfast2025/AlgoDig/blob/10e7b09ab0c0fc0b288639a5928705198028f13a/README.md#L119",
+      "why": [
+        "The team tested alternatives for preserving word order. The gallery fits the released classifier from labeled speech.",
+        "团队根据实验调整了保留语序的方式。网页使用公开训练程序从有标注的语音拟合分类器。"
+      ]
+    }
+  },
+  {
+    "id": "pitch-msp",
+    "category": "recognition",
+    "name": [
+      "Questions or statements?",
+      "陈述还是疑问？"
+    ],
+    "author": "@pv_moss",
+    "year": 2026,
+    "summary": [
+      "Can a short C++ program hear whether a Mandarin speaker is asking a question?",
+      "一小段 C++ 程序能听出一句普通话是在提问吗？"
+    ],
+    "links": {
+      "X": "https://x.com/pv_moss/status/2138571722760548390",
+      "Follow-up": "https://x.com/pv_moss/status/2138572448052469891",
+      "English": "https://x.com/pv_moss/status/2138582593666740321"
+    },
+    "detail": [
+      "The author reports 35/40 for a 5,925-byte core on the one-speaker MSPB intonation task, then 72.22% after changing both speaker and sentences. The post gives no runnable source for an independent check.",
+      "作者报告 5,925 字节的核心代码在单人 MSPB 语调题上答对 35/40，更换说话人和句子后为 72.22%。原帖未提供可供独立复算的完整程序。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/pv_moss/status/2138571722760548390",
+      "why": [
+        "The public thread gives an input task and a distribution change. The executable and full evaluation split are unavailable.",
+        "原帖说明任务及输入分布的改变。尚缺可执行程序和完整评测划分。"
       ]
     }
   },
@@ -7361,6 +7701,73 @@
       "why": [
         "Evaluation targets frozen, agent-written code and independently validates whether each physical counterexample is solvable; it does not demonstrate a new learned policy.",
         "评测针对冻结的智能体生成程序，独立验证物理反例的可解性；并非新的学习策略。"
+      ]
+    }
+  },
+  {
+    "id": "offline-browser",
+    "category": "algorithms",
+    "name": [
+      "Heuristic Computer Use · Offline tasks",
+      "Heuristic Computer Use · 离线任务"
+    ],
+    "author": "sunheyi6",
+    "year": 2026,
+    "summary": [
+      "A browser program needs to find an order, export a file, click a colored target or write a ticket. Sometimes the requested item is missing.",
+      "浏览器程序需要查订单、导出文件、点击色块或新建工单。有时目标根本不存在。"
+    ],
+    "links": {
+      "Code": "https://github.com/sunheyi6/heuristic-computer-use/blob/f51784d879813d2e33755322537330d651271a16/records/browser/evidence/policy.py",
+      "Workbench": "https://github.com/sunheyi6/heuristic-computer-use/blob/f51784d879813d2e33755322537330d651271a16/records/browser/workbench.html",
+      "Tests": "https://github.com/sunheyi6/heuristic-computer-use/blob/f51784d879813d2e33755322537330d651271a16/records/browser/cases.py",
+      "Revisions": "https://github.com/sunheyi6/heuristic-computer-use/blob/f51784d879813d2e33755322537330d651271a16/records/browser/README.md",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/offline-browser"
+    },
+    "detail": [
+      "On the same 96 synthetic cases, round 2 passed 84. Round 3 and its 6,905-byte version each passed all 96. Our offline Chromium rerun reproduced every verdict, answer, download and event. Eleven action sequences varied across the 288 runs.",
+      "在同一批 96 个合成任务上，第二轮通过 84 个。第三轮及其 6,905 字节压缩版各通过 96 个。本站离线运行 Chromium，288 次的判定、答案、下载和页面事件都一致，11 次的动作序列存在差异。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/sunheyi6/heuristic-computer-use/blob/f51784d879813d2e33755322537330d651271a16/README.md",
+      "why": [
+        "The authors use agent feedback to rewrite executable rules. This comparison uses their local synthetic workbench.",
+        "作者根据智能体反馈改写可执行规则。这里比较的是本地合成任务。"
+      ]
+    }
+  },
+  {
+    "id": "gshl",
+    "category": "generation",
+    "name": [
+      "gshl · Compressing 3D scenes",
+      "gshl · 三维场景压缩"
+    ],
+    "author": "firede",
+    "year": 2026,
+    "summary": [
+      "A Rust codec compresses a trained Gaussian scene for a browser viewer. The input is a collection of 3D splats.",
+      "Rust 编解码器接收已经训练好的三维高斯场景，压缩后供浏览器查看。"
+    ],
+    "links": {
+      "Code": "https://github.com/firede/gshl/tree/ae953aa4287968d3c6288a10567682e74c8f74f9",
+      "Specification": "https://github.com/firede/gshl/blob/ae953aa4287968d3c6288a10567682e74c8f74f9/SPEC.md",
+      "Ablations": "https://github.com/firede/gshl/blob/ae953aa4287968d3c6288a10567682e74c8f74f9/results/ablation.json",
+      "Viewer": "https://firede.github.io/gshl/viewer.html?lang=en",
+      "X": "https://x.com/firede/status/2138499339379225055",
+      "Code post": "https://x.com/firede/status/2138499346916331737"
+    },
+    "detail": [
+      "The author reports 31.4× compression relative to the original PLY on nine held-out scenes in the high preset. Encoding takes existing splats as input. It does not train or reconstruct a scene from photographs.",
+      "作者报告高质量档在九个留出场景上的平均压缩倍数为 31.4，基准为原始 PLY 文件。编码器读取现成的高斯场景，无需从照片重新训练。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/firede/status/2138499339379225055",
+      "why": [
+        "The author explicitly connects the codec to Heuristic Learning. The released benchmark compares rate and rendering quality.",
+        "作者把编码器的开发与启发式学习联系起来，公开基准比较码率和渲染质量。"
       ]
     }
   }

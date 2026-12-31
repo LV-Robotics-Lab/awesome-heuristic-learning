@@ -1,0 +1,117 @@
+"""Evaluate a frozen action sequence or the online feedback controllers."""
+
+import argparse
+import csv
+from multiprocessing import get_context
+from pathlib import Path
+
+import numpy as np
+
+from . import OPEN_LOOP, TASKS, make_env, make_policy, plan
+
+
+def trial(env, name, seed, mode):
+    task = TASKS[name]
+    obs, _ = env.reset(seed=seed)
+    if obs.shape != (task.obs_size,) or env.action_space.shape != (task.muscles,):
+        raise ValueError(f"Unexpected model layout for {name}")
+    if mode == "open":
+        actions = plan(name, obs)
+        actions.setflags(write=False)
+    elif mode == "feedback":
+        controller = make_policy(name)
+    else:
+        raise ValueError(mode)
+
+    hits, errors = [], []
+    stable = True
+    for t in range(task.steps):
+        action = actions[t] if mode == "open" else controller(obs)
+        if not env.action_space.contains(action):
+            raise ValueError(f"Invalid command at step {t}")
+        obs, _, done, limit, info = env.step(action)
+        fault = env.unwrapped.data.warning.number.any() or not np.isfinite(obs).all()
+        if name.startswith("hand-"):
+            delta = obs[61:76]
+        elif name == "arm-fixed":
+            delta = obs[39:42]
+        elif name == "torso":
+            delta = obs[-3:]
+        else:
+            stable &= bool(info["upright"])
+            delta = obs[3:6]
+        errors.append(1000.0 * np.linalg.norm(delta.reshape(-1, 3), axis=1))
+        hits.append(bool(info["solved"]))
+        if done or limit or fault:
+            break
+    complete = len(hits) == task.steps and not done and not fault
+    peak = float(np.max(errors[-15:]))
+    return {
+        "task": name,
+        "mode": mode,
+        "seed": seed,
+        "steps": len(hits),
+        "fault": int(fault),
+        "complete": int(complete),
+        "success": int(complete and stable and all(hits[-15:])),
+        "peak_point_mm": round(peak, 5) if complete else "",
+        "below20": int(complete and stable and peak < 20.0),
+    }
+
+
+def batch(args):
+    name, mode, seeds = args
+    env = make_env(name)
+    try:
+        return [trial(env, name, seed, mode) for seed in seeds]
+    finally:
+        env.close()
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("tasks", nargs="*", help="Default runs all tasks supported by the mode.")
+    p.add_argument("--mode", choices=["open", "feedback", "both"], default="open")
+    p.add_argument("--episodes", type=int, default=1, help="Random targets per task")
+    p.add_argument("--seed", type=int, default=15970000)
+    p.add_argument("--jobs", type=int, default=1)
+    p.add_argument("--csv", type=Path)
+    args = p.parse_args()
+    if min(args.jobs, args.episodes) < 1 or args.seed < 0:
+        p.error("Provide positive jobs and episodes, and a nonnegative seed.")
+    available = OPEN_LOOP if args.mode == "open" else TASKS
+    names = args.tasks or list(available)
+    if len(set(names)) != len(names) or not set(names).issubset(available):
+        p.error("Choose distinct tasks for this mode from " + ", ".join(available))
+
+    jobs = []
+    for name in names:
+        n = 1 if name.endswith("-fixed") else args.episodes
+        seeds = range(args.seed, args.seed + n)
+        modes = ("open", "feedback") if args.mode == "both" else (args.mode,)
+        for mode in modes:
+            if mode == "open" and name not in OPEN_LOOP:
+                continue
+            jobs.extend((name, mode, seeds[j::args.jobs]) for j in range(min(n, args.jobs)))
+    if args.jobs == 1:
+        groups = list(map(batch, jobs))
+    else:
+        with get_context("spawn").Pool(min(args.jobs, len(jobs))) as pool:
+            groups = pool.map(batch, jobs)
+    rows = sorted((r for g in groups for r in g), key=lambda r: (r["task"], r["mode"], r["seed"]))
+    for name, mode in sorted({(r["task"], r["mode"]) for r in rows}):
+        group = [r for r in rows if r["task"] == name and r["mode"] == mode]
+        peaks = [r["peak_point_mm"] for r in group if r["complete"]]
+        peak = f"{np.median(peaks):.2f} mm" if peaks else "n/a"
+        print(f"{name:13} {mode:9} {sum(r['success'] for r in group):3}/{len(group)} holds"
+              f"   median peak {peak}   faults {sum(r['fault'] for r in group)}")
+    if args.csv:
+        args.csv.parent.mkdir(parents=True, exist_ok=True)
+        with args.csv.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()

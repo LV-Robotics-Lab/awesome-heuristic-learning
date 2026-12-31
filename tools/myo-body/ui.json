@@ -1,0 +1,234 @@
+{
+  "version": "159.0.8154.113",
+  "checks": [
+    {
+      "name": "layout",
+      "width": 1440,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "orbit keeps the observation"
+    },
+    {
+      "name": "feedback",
+      "first": [
+        "B15",
+        "B22",
+        "W155",
+        "W42",
+        "W47",
+        "W70"
+      ],
+      "reflex": 65,
+      "seed": 15970075,
+      "peak": 22.439165115356445
+    },
+    {
+      "name": "layout",
+      "width": 320,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 350,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 375,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 390,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 410,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 460,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 525,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 575,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 620,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 640,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 800,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 1024,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 1280,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "open loop",
+      "seed": 15970075,
+      "peak": 27.484663009643555
+    },
+    {
+      "name": "layout",
+      "width": 390,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "fixed",
+      "seed": 15970000,
+      "policy": "feedback",
+      "peak": 2.7484586238861084
+    },
+    {
+      "name": "layout",
+      "width": 320,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 375,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 414,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 610,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 768,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 1024,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 1280,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "return through hand picker"
+    }
+  ]
+}

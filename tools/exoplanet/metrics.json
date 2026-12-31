@@ -1,0 +1,72 @@
+{
+  "eligible": 1534,
+  "positives": 945,
+  "test_sha256": "67842c1ae9dcdc0782c5fb5069d1d0e496193f591dc27c0c7f6a5e549be0ee08",
+  "numpy": "2.4.1",
+  "models": [
+    {
+      "file": "models/exo_champ.py",
+      "bytes": 141,
+      "sha256": "94ffea6ce8f2059af64346c66050a685e482fa0d96ee13fed397fe1565e39fea",
+      "metrics": {
+        "tp": 890,
+        "fp": 290,
+        "fn": 55,
+        "tn": 299,
+        "f1": 0.8376470588235294,
+        "acc": 0.7750977835723598,
+        "auc": 0.8244068953746373
+      },
+      "matches": true,
+      "predictions": "58ab657d96e9767c3778af0d4406226f0a4986c63d8ebdcac4ecc5a399bc6df6"
+    },
+    {
+      "file": "models_sub1k/exo_sub1k_14t.py",
+      "bytes": 896,
+      "sha256": "87aa30ad050db62e37b7d0ea20f220e5920e1e7162fec3f9f5eab1c52fb02113",
+      "metrics": {
+        "tp": 871,
+        "fp": 215,
+        "fn": 74,
+        "tn": 374,
+        "f1": 0.8577055637616937,
+        "acc": 0.8116036505867015,
+        "auc": 0.8772720331294185
+      },
+      "matches": true,
+      "predictions": "85af40338fab4ab4de8fc64ed16241d0e384d08a468e3ccadc5784d35cdf696c"
+    },
+    {
+      "file": "models_sub1k/exo_sub1k_26t.py",
+      "bytes": 970,
+      "sha256": "9b24141263f28d659ba7b87070a61335611e366e6aed3945ef86dd24739211af",
+      "metrics": {
+        "tp": 852,
+        "fp": 194,
+        "fn": 93,
+        "tn": 395,
+        "f1": 0.8558513309894525,
+        "acc": 0.8129074315514994,
+        "auc": 0.8784937253528086
+      },
+      "matches": true,
+      "predictions": "2c20c56119593b7e549529e1a6a4c2e045c754a8416721329780d4ad3203b80e"
+    },
+    {
+      "file": "models_sub1k/exo_sub1k_30t.py",
+      "bytes": 996,
+      "sha256": "fcc5308f4ea90fe06603839ad78205f37805c578ca373919c7ebc2dca8152c6c",
+      "metrics": {
+        "tp": 862,
+        "fp": 206,
+        "fn": 83,
+        "tn": 383,
+        "f1": 0.8564331843020367,
+        "acc": 0.8116036505867015,
+        "auc": 0.880619110500265
+      },
+      "matches": true,
+      "predictions": "7a3ad2350ca361aa3dd373b65ddd30c1bc68f8520a4f752aa11d662ad2cae11a"
+    }
+  ]
+}

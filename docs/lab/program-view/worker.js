@@ -19,6 +19,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='sketch-4kb'?await import('../sketch-4kb/engine.js'):
       id==='penlogic'?await import('../penlogic/engine.js'):
       id==='evolved-nir'?await import('../evolved-nir/engine.js'):
+      id==='algodig'?await import('../algodig/engine.js'):
       id==='wake-score'?await import('../wake-score/engine.js'):
       id==='lambda-star'?await import('../lambda-star/engine.js'):
       id==='nlp-rules'?await import('../nlp-rules/engine.js'):await import('../table-grid/engine.js');

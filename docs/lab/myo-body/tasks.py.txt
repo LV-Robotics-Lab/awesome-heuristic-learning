@@ -1,0 +1,55 @@
+"""MyoSuite task descriptions and constructors."""
+
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Task:
+    env_id: str
+    steps: int
+    muscles: int
+    obs_size: int
+    tolerance_mm: float
+
+
+TASKS = {
+    "body-random": Task("myoMuscleMimicFullbody-v0", 100, 354, 360, 25.0),
+    "body-fixed": Task("myoMuscleMimicFullbody-v0", 100, 354, 360, 25.0),
+    "arm-fixed": Task("myoArmReachFixed-v0", 150, 50, 92, 12.5),
+    "torso": Task("myoTorsoPoseFixed-v0", 200, 216, 276, 10.0),
+    "hand-random": Task("myoHandReachRandom-v0", 100, 39, 115, 62.5),
+    "hand-fixed": Task("myoHandReachFixed-v0", 100, 39, 115, 62.5),
+}
+
+
+def make_env(name):
+    """Create a task. The body and torso tasks add custom world-space goals."""
+    task = TASKS[name]
+    if name == "torso":
+        from .torso import make_env as make_torso
+
+        return make_torso()
+    if name.startswith("body-"):
+        from .whole_body import make_env as make_body
+
+        return make_body(random=name == "body-random")
+    import gymnasium as gym
+    import myosuite  # noqa: F401  Register MyoSuite environments.
+
+    return gym.make(task.env_id)
+
+
+def make_policy(name):
+    """Build the feedback comparison. Create a new controller after each reset."""
+    if name not in TASKS:
+        raise KeyError(name)
+    if name == "arm-fixed":
+        from .arm_fixed import ArmReach as Controller
+    elif name == "torso":
+        from .torso import Controller
+    elif name.startswith("body-"):
+        from .whole_body import Controller
+    else:
+        from .hand import Controller
+    return Controller()

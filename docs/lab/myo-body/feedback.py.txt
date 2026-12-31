@@ -1,0 +1,32 @@
+"""Per-muscle integral feedback. Inputs are normalized commands and measured activation."""
+
+import numpy as np
+
+
+class ActivationFeedback:
+    """Track a separate nominal muscle activation for each channel."""
+
+    def __init__(self, size, substeps, gain, slow_channels=0):
+        self.expected = np.zeros(size)
+        self.debt = np.zeros(size)
+        self.substeps = substeps
+        self.gain = gain
+        # The trunk activates and relaxes more slowly than the limbs.
+        self.rise = np.full(size, 0.01)
+        self.fall = np.full(size, 0.04)
+        self.rise[:slow_channels] = 0.015
+        self.fall[:slow_channels] = 0.05
+
+    def __call__(self, action, measured):
+        if not self.gain:
+            return action.copy()
+        self.debt += self.expected - measured
+        bias = self.gain * self.debt / np.clip(self.expected, 0.01, 0.20)
+        u = np.clip(action + np.clip(bias, -0.10, 0.10), -1.0, 1.0)
+        # Roll the nominal activation forward one control interval at 2 ms per tick.
+        drive = 1 / (1 + np.exp(-5 * (action - 0.5)))
+        for _ in range(self.substeps):
+            scale = 0.5 + 1.5 * self.expected
+            tau = np.where(drive > self.expected, self.rise * scale, self.fall / scale)
+            self.expected += 0.002 * (drive - self.expected) / tau
+        return u.astype(np.float32)

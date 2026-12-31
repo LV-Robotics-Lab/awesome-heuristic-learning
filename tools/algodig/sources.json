@@ -1,0 +1,27 @@
+{
+  "rev": "10e7b09ab0c0fc0b288639a5928705198028f13a",
+  "base": "digs/001-fisher/replication/",
+  "files": {
+    "features.py": "eedcadf5a0df40f984efad673e329899728a2808e07c4d7e5dea1704561cc0e1",
+    "audiomnist.py": "777b58edb49c5ec31e28dc620e8a02803d216445f3e6ee7bae0171eb4f6487a1",
+    "blind/prepare.py": "c95640dfc66bc1a51a1a5486d04c382aaa553687b7ad122c7b6b4897ed23fcec",
+    "blind/data.py": "f2570486b35217d778a6a4e2a7358d0cd39be1857e008adbe77890e469a1fb29",
+    "checks/common.py": "5bbfdc9d1d3064c1fbc28ca8a49555caf66b4160b6fb30dc9c8fa9a75889b6fc",
+    "checks/fisher_diagnostic.py": "3ec2a97b6f355aa993535e2e418bae8ad9dae23921d8b7447f43c3c2c49c96c7",
+    "extension/transform.py": "38f5e9d06038aafebe07eee49e661d1e49c38e4736f3771d42354a89b79b8d32",
+    "fisher/recipe.py": "4f20579471471bc43c5358fb502560aba5815a0f6c1dfb6e3bbc6e3bcf5a3284",
+    "front.py": "f4fc88d56a7eb611c758884837a608693583599e01cec0890a50417e20c912ef",
+    "many/acquire.py": "6931806341ebb4efc90bae67decdc50f3c028e0faf5cbc2745d41a67afcc89a1",
+    "many/inventory.py": "12ba49655d1af46debea07ce76682299864daf30d2044a94da736cc0d7510376",
+    "many/plan.md": "a3db00cb8e6ed87461523198afb9b836f1f01f6b9e660414ae0c302d31cf19d2",
+    "many/record.json": "15fd2e48cb1c02c9327c2caa665a4d2cec5b452418770eacbd765c72c9be922e",
+    "many/sound_input.py": "f7c25f890f13690be70628013103838bbda0d5195ce51190a8342edc5607a4d2",
+    "many/train_many.py": "022b8ac4cd990f980afc385921fb42755fcf6bfb917242b3450adfc040999437",
+    "temporal_pool.py": "402a25a60e00ac31ba27b2e5f4aa42d5ebd29d18582f718803634bd5b6bdc903",
+    "stats/chinese_words.csv": "a44e9471ae723754a18dcdf20ce351194ba16fc463a7df4a5bcc6b17825a14c2",
+    "stats/languages.csv": "3a458574a5a893764d8de838d6ff4e35929289a9191938e3fbbc75fb257c453c",
+    "stats/speaker_counts.csv": "dd19954d972259f7252057cb7161b4074f568e35bb7c5f2fad5bc269f550889d",
+    "check_pool.py": "0b7718c99ff963d26f2a611cd2f541f6827aaac12993a4092f2431346b964b84",
+    "checksums/mswc.json": "bb8ed0c887d88746249dd59af7f557d6e0e39ed166484b97e99a3b9fb9924d9a"
+  }
+}

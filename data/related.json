@@ -817,7 +817,8 @@
       "Project": "https://bytehand-release.github.io/",
       "Code": "https://github.com/dqj5182/ByteHand_RELEASE/tree/c40d58aba40600dd9dd798ad2d8f9ebf7ab0134d",
       "X": "https://x.com/dqj5182/status/2138307874992554269",
-      "Paper thread": "https://x.com/dqj5182/status/2138500376043429964"
+      "Paper thread": "https://x.com/dqj5182/status/2138500376043429964",
+      "Challenge reply": "https://x.com/dqj5182/status/2138543179511263253"
     },
     "detail": [
       "On FreiHAND, 33.07% and 55.44% of joints land within one tenth of the crop width. The evaluation constructs crops using annotations, so the scores do not measure finding hands in a full image.",
@@ -1126,6 +1127,130 @@
       "why": [
         "A companion reading list with its own scope. Its project and post indexes link to primary sources.",
         "延伸阅读索引，收录标准独立，项目表和帖子表均可用于回溯原文。"
+      ]
+    }
+  },
+  {
+    "id": "hl-acp",
+    "category": "control",
+    "name": [
+      "HL-ACP · RP1 motion viewer",
+      "HL-ACP · RP1 运动回放"
+    ],
+    "author": "mkygogo",
+    "year": 2026,
+    "summary": [
+      "Inspect the pose and contact forces as an RP1 climbs stairs or brings a knee onto a ledge.",
+      "逐帧查看 RP1 爬楼梯或抬膝上平台时的姿态与接触力。"
+    ],
+    "links": {
+      "Viewer": "https://mkygogo.github.io/HL-ACP/",
+      "Recording": "https://mkygogo.github.io/HL-ACP/?mode=mantle_test&t=5.7",
+      "Code": "https://github.com/mkygogo/HL-ACP/tree/a81270c81cf8aa9fe6cdd0cc2f981ac830ea5cc3",
+      "X": "https://x.com/michael06944013/status/2138595342786670695"
+    },
+    "detail": [
+      "This release contains a 3D viewer and 50 motion files. It loads recorded kinematic references and MuJoCo runs. The controller needed to generate a new trial is missing.",
+      "该版本带有三维播放器和 50 份运动数据，加载预先记录的运动学参考和 MuJoCo 轨迹。尚缺生成新一局运动的控制器。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/mkygogo/HL-ACP/blob/a81270c81cf8aa9fe6cdd0cc2f981ac830ea5cc3/README.md",
+      "why": [
+        "Useful for examining contacts and early stops. The public viewer reproduces previously recorded motions.",
+        "适合检查接触和提前终止。公开播放器展示已有运动记录。"
+      ]
+    }
+  },
+  {
+    "id": "flick",
+    "category": "control",
+    "name": [
+      "G1 · Rainbow flick",
+      "G1 · 彩虹过人"
+    ],
+    "author": "Yichao Zhong",
+    "year": 2026,
+    "summary": [
+      "A controller reads the body and ball state and sends a latent command to a pretrained humanoid tracker.",
+      "程序读入机身和足球状态，向预训练的人形动作跟踪器输出潜空间指令。"
+    ],
+    "links": {
+      "X": "https://x.com/PeterYChong/status/2138552302927831252"
+    },
+    "detail": [
+      "The author describes 144 lines of time-varying LQR in the latent space of SuperMimic. The learned tracker supplies the joint-level behavior.",
+      "据作者说明，144 行时变 LQR 在 SuperMimic 的潜空间中规划，底层关节动作由学习得到的跟踪器执行。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/PeterYChong/status/2138552302927831252",
+      "why": [
+        "This example shows how a program can work above a trained controller.",
+        "这个例子说明程序如何与训练所得的底层控制器配合。"
+      ]
+    }
+  },
+  {
+    "id": "ifelse",
+    "category": "recognition",
+    "name": [
+      "ifElse learning · Smart home",
+      "ifElse learning · 智能家居"
+    ],
+    "author": "loredunk",
+    "year": 2026,
+    "summary": [
+      "A checksum selects a page of rules. An exact string match on that page selects a smart-home command.",
+      "程序先按校验值选到一页规则，再逐字匹配句子，查出智能家居命令。"
+    ],
+    "links": {
+      "Code": "https://github.com/loredunk/ifElse-learning/blob/7adb5f2e5b0c919b32edd60127564a6c1f551256/ifelse.py",
+      "Report": "https://github.com/loredunk/ifElse-learning/blob/7adb5f2e5b0c919b32edd60127564a6c1f551256/README.md",
+      "X": "https://x.com/GaisC777/status/2138485367724814810",
+      "Code post": "https://x.com/GaisC777/status/2138485433252356445"
+    },
+    "detail": [
+      "We checked all 1,866 phrases in the released 16-page sample. Every original phrase matched. Adding a trailing space made every lookup fail. The reported full benchmark uses a larger table that is unavailable here.",
+      "我们检查了公开的 16 页样例。1,866 句原话全部命中，在每句末尾多加一个空格后全部失配。作者报告的完整基准使用了更大的表，当前样例无法复算该成绩。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/loredunk/ifElse-learning/blob/7adb5f2e5b0c919b32edd60127564a6c1f551256/ifelse.py",
+      "why": [
+        "An exact-match baseline makes the cost of wording changes visible.",
+        "精确匹配基线揭示了措辞变化的代价。"
+      ]
+    }
+  },
+  {
+    "id": "durn",
+    "category": "recognition",
+    "name": [
+      "Durn · Bilingual input method",
+      "启椟 Durn · 中英文输入法"
+    ],
+    "author": "haxitag",
+    "year": 2026,
+    "summary": [
+      "A local C++ engine ranks bilingual input candidates and adapts to the user’s word frequencies.",
+      "本地 C++ 引擎为中英文输入候选排序，并根据个人词频调整结果。"
+    ],
+    "links": {
+      "Code": "https://github.com/haxitag/durn/blob/9dcc6d001ca3954d26b872cd9483675f4b3ea5cf/Sources/DurnEngineC/durn_engine.cpp",
+      "Project": "https://github.com/haxitag/durn/tree/9dcc6d001ca3954d26b872cd9483675f4b3ea5cf",
+      "X": "https://x.com/loverty/status/2138529383975432429"
+    },
+    "detail": [
+      "The developer describes a neural-free keystroke path and an optional asynchronous language model. The repository reports a personalization check on 60 weighted examples.",
+      "开发者说明按键处理路径不依赖神经网络，可异步选用语言模型。仓库给出了 60 个加权样本上的个性化测试。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/loverty/status/2138529383975432429",
+      "why": [
+        "The developers describe a parallel design. The public materials do not establish a code revision loop for the complete engine.",
+        "作者称其设计思路相似。现有材料未完整说明如何根据反馈迭代引擎代码。"
       ]
     }
   }

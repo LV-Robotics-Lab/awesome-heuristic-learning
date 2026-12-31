@@ -1,6 +1,8 @@
+import {picker as systemPicker,connect,bodyMenu} from '../myo-body/menu.js';
 import {route,base,extra,preset} from './preset.js';
 
 export function menu(head,q,t){
+  if(q.get('myoTask')==='body')return bodyMenu(head,q,t,trackSource);
   const cfg=preset(q.get('myoGoal'),q.get('myoSeed'));
   const selected=cfg.mode==='fixed'?'fixed':String(cfg.seed);
   const option=(v,label)=>'<option value="'+v+'"'+(String(v)===selected?' selected':'')+'>'+label+'</option>';
@@ -13,13 +15,14 @@ export function menu(head,q,t){
     Array.from({length:16},(_,i)=>option(extra+i,extra+i)).join('')+'</optgroup>'+
     (cfg.mode==='random'&&(cfg.seed<base||cfg.seed>=base+256)&&(cfg.seed<extra||cfg.seed>=extra+16)?option(cfg.seed,cfg.seed):'')+
     option('custom',t('Other seed…','自定种子…'));
-  const overlay='<div class="myo-options"><select aria-label="'+t('Five fingertip targets','五个指尖目标')+'">'+opt+'</select>'+
+  const overlay='<div class="myo-options"><select aria-label="'+t('Five fingertip targets','五个指尖目标')+'">'+opt+'</select>'+systemPicker('hand',t)+
     '<button type="button" class="dex-check">'+(cfg.mode==='fixed'?t('Late bias','末段修正'):t('Pulses','脉冲评分'))+'</button>'+
     '<button type="button" class="myo-tables">'+t('Tables','校准表')+'</button>'+
     '<form hidden><input required inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" value="'+cfg.seed+
     '" aria-label="'+t('Goal seed, 0 to 4294967295','目标种子，0 到 4294967295')+'"><button>'+t('Load','载入')+'</button>'+
     '<button type="button">'+t('Cancel','取消')+'</button></form></div>';
   function bind(bench,switchHand){
+    connect(bench,switchHand);
     const picker=bench.querySelector('.myo-options select'),form=bench.querySelector('.myo-options form'),input=form.querySelector('input');
     picker.onchange=()=>{
       if(picker.value==='custom'){
@@ -61,7 +64,7 @@ function trackSource(bench,t){
       if(m)output.textContent=t('Environment · ','环境 · ')+m.fn;
       return;
     }
-    output.textContent='hand.py  L'+m.src+' · '+m.fn;
+    output.textContent=(m.file||'hand.py')+'  L'+(m.line||m.src)+' · '+m.fn;
     if(prev===m.src)return;
     prev=m.src;
     const range=document.createRange(),start=offsets[m.src];

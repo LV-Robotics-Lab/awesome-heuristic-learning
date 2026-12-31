@@ -671,6 +671,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Both runs reached 158/160. Chrome missed #18 and #134, the archive #24 and #159. They agreed on 156 outcomes. The wrists and state observations are idealized.',
       '同为 158/160，但浏览器第 18、134 局失败，作者记录第 24、159 局失败，逐局一致 156 次。使用理想化手腕和仿真真值。'),
     'dexcuber/README.md','dexcuber/held-out.csv',t('160 scrambles','160 局明细'));
+  if(id==='myo-reach'&&task==='myo-body')return row(t('MyoFullBody · Reach while standing','MyoFullBody · 站姿伸手'),
+    t('On the same 256 targets the published, native and Chrome results agree. Feedback holds 254 and open loop holds 251. The fingertip must stay within 25 mm for all 15 final ticks.',
+      '同样的 256 个目标，作者、本机原生和 Chrome 结果逐一相符。反馈通过 254 个，开环通过 251 个。末 15 拍指尖须逐拍距目标小于 25 毫米。'),
+    t('Both modes also ran one fixed and 16 extra targets. All 54,600 tick verdicts match. Feedback commands differ by up to 0.00000418 on identical input. The browser loads the original model from PyPI and uses the published response table. Its offline search was not released.',
+      '两种策略另测各一个固定目标、16 个额外目标。共 54,600 拍达标判定全同。同输入反馈动作差最大 0.00000418。页面从 PyPI 读取原模型并运行已公开的响应表，离线搜索过程未发布。'),
+    'myo-body/README.md','myo-body/episodes.csv',t('546 runs','546 局明细'));
   if(id==='myo-reach')return row(t('MyoHand · Five fingertip targets','MyoHand · 五个指尖目标'),
     t('The author, native Python and Chrome passed the same 252 of 256 random starts. All five errors together must stay below 62.5 mm for the last 15 steps. Only 56 starts also held every tip below 20 mm.',
       '作者、原生 Python 与 Chrome 在相同的 252 组随机目标上通过，共测 256 组。末 15 步五指合并误差须一直小于 62.5 毫米，其中 56 组还能让每根手指始终小于 20 毫米。'),
@@ -816,6 +822,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('All 30 recordings are validation data. The author reports 53,886 separate test windows. The 3D hand illustrates angles. Synthetic pulses test the program.',
       '30 份记录都来自验证集。另行报告的 53,886 个测试窗口来自作者评测。三维手模型只示意关节角，合成方波只用于自检。'),
     'emg/README.md','emg/proof.json');
+  if(id==='algodig')return row(t('AlgoDig · Chinese words','AlgoDig · 中文词识别'),
+    t('Whole-word and regional Fisher got 477 and 496 of 530 held-out clips right. The regional model fixed 23 errors and made 4 new ones. Chrome matched all 1,094 ten-word rankings from local Python, including 13 order tests and 4 WAV conversions.',
+      '在 530 条留出录音上，整词和分段 Fisher 分别答对 477 和 496 条。分段版改对 23 条、改错 4 条。另含 13 次倒序和 4 种 WAV 转换，Chrome 与本机 Python 的 1,094 组十词排名全部一致。'),
+    t('We refitted Chinese models only. Archive and ID hashes and per-word error counts match the release. Cepstral file hashes differ. The author gives no per-clip Fisher predictions.',
+      '只重训中文模型。原始压缩包与录音编号的哈希、各词错误数都能对上公开记录。倒谱文件哈希不同，作者没有公布逐条 Fisher 预测。'),
+    'algodig/README.md','algodig/results.json');
   if(id==='wake-score')return row(t('Micro · Marvin and 你好小智','Micro · Marvin 与你好小智'),
     t('On 4,890 Speech Commands v0.02 recordings at two amplitudes, all 9,780 browser scores agreed with native NumPy to within 6.1 × 10⁻¹². With 11 Marvin positives, the local AUC was 96.71% for PCM16 and 98.09% after division by 32,768.',
       '4,890 条 Speech Commands v0.02 录音按两种幅度计分。浏览器的 9,780 个分数与原生 NumPy 的最大绝对差小于 6.1 × 10⁻¹²。以其中 11 条 Marvin 为正例，原始 PCM16 的 AUC 为 96.71%，除以 32,768 后为 98.09%。'),

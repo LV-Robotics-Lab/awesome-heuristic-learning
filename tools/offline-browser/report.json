@@ -1,0 +1,69 @@
+{
+  "baseline": {
+    "passed": 84,
+    "mine_actions": 653,
+    "original_actions": 649,
+    "differences": {
+      "error": [],
+      "answer": [],
+      "downloads": [],
+      "events": [],
+      "actions": [
+        930839136,
+        930839154,
+        930839165,
+        930839205
+      ],
+      "moves": [
+        930839136,
+        930839154,
+        930839165,
+        930839205
+      ]
+    }
+  },
+  "before_compaction": {
+    "passed": 96,
+    "mine_actions": 802,
+    "original_actions": 794,
+    "differences": {
+      "error": [],
+      "answer": [],
+      "downloads": [],
+      "events": [],
+      "actions": [
+        930839136,
+        930839145,
+        930839165,
+        930839205
+      ],
+      "moves": [
+        930839136,
+        930839145,
+        930839165,
+        930839205
+      ]
+    }
+  },
+  "frozen": {
+    "passed": 96,
+    "mine_actions": 811,
+    "original_actions": 805,
+    "differences": {
+      "error": [],
+      "answer": [],
+      "downloads": [],
+      "events": [],
+      "actions": [
+        930839136,
+        930839165,
+        930839205
+      ],
+      "moves": [
+        930839136,
+        930839165,
+        930839205
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "browser": "159.0.8154.113",
+  "python": "3.14.2",
+  "numpy": "2.4.6",
+  "scipy": "1.18.0",
+  "weights": 50224,
+  "sha256": "6702ead27be78e4a16061e60d0b95343e653d0653554a3ea973597f895cf282c",
+  "holdout": 530,
+  "correct": [
+    477,
+    496
+  ],
+  "fixed": 23,
+  "broken": 4,
+  "diagnostics": 13,
+  "custom": 4,
+  "stops": 15329,
+  "scores": 10940,
+  "rankMatches": 1094,
+  "winnerMatches": 1094,
+  "maxAbsScore": 5.551115123125783e-15,
+  "maxAbsReorderedWholeScore": 2.220446049250313e-16,
+  "maxInspectorDifference": 0,
+  "rowMajorVerified": true,
+  "checkpoints": {
+    "normal": {
+      "scalars": 4272000,
+      "maxAbs": 7.771561172376096e-16
+    },
+    "cepstra": {
+      "scalars": 299040,
+      "maxAbs": 0
+    },
+    "posterior": {
+      "scalars": 358848,
+      "maxAbs": 2.220446049250313e-16
+    },
+    "contributions": {
+      "scalars": 14712768,
+      "maxAbs": 3.552713678800501e-15
+    },
+    "resample": {
+      "scalars": 4272000,
+      "maxAbs": 1.4551915228366852e-11
+    },
+    "deltas": {
+      "scalars": 299040,
+      "maxAbs": 0
+    },
+    "standard": {
+      "scalars": 299040,
+      "maxAbs": 0
+    },
+    "whole": {
+      "scalars": 525456,
+      "maxAbs": 2.220446049250313e-16
+    },
+    "regional": {
+      "scalars": 2101824,
+      "maxAbs": 1.942890293094024e-16
+    }
+  },
+  "mismatches": []
+}

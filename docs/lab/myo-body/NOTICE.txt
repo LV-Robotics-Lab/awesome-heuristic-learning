@@ -1,0 +1,34 @@
+Heuristic Muscle Control
+Copyright (c) 2026 Siyuan Liu. MIT, see LICENSE-Liu.txt.
+https://github.com/Siyuan-Liu99/heuristic_muscle_control/tree/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl
+The .py.txt files and anticipate.npz are unchanged. bridge.py instruments
+selected calls and statements at run time. The Gym adapter binds live
+MuJoCo state and the two physics calls to WebAssembly.
+
+MyoSuite 3.2.0
+Copyright (c) MyoSuite Authors, Apache 2.0, see LICENSE-Apache.txt.
+https://pypi.org/project/myosuite/3.2.0/
+https://github.com/MyoHub/myosuite
+model.py adapts integrations/musclemimic/fullbody_model.py. settings.json
+records the recipe and the state after seed-zero reset. bridge.py applies
+the terms/base_action.py sigmoid.
+
+MuscleMimic Models 1.0.6
+Copyright 2026 MuscleMimic Team. Apache 2.0. Huiyi Wang and Chengkun Li.
+The browser fetches the original wheel on demand from PyPI.
+https://pypi.org/project/musclemimic-models/1.0.6/
+See NOTICE-MuscleMimic.txt for original third-party attribution.
+In particular, the source MoBL-ARMS model definition has a non-commercial
+use restriction. Use it for non-commercial research, evaluation, education
+or personal use. Shared OpenSim bone meshes are attributed to OpenSim,
+CC BY 3.0. https://creativecommons.org/licenses/by/3.0/
+https://opensim.stanford.edu/
+The scene retains the floor and anatomical meshes. The display has its own
+materials, marker colors, lines, lighting and cameras. The integration uses
+the model's muscle paths, floating base, actuators, constraints and contacts.
+
+Shared components
+MuJoCo 3.11.0 from @mujoco/mujoco, Apache 2.0.
+See ../vendor/mj311full/README.md, LICENSE.txt and LICENSES_THIRD_PARTY.md.
+Three.js, MIT. See ../vendor/three-LICENSE.txt.
+Pyodide and NumPy use the shared gallery runtime.

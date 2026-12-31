@@ -1,0 +1,37 @@
+AlgoDig · Ten Chinese words / 中文十词
+
+Original authors / 原作
+nickfast2025, AlgoDig. The original Python files under upstream/ are
+byte-for-byte copies from this revision. The gallery supplies the single-
+recording adapter, step instrumentation, user interface and verification.
+原版 Python 文件按字节保留，页面适配单条录音、执行停点和可视化。
+https://github.com/nickfast2025/AlgoDig/tree/10e7b09ab0c0fc0b288639a5928705198028f13a/digs/001-fisher/replication
+https://github.com/nickfast2025/AlgoDig/blob/10e7b09ab0c0fc0b288639a5928705198028f13a/NOTICE.md
+MIT for the upstream code. See LICENSE. / 原始代码使用 MIT 许可，见 LICENSE。
+
+Audio and training data / 语音与训练数据
+Mark Mazumder et al., Multilingual Spoken Words Corpus, NeurIPS Datasets
+and Benchmarks, 2021. MLCommons, zh-CN recordings and metadata.
+https://mlcommons.org/datasets/multilingual-spoken-words/
+https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/fe131d7f5a6b38b23cc967316c13dae2-Abstract-round2.html
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Do not try to identify any speaker. / 请勿尝试识别录音者的身份。
+
+The examples are 13 selected test clips. We decoded each original recording
+with libsndfile 1.2.2 and stored mono, 48 kHz float32 WAVs with the same
+decoded values. No synthetic voices or background music were added.
+samples/clips.json lists the source audio hashes and the WAV hashes. The
+numbers are 1-based positions in the held-out list sorted by audio digest.
+录音选自中文留出集。用 libsndfile 1.2.2 解码后另存为 48 kHz 单声道浮点 WAV，
+保留全部解码采样值。样例编号是按录音摘要排序后的留出集位置，从 1 开始。
+原始音频及 WAV 文件的 SHA-256 见 samples/clips.json。
+
+The gallery independently fitted fisher.npz from the regrouped, filtered
+Chinese training set. The examples, derived parameters and our measurements
+are provided under CC BY 4.0 with credit to the corpus creators. We trained
+only the Fisher models. Original data tables, Windows weights and neural
+models are not included. The dataset authors have not endorsed this demo.
+页面在重新分组、筛选的中文训练集上独立拟合了 fisher.npz。示例录音、派生参数及
+本页测量值按 CC BY 4.0 提供，需注明语料来源。此处只训练 Fisher 模型，未打包
+原作数据表、Windows 版参数或神经网络。

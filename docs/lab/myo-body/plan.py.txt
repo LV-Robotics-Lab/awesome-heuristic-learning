@@ -1,0 +1,64 @@
+"""Generate an entire open-loop action sequence from one reset observation."""
+
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+from .tasks import TASKS
+
+OPEN_LOOP = ("body-random", "body-fixed", "arm-fixed", "torso")
+
+
+def _body(obs):
+    from .whole_body import choose, expand, read
+
+    goal = obs[:3] + obs[3:6]
+    library = read()
+    tail, _ = choose(library, goal)
+    pulses = np.stack([expand(p) for p in (library["start"], *tail)])
+    return np.repeat(pulses, [45, 20, 20, 15], axis=0)
+
+
+@lru_cache(maxsize=1)
+def _torso_table():
+    with np.load(Path(__file__).with_name("torso_grid.npz")) as table:
+        return table["grid"], table["paths"]
+
+
+def _torso(obs):
+    from .torso import _SIDE
+
+    x, y, z = obs[-3:]
+    radius = np.hypot(x, y)
+    if abs(z) > 1e-6 or not 0.029999 <= radius <= 0.070001:
+        raise ValueError("Expected a horizontal torso goal 30–70 mm from reset")
+    grid, paths = _torso_table()
+    # Preserve the entire muscle program. Even small blends between two stable
+    # programs can destabilize this torso during its two-second reach.
+    peak_squared = np.square(paths - obs[-3:]).sum(axis=-1).max(axis=1)
+    channels = grid[peak_squared.argmin()]
+    actions = np.empty((200, 216), dtype=np.float32)
+    actions[:, :24] = actions[:, 214:] = channels[:, :1]
+    actions[:, 24:186] = np.where(_SIDE > 0, channels[:, 1:2], channels[:, 2:3])
+    actions[:, 186:210] = channels[:, 3:4]
+    actions[:, 210:214] = channels[:, 4:]
+    return actions.clip(-1, 1)
+
+
+def plan(name, initial_obs):
+    """Return a fresh [time, muscle] float32 array. No simulator or callbacks."""
+    if name not in OPEN_LOOP:
+        raise ValueError(f"No open-loop plan for {name!r}. Try make_policy for feedback.")
+    task = TASKS[name]
+    obs = np.asarray(initial_obs)
+    if obs.shape != (task.obs_size,) or not np.isfinite(obs).all():
+        raise ValueError(f"Expected {task.obs_size} finite values for {name}")
+    if name.startswith("body-"):
+        return _body(obs)
+    if name == "torso":
+        return _torso(obs)
+    # This task has exactly one start and one known goal.
+    from .arm_fixed import PULSES, STEPS
+
+    return np.repeat(PULSES, np.diff([*STEPS, task.steps]), axis=0)

@@ -1,0 +1,89 @@
+{
+  "train_n": 2109,
+  "train_people": 676,
+  "n": 530,
+  "people": 272,
+  "wrong_before": 53,
+  "wrong_after": 34,
+  "fixed": 23,
+  "broken": 4,
+  "publishedCountsMatch": true,
+  "wordCountsMatch": true,
+  "speakerCountsMultisetMatch": true,
+  "rates": {
+    "static_global_accuracy": 0.8471698113207548,
+    "static_global_word": 0.8138022270666421,
+    "static_global_speaker": 0.8245361463703434,
+    "static_time_accuracy": 0.8943396226415095,
+    "static_time_word": 0.8712597108424284,
+    "static_time_speaker": 0.882383158693059,
+    "fisher_global_accuracy": 0.9,
+    "fisher_global_word": 0.8750102731737499,
+    "fisher_global_speaker": 0.9037323604290894,
+    "fisher_time_accuracy": 0.9358490566037736,
+    "fisher_time_word": 0.9175569240791942,
+    "fisher_time_speaker": 0.9364463967405144
+  },
+  "maxRateError": 0.0,
+  "sha256": "b46917cde64b3fbc393d630fc58682e7885bbd51299ab06da771dbc7b3d9ba88",
+  "fits": {
+    "static": {
+      "weights": "2ff363aff6e19859405355d3d8a2b378de274692be5005c7f90ba8920f52459a",
+      "converged": true,
+      "n_iter": 14
+    },
+    "fisher": {
+      "weights": "6702ead27be78e4a16061e60d0b95343e653d0653554a3ea973597f895cf282c",
+      "converged": true,
+      "n_iter": 33
+    }
+  },
+  "arrays": {
+    "train/cep.npy": "b3f295e20a4f1695a07de6604a664790ec988f0c01a91a56cb6cf6df4f159628",
+    "train/ids.npy": "d64da9da206b69e1635df25a8c43fc882f667169783e54b7d88b5afab0e8ee0b",
+    "train/labels.npy": "db59692bcdd21903614f64bd66cbc8b6503363330cb4d1299f7d1bf30949e253",
+    "test/cep.npy": "a7a4cb89992971c239c6c63f5671e7885fc9c9cd3f2c02820e3c9e65fa3bab1f",
+    "test/ids.npy": "ff023ca8bd81b1ccb31155d3747069869cb1e1c4c454366a5122360d985d9630"
+  },
+  "matchesPublishedArrays": {
+    "train/cep.npy": false,
+    "train/ids.npy": true,
+    "train/labels.npy": true,
+    "test/cep.npy": false,
+    "test/ids.npy": true
+  },
+  "audio": "4b6e18ca59ca536e5954053b5245ee111f7638ed940a35c77a14a9ff898d352b",
+  "splits": "fd1ccbce81fff21b8ccc559ea43b7a6e6ab0442f0ca89097d4e52b739696503b",
+  "formats": {
+    "48000_ch1": 2639
+  },
+  "interpreter": "3.11.18",
+  "platform": "Darwin arm64",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "threadpoolctl": "3.8.0",
+    "soundfile": "0.13.1"
+  },
+  "libsndfile": "1.2.2",
+  "compactAgreement": [
+    530,
+    530
+  ],
+  "galleryWeightHash": "6702ead27be78e4a16061e60d0b95343e653d0653554a3ea973597f895cf282c",
+  "galleryVersusRefit": [
+    530,
+    530
+  ],
+  "rowMajorHashes": {
+    "center": "7ff8960cd2eba7d977b587bdddad92266cb1740d52a402a90a4c14b16013de58",
+    "scale": "beae8304b4f8a499fe8c550f2ad701f3d1b12071e4908ef5fdfbced547cf506e",
+    "mix": "a67449c7ae09ec7cb0a35783d9bc88001aa728f293721a73b457f55983f49ef9",
+    "mu": "c47caa001844899f362b0036f728f6727ded2cc5828e30f79947ba75a9168aa3",
+    "var": "2a1752c0082dd2a592187d6f6fb0d60df5285fd1b66e29f87d83102e6634e726",
+    "global_w": "4a7435af951f4758becf765af694849ec1ac2b57d69a6b051abac1e9fec71847",
+    "time_w": "55b3cd0bbbb8ad429bef560a61aabf6a2613010f7b583a3a3cac98614c6113cb"
+  },
+  "waveformAndCepstraChecked": 530
+}

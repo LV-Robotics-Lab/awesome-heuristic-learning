@@ -1,3 +1,4 @@
+import {studio as bodyStudio} from '../myo-body/studio.js';
 import * as T from '../vendor/three.module.min.js';
 import {OrbitControls} from '../vendor/OrbitControls.js';
 import {colors} from './preset.js';
@@ -12,6 +13,7 @@ function temperature(a){
   return f<.47?cold.clone().lerp(mild,f/.47):mild.clone().lerp(hot,(f-.47)/.53);
 }
 export function studio(view,id,initial){
+  if(initial.anatomy?.group)return bodyStudio(view,id,initial);
   const a=initial.anatomy,world=new T.Scene(),camera=new T.PerspectiveCamera(24,1,.004,4);
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
   const canvas=renderer.domElement;
