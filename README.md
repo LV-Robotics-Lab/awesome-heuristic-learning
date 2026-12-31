@@ -252,6 +252,7 @@ The [weight-space index](https://lv-robotics-lab.github.io/awesome-heuristic-lea
 - **[AutoML-Zero](https://proceedings.mlr.press/v119/real20a.html)** – Evolution edits three short programs that initialize a model, make a prediction and learn from an example. Validation accuracy determines which changes survive. <sub>Esteban Real, Chen Liang, David R. So & Quoc V. Le · 2020</sub> · [Code](https://github.com/google-research/google-research/tree/master/automl_zero) · [arXiv](https://arxiv.org/abs/2003.03384)
 - **[Trinkle](https://github.com/CoreSheep/trinkle)** – Coding agents propose edits between trials. Which starts does a new rule fix, and where does it break a working solution? <sub>Jiufeng Li · CoreSheep · 2026</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-trinkle)
 - **[Heuristic NLP · translation rules](https://github.com/SaladDay/heuristic-nlp)** – Which noun did the stealing, the robot or the moon? A regression suite judges one proposed translation rule at a time. <sub>SaladDay · 2026</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#nlp-rules) · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-nlp-rules)
+- **[TinyMT · English and Chinese](https://licheng.cv/tinymt/)** – What changes when a translator grows from 4 to 256 KiB? Compare six programs on the same sentence or remove one grammar rule. <sub>Licheng Wen · 2026</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-tinymt)
 
 ## Policy benchmarks
 
@@ -269,11 +270,12 @@ The [weight-space index](https://lv-robotics-lab.github.io/awesome-heuristic-lea
 These examples cover compressed networks, alternative scoring rules and other approaches. Each entry links to its sources and any available original media.
 
 <details>
-<summary><b>Browse 33 related sources</b></summary>
+<summary><b>Browse 34 related sources</b></summary>
 
 **Robot control**
 
 - [Revo3 · Speed tracking](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#revo-feedback) <sub>@changd0u</sub>
+- [Webots · the trip back](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#webots-return) <sub>DavidZhao</sub>
 - [What if the pen spins by itself?](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#penscript) <sub>Weihang Guo</sub>
 - [Online recovery at a cabinet](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#cabinet) <sub>@VectorWang2</sub>
 - [NanoSkyDive · Switching controllers](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#nanoskydive) <sub>Cardinal AI Lab</sub>

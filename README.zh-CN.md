@@ -252,6 +252,7 @@
 - **[AutoML-Zero](https://proceedings.mlr.press/v119/real20a.html)** – 演化搜索改写三个小程序，分别负责初始化模型、做出预测和根据样本学习。验证集表现决定哪些修改得以保留。 <sub>Esteban Real, Chen Liang, David R. So & Quoc V. Le · 2020</sub> · [代码](https://github.com/google-research/google-research/tree/master/automl_zero) · [arXiv](https://arxiv.org/abs/2003.03384)
 - **[Trinkle](https://github.com/CoreSheep/trinkle)** – 编程智能体在两轮试验之间修改策略。用相同开局对比，就能看到新规则解决了哪些失败，又在哪些地方退步。 <sub>Jiufeng Li · CoreSheep · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-trinkle)
 - **[Heuristic NLP · 翻译规则](https://github.com/SaladDay/heuristic-nlp)** – 究竟是谁偷了谁，机器人还是月亮？每次只改一条翻译规则，通过回归测试决定是否保留。 <sub>SaladDay · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#nlp-rules) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-nlp-rules)
+- **[TinyMT · 英汉互译](https://licheng.cv/tinymt/)** – 同一句话，从 4 KiB 到 256 KiB 会怎么译？在作者页面切换六个程序，或删掉一条语法规则看译文怎么变。 <sub>Licheng Wen · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-tinymt)
 
 ## 策略评测
 
@@ -269,11 +270,12 @@
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 33 项相关资料</b></summary>
+<summary><b>浏览 34 项相关资料</b></summary>
 
 **机器人控制**
 
 - [Revo3 · 跟踪指定转速](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#revo-feedback) <sub>@changd0u</sub>
+- [Webots · 小车原路返回](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#webots-return) <sub>DavidZhao</sub>
 - [如果笔自己会转呢？](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#penscript) <sub>Weihang Guo</sub>
 - [卡住的柜门与掉落的柠檬](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cabinet) <sub>@VectorWang2</sub>
 - [NanoSkyDive · 切换控制器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#nanoskydive) <sub>Cardinal AI Lab</sub>

@@ -4850,6 +4850,40 @@
     ]
   },
   {
+    "id": "tinymt",
+    "category": "algorithms",
+    "name": [
+      "TinyMT · English and Chinese",
+      "TinyMT · 英汉互译"
+    ],
+    "author": "Licheng Wen",
+    "year": 2026,
+    "summary": [
+      "What changes when a translator grows from 4 to 256 KiB? Compare six programs on the same sentence or remove one grammar rule.",
+      "同一句话，从 4 KiB 到 256 KiB 会怎么译？在作者页面切换六个程序，或删掉一条语法规则看译文怎么变。"
+    ],
+    "links": {
+      "Demo": "https://licheng.cv/tinymt/",
+      "X": "https://x.com/zijinoier/status/2138491671830831300",
+      "Credits": "https://licheng.cv/tinymt/credits",
+      "Results": "https://licheng.cv/tinymt/data.json",
+      "Source": "https://licheng.cv/tinymt/SOURCES.md"
+    },
+    "detail": [
+      "Coding agents revised Python rules against translation errors. HU59, the 260,981-byte everyday edition, scores 16.79 BLEU for English to Chinese and 5.58 in reverse on FLORES-200 dev. At 261,637 bytes, the separate RV73 benchmark edition scores 20.01 and 8.38. The author reports development scores and documents indirect influence from frozen language models on RV73. Both translators run locally without neural inference. The author hosts the programs while redistribution is on hold.",
+      "编程智能体根据错译修改 Python 规则。作者在 FLORES-200 开发集上报告的英译中、中译英 BLEU 分别为日常版 HU59（260,981 字节）16.79 和 5.58，基准版 RV73（261,637 字节）20.01 和 8.38。二者运行时都无需神经网络。RV73 的开发曾间接用到冻结语言模型的特征。作者暂缓再分发，程序和交互实验均在原站。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://licheng.cv/tinymt/credits",
+      "why": [
+        "The author describes how agents tested and revised rules within a size limit.",
+        "作者记录了智能体如何在文件大小限制下测试并修改规则。"
+      ]
+    },
+    "size": "4–256 KiB"
+  },
+  {
     "id": "hl-tabular",
     "category": "recognition",
     "name": [

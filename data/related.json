@@ -498,6 +498,36 @@
     }
   },
   {
+    "id": "webots-return",
+    "category": "control",
+    "name": [
+      "Webots · the trip back",
+      "Webots · 小车原路返回"
+    ],
+    "author": "DavidZhao",
+    "year": 2026,
+    "summary": [
+      "A robot drives out using a camera, then reverses its wheel commands without looking. A 2% change to one wheel breaks the return trip.",
+      "小车看着路开出去，关掉视觉后倒序反放两轮指令。回程仅把左轮指令调大 2%，车就撞上了障碍。"
+    ],
+    "links": {
+      "X": "https://x.com/DavidZhaoTrue10/status/2138548415705592006",
+      "Earlier post": "https://x.com/DavidZhaoTrue10/status/2138535558611653048"
+    },
+    "detail": [
+      "In one simulation the robot covered 8.88 m in 30 seconds. Reversing the commands took it back to within 0.18 m of the start. Increasing the left command by 2% on the return caused a collision and a 2.88 m error. A separate test of the 160 × 120 color detector changed an orange box to match the floor. The robot hit it after 0.89 m. Each comparison uses one room and a single run per condition.",
+      "在回程实验中，小车先用 30 秒开出 8.88 米。倒序取反轮速后，终点距起点 0.18 米。只把回程左轮指令放大 2% 就发生碰撞，误差增至 2.88 米。另一项实验测试 160 × 120 单目颜色检测，把橙色箱子改成近似地板的颜色，小车走了 0.89 米就撞上了。每种条件在同一房间各跑一次。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/DavidZhaoTrue10/status/2138548415705592006",
+      "why": [
+        "The two tests expose failure modes. The posts do not document an agent using a failure to revise and retest the controller.",
+        "两项实验展示了失效条件，尚未公开智能体根据失败修改控制器并复测的过程。"
+      ]
+    }
+  },
+  {
     "id": "latentbench",
     "category": "discovery",
     "name": [
