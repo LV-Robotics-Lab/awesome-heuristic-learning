@@ -94,6 +94,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Native MuJoCo 4.2.0 reproduced the published state and torque digests for 1,490 runs and 80 development runs. Chrome agreed on every verdict and failure reason. Floating-point differences changed the trajectory digests. In 27 Chrome runs, tracing preserved the full digest.',
       '原生 MuJoCo 4.2.0 复现了 1,490 局及 80 局开发测试的全部状态与力矩摘要。Chrome 逐局成败与失败原因相同，浮点差异使跨端轨迹摘要不同。Chrome 内 27 局对照中，逐行跟踪前后的轨迹摘要完全一致。'),
     'go2/README.md','go2/browser.json');
+  if(id==='baxter')return row(t('Baxter · 14-joint path planning','Baxter · 十四关节路径规划'),
+    t('The browser recovered the 16 poses in the shelf example within 0.00000066 rad per joint. Native C++ and Chrome solved the same 1,468 of 1,470 valid MotionBenchMaker starts.',
+      '浏览器重新算出演示货架的 16 个姿态，每个关节与发布值最多相差 0.00000066 弧度。MotionBenchMaker 的 1,470 个有效开局里，原生 C++ 与 Chrome 解决了相同的 1,468 个。'),
+    t('The inspector checks the returned path using the VAMP collision model. On medium case 594 the two builds found different valid paths. Motion is geometric, with eight seconds of display time.',
+      '页面用 VAMP 碰撞模型另行复查返回路径。中等难度第 594 题，两端找到的有效路径不同。画面按八秒插值展示几何路径。'),
+    'baxter/README.md','baxter/results.csv');
   if(id==='g1nav')return row(t('G1 navigation · MuJoCo 3.13.0','G1 自主导航 · MuJoCo 3.13.0'),
     t('The planner reads the map. The tracker receives odometry, joint and inertial readings and a range scan every 15 ticks. Only the four 5 ms steps in Plant.step move the scored robot.',
       '规划器使用地图。跟踪器接收里程计、关节和惯性读数，每 15 拍测距。只有 Plant.step 内的四个 5 毫秒步推进被评测的机器人。'),

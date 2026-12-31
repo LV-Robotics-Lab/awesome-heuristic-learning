@@ -1,0 +1,4 @@
+results.csv text eol=lf
+audit.cpp text eol=lf
+inject.py text eol=lf
+hooks.hh text eol=lf

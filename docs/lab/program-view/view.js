@@ -47,7 +47,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
   const modeButtons=all('[data-version]'),toggle=$('.toggle'),step=$('.step'),reset=$('.reset');
   const speed=$('.speed select'),finish=$('.rv-end'),prev=$('.rv-prev'),seek=$('.rv-seek');
   const watcher=$('.watch output'),locationButton=$('.rv-location'),resize=$('.enlarge');
-  const worker=new Worker(new URL('./worker.js?v=nav1',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=bx1',import.meta.url),{type:'module'});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let session=0,config=null,info,events=[],cursor=-1,pend=false,hold=false,started=false,ready=false,failed=false;
   let mode='trace',intent='',timer=0,marks=[],rows=[],explain=[],catalog=[],rawLines=[],rawKey='',sources={};
@@ -239,7 +239,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     if(done()){intent='';controls();return}
     pend=true;
     worker.postMessage({type:started?'next':'start',seq:session,payload:started?null:config,
-      untilCycle,count:intent==='end'||intent==='seek'?s.chunk||48:untilCycle?128:1});
+      untilCycle,count:intent==='seek'&&s.seekChunk?s.seekChunk:intent==='end'||intent==='seek'?s.chunk||48:untilCycle?128:1});
     started=true;controls();
   }
   worker.onmessage=({data:d})=>{
@@ -298,7 +298,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     if(mode==='raw')return showMode('trace');
     rawChoice.value=bench.dataset.file;showMode('raw');
   };
-  $('.notes').onclick=()=>window.dispatchEvent(new CustomEvent('notes',{detail:s.id}));
+  $('.notes').onclick=()=>window.dispatchEvent(new CustomEvent('notes',{detail:s.noteId||s.id}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&intent&&!pend)schedule()},{signal});
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&bench.classList.contains('expanded')&&!e.defaultPrevented)resize.click();

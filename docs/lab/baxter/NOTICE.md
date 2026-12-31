@@ -1,0 +1,11 @@
+# Baxter shelf planner
+
+The gallery runs Jiachen Zeng and Xiaoxiao Long’s [compact solver](https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/baxter.cpp). The [paper](https://arxiv.org/abs/2612.48653) describes how they developed it. The [published example](https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/evidence/shelf.json) provides the rack geometry and endpoints. No intermediate poses are included in the browser inputs.
+
+- [Original C++](baxter.cpp.txt) and rack inputs © 2026 giogio444, [MIT](LICENSE-solver.txt). The [observer](../../../tools/baxter/inject.py) inserts step callbacks during compilation. [audit.cpp](audit.cpp.txt) and [travel.js](travel.js) are gallery code.
+- [VAMP](https://github.com/KavrakiLab/vamp/tree/7a5052da0565ac17825af217ea82978ad46b28f6) supplies the Baxter collision model, kinematics, Halton sampler and [MotionBenchMaker problems](https://github.com/KavrakiLab/vamp/tree/7a5052da0565ac17825af217ea82978ad46b28f6/resources/baxter). [Apache 2.0](LICENSE-VAMP.txt). The WebAssembly build replaces one allocation exception in `capt.hh` with a trap. Packed problem records retain only start, goal and obstacle geometry. See [MotionBenchMaker](https://github.com/KavrakiLab/motion_bench_maker) by Chamzas et al.
+- [Baxter](https://github.com/RethinkRobotics/baxter_common/tree/master/baxter_description), © 2013–2015 Rethink Robotics. [BSD 3-Clause](LICENSE-Baxter.txt). The visual model is a simplified, repacked version of the Baxter URDF and DAE meshes distributed with the above VAMP snapshot.
+- [Nigh](https://github.com/KavrakiLab/nigh/tree/97130999440647c204e0265d05a997dbd8da4e70) · [BSD 3-Clause](LICENSE-nigh.txt), [pdqsort](https://github.com/orlp/pdqsort/tree/b1ef26a55cdb60d236a5cb199c4234c704f46726) · [license](LICENSE-pdqsort.txt), [Eigen 3.4.0 sources](https://gitlab.com/libeigen/eigen/-/tree/3.4.0) · [MPL 2.0](LICENSE-Eigen.txt). These header libraries are unmodified.
+- [WASI SDK 35](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-35), [runtime notices](../pods499/LICENSE-WASI.txt), [LLVM runtime and C++ libraries](../vendor/mj330/libcxx-LICENSE.txt).
+
+[Build and checks](../../../tools/baxter/) · [Per-query results](../../../tools/baxter/results.csv)

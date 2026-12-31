@@ -4844,11 +4844,12 @@
       "X": "https://x.com/jiachenzen9oxr/status/2138315214953259332",
       "Camera": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/hz604.py",
       "Results": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/docs/evaluation.md",
-      "Camera post": "https://x.com/jiachenzen9oxr/status/2138315081930907701"
+      "Camera post": "https://x.com/jiachenzen9oxr/status/2138315081930907701",
+      "Browser checks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/baxter"
     },
     "detail": [
-      "Zeng and Long compared replacements on the same inputs and tested combinations against the final task. On 126 layouts solved by both Panda planners, the fifth revision cut mean solve time from the first revision’s 1.077 ms to 0.607 ms, yet won on only 45 layouts. A few hard cases account for most of the gain. Both G1 retargeters completed 51 of 52 clips with the same frozen SONIC controller. The tracking test kept detections fixed. Its speedup from 22.595 to 0.152 ms per frame applies to box association alone.",
-      "作者让不同实现处理同一份输入，再用整项任务的结果比较模块组合。两版 Panda 规划器共同解决的 126 个场景中，第五版的平均耗时从第一版的 1.077 毫秒降至 0.607 毫秒，但只在 45 个场景更快，大部分收益来自少数难例。两种 G1 重定向方法共用冻结的 SONIC 控制器，都完成了 52 段动作中的 51 段。跟踪实验固定检测框，每帧从 22.595 毫秒降至 0.152 毫秒仅指跨帧关联。"
+      "Baxter tries moving one arm at a time, then tests whether both arms can move together. Our browser run found the same 16 poses in the authors’ shelf example within 0.00000066 rad per joint. Zeng and Long compared replacements on the same inputs and tested combinations against the final task. On 126 layouts solved by both Panda planners, the fifth revision cut mean solve time from the first revision’s 1.077 ms to 0.607 ms, yet won on only 45 layouts. A few hard cases account for most of the gain. Both G1 retargeters completed 51 of 52 clips with the same frozen SONIC controller. The tracking test kept detections fixed. Its speedup from 22.595 to 0.152 ms per frame applies to box association alone.",
+      "Baxter 先分别给两侧手臂找路，再试能否同时运动。演示货架上，浏览器重新算出作者的 16 个姿态，每个关节最多相差 0.00000066 弧度。作者让不同实现处理同一份输入，再用整项任务的结果比较模块组合。两版 Panda 规划器共同解决的 126 个场景中，第五版的平均耗时从第一版的 1.077 毫秒降至 0.607 毫秒，但只在 45 个场景更快，大部分收益来自少数难例。两种 G1 重定向方法共用冻结的 SONIC 控制器，都完成了 52 段动作中的 51 段。跟踪实验固定检测框，每帧从 22.595 毫秒降至 0.152 毫秒仅指跨帧关联。"
     ],
     "scope": {
       "kind": "named",
