@@ -1,0 +1,460 @@
+{
+  "sha": "5ab57a37461845c04f8f3c87f26457f51fcfa64a",
+  "chrome": "159.0.8154.113",
+  "runtime": "MuJoCo WASM 4.2.0",
+  "cases": [
+    {
+      "maxHandThroughRelease": 0.0003030073469437733,
+      "way": 1,
+      "comparedSteps": 26682,
+      "elapsedDifferenceMs": -16,
+      "equalTimeMax": {
+        "robotQ": {
+          "max": 0.24901322284156457,
+          "step": 23733,
+          "index": 9
+        },
+        "ctrl": {
+          "max": 1.5276617510430148,
+          "step": 23708,
+          "index": 3
+        },
+        "object": {
+          "max": 0.0023675565344561944,
+          "step": 19416,
+          "index": 0
+        },
+        "palm": {
+          "max": 0.015918740220114524,
+          "step": 25953,
+          "index": 1
+        }
+      },
+      "boundaryCount": 74,
+      "expectedCount": 74,
+      "boundaryAbsMax": {
+        "timeDeltaMs": 16,
+        "object": 0.00031224995727879845,
+        "hand": 0.0003030073469437733,
+        "xy": 0.00020825885723274595,
+        "yaw": 0.00008913951012323729,
+        "jaw": 0.00010533097738985031,
+        "nconDelta": 5
+      },
+      "boundaryContactMatch": 74,
+      "boundarySupportMatch": 74,
+      "timingChanges": [
+        {
+          "id": 0,
+          "timeDeltaMs": 0,
+          "object": 0,
+          "hand": 2.220446049250313e-16,
+          "xy": 0,
+          "yaw": 5.749073714838146e-19,
+          "jaw": 3.469446951953614e-18,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": 0
+        },
+        {
+          "id": 32,
+          "timeDeltaMs": -6,
+          "object": 0.00011964007096706974,
+          "hand": 0.00016078243992329044,
+          "xy": 0.00015852427249979373,
+          "yaw": 0.0000010152153180342793,
+          "jaw": 0.00001093677540882354,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": 0,
+          "after": "put/place/drive/follow"
+        },
+        {
+          "id": 55,
+          "timeDeltaMs": -8,
+          "object": 0.00019428889823136508,
+          "hand": 0.0002729198643695724,
+          "xy": 0.00020666656514156667,
+          "yaw": 0.00008913951012323729,
+          "jaw": 0.000007938147831759723,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": -2,
+          "after": "put/place/straight/trim/send/settle"
+        },
+        {
+          "id": 58,
+          "timeDeltaMs": -12,
+          "object": 0.00018242390024014732,
+          "hand": 0.0002816528648196537,
+          "xy": 0.00020786744509704302,
+          "yaw": 0.00008856579452132252,
+          "jaw": 0.00000992605682936798,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": 0,
+          "after": "put/place/straight/trim/send/settle"
+        },
+        {
+          "id": 61,
+          "timeDeltaMs": -10,
+          "object": 0.0001965407114667972,
+          "hand": 0.00015690169295834444,
+          "xy": 0.00020050380681974067,
+          "yaw": 0.00005700517507367664,
+          "jaw": 0.000012027136927716953,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": -2,
+          "after": "put/place/straight/send/settle"
+        },
+        {
+          "id": 66,
+          "timeDeltaMs": -12,
+          "object": 0.0001967933951543266,
+          "hand": 0.00015657825724858104,
+          "xy": 0.00020067729252076782,
+          "yaw": 0.000057478562577095715,
+          "jaw": 0.000012027139898729278,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": 1,
+          "after": "put/place/straight/send/settle"
+        },
+        {
+          "id": 67,
+          "timeDeltaMs": -16,
+          "object": 0.00019797230545215427,
+          "hand": 0.0000947806325759526,
+          "xy": 0.00012428033556644014,
+          "yaw": 0.00006266294564194475,
+          "jaw": 0.000012027522820645675,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": 4,
+          "after": "put/place/back"
+        }
+      ],
+      "result": {
+        "ok": false,
+        "reason": "unsupported",
+        "disturbed": 0,
+        "lean": 0.006574939225627718,
+        "support": false,
+        "score": {
+          "bottom": 0.713818062744309,
+          "upright": 0.9995115383364347,
+          "offset": 0.00564306323511039,
+          "dz": -0.00018193725569093377,
+          "xy": [
+            -1.145537415310759,
+            -0.13891317234502149
+          ],
+          "fell": false
+        },
+        "steps": 26682,
+        "distance": 2.61249238681531,
+        "maxHeight": 1.0936675269428104
+      },
+      "tests": [
+        {
+          "op": "probe",
+          "step": 20844,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 20942,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21027,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21112,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21197,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21282,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21367,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21452,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21537,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21622,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21707,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21792,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "support",
+          "step": 22288,
+          "met": false,
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "maxHandThroughRelease": 0.00015164283662494338,
+      "way": 2,
+      "comparedSteps": 26778,
+      "elapsedDifferenceMs": -6,
+      "equalTimeMax": {
+        "robotQ": {
+          "max": 0.2696961477854951,
+          "step": 23845,
+          "index": 7
+        },
+        "ctrl": {
+          "max": 1.5312104696175528,
+          "step": 23798,
+          "index": 3
+        },
+        "object": {
+          "max": 0.0033010590294957343,
+          "step": 19470,
+          "index": 0
+        },
+        "palm": {
+          "max": 0.008337338045290077,
+          "step": 26058,
+          "index": 1
+        }
+      },
+      "boundaryCount": 75,
+      "expectedCount": 75,
+      "boundaryAbsMax": {
+        "timeDeltaMs": 10,
+        "object": 0.00024217355067945867,
+        "hand": 0.005301689342626648,
+        "xy": 0.0014393443949343165,
+        "yaw": 0.005979605320438841,
+        "jaw": 0.00009831717294969677,
+        "nconDelta": 274
+      },
+      "boundaryContactMatch": 75,
+      "boundarySupportMatch": 67,
+      "timingChanges": [
+        {
+          "id": 0,
+          "timeDeltaMs": 0,
+          "object": 0,
+          "hand": 2.220446049250313e-16,
+          "xy": 0,
+          "yaw": 5.749073714838146e-19,
+          "jaw": 3.469446951953614e-18,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": 0
+        },
+        {
+          "id": 33,
+          "timeDeltaMs": -8,
+          "object": 0.00005955943625368665,
+          "hand": 0.00010152774068233894,
+          "xy": 0.00010782921817908964,
+          "yaw": 0.000029689342992744727,
+          "jaw": 0.0000038933153750503324,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": 0,
+          "after": "put/place/drive/follow"
+        },
+        {
+          "id": 42,
+          "timeDeltaMs": -10,
+          "object": 0.0001969737043379105,
+          "hand": 0.00009698438973937407,
+          "xy": 0.00009912172121107066,
+          "yaw": 0.000022298143073085086,
+          "jaw": 0.000006264943652856125,
+          "contactMatch": true,
+          "supportMatch": true,
+          "nconDelta": 0,
+          "after": "put/place/straight/send/settle"
+        },
+        {
+          "id": 71,
+          "timeDeltaMs": -8,
+          "object": 0.00012443262261513377,
+          "hand": 0.0006519967977823282,
+          "xy": 0.0014393193890070988,
+          "yaw": 0.005976396552929586,
+          "jaw": 6.574671362891138e-13,
+          "contactMatch": true,
+          "supportMatch": false,
+          "nconDelta": -272,
+          "after": "put/place/tuck/move/send/settle"
+        },
+        {
+          "id": 72,
+          "timeDeltaMs": -6,
+          "object": 0.00012486989369756007,
+          "hand": 0.0013777877084557577,
+          "xy": 0.001439312810811444,
+          "yaw": 0.005976327449682017,
+          "jaw": 1.8208351493242958e-13,
+          "contactMatch": true,
+          "supportMatch": false,
+          "nconDelta": -272,
+          "after": "put/place/tuck/move/send/settle"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "reason": "",
+        "disturbed": 0,
+        "lean": 0.006574841496316546,
+        "support": true,
+        "score": {
+          "bottom": 0.7138184537525933,
+          "upright": 0.9995761266845751,
+          "offset": 0.005861538893064217,
+          "dz": -0.00018154624740662761,
+          "xy": [
+            -1.1456904514857411,
+            -0.1385941550286998
+          ],
+          "fell": false
+        },
+        "steps": 26778,
+        "distance": 2.6129806132842135,
+        "maxHeight": 1.0936943787817632
+      },
+      "tests": [
+        {
+          "op": "probe",
+          "step": 20922,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21020,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21105,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21190,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21275,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21360,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21445,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21530,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21615,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21700,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21785,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "probe",
+          "step": 21870,
+          "met": false,
+          "contacts": []
+        },
+        {
+          "op": "support",
+          "step": 22380,
+          "met": true,
+          "contacts": [
+            [
+              -0.00017471820736880586,
+              0.9988544230927238,
+              0.01354124116301405
+            ],
+            [
+              -0.0001638362539561353,
+              0.9988544230927238,
+              0.011159649204774495
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

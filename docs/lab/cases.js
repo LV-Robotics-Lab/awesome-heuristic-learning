@@ -27,6 +27,7 @@ window.labCases = {
   elf3:['ELF3','ELF3','ELF3','31 DoF','physics'],
   g1flip:['Unitree G1','宇树 G1','Unitree G1','29 DoF','physics'],
   agendex:['Mug grasp','灵巧抓杯','XHand · xArm7','A077','physics'],
+  mmpga:['Home robot','公寓整理','york1to · MMPGA','500 Hz','mmpga'],
   motion:['Tabletop','桌面操作','Motion JEPA · PiPER','1,951 B','physics'],
   jepa2265:['PiPER','PiPER','Brian · RGB','2,265 B','physics'],
   jepa1827:['PiPER','双臂操作','geraldpeng6 · RGB','1,827 B','physics'],

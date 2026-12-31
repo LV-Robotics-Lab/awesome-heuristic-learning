@@ -567,7 +567,8 @@
       "Policy": "https://github.com/kk-wjl/g1-snowboard/blob/6eee3bf96bb6d6d53bae92a89a0b18e22588d968/controllers.py",
       "Search": "https://github.com/kk-wjl/g1-snowboard/blob/6eee3bf96bb6d6d53bae92a89a0b18e22588d968/search.py",
       "Protocol": "https://github.com/kk-wjl/g1-snowboard/blob/6eee3bf96bb6d6d53bae92a89a0b18e22588d968/benchmark.py",
-      "X": "https://x.com/kfortuan/status/2138171275092590655"
+      "X": "https://x.com/kfortuan/status/2138171275092590655",
+      "Release": "https://x.com/kfortuan/status/2138417292614504857"
     },
     "detail": [
       "Ten tricks on one hill and four on another pass their respective checks in MuJoCo. The fixed routine assumes the slope it was tuned for. The interpolated version takes the true slope as an input before launch. Both use identical landing checks.",
@@ -767,6 +768,41 @@
     }
   },
   {
+    "id": "mmpga",
+    "category": "control",
+    "name": [
+      "MMPGA · Carrying headphones in a scanned apartment",
+      "MMPGA · 在扫描的公寓里收耳机"
+    ],
+    "author": "York Kang",
+    "year": 2026,
+    "summary": [
+      "Both approaches land within 6 mm. Only one detects support before the fingers open.",
+      "两条路线的落点误差都不到 6 毫米，只有一条在松手前检测到了支撑。"
+    ],
+    "links": {
+      "Code": "https://github.com/york1to/mmpga/tree/5ab57a37461845c04f8f3c87f26457f51fcfa64a",
+      "Planner": "https://github.com/york1to/mmpga/blob/5ab57a37461845c04f8f3c87f26457f51fcfa64a/tries.py#L80-L104",
+      "Demo": "https://github.com/york1to/mmpga/blob/5ab57a37461845c04f8f3c87f26457f51fcfa64a/demo.py#L45-L54",
+      "X": "https://x.com/york1to/status/2138310778579198407",
+      "Protocol": "https://x.com/york1to/status/2138426203279401249",
+      "Comment": "https://x.com/york1to/status/2138325088370151609",
+      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/mmpga"
+    },
+    "detail": [
+      "Python tests candidate moves in copies of a scanned apartment. The browser runs the first two plans with feedback at 500 Hz. Both runs reach the target area, but the first fails the support check 0.2 s before release. The controller reads exact simulation state.",
+      "Python 在多个仿真副本里试走候选动作。网页让机器人按 500 Hz 的频率，用仿真真值作反馈来执行前两条计划。两次都到达目标附近，第一条在放手前 0.2 秒没检测到支撑。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/york1to/mmpga/tree/5ab57a37461845c04f8f3c87f26457f51fcfa64a",
+      "why": [
+        "The planner tests several actions in simulation. The release documents how it picks a plan. It gives little evidence of coding agents revising the planner from the results.",
+        "规划器会在仿真中筛选多套动作。公开代码说明了怎么选动作，对编程智能体如何依据结果改写规划器的记录有限。"
+      ]
+    }
+  },
+  {
     "id": "mnist",
     "category": "recognition",
     "name": [
@@ -881,7 +917,10 @@
     "links": {
       "X": "https://x.com/Qsing0/status/2138372049890685343",
       "Data": "https://www.nist.gov/itl/products-and-services/emnist-dataset",
-      "Test set": "https://huggingface.co/datasets/Heliosoph/EMNIST/tree/e1ce0ec731a6482d8a708c641c2030d6a6cc1f31"
+      "Test set": "https://huggingface.co/datasets/Heliosoph/EMNIST/tree/e1ce0ec731a6482d8a708c641c2030d6a6cc1f31",
+      "Demo": "https://650bytes.pages.dev/",
+      "CP850": "https://650bytes.pages.dev/letters.py",
+      "Release": "https://x.com/Qsing0/status/2138449513107063105"
     },
     "detail": [
       "The NumPy function estimates slant from the ink and pools stroke directions in a 4 × 4 grid. The 650 bytes include the CP850 encoding declaration and a packed string of 328 characters. On the official test split we reproduced 18,692 correct out of 20,800 after transposing the stored images.",
@@ -1640,7 +1679,8 @@
       "Paper": "https://arxiv.org/abs/2612.35514",
       "Project": "https://simon-agentic-humanoid.github.io/",
       "Article": "https://runpeidong.web.illinois.edu/blog/simon/index.html",
-      "X": "https://x.com/RunpeiDong/status/2138472457493492091"
+      "X": "https://x.com/RunpeiDong/status/2138472457493492091",
+      "Limits": "https://x.com/RunpeiDong/status/2138471456350834840"
     },
     "detail": [
       "The agent retains skills, explanations and reusable tools across attempts. Dong draws a clear boundary around the low-level tracking network when discussing Weng’s locomotion challenge.",
@@ -6303,7 +6343,8 @@
     "links": {
       "Paper": "https://arxiv.org/abs/2610.12369",
       "Project": "https://etmcode-bit.github.io/",
-      "X": "https://x.com/kairuicarry/status/2138122533748765048"
+      "X": "https://x.com/kairuicarry/status/2138122533748765048",
+      "Inspiration": "https://x.com/kairuicarry/status/2138119916725363059"
     },
     "detail": [
       "Code updates the task state from cameras and joint readings and decides when to act or retry. The authors report 70.24% success and a progress score of 75.45 on 42 RoboDojo tasks. The project explains the library with pseudocode and real-robot examples.",

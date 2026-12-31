@@ -58,6 +58,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The browser runs the Python controllers with NumPy and a 2D implementation of this scenario. Scoring stops at first contact with the goal. Swapping mass on the same start is a separate local test. Its 1,024 trajectories also matched native VMAS.',
       '浏览器用 NumPy 运行 Python 策略，按此场景的二维物理方程推进。箱子首次接触目标即停止计分。保持开局不变、交换箱重是额外的本地对照，另 1,024 条轨迹也与原生 VMAS 一致。'),
     'transport/README.md','transport/results.csv');
+  if(id==='mmpga')return row(t('MMPGA · Pick and place headphones','MMPGA · 移放耳机'),
+    t('The original Python planner uses exact simulator state. This task uses its first two plans, solved offline. A port of its controller drives the complete MuJoCo 4.2 scene in the browser at 500 Hz. The headset touches the jaws through one 30 g box.',
+      '原作 Python 规划器读取精确仿真状态。这里使用原生离线求出的前两份计划，浏览器用移植的控制器在原版 MuJoCo 4.2 场景里以 500 Hz 执行。耳机的碰撞体是一只 30 克的盒子。'),
+    t('Both engines reject the first attempt because it senses no support, and accept the second. Chrome finishes 16 and 6 ms earlier. At 149 action boundaries, hand contact agrees at all 149 and the support signal agrees at 141. Both official pre-release checks agree.',
+      '原生和浏览器都判第一条路线未感到支撑，第二条通过。Chrome 分别早 16 和 6 毫秒结束。149 个动作边界中，夹爪接触全部一致，支撑信号 141 处一致。两次松手前的正式支撑检查都一致。'),
+    'mmpga/README.md','mmpga/browser.json');
   if(id==='nero')return row('NERO · MuJoCo 4.2.0',
     t('The 14,098 B program sees noisy depth and joint positions. It checks the proposed grip from a second viewpoint and abandons it if the point clouds differ by more than 16 mm. The object names and contact forces belong only to the evaluator.',
       '14,098 字节的程序读取带噪深度和关节位置。抓取前变换视点再测一次，点云偏差超过 16 毫米就撤回。物体名称和接触力只对评测器可见。'),
