@@ -69,6 +69,7 @@ work=$(mktemp -d)
 python tools/gerald/pack.py "$BRIAN" "$GERALD"
 python tools/gerald/native.py "$BRIAN" "$GERALD" "$work/native"
 node tools/gerald/browser.mjs http://127.0.0.1:8080/ "$work/web"
+HP_BROWSER=chrome node tools/gerald/ui.cjs http://127.0.0.1:8080/
 python tools/gerald/compare.py "$BRIAN" "$GERALD" "$work/native" "$work/web" "$work/report"
 ```
 
