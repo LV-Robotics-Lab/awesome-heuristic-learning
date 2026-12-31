@@ -534,6 +534,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Chrome reran the first 36 images and all 14 close calls within five points. All 5,000 class scores matched Node. The byte count covers the original x86 program and weights.',
       'Chrome 另测前 36 张图，以及前两名分差不超过 5 分的全部 14 张图。5,000 个类别分数均与 Node 一致。字节数包含原版 x86 程序和权重。'),
     'cifar100/book/README.md','cifar100/book/verification.json',t('Counts and digests','计数与校验值'));
+  if(id==='sketch-4kb')return row(t('Sketch 4 KB · Quick, Draw!','草图补全 · Quick, Draw!'),
+    t('All 309,936 generated points matched the original Node runner across 4,500 tests at its two-decimal precision. Only visible strokes reach the program.',
+      '在 4,500 个测试中，按原作 Node 脚本保留两位小数，全部 309,936 个生成点一致。程序只收到可见笔迹。'),
+    t('Distance measures geometric error. Lower is better. Recognition at 25%, 50% and 75% visible ink was 52%, 73% and 84% in the author’s report. We did not rerun the recognizer. Free drawing uses the author’s iterative loop.',
+      '距离衡量几何误差，越小越好。显示 25%、50%、75% 墨迹时，作者报告识别率为 52%、73%、84%。此处未复跑识别器。手绘采用作者的逐笔续画循环。'),
+    'sketch-4kb/README.md','sketch-4kb/results.json');
   if(id==='penlogic')return row(t('PenLogic · BIG-Bench Hard','PenLogic · BIG-Bench Hard'),
     t('Browser and native Python matched on the author’s 1,080-question split. The frozen solver got 698 right, with 349 abstentions. Removing the expanded labels gave 692. Qwen3.5-0.8B got 408 in the saved direct-answer run.',
       '浏览器和原生 Python 在作者自定的 1,080 题上逐项统计一致。冻结版答对 698 题，弃答 349 题。移除扩展词表后答对 692 题。作者存档中的 Qwen3.5-0.8B 直接回答答对 408 题。'),

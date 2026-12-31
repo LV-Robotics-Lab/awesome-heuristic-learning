@@ -1,0 +1,78 @@
+{
+  "repo": "arshiaafzal/sketch-4kb",
+  "sha": "f522476b965fbf047c2036476251e0a70b807b40",
+  "source": {
+    "programs/mix3_4096.js": "d622245861b73509499baa6a3a5526be402a5c8a0f4e089107e726451b8adf99",
+    "video/engine.js": "d7bfb742aff8eb43a36d2e1c218d82b0fbb95b743327ae1ce5bf59a8771c9cd4",
+    "readable/mix3_4096_readable.js": "603855f3a78f436db5af37eba2a87ce287c6fb872eee6621c052c6020767500e"
+  },
+  "input": "10287302e9d7c406ba58287e795740ebf0fee38e505bc34cad4908b06d8f0fe6",
+  "chrome": "159.0.8154.113",
+  "node": "v26.15.0",
+  "tests": {
+    "ink": {
+      "calls": 2250,
+      "points": 169044,
+      "empty": 37,
+      "source_matches_before_rounding": 2250,
+      "node_matches_after_rounding": 2250,
+      "output_sha256": "e4a7af218c3aa50796d4dca1542d1a6e60fd073764890576dcfbf0e5c2a39be3",
+      "mismatches": [],
+      "max_error": 0,
+      "direct_mean": 0.04962884957818846,
+      "direct": [
+        0.08479681389395051,
+        0.04290754486647519,
+        0.021182189974139672
+      ],
+      "reduced": [
+        0.08492020099763731,
+        0.043914890316830026,
+        0.02423482662677366
+      ]
+    },
+    "next": {
+      "calls": 2250,
+      "points": 140892,
+      "empty": 76,
+      "source_matches_before_rounding": 2250,
+      "node_matches_after_rounding": 2250,
+      "output_sha256": "794a1fe99dd31d0f8dbac0ec80d569b02b2f16f2d7d5be8f2b7c474206ec89be",
+      "mismatches": [],
+      "max_error": 0,
+      "direct_mean": 0.22382577035586787,
+      "direct": [
+        0.22723202566482198,
+        0.21359488758056924,
+        0.2306503978222124
+      ]
+    },
+    "refit": {
+      "source_matches": 10,
+      "rounds": [
+        11,
+        12,
+        7,
+        11,
+        11,
+        2,
+        6,
+        6,
+        5,
+        1
+      ],
+      "strokes": [
+        10,
+        11,
+        6,
+        10,
+        10,
+        1,
+        5,
+        5,
+        4,
+        0
+      ]
+    }
+  }
+}

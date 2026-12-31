@@ -7,6 +7,7 @@ async function handle({type,id,seq,payload,count}){
     const module=id==='ftlc'?await import('../ftlc/engine.js'):
       id==='g1-snowboard'?await import('../g1-snowboard/engine.js'):
       id==='word-switch'?await import('../word-switch/engine.js'):
+      id==='sketch-4kb'?await import('../sketch-4kb/engine.js'):
       id==='penlogic'?await import('../penlogic/engine.js'):
       id==='evolved-nir'?await import('../evolved-nir/engine.js'):
       id==='wake-score'?await import('../wake-score/engine.js'):
