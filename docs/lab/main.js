@@ -25,19 +25,20 @@ import {settings as koriOptions,controls as koriControls} from './kori/controls.
 import {settings as missfiveOptions,controls as missfiveControls} from './missfive/controls.js';
 import {settings as lettersOptions,controls as lettersControls} from './letters/controls.js';
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
+import {settings as hl15Options,controls as hl15Controls} from './hl15/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=rulf1';
-import {attachChecks} from './checks.js?v=rulf1';
+import {attachChecks} from './checks.js?v=workcell1';
 import {g1Family} from './g1flip/controls.js?v=bones1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=catch1';
+import {tables,visibleTables,tableParams} from './tables.js?v=workcell1';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=push2';
 import {sceneMenu} from './envpool/controls.js?v=traffic1';
@@ -120,6 +121,7 @@ const tableMenus={
   letters:[lettersOptions,lettersControls],
   demoparty:[yamOptions,yamControls],
   myjepa:[myOptions,myControls],
+  hl15:[hl15Options,hl15Controls],
   fivedemos:[tableOptions,tableControls],
   evojepa:[evoOptions,evoControls],
   jepa4948:[robotOptions,robotControls],
@@ -202,6 +204,7 @@ function imagePicker(id){
   return select;
 }
 const icons={
+  go2:'M3 5h14l4 2v4H3ZM5 11l-3 4 3 5M9 11l-2 4 3 5M15 11l-2 4 3 5M20 11l-2 4 3 5M18 8h.1',
   play:'M7 4v16l13-8Z',pause:'M8 5v14M16 5v14',step:'M5 5v14l10-7ZM19 5v14',
   reset:'M4 11a8 8 0 1 1 2 6M4 4v7h7',code:'m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
   expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',down:'m6 9 6 6 6-6',
@@ -331,6 +334,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='kori-load')for(const p of ['seed','mass','motion'])url.searchParams.delete(p);
     if(active==='elf3')url.searchParams.delete('elf');
     if(active==='zero-nn-g1')for(const k of ['mode','trial','dv'])url.searchParams.delete(k);
+    if(active==='go2')for(const p of ['test','sensor','version','seed'])url.searchParams.delete(p);
     if(active==='boneseed')for(const p of ['boneTick','boneJoint'])url.searchParams.delete(p);
     if(active==='g1-snowboard')for(const p of ['trick','slope','calibration','velocity','snowGrip','surface'])url.searchParams.delete(p);
     if(active==='g1-996')for(const k of ['newtons','angle','slot'])url.searchParams.delete(k);
@@ -376,7 +380,7 @@ function choose(id,scroll=false,restore=null){
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='boneseed'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed'].includes(id)){
+  if(['go2','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -864,7 +868,7 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=rulf1');
-      worker=new Worker(new URL('./worker.js?v=rulf1',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=workcell1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

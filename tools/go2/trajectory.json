@@ -1,0 +1,227 @@
+{
+  "revision": "5599d31bf30da8f6bc467f6326dea7eef5cded64",
+  "native": {
+    "python": "3.12.15",
+    "system": "Darwin",
+    "arch": "arm64",
+    "mujoco": "4.2.0",
+    "numpy": "2.2.4"
+  },
+  "browser": "159.0.8154.113",
+  "python": "3.14.2",
+  "numpy": "2.4.6",
+  "stateValues": 1295518,
+  "torqueValues": 420000,
+  "examples": [
+    {
+      "id": "main/V0/clean/1558805872",
+      "exact": 5304,
+      "maxima": {
+        "baseM": 1.9984014443252818e-15,
+        "quat": 1.4502288259166107e-15,
+        "jointRad": 4.884981308350689e-15,
+        "linearMps": 3.747908016923929e-14,
+        "angularRadps": 5.687117443642364e-14,
+        "jointRadps": 2.2604140781368187e-13,
+        "torqueNm": 5.826450433232822e-13
+      },
+      "native": "28cbe46a49b366777774737695e2259425076e2270fa8a498982a76ef5076269",
+      "chrome": "422fbf8ff10d2c86f7b5cb8334ec3bff728b09dee216764ce67c4ac97ff9807a"
+    },
+    {
+      "id": "main/V2/clean/1558805872",
+      "exact": 4502,
+      "maxima": {
+        "baseM": 1.734723475976807e-14,
+        "quat": 5.384581669432009e-15,
+        "jointRad": 1.2878587085651816e-14,
+        "linearMps": 4.010680676458378e-14,
+        "angularRadps": 1.6708856520608606e-13,
+        "jointRadps": 7.345235530920036e-13,
+        "torqueNm": 2.2950530365051236e-12
+      },
+      "native": "3eb2cd80beb38d4a748aebe9fddb44091131523116bc324c5710a05bb93f8043",
+      "chrome": "7a11fc0367fc03aae20cef5656350eb7e64c3688392d9417f05b74d810bbbbf0"
+    },
+    {
+      "id": "main/V3/clean/1558805872",
+      "exact": 6234,
+      "maxima": {
+        "baseM": 4.884981308350689e-15,
+        "quat": 3.0184188481996443e-15,
+        "jointRad": 1.2878587085651816e-14,
+        "linearMps": 3.5291214395272164e-14,
+        "angularRadps": 1.432187701766452e-13,
+        "jointRadps": 6.883382752675971e-13,
+        "torqueNm": 2.611244553918368e-12
+      },
+      "native": "9e6917522aea83a6650ccaeaba9e04c975ac187619904d769931b48ece894a95",
+      "chrome": "5a34b96b8a9de4b7c4b1f5896100fba33047f7d81974b58813a91644155a7506"
+    },
+    {
+      "id": "stress/V0/clean/1972251993",
+      "exact": 5478,
+      "maxima": {
+        "baseM": 1.9984014443252818e-15,
+        "quat": 1.2490009027033011e-15,
+        "jointRad": 3.552713678800501e-15,
+        "linearMps": 3.744442635730122e-14,
+        "angularRadps": 5.0838856507830904e-14,
+        "jointRadps": 1.9656498650988397e-13,
+        "torqueNm": 4.4941828036826337e-13
+      },
+      "native": "22f247f63bdf30608b2a7be3950d120313ae68c83e2d84905c38d981c0ccedee",
+      "chrome": "a2baeb1aff1ac9e4d3d3f724e3480b8089c8b48854f293febccd029bbdd72c66"
+    },
+    {
+      "id": "stress/V2/clean/1972251993",
+      "exact": 6467,
+      "maxima": {
+        "baseM": 1.2545520178264269e-14,
+        "quat": 3.3029134982598407e-15,
+        "jointRad": 5.995204332975845e-15,
+        "linearMps": 2.844300722682977e-14,
+        "angularRadps": 6.467049118441537e-14,
+        "jointRadps": 3.4783287361506154e-13,
+        "torqueNm": 1.0391687510491465e-12
+      },
+      "native": "e1cbad273eafb9dbc2dda3aec21e15afb290198cd808e53f4369467b1cd2b1fb",
+      "chrome": "8be6a3c012a047eaff702ea385b6f8ad88b31bcf63428f2ce578cefcde2aa5da"
+    },
+    {
+      "id": "stress/V3/clean/1972251993",
+      "exact": 5513,
+      "maxima": {
+        "baseM": 2.4424906541753444e-15,
+        "quat": 1.205632815803881e-15,
+        "jointRad": 3.9968028886505635e-15,
+        "linearMps": 2.817600211306448e-14,
+        "angularRadps": 6.583622536027178e-14,
+        "jointRadps": 2.9704017023846063e-13,
+        "torqueNm": 1.7603696278456482e-12
+      },
+      "native": "e28257674afab13fbb89855dd87fba38fb4e85aaa54eec77025cdac5f2d2930e",
+      "chrome": "a186f5e48d97574a78323f8e1da314f7595102aa9d7cd45b53130f07859be106"
+    },
+    {
+      "id": "offset/V3/clean/3930861555",
+      "exact": 3793,
+      "maxima": {
+        "baseM": 6.439293542825908e-15,
+        "quat": 3.1624008967057193e-15,
+        "jointRad": 1.3322676295501878e-14,
+        "linearMps": 3.08542525296468e-14,
+        "angularRadps": 1.5987211554602254e-13,
+        "jointRadps": 6.572520305780927e-13,
+        "torqueNm": 4.0749625895841746e-12
+      },
+      "native": "5292dad847197455d1eb93f49914d29deff6e786d2829ef381e66d03d8e577af",
+      "chrome": "fd5cc5670a5b2be84e711a39986ce9c03c8e9e7b9d9f5a4146869b5320ded01a"
+    },
+    {
+      "id": "offset/V4/clean/3930861555",
+      "exact": 4059,
+      "maxima": {
+        "baseM": 7.549516567451064e-15,
+        "quat": 3.1624008967057193e-15,
+        "jointRad": 1.6764367671839864e-14,
+        "linearMps": 3.391731340229853e-14,
+        "angularRadps": 1.5987211554602254e-13,
+        "jointRadps": 6.652456363553938e-13,
+        "torqueNm": 2.431832513138943e-12
+      },
+      "native": "4ed5f45813a408efa2f7ea562d9a038a3dff1c5db856158a151c16ddaf8a37d8",
+      "chrome": "f4dd7cd2aa83e19b65f3b9f9bf13b6daa4f6b28b586efcb89087e94f92f97e7f"
+    },
+    {
+      "id": "offset/V3/plus15/3930861555",
+      "exact": 4075,
+      "maxima": {
+        "baseM": 6.439293542825908e-15,
+        "quat": 3.1624008967057193e-15,
+        "jointRad": 1.3322676295501878e-14,
+        "linearMps": 3.227599394348135e-14,
+        "angularRadps": 1.3750112159982564e-13,
+        "jointRadps": 6.079581282847357e-13,
+        "torqueNm": 2.431832513138943e-12
+      },
+      "native": "d9e9d322d24af2007879284b74e1323ba415314dd8d3fb5f3c1da1063caf7b60",
+      "chrome": "8f2f780f09d01f3158e28753a5f7d5f027e426cd405ec0f284896ab2ee58d5ff"
+    },
+    {
+      "id": "offset/V4/plus15/3930861555",
+      "exact": 4188,
+      "maxima": {
+        "baseM": 7.549516567451064e-15,
+        "quat": 3.1624008967057193e-15,
+        "jointRad": 1.6431300764452317e-14,
+        "linearMps": 3.3584246494910985e-14,
+        "angularRadps": 1.5987211554602254e-13,
+        "jointRadps": 6.572520305780927e-13,
+        "torqueNm": 2.431832513138943e-12
+      },
+      "native": "a075b0f6992063ba5162c2597d1bb03c3803bf1e0ed77dcf08ddaabd4feeefbc",
+      "chrome": "22060ee301e61f0d0b6742102cea7abe841eb606dfca3d56f416aaafe860e277"
+    },
+    {
+      "id": "offset/V3/minus15/3930861555",
+      "exact": 3800,
+      "maxima": {
+        "baseM": 9.103828801926284e-15,
+        "quat": 3.596081765699921e-15,
+        "jointRad": 1.84297022087776e-14,
+        "linearMps": 4.168887457467463e-14,
+        "angularRadps": 1.9340085088970227e-13,
+        "jointRadps": 8.499867476530198e-13,
+        "torqueNm": 7.0539130092583946e-12
+      },
+      "native": "2726aed3bce41830024afc24ea27e06343e141d1c22b37331db183d894eb0d0d",
+      "chrome": "260a5d6017fe9864a79080f1ebb10f83947e9edf644f5f13aa92e7a0a45413f1"
+    },
+    {
+      "id": "offset/V4/minus15/3930861555",
+      "exact": 4059,
+      "maxima": {
+        "baseM": 7.549516567451064e-15,
+        "quat": 3.1624008967057193e-15,
+        "jointRad": 1.6764367671839864e-14,
+        "linearMps": 3.391731340229853e-14,
+        "angularRadps": 1.5987211554602254e-13,
+        "jointRadps": 6.652456363553938e-13,
+        "torqueNm": 2.431832513138943e-12
+      },
+      "native": "4ed5f45813a408efa2f7ea562d9a038a3dff1c5db856158a151c16ddaf8a37d8",
+      "chrome": "f4dd7cd2aa83e19b65f3b9f9bf13b6daa4f6b28b586efcb89087e94f92f97e7f"
+    },
+    {
+      "id": "offset/V3/drift/3930861555",
+      "exact": 3554,
+      "maxima": {
+        "baseM": 6.439293542825908e-15,
+        "quat": 3.1624008967057193e-15,
+        "jointRad": 1.3322676295501878e-14,
+        "linearMps": 3.0309088572266774e-14,
+        "angularRadps": 1.439959262938828e-13,
+        "jointRadps": 6.235012506294879e-13,
+        "torqueNm": 2.431832513138943e-12
+      },
+      "native": "834424c96cc2ca22973c333af04388951887a5405c1ffbb8c3974d4862414890",
+      "chrome": "d6196018e676e9f5afd5080716704985ef4a94943378183999e809ebb0e73240"
+    },
+    {
+      "id": "offset/V4/drift/3930861555",
+      "exact": 4080,
+      "maxima": {
+        "baseM": 6.439293542825908e-15,
+        "quat": 3.1624008967057193e-15,
+        "jointRad": 1.3322676295501878e-14,
+        "linearMps": 3.0309088572266774e-14,
+        "angularRadps": 1.2945200467129325e-13,
+        "jointRadps": 6.079581282847357e-13,
+        "torqueNm": 2.5428548156014585e-12
+      },
+      "native": "677af8f87ae6eb52857f361f9de0478a341f286cace9636dd629fce9e61ff372",
+      "chrome": "c0974ab0cb5d826bff7ead258bd74577cf03e847883956e1b8bf68ce231715a2"
+    }
+  ]
+}

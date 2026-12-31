@@ -24,6 +24,7 @@ GROUPS = {
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
+    'Pen simulation':'转笔仿真','Fresh seeds':'新种子','Comparison':'对照测试','Rehearsal':'预演','Pen':'转笔','Feedback':'反馈',
     'Lookup table':'查找表', 'Near the wrist':'腕部失误', 'PPO retest':'PPO 复测',
     'Robot model':'机器人模型','Dynamics':'动力学','Author reply':'作者回复',
     '15-task prompt':'15 项任务提示词', 'Lab thread':'实验室原帖',
@@ -196,7 +197,7 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-RUNNABLE = {'cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 # Alternate programs share an existing simulation and its tab.
 VARIANTS = {
     'rulf': {'demo': 'pen', 'query': 'grip=rulf&seed=4024983466'},

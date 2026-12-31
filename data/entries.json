@@ -247,6 +247,71 @@
     }
   },
   {
+    "id": "dex5s-pair",
+    "category": "control",
+    "name": [
+      "Dex5-S · Two wooden balls",
+      "Dex5-S 盘双木球"
+    ],
+    "author": "abenoharukas",
+    "year": 2026,
+    "summary": [
+      "A fixed wrist supports two balls of different sizes. Every 20 ms the hand reads both centers, velocities and contacts to correct its finger targets.",
+      "固定手腕托住两颗大小不同的木球，每 20 毫秒读取球心、速度和接触，修正手指目标。"
+    ],
+    "links": {
+      "Code": "https://github.com/abenoharukas/heuristic-dexhand/tree/6e837972484fa42f2a102599fedc9b19871c5134",
+      "Policy": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/baoding_policy.py",
+      "Feedback": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/baoding_feedback.py",
+      "Parameters": "https://github.com/abenoharukas/heuristic-dexhand/tree/6e837972484fa42f2a102599fedc9b19871c5134/assets/baoding",
+      "Evaluation": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/scripts/eval_baoding_feedback.py",
+      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/baoding"
+    },
+    "detail": [
+      "The 40 and 50 mm pair uses 97 poses for 22 joints. In our MuJoCo runs the hand kept both balls in 2 of 11 open-loop tests and all 11 with feedback. Each version completed both turns in only two tests. Protective holding can save the balls without finishing the task.",
+      "40 和 50 毫米双球使用 97 个姿态，每个姿态有 22 个关节目标。我们在 MuJoCo 中实测，11 组开局与漏指令测试中，开环保住双球 2 次，反馈版 11 次。两版都只在 2 组完成了两圈。护球有时能保住双球，却会提前停止旋转。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/abenoharukas/heuristic-dexhand/tree/6e837972484fa42f2a102599fedc9b19871c5134",
+      "why": [
+        "The planner searches for joint targets in MuJoCo. A separate rehearsal supplies the reference contacts and fingertip Jacobians used in feedback.",
+        "规划器在 MuJoCo 中搜索关节目标，再单独预演得到反馈所用的参考接触点和指尖雅可比矩阵。"
+      ]
+    }
+  },
+  {
+    "id": "dex5s-keys",
+    "category": "control",
+    "name": [
+      "Dex5-S · Two-hand fingering",
+      "Dex5-S 双手指法"
+    ],
+    "author": "abenoharukas",
+    "year": 2026,
+    "summary": [
+      "Two 22-joint hands share an 88-key keyboard. A planner assigns hands and fingers before a simulated rehearsal checks which keys actually moved.",
+      "两只各有 22 个关节的手共用 88 键键盘。先规划左右手分工和指法，再通过仿真排练检查哪些琴键实际按下。"
+    ],
+    "links": {
+      "Code": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/pianist_policy.py",
+      "Planner": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/fingering.py",
+      "Rehearsal": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/rehearsal.py"
+    },
+    "detail": [
+      "The program combines fingering search, inverse kinematics and key-contact feedback. This task uses moving wrists and a keyboard. The ball task in the same project locks the wrist.",
+      "程序组合指法搜索、逆运动学与琴键接触反馈。双手任务需要移动手腕，同项目的盘球实验则锁定手腕。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/abenoharukas/heuristic-dexhand/tree/6e837972484fa42f2a102599fedc9b19871c5134",
+      "why": [
+        "The authors describe the development as heuristic learning and document calibration, rehearsal and controller ablations.",
+        "作者称其为启发式学习，并给出标定、排练和控制器的消融实验。"
+      ]
+    }
+  },
+  {
     "id": "walnuts",
     "category": "control",
     "name": [
@@ -379,6 +444,73 @@
     }
   },
   {
+    "id": "go2",
+    "category": "control",
+    "name": [
+      "Go2 · Walk two metres and stop",
+      "Go2 走两米后站稳"
+    ],
+    "author": "Angrycain",
+    "year": 2026,
+    "summary": [
+      "A side push knocks the dog off course. Switch from a timed gait to steering with pose feedback, then inject a constant sensor error or a slow drift.",
+      "横推让机器狗偏离路线。把定时步态切到位姿反馈，再给位置读数加一个固定误差或持续漂移。"
+    ],
+    "links": {
+      "Code": "https://github.com/Angrycain/heuristic-learning-go2/tree/5599d31bf30da8f6bc467f6326dea7eef5cded64",
+      "Policy": "https://github.com/Angrycain/heuristic-learning-go2/blob/5599d31bf30da8f6bc467f6326dea7eef5cded64/policy.py",
+      "Feedback": "https://github.com/Angrycain/heuristic-learning-go2/blob/5599d31bf30da8f6bc467f6326dea7eef5cded64/relative.py",
+      "Protocol": "https://github.com/Angrycain/heuristic-learning-go2/blob/5599d31bf30da8f6bc467f6326dea7eef5cded64/PROTOCOL.md",
+      "Results": "https://github.com/Angrycain/heuristic-learning-go2/blob/5599d31bf30da8f6bc467f6326dea7eef5cded64/results/offset.csv",
+      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go2"
+    },
+    "detail": [
+      "On 100 shared starts, steering and braking lifted passes from 24 to 100. On 100 new starts a +15 cm reading error cut passes to zero. Subtracting the first reading recovered all 100, but both versions failed every trial with drift of +2.5 cm/s. These tests use MuJoCo. The robot has yet to run on hardware.",
+      "在相同的 100 个开局上，加入转向与制动后，通过数从 24 提升到 100。另 100 局中，读数偏高 15 厘米时全部失败，扣掉首帧读数后全部通过。改为每秒漂移 2.5 厘米，两版都全败。实验在 MuJoCo 中完成，尚无真机结果。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Angrycain/heuristic-learning-go2/tree/5599d31bf30da8f6bc467f6326dea7eef5cded64",
+      "why": [
+        "The developer published the revisions from foot lift to steering and sensor correction. The 250 Hz program controls all twelve motors without access to the push schedule.",
+        "作者公开了从抬脚、转向到校正读数的迭代。程序以 250 Hz 控制全部十二个电机，看不到预设的推力时刻。"
+      ]
+    }
+  },
+  {
+    "id": "walk977",
+    "category": "control",
+    "name": [
+      "Robotics in 977 bytes",
+      "977 字节跨机型步行"
+    ],
+    "author": "Optimax14",
+    "year": 2026,
+    "summary": [
+      "One program reads a robot’s mass and leg geometry from MuJoCo and solves for joint accelerations and contact forces at every step.",
+      "同一段程序从 MuJoCo 读取质量与腿部几何，每步求解关节加速度和接触力。"
+    ],
+    "links": {
+      "Code": "https://github.com/Optimax14/robotics-in-977-bytes/tree/646dd81b2d5f5611bd5b6a1072621fb61f394c4d",
+      "Policy": "https://github.com/Optimax14/robotics-in-977-bytes/blob/646dd81b2d5f5611bd5b6a1072621fb61f394c4d/walk.py",
+      "Run": "https://github.com/Optimax14/robotics-in-977-bytes/blob/646dd81b2d5f5611bd5b6a1072621fb61f394c4d/run.py",
+      "Inspiration": "https://trinkle23897.github.io/learning-beyond-gradients/"
+    },
+    "detail": [
+      "The author reports 919 passes in 1,040 straight walks, including just one of 80 G1 trials on slabs. The public runner covers five robots with ideal state and optional shoves. The terrain suite and full logs are missing.",
+      "作者报告 1,040 次直走中通过 919 次，其中 G1 在石板地形只通过 1/80。公开脚本支持五种机器人，用理想状态，可施加侧推。地形评测脚本和完整日志未公开。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/Optimax14/robotics-in-977-bytes/tree/646dd81b2d5f5611bd5b6a1072621fb61f394c4d",
+      "why": [
+        "The author describes a coding agent revising its program after falls. A separate search tuned the nine numbers packed inside.",
+        "作者描述编码代理根据摔倒情况修改程序，另用自动搜索优化内嵌的九个数。"
+      ]
+    },
+    "size": "977 B"
+  },
+  {
     "id": "g1flip",
     "category": "control",
     "name": [
@@ -466,7 +598,8 @@
       "Code": "https://github.com/cr8br0ze/heuristic-humanoid/tree/5f558cb045074cecb66fefb5e479f73d43122461/G1-Boneseed-tracker",
       "Policy": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-Boneseed-tracker/g1.c",
       "Demo": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-Boneseed-tracker/demo.py",
-      "X": "https://x.com/Cr8Br0ze_MZC/status/2138501569880752306"
+      "X": "https://x.com/Cr8Br0ze_MZC/status/2138501569880752306",
+      "MimicNow": "https://x.com/wangyenjen/status/2138514990311358953"
     },
     "detail": [
       "The browser runs the author’s six-second example with a C controller and MuJoCo. The author reports 124,013 completions over 129,514 BONES-SEED motions with a mean normalized reward of 0.861626. Those motions were available during development. You can also try a local G1 motion at 50 Hz.",
@@ -939,6 +1072,37 @@
         "作者研究人和智能体如何利用轨迹和反例修改程序。部分实验只对固定程序或保存的测量值作比较。"
       ],
       "source": "https://x.com/ShuaizhiC54843/status/2138211236999512437"
+    }
+  },
+  {
+    "id": "hl-agi",
+    "category": "essays",
+    "name": [
+      "HL-AGI",
+      "HL-AGI"
+    ],
+    "author": "Zhuohao Li",
+    "year": 2026,
+    "summary": [
+      "Compare control programs from the same initial state and inspect which trajectory metrics agree. The collection also studies speech and image recognition.",
+      "把控制程序放到相同开局，逐项核对轨迹指标，另有语音和图像识别实验。"
+    ],
+    "links": {
+      "Code": "https://github.com/Zhuohao-Li/hl-agi/tree/c729d2267952f4bcd90fa8eab75e2c4957ac60cb",
+      "Results": "https://github.com/Zhuohao-Li/hl-agi/blob/c729d2267952f4bcd90fa8eab75e2c4957ac60cb/experiments/mujoco/aligned.csv",
+      "Pen": "https://github.com/Zhuohao-Li/hl-agi/tree/c729d2267952f4bcd90fa8eab75e2c4957ac60cb/experiments/pen"
+    },
+    "detail": [
+      "The author compares 11 MuJoCo tasks on 256 starts each and tests new Reacher and inverted-pendulum policies. For pen spinning, the three variants pass 111, 113 and 118 of the same 128 starts. The web demos play recorded runs.",
+      "作者对 11 项 MuJoCo 任务各比较 256 个相同开局，也测试自写的机械臂触达与倒立摆策略。三版转笔在相同的 128 个开局中分别通过 111、113、118 局。原项目网页展示的是轨迹回放。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Zhuohao-Li/hl-agi/tree/c729d2267952f4bcd90fa8eab75e2c4957ac60cb",
+      "why": [
+        "Independent runs of Weng’s releases share this collection with new programs. Each task has its own protocol.",
+        "同一项目收录了对翁家翌公开程序的独立复验和新策略，每项都有各自的评测条件。"
+      ]
     }
   },
   {
@@ -2234,6 +2398,37 @@
     }
   },
   {
+    "id": "hl-lm",
+    "category": "generation",
+    "name": [
+      "HL-LM",
+      "HL-LM"
+    ],
+    "author": "qianlihuang and contributors",
+    "year": 2026,
+    "summary": [
+      "Predict the next byte of a story using repeated words, context and counts. A shared test measures how many bits each prediction costs.",
+      "根据词语复现、上下文和计数预测故事的下一个字节，用每字节所需的比特数比较不同程序。"
+    ],
+    "links": {
+      "Code": "https://github.com/qianlihuang/hl-lm/tree/7182ff4346e48a64ad7fb25659f1c199c69c85c3",
+      "Rules": "https://github.com/qianlihuang/hl-lm/blob/7182ff4346e48a64ad7fb25659f1c199c69c85c3/RULES.md",
+      "Results": "https://github.com/qianlihuang/hl-lm/blob/7182ff4346e48a64ad7fb25659f1c199c69c85c3/records/007_story_recurrence.json"
+    },
+    "detail": [
+      "On TinyStoriesV2-GPT4 the benchmark splits 25,000 training stories from 1,000 validation stories. Entry 007 reports 0.824377 bits per byte. Its code occupies 31.74 KiB and the fitted artifact takes 15.68 MiB.",
+      "TinyStoriesV2-GPT4 划分为 25,000 篇训练故事和 1,000 篇验证故事。第 007 项报告每字节 0.824377 比特，代码 31.74 KiB，拟合后的模型占 15.68 MiB。"
+    ],
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://github.com/qianlihuang/hl-lm/tree/7182ff4346e48a64ad7fb25659f1c199c69c85c3",
+      "why": [
+        "Humans and coding agents submit programs under the same scoring rules. A leaderboard score alone does not document an agent’s iterations.",
+        "人和编码代理都可按同一规则提交程序。仅凭榜单分数无法确认代理如何迭代。"
+      ]
+    }
+  },
+  {
     "id": "pybot",
     "category": "generation",
     "name": [
@@ -2311,6 +2506,105 @@
       ]
     },
     "topic": "solved-jepa"
+  },
+  {
+    "id": "hl15",
+    "category": "control",
+    "name": [
+      "Embodied HL 15",
+      "具身 HL 15"
+    ],
+    "author": "Di Zhang",
+    "year": 2026,
+    "summary": [
+      "Run two RGB controllers on the same workbench. See how changes in arm assignment, wrist angles and move timing recover a missed grasp.",
+      "在同一张工作台上运行两版 RGB 策略，观察机械臂分工、腕部角度和动作时长怎样影响抓取。"
+    ],
+    "links": {
+      "Code": "https://github.com/trotsky1997/embodied-hl-15/tree/bfba8728e36c6d11a11ad30d0745a6d201a82c1a",
+      "Policy": "https://github.com/trotsky1997/embodied-hl-15/blob/bfba8728e36c6d11a11ad30d0745a6d201a82c1a/original/build_local_rgb_overlay.py",
+      "Paired results": "https://github.com/trotsky1997/embodied-hl-15/blob/bfba8728e36c6d11a11ad30d0745a6d201a82c1a/docs/ORIGINAL-QUALITY.md",
+      "Meta-World": "https://github.com/trotsky1997/embodied-hl-15/blob/bfba8728e36c6d11a11ad30d0745a6d201a82c1a/data/latest-quality-external.csv",
+      "X": "https://x.com/di_zhang_fdu/status/2138506921925910677",
+      "Author reply": "https://x.com/di_zhang_fdu/status/2138490298288488560",
+      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/hl15"
+    },
+    "detail": [
+      "Across five tasks, the author reports 24,985 and 25,000 passes on the same 25,000 starts. The gallery lets you revisit all 15 differences. In a separate ten-task Meta-World test, the policy reached the goal during 4,994 of 5,000 trials and finished there in 4,488. A ball that goes through the hoop keeps falling.",
+      "作者在五项任务的相同 25,000 个开局上分别通过 24,985 和 25,000 局。可以逐个切换查看 15 个结果不同的开局。另有十项 Meta-World 测试，5,000 局中途达标 4,994 局，结束时仍达标 4,488 局。例如篮球穿过篮筐后还会继续下落。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/trotsky1997/embodied-hl-15/tree/bfba8728e36c6d11a11ad30d0745a6d201a82c1a",
+      "why": [
+        "The author used development failures to revise executable decisions, then tested the revisions against a frozen reference.",
+        "作者根据开发时的失败改写决策程序，再和固定的基线做配对测试。"
+      ]
+    }
+  },
+  {
+    "id": "hl-libero",
+    "category": "control",
+    "name": [
+      "Heuristic-LIBERO",
+      "Heuristic-LIBERO"
+    ],
+    "author": "ruiqini",
+    "year": 2026,
+    "summary": [
+      "The book is 90 mm wide. The gripper opens 80 mm. Push the book past the table edge, look again with the wrist camera and pinch the exposed edge.",
+      "书宽 90 毫米，夹爪只能张开 80 毫米。先把书推到桌边，用腕部相机确认悬空部分，再夹住书边。"
+    ],
+    "links": {
+      "Code": "https://github.com/ruiqini/Heuristic-LIBERO/tree/9be553d57df34d6646abd31b8caa9bde9e2cfd0a",
+      "Policy": "https://github.com/ruiqini/Heuristic-LIBERO/blob/9be553d57df34d6646abd31b8caa9bde9e2cfd0a/controller/staging.py",
+      "Results": "https://github.com/ruiqini/Heuristic-LIBERO/blob/9be553d57df34d6646abd31b8caa9bde9e2cfd0a/results/episodes.csv",
+      "Vision": "https://github.com/ruiqini/Heuristic-LIBERO/blob/9be553d57df34d6646abd31b8caa9bde9e2cfd0a/controller/vision.py"
+    },
+    "detail": [
+      "Two RGB views, an instruction and the arm and finger readings guide the policy. The released log contains 3,590 passes in 3,972 trials across 331 variations of eight familiar tasks. The book condition S06 passed twice in 12 starts. Development and test starts may overlap.",
+      "程序读取两路 RGB、文字指令以及机械臂和夹指状态。公开逐局表覆盖八个已知任务的 331 种变化，3,972 局通过 3,590 局。其中拿书 S06 只有 2/12。部分初态可能在开发时出现过。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/ruiqini/Heuristic-LIBERO/tree/9be553d57df34d6646abd31b8caa9bde9e2cfd0a",
+      "why": [
+        "A coding agent traced failures in simulation and revised the grasp and recovery rules. Runtime observations exclude object poses from the simulator.",
+        "编码代理分析仿真失败，改写抓取和恢复规则。运行时不读仿真器的物体位姿。"
+      ]
+    }
+  },
+  {
+    "id": "coffee",
+    "category": "control",
+    "name": [
+      "Coffee dripper placement",
+      "咖啡滤杯摆放"
+    ],
+    "author": "Bonjour-CodeDev",
+    "year": 2026,
+    "summary": [
+      "A single overhead image and initial arm readings determine all 477 commands. How often does the dripper settle in the right opening?",
+      "一张俯视图和起始关节、夹爪读数决定全部 477 步指令。滤杯能稳定落进右侧孔位吗？"
+    ],
+    "links": {
+      "Code": "https://github.com/Bonjour-CodeDev/HeuristicLearning-Coffee/tree/b0cf0d5142722216179b2a955be241d83fafb7ab",
+      "Vision": "https://github.com/Bonjour-CodeDev/HeuristicLearning-Coffee/blob/b0cf0d5142722216179b2a955be241d83fafb7ab/coffee_hl/detector.py",
+      "Evaluation": "https://github.com/Bonjour-CodeDev/HeuristicLearning-Coffee/tree/b0cf0d5142722216179b2a955be241d83fafb7ab/evaluation",
+      "Hardware": "https://github.com/Bonjour-CodeDev/HeuristicLearning-Coffee/blob/b0cf0d5142722216179b2a955be241d83fafb7ab/docs/hardware-requests.csv"
+    },
+    "detail": [
+      "Repeating the same 100 plans twice gave 99 stable placements in both runs. The stricter test passed 71 and 76, with 67 in common. Twelve of 30 hardware requests went ahead. All 12 looked seated on inspection. The release supports planning and rescoring. The original Isaac Sim scene and drivers are unavailable.",
+      "同一批 100 个计划各跑两次，两次都稳定入座的有 99 个。严格判据分别通过 71、76 个，两次都过的有 67 个。真机 30 次申请实际执行 12 次，目视均已入座。公开资料可重算计划与评分，未提供原始 Isaac Sim 场景及驱动。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Bonjour-CodeDev/HeuristicLearning-Coffee/tree/b0cf0d5142722216179b2a955be241d83fafb7ab",
+      "why": [
+        "A coding agent revised perception using detector errors. The planner and inverse kinematics already existed. The arm gets no new camera feedback after its first frame.",
+        "编码代理根据检测误差改写感知代码，复用已有的规划与逆运动学。机械臂在首帧之后没有新的视觉反馈。"
+      ]
+    }
   },
   {
     "id": "jepa2265",
@@ -3939,7 +4233,10 @@
     "links": {
       "X": "https://x.com/ShuaiYANG_03/status/2138314902385336399",
       "Method": "https://x.com/ShuaiYANG_03/status/2138315885404364910",
-      "Simulation": "https://x.com/ShuaiYANG_03/status/2138316549882781963"
+      "Simulation": "https://x.com/ShuaiYANG_03/status/2138316549882781963",
+      "Yishu Shen": "https://x.com/YishuSHEN_Cyrus/status/2138338345130578117",
+      "Hardware": "https://x.com/YishuSHEN_Cyrus/status/2138339219961753776",
+      "Pen simulation": "https://x.com/YishuSHEN_Cyrus/status/2138345002774429960"
     },
     "detail": [
       "The posts show the physical setup and a simulation rollout. The author reports no hardware tuning. The available clips do not establish a success rate across randomized starts.",
@@ -4137,11 +4434,12 @@
       "Version 0.2": "https://x.com/jiufeng0924/status/2138325044803621168",
       "Release notes": "https://github.com/CoreSheep/trinkle/releases/tag/v0.2.0",
       "Paired results": "https://github.com/CoreSheep/trinkle/releases/tag/arcade-v1",
-      "Check results": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/trinkle"
+      "Check results": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/trinkle",
+      "Fresh seeds": "https://github.com/CoreSheep/trinkle/releases/tag/validation-v2"
     },
     "detail": [
-      "Trinkle 0.2 lets several agents propose changes to the same program. Each policy stays fixed during a trial. Across three games, the published logs show 881 of 900 passes for the earlier rules and 895 for the selected rules. The change fixed 18 starts and lost four. The comparison tests the rules, so it cannot tell us whether a larger team helped.",
-      "Trinkle 0.2 支持多个智能体同时提出修改方案，每轮运行时策略固定。逐条核对三项游戏的公开记录，原策略通过 881/900，新策略通过 895/900。新策略多过了 18 局，也丢了原本能过的 4 局。这组实验比较的是策略，无法据此判断增加智能体数量有多少帮助。"
+      "Trinkle 0.2 lets several agents propose changes to the same program. Each policy stays fixed during a trial. Across three games, the published logs show 881 of 900 passes for the earlier rules and 895 for the selected rules. The change fixed 18 starts and lost four. The comparison tests the rules, so it cannot tell us whether a larger team helped. A separate release pairs 996 passes on 1,000 replay seeds with 993 on 1,000 new seeds.",
+      "Trinkle 0.2 支持多个智能体同时提出修改方案，每轮运行时策略固定。逐条核对三项游戏的公开记录，原策略通过 881/900，新策略通过 895/900。新策略多过了 18 局，也丢了原本能过的 4 局。这组实验比较的是策略，无法据此判断增加智能体数量有多少帮助。另一版验证记录里，重跑原种子通过 996/1,000，换一批不重合的新种子后通过 993/1,000。"
     ],
     "scope": {
       "kind": "named",

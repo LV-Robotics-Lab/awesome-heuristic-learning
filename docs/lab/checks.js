@@ -64,6 +64,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='go2')return row(t('Go2 · Walk 2 m and hold','Go2 · 走两米后站稳'),
+    t('V2 times the gait and passes 24 of 100 main trials. V3 steers using the base pose and passes all 100. In a different set of 100 trials with a +15 cm X bias, V3 fails every time. V4 subtracts its first reading and passes all 100. Both fail every time under +2.5 cm/s drift.',
+      '主测 100 局中，定时步态 V2 通过 24 局，根据位姿转向的 V3 全过。另 100 个开局里，给 X 加 15 厘米固定偏差，V3 全败，扣除首帧读数的 V4 全过。每秒漂移 2.5 厘米时两者都全败。'),
+    t('Native MuJoCo 4.2.0 reproduced the published state and torque digests for 1,490 runs and 80 development runs. Chrome agreed on every verdict and failure reason. Floating-point differences changed the trajectory digests. In 27 Chrome runs, tracing preserved the full digest.',
+      '原生 MuJoCo 4.2.0 复现了 1,490 局及 80 局开发测试的全部状态与力矩摘要。Chrome 逐局成败与失败原因相同，浮点差异使跨端轨迹摘要不同。Chrome 内 27 局对照中，逐行跟踪前后的轨迹摘要完全一致。'),
+    'go2/README.md','go2/browser.json');
   if(id==='boneseed')return row(t('G1 · 6 seconds of motion tracking','G1 · 6 秒参考动作跟踪'),
     t('Chrome completed 300 control ticks and 1,200 MuJoCo steps. All 228,900 inputs and 8,700 motor targets matched native Python and C to within 10⁻⁹. Joint RMS error against the reference was 0.01689 rad. The largest pelvis height error was 50.50 mm.',
       'Chrome 完成了 300 次控制和 1,200 个 MuJoCo 物理步。全部 228,900 个输入与 8,700 个电机目标同原生 Python 和 C 的最大差小于 10⁻⁹。对参考动作的关节角均方根误差为 0.01689 弧度，骨盆最大高度差为 50.50 毫米。'),
@@ -190,6 +196,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('WebGL and the OpenCV build can change the joint targets. Camera and phase times matched in 11 runs. The marker trial with seed 42 took 20 ms longer in Chrome. The author’s 1,200 trials are a separate evaluation.',
       'WebGL 相机和 OpenCV 版本可影响关节目标。11 次的拍照和阶段切换时刻完全一致。种子 42 的插笔任务在 Chrome 中多用 20 毫秒。作者的 1,200 次试验属于另一组评测。'),
     'demoparty/README.md','demoparty/verification.json');
+  if(id==='hl15')return row('Di Zhang · HL-15 RGB',
+    t('We ran both controllers on 40 shared starts, including all 15 published baseline misses. The original Python action hashes matched all 80 records. Chrome reproduced the verdicts, terminal times and error labels, with 133,881 tool commands overall.',
+      '两版策略各跑 40 个相同起点，包含作者记录的全部 15 次基线失手。原版 Python 的动作摘要与 80 条发表记录全部一致。Chrome 判分、终止时间、错误标签一致，共发出 133,881 条双臂指令。'),
+    t('This is a selected comparison, separate from the published 25,000 paired starts. Of 339 camera frames, 297 matched byte for byte. Differences changed none of the overhead colour tests or 14,484 wrist samples. The browser uses a JavaScript port with MuJoCo 4.2.',
+      '这里选取了部分起点，作者完整报告覆盖 25,000 对。339 张相机图中 297 张逐字节相同。差异没有改变俯视颜色判断，14,484 个腕部采样值全部一致。浏览器运行 JavaScript 移植与 MuJoCo 4.2。'),
+    'hl15/README.md','hl15/browser.csv');
   if(id==='myjepa')return row('Haochen Zhao · MyJEPA',
     t('The native RGB evaluator passed 24,980 of 25,000 trials. Chrome reproduced all detailed outcomes on 45 selected starts, including all 20 native failures. Both runs issued 68,746 commands and took all 195 images at the same steps.',
       '原生 RGB 评测通过 24,980 / 25,000 次。浏览器复现了 45 个选定起点的全部判定和错误标签，涵盖原生程序的 20 次失败。末端指令共 68,746 条，各组数量及 195 次读图时刻一致。'),

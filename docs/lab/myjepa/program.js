@@ -18,7 +18,8 @@ function angles(i,p,q,r,t){
   }
   return [a,b];
 }
-export function* play(task,camera,command,mark){
+export function* play(task,camera,command,mark,planner){
+  let retries=0;
   const overhead=()=>nested('top',camera('top'));
   const img=yield* overhead();
   const {goal,items}=yield* nested('scan',scan(task,img,mark));
@@ -29,7 +30,8 @@ export function* play(task,camera,command,mark){
     for(const [p,yaw,z,gap,minimum=0] of steps){
       const start=pair[i],end=toCommand(p,yaw,z,gap);
       const travel=hypot(end[0]-start[0],end[1]-start[1],end[2]-start[2]);
-      const n=Math.max(10,ceil(travel*205),ceil(abs(yaw-start[3])*38),minimum);
+      let n=Math.max(10,ceil(travel*205),ceil(abs(yaw-start[3])*38),minimum);
+      if(planner)n=yield* nested('timing',planner.timing(task,n,retries,mark));
       yield mark('waypoint',arm(i)+' · '+xy([...p,z])+' mm · '+n+'+4');
       for(let j=1;j<=n;j++){
         const f=(1-cos(PI*j/n))*.5;
@@ -57,9 +59,10 @@ export function* play(task,camera,command,mark){
   }
   const row=task==='jepa',pen=task==='marker';
   const order=items.map((_,i)=>i).sort((a,b)=>items[a].p[0]-items[b].p[0]);
+  const assignment=planner?yield* nested('plan',planner.assign(task,items,goal,homes,order,mark)):null;
   const [z,closed,open,height]=row?[11,4,12,114]:pen?[88,6,19,195]:[33,6,14,195];
   for(let j=0;j<items.length;j++){
-    const i=row?Number(order.indexOf(j)>=2):j;
+    const i=assignment?assignment[j]:row?Number(order.indexOf(j)>=2):j;
     const shift=row?[[14,0],[-14,-11.5],[-14,-16],[-14,4]][j]:[0,0];
     const pitch=(j-(items.length-1)*.5)*(row?79:32);
     const q=plus(goal.p,rotate(plus(shift,[pitch,0]),goal.angle));
@@ -68,7 +71,8 @@ export function* play(task,camera,command,mark){
     for(let attempt=1;attempt<=5;attempt++){
       const item=items[j];
       p=plus(item.p,rotate(shift,item.angle));
-      [a,b]=invoke('choose_angles',()=>angles(i,p,q,item.angle,goal.angle));
+      [a,b]=planner?yield* nested('choose_yaws',planner.yaws(i,pair[i],homes[i],p,q,item.angle,goal.angle,mark)):
+        invoke('choose_angles',()=>angles(i,p,q,item.angle,goal.angle));
       yield mark('angles',attempt+' · '+xy([a,b])+' rad');
       yield* move(i,[p,a,190,open],[p,a,z+29,open,35]);
       if(!row)break;
@@ -80,6 +84,7 @@ export function* play(task,camera,command,mark){
       const {votes,ok}=invoke('present',()=>present(wrist,j));
       yield mark('votes','JEPA'[j]+' · '+votes+'/68 > 85% · '+ok,false,false,{id:j,hits:votes,ok});
       if(ok)break;
+      retries++;
       yield mark('retry','JEPA'[j]+' · '+attempt+'/5');
       yield* move(i,[p,a,170,open],homes[i]);
       items[j]=yield* nested('letter',letter(yield* overhead(),j,mark));
@@ -92,7 +97,8 @@ export function* play(task,camera,command,mark){
       [q,b,z+.6,open,pen?22:10],[q,b,height,open,44],homes[i]);
   }
   if(task==='buds'){
-    const a=goal.angle,p=plus(goal.p,rotate([0,60],a)),q=plus(goal.p,rotate([0,-6],a));
+    const t=goal.angle,p=plus(goal.p,rotate([0,60],t)),q=plus(goal.p,rotate([0,-6],t));
+    const a=planner?yield* nested('choose_lid',planner.lid(pair[1],homes[1],p,q,t,mark)):t;
     yield mark('lid',xy(p)+' → '+xy(q)+' mm');
     yield* move(1,[p,a,160,6],[p,a,72,6],[q,a,72,6,44],[q,a,170,6],homes[1]);
   }

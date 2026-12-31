@@ -47,7 +47,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
   const modeButtons=all('[data-version]'),toggle=$('.toggle'),step=$('.step'),reset=$('.reset');
   const speed=$('.speed select'),finish=$('.rv-end'),prev=$('.rv-prev'),seek=$('.rv-seek');
   const watcher=$('.watch output'),locationButton=$('.rv-location'),resize=$('.enlarge');
-  const worker=new Worker(new URL('./worker.js?v=bones1',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=go2',import.meta.url),{type:'module'});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let session=0,config=null,info,events=[],cursor=-1,pend=false,hold=false,started=false,ready=false,failed=false;
   let mode='trace',intent='',timer=0,marks=[],rows=[],explain=[],catalog=[],rawLines=[],rawKey='',sources={};

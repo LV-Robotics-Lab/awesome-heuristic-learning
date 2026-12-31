@@ -34,9 +34,10 @@ const programs={
   'word-switch':{label:['Angrycain · Spell','Angrycain · 改词'],dir:'word-switch',physics:'mj42',custom:true,finish:true},
   letters1746:{label:['Ken Wu · JEPA','Ken Wu · 拼字'],dir:'letters',runtime:'python',finish:true},
   'demoparty':{label:['DemoParty · YAM','DemoParty · YAM'],dir:'demoparty',runtime:'python',finish:true},
+  hl15:{label:['HL-15 · Di Zhang','HL-15 · Di Zhang'],dir:'hl15',physics:'mj42',finish:true},
   'myjepa':{label:['MyJEPA · PiPER','MyJEPA · PiPER'],dir:'myjepa',physics:'mj42',finish:true},
   jepa4868:{label:['Tang · Approach','Tang · 接近测试'],dir:'gaofive',finish:true},
 };
 export const tables=Object.freeze(Object.assign(Object.create(null),programs));
 export const visibleTables=Object.keys(programs).filter(id=>!tables[id].alias);
-export const tableParams=['task','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose'];
+export const tableParams=['task','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor'];

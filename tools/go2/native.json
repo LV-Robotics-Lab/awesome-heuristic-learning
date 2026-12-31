@@ -1,0 +1,227 @@
+{
+  "revision": "5599d31bf30da8f6bc467f6326dea7eef5cded64",
+  "environment": {
+    "python": "3.12.15",
+    "system": "Darwin",
+    "arch": "arm64",
+    "mujoco": "4.2.0",
+    "numpy": "2.2.4"
+  },
+  "firstOnly": false,
+  "groups": {
+    "main/V0/clean": {
+      "n": 100,
+      "ok": 0,
+      "reference": 0,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "main/V2/clean": {
+      "n": 100,
+      "ok": 24,
+      "reference": 24,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "main/V3/clean": {
+      "n": 100,
+      "ok": 100,
+      "reference": 100,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "stress/V0/clean": {
+      "n": 30,
+      "ok": 0,
+      "reference": 0,
+      "verdict": 30,
+      "digest": 30,
+      "failure": 30,
+      "metrics": 30,
+      "maxDistanceError": 0.0
+    },
+    "stress/V2/clean": {
+      "n": 30,
+      "ok": 0,
+      "reference": 0,
+      "verdict": 30,
+      "digest": 30,
+      "failure": 30,
+      "metrics": 30,
+      "maxDistanceError": 0.0
+    },
+    "stress/V3/clean": {
+      "n": 30,
+      "ok": 30,
+      "reference": 30,
+      "verdict": 30,
+      "digest": 30,
+      "failure": 30,
+      "metrics": 30,
+      "maxDistanceError": 0.0
+    },
+    "exploratory/V3/no_push": {
+      "n": 100,
+      "ok": 100,
+      "reference": 100,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0,
+      "peakY": 100
+    },
+    "exploratory/V3/ahead_10cm": {
+      "n": 100,
+      "ok": 100,
+      "reference": 100,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0,
+      "peakY": 100
+    },
+    "exploratory/V3/ahead_15cm": {
+      "n": 100,
+      "ok": 0,
+      "reference": 0,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0,
+      "peakY": 100
+    },
+    "offset/V3/clean": {
+      "n": 100,
+      "ok": 100,
+      "reference": 100,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "offset/V4/clean": {
+      "n": 100,
+      "ok": 100,
+      "reference": 100,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "offset/V3/plus15": {
+      "n": 100,
+      "ok": 0,
+      "reference": 0,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "offset/V4/plus15": {
+      "n": 100,
+      "ok": 100,
+      "reference": 100,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "offset/V3/minus15": {
+      "n": 100,
+      "ok": 100,
+      "reference": 100,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "offset/V4/minus15": {
+      "n": 100,
+      "ok": 100,
+      "reference": 100,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "offset/V3/drift": {
+      "n": 100,
+      "ok": 0,
+      "reference": 0,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "offset/V4/drift": {
+      "n": 100,
+      "ok": 0,
+      "reference": 0,
+      "verdict": 100,
+      "digest": 100,
+      "failure": 100,
+      "metrics": 100,
+      "maxDistanceError": 0.0
+    },
+    "dev/V0/clean": {
+      "n": 20,
+      "ok": 0,
+      "reference": 0,
+      "verdict": 20,
+      "digest": 20,
+      "failure": 20,
+      "metrics": 20,
+      "maxDistanceError": 0.0
+    },
+    "dev/V1/clean": {
+      "n": 20,
+      "ok": 0,
+      "reference": 0,
+      "verdict": 20,
+      "digest": 20,
+      "failure": 20,
+      "metrics": 20,
+      "maxDistanceError": 0.0
+    },
+    "dev/V2/clean": {
+      "n": 20,
+      "ok": 8,
+      "reference": 8,
+      "verdict": 20,
+      "digest": 20,
+      "failure": 20,
+      "metrics": 20,
+      "maxDistanceError": 0.0
+    },
+    "dev/V3/clean": {
+      "n": 20,
+      "ok": 20,
+      "reference": 20,
+      "verdict": 20,
+      "digest": 20,
+      "failure": 20,
+      "metrics": 20,
+      "maxDistanceError": 0.0
+    }
+  },
+  "discrepancies": []
+}

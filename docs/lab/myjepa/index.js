@@ -1,7 +1,7 @@
 import {nested} from '../calls.js';
-import {create,download,cameraModule,layouts} from './scene.js';
-import {Trial,evaluate} from './trial.js';
-import {guide} from './guide.js';
+import {create,download,cameraModule,layouts} from './scene.js?v=workcell1';
+import {Trial,evaluate} from './trial.js?v=workcell1';
+import {guide} from './guide.js?v=workcell1';
 import {settings,source} from './settings.js';
 
 function camera(task){
@@ -28,13 +28,13 @@ function stats(s,t){
   if(s.buds)return [lift,[t('Hinge','盒盖角度'),deg(s.data.qpos.at(-1))],[t('Lid contact','触碰盒盖'),s.touched?'✓':'–']];
   return [lift,reads,[t('Motor step','电机更新'),s.clock]];
 }
-export async function load({mj,zh=false,options=settings(new URLSearchParams()),signal,read=download(signal),module}){
+export async function load({mj,zh=false,options=settings(new URLSearchParams()),signal,read=download(signal),module,edition={}}){
   const {task,index}=options;
   const t=(a,b)=>zh?b:a;
-  const [layout,sensor]=await Promise.all([layouts(read,task),module||cameraModule(read)]);
+  const [layout,sensor]=await Promise.all([layouts(read,task,edition.starts),module||cameraModule(read)]);
   const world=create(mj,layout(index),sensor),s=new Trial(world);
-  const {lines,guide:notes,mark}=guide(task,t);
-  const start=()=>nested('trial',evaluate(s,mark));
+  const {lines,guide:notes,mark}=guide(task,t,edition.explain);
+  const start=()=>nested('trial',evaluate(s,mark,edition));
   let next=start(),last=null;
   return {mj:world.renderer,model:world.model,data:world.data,visual:world.visual,
     camera:camera(task),lines,guide:notes,language:'Python',source:source+'policy.py',

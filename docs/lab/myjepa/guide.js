@@ -1,8 +1,9 @@
 // A task-specific reading guide. The execution site determines which
 // operations actually run and records the value at each occurrence.
-export function guide(task,t){
+export function guide(task,t,explain){
   const lines=[],notes=[],ids=new Map();
-  function row(key,statement,en,zh){ids.set(key,lines.length);lines.push(statement);notes.push(t(en,zh))}
+  const row=(...args)=>explain?explain(put,...args):put(...args);
+  function put(key,statement,en,zh){ids.set(key,lines.length);lines.push(statement);notes.push(t(en,zh))}
   const rowTask=['push','jepa'].includes(task);
   const title={
     jepa:t('Place the letters in order','按顺序摆好字母'),

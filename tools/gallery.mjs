@@ -5,14 +5,16 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','g1walk','r1','elf3','agendex','fivedemos','pixel','tiny-return','drive','mnist','imagenet','table-grid','maskless','codefield','langid','commands','emg','pybot','classic','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
+const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','fivedemos','pixel','tiny-return','drive','mnist','imagenet','table-grid','maskless','codefield','langid','commands','emg','pybot','classic','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
 const choices=[
+  ['#go2','1,490'],['?test=offset&sensor=plus15&version=4&seed=3930861555#go2','1,490'],
   ['#lambda-star','935'],['#penlogic','698'],['?pushPolicy=2032#pixel','621'],
   ['?task=disturb&revision=richard&push=2&layout=20007#jepa-copula','340,196'],['?voFrame=442#swiftvo','16,801'],['#sketch-4kb','309,936'],['#emnist','18,692'],['#ftlc','9,912'],['#evolved-nir','1,422'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
   ['?condition=push&trial=44#codetrack','260,470'],['?elf=ccw#elf3','19.986'],
   ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#cyberdex','124'],['?dexMove=roll#cyberdex','124'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#g1-snowboard','5,166'],['#boneseed','8,700'],['#g1-996','93/96'],['#g1flip','2,016'],['#zero-nn-g1','355'],['#agendex','962'],['?graspScene=belt#agendex','219'],['?graspScene=bowl&seed=20001#agendex','219'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['?task=shuffle&layout=27#jepa-copula','54'],
   ['?task=disturb&push=2&layout=20000#jepa-copula','400'],['#jepa4plus1','23,423'],['#giuliano','4,057'],['#jepa1827','7,500'],
+  ['?task=push&layout=559#hl15','133,881'],['?task=buds&layout=1244&actor=ref#hl15','14,484'],
   ['#jepa-jiufeng','0.70'],['?task=tracking&revision=scheduled&layout=40100#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#cbwbt','15,000'],['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],

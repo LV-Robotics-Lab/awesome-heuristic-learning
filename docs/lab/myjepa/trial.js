@@ -1,7 +1,7 @@
 // Evaluator side. The image program receives no reference poses, contact
 // labels, push schedule, or access to the joint-state arrays below.
 import {invoke,nested} from '../calls.js';
-import {play} from './program.js';
+import {play} from './program.js?v=workcell1';
 const {PI,abs,cos,sin,asin,acos,atan2,hypot,sqrt}=Math;
 const rad=180/PI;
 const a=hypot(.28358,.028726),b=hypot(.24221,.068514),shoulder=atan2(.028726,.28358);
@@ -204,7 +204,7 @@ export class Trial {
   }
 }
 
-export function* evaluate(s,record,{onImage,onCommand}={}){
+export function* evaluate(s,record,{onImage,onCommand,planner}={}){
   const mark=(key,value,boundary=false,final=false,observation)=>{
     if(key==='retry')s.retries++;
     if(key==='votes')s.votes={...observation,read:s.shots.length};
@@ -227,7 +227,7 @@ export function* evaluate(s,record,{onImage,onCommand}={}){
     yield* nested('bounded',s.apply(pair,mark));
   }
   try{
-    yield* nested('play',play(s.task==='push'?'jepa':s.task,read,drive,mark));
+    yield* nested('play',play(s.task==='push'?'jepa':s.task,read,drive,mark,planner));
   }catch(e){
     if(e!==stop){
       if(!['lost grasp','missing RGB','cap'].includes(e.message))throw e;

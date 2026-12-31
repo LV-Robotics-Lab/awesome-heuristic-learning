@@ -14,14 +14,21 @@ async function inflate(read,key,sha){
   const stream=new Blob([await read(key+'.bin')]).stream().pipeThrough(new DecompressionStream('gzip'));
   return verified(await new Response(stream).arrayBuffer(),sha);
 }
-export async function layouts(read,task){
+export async function layouts(read,task,starts){
   const group=tasks.indexOf(task);
   if(group<0)throw Error('Unknown test');
   const bytes=await inflate(read,task,hashes[task]);
-  const v=new DataView(bytes),size=v.getUint32(0,true);
+  let v=new DataView(bytes),size=v.getUint32(0,true);
   const info=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,size)));
-  const model=new Uint8Array(bytes,size+4,info.model),offset=size+4+info.model;
+  const model=new Uint8Array(bytes,size+4,info.model);
+  let offset=size+4+info.model;
   if(info.task!==task||offset+5000*info.stride!==bytes.byteLength)throw Error('Unexpected layout count');
+  if(starts){
+    // A second seed set can use the same geometry and reset record format.
+    const {records,root}=await starts(task);
+    if(records.byteLength!==5000*info.stride)throw Error('Unexpected reset record size');
+    v=new DataView(records);offset=0;info.root=String(root);
+  }
   return index=>{
     if(!Number.isInteger(index)||index<0||index>=5000)throw Error('Unknown layout');
     const seed=(BigInt(info.root)<<36n)|BigInt((index<<4)|(group<<1)|1);

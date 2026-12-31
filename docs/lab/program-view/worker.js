@@ -7,6 +7,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
     const module=id==='swiftvo'?await import('../swiftvo/engine.js'):
       id==='emnist'?await import('../emnist/engine.js'):
       id==='ftlc'?await import('../ftlc/engine.js'):
+      id==='go2'?await import('../go2/engine.js'):
       id==='g1-snowboard'?await import('../g1-snowboard/engine.js'):
       id==='boneseed'?await import('../boneseed/engine.js'):
       id==='ruhl'?await import('../ruhl/engine.js'):

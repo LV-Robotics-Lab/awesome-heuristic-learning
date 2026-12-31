@@ -32,13 +32,13 @@ The **Explain** panel shows [six paired comparisons](https://github.com/amingcla
 
 ## Comparison
 
-The [18 cases](results.json) cross three starts, two diameters and three controller settings. The native run used macOS arm64, CPython 3.12.15, NumPy 2.2.6 and MuJoCo 3.15.0. The Chrome 159 run used Python 3.14.2 and NumPy 2.4.6. Native final trajectory hashes matched all six [author receipts](https://github.com/amingclawdev/rulf-pen/blob/913911375e136894e7c7ccc2053d78e709ed642b/experiments/acceptance.json).
+The [18 cases](results.json) cross three starts, two diameters and three controller settings. The native run used macOS arm64, CPython 3.12.15, NumPy 2.2.6 and MuJoCo 3.15.0. Chrome 159 used Python 3.14.2 and NumPy 2.4.6. All 18 runs were repeated with the [portable backend](portable.json). The two browser backends produced identical reports apart from the backend label, including every coordinate digest. Native final trajectory hashes matched all six [author receipts](https://github.com/amingclawdev/rulf-pen/blob/913911375e136894e7c7ccc2053d78e709ed642b/experiments/acceptance.json).
 
 - **All 18 matched** on release, first check, contact and floor steps, decisions to apply actions, final and sustained verdicts, forecast work, rescue packets and leaf reports where invoked. [commands.py](commands.py) observed native controls directly before stepping, verified the controls stayed fixed for four steps and checked that logging left the full native results unchanged. The SHA-256 digests covered all 44 channels at every write. Across all 18 runs, 54,000 control writes matched exactly. The main worlds advanced 216,000 steps and the preview worlds advanced 395,676 steps.
 - **Three full coordinate digests matched**. Every comparison included 12,001 rows of 29 float64 coordinates. Fifteen runs matched the numerical checks after omitting state digests, and 15 matched to five decimal places in turns. The largest discrepancy was on 0000 at 16 mm. The first differing coordinate occurred at step 3,739. Across the full runs the largest absolute turn difference was 0.004905 or less, the largest center separation was 27.19 mm or less and the largest angle between pen axes was under 0.480 radians. Small floating-point differences in velocity-dependent friction can accumulate through contacts.
 - The browser reads no reference coordinates. [browser.mjs](browser.mjs) compares the returned binary positions and decisions outside the page. It also checks the clock, unchanged positions during search, write boundaries and delay of the final verdict until all 12,000 steps are complete.
 
-浏览器与原生对照覆盖 3 组开局 × 2 种笔径 × 3 种控制设置。全部 18 局的 44 通道控制指令、接触和落地时刻、动作切换、组合决策、成败及持续旋转判定均一致。完整坐标哈希有 3 局一致。0000 标准笔从第 3,739 步起出现数值差异，最大笔心距离约 27.18 毫米，笔轴夹角最大约 0.480 弧度，最终有效圈数最大相差约 0.004904。每个版本都独立计算摩擦和动力学。
+浏览器与原生对照覆盖 3 组开局 × 2 种笔径 × 3 种控制设置。全部 18 局的 44 通道控制指令、接触和落地时刻、动作切换、组合决策、成败及持续旋转判定均一致。完整坐标哈希有 3 局一致。0000 标准笔从第 3,739 步起出现数值差异，最大笔心距离约 27.18 毫米，笔轴夹角最大约 0.480 弧度，最终有效圈数最大相差约 0.004904。每个版本都独立计算摩擦和动力学。另用便携后端复跑全部 18 局，两种浏览器后端的所有轨迹哈希与控制摘要均相同。
 
 ## Repeat locally
 

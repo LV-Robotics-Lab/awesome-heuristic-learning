@@ -1,0 +1,23 @@
+condition,feedback,retained,two_turns,net_degrees,hold_s,corrections,peak_penetration_mm,joint_violations,warnings,violation,drop_reason
+nominal,0,1,1,747.011143,,0,1.120937,0,0,,
+nominal,1,1,1,747.011143,,0,1.120937,0,0,,
+miss_2s,0,0,0,196.573885,,0,0.709776,22,0,,ball_a fell below palm plane (z=-5.3mm)
+miss_2s,1,1,0,155.934477,2.100,441,0.709776,0,0,,
+miss_4s,0,0,0,287.452457,,0,1.120937,0,0,,ball_a rolled off wrist heel (y=-15.4mm)
+miss_4s,1,1,0,256.592207,4.800,342,1.120937,0,0,,
+miss_6s,0,0,0,372.567443,,0,1.120937,48,0,,ball_b fell below palm plane (z=-5.8mm)
+miss_6s,1,1,0,408.845321,6.420,243,1.120937,0,0,,
+miss_8s,0,0,0,570.483876,,0,1.120937,0,0,,ball_a fell below palm plane (z=-5.3mm)
+miss_8s,1,1,0,615.279894,8.540,126,1.120937,0,0,,
+miss_8.7s,0,0,0,659.664052,,0,1.120937,0,0,,ball_a rolled off wrist heel (y=-15.4mm)
+miss_8.7s,1,1,0,680.846821,8.880,7,1.120937,0,0,,
+miss_9.3s,0,1,1,749.188466,,0,1.120937,0,0,,
+miss_9.3s,1,1,1,746.544823,9.920,79,1.120937,0,0,,
+initial_x_-0.5mm,0,0,0,20.238775,,0,0.850511,0,0,,ball_b fell below palm plane (z=-6.0mm)
+initial_x_-0.5mm,1,1,0,5.770995,0.260,541,0.390446,0,0,,
+initial_x_-0.1mm,0,0,0,-6.646931,,0,0.722378,0,0,,ball_b rolled off pinky(-X) edge (x=-72.4mm)
+initial_x_-0.1mm,1,1,0,6.427687,0.260,541,0.393954,0,0,,
+initial_x_0.1mm,0,0,0,9.734829,,0,0.571700,0,0,,ball_b fell below palm plane (z=-5.6mm)
+initial_x_0.1mm,1,1,0,5.977898,0.260,540,0.392717,0,0,,
+initial_x_0.5mm,0,0,0,12.394784,,0,0.872915,0,0,,ball_b fell below palm plane (z=-6.7mm)
+initial_x_0.5mm,1,1,0,14.811418,0.280,506,0.408321,0,0,,
