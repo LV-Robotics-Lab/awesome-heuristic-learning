@@ -3217,5 +3217,26 @@
       "url": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/assets/videos/cabinet_validator.mp4",
       "source": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/#rollouts"
     }
+  ],
+  "catch995": [
+    {
+      "label": [
+        "How the hand catches the pen",
+        "接笔原理"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/chimeraHHH/Heuristic-Learning/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/film.en.mp4",
+      "source": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/film.en.mp4",
+      "zhUrl": "https://raw.githubusercontent.com/chimeraHHH/Heuristic-Learning/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/film.zh.mp4"
+    },
+    {
+      "label": [
+        "Side by side",
+        "并排对照"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/chimeraHHH/Heuristic-Learning/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/compare.mp4",
+      "source": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/compare.mp4"
+    }
   ]
 }

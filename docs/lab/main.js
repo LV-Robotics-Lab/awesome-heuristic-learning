@@ -12,7 +12,7 @@ import {settings as adroitOptions,controls as adroitControls} from './adroit/con
 import {settings as transportOptions,controls as transportControls} from './transport/controls.js';
 import {settings as oneOptions,controls as oneControls} from './nerone/controls.js';
 import {settings as neroOptions,controls as neroControls} from './nero/controls.js';
-import {settings as geraldOptions,controls as geraldControls} from './gerald/controls.js';
+import {settings as geraldOptions,controls as geraldControls} from './gerald/controls.js?v=arm1';
 import {settings as giOptions,controls as giControls} from './giuliano/controls.js';
 import {settings as pzmOptions,controls as pzmControls} from './jepa4plus1/controls.js';
 import {settings as evOptions,controls as evControls} from './five4564/controls.js';
@@ -35,7 +35,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=drag1';
+import {attachChecks} from './checks.js?v=arm1';
 import {g1Family} from './g1flip/controls.js?v=o1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -934,7 +934,7 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
-      worker=new Worker(new URL('./worker.js?v=drag1',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=arm1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

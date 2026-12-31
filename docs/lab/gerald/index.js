@@ -1,5 +1,5 @@
-import {start} from './run.js';
-import {settings} from './trials.js';
+import {start} from './run.js?v=arm1';
+import {settings} from './trials.js?v=arm1';
 
 function outline({task,revision},t){
   const shifts=task==='jepa_perturbation',letters=task==='jepa'||shifts;
@@ -10,7 +10,9 @@ function outline({task,revision},t){
     airpods_insertion:t('Find the empty slot and close the lid','找到空槽，放入耳机并合盖'),
     jepa_perturbation:t('What happens when a letter moves?','字母被移走后会怎样？')
   }[task];
-  const policy=revision==='small'?t(
+  const policy=revision==='masked'?t(
+    'The 2,880 B revision ignores the two lower corners of the wrist image when selecting pixels for the earbud, cube and letters. The fingers can enter these corners. Compare the same white arm and start with Robust.',
+    '2,880 字节版在耳机、方块与拼字任务中忽略腕部图像的两个下角，防止把伸入画面的指尖当成目标。可以保持白色机械臂和开局不变，切回 Robust 对照。'):revision==='small'?t(
     'Small requests its first head image at time zero. Color masks choose a task. Wrist views refine the cube, earbud and letter grasps. The shorter program approaches the markers from the head image alone.',
     'Small 在零秒就请求顶视图，按颜色掩码选择任务。转方块、耳机入盒和拼字还要看腕部图像，抓笔只看顶视图。'):
     t('Robust sends 60 parked targets before its first head image. It estimates orientation and can move a cube into reach before turning it. For letters it checks the head image again if a hand is visible.',
@@ -33,6 +35,9 @@ function outline({task,revision},t){
     ['see','reply = scene.see(camera)',t(
       'Render 320 × 240 RGB from the live MuJoCo camera. Seeded light and sensor noise change each image. The inset shows exactly what the next Python call receives. No simulation time passes here.',
       '用当前 MuJoCo 相机渲染 320 × 240 的 RGB 图像。每帧光照和噪声由种子控制。小窗展示 Python 下一次收到的确切像素，此步不推进物理时间。')],
+    ...(task==='airpods_insertion'&&revision!=='small'?[['grasp',revision==='masked'?'c, u = e(w[O0 & (R > 120)], 7)':'c, u = e(w[R > 120], 7)',t(
+      'On the left wrist frame, R is the red channel and w maps pixels to table coordinates. The line reports the number of selected pixels and the commanded grasp point c − 24u in millimeters. Open Wrist mask to inspect the pixels.',
+      '在左腕图像里，R 是红色通道，w 把像素映射到桌面坐标。这里显示选中的像素数和夹取位置 c − 24u，单位为毫米。点「腕部掩码」查看原图与选区。')]]:[]),
     ['action','target = policy.send(reply)',t(
       'A different return type from the same call gives 14 joint targets. L is the yielding line, followed by each arm’s first target in radians. Between image requests the movements use no new observations.',
       '同一调用也能返回 14 个关节目标。L 表示输出指令的行号，后面是双臂首个关节的弧度值。两次拍照之间没有新的观测输入。')],

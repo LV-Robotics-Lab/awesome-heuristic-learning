@@ -1,5 +1,6 @@
+import {painted,coatings,extraStarts,armPlans} from './paint.js';
 import {manifest} from './plans.js';
-import {slot} from './trials.js';
+import {slot} from './trials.js?v=arm1';
 import {physics,fixed,exact} from '../jepa2265/simulation.js';
 import {Scene as Base} from '../jepa2265/scene.js';
 
@@ -44,12 +45,13 @@ export class Scene extends Base {
 
 async function startRow(task,slot,signal){
   const files=JSON.parse(await fixed(new URL('files.json',import.meta.url),manifest,signal));
-  const {name,size,sha}=files[task].starts;
+  const extra=Object.hasOwn(armPlans,slot.plan);
+  const {name,size,sha}=extra?extraStarts:files[task].starts;
   const response=await fetch(new URL(name,import.meta.url),{signal});
   if(!response.ok)throw Error('Starts HTTP '+response.status);
   const b=await exact(response.body.pipeThrough(new DecompressionStream('gzip')),size,sha);
   const groups=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));
-  return groups[slot.plan][slot.index];
+  return (extra?groups[task]:groups)[slot.plan][slot.index];
 }
 
 export async function open(mj,options,signal,program){
@@ -61,6 +63,16 @@ export async function open(mj,options,signal,program){
   ]);
   const m=sim.model,meta=sim.meta;
   if(m.opt.timestep!==.002||m.nu!==14||m.ncam!==3)throw Error('Unexpected scene');
+  if(Object.hasOwn(coatings,options.arm)){
+    // Change the same visible geoms as Brian's ARM_COLORS override. Both
+    // cameras read these colours before they create their draw buffers.
+    const ids=new Set(painted[task]);
+    const rgba=[...coatings[options.arm].map(Math.fround),1];
+    for(const shape of meta.shapes){
+      if(ids.delete(shape.i))shape.color.splice(0,4,...rgba);
+    }
+    if(ids.size)throw Error('PiPER arm geometry mismatch');
+  }
   const [seed,props,fixedPose,extra]=row;
   const [density,friction,cameras,trigger,state]=code.modelDraws(seed,meta.skip,
     meta.density.length,m.ngeom,m.ncam);
@@ -77,7 +89,7 @@ export async function open(mj,options,signal,program){
   for(let i=0;i<m.ncam;i++)for(let j=0;j<2;j++)xyz[3*i+j]+=cameras[2*i+j];
   mj.mj_setConst(m,sim.data);
   meta.qpos.splice(16,props.length,...props);
-  meta.seed=seed;meta.trigger=trigger;meta.span=pick.plan;meta.index=pick.index;
+  meta.seed=seed;meta.trigger=trigger;meta.span=Object.hasOwn(armPlans,pick.plan)?'orig':pick.plan;meta.index=pick.index;
   meta.poses=Object.fromEntries(meta.objects.map(k=>[k,null]));
   if(task==='cube_turn')meta.poses.cube=extra;
   if(task==='airpods_insertion')meta.mate_side=extra;

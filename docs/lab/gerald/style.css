@@ -1,0 +1,42 @@
+.tabletop .stage-head:has(.table-arm){
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px 8px;padding:7px 12px;
+}
+.tabletop .stage-head:has(.table-arm) select{min-width:0;max-width:none;width:100%}
+.tabletop .stage-head:has(.table-arm) .table-source{grid-row:1;grid-column:1}
+.tabletop .stage-head:has(.table-arm) .table-arm{grid-row:1;grid-column:2}
+.tabletop .stage-head:has(.table-arm) .elapsed{grid-row:1;grid-column:3;position:static;justify-self:end}
+.tabletop .stage-head:has(.table-arm) :is(.table-task,.table-revision,.table-layout){grid-row:2}
+.tabletop .grip-inspect{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  padding:6px 10px;color:#cdfff1;background:#162c27ed;border:1px solid #57776f;
+  font:inherit;font-size:13px;line-height:1.2;cursor:pointer;border-radius:7px;white-space:nowrap;
+}
+.tabletop .grip-inspect:hover{border-color:#9fe1ce}
+.tabletop .grip-detail{
+  background:#181c1a;color:#faf9f6;border:1px solid #484f4c;
+  width:min(840px,94vw);max-height:90dvh;box-sizing:border-box;
+  border-radius:15px;padding:18px;overflow:auto;text-align:left;
+}
+.grip-detail::backdrop{background:#050c0ad9}
+.grip-detail>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grip-detail>div:first-child strong{font-size:16px}
+.grip-detail>div:first-child button{background:#303631;color:white;border:0;border-radius:50%;
+  line-height:1;font-size:22px;min-width:34px;width:34px;height:34px;cursor:pointer}
+.grip-detail>div:nth-child(2){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:13px}
+.grip-detail figure{display:block;margin:0}
+.tabletop .grip-detail figure canvas{width:100%;height:auto;display:block;position:static;aspect-ratio:4/3;image-rendering:pixelated;border-radius:5px}
+.grip-detail figcaption,.grip-detail p:last-child{font:13px/1.5 var(--mono);margin:7px 0 0}
+.grip-detail p{color:#dae0db;font-size:15px;line-height:1.45;margin:16px 0 0}
+.grip-detail p:last-child{color:#9ee6d1}
+@container stage (max-width:465px){
+  .tabletop .stage-head:has(.table-arm){grid-template-columns:1.3fr 1fr 1fr;gap:5px;padding:6px}
+  .tabletop .grip-inspect{font-size:11px;padding:6px;bottom:12px}
+}
+@media (max-width:600px){
+  .tabletop .grip-detail{padding:12px}
+  .grip-detail>div:nth-child(2){grid-template-columns:minmax(0,1fr);gap:8px}
+  .grip-detail figure{max-width:min(100%,33vh);margin:auto;width:100%}
+  .grip-detail figcaption,.grip-detail p:last-child{font-size:12px}
+  .grip-detail p{font-size:14px;margin-top:10px}
+}

@@ -1,6 +1,6 @@
-# Two PiPER policies from geraldpeng6
+# Three PiPER policies from geraldpeng6
 
-[Open the comparison](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=cube_turn&layout=1&revision=small#jepa1827) and switch between **Small** and **Robust**. Both programs solve five tasks from on-demand images of the current scene. The starting pose, sensor seeds and object parameters stay fixed when you switch. This is Brian Muen’s reconstruction of the challenge in simulation. Hardware and geraldpeng6’s separate four-task push experiment are outside this comparison.
+[Open the comparison](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=cube_turn&layout=1&revision=small#jepa1827) and switch between **Small**, **Robust** and **Masked**. All three programs solve five tasks from on-demand images of the current scene. The starting pose, sensor seeds and object parameters stay fixed when you switch. This is Brian Muen’s reconstruction of the challenge in simulation. Hardware and geraldpeng6’s separate four-task push experiment are outside this comparison.
 
 ## What to try
 
@@ -10,16 +10,17 @@
 - **Recovery, #12.** The environment decides when to move a block by inspecting the current gripper and block positions. Watch the two interventions and the controller’s new image requests.
 - **Markers, #757.** The published Robust run failed. The local native and Chrome runs passed. See the comparison below.
 
-The start menu uses zero-based indices in each of the three frozen plans. A plain number selects the original ±0.65 rad range. The ±180° group widens rotation. The +5 mm group widens position as well. Each task has 500 starts per group. Links use `layout=674`, `layout=wide-3` or `layout=plus-5` and `revision=small` or `revision=robust` before `#jepa1827`.
+The start menu uses zero-based indices in each of the three main plans. A plain number selects the original ±0.65 rad range. The ±180° group widens rotation. The +5 mm group widens position as well. Each task has 500 starts per group. Links use `layout=674`, `layout=wide-3` or `layout=plus-5` and `revision=small` or `revision=robust` before `#jepa1827`.
 
 ## What runs
 
-The browser verifies the exact [Small](https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/small.py) and [Robust](https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/robust.py) submissions. It extracts each Latin-1 literal as data, bounds the raw DEFLATE output and checks SHA-256 again before running the reviewed Python in Pyodide. **Original** displays that exact executable payload. The separate `robust_src.py` differs from the submitted payload.
+The browser verifies the exact [Small](https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/small.py), [Robust](https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/robust.py) and [Masked](https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/five/robust.py) submissions. It extracts each Latin-1 literal as data, bounds the raw DEFLATE output and checks SHA-256 again before running the reviewed Python in Pyodide. **Original** displays that exact executable payload. The separate `robust_src.py` differs from the submitted payload.
 
 | Program | Submission | Executed Python |
 | --- | ---: | ---: |
 | Small | 1,827 B | 3,711 B |
 | Robust | 2,862 B | 6,571 B |
+| Masked | 2,880 B | 6,606 B |
 
 Only 320 × 240 RGB from the head or a wrist reaches the program. The policy receives no task identity, object poses, joint states or success flag. The inset shows the noisy frame sent to Python. A 14-value control advances MuJoCo by 2 ms. Image requests take no physics time. Motion between requests uses the program’s internal state. The viewer offers an independent orbit camera.
 
@@ -45,6 +46,31 @@ All 40 native and Chrome verdicts agreed. Of the 30 runs with published records,
 - **Independent images and motion.** Each runtime delivered 247 images. Complete camera schedules matched in 20/40 runs. Among 134 pairs matching request number, camera and physics step, mean absolute channel error was 1.016 on a 0–255 scale. None were byte-identical. WebGL approximates native off-screen OpenGL. Step counts differed in 24/40 runs. The largest gap was 1,543 controls on Small `plus-0`, a miss in both runs. The CSV’s `live_*` differences compare the common time prefix.
 - **Identical images.** A separate validation passed the browser images to CPython. All 463,701 control vectors matched to a maximum absolute difference of 1.11 × 10⁻¹⁵. The 463,948 suspended line numbers and camera schedules matched exactly. Per-path counts matched for 1,203,975 Python function starts and resumes. Each Chrome check also repeated the first 240 trace events after reset and checked when images, steps and the verdict appeared.
 - **Identical actions.** A second validation sent the browser targets to the native scene. All 400 checked initial arrays matched exactly. Every twentieth step yielded 23,164 sampled states. The largest absolute component difference was 0.0004061 for the 16 arm and gripper coordinates and 0.07392 across the whole state. These coordinates mix radians, meters and quaternion components. Contact trajectories diverged while all 40 terminal verdicts agreed.
+
+## The gripper in the picture
+
+[Brian Muen asked what happens when the arms change color](https://x.com/brianmuen/status/2138530462100308079). Try [a white gripper with Robust](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=airpods_insertion&layout=first-2&revision=robust&arm=white#jepa1827). Run to the end and open **Wrist mask**. The left camera sees white fingers on both sides of a white earbud. Robust takes every pixel with red intensity above 120. The fingers overwhelm the earbud and pull the grasp away from it.
+
+Switch to [Masked on the same start](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=airpods_insertion&layout=first-2&revision=masked&arm=white#jepa1827). The [18-byte increase](https://github.com/geraldpeng6/robot-homework/commit/79ec72b625eaf351ff47323ec15c6a394c5cc908) lets the policy ignore the two lower corners. At row 179 and below it keeps only the middle 140 columns. The crosshair marks the commanded grasp after the policy estimates the direction of the earbud. In our Chrome run at step 885, the filter kept 471 of 4,972 bright pixels and moved the target by 142 mm. The gripper picked up the earbud and the simulator accepted the placement.
+
+The inset holds the exact RGB input to that decision, even after the arm moves. Green marks retained pixels and orange marks excluded bright pixels. The viewer cross-checks its pixel count against the running Python code. Switching arm colors changes the rendered robot in the scene and all three sensors. The targets and contacts still come from the live simulation.
+
+We ran all 200 earbud starts from [the two color plans](https://github.com/geraldpeng6/robot-homework/tree/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/results/arm-colour) with identical seeds for both revisions and both coatings. Each program receives fresh camera frames as it moves. Differences in rendered edges can change a grasp, so the [paired records](arm-results.csv) keep each runtime separate.
+
+| Arm | Program | Native MuJoCo | Chrome |
+| --- | --- | ---: | ---: |
+| Original | Robust | 200/200 | 200/200 |
+| Original | Masked | 200/200 | 200/200 |
+| White | Robust | 24/200 | 6/200 |
+| White | Masked | 200/200 | 200/200 |
+
+Across the 200 white-arm pairs the grasp point moved in 197 cases, with a median displacement of 138.4 mm. With the original coating the grasp point stayed put in all 200 pairs. For each pair we compared the two reported wrist targets in the table plane. Both versions requested the same camera sequence at the same steps.
+
+A separate spot check used the first layout of each task in each color plan. Both runtimes agreed. On red, yellow and green arms, Robust missed all 12 lettering and recovery cases and Masked passed all 12. With blue, light gray or black arms, both programs passed the 18 cube, marker and earbud cases. These small groups illustrate individual failures.
+
+The two runtimes agreed on 842 of the 860 trials. All 18 disagreements occurred with the original Robust code and white fingers. In 221 cases the author published a matched outcome. Native Python agreed on 221 and Chrome on 216. We used Chrome 159.0.8154.113 with SwiftShader and MuJoCo 4.2.0.
+
+The extra layouts use the original ±0.65 rad range. Select **Color test A** or **Color test B** in the start menu. Each plan contains 100 layouts per task. The number after `first-` or `final-` is the zero-based row in the full plan, so a task's numbers can have gaps. Blank published fields mean the author did not report that combination of plan, seed, coating and revision. All results measure simulation.
 
 ## Reproduce
 
@@ -75,9 +101,26 @@ python tools/gerald/compare.py "$BRIAN" "$GERALD" "$work/native" "$work/web" "$w
 
 For a quick check, append `--only 1,757` to both `native.py` and `compare.py`, and `1,757` to `browser.mjs`. Set `PLAYWRIGHT_CORE` to an installed module directory if Node cannot resolve it. Preserve the `seed` column as text when opening the CSV in a spreadsheet.
 
-The two submissions are covered by [geraldpeng6’s MIT notice](../../docs/lab/gerald/LICENSE-Gerald.txt). The shared PiPER geometry retains [RosenYin’s MIT notice](../../docs/lab/jepa2265/LICENSE-PiPER.txt). Brian’s simulator has no repository-wide license at the pinned revision. Its Python source is supplied by the reproducer’s own checkout.
+The three submissions are covered by [geraldpeng6’s MIT notice](../../docs/lab/gerald/LICENSE-Gerald.txt). The shared PiPER geometry retains [RosenYin’s MIT notice](../../docs/lab/jepa2265/LICENSE-PiPER.txt). Brian’s simulator has no repository-wide license at the pinned revision. Its Python source is supplied by the reproducer’s own checkout.
+
+### Repeat the color comparison
+
+Keep the original two checkouts defined above and use a separate checkout for the newer submission and plans.
+
+```sh
+export UPDATED=/path/to/robot-homework-updated
+test "$(git -C "$UPDATED" rev-parse HEAD)" = 21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c
+python tools/gerald/arm.py "$BRIAN" "$GERALD" "$UPDATED" pack
+for batch in ear spot; do
+  python tools/gerald/arm.py "$BRIAN" "$GERALD" "$UPDATED" "$batch" > "$work/$batch.csv"
+  node tools/gerald/arm-browser.mjs http://127.0.0.1:8080/ "$work/$batch.csv" > "$work/$batch-chrome.csv"
+done
+python tools/gerald/arm-compare.py "$UPDATED" "$work" "$work/arm-results.csv"
+```
 
 ## 中文速读
+
+试试把机械臂换成白色，在耳机入盒的 A 组第 2 号开局跑到最后。打开「腕部掩码」，旧版 Robust 会把指尖当成耳机的一部分。换成遮角版再跑一次，同一画面中，选中的像素从 4,972 个减到 471 个，抓取点移了 142 毫米。白色机械臂的 200 个开局里，旧版原生通过 24 个，Chrome 通过 6 个。遮角版两端都通过了 200 个。
 
 在同一开局切换 Small 与 Robust，观察它们何时请求头部或腕部图像。相机小窗显示程序实际收到的像素，任务名、物体位置和关节状态均不传给程序。转方块的 `plus-5` 能看到 Small 误入拼字分支。拼字恢复的 `12` 能看到外来手两次移动字母。每次操作后，左侧场景都从当前 MuJoCo 状态更新。
 

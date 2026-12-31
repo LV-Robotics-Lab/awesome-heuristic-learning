@@ -4,7 +4,10 @@ import {exact,fixed} from '../jepa2265/simulation.js';
 
 const pin='4da5b97aa21bb40cde0b867089b57970fafcbe5c';
 const base='https://github.com/geraldpeng6/robot-homework/blob/'+pin+'/five/';
+const maskedURL='https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/five/robust.py';
 export const programs={
+  masked:{bytes:2880,length:6606,sha:'ce2e8cc9e4225e60e306e78bd40282f64a3b69e908156361d2a971b1c5a38443',
+    plain:'f155632aa4f43c2181fee4213a69c68dba07e3df0ae23f5318dffd86c299276b'},
   small:{bytes:1827,length:3711,sha:'ca5ff64d1abee98a46ec3494770679274a78690bc546c7743df724a222765e29',
     plain:'d03ae027d15048d476ade06b8504de695555524c4c428ad58389e6e899a071e7'},
   robust:{bytes:2862,length:6571,sha:'1de2167cac72ecf3bd4d90009ce6eaccdeeb5fd2b9387720eed71248c8182d23',
@@ -39,18 +42,19 @@ export async function controller(revision,signal){
     runtime(),plaintext(revision,signal),
     fixed(new URL('../jepa2265/bridge.py',import.meta.url),
       'da4db40d4fc9624179a429ff030f379dc0a61b73113da503150a3dd1b8890415',signal),
-    fixed(new URL('randomize.py',import.meta.url),'ab0ae66e99f54421c538ab0fe491c6db31d02efeaeaabe84593bf6bd383f853a',signal)
+    fixed(new URL('randomize.py',import.meta.url),'727477a07fd937701a1c4baf3cf1c2c9dd76a73a95d085c4f4fe0432af0c60ba',signal)
   ]);
   signal.throwIfAborted();
   py.FS.writeFile('/program.py',code);
   globalThis.jepa_enter=entered;
   py.runPython(bridge+'\n'+setup);
-  const [reset,resume,expose,lighting,random,packet]=['reset','checked_resume','expose',
-    'lighting','random_shift','parameter_packet'].map(k=>py.globals.get(k));
+  const [reset,resume,expose,lighting,random,packet,inspect]=['reset','checked_resume','expose',
+    'lighting','random_shift','parameter_packet','wrist_inspection'].map(k=>py.globals.get(k));
   return {
-    code,source:base+revision+'.py',random,
+    code,source:revision==='masked'?maskedURL:base+revision+'.py',random,
     modelDraws(...args){return JSON.parse(packet(...args))},
     reset(meta){reset(meta.seed,meta.rng?JSON.stringify(meta.rng):'')},
+    wrist(){return JSON.parse(inspect())},
     resume(){return JSON.parse(resume())},
     lighting(){return JSON.parse(lighting())},
     expose(raw){
@@ -58,7 +62,7 @@ export async function controller(revision,signal){
       try{return buffer.data.slice()}finally{buffer.release();frame.destroy()}
     },
     dispose(){
-      for(const fn of [reset,resume,expose,lighting,random,packet])fn.destroy();
+      for(const fn of [reset,resume,expose,lighting,random,packet,inspect])fn.destroy();
       delete globalThis.jepa_enter;
     }
   };

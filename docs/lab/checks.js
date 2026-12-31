@@ -142,11 +142,17 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The local check compares 11 episodes in native Python and Chrome, including the failure on seed 799949705. The picture shown as RGB is the synthetic observation. The movable 3D view uses the simulation state.',
       '本站抽查原生 Python 与 Chrome 的 11 局对照，包含种子 799949705 的失败。RGB 视图显示程序实际收到的合成图，立体视图按仿真状态绘制。'),
     'word-switch/README.md','word-switch/results.json');
-  if(id==='jepa1827')return row('geraldpeng6 · 1,827 / 2,862 B · PiPER',
-    t('Three 320 × 240 cameras supply RGB. Neither program receives a task name. The 7,500 starts come from three frozen plans with 500 layouts per task in each plan.',
-      '输入来自三台 320 × 240 的 RGB 相机。两份程序都看不到任务名。三个冻结测试计划共 7,500 个开局，每组每项各 500 局。'),
-    t('Chrome and native Python agreed on all 40 sampled outcomes. Both passed Robust start 757 where the author recorded a miss. The two wide ranges with Small are extra tests. Camera frames and trajectories can differ.',
-      '抽测 40 组，Chrome 与原生 Python 的成败一致。第 757 局 Robust 两端都通过，作者记录为失败。Small 的两个扩展范围为额外测试。相机画面和轨迹会有差异。'),
+  if(id==='jepa1827'&&(task==='airpods_insertion'||revision==='masked'))return row('geraldpeng6 · 2,862 / 2,880 B · PiPER',
+    t('On the same 200 white-arm earbud starts, Robust passed 24 in native Python and 6 in Chrome. Masked passed all 200 in both. Try #2 A and open Wrist mask after the grasp.',
+      '同一批 200 个白色机械臂耳机入盒开局，Robust 在原生 Python 通过 24 个，在 Chrome 通过 6 个。遮角版两端均通过 200 个。试试 #2 A，抓取后打开「腕部掩码」。'),
+    t('Plans A and B each add 100 starts per task. Camera pixels can vary between renderers. These figures cover the simulated earbud task only.',
+      'A、B 组各增加每项 100 个开局。渲染器会影响相机像素，以上数字只对应耳机入盒仿真。'),
+    'gerald/README.md#the-gripper-in-the-picture','gerald/arm-results.csv');
+  if(id==='jepa1827')return row('geraldpeng6 · 1,827 / 2,862 / 2,880 B · PiPER',
+    t('Three 320 × 240 cameras supply RGB. Each program infers the task. Three main plans supply 7,500 starts and two color plans add 1,000.',
+      '输入来自三台 320 × 240 的 RGB 相机。三份程序都自行判断任务。三组主测试有 7,500 个开局，涂装测试另有 1,000 个。'),
+    t('Chrome and native Python agreed on 40/40 Small and Robust samples with the original coating. Both passed Robust start 757 where the author recorded a miss. The two wide ranges with Small are extra tests. Camera frames and trajectories can differ.',
+      '原涂装下抽测 Small 和 Robust 共 40 组，Chrome 与原生 Python 的成败一致。第 757 局 Robust 两端都通过，作者记录为失败。Small 的两个扩展范围为额外测试。相机画面和轨迹会有差异。'),
     'gerald/README.md','gerald/results.csv');
   if(id==='giuliano')return row('Giuliano · 4,057 B · MuJoCo 3.3.7',
     t('Chrome and native Python each passed all 5,000 published starts. Every verdict and stopping time matched the author’s record, including 1,000 recovery trials with 1,476 pushes.',

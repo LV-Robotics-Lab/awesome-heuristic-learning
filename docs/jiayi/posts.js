@@ -135,14 +135,17 @@ window.postLinks = {
     "Code": "https://github.com/ziangit/5kb-robot",
     "X": "https://x.com/lonietzzz/status/2137836300619370619",
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
-    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158664582336912"
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158664582336912",
+    "Two misses": "https://x.com/lonietzzz/status/2138052416327290989"
   },
   "jepa-jiufeng": {
     "Code": "https://github.com/CoreSheep/code-to-jepa-without-nn",
     "X": "https://x.com/jiufeng0924/status/2137948968050975193",
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
     "Release": "https://x.com/jiufeng0924/status/2137950356445556751",
-    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158720219766906"
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158720219766906",
+    "Discussion": "https://x.com/jiufeng0924/status/2138587203248791557",
+    "Proposal": "https://x.com/Jensen_Yuan/status/2138403641904279901"
   },
   "jepa-fivecpu": {
     "Code": "https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa",
@@ -155,7 +158,9 @@ window.postLinks = {
     "X": "https://x.com/JiarenCai/status/2137975218140479567",
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
     "Cube update": "https://x.com/JiarenCai/status/2138191007573536931",
-    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158839744917961"
+    "Weng’s citation": "https://x.com/Trinkle23897/status/2138158839744917961",
+    "Overlap report": "https://x.com/_ChangYo_/status/2138182415785021835",
+    "Recovery": "https://x.com/JiarenCai/status/2138224895549194480"
   },
   "jepa999": {
     "X": "https://x.com/cheng_zhenglin/status/2137841881212150237",

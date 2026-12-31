@@ -1,10 +1,10 @@
 import {invoke} from '../calls.js';
-import {open,Scene} from './start.js';
+import {open,Scene} from './start.js?v=arm1';
 import {camera} from '../jepa2265/optics.js';
-import {controller} from './source.js';
+import {controller} from './source.js?v=arm1';
 // These are the first executable lines inside the four forks of each
 // verified source. Only the CPython line stream can choose one of them.
-const forks={small:[52,75,91,103],robust:[87,117,174,188]};
+const forks={small:[52,75,91,103],robust:[87,117,174,188],masked:[88,118,175,189]};
 const branches=['earbud','cube','markers','letters'];
 const names=['head','wrist0','wrist1'];
 export async function start(mj,options,signal,t){
@@ -12,8 +12,10 @@ export async function start(mj,options,signal,t){
   let branch=null;
   const scene=new Scene(sim,code),eye=camera(sim),d=sim.data;
   let frame,fresh,at,which,stage,visits,line;
+  const gripLine=options.revision==='masked'?99:options.revision==='robust'?98:0;
+  let grip,transmit;
   function reset(){
-    scene.reset();branch=null;
+    scene.reset();branch=grip=transmit=null;
     frame=which=at=line=null;fresh=false;visits=[];stage='';
   }
   reset();
@@ -41,6 +43,14 @@ export async function start(mj,options,signal,t){
         const result=invoke('Scene.score',()=>scene.finish());
         yield event('score',result.success?'True':'False');
         return true;
+      }
+      if(options.task==='airpods_insertion'&&!grip&&gripLine&&path.includes(gripLine)&&kind==='action'){
+        const observation=invoke('inspect_grasp',()=>code.wrist());
+        if(observation){
+          grip={...observation,line:gripLine,step:at};
+          transmit={...grip,rgb:frame.slice()};
+          yield event('grasp','L'+gripLine+' · '+grip.count+' px · ('+grip.aim.map(n=>n.toFixed(1)).join(', ')+') mm');
+        }
       }
       if(kind==='request'){
         yield event('request','L'+n+' · '+names[value]);
@@ -83,7 +93,8 @@ export async function start(mj,options,signal,t){
   }
   function detail(){
     const pixels=fresh?frame:null;fresh=false;
-    return {paired:{pixels,at,which,stage,visits,line,branch,frames:scene.frames.slice(),steps:scene.steps,
+    const wrist=transmit;transmit=null;
+    return {paired:{pixels,wrist,at,which,stage,visits,line,branch,frames:scene.frames.slice(),steps:scene.steps,
       shifts:scene.shifts.length,pass:scene.verdict?.success??null,seed:sim.meta.seed}};
   }
   function readout(){

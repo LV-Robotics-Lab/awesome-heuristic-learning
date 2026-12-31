@@ -58,6 +58,76 @@
     }
   },
   {
+    "id": "settle355",
+    "category": "control",
+    "name": [
+      "A pause before the spin",
+      "转笔前先停一停"
+    ],
+    "author": "geraldpeng6",
+    "year": 2026,
+    "summary": [
+      "For a narrow range of release angles the hand holds a pose for 31 ticks before it starts the 56-tick loop.",
+      "笔以特定角度落下时，先保持一个手势 31 拍，再开始 56 拍的循环。"
+    ],
+    "links": {
+      "Code": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/pen/play.py",
+      "Readable": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/pen/readable.py",
+      "Report": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/README.md",
+      "X": "https://x.com/geraldpppppp/status/2138534666034635228",
+      "Earlier post": "https://x.com/geraldpppppp/status/2138531147030397229"
+    },
+    "detail": [
+      "The author tuned Weng’s eight poses and reported 3,890 successes on 4,096 new drops against 3,585 for the original. The revised hand spins more slowly, about 26 effective turns per minute compared with 31.",
+      "作者调整了翁家翌的八个手势。在同一批 4,096 次新释放上，作者报告新版成功 3,890 次，原版 3,585 次。新版速度较慢，每分钟约 26 个有效圈，原版约 31 圈。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/README.md",
+      "why": [
+        "A search tuned the pose table and a pause targets the weakest range of headings.",
+        "程序搜索调整手势表，再对最容易失手的方向加一段等待。"
+      ]
+    },
+    "size": "355 B"
+  },
+  {
+    "id": "catch995",
+    "category": "control",
+    "name": [
+      "Catch, adjust, spin",
+      "接笔、调整、旋转"
+    ],
+    "author": "九霄 Josephi",
+    "year": 2026,
+    "summary": [
+      "A hand gets one look at a falling pen. Its heading selects two poses, each held for 0.48 seconds, before the hand starts a repeating spin.",
+      "笔落下时只看一眼。笔的方向决定接笔和调整两个手势，各保持 0.48 秒，再进入循环旋转。"
+    ],
+    "links": {
+      "Code": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/spin.py",
+      "Search": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/train.py",
+      "Parameters": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/numbers.json",
+      "Report": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/README.md",
+      "中文": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/README.zh.md",
+      "Trials": "https://github.com/chimeraHHH/Heuristic-Learning/tree/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/results",
+      "X": "https://x.com/0Josephi/status/2138580168906346501"
+    },
+    "detail": [
+      "On 1,024 new 16 mm drops the author reports 1,011 successes. Comparing the same starts with Weng’s 365-byte program, 123 misses became catches and 12 passes became misses. The same 995 bytes passed 1,012/1,024 with the 17.6 mm pen.",
+      "作者公布的 1,024 次新开局中，16 毫米笔通过 1,011 次。与翁家翌的 365 字节版逐局比较，救回了 123 次失败，也丢掉了 12 次原本成功的开局。同一份 995 字节程序换用 17.6 毫米笔后通过 1,012/1,024。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/README.md",
+      "why": [
+        "The author combined CMA-ES, repeated trials on failed catches and tests from precarious mid-spin states. The release position shifts both opening poses.",
+        "作者用 CMA-ES 搜索手势，反复试验接笔失败的开局，还从旋转中可能掉笔的状态开始测试。释放位置影响前两个手势。"
+      ]
+    },
+    "size": "995 B"
+  },
+  {
     "id": "pen-reach",
     "category": "control",
     "name": [
@@ -172,6 +242,70 @@
       "why": [
         "Xu calls the project heuristic learning. The documented steps include fitting a teacher, symbolic regression and discrete search over joint bytes. The release gives less detail about how a coding agent revised the program.",
         "Lixin Xu 的项目名使用了 heuristic learning。仓库描述了优化教师策略、符号回归和关节字节的离散搜索，对编程智能体逐轮改写程序的过程记录较少。"
+      ]
+    }
+  },
+  {
+    "id": "sharpa-lift",
+    "category": "control",
+    "name": [
+      "Sharpa Wave 01 cube lift",
+      "Sharpa Wave 01 抓方块"
+    ],
+    "author": "HaoFangHowFun",
+    "year": 2026,
+    "summary": [
+      "A clock drives a hand to squeeze a 100 g cube between its fingers and lift it 20 cm. How much can timing alone do when the cube always starts in the same spot?",
+      "手按时间表夹紧 100 克的方块并上提 20 厘米。方块起点固定时，只靠时序能做到什么？"
+    ],
+    "links": {
+      "Code": "https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/freeze/nominal/policy.py",
+      "Method": "https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/REPORT.md",
+      "Run": "https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/experiments/final/run.json"
+    },
+    "detail": [
+      "After 500 development episodes the author froze candidate V479. Its recorded run reaches 20.037 cm of lift in 108 decisions. The record is marked for review and covers a single fixed scene.",
+      "开发阶段共试了 500 局，最后冻结候选 V479。记录中，第 108 次决策后抬升达到 20.037 厘米。该局仍标为待复核，只覆盖固定场景。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/REPORT.md",
+      "why": [
+        "The report tracks changes to the pinch and lift timings using contact forces and cube drift.",
+        "作者根据接触力和方块漂移调整了夹紧与抬升时机。"
+      ]
+    },
+    "size": "920 B"
+  },
+  {
+    "id": "myo-reach",
+    "category": "control",
+    "name": [
+      "Heuristic Muscle Control",
+      "启发式肌肉控制"
+    ],
+    "author": "Siyuan Liu",
+    "year": 2026,
+    "summary": [
+      "Plan a standing reach with 354 muscles from one observation. A second version corrects the reach in motion. A separate hand task asks all five fingertips to hit their own goals.",
+      "根据一次观测规划 354 块肌肉的站立伸手动作，再比较中途纠偏的版本。另一项任务要求五根手指各自抵达目标。"
+    ],
+    "links": {
+      "Code": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/tree/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl",
+      "Hand": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl/hand.py",
+      "Results": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/results/README.md",
+      "Project": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/README.md"
+    },
+    "detail": [
+      "The authors report 251/256 standing reaches without correction and 254/256 with feedback. The 39-muscle hand passed 252/256 with feedback. Each test checks the final 15 steps. The planner uses stored calibrations.",
+      "作者报告站立伸手在不纠偏时通过 251/256 局，有反馈时为 254/256。39 块肌肉的手在反馈下通过 252/256 局。每局检查最后 15 步，规划器使用预先标定的数据。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/README.md",
+      "why": [
+        "The authors search for short muscle activation programs and measure how feedback affects the same reach task.",
+        "作者搜索短小的肌肉激活程序，测量反馈对同一伸手任务的影响。"
       ]
     }
   },
@@ -477,6 +611,73 @@
       "why": [
         "The developer published the revisions from foot lift to steering and sensor correction. The 250 Hz program controls all twelve motors without access to the push schedule.",
         "作者公开了从抬脚、转向到校正读数的迭代。程序以 250 Hz 控制全部十二个电机，看不到预设的推力时刻。"
+      ]
+    }
+  },
+  {
+    "id": "zou4",
+    "category": "control",
+    "name": [
+      "Go2 stands, walks and stops",
+      "Go2 起身、行走与停稳"
+    ],
+    "author": "geraldpeng6",
+    "year": 2026,
+    "summary": [
+      "A quadruped rises from the floor, walks for ten seconds at a target of 0.5 m/s and stops. It reads joint angles, joint speeds, a gyroscope and an accelerometer.",
+      "四足机器人从地面站起来，按目标速度 0.5 米/秒走十秒后站稳。输入是关节角、关节速度、陀螺仪和加速度计。"
+    ],
+    "links": {
+      "Code": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk/zou4.py",
+      "Tests": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk/EXAM.md",
+      "Revisions": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk/HISTORY.md",
+      "Results": "https://github.com/geraldpeng6/robot-homework/tree/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk/results/exam4",
+      "X": "https://x.com/geraldpppppp/status/2138586857294434389",
+      "Comparison": "https://x.com/geraldpppppp/status/2138587077545796053"
+    },
+    "detail": [
+      "The published MuJoCo logs show 1,000/1,000 undisturbed finishes and 491/500 after a push. With default friction settings the feet creep and 229/300 pass, below the target of 270. All of these tests are in simulation.",
+      "公开的 MuJoCo 记录中，无推力时通过 1,000/1,000 局，受推后通过 491/500 局。改回默认摩擦参数，脚底缓慢滑动，通过 229/300 局，低于目标的 270 局。均为仿真测试。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk/HISTORY.md",
+      "why": [
+        "The development notes connect falls and sensor failures to changes in the program.",
+        "开发记录列出了跌倒、传感器失效和相应的程序改动。"
+      ]
+    }
+  },
+  {
+    "id": "olympics",
+    "category": "control",
+    "name": [
+      "Heuristic Olympics",
+      "启发式运动会"
+    ],
+    "author": "ZaclingChang",
+    "year": 2026,
+    "summary": [
+      "Across 19 simulated events the programs solve different movement problems. In a 25 m sprint a runner must switch from acceleration to steady foot placement.",
+      "19 项仿真运动各有不同的控制难点。25 米短跑里，机器人需要从起步加速切换到稳定落脚。"
+    ],
+    "links": {
+      "Code": "https://github.com/ZaclingChang/Heuristic-Olympics/tree/bd4a1040b128849f55e93d8064da3abf6da20858/controllers",
+      "Sprint": "https://github.com/ZaclingChang/Heuristic-Olympics/blob/bd4a1040b128849f55e93d8064da3abf6da20858/docs/sprint.md",
+      "A436": "https://github.com/ZaclingChang/Heuristic-Olympics/blob/bd4a1040b128849f55e93d8064da3abf6da20858/evidence/sprint/a436.py",
+      "C321": "https://github.com/ZaclingChang/Heuristic-Olympics/blob/bd4a1040b128849f55e93d8064da3abf6da20858/controllers/sprint_100m.py",
+      "Tests": "https://github.com/ZaclingChang/Heuristic-Olympics/tree/bd4a1040b128849f55e93d8064da3abf6da20858/evidence/sprint"
+    },
+    "detail": [
+      "The frozen C321 finished 30/32 starts. An earlier candidate, A436, finished 32/32 in a retrospective test on those starts. In the 30 shared finishes C321 was faster by 0.472 s on average. It crossed the lane boundary once and hit a knee on the track once.",
+      "冻结版 C321 跑完 30/32 个开局。较早的 A436 事后用同一批开局复测，跑完 32/32。共同完赛的 30 局里，C321 平均快 0.472 秒。另两局分别越界和膝盖触地。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/ZaclingChang/Heuristic-Olympics/blob/bd4a1040b128849f55e93d8064da3abf6da20858/docs/sprint.md",
+      "why": [
+        "The sprint study connects a knee strike to a revised transition between gaits and tests both controllers on the same starts.",
+        "短跑实验从膝盖触地追溯到步态切换，并用相同开局测试两套程序。"
       ]
     }
   },
@@ -1894,6 +2095,71 @@
     }
   },
   {
+    "id": "novak101",
+    "category": "control",
+    "name": [
+      "When the gripper closes on air",
+      "夹爪为什么抓空"
+    ],
+    "author": "AidenNovak",
+    "year": 2026,
+    "summary": [
+      "An SO-101 uses an overhead image to pick up a white printed part. A real grasp revealed that the simulator had filled in a gap between two tabs.",
+      "SO-101 用俯视图抓白色打印件。第一次把位置对准后仍然抓空，才发现仿真模型把两个凸耳之间的空隙填平了。"
+    ],
+    "links": {
+      "Code": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/policy.py",
+      "Report": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/REPORT.md",
+      "First trial": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/real_zeroshot.jsonl",
+      "Revision": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/real_iter1.jsonl",
+      "Holdout": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/holdout_iter2.jsonl"
+    },
+    "detail": [
+      "The first two hardware attempts failed, first with glare and an orientation ambiguity, then with a grasp inside the slot. After correcting the geometry the author reports 45/45 in simulation. The linked holdout contains 20 of those simulations. A physical retest is still needed.",
+      "两次真机尝试都失败了。第一次遇到反光和朝向歧义，第二次夹住了中间的空隙。修正几何后作者报告仿真通过 45/45，链接里的留出记录覆盖其中 20 局。还需要真机复测。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/README.md",
+      "why": [
+        "The SO-101 study documents how physical failures led to changes in vision, collision geometry and grasp selection.",
+        "这项 SO-101 实验记录了实机失败如何促使作者修改视觉、碰撞几何和抓取点。"
+      ]
+    }
+  },
+  {
+    "id": "cruzr-pin",
+    "category": "control",
+    "name": [
+      "CRUZR S2 flywheel assembly",
+      "CRUZR S2 飞轮装配"
+    ],
+    "author": "HelaXu",
+    "year": 2026,
+    "summary": [
+      "A humanoid uses depth and CAD geometry to pick up a metal flywheel, seat it on a stepped pin, then regrasp and move it.",
+      "人形机器人结合深度图和 CAD 几何抓取金属飞轮，套入阶梯销，再次抓取并移出。"
+    ],
+    "links": {
+      "Code": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/tree/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/policy",
+      "Iterations": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/docs/HL_ITERATION_HISTORY.md",
+      "Hardware": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/experiments/sim2real_tracker.json",
+      "Protocol": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/docs/CHALLENGE_COMPLIANCE.md"
+    },
+    "detail": [
+      "The authors report 36/36 visual surveys and 27/36 full cycles in simulation. The first hardware run lifted the part but missed the final goal. They record three edits after hardware feedback and 4/5 on the onboard build. The tracker gives a total without a frozen commit or individual trial logs. This task tests assembly.",
+      "作者报告仿真定位通过 36/36 局，装配全流程通过 27/36 局。首次真机尝试抬起了工件，未完成全流程。作者记录了三次基于真机反馈的修改，机载版本通过 4/5 局。该版本只公布了汇总，缺少冻结提交和逐局原始记录。任务是装配。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/README.md",
+      "why": [
+        "The project documents how perception and motion code changed in response to simulation and hardware trials.",
+        "项目记录了仿真与硬件测试如何促使视觉和动作程序改变。"
+      ]
+    }
+  },
+  {
     "id": "jerry-cube",
     "category": "control",
     "name": [
@@ -2888,16 +3154,16 @@
     "author": "geraldpeng6",
     "year": 2026,
     "summary": [
-      "Two arms request images from three RGB cameras to identify the task and guide each grip. Switch programs to try the same start twice.",
-      "双臂按需从三路 RGB 相机取图，判断任务并调整抓取。保持开局相同，切换两份程序作对比。"
+      "Two arms request images from three cameras. Paint the fingers white and see why one program grabs the wrong spot.",
+      "双臂按需从三台相机取图。把指尖涂成白色，看看哪份程序会抓错位置。"
     ],
     "detail": [
-      "On the same 2,500 original starts, the author reports 2,500 passes for Small and 2,499 for Robust. Robust also passed two separate sets of 2,500 with the orientation range widened to ±180° and then with 5 mm of extra position variation.",
-      "作者在相同的 2,500 个常规开局上报告 Small 全部通过，Robust 通过 2,499 次。朝向扩大至 ±180°、再增加 5 毫米位置变化的两组独立测试中，Robust 每组均通过 2,500 次。"
+      "Small passed all 2,500 original starts in the author’s test. Robust passed 2,499 and completed two wider sets of 2,500 each. After a question from Brian Muen, geraldpeng6 changed the arm color. With white fingers, Robust seated the earbud in 8 of 100 trials. A mask in the new version excludes both lower corners of the wrist image.",
+      "作者在 2,500 个原始开局上测得 Small 全部通过，Robust 通过 2,499 个，另有两组各 2,500 个扩大范围的开局均通过。Brian Muen 问起改变涂装的影响。白色指尖下，Robust 的耳机入盒只通过 8/100 局。新版在腕部图像中排除了下方两个角。"
     ],
     "note": [
-      "The files expand to 3,711 and 6,571 bytes. Both run on Brian Muen’s reconstruction. A separate 2,545-byte program for 11M-ACT reads simulator poses and reacts to pushes.",
-      "两份程序解压后为 3,711 和 6,571 字节，运行在 Brian Muen 重建的仿真里。另一份 2,545 字节的程序在 11M-ACT 中直接读取仿真位姿，应对推扰。"
+      "The three programs expand to 3,711, 6,571 and 6,606 bytes. Select Earbud and start #2 A, then switch between Robust and Masked. The separate 2,545-byte push policy reads simulator poses.",
+      "三版解包后分别为 3,711、6,571、6,606 字节。选择耳机入盒的 #2 A 开局，切换 Robust 和遮角版。另一个 2,545 字节的抗推程序读取仿真位姿。"
     ],
     "links": {
       "Code": "https://github.com/geraldpeng6/robot-homework",
@@ -2905,16 +3171,26 @@
       "Robust": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/robust.py",
       "Results": "https://github.com/geraldpeng6/robot-homework/tree/4da5b97aa21bb40cde0b867089b57970fafcbe5c/results/five",
       "Push tests": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/README.md#the-same-tasks-while-objects-are-pushed",
-      "Pose policy": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/push/pose.py"
+      "Pose policy": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/push/pose.py",
+      "Masked": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/five/robust.py",
+      "Color trials": "https://github.com/geraldpeng6/robot-homework/tree/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/results/arm-colour",
+      "Try white fingers": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=airpods_insertion&arm=white&revision=robust&layout=first-2#jepa1827",
+      "X": "https://x.com/geraldpppppp/status/2138525994634129587",
+      "Small post": "https://x.com/geraldpppppp/status/2138526139304022227",
+      "Push post": "https://x.com/geraldpppppp/status/2138526291905364128",
+      "Patches": "https://x.com/geraldpppppp/status/2138526444674523182",
+      "Question": "https://x.com/brianmuen/status/2138530462100308079",
+      "Reply": "https://x.com/geraldpppppp/status/2138558782099898435",
+      "White fingers": "https://x.com/geraldpppppp/status/2138558979639022049"
     },
-    "size": "1,827 / 2,862 B",
+    "size": "1,827 / 2,862 / 2,880 B",
     "scope": {
       "kind": "loop",
       "why": [
         "The author describes AI-written revisions, documents the failures that prompted changes and publishes frozen programs and their individual test results.",
         "作者说明由 AI 编写和修改程序，记录了促使程序改动的失败案例，并公开了冻结版本与逐局测试结果。"
       ],
-      "source": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/README.md"
+      "source": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/README.md"
     },
     "topic": "solved-jepa"
   },
@@ -2945,7 +3221,8 @@
       "Method": "https://github.com/ziangit/5kb-robot/blob/main/docs/method.md",
       "Scores": "https://github.com/ziangit/5kb-robot/blob/main/targets/results/holdout.txt",
       "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
-      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158664582336912"
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158664582336912",
+      "Two misses": "https://x.com/lonietzzz/status/2138052416327290989"
     },
     "size": "4,948 B",
     "scope": {
@@ -2987,7 +3264,9 @@
       "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
       "Release": "https://x.com/jiufeng0924/status/2137950356445556751",
       "Trinkle": "https://github.com/CoreSheep/trinkle",
-      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158720219766906"
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158720219766906",
+      "Discussion": "https://x.com/jiufeng0924/status/2138587203248791557",
+      "Proposal": "https://x.com/Jensen_Yuan/status/2138403641904279901"
     },
     "size": "16.47 KiB / 7 tasks",
     "scope": {
@@ -3057,8 +3336,8 @@
       "原 5,099 字节版写死魔方坐标，在翁家翌扰动评测中失败。新 5,081 字节版用测量抓取与居中，常规、额外 5 mm 位移均每项 500/500，共 5,000 次。xbsheng 另做了一组对照，保持同一字母、开局和触发条件，只反转推力的 Y 分量。"
     ],
     "note": [
-      "Select Cube · solve to run the follow-up. Search reads all 54 stickers and plans for up to eight turns. The arms read simulated poses and joint states. The five-task score excludes this controller and the RGB stacked-letter experiment. No hardware was tested.",
-      "选「魔方复原」可运行后续实验。程序直接读取 54 个色块，搜索最多八步的解法。双臂读取仿真位姿和关节状态。这项实验和 RGB 叠字实验均不计入五项得分，尚未经实机验证。"
+      "Select Cube · solve to run the follow-up. Search reads all 54 stickers and plans for up to eight turns. The arms read simulated poses and joint states. The five-task score excludes this controller and the RGB stacked-letter experiment. No hardware was tested. The separate Playground extension uses three RGB views to tell when two letters overlap. It is outside the compact program’s score.",
+      "选「魔方复原」可运行后续实验。程序直接读取 54 个色块，搜索最多八步的解法。双臂读取仿真位姿和关节状态。这项实验和 RGB 叠字实验均不计入五项得分，尚未经实机验证。独立的 Playground 扩展用三路 RGB 图像识别重叠字母。这部分没有计入紧凑版成绩。"
     ],
     "links": {
       "Code": "https://github.com/copula-lab/intact-zero-hl",
@@ -3069,7 +3348,12 @@
       "Push test": "https://github.com/xbsheng/heuristic-learning-robustness-audit/tree/243c261874610b4852f094581a49aaf317eeaf3e",
       "Cube update": "https://x.com/JiarenCai/status/2138191007573536931",
       "Six-face solver": "https://github.com/copula-lab/intact-zero-hl/tree/220c9d79ebeed0d71e7586128f36a83a58465a45/experiments/cube",
-      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158839744917961"
+      "Weng’s citation": "https://x.com/Trinkle23897/status/2138158839744917961",
+      "Overlap report": "https://x.com/_ChangYo_/status/2138182415785021835",
+      "Recovery": "https://x.com/JiarenCai/status/2138224895549194480",
+      "Overlap code": "https://github.com/copula-lab/intact-zero-hl/blob/220c9d79ebeed0d71e7586128f36a83a58465a45/experiments/letters/src/letter-recovery.js",
+      "Mouse test": "https://github.com/copula-lab/intact-zero-hl/blob/220c9d79ebeed0d71e7586128f36a83a58465a45/experiments/letters/pointer.json",
+      "Stack demo": "https://intact-zero-hl.public-pages.copulaai.com/#lab?task=jepa_arrange&word=JEPA&seed=3632321&mode=rgb&stack=1"
     },
     "size": "5,081 B",
     "scope": {
@@ -3081,6 +3365,72 @@
       "source": "https://github.com/copula-lab/intact-zero-hl"
     },
     "topic": "solved-jepa"
+  },
+  {
+    "id": "five3887",
+    "category": "control",
+    "name": [
+      "Five Tasks, No Demos",
+      "五个任务，零示教"
+    ],
+    "author": "hty17330658526",
+    "year": 2026,
+    "summary": [
+      "Two arms read object poses, recheck misplaced letters and back off if the target moves. The program also handles a cube, two markers and an earbud.",
+      "两条机械臂读取物体位姿，复查放错的字母，在目标移动时后撤，还能处理魔方、两支笔与耳机。"
+    ],
+    "links": {
+      "Code": "https://github.com/hty17330658526/five-tasks-no-demos/blob/017e518bc6548a469f471aa888095fc5b5f278e8/sim/policy.py",
+      "Tests": "https://github.com/hty17330658526/five-tasks-no-demos/blob/017e518bc6548a469f471aa888095fc5b5f278e8/results/summary.json",
+      "MuJoCo 4.2": "https://github.com/hty17330658526/five-tasks-no-demos/blob/017e518bc6548a469f471aa888095fc5b5f278e8/results/upstream/summary.json",
+      "Stress test": "https://github.com/hty17330658526/five-tasks-no-demos/blob/017e518bc6548a469f471aa888095fc5b5f278e8/README.md"
+    },
+    "detail": [
+      "The author reports 49,999/50,000 passes in MuJoCo 3.15 and 20,000/20,000 on a separate 4.2 run. The cube test shows the limit. With 5 mm extra displacement the controller passed 4,999/5,000. At 8 mm it passed 379/500.",
+      "作者报告 MuJoCo 3.15 的测试通过 49,999/50,000 局，另一次 4.2 测试通过 20,000/20,000 局。魔方开局额外偏移 5 毫米时通过 4,999/5,000，增至 8 毫米后通过 379/500。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/hty17330658526/five-tasks-no-demos/blob/017e518bc6548a469f471aa888095fc5b5f278e8/README.md",
+      "why": [
+        "The author enters the five-task challenge with a pose-based program, a frozen evaluation and an ablation of feedback.",
+        "作者以位姿输入程序参加五任务挑战，公开了冻结评测及反馈消融。"
+      ]
+    },
+    "size": "3,887 B"
+  },
+  {
+    "id": "tiny-hl",
+    "category": "control",
+    "name": [
+      "TinyHL",
+      "TinyHL"
+    ],
+    "author": "yuluoyikuang-v5",
+    "year": 2026,
+    "summary": [
+      "An earbud misses the case. Can a single failed trial tell a robot whether the problem is grip, mass, delay or bias?",
+      "耳机没能入盒。机器人能从一次试跑中分辨是夹持、质量、延迟还是偏差出了问题吗？"
+    ],
+    "links": {
+      "Code": "https://github.com/yuluoyikuang-v5/TinyHL/blob/1db9a95ebbf060aaa9c2d2614d2f7331b93e8ed6/agent.py",
+      "Policy": "https://github.com/yuluoyikuang-v5/TinyHL/blob/1db9a95ebbf060aaa9c2d2614d2f7331b93e8ed6/V3.py",
+      "Trials": "https://github.com/yuluoyikuang-v5/TinyHL/blob/1db9a95ebbf060aaa9c2d2614d2f7331b93e8ed6/budget.csv",
+      "Analysis": "https://github.com/yuluoyikuang-v5/TinyHL/blob/1db9a95ebbf060aaa9c2d2614d2f7331b93e8ed6/budget.py",
+      "Baseline": "https://github.com/PzMNo1/solved-jepa-4plus1-hl"
+    },
+    "detail": [
+      "An offline analysis of 80 single-fault sessions tests ten layouts per session. The unadapted program passed 240/800. Allowing one trial raised this to 768/800 and two trials to 770/800. Each trial can include several grasp attempts.",
+      "作者回顾了 80 组单故障实验，每组有十个测试布局。未适应时通过 240/800，允许一次试跑后为 768/800，两次为 770/800。一次试跑内可以多次尝试抓取。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/yuluoyikuang-v5/TinyHL/blob/1db9a95ebbf060aaa9c2d2614d2f7331b93e8ed6/README.md",
+      "why": [
+        "A diagnostic program selects or adjusts patches from observed motion. The four fault families are specified in advance.",
+        "诊断程序根据运动记录选择或调整补丁，四类故障预先给定。"
+      ]
+    }
   },
   {
     "id": "richard",
@@ -6153,7 +6503,8 @@
       "Article": "https://xinjiu612.github.io/hl-flying-robotics-web/",
       "Code": "https://github.com/xinjiu612/hl-flying-robotics-web",
       "Playground": "https://xinjiu612.github.io/hl-flying-robotics-web/#playground?task=2",
-      "Racing": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/wasm_src/racing.cpp"
+      "Racing": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/wasm_src/racing.cpp",
+      "X": "https://x.com/xinjiu612/status/2138570401689305156"
     },
     "detail": [
       "A coding agent begins with a hover controller. It compiles each revision, inspects flights on public tests and repeats. The author then freezes the program for separate tests. In the flight lab a worker runs the C++ simulators and controllers locally in WebAssembly.",

@@ -6,6 +6,7 @@ const sha=x=>createHash('sha256').update(x).digest('hex');
 const dest=process.env.SNAPSHOTS;
 if(dest)mkdirSync(dest,{recursive:true});
 const digest={
+  masked:'f155632aa4f43c2181fee4213a69c68dba07e3df0ae23f5318dffd86c299276b',
   small:'d03ae027d15048d476ade06b8504de695555524c4c428ad58389e6e899a071e7',
   robust:'57fd5857e4c7402a7b3e6f4e1a61e76ae6b2ef0c1963bf070f0ee131ff92c79c'
 };
@@ -28,8 +29,8 @@ const url=process.argv[2]||'http://127.0.0.1:4176/';
         controls:[...$('.stage-head').querySelectorAll('select')].map(x=>Math.round(x.getBoundingClientRect().width)),blurb:$('.blurb').textContent};
     });
     console.log('ready',JSON.stringify(m));
-    assert(m.size===(rev==='small'?'1,827 B':'2,862 B'));
-    assert.equal(m.choices,1500);
+    assert.equal(m.size,{small:'1,827 B',robust:'2,862 B',masked:'2,880 B'}[rev]);
+    assert.equal(m.choices,1700);
     assert(m.overflow<=0);
     if(await p.locator('.bench').evaluate(b=>b.classList.contains('playing')))await p.click('.toggle');
     return m;
@@ -42,7 +43,8 @@ const url=process.argv[2]||'http://127.0.0.1:4176/';
     const dl=p.locator('.compact a[download]');
     assert.equal(await dl.getAttribute('download'),name+'.py');
     const bytes=await dl.evaluate(async a=>Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())));
-    assert.equal(sha(Buffer.from(bytes)),name==='small'?
+    assert.equal(sha(Buffer.from(bytes)),name==='masked'?
+      'ce2e8cc9e4225e60e306e78bd40282f64a3b69e908156361d2a971b1c5a38443':name==='small'?
       'ca5ff64d1abee98a46ec3494770679274a78690bc546c7743df724a222765e29':
       '1de2167cac72ecf3bd4d90009ce6eaccdeeb5fd2b9387720eed71248c8182d23');
   };
@@ -50,7 +52,7 @@ const url=process.argv[2]||'http://127.0.0.1:4176/';
     await p.click('.pool-finish');
     await p.waitForSelector(".pool-finish[hidden]",{timeout:90000,state:'attached'});
     const end=await p.evaluate(()=>Array.from(document.querySelectorAll('.measure,.watch output,.piper-camera span,.elapsed,.runstate'),el=>el.textContent.trim()));
-    console.log('end',JSON.stringify(end)); assert.ok((await p.textContent('.measure')).includes((expect==='Pass'?'Result':'结果')+expect));
+    console.log('end',JSON.stringify(end)); assert.ok((await p.textContent('.measure')).includes((/^(Pass|Miss)$/.test(expect)?'Result':'结果')+expect));
   };
   try{
     await p.goto(url+'?lang=zh&calls=1&task=cube_turn&layout=1&revision=small#jepa1827',{waitUntil:'domcontentloaded'});
@@ -86,6 +88,27 @@ const url=process.argv[2]||'http://127.0.0.1:4176/';
     await p.click('.reset');
     await p.waitForFunction(()=>!document.querySelector('.blurb').textContent.includes('recorded a miss'));
     assert(!(await p.textContent('.blurb')).includes('recorded a miss'));
+    await p.goto(url+'?lang=en&task=airpods_insertion&arm=white&layout=first-2&revision=robust#jepa1827',{waitUntil:'domcontentloaded'});
+    for(const rev of ['robust','masked']){
+      if(rev==='masked')await p.selectOption('.table-revision',rev);
+      const r=await ready(rev,'first-2');
+      assert.equal(r.task,'airpods_insertion');
+      assert.equal(await p.inputValue('.table-arm'),'white');
+      await raw(rev);
+      await finish(rev==='robust'?'Miss':'Pass');
+      await p.click('.grip-inspect');
+      const dialog=p.locator('.grip-detail[open]');
+      assert((await dialog.innerText()).includes(rev==='robust'?'R > 120':'O0 & (R > 120)'));
+      assert.equal(await dialog.locator('canvas').count(),2);
+      assert(await dialog.evaluate(e=>e.scrollWidth===e.clientWidth));
+      await p.keyboard.press('Escape');
+      await p.click('.reset');
+      await p.waitForSelector('.grip-inspect[hidden]',{state:'attached'});
+    }
+    await p.selectOption('.table-arm','original');
+    await ready('masked','first-2');
+    assert.equal(await p.inputValue('.table-arm'),'original');
+    await finish('Pass');
     console.log('errors',errors);assert(!errors.length);
   }catch(e){
     console.log('errors',errors,await p.evaluate(()=>[location.href,document.querySelector('.runstate')?.textContent,document.querySelector('.lab-loading')?.textContent,document.querySelector('.blurb')?.textContent,document.querySelector('.table-source')?.value]));

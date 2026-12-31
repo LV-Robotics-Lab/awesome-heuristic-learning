@@ -39,3 +39,21 @@ def checked_resume():
         if fault is None and str(error) != 'Expected 14 finite actuator targets':
             raise
         return json.dumps(['invalid', type(error).__name__, lines, fault or (lines[-1] if lines else None)])
+
+
+def wrist_inspection():
+    """Read the suspended earbud branch without advancing its generator."""
+    frame = program.gi_frame.f_locals
+    w = frame['w']
+    bright = frame['R'] > 120
+    keep = frame.get('O0')
+    selected = bright if keep is None else bright & keep
+    # c and u were just returned by the submitted e(). The next line
+    # asks l() to aim 24 mm back from c along the measured axis.
+    grasp = frame['c'] - 24 * frame['u']
+    if not np.isfinite(grasp):
+        return 'null'
+    y, x = np.unravel_index(np.argmin(np.abs(w-grasp)), w.shape)
+    return json.dumps(dict(aim=[float(grasp.real), float(grasp.imag)],
+                           at=[int(x), int(y)], count=int(selected.sum()),
+                           bright=int(bright.sum()), masked=keep is not None))
