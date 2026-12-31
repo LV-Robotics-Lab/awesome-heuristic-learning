@@ -437,6 +437,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('In the single flip, rotation starts before takeoff and ends after landing. In the double and triple, both the pelvis and torso must complete the target rotation in the air. These are simulator tests.',
       '单周的动作从蹬地时开始，落地后结束。双周和三周要求骨盆与躯干都在腾空期间转满目标角度。这里测试的是仿真。'),
     'g1flip/README.md','g1flip/browser.csv');
+  if(id==='g1-996')return row(t('G1 · 12 directions and 8 push times','G1 · 12 个方向与 8 个时机'),
+    t('In our scene, the posted function recovered in 96/96 trials at 30 N, 96/96 at 40 N and 93/96 at 60 N. We applied each force at the pelvis for 100 ms. The author reported 61/96 at 60 N in a separate setup.',
+      '在本站场景中，每次对骨盆施力 100 毫秒。公开函数在 30、40、60 牛下分别恢复 96/96、96/96、93/96 次。原作者在另一套设置下报告 60 牛恢复 61/96 次。'),
+    t('We use Lixin Xu’s G1 model with foot friction 0.8. The pelvis must stay at least 0.45 m high. In the last two seconds, forward speed must average 0.20–0.40 m/s and mean sideways speed must stay within ±0.15 m/s.',
+      '本站采用 Lixin Xu 的 G1 模型，足底摩擦系数为 0.8。判据为骨盆始终不低于 0.45 米，末两秒平均前向速度 0.20–0.40 米/秒、平均侧向速度在正负 0.15 米/秒以内。'),
+    'g1-996/README.md','g1-996/trials.csv');
   if(id==='g1walk')return row(t('G1 · 38 s automatic run','G1 · 38 秒自动行走'),
     t('Given identical observations, all 551,000 joint targets matched Python exactly. The browser also ran all 19,000 steps independently. Its lowest pelvis height was 0.748 m.',
       '输入相同的观测时，551,000 个关节目标与 Python 逐项相同。浏览器独立仿真也走完了 19,000 步，骨盆最低高度为 0.748 米。'),

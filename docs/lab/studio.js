@@ -70,7 +70,7 @@ function shapeOf(o,meshes,id,scene){
     mat.metalness=.05;mat.roughness=.68;
     obj.castShadow=!!o.body&&o.body!=='world'&&!o.body.startsWith('goal');obj.receiveShadow=true;
   }
-  if(id==='g1walk'){
+  if(id==='g1walk'||id==='g1-996'){
     mat.color.set(o.color[0]<.4?0x262b34:0xe3e8f0);
     mat.roughness=o.color[0]<.4?.48:.34;
     mat.metalness=o.color[0]<.4?.16:.20;
@@ -99,6 +99,17 @@ export function studio(view,id,initial){
   if(initial.copula)return copulaStage(view,initial);
   const settings=initial.camera;
   const scene=new T.Scene();
+  // World-space arrow. Keep its head visible when the force points toward the camera.
+  const arrow=id==='g1-996'?new T.Group():null;
+  if(arrow){
+    const material=new T.MeshBasicMaterial({color:0xff743e,transparent:true,depthTest:false,depthWrite:false});
+    const tip=new T.Mesh(new T.ConeGeometry(.058,.14,18),material);
+    const shaft=new T.Mesh(new T.CylinderGeometry(.014,.014,1,12),material);
+    tip.position.y=-.07;
+    tip.renderOrder=shaft.renderOrder=5;
+    arrow.add(tip,shaft);
+    scene.add(arrow);
+  }
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
   const canvas=renderer.domElement;
   canvas.className='robot-view';view.replaceChildren(canvas);
@@ -140,7 +151,7 @@ export function studio(view,id,initial){
     const rim=new T.DirectionalLight(0xe4f1ff,.74);rim.position.set(.3,.4,.3);scene.add(rim);
   }else if(id==='wuji'){
     wujiLighting(scene,renderer);
-  }else if(id==='g1walk'){
+  }else if(id==='g1walk'||id==='g1-996'){
     followFloor=walkFloor(scene,renderer);
   }else{
   scene.add(new T.HemisphereLight(0xf3f4ff,0xababaf,1.45));
@@ -162,6 +173,22 @@ export function studio(view,id,initial){
     const {rot:R,pos:p,xy}=frame;
     current=frame;
     targets?.(frame);
+    if(arrow){
+      const {step,start,force,dir,center,applied}=frame.pulse;
+      // A faint approach cue precedes the measured 50-step force interval.
+      const lag=step-start;
+      arrow.visible=!!force&&lag>=-350&&lag<=180;
+      if(arrow.visible){
+        const direction=new T.Vector3(dir[0],dir[1],0),len=.16+force/160;
+        const [tip,shaft]=arrow.children;
+        arrow.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),direction);
+        arrow.position.fromArray(center).addScaledVector(direction,-.14);
+        shaft.scale.y=len;
+        shaft.position.y=-.14-len/2;
+        tip.material.color.set(applied?0xff6532:0xffb984);
+        tip.material.opacity=applied?1:lag<=0?.68:Math.max(0,(180-lag)/190);
+      }
+    }
     if(pivots)for(let i=0;i<pivots.length;i++)pivots[i].position.fromArray(frame.pivots,3*i);
     for(const [i,obj] of objects){
       const a=i*9,b=i*3;

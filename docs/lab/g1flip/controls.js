@@ -1,4 +1,5 @@
 import {modes,recoverySkills,recoveryControls} from '../g1recover/controls.js';
+import {pulseControls} from '../g1-996/controls.js';
 import {danceControls} from '../codetrack/controls.js';
 const floors=[
   ['Platform','标准平台'],['Stone','硬质地面'],['Low friction','低摩擦'],['Soft mat','软垫'],
@@ -12,7 +13,8 @@ export function g1Family(id,search,t){
   const flip=id==='g1flip';
   const recover=id==='zero-nn-g1';
   const track=id==='codetrack';
-  if(!flip&&!recover&&!track&&id!=='g1walk')return;
+  const pulse=id==='g1-996'?pulseControls(search,t,picker):null;
+  if(!flip&&!recover&&!track&&!pulse&&id!=='g1walk')return;
   const dance=track?danceControls(search,t,picker):null;
   const recovery=recover?recoveryControls(search,t,picker):null;
   const turns=flip?(/^[123]$/.test(search.get('turns'))?Number(search.get('turns')):2):0;
@@ -20,8 +22,8 @@ export function g1Family(id,search,t){
   const extended=search.get('hold')==='1';
   const head=picker('skill',t('Unitree G1 skill','宇树 G1 技能'),[
     [0,t('Drive','键盘行走')],...[1,2,3].map(n=>[n,t('Flip ','后空翻 ')+360*n+'°']),...recoverySkills(t),
-    [9,t('CodeTrack dance','CodeTrack 舞蹈')]
-  ],track?9:recovery?.skill??turns)+(track?dance.head:recover?recovery.head:flip?picker('floor',t('Landing surface','落地表面'),floors.map((l,i)=>[i,t(...l)]),ground):'');
+    [9,t('CodeTrack dance','CodeTrack 舞蹈')], [10,t('996 B · push','996 B · 受推')]
+  ],pulse?10:track?9:recovery?.skill??turns)+(pulse?pulse.head:track?dance.head:recover?recovery.head:flip?picker('floor',t('Landing surface','落地表面'),floors.map((l,i)=>[i,t(...l)]),ground):'');
   const extra=track?dance.extra:recover?recovery.extra:flip?
     '<div class="g1-probes"><span>'+t('Foot contact','足底接触')+'</span><div class="g1-sole">'+
     '<i></i>'.repeat(8)+'</div><span class="g1-air"></span></div>'+
@@ -34,7 +36,8 @@ export function g1Family(id,search,t){
     skill.onchange=()=>{
       const newTurns=Number(skill.value);
       const url=new URL(location.href);
-      for(const k of ['turns','ground','hold','line','mode','dv','trial','condition'])url.searchParams.delete(k);
+      for(const k of ['turns','ground','hold','line','mode','dv','trial','condition','newtons','angle','slot'])url.searchParams.delete(k);
+      if(newTurns===10){url.hash='g1-996';return reload(url,'.g1-skill')}
       if(newTurns===9){url.hash='codetrack';return reload(url,'.g1-skill')}
       if(newTurns>=4){
         if(newTurns!==4)url.searchParams.set('mode',modes[newTurns-4]);
@@ -49,6 +52,7 @@ export function g1Family(id,search,t){
       url.hash=newTurns?'g1flip':'g1walk';
       reload(url,newTurns?'.g1-skill':'[data-drive]');
     };
+    if(pulse)return pulse.bind(panel,reload,pause);
     if(track)return dance.bind(panel,reload,pause);
     if(recover)return recovery.bind(panel,reload,pause);
     if(!flip)return;
@@ -95,6 +99,7 @@ export function g1Family(id,search,t){
       if(recover)raw.closest('.bench').querySelector('.watch output').textContent=task.language;
     };
   }
+  if(pulse)return {...pulse,head,bind};
   if(track)return {...dance,head,track,bind};
   return {head,extra,flip,recover,options:recover?recovery.options:flip?{turns,ground,extended}:null,bind,paint:recovery?.paint??paint,originals};
 }

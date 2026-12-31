@@ -13,6 +13,7 @@ window.labCases = {
   ball:['In-hand skills','掌内操作','BrainCo Revo3','103 B','physics'],
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
   g1walk:['Unitree G1','宇树 G1','Unitree G1','816 B','physics'],
+  'g1-996':['Unitree G1','宇树 G1','Unitree G1','996 B','physics'],
   'zero-nn-g1':['Unitree G1','宇树 G1','Unitree G1','29 DoF','physics'],
   r1:['R1 dance','R1 舞蹈','Unitree R1','C++ · MPC','physics'],
   codetrack:['Unitree G1','宇树 G1','Unitree G1','200 Hz','physics'],

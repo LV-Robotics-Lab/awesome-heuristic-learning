@@ -20,7 +20,7 @@ function geometries(model,id){
     const type=model.geom_type[i];
     if(!type||model.geom_group[i]===3)continue;
     if(id==='wuji'&&model.geom_group[i]===2)continue;
-    if(id==='g1walk'&&(type!==7||model.geom_group[i]!==2))continue;
+    if((id==='g1walk'||id==='g1-996')&&(type!==7||model.geom_group[i]!==2))continue;
     const mesh=model.geom_dataid[i];
     const name=model.geomName?model.geomName(i):mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,i)||'';
     let material=model.geom_matid[i],color=material<0?model.geom_rgba.slice(i*4,i*4+4):model.mat_rgba.slice(material*4,material*4+4);
@@ -60,7 +60,7 @@ async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const sensor=id==='jepa999'&&options?.fixture==='probe';
   const mod=await import('./'+(id==='zero-nn-g1'?'g1recover':id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v='+(id==='jepa-copula'?'solve1':'traffic1'));
-  mj=id==='elf3'||id==='r1'||(id==='jepa-copula'&&options?.task==='shuffle')||id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
+  mj=id==='elf3'||id==='r1'||(id==='jepa-copula'&&options?.task==='shuffle')||id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||id==='g1-996'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
   runner=new Runner(task);

@@ -1,6 +1,6 @@
 // Single-world MuJoCo 3.15.0 adapter. The two builds differ only in how they
 // evaluate a fused multiply-add. Dispatch only after checking the actual CPU.
-import {hashes,probe} from './build.js?v=contacts';
+import {hashes,probe} from './build.js?v=pelvis';
 import {verified} from '../../upstream.js';
 
 function fused(madd) {
@@ -66,6 +66,12 @@ export function world(e,bytes,version=3015000) {
     time:NaN,qpos:view('draw_pos',nq),
     geom_xpos:view('geom_xpos',ng*3),geom_xmat:view('geom_xmat',ng*9),
   };
+  if(e.xfrc_applied&&e.geom_friction&&e.nsensordata){
+    model.geom_friction=view('geom_friction',3*ng);
+    model.geom_priority=view('geom_priority',ng,Int32Array);
+    data.xfrc_applied=view('xfrc_applied',6*nb);
+    data.sensordata=view('sensordata',e.nsensordata());
+  }
   if(version===3011000){
     model.body_mass=view('body_mass',nb);
     data.xipos=view('xipos',3*nb);

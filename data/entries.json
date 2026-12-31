@@ -3148,16 +3148,16 @@
     "author": "Jingze Zhang",
     "year": 2026,
     "summary": [
-      "The simulated G1 recovered from all 96 pushes at each of 30 N and 40 N, then 61 of 96 at 60 N. Each push lasted 100 ms.",
-      "仿真中 G1 在 30 牛和 40 牛两档下各恢复 96/96 次，在 60 牛下恢复 61/96 次。每次推力持续 100 毫秒。"
+      "A 100 ms push can land on a different step. Choose the direction, force and timing while the same Python policy walks at a requested 0.3 m/s.",
+      "同一股推力持续 100 毫秒，落在不同步态相位，结果会怎样？给定 0.3 米/秒的前进指令，改变推力、方向和施加时机。"
     ],
     "links": {
       "X": "https://x.com/jingze4042/status/2137995146826588307",
       "Inputs": "https://x.com/jingze4042/status/2137995395225780557"
     },
     "detail": [
-      "The Python policy reads velocity commands, time, pelvis orientation and angular velocity. A separate 500 Hz PD loop tracks its 29 joint targets. The author reports 96/96 speed trials across variations in friction (0.65–1.05), payload, heading, IMU noise and control delay. A separate test pushed the pelvis from 12 directions at 0.3 m/s and friction 0.8.",
-      "Python 策略读取速度指令、时间、骨盆姿态与角速度，输出 29 个目标关节角，再由独立的 500 Hz PD 控制器跟踪。作者在随机摩擦系数（0.65–1.05）、负载、朝向、惯性测量噪声和控制延迟下报告 96/96 次速度跟踪通过。另一组实验固定速度 0.3 米每秒、摩擦系数 0.8，从 12 个方向推骨盆。"
+      "The Python policy reads velocity commands, time, pelvis orientation and angular velocity. A separate 500 Hz PD loop tracks its 29 joint targets. The author reports 96/96 speed trials across variations in friction (0.65–1.05), payload, heading, IMU noise and control delay. A separate test pushed the pelvis from 12 directions at 0.3 m/s and friction 0.8. The author reports 96/96 recoveries at both 30 and 40 N and 61/96 at 60 N. The browser runs the function from the post with restored indentation in Lixin Xu’s scene. The initialization, PD gains, sensors, timing and recovery test can differ from the author’s.",
+      "Python 策略读取速度指令、时间、骨盆姿态与角速度，输出 29 个目标关节角，再由独立的 500 Hz PD 控制器跟踪。作者在随机摩擦系数（0.65–1.05）、负载、朝向、惯性测量噪声和控制延迟下报告 96/96 次速度跟踪通过。另一组实验固定速度 0.3 米每秒、摩擦系数 0.8，从 12 个方向推骨盆。 作者报告 30 牛和 40 牛各恢复 96/96 次，60 牛恢复 61/96 次。浏览器在 Lixin Xu 的场景中运行原帖函数，补回了缩进。初姿、PD 增益、传感器、受推时刻和判据可能与作者的不同。"
     ],
     "scope": {
       "kind": "unknown",

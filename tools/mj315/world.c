@@ -64,6 +64,8 @@ COUNT(nq) COUNT(nv) COUNT(nu) COUNT(ngeom) COUNT(nbody)
 COUNT(nmesh) COUNT(nmeshvert) COUNT(nmeshface) COUNT(nmat)
 #define FIELD(source, name) SHOW(name) const void *get_##name(void) { return source->name; }
 FIELD(model, dof_frictionloss)
+FIELD(model, geom_friction) FIELD(model, geom_priority)
+FIELD(data, xfrc_applied) FIELD(data, sensordata) COUNT(nsensordata)
 FIELD(model, geom_type) FIELD(model, geom_group) FIELD(model, geom_size)
 FIELD(model, geom_matid) FIELD(model, geom_dataid) FIELD(model, geom_bodyid)
 FIELD(model, geom_rgba) FIELD(model, mat_rgba)
