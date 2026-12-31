@@ -4,7 +4,7 @@ export async function verified(bytes,digest){
   if(actual!==digest)throw Error('Source digest mismatch');
   return bytes;
 }
-export async function original({repo,sha,path,file,digest,signal}){
+export async function original({repo,sha,path,file,digest,signal,timeout=8000}){
   const urls=['https://raw.githubusercontent.com/'+repo+'/'+sha+'/'+path,
     'https://cdn.jsdelivr.net/gh/'+repo+'@'+sha+'/'+path];
   if(['localhost','127.0.0.1','[::1]'].includes(location.hostname))
@@ -13,7 +13,7 @@ export async function original({repo,sha,path,file,digest,signal}){
   for(const url of urls){
     if(signal.aborted)throw signal.reason;
     const ctrl=new AbortController(),stop=()=>ctrl.abort();
-    const timer=setTimeout(stop,8000);
+    const timer=setTimeout(stop,timeout);
     signal.addEventListener('abort',stop,{once:true});
     try{
       const r=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});

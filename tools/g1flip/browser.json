@@ -1,0 +1,83 @@
+{
+  "repo": "ZHT1235456/heuristic-learning",
+  "revision": "b5f1c7910501565e7e289109d8d97fbe2b853379",
+  "engine": {
+    "version": "4.2.0",
+    "wasmSHA256": "669b7978dacb5b958e9dcacf5fd4b89993538122179dec818dbee8afd436f44a",
+    "initSHA256": "1568ac2412e411a05a0f769dccefd7dead4bfaf50346bd04d654965a9d4daa14"
+  },
+  "node": "v26.15.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "chrome": "159.0.8154.113",
+  "execution": "gallery Runner.step in Chrome",
+  "comparison": {
+    "runs": 48,
+    "passes": 48,
+    "runtimePasses": 48,
+    "matchingVerdicts": 48,
+    "matchingPhases": 48,
+    "matchingExtendedPrefixes": 24,
+    "extendedStable": 24,
+    "exactMotions": 44,
+    "frames": 324048,
+    "exactFrames": 314701,
+    "values": 90409392,
+    "differentValues": 26833,
+    "changedContactSamples": 0,
+    "differentScoredFields": 0,
+    "maximumAbsoluteDifferences": {
+      "torqueNm": 1.1920928955078125e-7,
+      "jointRad": 2.3283064365386963e-10,
+      "clearanceMm": 9.094947017729282e-10,
+      "bodyOriginMm": 0,
+      "bodyAngleDeg": 4.261684940518335e-7,
+      "telemetry": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "verticalSpeed": 1.4551915228366852e-11,
+        "pitch": 0,
+        "pitchSpeed": 3.637978807091713e-12,
+        "contacts": 0,
+        "angularMomentum": 7.275957614183426e-12,
+        "forwardSpeed": 7.275957614183426e-12,
+        "clearance": 9.094947017729282e-13,
+        "torsoPitch": 0
+      }
+    }
+  },
+  "trace": {
+    "events": 2538340,
+    "cycles": 324048,
+    "calls": 4341714,
+    "dynamics": 324000,
+    "predictions": 19952,
+    "observations": 324048,
+    "records": 324048
+  },
+  "published": {
+    "flips": {
+      "runs": 24,
+      "passed": 24,
+      "matchingVerdicts": 24,
+      "matchingRows": 24,
+      "matchingFields": 1008,
+      "totalFields": 1008,
+      "maxAbsoluteDifference": {},
+      "publishedSHA256": "275b93f84bf81972a8341e147249df12373d1ef4f42abc5a393058a9c3fc6818",
+      "computedSHA256": "275b93f84bf81972a8341e147249df12373d1ef4f42abc5a393058a9c3fc6818"
+    },
+    "extended": {
+      "runs": 24,
+      "passed": 24,
+      "matchingVerdicts": 24,
+      "matchingRows": 24,
+      "matchingFields": 1008,
+      "totalFields": 1008,
+      "maxAbsoluteDifference": {},
+      "publishedSHA256": "871fbb3dfcf36beba4895db80957e4f1fcaaae64ec65934eba381c79fa74f271",
+      "computedSHA256": "871fbb3dfcf36beba4895db80957e4f1fcaaae64ec65934eba381c79fa74f271"
+    }
+  }
+}

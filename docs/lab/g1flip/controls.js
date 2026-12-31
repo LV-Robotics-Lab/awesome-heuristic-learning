@@ -1,0 +1,82 @@
+const floors=[
+  ['Platform','标准平台'],['Stone','硬质地面'],['Low friction','低摩擦'],['Soft mat','软垫'],
+  ['Uphill 3°','上坡 3°'],['Downhill 3°','下坡 3°'],['Slippery +5°','湿滑 +5°'],['Slippery −5°','湿滑 −5°']
+];
+function picker(key,label,rows,selected){
+  const options=rows.map(([k,title])=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+title+'</option>');
+  return '<select class="g1-'+key+'" aria-label="'+label+'">'+options.join('')+'</select>';
+}
+export function g1Family(id,search,t){
+  const flip=id==='g1flip';
+  if(!flip&&id!=='g1walk')return;
+  const turns=flip?(/^[123]$/.test(search.get('turns'))?Number(search.get('turns')):2):0;
+  const ground=/^[0-7]$/.test(search.get('ground'))?Number(search.get('ground')):0;
+  const extended=search.get('hold')==='1';
+  const head=picker('skill',t('Unitree G1 skill','宇树 G1 技能'),[
+    [0,t('Walk','行走')],...[1,2,3].map(n=>[n,t('Flip ','后空翻 ')+360*n+'°'])
+  ],turns)+(flip?picker('floor',t('Landing surface','落地表面'),floors.map((l,i)=>[i,t(...l)]),ground):'');
+  const extra=flip?
+    '<div class="g1-probes"><span>'+t('Foot contact','足底接触')+'</span><div class="g1-sole">'+
+    '<i></i>'.repeat(8)+'</div><span class="g1-air"></span></div>'+
+    '<button class="g1-inspect">'+(turns===1?t('Landing plan','展体预测'):t('First rotation','第一周'))+'</button>':'';
+  let sources,indicators,air,stage;
+  function bind(panel,reload,pause){
+    const q=x=>panel.querySelector(x);
+    stage=q('.stage');
+    const skill=q('.g1-skill'),floor=q('.g1-floor');
+    skill.onchange=()=>{
+      const newTurns=Number(skill.value);
+      const url=new URL(location.href);
+      for(const k of ['turns','ground','hold','line'])url.searchParams.delete(k);
+      if(newTurns){
+        url.searchParams.set('turns',newTurns);
+        if(ground)url.searchParams.set('ground',ground);
+        if(extended)url.searchParams.set('hold','1');
+      }
+      url.hash=newTurns?'g1flip':'g1walk';
+      reload(url,newTurns?'.g1-skill':'[data-drive]');
+    };
+    if(!flip)return;
+    floor.onchange=()=>{
+      const url=new URL(location.href);
+      url.searchParams.set('ground',floor.value);url.searchParams.delete('line');
+      reload(url,'.g1-floor');
+    };
+    indicators=Array.from(q('.g1-sole').children);air=q('.g1-air');
+    q('.g1-inspect').onclick=pause;
+  }
+  function paint({g1flip:s}){
+    if(!flip||!s)return;
+    if(s.ground){
+      const floor=s.ground;
+      stage.querySelector('.g1-floor').title=t('Friction ','摩擦系数 ')+floor.friction+' · '+t('Response ','响应 ')+floor.responseMs+' ms';
+    }
+    indicators.forEach((dot,i)=>dot.classList.toggle('lit',!!(s.contactMask&(1<<i))));
+    air.parentNode.setAttribute('aria-label',s.contacts+t(' of 8 contacts',' / 8 个接触点'));
+    let text='';
+    if(s.score){
+      const {flight,rotation:r}=s.score;
+      text=t('Airborne ','腾空 ')+flight+' ms\n'+t('Pelvis ','骨盆 ')+r.pelvis.toFixed(2)+'°\n'+t('Torso ','躯干 ')+r.torso.toFixed(2)+'°';
+    }else if(s.opening!=null){
+      text=t('Open at ','展体 ')+s.opening+' ms';
+    }else if(!s.contacts&&s.clearance>0){
+      text=t('Gap ','足底净空 ')+(s.clearance*100).toFixed(1)+' cm';
+    }
+    if(air.textContent!==text)air.textContent=text;
+  }
+  function originals(raw,scroller,task,render){
+    if(!flip||sources||!task.typed)return;
+    sources=document.createElement('label');
+    sources.className='g1-files';
+    const select=document.createElement('select');
+    select.setAttribute('aria-label',t('Published TypeScript file','作者的 TypeScript 源文件'));
+    task.typed.forEach((file,i)=>select.append(new Option(file.name,String(i))));
+    sources.append(select);
+    raw.before(sources);
+    select.onchange=()=>{
+      const {text,href}=task.typed[Number(select.value)];
+      task.source=href;task.raw=text;render();scroller.scrollTop=0;
+    };
+  }
+  return {head,extra,flip,options:flip?{turns,ground,extended}:null,bind,paint,originals};
+}

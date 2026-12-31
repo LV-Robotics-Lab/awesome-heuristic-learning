@@ -1,0 +1,78 @@
+{
+  "source": {
+    "repo": "ZHT1235456/heuristic-learning",
+    "revision": "b5f1c7910501565e7e289109d8d97fbe2b853379",
+    "files": {
+      "package.json": "eefc5fed5c4ef60fee39e8871806af8a20a4e1f646afa960b4fb60ae3eac8de9",
+      "reports/extended.csv": "871fbb3dfcf36beba4895db80957e4f1fcaaae64ec65934eba381c79fa74f271",
+      "reports/flips.csv": "275b93f84bf81972a8341e147249df12373d1ef4f42abc5a393058a9c3fc6818",
+      "src/sim/audit.ts": "81d8cb17ff0a398991b83104d8bcab491c8559eb14228ad3164677b5a3d8b9e8",
+      "src/sim/controller.ts": "e5cba9da68841a129b1a289784311ca54a7660523d5fee5ddadaa7217d4e6a2b",
+      "src/sim/g1.xml": "0d49e638036c3b2d5af0eaede2bcf3e2bef54c8c2c027064fe00cf68fd7f6f01",
+      "src/sim/ground.ts": "55508b2e06df488a556c095ec51dda9a72a5732d5dd15be6a3b28847bc07acff",
+      "src/sim/model.ts": "0fd77e1249e49fa9e04d8b4194dd596b5718ada594a4f6d8ce2c99099a09b6ca",
+      "src/sim/multiple/adapt.ts": "15ed354e6abd117f41f7cd7a7c390b48692acf2706d832e2e381b998c31e532a",
+      "src/sim/multiple/controller.ts": "4d59a8fbb478927532a361629047e3e2037fa0318b73f48d9bd7abf71546f084",
+      "src/sim/multiple/program.ts": "15cf82afed9edcb710dae945dfecb3504e964413749a5eb0e4dd58509b18a829",
+      "src/sim/multiple/references.ts": "4e891f04146b03a095f2f6251d05e54a632d321cd571891bae36bd76002340a0",
+      "src/sim/multiple/rollout.ts": "7ef3a074b487e7e971ae8ee6431d4d60cc54a146ab39ef5f84eff4d31fe3ab43",
+      "src/sim/multiple/search.ts": "8d24b91c1d878114fb5e603654bce0c89ae19dd56d342d026366d29ab22ede96",
+      "src/sim/multiple/surfaces.ts": "0dea09f6223ce5614dd845721ee3f41ccc20aa10471bd192364776a3050fa3cc",
+      "src/sim/multiple/target.ts": "09f9f66918e0917a3b4b976187e59859eb09981e5c88833c1ecb4c2353d5e8e9",
+      "src/sim/multiple/tracking.ts": "9a9acc413800037066fabb8d16a8c811fae33a83b56dd0267f1cb812c6d4189a",
+      "src/sim/multiple/triple.ts": "53cba4ef0d0f248b34743f36a660ec7fbece4915eb43eb94e0314706d2130a12",
+      "src/sim/physics.ts": "d34f9cea5ad7d2ac3fc07862dca029ceb1eee054c27f4139fac1fac85545d95a",
+      "src/sim/planner.ts": "8d7754908a7192457b9c9c81f18299b0fa22265db4cc1290f304703451f646e1",
+      "src/sim/references.ts": "87055ebf41695cf27dc2a7221c685f6ae5880060e0a9fd63f900ed039082b356",
+      "src/sim/worker.ts": "fe272ee0483edf5bf40bbafa93850a5ccd8431e8b6bfc7233b4dc31be486394a",
+      "tests/cases.mjs": "1902487132bc46cb7e3300426512f4cfa1233a84586b048cab5c5d48a8c23ede",
+      "tests/metrics.mjs": "ff2bd5100ed33d6f22731fcb2cb651d6f5ccca5c20e8136d8c494727a559bf7a",
+      "tests/verify.mjs": "7d1e759e216124963f99d18e58b65d45f24113643c9df17c9d9955b20366694e"
+    }
+  },
+  "engine": {
+    "version": "4.2.0",
+    "wasmSHA256": "669b7978dacb5b958e9dcacf5fd4b89993538122179dec818dbee8afd436f44a",
+    "initSHA256": "1568ac2412e411a05a0f769dccefd7dead4bfaf50346bd04d654965a9d4daa14"
+  },
+  "runtime": {
+    "node": "v26.15.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "flips": {
+    "runs": 24,
+    "passed": 24,
+    "matchingVerdicts": 24,
+    "matchingRows": 24,
+    "matchingFields": 1008,
+    "totalFields": 1008,
+    "maxAbsoluteDifference": {},
+    "publishedSHA256": "275b93f84bf81972a8341e147249df12373d1ef4f42abc5a393058a9c3fc6818",
+    "computedSHA256": "275b93f84bf81972a8341e147249df12373d1ef4f42abc5a393058a9c3fc6818"
+  },
+  "extended": {
+    "runs": 24,
+    "passed": 24,
+    "matchingVerdicts": 24,
+    "matchingRows": 24,
+    "matchingFields": 1008,
+    "totalFields": 1008,
+    "maxAbsoluteDifference": {},
+    "publishedSHA256": "871fbb3dfcf36beba4895db80957e4f1fcaaae64ec65934eba381c79fa74f271",
+    "computedSHA256": "871fbb3dfcf36beba4895db80957e4f1fcaaae64ec65934eba381c79fa74f271"
+  },
+  "samples": 324048,
+  "channels": 279,
+  "values": 90409392,
+  "auditPasses": 48,
+  "extendedCheck": {
+    "matchingPrefixes": 24,
+    "stableRuns": 24,
+    "samples": 132024,
+    "minFootContacts": 8,
+    "maxPitchErrorDeg": 1.0230823071860868,
+    "maxForwardMps": 0.024491818621754646,
+    "maxVerticalMps": 0.0009485750924795866
+  }
+}
