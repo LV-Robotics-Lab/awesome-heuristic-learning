@@ -306,11 +306,13 @@
     "links": {
       "Code": "https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/freeze/nominal/policy.py",
       "Method": "https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/REPORT.md",
-      "Run": "https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/experiments/final/run.json"
+      "Run": "https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/experiments/final/run.json",
+      "V201": "https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/experiments/201/policy.py",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/sharpa"
     },
     "detail": [
-      "After 500 development episodes the author froze candidate V479. Its recorded run reaches 20.037 cm of lift in 108 decisions. The record is marked for review and covers a single fixed scene.",
-      "开发阶段共试了 500 局，最后冻结候选 V479。记录中，第 108 次决策后抬升达到 20.037 厘米。该局仍标为待复核，只覆盖固定场景。"
+      "After 500 development episodes the author froze V479. It reaches 20 cm in 108 commands. The earlier V201 loses support for one millisecond. Both runs use one fixed scene and remain under review.",
+      "作者经过 500 局开发后冻结了 V479。它发出 108 条指令后达到 20 厘米。旧版 V201 有 1 毫秒失去支撑。两次都在同一个固定场景下运行，结果仍待复核。"
     ],
     "scope": {
       "kind": "loop",

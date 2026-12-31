@@ -451,6 +451,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('A separate step comparison covered 128,536 MuJoCo steps on 32 starts. Moving the object by hand changes the experiment.',
       '另选 32 个起点，对照 Python 核对了 128,536 个 MuJoCo 物理步。手动移动物体后属于自定义试验。'),
     'copula/README.md','copula/chrome.json');
+  if(id==='sharpa-lift')return row('Sharpa Wave 01 · MuJoCo 3.6',
+    t('Chrome and Python issued the same 220 commands across two fixed-scene lifts. V479 reached 200.37 mm at 1,080 ms. The hand supported the cube on all 457 samples after liftoff.',
+      '在同一固定场景，两次举升合计 220 条指令，Chrome 和原生 Python 逐项相同。V479 在 1,080 毫秒抬升至 200.37 毫米，离桌后的 457 次采样均有手指承托。'),
+    t('V201 also triggered review. At 685 ms it had lost contact just 0.184 mm off the table. Press +1 ms to see the fingers touch the cube again. Neither trial tests a different starting position.',
+      'V201 也触发复核，但在第 685 毫秒，刚离桌 0.184 毫米就失去接触。点「+1 ms」可看手指重新接触方块。两次实验都没有改变方块起点。'),
+    'sharpa/README.md','sharpa/comparison.json');
   if(id==='agendex'&&(task==='belt'||task==='bowl'))return row('AgenDexGrasp · candidate4',
     t('Chrome and native Python passed two conveyor and two bowl trials. On identical inputs, all 219 readiness decisions and 1,924 control call paths matched. Joint targets differed by at most 2.45 × 10⁻⁹ rad.',
       '传送带与碗内各两局，Chrome 和原生 Python 均通过。输入相同时，原策略的 219 次就绪判定和 1,924 次控制调用路径逐项一致。关节目标误差不超过 2.45 × 10⁻⁹ 弧度。'),

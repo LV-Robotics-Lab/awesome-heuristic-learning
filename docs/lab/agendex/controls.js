@@ -5,8 +5,9 @@ export function graspOptions(search){
 }
 
 export function graspPicker(options,t){
-  const settings=[['static',t('Table','桌面')],['belt',t('Conveyor','传送带')],['bowl',t('Bowl','碗内')]];
-  return '<select class="ag-scene sport-picker" aria-label="'+t('Mug support','杯子所在场景')+'">'+
+  const settings=[['static',t('Mug · table','杯子 · 桌面')],['belt',t('Mug · belt','杯子 · 传送带')],
+    ['bowl',t('Mug · bowl','杯子 · 碗内')],['wave',t('Cube · hand','方块 · 灵巧手')]];
+  return '<select class="ag-scene sport-picker" aria-label="'+t('Grasping task','抓取任务')+'">'+
     settings.map(([key,name])=>'<option value="'+key+'"'+(options.graspScene===key?' selected':'')+'>'+name+'</option>').join('')+
     '</select>';
 }

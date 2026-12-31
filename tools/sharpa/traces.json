@@ -1,0 +1,97 @@
+{
+  "201": {
+    "commands": 112,
+    "visits": 8370,
+    "first": {
+      "line": 0,
+      "value": "17 · x 0  y -1  z 225  open 0.18",
+      "owner": "tick › Policy.act",
+      "calls": null
+    },
+    "last": {
+      "line": 20,
+      "value": "review",
+      "owner": "tick › Lift.step",
+      "calls": null
+    },
+    "counts": {
+      "tick › Policy.act › round": 112,
+      "tick › Policy.act › np.zeros": 112,
+      "tick › Policy.act › smooth": 224,
+      "tick › Policy.act › smooth › max": 224,
+      "tick › Policy.act › smooth › min": 224,
+      "tick › Policy.act › np.array": 224,
+      "tick › Policy.act › pulse": 112,
+      "tick › Policy.act › pulse › min": 112,
+      "tick › Policy.act › pulse › max": 112,
+      "tick › Policy.act › max": 224,
+      "tick › Policy.act › min": 112,
+      "tick › Lift.step › apply": 112,
+      "tick › Lift.step › apply › validate": 112,
+      "tick › Lift.step › drive_wrist": 1115,
+      "tick › Lift.step › mj_step": 1115,
+      "tick › Lift.step › mj_forward": 1115,
+      "tick › Lift.step › measure": 1115
+    },
+    "steps": 1115,
+    "missing": 1,
+    "solver": "fused",
+    "checkpoint": {
+      "ms": 685,
+      "table": false,
+      "contacts": 0,
+      "lift_mm": 0.18378129164667995,
+      "force": 0
+    },
+    "nextContacts": 1
+  },
+  "479": {
+    "commands": 108,
+    "visits": 7884,
+    "first": {
+      "line": 0,
+      "value": "0.000000",
+      "owner": "tick › Policy.act",
+      "calls": [
+        {
+          "path": "tick › Policy.act › round",
+          "n": 1
+        }
+      ]
+    },
+    "last": {
+      "line": 18,
+      "value": "review",
+      "owner": "tick › Lift.step",
+      "calls": null
+    },
+    "counts": {
+      "tick › Policy.act › round": 108,
+      "tick › Policy.act › np.zeros": 108,
+      "tick › Policy.act › min": 216,
+      "tick › Policy.act › max": 216,
+      "tick › Policy.act › np.array": 108,
+      "tick › Policy.act › smooth": 216,
+      "tick › Policy.act › smooth › min": 216,
+      "tick › Policy.act › smooth › max": 216,
+      "tick › Lift.step › apply": 108,
+      "tick › Lift.step › apply › validate": 108,
+      "tick › Lift.step › drive_wrist": 1080,
+      "tick › Lift.step › mj_step": 1080,
+      "tick › Lift.step › mj_forward": 1080,
+      "tick › Lift.step › measure": 1080
+    },
+    "steps": 1080,
+    "missing": 0,
+    "solver": "fused",
+    "checkpoint": {
+      "ms": 624,
+      "table": false,
+      "contacts": 3,
+      "lift_mm": 0.04618993318135714,
+      "force": 1.3086175003104086
+    },
+    "nextContacts": 3
+  },
+  "chrome": "159.0.8154.113"
+}

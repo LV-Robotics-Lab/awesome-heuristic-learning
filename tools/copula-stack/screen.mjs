@@ -87,7 +87,7 @@ async function projected(points){
   if(await attr('.stack-bench .viewport','data-camera')!=='top')await loc('.stack-view').selectOption('top');
   assert.equal(await attr('.stack-bench .viewport','data-camera'),'top');
   return page.evaluate(async list=>{
-    const T=await import('/lab/copula/stack/r174/three.module.min.js');
+    const T=await import(new URL('lab/copula/stack/r174/three.module.min.js',location.href).href);
     const {x,y,width:w,height:h}=document.querySelector('.stack-scene').getBoundingClientRect();
     const cam=new T.PerspectiveCamera(31,w/h,.005,12);
     const target=new T.Vector3(0,.048,0),offset=new T.Vector3(0,-.001,1.52);

@@ -1,0 +1,300 @@
+{
+  "python": "3.12.15",
+  "numpy": "1.26.4",
+  "mujoco": "3.6.0",
+  "479": {
+    "status": "review",
+    "author": {
+      "steps": 1080,
+      "first_contact": 594,
+      "last_table": 623,
+      "lift_mm": 200.3714689016144,
+      "prior_mm": 199.87156653295355,
+      "min_support_n": 0.9285211380192292,
+      "passes": [
+        1080
+      ],
+      "unsupported_ms": [],
+      "terminal": [
+        18,
+        20,
+        52
+      ]
+    },
+    "native": {
+      "steps": 1080,
+      "first_contact": 594,
+      "last_table": 623,
+      "lift_mm": 200.37146890161702,
+      "prior_mm": 199.87156653295617,
+      "min_support_n": 0.9285211380192302,
+      "passes": [
+        1080
+      ],
+      "unsupported_ms": [],
+      "terminal": [
+        18,
+        20,
+        52
+      ]
+    },
+    "delta": {
+      "qpos": 5.564450586480857e-13,
+      "qvel": 4.85204876196054e-10,
+      "ctrl": 0.0,
+      "qfrc_applied": 4.555467114641942e-11,
+      "wrist_pose": 1.3552527156068805e-20,
+      "wrist_twist": 2.7755575615628914e-17,
+      "metrics": 1.3534695586514545e-10,
+      "contacts": 1.909905965544312e-10,
+      "offsets": 0.0,
+      "commands": 0.0
+    },
+    "chrome": {
+      "source": "browser",
+      "metrics": {
+        "steps": 1080,
+        "first_contact": 594,
+        "last_table": 623,
+        "lift_mm": 200.37146890161702,
+        "prior_mm": 199.87156653295617,
+        "min_support_n": 0.928521138019228,
+        "passes": [
+          1080
+        ],
+        "unsupported_ms": [],
+        "terminal": [
+          18,
+          20,
+          52
+        ]
+      },
+      "max_delta": {
+        "qpos": 2.6617163334519134e-16,
+        "qvel": 6.864647739135421e-14,
+        "ctrl": 0.0,
+        "qfrc_applied": 1.5415793641615494e-13,
+        "wrist_pose": 0.0,
+        "wrist_twist": 0.0,
+        "metrics": 1.56097357262297e-13,
+        "contacts": 2.2678525724018073e-12,
+        "offsets": 0.0,
+        "commands": 0.0
+      }
+    },
+    "fused": {
+      "source": "fixed actions",
+      "metrics": {
+        "steps": 1080,
+        "first_contact": 594,
+        "last_table": 623,
+        "lift_mm": 200.37146890161702,
+        "prior_mm": 199.87156653295617,
+        "min_support_n": 0.928521138019228,
+        "passes": [
+          1080
+        ],
+        "unsupported_ms": [],
+        "terminal": [
+          18,
+          20,
+          52
+        ]
+      },
+      "max_delta": {
+        "qpos": 2.6617163334519134e-16,
+        "qvel": 6.864647739135421e-14,
+        "ctrl": 0.0,
+        "qfrc_applied": 1.5415793641615494e-13,
+        "wrist_pose": 0.0,
+        "wrist_twist": 0.0,
+        "metrics": 1.56097357262297e-13,
+        "contacts": 2.2678525724018073e-12,
+        "offsets": 0.0,
+        "commands": 0.0
+      }
+    },
+    "scalar": {
+      "source": "fixed actions",
+      "metrics": {
+        "steps": 1080,
+        "first_contact": 594,
+        "last_table": 623,
+        "lift_mm": 200.37146890161702,
+        "prior_mm": 199.87156653295617,
+        "min_support_n": 0.928521138019228,
+        "passes": [
+          1080
+        ],
+        "unsupported_ms": [],
+        "terminal": [
+          18,
+          20,
+          52
+        ]
+      },
+      "max_delta": {
+        "qpos": 2.6617163334519134e-16,
+        "qvel": 6.864647739135421e-14,
+        "ctrl": 0.0,
+        "qfrc_applied": 1.5415793641615494e-13,
+        "wrist_pose": 0.0,
+        "wrist_twist": 0.0,
+        "metrics": 1.56097357262297e-13,
+        "contacts": 2.2678525724018073e-12,
+        "offsets": 0.0,
+        "commands": 0.0
+      }
+    }
+  },
+  "201": {
+    "status": "review",
+    "author": {
+      "steps": 1115,
+      "first_contact": 679,
+      "last_table": 683,
+      "lift_mm": 200.30878159949924,
+      "prior_mm": 199.83263384480455,
+      "min_support_n": 0.0,
+      "passes": [
+        1115
+      ],
+      "unsupported_ms": [
+        685
+      ],
+      "terminal": [
+        20,
+        52
+      ]
+    },
+    "native": {
+      "steps": 1115,
+      "first_contact": 679,
+      "last_table": 683,
+      "lift_mm": 200.30878159951158,
+      "prior_mm": 199.8326338448167,
+      "min_support_n": 0.0,
+      "passes": [
+        1115
+      ],
+      "unsupported_ms": [
+        685
+      ],
+      "terminal": [
+        20,
+        52
+      ]
+    },
+    "delta": {
+      "qpos": 2.6209312498082227e-12,
+      "qvel": 4.85204876196054e-10,
+      "ctrl": 0.0,
+      "qfrc_applied": 9.674504253265326e-12,
+      "wrist_pose": 6.352747104407253e-22,
+      "wrist_twist": 2.7755575615628914e-17,
+      "metrics": 2.375877272697835e-11,
+      "contacts": 1.909905965544312e-10,
+      "offsets": 0.0,
+      "commands": 0.0
+    },
+    "chrome": {
+      "source": "browser",
+      "metrics": {
+        "steps": 1115,
+        "first_contact": 679,
+        "last_table": 683,
+        "lift_mm": 200.30878159951214,
+        "prior_mm": 199.83263384481728,
+        "min_support_n": 0.0,
+        "passes": [
+          1115
+        ],
+        "unsupported_ms": [
+          685
+        ],
+        "terminal": [
+          20,
+          52
+        ]
+      },
+      "max_delta": {
+        "qpos": 1.042351968627564e-14,
+        "qvel": 3.090860900556436e-12,
+        "ctrl": 0.0,
+        "qfrc_applied": 6.501466032204917e-13,
+        "wrist_pose": 0.0,
+        "wrist_twist": 0.0,
+        "metrics": 5.9612315084223155e-12,
+        "contacts": 5.9612315084223155e-12,
+        "offsets": 0.0,
+        "commands": 0.0
+      }
+    },
+    "fused": {
+      "source": "fixed actions",
+      "metrics": {
+        "steps": 1115,
+        "first_contact": 679,
+        "last_table": 683,
+        "lift_mm": 200.30878159951214,
+        "prior_mm": 199.83263384481728,
+        "min_support_n": 0.0,
+        "passes": [
+          1115
+        ],
+        "unsupported_ms": [
+          685
+        ],
+        "terminal": [
+          20,
+          52
+        ]
+      },
+      "max_delta": {
+        "qpos": 1.042351968627564e-14,
+        "qvel": 3.090860900556436e-12,
+        "ctrl": 0.0,
+        "qfrc_applied": 6.501466032204917e-13,
+        "wrist_pose": 0.0,
+        "wrist_twist": 0.0,
+        "metrics": 5.9612315084223155e-12,
+        "contacts": 5.9612315084223155e-12,
+        "offsets": 0.0,
+        "commands": 0.0
+      }
+    },
+    "scalar": {
+      "source": "fixed actions",
+      "metrics": {
+        "steps": 1115,
+        "first_contact": 679,
+        "last_table": 683,
+        "lift_mm": 200.30878159951214,
+        "prior_mm": 199.83263384481728,
+        "min_support_n": 0.0,
+        "passes": [
+          1115
+        ],
+        "unsupported_ms": [
+          685
+        ],
+        "terminal": [
+          20,
+          52
+        ]
+      },
+      "max_delta": {
+        "qpos": 1.042351968627564e-14,
+        "qvel": 3.090860900556436e-12,
+        "ctrl": 0.0,
+        "qfrc_applied": 6.501466032204917e-13,
+        "wrist_pose": 0.0,
+        "wrist_twist": 0.0,
+        "metrics": 5.9612315084223155e-12,
+        "contacts": 5.9612315084223155e-12,
+        "offsets": 0.0,
+        "commands": 0.0
+      }
+    }
+  }
+}

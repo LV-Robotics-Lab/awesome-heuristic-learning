@@ -1,0 +1,89 @@
+"""Pause inside the unmodified expressions in the two pinned Policy.act methods."""
+import ast
+import json
+import copy
+import numpy as np
+
+_wave_events = []
+_wave_stack = []
+
+
+def _wave_call(name, function, *args, **kwargs):
+    _wave_stack.append(name)
+    _wave_events.append(' › '.join(_wave_stack))
+    try:
+        return function(*args, **kwargs)
+    finally:
+        _wave_stack.pop()
+
+
+class WaveCalls(ast.NodeTransformer):
+    def visit_Call(self, node):
+        name = ast.unparse(node.func)
+        self.generic_visit(node)
+        return ast.copy_location(ast.Call(ast.Name('_wave_call', ast.Load()),
+                                 [ast.Constant(name), node.func, *node.args], node.keywords), node)
+
+
+def _wave_read(index, value, u):
+    calls = _wave_events.copy()
+    _wave_events.clear()
+    if isinstance(value, np.ndarray):
+        result = value.tolist()
+    elif isinstance(value, dict):
+        result = {k:float(v) for k,v in value.items()}
+    else:
+        result = float(value)
+    return json.dumps([index, result, calls, u.tolist() if u is not None else None],allow_nan=False)
+
+
+def _wave_build(src):
+    tree = ast.parse(src)
+    policy, = [f for f in tree.body if isinstance(f, ast.ClassDef) and f.name == 'Policy']
+    act, = [f for f in policy.body if isinstance(f, ast.FunctionDef) and f.name == 'act']
+    # Collect original line numbers before any instrumentation.
+    spans = [n.lineno for n in act.body]
+    WaveCalls().visit(tree)
+    body = []
+    have_u = False
+    for i,n in enumerate(act.body):
+        ending = isinstance(n, ast.Return)
+        if ending:
+            body.append(ast.Assign([ast.Name('_out', ast.Store())], n.value))
+            value = ast.Name('_out', ast.Load())
+        else:
+            if isinstance(n,ast.Assign):
+                lhs = n.targets[-1]
+            elif isinstance(n,ast.AugAssign):
+                lhs = n.target
+            else:
+                raise ValueError('Unknown policy statement')
+            have_u |= isinstance(lhs,ast.Name) and lhs.id == 'u'
+            body.append(n)
+            value = copy.deepcopy(lhs)
+            value.ctx = ast.Load()
+        current = ast.Name('u', ast.Load()) if have_u else ast.Constant(None)
+        event = ast.Call(ast.Name('_wave_read',ast.Load()), [ast.Constant(i),value,current], [])
+        body.append(ast.Expr(ast.Yield(event)))
+        if ending:
+            body.append(ast.Return(ast.Name('_out',ast.Load())))
+    act.body = body
+    scope = {'_wave_read':_wave_read, '_wave_call':_wave_call}
+    exec(compile(ast.fix_missing_locations(tree), 'policy.py','exec'),scope)
+    return scope['Policy'](), json.dumps([spans,scope['P']])
+
+
+_wave_policy, _wave_listing = _wave_build(_wave_source)
+
+
+def _wave_begin(t):
+    global _wave_tick
+    _wave_events.clear()
+    _wave_tick = _wave_policy.act({'time':float(t)})
+
+
+def _wave_next():
+    try:
+        return next(_wave_tick)
+    except StopIteration as end:
+        return json.dumps(end.value.tolist(), allow_nan=False)
