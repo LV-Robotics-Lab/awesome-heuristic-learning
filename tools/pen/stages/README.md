@@ -46,6 +46,27 @@ Only 35 releases triggered Gerald’s pause. On those starts, 34 passed with the
 
 With the thicker pen, Josephi gained 15 cases and lost two against the original Weng program. The [author’s run](https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/results/public_17.6mm.csv) passed 125. On [845346](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=catch995-wide&seed=845346#pen), both local implementations kept the pen for the entire minute and completed 30.58 effective turns. The archived result counts 27.30 turns and a failed attempt.
 
+### Fresh drops
+
+The [full run](all/trials.csv) includes the public drops and the sets below. [Counts by condition](all/summary.json) keep the author's records separate from our two runs. Each comparison uses the same initial pose in both columns. A win means only the second program passed, a loss means only the first passed.
+
+| Set | First vs second | Trials | Chrome, first | Chrome, second | Wins | Losses | Python, second |
+|---|---|---:|---:|---:|---:|---:|---:|
+| New, 16 mm | Weng vs Josephi | 1,024 | 900 | 1,013 | 123 | 10 | 1,011 |
+| New, 17.6 mm | Weng vs Josephi | 1,024 | 863 | 1,008 | 158 | 13 | 1,010 |
+| Wider, 16 mm | Weng vs Josephi | 512 | 350 | 459 | 125 | 16 | 459 |
+| Validation, 16 mm | No wait vs Gerald | 1,024 | 859 | 984 | 131 | 6 | 984 |
+
+The first program had the same verdicts in both runtimes. On the fresh 17.6 mm releases, Weng’s separate thick-pen program passed 894 in each. Josephi’s archived 995 B counts are 1,011, 1,012 and 460 in the first three rows. Even when a total matches, the passing seeds can differ. For example, the native 16 mm run differs from the archive on eight releases.
+
+The wait triggers on 221 of the 1,024 validation drops. These account for the entire effect. With the 620 ms wait the hand passed 206 of those 221, compared with 81 when the same loop started immediately. Try [1845233](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=settle&seed=1845233#pen), where waiting helps, and [1845374](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=settle&seed=1845374#pen), where it hurts.
+
+### What caused the six disagreements?
+
+Chrome and native Python agreed on 9,082 of 9,088 verdicts. The remaining six all used the 995 B program. The same angle column was selected. Each pair of command sequences differed by at most 1.12 × 10⁻¹⁶ rad in an opening pose. A fingertip can meet the pen differently after many contact steps.
+
+We [exchanged the two command sequences](all/swap.csv) **before the first physics step**, retaining each simulator’s original release and evaluator. On all six seeds, each simulator now reproduced the other’s verdict and turn count to nine decimal places. For example, on [2000001](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=catch995-wide&seed=2000001#pen), the Python targets yielded 30.584 turns in both engines and the browser targets yielded 0.611 in both. This isolates the command calculation in these runs. It cannot explain a discrepancy with an upstream archive that provides only final scores. The gallery always evaluates the live program. The exchange runs only in the test below.
+
 ## Reproduce
 
 Use Python 3.12, a recent Chrome and Node 22 or later. From the repository root start `node tools/preview.mjs 4292`. In another shell run the following. The input collector verifies hashes and obtains the actual scene from Git LFS. Inspect the pinned upstream Python programs before executing them. The local preview can use cached sources under the ignored `docs/media/sources` directory or retrieve pinned files on demand.
@@ -74,3 +95,5 @@ python "$T/compare.py" josephi . public --groups public
 ~~~
 
 `--starts` regenerates the tracked input file. Its uncompressed SHA-256 must match `861053d1dcd3dc181d17e339b23c0a8ba2a58caf4606a7c54a65b9c3877a1e7b`. To use the published release values directly, omit that command. For all sets, rerun both native commands without `--batches public` and the browser command without `PEN_BATCHES=public`. Both resume from complete rows. Run `python "$T/compare.py" josephi . all`. The join requires one record for every combination and checks the hashes of the targets in both environments against their own input-matched runs. The diameter and seed are part of the join key.
+
+For the six disputed cases, keep `jsdump.gz` and `all/trials.csv` from the full run. To repeat the exchange, run `python "$T/swap.py" unitree josephi jsdump.gz all "$url"`. In `swap.csv` the first name in each column identifies the physics engine and the second identifies the source of the commands.

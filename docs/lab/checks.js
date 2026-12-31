@@ -632,15 +632,15 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
   if(id==='pen'&&grip?.startsWith('catch995'))return row(t('Josephi · 995 B · Two opening poses','Josephi · 995 B · 两个起手手势'),
     t('On 128 public drops, Chrome and native Python both passed 128 at 16 mm and 126 at 17.6 mm. The published thick-pen log has 125. On seed 845346 the local runs kept the pen for 60 s.',
       '公开 128 个开局中，Chrome 和原生 Python 的 16 毫米笔均通过 128 局，17.6 毫米笔均通过 126 局。作者粗笔记录为 125 局。差异出在 845346，本地两端都坚持了 60 秒。'),
-    t('The author reports 1,011/1,024 and 1,012/1,024 on fresh drops at those diameters. The wider start range changes the drop distribution at 16 mm. It uses a separate set of 512 seeds.',
-      '同样两种直径，作者在新开局分别报告 1,011/1,024 和 1,012/1,024。扩大散布时笔径仍为 16 毫米，另用 512 个种子。'),
-    'pen/stages/README.md','pen/stages/public/trials.csv');
+    t('On 1,024 fresh drops per diameter Chrome passed 1,013 and 1,008. Python passed 1,011 and 1,010. Swapping targets reversed all six disagreements. With a wider release range both passed 459 of 512.',
+      '两种直径各测 1,024 个新开局，Chrome 分别通过 1,013 和 1,008 局，Python 为 1,011 和 1,010 局。互换关节指令后，6 局分歧全部反转。扩大散布时两端都通过 459/512 局。'),
+    'pen/stages/README.md','pen/stages/all/trials.csv');
   if(id==='pen'&&grip?.startsWith('settle'))return row(t('Gerald · 355 B · 620 ms hold','Gerald · 355 B · 等待 620 毫秒'),
     t('The author reports 3,890/4,096 with this grip and 3,585 with the original 365 B grip. Those two programs differ in timing and joint targets.',
       '作者在 4,096 个开局中记录到这一版通过 3,890 局，365 字节原版通过 3,585 局。两者的节奏和关节目标都不同。'),
-    t('On the 128 public drops, both Chrome and native Python passed 126 with the wait and 110 without it. Only 35 starts triggered the hold. It rescued 16 of those drops and lost none.',
-      '公开 128 个开局中，Chrome 和原生 Python 均在保留等待时通过 126 局，去掉等待后通过 110 局。只有 35 局触发等待，其中 16 局由失败变成功，没有一局由成功变失败。'),
-    'pen/stages/README.md','pen/stages/public/trials.csv');
+    t('On 1,024 independent drops, the same loop passed 984 with the wait and 859 without. Only 221 starts triggered the wait. It saved 131 and lost six. Try 1845233 and 1845374. Chrome and native Python agreed throughout.',
+      '独立的 1,024 个开局中，同一套循环保留等待通过 984 局，去掉等待通过 859 局。只有 221 局触发等待，救回 131 局，另丢 6 局。试试 1845233 和 1845374。Chrome 和原生 Python 逐局一致。'),
+    'pen/stages/README.md','pen/stages/all/trials.csv');
   if(id==='pen'&&grip?.startsWith('rehearse'))return row(t('PenRehearsal · 16 mm · 384 paired releases','试算选招 · 16 毫米 · 384 组配对开局'),
     t('With the same noisy reading, the 365 B loop passed 111/128 public releases and 222/256 additional releases. The planner passed 114 and 241. Chrome and native Python agreed on all 768 outcomes and all 5,065 short-test decisions.',
       '同一个带噪观测下，365 字节程序在公开组通过 111/128，在追加组通过 222/256。试算版分别通过 114 和 241 局。Chrome 与原生 Python 的 768 个正式判定和 5,065 次短试算判定全部一致。'),
