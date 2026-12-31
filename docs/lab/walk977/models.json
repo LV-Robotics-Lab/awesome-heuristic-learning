@@ -1,0 +1,93 @@
+{
+  "go2": {
+    "folder": "unitree_go2",
+    "nv": 18,
+    "nbody": 14,
+    "model": [
+      14100,
+      "306bfd5befe07b772bb0e8bfb1613d3da56c00e64f9f11e9104fa58477682332"
+    ],
+    "visual": [
+      1968334,
+      "9007b7ed523628dff6a0084857ca2ffc97b32dc725cb162289658d7c15b62ea0"
+    ]
+  },
+  "spot": {
+    "folder": "boston_dynamics_spot",
+    "nv": 18,
+    "nbody": 14,
+    "model": [
+      98950,
+      "7bde32f8048e3b6c420e6216482e6382198d6b8ed400c57d65d649b76d12e7e0"
+    ],
+    "visual": [
+      3458633,
+      "4be1fa1e9f1748cdf32d683dd801a505cb598a8637912fd3376c54ea26d1ffac"
+    ]
+  },
+  "anymal": {
+    "folder": "anybotics_anymal_c",
+    "nv": 18,
+    "nbody": 14,
+    "model": [
+      22557,
+      "fd9febd468347d84d19e5fa3e7bdf2a289ce6029583781814769d1fad27ccb22"
+    ],
+    "visual": [
+      609007,
+      "3550f16e4f9bd92861731d3027beac1e1ab2d5128fe5aa782a10f65400ae5b38"
+    ]
+  },
+  "g1": {
+    "folder": "unitree_g1",
+    "nv": 35,
+    "nbody": 31,
+    "model": [
+      10983225,
+      "2db34f26896821c71b8f9a596aaf81046181cf8b71553fd51fef5e22b48abd47"
+    ],
+    "visual": [
+      3303503,
+      "fe5958ecde8828345b47a7ea9a30ed9b03d67c9d72691bbfc3f3a7154fd4870b"
+    ]
+  },
+  "h1": {
+    "folder": "unitree_h1",
+    "nv": 25,
+    "nbody": 21,
+    "model": [
+      17680,
+      "080c3f26ffed1e202e14855085a120988d5c41752ef627155efb1d6e2e3bec8c"
+    ],
+    "visual": [
+      2399679,
+      "b06d43c5bbb0fda8a45b2de8d74926780ccf423c85c506fdb055dfc38fa51399"
+    ]
+  },
+  "a1": {
+    "folder": "unitree_a1",
+    "nv": 18,
+    "nbody": 14,
+    "model": [
+      11579,
+      "038d5d9fd748cc78157f26203b89af91e264a28b71298c6d025d7ba62d5eb160"
+    ],
+    "visual": [
+      2118723,
+      "c9ba7bf957eed87ab31502dccc1e0d5d58ac5f15e983f3551bb5b268d2a5dd77"
+    ]
+  },
+  "go1": {
+    "folder": "unitree_go1",
+    "nv": 18,
+    "nbody": 14,
+    "model": [
+      12818,
+      "f30c6c6b5550bae77e040c3e1536d7021a1d6d6c3d10b1c74e06581e5ea50dfc"
+    ],
+    "visual": [
+      1714569,
+      "8f7d4becf8b75111ab5d70a2ba65de93892d8ec76c2257881c000fbbc482aeac"
+    ]
+  }
+}

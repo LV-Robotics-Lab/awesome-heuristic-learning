@@ -11,7 +11,13 @@ export async function start(mj,options,signal,t){
     physics(mj,import.meta.url,options.layout,hash,signal),controller(options.revision,signal)
   ]);
   if(sim.meta.task!==options.task||sim.model.opt.timestep!==.002)throw Error('Trial mismatch');
-  const scene=new Scene(sim,code),eye=camera(sim),d=sim.data;
+  return driveArm(sim,code,new Scene(sim,code),t);
+}
+
+// The goal-photo and rail challenges retain all camera, disturbance and
+// actuator semantics. Only their controller and terminal placement test vary.
+export function driveArm(sim,code,scene,t){
+  const eye=camera(sim),d=sim.data;
   let frame,fresh,at,which,stage,visits,line;
   function reset(){
     scene.reset();
@@ -33,6 +39,14 @@ export async function start(mj,options,signal,t){
         const result=invoke('Scene.score',()=>scene.finish());
         yield event('score',result.success?'True':'False');
         return true;
+      }
+      if(kind==='monitor'){
+        yield event('monitor','JEPA'[value[0]]+' → '+(value[1]+1)+'   '+value[2].toFixed(5)+' / '+value[3].toFixed(5));
+        continue;
+      }
+      if(kind==='slot'){
+        yield event('slot','JEPA'[value[0]]+' → '+(value[1]+1));
+        continue;
       }
       if(kind==='request'){
         yield event('request','L'+n+' · '+names[value]);

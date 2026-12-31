@@ -1,15 +1,14 @@
 import {menus,inset} from '../jepa2265/controls.js';
 import {sourceTrace} from '../jepa2265/trace.js';
-import {historyFor,layouts,filename} from './settings.js';
-import {first,miss} from './seeds.js';
+import {historyFor,layouts,filename,typical,validRevision} from './settings.js';
+import {first,miss,pairs,latest,markerMiss} from './seeds.js';
 import {files} from './sources.js';
 export {settings} from './settings.js';
 
 // Retain only completed summary numbers during a visit. This goes to the
 // inspection dialog, never to the worker, policy, camera or judge.
 const comparisons=new Map();
-function compareCompleted({task,shift,layout,revision},result){
-  if(!historyFor(task))return [];
+function compareCompleted({task,shift,layout,revision,cue},result){
   const key=[task,shift,layout,result.camera_backend].join('/');
   let group=comparisons.get(key);
   if(!group){
@@ -18,8 +17,11 @@ function compareCompleted({task,shift,layout,revision},result){
     comparisons.set(key,group);
   }
   const {ok,views,moves,seconds}=result;
-  group.set(revision,{ok,views,moves,seconds});
-  return ['once','rescan','release'].filter(name=>group.has(name)).map(name=>[name,group.get(name)]);
+  const condition=task==='earbuds'?cue:'';
+  group.set(revision+condition,{revision,condition,ok,views,moves,seconds});
+  const ids=['once','rescan','release','next','frontier'];
+  return [...group.values()].sort((a,b)=>ids.indexOf(a.revision)-ids.indexOf(b.revision)||
+    a.condition.localeCompare(b.condition));
 }
 
 function inspect({panel,t,options},change){
@@ -108,16 +110,30 @@ function inspect({panel,t,options},change){
     add(info,'p',filename(revision)+' · '+(shift?t('shifted','偏移'):t('standard','标准'))+
       ' · '+(p.camera||'—')+' · '+t('RGB views ','图像 ')+p.captures.length+' · '+t('moves ','动作 ')+p.actions.length);
     if(task==='shoves'&&!shift&&layout===miss)add(info,'p',t(
-      'The final program missed in the archive at this seed. This panel shows your fresh run, which can differ.',
-      '发布版在作者归档中失败。面板显示本机重新计算的结果，可能有差异。'));
+      'V1 missed in the archive here. A fresh simulation can differ.',
+      '初版在作者归档中失败。本机重新计算的结果可能有差异。'));
+    if(task==='pens'&&shift&&layout===markerMiss)add(info,'p',t(
+      'Both pens went in on the archived V2 run, but the judge counted only 0.25 s of stability.',
+      '作者归档的第二版两笔都进入杯中，但稳定时长只有 0.25 秒。'));
+    if(task==='earbuds'){
+      const white=options.cue==='white';
+      add(info,'p',white?t('Both speaker disks use their shell color. The dark charging wells stay unchanged.',
+        '两个声孔改成各自外壳的颜色。充电盒里的两个深色槽保持不变。'):
+        t('Both earbuds have a dark 2.1 mm radius speaker disk. Change its color to test the same program on the same start.',
+        '每只耳机带一个半径为 2.1 毫米的深色声孔。切换颜色可以固定程序和开局做对照。'));
+      if(r?.error&&white&&!r.moves&&revision==='next')add(info,'p',t(
+        'V2 searches for a dark spot and samples a band of stem pixels around it. The band is empty, so the mean and the requested angle are undefined. No command reaches the fingers.',
+        '第二版寻找深色声孔，并在附近取一条耳柄像素带。这里取到的集合为空，均值和目标角度都无效，夹爪没收到运动指令。'));
+    }
     if(r){
       add(info,'p',t('Control time ','控制时长 ')+d(r.seconds)+' s + '+t('settling 0.60 s','静置 0.60 秒'));
-      if(historyFor(task)){
-        const names={once:t('Once','单次看'),rescan:t('Rescan','复看'),release:t('Final','发布版')};
+      {
+        const names={once:t('Once','单次看'),rescan:t('Rescan','复看'),release:'V1',next:'V2',frontier:'V3'};
+        const ports=key=>key?' · '+(key==='white'?t('white','白孔'):t('dark','黑孔')):'';
         const group=compareCompleted(options,r);
         add(info,'h4',t('This visit · same seed and renderer','本页对照 · 同种子、同渲染器'));
         table([t('Program','程序'),'RGB',t('Moves','动作'),t('Time','控制')+' s',t('Judge','判定')],
-          group.map(([id,a])=>[names[id],a.views,a.moves,d(a.seconds),a.ok?t('Pass','通过'):t('Miss','未通过')]));
+          group.map(a=>[names[a.revision]+ports(a.condition),a.views,a.moves,d(a.seconds),a.ok?t('Pass','通过'):t('Miss','未通过')]));
         if(group.length<3)add(info,'p',t('Switch programs and finish another trial to compare these local results.',
           '切换程序并完成另一轮，即可在这里对照本机结果。'));
       }
@@ -182,10 +198,15 @@ export function controls(ctx){
     const url=new URL(location.href),p=url.searchParams,next={...options,...values};
     if(next.task!==task||next.shift!==shift){
       // Keep paired, explicitly chosen seeds when switching distributions.
-      if(next.task!==task||layout===first[task][shift]||layout===miss)next.layout=first[next.task][next.shift];
-      if(!historyFor(next.task))next.revision='release';
+      if(next.task!==task||layout===first[task][shift]||layout===miss||layout===markerMiss||layout===latest[task][shift])
+        next.layout=typical(next.task,next.shift);
+      else if(task==='earbuds'&&pairs.includes(layout))
+        next.layout=pairs[next.shift*64+pairs.indexOf(layout)%64];
+      if(!validRevision(next.task,revision))next.revision='release';
+      if(next.task!=='earbuds')next.cue='black';
     }
     for(const [k,v] of Object.entries(next))p.set(k,v);
+    if(next.task!=='earbuds')p.delete('cue');
     p.delete('line');
     history.replaceState(null,'',url);reload();
   }
@@ -193,10 +214,11 @@ export function controls(ctx){
   menu('task',t('Experiment','任务'),[
     ['shoves',t('Shoves','推移')],['letters',t('Letters','拼字')],['cube',t('Cube','方块')],
     ['pens',t('Pens','笔入杯')],['earbuds',t('Earbuds','耳机')]],task);
-  const versions=[['release',t('Final','发布版')]];
+  const versions=[['frontier','V3'],['next','V2'],['release','V1']];
   if(historyFor(task))versions.push(['once',t('Once','单次看')],['rescan',t('Rescan','复看')]);
   const policy=menu('revision',t('Program','程序'),versions,revision);
   policy.disabled=versions.length<2;
+  for(const o of policy.options)o.title=filename(o.value)+' · '+files[filename(o.value)].size+' B';
   policy.title=filename(revision)+' · '+files[filename(revision)].size+' B';
   const variant=menu('shift',t('Scene','场景'),[['0',t('Standard','标准')],['1',t('Shifted','偏移')]],shift);
   variant.title=t('Shifted starts vary positions, friction, lighting and camera calibration.',
@@ -215,10 +237,12 @@ export function controls(ctx){
              '后爪扶住底座，上爪转动顶层。'),
       letters:t('The program checks the strokes again after each placement.',
                 '每次放下字母后，程序都会重新观察笔画。'),
-      shoves:t('Try Once, Rescan and Final on one layout. Two 40 ms pushes can displace letters.',
-               '固定布局，对比单次观察、复看和发布版。两次 40 毫秒的推力可能让已放好的字母移位。'),
-      earbuds:t('Look for the dark port that distinguishes the two mirror-image buds.',
-                '观察深色出音孔，它可以帮助区分左右耳。'),
+      shoves:t('Two 40 ms pushes can displace letters. Compare the programs on one start.',
+               '两次 40 毫秒的推力可能让已放好的字母移位。切换程序可对比同一开局。'),
+      earbuds:revision==='frontier'?t('V3 reads the outline and the stem. Turn the speaker ports white and rerun V2 on this pair.',
+                '第三版用外轮廓和耳柄辨认左右耳。把声孔改成白色，在同一开局切回第二版试试。'):
+              t('See how the dark speaker ports guide the gripper. Change the color, then try V3 on the same pair.',
+                '观察深色声孔如何引导夹取。切换声孔颜色，再用第三版尝试同一对耳机。'),
       pens:t('The upper wrist rolls each marker into the same movable cup.',
              '上夹爪滚转，将两支笔分别放入同一个可移动的杯子。')})[task];
   const special=task==='shoves'&&!shift&&layout===miss&&revision==='release';
@@ -237,6 +261,7 @@ export function controls(ctx){
   let last;
   const jump=button('jump',t('First push','首次推移'),()=>{jump.disabled=true;send('checkpoint')});
   jump.hidden=task!=='shoves';
+  const ports=task==='earbuds'?portControl(tools,t,options.cue,change):null;
   const inspectButton=button('inspect',t('Inspect','测量'),()=>{
     if(panel.querySelector('.toggle span')?.textContent===t('Pause','暂停'))panel.querySelector('.toggle').click();
     if(last)data.open(last);
@@ -246,24 +271,74 @@ export function controls(ctx){
   tools.prepend(flag);
   return {
     liveSource:true,
-    mount(){camera.mount();panel.querySelector('.viewport').append(tools)},
+    mount(){
+      camera.mount();
+      const view=panel.querySelector('.viewport');view.append(tools);
+      if(ports)view.append(ports.zoom);
+    },
     hide:camera.hide,
     paint(state){
       const p=last=state.five;
       if(p.result)compareCompleted(options,p.result);
       mark(p.visits,p.focus);
-      if(state.reset||!p.captures.length)camera.clear();
+      if(state.reset||!p.captures.length){camera.clear();ports?.reset()}
+      if(p.pixels&&p.ports)ports?.paint(p.pixels,p.ports);
       if(p.pixels)camera.paint(p.pixels,'RGB '+p.captures.length+' · '+p.captures.at(-1).toFixed(2)+' s');
       if(state.reset||state.checkpoint)jump.disabled=false;
       const pulse=p.pulses.at(-1);
       jump.hidden=!!p.result||task!=='shoves'||!!pulse;
       flag.hidden=!pulse;
+      if(!pulse&&p.result?.error&&task==='earbuds'&&!p.actions.length){
+        flag.hidden=false;
+        flag.textContent=t('No valid grip','抓取坐标无效');
+        flag.classList.add('active','five-miss-reason');
+      }else flag.classList.remove('five-miss-reason');
       if(pulse){
         flag.textContent=(p.force?t('Push ','推 '):t('Pushed ','已推 '))+pulse.name+' · '+pulse.at.toFixed(2)+' s';
         flag.classList.toggle('active',!!p.force);
       }
       inspectButton.textContent=p.result?t('Result','结果'):t('Inspect','测量');
       data.refresh(p);
+    }
+  };
+}
+
+// A display-only crop from the first frame. It holds the two unaltered
+// patches still so a reader can see the 2.1 mm disks even after grasping.
+function portControl(tools,t,cue,change){
+  const pick=document.createElement('select');
+  pick.className='five-cue';
+  pick.setAttribute('aria-label',t('Speaker ports','声孔颜色'));
+  pick.title=t('Only the two speaker disks change color. Restart this layout.','仅切换两个声孔的颜色，重新运行同一开局。');
+  pick.add(new Option(t('Dark ports','黑色声孔'),'black'));
+  pick.add(new Option(t('White ports','白色声孔'),'white'));
+  pick.value=cue;
+  pick.onchange=()=>change({cue:pick.value});
+  tools.append(pick);
+
+  const zoom=document.createElement('figure');
+  zoom.className='five-zoom';zoom.hidden=true;
+  const caption=document.createElement('figcaption');
+  caption.textContent=t('First RGB','首帧局部');
+  const w=56,tiles=[0,1].map(()=>{
+    const el=document.createElement('canvas');el.width=w;el.height=w;
+    zoom.append(el);
+    return el.getContext('2d',{alpha:false});
+  });
+  zoom.append(caption);
+  return {
+    zoom,reset(){zoom.hidden=true},
+    paint(rgb,centers){
+      if(!zoom.hidden)return;
+      for(const [i,[x,y]] of centers.entries()){
+        const tile=tiles[i],image=tile.createImageData(w,w);
+        for(let v=0;v<w;v++)for(let u=0;u<w;u++){
+          const a=3*(1040*(y-w/2+v)+x-w/2+u),b=4*(w*v+u);
+          image.data[b]=rgb[a];image.data[b+1]=rgb[a+1];image.data[b+2]=rgb[a+2];image.data[b+3]=255;
+        }
+        tile.putImageData(image,0,0);
+      }
+      zoom.hidden=false;
     }
   };
 }

@@ -1,6 +1,6 @@
 // Original Python files from Misakago/make-it-miss, Apache-2.0.
 export const revision="9b6485bdd100982ba7b9d05c27e6cce05d2014c9";
-export const bridge="09370f413a99518ddf00bb4d5dbc3fc40ab5f1e4f19c88621d7924d4f6b230fb";
+export const bridge="a0ff46411be126aa07d4db488a6f50c25b1ede163d6b5cfd12fa77908bac4ae5";
 export const files={
   "cube.py": {
     "sha": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
@@ -46,5 +46,17 @@ export const files={
     "sha": "3274dcf28718c57b001d067e3ef17efc30b86b561950b8942ece243da7b38dc2",
     "path": "src/five/live/adapter.py",
     "size": 5740
+  },
+  "next.py": {
+    "sha": "06f36f05640a9026363d557699d5f81c67740dafeefd61c239f620e359804753",
+    "path": "five/next/policy.py",
+    "size": 4405,
+    "commit": "3847407f3a8199e8aa05716479c5d1f77369afb2"
+  },
+  "frontier.py": {
+    "sha": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66",
+    "path": "five/frontier/policy.py",
+    "size": 4740,
+    "commit": "3847407f3a8199e8aa05716479c5d1f77369afb2"
   }
 };

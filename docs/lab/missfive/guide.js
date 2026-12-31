@@ -13,7 +13,31 @@ function explain(s,t){
   if(s==='if not F:')return t('Without a large saturated region the program checks for pale earbuds and dark wells.','没有大块高饱和度区域时，程序查找浅色耳机和深色插槽。');
   if(s.startsWith('dark,white')||s.includes('wells'))return t('Use image brightness and contour area to find the two wells. Their centres define the case axis.','利用图像亮度和轮廓面积寻找两个插槽，槽心连线确定盒子的方向。');
   if(s.startsWith('loose=')||s.includes('not loose'))return t('Look for a bright earbud outside the case. Seated buds are excluded by distance.','寻找盒外的浅色耳机，按距离排除已入盒的耳机。');
-  if(s.startsWith('Y,X=')||s.startsWith('b=min(')||s.includes('b-p')||s.startsWith('s=n.sign'))return t('Locate the acoustic port relative to the bright stem to distinguish left from right.','根据深色出音孔与浅色耳柄的相对位置区分左右耳。');
+  if(s.includes('fillPoly'))return t('Fill the selected silhouette. A light or dark disk inside the outline now contributes the same pixels.',
+    '填满选中的外轮廓。声孔在轮廓内部，无论是白是黑，都会被同样填满。');
+  if(s==='d=(xy(X,Y)-p)/R(a)')return t('Put each filled pixel in a frame centered on the earbud and aligned with its long axis.',
+    '把填充区域中的每个像素移到以耳机为中心、沿长轴对齐的坐标系。');
+  if(s==='if d.imag.mean()<0:'||s==='d=-d')return t('More pixels sit at the wide end. Orient that end toward positive Y.',
+    '较宽的一端像素更多。把这一端转向局部坐标的正 Y 方向。');
+  if(s.startsWith('s=n.sign(d['))return t('Find which side the stem leans toward, using pixels more than 4 mm below the center. Its sign picks the left or right well.',
+    '取中心下方超过 4 毫米的像素，判断耳柄偏向哪一侧。符号决定放进左槽还是右槽。');
+  if(s.startsWith('b=min('))return t('V2 takes the nearest dark contour as the speaker port. With a white disk this can select a distant charging well.',
+    '第二版把离耳机最近的深色轮廓当成声孔。若声孔是白色，可能选中远处的充电槽。');
+  if(s.startsWith('d=d['))return t('Select a narrow strip along the estimated stem. A wrong center can leave the strip empty, so its mean is undefined.',
+    '沿估计的耳柄取一条狭窄的像素带。中心找错时，像素带可能为空，均值无定义。');
+  if(s.startsWith('L=im')||s.includes('L.mean'))return t('Read the dark alignment line below the letters before they cover it.',
+    '在字母挡住基准线前，取下方的暗色线段。');
+  if(s.startsWith('o,t=')||s.startsWith('if len(x)>200'))return t('Start with nominal camera alignment. The image must contain over 200 line pixels spanning more than 540 columns to refine it.',
+    '从标称相机位置开始。线段像素超过 200 个且横跨超过 540 列时才校准。');
+  if(s.startsWith('t=.5*n.angle'))return t('Squaring the offsets makes the two ends of the line agree. Halve the resulting angle to recover the camera tilt.',
+    '偏移量平方后，直线两端指向一致。把所得角度减半就能恢复相机倾角。');
+  if(s==='p=pose(p)'||s.startsWith('a=(a-t'))return t('Remove the offset and yaw measured from the visible line.',
+    '扣除根据基准线测到的偏移和旋转。');
+  if(s.startsWith('choices')||s.startsWith('near=')||s.includes('min(choices'))return t('Rank unoccupied destinations first. Among equal cases, take the shorter transfer and look again after placing the piece.',
+    '优先选目标附近没有其他字母的动作，再比较移动距离。放好一块后重新观察。');
+  if(s.startsWith('peak=')||s.startsWith('band=')||s==='F+=parts(v*band,2400)'||s==='v[band]=0')return t('Touching letters can merge into one contour. Separate the most common hue, keep its large parts and remove that hue before the next pass.',
+    '相邻字母可能粘成一个轮廓。分离当前占比最高的色相，保留大块区域，再删去这个色段并继续。');
+  if(s.startsWith('Y,X=')||s.includes('b-p')||s.startsWith('s=n.sign'))return t('Locate the acoustic port relative to the bright stem to distinguish left from right.','根据深色出音孔与浅色耳柄的相对位置区分左右耳。');
   if(s.startsWith('d=')||s.includes('arcsin'))return t('Project white pixels into the earbud frame. A narrow band along the stem refines the angle.','将白色像素转入耳机坐标系，用耳柄上的窄条像素修正角度。');
   if(s.startsWith('dock(')||s.startsWith('go((x+y)'))return t('Express the waypoint relative to the two wells. The last four moves sweep the hinged lid shut.','以两个插槽为基准计算目标点，最后四步让夹爪推合有铰链的盒盖。');
   if(s.includes('>190'))return t('An elongated contour longer than 190 pixels selects the marker routine.','轮廓长边超过 190 像素时，进入笔入杯分支。');

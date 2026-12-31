@@ -1,7 +1,7 @@
 import {start} from './run.js';
 import {settings} from './trials.js';
 
-function outline({task,revision},t){
+export function outline({task,revision},t){
   const shifts=task==='jepa_perturbation',letters=task==='jepa'||shifts;
   const title={
     jepa:t('Can the wrists identify four letters?','腕部相机能认出四个字母吗？'),

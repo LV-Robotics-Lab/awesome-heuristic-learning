@@ -1,12 +1,12 @@
 // Python's LINE callbacks use file-relative, one-based numbers. A negative
 // number selects the second module. Keep the Original text node copyable.
-function index(text,file,second){
+function index(text,file,second,third){
   const map=new Map();
   let offset=0,sign=1,line=0;
   for(const row of text.split('\n')){
-    if(second&&(row==='# '+file||row==='# '+second)){
+    if(second&&(row==='# '+file||row==='# '+second||third&&row==='# '+third)){
       sign=row==='# '+file?1:-1;
-      line=0;
+      line=third&&row==='# '+third?10000:0;
     }else{
       map.set(sign*(++line),[offset,offset+row.length]);
     }
@@ -15,7 +15,7 @@ function index(text,file,second){
   return map;
 }
 
-export function sourceTrace(panel,t,file,second=''){
+export function sourceTrace(panel,t,file,second='',third=''){
   const raw=panel.querySelector('.compact'),out=panel.querySelector('.watch output');
   const scroller=panel.querySelector('.scrollcode'),marks=globalThis.CSS?.highlights;
   const visited='piper-visits',current='piper-current';
@@ -48,7 +48,7 @@ export function sourceTrace(panel,t,file,second=''){
     }
     if(text!==raw.firstChild){
       text=raw.firstChild;
-      offsets=text?.nodeType===Node.TEXT_NODE?index(text.data,file,second):null;
+      offsets=text?.nodeType===Node.TEXT_NODE?index(text.data,file,second,third):null;
       last=null;
     }
     clear();
@@ -56,7 +56,7 @@ export function sourceTrace(panel,t,file,second=''){
     const span=suspended?.span;
     const cursor=span?n+'-'+span.join('-'):n;
     if(!offsets?.has(n)){last=null;return}
-    const name=(n<0?second:file).split('/').at(-1)+' · L'+Math.abs(n);
+    const name=(n< -10000?third:n<0?second:file).split('/').at(-1)+' · L'+(n< -10000?-n-10000:Math.abs(n));
     out.textContent=name;
     out.title=(suspended!=null?t('Python yielded at ','Python 暂停在 '):
       t('Last Python line this cycle · ','本周期最后执行的 Python 行 · '))+name;

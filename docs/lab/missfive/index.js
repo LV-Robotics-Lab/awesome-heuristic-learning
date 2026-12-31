@@ -78,6 +78,11 @@ export async function load({mj,zh=false,options=settings(),signal,context}){
         const fresh=lab.views.length!==exposed;
         exposed=lab.views.length;
         if(tag==='enter'&&owner.endsWith(' › go'))site=id;
+        if(tag==='invalid'){
+          fault=t('The first invalid target was rejected at line ','目标坐标无效，指令被拒绝于第 ')+line+t(' before motion.',' 行。');
+          yield* nested(owner,stop(event(id,t('Rejected · non-finite target','拒绝执行 · 目标坐标无效'),.6)));
+          break;
+        }
         if(cmd){
           if(site===null)throw Error('Motion without a live caller');
           command=cmd;progress=null;
@@ -117,7 +122,8 @@ export async function load({mj,zh=false,options=settings(),signal,context}){
     if(!settling||steps)return false;
     stage='score';
     result=lab.result(seconds,fault);
-    yield event(ids.score,verdict(result.ok)+t(' · penetration ',' · 穿透 ')+fmt(result.penetration_mm,3)+' mm');
+    yield event(ids.score,verdict(result.ok)+(result.error&&!result.moves?
+      t(' · no valid target',' · 无有效目标'):t(' · penetration ',' · 穿透 ')+fmt(result.penetration_mm,3)+' mm'));
     return true;
   }
   let painted;
@@ -126,7 +132,7 @@ export async function load({mj,zh=false,options=settings(),signal,context}){
     painted=lab.rgb;
     return {five:{pixels,stage,focus,visits,command,progress,result,
       hands:[lab.hand(0),lab.hand(1)],pulses:lab.pulses,force:lab.force,at:lab.sim.elapsed,
-      captures:lab.views,camera:lab.rgb?lab.sim.cameraBackend:null,
+      ports:pixels?lab.ports:null,captures:lab.views,camera:lab.rgb?lab.sim.cameraBackend:null,
       actions:lab.actions,checks:lab.guards,ticks:lab.ticks}};
   }
   function readout(){

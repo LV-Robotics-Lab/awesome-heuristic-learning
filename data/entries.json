@@ -253,7 +253,7 @@
       "Dex5-S · Two wooden balls",
       "Dex5-S 盘双木球"
     ],
-    "author": "abenoharukas",
+    "author": "林琉 · abenoharukas",
     "year": 2026,
     "summary": [
       "A fixed wrist supports two balls of different sizes. Every 20 ms the hand reads both centers, velocities and contacts to correct its finger targets.",
@@ -265,11 +265,12 @@
       "Feedback": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/baoding_feedback.py",
       "Parameters": "https://github.com/abenoharukas/heuristic-dexhand/tree/6e837972484fa42f2a102599fedc9b19871c5134/assets/baoding",
       "Evaluation": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/scripts/eval_baoding_feedback.py",
-      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/baoding"
+      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/baoding",
+      "X": "https://x.com/hayashiruu/status/2138513330050621725"
     },
     "detail": [
-      "The 40 and 50 mm pair uses 97 poses for 22 joints. In our MuJoCo runs the hand kept both balls in 2 of 11 open-loop tests and all 11 with feedback. Each version completed both turns in only two tests. Protective holding can save the balls without finishing the task.",
-      "40 和 50 毫米双球使用 97 个姿态，每个姿态有 22 个关节目标。我们在 MuJoCo 中实测，11 组开局与漏指令测试中，开环保住双球 2 次，反馈版 11 次。两版都只在 2 组完成了两圈。护球有时能保住双球，却会提前停止旋转。"
+      "The published 97-pose plan completes two turns with a 40 and a 50 mm ball in native MuJoCo. It loses contact in Chrome. Running the same search with browser physics gives 135 poses. Under 11 conditions feedback kept both balls nine times in Chrome and completed two turns once.",
+      "原生 MuJoCo 里，作者的 97 个姿势使 40 和 50 毫米的双球转满两圈。在 Chrome 里原动作会掉球。用同一算法在网页物理引擎里重搜得到 135 个姿势，11 种条件下，反馈版保住双球 9 次，转满两圈 1 次。"
     ],
     "scope": {
       "kind": "named",
@@ -287,7 +288,7 @@
       "Dex5-S · Two-hand fingering",
       "Dex5-S 双手指法"
     ],
-    "author": "abenoharukas",
+    "author": "林琉 · abenoharukas",
     "year": 2026,
     "summary": [
       "Two 22-joint hands share an 88-key keyboard. A planner assigns hands and fingers before a simulated rehearsal checks which keys actually moved.",
@@ -599,7 +600,8 @@
       "Policy": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-Boneseed-tracker/g1.c",
       "Demo": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-Boneseed-tracker/demo.py",
       "X": "https://x.com/Cr8Br0ze_MZC/status/2138501569880752306",
-      "MimicNow": "https://x.com/wangyenjen/status/2138514990311358953"
+      "MimicNow": "https://x.com/wangyenjen/status/2138514990311358953",
+      "Yen-Jen Wang's attempt": "https://x.com/wangyenjen/status/2138091599171334399"
     },
     "detail": [
       "The browser runs the author’s six-second example with a C controller and MuJoCo. The author reports 124,013 completions over 129,514 BONES-SEED motions with a mean normalized reward of 0.861626. Those motions were available during development. You can also try a local G1 motion at 50 Hz.",
@@ -2559,11 +2561,13 @@
       "Code": "https://github.com/ruiqini/Heuristic-LIBERO/tree/9be553d57df34d6646abd31b8caa9bde9e2cfd0a",
       "Policy": "https://github.com/ruiqini/Heuristic-LIBERO/blob/9be553d57df34d6646abd31b8caa9bde9e2cfd0a/controller/staging.py",
       "Results": "https://github.com/ruiqini/Heuristic-LIBERO/blob/9be553d57df34d6646abd31b8caa9bde9e2cfd0a/results/episodes.csv",
-      "Vision": "https://github.com/ruiqini/Heuristic-LIBERO/blob/9be553d57df34d6646abd31b8caa9bde9e2cfd0a/controller/vision.py"
+      "Vision": "https://github.com/ruiqini/Heuristic-LIBERO/blob/9be553d57df34d6646abd31b8caa9bde9e2cfd0a/controller/vision.py",
+      "X": "https://x.com/RuiqiNi/status/2138519753501323384",
+      "Evaluation notes": "https://x.com/RuiqiNi/status/2138519811013681192"
     },
     "detail": [
-      "Two RGB views, an instruction and the arm and finger readings guide the policy. The released log contains 3,590 passes in 3,972 trials across 331 variations of eight familiar tasks. The book condition S06 passed twice in 12 starts. Development and test starts may overlap.",
-      "程序读取两路 RGB、文字指令以及机械臂和夹指状态。公开逐局表覆盖八个已知任务的 331 种变化，3,972 局通过 3,590 局。其中拿书 S06 只有 2/12。部分初态可能在开发时出现过。"
+      "Two RGB views, instructions and proprioception guide the arm. The authors tuned all eight tasks and perturbation families, then froze the code and drew twelve seeds. Their logs show 3,590 passes in 3,972 trials over 331 variations. Some initial states may have appeared in development. Book condition S06 passed twice in 12 starts.",
+      "程序读取两路 RGB、文字指令和本体感知。作者对全部八个任务和各类扰动调参，冻结代码后重新抽取 12 个种子。公开逐局表覆盖 331 种变化，3,972 局通过 3,590 局。部分初态可能在开发中出现过，拿书条件 S06 只通过 2/12。"
     ],
     "scope": {
       "kind": "named",
@@ -2678,6 +2682,41 @@
       "source": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/README.md#what-changed-during-development"
     },
     "size": "1,593 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "motion",
+    "category": "control",
+    "name": [
+      "Motion JEPA · Three RGB frames",
+      "动态 JEPA · 三帧预测"
+    ],
+    "author": "YQ · jiayaoqijia",
+    "year": 2026,
+    "summary": [
+      "Two arms arrange four letters. A goal photo gives their order. Three earlier images of a moving slider tell the program where to put the row.",
+      "双臂按目标照片摆好四个字母。整行该往左还是往右挪，要从滑块过去的三张照片预测。"
+    ],
+    "links": {
+      "Code": "https://github.com/jiayaoqijia/jepa-rgb/blob/985953a4f1f403c8e893fa203302fc8a11a592f0/motion/compact.py",
+      "Training": "https://github.com/jiayaoqijia/jepa-rgb/blob/985953a4f1f403c8e893fa203302fc8a11a592f0/motion/train.py",
+      "Protocol": "https://github.com/jiayaoqijia/jepa-rgb/blob/985953a4f1f403c8e893fa203302fc8a11a592f0/motion/README.md",
+      "Goal photo": "https://github.com/jiayaoqijia/jepa-rgb/blob/985953a4f1f403c8e893fa203302fc8a11a592f0/goal_jepa/README.md",
+      "X": "https://x.com/yq_acc/status/2138246046526689654"
+    },
+    "detail": [
+      "The arms use explicit geometry. A trained eight-unit tanh model predicts a shift 240 ms ahead. The author reports 144/144 successful placements, 86/144 with a clipped linear fit and 0/144 from the goal photo alone. The earlier 2,605-parameter model tied an RGB template at 192/192 on the stationary task.",
+      "双臂按几何规则运动，一个经训练的八单元 tanh 模型预测 240 毫秒后的位移。作者报告完整策略通过 144/144，截断线性拟合通过 86/144，仅使用目标照片为 0/144。在较早的静态任务上，2,605 参数模型与 RGB 模板均通过 192/192。"
+    ],
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://github.com/jiayaoqijia/jepa-rgb/blob/985953a4f1f403c8e893fa203302fc8a11a592f0/motion/README.md",
+      "why": [
+        "A hybrid test of the RGB arm policy. Gradients on simulated data produced the 57 coefficients embedded in the new program. The matched pairs test which frames a controller needs.",
+        "这是 RGB 双臂策略的混合对照实验。程序内嵌的 57 个系数由仿真数据和梯度训练得到。成对开局能检验策略到底需要哪几帧。"
+      ]
+    },
+    "size": "1,951 B",
     "topic": "solved-jepa"
   },
   {
@@ -3585,7 +3624,9 @@
       "RoboTwin": "https://jianghanxiao.github.io/pixel-code-policy/robotwin/index.html",
       "Protocol": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f#4-pick-the-best-of-the-three-with-validation-rollouts",
       "X": "https://x.com/jiang_hanxiao/status/2127440223667945863",
-      "Push-T": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f/sim_tasks/push_t"
+      "Push-T": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f/sim_tasks/push_t",
+      "Blog": "https://yunzhuli.github.io/blog/cost-of-next-task/",
+      "Author reply": "https://x.com/YunzhuLiYZ/status/2138344428666499232"
     },
     "scope": {
       "kind": "imitation",
@@ -5433,18 +5474,21 @@
     "author": "Misakago",
     "year": 2026,
     "summary": [
-      "A second push scatters the letters again. Inspecting misses led to eight prototypes and a single RGB controller.",
-      "第二次推动再次打乱字母。分析失败轨迹后，作者用八个原型迭代出一个 RGB 控制器。"
+      "Two small dark spots tell a gripper how to pick up earbuds. Paint them white and V2 stalls before its first move. V3 reads the outline and the tilt of the stem.",
+      "两个小黑点能让夹爪找准耳机。把声孔涂白，第二版连第一步都走不出去。第三版改看轮廓和耳柄的偏向。"
     ],
     "links": {
       "Code": "https://github.com/Misakago/make-it-miss",
       "Demo": "https://make-it-miss.togetherconsider.workers.dev/five/",
       "Policy": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/five/policy.py",
-      "Verify": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/five/verify.py"
+      "Verify": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/five/verify.py",
+      "V2": "https://github.com/Misakago/make-it-miss/blob/3847407f3a8199e8aa05716479c5d1f77369afb2/five/next/policy.py",
+      "V3": "https://github.com/Misakago/make-it-miss/blob/3847407f3a8199e8aa05716479c5d1f77369afb2/five/frontier/policy.py",
+      "Port test": "https://github.com/Misakago/make-it-miss/tree/3847407f3a8199e8aa05716479c5d1f77369afb2/five/analysis/cue"
     },
     "detail": [
-      "The program was frozen before a public seed draw. The author reports 49,999 successes in 50,000 simulations across five tasks, each with standard and shifted starts. The web release also has a live inspector.",
-      "作者在公开抽种子前冻结程序。五项任务各含常规和偏移开局，作者报告 50,000 次仿真成功 49,999 次。原网页可检查实时执行。"
+      "One RGB program handles letters, a cube, pens, earbuds and recovery after pushes. The authors recorded 49,999, 49,999 and 50,000 passes on three different sets of 50,000 starts. With only the speaker disks whitened, V2 fell from 128/128 to 0/128 on paired starts. V3 passed both colors on a revisit to the same 128 layouts.",
+      "一个 RGB 程序处理字母、方块、笔、耳机和受推恢复。作者的三版程序在不同的五万次开局中分别通过 49,999、49,999 和 50,000 次。配对试验只把两个声孔涂白，第二版就从 128/128 降到 0/128。第三版复用这 128 个开局，两种颜色均全部通过。"
     ],
     "scope": {
       "kind": "named",
@@ -5454,7 +5498,7 @@
         "项目记录了二次推动导致的失败、修改过程、冻结策略和评测。"
       ]
     },
-    "size": "4,050 B",
+    "size": "4,050–4,740 B",
     "topic": "solved-jepa"
   },
   {
@@ -5473,7 +5517,9 @@
     "links": {
       "Code": "https://github.com/Misakago/make-it-miss/blob/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/src/sim/learn.ts",
       "Demo": "https://make-it-miss.togetherconsider.workers.dev/",
-      "Results": "https://github.com/Misakago/make-it-miss/tree/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/tools/fixed-wait"
+      "Results": "https://github.com/Misakago/make-it-miss/tree/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/tools/fixed-wait",
+      "X": "https://x.com/misakagogogo/status/2138292684402180285",
+      "Paired trials": "https://x.com/misakagogogo/status/2138294131239866606"
     },
     "detail": [
       "The first throw misses the cup by 122.4 mm. The learned rule and a fixed 140 ms delay both bring that down to 5.6 mm on the same start. On 120 two-ball trials the fitted arm catches both balls 105 times. The fixed delay succeeds 97 times.",

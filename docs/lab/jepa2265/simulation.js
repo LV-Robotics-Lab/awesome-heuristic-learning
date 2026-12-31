@@ -107,7 +107,7 @@ export async function physics(mj,base,layout,hash,signal){
   }
   const visual={meshes,shapes:meta.shapes.map(o=>o.type===0?
     {...o,type:6,size:[o.size[0]||1,o.size[1]||1,.000001]}:o)};
-  return {mj,model:m,data:d,meta,visual,renderer,contacts,warnings,reset,
+  return {mj,model:m,data:d,meta,trial,visual,renderer,contacts,warnings,reset,
     refresh(){renderState.time=-1},
     dispose(){view.delete();d.delete();m.delete()}};
 }

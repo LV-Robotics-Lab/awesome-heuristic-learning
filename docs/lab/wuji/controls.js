@@ -1,3 +1,4 @@
+import {menu as pairMenu} from '../baoding/menu.js';
 import {menu as cyberMenu} from '../cyberdex/menu.js';
 import {diceSource} from './dice-source.js';
 import {menu as keypointMenu} from '../dex-keypoints/menu.js';
@@ -8,7 +9,8 @@ export function handControls(id,query,t,svg){
   const cube=id==='dexcuber';
   const retarget=id==='dex-keypoints';
   const cyber=id==='cyberdex';
-  if(!cyber&&!cube&&!retarget&&id!=='ball'&&id!=='wuji')return;
+  const baoding=id==='dex5s-pair';
+  if(!baoding&&!cyber&&!cube&&!retarget&&id!=='ball'&&id!=='wuji')return;
   const name=isWuji(query.get('wuji'))?query.get('wuji'):'pinky';
   const single=id==='ball', balls=name==='pinky'||name==='clock';
   // Stress belongs to the paired dice split only. Never silently double a
@@ -17,15 +19,16 @@ export function handControls(id,query,t,svg){
   const seed=validSeed(name,query.get('wujiSeed')??(stress?firstPair:null));
   const wide=stress&&isPaired(seed);
   const options=single?null:{wuji:name,seed,wide,task:balls?'balls':'dice'};
-  const selected=retarget||cyber?id:cube?'dexcuber':single?'ball':balls?'pinky':'paced';
+  const selected=baoding?'pinky':retarget||cyber?id:cube?'dexcuber':single?'ball':balls?'pinky':'paced';
   const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['paced',t('Flip die','骰子')],['cyberdex','CyberDex'],['dexcuber',t('Cube','魔方')],['dex-keypoints',t('Retarget','重定向')]];
   const tabs=family.map(([value,label])=>'<button type="button" data-hand="'+value+'" aria-pressed="'+(selected===value)+'">'+label+'</button>');
   const head='<div class="hand-modes" role="group" aria-label="'+t('Hand task','掌内操作')+'">'+tabs.join('')+'</div>';
+  if(baoding)return pairMenu(head,query,t,svg);
   if(cyber)return cyberMenu(head,query,t);
   if(retarget)return keypointMenu(head,query,t);
   if(cube)return cubeMenu(head,query,t,svg);
   if(single)return {head,overlay:''};
-  const list=balls?[['pinky',t('Pinky · Feedback','Pinky · 小指反馈')],['clock',t('Clock · Timed','Clock · 定时')]]:
+  const list=balls?[['pinky',t('Pinky · Feedback','Pinky · 小指反馈')],['clock',t('Clock · Timed','Clock · 定时')],['dex5s-pair',t('Dex5-S · Two balls','Dex5-S · 双球')]]:
     [['paced',t('Paced · Nine holds','Paced · 九次停顿')],['lite',t('Lite · Continuous','Lite · 连续翻转')]];
   let overlay='<label class="pen-grip wuji-variant"><select aria-label="'+t('Controller','控制器')+'">'+list.map(([v,label])=>'<option value="'+v+'"'+(name===v?' selected':'')+'>'+label+'</option>').join('')+'</select>'+svg('down')+'</label>'+startPicker(name,seed,t,svg,wide);
   if(!balls){

@@ -1,4 +1,5 @@
 """Check and run the pinned 40 × 50 mm feedback study. Do not search for a new plan."""
+from contextlib import chdir
 from pathlib import Path
 from hashlib import sha256
 import argparse
@@ -67,7 +68,9 @@ if __name__ == '__main__':
     parser.add_argument('--record', type=Path, help='write results to a new CSV instead of checking native.csv')
     args = parser.parse_args()
     print(platform.system(), platform.machine(), platform.python_version(), numpy.__version__, mujoco.__version__)
-    content = render(run(args.root.resolve()))
+    root = args.root.resolve()
+    with chdir(root):
+        content = render(run(root))
     if args.record:
         with args.record.open('x', newline='') as stream:
             stream.write(content)

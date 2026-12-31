@@ -31,14 +31,15 @@ import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js'
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
-import {handControls} from './wuji/controls.js?v=rulf1';
-import {attachChecks} from './checks.js?v=workcell1';
+import {handControls} from './wuji/controls.js?v=orbit1';
+import {attachChecks} from './checks.js?v=orbit1';
 import {g1Family} from './g1flip/controls.js?v=bones1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=workcell1';
+import {tables,visibleTables,tableParams} from './tables.js?v=orbit1';
+import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=push2';
 import {sceneMenu} from './envpool/controls.js?v=traffic1';
@@ -128,6 +129,7 @@ const tableMenus={
   code2jepa:[codeOptions,contactControls],
   copula:[copulaOptions,copulaControls],
   jepalive:[piperOptions,piperControls],
+  motion:[railOptions,railControls],
   jepa2265:[pairOptions,pairControls],
   gerald:[geraldOptions,geraldControls],
 };
@@ -142,7 +144,17 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','boneseed','kori-load','wuji','cyberdex','dexcuber','dex-keypoints','kws','wake-score','ftlc','emnist','ink396','nlp-rules','lambda-star','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','boneseed','walk977','kori-load','wuji','dex5s-pair','cyberdex','dexcuber','dex-keypoints','kws','wake-score','ftlc','emnist','ink396','nlp-rules','lambda-star','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
+function walkingPicker(id){
+  const select=document.createElement('select');
+  select.className='walking-picker';
+  select.setAttribute('aria-label',tr('Walking program','行走程序'));
+  select.add(new Option(tr('Go2 · Targets','Go2 · 到点'),'go2'));
+  select.add(new Option(tr('977 B · Transfer','977 B · 跨机型'),'walk977'));
+  select.value=id;
+  select.onchange=()=>{location.hash=select.value};
+  return select;
+}
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
@@ -204,6 +216,7 @@ function imagePicker(id){
   return select;
 }
 const icons={
+  walk977:'M15 3a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 15 3ZM13 8l-3 7 5 2 1 5M10 15l-2 5H3M5 13l3-5h5l3 4h5',
   go2:'M3 5h14l4 2v4H3ZM5 11l-3 4 3 5M9 11l-2 4 3 5M15 11l-2 4 3 5M20 11l-2 4 3 5M18 8h.1',
   play:'M7 4v16l13-8Z',pause:'M8 5v14M16 5v14',step:'M5 5v14l10-7ZM19 5v14',
   reset:'M4 11a8 8 0 1 1 2 6M4 4v7h7',code:'m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
@@ -322,6 +335,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='cyberdex')for(const k of ['dexMove','dexTrial'])url.searchParams.delete(k);
     if(active==='dex-keypoints')for(const k of ['dexHand','dexMove','dexPolicy'])url.searchParams.delete(k);
     if(active==='dexcuber')for(const k of ['scramble','planner'])url.searchParams.delete(k);
+    if(active==='dex5s-pair')for(const k of ['orbit','slip'])url.searchParams.delete(k);
     if(active==='wuji')for(const k of ['wuji','wujiSeed','wujiWide'])url.searchParams.delete(k);
     if(active==='five4564')for(const k of ['condition','seed'])url.searchParams.delete(k);
     if(active==='r1')url.searchParams.delete('dance');
@@ -334,6 +348,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='kori-load')for(const p of ['seed','mass','motion'])url.searchParams.delete(p);
     if(active==='elf3')url.searchParams.delete('elf');
     if(active==='zero-nn-g1')for(const k of ['mode','trial','dv'])url.searchParams.delete(k);
+    if(active==='walk977')for(const p of ['walker','shove','seconds'])url.searchParams.delete(p);
     if(active==='go2')for(const p of ['test','sensor','version','seed'])url.searchParams.delete(p);
     if(active==='boneseed')for(const p of ['boneTick','boneJoint'])url.searchParams.delete(p);
     if(active==='g1-snowboard')for(const p of ['trick','slope','calibration','velocity','snowGrip','surface'])url.searchParams.delete(p);
@@ -378,9 +393,9 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='boneseed'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='walk977'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='boneseed'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['go2','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed'].includes(id)){
+  if(['walk977','go2','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -427,6 +442,7 @@ function choose(id,scroll=false,restore=null){
           });
           if(restore?.focus)panel.querySelector('.g1-skill').focus({preventScroll:true});
         }
+        if(id==='go2'||id==='walk977')panel.querySelector('.go2-title,.walk977-title')?.replaceWith(walkingPicker(id));
         if(id==='ruhl')panel.querySelector('.rh-title')?.replaceWith(tablePicker(id));
         if(id==='word-switch')panel.querySelector('.ws-title')?.replaceWith(tablePicker(id));
         if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
@@ -474,7 +490,7 @@ function choose(id,scroll=false,restore=null){
   const menu=sensor?[sensorOptions,sensorControls]:tableMenus[tabletop?.dir];
   const loadStudy=id==='kori-load';
   const family=id==='elf3'?elf3(search,tr,signal):id==='r1'?danceView(search,tr):g1Family(id,search,tr);
-  const options=id==='r1'?family.options:id==='agendex'?graspOptions(search):family?.flip||family?.recover||family?.track||family?.pulse||family?.elf?family.options:loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
+  const options=id==='r1'?family.options:id==='agendex'?graspOptions(search):family?.flip||family?.recover||family?.track||family?.pulse||family?.elf?family.options:loadStudy?loadSettings(search):id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
   const posePolicy=id==='kori-five'&&options?.policy==='gerald';
   const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
   const reach=id==='pen'?reachControls(search,tr,svg)??rulfControls(search,tr,svg):null;
@@ -545,6 +561,7 @@ function choose(id,scroll=false,restore=null){
         '前 48 拍后强制切换到指定动作。用开局 23660003 对比 17.5 克和 70 克两种笔重。'),
     pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),
     wuji:hand?.note,
+    'dex5s-pair':hand?.note,
     cyberdex:hand?.note,
     dexcuber:hand?.note,
     'dex-keypoints':hand?.note,
@@ -634,7 +651,7 @@ function choose(id,scroll=false,restore=null){
     playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
   });
   let paintHand;
-  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.wuji-double,.load-decision,.dex-options select,.dk-controls select,.cy-controls select,.cy-controls button,.cy-joint,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key,.g1-inspect,.g1-pulse select,.elf-key')];
+  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.wuji-double,.orbit-select select,.orbit-data,.load-decision,.dex-options select,.dk-controls select,.cy-controls select,.cy-controls button,.cy-joint,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key,.g1-inspect,.g1-pulse select,.elf-key')];
   const en=()=>{for(const el of actions)el.disabled=!ready||finishing};
   en();
   function buttons(){
@@ -867,8 +884,8 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
-      const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=rulf1');
-      worker=new Worker(new URL('./worker.js?v=workcell1',import.meta.url),{type:'module'});
+      const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=orbit1');
+      worker=new Worker(new URL('./worker.js?v=orbit1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -935,9 +952,13 @@ function choose(id,scroll=false,restore=null){
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(hand){
     function switchHand(name,seed,settings={}){
-      const target=name==='dexcuber'||name==='ball'||name==='dex-keypoints'||name==='cyberdex'?name:'wuji';
+      const target=name==='dex5s-pair'||name==='dexcuber'||name==='ball'||name==='dex-keypoints'||name==='cyberdex'?name:'wuji';
       const url=new URL(location.href);
-      for(const key of ['line','thumb','duration','ballPolicy','ballTrial','dexHand','dexMove','dexPolicy','dexTrial','wuji','wujiSeed','wujiWide','scramble','planner'])url.searchParams.delete(key);
+      for(const key of ['line','thumb','duration','ballPolicy','ballTrial','dexHand','dexMove','dexPolicy','dexTrial','wuji','wujiSeed','wujiWide','scramble','planner','orbit','slip'])url.searchParams.delete(key);
+      if(target==='dex5s-pair'){
+        if(settings.orbit&&settings.orbit!=='feedback')url.searchParams.set('orbit',settings.orbit);
+        if(settings.slip&&settings.slip!=='base')url.searchParams.set('slip',settings.slip);
+      }
       if(target==='cyberdex')setCyberTrial(url,settings);
       if(target==='dex-keypoints')setKeypoints(url,settings);
       if(target==='wuji'&&name!=='pinky')url.searchParams.set('wuji',name);
@@ -963,6 +984,7 @@ function choose(id,scroll=false,restore=null){
     if(id==='wuji'){
       const policy=q('.wuji-variant select'),seed=q('.wuji-seed select');
       policy.onchange=seed.onchange=()=>{
+        if(policy.value==='dex5s-pair')return switchHand(policy.value);
         const [release,multiplier]=seed.value.split(':');
         switchHand(policy.value,release,{wide:multiplier==='2'});
       };

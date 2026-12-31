@@ -68,6 +68,11 @@ def instrument(node):
         return [statement(node, type(node).__name__.lower()), node]
     if isinstance(node, ast.Expr):
         call = node.value
+        if isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute):
+            # V3 ranks letters as it sees them. Keep the mutation in place
+            # and report the actual size of the shortlist after append().
+            assert call.func.attr == 'append' and call.func.value.id == 'choices'
+            return [node, statement(node, 'set', ast.Constant(('choices',)))]
         assert isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
         assert call.func.id in suspended | {'move'}
         node.value = ast.copy_location(ast.YieldFrom(call), call)
@@ -109,6 +114,11 @@ def see():
 
 def move(arm, x, y, z, yaw, gap, seconds, roll=0.):
     args = [int(arm), *map(float, (x, y, z, yaw, gap, seconds, roll))]
+    if not all(map(np.isfinite, args[1:])):
+        # The original isolated._command guard rejects invalid poses before
+        # recording a motion. Stop on that call without serializing NaNs.
+        yield (None, 'invalid', None)
+        return
     yield (None, 'move', args)
 
 
@@ -206,7 +216,7 @@ def resume():
     frames = [names[f.f_code] for f in chain]
     owner = ' › '.join(frames)
     cmd = None
-    if tag == 'move':
+    if tag in ('move', 'invalid'):
         cmd, line, value = data, sites[chain[-2].f_lineno], ''
     elif tag == 'enter':
         line = sites[chain[-2].f_lineno]

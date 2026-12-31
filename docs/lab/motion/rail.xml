@@ -1,0 +1,23 @@
+<mujoco>
+  <option timestep=".002" gravity="0 0 0"/>
+  <visual><global offwidth="320" offheight="240"/>
+    <quality offsamples="4"/><headlight active="0"/></visual>
+  <asset>
+    <material name="rail" rgba=".12 .12 .12 1" emission="1"/>
+    <material name="index" rgba="1 .48 .16 1" emission="1"/>
+    <material name="other1" rgba=".25 1 .63 1" emission="1"/>
+    <material name="other2" rgba=".4 .3 1 1" emission="1"/>
+  </asset>
+  <worldbody>
+    <camera name="guide" pos="0 0 .4" projection="orthographic" fovy=".24"/>
+    <geom type="box" pos="0 0 -.02" size=".16 .002 .001" material="rail"/>
+    <geom type="box" pos="0 .073 -.02" size=".16 .002 .001" material="rail"/>
+    <geom type="box" pos="0 -.073 -.02" size=".16 .002 .001" material="rail"/>
+    <body name="guide">
+      <joint type="slide" axis="1 0 0" stiffness="64" damping="1.5" limited="true" range="-.02 .02" solreflimit=".005 1.5" />
+      <geom type="box" size=".014 .015 .003" mass="1" euler="0 0 13" material="index"/>
+    </body>
+    <body mocap="true" pos="0 .073 0"><geom type="box" size=".014 .015 .003" euler="0 0 13" material="other1"/></body>
+    <body mocap="true" pos="0 -.073 0"><geom type="box" size=".014 .015 .003" euler="0 0 13" material="other2"/></body>
+  </worldbody>
+</mujoco>

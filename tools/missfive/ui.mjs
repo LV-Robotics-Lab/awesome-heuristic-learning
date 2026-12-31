@@ -50,7 +50,7 @@ try{
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const issues=await page.evaluate(()=>{
       const nodes=[...document.querySelectorAll('.stage-head select,.stage-head .elapsed,.missfive-tools>*,'+
-        '.stage .home,.pool-finish,.piper-camera,.measure>span')].filter(el=>el.offsetWidth&&el.offsetHeight);
+        '.stage .home,.pool-finish,.piper-camera,.five-zoom,.measure>span')].filter(el=>el.offsetWidth&&el.offsetHeight);
       const rect=document.querySelector('.stage').getBoundingClientRect();
       const bad=[];
       for(const [i,el] of nodes.entries()){
@@ -90,7 +90,7 @@ try{
     await page.waitForFunction(()=>window.frame?.five?.result);
     const a=await synchronized();
     assert.ok(a.op.calls.some(c=>c.path.endsWith('.Judge.score')));
-    assert.match(a.value,/penetration|穿透/);
+    assert.match(a.value,/penetration|穿透|no valid target|无有效目标/);
     return a.five.result;
   }
   async function pixels(){
@@ -103,6 +103,41 @@ try{
       return k===sensor.length;
     }));
   }
+  await open('?task=earbuds&revision=next&cue=white');
+  assert.equal(await $('.table-revision').inputValue(),'next');
+  const startSeed=await $('.table-layout').inputValue();
+  assert.equal(startSeed,'8526727609902873');
+  let firstResult=await finish();
+  assert.equal(firstResult.ok,false);
+  assert.equal(firstResult.moves,0);assert.equal(firstResult.views,1);
+  assert.match(firstResult.error,/line 6/);
+  await pixels();
+  assert(await $('.five-zoom').isVisible());
+  for(const width of [1360,1050,850,700,480,390,320]){
+    await layout(width);
+    if([1360,390,320].includes(width))await shot('white-'+width);
+  }
+  await $('.five-inspect').click();
+  assert.match(await $('dialog.missfive-inspector[open]').innerText(),/band is empty/);
+  await page.keyboard.press('Escape');
+  await $('.five-cue').selectOption('black');await ready();
+  assert.equal(await $('.table-layout').inputValue(),startSeed);
+  firstResult=await finish();
+  assert.equal(firstResult.ok,true);
+  assert.equal(firstResult.moves,22);
+  await $('.five-cue').selectOption('white');await ready();
+  await $('.table-revision').selectOption('frontier');await ready();
+  assert.equal(await $('.table-layout').inputValue(),startSeed);
+  assert.equal(await $('.five-cue').inputValue(),'white');
+  assert.equal(await $('.program-size').textContent(),'4,740 B');
+  const v3=await finish();
+  assert.equal(v3.ok,true);assert.equal(v3.moves,22);
+  await $('.five-inspect').click();
+  assert.equal(await $('dialog.missfive-inspector[open] table').first().locator('tbody tr').count(),3);
+  await page.keyboard.press('Escape');await layout(1360);
+  await $('.table-shift').selectOption('1');await ready();
+  assert.equal(await $('.table-layout').inputValue(),await $('.table-layout option').first().getAttribute('value'));
+  assert.equal(await $('.table-layout option').first().textContent(),'Pair 65');
   await open('');
   const initial=await current();
   assert.equal(await $('.program-size').textContent(),'4,050 B');
@@ -186,7 +221,7 @@ try{
   }
   await $('.five-inspect').click();
   assert.deepEqual(await pop.locator('table').first().locator('tbody tr td:first-child').allTextContents(),
-    ['Once','Rescan','Final']);
+    ['Once','Rescan','V1']);
   assert.deepEqual(await pop.locator('table').first().locator('tbody tr td:last-child').allTextContents(),
     ['Miss','Pass','Pass']);
   await page.keyboard.press('Escape');

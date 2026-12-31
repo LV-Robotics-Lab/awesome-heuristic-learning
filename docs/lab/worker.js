@@ -1,9 +1,9 @@
-import {tables} from './tables.js?v=workcell1';
+import {tables} from './tables.js?v=guide1';
 import {Runner} from './runner.js?v=traffic1';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){
-  const table=id==='codetrack'||id==='zero-nn-g1'||id==='g1flip'||id==='kori-locomotion'||id==='dex-keypoints'||id==='cyberdex'||tables[id]?.physics==='mj42';
+  const table=id==='dex5s-pair'||id==='codetrack'||id==='zero-nn-g1'||id==='g1flip'||id==='kori-locomotion'||id==='dex-keypoints'||id==='cyberdex'||tables[id]?.physics==='mj42';
   const [{default:init},r]=await Promise.all([
     table?import('./vendor/mj42/init.js'):import('./vendor/mujoco.js'),
     fetch(new URL(table?'./vendor/mj42/mujoco.bin':'./vendor/mujoco.bin',import.meta.url))
@@ -60,7 +60,7 @@ function frame(extra={}){
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const sensor=id==='jepa999'&&options?.fixture==='probe';
-  const mod=await import('./'+(id==='zero-nn-g1'?'g1recover':id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v='+(id==='pen'?'rulf1':id==='myjepa'?'workcell1':id==='jepa-copula'?'push2':'traffic1'));
+  const mod=await import('./'+(id==='dex5s-pair'?'baoding':id==='zero-nn-g1'?'g1recover':id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v='+(id==='pen'?'rulf1':id==='myjepa'?'workcell1':id==='jepa-copula'?'push2':'traffic1'));
   mj=id==='elf3'||id==='r1'||(id==='jepa-copula'&&options?.task==='shuffle')||id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||id==='g1-996'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
@@ -71,7 +71,7 @@ async function start({id,zh,seed,fixed,options}){
   renderModel=task.model;
   renderState=task.observationOnly?null:mj.renderState??new mj.MjData(renderModel);
   const {lines,raw,source,camera}=task;
-  const constants=id==='pen'||id==='kori-load'?{packed:task.packed,weights:task.weights,original:task.original}:{};
+  const constants=id==='motion'?{params:task.params}:id==='pen'||id==='kori-load'?{packed:task.packed,weights:task.weights,original:task.original}:{};
   frame({start:true,reset:true,language:task.language,sourceSpec:task.sourceSpec,guide:task.guide,lines,raw,source,camera,...constants,...(task.visual||geometries(task.model,id))});
 }
 function fail(e){postMessage({error:String(e?.message||e)})}

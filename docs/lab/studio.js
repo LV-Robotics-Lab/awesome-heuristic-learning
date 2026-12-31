@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=solve1';
+import {tables} from './tables.js?v=guide1';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
 import {hlStage} from './hl3550/studio.js';
@@ -11,6 +11,7 @@ import {letterTargets} from './kori/targets.js';
 import {contactStage} from './code2jepa/stage.js';
 import {copulaStage} from './copula/stage.js?v=solve1';
 import {paintCyber,cyberLighting,cyberTouch} from './cyberdex/paint.js';
+import {paintPair,illuminate as orbitLighting} from './baoding/paint.js';
 import {paintWuji,wujiLighting} from './wuji/paint.js';
 import * as T from './vendor/three.module.min.js';
 import {paintLink,poolSurface,axles} from './envpool/stage.js?v=gym11';
@@ -66,6 +67,7 @@ function shapeOf(o,meshes,id,scene){
   }
   const obj=new T.Mesh(geo,mat);
   if(id==='cyberdex')paintCyber(obj,o);
+  if(id==='dex5s-pair')paintPair(obj,o);
   if(id==='wuji')paintWuji(obj,o);
   if(tables[id]&&!tables[id].custom){
     mat.color.setRGB(o.color[0],o.color[1],o.color[2],T.SRGBColorSpace);
@@ -88,6 +90,18 @@ function shapeOf(o,meshes,id,scene){
   }
   obj.matrixAutoUpdate=false;
   return obj;
+}
+// Only the spectator sees the target outline. The policy renderer has its
+// own scene and receives only the original camera observations.
+function motionTargets(scene,order){
+  const overlay=new T.Group();
+  scene.add(overlay);
+  const goals=Array.from('JEPA',letter=>[(order.indexOf(letter)*90-135)/1000,-.075]);
+  letterTargets(T,overlay,goals);
+  return frame=>{
+    overlay.visible=frame.motion.ready;
+    overlay.position.x=(frame.motion.truth??0)/1000;
+  };
 }
 export function studio(view,id,initial){
   if(id==='hl3550')return hlStage(view,initial);
@@ -131,7 +145,8 @@ export function studio(view,id,initial){
     if(obj&&id==='jepa3d')paintColor(T,obj,s,settings.tiles);
     if(obj){objects.push([s.i,obj]);scene.add(obj)}
   }
-  const targets=id==='cyberdex'?cyberTouch(objects,view,()=>renderer.render(scene,camera)):
+  const targets=id==='motion'?motionTargets(scene,settings.order):
+    id==='cyberdex'?cyberTouch(objects,view,()=>renderer.render(scene,camera)):
     id==='dex-keypoints'?handTargets(T,scene,view,()=>renderer.render(scene,camera)):
     settings.letterGoals?letterTargets(T,scene,settings.letterGoals):null;
   const pivots=['cheetah','walker','hopper'].includes(settings.scene)?axles(scene,settings.scene):null;
@@ -154,6 +169,8 @@ export function studio(view,id,initial){
     const rim=new T.DirectionalLight(0xe4f1ff,.74);rim.position.set(.3,.4,.3);scene.add(rim);
   }else if(id==='cyberdex'){
     cyberLighting(scene,renderer);
+  }else if(id==='dex5s-pair'){
+    orbitLighting(scene,renderer);
   }else if(id==='wuji'){
     wujiLighting(scene,renderer);
   }else if(id==='g1walk'||id==='g1-996'){

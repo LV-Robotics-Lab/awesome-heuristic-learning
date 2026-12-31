@@ -2998,5 +2998,55 @@
       ],
       "source": "https://x.com/Cr8Br0ze_MZC/status/2138501572082475378"
     }
+  ],
+  "motion": [
+    {
+      "label": [
+        "Moving target · paired trials",
+        "移动目标 · 成对试验"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/jiayaoqijia/jepa-rgb/985953a4f1f403c8e893fa203302fc8a11a592f0/motion/motion.mp4",
+      "source": "https://github.com/jiayaoqijia/jepa-rgb/blob/985953a4f1f403c8e893fa203302fc8a11a592f0/motion/motion.mp4"
+    },
+    {
+      "label": [
+        "Stationary goal · two arms",
+        "静态目标 · 双臂拼字"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/jiayaoqijia/jepa-rgb/985953a4f1f403c8e893fa203302fc8a11a592f0/goal_jepa/goal-jepa.mp4",
+      "source": "https://github.com/jiayaoqijia/jepa-rgb/blob/985953a4f1f403c8e893fa203302fc8a11a592f0/goal_jepa/goal-jepa.mp4"
+    }
+  ],
+  "dex5s-pair": [
+    {
+      "kind": "x",
+      "label": [
+        "40 and 50 mm · fixed wrist",
+        "40 与 50 毫米 · 固定手腕"
+      ],
+      "source": "https://x.com/hayashiruu/status/2138513330050621725"
+    }
+  ],
+  "one-miss": [
+    {
+      "kind": "x",
+      "label": [
+        "One miss and the second ball",
+        "一次漏接与第二只球"
+      ],
+      "source": "https://x.com/misakagogogo/status/2138292684402180285"
+    }
+  ],
+  "hl-libero": [
+    {
+      "kind": "x",
+      "label": [
+        "Two RGB cameras and arm feedback",
+        "双路 RGB 与本体反馈"
+      ],
+      "source": "https://x.com/RuiqiNi/status/2138519753501323384"
+    }
   ]
 }

@@ -1,0 +1,1215 @@
+{
+  "commit": "646dd81b2d5f5611bd5b6a1072621fb61f394c4d",
+  "menagerie": "75baad4273c9baa79bbafd158a96098831a96b3a",
+  "browser": "159.0.8154.113",
+  "python": "3.14.2",
+  "numpy": "2.4.6",
+  "mujoco": "4.2.0",
+  "models": {
+    "go2": {
+      "initial": {
+        "start": 0,
+        "params": 0,
+        "points": 0,
+        "height": 0,
+        "mass": 0
+      },
+      "paths": [
+        "run.py › mj_step1",
+        "run.py › f › mj_fullM",
+        "run.py › f › mj_differentiatePos",
+        "run.py › f › mj_jac",
+        "run.py › f › numpy.linalg.lstsq",
+        "run.py › numpy.clip",
+        "run.py › mj_step2"
+      ]
+    },
+    "spot": {
+      "initial": {
+        "start": 0,
+        "params": 0,
+        "points": 0,
+        "height": 0,
+        "mass": 0
+      },
+      "paths": [
+        "run.py › mj_step1",
+        "run.py › f › mj_fullM",
+        "run.py › f › mj_differentiatePos",
+        "run.py › f › mj_jac",
+        "run.py › f › numpy.linalg.lstsq",
+        "run.py › numpy.clip",
+        "run.py › mj_step2"
+      ]
+    },
+    "anymal": {
+      "initial": {
+        "start": 0,
+        "params": 0,
+        "points": 0,
+        "height": 0,
+        "mass": 0
+      },
+      "paths": [
+        "run.py › mj_step1",
+        "run.py › f › mj_fullM",
+        "run.py › f › mj_differentiatePos",
+        "run.py › f › mj_jac",
+        "run.py › f › numpy.linalg.lstsq",
+        "run.py › numpy.clip",
+        "run.py › mj_step2"
+      ]
+    },
+    "g1": {
+      "initial": {
+        "start": 0,
+        "params": 0,
+        "points": 0,
+        "height": 0,
+        "mass": 0
+      },
+      "paths": [
+        "run.py › mj_step1",
+        "run.py › f › mj_fullM",
+        "run.py › f › mj_differentiatePos",
+        "run.py › f › mj_jac",
+        "run.py › f › numpy.linalg.lstsq",
+        "run.py › numpy.clip",
+        "run.py › mj_step2"
+      ]
+    },
+    "h1": {
+      "initial": {
+        "start": 0,
+        "params": 0,
+        "points": 0,
+        "height": 0,
+        "mass": 0
+      },
+      "paths": [
+        "run.py › mj_step1",
+        "run.py › f › mj_fullM",
+        "run.py › f › mj_differentiatePos",
+        "run.py › f › mj_jac",
+        "run.py › f › numpy.linalg.lstsq",
+        "run.py › numpy.clip",
+        "run.py › mj_step2"
+      ]
+    },
+    "a1": {
+      "initial": {
+        "start": 0,
+        "params": 0,
+        "points": 0,
+        "height": 0,
+        "mass": 0
+      },
+      "paths": [
+        "run.py › mj_step1",
+        "run.py › f › mj_fullM",
+        "run.py › f › mj_differentiatePos",
+        "run.py › f › mj_jac",
+        "run.py › f › numpy.linalg.lstsq",
+        "run.py › numpy.clip",
+        "run.py › mj_step2"
+      ]
+    },
+    "go1": {
+      "initial": {
+        "start": 0,
+        "params": 0,
+        "points": 0,
+        "height": 0,
+        "mass": 0
+      },
+      "paths": [
+        "run.py › mj_step1",
+        "run.py › f › mj_fullM",
+        "run.py › f › mj_differentiatePos",
+        "run.py › f › mj_jac",
+        "run.py › f › numpy.linalg.lstsq",
+        "run.py › numpy.clip",
+        "run.py › mj_step2"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "robot": "go2",
+      "shove": 0,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        16.053445003747296,
+        0.6341840324909931,
+        0.2797429855695281
+      ],
+      "base": [
+        16.067889855307033,
+        0.6366437911240109,
+        0.3025424281199924,
+        0.9955983925266677,
+        -0.08736160277826474,
+        0.030558398575930297,
+        0.014763991154265972
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 0,
+      "solves": 30003,
+      "jac": 40004,
+      "clipped": 494,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 40004,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 1.2212453270876722e-15,
+        "maxInitialLoss": 0
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 2827,
+        "first10ms": {
+          "baseM": 4.404571325722362e-19,
+          "quat": 8.503310817926718e-18,
+          "jointRad": 5.551115123125783e-16,
+          "vBase": 5.134781488891349e-16,
+          "angular": 8.191174518182298e-15,
+          "jointRate": 1.1285417045314716e-13,
+          "torqueNm": 1.0970530039955406e-12,
+          "comM": 7.37257477290143e-18
+        },
+        "maximum": {
+          "baseM": 1.1475265182525618e-12,
+          "quat": 8.756108902177595e-14,
+          "jointRad": 8.204548151979907e-13,
+          "vBase": 1.5552004128949193e-12,
+          "angular": 2.5288660054911816e-12,
+          "jointRate": 1.8808066215569852e-11,
+          "torqueNm": 1.2972178886627717e-10,
+          "comM": 1.1546319456101628e-12
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 4.2483444746726e-13
+      }
+    },
+    {
+      "robot": "spot",
+      "shove": 0,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        15.991157463053703,
+        0.0023892511383554285,
+        0.4612252402105044
+      ],
+      "base": [
+        16.01541405368932,
+        0.00251943040583742,
+        0.4811674156220228,
+        0.9999884791654994,
+        -0.0011887712138889189,
+        0.004611445377888033,
+        -0.0006024373830150075
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 0,
+      "solves": 30003,
+      "jac": 40004,
+      "clipped": 441,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 40004,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 2.55351295663786e-15,
+        "maxInitialLoss": 4.440892098500626e-16
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 5898,
+        "first10ms": {
+          "baseM": 2.2387080795931158e-17,
+          "quat": 1.8525155833911343e-16,
+          "jointRad": 3.1086244689504383e-15,
+          "vBase": 5.298712857371157e-15,
+          "angular": 1.784421677260284e-13,
+          "jointRate": 7.478462293875054e-13,
+          "torqueNm": 2.3941737481436576e-11,
+          "comM": 6.938893903907228e-18
+        },
+        "maximum": {
+          "baseM": 2.3092638912203256e-14,
+          "quat": 3.549114127587849e-14,
+          "jointRad": 1.5520917884259688e-13,
+          "vBase": 9.958700530887654e-14,
+          "angular": 5.129008329163298e-12,
+          "jointRate": 6.994937962190306e-11,
+          "torqueNm": 5.890097298788532e-10,
+          "comM": 2.4868995751603507e-14
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 1.1356132746830125e-14
+      }
+    },
+    {
+      "robot": "anymal",
+      "shove": 0,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        12.07212790172531,
+        0.0047623140384808514,
+        0.5587131663821505
+      ],
+      "base": [
+        12.085600404849284,
+        0.0054779492285559495,
+        0.6255063595220591,
+        0.00017496716025596832,
+        -0.0014223372816570437,
+        0.007411197206877257,
+        0.9999715098437105
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 0,
+      "solves": 30003,
+      "jac": 40004,
+      "clipped": 814,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 40004,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 2.886579864025407e-15,
+        "maxInitialLoss": 2.220446049250313e-16
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 3709,
+        "first10ms": {
+          "baseM": 8.892575396749272e-18,
+          "quat": 5.460053580544872e-17,
+          "jointRad": 8.881784197001252e-16,
+          "vBase": 1.7618594602264093e-15,
+          "angular": 4.3655021163187144e-14,
+          "jointRate": 2.957634137601417e-13,
+          "torqueNm": 1.8836487925000256e-11,
+          "comM": 1.973247953923618e-17
+        },
+        "maximum": {
+          "baseM": 6.927791673660977e-14,
+          "quat": 1.6514567491299204e-14,
+          "jointRad": 1.9576007481703073e-13,
+          "vBase": 2.857991621141309e-13,
+          "angular": 1.6115164758190303e-12,
+          "jointRate": 2.001065979584382e-11,
+          "torqueNm": 5.128271141074947e-10,
+          "comM": 7.105427357601002e-14
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 3.591185970409665e-14
+      }
+    },
+    {
+      "robot": "g1",
+      "shove": 0,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        7.198832742852932,
+        0.11173855953783587,
+        0.6636041745168879
+      ],
+      "base": [
+        7.167176074871426,
+        0.11555074810773117,
+        0.748830621997719,
+        0.9969340983957647,
+        -0.016787608489595988,
+        -0.07629952244320226,
+        -0.004354598943913335
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 0,
+      "solves": 30003,
+      "jac": 80008,
+      "clipped": 2281,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 80008,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 6.661338147750939e-15,
+        "maxInitialLoss": 0
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 5148,
+        "first10ms": {
+          "baseM": 1.7210319824778294e-19,
+          "quat": 1.2705494208814505e-18,
+          "jointRad": 2.5052587601822034e-18,
+          "vBase": 7.806255641895632e-17,
+          "angular": 5.56629395354058e-16,
+          "jointRate": 1.1379786002407855e-15,
+          "torqueNm": 3.2662761384472105e-13,
+          "comM": 0
+        },
+        "maximum": {
+          "baseM": 0.22792704545693665,
+          "quat": 0.7390357842295653,
+          "jointRad": 1.4863853631824344,
+          "vBase": 0.5890970583717189,
+          "angular": 11.975235976060308,
+          "jointRate": 40.45245444094527,
+          "torqueNm": 156.02801603179927,
+          "comM": 0.24314042971465843
+        },
+        "firstCm": 4156,
+        "firstNm": 3400,
+        "contactDiff": 3463,
+        "pushDiff": 0,
+        "rmsComDistanceM": 0.08885984090732021
+      }
+    },
+    {
+      "robot": "h1",
+      "shove": 0,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        7.600718837631466,
+        -0.010018664518263762,
+        0.8803386106051678
+      ],
+      "base": [
+        7.567402309995234,
+        -0.010723976130526829,
+        0.9041295850367776,
+        0.9998217104920518,
+        -0.0004880756826529415,
+        0.0023274018300481207,
+        0.01873211711471165
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 0,
+      "solves": 30003,
+      "jac": 80008,
+      "clipped": 2129,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 80008,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 1.021405182655144e-14,
+        "maxInitialLoss": 2.220446049250313e-16
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 5716,
+        "first10ms": {
+          "baseM": 6.640738306473715e-19,
+          "quat": 2.4801124695605914e-18,
+          "jointRad": 5.551115123125783e-17,
+          "vBase": 1.6740081543176188e-16,
+          "angular": 1.7689402189140918e-15,
+          "jointRate": 2.6315755130568164e-15,
+          "torqueNm": 6.998845947236987e-13,
+          "comM": 0
+        },
+        "maximum": {
+          "baseM": 1.55500612386561e-14,
+          "quat": 1.3336554083309693e-14,
+          "jointRad": 4.263256414560601e-14,
+          "vBase": 5.4567461660326444e-14,
+          "angular": 4.261035968511351e-13,
+          "jointRate": 1.8398615964088094e-12,
+          "torqueNm": 1.5423395893776615e-10,
+          "comM": 1.687538997430238e-14
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 9.977802540417787e-15
+      }
+    },
+    {
+      "robot": "a1",
+      "shove": 0,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        15.966242689386892,
+        0.06794653360811523,
+        0.25681335458768145
+      ],
+      "base": [
+        15.985829410910075,
+        0.06592940794971544,
+        0.2777720342304583,
+        0.999925216522703,
+        0.0017977518592409202,
+        0.012073462832242915,
+        0.0007489629615554245
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 0,
+      "solves": 30003,
+      "jac": 40004,
+      "clipped": 293,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 40004,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 3.552713678800501e-15,
+        "maxInitialLoss": 2.220446049250313e-16
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 3530,
+        "first10ms": {
+          "baseM": 7.115076756936123e-19,
+          "quat": 1.4291139886074555e-17,
+          "jointRad": 4.440892098500626e-16,
+          "vBase": 2.6281060661048627e-16,
+          "angular": 7.254613576535007e-15,
+          "jointRate": 8.368306048112117e-14,
+          "torqueNm": 1.1967787871824953e-12,
+          "comM": 5.204170427930421e-18
+        },
+        "maximum": {
+          "baseM": 9.894307595459395e-13,
+          "quat": 2.7562587628926494e-14,
+          "jointRad": 4.3209880118411093e-13,
+          "vBase": 1.110334046927619e-12,
+          "angular": 1.0734746425100639e-12,
+          "jointRate": 8.392397887746483e-12,
+          "torqueNm": 5.688827187100287e-11,
+          "comM": 9.965361869035405e-13
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 3.196625185867359e-13
+      }
+    },
+    {
+      "robot": "go1",
+      "shove": 0,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        15.85306834165962,
+        0.02013021205251372,
+        0.2724749072396999
+      ],
+      "base": [
+        15.864117680529418,
+        0.019502468056341475,
+        0.2914769829648695,
+        0.9998867630475878,
+        -0.011402131144542138,
+        0.009784604715771299,
+        0.0008449841038832178
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 0,
+      "solves": 30003,
+      "jac": 40004,
+      "clipped": 566,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 40004,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 3.219646771412954e-15,
+        "maxInitialLoss": 2.220446049250313e-16
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 4026,
+        "first10ms": {
+          "baseM": 1.0731113348323934e-18,
+          "quat": 3.274459967495674e-17,
+          "jointRad": 5.551115123125783e-16,
+          "vBase": 3.7470027081099033e-16,
+          "angular": 1.422690090735479e-14,
+          "jointRate": 7.799316747991725e-14,
+          "torqueNm": 1.2558981632437849e-12,
+          "comM": 4.336808689942018e-18
+        },
+        "maximum": {
+          "baseM": 4.3165471197426086e-13,
+          "quat": 4.452254537268274e-14,
+          "jointRad": 2.254862963013693e-13,
+          "vBase": 7.044365091246618e-13,
+          "angular": 1.2468082122296664e-12,
+          "jointRate": 8.609557511363164e-12,
+          "torqueNm": 6.849543154885396e-11,
+          "comM": 4.3520742565306136e-13
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 1.8360620506357371e-13
+      }
+    },
+    {
+      "robot": "go2",
+      "shove": 0.5,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        16.011448027898098,
+        0.7528281782575701,
+        0.2721101372599386
+      ],
+      "base": [
+        16.023201642978098,
+        0.7563057597162688,
+        0.29537367762039546,
+        0.9916712901895733,
+        -0.12798643871376106,
+        0.01281556823185779,
+        0.006579128362469733
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 300,
+      "solves": 30003,
+      "jac": 40004,
+      "clipped": 1772,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 40004,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 1.2212453270876722e-15,
+        "maxInitialLoss": 0
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 4347,
+        "first10ms": {
+          "baseM": 4.404571325722362e-19,
+          "quat": 8.503310817926718e-18,
+          "jointRad": 5.551115123125783e-16,
+          "vBase": 5.134781488891349e-16,
+          "angular": 8.191174518182298e-15,
+          "jointRate": 1.1285417045314716e-13,
+          "torqueNm": 1.0970530039955406e-12,
+          "comM": 7.37257477290143e-18
+        },
+        "maximum": {
+          "baseM": 2.4806823262224498e-11,
+          "quat": 2.0083032459261574e-12,
+          "jointRad": 2.2465362903290043e-11,
+          "vBase": 4.03112543345685e-11,
+          "angular": 1.3060902359640636e-10,
+          "jointRate": 4.879325832263248e-10,
+          "torqueNm": 2.5492763455758904e-9,
+          "comM": 2.4913404672588513e-11
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 6.6901976803988166e-12
+      }
+    },
+    {
+      "robot": "spot",
+      "shove": 0.5,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        15.992440130738498,
+        0.09583743203409838,
+        0.46086158776707387
+      ],
+      "base": [
+        16.016702147478345,
+        0.09600965851662913,
+        0.4807884336947895,
+        0.9998603546797866,
+        -0.01606891793624655,
+        0.004585738288600639,
+        -0.00017894222218421574
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 300,
+      "solves": 30003,
+      "jac": 40004,
+      "clipped": 530,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 40004,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 2.55351295663786e-15,
+        "maxInitialLoss": 4.440892098500626e-16
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 5338,
+        "first10ms": {
+          "baseM": 2.2387080795931158e-17,
+          "quat": 1.8525155833911343e-16,
+          "jointRad": 3.1086244689504383e-15,
+          "vBase": 5.298712857371157e-15,
+          "angular": 1.784421677260284e-13,
+          "jointRate": 7.478462293875054e-13,
+          "torqueNm": 2.3941737481436576e-11,
+          "comM": 6.938893903907228e-18
+        },
+        "maximum": {
+          "baseM": 2.886579864025407e-14,
+          "quat": 4.055263069790982e-14,
+          "jointRad": 1.851852005074761e-13,
+          "vBase": 9.650613641554173e-14,
+          "angular": 5.0947995822170355e-12,
+          "jointRate": 6.994937962190306e-11,
+          "torqueNm": 5.175664341550146e-10,
+          "comM": 3.019806626980426e-14
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 1.3154478630982123e-14
+      }
+    },
+    {
+      "robot": "anymal",
+      "shove": 0.5,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        12.0642261997521,
+        0.042717766208322,
+        0.5593180753110605
+      ],
+      "base": [
+        12.07718908120063,
+        0.04362585195332039,
+        0.6261739947516857,
+        0.0003939620180349399,
+        -0.0014474844401198299,
+        0.008627026528759178,
+        0.9999616612630681
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 300,
+      "solves": 30003,
+      "jac": 40004,
+      "clipped": 1059,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 40004,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 2.886579864025407e-15,
+        "maxInitialLoss": 2.220446049250313e-16
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 3372,
+        "first10ms": {
+          "baseM": 8.892575396749272e-18,
+          "quat": 5.460053580544872e-17,
+          "jointRad": 8.881784197001252e-16,
+          "vBase": 1.7618594602264093e-15,
+          "angular": 4.3655021163187144e-14,
+          "jointRate": 2.957634137601417e-13,
+          "torqueNm": 1.8836487925000256e-11,
+          "comM": 1.973247953923618e-17
+        },
+        "maximum": {
+          "baseM": 9.663103650581206e-14,
+          "quat": 2.1085997531367084e-14,
+          "jointRad": 2.970956813896919e-13,
+          "vBase": 3.0638686032702367e-13,
+          "angular": 2.047362279711251e-12,
+          "jointRate": 2.5002222514558525e-11,
+          "torqueNm": 6.22804918748443e-10,
+          "comM": 9.817147095247947e-14
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 5.85037143925528e-14
+      }
+    },
+    {
+      "robot": "g1",
+      "shove": 0.5,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        6.365602894786094,
+        -0.6596366492526474,
+        0.6724107546478315
+      ],
+      "base": [
+        6.329173049142707,
+        -0.6468466919269166,
+        0.7600449799031891,
+        0.9756995235691459,
+        0.024437527215236763,
+        -0.11266465723038224,
+        -0.18633282582976876
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 300,
+      "solves": 30003,
+      "jac": 80008,
+      "clipped": 2493,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 80008,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 6.661338147750939e-15,
+        "maxInitialLoss": 0
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 4665,
+        "first10ms": {
+          "baseM": 1.7210319824778294e-19,
+          "quat": 1.2705494208814505e-18,
+          "jointRad": 2.5052587601822034e-18,
+          "vBase": 7.806255641895632e-17,
+          "angular": 5.56629395354058e-16,
+          "jointRate": 1.1379786002407855e-15,
+          "torqueNm": 3.2662761384472105e-13,
+          "comM": 0
+        },
+        "maximum": {
+          "baseM": 0.8710717525523586,
+          "quat": 1.1433811631853579,
+          "jointRad": 2.293043628807153,
+          "vBase": 1.1853784800541447,
+          "angular": 15.329598015829767,
+          "jointRate": 33.90210329218492,
+          "torqueNm": 278,
+          "comM": 0.887001973237801
+        },
+        "firstCm": 2011,
+        "firstNm": 1547,
+        "contactDiff": 4809,
+        "pushDiff": 0,
+        "rmsComDistanceM": 0.3516082687211661
+      }
+    },
+    {
+      "robot": "h1",
+      "shove": 0.5,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        7.265168457781159,
+        0.11839958714093828,
+        0.8685564654323534
+      ],
+      "base": [
+        7.2296513681037515,
+        0.11661557255265476,
+        0.8909082106896723,
+        0.9995424973628569,
+        -0.0028208533867810316,
+        0.001101600873353468,
+        0.030093607748346695
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 300,
+      "solves": 30003,
+      "jac": 80008,
+      "clipped": 4559,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 80008,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 1.021405182655144e-14,
+        "maxInitialLoss": 2.220446049250313e-16
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 6468,
+        "first10ms": {
+          "baseM": 6.640738306473715e-19,
+          "quat": 2.4801124695605914e-18,
+          "jointRad": 5.551115123125783e-17,
+          "vBase": 1.6740081543176188e-16,
+          "angular": 1.7689402189140918e-15,
+          "jointRate": 2.6315755130568164e-15,
+          "torqueNm": 6.998845947236987e-13,
+          "comM": 0
+        },
+        "maximum": {
+          "baseM": 1.3909932233824307e-12,
+          "quat": 1.7855716905046393e-12,
+          "jointRad": 2.9771879406226276e-12,
+          "vBase": 3.2509550607073834e-12,
+          "angular": 3.287659033901491e-11,
+          "jointRate": 1.4575363138646935e-10,
+          "torqueNm": 7.247962230394478e-9,
+          "comM": 1.3911406748778887e-12
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 8.915633450380488e-13
+      }
+    },
+    {
+      "robot": "a1",
+      "shove": 0.5,
+      "seconds": 20,
+      "match": true,
+      "time": 20.001999999999793,
+      "center": [
+        16.163681265731647,
+        0.22014095073449538,
+        0.25428103052964635
+      ],
+      "base": [
+        16.182460262433857,
+        0.21864657655992217,
+        0.2752565605606424,
+        0.9995318878705003,
+        -0.026389131790858115,
+        0.015479585485725358,
+        0.0000358684860979254
+      ],
+      "fell": false,
+      "ticks": 10001,
+      "pushTicks": 300,
+      "solves": 30003,
+      "jac": 40004,
+      "clipped": 463,
+      "events": {
+        "sample": 10001,
+        "state": 10001,
+        "anchor": 1,
+        "pose": 10001,
+        "point": 40004,
+        "weights": 10001,
+        "solve": 30003,
+        "torque": 10001,
+        "clip": 10001,
+        "force": 10001,
+        "advance": 10001,
+        "test": 10001,
+        "end": 1
+      },
+      "pass": {
+        "count": 153,
+        "rankDiff": 0,
+        "maxInitialForce": 3.552713678800501e-15,
+        "maxInitialLoss": 2.220446049250313e-16
+      },
+      "detail": {
+        "ticks": 10001,
+        "exact": 3107,
+        "first10ms": {
+          "baseM": 7.115076756936123e-19,
+          "quat": 1.4291139886074555e-17,
+          "jointRad": 4.440892098500626e-16,
+          "vBase": 2.6281060661048627e-16,
+          "angular": 7.254613576535007e-15,
+          "jointRate": 8.368306048112117e-14,
+          "torqueNm": 1.1967787871824953e-12,
+          "comM": 5.204170427930421e-18
+        },
+        "maximum": {
+          "baseM": 5.5919713304319885e-11,
+          "quat": 6.625125795189923e-12,
+          "jointRad": 3.859268460359999e-11,
+          "vBase": 1.5260526176064104e-10,
+          "angular": 2.4024798817023907e-10,
+          "jointRate": 6.658926743341453e-10,
+          "torqueNm": 5.4191335863151835e-9,
+          "comM": 5.580957918027707e-11
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 1.6963607512228005e-11
+      }
+    },
+    {
+      "robot": "go1",
+      "shove": 0.5,
+      "seconds": 20,
+      "match": true,
+      "time": 15.81400000000195,
+      "center": [
+        12.296436858216245,
+        -0.2806446052562783,
+        0.1590638973788466
+      ],
+      "base": [
+        12.293814057395116,
+        -0.2900347226862904,
+        0.15658638968871302,
+        0.5448710582895617,
+        0.7218879552447627,
+        -0.35670974912805625,
+        -0.23399030917528693
+      ],
+      "fell": true,
+      "ticks": 7907,
+      "pushTicks": 250,
+      "solves": 23721,
+      "jac": 31628,
+      "clipped": 840,
+      "events": {
+        "sample": 7907,
+        "state": 7907,
+        "anchor": 1,
+        "pose": 7907,
+        "point": 31628,
+        "weights": 7907,
+        "solve": 23721,
+        "torque": 7907,
+        "clip": 7907,
+        "force": 7907,
+        "advance": 7907,
+        "test": 7907
+      },
+      "pass": {
+        "count": 141,
+        "rankDiff": 0,
+        "maxInitialForce": 3.219646771412954e-15,
+        "maxInitialLoss": 2.220446049250313e-16
+      },
+      "detail": {
+        "ticks": 7907,
+        "exact": 3656,
+        "first10ms": {
+          "baseM": 1.0731113348323934e-18,
+          "quat": 3.274459967495674e-17,
+          "jointRad": 5.551115123125783e-16,
+          "vBase": 3.7470027081099033e-16,
+          "angular": 1.422690090735479e-14,
+          "jointRate": 7.799316747991725e-14,
+          "torqueNm": 1.2558981632437849e-12,
+          "comM": 4.336808689942018e-18
+        },
+        "maximum": {
+          "baseM": 5.959954751943997e-13,
+          "quat": 2.3671065108032963e-12,
+          "jointRad": 3.504752044136694e-12,
+          "vBase": 4.6558312760680565e-12,
+          "angular": 5.453326679116799e-11,
+          "jointRate": 1.8095214215918531e-10,
+          "torqueNm": 7.819238589945599e-10,
+          "comM": 5.363764987720288e-13
+        },
+        "firstCm": null,
+        "firstNm": null,
+        "contactDiff": 0,
+        "pushDiff": 0,
+        "rmsComDistanceM": 7.077471629640138e-14
+      }
+    }
+  ]
+}

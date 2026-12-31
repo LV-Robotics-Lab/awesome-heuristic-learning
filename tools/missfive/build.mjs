@@ -44,6 +44,12 @@ function transform(code,kind){
 if(!direct){
   for(const name of ['sensor','cpu','measure'])
     write(name+'.js',transform(scripts[name],'Transpiled from '+name+'.ts with local imports.'));
+  const later=JSON.parse(readFileSync(new URL('revisions.json',import.meta.url)));
+  for(const key of ['next','frontier']){
+    const name=key+'.py',bytes=readFileSync(new URL(name,dst)),sha=later[key+'/policy.py'];
+    assert.equal(digest(bytes),sha,name);
+    files[name]={sha,path:'five/'+key+'/policy.py',size:bytes.byteLength,commit:'3847407f3a8199e8aa05716479c5d1f77369afb2'};
+  }
   const bridge=digest(readFileSync(new URL('bridge.py',dst)));
   write('sources.js','// Original Python files from Misakago/make-it-miss, Apache-2.0.\n'+
     'export const revision='+JSON.stringify(revision)+';\nexport const bridge='+JSON.stringify(bridge)+';\nexport const files='+JSON.stringify(files,null,2)+';\n');

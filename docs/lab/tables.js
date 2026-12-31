@@ -5,6 +5,7 @@ const programs={
   hl3550:{label:['cooleryu · RGB','cooleryu · RGB'],dir:'hl3550',physics:'mj42',runtime:'python',custom:true,finish:true},
   jepa3d:{label:['DrErwin · JEPA 3D','DrErwin · JEPA 3D'],dir:'jepa3d',physics:'mj42',runtime:'python',finish:true},
   fivedemos:{label:['Five Demos','五次示范'],dir:'fivedemos',physics:'mj42'},
+  motion:{...rgb,label:['Motion JEPA','动态 JEPA'],dir:'motion'},
   jepa2265:rgb,
   jepa1827:{label:['geraldpeng6 · RGB','geraldpeng6 · RGB'],dir:'gerald',physics:'mj42',runtime:'python',finish:true},
   jepa1593:{...rgb,alias:'jepa2265'},
@@ -40,4 +41,4 @@ const programs={
 };
 export const tables=Object.freeze(Object.assign(Object.create(null),programs));
 export const visibleTables=Object.keys(programs).filter(id=>!tables[id].alias);
-export const tableParams=['task','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor'];
+export const tableParams=['task','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue'];

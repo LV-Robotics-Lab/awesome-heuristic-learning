@@ -1,0 +1,113 @@
+{
+  "mujoco": "4.2.0",
+  "commit": "646dd81b2d5f5611bd5b6a1072621fb61f394c4d",
+  "menagerie": "75baad4273c9baa79bbafd158a96098831a96b3a",
+  "identical": [
+    {
+      "robot": "go2",
+      "shove": 0.0,
+      "steps": 10001,
+      "size": 4320432,
+      "sha256": "2a03b7d2b64316bb5350567b4e98800a8c4c4904ebdcc129fb8eca180240aad9"
+    },
+    {
+      "robot": "spot",
+      "shove": 0.0,
+      "steps": 10001,
+      "size": 4320432,
+      "sha256": "9a0759541212f8161ad6b509c1825cd67451bfb321f44900c802261e594109e4"
+    },
+    {
+      "robot": "anymal",
+      "shove": 0.0,
+      "steps": 10001,
+      "size": 4320432,
+      "sha256": "a73db3271926d81f1248d531ee486fe2e33e2d750a36d562367eaf9e296b8f20"
+    },
+    {
+      "robot": "g1",
+      "shove": 0.0,
+      "steps": 10001,
+      "size": 8400840,
+      "sha256": "095d7551e184cbb709d200be149118e8f469484272a07a41cdf6a3bc18491154"
+    },
+    {
+      "robot": "h1",
+      "shove": 0.0,
+      "steps": 10001,
+      "size": 6000600,
+      "sha256": "224e7872d59344a6709c7fc54c8fc1d2b24b32221bfbfc193ad3c26e0e2d9c86"
+    },
+    {
+      "robot": "a1",
+      "shove": 0.0,
+      "steps": 10001,
+      "size": 4320432,
+      "sha256": "05bfe972467d2f104ee587df2a3246526b56f1a5526be892b4ab7d457ed79410"
+    },
+    {
+      "robot": "go1",
+      "shove": 0.0,
+      "steps": 10001,
+      "size": 4320432,
+      "sha256": "2271e29e765a5e64ac20a47bc2e58664b4bb05af1834a61b7124e0f8dab8b8c5"
+    },
+    {
+      "robot": "go2",
+      "shove": 0.5,
+      "steps": 10001,
+      "size": 4320432,
+      "sha256": "fb2ef5798c38d71f3a98c1ebaf4d191c67eb909cc81ee5a60c913636d434ac65"
+    },
+    {
+      "robot": "spot",
+      "shove": 0.5,
+      "steps": 10001,
+      "size": 4320432,
+      "sha256": "88f5f7bc46a021e1afc9bcc32fa27b069c855528d7be12707903e6660d1dd109"
+    },
+    {
+      "robot": "anymal",
+      "shove": 0.5,
+      "steps": 10001,
+      "size": 4320432,
+      "sha256": "5ee090b1ac1968b22bfc2d840083b57a60cd180472a76f3e7a53d78763aa43ae"
+    },
+    {
+      "robot": "g1",
+      "shove": 0.5,
+      "steps": 10001,
+      "size": 8400840,
+      "sha256": "84ce4f0f276941c7b0dd1b68dd44cb057829e85fa24fdcb1777a6d65d3680672"
+    },
+    {
+      "robot": "h1",
+      "shove": 0.5,
+      "steps": 10001,
+      "size": 6000600,
+      "sha256": "9b70dbd5fd55f0bb35a6c78ec0c9ef6c6e547813d4016c49908c813d6da048cc"
+    },
+    {
+      "robot": "a1",
+      "shove": 0.5,
+      "steps": 10001,
+      "size": 4320432,
+      "sha256": "f38ebb7d3b6406e0039254ea954b967c6737250d274a92e290b6f312fff48859"
+    },
+    {
+      "robot": "go1",
+      "shove": 0.5,
+      "steps": 7907,
+      "size": 3415824,
+      "sha256": "fa540ecf79f6ee36581cca90bdc535834ecf4d1bc146efb6715b9ddcf4986d86"
+    }
+  ],
+  "fields": [
+    "qpos",
+    "qvel",
+    "ctrl",
+    "COM[1]",
+    "contact count",
+    "force Y"
+  ]
+}

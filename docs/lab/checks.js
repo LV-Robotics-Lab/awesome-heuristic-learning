@@ -64,6 +64,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='walk977')return row(t('977 B · Walking across robot bodies','977 B · 跨机型步行'),
+    t('The 977-byte policy reads full simulator state. Its author reports 919 of 1,040 terrain tests and 10 of 18 transfer bodies walking. The public runner supplies five robots on flat ground. Here A1 and Go1 are two additional transfer tests at 0.8 m/s.',
+      '977 字节策略读取完整仿真状态。作者报告地形测试 919/1,040，外推机型中 10/18 能行走。公开运行脚本提供五种机型的平地测试。本站另测 A1 和 Go1，要求速度为 0.8 m/s。'),
+    t('Over 20 seconds with no push or 0.5 m/s pushes, native MuJoCo and Chrome agree on 14 of 14 fall checks. Only Go1 with pushes fell, at 15.814 s. G1 trajectories diverged. Its final X with pushes was 6.543 m in Python and 6.366 m in Chrome.',
+      '20 秒无横推和 0.5 m/s 横推两组共 14 例，原生 MuJoCo 和 Chrome 对跌倒的判断全部相同，仅受推的 Go1 在 15.814 秒跌倒。G1 轨迹有分叉，受推时原生和网页终点 X 为 6.543 米和 6.366 米。'),
+    'walk977/README.md','walk977/browser.json');
   if(id==='go2')return row(t('Go2 · Walk 2 m and hold','Go2 · 走两米后站稳'),
     t('V2 times the gait and passes 24 of 100 main trials. V3 steers using the base pose and passes all 100. In a different set of 100 trials with a +15 cm X bias, V3 fails every time. V4 subtracts its first reading and passes all 100. Both fail every time under +2.5 cm/s drift.',
       '主测 100 局中，定时步态 V2 通过 24 局，根据位姿转向的 V3 全过。另 100 个开局里，给 X 加 15 厘米固定偏差，V3 全败，扣除首帧读数的 V4 全过。每秒漂移 2.5 厘米时两者都全败。'),
@@ -179,11 +185,11 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
       'Chrome 与原生仿真有 2,459 / 2,460 次判定一致。字母强扰动第 59 个开局在 Chrome 中通过，原生仿真提前终止。程序直接读取仿真位姿。'),
     'kori/README.md','kori/browser.json');
   if(id==='make-it-miss')return row('Misakago · Make It Miss · MuJoCo 4.2.0',
-    t('The archive has 49,999 passes in 50,000 trials. The live trace matched the original synchronous browser loop in 66 checks, including images and 1,968 moves.',
-      '作者归档中有 49,999 / 50,000 次通过。逐步版与原始同步浏览器程序的 66 组对照全部匹配，包含 RGB 图像和 1,968 条动作指令。'),
-    t('Each browser renderer agreed with native MuJoCo on 32 of 33 verdicts. Trial 1372 failed natively and passed in both browser runs. In a separate sample of 100 seeds per task, both simulations passed all 500.',
-      '两种浏览器渲染方式各有 32 / 33 组与原生 MuJoCo 判定相同。第 1372 次原生失败，浏览器都通过。另按任务各抽 100 个开局，两边仿真均通过全部 500 例。'),
-    'missfive/README.md','missfive/results.csv');
+    t('The three releases passed 49,999, 49,999 and 50,000 trials on different sets of 50,000 starts. On 128 paired earbud starts V2 passed only with dark speaker ports. V3 passed with either color.',
+      '三版在各自不同的五万次开局上分别通过 49,999、49,999 和 50,000 次。同一批 128 对耳机开局，第二版只在黑孔条件下通过，第三版两种颜色全过。'),
+    t('Chrome and native MuJoCo agreed on all 576 V2 and V3 verdicts. The camera and move counts matched on 574. Changing only the disk colors affected 126–134 pixels in Chrome and 114–126 in native OpenGL. The viewer magnifies those pixels after capture.',
+      '第二、三版的 576 次实测中，Chrome 与原生 MuJoCo 的成败判定全部一致，574 次拍照数和动作数也相同。只改变声孔颜色，Chrome 首帧改变 126–134 个像素，原生 OpenGL 改变 114–126 个。局部放大镜在拍照后截取画面。'),
+    'missfive/ports.md','missfive/ports.csv');
   if(id==='letters1746')return row('Ken Wu · Foreloop · MuJoCo 4.1.0',
     t('Chrome, native Python and Ken Wu’s records agreed on all 32 selected strict and fine verdicts. The checks span ten modes and every published miss. On identical images and prior commands, all 358,400 targets matched bit for bit.',
       '共 32 次对照，覆盖十种模式及作者全部失败样本。Chrome、原生 Python 和作者记录的严格与精细判定逐次一致。给定相同图像和上次指令，358,400 个目标值逐位相同。'),
@@ -196,6 +202,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('WebGL and the OpenCV build can change the joint targets. Camera and phase times matched in 11 runs. The marker trial with seed 42 took 20 ms longer in Chrome. The author’s 1,200 trials are a separate evaluation.',
       'WebGL 相机和 OpenCV 版本可影响关节目标。11 次的拍照和阶段切换时刻完全一致。种子 42 的插笔任务在 Chrome 中多用 20 毫秒。作者的 1,200 次试验属于另一组评测。'),
     'demoparty/README.md','demoparty/verification.json');
+  if(id==='motion')return row('YQ · Motion JEPA',
+    t('The model reads three earlier frames and forecasts 240 ms ahead. It passed 144/144 moving trials in both native MuJoCo and Chrome. The centered photo alone passed 0/144. On stationary goals, a color template tied the learned forward model at 192/192.',
+      '模型看前三帧，预测 240 毫秒后的位置。在原生 MuJoCo 和 Chrome 里都通过了 144/144 次移动测试。只看居中的目标照片为 0/144。换成静止目标，颜色模板和学到的正向模型都达到 192/192。'),
+    t('The goal and the three rail observations are fixed camera inputs. The arms start after the forecast. Python controls the two arms from freshly rendered head and wrist images. Across 1,968 paired runs, seven verdicts differed, all among the motion baselines.',
+      '目标照片和三张导轨照片是固定的相机输入。预测完才启动双臂。Python 根据实时渲染的头部和腕部图像控制双臂。对照 1,968 次运行，有 7 次判分不同，均出现在移动目标的对照算法中。'),
+    'motion/README.md','motion/results.csv');
   if(id==='hl15')return row('Di Zhang · HL-15 RGB',
     t('We ran both controllers on 40 shared starts, including all 15 published baseline misses. The original Python action hashes matched all 80 records. Chrome reproduced the verdicts, terminal times and error labels, with 133,881 tool commands overall.',
       '两版策略各跑 40 个相同起点，包含作者记录的全部 15 次基线失手。原版 Python 的动作摘要与 80 条发表记录全部一致。Chrome 判分、终止时间、错误标签一致，共发出 133,881 条双臂指令。'),
@@ -509,6 +521,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Both runs reached 158/160. Chrome missed #18 and #134, the archive #24 and #159. They agreed on 156 outcomes. The wrists and state observations are idealized.',
       '同为 158/160，但浏览器第 18、134 局失败，作者记录第 24、159 局失败，逐局一致 156 次。使用理想化手腕和仿真真值。'),
     'dexcuber/README.md','dexcuber/held-out.csv',t('160 scrambles','160 局明细'));
+  if(id==='dex5s-pair')return row(t('Dex5-S · Grip and rotation','Dex5-S · 留球与转圈'),
+    t('The published plan turned 747.01° in native MuJoCo and lost a ball at 161.81° in Chrome. Running the same search in WebAssembly gave a new plan that turns 740.50° here.',
+      '同一套原动作在原生 MuJoCo 转过 747.01°，在 Chrome 转到 161.81° 时丢球。用同一搜索算法在网页物理引擎重算，得到一组可转 740.50° 的新动作。'),
+    t('Across 11 conditions the new plan kept both balls once on the clock and nine times with feedback. Each completed two turns once. On the native plan those counts were 2, 11 and 2 each.',
+      '11 种条件下，网页新动作的定时版保住双球 1 次，反馈版 9 次，各转满两圈 1 次。原生版本分别保住 2 次和 11 次，各转满两圈 2 次。'),
+    'baoding/README.md','baoding/browser.json',t('Browser runs','浏览器记录'));
   if(id==='cyberdex')return row(t('CyberDex · Four timed motions','CyberDex · 四种定时手内操作'),
     t('All 52 entry conditions passed in native Python and Chrome. The four nominal runs gave identical joint targets at every 2 ms step. On 72 additional tests the verdicts agreed in 71 cases.',
       '本机 Python 与 Chrome 均通过全部 52 个入选条件。四项标准运行每 2 毫秒的关节目标逐值相同。另有 72 个扩展条件，其中 71 个判定一致。'),
