@@ -1,0 +1,163 @@
+{
+  "upstream": "geraldpeng6/robot-homework@4da5b97aa21bb40cde0b867089b57970fafcbe5c",
+  "kind": "Author records only",
+  "packages": {
+    "camera": {
+      "packed_bytes": 3958,
+      "decoded_bytes": 9220,
+      "decoded_equals_plaintext": true,
+      "wrapper_executed": false,
+      "decoded_sha256": "a199098bf49bce15fa79d3d9c46748cffe053c0c8e3da64e8f58421032d451a8"
+    },
+    "pose": {
+      "packed_bytes": 2545,
+      "decoded_bytes": 6160,
+      "decoded_equals_plaintext": true,
+      "wrapper_executed": false,
+      "decoded_sha256": "fd4e5d7773272c7966ea6fe8941c467950ff2a15e50e161aba463f97b3f42da1"
+    }
+  },
+  "public": {
+    "trials": 960,
+    "passed": {
+      "camera": 824,
+      "pose": 880
+    },
+    "cells": {
+      "jepa/clean": {
+        "camera": 79,
+        "pose": 80
+      },
+      "jepa/mild": {
+        "camera": 61,
+        "pose": 74
+      },
+      "jepa/strong": {
+        "camera": 48,
+        "pose": 53
+      },
+      "cube/clean": {
+        "camera": 80,
+        "pose": 80
+      },
+      "cube/mild": {
+        "camera": 80,
+        "pose": 80
+      },
+      "cube/strong": {
+        "camera": 49,
+        "pose": 55
+      },
+      "pen/clean": {
+        "camera": 79,
+        "pose": 80
+      },
+      "pen/mild": {
+        "camera": 72,
+        "pose": 78
+      },
+      "pen/strong": {
+        "camera": 73,
+        "pose": 74
+      },
+      "airpods/clean": {
+        "camera": 80,
+        "pose": 80
+      },
+      "airpods/mild": {
+        "camera": 43,
+        "pose": 66
+      },
+      "airpods/strong": {
+        "camera": 80,
+        "pose": 80
+      }
+    }
+  },
+  "additional": {
+    "trials": 2400,
+    "passed": {
+      "pose": 2206,
+      "shuai": 1791,
+      "act": 998,
+      "camera": 2044
+    },
+    "cells": {
+      "jepa/clean": {
+        "pose": 200,
+        "shuai": 200,
+        "act": 149,
+        "camera": 199
+      },
+      "jepa/mild": {
+        "pose": 187,
+        "shuai": 185,
+        "act": 87,
+        "camera": 151
+      },
+      "jepa/strong": {
+        "pose": 134,
+        "shuai": 146,
+        "act": 17,
+        "camera": 118
+      },
+      "cube/clean": {
+        "pose": 200,
+        "shuai": 200,
+        "act": 199,
+        "camera": 200
+      },
+      "cube/mild": {
+        "pose": 200,
+        "shuai": 86,
+        "act": 73,
+        "camera": 199
+      },
+      "cube/strong": {
+        "pose": 131,
+        "shuai": 24,
+        "act": 6,
+        "camera": 118
+      },
+      "pen/clean": {
+        "pose": 200,
+        "shuai": 200,
+        "act": 97,
+        "camera": 198
+      },
+      "pen/mild": {
+        "pose": 198,
+        "shuai": 130,
+        "act": 60,
+        "camera": 176
+      },
+      "pen/strong": {
+        "pose": 189,
+        "shuai": 53,
+        "act": 33,
+        "camera": 178
+      },
+      "airpods/clean": {
+        "pose": 200,
+        "shuai": 200,
+        "act": 110,
+        "camera": 198
+      },
+      "airpods/mild": {
+        "pose": 167,
+        "shuai": 167,
+        "act": 76,
+        "camera": 111
+      },
+      "airpods/strong": {
+        "pose": 200,
+        "shuai": 200,
+        "act": 91,
+        "camera": 198
+      }
+    },
+    "distinct_task_seed_pairs": 800,
+    "distinct_act_camera_initial_hashes": 2400,
+    "pose_has_initial_hashes": false
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "airpods/clean": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a d.body",
+      "tick \u203a next \u203a play \u203a rot",
+      "tick \u203a next \u203a play \u203a reach",
+      "tick \u203a next \u203a play \u203a reach \u203a ik",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a reach \u203a move",
+      "tick \u203a next \u203a play \u203a mat",
+      "tick \u203a next \u203a play \u203a ik",
+      "tick \u203a next \u203a play \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a np.linalg.norm",
+      "tick \u203a next \u203a play \u203a move",
+      "tick \u203a next \u203a play \u203a d.site"
+    ],
+    "suspended_lines": [
+      23,
+      48
+    ]
+  },
+  "airpods/mild": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a d.body",
+      "tick \u203a next \u203a play \u203a rot",
+      "tick \u203a next \u203a play \u203a reach",
+      "tick \u203a next \u203a play \u203a reach \u203a ik",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a reach \u203a move",
+      "tick \u203a next \u203a play \u203a mat",
+      "tick \u203a next \u203a play \u203a ik",
+      "tick \u203a next \u203a play \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a np.linalg.norm",
+      "tick \u203a next \u203a play \u203a move",
+      "tick \u203a next \u203a play \u203a d.site"
+    ],
+    "suspended_lines": [
+      23,
+      48
+    ]
+  },
+  "airpods/strong": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a d.body",
+      "tick \u203a next \u203a play \u203a rot",
+      "tick \u203a next \u203a play \u203a reach",
+      "tick \u203a next \u203a play \u203a reach \u203a ik",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a reach \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a reach \u203a move",
+      "tick \u203a next \u203a play \u203a mat",
+      "tick \u203a next \u203a play \u203a ik",
+      "tick \u203a next \u203a play \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a np.linalg.norm",
+      "tick \u203a next \u203a play \u203a move",
+      "tick \u203a next \u203a play \u203a d.site"
+    ],
+    "suspended_lines": [
+      23,
+      48
+    ]
+  },
+  "cube/clean": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a d.body",
+      "tick \u203a next \u203a play \u203a mat",
+      "tick \u203a next \u203a play \u203a ik",
+      "tick \u203a next \u203a play \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a move",
+      "tick \u203a next \u203a play \u203a rot"
+    ],
+    "suspended_lines": [
+      23,
+      24,
+      111
+    ]
+  },
+  "cube/mild": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a d.body",
+      "tick \u203a next \u203a play \u203a mat",
+      "tick \u203a next \u203a play \u203a ik",
+      "tick \u203a next \u203a play \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a move",
+      "tick \u203a next \u203a play \u203a rot"
+    ],
+    "suspended_lines": [
+      23,
+      24,
+      111
+    ]
+  },
+  "cube/strong": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a d.body",
+      "tick \u203a next \u203a play \u203a mat",
+      "tick \u203a next \u203a play \u203a ik",
+      "tick \u203a next \u203a play \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a move",
+      "tick \u203a next \u203a play \u203a rot"
+    ],
+    "suspended_lines": [
+      23,
+      24,
+      111
+    ]
+  },
+  "jepa/clean": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a d.body",
+      "tick \u203a next \u203a play \u203a np.linalg.norm",
+      "tick \u203a next \u203a play \u203a rot",
+      "tick \u203a next \u203a play \u203a ik",
+      "tick \u203a next \u203a play \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a move"
+    ],
+    "suspended_lines": [
+      23,
+      24,
+      54
+    ]
+  },
+  "jepa/mild": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a d.body",
+      "tick \u203a next \u203a play \u203a np.linalg.norm",
+      "tick \u203a next \u203a play \u203a rot",
+      "tick \u203a next \u203a play \u203a ik",
+      "tick \u203a next \u203a play \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a move"
+    ],
+    "suspended_lines": [
+      23,
+      24,
+      54
+    ]
+  },
+  "jepa/strong": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a d.body",
+      "tick \u203a next \u203a play \u203a np.linalg.norm",
+      "tick \u203a next \u203a play \u203a rot",
+      "tick \u203a next \u203a play \u203a ik",
+      "tick \u203a next \u203a play \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a move"
+    ],
+    "suspended_lines": [
+      23,
+      24,
+      54
+    ]
+  },
+  "pen/clean": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a hand",
+      "tick \u203a next \u203a play \u203a hand \u203a d.body",
+      "tick \u203a next \u203a play \u203a hand \u203a mat",
+      "tick \u203a next \u203a play \u203a hand \u203a aim",
+      "tick \u203a next \u203a play \u203a hand \u203a aim \u203a rot",
+      "tick \u203a next \u203a play \u203a hand \u203a ik",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a hand \u203a move",
+      "tick \u203a next \u203a play \u203a hand \u203a np.clip",
+      "tick \u203a next \u203a play \u203a hand \u203a np.linalg.norm"
+    ],
+    "suspended_lines": [
+      95,
+      111
+    ]
+  },
+  "pen/mild": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a hand",
+      "tick \u203a next \u203a play \u203a hand \u203a d.body",
+      "tick \u203a next \u203a play \u203a hand \u203a mat",
+      "tick \u203a next \u203a play \u203a hand \u203a aim",
+      "tick \u203a next \u203a play \u203a hand \u203a aim \u203a rot",
+      "tick \u203a next \u203a play \u203a hand \u203a ik",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a hand \u203a move",
+      "tick \u203a next \u203a play \u203a hand \u203a np.clip",
+      "tick \u203a next \u203a play \u203a hand \u203a np.linalg.norm"
+    ],
+    "suspended_lines": [
+      95,
+      111
+    ]
+  },
+  "pen/strong": {
+    "paths": [
+      "tick \u203a next \u203a play",
+      "tick \u203a next \u203a play \u203a MjData",
+      "tick \u203a next \u203a play \u203a hand",
+      "tick \u203a next \u203a play \u203a hand \u203a d.body",
+      "tick \u203a next \u203a play \u203a hand \u203a mat",
+      "tick \u203a next \u203a play \u203a hand \u203a aim",
+      "tick \u203a next \u203a play \u203a hand \u203a aim \u203a rot",
+      "tick \u203a next \u203a play \u203a hand \u203a ik",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a d.body",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mj_kinematics",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mat",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mj_comPos",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a mj_jac",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a np.linalg.solve",
+      "tick \u203a next \u203a play \u203a hand \u203a ik \u203a np.clip",
+      "tick \u203a next \u203a play \u203a hand \u203a move",
+      "tick \u203a next \u203a play \u203a hand \u203a np.clip",
+      "tick \u203a next \u203a play \u203a hand \u203a np.linalg.norm"
+    ],
+    "suspended_lines": [
+      95,
+      111
+    ]
+  }
+}

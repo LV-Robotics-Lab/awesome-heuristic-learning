@@ -1,0 +1,43 @@
+{
+  "dataset_ids": [
+    720,
+    799
+  ],
+  "mesh_sha256": "333e0519ceb493dd3b44ac40dc887c3892d258534d09c9d8acde519d2b9737e7",
+  "source_indices": [
+    0,
+    79
+  ],
+  "tasks": {
+    "airpods": {
+      "inputs_sha256": "aba9b2a02444346d3f7edbb2f9dcfdd48c67cd5bfc1d81c9710eac5df0ce1899",
+      "starts": 80,
+      "trials": 240,
+      "wrench_samples": 65600,
+      "xml_sha256": "0ae8533ed78306d32fbfba9124dfb023559c41dbaaea3e42838edfaf79dd8605"
+    },
+    "cube": {
+      "inputs_sha256": "c9686b4ced8a8c925994b45c8e2fc35ac3f0887ba7fc00fad7ccaddcc5a3b5da",
+      "starts": 80,
+      "trials": 240,
+      "wrench_samples": 76000,
+      "xml_sha256": "dfeee81a0a1360b99d06755deac8a975372320f5ad388f06e6b6c3677092cb78"
+    },
+    "jepa": {
+      "inputs_sha256": "0c60f005bf66402424adeab2b7f3c51c24c6ec989dadf7c5f80ad46a4991ed19",
+      "starts": 80,
+      "trials": 240,
+      "wrench_samples": 81600,
+      "xml_sha256": "011308752e45ff42b709c0dc636be677079f72e9ed5b0efbbf06f423a14fe50e"
+    },
+    "pen": {
+      "inputs_sha256": "61fa8a63ac08f5dbe005190d4cdf6357e60ba698c870b71993c9d57fe1f9a3b3",
+      "starts": 80,
+      "trials": 240,
+      "wrench_samples": 75200,
+      "xml_sha256": "3ba9540468f51776cd8c9739212f9f6af75cd019aacb6b883c37945e4d470172"
+    }
+  },
+  "trials": 960,
+  "wrench_samples": 298400
+}

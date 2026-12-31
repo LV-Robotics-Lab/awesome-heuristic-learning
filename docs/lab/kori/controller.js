@@ -4,11 +4,15 @@ import {fixtures} from './fixtures.js';
 import {entered} from '../calls.js';
 
 export const source='https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/'+fixtures.source+'/five/controller.py';
-const adapter='f8831d697b008897cee51f38a566cca1bbbfe408ad0f00bbb483900705570507';
-export async function controller(signal){
+const geraldSource='https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/push/pose_src.py';
+const poseDigest='fd4e5d7773272c7966ea6fe8941c467950ff2a15e50e161aba463f97b3f42da1';
+const adapter='790d4cce6488f58fef8f7dbed26a6cabd0605697f90e4246fee64b8e100612b6';
+export async function controller(signal,policy='shuai'){
+  const gerald=policy==='gerald';
+  const file=gerald?'pose_src.py.txt':'controller.py.txt';
   const [py,raw,bridge]=await Promise.all([
     runtime(['numpy','scipy']),
-    fixed(new URL('controller.py.txt',import.meta.url),fixtures.policy,signal),
+    fixed(new URL(file,import.meta.url),gerald?poseDigest:fixtures.policy,signal),
     fixed(new URL('bridge.py',import.meta.url),adapter,signal)
   ]);
   signal.throwIfAborted();
@@ -16,16 +20,18 @@ export async function controller(signal){
   globalThis.kori_enter=entered;
   py.runPython(bridge);
   const begin=py.globals.get('begin'),command=py.globals.get('command');
-  return {raw,begin,command,destroy(){begin.destroy();command.destroy();delete globalThis.kori_enter}};
+  return {raw,begin,command,gerald,source:gerald?geraldSource:source,destroy(){begin.destroy();command.destroy();delete globalThis.kori_enter}};
 }
 
 export function bind(mj,sim,code,task){
   const {model:m,data:d,bodies,sites}=sim;
   const scratch=new mj.MjData(m),xyz=new mj.DoubleBuffer(m.nv*3),rot=new mj.DoubleBuffer(m.nv*3);
   const work=new Float64Array(6*m.nv),link=new Float64Array(12);
-  globalThis.kori_kin=(id,...qpos)=>{
+  globalThis.kori_kin=(...qpos)=>{
     scratch.qpos.set(qpos);
     mj.mj_kinematics(m,scratch);
+  };
+  globalThis.kori_link=id=>{
     link.set(scratch.xpos.subarray(id*3,id*3+3));
     link.set(scratch.xmat.subarray(id*9,id*9+9),3);
     return link;
@@ -38,7 +44,7 @@ export function bind(mj,sim,code,task){
     return work;
   };
   const observe={jepa:[...'JEPA'],pen:['pen','red','cup','Lbase','Rbase'],
-    cube:['cube'],airpods:['case','ear','lid']}[task];
+    cube:code.gerald?['cube','face']:['cube'],airpods:['case','ear','lid']}[task];
   const input=new Float64Array(16+12*(observe.length+1));
   function reset(){
     code.begin(JSON.stringify({task,bodies,sites,observe,nv:m.nv,initial:Array.from(m.qpos0),range:Array.from(m.jnt_range)}));
@@ -60,7 +66,7 @@ export function bind(mj,sim,code,task){
   function command(){return JSON.parse(code.command(input))}
   function dispose(){
     scratch.delete();xyz.delete();rot.delete();
-    delete globalThis.kori_kin;delete globalThis.kori_com;delete globalThis.kori_jac;
+    delete globalThis.kori_kin;delete globalThis.kori_link;delete globalThis.kori_com;delete globalThis.kori_jac;
   }
   return {read,command,reset,dispose};
 }

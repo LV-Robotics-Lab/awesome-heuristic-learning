@@ -39,9 +39,11 @@ class Data:
         return self.sites[name]
 
 def kinematics(m,d):
-    name=next(iter(d.bodies))
-    body=d.bodies[name]
-    body.copy(vec(js.kori_kin(body.id,*d.qpos)))
+    # pose_src.py reuses the same IK workspace for both tools. Recompute
+    # once, then refresh each cached MuJoCo view without replacing its arrays.
+    js.kori_kin(*d.qpos)
+    for body in d.bodies.values():
+        body.copy(vec(js.kori_link(body.id)))
 
 def com(m,d):
     js.kori_com()

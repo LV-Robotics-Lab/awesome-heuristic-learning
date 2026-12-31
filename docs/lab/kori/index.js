@@ -1,12 +1,12 @@
 import {assets,compile,world} from './world.js';
-import {controller,bind,source} from './controller.js';
+import {controller,bind} from './controller.js';
 import {invoke,nested} from '../calls.js';
 
 const criteria={
   jepa:['Each letter center must be within 20 mm and its yaw within 20° of the target. Count all four on each of the final ten decisions.',
         '最后十次决策时，四个字母各自的位置误差都须小于 20 毫米，偏航误差都须小于 20°。'],
-  cube:['Turn the face to −90° within 0.11 radians, keep the base upright at 28–36 mm and withdraw both tools.',
-        '目标面转至 −90°，误差须小于 0.11 弧度，底座保持竖直且高度在 28 到 36 毫米之间，双手离开。'],
+  cube:['Turn the face to −90° within 0.11 radians. Keep the base at 28–36 mm with a tilt under about 14.1° (cosine above 0.97) and withdraw both tools.',
+        '目标面转至 −90°，误差须小于 0.11 弧度。底座高度保持在 28 到 36 毫米之间，倾角小于约 14.1°（余弦大于 0.97），双手离开。'],
   pen:['Stand both markers in the cup. Each tip must be within 29 mm of the center and 2–16 mm above the table. Check tilt and withdraw both tools.',
        '两支笔都须竖立在杯中，笔底距杯中心小于 29 毫米，离桌 2 到 16 毫米。还要检查倾斜角和夹爪距离。'],
   airpods:['Seat the earbud in the left slot within 12 mm, check its height and tilt, close the lid past 1.48 radians and withdraw both tools.',
@@ -15,12 +15,15 @@ const criteria={
 
 function trace(options,t){
   const {condition,task}=options;
+  const gerald=options.policy==='gerald';
   const replay=condition==='replay',push=['push','replay','mild','strong'].includes(condition);
   const spec=[
     ['read',replay?'obs = read_poses(clean)':'obs = read_poses(d)',t(
       'The original play() holds references to MuJoCo positions and rotation matrices. Refresh these views in place. The program has direct simulator access, including tool poses. It does not infer them from images.',
       '原版 play() 保留了 MuJoCo 位置和旋转矩阵的引用。原地更新这些数组。程序直接读取仿真状态和工具位姿，无需从图像估计。')],
-    ['command','action = next(policy)',t(
+    ['command','action = next(policy)',gerald?t(
+      'Resume play() in pose_src.py. ik computes a joint configuration for one tool. move interpolates the targets. The call tree records the functions entered or resumed in this decision. L marks the suspended line. The two angles are the left and right base targets.',
+      '继续执行 pose_src.py 的 play()。ik 求解单臂关节角，move 插值生成目标。调用树记录本次决策中实际进入或恢复的函数。L 标记暂停行，两个角度为左右基座目标。'):t(
       'Resume the original Python generator. I solves inverse kinematics, f interpolates joint targets and K reads yaw. Calls lists only functions actually entered this tick. L is the last visited source line. The two angles are the left and right base targets.',
       '继续执行原 Python 生成器。I 求逆运动学，f 在关节目标间插值，K 读取偏航角。调用面板仅列出本周期实际进入的函数。L 是原始代码最后访问的行号，两个角度为左右基座目标。')],
     ...(replay?[
@@ -43,7 +46,9 @@ function trace(options,t){
     ['result','passed = stable and all(last_ten)',t('Require ten consecutive final successes and finite positions. A speed above 50 also fails the run.',
       '最后十次判定须全部通过，位置数值须有限。速度峰值超过 50 也判为失败。')]
   ];
-  const summary=replay?t(
+  const summary=gerald?t(
+    'Gerald’s pose policy reads the task and simulator poses directly. It sends 16 actuator targets every 50 ms. Switch to Shuai with the same start and ACT condition to compare their responses.',
+    'Gerald 的位姿策略直接读取任务名和仿真位姿，每 50 毫秒发送 16 个执行器目标。开局和 ACT 条件不变时，可切到 Shuai 比较双臂反应。'):replay?t(
     'The visible J is pushed twice. The policy reads only a separate undisturbed twin, so it follows the clean commands.',
     '画面里的 J 被推两次。策略只读另一个无扰动仿真的位姿，因此仍沿原路径走，错过重新抓取的机会。'):
     t('One Python controller sends 16 actuator targets to two PiPER arms at 20 Hz. It checks poses at specific points in the motion and uses inverse kinematics to plan the next reach.',
@@ -54,7 +59,9 @@ function trace(options,t){
 export async function load({mj,zh=false,options,signal=new AbortController().signal}){
   const t=(a,b)=>zh?b:a;
   const {condition,task}=options;
-  const [files,code]=await Promise.all([assets(options,signal),controller(signal)]);
+  if(options.policy==='gerald'&&!['clean','mild','strong'].includes(condition))
+    throw Error('Gerald requires an original 11M-ACT test');
+  const [files,code]=await Promise.all([assets(options,signal),controller(signal,options.policy)]);
   const m=compile(mj,files);
   if(m.opt.timestep!==.0025||m.nu!==16||mj.mj_versionString()!=='4.2.0')throw Error('Expected 400 Hz 11M-ACT');
   const visible=world(mj,m,files,options),{data:d,state,kicks}=visible;
@@ -88,7 +95,14 @@ export async function load({mj,zh=false,options,signal=new AbortController().sig
     const mm=x=>x.toFixed(1)+' mm',deg=x=>x.toFixed(1)+'°';
     if(task==='jepa')return [[t('Aligned','已对齐'),v.aligned+' / 4'],[t('J error','J 偏差'),mm(v.first)],status];
     if(task==='pen')return [[t('Upright','已放好'),v.count+' / 2'],[t('Clear','已松开'),v.clear?'✓':'–'],status];
-    if(task==='cube')return [[t('Turn','转角'),deg(v.degrees)],[t('Goal','目标'),'−90°'],status];
+    if(task==='cube'){
+      // A correct twist can still fail if the push tips the entire cube over.
+      const cos=d.xmat[9*visible.bodies.cube+8];
+      const tilt=Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
+      const metric=result&&['clean','mild','strong'].includes(condition)
+        ?[t('Base tilt','底座倾角'),deg(tilt)]:[t('Goal','目标'),'−90°'];
+      return [[t('Turn','转角'),deg(v.degrees)],metric,status];
+    }
     return [[t('Ear gap','耳机偏差'),mm(v.mm)],[t('Lid','盒盖'),deg(v.lid)],status];
   }
   const camera={eye:[0,-.192,.805],target:[0,-.035,.045],up:[0,0,1],fit:1.04,fov:41};
@@ -98,7 +112,7 @@ export async function load({mj,zh=false,options,signal=new AbortController().sig
     const [x,y]=state.origin,pos=3*visible.bodies[visible.focus];
     return [x,y,d.xpos[pos]-x,d.xpos[pos+1]-y,state.tick-state.lastPush];
   }
-  return {dt:.05,model:m,data:d,tick,reset,readout,source,raw:code.raw,language:'Python',lines,guide,camera,
+  return {dt:.05,model:m,data:d,tick,reset,readout,source:code.source,raw:code.raw,language:'Python',lines,guide,camera,
     checkpoint:()=>!kicks.length||state.tick>=Math.max(0,kicks[0]-8),
     result:()=>state.result,
     detail:()=>({act:{delta:motion(),line,lines:lastLines,kick:kicks[0],condition,focus:visible.focus,
