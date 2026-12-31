@@ -2968,5 +2968,15 @@
       "url": "https://raw.githubusercontent.com/Richardafcs/control-challenges/5365eab770d759e6e35c48e5cf7aaedc21372c2b/jepa-4plus1/media/demo.mp4",
       "source": "https://github.com/Richardafcs/control-challenges/blob/5365eab770d759e6e35c48e5cf7aaedc21372c2b/jepa-4plus1/media/demo.mp4"
     }
+  ],
+  "wuji-apple": [
+    {
+      "kind": "x",
+      "label": [
+        "WUJI Hand 2 · Real grasp",
+        "舞肌二代手 · 真机抓取"
+      ],
+      "source": "https://x.com/lzyang2000/status/2138217762896187463"
+    }
   ]
 }

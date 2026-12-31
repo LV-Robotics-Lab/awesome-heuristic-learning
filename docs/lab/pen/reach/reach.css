@@ -1,0 +1,52 @@
+.stage-head:has(.reach-method) .reach-seed select{width:8.4ch}
+.reach-method [data-policy="1000"][aria-pressed=true]{color:#ffbf9a;background:#64391f}
+.stage:has(.reach-method) .measure{justify-content:space-between;gap:8px}
+.stage:has(.reach-method) .measure>span{gap:6px;white-space:nowrap}
+.reach-current{background:#5d3524;color:#fff6eb;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.reach-gauge{position:absolute;bottom:64px;left:52%;transform:translateX(-50%);width:min(48%,236px);border-radius:7px;background:#131814da;padding:5px 9px;pointer-events:none}
+.reach-gauge>div{display:flex;gap:2px;height:22px;background:linear-gradient(transparent 48%,#dfe3de44 48% 52%,transparent 52%)}
+.reach-gauge i{display:block;height:100%;flex:auto;position:relative}
+.reach-gauge i::before,.reach-gauge i::after{content:"";width:100%;position:absolute;top:var(--goal);height:2px;background:#ffac81}
+.reach-gauge i::after{background:#75e2ed;top:var(--q);height:1px}
+.reach-gauge>span{display:block;font-variant-numeric:tabular-nums;text-align:center;color:#cddbd4;font-size:11px;line-height:1.45;white-space:nowrap}
+.reach-explain{background:#111513;color:#dfe6dd;border:1px solid #414942;border-radius:8px;margin:12px 0;padding:12px;overflow-wrap:anywhere;font:12px/1.55 var(--mono)}
+.reach-explain label{display:flex;gap:8px;align-items:center;color:#ced4cb;font-family:inherit;margin:8px 0}
+.reach-explain select{border:1px solid #4d534c;border-radius:5px;padding:4px 5px;color:white;background:#2e3431;font:inherit;cursor:pointer}
+.reach-explain output{margin-left:auto;color:#ffbf9a}
+.reach-explain summary{margin-top:10px;cursor:pointer;color:#a5dacc}
+.reach-explain table{border-collapse:collapse;width:100%;margin-top:6px}
+.reach-explain :is(th,td){text-align:right;font:inherit;padding:2px 3px;color:#eef1ec}
+.reach-explain th{color:#abc8c3}
+.reach-explain tbody tr:nth-child(odd){background:#fff1}
+.reach-reading,.reach-release{white-space:pre-wrap;color:#b8deda}
+.reach-reading{color:#d5d8d3}
+.reach-poses:not([hidden]){display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:8px 0}
+.reach-poses span{font:11px/1.55 var(--mono);border-radius:4px;text-align:center;background:#27312c;padding:3px 0}
+.reach-poses .applied{background:#743f21;color:#ffd2b7}
+@container stage (max-width:490px){
+  .stage:has(.reach-method) .measure>span{display:grid;gap:2px}
+  .stage:has(.reach-method) .measure{justify-content:space-around}
+  .reach-gauge{width:min(52%,200px);bottom:60px;left:56%;padding:4px 6px}
+  .reach-gauge>span{font-size:10px}
+}
+@container stage (max-width:380px){
+  .reach-gauge{left:57%;width:48%}
+  .reach-gauge>span{font-size:9px}
+  .stage:has(.reach-method) .pool-finish{font-size:10px;padding:5px 6px}
+  .stage:has(.reach-method) .pen-grip select{max-width:51cqw}
+  .stage-head:has(.reach-method) .elapsed{position:static;margin-left:0;padding:0;font-size:10px}
+  .stage-head:has(.reach-method){justify-content:space-between}
+  .stage-head:has(.reach-method) .start-method button{font-size:10.5px;padding:5px 4px}
+}
+@container stage (max-width:305px){
+  .stage-head:has(.reach-method) .elapsed{font-size:9px}
+  .stage:has(.reach-method) .home{right:6px;width:26px;height:26px}
+  .reach-gauge{left:57%;width:44%}
+  .reach-gauge>span{font-size:8px}
+}
+@media(max-width:500px){
+  .reach-explain{padding:8px;font-size:11px}
+  .reach-poses:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.reach-gauge em{font-style:normal;color:#ffac81}
+.reach-gauge em+em{color:#75e2ed}

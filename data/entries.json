@@ -56,6 +56,39 @@
     }
   },
   {
+    "id": "pen-reach",
+    "category": "control",
+    "name": [
+      "Reaching for a falling pen",
+      "伸指接笔"
+    ],
+    "author": "bingj1e",
+    "year": 2026,
+    "summary": [
+      "One reading at release tells the fingers how far to reach. The correction fades as the hand settles into an eight-pose spin.",
+      "松笔时读一次位置，手指先伸向落点，再逐渐收回补偿，进入八个手势的循环。"
+    ],
+    "links": {
+      "Code": "https://github.com/bingj1e/beating-neural-nets-fork/blob/471f12247e3c43930d56d27bc1a8316595e73304/unitree/1000b.py",
+      "Proposal": "https://github.com/Trinkle23897/beating-neural-nets/pull/22",
+      "Paired trials": "https://github.com/bingj1e/beating-neural-nets-fork/blob/471f12247e3c43930d56d27bc1a8316595e73304/unitree/1000b.csv",
+      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/reach"
+    },
+    "detail": [
+      "On the same 1,024 drops of a 16 mm pen, the author reports 963 successes in 60 seconds with the reach and 899 with the original 365 B program. At an unseen 14.4 mm diameter the order reverses, 372 to 377 out of 512. The browser can compare 16 and 17.6 mm releases.",
+      "作者在相同的 1,024 个 16 毫米开局上测试 60 秒，伸指版成功 963 次，原版 365 B 成功 899 次。换成调参时没见过的 14.4 毫米细笔，两者分别成功 372 和 377 次，共 512 局。网页可在 16 和 17.6 毫米上配对运行。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/Trinkle23897/beating-neural-nets/pull/22",
+      "why": [
+        "Moving the landing point to the palm center reduced early misses. The author then searched for a temporary reach that uses lateral position. The predictor used for search stays out of the controller.",
+        "把落点移到掌心后，开局漏接明显减少。作者据此搜索一个根据横向位置短暂伸指的动作，执行时不再调用搜索阶段的预测器。"
+      ]
+    },
+    "size": "1,000 B"
+  },
+  {
     "id": "ball",
     "category": "control",
     "name": [
@@ -178,6 +211,36 @@
       ]
     },
     "size": "453 B"
+  },
+  {
+    "id": "wuji-apple",
+    "category": "control",
+    "name": [
+      "Grasping an apple with WUJI Hand 2",
+      "舞肌二代手抓苹果"
+    ],
+    "author": "Lizhi (Gary) Yang",
+    "year": 2026,
+    "summary": [
+      "A real WUJI Hand 2 reaches for an apple using a partial point cloud. The visible surface is enough to guide the grasp shown here.",
+      "舞肌二代灵巧手在真机上抓取苹果，输入是从当前视角观测到的局部点云。"
+    ],
+    "links": {
+      "X": "https://x.com/lzyang2000/status/2138217762896187463",
+      "WUJI": "https://x.com/wuji_global/status/2138463155236069825"
+    },
+    "detail": [
+      "Yang and WUJI document a physical grasp. The clip covers one object. Neither post gives the controller code, a trial count or a test across objects.",
+      "作者和舞肌都确认了这个真机演示。视频里只有苹果，两个帖子均未提供控制器源码、试验总数或不同物体上的测试。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/lzyang2000/status/2138217762896187463",
+      "why": [
+        "Yang describes the transfer from simulation to hardware as heuristic learning. The development loop is undocumented in these posts.",
+        "作者称其为从仿真到真机的启发式学习。两条帖子未说明每轮如何根据反馈修改控制器。"
+      ]
+    }
   },
   {
     "id": "g1-dishes",
@@ -3977,11 +4040,12 @@
       "Router": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/XPolicyLab/policy/RUHL/router.py#L16-L52",
       "Rules": "https://robodojo-benchmark.com/leaderboard/agent-rule",
       "X": "https://x.com/xingwuzhang1/status/2138481905595236649",
-      "Follow-up": "https://x.com/xingwuzhang1/status/2138482502625042933"
+      "Follow-up": "https://x.com/xingwuzhang1/status/2138482502625042933",
+      "Conveyor": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/ruhl"
     },
     "detail": [
-      "An instruction selects a Python routine. It uses head and wrist images, camera calibration and robot state. Across 1,700 seed-0 simulation episodes, the reported score averages memory, precision, long-horizon and generalization. The author used failure cases to revise task-specific code. These are project results. RoboDojo’s agent rules restrict task-specific scripts and benchmark feedback during development.",
-      "指令决定调用哪段 Python 程序。程序使用头部和腕部图像、相机标定与机器人状态。作者在种子 0 的 1,700 个仿真回合上评测，综合分是记忆、精度、长程、泛化四项的平均。项目依据失败样例修订特定任务的代码。RoboDojo 的智能体赛道限制专用脚本和开发时使用评测反馈，以上为项目自报结果。"
+      "An instruction selects a Python routine. It uses head and wrist images, camera calibration and robot state. Across 1,700 seed-0 simulation episodes, the reported score averages memory, precision, long-horizon and generalization. The author used failure cases to revise task-specific code. These are project results. RoboDojo’s agent rules restrict task-specific scripts and benchmark feedback during development. Try the conveyor tests to see the camera frames, predicted intercept and commanded arm poses. These fixtures supply some gripper readings, so they cannot measure grasp success.",
+      "指令决定调用哪段 Python 程序。程序使用头部和腕部图像、相机标定与机器人状态。作者在种子 0 的 1,700 个仿真回合上评测，综合分是记忆、精度、长程、泛化四项的平均。项目依据失败样例修订特定任务的代码。RoboDojo 的智能体赛道限制专用脚本和开发时使用评测反馈，以上为项目自报结果。 网页可运行作者的传送带测试，查看相机图像、拦截预测与双臂指令。部分夹爪反馈由测试指定，不能据此判断真实抓取成功率。"
     ],
     "scope": {
       "kind": "named",

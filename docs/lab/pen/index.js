@@ -119,6 +119,10 @@ export function observe(data, drop) {
 }
 
 export async function load({zh,signal,options,accelerate=true}) {
+  if(/^reach(-wide)?(-base)?$/.test(options?.grip)){
+    const extension=await import('./reach/index.js');
+    return extension.load({zh,signal,options,accelerate});
+  }
   const adjusted = options?.grip === 'adjusted';
   const thick = adjusted || options?.grip === 'wide';
   const file = adjusted ? '365b-thick.py' : '365b.py';

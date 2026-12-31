@@ -70,6 +70,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('All 5,166 code locations and times matched across 18 trials. After the crash, final heading, peak body force (7953.4 vs 12713.2 N) and distance differ. Nominal scores describe a particular hill and starting speed. In the author’s 48 paired examples at 16 m/s, fixed passed 16 and linear passed 34.',
       '18 局共 5,166 个代码停点一一对应。摔倒后，终点朝向、身体接触力峰值（7953.4 与 12713.2 牛）和滑出距离出现分歧。标准成绩只代表指定的坡度与初速度。作者另测 16 米/秒下的 48 组配对样例，固定版通过 16 组，插值版通过 34 组。'),
     'g1-snowboard/README.md','g1-snowboard/results.json');
+  if(id==='ruhl')return row(t('RUHL · Synthetic conveyor regression','RUHL · 传送带合成输入回归测试'),
+    t('Native Python and Chrome passed 16 parameterized tests with identical RGB inputs and 785 issued joint commands in the same order. The largest tool-center coordinate difference was below 0.000082 mm.',
+      '本机 Python 与 Chrome 都通过了 16 个参数化用例。RGB 输入完全一致，785 条关节指令的顺序相同，工具中心坐标的最大差异小于 0.000082 mm。'),
+    t('The author’s tests control the images and some aperture readings. These checks cover perception, timing and commanded poses. They do not simulate grasp forces or reproduce an Isaac Sim success rate.',
+      '原用例生成画面并指定部分夹具开口反馈。这里核对视觉、时序和指令位姿，没有模拟抓取力，也未复测 Isaac Sim 成功率。'),
+    'ruhl/README.md','ruhl/checks.json',t('Per-test differences','逐用例差异'));
   if(id==='word-switch')return row(t('Angrycain · Word switch','Angrycain · 中途改词'),
     t('The release pairs 400 seeds across six conditions and four policies. The final version scored 400/400 on a change of word, 400/400 with tilted tiles and 321/400 under combined stress.',
       '原作让四版程序在六种条件下共用 400 个种子。最终版中途改词与大角度摆牌各通过 400/400，组合压力测试通过 321/400。'),
@@ -419,6 +425,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('A pass requires contact and at least ten net effective turns in 60 s without a drop or warning. Chrome matched Python on all 768 command sequences and verdicts. Live sensor uses a new noise draw.',
       '通过需在 60 秒内接触过笔、净转至少十圈且没有落地或仿真警告。浏览器与原生 Python 的 768 组指令和判定全部一致。实时测量使用新噪声。'),
     'pen/load/README.md','pen/load/results.csv');
+  if(id==='pen'&&grip?.startsWith('reach'))return row(t('Paired releases · 365 B and 1,000 B','同一开局 · 365 B 与 1,000 B'),
+    t('In the author’s paired data the 16 mm result rose from 899 to 963 of 1,024. At 17.6 mm it rose from 434 to 489 of 512. These diameters were used in tuning or selection. The two new diameters, 14.4 and 19.2 mm, scored 377 → 372 and 290 → 427 of 512. Only the first two models run here.',
+      '作者同开局数据中，16 毫米通过数从 899 增至 963，共 1,024 局。17.6 毫米从 434 增至 489，共 512 局。这两种笔径用于调优或筛选。未见过的 14.4 与 19.2 毫米各 512 局，分别为 377→372 和 290→427。此页可运行前两种模型。'),
+    t('We checked every target on 1,536 paired inputs. Chrome and native Python differed by at most 4.45 × 10⁻¹⁶ rad. In 16 selected full runs with MuJoCo 3.15.0, verdicts, drop times and turns at the published precision matched. The examples include regressions.',
+      '逐项核对 1,536 对输入的全部指令，Chrome 与原生 Python 相差不超过 4.45 × 10⁻¹⁶ 弧度。另选 16 局完整运行 MuJoCo 3.15.0，判定、落地时刻及公开精度下的圈数均一致，含新版退步的实例。'),
+    'pen/reach/README.md','pen/reach/results.json');
   if(id==='pen'&&grip!=='standard')return row(t('17.6 mm pen · Two grips','17.6 mm 粗笔 · 两套抓握'),
     t('On 128 releases per grip, Python and the browser agreed on every pass and failure. The original grip passed 113 times. Changing 62 joint targets raised that to 118.',
       '两套抓握各测了 128 次释放，Python 和浏览器的成败判断逐次一致。原始抓握成功 113 次，改动 62 个关节目标后成功 118 次。'),

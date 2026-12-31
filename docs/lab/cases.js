@@ -1,6 +1,7 @@
 // Stable fragments connect the collection and both READMEs to these runners.
 window.labCases = {
   'g1-snowboard':['G1 snowboard','G1 单板','kk-wjl · G1','29 motors','g1-snowboard'],
+  ruhl:['Tabletop','桌面操作','RUHL · ARX X5','RGB · IK','ruhl'],
   'word-switch':['Tabletop','桌面操作','Angrycain · RGB','2,619 B','word-switch'],
   hl3550:['Tabletop','桌面操作','cooleryu · RGB','3,550 B','physics'],
   jepa3d:['Tabletop','桌面操作','DrErwin · JEPA 3D','4,489 B','physics'],

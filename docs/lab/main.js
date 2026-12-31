@@ -30,13 +30,13 @@ import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js'
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=step6';
-import {attachChecks} from './checks.js?v=vo1';
+import {attachChecks} from './checks.js?v=catch1';
 import {g1Family} from './g1flip/controls.js?v=step6';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=step6';
+import {tables,visibleTables,tableParams} from './tables.js?v=catch1';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=push2';
 import {sceneMenu} from './envpool/controls.js?v=traffic1';
@@ -44,7 +44,8 @@ import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
 import {annotations} from './inspect.js?v=traffic1';
-import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js';
+import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=catch1';
+import {reachControls} from './pen/reach/menu.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -345,6 +346,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='mnist')url.searchParams.delete('model');
     if(active==='ink396')for(const p of ['digit','draw','ink'])url.searchParams.delete(p);
     if(active==='swiftvo')url.searchParams.delete('voFrame');
+    if(active==='ruhl')for(const key of ['belt','travel'])url.searchParams.delete(key);
     if(active==='flow')for(const k of ['compare','fluid','inlet','jet','jetRef'])url.searchParams.delete(k);
     if(active==='imagenet')for(const key of ['photo','gallery'])url.searchParams.delete(key);
     if(active==='pixel')for(const key of ['pushSeed','pushPolicy'])url.searchParams.delete(key);
@@ -370,7 +372,7 @@ function choose(id,scroll=false,restore=null){
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','word-switch','g1-snowboard'].includes(id)){
+  if(['swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -417,6 +419,7 @@ function choose(id,scroll=false,restore=null){
           });
           if(restore?.focus)panel.querySelector('.g1-skill').focus({preventScroll:true});
         }
+        if(id==='ruhl')panel.querySelector('.rh-title')?.replaceWith(tablePicker(id));
         if(id==='word-switch')panel.querySelector('.ws-title')?.replaceWith(tablePicker(id));
         if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
         const checks=id==='pixel'&&panel.querySelector('[data-push-policy="2032"]')?'pusht2032':id;
@@ -467,8 +470,9 @@ function choose(id,scroll=false,restore=null){
   const posePolicy=id==='kori-five'&&options?.policy==='gerald';
   const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
   const source=window.catalog.entries.find(e=>e.id===entry);
-  const loadUI=loadStudy?loadControls(options,tr,svg):null;
-  const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
+  const reach=id==='pen'?reachControls(search,tr,svg):null;
+  const loadUI=loadStudy?loadControls(options,tr,svg):reach;
+  const grip=reach?.grip??(id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard');
   const walker=id==='g1walk'?keyboardUI(tr):null;
   const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'&&pool.scene==='cheetah'?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media||source.films? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
@@ -476,7 +480,7 @@ function choose(id,scroll=false,restore=null){
     '<div class="bench"><div class="stage"><div class="stage-head">'+(go?'':pool?.head||'<strong>'+(id==='wuji'?tr('Wuji Hand','舞肌灵巧手'):cfg[2])+'</strong>')+
     (loadUI?.head||'')+
     (id==='agendex'?graspPicker(options,tr)+'<label class="seed"><span>'+tr('Mug','杯子')+'</span> <select aria-label="'+tr('Mug placement','杯子位置')+'"><option>20000</option><option>20001</option></select>'+svg('down')+'</label>':'')+
-    (id==='pen'?'<label class="seed"><span>'+tr('Seed','种子')+'</span> <select aria-label="'+tr('Seed','种子')+'">'+penSeeds()+'</select>'+svg('down')+'</label>'+
+    (id==='pen'&&!reach?'<label class="seed"><span>'+tr('Seed','种子')+'</span> <select aria-label="'+tr('Seed','种子')+'">'+penSeeds()+'</select>'+svg('down')+'</label>'+
       '<div class="start-method" role="group" aria-label="'+tr('Choose the starting tick','选择起始拍')+'">'+
       '<button class="measured" aria-pressed="true">'+tr('Read pen once','观测一次')+'</button>'+
       '<button class="fixed" aria-pressed="false">'+tr('Fixed tick','固定起点')+'</button>'+
@@ -485,7 +489,7 @@ function choose(id,scroll=false,restore=null){
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
     (go?go.modes:'')+(family?.head||'')+(walker?.head||'')+(hand?.head||'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
-    (loadStudy||id==='pen'?gripMenu(loadStudy?options.mass:grip,tr,svg):'')+(loadUI?.jump||'')+
+    (loadStudy||id==='pen'?gripMenu(loadStudy?options.mass:reach?.menu??grip,tr,svg):'')+(loadUI?.jump||'')+
     (id==='ball'?ballMenu(tr,svg):'')+
     (hand?.overlay||'')+
     (id==='r1'||id==='agendex'||family?.flip||family?.recover||family?.track||family?.pulse||family?.elf&&options.number||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
@@ -567,7 +571,7 @@ function choose(id,scroll=false,restore=null){
   const historyView=tracePanel(scroller,tr,line=>{
     if(playing){playing=false;drive?.clear();buttons()}
     selected=-1;lineFocus(line);
-  },{signal,activeCall:id==='r1'||!!tabletop||!!family?.flip||!!family?.recover||!!family?.pulse||!!family?.track||!!family?.elf});
+  },{signal,activeCall:!!reach||id==='r1'||!!tabletop||!!family?.flip||!!family?.recover||!!family?.pulse||!!family?.track||!!family?.elf});
   let fixedTick=null,selected=-1,explainCode;
   let task,runner,worker,stage,ready=false,clock=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,
       busy=false,finishing=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
@@ -670,6 +674,7 @@ function choose(id,scroll=false,restore=null){
     table?.originals?.(raw,scroller,task,originals,signal);
     family?.originals?.(raw,scroller,task,originals,signal);
     pool?.originals?.(raw,scroller);
+    reach?.originals(raw,scroller,task);
     if(task?.liveSource)task.originals?.(raw,scroller);
     if(id==='mnist'&&task.raw)text(q('.program-size'),task.raw.length+' B');
   }
@@ -713,16 +718,18 @@ function choose(id,scroll=false,restore=null){
   function listing(){
     selected=-1;
     code.replaceChildren();
+    const listingId=reach?'pen-reach':id;
     rows=task.lines.map((line,i)=>{
       const r=document.createElement('div'),button=document.createElement('button');
       button.className='statement';
-      button.setAttribute('aria-controls','note-'+id+'-'+i);
+      button.setAttribute('aria-controls','note-'+listingId+'-'+i);
       button.onclick=()=>lineFocus(i);
       const num=document.createElement('b'),statement=document.createElement('code');
       num.textContent=i+1;statement.append(pretty(line));
       button.append(num,statement);r.append(button);code.append(r);return r;
     });
-    explainCode=annotations(id,task,tr,intro,rows);
+    explainCode=annotations(listingId,task,tr,intro,rows);
+    if(reach)explainCode=reach.inspect(task,intro,explainCode);
     markSelection();originals();
     explainCode({values:[]},mode==='guide',selected);
     scroller.scrollTop=0;
@@ -754,7 +761,7 @@ function choose(id,scroll=false,restore=null){
     text(q('.watch output'),mode==='raw'?(task.raw?(task.language?task.language:id==='mnist'&&task.raw.length<=130?'Jelly':id==='mnist'?'Python + NumPy':id==='tanks'?'Notebook · Python':id==='go'?'C++':id==='pen'||id==='ball'||id==='g1walk'||!!tables[id]||id==='envpool'||id==='backflip'||id==='ant'?'Python':''):''):state.values[state.line]||'');
     if(entry==='revo91')task.paint91(state);
     if(id==='dex-keypoints')task.paintKeypoints(state);
-    const readout=id==='pen'?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
+    const readout=id==='pen'&&!reach?[[tr('Start tick','起始拍'),state.phaseTick??'—'],...state.readout]:state.readout;
     if(buf.children.length!==readout.length)buf.innerHTML=readout.map(()=>'<span><small></small><b></b></span>').join('');
     readout.forEach(([k,v],i)=>{const el=buf.children[i];text(el.firstChild,k);text(el.lastChild,v)});
     const change=last?.done!==state.done;last=state;
@@ -786,7 +793,7 @@ function choose(id,scroll=false,restore=null){
     if(which==='guide')url.searchParams.set('view','guide');
     else url.searchParams.delete('view');
     if(url.href!==location.href)history.replaceState(null,'',url);
-    if(id==='pen')text(q('.program-size'),which==='raw'||fixedTick===null?cfg[3]:tr('Fixed','固定实验'));
+    if(id==='pen'&&!reach)text(q('.program-size'),which==='raw'||fixedTick===null?cfg[3]:tr('Fixed','固定实验'));
 
     for(const el of host.querySelectorAll('.version button'))el.setAttribute('aria-pressed',String(el.dataset.version===which));
     q('.scrollcode').scrollTop=0;
@@ -851,7 +858,7 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=pulse');
-      worker=new Worker(new URL('./worker.js?v=push2',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=catch1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -913,7 +920,7 @@ function choose(id,scroll=false,restore=null){
     if(!playing)drive?.clear();
     clock=0;buttons();
   };
-  step.onclick=()=>{table?.hide?.();playing=false;if(mode!=='trace'&&!(mode==='raw'&&(table?.liveSource||stage?.liveSource||hand?.liveSource||task?.liveSource||family?.track)))show('trace');run('step');buttons()};
+  step.onclick=()=>{table?.hide?.();playing=false;if(mode!=='trace'&&!(mode==='raw'&&(table?.liveSource||stage?.liveSource||hand?.liveSource||task?.liveSource||family?.track||reach)))show('trace');run('step');buttons()};
   reset.onclick=()=>{drive?.reset();run('reset');clock=0;buttons()};
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(hand){
@@ -988,13 +995,13 @@ function choose(id,scroll=false,restore=null){
       run('reset');clock=0;buttons();
     }
   });
-  if(id==='pen'){
+  if(id==='pen'&&!reach){
     const options=q('.seed select'),param=new URL(location.href).searchParams.get('seed');
     if([...options.options].some(o=>o.value===param))options.value=param;
     const gripPicker=q('.pen-grip select');
     gripPicker.value=grip;
     gripPicker.onchange=()=>{
-      if(Number(gripPicker.value))return changePen(gripPicker.value);
+      if(Number(gripPicker.value)||gripPicker.value.startsWith('reach'))return changePen(gripPicker.value);
       const url=new URL(location.href);
       if(gripPicker.value==='standard')url.searchParams.delete('grip');
       else url.searchParams.set('grip',gripPicker.value);

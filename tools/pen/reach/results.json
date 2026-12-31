@@ -1,0 +1,680 @@
+{
+  "commit": "471f12247e3c43930d56d27bc1a8316595e73304",
+  "source": {
+    "1000b.py": "25606af846be4ffbfe518880969cfbc0ac7fdeeced36aef89eaacc452a5fc393",
+    "365b.py": "03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b",
+    "1000b.csv": "2f5bd7b93d0ff0c172771f6a3da197122d138a62dabb8c3a52af4aa2cd3acb74",
+    "eval.py": "9130a1f182bdc7e12cc4635c536236ebbe925ad14209e1d6a874ff2af6d86205",
+    "scene.npz": "04d32013c179d2f3272e0d4bb07e473465a25f9193ab30be94ae449903fd22cc"
+  },
+  "model": {
+    "16": "c8e7f83c2552225a2f46370e9b04e6d736e67bd8f725d709502a6dcf58fbcc7b",
+    "17.6": "657a00f4db177a3d11e7fb018092adaff9178178b89d9cef39cfd38e98e75083"
+  },
+  "inputs": "26868b6bf7ac7798b3930779e7a454958a4e9fcdf9a89def38f3645e9284cd01",
+  "python": "3.12.15",
+  "platform": "arm64",
+  "mujoco": "3.15.0",
+  "numpy": "2.2.6",
+  "programs": [
+    "365b",
+    "1000b"
+  ],
+  "published": {
+    "16": {
+      "first": 88000000,
+      "n": 1024,
+      "passes": [
+        899,
+        963
+      ],
+      "pairs": {
+        "10": 35,
+        "11": 864,
+        "00": 26,
+        "01": 99
+      }
+    },
+    "17.6": {
+      "first": 88100000,
+      "n": 512,
+      "passes": [
+        434,
+        489
+      ],
+      "pairs": {
+        "10": 15,
+        "11": 419,
+        "00": 8,
+        "01": 70
+      }
+    },
+    "14.4": {
+      "first": 88200000,
+      "n": 512,
+      "passes": [
+        377,
+        372
+      ],
+      "pairs": {
+        "10": 92,
+        "11": 285,
+        "00": 48,
+        "01": 87
+      }
+    },
+    "19.2": {
+      "first": 88300000,
+      "n": 512,
+      "passes": [
+        290,
+        427
+      ],
+      "pairs": {
+        "10": 40,
+        "11": 250,
+        "00": 45,
+        "01": 177
+      }
+    }
+  },
+  "rows": [
+    {
+      "mm": "16",
+      "seed": 88000000,
+      "program": "365b",
+      "native": {
+        "passed": false,
+        "turns": 0.06553017118508628,
+        "seconds": 0.725
+      },
+      "published": {
+        "passed": false,
+        "turns": 0.06553,
+        "seconds": 0.725
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.06553017118508628,
+        "seconds": 0.725,
+        "warning": false,
+        "contact": 44,
+        "ground": 145,
+        "steps": 12000,
+        "touch": 44,
+        "ops": 30005,
+        "writes": 3000,
+        "lines": [
+          1
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "16",
+      "seed": 88000000,
+      "program": "1000b",
+      "native": {
+        "passed": true,
+        "turns": 30.744284730215796,
+        "seconds": 60
+      },
+      "published": {
+        "passed": true,
+        "turns": 30.744285,
+        "seconds": 60
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.744284730213334,
+        "seconds": 60,
+        "warning": false,
+        "contact": 45,
+        "ground": null,
+        "steps": 12000,
+        "touch": 45,
+        "ops": 30010,
+        "writes": 3000,
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "16",
+      "seed": 88000021,
+      "program": "365b",
+      "native": {
+        "passed": true,
+        "turns": 30.716715197444298,
+        "seconds": 60
+      },
+      "published": {
+        "passed": true,
+        "turns": 30.716715,
+        "seconds": 60
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.71671519744191,
+        "seconds": 60,
+        "warning": false,
+        "contact": 53,
+        "ground": null,
+        "steps": 12000,
+        "touch": 53,
+        "ops": 30005,
+        "writes": 3000,
+        "lines": [
+          1
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "16",
+      "seed": 88000021,
+      "program": "1000b",
+      "native": {
+        "passed": false,
+        "turns": 0.5037057338128146,
+        "seconds": 0.96
+      },
+      "published": {
+        "passed": false,
+        "turns": 0.503706,
+        "seconds": 0.96
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.5037057338128145,
+        "seconds": 0.96,
+        "warning": false,
+        "contact": 55,
+        "ground": 192,
+        "steps": 12000,
+        "touch": 55,
+        "ops": 30010,
+        "writes": 3000,
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "16",
+      "seed": 88000001,
+      "program": "365b",
+      "native": {
+        "passed": true,
+        "turns": 30.732575021326294,
+        "seconds": 60
+      },
+      "published": {
+        "passed": true,
+        "turns": 30.732575,
+        "seconds": 60
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.732575021319047,
+        "seconds": 60,
+        "warning": false,
+        "contact": 63,
+        "ground": null,
+        "steps": 12000,
+        "touch": 63,
+        "ops": 30005,
+        "writes": 3000,
+        "lines": [
+          1
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "16",
+      "seed": 88000001,
+      "program": "1000b",
+      "native": {
+        "passed": true,
+        "turns": 30.7057654400566,
+        "seconds": 60
+      },
+      "published": {
+        "passed": true,
+        "turns": 30.705765,
+        "seconds": 60
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.70576544005792,
+        "seconds": 60,
+        "warning": false,
+        "contact": 63,
+        "ground": null,
+        "steps": 12000,
+        "touch": 63,
+        "ops": 30010,
+        "writes": 3000,
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "16",
+      "seed": 88000113,
+      "program": "365b",
+      "native": {
+        "passed": false,
+        "turns": 0.038950430814881074,
+        "seconds": 3.85
+      },
+      "published": {
+        "passed": false,
+        "turns": 0.03895,
+        "seconds": 3.85
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.038950430814881004,
+        "seconds": 3.85,
+        "warning": false,
+        "contact": 64,
+        "ground": 770,
+        "steps": 12000,
+        "touch": 64,
+        "ops": 30005,
+        "writes": 3000,
+        "lines": [
+          1
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "16",
+      "seed": 88000113,
+      "program": "1000b",
+      "native": {
+        "passed": false,
+        "turns": 0.036622033628106954,
+        "seconds": 3.99
+      },
+      "published": {
+        "passed": false,
+        "turns": 0.036622,
+        "seconds": 3.99
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.03662203362810683,
+        "seconds": 3.99,
+        "warning": false,
+        "contact": 64,
+        "ground": 798,
+        "steps": 12000,
+        "touch": 64,
+        "ops": 30010,
+        "writes": 3000,
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "17.6",
+      "seed": 88100001,
+      "program": "365b",
+      "native": {
+        "passed": false,
+        "turns": 10.877939006358375,
+        "seconds": 21.4
+      },
+      "published": {
+        "passed": false,
+        "turns": 10.877939,
+        "seconds": 21.400000000000002
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 10.877939006358368,
+        "seconds": 21.400000000000002,
+        "warning": false,
+        "contact": 48,
+        "ground": 4280,
+        "steps": 12000,
+        "touch": 48,
+        "ops": 30005,
+        "writes": 3000,
+        "lines": [
+          1
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "17.6",
+      "seed": 88100001,
+      "program": "1000b",
+      "native": {
+        "passed": true,
+        "turns": 30.72570874937357,
+        "seconds": 60
+      },
+      "published": {
+        "passed": true,
+        "turns": 30.725709,
+        "seconds": 60
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.72570874937353,
+        "seconds": 60,
+        "warning": false,
+        "contact": 47,
+        "ground": null,
+        "steps": 12000,
+        "touch": 47,
+        "ops": 30010,
+        "writes": 3000,
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "17.6",
+      "seed": 88100009,
+      "program": "365b",
+      "native": {
+        "passed": true,
+        "turns": 30.73540378378119,
+        "seconds": 60
+      },
+      "published": {
+        "passed": true,
+        "turns": 30.735404,
+        "seconds": 60
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.735403783796606,
+        "seconds": 60,
+        "warning": false,
+        "contact": 47,
+        "ground": null,
+        "steps": 12000,
+        "touch": 47,
+        "ops": 30005,
+        "writes": 3000,
+        "lines": [
+          1
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "17.6",
+      "seed": 88100009,
+      "program": "1000b",
+      "native": {
+        "passed": false,
+        "turns": 0.0665116796778238,
+        "seconds": 0.815
+      },
+      "published": {
+        "passed": false,
+        "turns": 0.066512,
+        "seconds": 0.8150000000000001
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.06651167967434161,
+        "seconds": 0.8150000000000001,
+        "warning": false,
+        "contact": 47,
+        "ground": 163,
+        "steps": 12000,
+        "touch": 47,
+        "ops": 30010,
+        "writes": 3000,
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "17.6",
+      "seed": 88100000,
+      "program": "365b",
+      "native": {
+        "passed": true,
+        "turns": 30.770056094729718,
+        "seconds": 60
+      },
+      "published": {
+        "passed": true,
+        "turns": 30.770056,
+        "seconds": 60
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.770056095628792,
+        "seconds": 60,
+        "warning": false,
+        "contact": 53,
+        "ground": null,
+        "steps": 12000,
+        "touch": 53,
+        "ops": 30005,
+        "writes": 3000,
+        "lines": [
+          1
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "17.6",
+      "seed": 88100000,
+      "program": "1000b",
+      "native": {
+        "passed": true,
+        "turns": 30.703661779168268,
+        "seconds": 60
+      },
+      "published": {
+        "passed": true,
+        "turns": 30.703662,
+        "seconds": 60
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.703661779167025,
+        "seconds": 60,
+        "warning": false,
+        "contact": 53,
+        "ground": null,
+        "steps": 12000,
+        "touch": 53,
+        "ops": 30010,
+        "writes": 3000,
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "17.6",
+      "seed": 88100002,
+      "program": "365b",
+      "native": {
+        "passed": false,
+        "turns": 0.027969116027108692,
+        "seconds": 0.46
+      },
+      "published": {
+        "passed": false,
+        "turns": 0.027969,
+        "seconds": 0.46
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.027969116027108536,
+        "seconds": 0.46,
+        "warning": false,
+        "contact": 42,
+        "ground": 92,
+        "steps": 12000,
+        "touch": 42,
+        "ops": 30005,
+        "writes": 3000,
+        "lines": [
+          1
+        ],
+        "fused": true
+      }
+    },
+    {
+      "mm": "17.6",
+      "seed": 88100002,
+      "program": "1000b",
+      "native": {
+        "passed": false,
+        "turns": 0.06419969603834103,
+        "seconds": 0.46
+      },
+      "published": {
+        "passed": false,
+        "turns": 0.0642,
+        "seconds": 0.46
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.06419969603799974,
+        "seconds": 0.46,
+        "warning": false,
+        "contact": 42,
+        "ground": 92,
+        "steps": 12000,
+        "touch": 42,
+        "ops": 30010,
+        "writes": 3000,
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "fused": true
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.14.2",
+    "chrome": "159.0.8154.113"
+  },
+  "controls": {
+    "chrome": "159.0.8154.113",
+    "python": "3.14.2",
+    "stats": [
+      {
+        "program": "365b",
+        "mm": 16,
+        "seeds": 1024,
+        "commands": 49152,
+        "exact": 49152,
+        "maxAbs": 0
+      },
+      {
+        "program": "1000b",
+        "mm": 16,
+        "seeds": 1024,
+        "commands": 98304,
+        "exact": 92757,
+        "maxAbs": 4.440892098500626e-16
+      },
+      {
+        "program": "365b",
+        "mm": 17.6,
+        "seeds": 512,
+        "commands": 24576,
+        "exact": 24576,
+        "maxAbs": 0
+      },
+      {
+        "program": "1000b",
+        "mm": 17.6,
+        "seeds": 512,
+        "commands": 49152,
+        "exact": 46153,
+        "maxAbs": 3.3306690738754696e-16
+      }
+    ]
+  },
+  "summary": {
+    "n": 16,
+    "steps": 192000,
+    "writes": 48000,
+    "verdicts": 16,
+    "floorOrEnd": 16,
+    "roundedTurns": 16,
+    "chromePublishedTurns": 16,
+    "nativePublishedVerdicts": 16,
+    "nativePublishedTimes": 16,
+    "nativePublishedTurns": 16,
+    "maxTurnDifference": 8.990745925530064e-10
+  },
+  "paths": {
+    "365b": [
+      "tick › read_release",
+      "tick › play › int",
+      "tick › play › ord",
+      "tick › ctrl.set",
+      "tick › advance",
+      "tick › advance › mj_step",
+      "tick › measure",
+      "tick › evaluate"
+    ],
+    "1000b": [
+      "tick › read_release",
+      "tick › play › atanh",
+      "tick › play › atan2",
+      "tick › play › cos",
+      "tick › play › sin",
+      "tick › play › sum",
+      "tick › play › sum › <genexpr> › ord",
+      "tick › play › int",
+      "tick › play › ord",
+      "tick › play › max",
+      "tick › play › min",
+      "tick › ctrl.set",
+      "tick › advance",
+      "tick › advance › mj_step",
+      "tick › measure",
+      "tick › evaluate"
+    ]
+  }
+}

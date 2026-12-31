@@ -8,6 +8,7 @@ async function handle({type,id,seq,payload,count}){
       id==='emnist'?await import('../emnist/engine.js'):
       id==='ftlc'?await import('../ftlc/engine.js'):
       id==='g1-snowboard'?await import('../g1-snowboard/engine.js'):
+      id==='ruhl'?await import('../ruhl/engine.js'):
       id==='word-switch'?await import('../word-switch/engine.js'):
       id==='sketch-4kb'?await import('../sketch-4kb/engine.js'):
       id==='penlogic'?await import('../penlogic/engine.js'):

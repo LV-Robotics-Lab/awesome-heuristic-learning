@@ -1,0 +1,93 @@
+"""Read the reviewed play() through CPython events. Keep both sources intact."""
+import json
+import sys
+import math
+import types
+
+mon=sys.monitoring
+tool=mon.PROFILER_ID
+mon.use_tool_id(tool,'Dex5-S release')
+events=mon.events
+players={}
+audit=False
+
+
+def call(co, offset, fn, arg):
+    if not audit:return
+    if fn is int:
+        # The original int() converts the ordered pose selection to a slot.
+        indices.append(float(arg))
+        return
+    if fn is ord:
+        if co.co_name=='<genexpr>':
+            counts['coefficient']+=1
+        else:
+            counts['pose']+=1
+        return
+    if fn is sum:counts['sum']+=1
+    elif fn is max:counts['max']+=1
+    elif fn is min:counts['min']+=1
+    elif fn in (math.atan2,math.atanh,math.cos,math.sin):
+        counts[fn.__name__]+=1
+
+
+def observe_term(co, offset, result):
+    if not audit:return
+    values=sys._getframe(1).f_locals
+    terms.append(result)
+    if len(features)<15:
+        features.append(float(values['f']))
+
+
+def done(co, offset, result):
+    if not audit or co.co_name!='play':return
+    local=sys._getframe(1).f_locals
+    fields['position']=[float(local[k]) for k in ('y','v','u')]
+    fields['angle']=float(local['a'])
+    fields['arrival']=float(local['w'])
+    fields['sums']=[*local['o'],float(local['b']),float(local['c'])]
+
+
+for kind,listener in ((events.CALL,call),(events.PY_YIELD,observe_term),(events.PY_RETURN,done)):
+    mon.register_callback(tool,kind,listener)
+
+
+def install(name,text):
+    doc={'__name__':name}
+    exec(compile(text,name+'.py','exec'),doc)
+    fn=doc['play']
+    players[name]=fn
+    co=fn.__code__
+    mon.set_local_events(tool,co,events.CALL|events.PY_RETURN)
+    for child in co.co_consts:
+        if isinstance(child,types.CodeType) and child.co_name=='<genexpr>':
+            mon.set_local_events(tool,child,events.CALL|events.PY_YIELD)
+    blocks=[s for s in co.co_consts if type(s) is str and len(s) in (176,360)]
+    return json.dumps({len(s):s for s in blocks},ensure_ascii=False)
+
+
+def run(name,sample):
+    global fields,terms,features,indices,counts,audit
+    eye=json.loads(sample)
+    assert len(eye)==6 and all(math.isfinite(v) for v in eye)
+    audit=True
+    fields={}
+    terms=[]
+    features=[]
+    indices=[]
+    counts=dict.fromkeys(('sum','pose','coefficient','atan2','atanh','cos','sin','min','max'),0)
+    try:
+        intro,loop=players[name](eye)
+    finally:
+        audit=False
+    rows=[*intro,*loop]
+    assert len(indices)==len(rows)
+    assert len(loop)==48 and all(len(row)==22 for row in rows)
+    assert counts['pose']==22*len(rows)
+    if name=='1000b':
+        assert len(intro)==48 and len(terms)==360 and len(features)==15
+        assert counts['sum']==24 and counts['coefficient']==360
+        assert len(fields['sums'])==24
+        assert [sum(terms[j:j+15]) for j in range(0,360,15)]==fields['sums']
+    return json.dumps(dict(fields=fields,counts=counts,features=features,indices=indices,
+                           intro=len(intro),rows=rows),allow_nan=False,separators=(',',':'))
