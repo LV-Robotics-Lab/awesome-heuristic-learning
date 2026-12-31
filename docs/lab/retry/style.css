@@ -1,0 +1,50 @@
+.rv-bench.retry{--stage:clamp(475px,37vw,568px);--mint:#92ddc7;--salt:#a7b6b0}
+.retry .stage-head{display:flex;justify-content:space-between}
+.retry .stage-head .rp-case{max-width:43%;font:12px var(--mono,monospace)}
+.retry .rv-main{display:grid;grid-template-rows:auto minmax(145px,1fr) auto auto;container:gantry/inline-size}
+.rp-tools,.rp-meter,.rp-lane,.rp-lens{display:flex;align-items:center;gap:8px}
+.rp-tools{padding:10px var(--rv-inset);border-bottom:1px solid #303933}
+.retry .rp-tools select,.retry .rp-tools button{font-size:13px;min-height:31px}
+.retry .rp-tools button{margin-left:auto;color:var(--mint);line-height:1.15;text-align:right}
+.retry .rp-tools button:disabled{color:#78827f}
+.rp-scene{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#384b49,#1b2525 75%)}
+.rp-scene canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.rp-scene canvas:active{cursor:grabbing}
+.rp-lane{position:absolute;left:12px;right:12px;top:10px;justify-content:space-between;pointer-events:none}
+.rp-lane output,.rp-lens{background:#101716de;color:#f7faf8;padding:5px 8px;border-radius:6px;font-size:12.5px;line-height:1.3}
+.rp-lane .rp-clock,.rp-meter output{font-variant-numeric:tabular-nums}
+.rp-lens{position:absolute;bottom:10px;left:12px;padding:3px;gap:2px}
+.retry .rp-lens button{background:none;color:#c8d0cb;border:0;padding:5px 8px;font-size:12px;line-height:1.3;border-radius:4px}
+.retry .rp-lens button[aria-pressed=true]{background:#466b60;color:white}
+.rp-meter{display:grid;grid-template-columns:1fr 1.23fr .78fr;padding:10px var(--rv-inset) 8px;align-items:start}
+.rp-meter span,.rp-meter output{display:block;font-size:12px;line-height:1.45;color:var(--salt)}
+.rp-meter output{color:white;font-size:14px;font-weight:530}
+.retry [data-tone=good]{color:var(--mint)}
+.retry [data-tone=warn]{color:#ffab7e}
+.rp-summary{padding:4px var(--rv-inset) 10px}
+.rp-summary output{display:block;min-height:19px;color:#dfe6e1;font-size:13px;line-height:1.4}
+.rp-rail{position:relative;height:4px;border-radius:2px;margin-bottom:10px;background:#39403a}
+.rp-rail i{display:block;height:100%;border-radius:2px;background:#b9c2bc}
+.rp-rail b,.rp-rail em{position:absolute;top:-3px;width:3px;height:10px;border-radius:1px;background:var(--mint)}
+.rp-rail em{background:#ff7944}
+@container gantry (max-width:430px){
+ .rp-tools{gap:5px;padding:8px}
+ .retry .rp-tools select,.retry .rp-tools button{font-size:12px;padding:4px}
+ .rp-tools select{flex:1 1 38%}
+ .retry .rp-tools button{flex:0 1 26%}
+ .rp-meter{gap:6px;padding-inline:9px;grid-template-columns:1fr 1.12fr .86fr}
+ .rp-meter output{font-size:12px}
+ .rp-summary output{font-size:12px;min-height:34px}
+ .rp-summary{padding-inline:9px}
+}
+@media(max-width:525px){
+ .rv-bench.retry:not(.expanded){--stage:460px}
+ .retry .stage-head{gap:6px;padding-inline:9px}
+ .retry .stage-head select{max-width:55%;font-size:12px}
+ .retry .stage-head .rp-case{font-size:11px}
+}
+.retry .rv-statement small{display:flex;gap:3px 12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.retry .rv-statement small output{font:11.5px/1.4 var(--mono,monospace);color:var(--mint);min-width:0;overflow-wrap:anywhere}
+.retry .rv-statement small output:empty{display:none}
+.retry .stage-head .table-source{max-width:55%}
+.retry .watch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44%}

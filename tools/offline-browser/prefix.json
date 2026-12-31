@@ -1,0 +1,384 @@
+{
+  "commit": "f51784d879813d2e33755322537330d651271a16",
+  "pairing": "seed, variant",
+  "native": {
+    "chromium": "143.0.7499.4",
+    "python": "3.12.15",
+    "pillow": "11.3.0",
+    "playwright": "1.57.0"
+  },
+  "comparisons": {
+    "baseline": {
+      "release": {
+        "chromium": "143.0.7499.4",
+        "passes": 84,
+        "actions": 649
+      },
+      "source": "evidence/02/policy.py",
+      "sourceHash": "cc2bf56698704de67e7635ce882b4cc0e1a31807c5992646c40bd93f4766eeef",
+      "trials": 6,
+      "passes": 2,
+      "actions": 35,
+      "checkedCalls": 35,
+      "observations": 20,
+      "actionInputs": 12,
+      "files": 0,
+      "boards": {
+        "composite": 1
+      },
+      "failures": [
+        930839166,
+        930839168,
+        930839204,
+        930839210
+      ],
+      "passedByKind": {
+        "ticket": 2,
+        "lookup": 0,
+        "export": 0,
+        "tap": 0
+      },
+      "passedMissing": 1,
+      "passedRemix": 0,
+      "versusRelease": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [],
+        "moves": [],
+        "commands": []
+      },
+      "versusNative": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [],
+        "moves": [],
+        "commands": [],
+        "views": [
+          930839132
+        ],
+        "beforeAction": [
+          930839132
+        ],
+        "dispatchViews": [],
+        "files": [],
+        "rgb": [
+          930839166
+        ],
+        "mask": [],
+        "last_view": []
+      },
+      "rows": [
+        {
+          "seed": 930839132,
+          "kind": "ticket",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "7d0f5befa60d5e1d9027e95f1e67314ff27bd351644338004b4229e8d1ecb462"
+        },
+        {
+          "seed": 930839141,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "7b8262bf4232aef943aca88fe4b1c534c08510aaa027ddf7db8470b9ee952bf8"
+        },
+        {
+          "seed": 930839166,
+          "kind": "tap",
+          "success": false,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "96c89b348d4c3b9b932cbbcdfe1cd5879c7d351132c021d7ca30455f31b72d81"
+        },
+        {
+          "seed": 930839168,
+          "kind": "lookup",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "c437490b9645f3679108608b340a8055a9c3ad0891602f8bab7fed25aefccfca"
+        },
+        {
+          "seed": 930839204,
+          "kind": "ticket",
+          "success": false,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "75da95ce6d18fb2631118843c558c1da2b76052527428dfe9eaa0173e7d3cd55"
+        },
+        {
+          "seed": 930839210,
+          "kind": "export",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "a555f35bcf830bd80015e64174d4b96aea4b09ccbe316e8ff2be65d61f3af113"
+        }
+      ],
+      "outerLineRecords": 1845,
+      "nativeActions": 35
+    },
+    "before_compaction": {
+      "release": {
+        "chromium": "143.0.7499.4",
+        "passes": 96,
+        "actions": 794
+      },
+      "source": "evidence/03/policy.py",
+      "sourceHash": "c6503d117991402d863b4cf6812b5c9665c4ca673f3a54656a43ef999f80a2ae",
+      "trials": 6,
+      "passes": 6,
+      "actions": 74,
+      "checkedCalls": 74,
+      "observations": 39,
+      "actionInputs": 28,
+      "files": 1,
+      "boards": {
+        "canvas": 1
+      },
+      "failures": [],
+      "passedByKind": {
+        "ticket": 3,
+        "lookup": 1,
+        "export": 1,
+        "tap": 1
+      },
+      "passedMissing": 1,
+      "passedRemix": 2,
+      "versusRelease": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [],
+        "moves": [],
+        "commands": []
+      },
+      "versusNative": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [],
+        "moves": [],
+        "commands": [],
+        "views": [
+          930839132
+        ],
+        "beforeAction": [
+          930839132
+        ],
+        "dispatchViews": [],
+        "files": [],
+        "rgb": [],
+        "mask": [],
+        "last_view": []
+      },
+      "rows": [
+        {
+          "seed": 930839132,
+          "kind": "ticket",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "7d0f5befa60d5e1d9027e95f1e67314ff27bd351644338004b4229e8d1ecb462"
+        },
+        {
+          "seed": 930839141,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "7b8262bf4232aef943aca88fe4b1c534c08510aaa027ddf7db8470b9ee952bf8"
+        },
+        {
+          "seed": 930839166,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "13a0e7ff12f8b0a93b5d689463071e32a6d689c1630d2823b7b42ac411976c48"
+        },
+        {
+          "seed": 930839168,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "be285ba48e43d1a5de893b6c7dc263dba59657fd6c8da54f3157977455fad3eb"
+        },
+        {
+          "seed": 930839204,
+          "kind": "ticket",
+          "success": true,
+          "actions": 25,
+          "published": 25,
+          "native": 25,
+          "result": "2b7d2aaf3fa161aef720e414285a204cef7102ee007e5b63c6416456e32b9746"
+        },
+        {
+          "seed": 930839210,
+          "kind": "export",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "ac3c42b81e56bdc65ce7a908969c6ca58aba8cb934e64f613b2ebf8a4b7a0133"
+        }
+      ],
+      "outerLineRecords": 2379,
+      "nativeActions": 74
+    },
+    "frozen": {
+      "release": {
+        "chromium": "143.0.7499.4",
+        "passes": 96,
+        "actions": 805
+      },
+      "source": "evidence/policy.py",
+      "sourceHash": "952fd229df59f6d4f20dd7c43e8a6c892b6f6fe55fa17b002e99a3c66fd37ce3",
+      "trials": 6,
+      "passes": 6,
+      "actions": 75,
+      "checkedCalls": 75,
+      "observations": 40,
+      "actionInputs": 28,
+      "files": 1,
+      "boards": {
+        "canvas": 1
+      },
+      "failures": [],
+      "passedByKind": {
+        "ticket": 3,
+        "lookup": 1,
+        "export": 1,
+        "tap": 1
+      },
+      "passedMissing": 1,
+      "passedRemix": 2,
+      "versusRelease": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [],
+        "moves": [],
+        "commands": []
+      },
+      "versusNative": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [],
+        "moves": [],
+        "commands": [],
+        "views": [
+          930839132
+        ],
+        "beforeAction": [
+          930839132
+        ],
+        "dispatchViews": [],
+        "files": [],
+        "rgb": [],
+        "mask": [],
+        "last_view": []
+      },
+      "rows": [
+        {
+          "seed": 930839132,
+          "kind": "ticket",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "7d0f5befa60d5e1d9027e95f1e67314ff27bd351644338004b4229e8d1ecb462"
+        },
+        {
+          "seed": 930839141,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "7b8262bf4232aef943aca88fe4b1c534c08510aaa027ddf7db8470b9ee952bf8"
+        },
+        {
+          "seed": 930839166,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "68bb0951c65e3ac7a2b38e19dbff9c3c78dd9b125d3c7f80103cb51f0cf485e6"
+        },
+        {
+          "seed": 930839168,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "be285ba48e43d1a5de893b6c7dc263dba59657fd6c8da54f3157977455fad3eb"
+        },
+        {
+          "seed": 930839204,
+          "kind": "ticket",
+          "success": true,
+          "actions": 26,
+          "published": 26,
+          "native": 26,
+          "result": "2b7d2aaf3fa161aef720e414285a204cef7102ee007e5b63c6416456e32b9746"
+        },
+        {
+          "seed": 930839210,
+          "kind": "export",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "ac3c42b81e56bdc65ce7a908969c6ca58aba8cb934e64f613b2ebf8a4b7a0133"
+        }
+      ],
+      "outerLineRecords": 2187,
+      "nativeActions": 75
+    }
+  },
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "python": "3.14.2",
+    "pillow": "12.2.0",
+    "jspi": true,
+    "path": "prefix"
+  },
+  "traceHash": "07cabfd5c483dbdf5da146b1491cffb32bc86162ba6d034d04deba09246be1bb"
+}

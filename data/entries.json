@@ -677,6 +677,38 @@
     }
   },
   {
+    "id": "g1world",
+    "category": "control",
+    "name": [
+      "G1-WorldBench · Cup and carton",
+      "G1-WorldBench · 放杯与搬箱"
+    ],
+    "author": "kaku-san",
+    "year": 2026,
+    "summary": [
+      "When a cup lands upright, has the hand supported it all the way down? Measure the gap between letting go and touching the stand.",
+      "杯子最后立住了，手指是否一直托到台面？逐拍检查松手和落地之间的间隙。"
+    ],
+    "links": {
+      "Code": "https://github.com/kaku-san/g1-photoreal-bench/tree/83185b52689bfb80c1d2c90032ad96faea07c86b",
+      "Cup": "https://github.com/kaku-san/g1-photoreal-bench/blob/83185b52689bfb80c1d2c90032ad96faea07c86b/heuristic-results/README.md",
+      "Carton": "https://github.com/kaku-san/g1-photoreal-bench/blob/83185b52689bfb80c1d2c90032ad96faea07c86b/results/warehouse_discovery/README.md",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/g1world"
+    },
+    "detail": [
+      "An agent adjusted wrist height using contact measurements on eight starts. The 10 mm rule passed all four fresh starts. The cup grip uses a profile derived from 134 demonstrations. A separate carton experiment used wrist loads to raise passes from 11 to 16 of 20. All 84 simulated verdicts matched across native MuJoCo, Chrome and the published records. Nine sampled cup peaks differed.",
+      "智能体用八个开局的接触记录调整腕高，10 毫米版在四个新开局中全部通过。放杯沿用由 134 条示教得出的抓握参数。独立的搬箱实验使用腕部载荷，追加组从 11/20 提高到 16/20。全部 84 局仿真的原生、Chrome 与作者判定相同。九局放杯的采样峰值有差异。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/kaku-san/g1-photoreal-bench/blob/83185b52689bfb80c1d2c90032ad96faea07c86b/heuristic-results/README.md",
+      "why": [
+        "Astra revised the cup controller after measuring unsupported landings, then reduced impact. The carton study reports a feedback rule and paired tests. The report does not attribute the carton revision to an agent.",
+        "Astra 根据放杯时的悬空记录修改控制器，随后降低落地冲击。搬箱报告提供了反馈规则和配对测试，未说明修改者是智能体。"
+      ]
+    }
+  },
+  {
     "id": "g1walk",
     "category": "control",
     "name": [
@@ -4876,6 +4908,40 @@
     "topic": "solved-jepa"
   },
   {
+    "id": "retry",
+    "category": "control",
+    "name": [
+      "When is a pick complete?",
+      "抓取何时才算完成？"
+    ],
+    "author": "Marc Puig",
+    "year": 2026,
+    "summary": [
+      "The gripper drops a block into a bin. Waiting one second before checking turns 58 early completion reports into verified deliveries on 100 clear-view starts.",
+      "夹爪把方块放进料箱。清晰视野下测试 100 个开局，把检查推迟一秒，58 次过早宣告完成都变成了有效送达。"
+    ],
+    "links": {
+      "Code": "https://github.com/mpuig/gw-robotlab-exp-002/blob/3d72560856f995cd3e156a28f2f759b825978ed8/rules/supervisor_b.py",
+      "Project": "https://github.com/mpuig/gw-robotlab-exp-002/tree/3d72560856f995cd3e156a28f2f759b825978ed8",
+      "Development": "https://github.com/mpuig/gw-robotlab-exp-002/blob/3d72560856f995cd3e156a28f2f759b825978ed8/evidence/dev/REPORT.md",
+      "Protocol": "https://github.com/mpuig/gw-robotlab-exp-002/blob/3d72560856f995cd3e156a28f2f759b825978ed8/TIMED.md",
+      "Results": "https://github.com/mpuig/gw-robotlab-exp-002/blob/3d72560856f995cd3e156a28f2f759b825978ed8/timed-v1/REPORT.md",
+      "Simulator": "https://github.com/mpuig/gw-robotlab-exp-002/blob/3d72560856f995cd3e156a28f2f759b825978ed8/workcell.py"
+    },
+    "detail": [
+      "Five offline rules share one retry and four noisy sensor readings. The judge independently tracks all eight corners for one continuous second. Under intermittent occlusion B with a timer asked for help 43 times. A simpler rule accepted one delayed reading and finished all 100 trials.",
+      "5 条离线规则都只有 1 次重试、4 次带噪读数。裁判独立检查方块八个角是否连续一秒在箱内。交替遮挡时，B 加计时器仍有 43 次求助，只需一次延时阳性读数的规则则通过全部 100 局。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/mpuig/gw-robotlab-exp-002/blob/3d72560856f995cd3e156a28f2f759b825978ed8/TIMED.md",
+      "why": [
+        "A coding agent wrote B from a brief before its first simulator test. Timing failures in the first study motivated the timer and shorter decision rules. The follow-up froze these rules before drawing new offsets.",
+        "编程智能体按说明写出 B，首次仿真前已冻结。首轮的过早报告促成了加入计时器与简化判断的后续实验。新规则冻结后才抽取新偏移。"
+      ]
+    }
+  },
+  {
     "id": "giuliano",
     "category": "control",
     "name": [
@@ -8486,8 +8552,8 @@
       "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/offline-browser"
     },
     "detail": [
-      "On the same 96 synthetic cases, round 2 passed 84. Round 3 and its 6,905-byte version each passed all 96. Our offline Chromium rerun reproduced every verdict, answer, download and event. Eleven action sequences varied across the 288 runs.",
-      "在同一批 96 个合成任务上，第二轮通过 84 个。第三轮及其 6,905 字节压缩版各通过 96 个。本站离线运行 Chromium，288 次的判定、答案、下载和页面事件都一致，11 次的动作序列存在差异。"
+      "Round 2 passed 84 of 96 synthetic tasks. Both round 3 and its 6,905-byte version passed all 96. Chrome matched the published verdicts, answers, events and CSV files in all 288 runs. It made the same 815 requests for actions. The number of read or wait operations differed in 56 runs. Two canvas images differed under a pop-up, with identical target masks.",
+      "在同一批 96 个合成任务上，第二轮通过 84 个，第三轮及其 6,905 字节版各通过 96 个。Chrome 的 288 次判定、答案、事件和 CSV 内容与作者记录一致，815 次操作请求也都相同。56 次运行的读页或等待次数有出入，两张画布被弹窗覆盖后的像素有差异，目标掩码一致。"
     ],
     "scope": {
       "kind": "named",

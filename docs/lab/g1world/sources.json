@@ -1,0 +1,379 @@
+{
+  "code": {
+    "repo": "kaku-san/g1-photoreal-bench",
+    "sha": "83185b52689bfb80c1d2c90032ad96faea07c86b",
+    "files": {
+      "heuristic.py": {
+        "size": 823,
+        "sha256": "c41ebd7d07447941068ec04f13c29f09b3196d197da4181052d53dc11448bb79",
+        "use": "cup"
+      },
+      "scene.py": {
+        "size": 255,
+        "sha256": "ce91d77ceddbd61678486146244c9c8b049e5a463624289483cc8c808222c825",
+        "use": "cup"
+      },
+      "fixtures.py": {
+        "size": 3818,
+        "sha256": "562d20db020ce8a4e9bbf2ab7089c78c6785192f62102b833b27d5b5ca8a1db5",
+        "use": "cup"
+      },
+      "policy.py": {
+        "size": 5185,
+        "sha256": "4d7b3d540d8c1c7ba63422a04b0a3a0cfc36e6c84f02a5401227fa2e1a8f5719",
+        "use": "cup"
+      },
+      "skills.json": {
+        "size": 561,
+        "sha256": "0e6bd4c9f32aad8a9050295b107d52bff142b2d82d8a6b93a83cfb11d873f4da",
+        "use": "cup"
+      },
+      "core/v1_scene.py": {
+        "size": 3791,
+        "sha256": "7a3368c5e8bba318359b909ea7ebe5dd801d759bc8c608c085d99d3be7a2d145",
+        "use": "cup"
+      },
+      "core/v1_record.py": {
+        "size": 8658,
+        "sha256": "29bf198c2b24f4c9865c53a54426e25c394842401e60878f4847bfe3ef946e98",
+        "use": "cup"
+      },
+      "heuristic-results/fit.json": {
+        "size": 192,
+        "sha256": "41e28fe755a4a2dd65ffe873c0f22c79ea8b0e8b56320e61aede7db58d4dc030",
+        "use": "cup"
+      },
+      "heuristic_fit.py": {
+        "size": 1436,
+        "sha256": "600358cd75b4b01ce928dad3f63c0e98cbcefdb702ebf0182d626aae7b03b15e",
+        "use": "cup"
+      },
+      "heuristic-results/selection.json": {
+        "size": 668,
+        "sha256": "72c8c9388bae4810ee1cf3b11711142e2759bc8fc4a864d7972cf78d664d4812",
+        "use": "cup"
+      },
+      "scripts/warehouse_discovery.py": {
+        "size": 4026,
+        "sha256": "c8219a358a5b4c31b0b14af0212cc58c3fbce53d02ffbdc515e94adb532f795f",
+        "use": "carton"
+      },
+      "core/record.py": {
+        "size": 3715,
+        "sha256": "68205d8f51f5196044d47a73ea6eca891a58090d8aaebddbacb1975e0b79534d",
+        "use": "carton"
+      },
+      "core/robot.py": {
+        "size": 3562,
+        "sha256": "ab263e02d5c1e186ff644af50b4d40f04d163807d44705bf8f9c1babfe8a920f",
+        "use": "carton"
+      },
+      "core/audit.py": {
+        "size": 1993,
+        "sha256": "449a565d56071f1fa954b2eca41117cf11bde0dfe0f46acea2fb40abed46b226",
+        "use": "carton"
+      },
+      "worlds/warehouse/audit.py": {
+        "size": 5996,
+        "sha256": "344207cd016122bed04671b026bcb35213f765e5c8a4491bfe010f1c6229ea02",
+        "use": "carton"
+      },
+      "worlds/warehouse/physics.py": {
+        "size": 7966,
+        "sha256": "a00575aba52c770a0f82075e25b9394d42a542268a2f2d7f044397355540bf61",
+        "use": "carton"
+      },
+      "worlds/warehouse/stage.py": {
+        "size": 6477,
+        "sha256": "92df4e35cc9fa505f6e466f153e967fa9508b13a13ec36c4ba86e6c51a77966f",
+        "use": "carton"
+      },
+      "policies/wbc_balance.py": {
+        "size": 4924,
+        "sha256": "99b53993a4fdc5c5c70aa264d2a7b1a1037f413ad107d57b6ef823868afe99ba",
+        "use": "carton"
+      },
+      "record.py": {
+        "size": 226,
+        "sha256": "73165919f9b86a34d4bcf9f19020090ffc10394241c23569e06318e113602b1d",
+        "use": "evidence"
+      },
+      "audit.py": {
+        "size": 232,
+        "sha256": "20405e1ac548cb79c49e4e639d8b89c41d86797a5ca3b8f5a488d1abb7e61121",
+        "use": "evidence"
+      },
+      "core/v1_audit.py": {
+        "size": 4159,
+        "sha256": "78385b89f20a61b879881027d73143a95126717681656aab0a1aef23edc6a4c7",
+        "use": "evidence"
+      },
+      "heuristic_eval.py": {
+        "size": 2219,
+        "sha256": "5fd91fd1ba4668d74cb21acb3cb906addcf3a13e8fbf52f9e43200b330e4f43f",
+        "use": "evidence"
+      },
+      "heuristic_report.py": {
+        "size": 5273,
+        "sha256": "155c363ce22bf808f2b154e4bd98918d3ff2d5859dfb0b276ca8e659dd9ac68c",
+        "use": "evidence"
+      },
+      "core/leaderboard.py": {
+        "size": 7953,
+        "sha256": "e2e0347a3343d46ca6a7b8f5648fc3c743e409b874c9fd2bc3b8336058a0b40a",
+        "use": "evidence"
+      },
+      "scripts/warehouse_repeat.py": {
+        "size": 1926,
+        "sha256": "d07e02eb2f91a47499a71bd3588f107158fb74b0c2f240bb1e1064a919e240e5",
+        "use": "evidence"
+      },
+      "results/warehouse_discovery/repeat.csv": {
+        "size": 3178,
+        "sha256": "65e847fedc19910e7e61c5b45babed91d80a20b4ecdb29bb9ae648232bbbb6ce",
+        "use": "evidence"
+      },
+      "results/warehouse_discovery/paired.json": {
+        "size": 14492,
+        "sha256": "37a15b8f702ff9c54a8eec3a97b534130ecef4577f705b4d4e5f7d8ff6c684f3",
+        "use": "evidence"
+      },
+      "heuristic-results/trials.csv": {
+        "size": 13095,
+        "sha256": "673809743d578c2ad4d1b1f1cc40b446ba6020552f023241db4c70915a09d9bb",
+        "use": "evidence"
+      },
+      "heuristic-results/README.md": {
+        "size": 5361,
+        "sha256": "6b9c078d56794d643704af281e159a9c70b7bbbc4f3d4be087f65dc1a7bd1881",
+        "use": "evidence"
+      },
+      "V1.md": {
+        "size": 8121,
+        "sha256": "260658b3ceb5fe9fe863a043cc95e8c0c2fe2e704a7608dcec9d2ac88fe7b8ba",
+        "use": "evidence"
+      },
+      "README.md": {
+        "size": 19476,
+        "sha256": "b38f59a815116daaa54751554b64e7ba8ce705d904d9a7251937828428b53a1d",
+        "use": "evidence"
+      },
+      "pyproject.toml": {
+        "size": 209,
+        "sha256": "f18f789423e1a60f6e8001feb6e811cb45bb4213ce6eac6448369f94dca3a01e",
+        "use": "evidence"
+      },
+      "setup.sh": {
+        "size": 342,
+        "sha256": "2043dd91f6826324efb355f493fc253bb73daa7c2188a2917f00396a91c75451",
+        "use": "evidence"
+      }
+    }
+  },
+  "model": {
+    "repo": "luckyrobots/g1-manipulation-challenge",
+    "sha": "0e9d1f9b61772905c9f7997b527f221dc7800fc9",
+    "files": {
+      "g1.xml": {
+        "size": 40216,
+        "sha256": "f2fed7e512b12f9817b37e95885b14ee182788bcf1eb4491e12aef382dcc5eab"
+      },
+      "assets/head_link.obj": {
+        "size": 7767912,
+        "sha256": "bcdeba34a6a54bbc401ea0113c259cca646442b8dbf65e56fe50756595a44381"
+      },
+      "assets/left_ankle_pitch_link.obj": {
+        "size": 613450,
+        "sha256": "7ef790619d46e8c5c06f56149023e1b4b5488550b1d06abd8d6ca020730d4d93"
+      },
+      "assets/left_ankle_roll_link.obj": {
+        "size": 5558051,
+        "sha256": "fd87e6996a0dc7162cf8b45f722bf494b8863ce94becc4bd662c8e9471b2aef1"
+      },
+      "assets/left_elbow_link.obj": {
+        "size": 745851,
+        "sha256": "dc7f3148ef2d5fc94d213638b51c1c370dfc070ee8d8ad136f1fde5f70aff2ad"
+      },
+      "assets/left_hand_index_0_link.STL": {
+        "size": 475984,
+        "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892"
+      },
+      "assets/left_hand_index_1_link.STL": {
+        "size": 1521784,
+        "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06"
+      },
+      "assets/left_hand_middle_0_link.STL": {
+        "size": 475984,
+        "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892"
+      },
+      "assets/left_hand_middle_1_link.STL": {
+        "size": 1521784,
+        "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06"
+      },
+      "assets/left_hand_palm_link.STL": {
+        "size": 2140184,
+        "sha256": "23a486b75bd78a9bf03cec25d84d87f97f3dae038cf21a743b6d469b337e4004"
+      },
+      "assets/left_hand_thumb_0_link.STL": {
+        "size": 8884,
+        "sha256": "a90c721661c0622685488a3c74d1e122c7da89242d3a1daef75edb83422d05e0"
+      },
+      "assets/left_hand_thumb_1_link.STL": {
+        "size": 475984,
+        "sha256": "445c54a45bc13ce36001556f66bc0f49c83cb40321205ae4d676bb2874325684"
+      },
+      "assets/left_hand_thumb_2_link.STL": {
+        "size": 1521784,
+        "sha256": "3d8dbe5085acfc213d21aa8b0782e89cd79084e9678f3a85fc7b04a86b029db5"
+      },
+      "assets/left_hip_pitch_link.obj": {
+        "size": 1518316,
+        "sha256": "d8d5952c703d4a8520b9a1ff67fc94bc38f8cf7b03bd9b8dac0e4c4824c47acd"
+      },
+      "assets/left_hip_roll_link.obj": {
+        "size": 1624506,
+        "sha256": "bd0368afbfb110aaa3c5afc13680bec35d4a866071dae934f53ae0e1309d1b8c"
+      },
+      "assets/left_hip_yaw_link.obj": {
+        "size": 2515575,
+        "sha256": "01f71522ff9737b9d9bafaa6f31216155b7ec4792083806833b709c0e06a373b"
+      },
+      "assets/left_knee_link.obj": {
+        "size": 7267119,
+        "sha256": "8c80efe68f456daa9938f43aadb53166bd440d3d3d1061c3b10be42b6dc194ff"
+      },
+      "assets/left_shoulder_pitch_link.obj": {
+        "size": 1486668,
+        "sha256": "70c90b0919c70686962e8e5551b2ae77790122207f7d543fb1743cc2bac34368"
+      },
+      "assets/left_shoulder_roll_link.obj": {
+        "size": 3384092,
+        "sha256": "9c31af7cbc521daa654190afcad3378678e789eef797965d75fd8649afa6cb7f"
+      },
+      "assets/left_shoulder_yaw_link.obj": {
+        "size": 2121472,
+        "sha256": "c1caeee02b97f7ffd26ce8741635ddbb88f03798b8de6678b16631f2402b6ac6"
+      },
+      "assets/left_wrist_pitch_link.obj": {
+        "size": 695437,
+        "sha256": "7a67bd0c46273000857e32e65c32bad7930644ce499847effd7a8ae54a7d835a"
+      },
+      "assets/left_wrist_roll_link.obj": {
+        "size": 2946517,
+        "sha256": "dc87f2718bc2263d7aeaf9a46a073b68154ab6f38118bcd459eb31c96ffecb56"
+      },
+      "assets/left_wrist_yaw_link.obj": {
+        "size": 2632279,
+        "sha256": "520c61c3fd1ce834f424bacd12cddd1cf433914d3e8b2ea5171e3c0b005d90b0"
+      },
+      "assets/logo_link.obj": {
+        "size": 2016446,
+        "sha256": "9137c5b0bb0f9fb2ee5f6fa58f4e7913c866631935b43953a84d09b4eb165924"
+      },
+      "assets/pelvis.obj": {
+        "size": 8662517,
+        "sha256": "c8e13b2d8d72ffee9f147c61e901ccb910da3d29d6c518d93940f9e14c34af4f"
+      },
+      "assets/pelvis_contour_link.obj": {
+        "size": 15251435,
+        "sha256": "949df75c79eeb18039865a7e909d7422befe413e1331781f2532052295af7637"
+      },
+      "assets/right_ankle_pitch_link.obj": {
+        "size": 614089,
+        "sha256": "287309d33a117eeae383a31697a8a69efadefec3507bdd81e3c588e9c5a1d5bf"
+      },
+      "assets/right_ankle_roll_link.obj": {
+        "size": 5562121,
+        "sha256": "4f590b23edbaf5bb8b60b2ecf21ef4f58a889ecea319d6eedf8a80de997ac707"
+      },
+      "assets/right_elbow_link.obj": {
+        "size": 749121,
+        "sha256": "c2fd96504ddc473a8efdeb3a6f3f871287c43e66d28d6f75e32d19707ed5f369"
+      },
+      "assets/right_hand_index_0_link.STL": {
+        "size": 475984,
+        "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d"
+      },
+      "assets/right_hand_index_1_link.STL": {
+        "size": 1521784,
+        "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d"
+      },
+      "assets/right_hand_middle_0_link.STL": {
+        "size": 475984,
+        "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d"
+      },
+      "assets/right_hand_middle_1_link.STL": {
+        "size": 1521784,
+        "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d"
+      },
+      "assets/right_hand_palm_link.STL": {
+        "size": 2140184,
+        "sha256": "86c0b231cc44477d64a6493e5a427ba16617a00738112dd187c652675b086fb9"
+      },
+      "assets/right_hand_thumb_0_link.STL": {
+        "size": 8884,
+        "sha256": "544298d0ea1088f5b276a10cc6a6a9e533efdd91594955fdc956c46211d07f83"
+      },
+      "assets/right_hand_thumb_1_link.STL": {
+        "size": 475984,
+        "sha256": "0a9a820da8dd10f298778b714f1364216e8a5976f4fd3a05689ea26327d44bf6"
+      },
+      "assets/right_hand_thumb_2_link.STL": {
+        "size": 1521784,
+        "sha256": "3f1bfb37668e8f61801c8d25f171fa1949e08666be86c67acad7e0079937cc45"
+      },
+      "assets/right_hip_pitch_link.obj": {
+        "size": 1527108,
+        "sha256": "22443e7c096eb84de9c88aa170a0d527c879770f34507d78ed838bc9b3c6d4e2"
+      },
+      "assets/right_hip_roll_link.obj": {
+        "size": 1628958,
+        "sha256": "16247c4d230f9dba7b368f1fca46757822386d444b91399bc88b934ead7274fd"
+      },
+      "assets/right_hip_yaw_link.obj": {
+        "size": 2522611,
+        "sha256": "16a9b2f366ee12a17f2c882f78ce3cf527f7e5b7ba606de6e0293a358b305819"
+      },
+      "assets/right_knee_link.obj": {
+        "size": 7248935,
+        "sha256": "f8ded22d8c611a9a6f3d264cbe5eda8382365114fead52c6a9a7ccb631c3d9a3"
+      },
+      "assets/right_shoulder_pitch_link.obj": {
+        "size": 1496372,
+        "sha256": "6afe4982f35091d1339b64adf109f41c050a8f8b3c46867e6ee55d8b864edaec"
+      },
+      "assets/right_shoulder_roll_link.obj": {
+        "size": 3403337,
+        "sha256": "a96fee43fa3abdde72dca2be0adec402e757f68e7d6c041d610696dd6891a020"
+      },
+      "assets/right_shoulder_yaw_link.obj": {
+        "size": 2118467,
+        "sha256": "337c0738ea16d335be01c5d6eb0f1f39ef5e01fdcb84f5449035f347d7b4bae5"
+      },
+      "assets/right_wrist_pitch_link.obj": {
+        "size": 663484,
+        "sha256": "4a4e5876a467bccfb991be9f8a9db1f466c6127e07bda4689df1f436e6406945"
+      },
+      "assets/right_wrist_roll_link.obj": {
+        "size": 2961073,
+        "sha256": "6fb20989934f8dd6c10320073578d22513e53064fddf4061513b23ce59c7d8f1"
+      },
+      "assets/right_wrist_yaw_link.obj": {
+        "size": 2873722,
+        "sha256": "2b8172c8e9f1100c64964cb81f13d3349efc4ccc5485d4892938a2fd80584c40"
+      },
+      "assets/torso_link_rev_1_0.obj": {
+        "size": 21824558,
+        "sha256": "164b1f8b8d3b3e4a083fab26a88e02c9678a7f5dcda5969390e5dd69e74db91f"
+      },
+      "assets/waist_roll_link_rev_1_0.obj": {
+        "size": 731523,
+        "sha256": "3eb4f8aa3133cc441dc8feee606c83ebfa59ea679665774775b49b0cbd4c5306"
+      },
+      "assets/waist_yaw_link_rev_1_0.obj": {
+        "size": 5358020,
+        "sha256": "4881720b46a2793c9bdbed8d527b9e258f73c91ccb9939e0e74b3eaa30ca59d0"
+      }
+    }
+  }
+}

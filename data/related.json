@@ -623,6 +623,36 @@
     }
   },
   {
+    "id": "nwk-rise",
+    "category": "control",
+    "name": [
+      "Rolling over to stand up",
+      "翻身再起立"
+    ],
+    "author": "NWK / 野分機械",
+    "year": 2026,
+    "summary": [
+      "A physical robot rolls from its back onto its front and gets up along an open-loop trajectory. NWK asked Codex for the motion after an earlier reinforcement learning search struggled to converge.",
+      "真机从仰卧翻成俯卧，再沿开环轨迹起身。NWK 说，先前用强化学习搜索起身动作难以收敛，随后请 Codex 编写这段动作。"
+    ],
+    "links": {
+      "X": "https://x.com/RoboSafs01075/status/2138619083126178154",
+      "Follow-up": "https://x.com/RoboSafs01075/status/2138639997612044416"
+    },
+    "detail": [
+      "Rolling over lets the back and front starts share a single prone-to-standing motion. The author proposes using this trajectory as a future reference for a feedback policy. The clip shows a hardware attempt. The posts give no trial count or frozen controller.",
+      "先翻身，可以让仰卧和俯卧共用同一套俯卧起立动作。作者计划以后把轨迹作为闭环策略的参考。视频展示了一次真机尝试，帖子未给出连续试验统计或冻结的控制器。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/RoboSafs01075/status/2138619083126178154",
+      "why": [
+        "This is a useful comparison for open-loop motion. The available posts show no cycle of measuring a failure, editing the program and retesting it. A hardware clip alone cannot establish a transfer rate.",
+        "这个例子可用于理解开环运动。公开帖没有给出根据具体失败修改程序后再测的记录，单段真机录像也不能给出迁移成功率。"
+      ]
+    }
+  },
+  {
     "id": "latentbench",
     "category": "discovery",
     "name": [

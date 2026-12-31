@@ -142,6 +142,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The original C policy and MuJoCo 3.5.0 run in WebAssembly. We ported the Python wrapper to JavaScript and traced selected C statements. This example uses generated targets. The 95.75% completion rate is the author’s result on a separate motion set available during tuning.',
       '原始 C 策略和 MuJoCo 3.5.0 编译为 WebAssembly，外层 Python 输入处理由 JavaScript 对应实现。页面记录选定 C 语句的真实执行过程。此处的目标动作由程序生成。95.75% 是作者在另一套调参期间也可使用的动作集上报告的完成率。'),
     'boneseed/README.md','boneseed/report.json');
+  if(id==='g1world')return row(t('G1 · Cup and carton · MuJoCo 3.3.2','G1 · 放杯与搬箱 · MuJoCo 3.3.2'),
+    t('The 0, 12 and 10 mm cup settings share eight starts. The frozen 10 mm rule also ran on four new starts. Compare support at release and the peak sampled load.',
+      '放杯的 0、12、10 毫米三版共用八个开局。冻结的 10 毫米版还在四个新位置验收。可核对离手支撑和采样峰值。'),
+    t('The separate carton controller reads the wrists. Fifty-two runs pair six pilot and twenty further starts. See the individual comparisons for browser differences.',
+      '搬箱独立使用腕部反馈。试验六组、追加二十组，两版共 52 局。逐例表列出浏览器差异。'),
+    'g1world/README.md','g1world/compare.csv');
   if(id==='g1-dishes')return row(t('G1 · 19 dishes · MuJoCo 3.3.1','G1 洗碗 · 19 只盘子 · MuJoCo 3.3.1'),
     t('22,008 live motor updates. The author placed 19 centres in the rear bin, native MuJoCo placed 18 and Chrome placed 14. First pinch and release agree at ticks 771 and 864.',
       '实际执行 22,008 拍。以末态盘心判定，作者 19 只、本机原生 18 只、Chrome 14 只落入后槽。三方首盘夹起和离手均为第 771 和 864 拍。'),
@@ -166,6 +172,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The author’s tests control the images and some aperture readings. These checks cover perception, timing and commanded poses. They do not simulate grasp forces or reproduce an Isaac Sim success rate.',
       '原用例生成画面并指定部分夹具开口反馈。这里核对视觉、时序和指令位姿，没有模拟抓取力，也未复测 Isaac Sim 成功率。'),
     'ruhl/README.md','ruhl/checks.json',t('Per-test differences','逐用例差异'));
+  if(id==='retry')return row('EXP-002 · Marc Puig · MuJoCo 4.2',
+    t('Five rules share 100 starts under two visibility conditions. The first pick delivered 42 blocks. All five rules delivered the other 58 on retry. The judge requires all eight corners to stay inside the bin for 500 ticks.',
+      '5 条规则共用 100 个开局，每局测试两种可见性。首次送达 42 个方块，5 条规则都在重试时送达余下的 58 个。八个角必须在箱内连续停留 500 拍才能达标。'),
+    t('With a clear view, B reported completion too early on 58 starts. Adding one second eliminated all 58 early reports. With partial views B still asked for help 43 times. The simpler Delayed rule passed all 100 in each view. This follow-up uses seeded synthetic sensors and no live model.',
+      '视野清晰时 B 有 58 局过早宣告完成，多等 1 秒就消除了这 58 次误报。交替遮挡下 B 仍有 43 次求助。更简单的延时确认规则在两种条件下都通过了 100 局。此后续实验用固定种子的合成读数，全程无需在线模型。'),
+    'retry/README.md','retry/trials.csv');
   if(id==='pushjepa')return row(t('Runze Lv · Wrist depth','Runze Lv · 腕部深度相机'),
     t('The author reports 50/50 layouts with staging, 49/50 without it and 20/20 under dynamics and pose perturbations.',
       '作者报告中间点策略通过 50/50，取消中间点后为 49/50，扰动物理参数和测量位姿时通过 20/20。'),
@@ -835,6 +847,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Distance measures geometric error. Lower is better. Recognition at 25%, 50% and 75% visible ink was 52%, 73% and 84% in the author’s report. We did not rerun the recognizer. Free drawing uses the author’s iterative loop.',
       '距离衡量几何误差，越小越好。显示 25%、50%、75% 墨迹时，作者报告识别率为 52%、73%、84%。此处未复跑识别器。手绘采用作者的逐笔续画循环。'),
     'sketch-4kb/README.md','sketch-4kb/results.json');
+  if(id==='offline-browser')return row(t('Heuristic Computer Use · Offline workbench','Heuristic Computer Use · 离线工作台'),
+    t('Chrome matched the published and native verdicts, answers, events and CSV content on all 288 runs. Round 2 passed 84 of 96. Both later versions passed 96. All 72 target-color masks matched.',
+      '288 次运行中，Chrome 的判定、答案、事件和 CSV 内容均与发布记录及原生复测一致。第二轮通过 84/96，后两版各 96/96。72 次目标颜色的逐像素匹配结果均相同。'),
+    t('Only synthetic pages run. Browser timing changed 56 action sequences relative to the release. All clicks, fills, selections and canvas requests agreed. Two covered boards had different RGB pixels.',
+      '只使用合成页面。与发布记录相比，56 次运行的读页或等待次数不同，点击、填表、选择和画布请求都一致。两次被弹窗遮住的画布存在 RGB 像素差异。'),
+    'offline-browser/BROWSER.md','offline-browser/browser.json');
   if(id==='penlogic')return row(t('PenLogic · BIG-Bench Hard','PenLogic · BIG-Bench Hard'),
     t('Browser and native Python matched on the author’s 1,080-question split. The frozen solver got 698 right, with 349 abstentions. Removing the expanded labels gave 692. Qwen3.5-0.8B got 408 in the saved direct-answer run.',
       '浏览器和原生 Python 在作者自定的 1,080 题上逐项统计一致。冻结版答对 698 题，弃答 349 题。移除扩展词表后答对 692 题。作者存档中的 Qwen3.5-0.8B 直接回答答对 408 题。'),

@@ -1,0 +1,3107 @@
+{
+  "commit": "f51784d879813d2e33755322537330d651271a16",
+  "pairing": "seed, variant",
+  "native": {
+    "chromium": "143.0.7499.4",
+    "python": "3.12.15",
+    "pillow": "11.3.0",
+    "playwright": "1.57.0"
+  },
+  "comparisons": {
+    "baseline": {
+      "release": {
+        "chromium": "143.0.7499.4",
+        "passes": 84,
+        "actions": 649
+      },
+      "source": "evidence/02/policy.py",
+      "sourceHash": "cc2bf56698704de67e7635ce882b4cc0e1a31807c5992646c40bd93f4766eeef",
+      "trials": 96,
+      "passes": 84,
+      "actions": 623,
+      "checkedCalls": 623,
+      "observations": 342,
+      "actionInputs": 218,
+      "files": 7,
+      "boards": {
+        "canvas": 22,
+        "composite": 2
+      },
+      "failures": [
+        930839146,
+        930839148,
+        930839166,
+        930839168,
+        930839170,
+        930839172,
+        930839194,
+        930839196,
+        930839204,
+        930839210,
+        930839216,
+        930839218
+      ],
+      "passedByKind": {
+        "ticket": 20,
+        "lookup": 22,
+        "export": 19,
+        "tap": 23
+      },
+      "passedMissing": 48,
+      "passedRemix": 20,
+      "versusRelease": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839136,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839165,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181,
+          930839205
+        ],
+        "moves": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839136,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839165,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181,
+          930839205
+        ],
+        "commands": []
+      },
+      "versusNative": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181
+        ],
+        "moves": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181
+        ],
+        "commands": [],
+        "views": [
+          930839128,
+          930839129,
+          930839131,
+          930839132,
+          930839133,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181
+        ],
+        "beforeAction": [
+          930839132,
+          930839156,
+          930839180
+        ],
+        "dispatchViews": [],
+        "files": [],
+        "rgb": [
+          930839166,
+          930839191
+        ],
+        "mask": [],
+        "last_view": []
+      },
+      "rows": [
+        {
+          "seed": 930839126,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "b0cd4116e76c234bf6ef2227fb43c1cedc111b11ea229ed24f553354eb5b93d2"
+        },
+        {
+          "seed": 930839127,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "185fd67e304351f9f8c1063de2d7e6cd2c80adfbad4fceca7937d2ac3b2a38a3"
+        },
+        {
+          "seed": 930839128,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "51576df5506b3f3f21d7ad546643166df18ca8930eecb0382046e6f623b2fde5"
+        },
+        {
+          "seed": 930839129,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "035e02c4dccf03be3c9fc2649da2a54571baa333a16dd1ce7621933abd7a207d"
+        },
+        {
+          "seed": 930839130,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "304cb78870ac8ad34dd59b8b6af2cce4812b6d6efa72f1fa0422e9eec955621e"
+        },
+        {
+          "seed": 930839131,
+          "kind": "export",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "872ace13177a220fb77a5a7b2d804334968787279f3ca51b8ef64f77c9ce3e58"
+        },
+        {
+          "seed": 930839132,
+          "kind": "ticket",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "7d0f5befa60d5e1d9027e95f1e67314ff27bd351644338004b4229e8d1ecb462"
+        },
+        {
+          "seed": 930839133,
+          "kind": "ticket",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "ea90a138687059dbcdcae2eca015f917b821896c2f9b75709c2102017f97e6ed"
+        },
+        {
+          "seed": 930839134,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "a89662a49b5a4b655d6b8c8d33e3543ad302067d431482cd4ae5e844b440005a"
+        },
+        {
+          "seed": 930839135,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "960d7c2696cdc46ab8d70a1f56982ae35db8cdd17d767e581c963a45db8a28d4"
+        },
+        {
+          "seed": 930839136,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 9,
+          "native": 11,
+          "result": "51f5df6eddaad0b760a1200dddd9f99b6c8c5afbf37f182505266e7883d4daba"
+        },
+        {
+          "seed": 930839137,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "ee73ad38da31a4e4ef9c833b3ac6ffe0854c1e1a74d7dd2232d0a6a2d6422611"
+        },
+        {
+          "seed": 930839138,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "01c7348f8ef13c5a7d46b8311fb5e430504d8528a29fd911e815766868b9315c"
+        },
+        {
+          "seed": 930839139,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "ad225074eec7679366d08b8f05310bc74a9c97972beec6b7b7c472806702d759"
+        },
+        {
+          "seed": 930839140,
+          "kind": "ticket",
+          "success": true,
+          "actions": 23,
+          "published": 23,
+          "native": 23,
+          "result": "a109d5b75533dfab6a2ea27d2b6cdc80bed83ffb2cb9f63fbfeca271b8470532"
+        },
+        {
+          "seed": 930839141,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "7b8262bf4232aef943aca88fe4b1c534c08510aaa027ddf7db8470b9ee952bf8"
+        },
+        {
+          "seed": 930839142,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "a2ca921d75ef139b55d3f67833d76f28cf0ecce92cdeb71cca8a40aaee2d62ec"
+        },
+        {
+          "seed": 930839143,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "66846ecb2440da351fec8822389b5ee719ed5bdb1f835fbc371b0e5e17a70253"
+        },
+        {
+          "seed": 930839144,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "8a7a5d6c41b65ecc127153d1c3c5b7af59badf0510e82d69fc9e8b81d3fd27a4"
+        },
+        {
+          "seed": 930839145,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "d012657ebc8bb42b79e314891f4daf33aea5e4544ded4417008515fdbc558a1d"
+        },
+        {
+          "seed": 930839146,
+          "kind": "export",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "5553d91d267472628ed3275792421d42782573e0412026891095fceb02b00493"
+        },
+        {
+          "seed": 930839147,
+          "kind": "export",
+          "success": true,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "49ec873af36281b8cfa8670e01303812794885280d3b62fdd442659d3cf862da"
+        },
+        {
+          "seed": 930839148,
+          "kind": "ticket",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "11eeab6e1db6d72ef2b99f25a8e8ecbfebbd0816cad001bb1b1b55f90de87f00"
+        },
+        {
+          "seed": 930839149,
+          "kind": "ticket",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "e2008d0ba5c99cfac9bd721b328b730a58b1a636a97b589d3979f6027ea99ffa"
+        },
+        {
+          "seed": 930839150,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "b4544d6d428d761ab57b4e049581e56f7eab07605599734a14bd65f84cc27058"
+        },
+        {
+          "seed": 930839151,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "a2738a31098ed9abf41efa1ccddf463c91876813fb2d9b9cfcefa43aba61106a"
+        },
+        {
+          "seed": 930839152,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "7c8abd08df457540dbc21fad6e010c3e6f4ca4d2fb8768715dc96c0c79f37a56"
+        },
+        {
+          "seed": 930839153,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "d9911eafa209bb06b937ab369ecb1f982e407e161b5a15031205ab067efc77a4"
+        },
+        {
+          "seed": 930839154,
+          "kind": "export",
+          "success": true,
+          "actions": 7,
+          "published": 9,
+          "native": 9,
+          "result": "8f2617e3a686e10fc988cb909ef5b5b192dcf8d57d2de98b9c8ba1c4ceebed9a"
+        },
+        {
+          "seed": 930839155,
+          "kind": "export",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "f8ade48e346fdd5aa54c9c55bea87b0d592506d35a1d239a1911ed91a6bfc5d8"
+        },
+        {
+          "seed": 930839156,
+          "kind": "ticket",
+          "success": true,
+          "actions": 17,
+          "published": 19,
+          "native": 19,
+          "result": "12797c438c7cc8148f093d25ce45601abdc5f3fbb4a466355b5eed6c64ce2e95"
+        },
+        {
+          "seed": 930839157,
+          "kind": "ticket",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "f8110e9ddad543d9c7a4ff4f659f13ecc9cf812b4535163649c99cd3ecdacd55"
+        },
+        {
+          "seed": 930839158,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "52de4cb778212f68c7e8e3c9bb4a3b9f47aac984055860b901e0bf4e946a4196"
+        },
+        {
+          "seed": 930839159,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "9a0b833d4d2a9cd8362c619e102227fefbab636463529fade52d89993628a48e"
+        },
+        {
+          "seed": 930839160,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "c2dd42e703f63296acc22ffcd2ca6583cda30f98a93cb32363282efbee504796"
+        },
+        {
+          "seed": 930839161,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "f152cb5a78a4aa5cac655abd58a4bc7f01085ac6d55b7c0aef6f997d65f18894"
+        },
+        {
+          "seed": 930839162,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "07a8e091421f09912b83f8b4dfdbd628b21529602094869f0908e95b9bb2f4aa"
+        },
+        {
+          "seed": 930839163,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "9d8a45052be98672d89940191837cd4abaac93273561649d7cc63360a927b172"
+        },
+        {
+          "seed": 930839164,
+          "kind": "ticket",
+          "success": true,
+          "actions": 15,
+          "published": 15,
+          "native": 15,
+          "result": "0a5936634743b63e0b95c12592df5cf468e670a756b58222bf94c82369a67e15"
+        },
+        {
+          "seed": 930839165,
+          "kind": "ticket",
+          "success": true,
+          "actions": 11,
+          "published": 9,
+          "native": 11,
+          "result": "c7dfd66d24ecc38a5c84b119509a54f215e15cf90fb30ecc5adadfd041388439"
+        },
+        {
+          "seed": 930839166,
+          "kind": "tap",
+          "success": false,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "96c89b348d4c3b9b932cbbcdfe1cd5879c7d351132c021d7ca30455f31b72d81"
+        },
+        {
+          "seed": 930839167,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "fee6d47a4ac49eece7afbe03a16d26cb83db090c5050e143c1d7da83dda9bccd"
+        },
+        {
+          "seed": 930839168,
+          "kind": "lookup",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "c437490b9645f3679108608b340a8055a9c3ad0891602f8bab7fed25aefccfca"
+        },
+        {
+          "seed": 930839169,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "40dcb3590b15019dc9619bb28c8c8c51351207f4b543b9c635a1ef11dcab1acf"
+        },
+        {
+          "seed": 930839170,
+          "kind": "export",
+          "success": false,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "b62865ede1b926c5b5d22d80480659342cef4622ed62e5981e81641a598316e5"
+        },
+        {
+          "seed": 930839171,
+          "kind": "export",
+          "success": true,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "fcf06fe43298e2f8750b5e28d6005ae4e9e2c993918798ea1d2b43225227b0e4"
+        },
+        {
+          "seed": 930839172,
+          "kind": "ticket",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "09085b2fca241a3704bc21d0a8a20e6c6297b71996277ef01e0e5e1b4dd6b21b"
+        },
+        {
+          "seed": 930839173,
+          "kind": "ticket",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "19dde42d1c68ef84ec18733afaa957bd0242a169c27f44bbf7f41582fc32e48f"
+        },
+        {
+          "seed": 930839174,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "49ba62af7bf3d5a2a3b71c4ca05e5be2c3f9047f97f25c568c91983203da01d1"
+        },
+        {
+          "seed": 930839175,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "4b4d333b63b33252804e8638400e2b2957bb67397fed32ff29d2b9f6c1568ef8"
+        },
+        {
+          "seed": 930839176,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "4d9a1d7e28d8455c6ad41ff00875bdb96341037af49de6ddf3df3fd1cc11599b"
+        },
+        {
+          "seed": 930839177,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "c8df5bf35c5577aab02ddc049f5b61f2d97a4418593d8f6b1720530257383e8f"
+        },
+        {
+          "seed": 930839178,
+          "kind": "export",
+          "success": true,
+          "actions": 7,
+          "published": 9,
+          "native": 9,
+          "result": "5c9cb35a916f740faec9841320a3da7da667e1c4a2b7aee9a517a619cd5cc08d"
+        },
+        {
+          "seed": 930839179,
+          "kind": "export",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "4863c8e470380778784f5a06360cf19c89f4d8844323322f961dc6ffc6b1fac1"
+        },
+        {
+          "seed": 930839180,
+          "kind": "ticket",
+          "success": true,
+          "actions": 15,
+          "published": 17,
+          "native": 17,
+          "result": "339f835df1045e6150ac3c241a07fdb66039cc8c2ce5efa886d6cebf70ce39e0"
+        },
+        {
+          "seed": 930839181,
+          "kind": "ticket",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "1d017c734e81d521f4d16469e0be6710160d4908133fb980c19d4a8940611d86"
+        },
+        {
+          "seed": 930839182,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "c95739600e4d0499aa48ec394e7a56f2c6e61003bbe7ea918f5802ea662abe9b"
+        },
+        {
+          "seed": 930839183,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "d1153173b4de167b5bcbed8efe5ca8eabc9a522ddff508af07b7e52cee8da2ec"
+        },
+        {
+          "seed": 930839184,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "c21871c01cbdaa7347c2ed5f6363b3fb21dd72c494af383e85ee090c3ee63c25"
+        },
+        {
+          "seed": 930839185,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "aef9af56f8df4273b42d8de774993dab1b873cca9357eadc465e6a1bd96642ff"
+        },
+        {
+          "seed": 930839186,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "4fe95da35d78f609fb43cda7c074fe03a834c68083ea6a8e37ec7b441f484ebf"
+        },
+        {
+          "seed": 930839187,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "840edb3882183a1e6043b97bcc9ea6db6d8d7f7e6e84a59453a38d060f25c403"
+        },
+        {
+          "seed": 930839188,
+          "kind": "ticket",
+          "success": true,
+          "actions": 17,
+          "published": 17,
+          "native": 17,
+          "result": "96700d04a8a58ee786cd5b0007d4ad7b464904aab6bb1b01f9b941597370a66d"
+        },
+        {
+          "seed": 930839189,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "f2665731e8dc494ce18dd3e97a67e4ee82276c388f68a2ba381114e420902a11"
+        },
+        {
+          "seed": 930839190,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "4213f32f62d563d79fe8061e3ad972c0af66f452829fd463abde59264cb9aeff"
+        },
+        {
+          "seed": 930839191,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "f065deb8829f307e41ec2f70c3c093e1ba55914ca60e64d0e7562746cbac3ebf"
+        },
+        {
+          "seed": 930839192,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "2a793155ca0c3869d152a55e7c9b2ecd37fb76cd89497ccc580d2be8788789cc"
+        },
+        {
+          "seed": 930839193,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "7c18fcdff0e25881a99f8e54c4c77866809b451d357643d9c810d284b65de143"
+        },
+        {
+          "seed": 930839194,
+          "kind": "export",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "73abd0085dbcff33c57db3c91ef497f788792de4d800047f217d5ded46e47113"
+        },
+        {
+          "seed": 930839195,
+          "kind": "export",
+          "success": true,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "94d6755a37b1275f29618bf8745759abc160b3132f0cc296471205217621d99c"
+        },
+        {
+          "seed": 930839196,
+          "kind": "ticket",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "e9eb754c27b9935a79f9292daa0872bb713b8a5a530c55d12aa9812cf27c5647"
+        },
+        {
+          "seed": 930839197,
+          "kind": "ticket",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "94bc900385085b6a1783cadb3ec814f07f7352852f1fd9b92779b660da608779"
+        },
+        {
+          "seed": 930839198,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "be8bdf33c3fb14c903f584f88e19843b792f8de0b8b8a83546225cf46d3095a1"
+        },
+        {
+          "seed": 930839199,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "313cb1b9089988464f557cd5dd0ba6927bbee8d6065dd8c6ea6cb14cb3c0e25e"
+        },
+        {
+          "seed": 930839200,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "f0280829b75ce8051bf72a4f8ad43c7a312a4fab5f4351bbb1b16e1289cb6547"
+        },
+        {
+          "seed": 930839201,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "1fb6ae5375a76b230ea8538de4f1a30473440a38cdb67c81fb42a5e73a0693c6"
+        },
+        {
+          "seed": 930839202,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "f99b541841f086a170cc8858195a78087fd298ae83df341e34ddd08f8f25104f"
+        },
+        {
+          "seed": 930839203,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "5df424f54a5e04ea70de12df543bf4cb61802e6cf2db173789c6b66aa49ccda6"
+        },
+        {
+          "seed": 930839204,
+          "kind": "ticket",
+          "success": false,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "75da95ce6d18fb2631118843c558c1da2b76052527428dfe9eaa0173e7d3cd55"
+        },
+        {
+          "seed": 930839205,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 7,
+          "native": 9,
+          "result": "523f9daec80cd805441a5570e7648ad6db9a612955e045c6700d29ba9699bae1"
+        },
+        {
+          "seed": 930839206,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "d17a2c28e71059db6de5f8bcd3036406453d169171dd069ac3454544125d018c"
+        },
+        {
+          "seed": 930839207,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "95ad58ca0dd507bc3fb252715d9e2c68f07c6b985e5ec451ed44267788cc40e8"
+        },
+        {
+          "seed": 930839208,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "61fe75e6b115b450c2802114804f9f18e1d6dc5b5ff669d9b75c84382d4496d4"
+        },
+        {
+          "seed": 930839209,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "b191d2af11f78b37215a89f2777d1095cefb4b2b4b7b962a9cb96c9e7b59906c"
+        },
+        {
+          "seed": 930839210,
+          "kind": "export",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "a555f35bcf830bd80015e64174d4b96aea4b09ccbe316e8ff2be65d61f3af113"
+        },
+        {
+          "seed": 930839211,
+          "kind": "export",
+          "success": true,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "99c0895b5d24c6465a9b3947044b028f00188a40246f34564797f2004bcd5f82"
+        },
+        {
+          "seed": 930839212,
+          "kind": "ticket",
+          "success": true,
+          "actions": 17,
+          "published": 17,
+          "native": 17,
+          "result": "8a6aaf6817ec501ab7c3109ec029abe5797aaa33a06cd72fb1aa8ba51de79f08"
+        },
+        {
+          "seed": 930839213,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "00fe2452346784a0736dc83bfe5461e6c89e07ea2b787460449b151bd79678b6"
+        },
+        {
+          "seed": 930839214,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "b7a85ec33b670b06c26043faf520cd80b5688e60441bb05ca529678bc09d79d2"
+        },
+        {
+          "seed": 930839215,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "8721efede8c40a3cb17ab5ce44f8e740231c5d690fcca252128d10c6720f58c1"
+        },
+        {
+          "seed": 930839216,
+          "kind": "lookup",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "050380edf475f8928c8b8096b75a00b1033330e06a14f8f2b73222195a9a1224"
+        },
+        {
+          "seed": 930839217,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "7ffe1c30678b55f3e65793e180f604fe610083e6d3659b6146a7de34b29c1c3c"
+        },
+        {
+          "seed": 930839218,
+          "kind": "export",
+          "success": false,
+          "actions": 1,
+          "published": 1,
+          "native": 1,
+          "result": "f7dd2a9339337eafc96c98c707d7fa18bac00bee374ba0048db5e9a474fbad95"
+        },
+        {
+          "seed": 930839219,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "ca78ad236c46925990d6d52de2743cdf768dedeca2a5a4e80a4da48e355670f0"
+        },
+        {
+          "seed": 930839220,
+          "kind": "ticket",
+          "success": true,
+          "actions": 21,
+          "published": 21,
+          "native": 21,
+          "result": "c4f01c887ab846f2a6f3a8d698f250c1f5a2e9fdfbcb99c3cdc99403bcc26943"
+        },
+        {
+          "seed": 930839221,
+          "kind": "ticket",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "70f141e744f0af40788943b74e8c7446e456ad57790156a867d78fa1857ab3ef"
+        }
+      ],
+      "outerLineRecords": 30426,
+      "nativeActions": 655
+    },
+    "before_compaction": {
+      "release": {
+        "chromium": "143.0.7499.4",
+        "passes": 96,
+        "actions": 794
+      },
+      "source": "evidence/03/policy.py",
+      "sourceHash": "c6503d117991402d863b4cf6812b5c9665c4ca673f3a54656a43ef999f80a2ae",
+      "trials": 96,
+      "passes": 96,
+      "actions": 768,
+      "checkedCalls": 768,
+      "observations": 414,
+      "actionInputs": 281,
+      "files": 12,
+      "boards": {
+        "canvas": 24
+      },
+      "failures": [],
+      "passedByKind": {
+        "ticket": 24,
+        "lookup": 24,
+        "export": 24,
+        "tap": 24
+      },
+      "passedMissing": 48,
+      "passedRemix": 24,
+      "versusRelease": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839145,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839165,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181,
+          930839205
+        ],
+        "moves": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839145,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839165,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181,
+          930839205
+        ],
+        "commands": []
+      },
+      "versusNative": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839136,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181
+        ],
+        "moves": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839136,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181
+        ],
+        "commands": [],
+        "views": [
+          930839128,
+          930839129,
+          930839131,
+          930839132,
+          930839133,
+          930839136,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181
+        ],
+        "beforeAction": [
+          930839132,
+          930839156,
+          930839180
+        ],
+        "dispatchViews": [],
+        "files": [],
+        "rgb": [],
+        "mask": [],
+        "last_view": []
+      },
+      "rows": [
+        {
+          "seed": 930839126,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "b0cd4116e76c234bf6ef2227fb43c1cedc111b11ea229ed24f553354eb5b93d2"
+        },
+        {
+          "seed": 930839127,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "185fd67e304351f9f8c1063de2d7e6cd2c80adfbad4fceca7937d2ac3b2a38a3"
+        },
+        {
+          "seed": 930839128,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "51576df5506b3f3f21d7ad546643166df18ca8930eecb0382046e6f623b2fde5"
+        },
+        {
+          "seed": 930839129,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "035e02c4dccf03be3c9fc2649da2a54571baa333a16dd1ce7621933abd7a207d"
+        },
+        {
+          "seed": 930839130,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "304cb78870ac8ad34dd59b8b6af2cce4812b6d6efa72f1fa0422e9eec955621e"
+        },
+        {
+          "seed": 930839131,
+          "kind": "export",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "872ace13177a220fb77a5a7b2d804334968787279f3ca51b8ef64f77c9ce3e58"
+        },
+        {
+          "seed": 930839132,
+          "kind": "ticket",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "7d0f5befa60d5e1d9027e95f1e67314ff27bd351644338004b4229e8d1ecb462"
+        },
+        {
+          "seed": 930839133,
+          "kind": "ticket",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "ea90a138687059dbcdcae2eca015f917b821896c2f9b75709c2102017f97e6ed"
+        },
+        {
+          "seed": 930839134,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "a89662a49b5a4b655d6b8c8d33e3543ad302067d431482cd4ae5e844b440005a"
+        },
+        {
+          "seed": 930839135,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "960d7c2696cdc46ab8d70a1f56982ae35db8cdd17d767e581c963a45db8a28d4"
+        },
+        {
+          "seed": 930839136,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 11,
+          "result": "51f5df6eddaad0b760a1200dddd9f99b6c8c5afbf37f182505266e7883d4daba"
+        },
+        {
+          "seed": 930839137,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "ee73ad38da31a4e4ef9c833b3ac6ffe0854c1e1a74d7dd2232d0a6a2d6422611"
+        },
+        {
+          "seed": 930839138,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "01c7348f8ef13c5a7d46b8311fb5e430504d8528a29fd911e815766868b9315c"
+        },
+        {
+          "seed": 930839139,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "ad225074eec7679366d08b8f05310bc74a9c97972beec6b7b7c472806702d759"
+        },
+        {
+          "seed": 930839140,
+          "kind": "ticket",
+          "success": true,
+          "actions": 23,
+          "published": 23,
+          "native": 23,
+          "result": "a109d5b75533dfab6a2ea27d2b6cdc80bed83ffb2cb9f63fbfeca271b8470532"
+        },
+        {
+          "seed": 930839141,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "7b8262bf4232aef943aca88fe4b1c534c08510aaa027ddf7db8470b9ee952bf8"
+        },
+        {
+          "seed": 930839142,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "a2ca921d75ef139b55d3f67833d76f28cf0ecce92cdeb71cca8a40aaee2d62ec"
+        },
+        {
+          "seed": 930839143,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "66846ecb2440da351fec8822389b5ee719ed5bdb1f835fbc371b0e5e17a70253"
+        },
+        {
+          "seed": 930839144,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "8a7a5d6c41b65ecc127153d1c3c5b7af59badf0510e82d69fc9e8b81d3fd27a4"
+        },
+        {
+          "seed": 930839145,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 7,
+          "native": 9,
+          "result": "d012657ebc8bb42b79e314891f4daf33aea5e4544ded4417008515fdbc558a1d"
+        },
+        {
+          "seed": 930839146,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "5b5cbe880d06820c7bf77e4e90a575878bbfa07df366feb7e992edcddd69864a"
+        },
+        {
+          "seed": 930839147,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "49ec873af36281b8cfa8670e01303812794885280d3b62fdd442659d3cf862da"
+        },
+        {
+          "seed": 930839148,
+          "kind": "ticket",
+          "success": true,
+          "actions": 15,
+          "published": 15,
+          "native": 15,
+          "result": "572125f88b6a933eda8ce67d42c9a7b6196fb554fc309fdb85986b6add7e0a3d"
+        },
+        {
+          "seed": 930839149,
+          "kind": "ticket",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "e2008d0ba5c99cfac9bd721b328b730a58b1a636a97b589d3979f6027ea99ffa"
+        },
+        {
+          "seed": 930839150,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "b4544d6d428d761ab57b4e049581e56f7eab07605599734a14bd65f84cc27058"
+        },
+        {
+          "seed": 930839151,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "a2738a31098ed9abf41efa1ccddf463c91876813fb2d9b9cfcefa43aba61106a"
+        },
+        {
+          "seed": 930839152,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "7c8abd08df457540dbc21fad6e010c3e6f4ca4d2fb8768715dc96c0c79f37a56"
+        },
+        {
+          "seed": 930839153,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "d9911eafa209bb06b937ab369ecb1f982e407e161b5a15031205ab067efc77a4"
+        },
+        {
+          "seed": 930839154,
+          "kind": "export",
+          "success": true,
+          "actions": 7,
+          "published": 9,
+          "native": 9,
+          "result": "8f2617e3a686e10fc988cb909ef5b5b192dcf8d57d2de98b9c8ba1c4ceebed9a"
+        },
+        {
+          "seed": 930839155,
+          "kind": "export",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "f8ade48e346fdd5aa54c9c55bea87b0d592506d35a1d239a1911ed91a6bfc5d8"
+        },
+        {
+          "seed": 930839156,
+          "kind": "ticket",
+          "success": true,
+          "actions": 17,
+          "published": 19,
+          "native": 19,
+          "result": "12797c438c7cc8148f093d25ce45601abdc5f3fbb4a466355b5eed6c64ce2e95"
+        },
+        {
+          "seed": 930839157,
+          "kind": "ticket",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "f8110e9ddad543d9c7a4ff4f659f13ecc9cf812b4535163649c99cd3ecdacd55"
+        },
+        {
+          "seed": 930839158,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "52de4cb778212f68c7e8e3c9bb4a3b9f47aac984055860b901e0bf4e946a4196"
+        },
+        {
+          "seed": 930839159,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "9a0b833d4d2a9cd8362c619e102227fefbab636463529fade52d89993628a48e"
+        },
+        {
+          "seed": 930839160,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "c2dd42e703f63296acc22ffcd2ca6583cda30f98a93cb32363282efbee504796"
+        },
+        {
+          "seed": 930839161,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "f152cb5a78a4aa5cac655abd58a4bc7f01085ac6d55b7c0aef6f997d65f18894"
+        },
+        {
+          "seed": 930839162,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "07a8e091421f09912b83f8b4dfdbd628b21529602094869f0908e95b9bb2f4aa"
+        },
+        {
+          "seed": 930839163,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "9d8a45052be98672d89940191837cd4abaac93273561649d7cc63360a927b172"
+        },
+        {
+          "seed": 930839164,
+          "kind": "ticket",
+          "success": true,
+          "actions": 15,
+          "published": 15,
+          "native": 15,
+          "result": "0a5936634743b63e0b95c12592df5cf468e670a756b58222bf94c82369a67e15"
+        },
+        {
+          "seed": 930839165,
+          "kind": "ticket",
+          "success": true,
+          "actions": 11,
+          "published": 9,
+          "native": 11,
+          "result": "c7dfd66d24ecc38a5c84b119509a54f215e15cf90fb30ecc5adadfd041388439"
+        },
+        {
+          "seed": 930839166,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "13a0e7ff12f8b0a93b5d689463071e32a6d689c1630d2823b7b42ac411976c48"
+        },
+        {
+          "seed": 930839167,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "fee6d47a4ac49eece7afbe03a16d26cb83db090c5050e143c1d7da83dda9bccd"
+        },
+        {
+          "seed": 930839168,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "be285ba48e43d1a5de893b6c7dc263dba59657fd6c8da54f3157977455fad3eb"
+        },
+        {
+          "seed": 930839169,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "40dcb3590b15019dc9619bb28c8c8c51351207f4b543b9c635a1ef11dcab1acf"
+        },
+        {
+          "seed": 930839170,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "8aae21072fc022e187148ddf4f5cebc2f15e8994d04fc57ce80f63fff45180d1"
+        },
+        {
+          "seed": 930839171,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "fcf06fe43298e2f8750b5e28d6005ae4e9e2c993918798ea1d2b43225227b0e4"
+        },
+        {
+          "seed": 930839172,
+          "kind": "ticket",
+          "success": true,
+          "actions": 19,
+          "published": 19,
+          "native": 19,
+          "result": "286c7756754c7c94ee2fb59f61ef233ad739c3e5d3dfbe6a70e7e123cd744000"
+        },
+        {
+          "seed": 930839173,
+          "kind": "ticket",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "19dde42d1c68ef84ec18733afaa957bd0242a169c27f44bbf7f41582fc32e48f"
+        },
+        {
+          "seed": 930839174,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "49ba62af7bf3d5a2a3b71c4ca05e5be2c3f9047f97f25c568c91983203da01d1"
+        },
+        {
+          "seed": 930839175,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "4b4d333b63b33252804e8638400e2b2957bb67397fed32ff29d2b9f6c1568ef8"
+        },
+        {
+          "seed": 930839176,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "4d9a1d7e28d8455c6ad41ff00875bdb96341037af49de6ddf3df3fd1cc11599b"
+        },
+        {
+          "seed": 930839177,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "c8df5bf35c5577aab02ddc049f5b61f2d97a4418593d8f6b1720530257383e8f"
+        },
+        {
+          "seed": 930839178,
+          "kind": "export",
+          "success": true,
+          "actions": 7,
+          "published": 9,
+          "native": 9,
+          "result": "5c9cb35a916f740faec9841320a3da7da667e1c4a2b7aee9a517a619cd5cc08d"
+        },
+        {
+          "seed": 930839179,
+          "kind": "export",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "4863c8e470380778784f5a06360cf19c89f4d8844323322f961dc6ffc6b1fac1"
+        },
+        {
+          "seed": 930839180,
+          "kind": "ticket",
+          "success": true,
+          "actions": 15,
+          "published": 17,
+          "native": 17,
+          "result": "339f835df1045e6150ac3c241a07fdb66039cc8c2ce5efa886d6cebf70ce39e0"
+        },
+        {
+          "seed": 930839181,
+          "kind": "ticket",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "1d017c734e81d521f4d16469e0be6710160d4908133fb980c19d4a8940611d86"
+        },
+        {
+          "seed": 930839182,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "c95739600e4d0499aa48ec394e7a56f2c6e61003bbe7ea918f5802ea662abe9b"
+        },
+        {
+          "seed": 930839183,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "d1153173b4de167b5bcbed8efe5ca8eabc9a522ddff508af07b7e52cee8da2ec"
+        },
+        {
+          "seed": 930839184,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "c21871c01cbdaa7347c2ed5f6363b3fb21dd72c494af383e85ee090c3ee63c25"
+        },
+        {
+          "seed": 930839185,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "aef9af56f8df4273b42d8de774993dab1b873cca9357eadc465e6a1bd96642ff"
+        },
+        {
+          "seed": 930839186,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "4fe95da35d78f609fb43cda7c074fe03a834c68083ea6a8e37ec7b441f484ebf"
+        },
+        {
+          "seed": 930839187,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "840edb3882183a1e6043b97bcc9ea6db6d8d7f7e6e84a59453a38d060f25c403"
+        },
+        {
+          "seed": 930839188,
+          "kind": "ticket",
+          "success": true,
+          "actions": 17,
+          "published": 17,
+          "native": 17,
+          "result": "96700d04a8a58ee786cd5b0007d4ad7b464904aab6bb1b01f9b941597370a66d"
+        },
+        {
+          "seed": 930839189,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "f2665731e8dc494ce18dd3e97a67e4ee82276c388f68a2ba381114e420902a11"
+        },
+        {
+          "seed": 930839190,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "4213f32f62d563d79fe8061e3ad972c0af66f452829fd463abde59264cb9aeff"
+        },
+        {
+          "seed": 930839191,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "f065deb8829f307e41ec2f70c3c093e1ba55914ca60e64d0e7562746cbac3ebf"
+        },
+        {
+          "seed": 930839192,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "2a793155ca0c3869d152a55e7c9b2ecd37fb76cd89497ccc580d2be8788789cc"
+        },
+        {
+          "seed": 930839193,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "7c18fcdff0e25881a99f8e54c4c77866809b451d357643d9c810d284b65de143"
+        },
+        {
+          "seed": 930839194,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "8bbc889ac4cd775b914ecbab881171e915985d4e1fb3b4ce9e04258e7df80ef6"
+        },
+        {
+          "seed": 930839195,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "94d6755a37b1275f29618bf8745759abc160b3132f0cc296471205217621d99c"
+        },
+        {
+          "seed": 930839196,
+          "kind": "ticket",
+          "success": true,
+          "actions": 17,
+          "published": 17,
+          "native": 17,
+          "result": "0ad8798fe692c72b0fbd3514cde65e2b5767348996e3939dd577a252eb586b25"
+        },
+        {
+          "seed": 930839197,
+          "kind": "ticket",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "94bc900385085b6a1783cadb3ec814f07f7352852f1fd9b92779b660da608779"
+        },
+        {
+          "seed": 930839198,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "be8bdf33c3fb14c903f584f88e19843b792f8de0b8b8a83546225cf46d3095a1"
+        },
+        {
+          "seed": 930839199,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "313cb1b9089988464f557cd5dd0ba6927bbee8d6065dd8c6ea6cb14cb3c0e25e"
+        },
+        {
+          "seed": 930839200,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "f0280829b75ce8051bf72a4f8ad43c7a312a4fab5f4351bbb1b16e1289cb6547"
+        },
+        {
+          "seed": 930839201,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "1fb6ae5375a76b230ea8538de4f1a30473440a38cdb67c81fb42a5e73a0693c6"
+        },
+        {
+          "seed": 930839202,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "f99b541841f086a170cc8858195a78087fd298ae83df341e34ddd08f8f25104f"
+        },
+        {
+          "seed": 930839203,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "5df424f54a5e04ea70de12df543bf4cb61802e6cf2db173789c6b66aa49ccda6"
+        },
+        {
+          "seed": 930839204,
+          "kind": "ticket",
+          "success": true,
+          "actions": 25,
+          "published": 25,
+          "native": 25,
+          "result": "2b7d2aaf3fa161aef720e414285a204cef7102ee007e5b63c6416456e32b9746"
+        },
+        {
+          "seed": 930839205,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 7,
+          "native": 9,
+          "result": "523f9daec80cd805441a5570e7648ad6db9a612955e045c6700d29ba9699bae1"
+        },
+        {
+          "seed": 930839206,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "d17a2c28e71059db6de5f8bcd3036406453d169171dd069ac3454544125d018c"
+        },
+        {
+          "seed": 930839207,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "95ad58ca0dd507bc3fb252715d9e2c68f07c6b985e5ec451ed44267788cc40e8"
+        },
+        {
+          "seed": 930839208,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "61fe75e6b115b450c2802114804f9f18e1d6dc5b5ff669d9b75c84382d4496d4"
+        },
+        {
+          "seed": 930839209,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "b191d2af11f78b37215a89f2777d1095cefb4b2b4b7b962a9cb96c9e7b59906c"
+        },
+        {
+          "seed": 930839210,
+          "kind": "export",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "ac3c42b81e56bdc65ce7a908969c6ca58aba8cb934e64f613b2ebf8a4b7a0133"
+        },
+        {
+          "seed": 930839211,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "99c0895b5d24c6465a9b3947044b028f00188a40246f34564797f2004bcd5f82"
+        },
+        {
+          "seed": 930839212,
+          "kind": "ticket",
+          "success": true,
+          "actions": 17,
+          "published": 17,
+          "native": 17,
+          "result": "8a6aaf6817ec501ab7c3109ec029abe5797aaa33a06cd72fb1aa8ba51de79f08"
+        },
+        {
+          "seed": 930839213,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "00fe2452346784a0736dc83bfe5461e6c89e07ea2b787460449b151bd79678b6"
+        },
+        {
+          "seed": 930839214,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "b7a85ec33b670b06c26043faf520cd80b5688e60441bb05ca529678bc09d79d2"
+        },
+        {
+          "seed": 930839215,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "8721efede8c40a3cb17ab5ce44f8e740231c5d690fcca252128d10c6720f58c1"
+        },
+        {
+          "seed": 930839216,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "f3a6aaa91b3e896f92baaadebbf03430975228fc305c6b1c0881e506ea5fb6a0"
+        },
+        {
+          "seed": 930839217,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "7ffe1c30678b55f3e65793e180f604fe610083e6d3659b6146a7de34b29c1c3c"
+        },
+        {
+          "seed": 930839218,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "b6ff14cc07f18a2a4e3535844c402a3c90bc3c9f0878c19a4868003712b3bbc5"
+        },
+        {
+          "seed": 930839219,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "ca78ad236c46925990d6d52de2743cdf768dedeca2a5a4e80a4da48e355670f0"
+        },
+        {
+          "seed": 930839220,
+          "kind": "ticket",
+          "success": true,
+          "actions": 21,
+          "published": 21,
+          "native": 21,
+          "result": "c4f01c887ab846f2a6f3a8d698f250c1f5a2e9fdfbcb99c3cdc99403bcc26943"
+        },
+        {
+          "seed": 930839221,
+          "kind": "ticket",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "70f141e744f0af40788943b74e8c7446e456ad57790156a867d78fa1857ab3ef"
+        }
+      ],
+      "outerLineRecords": 32949,
+      "nativeActions": 802
+    },
+    "frozen": {
+      "release": {
+        "chromium": "143.0.7499.4",
+        "passes": 96,
+        "actions": 805
+      },
+      "source": "evidence/policy.py",
+      "sourceHash": "952fd229df59f6d4f20dd7c43e8a6c892b6f6fe55fa17b002e99a3c66fd37ce3",
+      "trials": 96,
+      "passes": 96,
+      "actions": 777,
+      "checkedCalls": 777,
+      "observations": 423,
+      "actionInputs": 281,
+      "files": 12,
+      "boards": {
+        "canvas": 24
+      },
+      "failures": [],
+      "passedByKind": {
+        "ticket": 24,
+        "lookup": 24,
+        "export": 24,
+        "tap": 24
+      },
+      "passedMissing": 48,
+      "passedRemix": 24,
+      "versusRelease": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839136,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181,
+          930839205
+        ],
+        "moves": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839136,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181,
+          930839205
+        ],
+        "commands": []
+      },
+      "versusNative": {
+        "spec": [],
+        "task": [],
+        "answer": [],
+        "events": [],
+        "downloads": [],
+        "error": [],
+        "actions": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839165,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181,
+          930839184
+        ],
+        "moves": [
+          930839128,
+          930839129,
+          930839131,
+          930839133,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839165,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181,
+          930839184
+        ],
+        "commands": [],
+        "views": [
+          930839128,
+          930839129,
+          930839131,
+          930839132,
+          930839133,
+          930839152,
+          930839153,
+          930839154,
+          930839155,
+          930839156,
+          930839157,
+          930839165,
+          930839176,
+          930839177,
+          930839178,
+          930839179,
+          930839180,
+          930839181,
+          930839184
+        ],
+        "beforeAction": [
+          930839132,
+          930839156,
+          930839180
+        ],
+        "dispatchViews": [],
+        "files": [],
+        "rgb": [],
+        "mask": [],
+        "last_view": []
+      },
+      "rows": [
+        {
+          "seed": 930839126,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "381475f843f6d1176e2be198a468d67ef51104f0bd4a63d2e69e0866b500d0bb"
+        },
+        {
+          "seed": 930839127,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "185fd67e304351f9f8c1063de2d7e6cd2c80adfbad4fceca7937d2ac3b2a38a3"
+        },
+        {
+          "seed": 930839128,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "51576df5506b3f3f21d7ad546643166df18ca8930eecb0382046e6f623b2fde5"
+        },
+        {
+          "seed": 930839129,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "035e02c4dccf03be3c9fc2649da2a54571baa333a16dd1ce7621933abd7a207d"
+        },
+        {
+          "seed": 930839130,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "304cb78870ac8ad34dd59b8b6af2cce4812b6d6efa72f1fa0422e9eec955621e"
+        },
+        {
+          "seed": 930839131,
+          "kind": "export",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "872ace13177a220fb77a5a7b2d804334968787279f3ca51b8ef64f77c9ce3e58"
+        },
+        {
+          "seed": 930839132,
+          "kind": "ticket",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "7d0f5befa60d5e1d9027e95f1e67314ff27bd351644338004b4229e8d1ecb462"
+        },
+        {
+          "seed": 930839133,
+          "kind": "ticket",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "ea90a138687059dbcdcae2eca015f917b821896c2f9b75709c2102017f97e6ed"
+        },
+        {
+          "seed": 930839134,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "0fc44b9dbe9746aae38f1facd6f3d8da9f09a883d98da968f2b0cca9045b9778"
+        },
+        {
+          "seed": 930839135,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "960d7c2696cdc46ab8d70a1f56982ae35db8cdd17d767e581c963a45db8a28d4"
+        },
+        {
+          "seed": 930839136,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 9,
+          "native": 11,
+          "result": "51f5df6eddaad0b760a1200dddd9f99b6c8c5afbf37f182505266e7883d4daba"
+        },
+        {
+          "seed": 930839137,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "ee73ad38da31a4e4ef9c833b3ac6ffe0854c1e1a74d7dd2232d0a6a2d6422611"
+        },
+        {
+          "seed": 930839138,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "01c7348f8ef13c5a7d46b8311fb5e430504d8528a29fd911e815766868b9315c"
+        },
+        {
+          "seed": 930839139,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "ad225074eec7679366d08b8f05310bc74a9c97972beec6b7b7c472806702d759"
+        },
+        {
+          "seed": 930839140,
+          "kind": "ticket",
+          "success": true,
+          "actions": 24,
+          "published": 24,
+          "native": 24,
+          "result": "a109d5b75533dfab6a2ea27d2b6cdc80bed83ffb2cb9f63fbfeca271b8470532"
+        },
+        {
+          "seed": 930839141,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "7b8262bf4232aef943aca88fe4b1c534c08510aaa027ddf7db8470b9ee952bf8"
+        },
+        {
+          "seed": 930839142,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "92d6dc85c539e16d3379b9918841bce25dd2378c12d4b005530c4ad258c34639"
+        },
+        {
+          "seed": 930839143,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "66846ecb2440da351fec8822389b5ee719ed5bdb1f835fbc371b0e5e17a70253"
+        },
+        {
+          "seed": 930839144,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "8a7a5d6c41b65ecc127153d1c3c5b7af59badf0510e82d69fc9e8b81d3fd27a4"
+        },
+        {
+          "seed": 930839145,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "d012657ebc8bb42b79e314891f4daf33aea5e4544ded4417008515fdbc558a1d"
+        },
+        {
+          "seed": 930839146,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "5b5cbe880d06820c7bf77e4e90a575878bbfa07df366feb7e992edcddd69864a"
+        },
+        {
+          "seed": 930839147,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "49ec873af36281b8cfa8670e01303812794885280d3b62fdd442659d3cf862da"
+        },
+        {
+          "seed": 930839148,
+          "kind": "ticket",
+          "success": true,
+          "actions": 16,
+          "published": 16,
+          "native": 16,
+          "result": "572125f88b6a933eda8ce67d42c9a7b6196fb554fc309fdb85986b6add7e0a3d"
+        },
+        {
+          "seed": 930839149,
+          "kind": "ticket",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "e2008d0ba5c99cfac9bd721b328b730a58b1a636a97b589d3979f6027ea99ffa"
+        },
+        {
+          "seed": 930839150,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "df12ee9b4f8813f9c39ede5a9463b3928fe3ae9227bd948e7ed01e23e3c232fb"
+        },
+        {
+          "seed": 930839151,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "a2738a31098ed9abf41efa1ccddf463c91876813fb2d9b9cfcefa43aba61106a"
+        },
+        {
+          "seed": 930839152,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "7c8abd08df457540dbc21fad6e010c3e6f4ca4d2fb8768715dc96c0c79f37a56"
+        },
+        {
+          "seed": 930839153,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "d9911eafa209bb06b937ab369ecb1f982e407e161b5a15031205ab067efc77a4"
+        },
+        {
+          "seed": 930839154,
+          "kind": "export",
+          "success": true,
+          "actions": 7,
+          "published": 9,
+          "native": 9,
+          "result": "8f2617e3a686e10fc988cb909ef5b5b192dcf8d57d2de98b9c8ba1c4ceebed9a"
+        },
+        {
+          "seed": 930839155,
+          "kind": "export",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "f8ade48e346fdd5aa54c9c55bea87b0d592506d35a1d239a1911ed91a6bfc5d8"
+        },
+        {
+          "seed": 930839156,
+          "kind": "ticket",
+          "success": true,
+          "actions": 17,
+          "published": 19,
+          "native": 19,
+          "result": "12797c438c7cc8148f093d25ce45601abdc5f3fbb4a466355b5eed6c64ce2e95"
+        },
+        {
+          "seed": 930839157,
+          "kind": "ticket",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "f8110e9ddad543d9c7a4ff4f659f13ecc9cf812b4535163649c99cd3ecdacd55"
+        },
+        {
+          "seed": 930839158,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "9f2cdce4b48be58bcc1deeacdfbf3dbf5b0e0ce102bb5f9112c6b4d6179cae9f"
+        },
+        {
+          "seed": 930839159,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "9a0b833d4d2a9cd8362c619e102227fefbab636463529fade52d89993628a48e"
+        },
+        {
+          "seed": 930839160,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "c2dd42e703f63296acc22ffcd2ca6583cda30f98a93cb32363282efbee504796"
+        },
+        {
+          "seed": 930839161,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "f152cb5a78a4aa5cac655abd58a4bc7f01085ac6d55b7c0aef6f997d65f18894"
+        },
+        {
+          "seed": 930839162,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "07a8e091421f09912b83f8b4dfdbd628b21529602094869f0908e95b9bb2f4aa"
+        },
+        {
+          "seed": 930839163,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "9d8a45052be98672d89940191837cd4abaac93273561649d7cc63360a927b172"
+        },
+        {
+          "seed": 930839164,
+          "kind": "ticket",
+          "success": true,
+          "actions": 16,
+          "published": 16,
+          "native": 16,
+          "result": "0a5936634743b63e0b95c12592df5cf468e670a756b58222bf94c82369a67e15"
+        },
+        {
+          "seed": 930839165,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 11,
+          "result": "c7dfd66d24ecc38a5c84b119509a54f215e15cf90fb30ecc5adadfd041388439"
+        },
+        {
+          "seed": 930839166,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "68bb0951c65e3ac7a2b38e19dbff9c3c78dd9b125d3c7f80103cb51f0cf485e6"
+        },
+        {
+          "seed": 930839167,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "fee6d47a4ac49eece7afbe03a16d26cb83db090c5050e143c1d7da83dda9bccd"
+        },
+        {
+          "seed": 930839168,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "be285ba48e43d1a5de893b6c7dc263dba59657fd6c8da54f3157977455fad3eb"
+        },
+        {
+          "seed": 930839169,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "40dcb3590b15019dc9619bb28c8c8c51351207f4b543b9c635a1ef11dcab1acf"
+        },
+        {
+          "seed": 930839170,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "8aae21072fc022e187148ddf4f5cebc2f15e8994d04fc57ce80f63fff45180d1"
+        },
+        {
+          "seed": 930839171,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "fcf06fe43298e2f8750b5e28d6005ae4e9e2c993918798ea1d2b43225227b0e4"
+        },
+        {
+          "seed": 930839172,
+          "kind": "ticket",
+          "success": true,
+          "actions": 19,
+          "published": 19,
+          "native": 19,
+          "result": "286c7756754c7c94ee2fb59f61ef233ad739c3e5d3dfbe6a70e7e123cd744000"
+        },
+        {
+          "seed": 930839173,
+          "kind": "ticket",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "19dde42d1c68ef84ec18733afaa957bd0242a169c27f44bbf7f41582fc32e48f"
+        },
+        {
+          "seed": 930839174,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "4fc5cb251852568319989eb774a5fa13b549241d05e6ad227c902e4688422ab5"
+        },
+        {
+          "seed": 930839175,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "4b4d333b63b33252804e8638400e2b2957bb67397fed32ff29d2b9f6c1568ef8"
+        },
+        {
+          "seed": 930839176,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "4d9a1d7e28d8455c6ad41ff00875bdb96341037af49de6ddf3df3fd1cc11599b"
+        },
+        {
+          "seed": 930839177,
+          "kind": "lookup",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "c8df5bf35c5577aab02ddc049f5b61f2d97a4418593d8f6b1720530257383e8f"
+        },
+        {
+          "seed": 930839178,
+          "kind": "export",
+          "success": true,
+          "actions": 7,
+          "published": 9,
+          "native": 9,
+          "result": "5c9cb35a916f740faec9841320a3da7da667e1c4a2b7aee9a517a619cd5cc08d"
+        },
+        {
+          "seed": 930839179,
+          "kind": "export",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "4863c8e470380778784f5a06360cf19c89f4d8844323322f961dc6ffc6b1fac1"
+        },
+        {
+          "seed": 930839180,
+          "kind": "ticket",
+          "success": true,
+          "actions": 16,
+          "published": 18,
+          "native": 18,
+          "result": "339f835df1045e6150ac3c241a07fdb66039cc8c2ce5efa886d6cebf70ce39e0"
+        },
+        {
+          "seed": 930839181,
+          "kind": "ticket",
+          "success": true,
+          "actions": 5,
+          "published": 7,
+          "native": 7,
+          "result": "1d017c734e81d521f4d16469e0be6710160d4908133fb980c19d4a8940611d86"
+        },
+        {
+          "seed": 930839182,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "90434ac9fdb7b5e3cb9664bb7ea946b1fd45e5549ec90bc8a93998341ba0b906"
+        },
+        {
+          "seed": 930839183,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "d1153173b4de167b5bcbed8efe5ca8eabc9a522ddff508af07b7e52cee8da2ec"
+        },
+        {
+          "seed": 930839184,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 11,
+          "result": "c21871c01cbdaa7347c2ed5f6363b3fb21dd72c494af383e85ee090c3ee63c25"
+        },
+        {
+          "seed": 930839185,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "aef9af56f8df4273b42d8de774993dab1b873cca9357eadc465e6a1bd96642ff"
+        },
+        {
+          "seed": 930839186,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "4fe95da35d78f609fb43cda7c074fe03a834c68083ea6a8e37ec7b441f484ebf"
+        },
+        {
+          "seed": 930839187,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "840edb3882183a1e6043b97bcc9ea6db6d8d7f7e6e84a59453a38d060f25c403"
+        },
+        {
+          "seed": 930839188,
+          "kind": "ticket",
+          "success": true,
+          "actions": 18,
+          "published": 18,
+          "native": 18,
+          "result": "96700d04a8a58ee786cd5b0007d4ad7b464904aab6bb1b01f9b941597370a66d"
+        },
+        {
+          "seed": 930839189,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "f2665731e8dc494ce18dd3e97a67e4ee82276c388f68a2ba381114e420902a11"
+        },
+        {
+          "seed": 930839190,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "4fcd09886745868cf2f013064e1e19c7fa95c69ede7f84f96fa7d3b049751f60"
+        },
+        {
+          "seed": 930839191,
+          "kind": "tap",
+          "success": true,
+          "actions": 4,
+          "published": 4,
+          "native": 4,
+          "result": "f065deb8829f307e41ec2f70c3c093e1ba55914ca60e64d0e7562746cbac3ebf"
+        },
+        {
+          "seed": 930839192,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "2a793155ca0c3869d152a55e7c9b2ecd37fb76cd89497ccc580d2be8788789cc"
+        },
+        {
+          "seed": 930839193,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "7c18fcdff0e25881a99f8e54c4c77866809b451d357643d9c810d284b65de143"
+        },
+        {
+          "seed": 930839194,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "8bbc889ac4cd775b914ecbab881171e915985d4e1fb3b4ce9e04258e7df80ef6"
+        },
+        {
+          "seed": 930839195,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "94d6755a37b1275f29618bf8745759abc160b3132f0cc296471205217621d99c"
+        },
+        {
+          "seed": 930839196,
+          "kind": "ticket",
+          "success": true,
+          "actions": 18,
+          "published": 18,
+          "native": 18,
+          "result": "0ad8798fe692c72b0fbd3514cde65e2b5767348996e3939dd577a252eb586b25"
+        },
+        {
+          "seed": 930839197,
+          "kind": "ticket",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "94bc900385085b6a1783cadb3ec814f07f7352852f1fd9b92779b660da608779"
+        },
+        {
+          "seed": 930839198,
+          "kind": "tap",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "2c48a3df5a37abc4fd2a9e8a66de897605dda2ea113a92ebb57fb039f6ac88bc"
+        },
+        {
+          "seed": 930839199,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "313cb1b9089988464f557cd5dd0ba6927bbee8d6065dd8c6ea6cb14cb3c0e25e"
+        },
+        {
+          "seed": 930839200,
+          "kind": "lookup",
+          "success": true,
+          "actions": 7,
+          "published": 7,
+          "native": 7,
+          "result": "f0280829b75ce8051bf72a4f8ad43c7a312a4fab5f4351bbb1b16e1289cb6547"
+        },
+        {
+          "seed": 930839201,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "1fb6ae5375a76b230ea8538de4f1a30473440a38cdb67c81fb42a5e73a0693c6"
+        },
+        {
+          "seed": 930839202,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "f99b541841f086a170cc8858195a78087fd298ae83df341e34ddd08f8f25104f"
+        },
+        {
+          "seed": 930839203,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "5df424f54a5e04ea70de12df543bf4cb61802e6cf2db173789c6b66aa49ccda6"
+        },
+        {
+          "seed": 930839204,
+          "kind": "ticket",
+          "success": true,
+          "actions": 26,
+          "published": 26,
+          "native": 26,
+          "result": "2b7d2aaf3fa161aef720e414285a204cef7102ee007e5b63c6416456e32b9746"
+        },
+        {
+          "seed": 930839205,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 7,
+          "native": 9,
+          "result": "523f9daec80cd805441a5570e7648ad6db9a612955e045c6700d29ba9699bae1"
+        },
+        {
+          "seed": 930839206,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "24e3c4741cbe18e1540e2d67b743a0708076c5fad6ef9fe4c1857383bac4b76b"
+        },
+        {
+          "seed": 930839207,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "95ad58ca0dd507bc3fb252715d9e2c68f07c6b985e5ec451ed44267788cc40e8"
+        },
+        {
+          "seed": 930839208,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "61fe75e6b115b450c2802114804f9f18e1d6dc5b5ff669d9b75c84382d4496d4"
+        },
+        {
+          "seed": 930839209,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "b191d2af11f78b37215a89f2777d1095cefb4b2b4b7b962a9cb96c9e7b59906c"
+        },
+        {
+          "seed": 930839210,
+          "kind": "export",
+          "success": true,
+          "actions": 13,
+          "published": 13,
+          "native": 13,
+          "result": "ac3c42b81e56bdc65ce7a908969c6ca58aba8cb934e64f613b2ebf8a4b7a0133"
+        },
+        {
+          "seed": 930839211,
+          "kind": "export",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "99c0895b5d24c6465a9b3947044b028f00188a40246f34564797f2004bcd5f82"
+        },
+        {
+          "seed": 930839212,
+          "kind": "ticket",
+          "success": true,
+          "actions": 18,
+          "published": 18,
+          "native": 18,
+          "result": "8a6aaf6817ec501ab7c3109ec029abe5797aaa33a06cd72fb1aa8ba51de79f08"
+        },
+        {
+          "seed": 930839213,
+          "kind": "ticket",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "00fe2452346784a0736dc83bfe5461e6c89e07ea2b787460449b151bd79678b6"
+        },
+        {
+          "seed": 930839214,
+          "kind": "tap",
+          "success": true,
+          "actions": 5,
+          "published": 5,
+          "native": 5,
+          "result": "a3cfdb37b006545127fb2aa249dc43c534e559047c315eef9d62a47a86506267"
+        },
+        {
+          "seed": 930839215,
+          "kind": "tap",
+          "success": true,
+          "actions": 2,
+          "published": 2,
+          "native": 2,
+          "result": "8721efede8c40a3cb17ab5ce44f8e740231c5d690fcca252128d10c6720f58c1"
+        },
+        {
+          "seed": 930839216,
+          "kind": "lookup",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "f3a6aaa91b3e896f92baaadebbf03430975228fc305c6b1c0881e506ea5fb6a0"
+        },
+        {
+          "seed": 930839217,
+          "kind": "lookup",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "7ffe1c30678b55f3e65793e180f604fe610083e6d3659b6146a7de34b29c1c3c"
+        },
+        {
+          "seed": 930839218,
+          "kind": "export",
+          "success": true,
+          "actions": 3,
+          "published": 3,
+          "native": 3,
+          "result": "b6ff14cc07f18a2a4e3535844c402a3c90bc3c9f0878c19a4868003712b3bbc5"
+        },
+        {
+          "seed": 930839219,
+          "kind": "export",
+          "success": true,
+          "actions": 9,
+          "published": 9,
+          "native": 9,
+          "result": "ca78ad236c46925990d6d52de2743cdf768dedeca2a5a4e80a4da48e355670f0"
+        },
+        {
+          "seed": 930839220,
+          "kind": "ticket",
+          "success": true,
+          "actions": 22,
+          "published": 22,
+          "native": 22,
+          "result": "c4f01c887ab846f2a6f3a8d698f250c1f5a2e9fdfbcb99c3cdc99403bcc26943"
+        },
+        {
+          "seed": 930839221,
+          "kind": "ticket",
+          "success": true,
+          "actions": 11,
+          "published": 11,
+          "native": 11,
+          "result": "70f141e744f0af40788943b74e8c7446e456ad57790156a867d78fa1857ab3ef"
+        }
+      ],
+      "outerLineRecords": 29548,
+      "nativeActions": 813
+    }
+  },
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "python": "3.14.2",
+    "pillow": "12.2.0",
+    "jspi": true,
+    "path": "JSPI"
+  },
+  "traceHash": "6fd08560cc6ffbb021b97e6e7118fc1649b65892e2130535db526e13d5e2cd30"
+}

@@ -1,0 +1,174 @@
+{
+ "checks": {
+  "carton": {
+   "chrome_paired_qpos_ctrl": 26,
+   "maximum": {
+    "initial_max_abs_qpos": 5.551115123125783e-16,
+    "max_abs_ctrl": 1.3360840211973368e-13,
+    "max_abs_qpos": 2.960687250919136e-13,
+    "max_object_distance_mm": 5.022321364533057e-11
+   },
+   "native_paired_prefix": 26,
+   "paired": 26,
+   "runs": 52,
+   "same_support_count": 52,
+   "same_verdict": 52,
+   "timestamps": 22776
+  },
+  "cup": {
+   "chrome_paired_qpos_ctrl": 12,
+   "maximum": {
+    "initial_max_abs_qpos": 3.5061350434073546e-08,
+    "max_abs_ctrl": 0.0005395807973430644,
+    "max_abs_qpos": 0.48625555443343815,
+    "max_object_distance_mm": 0.42314007201076237
+   },
+   "native_paired_prefix": 12,
+   "paired": 12,
+   "published_native_initial": 0,
+   "published_native_prefix": 0,
+   "runs": 32,
+   "same_overlap": 32,
+   "same_peak": 23,
+   "same_verdict": 32,
+   "timestamps": 10784
+  }
+ },
+ "groups": {
+  "development/gentle": {
+   "chrome": 8,
+   "count": 8,
+   "median_peak_N": [
+    8.259,
+    8.259,
+    8.1295
+   ],
+   "metric_mismatches": [
+    6,
+    7,
+    8
+   ],
+   "mismatches": [],
+   "native": 8,
+   "published": 8
+  },
+  "development/original": {
+   "chrome": 0,
+   "count": 8,
+   "median_peak_N": [
+    7.6835,
+    7.6835,
+    8.529
+   ],
+   "metric_mismatches": [
+    6,
+    7,
+    8
+   ],
+   "mismatches": [],
+   "native": 0,
+   "published": 0
+  },
+  "development/seated": {
+   "chrome": 8,
+   "count": 8,
+   "median_peak_N": [
+    14.7955,
+    14.7955,
+    14.4855
+   ],
+   "metric_mismatches": [
+    6,
+    7,
+    8
+   ],
+   "mismatches": [],
+   "native": 8,
+   "published": 8
+  },
+  "held-out/gentle": {
+   "chrome": 4,
+   "count": 4,
+   "median_peak_N": [
+    9.3965,
+    9.3965,
+    9.3965
+   ],
+   "metric_mismatches": [],
+   "mismatches": [],
+   "native": 4,
+   "published": 4
+  },
+  "held-out/original": {
+   "chrome": 0,
+   "count": 4,
+   "median_peak_N": [
+    8.261,
+    8.261,
+    8.261
+   ],
+   "metric_mismatches": [],
+   "mismatches": [],
+   "native": 0,
+   "published": 0
+  },
+  "pilot/load_grip": {
+   "chrome": 5,
+   "count": 6,
+   "metric_mismatches": [],
+   "mismatches": [],
+   "native": 5,
+   "published": 5,
+   "sum_gaps": [
+    1,
+    1,
+    1
+   ]
+  },
+  "pilot/tactile": {
+   "chrome": 4,
+   "count": 6,
+   "metric_mismatches": [],
+   "mismatches": [],
+   "native": 4,
+   "published": 4,
+   "sum_gaps": [
+    7,
+    7,
+    7
+   ]
+  },
+  "repeat/load_grip": {
+   "chrome": 16,
+   "count": 20,
+   "metric_mismatches": [],
+   "mismatches": [],
+   "native": 16,
+   "published": 16,
+   "sum_gaps": [
+    5,
+    5,
+    5
+   ]
+  },
+  "repeat/tactile": {
+   "chrome": 11,
+   "count": 20,
+   "metric_mismatches": [],
+   "mismatches": [],
+   "native": 11,
+   "published": 11,
+   "sum_gaps": [
+    33,
+    33,
+    33
+   ]
+  }
+ },
+ "versions": {
+  "mujoco": "3.3.2",
+  "numpy": "2.4.6",
+  "python": "3.14.2",
+  "scipy": "1.18.0"
+ }
+}

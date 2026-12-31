@@ -1,0 +1,112 @@
+.rv-bench.g1world{--stage:clamp(445px,34vw,560px);--gw-teal:#7edfc9;--gw-line:#38443e}
+.g1world .stage-head{gap:7px}
+.g1world .stage-head select{min-width:0;max-width:34%;padding-inline:6px;text-overflow:ellipsis}
+.g1world .stage-head .gw-seed{max-width:25%}
+.g1world .gw-results{white-space:nowrap;font-size:13px;color:var(--rv-hot);margin-left:auto}
+.gw-live{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) 88px 43px;background:#18221e}
+.gw-visual{position:relative;overflow:hidden;min-height:0;background:#243d45}
+.gw-scene{display:block;height:100%;width:100%;cursor:grab;touch-action:none}
+.gw-scene:active{cursor:grabbing}
+.gw-time,.gw-camera,.gw-state,.gw-dots{position:absolute}
+.gw-time{top:10px;left:12px;display:grid;gap:2px;pointer-events:none;background:#0a1d28c4;border-radius:7px;padding:6px 10px}
+.gw-time strong{color:#fff;font:550 13px/1.3 system-ui,sans-serif}
+.gw-time span{font:11px/1.35 var(--mono);color:#c7d9e1}
+.gw-camera{top:10px;right:12px;display:flex;gap:4px}
+.g1world .gw-camera select,.g1world .gw-visual button{padding:5px 8px;color:white;border:1px solid #aacecf4d;background:#0c252ed9;border-radius:7px;font-size:12px;line-height:1.25;min-height:29px}
+.g1world .gw-camera button{font-size:17px;line-height:1}
+.gw-state,.gw-dots{bottom:10px}
+.gw-state{left:12px;max-width:calc(100% - 115px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.g1world .gw-state.good{background:#06554ccc;color:#effff9;border-color:#8aeed9}
+.g1world .gw-state.bad{background:#682d1ddf;color:#fff5f4;border-color:#ff9977}
+.gw-dots{right:12px}
+.gw-dots::before{content:'';display:inline-block;border-radius:50%;width:6px;height:6px;margin-right:6px;background:#ffad3b;vertical-align:2px}
+.gw-dots[aria-pressed=false]::before{background:#8aa6ac}
+.gw-live-data{min-width:0;padding:7px 13px 5px;display:grid;grid-template-rows:1fr 34px;gap:6px}
+.gw-sensors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gw-sensors button{position:relative;min-width:0;display:grid;gap:1px;text-align:left;align-items:center;border-bottom:2px solid #40524c;padding-bottom:4px}
+.gw-sensors button::after{content:'';position:absolute;bottom:-2px;left:0;width:var(--amount,0);border-bottom:2px solid var(--gw-teal)}
+.gw-sensors span{font-size:11px;color:#c1ccc6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gw-sensors strong,.gw-motor output{font:500 12px/1.35 var(--mono);font-variant-numeric:tabular-nums;color:#eef4f0;white-space:nowrap}
+.gw-sensors button.alert strong{color:#ff9265}
+.gw-sensors button.alert::after{border-color:#ff8760}
+.gw-motor{display:flex;align-items:center;gap:10px;min-width:0}
+.gw-motor canvas{display:block;min-width:0;width:0;flex:1;height:27px;cursor:crosshair}
+.g1world .gw-motor select{max-width:40%;padding:4px 6px;font:11px/1.4 var(--mono)}
+.gw-motor output{min-width:73px;text-align:right;color:#ecbf9d}
+.gw-navigation{display:flex;gap:7px;align-items:center;min-width:0;padding-inline:13px;background:#1b2621;border-top:1px solid var(--gw-line)}
+.g1world .gw-navigation select,.gw-navigation button,.gw-navigation input{min-width:0;color:#e6ede7;border:1px solid #46554f;background:#222d28;border-radius:6px;padding:5px 7px;font:12px/1.3 system-ui,sans-serif;white-space:nowrap}
+.gw-navigation .gw-switch{color:var(--gw-teal);border-color:#4d766e;max-width:43%;overflow:hidden;text-overflow:ellipsis}
+.g1world .gw-navigation select{max-width:32%}
+.gw-navigation form{display:flex;align-items:center;gap:3px;margin-left:auto}
+.gw-navigation input{width:4.6em;color-scheme:dark;text-align:center;font-family:var(--mono);appearance:textfield}
+.gw-navigation input::-webkit-inner-spin-button{appearance:none}
+.gw-navigation form button{color:var(--rv-hot)}
+.g1world .scrollcode{padding-block:10px 16px}
+.g1world .listing{padding-inline:var(--rv-inset);overflow:visible}
+.gw-tracehead,.gw-crumb,.gw-line-tools{display:flex;gap:7px;align-items:center;min-width:0}
+.gw-tracehead select{min-width:0;flex:1;border:1px solid #4b5751;color:#e6f8ec;background:#242d28;border-radius:6px;font:12px/1.3 var(--mono);padding:6px 8px;cursor:pointer;white-space:pre;color-scheme:dark}
+.gw-list,.gw-link,.gw-line-tools button{font-size:12px;color:var(--rv-hot);white-space:nowrap}
+.gw-tree{max-height:202px;overflow:auto;margin:6px 0;scrollbar-width:thin;border-block:1px solid var(--gw-line);background:#151b18}
+.gw-tree button{display:block;white-space:pre;padding:5px 7px;text-align:left;color:#b4c8bd;font:12px/1.4 var(--mono)}
+.gw-tree button.active{color:var(--rv-hot)}
+.gw-crumb{margin-block:7px 6px;gap:6px;flex-wrap:wrap}
+.gw-crumb button,.gw-crumb span{font:12px/1.3 var(--mono);color:#a7b6ae}
+.gw-crumb button:last-child{font-weight:600;color:var(--gw-teal)}
+.gw-input,.gw-inspect-note{font-size:12px;color:#dfe8e2;margin:6px 0;line-height:1.5}
+.gw-focus,.gw-values{font:11.5px/1.45 var(--mono);color:#bfcbc3;overflow-wrap:anywhere}
+.gw-focus{background:#141b17;border-radius:6px;padding:6px 9px;max-height:74px;overflow:auto}
+.gw-code{margin:7px calc(-1 * var(--rv-inset)) 5px}
+.gw-code .gw-src{display:grid;align-items:baseline;grid-template-columns:37px minmax(0,1fr);width:100%;text-align:left;font:12.5px/1.48 var(--mono);color:#e7eee9;padding:4px var(--rv-inset) 4px 2px;border-left:2px solid transparent}
+.gw-code .gw-src i{color:#91a49b;text-align:center;font:11px/1.4 var(--mono)}
+.gw-code .gw-src code{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.gw-code .gw-src.hot{background:#583526b5;color:#fff5ef;border-color:#ff8952}
+.gw-code .gw-src.hot i{color:var(--rv-hot)}
+.gw-line-tools{gap:11px;padding-block:2px 8px;border-bottom:1px solid #38413c}
+.gw-line-tools button:last-child{margin-left:auto}
+.gw-line-tools output{font:11px/1.4 var(--mono);color:#a6b9ac}
+.gw-values{display:grid;gap:2px;margin:6px 0}
+.gw-values>div{display:grid;grid-template-columns:minmax(79px,19%) minmax(0,1fr);gap:8px}
+.g1world .listing .gw-values b{width:auto;text-align:left;color:#89c8b9}
+.gw-values code{white-space:pre-wrap;font:inherit}
+.gw-inspect-note{color:#a7b7ae;font-size:11.5px}
+.gw-report{position:absolute;inset:0;background:#17211d;z-index:3;display:grid;grid-template-rows:auto minmax(0,1fr);font-size:13px;line-height:1.5}
+.gw-report header{border-bottom:1px solid var(--gw-line);padding:8px var(--rv-inset);display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.gw-report header button{font-size:21px;color:#eaded5;line-height:1.1;width:30px}
+.g1world .gw-report article{display:block;min-width:0;border:0;min-height:0;overflow:auto;padding:8px var(--rv-inset) 18px;scrollbar-width:thin}
+.gw-report p{margin:3px 0 7px;color:#cdd9d2}
+.gw-report h4{font-weight:600;font-size:14px;margin:10px 0 1px}
+.gw-report b,.gw-report a,.gw-report table button{color:var(--rv-hot)}
+.gw-report table{display:table;border-collapse:collapse;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:12px;margin-block:8px}
+.gw-report th{font-weight:500;color:#c0d1c5;background:#202d26}
+.gw-report td,.gw-report th{text-align:right;border-bottom:1px solid var(--gw-line);padding:5px}
+.gw-report thead{position:sticky;top:-8px;background:#1d2923}
+.gw-report th:first-child,.gw-report td:first-child{text-align:left}
+.gw-report tr.selected td{background:#3c4232}
+.gw-report td.bad{color:#f6a58e}
+.gw-report .ok{color:var(--gw-teal)}
+.gw-report .gw-group{font-weight:600;color:#f5f6f2;padding-top:9px}
+@media(max-width:950px) and (min-width:821px),(max-width:560px){
+  .g1world .stage-head{padding-inline:9px;gap:4px}
+  .g1world .stage-head select,.g1world .gw-results{font-size:11.5px;padding-inline:3px}
+  .g1world .stage-head .g1-skill{max-width:30%}
+  .g1world .stage-head .gw-mode{max-width:32%}
+  .g1world .stage-head .gw-seed{max-width:24%}
+  .gw-sensors{gap:5px}
+  .gw-sensors span{font-size:10px}
+  .gw-sensors strong{font-size:11.5px}
+  .gw-live-data,.gw-navigation{padding-inline:9px}
+  .gw-navigation{gap:4px}
+  .g1world .gw-navigation select,.gw-navigation button,.gw-navigation input{padding-inline:5px;font-size:11px}
+  .gw-navigation input{width:4em}
+  .gw-code .gw-src{font-size:12px}
+  .gw-camera{right:8px;top:8px}
+  .gw-time{top:8px;left:8px}
+}
+@media(max-width:460px){
+  .rv-bench.g1world{--stage:417px}
+  .g1world .measure{gap:6px}
+  .g1world .measure .rv-count{font-size:11px}
+  .g1world .measure .rv-end{font-size:12px}
+  .gw-input{font-size:11.5px}
+  .gw-report table,.gw-report article{font-size:11.5px}
+}
