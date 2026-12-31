@@ -98,7 +98,9 @@ window.postLinks = {
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261",
     "On hardware safeguards": "https://x.com/Trinkle23897/status/2138423369695723567",
     "Hardware question": "https://x.com/mofamulumulu/status/2138402245448532382",
-    "R1 response": "https://x.com/JiahuiLei1998/status/2138442816787497203"
+    "R1 response": "https://x.com/JiahuiLei1998/status/2138442816787497203",
+    "Day 0 setup": "https://x.com/patricklee90/status/2138493148397473938",
+    "Day 0 simulation": "https://x.com/patricklee90/status/2138607458885173559"
   },
   "langid": {
     "Code": "https://github.com/krisgale34/micro-langid",

@@ -798,6 +798,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The public tests cover 42 sentences and 9 substitutions. The two private tests and the separate corpus of 9,003 sentences were unavailable.',
       '公开测试包括 42 句和 9 组替换。未公开的两套试题和另行收集的 9,003 句语料未计入。'),
     'nlp-rules/README.md','nlp-rules/results.json');
+  if(id==='exoplanet')return row(t('Transit vetting · 1,534 targets','凌星候选筛选 · 1,534 个目标'),
+    t('Four original NumPy programs agreed with their expanded traces on all 6,136 decisions. Chrome and native Python reproduced all four F1 and AUC results. The largest absolute score difference was 0.000707 or less.',
+      '四个 NumPy 原作与展开计算的 6,136 次判定全部一致。Chrome 和原生 Python 复现了四组 F1 与 AUC，原始分数最大绝对差小于 0.000707。'),
+    t('Only the four folded flux arrays enter the programs. The 141 B formula returned four NaN scores. These failed the strict comparison and counted as 0 only for ranking. The disk sketch illustrates timing with fixed radii.',
+      '程序只读取四组折叠光变。141 B 公式产生 4 个 NaN，严格比较均为假，仅在排名时记作 0。圆盘以固定半径示意时序。'),
+    'exoplanet/README.md','exoplanet/browser.json',t('Per-line check','逐行核对'));
   if(id==='evolved-nir')return row(t('Evolved NIR · 79 measured spectra','Evolved NIR · 79 条实测光谱'),
     t('Each spectrum has three targets. Across six input conditions all 1,422 predictions matched the author’s JavaScript exactly. Native Python used the same correction branches and differed by at most 0.000037 in the original target units.',
       '每条光谱有三个目标，六种输入条件共 1,422 次预测，结果与作者的 JavaScript 完全一致。原版 Python 采用相同的校正分支，按各目标原单位计，最大差值低于 0.000037。'),

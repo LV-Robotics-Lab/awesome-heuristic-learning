@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
+const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
 const choices=[
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#ocr','1,073'],
@@ -19,6 +19,7 @@ const choices=[
   ['#lambda-star','935'],['#penlogic','698'],['?pushPolicy=2032#pixel','621'],
   ['?task=disturb&revision=richard&push=2&layout=20007#jepa-copula','340,196'],['?voFrame=442#swiftvo','16,801'],['#sketch-4kb','309,936'],['#emnist','18,692'],['#ftlc','9,912'],['#evolved-nir','1,422'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
   ['?condition=push&trial=44#codetrack','260,470'],['?elf=ccw#elf3','19.986'],
+  ['#exoplanet','6,136'],['?star=EPIC_212428509&model=141#exoplanet','6,136'],['?star=TIC_365509373&model=141#exoplanet','0.000707'],
   ['#algodig','496'],['?digClip=35&digReverse=1#algodig','477'],
   ['?myoTask=body&myoSeed=15970075#myo-reach','254'],['?myoTask=body&myoPolicy=open#myo-reach','251'],
   ['#myo-reach','252'],['?myoSeed=15970037#myo-reach','56'],['?myoGoal=fixed#myo-reach','252'],
@@ -191,7 +192,8 @@ try{
     assert.ok(links.includes(lang==='zh'?'#引用':'#citation'));
     assert.ok(exported.body.includes('/main/docs/assets/mark.svg"'));
     assert.equal(await challenge.locator('.notes-run,#player').count(),0);
-    assert.equal(await challenge.locator('.links a[href^="https://x.com/"]').count(),6);
+    assert.equal(await challenge.locator('.links a[href^="https://x.com/"]').count(),8);
+    assert.equal(await challenge.locator('.links a[href$="/2138607458885173559"]').count(),1);
     assert.ok(await challenge.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.locator('[data-project=so101] a').first().click();

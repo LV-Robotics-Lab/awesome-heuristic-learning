@@ -38,16 +38,20 @@ function layout(t,svg,s){
       '<a class="upstream original-link" href="'+s.link+'" target="_blank" rel="noopener noreferrer">'+t('Source','源码')+' ↗</a></span></div>';
 }
 
+export function mountFrame({panel,tr,svg},spec){
+  css(new URL('./style.css',import.meta.url));css(spec.style);
+  panel.innerHTML=layout(tr,svg,spec);
+}
+
 export function view({panel,signal,svg,tr:t,pretty,...extras},s){
-  css(new URL('./style.css',import.meta.url));css(s.style);
-  panel.innerHTML=layout(t,svg,s);
+  mountFrame({panel,tr:t,svg},s);
   const $=x=>panel.querySelector(x),all=x=>[...panel.querySelectorAll(x)];
   const bench=$('.bench'),status=$('.rv-wait'),scroll=$('.scrollcode'),area=$('.listing');
   const code=$('.rv-raw'),rawChoice=$('.rv-raw select'),rawText=$('.rv-raw pre'),guide=$('.rv-guide');
   const modeButtons=all('[data-version]'),toggle=$('.toggle'),step=$('.step'),reset=$('.reset');
   const speed=$('.speed select'),finish=$('.rv-end'),prev=$('.rv-prev'),seek=$('.rv-seek');
   const watcher=$('.watch output'),locationButton=$('.rv-location'),resize=$('.enlarge');
-  const worker=new Worker(new URL('./worker.js?v=dig1',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=exo1',import.meta.url),{type:'module'});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let session=0,config=null,info,events=[],cursor=-1,pend=false,hold=false,started=false,ready=false,failed=false;
   let mode='trace',intent='',timer=0,marks=[],rows=[],explain=[],catalog=[],rawLines=[],rawKey='',sources={};

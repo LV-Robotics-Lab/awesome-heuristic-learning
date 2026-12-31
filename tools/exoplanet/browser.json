@@ -1,0 +1,1909 @@
+{
+  "test": "67842c1ae9dcdc0782c5fb5069d1d0e496193f591dc27c0c7f6a5e549be0ee08",
+  "native": {
+    "python": "3.12.15",
+    "numpy": "2.4.1"
+  },
+  "web": {
+    "python": "3.14.2",
+    "numpy": "2.4.6"
+  },
+  "models": [
+    {
+      "size": 141,
+      "stars": 1534,
+      "predictions": "58ab657d96e9767c3778af0d4406226f0a4986c63d8ebdcac4ecc5a399bc6df6",
+      "metrics": {
+        "tp": 890,
+        "fp": 290,
+        "fn": 55,
+        "tn": 299,
+        "f1": 0.8376470588235294,
+        "acc": 0.7750977835723598,
+        "auc": 0.8244068953746373
+      },
+      "native": {
+        "tp": 890,
+        "fp": 290,
+        "fn": 55,
+        "tn": 299,
+        "f1": 0.8376470588235294,
+        "acc": 0.7750977835723598,
+        "auc": 0.8244068953746373
+      },
+      "events": 16874,
+      "calls": 23010,
+      "outputs": 150332,
+      "finite": 150288,
+      "exact": 150154,
+      "first": {
+        "id": "KIC_6960913",
+        "pos": 10,
+        "index": 0,
+        "native": 0.000018229637134936638,
+        "web": 0.000018229638953926042
+      },
+      "nonfinite": [
+        {
+          "id": "TIC_310854881",
+          "raw": "nan",
+          "pred": false,
+          "rank": 0
+        },
+        {
+          "id": "TIC_365509373",
+          "raw": "nan",
+          "pred": false,
+          "rank": 0
+        },
+        {
+          "id": "TIC_399724238",
+          "raw": "nan",
+          "pred": false,
+          "rank": 0
+        },
+        {
+          "id": "TIC_308522539",
+          "raw": "nan",
+          "pred": false,
+          "rank": 0
+        }
+      ],
+      "maxScore": 0.000003814697265625,
+      "worst": {
+        "id": "TIC_446549905",
+        "native": 25.52259063720703,
+        "web": 25.522586822509766
+      },
+      "near": {
+        "id": "KIC_3450040",
+        "score": 0.03430735692381859,
+        "margin": 0.0003073569238185858
+      },
+      "lines": [
+        {
+          "pos": 2,
+          "n": 80,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 122720,
+          "values": 122720,
+          "maxAbs": 0
+        },
+        {
+          "pos": 3,
+          "n": 0,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 0,
+          "values": 0,
+          "maxAbs": 0
+        },
+        {
+          "pos": 4,
+          "n": 2,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 3036,
+          "values": 3068,
+          "maxAbs": 4.76837158203125e-7
+        },
+        {
+          "pos": 5,
+          "n": 2,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 3054,
+          "values": 3068,
+          "maxAbs": 0.000003814697265625
+        },
+        {
+          "pos": 6,
+          "n": 2,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 3054,
+          "values": 3068,
+          "maxAbs": 3.725290298461914e-9
+        },
+        {
+          "pos": 7,
+          "n": 2,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 3056,
+          "values": 3068,
+          "maxAbs": 0.0000019073486328125
+        },
+        {
+          "pos": 8,
+          "n": 2,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 3056,
+          "values": 3068,
+          "maxAbs": 4.656612873077393e-10
+        },
+        {
+          "pos": 9,
+          "n": 2,
+          "dtype": "float32",
+          "calls": 2,
+          "exact": 3057,
+          "values": 3068,
+          "maxAbs": 0.000030517578125
+        },
+        {
+          "pos": 10,
+          "n": 2,
+          "dtype": "float32",
+          "calls": 2,
+          "exact": 3047,
+          "values": 3068,
+          "maxAbs": 2.3283064365386963e-10
+        },
+        {
+          "pos": 11,
+          "n": 2,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 3032,
+          "values": 3068,
+          "maxAbs": 0.000003814697265625
+        },
+        {
+          "pos": 12,
+          "n": 2,
+          "dtype": "bool",
+          "calls": 0,
+          "exact": 3042,
+          "values": 3068,
+          "maxAbs": 0.000003814697265625
+        }
+      ]
+    },
+    {
+      "size": 896,
+      "stars": 1534,
+      "predictions": "85af40338fab4ab4de8fc64ed16241d0e384d08a468e3ccadc5784d35cdf696c",
+      "metrics": {
+        "tp": 871,
+        "fp": 215,
+        "fn": 74,
+        "tn": 374,
+        "f1": 0.8577055637616937,
+        "acc": 0.8116036505867015,
+        "auc": 0.8772720331294185
+      },
+      "native": {
+        "tp": 871,
+        "fp": 215,
+        "fn": 74,
+        "tn": 374,
+        "f1": 0.8577055637616937,
+        "acc": 0.8116036505867015,
+        "auc": 0.8772720331294185
+      },
+      "events": 75166,
+      "calls": 105846,
+      "outputs": 2207426,
+      "finite": 2207426,
+      "exact": 2104306,
+      "first": {
+        "id": "KIC_6752002",
+        "pos": 15,
+        "index": 1,
+        "native": 0.008701208047568798,
+        "web": 0.008701207116246223
+      },
+      "nonfinite": [],
+      "maxScore": 0.0007060120428263872,
+      "worst": {
+        "id": "KIC_6209677",
+        "native": 150.22872403491158,
+        "web": 150.2294300469544
+      },
+      "near": {
+        "id": "TIC_387260717",
+        "score": -31.65060962062783,
+        "margin": 0.6506096206278293
+      },
+      "lines": [
+        {
+          "pos": 2,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 3,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 4,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 5,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 6,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 2,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 7,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 8,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 9,
+          "n": 81,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 10,
+          "n": 80,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 122720,
+          "values": 122720,
+          "maxAbs": 0
+        },
+        {
+          "pos": 11,
+          "n": 80,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 122720,
+          "values": 122720,
+          "maxAbs": 0
+        },
+        {
+          "pos": 12,
+          "n": 201,
+          "dtype": "float32",
+          "calls": 0,
+          "exact": 308334,
+          "values": 308334,
+          "maxAbs": 0
+        },
+        {
+          "pos": 13,
+          "n": 201,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 308334,
+          "values": 308334,
+          "maxAbs": 0
+        },
+        {
+          "pos": 14,
+          "n": 160,
+          "dtype": "float32",
+          "calls": 0,
+          "exact": 245440,
+          "values": 245440,
+          "maxAbs": 0
+        },
+        {
+          "pos": 15,
+          "n": 101,
+          "dtype": "float32",
+          "calls": 2,
+          "exact": 98778,
+          "values": 154934,
+          "maxAbs": 2.384185791015625e-7
+        },
+        {
+          "pos": 16,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 6,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 17,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 5,
+          "exact": 1531,
+          "values": 1534,
+          "maxAbs": 1.1102230246251565e-16
+        },
+        {
+          "pos": 18,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 5,
+          "exact": 1532,
+          "values": 1534,
+          "maxAbs": 2.220446049250313e-16
+        },
+        {
+          "pos": 19,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 5,
+          "exact": 1516,
+          "values": 1534,
+          "maxAbs": 1.1920928955078125e-7
+        },
+        {
+          "pos": 20,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 7,
+          "exact": 1507,
+          "values": 1534,
+          "maxAbs": 5.960464477539063e-8
+        },
+        {
+          "pos": 21,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124,
+          "values": 1534,
+          "maxAbs": 4.3641196267873994e-7
+        },
+        {
+          "pos": 22,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 3,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 23,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 2,
+          "exact": 772,
+          "values": 1534,
+          "maxAbs": 4.440892098500626e-16
+        },
+        {
+          "pos": 24,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 4,
+          "exact": 1531,
+          "values": 1534,
+          "maxAbs": 2.384185791015625e-7
+        },
+        {
+          "pos": 25,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 1525,
+          "values": 1534,
+          "maxAbs": 1.1920928955078125e-7
+        },
+        {
+          "pos": 26,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 2,
+          "exact": 982,
+          "values": 1534,
+          "maxAbs": 1.7881393432617188e-7
+        },
+        {
+          "pos": 27,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 1533,
+          "values": 1534,
+          "maxAbs": 9.5367431640625e-7
+        },
+        {
+          "pos": 28,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 29,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 6,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 30,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 18689,
+          "values": 21476,
+          "maxAbs": 9.5367431640625e-7
+        },
+        {
+          "pos": 31,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 21476,
+          "values": 21476,
+          "maxAbs": 0
+        },
+        {
+          "pos": 32,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 18829,
+          "values": 21476,
+          "maxAbs": 9.5367431640625e-7
+        },
+        {
+          "pos": 33,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 21476,
+          "values": 21476,
+          "maxAbs": 0
+        },
+        {
+          "pos": 34,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 18842,
+          "values": 21476,
+          "maxAbs": 0.000011346711029647238
+        },
+        {
+          "pos": 35,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 14367,
+          "values": 21476,
+          "maxAbs": 0.000007491774449752686
+        },
+        {
+          "pos": 36,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 708,
+          "values": 3068,
+          "maxAbs": 0.00037458872248841146
+        },
+        {
+          "pos": 37,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1457,
+          "values": 3068,
+          "maxAbs": 0.00037458872249374053
+        },
+        {
+          "pos": 38,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1204,
+          "values": 3068,
+          "maxAbs": 0.0003745887224901878
+        },
+        {
+          "pos": 39,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1222,
+          "values": 3068,
+          "maxAbs": 0.0003745887224901878
+        },
+        {
+          "pos": 40,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1262,
+          "values": 3068,
+          "maxAbs": 0.0003745887224866351
+        },
+        {
+          "pos": 41,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1269,
+          "values": 3068,
+          "maxAbs": 0.0003745887224866351
+        },
+        {
+          "pos": 42,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1245,
+          "values": 3068,
+          "maxAbs": 0.0003745887224866351
+        },
+        {
+          "pos": 43,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1241,
+          "values": 3068,
+          "maxAbs": 0.0003745887224866351
+        },
+        {
+          "pos": 44,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1301,
+          "values": 3068,
+          "maxAbs": 0.0003745887224866351
+        },
+        {
+          "pos": 45,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 523,
+          "values": 3068,
+          "maxAbs": 0.0003186448742411585
+        },
+        {
+          "pos": 46,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 511,
+          "values": 3068,
+          "maxAbs": 0.0007060120428548089
+        },
+        {
+          "pos": 47,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1058,
+          "values": 3068,
+          "maxAbs": 0.0007060120428548089
+        },
+        {
+          "pos": 48,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1032,
+          "values": 3068,
+          "maxAbs": 0.0007060120428548089
+        },
+        {
+          "pos": 49,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1230,
+          "values": 3068,
+          "maxAbs": 0.0007060120428263872
+        },
+        {
+          "pos": 50,
+          "n": 2,
+          "dtype": "bool",
+          "calls": 0,
+          "exact": 1757,
+          "values": 3068,
+          "maxAbs": 0.0007060120428263872
+        }
+      ]
+    },
+    {
+      "size": 970,
+      "stars": 1534,
+      "predictions": "2c20c56119593b7e549529e1a6a4c2e045c754a8416721329780d4ad3203b80e",
+      "metrics": {
+        "tp": 852,
+        "fp": 194,
+        "fn": 93,
+        "tn": 395,
+        "f1": 0.8558513309894525,
+        "acc": 0.8129074315514994,
+        "auc": 0.8784937253528086
+      },
+      "native": {
+        "tp": 852,
+        "fp": 194,
+        "fn": 93,
+        "tn": 395,
+        "f1": 0.8558513309894525,
+        "acc": 0.8129074315514994,
+        "auc": 0.8784937253528086
+      },
+      "events": 93574,
+      "calls": 105846,
+      "outputs": 2244242,
+      "finite": 2244242,
+      "exact": 2119596,
+      "first": {
+        "id": "KIC_6752002",
+        "pos": 15,
+        "index": 1,
+        "native": 0.008701208047568798,
+        "web": 0.008701207116246223
+      },
+      "nonfinite": [],
+      "maxScore": 0.0006028625443263991,
+      "worst": {
+        "id": "KIC_6209677",
+        "native": 226.6750179179885,
+        "web": 226.67562078053282
+      },
+      "near": {
+        "id": "TIC_387664866",
+        "score": 5.105892600786884,
+        "margin": 0.10589260078688412
+      },
+      "lines": [
+        {
+          "pos": 2,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 3,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 4,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 5,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 6,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 2,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 7,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 8,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 9,
+          "n": 81,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 10,
+          "n": 80,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 122720,
+          "values": 122720,
+          "maxAbs": 0
+        },
+        {
+          "pos": 11,
+          "n": 80,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 122720,
+          "values": 122720,
+          "maxAbs": 0
+        },
+        {
+          "pos": 12,
+          "n": 201,
+          "dtype": "float32",
+          "calls": 0,
+          "exact": 308334,
+          "values": 308334,
+          "maxAbs": 0
+        },
+        {
+          "pos": 13,
+          "n": 201,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 308334,
+          "values": 308334,
+          "maxAbs": 0
+        },
+        {
+          "pos": 14,
+          "n": 160,
+          "dtype": "float32",
+          "calls": 0,
+          "exact": 245440,
+          "values": 245440,
+          "maxAbs": 0
+        },
+        {
+          "pos": 15,
+          "n": 101,
+          "dtype": "float32",
+          "calls": 2,
+          "exact": 98778,
+          "values": 154934,
+          "maxAbs": 2.384185791015625e-7
+        },
+        {
+          "pos": 16,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 6,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 17,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 5,
+          "exact": 1531,
+          "values": 1534,
+          "maxAbs": 1.1102230246251565e-16
+        },
+        {
+          "pos": 18,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 5,
+          "exact": 1532,
+          "values": 1534,
+          "maxAbs": 2.220446049250313e-16
+        },
+        {
+          "pos": 19,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 5,
+          "exact": 1516,
+          "values": 1534,
+          "maxAbs": 1.1920928955078125e-7
+        },
+        {
+          "pos": 20,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 7,
+          "exact": 1507,
+          "values": 1534,
+          "maxAbs": 5.960464477539063e-8
+        },
+        {
+          "pos": 21,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124,
+          "values": 1534,
+          "maxAbs": 4.3641196267873994e-7
+        },
+        {
+          "pos": 22,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 3,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 23,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 2,
+          "exact": 772,
+          "values": 1534,
+          "maxAbs": 4.440892098500626e-16
+        },
+        {
+          "pos": 24,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 4,
+          "exact": 1531,
+          "values": 1534,
+          "maxAbs": 2.384185791015625e-7
+        },
+        {
+          "pos": 25,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 1525,
+          "values": 1534,
+          "maxAbs": 1.1920928955078125e-7
+        },
+        {
+          "pos": 26,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 2,
+          "exact": 982,
+          "values": 1534,
+          "maxAbs": 1.7881393432617188e-7
+        },
+        {
+          "pos": 27,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 1533,
+          "values": 1534,
+          "maxAbs": 9.5367431640625e-7
+        },
+        {
+          "pos": 28,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 29,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 6,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 30,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 18689,
+          "values": 21476,
+          "maxAbs": 9.5367431640625e-7
+        },
+        {
+          "pos": 31,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 21476,
+          "values": 21476,
+          "maxAbs": 0
+        },
+        {
+          "pos": 32,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 18812,
+          "values": 21476,
+          "maxAbs": 9.5367431640625e-7
+        },
+        {
+          "pos": 33,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 21476,
+          "values": 21476,
+          "maxAbs": 0
+        },
+        {
+          "pos": 34,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 18830,
+          "values": 21476,
+          "maxAbs": 0.000009601063178932279
+        },
+        {
+          "pos": 35,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 14423,
+          "values": 21476,
+          "maxAbs": 0.00000649139728259307
+        },
+        {
+          "pos": 36,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 2390,
+          "values": 3068,
+          "maxAbs": 8.881784197001252e-16
+        },
+        {
+          "pos": 37,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 2369,
+          "values": 3068,
+          "maxAbs": 5.329070518200751e-15
+        },
+        {
+          "pos": 38,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 2209,
+          "values": 3068,
+          "maxAbs": 0.0000024674546284519927
+        },
+        {
+          "pos": 39,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 578,
+          "values": 3068,
+          "maxAbs": 0.0004154494260859565
+        },
+        {
+          "pos": 40,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1460,
+          "values": 3068,
+          "maxAbs": 0.0004154494260859565
+        },
+        {
+          "pos": 41,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1222,
+          "values": 3068,
+          "maxAbs": 0.0004154494260859565
+        },
+        {
+          "pos": 42,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1181,
+          "values": 3068,
+          "maxAbs": 0.0004154494260841801
+        },
+        {
+          "pos": 43,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1164,
+          "values": 3068,
+          "maxAbs": 0.0004154494260841801
+        },
+        {
+          "pos": 44,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1221,
+          "values": 3068,
+          "maxAbs": 0.0004154494260841801
+        },
+        {
+          "pos": 45,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1229,
+          "values": 3068,
+          "maxAbs": 0.00041544942608773283
+        },
+        {
+          "pos": 46,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 759,
+          "values": 3068,
+          "maxAbs": 0.0004154494260859565
+        },
+        {
+          "pos": 47,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1104,
+          "values": 3068,
+          "maxAbs": 0.0004154494260859565
+        },
+        {
+          "pos": 48,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1094,
+          "values": 3068,
+          "maxAbs": 0.0004154494260859565
+        },
+        {
+          "pos": 49,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1062,
+          "values": 3068,
+          "maxAbs": 0.0004154494260859565
+        },
+        {
+          "pos": 50,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1077,
+          "values": 3068,
+          "maxAbs": 0.0004154494260859565
+        },
+        {
+          "pos": 51,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1047,
+          "values": 3068,
+          "maxAbs": 0.0004154494260859565
+        },
+        {
+          "pos": 52,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1137,
+          "values": 3068,
+          "maxAbs": 0.0004154494260717456
+        },
+        {
+          "pos": 53,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1134,
+          "values": 3068,
+          "maxAbs": 0.0004154494260681929
+        },
+        {
+          "pos": 54,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1277,
+          "values": 3068,
+          "maxAbs": 0.0004154494260646402
+        },
+        {
+          "pos": 55,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 337,
+          "values": 3068,
+          "maxAbs": 0.0003606214868625557
+        },
+        {
+          "pos": 56,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 383,
+          "values": 3068,
+          "maxAbs": 0.0006028625443263991
+        },
+        {
+          "pos": 57,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1148,
+          "values": 3068,
+          "maxAbs": 0.0006028625443263991
+        },
+        {
+          "pos": 58,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 939,
+          "values": 3068,
+          "maxAbs": 0.0006028625443263991
+        },
+        {
+          "pos": 59,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 853,
+          "values": 3068,
+          "maxAbs": 0.0006028625443263991
+        },
+        {
+          "pos": 60,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1103,
+          "values": 3068,
+          "maxAbs": 0.0006028625443263991
+        },
+        {
+          "pos": 61,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1146,
+          "values": 3068,
+          "maxAbs": 0.0006028625443263991
+        },
+        {
+          "pos": 62,
+          "n": 2,
+          "dtype": "bool",
+          "calls": 0,
+          "exact": 1660,
+          "values": 3068,
+          "maxAbs": 0.0006028625443263991
+        }
+      ]
+    },
+    {
+      "size": 996,
+      "stars": 1534,
+      "predictions": "7a3ad2350ca361aa3dd373b65ddd30c1bc68f8520a4f752aa11d662ad2cae11a",
+      "metrics": {
+        "tp": 862,
+        "fp": 206,
+        "fn": 83,
+        "tn": 383,
+        "f1": 0.8564331843020367,
+        "acc": 0.8116036505867015,
+        "auc": 0.880619110500265
+      },
+      "native": {
+        "tp": 862,
+        "fp": 206,
+        "fn": 83,
+        "tn": 383,
+        "f1": 0.8564331843020367,
+        "acc": 0.8116036505867015,
+        "auc": 0.880619110500265
+      },
+      "events": 99710,
+      "calls": 105846,
+      "outputs": 2256514,
+      "finite": 2256514,
+      "exact": 2124135,
+      "first": {
+        "id": "KIC_6752002",
+        "pos": 15,
+        "index": 1,
+        "native": 0.008701208047568798,
+        "web": 0.008701207116246223
+      },
+      "nonfinite": [],
+      "maxScore": 0.0006370537914790475,
+      "worst": {
+        "id": "KIC_6209677",
+        "native": 245.61971248711632,
+        "web": 245.6203495409078
+      },
+      "near": {
+        "id": "KIC_2283362",
+        "score": 11.133949239413298,
+        "margin": 0.1339492394132975
+      },
+      "lines": [
+        {
+          "pos": 2,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 3,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 4,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 5,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 6,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 2,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 7,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 8,
+          "n": 81,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 9,
+          "n": 81,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 124254,
+          "values": 124254,
+          "maxAbs": 0
+        },
+        {
+          "pos": 10,
+          "n": 80,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 122720,
+          "values": 122720,
+          "maxAbs": 0
+        },
+        {
+          "pos": 11,
+          "n": 80,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 122720,
+          "values": 122720,
+          "maxAbs": 0
+        },
+        {
+          "pos": 12,
+          "n": 201,
+          "dtype": "float32",
+          "calls": 0,
+          "exact": 308334,
+          "values": 308334,
+          "maxAbs": 0
+        },
+        {
+          "pos": 13,
+          "n": 201,
+          "dtype": "float32",
+          "calls": 1,
+          "exact": 308334,
+          "values": 308334,
+          "maxAbs": 0
+        },
+        {
+          "pos": 14,
+          "n": 160,
+          "dtype": "float32",
+          "calls": 0,
+          "exact": 245440,
+          "values": 245440,
+          "maxAbs": 0
+        },
+        {
+          "pos": 15,
+          "n": 101,
+          "dtype": "float32",
+          "calls": 2,
+          "exact": 98778,
+          "values": 154934,
+          "maxAbs": 2.384185791015625e-7
+        },
+        {
+          "pos": 16,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 6,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 17,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 5,
+          "exact": 1531,
+          "values": 1534,
+          "maxAbs": 1.1102230246251565e-16
+        },
+        {
+          "pos": 18,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 5,
+          "exact": 1532,
+          "values": 1534,
+          "maxAbs": 2.220446049250313e-16
+        },
+        {
+          "pos": 19,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 5,
+          "exact": 1516,
+          "values": 1534,
+          "maxAbs": 1.1920928955078125e-7
+        },
+        {
+          "pos": 20,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 7,
+          "exact": 1507,
+          "values": 1534,
+          "maxAbs": 5.960464477539063e-8
+        },
+        {
+          "pos": 21,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 124,
+          "values": 1534,
+          "maxAbs": 4.3641196267873994e-7
+        },
+        {
+          "pos": 22,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 3,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 23,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 2,
+          "exact": 772,
+          "values": 1534,
+          "maxAbs": 4.440892098500626e-16
+        },
+        {
+          "pos": 24,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 4,
+          "exact": 1531,
+          "values": 1534,
+          "maxAbs": 2.384185791015625e-7
+        },
+        {
+          "pos": 25,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 1525,
+          "values": 1534,
+          "maxAbs": 1.1920928955078125e-7
+        },
+        {
+          "pos": 26,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 2,
+          "exact": 982,
+          "values": 1534,
+          "maxAbs": 1.7881393432617188e-7
+        },
+        {
+          "pos": 27,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 1533,
+          "values": 1534,
+          "maxAbs": 9.5367431640625e-7
+        },
+        {
+          "pos": 28,
+          "n": 1,
+          "dtype": "float32",
+          "calls": 3,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 29,
+          "n": 1,
+          "dtype": "float64",
+          "calls": 6,
+          "exact": 1534,
+          "values": 1534,
+          "maxAbs": 0
+        },
+        {
+          "pos": 30,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 18689,
+          "values": 21476,
+          "maxAbs": 9.5367431640625e-7
+        },
+        {
+          "pos": 31,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 21476,
+          "values": 21476,
+          "maxAbs": 0
+        },
+        {
+          "pos": 32,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 18829,
+          "values": 21476,
+          "maxAbs": 9.5367431640625e-7
+        },
+        {
+          "pos": 33,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 21476,
+          "values": 21476,
+          "maxAbs": 0
+        },
+        {
+          "pos": 34,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 18840,
+          "values": 21476,
+          "maxAbs": 0.000012655946917572436
+        },
+        {
+          "pos": 35,
+          "n": 14,
+          "dtype": "float64",
+          "calls": 1,
+          "exact": 14520,
+          "values": 21476,
+          "maxAbs": 0.000008188759872185258
+        },
+        {
+          "pos": 36,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 2270,
+          "values": 3068,
+          "maxAbs": 1.0547118733938987e-15
+        },
+        {
+          "pos": 37,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 2303,
+          "values": 3068,
+          "maxAbs": 6.217248937900877e-15
+        },
+        {
+          "pos": 38,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 2304,
+          "values": 3068,
+          "maxAbs": 0.000002596743870819651
+        },
+        {
+          "pos": 39,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 2373,
+          "values": 3068,
+          "maxAbs": 0.0000025967438723739633
+        },
+        {
+          "pos": 40,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 694,
+          "values": 3068,
+          "maxAbs": 0.0004585705528405981
+        },
+        {
+          "pos": 41,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1550,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 42,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 940,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 43,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1163,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 44,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1136,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 45,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1114,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 46,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1169,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 47,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1170,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 48,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 781,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 49,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1205,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 50,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1189,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 51,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1140,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 52,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1131,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 53,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1081,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 54,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1188,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 55,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1143,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 56,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1106,
+          "values": 3068,
+          "maxAbs": 0.0004585705528370454
+        },
+        {
+          "pos": 57,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 491,
+          "values": 3068,
+          "maxAbs": 0.0005605864808728711
+        },
+        {
+          "pos": 58,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 415,
+          "values": 3068,
+          "maxAbs": 0.0004361532082270969
+        },
+        {
+          "pos": 59,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 452,
+          "values": 3068,
+          "maxAbs": 0.0007920538765802121
+        },
+        {
+          "pos": 60,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 328,
+          "values": 3068,
+          "maxAbs": 0.0006370537914790475
+        },
+        {
+          "pos": 61,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1080,
+          "values": 3068,
+          "maxAbs": 0.0006370537914790475
+        },
+        {
+          "pos": 62,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 945,
+          "values": 3068,
+          "maxAbs": 0.0006370537914790475
+        },
+        {
+          "pos": 63,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 941,
+          "values": 3068,
+          "maxAbs": 0.0006370537914790475
+        },
+        {
+          "pos": 64,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1148,
+          "values": 3068,
+          "maxAbs": 0.0006370537914790475
+        },
+        {
+          "pos": 65,
+          "n": 2,
+          "dtype": "float64",
+          "calls": 0,
+          "exact": 1069,
+          "values": 3068,
+          "maxAbs": 0.0006370537914790475
+        },
+        {
+          "pos": 66,
+          "n": 2,
+          "dtype": "bool",
+          "calls": 0,
+          "exact": 1679,
+          "values": 3068,
+          "maxAbs": 0.0006370537914790475
+        }
+      ]
+    }
+  ],
+  "chrome": "159.0.8154.113"
+}

@@ -81,6 +81,7 @@ window.labCases = {
   cifar100:['Image classification','图像分类','CIFAR-100','1,624,148 B','cifar100/book'],
   imagenet:['Image classification','图像分类','ImageNet · 6.3','62.18 MiB','imagenet'],
   hlimage:['HL-ImageNet','HL-ImageNet','HL-ImageNet','Python','hlimage'],
+  exoplanet:['Transit vetting','凌星候选筛选','Joshwong1908','141–996 B','exoplanet'],
   'evolved-nir':['NIR spectra','近红外光谱','ranxxxyu','175 LOC','evolved-nir'],
   'table-grid':['Table structure','表格结构','Saidgurbuz','996 / 15,904 B','table-grid'],
   ocr:['OCR','文字识别','Ye et al.','797 LOC + 57.39 MB','ocr'],

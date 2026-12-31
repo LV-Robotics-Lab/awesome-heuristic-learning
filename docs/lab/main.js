@@ -35,7 +35,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=body1';
-import {attachChecks} from './checks.js?v=algt1';
+import {attachChecks} from './checks.js?v=hitsplan1';
 import {g1Family} from './g1flip/controls.js?v=o1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -280,6 +280,7 @@ const icons={
   go:'M3 3h18v18H3ZM9 3v3m0 6v9m6-18v9m0 6v3M3 9h3m6 0h9M3 15h9m6 0h3M6 9a3 3 0 1 1 6 0 3 3 0 1 1-6 0Zm6 6a3 3 0 1 1 6 0 3 3 0 1 1-6 0Z',
   left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7'
 };
+icons.exoplanet='M18.8 9a7.5 7.5 0 1 0 .3 5 M16.5 8a7 7 0 0 0-5-3.4 M2 16C6 17 20 10 22 5 M18.9 7a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2Z';
 icons.algodig=icons.commands;
 icons.go63=icons.go;icons['jepa-jiufeng']=icons.fivedemos;
 const svg=name=>'<svg class="i-'+name+'" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
@@ -418,6 +419,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='penlogic')for(const p of ['penTask','penVersion','penAsk','penChange'])url.searchParams.delete(p);
     if(active==='lambda-star')for(const p of ['lambdaStep','lambdaPolicy'])url.searchParams.delete(p);
     if(active==='nlp-rules')for(const p of ['pairing','grammar','side'])url.searchParams.delete(p);
+    if(active==='exoplanet')for(const p of ['star','model'])url.searchParams.delete(p);
     if(active==='evolved-nir')for(const p of ['nir','nirTarget','nirTest','nirChannel'])url.searchParams.delete(p);
     if(active==='table-grid')for(const p of ['grid','gridModel'])url.searchParams.delete(p);
     if(active==='maskless')for(const p of ['maskClip','maskMode'])url.searchParams.delete(p);
@@ -443,7 +445,7 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&policy!=='golf')panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(classicGolf||['baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','ruhl','word-switch','g1-snowboard','boneseed','g1nav'].includes(id)){
+  if(classicGolf||['baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','ruhl','word-switch','g1-snowboard','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};

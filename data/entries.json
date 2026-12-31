@@ -2824,6 +2824,41 @@
     }
   },
   {
+    "id": "kinex",
+    "category": "discovery",
+    "name": [
+      "Kinex · Code-as-Policy",
+      "Kinex · 自主策略程序"
+    ],
+    "author": "Kinex team",
+    "year": 2026,
+    "summary": [
+      "A coding agent reads the outcome of a manipulation attempt and edits a Python program. The next test runs that program in a fresh episode with the agent disconnected.",
+      "编程智能体根据操作结果修改 Python 程序。新一轮评测从头开始，程序独立完成任务。"
+    ],
+    "links": {
+      "Code": "https://github.com/stacx-lab/kinex/tree/f95fca4989775a6286e94ea55c6975289840998e",
+      "Policy loop": "https://github.com/stacx-lab/kinex/blob/f95fca4989775a6286e94ea55c6975289840998e/docs/code-as-policy.md",
+      "Evaluation": "https://github.com/stacx-lab/kinex/blob/f95fca4989775a6286e94ea55c6975289840998e/src/code-as-policy/evaluation.py",
+      "Selection": "https://github.com/stacx-lab/kinex/blob/f95fca4989775a6286e94ea55c6975289840998e/src/code-as-policy/programs.py",
+      "Paper": "https://arxiv.org/abs/2612.12448",
+      "Code-as-Skill": "https://github.com/stacx-lab/kinex/blob/f95fca4989775a6286e94ea55c6975289840998e/docs/code-as-skill.md",
+      "X": "https://x.com/daibond_alpha/status/2138451925775634665"
+    },
+    "detail": [
+      "The simulator ranks versions first by collision-free completions. Workers see per-seed results before writing the next version. Optional held-out seeds never enter selection. The separate Code-as-Skill study reports a rise from 41% to 82% on RoboCasa for agents using a shared library.",
+      "仿真优先比较无碰撞完成次数。智能体看到每个开局的结果后再改程序，可另留一批开局只做最终评测。作者在 RoboCasa 报告的 41% 到 82% 属于另一项 Code-as-Skill 实验，测试的是调用共享工具库的智能体。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/stacx-lab/kinex/blob/f95fca4989775a6286e94ea55c6975289840998e/docs/code-as-policy.md",
+      "why": [
+        "Kinex records how simulation feedback changes executable code. The standalone task program may still call perception services.",
+        "Kinex 记录了仿真反馈怎样改变可执行程序。独立运行的任务程序仍可能调用感知服务。"
+      ]
+    }
+  },
+  {
     "id": "locomotion-challenge",
     "category": "discovery",
     "name": [
@@ -2842,11 +2877,13 @@
       "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261",
       "On hardware safeguards": "https://x.com/Trinkle23897/status/2138423369695723567",
       "Hardware question": "https://x.com/mofamulumulu/status/2138402245448532382",
-      "R1 response": "https://x.com/JiahuiLei1998/status/2138442816787497203"
+      "R1 response": "https://x.com/JiahuiLei1998/status/2138442816787497203",
+      "Day 0 setup": "https://x.com/patricklee90/status/2138493148397473938",
+      "Day 0 simulation": "https://x.com/patricklee90/status/2138607458885173559"
     },
     "detail": [
-      "A public coding model may iterate entirely in simulation. Show a failure, the edit it prompted and the measured change. Disclose the full control stack, including SDK and environment calls. State estimation, motor control and PD loops are allowed. A neural walking controller hidden behind an API is ruled out. Use the same policy on hardware, allowing interface changes and sensor calibration.",
-      "可用公开大模型全程在仿真中改程序。展示一次失败、智能体据此做出的修改和改后的实测变化。运动逻辑要逐层公开，包括环境与 SDK 内部。允许状态估计、底层电机控制和 PD，禁用包括原厂接口和硬编码权重在内的神经网络运动策略。真机运行同一策略，可适配接口、标定传感器。"
+      "A public coding model may iterate entirely in simulation. Show a failure, the edit it prompted and the measured change. Disclose the full control stack, including SDK and environment calls. State estimation, motor control and PD loops are allowed. A neural walking controller hidden behind an API is ruled out. Use the same policy on hardware, allowing interface changes and sensor calibration. Patrick Lee reports 10/10 on normal ground, 10/10 on slippery ground and 1/10 after a sideways push. The simulated robot stayed upright but veered off course.",
+      "可用公开大模型全程在仿真中改程序。展示一次失败、智能体据此做出的修改和改后的实测变化。运动逻辑要逐层公开，包括环境与 SDK 内部。允许状态估计、底层电机控制和 PD，禁用包括原厂接口和硬编码权重在内的神经网络运动策略。真机运行同一策略，可适配接口、标定传感器。Patrick Lee 报告的第一轮 MuJoCo 测试中，普通地面和滑地各通过 10/10，侧推仅通过 1/10。机器人没摔倒，却偏离了路线。"
     ],
     "note": [
       "Define success before testing and freeze the policy. The default is at least 90% success over ten or more consecutive independent hardware trials with randomized starts. Special tasks can set a suitable criterion in advance. Publish the commit, setup, evaluation code and every trial, including failures. Show the submitted policy running unassisted on hardware. Report the initial transfer rate separately from later revisions.",
