@@ -177,7 +177,7 @@ function renderList(){
     return '<article><button class="entry" data-open="'+e.id+'"><span class="row-icon">'+icon(k)+'</span>'+
       '<span class="title"><b>'+heading(e)+'</b><small>'+e.author+'</small></span>'+
       '<span class="tag">'+pick(groups[e.category])+'</span><span class="summary">'+pick(e.summary)+'</span><time>'+e.year+'</time></button>'+
-      '<div class="go">'+(live(e.id)?'<a class="run-link" href="'+runLink(e.id)+'">'+icon('play')+(e.id==='go'?tr('Play','对弈'):tr('Run','运行'))+'</a>':external(url,sourceLabel(link)))+'</div></article>'
+      '<div class="go">'+(live(e.id)?'<a class="run-link" href="'+runLink(e.id)+'">'+icon('play')+(e.id==='lambda-star'?tr('Check','核对'):e.id==='go'?tr('Play','对弈'):tr('Run','运行'))+'</a>':external(url,sourceLabel(link)))+'</div></article>'
   }).join('')||'<div class="empty">'+tr('No entries match these filters.','未找到匹配的条目。')+' <button id="reset">'+tr('Clear filters','清除筛选')+'</button></div>';
 }
 function indexHref(anchor=''){
@@ -440,7 +440,7 @@ function openItem(key,autoplay=true,recording=''){
     const filmLabel=k=>k.startsWith('film-')?pick(e.films[Number(k.slice(5))].label):mediaLabel(k);
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
       (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Choose an opponent','选择对手')+'</button>':'')+
-      (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='go'?tr('Watch self-play','观看自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
+      (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='lambda-star'?tr('Check commands','核对指令'):e.id==='go'?tr('Watch self-play','观看自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
       (e.id==='go'&&live('go-check')?'<button class="notes-run" data-run="go-check">'+icon('play')+tr('Verify a game','核对原局')+'</button>':'')+
       studyLink(e)+(e.id==='pong'?'<section class="pong-studies"></section>':'')+why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+

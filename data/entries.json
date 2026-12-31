@@ -1345,8 +1345,8 @@
       "这项实验使用《星际争霸 II》。模型在对局之间改程序，局内由程序决定建造、移动和攻击。在训练未见的八张地图上，作者报告了 159 局中的 136 胜。"
     ],
     "note": [
-      "The archive includes rejected revisions and a recorded training game. Recomputing commands from its observations checks the program on one fixed input sequence. A change to an action cannot affect the next recorded observation.",
-      "仓库保留了未被选中的修改和一局训练对局的输入。可用这些观测重新计算程序会下达的指令。输入来自固定记录，改动动作不会改变下一帧观测。"
+      "On one recorded training game, the final policy matches all 1,460 steps. Only 427 contain orders. The other 1,033 are empty on both sides. Changing an action here cannot affect later observations.",
+      "对一局训练记录逐步核对，终版策略的 1,460 步都与记录一致。其中 427 步有指令，另 1,033 步两边都没下指令。这里改动动作不会改变后续观测。"
     ],
     "scope": {
       "kind": "loop",

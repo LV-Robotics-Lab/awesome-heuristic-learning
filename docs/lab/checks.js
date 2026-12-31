@@ -486,6 +486,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Chrome reran the first 36 images and all 14 close calls within five points. All 5,000 class scores matched Node. The byte count covers the original x86 program and weights.',
       'Chrome 另测前 36 张图，以及前两名分差不超过 5 分的全部 14 张图。5,000 个类别分数均与 Node 一致。字节数包含原版 x86 程序和权重。'),
     'cifar100/book/README.md','cifar100/book/verification.json',t('Counts and digests','计数与校验值'));
+  if(id==='lambda-star')return row(t('λ-Star · Offline command check','λ-Star · 离线指令核对'),
+    t('On 1,460 fixed inputs from training seed 700900009, the browser matched native Python for both policies. Final matched all 427 non-empty lists and all 1,033 empty lists from the archive. Mid matched 144 non-empty lists and 791 empty ones, for 935 matches.',
+      '用训练样本 700900009 的 1,460 份固定输入重算，两版浏览器输出均与原生 Python 一致。Final 与记录逐步相同，含 427 份非空列表和 1,033 份空列表。Mid 相同的 935 步含 144 份非空列表和 791 份空列表。'),
+    t('A match includes command order and steps with no commands. No game engine runs. Decisions cannot affect future inputs or measure win rate. The authors’ 59 wins in 60 held-out games are a separate result.',
+      '核对含指令顺序，也计入双方都没有指令的步骤。这里没有运行游戏引擎，决策不改变后续输入，无法衡量胜率。作者另有 60 局留出测试获胜 59 局的成绩。'),
+    'lambda-star/README.md','lambda-star/results.json');
   if(id==='nlp-rules')return row(t('SaladDay · English to Chinese','SaladDay · 英译中'),
     t('Chrome and Node agreed on 186 parses. The release translated both sentences in 16 of 21 public pairs. The minute rule fixed one pair and broke a time substitution.',
       'Chrome 与 Node 的 186 次解析一致。发布版答对了 21 组公开句对中的 16 组。新增分钟规则修正了一组译文，也破坏了一组时间替换。'),

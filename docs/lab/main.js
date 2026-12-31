@@ -28,9 +28,9 @@ import {settings as myOptions,controls as myControls} from './myjepa/controls.js
 import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
-import {handControls} from './wuji/controls.js?v=trials2';
-import {attachChecks} from './checks.js?v=trials2';
-import {g1Family} from './g1flip/controls.js?v=trials2';
+import {handControls} from './wuji/controls.js?v=tracking1';
+import {attachChecks} from './checks.js?v=tracking1';
+import {g1Family} from './g1flip/controls.js?v=tracking1';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
@@ -135,7 +135,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','kori-load','wuji','dexcuber','dex-keypoints','kws','ink396','nlp-rules','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','kori-load','wuji','dexcuber','dex-keypoints','kws','ink396','nlp-rules','lambda-star','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
@@ -326,6 +326,7 @@ function choose(id,scroll=false,restore=null){
       for(const key of ['word','set'])url.searchParams.delete(key);
     if(active==='cifar100')for(const key of ['model','example','rule','row','class'])url.searchParams.delete(key);
     if(active==='codefield')url.searchParams.delete('budget');
+    if(active==='lambda-star')for(const p of ['lambdaStep','lambdaPolicy'])url.searchParams.delete(p);
     if(active==='nlp-rules')for(const p of ['pairing','grammar','side'])url.searchParams.delete(p);
     if(active==='table-grid')for(const p of ['grid','gridModel'])url.searchParams.delete(p);
     if(active==='maskless')for(const p of ['maskClip','maskMode'])url.searchParams.delete(p);
@@ -338,7 +339,7 @@ function choose(id,scroll=false,restore=null){
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'?'g1walk':id==='ink396'?'mnist':sports.includes(id)?sports[0]:id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['nlp-rules','table-grid','kws','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards'].includes(id)){
+  if(['lambda-star','nlp-rules','table-grid','kws','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -780,7 +781,7 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       const studio=id==='zero-nn-g1'?import('./g1recover/stage.js'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=solve1');
-      worker=new Worker(new URL('./worker.js?v=trials2',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=tracking1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

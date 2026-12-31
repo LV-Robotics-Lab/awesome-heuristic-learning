@@ -58,6 +58,7 @@ window.labCases = {
   'table-grid':['Table structure','表格结构','Saidgurbuz','996 / 15,904 B','table-grid'],
   maskless:['Video segmentation','视频分割','Maskless','1,492 B','maskless'],
   codefield:['Code Field','三维代码场','NeRF Synthetic · Lego','496–29,879 B','codefield'],
+  'lambda-star':['Check commands','核对指令','Ma, Yang & Zhao','λ-Star','lambda-star'],
   'nlp-rules':['Language','语言','SaladDay','7,836 B JS','nlp-rules'],
   langid:['Language','语言','micro-langid','497 B','langid'],
   kws:['Speech commands','语音口令','swagshaw · KWS','6.08 MiB','kws'],

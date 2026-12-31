@@ -7,6 +7,7 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
 const tasks=['pen','ball','go63','g1walk','agendex','fivedemos','pixel','tiny-return','drive','mnist','imagenet','table-grid','maskless','codefield','langid','commands','emg','pybot','classic','loopback','flow','tanks','envpool','rps'];
 const choices=[
+  ['#lambda-star','935'],
   ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#g1flip','2,016'],['#zero-nn-g1','355'],['#agendex','962'],['?graspScene=belt#agendex','219'],['?graspScene=bowl&seed=20001#agendex','219'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['?task=shuffle&layout=27#jepa-copula','54'],
   ['?task=disturb&push=2&layout=20000#jepa-copula','400'],['#jepa4plus1','23,423'],['#giuliano','4,057'],['#jepa1827','7,500'],
@@ -144,7 +145,7 @@ try{
       assert.ok(await page.locator('#discussion').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await checkbox.check();
       assert.deepEqual(await list.evaluateAll(rr=>rr.map(el=>el.dataset.project)),items.filter(r=>r.run).map(r=>r.id));
-      assert.equal(await list.count(),10);
+      assert.equal(await list.count(),11);
       await checkbox.uncheck();
       assert.equal(await list.count(),items.length);
     }

@@ -4,7 +4,8 @@ let driver,session=-1,iterator,chain=Promise.resolve();
 const ctrl=new AbortController();
 async function handle({type,id,seq,payload,count}){
   if(type==='boot'){
-    const module=id==='nlp-rules'?await import('../nlp-rules/engine.js'):await import('../table-grid/engine.js');
+    const module=id==='lambda-star'?await import('../lambda-star/engine.js'):
+      id==='nlp-rules'?await import('../nlp-rules/engine.js'):await import('../table-grid/engine.js');
     driver=await module.init(ctrl.signal);
     postMessage({type:'ready',info:driver.info});
     return;

@@ -1,0 +1,128 @@
+{
+  "sha": "76862b5c3aee432f8220db3477e8d442ecae2011",
+  "nativePython": "3.13.18",
+  "paperAndReadmeChecks": 53,
+  "policies": {
+    "final": {
+      "policyBundleSha256": "84f43cfe463c861288bf97282fff41fe1770c6723e4e3dd6d2163c969d96b6bd",
+      "decisions": 1460,
+      "matches": 1460,
+      "bothEmpty": 1033,
+      "firstDifference": null,
+      "commands": 1208,
+      "byKind": {
+        "train": 110,
+        "move": 267,
+        "build": 13,
+        "gather": 34,
+        "attack": 709,
+        "cast": 71,
+        "research": 4
+      },
+      "commandsSha256": "ad4c06a7c7a53756cf3033356fc0114f23d111f92457d570689344450ed88b4c",
+      "tracedDecisionCount": 1460,
+      "stopsPerDecision": 22,
+      "matchingPrefixes": 1460,
+      "examples": [
+        {
+          "ordinal": 1,
+          "commands": 2,
+          "match": true
+        },
+        {
+          "ordinal": 206,
+          "commands": 0,
+          "match": true
+        },
+        {
+          "ordinal": 527,
+          "commands": 2,
+          "match": true
+        },
+        {
+          "ordinal": 570,
+          "commands": 1,
+          "match": true
+        },
+        {
+          "ordinal": 1033,
+          "commands": 2,
+          "match": true
+        },
+        {
+          "ordinal": 1079,
+          "commands": 21,
+          "match": true
+        },
+        {
+          "ordinal": 1460,
+          "commands": 0,
+          "match": true
+        }
+      ],
+      "fullCheckMatches": true
+    },
+    "mid": {
+      "policyBundleSha256": "e06a1e481156046cc2d73ad5bc4fec77c0eeeddf2e6ca5d28778557bed7f4373",
+      "decisions": 1460,
+      "matches": 935,
+      "bothEmpty": 791,
+      "firstDifference": 206,
+      "commands": 1630,
+      "byKind": {
+        "train": 182,
+        "move": 554,
+        "build": 25,
+        "gather": 40,
+        "attack": 721,
+        "cast": 105,
+        "research": 3
+      },
+      "commandsSha256": "5f0abc646c0331c98b005f0e175397687d1102f3f594c41a5364541c9c937a46",
+      "tracedDecisionCount": 1460,
+      "stopsPerDecision": 22,
+      "matchingPrefixes": 1460,
+      "examples": [
+        {
+          "ordinal": 1,
+          "commands": 2,
+          "match": true
+        },
+        {
+          "ordinal": 206,
+          "commands": 1,
+          "match": false
+        },
+        {
+          "ordinal": 527,
+          "commands": 3,
+          "match": false
+        },
+        {
+          "ordinal": 570,
+          "commands": 1,
+          "match": false
+        },
+        {
+          "ordinal": 1033,
+          "commands": 3,
+          "match": false
+        },
+        {
+          "ordinal": 1079,
+          "commands": 3,
+          "match": false
+        },
+        {
+          "ordinal": 1460,
+          "commands": 1,
+          "match": false
+        }
+      ],
+      "fullCheckMatches": true
+    }
+  },
+  "chrome": "159.0.8154.113",
+  "browserPython": "3.14.2",
+  "seed": 700900009
+}

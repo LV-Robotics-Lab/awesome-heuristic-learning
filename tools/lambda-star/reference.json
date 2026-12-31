@@ -1,0 +1,15 @@
+{
+  "check_results.py": "278ac4785e124ea57af39a8432d0c622c448b6b6641f7b3897e90d0711548da9",
+  "run_policy_offline.py": "436c5cfa42a213a19c05c41a1beea5c613ec99605e6c91f1cbf146e499914b31",
+  "policies/initial/policy.py": "bbb7e398aa9fa132a0062173c3fc33a7536ceac4a5e04d986f562db183d768b4",
+  "evolution/stage1-league1/gen1/policy.py": "bd6aad848c2f34e36d1d507dc2f64a388c3762bbcd61122b382815535562719a",
+  "results/gate_decisions.csv": "75fd91e412e9b32dd6206867f9635cfa1dd13a74d1b0282f82d4940b844dd830",
+  "results/heldout_games.csv": "91fd197be27238667fdef09e5949857b5d896ca486c59b2e2dff53d579889510",
+  "results/league_games.csv": "27b11492a3d7071c2603d2a1730ddf8840e3627d02ba8aad9d031a1d76fd03ed",
+  "results/league_ratings.csv": "bbf3f8f63bdd9d8b03486d763f00075e12829a06fc8b10be92139b5af09d9436",
+  "results/runs.csv": "7147ac30fd017b46bc3938c3ea4189a9c2b75832209da8a2a424a635b9c7fd29",
+  "results/sessions.csv": "825ad9fee69400efe1e1b5756dfba92f6fc67f052bffc9d7e77a9b15d5f2570e",
+  "results/training_games.csv": "4dbdc842cdaa4741ffeaabbf1cc4f9fbc1f61cf3898e31ebf13632d7159ebfa4",
+  "results/training_games_against_earlier_policies.csv": "93384e5f80d3103318393b5f618096ad89cd2ac25b2deae0575ed264578517b5",
+  "results/version_5.0.17_games.csv": "46d4fa76fd78d3440935650105879bd071d8f8913e518654b3de47969564e5a7"
+}

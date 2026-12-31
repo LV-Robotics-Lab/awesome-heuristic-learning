@@ -405,7 +405,7 @@ function discussion(){
       ['go',t('Go · who plays the moves?','围棋 · 谁在落子？'),['Teacher vs program','Independent analysis'],true,
        t('Weng compares the language model playing directly with a program it wrote. Alan Chen examines what the Go experiment measures. Check the opponent and the search budget before comparing results.',
          '翁家翌比较了语言模型直接下棋和它写出的程序下棋。Alan Chen 另文分析了这项实验。比较胜率时需核对对手版本和搜索预算。')],
-      ['lambda-star','λ-Star · Code as Policy',['X','Code'],false,
+      ['lambda-star','λ-Star · Code as Policy',['X','Code'],true,
        t('A reply to the essay links a policy that changes between matches. On a fixed log, you can check the orders the program would issue. Its author measured win rates in separate matches.',
          '原文下的一条回复给出了在对局间改写的策略。固定观测记录可核对每步发出的指令。胜率来自作者另行进行的实战测试。')],
       ['wukong-hl',t('Reading the screen · Wukong','从画面决策 · 悟空'),['X','Code'],false,
@@ -461,7 +461,7 @@ function discussion(){
           link(t('A thicker pen','更粗的笔'),urls['Pen diameter']));
         if(id==='mnist')refs.push(link(t('Rules','规则'),urls.Rules));
         if(id==='hlimage')refs.push(link(t('Phase 2','第二阶段'),urls['Phase 2']));
-        const target=live?run(t('Run','运行')+' ↗',id==='go'?'go63':id):'';
+        const target=live?run((id==='lambda-star'?t('Check','核对'):t('Run','运行'))+' ↗',id==='go'?'go63':id):'';
         return '<li data-project="'+id+'"><div>'+notes(name,id)+target+'</div>'+
           p(text(summary))+'<div class="thread-posts">'+refs.join(' · ')+'</div></li>';
       });
