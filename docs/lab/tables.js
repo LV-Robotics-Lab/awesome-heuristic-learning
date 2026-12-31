@@ -24,6 +24,7 @@ const programs={
   code2jepa:{label:['Code2JEPA','Code2JEPA'],dir:'code2jepa',physics:'mj42',runtime:'python',custom:true},
   'kori-adroit':{label:['Adroit Hand','Adroit 灵巧手'],dir:'adroit',physics:'mj42',runtime:'python',custom:true,finish:true},
   'kori-transport':{label:['Transport','协作搬箱'],dir:'transport',runtime:'python',custom:true,finish:true},
+  'nerone':{label:['NERO · 24 B score','NERO · 24 字节评分'],dir:'nerone',physics:'mj42',runtime:'python',custom:true,finish:true},
   'nero':{label:['NERO · Depth','NERO · 深度'],dir:'nero',physics:'mj42',runtime:'python',custom:true,finish:true},
   'golf-robot':{label:['Policy Golf','Policy Golf'],dir:'fetch/golf',runtime:'python',custom:true,finish:true},
   'kori-fetch':{label:['Fetch','Fetch 机械臂'],dir:'fetch',physics:'mj42',runtime:'python',custom:true,finish:true},
@@ -43,4 +44,4 @@ const programs={
 };
 export const tables=Object.freeze(Object.assign(Object.create(null),programs));
 export const visibleTables=Object.keys(programs).filter(id=>!tables[id].alias);
-export const tableParams=['task','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue','golfPy'];
+export const tableParams=['task','rule','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue','golfPy'];

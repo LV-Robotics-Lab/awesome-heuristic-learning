@@ -1,0 +1,9 @@
+scene,objects,seed,sigma_m,one_native_steps,one_native_first,one_native_inside,one_native_carried,one_native_closures,one_native_replans,one_native_two_pad_samples,one_native_all_samples,one_chrome_steps,one_chrome_first,one_chrome_inside,one_chrome_carried,one_chrome_closures,one_chrome_replans,one_chrome_two_pad_samples,one_chrome_all_samples,previous_native_steps,previous_native_first,previous_native_inside,previous_native_carried,previous_native_closures,previous_native_replans,previous_native_two_pad_samples,previous_native_all_samples,previous_chrome_archived_steps,previous_chrome_archived_first,previous_chrome_archived_inside,previous_chrome_archived_carried,previous_chrome_archived_closures,previous_chrome_archived_replans,previous_chrome_archived_two_pad_samples,previous_chrome_archived_all_samples
+impact,4,12,0.0003,45300,4,4,4,4,1,10717,10717,45300,4,4,4,4,1,10717,10717,45360,4,4,4,4,1,10766,10766,45360,4,4,4,4,1,10766,10766
+test,5,42,0.000982,51520,5,5,5,5,0,14395,14395,51520,5,5,5,5,0,14395,14395,51760,5,5,5,5,0,14495,14495,51760,5,5,5,5,0,14495,14495
+difficult,7,12,0.0003,67180,7,7,7,7,0,17996,17996,67180,7,7,7,7,0,17996,17996,66740,7,7,7,7,0,17970,17970,66740,7,7,7,7,0,17970,17970
+stream,12,12,0.0003,112720,12,12,12,12,0,32216,32216,112740,12,12,12,12,0,32216,32216,115140,12,12,12,12,0,33948,33948,115140,12,12,12,12,0,33948,33948
+live,8,12,0.0003,78540,7,7,7,9,0,20660,23649,76440,7,7,7,8,0,20990,20992,78640,8,8,8,8,0,22368,22368,78600,8,8,8,8,0,22339,22343
+desk,8,12,0.0003,89360,8,8,8,10,0,21135,27272,77200,7,7,7,8,0,21380,21388,79440,8,8,8,8,0,22961,22961,77680,7,7,7,8,0,21469,21469
+tight,8,12,0.0003,78520,6,6,6,8,0,23084,23092,79280,7,7,7,8,0,23325,23333,84860,8,8,8,8,0,22793,22793,83000,8,8,8,8,0,21201,21201
+dev,5,42,0.000982,51120,5,5,5,5,0,13356,13372,51120,5,5,5,5,0,13357,13372,49720,5,5,5,5,0,12742,12742,49720,5,5,5,5,0,12742,12742

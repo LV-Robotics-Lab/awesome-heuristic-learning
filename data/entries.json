@@ -768,6 +768,43 @@
     }
   },
   {
+    "id": "nerone",
+    "category": "control",
+    "name": [
+      "GraspByCode · Choosing a grip",
+      "GraspByCode · 给夹取位置打分"
+    ],
+    "author": "YusenTheBot",
+    "year": 2026,
+    "summary": [
+      "Two grips can lift the same scissors. One touches the blade. A 24-byte formula steers the fingers toward the handle.",
+      "两种夹法都能拿起剪刀，其中一种会碰到刀刃。改动 24 字节的评分式，夹爪就会移向把手。"
+    ],
+    "links": {
+      "Code": "https://github.com/yusenthebot/GraspByCode/blob/4a94215ba64ddbe16759282a9296203275457b80/sim/one.py",
+      "Readable": "https://github.com/yusenthebot/GraspByCode/blob/4a94215ba64ddbe16759282a9296203275457b80/sim/one_readable.py",
+      "Study": "https://github.com/yusenthebot/GraspByCode/blob/4a94215ba64ddbe16759282a9296203275457b80/sim/ONE.md",
+      "Results": "https://github.com/yusenthebot/GraspByCode/blob/4a94215ba64ddbe16759282a9296203275457b80/sim/results/search.csv"
+    },
+    "detail": [
+      "The wrist camera measures depth. A 992-byte search ranks possible grips by the support under each finger and its distance from the estimated center. The full 8,717-byte Python program checks the path and scans again before closing. In the 120 new simulated starts, both our native and browser runs finished with 118 objects in the bin. The author used a different controller on hardware.",
+      "腕部相机测量深度。992 字节的搜索程序结合两侧指尖的支撑点数和到估计中心的距离，给候选夹取姿态排序。完整的 8,717 字节 Python 程序还检查路径，在闭爪前再次扫描。120 个新仿真开局中，我们的原生版和浏览器版最终都放入了 118 件。作者的真机实验另用一套控制器。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/yusenthebot/GraspByCode/blob/87fed3d84505bce26dd6544172fc068b691a1d6f/docs/heuristic-learning.md",
+      "why": [
+        "The author evaluated 20 rules on the same 48 layouts. This version uses the resulting score to pick a grip.",
+        "作者在相同的 48 种布局上比较 20 个公式，用筛选出的评分式选择夹取位置。"
+      ]
+    },
+    "size": "8,717 B",
+    "note": [
+      "Choose the scissors and switch between the two scores. Both runs start in the same pose.",
+      "选剪刀，再切换两种评分规则。两次运行从同一姿态开始。"
+    ]
+  },
+  {
     "id": "mmpga",
     "category": "control",
     "name": [

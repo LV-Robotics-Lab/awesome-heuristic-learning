@@ -118,7 +118,7 @@ export function neroStage(view,initial){
       pts.array.set(flex.subarray(3*begin,3*(begin+n)));pts.needsUpdate=true;g.computeVertexNormals();
     }
     const {aim,stage}=frame.nero;
-    target.visible=!!aim&&['approach','align','descend','close'].includes(stage);
+    target.visible=!!aim&&(frame.nero.proposing||['approach','align','descend','close'].includes(stage));
     if(target.visible){
       target.position.set(aim.xy[0],aim.xy[1],aim.z);
       target.rotation.z=Math.atan2(aim.axis[1],aim.axis[0]);

@@ -1,0 +1,9 @@
+# GraspByCode · one.py
+
+The controller, calibration and object models, ranking comparison and scoring logic derive from [GraspByCode at 4a94215](https://github.com/yusenthebot/GraspByCode/tree/4a94215ba64ddbe16759282a9296203275457b80), copyright 2026 yusenthebot. These materials and their adaptations remain subject to the [MIT + NO CLAUDE License](LICENSE), including the exclusions in Section 2. This is a source-available license. The arm and gripper retain the separate MIT notices in [Model provenance](THIRD_PARTY.md).
+
+[one.py.txt](one.py.txt) and [one_kernel.py.txt](one_kernel.py.txt) preserve the two published source files byte for byte. The original control loop runs in Python. The [adapter](bridge.py) inserts suspension points and sends calibration calls to MuJoCo 4.2.0 in WebAssembly. The selectable count-only comparison substitutes the expression corresponding to rule 2 in [the author's search](https://github.com/yusenthebot/GraspByCode/blob/4a94215ba64ddbe16759282a9296203275457b80/sim/results/search.csv).
+
+This module shares the existing [arm geometry](../nero/arm.bin), [wrist depth renderer](../nero/camera.js), and [display camera](../nero/studio.js) with the earlier NERO simulation. This directory's small arm delta stores relative model paths. Scene deltas contain simulator models at reset. The initial joint values and scheduled force pulses come from the published simulator. Eight additional starts share the earlier [models](../nero/fixtures.js). The [contact observer](contact.js) and [depth residual view](recheck.js) show measurements from a running episode without providing additional policy inputs. Camera lighting, the grip annotation and point-cloud view belong to the gallery.
+
+[How to run the tests and interpret the scores](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/nerone)

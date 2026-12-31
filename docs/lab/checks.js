@@ -70,6 +70,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Both engines reject the first attempt because it senses no support, and accept the second. Chrome finishes 16 and 6 ms earlier. At 149 action boundaries, hand contact agrees at all 149 and the support signal agrees at 141. Both official pre-release checks agree.',
       '原生和浏览器都判第一条路线未感到支撑，第二条通过。Chrome 分别早 16 和 6 毫秒结束。149 个动作边界中，夹爪接触全部一致，支撑信号 141 处一致。两次松手前的正式支撑检查都一致。'),
     'mmpga/README.md','mmpga/browser.json');
+  if(id==='nerone')return row(t('NERO · 24 B grip score','NERO · 24 字节夹取评分'),
+    t('The 8,717 B Python controller uses wrist depth, joint readings and calibration. Its ranking formula is 24 B. Object labels and pad forces stay in the evaluator. Rule 2 changes just the ranking line.',
+      '8,717 字节的 Python 控制器读取腕部深度、关节与标定数据，其中评分公式为 24 字节。物体标签和指垫压力仅用于评测。规则 2 对照只改评分行。'),
+    t('With seed 29, the author and Chrome each delivered 15/15 objects on the first try. Native macOS delivered 14/15. Across 120 separate starts, the author and native run each scored 117 first placements and Chrome scored 118. All three had 118 in the bin. These tests use simulation.',
+      '种子 29 的动态桌面上，作者与 Chrome 首次成功 15/15，macOS 原生为 14/15。在 120 个独立开局中，作者与原生首次成功 117 件，Chrome 为 118 件，三组最终均有 118 件入箱。以上均为仿真测试。'),
+    'nerone/README.md','nerone/verification.json');
   if(id==='nero')return row('NERO · MuJoCo 4.2.0',
     t('The 14,098 B program sees noisy depth and joint positions. It checks the proposed grip from a second viewpoint and abandons it if the point clouds differ by more than 16 mm. The object names and contact forces belong only to the evaluator.',
       '14,098 字节的程序读取带噪深度和关节位置。抓取前变换视点再测一次，点云偏差超过 16 毫米就撤回。物体名称和接触力只对评测器可见。'),

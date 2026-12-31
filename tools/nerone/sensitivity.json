@@ -1,0 +1,709 @@
+{
+  "single_scan": [
+    {
+      "attempt": 1,
+      "step": 700,
+      "object": "Slotted",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 9373,
+      "median_mm": 0.0021457672119140625,
+      "p99_mm": 0.006334781646728555,
+      "over_0_3mm": 0,
+      "max_mm": 0.1119375228881836,
+      "selected_pixels": 389,
+      "selected_max_mm": 0.003635883331298828,
+      "selected_over_0_3mm": 0,
+      "original_rank": 1,
+      "original_xy_mm": [
+        -323.22567888771687,
+        99.71608431346725
+      ],
+      "changed_object": "Slotted",
+      "changed_rank": 1,
+      "changed_xy_mm": [
+        -323.22409166180205,
+        99.71447787206343
+      ],
+      "grip_separation_mm": 0.0022583046934702648
+    },
+    {
+      "attempt": 2,
+      "step": 9114,
+      "object": "Rake",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 6017,
+      "median_mm": 0.0025033950805664062,
+      "p99_mm": 0.010540485382080087,
+      "over_0_3mm": 0,
+      "max_mm": 0.1119375228881836,
+      "selected_pixels": 219,
+      "selected_max_mm": 0.003814697265625,
+      "selected_over_0_3mm": 0,
+      "original_rank": 1,
+      "original_xy_mm": [
+        -403.51519840045813,
+        -66.12501018436059
+      ],
+      "changed_object": "Rake",
+      "changed_rank": 1,
+      "changed_xy_mm": [
+        -403.5102385178964,
+        -66.12448885064869
+      ],
+      "grip_separation_mm": 0.004987206017921921
+    },
+    {
+      "attempt": 3,
+      "step": 17843,
+      "object": "Crank",
+      "camera_pose_max_abs": 2.220446049250313e-16,
+      "native_object_pixels": 5378,
+      "median_mm": 0.0030994415283203125,
+      "p99_mm": 0.007941126823425267,
+      "over_0_3mm": 0,
+      "max_mm": 0.24300813674926758,
+      "selected_pixels": 229,
+      "selected_max_mm": 0.014543533325195312,
+      "selected_over_0_3mm": 0,
+      "original_rank": 1,
+      "original_xy_mm": [
+        -449.36777824767057,
+        76.82111705266769
+      ],
+      "changed_object": "Crank",
+      "changed_rank": 1,
+      "changed_xy_mm": [
+        -449.3629970042027,
+        76.82028026206525
+      ],
+      "grip_separation_mm": 0.004853916728870194
+    },
+    {
+      "attempt": 4,
+      "step": 26592,
+      "object": "Flange",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 7279,
+      "median_mm": 0.0028014183044433594,
+      "p99_mm": 0.007808208465576172,
+      "over_0_3mm": 1,
+      "max_mm": 21.179020404815674,
+      "selected_pixels": 564,
+      "selected_max_mm": 0.02008676528930664,
+      "selected_over_0_3mm": 0,
+      "original_rank": 1,
+      "original_xy_mm": [
+        -392.5905678110005,
+        136.39711455519756
+      ],
+      "changed_object": "Flange",
+      "changed_rank": 1,
+      "changed_xy_mm": [
+        -392.59044238819706,
+        136.39076329523573
+      ],
+      "grip_separation_mm": 0.006352498247347898
+    },
+    {
+      "attempt": 5,
+      "step": 36527,
+      "object": "Serpentine",
+      "camera_pose_max_abs": 8.881784197001252e-16,
+      "native_object_pixels": 9286,
+      "median_mm": 0.0028014183044433594,
+      "p99_mm": 0.008174777030944803,
+      "over_0_3mm": 1,
+      "max_mm": 17.636597156524658,
+      "selected_pixels": 406,
+      "selected_max_mm": 0.006973743438720703,
+      "selected_over_0_3mm": 0,
+      "original_rank": 1,
+      "original_xy_mm": [
+        -412.5188152108365,
+        -141.94800929628536
+      ],
+      "changed_object": "Serpentine",
+      "changed_rank": 1,
+      "changed_xy_mm": [
+        -412.5174379388987,
+        -141.94693143157272
+      ],
+      "grip_separation_mm": 0.001748905466145158
+    },
+    {
+      "attempt": 6,
+      "step": 45280,
+      "object": "Tripod",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 8947,
+      "median_mm": 0.0028014183044433594,
+      "p99_mm": 0.009151697158813421,
+      "over_0_3mm": 0,
+      "max_mm": 0.24300813674926758,
+      "selected_pixels": 346,
+      "selected_max_mm": 0.009655952453613281,
+      "selected_over_0_3mm": 0,
+      "original_rank": 1,
+      "original_xy_mm": [
+        -454.89853549197215,
+        -187.5701291416801
+      ],
+      "changed_object": "Tripod",
+      "changed_rank": 1,
+      "changed_xy_mm": [
+        -454.89689020995695,
+        -187.57033890766053
+      ],
+      "grip_separation_mm": 0.0016586002159115628
+    },
+    {
+      "attempt": 7,
+      "step": 54190,
+      "object": "ClipRail",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 10561,
+      "median_mm": 0.0028014183044433594,
+      "p99_mm": 0.007927417755126953,
+      "over_0_3mm": 1,
+      "max_mm": 2.0607709884643555,
+      "selected_pixels": 117,
+      "selected_max_mm": 0.08213520050048828,
+      "selected_over_0_3mm": 0,
+      "original_rank": 5,
+      "original_xy_mm": [
+        -486.4078631645728,
+        16.724642137283396
+      ],
+      "changed_object": "ClipRail",
+      "changed_rank": 4,
+      "changed_xy_mm": [
+        -486.4024159616938,
+        16.724048808503564
+      ],
+      "grip_separation_mm": 0.005479421342238688
+    },
+    {
+      "attempt": 8,
+      "step": 63088,
+      "object": "Crown",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 9869,
+      "median_mm": 0.002682209014892578,
+      "p99_mm": 0.0077867507934569966,
+      "over_0_3mm": 1,
+      "max_mm": 23.200392723083496,
+      "selected_pixels": 1009,
+      "selected_max_mm": 0.03528594970703125,
+      "selected_over_0_3mm": 0,
+      "original_rank": 1,
+      "original_xy_mm": [
+        -422.1375021869292,
+        111.40836934037429
+      ],
+      "changed_object": "Crown",
+      "changed_rank": 1,
+      "changed_xy_mm": [
+        -422.1352000890847,
+        111.40781547022378
+      ],
+      "grip_separation_mm": 0.0023677893971732773
+    },
+    {
+      "attempt": 9,
+      "step": 71689,
+      "object": "Link",
+      "camera_pose_max_abs": 3.3306690738754696e-16,
+      "native_object_pixels": 9249,
+      "median_mm": 0.00286102294921875,
+      "p99_mm": 0.008435249328613307,
+      "over_0_3mm": 1,
+      "max_mm": 25.841891765594482,
+      "selected_pixels": 707,
+      "selected_max_mm": 0.025391578674316406,
+      "selected_over_0_3mm": 0,
+      "original_rank": 2,
+      "original_xy_mm": [
+        -432.37811699295116,
+        130.90574525294292
+      ],
+      "changed_object": "Link",
+      "changed_rank": 2,
+      "changed_xy_mm": [
+        -432.3759721514764,
+        130.90531275332415
+      ],
+      "grip_separation_mm": 0.002188012996328446
+    },
+    {
+      "attempt": 10,
+      "step": 82703,
+      "object": "Clamp",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 9200,
+      "median_mm": 0.0026226043701171875,
+      "p99_mm": 0.008285045623779297,
+      "over_0_3mm": 1,
+      "max_mm": 4.603028297424316,
+      "selected_pixels": 389,
+      "selected_max_mm": 0.007808208465576172,
+      "selected_over_0_3mm": 0,
+      "original_rank": 2,
+      "original_xy_mm": [
+        -416.8219970498977,
+        -167.85339205122597
+      ],
+      "changed_object": "Clamp",
+      "changed_rank": 2,
+      "changed_xy_mm": [
+        -416.81982421585053,
+        -167.85280637349686
+      ],
+      "grip_separation_mm": 0.0022503835670770913
+    },
+    {
+      "attempt": 11,
+      "step": 91393,
+      "object": "Carabiner",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 9929,
+      "median_mm": 0.00286102294921875,
+      "p99_mm": 0.009400844573974571,
+      "over_0_3mm": 2,
+      "max_mm": 16.41261577606201,
+      "selected_pixels": 170,
+      "selected_max_mm": 0.01919269561767578,
+      "selected_over_0_3mm": 0,
+      "original_rank": 2,
+      "original_xy_mm": [
+        -428.94334980433814,
+        -203.64788937324334
+      ],
+      "changed_object": "Carabiner",
+      "changed_rank": 2,
+      "changed_xy_mm": [
+        -428.9403785007017,
+        -203.6471156333131
+      ],
+      "grip_separation_mm": 0.0030703939128021674
+    },
+    {
+      "attempt": 12,
+      "step": 100137,
+      "object": "Caliper",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 11326,
+      "median_mm": 0.002562999725341797,
+      "p99_mm": 0.007867813110351562,
+      "over_0_3mm": 0,
+      "max_mm": 0.02181529998779297,
+      "selected_pixels": 291,
+      "selected_max_mm": 0.0057220458984375,
+      "selected_over_0_3mm": 0,
+      "original_rank": 1,
+      "original_xy_mm": [
+        -395.6332001504139,
+        -75.21834859020247
+      ],
+      "changed_object": "Caliper",
+      "changed_rank": 1,
+      "changed_xy_mm": [
+        -395.632368517607,
+        -75.21831329299732
+      ],
+      "grip_separation_mm": 0.0008323815340324823
+    },
+    {
+      "attempt": 13,
+      "step": 108757,
+      "object": "Anvil",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 9716,
+      "median_mm": 0.002682209014892578,
+      "p99_mm": 0.007152557373046875,
+      "over_0_3mm": 1,
+      "max_mm": 20.3208327293396,
+      "selected_pixels": 301,
+      "selected_max_mm": 0.008106231689453125,
+      "selected_over_0_3mm": 0,
+      "original_rank": 6,
+      "original_xy_mm": [
+        -408.32385332256496,
+        0.7322587792839084
+      ],
+      "changed_object": "Anvil",
+      "changed_rank": 6,
+      "changed_xy_mm": [
+        -408.32140599242825,
+        0.7310726130844678
+      ],
+      "grip_separation_mm": 0.002719635095097108
+    },
+    {
+      "attempt": 14,
+      "step": 118478,
+      "object": "Keyplate",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 8039,
+      "median_mm": 0.002682209014892578,
+      "p99_mm": 0.007368326187133782,
+      "over_0_3mm": 0,
+      "max_mm": 0.028431415557861328,
+      "selected_pixels": 656,
+      "selected_max_mm": 0.019609928131103516,
+      "selected_over_0_3mm": 0,
+      "original_rank": 7,
+      "original_xy_mm": [
+        -448.91489339021206,
+        -11.35220910891996
+      ],
+      "changed_object": "Keyplate",
+      "changed_rank": 7,
+      "changed_xy_mm": [
+        -448.9122154967155,
+        -11.353478074084562
+      ],
+      "grip_separation_mm": 0.0029633403733275465
+    },
+    {
+      "attempt": 15,
+      "step": 127235,
+      "object": "Rotor",
+      "camera_pose_max_abs": 0.0,
+      "native_object_pixels": 7175,
+      "median_mm": 0.002384185791015625,
+      "p99_mm": 0.0064373016357421875,
+      "over_0_3mm": 0,
+      "max_mm": 0.019252300262451172,
+      "selected_pixels": 358,
+      "selected_max_mm": 0.007331371307373047,
+      "selected_over_0_3mm": 0,
+      "original_rank": 8,
+      "original_xy_mm": [
+        -439.705208787536,
+        -41.3843110293191
+      ],
+      "changed_object": "Rotor",
+      "changed_rank": 8,
+      "changed_xy_mm": [
+        -439.70226635215624,
+        -41.384240354489464
+      ],
+      "grip_separation_mm": 0.0029432840324166783
+    }
+  ],
+  "closed_loop": [
+    {
+      "attempt": 1,
+      "object": "Slotted",
+      "native_scan_ms": 700,
+      "chrome_scan_ms": 700,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object_delta_deg": 0.0,
+      "grip_delta_xy_mm": [
+        -0.0015872259148119738,
+        0.0016064414038174935
+      ],
+      "grip_delta_mm": 0.0022583046934702648,
+      "relative_xy_delta_mm": 0.0022583046934702648,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 2,
+      "object": "Rake",
+      "native_scan_ms": 9114,
+      "chrome_scan_ms": 9114,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object_delta_deg": 0.0,
+      "grip_delta_xy_mm": [
+        -0.004959882570487739,
+        -0.0005213336821824344
+      ],
+      "grip_delta_mm": 0.004987206023537223,
+      "relative_xy_delta_mm": 0.004987206023537223,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 3,
+      "object": "Crank",
+      "native_scan_ms": 17843,
+      "chrome_scan_ms": 17843,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object_delta_deg": 2.4148365394514667e-06,
+      "grip_delta_xy_mm": [
+        -0.004781243467477658,
+        0.000836790607236515
+      ],
+      "grip_delta_mm": 0.004853916729369905,
+      "relative_xy_delta_mm": 0.004853916729369905,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 4,
+      "object": "Flange",
+      "native_scan_ms": 26592,
+      "chrome_scan_ms": 26592,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object_delta_deg": 5.663293681020318e-06,
+      "grip_delta_xy_mm": [
+        -0.00012542279859140137,
+        0.006351259971254519
+      ],
+      "grip_delta_mm": 0.006352498256659852,
+      "relative_xy_delta_mm": 0.006352498256659852,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 5,
+      "object": "Serpentine",
+      "native_scan_ms": 36527,
+      "chrome_scan_ms": 36527,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object_delta_deg": 5.7905745997743736e-06,
+      "grip_delta_xy_mm": [
+        -0.001377271818703285,
+        -0.0010778649712217536
+      ],
+      "grip_delta_mm": 0.0017489055316914995,
+      "relative_xy_delta_mm": 0.0017489055316914995,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 6,
+      "object": "Tripod",
+      "native_scan_ms": 45280,
+      "chrome_scan_ms": 45280,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object_delta_deg": 0.0,
+      "grip_delta_xy_mm": [
+        -0.0016452820214007957,
+        0.00020976598907873623
+      ],
+      "grip_delta_mm": 0.001658600223115525,
+      "relative_xy_delta_mm": 0.001658600223115525,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 7,
+      "object": "ClipRail",
+      "native_scan_ms": 54201,
+      "chrome_scan_ms": 54190,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        1.734723475976807e-15
+      ],
+      "object_delta_deg": 0.0,
+      "grip_delta_xy_mm": [
+        -0.005441648093684748,
+        0.0005925253126412566
+      ],
+      "grip_delta_mm": 0.005473812220164615,
+      "relative_xy_delta_mm": 0.005473812220164615,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 8,
+      "object": "Crown",
+      "native_scan_ms": 63124,
+      "chrome_scan_ms": 63088,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        4.336808689942018e-15
+      ],
+      "object_delta_deg": 0.0,
+      "grip_delta_xy_mm": [
+        -0.0023015511963486723,
+        0.0005546884537382946
+      ],
+      "grip_delta_mm": 0.0023674495116315754,
+      "relative_xy_delta_mm": 0.0023674495116315754,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 9,
+      "object": "Link",
+      "native_scan_ms": 71707,
+      "chrome_scan_ms": 71689,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object_delta_deg": 6.156649318399953e-06,
+      "grip_delta_xy_mm": [
+        -0.0021455692660876657,
+        0.0004317987055413308
+      ],
+      "grip_delta_mm": 0.002188588037454087,
+      "relative_xy_delta_mm": 0.002188588037454087,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 10,
+      "object": "Clamp",
+      "native_scan_ms": 82712,
+      "chrome_scan_ms": 82703,
+      "object_delta_xyz_mm": [
+        7.0021958786803395e-06,
+        -1.9626892278079566e-05,
+        1.8217363919464935e-06
+      ],
+      "object_delta_deg": 1.3336370687868338e-05,
+      "grip_delta_xy_mm": [
+        -0.002164478025812322,
+        -0.0005789841596992584
+      ],
+      "grip_delta_mm": 0.0022405775553207396,
+      "relative_xy_delta_mm": 0.0022423663629773105,
+      "same_commands_center_delta_mm": 3.9139397410200805e-11
+    },
+    {
+      "attempt": 11,
+      "object": "Carabiner",
+      "native_scan_ms": 91384,
+      "chrome_scan_ms": 91393,
+      "object_delta_xyz_mm": [
+        -0.012917297030956565,
+        -0.00293911360130239,
+        -2.6020852139652106e-15
+      ],
+      "object_delta_deg": 0.04443388616531222,
+      "grip_delta_xy_mm": [
+        -0.009743394052019738,
+        0.0006404034091078703
+      ],
+      "grip_delta_mm": 0.009764417247297997,
+      "relative_xy_delta_mm": 0.004783994371602089,
+      "same_commands_center_delta_mm": 3.477976372322218e-11
+    },
+    {
+      "attempt": 12,
+      "object": "Caliper",
+      "native_scan_ms": 100173,
+      "chrome_scan_ms": 100137,
+      "object_delta_xyz_mm": [
+        0.0,
+        0.0,
+        -1.3010426069826053e-14
+      ],
+      "object_delta_deg": 2.4148365394514667e-06,
+      "grip_delta_xy_mm": [
+        -0.000830670632168129,
+        -3.5345987567381165e-05
+      ],
+      "grip_delta_mm": 0.0008314222982237803,
+      "relative_xy_delta_mm": 0.0008314222982237803,
+      "same_commands_center_delta_mm": 0.0
+    },
+    {
+      "attempt": 13,
+      "object": "Anvil",
+      "native_scan_ms": 108825,
+      "chrome_scan_ms": 108757,
+      "object_delta_xyz_mm": [
+        -0.4309522311977121,
+        0.6644297407905411,
+        -0.011706391671823663
+      ],
+      "object_delta_deg": 0.5858980492091452,
+      "grip_delta_xy_mm": [
+        -0.061123155707720755,
+        1.2862769230053104
+      ],
+      "grip_delta_mm": 1.287728373073949,
+      "relative_xy_delta_mm": 0.7235105134731838,
+      "same_commands_center_delta_mm": 0.6012230050051225
+    },
+    {
+      "attempt": 14,
+      "object": "Keyplate",
+      "native_scan_ms": 118805,
+      "chrome_scan_ms": 118478,
+      "object_delta_xyz_mm": [
+        0.08281324853276484,
+        0.8216793621846006,
+        -0.02943569779908367
+      ],
+      "object_delta_deg": 1.255238697931411,
+      "grip_delta_xy_mm": [
+        -10.952832294326587,
+        -0.6177003063833706
+      ],
+      "grip_delta_mm": 10.970236503200354,
+      "relative_xy_delta_mm": 11.12911885002215,
+      "same_commands_center_delta_mm": 1.0525514946881873
+    },
+    {
+      "attempt": 15,
+      "object": "Rotor",
+      "native_scan_ms": 127414,
+      "chrome_scan_ms": 127235,
+      "object_delta_xyz_mm": [
+        -0.5641749550509001,
+        0.4343921163706757,
+        -8.100213208517282e-10
+      ],
+      "object_delta_deg": 0.728248394384935,
+      "grip_delta_xy_mm": [
+        -6.118903756809068,
+        4.69571604027022
+      ],
+      "grip_delta_mm": 7.71302355214498,
+      "relative_xy_delta_mm": 7.0009923329111245,
+      "same_commands_center_delta_mm": 0.0466936771850684
+    }
+  ],
+  "same_commands": {
+    "steps": 140880,
+    "poses_50Hz": 7045,
+    "first_over_0_1mm": {
+      "step": 42820,
+      "object": "Serpentine",
+      "error_mm": 0.12328758445591056
+    },
+    "max_arm_rad": 4.71512934611118e-05,
+    "max_finger_m": 0.0001635089108282424,
+    "maximum_translation_mm": {
+      "Rake": 0.8081031215893721,
+      "Crank": 5.300380945285901,
+      "Slotted": 0.3410936351902077,
+      "Carabiner": 38.451987407677564,
+      "Rotor": 67.61087722858645,
+      "Flange": 23.04693955926417,
+      "Serpentine": 45.01447880283489,
+      "ClipRail": 30.47527060882811,
+      "Tripod": 35.40549498559833,
+      "Crown": 38.51761775467783,
+      "Keyplate": 64.77786232402401,
+      "Link": 54.02708875916656,
+      "Clamp": 38.942511703808165,
+      "Anvil": 37.76697104849468,
+      "Caliper": 92.60956444056544
+    }
+  }
+}
