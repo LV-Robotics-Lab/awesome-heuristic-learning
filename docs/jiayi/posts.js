@@ -17,6 +17,11 @@ window.postLinks = {
     "One bit": "https://x.com/CmlCodes/status/2137641353094082644",
     "Code post": "https://x.com/davidxulixin/status/2137320362614620582"
   },
+  "dex5s-keys": {
+    "Code": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/pianist_policy.py",
+    "X": "https://x.com/hayashiruu/status/2138532996290662698",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852"
+  },
   "mnist": {
     "154 B": "https://x.com/MilesCranmer/status/2137236204248764563",
     "147 B": "https://x.com/SolsticeEm73365/status/2137307196853739661",
@@ -51,6 +56,10 @@ window.postLinks = {
     "Analysis post": "https://x.com/AlanJiaqiChen/status/2136990316372844676",
     "Search comparison": "https://x.com/edward40e/status/2138356357569085583"
   },
+  "vercel-racing": {
+    "Discussion": "https://x.com/jz2letters/status/2137268193341390898",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2136741783677829219"
+  },
   "doom": {
     "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/vizdoom",
     "X": "https://x.com/Trinkle23897/status/2053284496116703620"
@@ -64,6 +73,10 @@ window.postLinks = {
     "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082",
     "Weng’s quote": "https://x.com/Trinkle23897/status/2137075352849789240",
     "Both versions": "https://x.com/Trinkle23897/status/2137076470451495129"
+  },
+  "rho": {
+    "Discussion": "https://x.com/matei_zaharia/status/2137367710942273663",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2136741783677829219"
   },
   "so101": {
     "Code": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/f6b09f1932af9f056fcb77642997f609bcb102b6",
@@ -197,7 +210,9 @@ window.postLinks = {
     "Code": "https://github.com/ZhiyaoWen999/intact-zero-5kb",
     "X": "https://x.com/WWWWzy3/status/2137816504498590143",
     "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
-    "Assignment test": "https://x.com/WWWWzy3/status/2137923732312338530"
+    "Assignment test": "https://x.com/WWWWzy3/status/2137923732312338530",
+    "Author reply": "https://x.com/WWWWzy3/status/2138188138774458509",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2138187184964256041"
   },
   "deng": {
     "X": "https://x.com/Luckystrik59211/status/2137864788151808078",
@@ -205,6 +220,15 @@ window.postLinks = {
     "Task video": "https://x.com/DavidSunok47/status/2135715950850867289",
     "Holdout advice": "https://x.com/Trinkle23897/status/2137818220208046514",
     "Submission rules": "https://x.com/Trinkle23897/status/2138333168549929306"
+  },
+  "segment-classical": {
+    "Discussion": "https://x.com/Ezpzdz_0512/status/2138158024426737707",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2138156935421755597"
+  },
+  "aria7": {
+    "X": "https://x.com/superluminary/status/2138234313678176760",
+    "Platform": "https://x.com/superluminary/status/2137987672643625245",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852"
   },
   "codetrack": {
     "Code": "https://github.com/Huy-Quang-Dao/codeTrack",
@@ -252,5 +276,9 @@ window.postLinks = {
     "X": "https://x.com/Weihang404/status/2138101688502456477",
     "Release": "https://x.com/Weihang404/status/2138101700586078357",
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138436972624654705"
+  },
+  "co-retarget": {
+    "X": "https://x.com/chongximeng/status/2137793887901225202",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2137792253796175998"
   }
 };

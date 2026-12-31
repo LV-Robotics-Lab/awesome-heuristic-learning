@@ -381,6 +381,21 @@ function discussion(){
       ['jepa4993',t('Five tasks from RGB · Ben Liu','纯 RGB 五任务 · Ben Liu'),['X','Challenge criteria'],false,
        t('In a reply to Weng, Liu reports 7,000 successes in 7,000 simulated trials. The 4,993 bytes include a compressed program and runner. The source before compression takes 9,658 bytes.',
          'Ben Liu 在翁家翌的帖子下报告了 7,000 次仿真全部成功。4,993 字节是附带运行器的压缩包大小，压缩前的程序占 9,658 字节。')],
+      ['intact5kb',t('Two arms, four letters','双臂拼字'),['Author reply','Weng’s post'],false,
+       t('Zhiyao tried all 24 letter orders in each of 16 layouts. Changing which hand picks a letter helped only when the other hand also moved out of the way. With both changes the arms placed all four letters on 378 of 384 starts.',
+         'Zhiyao 在 16 组槽位上各试了 24 种排列。改为就近选臂后，只有配合松手后撤臂才能提高通过率。两项改动合用时，384 个开局有 378 个拼好了四个字母。')],
+      ['dex5s-keys',t('Two hands at the piano','双手弹琴'),['X','Weng’s post'],false,
+       t('Lin’s two simulated hands hit all 69 target notes in Für Elise. Across the 12 held-out pieces they hit 665 of 949 notes. The planner assigns each note to a hand and a finger.',
+         '林琉让两只仿真手分担琴谱，逐音符分配指法。《致爱丽丝》的 69 个目标音全部击中。在 12 首留出曲目中，合计击中 949 个目标音中的 665 个。')],
+      ['aria7',t('Aria R7.1 · What does feedback change?','Aria R7.1 · 反馈改变了什么？'),['X','Weng’s post'],false,
+       t('Nicholas Johnson posted a walking routine. Send a one-second pulse to its third input and eight of the 18 outputs change. That test measures the program’s response. Walking stability still needs a robot model.',
+         '给 Nicholas Johnson 发布的步行程序的第三路输入一个持续一秒的脉冲，18 路输出里有 8 路改变。这项测试能验证程序响应。评估行走稳定性还需要机器人模型。')],
+      ['rho',t('RHO · How does a failed run change code?','RHO · 一次失败如何改变程序？'),['Discussion','Weng’s post'],false,
+       t('Matei Zaharia points to a project in which HELIX reads traces from simulated tasks and edits a robot policy across several files. On CaP-Bench the resulting policy runs on new scenes without calling the language model.',
+         'Matei Zaharia 提到 RHO。HELIX 读取仿真轨迹，修改分布在多个文件中的机器人策略。在 CaP-Bench 上，改好的程序直接处理新场景，执行时无需调用语言模型。')],
+      ['co-retarget',t('Choosing a robot and its motion together','同时选择机器人构型和动作'),['X','Weng’s post'],false,
+       t('Chongxi Meng shared a project where the agent can change how robot modules connect as well as the motion they should follow. A shared controller tests the proposed motion in simulation.',
+         'Chongxi Meng 分享的工作里，智能体能同时修改机器人模块的连接方式和动作轨迹。共用的跟踪控制器在仿真里检验动作能否完成。')],
       ['skydio',t('Four flips · Skydio X2','四次前翻 · Skydio X2'),['X','Inspiration'],true,
        t('Randy Chen credits the pen spinner. A timer starts a flip, and pose and velocity feedback bring the quadrotor back to a hover. Try three launch heights in simulation.',
          'Randy Chen 从转笔程序得到启发。定时器启动前翻，姿态和速度反馈让无人机重新悬停。可在仿真里切换三种起飞高度。')],
@@ -389,6 +404,9 @@ function discussion(){
          '论文的十三项流体任务中有四项可运行。改变染料箱换向间隔，调整五个喷口的响应时机，检查水箱何时越界，或观察受激振动的圆柱。')]
     ]],
     [t('Recognition','识别'),[
+      ['segment-classical',t('Segmentation with classical methods','经典方法做图像分割'),['Discussion','Weng’s post'],false,
+       t('One reply links a study where agents compared predicted regions with labeled images. In the classical setting, the best programs across nine 2D tasks reached 84% of the reference network’s mean Dice score.',
+         '一条回复提到用标注图像检验分割程序的研究。限用经典方法时，九项二维任务中最佳程序的平均 Dice 为参照网络 nnU-Net 的 84%。')],
       ['mnist','MNIST · Miles Cranmer',['154 B',q],true,
        t('Cranmer shared a 154-byte digit classifier. We run it on the same handwritten digits as the other entries. The post does not specify how the packed key was fitted.',
          'Cranmer 的 154 字节程序和其他版本可在同一批手写数字上比较。原帖未说明怎样拟合压缩参数。')],
@@ -411,6 +429,9 @@ function discussion(){
          '翁家翌在两条回复里谈到另一次实验。这里运行 Hugging Face 的公开程序，可以看多个 Python 模块为同一条消息提出不同回答。')]
     ]],
     [t('Related discussions','延伸讨论'),[
+      ['vercel-racing',t('Vercel Racing Club · Writing a driver','Vercel Racing Club · 编写赛车程序'),['Discussion','Weng’s post'],false,
+       t('JZ links to a racing experiment. Eight models write Rust drivers, run test races and use telemetry to improve when to brake or overtake. You can race the resulting drivers on Vercel’s site.',
+         'JZ 提到一项赛车实验。八个模型各自编写 Rust 驾驶程序，试跑后用遥测记录改进刹车和超车时机。在 Vercel 的网站上可以和这些程序同场比赛。')],
       ['go',t('Go · who plays the moves?','围棋 · 谁在落子？'),['Teacher vs program','Independent analysis'],true,
        t('Weng compares the language model playing directly with a program it wrote. Alan Chen examines what the Go experiment measures. Check the opponent and the search budget before comparing results.',
          '翁家翌比较了语言模型直接下棋和它写出的程序下棋。Alan Chen 另文分析了这项实验。比较胜率时需核对对手版本和搜索预算。')],
@@ -456,6 +477,7 @@ function discussion(){
           id==='codetrack'?[...pair(...keys,original,t('Standing policy','站立策略')),
             link(t('Hardware setup','真机设置'),urls['Hardware trials'])]:
           id==='elf3'?pair(...keys,original,t('Hardware footage','真机录像')):
+          keys[1]==='Weng’s post'?pair(...keys,t('Reply','回复'),t('Weng’s post','翁家翌原帖')):
           id==='skydio'?pair(...keys,original,t('Weng’s pen spinner','翁家翌的转笔程序')):
           id==='jepa4993'?pair(...keys,t('Liu’s reply','Liu 的回复'),t('Weng’s criteria','翁家翌的评测条件')):
           id==='penscript'?pair(...keys,original,t('Weng’s reply','翁家翌回复')):

@@ -1,0 +1,66 @@
+{
+  "post": "https://x.com/superluminary/status/2138234313678176760",
+  "normalized_sha256": "706b6875e08907486df40367de5e74766051608b3e00e5ae712a56161814a81a",
+  "steps_per_run": 300,
+  "n_outputs": 18,
+  "fixed_zeros": [
+    16,
+    17
+  ],
+  "pulse": {
+    "value": 0.05,
+    "start": 100,
+    "stop_exclusive": 150
+  },
+  "difference_threshold": 1e-12,
+  "sensors": {
+    "a0": {
+      "output_indices": [],
+      "peak_absolute_change": 0.0,
+      "frames_during": 0,
+      "frames_after": 0
+    },
+    "a1": {
+      "output_indices": [
+        3,
+        8
+      ],
+      "peak_absolute_change": 0.020000000000000073,
+      "frames_during": 50,
+      "frames_after": 0
+    },
+    "a2": {
+      "output_indices": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        10,
+        13
+      ],
+      "peak_absolute_change": 0.02099999999999999,
+      "frames_during": 49,
+      "frames_after": 147
+    },
+    "g0": {
+      "output_indices": [
+        4,
+        9
+      ],
+      "peak_absolute_change": 0.0006000000000000033,
+      "frames_during": 50,
+      "frames_after": 0
+    },
+    "g1": {
+      "output_indices": [
+        3,
+        8
+      ],
+      "peak_absolute_change": 0.0020000000000000018,
+      "frames_during": 50,
+      "frames_after": 0
+    }
+  }
+}

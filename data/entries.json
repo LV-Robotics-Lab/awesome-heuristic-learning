@@ -519,11 +519,14 @@
     "links": {
       "Code": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/pianist_policy.py",
       "Planner": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/fingering.py",
-      "Rehearsal": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/rehearsal.py"
+      "Rehearsal": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/rehearsal.py",
+      "X": "https://x.com/hayashiruu/status/2138532996290662698",
+      "Blind test": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/README.md#L54-L57",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852"
     },
     "detail": [
-      "The program combines fingering search, inverse kinematics and key-contact feedback. This task uses moving wrists and a keyboard. The ball task in the same project locks the wrist.",
-      "程序组合指法搜索、逆运动学与琴键接触反馈。双手任务需要移动手腕，同项目的盘球实验则锁定手腕。"
+      "The author reports 69 of 69 target notes with no false presses on Für Elise. Across all 12 held-out pieces the hands hit 665 of 949 notes (70.1%). Four changes to key stiffness or keyboard position yielded 2,624 of 3,796 (69.1%). These figures measure individual key presses in simulation.",
+      "作者报告《致爱丽丝》片段的 69 个目标音全部按中，零误触。合计 12 首盲测曲目，命中 665/949 个目标音（70.1%）。改变琴键刚度或键床位置的四组扰动合计命中 2,624/3,796（69.1%）。这些数字按仿真中的按键次数统计。"
     ],
     "scope": {
       "kind": "named",
@@ -1889,6 +1892,38 @@
     }
   },
   {
+    "id": "vercel-racing",
+    "category": "games",
+    "name": [
+      "Vercel Racing Club",
+      "Vercel Racing Club · 赛道驾驶"
+    ],
+    "author": "Matias Gonzalez Fernandez and Eric Dodds",
+    "year": 2026,
+    "summary": [
+      "Eight models each write a Rust driver. Test races tell the agent where it lost time so it can revise when to brake, turn and pass.",
+      "八个模型分别写出 Rust 车手。智能体根据试跑记录找出丢时间的地方，调整刹车、入弯和超车的时机。"
+    ],
+    "links": {
+      "Project": "https://vracing.vercel.app/",
+      "Method": "https://vercel.com/blog/how-we-built-vercel-racing-club",
+      "Discussion": "https://x.com/jz2letters/status/2137268193341390898",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2136741783677829219"
+    },
+    "detail": [
+      "When you race a model, its compiled WebAssembly driver runs in your browser. Races between models run remotely. The project link opens Vercel’s own racetrack.",
+      "亲自对战时，编译为 WebAssembly 的驾驶程序在浏览器里运行。模型之间的比赛在远端进行。项目链接可进入 Vercel 的赛道。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://vercel.com/blog/how-we-built-vercel-racing-club",
+      "why": [
+        "The agent tests successive versions of the driver, retaining the code and telemetry for the next round.",
+        "智能体对驾驶程序反复试跑，保留代码和遥测数据用于下一轮修改。"
+      ]
+    }
+  },
+  {
     "id": "dou-rules",
     "category": "games",
     "name": [
@@ -2343,7 +2378,9 @@
     "links": {
       "Project": "https://rho-robotics.github.io/",
       "Paper": "https://arxiv.org/abs/2606.16458",
-      "Optimizer": "https://github.com/KE7/helix"
+      "Optimizer": "https://github.com/KE7/helix",
+      "Discussion": "https://x.com/matei_zaharia/status/2137367710942273663",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2136741783677829219"
     },
     "scope": {
       "kind": "loop",
@@ -2564,7 +2601,9 @@
       "Tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/fivedemos",
       "Protocol": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/docs/protocol.md",
       "Policy": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/policy.py",
-      "Video": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/media/demo.mp4"
+      "Video": "https://github.com/YasinOlin/five-demos-mujoco/blob/main/media/demo.mp4",
+      "X": "https://x.com/jsiwnendasxl/status/2137838918758441322",
+      "Repository reply": "https://x.com/jsiwnendasxl/status/2137839241682133002"
     },
     "scope": {
       "kind": "loop",
@@ -4519,12 +4558,12 @@
     "author": "ZhiyaoWen999",
     "year": 2026,
     "summary": [
-      "Four tasks use one RGB snapshot; a fifth uses four images at predefined disturbance times.",
-      "四项任务各读取一帧 RGB；第五项在预设扰动时刻读取四帧。"
+      "Two arms spell JEPA. Which hand should pick each letter, and where should it wait after release?",
+      "双臂拼出 JEPA。每个字母该由哪只手抓，放下后手应该停在哪里？"
     ],
     "detail": [
-      "All 88 recorded trials passed, but 12 of 100 planned trials lacked complete records. A paired 384-layout study improved 89/384 to 378/384 with side-based arm assignment and retraction.",
-      "88 个有记录的试验全部通过，但计划的 100 次中有 12 次缺少完整记录。配对 384 场景研究使用按侧分臂加退让，从 89/384 提升至 378/384。"
+      "The 4,430 B program passed all 88 recorded trials across five tasks. Twelve planned trials lack complete records. In a separate test on 384 letter layouts with fixed orientations, the 4,805 B program assigned arms by letter and passed 89. Choosing by position alone passed 46. Choosing by position and returning home after each release passed 378 (4,810 B).",
+      "五项任务的 4,430 B 版本通过了全部 88 次有记录的试验，另有 12 次记录不全。另一组实验固定字母朝向，在同样的 384 个换位布局上，按字母固定分工的 4,805 B 版通过 89 个。只改成按抓点选臂通过 46 个，加上松手后撤臂的 4,810 B 版通过 378 个。"
     ],
     "note": [
       "Task ID supplied; narrow randomized poses, known disturbance schedule, independent simulation. No 99% reliability or hardware claim.",
@@ -4536,9 +4575,14 @@
       "Report": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/ARMS.md",
       "Trials": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/results/trials.csv",
       "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
-      "Assignment test": "https://x.com/WWWWzy3/status/2137923732312338530"
+      "Assignment test": "https://x.com/WWWWzy3/status/2137923732312338530",
+      "Author reply": "https://x.com/WWWWzy3/status/2138188138774458509",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2138187184964256041",
+      "Fixed assignment": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/policy_spatial.py",
+      "Revised policy": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/policy_arms.py",
+      "Protocol": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/ARMS_PROTOCOL.md"
     },
-    "size": "4,430 B",
+    "size": "4,430–4,821 B",
     "scope": {
       "kind": "unknown",
       "why": [
@@ -5548,6 +5592,38 @@
     "size": "1,492 B"
   },
   {
+    "id": "segment-classical",
+    "category": "recognition",
+    "name": [
+      "Medical Image Segmentation Is Now Just Another Coding Task",
+      "用代码完成医学图像分割"
+    ],
+    "author": "Shuheng Cao et al.",
+    "year": 2026,
+    "summary": [
+      "In the classical setting, coding agents use labeled images to build a segmentation program and check its output against reference masks.",
+      "在传统方法组，编程智能体利用带标注的图像开发分割程序，对照参考掩膜检查预测结果。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2611.31673v2",
+      "Experiments": "https://arxiv.org/html/2611.31673v2",
+      "Discussion": "https://x.com/Ezpzdz_0512/status/2138158024426737707",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2138156935421755597"
+    },
+    "detail": [
+      "Setting 1 allowed classical image processing and machine learning in 112 four-hour runs. Across nine 2D tasks, the authors report that the best programs reached 84% of nnU-Net’s mean Dice score. A separate condition allowed neural networks trained from scratch.",
+      "设置 1 在 112 次运行中仅允许传统图像处理和机器学习，每次预算为四小时。作者报告，在九项二维任务上，最优程序的平均 Dice 达到 nnU-Net 的 84%。另一组实验允许从头训练神经网络。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/html/2611.31673v2",
+      "why": [
+        "Only Setting 1 is included. Agents check overlap scores on validation data as they edit code, then freeze the inference program for testing.",
+        "这里只收录设置 1。智能体改写代码时在验证集上检查重叠程度，测试前冻结推理程序。"
+      ]
+    }
+  },
+  {
     "id": "swiftvo",
     "category": "recognition",
     "name": [
@@ -6317,6 +6393,38 @@
       ]
     },
     "size": "282 B"
+  },
+  {
+    "id": "aria7",
+    "category": "control",
+    "name": [
+      "Aria R7.1 · Walking",
+      "Aria R7.1 · 双足行走"
+    ],
+    "author": "Nicholas Johnson",
+    "year": 2026,
+    "summary": [
+      "A 50 Hz clock alternates the legs. One input accumulates over time, so the legs keep adjusting after the signal returns to zero.",
+      "50 Hz 时钟驱动双腿交替迈步。程序累加其中一路输入，即使信号已经归零，双腿目标还会继续调整。"
+    ],
+    "links": {
+      "X": "https://x.com/superluminary/status/2138234313678176760",
+      "Platform": "https://x.com/superluminary/status/2137987672643625245",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/aria7",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852"
+    },
+    "detail": [
+      "Johnson reports 658 bytes. The public text lost its indentation. After restoring the blocks we probed all five inputs. A one-second pulse on a[2] changed eight of 18 outputs, with differences on 147 of the next 150 steps. The test covers commands only. We lack the robot model and joint mapping for a walking trial.",
+      "作者标注 658 字节，公开文本缺少缩进。我们补回代码块的缩进，分别测试五路输入。给 a[2] 一秒脉冲，18 个输出里有 8 个改变，归零后的 150 拍中还有 147 拍与对照不同。这里只核对了控制指令，复跑行走还缺机体模型和关节映射。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://x.com/superluminary/status/2138234313678176760",
+      "why": [
+        "Johnson describes giving an agent counterexamples from physics tests to improve the gait. This entry covers the posted Walker program. He also trains neural controllers on the same platform.",
+        "作者描述了用物理测试的反例引导智能体改进行走。这里只收录帖子中的 Walker 程序。作者在同一平台也训练过神经网络控制器。"
+      ]
+    }
   },
   {
     "id": "roborchestra",

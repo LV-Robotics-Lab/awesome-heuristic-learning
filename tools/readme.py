@@ -182,6 +182,7 @@ LABELS = {
     'What counts as a model?': '模型有多大？',
     'Runtime': '对话程序',    'Weng’s quote': '翁家翌引用',
     'Code status': '代码发布说明',
+    'Weng’s post': '翁家翌原帖', 'Fixed assignment':'固定分工',
     'Weng’s reply': '翁家翌回复',
     'Second reply': '另一条回复',
     'Slot transfer': '移杆入槽',

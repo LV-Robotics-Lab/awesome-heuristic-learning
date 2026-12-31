@@ -1192,6 +1192,38 @@
     }
   },
   {
+    "id": "co-retarget",
+    "category": "control",
+    "name": [
+      "Co-Retargeting",
+      "Co-Retargeting · 机器人构型与动作"
+    ],
+    "author": "Chongxi Meng et al.",
+    "year": 2026,
+    "summary": [
+      "An agent watches a demonstration, chooses how to connect robot modules and plans the motion. A simulated tracking test shows where the design fails.",
+      "智能体从示范中提取接触顺序，搭配机器人模块并规划动作，再用仿真跟踪结果找出设计缺陷。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.08684",
+      "Project": "https://mengchongxi.github.io/co-retargeting/",
+      "X": "https://x.com/chongximeng/status/2137793887901225202",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2137792253796175998"
+    },
+    "detail": [
+      "For a given task, the design can change both which modules connect and where they need to move. A shared tracking controller tests the result.",
+      "同一项任务可以同时改变模块的连接方式和运动轨迹。各方案交给共用的跟踪控制器测试。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://arxiv.org/abs/2612.08684",
+      "why": [
+        "Feedback revises the robot design and trajectory. The study keeps the tracking controller shared across candidates.",
+        "反馈用来改进构型和轨迹，各候选方案使用共用的跟踪控制器。"
+      ]
+    }
+  },
+  {
     "id": "flick",
     "category": "control",
     "name": [
