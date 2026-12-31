@@ -242,6 +242,7 @@
 ## 权重空间编程
 
 - **[WISP · 灵巧操作](https://um-arm-lab.github.io/wisp/)** – 经过四次真机试跑，视觉语言模型写出了在 Allegro 手中旋转网球的神经策略。作者报告随后 30 次真机测试全部成功。 <sub>Ziqian Wang et al. · 2026</sub> · [论文](https://arxiv.org/abs/2612.29333) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-wisp)
+- **[LAW · 让语言模型写出网络权重](https://arxiv.org/abs/2612.45610v1)** – 语言模型看完试跑记录，修改机器人的网络结构和权重。冻结参数后，在 LIBERO 的 2,000 局中，普通网络完成 1,832 局，脉冲网络完成 1,885 局。 <sub>Qian Ye, Xinlin Wang, Jianyu Wang, Zhen Wang & Lu Chen · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-law)
 - **[权重空间编程的系统性研究](https://jiawen-dai.github.io/Systematic-Study-WSP-Page/)** – 把网络最后一层的类别顺序打乱，语言模型能从权重还原标签吗？用 Python 辅助，Astra 在 CNN 和视觉 Transformer 上都找回了全部 10 类。禁用工具时分别找回 4 类、2 类。 <sub>Jiawen Dai, Yue Song · 2026</sub> · [论文](https://arxiv.org/abs/2612.48142) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-wsp-study)
 - **[Self-Rewriting · 自我改写](https://www.jiajunfan.com/projects/self-rewriting/)** – 一个 270 亿参数的语言模型查看自己的错误和隐藏状态，提出权重改动，再让改动后的模型与原版做对照。 <sub>Jiajun Fan et al. · 2026</sub> · [论文](https://arxiv.org/abs/2611.21885) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-rewrite)
 

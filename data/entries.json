@@ -4022,6 +4022,43 @@
     }
   },
   {
+    "id": "law",
+    "category": "weights",
+    "name": [
+      "LAW · LLM Authors Weights",
+      "LAW · 让语言模型写出网络权重"
+    ],
+    "author": "Qian Ye, Xinlin Wang, Jianyu Wang, Zhen Wang & Lu Chen",
+    "year": 2026,
+    "summary": [
+      "A language model revises two robot networks after watching them act. With weights frozen, the conventional network solves 1,832 of 2,000 LIBERO trials and the spiking network solves 1,885.",
+      "语言模型看完试跑记录，修改机器人的网络结构和权重。冻结参数后，在 LIBERO 的 2,000 局中，普通网络完成 1,832 局，脉冲网络完成 1,885 局。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.45610v1",
+      "Evaluation": "https://arxiv.org/pdf/2612.45610v1#page=7",
+      "Protocol": "https://arxiv.org/pdf/2612.45610v1#page=15",
+      "Results": "https://arxiv.org/pdf/2612.45610v1#page=16",
+      "X": "https://x.com/JianW2048/status/2138545314919498008"
+    },
+    "detail": [
+      "The authors report 91.60% and 94.25% on new starts of the 40 tasks used during development. At run time each policy reads images, instructions and robot state. The conventional network uses three camera views and the spiking network uses two. Across 10,030 LIBERO-Plus variants, success falls to 47.7% and 50.7%. A separate 96.15% result adds gradient updates from demonstrations and tunes eight control weights in rollouts.",
+      "作者在开发时用过的 40 个任务上更换开局，报告两种策略的成功率为 91.60% 和 94.25%。执行时只读图像、指令和机器人自身状态，普通网络用三个视角，脉冲网络用两个。在 LIBERO-Plus 的 10,030 个变体中，两者分别降至 47.7% 和 50.7%。另一个 96.15% 的结果加入了示范数据的梯度更新，并通过试跑调整八个控制权重。"
+    ],
+    "scope": {
+      "kind": "wsp",
+      "source": "https://arxiv.org/abs/2612.45610v1",
+      "why": [
+        "During development an LLM can inspect simulator state and revise the architecture and weights from traces. Both frozen networks run independently across all 40 tasks.",
+        "开发时，语言模型可以检查仿真状态，根据执行记录调整网络结构和权重。冻结后，每个网络都能独立执行全部 40 项任务。"
+      ]
+    },
+    "note": [
+      "The authors report separate results for the two camera setups. The scores alone cannot isolate the effect of spiking neurons.",
+      "两种策略的相机配置不同，单看分数无法确定差距有多少来自脉冲神经元。"
+    ]
+  },
+  {
     "id": "wsp-study",
     "category": "weights",
     "name": [
