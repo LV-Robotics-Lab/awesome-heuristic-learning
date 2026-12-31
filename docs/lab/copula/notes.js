@@ -15,7 +15,7 @@ export function verdict(r,t){
   return r.passed?t('Pass','通过'):t(r.reason,reasons[r.reason]||r.reason);
 }
 
-export function describe({task,revision},t){
+export function describe({task,revision,force,flip},t){
   const lines=[],notes=[],keys={};
   const cube=task==='cube',pen=task==='marker',bud=task==='pods',push=task==='disturb';
   const fixed=revision==='fixed',center=revision==='center';
@@ -26,7 +26,10 @@ export function describe({task,revision},t){
     lines.push(statement);notes.push(t(en,cn));
   };
   let title,summary;
-  if(push)add('push','disturb(d.xfrc_applied, phase, i)',
+  if(push&&force)add('push',`disturb(d.xfrc_applied, phase, i, scale=${force}, flip_y=${flip?'True':'False'})`,
+    'The evaluator scales both components of a 110 ms push. Flip Y reverses only its Y component. The controller receives no warning. The arrow marks the applied direction and fades until displacement is measured at 360 ms.',
+    '评测器将水平推力的两个分量同时缩放，持续 110 毫秒。反转 Y 只改变 Y 分量的符号。策略不会提前获知推力。箭头显示施力方向，随后淡出，直到第 360 毫秒测量位移。');
+  else if(push)add('push','disturb(d.xfrc_applied, phase, i)',
     'The evaluator checks the trigger before each command. It pushes for 55 physics steps. At step 180 after the push starts it measures displacement and clears the old grip and lift credit for that letter. The policy receives no alert.',
     '评测器在每条指令前检查触发条件，水平推力持续 55 步。从推力开始计 180 步时，测量位移并清除该字母以前的夹持和抬升记录。程序不会收到扰动通知。');
   if(letters){

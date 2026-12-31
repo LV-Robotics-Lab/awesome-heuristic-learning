@@ -57,7 +57,31 @@ export function initial(task,seed,shifted,revision,offset){
   return {task,seed,i,shifted,revision,offset};
 }
 
+// Each slot selects one fresh letter arrangement and a scheduled push.
+// We share the physical workcell and the controller with the regular trial.
+const pairHash='35ee0fccc56635f131b5538cd9313fa587a4043e7d004861a3b151c9f7e4a908';
+export function pairSeeds(force){
+  if(force!==1&&force!==2)throw Error('Unknown push group');
+  return Array.from({length:100},(_,i)=>force*10000+i);
+}
+async function pairScene({task,seed,force,flip,revision,offset,shifted},signal){
+  const i=pairSeeds(force).indexOf(seed);
+  if(task!=='disturb'||i<0||revision!=='center'||offset||shifted||typeof flip!=='boolean')
+    throw Error('Invalid push trial');
+  const spec=await template(task,signal);
+  if(!tables.has('pairs'))
+    tables.set('pairs',JSON.parse(decode(await file('paired.bin',pairHash,signal,true))));
+  const [xyz,draws]=tables.get('pairs')[(force-1)*100+i];
+  const kick=draws.slice();
+  kick[4]*=force;
+  kick[5]*=force*(flip?-1:1);
+  const rows=[[xyz,xyz.map(()=>[0,0]),kick]];
+  const scene=fromTemplate({...spec,rows},task,seed,0,revision,null,false);
+  return {...scene,force,flip,split:'paired'};
+}
+
 export async function workcell(options,signal){
+  if(options.force)return pairScene(options,signal);
   const {task='cube',revision='center',offset}=options;
   const seed=Number(options.seed??defaults(task));
   const {i,shifted}=initial(task,seed,options.shifted,revision,offset);

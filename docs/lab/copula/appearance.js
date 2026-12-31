@@ -6,7 +6,7 @@ import {cup,marker,cube} from './objects.js';
 import letters from './letters.js';
 const metals=[0xe9eff5,0xffffff,0x939fae,0x1b212a,0x303743,0xffffff,0x2359ee,0x0d1523,0x859ecf];
 
-function robots(raw,nodes,fine,bud){
+function robots(raw,nodes,fine,bud,solve){
   const meta=new DataView(raw);
   for(let offset=0;offset<raw.byteLength;){
     const [link,id,n,k]=[0,4,8,12].map(i=>meta.getUint32(offset+i,true));
@@ -21,6 +21,15 @@ function robots(raw,nodes,fine,bud){
     const finish=mat(metals[id],{roughness:.39,metalness:.27});
     for(const index of [link,link+9]){
       const part=mesh(nodes[index],geo,finish);
+      if(solve&&link>=8){
+        // The solve cell changes the normal PiPER fingertips to 11 mm
+        // pads. Preserve the original fingers above the smaller pads.
+        const sign=link===8?-1:1;
+        part.scale.set(.39,.85,.70);
+        part.position.set(0,sign*.009,-.008);
+        box(nodes[index],0x1d1f23,[.011,.011,.007],[0,sign*.00703,-.0035],.0007);
+        continue;
+      }
       if(link<8||!fine)continue;
       const sign=link===8?-1:1,span=bud?.009:.013,depth=bud?.0035:.005;
       part.scale.set(span/.026,.93,bud?.53:.8);
@@ -71,8 +80,12 @@ export async function appearance({arms,bases,task,goals,hinged},nodes){
   const parent=nodes[0];
   const bud=task==='pods',blocks=task==='jepa'||task==='disturb';
   worktable(parent,{bases,task});
-  robots(arms,nodes,blocks||bud,bud);
+  robots(arms,nodes,blocks||bud,bud,task==='shuffle');
   const a=nodes[19],b=nodes[20];
+  if(task==='shuffle'){
+    const {puzzle}=await import('./six-face.js');
+    return puzzle(a);
+  }
   if(blocks)arrange(parent,nodes,goals);
   else if(task==='marker'){
     marker(a,'#193d9a');marker(b,'#cd221e');cup(nodes[21]);

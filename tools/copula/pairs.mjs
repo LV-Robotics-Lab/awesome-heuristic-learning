@@ -1,0 +1,67 @@
+// Usage: HP_BROWSER=chrome node tools/copula/pairs.mjs http://127.0.0.1:4176/ [screenshots]
+import {createRequire} from 'node:module';
+import {mkdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {join} from 'node:path';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const [site='http://127.0.0.1:4176/',out]=process.argv.slice(2);
+if(out)mkdirSync(out,{recursive:true});
+const b=await chromium.launch({channel:process.env.HP_BROWSER||undefined,args:['--enable-unsafe-swiftshader','--num-raster-threads=1']});
+try{
+ for(const width of JSON.parse(process.env.WIDTHS||'[1380,375,320]')){
+  const p=await b.newPage({viewport:{width,height:width>999?875:805},reducedMotion:'reduce'});
+  const lang=width<1000?'lang=zh&':'';
+  const errors=[];
+  p.setDefaultTimeout(23000);
+  p.on('response',resp=>{if(resp.status()>=400)console.log('load',resp.url())});p.on('pageerror',e=>{console.error('pageerror',e.message);errors.push(e.message)});
+  p.on('console',m=>{if(m.type()==='error')console.log('console',m.text().slice(0,135))});
+  await p.goto(site+'?'+lang+'task=disturb&push=2&layout=20000#jepa-copula',{waitUntil:'domcontentloaded'});
+  const q=s=>p.locator(s).first();
+  const wait=()=>q('.piper-impulse').waitFor({state:'visible'});
+  await wait();
+  assert.equal(await q('.table-force').inputValue(),'2');
+  assert.equal(await q('.table-layout').inputValue(),'20000');
+  assert.equal(await p.locator('.table-layout option').count(),100);
+  await q('.piper-impulse').click();
+  await p.waitForFunction(()=>/Push |外力推/.test(document.querySelector('.copula .table-status')?.textContent));
+  const area=width>999?'.bench':'.bench .stage';
+  const check=await p.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector('.stage-head').scrollWidth,document.querySelector('.stage-head').clientWidth,document.querySelector('.table-status').textContent]);
+  console.log(width,check,await q('.elapsed').textContent());
+  assert.ok(check[0]<=width+1&&check[1]<=check[2]+1);
+  if(out)await q(area).screenshot({path:join(out,'ui-'+width+'.png')});
+  await q('.table-compare').click();
+  await q('.table-sheet tbody button').waitFor();
+  console.log('pair',width,(await q('.table-sheet').innerText()).slice(0,178).replace(/\s+/g,' '));
+  if(out)await q(area).screenshot({path:join(out,'comparison-'+width+'.png')});
+  const table=p.locator('.table-sheet tbody tr');
+  assert.equal(await table.count(),2);
+  assert.deepEqual(await table.locator('td:nth-child(2)').allTextContents(),['286.8 mm','286.8 mm']);
+  assert.deepEqual(await table.locator('td:nth-child(3)').allTextContents(),['38.80 s','23.50 s']);
+  assert.deepEqual(await table.locator('td:last-child').allTextContents(),lang?['超时','通过']:['timeout','Pass']);
+  await q('.table-sheet .sheet-close').click();
+  await q('.piper-finish').click();
+  await p.waitForFunction(()=>document.querySelector('.piper-finish')?.hidden);
+  assert.match(await q('.table-status').innerText(),/timeout|超时/);
+  if(out)await q(area).screenshot({path:join(out,'end-'+width+'.png')});
+  await q('.table-compare').click();
+  await q('.table-sheet tbody button').waitFor();
+  const reverse=p.locator('.table-sheet tbody button').last();
+  await reverse.click();
+  await wait();
+  await p.waitForFunction(()=>document.querySelector('.table-force')?.value==='2r');
+  assert.equal(await q('.table-layout').inputValue(),'20000');
+  await q('.piper-finish').click();
+  await p.waitForFunction(()=>document.querySelector('.piper-finish')?.hidden);
+  console.log('after',await q('.table-status').innerText(),p.url());
+  assert.ok(p.url().includes('push=2r'));
+  assert.match(await q('.table-status').innerText(),/Pass|通过/);
+  await q('.table-force').selectOption("1");
+  await p.waitForFunction(()=>document.querySelector('.table-layout')?.value==="10000");
+  await wait();
+  await q('.table-force').selectOption('plan');
+  await q('.piper-move').waitFor();
+  assert.ok(!p.url().includes('push='));
+  assert.deepEqual(errors,[]);
+  await p.close();
+ }
+}finally{await b.close()}

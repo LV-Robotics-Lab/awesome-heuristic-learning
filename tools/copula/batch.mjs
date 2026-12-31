@@ -11,7 +11,8 @@ const rows=JSON.parse(readFileSync(records)).sort((a,b)=>{
   const order=['cube','pods','marker','disturb','jepa'];
   return order.indexOf(a.task)-order.indexOf(b.task);
 }).slice(0,limit);
-const key=({task,revision,shifted,result})=>task+' '+revision+' '+result.seed+' '+Number(shifted);
+const key=({task,revision,shifted,result,force,flip})=>
+  [task,revision,result.seed,Number(shifted),force,flip].join(' ').trim();
 const done=new Set();
 if(existsSync(path)){
   for(const line of readFileSync(path,'utf8').split('\n')){
@@ -57,9 +58,9 @@ try{
   for(const row of rows){
     if(done.has(key(row)))continue;
     if(process.env.COPULA_PAUSE&&existsSync(process.env.COPULA_PAUSE))break;
-    const {task,revision,shifted,result:target}=row;
-    const observed=await page.evaluate(x=>window.episode(x),{task,revision,shifted,seed:target.seed});
-    const got={task,revision,shifted,...observed};
+    const {task,revision,shifted,force,flip,result:target}=row;
+    const observed=await page.evaluate(x=>window.episode(x),{task,revision,shifted,force,flip,seed:target.seed});
+    const got={task,revision,shifted,force,flip,...observed};
     assert.equal(key(got),key(row));
     appendFileSync(path,JSON.stringify(got)+'\n');
     done.add(key(got));

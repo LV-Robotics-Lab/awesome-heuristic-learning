@@ -34,6 +34,17 @@ export function copulaStage(view,initial){
   const nodes=Array.from({length:cell.bodies},()=>{
     const node=new T.Group();node.matrixAutoUpdate=false;scene.add(node);return node;
   });
+  // The arrow follows the evaluator event. It never enters the policy observation.
+  let impulse;
+  if(cell.task==='disturb'){
+    impulse=new T.ArrowHelper(new T.Vector3(0,1,0),new T.Vector3(),.1,0xff692e);
+    impulse.visible=false;
+    for(const mesh of impulse.children){
+      mesh.material.transparent=true;mesh.material.depthWrite=false;
+      mesh.material.depthTest=false;mesh.renderOrder=5;
+    }
+    scene.add(impulse);
+  }
   let current=initial,manual=false,mode='auto',loading=true,dead=false,aiming=false,decorate;
   function render(){if(!dead&&!loading)renderer.render(scene,camera)}
   function pose(frame){
@@ -45,13 +56,42 @@ export function copulaStage(view,initial){
         R[a+6],R[a+7],R[a+8],p[b+2],0,0,0,1);
       nodes[i].matrixWorldNeedsUpdate=true;
     }
-    if(decorate)decorate(p);
+    if(impulse){
+      const event=frame.impulse;
+      impulse.visible=!!event;
+      if(event){
+        const {origin:[x,y,z],vector:[fx,fy],age}=event;
+        impulse.position.set(x,y,z+.033);
+        impulse.setDirection(new T.Vector3(fx,fy,0).normalize());
+        impulse.setLength(.32*Math.hypot(fx,fy),.022,.016);
+        for(const obj of impulse.children)obj.material.opacity=Math.min(1,(180-age)/125);
+      }
+    }
+    if(decorate)decorate(p,frame);
     if(!manual){
       const target=v(settings.target),eye=v(settings.eye);
       // For the small earpiece, follow the actual free body through its lift.
       if(cell.task==='pods'){
         const point=new T.Vector3(p[57],p[58],p[59]-.009);
         eye.add(point);target.add(point);
+      }
+      // A whole-cube pickup can travel several cube widths. Follow the
+      // free body, keeping the table in view as long as it is in reach.
+      if(cell.task==='shuffle'){
+        const point=new T.Vector3(p[57],p[58],Math.max(.044,p[59])-.045);
+        eye.add(point);target.add(point);
+      }
+      // A doubled push can move a letter 30 cm past its goal. Keep the
+      // displaced piece and the remaining word in view, above the controls.
+      if(cell.task==='disturb'&&cell.split==='paired'){
+        let left=-.19,right=.19,front=-.17,back=.12;
+        for(let a=57;a<69;a+=3){
+          left=Math.min(left,p[a]-.03);right=Math.max(right,p[a]+.03);
+          front=Math.min(front,p[a+1]-.03);back=Math.max(back,p[a+1]+.03);
+        }
+        const span=Math.max(0,back-front-.29,right-left-.38);
+        target.set((left+right)/2,(front+back)/2-.046,.013);
+        eye.set(.014,-.37,.76).multiplyScalar(1+span*1.95).add(target);
       }
       if(cell.task==='cube'){
         // Keep a falling cube in view on failed and manual starts. All
@@ -93,7 +133,7 @@ export function copulaStage(view,initial){
       obj.material?.map?.dispose();obj.material?.dispose();
     });
   }
-  const ready=import('./appearance.js').then(async ({appearance})=>{
+  const ready=import('./appearance.js?v=solve1').then(async ({appearance})=>{
     if(dead)return;
     decorate=await appearance(cell,nodes);
     if(dead){dispose();return}

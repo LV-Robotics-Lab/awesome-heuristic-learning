@@ -4,6 +4,8 @@
 
 [Copula Lab’s 5,081-byte program](https://github.com/copula-lab/intact-zero-hl/blob/220c9d79ebeed0d71e7586128f36a83a58465a45/sim/policy.py) drives two AgileX PiPER arms at 500 Hz. Each command sets six joint targets and a gripper opening per side. The program reads joint positions, velocities, object positions and rotations from MuJoCo. It also has the goals and the first stroke of each letter. These tests use simulated state. The authors’ [camera and six-face cube experiments](https://github.com/copula-lab/intact-zero-hl/tree/220c9d79ebeed0d71e7586128f36a83a58465a45/experiments) have separate controllers and are outside these results.
 
+For the [six-face experiment](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=shuffle&layout=27#jepa-copula), both arms can pick up and roll a free cube. The solver reads all 54 stickers. [Program and checks](../solve/README.md) · [Author’s update](https://x.com/JiarenCai/status/2138191007573536931)
+
 ## Why move halfway?
 
 The cube starts on a fixed stand with one layer turned −90°. The left gripper holds the body while the right turns that layer back. During the turn the body must stay within 4 mm of its starting position. After release it must finish less than 4 mm from the goal. A 5 mm shift separates the start from the goal. Moving halfway gives both checks room.
@@ -19,6 +21,25 @@ The default [development case](https://lv-robotics-lab.github.io/awesome-heurist
 **Centered** computes the midpoint while planning. After grasping it moves the closed grippers there over 220 steps, or 440 ms. On this run the two grippers carried the load for 672 steps during the turn. The hinge rotated 90.397°. The [evaluator](https://github.com/copula-lab/intact-zero-hl/blob/220c9d79ebeed0d71e7586128f36a83a58465a45/sim/eval.py) requires at least 540 such steps, an actual turn between π/2 inclusive and 1.68 radians exclusive, and at most 1° remaining. It also checks base stability, release, retraction and settling. [A different start](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=cube&layout=32808457665634#jepa-copula) passes all three programs.
 
 **Move** accepts a click, drag or slider input. It offsets each loose object by the same chosen X and Y, up to 10 mm per axis, before compiling the scene. Fixtures, arm mounts and targets stay put. The published +5 mm plan instead draws an independent direction per object. Custom starts still receive a live verdict and are excluded from benchmark counts.
+
+## Paired push test
+
+[Jump to the push](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=disturb&layout=20000&push=2#jepa-copula) and select **Compare**. The green E is already in place when a force moves it 286.8 mm. One direction leads to a timeout at 38.8 s. Reversing just the Y component lets the arms finish at 23.5 s. Choose either row to inspect the new run and follow the controller line by line.
+
+In [xbsheng’s paired experiment](https://github.com/xbsheng/heuristic-learning-robustness-audit/tree/243c261874610b4852f094581a49aaf317eeaf3e), both runs in each pair start with the same poses, policy and goal. The evaluator pushes the same letter at the same trigger, for 110 ms. The arrow shows the direction of the applied force. Distance is measured 360 ms after the push begins. **2×** doubles the force. Travel depends on friction and contact.
+
+| Force and target | Starts | Original Y | Reversed Y |
+| --- | ---: | ---: | ---: |
+| 1×, all letters | 10000–10099 | 100/100 | 100/100 |
+| 2×, all letters | 20000–20099 | 54/100 | 87/100 |
+| 2×, gripper approaching | 53 of the 100 | 48/53 | 47/53 |
+| 2×, already placed | 47 of the 100 | 6/47 | 40/47 |
+
+The largest difference appears after a letter has been placed. In 49 of the stronger pairs, both directions succeeded. Only the original direction worked in 5, only the reversed direction worked in 38, and both failed in 8. The force groups use **different** seeds. These results compare directions within a group.
+
+The [400 Chrome runs](paired.csv) covered 4,825,015 MuJoCo steps with the JavaScript port of the 5,081 B policy. All verdicts, reasons, pushed letters, target types and trigger steps matched the two published logs. Durations differed in three trials, by up to 4.638 s. Four reported displacements differed by up to 0.05 mm. The [summary](paired.json) lists the affected seeds. Only inputs enter the scene file. No trial reads the comparison scores to decide what to do.
+
+**Numerical sensitivity.** Running the original evaluator on Apple silicon with the native NumPy sampler gave 85/100 at 2× with Y reversed. Seeds 20062 and 20073 timed out. On this host a multiply and add in a uniform draw can round together. Rounding the two operations separately reproduced the published forces exactly and brought the native result to 86/100. Seed 20062 still timed out. Chrome used those separately rounded inputs and reached 87/100. The formula for the draws is the same for every seed. The contact trajectory can change even when the measured displacement looks the same.
 
 ## What the other tests measure
 
@@ -107,11 +128,39 @@ python tools/copula/report.py "$work/published.json" "$work/runs.jsonl" --compar
 
 The ZIP reader checks the [release archive](https://intact-zero-hl.public-pages.copulaai.com/lab/reproduce.zip) against SHA-256 `709632d8616f5d57ab1773722c8d255eb3bffc0d060f799ed3fa556b52a8f637` and reads only JSON. Current scores come from `verification/full-cube/centered/records`. Development outcomes come from [the fixed-stand comparison](https://github.com/copula-lab/intact-zero-hl/blob/220c9d79ebeed0d71e7586128f36a83a58465a45/eval/fixed_stand.json). The batch runner appends completed trials and can resume the same unchanged test. Use a fresh output path after changing the runtime or inputs. The report checks for missing and duplicate trials. `--compare` also checks the complete ordered output digest, including small differences in rounded metrics. When using another browser build, inspect the two reports if that digest changes.
 
+### Rebuild the paired experiment
+
+Use the two checkouts below and the Python environment above. Run the browser commands while the local server is available. `paired.py` checks both published logs, both programs and the scene inputs. The two native runs use the original Python evaluator with different rounding in the random sampler. Use fresh output paths so trials from earlier builds cannot be mixed in.
+
+~~~sh
+git clone https://github.com/xbsheng/heuristic-learning-robustness-audit.git "$work/push"
+git -C "$work/push" checkout --detach 243c261874610b4852f094581a49aaf317eeaf3e
+python tools/copula/paired.py "$work/source" "$work/push" --references "$work/pairs.json"
+HP_BROWSER=chrome node tools/copula/batch.mjs "$work/pairs.json" "$work/paired.jsonl" http://127.0.0.1:4348/
+HP_BROWSER=chrome node tools/copula/pairs.mjs http://127.0.0.1:4348/
+python tools/copula/paired_native.py "$work/source" "$work/push" "$work/mac.jsonl"
+python tools/copula/paired_native.py "$work/source" "$work/push" "$work/unfused.jsonl" --unfused
+python tools/copula/paired.py "$work/source" "$work/push" --chrome "$work/paired.jsonl" --native "$work/mac.jsonl" --unfused "$work/unfused.jsonl" --csv "$work/paired.csv" --report "$work/paired.json"
+~~~
+
+### Check the six-face experiment
+
+The [separate solver](../solve/README.md) has its own simulation and controller. Compare all 18 turns on the 54-sticker display and check the gallery controls, actual arm movements and gripper contact conditions using the server above.
+
+~~~sh
+node tools/copula/face-grid.mjs
+HP_BROWSER=chrome node tools/copula/solve.mjs http://127.0.0.1:4348/
+~~~
+
 ## 中文说明
+
+[反向推力实验](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&task=disturb&push=2&layout=20000#jepa-copula)固定开局、字母和施力时机，只反转推力的 Y 分量。以 2 倍推力的 100 对为例，原方向通过 54 次，反向通过 87 次。仅看被推走的是已摆好的字母时，结果分别为 6/47 和 40/47。Chrome 的 [400 次运行](paired.csv)与作者记录的通过判定全部一致，3 次用时和 4 次位移有差异。Apple 芯片上直接运行上游 Python，在 2 倍反向组通过 85 次，另两次超时。完整差异见[逐项记录](paired.json)。
 
 此版本在浏览器中用 MuJoCo 4.2.0 运行双臂接触仿真。每 2 毫秒读取关节位置、速度、物体位置和朝向，再计算 14 个控制量。场景文件只含初始条件、扰动参数和模型。轨迹、指令、通过与否均实时计算。右侧逐行显示浏览器实现实际执行的操作，原始代码页可逐字核对相应版本的 Python 文件。动作规划、写入控制量、推进物理和判定接触是不同步骤。
 
-魔方测试只转动支架上魔方的右层。默认开发起点把魔方平移 5 毫米，依次对比固定抓取、按实测位置抓取、夹紧后向目标移动一半三种程序。手动移位不会改动固定装置和目标。拼字扰动持续 110 毫秒，既可能推走正要抓的字母，也可能推走已放好的字母。程序根据新位置自行补救。RGB 视觉扩展和六面魔方求解不计入本组结果。
+五项任务中的魔方只在支架上转动右层。[六面复原](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&task=shuffle&layout=27#jepa-copula)是另一个实验，会拿起整个魔方换手。
+
+单层转动的默认开发起点把魔方平移 5 毫米，依次对比固定抓取、按实测位置抓取、夹紧后向目标移动一半三种程序。手动移位不会改动固定装置和目标。拼字扰动持续 110 毫秒，既可能推走正要抓的字母，也可能推走已放好的字母。程序根据新位置自行补救。RGB 视觉扩展和六面魔方求解不计入本组结果。
 
 Chrome 共运行 5,600 次、31,974,352 个物理步。在作者公开的两组测试中，5 个任务各测 500 个常规起点和 500 个额外平移 5 毫米的起点。5,000 次运行的通过判定、原因和时长均与公开记录一致，其中 4,321 次的全部字段在作者保留的精度下一致。1,000 次推移的触发时刻、字母编号和目标类型全都相同，1,000 次插笔的两次入杯时刻也都一致。
 

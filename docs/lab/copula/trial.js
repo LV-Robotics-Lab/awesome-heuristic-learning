@@ -95,6 +95,10 @@ export class Trial {
       const mass=model.body_mass[idx];
       d.xfrc_applied.set([x*mass/.019,y*mass/.019],idx*6);
       this.kickTime=k;
+      if(scene.force){
+        const [fx,fy]=d.xfrc_applied.subarray(idx*6,idx*6+2);
+        return 'JEPA'[target]+' · ('+fx.toFixed(3)+', '+fy.toFixed(3)+') N';
+      }
       return 'JEPA'[target]+' · '+k;
     }
     if(this.kickTime!=null&&k===this.kickTime+55){

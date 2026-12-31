@@ -1,0 +1,83 @@
+{
+  "repo": "copula-lab/intact-zero-hl",
+  "commit": "220c9d79ebeed0d71e7586128f36a83a58465a45",
+  "engine": "mujoco-js 0.0.7 · MuJoCo 3.3.8",
+  "node": {
+    "version": "v26.15.0",
+    "sha256": {
+      "trials.json": "7aa1d731513a391cb755c1709638b4d50324037f6f4f4bf7dfd9e216870f4957",
+      "alignment.json": "23920fbb706ad8f8a202aa549a2d42ae51a56d53c783fd3beecc9b613f0aabf2"
+    }
+  },
+  "browser": {
+    "version": "159.0.8154.113",
+    "sha256": {
+      "trials.json": "7aa1d731513a391cb755c1709638b4d50324037f6f4f4bf7dfd9e216870f4957",
+      "alignment.json": "23920fbb706ad8f8a202aa549a2d42ae51a56d53c783fd3beecc9b613f0aabf2"
+    }
+  },
+  "trials": {
+    "passed": 50,
+    "negativeControls": 3,
+    "turns": 234,
+    "worstReleaseErrorDeg": 0.8819828509664355
+  },
+  "execution": {
+    "physicsSteps": 839689,
+    "traceOperations": 4593426,
+    "contactChecks": 167961,
+    "displaySamples": 17842,
+    "operations": [
+      "accept",
+      "axis",
+      "blind",
+      "expand",
+      "feedback",
+      "join",
+      "layer",
+      "lift",
+      "load",
+      "observe",
+      "open",
+      "physics",
+      "pickup",
+      "queue",
+      "rest",
+      "roll",
+      "search",
+      "segment",
+      "settle",
+      "side",
+      "slip",
+      "solution",
+      "top",
+      "travel",
+      "twist",
+      "verdict",
+      "wrist",
+      "write"
+    ]
+  },
+  "alignment": {
+    "grid": 27,
+    "filmed": 2,
+    "masked": 2,
+    "peakErrorDeg": 0.04066,
+    "maxPadOffsetMm": 0.20917,
+    "minNormalN": 2.58326,
+    "turns": 74
+  },
+  "fallback": {
+    "version": "159.0.8154.113",
+    "mathMode": "native",
+    "identicalDiscreteAndTimingRows": 53,
+    "fullyIdenticalRows": 3,
+    "peakAbsoluteDifferences": {
+      "startYawRad": 6.938893903907228e-18,
+      "turnRad": 0.00011492492224562945,
+      "travelRad": 0.0009283813743061753,
+      "releaseDeg": 0.06554880555092979
+    },
+    "alignmentIdentical": true
+  }
+}

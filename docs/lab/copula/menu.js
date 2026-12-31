@@ -1,15 +1,24 @@
 // Fits the Tabletop controls contract. The two test plans are disjoint.
 // Picking another controller keeps both the seed and the exact current offset.
 import seeds from './seeds.js';
+import {settings as solveSettings} from '../solve/cases.js';
+import {solveControls} from './solve-controls.js';
 import manifest from './manifest.js';
-import {defaults,planShift} from './starts.js';
-import {verdict} from './notes.js';
+import {defaults,planShift,pairSeeds} from './starts.js?v=push1';
+import {verdict} from './notes.js?v=push1';
 
 export function copulaOptions(params){
+  if(params.get('task')==='shuffle')return solveSettings(params);
   const task=Object.hasOwn(seeds,params.get('task'))?params.get('task'):'cube';
   const rev=params.get('revision');
   const revision=task==='cube'&&['fixed','measured','center'].includes(rev)?rev:'center';
   const requested=Number(params.get('layout'));
+  const push=params.get('push');
+  if(task==='disturb'&&/^[12]r?$/.test(push)){
+    const force=Number(push[0]),ids=pairSeeds(force);
+    return {task,seed:ids.includes(requested)?requested:ids[0],revision,shifted:false,offset:null,
+      force,flip:push.endsWith('r')};
+  }
   const seed=seeds[task].includes(requested)?requested:defaults(task);
   const plan=planShift(task,seeds[task].indexOf(seed));
   const shifted=params.get('shift')==='5'?true:params.get('shift')==='0'?false:plan;
@@ -33,15 +42,15 @@ function button(name,label,handler){
 export function controls({panel,options,t,reload,send}){
   if(!document.querySelector('link[data-copula]')){
     const style=el('link');style.rel='stylesheet';style.dataset.copula='1';
-    style.href=new URL('style.css',import.meta.url);document.head.append(style);
+    style.href=new URL('style.css?v=solve1',import.meta.url);document.head.append(style);
   }
-  const {task,seed,revision,shifted,offset}=options;
-  const ids=seeds[task],n=ids.indexOf(seed),custom=!!offset||shifted!==planShift(task,n);
+  const {task,seed,revision,shifted,offset,force,flip}=options;
+  const ids=force?pairSeeds(force):seeds[task];
   const cube=task==='cube',q=s=>panel.querySelector(s),view=q('.viewport');
-  const names={cube:t('Cube','魔方'),jepa:t('Letters','拼字'),disturb:t('Push','扰动'),
+  const names={cube:t('Cube · turn','魔方转面'),shuffle:t('Cube · solve','魔方复原'),jepa:t('Letters','拼字'),disturb:t('Push','扰动'),
     marker:t('Markers','插笔'),pods:t('Earbud','耳机')};
   const rev={fixed:t('Fixed','固定'),measured:t('Measured','测量'),center:t('Centered','居中')};
-  const label=i=>i<500?t('Test ','测试 ')+(i+1):i<1000?'+5 · '+(i-499):cube?t('Dev ','开发 ')+(i-999):t('Prior miss','旧例');
+  const label=i=>force?'#'+ids[i]:i<500?t('Test ','测试 ')+(i+1):i<1000?'+5 · '+(i-499):cube?t('Dev ','开发 ')+(i-999):t('Prior miss','旧例');
   const header=q('.stage-head');
   q('.bench').classList.add('tabletop','copula');
   header.querySelector(':scope > strong')?.remove();
@@ -76,9 +85,26 @@ export function controls({panel,options,t,reload,send}){
     return picker;
   }
   select(t('PiPER task','PiPER 任务'),'task',names,task,task=>
-    change({task,layout:null,revision:null,shift:null,offset:null}));
+    change({task,layout:null,revision:null,shift:null,offset:null,push:null,seed:null,depth:null,mix:null,pose:null}));
+  if(task==='shuffle')return solveControls({options,t,q,view,el,button,change,select,send});
+  const n=ids.indexOf(seed),custom=!!offset||shifted!==planShift(task,n);
+  const direction=reverse=>reverse?t('Flip Y','反转 Y'):t('Original','原方向');
+  const mode=(scale,rev)=>String(scale)+(rev?'r':'');
+  if(task==='disturb'){
+    const groups=new Map([['plan',t('Test set','测试集')]]);
+    for(const k of [1,2])for(const rev of [false,true])
+      groups.set(mode(k,rev),k+'× '+direction(rev));
+    const selectMode=select(t('Push test','推力试验'),'force',{},null,push=>{
+      const paired=push!=='plan';
+      const layout=paired?pairSeeds(Number(push[0]))[force?n:0]:null;
+      change({push:paired?push:null,layout,shift:null,offset:null});
+    });
+    for(const [key,text] of groups)selectMode.add(new Option(text,key));
+    selectMode.value=force?mode(force,flip):'plan';
+  }
   if(cube)select(t('Cube policy','魔方程序'),'revision',rev,revision,revision=>change({revision}));
-  select(t('Start','起点'),'layout',null,seed,layout=>change({layout,shift:null,offset:null}));
+  const starts=force?Object.fromEntries(ids.map((v,i)=>[v,label(i)])):null;
+  select(t('Start','起点'),'layout',starts,seed,layout=>change({layout,shift:null,offset:null}));
   q('.program-size').textContent=manifest.programs[revision].size.toLocaleString('en-US')+' B';
   const blurb={
     cube:t('Compare all three pickups from the same start. The cube can move. Its stand and target stay fixed.',
@@ -92,6 +118,8 @@ export function controls({panel,options,t,reload,send}){
     pods:t('The left arm turns one loose earbud upright and seats its stem in the right well. The case remains open.',
       '左臂把一只耳机转正，将耳机柄插进右侧孔位。耳机盒始终打开。')
   };
+  if(force)blurb.disturb=t('Flip Y keeps the same start, letter and timing. Only the Y force changes sign. The 1× and 2× groups use different starts.',
+    '同组反转 Y 时，开局、字母和时机不变，只改变推力 Y 分量的符号。1 倍和 2 倍两组起点不同。');
   q('.blurb').textContent=(custom?t('Custom start. ','自定起点。'):n>=1000&&!cube?
     t('Earlier miss. Yaw error must be at most 0.06 rad (about 3.438°). ','早期失败案例。偏航误差不得超过 0.06 弧度（约 3.438°）。'):
     n>=1000?t('5 mm development start. ','位移 5 毫米的开发起点。'):
@@ -116,7 +144,10 @@ export function controls({panel,options,t,reload,send}){
     sheet.scrollTop=0;close.focus({preventScroll:true});
   }
   const compare=button('table-compare',t('Compare','对比'),()=>{
-    open(compare);body.textContent=t('Running three independent worlds…','正在独立运行三个版本…');send('compare');
+    open(compare);
+    body.textContent=force?t('Running both push directions…','正在分别测试两个推力方向…'):
+      t('Running three independent worlds…','正在独立运行三个版本…');
+    send('compare');
   });
   const move=button('piper-move',t('Move','移位'),()=>{
     open(move);send('pause');startEditor();
@@ -128,8 +159,10 @@ export function controls({panel,options,t,reload,send}){
     view.dispatchEvent(new CustomEvent('piper-camera',{detail:full?'overview':'detail'}));
   });
   overlay.append(finish);
-  if(cube)overlay.append(compare);
-  overlay.append(move,overview);
+  if(force)overlay.append(button('piper-impulse',t('Jump to push','跳至施力'),()=>send('checkpoint')));
+  if(cube||force)overlay.append(compare);
+  if(!force)overlay.append(move);
+  overlay.append(overview);
 
   function startEditor(){
     body.append(el('h3','',t('Move the start','移动初始位置')),el('div','piper-seed',label(n)+' · '+seed));
@@ -186,6 +219,30 @@ export function controls({panel,options,t,reload,send}){
 
   function comparison(rows){
     if(active!==compare)return;
+    if(force){
+      body.replaceChildren(el('h3','',t('Same start, opposite Y force','同一起点，反转 Y 方向')),
+        el('div','piper-seed','#'+seed+' · '+force+'× · 110 ms'));
+      const table=el('table'),head=table.createTHead().insertRow();
+      for(const title of [t('Run','运行'),t('Distance','推移'),t('Time','用时'),t('Result','结果')])
+        head.append(el('th','',title));
+      const tb=table.createTBody();
+      for(const row of rows){
+        const tr=tb.insertRow(),value=row.push_mm;
+        tr.insertCell().append(button('',direction(row.flip)+' ↗',()=>change({push:mode(force,row.flip)})));
+        tr.insertCell().textContent=value==null?'—':value.toFixed(1)+' mm';
+        tr.insertCell().textContent=row.seconds.toFixed(2)+' s';
+        const flag=tr.insertCell();
+        flag.className=row.passed?'pass':'miss';
+        flag.textContent=row.passed?t('Pass','通过'):reason(row);
+      }
+      const {push_target,push_index}=rows[0];
+      const msg=push_target==='placed'?t('The letter was already in place.','受推字母已经放好。'):
+        t('The gripper was approaching the letter.','夹爪正在接近这个字母。');
+      body.append(table,el('p','',(push_index==null?'':'JEPA'[push_index]+' · ')+msg+
+        t(' Travel is measured 360 ms after the push begins. Select a direction to run it again.',
+          '推移量在施力开始 360 毫秒后测得。选择方向可重新运行。')));
+      return;
+    }
     body.replaceChildren(el('h3','',t('Same cube start','同起点对照')),el('div','piper-seed',label(n)+' · '+seed));
     const table=el('table'),head=table.createTHead().insertRow();
     for(const text of [t('Run','运行'),t('mm','毫米'),t('Turn','转角'),t('Grip','夹持'),t('Result','结果')])head.append(el('th','',text));

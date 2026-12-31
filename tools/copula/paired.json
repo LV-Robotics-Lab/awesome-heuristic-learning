@@ -1,0 +1,1432 @@
+{
+  "audit": "243c261874610b4852f094581a49aaf317eeaf3e",
+  "upstream": "220c9d79ebeed0d71e7586128f36a83a58465a45",
+  "inputs": "35ee0fccc56635f131b5538cd9313fa587a4043e7d004861a3b151c9f7e4a908",
+  "trials": 400,
+  "published": [
+    {
+      "scale": 1,
+      "target": "all",
+      "pairs": 100,
+      "stock": 100,
+      "reverse": 100,
+      "both": 100,
+      "stock_only": 0,
+      "reverse_only": 0,
+      "neither": 0
+    },
+    {
+      "scale": 1,
+      "target": "placed",
+      "pairs": 54,
+      "stock": 54,
+      "reverse": 54,
+      "both": 54,
+      "stock_only": 0,
+      "reverse_only": 0,
+      "neither": 0
+    },
+    {
+      "scale": 1,
+      "target": "active",
+      "pairs": 46,
+      "stock": 46,
+      "reverse": 46,
+      "both": 46,
+      "stock_only": 0,
+      "reverse_only": 0,
+      "neither": 0
+    },
+    {
+      "scale": 2,
+      "target": "all",
+      "pairs": 100,
+      "stock": 54,
+      "reverse": 87,
+      "both": 49,
+      "stock_only": 5,
+      "reverse_only": 38,
+      "neither": 8
+    },
+    {
+      "scale": 2,
+      "target": "placed",
+      "pairs": 47,
+      "stock": 6,
+      "reverse": 40,
+      "both": 6,
+      "stock_only": 0,
+      "reverse_only": 34,
+      "neither": 7
+    },
+    {
+      "scale": 2,
+      "target": "active",
+      "pairs": 53,
+      "stock": 48,
+      "reverse": 47,
+      "both": 43,
+      "stock_only": 5,
+      "reverse_only": 4,
+      "neither": 1
+    }
+  ],
+  "browser": [
+    {
+      "scale": 1,
+      "target": "all",
+      "pairs": 100,
+      "stock": 100,
+      "reverse": 100,
+      "both": 100,
+      "stock_only": 0,
+      "reverse_only": 0,
+      "neither": 0
+    },
+    {
+      "scale": 1,
+      "target": "placed",
+      "pairs": 54,
+      "stock": 54,
+      "reverse": 54,
+      "both": 54,
+      "stock_only": 0,
+      "reverse_only": 0,
+      "neither": 0
+    },
+    {
+      "scale": 1,
+      "target": "active",
+      "pairs": 46,
+      "stock": 46,
+      "reverse": 46,
+      "both": 46,
+      "stock_only": 0,
+      "reverse_only": 0,
+      "neither": 0
+    },
+    {
+      "scale": 2,
+      "target": "all",
+      "pairs": 100,
+      "stock": 54,
+      "reverse": 87,
+      "both": 49,
+      "stock_only": 5,
+      "reverse_only": 38,
+      "neither": 8
+    },
+    {
+      "scale": 2,
+      "target": "placed",
+      "pairs": 47,
+      "stock": 6,
+      "reverse": 40,
+      "both": 6,
+      "stock_only": 0,
+      "reverse_only": 34,
+      "neither": 7
+    },
+    {
+      "scale": 2,
+      "target": "active",
+      "pairs": 53,
+      "stock": 48,
+      "reverse": 47,
+      "both": 43,
+      "stock_only": 5,
+      "reverse_only": 4,
+      "neither": 1
+    }
+  ],
+  "passed_differences": [],
+  "reason_differences": [],
+  "push_index_differences": [],
+  "push_step_differences": [],
+  "push_target_differences": [],
+  "seconds_differences": [
+    [
+      2,
+      20061,
+      true
+    ],
+    [
+      2,
+      20062,
+      true
+    ],
+    [
+      2,
+      20073,
+      true
+    ]
+  ],
+  "push_mm_differences": [
+    [
+      2,
+      20038,
+      true
+    ],
+    [
+      2,
+      20073,
+      true
+    ],
+    [
+      2,
+      20077,
+      true
+    ],
+    [
+      2,
+      20078,
+      true
+    ]
+  ],
+  "browser_steps": 4825015,
+  "native": {
+    "results": [
+      {
+        "scale": 1,
+        "target": "all",
+        "pairs": 100,
+        "stock": 100,
+        "reverse": 100,
+        "both": 100,
+        "stock_only": 0,
+        "reverse_only": 0,
+        "neither": 0
+      },
+      {
+        "scale": 1,
+        "target": "placed",
+        "pairs": 54,
+        "stock": 54,
+        "reverse": 54,
+        "both": 54,
+        "stock_only": 0,
+        "reverse_only": 0,
+        "neither": 0
+      },
+      {
+        "scale": 1,
+        "target": "active",
+        "pairs": 46,
+        "stock": 46,
+        "reverse": 46,
+        "both": 46,
+        "stock_only": 0,
+        "reverse_only": 0,
+        "neither": 0
+      },
+      {
+        "scale": 2,
+        "target": "all",
+        "pairs": 100,
+        "stock": 54,
+        "reverse": 85,
+        "both": 49,
+        "stock_only": 5,
+        "reverse_only": 36,
+        "neither": 10
+      },
+      {
+        "scale": 2,
+        "target": "placed",
+        "pairs": 47,
+        "stock": 6,
+        "reverse": 38,
+        "both": 6,
+        "stock_only": 0,
+        "reverse_only": 32,
+        "neither": 9
+      },
+      {
+        "scale": 2,
+        "target": "active",
+        "pairs": 53,
+        "stock": 48,
+        "reverse": 47,
+        "both": 43,
+        "stock_only": 5,
+        "reverse_only": 4,
+        "neither": 1
+      }
+    ],
+    "differences": {
+      "passed": [
+        [
+          2,
+          20062,
+          true
+        ],
+        [
+          2,
+          20073,
+          true
+        ]
+      ],
+      "reason": [
+        [
+          2,
+          20062,
+          true
+        ],
+        [
+          2,
+          20073,
+          true
+        ]
+      ],
+      "seconds": [
+        [
+          2,
+          20061,
+          true
+        ],
+        [
+          2,
+          20062,
+          true
+        ],
+        [
+          2,
+          20073,
+          true
+        ]
+      ],
+      "push_mm": [
+        [
+          2,
+          20001,
+          true
+        ],
+        [
+          2,
+          20073,
+          true
+        ],
+        [
+          2,
+          20077,
+          true
+        ]
+      ],
+      "push_step": [],
+      "audit_push": [
+        [
+          1,
+          10001,
+          false
+        ],
+        [
+          1,
+          10001,
+          true
+        ],
+        [
+          1,
+          10002,
+          false
+        ],
+        [
+          1,
+          10002,
+          true
+        ],
+        [
+          1,
+          10004,
+          false
+        ],
+        [
+          1,
+          10004,
+          true
+        ],
+        [
+          1,
+          10005,
+          false
+        ],
+        [
+          1,
+          10005,
+          true
+        ],
+        [
+          1,
+          10006,
+          false
+        ],
+        [
+          1,
+          10006,
+          true
+        ],
+        [
+          1,
+          10009,
+          false
+        ],
+        [
+          1,
+          10009,
+          true
+        ],
+        [
+          1,
+          10012,
+          false
+        ],
+        [
+          1,
+          10012,
+          true
+        ],
+        [
+          1,
+          10013,
+          false
+        ],
+        [
+          1,
+          10013,
+          true
+        ],
+        [
+          1,
+          10014,
+          false
+        ],
+        [
+          1,
+          10014,
+          true
+        ],
+        [
+          1,
+          10018,
+          false
+        ],
+        [
+          1,
+          10018,
+          true
+        ],
+        [
+          1,
+          10019,
+          false
+        ],
+        [
+          1,
+          10019,
+          true
+        ],
+        [
+          1,
+          10021,
+          false
+        ],
+        [
+          1,
+          10021,
+          true
+        ],
+        [
+          1,
+          10023,
+          false
+        ],
+        [
+          1,
+          10023,
+          true
+        ],
+        [
+          1,
+          10024,
+          false
+        ],
+        [
+          1,
+          10024,
+          true
+        ],
+        [
+          1,
+          10025,
+          false
+        ],
+        [
+          1,
+          10025,
+          true
+        ],
+        [
+          1,
+          10026,
+          false
+        ],
+        [
+          1,
+          10026,
+          true
+        ],
+        [
+          1,
+          10029,
+          false
+        ],
+        [
+          1,
+          10029,
+          true
+        ],
+        [
+          1,
+          10032,
+          false
+        ],
+        [
+          1,
+          10032,
+          true
+        ],
+        [
+          1,
+          10036,
+          false
+        ],
+        [
+          1,
+          10036,
+          true
+        ],
+        [
+          1,
+          10038,
+          false
+        ],
+        [
+          1,
+          10038,
+          true
+        ],
+        [
+          1,
+          10039,
+          false
+        ],
+        [
+          1,
+          10039,
+          true
+        ],
+        [
+          1,
+          10040,
+          false
+        ],
+        [
+          1,
+          10040,
+          true
+        ],
+        [
+          1,
+          10041,
+          false
+        ],
+        [
+          1,
+          10041,
+          true
+        ],
+        [
+          1,
+          10042,
+          false
+        ],
+        [
+          1,
+          10042,
+          true
+        ],
+        [
+          1,
+          10047,
+          false
+        ],
+        [
+          1,
+          10047,
+          true
+        ],
+        [
+          1,
+          10050,
+          false
+        ],
+        [
+          1,
+          10050,
+          true
+        ],
+        [
+          1,
+          10051,
+          false
+        ],
+        [
+          1,
+          10051,
+          true
+        ],
+        [
+          1,
+          10053,
+          false
+        ],
+        [
+          1,
+          10053,
+          true
+        ],
+        [
+          1,
+          10054,
+          false
+        ],
+        [
+          1,
+          10054,
+          true
+        ],
+        [
+          1,
+          10055,
+          false
+        ],
+        [
+          1,
+          10055,
+          true
+        ],
+        [
+          1,
+          10057,
+          false
+        ],
+        [
+          1,
+          10057,
+          true
+        ],
+        [
+          1,
+          10059,
+          false
+        ],
+        [
+          1,
+          10059,
+          true
+        ],
+        [
+          1,
+          10061,
+          false
+        ],
+        [
+          1,
+          10061,
+          true
+        ],
+        [
+          1,
+          10062,
+          false
+        ],
+        [
+          1,
+          10062,
+          true
+        ],
+        [
+          1,
+          10068,
+          false
+        ],
+        [
+          1,
+          10068,
+          true
+        ],
+        [
+          1,
+          10069,
+          false
+        ],
+        [
+          1,
+          10069,
+          true
+        ],
+        [
+          1,
+          10072,
+          false
+        ],
+        [
+          1,
+          10072,
+          true
+        ],
+        [
+          1,
+          10075,
+          false
+        ],
+        [
+          1,
+          10075,
+          true
+        ],
+        [
+          1,
+          10078,
+          false
+        ],
+        [
+          1,
+          10078,
+          true
+        ],
+        [
+          1,
+          10083,
+          false
+        ],
+        [
+          1,
+          10083,
+          true
+        ],
+        [
+          1,
+          10084,
+          false
+        ],
+        [
+          1,
+          10084,
+          true
+        ],
+        [
+          1,
+          10087,
+          false
+        ],
+        [
+          1,
+          10087,
+          true
+        ],
+        [
+          1,
+          10088,
+          false
+        ],
+        [
+          1,
+          10088,
+          true
+        ],
+        [
+          1,
+          10089,
+          false
+        ],
+        [
+          1,
+          10089,
+          true
+        ],
+        [
+          1,
+          10091,
+          false
+        ],
+        [
+          1,
+          10091,
+          true
+        ],
+        [
+          1,
+          10094,
+          false
+        ],
+        [
+          1,
+          10094,
+          true
+        ],
+        [
+          1,
+          10097,
+          false
+        ],
+        [
+          1,
+          10097,
+          true
+        ],
+        [
+          1,
+          10098,
+          false
+        ],
+        [
+          1,
+          10098,
+          true
+        ],
+        [
+          1,
+          10099,
+          false
+        ],
+        [
+          1,
+          10099,
+          true
+        ],
+        [
+          2,
+          20001,
+          false
+        ],
+        [
+          2,
+          20001,
+          true
+        ],
+        [
+          2,
+          20005,
+          false
+        ],
+        [
+          2,
+          20005,
+          true
+        ],
+        [
+          2,
+          20010,
+          false
+        ],
+        [
+          2,
+          20010,
+          true
+        ],
+        [
+          2,
+          20011,
+          false
+        ],
+        [
+          2,
+          20011,
+          true
+        ],
+        [
+          2,
+          20015,
+          false
+        ],
+        [
+          2,
+          20015,
+          true
+        ],
+        [
+          2,
+          20017,
+          false
+        ],
+        [
+          2,
+          20017,
+          true
+        ],
+        [
+          2,
+          20018,
+          false
+        ],
+        [
+          2,
+          20018,
+          true
+        ],
+        [
+          2,
+          20019,
+          false
+        ],
+        [
+          2,
+          20019,
+          true
+        ],
+        [
+          2,
+          20021,
+          false
+        ],
+        [
+          2,
+          20021,
+          true
+        ],
+        [
+          2,
+          20022,
+          false
+        ],
+        [
+          2,
+          20022,
+          true
+        ],
+        [
+          2,
+          20023,
+          false
+        ],
+        [
+          2,
+          20023,
+          true
+        ],
+        [
+          2,
+          20024,
+          false
+        ],
+        [
+          2,
+          20024,
+          true
+        ],
+        [
+          2,
+          20025,
+          false
+        ],
+        [
+          2,
+          20025,
+          true
+        ],
+        [
+          2,
+          20026,
+          false
+        ],
+        [
+          2,
+          20026,
+          true
+        ],
+        [
+          2,
+          20029,
+          false
+        ],
+        [
+          2,
+          20029,
+          true
+        ],
+        [
+          2,
+          20032,
+          false
+        ],
+        [
+          2,
+          20032,
+          true
+        ],
+        [
+          2,
+          20037,
+          false
+        ],
+        [
+          2,
+          20037,
+          true
+        ],
+        [
+          2,
+          20038,
+          false
+        ],
+        [
+          2,
+          20038,
+          true
+        ],
+        [
+          2,
+          20039,
+          false
+        ],
+        [
+          2,
+          20039,
+          true
+        ],
+        [
+          2,
+          20041,
+          false
+        ],
+        [
+          2,
+          20041,
+          true
+        ],
+        [
+          2,
+          20042,
+          false
+        ],
+        [
+          2,
+          20042,
+          true
+        ],
+        [
+          2,
+          20044,
+          false
+        ],
+        [
+          2,
+          20044,
+          true
+        ],
+        [
+          2,
+          20045,
+          false
+        ],
+        [
+          2,
+          20045,
+          true
+        ],
+        [
+          2,
+          20048,
+          false
+        ],
+        [
+          2,
+          20048,
+          true
+        ],
+        [
+          2,
+          20049,
+          false
+        ],
+        [
+          2,
+          20049,
+          true
+        ],
+        [
+          2,
+          20050,
+          false
+        ],
+        [
+          2,
+          20050,
+          true
+        ],
+        [
+          2,
+          20051,
+          false
+        ],
+        [
+          2,
+          20051,
+          true
+        ],
+        [
+          2,
+          20053,
+          false
+        ],
+        [
+          2,
+          20053,
+          true
+        ],
+        [
+          2,
+          20054,
+          false
+        ],
+        [
+          2,
+          20054,
+          true
+        ],
+        [
+          2,
+          20056,
+          false
+        ],
+        [
+          2,
+          20056,
+          true
+        ],
+        [
+          2,
+          20057,
+          false
+        ],
+        [
+          2,
+          20057,
+          true
+        ],
+        [
+          2,
+          20062,
+          false
+        ],
+        [
+          2,
+          20062,
+          true
+        ],
+        [
+          2,
+          20064,
+          false
+        ],
+        [
+          2,
+          20064,
+          true
+        ],
+        [
+          2,
+          20069,
+          false
+        ],
+        [
+          2,
+          20069,
+          true
+        ],
+        [
+          2,
+          20070,
+          false
+        ],
+        [
+          2,
+          20070,
+          true
+        ],
+        [
+          2,
+          20071,
+          false
+        ],
+        [
+          2,
+          20071,
+          true
+        ],
+        [
+          2,
+          20077,
+          false
+        ],
+        [
+          2,
+          20077,
+          true
+        ],
+        [
+          2,
+          20081,
+          false
+        ],
+        [
+          2,
+          20081,
+          true
+        ],
+        [
+          2,
+          20082,
+          false
+        ],
+        [
+          2,
+          20082,
+          true
+        ],
+        [
+          2,
+          20083,
+          false
+        ],
+        [
+          2,
+          20083,
+          true
+        ],
+        [
+          2,
+          20084,
+          false
+        ],
+        [
+          2,
+          20084,
+          true
+        ],
+        [
+          2,
+          20085,
+          false
+        ],
+        [
+          2,
+          20085,
+          true
+        ],
+        [
+          2,
+          20086,
+          false
+        ],
+        [
+          2,
+          20086,
+          true
+        ],
+        [
+          2,
+          20087,
+          false
+        ],
+        [
+          2,
+          20087,
+          true
+        ],
+        [
+          2,
+          20088,
+          false
+        ],
+        [
+          2,
+          20088,
+          true
+        ],
+        [
+          2,
+          20089,
+          false
+        ],
+        [
+          2,
+          20089,
+          true
+        ],
+        [
+          2,
+          20091,
+          false
+        ],
+        [
+          2,
+          20091,
+          true
+        ],
+        [
+          2,
+          20092,
+          false
+        ],
+        [
+          2,
+          20092,
+          true
+        ],
+        [
+          2,
+          20095,
+          false
+        ],
+        [
+          2,
+          20095,
+          true
+        ],
+        [
+          2,
+          20096,
+          false
+        ],
+        [
+          2,
+          20096,
+          true
+        ],
+        [
+          2,
+          20097,
+          false
+        ],
+        [
+          2,
+          20097,
+          true
+        ]
+      ]
+    }
+  },
+  "unfused": {
+    "results": [
+      {
+        "scale": 1,
+        "target": "all",
+        "pairs": 100,
+        "stock": 100,
+        "reverse": 100,
+        "both": 100,
+        "stock_only": 0,
+        "reverse_only": 0,
+        "neither": 0
+      },
+      {
+        "scale": 1,
+        "target": "placed",
+        "pairs": 54,
+        "stock": 54,
+        "reverse": 54,
+        "both": 54,
+        "stock_only": 0,
+        "reverse_only": 0,
+        "neither": 0
+      },
+      {
+        "scale": 1,
+        "target": "active",
+        "pairs": 46,
+        "stock": 46,
+        "reverse": 46,
+        "both": 46,
+        "stock_only": 0,
+        "reverse_only": 0,
+        "neither": 0
+      },
+      {
+        "scale": 2,
+        "target": "all",
+        "pairs": 100,
+        "stock": 54,
+        "reverse": 86,
+        "both": 49,
+        "stock_only": 5,
+        "reverse_only": 37,
+        "neither": 9
+      },
+      {
+        "scale": 2,
+        "target": "placed",
+        "pairs": 47,
+        "stock": 6,
+        "reverse": 39,
+        "both": 6,
+        "stock_only": 0,
+        "reverse_only": 33,
+        "neither": 8
+      },
+      {
+        "scale": 2,
+        "target": "active",
+        "pairs": 53,
+        "stock": 48,
+        "reverse": 47,
+        "both": 43,
+        "stock_only": 5,
+        "reverse_only": 4,
+        "neither": 1
+      }
+    ],
+    "differences": {
+      "passed": [
+        [
+          2,
+          20062,
+          true
+        ]
+      ],
+      "reason": [
+        [
+          2,
+          20062,
+          true
+        ]
+      ],
+      "seconds": [
+        [
+          2,
+          20061,
+          true
+        ],
+        [
+          2,
+          20062,
+          true
+        ],
+        [
+          2,
+          20073,
+          true
+        ]
+      ],
+      "push_mm": [
+        [
+          2,
+          20073,
+          true
+        ]
+      ],
+      "push_step": [],
+      "audit_push": []
+    }
+  }
+}

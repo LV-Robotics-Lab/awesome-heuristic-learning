@@ -1,8 +1,8 @@
 // INTACT-Zero-HL. Each policy line and score comes from the current trial.
-// Copula Lab's separate RGB and six-face programs are outside this runner.
-import {piper,source,workcell} from './starts.js';
-import {Trial} from './trial.js';
-import {describe} from './notes.js';
+// The six-face experiment has its own controller and evaluator.
+import {piper,source,workcell} from './starts.js?v=push1';
+import {Trial} from './trial.js?v=push1';
+import {describe} from './notes.js?v=push1';
 const degrees=a=>a*180/Math.PI;
 const mm=x=>(x*1000).toFixed(2)+' mm';
 
@@ -18,6 +18,10 @@ function camera(task){
 }
 
 export async function load({mj,zh=false,signal,options={}}){
+  if(options.task==='shuffle'){
+    const solver=await import('../solve/index.js');
+    return solver.load({mj,zh,signal,options});
+  }
   const t=(en,cn)=>zh?cn:en;
   const [scene,original,arms]=await Promise.all([
     workcell(options,signal),source(options.revision??'center',signal),piper(signal)
@@ -32,18 +36,23 @@ export function createTask(mj,t,scene,original,arms,ui){
   const {model,data}=trial;
   // Reserve a separate world before the user can suspend inside a policy step.
   // Comparing revisions leaves the live command queue and observations intact.
-  const comparison=trial.cube&&!scene.agent?new Trial(mj,scene,ui):null;
+  const comparison=(trial.cube||scene.force)&&!scene.agent?new Trial(mj,scene,ui):null;
 
   function compare(){
-    if(!comparison)throw Error('Cube comparison only');
-    return ['fixed','measured','center'].map(revision=>{
-      comparison.scene={...scene,revision};
+    if(!comparison)throw Error('Unsupported comparison');
+    const variants=scene.force?[false,true].map(flip=>{
+      const kick=scene.kick.slice();
+      if(scene.flip!==flip)kick[5]*=-1;
+      return {flip,kick};
+    }):['fixed','measured','center'].map(revision=>({revision}));
+    return variants.map(change=>{
+      comparison.scene={...scene,...change};
       comparison.ui=describe(comparison.scene,t);
       comparison.reset();
       while(!comparison.result){
         for(const _ of comparison.tick()){/* The same physics and checks, without drawing. */}
       }
-      return {revision,...comparison.result};
+      return {...(scene.force?{flip:change.flip}:{revision:change.revision}),...comparison.result};
     });
   }
 
@@ -67,10 +76,14 @@ export function createTask(mj,t,scene,original,arms,ui){
     const {agent,step,mask,stable,result}=trial;
     return {...agent.detail?.(),...(scene.hinged?{lidContact:trial.lidContact,lid:data.qpos.at(-1)}:{}),phase:agent.phase,item:agent.i,remaining:agent.n,piperStep:step,
       push:trial.forceTarget(),mask:mask.slice(),stable,score:result,
+      impulse:trial.kickTime!=null&&step-trial.kickTime<=180?{
+        origin:trial.before,vector:scene.kick.slice(4),age:step-trial.kickTime
+      }:null,
       picked:trial.contacts.slice(),pushStep:trial.kickTime,recovered:trial.recovered};
   }
   return {model,data,dt:.002,guide:ui.guide,lines:ui.lines,...original,camera:camera(task),
     language:'Python',visual:{shapes:[],meshes:{},copula:{arms,task,goals,bases,seed,revision,shifts,split,hinged:scene.hinged,bodies:model.nbody}},
     tick:()=>trial.tick(),reset:()=>trial.reset(),readout,detail,compare,
+    checkpoint:trial.perturb?()=>trial.kickTime!=null:undefined,
     destroy(){comparison?.destroy();trial.destroy()}};
 }
