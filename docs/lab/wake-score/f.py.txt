@@ -1,0 +1,5 @@
+from numpy import*
+def f(x):
+ s=log1p(diff(cumsum(abs(fft.rfft(x.reshape(32,-1))),1)[:,r_[:12]**2]))
+ z=fft.rfft2((s-s.mean()).clip(0)/(s.std()+1))
+ return fft.irfft2(z/exp(1j*angle(z[:,:1]))).clip(0)[r_[:8,-8:0]].ravel()@((r_[*b'~3(_+e0qh`|Wilc%jw`N']*2+9)**9).view('b')

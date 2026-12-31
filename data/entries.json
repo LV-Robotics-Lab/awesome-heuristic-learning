@@ -222,6 +222,39 @@
     }
   },
   {
+    "id": "g1-snowboard",
+    "category": "control",
+    "name": [
+      "G1 Snowboard",
+      "G1 单板滑雪"
+    ],
+    "author": "Jialan Wu",
+    "year": 2026,
+    "summary": [
+      "A G1 tucks and opens in midair. Watch it miss a double frontflip at 38°, then give the controller the slope before takeoff and try again.",
+      "G1 在空中收腿、展体。先看它在 38° 坡上双前翻摔倒，再把坡度提前告知控制器，比较着陆动作。"
+    ],
+    "links": {
+      "Code": "https://github.com/kk-wjl/g1-snowboard/tree/6eee3bf96bb6d6d53bae92a89a0b18e22588d968",
+      "Policy": "https://github.com/kk-wjl/g1-snowboard/blob/6eee3bf96bb6d6d53bae92a89a0b18e22588d968/controllers.py",
+      "Search": "https://github.com/kk-wjl/g1-snowboard/blob/6eee3bf96bb6d6d53bae92a89a0b18e22588d968/search.py",
+      "Protocol": "https://github.com/kk-wjl/g1-snowboard/blob/6eee3bf96bb6d6d53bae92a89a0b18e22588d968/benchmark.py",
+      "X": "https://x.com/kfortuan/status/2138171275092590655"
+    },
+    "detail": [
+      "Ten tricks on one hill and four on another pass their respective checks in MuJoCo. The fixed routine assumes the slope it was tuned for. The interpolated version takes the true slope as an input before launch. Both use identical landing checks.",
+      "两条坡道分别有 10 项和 4 项动作通过各自的 MuJoCo 评测。固定版沿用调参时的坡度设定，插值版起跑前读入真实坡度，两者采用相同的落地判据。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/kk-wjl/g1-snowboard/tree/6eee3bf96bb6d6d53bae92a89a0b18e22588d968#optional-parameter-search",
+      "why": [
+        "The author credits Astra with the Python controllers. The search scripts score simulated jumps and perturb the highest-ranked candidates.",
+        "作者说明 Astra 编写了 Python 控制器。搜索脚本按仿真结果排序，再扰动排名靠前的候选参数。"
+      ]
+    }
+  },
+  {
     "id": "agendex",
     "category": "control",
     "name": [
@@ -4913,6 +4946,39 @@
       "why": [
         "Validation runs guided the alignment and silence rules. Fitting the classifier uses labeled audio and linear algebra with autograd disabled.",
         "作者根据验证结果改进了对齐和静音判断，关闭自动求导后用带标签音频和线性代数拟合分类器。"
+      ]
+    }
+  },
+  {
+    "id": "wake-score",
+    "category": "recognition",
+    "name": [
+      "Marvin and 你好小智",
+      "Marvin 与「你好小智」"
+    ],
+    "author": "Micro 小熊猫",
+    "year": 2026,
+    "summary": [
+      "Can a tiny program hear a wake word? A 271-byte NumPy function scores one second of English speech. A separate C99 detector listens for 你好小智.",
+      "271 字节的 NumPy 函数给一秒英语录音打分，另一个 C99 检测器连续监听「你好小智」。"
+    ],
+    "links": {
+      "X": "https://x.com/xxm459259/status/2138254157052043514",
+      "Code": "https://github.com/cailurus/ai-passport-xiaozhi-wake/tree/1652a1a55a836e4205616c2f5c8a1e3f4a3fb109",
+      "Model": "https://github.com/cailurus/ai-passport-xiaozhi-wake/blob/1652a1a55a836e4205616c2f5c8a1e3f4a3fb109/MODEL.md",
+      "Data": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+      "Discussion": "https://x.com/xxm459259/status/2138292532106928621"
+    },
+    "detail": [
+      "The English score combines 160 features with 20 packed bytes. With just 11 Marvin clips among 4,890 recordings, its ranking depends on the input scale. The Chinese model stores 4,680 bytes and combines five consecutive scores before it can trigger.",
+      "英语版用 20 个字节生成 160 个特征的权重。4,890 条录音中只有 11 条 Marvin，输入幅度会影响排序。中文版使用 4,680 字节的模型，累加连续五次评分后再判断是否唤醒。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/xxm459259/status/2138254157052043514",
+      "why": [
+        "The author released the score and described dropping features. The post leaves the search procedure and the English evaluation split open.",
+        "作者公布了打分函数并提到精简特征，尚未说明具体的搜索过程以及英文评测划分。"
       ]
     }
   },

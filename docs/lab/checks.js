@@ -64,6 +64,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='g1-snowboard')return row(t('G1 snowboard · MuJoCo 3.15.0','G1 单板滑雪 · MuJoCo 3.15.0'),
+    t('All 14 nominal settings passed on native Python and the web engine. At 38° the fixed double frontflip crashes. Supplying the true slope to the linear interpolator before launch changes the landing and passes.',
+      '原生 Python 与网页求解器都通过 14 项标准配置。坡度调至 38° 时，固定参数的双前翻摔倒。起跑前给定真实坡度，线性插值版改变落地姿态并通过。'),
+    t('All 5,166 code locations and times matched across 18 trials. After the crash, final heading, peak body force (7953.4 vs 12713.2 N) and distance differ. Nominal scores describe a particular hill and starting speed. In the author’s 48 paired examples at 16 m/s, fixed passed 16 and linear passed 34.',
+      '18 局共 5,166 个代码停点一一对应。摔倒后，终点朝向、身体接触力峰值（7953.4 与 12713.2 牛）和滑出距离出现分歧。标准成绩只代表指定的坡度与初速度。作者另测 16 米/秒下的 48 组配对样例，固定版通过 16 组，插值版通过 34 组。'),
+    'g1-snowboard/README.md','g1-snowboard/results.json');
   if(id==='word-switch')return row(t('Angrycain · Word switch','Angrycain · 中途改词'),
     t('The release pairs 400 seeds across six conditions and four policies. The final version scored 400/400 on a change of word, 400/400 with tilted tiles and 321/400 under combined stress.',
       '原作让四版程序在六种条件下共用 400 个种子。最终版中途改词与大角度摆牌各通过 400/400，组合压力测试通过 321/400。'),
@@ -564,6 +570,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('All 30 recordings are validation data. The author reports 53,886 separate test windows. The 3D hand illustrates angles. Synthetic pulses test the program.',
       '30 份记录都来自验证集。另行报告的 53,886 个测试窗口来自作者评测。三维手模型只示意关节角，合成方波只用于自检。'),
     'emg/README.md','emg/proof.json');
+  if(id==='wake-score')return row(t('Micro · Marvin and 你好小智','Micro · Marvin 与你好小智'),
+    t('On 4,890 Speech Commands v0.02 recordings at two amplitudes, all 9,780 browser scores agreed with native NumPy to within 6.1 × 10⁻¹². With 11 Marvin positives, the local AUC was 96.71% for PCM16 and 98.09% after division by 32,768.',
+      '4,890 条 Speech Commands v0.02 录音按两种幅度计分。浏览器的 9,780 个分数与原生 NumPy 的最大绝对差小于 6.1 × 10⁻¹²。以其中 11 条 Marvin 为正例，原始 PCM16 的 AUC 为 96.71%，除以 32,768 后为 98.09%。'),
+    t('The post reports 94.6% on an unspecified split. The separate Chinese C99 engine matched native C at all 538,470 frames, including four locally synthesized clips. No device test was performed.',
+      '原帖报告 94.6%，未说明样本划分。独立的中文 C99 检测器包括四条本地合成语音，538,470 帧均与原生 C 一致。未测试真机。'),
+    'wake-score/README.md','wake-score/results.json');
   if(id==='kws')return row(t('swagshaw · 10 commands, silence and other words','swagshaw · 十个口令、静音和其他词'),
     t('Chrome and native Python returned the same complete ranking for 24 recordings and 4 generated signals. The largest difference across the 12 final scores was about 0.000033. The model matched 23 of the 24 recording labels.',
       '24 段录音和 4 个合成信号在 Chrome 与原生 Python 中的完整排序一致。12 项最终分数的最大差值约为 0.000033。模型判对了 24 段录音中的 23 段。'),

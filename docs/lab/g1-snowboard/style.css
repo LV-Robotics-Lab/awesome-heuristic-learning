@@ -1,0 +1,74 @@
+.rv-bench.g1-snowboard{--stage:clamp(485px,38vw,610px);--ice:#8fdfd5;--warm:#ffc08b;--snow-ink:#102a39;--snow-line:#415760;--snow-panel:#182830}
+.g1-snowboard .stage-head{display:grid;grid-template-columns:1fr 1.2fr auto;gap:7px;align-items:center;padding-inline:12px}
+.g1-snowboard .stage-head select{width:100%;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+.g1-snowboard .snow-title{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g1-snowboard .snow-course{font:550 12px/1.5 var(--mono);color:#d4ede9;background:#283a41;border:1px solid #435863;padding:5px 10px;border-radius:6px}
+.snow-live{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) 55px 47px;background:var(--snow-panel);color:#e9f1f4}
+.snow-space{position:relative;min-width:0;overflow:hidden;background:linear-gradient(to bottom,#69a0cb,#d2eaf6)}
+.snow-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.snow-canvas:active{cursor:grabbing}
+.snow-canvas[data-engine=kinematics]{cursor:default;touch-action:auto}
+.snow-clock,.g1-snowboard .snow-angle,.g1-snowboard .snow-home{position:absolute;top:10px;border:1px solid #e9fbff85;border-radius:6px;background:#f6fcffdf;color:var(--snow-ink);font:550 12px/1.35 system-ui,sans-serif;box-shadow:0 2px 6px #0d3b5a1f}
+.snow-clock{left:12px;display:flex;align-items:center;min-height:30px;padding:5px 9px;gap:10px;pointer-events:none}
+.snow-clock b{font:600 12.5px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.snow-clock span{color:#30617c}
+.snow-setup{position:absolute;top:45px;left:12px;padding:4px 7px;border-radius:5px;background:#173040cf;color:#f1fafa;font:500 11px/1.3 var(--mono);pointer-events:none}
+.g1-snowboard .snow-angle{right:48px;height:30px;padding:4px 7px;color-scheme:light}
+.g1-snowboard .snow-home{right:12px;width:30px;height:30px;font:21px/1 Arial,sans-serif}
+.snow-hint{position:absolute;top:44%;left:0;width:100%;font:600 14px/1.5 system-ui,sans-serif;color:#fff;text-align:center;pointer-events:none}
+.snow-telemetry,.g1-snowboard .snow-verdict{position:absolute;display:flex;align-items:center;font:550 12px/1.45 var(--mono);font-variant-numeric:tabular-nums;color:white;background:#102937e0;border:1px solid #cedfe640;border-radius:6px}
+.snow-telemetry{bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 1px}
+.snow-telemetry span{padding-inline:clamp(7px,2.4cqw,17px)}
+.snow-telemetry span+span{border-left:1px solid #7693a7}
+.snow-telemetry:has(.snow-travel:empty){display:none}
+.g1-snowboard .snow-verdict{left:12px;right:12px;bottom:10px;justify-content:space-between;gap:8px;padding:7px 10px;background:#16372ff5;max-width:100%}
+.snow-verdict:not([hidden])~.snow-telemetry,.snow-space:has(.snow-verdict:not([hidden])) .snow-telemetry{display:none}
+.g1-snowboard[data-outcome=miss] .snow-verdict{background:#542e21f5}
+.snow-verdict b{color:var(--ice);font:650 13px/1.2 system-ui,sans-serif}
+.g1-snowboard[data-outcome=miss] .snow-verdict b{color:var(--warm)}
+.snow-verdict span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snow-verdict:hover{box-shadow:0 0 0 2px #f1f5f9}
+.snow-meter{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:clamp(10px,3cqw,22px);padding-inline:var(--rv-inset);border-bottom:1px solid #35454d}
+.g1-snowboard .snow-joint{background:#24363e;border-color:#455b65;color:#d9e4e9;width:100%;font:500 12px/1.4 system-ui,sans-serif;white-space:nowrap;text-overflow:ellipsis}
+.snow-read,.snow-drive{display:grid;gap:9px;padding-top:6px;min-width:0}
+.snow-state,.snow-effort{font:500 clamp(11px,2.6cqw,12px)/1.2 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+.snow-angle-line,.snow-bar{position:relative;height:4px;background:#3d535e;border-radius:3px}
+.snow-angle-line:after,.snow-bar:after{content:"";height:8px;top:-2px;left:50%;width:1px;position:absolute;background:#879ba4}
+.snow-angle-line i,.snow-angle-line b{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:1}
+.snow-angle-line i{background:#e8f6fc;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1px #182936}
+.snow-angle-line b{height:13px;width:2px;background:var(--ice)}
+.snow-bar i{position:absolute;top:0;bottom:0;background:var(--ice);border-radius:3px}
+.snow-bar i.clipped{background:var(--warm)}
+.snow-effort{color:var(--ice)}
+.snow-drive:has(.clipped) .snow-effort{color:var(--warm)}
+.snow-presets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;align-items:stretch;padding:7px 12px;background:#16232a}
+.snow-presets button{border:1px solid #3e525a;border-radius:6px;background:#21343e;color:#e0edf0;font:525 12px/1.3 system-ui,sans-serif;padding:2px}
+.snow-presets button[aria-pressed=true]{color:#112e2c;background:#b3e3da;border-color:#cfe8e3}
+.snow-presets button:hover,.g1-snowboard .snow-course:hover{border-color:#d4f7ea}
+.snow-form,.snow-report{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;gap:10px;overflow:auto;padding:16px max(14px,7%);justify-content:safe center;background:#142731fc;color:#e4eef3;font:14px/1.45 system-ui,sans-serif}
+.snow-form header,.snow-report header{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:17px}
+.snow-form header button,.snow-report header button{padding:2px 9px;font-size:23px}
+.snow-form label,.snow-report dl{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:9px;min-width:0;color:#bdced7}
+.g1-snowboard .snow-form select,.snow-form input{min-width:0;width:100%;font:13.5px/1.45 var(--mono);padding:6px 8px;background:#243944;color:#edf7fc;border:1px solid var(--snow-line);border-radius:6px}
+.snow-form select:disabled{opacity:.7}
+.snow-form p,.snow-report p{font-size:13px;margin:0;color:#abbdc6}
+.snow-form button[type=submit]{padding:9px 20px;align-self:start;border-radius:6px;background:var(--ice);color:#0f2c2a;font-weight:600}
+.snow-report dl{margin:2px 0;grid-template-columns:auto auto}
+.snow-report dd{margin:0;text-align:right;font:500 13px/1.45 var(--mono);color:#fff}
+@container stage (max-width:460px){
+  .g1-snowboard .stage-head{grid-template-columns:1fr 1.22fr auto;gap:5px;padding-inline:8px}
+  .g1-snowboard .stage-head select,.g1-snowboard .snow-course,.g1-snowboard .snow-joint{font-size:11.5px;padding:6px 4px}
+  .g1-snowboard .snow-title{font-size:12px}
+  .snow-meter{grid-template-columns:1fr 1.28fr 1fr;padding-inline:9px;gap:10px}
+  .snow-clock{left:8px;padding-inline:7px;gap:7px}
+  .snow-presets{gap:4px;padding-inline:7px}
+  .snow-presets button,.snow-telemetry,.g1-snowboard .snow-verdict{font-size:11.5px}
+  .snow-form,.snow-report{font-size:13px;gap:8px;padding:13px}
+  .snow-form p,.snow-report p,.snow-report dd{font-size:12px}
+}
+@container stage (max-width:350px){
+  .snow-presets button,.snow-telemetry,.g1-snowboard .snow-verdict,.snow-read .snow-state,.snow-drive .snow-effort{font-size:10.5px;letter-spacing:-.2px}
+  .snow-telemetry span{padding-inline:6px}
+  .snow-meter{gap:8px;padding-inline:7px;grid-template-columns:.85fr 1.35fr 1fr}
+  .snow-form,.snow-report{padding:12px;font-size:12px}
+}

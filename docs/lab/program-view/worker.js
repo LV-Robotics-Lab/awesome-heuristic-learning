@@ -4,9 +4,11 @@ let driver,session=-1,iterator,chain=Promise.resolve();
 const ctrl=new AbortController();
 async function handle({type,id,seq,payload,count}){
   if(type==='boot'){
-    const module=id==='word-switch'?await import('../word-switch/engine.js'):
+    const module=id==='g1-snowboard'?await import('../g1-snowboard/engine.js'):
+      id==='word-switch'?await import('../word-switch/engine.js'):
       id==='penlogic'?await import('../penlogic/engine.js'):
       id==='evolved-nir'?await import('../evolved-nir/engine.js'):
+      id==='wake-score'?await import('../wake-score/engine.js'):
       id==='lambda-star'?await import('../lambda-star/engine.js'):
       id==='nlp-rules'?await import('../nlp-rules/engine.js'):await import('../table-grid/engine.js');
     driver=await module.init(ctrl.signal);

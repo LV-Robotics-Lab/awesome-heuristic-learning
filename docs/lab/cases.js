@@ -1,5 +1,6 @@
 // Stable fragments connect the collection and both READMEs to these runners.
 window.labCases = {
+  'g1-snowboard':['G1 snowboard','G1 单板','kk-wjl · G1','29 motors','g1-snowboard'],
   'word-switch':['Tabletop','桌面操作','Angrycain · RGB','2,619 B','word-switch'],
   hl3550:['Tabletop','桌面操作','cooleryu · RGB','3,550 B','physics'],
   jepa3d:['Tabletop','桌面操作','DrErwin · JEPA 3D','4,489 B','physics'],
@@ -68,6 +69,7 @@ window.labCases = {
   'lambda-star':['Check commands','核对指令','Ma, Yang & Zhao','λ-Star','lambda-star'],
   'nlp-rules':['Language','语言','SaladDay','7,836 B JS','nlp-rules'],
   langid:['Language','语言','micro-langid','497 B','langid'],
+  'wake-score':['Wake words','唤醒词','Micro · 小熊猫','271 B · C99','wake-score'],
   kws:['Speech commands','语音口令','swagshaw · KWS','6.08 MiB','kws'],
   commands:['Speech commands','语音口令','Speech Commands','562 B','commands'],
   emg:['EMG hand','肌电手势','micro-emg2pose','489 B JS','emg'],

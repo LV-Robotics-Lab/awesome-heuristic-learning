@@ -1,0 +1,163 @@
+[
+  {
+    "key": "marvin-01",
+    "word": "marvin",
+    "path": "_unknown_/marvin_0c40e715_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "ffe45f908eeb5c8c9259ca86003184c472c39e865df2018e664cc42b5645eee3"
+  },
+  {
+    "key": "marvin-02",
+    "word": "marvin",
+    "path": "_unknown_/marvin_105a0eea_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "92778f79d963d84bda22d5f36bc7d69207e52ae7681a57654bb45d11a507791a"
+  },
+  {
+    "key": "marvin-03",
+    "word": "marvin",
+    "path": "_unknown_/marvin_3b4f8f24_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "e2faa13c74d885c43972d251274b0c62d2e2c5b675318b66376de274e0b4c666"
+  },
+  {
+    "key": "marvin-04",
+    "word": "marvin",
+    "path": "_unknown_/marvin_4f8ef132_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "f9c60fec2c218e39f702c5c270c66acbc38ce8fb0a6946c5f6a0d94a9460f73f"
+  },
+  {
+    "key": "marvin-05",
+    "word": "marvin",
+    "path": "_unknown_/marvin_587f3271_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "731485c6dc36f02d4130b707a333db945b864a50e2022d96d324702e406c5a28"
+  },
+  {
+    "key": "marvin-06",
+    "word": "marvin",
+    "path": "_unknown_/marvin_6379c6a2_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "7e8f11d34d50d52284668185db6068e5393e8d9a90ab7fa57ebdd12e6af266e1"
+  },
+  {
+    "key": "marvin-07",
+    "word": "marvin",
+    "path": "_unknown_/marvin_7add4c5f_nohash_1.wav.wav",
+    "samples": 16000,
+    "sha256": "48a7ead38eea05074b0129a8ca18b63d3e369f2c58549b5407fd1d5421c2556d"
+  },
+  {
+    "key": "marvin-08",
+    "word": "marvin",
+    "path": "_unknown_/marvin_af130f12_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "41fa62e9be0ceb2ab4917c7188e32a0c44c2669c83e176ee8e16fc308d25dde0"
+  },
+  {
+    "key": "marvin-09",
+    "word": "marvin",
+    "path": "_unknown_/marvin_b2e2773a_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "84f45ef77f6052b5c96795c3a1e7fd0688dd9caa75964a1a1f9cda585918a644"
+  },
+  {
+    "key": "marvin-10",
+    "word": "marvin",
+    "path": "_unknown_/marvin_d1bf406b_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "ba734a66da4cd2c279b0fd017b7ce07cc5a9ac05933a8d31cac17d879aea1303"
+  },
+  {
+    "key": "marvin-11",
+    "word": "marvin",
+    "path": "_unknown_/marvin_f297e878_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "485da7489eb1eef2b48961d6c276cd0ec48eb358453b25597ab969b9e476c130"
+  },
+  {
+    "key": "yes",
+    "word": "yes",
+    "path": "yes/022cd682_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "b2a08b7b932afa26b95002c80ed940cc348f4a604162fa4553a35397c2983c9d"
+  },
+  {
+    "key": "no",
+    "word": "no",
+    "path": "no/03401e93_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "b3da9ec4a4b6f28e08ac5720fa56066a06a5acb1daf61a9b99c8abc5c8ce4629"
+  },
+  {
+    "key": "up",
+    "word": "up",
+    "path": "up/03401e93_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "28859587207862f23d30b197faed381df8cd5952be5f919b4561fd0f5361bdd9"
+  },
+  {
+    "key": "down",
+    "word": "down",
+    "path": "down/022cd682_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "c96897347fbb87c8246bb2fefb438f14dffad3ddca2c1228db4d531f5bf19d8f"
+  },
+  {
+    "key": "left",
+    "word": "left",
+    "path": "left/022cd682_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "9e7ddfc3d4913159b76b47ea18c02ded4aa4e65dd52a6bcf67e066b5041f9064"
+  },
+  {
+    "key": "right",
+    "word": "right",
+    "path": "right/03401e93_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "45a65277e711b93640eb48e1aa425be40c6d3423591cfa05bc4c7f50f6856db3"
+  },
+  {
+    "key": "on",
+    "word": "on",
+    "path": "on/022cd682_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "e521af1298b1dd6eb09f8698943a1e7d63e41bad34333fa1dc6a5f2bcf80db3a"
+  },
+  {
+    "key": "off",
+    "word": "off",
+    "path": "off/03401e93_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "7b1f85e50a811b55ed322afa0ab35642f997bdd7de1036379b0b18f4597bba80"
+  },
+  {
+    "key": "stop",
+    "word": "stop",
+    "path": "stop/022cd682_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "c11075ea61364ab19054ebcb70b2e8c214febde3cf1578f6662cdca119986fbd"
+  },
+  {
+    "key": "go",
+    "word": "go",
+    "path": "go/022cd682_nohash_0.wav",
+    "samples": 16000,
+    "sha256": "b8434db0824e4ad1a0c43e963b5c5d84161433bb1da61194136e26c3ba14addd"
+  },
+  {
+    "key": "silence",
+    "word": "_silence_",
+    "path": "_silence_/1024.wav",
+    "samples": 16000,
+    "sha256": "ac8865c1b69f5b703eccd3bf1fc4eaba186d72dc5589af29fcb2924e41065e16"
+  },
+  {
+    "key": "bird",
+    "word": "bird",
+    "path": "_unknown_/bird_0fa1e7a9_nohash_0.wav.wav",
+    "samples": 16000,
+    "sha256": "e38eaa643ec89e24c4d5d0a5cc244ed64de3eafbeda146b2d3b6777c80c6bc49"
+  }
+]

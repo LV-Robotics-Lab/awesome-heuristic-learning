@@ -1,0 +1,604 @@
+/*
+ * WW-ESP32C3-XiaoZhi: Bit-Exact Zero-Float Pure-Integer C99 Chinese Wake-Word ("你好小智")
+ * Build: Mandarin, trained on synthesized speech and public speech corpora
+ * Architecture: 16-Mel Streaming FFT (64 frames = 1280 ms) -> Rich1024_v2 (0B)
+ *               -> 8x SRAM-safe int16 Fastfood-ReLU (0B)
+ *               -> 2-Pass Ultra-Hard-Negative Closed-Form Gram-Refined Int4 (D=9216, group=128)
+ *               -> 5-Hop Causal Moving-Sum Temporal Smoother + Cooldown FSM!
+ */
+#include "ww_esp32c3_xiaozhi.h"
+
+static const int16_t wwx_cos_lut[129] = {
+    32767, 32765, 32757, 32745, 32728, 32705, 32678, 32646, 32609, 32567, 32521, 32469, 32412, 32351, 32285, 32213,
+    32137, 32057, 31971, 31880, 31785, 31685, 31580, 31470, 31356, 31237, 31113, 30985, 30852, 30714, 30571, 30424,
+    30273, 30117, 29956, 29791, 29621, 29447, 29268, 29085, 28898, 28706, 28510, 28310, 28105, 27896, 27683, 27466,
+    27245, 27019, 26790, 26556, 26319, 26077, 25832, 25582, 25329, 25072, 24811, 24547, 24279, 24007, 23731, 23452,
+    23170, 22884, 22594, 22301, 22005, 21705, 21403, 21096, 20787, 20475, 20159, 19841, 19519, 19195, 18868, 18537,
+    18204, 17869, 17530, 17189, 16846, 16499, 16151, 15800, 15446, 15090, 14732, 14372, 14010, 13645, 13279, 12910,
+    12539, 12167, 11793, 11417, 11039, 10659, 10278, 9896, 9512, 9126, 8739, 8351, 7962, 7571, 7179, 6786,
+    6393, 5998, 5602, 5205, 4808, 4410, 4011, 3612, 3212, 2811, 2410, 2009, 1608, 1206, 804, 402,
+    0
+};
+
+static const uint8_t wwx_mel_edges[18] = { 3, 6, 11, 15, 21, 28, 35, 44, 54, 65, 78, 93, 110, 130, 153, 179, 209, 243 };
+
+static int32_t wwx_cos512(int k) {
+    k &= 511;
+    if (k <= 128) return (int32_t)wwx_cos_lut[k];
+    if (k <= 256) return -(int32_t)wwx_cos_lut[256 - k];
+    if (k <= 384) return -(int32_t)wwx_cos_lut[k - 256];
+    return (int32_t)wwx_cos_lut[512 - k];
+}
+
+static int32_t wwx_sin512(int k) { return wwx_cos512(128 - k); }
+
+static uint8_t wwx_bitrev8(uint8_t x) {
+    x = (uint8_t)(((x & 0xAAu) >> 1) | ((x & 0x55u) << 1));
+    x = (uint8_t)(((x & 0xCCu) >> 2) | ((x & 0x33u) << 2));
+    return (uint8_t)((x >> 4) | (x << 4));
+}
+
+static int32_t wwx_log2_q4(uint32_t x) {
+    if (x == 0u) return 0;
+    int msb = 31 - __builtin_clz(x);
+    int32_t frac = (msb >= 4)
+        ? (int32_t)((x >> (msb - 4)) & 15u)
+        : (int32_t)((x << (4 - msb)) & 15u);
+    return (msb << 4) + frac + ((frac * (16 - frac)) >> 6);
+}
+
+static uint32_t wwx_isqrt_u32(uint32_t n) {
+    uint32_t r = 0u;
+    for (uint32_t b = 1u << 30; b != 0u; b >>= 2) {
+        if (n >= r + b) {
+            n -= r + b;
+            r = (r >> 1) + b;
+        } else {
+            r >>= 1;
+        }
+    }
+    return r;
+}
+
+static uint32_t wwx_fmix32(uint32_t x) {
+    x ^= x >> 16;
+    x *= 0x85EBCA6Bu;
+    x ^= x >> 13;
+    x *= 0xC2B2AE35u;
+    return x ^ (x >> 16);
+}
+
+static void wwx_fwht_i32(int32_t *a, int n, int stride) {
+    for (int h = 1; h < n; h <<= 1) {
+        for (int i = 0; i < n; i += (h << 1)) {
+            for (int j = 0; j < h; ++j) {
+                int32_t u = a[(i + j) * stride];
+                int32_t v = a[(i + j + h) * stride];
+                a[(i + j) * stride] = u + v;
+                a[(i + j + h) * stride] = u - v;
+            }
+        }
+    }
+}
+
+static void wwx_push_audio_core(
+    int16_t overlap[192],
+    int16_t *prev_before_overlap,
+    uint8_t spec[64][16],
+    uint8_t *head,
+    uint8_t *filled,
+    const int16_t pcm[320]
+) {
+    int32_t re[256];
+    int32_t im[256];
+    int32_t prev = (int32_t)(*prev_before_overlap);
+    for (int n = 0; n < 512; ++n) {
+        int32_t cur = (n < 192) ? (int32_t)overlap[n] : (int32_t)pcm[n - 192];
+        int32_t y = cur - ((31 * prev) >> 5);
+        prev = cur;
+        int32_t w14 = (32768 - wwx_cos512(n)) >> 2;
+        int32_t val = (y * w14) >> 15;
+        uint8_t r = wwx_bitrev8((uint8_t)(n >> 1));
+        if ((n & 1) == 0) re[r] = val;
+        else              im[r] = val;
+    }
+    *prev_before_overlap = pcm[127];
+    for (int i = 0; i < 192; ++i) overlap[i] = pcm[128 + i];
+
+    for (int s = 0; s < 8; ++s) {
+        int half = 1 << s;
+        int step = half << 1;
+        int lut_step = 256 >> s;
+        for (int j = 0; j < half; ++j) {
+            int32_t wr = wwx_cos512(j * lut_step);
+            int32_t wi = -wwx_sin512(j * lut_step);
+            for (int i = j; i < 256; i += step) {
+                int i2 = i + half;
+                int32_t ur = re[i], ui = im[i];
+                int32_t vr = re[i2], vi = im[i2];
+                int32_t tr = (int32_t)(((int64_t)vr * wr - (int64_t)vi * wi) >> 15);
+                int32_t ti = (int32_t)(((int64_t)vr * wi + (int64_t)vi * wr) >> 15);
+                re[i]  = ur + tr;
+                im[i]  = ui + ti;
+                re[i2] = ur - tr;
+                im[i2] = ui - ti;
+            }
+        }
+    }
+
+    int32_t dc = re[0] + im[0];
+    uint32_t mag_dc = (uint32_t)(dc < 0 ? -dc : dc) >> 2;
+    {
+        uint32_t ar = (uint32_t)(re[128] < 0 ? -re[128] : re[128]);
+        uint32_t ai = (uint32_t)(im[128] < 0 ? -im[128] : im[128]);
+        uint32_t mx = ar > ai ? ar : ai;
+        uint32_t mn = ar > ai ? ai : ar;
+        re[128] = (int32_t)((mx + ((mn * 3u) >> 3)) >> 2);
+    }
+    re[0] = (int32_t)mag_dc;
+    for (int k = 1; k < 128; ++k) {
+        int m = 256 - k;
+        int64_t z1r = (int64_t)re[k], z1i = (int64_t)im[k];
+        int64_t z2r = (int64_t)re[m], z2i = (int64_t)im[m];
+        int64_t er = (z1r + z2r) >> 1;
+        int64_t ei = (z1i - z2i) >> 1;
+        int64_t orr = (z1i + z2i) >> 1;
+        int64_t oi = (z2r - z1r) >> 1;
+        int32_t wr = wwx_cos512(k);
+        int32_t wi = -wwx_sin512(k);
+        int64_t tr = (orr * wr - oi * wi) >> 15;
+        int64_t ti = (orr * wi + oi * wr) >> 15;
+
+        int32_t x1r = (int32_t)(er + tr), x1i = (int32_t)(ei + ti);
+        uint32_t a1r = (uint32_t)(x1r < 0 ? -x1r : x1r);
+        uint32_t a1i = (uint32_t)(x1i < 0 ? -x1i : x1i);
+        uint32_t mx1 = a1r > a1i ? a1r : a1i;
+        uint32_t mn1 = a1r > a1i ? a1i : a1r;
+        re[k] = (int32_t)((mx1 + ((mn1 * 3u) >> 3)) >> 2);
+
+        int32_t x2r = (int32_t)(er - tr), x2i = (int32_t)(ti - ei);
+        uint32_t a2r = (uint32_t)(x2r < 0 ? -x2r : x2r);
+        uint32_t a2i = (uint32_t)(x2i < 0 ? -x2i : x2i);
+        uint32_t mx2 = a2r > a2i ? a2r : a2i;
+        uint32_t mn2 = a2r > a2i ? a2i : a2r;
+        re[m] = (int32_t)((mx2 + ((mn2 * 3u) >> 3)) >> 2);
+    }
+
+    // Match the speech bandwidth of the training set (112 bins at 31.25 Hz).
+    for (int k = 113; k < 244; ++k) {
+        re[k] = 0;
+    }
+    uint8_t *row = spec[*head];
+    for (int m = 0; m < 16; ++m) {
+        int l = (int)wwx_mel_edges[m];
+        int c = (int)wwx_mel_edges[m + 1];
+        int r = (int)wwx_mel_edges[m + 2];
+        uint32_t acc_up = 0u, acc_dn = 0u;
+        for (int k = l + 1; k <= c; ++k) acc_up += (uint32_t)re[k] * (uint32_t)(k - l);
+        for (int k = c + 1; k < r; ++k)  acc_dn += (uint32_t)re[k] * (uint32_t)(r - k);
+        uint32_t e = acc_up / (uint32_t)(c - l) + acc_dn / (uint32_t)(r - c);
+        int32_t v = wwx_log2_q4(e) - 48;
+        row[m] = (uint8_t)(v < 0 ? 0 : (v > 255 ? 255 : v));
+    }
+
+    *head = (uint8_t)((*head + 1u) & 63u);
+    if (*filled < 64u) (*filled)++;
+}
+
+static void wwx_norm_block(const int32_t *raw, int len, int target, int16_t *dst) {
+    int32_t sq[256];
+    uint32_t ss = 0u;
+    for (int i = 0; i < len; ++i) {
+        int32_t v = raw[i];
+        uint32_t av = (uint32_t)(v < 0 ? -v : v);
+        int32_t s = (int32_t)wwx_isqrt_u32(av << 4);
+        sq[i] = (v < 0) ? -s : s;
+        ss += (uint32_t)(s * s);
+    }
+    int32_t nrm = (int32_t)wwx_isqrt_u32(ss);
+    if (nrm < 1) nrm = 1;
+    for (int i = 0; i < len; ++i) {
+        int32_t sc = (int32_t)(((int64_t)sq[i] * target) / nrm);
+        if (sc < -512) sc = -512;
+        if (sc > 512) sc = 512;
+        dst[i] = (int16_t)sc;
+    }
+}
+
+static inline int wwx_clamp_t(int t) { return t < 0 ? 0 : (t > 63 ? 63 : t); }
+static inline int wwx_clamp_m(int m) { return m < 0 ? 0 : (m > 15 ? 15 : m); }
+
+static void wwx_extract_rich1024_v2(const uint8_t spec[64][16], uint8_t head, int16_t out[1024]) {
+    uint8_t ridx[64];
+    int32_t E[64];
+    int32_t E_sp[64];
+    int32_t mu_m[16] = {0};
+    int32_t blk[256];
+
+    for (int t = 0; t < 64; ++t) {
+        uint8_t ri = (uint8_t)((head + (uint8_t)t) & 63u);
+        ridx[t] = ri;
+        int32_t es = 0, esp = 0;
+        const uint8_t *row = spec[ri];
+        for (int m = 0; m < 16; ++m) {
+            int32_t v = (int32_t)row[m];
+            es += v;
+            if (m >= 2 && m < 12) esp += v;
+            mu_m[m] += v;
+        }
+        E[t] = es;
+        E_sp[t] = esp;
+    }
+    int32_t total_E = 0, e_max = E[0], e_min = E[0];
+    int32_t esp_max = E_sp[0], esp_min = E_sp[0];
+    for (int t = 0; t < 64; ++t) {
+        total_E += E[t];
+        if (E[t] > e_max) e_max = E[t];
+        if (E[t] < e_min) e_min = E[t];
+        if (E_sp[t] > esp_max) esp_max = E_sp[t];
+        if (E_sp[t] < esp_min) esp_min = E_sp[t];
+    }
+    int32_t g_mean = total_E / (64 * 16);
+    int32_t e_mean = total_E / 64;
+    int32_t e_rng = e_max - e_min;
+    for (int m = 0; m < 16; ++m) mu_m[m] /= 64;
+
+    int32_t esp_rng = esp_max - esp_min;
+    int32_t esp_floor = esp_min + (esp_rng >> 2);
+    int32_t esp_cap = (esp_rng >> 1) + (esp_rng >> 2) + 1;
+    int32_t w_sum = 0, wt_sum = 0;
+    for (int t = 0; t < 64; ++t) {
+        int32_t w = E_sp[t] - esp_floor;
+        if (w < 0) w = 0;
+        if (w > esp_cap) w = esp_cap;
+        w_sum += w;
+        wt_sum += w * t;
+    }
+    int tc = (w_sum > 0) ? (int)(wt_sum / w_sum) : 32;
+    if (tc < 16) tc = 16;
+    if (tc > 47) tc = 47;
+
+    /* Block 0 [0..127]: 16(time) x 8(freq) 2D-FWHT modulation spectrum on S_gc */
+    for (int tg = 0; tg < 16; ++tg) {
+        for (int f = 0; f < 8; ++f) {
+            int32_t s = 0;
+            for (int dt = 0; dt < 4; ++dt) {
+                const uint8_t *row = spec[ridx[0 + tg * 4 + dt]];
+                int32_t a = (int32_t)row[f * 2] - g_mean;
+                int32_t b = (int32_t)row[f * 2 + 1] - g_mean;
+                s += (a + b) >> 1;
+            }
+            blk[tg * 8 + f] = s / 4;
+        }
+    }
+    for (int tg = 0; tg < 16; ++tg) wwx_fwht_i32(blk + tg * 8, 8, 1);
+    for (int f = 0; f < 8; ++f)   wwx_fwht_i32(blk + f, 16, 8);
+    for (int i = 0; i < 128; ++i) blk[i] >>= 3;
+    wwx_norm_block(blk, 128, 900, out + 0);
+
+    /* Block 1 [128..383]: FINE 4(centroid-aligned) x 8(freq) x 8-dir 2D Sobel-HOG */
+    for (int i = 0; i < 256; ++i) blk[i] = 0;
+    const int off4[4] = {-24, -12, 0, 12};
+    for (int wi = 0; wi < 4; ++wi) {
+        for (int dt = 0; dt < 12; ++dt) {
+            int t = wwx_clamp_t(tc + off4[wi] + dt);
+            int tm = wwx_clamp_t(t - 1);
+            int tp = wwx_clamp_t(t + 1);
+            const uint8_t *rm = spec[ridx[tm]];
+            const uint8_t *r0 = spec[ridx[t]];
+            const uint8_t *rp = spec[ridx[tp]];
+            for (int m = 0; m < 16; ++m) {
+                int ml = wwx_clamp_m(m - 1);
+                int mr = wwx_clamp_m(m + 1);
+                int32_t gx = ((int32_t)rp[ml] + 2 * (int32_t)rp[m] + (int32_t)rp[mr])
+                           - ((int32_t)rm[ml] + 2 * (int32_t)rm[m] + (int32_t)rm[mr]);
+                int32_t gy = ((int32_t)rm[mr] + 2 * (int32_t)r0[mr] + (int32_t)rp[mr])
+                           - ((int32_t)rm[ml] + 2 * (int32_t)r0[ml] + (int32_t)rp[ml]);
+                int32_t agx = gx < 0 ? -gx : gx;
+                int32_t agy = gy < 0 ? -gy : gy;
+                int32_t d1 = ((gx + gy) * 181) >> 8;
+                int32_t d2 = ((gx - gy) * 181) >> 8;
+                int32_t ad1 = d1 < 0 ? -d1 : d1;
+                int32_t ad2 = d2 < 0 ? -d2 : d2;
+                int32_t bs[8];
+                bs[0] = gx - (agy >> 1);  bs[1] = -gx - (agy >> 1);
+                bs[2] = gy - (agx >> 1);  bs[3] = -gy - (agx >> 1);
+                bs[4] = d1 - (ad2 >> 1);  bs[5] = -d1 - (ad2 >> 1);
+                bs[6] = d2 - (ad1 >> 1);  bs[7] = -d2 - (ad1 >> 1);
+                int f8 = m >> 1;
+                for (int d = 0; d < 8; ++d) {
+                    if (bs[d] > 0) blk[wi * 64 + d * 8 + f8] += bs[d];
+                }
+            }
+        }
+    }
+    for (int i = 0; i < 256; ++i) blk[i] >>= 4;
+    wwx_norm_block(blk, 256, 1400, out + 128);
+
+    /* Block 2 [384..511]: Centroid-Aligned 8 x 16 Walsh-Cepstrum */
+    const int off8[8] = {-28, -21, -14, -7, 0, 7, 14, 21};
+    for (int wi = 0; wi < 8; ++wi) {
+        int32_t acc16[16] = {0};
+        for (int dt = 0; dt < 7; ++dt) {
+            int t = wwx_clamp_t(tc + off8[wi] + dt);
+            const uint8_t *row = spec[ridx[t]];
+            int32_t cep[16];
+            for (int m = 0; m < 16; ++m) cep[m] = (int32_t)row[m] - mu_m[m];
+            wwx_fwht_i32(cep, 16, 1);
+            for (int m = 0; m < 16; ++m) acc16[m] += (cep[m] >> 2);
+        }
+        for (int m = 0; m < 16; ++m) blk[wi * 16 + m] = (acc16[m] / 7) * 2;
+    }
+    wwx_norm_block(blk, 128, 1100, out + 384);
+
+    /* Block 3 [512..639]: Centroid-Aligned 8 x 16 S_gc */
+    for (int wi = 0; wi < 8; ++wi) {
+        int32_t acc16[16] = {0};
+        for (int dt = 0; dt < 7; ++dt) {
+            int t = wwx_clamp_t(tc + off8[wi] + dt);
+            const uint8_t *row = spec[ridx[t]];
+            for (int m = 0; m < 16; ++m) acc16[m] += ((int32_t)row[m] - g_mean);
+        }
+        for (int m = 0; m < 16; ++m) blk[wi * 16 + m] = (acc16[m] / 7) * 2;
+    }
+    wwx_norm_block(blk, 128, 1100, out + 512);
+
+    /* Block 4 [640..767]: Centroid-Aligned 8 x 16 Temporal Delta */
+    for (int wi = 0; wi < 8; ++wi) {
+        int32_t acc16[16] = {0};
+        for (int dt = 0; dt < 7; ++dt) {
+            int t = wwx_clamp_t(tc + off8[wi] + dt);
+            const uint8_t *rp2 = spec[ridx[wwx_clamp_t(t + 2)]];
+            const uint8_t *rm2 = spec[ridx[wwx_clamp_t(t - 2)]];
+            for (int m = 0; m < 16; ++m) acc16[m] += ((int32_t)rp2[m] - (int32_t)rm2[m]);
+        }
+        for (int m = 0; m < 16; ++m) blk[wi * 16 + m] = acc16[m] >> 2;
+    }
+    wwx_norm_block(blk, 128, 1000, out + 640);
+
+    /* Block 5 [768..895]: 4x16 Spectral Slope Delta_f + 4x16 Temporal Delta-Delta */
+    for (int wi = 0; wi < 4; ++wi) {
+        int32_t df16[16] = {0}, d216[16] = {0};
+        for (int dt = 0; dt < 12; ++dt) {
+            int t = wwx_clamp_t(tc + off4[wi] + dt);
+            const uint8_t *r0 = spec[ridx[t]];
+            const uint8_t *rp2 = spec[ridx[wwx_clamp_t(t + 2)]];
+            const uint8_t *rm2 = spec[ridx[wwx_clamp_t(t - 2)]];
+            for (int m = 0; m < 16; ++m) {
+                df16[m] += (int32_t)r0[wwx_clamp_m(m + 1)] - (int32_t)r0[wwx_clamp_m(m - 1)];
+                d216[m] += (int32_t)rp2[m] + (int32_t)rm2[m] - 2 * (int32_t)r0[m];
+            }
+        }
+        for (int m = 0; m < 16; ++m) {
+            blk[wi * 16 + m] = df16[m] >> 3;
+            blk[64 + wi * 16 + m] = d216[m] >> 3;
+        }
+    }
+    wwx_norm_block(blk, 128, 1000, out + 768);
+
+    /* Block 6 [896..959]: Fixed-grid 4 x 16 S_gc */
+    const int t4s[5] = {0, 16, 32, 48, 64};
+    for (int ti = 0; ti < 4; ++ti) {
+        int len = t4s[ti + 1] - t4s[ti];
+        int32_t acc16[16] = {0};
+        for (int t = t4s[ti]; t < t4s[ti + 1]; ++t) {
+            const uint8_t *row = spec[ridx[t]];
+            for (int m = 0; m < 16; ++m) acc16[m] += ((int32_t)row[m] - g_mean);
+        }
+        for (int m = 0; m < 16; ++m) blk[ti * 16 + m] = (acc16[m] / len) * 2;
+    }
+    wwx_norm_block(blk, 64, 800, out + 896);
+
+    /* Block 7 [960..1023]: Energy Envelope + Spectral Mean + Band Dyn-Range + 16 VAD/Syllable Stats */
+    for (int tg = 0; tg < 16; ++tg) {
+        int32_t es = 0;
+        for (int dt = 0; dt < 4; ++dt) es += E[0 + tg * 4 + dt];
+        int32_t e3 = es / 4 - e_mean;
+        blk[tg] = (e3 >> 4) * 4;
+    }
+    int32_t mu_sum = 0;
+    for (int m = 0; m < 16; ++m) mu_sum += mu_m[m];
+    int32_t mu_avg = mu_sum >> 4;
+    for (int m = 0; m < 16; ++m) blk[16 + m] = (mu_m[m] - mu_avg) * 3;
+    for (int m = 0; m < 16; ++m) {
+        int32_t bmx = 0, bmn = 255;
+        for (int t = 0; t < 64; ++t) {
+            int32_t v = (int32_t)spec[ridx[t]][m];
+            if (v > bmx) bmx = v;
+            if (v < bmn) bmn = v;
+        }
+        blk[32 + m] = (bmx - bmn) * 3;
+    }
+
+    int32_t act_cnt = 0, act_hi = 0, flux = 0, d2_e = 0, t_sp_sum = 0, abs_dt_sum = 0;
+    int32_t b4_e[4] = {0};
+    for (int t = 0; t < 64; ++t) {
+        if (E[t] > e_min + 20 * 16) act_cnt++;
+        if (E[t] > e_min + 40 * 16) act_hi++;
+        if (t > 0) { int32_t d = E[t] - E[t - 1]; flux += d < 0 ? -d : d; }
+        if (t > 0 && t < 63) { int32_t d = E[t + 1] + E[t - 1] - 2 * E[t]; d2_e += d < 0 ? -d : d; }
+        int32_t w = E_sp[t] - esp_floor;
+        if (w < 0) w = 0;
+        if (w > esp_cap) w = esp_cap;
+        int32_t dtc = t - tc;
+        t_sp_sum += w * (dtc < 0 ? -dtc : dtc);
+
+        const uint8_t *row = spec[ridx[t]];
+        const uint8_t *rp2 = spec[ridx[wwx_clamp_t(t + 2)]];
+        const uint8_t *rm2 = spec[ridx[wwx_clamp_t(t - 2)]];
+        for (int m = 0; m < 16; ++m) {
+            b4_e[m >> 2] += (int32_t)row[m];
+            int32_t dv = (int32_t)rp2[m] - (int32_t)rm2[m];
+            abs_dt_sum += dv < 0 ? -dv : dv;
+        }
+    }
+    for (int k = 0; k < 4; ++k) b4_e[k] /= (64 * 4);
+    int32_t e_early = 0, e_late = 0;
+    for (int k = 0; k < 13; ++k) {
+        e_early += E[wwx_clamp_t(tc + (-16) + k)];
+        e_late  += E[wwx_clamp_t(tc + (3) + k)];
+    }
+    e_early /= (13 * 16);
+    e_late  /= (13 * 16);
+    int32_t t_spread = (w_sum > 0) ? (t_sp_sum / w_sum) : 0;
+
+    blk[48] = (e_mean >> 4) * 2;
+    blk[49] = (e_max >> 4) * 2;
+    blk[50] = (e_min >> 4) * 2;
+    blk[51] = (e_rng >> 4) * 3;
+    blk[52] = act_cnt * 6;
+    blk[53] = act_hi * 6;
+    blk[54] = (tc - 32) * 10;
+    blk[55] = t_spread * 16;
+    blk[56] = (flux / (64 * 16)) * 8;
+    blk[57] = (d2_e / (64 * 16)) * 8;
+    blk[58] = (b4_e[0] - b4_e[3]) * 4;
+    blk[59] = (b4_e[1] - b4_e[2]) * 4;
+    blk[60] = (b4_e[0] + b4_e[1] - b4_e[2] - b4_e[3]) * 3;
+    blk[61] = (e_early - e_late) * 4;
+    blk[62] = (e_early + e_late) * 2;
+    blk[63] = abs_dt_sum >> 9;
+    wwx_norm_block(blk, 64, 900, out + 960);
+}
+
+static void wwx_fwht1024_i16_scaled(int16_t a[1024]) {
+    int stage = 0;
+    for (int h = 1; h < 1024; h <<= 1, ++stage) {
+        int do_shift = (stage & 1);
+        for (int i = 0; i < 1024; i += (h << 1)) {
+            for (int j = 0; j < h; ++j) {
+                int32_t u = (int32_t)a[i + j];
+                int32_t v = (int32_t)a[i + j + h];
+                if (do_shift) {
+                    a[i + j]     = (int16_t)((u + v) >> 1);
+                    a[i + j + h] = (int16_t)((u - v) >> 1);
+                } else {
+                    a[i + j]     = (int16_t)(u + v);
+                    a[i + j + h] = (int16_t)(u - v);
+                }
+            }
+        }
+    }
+}
+
+@MODEL_ARRAYS@
+
+void ww_xiaozhi_init(ww_xiaozhi_state_t *st) {
+    for (int i = 0; i < 192; ++i) st->overlap[i] = 0;
+    st->prev_before_overlap = 0;
+    for (int t = 0; t < 64; ++t) {
+        for (int m = 0; m < 16; ++m) st->spec[t][m] = 0;
+    }
+    st->head = 0;
+    st->filled = 0;
+    st->hop_mod = 0;
+    st->threshold = 5900;
+    st->last_score = -1000000;
+    st->last_smooth_score = -1000000;
+    for (int i = 0; i < WW_XIAOZHI_MAX_SMOOTH; ++i) st->hist_scores[i] = 0;
+    st->hist_idx = 0;
+    st->hist_filled = 0;
+    st->smooth_hops = 5u;
+    st->cooldown_hops = 14u;
+    st->cooldown_rem = 0u;
+}
+
+void ww_xiaozhi_set_config(ww_xiaozhi_state_t *st, int32_t threshold, uint8_t smooth_hops, uint8_t cooldown_hops) {
+    st->threshold = threshold;
+    if (smooth_hops < 1u) smooth_hops = 1u;
+    if (smooth_hops > WW_XIAOZHI_MAX_SMOOTH) smooth_hops = WW_XIAOZHI_MAX_SMOOTH;
+    st->smooth_hops = smooth_hops;
+    st->cooldown_hops = cooldown_hops;
+}
+
+static int64_t wwx_dot_block_int4(const int16_t vec[1024], int blk_idx) {
+    const uint8_t *wp = wwx_wq + blk_idx * 512;
+    const uint8_t *gp = wwx_gs + blk_idx * 8;
+    int64_t sum = 0;
+    for (int g = 0; g < 8; ++g) {
+        const int16_t *xp = vec + g * 128;
+        const uint8_t *wpg = wp + g * 64;
+        int32_t gd = 0;
+        for (int k = 0; k < 64; ++k) {
+            uint8_t b = wpg[k];
+            int32_t w0 = (int32_t)(b & 0x0Fu) - 8;
+            int32_t w1 = (int32_t)(b >> 4) - 8;
+            gd += (int32_t)xp[k * 2] * w0 + (int32_t)xp[k * 2 + 1] * w1;
+        }
+        sum += ((int64_t)gd * (int64_t)gp[g]) >> 6;
+    }
+    return sum;
+}
+
+#if defined(__GNUC__)
+__attribute__((noinline))
+#endif
+static void wwx_extract_wrap(const ww_xiaozhi_state_t *st, int16_t base[1024]) {
+    wwx_extract_rich1024_v2(st->spec, st->head, base);
+}
+
+#if defined(__GNUC__)
+__attribute__((noinline))
+#endif
+static int32_t wwx_score_fastfood(const int16_t base[1024]) {
+    int16_t ff[1024];
+    int64_t acc = wwx_dot_block_int4(base, 0);
+
+    for (int r = 0; r < 8; ++r) {
+        uint32_t seed1 = 0x13579BDFu + (uint32_t)(r * 4096);
+        uint32_t seed2 = seed1 + 2048u;
+        for (int i = 0; i < 1024; ++i) {
+            ff[i] = (wwx_fmix32(seed1 + (uint32_t)i) & 1u) ? (int16_t)(-base[i]) : base[i];
+        }
+        wwx_fwht1024_i16_scaled(ff);
+        for (int i = 0; i < 1024; ++i) {
+            if (wwx_fmix32(seed2 + (uint32_t)i) & 1u) ff[i] = (int16_t)(-ff[i]);
+        }
+        wwx_fwht1024_i16_scaled(ff);
+        for (int i = 0; i < 1024; ++i) {
+            int32_t v = (int32_t)ff[i] - 16;
+            ff[i] = (int16_t)(v < 0 ? 0 : (v > 512 ? 512 : v));
+        }
+        acc += wwx_dot_block_int4(ff, r + 1);
+    }
+    return (int32_t)(((acc * (int64_t)2048) >> 12) + (int64_t)-15066);
+}
+
+int32_t ww_xiaozhi_score_window(const ww_xiaozhi_state_t *st) {
+    int16_t base[1024];
+    wwx_extract_wrap(st, base);
+    return wwx_score_fastfood(base);
+}
+
+int ww_xiaozhi_push_frame(ww_xiaozhi_state_t *st, const int16_t pcm[320], int *out_evaluated) {
+    if (out_evaluated) *out_evaluated = 0;
+    wwx_push_audio_core(st->overlap, &st->prev_before_overlap, st->spec, &st->head, &st->filled, pcm);
+    st->hop_mod = (uint8_t)((st->hop_mod + 1u) % 5u);
+    if (st->filled < 64u || st->hop_mod != 0u) return 0;
+
+    if (out_evaluated) *out_evaluated = 1;
+    int32_t sc = ww_xiaozhi_score_window(st);
+    st->last_score = sc;
+    st->hist_scores[st->hist_idx] = sc;
+    st->hist_idx = (uint8_t)((st->hist_idx + 1u) % st->smooth_hops);
+    if (st->hist_filled < st->smooth_hops) st->hist_filled++;
+
+    int32_t sm = -1000000;
+    if (st->hist_filled >= st->smooth_hops) {
+        int64_t sum = 0;
+        for (uint8_t i = 0; i < st->smooth_hops; ++i) sum += (int64_t)st->hist_scores[i];
+        sm = (int32_t)sum;
+    }
+    st->last_smooth_score = sm;
+
+    if (st->cooldown_rem > 0u) {
+        st->cooldown_rem--;
+        return 0;
+    }
+
+    if (st->hist_filled >= st->smooth_hops && sm >= st->threshold) {
+        st->cooldown_rem = st->cooldown_hops;
+        return 1;
+    }
+    return 0;
+}

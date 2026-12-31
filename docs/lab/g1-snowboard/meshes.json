@@ -1,0 +1,243 @@
+{
+  "packed": "97e158a486ad1875e9bef4edf690f77467e17b85813c26d2174ea5d62bc1b0de",
+  "sha256": "aed193951282fa0e029af3aa00c886cc87eda8dcfe23da417f57fd6d047d0481",
+  "length": 27123056,
+  "meshes": {
+    "meshes/L_hand_base_link.STL": [
+      0,
+      1448084
+    ],
+    "meshes/Link11_L.STL": [
+      1448084,
+      46584
+    ],
+    "meshes/Link11_R.STL": [
+      1494668,
+      46884
+    ],
+    "meshes/Link12_L.STL": [
+      1541552,
+      917284
+    ],
+    "meshes/Link12_R.STL": [
+      2458836,
+      921984
+    ],
+    "meshes/Link13_L.STL": [
+      3380820,
+      488584
+    ],
+    "meshes/Link13_R.STL": [
+      3869404,
+      483284
+    ],
+    "meshes/Link14_L.STL": [
+      4352688,
+      155184
+    ],
+    "meshes/Link14_R.STL": [
+      4507872,
+      155584
+    ],
+    "meshes/Link15_L.STL": [
+      4663456,
+      407184
+    ],
+    "meshes/Link15_R.STL": [
+      5070640,
+      411884
+    ],
+    "meshes/Link16_L.STL": [
+      5482524,
+      329384
+    ],
+    "meshes/Link16_R.STL": [
+      5811908,
+      335484
+    ],
+    "meshes/Link17_L.STL": [
+      6147392,
+      407184
+    ],
+    "meshes/Link17_R.STL": [
+      6554576,
+      411884
+    ],
+    "meshes/Link18_L.STL": [
+      6966460,
+      182684
+    ],
+    "meshes/Link18_R.STL": [
+      7149144,
+      182984
+    ],
+    "meshes/Link19_L.STL": [
+      7332128,
+      407184
+    ],
+    "meshes/Link19_R.STL": [
+      7739312,
+      411884
+    ],
+    "meshes/Link20_L.STL": [
+      8151196,
+      329484
+    ],
+    "meshes/Link20_R.STL": [
+      8480680,
+      334784
+    ],
+    "meshes/Link21_L.STL": [
+      8815464,
+      407184
+    ],
+    "meshes/Link21_R.STL": [
+      9222648,
+      411884
+    ],
+    "meshes/Link22_L.STL": [
+      9634532,
+      413384
+    ],
+    "meshes/Link22_R.STL": [
+      10047916,
+      416484
+    ],
+    "meshes/R_hand_base_link.STL": [
+      10464400,
+      1472384
+    ],
+    "meshes/head_link.STL": [
+      11936784,
+      932784
+    ],
+    "meshes/left_ankle_pitch_link.STL": [
+      12869568,
+      71184
+    ],
+    "meshes/left_ankle_roll_link.STL": [
+      12940752,
+      653384
+    ],
+    "meshes/left_elbow_link.STL": [
+      13594136,
+      88784
+    ],
+    "meshes/left_hip_pitch_link.STL": [
+      13682920,
+      181684
+    ],
+    "meshes/left_hip_roll_link.STL": [
+      13864604,
+      192184
+    ],
+    "meshes/left_hip_yaw_link.STL": [
+      14056788,
+      296284
+    ],
+    "meshes/left_knee_link.STL": [
+      14353072,
+      854884
+    ],
+    "meshes/left_shoulder_pitch_link.STL": [
+      15207956,
+      176784
+    ],
+    "meshes/left_shoulder_roll_link.STL": [
+      15384740,
+      400284
+    ],
+    "meshes/left_shoulder_yaw_link.STL": [
+      15785024,
+      249184
+    ],
+    "meshes/left_wrist_pitch_link.STL": [
+      16034208,
+      85984
+    ],
+    "meshes/left_wrist_roll_link.STL": [
+      16120192,
+      356184
+    ],
+    "meshes/left_wrist_yaw_link.STL": [
+      16476376,
+      318684
+    ],
+    "meshes/logo_link.STL": [
+      16795060,
+      243384
+    ],
+    "meshes/pelvis.STL": [
+      17038444,
+      1060884
+    ],
+    "meshes/pelvis_contour_link.STL": [
+      18099328,
+      1805184
+    ],
+    "meshes/right_ankle_pitch_link.STL": [
+      19904512,
+      71184
+    ],
+    "meshes/right_ankle_roll_link.STL": [
+      19975696,
+      653784
+    ],
+    "meshes/right_elbow_link.STL": [
+      20629480,
+      88784
+    ],
+    "meshes/right_hip_pitch_link.STL": [
+      20718264,
+      181284
+    ],
+    "meshes/right_hip_roll_link.STL": [
+      20899548,
+      192684
+    ],
+    "meshes/right_hip_yaw_link.STL": [
+      21092232,
+      296284
+    ],
+    "meshes/right_knee_link.STL": [
+      21388516,
+      852284
+    ],
+    "meshes/right_shoulder_pitch_link.STL": [
+      22240800,
+      176784
+    ],
+    "meshes/right_shoulder_roll_link.STL": [
+      22417584,
+      401884
+    ],
+    "meshes/right_shoulder_yaw_link.STL": [
+      22819468,
+      249984
+    ],
+    "meshes/right_wrist_pitch_link.STL": [
+      23069452,
+      79584
+    ],
+    "meshes/right_wrist_roll_link.STL": [
+      23149036,
+      356084
+    ],
+    "meshes/right_wrist_yaw_link.STL": [
+      23505120,
+      341484
+    ],
+    "meshes/torso_link_rev_1_0.STL": [
+      23846604,
+      2570584
+    ],
+    "meshes/waist_roll_link_rev_1_0.STL": [
+      26417188,
+      85884
+    ],
+    "meshes/waist_yaw_link_rev_1_0.STL": [
+      26503072,
+      619984
+    ]
+  }
+}

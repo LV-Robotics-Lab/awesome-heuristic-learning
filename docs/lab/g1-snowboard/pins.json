@@ -1,0 +1,29 @@
+{
+  "repo": "kk-wjl/g1-snowboard",
+  "sha": "6eee3bf96bb6d6d53bae92a89a0b18e22588d968",
+  "files": {
+    "policy.py": "aafc637a74cf8f83168b79e46d326b3a3f52b69d84bc7b9ee679f136f749c7ac",
+    "controllers.py": "2eabe974d2a359072d6d377e8921e0f5ac1b084165fe0a6efd36cc2ee7e631cd",
+    "flip_params.json": "a2b28e2b553d2ae25dbedec95ca80c2cde9e82f2d8102c1e78dcd130991ee90b",
+    "benchmark.py": "e494a93c58fac78877243e5989c17f04e2bf88cf302cead2f9c386caf8b704c8",
+    "verify.py": "479cd3fffd8ad086e1c4318758bec51f13c58748d98aa68eb713968b919ceb9b",
+    "simulation.py": "ef471c7298dcdfd49af1d29f897c9d7fd5cc0e7e5ca58f7fac0977bd0e95f40e",
+    "scene.py": "4648edc43e51691119fafe71a9068b5276c030b03316433d4304070b38f1b388",
+    "protocols.py": "03743fb536a1300d12d4189513188a4b824f247a3e41f63a7f32e92d98757abd",
+    "friction_ood.py": "d030ff1ea5baaadb832654d3a52eea95f04ae357775bd3f60c226f332532f1f2",
+    "scene0.py": "16b5770fe8765b5423208244348d7af57b0e85fb76cf14f1b5412881d2ff1be4",
+    "baseline.py": "daee4c7d91bd48dd84b1197ca4bf76cf1120f23cc33f86a80167a72ce6c7e0e4",
+    "v0.py": "2cb13487f5457726dbfebb2490a361fa7ed9ae0505bbafab9ff0d10890d1658d",
+    "assets/g1.xml": "962185d11633c971daaaf89fc8aee29faef4f30cb072d4c2efd36c629c5152ef"
+  },
+  "adapters": {
+    "bridge.py": "67c8078b2b6ae89f5aa33a62eb033dfb9b593f07358e88349bf8fc9e0d33bbb8",
+    "observe.py": "b9667dfc5529bf6adba2d243f23dcf7422a0623a9d0530604aabfc6d5cb61cca",
+    "meshes.json": "2f7a68f782de5a42bccf136d4314aaac578abdb956ceed1d24ff7c6d097b3bae"
+  },
+  "expected": {
+    "expected/nominal.csv": "4f97ef12dd43e1ad24254b25271fc6e265ed771aa491587be83d58ae82bff8e4",
+    "assets/SHA256SUMS": "e0019315e42d56fd036f399c49683503a35f9a93de17d39b90a3a153ba0dd3cc",
+    "check_results.py": "5cd2d7adcd51b23c6a269813e3f945ef87cd91b253eacc0e0fc4a771cee68256"
+  }
+}

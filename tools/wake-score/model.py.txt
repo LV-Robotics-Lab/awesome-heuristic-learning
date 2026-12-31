@@ -1,0 +1,37 @@
+"""Pack a 4,680-byte quantized model into the standalone C inference engine."""
+
+from hashlib import sha256
+from pathlib import Path
+
+SOURCE = Path(__file__).resolve().parent / "nihaoxiaozhi"
+TEMPLATE = SOURCE / "ww_esp32c3_xiaozhi.c.in"
+
+
+def load_weights(path):
+    data = Path(path).read_bytes()
+    if len(data) != 4680 or not any(data[:4608]) or not any(data[4608:]):
+        raise ValueError("Expected 4,608 packed weight bytes followed by 72 group scales")
+    print(f"Model SHA256 {sha256(data).hexdigest()}")
+    return {"wwx_wq": data[:4608], "wwx_gs": data[4608:]}
+
+
+def c_array(name, values, columns, pattern):
+    rows = []
+    for start in range(0, len(values), columns):
+        row = values[start:start + columns]
+        rows.append("    " + ", ".join(pattern.format(value) for value in row))
+    return (f"static const uint8_t {name}[{len(values)}] = {{\n"
+            + ",\n".join(rows) + "\n};")
+
+
+def write_engine(folder, weights):
+    declarations = [
+        c_array("wwx_wq", weights["wwx_wq"], 24, "0x{:02X}u"),
+        c_array("wwx_gs", weights["wwx_gs"], 20, "{}"),
+    ]
+    template = TEMPLATE.read_text()
+    if template.count("@MODEL_ARRAYS@") != 1:
+        raise ValueError("Missing or duplicate model location")
+    source = folder / "ww_esp32c3_xiaozhi.c"
+    source.write_text(template.replace("@MODEL_ARRAYS@", "\n\n".join(declarations)))
+    return source

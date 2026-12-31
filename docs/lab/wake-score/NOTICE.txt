@@ -1,0 +1,55 @@
+Wake-word experiments • 唤醒词实验
+
+Marvin
+Micro 小熊猫 (@xxm459259), 30 December 2026.
+https://x.com/xxm459259/status/2138254157052043514
+f.py.txt preserves the 271 ASCII bytes of the posted numerical expression,
+without the surrounding post or media. Credit and rights remain with its
+author. No separate software license was stated for that post. expanded.py
+shows the expression as individual operations with explicit integer width.
+The 20-byte literal is part of the expression.
+
+Speech Commands
+Pete Warden, Speech Commands Data Set Test Files v0.02 (2018).
+https://arxiv.org/abs/1804.03209
+https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+See samples/README.md and samples/LICENSE. The 23 WAV files are unchanged.
+The original archive names and checksums are in samples/clips.json.
+The website uses a binary Marvin label derived from filenames. The supplied
+archive was prepared for twelve-way classification. This diagnostic and its
+computed score table are independent of the dataset authors.
+
+“你好小智” detector
+Copyright (c) 2026 cailurus. See c99/LICENSE (MIT).
+https://github.com/cailurus/ai-passport-xiaozhi-wake/tree/1652a1a55a836e4205616c2f5c8a1e3f4a3fb109
+The detector header and C template are unchanged. The browser build adds
+runtime coefficient storage, call counters, inspection points and suspension.
+The source and C verification harness are documented in tools/wake-score.
+No firmware, ESP SDK libraries, server component or detector model is bundled.
+Use the original model only in accordance with its author's terms.
+https://github.com/cailurus/ai-passport-xiaozhi-wake/blob/1652a1a55a836e4205616c2f5c8a1e3f4a3fb109/MODEL.md
+https://github.com/cailurus/ai-passport-xiaozhi-wake/blob/1652a1a55a836e4205616c2f5c8a1e3f4a3fb109/THIRD_PARTY.md
+
+Synthetic Mandarin speech
+The four WAVs in synthetic/ were synthesized locally for functional checks.
+They are novel inputs, not the author's evaluation audio. The fixed offline
+speech synthesizer does not run during detection. Two voice indices each
+speak “你好小智” (xz) and “你好小明” (xm). The generated signal was resampled
+from 8 to 16 kHz and normalized to a peak of 25,000 in PCM16.
+AISHELL-3, Beijing Shell Shell Technology Co., Ltd., Yao Shi, Hui Bu, Xin Xu,
+Shaoji Zhang and Ming Li, “AISHELL-3: A Multi-speaker Mandarin TTS Corpus
+and the Baselines” (2020).
+https://www.openslr.org/93/
+VITS model by jackyqs, ONNX conversion by csukuangfj.
+https://huggingface.co/jackyqs/vits-aishell3-175-chinese/tree/ad52550464979611a94b8b427fa81f0579f4ef5b
+https://huggingface.co/csukuangfj/vits-zh-aishell3/tree/ae95e353daa4b3fa413d5ec298532a1ae37300cc
+The source corpus and model cards specify Apache License 2.0.
+See synthetic/LICENSE. No TTS model or training recordings are distributed.
+
+英文录音来自 Pete Warden 的 Speech Commands v0.02 独立测试包。
+samples/clips.json 记录 23 条未改动录音的原始路径和校验值。网页将原来的
+十二类测试改为 Marvin 的二元排序实验。原帖的 271 字节函数单独署名，
+未标注独立软件许可。中文 C99 检测器采用 MIT 许可，参数需从原作者处获取。
+四条中文语音由网页之外的 AISHELL-3 VITS 模型合成，只用于功能测试。
