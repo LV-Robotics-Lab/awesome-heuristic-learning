@@ -60,7 +60,7 @@ async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const sensor=id==='jepa999'&&options?.fixture==='probe';
   const mod=await import('./'+(id==='zero-nn-g1'?'g1recover':id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v='+(id==='jepa-copula'?'solve1':'traffic1'));
-  mj=(id==='jepa-copula'&&options?.task==='shuffle')||id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
+  mj=id==='r1'||(id==='jepa-copula'&&options?.task==='shuffle')||id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;
   runner=new Runner(task);

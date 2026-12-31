@@ -13,6 +13,7 @@ window.labCases = {
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
   g1walk:['Unitree G1','宇树 G1','Unitree G1','816 B','physics'],
   'zero-nn-g1':['Unitree G1','宇树 G1','Unitree G1','29 DoF','physics'],
+  r1:['R1 dance','R1 舞蹈','Unitree R1','C++ · MPC','physics'],
   g1flip:['Unitree G1','宇树 G1','Unitree G1','29 DoF','physics'],
   agendex:['Mug grasp','灵巧抓杯','XHand · xArm7','A077','physics'],
   jepa2265:['PiPER','PiPER','Brian · RGB','2,265 B','physics'],

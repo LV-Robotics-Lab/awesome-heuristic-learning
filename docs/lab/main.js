@@ -1,3 +1,4 @@
+import {danceView} from './r1/controls.js';
 import {graspOptions,graspPicker,graspInspect,graspNote} from './agendex/controls.js';
 import {settings as hlOptions,controls as hlControls} from './hl3550/controls.js';
 import {settings as gaoOptions,controls as gaoControls} from './gaofive/controls.js';
@@ -28,9 +29,9 @@ import {settings as myOptions,controls as myControls} from './myjepa/controls.js
 import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
-import {handControls} from './wuji/controls.js?v=tracking1';
-import {attachChecks} from './checks.js?v=tracking1';
-import {g1Family} from './g1flip/controls.js?v=tracking1';
+import {handControls} from './wuji/controls.js?v=mimic1';
+import {attachChecks} from './checks.js?v=mimic1';
+import {g1Family} from './g1flip/controls.js?v=mimic1';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
@@ -194,6 +195,7 @@ const icons={
   fivedemos:'M4 3h16M12 3v6M7 9h10l3 5-3 3M7 9l-3 5 3 3M9 15h6v6H9Z',
   pen:'m4 16 12-12 4 4-12 12-5 1ZM13 7l4 4M3 9c0-4 4-6 8-6M21 15c0 4-4 6-8 6',
   rps:'M9 14 21 4M9 10l12 10M9 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  r1:'M12 5a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 12 5M3 5l4 4 5-1 4 2 5-4M12 8l-2 6 5 1 1 6M10 14l-4 1-4-3',
   g1walk:'M13 3a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0M5 13l3-5 5-1 2 4 4 2M13 7l-2 7 5 3 1 5M11 14l-3 5-5 1',
   ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18',
   langid:'M2 5h12M8 2v3M5 8q3 6 8 7M12 5Q11 13 3 17M12 21l5-12 5 12M14 17h6',
@@ -298,6 +300,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='dexcuber')for(const k of ['scramble','planner'])url.searchParams.delete(k);
     if(active==='wuji')for(const k of ['wuji','wujiSeed','wujiWide'])url.searchParams.delete(k);
     if(active==='five4564')for(const k of ['condition','seed'])url.searchParams.delete(k);
+    if(active==='r1')url.searchParams.delete('dance');
     if(active==='agendex')for(const p of ['seed','graspScene'])url.searchParams.delete(p);
     if(active==='tiny-return')for(const p of ['match','shot'])url.searchParams.delete(p);
     if(active==='drive')for(const k of ['track','traffic','scenario'])url.searchParams.delete(k);
@@ -397,8 +400,8 @@ function choose(id,scroll=false,restore=null){
   const sensor=id==='jepa999'&&search.get('fixture')==='probe';
   const menu=sensor?[sensorOptions,sensorControls]:tableMenus[tabletop?.dir];
   const loadStudy=id==='kori-load';
-  const family=g1Family(id,search,tr);
-  const options=id==='agendex'?graspOptions(search):family?.flip||family?.recover?family.options:loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
+  const family=id==='r1'?danceView(search,tr):g1Family(id,search,tr);
+  const options=id==='r1'?family.options:id==='agendex'?graspOptions(search):family?.flip||family?.recover?family.options:loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
   const posePolicy=id==='kori-five'&&options?.policy==='gerald';
   const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
   const source=window.catalog.entries.find(e=>e.id===entry);
@@ -423,7 +426,7 @@ function choose(id,scroll=false,restore=null){
     (loadStudy||id==='pen'?gripMenu(loadStudy?options.mass:grip,tr,svg):'')+(loadUI?.jump||'')+
     (id==='ball'?ballMenu(tr,svg):'')+
     (hand?.overlay||'')+
-    (id==='agendex'||family?.flip||family?.recover||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (id==='r1'||id==='agendex'||family?.flip||family?.recover||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (pool?.scene==='drone'?'<button class="grasp-jump">'+tr('Gate 2','查看 2 号门')+'</button>':'')+
     (pool?.scene==='kori-quad'?'<button class="grasp-jump">'+tr('Go to fault','跳到干扰')+'</button>':'')+
     (id==='agendex'?'<button class="grasp-jump">'+graspInspect(options.graspScene,tr)+'</button>':'')+
@@ -467,6 +470,7 @@ function choose(id,scroll=false,restore=null){
     wuji:hand?.note,
     dexcuber:hand?.note,
     'dex-keypoints':hand?.note,
+    r1:tr('Blue is the reference dance. The silver robot balances in MuJoCo with feedback from its joints and IMU. Orange rings mark foot contacts. Choose Inspect plan to pause after a solve.', '蓝色为参考舞步，银色机器人根据关节和惯性反馈在 MuJoCo 中维持平衡。橙圈标记足底接触。点“查看规划”可在一次求解后停下。'),
     g1walk:tr('W/S move forward and back. A/D turn. Hold Shift + W to sprint once steady. Arrow keys also work.', 'W/S 前进和后退，A/D 左右转。按住 Shift + W，走稳后加速。也可用方向键控制。'),
     ball:tr('A clock drives all 21 joints. The hand gets no feedback from the sphere.','只用时钟控制 21 个关节，不读取小球的状态。'),
     cifar100:tr('Try forest #1 and mountain #0. Green marks the test label. Parameters shows how any five-bit choice changes a class score.','试试第 1 张森林和第 0 张山景。绿色表示测试标签。打开“参数”可检查任意五位选择怎样改变类分数。'),
@@ -498,7 +502,7 @@ function choose(id,scroll=false,restore=null){
   const historyView=tracePanel(scroller,tr,line=>{
     if(playing){playing=false;drive?.clear();buttons()}
     selected=-1;lineFocus(line);
-  },{signal,activeCall:!!tabletop||!!family?.flip||!!family?.recover});
+  },{signal,activeCall:id==='r1'||!!tabletop||!!family?.flip||!!family?.recover});
   let fixedTick=null,selected=-1,explainCode;
   let task,runner,worker,stage,ready=false,clock=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,
       busy=false,finishing=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
@@ -570,7 +574,7 @@ function choose(id,scroll=false,restore=null){
   }
   buttons();
   const loading=document.createElement('div');loading.className='lab-loading';
-  loading.textContent=pool?.scene==='drone'?tr('Loading Python and flight dynamics…','载入 Python 和飞行动力学…'):sensor||id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||id==='cbwbt'||id==='kori-locomotion'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
+  loading.textContent=id==='r1'?tr('Loading the MPC controller and reference poses…','正在载入 MPC 控制器与参考姿态…'):pool?.scene==='drone'?tr('Loading Python and flight dynamics…','载入 Python 和飞行动力学…'):sensor||id==='jepa4868'?tr('Loading probe…','载入跟随测试…'):id==='agendex'||id==='cbwbt'||id==='kori-locomotion'||tabletop?.runtime==='python'?tr('Loading Python and MuJoCo…','载入 Python 和 MuJoCo…'):physics?tr('Loading MuJoCo…','载入 MuJoCo…'):tr('Loading data…','载入数据…');
   view.append(loading);text(q('.watch span'),tr('Initializing','初始化'));
   function error(e){
     if(!alive||hasError)return;
@@ -678,7 +682,7 @@ function choose(id,scroll=false,restore=null){
     if(mode!=='raw')explainCode(state,mode==='guide',selected,visit);
     text(q('.elapsed'),state.time);
     drive?.paint(state);
-    family?.paint(state);
+    family?.paint?.(state);
     const inspecting=mode==='trace'&&selected>=0&&(selected!==state.line||(visit&&visit!==state.trace.ops.at(-1)));
     const lineLabel=inspecting?tr('Scene at line ','画面停在第 '):tr('Line ','第 ');
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):lineLabel+(state.line+1)+tr('',' 行'));
@@ -780,8 +784,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='zero-nn-g1'?import('./g1recover/stage.js'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=solve1');
-      worker=new Worker(new URL('./worker.js?v=tracking1',import.meta.url),{type:'module'});
+      const studio=id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'?import('./g1recover/stage.js'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=solve1');
+      worker=new Worker(new URL('./worker.js?v=mimic1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -795,7 +799,7 @@ function choose(id,scroll=false,restore=null){
             // Some arms load visual meshes asynchronously. Keep the worker at
             // its initial pose until the stage can paint the first operation.
             if(stage.ready){
-              loading.textContent=pool?.scene==='drone'?tr('Loading aircraft…','载入无人机…'):tr('Loading robot meshes…','载入机械臂模型…');
+              loading.textContent=id==='r1'?tr('Loading the MPC controller and reference poses…','正在载入 MPC 控制器与参考姿态…'):pool?.scene==='drone'?tr('Loading aircraft…','载入无人机…'):tr('Loading robot meshes…','载入机械臂模型…');
               view.append(loading);
               try{await stage.ready}finally{loading.remove()}
               if(!alive)return;

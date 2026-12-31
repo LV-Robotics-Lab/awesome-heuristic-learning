@@ -354,7 +354,7 @@ function discussion(){
       ['locomotion-challenge',t('Real-robot locomotion challenge','真机运动控制挑战'),['Challenge','Simulation question'],false,
        t('Weng invites teams to develop a gait in simulation and test the frozen policy on hardware. The usual target is at least 90% success over ten or more independent trials. Report the first transfer and every change prompted by a real run.',
          '翁家翌邀请团队在仿真中开发步态，冻结策略后上真机。通常要求至少 10 次独立真机试验，成功率不低于 90%。需报告首次迁移成功率和根据真机反馈修改策略的次数。')],
-      ['r1',t('Motion tracking · Unitree R1','动作跟踪 · 宇树 R1'),['Challenge reply','Hardware trials'],false,
+      ['r1',t('Motion tracking · Unitree R1','动作跟踪 · 宇树 R1'),['Challenge reply','Hardware trials'],true,
        t('Jiahui Lei linked an earlier tracking experiment in a reply. The team completed 12 of 26 hardware attempts across four dances, with both attempts at dance 81 ending in a fall. This record does not establish a frozen gait’s first transfer rate.',
          'Jiahui Lei 在回复中给出此前的动作跟踪实验。四段舞蹈在真机共尝试 26 次，完成 12 次。第 81 号两次都摔倒了。这个汇总无法说明冻结步态首次迁移的成功率。')],
       ['codetrack','CodeTrack · Unitree G1',['X','Standing policy'],false,

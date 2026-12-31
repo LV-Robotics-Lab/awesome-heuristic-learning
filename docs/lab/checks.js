@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='r1')return row('Heuristic Mimic · C++ · MuJoCo 3.16.0',
+    t('Chrome finished dances 48, 50, 54 and 81 in 30,504 physics steps. Their mean joint errors of 4.1°, 3.2°, 3.5° and 3.6° match the published precision. On dance 54 Chrome recorded one more 50 Hz sample than our native run.',
+      'Chrome 共推进 30,504 个物理步，完成 48、50、54、81 号舞蹈。平均关节误差依次为 4.1°、3.2°、3.5°、3.6°，与作者公布的精度一致。第 54 号比本机原生程序多记了一个 50 Hz 样本。'),
+    t('The C++ controller runs in WebAssembly. The browser port uses virtual planner delays. R1 completed 12 of 26 physical trials in the authors’ report, including zero of two for dance 81.',
+      'C++ 控制器在 WebAssembly 中运行，浏览器仿真按原版数据设置规划延迟。作者报告真机完成 12/26 次，其中第 81 号两次都失败。'),
+    'r1/README.md','r1/results.json');
   if(id==='tiny-return')return row('Tiny Return · 864 B · MuJoCo 3.3.7',
     t('On all 610 shots, Chrome matched the published verdict and the native C++ and Python result. The robot returned 143 of 217 Pro shots and 250 of 393 Elite shots. Both plans, impact times and collision times were checked.',
       '610 球逐一核对，Chrome 的判定与作者记录、原生 C++ 和 Python 结果全部相符。职业组成功回球 143/217，精英组 250/393。另核对了两次规划、击球和碰撞时刻。'),
