@@ -1,4 +1,4 @@
-import {menu as myoMenu} from '../myo-hand/menu.js?v=body1';
+import {menu as myoMenu} from '../myo-hand/menu.js?v=armm2';
 import {menu as pairMenu} from '../baoding/menu.js';
 import {menu as cyberMenu} from '../cyberdex/menu.js';
 import {diceSource} from './dice-source.js';

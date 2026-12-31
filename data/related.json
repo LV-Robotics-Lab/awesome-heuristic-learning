@@ -1131,6 +1131,33 @@
     }
   },
   {
+    "id": "jie-index",
+    "category": "discovery",
+    "name": [
+      "Heuristic Learning Index",
+      "启发式学习成绩索引"
+    ],
+    "author": "Jie Wang",
+    "year": 2026,
+    "summary": [
+      "Compare published scores with baselines from the same experiment. Follow a row back to the task, test protocol and original post.",
+      "在同一实验里对照启发式程序和基线成绩，逐条追溯任务、评测方法和原帖。"
+    ],
+    "links": {
+      "Index": "https://everloom-129.github.io/heuristic-learning-index/",
+      "Code": "https://github.com/Everloom-129/heuristic-learning-index/tree/3317d75f06ec181b713b10e822adcf30b2162308",
+      "Results": "https://github.com/Everloom-129/heuristic-learning-index/blob/3317d75f06ec181b713b10e822adcf30b2162308/data/results.json",
+      "X": "https://x.com/JieWang_ZJUI/status/2138624705804525796"
+    },
+    "scope": {
+      "kind": "reference",
+      "why": [
+        "This independent index collects source-reported scores. Its tables distinguish the input and test rules for each comparison.",
+        "独立索引，汇集各来源报告的成绩，并列明比较时的输入与评测条件。"
+      ]
+    }
+  },
+  {
     "id": "hl-acp",
     "category": "control",
     "name": [

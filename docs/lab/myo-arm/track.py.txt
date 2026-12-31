@@ -1,0 +1,167 @@
+"""Track moving fingertip targets with a 50-muscle MyoSuite arm."""
+
+import argparse
+import csv
+from multiprocessing import get_context
+from pathlib import Path
+
+import gymnasium as gym
+import numpy as np
+
+from .arm import CENTER, DT, WARMUP, Arm
+from .motor import Correct, commands, feedforward, practice, summary, validate
+from .paths import demos, samples
+
+MODES = ("direct", "feedback", "rehearsed")
+
+
+def run_gym(env, ref, z, mode, noise=0.0, seed=0):
+    """Score a fresh physical rollout. Only the target marker moves externally."""
+    env.reset(seed=0)
+    e = env.unwrapped
+    m, d = e.model, e.data
+    sid = e.tip_sids[0]
+    n = len(WARMUP)
+
+    def state():
+        return d.qpos.copy(), d.act.copy(), d.site_xpos[sid].copy()
+
+    seq = [state()]
+    targets = np.vstack([np.repeat(CENTER[None], n, axis=0), ref])
+    control = Correct(ref) if mode == "feedback" else None
+    actions = np.vstack([WARMUP, commands(z)])
+    shake = np.random.default_rng(seed).normal(0, noise, (len(z), 50)) if noise else None
+    for i in range(len(actions)):
+        if i >= n:
+            t = i - n
+            if control is not None:
+                actions[i] = commands(control(t, seq[-1][2], z))
+            if noise:
+                actions[i] = np.clip(actions[i] + shake[t], -1.0, 1.0)
+        m.site_pos[e.target_sids[0]] = targets[i + 1]
+        obs, _, term, trunc, _info = env.step(actions[i])
+        if (
+            term
+            or (trunc and i + 1 < len(actions))
+            or d.warning.number.any()
+            or not np.isfinite(obs).all()
+        ):
+            raise RuntimeError(f"Invalid rollout at step {i}")
+        seq.append(state())
+    qpos, activation, tip = map(np.asarray, zip(*seq))
+    return {
+        "qpos": qpos,
+        "act": activation,
+        "tip": tip,
+        "ref": targets,
+        "dt": DT,
+        "start": n,
+        "action": actions,
+    }
+
+
+def start_worker():
+    global arm, env
+    arm = None
+    env = gym.make("myoArmReachFixed-v0", max_episode_steps=2000)
+
+
+def task(job):
+    global arm
+    (name, j), ref, modes, folder, noise = job
+    ref = validate(ref)
+    if "rehearsed" in modes and arm is None:
+        arm = Arm()
+    rows = []
+    for mode in modes:
+        z = practice(arm, ref)[0] if mode == "rehearsed" else feedforward(ref)
+        for sigma in [0.0, noise] if noise else [0.0]:
+            data = run_gym(env, ref, z, mode, sigma, seed=91000 + j)
+            stats = summary(data["tip"][len(WARMUP) :], ref)
+            mean, rmse, p95, peak, frac = stats
+            row = {
+                "shape": name,
+                "index": j,
+                "mode": mode,
+                "noise": sigma,
+                "steps": len(z),
+                "mean_mm": mean,
+                "rmse_mm": rmse,
+                "p95_mm": p95,
+                "peak_mm": peak,
+                "percent_inside": frac,
+                "success": int(peak < 12.5),
+            }
+            rows.append(row)
+            if folder and not sigma:
+                np.savez_compressed(folder / f"{name}_{mode}.npz", **data)
+    return rows
+
+
+def report(rows):
+    for name in [*sorted({r["shape"] for r in rows}), "all"]:
+        for mode in MODES:
+            for sigma in sorted({r["noise"] for r in rows}):
+                group = [
+                    r
+                    for r in rows
+                    if r["mode"] == mode
+                    and (name == "all" or r["shape"] == name)
+                    and r["noise"] == sigma
+                ]
+                if not group:
+                    continue
+                n = len(group)
+
+                def avg(key, group=group):
+                    return np.mean([r[key] for r in group])
+
+                print(
+                    f"{name:7} {mode:10} noise {sigma:4g}  mean {avg('mean_mm'):5.2f} mm"
+                    f"   mean peak {avg('peak_mm'):5.2f} mm   on target {avg('percent_inside'):6.2f}%"
+                    f"   whole path {sum(r['success'] for r in group)}/{n}",
+                    flush=True,
+                )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=Path("rollouts"))
+    parser.add_argument(
+        "--count", type=int, default=0, help="Random trials per shape. Zero runs the three demos."
+    )
+    parser.add_argument("--mode", choices=[*MODES, "all"], default="all")
+    parser.add_argument("--seed", type=int, default=963421)
+    parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--noise", type=float, default=0.0)
+    opt = parser.parse_args()
+    if opt.count < 0 or opt.jobs < 1 or opt.seed < 0 or not np.isfinite(opt.noise) or opt.noise < 0:
+        parser.error("Check count, jobs and noise.")
+    opt.out.mkdir(exist_ok=True, parents=True)
+    cases = (
+        list(samples(opt.seed, opt.count))
+        if opt.count
+        else [((k, i), r) for i, (k, r) in enumerate(demos().items())]
+    )
+    modes = MODES if opt.mode == "all" else [opt.mode]
+    jobs = [(key, ref, modes, None if opt.count else opt.out, opt.noise) for key, ref in cases]
+    if opt.jobs == 1:
+        start_worker()
+        try:
+            rows = [r for job in jobs for r in task(job)]
+        finally:
+            env.close()
+            if arm is not None:
+                arm.close()
+    else:
+        with get_context("spawn").Pool(min(opt.jobs, len(jobs)), initializer=start_worker) as pool:
+            rows = [r for group in pool.imap(task, jobs) for r in group]
+    with (opt.out / "metrics.csv").open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    report(rows)
+
+
+if __name__ == "__main__":
+    main()

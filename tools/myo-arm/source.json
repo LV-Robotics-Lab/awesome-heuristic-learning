@@ -1,0 +1,25 @@
+{
+  "repo": "Siyuan-Liu99/heuristic_muscle_control",
+  "commit": "7c8f7c55e55b8bbab479c88e44971f556128e394",
+  "files": {
+    "LICENSE": "a89f89cf240f30ad6773d78e6e2ffcc1f92ff06b7a52a3c9f56df558dc34a474",
+    "results/tracking/benchmark.csv": "52c75ea5e9f77f8e7d05276aa3f74762c97cd32a0b41d797e23d5edf861eb69b",
+    "results/tracking/demos.csv": "981b6c36c694b9b3e55dba734a2a24bb99c82eeefcc599c81f799f8c5bac03c2",
+    "myo_reach_hl/__init__.py": "447adb29ea154f8a9154e8213af14c9998f25d332ce6d91f2a94d7f82a08d918",
+    "myo_reach_hl/plan.py": "23fe78b70283fdf428b520ec2e6f78ca5cfd78a4d84482a575ebe12213009b7a",
+    "myo_reach_hl/feedback.py": "f3644b7e29d07080caf3f091406a71dff9d89bcda0c094c52a440f546f5669ec",
+    "myo_reach_hl/tasks.py": "833e141827573939bc639af6ef3f03b3ea5441ef115bfb323680f971c68e1528",
+    "myo_reach_hl/arm_fixed.py": "c7c4a4cd26d8c01af1d8b6891cf880adeabaedf1743c8942e3dc848d4c3982a8",
+    "myo_reach_hl/tracking/__init__.py": "821a5dea328f786b2327bdd87e6162069e705e1bf2d91eec71bda1a22ec916a9",
+    "myo_reach_hl/tracking/arm.py": "cb1465a19036c89e89891511572ff398ec09ad98c0d7f1e015daab76ae1637f3",
+    "myo_reach_hl/tracking/motor.py": "5acddb6ad98b9370441038a01d55142b1a34164115de527483c314eb1b82e198",
+    "myo_reach_hl/tracking/paths.py": "00703715de5b4d2d80172dde2711081cfc0a2f03bfcca03e70b96a9000d9d5cc",
+    "myo_reach_hl/tracking/track.py": "9bc9a9f2028ef73cefef8602689ecbd56d4d8e849c356b4a3898d93e3bfc7fdc",
+    "myo_reach_hl/tracking/gain.npy": "6f73058aa1a51ad57aa68c111354f384a5fd486cd25a77ef64b15145703fa549"
+  },
+  "model": {
+    "url": "https://files.pythonhosted.org/packages/2a/d9/72d517418d31fd217dd61e54570a6120b9f20bc046c4dccd586b747abd92/myo_sim-0.3.0-py3-none-any.whl",
+    "bytes": 15816267,
+    "sha": "5838fbf1926c5bae7784934cd3c8609e5d6b65f2e688a9fb01a1573927372bc8"
+  }
+}

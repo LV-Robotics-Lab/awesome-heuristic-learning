@@ -1,0 +1,41 @@
+Heuristic Muscle Control
+Copyright (c) 2026 Siyuan Liu. MIT, see LICENSE-Liu.txt.
+https://github.com/Siyuan-Liu99/heuristic_muscle_control/tree/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl
+The .py.txt files and gain.npy are unchanged. bridge.py instruments selected
+calls in memory and dispatches physics calls to MuJoCo in WebAssembly.
+
+MyoSuite 3.2.0
+Copyright (c) MyoSuite Authors. Apache 2.0, see LICENSE-Apache.txt.
+https://pypi.org/project/myosuite/3.2.0/
+https://github.com/MyoHub/myosuite
+model.py adapts core/model_recipes.py and the myoArmReachFixed-v0 recipe.
+settings.json records the retained elements of that model. The bridge uses
+the terms/base_action.py sigmoid.
+
+myo-sim 0.3.0
+https://pypi.org/project/myo-sim/0.3.0/
+https://github.com/MyoHub/myo_sim
+Model data loads from the official wheel on demand. Apache 2.0, see
+LICENSE-Apache.txt. model.py adapts the composition in build/compose.py.
+MyoArm and MyoHeadSimple copyright 2025 Vikash Kumar and Vittorio Caggiano.
+MyoSuite Scene copyright 2022 Vikash Kumar.
+MyoTorso copyright 2024 Rohan Walia, Morgane Billot, Kevin Garzon-Aguirre,
+Swathika Subramanian, Huiyi Wang, Mohamed Irfan Refai, Guillaume Durandau,
+Vikash Kumar and Vittorio Caggiano.
+The wheel credits modifications by the MuscleMimic Team (2025–2026).
+
+MyoArm derives from the MoBL upper extremity dynamic model and MyoHand.
+See myo_sim/models/arm/README.md and README_hand.md in the wheel.
+https://simtk.org/projects/upexdyn/
+https://simtk.org/projects/hand_muscle
+Holzbaur et al. (2005), https://doi.org/10.1007/s10439-005-3320-7
+OpenSim https://opensim.stanford.edu/
+The gallery draws the skeletal meshes and computed muscle paths with
+custom materials, lights, widths and goal markers. Refer to the underlying
+models' terms before reuse, especially outside non-commercial research.
+
+Shared runtime notices
+MuJoCo 3.11.0 from @mujoco/mujoco, Apache 2.0.
+See ../vendor/mj311full/README.md, LICENSE.txt and LICENSES_THIRD_PARTY.md.
+Three.js, MIT. See ../vendor/three-LICENSE.txt.
+Pyodide and NumPy use the gallery's shared runtime.

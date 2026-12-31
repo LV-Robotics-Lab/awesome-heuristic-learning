@@ -62,6 +62,38 @@
     }
   },
   {
+    "id": "pen-eason",
+    "category": "control",
+    "name": [
+      "Dex5s · Replanning the catch",
+      "Dex5s · 接笔后的滚动规划"
+    ],
+    "author": "Eason1201",
+    "year": 2026,
+    "summary": [
+      "A repeating grasp lets the pen slip. Every 0.54 s, this controller tries 18 two-cycle motions from the current simulation state and executes the first cycle of its pick.",
+      "重复同一套动作时笔会滑落。控制器每 0.54 秒从当前仿真状态试跑 18 组动作，各预测两个周期，只执行优选动作的第一周期。"
+    ],
+    "links": {
+      "Code": "https://github.com/Eason1201/heuristic-learning/tree/59cc22d934c52df60714bfa1db133eea01adaf20",
+      "Controller": "https://github.com/Eason1201/heuristic-learning/blob/59cc22d934c52df60714bfa1db133eea01adaf20/control.py",
+      "Search": "https://github.com/Eason1201/heuristic-learning/blob/59cc22d934c52df60714bfa1db133eea01adaf20/evolve.py",
+      "Trials": "https://github.com/Eason1201/heuristic-learning/blob/59cc22d934c52df60714bfa1db133eea01adaf20/HL100/trials100.csv"
+    },
+    "detail": [
+      "The goal is sustained conical rotation over 60 s. In the author’s 100-drop test, 48 of 67 draws from ±15° of yaw passed, as did 6 of 33 draws from ±90°. The two sampling ranges overlap.",
+      "任务要求持续做 60 秒圆锥形绕转。作者测试 100 次落笔，偏航从 ±15° 采样时通过 48/67，从 ±90° 采样时通过 6/33。两组采样范围有重叠。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Eason1201/heuristic-learning/blob/59cc22d934c52df60714bfa1db133eea01adaf20/README.md",
+      "why": [
+        "An early score missed cases where the tip touched the ground. The revised score checks both ends, and the controller replans to counter slip.",
+        "初版只看笔心，漏判了笔尖触地。作者把两端高度纳入判据，加入滚动规划应对滑落。"
+      ]
+    }
+  },
+  {
     "id": "settle355",
     "category": "control",
     "name": [
@@ -334,8 +366,8 @@
     "author": "Siyuan Liu",
     "year": 2026,
     "summary": [
-      "Move five fingertips with 39 muscles or try to stay upright while reaching with a 354-muscle body. Compare a rehearsed reach with one corrected by feedback.",
-      "用 39 块肌肉移动五个指尖，也可以在 354 块肌肉的站立模型上伸手，比较预演动作与反馈修正。"
+      "Compare practice and feedback. Move five fingertips, trace a figure eight with 50 arm muscles, or reach while balancing a 354-muscle body.",
+      "比较预演和实时反馈。控制五根手指，用 50 块手臂肌肉画八字，或调动 354 块肌肉站稳伸手。"
     ],
     "links": {
       "Code": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/tree/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl",
@@ -345,11 +377,14 @@
       "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/myo-hand",
       "Full body": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl/whole_body.py",
       "Standing test": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?myoTask=body&myoSeed=15970075#myo-reach",
-      "Body trials": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/myo-body"
+      "Body trials": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/myo-body",
+      "Figure eight": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?myoTask=arm&myoPath=eight&myoSample=24&myoPolicy=rehearsed&myoNoise=1#myo-reach",
+      "Arm trials": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/myo-arm",
+      "Arm protocol": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/results/tracking/README.md"
     },
     "detail": [
-      "On 256 random starts, Python and Chrome passed the same 252 on the combined error test. Only 56 kept every fingertip within 20 mm for the last 15 steps. For a separate standing reach with 354 muscles, the authors report 251/256 without correction and 254/256 with feedback.",
-      "256 组随机目标中，Python 和 Chrome 在同样的 252 组通过了合并误差判据。若要求末 15 步每个指尖都在 20 毫米内，只有 56 组通过。另一个 354 块肌肉的站立伸手任务，作者报告无纠偏通过 251/256 组，加入反馈后通过 254/256 组。"
+      "The hand passed the combined error test on 252 of 256 starts. Only 56 kept all fingertips within 20 mm for the last 15 steps. On 96 arm paths, nine rehearsals beat feedback 79 to 78. With noisy commands, feedback won 77 to 71. In the standing task, feedback raised the count from 251 to 254 out of 256.",
+      "手部综合误差通过 252/256，最后 15 步五指都在 20 毫米内的只有 56 局。手臂跟踪 96 条路径，预演九轮后开环通过 79 条，反馈通过 78 条。给动作加噪后，反馈通过 77 条，预演降至 71 条。站立伸手时，反馈把通过数从 251/256 提高到 254/256。"
     ],
     "scope": {
       "kind": "named",
@@ -720,11 +755,13 @@
       "Results": "https://github.com/Chorispora/go2-three-hits/blob/d42639ec3598a6a9fe2bf3f7b8f17d4dc64c63f9/results/frozen/final.csv",
       "X": "https://x.com/Chorispto/status/2138547121871781892",
       "Code post": "https://x.com/Chorispto/status/2138547396015796728",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go2-hits"
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go2-hits",
+      "Tilt limit": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?walk=hits&test=stock&seed=90031399#go2",
+      "Missed gate": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?walk=hits&test=stress&seed=90031174#go2"
     },
     "detail": [
-      "A 500 Hz controller reads the IMU, joints and foot loads and sends 12 torques. We reran all 500 seeds in four MuJoCo settings and matched every recorded field. One trial exceeded 55° of tilt and another finished 32.9 cm off center. The other 1,998 passed. Hardware performance remains untested.",
-      "500 Hz 控制器读取惯性、关节和足底载荷，输出 12 路力矩。我们在四种 MuJoCo 条件下各复跑 500 个种子，逐项核对原始结果。一局倾斜超过 55°，另一局过线偏离中线 32.9 厘米，其余 1,998 局通过。尚无真机测试。"
+      "Every 2 ms, the controller turns 38 sensor values into 12 torques. Chrome and native MuJoCo agreed on all 2,000 outcomes, with 1,998 passes. One run exceeded 55° of tilt. Another finished 32.9 cm off center. These are simulation results.",
+      "每 2 毫秒，控制器将 38 个传感器读数转换成 12 路力矩。Chrome 与原生 MuJoCo 对 2,000 局逐局判定一致，1,998 局通过。一局倾斜超过 55°，另一局冲线时偏出中线 32.9 厘米。以上为仿真结果。"
     ],
     "scope": {
       "kind": "named",
@@ -1032,7 +1069,8 @@
       "Policy": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-HumanoidDojo/policy.py",
       "Data": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-HumanoidDojo/NOTICE",
       "X": "https://x.com/Cr8Br0ze_MZC/status/2138501572082475378",
-      "Results": "https://x.com/Cr8Br0ze_MZC/status/2138501574402158909"
+      "Results": "https://x.com/Cr8Br0ze_MZC/status/2138501574402158909",
+      "Follow-up": "https://x.com/Cr8Br0ze_MZC/status/2138622204443295825"
     },
     "detail": [
       "Meng reports 36.75% success across 40 HumanoidDojo tasks. The program estimates geometry from RGB and chooses foot placements and wrist targets. Reproducing the score requires the benchmark scenes, the camera renderer and its scorer.",
@@ -1242,7 +1280,7 @@
       "MNIST classification",
       "MNIST 手写数字识别"
     ],
-    "author": "Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai · MancerAI",
+    "author": "Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai · MancerAI · AjanRaj · Yen-Jen Wang",
     "year": 2026,
     "summary": [
       "Draw a digit and watch ten programs turn strokes into scores. One sends its first guesses back through the same weights.",
@@ -1269,7 +1307,10 @@
       "Translation test": "https://x.com/loveCDaily/status/2138231120831426906",
       "Go port": "https://x.com/mattn_jp/status/2137407743426441687",
       "Go source": "https://github.com/mattn/go-neo-mnist/blob/154eb1c916245a8e0a318bb55915dea3e3f0e8dd/classify.go",
-      "Table check": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/neo"
+      "Table check": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/neo",
+      "143 B · PyLab": "https://x.com/ajanraj25/status/2137349217542668606",
+      "87 B · Jelly": "https://x.com/wangyenjen/status/2137519864122359994",
+      "89 & 128 B · post": "https://x.com/SolsticeEm73365/status/2137418730401599770"
     },
     "cover": "digits",
     "size": "78–154 B",
@@ -1302,6 +1343,39 @@
         "MancerAI 记录了如何在训练集上拟合、筛选二值权重。其他作者公开的搜索细节各不相同。"
       ]
     }
+  },
+  {
+    "id": "hog979",
+    "category": "recognition",
+    "name": [
+      "MNIST · 979-byte gradient histograms",
+      "MNIST · 979 字节方向梯度直方图"
+    ],
+    "author": "Jiufeng Li",
+    "year": 2026,
+    "summary": [
+      "The program straightens a digit, counts stroke directions in local windows and uses 2,880 ternary weights to pick a label.",
+      "先矫正数字的倾斜，在局部窗口统计笔画方向，再用 2,880 个三值权重选出标签。"
+    ],
+    "links": {
+      "Code": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/tree/e09413711f227d591508bc6e7f9ba263451959e7",
+      "Classifier": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/blob/e09413711f227d591508bc6e7f9ba263451959e7/models/mnist980_hog.py",
+      "Training": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/blob/e09413711f227d591508bc6e7f9ba263451959e7/mnist/train/hog.py",
+      "Feature demo": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/blob/e09413711f227d591508bc6e7f9ba263451959e7/demos/hog.html"
+    },
+    "detail": [
+      "The 979 bytes include code and packed weights. The author reports 9,870 correct predictions on 10,000 test digits. Training fits a reweighted ridge regression, then tries −1, 0 and 1 one coefficient at a time. The image gradients describe edges.",
+      "979 字节包括程序和打包权重。作者报告测试集 10,000 张中答对 9,870 张。训练先做重加权岭回归，再逐个系数尝试 −1、0 和 1。图像梯度描述笔画边缘。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/blob/e09413711f227d591508bc6e7f9ba263451959e7/mnist/train/hog.py",
+      "why": [
+        "A fixed feature extractor feeds a fitted classifier. The search changes individual quantized coefficients using the training objective.",
+        "特征提取方式固定，分类器按训练目标逐个搜索量化系数。"
+      ]
+    },
+    "size": "979 B"
   },
   {
     "id": "strokesum",
@@ -1406,6 +1480,74 @@
       ]
     },
     "size": "650 B"
+  },
+  {
+    "id": "inkmatch",
+    "category": "recognition",
+    "name": [
+      "InkMatch · One-shot character recognition",
+      "InkMatch · 单样本字符识别"
+    ],
+    "author": "ArtificialZeng",
+    "year": 2026,
+    "summary": [
+      "Given one reference drawing for each of 20 characters, the matcher estimates how the strokes would have to move to fit a new drawing.",
+      "每个字符只给一张参考图。程序估计笔画怎样移动才能与新图吻合，再从 20 个候选中选出一个。"
+    ],
+    "links": {
+      "Code": "https://github.com/ArtificialZeng/InkMatch/tree/48df330dd15231bd13db6aa68def0452f4336627",
+      "Full": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/match.cpp",
+      "Lite": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/ink_lite.py",
+      "Pocket": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/pocket.py",
+      "Original 400": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/evidence/pocket/official.csv",
+      "Fresh 1,880": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/evidence/pocket/fresh.csv",
+      "Fashion-MNIST": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/fashion/README.md"
+    },
+    "detail": [
+      "Pocket stores 16 four-bit coefficients in eight bytes. Its code and gallery are extra. It reached 97.25% on the 400 queries revisited during development and 88.30% on 1,880 fresh ones. Full scored 88.99% on the fresh draws. The separate clothing study uses a reflection-invariant kernel.",
+      "Pocket 将 16 个四位系数放进 8 字节，另需代码和参考图。开发时看过的 400 道题准确率 97.25%，1,880 道新题为 88.30%，完整版在新题上为 88.99%。另有使用镜像不变核的服装分类实验。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/pocket-plan.md",
+      "why": [
+        "The project compares geometric matching rules and selects the compact coefficients on background characters. Its fresh split tests that choice on new drawings.",
+        "作者比较几何匹配规则，用背景字符筛选压缩系数，再以新笔迹检验选择。"
+      ]
+    }
+  },
+  {
+    "id": "tiny-landmarks",
+    "category": "recognition",
+    "name": [
+      "Tiny Face Landmarks",
+      "小型人脸关键点定位"
+    ],
+    "author": "Xiaoben Li",
+    "year": 2026,
+    "summary": [
+      "Start with an average face inside a supplied box. At 68 landmarks, read edges in eight directions and update the point positions.",
+      "从给定人脸框内的平均脸形出发，在 68 个点读取八方向边缘强度，逐轮修正位置。"
+    ],
+    "links": {
+      "Code": "https://github.com/XiaobenLi00/tiny-face-landmarks/tree/65646595bcce54d801532fe98918b4a1448197a8",
+      "Readable": "https://github.com/XiaobenLi00/tiny-face-landmarks/blob/65646595bcce54d801532fe98918b4a1448197a8/face4k_readable.py",
+      "4 KB": "https://github.com/XiaobenLi00/tiny-face-landmarks/blob/65646595bcce54d801532fe98918b4a1448197a8/face4k.py",
+      "16 KB": "https://github.com/XiaobenLi00/tiny-face-landmarks/blob/65646595bcce54d801532fe98918b4a1448197a8/face16k.py",
+      "Browser source": "https://github.com/XiaobenLi00/tiny-face-landmarks/blob/65646595bcce54d801532fe98918b4a1448197a8/demo.html"
+    },
+    "detail": [
+      "On the 689-image 300-W test, the author reports mean point error of 7.26% of pupil distance at 4,070 bytes and 6.36% at 15,076. The face box is an input. The project specifies research use for the fitted weights.",
+      "在 300-W 的 689 张测试图上，作者报告 4,070 字节版的平均误差为瞳距的 7.26%，15,076 字节版为 6.36%。人脸框是必需输入，项目说明拟合权重限研究用途。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/XiaobenLi00/tiny-face-landmarks/blob/65646595bcce54d801532fe98918b4a1448197a8/README.md",
+      "why": [
+        "The update rule uses a least-squares fit. The author exploits reflection symmetry and rounds coefficients individually to reduce storage.",
+        "更新规则来自最小二乘拟合，作者利用左右对称性和逐系数量化减少存储。"
+      ]
+    }
   },
   {
     "id": "classic",
@@ -1746,6 +1888,38 @@
     }
   },
   {
+    "id": "dou-rules",
+    "category": "games",
+    "name": [
+      "Dou Dizhu · Inference from cards played",
+      "斗地主 · 从出牌推断暗牌"
+    ],
+    "author": "William Jin",
+    "year": 2026,
+    "summary": [
+      "Which unseen deals explain the last few plays? A Rust search weighs those deals before scoring moves. Each test deal is played twice with the sides swapped.",
+      "哪些暗牌分布能解释刚才的出牌？Rust 搜索程序对可能的牌局加权，再给出牌打分。每副测试牌交换阵营打两次。"
+    ],
+    "links": {
+      "Code": "https://github.com/williamjinq/doudizhu-without-nets/tree/b591a2af56e28b1b58ac5699448bd569fc339bfb",
+      "Moves": "https://github.com/williamjinq/doudizhu-without-nets/blob/b591a2af56e28b1b58ac5699448bd569fc339bfb/bot/src/policy.rs",
+      "Search": "https://github.com/williamjinq/doudizhu-without-nets/blob/b591a2af56e28b1b58ac5699448bd569fc339bfb/bot/src/search.rs",
+      "Bonuses": "https://github.com/williamjinq/doudizhu-without-nets/blob/b591a2af56e28b1b58ac5699448bd569fc339bfb/bot/predict.json"
+    },
+    "detail": [
+      "The final program won 55.7% of 10,000 games against DouZero-ADP, its development opponent, and 47.7% of 1,000 against HyperDou-Net. Roles are given. About 2,200 adjustments came from 2,680 self-play games.",
+      "最终程序在 10,000 局中对开发期对手 DouZero-ADP 胜率 55.7%，另对 HyperDou-Net 打了 1,000 局，胜率 47.7%。身份预先指定，约 2,200 个加减分项来自 2,680 局自博弈。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/williamjinq/doudizhu-without-nets/blob/b591a2af56e28b1b58ac5699448bd569fc339bfb/README.md",
+      "why": [
+        "The agent revised the search after seeing that more wins could still leave points flat. The repository also records a discarded change that hurt win rate.",
+        "智能体发现胜率上升而净得分持平，随后修改搜索策略。仓库也记录了使胜率下降而被弃用的改动。"
+      ]
+    }
+  },
+  {
     "id": "breakout",
     "category": "games",
     "name": [
@@ -2050,6 +2224,38 @@
       "why": [
         "Agents revised the feature extraction and classification pipeline after evaluations. A fixed version then fits and uses numerical parameters. Its reported accuracy depends on that training.",
         "智能体依据评测改进特征提取和分类流程。定下来的程序仍需拟合和使用参数，报告的准确率包含这个训练步骤。"
+      ]
+    }
+  },
+  {
+    "id": "yan-imagenet",
+    "category": "recognition",
+    "name": [
+      "ImageNet · Combining several classifiers",
+      "ImageNet · 多分类器融合"
+    ],
+    "author": "Shenton Yan",
+    "year": 2026,
+    "summary": [
+      "How much does combining several statistical classifiers add to Weng’s 6.3 model? A fixed rank rule scored 68.046% top one on 50,000 validation images.",
+      "在翁家翌 6.3 版基础上融合多个统计分类器，能提高多少？固定排名规则在 50,000 张验证图上首选准确率为 68.046%。"
+    ],
+    "links": {
+      "Code": "https://github.com/shentonyan/heuristic-learning-imagenet/tree/28f47124797c680a9e138b79ab47244974a40ccc",
+      "Reproduction": "https://github.com/shentonyan/heuristic-learning-imagenet/blob/28f47124797c680a9e138b79ab47244974a40ccc/REPRODUCE.md",
+      "Method": "https://github.com/shentonyan/heuristic-learning-imagenet/tree/28f47124797c680a9e138b79ab47244974a40ccc/imagenet/extension",
+      "Runner": "https://github.com/shentonyan/heuristic-learning-imagenet/blob/28f47124797c680a9e138b79ab47244974a40ccc/imagenet/run.py"
+    },
+    "detail": [
+      "Yan reports 65.984% for the local replication and 68.246% for exploratory fusion. The extension allows more storage, multiple models and caching. It used 2,000 ImageNetV2 images for development and held back 8,000 for evaluation.",
+      "作者复跑原版得到 65.984%，探索性融合得到 68.246%。扩展版允许更多存储、多模型和缓存。ImageNetV2 中有 2,000 张用于开发，8,000 张留作评测。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/shentonyan/heuristic-learning-imagenet/blob/28f47124797c680a9e138b79ab47244974a40ccc/README.md",
+      "why": [
+        "Yan extends an existing classifier with a separate development set. The reproduction notes identify the imported statistical parameters and relaxed rules.",
+        "作者用独立开发集扩展已有分类器，复现说明列出沿用的统计参数和放宽的规则。"
       ]
     }
   },
@@ -3562,6 +3768,37 @@
     "topic": "solved-jepa"
   },
   {
+    "id": "jepa4993",
+    "category": "control",
+    "name": [
+      "Five tasks from RGB · 4,993 B packed",
+      "纯 RGB 五任务 · 打包 4,993 字节"
+    ],
+    "author": "@lysBenLiu",
+    "year": 2026,
+    "summary": [
+      "The author reports 7,000 passes in 7,000 simulated trials across five tasks, including disturbances and 1,000 fresh seeds. Only the post and video are available.",
+      "作者报告五项仿真任务合计通过 7,000/7,000，包含扰动和 1,000 个新种子。目前公开材料只有原帖和视频。"
+    ],
+    "links": {
+      "X": "https://x.com/lysBenLiu/status/2138623051461972416",
+      "Challenge criteria": "https://x.com/Trinkle23897/status/2138333168549929306"
+    },
+    "detail": [
+      "The 4,993 bytes include the runner after packing. The raw program is 9,658 bytes. The post gives no breakdown by task or seed, so the overall score stands separately from Weng’s nine retests.",
+      "4,993 字节包含打包后的运行器，原始程序为 9,658 字节。帖子没有分任务成绩或逐局记录，这一合计值与翁家翌复测的九份程序分开列出。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/lysBenLiu/status/2138623051461972416",
+      "why": [
+        "The author describes the RGB controller as an HL submission made with Astra 6.3. Public evidence covers the demonstration.",
+        "作者称其为用 Astra 6.3 完成的启发式学习提交，公开证据限于演示。"
+      ]
+    },
+    "topic": "solved-jepa"
+  },
+  {
     "id": "jepa-jiufeng",
     "category": "control",
     "name": [
@@ -4466,7 +4703,8 @@
       "X": "https://x.com/jiang_hanxiao/status/2127440223667945863",
       "Push-T": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f/sim_tasks/push_t",
       "Blog": "https://yunzhuli.github.io/blog/cost-of-next-task/",
-      "Author reply": "https://x.com/YunzhuLiYZ/status/2138344428666499232"
+      "Author reply": "https://x.com/YunzhuLiYZ/status/2138344428666499232",
+      "Drone reply": "https://x.com/jiang_hanxiao/status/2136867099578687493"
     },
     "scope": {
       "kind": "imitation",
@@ -6317,11 +6555,12 @@
       "Code": "https://github.com/fxxie2/cbwbt_blog/tree/94e310af0566c157805ee3ba2387d6d2121e8142/code_cross",
       "Project": "https://fxxie2.github.io/cbwbt_blog/cross.html",
       "Results": "https://github.com/fxxie2/cbwbt_blog/blob/94e310af0566c157805ee3ba2387d6d2121e8142/numbers/cross.json",
-      "X": "https://x.com/www1162506/status/2138538092785185204"
+      "X": "https://x.com/www1162506/status/2138538092785185204",
+      "BONES-SEED": "https://x.com/www1162506/status/2138621008018042984"
     },
     "detail": [
-      "The planner always uses the selected body and motors. Only its tuning constants change. Four models added later finished 237 of 240 trials in either setting. The six browser examples use the released squat and turn references. The study used twelve other motions.",
-      "规划器始终读取当前机型和电机参数，切换时只改变控制常数。后加入的四种机型在两种设置下都完成 237/240 次。浏览器运行随附的六个下蹲转身示例，作者另测了十二段动作。"
+      "Four robots added later completed 237 of 240 trials with each set of controller gains. Try the six released squat-and-turn clips here. Separately, on 129,514 BONES-SEED motions with G1, Yuyang Wang reports 99.04% completion in the team’s simulator and 96.94% in MimicNow. Both evaluations ran in simulation.",
+      "后加入的四种机型换用两套控制参数各通过 237/240。这里可运行作者发布的六段下蹲转身动作。另据 Yuyang Wang 报告，在 G1 上跟踪 BONES-SEED 的 129,514 段动作，自建仿真完成率 99.04%，MimicNow 为 96.94%。两组都是仿真。"
     ],
     "scope": {
       "kind": "named",
@@ -7805,6 +8044,135 @@
       "why": [
         "The author explicitly connects the codec to Heuristic Learning. The released benchmark compares rate and rendering quality.",
         "作者把编码器的开发与启发式学习联系起来，公开基准比较码率和渲染质量。"
+      ]
+    }
+  },
+  {
+    "id": "arc-hl",
+    "category": "algorithms",
+    "name": [
+      "ARC-HL · Grid transformations",
+      "ARC-HL · 网格变换"
+    ],
+    "author": "carpenter-h",
+    "year": 2026,
+    "summary": [
+      "The solver tries short programs on the example grids and uses the best fit on the test input. All 416 outputs from 400 ARC-AGI-1 training puzzles match.",
+      "先在示例网格上测试短程序，选择最吻合的一条处理题目输入。ARC-AGI-1 训练集 400 题的 416 个输出全部匹配。"
+    ],
+    "links": {
+      "Code": "https://github.com/carpenter-h/ARC-HL/tree/8c55b6d9893664e87e9f2d6275b53bc49cfa2b36",
+      "Rule selection": "https://github.com/carpenter-h/ARC-HL/blob/8c55b6d9893664e87e9f2d6275b53bc49cfa2b36/arc_heuristic/solver.py",
+      "ARC-AGI-3": "https://github.com/carpenter-h/ARC-HL/blob/8c55b6d9893664e87e9f2d6275b53bc49cfa2b36/arc3/README.md",
+      "Scorecard": "https://github.com/carpenter-h/ARC-HL/blob/8c55b6d9893664e87e9f2d6275b53bc49cfa2b36/arc3/results.csv"
+    },
+    "detail": [
+      "The developer changed the search rules using these puzzles. A separate controller completed 183 levels across the 25 public games it was developed on. Both scores measure coverage of known tasks.",
+      "作者在这批题上修改规则与搜索顺序。另一套控制器完成了开发时用过的 25 个公开游戏、183 关。这两个成绩都衡量已知任务的覆盖率。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/carpenter-h/ARC-HL/blob/8c55b6d9893664e87e9f2d6275b53bc49cfa2b36/README.md",
+      "why": [
+        "The project describes how feedback changed the rule library and its search order. The same puzzles were used during development.",
+        "作者说明了反馈如何改变规则库和搜索顺序，开发时用过同一批题目。"
+      ]
+    }
+  },
+  {
+    "id": "heurts",
+    "category": "dynamics",
+    "name": [
+      "HeurTS · Time series forecasting",
+      "HeurTS · 时间序列预测"
+    ],
+    "author": "Du Yin et al.",
+    "year": 2026,
+    "summary": [
+      "A calendar can explain why subway ridership falls on a weekday. Two coding agents write forecasts from earlier observations, then the programs run on their own.",
+      "日历可以解释为何某个工作日地铁客流大减。两个编程智能体根据历史观测编写预测程序，之后由程序独立运行。"
+    ],
+    "links": {
+      "Code": "https://github.com/lixus7/HeurTS/tree/32d72a2bdc8d5ee984f9e15aa3b8250b16efc8c0",
+      "Project": "https://lixus7.github.io/HeurTS/",
+      "Brief": "https://github.com/lixus7/HeurTS/blob/32d72a2bdc8d5ee984f9e15aa3b8250b16efc8c0/tailored/brief_english.md",
+      "NYC subway": "https://github.com/lixus7/HeurTS/blob/32d72a2bdc8d5ee984f9e15aa3b8250b16efc8c0/tailored/fourth_collection/mta/claude_opus_5_6.py",
+      "Second forecast": "https://github.com/lixus7/HeurTS/blob/32d72a2bdc8d5ee984f9e15aa3b8250b16efc8c0/tailored/fourth_collection/mta/gpt_6_3_astra.py"
+    },
+    "detail": [
+      "HeurTS-Tailored averages two dataset-specific forecasts. The authors report 33.3% lower mean squared error than Chronos-2 on eleven long-horizon datasets. Its code writers saw the dataset history, while Chronos-2 received the context of each forecast.",
+      "HeurTS-Tailored 对两份数据集专用预测取平均。作者在 11 个长周期数据集上报告均方误差比 Chronos-2 低 33.3%。写程序时能查看各数据集历史，而 Chronos-2 仅接收每次预测的上下文。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/lixus7/HeurTS/blob/32d72a2bdc8d5ee984f9e15aa3b8250b16efc8c0/tailored/brief_english.md",
+      "why": [
+        "For tailored programs, the agents replay earlier weeks against the base method. The brief asks them to drop changes that make a starting date worse.",
+        "编写专用程序时，智能体在历史周上回测并与基线比较，说明要求放弃让某个起始日变差的改动。"
+      ]
+    }
+  },
+  {
+    "id": "qm9-u0",
+    "category": "algorithms",
+    "name": [
+      "QM9 · Predicting molecular energy",
+      "QM9 · 分子能量预测"
+    ],
+    "author": "Junyi Gong",
+    "year": 2026,
+    "summary": [
+      "A program maps molecular geometry to energy using geometric features and a linear fit. Coding agents explored three families of models over 40 rounds each.",
+      "程序从分子几何结构提取特征，用线性拟合预测能量。编程智能体在三类模型中各搜索了 40 轮。"
+    ],
+    "links": {
+      "Code": "https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets/tree/154224e38471b3be09fceb6b63e524ed10da985d",
+      "Submissions": "https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets/blob/154224e38471b3be09fceb6b63e524ed10da985d/lineage/final_formal_submissions.jsonl",
+      "Primary model": "https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets/tree/154224e38471b3be09fceb6b63e524ed10da985d/final_candidates/track2_formal_040_seed0",
+      "Metrics": "https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets/blob/154224e38471b3be09fceb6b63e524ed10da985d/docs/final_metrics.json"
+    },
+    "detail": [
+      "The final primary model has 186,578 coefficients. On 23,380 test molecules the author reports a mean absolute error of 9.216 meV, compared with 11.540 meV for the SchNet reference. An earlier snapshot used the same test set.",
+      "最终主模型包含 186,578 个系数。作者在 23,380 个测试分子上报告平均绝对误差 9.216 meV，SchNet 基线为 11.540 meV。早期版本曾用同一测试集评测。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets/blob/154224e38471b3be09fceb6b63e524ed10da985d/README.md",
+      "why": [
+        "The search archive separates feature program revisions, fitted coefficients and evaluation rounds. The project identifies each test-set evaluation.",
+        "搜索记录区分特征程序修订、系数拟合和评测轮次，作者列出了每次使用测试集的时间。"
+      ]
+    }
+  },
+  {
+    "id": "slimevolley-report",
+    "category": "games",
+    "name": [
+      "SlimeVolley · Serving after a rally",
+      "SlimeVolley · 回合后的发球"
+    ],
+    "author": "imitation-alpha",
+    "year": 2026,
+    "summary": [
+      "A new serve routine brought the average point margin against the built-in opponent from −4.80 to −0.22. The packaged recurrent policy scored −0.12.",
+      "改写发球动作后，对内置对手的平均净得分从 −4.80 提升到 −0.22，随附循环网络策略为 −0.12。"
+    ],
+    "links": {
+      "Contribution": "https://github.com/Trinkle23897/learning-beyond-gradients/pull/21",
+      "Controller files": "https://github.com/imitation-alpha/learning-beyond-gradients/tree/19ee301548b3d177583950ac8185c9cebd47d94f/heuristic_learning/hl_benchmark/custom_envs/slimevolley",
+      "Serve": "https://github.com/imitation-alpha/learning-beyond-gradients/blob/19ee301548b3d177583950ac8185c9cebd47d94f/heuristic_learning/experiments/slimevolley/notes/generation_4_rally_serve_candidate.md",
+      "Report": "https://github.com/imitation-alpha/learning-beyond-gradients/blob/19ee301548b3d177583950ac8185c9cebd47d94f/heuristic_learning/experiments/slimevolley/reports/final_report.md"
+    },
+    "detail": [
+      "The comparison uses generation four’s 50 held-out seeds. The candidate trailed the recurrent policy despite gains during development. These files come from the contributor’s branch.",
+      "对照采用第四轮留出的 50 个种子。候选程序在开发时的改善仍不足以追上循环网络。文件来自贡献者分支。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/imitation-alpha/learning-beyond-gradients/blob/19ee301548b3d177583950ac8185c9cebd47d94f/heuristic_learning/experiments/slimevolley/reports/final_report.md",
+      "why": [
+        "The report links changes in play to evaluation against archived opponents and keeps separate development and held-out measures.",
+        "报告把策略改动与历史对手的评测结果对应，并将开发和留出测试分列。"
       ]
     }
   }

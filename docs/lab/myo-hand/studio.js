@@ -1,4 +1,4 @@
-import {studio as bodyStudio} from '../myo-body/studio.js';
+import {studio as bodyStudio} from '../myo-body/studio.js?v=armm2';
 import * as T from '../vendor/three.module.min.js';
 import {OrbitControls} from '../vendor/OrbitControls.js';
 import {colors} from './preset.js';

@@ -1,3 +1,4 @@
+import {armPlot} from '../myo-arm/plot.js';
 const text=(node,s)=>{if(node.textContent!==s)node.textContent=s};
 const fmt=(v,n=3)=>Number(v).toFixed(n);
 export function hud(view,a,repaint,zoom){
@@ -12,6 +13,7 @@ export function hud(view,a,repaint,zoom){
   const badge=field('badge','<strong></strong><span></span><small></small><canvas width="280" height="60"></canvas>');
   const [event,value,gate,bars]=badge.children;
   const ctx=bars.getContext('2d');
+  const map=arm?armPlot(field,t):null;
   const plot=arm?null:field('plot','<small></small><canvas width="302" height="122"></canvas><small></small>');
   function plotReach(s){
     const [label,graph,read]=plot.children;
@@ -94,7 +96,20 @@ export function hud(view,a,repaint,zoom){
     const branches=m?.gates?.map(([k,yes])=>k+(yes?'✓':'×')).join(' ')||'';
     text(gate,branches||(m?m.file+' · '+m.line:''));
     const blend=!arm&&!s.n&&s.blend;
-    bars.hidden=!blend;
+    bars.hidden=!blend&&!(arm&&s.outcomes.length);
+    if(map){
+      map(s);
+      if(!bars.hidden){
+        const scores=s.outcomes,hi=Math.max(...scores);
+        ctx.clearRect(0,0,bars.width,bars.height);
+        scores.forEach((score,i)=>{
+          ctx.fillStyle=(i+1===s.bestRound)?'#f6b462':'#8abfb5';
+          const height=6+52*score/Math.max(1e-8,hi);
+          ctx.fillRect(31*i,60-height,27,height);
+        });
+        bars.title=t('Practice costs · mm ','预演代价 · 毫米 ')+scores.map(x=>fmt(x,2)).join(' / ');
+      }
+    }
     if(blend){
       ctx.clearRect(0,0,bars.width,bars.height);
       const values=blend.scores,lo=Math.min(...values),hi=Math.max(...values),w=bars.width/values.length;

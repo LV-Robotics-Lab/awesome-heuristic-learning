@@ -1,7 +1,9 @@
-import {picker as systemPicker,connect,bodyMenu} from '../myo-body/menu.js';
+import {menu as armMenu} from '../myo-arm/menu.js';
+import {picker as systemPicker,connect,bodyMenu} from '../myo-body/menu.js?v=armm2';
 import {route,base,extra,preset} from './preset.js';
 
 export function menu(head,q,t){
+  if(q.get('myoTask')==='arm')return armMenu(head,q,t,trackSource,systemPicker,connect);
   if(q.get('myoTask')==='body')return bodyMenu(head,q,t,trackSource);
   const cfg=preset(q.get('myoGoal'),q.get('myoSeed'));
   const selected=cfg.mode==='fixed'?'fixed':String(cfg.seed);

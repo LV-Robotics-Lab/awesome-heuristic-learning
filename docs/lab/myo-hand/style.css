@@ -1,4 +1,4 @@
-@import url('../myo-body/style.css');
+@import url('../myo-body/style.css?v=armm2');
 /* All seven in-hand choices stay keyboard and touch accessible. */
 .stage .stage-head:has([data-hand="myo-reach"]){gap:7px;padding-inline:12px}
 .stage .stage-head .hand-modes:has([data-hand="myo-reach"]){min-width:0;gap:1px}

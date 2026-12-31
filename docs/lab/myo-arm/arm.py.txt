@@ -1,0 +1,46 @@
+"""Forward-only 50-muscle fingertip tracking on MyoSuite's fixed arm."""
+
+import gymnasium as gym
+import mujoco as mj
+import myosuite  # noqa: F401
+import numpy as np
+from myosuite.terms.base_action import sigmoid_muscle_activation as drive
+
+from ..arm_fixed import PULSES, STEPS
+
+WARMUP = np.repeat(PULSES, np.diff([*STEPS, 150]), axis=0)
+DT = 0.02
+CENTER = np.array([-0.175, -0.245, 1.405])
+
+
+class Arm:
+    """Forward simulator used only to rehearse a trajectory before execution."""
+
+    def __init__(self):
+        self.env = gym.make("myoArmReachFixed-v0")
+        e = self.env.unwrapped
+        self.env.reset(seed=0)
+        self.m, self.d = e.model, e.data
+        self.sid = int(e.tip_sids[0])
+        assert self.m.nu == 50 and self.m.opt.timestep == 0.002
+        for u in WARMUP:
+            self.step(u)
+        self.anchor = mj.MjData(self.m)
+        mj.mj_copyData(self.anchor, self.m, self.d)
+
+    def pos(self):
+        return self.d.site_xpos[self.sid].copy()
+
+    def reset(self):
+        mj.mj_copyData(self.d, self.m, self.anchor)
+
+    def step(self, u, n=1):
+        self.d.ctrl[:] = drive(np.asarray(u, dtype="f"), np)
+        mj.mj_step(self.m, self.d, n * 10)
+        mj.mj_kinematics(self.m, self.d)
+        if self.d.warning.number.any():
+            raise RuntimeError("MuJoCo numerical warning")
+        return self.pos()
+
+    def close(self):
+        self.env.close()

@@ -30,7 +30,10 @@ window.postLinks = {
     "78 B": "https://x.com/AngadBasandrai/status/2137844243133784074",
     "80 B": "https://x.com/MancerAI_/status/2137703007429263416",
     "Translation test": "https://x.com/loveCDaily/status/2138231120831426906",
-    "Go port": "https://x.com/mattn_jp/status/2137407743426441687"
+    "Go port": "https://x.com/mattn_jp/status/2137407743426441687",
+    "143 B · PyLab": "https://x.com/ajanraj25/status/2137349217542668606",
+    "87 B · Jelly": "https://x.com/wangyenjen/status/2137519864122359994",
+    "89 & 128 B · post": "https://x.com/SolsticeEm73365/status/2137418730401599770"
   },
   "bnn": {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets",
@@ -140,6 +143,10 @@ window.postLinks = {
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
     "Weng’s citation": "https://x.com/Trinkle23897/status/2138158664582336912",
     "Two misses": "https://x.com/lonietzzz/status/2138052416327290989"
+  },
+  "jepa4993": {
+    "X": "https://x.com/lysBenLiu/status/2138623051461972416",
+    "Challenge criteria": "https://x.com/Trinkle23897/status/2138333168549929306"
   },
   "jepa-jiufeng": {
     "Code": "https://github.com/CoreSheep/code-to-jepa-without-nn",

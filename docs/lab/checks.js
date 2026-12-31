@@ -94,6 +94,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Over 20 seconds with no push or 0.5 m/s pushes, native MuJoCo and Chrome agree on 14 of 14 fall checks. Only Go1 with pushes fell, at 15.814 s. G1 trajectories diverged. Its final X with pushes was 6.543 m in Python and 6.366 m in Chrome.',
       '20 秒无横推和 0.5 m/s 横推两组共 14 例，原生 MuJoCo 和 Chrome 对跌倒的判断全部相同，仅受推的 Go1 在 15.814 秒跌倒。G1 轨迹有分叉，受推时原生和网页终点 X 为 6.543 米和 6.366 米。'),
     'walk977/README.md','walk977/browser.json');
+  if(id==='go2-hits')return row(t('Go2 · Three hits','Go2 · 三次侧撞'),
+    t('The published C++ policy passed 1,998 of 2,000 simulated trials. Chrome matched the native decision and reason on every seed. The two failures exceeded the tilt limit and missed the finish gate.',
+      '原版 C++ 在 2,000 局仿真中通过 1,998 局。Chrome 逐局复现原生判定和原因，两次失败分别是倾角超限和偏出终点。'),
+    t('Original and instrumented WebAssembly produced identical torques and controller state on 8,419,383 ticks. Native and browser trajectories differ slightly. No physical robot was tested.',
+      '原版与跟踪版 WebAssembly 在 8,419,383 轮控制中的力矩和程序状态完全相同。浏览器和原生仿真轨迹有微小差异。未做真机测试。'),
+    'go2-hits/README.md','go2-hits/browser.json');
   if(id==='zou4')return row(t('Go2 · Rise, walk and stop','Go2 · 起身、行走和停稳'),
     t('Gerald reports 1,000/1,000 passes on the main exam and 229/300 on the slip test. Both use simulation. There are no reported hardware trials.',
       'Gerald 自建的仿真考场中，主卷通过 1,000/1,000，打滑卷通过 229/300。作者未报告真机试验。'),
@@ -671,6 +677,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Both runs reached 158/160. Chrome missed #18 and #134, the archive #24 and #159. They agreed on 156 outcomes. The wrists and state observations are idealized.',
       '同为 158/160，但浏览器第 18、134 局失败，作者记录第 24、159 局失败，逐局一致 156 次。使用理想化手腕和仿真真值。'),
     'dexcuber/README.md','dexcuber/held-out.csv',t('160 scrambles','160 局明细'));
+  if(id==='myo-reach'&&task==='myo-arm')return row(t('MyoArm · Moving fingertip targets','MyoArm · 移动指尖目标'),
+    t('On 96 paths without noise, direct control, feedback and nine rehearsals passed 21, 78 and 79. With Gaussian action noise σ = 0.01 they passed 14, 77 and 71. Every tracked sample must stay under 12.5 mm.',
+      '同一组 96 条路径，无噪声时直接开环、实时反馈和九轮预演开环分别通过 21、78 和 79 条。动作加 σ = 0.01 的高斯噪声后分别通过 14、77 和 71 条。所有计分拍都须小于 12.5 毫米。'),
+    t('The browser recomputes every rehearsal, then resets for scoring. On Eight #24 the best practice sequence falls outside the limit after noise. Live feedback still passes. The inset is a projection. Scoring uses all three axes.',
+      '浏览器现场积分每一轮预演，再从头计分。八字 #24 的最佳预演序列加噪后越界，反馈仍通过。小图显示投影，判分采用完整三维距离。'),
+    'myo-arm/README.md','myo-arm/episodes.csv',t('585 runs','585 局明细'));
   if(id==='myo-reach'&&task==='myo-body')return row(t('MyoFullBody · Reach while standing','MyoFullBody · 站姿伸手'),
     t('On the same 256 targets the published, native and Chrome results agree. Feedback holds 254 and open loop holds 251. The fingertip must stay within 25 mm for all 15 final ticks.',
       '同样的 256 个目标，作者、本机原生和 Chrome 结果逐一相符。反馈通过 254 个，开环通过 251 个。末 15 拍指尖须逐拍距目标小于 25 毫米。'),

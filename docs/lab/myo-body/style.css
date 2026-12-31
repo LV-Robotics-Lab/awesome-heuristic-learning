@@ -1,3 +1,4 @@
+@import '../myo-arm/style.css';
 .myo-options .myo-system{width:110px;order:-1;color:#ffe2b7}
 .myo-options .body-goal{width:114px}
 .myo-options .body-policy{width:103px}

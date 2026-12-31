@@ -1,0 +1,63 @@
+"""Reference paths in world space. All distances in metres."""
+
+import numpy as np
+
+from .arm import CENTER, DT
+
+
+def reference(kind="circle", radius=0.05, duration=4, angle=0.0, tilt=0.0, phase=0.0, direction=1):
+    """Return (steps + 1, 3) world-frame positions in metres, starting at CENTER."""
+    if (
+        not np.isfinite([radius, duration, angle, tilt, phase, direction]).all()
+        or radius <= 0
+        or duration < 2 * DT
+        or direction not in (-1, 1)
+    ):
+        raise ValueError("Use a positive radius, at least two steps and direction -1 or 1.")
+    t = np.linspace(0, 1, 1 + round(duration / DT))
+    # Smooth acceleration through the first and last 15% of the trajectory.
+    w = 0.15
+    s = (t - 0.5 * w + 0.5 / w * (np.maximum(0, w - t) ** 2 - np.maximum(0, t - 1 + w) ** 2)) / (
+        1 - w
+    )
+    u = 2 * np.pi * s * direction
+    x, y, z = np.eye(3)
+    a = np.cos(angle) * x + np.sin(angle) * z
+    b = np.cos(tilt) * (-np.sin(angle) * x + np.cos(angle) * z) + np.sin(tilt) * y
+    if kind == "line":
+        p = (1 - np.cos(u)) * radius
+        q = 0 * p
+    elif kind == "circle":
+        p = radius * (np.sin(u + phase) - np.sin(phase))
+        q = radius * (np.cos(phase) - np.cos(u + phase))
+    elif kind == "eight":
+        p = 1.5 * radius * np.sin(u)
+        q = radius * 0.82 * np.sin(2 * u)
+    elif kind == "wave":
+        p = radius * 2 * s * direction
+        q = radius * 0.5 * np.sin(2 * u)
+    else:
+        raise ValueError(kind)
+    return CENTER + p[:, None] * a + q[:, None] * b
+
+
+def demos():
+    return {
+        "line": reference("line", 0.055, 4, angle=0.25, tilt=0),
+        "circle": reference("circle", 0.05, 4, phase=-np.pi / 2),
+        "eight": reference("eight", 0.05, 5, tilt=0.32),
+    }
+
+
+def samples(seed, count=4):
+    """Sample each shape separately, with shared ranges for timing, size and orientation."""
+    gen = np.random.default_rng(seed)
+    for k in ("line", "circle", "eight"):
+        for j in range(count):
+            r = gen.uniform(0.03, 0.055)
+            sec = round(gen.uniform(3.6, 5.8) / DT) * DT
+            angle = gen.uniform(-0.6, 0.6)
+            tilt = gen.uniform(-0.45, 0.45)
+            phase = -np.pi / 2 + gen.uniform(-0.35, 0.35)
+            direction = gen.choice([-1, 1])
+            yield (k, j), reference(k, r, sec, angle, tilt, phase, direction)

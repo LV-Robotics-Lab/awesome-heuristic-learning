@@ -1,6 +1,6 @@
 import * as T from '../vendor/three.module.min.js';
 import {OrbitControls} from '../vendor/OrbitControls.js';
-import {hud} from './hud.js';
+import {hud} from './hud.js?v=armm2';
 
 const vec=(a,offset=0)=>new T.Vector3().fromArray(a,offset);
 const blue=new T.Color('#47b8af'),orange=new T.Color('#ec874c'),red=new T.Color('#fa3829');
@@ -103,10 +103,10 @@ export function studio(view,id,initial){
     const [x,y,w,h]=clip;
     const center=tip.position.clone().lerp(target.position,.5);
     const radius=tip.position.distanceTo(target.position);
-    const height=Math.max(size*6,1.21*radius+2*size);
+    const height=Math.max(arm?.161:size*6,1.21*radius+2*size);
     closecam.aspect=w/h;
     closecam.position.copy(center).addScaledVector(
-      new T.Vector3(-.89,.26,.37).normalize(),height/(2*Math.tan(closecam.fov*Math.PI/360)));
+      (arm?new T.Vector3(-.27,-1,.34):new T.Vector3(-.89,.26,.37)).normalize(),height/(2*Math.tan(closecam.fov*Math.PI/360)));
     closecam.lookAt(center);closecam.updateProjectionMatrix();
     target.quaternion.copy(closecam.quaternion);
     renderer.setScissor(x,y,w,h);renderer.setViewport(x,y,w,h);
@@ -154,12 +154,12 @@ export function studio(view,id,initial){
   function cameraMode(zoom){
     focus=zoom;
     const x=vec(state.target);
-    const center=arm?x.clone().add(new T.Vector3(.017,.055,.005)):new T.Vector3(-.066,.04,.86);
-    const dir=(arm?new T.Vector3(-.65,-.89,.43):new T.Vector3(-.95,.16,.19)).normalize();
-    if(zoom)center.copy(x);
-    const extent=zoom?(arm?.245:.349):arm?.94:1.81*ch/Math.max(140,ch-(cw<560?157:127));
+    const center=arm?new T.Vector3(-.067,-.095,1.18):new T.Vector3(-.066,.04,.86);
+    const dir=(arm?(zoom?new T.Vector3(-.22,-1,.4):new T.Vector3(-.96,.35,.21)):new T.Vector3(-.95,.16,.19)).normalize();
+    if(zoom)center.copy(arm?vec(state.reference):x);
+    const extent=zoom?(arm?.245:.349):arm?1.10*ch/Math.max(140,ch-(cw<560?154:120)):1.81*ch/Math.max(140,ch-(cw<560?157:127));
     const distance=extent/(2*Math.tan(cam.fov*Math.PI/360))*Math.max(1,.73/cam.aspect);
-    const side=clip&&!zoom?.072:0;
+    const side=clip&&!zoom?(arm?.039:.072):0;
     const top=cw<560?40:45,bot=cw<560?113:82;
     cam.setViewOffset(cw,ch,side*cw,(bot-top)/2,cw,ch);cam.updateProjectionMatrix();
     cam.position.copy(center).addScaledVector(dir,distance);
@@ -176,7 +176,7 @@ export function studio(view,id,initial){
     cw=w;ch=h;
     const side=Math.floor(Math.min(.32*w,h-251));
     const iw=Math.round(Math.min(w*.327,side*1.57));
-    clip=!arm&&w>=540&&side>=95?[w-iw-14,134,iw,side]:null;
+    clip=w>=(arm?600:540)&&side>=95?[w-iw-14,134,iw,side]:null;
     if(clip)Object.assign(box.style,{right:'14px',bottom:'134px',width:iw+'px',height:side+'px'});
     cam.updateProjectionMatrix();
     if(!started){started=true;home()}else cameraMode(focus);

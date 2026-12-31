@@ -50,6 +50,7 @@ function observe(d,code,cfg){
 }
 
 export async function load({options={},zh=false,signal=new AbortController().signal,check=false}={}){
+  if(options?.myoTask==='arm')return (await import('../myo-arm/index.js')).load({options,zh,signal,check});
   if(options?.myoTask==='body')return (await import('../myo-body/index.js')).load({options,zh,signal,check});
   const t=(en,cn)=>zh?cn:en;
   const [mj,bytes,settings,code]=await Promise.all([engine(signal),asset('hand.bin',signal),

@@ -34,8 +34,8 @@ import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js'
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
-import {handControls} from './wuji/controls.js?v=body1';
-import {attachChecks} from './checks.js?v=hitsplan1';
+import {handControls} from './wuji/controls.js?v=armm2';
+import {attachChecks} from './checks.js?v=h3obs1';
 import {g1Family} from './g1flip/controls.js?v=o1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -159,16 +159,19 @@ function walkingPicker(id){
   select.className='walking-picker';
   select.setAttribute('aria-label',tr('Walking program','行走程序'));
   select.add(new Option(tr('Go2 · Targets','Go2 · 到点'),'go2'));
+  select.add(new Option(tr('Go2 · Three hits','Go2 · 三次侧撞'),'hits'));
   select.add(new Option(tr('Go2 · Rise & walk','Go2 · 起身行走'),'zou4'));
   select.add(new Option(tr('O1 · Terrain','O1 · 地形'),'o1'));
   select.add(new Option(tr('G1 · Navigation','G1 · 自主导航'),'g1nav'));
   select.add(new Option(tr('G1 · Skills','G1 · 技能'),'g1walk'));
   select.add(new Option(tr('977 B · Transfer','977 B · 跨机型'),'walk977'));
-  select.value=id==='go2'&&new URLSearchParams(location.search).get('walk')==='gerald'?'zou4':id;
+  const walk=id==='go2'&&new URLSearchParams(location.search).get('walk');
+  select.value=walk==='hits'?'hits':walk==='gerald'?'zou4':id;
   select.onchange=()=>{
-    if(!['go2','zou4'].includes(select.value)){location.hash=select.value;return}
+    if(!['go2','zou4','hits'].includes(select.value)){location.hash=select.value;return}
     const url=new URL(location.href);
     for(const k of ['test','sensor','version','seed','walk'])url.searchParams.delete(k);
+    if(select.value==='hits')url.searchParams.set('walk','hits');
     if(select.value==='zou4')url.searchParams.set('walk','gerald');
     history.replaceState(null,'',url);
     if(id!=='go2'){location.hash='go2';return}
@@ -363,7 +366,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='cyberdex')for(const k of ['dexMove','dexTrial'])url.searchParams.delete(k);
     if(active==='dex-keypoints')for(const k of ['dexHand','dexMove','dexPolicy'])url.searchParams.delete(k);
     if(active==='dexcuber')for(const k of ['scramble','planner'])url.searchParams.delete(k);
-    if(active==='myo-reach')for(const k of ['myoSeed','myoGoal','myoTask','myoPolicy'])url.searchParams.delete(k);
+    if(active==='myo-reach')for(const k of ['myoSeed','myoGoal','myoTask','myoPolicy','myoPath','myoSample','myoNoise'])url.searchParams.delete(k);
     if(active==='dex5s-pair')for(const k of ['orbit','slip'])url.searchParams.delete(k);
     if(active==='wuji')for(const k of ['wuji','wujiSeed','wujiWide'])url.searchParams.delete(k);
     if(active==='five4564')for(const k of ['condition','seed'])url.searchParams.delete(k);
@@ -449,8 +452,9 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    const zou4=id==='go2'&&new URLSearchParams(location.search).get('walk')==='gerald';
-    import('./'+(classicGolf?'classic-golf':zou4?'go2/gerald':id)+'/index.js?v='+(classicGolf?'ipgolf1':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
+    const walk=id==='go2'&&new URLSearchParams(location.search).get('walk');
+    const zou4=walk==='gerald',hits=walk==='hits';
+    import('./'+(classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id)+'/index.js?v='+(classicGolf?'ipgolf1':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -510,7 +514,7 @@ function choose(id,scroll=false,restore=null){
         if(id==='word-switch')panel.querySelector('.ws-title')?.replaceWith(tablePicker(id));
         if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
         const pushId=id==='pixel'&&panel.querySelector('[data-push-policy]')?.dataset.pushPolicy;
-        const checks=classicGolf?'classic-golf':zou4?'zou4':pushId?'pusht'+pushId:id;
+        const checks=classicGolf?'classic-golf':hits?'go2-hits':zou4?'zou4':pushId?'pusht'+pushId:id;
         attachChecks(panel,{id:checks,t:tr,fluid:panel.querySelector('[data-fluid]')?.dataset.fluid});
         if(classicGolf&&restore){
           if(restore.expanded)panel.querySelector('.enlarge').click();
@@ -976,8 +980,8 @@ function choose(id,scroll=false,restore=null){
     }
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
-      const studio=id==='myo-reach'?import('./myo-hand/studio.js?v=body1'):wave?import('./sharpa/stage.js'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
-      worker=new Worker(new URL('./worker.js?v=body1',import.meta.url),{type:'module'});
+      const studio=id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):wave?import('./sharpa/stage.js'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
+      worker=new Worker(new URL('./worker.js?v=armm2',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -1046,8 +1050,15 @@ function choose(id,scroll=false,restore=null){
     function switchHand(name,seed,settings={}){
       const target=name==='myo-reach'||name==='dex5s-pair'||name==='dexcuber'||name==='ball'||name==='dex-keypoints'||name==='cyberdex'?name:'wuji';
       const url=new URL(location.href);
-      for(const key of ['line','thumb','duration','ballPolicy','ballTrial','dexHand','dexMove','dexPolicy','dexTrial','wuji','wujiSeed','wujiWide','scramble','planner','orbit','slip','myoGoal','myoSeed','myoTask','myoPolicy'])url.searchParams.delete(key);
+      for(const key of ['line','thumb','duration','ballPolicy','ballTrial','dexHand','dexMove','dexPolicy','dexTrial','wuji','wujiSeed','wujiWide','scramble','planner','orbit','slip','myoGoal','myoSeed','myoTask','myoPolicy','myoPath','myoSample','myoNoise'])url.searchParams.delete(key);
       if(target==='myo-reach'){
+        if(settings.myoTask==='arm'){
+          url.searchParams.set('myoTask','arm');
+          if(settings.path)url.searchParams.set('myoPath',settings.path);
+          if(settings.index!=null)url.searchParams.set('myoSample',settings.index===-1?'demo':String(settings.index));
+          if(settings.policy)url.searchParams.set('myoPolicy',settings.policy);
+          if(settings.sigma)url.searchParams.set('myoNoise','1');
+        }
         if(settings.myoTask==='body')url.searchParams.set('myoTask','body');
         if(settings.policy==='open')url.searchParams.set('myoPolicy','open');
         if(settings.mode==='fixed')url.searchParams.set('myoGoal','fixed');

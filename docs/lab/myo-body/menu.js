@@ -2,7 +2,7 @@ import {base,extra,preset,example} from './preset.js';
 
 export function picker(task,t){
   return '<select class="myo-system" aria-label="'+t('Muscle group','肌肉组')+'">'+[
-    ['hand',t('39 Hand','39 五指')],['body',t('354 Body','354 站立')]
+    ['hand',t('39 Hand','39 五指')],['body',t('354 Body','354 站立')],['arm',t('50 Arm','50 手臂')]
   ].map(([v,s])=>'<option value="'+v+'"'+(v===task?' selected':'')+'>'+s+'</option>').join('')+'</select>';
 }
 

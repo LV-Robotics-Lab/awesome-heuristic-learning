@@ -1,0 +1,91 @@
+.bench.go2-hits{--stage:clamp(388px,31vw,496px);--rv-inset:clamp(10px,1vw,17px)}
+.go2-hits .stage-head{gap:7px}
+.go2-hits .stage-head select{font-size:13px;text-overflow:ellipsis;min-width:0}
+.go2-hits .stage-head .walking-picker{flex:1 2 auto;max-width:184px}
+.go2-hits .stage-head .hit-seed{font-family:var(--mono);font-size:12px}
+.go2-hits .stage-head .elapsed{font-size:12px}
+.go2-hits .rv-main{display:grid;grid-template-rows:minmax(0,1fr) 64px}
+.hit-scene{position:relative;overflow:hidden;background:#c4d6d6}
+.hit-scene canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.hit-scene canvas:active{cursor:grabbing}
+.hit-eyes,.hit-hud{position:absolute;display:flex;gap:6px;align-items:center;left:12px;right:12px;pointer-events:none;min-width:0}
+.hit-eyes{top:11px}
+.hit-hud{bottom:11px;flex-wrap:wrap}
+.go2-hits .hit-eyes button,.go2-hits .hit-eyes select,.hit-hud span{font:500 12px/1.2 system-ui,sans-serif;border:1px solid #f4ffff50;background:#182323e8;color:#f8faf7;box-shadow:0 1px 4px #0d283522;border-radius:7px;padding:6px 9px;pointer-events:auto;min-height:30px}
+.go2-hits .hit-eyes .hit-camera{margin-left:auto;max-width:43%}
+.go2-hits .hit-eyes .hit-center{padding:5px;min-width:32px;display:grid;place-items:center}
+.go2-hits .hit-center svg{width:17px;height:17px}
+.hit-hud span{min-height:auto;pointer-events:none;font:12px/1.3 var(--mono);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hit-tag[data-tone=ok]{color:#bdf9dc;background:#0c513e}
+.hit-tag[data-tone=hit]{color:#fff0c9;background:#8a411e}
+.hit-tag[data-tone=fail]{color:#fff;background:#93341f}
+#hit-setup{position:absolute;top:48px;left:12px;right:12px;max-width:380px;max-height:calc(100% - 56px);background:#142020fa;border:1px solid #50615f;border-radius:10px;padding:13px;overflow:auto;box-shadow:0 7px 22px #0004;z-index:2;color:#edf4ef;font-size:13px}
+#hit-setup>div{display:flex;align-items:baseline;gap:9px;justify-content:space-between}
+#hit-setup b{font-weight:550;color:#b3cbc4;white-space:nowrap}
+#hit-setup span{text-align:right}
+#hit-setup p{margin:9px 0;line-height:1.5}
+#hit-setup .hit-links{gap:5px;flex-wrap:wrap;justify-content:flex-start}
+.hit-links button{color:#ffc6a8;background:#394340;border-radius:6px;padding:6px 8px;font-size:12px}
+.hit-meter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:6px;padding:6px var(--rv-inset);background:#191e1c;border-top:1px solid #353d38}
+.hit-meter>*{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;border-radius:6px;min-width:0}
+.hit-meter span{display:flex;align-items:center;font:12px/1.4 system-ui,sans-serif;color:#b9c5bf;white-space:nowrap}
+.hit-meter span svg{width:12px;height:12px;margin-left:3px;color:#ff9b6d}
+.hit-meter b{font:13px/1.4 var(--mono);color:#f6faf8;white-space:nowrap}
+.hit-stat:last-child b{color:#9ed9c5}
+.hit-station{background:#252c29;border:1px solid #48554f}
+.hit-station[data-hit=done] b{color:#9be4c1}
+.hit-station[data-hit=moving],.hit-station[data-hit=contact],.hit-station:hover,.hit-links button:hover{background:#553522;border-color:#ec9366}
+.go2-hits .rv-statement small{display:flex;gap:8px;justify-content:space-between;align-items:baseline;white-space:nowrap;min-width:0}
+.go2-hits .rv-statement output{font:12px/1.4 var(--mono);color:#9cdecc;overflow:hidden;text-overflow:ellipsis}
+.go2-hits .rv-row.on output{color:#ffb487}
+.go2-hits .rv-row .statement{align-items:baseline;padding-block:5px!important}
+.go2-hits .rv-row .statement b{width:37px}
+.go2-hits .rv-statement code{font-size:12px}
+.go2-hits .rv-row:hover code,.go2-hits .rv-row:focus-within code,.go2-hits:not(.playing) .rv-row.on code{white-space:pre-wrap!important}
+.go2-hits .hit-scope,.go2-hits .hit-jump{font-size:12px;color:#abc8bd;white-space:nowrap}
+.go2-hits .hit-scope{border:1px solid #46554f;border-radius:5px;padding:3px 6px}
+.go2-hits .hit-jump{margin-left:14px}
+.go2-hits .hit-snippet{font:12px/1.4 var(--mono);overflow-wrap:anywhere;color:#d8e2de;display:block;margin:6px 0}
+.go2-hits .watch{gap:8px}
+.go2-hits .watch span{font-size:11.5px;max-width:31%;white-space:nowrap}
+.go2-hits .watch output{overflow:hidden;text-overflow:ellipsis}
+.go2-hits .hit-tick{font:13px var(--mono);color:#becfc9;white-space:nowrap}
+.go2-hits .hit-tick:hover{color:white}
+.go2-hits .rv-prev:disabled,.go2-hits .rv-end:disabled,.go2-hits .hit-tick:disabled{opacity:.43}
+.go2-hits .rv-rawbar a{flex-shrink:0}
+.go2-hits .rv-raw pre{white-space:pre-wrap}
+@media (max-height:850px) and (min-width:821px){.bench.go2-hits{--stage:clamp(349px,45vh,395px)}}
+@media (max-width:820px){
+  .bench.go2-hits{--stage:clamp(336px,81vw,420px)}
+  .go2-hits .editor{grid-template-rows:48px minmax(0,380px) 46px}
+}
+@container stage (max-width:485px){
+  .go2-hits .stage-head{gap:4px;padding-inline:7px}
+  .go2-hits .stage-head select{font-size:12px;padding:5px 2px}
+  .go2-hits .stage-head .hit-world{max-width:29%}
+  .go2-hits .stage-head .walking-picker{max-width:34%}
+  .go2-hits .stage-head .hit-seed{font-size:11px;flex-shrink:0;width:84px}
+  .hit-meter{padding-inline:6px;gap:3px}
+  .hit-meter b{font-size:11px}.hit-meter span{font-size:11px}
+  .hit-meter span svg{margin-left:0}
+}
+@container stage (max-width:382px){
+  .go2-hits .stage-head .elapsed{position:absolute;right:10px;top:98px;z-index:1;border-radius:6px;background:#172a2be3;color:#fff;padding:4px 8px;pointer-events:none}
+  .go2-hits .stage-head .walking-picker{max-width:41%}
+  .go2-hits .stage-head .hit-world{max-width:31%}
+  .hit-hud span{font-size:10px}
+  .hit-meter b,.hit-meter span{font-size:10px;letter-spacing:-.035em}
+  .go2-hits .rv-count{font-size:11px!important}
+}
+@container editor (max-width:414px){
+  .go2-hits .watch{gap:5px;padding-inline:7px}.go2-hits .hit-scope,.go2-hits .watch span,.go2-hits .watch output,.go2-hits .watch .rv-location{font-size:10px}
+  .go2-hits .hit-scope{padding-inline:4px}
+  .go2-hits .rv-statement output{font-size:11px}
+}
+@media(max-width:550px){
+  .go2-hits .hit-tick{font-size:11px}.go2-hits .tools{gap:9px;padding-inline:9px}
+}
+@media(max-width:389px){
+  .go2-hits .tools .runstate{display:none}
+  .go2-hits .tools .enlarge{margin-left:auto}
+}

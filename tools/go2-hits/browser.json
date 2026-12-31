@@ -1,0 +1,284 @@
+{
+  "chrome": "159.0.8154.113",
+  "engine": "MuJoCo 4.2.0",
+  "runs": 2000,
+  "torque_and_state_checks": 8419383,
+  "groups": {
+    "course": {
+      "n": 500,
+      "matched": 500,
+      "native_pass": 500,
+      "browser_pass": 500,
+      "max_error": {
+        "time": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "x": {
+          "max_abs": 1.6851620054936234e-06,
+          "seed": 90031458
+        },
+        "y": {
+          "max_abs": 1.7128165913649074e-06,
+          "seed": 90031458
+        },
+        "peak_offset": {
+          "max_abs": 2.7508722882929604e-08,
+          "seed": 90031458
+        },
+        "tilt": {
+          "max_abs": 4.270267695005714e-09,
+          "seed": 90031458
+        },
+        "J1": {
+          "max_abs": 2.0264678823878057e-11,
+          "seed": 90031173
+        },
+        "J2": {
+          "max_abs": 3.826955881081062e-06,
+          "seed": 90031458
+        },
+        "J3": {
+          "max_abs": 0.00022873542181045536,
+          "seed": 90031458
+        },
+        "t1": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "t2": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "t3": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release1": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release2": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release3": {
+          "max_abs": 0.0,
+          "seed": null
+        }
+      }
+    },
+    "unitree": {
+      "n": 500,
+      "matched": 500,
+      "native_pass": 500,
+      "browser_pass": 500,
+      "max_error": {
+        "time": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "x": {
+          "max_abs": 7.389022727011252e-11,
+          "seed": 90031353
+        },
+        "y": {
+          "max_abs": 1.1526002374750988e-11,
+          "seed": 90031029
+        },
+        "peak_offset": {
+          "max_abs": 6.2523319854790316e-12,
+          "seed": 90031353
+        },
+        "tilt": {
+          "max_abs": 1.1571454905379142e-09,
+          "seed": 90031353
+        },
+        "J1": {
+          "max_abs": 2.049915792667889e-12,
+          "seed": 90031009
+        },
+        "J2": {
+          "max_abs": 1.5234391526064428e-10,
+          "seed": 90031353
+        },
+        "J3": {
+          "max_abs": 1.7909584926201205e-10,
+          "seed": 90031045
+        },
+        "t1": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "t2": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "t3": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release1": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release2": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release3": {
+          "max_abs": 0.0,
+          "seed": null
+        }
+      }
+    },
+    "stock": {
+      "n": 500,
+      "matched": 500,
+      "native_pass": 499,
+      "browser_pass": 499,
+      "max_error": {
+        "time": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "x": {
+          "max_abs": 1.4607638831876102e-06,
+          "seed": 90031166
+        },
+        "y": {
+          "max_abs": 7.5831535850945375e-06,
+          "seed": 90031424
+        },
+        "peak_offset": {
+          "max_abs": 8.661788702957196e-09,
+          "seed": 90031424
+        },
+        "tilt": {
+          "max_abs": 3.371358951653747e-05,
+          "seed": 90031424
+        },
+        "J1": {
+          "max_abs": 3.934275127903675e-11,
+          "seed": 90031389
+        },
+        "J2": {
+          "max_abs": 1.3528804743145884e-08,
+          "seed": 90031117
+        },
+        "J3": {
+          "max_abs": 6.93274626684115e-06,
+          "seed": 90031424
+        },
+        "t1": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "t2": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "t3": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release1": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release2": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release3": {
+          "max_abs": 0.0,
+          "seed": null
+        }
+      }
+    },
+    "stress": {
+      "n": 500,
+      "matched": 500,
+      "native_pass": 499,
+      "browser_pass": 499,
+      "max_error": {
+        "time": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "x": {
+          "max_abs": 9.060734385002434e-10,
+          "seed": 90031078
+        },
+        "y": {
+          "max_abs": 1.2117102876629815e-09,
+          "seed": 90031078
+        },
+        "peak_offset": {
+          "max_abs": 3.0253895777487827e-09,
+          "seed": 90031078
+        },
+        "tilt": {
+          "max_abs": 1.494208490271376e-08,
+          "seed": 90031086
+        },
+        "J1": {
+          "max_abs": 5.780265155408415e-12,
+          "seed": 90031381
+        },
+        "J2": {
+          "max_abs": 5.0386361749588104e-11,
+          "seed": 90031297
+        },
+        "J3": {
+          "max_abs": 1.465055099458823e-08,
+          "seed": 90031078
+        },
+        "t1": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "t2": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "t3": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release1": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release2": {
+          "max_abs": 0.0,
+          "seed": null
+        },
+        "release3": {
+          "max_abs": 0.0,
+          "seed": null
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "group": "stock",
+      "seed": 90031399,
+      "native": "tilt",
+      "browser": "tilt",
+      "seconds": 4.083999999999772,
+      "offset_m": -0.24771561612986484,
+      "peak_tilt_deg": 55.06452034266481
+    },
+    {
+      "group": "stress",
+      "seed": 90031174,
+      "native": "finish",
+      "browser": "finish",
+      "seconds": 8.80799999999961,
+      "offset_m": -0.32903845289334444,
+      "peak_tilt_deg": 11.500596659416647
+    }
+  ]
+}
