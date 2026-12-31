@@ -575,6 +575,30 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Each multiplier uses the same releases and first commands. The table covers Read pen once. A manual tick changes the experiment.',
       '九档都使用相同的释放状态和起始指令。表中统计「观测一次」的结果，固定起拍可另作试验。'),
     'pen/drag/README.md','pen/drag/pairs.csv');
+  if(id==='pen'&&grip?.startsWith('look'))return row(t('Camera inputs · 365 B · 1,024 paired drops','相机输入 · 365 B · 1,024 组配对开局'),
+    t('Full input passed 895, direction alone 879, height alone 219 and both fixed 210. The two runtimes agreed on every verdict. Hold the drop still and change the input on 1845240 or 1845257.',
+      '完整观测通过 895 局，只读方向 879 局，只读高度 219 局，两项固定 210 局。两端逐局判定一致。试试保持 1845240 或 1845257 的开局，切换输入。'),
+    t('Adding height rescued 81 but lost 65. The small net gain is uncertain. Fixed inputs here give tick 33. The separately selected best fixed tick 13 passed 417. Zero height is an extra comparison.',
+      '在方向基础上加高度，救回 81 局，另丢 65 局，净增幅仍有不确定性。两项固定对应第 33 拍。另经筛选的最佳固定第 13 拍通过 417 局。高度置零是附加对照。'),
+    'pen/factors/README.md','pen/factors/results/factors-1024.csv');
+  if(id==='pen'&&grip?.startsWith('catch995'))return row(t('Josephi · 995 B · Two opening poses','Josephi · 995 B · 两个起手手势'),
+    t('On 128 public drops, Chrome and native Python both passed 128 at 16 mm and 126 at 17.6 mm. The published thick-pen log has 125. On seed 845346 the local runs kept the pen for 60 s.',
+      '公开 128 个开局中，Chrome 和原生 Python 的 16 毫米笔均通过 128 局，17.6 毫米笔均通过 126 局。作者粗笔记录为 125 局。差异出在 845346，本地两端都坚持了 60 秒。'),
+    t('The author reports 1,011/1,024 and 1,012/1,024 on fresh drops at those diameters. The wider start range changes the drop distribution at 16 mm. It uses a separate set of 512 seeds.',
+      '同样两种直径，作者在新开局分别报告 1,011/1,024 和 1,012/1,024。扩大散布时笔径仍为 16 毫米，另用 512 个种子。'),
+    'pen/stages/README.md','pen/stages/public/trials.csv');
+  if(id==='pen'&&grip?.startsWith('settle'))return row(t('Gerald · 355 B · 620 ms hold','Gerald · 355 B · 等待 620 毫秒'),
+    t('The author reports 3,890/4,096 with this grip and 3,585 with the original 365 B grip. Those two programs differ in timing and joint targets.',
+      '作者在 4,096 个开局中记录到这一版通过 3,890 局，365 字节原版通过 3,585 局。两者的节奏和关节目标都不同。'),
+    t('On the 128 public drops, both Chrome and native Python passed 126 with the wait and 110 without it. Only 35 starts triggered the hold. It rescued 16 of those drops and lost none.',
+      '公开 128 个开局中，Chrome 和原生 Python 均在保留等待时通过 126 局，去掉等待后通过 110 局。只有 35 局触发等待，其中 16 局由失败变成功，没有一局由成功变失败。'),
+    'pen/stages/README.md','pen/stages/public/trials.csv');
+  if(id==='pen'&&grip?.startsWith('rehearse'))return row(t('PenRehearsal · 16 mm · 384 paired releases','试算选招 · 16 毫米 · 384 组配对开局'),
+    t('With the same noisy reading, the 365 B loop passed 111/128 public releases and 222/256 additional releases. The planner passed 114 and 241. Chrome and native Python agreed on all 768 outcomes and all 5,065 short-test decisions.',
+      '同一个带噪观测下，365 字节程序在公开组通过 111/128，在追加组通过 222/256。试算版分别通过 114 和 241 局。Chrome 与原生 Python 的 768 个正式判定和 5,065 次短试算判定全部一致。'),
+    t('The two simulators can differ in turns. A 7/7 forecast still led to a drop in 19 cases. Try seed 845231 with both programs. Only the first reading reaches the controller.',
+      '两端有效圈数有偏差。19 个开局的七次试算全通过，正式跑仍掉笔。可用 845231 对照两套程序。控制器只接收一次观测。'),
+    'pen/rehearsal/README.md','pen/rehearsal/pairs.csv',t('Paired releases','逐局对照'));
   if(id==='pen'&&grip!=='standard')return row(t('17.6 mm pen · Two grips','17.6 mm 粗笔 · 两套抓握'),
     t('On 128 releases per grip, Python and the browser agreed on every pass and failure. The original grip passed 113 times. Changing 62 joint targets raised that to 118.',
       '两套抓握各测了 128 次释放，Python 和浏览器的成败判断逐次一致。原始抓握成功 113 次，改动 62 个关节目标后成功 118 次。'),

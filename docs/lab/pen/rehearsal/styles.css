@@ -1,0 +1,78 @@
+.stage-head:has(.pr-method) .pr-seed select{width:6.8ch}
+.pr-method [data-pr="plan"][aria-pressed=true]{color:#ffbc99;background:#61381f}
+.stage:has(.pr-method) .measure{justify-content:space-between;gap:7px}
+.stage:has(.pr-method) .measure>span{gap:6px;white-space:nowrap}
+.pr-hot{color:#fff6ec;background:#633421;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pr-current{position:absolute;right:58px;bottom:65px;display:grid;gap:5px;border:1px solid #48534d;border-radius:8px;background:#151e1bf2;color:#dcedde;padding:7px 10px;min-width:108px;font:11px/1.25 var(--mono);pointer-events:none;font-variant-numeric:tabular-nums}
+.pr-current[data-mode=trial]{background:#261e16f2;border-color:#796344;color:#ffcc90}
+.pr-current div{display:flex;gap:4px}
+.pr-current i{width:9px;height:5px;flex:auto;border-radius:2px;background:#555950}
+.pr-current .ok{background:#86d5bf}
+.pr-current .miss{background:#ff9c81}
+.pr-current .running{background:#fff7dc;outline:1px solid #b29263}
+.pr-pair{display:block;color:inherit;margin-top:4px;font-variant-numeric:tabular-nums;white-space:pre-wrap;font-size:12px}
+.pr-guide{margin:13px 0;padding:10px 12px;border:1px solid #414943;border-radius:9px;background:#111513;color:#e1e8e1;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.pr-guide>b{font-weight:530;color:#f2f6f2}
+.pr-guide samp{display:block;color:#cbded7;margin:5px 0 10px;font:12px/1.55 var(--mono);white-space:pre-wrap}
+.pr-guide table{width:100%;border-collapse:collapse;margin:7px 0;color:inherit;text-align:center;font-size:12px;table-layout:fixed}
+.pr-guide th{font:inherit;color:#b5d2c5}
+.pr-guide tr:nth-child(2n){background:#ffffff06}
+.pr-guide td,.pr-guide th{padding:1px 0;white-space:nowrap}
+.pr-matrix th:first-child{text-align:left;width:88px;font-variant-numeric:tabular-nums}
+.pr-matrix button{display:block;font-size:14px;color:#85918b;background:#232a25;border:1px solid transparent;border-radius:4px;height:24px;width:calc(100% - 2px);margin:auto;cursor:pointer}
+.pr-matrix button:disabled{opacity:1;cursor:default}
+.pr-matrix .pr-selected th{color:#ffba81}
+.pr-matrix .pass{color:#a5f1d7;background:#20453c}
+.pr-matrix .fail{color:#ffbcac;background:#56352e}
+.pr-matrix .current{color:#f4d08f;border-color:#c7a277}
+.pr-matrix .picked,.pr-matrix button:not(:disabled):hover{border-color:#f3ead6}
+.pr-guide .pr-legend,.pr-guide p{color:#c7d3c8;font-size:12px}
+.pr-guide .pr-case{min-height:8em;color:#ffd2a4}
+.pr-guide label{display:flex;align-items:center;gap:6px}
+.pr-guide select{border:1px solid #454f47;border-radius:5px;color:#f7f8f5;background:#28302b;padding:4px 6px;font:inherit;cursor:pointer}
+.pr-guide output{margin-left:auto;color:#ffc690}
+.pr-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:7px 0}
+.pr-bars span{font:12px/1.5 var(--mono);background:#233229;text-align:center;padding:2px 0;border-radius:4px}
+.pr-bars .chosen{color:#ffcca7;background:#663720}
+.pr-guide summary{cursor:pointer;margin:7px 0;color:#aae1d0}
+.pr-guide small{font-size:11px;color:#bfcac1}
+.pr-guide .pr-weights{font:11px/1.55 var(--mono)}
+.pr-guide pre{font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
+@container stage (max-width:510px){
+ .stage:has(.pr-method) .measure>span{display:grid;gap:2px}
+ .stage:has(.pr-method) .measure{justify-content:space-around}
+ .pr-current{right:50px;bottom:62px;font-size:10px;min-width:94px}
+ .pr-current i{width:6px}
+}
+@container stage (max-width:385px){
+ .stage-head:has(.pr-method){justify-content:space-between}
+ .stage-head:has(.pr-method) .elapsed{position:static;margin-left:0;font-size:10px;padding:0}
+ .pr-method button{font-size:10.5px;padding:5px 4px}
+ .stage:has(.pr-method) .pool-finish{font-size:10px;padding:5px 6px}
+ .stage:has(.pr-method) .pen-grip select{max-width:50cqw}
+ .stage:has(.pr-method) .home{width:26px;height:26px;right:6px}
+ .stage:has(.pr-method) .pr-jump{font-size:10px;padding-inline:5px}
+}
+@media(max-width:370px){
+ .pr-guide{padding:9px 6px}
+ .pr-guide .pr-weights{font-size:10px}
+ .pr-matrix th:first-child{width:71px;font-size:11px}
+}
+
+.bench:has(.pr-method) .editor-head .program-size{max-width:none;white-space:nowrap}
+@media(max-width:430px){
+ .bench:has(.pr-method) .program-size{font-size:10px}
+}
+@media(max-width:365px){
+ .bench:has(.pr-method) .version button{font-size:11px;padding-inline:4px}
+ .bench:has(.pr-method) .editor-head{gap:3px;padding-inline:6px}
+}
+.pr-guide .pr-truth{margin:0 0 10px}
+.pr-guide .pr-truth summary{font-size:12px;color:#cac7b6}
+@media(max-width:365px){
+ .bench:has(.pr-method) .editor{grid-template-columns:minmax(0,1fr)}
+ .bench:has(.pr-method) :is(.editor-head,.watch,.exec-view,.watch output){min-width:0}
+ .bench:has(.pr-method) .watch .hint{max-width:40%;font-size:10px;white-space:normal}
+ .bench:has(.pr-method) .version{flex:none;min-width:0}
+ .bench:has(.pr-method) .pr-weights{font-size:9.5px}
+}

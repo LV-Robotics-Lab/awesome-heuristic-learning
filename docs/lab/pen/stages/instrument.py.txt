@@ -1,0 +1,114 @@
+"""Suspend the pinned play function at statement boundaries and between its two outputs."""
+import ast
+import json
+
+def install(source, name):
+    global play, indices, counts, reads, coefficients
+    root = ast.parse(source, filename='submitted.py')
+    a = root.body[0]
+    if isinstance(a, ast.Assign):
+        assert isinstance(a.value, ast.Lambda) and a.targets[0].id == 'play'
+        fn = ast.parse('def play(e): pass').body[0]
+        fn.args, fn.body = a.value.args, [ast.Return(value=a.value.body)]
+    else:
+        assert isinstance(a, ast.FunctionDef) and a.name == 'play'
+        fn = a
+    answer = fn.body.pop()
+    assert isinstance(answer, ast.Return) and len(answer.value.elts) == 2
+    table = max((c.value for c in ast.walk(root) if isinstance(c, ast.Constant)
+                 and isinstance(c.value, (bytes, str))), key=len, default='')
+    # Return expressions may contain the only table in a lambda controller.
+    for c in ast.walk(answer):
+        if isinstance(c, ast.Constant) and isinstance(c.value, (bytes, str)) and len(c.value) > len(table):
+            table = c.value
+    assert len(table) == (704 if name == 'spin' else 176)
+    info = dict(decisions=[], values=list(table if isinstance(table, bytes) else map(ord, table)),
+                representation=repr(table))
+    indices, counts, reads, coefficients = [], {}, [], []
+    def observe(fn):
+        def traced(*args):
+            counts[fn.__name__] = counts.get(fn.__name__, 0) + 1
+            return fn(*args)
+        return traced
+    def note(value):
+        indices.append(value)
+        return value
+
+    def record(buf):
+        def tap(value):
+            buf.append(value)
+            return value
+        return tap
+
+    class Index(ast.NodeTransformer):
+        # The 995 B catch reads t[j + k*8] + scale*t[j]. Observe the two
+        # indices and the evaluated multiplier without evaluating them twice.
+        def visit_BinOp(self, node):
+            rhs = node.right
+            if (isinstance(node.op, ast.Mult) and isinstance(rhs, ast.Subscript)
+                    and isinstance(rhs.value, ast.Name) and rhs.value.id == 't'
+                    and isinstance(rhs.slice, ast.Name) and rhs.slice.id == 'j'):
+                node.left = ast.Call(func=ast.Name(id='_scale', ctx=ast.Load()), args=[node.left], keywords=[])
+            return self.generic_visit(node)
+
+        def visit_Subscript(self, node):
+            self.generic_visit(node)
+            sl = node.slice
+            if isinstance(node.value, ast.Name) and node.value.id == 't' and not isinstance(sl, ast.Slice):
+                node.slice = ast.Call(func=ast.Name(id='_access', ctx=ast.Load()), args=[sl], keywords=[])
+            return self.slice_start(node, sl)
+
+        def slice_start(self, node, sl):
+            if isinstance(sl, ast.Slice) and sl.step is not None and isinstance(sl.step, ast.Constant):
+                if sl.step.value in (8, 32):
+                    assert sl.lower is not None and sl.upper is None
+                    sl.lower = ast.Call(func=ast.Name(id='_note', ctx=ast.Load()), args=[sl.lower], keywords=[])
+            return node
+
+    # The tuple elements are evaluated once in the same left-to-right order.
+    stages = list(fn.body)
+    for key, expr in zip(('_intro', '_loop'), answer.value.elts):
+        stages.append(ast.Assign(targets=[ast.Name(id=key, ctx=ast.Store())], value=expr))
+    fn.body = []
+    for node in stages:
+        assert isinstance(node, ast.Assign) and len(node.targets) == 1
+        target = node.targets[0]
+        label = target.id if isinstance(target, ast.Name) else 'e'
+        text = ast.unparse(target) + ' = ' + ast.unparse(node.value)
+        info['decisions'].append([label, text.replace(repr(table), 'packed')])
+        fn.body.append(Index().visit(node))
+        fn.body.append(ast.parse('yield _snapshot(' + repr(label) + ', ' + label + ')').body[0])
+    root.body = [fn]
+    runtime = dict(_note=note, _access=record(reads), _scale=record(coefficients), _snapshot=snapshot, int=observe(int), ord=observe(ord), range=observe(range))
+    exec(compile(ast.fix_missing_locations(root), 'submitted.py', 'exec'), runtime)
+    play = runtime['play']
+    return json.dumps(info)
+
+
+def snapshot(label, value):
+    opening = []
+    if label == '_intro' and reads:
+        assert len(reads) == 48 * 22 * 2 and len(coefficients) == 48 * 22
+        for offset in (0, 24 * 22):
+            first, shared = reads[2*offset:2*offset+2]
+            scale = coefficients[offset]
+            for i in range(24 * 22):
+                n = offset + i
+                assert reads[2*n] == first + 32 * (i % 22)
+                assert reads[2*n+1] == shared + 32 * (i % 22)
+                assert coefficients[n] == scale
+            opening.append(dict(first=first, shared=shared, scale=scale))
+    return json.dumps([label, value, indices, counts, opening], separators=(',', ':'), allow_nan=False)
+
+
+def begin(reading):
+    global current
+    indices.clear()
+    reads.clear()
+    coefficients.clear()
+    current = play(json.loads(reading))
+
+
+def resume():
+    counts.clear()
+    return next(current, '')

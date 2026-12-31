@@ -1,0 +1,14 @@
+{
+  "chrome": "159.0.8154.113",
+  "version": "3.14.2 · NumPy 2.4.6",
+  "source": "rehearse.py",
+  "input": "browser",
+  "cases": 384,
+  "tests": 5065,
+  "targets": 658944,
+  "decisions": [],
+  "commands": [],
+  "trialOutcomes": [],
+  "maxSumDelta": 0,
+  "maxXYZDelta": 0
+}

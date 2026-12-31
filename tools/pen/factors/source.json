@@ -1,0 +1,24 @@
+{
+  "revision": "f303b54b7554e9e4ab7c66fbbe04d2068b4b66f2",
+  "gitBlobs": {
+    "docs/media/adjusted/trial.json": "096eac282de6aad20840dc2cd42183d31c53cf92",
+    "docs/media/original/trial.json": "43d1fba247825f942377b71f96839e2e7c408414",
+    "results/pen/held-out/blind-16mm.jsonl": "4ecbdbf14e91ea9053636ddbe4b5592d62175058",
+    "results/pen/held-out/config.json": "bfe56bf92a70ecc2cb6c8a707eb4d3ed45838e14",
+    "results/pen/held-out/height-16mm.jsonl": "7eb2d2295415396da6649163042089dbf95643c5",
+    "results/pen/held-out/original-16mm.jsonl": "dbc30cca16a720f7ecf691d42c397ff04ce70c14",
+    "results/pen/practice/blind-16mm.jsonl": "cda666e91d086b5375830e167508de0d2f95d5ef",
+    "results/pen/practice/config.json": "91d43f6dbda0332bbab1171ea59fe78e9c5ab8ca",
+    "results/pen/practice/height-16mm.jsonl": "53df4e4d6fd24c875dc773b4fc88a2dc2c40740f",
+    "results/pen/practice/original-16mm.jsonl": "ca3a0fa5ba5c67d9b0b76c80f8c87d4c286a0fae",
+    "results/pen/reference/adjusted-17.6mm.txt": "0e5cbebf3548466a355e00294246b9f13803d7c6",
+    "results/pen/reference/config.json": "c35f35d9e3783f5dead5a9f7934a70f7ca314d9c",
+    "results/pen/reference/original-16mm.txt": "0f7da1332c9fa48001597c31098d4eaf691dda2f",
+    "results/pen/reference/original-17.6mm.txt": "5e0a16097f6dc546e941f09cd516e0072c395ae6",
+    "results/pen/replay/adjusted-17.6mm.jsonl": "0d1a5d19552adb973d41eafb24e514fc78d8b607",
+    "results/pen/replay/config.json": "3da7cc8e3811c7aa37444c9cafa8cb80617974a8",
+    "results/pen/replay/original-16mm.jsonl": "057d7a9fba298be43d9c999f559c578de461f908",
+    "results/pen/replay/original-17.6mm.jsonl": "bdd5bba6c4d50c3ad534dba4e54845291c80c2e4",
+    "LICENSE": "423397dc01669ba4bad4205ff4170a6f8a9cffe1"
+  }
+}

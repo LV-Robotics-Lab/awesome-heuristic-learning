@@ -35,7 +35,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=arm1';
+import {attachChecks} from './checks.js?v=penopen1';
 import {g1Family} from './g1flip/controls.js?v=o1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -51,8 +51,10 @@ import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
 import {annotations} from './inspect.js?v=drag1';
 import {jointDrag,dragMenu,dragNote} from './pen/drag.js';
-import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=drag1';
+import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=penopen1';
 import {reachControls} from './pen/reach/menu.js';
+import {stageControls} from './pen/stages/menu.js';
+import {rehearsalControls} from './pen/rehearsal/menu.js';
 import {rulfControls} from './pen/rulf/menu.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -541,11 +543,11 @@ function choose(id,scroll=false,restore=null){
   const options=id==='r1'?family.options:id==='agendex'?graspOptions(search):family?.flip||family?.recover||family?.track||family?.pulse||family?.elf?family.options:loadStudy?loadSettings(search):id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
   const posePolicy=id==='kori-five'&&options?.policy==='gerald';
   const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
-  const reach=id==='pen'?reachControls(search,tr,svg)??rulfControls(search,tr,svg):null;
+  const reach=id==='pen'?reachControls(search,tr,svg)??rulfControls(search,tr,svg)??rehearsalControls(search,tr,svg)??stageControls(search,tr,svg):null;
   const loadUI=loadStudy?loadControls(options,tr,svg):reach;
   const drag=id==='pen'&&!reach?jointDrag(search):undefined;
   const grip=reach?.grip??(drag?'drag':id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard');
-  const listingId=reach?(grip.startsWith('rulf')?'rulf':'pen-reach'):id==='hl15mw'?'hl15':id==='golf-robot'?'policy-golf':entry;
+  const listingId=reach?(reach.id??(grip.startsWith('rehearse')?'pen-rehearsal':grip.startsWith('rulf')?'rulf':'pen-reach')):id==='hl15mw'?'hl15':id==='golf-robot'?'policy-golf':entry;
   const source=window.catalog.entries.find(e=>e.id===listingId);
   const walker=id==='g1walk'?keyboardUI(tr):null;
   const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'&&pool.scene==='cheetah'?tr('Excerpt','原文节选'):tr('Original','原始代码');
@@ -794,7 +796,7 @@ function choose(id,scroll=false,restore=null){
   function listing(){
     selected=-1;
     code.replaceChildren();
-    const traceId=reach?listingId:id;
+    const traceId=reach?.traceId??(reach?listingId:id);
     rows=task.lines.map((line,i)=>{
       const r=document.createElement('div'),button=document.createElement('button');
       button.className='statement';
@@ -934,7 +936,7 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
-      worker=new Worker(new URL('./worker.js?v=arm1',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=penopen1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -1085,7 +1087,7 @@ function choose(id,scroll=false,restore=null){
     const scale=q('.drag-factor select');
     if(scale)scale.onchange=()=>gripPicker.onchange();
     gripPicker.onchange=()=>{
-      if(Number(gripPicker.value)||/^(reach|rulf)/.test(gripPicker.value))return changePen(gripPicker.value);
+      if(Number(gripPicker.value)||/^(reach|rulf|rehearse|catch995|settle|look)/.test(gripPicker.value))return changePen(gripPicker.value);
       const url=new URL(location.href);
       if(gripPicker.value==='drag')url.searchParams.set('jointDrag',scale?.value??'0.6');
       else url.searchParams.delete('jointDrag');

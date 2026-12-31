@@ -3238,5 +3238,16 @@
       "url": "https://raw.githubusercontent.com/chimeraHHH/Heuristic-Learning/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/compare.mp4",
       "source": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/compare.mp4"
     }
+  ],
+  "pen-rehearsal": [
+    {
+      "label": [
+        "Two starts, side by side",
+        "两组开局对照"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/ArtificialZeng/PenRehearsal/6616530a650d6fbe1a734e5c7d988b2031fe4b55/replay.mp4",
+      "source": "https://github.com/ArtificialZeng/PenRehearsal/blob/6616530a650d6fbe1a734e5c7d988b2031fe4b55/replay.mp4"
+    }
   ]
 }

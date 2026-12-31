@@ -1,0 +1,140 @@
+{
+  "chrome": "159.0.8154.113",
+  "seed": 845241,
+  "frames": 3063,
+  "forecasts": 2956,
+  "scored": 39,
+  "maxCenterDelta": 2.7696573923208234e-8,
+  "substepBeforeJump": 208,
+  "counts": {
+    "release": 2,
+    "loop": 4,
+    "shift": 14,
+    "palm": 4,
+    "inverse": 4,
+    "center": 4,
+    "height": 2,
+    "hold": 8,
+    "scale": 4,
+    "offset": 12,
+    "cases": 2,
+    "candidate": 4,
+    "guess": 22,
+    "cmd": 965,
+    "step": 965,
+    "sum": 955,
+    "low": 9,
+    "miss": 21,
+    "short": 12,
+    "best": 3,
+    "perfect": 1,
+    "select": 1,
+    "return": 2,
+    "slot": 2,
+    "write": 2,
+    "advance": 8,
+    "measure": 28,
+    "judge": 1
+  },
+  "paths": {
+    "release": [
+      "tick"
+    ],
+    "loop": [
+      "tick › play › actions",
+      "tick › play › choose › actions"
+    ],
+    "shift": [
+      "tick › play › actions",
+      "tick › play › choose › actions"
+    ],
+    "palm": [
+      "tick › play › actions › infer",
+      "tick › play › choose › possibilities › infer"
+    ],
+    "inverse": [
+      "tick › play › actions › infer",
+      "tick › play › choose › possibilities › infer"
+    ],
+    "center": [
+      "tick › play › actions › infer",
+      "tick › play › choose › possibilities › infer"
+    ],
+    "height": [
+      "tick › play › actions"
+    ],
+    "hold": [
+      "tick › play › actions"
+    ],
+    "scale": [
+      "tick › play › actions"
+    ],
+    "offset": [
+      "tick › play › choose › possibilities"
+    ],
+    "cases": [
+      "tick › play › choose"
+    ],
+    "candidate": [
+      "tick › play › choose"
+    ],
+    "guess": [
+      "tick › play › choose › test"
+    ],
+    "cmd": [
+      "tick › play › choose › test"
+    ],
+    "step": [
+      "tick › play › choose › test"
+    ],
+    "sum": [
+      "tick › play › choose › test"
+    ],
+    "low": [
+      "tick › play › choose › test"
+    ],
+    "miss": [
+      "tick › play › choose"
+    ],
+    "short": [
+      "tick › play › choose › test"
+    ],
+    "best": [
+      "tick › play › choose"
+    ],
+    "perfect": [
+      "tick › play › choose"
+    ],
+    "select": [
+      "tick › play"
+    ],
+    "return": [
+      "tick › play"
+    ],
+    "slot": [
+      "tick"
+    ],
+    "write": [
+      "tick"
+    ],
+    "advance": [
+      "tick"
+    ],
+    "measure": [
+      "tick"
+    ],
+    "judge": [
+      "tick"
+    ]
+  },
+  "choice": 2,
+  "tests": 21,
+  "score": {
+    "passed": true,
+    "turns": 30.724779097757384,
+    "reason": "pass",
+    "floor": null,
+    "touched": 54,
+    "steps": 12000
+  }
+}

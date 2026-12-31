@@ -1,0 +1,896 @@
+{
+  "center_xyz_m": [
+    -0.1,
+    0.0,
+    0.5
+  ],
+  "noiseless_center_e2": 0.2327753274397071,
+  "native": {
+    "plan": "700d1edc64856f1f50a53b4ecd8133a7ec232b63f7a5e9b19ac4a97a93bd9b66",
+    "sample": false,
+    "batch": 16,
+    "python": "3.12.15",
+    "numpy": "2.2.6",
+    "mujoco": "3.15.0",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "wasm": {
+    "plan": "700d1edc64856f1f50a53b4ecd8133a7ec232b63f7a5e9b19ac4a97a93bd9b66",
+    "sample": false,
+    "batch": 16,
+    "node": "v26.15.0",
+    "arch": "arm64",
+    "platform": "darwin",
+    "mujoco": "3.15.0",
+    "fused": true
+  },
+  "upstream": {
+    "365b.py": "03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b",
+    "scene.npz": "04d32013c179d2f3272e0d4bb07e473465a25f9193ab30be94ae449903fd22cc",
+    "eval.py": "9130a1f182bdc7e12cc4635c536236ebbe925ad14209e1d6a874ff2af6d86205"
+  },
+  "max_eye_error": 2.220446049250313e-16,
+  "new": {
+    "distinct_runs_per_engine": 2599,
+    "mode_assignments": 2824,
+    "native_steps": 31188000,
+    "wasm_steps": 15410449,
+    "native_commands": 7797000,
+    "wasm_commands": 3853149,
+    "disagreements": [],
+    "same_turns_2dp": 2540,
+    "max_turns_gap_2dp": 0.08
+  },
+  "selection": {
+    "n": 128,
+    "modes": {
+      "center_blind": {
+        "wasm_pass": 28,
+        "native_pass": 28,
+        "dropped": 89,
+        "other_fail": 11,
+        "dropped_before_1s": 55,
+        "wasm_dropped_with_at_least_10_displayed_turns": 0,
+        "same_flag": 128,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 125,
+        "max_turns_gap_2dp": 0.01,
+        "tick_counts": {
+          "33": 128
+        },
+        "source": {
+          "grid": 128
+        }
+      },
+      "height": {
+        "wasm_pass": 25,
+        "native_pass": 25,
+        "dropped": 93,
+        "other_fail": 10,
+        "dropped_before_1s": 64,
+        "wasm_dropped_with_at_least_10_displayed_turns": 0,
+        "same_flag": 128,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 128,
+        "max_turns_gap_2dp": 0.0,
+        "tick_counts": {
+          "32": 42,
+          "33": 21,
+          "34": 23,
+          "35": 15,
+          "36": 15,
+          "37": 8,
+          "38": 4
+        },
+        "source": {
+          "grid": 128
+        }
+      },
+      "direction_center": {
+        "wasm_pass": 110,
+        "native_pass": 110,
+        "dropped": 18,
+        "other_fail": 0,
+        "dropped_before_1s": 12,
+        "wasm_dropped_with_at_least_10_displayed_turns": 1,
+        "same_flag": 128,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 120,
+        "max_turns_gap_2dp": 0.02,
+        "tick_counts": {
+          "0": 2,
+          "1": 3,
+          "2": 3,
+          "3": 3,
+          "4": 1,
+          "5": 1,
+          "6": 3,
+          "7": 3,
+          "8": 2,
+          "9": 2,
+          "10": 1,
+          "11": 5,
+          "12": 4,
+          "13": 3,
+          "14": 3,
+          "15": 2,
+          "16": 7,
+          "17": 4,
+          "18": 4,
+          "20": 3,
+          "21": 1,
+          "22": 2,
+          "23": 4,
+          "24": 4,
+          "25": 7,
+          "26": 1,
+          "27": 1,
+          "28": 1,
+          "29": 3,
+          "30": 1,
+          "31": 1,
+          "32": 4,
+          "33": 2,
+          "35": 4,
+          "36": 2,
+          "37": 4,
+          "38": 3,
+          "39": 5,
+          "40": 6,
+          "41": 4,
+          "42": 1,
+          "43": 3,
+          "44": 2,
+          "45": 1,
+          "46": 1,
+          "47": 1
+        },
+        "source": {
+          "grid": 128
+        }
+      },
+      "original": {
+        "wasm_pass": 111,
+        "native_pass": 111,
+        "dropped": 17,
+        "other_fail": 0,
+        "dropped_before_1s": 13,
+        "wasm_dropped_with_at_least_10_displayed_turns": 0,
+        "same_flag": 128,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 123,
+        "max_turns_gap_2dp": 0.02,
+        "tick_counts": {
+          "0": 2,
+          "1": 4,
+          "2": 2,
+          "3": 1,
+          "4": 2,
+          "5": 2,
+          "6": 3,
+          "8": 4,
+          "9": 1,
+          "10": 2,
+          "11": 8,
+          "12": 2,
+          "13": 3,
+          "14": 2,
+          "15": 5,
+          "16": 5,
+          "17": 2,
+          "18": 3,
+          "19": 2,
+          "20": 3,
+          "21": 4,
+          "23": 5,
+          "24": 3,
+          "25": 3,
+          "26": 3,
+          "27": 3,
+          "29": 3,
+          "30": 2,
+          "31": 2,
+          "32": 3,
+          "33": 2,
+          "34": 2,
+          "36": 5,
+          "37": 5,
+          "38": 2,
+          "39": 4,
+          "40": 3,
+          "41": 2,
+          "42": 5,
+          "43": 3,
+          "44": 4,
+          "45": 1,
+          "47": 1
+        },
+        "source": {
+          "grid": 128
+        }
+      },
+      "fixed13": {
+        "wasm_pass": 61,
+        "native_pass": 61,
+        "dropped": 67,
+        "other_fail": 0,
+        "dropped_before_1s": 45,
+        "wasm_dropped_with_at_least_10_displayed_turns": 0,
+        "same_flag": 128,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 124,
+        "max_turns_gap_2dp": 0.03,
+        "tick_counts": {
+          "13": 128
+        },
+        "source": {
+          "grid": 128
+        }
+      },
+      "blind": {
+        "wasm_pass": 51,
+        "native_pass": 51,
+        "dropped": 77,
+        "other_fail": 0,
+        "dropped_before_1s": 65,
+        "wasm_dropped_with_at_least_10_displayed_turns": 0,
+        "same_flag": 128,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 122,
+        "max_turns_gap_2dp": 0.05,
+        "tick_counts": {
+          "18": 128
+        },
+        "source": {
+          "grid": 128
+        }
+      },
+      "direction_zero": {
+        "wasm_pass": 20,
+        "native_pass": 20,
+        "dropped": 107,
+        "other_fail": 1,
+        "dropped_before_1s": 52,
+        "wasm_dropped_with_at_least_10_displayed_turns": 0,
+        "same_flag": 128,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 127,
+        "max_turns_gap_2dp": 0.02,
+        "tick_counts": {
+          "0": 3,
+          "1": 6,
+          "2": 5,
+          "3": 2,
+          "5": 4,
+          "7": 5,
+          "8": 4,
+          "9": 6,
+          "10": 2,
+          "11": 2,
+          "13": 3,
+          "14": 1,
+          "15": 2,
+          "16": 1,
+          "17": 3,
+          "18": 2,
+          "19": 2,
+          "20": 2,
+          "21": 3,
+          "22": 4,
+          "23": 5,
+          "24": 7,
+          "25": 4,
+          "26": 1,
+          "27": 1,
+          "28": 4,
+          "29": 2,
+          "31": 1,
+          "32": 1,
+          "33": 3,
+          "34": 3,
+          "35": 5,
+          "36": 1,
+          "38": 3,
+          "39": 2,
+          "40": 3,
+          "41": 2,
+          "42": 2,
+          "43": 2,
+          "44": 4,
+          "45": 6,
+          "46": 2,
+          "47": 2
+        },
+        "source": {
+          "grid": 128
+        }
+      },
+      "fixed36": {
+        "wasm_pass": 28,
+        "native_pass": 28,
+        "dropped": 95,
+        "other_fail": 5,
+        "dropped_before_1s": 64,
+        "wasm_dropped_with_at_least_10_displayed_turns": 0,
+        "same_flag": 128,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 124,
+        "max_turns_gap_2dp": 0.02,
+        "tick_counts": {
+          "36": 128
+        },
+        "source": {
+          "grid": 128
+        }
+      }
+    },
+    "wasm_pairs": {
+      "blind_to_height": {
+        "both": 8,
+        "rescued": 17,
+        "lost": 43,
+        "neither": 60,
+        "delta_pp": -20.3125,
+        "paired_normal95_pp": [
+          -31.683988,
+          -8.941012
+        ]
+      },
+      "blind_to_direction_zero": {
+        "both": 9,
+        "rescued": 11,
+        "lost": 42,
+        "neither": 66,
+        "delta_pp": -24.21875,
+        "paired_normal95_pp": [
+          -34.587291,
+          -13.850209
+        ]
+      },
+      "height_to_original": {
+        "both": 20,
+        "rescued": 91,
+        "lost": 5,
+        "neither": 12,
+        "delta_pp": 67.1875,
+        "paired_normal95_pp": [
+          57.683915,
+          76.691085
+        ]
+      },
+      "direction_zero_to_original": {
+        "both": 18,
+        "rescued": 93,
+        "lost": 2,
+        "neither": 15,
+        "delta_pp": 71.09375,
+        "paired_normal95_pp": [
+          62.631144,
+          79.556356
+        ]
+      },
+      "center_blind_to_height": {
+        "both": 21,
+        "rescued": 4,
+        "lost": 7,
+        "neither": 96,
+        "delta_pp": -2.34375,
+        "paired_normal95_pp": [
+          -7.425966,
+          2.738466
+        ]
+      },
+      "center_blind_to_direction_center": {
+        "both": 26,
+        "rescued": 84,
+        "lost": 2,
+        "neither": 16,
+        "delta_pp": 64.0625,
+        "paired_normal95_pp": [
+          55.169077,
+          72.955923
+        ]
+      },
+      "direction_center_to_original": {
+        "both": 99,
+        "rescued": 12,
+        "lost": 11,
+        "neither": 6,
+        "delta_pp": 0.78125,
+        "paired_normal95_pp": [
+          -6.58997,
+          8.15247
+        ]
+      },
+      "fixed13_to_original": {
+        "both": 53,
+        "rescued": 58,
+        "lost": 8,
+        "neither": 9,
+        "delta_pp": 39.0625,
+        "paired_normal95_pp": [
+          28.583262,
+          49.541738
+        ]
+      },
+      "blind_to_original": {
+        "both": 49,
+        "rescued": 62,
+        "lost": 2,
+        "neither": 15,
+        "delta_pp": 46.875,
+        "paired_normal95_pp": [
+          37.667427,
+          56.082573
+        ]
+      },
+      "fixed36_to_height": {
+        "both": 14,
+        "rescued": 11,
+        "lost": 14,
+        "neither": 89,
+        "delta_pp": -2.34375,
+        "paired_normal95_pp": [
+          -10.019267,
+          5.331767
+        ]
+      },
+      "interaction": {
+        "delta_pp": 3.125,
+        "paired_normal95_pp": [
+          -5.277397,
+          11.527397
+        ]
+      }
+    },
+    "native_pairs": {
+      "blind_to_height": {
+        "both": 8,
+        "rescued": 17,
+        "lost": 43,
+        "neither": 60,
+        "delta_pp": -20.3125,
+        "paired_normal95_pp": [
+          -31.683988,
+          -8.941012
+        ]
+      },
+      "blind_to_direction_zero": {
+        "both": 9,
+        "rescued": 11,
+        "lost": 42,
+        "neither": 66,
+        "delta_pp": -24.21875,
+        "paired_normal95_pp": [
+          -34.587291,
+          -13.850209
+        ]
+      },
+      "height_to_original": {
+        "both": 20,
+        "rescued": 91,
+        "lost": 5,
+        "neither": 12,
+        "delta_pp": 67.1875,
+        "paired_normal95_pp": [
+          57.683915,
+          76.691085
+        ]
+      },
+      "direction_zero_to_original": {
+        "both": 18,
+        "rescued": 93,
+        "lost": 2,
+        "neither": 15,
+        "delta_pp": 71.09375,
+        "paired_normal95_pp": [
+          62.631144,
+          79.556356
+        ]
+      },
+      "center_blind_to_height": {
+        "both": 21,
+        "rescued": 4,
+        "lost": 7,
+        "neither": 96,
+        "delta_pp": -2.34375,
+        "paired_normal95_pp": [
+          -7.425966,
+          2.738466
+        ]
+      },
+      "center_blind_to_direction_center": {
+        "both": 26,
+        "rescued": 84,
+        "lost": 2,
+        "neither": 16,
+        "delta_pp": 64.0625,
+        "paired_normal95_pp": [
+          55.169077,
+          72.955923
+        ]
+      },
+      "direction_center_to_original": {
+        "both": 99,
+        "rescued": 12,
+        "lost": 11,
+        "neither": 6,
+        "delta_pp": 0.78125,
+        "paired_normal95_pp": [
+          -6.58997,
+          8.15247
+        ]
+      },
+      "fixed13_to_original": {
+        "both": 53,
+        "rescued": 58,
+        "lost": 8,
+        "neither": 9,
+        "delta_pp": 39.0625,
+        "paired_normal95_pp": [
+          28.583262,
+          49.541738
+        ]
+      },
+      "blind_to_original": {
+        "both": 49,
+        "rescued": 62,
+        "lost": 2,
+        "neither": 15,
+        "delta_pp": 46.875,
+        "paired_normal95_pp": [
+          37.667427,
+          56.082573
+        ]
+      },
+      "fixed36_to_height": {
+        "both": 14,
+        "rescued": 11,
+        "lost": 14,
+        "neither": 89,
+        "delta_pp": -2.34375,
+        "paired_normal95_pp": [
+          -10.019267,
+          5.331767
+        ]
+      },
+      "interaction": {
+        "delta_pp": 3.125,
+        "paired_normal95_pp": [
+          -5.277397,
+          11.527397
+        ]
+      }
+    }
+  },
+  "validation": {
+    "n": 1024,
+    "modes": {
+      "center_blind": {
+        "wasm_pass": 210,
+        "native_pass": 210,
+        "dropped": 726,
+        "other_fail": 88,
+        "dropped_before_1s": 422,
+        "wasm_dropped_with_at_least_10_displayed_turns": 1,
+        "same_flag": 1024,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 1006,
+        "max_turns_gap_2dp": 0.06,
+        "tick_counts": {
+          "33": 1024
+        },
+        "source": {
+          "new": 1002,
+          "observed": 22
+        }
+      },
+      "height": {
+        "wasm_pass": 219,
+        "native_pass": 219,
+        "dropped": 731,
+        "other_fail": 74,
+        "dropped_before_1s": 444,
+        "wasm_dropped_with_at_least_10_displayed_turns": 2,
+        "same_flag": 1024,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 1012,
+        "max_turns_gap_2dp": 0.08,
+        "tick_counts": {
+          "32": 364,
+          "33": 204,
+          "34": 154,
+          "35": 100,
+          "36": 85,
+          "37": 78,
+          "38": 38,
+          "39": 1
+        },
+        "source": {
+          "new": 1008,
+          "observed": 16
+        }
+      },
+      "direction_center": {
+        "wasm_pass": 879,
+        "native_pass": 879,
+        "dropped": 144,
+        "other_fail": 1,
+        "dropped_before_1s": 92,
+        "wasm_dropped_with_at_least_10_displayed_turns": 0,
+        "same_flag": 1024,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 975,
+        "max_turns_gap_2dp": 0.05,
+        "tick_counts": {
+          "0": 24,
+          "1": 18,
+          "2": 20,
+          "3": 19,
+          "4": 23,
+          "5": 26,
+          "6": 21,
+          "7": 31,
+          "8": 21,
+          "9": 16,
+          "10": 18,
+          "11": 22,
+          "12": 20,
+          "13": 29,
+          "14": 19,
+          "15": 26,
+          "16": 24,
+          "17": 15,
+          "18": 23,
+          "19": 17,
+          "20": 22,
+          "21": 21,
+          "22": 25,
+          "23": 20,
+          "24": 20,
+          "25": 16,
+          "26": 25,
+          "27": 23,
+          "28": 21,
+          "29": 22,
+          "30": 25,
+          "31": 28,
+          "32": 16,
+          "33": 11,
+          "34": 18,
+          "35": 17,
+          "36": 14,
+          "37": 18,
+          "38": 20,
+          "39": 25,
+          "40": 29,
+          "41": 17,
+          "42": 23,
+          "43": 19,
+          "44": 26,
+          "45": 30,
+          "46": 24,
+          "47": 17
+        },
+        "source": {
+          "new": 814,
+          "observed": 184,
+          "fixed13": 26
+        }
+      },
+      "original": {
+        "wasm_pass": 895,
+        "native_pass": 895,
+        "dropped": 129,
+        "other_fail": 0,
+        "dropped_before_1s": 87,
+        "wasm_dropped_with_at_least_10_displayed_turns": 3,
+        "same_flag": 1024,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 976,
+        "max_turns_gap_2dp": 0.04,
+        "tick_counts": {
+          "0": 24,
+          "1": 21,
+          "2": 15,
+          "3": 20,
+          "4": 22,
+          "5": 23,
+          "6": 23,
+          "7": 20,
+          "8": 24,
+          "9": 19,
+          "10": 27,
+          "11": 20,
+          "12": 16,
+          "13": 15,
+          "14": 28,
+          "15": 23,
+          "16": 28,
+          "17": 26,
+          "18": 13,
+          "19": 19,
+          "20": 20,
+          "21": 37,
+          "22": 23,
+          "23": 24,
+          "24": 16,
+          "25": 14,
+          "26": 24,
+          "27": 11,
+          "28": 25,
+          "29": 28,
+          "30": 25,
+          "31": 22,
+          "32": 19,
+          "33": 22,
+          "34": 19,
+          "35": 14,
+          "36": 10,
+          "37": 21,
+          "38": 26,
+          "39": 14,
+          "40": 22,
+          "41": 21,
+          "42": 23,
+          "43": 19,
+          "44": 31,
+          "45": 25,
+          "46": 24,
+          "47": 19
+        },
+        "source": {
+          "observed": 1024
+        }
+      },
+      "fixed13": {
+        "wasm_pass": 417,
+        "native_pass": 417,
+        "dropped": 607,
+        "other_fail": 0,
+        "dropped_before_1s": 427,
+        "wasm_dropped_with_at_least_10_displayed_turns": 0,
+        "same_flag": 1024,
+        "different_flag_seeds": [],
+        "same_turns_2dp": 992,
+        "max_turns_gap_2dp": 0.05,
+        "tick_counts": {
+          "13": 1024
+        },
+        "source": {
+          "fixed13": 1009,
+          "observed": 15
+        }
+      }
+    },
+    "wasm_pairs": {
+      "height_to_original": {
+        "both": 200,
+        "rescued": 695,
+        "lost": 19,
+        "neither": 110,
+        "delta_pp": 66.015625,
+        "paired_normal95_pp": [
+          62.882193,
+          69.149057
+        ]
+      },
+      "center_blind_to_height": {
+        "both": 161,
+        "rescued": 58,
+        "lost": 49,
+        "neither": 756,
+        "delta_pp": 0.878906,
+        "paired_normal95_pp": [
+          -1.101251,
+          2.859063
+        ]
+      },
+      "center_blind_to_direction_center": {
+        "both": 182,
+        "rescued": 697,
+        "lost": 28,
+        "neither": 117,
+        "delta_pp": 65.332031,
+        "paired_normal95_pp": [
+          62.082574,
+          68.581488
+        ]
+      },
+      "direction_center_to_original": {
+        "both": 814,
+        "rescued": 81,
+        "lost": 65,
+        "neither": 64,
+        "delta_pp": 1.5625,
+        "paired_normal95_pp": [
+          -0.749419,
+          3.874419
+        ]
+      },
+      "fixed13_to_original": {
+        "both": 380,
+        "rescued": 515,
+        "lost": 37,
+        "neither": 92,
+        "delta_pp": 46.679688,
+        "paired_normal95_pp": [
+          43.206877,
+          50.152498
+        ]
+      },
+      "interaction": {
+        "delta_pp": 0.683594,
+        "paired_normal95_pp": [
+          -2.514809,
+          3.881996
+        ]
+      }
+    },
+    "native_pairs": {
+      "height_to_original": {
+        "both": 200,
+        "rescued": 695,
+        "lost": 19,
+        "neither": 110,
+        "delta_pp": 66.015625,
+        "paired_normal95_pp": [
+          62.882193,
+          69.149057
+        ]
+      },
+      "center_blind_to_height": {
+        "both": 161,
+        "rescued": 58,
+        "lost": 49,
+        "neither": 756,
+        "delta_pp": 0.878906,
+        "paired_normal95_pp": [
+          -1.101251,
+          2.859063
+        ]
+      },
+      "center_blind_to_direction_center": {
+        "both": 182,
+        "rescued": 697,
+        "lost": 28,
+        "neither": 117,
+        "delta_pp": 65.332031,
+        "paired_normal95_pp": [
+          62.082574,
+          68.581488
+        ]
+      },
+      "direction_center_to_original": {
+        "both": 814,
+        "rescued": 81,
+        "lost": 65,
+        "neither": 64,
+        "delta_pp": 1.5625,
+        "paired_normal95_pp": [
+          -0.749419,
+          3.874419
+        ]
+      },
+      "fixed13_to_original": {
+        "both": 380,
+        "rescued": 515,
+        "lost": 37,
+        "neither": 92,
+        "delta_pp": 46.679688,
+        "paired_normal95_pp": [
+          43.206877,
+          50.152498
+        ]
+      },
+      "interaction": {
+        "delta_pp": 0.683594,
+        "paired_normal95_pp": [
+          -2.514809,
+          3.881996
+        ]
+      }
+    }
+  }
+}

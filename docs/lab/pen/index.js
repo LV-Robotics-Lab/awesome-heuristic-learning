@@ -119,6 +119,14 @@ export function observe(data, drop) {
 }
 
 export async function load({zh,signal,options,accelerate=true}) {
+  if(/^(catch995|settle|look)/.test(options?.grip)){
+    const extension=await import('./stages/index.js');
+    return extension.load({zh,signal,options,accelerate});
+  }
+  if(/^rehearse(-base)?$/.test(options?.grip)){
+    const extension=await import('./rehearsal/index.js');
+    return extension.load({zh,signal,options,accelerate});
+  }
   if(/^rulf(-wide)?(-base|-v1)?$/.test(options?.grip)){
     const extension=await import('./rulf/index.js');
     return extension.load({zh,signal,options,accelerate});

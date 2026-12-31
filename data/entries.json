@@ -24,7 +24,11 @@
       "Velocity limit": "https://x.com/ido_zuk/status/2138329590389194908",
       "Off-center mass": "https://x.com/ido_zuk/status/2138329594948391065",
       "Joint friction": "https://github.com/NanguangChou/unitree-pen-spin-reproduction/tree/a21b32908e93a34159a15c2d13cbba803dfc066d",
-      "Paired releases": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/drag"
+      "Paired releases": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/drag",
+      "HL Try": "https://github.com/Hades-HY-LI/HL-try/tree/f303b54b7554e9e4ab7c66fbbe04d2068b4b66f2",
+      "Camera test": "https://github.com/Hades-HY-LI/HL-try/blob/f303b54b7554e9e4ab7c66fbbe04d2068b4b66f2/docs/lesson.md",
+      "Mask inputs": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=look&seed=1845240#pen",
+      "Input results": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/factors"
     },
     "cover": "pen",
     "size": "365 B",
@@ -75,7 +79,8 @@
       "Readable": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/pen/readable.py",
       "Report": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/README.md",
       "X": "https://x.com/geraldpppppp/status/2138534666034635228",
-      "Earlier post": "https://x.com/geraldpppppp/status/2138531147030397229"
+      "Earlier post": "https://x.com/geraldpppppp/status/2138531147030397229",
+      "Live demo": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=settle&seed=845241#pen"
     },
     "detail": [
       "The author tuned Weng’s eight poses and reported 3,890 successes on 4,096 new drops against 3,585 for the original. The revised hand spins more slowly, about 26 effective turns per minute compared with 31.",
@@ -111,7 +116,10 @@
       "Report": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/README.md",
       "中文": "https://github.com/chimeraHHH/Heuristic-Learning/blob/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/README.zh.md",
       "Trials": "https://github.com/chimeraHHH/Heuristic-Learning/tree/2dd7bb533fbfa56f2000e1cc7db02c9a1afab2ee/pen/results",
-      "X": "https://x.com/0Josephi/status/2138580168906346501"
+      "X": "https://x.com/0Josephi/status/2138580168906346501",
+      "Live demo": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=catch995&seed=845239#pen",
+      "Thick pen": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=catch995-wide&seed=845346#pen",
+      "Wider drops": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=catch995-spread&seed=2010001#pen"
     },
     "detail": [
       "On 1,024 new 16 mm drops the author reports 1,011 successes. Comparing the same starts with Weng’s 365-byte program, 123 misses became catches and 12 passes became misses. The same 995 bytes passed 1,012/1,024 with the 17.6 mm pen.",
@@ -126,6 +134,43 @@
       ]
     },
     "size": "995 B"
+  },
+  {
+    "id": "pen-rehearsal",
+    "category": "control",
+    "name": [
+      "PenRehearsal",
+      "转笔试算"
+    ],
+    "author": "ArtificialZeng",
+    "year": 2026,
+    "summary": [
+      "Before closing its fingers, a hand tries up to eleven openings on seven plausible poses of the same falling pen.",
+      "合拢手指前，程序根据一次观测推测出七种可能的笔姿，最多试算十一种开局。"
+    ],
+    "links": {
+      "Code": "https://github.com/ArtificialZeng/PenRehearsal/blob/6616530a650d6fbe1a734e5c7d988b2031fe4b55/rehearse.py",
+      "Project": "https://github.com/ArtificialZeng/PenRehearsal/tree/6616530a650d6fbe1a734e5c7d988b2031fe4b55",
+      "中文": "https://github.com/ArtificialZeng/PenRehearsal/blob/6616530a650d6fbe1a734e5c7d988b2031fe4b55/README.zh-CN.md",
+      "Protocol": "https://github.com/ArtificialZeng/PenRehearsal/blob/6616530a650d6fbe1a734e5c7d988b2031fe4b55/PLAN.md",
+      "Trials": "https://github.com/ArtificialZeng/PenRehearsal/blob/6616530a650d6fbe1a734e5c7d988b2031fe4b55/paired.csv",
+      "Decisions": "https://github.com/ArtificialZeng/PenRehearsal/blob/6616530a650d6fbe1a734e5c7d988b2031fe4b55/examples.json",
+      "Timing": "https://github.com/ArtificialZeng/PenRehearsal/blob/6616530a650d6fbe1a734e5c7d988b2031fe4b55/planning.csv",
+      "Try 845241": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=rehearse&seed=845241#pen"
+    },
+    "detail": [
+      "On the 128 public drops the original loop passed 111 and the planner passed 114. On 256 additional drops, the planner rescued 23 misses and lost four passes. On a separate 32-drop timing test its median warm decision took 460 ms, up from 0.32 ms. The real trajectory receives no further corrections.",
+      "公开 128 局中，原版通过 111 局，试算版通过 114 局。追加 256 局里，试算救回 23 局，另有 4 局从成功变为失败。作者另测了 32 局，预热后决策耗时中位数从 0.32 毫秒增加到 460 毫秒。正式执行期间不再纠正。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/ArtificialZeng/PenRehearsal/blob/6616530a650d6fbe1a734e5c7d988b2031fe4b55/README.md",
+      "why": [
+        "A short simulation ranks opening moves. Each candidate modifies the timing or targets of Jiayi Weng’s 365-byte loop. The planner depends on the simulator and the original controller.",
+        "用短仿真给候选动作排序，改变翁家翌 365 字节循环的节奏或目标角。规划器运行时仍需原控制器和仿真器。"
+      ]
+    },
+    "size": "3,189 B"
   },
   {
     "id": "pen-reach",

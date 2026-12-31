@@ -1,0 +1,9 @@
+seed,mode,tick,native_turns,native_pass,wasm_seconds,wasm_turns,wasm_outcome,previous_native_turns,previous_native_pass,previous_wasm_seconds,previous_wasm_turns,previous_wasm_outcome
+1845230,original,30,30.818711131703424,1,60.000,30.82,Pass,30.82,1,60.000,30.82,Pass
+1845240,original,28,0.04690399531616573,0,0.825,0.05,Dropped,0.05,0,0.825,0.05,Dropped
+1845241,direction_center,44,30.79056704442791,1,60.000,30.79,Pass,30.79,1,60.000,30.79,Pass
+1845246,height,38,30.77216117098144,1,60.000,30.77,Pass,30.77,1,60.000,30.77,Pass
+1845258,direction_center,8,0.15077301553295744,0,0.950,0.15,Dropped,0.15,0,0.950,0.15,Dropped
+1845302,center_blind,33,30.739545916388252,1,60.000,30.74,Pass,30.74,1,60.000,30.74,Pass
+1845403,center_blind,33,0.22199762823957092,0,0.935,0.22,Dropped,0.22,0,0.935,0.22,Dropped
+1845816,height,32,0.4848440004977941,0,1.160,0.48,Dropped,0.48,0,1.160,0.48,Dropped

@@ -1,0 +1,250 @@
+"""CPython generator probes for the pinned PenRehearsal release.
+
+This module is the browser adapter, not part of the submitted program.
+The adapter exposes only the model operations used by the policy.
+"""
+import hashlib
+import json
+from functools import wraps
+from pathlib import Path
+import runpy
+import sys
+import types
+
+import numpy as np
+
+ROOT = Path("/pen")
+SOURCE = ROOT / "rehearse.py"
+BASE = ROOT / "upstream/365b.py"
+SCENE = ROOT / "upstream/scene.npz"
+RELEASE = "3d5218dd506557da323759ff1b09b1c2a0077984a830248950c8796c185af24d"
+LOOP = "03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b"
+FRICTION = "7271b42dd3fd034ec1e38d102575b7c430f477cb15f6f88e11b099ce8bbeaf03"
+MJB = "c8e7f83c2552225a2f46370e9b04e6d736e67bd8f725d709502a6dcf58fbcc7b"
+
+# The JS end has only the internal forecast model. Its scored twin is private
+# to the evaluator. A shared NumPy work vector avoids 4,000+ object transfers.
+workspace = np.zeros(29 + 28 + 44 + 28 + 12 * _bodies, dtype="<f8")
+q, v, ctrl, friction, pos, rot = np.split(workspace, [29, 57, 101, 129, 129 + 3 * _bodies])
+events = []
+
+
+def path():
+    frame = sys._getframe(1)
+    names = []
+    while frame:
+        if frame.f_code.co_filename == str(SOURCE):
+            names.append(frame.f_code.co_name)
+        frame = frame.f_back
+    return names[::-1]
+
+
+def call(name=None):
+    names = path()
+    if name:
+        names.append(name)
+    events.append(" › ".join(names))
+
+
+def stop(key, data=None):
+    value = {"key": key, "data": data, "owner": " › ".join(path()),
+             "calls": events.copy()}
+    events.clear()
+    return value
+
+
+class MjModel:
+    @classmethod
+    def from_binary_path(cls, filename, files):
+        call("MjModel.from_binary_path")
+        if hashlib.sha256(files[filename]).hexdigest() != MJB:
+            raise ValueError("Wrong internal model")
+        _restore_friction()
+        m = cls()
+        m.dof_frictionloss = friction
+        return m
+
+
+class MjData:
+    def __init__(self, model):
+        call("MjData")
+        self.qpos = q
+        self.qvel = v
+        self.ctrl = ctrl
+        self.xpos = pos.reshape((-1, 3))
+        self.xmat = rot.reshape((-1, 9))
+        self.time = 0.
+
+
+def reset(m, d):
+    call("mj_resetData")
+    d.time = _reset()
+
+
+def forward(m, d):
+    call("mj_forward")
+    d.time = _forward()
+
+
+def step(m, d):
+    call("mj_step")
+    d.time = _step()
+
+
+def logged_program(file):
+    if Path(file) != BASE:
+        raise ValueError("Wrong controller path")
+    call("run_path")
+    result = runpy.run_path(str(file))
+    run = result["play"]
+
+    @wraps(run)
+    def play(eye):
+        call("365b.play")
+        return run(eye)
+
+    result["play"] = play
+    return result
+
+
+# A yield from the original actions() is an ndarray. Instrumentation stops
+# are dictionaries. Keep the two original consumers eager and lazy respectively.
+def collect(items):
+    rows = []
+    for item in items:
+        if isinstance(item, dict):
+            yield item
+        else:
+            rows.append(item)
+    return rows
+
+
+def numbered(items):
+    idx = 0
+    for item in items:
+        if isinstance(item, dict):
+            yield None, item
+        else:
+            yield idx, item
+            idx += 1
+
+
+def action(key, parameter, sequence):
+    yield stop(key, [parameter, len(sequence), sequence[0, 0]])
+    yield sequence
+
+
+def instrument(source):
+    """Insert stops in this exact revision. Preserve original arithmetic and tests."""
+    assert hashlib.sha256(source).hexdigest() == RELEASE
+    output = []
+    for i, line in enumerate(source.decode().splitlines(), 1):
+        # Convert calls that suspend into delegated generators.
+        line = line.replace("infer(eye)", "(yield from infer(eye))") if i in (65, 76) else line
+        if i in (64, 68, 73):
+            args = {64: "'shift', phase", 68: "'hold', lag", 73: "'scale', scale"}[i]
+            line = line.replace("yield ", "yield from _action(" + args + ", ")
+        if i in (64, 69, 73):
+            line += ")"
+        if i == 87:
+            line = line.replace("possibilities(eye)", "(yield from possibilities(eye))")
+        if i == 91:
+            line = line.replace("enumerate(actions(eye))", "_numbered(actions(eye))")
+        if i == 95:
+            line = line.replace("test(g,a)", "(yield from test(g,a))")
+        if i == 104:
+            line = line.replace("list(actions(eye))", "(yield from _collect(actions(eye)))")
+            line = line.replace("choose(eye)", "(yield from choose(eye))")
+        if i == 105:
+            line = line.replace("return ", "_commands = ")
+        if i == 52:
+            line = line.replace("return False", "yield _stop('low',[total,*d.qpos[22:25]]);return False")
+        if i == 57:
+            # Evaluate the existing short-circuit predicate once, then suspend.
+            line = line.replace("return ", "_ok=")
+        if i == 96:
+            line = line.replace("break", "yield _stop('prune',[misses,best]);break")
+        if i == 100:
+            line = line.replace("break", "yield _stop('perfect',which);break")
+        output.append(line)
+        if i in (11, 17, 33, 60, 75, 86, 103):
+            output.append("    _call()")
+        if i in AFTER:
+            output.extend(AFTER[i].splitlines())
+    return compile("\n".join(output), str(SOURCE), "exec")
+
+
+AFTER = {
+    21: "    yield _stop('palm',d.xpos[1].tolist())",
+    24: "    yield _stop('inverse',[*xyz,*v])",
+    30: "    yield _stop('center',est.tolist())",
+    43: "    yield _stop('guess',guess.tolist())",
+    48: "        yield _stop('cmd',d.time)",
+    51: "        yield _stop('step',d.time)",
+    56: "        yield _stop('sum',total)",
+    57: """    yield _stop('short',[bool(_ok),total,*d.qpos[22:25]])
+    return _ok""",
+    61: "    yield _stop('loop',l)",
+    65: "    yield _stop('height',h)",
+    83: "            yield _stop('offset',out[-1].tolist())",
+    87: "    yield _stop('cases',[g.tolist() for g in cases])",
+    91: """        if idx is None:
+            yield a
+            continue
+        yield _stop('candidate',[idx,len(a)])""",
+    95: "            yield _stop('miss',[count,misses,best])",
+    99: "            yield _stop('best',[which,best])",
+    104: "    yield _stop('select',len(a))",
+    105: """    yield _stop('return', [len(_commands[0]), _commands[0] + _commands[1]])
+    return _commands""",
+}
+
+
+def install(rehearsing):
+    if hashlib.sha256(BASE.read_bytes()).hexdigest() != LOOP:
+        raise ValueError("Wrong upstream policy")
+    if not rehearsing:
+        return
+    model = np.fromfile(ROOT / "hand.mjb", dtype=np.uint8)
+    if hashlib.sha256(model).hexdigest() != MJB:
+        raise ValueError("Wrong MJB")
+    kinetic, static, speed = json.loads(_plant)
+    # static - dynamic in the submitted plant must use the two original
+    # float32 arrays before the later multiplication by a float64 array.
+    b, a, speed = np.asarray(kinetic, "<f4"), np.asarray(static, "<f4"), np.asarray(speed, "<f8")
+    if hashlib.sha256(b.tobytes() + a.tobytes() + speed.tobytes()).hexdigest() != FRICTION:
+        raise ValueError("Wrong joint friction")
+    np.savez(SCENE, mjb=model, dynamic=b, static=a, speed=speed)
+    (ROOT / "hand.mjb").unlink()
+    mj = types.ModuleType("mujoco")
+    mj.MjModel = MjModel
+    mj.MjData = MjData
+    mj.mj_resetData = reset
+    mj.mj_forward = forward
+    mj.mj_step = step
+    sys.modules["mujoco"] = mj
+    env = dict(__file__=str(SOURCE), _call=call, _stop=stop,
+               _collect=collect, _numbered=numbered, _action=action)
+    exec(instrument(SOURCE.read_bytes()), env)
+    env["run_path"] = logged_program
+    return env["play"]
+
+
+rehearse = install(_planner)
+
+
+def plan(eye_json):
+    events.clear()
+    eye = list(np.asarray(json.loads(eye_json)))
+    if rehearse:
+        # run_path in the challenge creates a fresh lru_cache per drop.
+        rehearse.__globals__["plant"].cache_clear()
+        yield from rehearse(eye)
+    else:
+        intro, loop = logged_program(BASE)["play"](eye)
+        yield stop("return", [len(intro), intro + loop])
+
+
+def stream(eye_json):
+    for event in plan(eye_json):
+        yield json.dumps(event, allow_nan=False, separators=(",", ":"))

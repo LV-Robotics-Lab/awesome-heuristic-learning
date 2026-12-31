@@ -1,0 +1,77 @@
+.stage-head:has(.opening-picker) .opening-seed select{width:8.15ch}
+.stage-head:has(.opening-picker){padding-inline:12px;gap:7px}
+.opening-picker button[aria-pressed=true]{background:#61371f;color:#ffc69d}
+.stage:has(.opening-picker) .measure{justify-content:space-between;gap:6px}
+.stage:has(.opening-picker) .pen-grip select{max-width:225px}
+.opening-strip:not([hidden]){
+  display:flex;gap:9px;align-items:center;position:absolute;bottom:65px;left:130px;
+  color:#dddcd7;border-radius:7px;padding:7px 9px;background:#161a18e8;
+  border:1px solid #46514d;font:12px/1.15 var(--mono);pointer-events:none;
+}
+.opening-strip>div{display:flex;gap:3px}
+.opening-strip b{font-family:inherit;font-weight:500;color:#b7dcd2;min-width:6ch}
+.opening-strip i{
+  min-width:1.45em;font-style:normal;padding:3px 0;border-radius:3px;
+  text-align:center;background:#2a302f;color:#a8b2ac;
+}
+.opening-strip .lit,.opening-cells span.lit{background:#ff7847;color:#20130e}
+.opening-strip>span{min-width:7ch;text-align:right}
+.opening-raw .active-param{border-radius:2px;color:#151614;background:#ff996d}
+.opening-raw .active-shift{border-radius:2px;color:#101417;background:#91d1f7}
+.opening-raw .opening-control{font-size:0}
+.opening-raw .opening-control::after{content:attr(data-escape);font-size:var(--code-size)}
+.opening-angles{
+  background:#171a18;border:1px solid #3d4844;border-radius:8px;padding:11px;
+  font:12px/1.55 var(--mono);color:#e1e6e1;min-width:0;overflow-wrap:anywhere;
+}
+.opening-angles select{color:inherit;background:#2b312d;font:inherit;border:1px solid #555e58;border-radius:5px;padding:3px}
+.opening-angles label{display:flex;align-items:center;gap:8px;margin:9px 0;flex-wrap:wrap}
+.opening-angles output{color:#bde7da}
+.opening-eye,.opening-equation{white-space:pre-wrap}
+.opening-cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.opening-cells span{background:#303834;border-radius:4px;text-align:center;padding:3px}
+.opening-cells i,.opening-cells b{display:block;font-style:normal;font-weight:500;font-size:inherit}
+.opening-cells i{opacity:.85;font-size:10px}
+.opening-equation{color:#ffbc92;margin-block:9px}
+.opening-angles summary{cursor:pointer}
+.opening-angles table{font:inherit;width:100%;border-collapse:collapse;margin-top:4px}
+.opening-angles :is(th,td){font:inherit;text-align:right;border-bottom:1px solid #364039;padding:3px 5px}
+.bench:has(.opening-picker) .statement code{word-break:break-word}
+.bench:not(.explaining):has(.opening-picker) .listing>div:nth-child(2):not(.picked) code{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden
+}
+@container stage (max-width:625px){
+  .stage-head:has(.opening-picker) strong,.stage-head:has(.opening-picker) .seed span{display:none}
+}
+@container stage (max-width:535px){
+  .opening-strip:not([hidden]){left:116px;gap:5px;padding:6px;font-size:10px}
+}
+@container stage (max-width:440px){
+  .stage-head:has(.opening-picker){padding-inline:6px;gap:4px}
+  .stage-head:has(.opening-picker) .elapsed{font-size:10px}
+  .stage:has(.opening-picker) .pen-grip select{max-width:165px}
+  .opening-picker button{padding:5px;font-size:11px}
+  .opening-strip:not([hidden]){left:99px;bottom:61px;gap:4px;padding:5px;font-size:10px}
+  .opening-strip i{min-width:1.35em}
+  .stage:has(.opening-picker) .measure>span{gap:3px}
+  .stage:has(.opening-picker) .measure :is(small,b){font-size:11px}
+}
+@container stage (max-width:410px){
+  .opening-strip b{display:none}
+  .opening-strip>div{gap:1px}
+}
+@container stage (max-width:370px){
+  .stage-head:has(.opening-picker) .elapsed{position:absolute;top:91px;right:12px;z-index:1}
+  .opening-strip:not([hidden]){left:92px;padding:4px;gap:2px}
+  .opening-strip i{min-width:1.19em}
+  .opening-strip>span{display:none}
+}
+@media(max-width:480px){
+  .opening-angles{font-size:11px;padding:8px}
+  .opening-cells{gap:2px}
+  .opening-cells span{padding:3px 1px}
+}
+.stage-head .seed.opening-picker select{width:auto;max-width:16ch}
+@container stage (max-width:440px){
+  .stage-head .seed.opening-picker select{max-width:14ch;font-size:11px}
+}

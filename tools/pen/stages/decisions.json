@@ -1,0 +1,93 @@
+{
+  "catch995": {
+    "calls": 1152,
+    "values": 2433024,
+    "max_abs_rad": 4.440892098500626e-16,
+    "different_values": 48936,
+    "different_calls": 367
+  },
+  "catch995-base": {
+    "calls": 1152,
+    "values": 1216512,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "catch995-spread": {
+    "calls": 512,
+    "values": 1081344,
+    "max_abs_rad": 4.440892098500626e-16,
+    "different_values": 24960,
+    "different_calls": 170
+  },
+  "catch995-spread-base": {
+    "calls": 512,
+    "values": 540672,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "catch995-wide-thick": {
+    "calls": 1152,
+    "values": 1216512,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "look": {
+    "calls": 1152,
+    "values": 1216512,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "look-blind": {
+    "calls": 1152,
+    "values": 1216512,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "look-center": {
+    "calls": 1152,
+    "values": 1216512,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "look-direction": {
+    "calls": 1152,
+    "values": 1216512,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "look-height": {
+    "calls": 1152,
+    "values": 1216512,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "look-zero": {
+    "calls": 1152,
+    "values": 1216512,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "settle": {
+    "calls": 1152,
+    "values": 1593856,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  },
+  "settle-skip": {
+    "calls": 1152,
+    "values": 1593856,
+    "max_abs_rad": 0.0,
+    "different_values": 0,
+    "different_calls": 0
+  }
+}

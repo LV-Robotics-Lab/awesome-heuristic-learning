@@ -1,0 +1,22 @@
+{
+  "browser": "159.0.8154.113",
+  "runs": 12,
+  "variants": [
+    "base",
+    "ours"
+  ],
+  "seeds": [
+    179299,
+    845230,
+    845231,
+    845241,
+    845286,
+    845321
+  ],
+  "trials": 183,
+  "excluded": [
+    "seconds",
+    "fused"
+  ],
+  "differences": []
+}
