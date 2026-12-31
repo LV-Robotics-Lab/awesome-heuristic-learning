@@ -1,5 +1,5 @@
-import {golfOptions,golfBytes} from '../classic-golf/menu.js?v=ipgolf1';
-import {special,walkerMenu} from '../koriwalker/menu.js?v=ipgolf1';
+import {golfOptions,golfBytes} from '../classic-golf/menu.js?v=rgbg1';
+import {special,walkerMenu} from '../koriwalker/menu.js?v=rgbg1';
 import {nested} from '../calls.js';
 import {environment,simulate,height} from './dynamics.js?v=torque';
 import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=paths';
@@ -219,6 +219,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
         opt.disabled=!tree;
         version.replaceChildren(new Option(t('Revised','改进版'),'improved'),new Option(t('Initial','初版'),'initial'),opt,
           new Option('178 B','treeyeert'));
+        if(switchClassic)version.add(new Option('RGB · 6 × 257','gauges'));
         if(!update&&params.get('policy')==='treeyeert')version.value='treeyeert';
         if(!tree)loadTree().then(()=>{
           if(signal.aborted||!opt.isConnected)return;
@@ -234,6 +235,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
       if(switchClassic&&golfBytes[key])version.add(new Option('Policy Golf · '+golfBytes[key]+' B','golf'));
       if(!update&&params.get('policy')==='initial')version.value='initial';
     }
+    if(version.value==='gauges')return switchClassic('acro','gauges','3088134597945439696');
     if(version.value==='golf')return switchClassic(key,'golf',start.value);
     policy=version.value;
     treeLink.hidden=policy!=='tree';

@@ -1,0 +1,55 @@
+{
+  "pin": "9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474",
+  "source": {
+    "policies/A.py": [
+      546,
+      "2611b1bf7fc529ed05051fea4b289451eb0e11574fe1ef0294796a0ad13c2ac0"
+    ],
+    "policies/B1_2.py": [
+      2758,
+      "e3236997cc811744edd6354e17a0d1fb85f99e37b64d5a254268847dbe2a639e"
+    ],
+    "policies/B2_2.py": [
+      2890,
+      "739bad171b41503cb9aa07e07b02f42459277a62fa24878548aad431e6b25170"
+    ],
+    "policies/B3_2.py": [
+      3279,
+      "f6e84032a9690fd4d50c257dc8914e26e618285165f3a6509641d0c78e55ee2c"
+    ],
+    "policies/C1_2.py": [
+      3065,
+      "35580ad5f8915f9dbd8ad51436ff3de1e6ad71a397ff83cd41c44aeb9a2dba66"
+    ],
+    "policies/C2_2.py": [
+      3046,
+      "5d8416ce6354fd2dbd7c52dd02a1faf896c8c973d43fecf9346e7c3e29dc7c87"
+    ],
+    "policies/C3_2.py": [
+      3718,
+      "1e32c97aa38e6f57e5040187c5d2a3c67dfcdc791d23ce6ea6bc083c358134ca"
+    ],
+    "task/judge.py": [
+      1550,
+      "c0e04c66680a4a59a85d015cf4e8ed1a2b6a65a78d775032114b367bcc9d1b10"
+    ]
+  },
+  "local": {
+    "gym.bin": [
+      216024,
+      "d917a805f27bb86b9532341d1770da9c0e1f0fc2da9c48652ded52518ccc4b45"
+    ],
+    "LICENSE-gymnasium.txt": [
+      1104,
+      "7dacaa9772e856aee6943b32ef663d3634d91d72ec7bbc74d136943673f91e18"
+    ],
+    "LICENSE-typing_extensions.txt": [
+      13936,
+      "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    ],
+    "starts.json": [
+      100562,
+      "e68d55ad8425404c007ebc0e071abf1b5de28271774c739a7f776c305d333f9a"
+    ]
+  }
+}

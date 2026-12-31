@@ -1,4 +1,4 @@
-import {configure} from './menu.js?v=ipgolf1';
+import {configure} from './menu.js?v=rgbg1';
 import {setup} from './view.js';
 import {inspector} from './inspector.js';
 import {scene} from './scene.js';

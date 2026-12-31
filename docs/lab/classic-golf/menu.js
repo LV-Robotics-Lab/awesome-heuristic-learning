@@ -29,7 +29,7 @@ export function configure(panel,t,switchClassic){
     if(['cart','mountain','acro'].includes(key)){
       policy.add(new Option(t('Revised','改进版'),'improved'));
       policy.add(new Option(t('Initial','初版'),'initial'));
-      if(key==='acro')policy.add(new Option('178 B','treeyeert'));
+      if(key==='acro')policy.append(new Option('178 B','treeyeert'),new Option('RGB · 6 × 257','gauges'));
     }
     policy.disabled=policy.length===1;
     const saved=start.value||params.get('start');
@@ -56,6 +56,7 @@ export function configure(panel,t,switchClassic){
   }
   options();
   function old(env,name){
+    if(name==='gauges')return switchClassic('acro',name,'3088134597945439696');
     switchClassic(env,name,Number(start.value)<1050?start.value:1000);
   }
   return {

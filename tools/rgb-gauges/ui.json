@@ -1,0 +1,203 @@
+{
+  "version": "159.0.8154.113",
+  "checks": [
+    {
+      "name": "from RGB to RK4",
+      "stack": [
+        "decide",
+        "observe"
+      ],
+      "acc": 772,
+      "physical": [
+        "AcrobotEnv._dsdt",
+        "AcrobotEnv._dsdt",
+        "AcrobotEnv._dsdt",
+        "AcrobotEnv._dsdt",
+        "rk4",
+        "AcrobotEnv._terminal",
+        "AcrobotEnv.step",
+        "TimeLimit.step",
+        "Game.step"
+      ]
+    },
+    {
+      "name": "pause",
+      "steps": [
+        12,
+        12
+      ]
+    },
+    {
+      "name": "first pair",
+      "steps": [
+        76,
+        64
+      ]
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 1440,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 1200,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 1024,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 890,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 821,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 820,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 760,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 590,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 480,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 414,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 390,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 360,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 320,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "en",
+      "width": 1280,
+      "over": []
+    },
+    {
+      "name": "reset to 2",
+      "steps": [
+        69,
+        63
+      ]
+    },
+    {
+      "name": "reset to 3",
+      "steps": [
+        71,
+        63
+      ]
+    },
+    {
+      "name": "reset to 0",
+      "steps": [
+        323
+      ]
+    },
+    {
+      "name": "layout",
+      "lang": "zh-CN",
+      "width": 390,
+      "over": []
+    },
+    {
+      "name": "third pair reversal",
+      "steps": [
+        64,
+        77
+      ]
+    },
+    {
+      "name": "layout",
+      "lang": "zh-CN",
+      "width": 320,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "zh-CN",
+      "width": 375,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "zh-CN",
+      "width": 520,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "zh-CN",
+      "width": 610,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "zh-CN",
+      "width": 850,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "zh-CN",
+      "width": 925,
+      "over": []
+    },
+    {
+      "name": "layout",
+      "lang": "zh-CN",
+      "width": 1200,
+      "over": []
+    },
+    {
+      "name": "reset in wider range"
+    },
+    {
+      "name": "through Gymnasium 1.4.0 and back"
+    }
+  ]
+}

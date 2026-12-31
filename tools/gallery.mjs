@@ -43,6 +43,7 @@ const choices=[
   ['#hl15mw','4,997'],['?task=StickPull&layout=74&revision=loss#hl15mw','4,997'],
   ['?task=push&layout=559#hl15','133,881'],['?task=buds&layout=1244&actor=ref#hl15','14,484'],
   ['#jepa-jiufeng','0.70'],['?task=tracking&revision=scheduled&layout=40100#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
+  ['?env=acro&policy=gauges&gauge=B1_2&start=3088134597945439696#classic','198,641'],
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#cbwbt','15,000'],['?clip=unitree_g1&condition=hardware#cbwbt','54,000'],['?clip=t2&level=0#cbwbt','54,000'],
   ['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],

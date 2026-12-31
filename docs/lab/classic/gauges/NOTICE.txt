@@ -1,0 +1,34 @@
+Acrobot-v1 with six RGB input gauges
+
+The browser fetches the seven T2 programs and task/judge.py from baryon,
+https://github.com/baryon/heuristic-learning-lab/tree/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback
+The raw repository is the primary origin. The same revision at jsDelivr is
+the fallback. Source files are verified in the worker by byte count and
+SHA-256 against release.json. This distribution includes no T2 Python
+source or recorded actions. starts.json lists public start identifiers
+and native reset checks. The interactive display uses its own drawings.
+
+gym.bin is an importable ZIP assembled from the Gymnasium 1.2.3 and
+typing_extensions 4.16.0 distributions. It includes the modules loaded
+by this single Gymnasium task, with multiprocessing vector and shared
+memory imports left out of the vector package initializers for WASM.
+The Acrobot implementation, reset, integration and wrappers are intact.
+
+Gymnasium · MIT
+Copyright (c) 2016 OpenAI
+Copyright (c) 2022 Farama Foundation
+https://github.com/Farama-Foundation/Gymnasium/tree/v1.2.3
+See LICENSE-gymnasium.txt and the license inside gym.bin.
+
+Acrobot also credits RLPy
+Copyright 2013, RLPy http://acl.mit.edu/RLPy
+Alborz Geramifard, Robert H. Klein, Christoph Dann, William Dabney,
+Jonathan P. How. The notice and credits remain in the source.
+See LICENSE-RLPy.txt from https://github.com/rlpy/rlpy/blob/master/LICENSE.txt
+SHA-256 82f138ae8500fad68cb2668faf00a91d2c48065a98f8997910d11c06933820fd
+
+typing_extensions
+https://pypi.org/project/typing-extensions/4.16.0/
+See LICENSE-typing_extensions.txt and the license inside gym.bin.
+
+Python, Pyodide and NumPy use the gallery's existing distribution.

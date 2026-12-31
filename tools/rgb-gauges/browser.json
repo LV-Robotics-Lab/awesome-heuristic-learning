@@ -1,0 +1,297 @@
+{
+  "plain": {
+    "version": "159.0.8154.113",
+    "versions": [
+      "3.14.2",
+      "2.4.6",
+      "1.2.3"
+    ],
+    "native": {
+      "pin": "9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474",
+      "versions": [
+        "3.12.15",
+        "2.4.1",
+        "1.2.3"
+      ],
+      "host": "Darwin arm64",
+      "script": "7e4db1afe832ae3de5687ef131fe69afbe946e4836570c1c1ff0539a00528a57",
+      "paired": "0e8c53d315d6efb67378c4da3bbb731614a2e3aa30a95c8d30a2aa2a799da04c"
+    },
+    "instrumented": false,
+    "hash": "facfe1b3a9ad00c9e9beb822675a13c1ed8df734eda2ea9d106d7d2bd9f174ea",
+    "origins": {
+      "policies/A.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/A.py",
+      "policies/B1_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/B1_2.py",
+      "policies/B2_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/B2_2.py",
+      "policies/B3_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/B3_2.py",
+      "policies/C1_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/C1_2.py",
+      "policies/C2_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/C2_2.py",
+      "policies/C3_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/C3_2.py",
+      "task/judge.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/task/judge.py"
+    },
+    "count": 2800,
+    "steps": 198646,
+    "wins": 2800,
+    "tested": 198641,
+    "sameInputMismatch": 0,
+    "cloneEpisodes": 7,
+    "cloneFrames": 1779,
+    "authorTraces": 2793,
+    "nativeTraces": 2793,
+    "nativeSteps": 2799,
+    "authorSteps": 2798,
+    "nativeActions": 2799,
+    "nativeFrames": 2793
+  },
+  "live": {
+    "version": "159.0.8154.113",
+    "versions": [
+      "3.14.2",
+      "2.4.6",
+      "1.2.3"
+    ],
+    "native": {
+      "pin": "9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474",
+      "versions": [
+        "3.12.15",
+        "2.4.1",
+        "1.2.3"
+      ],
+      "host": "Darwin arm64",
+      "script": "7e4db1afe832ae3de5687ef131fe69afbe946e4836570c1c1ff0539a00528a57",
+      "paired": "0e8c53d315d6efb67378c4da3bbb731614a2e3aa30a95c8d30a2aa2a799da04c"
+    },
+    "instrumented": true,
+    "hash": "79da3891902a31bdae0578e2b8bdd52bde460df4c5c0ddbf135269d93e55cbc0",
+    "origins": {
+      "policies/A.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/A.py",
+      "policies/B1_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/B1_2.py",
+      "policies/B2_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/B2_2.py",
+      "policies/B3_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/B3_2.py",
+      "policies/C1_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/C1_2.py",
+      "policies/C2_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/C2_2.py",
+      "policies/C3_2.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/policies/C3_2.py",
+      "task/judge.py": "https://raw.githubusercontent.com/baryon/heuristic-learning-lab/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/task/judge.py"
+    },
+    "count": 2800,
+    "steps": 198646,
+    "wins": 2800,
+    "tested": 198641,
+    "sameInputMismatch": 0,
+    "cloneEpisodes": 7,
+    "cloneFrames": 1779,
+    "authorTraces": 2793,
+    "nativeTraces": 2793,
+    "nativeSteps": 2799,
+    "authorSteps": 2798,
+    "nativeActions": 2799,
+    "nativeFrames": 2793
+  },
+  "checks": {
+    "matched_live_steps": 198646,
+    "shared_step_actions": 198641,
+    "shared_step_action_differences": 0,
+    "matched_native_same_input_traces": 2800,
+    "official_native_match": 2793,
+    "divergent_unquantized_starts": {
+      "2108742464830733641": [
+        "f49ea58339058c3b985cc7215b52ccf673da707ae377011f11cbeb288da90a8d",
+        "02c410eb5e568d3e7ceabce9682de8fdcc515b1a43c9307b0adf41deb5fe47ef"
+      ]
+    }
+  },
+  "groups": {
+    "stress": {
+      "cost": {
+        "A": 95.11,
+        "B1_2": 69.49,
+        "C1_2": 67.39,
+        "B2_2": 67.43,
+        "C2_2": 63.58,
+        "B3_2": 67.55,
+        "C3_2": 65.54
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "mean_difference": 2.1,
+          "faster_C": 45,
+          "same": 8,
+          "faster_B": 47
+        },
+        {
+          "pair": 2,
+          "mean_difference": 3.85,
+          "faster_C": 69,
+          "same": 21,
+          "faster_B": 10
+        },
+        {
+          "pair": 3,
+          "mean_difference": 2.01,
+          "faster_C": 56,
+          "same": 19,
+          "faster_B": 25
+        }
+      ],
+      "mean_B_minus_C": 2.6533333333333333
+    },
+    "test": {
+      "cost": {
+        "A": 91.92,
+        "B1_2": 73.07666666666667,
+        "C1_2": 65.17666666666666,
+        "B2_2": 67.71333333333334,
+        "C2_2": 63.43333333333333,
+        "B3_2": 70.48,
+        "C3_2": 64.99
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "mean_difference": 7.9,
+          "faster_C": 187,
+          "same": 0,
+          "faster_B": 113
+        },
+        {
+          "pair": 2,
+          "mean_difference": 4.28,
+          "faster_C": 172,
+          "same": 64,
+          "faster_B": 64
+        },
+        {
+          "pair": 3,
+          "mean_difference": 5.49,
+          "faster_C": 202,
+          "same": 78,
+          "faster_B": 20
+        }
+      ],
+      "mean_B_minus_C": 5.890000000000001
+    }
+  },
+  "differing_digests": {
+    "A-3088134597945439696": {
+      "steps": [
+        333,
+        323,
+        323
+      ],
+      "trace": [
+        "6a7660c77be5fc0e8905b58110f7399c13241d56d6470871caa4afcf6027ed3f",
+        "b199b2e1fe28b52ac5e59ffa233d5c5c2d30dcca7ab52864044410cab3a9d4fd",
+        "4a35632ebd42ba34029a898219fe872386b42c1721088243ddf2a55f1dd6275c"
+      ],
+      "first_rgb_step": 289,
+      "common_actions_differ": 0,
+      "max_raw_state_delta": 4.242407999932764
+    },
+    "A-4485765877839678930": {
+      "steps": [
+        163,
+        163,
+        163
+      ],
+      "trace": [
+        "07ee7f710e3c3a91f8aaad8547bd0526cd90b59d97b9d541aa87e5119a6b2b2c",
+        "a21613614dd06a8fb26a3fddb69d9bbf6ee885c65185df3627db6cf3af983cd0",
+        "07ee7f710e3c3a91f8aaad8547bd0526cd90b59d97b9d541aa87e5119a6b2b2c"
+      ],
+      "first_rgb_step": 163,
+      "common_actions_differ": 0,
+      "max_raw_state_delta": 0.004193630051707586
+    },
+    "A-6030727679941187049": {
+      "steps": [
+        258,
+        258,
+        258
+      ],
+      "trace": [
+        "2c0696159b09f464e4e06dc56f157fcab1b499157019389462bb8017188d9cc4",
+        "2c0696159b09f464e4e06dc56f157fcab1b499157019389462bb8017188d9cc4",
+        "79cce47f927c428b0f991b0c076687bcc5b7fa898a9917117d3166564b4be91b"
+      ],
+      "first_rgb_step": 241,
+      "common_actions_differ": 0,
+      "max_raw_state_delta": 0.0003919575120612251
+    },
+    "A-1338609855491315944": {
+      "steps": [
+        373,
+        373,
+        373
+      ],
+      "trace": [
+        "c2a940c5c94d0a2b249058c1084cd8ec468e8e586428dbb1ac5c8cdbea604b2f",
+        "df5de0c7e336ca601d2780b9fc6861148651f5821250ec2c738cd47f9642c7f2",
+        "02a1822d8948991938474db974354b08190e166393d56ab92e640f4253197411"
+      ],
+      "first_rgb_step": 353,
+      "common_actions_differ": 0,
+      "max_raw_state_delta": 0.17567033515127406
+    },
+    "A-8288083644044454022": {
+      "steps": [
+        310,
+        305,
+        310
+      ],
+      "trace": [
+        "113263c67f0257b21be875bc9edfd67ec611e1d0868d03e0552034544c42c085",
+        "40f71714733e77091fce90e1aad0bb42cc766a4cc436931c2cc3bd77f0ed5965",
+        "5a8f97459f986c4507a5b8ba76524cc596e837fe84d5c744dd604fee4e58b877"
+      ],
+      "first_rgb_step": 260,
+      "common_actions_differ": 0,
+      "max_raw_state_delta": 15.722278367977042
+    },
+    "A-2481471060792779460": {
+      "steps": [
+        212,
+        212,
+        212
+      ],
+      "trace": [
+        "f5a14252451cf53c0ab2b3253f7688043e6a84e6ade90307e89b42cf9aee9713",
+        "b6a7b3b5bf942db357e73fa06f2c4a4df5a35c6a12071808dc089f3e75b7dd05",
+        "b6a7b3b5bf942db357e73fa06f2c4a4df5a35c6a12071808dc089f3e75b7dd05"
+      ],
+      "first_rgb_step": "",
+      "common_actions_differ": 0,
+      "max_raw_state_delta": 0.005952139657516398
+    },
+    "A-1964250563522369224": {
+      "steps": [
+        213,
+        212,
+        212
+      ],
+      "trace": [
+        "ea1c5406f17219e6808bdaea589afea8d525b1d450007f7a35e0cb9051c4ebad",
+        "1b73b923c8f33824c61c989e34e5fbec09e920879e62a4dfd68475b7261d64be",
+        "0385c8ffb7c667cb24f5ab3c81f42385832a921955186ed100a46b3bcb57b9d6"
+      ],
+      "first_rgb_step": 208,
+      "common_actions_differ": 0,
+      "max_raw_state_delta": 1.6196989677294251
+    },
+    "B1_2-7731492949263645730": {
+      "steps": [
+        145,
+        145,
+        145
+      ],
+      "trace": [
+        "6a8de94ceab8d676a8dea32414929de69dc5ea1fa047638b2c988313eae0c614",
+        "ed91a6756f28e610b1e29950ab3f0394035d5a28ae99c1941949e301bf10e419",
+        "fb50cac8998895552aee116653163668ca6c3d400e524efdcd982fd822516a19"
+      ],
+      "first_rgb_step": 128,
+      "common_actions_differ": 0,
+      "max_raw_state_delta": 0.21075381953916394
+    }
+  }
+}

@@ -870,6 +870,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The pump input is recorded. After initialization the model predicts the lower sensor without reading it again. The upper tank has no measured level.',
       '泵的输入来自记录。初始化后模型不再读取下水箱传感器，独立往后预测。上水箱没有实测水位。'),
     'compact/README.md#cascaded-tanks','compact/check_tanks.py',t('Notebook check','原程序核验'));
+  if(id==='rgb-gauges')return row('Acrobot · RGB 6 × 257',
+    t('All 2,800 tests succeeded in Chrome and Python. Given the same 198,641 RGB inputs, every torque matched.',
+      'Chrome 与原生 Python 的 2,800 局均达标。输入相同的 198,641 张 RGB 仪表图，每一拍的力矩都一致。'),
+    t('Chrome matched the author on 2,798 episode lengths and 2,793 complete RGB, action and explanation digests. The study has three independent development pairs.',
+      '对照作者，Chrome 有 2,798 局步数相同，2,793 局的仪表图、动作和说明完整摘要相同。独立开发重复只有三对。'),
+    'rgb-gauges/BROWSER.md','rgb-gauges/browser.csv');
   if(id==='classic-golf'&&new URLSearchParams(globalThis.location?.search).get('env')==='inverted')
     return row('Policy Golf · InvertedPendulum-v5',
       t('Native Python and Chrome each scored 1,000 on all 500 leaderboard starts. On 500,000 identical inputs the float32 motor commands matched exactly. Raw dot products differed by at most 6.94 × 10⁻¹⁸.',

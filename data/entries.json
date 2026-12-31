@@ -1603,11 +1603,11 @@
       "Method": "https://github.com/baryon/heuristic-learning-lab/blob/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/docs/04-feedback-comparison.zh-CN.md",
       "Tests": "https://github.com/baryon/heuristic-learning-lab/blob/9ae18a8eebc8bdd60ec41d7883fb6c76f64fe474/experiments/feedback/task/judge.py",
       "X": "https://x.com/lilong/status/2138611266419863820",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/rgb-gauges"
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/rgb-gauges/BROWSER.md"
     },
     "detail": [
-      "Both groups got two revisions. Across three branches on 300 common starts, rules alone took 70.42 steps on average. Seeing training runs reduced that to 64.53. In 2,800 local runs every policy succeeded. Three step counts differed from the release, all for the starting rule.",
-      "两组都允许改写两轮。三对程序在相同 300 个标准开局上运行，只读规则的平均用 70.42 步，看过训练记录的用 64.53 步。本机 2,800 局全部成功，与原记录相差的 3 个步数均出现在初版。"
+      "Three pairs of programs had two revisions each. On 300 common starts, the versions given trial histories averaged 64.53 steps against 70.42 for the versions given rules alone. Try the third pair on start 4031476163120155714 to see the order reverse. Chrome and native Python both cleared all 2,800 tests, with one disagreement in the step count.",
+      "三对程序都改写了两轮。相同的 300 个标准开局上，开发时能看到试跑记录的平均用 64.53 步，只读规则的用 70.42 步。试试第三对的 4031476163120155714 号开局，可以看到名次互换。Chrome 和原生 Python 都通过了全部 2,800 局，有一局步数不同。"
     ],
     "scope": {
       "kind": "named",
