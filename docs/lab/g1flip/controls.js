@@ -21,11 +21,11 @@ export function g1Family(id,search,t){
   const turns=flip?(/^[123]$/.test(search.get('turns'))?Number(search.get('turns')):2):0;
   const ground=/^[0-7]$/.test(search.get('ground'))?Number(search.get('ground')):0;
   const extended=search.get('hold')==='1';
-  const head=picker('skill',t('Unitree G1 skill','宇树 G1 技能'),[
+  const head=picker('skill',t('Humanoid program','人形机器人程序'),[
     [0,t('Drive','键盘行走')],...[1,2,3].map(n=>[n,t('Flip ','后空翻 ')+360*n+'°']),...recoverySkills(t),
     [9,t('CodeTrack dance','CodeTrack 舞蹈')], [10,t('996 B · push','996 B · 受推')],
     [11,t('Snowboard','单板滑雪')], [12,t('BONES tracking','BONES 跟踪')],
-    [13,t('Navigation','自主导航')]
+    [13,t('Navigation','自主导航')], [14,t('O1 · Terrain','O1 · 地形')]
   ],nav?13:bone?12:snow?11:pulse?10:track?9:recovery?.skill??turns)+(pulse?pulse.head:track?dance.head:recover?recovery.head:flip?picker('floor',t('Landing surface','落地表面'),floors.map((l,i)=>[i,t(...l)]),ground):'');
   const extra=track?dance.extra:recover?recovery.extra:flip?
     '<div class="g1-probes"><span>'+t('Foot contact','足底接触')+'</span><div class="g1-sole">'+
@@ -40,6 +40,7 @@ export function g1Family(id,search,t){
       const newTurns=Number(skill.value);
       const url=new URL(location.href);
       for(const k of ['turns','ground','hold','line','mode','dv','trial','condition','newtons','angle','slot','trick','slope','calibration','velocity','snowGrip','surface','boneTick','boneJoint','course','navSeed','navAt','navPace','navSense','navView','navTick'])url.searchParams.delete(k);
+      if(newTurns===14){url.hash='o1';return reload(url,'.walking-picker')}
       if(newTurns===13){url.hash='g1nav';return reload(url,'.g1-skill')}
       if(newTurns===12){url.hash='boneseed';return reload(url,'.g1-skill')}
       if(newTurns===11){url.hash='g1-snowboard';return reload(url,'.g1-skill')}

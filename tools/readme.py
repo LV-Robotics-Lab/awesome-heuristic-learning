@@ -197,7 +197,7 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-RUNNABLE = {'baxter','ocr','g1nav','nerone','mmpga','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'o1','baxter','ocr','g1nav','nerone','mmpga','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 # Alternate programs share an existing simulation and its tab.
 VARIANTS = {
     'hl-extensions': {'demo': 'baxter', 'query': 'rack=demo'},
@@ -348,8 +348,8 @@ def scope_guide(lang):
                   '作者用这个词描述该实验或项目，各项公开证据详略不同。'),
         'loop': ('A coding agent tests a decision rule on a task and revises the rule using the results. We use this label when the authors use other terms.',
                  '编程智能体根据任务反馈修改决策程序，再次执行验证。作者使用其他术语时，本站按这个过程归类。'),
-        'imitation': ('A coding agent fits a policy to demonstrations. Validation rollouts select a program.',
-                      '编程智能体从示范中拟合策略，通过验证试验选出程序。'),
+        'imitation': ('Demonstrations supply targets or statistics for fitting the program.',
+                      '程序利用示范中的动作目标或统计量拟合参数。'),
         'search': ('An optimizer tests changes to a rule against a training score. The published procedure can run without a coding agent.',
                    '优化器根据训练得分筛选修改后的规则，公开过程可以独立于编程智能体运行。'),
         'wsp': ('A model tests changes to network weights and uses the results to decide what to change or keep. The deployed result is a neural network.',

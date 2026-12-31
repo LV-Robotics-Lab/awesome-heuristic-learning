@@ -18,6 +18,7 @@ window.labCases = {
   dexcuber:['DexCuber','双手魔方','Wuji × 2','CFOP','physics'],
   ball:['In-hand skills','掌内操作','BrainCo Revo3','103 B','physics'],
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
+  o1:['O1 terrain','O1 地形','hangtianxia · O1','29 joints','o1'],
   walk977:['977 B Walk','977 B 步行','Optimax14','977 B','walk977'],
   go2:['Legged walking','足式行走','Angrycain · Go2','250 Hz','go2'],
   g1walk:['Unitree G1','宇树 G1','Unitree G1','816 B','physics'],

@@ -10,6 +10,7 @@ const choices=[
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#ocr','1,073'],
   ['#mmpga','149'],['?way=1#mmpga','149'],['#motion','240'],['?layout=2&pair=1&revision=constant#motion','240'],['?layout=g11&revision=forward#motion','240'],
+  ['#o1','246,993'],['?course=gap22#o1','246,993'],['?o1Plan=reverse#o1','246,993'],
   ['#walk977','1,040'],['?walker=go1&shove=0.5&seconds=20#walk977','15.814'],
   ['#go2','1,490'],['?test=offset&sensor=plus15&version=4&seed=3930861555#go2','1,490'],
   ['?pushPolicy=360#pixel','56,729'],['?pushPolicy=257&pushSeed=300360#pixel','58,289'],

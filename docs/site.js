@@ -10,7 +10,7 @@ const meanings={
   all:['What changed after a trial? Open an entry to see the evidence.','一次实验后，什么发生了变化？打开条目可查看依据。'],
   named:['The authors use the term for this project or experiment.','作者在实验或项目中使用了 Heuristic Learning 一词。'],
   loop:['A coding agent tests a decision rule, revises it using task feedback and runs it again.','编程智能体根据任务反馈修改决策程序，再次执行验证。这里按过程归类。'],
-  imitation:['A coding agent fits programs to demonstrations and chooses one by validation.','编程智能体从示范中拟合程序，通过验证试验选出候选。'],
+  imitation:['Demonstrations supply targets or statistics for fitting the program.','程序利用示范中的动作目标或统计量拟合参数。'],
   search:['An optimizer tests and replaces parts of a rule using a training score.','优化器按训练得分比较、替换规则中的片段。'],
   wsp:['The model tests weight edits and uses the results to revise a neural network.','模型测试权重改动的效果，再根据结果修改神经网络。'],
   model:['The input is a known pump command. The model predicts the sensor reading.','输入已知的水泵指令，模型预测传感器读数。'],

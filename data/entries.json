@@ -512,6 +512,41 @@
     "size": "977 B"
   },
   {
+    "id": "o1",
+    "category": "control",
+    "name": [
+      "O1 on stairs and uneven ground",
+      "O1 上下楼梯与起伏地形行走"
+    ],
+    "author": "Hangtianxia",
+    "year": 2026,
+    "summary": [
+      "O1 reads eight frames of motion and command history and a 56 × 28 depth map. Every 20 ms it blends 108 local feedback rules to set 29 joint targets.",
+      "O1 读取八帧身体状态和指令历史，以及一张 56 × 28 的地形深度图。每 20 毫秒混合 108 条局部反馈规则，给出 29 个关节目标。"
+    ],
+    "links": {
+      "Code": "https://github.com/hangtianxia/O1-Heuristic-Learning/tree/b80af2a6b7e88512e8433be5ab346ead16a16fd7",
+      "Demo": "https://hangtianxia.github.io/O1-Heuristic-Learning/",
+      "Controller": "https://github.com/hangtianxia/O1-Heuristic-Learning/blob/b80af2a6b7e88512e8433be5ab346ead16a16fd7/hl/control.py#L77-L126",
+      "Refit": "https://github.com/hangtianxia/O1-Heuristic-Learning/blob/b80af2a6b7e88512e8433be5ab346ead16a16fd7/hl/schedule.py#L22-L111",
+      "Data": "https://github.com/hangtianxia/O1-Heuristic-Learning/blob/b80af2a6b7e88512e8433be5ab346ead16a16fd7/README.md#L55-L60",
+      "Model": "https://github.com/hangtianxia/O1-Heuristic-Learning/blob/b80af2a6b7e88512e8433be5ab346ead16a16fd7/tools/pack.py#L8-L21"
+    },
+    "detail": [
+      "Which foot should lift for a step? The controller combines the depth ahead with the recent motion of the legs. It projects the observations onto 96 components and uses the first 20 to weight the gait rules. A separate correction bends the rising leg near a stair. MuJoCo advances in 5 ms steps. The packed coefficient table alone takes 1,477,088 bytes.",
+      "台阶前该抬哪只脚？程序结合前方深度和双腿最近的运动来判断。它把观测投影到 96 个分量，用前 20 个分量给步态规则分配权重。接近台阶时，额外的修正会让正在抬起的腿屈膝。MuJoCo 每 5 毫秒推进一次。单独的系数表占 1,477,088 字节。"
+    ],
+    "scope": {
+      "kind": "imitation",
+      "source": "https://github.com/hangtianxia/O1-Heuristic-Learning/blob/b80af2a6b7e88512e8433be5ab346ead16a16fd7/README.md#L55-L60",
+      "why": [
+        "The published refit clusters gait states and solves a regularized least squares problem against recorded action targets. The repository includes fitted coefficients. It omits the demonstration sequences and provides no record of an agent revising the policy after trials.",
+        "公开的拟合代码先对步态聚类，再用记录的动作标签做正则化最小二乘。仓库提供拟合好的系数，未附原始示范序列或智能体根据试验反馈改代码的记录。"
+      ]
+    },
+    "size": "1,477,088 B"
+  },
+  {
     "id": "g1flip",
     "category": "control",
     "name": [

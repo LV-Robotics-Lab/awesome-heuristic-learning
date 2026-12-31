@@ -82,6 +82,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='o1')return row(t('O1 · Supervised terrain feedback','O1 · 有监督地形反馈'),
+    t('At 0.40 m/s and μ = 0.80, Node, Chrome and native MuJoCo recorded no fall in 15 of 16 test windows. All three fell at 3.74 s over the 22 cm gap. On 8,517 Chrome sensor frames, all 246,993 outputs agreed with NumPy within the author’s tolerance.',
+      '速度指令 0.40 m/s、摩擦系数 0.80。Node、Chrome 和原生 MuJoCo 在 16 个测试时窗中均有 15 个未跌倒，22 cm 沟槽均于 3.74 秒跌倒。将 Chrome 的 8,517 帧观测交给 NumPy，246,993 个输出都在作者容差内。'),
+    t('Tracing preserved all Chrome trajectories. The native trajectories differ. In an extra reversal test native O1 fell at 4.10 s while Chrome stayed upright through 4.40 s. The published coefficients were fit to labeled actions. Training data is unavailable.',
+      '在 Chrome 内开关跟踪，轨迹逐字节一致。跨平台轨迹有差异，另测变速倒走时原生于 4.10 秒跌倒，Chrome 到 4.40 秒仍未跌倒。这里运行用动作标签拟合的公开系数，作者未公开训练数据。'),
+    'o1/README.md','o1/results.csv');
   if(id==='walk977')return row(t('977 B · Walking across robot bodies','977 B · 跨机型步行'),
     t('The 977-byte policy reads full simulator state. Its author reports 919 of 1,040 terrain tests and 10 of 18 transfer bodies walking. The public runner supplies five robots on flat ground. Here A1 and Go1 are two additional transfer tests at 0.8 m/s.',
       '977 字节策略读取完整仿真状态。作者报告地形测试 919/1,040，外推机型中 10/18 能行走。公开运行脚本提供五种机型的平地测试。本站另测 A1 和 Go1，要求速度为 0.8 m/s。'),
