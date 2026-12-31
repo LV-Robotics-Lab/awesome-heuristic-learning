@@ -35,6 +35,7 @@ const programs={
   'make-it-miss':{label:['Misakago · Five','Misakago · 五项'],dir:'missfive',physics:'mj42',runtime:'python',custom:true,finish:true},
   so101:{label:['SO-101 · Two tasks','SO-101 · 两项任务'],dir:'so101',custom:true},
   ruhl:{label:['RUHL · Conveyor','RUHL · 传送带'],dir:'ruhl',custom:true},
+  pushjepa:{label:['Runze Lv · Push JEPA','Runze Lv · 推字'],dir:'pushjepa',physics:'mj315',runtime:'python',custom:true,finish:true},
   'word-switch':{label:['Angrycain · Spell','Angrycain · 改词'],dir:'word-switch',physics:'mj42',custom:true,finish:true},
   letters1746:{label:['Ken Wu · JEPA','Ken Wu · 拼字'],dir:'letters',runtime:'python',finish:true},
   'demoparty':{label:['DemoParty · YAM','DemoParty · YAM'],dir:'demoparty',runtime:'python',finish:true},

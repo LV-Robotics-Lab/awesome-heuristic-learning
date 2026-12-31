@@ -35,13 +35,13 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=inkref1';
+import {attachChecks} from './checks.js?v=dnref1';
 import {g1Family} from './g1flip/controls.js?v=dishes1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=swap1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=arm1';
+import {tables,visibleTables,tableParams} from './tables.js?v=pushjepa';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=stack1';
@@ -275,6 +275,7 @@ const icons={
   codefield:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M16.5 4.5l-9 5v10',
   imagenet:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
   classic:'M2 19 9 7l4 7 3-5 6 10ZM16 9V2m0 0h5l-2 2 2 2h-5',
+  domino:'M3 4h8v16H3zM3 12h8M7 8v.15M5.8 15v.15m2.4 1.9v.15M14 5l6-1.5L23 19l-6 1.5ZM16 13l5-1M18 8v.15m1.2 7.7v.15',
   loopback:'M12 2C9 5 8 8 8 14h8c0-6-1-9-4-12ZM8 9l-4 4v5l4-3m8-6 4 4v5l-4-3m-6 2 2 5 2-5M12 8v1',
   'sketch-4kb':'M4 16 16.5 3.5a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M12 21h9',
   swiftvo:'M3 7h12v11H3ZM15 10l6-4v13l-6-4ZM7 12h4m-2-2v4',
@@ -400,6 +401,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='promptpo')for(const p of ['control','round','seed','trig'])url.searchParams.delete(p);
     if(active==='cbwbt')for(const p of ['clip','condition','budget','level','seed'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
+    if(active==='domino')url.searchParams.delete('domino');
     if(active==='loopback')for(const k of ['bench','controller','stress','seed'])url.searchParams.delete(k);
     if(active==='classic')for(const p of ['env','policy','start','threshold','power','golfPy','gauge'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
@@ -457,7 +459,7 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&!custom)panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(gauges||classicGolf||['skydio','promptpo','baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','ruhl','word-switch','g1-snowboard','g1-dishes','boneseed','g1nav'].includes(id)){
+  if(gauges||classicGolf||['domino','skydio','promptpo','baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','ruhl','word-switch','pushjepa','g1-snowboard','g1-dishes','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -539,6 +541,7 @@ function choose(id,scroll=false,restore=null){
         }
         if(id==='so101')panel.querySelector('.so-title')?.replaceWith(tablePicker(id));
         if(id==='ruhl')panel.querySelector('.rh-title')?.replaceWith(tablePicker(id));
+        if(id==='pushjepa')panel.querySelector('.pj-title')?.replaceWith(tablePicker(id));
         if(id==='word-switch')panel.querySelector('.ws-title')?.replaceWith(tablePicker(id));
         if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
         const pushId=id==='pixel'&&panel.querySelector('[data-push-policy]')?.dataset.pushPolicy;

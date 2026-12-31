@@ -3307,5 +3307,16 @@
       ],
       "source": "https://x.com/GalaxyGao42/status/2138413115096363384"
     }
+  ],
+  "domino": [
+    {
+      "label": [
+        "One turn before the push",
+        "推牌前先转一张"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/manifrold/domino-467b/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/Domino-467B.mp4",
+      "source": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/Domino-467B.mp4"
+    }
   ]
 }

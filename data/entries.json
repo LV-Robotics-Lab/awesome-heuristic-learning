@@ -7827,6 +7827,45 @@
     "size": "4,494 B"
   },
   {
+    "id": "domino",
+    "category": "control",
+    "name": [
+      "One turn before the push",
+      "推牌前，只转一张"
+    ],
+    "author": "manifrold",
+    "year": 2026,
+    "summary": [
+      "Which domino is most likely to break the chain? Compare the same push with and without one tile turned toward its neighbor.",
+      "哪张牌最容易让整排中断？相同的开局、相同的初速，下排只把一张牌转向下一张。"
+    ],
+    "links": {
+      "Code": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/evolve/final.py",
+      "Project": "https://github.com/manifrold/domino-467b/tree/7600e2a88e75a5a5bbb952c4e8a658ba9919d612",
+      "Protocol": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/evolve/PLAN.md",
+      "Simulator": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/sim.py",
+      "Validation": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/evolve/frozen.json",
+      "Results": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/evolve/new-paired.csv",
+      "20 tiles": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/evolve/shift2-paired.csv",
+      "X": "https://x.com/manifrold/status/2138022284497682711",
+      "Author reply": "https://x.com/manifrold/status/2138023239444308110",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2137820380375261663"
+    },
+    "detail": [
+      "The 467-byte program reads the centers and angles once. It scores each interior tile with 30 geometric features and turns the winner. On 1,000 new 14-tile layouts, it saved 327 chains and broke 12. Completions rose from 466 to 781. Try 36001 and 36009 to see both outcomes.",
+      "467 字节的程序只读一次位置和朝向，用 30 个几何特征给中间各张牌打分，旋转最高分那张。1,000 个新的 14 张牌开局里，转一张救回 327 局，也毁掉 12 局，成功数从 466 提至 781。试试 36001 和 36009，看两种相反结果。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/evolve/PLAN.md",
+      "why": [
+        "A discrete search revises the features and integer weights using simulated chain failures. The first refinement won on 384 validation layouts and was frozen for the two new sets.",
+        "根据模拟中断的位置与成败，用离散搜索修改几何特征和整数系数。用独立 384 局选择第一轮改进版，冻结后再测两批新开局。"
+      ]
+    },
+    "size": "467 B"
+  },
+  {
     "id": "tiny-return",
     "category": "control",
     "name": [

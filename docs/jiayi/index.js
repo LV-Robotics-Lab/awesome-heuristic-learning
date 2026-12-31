@@ -372,6 +372,9 @@ function discussion(){
       ['galaxy-four',t('Industrial assembly · Galaxy Gao','工业装配 · Galaxy Gao'),['Author reply','Weng’s post'],false,
        t('Gao shows four assembly tasks in simulation. The M16 clip is marked as a reenactment. For the bolt and charger, one cost counts successes and the other counts attempts.',
          '四项工业装配均在仿真中演示，M16 片段标为重演。螺栓与充电器的两组成本分别按成功数和尝试数计算。')],
+      ['domino',t('One turn before the push · manifrold','只转一张牌 · manifrold'),['Author reply','Weng’s post'],true,
+       t('The author mentioned a physics task in the replies. The 467-byte policy makes one change before the push. In 1,000 new layouts it rescued 327 chains and broke 12.',
+         '作者在回复里提到了一道物理推理题。467 字节程序只在推动前转一张牌，1,000 个新开局里救回 327 局，也打断了 12 局。')],
       ['rulf',t('Recovering a missed catch · Rulf','Rulf · 失手后怎么救回来'),['Author reply','Weng’s post'],true,
        t('Rulf kept 1,017 successful pairs and rescued three misses in the sixth round. For a pair to pass, the same release must work with both pen diameters. Try the recovery on seed 4024983466.',
          'Rulf 第六轮保住原来的 1,017 对成功，另救回 3 对。一次开局换两种笔径都过关才算成功。可用种子 4024983466 查看救场过程。')],
@@ -511,7 +514,7 @@ function discussion(){
           link(t('A thicker pen','更粗的笔'),urls['Pen diameter']));
         if(id==='mnist')refs.push(link(t('Rules','规则'),urls.Rules));
         if(id==='hlimage')refs.push(link(t('Phase 2','第二阶段'),urls['Phase 2']));
-        if(id==='galaxy-four')refs.push(link(t('Video','视频'),urls.X));
+        if(id==='galaxy-four'||id==='domino')refs.push(link(t('Video','视频'),urls.X));
         if(id==='rulf')refs.push(link(t('Development notes','开发过程'),urls.Development));
         const label=(id==='lambda-star'?t('Check','核对'):t('Run','运行'))+' ↗';
         const target=!live?'':

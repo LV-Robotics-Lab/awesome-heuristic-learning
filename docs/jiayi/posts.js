@@ -279,6 +279,12 @@ window.postLinks = {
     "Code": "https://github.com/weivwang/camera-only-arms/blob/dfa176ce4135643c7e819e3f65dc32d6b5a5418c/policy.py",
     "Challenge": "https://x.com/Trinkle23897/status/2138156935421755597"
   },
+  "domino": {
+    "Code": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/evolve/final.py",
+    "X": "https://x.com/manifrold/status/2138022284497682711",
+    "Author reply": "https://x.com/manifrold/status/2138023239444308110",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2137820380375261663"
+  },
   "life": {
     "Code": "https://github.com/Open-SSI/life.zip",
     "Context": "https://x.com/yibo_02/status/2137397696864342398",

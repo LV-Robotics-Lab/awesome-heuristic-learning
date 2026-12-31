@@ -22,6 +22,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The browser runs a JavaScript port of the 864-byte variant with a separate MuJoCo contact model. Two real match observations drive each attempt. The intervening path is reconstructed. These are simulated returns.',
       '浏览器运行 864 字节版本的 JavaScript 移植及独立的 MuJoCo 接触模型。每球使用真实比赛中的两次观测，中间球路由物理模型补算。回球成绩来自仿真。'),
     'tt864/README.md','tt864/results.csv');
+  if(id==='domino')return row('manifrold · MuJoCo 3.15',
+    t('On 1,000 new 14-tile layouts, turning one tile saved 327 and spoiled 12. Completions went from 466 to 781. On 256 longer chains with changed friction they rose from 124 to 198.',
+      '1,000 个新开局中每局 14 张牌，转一张救回 327 局，破坏 12 局，成功数从 466 到 781。另在 256 个改变摩擦的 20 张牌开局上从 124 到 198。'),
+    t('On both sets and example 50006, Chrome and native agreed on the chosen tile, yaw within 10⁻¹² radians and all 2,514 outcomes. Three turned chains finished 99–198 ms apart. Each board has to tip every tile past 30° and the last past 60° at the final check.',
+      '两批加示例 50006，Chrome 与原生的选牌、角度（误差小于 10⁻¹² 弧度）和 2,514 局成败一致。3 局转牌后的结束时间相差 99–198 毫秒。每张牌都要在判定时倒过 30°，结束时末张超过 60°。'),
+    'domino/README.md','domino/trials.csv');
   if(id==='loopback')return row('Loopback HL 1.1.0 · Python',
     t('Across four simulators, Chrome and native Python agreed on all 16 audit decisions and 556 action repeats. Across 384 episodes and 13,248 control steps, the largest score difference was 3.06 × 10⁻¹² or less.',
       '在四个模拟器中，Chrome 和原生 Python 的 16 项扰动审核结果及 556 次动作沿用全部一致。共核验 384 局、13,248 个控制步，整局得分最大误差不超过 3.06 × 10⁻¹²。'),
@@ -160,6 +166,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The author’s tests control the images and some aperture readings. These checks cover perception, timing and commanded poses. They do not simulate grasp forces or reproduce an Isaac Sim success rate.',
       '原用例生成画面并指定部分夹具开口反馈。这里核对视觉、时序和指令位姿，没有模拟抓取力，也未复测 Isaac Sim 成功率。'),
     'ruhl/README.md','ruhl/checks.json',t('Per-test differences','逐用例差异'));
+  if(id==='pushjepa')return row(t('Runze Lv · Wrist depth','Runze Lv · 腕部深度相机'),
+    t('The author reports 50/50 layouts with staging, 49/50 without it and 20/20 under dynamics and pose perturbations.',
+      '作者报告中间点策略通过 50/50，取消中间点后为 49/50，扰动物理参数和测量位姿时通过 20/20。'),
+    t('On 12 selected conditions, native and Chrome each passed ten and failed both raw-noise starts. For 30000 a plane fit restored success in 12 pushes. On 10037 both passed direct in 25 pushes. The author recorded an off-board failure at 64. Depth rasterization and floating-point tables differ across platforms.',
+      '抽查 12 种条件，原生和 Chrome 都通过 10 项，两个未校正的噪声开局均失败。30000 校正后 12 推通过。10037 直推时，两端均为 25 推通过，作者记录则在第 64 推越界。不同平台的深度栅格化和浮点预测表存在差异。'),
+    'pushjepa/README.md','pushjepa/checks.json');
   if(id==='word-switch')return row(t('Angrycain · Word switch','Angrycain · 中途改词'),
     t('The release pairs 400 seeds across six conditions and four policies. The final version scored 400/400 on a change of word, 400/400 with tilted tiles and 321/400 under combined stress.',
       '原作让四版程序在六种条件下共用 400 个种子。最终版中途改词与大角度摆牌各通过 400/400，组合压力测试通过 321/400。'),

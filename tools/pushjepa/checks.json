@@ -1,0 +1,1103 @@
+{
+  "revision": "fb1cf8e61e3b83928391b2c6e280aa17ee65508e",
+  "native": {
+    "python": "3.12.15",
+    "machine": "arm64",
+    "os": "Darwin",
+    "mujoco": "3.15.0",
+    "opencv": "5.1.0",
+    "scipy": "1.18.1",
+    "numpy": "2.2.6",
+    "shapely": "2.2.0"
+  },
+  "chrome": {
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "opencv": "4.11.0",
+    "shapely": "2.1.2",
+    "mujoco": "3.15.0",
+    "wasmFMA": true,
+    "chrome": "159.0.8154.113"
+  },
+  "libraries": {
+    "native_and_chrome": {
+      "J": "80ee8ab5696ba5ab30b602f77c42c1169e8f83c35b2d7cbb46e54179f97a3c52",
+      "E": "7edd6864b675d36b829a2bdc30c3668395eca2a62300148b4d398369fed18116",
+      "P": "4acdc8c9d8aa69785aee27db779f46d50782eb75a20c79f664fa8261cbdf8a95",
+      "A": "dc2216957cea3809ec274c8a9d65f0fa0bf7f2d6f883941ee7f2b33143b720d4"
+    },
+    "published": [
+      {
+        "recorded": "09f48310a14154c342bdb9dff44ba2b46ad4fec9",
+        "checked": "8c26f310f0fd654f510867c381c152cf9929cb8b",
+        "library": {
+          "J": "635a81762fc5faf6e67729953b02fc66c0e6d2ea59fe3ee5d7e60256c24c3517",
+          "E": "b68d322203b72113fe0ed083d58f8671d7d9521e84c9aca976345339924bb7d6",
+          "P": "a265cae2c6604597d1adc4c1d37bd2c88abfc3efd988d8b80b38b602115ac87c",
+          "A": "7360b4cd5153bf4f8b5d80f2ae2bf50deb779642e37e8381c9edcb4e5099d712"
+        }
+      },
+      {
+        "recorded": "c57b4c733de6dd86dd15289c33aac225e5a56fdd",
+        "checked": "c57b4c733de6dd86dd15289c33aac225e5a56fdd",
+        "library": {
+          "J": "635a81762fc5faf6e67729953b02fc66c0e6d2ea59fe3ee5d7e60256c24c3517",
+          "E": "b68d322203b72113fe0ed083d58f8671d7d9521e84c9aca976345339924bb7d6",
+          "P": "a265cae2c6604597d1adc4c1d37bd2c88abfc3efd988d8b80b38b602115ac87c",
+          "A": "7360b4cd5153bf4f8b5d80f2ae2bf50deb779642e37e8381c9edcb4e5099d712"
+        }
+      },
+      {
+        "recorded": "8c26f310f0fd654f510867c381c152cf9929cb8b",
+        "checked": "8c26f310f0fd654f510867c381c152cf9929cb8b",
+        "library": {
+          "J": "635a81762fc5faf6e67729953b02fc66c0e6d2ea59fe3ee5d7e60256c24c3517",
+          "E": "b68d322203b72113fe0ed083d58f8671d7d9521e84c9aca976345339924bb7d6",
+          "P": "a265cae2c6604597d1adc4c1d37bd2c88abfc3efd988d8b80b38b602115ac87c",
+          "A": "7360b4cd5153bf4f8b5d80f2ae2bf50deb779642e37e8381c9edcb4e5099d712"
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "seed": 10000,
+      "mode": "main",
+      "release": {
+        "reason": "success",
+        "success": true,
+        "pushes": 14,
+        "seconds": 99.52,
+        "worst_mm": 1.3919189976225186,
+        "worst_yaw_deg": 2.6583587871510086,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.3919189976439617,
+          "max_deg": 2.6583587871510037,
+          "max_tilt_deg": 0.0012362134586589887,
+          "max_height_error_mm": 0.0013042106373202245
+        },
+        "contacts": 3304
+      },
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 13,
+        "seconds": 93.5125,
+        "worst_mm": 2.5232665029962,
+        "worst_yaw_deg": 3.1969549041644423,
+        "hold": {
+          "samples": 200,
+          "max_mm": 2.5232665030002193,
+          "max_deg": 3.1969549041644396,
+          "max_tilt_deg": 0.0012362134542226717,
+          "max_height_error_mm": 0.0012820947445746356
+        },
+        "contacts": 3148
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 14,
+        "seconds": 100.5425,
+        "worst_mm": 2.748346960354557,
+        "worst_yaw_deg": 1.9770315171276525,
+        "hold": {
+          "samples": 200,
+          "max_mm": 2.748346960368966,
+          "max_deg": 1.977031517127648,
+          "max_tilt_deg": 0.0012362134621452566,
+          "max_height_error_mm": 0.0012820947439866615
+        },
+        "contacts": 3133
+      },
+      "release_to_native": {
+        "same_letter_prefix": 11,
+        "first_observation": {
+          "max_xy_mm": 0.11278901450737253,
+          "max_angle_deg": 0.035537466275457646
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.007503934504983434
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 11,
+        "first_observation": {
+          "max_xy_mm": 0.11286738302076496,
+          "max_angle_deg": 0.033372071153433706
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.00743408686198066
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.0010049142106710238,
+        "max_angle_deg": 0.0034441935848471676,
+        "same_letter": true,
+        "max_pin_mm": 0.00028722058691244,
+        "same_duration": true,
+        "max_ctrl_rad": 6.367080140901038e-07
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 1,
+        "iou": 0.9999470338983051,
+        "mean_mm": 0.019825709983706474,
+        "within_005mm": 569520,
+        "max_mm": 0.06818771362304688
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 13,
+        "first_observation": {
+          "max_xy_mm": 0.0017047794322335274,
+          "max_angle_deg": 0.0034441935848471676
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.00028722058691244,
+        "identical_mask_prefix": 0
+      }
+    },
+    {
+      "seed": 10037,
+      "mode": "direct",
+      "release": {
+        "reason": "out of board",
+        "success": false,
+        "pushes": 64,
+        "seconds": 412.3875,
+        "worst_mm": 130.27083829829851,
+        "worst_yaw_deg": 33.291241000729656,
+        "hold": null,
+        "contacts": 4941
+      },
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 25,
+        "seconds": 176.9575,
+        "worst_mm": 0.9286642466275545,
+        "worst_yaw_deg": 2.930570133560789,
+        "hold": {
+          "samples": 200,
+          "max_mm": 0.9286642466384034,
+          "max_deg": 2.9305701335992507,
+          "max_tilt_deg": 0.0012362134376478675,
+          "max_height_error_mm": 0.0012820947451235298
+        },
+        "contacts": 5703
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 25,
+        "seconds": 176.4425,
+        "worst_mm": 2.300289256068563,
+        "worst_yaw_deg": 1.8348009465179957,
+        "hold": {
+          "samples": 200,
+          "max_mm": 2.3002892561284978,
+          "max_deg": 1.8348009465213273,
+          "max_tilt_deg": 0.0012362134628255558,
+          "max_height_error_mm": 0.0012820947448979325
+        },
+        "contacts": 5647
+      },
+      "release_to_native": {
+        "same_letter_prefix": 4,
+        "first_observation": {
+          "max_xy_mm": 0.11998210213919759,
+          "max_angle_deg": 0.19297150194672336
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.052161026345075356
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 4,
+        "first_observation": {
+          "max_xy_mm": 0.12035565126207735,
+          "max_angle_deg": 0.19303862709871078
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.05300796024519627
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.000495166345475896,
+        "max_angle_deg": 0.0012669581303356749,
+        "same_letter": true,
+        "max_pin_mm": 0.001273870184135717,
+        "same_duration": true,
+        "max_ctrl_rad": 5.941715253143798e-07
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 1,
+        "iou": 0.999947201689546,
+        "mean_mm": 0.019826656207442284,
+        "within_005mm": 569516,
+        "max_mm": 0.06818771362304688
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 9,
+        "first_observation": {
+          "max_xy_mm": 0.0023448033205416903,
+          "max_angle_deg": 0.00343896113660928
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.001273870184135717,
+        "identical_mask_prefix": 0
+      }
+    },
+    {
+      "seed": 10037,
+      "mode": "main",
+      "release": {
+        "reason": "success",
+        "success": true,
+        "pushes": 23,
+        "seconds": 166.1725,
+        "worst_mm": 0.7870828386817347,
+        "worst_yaw_deg": 1.9500256722161127,
+        "hold": {
+          "samples": 200,
+          "max_mm": 0.7870828387024128,
+          "max_deg": 1.9500256722161047,
+          "max_tilt_deg": 0.0012362134558411848,
+          "max_height_error_mm": 0.0013042106374552276
+        },
+        "contacts": 6312
+      },
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 23,
+        "seconds": 167.46,
+        "worst_mm": 0.972230019587128,
+        "worst_yaw_deg": 3.1133162376556944,
+        "hold": {
+          "samples": 200,
+          "max_mm": 0.9722300195875172,
+          "max_deg": 3.1133162376598644,
+          "max_tilt_deg": 0.0012362134614006077,
+          "max_height_error_mm": 0.0012820947445710829
+        },
+        "contacts": 6371
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 23,
+        "seconds": 167.1025,
+        "worst_mm": 1.942007926858693,
+        "worst_yaw_deg": 1.8206565819118035,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.9420080782830311,
+          "max_deg": 1.820656581911803,
+          "max_tilt_deg": 0.0012362134607281112,
+          "max_height_error_mm": 0.0012820947444502906
+        },
+        "contacts": 6370
+      },
+      "release_to_native": {
+        "same_letter_prefix": 3,
+        "first_observation": {
+          "max_xy_mm": 0.11998210213919759,
+          "max_angle_deg": 0.19297150194672336
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.052161026345075356
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 3,
+        "first_observation": {
+          "max_xy_mm": 0.12035565126207735,
+          "max_angle_deg": 0.19303862709871078
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.05300796024519627
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.000495166345475896,
+        "max_angle_deg": 0.0012669581303356749,
+        "same_letter": true,
+        "max_pin_mm": 0.001273870184135717,
+        "same_duration": true,
+        "max_ctrl_rad": 5.941715253143798e-07
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 1,
+        "iou": 0.999947201689546,
+        "mean_mm": 0.019826656207442284,
+        "within_005mm": 569516,
+        "max_mm": 0.06818771362304688
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 17,
+        "first_observation": {
+          "max_xy_mm": 0.0023448033205416903,
+          "max_angle_deg": 0.00343896113660928
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.001273870184135717,
+        "identical_mask_prefix": 0
+      }
+    },
+    {
+      "seed": 20000,
+      "mode": "main",
+      "release": {
+        "reason": "success",
+        "success": true,
+        "pushes": 16,
+        "seconds": 118.965,
+        "worst_mm": 1.9083987752418554,
+        "worst_yaw_deg": 0.986779186397426,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.9083987752567158,
+          "max_deg": 0.9867791863974338,
+          "max_tilt_deg": 0.0012362134638294958,
+          "max_height_error_mm": 0.0013042106373060136
+        },
+        "contacts": 4752
+      },
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 16,
+        "seconds": 116.5525,
+        "worst_mm": 1.7067371750313696,
+        "worst_yaw_deg": 3.075847476163821,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.70673717506996,
+          "max_deg": 3.075847476163812,
+          "max_tilt_deg": 0.0012362134361521685,
+          "max_height_error_mm": 0.0012820947450986608
+        },
+        "contacts": 4538
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 15,
+        "seconds": 111.3525,
+        "worst_mm": 2.381695654670814,
+        "worst_yaw_deg": 3.0338905817849526,
+        "hold": {
+          "samples": 200,
+          "max_mm": 2.381695654709286,
+          "max_deg": 3.033890581799485,
+          "max_tilt_deg": 0.001236213465984007,
+          "max_height_error_mm": 0.001282094744780693
+        },
+        "contacts": 4539
+      },
+      "release_to_native": {
+        "same_letter_prefix": 6,
+        "first_observation": {
+          "max_xy_mm": 0.0834161057985989,
+          "max_angle_deg": 0.06491439825133458
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.07251668709983505
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 6,
+        "first_observation": {
+          "max_xy_mm": 0.08330483362264134,
+          "max_angle_deg": 0.06410347666274432
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.07252719012745956
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.0006819818792911135,
+        "max_angle_deg": 0.001274576916309407,
+        "same_letter": true,
+        "max_pin_mm": 0.00038677964028011047,
+        "same_duration": true,
+        "max_ctrl_rad": 8.53891057001066e-07
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 1,
+        "iou": 0.9999470731449137,
+        "mean_mm": 0.019826414063572884,
+        "within_005mm": 569514,
+        "max_mm": 0.14853477478027344
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 14,
+        "first_observation": {
+          "max_xy_mm": 0.0021518920225174825,
+          "max_angle_deg": 0.0026600825640789613
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.00038677964028011047,
+        "identical_mask_prefix": 0
+      }
+    },
+    {
+      "seed": 20000,
+      "mode": "stress",
+      "release": {
+        "reason": "success",
+        "success": true,
+        "pushes": 20,
+        "seconds": 143.735,
+        "worst_mm": 1.339580971595113,
+        "worst_yaw_deg": 0.9403274712741995,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.3395809716215787,
+          "max_deg": 0.9403274712742068,
+          "max_tilt_deg": 0.001236213465455229,
+          "max_height_error_mm": 0.0013042106368832407
+        },
+        "contacts": 4720
+      },
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 18,
+        "seconds": 129.945,
+        "worst_mm": 1.6246292880458022,
+        "worst_yaw_deg": 1.9365574613100993,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.6246292880458022,
+          "max_deg": 1.9365574613101062,
+          "max_tilt_deg": 0.0012362134608790874,
+          "max_height_error_mm": 0.0012820947455747245
+        },
+        "contacts": 4285
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 19,
+        "seconds": 135.54,
+        "worst_mm": 1.0120467781945257,
+        "worst_yaw_deg": 2.7649992976703794,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.0120467781945257,
+          "max_deg": 2.764999297670391,
+          "max_tilt_deg": 0.0012362134368469238,
+          "max_height_error_mm": 0.0012820947446847697
+        },
+        "contacts": 4386
+      },
+      "release_to_native": {
+        "same_letter_prefix": 8,
+        "first_observation": {
+          "max_xy_mm": 0.0834161057985989,
+          "max_angle_deg": 0.06491439825133458
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.07263081118350101
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 1,
+        "first_observation": {
+          "max_xy_mm": 0.08330483362264134,
+          "max_angle_deg": 0.06410347666274432
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.07263948118577446
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.0006819818792911135,
+        "max_angle_deg": 0.001274576916309407,
+        "same_letter": true,
+        "max_pin_mm": 0.0003864903628993943,
+        "same_duration": true,
+        "max_ctrl_rad": 8.561833944042974e-07
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 1,
+        "iou": 0.9999470731449137,
+        "mean_mm": 427.4620666503906,
+        "within_005mm": 569514,
+        "max_mm": 1549.795654296875
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 1,
+        "first_observation": {
+          "max_xy_mm": 0.002151892022515759,
+          "max_angle_deg": 0.0026600825640789613
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.0003864903628993943,
+        "identical_mask_prefix": 0
+      }
+    },
+    {
+      "seed": 30000,
+      "mode": "level",
+      "release": {
+        "reason": "success",
+        "success": true,
+        "pushes": 13,
+        "seconds": 93.0825,
+        "worst_mm": 1.8407777750624283,
+        "worst_yaw_deg": 1.5593118407247495,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.8407777750624283,
+          "max_deg": 1.5593118407248099,
+          "max_tilt_deg": 0.0012362134656246386,
+          "max_height_error_mm": 0.0013042106373859497
+        },
+        "contacts": 3224
+      },
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 12,
+        "seconds": 88.0025,
+        "worst_mm": 2.4821527161053045,
+        "worst_yaw_deg": 3.1723112766325188,
+        "hold": {
+          "samples": 200,
+          "max_mm": 2.482152716120963,
+          "max_deg": 3.1723112766325205,
+          "max_tilt_deg": 0.0012362134631293013,
+          "max_height_error_mm": 0.001282094743531914
+        },
+        "contacts": 2910
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 12,
+        "seconds": 87.7575,
+        "worst_mm": 2.2348532187908217,
+        "worst_yaw_deg": 3.3895393303358716,
+        "hold": {
+          "samples": 200,
+          "max_mm": 2.2348532187920434,
+          "max_deg": 3.3895393303358805,
+          "max_tilt_deg": 0.00123621346295496,
+          "max_height_error_mm": 0.0012820947439085018
+        },
+        "contacts": 3155
+      },
+      "release_to_native": {
+        "same_letter_prefix": 1,
+        "first_observation": {
+          "max_xy_mm": 0.14335410134550633,
+          "max_angle_deg": 0.03324430553258207
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.07777841702868216
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 1,
+        "first_observation": {
+          "max_xy_mm": 0.14322321866904358,
+          "max_angle_deg": 0.03024238800493737
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.07177808227763194
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.0012137509202706832,
+        "max_angle_deg": 0.001360833676035221,
+        "same_letter": true,
+        "max_pin_mm": 0.0019893842818703433,
+        "same_duration": true,
+        "max_ctrl_rad": 3.0219467013203882e-06
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 7,
+        "iou": 0.999618549397853,
+        "mean_mm": 0.020840199664235115,
+        "within_005mm": 685670,
+        "max_mm": 20.13230323791504
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 8,
+        "first_observation": {
+          "max_xy_mm": 0.0026344572963818464,
+          "max_angle_deg": 0.0073776174564835545
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.008397938604346677,
+        "identical_mask_prefix": 0
+      }
+    },
+    {
+      "seed": 30000,
+      "mode": "raw",
+      "release": {
+        "reason": "unresolved silhouette",
+        "success": false,
+        "pushes": 0,
+        "seconds": 0.25,
+        "worst_mm": 269.1444764643043,
+        "worst_yaw_deg": 171.41582233216607,
+        "hold": null,
+        "contacts": 0
+      },
+      "native": {
+        "reason": "unresolved silhouette",
+        "success": false,
+        "pushes": 0,
+        "seconds": 0.25,
+        "worst_mm": 269.1443983643599,
+        "worst_yaw_deg": 171.41582232127737,
+        "hold": null,
+        "contacts": 0
+      },
+      "chrome": {
+        "reason": "unresolved silhouette",
+        "success": false,
+        "pushes": 0,
+        "seconds": 0.25,
+        "worst_mm": 269.1443983643599,
+        "worst_yaw_deg": 171.41582232127737,
+        "hold": null,
+        "contacts": 0
+      },
+      "release_to_native": {
+        "same_letter_prefix": 0,
+        "first_observation": null,
+        "first_same_letter": null,
+        "first_max_pin_mm": null
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 0,
+        "first_observation": null,
+        "first_same_letter": null,
+        "first_max_pin_mm": null
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": "unresolved silhouette"
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 1,
+        "iou": 0.9980392156862745,
+        "mean_mm": 0.019240127876400948,
+        "within_005mm": 771339,
+        "max_mm": 19.999980926513672
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 0,
+        "first_observation": null,
+        "first_same_letter": null,
+        "first_max_pin_mm": null,
+        "identical_mask_prefix": 0
+      }
+    },
+    {
+      "seed": 30000,
+      "mode": "stress-level",
+      "release": {
+        "reason": "success",
+        "success": true,
+        "pushes": 13,
+        "seconds": 92.995,
+        "worst_mm": 2.221395593465304,
+        "worst_yaw_deg": 2.472254945127503,
+        "hold": {
+          "samples": 200,
+          "max_mm": 2.2213959811461144,
+          "max_deg": 2.472254945127506,
+          "max_tilt_deg": 0.0012362134584149689,
+          "max_height_error_mm": 0.001304210637034231
+        },
+        "contacts": 2983
+      },
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 12,
+        "seconds": 86.2625,
+        "worst_mm": 1.7661714214904307,
+        "worst_yaw_deg": 4.445892217257399,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.7661714215399318,
+          "max_deg": 4.445892217295659,
+          "max_tilt_deg": 0.0012362134624172942,
+          "max_height_error_mm": 0.0012820947448428655
+        },
+        "contacts": 2902
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 15,
+        "seconds": 104.1975,
+        "worst_mm": 1.4494624832092673,
+        "worst_yaw_deg": 2.3549840956189176,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.449462483262814,
+          "max_deg": 2.354984095618909,
+          "max_tilt_deg": 0.0012362134600300827,
+          "max_height_error_mm": 0.0012820947450080666
+        },
+        "contacts": 2946
+      },
+      "release_to_native": {
+        "same_letter_prefix": 10,
+        "first_observation": {
+          "max_xy_mm": 0.14408825348948573,
+          "max_angle_deg": 0.03388332241693315
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.07641491011371215
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 10,
+        "first_observation": {
+          "max_xy_mm": 0.14322321866904358,
+          "max_angle_deg": 0.03024238800493737
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.07178213280388945
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.0012082673587295182,
+        "max_angle_deg": 0.0005772657132238808,
+        "same_letter": true,
+        "max_pin_mm": 0.001314932830410953,
+        "same_duration": true,
+        "max_ctrl_rad": 2.3787535916586222e-06
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 13,
+        "iou": 0.9992915917388698,
+        "mean_mm": 427.3772888183594,
+        "within_005mm": 565383,
+        "max_mm": 1550.0087890625
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 12,
+        "first_observation": {
+          "max_xy_mm": 0.005572863830458012,
+          "max_angle_deg": 0.012215253668400117
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.011890087165738805,
+        "identical_mask_prefix": 0
+      }
+    },
+    {
+      "seed": 30000,
+      "mode": "stress-raw",
+      "release": {
+        "reason": "unresolved silhouette",
+        "success": false,
+        "pushes": 0,
+        "seconds": 0.25,
+        "worst_mm": 269.1444764643043,
+        "worst_yaw_deg": 171.41582233216607,
+        "hold": null,
+        "contacts": 0
+      },
+      "native": {
+        "reason": "unresolved silhouette",
+        "success": false,
+        "pushes": 0,
+        "seconds": 0.25,
+        "worst_mm": 269.1443983643599,
+        "worst_yaw_deg": 171.41582232127737,
+        "hold": null,
+        "contacts": 0
+      },
+      "chrome": {
+        "reason": "unresolved silhouette",
+        "success": false,
+        "pushes": 0,
+        "seconds": 0.25,
+        "worst_mm": 269.1443983643599,
+        "worst_yaw_deg": 171.41582232127737,
+        "hold": null,
+        "contacts": 0
+      },
+      "release_to_native": {
+        "same_letter_prefix": 0,
+        "first_observation": null,
+        "first_same_letter": null,
+        "first_max_pin_mm": null
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 0,
+        "first_observation": null,
+        "first_same_letter": null,
+        "first_max_pin_mm": null
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": "unresolved silhouette"
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 0,
+        "iou": 1,
+        "mean_mm": 415.0391845703125,
+        "within_005mm": 575232,
+        "max_mm": 1550.0006103515625
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 0,
+        "first_observation": null,
+        "first_same_letter": null,
+        "first_max_pin_mm": null,
+        "identical_mask_prefix": 1
+      }
+    },
+    {
+      "seed": 40000,
+      "mode": "main",
+      "release": null,
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 17,
+        "seconds": 120.5075,
+        "worst_mm": 1.3469253478257055,
+        "worst_yaw_deg": 1.8940267031263942,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.3469253478257055,
+          "max_deg": 1.8940267031264053,
+          "max_tilt_deg": 0.0012362134641247203,
+          "max_height_error_mm": 0.0012820947449672104
+        },
+        "contacts": 4044
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 15,
+        "seconds": 106.785,
+        "worst_mm": 1.280059613935304,
+        "worst_yaw_deg": 2.2948571808278455,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.2800596139800795,
+          "max_deg": 2.2948571808278477,
+          "max_tilt_deg": 0.0012362134619610492,
+          "max_height_error_mm": 0.0012820947443454855
+        },
+        "contacts": 3952
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.0035391587023431664,
+        "max_angle_deg": 0.00137636930409755,
+        "same_letter": true,
+        "max_pin_mm": 0.003380224121613651,
+        "same_duration": true,
+        "max_ctrl_rad": 8.20081338065437e-06
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 0,
+        "iou": 1,
+        "mean_mm": 0.019829273223876953,
+        "within_005mm": 569520,
+        "max_mm": 0.06818771362304688
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 12,
+        "first_observation": {
+          "max_xy_mm": 0.0035391587023431664,
+          "max_angle_deg": 0.00137636930409755
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.003380224121613651,
+        "identical_mask_prefix": 1
+      }
+    },
+    {
+      "seed": 40001,
+      "mode": "main",
+      "release": null,
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 18,
+        "seconds": 129.8775,
+        "worst_mm": 1.0328929382374312,
+        "worst_yaw_deg": 2.9763135538887826,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.0328929382444214,
+          "max_deg": 2.9763135759562633,
+          "max_tilt_deg": 0.0012362134627111815,
+          "max_height_error_mm": 0.0012820947435798757
+        },
+        "contacts": 4350
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 20,
+        "seconds": 141.6725,
+        "worst_mm": 1.4349598896350313,
+        "worst_yaw_deg": 2.8275500636552233,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.4349598896350313,
+          "max_deg": 2.827550063655234,
+          "max_tilt_deg": 0.0012362134610255022,
+          "max_height_error_mm": 0.0012820947440665975
+        },
+        "contacts": 4442
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.0010033022272885146,
+        "max_angle_deg": 0.001488858182079043,
+        "same_letter": true,
+        "max_pin_mm": 0.0005418001399135619,
+        "same_duration": true,
+        "max_ctrl_rad": 2.7272008362722033e-07
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 1,
+        "iou": 0.9999471095361506,
+        "mean_mm": 0.019836483523249626,
+        "within_005mm": 569513,
+        "max_mm": 9.457588195800781
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 17,
+        "first_observation": {
+          "max_xy_mm": 0.002797103328983226,
+          "max_angle_deg": 0.003547453673205174
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.006038114938547778,
+        "identical_mask_prefix": 0
+      }
+    },
+    {
+      "seed": 42,
+      "mode": "main",
+      "release": {
+        "reason": "success",
+        "success": true,
+        "pushes": 21,
+        "seconds": 147.83,
+        "worst_mm": 1.6912081897256375,
+        "worst_yaw_deg": 1.3738469183483795,
+        "hold": {
+          "samples": 200,
+          "max_mm": 1.6912081897552353,
+          "max_deg": 1.3738469183483708,
+          "max_tilt_deg": 0.001236213465831808,
+          "max_height_error_mm": 0.001304210637178116
+        },
+        "contacts": 5169
+      },
+      "native": {
+        "reason": "success",
+        "success": true,
+        "pushes": 19,
+        "seconds": 136.1775,
+        "worst_mm": 2.348213988636432,
+        "worst_yaw_deg": 1.9469054828302172,
+        "hold": {
+          "samples": 200,
+          "max_mm": 2.348213988636432,
+          "max_deg": 1.9469054828302168,
+          "max_tilt_deg": 0.0012362134579219047,
+          "max_height_error_mm": 0.00128209474410923
+        },
+        "contacts": 5229
+      },
+      "chrome": {
+        "reason": "success",
+        "success": true,
+        "pushes": 19,
+        "seconds": 135.4925,
+        "worst_mm": 2.177800235799701,
+        "worst_yaw_deg": 3.329178298287433,
+        "hold": {
+          "samples": 200,
+          "max_mm": 2.177800235799701,
+          "max_deg": 3.3291782982874345,
+          "max_tilt_deg": 0.001236213461080016,
+          "max_height_error_mm": 0.0012820947437361951
+        },
+        "contacts": 5210
+      },
+      "release_to_native": {
+        "same_letter_prefix": 12,
+        "first_observation": {
+          "max_xy_mm": 0.09899588779504837,
+          "max_angle_deg": 0.020259404877669685
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.05828769123658617
+      },
+      "release_to_chrome": {
+        "same_letter_prefix": 12,
+        "first_observation": {
+          "max_xy_mm": 0.09917570696706249,
+          "max_angle_deg": 0.02439315487580269
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.057216834995656995
+      },
+      "same_input": {
+        "mask_identical": true,
+        "error": null,
+        "max_xy_mm": 0.001298342568407979,
+        "max_angle_deg": 0.0022927260729552583,
+        "same_letter": true,
+        "max_pin_mm": 0.000644081583502043,
+        "same_duration": true,
+        "max_ctrl_rad": 1.49203061067249e-06
+      },
+      "camera": {
+        "pixels": 786432,
+        "xor": 3,
+        "iou": 0.9998409331919406,
+        "mean_mm": 0.01988029293715954,
+        "within_005mm": 569511,
+        "max_mm": 19.997596740722656
+      },
+      "native_to_chrome": {
+        "same_letter_prefix": 16,
+        "first_observation": {
+          "max_xy_mm": 0.0031854783471771423,
+          "max_angle_deg": 0.008127836235760265
+        },
+        "first_same_letter": true,
+        "first_max_pin_mm": 0.013140098085258956,
+        "identical_mask_prefix": 0
+      }
+    }
+  ]
+}

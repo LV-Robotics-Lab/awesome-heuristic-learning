@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
+const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
 const choices=[
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#skydio','3,600'],['?height=30#skydio','236'],['?height=100#skydio','3,600'],
@@ -53,7 +53,7 @@ const choices=[
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#cbwbt','15,000'],['?clip=unitree_g1&condition=hardware#cbwbt','54,000'],['?clip=t2&level=0#cbwbt','54,000'],
   ['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],
-  ['#kori-transport','1,024'],['#jepa3d','4,489'],['#one-miss','122.4'],['#hl3550','3,550'],['#kori-load','168'],['#kws','23'],['#wake-score','4,890'],['#loopback','384'],['#camera4999','4,999'],['#tiny-return','610'],['#billiards','600'],['#air-hockey','60'],['#five4564','4,564'],['#maskless','236'],['#ink396','3,920,000'],['#drive','105,626'],['?traffic=highway#drive','12,080'],['?traffic=roundabout#drive','4,535'],['#evojepa','2,999'],['#dex-keypoints','12,960'],['#nero','14,098'],['#nerone','8,717'],['#piper3658','3,658'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['?task=cube&revision=gerald-strong&layout=1#kori-five','2,545'],['#make-it-miss','49,999'],['?task=earbuds&cue=white&revision=next#make-it-miss','576'],['?task=earbuds&revision=frontier&shift=1#make-it-miss','574'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','100,000'],['?model=86#mnist','100,000'],['?model=78#mnist','1,317'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['?wuji=paced&wujiWide=1#wuji','1,024'],['#langid','2,368'],['#nlp-rules','186'],['#table-grid','40.09'],['#commands','6,835'],
+  ['#kori-transport','1,024'],['#jepa3d','4,489'],['#one-miss','122.4'],['#hl3550','3,550'],['#kori-load','168'],['#kws','23'],['#wake-score','4,890'],['#domino','327'],['?domino=36009#domino','327'],['#pushjepa','10037'],['?seed=30000&depth=level#pushjepa','10037'],['#loopback','384'],['#camera4999','4,999'],['#tiny-return','610'],['#billiards','600'],['#air-hockey','60'],['#five4564','4,564'],['#maskless','236'],['#ink396','3,920,000'],['#drive','105,626'],['?traffic=highway#drive','12,080'],['?traffic=roundabout#drive','4,535'],['#evojepa','2,999'],['#dex-keypoints','12,960'],['#nero','14,098'],['#nerone','8,717'],['#piper3658','3,658'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['?task=cube&revision=gerald-strong&layout=1#kori-five','2,545'],['#make-it-miss','49,999'],['?task=earbuds&cue=white&revision=next#make-it-miss','576'],['?task=earbuds&revision=frontier&shift=1#make-it-miss','574'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','100,000'],['?model=86#mnist','100,000'],['?model=78#mnist','1,317'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['?wuji=paced&wujiWide=1#wuji','1,024'],['#langid','2,368'],['#nlp-rules','186'],['#table-grid','40.09'],['#commands','6,835'],
   ['#emg','56,600,000'],['#pybot','11,155'],['#pixel','495'],['#classic','287,049'],['?env=acro&policy=golf&start=300145#classic','519,521'],['?policy=golf&env=inverted&start=851027616#classic','500,000'],['?env=acro&policy=treeyeert#classic','634,746'],['#flow','7.425'],['#tanks','0.218923'],['#envpool','2,339,427'],
   ['#go','545,534'],['?player=62-selected#go63','106,219'],['?player=63-start#go-check','100,987'],
   ['?player=62-start#go-check','120,951'],['?grip=reach&seed=88000000#pen','1,536'],['?grip=rulf&seed=4024983466#pen','1,017'],['?grip=rulf-wide-base&seed=4024983466#pen','1,020'],['#ruhl','785'],['?grip=adjusted#pen','17.6'],
@@ -142,7 +142,7 @@ try{
       id:r.dataset.project,sources:[...r.querySelectorAll('.thread-posts a')].map(a=>a.href),
       notes:r.querySelector('a').href,run:r.querySelector('.go-link')?.href
     })));
-    assert.equal(items.length,34);
+    assert.equal(items.length,35);
     const hardware=items.find(r=>r.id==='locomotion-challenge');
     assert.ok(hardware&&!hardware.run);
     assert.deepEqual(hardware.sources,[
@@ -183,14 +183,14 @@ try{
       if(expected)assert.equal(run,new URL(prefix+(lang==='zh'?'&':'?')+expected,base).href);
       else if(run)assert.equal(run,new URL(prefix+'#'+(id==='go'?'go63':id),base).href);
     }
-    assert.equal(quotes,35);
+    assert.equal(quotes,36);
     const checkbox=page.locator('.thread-toggle input');
     for(const width of [1440,820,375,320]){
       await page.setViewportSize({width,height:820});
       assert.ok(await page.locator('#discussion').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await checkbox.check();
       assert.deepEqual(await list.evaluateAll(rr=>rr.map(el=>el.dataset.project)),items.filter(r=>r.run).map(r=>r.id));
-      assert.equal(await list.count(),19);
+      assert.equal(await list.count(),20);
       await checkbox.uncheck();
       assert.equal(await list.count(),items.length);
     }

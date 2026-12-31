@@ -1,0 +1,78 @@
+{
+  "repo": "lrz8/pushJEPA",
+  "commit": "fb1cf8e61e3b83928391b2c6e280aa17ee65508e",
+  "files": {
+    "LICENSE": {
+      "bytes": 1990,
+      "sha256": "ba39b2ac12caef77664be37206306dff44d34191ffc5cacda53dc4998ddaf842"
+    },
+    "arm.py": {
+      "bytes": 5646,
+      "sha256": "cdea4bcbe239987c9b816009e4ef6792abfe2db52deff48c713bef3d1c06b89e"
+    },
+    "evaluate.py": {
+      "bytes": 6782,
+      "sha256": "6cfdce5b1e7609fba7bab1775c27362d7c4ba65b1585f500a88ed34d861f3147"
+    },
+    "evidence/depth.csv": {
+      "bytes": 19314,
+      "sha256": "9c8ffe56c39e68ce257e5d878d9d4fe57c29a14a86781fe13216a6ab195ce21f"
+    },
+    "evidence/scores.csv": {
+      "bytes": 6844,
+      "sha256": "d7f3eaa644bbb5644ca2cfa1d10c097019791bb4f56b7b2389846974c724816c"
+    },
+    "experiments/depth.py": {
+      "bytes": 4230,
+      "sha256": "7a3c201eaa65de335f518c010213ff20615092028d98055a3b6ed55bee8d6f70"
+    },
+    "letters.py": {
+      "bytes": 3713,
+      "sha256": "6ec73c53e971cb3d396ac6a7bd79a2edd166c4b5faeb120af7415d482ee019af"
+    },
+    "policy.py": {
+      "bytes": 3541,
+      "sha256": "a78897e863ea332d34f12b3663119e80a1066cd9c5740448d58430ea949da6a3"
+    },
+    "primitives.py": {
+      "bytes": 2833,
+      "sha256": "add26b9935a8a32259dbe06fe59322a97e52272b5b7db83f2aec2320790d684d"
+    },
+    "requirements.txt": {
+      "bytes": 235,
+      "sha256": "6c8628d19415cbbb2cbbf5daf9ee0afcf2efb59918c602388b436e2253f2d7fb"
+    },
+    "sim.py": {
+      "bytes": 8842,
+      "sha256": "5386615c3889000595c67e5e441fdb2eb4f8c092cdb77455e1d448003efec944"
+    },
+    "vision.py": {
+      "bytes": 3342,
+      "sha256": "97e0c20f017508557066708d617d768c6f4361a28aef656cb50469f3902ede25"
+    },
+    "README.md": {
+      "bytes": 9979,
+      "sha256": "0f7434e4e8a0a95a26bb59cfa340451778b2d09722446843a7b596a0ce81585e"
+    },
+    "PROTOCOL.md": {
+      "bytes": 3855,
+      "sha256": "7c6d672aa931294b4ecb81529681207350e39816f682d448fb559cf60e720f89"
+    },
+    "ITERATIONS.md": {
+      "bytes": 6126,
+      "sha256": "7e7cec913b3f2da3007864b6dd7e9ed7597966ebad753ce2ad145669414c07ce"
+    },
+    "CONTRIBUTING.md": {
+      "bytes": 876,
+      "sha256": "d1ded71f138eb02c8a51c5fe60ddd0462dd1a4ca0b13424b12915f0826e41333"
+    },
+    "evidence/depth.zip": {
+      "bytes": 1376761,
+      "sha256": "cf2ab610e909e79c4c1b5bf8003a6f87e7ab0b681752aec74011e7be2670148b"
+    },
+    "evidence/records.zip": {
+      "bytes": 1665413,
+      "sha256": "f0d0238e155b8926db23c076bb2c4f484996f5502f2189386315c36ba848b113"
+    }
+  }
+}
