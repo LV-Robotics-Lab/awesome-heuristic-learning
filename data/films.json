@@ -3318,5 +3318,26 @@
       "url": "https://raw.githubusercontent.com/manifrold/domino-467b/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/Domino-467B.mp4",
       "source": "https://github.com/manifrold/domino-467b/blob/7600e2a88e75a5a5bbb952c4e8a658ba9919d612/Domino-467B.mp4"
     }
+  ],
+  "jethexa": [
+    {
+      "label": [
+        "Gazebo · seed 701",
+        "Gazebo 仿真 · 种子 701"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/haiqingma989-cell/JetHexa-HL/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/evidence/gazebo-grid-701.mp4",
+      "source": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/evidence/gazebo-grid-701.mp4"
+    }
+  ],
+  "hl879": [
+    {
+      "kind": "x",
+      "label": [
+        "Five tasks · author’s reconstruction",
+        "五项操作 · 作者的动作重建"
+      ],
+      "source": "https://x.com/JW17582/status/2138634457267802219"
+    }
   ]
 }

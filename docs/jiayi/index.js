@@ -354,6 +354,9 @@ function discussion(){
       ['locomotion-challenge',t('Real-robot locomotion challenge','真机运动控制挑战'),['Challenge','Simulation question'],false,
        t('Weng invites teams to develop a gait in simulation and test the frozen policy on hardware. The usual target is at least 90% success over ten or more independent trials. Report the first transfer and every change prompted by a real run.',
          '翁家翌邀请团队在仿真中开发步态，冻结策略后上真机。通常要求至少 10 次独立真机试验，成功率不低于 90%。需报告首次迁移成功率和根据真机反馈修改策略的次数。')],
+      ['jethexa',t('JetHexa · Foot speed at touchdown','JetHexa · 换脚时的速度'),['Challenge','Code'],false,
+       t('The six-legged robot used to slip backward with each transfer. After a change to the foot path all ten held-out Gazebo runs passed. We matched 108,180 servo targets to the hardware logs. There is no video or independent measure of distance for those ten hardware attempts.',
+         '这台六足机器人换脚时会短暂后退。修改足端轨迹后，Gazebo 留出组十次都通过了。我们逐项核对了真机日志的 108,180 个舵机目标。十次真机运行没有录像和独立位移记录。')],
       ['r1',t('Motion tracking · Unitree R1','动作跟踪 · 宇树 R1'),['Challenge reply','Hardware trials'],true,
        t('Jiahui Lei linked an earlier tracking experiment in a reply. The team completed 12 of 26 hardware attempts across four dances, with both attempts at dance 81 ending in a fall. This record does not establish a frozen gait’s first transfer rate.',
          'Jiahui Lei 在回复中给出此前的动作跟踪实验。四段舞蹈在真机共尝试 26 次，完成 12 次。第 81 号两次都摔倒了。这个汇总无法说明冻结步态首次迁移的成功率。')],
@@ -387,6 +390,9 @@ function discussion(){
       ['deng',t('Five tabletop tasks','五项桌面任务'),['Task video','Challenge'],false,
        t('Weng suggested solving the tasks in the demonstration with code. Jiaxin Deng used a separate simulation. The interactive version by YasinOlin uses another setup.',
          '翁家翌提出用程序解决视频中的任务。Jiaxin Deng 另建仿真环境，本站可运行的 YasinOlin 版本也有独立设置。')],
+      ['hl879',t('One call, three tasks · Jason Wen','一次调用，三项连做 · Jason Wen'),['Author reply','Weng’s post'],false,
+       t('The 879-byte program sees a point cloud with red intensities. In the fifth test the same call turns a cube, inserts a marker and arranges JEPA. The author reports 71,970 of 72,000 passes in a geometric simulator. The arm video visualizes the resulting events.',
+         '879 字节的程序读取带红色强度的点云。第五项在一次调用里转魔方、插笔、排列 JEPA。作者报告在几何仿真中通过 71,970/72,000。视频根据这些动作事件重建机械臂运动。')],
       ['jepa4993',t('Five tasks from RGB · Ben Liu','纯 RGB 五任务 · Ben Liu'),['X','Challenge criteria'],false,
        t('In a reply to Weng, Liu reports 7,000 successes in 7,000 simulated trials. The 4,993 bytes include a compressed program and runner. The source before compression takes 9,658 bytes.',
          'Ben Liu 在翁家翌的帖子下报告了 7,000 次仿真全部成功。4,993 字节是附带运行器的压缩包大小，压缩前的程序占 9,658 字节。')],
@@ -485,6 +491,7 @@ function discussion(){
           [...pair(...keys,t('Challenge rules','挑战规则'),t('Question about simulation','关于仿真的提问')),
             link(t('Weng on simulation','翁家翌谈仿真'),urls['Weng’s reply']),
             ...pair('Hardware question','On hardware safeguards',t('Hardware safeguards','真机保护提问'),t('Weng’s reply','翁家翌回复'))]:
+          id==='jethexa'?[...pair(...keys,t('Challenge rules','挑战规则'),t('Gait code','步态代码')),link(t('Hardware logs','真机日志'),urls['Hardware trials'])]:
           id==='r1'?pair(...keys,t('Lei’s reply','Lei 的回复'),t('Hardware trials','真机试验')):
           id==='codetrack'?[...pair(...keys,original,t('Standing policy','站立策略')),
             link(t('Hardware setup','真机设置'),urls['Hardware trials'])]:
@@ -514,6 +521,7 @@ function discussion(){
           link(t('A thicker pen','更粗的笔'),urls['Pen diameter']));
         if(id==='mnist')refs.push(link(t('Rules','规则'),urls.Rules));
         if(id==='hlimage')refs.push(link(t('Phase 2','第二阶段'),urls['Phase 2']));
+        if(id==='hl879')refs.push(link(t('Author’s video','作者视频'),urls.X),link(t('Hardware plans','真机计划'),urls['Hardware plans']));
         if(id==='galaxy-four'||id==='domino')refs.push(link(t('Video','视频'),urls.X));
         if(id==='rulf')refs.push(link(t('Development notes','开发过程'),urls.Development));
         const label=(id==='lambda-star'?t('Check','核对'):t('Run','运行'))+' ↗';

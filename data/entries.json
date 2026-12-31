@@ -709,6 +709,42 @@
     }
   },
   {
+    "id": "jethexa",
+    "category": "control",
+    "name": [
+      "JetHexa · Smoother steps",
+      "JetHexa · 换脚时的短暂停顿"
+    ],
+    "author": "haiqingma989-cell",
+    "year": 2026,
+    "summary": [
+      "Why does a walking hexapod briefly move backward? Matching foot speed at touchdown smooths the handoff between two tripods.",
+      "六足机器人每次换脚都会短暂后退。调整摆动足的落地速度，能让两组三脚交接时走得更稳吗？"
+    ],
+    "links": {
+      "Code": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/policy.py",
+      "Development": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/DEV.md",
+      "Evaluation": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/PROTOCOL.md",
+      "Gazebo": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/evidence/holdout/summary.json",
+      "Hardware trials": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/evidence/hardware/trials.csv",
+      "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/jethexa"
+    },
+    "detail": [
+      "Both versions passed the three development starts in Gazebo. The lowest 100 ms mean speed rose from −8.50 to +33.97 mm/s. All ten held-out simulations passed. The program emits 18 position targets every 20 ms from the clock alone. All 108,180 target values in ten hardware logs match the source. Distance and intervention were unverified and there was no recording of the trials, so the hardware success rate is unknown.",
+      "开发组的三个开局两版都通过了。最慢 100 毫秒的平均速度从 −8.50 提高到 +33.97 毫米/秒，Gazebo 留出组通过 10/10。程序只读时钟，每 20 毫秒输出 18 个目标位置。十份真机日志的 108,180 个目标值均与源码吻合。实测位移与是否有人干预无法核实，十轮未录像，真机成功率未知。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/DEV.md",
+      "why": [
+        "After reviewing simulated contact and velocity records, Codex changed the foot path once. The exact model version was not recorded. The project cites Weng’s hardware challenge.",
+        "Codex 根据仿真的触地和速度记录修改了一次足端轨迹，具体模型版本未留存。项目引用了翁家翌的真机挑战。"
+      ]
+    },
+    "size": "1,123 B"
+  },
+  {
     "id": "g1walk",
     "category": "control",
     "name": [
@@ -4328,6 +4364,44 @@
       ],
       "source": "https://x.com/cheng_zhenglin/status/2137841881212150237"
     },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "hl879",
+    "category": "control",
+    "name": [
+      "HL879 · Five tasks from a point cloud",
+      "HL879 · 看点云做五项操作"
+    ],
+    "author": "Jason Wen · anu-teams",
+    "year": 2026,
+    "summary": [
+      "One program can turn a cube, put a marker in a cup and arrange four letters on the same table in one call. It receives point heights, planar coordinates and red intensity, with no task name.",
+      "同一次调用里，程序在一张桌上转魔方、插笔、排列四块字母。输入是点的高度、平面坐标和红色强度，不传任务名。"
+    ],
+    "links": {
+      "Code": "https://github.com/anu-teams/HL879/blob/d742a987f79183792566332c5af82c930cd83063/hl879.py",
+      "X": "https://x.com/JW17582/status/2138634457267802219",
+      "Author reply": "https://x.com/JW17582/status/2138656462260109607",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306",
+      "Evaluation": "https://github.com/anu-teams/HL879/blob/d742a987f79183792566332c5af82c930cd83063/HL879.zip",
+      "Report": "https://github.com/anu-teams/HL879/blob/d742a987f79183792566332c5af82c930cd83063/README.md",
+      "Hardware plans": "https://x.com/JW17582/status/2138647469462622625",
+      "Video": "https://github.com/anu-teams/HL879/releases/tag/v2"
+    },
+    "detail": [
+      "The first four tasks are letters, a cube turn, marker insertion and closing the case over one earbud. The fifth chains three tasks. Disturbance recovery happens inside the letter task. The author reports 71,970 passes in 72,000 runs across 40 groups. Some height-noise settings reuse the same starts. The simulator evaluates geometric grasps. The video reconstructs arm motion separately.",
+      "前四项是排字、转魔方、插笔及把一只耳机装盒并合盖。第五项串联三项操作。推偏后复位包含在排字里。作者报告 40 组共通过 71,970/72,000，部分测高噪声档复用相同开局。仿真以几何规则判断抓放，视频另行重建机械臂运动。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/JW17582/status/2138634457267802219",
+      "why": [
+        "Wen describes the experiment as heuristic learning with GPT-6.3 Astra. The release compares four compact variants with an earlier 927-byte version.",
+        "Wen 将实验称为使用 GPT-6.3 Astra 的启发式学习。评测包对比四个精简版本和此前的 927 字节版。"
+      ]
+    },
+    "size": "879 B",
     "topic": "solved-jepa"
   },
   {

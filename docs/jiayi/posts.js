@@ -30,6 +30,11 @@ window.postLinks = {
     "X": "https://x.com/hayashiruu/status/2138532996290662698",
     "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852"
   },
+  "jethexa": {
+    "Code": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/policy.py",
+    "Hardware trials": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/evidence/hardware/trials.csv",
+    "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515"
+  },
   "mnist": {
     "154 B": "https://x.com/MilesCranmer/status/2137236204248764563",
     "147 B": "https://x.com/SolsticeEm73365/status/2137307196853739661",
@@ -216,6 +221,13 @@ window.postLinks = {
     "Code status": "https://x.com/cheng_zhenglin/status/2137875146916655169",
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138187184964256041",
     "Weng’s citation": "https://x.com/Trinkle23897/status/2138187604009079286"
+  },
+  "hl879": {
+    "Code": "https://github.com/anu-teams/HL879/blob/d742a987f79183792566332c5af82c930cd83063/hl879.py",
+    "X": "https://x.com/JW17582/status/2138634457267802219",
+    "Author reply": "https://x.com/JW17582/status/2138656462260109607",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306",
+    "Hardware plans": "https://x.com/JW17582/status/2138647469462622625"
   },
   "code2jepa": {
     "Code": "https://github.com/LinghaoChan/code2jepa/blob/main/code2jepa.py",
