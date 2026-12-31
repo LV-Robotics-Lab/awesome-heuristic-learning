@@ -35,7 +35,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=wave1';
+import {attachChecks} from './checks.js?v=rise1';
 import {g1Family} from './g1flip/controls.js?v=o1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -159,12 +159,22 @@ function walkingPicker(id){
   select.className='walking-picker';
   select.setAttribute('aria-label',tr('Walking program','行走程序'));
   select.add(new Option(tr('Go2 · Targets','Go2 · 到点'),'go2'));
+  select.add(new Option(tr('Go2 · Rise & walk','Go2 · 起身行走'),'zou4'));
   select.add(new Option(tr('O1 · Terrain','O1 · 地形'),'o1'));
   select.add(new Option(tr('G1 · Navigation','G1 · 自主导航'),'g1nav'));
   select.add(new Option(tr('G1 · Skills','G1 · 技能'),'g1walk'));
   select.add(new Option(tr('977 B · Transfer','977 B · 跨机型'),'walk977'));
-  select.value=id;
-  select.onchange=()=>{location.hash=select.value};
+  select.value=id==='go2'&&new URLSearchParams(location.search).get('walk')==='gerald'?'zou4':id;
+  select.onchange=()=>{
+    if(!['go2','zou4'].includes(select.value)){location.hash=select.value;return}
+    const url=new URL(location.href);
+    for(const k of ['test','sensor','version','seed','walk'])url.searchParams.delete(k);
+    if(select.value==='zou4')url.searchParams.set('walk','gerald');
+    history.replaceState(null,'',url);
+    if(id!=='go2'){location.hash='go2';return}
+    const expanded=!!panel.querySelector('.bench.expanded');
+    active='';choose('go2',false,{expanded,focus:true});
+  };
   return select;
 }
 function tablePicker(id){
@@ -367,7 +377,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='o1')for(const p of ['course','o1Plan','o1Mu','o1Speed'])url.searchParams.delete(p);
     if(active==='walk977')for(const p of ['walker','shove','seconds'])url.searchParams.delete(p);
     if(active==='mmpga')url.searchParams.delete('way');
-    if(active==='go2')for(const p of ['test','sensor','version','seed'])url.searchParams.delete(p);
+    if(active==='go2')for(const p of ['test','sensor','version','seed','walk'])url.searchParams.delete(p);
     if(active==='baxter')for(const k of ['rack','rackMM','bxAt'])url.searchParams.delete(k);
     if(active==='g1nav')for(const k of ['course','navSeed','navAt','navPace','navSense','navView','navTick'])url.searchParams.delete(k);
     if(active==='boneseed')for(const p of ['boneTick','boneJoint'])url.searchParams.delete(p);
@@ -433,7 +443,8 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+(classicGolf?'classic-golf':id)+'/index.js?v='+(classicGolf?'ipgolf1':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
+    const zou4=id==='go2'&&new URLSearchParams(location.search).get('walk')==='gerald';
+    import('./'+(classicGolf?'classic-golf':zou4?'go2/gerald':id)+'/index.js?v='+(classicGolf?'ipgolf1':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -483,7 +494,7 @@ function choose(id,scroll=false,restore=null){
         }
         if(id==='go2'||id==='walk977'||id==='o1'){
           panel.querySelector('.go2-title,.walk977-title,.o1-title')?.replaceWith(walkingPicker(id));
-          if(id==='o1'&&restore){
+          if((id==='o1'||id==='go2')&&restore){
             if(restore.expanded)panel.querySelector('.enlarge')?.click();
             if(restore.focus)panel.querySelector('.walking-picker')?.focus({preventScroll:true});
           }
@@ -493,7 +504,7 @@ function choose(id,scroll=false,restore=null){
         if(id==='word-switch')panel.querySelector('.ws-title')?.replaceWith(tablePicker(id));
         if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
         const pushId=id==='pixel'&&panel.querySelector('[data-push-policy]')?.dataset.pushPolicy;
-        const checks=classicGolf?'classic-golf':pushId?'pusht'+pushId:id;
+        const checks=classicGolf?'classic-golf':zou4?'zou4':pushId?'pusht'+pushId:id;
         attachChecks(panel,{id:checks,t:tr,fluid:panel.querySelector('[data-fluid]')?.dataset.fluid});
         if(classicGolf&&restore){
           if(restore.expanded)panel.querySelector('.enlarge').click();

@@ -680,7 +680,8 @@
       "Revisions": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk/HISTORY.md",
       "Results": "https://github.com/geraldpeng6/robot-homework/tree/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk/results/exam4",
       "X": "https://x.com/geraldpppppp/status/2138586857294434389",
-      "Comparison": "https://x.com/geraldpppppp/status/2138587077545796053"
+      "Comparison": "https://x.com/geraldpppppp/status/2138587077545796053",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go2/gerald"
     },
     "detail": [
       "The published MuJoCo logs show 1,000/1,000 undisturbed finishes and 491/500 after a push. With default friction settings the feet creep and 229/300 pass, below the target of 270. All of these tests are in simulation.",

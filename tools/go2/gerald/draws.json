@@ -1,0 +1,77 @@
+{
+  "source": "21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c",
+  "fields": {
+    "mocha": "foot_friction",
+    "zhiliang": "added_mass_kg",
+    "zhongxin": "com_shift_m",
+    "dianji": "motor_strength",
+    "zuni": "joint_damping",
+    "ganmoca": "joint_dry_friction_nm",
+    "lingwei": "joint_zero_error_rad",
+    "yanchi": "command_delay_s",
+    "zaosheng": "noise_level",
+    "gpian": "gyro_bias_radps",
+    "apian": "accel_bias_mps2",
+    "podu": "slope_deg",
+    "qifu": "bump_height_m",
+    "kaiju": "start_joint_offset_rad",
+    "chaoxiang": "start_heading_rad",
+    "tui": "shove_time_s_and_direction_rad",
+    "poxiang": "slope_direction_rad"
+  },
+  "byTest": {
+    "main": {
+      "published": 1000,
+      "drawn": 1000
+    },
+    "push": {
+      "published": 500,
+      "drawn": 500
+    },
+    "topple": {
+      "published": 200,
+      "drawn": 200
+    },
+    "sensor_dead": {
+      "published": 200,
+      "drawn": 200
+    },
+    "sensor_blink": {
+      "published": 200,
+      "drawn": 200
+    },
+    "slip": {
+      "published": 300,
+      "drawn": 300
+    },
+    "official2": {
+      "published": 100,
+      "drawn": 0
+    },
+    "official5": {
+      "published": 100,
+      "drawn": 0
+    }
+  },
+  "check": "Initial parameters from kao.draw, rounded to four decimals as in Exam 4. No physical episodes ran in this check.",
+  "order": "Each row starts with the seed. Values follow the fields map, arrays flattened in joint order.",
+  "rows": 2400,
+  "scalars": 136800,
+  "chrome": "159.0.8154.113",
+  "published": {
+    "matched": 2400,
+    "sha256": "540e3e8122b9def6a51f5baaaba5bffa1183fe807bace36714b9c98a2f391637"
+  },
+  "native": {
+    "numpy": "2.6.0",
+    "python": "3.12.15",
+    "matched": 2400,
+    "sha256": "540e3e8122b9def6a51f5baaaba5bffa1183fe807bace36714b9c98a2f391637"
+  },
+  "browser": {
+    "numpy": "2.4.6",
+    "python": "3.14.2",
+    "matched": 2400,
+    "sha256": "540e3e8122b9def6a51f5baaaba5bffa1183fe807bace36714b9c98a2f391637"
+  }
+}

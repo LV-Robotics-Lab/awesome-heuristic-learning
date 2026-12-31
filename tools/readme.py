@@ -200,6 +200,7 @@ LABELS = {
 RUNNABLE = {'sharpa-lift','o1','baxter','ocr','g1nav','nerone','mmpga','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 # Alternate programs share an existing simulation and its tab.
 VARIANTS = {
+    'zou4': {'demo': 'go2', 'query': 'walk=gerald&test=main&seed=5000000'},
     'hl-extensions': {'demo': 'baxter', 'query': 'rack=demo'},
     'rulf': {'demo': 'pen', 'query': 'grip=rulf&seed=4024983466'},
     'pen-reach': {'demo': 'pen', 'query': 'grip=reach&seed=88000000'},

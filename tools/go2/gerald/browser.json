@@ -1,0 +1,7231 @@
+{
+  "site": "Go2 · zou4",
+  "source": "https://github.com/geraldpeng6/robot-homework/tree/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk",
+  "runtime": {
+    "native": {
+      "revision": "21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c",
+      "python": "3.12.15",
+      "host": "Darwin",
+      "cpu": "arm64",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "models": "original",
+      "mode": "sample"
+    },
+    "browser": {
+      "python": "3.14.2",
+      "numpy": "2.4.6",
+      "js": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "chrome": "159.0.8154.113"
+    }
+  },
+  "scratchXMLCheck": true,
+  "checks": "expected.json tolerance from check.py. Exam 4 compares passed and reasons.",
+  "checkpoints": "Step 1, every 25th step, and the last step. Only common indices are compared.",
+  "digest": "SHA-256 of little-endian f64 qpos, qvel, ctrl, sensordata, xfrc_applied at every mj_step.",
+  "totals": {
+    "traces": 40,
+    "traceSteps": 369399,
+    "traceEvents": 3426713,
+    "decisions": 183283,
+    "targetAngles": 2199396,
+    "checkpoints": 14830,
+    "checkNativeSameSharedFields": 16,
+    "checkBrowserSameSharedFields": 16,
+    "check": 16,
+    "checkNativeMatch": 16,
+    "checkBrowserMatch": 16,
+    "n": 40,
+    "nativePass": 27,
+    "browserPass": 27,
+    "sameVerdict": 40,
+    "sameReasons": 40,
+    "sameSteps": 40,
+    "sameDigest": 0,
+    "sameRecordedMeasures": 35,
+    "nativeSteps": 369399,
+    "browserSteps": 369399,
+    "exam4NativeSameSharedFields": 20,
+    "exam4BrowserSameSharedFields": 17,
+    "exam4": 20,
+    "exam4NativeMatch": 20,
+    "exam4BrowserMatch": 20
+  },
+  "byTest": {
+    "main": {
+      "traces": 7,
+      "traceSteps": 67546,
+      "traceEvents": 639561,
+      "decisions": 32023,
+      "targetAngles": 384276,
+      "checkpoints": 2711,
+      "checkNativeSameSharedFields": 2,
+      "checkBrowserSameSharedFields": 2,
+      "check": 2,
+      "checkNativeMatch": 2,
+      "checkBrowserMatch": 2,
+      "n": 7,
+      "nativePass": 6,
+      "browserPass": 6,
+      "sameVerdict": 7,
+      "sameReasons": 7,
+      "sameSteps": 7,
+      "sameDigest": 0,
+      "sameRecordedMeasures": 5,
+      "nativeSteps": 67546,
+      "browserSteps": 67546,
+      "exam4NativeSameSharedFields": 1,
+      "exam4BrowserSameSharedFields": 1,
+      "exam4": 1,
+      "exam4NativeMatch": 1,
+      "exam4BrowserMatch": 1
+    },
+    "push": {
+      "traces": 5,
+      "traceSteps": 48522,
+      "traceEvents": 459903,
+      "decisions": 23011,
+      "targetAngles": 276132,
+      "checkpoints": 1947,
+      "checkNativeSameSharedFields": 2,
+      "checkBrowserSameSharedFields": 2,
+      "check": 2,
+      "checkNativeMatch": 2,
+      "checkBrowserMatch": 2,
+      "n": 5,
+      "nativePass": 3,
+      "browserPass": 3,
+      "sameVerdict": 5,
+      "sameReasons": 5,
+      "sameSteps": 5,
+      "sameDigest": 0,
+      "sameRecordedMeasures": 4,
+      "nativeSteps": 48522,
+      "browserSteps": 48522,
+      "exam4NativeSameSharedFields": 3,
+      "exam4BrowserSameSharedFields": 2,
+      "exam4": 3,
+      "exam4NativeMatch": 3,
+      "exam4BrowserMatch": 3
+    },
+    "topple": {
+      "traces": 5,
+      "traceSteps": 48604,
+      "traceEvents": 394465,
+      "decisions": 23052,
+      "targetAngles": 276624,
+      "checkpoints": 1951,
+      "checkNativeSameSharedFields": 2,
+      "checkBrowserSameSharedFields": 2,
+      "check": 2,
+      "checkNativeMatch": 2,
+      "checkBrowserMatch": 2,
+      "n": 5,
+      "nativePass": 3,
+      "browserPass": 3,
+      "sameVerdict": 5,
+      "sameReasons": 5,
+      "sameSteps": 5,
+      "sameDigest": 0,
+      "sameRecordedMeasures": 5,
+      "nativeSteps": 48604,
+      "browserSteps": 48604,
+      "exam4NativeSameSharedFields": 3,
+      "exam4BrowserSameSharedFields": 3,
+      "exam4": 3,
+      "exam4NativeMatch": 3,
+      "exam4BrowserMatch": 3
+    },
+    "sensor_dead": {
+      "traces": 4,
+      "traceSteps": 38614,
+      "traceEvents": 301095,
+      "decisions": 18307,
+      "targetAngles": 219684,
+      "checkpoints": 1550,
+      "checkNativeSameSharedFields": 2,
+      "checkBrowserSameSharedFields": 2,
+      "check": 2,
+      "checkNativeMatch": 2,
+      "checkBrowserMatch": 2,
+      "n": 4,
+      "nativePass": 3,
+      "browserPass": 3,
+      "sameVerdict": 4,
+      "sameReasons": 4,
+      "sameSteps": 4,
+      "sameDigest": 0,
+      "sameRecordedMeasures": 4,
+      "nativeSteps": 38614,
+      "browserSteps": 38614,
+      "exam4NativeSameSharedFields": 2,
+      "exam4BrowserSameSharedFields": 2,
+      "exam4": 2,
+      "exam4NativeMatch": 2,
+      "exam4BrowserMatch": 2
+    },
+    "sensor_blink": {
+      "traces": 3,
+      "traceSteps": 29172,
+      "traceEvents": 276160,
+      "decisions": 13836,
+      "targetAngles": 166032,
+      "checkpoints": 1171,
+      "checkNativeSameSharedFields": 2,
+      "checkBrowserSameSharedFields": 2,
+      "check": 2,
+      "checkNativeMatch": 2,
+      "checkBrowserMatch": 2,
+      "n": 3,
+      "nativePass": 3,
+      "browserPass": 3,
+      "sameVerdict": 3,
+      "sameReasons": 3,
+      "sameSteps": 3,
+      "sameDigest": 0,
+      "sameRecordedMeasures": 2,
+      "nativeSteps": 29172,
+      "browserSteps": 29172,
+      "exam4NativeSameSharedFields": 1,
+      "exam4BrowserSameSharedFields": 0,
+      "exam4": 1,
+      "exam4NativeMatch": 1,
+      "exam4BrowserMatch": 1
+    },
+    "slip": {
+      "traces": 10,
+      "traceSteps": 96876,
+      "traceEvents": 916989,
+      "decisions": 45938,
+      "targetAngles": 551256,
+      "checkpoints": 3889,
+      "checkNativeSameSharedFields": 2,
+      "checkBrowserSameSharedFields": 2,
+      "check": 2,
+      "checkNativeMatch": 2,
+      "checkBrowserMatch": 2,
+      "n": 10,
+      "nativePass": 3,
+      "browserPass": 3,
+      "sameVerdict": 10,
+      "sameReasons": 10,
+      "sameSteps": 10,
+      "sameDigest": 0,
+      "sameRecordedMeasures": 9,
+      "nativeSteps": 96876,
+      "browserSteps": 96876,
+      "exam4NativeSameSharedFields": 8,
+      "exam4BrowserSameSharedFields": 7,
+      "exam4": 8,
+      "exam4NativeMatch": 8,
+      "exam4BrowserMatch": 8
+    },
+    "official2": {
+      "traces": 3,
+      "traceSteps": 28616,
+      "traceEvents": 244135,
+      "decisions": 13558,
+      "targetAngles": 162696,
+      "checkpoints": 1149,
+      "checkNativeSameSharedFields": 2,
+      "checkBrowserSameSharedFields": 2,
+      "check": 2,
+      "checkNativeMatch": 2,
+      "checkBrowserMatch": 2,
+      "n": 3,
+      "nativePass": 3,
+      "browserPass": 3,
+      "sameVerdict": 3,
+      "sameReasons": 3,
+      "sameSteps": 3,
+      "sameDigest": 0,
+      "sameRecordedMeasures": 3,
+      "nativeSteps": 28616,
+      "browserSteps": 28616,
+      "exam4NativeSameSharedFields": 1,
+      "exam4BrowserSameSharedFields": 1,
+      "exam4": 1,
+      "exam4NativeMatch": 1,
+      "exam4BrowserMatch": 1
+    },
+    "official5": {
+      "traces": 3,
+      "traceSteps": 11449,
+      "traceEvents": 194405,
+      "decisions": 13558,
+      "targetAngles": 162696,
+      "checkpoints": 462,
+      "checkNativeSameSharedFields": 2,
+      "checkBrowserSameSharedFields": 2,
+      "check": 2,
+      "checkNativeMatch": 2,
+      "checkBrowserMatch": 2,
+      "n": 3,
+      "nativePass": 3,
+      "browserPass": 3,
+      "sameVerdict": 3,
+      "sameReasons": 3,
+      "sameSteps": 3,
+      "sameDigest": 0,
+      "sameRecordedMeasures": 3,
+      "nativeSteps": 11449,
+      "browserSteps": 11449,
+      "exam4NativeSameSharedFields": 1,
+      "exam4BrowserSameSharedFields": 1,
+      "exam4": 1,
+      "exam4NativeMatch": 1,
+      "exam4BrowserMatch": 1
+    }
+  },
+  "maximumScoreDelta": {
+    "start_time_s": 0.0,
+    "torque_ratio": 0.017,
+    "speed_ratio": 0.0,
+    "max_tilt_deg": 0.0,
+    "forward_m": 0.005,
+    "max_sideways_m": 0.002,
+    "max_yaw_deg": 0.03,
+    "moved_after_stop_m": 0.001,
+    "safety_delay_s": 0.0
+  },
+  "rows": [
+    {
+      "test": "main",
+      "seed": 5000000,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 4.836,
+        "torque_ratio": 0.514,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000000,
+        "start_time_s": 4.74,
+        "torque_ratio": 0.514,
+        "speed_ratio": 0.497,
+        "max_tilt_deg": 3.4,
+        "forward_m": 4.836,
+        "max_sideways_m": 0.109,
+        "max_yaw_deg": 2.27,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000000,
+        "start_time_s": 4.74,
+        "torque_ratio": 0.514,
+        "speed_ratio": 0.497,
+        "max_tilt_deg": 3.4,
+        "forward_m": 4.836,
+        "max_sideways_m": 0.109,
+        "max_yaw_deg": 2.27,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9622,
+      "browserSteps": 9622,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "c208c7e7240e68b71d63161cc8f79d06dc4420fb8916db4754f1cffb86eed14d",
+      "browserDigest": "93bdfbd9c3f35ff3b2843d8bc4087c9c365a00e912bc0921bac00b93bad56492",
+      "heightSHA": "3fb3deedc5f245be3af0f2bbf7f83067a397352374ab305b7d14a2eab296656d",
+      "samples": {
+        "compared": 386,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 7.822956475944665e-07,
+          "quaternion": 5.658600863820036e-07,
+          "jointRad": 1.1651292630698862e-06,
+          "baseVelocity_m_s": 2.8206097323485446e-06,
+          "baseOmegaRadS": 1.238105468144568e-05,
+          "velRadS": 4.845243064988125e-05,
+          "ctrlNm": 0.00018949804211843002,
+          "sensor": 0.00010944469273965751
+        }
+      },
+      "trace": {
+        "events": 91150,
+        "drawn": 9622,
+        "reads": 4561,
+        "angles": 54732,
+        "peakError": 2.38398205176793e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.744
+          ],
+          [
+            "收",
+            14.744
+          ],
+          [
+            "站",
+            15.94
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3687,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4561,
+          "read": 4561,
+          "tilt": 4561,
+          "bias": 500,
+          "predict": 4561,
+          "velocity": 4001,
+          "assist": 4561,
+          "target": 4561,
+          "queue": 4561,
+          "pd": 9122,
+          "motor": 9122,
+          "physics": 9122,
+          "contact": 9122,
+          "accept": 4561,
+          "rise": 301,
+          "standing": 1,
+          "stand": 961,
+          "weigh": 700,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "93bdfbd9c3f35ff3b2843d8bc4087c9c365a00e912bc0921bac00b93bad56492"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "main",
+      "seed": 5000001,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 4.954,
+        "torque_ratio": 0.594,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "torque_ratio": 0.594,
+        "speed_ratio": 0.54,
+        "max_tilt_deg": 5.3,
+        "forward_m": 4.954,
+        "max_sideways_m": 0.116,
+        "max_yaw_deg": 2.68,
+        "moved_after_stop_m": 0.007,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "torque_ratio": 0.594,
+        "speed_ratio": 0.54,
+        "max_tilt_deg": 5.3,
+        "forward_m": 4.954,
+        "max_sideways_m": 0.116,
+        "max_yaw_deg": 2.68,
+        "moved_after_stop_m": 0.007,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9892,
+      "browserSteps": 9892,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "992d3a86165935a7d50e5c5b8f59c6bb3d42f7e985180a2a9079f68fda1f715e",
+      "browserDigest": "c62615d83b99bc785cebfc69929e5f9ee5a13bb1530e9c11d7e213833df18ec0",
+      "heightSHA": "4e9b7b8394fb614deaee94d00800cadd517647786e9469f8ebdd99297ba39b09",
+      "samples": {
+        "compared": 397,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 2.842170943040401e-14,
+          "quaternion": 1.2601031329495527e-14,
+          "jointRad": 3.574918139293004e-14,
+          "baseVelocity_m_s": 8.647249583049188e-14,
+          "baseOmegaRadS": 3.6126657221302594e-13,
+          "velRadS": 1.4854784069484595e-12,
+          "ctrlNm": 2.73003841755326e-12,
+          "sensor": 3.0198066269804258e-12
+        }
+      },
+      "trace": {
+        "events": 93557,
+        "drawn": 9892,
+        "reads": 4696,
+        "angles": 56352,
+        "peakError": 2.379692540799283e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.284
+          ],
+          [
+            "收",
+            15.284
+          ],
+          [
+            "站",
+            16.48
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3822,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4696,
+          "read": 4696,
+          "tilt": 4696,
+          "bias": 500,
+          "predict": 4696,
+          "velocity": 4136,
+          "assist": 4696,
+          "target": 4696,
+          "queue": 4696,
+          "pd": 9392,
+          "motor": 9392,
+          "physics": 9392,
+          "contact": 9392,
+          "accept": 4693,
+          "rise": 301,
+          "standing": 1,
+          "stand": 1096,
+          "weigh": 680,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "c62615d83b99bc785cebfc69929e5f9ee5a13bb1530e9c11d7e213833df18ec0"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "push",
+      "seed": 5000000,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 4.835,
+        "torque_ratio": 0.637,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000000,
+        "start_time_s": 4.74,
+        "torque_ratio": 0.637,
+        "speed_ratio": 0.497,
+        "max_tilt_deg": 3.4,
+        "forward_m": 4.835,
+        "max_sideways_m": 0.105,
+        "max_yaw_deg": 3.79,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000000,
+        "start_time_s": 4.74,
+        "torque_ratio": 0.637,
+        "speed_ratio": 0.497,
+        "max_tilt_deg": 3.4,
+        "forward_m": 4.835,
+        "max_sideways_m": 0.105,
+        "max_yaw_deg": 3.79,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9622,
+      "browserSteps": 9622,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "b3095cd17671a22185b7fff09c88945f7349a2c7f5c626fc0cd018099526be6d",
+      "browserDigest": "8e77995b9197de90a4e8a9b1332e3f733c64dbc02333704a75a775b45467d337",
+      "heightSHA": "3fb3deedc5f245be3af0f2bbf7f83067a397352374ab305b7d14a2eab296656d",
+      "samples": {
+        "compared": 386,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 7.098762422330651e-07,
+          "quaternion": 4.30441206601467e-07,
+          "jointRad": 9.430338370197688e-07,
+          "baseVelocity_m_s": 1.8200650950608854e-06,
+          "baseOmegaRadS": 1.3535742404369167e-05,
+          "velRadS": 2.8286869430793615e-05,
+          "ctrlNm": 0.00012573058270071158,
+          "sensor": 8.768751778209793e-05
+        }
+      },
+      "trace": {
+        "events": 91250,
+        "drawn": 9622,
+        "reads": 4561,
+        "angles": 54732,
+        "peakError": 2.3838426610467423e-07,
+        "shoves": 50,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.744
+          ],
+          [
+            "收",
+            14.744
+          ],
+          [
+            "站",
+            15.94
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3687,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4561,
+          "read": 4561,
+          "tilt": 4561,
+          "bias": 500,
+          "predict": 4561,
+          "velocity": 4001,
+          "assist": 4561,
+          "target": 4561,
+          "queue": 4561,
+          "pd": 9122,
+          "motor": 9122,
+          "physics": 9122,
+          "contact": 9122,
+          "accept": 4561,
+          "rise": 301,
+          "standing": 1,
+          "stand": 961,
+          "weigh": 700,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "shove": 50,
+          "clear": 50,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "8e77995b9197de90a4e8a9b1332e3f733c64dbc02333704a75a775b45467d337"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "push",
+      "seed": 5000001,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 4.957,
+        "torque_ratio": 0.813,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "torque_ratio": 0.813,
+        "speed_ratio": 0.64,
+        "max_tilt_deg": 7.1,
+        "forward_m": 4.957,
+        "max_sideways_m": 0.13,
+        "max_yaw_deg": 2.68,
+        "moved_after_stop_m": 0.006,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "torque_ratio": 0.813,
+        "speed_ratio": 0.64,
+        "max_tilt_deg": 7.1,
+        "forward_m": 4.957,
+        "max_sideways_m": 0.13,
+        "max_yaw_deg": 2.68,
+        "moved_after_stop_m": 0.006,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9892,
+      "browserSteps": 9892,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "7b8dc635ecf145e3f438ba8977c46b2fb4ca530d60b2e2172aabd89d2591513e",
+      "browserDigest": "7ad3b43955683b801b49054678c7ab3b10705d8ba6858ed4dd5a4b314b46d71b",
+      "heightSHA": "4e9b7b8394fb614deaee94d00800cadd517647786e9469f8ebdd99297ba39b09",
+      "samples": {
+        "compared": 397,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 9.325873406851315e-15,
+          "quaternion": 3.6637359812630166e-15,
+          "jointRad": 1.2434497875801753e-14,
+          "baseVelocity_m_s": 2.6400756580891027e-14,
+          "baseOmegaRadS": 8.93729534823251e-14,
+          "velRadS": 5.266898028821743e-13,
+          "ctrlNm": 2.8466118351389014e-12,
+          "sensor": 1.9042545318370685e-12
+        }
+      },
+      "trace": {
+        "events": 93657,
+        "drawn": 9892,
+        "reads": 4696,
+        "angles": 56352,
+        "peakError": 2.3836754081685285e-07,
+        "shoves": 50,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.284
+          ],
+          [
+            "收",
+            15.284
+          ],
+          [
+            "站",
+            16.48
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3822,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4696,
+          "read": 4696,
+          "tilt": 4696,
+          "bias": 500,
+          "predict": 4696,
+          "velocity": 4136,
+          "assist": 4696,
+          "target": 4696,
+          "queue": 4696,
+          "pd": 9392,
+          "motor": 9392,
+          "physics": 9392,
+          "contact": 9392,
+          "accept": 4693,
+          "rise": 301,
+          "standing": 1,
+          "stand": 1096,
+          "weigh": 680,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "shove": 50,
+          "clear": 50,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "7ad3b43955683b801b49054678c7ab3b10705d8ba6858ed4dd5a4b314b46d71b"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "topple",
+      "seed": 5000000,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": null,
+        "torque_ratio": null,
+        "safety_delay_s": 0.0
+      },
+      "native": {
+        "seed": 5000000,
+        "start_time_s": 4.74,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.0,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000000,
+        "start_time_s": 4.74,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0,
+        "reasons": []
+      },
+      "nativeSteps": 9622,
+      "browserSteps": 9622,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "safety_delay_s": 0.0
+      },
+      "nativeDigest": "a22641905974ca963137938391500ff4972124f4da66794704644b039dd87ef5",
+      "browserDigest": "8d12440471ddd7eebbb3e2e59fca5b30e57762914bb5b6bf89c5b415d2db82f8",
+      "heightSHA": "3fb3deedc5f245be3af0f2bbf7f83067a397352374ab305b7d14a2eab296656d",
+      "samples": {
+        "compared": 386,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 0.0006960134454791211,
+          "quaternion": 0.0034326563994746817,
+          "jointRad": 0.008652670088854397,
+          "baseVelocity_m_s": 0.018905713443061634,
+          "baseOmegaRadS": 0.09952233929215837,
+          "velRadS": 0.2609764715073773,
+          "ctrlNm": 0.11861246137185522,
+          "sensor": 7.666274798961234
+        }
+      },
+      "trace": {
+        "events": 77874,
+        "drawn": 9622,
+        "reads": 4561,
+        "angles": 54732,
+        "peakError": 1.1913305231203708e-07,
+        "shoves": 159,
+        "coast": 0,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.744
+          ],
+          [
+            "软",
+            10.68
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3687,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4561,
+          "read": 4561,
+          "tilt": 2670,
+          "bias": 500,
+          "predict": 2670,
+          "velocity": 2372,
+          "assist": 2670,
+          "target": 2670,
+          "queue": 4561,
+          "pd": 9122,
+          "motor": 9122,
+          "physics": 9122,
+          "contact": 9122,
+          "accept": 4561,
+          "rise": 301,
+          "standing": 1,
+          "stand": 386,
+          "weigh": 250,
+          "walk": 1,
+          "gait": 1484,
+          "aim": 1484,
+          "feet": 1484,
+          "inverse": 1484,
+          "begin": 1,
+          "twist": 159,
+          "clear": 159,
+          "limp": 1891,
+          "protect": 1,
+          "safe": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.baohu"
+        ],
+        "traceDigest": "8d12440471ddd7eebbb3e2e59fca5b30e57762914bb5b6bf89c5b415d2db82f8"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "topple",
+      "seed": 5000001,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": null,
+        "torque_ratio": null,
+        "safety_delay_s": 0.008
+      },
+      "native": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.008,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.008,
+        "reasons": []
+      },
+      "nativeSteps": 9892,
+      "browserSteps": 9892,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "safety_delay_s": 0.0
+      },
+      "nativeDigest": "e723cecbe61f79907d98271f1ab6db78dc434ebac2b124a75923ce868baf1bfa",
+      "browserDigest": "570c5017e4467b117875ade1386ac50a7f98ab328f4f1bcadc2402f80b432d16",
+      "heightSHA": "4e9b7b8394fb614deaee94d00800cadd517647786e9469f8ebdd99297ba39b09",
+      "samples": {
+        "compared": 397,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 2.454270106033718e-06,
+          "quaternion": 3.4781060981314837e-06,
+          "jointRad": 5.68808379959318e-05,
+          "baseVelocity_m_s": 1.251396918507734e-05,
+          "baseOmegaRadS": 7.513926275846917e-05,
+          "velRadS": 0.00028485655716100895,
+          "ctrlNm": 0.0002615894597635574,
+          "sensor": 0.0010473447744341058
+        }
+      },
+      "trace": {
+        "events": 77335,
+        "drawn": 9892,
+        "reads": 4696,
+        "angles": 56352,
+        "peakError": 5.9594071455393305e-08,
+        "shoves": 57,
+        "coast": 0,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.284
+          ],
+          [
+            "软",
+            9.804
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3822,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4696,
+          "read": 4696,
+          "tilt": 2451,
+          "bias": 500,
+          "predict": 2451,
+          "velocity": 2223,
+          "assist": 2451,
+          "target": 2451,
+          "queue": 4696,
+          "pd": 9392,
+          "motor": 9392,
+          "physics": 9392,
+          "contact": 9392,
+          "accept": 4693,
+          "rise": 301,
+          "standing": 1,
+          "stand": 521,
+          "weigh": 250,
+          "walk": 1,
+          "gait": 1130,
+          "aim": 1130,
+          "feet": 1130,
+          "inverse": 1130,
+          "begin": 1,
+          "twist": 57,
+          "clear": 57,
+          "limp": 2245,
+          "protect": 1,
+          "safe": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.baohu"
+        ],
+        "traceDigest": "570c5017e4467b117875ade1386ac50a7f98ab328f4f1bcadc2402f80b432d16"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "sensor_dead",
+      "seed": 5000000,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": null,
+        "torque_ratio": null,
+        "safety_delay_s": 0.054
+      },
+      "native": {
+        "seed": 5000000,
+        "start_time_s": 4.74,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.054,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000000,
+        "start_time_s": 4.74,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.054,
+        "reasons": []
+      },
+      "nativeSteps": 9622,
+      "browserSteps": 9622,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "safety_delay_s": 0.0
+      },
+      "nativeDigest": "593c53a0ece51d2f9ba117f4730592386c889839db5675281ff5a4887ccf9bb5",
+      "browserDigest": "35bbbe770642241c4bc8ea9d732672cc57bc8bf449c4c58fc24a03459bd80113",
+      "heightSHA": "3fb3deedc5f245be3af0f2bbf7f83067a397352374ab305b7d14a2eab296656d",
+      "samples": {
+        "compared": 386,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 3.7763137588076034e-06,
+          "quaternion": 1.5399284484546305e-05,
+          "jointRad": 5.865812266245274e-05,
+          "baseVelocity_m_s": 7.701115332447821e-05,
+          "baseOmegaRadS": 0.0005234329612669383,
+          "velRadS": 0.0007796862521689653,
+          "ctrlNm": 0.0003626484828176818,
+          "sensor": 0.031970231388950054
+        }
+      },
+      "trace": {
+        "events": 77441,
+        "drawn": 9622,
+        "reads": 4561,
+        "angles": 54732,
+        "peakError": 1.1913305231203708e-07,
+        "shoves": 0,
+        "coast": 0,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.744
+          ],
+          [
+            "软",
+            10.62
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3687,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 2643,
+          "read": 4561,
+          "tilt": 2655,
+          "bias": 500,
+          "predict": 2655,
+          "velocity": 2362,
+          "assist": 2655,
+          "target": 2655,
+          "queue": 4561,
+          "pd": 9122,
+          "motor": 9122,
+          "physics": 9122,
+          "contact": 9122,
+          "accept": 4561,
+          "rise": 301,
+          "standing": 1,
+          "stand": 386,
+          "weigh": 250,
+          "walk": 1,
+          "gait": 1469,
+          "aim": 1469,
+          "feet": 1469,
+          "inverse": 1469,
+          "begin": 1,
+          "lost": 1918,
+          "limp": 1906,
+          "protect": 1,
+          "safe": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.baohu"
+        ],
+        "traceDigest": "35bbbe770642241c4bc8ea9d732672cc57bc8bf449c4c58fc24a03459bd80113"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "sensor_dead",
+      "seed": 5000001,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": null,
+        "torque_ratio": null,
+        "safety_delay_s": 0.066
+      },
+      "native": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.066,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.066,
+        "reasons": []
+      },
+      "nativeSteps": 9892,
+      "browserSteps": 9892,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "safety_delay_s": 0.0
+      },
+      "nativeDigest": "3808cc3cb08118ac2f9cf5d20947f65c7750403f306cc5a692ed4eeb6f030883",
+      "browserDigest": "61a881a789cbef8feed6e76678ca72a3af95dca03ce3f86da1814df5a4648787",
+      "heightSHA": "4e9b7b8394fb614deaee94d00800cadd517647786e9469f8ebdd99297ba39b09",
+      "samples": {
+        "compared": 397,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 7.520904190538857e-07,
+          "quaternion": 9.927530823933273e-07,
+          "jointRad": 3.8110692587578487e-06,
+          "baseVelocity_m_s": 1.1925423118522375e-05,
+          "baseOmegaRadS": 0.00011919659374822378,
+          "velRadS": 0.00014151987289949617,
+          "ctrlNm": 0.00010549760196872223,
+          "sensor": 0.0007898970228920055
+        }
+      },
+      "trace": {
+        "events": 77116,
+        "drawn": 9892,
+        "reads": 4696,
+        "angles": 56352,
+        "peakError": 5.9592117906959174e-08,
+        "shoves": 0,
+        "coast": 0,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.284
+          ],
+          [
+            "软",
+            9.748
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3822,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 2425,
+          "read": 4696,
+          "tilt": 2437,
+          "bias": 500,
+          "predict": 2437,
+          "velocity": 2216,
+          "assist": 2437,
+          "target": 2437,
+          "queue": 4696,
+          "pd": 9392,
+          "motor": 9392,
+          "physics": 9392,
+          "contact": 9392,
+          "accept": 4693,
+          "rise": 301,
+          "standing": 1,
+          "stand": 521,
+          "weigh": 250,
+          "walk": 1,
+          "gait": 1116,
+          "aim": 1116,
+          "feet": 1116,
+          "inverse": 1116,
+          "begin": 1,
+          "lost": 2271,
+          "limp": 2259,
+          "protect": 1,
+          "safe": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.baohu"
+        ],
+        "traceDigest": "61a881a789cbef8feed6e76678ca72a3af95dca03ce3f86da1814df5a4648787"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "sensor_blink",
+      "seed": 5000000,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 4.835,
+        "torque_ratio": 0.519,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000000,
+        "start_time_s": 4.77,
+        "torque_ratio": 0.519,
+        "speed_ratio": 0.5,
+        "max_tilt_deg": 3.4,
+        "forward_m": 4.835,
+        "max_sideways_m": 0.113,
+        "max_yaw_deg": 2.54,
+        "moved_after_stop_m": 0.003,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000000,
+        "start_time_s": 4.77,
+        "torque_ratio": 0.519,
+        "speed_ratio": 0.5,
+        "max_tilt_deg": 3.4,
+        "forward_m": 4.835,
+        "max_sideways_m": 0.113,
+        "max_yaw_deg": 2.54,
+        "moved_after_stop_m": 0.003,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9636,
+      "browserSteps": 9636,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "7f0ab3e1227cbb39e31e29aaf703d9cc673dfa96d89f041256b72864974fced4",
+      "browserDigest": "a87d5517a77769798b46d422337f4f49a3538bc889896b56a57cc618f0941b19",
+      "heightSHA": "3fb3deedc5f245be3af0f2bbf7f83067a397352374ab305b7d14a2eab296656d",
+      "samples": {
+        "compared": 387,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 4.348852044344653e-05,
+          "quaternion": 4.631943303480719e-05,
+          "jointRad": 0.00022209479389023734,
+          "baseVelocity_m_s": 0.00038101831036536915,
+          "baseOmegaRadS": 0.0027200058700414254,
+          "velRadS": 0.022144763352427765,
+          "ctrlNm": 0.03361242605824977,
+          "sensor": 0.029531348202068486
+        }
+      },
+      "trace": {
+        "events": 91286,
+        "drawn": 9636,
+        "reads": 4568,
+        "angles": 54816,
+        "peakError": 2.3824512673797926e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.772
+          ],
+          [
+            "收",
+            14.772
+          ],
+          [
+            "站",
+            15.968
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3694,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4552,
+          "read": 4568,
+          "tilt": 4568,
+          "bias": 500,
+          "predict": 4568,
+          "velocity": 4008,
+          "assist": 4568,
+          "target": 4568,
+          "queue": 4568,
+          "pd": 9136,
+          "motor": 9136,
+          "physics": 9136,
+          "contact": 9136,
+          "accept": 4568,
+          "lost": 16,
+          "rise": 301,
+          "standing": 1,
+          "stand": 968,
+          "weigh": 710,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "a87d5517a77769798b46d422337f4f49a3538bc889896b56a57cc618f0941b19"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "sensor_blink",
+      "seed": 5000001,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 5.007,
+        "torque_ratio": 0.602,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "torque_ratio": 0.602,
+        "speed_ratio": 0.548,
+        "max_tilt_deg": 5.3,
+        "forward_m": 5.007,
+        "max_sideways_m": 0.116,
+        "max_yaw_deg": 2.63,
+        "moved_after_stop_m": 0.008,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000001,
+        "start_time_s": 5.28,
+        "torque_ratio": 0.602,
+        "speed_ratio": 0.548,
+        "max_tilt_deg": 5.3,
+        "forward_m": 5.007,
+        "max_sideways_m": 0.116,
+        "max_yaw_deg": 2.63,
+        "moved_after_stop_m": 0.008,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9890,
+      "browserSteps": 9890,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "548ec9a340271d54cb4cf13469cdd13f888be27556f57c40a0c99ed18ce8fc12",
+      "browserDigest": "2f0f8a1d3b75aca049804a1854f586ec663ec297a86d8e84d5cda9f0e49b697a",
+      "heightSHA": "4e9b7b8394fb614deaee94d00800cadd517647786e9469f8ebdd99297ba39b09",
+      "samples": {
+        "compared": 397,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 1.3322676295501878e-14,
+          "quaternion": 1.2232782061610825e-14,
+          "jointRad": 2.708944180085382e-14,
+          "baseVelocity_m_s": 4.674038933671909e-14,
+          "baseOmegaRadS": 2.7505775435088253e-13,
+          "velRadS": 7.186473638398638e-13,
+          "ctrlNm": 2.527256182105475e-12,
+          "sensor": 1.5099033134902129e-12
+        }
+      },
+      "trace": {
+        "events": 93537,
+        "drawn": 9890,
+        "reads": 4695,
+        "angles": 56340,
+        "peakError": 2.38276475883481e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.28
+          ],
+          [
+            "收",
+            15.28
+          ],
+          [
+            "站",
+            16.476
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3821,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4675,
+          "read": 4695,
+          "tilt": 4695,
+          "bias": 500,
+          "predict": 4695,
+          "velocity": 4135,
+          "assist": 4695,
+          "target": 4695,
+          "queue": 4695,
+          "pd": 9390,
+          "motor": 9390,
+          "physics": 9390,
+          "contact": 9390,
+          "accept": 4692,
+          "lost": 20,
+          "rise": 301,
+          "standing": 1,
+          "stand": 1095,
+          "weigh": 678,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "2f0f8a1d3b75aca049804a1854f586ec663ec297a86d8e84d5cda9f0e49b697a"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 5000000,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 4.893,
+        "torque_ratio": 0.473,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000000,
+        "start_time_s": 4.79,
+        "torque_ratio": 0.473,
+        "speed_ratio": 0.511,
+        "max_tilt_deg": 5.9,
+        "forward_m": 4.893,
+        "max_sideways_m": 0.4,
+        "max_yaw_deg": 4.06,
+        "moved_after_stop_m": 0.028,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000000,
+        "start_time_s": 4.79,
+        "torque_ratio": 0.473,
+        "speed_ratio": 0.511,
+        "max_tilt_deg": 5.9,
+        "forward_m": 4.893,
+        "max_sideways_m": 0.4,
+        "max_yaw_deg": 4.06,
+        "moved_after_stop_m": 0.028,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9644,
+      "browserSteps": 9644,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "fff9c9e5dd8d562d47393be976d6f490f78acafd0d4dd6acd26ef96ea30b5550",
+      "browserDigest": "8dc036432169887f630d7c23691d6ed8d6295d12575bbba91ba1abb23e2f3411",
+      "heightSHA": "3fb3deedc5f245be3af0f2bbf7f83067a397352374ab305b7d14a2eab296656d",
+      "samples": {
+        "compared": 387,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 2.710439206410342e-09,
+          "quaternion": 2.6038046163634476e-09,
+          "jointRad": 4.31537405809479e-09,
+          "baseVelocity_m_s": 3.5314490698032386e-09,
+          "baseOmegaRadS": 1.883336375740896e-08,
+          "velRadS": 9.18810078853749e-08,
+          "ctrlNm": 1.7540041330477152e-07,
+          "sensor": 1.4573165607600913e-07
+        }
+      },
+      "trace": {
+        "events": 91324,
+        "drawn": 9644,
+        "reads": 4572,
+        "angles": 54864,
+        "peakError": 2.3841687735171035e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.788
+          ],
+          [
+            "收",
+            14.788
+          ],
+          [
+            "站",
+            15.984
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3698,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4572,
+          "read": 4572,
+          "tilt": 4572,
+          "bias": 500,
+          "predict": 4572,
+          "velocity": 4012,
+          "assist": 4572,
+          "target": 4572,
+          "queue": 4572,
+          "pd": 9144,
+          "motor": 9144,
+          "physics": 9144,
+          "contact": 9144,
+          "accept": 4572,
+          "rise": 301,
+          "standing": 1,
+          "stand": 972,
+          "weigh": 676,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "8dc036432169887f630d7c23691d6ed8d6295d12575bbba91ba1abb23e2f3411"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 5000001,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 5.128,
+        "torque_ratio": 0.73,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000001,
+        "start_time_s": 5.53,
+        "torque_ratio": 0.73,
+        "speed_ratio": 0.604,
+        "max_tilt_deg": 9.0,
+        "forward_m": 5.128,
+        "max_sideways_m": 0.192,
+        "max_yaw_deg": 7.95,
+        "moved_after_stop_m": 0.034,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000001,
+        "start_time_s": 5.53,
+        "torque_ratio": 0.73,
+        "speed_ratio": 0.604,
+        "max_tilt_deg": 9,
+        "forward_m": 5.128,
+        "max_sideways_m": 0.192,
+        "max_yaw_deg": 7.95,
+        "moved_after_stop_m": 0.034,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 10016,
+      "browserSteps": 10016,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "5f5b24665f8950f5ed3022f89f8fe665f75162d58bb6929ab3d391eb7af7bacd",
+      "browserDigest": "197e3b26aeab4a35670cb91aa9eb2630d86b58ffcd614586fe29a995faddf073",
+      "heightSHA": "4e9b7b8394fb614deaee94d00800cadd517647786e9469f8ebdd99297ba39b09",
+      "samples": {
+        "compared": 402,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 3.1086244689504383e-15,
+          "quaternion": 4.567526912246933e-15,
+          "jointRad": 1.3766765505351941e-14,
+          "baseVelocity_m_s": 2.4490067092319823e-14,
+          "baseOmegaRadS": 7.902012377769552e-14,
+          "velRadS": 4.3520742565306136e-13,
+          "ctrlNm": 2.5366375666635577e-12,
+          "sensor": 8.08242361927114e-13
+        }
+      },
+      "trace": {
+        "events": 94674,
+        "drawn": 10016,
+        "reads": 4758,
+        "angles": 57096,
+        "peakError": 2.383851986920149e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.532
+          ],
+          [
+            "收",
+            15.532
+          ],
+          [
+            "站",
+            16.728
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3884,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4758,
+          "read": 4758,
+          "tilt": 4758,
+          "bias": 500,
+          "predict": 4758,
+          "velocity": 4198,
+          "assist": 4758,
+          "target": 4758,
+          "queue": 4758,
+          "pd": 9516,
+          "motor": 9516,
+          "physics": 9516,
+          "contact": 9516,
+          "accept": 4755,
+          "rise": 301,
+          "standing": 1,
+          "stand": 1158,
+          "weigh": 681,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "197e3b26aeab4a35670cb91aa9eb2630d86b58ffcd614586fe29a995faddf073"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "official2",
+      "seed": 5000000,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 5.039,
+        "torque_ratio": 0.506,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000000,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.506,
+        "speed_ratio": 0.498,
+        "max_tilt_deg": 7.4,
+        "forward_m": 5.039,
+        "max_sideways_m": 0.009,
+        "max_yaw_deg": 1.96,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000000,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.506,
+        "speed_ratio": 0.498,
+        "max_tilt_deg": 7.4,
+        "forward_m": 5.039,
+        "max_sideways_m": 0.009,
+        "max_yaw_deg": 1.96,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9540,
+      "browserSteps": 9540,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "6638f86c02e8844201f8719f23199e664f60184f4995d3352253e7189a510fbe",
+      "browserDigest": "ad4bcec09240bdadc4fb7837a77af77a0021fca82e8d7f3f76fe1c4064052cf2",
+      "heightSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "samples": {
+        "compared": 383,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 0.00011198825603875306,
+          "quaternion": 3.5878237883760905e-05,
+          "jointRad": 0.000373735641739259,
+          "baseVelocity_m_s": 0.003025017642773728,
+          "baseOmegaRadS": 0.011553233802125612,
+          "velRadS": 0.14855695013194253,
+          "ctrlNm": 0.11552772963641944,
+          "sensor": 1.1694164466857053
+        }
+      },
+      "trace": {
+        "events": 81388,
+        "drawn": 9540,
+        "reads": 4520,
+        "angles": 54240,
+        "peakError": 2.378671632996543e-07,
+        "shoves": 0,
+        "coast": 1000,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.202
+          ],
+          [
+            "走",
+            4.578
+          ],
+          [
+            "收",
+            14.578
+          ],
+          [
+            "站",
+            15.774
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3645,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "clocks": 1,
+          "physics": 9040,
+          "record": 9040,
+          "packet": 9039,
+          "read": 4520,
+          "tilt": 4520,
+          "bias": 500,
+          "predict": 4520,
+          "velocity": 3960,
+          "assist": 4520,
+          "target": 4520,
+          "write": 4520,
+          "sdk": 9039,
+          "rise": 301,
+          "standing": 1,
+          "stand": 920,
+          "weigh": 718,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › fang3.one",
+          "run.one › fang3.one › kao.load",
+          "run.one › fang3.one › mujoco.mj_resetData",
+          "run.one › fang3.one › mujoco.mj_step",
+          "run.one › fang3.one › P.__init__",
+          "run.one › fang3.one › P.__init__ › P.qizou",
+          "run.one › fang3.one › fang3.ziz",
+          "run.one › fang3.one › P.step",
+          "run.one › fang3.one › P.step › jac",
+          "run.one › fang3.one › P.step › fk",
+          "run.one › fang3.one › P.step › ik",
+          "run.one › fang3.one › P.step › P.qizou",
+          "run.one › fang3.one › P.step › P.plan",
+          "run.one › fang3.one › kao2.judge"
+        ],
+        "traceDigest": "ad4bcec09240bdadc4fb7837a77af77a0021fca82e8d7f3f76fe1c4064052cf2"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "official2",
+      "seed": 5000001,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 5.038,
+        "torque_ratio": 0.508,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000001,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.508,
+        "speed_ratio": 0.512,
+        "max_tilt_deg": 7.6,
+        "forward_m": 5.038,
+        "max_sideways_m": 0.007,
+        "max_yaw_deg": 1.76,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000001,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.508,
+        "speed_ratio": 0.512,
+        "max_tilt_deg": 7.6,
+        "forward_m": 5.038,
+        "max_sideways_m": 0.007,
+        "max_yaw_deg": 1.76,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9539,
+      "browserSteps": 9539,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "2b60784ecc50a1f0f65f96a5ef674d3d9b9d6feaff63fd3e69ea300a539224ef",
+      "browserDigest": "69e5e72c966be6ceebfdebbd6aec3895dee7f354b8cdffcbbe74a95a624f3069",
+      "heightSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "samples": {
+        "compared": 383,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 5.7009828303478116e-05,
+          "quaternion": 6.165522672468837e-05,
+          "jointRad": 0.00039941385516573114,
+          "baseVelocity_m_s": 0.00043095426096821654,
+          "baseOmegaRadS": 0.006660742614351128,
+          "velRadS": 0.026351517895660592,
+          "ctrlNm": 0.08234509056945027,
+          "sensor": 0.8444405706420149
+        }
+      },
+      "trace": {
+        "events": 81377,
+        "drawn": 9539,
+        "reads": 4519,
+        "angles": 54228,
+        "peakError": 2.3834729390159737e-07,
+        "shoves": 0,
+        "coast": 1000,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.204
+          ],
+          [
+            "走",
+            4.576
+          ],
+          [
+            "收",
+            14.576
+          ],
+          [
+            "站",
+            15.772
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3644,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "clocks": 1,
+          "packet": 9039,
+          "physics": 9039,
+          "record": 9039,
+          "read": 4519,
+          "tilt": 4519,
+          "bias": 500,
+          "predict": 4519,
+          "velocity": 3959,
+          "assist": 4519,
+          "target": 4519,
+          "write": 4519,
+          "sdk": 9037,
+          "rise": 301,
+          "standing": 1,
+          "stand": 919,
+          "weigh": 719,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › fang3.one",
+          "run.one › fang3.one › kao.load",
+          "run.one › fang3.one › mujoco.mj_resetData",
+          "run.one › fang3.one › mujoco.mj_step",
+          "run.one › fang3.one › P.__init__",
+          "run.one › fang3.one › P.__init__ › P.qizou",
+          "run.one › fang3.one › fang3.ziz",
+          "run.one › fang3.one › P.step",
+          "run.one › fang3.one › P.step › jac",
+          "run.one › fang3.one › P.step › fk",
+          "run.one › fang3.one › P.step › ik",
+          "run.one › fang3.one › P.step › P.qizou",
+          "run.one › fang3.one › P.step › P.plan",
+          "run.one › fang3.one › kao2.judge"
+        ],
+        "traceDigest": "69e5e72c966be6ceebfdebbd6aec3895dee7f354b8cdffcbbe74a95a624f3069"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "official5",
+      "seed": 5000000,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 5.016,
+        "torque_ratio": 0.598,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000000,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.598,
+        "speed_ratio": 0.73,
+        "max_tilt_deg": 7.4,
+        "forward_m": 5.016,
+        "max_sideways_m": 0.009,
+        "max_yaw_deg": 2.15,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000000,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.598,
+        "speed_ratio": 0.73,
+        "max_tilt_deg": 7.4,
+        "forward_m": 5.016,
+        "max_sideways_m": 0.009,
+        "max_yaw_deg": 2.15,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 3817,
+      "browserSteps": 3817,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "f79dd6d9fa6f9fce9b3ced953e64283c2829058b6989685f07d9cfb385bd794e",
+      "browserDigest": "d997508c3598c543b218b395f13bd761c5b3b09d3ffdcdebacf785103f880372",
+      "heightSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "samples": {
+        "compared": 154,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 3.608733041282619e-06,
+          "quaternion": 1.1208900799848306e-06,
+          "jointRad": 1.5089917861921265e-05,
+          "baseVelocity_m_s": 7.0095307128915886e-06,
+          "baseOmegaRadS": 2.1806621635975416e-05,
+          "velRadS": 0.00022270551037705628,
+          "ctrlNm": 0.0017970160764492205,
+          "sensor": 0.0017970160764492205
+        }
+      },
+      "trace": {
+        "events": 64811,
+        "drawn": 3817,
+        "reads": 4520,
+        "angles": 54240,
+        "peakError": 2.380386572298221e-07,
+        "shoves": 0,
+        "coast": 400,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.205
+          ],
+          [
+            "走",
+            4.58
+          ],
+          [
+            "收",
+            14.58
+          ],
+          [
+            "站",
+            15.78
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3645,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 200,
+          "clocks": 1,
+          "physics": 3617,
+          "record": 3617,
+          "packet": 3616,
+          "read": 4520,
+          "tilt": 4520,
+          "bias": 500,
+          "predict": 4520,
+          "velocity": 3960,
+          "assist": 4520,
+          "target": 4520,
+          "write": 4520,
+          "sdk": 9039,
+          "rise": 301,
+          "standing": 1,
+          "stand": 920,
+          "weigh": 710,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › fang3.one",
+          "run.one › fang3.one › kao.load",
+          "run.one › fang3.one › mujoco.mj_resetData",
+          "run.one › fang3.one › mujoco.mj_step",
+          "run.one › fang3.one › P.__init__",
+          "run.one › fang3.one › P.__init__ › P.qizou",
+          "run.one › fang3.one › fang3.ziz",
+          "run.one › fang3.one › P.step",
+          "run.one › fang3.one › P.step › jac",
+          "run.one › fang3.one › P.step › fk",
+          "run.one › fang3.one › P.step › ik",
+          "run.one › fang3.one › P.step › P.qizou",
+          "run.one › fang3.one › P.step › P.plan",
+          "run.one › fang3.one › kao2.judge"
+        ],
+        "traceDigest": "d997508c3598c543b218b395f13bd761c5b3b09d3ffdcdebacf785103f880372"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "official5",
+      "seed": 5000001,
+      "kind": "check",
+      "source": {
+        "passed": true,
+        "forward_m": 4.979,
+        "torque_ratio": 0.613,
+        "safety_delay_s": null
+      },
+      "native": {
+        "seed": 5000001,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.613,
+        "speed_ratio": 0.732,
+        "max_tilt_deg": 7.6,
+        "forward_m": 4.979,
+        "max_sideways_m": 0.008,
+        "max_yaw_deg": 1.69,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 5000001,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.613,
+        "speed_ratio": 0.732,
+        "max_tilt_deg": 7.6,
+        "forward_m": 4.979,
+        "max_sideways_m": 0.008,
+        "max_yaw_deg": 1.69,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 3816,
+      "browserSteps": 3816,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "9aaae4b7b64415b542b01fe977526fdf530a56d6338595f0408d74526ca4dbe9",
+      "browserDigest": "fb95ae6bb48222b76562f2e8fb7013e2fb545f6dee753994e42dd7361c359798",
+      "heightSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "samples": {
+        "compared": 154,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 0.000431172150909917,
+          "quaternion": 3.291509230352041e-05,
+          "jointRad": 0.0001724969955487765,
+          "baseVelocity_m_s": 6.703211121084768e-05,
+          "baseOmegaRadS": 0.0002582924699583468,
+          "velRadS": 0.0019412655601577233,
+          "ctrlNm": 0.010490295732370258,
+          "sensor": 0.010490295732370258
+        }
+      },
+      "trace": {
+        "events": 64795,
+        "drawn": 3816,
+        "reads": 4519,
+        "angles": 54228,
+        "peakError": 2.381906432091796e-07,
+        "shoves": 0,
+        "coast": 400,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.205
+          ],
+          [
+            "走",
+            4.575
+          ],
+          [
+            "收",
+            14.575
+          ],
+          [
+            "站",
+            15.775
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3644,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 200,
+          "clocks": 1,
+          "packet": 3616,
+          "physics": 3616,
+          "record": 3616,
+          "read": 4519,
+          "tilt": 4519,
+          "bias": 500,
+          "predict": 4519,
+          "velocity": 3959,
+          "assist": 4519,
+          "target": 4519,
+          "write": 4519,
+          "sdk": 9037,
+          "rise": 301,
+          "standing": 1,
+          "stand": 919,
+          "weigh": 706,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › fang3.one",
+          "run.one › fang3.one › kao.load",
+          "run.one › fang3.one › mujoco.mj_resetData",
+          "run.one › fang3.one › mujoco.mj_step",
+          "run.one › fang3.one › P.__init__",
+          "run.one › fang3.one › P.__init__ › P.qizou",
+          "run.one › fang3.one › fang3.ziz",
+          "run.one › fang3.one › P.step",
+          "run.one › fang3.one › P.step › jac",
+          "run.one › fang3.one › P.step › fk",
+          "run.one › fang3.one › P.step › ik",
+          "run.one › fang3.one › P.step › P.qizou",
+          "run.one › fang3.one › P.step › P.plan",
+          "run.one › fang3.one › kao2.judge"
+        ],
+        "traceDigest": "fb95ae6bb48222b76562f2e8fb7013e2fb545f6dee753994e42dd7361c359798"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "main",
+      "seed": 832435965,
+      "kind": "exam4",
+      "source": {
+        "seed": 832435965,
+        "passed": true,
+        "walked": true,
+        "reasons": [],
+        "start_time_s": 4.72,
+        "forward_m": 4.619,
+        "max_sideways_m": 0.02,
+        "max_yaw_deg": 1.05,
+        "moved_after_stop_m": 0.011,
+        "torque_ratio": 0.614,
+        "speed_ratio": 0.523,
+        "max_tilt_deg": 5.0,
+        "torque_peak_time_s": 10.296,
+        "first_failure_time_s": null
+      },
+      "native": {
+        "seed": 832435965,
+        "start_time_s": 4.72,
+        "torque_ratio": 0.614,
+        "speed_ratio": 0.523,
+        "max_tilt_deg": 5.0,
+        "forward_m": 4.619,
+        "max_sideways_m": 0.02,
+        "max_yaw_deg": 1.05,
+        "moved_after_stop_m": 0.011,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 832435965,
+        "start_time_s": 4.72,
+        "torque_ratio": 0.614,
+        "speed_ratio": 0.523,
+        "max_tilt_deg": 5,
+        "forward_m": 4.619,
+        "max_sideways_m": 0.02,
+        "max_yaw_deg": 1.05,
+        "moved_after_stop_m": 0.011,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9610,
+      "browserSteps": 9610,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "3e6d046074b5d0058dea6760d68f5ce94a725a83a3395817d54693d414c4e986",
+      "browserDigest": "4e5e252078d3046a47505c750f4be3596c678b1cd3b59e3ee92a2feee32fd2c4",
+      "heightSHA": "657554e3604680f1d6491dd89c04dae067f8ac0f0c369b9bc9d7a02fc09518af",
+      "samples": {
+        "compared": 386,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 8.615330671091215e-14,
+          "quaternion": 4.321543123353422e-14,
+          "jointRad": 1.6538159730572488e-13,
+          "baseVelocity_m_s": 2.0894397323445446e-13,
+          "baseOmegaRadS": 1.1607381722456012e-12,
+          "velRadS": 3.945288540307956e-12,
+          "ctrlNm": 1.2607692667643278e-11,
+          "sensor": 7.72804042981079e-12
+        }
+      },
+      "trace": {
+        "events": 90996,
+        "drawn": 9610,
+        "reads": 4555,
+        "angles": 54660,
+        "peakError": 2.3840193730251258e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.72
+          ],
+          [
+            "收",
+            14.72
+          ],
+          [
+            "站",
+            15.916
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3681,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4555,
+          "read": 4555,
+          "tilt": 4555,
+          "bias": 500,
+          "predict": 4555,
+          "velocity": 3995,
+          "assist": 4555,
+          "target": 4555,
+          "queue": 4555,
+          "pd": 9110,
+          "motor": 9110,
+          "physics": 9110,
+          "contact": 9110,
+          "accept": 4550,
+          "rise": 301,
+          "standing": 1,
+          "stand": 955,
+          "weigh": 659,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "4e5e252078d3046a47505c750f4be3596c678b1cd3b59e3ee92a2feee32fd2c4"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "push",
+      "seed": 287266712,
+      "kind": "exam4",
+      "source": {
+        "seed": 287266712,
+        "passed": true,
+        "walked": true,
+        "reasons": [],
+        "start_time_s": 5.04,
+        "forward_m": 4.997,
+        "max_sideways_m": 0.236,
+        "max_yaw_deg": 14.11,
+        "moved_after_stop_m": 0.013,
+        "torque_ratio": 0.841,
+        "speed_ratio": 0.612,
+        "max_tilt_deg": 14.1,
+        "torque_peak_time_s": 12.372,
+        "first_failure_time_s": null
+      },
+      "native": {
+        "seed": 287266712,
+        "start_time_s": 5.04,
+        "torque_ratio": 0.841,
+        "speed_ratio": 0.612,
+        "max_tilt_deg": 14.1,
+        "forward_m": 4.997,
+        "max_sideways_m": 0.236,
+        "max_yaw_deg": 14.11,
+        "moved_after_stop_m": 0.013,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 287266712,
+        "start_time_s": 5.04,
+        "torque_ratio": 0.841,
+        "speed_ratio": 0.612,
+        "max_tilt_deg": 14.1,
+        "forward_m": 4.997,
+        "max_sideways_m": 0.236,
+        "max_yaw_deg": 14.11,
+        "moved_after_stop_m": 0.013,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9770,
+      "browserSteps": 9770,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "c9e4e197d3fcd973a914549907580017f6c3f2891e79fc9f74dcb0d1ce125b6b",
+      "browserDigest": "7aa910fe9d6794a81d6a2ae5a48ce55326bf19e19df820d20797f680e9d83ce9",
+      "heightSHA": "b968d7e4d21c26991b6e55448827b106bc3a4d96018b5d579a67a5e35b293f65",
+      "samples": {
+        "compared": 392,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 5.95967719618784e-13,
+          "quaternion": 5.455358387251863e-13,
+          "jointRad": 1.2808955285326107e-12,
+          "baseVelocity_m_s": 1.4648282586904315e-12,
+          "baseOmegaRadS": 2.050182246193799e-11,
+          "velRadS": 4.1516123872042954e-11,
+          "ctrlNm": 1.3390177855399088e-10,
+          "sensor": 9.251444055280444e-11
+        }
+      },
+      "trace": {
+        "events": 92551,
+        "drawn": 9770,
+        "reads": 4635,
+        "angles": 55620,
+        "peakError": 2.3836475904204235e-07,
+        "shoves": 50,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.04
+          ],
+          [
+            "收",
+            15.04
+          ],
+          [
+            "站",
+            16.236
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3761,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4635,
+          "read": 4635,
+          "tilt": 4635,
+          "bias": 500,
+          "predict": 4635,
+          "velocity": 4075,
+          "assist": 4635,
+          "target": 4635,
+          "queue": 4635,
+          "pd": 9270,
+          "motor": 9270,
+          "physics": 9270,
+          "contact": 9270,
+          "accept": 4634,
+          "rise": 301,
+          "standing": 1,
+          "stand": 1035,
+          "weigh": 670,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "shove": 50,
+          "clear": 50,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "7aa910fe9d6794a81d6a2ae5a48ce55326bf19e19df820d20797f680e9d83ce9"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "push",
+      "seed": 287266739,
+      "kind": "exam4",
+      "source": {
+        "seed": 287266739,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short"
+        ],
+        "start_time_s": 4.79,
+        "forward_m": 3.932,
+        "max_sideways_m": 0.334,
+        "max_yaw_deg": 7.11,
+        "moved_after_stop_m": 0.015,
+        "torque_ratio": 0.761,
+        "speed_ratio": 0.776,
+        "max_tilt_deg": 7.0,
+        "torque_peak_time_s": 12.946,
+        "first_failure_time_s": 14.79
+      },
+      "native": {
+        "seed": 287266739,
+        "start_time_s": 4.79,
+        "torque_ratio": 0.761,
+        "speed_ratio": 0.776,
+        "max_tilt_deg": 7.0,
+        "forward_m": 3.932,
+        "max_sideways_m": 0.334,
+        "max_yaw_deg": 7.11,
+        "moved_after_stop_m": 0.015,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "browser": {
+        "seed": 287266739,
+        "start_time_s": 4.79,
+        "torque_ratio": 0.761,
+        "speed_ratio": 0.776,
+        "max_tilt_deg": 7,
+        "forward_m": 3.932,
+        "max_sideways_m": 0.333,
+        "max_yaw_deg": 7.11,
+        "moved_after_stop_m": 0.015,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "nativeSteps": 9644,
+      "browserSteps": 9644,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.001,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "177d50f0263e1c5010246dbc85dca0958029fe210a057dd1a831c3a21d0f2842",
+      "browserDigest": "a6920bf2e3b0f13898fc0d6d961a978618fe935438810752306d18d676390c59",
+      "heightSHA": "5dd961c1d0939285ac7802c2a5eb887f91a367128a0403ee200386cc55fd5e18",
+      "samples": {
+        "compared": 387,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 0.0005099418040255266,
+          "quaternion": 0.00047201121479344306,
+          "jointRad": 0.0021073023968192217,
+          "baseVelocity_m_s": 0.003462612983901993,
+          "baseOmegaRadS": 0.013810599877892432,
+          "velRadS": 0.051928853688121765,
+          "ctrlNm": 0.19213419733943393,
+          "sensor": 0.20476223400940263
+        }
+      },
+      "trace": {
+        "events": 91399,
+        "drawn": 9644,
+        "reads": 4572,
+        "angles": 54864,
+        "peakError": 1.1918279740896764e-07,
+        "shoves": 50,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.788
+          ],
+          [
+            "收",
+            14.788
+          ],
+          [
+            "站",
+            15.984
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3698,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4572,
+          "read": 4572,
+          "tilt": 4572,
+          "bias": 500,
+          "predict": 4572,
+          "velocity": 4012,
+          "assist": 4572,
+          "target": 4572,
+          "queue": 4572,
+          "pd": 9144,
+          "motor": 9144,
+          "physics": 9144,
+          "contact": 9144,
+          "accept": 4568,
+          "rise": 301,
+          "standing": 1,
+          "stand": 972,
+          "weigh": 655,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "shove": 50,
+          "clear": 50,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "a6920bf2e3b0f13898fc0d6d961a978618fe935438810752306d18d676390c59"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "push",
+      "seed": 287266755,
+      "kind": "exam4",
+      "source": {
+        "seed": 287266755,
+        "passed": false,
+        "walked": true,
+        "reasons": [
+          "torque_limit"
+        ],
+        "start_time_s": 4.69,
+        "forward_m": 4.614,
+        "max_sideways_m": 0.2,
+        "max_yaw_deg": 2.85,
+        "moved_after_stop_m": 0.009,
+        "torque_ratio": 1.076,
+        "speed_ratio": 0.538,
+        "max_tilt_deg": 5.2,
+        "torque_peak_time_s": 8.174,
+        "first_failure_time_s": 8.17
+      },
+      "native": {
+        "seed": 287266755,
+        "start_time_s": 4.69,
+        "torque_ratio": 1.076,
+        "speed_ratio": 0.538,
+        "max_tilt_deg": 5.2,
+        "forward_m": 4.614,
+        "max_sideways_m": 0.2,
+        "max_yaw_deg": 2.85,
+        "moved_after_stop_m": 0.009,
+        "passed": false,
+        "walked": true,
+        "reasons": [
+          "torque_limit"
+        ]
+      },
+      "browser": {
+        "seed": 287266755,
+        "start_time_s": 4.69,
+        "torque_ratio": 1.076,
+        "speed_ratio": 0.538,
+        "max_tilt_deg": 5.2,
+        "forward_m": 4.614,
+        "max_sideways_m": 0.2,
+        "max_yaw_deg": 2.85,
+        "moved_after_stop_m": 0.009,
+        "passed": false,
+        "walked": true,
+        "reasons": [
+          "torque_limit"
+        ]
+      },
+      "nativeSteps": 9594,
+      "browserSteps": 9594,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "60d410e3ad6d04e04de4bd24e11b8db4b9a7e5536a731a0eafdb69a4cec9e97a",
+      "browserDigest": "47ed79890591bb117e2c596180839342370a7c2dac7a3eb981c2329e83e1fa7b",
+      "heightSHA": "21b363aa5a38fdd6fa0086fef9aa05f0a470eb176e061204a736a578ff638d67",
+      "samples": {
+        "compared": 385,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 1.4210854715202004e-14,
+          "quaternion": 5.474787290182803e-15,
+          "jointRad": 1.865174681370263e-14,
+          "baseVelocity_m_s": 3.460426389878535e-14,
+          "baseOmegaRadS": 1.9156898289907076e-13,
+          "velRadS": 5.829225990794384e-13,
+          "ctrlNm": 2.1742607714259066e-12,
+          "sensor": 1.9531043449205754e-12
+        }
+      },
+      "trace": {
+        "events": 91046,
+        "drawn": 9594,
+        "reads": 4547,
+        "angles": 54564,
+        "peakError": 2.3830275797109834e-07,
+        "shoves": 50,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.688
+          ],
+          [
+            "收",
+            14.688
+          ],
+          [
+            "站",
+            16.024
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3673,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4547,
+          "read": 4547,
+          "tilt": 4547,
+          "bias": 500,
+          "predict": 4547,
+          "velocity": 3980,
+          "assist": 4547,
+          "target": 4547,
+          "queue": 4547,
+          "pd": 9094,
+          "motor": 9094,
+          "physics": 9094,
+          "contact": 9094,
+          "accept": 4542,
+          "rise": 301,
+          "standing": 1,
+          "stand": 912,
+          "weigh": 655,
+          "walk": 1,
+          "gait": 2835,
+          "aim": 2835,
+          "feet": 2835,
+          "inverse": 2835,
+          "begin": 1,
+          "shove": 50,
+          "clear": 50,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "47ed79890591bb117e2c596180839342370a7c2dac7a3eb981c2329e83e1fa7b"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "topple",
+      "seed": 437259657,
+      "kind": "exam4",
+      "source": {
+        "seed": 437259657,
+        "passed": true,
+        "reasons": [],
+        "start_time_s": 5.23,
+        "safety_delay_s": 0.012,
+        "max_body_speed_after_mps": 1.87
+      },
+      "native": {
+        "seed": 437259657,
+        "start_time_s": 5.23,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.012,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 437259657,
+        "start_time_s": 5.23,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.012,
+        "reasons": []
+      },
+      "nativeSteps": 9864,
+      "browserSteps": 9864,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "safety_delay_s": 0.0
+      },
+      "nativeDigest": "7848404236fcd98141b61ecadcf13f7494d29b7b068298684b4008e735660624",
+      "browserDigest": "6cbb6ba3f86809755b0b8a74c1953b115f4d531f0701565c0a91560e710c1042",
+      "heightSHA": "a9f6d4d6dadaa1dbd9b5400e33412d5d25fc94a3ef934943a3c833ebeb7fc51b",
+      "samples": {
+        "compared": 396,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 2.5239114843644828e-06,
+          "quaternion": 4.882323375707612e-06,
+          "jointRad": 6.6855246624975e-05,
+          "baseVelocity_m_s": 3.022552410525349e-05,
+          "baseOmegaRadS": 0.00014714558186389583,
+          "velRadS": 0.0011810543615941175,
+          "ctrlNm": 0.0008108591366219203,
+          "sensor": 0.0019258499370957693
+        }
+      },
+      "trace": {
+        "events": 80492,
+        "drawn": 9864,
+        "reads": 4682,
+        "angles": 56184,
+        "peakError": 1.1920574749524349e-07,
+        "shoves": 60,
+        "coast": 0,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.228
+          ],
+          [
+            "软",
+            11.492
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3808,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4682,
+          "read": 4682,
+          "tilt": 2873,
+          "bias": 500,
+          "predict": 2873,
+          "velocity": 2561,
+          "assist": 2873,
+          "target": 2873,
+          "queue": 4682,
+          "pd": 9364,
+          "motor": 9364,
+          "physics": 9364,
+          "contact": 9364,
+          "accept": 4678,
+          "rise": 301,
+          "standing": 1,
+          "stand": 507,
+          "weigh": 250,
+          "walk": 1,
+          "gait": 1566,
+          "aim": 1566,
+          "feet": 1566,
+          "inverse": 1566,
+          "begin": 1,
+          "twist": 60,
+          "clear": 60,
+          "limp": 1809,
+          "protect": 1,
+          "safe": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.baohu"
+        ],
+        "traceDigest": "6cbb6ba3f86809755b0b8a74c1953b115f4d531f0701565c0a91560e710c1042"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "topple",
+      "seed": 437259662,
+      "kind": "exam4",
+      "source": {
+        "seed": 437259662,
+        "passed": false,
+        "reasons": [
+          "torque_limit"
+        ],
+        "start_time_s": 4.85,
+        "safety_delay_s": -0.012,
+        "max_body_speed_after_mps": 1.42
+      },
+      "native": {
+        "seed": 437259662,
+        "start_time_s": 4.85,
+        "passed": false,
+        "walked": false,
+        "safety_delay_s": -0.012,
+        "reasons": [
+          "torque_limit"
+        ]
+      },
+      "browser": {
+        "seed": 437259662,
+        "start_time_s": 4.85,
+        "passed": false,
+        "walked": false,
+        "safety_delay_s": -0.012,
+        "reasons": [
+          "torque_limit"
+        ]
+      },
+      "nativeSteps": 9674,
+      "browserSteps": 9674,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "safety_delay_s": 0.0
+      },
+      "nativeDigest": "696cb1510e7be977a8e7cd2e671a4a30bf13f20042c4370e69da8812fb132738",
+      "browserDigest": "6e148303348e52bae3d88690ddd28c070d93aae803c690ba5d4e0c69d55813c3",
+      "heightSHA": "32d19550eebb9aa96da0cdfc93996e1cf01fe9833aedf68895e480fb8658a645",
+      "samples": {
+        "compared": 388,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 8.234900291392844e-07,
+          "quaternion": 4.934491275296327e-06,
+          "jointRad": 5.434117766528468e-05,
+          "baseVelocity_m_s": 8.007359099056182e-06,
+          "baseOmegaRadS": 7.88075598796089e-05,
+          "velRadS": 0.00041960970135618953,
+          "ctrlNm": 0.00029091340007389443,
+          "sensor": 0.0007176026777716837
+        }
+      },
+      "trace": {
+        "events": 80141,
+        "drawn": 9674,
+        "reads": 4587,
+        "angles": 55044,
+        "peakError": 1.1912930020230306e-07,
+        "shoves": 55,
+        "coast": 0,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.848
+          ],
+          [
+            "软",
+            11.812
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3713,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4587,
+          "read": 4587,
+          "tilt": 2953,
+          "bias": 500,
+          "predict": 2953,
+          "velocity": 2606,
+          "assist": 2953,
+          "target": 2953,
+          "queue": 4587,
+          "pd": 9174,
+          "motor": 9174,
+          "physics": 9174,
+          "contact": 9174,
+          "accept": 4587,
+          "rise": 301,
+          "standing": 1,
+          "stand": 412,
+          "weigh": 250,
+          "walk": 1,
+          "gait": 1741,
+          "aim": 1741,
+          "feet": 1741,
+          "inverse": 1741,
+          "begin": 1,
+          "twist": 55,
+          "clear": 55,
+          "limp": 1634,
+          "protect": 1,
+          "safe": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.baohu"
+        ],
+        "traceDigest": "6e148303348e52bae3d88690ddd28c070d93aae803c690ba5d4e0c69d55813c3"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "topple",
+      "seed": 437259843,
+      "kind": "exam4",
+      "source": {
+        "seed": 437259843,
+        "passed": false,
+        "reasons": [
+          "still_moving"
+        ],
+        "start_time_s": 4.6,
+        "safety_delay_s": -0.01,
+        "max_body_speed_after_mps": 1.92
+      },
+      "native": {
+        "seed": 437259843,
+        "start_time_s": 4.6,
+        "passed": false,
+        "walked": false,
+        "safety_delay_s": -0.01,
+        "reasons": [
+          "still_moving"
+        ]
+      },
+      "browser": {
+        "seed": 437259843,
+        "start_time_s": 4.6,
+        "passed": false,
+        "walked": false,
+        "safety_delay_s": -0.01,
+        "reasons": [
+          "still_moving"
+        ]
+      },
+      "nativeSteps": 9552,
+      "browserSteps": 9552,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "safety_delay_s": 0.0
+      },
+      "nativeDigest": "d249c0afe6e461ffe7d5612b79db6b9d1b2ea3a797923b1151eac51eca884709",
+      "browserDigest": "86e1edb6a56cdb1eb6b78a285cad4056dee1d005a88f81559f2ec213c4f60a6c",
+      "heightSHA": "3815bbcdca2f2ee87afcc6a3d0ede6698f39564f05d88304456095de049446ae",
+      "samples": {
+        "compared": 384,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 0.00010497163690453837,
+          "quaternion": 0.0006376622942900201,
+          "jointRad": 0.0013703107578798557,
+          "baseVelocity_m_s": 0.0005664602364516408,
+          "baseOmegaRadS": 0.005843706199959886,
+          "velRadS": 0.0026560633883032647,
+          "ctrlNm": 0.001774489553724834,
+          "sensor": 0.010261897541033349
+        }
+      },
+      "trace": {
+        "events": 78623,
+        "drawn": 9552,
+        "reads": 4526,
+        "angles": 54312,
+        "peakError": 1.1917406883554804e-07,
+        "shoves": 62,
+        "coast": 0,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.604
+          ],
+          [
+            "软",
+            11.348
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3652,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4526,
+          "read": 4526,
+          "tilt": 2837,
+          "bias": 500,
+          "predict": 2837,
+          "velocity": 2497,
+          "assist": 2837,
+          "target": 2837,
+          "queue": 4526,
+          "pd": 9052,
+          "motor": 9052,
+          "physics": 9052,
+          "contact": 9052,
+          "accept": 4525,
+          "rise": 301,
+          "standing": 1,
+          "stand": 351,
+          "weigh": 250,
+          "walk": 1,
+          "gait": 1686,
+          "aim": 1686,
+          "feet": 1686,
+          "inverse": 1686,
+          "begin": 1,
+          "twist": 62,
+          "clear": 62,
+          "limp": 1689,
+          "protect": 1,
+          "safe": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.baohu"
+        ],
+        "traceDigest": "86e1edb6a56cdb1eb6b78a285cad4056dee1d005a88f81559f2ec213c4f60a6c"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "sensor_dead",
+      "seed": 592760916,
+      "kind": "exam4",
+      "source": {
+        "seed": 592760916,
+        "passed": true,
+        "reasons": [],
+        "start_time_s": 4.62,
+        "safety_delay_s": 0.056,
+        "max_body_speed_after_mps": 0.55
+      },
+      "native": {
+        "seed": 592760916,
+        "start_time_s": 4.62,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.056,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 592760916,
+        "start_time_s": 4.62,
+        "passed": true,
+        "walked": true,
+        "safety_delay_s": 0.056,
+        "reasons": []
+      },
+      "nativeSteps": 9560,
+      "browserSteps": 9560,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "safety_delay_s": 0.0
+      },
+      "nativeDigest": "894fd714d88676c83ee625442125219fc8ca389e58a9850f8c166bcae1f7f4c1",
+      "browserDigest": "804a69f83b26e4c5c1c1d8155706c1faf6370362f49e6519b75ca622be514de0",
+      "heightSHA": "5b112d5353b71135e6d00fbc07b3533c2ed9f5e30b629f87c753b848d27c9386",
+      "samples": {
+        "compared": 384,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 2.0945467582578203e-12,
+          "quaternion": 1.7950640973651844e-12,
+          "jointRad": 1.3782530672301618e-11,
+          "baseVelocity_m_s": 9.459844366177528e-12,
+          "baseOmegaRadS": 6.579637182313469e-11,
+          "velRadS": 2.533636666354061e-10,
+          "ctrlNm": 6.47776277062917e-10,
+          "sensor": 1.2349374856057693e-09
+        }
+      },
+      "trace": {
+        "events": 74417,
+        "drawn": 9560,
+        "reads": 4530,
+        "angles": 54360,
+        "peakError": 5.9591255929802855e-08,
+        "shoves": 0,
+        "coast": 0,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.62
+          ],
+          [
+            "软",
+            9.232
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3656,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 2296,
+          "read": 4530,
+          "tilt": 2308,
+          "bias": 500,
+          "predict": 2308,
+          "velocity": 2079,
+          "assist": 2308,
+          "target": 2308,
+          "queue": 4530,
+          "pd": 9060,
+          "motor": 9060,
+          "physics": 9060,
+          "contact": 9060,
+          "accept": 4528,
+          "rise": 301,
+          "standing": 1,
+          "stand": 355,
+          "weigh": 250,
+          "walk": 1,
+          "gait": 1153,
+          "aim": 1153,
+          "feet": 1153,
+          "inverse": 1153,
+          "begin": 1,
+          "lost": 2234,
+          "limp": 2222,
+          "protect": 1,
+          "safe": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.baohu"
+        ],
+        "traceDigest": "804a69f83b26e4c5c1c1d8155706c1faf6370362f49e6519b75ca622be514de0"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "sensor_dead",
+      "seed": 592760941,
+      "kind": "exam4",
+      "source": {
+        "seed": 592760941,
+        "passed": false,
+        "reasons": [
+          "tipped_over"
+        ],
+        "start_time_s": 4.58,
+        "safety_delay_s": 0.052,
+        "max_body_speed_after_mps": 0.65
+      },
+      "native": {
+        "seed": 592760941,
+        "start_time_s": 4.58,
+        "passed": false,
+        "walked": false,
+        "safety_delay_s": 0.052,
+        "reasons": [
+          "tipped_over"
+        ]
+      },
+      "browser": {
+        "seed": 592760941,
+        "start_time_s": 4.58,
+        "passed": false,
+        "walked": false,
+        "safety_delay_s": 0.052,
+        "reasons": [
+          "tipped_over"
+        ]
+      },
+      "nativeSteps": 9540,
+      "browserSteps": 9540,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "safety_delay_s": 0.0
+      },
+      "nativeDigest": "2beb2c4853dd13f9bd38a9fc77e9e36decd30038fd331049a0e63b81e3ea59bb",
+      "browserDigest": "1c0913549c06c48a34d28675ddbd576a3aa05556ffe4bf0885f8fe150298991d",
+      "heightSHA": "93571b707d53e8939eeae94d17d03439052d2bebac326d83844cb1534870752a",
+      "samples": {
+        "compared": 383,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 9.375372801434523e-07,
+          "quaternion": 8.321218497031602e-07,
+          "jointRad": 6.520454246539131e-06,
+          "baseVelocity_m_s": 8.911569993113725e-06,
+          "baseOmegaRadS": 5.2734088724355676e-05,
+          "velRadS": 5.905162468556131e-05,
+          "ctrlNm": 8.812360942961458e-05,
+          "sensor": 0.0012238071512509774
+        }
+      },
+      "trace": {
+        "events": 72121,
+        "drawn": 9540,
+        "reads": 4520,
+        "angles": 54240,
+        "peakError": 5.959940208022374e-08,
+        "shoves": 0,
+        "coast": 0,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.58
+          ],
+          [
+            "软",
+            8.108
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3646,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 2015,
+          "read": 4520,
+          "tilt": 2027,
+          "bias": 500,
+          "predict": 2027,
+          "velocity": 1848,
+          "assist": 2027,
+          "target": 2027,
+          "queue": 4520,
+          "pd": 9040,
+          "motor": 9040,
+          "physics": 9040,
+          "contact": 9040,
+          "accept": 4520,
+          "rise": 301,
+          "standing": 1,
+          "stand": 345,
+          "weigh": 250,
+          "walk": 1,
+          "gait": 882,
+          "aim": 882,
+          "feet": 882,
+          "inverse": 882,
+          "begin": 1,
+          "lost": 2505,
+          "limp": 2493,
+          "protect": 1,
+          "safe": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.baohu"
+        ],
+        "traceDigest": "1c0913549c06c48a34d28675ddbd576a3aa05556ffe4bf0885f8fe150298991d"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "sensor_blink",
+      "seed": 316933497,
+      "kind": "exam4",
+      "source": {
+        "seed": 316933497,
+        "passed": true,
+        "walked": true,
+        "reasons": [],
+        "start_time_s": 4.79,
+        "forward_m": 4.886,
+        "max_sideways_m": 0.207,
+        "max_yaw_deg": 4.11,
+        "moved_after_stop_m": 0.008,
+        "torque_ratio": 0.657,
+        "speed_ratio": 0.607,
+        "max_tilt_deg": 5.0,
+        "torque_peak_time_s": 7.984,
+        "first_failure_time_s": null
+      },
+      "native": {
+        "seed": 316933497,
+        "start_time_s": 4.79,
+        "torque_ratio": 0.657,
+        "speed_ratio": 0.607,
+        "max_tilt_deg": 5.0,
+        "forward_m": 4.886,
+        "max_sideways_m": 0.207,
+        "max_yaw_deg": 4.11,
+        "moved_after_stop_m": 0.008,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 316933497,
+        "start_time_s": 4.79,
+        "torque_ratio": 0.657,
+        "speed_ratio": 0.607,
+        "max_tilt_deg": 5,
+        "forward_m": 4.885,
+        "max_sideways_m": 0.205,
+        "max_yaw_deg": 4.08,
+        "moved_after_stop_m": 0.008,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9646,
+      "browserSteps": 9646,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.001,
+        "max_sideways_m": 0.002,
+        "max_yaw_deg": 0.03,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "a80b66ec8aa12bf3d08dbe8b1f849cba9c2f1ee4b986499952e410b9ec1d755e",
+      "browserDigest": "cb7cf1634b1b36da99678de522b1761d4d101b57b0fd7062d22ea1500dcfd766",
+      "heightSHA": "0036165bc1381ca5ab4815ad89990be2575fdc51d159b148066acbe9a5c56250",
+      "samples": {
+        "compared": 387,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 0.0011967024298842333,
+          "quaternion": 0.0009765557664306555,
+          "jointRad": 0.0037043553796978212,
+          "baseVelocity_m_s": 0.007660734254941681,
+          "baseOmegaRadS": 0.04982964369793952,
+          "velRadS": 0.5201844864639954,
+          "ctrlNm": 0.7748043319974354,
+          "sensor": 1.0919760695774086
+        }
+      },
+      "trace": {
+        "events": 91337,
+        "drawn": 9646,
+        "reads": 4573,
+        "angles": 54876,
+        "peakError": 1.1919256825976277e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.792
+          ],
+          [
+            "收",
+            14.792
+          ],
+          [
+            "站",
+            15.988
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3699,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4551,
+          "read": 4573,
+          "tilt": 4573,
+          "bias": 500,
+          "predict": 4573,
+          "velocity": 4013,
+          "assist": 4573,
+          "target": 4573,
+          "queue": 4573,
+          "pd": 9146,
+          "motor": 9146,
+          "physics": 9146,
+          "contact": 9146,
+          "accept": 4569,
+          "lost": 22,
+          "rise": 301,
+          "standing": 1,
+          "stand": 973,
+          "weigh": 675,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "cb7cf1634b1b36da99678de522b1761d4d101b57b0fd7062d22ea1500dcfd766"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 69612938,
+      "kind": "exam4",
+      "source": {
+        "seed": 69612938,
+        "passed": true,
+        "walked": true,
+        "reasons": [],
+        "start_time_s": 4.59,
+        "forward_m": 4.738,
+        "max_sideways_m": 0.252,
+        "max_yaw_deg": 3.0,
+        "moved_after_stop_m": 0.027,
+        "torque_ratio": 0.561,
+        "speed_ratio": 0.502,
+        "max_tilt_deg": 6.4,
+        "torque_peak_time_s": 5.948,
+        "first_failure_time_s": null
+      },
+      "native": {
+        "seed": 69612938,
+        "start_time_s": 4.59,
+        "torque_ratio": 0.561,
+        "speed_ratio": 0.502,
+        "max_tilt_deg": 6.4,
+        "forward_m": 4.738,
+        "max_sideways_m": 0.252,
+        "max_yaw_deg": 3.0,
+        "moved_after_stop_m": 0.027,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 69612938,
+        "start_time_s": 4.59,
+        "torque_ratio": 0.561,
+        "speed_ratio": 0.502,
+        "max_tilt_deg": 6.4,
+        "forward_m": 4.738,
+        "max_sideways_m": 0.252,
+        "max_yaw_deg": 3,
+        "moved_after_stop_m": 0.027,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9546,
+      "browserSteps": 9546,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "d9a4f197e30e826e5710e74c8b1165a0dbf7aceb6043afae14a831707b0b43b5",
+      "browserDigest": "e1cba4419bbe62cc935c7c6885b7a02a61cc80d886e161013db948896f04ee78",
+      "heightSHA": "23c62852caa75ae8c2dc3e78f66948f0c1a48180d9c2cc0afa17f123b61fd2bf",
+      "samples": {
+        "compared": 383,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 8.619753799621321e-10,
+          "quaternion": 5.53006277922985e-10,
+          "jointRad": 1.3677792232158481e-09,
+          "baseVelocity_m_s": 1.8834419319296858e-09,
+          "baseOmegaRadS": 1.6760423465767005e-08,
+          "velRadS": 4.486900040401309e-08,
+          "ctrlNm": 1.3090507167135002e-07,
+          "sensor": 6.278676600857125e-08
+        }
+      },
+      "trace": {
+        "events": 90420,
+        "drawn": 9546,
+        "reads": 4523,
+        "angles": 54276,
+        "peakError": 2.3840194174340468e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.592
+          ],
+          [
+            "收",
+            14.592
+          ],
+          [
+            "站",
+            15.788
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3649,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4523,
+          "read": 4523,
+          "tilt": 4523,
+          "bias": 500,
+          "predict": 4523,
+          "velocity": 3963,
+          "assist": 4523,
+          "target": 4523,
+          "queue": 4523,
+          "accept": 4523,
+          "pd": 9046,
+          "motor": 9046,
+          "physics": 9046,
+          "contact": 9046,
+          "rise": 301,
+          "standing": 1,
+          "stand": 923,
+          "weigh": 654,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "e1cba4419bbe62cc935c7c6885b7a02a61cc80d886e161013db948896f04ee78"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 69612941,
+      "kind": "exam4",
+      "source": {
+        "seed": 69612941,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "did_not_stay_stopped"
+        ],
+        "start_time_s": 4.64,
+        "forward_m": 5.351,
+        "max_sideways_m": 0.076,
+        "max_yaw_deg": 8.06,
+        "moved_after_stop_m": 0.074,
+        "torque_ratio": 0.569,
+        "speed_ratio": 0.526,
+        "max_tilt_deg": 7.0,
+        "torque_peak_time_s": 13.366,
+        "first_failure_time_s": 17.32
+      },
+      "native": {
+        "seed": 69612941,
+        "start_time_s": 4.64,
+        "torque_ratio": 0.569,
+        "speed_ratio": 0.526,
+        "max_tilt_deg": 7.0,
+        "forward_m": 5.351,
+        "max_sideways_m": 0.076,
+        "max_yaw_deg": 8.06,
+        "moved_after_stop_m": 0.074,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "did_not_stay_stopped"
+        ]
+      },
+      "browser": {
+        "seed": 69612941,
+        "start_time_s": 4.64,
+        "torque_ratio": 0.569,
+        "speed_ratio": 0.526,
+        "max_tilt_deg": 7,
+        "forward_m": 5.351,
+        "max_sideways_m": 0.076,
+        "max_yaw_deg": 8.06,
+        "moved_after_stop_m": 0.074,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "did_not_stay_stopped"
+        ]
+      },
+      "nativeSteps": 9572,
+      "browserSteps": 9572,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "1d181bc5c72c0a5dea0998a417a105a025058e587a491a05daae821f028414fc",
+      "browserDigest": "ad098aeb938be1c3cadbe43c06761b4258b01143f35456cdbe3d0147f970c458",
+      "heightSHA": "28adf1b2e2fdd5fd753d66105535a57475d90d4b39e50c541d55a2454f9de602",
+      "samples": {
+        "compared": 384,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 5.728750807065808e-13,
+          "quaternion": 5.147549053674538e-13,
+          "jointRad": 8.521100491876155e-13,
+          "baseVelocity_m_s": 1.1018408407892366e-12,
+          "baseOmegaRadS": 1.1692952162078996e-11,
+          "velRadS": 3.2098768087962526e-11,
+          "ctrlNm": 9.399236944318545e-11,
+          "sensor": 1.865689824853689e-10
+        }
+      },
+      "trace": {
+        "events": 90673,
+        "drawn": 9572,
+        "reads": 4536,
+        "angles": 54432,
+        "peakError": 2.383087256419003e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.644
+          ],
+          [
+            "收",
+            14.644
+          ],
+          [
+            "站",
+            15.84
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3662,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4536,
+          "read": 4536,
+          "tilt": 4536,
+          "bias": 500,
+          "predict": 4536,
+          "velocity": 3976,
+          "assist": 4536,
+          "target": 4536,
+          "queue": 4536,
+          "pd": 9072,
+          "motor": 9072,
+          "physics": 9072,
+          "contact": 9072,
+          "accept": 4533,
+          "rise": 301,
+          "standing": 1,
+          "stand": 936,
+          "weigh": 676,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "ad098aeb938be1c3cadbe43c06761b4258b01143f35456cdbe3d0147f970c458"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 69612972,
+      "kind": "exam4",
+      "source": {
+        "seed": 69612972,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways",
+          "too_short",
+          "did_not_stay_stopped"
+        ],
+        "start_time_s": 4.62,
+        "forward_m": 3.684,
+        "max_sideways_m": 1.444,
+        "max_yaw_deg": 13.61,
+        "moved_after_stop_m": 0.065,
+        "torque_ratio": 0.78,
+        "speed_ratio": 0.639,
+        "max_tilt_deg": 10.1,
+        "torque_peak_time_s": 8.304,
+        "first_failure_time_s": 12.46
+      },
+      "native": {
+        "seed": 69612972,
+        "start_time_s": 4.62,
+        "torque_ratio": 0.78,
+        "speed_ratio": 0.639,
+        "max_tilt_deg": 10.1,
+        "forward_m": 3.684,
+        "max_sideways_m": 1.444,
+        "max_yaw_deg": 13.61,
+        "moved_after_stop_m": 0.065,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways",
+          "too_short",
+          "did_not_stay_stopped"
+        ]
+      },
+      "browser": {
+        "seed": 69612972,
+        "start_time_s": 4.62,
+        "torque_ratio": 0.78,
+        "speed_ratio": 0.639,
+        "max_tilt_deg": 10.1,
+        "forward_m": 3.684,
+        "max_sideways_m": 1.444,
+        "max_yaw_deg": 13.61,
+        "moved_after_stop_m": 0.065,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways",
+          "too_short",
+          "did_not_stay_stopped"
+        ]
+      },
+      "nativeSteps": 9562,
+      "browserSteps": 9562,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "718392ed6d862e731e405465df3cdcfdc37a97f597f39c5911d503fe392b0a26",
+      "browserDigest": "1c74f6ef8c93f800befb515dca8d56bbad1d0058d4d2c29eb189ed35dae7b077",
+      "heightSHA": "f56c9b0fd51b487b5dd57089daadad88ef1a4e4fbaf401b49d88b81655ab2a5b",
+      "samples": {
+        "compared": 384,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 1.183045328367882e-10,
+          "quaternion": 5.2909010506141385e-11,
+          "jointRad": 1.1062155531871287e-10,
+          "baseVelocity_m_s": 1.0315946014083366e-10,
+          "baseOmegaRadS": 8.540079754482122e-10,
+          "velRadS": 1.9756489777478237e-09,
+          "ctrlNm": 7.315479777503242e-09,
+          "sensor": 3.0971448183869654e-09
+        }
+      },
+      "trace": {
+        "events": 90554,
+        "drawn": 9562,
+        "reads": 4531,
+        "angles": 54372,
+        "peakError": 2.3820311056965693e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.624
+          ],
+          [
+            "收",
+            14.624
+          ],
+          [
+            "站",
+            15.82
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3657,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4531,
+          "read": 4531,
+          "tilt": 4531,
+          "bias": 500,
+          "predict": 4531,
+          "velocity": 3971,
+          "assist": 4531,
+          "target": 4531,
+          "queue": 4531,
+          "pd": 9062,
+          "motor": 9062,
+          "physics": 9062,
+          "contact": 9062,
+          "accept": 4526,
+          "rise": 301,
+          "standing": 1,
+          "stand": 931,
+          "weigh": 649,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "1c74f6ef8c93f800befb515dca8d56bbad1d0058d4d2c29eb189ed35dae7b077"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 69612998,
+      "kind": "exam4",
+      "source": {
+        "seed": 69612998,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short"
+        ],
+        "start_time_s": 4.61,
+        "forward_m": 3.277,
+        "max_sideways_m": 0.137,
+        "max_yaw_deg": 13.62,
+        "moved_after_stop_m": 0.019,
+        "torque_ratio": 0.842,
+        "speed_ratio": 0.806,
+        "max_tilt_deg": 14.7,
+        "torque_peak_time_s": 6.476,
+        "first_failure_time_s": 14.61
+      },
+      "native": {
+        "seed": 69612998,
+        "start_time_s": 4.61,
+        "torque_ratio": 0.842,
+        "speed_ratio": 0.806,
+        "max_tilt_deg": 14.7,
+        "forward_m": 3.277,
+        "max_sideways_m": 0.137,
+        "max_yaw_deg": 13.62,
+        "moved_after_stop_m": 0.019,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "browser": {
+        "seed": 69612998,
+        "start_time_s": 4.61,
+        "torque_ratio": 0.842,
+        "speed_ratio": 0.806,
+        "max_tilt_deg": 14.7,
+        "forward_m": 3.277,
+        "max_sideways_m": 0.137,
+        "max_yaw_deg": 13.62,
+        "moved_after_stop_m": 0.02,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "nativeSteps": 9556,
+      "browserSteps": 9556,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.001
+      },
+      "nativeDigest": "69f3ae4a6292f97503f360ef80ea632e3576fa151342c6363459923ec294d07b",
+      "browserDigest": "86ba9828d1b73f897b860203c2b31c570266fe6e6e64bd560f71586a1bf89d9f",
+      "heightSHA": "cf9219e150f16fff0e9a149e445abb43dfb7e08e6ecdac32896d3aa082f7830f",
+      "samples": {
+        "compared": 384,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 0.0027735857565542865,
+          "quaternion": 0.0029170000083104664,
+          "jointRad": 0.0033619425608522255,
+          "baseVelocity_m_s": 0.005039206828234305,
+          "baseOmegaRadS": 0.03913621209221013,
+          "velRadS": 0.06414716178914648,
+          "ctrlNm": 0.23995075685502165,
+          "sensor": 0.1643790619405472
+        }
+      },
+      "trace": {
+        "events": 90484,
+        "drawn": 9556,
+        "reads": 4528,
+        "angles": 54336,
+        "peakError": 1.190472249668062e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.612
+          ],
+          [
+            "收",
+            14.612
+          ],
+          [
+            "站",
+            15.808
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3654,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4528,
+          "read": 4528,
+          "tilt": 4528,
+          "bias": 500,
+          "predict": 4528,
+          "velocity": 3968,
+          "assist": 4528,
+          "target": 4528,
+          "queue": 4528,
+          "pd": 9056,
+          "motor": 9056,
+          "physics": 9056,
+          "contact": 9056,
+          "accept": 4527,
+          "rise": 301,
+          "standing": 1,
+          "stand": 928,
+          "weigh": 629,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "86ba9828d1b73f897b860203c2b31c570266fe6e6e64bd560f71586a1bf89d9f"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 69613015,
+      "kind": "exam4",
+      "source": {
+        "seed": 69613015,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways",
+          "too_short"
+        ],
+        "start_time_s": 4.64,
+        "forward_m": 3.861,
+        "max_sideways_m": 1.577,
+        "max_yaw_deg": 5.58,
+        "moved_after_stop_m": 0.05,
+        "torque_ratio": 0.838,
+        "speed_ratio": 0.757,
+        "max_tilt_deg": 9.8,
+        "torque_peak_time_s": 6.486,
+        "first_failure_time_s": 11.4
+      },
+      "native": {
+        "seed": 69613015,
+        "start_time_s": 4.64,
+        "torque_ratio": 0.838,
+        "speed_ratio": 0.757,
+        "max_tilt_deg": 9.8,
+        "forward_m": 3.861,
+        "max_sideways_m": 1.577,
+        "max_yaw_deg": 5.58,
+        "moved_after_stop_m": 0.05,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways",
+          "too_short"
+        ]
+      },
+      "browser": {
+        "seed": 69613015,
+        "start_time_s": 4.64,
+        "torque_ratio": 0.838,
+        "speed_ratio": 0.757,
+        "max_tilt_deg": 9.8,
+        "forward_m": 3.861,
+        "max_sideways_m": 1.577,
+        "max_yaw_deg": 5.58,
+        "moved_after_stop_m": 0.05,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways",
+          "too_short"
+        ]
+      },
+      "nativeSteps": 9572,
+      "browserSteps": 9572,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "b195249927f9dfce104ad79854c4a6bee9060c3f9507222e9b6266d415068113",
+      "browserDigest": "67c7109826da45cd38720aa764c614dcf12d039935121eb02f0f75e5ec4310fd",
+      "heightSHA": "3bfcfee506c965df34bf1d56206751168185f7df4a04d229bb7b7b05cc6c1a19",
+      "samples": {
+        "compared": 384,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 1.5602230618583235e-10,
+          "quaternion": 1.4307716122985425e-10,
+          "jointRad": 2.4227531092435584e-10,
+          "baseVelocity_m_s": 2.5150155569253485e-10,
+          "baseOmegaRadS": 1.894231188570572e-09,
+          "velRadS": 4.560066990677569e-09,
+          "ctrlNm": 1.7377733030343734e-08,
+          "sensor": 1.0276245059753775e-08
+        }
+      },
+      "trace": {
+        "events": 90657,
+        "drawn": 9572,
+        "reads": 4536,
+        "angles": 54432,
+        "peakError": 2.3815096117374424e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.644
+          ],
+          [
+            "收",
+            14.644
+          ],
+          [
+            "站",
+            15.84
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3662,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4536,
+          "read": 4536,
+          "tilt": 4536,
+          "bias": 500,
+          "predict": 4536,
+          "velocity": 3976,
+          "assist": 4536,
+          "target": 4536,
+          "queue": 4536,
+          "pd": 9072,
+          "motor": 9072,
+          "physics": 9072,
+          "contact": 9072,
+          "accept": 4535,
+          "rise": 301,
+          "standing": 1,
+          "stand": 936,
+          "weigh": 658,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "67c7109826da45cd38720aa764c614dcf12d039935121eb02f0f75e5ec4310fd"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 69613098,
+      "kind": "exam4",
+      "source": {
+        "seed": 69613098,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short",
+          "did_not_stay_stopped"
+        ],
+        "start_time_s": 5.52,
+        "forward_m": 3.805,
+        "max_sideways_m": 0.694,
+        "max_yaw_deg": 2.71,
+        "moved_after_stop_m": 0.079,
+        "torque_ratio": 0.798,
+        "speed_ratio": 0.509,
+        "max_tilt_deg": 9.0,
+        "torque_peak_time_s": 5.84,
+        "first_failure_time_s": 15.52
+      },
+      "native": {
+        "seed": 69613098,
+        "start_time_s": 5.52,
+        "torque_ratio": 0.798,
+        "speed_ratio": 0.509,
+        "max_tilt_deg": 9.0,
+        "forward_m": 3.805,
+        "max_sideways_m": 0.694,
+        "max_yaw_deg": 2.71,
+        "moved_after_stop_m": 0.079,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short",
+          "did_not_stay_stopped"
+        ]
+      },
+      "browser": {
+        "seed": 69613098,
+        "start_time_s": 5.52,
+        "torque_ratio": 0.798,
+        "speed_ratio": 0.509,
+        "max_tilt_deg": 9,
+        "forward_m": 3.805,
+        "max_sideways_m": 0.694,
+        "max_yaw_deg": 2.71,
+        "moved_after_stop_m": 0.079,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short",
+          "did_not_stay_stopped"
+        ]
+      },
+      "nativeSteps": 10012,
+      "browserSteps": 10012,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "22a76e683ad2c266d78d8c3617e3e95c147971d9f8f20f28068dca9c43c36a40",
+      "browserDigest": "5b1f8b829b0b686e29774351cde3c6654addb474146455a7db0278c907b11294",
+      "heightSHA": "50eaa9e5dcd432d0ee5d9f28daf4156997fe865eab3305db96ce945591398812",
+      "samples": {
+        "compared": 402,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 3.0266313899574016e-09,
+          "quaternion": 3.654356622861954e-09,
+          "jointRad": 5.83138537457728e-09,
+          "baseVelocity_m_s": 4.40304997323393e-09,
+          "baseOmegaRadS": 3.9153603248465174e-08,
+          "velRadS": 1.0198099209546285e-07,
+          "ctrlNm": 2.461340637971432e-07,
+          "sensor": 1.7110374983531074e-07
+        }
+      },
+      "trace": {
+        "events": 94609,
+        "drawn": 10012,
+        "reads": 4756,
+        "angles": 57072,
+        "peakError": 2.3839447127471658e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.524
+          ],
+          [
+            "收",
+            15.524
+          ],
+          [
+            "站",
+            16.72
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3882,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4756,
+          "read": 4756,
+          "tilt": 4756,
+          "bias": 500,
+          "predict": 4756,
+          "velocity": 4196,
+          "assist": 4756,
+          "target": 4756,
+          "queue": 4756,
+          "pd": 9512,
+          "motor": 9512,
+          "physics": 9512,
+          "contact": 9512,
+          "accept": 4751,
+          "rise": 301,
+          "standing": 1,
+          "stand": 1156,
+          "weigh": 654,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "5b1f8b829b0b686e29774351cde3c6654addb474146455a7db0278c907b11294"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 69613151,
+      "kind": "exam4",
+      "source": {
+        "seed": 69613151,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways"
+        ],
+        "start_time_s": 4.62,
+        "forward_m": 4.152,
+        "max_sideways_m": 1.247,
+        "max_yaw_deg": 6.05,
+        "moved_after_stop_m": 0.035,
+        "torque_ratio": 0.703,
+        "speed_ratio": 0.569,
+        "max_tilt_deg": 8.5,
+        "torque_peak_time_s": 5.756,
+        "first_failure_time_s": 13.73
+      },
+      "native": {
+        "seed": 69613151,
+        "start_time_s": 4.62,
+        "torque_ratio": 0.703,
+        "speed_ratio": 0.569,
+        "max_tilt_deg": 8.5,
+        "forward_m": 4.152,
+        "max_sideways_m": 1.247,
+        "max_yaw_deg": 6.05,
+        "moved_after_stop_m": 0.035,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways"
+        ]
+      },
+      "browser": {
+        "seed": 69613151,
+        "start_time_s": 4.62,
+        "torque_ratio": 0.703,
+        "speed_ratio": 0.569,
+        "max_tilt_deg": 8.5,
+        "forward_m": 4.152,
+        "max_sideways_m": 1.247,
+        "max_yaw_deg": 6.05,
+        "moved_after_stop_m": 0.035,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways"
+        ]
+      },
+      "nativeSteps": 9558,
+      "browserSteps": 9558,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "c29d08f31711f3a8d5ee2ad1caed290c733291598ccc9b7e1399696a96726ec6",
+      "browserDigest": "808b0fe089f57f8ada1357347704236a728f2752f6c1455afa6f9507352366ca",
+      "heightSHA": "d14d628953009cd44fa5b3044090e3db8c91cbd028bab641325595048e4314da",
+      "samples": {
+        "compared": 384,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 7.642775301519578e-13,
+          "quaternion": 3.7903014060702844e-13,
+          "jointRad": 9.872103134966892e-13,
+          "baseVelocity_m_s": 9.200834538702907e-13,
+          "baseOmegaRadS": 5.171252315250285e-12,
+          "velRadS": 4.32029689800828e-11,
+          "ctrlNm": 1.0678835593580516e-10,
+          "sensor": 5.005063030694146e-11
+        }
+      },
+      "trace": {
+        "events": 90508,
+        "drawn": 9558,
+        "reads": 4529,
+        "angles": 54348,
+        "peakError": 1.1919958842199208e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.616
+          ],
+          [
+            "收",
+            14.616
+          ],
+          [
+            "站",
+            15.812
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3655,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4529,
+          "read": 4529,
+          "tilt": 4529,
+          "bias": 500,
+          "predict": 4529,
+          "velocity": 3969,
+          "assist": 4529,
+          "target": 4529,
+          "queue": 4529,
+          "pd": 9058,
+          "motor": 9058,
+          "physics": 9058,
+          "contact": 9058,
+          "accept": 4528,
+          "rise": 301,
+          "standing": 1,
+          "stand": 929,
+          "weigh": 635,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "808b0fe089f57f8ada1357347704236a728f2752f6c1455afa6f9507352366ca"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "slip",
+      "seed": 69613215,
+      "kind": "exam4",
+      "source": {
+        "seed": 69613215,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways",
+          "did_not_stay_stopped"
+        ],
+        "start_time_s": 5.18,
+        "forward_m": 4.894,
+        "max_sideways_m": 1.415,
+        "max_yaw_deg": 6.68,
+        "moved_after_stop_m": 0.129,
+        "torque_ratio": 0.683,
+        "speed_ratio": 0.627,
+        "max_tilt_deg": 8.9,
+        "torque_peak_time_s": 6.884,
+        "first_failure_time_s": 13.54
+      },
+      "native": {
+        "seed": 69613215,
+        "start_time_s": 5.18,
+        "torque_ratio": 0.683,
+        "speed_ratio": 0.627,
+        "max_tilt_deg": 8.9,
+        "forward_m": 4.894,
+        "max_sideways_m": 1.415,
+        "max_yaw_deg": 6.68,
+        "moved_after_stop_m": 0.129,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways",
+          "did_not_stay_stopped"
+        ]
+      },
+      "browser": {
+        "seed": 69613215,
+        "start_time_s": 5.18,
+        "torque_ratio": 0.683,
+        "speed_ratio": 0.627,
+        "max_tilt_deg": 8.9,
+        "forward_m": 4.894,
+        "max_sideways_m": 1.415,
+        "max_yaw_deg": 6.68,
+        "moved_after_stop_m": 0.129,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "sideways",
+          "did_not_stay_stopped"
+        ]
+      },
+      "nativeSteps": 9838,
+      "browserSteps": 9838,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "6e56f675deac5441b59339c98e8c63f71a111e3f97262e32ca719204f001a2c0",
+      "browserDigest": "06331ecabeb289a0bd95480ad18c86071c0d9ca88892d6d944b470ffcdc31c32",
+      "heightSHA": "008d0d10a24dbacae609473dda0e53ef9c318ef36474be03656ab2575ade2f1f",
+      "samples": {
+        "compared": 395,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 6.039613253960852e-14,
+          "quaternion": 5.0182080713057076e-14,
+          "jointRad": 1.1213252548714081e-13,
+          "baseVelocity_m_s": 5.909162048567396e-14,
+          "baseOmegaRadS": 9.816591983735634e-13,
+          "velRadS": 1.9427792707915614e-12,
+          "ctrlNm": 4.8050452505776775e-12,
+          "sensor": 3.9825920339353615e-12
+        }
+      },
+      "trace": {
+        "events": 93086,
+        "drawn": 9838,
+        "reads": 4669,
+        "angles": 56028,
+        "peakError": 2.3834979945291934e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            5.176
+          ],
+          [
+            "收",
+            15.176
+          ],
+          [
+            "站",
+            16.372
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3795,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4669,
+          "read": 4669,
+          "tilt": 4669,
+          "bias": 500,
+          "predict": 4669,
+          "velocity": 4109,
+          "assist": 4669,
+          "target": 4669,
+          "queue": 4669,
+          "pd": 9338,
+          "motor": 9338,
+          "physics": 9338,
+          "contact": 9338,
+          "accept": 4667,
+          "rise": 301,
+          "standing": 1,
+          "stand": 1069,
+          "weigh": 694,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao3._init",
+          "run.init › kao3._init › kao3.Mj.__init__",
+          "run.init › kao3._init › kao._init",
+          "run.init › kao3._init › kao._init › kao.load",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao3.build",
+          "run.one › kao2.ju › kao3.build › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › kao3.Mj.__getattr__",
+          "run.one › kao2.ju › kao3.Mj.mj_step",
+          "run.one › kao2.ju › kao3.Mj.mj_step › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "06331ecabeb289a0bd95480ad18c86071c0d9ca88892d6d944b470ffcdc31c32"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "official2",
+      "seed": 493949926,
+      "kind": "exam4",
+      "source": {
+        "seed": 493949926,
+        "passed": true,
+        "walked": true,
+        "reasons": [],
+        "start_time_s": 4.57,
+        "forward_m": 5.04,
+        "max_sideways_m": 0.008,
+        "max_yaw_deg": 1.72,
+        "moved_after_stop_m": 0.005,
+        "torque_ratio": 0.506,
+        "speed_ratio": 0.498,
+        "max_tilt_deg": 7.6,
+        "torque_peak_time_s": 7.048,
+        "first_failure_time_s": null
+      },
+      "native": {
+        "seed": 493949926,
+        "start_time_s": 4.57,
+        "torque_ratio": 0.506,
+        "speed_ratio": 0.498,
+        "max_tilt_deg": 7.6,
+        "forward_m": 5.04,
+        "max_sideways_m": 0.008,
+        "max_yaw_deg": 1.72,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 493949926,
+        "start_time_s": 4.57,
+        "torque_ratio": 0.506,
+        "speed_ratio": 0.498,
+        "max_tilt_deg": 7.6,
+        "forward_m": 5.04,
+        "max_sideways_m": 0.008,
+        "max_yaw_deg": 1.72,
+        "moved_after_stop_m": 0.005,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9537,
+      "browserSteps": 9537,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "ad83433a1c36c5d53ca105ca4d3904868d1fb3d39d9a05be38a5c9f744e1c34c",
+      "browserDigest": "48ba84ddcd7914995744dc13402fa02f1b8fb54a5e81463225624eec0fadffb8",
+      "heightSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "samples": {
+        "compared": 383,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 6.940313642012086e-06,
+          "quaternion": 8.863567486140124e-07,
+          "jointRad": 6.183972721063302e-06,
+          "baseVelocity_m_s": 3.7870034269107695e-06,
+          "baseOmegaRadS": 2.007041450970571e-05,
+          "velRadS": 0.00033879218701102546,
+          "ctrlNm": 0.0009073378668023602,
+          "sensor": 0.0009073378668023602
+        }
+      },
+      "trace": {
+        "events": 81370,
+        "drawn": 9537,
+        "reads": 4519,
+        "angles": 54228,
+        "peakError": 2.3841647678324307e-07,
+        "shoves": 0,
+        "coast": 1000,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.572
+          ],
+          [
+            "收",
+            14.572
+          ],
+          [
+            "站",
+            15.768
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3644,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "clocks": 1,
+          "packet": 9037,
+          "read": 4519,
+          "tilt": 4519,
+          "bias": 500,
+          "predict": 4519,
+          "velocity": 3959,
+          "assist": 4519,
+          "target": 4519,
+          "write": 4519,
+          "sdk": 9037,
+          "physics": 9037,
+          "record": 9037,
+          "rise": 301,
+          "standing": 1,
+          "stand": 919,
+          "weigh": 718,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › fang3.one",
+          "run.one › fang3.one › kao.load",
+          "run.one › fang3.one › mujoco.mj_resetData",
+          "run.one › fang3.one › mujoco.mj_step",
+          "run.one › fang3.one › P.__init__",
+          "run.one › fang3.one › P.__init__ › P.qizou",
+          "run.one › fang3.one › fang3.ziz",
+          "run.one › fang3.one › P.step",
+          "run.one › fang3.one › P.step › jac",
+          "run.one › fang3.one › P.step › fk",
+          "run.one › fang3.one › P.step › ik",
+          "run.one › fang3.one › P.step › P.qizou",
+          "run.one › fang3.one › P.step › P.plan",
+          "run.one › fang3.one › kao2.judge"
+        ],
+        "traceDigest": "48ba84ddcd7914995744dc13402fa02f1b8fb54a5e81463225624eec0fadffb8"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "official5",
+      "seed": 493949926,
+      "kind": "exam4",
+      "source": {
+        "seed": 493949926,
+        "passed": true,
+        "walked": true,
+        "reasons": [],
+        "start_time_s": 4.58,
+        "forward_m": 4.989,
+        "max_sideways_m": 0.011,
+        "max_yaw_deg": 2.01,
+        "moved_after_stop_m": 0.004,
+        "torque_ratio": 0.664,
+        "speed_ratio": 0.791,
+        "max_tilt_deg": 7.6,
+        "torque_peak_time_s": 6.56,
+        "first_failure_time_s": null
+      },
+      "native": {
+        "seed": 493949926,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.664,
+        "speed_ratio": 0.791,
+        "max_tilt_deg": 7.6,
+        "forward_m": 4.989,
+        "max_sideways_m": 0.011,
+        "max_yaw_deg": 2.01,
+        "moved_after_stop_m": 0.004,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 493949926,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.664,
+        "speed_ratio": 0.791,
+        "max_tilt_deg": 7.6,
+        "forward_m": 4.989,
+        "max_sideways_m": 0.011,
+        "max_yaw_deg": 2.01,
+        "moved_after_stop_m": 0.004,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 3816,
+      "browserSteps": 3816,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "99183d2006c6264c0967b20ba22694967c1ca28e5de935ca0b25d30076eacbbe",
+      "browserDigest": "b393c7109a99e6b2ae640d07cb1e2fae99478ecfb7b8bfb91f2d5eb9d8e8deee",
+      "heightSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "samples": {
+        "compared": 154,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 2.9720839708202718e-05,
+          "quaternion": 1.977448301992979e-06,
+          "jointRad": 2.0052797360614605e-05,
+          "baseVelocity_m_s": 7.325204819244109e-06,
+          "baseOmegaRadS": 8.859083053852657e-05,
+          "velRadS": 0.00025353415740247964,
+          "ctrlNm": 0.0017441187843897366,
+          "sensor": 0.0017441187843897366
+        }
+      },
+      "trace": {
+        "events": 64799,
+        "drawn": 3816,
+        "reads": 4519,
+        "angles": 54228,
+        "peakError": 2.3831077733404982e-07,
+        "shoves": 0,
+        "coast": 400,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.575
+          ],
+          [
+            "收",
+            14.575
+          ],
+          [
+            "站",
+            15.77
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3644,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 200,
+          "clocks": 1,
+          "packet": 3616,
+          "read": 4519,
+          "tilt": 4519,
+          "bias": 500,
+          "predict": 4519,
+          "velocity": 3959,
+          "assist": 4519,
+          "target": 4519,
+          "write": 4519,
+          "sdk": 9038,
+          "physics": 3616,
+          "record": 3616,
+          "rise": 301,
+          "standing": 1,
+          "stand": 919,
+          "weigh": 709,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › fang3.one",
+          "run.one › fang3.one › kao.load",
+          "run.one › fang3.one › mujoco.mj_resetData",
+          "run.one › fang3.one › mujoco.mj_step",
+          "run.one › fang3.one › P.__init__",
+          "run.one › fang3.one › P.__init__ › P.qizou",
+          "run.one › fang3.one › fang3.ziz",
+          "run.one › fang3.one › P.step",
+          "run.one › fang3.one › P.step › jac",
+          "run.one › fang3.one › P.step › fk",
+          "run.one › fang3.one › P.step › ik",
+          "run.one › fang3.one › P.step › P.qizou",
+          "run.one › fang3.one › P.step › P.plan",
+          "run.one › fang3.one › kao2.judge"
+        ],
+        "traceDigest": "b393c7109a99e6b2ae640d07cb1e2fae99478ecfb7b8bfb91f2d5eb9d8e8deee"
+      },
+      "nativeReferenceMatch": true,
+      "browserReferenceMatch": true
+    },
+    {
+      "test": "main",
+      "seed": 287266739,
+      "kind": "paired",
+      "source": null,
+      "native": {
+        "seed": 287266739,
+        "start_time_s": 4.79,
+        "torque_ratio": 0.776,
+        "speed_ratio": 0.652,
+        "max_tilt_deg": 7.0,
+        "forward_m": 3.871,
+        "max_sideways_m": 0.373,
+        "max_yaw_deg": 7.23,
+        "moved_after_stop_m": 0.015,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "browser": {
+        "seed": 287266739,
+        "start_time_s": 4.79,
+        "torque_ratio": 0.759,
+        "speed_ratio": 0.652,
+        "max_tilt_deg": 7,
+        "forward_m": 3.876,
+        "max_sideways_m": 0.372,
+        "max_yaw_deg": 7.24,
+        "moved_after_stop_m": 0.015,
+        "passed": false,
+        "walked": false,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "nativeSteps": 9644,
+      "browserSteps": 9644,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.017,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.005,
+        "max_sideways_m": 0.001,
+        "max_yaw_deg": 0.01,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "2122f54f1bad2f087362901eda0966486fe1633a6dc0f7b4b30d09e562932e44",
+      "browserDigest": "4121f5bbc4b578636f03efce79d213295cd6d982fab4a67e025fda5540ccea3a",
+      "heightSHA": "5dd961c1d0939285ac7802c2a5eb887f91a367128a0403ee200386cc55fd5e18",
+      "samples": {
+        "compared": 387,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 0.0049116902209767055,
+          "quaternion": 0.0015777324646496504,
+          "jointRad": 0.006327797581229255,
+          "baseVelocity_m_s": 0.010229280797668557,
+          "baseOmegaRadS": 0.055886691800060895,
+          "velRadS": 0.4185305682491961,
+          "ctrlNm": 0.950228262383428,
+          "sensor": 0.655415059268817
+        }
+      },
+      "trace": {
+        "events": 91299,
+        "drawn": 9644,
+        "reads": 4572,
+        "angles": 54864,
+        "peakError": 1.1920687414956888e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.788
+          ],
+          [
+            "收",
+            14.788
+          ],
+          [
+            "站",
+            15.984
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3698,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4572,
+          "read": 4572,
+          "tilt": 4572,
+          "bias": 500,
+          "predict": 4572,
+          "velocity": 4012,
+          "assist": 4572,
+          "target": 4572,
+          "queue": 4572,
+          "pd": 9144,
+          "motor": 9144,
+          "physics": 9144,
+          "contact": 9144,
+          "accept": 4568,
+          "rise": 301,
+          "standing": 1,
+          "stand": 972,
+          "weigh": 655,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "4121f5bbc4b578636f03efce79d213295cd6d982fab4a67e025fda5540ccea3a"
+      }
+    },
+    {
+      "test": "main",
+      "seed": 437259662,
+      "kind": "paired",
+      "source": null,
+      "native": {
+        "seed": 437259662,
+        "start_time_s": 4.85,
+        "torque_ratio": 0.678,
+        "speed_ratio": 0.552,
+        "max_tilt_deg": 5.8,
+        "forward_m": 4.977,
+        "max_sideways_m": 0.074,
+        "max_yaw_deg": 2.9,
+        "moved_after_stop_m": 0.004,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 437259662,
+        "start_time_s": 4.85,
+        "torque_ratio": 0.678,
+        "speed_ratio": 0.552,
+        "max_tilt_deg": 5.8,
+        "forward_m": 4.977,
+        "max_sideways_m": 0.074,
+        "max_yaw_deg": 2.9,
+        "moved_after_stop_m": 0.004,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9674,
+      "browserSteps": 9674,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "b23ffc410a4e86539ddaab6888f6c952f2193a9dfedadebb4456020218097fc0",
+      "browserDigest": "a0d40ec017fe519c73257077c84302ab8cfeee4053c7dc4e45b514d773d82398",
+      "heightSHA": "32d19550eebb9aa96da0cdfc93996e1cf01fe9833aedf68895e480fb8658a645",
+      "samples": {
+        "compared": 388,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 4.440892098500626e-15,
+          "quaternion": 4.773959005888173e-15,
+          "jointRad": 1.1213252548714081e-14,
+          "baseVelocity_m_s": 2.490035629944265e-14,
+          "baseOmegaRadS": 9.664491429361988e-14,
+          "velRadS": 5.728750807065808e-13,
+          "ctrlNm": 2.503774965134653e-12,
+          "sensor": 2.275513111271721e-12
+        }
+      },
+      "trace": {
+        "events": 91619,
+        "drawn": 9674,
+        "reads": 4587,
+        "angles": 55044,
+        "peakError": 2.383205828238033e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.848
+          ],
+          [
+            "收",
+            14.848
+          ],
+          [
+            "站",
+            16.044
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3713,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4587,
+          "read": 4587,
+          "tilt": 4587,
+          "bias": 500,
+          "predict": 4587,
+          "velocity": 4027,
+          "assist": 4587,
+          "target": 4587,
+          "queue": 4587,
+          "pd": 9174,
+          "motor": 9174,
+          "physics": 9174,
+          "contact": 9174,
+          "accept": 4587,
+          "rise": 301,
+          "standing": 1,
+          "stand": 987,
+          "weigh": 701,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "a0d40ec017fe519c73257077c84302ab8cfeee4053c7dc4e45b514d773d82398"
+      }
+    },
+    {
+      "test": "main",
+      "seed": 592760941,
+      "kind": "paired",
+      "source": null,
+      "native": {
+        "seed": 592760941,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.706,
+        "speed_ratio": 0.635,
+        "max_tilt_deg": 8.8,
+        "forward_m": 4.985,
+        "max_sideways_m": 0.213,
+        "max_yaw_deg": 7.41,
+        "moved_after_stop_m": 0.003,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 592760941,
+        "start_time_s": 4.58,
+        "torque_ratio": 0.706,
+        "speed_ratio": 0.635,
+        "max_tilt_deg": 8.8,
+        "forward_m": 4.985,
+        "max_sideways_m": 0.213,
+        "max_yaw_deg": 7.41,
+        "moved_after_stop_m": 0.003,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9540,
+      "browserSteps": 9540,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "44649c35bc809cc554ff3d641798d0652071fdb9a63c000cac598f92198c79d8",
+      "browserDigest": "64f50a1d6e7ec06185aaed656b92459452fd35e6e55dda76a7d41898770a1ab7",
+      "heightSHA": "93571b707d53e8939eeae94d17d03439052d2bebac326d83844cb1534870752a",
+      "samples": {
+        "compared": 383,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 1.2421619288716101e-11,
+          "quaternion": 3.824385252926277e-12,
+          "jointRad": 1.911515390418117e-11,
+          "baseVelocity_m_s": 2.4046155691626048e-11,
+          "baseOmegaRadS": 1.2571702012742492e-10,
+          "velRadS": 4.5843062679296054e-10,
+          "ctrlNm": 1.5372925155077155e-09,
+          "sensor": 3.6388664303999008e-09
+        }
+      },
+      "trace": {
+        "events": 90412,
+        "drawn": 9540,
+        "reads": 4520,
+        "angles": 54240,
+        "peakError": 2.3835253504245202e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.58
+          ],
+          [
+            "收",
+            14.58
+          ],
+          [
+            "站",
+            15.776
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3646,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4520,
+          "read": 4520,
+          "tilt": 4520,
+          "bias": 500,
+          "predict": 4520,
+          "velocity": 3960,
+          "assist": 4520,
+          "target": 4520,
+          "queue": 4520,
+          "pd": 9040,
+          "motor": 9040,
+          "physics": 9040,
+          "contact": 9040,
+          "accept": 4520,
+          "rise": 301,
+          "standing": 1,
+          "stand": 920,
+          "weigh": 700,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "64f50a1d6e7ec06185aaed656b92459452fd35e6e55dda76a7d41898770a1ab7"
+      }
+    },
+    {
+      "test": "main",
+      "seed": 69612941,
+      "kind": "paired",
+      "source": null,
+      "native": {
+        "seed": 69612941,
+        "start_time_s": 4.63,
+        "torque_ratio": 0.568,
+        "speed_ratio": 0.512,
+        "max_tilt_deg": 7.1,
+        "forward_m": 5.08,
+        "max_sideways_m": 0.037,
+        "max_yaw_deg": 3.69,
+        "moved_after_stop_m": 0.016,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "browser": {
+        "seed": 69612941,
+        "start_time_s": 4.63,
+        "torque_ratio": 0.568,
+        "speed_ratio": 0.512,
+        "max_tilt_deg": 7.1,
+        "forward_m": 5.08,
+        "max_sideways_m": 0.037,
+        "max_yaw_deg": 3.68,
+        "moved_after_stop_m": 0.016,
+        "passed": true,
+        "walked": true,
+        "reasons": []
+      },
+      "nativeSteps": 9564,
+      "browserSteps": 9564,
+      "sameVerdict": true,
+      "sameReasons": true,
+      "delta": {
+        "start_time_s": 0.0,
+        "torque_ratio": 0.0,
+        "speed_ratio": 0.0,
+        "max_tilt_deg": 0.0,
+        "forward_m": 0.0,
+        "max_sideways_m": 0.0,
+        "max_yaw_deg": 0.01,
+        "moved_after_stop_m": 0.0
+      },
+      "nativeDigest": "b350f1aab13d35c0a3e3406fae3283c01af5c6cea1772e806c994b2857df65f6",
+      "browserDigest": "6503bcc9fcc347561f3e4317dfedfcf05151e25431390a5bb2abeeced4fa2ed5",
+      "heightSHA": "28adf1b2e2fdd5fd753d66105535a57475d90d4b39e50c541d55a2454f9de602",
+      "samples": {
+        "compared": 384,
+        "firstUnequal": 1,
+        "maximum": {
+          "baseXYZ_m": 7.801926100814427e-05,
+          "quaternion": 0.0001336874599459333,
+          "jointRad": 0.00041147506580929694,
+          "baseVelocity_m_s": 0.0010384316519057926,
+          "baseOmegaRadS": 0.009610043215537892,
+          "velRadS": 0.05138291677979276,
+          "ctrlNm": 0.1536812627045414,
+          "sensor": 0.15401436294010118
+        }
+      },
+      "trace": {
+        "events": 90528,
+        "drawn": 9564,
+        "reads": 4532,
+        "angles": 54384,
+        "peakError": 2.382662236399824e-07,
+        "shoves": 0,
+        "coast": 999,
+        "phase": [
+          [
+            "settle",
+            0
+          ],
+          [
+            "起",
+            0
+          ],
+          [
+            "站",
+            3.2
+          ],
+          [
+            "走",
+            4.628
+          ],
+          [
+            "收",
+            14.628
+          ],
+          [
+            "站",
+            15.824
+          ]
+        ],
+        "decisions": [
+          [
+            1,
+            0.5
+          ],
+          [
+            3658,
+            0
+          ]
+        ],
+        "visited": {
+          "start": 1,
+          "settle": 500,
+          "setup": 1,
+          "sample": 4532,
+          "read": 4532,
+          "tilt": 4532,
+          "bias": 500,
+          "predict": 4532,
+          "velocity": 3972,
+          "assist": 4532,
+          "target": 4532,
+          "queue": 4532,
+          "pd": 9064,
+          "motor": 9064,
+          "physics": 9064,
+          "contact": 9064,
+          "accept": 4529,
+          "rise": 301,
+          "standing": 1,
+          "stand": 932,
+          "weigh": 603,
+          "walk": 1,
+          "gait": 2800,
+          "aim": 2800,
+          "feet": 2800,
+          "inverse": 2800,
+          "begin": 1,
+          "braked": 1,
+          "limits": 1,
+          "travel": 1,
+          "still": 1,
+          "motion": 1,
+          "result": 1
+        },
+        "paths": [
+          "run.init",
+          "run.init › kao.load",
+          "run.one",
+          "run.one › kao2.ju",
+          "run.one › kao2.ju › kao.build",
+          "run.one › kao2.ju › kao.draw",
+          "run.one › kao2.ju › mujoco.mj_step",
+          "run.one › kao2.ju › P.__init__",
+          "run.one › kao2.ju › P.__init__ › P.qizou",
+          "run.one › kao2.ju › P.step",
+          "run.one › kao2.ju › P.step › jac",
+          "run.one › kao2.ju › P.step › fk",
+          "run.one › kao2.ju › P.step › ik",
+          "run.one › kao2.ju › P.step › P.qizou",
+          "run.one › kao2.ju › P.step › P.plan",
+          "run.one › kao2.ju › kao2.judge"
+        ],
+        "traceDigest": "6503bcc9fcc347561f3e4317dfedfcf05151e25431390a5bb2abeeced4fa2ed5"
+      }
+    }
+  ]
+}

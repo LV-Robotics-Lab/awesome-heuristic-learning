@@ -15,3 +15,4 @@ docs/lab/hopper/evaluator.py.txt -whitespace
 docs/lab/evolved-nir/nirEngine.js whitespace=-blank-at-eof linguist-vendored
 docs/lab/cyberdex/LICENSE-DATA.txt whitespace=-blank-at-eof linguist-vendored
 docs/lab/copula/stack/r174/RoomEnvironment.js whitespace=-space-before-tab linguist-vendored
+docs/lab/go2/gerald/unitree.xml whitespace=-blank-at-eol linguist-vendored

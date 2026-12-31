@@ -273,3 +273,6 @@ function skeleton(canvas,signal,info){
   signal.addEventListener('abort',()=>ro.disconnect(),{once:true});
   return {render(s){current=s;draw()},camera(){}};
 }
+
+// Share the licensed geometry with the independent zou4 exam.
+export {assets as go2Parts,robot as go2Model};

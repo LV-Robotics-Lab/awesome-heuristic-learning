@@ -94,6 +94,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Over 20 seconds with no push or 0.5 m/s pushes, native MuJoCo and Chrome agree on 14 of 14 fall checks. Only Go1 with pushes fell, at 15.814 s. G1 trajectories diverged. Its final X with pushes was 6.543 m in Python and 6.366 m in Chrome.',
       '20 秒无横推和 0.5 m/s 横推两组共 14 例，原生 MuJoCo 和 Chrome 对跌倒的判断全部相同，仅受推的 Go1 在 15.814 秒跌倒。G1 轨迹有分叉，受推时原生和网页终点 X 为 6.543 米和 6.366 米。'),
     'walk977/README.md','walk977/browser.json');
+  if(id==='zou4')return row(t('Go2 · Rise, walk and stop','Go2 · 起身、行走和停稳'),
+    t('Gerald reports 1,000/1,000 passes on the main exam and 229/300 on the slip test. Both use simulation. There are no reported hardware trials.',
+      'Gerald 自建的仿真考场中，主卷通过 1,000/1,000，打滑卷通过 229/300。作者未报告真机试验。'),
+    t('Across 40 selected runs in eight tests, Chrome and native Python agreed on every verdict and failure list. Five had small score differences. Open Score to compare a fresh run with the published seed.',
+      '从八种测验选取 40 局，Chrome 与原生 Python 的判定和失败原因逐局相同，5 局有小幅计分数值差异。打开「判分」可对照本次运行和作者的原始记录。'),
+    'go2/gerald/README.md','go2/gerald/browser.json');
   if(id==='go2')return row(t('Go2 · Walk 2 m and hold','Go2 · 走两米后站稳'),
     t('V2 times the gait and passes 24 of 100 main trials. V3 steers using the base pose and passes all 100. In a different set of 100 trials with a +15 cm X bias, V3 fails every time. V4 subtracts its first reading and passes all 100. Both fail every time under +2.5 cm/s drift.',
       '主测 100 局中，定时步态 V2 通过 24 局，根据位姿转向的 V3 全过。另 100 个开局里，给 X 加 15 厘米固定偏差，V3 全败，扣除首帧读数的 V4 全过。每秒漂移 2.5 厘米时两者都全败。'),
