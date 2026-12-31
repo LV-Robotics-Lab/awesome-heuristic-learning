@@ -48,6 +48,9 @@ def detected(result, detector):
     return result
 
 
+paired = (ROOT / "paired").exists()
+
+
 class Suspend(ast.NodeTransformer):
     """Turn existing control flow into resumable Python generators.
 
@@ -66,6 +69,20 @@ class Suspend(ast.NodeTransformer):
             # would highlight t = A[I].copy() before its value exists.
             assert isinstance(node.body[1], ast.Assign)
             node.body.insert(2, note)
+        return node
+
+    def visit_Assign(self, node):
+        self.generic_visit(node)
+        if (paired and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id == 's' and isinstance(node.value, ast.IfExp)
+                and 35 <= node.lineno <= 65):
+            # The fixed program selects its arm before estimating x. Only the
+            # side-based assignment reads the image-derived grasp position.
+            position = 'x.real' if 'x.real' in ast.unparse(node.value) else 'None'
+            info = ast.parse(f"yield 'arm', [j, s, {position}]").body[0]
+            for part in ast.walk(info):
+                ast.copy_location(part, node)
+            return [node, info]
         return node
 
     def visit_Call(self, node):
@@ -151,6 +168,8 @@ def reset(task, reactive, seed, shifted, key):
     visits.clear()
     home = np.asarray(key.to_py()).copy()
     program = tracking.run(look, step, home) if reactive else policy.run(task, look, step)
+    if paired:
+        return 'null'
     rng = np.random.default_rng(seed)
     n = dict(tracking=1, jepa=4, cube=1, marker=2)[task]
     if shifted:

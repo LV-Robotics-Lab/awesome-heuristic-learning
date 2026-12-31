@@ -3,4 +3,5 @@ __pycache__/
 docs/media/
 *.zip
 !docs/lab/pybot/python/python_stdlib.zip
+!docs/lab/dishes/hands.zip
 MEDIA.zh-CN.md

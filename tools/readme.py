@@ -139,7 +139,7 @@ LABELS = {
     'Tracking': '跟踪',
     'Training': '训练',
     'Use terms': '使用条款',
-    'Verification': '验证',
+    'Verification': '验证', 'Development':'开发过程', 'World Chase Tag':'追逐赛滑铲',
     'Verify': '验证',
     'Version 0.2': '版本 0.2',
     'Walk': '行走',
@@ -204,7 +204,7 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-RUNNABLE = {'hog979','promptpo','skydio','exoplanet','algodig','myo-reach','sharpa-lift','o1','baxter','ocr','g1nav','nerone','mmpga','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'g1-dishes','hog979','promptpo','skydio','exoplanet','algodig','myo-reach','sharpa-lift','o1','baxter','ocr','g1nav','nerone','mmpga','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 # Alternate programs share an existing simulation and its tab.
 VARIANTS = {
     'rgb-gauges': {'demo': 'classic', 'query': 'env=acro&policy=gauges&gauge=B1_2&start=3088134597945439696'},
@@ -218,7 +218,7 @@ VARIANTS = {
     'policy-golf': {'demo': 'pixel', 'query': 'pushPolicy=360'},
     'pusht2032': {'demo': 'pixel', 'query': 'pushPolicy=2032'},
     'revo91': {'demo': 'ball', 'query': 'ballPolicy=91'},
-    'intact5kb': {'demo': 'jepa-jiufeng', 'query': 'task=tracking&revision=scheduled&layout=40100'},
+    'intact5kb': {'demo': 'jepa-jiufeng', 'query': 'task=swap&revision=reset&layout=01-PAJE'},
 }
 PRIMARY = {'algorithms':'Paper','essays':'Essay', 'discovery':'Paper', 'recognition':'Code',
            'dynamics':'Paper', 'control':'Code', 'games':'Code', 'generation':'Code', 'weights':'Project'}

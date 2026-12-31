@@ -47,7 +47,8 @@ const choices=[
   ['?task=mw-push&seed=300000#golf-robot','781,888'],['?task=mw-drawer-close&seed=300095#golf-robot','4,816'],['#golf-robot','2,477'],['?task=hand&seed=300016#golf-robot','2,477'],
   ['#hl15mw','4,997'],['?task=StickPull&layout=74&revision=loss#hl15mw','4,997'],
   ['?task=push&layout=559#hl15','133,881'],['?task=buds&layout=1244&actor=ref#hl15','14,484'],
-  ['#jepa-jiufeng','0.70'],['?task=tracking&revision=scheduled&layout=40100#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
+  ['#g1-dishes','22,008'],['?task=swap&revision=reset&layout=01-PAJE#jepa-jiufeng','384'],
+  ['?task=swap&revision=fixed&layout=16-PJAE#jepa-jiufeng','384'],['#jepa-jiufeng','0.70'],['?task=tracking&revision=scheduled&layout=40100#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
   ['?env=acro&policy=gauges&gauge=B1_2&start=3088134597945439696#classic','198,641'],
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#cbwbt','15,000'],['?clip=unitree_g1&condition=hardware#cbwbt','54,000'],['?clip=t2&level=0#cbwbt','54,000'],
@@ -141,7 +142,7 @@ try{
       id:r.dataset.project,sources:[...r.querySelectorAll('.thread-posts a')].map(a=>a.href),
       notes:r.querySelector('a').href,run:r.querySelector('.go-link')?.href
     })));
-    assert.equal(items.length,31);
+    assert.equal(items.length,33);
     const hardware=items.find(r=>r.id==='locomotion-challenge');
     assert.ok(hardware&&!hardware.run);
     assert.deepEqual(hardware.sources,[
@@ -174,16 +175,22 @@ try{
       for(const s of sources.filter(s=>s.startsWith('https://x.com/')))assert.ok(Object.values(linked[id]).includes(s),s);
       const prefix=lang==='zh'?'?lang=zh':'';
       assert.equal(notes,new URL(prefix+'#notes-'+id,base).href);
-      if(run)assert.equal(run,new URL(prefix+'#'+(id==='go'?'go63':id),base).href);
+      const expected={
+        intact5kb:'task=swap&revision=reset&layout=01-PAJE#jepa-jiufeng',
+        rulf:'grip=rulf&seed=4024983466#pen',
+        jepa1827:'task=marker_insertion&revision=robust&layout=757#jepa1827'
+      }[id];
+      if(expected)assert.equal(run,new URL(prefix+(lang==='zh'?'&':'?')+expected,base).href);
+      else if(run)assert.equal(run,new URL(prefix+'#'+(id==='go'?'go63':id),base).href);
     }
-    assert.equal(quotes,32);
+    assert.equal(quotes,34);
     const checkbox=page.locator('.thread-toggle input');
     for(const width of [1440,820,375,320]){
       await page.setViewportSize({width,height:820});
       assert.ok(await page.locator('#discussion').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await checkbox.check();
       assert.deepEqual(await list.evaluateAll(rr=>rr.map(el=>el.dataset.project)),items.filter(r=>r.run).map(r=>r.id));
-      assert.equal(await list.count(),16);
+      assert.equal(await list.count(),19);
       await checkbox.uncheck();
       assert.equal(await list.count(),items.length);
     }

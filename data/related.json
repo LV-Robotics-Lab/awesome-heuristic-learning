@@ -1237,11 +1237,12 @@
       "程序读入机身和足球状态，向预训练的人形动作跟踪器输出潜空间指令。"
     ],
     "links": {
-      "X": "https://x.com/PeterYChong/status/2138552302927831252"
+      "X": "https://x.com/PeterYChong/status/2138552302927831252",
+      "World Chase Tag": "https://x.com/PeterYChong/status/2138579459938939206"
     },
     "detail": [
-      "The author describes 144 lines of time-varying LQR in the latent space of SuperMimic. The learned tracker supplies the joint-level behavior.",
-      "据作者说明，144 行时变 LQR 在 SuperMimic 的潜空间中规划，底层关节动作由学习得到的跟踪器执行。"
+      "The author describes 144 lines of time-varying LQR in the latent space of SuperMimic. The learned tracker supplies the joint-level behavior. Zhong also credits a friend for a sliding maneuver in World Chase Tag. That clip uses depth and an agent-written TV-LQR. The post leaves the underlying controller unspecified.",
+      "据作者说明，144 行时变 LQR 在 SuperMimic 的潜空间中规划，底层关节动作由学习得到的跟踪器执行。 Zhong 还展示了朋友为追逐赛设计的滑铲动作。作者提到深度输入和智能体编写的时变 LQR，未说明该动作的底层控制器。"
     ],
     "scope": {
       "kind": "reference",

@@ -10,6 +10,14 @@ window.postLinks = {
     "Velocity limit": "https://x.com/ido_zuk/status/2138329590389194908",
     "Off-center mass": "https://x.com/ido_zuk/status/2138329594948391065"
   },
+  "rulf": {
+    "Code": "https://github.com/amingclawdev/rulf-pen/tree/913911375e136894e7c7ccc2053d78e709ed642b/rulf-pen-run-06",
+    "X": "https://x.com/aming_inAI/status/2138297005453582754",
+    "中文": "https://x.com/aming_inAI/status/2138299023958446117",
+    "Author reply": "https://x.com/aming_inAI/status/2138332879520235602",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2138326977622987140",
+    "Development": "https://x.com/aming_inAI/status/2138334582340714872"
+  },
   "ball": {
     "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
     "X": "https://x.com/davidxulixin/status/2137312305897746728",
@@ -153,6 +161,18 @@ window.postLinks = {
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
     "Test results": "https://x.com/brianmuen/status/2137909983962341675",
     "Weng’s citation": "https://x.com/Trinkle23897/status/2138158527415988479"
+  },
+  "jepa1827": {
+    "Code": "https://github.com/geraldpeng6/robot-homework",
+    "X": "https://x.com/geraldpppppp/status/2138525994634129587",
+    "Small post": "https://x.com/geraldpppppp/status/2138526139304022227",
+    "Push post": "https://x.com/geraldpppppp/status/2138526291905364128",
+    "Patches": "https://x.com/geraldpppppp/status/2138526444674523182",
+    "Question": "https://x.com/brianmuen/status/2138530462100308079",
+    "Reply": "https://x.com/geraldpppppp/status/2138558782099898435",
+    "White fingers": "https://x.com/geraldpppppp/status/2138558979639022049",
+    "Author reply": "https://x.com/geraldpppppp/status/2138526593622622506",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306"
   },
   "jepa4948": {
     "Code": "https://github.com/ziangit/5kb-robot",

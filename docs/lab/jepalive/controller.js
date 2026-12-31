@@ -54,15 +54,16 @@ async function runtime(){
     errorCallback:m=>{throw Error(m)}});
   return py;
 }
-export async function controller(task,read,signal){
+export async function controller(task,read,signal,paired=null){
   const [py,policy,tracking,force,bridge]=await Promise.all([
-    runtime(),upstream('policy.py',signal),
+    runtime(),paired?paired.bytes:upstream('policy.py',signal),
     read('tracking.py').then(b=>verified(b,'4dc256d095458e9324d03fbf083a57735b7d8c111c27314f7400fc768fcb6fe1')),
     task==='tracking'?upstream('tracking.csv',signal):null,
-    read('bridge.py').then(b=>verified(b,'182dd8a78c3fc5df2c6e68b1ab3549722054b18f6f1dfa2e93d98a1f56c90d5f'))
+    read('bridge.py?v=swap1').then(b=>verified(b,'7a19b7444b4fe5dd76b70500c06c9bd63b3258f820cd2dc7c9b37d6319da9e0d'))
   ]);
   signal.throwIfAborted();
   py.FS.mkdirTree('/piper');
+  if(paired)py.FS.writeFile('/piper/paired','1');
   py.FS.writeFile('/piper/policy.py',policy);
   py.FS.writeFile('/piper/tracking.py',tracking);
   globalThis.piper_enter=entered;
@@ -72,7 +73,7 @@ export async function controller(task,read,signal){
   if(trace&&(trace.length!==128||trace.some(row=>row.length!==5||!row.every(Number.isFinite))))
     throw Error('Unexpected force input');
   return {
-    code:decode(policy),tracking:decode(tracking),trace,
+    code:decode(policy),tracking:decode(tracking),trace,source:paired?.source||source,
     reset(reactive,seed,shifted,home){return JSON.parse(reset(task,reactive,seed,shifted,home))},
     pull(frame){return JSON.parse(frame?pull(frame):pull())},
     dispose(){reset.destroy();pull.destroy();delete globalThis.piper_enter}

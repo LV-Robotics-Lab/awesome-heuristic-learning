@@ -255,7 +255,10 @@
       "Paired trials": "https://github.com/amingclawdev/rulf-pen/blob/913911375e136894e7c7ccc2053d78e709ed642b/experiments/round6.csv",
       "Project": "https://rulf.dev/lab/run.html#standalone",
       "X": "https://x.com/aming_inAI/status/2138297005453582754",
-      "中文": "https://x.com/aming_inAI/status/2138299023958446117"
+      "中文": "https://x.com/aming_inAI/status/2138299023958446117",
+      "Author reply": "https://x.com/aming_inAI/status/2138332879520235602",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2138326977622987140",
+      "Development": "https://x.com/aming_inAI/status/2138334582340714872"
     },
     "detail": [
       "Round six kept 1,017 successes and rescued three more on 1,024 paired starts. Both the 16 and 17.6 mm pens have to spin for at least ten net turns in a minute without hitting the floor. The three published examples include one recovery, one persistent miss and one clean catch.",
@@ -616,11 +619,12 @@
       "X": "https://x.com/frankzydou/status/2138355072912527860",
       "Code": "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/351f8268fced7d398e2cb597c28ba35295438b3f/PlayGround_Reconstruction/dishwashing",
       "Control": "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/351f8268fced7d398e2cb597c28ba35295438b3f/PlayGround_Reconstruction/dishwashing/src/full_drive.py",
-      "Dynamics": "https://x.com/frankzydou/status/2138359158206591052"
+      "Dynamics": "https://x.com/frankzydou/status/2138359158206591052",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/dishes"
     },
     "detail": [
-      "The published stack begins with 26 plates and ends with seven still on it. The controller was tuned for this arrangement. The author checked a second execution of 22,008 steps on the same scene. Water and detailed sponge deformation do not affect the simulation.",
-      "原记录中盘堆从 26 只减至 7 只。控制程序针对这个摆放方式调过参数，作者另用同一场景复跑了 22,008 步。水流和海绵的精细形变均不参与动力学。"
+      "The published stack begins with 26 plates and ends with seven still on it. The controller was tuned for this arrangement. The author checked a second execution of 22,008 steps on the same scene. Water and detailed sponge deformation do not affect the simulation. Using the final plate centers, we counted 19 in the rear bin in the author’s run, 18 in native MuJoCo and 14 in Chrome.",
+      "原记录中盘堆从 26 只减至 7 只。控制程序针对这个摆放方式调过参数，作者另用同一场景复跑了 22,008 步。水流和海绵的精细形变均不参与动力学。 按结束时的盘心位置统计，进入后槽的盘子在作者记录中有 19 只，原生 MuJoCo 复跑有 18 只，Chrome 有 14 只。"
     ],
     "scope": {
       "kind": "unknown",
@@ -3786,7 +3790,9 @@
       "Patches": "https://x.com/geraldpppppp/status/2138526444674523182",
       "Question": "https://x.com/brianmuen/status/2138530462100308079",
       "Reply": "https://x.com/geraldpppppp/status/2138558782099898435",
-      "White fingers": "https://x.com/geraldpppppp/status/2138558979639022049"
+      "White fingers": "https://x.com/geraldpppppp/status/2138558979639022049",
+      "Author reply": "https://x.com/geraldpppppp/status/2138526593622622506",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306"
     },
     "size": "1,827 / 2,862 / 2,880 B",
     "scope": {
@@ -4562,8 +4568,8 @@
       "双臂拼出 JEPA。每个字母该由哪只手抓，放下后手应该停在哪里？"
     ],
     "detail": [
-      "The 4,430 B program passed all 88 recorded trials across five tasks. Twelve planned trials lack complete records. In a separate test on 384 letter layouts with fixed orientations, the 4,805 B program assigned arms by letter and passed 89. Choosing by position alone passed 46. Choosing by position and returning home after each release passed 378 (4,810 B).",
-      "五项任务的 4,430 B 版本通过了全部 88 次有记录的试验，另有 12 次记录不全。另一组实验固定字母朝向，在同样的 384 个换位布局上，按字母固定分工的 4,805 B 版通过 89 个。只改成按抓点选臂通过 46 个，加上松手后撤臂的 4,810 B 版通过 378 个。"
+      "The 4,430 B program passed all 88 recorded trials across five tasks. Twelve planned trials lack complete records. In a separate test on 384 letter layouts with fixed orientations, the 4,805 B program assigned arms by letter and passed 89. Choosing by position alone passed 46. Returning home alone passed 156. Choosing by position and returning home after each release passed 378 (4,810 B).",
+      "五项任务的 4,430 B 版本通过了全部 88 次有记录的试验，另有 12 次记录不全。另一组实验固定字母朝向，在同样的 384 个换位布局上，按字母固定分工的 4,805 B 版通过 89 个。只改成按抓点选臂通过 46 个，只加撤臂动作通过 156 个。两者结合的 4,810 B 版通过 378 个。"
     ],
     "note": [
       "Task ID supplied; narrow randomized poses, known disturbance schedule, independent simulation. No 99% reliability or hardware claim.",
@@ -4580,7 +4586,8 @@
       "Weng’s post": "https://x.com/Trinkle23897/status/2138187184964256041",
       "Fixed assignment": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/policy_spatial.py",
       "Revised policy": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/policy_arms.py",
-      "Protocol": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/ARMS_PROTOCOL.md"
+      "Protocol": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/ARMS_PROTOCOL.md",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/jepalive/arms"
     },
     "size": "4,430–4,821 B",
     "scope": {

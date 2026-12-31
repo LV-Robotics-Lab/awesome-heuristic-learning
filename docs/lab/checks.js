@@ -136,6 +136,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The original C policy and MuJoCo 3.5.0 run in WebAssembly. We ported the Python wrapper to JavaScript and traced selected C statements. This example uses generated targets. The 95.75% completion rate is the author’s result on a separate motion set available during tuning.',
       '原始 C 策略和 MuJoCo 3.5.0 编译为 WebAssembly，外层 Python 输入处理由 JavaScript 对应实现。页面记录选定 C 语句的真实执行过程。此处的目标动作由程序生成。95.75% 是作者在另一套调参期间也可使用的动作集上报告的完成率。'),
     'boneseed/README.md','boneseed/report.json');
+  if(id==='g1-dishes')return row(t('G1 · 19 dishes · MuJoCo 3.3.1','G1 洗碗 · 19 只盘子 · MuJoCo 3.3.1'),
+    t('22,008 live motor updates. The author placed 19 centres in the rear bin, native MuJoCo placed 18 and Chrome placed 14. First pinch and release agree at ticks 771 and 864.',
+      '实际执行 22,008 拍。以末态盘心判定，作者 19 只、本机原生 18 只、Chrome 14 只落入后槽。三方首盘夹起和离手均为第 771 和 864 拍。'),
+    t('The browser measured 16 releases. Six dishes touched the robot or sponge again. Rinse water and foam rendering are separate. Each intervention lasts 1,201 ticks.',
+      '浏览器测得 16 只离手，其中 6 只再次触碰机器人或海绵。水流与可变形泡沫另行渲染。每种首盘干预只跑 1,201 拍。'),
+    'dishes/README.md','dishes/compare.csv');
   if(id==='g1-snowboard')return row(t('G1 snowboard · MuJoCo 3.15.0','G1 单板滑雪 · MuJoCo 3.15.0'),
     t('All 14 nominal settings passed on native Python and the web engine. At 38° the fixed double frontflip crashes. Supplying the true slope to the linear interpolator before launch changes the landing and passes.',
       '原生 Python 与网页求解器都通过 14 项标准配置。坡度调至 38° 时，固定参数的双前翻摔倒。起跑前给定真实坡度，线性插值版改变落地姿态并通过。'),
@@ -750,6 +756,13 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
       '15 次的指令数完全相同，其余最多相差四条指令，共 8 毫秒。WebGL 与原生 OpenGL 的像素可能不同。这些选定样本不用于估算成功率。'),
     'jepa2265/README.md','jepa2265/verification.json');
 
+  if(id==='jepa-jiufeng'&&task==='jepa'&&['fixed','side','reset_only','reset'].includes(revision))
+    return row(t('INTACT · 384 letter layouts','INTACT · 384 个换位布局'),
+      t('The author measured 89 successes with fixed assignments, 46 when choosing by position alone, 156 when retracting alone and 378 when combining the two changes. Each version ran on the same 384 starts.',
+        '作者在同一组 384 个开局上测试四版。固定分工通过 89 次，只按抓点分工通过 46 次，只增加撤臂通过 156 次，两项合用通过 378 次。'),
+      t('The policy reads one archived RGB image. MuJoCo recomputes every movement and checks the final placement five times. On 01-PAJE only the combined version passed in Chrome.',
+        '策略读取一张原始开局图。MuJoCo 重新计算每次运动，最后连续检查五次。在 Chrome 复算的 01-PAJE 开局，只有两项合用才通过。'),
+      'jepalive/arms/README.md','jepalive/arms/trials.csv');
   if(id==='jepa-jiufeng')return row('PiPER · Trinkle × INTACT',
     t('Chrome matched native MuJoCo on the outcome and duration of all 15 runs, including 12 published starts and three extra pairings. Fourteen runs also matched every Python line visit and camera timestamp.',
       'Chrome 与原生 MuJoCo 的 15 次实验结果及时长全部一致，含 12 个公开组合和 3 个额外配对。其中 14 次的 Python 执行行序列和相机时间戳也逐项一致。'),

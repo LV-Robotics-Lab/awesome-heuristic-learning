@@ -23,13 +23,17 @@ export class Scene {
     this.ids=this.names.map(x=>this.bodies[x]);
     this.home=new Float64Array(d.ctrl.length);
   }
-  reset(seed,shifted){
+  reset(seed,shifted,layout=null){
     const {data:d,model:m,e}=this.sim;
     e.reset();
     this.home.set(d.ctrl);
     this.seed=seed;
-    const delta=this.code.reset(this.active,seed,shifted,this.home);
-    this.names.forEach((x,i)=>{
+    const random=this.code.reset(this.active,layout?0:seed,shifted,this.home);
+    const delta=layout?.delta||random;
+    if(layout){
+      if(layout.key!==seed||this.task!=='jepa'||random!==null)throw Error('Mismatched reset');
+      d.qpos.set(layout.qpos);
+    }else this.names.forEach((x,i)=>{
       const j=m.joints[x+'_free'][0];
       for(let a=0;a<2;a++)d.qpos[j+a]+=delta[i][a];
     });

@@ -1,0 +1,55 @@
+{
+  "both": {
+    "n": 22008,
+    "sha256": {
+      "qpos": "5c30c72a72b36c9d4e90622102d4aeef48d6b668dfe98abc27872503d8da3325",
+      "qvel": "fc403d4a91031926b570abfd1f3003a26d6699a9145918c5c0f9b77a26402859",
+      "torques": "f1cfd8e1829d1ab3078fd76486c381c5c90e1e40bab2adfec7f846f562945920"
+    },
+    "branches": {
+      "force": 5510,
+      "brake": 4572
+    },
+    "matches_untouched_run": true,
+    "matches_replay_ledger": true
+  },
+  "left": {
+    "n": 1201,
+    "sha256": {
+      "qpos": "bffd369d85626b6ef12d55ca1f8847a2b8fb146b3da7858aab73dc9927d16b2d",
+      "qvel": "bd4b9f556fa06d5c2a57ab7d2f76c329f422373dab3c4ede6889ce2eff4c9d12",
+      "torques": "5de7869421313811a4087decdec28e4781f0432bd0897e528eefc04c2ad300a9"
+    },
+    "branches": {
+      "force": 284,
+      "brake": 0
+    },
+    "matches_untouched_metrics": true
+  },
+  "right": {
+    "n": 1201,
+    "sha256": {
+      "qpos": "2e458a4420b5cd2f27e9280dc6761a1ad508b0eab59dbb78e2efeeb1f80ed89e",
+      "qvel": "2e65bb7147c64105a4ad643e8184bbf3b41dc1139187c121206c2e0d1f1b640b",
+      "torques": "1a6ef637f71d646dba61ef95d0c18db7ea6c814816e079b31a1c06b596c3eaf3"
+    },
+    "branches": {
+      "force": 0,
+      "brake": 0
+    },
+    "matches_untouched_metrics": true
+  },
+  "raised": {
+    "n": 1201,
+    "sha256": {
+      "qpos": "c7bd58db096163c360dd532b10fa86048d7266e65cfc571d63792c239e645116",
+      "qvel": "78aa81ddec52e026d4aeab7d8a815d64fe67ea0ffc78d42c6932131ae34d9476",
+      "torques": "237bd503bad3c1b54391ada9a7a6bf962b7da249087db1daaaabb9fabff261c0"
+    },
+    "branches": {
+      "force": 0,
+      "brake": 0
+    },
+    "matches_untouched_metrics": true
+  }
+}

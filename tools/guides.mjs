@@ -25,9 +25,9 @@ try{
       assert.equal(await intact.getAttribute('data-group'),'runs');
       const runner=new URL(await intact.locator('a.run').getAttribute('href'),p.url());
       assert.equal(runner.hash,'#jepa-jiufeng');
-      assert.equal(runner.searchParams.get('task'),'tracking');
-      assert.equal(runner.searchParams.get('revision'),'scheduled');
-      assert.equal(runner.searchParams.get('layout'),'40100');
+      assert.equal(runner.searchParams.get('task'),'swap');
+      assert.equal(runner.searchParams.get('revision'),'reset');
+      assert.equal(runner.searchParams.get('layout'),'01-PAJE');
       assert.equal(runner.searchParams.get('lang'),lang==='zh'?'zh':null);
       const bad=await p.evaluate(()=>Array.from(document.querySelectorAll('a[href]')).flatMap(a=>{
         const u=new URL(a.href);

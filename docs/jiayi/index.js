@@ -369,6 +369,9 @@ function discussion(){
       ['pen',t('Pen spinning · Unitree Dex5-S','转笔 · Unitree Dex5-S'),['Task video','X'],true,
        t('Unitree posted the task. Weng’s 365-byte solution reads the pen once at release, then cycles through eight hand poses.',
          '宇树发布任务。翁家翌的 365 字节程序只在松笔时读一次笔的状态，选定起点后循环执行八个手势。')],
+      ['rulf',t('Recovering a missed catch · Rulf','Rulf · 失手后怎么救回来'),['Author reply','Weng’s post'],true,
+       t('Rulf kept 1,017 successful pairs and rescued three misses in the sixth round. For a pair to pass, the same release must work with both pen diameters. Try the recovery on seed 4024983466.',
+         'Rulf 第六轮保住原来的 1,017 对成功，另救回 3 对。一次开局换两种笔径都过关才算成功。可用种子 4024983466 查看救场过程。')],
       ['ball',t('Sphere rotation · Lixin Xu','转球 · Lixin Xu'),normal,true,
        t('Xu’s 103-byte controller reads time alone. Compare it with the one measurement used for the pen.',
          'Lixin Xu 的 103 字节控制器只看时间。可与上面读一次笔状态的策略对照。')],
@@ -381,7 +384,10 @@ function discussion(){
       ['jepa4993',t('Five tasks from RGB · Ben Liu','纯 RGB 五任务 · Ben Liu'),['X','Challenge criteria'],false,
        t('In a reply to Weng, Liu reports 7,000 successes in 7,000 simulated trials. The 4,993 bytes include a compressed program and runner. The source before compression takes 9,658 bytes.',
          'Ben Liu 在翁家翌的帖子下报告了 7,000 次仿真全部成功。4,993 字节是附带运行器的压缩包大小，压缩前的程序占 9,658 字节。')],
-      ['intact5kb',t('Two arms, four letters','双臂拼字'),['Author reply','Weng’s post'],false,
+      ['jepa1827',t('Five tasks from RGB · Gerald','纯 RGB 五任务 · Gerald'),['Author reply','Weng’s post'],true,
+       t('Gerald submitted after the deadline. The 2,862-byte policy passed 7,499 of 7,500 starts. The one recorded miss was marker insertion at layout 757. Both of our reruns passed on that start.',
+         'Gerald 说明提交时已过期限。2,862 字节的程序通过了 7,500 个开局中的 7,499 个。唯一一次失败在第 757 号笔入杯，本机原生和浏览器复算在这里都通过了。')],
+      ['intact5kb',t('Two arms, four letters','双臂拼字'),['Author reply','Weng’s post'],true,
        t('Zhiyao tried all 24 letter orders in each of 16 layouts. Changing which hand picks a letter helped only when the other hand also moved out of the way. With both changes the arms placed all four letters on 378 of 384 starts.',
          'Zhiyao 在 16 组槽位上各试了 24 种排列。改为就近选臂后，只有配合松手后撤臂才能提高通过率。两项改动合用时，384 个开局有 378 个拼好了四个字母。')],
       ['dex5s-keys',t('Two hands at the piano','双手弹琴'),['X','Weng’s post'],false,
@@ -499,7 +505,13 @@ function discussion(){
           link(t('A thicker pen','更粗的笔'),urls['Pen diameter']));
         if(id==='mnist')refs.push(link(t('Rules','规则'),urls.Rules));
         if(id==='hlimage')refs.push(link(t('Phase 2','第二阶段'),urls['Phase 2']));
-        const target=live?run((id==='lambda-star'?t('Check','核对'):t('Run','运行'))+' ↗',id==='go'?'go63':id):'';
+        if(id==='rulf')refs.push(link(t('Development notes','开发过程'),urls.Development));
+        const label=(id==='lambda-star'?t('Check','核对'):t('Run','运行'))+' ↗';
+        const target=!live?'':
+          id==='intact5kb'?run(label,'jepa-jiufeng','task=swap&revision=reset&layout=01-PAJE'):
+          id==='rulf'?run(label,'pen','grip=rulf&seed=4024983466'):
+          id==='jepa1827'?run(label,id,'task=marker_insertion&revision=robust&layout=757'):
+          run(label,id==='go'?'go63':id);
         return '<li data-project="'+id+'"><div>'+notes(name,id)+target+'</div>'+
           p(text(summary))+'<div class="thread-posts">'+refs.join(' · ')+'</div></li>';
       });

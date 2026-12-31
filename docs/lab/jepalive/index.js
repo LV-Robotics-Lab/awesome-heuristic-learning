@@ -1,19 +1,26 @@
-import {start} from './run.js';
-import {source,trinkle} from './controller.js';
-import {conditions,settings} from './trials.js';
+import {start} from './run.js?v=swap1';
+import {trinkle} from './controller.js?v=swap1';
+import {conditions,settings} from './trials.js?v=swap1';
 
 // Compact operation names for the trace. The worker resumes Python to each
 // measurement, then runs the same environment and scorer that drive the view.
 function outline(options,t){
-  const {task}=options,{reactive}=conditions(options);
+  const {task}=options,{reactive,paired}=conditions(options);
+  const bySide=paired?.side;
   const tracking=task==='tracking';
-  const title={
+  const title=paired?t('Which arm should pick each letter?','每个字母该由哪只手来抓？'):{
     tracking:reactive?t('When is the J ready to pick up?','何时重新抓取 J？'):t('Four timed looks at the J','定时观察四次 J'),
     cube:t('How do two grippers turn one layer?','两只夹爪怎样转动一层方块？'),
     marker:t('Two markers, one cup','把两支笔放进同一只杯子'),
     jepa:t('Where are the four letters?','四个字母在哪里？')
   }[task];
-  const behavior={
+  const behavior=paired?t(
+    'These are the same 384 starts as the arm study. A single saved RGB frame and the matching MuJoCo state start each trial. Python gets pixels only. ',
+    '这里使用选臂实验的 384 个开局。每局从作者保存的初始位姿和对应的 RGB 图像开始，Python 策略只读图像。')+
+    (bySide?t('Use the hand on the side of the estimated grasp point. ','用抓点所在一侧的手。'):
+      t('Use the left hand for J and E, the right for P and A. ','左手拿 J 和 E，右手拿 P 和 A。'))+
+    (paired.retract?t('Return the arm to its starting pose after release.','松手后让手臂回到起始姿势。'):
+      t('After release, hover above the letter.','松手后悬停在字母上方。')):{
     tracking:reactive?t('While waiting, Trinkle samples the head camera at 10 Hz. Once J has moved and settled, INTACT uses the same image to plan a recovery. Each reach then runs without new images.',
       'Trinkle 等待时每秒拍摄 10 帧。J 移动后稳定下来，INTACT 就用这一帧规划抓取。伸手到收回期间不再读图。'):
       t('INTACT samples the camera at 2.70, 8.90, 17.90 and 26.00 seconds. It estimates the pose anew each time, then runs that reach without further images.',
@@ -36,12 +43,22 @@ function outline(options,t){
       '记录每支笔的最大高度。两支笔的中心都须升到 120 毫米以上。最后检查两支笔是否都穿过杯口并落入直立的杯中。')
   }[task];
   const visible=[
-    ['look','image = look()',t('Read 320 × 240 RGB pixels from the simulated head camera. The inset shows the last image delivered to Python. Rotating your view does not rotate this camera.',
+    ['look','image = look()',paired?t(
+      'Read the original 320 × 240 head camera image from the selected trial. All four programs receive identical pixels. MuJoCo simulates all subsequent motion here.',
+      '读入所选开局的 320 × 240 头部相机原图。四个程序接收完全相同的像素，之后的运动均由本机 MuJoCo 仿真。'):t('Read 320 × 240 RGB pixels from the simulated head camera. The inset shows the last image delivered to Python. Rotating your view does not rotate this camera.',
       '从仿真头部相机读取 320 × 240 的 RGB 图像。小窗显示最近一次传给 Python 的照片。旋转观察视角不会改变相机。')],
     ['pts','masks = pts(image)',t('The published color thresholds produce blue, green, red and yellow masks. The four values count the pixels in each mask.',
       '原程序用颜色阈值提取蓝、绿、红、黄四个掩码。四个数分别是对应的像素数量。')],
-    ['loc','points = loc(mask, h)',t('Project selected pixels onto a horizontal plane. The trace gives the pixel count and mean XY position in millimeters. The cube uses 57 mm, the other tasks 7 mm.',
+    ...(paired&&!bySide?[['arm','s = -1 if j < 2 else 1',t(
+      'Choose the arm by letter before measuring the grasp point. j counts J, E, P and A from zero. −1 selects the left arm, +1 the right.',
+      '在计算抓点之前按字母选臂。j 从 0 到 3 依次代表 J、E、P、A。−1 选左臂，+1 选右臂。')]]:[]),
+    ['loc','points = loc(mask, h)',paired?t(
+      'Project mask pixels onto a plane 5.5 mm above the table. Each letter has its own grasp offset from the estimated center.',
+      '把掩码像素投影到桌面上方 5.5 毫米的平面。每个字母各有一个相对估计中心的抓取偏移量。'):t('Project selected pixels onto a horizontal plane. The trace gives the pixel count and mean XY position in millimeters. The cube uses 57 mm, the other tasks 7 mm.',
       '将选中像素投影到水平面。这里显示像素数及平均横纵坐标，单位为毫米。方块用 57 毫米高的平面，其余任务用 7 毫米。')],
+    ...(bySide?[['arm','s = 1 if not tr and x.real > 0 else -1',t(
+      'The real part of the estimated grasp point x is the horizontal coordinate in metres. Positive selects the right arm. The trace shows the same value in millimetres. tr is false for this task.',
+      '抓点 x 的实部为横坐标，单位为米，正值选右手。执行时以毫米显示。拼字任务的 tr 为假。')]]:[]),
     ...(reactive?[['detect','ready = detector.update(image)',t('Require at least 80 blue pixels, displacement of at least 25 mm and five samples within 0.5 mm of the latest center. Five samples at 10 Hz span 0.4 s. The displayed count is the length of the recent buffer.',
       '至少要有 80 个蓝色像素，位移达到 25 毫米，且最近五次测量与最新中心的距离都小于 0.5 毫米。10 Hz 下五次测量跨越 0.4 秒。这里的计数是当前缓冲区长度。')]]:[]),
     ['ik','q = ik(s, x, y, z, a, g, t)',t('Inverse kinematics converts a desired tool pose into six joint angles and one gripper target. Some movements use explicit joint targets and skip this call.',
@@ -86,7 +103,7 @@ export async function load({zh=false,options=settings(new URLSearchParams()),sig
   return {
     mj:sim.mj,model:sim.model,data:sim.data,visual:{shapes,meshes:sim.visual.meshes},
     camera:{eye:options.task==='cube'?[.20,-.84,.91]:[.10,-.69,1.06],target:[0,.032,.11],fit:1.11,fov:40},
-    dt:.02,source:reactive?trinkle:source,raw,language:'Python',lines,guide,
+    dt:.02,source:reactive?trinkle:code.source,raw,language:'Python',lines,guide,
     *tick(){
       for(const {kind,value} of run.tick())yield {line:index[kind],value};
       return run.scene.ok!==null;

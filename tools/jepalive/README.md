@@ -1,5 +1,7 @@
 # PiPER tabletop verification
 
+The [INTACT arm assignment comparison](arms/) has its own four policies, archived first images, and 384 paired starts. The tests below cover the original four tasks.
+
 [Trinkle](https://github.com/CoreSheep/trinkle/tree/24434c9422efdefc18ead442fdd9e61434a1cbd8) supplies the visual recovery trigger and the [standard and shifted starts](https://github.com/CoreSheep/trinkle/blob/24434c9422efdefc18ead442fdd9e61434a1cbd8/validation/holdout.jsonl). Its tabletop tasks use the [INTACT motion planner](https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/4a611fdd5a1fe1f1a2d8d29bc0f31a300db659f5/policy.py). The browser runs both in Python, observes an independent 320 × 240 RGB camera and steps the two PiPER arms in MuJoCo 3.4.0. No task loads recorded arm motions, scores or images.
 
 ## What to inspect

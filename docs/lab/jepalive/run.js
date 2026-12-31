@@ -1,20 +1,27 @@
 import {invoke} from '../calls.js';
-import {conditions} from './trials.js';
+import {conditions} from './trials.js?v=swap1';
 import {dynamics,reader} from './engine.js';
 import {camera} from './camera.js';
-import {Scene} from './scene.js';
-import {controller} from './controller.js';
+import {Scene} from './scene.js?v=swap1';
+import {controller} from './controller.js?v=swap1';
+import {holdout,program} from './arms.js';
 
 const mm=x=>(x*1000).toFixed(1);
 export async function start(options,signal,t){
-  const {task,seed}=options,{reactive,shifted}=conditions(options);
+  const {task,revision}=options,{reactive,shifted,paired}=conditions(options);
+  let seed=options.seed;
   const read=reader(signal);
-  const [sim,code]=await Promise.all([dynamics(task,read),controller(task,read,signal)]);
-  const eye=camera(sim),scene=new Scene(sim,task,code,reactive);
+  const [sim,code,lookup]=await Promise.all([dynamics(task,read),
+    paired?program(revision,signal).then(p=>controller(task,read,signal,p)):controller(task,read,signal),
+    paired?holdout(signal):null]);
+  let layout=paired?await lookup(seed):null;
+  const eye=paired?null:camera(sim),scene=new Scene(sim,task,code,reactive);
   const {data:d}=sim;
   let phase,image,fresh,rgbAt,observation,visits,target,holding,detector,stage,reading;
+  let hand=null;
   function reset(){
-    scene.reset(seed,shifted);
+    hand=null;
+    scene.reset(seed,shifted,layout);
     image=observation=target=detector=reading=null;
     fresh=false;rgbAt=-1;holding=0;visits=[];
     phase='program';stage='';
@@ -26,11 +33,12 @@ export async function start(options,signal,t){
       const [kind,args,lines]=invoke('resume',()=>code.pull(frame));
       visits.push(...lines);frame=null;stage=kind;
       if(kind==='stop'){
+        hand=null;
         phase=task==='tracking'&&scene.tick<1600?'waiting':'settle';
         yield {kind:'stop',value:scene.tick+' × 20 ms'};
       }else if(kind==='look'){
         scene.observe();
-        image=frame=invoke('head.rgb',()=>eye.observe());
+        image=frame=layout?invoke('holdout.rgb',()=>layout.image.slice()):invoke('head.rgb',()=>eye.observe());
         fresh=true;rgbAt=scene.times.at(-1);
         detector=reading=observation=null;
         yield {kind,value:'#'+scene.times.length+' · '+rgbAt.toFixed(2)+' s'};
@@ -46,10 +54,19 @@ export async function start(options,signal,t){
         const moved=reading?.[0]>=80&&x!==null?Math.hypot(reading[1]-x,reading[2]-y):null;
         detector={ok,steady,moved};
         yield {kind,value:(moved===null?'–':mm(moved)+' mm')+' · '+steady+' / 5 · '+(ok?'True':'False')};
+      }else if(kind==='arm'){
+        const [letter,side,x]=args;
+        hand={letter:'JEPA'[letter],side,segment:0,x};
+        yield {kind,value:hand.letter+' · '+(side>0?t('Right','右臂'):t('Left','左臂'))+
+          (x===null?'':' · x = '+mm(x)+' mm')};
       }else if(kind==='ik'){
         yield {kind,value:'q[0] '+args[0].toFixed(3)+' rad · '+mm(args[6])+' mm'};
       }else if(kind==='go'){
         const [duration,hold,offset]=args;
+        if(hand){
+          if((offset===7)!==(hand.side>0)||hand.segment===8)throw Error('PiPER arm mismatch');
+          hand.segment++;
+        }
         yield {kind,value:(offset?t('Right','右臂'):t('Left','左臂'))+' · '+duration+' + '+hold};
       }else if(kind==='act'){
         if(reactive&&scene.tick>=1600){
@@ -96,7 +113,7 @@ export async function start(options,signal,t){
   function detail(){
     const pixels=fresh?image:null;
     fresh=false;
-    return {piper:{pixels,rgbAt,observation,reading,detector,stage,visits,
+    return {piper:{hand:hand&&{...hand},pixels,rgbAt,observation,reading,detector,stage,visits,
       task,pressure:scene.pressure,frames:scene.times.length,tick:scene.tick,
       triggers:scene.triggers.slice(),cycles:scene.cycles.map(row=>row.slice()),
       holds:scene.holds.slice(),error:scene.error,pass:scene.ok}};
@@ -115,5 +132,9 @@ export async function start(options,signal,t){
       [t('Min lift','较低峰值'),mm(Math.min(...scene.max))+' mm'],final||observed];
   }
   return {sim,scene,code,tick,reset,readout,detail,
-    dispose(){eye.dispose();code.dispose()},get image(){return image}};
+    async setLayout(key){
+      if(!lookup||scene.ok===null)throw Error('Finish the current arrangement first');
+      layout=await lookup(key);seed=key;reset();
+    },
+    dispose(){eye?.dispose();code.dispose()},get image(){return image}};
 }
