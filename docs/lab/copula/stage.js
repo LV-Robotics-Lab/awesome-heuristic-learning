@@ -36,7 +36,7 @@ export function copulaStage(view,initial){
   });
   // The arrow follows the evaluator event. It never enters the policy observation.
   let impulse;
-  if(cell.task==='disturb'){
+  if(cell.task==='disturb'||cell.intervention){
     impulse=new T.ArrowHelper(new T.Vector3(0,1,0),new T.Vector3(),.1,0xff692e);
     impulse.visible=false;
     for(const mesh of impulse.children){
@@ -57,13 +57,16 @@ export function copulaStage(view,initial){
       nodes[i].matrixWorldNeedsUpdate=true;
     }
     if(impulse){
-      const event=frame.impulse;
+      const change=frame.pz3?.shift;
+      const event=change&&cell.task!=='cube'&&frame.pz3.segment<=2?
+        {origin:change.before,age:0,vector:[.05,0],displacement:true}:frame.impulse;
       impulse.visible=!!event;
       if(event){
         const {origin:[x,y,z],vector:[fx,fy],age}=event;
-        impulse.position.set(x,y,z+.033);
+        impulse.position.set(x,y,z+(event.displacement?.014:.033));
         impulse.setDirection(new T.Vector3(fx,fy,0).normalize());
-        impulse.setLength(.32*Math.hypot(fx,fy),.022,.016);
+        if(event.displacement)impulse.setLength(change.delta*.001,.006,.005);
+        else impulse.setLength(.32*Math.hypot(fx,fy),.022,.016);
         for(const obj of impulse.children)obj.material.opacity=Math.min(1,(180-age)/125);
       }
     }
@@ -133,7 +136,7 @@ export function copulaStage(view,initial){
       obj.material?.map?.dispose();obj.material?.dispose();
     });
   }
-  const ready=import('./appearance.js?v=solve1').then(async ({appearance})=>{
+  const ready=import('./appearance.js?v=pz3').then(async ({appearance})=>{
     if(dead)return;
     decorate=await appearance(cell,nodes);
     if(dead){dispose();return}

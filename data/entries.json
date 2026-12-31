@@ -3525,38 +3525,43 @@
     "id": "jepa4plus1",
     "category": "control",
     "name": [
-      "Solved-JEPA 4+1 · Controller revisions",
-      "Solved-JEPA 4+1 · 控制器迭代"
+      "Solved-JEPA 4+1 · Look again",
+      "Solved-JEPA 4+1 · 重看一次"
     ],
     "author": "PzMNo1",
     "year": 2026,
     "summary": [
-      "Both programs turn the cube. On cube #57, only the revision clears the 540-step grip requirement, with 700 steps of two-sided contact.",
-      "两版都能转面。在第 57 局魔方上，新版双爪同时受力累计 700 步，超过 540 步的通过门槛。"
+      "The earbud slips 16 mm as the arm approaches. A fresh overhead image lets the gripper adjust its aim. Try the same shift with only the first frame.",
+      "机械臂伸向耳机时，耳机被挪了 16 毫米。看程序如何从新一帧俯视图修正抓点，再让它只看首帧试一次。"
     ],
     "detail": [
-      "On the first test set, the original program passed 499 of 500 trials. The revised program passed 500 of 500 on a fresh set. Try both on cube #57 from the first set and count the steps with both grippers under load.",
-      "初版通过 499/500 次，新版在另一组开局通过 500/500 次。让两版分别运行第一组的第 57 个魔方开局，观察初版失败的接触判据。"
+      "The RGB program measures object poses every 650 ms. On three fixed disturbances the arm recovers the earbud, inserts the markers and turns the cube with both grippers under load. With only the first image it fails all three checks. Switch to the state program to spell BANANA or see the arms replace a displaced letter.",
+      "视觉程序每 650 毫秒估计一次物体位姿。三次指定扰动下，它能把耳机放回盒子、将两支笔插入杯中、让双爪同时施力转动魔方。只看首帧时三项都没通过。切到状态版，还能看它拼出 BANANA，或把被推走的字母重新放好。"
     ],
     "note": [
-      "Both programs read simulator state and use numerical inverse kinematics in Copula Lab’s scenes. The cube starts in the same pose for the comparison. Each program sets its own initial wrist angles. Both exceed the 5 KB challenge budget.",
-      "两版在 Copula Lab 的场景中读取仿真状态并用数值逆运动学求解。对照时魔方初始位姿相同，手腕初始角度由各自程序设定。两版均超过挑战的 5 KB 限制。"
+      "The camera hides both arms. The program also gets joint positions, the task, the word and mount geometry. The state version reads simulated poses directly. Both run in reconstructed MuJoCo scenes. The menu keeps v1 and v2 for the original cube comparison.",
+      "相机画面中隐藏双臂。程序还知道关节位置、任务、目标单词和安装几何。状态版直接读取仿真位姿。两版都在重建的 MuJoCo 环境中运行。菜单保留了 v1 和 v2，用于对照早期的魔方测试。"
     ],
     "links": {
       "Code": "https://github.com/PzMNo1/solved-jepa-4plus1-hl",
+      "RGB": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/36d5a14f5e2b179c3fca016814e3d980f3f99f90/aoi/__init__.py",
+      "Arm control": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/36d5a14f5e2b179c3fca016814e3d980f3f99f90/v3/sim/policy_aoi.py",
+      "State": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/36d5a14f5e2b179c3fca016814e3d980f3f99f90/v3/sim/policy.py",
+      "Disturbances": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/36d5a14f5e2b179c3fca016814e3d980f3f99f90/aoi/disturbance.py",
+      "X": "https://x.com/VanLaw1661942/status/2138310498491969896",
       "First policy": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/004333a71b88c6891b05b093addd19d3206a730b/sim/policy.py",
       "Revised policy": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/5a00756bd0161f524bd21f2a29b2ae99c5649360/sim/policy.py",
       "Report": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/5a00756bd0161f524bd21f2a29b2ae99c5649360/RESULTS.md",
       "Holdout": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/5a00756bd0161f524bd21f2a29b2ae99c5649360/results/holdout_v2/summary.json"
     },
-    "size": "23,423 B · v2",
+    "size": "4,391 B RGB · 1,449 B state",
     "scope": {
       "kind": "named",
       "why": [
         "The repository explicitly describes an automated-agent heuristic learning attempt and records policy fixes.",
         "仓库明确称为自动智能体启发式学习尝试，记录策略修复。"
       ],
-      "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/5a00756bd0161f524bd21f2a29b2ae99c5649360/RESULTS.md"
+      "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/36d5a14f5e2b179c3fca016814e3d980f3f99f90/README.md"
     },
     "topic": "solved-jepa"
   },
@@ -3941,6 +3946,43 @@
       ],
       "source": "https://um-arm-lab.github.io/wisp/"
     }
+  },
+  {
+    "id": "wsp-study",
+    "category": "weights",
+    "name": [
+      "A Systematic Study into Weight-Space Programming",
+      "权重空间编程的系统性研究"
+    ],
+    "author": "Jiawen Dai, Yue Song",
+    "year": 2026,
+    "summary": [
+      "Can a language model recover shuffled class names from network weights? With Python, Astra recovered all ten for both a CNN and a vision transformer. Without tools it recovered four and two.",
+      "把网络最后一层的类别顺序打乱，语言模型能从权重还原标签吗？用 Python 辅助，Astra 在 CNN 和视觉 Transformer 上都找回了全部 10 类。禁用工具时分别找回 4 类、2 类。"
+    ],
+    "links": {
+      "Project": "https://jiawen-dai.github.io/Systematic-Study-WSP-Page/",
+      "Paper": "https://arxiv.org/abs/2612.48142",
+      "Results": "https://arxiv.org/pdf/2612.48142#page=3",
+      "Code status": "https://github.com/Jiawen-Dai/Weight-Space-Study",
+      "X": "https://x.com/YueSong48287250/status/2138535977044099272"
+    },
+    "detail": [
+      "In the reading test Astra saw a trained model, its architecture and the ten possible names. It could neither see an image nor run a forward pass. A separate experiment tested new weights on 10,000 CIFAR-10 images. The CNN scored 30.96% with examples and feedback, 66.62% when fitting and calibration were allowed, and 72.08% with backpropagation. The transformer scored 31.39%, 56.28% and 74.94%, respectively.",
+      "读取实验给出已训练的权重、网络结构和候选类名，不提供图像，也禁止前向传播。另一个实验测试新写出的权重。用 10,000 张 CIFAR-10 测试图，给样本和反馈时 CNN 正确率是 30.96%，允许拟合、校准时为 66.62%，反向传播基线为 72.08%。视觉 Transformer 的三项结果依次为 31.39%、56.28%、74.94%。"
+    ],
+    "scope": {
+      "kind": "wsp",
+      "source": "https://arxiv.org/abs/2612.48142",
+      "why": [
+        "For writing levels III to V, feedback accuracy selected one of ten submitted networks. The deployed classifier retains neural weights. The reading test used one submission without feedback.",
+        "写入实验的第 III 至 V 档用反馈集正确率从十份网络中选一份。分类器仍靠神经网络权重运行。读取实验则只提交一次，无反馈。"
+      ]
+    },
+    "note": [
+      "Tables 2, 3 and 5 report different tasks. Recovering ten names measures a permutation, while classification accuracy measures predictions on unseen images.",
+      "论文表 2、3、5 的任务有别。找回 10 个类名衡量顺序恢复，分类正确率衡量未见图像上的预测。"
+    ]
   },
   {
     "id": "rewrite",

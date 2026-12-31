@@ -33,7 +33,7 @@ window.labCases = {
   jepa1827:['PiPER','双臂操作','geraldpeng6 · RGB','1,827 B','physics'],
   jepa1593:['PiPER','PiPER','JEPA RGB','1,593 B','physics'],
   'jepa-jiufeng':['PiPER','PiPER','Trinkle · INTACT','3,767 B','physics'],
-  jepa4plus1:['PiPER','双臂操作','PzMNo1 · 4+1','23,423 B','physics'],
+  jepa4plus1:['PiPER','双臂操作','PzMNo1 · 4+1','4,391 B','physics'],
   giuliano:['Tabletop','桌面操作','Giuliano · RGB','4,057 B','physics'],
   'five4564':['PiPER','双臂操作','Five tasks','4,564 B','physics'],
   'camera4999':['PiPER','双臂操作','Camera-only Arms','4,999 B','physics'],

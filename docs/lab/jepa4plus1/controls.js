@@ -1,3 +1,4 @@
+import * as v3 from '../pz3/controls.js';
 import {menus} from '../jepa2265/controls.js';
 import {sourceTrace} from '../jepa2265/trace.js';
 import {verdict} from '../copula/notes.js';
@@ -14,6 +15,9 @@ const first=(task,draw)=>task==='cube'&&draw==='v1'?57:1;
 const bytes={v1:'20,956 B',v2:'23,423 B'};
 
 export function settings(params){
+  const rev=params.get('revision');
+  if(['first','aoi','state'].includes(rev)||(!rev&&!['task','draw','layout'].some(k=>params.has(k))))
+    return v3.settings(params);
   const task=Object.hasOwn(tasks,params.get('task'))?params.get('task'):'cube';
   const revision=params.get('revision')==='v1'?'v1':'v2';
   const draw=params.get('draw')==='v2'?'v2':'v1';
@@ -23,6 +27,7 @@ export function settings(params){
 }
 
 export function controls(ctx){
+  if(ctx.options.key)return v3.controls(ctx);
   const {panel,options,t,send,reload}=ctx,{task,revision,draw,layout}=options;
   const seed=manifest.seeds[task][draw][layout-1],q=s=>panel.querySelector(s);
   const push=task==='disturb',cube=task==='cube',buds=task==='pods',marker=task==='marker';
@@ -31,7 +36,8 @@ export function controls(ctx){
     const u=new URL(location.href),p=u.searchParams;
     for(const [k,v] of Object.entries({task,revision,layout,draw}))p.set(k,v);
     p.delete('line');
-    if(key==='layout'){
+    if(key==='revision'&&!versions.includes(value))v3.change(p,value,task);
+    else if(key==='layout'){
       const [set,n]=value.split('-');p.set('draw',set);p.set('layout',n);
     }else{
       p.set(key,value);
@@ -40,7 +46,7 @@ export function controls(ctx){
     history.replaceState(null,'',u);reload();
   });
   pick('task',t('Task','任务'),Object.entries(tasks).map(([key,label])=>[key,t(...label)]),task);
-  const version=pick('revision',t('Program','程序版本'),versions.map(v=>[v,t('Code ','程序 ')+v]),revision);
+  const version=pick('revision',t('Program','程序版本'),v3.versions(t),revision);
   version.title=t('Switch programs on the same object layout','固定物体开局，切换控制程序');
   const groupLabel=v=>t('Set ','组 ')+v.slice(1);
   const pool=pick('layout',t('Held-out set and start','留出组及开局'),[],'');

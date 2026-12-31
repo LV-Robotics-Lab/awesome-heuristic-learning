@@ -190,7 +190,7 @@ async function checkCheckpoint(lang,task,phase,at){
 }
 try{
   for(const lang of ['en','zh']){
-    await page.goto(base+'?lang='+lang+'#jepa4plus1',{waitUntil:'domcontentloaded'});
+    await page.goto(base+'?lang='+lang+'&revision=v2#jepa4plus1',{waitUntil:'domcontentloaded'});
     await ready();await observer();
     assert.equal(await node('.table-layout').inputValue(),'v1-57');
     assert.equal(await node('.table-revision').inputValue(),'v2');

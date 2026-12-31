@@ -52,7 +52,7 @@ export class Trial {
   reset(){
     const {mj,model:m,data:d,scene,n,cube}=this;
     mj.mj_resetData(m,d);
-    const policy=this.agent=scene.agent?scene.agent(scene,this.ui.keys):new Policy(scene,this.ui.keys);
+    const policy=this.agent=scene.agent?scene.agent(scene,this.ui.keys,m,d):new Policy(scene,this.ui.keys);
     for(let i=0;i<2;i++)d.qpos.set([...policy.home[i],.035,-.035],8*i);
     mj.mj_forward(m,d);
     this.initial=this.positions().map(row=>row.slice());
@@ -73,7 +73,7 @@ export class Trial {
     const column=i=>a[b+i]*a[c+1]+a[b+3+i]*a[c+4]+a[b+6+i]*a[c+7];
     return atan2(column(2),column(1));
   }
-  maxError(){return max(...this.positions().map((p,i)=>dist(p,this.scene.goals[i])))}
+  maxError(goals=this.scene.goals){return max(...this.positions().map((p,i)=>dist(p,goals[i])))}
   fail(reason){
     this.result={...this.record,reason,seconds:round(this.data.time,3)};
     return this.result;
@@ -196,8 +196,12 @@ export class Trial {
   }
 
   judge(){
-    const {record:r,scene,data:d,model:m}=this;
-    const R=this.rotations(),p=this.positions(),error=this.maxError();
+    const {record:r,data:d,model:m}=this;
+    // v3 RGB evaluates the final pose against the inferred socket (agent.g).
+    // Keep the physical target available for a separate readout.
+    const scene=this.agent.scoringGoals?{...this.scene,goals:this.agent.scoringGoals}:this.scene;
+    const R=this.rotations(),p=this.positions(),error=this.maxError(scene.goals);
+    if(this.agent.scoringGoals&&this.bud)r.physical_error_mm=round(1000*this.maxError(),3);
     Object.assign(r,{seconds:round(d.time,3),max_error_mm:round(error*1000,3),
       clearance_mm:round(1000*this.clearance,2),drift_mm:round(1000*this.slip,6)});
     if(this.cube){
@@ -242,6 +246,7 @@ export class Trial {
     if(this.result)return true;
     const {mj,data:d,model:m,agent,ui}=this,L=ui.keys;
     const p=this.positions(),M=this.rotations();
+    if(agent.capture)yield* agent.capture(d,this.step);
     if(this.perturb){
       const event=invoke('disturb',()=>this.disturb(p));
       // Keep checks and force changes on the evaluator line. Do not attach
@@ -251,7 +256,7 @@ export class Trial {
         (target?target+' · '+(this.step-this.kickTime+1)+' / 55':'0 N')};
     }
     if(!this.result){
-      const ctrl=yield* nested('Policy.step',agent.step(d.qpos,d.qvel,p,M));
+      const ctrl=yield* nested(agent.entry||'Policy.step',agent.step(d.qpos,d.qvel,p,M));
       invoke('ctrl.set',()=>d.ctrl.set(ctrl));
       if(!finite(d.ctrl))this.fail('non-finite command');
       yield {line:L.write,value:'L '+d.ctrl[6].toFixed(4)+' · R '+d.ctrl[13].toFixed(4)+' m'};

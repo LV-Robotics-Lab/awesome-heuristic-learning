@@ -9,7 +9,7 @@ import {fetchStage} from './fetch/studio.js';
 import {handTargets} from './dex-keypoints/markers.js';
 import {letterTargets} from './kori/targets.js';
 import {contactStage} from './code2jepa/stage.js';
-import {copulaStage} from './copula/stage.js?v=solve1';
+import {copulaStage} from './copula/stage.js?v=pz3';
 import {paintCyber,cyberLighting,cyberTouch} from './cyberdex/paint.js';
 import {paintPair,illuminate as orbitLighting} from './baoding/paint.js';
 import {paintWuji,wujiLighting} from './wuji/paint.js';

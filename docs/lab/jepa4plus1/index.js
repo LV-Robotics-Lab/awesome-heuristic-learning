@@ -153,6 +153,10 @@ export function simulation(mj,t,scene,policy,arms){
   return runner;
 }
 export async function load({mj,zh=false,signal,options={}}){
+  if(options.key){
+    const v3=await import('../pz3/index.js');
+    return v3.load({mj,zh,signal,options});
+  }
   const [policy,scene,arms]=await Promise.all([controller(options.revision,signal),workcell(options,signal),piper(signal)]);
   signal?.throwIfAborted();
   const runner=simulation(mj,(en,cn)=>zh?cn:en,scene,policy,arms),release=runner.destroy;

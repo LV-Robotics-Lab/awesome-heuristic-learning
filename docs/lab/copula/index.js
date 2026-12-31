@@ -1,7 +1,7 @@
 // INTACT-Zero-HL. Each policy line and score comes from the current trial.
 // The six-face experiment has its own controller and evaluator.
 import {piper,source,workcell} from './starts.js?v=push1';
-import {Trial} from './trial.js?v=push1';
+import {Trial} from './trial.js?v=pz3';
 import {describe} from './notes.js?v=push1';
 const degrees=a=>a*180/Math.PI;
 const mm=x=>(x*1000).toFixed(2)+' mm';
@@ -74,7 +74,7 @@ export function createTask(mj,t,scene,original,arms,ui){
     const aligned=trial.rotations().filter((R,i)=>R[0]>=.998&&R[8]>=.998&&
       Math.hypot(...goals[i].slice(0,3).map((x,j)=>x-data.xpos[3*(19+i)+j]))<=.006).length;
     const extra=trial.perturb?[t('Push','推移'),trial.record.push_mm==null?'—':trial.record.push_mm.toFixed(1)+' mm']:error;
-    return [[t('Placed','归位'),aligned+' / 4'],extra,check];
+    return [[t('Placed','归位'),aligned+' / '+goals.length],extra,check];
   }
   function detail(){
     const {agent,step,mask,stable,result}=trial;
@@ -86,8 +86,8 @@ export function createTask(mj,t,scene,original,arms,ui){
       picked:trial.contacts.slice(),pushStep:trial.kickTime,recovered:trial.recovered};
   }
   return {model,data,dt:.002,guide:ui.guide,lines:ui.lines,...original,camera:camera(task),
-    language:'Python',visual:{shapes:[],meshes:{},copula:{arms,task,goals,bases,seed,revision,shifts,split,hinged:scene.hinged,bodies:model.nbody}},
-    tick:()=>trial.tick(),reset:()=>trial.reset(),readout,detail,compare,
+    language:'Python',visual:{shapes:[],meshes:{},copula:{arms,task,goals,bases,seed,revision,shifts,split,letters:scene.letters,hinged:scene.hinged,bodies:model.nbody}},
+    tick:()=>trial.tick(),reset:()=>trial.reset(),readout,detail,compare,verdict:()=>trial.result,
     checkpoint:trial.perturb?()=>trial.kickTime!=null:undefined,
     destroy(){comparison?.destroy();trial.destroy()}};
 }

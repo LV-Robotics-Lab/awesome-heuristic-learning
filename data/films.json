@@ -3058,5 +3058,25 @@
       ],
       "source": "https://x.com/york1to/status/2138310778579198407"
     }
+  ],
+  "jepa4plus1": [
+    {
+      "label": [
+        "Five tasks with overhead RGB · seed 70",
+        "俯视 RGB 的五项任务 · 种子 70"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/PzMNo1/solved-jepa-4plus1-hl/36d5a14f5e2b179c3fca016814e3d980f3f99f90/videos/aoi_4391B_seed70.mp4",
+      "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/36d5a14f5e2b179c3fca016814e3d980f3f99f90/videos/aoi_4391B_seed70.mp4"
+    },
+    {
+      "label": [
+        "Five tasks with object poses · seed 21000",
+        "物体位姿输入的五项任务 · 种子 21000"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/PzMNo1/solved-jepa-4plus1-hl/36d5a14f5e2b179c3fca016814e3d980f3f99f90/videos/state_1449B_seed21000.mp4",
+      "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/36d5a14f5e2b179c3fca016814e3d980f3f99f90/videos/state_1449B_seed21000.mp4"
+    }
   ]
 }

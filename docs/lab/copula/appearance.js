@@ -76,7 +76,25 @@ function arrange(parent,nodes,goals){
   }
 }
 
-export async function appearance({arms,bases,task,goals,hinged},nodes){
+function arrangeStrokes(parent,nodes,goals,parts){
+  parts.forEach(({color,bars},i)=>{
+    for(const {size,pos,yaw} of bars)
+      box(nodes[i+19],color,size,pos,.00045).rotation.z=yaw;
+    const guide=paint(384,384,(ctx,w,h)=>{
+      ctx.translate(w/2,h/2);ctx.scale(4000,-4000);
+      ctx.fillStyle=color+'36';ctx.strokeStyle=color+'b4';ctx.lineWidth=.00052;
+      for(const {size:[l,b],pos:[x,y],yaw} of bars){
+        ctx.save();ctx.translate(x,y);ctx.rotate(yaw);
+        ctx.fillRect(-l/2,-b/2,l,b);ctx.strokeRect(-l/2,-b/2,l,b);
+        ctx.restore();
+      }
+    });
+    const [x,y]=goals[i];
+    decal(parent,.096,.096,guide,x,y,.00018);
+  });
+}
+
+export async function appearance({arms,bases,task,goals,hinged,letters:parts},nodes){
   const parent=nodes[0];
   const bud=task==='pods',blocks=task==='jepa'||task==='disturb';
   worktable(parent,{bases,task});
@@ -86,7 +104,8 @@ export async function appearance({arms,bases,task,goals,hinged},nodes){
     const {puzzle}=await import('./six-face.js');
     return puzzle(a);
   }
-  if(blocks)arrange(parent,nodes,goals);
+  if(blocks&&parts)arrangeStrokes(parent,nodes,goals,parts);
+  else if(blocks)arrange(parent,nodes,goals);
   else if(task==='marker'){
     marker(a,'#193d9a');marker(b,'#cd221e');cup(nodes[21]);
   }else if(bud){

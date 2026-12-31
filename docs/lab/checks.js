@@ -118,6 +118,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The arms see overhead RGB in controlled lighting. Chrome matched 16,008 of 16,222 published images exactly. Only 219 robot command sequences matched byte for byte.',
       '仿真双臂只读取固定光照下的俯视 RGB。浏览器有 16,008 / 16,222 帧图像与作者逐字节相同。整局机器人指令逐字节相同的有 219 局。'),
     'giuliano/README.md','giuliano/holdout.csv');
+  if(id==='jepa4plus1'&&['state','first','aoi'].includes(revision))return row('PzMNo1 · 4,391 B RGB · 1,449 B '+t('state','状态')+' · MuJoCo 4.2.0',
+    t('Chrome and native Python matched all 851 published outcomes. The state policy passed 720 starts. The vision policy passed 125 starts and three fixed disturbances. Reading only the first frame failed all three disturbances.',
+      'Chrome 和原生 Python 的 851 个判定均与作者一致。状态版通过 720 局。视觉版通过 125 局和 3 个指定扰动。只看首帧时，3 个扰动均失败。'),
+    t('On cube 73 both runs turn the face 90.527° in Chrome. The fingers on both sides carry load for 650 steps with rescans and zero without. The minimum is 540. The overhead view hides the arms. These three tests share one seed.',
+      '浏览器里，魔方第 73 局两次都转了 90.527°。重看时双爪同时受力 650 步，只看首帧为 0 步，门槛是 540 步。俯视相机隐藏了双臂。三次扰动均用同一个种子。'),
+    'pz3/README.md','pz3/results.csv');
   if(id==='jepa4plus1')return row('PzMNo1 · 23,423 B · MuJoCo 4.2.0',
     t('The two published tests used different starting positions. Chrome and native Python matched all 1,000 published verdicts and stopping times. Version 1 passed 499/500 and version 2 passed 500/500.',
       '两版公开测试使用不同起点。Chrome 和原生 Python 的 1,000 组判定和终止时刻均与作者一致。第一版通过 499/500，第二版通过 500/500。'),
