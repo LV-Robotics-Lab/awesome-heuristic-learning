@@ -1,0 +1,12 @@
+# Runtime slice used by the native camera and controller tests under CPython 3.10.
+# Install gym-pusht==0.1.5 separately with --no-deps. This headless run only
+# imports opencv-python-headless and does not use optional landmark extraction.
+gymnasium==0.29.1
+pymunk==6.11.1
+pygame==2.6.1
+numpy==2.2.6
+scipy==1.15.3
+shapely==2.1.2
+opencv-python-headless==4.11.0.86
+imageio==2.38.0
+pillow==12.3.0

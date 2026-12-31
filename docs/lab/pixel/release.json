@@ -1,0 +1,66 @@
+{
+  "commit": "5ff98aa107f3326cef1c5fc96ab97d45a1784c9f",
+  "repo": "Jianghanxiao/PixelCodePolicy",
+  "files": {
+    "PixelCodePolicy-LICENSE.txt": {
+      "path": "LICENSE",
+      "sha256": "84d313d629ab26a265c1b4a50187b8fbde3029eae7012ccdca157e4e1e37446c"
+    },
+    "runtime/pcp_runtime.py.txt": {
+      "path": "claude_exploration_setup/common/pcp_runtime.py",
+      "sha256": "f780824a3383d0fd5f091bac607730c7eb3946c27a665c38c9473fcbc838f7cb"
+    },
+    "runtime/pixel_policy/__init__.py.txt": {
+      "path": "claude_exploration_setup/common/pixel_policy/__init__.py",
+      "sha256": "3f2452b640196405070078f65a9aefd1c56bf68244285406597ac68c32ac85f0"
+    },
+    "runtime/pixel_policy/interface.py.txt": {
+      "path": "claude_exploration_setup/common/pixel_policy/interface.py",
+      "sha256": "a331ccb564900ed54556f3d17452010bc36d22454eed4e3176616420c87bcd3b"
+    },
+    "runtime/pixel_policy/observation.py.txt": {
+      "path": "claude_exploration_setup/common/pixel_policy/observation.py",
+      "sha256": "6d8f1309252ef3f1f9d3dcb63656a57bdcae614c557934fbb431d0179e27918f"
+    },
+    "eval_pusht.py.txt": {
+      "path": "claude_exploration_setup/push_t/eval_pusht.py",
+      "sha256": "c2985c451036fdd53b67e533d4fa567254891a07e22d3dda84369127ad9dadfc"
+    },
+    "task_config.json": {
+      "path": "claude_exploration_setup/push_t/task_config.json",
+      "sha256": "9f38d6946d5a00b133ec3893ad8edb2a58393dba8d8ba24c27929379b64cd7bf"
+    },
+    "policy/background.npz": {
+      "path": "sim_tasks/push_t/policy/background.npz",
+      "sha256": "0c8ca2d51d5d56886f6a0bb0ef9666de9af0ebd7876e2df4946f03ec20a88864"
+    },
+    "policy/manifest.json": {
+      "path": "sim_tasks/push_t/policy/manifest.json",
+      "sha256": "614255e819879239745e73d0a97e047467e87cbc430e206a8380a4733e442785"
+    },
+    "policy/params.json": {
+      "path": "sim_tasks/push_t/policy/params.json",
+      "sha256": "869dff5b1eae09e1d71b5c4d5c483dbd30145927d8c871d6c3831d71aaf65c5a"
+    },
+    "policy/policy.py.txt": {
+      "path": "sim_tasks/push_t/policy/policy.py",
+      "sha256": "21270e8481499314a6abd2c0ad534aa8b72346c3cad9117178c9805abfac0762"
+    },
+    "policy/task_graph.json": {
+      "path": "sim_tasks/push_t/policy/task_graph.json",
+      "sha256": "cddab8e43c4435361f45d0f4f24e26a408aecbd01d66f48d8d1f600c111f13aa"
+    },
+    "policy/te_model.py.txt": {
+      "path": "sim_tasks/push_t/policy/te_model.py",
+      "sha256": "0be0d0967067426729ce21235556c767554ff6d2ea3c92c2e538ee0a4121fc71"
+    },
+    "policy/te_planner.py.txt": {
+      "path": "sim_tasks/push_t/policy/te_planner.py",
+      "sha256": "2f48d4c6f0c0a6bc97c88fcc1bd8a381a170968171e725340f2e2fa8c326a1d0"
+    },
+    "policy/te_vision.py.txt": {
+      "path": "sim_tasks/push_t/policy/te_vision.py",
+      "sha256": "6ad2b15a62f15718419d955a7aaf95433f9ee9c93cd79649821ce08963a4e0b1"
+    }
+  }
+}
