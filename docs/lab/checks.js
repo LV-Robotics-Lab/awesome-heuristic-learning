@@ -510,6 +510,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('All reported numbers matched in 1,963 trials. The largest differences were 0.03107 mm and 0.07206°. Individual contact paths can differ.',
       '1,963 次实验的全部报告值完全一致。位置最大偏差 0.03107 毫米，角度最大偏差 0.07206°。接触过程可能有差别。'),
     'fivedemos/README.md','fivedemos/episodes.csv');
+  if(id==='emnist')return row(t('EMNIST Letters · 650 bytes','EMNIST 字母 · 650 字节'),
+    t('Desktop NumPy and Chrome returned the same winning rows and letters for all 20,800 images. They got 18,692 right with the images upright and 2,787 in file orientation.',
+      '本机 NumPy 和 Chrome 对全部 20,800 张图逐张给出了相同的获胜行和字母。转正后答对 18,692 张，按文件方向直接输入则为 2,787 张。'),
+    t('Pyodide normally uses 32-bit integer powers here and gets 441 right. We widened just the exponents to 64 bits to reproduce the original run. The author published the weights without explaining the search.',
+      'Pyodide 默认用 32 位整数幂，只答对 441 张。我们仅将指数向量改为 64 位整数，重现原结果。作者公开了权重，尚未说明怎样搜索得到它们。'),
+    'emnist/README.md','emnist/browser.json',t('Results and digests','结果与摘要'));
   if(id==='ftlc')return row(t('catethos · two C classifiers','catethos · 两个 C 分类器'),
     t('On 10,000 MNIST test images, native C, the original browser modules and the author’s predictions agreed image by image. The single view got 9,912 right. The four-view version got 9,641.',
       'MNIST 公开测试集 10,000 张，原生 C、原版浏览器模块与作者预测逐图一致。单视角答对 9,912 张，四视角答对 9,641 张。'),

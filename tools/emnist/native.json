@@ -1,0 +1,35 @@
+{
+  "python": "3.12.15",
+  "numpy": "2.2.6",
+  "bytes": 650,
+  "sha256": "f824d2b045a6ee755ea01eaf30ed6d616184b90b9610d5b25b676303988eccaf",
+  "upright": {
+    "images": 20800,
+    "correct": 18692,
+    "prediction_sha256": "35a1fad1279051295eb035c5431037f2a5be60b8b8581eb7a06fff9bd1610f06",
+    "winners_sha256": "cc7a46a668b51e241a42c407baea55bb2e3068fcb529b3965b9628b0e7d42535",
+    "stopsPerTrace": 24,
+    "stopsEachImplementation": 499200,
+    "finiteScores": 852800,
+    "maxScoreDifferenceDividedByMaxMagnitude": 1.0781697772035482e-15,
+    "winningRows": 41,
+    "exactAgreements": 20800
+  },
+  "stored": {
+    "images": 20800,
+    "correct": 2787,
+    "prediction_sha256": "be48b7d42f6347596c83f8333acd276a5418e3148f40cc62e73fa933c1cc7ad8",
+    "winners_sha256": "be63ce223d05390060a36fe99a016c84ce6f93be31f479a1d425108ea1a68bfa",
+    "stopsPerTrace": 24,
+    "stopsEachImplementation": 499200,
+    "finiteScores": 852800,
+    "maxScoreDifferenceDividedByMaxMagnitude": 1.0242229305232254e-15,
+    "winningRows": 40,
+    "exactAgreements": 20800
+  },
+  "warnings": [
+    "divide by zero encountered in matmul",
+    "invalid value encountered in matmul",
+    "overflow encountered in matmul"
+  ]
+}

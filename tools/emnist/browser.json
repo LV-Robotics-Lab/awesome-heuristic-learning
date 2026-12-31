@@ -1,0 +1,25 @@
+{
+  "python": "3.14.2",
+  "numpy": "2.4.6",
+  "upright": {
+    "images": 20800,
+    "correct": 18692,
+    "defaultInteger": "int32",
+    "defaultCorrect": 441,
+    "defaultSha": "67ec35c149d05dbe1744f3f729a9f8cbf7b1236d23bd3c4e85ea0b20ba1de07d",
+    "stops": 499200,
+    "prediction_sha256": "35a1fad1279051295eb035c5431037f2a5be60b8b8581eb7a06fff9bd1610f06",
+    "winners_sha256": "cc7a46a668b51e241a42c407baea55bb2e3068fcb529b3965b9628b0e7d42535"
+  },
+  "stored": {
+    "images": 20800,
+    "correct": 2787,
+    "defaultInteger": "int32",
+    "defaultCorrect": 418,
+    "defaultSha": "91c1e9a9ba35c29b7b68e86d8d912a1aa30dfd72bed54219a1299d21c1994b5f",
+    "stops": 499200,
+    "prediction_sha256": "be48b7d42f6347596c83f8333acd276a5418e3148f40cc62e73fa933c1cc7ad8",
+    "winners_sha256": "be63ce223d05390060a36fe99a016c84ce6f93be31f479a1d425108ea1a68bfa"
+  },
+  "chromium": "159.0.8154.113"
+}

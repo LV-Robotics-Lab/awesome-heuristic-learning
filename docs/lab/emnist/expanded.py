@@ -1,0 +1,21 @@
+from numpy import *
+i = c_[-14:14]
+m = lambda u: sum(u * X) / sum(X)
+xy = m(i * i.T)
+yy = m(i * i)
+k = xy / yy
+t = arange(4).reshape(4, 1, 1)
+b = lambda u: exp(-1.5 * (u / 5 - m(u) / 6 + 1.5 - t) ** 2)
+y, x = gradient(X)
+z = y + x * (k - 1j)
+codes = list(map(ord, key))
+powers = codes ** c_[12:20]
+W = powers.T.reshape(41, 64)
+directions = (-z * z * 1j**t).real.clip(0) ** .6
+rows = b(i)
+columns = b(i.T - k * i)
+grid = einsum('cij,aij,bij', directions, rows, columns)
+f = grid ** .7
+scores = W @ f.flat
+winner = argmax(scores)
+p = (winner * 16 + 3) % 73 % 26

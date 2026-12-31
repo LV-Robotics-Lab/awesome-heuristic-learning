@@ -30,7 +30,7 @@ import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js'
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=step6';
-import {attachChecks} from './checks.js?v=step8';
+import {attachChecks} from './checks.js?v=letters1';
 import {g1Family} from './g1flip/controls.js?v=step6';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -137,7 +137,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','kori-load','wuji','dexcuber','dex-keypoints','kws','wake-score','ftlc','ink396','nlp-rules','lambda-star','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','kori-load','wuji','dexcuber','dex-keypoints','kws','wake-score','ftlc','emnist','ink396','nlp-rules','lambda-star','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
@@ -163,6 +163,7 @@ function digitPicker(id){
   select.ariaLabel=tr('Handwriting experiment','手写实验');
   select.add(new Option(tr('Recognize','识别'),'mnist'));
   select.add(new Option('FTLC','ftlc'));
+  select.add(new Option('EMNIST','emnist'));
   select.add(new Option(tr('Generate','生成'),'ink396'));
   select.value=id;
   select.onchange=()=>{location.hash=select.value};
@@ -338,6 +339,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='go-check')for(const k of ['rival','game'])url.searchParams.delete(k);
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
     url.searchParams.delete('frame');
+    if(active==='emnist')for(const key of ['letterIndex','letterAxes'])url.searchParams.delete(key);
     if(active==='ftlc')for(const key of ['ftlc','ftIndex','ftTurn','ftPivot'])url.searchParams.delete(key);
     if(active==='mnist')url.searchParams.delete('model');
     if(active==='ink396')for(const p of ['digit','draw','ink'])url.searchParams.delete(p);
@@ -364,9 +366,9 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'?'g1walk':['ink396','ftlc'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','word-switch','g1-snowboard'].includes(id)){
+  if(['sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','word-switch','g1-snowboard'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
