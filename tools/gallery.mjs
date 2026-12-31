@@ -10,7 +10,7 @@ const choices=[
   ['#lambda-star','935'],['#penlogic','698'],['?pushPolicy=2032#pixel','621'],
   ['?task=disturb&revision=richard&push=2&layout=20007#jepa-copula','340,196'],['?voFrame=442#swiftvo','16,801'],['#sketch-4kb','309,936'],['#emnist','18,692'],['#ftlc','9,912'],['#evolved-nir','1,422'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
   ['?condition=push&trial=44#codetrack','260,470'],['?elf=ccw#elf3','19.986'],
-  ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#g1-snowboard','5,166'],['#g1-996','93/96'],['#g1flip','2,016'],['#zero-nn-g1','355'],['#agendex','962'],['?graspScene=belt#agendex','219'],['?graspScene=bowl&seed=20001#agendex','219'],['#fivedemos','3,072'],
+  ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#g1-snowboard','5,166'],['#boneseed','8,700'],['#g1-996','93/96'],['#g1flip','2,016'],['#zero-nn-g1','355'],['#agendex','962'],['?graspScene=belt#agendex','219'],['?graspScene=bowl&seed=20001#agendex','219'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['?task=shuffle&layout=27#jepa-copula','54'],
   ['?task=disturb&push=2&layout=20000#jepa-copula','400'],['#jepa4plus1','23,423'],['#giuliano','4,057'],['#jepa1827','7,500'],
   ['#jepa-jiufeng','0.70'],['?task=tracking&revision=scheduled&layout=40100#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],

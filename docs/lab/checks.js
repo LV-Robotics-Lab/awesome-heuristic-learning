@@ -64,6 +64,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='boneseed')return row(t('G1 · 6 seconds of motion tracking','G1 · 6 秒参考动作跟踪'),
+    t('Chrome completed 300 control ticks and 1,200 MuJoCo steps. All 228,900 inputs and 8,700 motor targets matched native Python and C to within 10⁻⁹. Joint RMS error against the reference was 0.01689 rad. The largest pelvis height error was 50.50 mm.',
+      'Chrome 完成了 300 次控制和 1,200 个 MuJoCo 物理步。全部 228,900 个输入与 8,700 个电机目标同原生 Python 和 C 的最大差小于 10⁻⁹。对参考动作的关节角均方根误差为 0.01689 弧度，骨盆最大高度差为 50.50 毫米。'),
+    t('The original C policy and MuJoCo 3.5.0 run in WebAssembly. We ported the Python wrapper to JavaScript and traced selected C statements. This example uses generated targets. The 95.75% completion rate is the author’s result on a separate motion set available during tuning.',
+      '原始 C 策略和 MuJoCo 3.5.0 编译为 WebAssembly，外层 Python 输入处理由 JavaScript 对应实现。页面记录选定 C 语句的真实执行过程。此处的目标动作由程序生成。95.75% 是作者在另一套调参期间也可使用的动作集上报告的完成率。'),
+    'boneseed/README.md','boneseed/report.json');
   if(id==='g1-snowboard')return row(t('G1 snowboard · MuJoCo 3.15.0','G1 单板滑雪 · MuJoCo 3.15.0'),
     t('All 14 nominal settings passed on native Python and the web engine. At 38° the fixed double frontflip crashes. Supplying the true slope to the linear interpolator before launch changes the landing and passes.',
       '原生 Python 与网页求解器都通过 14 项标准配置。坡度调至 38° 时，固定参数的双前翻摔倒。起跑前给定真实坡度，线性插值版改变落地姿态并通过。'),

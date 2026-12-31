@@ -384,6 +384,73 @@
     }
   },
   {
+    "id": "boneseed",
+    "category": "control",
+    "name": [
+      "G1 whole-body motion tracking",
+      "G1 全身动作跟踪"
+    ],
+    "author": "Zichong Meng",
+    "year": 2026,
+    "summary": [
+      "Watch the G1 follow a boxing sequence. Every 20 ms it uses ten upcoming poses, joint feedback and the direction of gravity to set 29 motor targets.",
+      "G1 跟随一组拳击动作。每 20 毫秒读取十帧目标、关节反馈和重力方向，为 29 个电机计算新的位置指令。"
+    ],
+    "links": {
+      "Code": "https://github.com/cr8br0ze/heuristic-humanoid/tree/5f558cb045074cecb66fefb5e479f73d43122461/G1-Boneseed-tracker",
+      "Policy": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-Boneseed-tracker/g1.c",
+      "Demo": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-Boneseed-tracker/demo.py",
+      "X": "https://x.com/Cr8Br0ze_MZC/status/2138501569880752306"
+    },
+    "detail": [
+      "The browser runs the author’s six-second example with a C controller and MuJoCo. The author reports 124,013 completions over 129,514 BONES-SEED motions with a mean normalized reward of 0.861626. Those motions were available during development. You can also try a local G1 motion at 50 Hz.",
+      "浏览器运行作者的六秒示例，用 C 控制器驱动 MuJoCo。作者另报告 BONES-SEED 的 129,514 条动作中完成 124,013 条，平均归一化奖励为 0.861626。这套动作在开发期也可使用。你也可以载入自己的 50 Hz G1 动作。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/cr8br0ze/heuristic-humanoid/tree/5f558cb045074cecb66fefb5e479f73d43122461/G1-Boneseed-tracker",
+      "why": [
+        "The author credits a coding agent for the tracker and documents derivative-free parameter tuning. One balance rule combines 26 features with coefficients selected by CMA-ES.",
+        "作者说明跟踪器由编程智能体开发，参数经过无梯度调优。其中一条平衡规则组合 26 个特征，系数由 CMA-ES 选出。"
+      ]
+    },
+    "size": "193,356 B"
+  },
+  {
+    "id": "g1-dojo",
+    "category": "control",
+    "name": [
+      "One G1 policy for HumanoidDojo",
+      "一个程序控制 G1 完成多种操作"
+    ],
+    "author": "Zichong Meng",
+    "year": 2026,
+    "summary": [
+      "One Python program turns instructions, torso camera images, gravity and joint readings into 43 motor commands. It uses word rules and visual cues derived from demonstrations.",
+      "一份 Python 程序读取指令、躯干相机图像、重力方向与关节角，控制 43 个电机。词语规则和视觉线索来自示范数据。"
+    ],
+    "links": {
+      "Code": "https://github.com/cr8br0ze/heuristic-humanoid/tree/5f558cb045074cecb66fefb5e479f73d43122461/G1-HumanoidDojo",
+      "Policy": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-HumanoidDojo/policy.py",
+      "Data": "https://github.com/cr8br0ze/heuristic-humanoid/blob/5f558cb045074cecb66fefb5e479f73d43122461/G1-HumanoidDojo/NOTICE",
+      "X": "https://x.com/Cr8Br0ze_MZC/status/2138501572082475378",
+      "Results": "https://x.com/Cr8Br0ze_MZC/status/2138501574402158909"
+    },
+    "detail": [
+      "Meng reports 36.75% success across 40 HumanoidDojo tasks. The program estimates geometry from RGB and chooses foot placements and wrist targets. Reproducing the score requires the benchmark scenes, the camera renderer and its scorer.",
+      "作者报告 40 项 HumanoidDojo 任务的成功率为 36.75%。程序从 RGB 估计几何关系并计算落脚点与手腕目标。复测该成绩需要基准场景、相机渲染器和评分器。"
+    ],
+    "scope": {
+      "kind": "imitation",
+      "source": "https://github.com/cr8br0ze/heuristic-humanoid/tree/5f558cb045074cecb66fefb5e479f73d43122461/G1-HumanoidDojo",
+      "why": [
+        "Offline calibration combines demonstration statistics, weighted least squares and derivative-free tuning. At execution the program uses only permitted observations and its history.",
+        "离线标定结合了示范统计、加权最小二乘和无梯度调优，执行时只使用允许的观测与自身历史。"
+      ]
+    },
+    "size": "779,264 B"
+  },
+  {
     "id": "agendex",
     "category": "control",
     "name": [

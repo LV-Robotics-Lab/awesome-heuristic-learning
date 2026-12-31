@@ -47,12 +47,13 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
   const modeButtons=all('[data-version]'),toggle=$('.toggle'),step=$('.step'),reset=$('.reset');
   const speed=$('.speed select'),finish=$('.rv-end'),prev=$('.rv-prev'),seek=$('.rv-seek');
   const watcher=$('.watch output'),locationButton=$('.rv-location'),resize=$('.enlarge');
-  const worker=new Worker(new URL('./worker.js?v=catch1',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=bones1',import.meta.url),{type:'module'});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let session=0,config=null,info,events=[],cursor=-1,pend=false,hold=false,started=false,ready=false,failed=false;
   let mode='trace',intent='',timer=0,marks=[],rows=[],explain=[],catalog=[],rawLines=[],rawKey='',sources={};
-  const trace=tracePanel(scroll,t,(line,i)=>{inspect(i)},{signal,python:true,activeCall:true,
-    note:t('Each row is a real stop. Select it to revisit its input, code and output. × counts calls on one path between stops.',
+  let first=0,landmark=null;
+  const trace=tracePanel(scroll,t,(line,i)=>{inspect(first+i)},{signal,python:true,activeCall:true,
+    note:s.traceNote||t('Each row is a real stop. Select it to revisit its input, code and output. × counts calls on one path between stops.',
       '每行是实际暂停点。点选可以回看当时的输入、代码和输出。× 统计两次暂停之间同一路径的调用次数。')});
   const here=()=>events[cursor],done=()=>!!here()?.last,review=()=>cursor<events.length-1;
   const active=()=>!failed&&ready&&!!config&&!signal.aborted;
@@ -89,6 +90,10 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     edit(){clear();scene.paint(null,null);paint()},
     pause(){intent='';if(pend)hold=true;clearTimeout(timer);controls()},
     check(payload){if(ready)worker.postMessage({type:'check',seq:session,payload})},
+    findVisit(f){
+      for(let i=cursor;i>=first;i--)if(f(events[i])){inspect(i);return true}
+      return false;
+    },
     detail(key,n){showMode('raw');showRaw(key,n,true)},
     note(text){$('.blurb').textContent=text},
     fail:bad
@@ -128,7 +133,8 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
       const b=tag(row,'button','statement');b.type='button';
       tag(b,'b','',String(pos));
       const body=tag(b,'span','rv-statement');
-      tag(body,'small','',title);
+      const label=tag(body,'small','',title);
+      const readout=s.cycles?tag(label,'output'):null;
       const code=tag(body,'code');code.append(pretty(raw));code.title=raw;
       const section=tag(guide,'section','');explain[i]=section;
       tag(section,'h4','','L'+pos+' · '+title);
@@ -136,11 +142,11 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
       const link=tag(section,'a','','↗ '+path.split('/').at(-1)+' L'+pos);
       link.href=sources[path].link+'#L'+pos;link.target='_blank';link.rel='noopener noreferrer';
       b.onclick=()=>{
-        const idx=events.findLastIndex(e=>e.pos===pos);
-        if(idx>=0)inspect(idx);
+        if(s.cycles&&actions.findVisit(e=>e.pos===pos))return;
+        if(!s.cycles&&events.some(e=>e.pos===pos))inspect(events.findLastIndex(e=>e.pos===pos));
         else {actions.pause();showMode('raw');showRaw(path,pos,true)}
       };
-      marks.push({i,pos,title,row});
+      marks.push({i,pos,title,row,readout});
     }
     rawChoice.replaceChildren();
     for(const [k,d] of Object.entries(sources))rawChoice.add(new Option(d.title||k,k));
@@ -157,18 +163,24 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     const e=here(),i=e?e.pos-1:-1;
     if(config)scene.paint(e||null,config);
     const values=[],visited=[],ops=[];
-    for(let j=0;j<=cursor;j++){
+    // Limit continuous programs to the active control cycle. Events in earlier
+    // cycles remain accessible through the seek bar with their original state.
+    first=0;
+    if(s.cycles&&e){first=cursor;while(first>0&&events[first-1].cycle===e.cycle)first--}
+    const seq=e?(s.cycles?e.cycle:1):0;
+    for(let j=first;j<=cursor;j++){
       const a=events[j],line=a.pos-1;
-      values[line]=a.value;visited[line]=1;
+      values[line]=a.value;visited[line]=seq;
       ops.push({line,value:a.value,calls:a.calls,owner:a.owner});
     }
     const mark=marks.find(a=>a.i===i);
-    for(const {i:k,row} of marks){
+    for(const {i:k,row,readout} of marks){
+      if(readout)readout.textContent=values[k]||'';
       row.classList.toggle('on',k===i);explain[k].classList.toggle('rv-hot',k===i);
       const b=row.querySelector('button');
       b.title=values[k]||t('View this line in Original','查看这行原始代码');
     }
-    trace.paint({trace:{seq:e?1:0,label:'#'+(cursor+1),visited,ops,complete:done()},line:i,values},mode==='trace',rows);
+    trace.paint({trace:{seq,label:s.cycles?'#'+seq+' · '+ops.length:'#'+(cursor+1),visited,ops,complete:s.cycles?!!e?.cycleEnd:done()},line:i,values},mode==='trace',rows);
     $('.watch span').textContent=mark?mark.title:t('Output','输出');
     watcher.textContent=watcher.title=e?.value||'—';
     locationButton.textContent=mode==='raw'?t('Trace','执行'):e?'L'+e.pos:t('Source','源码');
@@ -203,21 +215,23 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     clearTimeout(timer);
     if(done()){intent='';controls();return}
     if(!intent||document.hidden)return;
-    const interval=(here()?.delay||s.delay||320)/Number(speed.value);
-    timer=setTimeout(advance,intent==='end'?0:interval);
+    const interval=(scene.delay?.()||here()?.delay||s.delay||320)/Number(speed.value);
+    timer=setTimeout(advance,intent==='end'||intent==='seek'?0:interval);
   }
   function advance(){
     clearTimeout(timer);
     scene.resume?.();
     if(!active()||pend)return;
+    const untilCycle=intent==='play'&&s.cycles&&!scene.byLine?.();
     if(review()){
       cursor=intent==='end'?events.length-1:cursor+1;
+      if(untilCycle)while(review()&&!here().cycleEnd)cursor++;
       paint();schedule();return;
     }
     if(done()){intent='';controls();return}
     pend=true;
     worker.postMessage({type:started?'next':'start',seq:session,payload:started?null:config,
-      count:intent==='end'?s.chunk||48:1});
+      untilCycle,count:intent==='end'||intent==='seek'?s.chunk||48:untilCycle?128:1});
     started=true;controls();
   }
   worker.onmessage=({data:d})=>{
@@ -226,7 +240,8 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
       if(d.type==='ready'){
         ready=true;info=d.info;
         sources=scene.files(info);wait('');const c=scene.ready(info);
-        start(c,reduce?'':'play');return;
+        landmark=scene.landmark?.();
+        start(c,landmark?'seek':reduce?'':'play');return;
       }
       if(d.type==='check'){scene.report?.(d.value);return}
       if(d.seq!=null&&d.seq!==session)return;
@@ -242,7 +257,13 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
         event.value=scene.value(event,config);events.push(event);
         scene.received?.(event,config);
       }
-      if(follow)cursor=events.length-1;
+      if(follow){
+        cursor=events.length-1;
+        if(intent==='seek'&&landmark){
+          const hit=d.batch.findIndex(landmark);
+          if(hit>=0){cursor=events.length-d.batch.length+hit;intent='';landmark=null}
+        }
+      }
       if(done())intent='';
       paint();schedule();
     }catch(err){bad(err.message);console.error(err)}

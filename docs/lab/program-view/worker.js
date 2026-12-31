@@ -2,12 +2,13 @@
 // here, and nothing is sent to a server for inference.
 let driver,session=-1,iterator,chain=Promise.resolve();
 const ctrl=new AbortController();
-async function handle({type,id,seq,payload,count}){
+async function handle({type,id,seq,payload,count,untilCycle}){
   if(type==='boot'){
     const module=id==='swiftvo'?await import('../swiftvo/engine.js'):
       id==='emnist'?await import('../emnist/engine.js'):
       id==='ftlc'?await import('../ftlc/engine.js'):
       id==='g1-snowboard'?await import('../g1-snowboard/engine.js'):
+      id==='boneseed'?await import('../boneseed/engine.js'):
       id==='ruhl'?await import('../ruhl/engine.js'):
       id==='word-switch'?await import('../word-switch/engine.js'):
       id==='sketch-4kb'?await import('../sketch-4kb/engine.js'):
@@ -37,6 +38,7 @@ async function handle({type,id,seq,payload,count}){
     if(item.done)throw Error('Program ended before returning a result');
     batch.push(item.value);
     if(item.value.last){iterator.return?.();iterator=null;break}
+    if(untilCycle&&item.value.cycleEnd)break;
   }
   postMessage({type:'batch',seq,batch});
 }

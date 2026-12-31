@@ -1,0 +1,64 @@
+.rv-bench.boneseed{--stage:clamp(470px,38vw,608px);--ice:#93cffe;--coral:#ffad75;--bone-edge:rgba(208,227,229,.16)}
+.boneseed .stage-head{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) auto}
+.boneseed .stage-head select,.bone-joint{width:100%;text-overflow:ellipsis}
+.bone{display:grid;position:absolute;inset:0;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0}
+.bone-space{position:relative;overflow:hidden;background:#161d1f}
+.bone-space canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.bone-space canvas:active{cursor:grabbing}
+.bone-space[data-layout=pair]::after{content:"";position:absolute;inset:0 50% 0 auto;width:1px;background:linear-gradient(transparent 5%,var(--bone-edge) 25% 80%,transparent);pointer-events:none}
+.bone-labels,.bone-tools,.bone-time,.bone-phase{position:absolute;z-index:1;display:flex;align-items:center;white-space:nowrap;font:500 13px/1.3 system-ui,sans-serif}
+.bone-labels{top:13px;inset-inline:0;pointer-events:none}
+.bone-labels span{flex:1;text-align:center;color:#f8fafc}
+.bone-labels span:first-child{color:var(--ice)}
+.bone-labels span:before{content:"";display:inline-block;height:7px;width:7px;border-radius:50%;margin:0 .55em .12em 0;background:currentColor}
+.bone-space[data-layout=only] .bone-labels span:first-child{visibility:hidden}
+.bone-time,.bone-phase{left:50%;translate:-50% 0;top:11px;border-radius:6px;color:#d8e0de;background:#0e1214b8;padding:3px 8px;font:12px/1.35 var(--mono);pointer-events:none}
+.bone-phase{top:auto;bottom:10px;left:13px;translate:0 0}
+.bone-tools{bottom:10px;right:12px;gap:6px}
+.rv-main .bone-tools select,.bone-home{padding:4px 7px;background:#19201fe6;font-size:12px}
+.boneseed .bone button,.boneseed .bone-inputs{border:1px solid #465049;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 10px;font:500 13px/1.4 system-ui,sans-serif;color:#eff6ef;white-space:nowrap}
+.boneseed button.bone-home{height:29px;width:30px;font-size:17px}
+.boneseed .bone button:enabled:hover,.boneseed .bone-inputs:hover{border-color:var(--rv-hot)}
+.boneseed .bone-slow[aria-pressed=true],.boneseed .bone-inputs[aria-expanded=true]{border-color:var(--rv-hot);color:var(--rv-hot)}
+.bone-data{background:#19201d;border-top:1px solid var(--bone-edge);padding:12px var(--rv-inset) 14px;min-width:0}
+.bone-pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.bone-measures{display:grid;grid-template-columns:repeat(3,1fr) 1.32fr;gap:5px;margin-top:12px;color:#c0cac3;font-size:12px}
+.bone-measures output{display:block;white-space:nowrap;margin-top:4px;color:#f3f6f4;font:500 clamp(13px,1.3vw,18px)/1.22 var(--mono)}
+.bone-measures div:first-child output{color:var(--ice)}
+.bone-measures div:nth-child(3) output{color:var(--coral)}
+.bone-measures div:last-child{text-align:right}
+.bone-sheet{position:absolute;inset:0;background:#171d1b;display:flex;flex-direction:column;z-index:4;overflow:hidden}
+.bone-sheet>div{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 14px;background:#202623;border-bottom:1px solid var(--bone-edge)}
+.bone-sheet section{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:8px 14px 18px}
+.bone-sheet p,.bone-sheet h4,.bone-sheet summary{font-size:13px;line-height:1.55;margin:10px 0;color:#d5e0da}
+.bone-sheet h4,.bone-sheet summary{color:var(--ice)}
+.bone-sheet table,.bone-sheet pre{font:12px/1.55 var(--mono);background:#101512;color:#cedfd8;border:0;border-radius:6px;padding:9px;width:100%;margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.bone-sheet td,.bone-sheet th{padding:3px 5px;text-align:right;white-space:nowrap}
+.bone-sheet th,.bone-sheet .bone-chosen td{color:var(--coral)}
+.bone-sheet td:first-child,.bone-sheet th:first-child{text-align:left}
+.bone-sheet summary{cursor:pointer}
+.boneseed .rv-statement small{display:flex;gap:8px;white-space:nowrap;justify-content:space-between}
+.boneseed .rv-statement output{min-width:0;color:#a3cfbc;font:11.5px/1.45 var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.boneseed .on .rv-statement output{color:var(--coral)}
+@container stage (max-width:461px){
+  .boneseed .stage-head,.bone-pick{gap:5px}
+  .boneseed .stage-head{padding-inline:8px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto}
+  .boneseed .stage-head select,.rv-main .bone select,.boneseed .bone-inputs,.boneseed .bone button{padding:5px;font-size:12px}
+  .bone-data{padding:9px 10px 12px}
+  .bone-measures{gap:3px;margin-top:8px;font-size:11.5px}
+  .bone-measures output{font-size:12.5px}
+  .bone-labels,.bone-time,.bone-phase{font-size:11px}
+  .bone-labels{inset-inline:-8%;top:11px}
+  .bone-phase{left:7px;bottom:8px}
+  .bone-tools{right:7px;bottom:8px;gap:3px}
+  .rv-main .bone-tools select{font-size:11px;padding:4px 2px}
+  .boneseed .bone button.bone-home{font-size:16px}
+  .boneseed .measure{padding-inline:8px;gap:5px}
+  .boneseed .measure .rv-count{font-size:11px}
+}
+@container stage (max-width:345px){
+  .bone-measures output{font-size:11.5px}
+  .bone-phase{font-size:10px;padding-inline:4px}
+  .bone-tools{gap:2px}
+  .rv-main .bone-layout{max-width:100px}
+}
