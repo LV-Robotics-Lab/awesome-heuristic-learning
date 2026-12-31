@@ -1,0 +1,24 @@
+# Minimal tested hand-task environment. Install with --no-deps.
+absl-py==2.5.1
+click==8.5.1
+cloudpickle==3.1.3
+colorednoise==2.2.0
+etils==1.15.0
+Farama-Notifications==0.0.6
+filelock==4.7.0
+flatten-dict==0.6.0
+fsspec==2026.9.0
+glfw==2.11.1
+gymnasium==1.2.3
+ml_collections==1.1.0
+mujoco==3.11.0
+myo-sim==0.3.0
+MyoSuite==3.2.0
+numpy==2.5.4
+packaging==26.4
+PyOpenGL==4.0.0
+PyYAML==6.0.5
+scipy==1.18.1
+termcolor==3.4.0
+typing_extensions==4.16.0
+zipp==4.1.2

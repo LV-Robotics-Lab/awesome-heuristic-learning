@@ -42,7 +42,7 @@
 - **[Rulf 双直径转笔](https://github.com/amingclawdev/rulf-pen/tree/913911375e136894e7c7ccc2053d78e709ed642b/rulf-pen-run-06)** – 第一招接不住时，能否中途换招？控制器先在另一个仿真场景里预演同一次落笔，试出换招的时机，再驱动手指。 <sub>Rulf Pen Lab · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&grip=rulf&seed=4024983466#pen) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-rulf)
 - **[BrainCo Revo3 · 掌内转球](https://github.com/DavidLXu/revo3-heuristic-learning)** – 共享的正弦波配合相位偏移驱动 21 个关节，每个关节的权重编码为一个字节。 <sub>Lixin Xu · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ball) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-ball)
 - **[Sharpa Wave 01 抓方块](https://github.com/HaoFangHowFun/heuristic_learning_for_simple_grasp/blob/0c7969c8bd571cc1c5305c88cf6ad5ab9a3c2b59/freeze/nominal/policy.py)** – 手按时间表夹紧 100 克的方块并上提 20 厘米。方块起点固定时，只靠时序能做到什么？ <sub>HaoFangHowFun · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#sharpa-lift) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-sharpa-lift)
-- **[启发式肌肉控制](https://github.com/Siyuan-Liu99/heuristic_muscle_control/tree/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl)** – 根据一次观测规划 354 块肌肉的站立伸手动作，再比较中途纠偏的版本。另一项任务要求五根手指各自抵达目标。 <sub>Siyuan Liu · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-myo-reach)
+- **[启发式肌肉控制](https://github.com/Siyuan-Liu99/heuristic_muscle_control/tree/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl)** – 用 39 块肌肉把五个指尖分别移到目标位置。控制器根据实测偏差选择下一组短脉冲。 <sub>Siyuan Liu · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#myo-reach) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-myo-reach)
 - **[CyberDex 手内操作](https://github.com/CyberOrigin2077/CyberStudio/blob/aa0dafb0371ec61d8a6f270029203cae5b74cab1/CyberAgent/tools/physics/inhand.py)** – 21 关节灵巧手转球、滚杆、转方块或拧旋钮。可以在指令不变的情况下，改变摩擦系数、重力方向或物体尺寸。 <sub>CyberOrigin · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cyberdex) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-cyberdex)
 - **[舞肌灵巧手 · 转双球与翻骰子](https://github.com/ImDipsy/heuristic-hands)** – 什么时候换手势？在同一批 512 个 MuJoCo 初始状态中，按时钟切换有 489 次能连续转双球一分钟，加入两个小指关节角度后增至 505 次。 <sub>dipsy · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#wuji) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-wuji)
 - **[Dex5-S 盘双木球](https://github.com/abenoharukas/heuristic-dexhand/tree/6e837972484fa42f2a102599fedc9b19871c5134)** – 固定手腕托住两颗大小不同的木球，每 20 毫秒读取球心、速度和接触，修正手指目标。 <sub>林琉 · abenoharukas · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#dex5s-pair) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-dex5s-pair)
@@ -287,7 +287,7 @@
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 38 项相关资料</b></summary>
+<summary><b>浏览 39 项相关资料</b></summary>
 
 **机器人控制**
 
@@ -327,6 +327,7 @@
 - [Code-NVS · 新视角合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#code-nvs) <sub>Huachen Gao</sub>
 - [PicoTTS 语音合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pico) <sub>Bojian Yin · @CastileYin</sub>
 - [small-tts · 26 KiB 语音合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#smalltts) <sub>rockyfellr</sub>
+- [Voxlet Compact 语音编解码](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#voxlet) <sub>Yukino Song</sub>
 - [用代码建模的角色](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#codedavatar) <sub>青龍聖者</sub>
 - [270 字节画猫](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cat270) <sub>Jeet Dhandha</sub>
 - [一比特 Lily](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pocket-lily) <sub>@lyang36</sub>

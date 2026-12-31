@@ -1,0 +1,53 @@
+Heuristic Muscle Control
+Copyright (c) 2026 Siyuan Liu. MIT, see LICENSE-Liu.txt.
+https://github.com/Siyuan-Liu99/heuristic_muscle_control/tree/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl
+hand.py.txt is the unchanged hand.py. The three hand_*.npz files are
+unchanged calibration tables. bridge.py adds pause points in memory.
+
+MyoSuite 3.2.0
+Copyright (c) MyoSuite Authors. Apache 2.0, see LICENSE-Apache.txt.
+https://pypi.org/project/myosuite/3.2.0/
+https://github.com/MyoHub/myosuite
+The browser uses the compiled hand_pose recipe and reimplements the CPU
+ReachEnvV0 reset, observation, action, stepping and verdict logic.
+config.json is derived from the two hand-reach registrations.
+
+MyoHand from myo-sim 0.3.0
+MyoArm model copyright 2025 Vikash Kumar and Vittorio Caggiano.
+Apache 2.0, see LICENSE-Apache.txt.
+https://pypi.org/project/myo-sim/0.3.0/
+https://github.com/MyoHub/myo_sim
+hand.bin is a compiled and compressed derivative of the hand model.
+The target site positions are sampled at reset. Local mesh path labels
+are omitted. The renderer adds its own colors, muscle-path widths,
+lighting and goal indicators.
+
+MyoHand is derived from the MoBL upper-extremity OpenSim model and
+the 2nd-Hand model. See myo_sim/models/arm/README_hand.md in the wheel.
+https://simtk.org/projects/upexdyn/
+https://simtk.org/projects/hand_muscle
+Holzbaur et al. (2005), https://doi.org/10.1007/s10439-005-3320-7
+
+Shared runtimes and notices
+MuJoCo 3.11.0 from @mujoco/mujoco, Apache 2.0.
+See ../vendor/mj311full/README.md, LICENSE.txt and LICENSES_THIRD_PARTY.md.
+Three.js, MIT. See ../vendor/three-LICENSE.txt.
+Pyodide and NumPy are provided with the gallery's shared Python runtime.
+
+Earlier model contributors and use conditions
+The MuscleMimic Models 1.0.6 NOTICE, section 2(b–c), documents the
+MoBL-ARMS (Saul et al., 2015) and 2nd-Hand (McFarland et al., 2019)
+sources used in MyoArm and MyoHand. 2nd-Hand is MIT. MoBL-ARMS lists a
+three-clause BSD with a non-commercial condition for the original model
+definition. Limit use of that definition to non-commercial purposes,
+including personal use, research, education and evaluation.
+MoBL-ARMS copyright 2014–present NC State University, Northwestern
+University, Rehabilitation Institute of Chicago, Valparaiso University,
+Wake Forest University, Stanford University and VA HCS.
+Shared standard OpenSim bone meshes are attributed to OpenSim, CC BY 3.0.
+https://creativecommons.org/licenses/by/3.0/
+https://opensim.stanford.edu/
+See the NOTICE inside the original distribution
+https://pypi.org/project/musclemimic-models/1.0.6/
+This additional provenance reference describes upstream models. The hand
+demo uses myo-sim 0.3.0 and does not load the MuscleMimic package.

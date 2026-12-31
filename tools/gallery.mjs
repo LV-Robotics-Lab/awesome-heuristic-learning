@@ -19,6 +19,7 @@ const choices=[
   ['#lambda-star','935'],['#penlogic','698'],['?pushPolicy=2032#pixel','621'],
   ['?task=disturb&revision=richard&push=2&layout=20007#jepa-copula','340,196'],['?voFrame=442#swiftvo','16,801'],['#sketch-4kb','309,936'],['#emnist','18,692'],['#ftlc','9,912'],['#evolved-nir','1,422'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
   ['?condition=push&trial=44#codetrack','260,470'],['?elf=ccw#elf3','19.986'],
+  ['#myo-reach','252'],['?myoSeed=15970037#myo-reach','56'],['?myoGoal=fixed#myo-reach','252'],
   ['#sharpa-lift','457'],['?wave=201#sharpa-lift','0.184'],
   ['?grip=look-direction&seed=1845240#pen','879'],['?grip=look&seed=1845257#pen','895'],
   ['?grip=catch995&seed=845239#pen','845346'],['?grip=catch995-wide-thick&seed=845346#pen','995'],

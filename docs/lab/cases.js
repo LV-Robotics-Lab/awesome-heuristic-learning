@@ -17,6 +17,7 @@ window.labCases = {
   wuji:['Balls & die','掌内双球','Wuji Hand','208 B','physics'],
   'dex-keypoints':['Retarget','重定向','Unitree Dex5-S','358 B','physics'],
   dexcuber:['DexCuber','双手魔方','Wuji × 2','CFOP','physics'],
+  'myo-reach':['MyoHand','肌肉手','MyoHand','39 muscles','physics'],
   ball:['In-hand skills','掌内操作','BrainCo Revo3','103 B','physics'],
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
   o1:['O1 terrain','O1 地形','hangtianxia · O1','29 joints','o1'],

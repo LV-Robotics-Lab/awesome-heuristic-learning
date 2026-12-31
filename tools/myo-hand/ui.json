@@ -1,0 +1,202 @@
+{
+  "version": "159.0.8154.113",
+  "checks": [
+    {
+      "name": "layout",
+      "width": 1440,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "orbit keeps initial observation"
+    },
+    {
+      "name": "initial pauses",
+      "source": [
+        433,
+        186,
+        43,
+        25,
+        53
+      ]
+    },
+    {
+      "name": "rank and tables",
+      "firstRow": 81,
+      "secondStop": 451
+    },
+    {
+      "name": "first seed",
+      "seed": 15970000,
+      "peak": 42.45242691040039,
+      "success": true,
+      "strict": false
+    },
+    {
+      "name": "counterexample",
+      "seed": 15970037,
+      "peak": 47.95867156982422,
+      "success": false
+    },
+    {
+      "name": "layout",
+      "width": 320,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 350,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 375,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 410,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 525,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 640,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 800,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 1024,
+      "lang": "en",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 390,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "fixed",
+      "seed": 15970000,
+      "peak": 2.77596378326416,
+      "source": 424
+    },
+    {
+      "name": "custom seed",
+      "seed": 0
+    },
+    {
+      "name": "layout",
+      "width": 320,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 375,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 414,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 610,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 768,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 1024,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "layout",
+      "width": 1280,
+      "lang": "zh-CN",
+      "conflicts": [],
+      "cropped": [],
+      "family": 0,
+      "overflow": 0
+    },
+    {
+      "name": "single-ball return"
+    }
+  ]
+}

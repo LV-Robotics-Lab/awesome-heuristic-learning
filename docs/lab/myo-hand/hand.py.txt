@@ -1,0 +1,707 @@
+"""Muscle recruitment for MyoSuite HandReachFixed and HandReachRandom.
+Create a fresh Controller() at every reset. Call controller(obs) once per 20 ms step.
+Inputs: obs[61:76], five fingertip displacement vectors in meters.
+Output: 39 normalized commands, converted to muscle excitation by the environment."""
+
+from math import log
+from pathlib import Path
+
+import numpy as np
+
+
+def cap(x):
+    return max(0.000553, min(0.924, x))
+
+
+def to_action(u):
+    return [0.5 + 0.2 * log(x / (1.0 - x)) for x in u]
+
+
+def drive(p, j):
+    u = p[:39]
+    if j < 14:
+        for k, i in enumerate((0, 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15)):
+            u[i] += p[39 + k]
+    return [cap(x) for x in u]
+
+
+class Reflex:
+    """Wrist response to shared errors, plus one local reflex per digit."""
+
+    def __init__(self, b, p):
+        self.base = b
+        self.p = p
+        self.old = None
+        self.tick = 0
+
+    def step(self, err):
+        p = self.p
+        prev = self.old or err
+        e = [a + p[0] * (a - b) for a, b in zip(err, prev)]
+        self.old = err
+        j = self.tick
+        self.tick += 1
+        u = drive(self.base, j)
+        fraction = 0.15 + 0.85 * min(1.0, max(0.0, (j - p[1]) * 0.09))
+        x, y, z = e[:3]
+        dx, dy, dz = [sum(e[i::3]) * 0.2 for i in range(3)]
+        # Extensors and flexors of the wrist.
+        u[0] += fraction * (p[2] * dz - p[3] * dx)
+        u[1] += fraction * (p[4] * dz - p[5] * dx)
+        u[2] -= fraction * (p[6] * dz + p[7] * dx)
+        u[3] += fraction * (p[8] * dx + p[9] * dy)
+        u[4] += fraction * (p[10] * dx - p[11] * dz)
+        # Thumb extension, flexion, abduction and opposition.
+        u[22] += fraction * (-p[12] * x + p[13] * z)
+        u[23] += fraction * (p[14] * y + p[15] * z)
+        u[24] += fraction * (p[16] * x - p[17] * z + p[18] * y)
+        u[25] += fraction * (p[19] * y + p[20] * z)
+        u[26] += fraction * (-p[21] * z + p[22] * x)
+        # Other four digits: flexors, extensor, and intrinsic muscles.
+        for i in range(4):
+            j = 3 * i
+            x, y, z = e[3 + j : 6 + j]
+            s = fraction * p[38 + i]
+            u[11 - i] += s * (p[23] * y + p[24] * x)
+            u[15 - i] += s * (p[25] * y - p[26] * x)
+            u[19 - i] += s * (-p[27] * y - p[28] * x)
+            side = p[29] * z + p[30] * x + p[31] * y
+            twist = p[32] * x + p[33] * y
+            u[27 + j] += s * (side + twist)
+            u[28 + j] += s * (p[34] * side + p[35] * twist)
+            u[29 + j] += s * (-p[36] * side + p[37] * twist)
+        return [cap(x) for x in u]
+
+
+REST_AND_ONSET = [
+    0.01617585690109226,
+    0.025227052761333336,
+    0.006589885903343977,
+    0.00299347677977915,
+    0.0022346643317567192,
+    -0.010115523659830943,
+    0.0014567939473370847,
+    -0.001788745198732893,
+    0.007376827772662334,
+    0.002195489956200374,
+    -0.008030728016860592,
+    -0.004613508287607964,
+    0.007546372010016086,
+    0.004283162455574459,
+    -0.004638555201300042,
+    -0.005991431591497364,
+    0.0038529980503220086,
+    -0.02656903090691673,
+    0.0138577795984868,
+    -0.0012689868706872642,
+    -0.0027940647721664685,
+    0.003692277260766431,
+    -0.0263560514883153,
+    0.01754607201749318,
+    -0.004141394935849331,
+    -0.007322133669376952,
+    -0.001801458332597468,
+    -0.007433131164990838,
+    0.011236882112447005,
+    -0.005898579201942828,
+    0.012303612737021866,
+    0.002517254620768552,
+    0.006093203447273205,
+    0.00259271397618891,
+    0.0008530982819250918,
+    0.008331694434248827,
+    -0.0017095477530512787,
+    -0.0028338332291285616,
+    0.014657252520717572,
+    0.010304754241754555,
+    -0.0029622182283758547,
+    0.02281152397051782,
+    -0.021282313046079755,
+    0.003064264296677675,
+    0.004305439613599234,
+    0.0009848130674064027,
+    -0.001247686320906754,
+    0.02415561585288134,
+    0.016811285643345237,
+    -0.007902350076360231,
+    0.0006458443612535078,
+]
+FEEDBACK = [
+    5.008013531760833,
+    -6.402022671461449,
+    1.2948776826426698,
+    1.3733935230349517,
+    0.1209953807044586,
+    1.3293030959114318,
+    0.5248520058146497,
+    -0.4848239127061279,
+    1.606069659873426,
+    -0.6996457132241974,
+    1.6244914625093991,
+    0.5915485121332423,
+    0.22693097918567584,
+    0.04079320454254671,
+    0.5744490685982788,
+    0.24486825880423224,
+    0.10234728698506076,
+    0.7976010732570394,
+    0.653745239731254,
+    0.26741958718081,
+    0.20890710907903498,
+    0.7903119765259933,
+    -0.031463937905631865,
+    1.2000833334488092,
+    0.7052091065236519,
+    1.5582022247031777,
+    0.5030669882811267,
+    2.0267084076489374,
+    0.784610924093232,
+    1.9916548296417074,
+    -0.39462965732533645,
+    -0.02847320462795749,
+    1.0086792177191026,
+    -0.7035755274939952,
+    0.1350635760398224,
+    0.8513282062681807,
+    2.5297713408946447,
+    0.4342117420760678,
+    1.2587850453387532,
+    1.47110998541029,
+    1.2091416811566174,
+    1.2530918721042075,
+]
+
+
+class Shift(Reflex):
+    """Bias recruitment according to initial displacement from the fixed target."""
+
+    def __init__(self, b, p, v, center):
+        super().__init__(b, p)
+        self.center = center
+        self.v = v
+        self.delta = None
+
+    def step(self, err):
+        if self.delta is None:
+            self.delta = [float(a - b) for a, b in zip(err, self.center)]
+        off = self.delta
+        j = self.tick
+        u = super().step(err)
+        v = self.v
+        on = max(0.0, min(1.0, (j - v[0]) * 0.08))
+        w = (1.0 - on) * v[1] + on
+        dx, dy, dz = [sum(off[k::3]) * 0.2 for k in range(3)]
+        u[0] += w * (v[2] * dz + v[3] * dx)
+        u[1] += w * (v[4] * dz + v[5] * dx)
+        u[3] += w * (v[6] * dx + v[7] * dy)
+        u[4] += w * (v[8] * dx + v[9] * dz)
+        x, y, z = off[:3]
+        u[22] += w * (v[10] * x + v[11] * z)
+        u[23] += w * (v[12] * y + v[13] * z)
+        u[24] += w * (v[14] * x + v[15] * z + v[16] * y)
+        u[25] += w * (v[17] * y + v[18] * z)
+        u[26] += w * (v[19] * z + v[20] * x)
+        # Other four digits: flexors, extensor, and intrinsic muscles.
+        for i in range(4):
+            k = 3 * i
+            x, y, z = off[3 + k : 6 + k]
+            s = ((1.0 - on) * v[21] + on) * v[34 + i]
+            u[11 - i] += s * (v[22] * y + v[23] * x)
+            u[15 - i] += s * (v[24] * y + v[25] * x)
+            u[19 - i] += s * (v[26] * y + v[27] * x)
+            side = v[28] * z + v[29] * x
+            bend = v[30] * x + v[31] * y
+            u[27 + k] += s * (side + bend)
+            u[28 + k] += s * (v[32] * side + v[33] * bend)
+            u[29 + k] += s * (bend - side)
+        return [cap(a) for a in u]
+
+
+SHIFT_GAIN = [
+    18.240183901642077,
+    0.40025464188913124,
+    -0.06269370110068806,
+    0.0987548777393692,
+    -0.06844938269359897,
+    0.04664303418121319,
+    0.0704365631162733,
+    0.11793012372988446,
+    -0.0712962025363541,
+    -0.1447474381259275,
+    -0.3293214068163405,
+    0.02326901944763703,
+    0.022793706499099852,
+    -0.19053509113813677,
+    -0.15776491048357377,
+    0.02195291418780225,
+    -0.0507526191238959,
+    0.02149579659947175,
+    -0.03528445508569545,
+    -0.014665042329511433,
+    -0.07471585090262454,
+    0.29092994451584914,
+    0.0355693392746604,
+    -0.009890689908671016,
+    -0.14079058165534303,
+    0.016935802423763316,
+    -0.058882993284921685,
+    0.14681274595313493,
+    -0.09049791526646385,
+    0.057088953497707415,
+    0.09597152212317685,
+    0.06052955787014427,
+    1.0090097438114334,
+    1.0194480103742884,
+    0.9924242829257952,
+    0.911067259399101,
+    1.0214455099079318,
+    1.507541126308624,
+]
+FIXED_DISPLACEMENT = [
+    -0.004074574799411396,
+    0.00959631369256686,
+    0.010507932632547679,
+    0.07066620885502167,
+    0.06460588523279076,
+    0.0024849832501676605,
+    0.07479479876462278,
+    0.07236811653449726,
+    0.019781794683096487,
+    0.06270757160867363,
+    0.06582406713249644,
+    0.04423262804449468,
+    0.042637084466077,
+    0.06290804591804189,
+    0.045150315475455116,
+]
+
+
+def adjust(err, p):
+    # Approximate how far each finger is likely to drift during settling.
+    x, y, z = err[:3]
+    x += p[0] * 0.01
+    y += p[1] * 0.01
+    z += p[2] * 0.01
+    fingertips = err[3::3]
+    # Center the largest and smallest horizontal errors across digits.
+    hi = max(max(fingertips) + 0.007, x * p[3])
+    lo = min(min(fingertips) + 0.007, x * p[3])
+    shift = 0.5 * (hi + lo)
+    thumb = max(-0.014, min(0.038, z + p[4] * y + p[5] * x))
+    u = [0.0] * 39
+    u[23] = p[6] * thumb
+    u[24] = -p[7] * thumb
+    u[22] = p[8] * max(0.0, z - x + p[9] * y)
+    u[26] = p[10] * min(0.0, z)
+    u[6] = p[11] * max(0.0, x - 0.004)
+    u[1] = -p[12] * shift
+    u[2] = -p[13] * min(0.0, shift)
+    u[3] = p[14] * max(0.0, shift)
+    u[4] = p[15] * max(0.0, shift)
+    return u
+
+
+FIXED_LATE = [
+    691,
+    -123,
+    163,
+    -20,
+    -87,
+    -12,
+    -231,
+    77,
+    274,
+    -31,
+    59,
+    71,
+    -24,
+    -145,
+    4,
+    -148,
+    4,
+    -56,
+    77,
+    433,
+    182,
+    -342,
+    -34,
+    48,
+    -87,
+    -192,
+    41,
+    -301,
+    -228,
+    248,
+    -50,
+    131,
+    9,
+    202,
+    8,
+    146,
+    -576,
+    -616,
+    -275,
+]
+SETTLING_GAIN = [
+    1.2634914276118365,
+    0.8661095303539331,
+    0.9004760859661513,
+    0.8300299804821606,
+    0.3880779973313496,
+    0.4002714993851492,
+    0.4221561115208312,
+    0.4227247540715599,
+    0.17690427279800225,
+    -0.0955336862369504,
+    0.12183247927528001,
+    0.7299717735863641,
+    0.35484485289038026,
+    1.3161225980165194,
+    0.5665249737350915,
+    0.4347573999738868,
+]
+
+
+FIXED_MIDDLE = [
+    -146,
+    76,
+    -126,
+    49,
+    29,
+    193,
+    3,
+    -113,
+    356,
+    796,
+    -43,
+    -67,
+    285,
+    -593,
+    -344,
+    -48,
+    -46,
+    210,
+    -56,
+    -755,
+    -7,
+    -132,
+    -312,
+    -91,
+    218,
+    -1,
+    -223,
+    702,
+    -211,
+    125,
+    139,
+    -485,
+    81,
+    124,
+    378,
+    176,
+    282,
+    -36,
+    -683,
+]
+
+
+class SettlingReflex(Shift):
+    """Create one per episode. Call action(obs) once after each new observation."""
+
+    def __init__(self):
+        super().__init__(REST_AND_ONSET, FEEDBACK, SHIFT_GAIN, FIXED_DISPLACEMENT)
+        self.bias = None
+
+    def step(self, err):
+        t = self.tick
+        u = super().step(err)
+        # Compare the initial 15-vector with the known fixed displacement.
+        if t == 23 and max(map(abs, self.delta)) < 1e-6:
+            self.bias = [x * 0.00001 for x in FIXED_MIDDLE]
+        # Retain ongoing reflexes, then compensate for expected residual drift.
+        if t == 58:
+            if max(map(abs, self.delta)) < 1e-6:
+                self.bias = [x * 0.00001 for x in FIXED_LATE]
+            else:
+                self.bias = adjust(err, SETTLING_GAIN)
+        if self.bias is None:
+            return u
+        return [cap(a + b) for a, b in zip(u, self.bias)]
+
+    def action(self, obs):
+        """Return 39 normalized float32 commands. Only 15 observed tip errors are used."""
+        errors = np.asarray(obs[61:76]).tolist()
+        return np.asarray(to_action(self.step(errors)), dtype=np.float32)
+
+    __call__ = action
+
+
+with np.load(Path(__file__).with_name("hand_pulses.npz")) as data:
+    DRIFT = data["forecast"] / 10.0
+    RISK = data["risk"] / 10.0
+    COMMANDS = data["levels"] / 10000.0
+
+
+def rank(expected):
+    """Prefer small outliers and penalize forecasts near the native limit."""
+    dist = np.linalg.norm(expected, axis=-1)
+    worst = dist.max(axis=(1, 2))
+    combined = np.linalg.norm(dist, axis=2).max(axis=1)
+    excess = np.maximum(dist.max(axis=1) - 15.0, 0.0).sum(axis=1)
+    return (
+        0.68 * worst
+        + 0.18 * combined
+        + 0.32 * excess
+        + 1.8 * np.maximum(combined - 58.0, 0.0)
+        + 0.35 * RISK
+    )
+
+
+def choose(error, previous, rounds=2):
+    """Select short muscle patterns at 1.48 s, leaving the reflex loop active."""
+    # Predict the tip errors at steps 86, 93 and 100, in millimetres.
+    now = np.asarray(error).reshape(5, 3) * 1000.0
+    earlier = np.asarray(previous).reshape(5, 3) * 1000.0
+    motion = np.clip(now - earlier, -5.0, 5.0)
+    trend = np.array([1.0, 1.6, 2.0])[:, None, None] * motion
+    # Index zero means no pulse. Mix its median drift with the observed trend.
+    expected = now + 0.42 * (trend - DRIFT[0]) + DRIFT
+    command = np.zeros(39)
+    for _ in range(rounds):
+        selected = rank(expected).argmin()
+        if selected == 0:
+            break
+        command += COMMANDS[selected]
+        expected = expected[selected] + DRIFT - DRIFT[0]
+    return command.tolist()
+
+
+class HoldPulse(SettlingReflex):
+    """One per episode. Preserve the original fixed-target behavior."""
+
+    def __init__(self):
+        super().__init__()
+        self.pulse = None
+        self.earlier = None
+        self.rounds = 2
+
+    def step(self, err):
+        tick = self.tick
+        levels = super().step(err)
+        if tick == 68:
+            self.earlier = tuple(err)
+        if tick == 74 and max(map(abs, self.delta)) >= 1e-6:
+            self.pulse = choose(err, self.earlier, self.rounds)
+        if self.pulse is None:
+            return levels
+        return [cap(x + b) for x, b in zip(levels, self.pulse)]
+
+
+with np.load(Path(__file__).with_name("hand_correction.npz")) as table:
+    NEXT_DRIFT = table["forecast"] / 100.0
+    NEXT_RISK = table["risk"] / 100.0
+    NEXT_PULSES = table["levels"] / 100000.0
+
+
+def rank_update(prediction):
+    distances = np.linalg.norm(prediction, axis=-1)
+    peak = distances.max(axis=(1, 2))
+    combined = np.linalg.norm(distances, axis=2).max(axis=1)
+    excess = np.maximum(distances.max(axis=1) - 17.0, 0.0).sum(axis=1)
+    return (
+        0.92 * peak
+        + 0.08 * combined
+        + 0.1 * excess
+        + 1.7 * np.maximum(combined - 53.0, 0.0)
+        + 0.2 * NEXT_RISK
+    )
+
+
+def readjust(before, current):
+    """Forecast steps 86, 92 and 100 from the first 100 ms of the hold pulse."""
+    now = np.asarray(current).reshape(5, 3) * 1000.0
+    old = np.asarray(before).reshape(5, 3) * 1000.0
+    delta = np.clip(now - old, -6.0, 6.0)
+    estimate = now + np.array([1.0, 1.7, 2.25])[:, None, None] * delta + NEXT_DRIFT
+    first = rank_update(estimate).argmin()
+    second = rank_update(estimate[first] + NEXT_DRIFT - NEXT_DRIFT[0]).argmin()
+    return (NEXT_PULSES[first] + NEXT_PULSES[second]).tolist()
+
+
+# Gains for positive and negative lateral offsets. Each row recruits FDS,
+# FDP, EDC and the three intrinsic muscle channels of the corresponding digit.
+WIDTH_GAIN = [
+    0.1405678581269308,
+    -0.031530514588205834,
+    -0.011169000187324064,
+    0.275764290448087,
+    0.46450984800437806,
+    0.8381620547250456,
+    -0.06355378517071716,
+    -0.07214323218120314,
+    0.3718223383597051,
+    -0.5802035164523593,
+    -0.17525658440709943,
+    -0.03914257874715038,
+]
+
+
+def spread_digits(displacement):
+    common = sum(displacement[3::3]) * 0.25
+    levels = [0.0] * 39
+    for i, k in enumerate((3, 6, 9, 12)):
+        relative = displacement[k] - 0.72 * common
+        excess = max(0.0, abs(relative) - 0.003)
+        start = 0 if relative > 0 else 6
+        for j, muscle in enumerate((11 - i, 15 - i, 19 - i, 27 + 3 * i, 28 + 3 * i, 29 + 3 * i)):
+            levels[muscle] = excess * WIDTH_GAIN[start + j]
+    return levels
+
+
+class FingerSpread(HoldPulse):
+    """One controller per episode. The fixed-target branch stays unchanged."""
+
+    def __init__(self):
+        super().__init__()
+        self.before = None
+        self.spread = None
+        self.correction = None
+
+    def step(self, err):
+        tick = self.tick
+        levels = super().step(err)
+        if tick == 26 and max(map(abs, self.delta)) >= 1e-6:
+            self.spread = spread_digits(self.delta)
+        if self.spread is not None and tick < 68:
+            return [cap(x + extra) for x, extra in zip(levels, self.spread)]
+        if tick == 74:
+            self.before = tuple(err)
+        if tick == 79 and self.pulse is not None:
+            self.correction = readjust(self.before, err)
+        if self.correction is None:
+            return levels
+        return [cap(x + extra) for x, extra in zip(levels, self.correction)]
+
+
+with np.load(Path(__file__).with_name("hand_bursts.npz")) as table:
+    BURST_MOTION = table["motion"] / 100.0
+    BURST_SPREAD = table["spread"] / 100.0
+
+
+def shape_onset(delta):
+    """Bias each finger according to its individual target offset along x."""
+    mean = sum(delta[3::3]) * 0.25
+    levels = [0.0] * 39
+    for i in range(4):
+        x = delta[3 + 3 * i] - 0.75 * mean
+        fraction = max(-1.0, min(1.0, x / 0.030))
+        if fraction > 0:
+            # Lumbrical recruitment with the four long fingers controlled separately.
+            levels[28 + i * 3] = fraction * 1.25 * 0.20
+        else:
+            # Co-activate FDP and EDC while reducing recruitment of the intrinsic muscles.
+            levels[15 - i] = -fraction * 1.75 * 0.14
+            levels[19 - i] = -fraction * 1.75 * 0.14
+            for k in range(3):
+                levels[27 + 3 * i + k] = fraction * 1.75 * 0.10
+    return levels
+
+
+def burst_score(prediction):
+    distances = np.linalg.norm(prediction, axis=-1)
+    peak = distances.max(axis=(1, 2))
+    joint = np.linalg.norm(distances, axis=-1).max(axis=-1)
+    excess = np.maximum(0.0, distances.max(axis=1) - 16.0).sum(axis=-1)
+    return (
+        0.78 * peak
+        + 0.15 * joint
+        + 0.25 * excess
+        + 2.0 * np.maximum(joint - 53.0, 0.0)
+        + 1.6 * np.maximum(peak - 18.0, 0.0)
+        + 0.12 * BURST_SPREAD
+    )
+
+
+def burst(previous, current):
+    """Compare short bursts on their predicted effect after 3, 4 and 7 control ticks."""
+    now = np.asarray(current).reshape(5, 3) * 1000.0
+    before = np.asarray(previous).reshape(5, 3) * 1000.0
+    trend = np.clip(now - before, -4.0, 4.0)
+    estimate = now + np.array([0.95, 1.14, 1.45])[:, None, None] * trend + BURST_MOTION
+    first = burst_score(estimate).argmin()
+    second = burst_score(estimate[first] + BURST_MOTION).argmin()
+    return (NEXT_PULSES[first] + NEXT_PULSES[second]).tolist()
+
+
+class BurstCorrection(FingerSpread):
+    """Use the existing observation and command spaces. Create one instance at reset."""
+
+    def __init__(self):
+        super().__init__()
+        self.onset = None
+        self.reference = None
+        self.burst = None
+
+    def step(self, err):
+        tick = self.tick
+        levels = super().step(err)
+        if tick == 0 and max(map(abs, self.delta)) >= 1e-6:
+            self.onset = shape_onset(self.delta)
+        if self.onset is None:
+            return levels
+        if tick < 8:
+            return [cap(a + b) for a, b in zip(levels, self.onset)]
+        if tick >= 80 and tick % 3 == 2:
+            self.reference = tuple(err)
+        if tick >= 82 and tick % 3 == 1:
+            self.burst = burst(self.reference, err)
+        if self.burst is None:
+            return levels
+        return [cap(a + b) for a, b in zip(levels, self.burst)]
+
+
+def approach(previous, current):
+    """Limit excess error across all five tips during the approach."""
+    now = np.asarray(current).reshape(5, 3) * 1000.0
+    old = np.asarray(previous).reshape(5, 3) * 1000.0
+    trend = np.clip(now - old, -4.0, 4.0)
+    estimate = now + np.array([0.95, 1.14, 1.45])[:, None, None] * trend * 0.85 + BURST_MOTION
+    command = np.zeros(39)
+    for _ in range(2):
+        distances = np.linalg.norm(estimate, axis=-1).max(axis=1)
+        excess = np.maximum(distances - 16.0, 0.0)
+        cost = (
+            0.5 * np.linalg.norm(distances, axis=-1)
+            + 0.8 * distances.max(axis=-1)
+            + 0.75 * excess.sum(axis=-1)
+            + 0.08 * BURST_SPREAD
+        )
+        selected = cost.argmin()
+        if selected == 0:
+            break
+        command += NEXT_PULSES[selected]
+        estimate = estimate[selected] + BURST_MOTION
+    return command.tolist()
+
+
+class Controller(BurstCorrection):
+    """Use short pulses during approach, then shift to the final holding rule."""
+
+    def __init__(self):
+        super().__init__()
+        self.last_sample = None
+        self.adjustment = None
+        self.rounds = 5
+
+    def step(self, err):
+        tick = self.tick
+        levels = super().step(err)
+        if self.onset is None or tick >= 82:
+            return levels
+        if tick >= 26 and tick % 3 == 2:
+            self.last_sample = tuple(err)
+        if tick >= 28 and tick % 3 == 1:
+            self.adjustment = approach(self.last_sample, err)
+        if self.adjustment is None:
+            return levels
+        return [cap(a + b) for a, b in zip(levels, self.adjustment)]

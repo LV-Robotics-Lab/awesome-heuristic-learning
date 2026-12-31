@@ -1,0 +1,28 @@
+{
+  "repo": "Siyuan-Liu99/heuristic_muscle_control",
+  "commit": "7c8f7c55e55b8bbab479c88e44971f556128e394",
+  "versions": {
+    "myosuite": "3.2.0",
+    "myo-sim": "0.3.0",
+    "gymnasium": "1.2.3",
+    "mujoco": "3.11.0",
+    "numpy": "2.5.4"
+  },
+  "files": {
+    "myo_reach_hl/__init__.py": "447adb29ea154f8a9154e8213af14c9998f25d332ce6d91f2a94d7f82a08d918",
+    "myo_reach_hl/plan.py": "23fe78b70283fdf428b520ec2e6f78ca5cfd78a4d84482a575ebe12213009b7a",
+    "myo_reach_hl/tasks.py": "833e141827573939bc639af6ef3f03b3ea5441ef115bfb323680f971c68e1528",
+    "myo_reach_hl/hand.py": "4cd96148a622dd0899f75567b4f6ea78ec0959132f487cace544b0af478ddfc4",
+    "myo_reach_hl/hand_pulses.npz": "14f0f796919d5903d330301b8d47e4c8b088f1a3383daaf20e7c194286937f50",
+    "myo_reach_hl/hand_bursts.npz": "2fe85d10e362541e1604de44d0542ec3c8ce88004dc42b6ebce9da90e9c9e835",
+    "myo_reach_hl/hand_correction.npz": "c4211baadb75d1448f3be4cf6131f2bbb0134e3f87b2656c5d4804e365f5e029",
+    "myo_reach_hl/bench.py": "472bdf9bc57b39a1b0d4bd4998d14ca094d75a85910e10da2bf520dd72430d88",
+    "LICENSE": "a89f89cf240f30ad6773d78e6e2ffcc1f92ff06b7a52a3c9f56df558dc34a474",
+    "results/reaches.csv": "6415154fb35814931596c00f925b14ec5830a8505e90b042ed670675e69c868a",
+    "pyproject.toml": "92975a9891cbb9f509964943d00cebe4269ad274cb6185c0227bc1162c3ab944"
+  },
+  "wheels": {
+    "myo_sim-0.3.0-py3-none-any.whl": "5838fbf1926c5bae7784934cd3c8609e5d6b65f2e688a9fb01a1573927372bc8",
+    "myosuite-3.2.0-py3-none-any.whl": "60026bfaa80a585e015035779f5b8317b30e036d803c712dff62fd19d820589a"
+  }
+}

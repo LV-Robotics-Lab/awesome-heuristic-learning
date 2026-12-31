@@ -671,6 +671,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Both runs reached 158/160. Chrome missed #18 and #134, the archive #24 and #159. They agreed on 156 outcomes. The wrists and state observations are idealized.',
       '同为 158/160，但浏览器第 18、134 局失败，作者记录第 24、159 局失败，逐局一致 156 次。使用理想化手腕和仿真真值。'),
     'dexcuber/README.md','dexcuber/held-out.csv',t('160 scrambles','160 局明细'));
+  if(id==='myo-reach')return row(t('MyoHand · Five fingertip targets','MyoHand · 五个指尖目标'),
+    t('The author, native Python and Chrome passed the same 252 of 256 random starts. All five errors together must stay below 62.5 mm for the last 15 steps. Only 56 starts also held every tip below 20 mm.',
+      '作者、原生 Python 与 Chrome 在相同的 252 组随机目标上通过，共测 256 组。末 15 步五指合并误差须一直小于 62.5 毫米，其中 56 组还能让每根手指始终小于 20 毫米。'),
+    t('Including one fixed and 16 additional starts, all 27,300 step verdicts agreed. Given identical observations the 39 actions matched exactly. The browser runs the published controller and response tables. The offline search was not released.',
+      '另加一组固定目标与 16 组新开局，逐步判定共 27,300 次，全部一致。同一观察下 39 路动作逐项相同。页面运行公开的控制器和响应表，作者未公开离线搜索过程。'),
+    'myo-hand/README.md','myo-hand/episodes.csv',t('273 starts','273 组明细'));
   if(id==='dex5s-pair')return row(t('Dex5-S · Grip and rotation','Dex5-S · 留球与转圈'),
     t('The published plan turned 747.01° in native MuJoCo and lost a ball at 161.81° in Chrome. Running the same search in WebAssembly gave a new plan that turns 740.50° here.',
       '同一套原动作在原生 MuJoCo 转过 747.01°，在 Chrome 转到 161.81° 时丢球。用同一搜索算法在网页物理引擎重算，得到一组可转 740.50° 的新动作。'),

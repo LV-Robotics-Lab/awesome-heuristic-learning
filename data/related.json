@@ -347,6 +347,40 @@
     }
   },
   {
+    "id": "voxlet",
+    "category": "generation",
+    "name": [
+      "Voxlet Compact",
+      "Voxlet Compact 语音编解码"
+    ],
+    "author": "Yukino Song",
+    "year": 2026,
+    "summary": [
+      "Compact sends 10 milliseconds of speech in three bytes. Encoder and decoder share a 3,872-byte dictionary model.",
+      "Compact 把 10 毫秒语音压为 3 字节。编码和解码两端共用一份 3,872 字节的字典模型。"
+    ],
+    "links": {
+      "Code": "https://github.com/SudoMaker/Voxlet/blob/0ba7d24bcfc863962451f08e60666feb99734a1f/compact/codec.inc",
+      "Training": "https://github.com/SudoMaker/Voxlet/blob/0ba7d24bcfc863962451f08e60666feb99734a1f/training/README.md",
+      "Test": "https://github.com/SudoMaker/Voxlet/blob/0ba7d24bcfc863962451f08e60666feb99734a1f/compact/test.c",
+      "Demo": "https://voxlet.sudomaker.com/",
+      "X": "https://x.com/ClassicOldSong/status/2138582796415508512",
+      "Follow-up": "https://x.com/ClassicOldSong/status/2138604763415761168"
+    },
+    "detail": [
+      "At 16 kHz the codec packs 160 mono samples per frame. The bundled Compact test passed all 161 lookahead settings, including byte replay and padding checks. The file size excludes program code and stream state.",
+      "单声道采样率 16 kHz，每帧 160 个采样点。我们运行了 Compact 自测，161 种前瞻设置全部通过，也检查了字节回放和补齐。文件大小不含程序与流状态。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/SudoMaker/Voxlet/blob/0ba7d24bcfc863962451f08e60666feb99734a1f/training/README.md",
+      "why": [
+        "The training code fits dictionaries from speech with an 8,112-byte teacher. The project measures speech reconstruction and delay.",
+        "训练程序用 8,112 字节的教师模型和语音数据拟合字典，评测语音还原质量和延迟。"
+      ]
+    }
+  },
+  {
     "id": "hotdog",
     "category": "recognition",
     "name": [

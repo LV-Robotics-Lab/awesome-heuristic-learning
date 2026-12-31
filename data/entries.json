@@ -334,18 +334,19 @@
     "author": "Siyuan Liu",
     "year": 2026,
     "summary": [
-      "Plan a standing reach with 354 muscles from one observation. A second version corrects the reach in motion. A separate hand task asks all five fingertips to hit their own goals.",
-      "根据一次观测规划 354 块肌肉的站立伸手动作，再比较中途纠偏的版本。另一项任务要求五根手指各自抵达目标。"
+      "A controller coordinates 39 muscles to place five fingertips on separate targets. It uses measured errors to choose short bursts of muscle activity.",
+      "用 39 块肌肉把五个指尖分别移到目标位置。控制器根据实测偏差选择下一组短脉冲。"
     ],
     "links": {
       "Code": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/tree/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl",
       "Hand": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/myo_reach_hl/hand.py",
       "Results": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/results/README.md",
-      "Project": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/README.md"
+      "Project": "https://github.com/Siyuan-Liu99/heuristic_muscle_control/blob/7c8f7c55e55b8bbab479c88e44971f556128e394/README.md",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/myo-hand"
     },
     "detail": [
-      "The authors report 251/256 standing reaches without correction and 254/256 with feedback. The 39-muscle hand passed 252/256 with feedback. Each test checks the final 15 steps. The planner uses stored calibrations.",
-      "作者报告站立伸手在不纠偏时通过 251/256 局，有反馈时为 254/256。39 块肌肉的手在反馈下通过 252/256 局。每局检查最后 15 步，规划器使用预先标定的数据。"
+      "On 256 random starts, Python and Chrome passed the same 252 on the combined error test. Only 56 kept every fingertip within 20 mm for the last 15 steps. For a separate standing reach with 354 muscles, the authors report 251/256 without correction and 254/256 with feedback.",
+      "256 组随机目标中，Python 和 Chrome 在同样的 252 组通过了合并误差判据。若要求末 15 步每个指尖都在 20 毫米内，只有 56 组通过。另一个 354 块肌肉的站立伸手任务，作者报告无纠偏通过 251/256 组，加入反馈后通过 254/256 组。"
     ],
     "scope": {
       "kind": "named",
