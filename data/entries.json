@@ -1817,28 +1817,30 @@
     "author": "XuyangZz · sharp richard",
     "year": 2026,
     "summary": [
-      "The author reports 30/30 round trips moving a bar between slots with 1 mm clearance per side. In a separate test the arm completed 31/36 rounds of stacking two rings.",
-      "作者报告，单侧间隙 1 毫米的双槽移杆任务完成了 30/30 次往返。另一项双环套杆任务完成了 31/36 轮。"
+      "The original arm swapped a bar between two slots on 30 consecutive round trips and stacked two rings in 31 of 36 rounds. These trials predate the public code release.",
+      "早期版本让真机在两个槽位间连续往返换位 30 次，全部成功。另一次套双环测试通过 31/36 轮。这两组成绩都来自开源整理之前。"
     ],
     "detail": [
-      "Two cameras and joint readings guide the arm. For the rings, it tilts the ring 38° and slides the low edge onto the peg. A 34 KB linear classifier checks the tilt of the flat ring in a wrist image. The program checks each motion and backs off if it gets stuck. In six of the 30 slot rounds the arm had to retry or straighten the box. The author changed the program between trials and left its thresholds fixed during a run.",
-      "程序读取两路相机画面和关节读数。套环时，机械臂把环倾斜 38°，让较低的一边贴着杆滑入。一个 34 KB 的线性分类器从腕部图像判断扁环是否倾斜。程序每做完一段动作就检查，卡住会退回。插槽测试的 30 轮里有 6 轮靠重插或扶正盒子恢复。作者在试验之间修改程序，单次运行中的阈值保持不变。"
+      "The overhead camera helps locate the bar and a wrist camera checks alignment. The arm can straighten the box or retry a grasp. In the ring task, a 34 KB linear classifier checks the flat ring’s tilt. With the public version, the author reports four successful one-way transfers, three using rules and one using Gemini. In a separate test with the aim shifted by 6 mm, the tall ring tipped against the post and the arm had to grasp it again.",
+      "俯视相机帮助定位横杆，腕部相机检查对齐。机械臂可以扶正盒子或重新抓取。套环时，一个 34 KB 的线性分类器负责判断扁环的倾斜。作者用公开版做了四次单向换位，三次使用规则，一次使用 Gemini，均成功。另一次套环测试故意偏移 6 毫米，高环碰柱倾斜，机械臂需要重新抓取。"
     ],
     "note": [
       "Choose a task to compare the author’s hardware recordings, simulations and joint log replays. The write-ups describe the controller. We could not verify a public release of the program used on the arm.",
       "选择任务，对照作者的真机录像、仿真和关节日志回放。作者公开了搭建记录，我们尚未找到这组实测对应的公开控制程序。"
     ],
     "links": {
+      "Code": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/f6b09f1932af9f056fcb77642997f609bcb102b6",
+      "Hardware tests": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/f6b09f1932af9f056fcb77642997f609bcb102b6/README.md#L15-L55",
       "Essay": "https://xuyangzz.github.io/writing/so101-sim-to-real.html",
       "Slot transfer": "https://xuyangzz.github.io/projects/so101-slot-swap.en.html",
       "Ring stacking": "https://xuyangzz.github.io/projects/so101-ring-stack.en.html",
       "Cube placement": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
       "X": "https://x.com/sharpricha65871/status/2137955092813005272",
       "Weng’s quote": "https://x.com/Trinkle23897/status/2137962565955371132",
-      "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
       "Recoveries": "https://x.com/sharpricha65871/status/2138035944112771482",
       "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574",
       "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056",
+      "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
       "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440"
     },
     "scope": {
@@ -6687,6 +6689,39 @@
       "Both versions run on the image you choose. The browser reproduced the native output on ten examples per version, including errors. This checks the port. Only comparison with annotated cells measures accuracy.",
       "选择一张图即可运行两个版本。每版各十个样例的浏览器输出和原生程序一致，也包括原程序的错误。要衡量识别准确率，还要和人工标注的单元格比。"
     ]
+  },
+  {
+    "id": "ocr",
+    "category": "recognition",
+    "name": [
+      "OCR Without Neural Nets",
+      "用代码识别印刷文字"
+    ],
+    "author": "Xingsong Ye et al.",
+    "year": 2026,
+    "summary": [
+      "A reader tries several ways to split a line of print. A good match for one character can change where the next character starts.",
+      "程序尝试把一行印刷文字切成不同的片段。一个字的匹配得分，能改变下一个字从哪里开始。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.47867",
+      "Code": "https://github.com/YesianRohn/ocr-without-neural-nets/tree/5629076e619c3a6cf2fdf10a5c69f6dfa63984b2",
+      "Results": "https://github.com/YesianRohn/ocr-without-neural-nets/blob/5629076e619c3a6cf2fdf10a5c69f6dfa63984b2/results/comparison.csv",
+      "Demo": "https://huggingface.co/spaces/Yesianrohn/ocr-without-neural-nets",
+      "Reproduction": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/ocr"
+    },
+    "detail": [
+      "The authors fit classifiers to 269,624 synthetic glyphs with regularized least squares. Three model files add 57.39 MB. The reported 99.11% applies to isolated 40 px Noto Sans SC characters with known boundaries. In the browser, all 24 outputs matched native Python, including some shared mistakes.",
+      "作者对 269,624 个合成字形做正则化最小二乘拟合。三个模型文件共 57.39 MB。论文的 99.11% 限于已经切好的 40 像素 Noto Sans SC 单字。浏览器的 24 组输出全部与原生 Python 一致，也包括两边共同的错字。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://arxiv.org/html/2612.47867v1#S1.SS1",
+      "why": [
+        "The paper credits Weng’s experiments and Codex. It describes a fitted classifier and explicit rules for segmentation, but gives no full record of how an agent revised the rules after each evaluation.",
+        "论文明确提及翁家翌的实验和 Codex，公开了拟合出的分类器和切分规则。尚缺智能体如何根据逐次评测改写规则的完整记录。"
+      ]
+    }
   },
   {
     "id": "hl-code",

@@ -35,7 +35,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=panda1';
+import {attachChecks} from './checks.js?v=ocra1';
 import {g1Family} from './g1flip/controls.js?v=nav1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -247,6 +247,7 @@ const icons={
   'tiny-return':'M22 8a6 6 0 0 1-2 4l-4 4a4 4 0 0 1-6 0L5 11a4 4 0 0 1 0-6l2-2a6 6 0 0 1 9 0l4 4M6 12l-4 5q-1 1 2 4l5-5m11 2a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   mnist:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   'table-grid':'M3 4h18v16H3zM3 9h18M3 14h18M10 4v16M16 9v11',
+  ocr:'M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M7 16l4-9h2l4 9m-8-3h6',
   maskless:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M6 13c0-4 2-6 5-6 4 0 7 3 7 5s-2 5-5 5c-4 0-7-1-7-4Z',
   codefield:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M16.5 4.5l-9 5v10',
   imagenet:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
@@ -417,7 +418,7 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&policy!=='golf')panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(classicGolf||['walk977','go2','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed','g1nav'].includes(id)){
+  if(classicGolf||['walk977','go2','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};

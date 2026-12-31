@@ -58,12 +58,13 @@ window.postLinks = {
     "Both versions": "https://x.com/Trinkle23897/status/2137076470451495129"
   },
   "so101": {
+    "Code": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/f6b09f1932af9f056fcb77642997f609bcb102b6",
     "X": "https://x.com/sharpricha65871/status/2137955092813005272",
     "Weng’s quote": "https://x.com/Trinkle23897/status/2137962565955371132",
-    "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
     "Recoveries": "https://x.com/sharpricha65871/status/2138035944112771482",
     "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574",
     "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056",
+    "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
     "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440"
   },
   "flow": {

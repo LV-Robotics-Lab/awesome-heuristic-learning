@@ -5,8 +5,9 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','fivedemos','pixel','tiny-return','drive','mnist','imagenet','table-grid','maskless','codefield','langid','commands','emg','pybot','classic','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
+const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','fivedemos','pixel','tiny-return','drive','mnist','imagenet','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
 const choices=[
+  ['#ocr','1,073'],
   ['#mmpga','149'],['?way=1#mmpga','149'],['#motion','240'],['?layout=2&pair=1&revision=constant#motion','240'],['?layout=g11&revision=forward#motion','240'],
   ['#walk977','1,040'],['?walker=go1&shove=0.5&seconds=20#walk977','15.814'],
   ['#go2','1,490'],['?test=offset&sensor=plus15&version=4&seed=3930861555#go2','1,490'],

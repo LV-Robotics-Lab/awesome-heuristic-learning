@@ -373,6 +373,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The accuracy measures recorded human throws. A live match starts with a random move and has 29 forecasts in 30 rounds. Players can change their strategy.',
       '准确率来自人类对局记录。在线对局首拳随机，30 拳共预测 29 次。你可以随时换打法。'),
     'rps/README.md','rps/verification.json');
+  if(id==='ocr')return row(t('OCR Without Neural Nets · Printed text','OCR Without Neural Nets · 印刷体识别'),
+    t('On 24 checks across the six released examples and 12 browser-generated inputs, Chrome matched native Python on every final record and segmentation path. The top local class differed on 8 of 1,073 candidate spans.',
+      '在六张作者样图与 12 次浏览器生成输入上的 24 组核对中，Chrome 与原生 Python 的最终记录和切分路径全部一致。1,073 个候选区域中有 8 处局部首选类别不同。'),
+    t('Agreement measures execution. The reported 99.11% is for presegmented 40 px Noto Sans SC characters. Across 35 tasks and 9,143 public inputs, their full reader scored 20.63 against Tesseract’s 23.50.',
+      '一致性用来核对执行。作者报告的 99.11% 仅指预切分的 40 像素 Noto Sans SC 单字。在 35 项任务、9,143 个公开输入上，完整系统综合分为 20.63，Tesseract 为 23.50。'),
+    'ocr/README.md','ocr/verification.json');
   if(id==='maskless')return row('ZemingL · Maskless · 1,492 / 1,829 B',
     t('The two original trackers ran on 60 frames each of the puck and chair clips. All 236 output masks matched native Python pixel for pixel in Chrome. The largest posterior difference was 0.00000179.',
       '两个原始程序分别处理 60 帧圆盘碰撞和 60 帧椅子倒影。Chrome 的 236 张预测掩码与原生 Python 逐像素一致，后验概率最大绝对差为 0.00000179。'),
