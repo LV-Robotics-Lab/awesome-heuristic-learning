@@ -3901,8 +3901,8 @@
       "Standing policy": "https://x.com/QuangHuyDao2203/status/2138238512663236780"
     },
     "detail": [
-      "Coding agents revised the law and constants after simulation failures. A trained standing policy runs before and after the hardware dance. The published tracker handles the dance itself. The user must supply the motion clip separately.",
-      "编程智能体根据仿真失败修改规则和常数。真机跳舞前后使用训练好的站立策略，跳舞时由公开的跟踪器接管。复现还需自行提供参考动作。"
+      "Coding agents revised the law and constants after simulation failures. A trained standing policy runs before and after the hardware dance. The published tracker handles the dance itself. The browser downloads and checks the G1 motion from LAFAN1 and reconstructs the reference locally.",
+      "编程智能体根据仿真失败修改规则和常数。真机跳舞前后使用训练好的站立策略，跳舞时由公开的跟踪器接管。浏览器单独下载并校验 LAFAN1 的 G1 动作，在本地重建参考。"
     ],
     "scope": {
       "kind": "loop",
@@ -3911,7 +3911,11 @@
         "The controller was revised and the constants searched in simulation, then the feedback law was tested on hardware.",
         "控制器在仿真中改写并搜索常数，随后在真机上测试反馈控制律。"
       ]
-    }
+    },
+    "note": [
+      "In Chrome the tracker finished all 70 simulations, including a 100 N push. On identical sensor inputs, every command matched the C++ tracker to within 10⁻⁹. The browser only simulates the dance.",
+      "Chrome 中完成了全部 70 次仿真，包括受 100 牛外力的测试。输入相同的传感器读数时，指令与 C++ 原版的各项绝对差均小于 10⁻⁹。网页只模拟舞蹈跟踪阶段。"
+    ]
   },
   {
     "id": "r1",
@@ -4151,7 +4155,11 @@
         "The author describes this as heuristic learning and distinguishes the full feedback controller from a short steady walking formula.",
         "作者使用了启发式学习这个名称，并且区分了完整反馈控制器和匀速步态简式。"
       ]
-    }
+    },
+    "note": [
+      "The browser runs the 12 basic flat trials. Chrome passed all 12 and native Python passed 11. In one left turn, the minimum spacing between the feet straddled the 20 cm threshold, at 20.019 cm and 19.986 cm respectively.",
+      "网页复现 12 项基础平地测试，Chrome 通过 12 项，本机 Python 通过 11 项。差异出在左转时的最小足距，分别为 20.019 厘米和 19.986 厘米，恰好落在 20 厘米门槛两侧。"
+    ]
   },
   {
     "id": "rulerua",

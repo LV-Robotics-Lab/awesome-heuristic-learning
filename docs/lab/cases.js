@@ -14,6 +14,8 @@ window.labCases = {
   g1walk:['Unitree G1','宇树 G1','Unitree G1','816 B','physics'],
   'zero-nn-g1':['Unitree G1','宇树 G1','Unitree G1','29 DoF','physics'],
   r1:['R1 dance','R1 舞蹈','Unitree R1','C++ · MPC','physics'],
+  codetrack:['Unitree G1','宇树 G1','Unitree G1','200 Hz','physics'],
+  elf3:['ELF3','ELF3','ELF3','31 DoF','physics'],
   g1flip:['Unitree G1','宇树 G1','Unitree G1','29 DoF','physics'],
   agendex:['Mug grasp','灵巧抓杯','XHand · xArm7','A077','physics'],
   jepa2265:['PiPER','PiPER','Brian · RGB','2,265 B','physics'],

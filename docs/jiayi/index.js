@@ -357,7 +357,7 @@ function discussion(){
       ['r1',t('Motion tracking · Unitree R1','动作跟踪 · 宇树 R1'),['Challenge reply','Hardware trials'],true,
        t('Jiahui Lei linked an earlier tracking experiment in a reply. The team completed 12 of 26 hardware attempts across four dances, with both attempts at dance 81 ending in a fall. This record does not establish a frozen gait’s first transfer rate.',
          'Jiahui Lei 在回复中给出此前的动作跟踪实验。四段舞蹈在真机共尝试 26 次，完成 12 次。第 81 号两次都摔倒了。这个汇总无法说明冻结步态首次迁移的成功率。')],
-      ['codetrack','CodeTrack · Unitree G1',['X','Standing policy'],false,
+      ['codetrack','CodeTrack · Unitree G1',['X','Standing policy'],true,
        t('The G1 keeps both feet planted during an 18.6-second dance. The authors report two hardware completions and explain that a separate trained policy handles standing before and after the dance.',
          'G1 双脚留在原地，跟踪 18.6 秒的舞蹈动作。作者报告真机完成两次，并补充说明舞蹈前后的站立由另一套训练好的策略负责。')],
       ['so101','SO-101 · XuyangZz',normal,false,

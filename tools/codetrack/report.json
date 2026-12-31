@@ -1,0 +1,111 @@
+{
+  "publisher": "d8d49ca71bb942029c98166ef3deeb31d15816c5",
+  "robot": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+  "motion_dataset": "ce1572906efe6157840e8474d5a0d7aa87481e74",
+  "clip": "g1/dance1_subject3.csv",
+  "mujoco": "4.2.0",
+  "metrics_order": [
+    "joint_rmse_deg",
+    "peak_tilt_deg"
+  ],
+  "printed_decimals": [
+    2,
+    1
+  ],
+  "completed_per_engine": 70,
+  "browser": {
+    "runtime": "chrome 159.0.8154.113",
+    "events": 5469240,
+    "physics_steps": 1302000,
+    "axis_order": "zyx",
+    "published_equal_at_printed_precision": [
+      70,
+      70
+    ]
+  },
+  "native": {
+    "published_equal_at_printed_precision": [
+      51,
+      60
+    ],
+    "max_published_abs_deg": [
+      0.16,
+      0.2
+    ]
+  },
+  "node_vs_chrome_max_abs_deg": [
+    6.661338147750939e-13,
+    3.8749448094677064e-11
+  ],
+  "paired_fields": [
+    "position_rad",
+    "kp",
+    "kd",
+    "feedforward_Nm"
+  ],
+  "node_vs_original_controller": {
+    "runtime": "v26.15.0",
+    "safety": 8,
+    "reference": {
+      "count": 472567,
+      "identical": 472516,
+      "max": 1.000000013351432e-10,
+      "groups": [
+        {
+          "name": "raw",
+          "start": 0,
+          "end": 36,
+          "max": 0,
+          "changed": 0
+        },
+        {
+          "name": "position",
+          "start": 36,
+          "end": 65,
+          "max": 0,
+          "changed": 0
+        },
+        {
+          "name": "velocity",
+          "start": 65,
+          "end": 94,
+          "max": 1.000000013351432e-10,
+          "changed": 51
+        },
+        {
+          "name": "torque",
+          "start": 94,
+          "end": 123,
+          "max": 0,
+          "changed": 0
+        },
+        {
+          "name": "weight",
+          "start": 123,
+          "end": 124,
+          "max": 0,
+          "changed": 0
+        },
+        {
+          "name": "up",
+          "start": 124,
+          "end": 127,
+          "max": 0,
+          "changed": 0
+        }
+      ]
+    },
+    "commands": 260470,
+    "scalars": 30214520,
+    "maxError": [
+      3.098910017484968e-12,
+      5.684341886080802e-14,
+      1.7763568394002505e-15,
+      9.000000189551827e-10
+    ]
+  },
+  "explicit_zyx_diagnostic": {
+    "trials": 20,
+    "both_metrics_equal": 20
+  }
+}

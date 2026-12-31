@@ -1,0 +1,13 @@
+{
+  "include/codetrack/Rules.h": "7eb74f7e641110c13b719e2bb66d53744232180639f6218d6bfda26e908c893e",
+  "include/codetrack/estimate.h": "8b9b04fb1db3fba57a39cc1722b1c375abe38d0c810af6eb08c917ff4f561653",
+  "include/codetrack/CodeTrack.h": "fc367e9290d0f8db8f9e7f66a4b256c7b5d9280cb6f73cd7a2bf4b77eca0e4d1",
+  "config/motions.json": "b4e8cc9b2db0e978b3c56b1eee1984badf2de7ab81413faef1cc71fc9659872a",
+  "config/dance1_subject3.params": "4b1101ddf9fbdf4a2fc32174aa29c29c57b9a019a2379e67f260e4f15cd24fe5",
+  "sim/native.cpp": "1a6a03ab58715fb55fbdd3e9c10503d336d12881b1214dfe17652eda229bbf51",
+  "sim/run.py": "550dea477db48a86f837891c3ad54cfe0292c0f5ac8c9e1193e9ad669573df3a",
+  "tests/test_law.cpp": "f92ced1f9ce3eb6bcebb109ad9a81bd5b65758287c223d487d590805e160c2a0",
+  "tools/make_reference.py": "94cee8034ea188365581ee6c6ca253fceb2a6d49a55fa7e4aa8da9c7ba3df055",
+  "results/sim_gate_dance1_subject3.csv": "0bd6339b4dce33438e10d08467a330f5439147c8298e59239102ea7602b911f5",
+  "data/lafan1_g1/dance1_subject3.csv": "983ab290f7ac70fcd4baa56ea5321bc48522f613980986e4a0a83c884b940884"
+}

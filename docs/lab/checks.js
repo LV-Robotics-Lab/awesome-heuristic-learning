@@ -401,6 +401,18 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Native MuJoCo and the browser agreed on all 6,144 sweep outcomes and 2,048 validation outcomes. Rounded turn counts differed by up to 0.14 in the sweep and 0.05 in validation.',
       '原生和浏览器版 MuJoCo 逐次对照，6,144 次筛选和 2,048 次验证的成败全部一致。圈数保留两位小数，最大差异分别为 0.14 和 0.05 圈。'),
     'pen/README.md','pen/validation.csv',t('Paired drops','配对结果'));
+  if(id==='codetrack')return row('CodeTrack · MuJoCo 4.2.0',
+    t('Chrome and the original C++ each completed 70/70 simulations. Across 14 conditions and five seeds, Chrome matched the published joint RMSE and peak tilt at the reported precision. The noisy trials use the axis draw order that reproduces those numbers.',
+      'Chrome 和原版 C++ 各自完成 70/70 局仿真。14 种工况各 5 个种子，Chrome 的关节均方根误差和最大倾角与作者公布精度一致。含噪声工况按能复现作者数值的顺序采样旋转轴。'),
+    t('Given identical inputs, the JavaScript and C++ trackers differed by less than 10⁻⁹ across all 260,470 commands. The browser builds the reference from a separate LAFAN1 download. The author reports two hardware runs with a trained standing policy before and after the dance.',
+      '相同输入下，JavaScript 与 C++ 发出的 260,470 条命令，各项绝对差都小于 10⁻⁹。浏览器单独下载 LAFAN1 动作并构建参考。两次真机表现来自作者报告，舞蹈前后的站立使用训练好的策略。'),
+    'codetrack/README.md','codetrack/trials.csv');
+  if(id==='elf3')return row('ELF3 · Gate A · MuJoCo 3.11.0',
+    t('The author reports 12/12 in simulation. A fresh Chrome run passed 12/12. Native Python on this Mac passed 11/12. Turning left, the smallest settled foot spacing was 20.019 cm in Chrome and 19.986 cm on Mac, against a 20 cm minimum.',
+      '作者公布的平地仿真通过 12/12。Chrome 实测 12/12，本机 Mac 原生 Python 实测 11/12。逆时针转向的稳态最小足距，Chrome 为 20.019 厘米，Mac 为 19.986 厘米，门槛为 20 厘米。'),
+    t('With identical sensor packets the largest policy output difference was below 3 × 10⁻¹³. Tracing preserved every browser physics step. This checks the 12 flat-ground cases only. Earlier hardware footage shows support and a fall.',
+      '给定相同传感器输入，策略输出最大差异小于 3 × 10⁻¹³。浏览器开启逐行跟踪后每个物理步均保持一致。仅核验 12 个平地项目。早期真机视频中有人搀扶，最后摔倒。'),
+    'elf3/README.md','elf3/checks.csv');
   if(id==='zero-nn-g1')return row('Zero-NN G1 · MuJoCo 4.2.0',
     t('Chrome and the original Python agreed on all 355 simulation decisions. The three walking and recovery tests passed, followed by 32 direction sequences and 320 double-push trials. Final pelvis coordinates differed by at most 3.14 cm.',
       'Chrome 与原版 Python 的 355 局仿真判定完全一致。三项行走与起身测试、32 局全向指令、320 局双次扰动均通过。骨盆末态各坐标最大偏差 3.14 厘米。'),

@@ -2,6 +2,7 @@
 docs/lab/throw/scene.js -whitespace linguist-vendored
 docs/lab/vendor/mujoco.js -whitespace linguist-vendored
 docs/lab/vendor/mj42/init.js -whitespace linguist-vendored
+docs/lab/vendor/mj311full/init.js -whitespace linguist-vendored
 docs/lab/pybot/python/* -whitespace linguist-vendored
 docs/lab/pybot/LICENSE-*.txt -whitespace linguist-vendored
 docs/lab/pybot/runtime.txt -whitespace linguist-vendored

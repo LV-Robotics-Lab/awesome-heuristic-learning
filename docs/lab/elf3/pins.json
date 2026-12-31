@@ -1,0 +1,56 @@
+{
+  "repo": "MineSunshineone/elf3-heuristic-learning",
+  "revision": "faccdd84fc9f02d219c40d15a6d1533c262bc2fa",
+  "files": {
+    "policy/heuristic_walk.py": [
+      25888,
+      "ece5118309db11a70396375ac1c09828f965e33b81b7597ac51a45ccaf61ca9a"
+    ],
+    "policy/kinematics.py": [
+      6021,
+      "211bfe74cd9d7f9a749d68c84099c43eaa6af98e2f1e541be6807bf87593d211"
+    ],
+    "magic.py": [
+      14941,
+      "225f511f32cff4d198ebf64218295baa24ca4dc2f41aca65bcf84f48d0e69624"
+    ],
+    "sim/env.py": [
+      9929,
+      "aa7f4fccfb0967b5c8574b7e670f491b85f417f710f9816228bb68fb253af76e"
+    ],
+    "sim/perturbations.py": [
+      6831,
+      "316fc4f017ead32a91cc5fc3c3f844ffaab8f1704e1893578ea862d4519be8f6"
+    ],
+    "eval/gate_a.py": [
+      11521,
+      "ff234413c53958f1ee1cc56fd3dea44ae62b81e1cf59083ed988fcfd6d11bb11"
+    ],
+    "eval/benchmark.py": [
+      20723,
+      "2828bba654fc16dc7c97abbbda998c3752a3a24a14349c0d8d32388ad8d746c4"
+    ],
+    "eval/telemetry.py": [
+      7576,
+      "ecd7d4fef27eedd084548711b27fd58b8b0db67933dcfc9ab7f8680f570e4fc0"
+    ],
+    "sim/assets/elf3_flat.xml": [
+      26062,
+      "f2a71d2d13ae9260e68ff6dad1262cb0864118f5bac5b15c444c03f76b73316c"
+    ],
+    "viewer/play_keyboard.py": [
+      9326,
+      "8e1ef9353e9e0da47ab4a1d1bbd2ffcb93623cebf8619fb65029d7101dd469d1"
+    ]
+  },
+  "evidence": {
+    "eval/splits.json": [
+      4810,
+      "215d05d3dca5a05992124d559e91a75ee9b3c34a3ab4a0d8a4f4a77124eedad9"
+    ],
+    "reports/scorecard.json": [
+      81096,
+      "f714963b14da6743a17ac0127ff6bcb4fbedeff3f84ad507c981955bef484976"
+    ]
+  }
+}

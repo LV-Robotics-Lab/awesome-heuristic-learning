@@ -1,0 +1,48 @@
+{
+  "motor": 4800,
+  "keys": 23,
+  "pulses": 450,
+  "callsSeen": {
+    "Environment.step": 2400,
+    "mj_step1": 4800,
+    "Disturbances.noise": 4800,
+    "quantize_dq": 4800,
+    "Environment._imu": 2401,
+    "mju_euler2Quat": 2401,
+    "mju_mulQuat": 2401,
+    "Environment._outer_loop": 2400,
+    "Disturbances.delays": 2400,
+    "HeuristicWalk.step": 2400,
+    "heading": 4800,
+    "HeuristicWalk.estimate": 2400,
+    "observe": 2400,
+    "inverse": 4800,
+    "Leg.moments": 4800,
+    "Environment._motor_loop": 4800,
+    "motor_gains": 4800,
+    "Disturbances.apply": 4800,
+    "mj_step2": 4800,
+    "Disturbances.impact": 4800,
+    "Controls.key": 23,
+    "Environment.friction": 5,
+    "Environment.push": 3,
+    "Disturbances.push": 3
+  },
+  "levels": [
+    80,
+    60,
+    100
+  ],
+  "mu": [
+    0.8,
+    1,
+    1.15,
+    0.45,
+    0.65
+  ],
+  "maxRootMetres": 2.4801138920338417e-10,
+  "maxJointRad": 1.3787893465844192e-9,
+  "rmsJointRad": 4.272025403125183e-11,
+  "maxControlNm": 3.4106711233050646e-7,
+  "maxPushComponentN": 6.463203305884235e-10
+}

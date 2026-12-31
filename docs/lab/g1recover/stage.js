@@ -86,7 +86,8 @@ export function studio(view,_id,initial){
   function fit(){
     const width=camera.aspect,fall=T.MathUtils.clamp((1.10-bounds.max.y)/.78,0,1);
     const facing=mode==='supine'?-1:1;
-    ray.set(-1,.29+.48*fall,facing*(mode==='prone'?.82:.61)).normalize();
+    if(mode==='dance')ray.set(-.29,.18,1).normalize();
+    else ray.set(-1,.29+.48*fall,facing*(mode==='prone'?.82:.61)).normalize();
     right.crossVectors(up,ray).normalize();vertical.crossVectors(ray,right);
     const tan=Math.tan(T.MathUtils.degToRad(camera.fov*.5));
     // Enclose all visible body boxes in the usable space even while lying
