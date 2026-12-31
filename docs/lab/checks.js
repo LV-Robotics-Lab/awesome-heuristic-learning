@@ -154,6 +154,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Chrome and native MuJoCo passed all 3,000 trials at the same stopping times. Final position errors differed by at most 0.157 mm. The controller receives poses and joint feedback directly. An arm must push the passive lid after seating the earbud.',
       'Chrome 和原生 MuJoCo 的 3,000 局都通过，逐局结束时刻一致，最终位置误差最多相差 0.157 毫米。程序直接读取仿真位姿和关节反馈。放好耳机后，机械臂还须推动被动盒盖。'),
     'moyi/README.md','moyi/results.csv');
+  if(id==='golf-robot')return row('Policy Golf · Fetch & Shadow Hand',
+    t('Chrome and native Python agreed on 2,477 of 2,500 final outcomes. All 500 hand trials agreed on the first alignment and final verdict. The trace returned the original actions on all 175,000 identical inputs, including the faster Reach controller.',
+      'Chrome 和原生 Python 在 2,500 局中有 2,477 局末步判定相同。手掌转块的 500 局连首次达标步数也一致。包括加速伸手版在内，逐行追踪在相同输入下的 175,000 次动作与原代码相同。'),
+    t('MuJoCo 3.3.0 uses the original XML and held-out resets. Contact changes the result on 23 slide shots. Chrome ends within 50 mm on 475 starts, native Python on 480. Gymnasium Robotics supplies the models at run time.',
+      'MuJoCo 3.3.0 使用原版 XML 和测试集初始状态。滑盘有 23 局因接触轨迹变化而改变判定。Chrome 有 475 局在末步距目标小于 50 毫米，原生 Python 为 480 局。模型从 Gymnasium Robotics 按需加载。'),
+    'policy-golf/fetch/README.md','policy-golf/fetch/results.csv');
   if(id==='kori-fetch')return row('Fetch · Slide, Push & Pick',
     t('The native Python runs match all 1,664 published trials. Chrome agrees on 1,662 final outcomes. Within the browser, all 83,200 actions match the unmodified controller on identical input.',
       '原生 Python 复现与作者的 1,664 次记录全部相符。浏览器有 1,662 次末步判定一致。同一浏览器观测下，83,200 个动作与未改动的控制器完全一致。'),

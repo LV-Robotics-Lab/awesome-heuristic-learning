@@ -3730,8 +3730,8 @@
     "author": "tantansir",
     "year": 2026,
     "summary": [
-      "Can one extra byte change how a robot moves? Try three Push-T programs, inspect their inputs and test a different push. The study spans 26 tasks in 2,579 bytes of Python.",
-      "多一个字节，机器人会怎么动？切换三版 Push-T，检查每步输入，也可以换个方向推一下。原研究的 26 项程序总计 2,579 字节。"
+      "Four bytes cut the median time to reach a target from 33 decisions to four. Run the arm, a dexterous hand and three Push-T variants. All 26 main policies together take 2,579 bytes.",
+      "多写 4 字节，机械臂首次到达目标的中位步数从 33 降到 4。可以实跑机械臂、灵巧手和三版 Push-T。26 个主程序共 2,579 字节。"
     ],
     "links": {
       "Code": "https://github.com/tantansir/policy-golf/tree/27be6f38f7f6bae18d95d5cf1020db3eb769c311",

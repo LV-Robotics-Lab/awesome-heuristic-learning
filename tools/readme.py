@@ -291,6 +291,8 @@ def bullet(e, site, lang):
             refs.append(link(('Walker','双足')[lang],SITE+('?lang=zh&' if lang else '?')+'env=walker&policy=feedback#classic'))
             refs.append(link(('Drone','无人机')[lang],SITE+('?lang=zh&' if lang else '?')+'control=drone&policy=live&seed=250000#kori-locomotion'))
     if key=='policy-golf':
+        refs.append(link(('Fetch','机械臂')[lang],site+'#golf-robot'))
+        refs.append(link(('Shadow Hand','灵巧手')[lang],SITE+('?lang=zh&' if lang else '?')+'task=hand#golf-robot'))
         refs.append(link(('26 tasks','26 项实测')[lang],links.pop('Reproduction')))
     if key=='bnn':
         refs.append(link(('Experiment index','实验索引')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')))

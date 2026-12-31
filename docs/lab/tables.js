@@ -25,6 +25,7 @@ const programs={
   'kori-adroit':{label:['Adroit Hand','Adroit 灵巧手'],dir:'adroit',physics:'mj42',runtime:'python',custom:true,finish:true},
   'kori-transport':{label:['Transport','协作搬箱'],dir:'transport',runtime:'python',custom:true,finish:true},
   'nero':{label:['NERO · Depth','NERO · 深度'],dir:'nero',physics:'mj42',runtime:'python',custom:true,finish:true},
+  'golf-robot':{label:['Policy Golf','Policy Golf'],dir:'fetch/golf',runtime:'python',custom:true,finish:true},
   'kori-fetch':{label:['Fetch','Fetch 机械臂'],dir:'fetch',physics:'mj42',runtime:'python',custom:true,finish:true},
   'airpods499':{label:['AirPods · 499 B','双耳归仓 · 499 B'],dir:'pods499',physics:'mj42',runtime:'python',finish:true,custom:true},
   'jepa-hl':{label:['JEPA-HL · RGB','JEPA-HL · RGB'],dir:'gain',physics:'mj42',runtime:'python',finish:true},

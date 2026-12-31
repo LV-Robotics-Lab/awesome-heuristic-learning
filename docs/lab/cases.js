@@ -49,6 +49,7 @@ window.labCases = {
   'kori-adroit':['Adroit Hand','Adroit 灵巧手','Relocate · Hammer','Python','physics'],
   'kori-transport':['Transport','协作搬箱','Four agents · VMAS','3,407 B','physics'],
   'nero':['NERO','NERO','Depth · Desk clearing','14,098 B','physics'],
+  'golf-robot':['Policy Golf','Policy Golf','Fetch & Shadow','66 B','physics'],
   'kori-fetch':['Fetch','Fetch 机械臂','Slide · Push · Pick','12,078 B','physics'],
   'airpods499':['SCARA','SCARA','AirPods','499 B','physics'],
   'jepa-hl':['PiPER','PiPER','JEPA-HL','4,856 B','physics'],

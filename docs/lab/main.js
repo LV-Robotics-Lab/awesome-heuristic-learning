@@ -18,6 +18,7 @@ import {settings as evOptions,controls as evControls} from './five4564/controls.
 import {settings as wangOptions,controls as wangControls} from './camera4999/controls.js';
 import {settings as lihuaOptions,controls as lihuaControls} from './piper3658/controls.js';
 import {settings as moyiOptions,controls as moyiControls} from './moyi/controls.js';
+import {settings as golfArmOptions,controls as golfArmControls} from './fetch/golf/controls.js';
 import {settings as fetchOptions,controls as fetchControls} from './fetch/controls.js';
 import {settings as podsOptions,controls as podsControls} from './pods499/controls.js';
 import {settings as gainOptions,controls as gainControls} from './gain/controls.js';
@@ -33,13 +34,13 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=golf1';
+import {attachChecks} from './checks.js?v=golfarm1';
 import {g1Family} from './g1flip/controls.js?v=bones1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=terminal1';
+import {tables,visibleTables,tableParams} from './tables.js?v=golfarm1';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=push2';
@@ -114,6 +115,7 @@ const tableMenus={
   camera4999:[wangOptions,wangControls],
   piper3658:[lihuaOptions,lihuaControls],
   moyi:[moyiOptions,moyiControls],
+  'fetch/golf':[golfArmOptions,golfArmControls],
   fetch:[fetchOptions,fetchControls],
   pods499:[podsOptions,podsControls],
   gain:[gainOptions,gainControls],
@@ -506,7 +508,7 @@ function choose(id,scroll=false,restore=null){
   const reach=id==='pen'?reachControls(search,tr,svg)??rulfControls(search,tr,svg):null;
   const loadUI=loadStudy?loadControls(options,tr,svg):reach;
   const grip=reach?.grip??(id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard');
-  const listingId=reach?(grip.startsWith('rulf')?'rulf':'pen-reach'):id==='hl15mw'?'hl15':entry;
+  const listingId=reach?(grip.startsWith('rulf')?'rulf':'pen-reach'):id==='hl15mw'?'hl15':id==='golf-robot'?'policy-golf':entry;
   const source=window.catalog.entries.find(e=>e.id===listingId);
   const walker=id==='g1walk'?keyboardUI(tr):null;
   const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'&&pool.scene==='cheetah'?tr('Excerpt','原文节选'):tr('Original','原始代码');
@@ -648,7 +650,7 @@ function choose(id,scroll=false,restore=null){
     if(!ready||finishing)return;
     playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
   });
-  if(family?.flip)slider.value='0.5';
+  if(family?.flip||id==='golf-robot')slider.value='0.5';
   family?.bind(panel,(url,focus)=>{
     const expanded=bench.classList.contains('expanded');
     history.replaceState(null,'',url);
@@ -894,8 +896,8 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
-      const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=terminal1');
-      worker=new Worker(new URL('./worker.js?v=terminal1',import.meta.url),{type:'module'});
+      const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=golfarm1');
+      worker=new Worker(new URL('./worker.js?v=golfarm1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

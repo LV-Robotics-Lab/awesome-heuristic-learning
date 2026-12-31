@@ -1,0 +1,35 @@
+.golf-arm .stage-head .table-source{max-width:146px}
+.golf-arm .stage-head .table-task{min-width:0}
+.golf-arm .stage-head .table-layout{font:12px var(--mono);min-width:0}
+.golf-arm .golf-coefficients,.golf-arm .golf-gait button{
+  border:1px solid #ffffff33;color:#fff;cursor:pointer;background:#162325eb;
+  font:500 12px/1.25 var(--sans,system-ui);padding:6px 10px;border-radius:7px
+}
+.golf-arm .golf-coefficients{position:absolute;z-index:2;right:12px;top:54px}
+.golf-arm .golf-gait{
+  position:absolute;z-index:4;box-shadow:0 8px 36px #080e0e77;inset:auto 8px 8px;
+  border:1px solid #697e7d77;background:#111e21f7;border-radius:10px;padding:14px;
+  max-height:calc(100% - 16px);overflow:auto;color:#f2f6f6;font:14px/1.45 var(--sans,system-ui)
+}
+.golf-gait p{color:#ccd5d5;margin:7px 0;font-size:13px}
+.golf-gait>button:first-child{float:right;margin-left:7px}
+.golf-gait button:disabled{opacity:.48}
+.golf-gait output,.golf-gait p:last-of-type{font:12px/1.4 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.golf-matrix{display:grid;grid-template-columns:32px repeat(20,minmax(18px,1fr));margin:10px 0;align-items:center;overflow-x:auto}
+.golf-arm .golf-matrix button,.golf-matrix span{border:none;font:13px/24px var(--mono);padding:0;border-radius:3px}
+.golf-arm .golf-matrix .on{color:#251d16;background:#ff895f}
+.golf-arm .golf-matrix button:hover{box-shadow:inset 0 0 0 1px #f8f8f8}
+@container stage (max-width:580px){
+  .golf-arm .stage-head .table-source{max-width:none}
+  .golf-arm .stage-head .table-task{grid-column:1}
+  .golf-arm .stage-head .table-layout{font-size:11px}
+}
+@container stage (max-width:425px){
+  .golf-arm .fetch-jump{left:53%;max-width:calc(100% - 178px);overflow:hidden;text-overflow:ellipsis}
+  .golf-arm .golf-coefficients{right:8px;top:46px;font-size:11px}
+  .golf-arm .stage-head select:not(.table-source){font-size:11px;padding:4px 2px}
+  .golf-arm .stage-head:not(:has(.table-revision)){grid-template-columns:1.44fr .4fr 1fr}
+  .golf-arm .stage-head:has(.table-revision){grid-template-columns:1.1fr 1fr 1fr}
+  .golf-arm .golf-gait{padding:9px}
+  .golf-gait output,.golf-gait p:last-of-type{font-size:10px}
+}

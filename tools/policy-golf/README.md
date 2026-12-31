@@ -4,6 +4,8 @@
 
 **Try Push-T.** [360 B](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?pushPolicy=360#pixel) reads the disc coordinates and a 96 × 96 image. [257 B](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?pushPolicy=257#pixel) gets the disc and T poses directly. The [283 B hold variant](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?pushPolicy=283&pushSeed=100468#pixel) has a different objective. Run to the first crossing, then finish the episode. On this start coverage falls from 95.18% to 90.41%. [Check the browser against native Python](../push-golf/).
 
+**Try a robot.** On [FetchReach](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=reach&seed=300049#golf-robot), switch between 26 and 30 bytes. Both versions finish inside the target on all 500 starts. The extra four bytes reduce median time to first contact with the goal region from 33 to 4 decisions. On [Shadow Hand](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=hand&seed=300016#golf-robot) the program has to turn the cube and keep it aligned. [See what changes across five tasks](fetch/).
+
 ## What changes on a second machine?
 
 Each program ran once per seed from 300000 through 300499 with the original [episode function][rules]. These are public evaluation starts. They provide a repeatability check on known problems.
