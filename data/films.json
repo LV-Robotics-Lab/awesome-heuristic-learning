@@ -3188,5 +3188,34 @@
       "url": "https://linjiwang.com/g1-code-as-policy/media/office.mp4",
       "source": "https://linjiwang.com/g1-code-as-policy/#watch"
     }
+  ],
+  "robonemesis": [
+    {
+      "label": [
+        "Original benchmark · success",
+        "原基准 · 成功"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/assets/videos/cabinet_bench.mp4",
+      "source": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/#rollouts"
+    },
+    {
+      "label": [
+        "Perturbed scene · failure",
+        "扰动场景 · 失败"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/assets/videos/cabinet_fail.mp4",
+      "source": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/#rollouts"
+    },
+    {
+      "label": [
+        "Independent validator · success in same scene",
+        "独立验证器 · 同场景成功"
+      ],
+      "kind": "video",
+      "url": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/assets/videos/cabinet_validator.mp4",
+      "source": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/#rollouts"
+    }
   ]
 }

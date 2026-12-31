@@ -267,7 +267,7 @@
 - **[Heuristic-NLP · 15 项评测](https://heuristic-nlp.github.io/)** – 十个编程智能体分别用三轮迭代为 15 项语言评测编写程序。 <sub>Heuristic-NLP · 2026</sub> · [代码](https://github.com/heuristic-nlp/heuristic-nlp.github.io) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-nlp-benchmark)
 - **[转笔手势平滑测试](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md)** – 给每个执行器人为施加 1.0 N·m 上限后，四帧平滑将 64 次新落笔中的通过数从 9 次提高到 57 次。 <sub>Christopher Bryan · 2026</sub> · [代码](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pen-smoothing)
 - **[猫还是大象？](https://github.com/ChannelMinusOne/cat-or-elephant)** – 当纹理与轮廓矛盾时，翁家翌的 ImageNet 程序相信哪一个？在 1,200 张冲突图上，它选了 648 次纹理，114 次轮廓。 <sub>ChannelMinusOne · 2026</sub> · [评测器](https://github.com/ChannelMinusOne/cat-or-elephant/blob/37ca8a4dde55249c9981d7dbb22888268814576a/look.py) · [图片](https://github.com/rgeirhos/texture-vs-shape)
-- **[RoboNemesis](https://arxiv.org/abs/2612.35259)** – 主动测试器针对冻结机器人程序的隐含假设生成反例；490 个在固定测试中全通过的程序里，366 个被找到经独立求解器验证的反例。 <sub>Yu et al. · 2026</sub> · [项目页](https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/)
+- **[RoboNemesis](https://arxiv.org/abs/2612.35259)** – 主动测试器针对冻结机器人程序的隐含假设生成反例；490 个在固定测试中全通过的程序里，366 个被找到经独立求解器验证的反例。 <sub>Yu et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-robonemesis)
 
 ## 相关资料
 
