@@ -16,7 +16,7 @@ Gerald uses the same inverse-kinematics workspace for both arms. The bridge runs
 
 ## Rerun and comparison
 
-The [input audit](inputs.json) matched all 320 integration states, targets, fixed placements, four XML models and the PiPER mesh bytes against the original archives. It also verified every force schedule against Gerald’s records. The 640 pushed trials contain 298,400 samples of seven force and torque values. Each binary64 sample matched the published input exactly. Neither the benchmark’s [demonstration data](https://github.com/rippuzzle/11M-ACT/releases/tag/v1.0) nor its video supplies commands to the viewer.
+The [input audit](inputs.json) matched all 320 integration states, goal coordinates, fixed placements, four XML models and the PiPER mesh bytes against the original archives. It also verified every force schedule against Gerald’s records. The 640 pushed trials contain 298,400 samples of seven force and torque values. Each binary64 sample matched the published input exactly. Neither the benchmark’s [demonstration data](https://github.com/rippuzzle/11M-ACT/releases/tag/v1.0) nor its video supplies commands to the viewer.
 
 The native test used CPython 3.12.15 on macOS arm64, MuJoCo 4.2.0, NumPy 2.4.6 and SciPy 1.18.1. **880 of 960** attempts passed. Verdicts, step counts and final-ten counts matched [all 960 published pose records](https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/results/push/pose-public.jsonl). All common fields matched for 847 trials. Reported end poses differed in 110 trials, peak speeds in three and displacement in two. These sets overlap.
 
@@ -29,7 +29,11 @@ The paired native runs give 694 cases in which both controllers passed, 186 in w
 | Markers | 80 / 80 | 78 / 52 | 74 / 24 |
 | Earbud | 80 / 80 | 66 / 65 | 80 / 80 |
 
-The browser run uses Chrome 159.0.8154.113 with CPython 3.14.2, NumPy 2.4.6, SciPy 1.18.0 and MuJoCo 4.2.0 compiled to WebAssembly. Chrome also passed **880 of 960** trials. All verdicts and final-ten counts matched native results. The two runs stopped on the same decision in 959 trials. Both failed the velocity check on [letters, strong push #18](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=jepa&revision=gerald-strong&layout=18#kori-five). Native stopped after 179 decisions, Chrome after 180. Their final positions in that failed trial differed by up to 1.548 m.
+We [reran all 960 Shuai tests](regression.json) in Chrome with the new controller option installed. All command array hashes, step counts, final-ten counts and verdicts matched the [existing Chrome report](../kori/browser.csv).
+
+The browser run uses Chrome 159.0.8154.113 with CPython 3.14.2, NumPy 2.4.6, SciPy 1.18.0 and MuJoCo 4.2.0 compiled to WebAssembly. Chrome also passed **880 of 960** trials. All verdicts and final-ten counts matched native results. The two runs stopped on the same decision in 959 trials. Both failed the velocity check on [letters, strong push #18](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=jepa&revision=gerald-strong&layout=18#kori-five). Native stopped after 179 decisions with a peak absolute velocity of 50.0917. Chrome stopped after 180 with a peak of 50.4166. Both exceeded the limit of 50. Their final positions in that failed trial differed by up to 1.548 m.
+
+Both browser policies use the same [11M-ACT adapter](../../docs/lab/kori/world.js). MuJoCo integrates the scene. JavaScript applies rate limits and scores the resulting states. Native NumPy adds the limited increment to the starting target and subtracts that starting target again before dividing by five. The adapter divides the limited increment directly. These expressions can round differently. We did not isolate a single cause for the trajectory differences.
 
 The command streams were never bit-identical for an entire episode. Across the 842,895 common decisions, all joint and jaw target differences stayed within 10⁻⁶ for 897 of the 960 episodes. The maximum absolute joint difference was 3.3024 rad and the maximum jaw difference was 5.19 mm. These occurred on failed strong letter pushes. For the single length mismatch, the comparison stops before Chrome’s extra command.
 
