@@ -1,0 +1,230 @@
+"""Independent clock, exogenous disturbance and acceptance tests. No policy helpers."""
+from math import acos,cos,pi,degrees
+from hashlib import sha256
+import numpy as np
+import mujoco as mj
+from numba import njit
+from camera import Camera
+import world
+import policy
+
+def names(task):
+    return {'cube':['core','face'],'markers':['pen0','pen1'],'pod':['bud']}.get(task,list('JEPA'))
+
+class Visitor:
+    """A separate, force-limited, sliding paddle. Never writes the block state."""
+    def __init__(self,rng):
+        self.plan=[(int(rng.integers(50,166)),float(rng.uniform(-.138,-.115))) for _ in range(int(rng.integers(1,3)))]
+        self.events=[]
+        self.start=None
+        self.count=0
+    def step(self,d,t):
+        if self.count==len(self.plan): return
+        lag,end=self.plan[self.count]
+        x,y,z=d.xpos[17]
+        if self.start is None:
+            if abs(x+.15)<.008 and abs(y+.148)<.008 and z<.014:
+                self.start=t+lag
+                self.events.append({'start_tick':self.start,'end_m':end})
+            return
+        k=t-self.start
+        if k<0: return
+        d.ctrl[16]=-.4+(.4+end)*(.5-.5*cos(pi*k/85))
+        if k>=170:
+            self.count+=1
+            self.start=None
+
+@njit(cache=True)
+def read_contacts(pairs,dist,body,pad,flags,depth,forbidden,visitor,fixture,addr,force,loads):
+    for idx in range(len(pairs)):
+        g,h=pairs[idx]
+        i,j=body[g],body[h]
+        if i>j:
+            i,j=j,i
+            g,h=h,g
+        if dist[idx]<depth:depth=dist[idx]
+        if i==0 and 17<=j<17+len(flags):
+            flags[j-17]|=16
+        elif 1<=i<=16 or 1<=j<=16:
+            if 1<=i<=16 and 17<=j<17+len(flags) and pad[g]>0:
+                j0=addr[idx]
+                if j0>=0:
+                    loads[j-17,pad[g]-1]+=max(0.,force[j0])
+                flags[j-17]|=pad[g]
+            else:
+                forbidden[g,h]+=1
+        elif 17<=i<17+len(flags):
+            if j==visitor: flags[i-17]|=32
+            if j==fixture: flags[i-17]|=64
+    return depth
+
+class Audit:
+    def __init__(self,m,task):
+        self.task=task
+        self.items=names(task)
+        self.pad=np.zeros(m.ngeom,np.int32)
+        for k,s in enumerate(['Lmpad','Lppad','Rmpad','Rppad']):
+            self.pad[m.geom(s).id]=1<<k
+        self.body=m.geom_bodyid
+        self.forbidden=np.zeros((m.ngeom,m.ngeom),np.int32)
+        self.flags=np.zeros((3800,len(self.items)),np.int32)
+        self.dense=np.zeros((3800,5,len(self.items)),np.int32)
+        self.loads=np.zeros((3800,5,len(self.items),8))
+        self.trace=np.empty((3800,m.nq))
+        self.worst=0.
+        self.visitor=m.body('visitor').id if task=='recovery' else -1
+        self.fixture=m.body('cup' if task=='markers' else 'case').id if task in ('markers','pod') else -1
+        self.limits=m.jnt_range[:16]
+        self.limiterr=0.
+    def record(self,m,d,t):
+        for n,f in enumerate(self.dense[t]):
+            mj.mj_step(m,d)
+            self.worst=read_contacts(d.contact.geom,d.contact.dist,self.body,self.pad,f,self.worst,self.forbidden,self.visitor,self.fixture,d.contact.efc_address,d.efc_force,self.loads[t,n])
+        self.flags[t]=np.bitwise_or.reduce(self.dense[t],axis=0)
+        self.trace[t]=d.qpos
+    def judge(self,m,d,t,side,visitor):
+        task=self.task
+        iscube=task=='cube'
+        flags=self.flags[:t]
+        q=self.trace[:t]
+        problems=[]
+        def check(val,name):
+            if not val: problems.append(name)
+        def gn(g):return m.geom(g).name or m.body(int(m.geom_bodyid[g])).name
+        bad={gn(g)+'/'+gn(h):int(self.forbidden[g,h]) for g,h in np.argwhere(self.forbidden)}
+        check(not bad,'collision')
+        check(self.worst>-.002,'penetration')
+        check(not d.warning.number.any() and np.isfinite(q).all() and abs(d.time-t*.01)<1e-6,'simulation')
+        lim=max((self.limits[:,0]-q[:,:16].min(0)).max(),(q[:,:16].max(0)-self.limits[:,1]).max(),0.)
+        check(lim<.001,'joint_range')
+        check(not (flags[-50:]&15).any(),'not_released')
+        result={'illegal':bad,'max_pen_mm':-1000*self.worst,'max_limit_over':float(lim),'objects':{}}
+        loads=self.loads[:t]
+        left=np.minimum(loads[:,:,:,0],loads[:,:,:,1])
+        right=np.minimum(loads[:,:,:,3],loads[:,:,:,7])
+        intervals={}
+        for i,k in enumerate(self.items):
+            f=flags[:,i]
+            strength=np.maximum(left[:,:,i],right[:,:,i]).max(axis=1)
+            held=strength>.05
+            idx=m.body(k).id
+            z=q[:,18 if iscube else 18+i*7]
+            lift=held & (z>.075)
+            start=np.flatnonzero(lift & ~np.r_[False,lift[:-1]])
+            stop=np.flatnonzero(lift & ~np.r_[lift[1:],False])
+            intervals[k]=[(int(a),int(b)) for a,b in zip(start,stop) if b-a>=9]
+            check(any(b-a>=18 for a,b in intervals[k]),k+'_pinch_lift')
+            pos=d.xpos[idx].copy()
+            mat=d.xmat[idx].reshape(3,3)
+            info={'elevated_pinches':intervals[k],'height_mm':float(z.max()*1000),'position':pos.tolist(),
+                  'support_ticks':int(np.count_nonzero(f[-40:]&(16|64)))}
+            info['peak_weaker_pad_N']=float(strength.max())
+            end=float(z[np.flatnonzero(held)[-1]]) if held.any() else None
+            info['last_pinch_z_m']=end
+            limit={'markers':.085,'pod':.048,'cube':.050}.get(task,.025)
+            if k!='face':check(end is not None and end<limit,k+'_release_height')
+            result['objects'][k]=info
+            if iscube and i==1:continue
+            j=16+7*i
+            trans=1000*np.linalg.norm(q[-40:,j:j+3]-q[-1,j:j+3],axis=1).max()
+            rot=2*degrees(acos(min(1,float(abs(q[-40:,j+3:j+7]@q[-1,j+3:j+7]).min()))))
+            info.update(drift_mm=trans,drift_deg=rot)
+            check(trans<1 and rot<2,k+'_unstable')
+            check(info['support_ticks']>=30,k+'_support')
+            if task in ('letters','recovery'):
+                target=[(i-1.5)*.100,-.148,.010]
+                err=1000*np.linalg.norm(pos-target)
+                a=degrees(acos(np.clip((mat.trace()-1)/2,-1,1)))
+                info.update(error_mm=err,angle_deg=a)
+                check(err<6 and a<5,k+'_placement')
+            elif iscube:
+                both=((left[:,:,0]>.05)&(right[:,:,1]>.05)).any(axis=1)&(z>.09)
+                turn=np.degrees(q[:,23])
+                span=float(np.ptp(turn[both])) if both.any() else 0.
+                a=degrees(acos(np.clip(mat[2,2],-1,1)))
+                info.update(overlap_ticks=int(both.sum()),turn_deg=float(turn[-1]),in_grasp_deg=span,tilt_deg=a)
+                check(sum(both)>=35 and span>84,'bimanual')
+                check(abs(turn[-1]-90)<3 and abs(turn[:40]).max()<2 and abs(turn[-40:]-90).max()<3,'quarter_turn')
+                start=q[39,16:23]
+                pose=2*degrees(acos(min(1.,abs(q[-1,19:23]@start[3:]))))
+                shift=1000*np.linalg.norm(pos[:2]-start[:2])
+                info.update(return_mm=shift,return_deg=pose)
+                check(a<4 and shift<8 and pose<5 and abs(pos[2]-.033)<.001,'cube_pose')
+            elif task=='markers':
+                cup=d.body('cup').xpos
+                foot=pos+.060*mat[:,0]
+                radial=1000*np.linalg.norm((foot-cup)[:2])
+                angle=degrees(acos(np.clip(-mat[2,0],-1,1)))
+                info.update(foot_mm=radial,tilt_deg=angle,base_z_mm=1000*(foot[2]-.01))
+                check(radial<18.5 and abs(foot[2]-.014)<.002 and angle<12 and (f[-40:]&64).any(),k+'_in_cup')
+            elif task=='pod':
+                end=pos+mat@np.array([.0275,.003*side,0])
+                goal=d.body('case').xpos+np.array([side*.014,0,.0105])
+                err=np.linalg.norm((end-goal)[:2])*1000
+                a=degrees(acos(np.clip(-mat[2,0],-1,1)))
+                info.update(slot_mm=err,stem_z_mm=end[2]*1000,tilt_deg=a)
+                check(err<3 and abs(end[2]-.0105)<.002 and a<7 and (f[-40:]&64).any(),'correct_slot')
+        if task=='recovery':
+            check(visitor and visitor.count==len(visitor.plan),'disturbance_count')
+            result['pushes']=visitor.events if visitor else []
+            for ev in result['pushes']:
+                s=ev['start_tick']
+                touch=np.flatnonzero(flags[s:s+170,0]&32)+s
+                disp=float(np.linalg.norm(q[s:s+170,16:18]-q[min(s,t-1),16:18],axis=1).max(initial=0)*1000)
+                ev.update(displacement_mm=disp,touch_ticks=len(touch))
+                check(len(touch)>0 and disp>50 and any(b<s for a,b in intervals['J']) and any(a>touch[-1] for a,b in intervals['J']),'regrasp')
+        return dict(result,passed=not problems,failures=problems)
+
+def trial(task,wide,seed,render=None,save_trace=None,visitor_factory=Visitor):
+    m,d,initial,side,rng=world.setup(task,wide,seed)
+    visitor=visitor_factory(rng) if task=='recovery' and m.nu>16 else None
+    log=Audit(m,task)
+    cam=Camera(m)
+    obs=[]
+    t=0
+    tape=sha256()
+    robot=sha256()
+    images=[]
+    actions=[]
+    def tick(phase):
+        nonlocal t
+        if visitor:visitor.step(d,t)
+        if render and t%4==0:render(m,d,cam,t,phase,log,visitor)
+        log.record(m,d,t)
+        tape.update(d.ctrl.tobytes())
+        t+=1
+    for _ in range(40):tick('SETTLE')
+    gen=policy.play()
+    error=None
+    try:
+        v=next(gen)
+        while t<3540:
+            if v is None:
+                if len(obs)>=25: raise ValueError('too many frames')
+                im=cam.rgb(d)
+                if save_trace:images.append(im.copy())
+                obs.append({'tick':t,'sha256':sha256(im).hexdigest()})
+                v=gen.send(im)
+                continue
+            if len(v)!=16 or not np.isfinite(v).all():raise ValueError('invalid command')
+            d.ctrl[:16]=v
+            robot.update(d.ctrl[:16].astype('<f8').tobytes())
+            if save_trace:actions.append(d.ctrl[:16].copy())
+            tick('CONTROL')
+            v=next(gen)
+        error='timeout'
+    except StopIteration: pass
+    except Exception as exc: error=repr(exc)
+    for _ in range(100+(-t)%4):tick('REST')
+    result=log.judge(m,d,t,side,visitor)
+    for event in result.get('pushes',[]):
+        fresh=next((x['tick'] for x in obs if x['tick']>=event['start_tick']+65),None)
+        event['next_view_tick']=fresh
+        if fresh is None or not any(a>=fresh for a,b in result['objects']['J']['elevated_pinches']):
+            result['failures'].append('no_fresh_view')
+            result['passed']=False
+    if error:
+        result['passed']=False
+        result['failures'].append(error)
+    if save_trace:np.savez_compressed(save_trace,q=log.trace[:t],contact=log.dense[:t],forces=log.loads[:t],rgb=np.array(images),commands=np.array(actions))
+    return dict(task=task,condition='shift' if wide else 'regular',seed=seed,ticks=t,side=side,initial=initial,observations=obs,commands_sha256=tape.hexdigest(),robot_sha256=robot.hexdigest(),**result)

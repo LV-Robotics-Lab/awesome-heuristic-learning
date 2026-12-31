@@ -1,0 +1,44 @@
+.giuliano .stage-head .table-task{min-width:78px}
+.giuliano .stage-head .table-layout{min-width:68px}
+.giuliano .table-actions{max-width:calc(100% - 74px);flex-wrap:wrap}
+.giuliano .table-actions .pool-finish{position:static}
+.giuliano .table-actions button,.giuliano .rgb-status{
+  border:1px solid #515b55;border-radius:7px;background:#1b201ff2;color:#f1f5f3;
+  padding:7px 10px;font:500 12px/1.35 var(--sans,system-ui)
+}
+.giuliano .table-actions button{white-space:nowrap}
+.giuliano .table-actions button:hover{border-color:#bfc8c2}
+.giuliano .rgb-status{
+  left:auto;right:12px;top:10px;max-width:calc(100% - 164px);
+  overflow-wrap:anywhere;color:#a6edbf;font-variant-numeric:tabular-nums
+}
+.giuliano .rgb-status.warning{background:#552b17f2;color:#ffdfca;border-color:#cc774e}
+.giuliano .piper-camera[aria-expanded=true]{
+  width:min(642px,calc(100% - 20px),calc(var(--stage)*1.3 - 60px));
+  left:50%;top:50%;transform:translate(-50%,-50%)
+}
+.giuliano:has(.piper-camera[aria-expanded=true]) :is(.table-actions,.rgb-status,.home){visibility:hidden}
+@container stage (max-width:465px){
+  .giuliano .rgb-status{right:8px;top:7px;max-width:calc(100% - 114px)}
+  .giuliano .table-actions{left:8px;bottom:10px;gap:4px}
+  .giuliano .table-actions button,.giuliano .rgb-status{padding:6px 8px;font-size:11.5px}
+  .giuliano .measure>span{flex-direction:column;align-items:center;gap:2px}
+}
+@container stage (max-width:340px){
+  .giuliano .table-actions button{font-size:11px;padding:6px}
+  .giuliano .measure>span{font-size:10.5px}
+}
+.giuliano .stage-head .table-shift{min-width:77px}
+.giuliano .table-status{font-variant-numeric:tabular-nums}
+.giuliano .piper-camera canvas{max-width:100%;height:auto}
+@container stage (max-width:400px){
+  .giuliano.tabletop .stage-head{grid-template-columns:1.05fr .96fr .77fr}
+  .giuliano.tabletop .stage-head select{min-width:0}
+  .giuliano .measure>span{font-size:10.5px}
+}
+@container editor (max-width:460px){
+  .giuliano .watch .hint{font-size:0;padding:4px 5px}
+  .giuliano .watch .hint::after{content:'?';font:600 14px/1 var(--sans,system-ui)}
+  .giuliano .editor:has(.picked) .watch .hint::after{content:'×'}
+  .giuliano .watch output{white-space:normal;line-height:1.2}
+}

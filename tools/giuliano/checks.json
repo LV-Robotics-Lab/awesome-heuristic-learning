@@ -1,0 +1,300 @@
+{
+  "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/tree/0081bbf8f5d2354ab49f61babffc41308d26b0c8",
+  "native": {
+    "python": "3.10.22",
+    "system": "Darwin",
+    "arch": "arm64",
+    "mujoco": "3.3.7",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "numba": "0.61.2",
+    "totals": {
+      "tested": 5000,
+      "passed": 5000,
+      "frame_count": 16222,
+      "matching_frames": 15578,
+      "matching_passed": 5000,
+      "matching_ticks": 5000,
+      "matching_observations": 4465,
+      "matching_commands_sha256": 753,
+      "matching_robot_sha256": 1457
+    }
+  },
+  "published_ticks": 6336360,
+  "native_ticks": 6336360,
+  "native_pushes": 1476,
+  "native_max_penetration_mm": 0.9391806621456482,
+  "native_max_initial_delta": 1.1102230246251565e-16,
+  "native_jsonl_sha256": "78c841bcf160fbfbcc5617f2da242eb2716299e3a2a984b75d9f06111c75b91b",
+  "chrome": "159.0.8154.113",
+  "chrome_layouts_per_stratum": [
+    0,
+    124,
+    249,
+    374,
+    499
+  ],
+  "chrome_vs_native": {
+    "tested": 50,
+    "passed": 50,
+    "matching_outcome": 50,
+    "matching_ticks": 50,
+    "frames": 175,
+    "matching_frames": 170,
+    "matching_commands": 1,
+    "matching_robot": 1,
+    "matching_contact": 48,
+    "max_command_m": 1.8286237958527185e-05,
+    "max_command_rad": 9.660856189466771e-05
+  },
+  "chrome_max_force_delta_N": 0.01803088349131121,
+  "chrome_max_qpos_delta_raw": 0.001277137128489203,
+  "totals": {
+    "tested": 5000,
+    "published_pass": 5000,
+    "native_pass": 5000,
+    "chrome_tested": 50,
+    "chrome_pass": 50,
+    "native_ticks_match_published": 5000,
+    "native_frames": 16222,
+    "native_frames_match_published": 15578,
+    "native_tape_match_published": 753,
+    "native_robot_match_published": 1457,
+    "chrome_frames": 175,
+    "chrome_frames_match_native": 170,
+    "chrome_frames_match_published": 173,
+    "chrome_tape_match_native": 1,
+    "chrome_robot_match_native": 1,
+    "chrome_tape_match_published": 0,
+    "chrome_robot_match_published": 0,
+    "changed_contact_flags_vs_native": 2
+  },
+  "by_group": [
+    {
+      "task": "letters",
+      "split": "regular",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    },
+    {
+      "task": "letters",
+      "split": "shift",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    },
+    {
+      "task": "cube",
+      "split": "regular",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    },
+    {
+      "task": "cube",
+      "split": "shift",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    },
+    {
+      "task": "markers",
+      "split": "regular",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    },
+    {
+      "task": "markers",
+      "split": "shift",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    },
+    {
+      "task": "pod",
+      "split": "regular",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    },
+    {
+      "task": "pod",
+      "split": "shift",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    },
+    {
+      "task": "recovery",
+      "split": "regular",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    },
+    {
+      "task": "recovery",
+      "split": "shift",
+      "tested": 500,
+      "published_pass": 500,
+      "native_pass": 500,
+      "chrome_tested": 5,
+      "chrome_pass": 5
+    }
+  ],
+  "native_vs_published_npz": [
+    {
+      "task": "letters",
+      "seed": "6444669527995886661",
+      "rgb": {
+        "pixels_changed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": {
+        "max_abs": 0.0,
+        "changed": 0
+      },
+      "q": {
+        "max_abs": 5.553349332801548e-06,
+        "changed": 56015
+      },
+      "contact": {
+        "changed_flags": 0
+      },
+      "forces": {
+        "max_abs": 2.5851643492558196e-08,
+        "changed": 7286
+      }
+    },
+    {
+      "task": "cube",
+      "seed": "7283219223103901097",
+      "rgb": {
+        "pixels_changed": [
+          0
+        ]
+      },
+      "commands": {
+        "max_abs": 5.551115123125783e-17,
+        "changed": 13
+      },
+      "q": {
+        "max_abs": 1.9503897517891546e-05,
+        "changed": 13802
+      },
+      "contact": {
+        "changed_flags": 0
+      },
+      "forces": {
+        "max_abs": 1.701572305279342e-08,
+        "changed": 5907
+      }
+    },
+    {
+      "task": "markers",
+      "seed": "7196383863912927705",
+      "rgb": {
+        "pixels_changed": [
+          0
+        ]
+      },
+      "commands": {
+        "max_abs": 2.7755575615628914e-17,
+        "changed": 13
+      },
+      "q": {
+        "max_abs": 1.2612133559741778e-13,
+        "changed": 11365
+      },
+      "contact": {
+        "changed_flags": 0
+      },
+      "forces": {
+        "max_abs": 1.0835776720341528e-13,
+        "changed": 5035
+      }
+    },
+    {
+      "task": "pod",
+      "seed": "6969400308621247486",
+      "rgb": {
+        "pixels_changed": [
+          0
+        ]
+      },
+      "commands": {
+        "max_abs": 1.1102230246251565e-16,
+        "changed": 5
+      },
+      "q": {
+        "max_abs": 2.132643089902686e-08,
+        "changed": 5812
+      },
+      "contact": {
+        "changed_flags": 0
+      },
+      "forces": {
+        "max_abs": 3.965690847707037e-06,
+        "changed": 1837
+      }
+    },
+    {
+      "task": "recovery",
+      "seed": "8034088075148281280",
+      "rgb": {
+        "pixels_changed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": {
+        "max_abs": 0.0,
+        "changed": 0
+      },
+      "q": {
+        "max_abs": 2.8119681447419238e-06,
+        "changed": 86711
+      },
+      "contact": {
+        "changed_flags": 0
+      },
+      "forces": {
+        "max_abs": 4.569176370594619e-09,
+        "changed": 10962
+      }
+    }
+  ],
+  "results_csv_sha256": "2b9316e66aae0e960374b9a3e29f0901d1649e0e736c116a48e5f00e10d2d750"
+}

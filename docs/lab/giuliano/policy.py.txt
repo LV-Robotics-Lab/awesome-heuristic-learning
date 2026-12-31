@@ -1,0 +1,119 @@
+"""RGB in, 16 actuator references out. Planar complex coordinates in mm."""
+import numpy as np
+import cv2
+from math import sin, cos, pi
+
+def play():
+    H = pi/2
+    def unit(a):
+        return np.exp(1j*a)
+    home = [[-390+0j,190,0,0,0,34],[390+0j,190,0,0,0,34]]
+    q = np.array(home)
+
+    def move(arm,*steps):
+        for ticks,*goal in steps:
+            start = q[arm].copy()
+            for k in range(1,ticks+1):
+                f = k/ticks
+                q[arm] = start+(goal-start)*(f*f*(3-2*f))
+                cmd = []
+                for x,z,a,b,r,g in q:
+                    a,b,r = a.real,b.real,r.real
+                    x += 100*sin(b)*unit(a)
+                    cmd.extend([x.imag/1000,(z.real+100*cos(b))/1000,
+                                x.real/1000,a,b,r,g.real/1000,g.real/1000])
+                yield cmd
+
+    def pick(i,x,a,h,g,l):
+        return move(i,(60,x,138,a,0,0,g),(42,x,h,a,0,0,g),
+                    (20,x,h,a,0,0,l),(48,x,150,a,0,0,l))
+
+    def put(i,x,a,b,h,l,g):
+        return move(i,(76,x,248 if h>100 else 150,a,b,0,l),
+                    (47,x,h,a,b,0,l),(18,x,h,a,b,0,g),
+                    (42,x,165,a,b,0,g),(64,*home[i]))
+
+    def mask(rgb):
+        p = cv2.findNonZero(cv2.inRange(im,tuple(v-13 for v in rgb),
+                                        tuple(v+13 for v in rgb)))
+        if p is None:
+            return np.array([])
+        x,y = p[:,0].T
+        return (x-660+1j*(480-y))/2
+
+    def angle(z):
+        return np.angle(((z-z.mean())**2).mean())/2
+
+    def glyph(j,z):
+        a = angle((z-z.mean())*unit(-[1.009,H,.961,H][j]))
+        return z.mean()-[8.5-13j,-5,-4+10j,-3.4j][j]*unit(a),a
+
+    im = yield
+    J,E,P,A = (25,114,222),(22,165,84),(229,50,63),(246,188,25)
+    if len(mask(E))>500:
+        placed = set()
+        for _ in range(8):
+            for j,rgb in enumerate((J,E,P,A)):
+                z = mask(rgb)
+                x,a = glyph(j,z)
+                y = (j-1.5)*100-148j
+                if abs(x-y)<5 and abs(a)<.06:
+                    continue
+                if j in placed:
+                    for _ in range(4):
+                        yield from move(0,(18,*home[0]))
+                        im = yield
+                        new = mask(rgb)
+                        if abs(new.mean()-z.mean())<.4:
+                            break
+                        z = new
+                    else:
+                        continue
+                    x,a = glyph(j,new)
+                placed.add(j)
+                r = [23,-23-17.5j,-23-18j,-19j][j]
+                b = H if j<3 else 0
+                i = int(j>1)
+                yield from pick(i,x+r*unit(a),a+b,10,13,4)
+                yield from put(i,y+r,b,0,11,4,13)
+                break
+            else:
+                return
+            im = yield
+        return
+
+    cup = mask((58,178,174))
+    if len(cup):
+        def pen(i,rgb):
+            z = mask(rgb)
+            s = 2*i-1
+            yield from pick(i,z.mean(),angle(z),10,17,6)
+            yield from move(i,(74,cup.mean()+s*(108+35j),249,H*s,H-.02,0,6))
+            yield from put(i,cup.mean()+s*13.6j,H*s,H-.02,125,6,16)
+        for _,cmd in zip(pen(0,J),pen(1,P)):
+            yield cmd
+        return
+
+    o = mask((245,126,24))
+    if len(o):
+        x = np.r_[o,mask(A)].mean()
+        a = np.angle(o.mean()-x)
+        p = x-11*unit(a)
+        y = x+22*unit(a)
+        yield from pick(0,p,a,33,42,29)
+        yield from move(1,(62,y+72*unit(a),150,a,H,0,42),(36,y,150,a,H,0,42),
+                        (21,y,150,a,H,0,29),(71,y,150,a,H,H,29),
+                        (20,y,150,a,H,H,42),(43,y+96*unit(a),150,a,H,H,42),
+                        (68,*home[1]))
+        yield from put(0,p,a,0,34,29,42)
+        return
+
+    vent = mask((28,40,56))
+    a = angle(vent*1j)
+    x = vent.mean()+3*unit(a)
+    w = mask((242,245,248))
+    u = (w-x)/unit(a)
+    side = np.sign(u[(u.real>13)&(u.real<27)&(abs(u.imag)<9)].imag.mean())
+    y = w[abs(w-x)>38].mean()+11*side-1.1j
+    yield from pick(1,x,a,8,14,5)
+    yield from put(1,y,-H,H,41,5,11)

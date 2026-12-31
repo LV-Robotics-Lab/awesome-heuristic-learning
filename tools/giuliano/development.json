@@ -1,0 +1,171 @@
+{
+  "chrome": "159.0.8154.113",
+  "checks_sha256": "70c20f456bad648aa214d0de50361fc0b2ef4d0b869140089d0e4e935de4e4b6",
+  "development": [
+    {
+      "task": "letters",
+      "seed": 82,
+      "mode": "idle",
+      "ticks": 140,
+      "frames": 1,
+      "passed": false,
+      "failures": [
+        "J_pinch_lift",
+        "J_release_height",
+        "J_placement",
+        "E_pinch_lift",
+        "E_release_height",
+        "E_placement",
+        "P_pinch_lift",
+        "P_release_height",
+        "P_placement",
+        "A_pinch_lift",
+        "A_release_height",
+        "A_placement"
+      ]
+    },
+    {
+      "task": "letters",
+      "seed": 82,
+      "mode": "active",
+      "ticks": 1808,
+      "frames": 5,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "task": "cube",
+      "seed": 82,
+      "mode": "idle",
+      "ticks": 140,
+      "frames": 1,
+      "passed": false,
+      "failures": [
+        "core_pinch_lift",
+        "core_release_height",
+        "bimanual",
+        "quarter_turn",
+        "face_pinch_lift"
+      ]
+    },
+    {
+      "task": "cube",
+      "seed": 82,
+      "mode": "active",
+      "ticks": 880,
+      "frames": 1,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "task": "markers",
+      "seed": 82,
+      "mode": "idle",
+      "ticks": 140,
+      "frames": 1,
+      "passed": false,
+      "failures": [
+        "pen0_pinch_lift",
+        "pen0_release_height",
+        "pen0_in_cup",
+        "pen1_pinch_lift",
+        "pen1_release_height",
+        "pen1_in_cup"
+      ]
+    },
+    {
+      "task": "markers",
+      "seed": 82,
+      "mode": "active",
+      "ticks": 632,
+      "frames": 1,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "task": "pod",
+      "seed": 82,
+      "mode": "idle",
+      "ticks": 140,
+      "frames": 1,
+      "passed": false,
+      "failures": [
+        "bud_pinch_lift",
+        "bud_release_height",
+        "correct_slot"
+      ]
+    },
+    {
+      "task": "pod",
+      "seed": 82,
+      "mode": "active",
+      "ticks": 560,
+      "frames": 1,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "task": "recovery",
+      "seed": 82,
+      "mode": "idle",
+      "ticks": 140,
+      "frames": 1,
+      "passed": false,
+      "failures": [
+        "J_pinch_lift",
+        "J_release_height",
+        "J_placement",
+        "E_pinch_lift",
+        "E_release_height",
+        "E_placement",
+        "P_pinch_lift",
+        "P_release_height",
+        "P_placement",
+        "A_pinch_lift",
+        "A_release_height",
+        "A_placement",
+        "disturbance_count"
+      ]
+    },
+    {
+      "task": "recovery",
+      "seed": 82,
+      "mode": "active",
+      "ticks": 2244,
+      "frames": 7,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "task": "recovery",
+      "seed": 31,
+      "mode": "active",
+      "ticks": 2264,
+      "frames": 8,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "task": "recovery",
+      "seed": 31,
+      "mode": "stale",
+      "ticks": 3604,
+      "frames": 16,
+      "passed": false,
+      "failures": [
+        "J_placement",
+        "E_pinch_lift",
+        "E_release_height",
+        "E_placement",
+        "P_pinch_lift",
+        "P_release_height",
+        "P_placement",
+        "A_pinch_lift",
+        "A_release_height",
+        "A_placement",
+        "regrasp",
+        "no_fresh_view"
+      ]
+    }
+  ]
+}

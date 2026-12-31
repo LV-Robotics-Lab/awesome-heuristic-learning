@@ -1,0 +1,142 @@
+"""Orthographic CPU RGB sensor over the live MuJoCo geometry, plus a lit observer.
+Every visible geom is projected, including the hands. No object or task metadata
+is used to select, color, hide, or annotate any object in the observation.
+"""
+import math
+import cv2
+import numpy as np
+import mujoco as mj
+from numba import njit
+cv2.setNumThreads(1)
+
+def mesh(t,s):
+    T=mj.mjtGeom
+    if t==T.mjGEOM_BOX:
+        v=np.array([[1 if (i>>j)&1 else -1 for j in range(3)] for i in range(8)])*s
+        f=[]
+        for a,b,c,d in [(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]:
+            f.extend([(a,b,c),(a,c,d)])
+        return v,f
+    n=24
+    v,f=[],[]
+    if t==T.mjGEOM_CYLINDER:
+        rings=[(0,-s[1]),(s[0],-s[1]),(s[0],s[1]),(0,s[1])]
+    elif t==T.mjGEOM_CAPSULE:
+        rings=[(s[0]*math.cos(a),s[0]*math.sin(a)+s[1]*k) for k in (-1,1) for a in np.linspace(min(0,k)*math.pi/2,max(0,k)*math.pi/2,7)]
+    elif t==T.mjGEOM_SPHERE:
+        rings=[(s[0]*math.cos(a),s[0]*math.sin(a)) for a in np.linspace(-math.pi/2,math.pi/2,13)]
+    else: raise ValueError(t)
+    for j,(r,z) in enumerate(rings):
+        for i in range(n):
+            v.append((r*math.cos(math.tau*i/n),r*math.sin(math.tau*i/n),z))
+            if j:
+                a=j*n+i
+                b=j*n+(i+1)%n
+                f.extend([(a,b,b-n),(a,b-n,a-n)])
+    return np.array(v),f
+
+@njit(cache=True)
+def raster(xyz,tri,width,height,colors,lit):
+    pix=np.full((height,width,3),28,np.uint8)
+    depth=np.full((height,width),-100.,np.float32)
+    for i in range(len(tri)):
+        a,b,c=tri[i]
+        x,y,z=xyz[a]
+        u,v,w=xyz[b]
+        l,m,n=xyz[c]
+        i0=max(0,math.ceil(min(x,u,l)))
+        i1=min(width-1,math.floor(max(x,u,l)))
+        j0=max(0,math.ceil(min(y,v,m)))
+        j1=min(height-1,math.floor(max(y,v,m)))
+        if i0>i1 or j0>j1: continue
+        u-=x; v-=y; w-=z
+        l-=x; m-=y; n-=z
+        t=u*m-v*l
+        if abs(t)<1e-9: continue
+        s=1./t
+        r,g,b=colors[i]
+        for py in range(j0,j1+1):
+            k=py-y
+            for px in range(i0,i1+1):
+                h=px-x
+                a=(h*m-k*l)*s
+                if a< -1e-8 or a>1.00000001: continue
+                f=(u*k-v*h)*s
+                if f< -1e-8 or a+f>1.00000001: continue
+                p=z+a*w+f*n
+                if p>depth[py,px]:
+                    depth[py,px]=p
+                    pix[py,px,0]=r
+                    pix[py,px,1]=g
+                    pix[py,px,2]=b
+    return pix,depth
+
+def unit(x):
+    return x/np.linalg.norm(x)
+class Camera:
+    def __init__(self,m):
+        vs,ids,faces,cs=[],[],[],[]
+        for i in range(m.ngeom):
+            v,f=mesh(m.geom_type[i],m.geom_size[i])
+            faces.extend(np.asarray(f)+len(vs))
+            ids.extend([i]*len(v))
+            vs.extend(v)
+            cs.extend([m.geom_rgba[i,:3]]*len(f))
+        self.v=np.array(vs)
+        self.ids=np.array(ids)
+        self.f=np.array(faces,np.int32)
+        self.col=np.rint(np.array(cs)*255).astype(np.uint8)
+    def points(self,d):
+        return np.einsum('ijk,ik->ij',d.geom_xmat[self.ids].reshape(-1,3,3),self.v)+d.geom_xpos[self.ids]
+    def rgb(self,d):
+        p=self.points(d)
+        p[:,:2]=p[:,:2]*(2000,-2000)+(660,480)
+        return raster(p,self.f,1320,960,self.col,False)[0]
+    def photo(self,d,width,height,span,center,eye=(.27,-.72,1.42)):
+        p=self.points(d)
+        a,b,c=p[self.f].transpose(1,0,2)
+        normal=np.cross(b-a,c-a)
+        normal/=np.maximum(1e-12,np.linalg.norm(normal,axis=1))[:,None]
+        view=unit(np.array(eye))
+        normal*=np.sign(normal@view)[:,None]
+        light=unit(np.array([-.48,-.38,1.]))
+        ratio=.68+.39*np.maximum(0,normal@light)+.045*normal[:,2]
+        col=np.clip(self.col*ratio[:,None],0,255).astype(np.uint8)
+        right=unit(np.cross([0,0,1],view))
+        up=np.cross(view,right)
+        mat=np.array([right,-up,view]).T
+        scale=width/span
+        q=(p-center)@mat
+        q[:,:2]=q[:,:2]*scale+(width/2,height/2)
+        im,z=raster(q,self.f,width,height,col,True)
+        # Orthographic shadow map and a local ambient contact term.
+        sh=p.copy()
+        sh[:,:2]-=p[:,2:3]*light[:2]/light[2]
+        sh[:,:2]=sh[:,:2]*scale+(width*.68,height*.78)
+        depth=raster(sh,self.f,int(width*1.4),int(height*1.65),col,False)[1]
+        intensity=shadow(z,depth,mat,light,np.array(center,dtype=float),scale)
+        blur=cv2.GaussianBlur(intensity,(0,0),width*.0023)
+        return np.clip(im*blur[:,:,None],0,255).astype(np.uint8)
+
+@njit(cache=True)
+def shadow(z,dep,mat,light,center,scale):
+    h,w=z.shape
+    out=np.ones((h,w),np.float32)
+    for j in range(h):
+        for i in range(w):
+            t=z[j,i]
+            if t< -50: continue
+            x=(i-w*.5)/scale
+            y=(j-h*.5)/scale
+            a=center[0]+x*mat[0,0]+y*mat[0,1]+t*mat[0,2]
+            b=center[1]+x*mat[1,0]+y*mat[1,1]+t*mat[1,2]
+            c=center[2]+x*mat[2,0]+y*mat[2,1]+t*mat[2,2]
+            u=round((a-c*light[0]/light[2])*scale+w*.68)
+            v=round((b-c*light[1]/light[2])*scale+h*.78)
+            if 0<=v<dep.shape[0] and 0<=u<dep.shape[1] and dep[v,u]-c>.0015:
+                out[j,i]=.76 if dep[v,u]-c<.08 else .88
+            if 6<=i<w-6 and 6<=j<h-6:
+                for k,l in ((-6,0),(6,0),(0,6),(0,-6)):
+                    y0=z[j+l,i+k]-t
+                    if .004<y0<.052: out[j,i]-=.055
+    return out

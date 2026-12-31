@@ -1,0 +1,223 @@
+"""Procedural MJCF. All lengths in m, all joint angles in rad."""
+import numpy as np
+import mujoco as mj
+from math import cos, sin, pi
+from functools import lru_cache
+
+TASKS = ('letters','cube','markers','pod','recovery')
+BLUE,GREEN,RED,GOLD = (25,114,222),(22,165,84),(229,50,63),(246,188,25)
+WHITE,INK,STEEL,IVORY,SEA = (242,245,248),(28,40,56),(91,116,130),(190,204,202),(58,178,174)
+ORANGE = (245,126,24)
+def seq(x):
+    return ' '.join('%.10g'%v for v in x)
+def geom(c,p,s,tag='',kind='box',visual=False,extra=''):
+    props='group="2" contype="0" conaffinity="0" mass="0"' if visual else ''
+    name=f'name="{tag}"' if tag else ''
+    return f'<geom {props} {name} type="{kind}" pos="{seq(p)}" size="{seq(s)}" rgba="{seq(np.array(c)/255)} 1" {extra}/>'
+def trim(c,p,s,kind='box',extra=''):
+    return geom(c,p,s,'',kind,True,extra)
+def joint(name,i,t,axis,lim,mass):
+    return (f'<joint name="{name}" type="{t}" axis="{axis}" range="{lim}" armature="{mass}"/>'
+            f'<inertial mass="{i}" pos="0 0 0" diaginertia=".000035 .000035 .000035"/>')
+def body(name):
+    return f'<body name="{name}" gravcomp="1">'
+def robot(n,d):
+    # Gantry: Y truck, Z elevator, X boom, Z-Y-Z wrist, independent jaws.
+    c=SEA if d<0 else (248,143,76)
+    s=geom(INK,(d*.472,0,.013),(.037,.341,.018))+trim(STEEL,(d*.472,0,.034),(.017,.34,.004))
+    s+=body(n+'rail')+joint(n+'y',.45,'slide','0 1 0','-.33 .33',.10)
+    s+=geom(INK,(d*.472,0,.308),(.028,.027,.269))+trim(STEEL,(d*.455,-.028,.275),(.008,.003,.215))
+    s+=trim(c,(d*.472,0,.580),(.028,.027,.005))
+    s+=body(n+'lift')+joint(n+'z',.32,'slide','0 0 1','.032 .49',.09)
+    s+=geom(STEEL,(d*.472,0,.064),(.039,.04,.038))+trim(c,(d*.472,-.041,.064),(.032,.002,.008))
+    s+=body(n+'reach')+joint(n+'x',.19,'slide','1 0 0',('-.427 .32' if d<0 else '-.32 .427'),.10)
+    s+=geom(IVORY,(d*.288,0,.064),(.264,.019,.015))+trim(INK,(d*.288,0,.079),(.263,.01,.002))
+    s+=trim(STEEL,(d*.288,-.019,.063),(.263,.002,.004))
+    s+=body(n+'az')+joint(n+'a',.038,'hinge','0 0 1','-3.5 3.5',.0014)
+    s+=geom(INK,(0,0,.049),(.030,.021),'','cylinder')+trim(c,(0,0,.057),(.031,.003),'cylinder')
+    s+=body(n+'el')+joint(n+'b',.04,'hinge','0 1 0','-1.9 1.9',.0013)
+    s+=geom(STEEL,(0,0,0),(.025,),'','sphere')
+    s+=body(n+'tool')+joint(n+'r',.065,'hinge','0 0 1','-3.5 3.5',.00085)
+    s+=geom(INK,(0,0,-.030),(.021,.018),'','cylinder')+trim(c,(0,0,-.043),(.022,.003),'cylinder')
+    s+=geom(IVORY,(0,0,-.055),(.015,.052,.010))
+    for j in [-1,1]:
+        q=n+('m' if j<0 else 'p')
+        s+=body(q)+joint(q,.019,'slide',f'0 {j} 0','0 .045',.006)
+        s+=geom(STEEL,(0,j*.007,-.071),(.009,.006,.006))
+        s+=geom(INK,(0,j*.0045,-.087),(.005,.002,.012))
+        s+=geom((51,66,77),(0,j*.003,-.100),(.006,.003,.006),q+'pad',extra='friction="1.65 .004 .0003" condim="6" priority="2"')
+        s+='</body>'
+    a=''
+    for k,kp,kv,force in zip('yzxabrmp',[20500,16200,11800,34,30,23,1600,1600],[326,236,166,.48,.43,.30,12,12],[100,95,75,6,6,5,7,7]):
+        a+=f'<position joint="{n+k}" kp="{kp}" kv="{kv}" forcerange="-{force} {force}"/>'
+    return s+'</body>'*6,a
+
+def letters():
+    # Genuine open glyphs, built up from rigid strokes, no backing plates.
+    out=''
+    strokes=[
+        [(23,0,7,42),(0,-35,16,7),(-23,-27,7,15)],
+        [(-23,0,7,42),(7,35,23,7),(4,0,20,7),(7,-35,23,7)],
+        [(-23,0,7,42),(7,35,23,7),(7,0,23,7),(23,17.5,7,10.5)],
+        [(-17.6,0,7,42,-.32),(17.6,0,7,42,.32),(0,-19,17,7)]]
+    for k,c,parts in zip('JEPA',(BLUE,GREEN,RED,GOLD),strokes):
+        out+=f'<body name="{k}"><freejoint/>'
+        for x,y,w,h,*ang in parts:
+            out+=geom(c,(x/1000,y/1000,0),(w/1000,h/1000,.01),extra=f'euler="0 0 {ang[0] if ang else 0}" density="490"')
+        out+='</body>'
+    return out
+def puzzle():
+    # A free 2-layer block plus one independently turning physical layer.
+    h=.033
+    s='<body name="core"><freejoint/>'+geom(INK,(-.011,0,0),(.022,h,h),extra='density="255"')
+    for ix in range(3):
+        if ix==2:
+            s+='<body name="face" pos=".022 0 0"><joint name="turn" axis="1 0 0" frictionloss=".002" damping=".0006"/>'
+            s+=geom(INK,(0,0,0),(.01095,h,h),extra='density="255"')
+        for iy in range(3):
+            for iz in range(3):
+                a=[ix,iy,iz]
+                for axis,pair in enumerate([(GREEN,BLUE),(ORANGE,RED),(WHITE,GOLD)]):
+                    if a[axis]==1: continue
+                    col=pair[a[axis]//2] if ix!=2 or axis==0 else [(GOLD,WHITE),(RED,ORANGE)][axis-1][a[axis]//2]
+                    p=[(i-1)*.022 for i in a]
+                    p[axis]=(a[axis]-1)*.03308
+                    if ix==2: p[0]-=.022
+                    size=[.01028]*3
+                    size[axis]=.00010
+                    s+=trim(col,p,size)
+    return s+'</body></body>'
+def pens():
+    s=''
+    for i,c in enumerate((BLUE,RED)):
+        s+=f'<body name="pen{i}"><freejoint/>'
+        s+=geom(WHITE,(0,0,0),(.010,.060),'','capsule',extra='euler="0 1.57079632679 0" density="425" condim="6" friction=".8 .002 .001"')
+        for x,l,r,b in [(-.050,.020,.01012,c),(.067,.003,.01012,INK),(-.025,.002,.01014,STEEL),(.008,.017,.01012,IVORY)]:
+            s+=trim(b,(x,0,0),(r,l),'cylinder','euler="0 1.57079632679 0"')
+        s+='</body>'
+    s+='<body name="cup">'+geom(SEA,(0,0,.002),(.031,.002),'','cylinder')
+    for a in np.arange(16)*pi/8:
+        s+=geom(SEA,(.029*cos(a),.029*sin(a),.049),(.002,.00585,.045),extra=f'euler="0 0 {a}"')
+    return s+'</body>'
+def air(side):
+    # Offset stem, flat-sided earpiece, two real, deep sockets on an open fixed dock.
+    s='<body name="bud"><freejoint/>'
+    # Rounded shell over a compound collision shape with three pairs of flat lands.
+    for half in ((.008,.0058,.0058),(.0058,.008,.0058),(.0058,.0058,.008)):
+        s+=geom(WHITE,(0,0,0),half,extra='density="525"')
+    s+=trim(WHITE,(0,0,0),(.0081,),'sphere')
+    s+=trim(IVORY,(-.006,.0005*side,0),(.005,),'sphere')
+    s+=trim(STEEL,(-.009,.0005*side,0),(.0026,),'sphere')
+    s+=geom(WHITE,(.0195,.003*side,0),(.004,.0075),'','capsule',extra='euler="0 1.57079632679 0" density="680"')
+    s+=trim(INK,(-.003,0,.0081),(.002,.004,.0002))
+    s+=trim(STEEL,(.029,.003*side,0),(.0035,.0008),'cylinder','euler="0 1.57079632679 0"')
+    s+='</body><body name="case">'
+    s+=geom(STEEL,(0,0,.002),(.038,.024,.002))
+    s+=geom(STEEL,(0,0,.005),(.031,.016,.001))
+    for x,w in [(-.026,.005),(0,.007),(.026,.005)]:
+        s+=geom(WHITE,(x,0,.018),(w,.016,.012))
+    for j in [-1,1]:
+        s+=geom(WHITE,(0,j*.0106,.018),(.031,.0054,.012))
+    for j in [-1,1]:
+        s+=geom(WHITE,(.027*j,0,.017),(.009,.013),'','cylinder')
+        s+=trim(IVORY,(j*.031,0,.029),(.002,.007,.0012))
+    s+=geom(IVORY,(0,.020,.029),(.031,.002,.023))
+    for j in [-1,1]:
+        s+=trim(IVORY,(.014*j,.0178,.041),(.009,.0004),'cylinder','euler="1.5707963 0 0"')
+        s+=trim((150,169,176),(.014*j,.0173,.041),(.007,.0003),'cylinder','euler="1.5707963 0 0"')
+    s+=trim((156,204,188),(0,-.0161,.021),(.002,.00012,.0008))
+    return s+'</body>'
+def xml(task,side=1):
+    r,a=robot('L',-1)
+    t,b=robot('R',1)
+    table=(40,80,133) if task=='pod' else (171,181,187)
+    scene=geom(table,(0,0,-.022),(.435,.315,.022),'table')
+    scene+=trim(INK,(0,0,-.049),(.442,.322,.006))
+    scene+=trim((33,46,65),(0,0,-.091),(1.4,1.1,.025))
+    for j in [-1,1]:
+        scene+=trim(STEEL,(j*.47,0,-.032),(.049,.334,.028))
+        for y in [-.294,.294]:
+            scene+=trim(INK,(j*.406,y,.00015),(.006,.0002),'cylinder')
+            scene+=trim(IVORY,(j*.406,y,.00042),(.004,.0009,.0001))
+    scene+=r+t
+    if task in ('letters','recovery'):
+        scene+=letters()
+        if task=='recovery':
+            scene+='<body name="visitor" pos="-.15 0 .011" gravcomp="1"><joint name="push_y" type="slide" axis="0 1 0" range="-.43 -.08" armature=".25"/>'
+            b+='<position joint="push_y" kp="1400" kv="45" forcerange="-9 9"/>'
+            scene+=geom((250,127,82),(0,0,0),(.034,.010,.009),'push')
+            scene+=trim((228,112,74),(0,-.076,.003),(.032,.069,.011))
+            scene+=trim(INK,(0,-.157,.007),(.037,.02,.014))+'</body>'
+    elif task=='cube': scene+=puzzle()
+    elif task=='markers': scene+=pens()
+    elif task=='pod': scene+=air(side)
+    else: raise ValueError(task)
+    return f"""<mujoco model="Tabletop / {task}">
+    <compiler angle="radian" autolimits="true"/>
+    <option timestep=".002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="12" iterations="18" tolerance="1e-9"/>
+    <default><geom friction=".77 .002 .0002" condim="4" solref=".004 1" solimp=".94 .995 .001"/></default>
+    <worldbody>{scene}</worldbody><contact><exclude body1="Lrail" body2="Lreach"/><exclude body1="Rrail" body2="Rreach"/></contact><actuator>{a+b}</actuator></mujoco>"""
+@lru_cache(None)
+def template(task,side):
+    return mj.MjModel.from_xml_string(xml(task,side))
+def setup(task,wide,seed,calibrate=False):
+    import copy
+    rng=np.random.default_rng(seed)
+    u=rng.uniform
+    side=int(rng.choice([-1,1])) if task=='pod' else 1
+    m=copy.copy(template(task,side))
+    d=mj.MjData(m)
+    d.ctrl[:16]=d.qpos[:16]=[0,.29,-.39,0,0,0,.034,.034,0,.29,.39,0,0,0,.034,.034]
+    initial={}
+    def put(name,x,y,h,a):
+        initial[name]=[x,y,h,a]
+        d.joint(m.body(name).jntadr[0]).qpos[:]=[x,y,h,cos(a/2),0,0,sin(a/2)]
+    def dock(name,x,y):
+        m.body(name).pos[:]=[x,y,0]
+        initial[name]=[x,y,0,0]
+    if task in ('letters','recovery'):
+        if task=='recovery':
+            d.ctrl[16]=d.joint('push_y').qpos[0]=-.4
+            m.body('visitor').pos[0]+=u(-.007,.007)
+        for _ in range(1000):
+            xy=u([-.231,.045],[.231,.153],(128,4,2))
+            if wide: xy+=u([-.037,-.026],[.037,.026],xy.shape)
+            r,s=np.triu_indices(4,1)
+            ok=np.flatnonzero((((xy[:,r]-xy[:,s])**2).sum(2)>.118**2).all(1))
+            if len(ok): break
+        else: raise RuntimeError('cannot pack letters')
+        for j,k in enumerate('JEPA'):
+            x,y=xy[ok[0],j]
+            a=u(-.32,.32)+(u(-.21,.21) if wide else 0)
+            if calibrate: x,y,a=(j-1.5)*.144,.09,0
+            put(k,x,y,.012,a)
+    elif task=='cube':
+        x,y=u(-.035,.035),u(-.084,.084)
+        if wide: x+=u(-.025,.025); y+=u(-.084,.084)
+        put('core',x,y,.035,u(-.42,.42))
+    elif task=='markers':
+        for i in range(2):
+            x,y=(2*i-1)*u(.157,.201),u(-.115,.005)
+            if wide: x+=u(-.034,.034); y+=u(-.062,.062)
+            put('pen'+str(i),x,y,.012,u(-.52,.52))
+        # Reject only initial intersections of the two capsules with the rim.
+        for _ in range(1000):
+            x,y=u(-.035,.035),u(.062,.11)
+            if wide: x+=u(-.03,.03); y+=u(-.04,.045)
+            for px,py,_,a in initial.values():
+                dx,dy=x-px,y-py
+                along=np.clip(dx*cos(a)+dy*sin(a),-.06,.06)
+                if np.hypot(dx-along*cos(a),dy-along*sin(a))<.042: break
+            else: break
+        else: raise RuntimeError('could not place cup')
+        dock('cup',x,y)
+    else:
+        x,y=u(-.20,-.10),u(-.072,.072)
+        if wide: x+=u(-.063,.063); y+=u(-.098,.098)
+        put('bud',x,y,.010,u(-.44,.44))
+        x,y=u(.06,.15),u(-.060,.060)
+        if wide: x+=u(-.06,.06); y+=u(-.096,.096)
+        if abs(y-initial['bud'][1])<.069 and x-initial['bud'][0]<.083: x+=.065
+        dock('case',x,y)
+    mj.mj_forward(m,d)
+    return m,d,initial,side,rng
