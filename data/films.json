@@ -3078,5 +3078,115 @@
       "url": "https://raw.githubusercontent.com/PzMNo1/solved-jepa-4plus1-hl/36d5a14f5e2b179c3fca016814e3d980f3f99f90/videos/state_1449B_seed21000.mp4",
       "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/36d5a14f5e2b179c3fca016814e3d980f3f99f90/videos/state_1449B_seed21000.mp4"
     }
+  ],
+  "g1nav": [
+    {
+      "label": [
+        "V12 · Low beam",
+        "V12 · 俯身过梁"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/duck.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Rubble",
+        "V12 · 碎石"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/rocks.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Three stops",
+        "V12 · 连续三站"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/tour.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Slalom",
+        "V12 · 绕桩"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/slalom.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Two hurdles",
+        "V12 · 连续跨槛"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/jump.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Tight turn",
+        "V12 · 高速转弯"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/bend.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Corridor",
+        "V12 · 长廊"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/chain.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Obstacles",
+        "V12 · 障碍区"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/gem.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Sprint",
+        "V12 · 加速"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/sprint.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Jump and duck",
+        "V12 · 跨槛后俯身"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/wbp.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Two rooms",
+        "V12 · 穿过两间房"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/maze.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    },
+    {
+      "label": [
+        "V12 · Office partitions",
+        "V12 · 绕过隔板"
+      ],
+      "kind": "video",
+      "url": "https://linjiwang.com/g1-code-as-policy/media/office.mp4",
+      "source": "https://linjiwang.com/g1-code-as-policy/#watch"
+    }
   ]
 }

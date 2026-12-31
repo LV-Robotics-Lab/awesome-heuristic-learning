@@ -10,6 +10,8 @@
 
 **Watch a grasp change the next command.** [Sawyer pushes a cylinder](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=mw-push&seed=300000#golf-robot) with 62 bytes of Python. The policy checks the gripper opening. Once it narrows, the next target moves from the cylinder to the goal. The [ten Meta-World tasks](../mw-golf/) include all 500 starts each, including the [drawer that times out](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=mw-drawer-close&seed=300095#golf-robot).
 
+A [later 25-byte leaderboard entry](../ip-golf/README.md) balances a MuJoCo inverted pendulum. [Intervene at step 850 or 851](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?policy=golf&env=inverted&start=851027616#classic) to see the one-point difference at the pass threshold. Its 500 starts use a separate seed range and are excluded from the totals below.
+
 ## What changes on a second machine?
 
 Each program ran once per seed from 300000 through 300499 with the original [episode function][rules]. These are public evaluation starts. They provide a repeatability check on known problems.
@@ -63,6 +65,8 @@ python -IB reach.py /tmp/policy-golf
 The check runs one worker at a time. Use `--resume` with the same versions and output directory after an interruption. For a short test add `--task fetch-reach --count 3` to `verify.py` and choose a separate directory. The full verifier also evaluates the hold variant on 300000–300499. The author’s 496/500 hold figure is on 100000–100499. The [paired check](../push-golf/results.csv) uses both sets.
 
 ## 中文说明
+
+[后续榜单的一份 25 字节程序](../ip-golf/README.md)控制 MuJoCo 倒立摆。[在第 850 或 851 步改一次动作](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&policy=golf&env=inverted&start=851027616#classic)，可以看到判定线两侧相差的一分。这 500 个开局使用独立种子，不计入原研究 26 项任务。
 
 26 个主程序各跑 500 个公开开局。[逐项记录](tasks.csv)中 25 项通过数相同，24 项公开的失败列表一致，17 项平均步数相同。滑块任务看起来只多过一局，按种子配对却有 19 局变化。机械手转方块有 455 局曾经转到位，到最后仍达标的只有 449 局。作者的失败列表每项最多保留 40 个种子，[逐局记录](results.csv)中无法确定的原作者结果留空。
 

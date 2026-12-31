@@ -9,6 +9,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='ftlc'?await import('../ftlc/engine.js'):
       id==='go2'?await import('../go2/engine.js'):
       id==='g1-snowboard'?await import('../g1-snowboard/engine.js'):
+      id==='g1nav'?await import('../g1nav/engine.js'):
       id==='boneseed'?await import('../boneseed/engine.js'):
       id==='ruhl'?await import('../ruhl/engine.js'):
       id==='word-switch'?await import('../word-switch/engine.js'):
@@ -39,7 +40,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
     if(item.done)throw Error('Program ended before returning a result');
     batch.push(item.value);
     if(item.value.last){iterator.return?.();iterator=null;break}
-    if(untilCycle&&item.value.cycleEnd)break;
+    if(untilCycle&&(item.value.cycleEnd||item.value.yieldFrame))break;
   }
   postMessage({type:'batch',seq,batch});
 }

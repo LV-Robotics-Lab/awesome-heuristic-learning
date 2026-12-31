@@ -1,0 +1,126 @@
+.rv-bench.g1nav{--stage:clamp(498px,41vw,636px);--nav-line:rgba(195,223,224,.16);--nav-fg:#e3e9e7}
+.g1nav .stage-head{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.87fr)}
+.g1nav .stage-head select{width:100%;text-overflow:ellipsis}
+.g1nav .rv-statement small{display:flex;justify-content:space-between;gap:7px;white-space:nowrap}
+.g1nav .rv-statement output{font:11.5px/1.45 var(--mono);color:#a6d9c8;min-width:0;text-overflow:ellipsis;overflow:hidden}
+.g1nav .on .rv-statement output{color:var(--rv-hot)}
+.g1nav .rv-bench .watch{overflow:hidden}
+.g1nav .nav-body{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;color:var(--nav-fg);background:#161d1e}
+.g1nav .nav-body button,.g1nav .nav-body select{min-width:0;height:29px;display:flex;align-items:center;justify-content:center;
+ font:500 12.5px/1.25 system-ui,sans-serif;text-overflow:ellipsis;color:#e0e9e4;padding:4px 8px;border:1px solid #435451;border-radius:6px;
+ background:#202c2b;white-space:nowrap;cursor:pointer}
+.g1nav .nav-body button:enabled:hover,.g1nav .nav-body select:hover{border-color:#91cbbb}
+.g1nav .nav-body button[aria-pressed=true]{background:#443329;color:#ffb487;border-color:#af6744}
+.g1nav .nav-body button:disabled{opacity:.5;cursor:default}
+.nav-world{position:relative;min-height:0;overflow:hidden;isolation:isolate}
+.nav-canvas{position:absolute;display:block;inset:0;width:100%;height:100%;cursor:grab}
+.nav-canvas:active{cursor:grabbing}
+.nav-overlay{position:absolute;top:12px;inset-inline:var(--rv-inset);display:flex;align-items:flex-start;justify-content:space-between;gap:5px;pointer-events:none}
+.nav-cam{pointer-events:auto;display:flex;gap:5px}
+.nav-overlay .nav-cam :is(select,button){background:#132020db;border-color:#667b74}
+.g1nav .nav-overlay .nav-home{font-size:17px;width:29px;padding:0}
+.nav-caption,.nav-key,.nav-hint,.nav-final{display:flex;align-items:center;pointer-events:none;background:#0f1719cf;border:1px solid #455659;
+ border-radius:6px;gap:10px;line-height:1.2;font-size:12px;white-space:nowrap;padding:6px 9px}
+.nav-clock,.nav-hint,.nav-final{font:12px/1.36 var(--mono)}
+.nav-phase{font-weight:600;color:#a6ebd5}
+.nav-key,.nav-hint,.nav-final{position:absolute;bottom:10px;left:var(--rv-inset)}
+.nav-key{font-size:11.5px;letter-spacing:.01em;color:#d9e5e4;border-color:transparent}
+.nav-key span{display:flex;align-items:center;gap:5px}
+.nav-key span:before{content:'';display:inline-block;border-top:1px dashed #d0d7df;width:15px}
+.nav-key span:nth-child(2):before{border-top:2px solid #ff7d4d}
+.nav-key span:last-child:before{border:1.5px solid #74ecc7;width:9px;height:9px;border-radius:50%}
+.nav-world:has(.nav-hint:not([hidden]),.nav-final:not([hidden])) .nav-key,.nav-world:has(.nav-hint:not([hidden])) .nav-final{display:none}
+.nav-hint,.nav-final{white-space:normal;max-width:calc(100% - 2 * var(--rv-inset));color:#bcf9e4;background:#101c1df5;pointer-events:none}
+.nav-sensors{display:flex;align-items:center;padding:10px var(--rv-inset);gap:12px;min-width:0;border-top:1px solid var(--nav-line);background:#111818}
+.nav-im{margin:0;min-width:0;flex:0 1 17%;display:grid;gap:4px}
+.nav-im.nav-lidar{flex-basis:32%}
+.nav-im canvas{display:block;height:64px;width:100%;cursor:crosshair;image-rendering:pixelated;background:#081112;border:1px solid #324443;border-radius:4px}
+.nav-im figcaption{display:flex;justify-content:space-between;gap:2px;font-size:11.5px;color:#9ee2f5;line-height:1.2}
+.nav-im figcaption span{font:11px/1.24 var(--mono)}
+.nav-lidar figcaption{color:#ffba87}
+.nav-stats{margin-left:auto;padding-left:7px;min-width:0;display:grid;grid-template-columns:1fr 1fr;flex:1;gap:6px}
+.nav-stats>div{display:grid;gap:1px}
+.nav-stats small{color:#a7b3b3;font-size:11.5px}
+.nav-stats output,.nav-tick{font:13px/1.34 var(--mono);white-space:nowrap}
+.nav-tick{margin-left:auto;color:#98afaa;font-size:11px}
+.nav-controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;padding:8px var(--rv-inset) 11px;border-top:1px solid var(--nav-line)}
+.nav-controls>div{display:flex;align-items:center;gap:6px;max-width:100%}
+.nav-controls>div:last-child{flex:1}
+.g1nav .nav-controls select.nav-sensor{min-width:84px}
+.nav-joints{position:absolute;inset:0;background:#151d1ef7;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.nav-joints header{display:flex;gap:8px;align-items:center;padding:8px var(--rv-inset);border-bottom:1px solid var(--nav-line)}
+.nav-joints header strong{flex:1;font-size:14px}
+.nav-joints .nav-close{font-size:18px}
+.nav-table{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.nav-table table{border-collapse:collapse;width:100%;font:12px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.nav-table :is(td,th){padding:6px 7px;text-align:right;border-bottom:1px solid var(--nav-line)}
+.nav-table tr :first-child{text-align:left}
+.nav-table th{font:500 12px/1.3 system-ui,sans-serif}
+.nav-table thead th{position:sticky;top:0;background:#242f2f;color:#ccd8d6}
+.nav-table td:nth-child(2){color:#86e9c7}
+.nav-table td:nth-child(4){color:var(--rv-hot)}
+.nav-table tr:hover{background:#263535}
+@container stage (max-width:590px){
+ .g1nav .nav-overlay{top:9px;inset-inline:9px}
+ .g1nav .nav-sensors{padding:8px 10px;gap:9px}
+ .nav-im canvas{height:55px}
+ .nav-im.nav-lidar{flex-basis:27%}
+ .g1nav .nav-controls{padding:8px 10px}
+ .nav-controls>div{width:100%}
+ .nav-controls>div:first-child select:first-child{flex:1}
+ .g1nav .nav-body :is(button,select),.g1nav .stage-head select{padding:4px 6px;font-size:12px}
+ .g1nav .stage-head{gap:5px;padding-inline:9px}
+ .nav-stats{gap:4px;padding-left:0}
+ .nav-stats output{font-size:12px}
+}
+@container stage (max-width:430px){
+ .nav-key{font-size:10px;gap:7px;bottom:7px;padding:4px 6px}
+ .nav-clock,.nav-hint,.nav-final,.nav-caption{font-size:11px}
+ .nav-caption{padding:6px;gap:6px}
+ .nav-tick{display:none}
+ .nav-stats small,.nav-im figcaption,.nav-im figcaption span{font-size:10.5px}
+ .nav-stats output{font-size:11.5px}
+ .nav-im canvas{height:45px}
+ .nav-im{flex-basis:20%}
+ .nav-im.nav-lidar{flex-basis:25%}
+ .nav-im figcaption span{display:none}
+ .g1nav .nav-body :is(button,select),.g1nav .stage-head select{font-size:11.5px;padding:4px}
+ .g1nav .nav-controls{padding-inline:7px}
+ .g1nav .nav-controls>div{gap:4px}
+ .g1nav .nav-controls>div:last-child button{flex:1 0 auto}
+ .g1nav .nav-controls select.nav-pace{width:78px}
+ .g1nav .nav-overlay select.nav-view{max-width:85px}
+ .nav-table :is(td,th){padding:5px 3px;font-size:10.5px}
+ .g1nav .measure{padding-inline:6px;gap:5px}
+ .g1nav .measure .rv-count{font-size:11px}
+}
+@container stage (max-width:355px){
+ .g1nav .nav-controls select.nav-pace{width:65px}
+ .g1nav .nav-overlay select.nav-view{max-width:65px}
+ .g1nav .nav-sensors{gap:5px;padding-inline:6px}
+ .g1nav .stage-head{grid-template-columns:1fr 1fr .74fr}
+ .nav-stats :is(small,output){font-size:10px}
+ .g1nav .nav-caption{max-width:56%;overflow:hidden}
+ .g1nav .nav-phase{overflow:hidden;text-overflow:ellipsis}
+ .nav-im.nav-lidar{flex-basis:23%}
+}
+
+.g1nav .nav-table button.nav-pin{padding:0;border:0;border-bottom:1px dotted #819e94;border-radius:0;background:none;height:auto;font:inherit;white-space:normal;text-align:left}
+.g1nav .nav-table button.nav-pin:hover{color:#aaf1d9}
+.nav-pinned{position:absolute;bottom:10px;left:var(--rv-inset);max-width:calc(100% - 2 * var(--rv-inset));display:flex;align-items:flex-start;gap:5px;
+ background:#0b1719e8;padding:6px 8px;border:1px solid #455659;border-radius:6px;color:#ffe7c1;font:11.5px/1.5 var(--mono);white-space:pre-line}
+.nav-world:has(.nav-pinned:not([hidden])) .nav-key,.nav-world:has(.nav-hint:not([hidden])) .nav-pinned{display:none}
+.g1nav .nav-pinned button.nav-unpin{height:22px;width:22px;padding:0}
+@container stage (max-width:430px){
+ .nav-pinned{font-size:10px;bottom:6px;left:6px;max-width:calc(100% - 12px);padding:4px 6px}
+}
+
+.g1nav .nav-body{grid-template-columns:minmax(0,1fr)}
+.nav-controls,.nav-controls>div{min-width:0}
+@container stage (max-width:400px){
+ .g1nav .nav-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .g1nav .nav-controls>div{display:contents}
+ .g1nav .nav-controls select.nav-sensor,.g1nav .nav-controls select.nav-pace{grid-column:span 3;width:100%;min-width:0}
+ .g1nav .nav-controls:has(select.nav-pace[hidden]) select.nav-sensor{grid-column:span 6}
+ .g1nav .nav-controls button{grid-column:span 2}
+}

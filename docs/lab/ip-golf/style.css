@@ -1,0 +1,53 @@
+.bench.cg.ip-golf:not(.expanded){--stage:clamp(474px,36vw,540px)}
+.ip-golf .cg-one mark,.ip-golf .cg-here mark{background:#196053;color:#effff9;border-radius:3px;box-shadow:0 0 0 2px #196053}
+.ip-golf .cg-one mark{font-weight:600}
+.ip-golf .cg-world{background:#102128}
+.ip-golf .stage-head>.cg-task{width:212px;flex:0 1 212px}
+.ip-golf .stage-head>.cg-policy{flex:0 0 99px}
+.ip-golf .stage-head .seed select{width:112px;font:12px var(--mono);color:#d9f4e9}
+.ip-golf .stage-head .seed{flex:none}
+.ip-golf .cg-test .cg-alts{gap:5px}
+.ip-golf .cg-test .cg-alts button{font-size:13px;min-width:34px;border-color:#6b614f;color:#ffe1b7;background:#322f29}
+.ip-golf .cg-test .cg-alts button:hover:not(:disabled){background:#ffd29b;color:#231c12}
+.ip-golf .cg-test .cg-alts button:disabled{opacity:.48}
+.ip-golf .cg-test .cg-stop-test{background:#f2c386;color:#262119;font:550 12px system-ui,sans-serif;padding:0 10px;flex:none;line-height:26px}
+.ip-golf .cg-reading[data-active="manual"],.ip-golf.ip-trial .cg-test{background:#302820}
+.ip-golf.ip-trial .cg-response{margin-left:0;margin-right:auto;color:#ffdaa6}
+.ip-golf .cg-world canvas{font-variant-numeric:tabular-nums}
+.ip-golf .listing .statement>b{width:78px}
+.ip-golf .cg-one code{font-variant-ligatures:none}
+.ip-golf .ip-presets{display:flex;gap:6px;flex-wrap:wrap;margin:-5px 0 20px}
+.ip-golf .ip-presets button{font-size:12px;padding:6px 9px;border:1px solid #6c614d;border-radius:6px;color:#ffdfa7;background:#322f28}
+.ip-golf .ip-presets button:hover{background:#473e32}
+.ip-golf .cg-sensors>div{gap:8px}
+.ip-golf .cg-sensors small{white-space:normal}
+.ip-golf .cg-sensors output{white-space:nowrap}
+.ip-golf .cg-source select{min-width:0;max-width:75%}
+.ip-golf .cg-source a{white-space:nowrap}
+.ip-golf .cg-guide p{max-width:70ch}
+.ip-golf .cg-guide a{display:inline-block;margin:4px 0 10px}
+@container cg-stage (max-width:440px){
+  .ip-golf .stage-head>.cg-policy{display:none}
+  .ip-golf .stage-head>.cg-task{width:auto;flex:1 1 auto}
+  .ip-golf .cg-test .cg-alts{gap:4px}
+  .ip-golf .cg-test .cg-alts button{min-width:27px;font-size:12px}
+  .ip-golf .cg-test .cg-response{font-size:11px}
+  .ip-golf .cg-cells b{font-size:12px}
+}
+@container cg-stage (max-width:350px){
+  .ip-golf .stage-head .seed select{width:95px;font-size:11px}
+  .ip-golf .cg-cells>div{padding-inline:6px}
+  .ip-golf .cg-cells b{font-size:11px}
+  .ip-golf .cg-test .cg-alts{gap:3px}
+  .ip-golf .cg-test .cg-alts button{min-width:24px}
+  .ip-golf .cg-test>span{font-size:11px}
+  .ip-golf .measure{padding-inline:7px}
+  .ip-golf .measure>span{gap:3px}
+  .ip-golf .measure :is(small,b),.ip-golf .measure>span:last-child{font-size:11px}
+}
+@media(max-width:850px){
+  .bench.cg.ip-golf:not(.expanded){--stage:clamp(444px,86vw,494px)}
+}
+@media(max-width:410px){
+  .ip-golf .cg-sensors output{font-size:11px}
+}

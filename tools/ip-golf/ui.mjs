@@ -1,0 +1,176 @@
+// Local gallery only, using a fresh browser profile. No external sign-in.
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+import {join} from 'node:path';
+import {launch,site} from './context.mjs';
+const path=process.argv[2];
+if(path)await mkdir(path,{recursive:true});
+const {browser,page:p,ctx,errors}=await launch();
+p.setDefaultTimeout(23000);
+const root=p.locator('.ip-golf'),q=sel=>root.locator(sel),click=s=>q(s).click();
+const attr=k=>root.getAttribute('data-'+k);
+const txt=s=>q(s).innerText();
+const here=(op,step)=>p.locator('.ip-golf[aria-busy=false][data-op="'+op+'"][data-step="'+step+'"]').waitFor();
+const load=seed=>p.locator('.ip-golf[aria-busy=false][data-op=setup][data-seed="'+seed+'"]').waitFor();
+const pose=()=>q('canvas').getAttribute('data-pose');
+const shot=async name=>{if(path)await root.screenshot({path:join(path,name+'.png')})};
+const call=async (op,n=0)=>{await click('.cg-call');await here(op,n)};
+const finish=async (n,ret,ok,limit)=>{
+  await click('.cg-end');
+  await here('judge',n);
+  assert.equal(await txt('.cg-return'),String(ret));
+  assert.equal(await attr('verdict'),String(ok));
+  assert.equal(await attr('stopped'),limit);
+};
+const open=async (seed,lang='en')=>{
+  await p.goto(new URL('?lang='+lang+'&policy=golf&env=inverted&start='+seed+'#classic',site).href);
+  await load(seed);
+};
+async function widthCheck(width){
+  await p.setViewportSize({width,height:850});
+  await p.waitForTimeout(125);
+  const overflow=await root.evaluate(box=>[box,...box.querySelectorAll(
+    '.stage,.editor,.tools,.stage-head,.editor-head,.cg-mid,.cg-test,.measure,.cg-cells,.cg-cells b,.cg-reading')]
+    .map(e=>[e.className,e.scrollWidth-e.clientWidth]).filter(([,size])=>size>1));
+  assert.deepEqual(overflow,[],'Overflow at '+width+': '+JSON.stringify(overflow));
+}
+try{
+  const first=851027616;
+  await open(first);
+  const initial=await pose();
+  assert.equal(await q('.cg-seed option').count(),500);
+  assert.equal(await attr('runtime'),'3.12.1/1.26.4/1.4.0/3.3.0');
+  assert.equal(await txt('.cg-raw'),'—');assert.equal(await txt('.cg-applied'),'—');
+  assert.equal(await attr('verdict'),null);
+  await call('read');
+  assert.equal(await txt('.cg-one mark'),'o');
+  assert.equal(await txt('.cg-raw'),'—');
+  await call('gains');assert.equal(await txt('.cg-one mark'),'@[0,3,1,1]');
+  await call('raw');assert.equal(await txt('.cg-one mark'),'o@[0,3,1,1]');
+  assert.equal(await q('.cg-raw').getAttribute('title'),'0.003889302188966907');
+  assert.equal(await txt('.cg-applied'),'—');
+  await shot('read');
+  await call('action');
+  assert.equal(await q('.cg-applied').getAttribute('title'),'0.003889302257448435');
+  await call('motor');assert.equal(await pose(),initial);
+  await call('tick1');
+  assert.equal(await q('canvas').getAttribute('data-ticks'),'1');
+  const mid=await pose();assert.notEqual(mid,initial);
+  assert.equal(await q('canvas').getAttribute('data-force'),'0.3889302257448435');
+  assert(await q('.cg-alts button').first().isDisabled());
+  await click('.cg-line');
+  assert((await txt('.cg-here code')).includes('physical.tick'));
+  await shot('tick1');
+  await call('tick2');
+  assert.equal(await q('canvas').getAttribute('data-ticks'),'2');
+  assert.notEqual(await pose(),mid);
+  await click('[data-pane=trace]');
+  await click('.exec-button');
+  const stack=await txt('.exec-list');
+  assert(stack.includes('InvertedPendulumEnv.step')&&stack.includes('MujocoEnv._step_mujoco_simulation › mj_step'));
+  assert.equal(await q('.exec-list li').count(),7);
+  await shot('calls');
+  await q('.exec-list li button').nth(5).click();await here('tick1',0);
+  assert.equal(await pose(),mid);
+  await call('tick2');await call('sensor');await call('health');
+  await call('limit');await call('reward',1);
+  assert.equal(await txt('.cg-return'),'1');
+  await click('.cg-step');await here('reward',2);
+  assert.equal(await q('canvas').getAttribute('data-ticks'),'4');
+  await click('[data-pane=source]');
+  assert.equal(await txt('.cg-code code'),'play=lambda o:o@[0,3,1,1]');
+  assert((await q('.cg-source a').getAttribute('href')).endsWith('/entries/inverted-pendulum/tantansir.py'));
+  await q('.cg-source select').selectOption('gymnasium/envs/mujoco/assets/inverted_pendulum.xml');
+  assert((await txt('.cg-code')).includes('gear="100"'));
+  await click('[data-pane=trace]');
+  await click('.toggle');
+  await p.waitForFunction(()=>Number(document.querySelector('.ip-golf').dataset.step)>6);
+  await click('.toggle');
+  const n=await attr('step');await p.waitForTimeout(190);assert.equal(await attr('step'),n);
+  console.log('Outputs appear after return, both substeps, call paths, selected event, original program, MJCF and pause OK');
+
+  await q('.cg-jump input').fill('499');await click('.cg-jump button');await here('reward',499);
+  const saved=await pose();
+  await click('.cg-alts button[value="0"]');await here('manual',499);
+  assert.equal(await attr('trial'),'500');assert.equal(await pose(),saved);
+  await click('.cg-line');assert((await txt('.cg-here code')).includes('action[0] = self.substitute'));
+  await click('[data-pane=trace]');
+  await click('.cg-step');await here('reward',500);
+  assert.equal(await q('canvas').getAttribute('data-force'),'0');
+  await click('.cg-stop-test');await here('reward',499);
+  assert.equal(await pose(),saved);
+  await finish(1000,1000,true,'time');
+  const terminal=await pose();assert.equal(await attr('trial'),'');
+  await shot('balanced');
+  await q('.cg-history input').evaluate(s=>{s.value=1;s.dispatchEvent(new Event('input',{bubbles:true}))});
+  await here('setup',0);assert.equal(await pose(),initial);
+  await finish(1000,1000,true,'time');assert.equal(await pose(),terminal);
+  for(const [i,step,ret,ok] of [[1,950,949,false],[2,951,950,true]]){
+    await click('[data-pane=explain]');await click('[data-example="'+i+'"]');await here('manual',848+i);
+    assert.equal(await attr('verdict'),null);
+    await finish(step,ret,ok,'angle');
+    await shot('boundary-'+ret);await click('.cg-stop-test');await here('reward',848+i);
+  }
+  await click('.reset');await load(first);
+  await click('.cg-next');await load(first+1);
+  await q('.cg-seed').selectOption('851028115');await load(851028115);
+  await click('.cg-next');await load(first);
+  await click('.enlarge');assert(await p.locator('.ip-golf.expanded').isVisible());
+  await p.keyboard.press('Escape');assert(!await p.locator('.ip-golf.expanded').isVisible());
+  await p.locator('.check-toggle').click();
+  assert((await p.locator('#run-checks').innerText()).includes('500,000'));
+  assert((await p.locator('#run-checks a').first().getAttribute('href')).endsWith('/tools/ip-golf/README.md'));
+  console.log('Slider, trial fork, scored run restored, thresholds 949 and 950, seed wrap and verification OK');
+
+  await q('.cg-task').selectOption('golf-pendulum');
+  await p.locator('.cg[aria-busy=false][data-task="pendulum"]').waitFor();
+  assert.equal(await p.locator('.cg-seed').inputValue(),'300000');
+  await p.locator('.check-toggle').click();
+  assert((await p.locator('#run-checks').innerText()).includes('519,521'));
+  await p.locator('.cg-task').selectOption('golf-inverted');await load(first);
+  await q('.cg-task').selectOption('cart');
+  await p.locator('.classic .cl-view[data-scene=cart]').waitFor();
+  await p.locator('.classic .cl-controls select').first().selectOption('golf-inverted');
+  await load(first);assert.equal(new URL(p.url()).searchParams.get('start'),String(first));
+  console.log('Both previous Classic selectors work in both directions');
+
+  await open(851028023,'zh');
+  for(const width of [1440,1024,940,852,820,768,520,420,390,375,360,340,320])await widthCheck(width);
+  await widthCheck(390);
+  await click('[data-pane=explain]');
+  assert((await txt('.cg-guide')).includes('网格搜索'));
+  await click('[data-example="0"]');await here('manual',0);
+  await shot('mobile-intervention');
+  await finish(21,20,false,'angle');await shot('mobile-angle');
+  assert((await txt('.cg-target')).includes('未达标'));
+  await click('.cg-stop-test');await here('setup',0);await finish(1000,1000,true,'time');
+  await shot('mobile-balanced');await widthCheck(320);
+  assert((await txt('.cg-target')).includes('达标'));
+  await p.setViewportSize({width:1320,height:890});
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  await p.goto(new URL('?env=inverted&policy=golf&start=851027641#classic',site).href);
+  await p.waitForFunction(()=>Number(document.querySelector('.ip-golf')?.dataset.step)>4);
+  await click('.toggle');
+  const automaticallyRun=await attr('step');
+  await p.waitForTimeout(180);
+  assert.equal(await attr('step'),automaticallyRun);
+  await click('.cg-step');await here('reward',Number(automaticallyRun)+1);
+  await click('.reset');await load(851027641);
+  await click('.cg-alts button[value="3"]');await here('manual',0);
+  await finish(42,41,false,'angle');
+  console.log('Autoplay, pause and one positive command on the isolated world OK');
+  await ctx.route('**/ip-golf/tantansir.py.txt',async route=>{
+    const response=await route.fetch(),body=await response.body();body[18]^=1;
+    await route.fulfill({response,body});
+  });
+  await p.goto(new URL('?env=inverted&policy=golf#classic',site).href);
+  await q('.cg-wait button').waitFor({state:'visible'});
+  assert((await txt('.cg-wait')).includes('digest mismatch'));
+  assert(await q('.toggle').isDisabled());assert.equal(await attr('verdict'),null);
+  assert.deepEqual(errors,[]);
+  console.log('Chinese, mobile, width checks, seed 851028023 and tampered program rejection OK. Chrome',browser.version());
+}catch(e){
+  console.error('URL',p.url(),(await root.innerText({timeout:500}).catch(()=>'' )).slice(0,700));
+  if(path)await p.screenshot({path:join(path,'error.png')});
+  throw e;
+}finally{await browser.close()}

@@ -94,6 +94,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Native MuJoCo 4.2.0 reproduced the published state and torque digests for 1,490 runs and 80 development runs. Chrome agreed on every verdict and failure reason. Floating-point differences changed the trajectory digests. In 27 Chrome runs, tracing preserved the full digest.',
       '原生 MuJoCo 4.2.0 复现了 1,490 局及 80 局开发测试的全部状态与力矩摘要。Chrome 逐局成败与失败原因相同，浮点差异使跨端轨迹摘要不同。Chrome 内 27 局对照中，逐行跟踪前后的轨迹摘要完全一致。'),
     'go2/README.md','go2/browser.json');
+  if(id==='g1nav')return row(t('G1 navigation · MuJoCo 3.13.0','G1 自主导航 · MuJoCo 3.13.0'),
+    t('The planner reads the map. The tracker receives odometry, joint and inertial readings and a range scan every 15 ticks. Only the four 5 ms steps in Plant.step move the scored robot.',
+      '规划器使用地图。跟踪器接收里程计、关节和惯性读数，每 15 拍测距。只有 Plant.step 内的四个 5 毫秒步推进被评测的机器人。'),
+    t('With both sensors and a 0.9 m/s request, native Python and Chrome passed 78/78 starts. Arrival times matched on 76. Chrome ran 67,663 ticks and 270,652 physical steps. Enabling the trace preserved every recorded state and command. The author’s V12 benchmark uses different courses.',
+      '双传感器、期望速度 0.9 米每秒时，原生 Python 和 Chrome 均通过 78/78 个开局，76 局用时一致。Chrome 运行了 67,663 拍、270,652 个物理步。开关追踪，记录的状态与指令逐项一致。作者的 V12 榜单使用另外的场地。'),
+    'g1nav/README.md','g1nav/trials.csv');
   if(id==='boneseed')return row(t('G1 · 6 seconds of motion tracking','G1 · 6 秒参考动作跟踪'),
     t('Chrome completed 300 control ticks and 1,200 MuJoCo steps. All 228,900 inputs and 8,700 motor targets matched native Python and C to within 10⁻⁹. Joint RMS error against the reference was 0.01689 rad. The largest pelvis height error was 50.50 mm.',
       'Chrome 完成了 300 次控制和 1,200 个 MuJoCo 物理步。全部 228,900 个输入与 8,700 个电机目标同原生 Python 和 C 的最大差小于 10⁻⁹。对参考动作的关节角均方根误差为 0.01689 弧度，骨盆最大高度差为 50.50 毫米。'),
@@ -744,6 +750,13 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The pump input is recorded. After initialization the model predicts the lower sensor without reading it again. The upper tank has no measured level.',
       '泵的输入来自记录。初始化后模型不再读取下水箱传感器，独立往后预测。上水箱没有实测水位。'),
     'compact/README.md#cascaded-tanks','compact/check_tanks.py',t('Notebook check','原程序核验'));
+  if(id==='classic-golf'&&new URLSearchParams(globalThis.location?.search).get('env')==='inverted')
+    return row('Policy Golf · InvertedPendulum-v5',
+      t('Native Python and Chrome each scored 1,000 on all 500 leaderboard starts. On 500,000 identical inputs the float32 motor commands matched exactly. Raw dot products differed by at most 6.94 × 10⁻¹⁸.',
+        '原生 Python 与 Chrome 的 500 个榜单开局都得到 1,000 分。在相同的 500,000 个输入上，转成 float32 后的指令全部一致，原始点积最大相差 6.94 × 10⁻¹⁸。'),
+      t('This 25-byte entry uses its own seed range. Independent runs differed in pole angle by up to 1.97 × 10⁻⁹ rad. Manual commands affect a separate trial only.',
+        '这份 25 字节的榜单程序使用独立种子集。分别执行闭环后，摆角最多相差 1.97 × 10⁻⁹ 弧度。手动指令只影响独立试验。'),
+      'ip-golf/README.md','ip-golf/results.csv');
   if(id==='classic-golf')return row('Policy Golf · Gymnasium 1.4.0',
     t('Five policies, 500 starts each. Both browser runtimes matched native Python on all 2,500 verdicts and episode lengths. Given the same 519,521 observations, every applied command matched.',
       '五项各 500 个开局。两个浏览器运行环境的 2,500 局判定与终止步均和原生 Python 一致。使用相同的 519,521 组观测时，每次实际指令都相同。'),

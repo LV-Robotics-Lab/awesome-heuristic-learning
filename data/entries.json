@@ -619,6 +619,43 @@
     "size": "193,356 B"
   },
   {
+    "id": "g1nav",
+    "category": "control",
+    "name": [
+      "G1 Code as Policy · Navigation",
+      "G1 Code as Policy · 自主导航"
+    ],
+    "author": "Joey Wang",
+    "year": 2026,
+    "summary": [
+      "Follow a humanoid as it ducks under a beam or picks a path through rubble. Stop on a range scan, then watch how it sets 29 motor targets.",
+      "看人形机器人如何俯身过低梁、穿过碎石。可以停在测距的一刻，再逐步检查 29 个电机的目标角。"
+    ],
+    "links": {
+      "Code": "https://github.com/linjiw/g1-code-as-policy/tree/bbb4c14813ee74eff933e6ed7e826fcf060d1727",
+      "Policy": "https://github.com/linjiw/g1-code-as-policy/blob/bbb4c14813ee74eff933e6ed7e826fcf060d1727/g1nav/navigation/policy.py",
+      "Protocol": "https://github.com/linjiw/g1-code-as-policy/blob/bbb4c14813ee74eff933e6ed7e826fcf060d1727/REPRODUCING.md",
+      "Project": "https://linjiwang.com/g1-code-as-policy/",
+      "X": "https://x.com/joey_buffay/status/2138542223688175787"
+    },
+    "detail": [
+      "The planner knows the obstacle map. The tracker uses odometry, noisy joint and inertial readings and head-mounted ranging. On six public courses with 13 starts each, our native and browser runs reached all the goals within the contact limits. Two three-stop runs differed in arrival time. The author’s V12 results cover a separate suite.",
+      "规划器知道障碍物地图。跟踪器使用里程计、带噪的关节和惯性读数，以及头部测距。六种公开场地各 13 个开局，原生和浏览器都在接触力限制内到达全部目标。两次三站巡行的用时有差异。作者的 V12 成绩来自另一套场地。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/linjiw/g1-code-as-policy/blob/bbb4c14813ee74eff933e6ed7e826fcf060d1727/REPRODUCING.md",
+      "why": [
+        "Wang credits Jiayi Weng’s essay. After two standing-start failures, the controller added a longer weight transfer and a predictive check. The release does not identify an agent that wrote those revisions.",
+        "作者说明受到翁家翌文章启发。原地起步有两个开局失败后，新版延长了重心转移时间并加入预测检查。现有材料未说明这些修改是否由智能体完成。"
+      ]
+    },
+    "note": [
+      "The three-stop course requires a full second inside each target at a speed of at most 0.1 m/s. Choose Overhead to see all three goals.",
+      "三站巡行要求每站在目标圈内停留一整秒，速度不超过 0.1 米每秒。选俯视可以同时看到三站。"
+    ]
+  },
+  {
     "id": "g1-dojo",
     "category": "control",
     "name": [

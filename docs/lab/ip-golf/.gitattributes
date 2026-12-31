@@ -1,0 +1,4 @@
+*.py.txt -text
+*.xml -text
+LICENSE-*.txt -text
+release.json text eol=lf

@@ -1,0 +1,44 @@
+{
+  "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311",
+  "added": "9217b6a07981fd38bf9b90d281c0a795edcc0342",
+  "first": 851027616,
+  "count": 500,
+  "files": {
+    "../classic-golf/common.py.txt": [
+      8146,
+      "fcf9d4893f537debc140eecc9a1bf4d97d95f946535ca2a7d7574efe887b05d3"
+    ],
+    "../classic-golf/gym.bin": [
+      227789,
+      "2e15d59842fe77e427e010106bc47b8bd1b5d0be96dce64b7c835e11464c6ac5"
+    ],
+    "LICENSE-golf.txt": [
+      1066,
+      "07f76564a408631ee57407bc7eb43a5a9524685fe5746a99e88548df3df7642d"
+    ],
+    "LICENSE-gymnasium.txt": [
+      1104,
+      "7dacaa9772e856aee6943b32ef663d3634d91d72ec7bbc74d136943673f91e18"
+    ],
+    "__init__.py.txt": [
+      164,
+      "c618be292f1a918d6a137f39d8f55048142acabf870888c698f82d9ce8fe83f1"
+    ],
+    "inverted_pendulum.xml": [
+      1353,
+      "80910a9af85cd47072be82d6f92c5e6a115d0eecc3eb464e58542b285c89fb7f"
+    ],
+    "inverted_pendulum_v5.py.txt": [
+      9066,
+      "860e8436475689a42ae10003638e5320668d32d39a9bedc502957b8e7b3aac48"
+    ],
+    "mujoco_env.py.txt": [
+      8203,
+      "77e8205c380d8e0d7dc68f6ad136cf192f07c061cd3f00eeebfac8414c71bc49"
+    ],
+    "tantansir.py.txt": [
+      25,
+      "660c8e0e48fbc1341baf5d7a4efa1a685dceff7253e951cfe9733b379b8f62d4"
+    ]
+  }
+}

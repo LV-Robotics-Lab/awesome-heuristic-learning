@@ -47,7 +47,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
   const modeButtons=all('[data-version]'),toggle=$('.toggle'),step=$('.step'),reset=$('.reset');
   const speed=$('.speed select'),finish=$('.rv-end'),prev=$('.rv-prev'),seek=$('.rv-seek');
   const watcher=$('.watch output'),locationButton=$('.rv-location'),resize=$('.enlarge');
-  const worker=new Worker(new URL('./worker.js?v=go2',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=nav1',import.meta.url),{type:'module'});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let session=0,config=null,info,events=[],cursor=-1,pend=false,hold=false,started=false,ready=false,failed=false;
   let mode='trace',intent='',timer=0,marks=[],rows=[],explain=[],catalog=[],rawLines=[],rawKey='',sources={};
@@ -90,6 +90,14 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     edit(){clear();scene.paint(null,null);paint()},
     pause(){intent='';if(pend)hold=true;clearTimeout(timer);controls()},
     check(payload){if(ready)worker.postMessage({type:'check',seq:session,payload})},
+    forwardTo(f){
+      if(!active()||done())return false;
+      for(let i=cursor+1;i<events.length;i++){
+        if(f(events[i])||events[i].last){inspect(i);return true}
+      }
+      if(review()){cursor=events.length-1;paint()}
+      landmark=f;intent='seek';hold=false;advance();controls();return true;
+    },
     findVisit(f){
       for(let i=cursor;i>=first;i--)if(f(events[i])){inspect(i);return true}
       return false;
@@ -209,7 +217,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
   function start(c,action){
     if(!ready||!c)return;
     clear();config=c;intent=action;build();paint();
-    if(intent)advance();
+    if(intent||s.showInitial)advance();
   }
   function schedule(){
     clearTimeout(timer);
@@ -225,7 +233,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     const untilCycle=intent==='play'&&s.cycles&&!scene.byLine?.();
     if(review()){
       cursor=intent==='end'?events.length-1:cursor+1;
-      if(untilCycle)while(review()&&!here().cycleEnd)cursor++;
+      if(untilCycle)while(review()&&!here().cycleEnd&&!here().yieldFrame)cursor++;
       paint();schedule();return;
     }
     if(done()){intent='';controls();return}

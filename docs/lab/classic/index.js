@@ -1,5 +1,5 @@
-import {golfOptions,golfBytes} from '../classic-golf/menu.js';
-import {special,walkerMenu} from '../koriwalker/menu.js';
+import {golfOptions,golfBytes} from '../classic-golf/menu.js?v=ipgolf1';
+import {special,walkerMenu} from '../koriwalker/menu.js?v=ipgolf1';
 import {nested} from '../calls.js';
 import {environment,simulate,height} from './dynamics.js?v=torque';
 import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=paths';

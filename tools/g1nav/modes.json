@@ -1,0 +1,416 @@
+{
+  "0.9-both": {
+    "starts": 78,
+    "native_clean": 78,
+    "chrome_clean": 78,
+    "same_result": 78,
+    "same_ticks": 76,
+    "scans": 4552,
+    "chrome_ticks": 67663,
+    "port_peak_mm": 413.431532,
+    "native_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_sensor_peak_mm": 0.0,
+    "native_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_pace_peak_mm": 0.0,
+    "chrome_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_sensor_peak_mm": 0.0,
+    "chrome_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_pace_peak_mm": 0.0
+  },
+  "0.9-depth": {
+    "starts": 78,
+    "native_clean": 78,
+    "chrome_clean": 78,
+    "same_result": 78,
+    "same_ticks": 76,
+    "scans": 4552,
+    "chrome_ticks": 67663,
+    "port_peak_mm": 413.587068,
+    "native_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 9,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "native_sensor_peak_mm": 0.488582,
+    "native_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_pace_peak_mm": 0.0,
+    "chrome_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 9,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "chrome_sensor_peak_mm": 0.470758,
+    "chrome_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_pace_peak_mm": 0.0
+  },
+  "0.9-lidar": {
+    "starts": 78,
+    "native_clean": 78,
+    "chrome_clean": 78,
+    "same_result": 78,
+    "same_ticks": 76,
+    "scans": 4552,
+    "chrome_ticks": 67663,
+    "port_peak_mm": 413.431532,
+    "native_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 11,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "native_sensor_peak_mm": 0.016886,
+    "native_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_pace_peak_mm": 0.0,
+    "chrome_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 11,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "chrome_sensor_peak_mm": 0.016844,
+    "chrome_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_pace_peak_mm": 0.0
+  },
+  "1.2-both": {
+    "starts": 78,
+    "native_clean": 78,
+    "chrome_clean": 78,
+    "same_result": 78,
+    "same_ticks": 76,
+    "scans": 4552,
+    "chrome_ticks": 67663,
+    "port_peak_mm": 413.431532,
+    "native_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_sensor_peak_mm": 0.0,
+    "native_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_pace_peak_mm": 0.0,
+    "chrome_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_sensor_peak_mm": 0.0,
+    "chrome_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_pace_peak_mm": 0.0
+  },
+  "1.2-depth": {
+    "starts": 78,
+    "native_clean": 78,
+    "chrome_clean": 78,
+    "same_result": 78,
+    "same_ticks": 76,
+    "scans": 4552,
+    "chrome_ticks": 67663,
+    "port_peak_mm": 413.587068,
+    "native_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 9,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "native_sensor_peak_mm": 0.488582,
+    "native_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_pace_peak_mm": 0.0,
+    "chrome_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 9,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "chrome_sensor_peak_mm": 0.470758,
+    "chrome_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_pace_peak_mm": 0.0
+  },
+  "1.2-lidar": {
+    "starts": 78,
+    "native_clean": 78,
+    "chrome_clean": 78,
+    "same_result": 78,
+    "same_ticks": 76,
+    "scans": 4552,
+    "chrome_ticks": 67663,
+    "port_peak_mm": 413.431532,
+    "native_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 11,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "native_sensor_peak_mm": 0.016886,
+    "native_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_pace_peak_mm": 0.0,
+    "chrome_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 11,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "chrome_sensor_peak_mm": 0.016844,
+    "chrome_pace_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_pace_peak_mm": 0.0
+  },
+  "0.6-both": {
+    "starts": 78,
+    "native_clean": 78,
+    "chrome_clean": 78,
+    "same_result": 78,
+    "same_ticks": 76,
+    "scans": 4603,
+    "chrome_ticks": 68390,
+    "port_peak_mm": 413.431532,
+    "native_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_sensor_peak_mm": 0.0,
+    "native_pace_changes": {
+      "slalom": 13,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_pace_peak_mm": 692.321542,
+    "chrome_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_sensor_peak_mm": 0.0,
+    "chrome_pace_changes": {
+      "slalom": 13,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_pace_peak_mm": 692.321689
+  },
+  "0.6-depth": {
+    "starts": 78,
+    "native_clean": 78,
+    "chrome_clean": 78,
+    "same_result": 78,
+    "same_ticks": 76,
+    "scans": 4603,
+    "chrome_ticks": 68390,
+    "port_peak_mm": 413.587068,
+    "native_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 9,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "native_sensor_peak_mm": 0.488582,
+    "native_pace_changes": {
+      "slalom": 13,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_pace_peak_mm": 692.321542,
+    "chrome_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 9,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "chrome_sensor_peak_mm": 0.470758,
+    "chrome_pace_changes": {
+      "slalom": 13,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_pace_peak_mm": 692.321689
+  },
+  "0.6-lidar": {
+    "starts": 78,
+    "native_clean": 78,
+    "chrome_clean": 78,
+    "same_result": 78,
+    "same_ticks": 76,
+    "scans": 4603,
+    "chrome_ticks": 68390,
+    "port_peak_mm": 413.431532,
+    "native_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 11,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "native_sensor_peak_mm": 0.016886,
+    "native_pace_changes": {
+      "slalom": 13,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "native_pace_peak_mm": 692.321542,
+    "chrome_sensor_changes": {
+      "slalom": 0,
+      "beam": 0,
+      "threshold": 11,
+      "turn": 0,
+      "tour": 13,
+      "rubble": 0
+    },
+    "chrome_sensor_peak_mm": 0.016844,
+    "chrome_pace_changes": {
+      "slalom": 13,
+      "beam": 0,
+      "threshold": 0,
+      "turn": 0,
+      "tour": 0,
+      "rubble": 0
+    },
+    "chrome_pace_peak_mm": 692.321689
+  }
+}

@@ -7,6 +7,7 @@ export function golfOptions(t){
   for(const [key,label] of Object.entries({cart:'CartPole',acro:'Acrobot',mountain:'MountainCar',
           continuous:t('Cont. MountainCar','连续 MountainCar'),pendulum:'Pendulum'}))
     group.append(new Option(label,'golf-'+key));
+  group.append(new Option(t('Inverted Pendulum · MuJoCo','倒立摆 · MuJoCo'),'golf-inverted'));
   return group;
 }
 
@@ -62,6 +63,7 @@ export function configure(panel,t,switchClassic){
     bind(change){
       env.onchange=()=>{
         if(!env.value.startsWith('golf-')){old(env.value,'improved');return}
+        if(env.value==='golf-inverted')return switchClassic('inverted','golf',851027616);
         key=env.value.slice(5);options();sync();change();
       };
       policy.onchange=()=>old(key,policy.value);

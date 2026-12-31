@@ -1,5 +1,6 @@
 // Stable fragments connect the collection and both READMEs to these runners.
 window.labCases = {
+  g1nav:['G1 navigation','G1 导航','Joey Wang','50 Hz','g1nav'],
   boneseed:['BONES tracking','BONES 跟踪','Unitree G1','50 Hz','boneseed'],
   'g1-snowboard':['G1 snowboard','G1 单板','kk-wjl · G1','29 motors','g1-snowboard'],
   ruhl:['Tabletop','桌面操作','RUHL · ARX X5','RGB · IK','ruhl'],

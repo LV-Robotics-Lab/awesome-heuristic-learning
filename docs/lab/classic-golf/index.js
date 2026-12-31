@@ -1,4 +1,4 @@
-import {configure} from './menu.js';
+import {configure} from './menu.js?v=ipgolf1';
 import {setup} from './view.js';
 import {inspector} from './inspector.js';
 import {scene} from './scene.js';
@@ -27,6 +27,11 @@ function client(compat,onProgress){
 }
 
 export function mount({panel,signal,svg,tr:t,pretty,switchClassic}){
+  if(new URLSearchParams(location.search).get('env')==='inverted'){
+    return import('../ip-golf/index.js').then(m=>{
+      if(!signal.aborted)return m.mount({panel,signal,svg,tr:t,pretty,switchClassic});
+    });
+  }
   const view=setup(panel,t,svg),{q,bench}=view;
   const menu=configure(panel,t,switchClassic);
   const stage=scene(q('canvas'),t),params=new URL(location.href).searchParams;
