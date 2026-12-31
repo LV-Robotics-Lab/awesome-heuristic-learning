@@ -10,6 +10,9 @@ export function tracePanel(scroll,t,focus,options={}){
   scroll.replaceWith(frame);
   const bar=node('div','exec-bar',frame);
   const time=node('b','exec-no',bar),path=node('code','exec-path',bar);
+  // Keep a long stack's active callee visible when the bar is narrow.
+  // Keep the full left-to-right path for selection and accessible names.
+  const value=node('bdi','',path);value.dir='ltr';
   const button=node('button','exec-button',bar);
   button.type='button';button.setAttribute('aria-controls','exec-calls');
   const list=node('div','exec-list',frame);
@@ -135,8 +138,13 @@ export function tracePanel(scroll,t,focus,options={}){
       label=path.join(' → ')||t('Complete','已完成');
     }
     if(picked)label='#'+(idx+1)+'  '+label;
-    text(path,label);
-    text(button,(list.hidden?t('Calls','调用'):t('Code','代码'))+(list.hidden&&ops.length?' · '+ops.length:''));
+    // The full order stays in the title and the expandable list. When
+    // a step has several nested calls, end the summary on the last one.
+    const calls=chosen?.calls;
+    const brief=options.activeCall&&calls?.length>1&&pinned<0&&!trace.complete;
+    text(value,brief?count(calls.at(-1)):label);
+    // An operation can invoke many helpers or none at all. The number
+    // of rows is an operation count and belongs in the detail text.
     const info=seq?t('Executed ','已执行 ')+ops.length+t(' operations',' 个步骤')+' · '+label:label;
     at(path,'title',info);at(button,'aria-label',(!list.hidden?t('Show program','显示代码'):t('Show calls','显示调用'))+' · '+info);
     at(bar,'data-operations',String(ops.length));

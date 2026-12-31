@@ -93,7 +93,8 @@ window.postLinks = {
     "Code": "https://github.com/brian-muen/2265",
     "X": "https://x.com/brianmuen/status/2137909978983747622",
     "Correction": "https://x.com/brianmuen/status/2138197753528254863",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+    "Test results": "https://x.com/brianmuen/status/2137909983962341675"
   },
   "jepa4948": {
     "Code": "https://github.com/ziangit/5kb-robot",
@@ -114,7 +115,8 @@ window.postLinks = {
   "jepa-copula": {
     "Code": "https://github.com/copula-lab/intact-zero-hl",
     "X": "https://x.com/JiarenCai/status/2137975218140479567",
-    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+    "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+    "Cube update": "https://x.com/JiarenCai/status/2138191007573536931"
   },
   "jepa999": {
     "X": "https://x.com/cheng_zhenglin/status/2137841881212150237",

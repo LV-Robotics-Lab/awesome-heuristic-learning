@@ -182,6 +182,44 @@
     }
   },
   {
+    "id": "g1flip",
+    "category": "control",
+    "name": [
+      "Unitree G1 · Backflips",
+      "宇树 G1 · 后空翻"
+    ],
+    "author": "ZHT1235456",
+    "year": 2026,
+    "summary": [
+      "One push sends a simulated G1 through one, two or three backflips. Change the floor and watch when the feet lose contact and where the robot lands.",
+      "仿真 G1 一次起跳完成一至三周后空翻。切换地面，观察双脚何时离地、在哪里落下。"
+    ],
+    "detail": [
+      "The single flip uses short predictions on the way down to decide when to open. For two or three turns the controller selects a reference table for the surface. All three read joint angles and velocities and set 29 torques every millisecond.",
+      "单周动作在下降时试算几种展体时机。双周和三周按地面选择参考表。三种动作每毫秒都读关节角和角速度，计算 29 路力矩。"
+    ],
+    "note": [
+      "The 360° figure includes takeoff and landing. For 720° and 1080° both the pelvis and torso must finish the rotation before the first foot touches down. These tests use eight calibrated simulator surfaces. The author reports no hardware trial.",
+      "单周的 360° 包含蹬地和落地。双周和三周要求骨盆与躯干在首次触地前都转满目标角度。这里使用八种标定过的仿真地面，作者没有报告真机试验。"
+    ],
+    "size": "29 DoF",
+    "links": {
+      "Code": "https://github.com/ZHT1235456/heuristic-learning",
+      "Single flip": "https://github.com/ZHT1235456/heuristic-learning/blob/b5f1c7910501565e7e289109d8d97fbe2b853379/src/sim/controller.ts",
+      "Multiple flips": "https://github.com/ZHT1235456/heuristic-learning/blob/b5f1c7910501565e7e289109d8d97fbe2b853379/src/sim/multiple/controller.ts",
+      "Test protocol": "https://github.com/ZHT1235456/heuristic-learning/blob/b5f1c7910501565e7e289109d8d97fbe2b853379/reports/README.md",
+      "Results": "https://github.com/ZHT1235456/heuristic-learning/blob/b5f1c7910501565e7e289109d8d97fbe2b853379/reports/flips.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "why": [
+        "The author explicitly builds on Weng’s heuristic learning experiments and publishes the control logic, calibration tables and ground tests.",
+        "作者明确说明参考翁家翌的启发式学习实验，并公开控制程序、标定表和不同地面的测试结果。"
+      ],
+      "source": "https://github.com/ZHT1235456/heuristic-learning/blob/b5f1c7910501565e7e289109d8d97fbe2b853379/README.md"
+    }
+  },
+  {
     "id": "agendex",
     "category": "control",
     "name": [
@@ -1653,7 +1691,8 @@
       "Code": "https://github.com/brian-muen/2265",
       "X": "https://x.com/brianmuen/status/2137909978983747622",
       "Correction": "https://x.com/brianmuen/status/2138197753528254863",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+      "Test results": "https://x.com/brianmuen/status/2137909983962341675"
     },
     "size": "2,265 B",
     "scope": {
@@ -1698,6 +1737,46 @@
       "source": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/README.md#what-changed-during-development"
     },
     "size": "1,593 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa1827",
+    "category": "control",
+    "name": [
+      "Two arms, three cameras",
+      "双臂与三路相机"
+    ],
+    "author": "geraldpeng6",
+    "year": 2026,
+    "summary": [
+      "Two arms request images from three RGB cameras to identify the task and guide each grip. Switch programs to try the same start twice.",
+      "双臂按需从三路 RGB 相机取图，判断任务并调整抓取。保持开局相同，切换两份程序作对比。"
+    ],
+    "detail": [
+      "On the same 2,500 original starts, the author reports 2,500 passes for Small and 2,499 for Robust. Robust also passed two separate sets of 2,500 with the orientation range widened to ±180° and then with 5 mm of extra position variation.",
+      "作者在相同的 2,500 个常规开局上报告 Small 全部通过，Robust 通过 2,499 次。朝向扩大至 ±180°、再增加 5 毫米位置变化的两组独立测试中，Robust 每组均通过 2,500 次。"
+    ],
+    "note": [
+      "The files expand to 3,711 and 6,571 bytes. Both run on Brian Muen’s reconstruction. A separate 2,545-byte program for 11M-ACT reads simulator poses and reacts to pushes.",
+      "两份程序解压后为 3,711 和 6,571 字节，运行在 Brian Muen 重建的仿真里。另一份 2,545 字节的程序在 11M-ACT 中直接读取仿真位姿，应对推扰。"
+    ],
+    "links": {
+      "Code": "https://github.com/geraldpeng6/robot-homework",
+      "Small": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/small.py",
+      "Robust": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/robust.py",
+      "Results": "https://github.com/geraldpeng6/robot-homework/tree/4da5b97aa21bb40cde0b867089b57970fafcbe5c/results/five",
+      "Push tests": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/README.md#the-same-tasks-while-objects-are-pushed",
+      "Pose policy": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/push/pose.py"
+    },
+    "size": "1,827 / 2,862 B",
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "The author describes AI-written revisions, documents the failures that prompted changes and publishes frozen programs and their individual test results.",
+        "作者说明由 AI 编写和修改程序，记录了促使程序改动的失败案例，并公开了冻结版本与逐局测试结果。"
+      ],
+      "source": "https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/README.md"
+    },
     "topic": "solved-jepa"
   },
   {
@@ -1822,29 +1901,32 @@
     "id": "jepa-copula",
     "category": "control",
     "name": [
-      "INTACT-Zero-HL · Cube repair",
-      "INTACT-Zero-HL · 魔方修复"
+      "INTACT-Zero-HL · Cube and recovery",
+      "INTACT-Zero-HL · 魔方与抗扰恢复"
     ],
     "author": "Jiaren Cai · Copula Lab",
     "year": 2026,
     "summary": [
-      "Five dual-PiPER tasks use contact physics and simulator state; the browser playground allows object displacement.",
-      "五个双 PiPER 任务使用接触物理与仿真状态；浏览器实验场支持移动物体。"
+      "Two PiPER arms recenter a cube or recover a displaced letter. A separate program scrambles and solves a six-face cube.",
+      "两台 PiPER 机械臂将魔方对中，或把被推走的字母放回原位。另一个程序能把六面魔方打乱再复原。"
     ],
     "detail": [
-      "The 5,099-byte original fixed cube coordinates and failed Weng’s disturbed cube test. The newer 5,081-byte version uses measured pickup plus centering, passing 500/500 per task on standard and extra 5 mm shifted starts (5,000 trials).",
-      "原 5,099 字节版写死魔方坐标，在翁家翌扰动评测中失败。新 5,081 字节版用测量抓取与居中，常规、额外 5 mm 位移均每项 500/500，共 5,000 次。"
+      "The 5,099-byte original fixed cube coordinates and failed Weng’s disturbed cube test. The newer 5,081-byte version uses measured pickup plus centering, passing 500/500 per task on standard and extra 5 mm shifted starts (5,000 trials). A separate audit by xbsheng reverses the Y component of a push while keeping the same letter, start and trigger.",
+      "原 5,099 字节版写死魔方坐标，在翁家翌扰动评测中失败。新 5,081 字节版用测量抓取与居中，常规、额外 5 mm 位移均每项 500/500，共 5,000 次。xbsheng 另做了一组对照，保持同一字母、开局和触发条件，只反转推力的 Y 分量。"
     ],
     "note": [
-      "Uses privileged simulator poses/joints and goal information, not RGB-only. The separate RGB stacked-letter and six-face cube demos are outside the compact policy score; no hardware.",
-      "使用仿真特权位姿、关节和目标，不是纯 RGB。另有 RGB 叠字恢复和六面魔方演示，均不计入紧凑策略分数；未测真机。"
+      "Select Cube · solve to run the follow-up. Search reads all 54 stickers and plans for up to eight turns. The arms read simulated poses and joint states. The five-task score excludes this controller and the RGB stacked-letter experiment. No hardware was tested.",
+      "选「魔方复原」可运行后续实验。程序直接读取 54 个色块，搜索最多八步的解法。双臂读取仿真位姿和关节状态。这项实验和 RGB 叠字实验均不计入五项得分，尚未经实机验证。"
     ],
     "links": {
       "Code": "https://github.com/copula-lab/intact-zero-hl",
       "Demo": "https://intact-zero-hl.public-pages.copulaai.com/",
       "X": "https://x.com/JiarenCai/status/2137975218140479567",
       "Scores": "https://github.com/copula-lab/intact-zero-hl/blob/main/eval/summary.json",
-      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597"
+      "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
+      "Push test": "https://github.com/xbsheng/heuristic-learning-robustness-audit/tree/243c261874610b4852f094581a49aaf317eeaf3e",
+      "Cube update": "https://x.com/JiarenCai/status/2138191007573536931",
+      "Six-face solver": "https://github.com/copula-lab/intact-zero-hl/tree/220c9d79ebeed0d71e7586128f36a83a58465a45/experiments/cube"
     },
     "size": "5,081 B",
     "scope": {
@@ -2383,30 +2465,71 @@
     "author": "PzMNo1",
     "year": 2026,
     "summary": [
-      "An agent-authored controller reuses Copula Lab’s public reconstructed scenes and strict contact evaluator.",
-      "智能体编写控制器复用 Copula Lab 的公开重建场景及接触评测。"
+      "Both programs turn the cube. On cube #57, only the revision clears the 540-step grip requirement, with 700 steps of two-sided contact.",
+      "两版都能转面。在第 57 局魔方上，新版双爪同时受力累计 700 步，超过 540 步的通过门槛。"
     ],
     "detail": [
-      "The v1 policy exceeded 5 KB. The project reports 499/500 v1 held-out and v2 fixes; the v2 README contains conflicting statements about its fresh holdout, so its separate evaluation remains unverified.",
-      "v1 超过 5 KB，项目报告 v1 留出集 499/500 和 v2 修复；v2 README 对新留出集的说明不一致，尚未独立核实其评测。"
+      "On the first test set, the original program passed 499 of 500 trials. The revised program passed 500 of 500 on a fresh set. Try both on cube #57 from the first set and count the steps with both grippers under load.",
+      "初版通过 499/500 次，新版在另一组开局通过 500/500 次。让两版分别运行第一组的第 57 个魔方开局，观察初版失败的接触判据。"
     ],
     "note": [
-      "Reads simulator state and uses numerical IK. Shared task definition/evaluator, not a new simulation or hardware reproduction.",
-      "读取仿真状态，使用数值 IK。复用任务与评测器，不是独立新仿真或真机复现。"
+      "Both programs read simulator state and use numerical inverse kinematics in Copula Lab’s scenes. The cube starts in the same pose for the comparison. Each program sets its own initial wrist angles. Both exceed the 5 KB challenge budget.",
+      "两版在 Copula Lab 的场景中读取仿真状态并用数值逆运动学求解。对照时魔方初始位姿相同，手腕初始角度由各自程序设定。两版均超过挑战的 5 KB 限制。"
     ],
     "links": {
       "Code": "https://github.com/PzMNo1/solved-jepa-4plus1-hl",
-      "Report": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/main/RESULTS.md",
-      "Policy": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/main/sim/policy.py"
+      "First policy": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/004333a71b88c6891b05b093addd19d3206a730b/sim/policy.py",
+      "Revised policy": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/5a00756bd0161f524bd21f2a29b2ae99c5649360/sim/policy.py",
+      "Report": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/5a00756bd0161f524bd21f2a29b2ae99c5649360/RESULTS.md",
+      "Holdout": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/5a00756bd0161f524bd21f2a29b2ae99c5649360/results/holdout_v2/summary.json"
     },
-    "size": "20,956 B · v1",
+    "size": "23,423 B · v2",
     "scope": {
       "kind": "named",
       "why": [
         "The repository explicitly describes an automated-agent heuristic learning attempt and records policy fixes.",
         "仓库明确称为自动智能体启发式学习尝试，记录策略修复。"
       ],
-      "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl"
+      "source": "https://github.com/PzMNo1/solved-jepa-4plus1-hl/blob/5a00756bd0161f524bd21f2a29b2ae99c5649360/RESULTS.md"
+    },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "giuliano",
+    "category": "control",
+    "name": [
+      "Five robot tasks from RGB",
+      "用俯视 RGB 完成五项操作"
+    ],
+    "author": "giuliano1101",
+    "year": 2026,
+    "summary": [
+      "Two arms act on overhead images. When a paddle knocks the J away from its target, the program looks again and plans another grasp.",
+      "双臂根据俯视图执行操作。拨板把字母 J 推离目标后，程序重新观察并规划抓取。"
+    ],
+    "detail": [
+      "One 4,057-byte program sends 16 actuator targets at 100 Hz. The authors report 500/500 on each of five tasks for both regular and shifted starts. The 1,000 recovery trials contain 1,476 pushes.",
+      "同一个 4,057 字节程序以 100 Hz 输出 16 路执行器目标。作者报告五项任务在常规组和偏移组分别通过 500/500 次。1,000 次恢复任务共施加 1,476 次推扰。"
+    ],
+    "note": [
+      "These are simulated Cartesian arms under a calibrated camera with fixed colors and clean lighting. The controller only sees RGB. The task, object poses and push times stay hidden. The four development failures use earlier programs.",
+      "仿真采用笛卡尔双臂、标定好的相机、固定颜色和均匀照明。控制器只接收 RGB，看不到任务名、物体位姿或推扰时刻。四段开发期失败录像来自早期版本。"
+    ],
+    "links": {
+      "Code": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb",
+      "Policy": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/policy.py",
+      "Protocol": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/METHOD.md",
+      "Scores": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/evidence/final/trials.jsonl",
+      "History": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/HISTORY.md"
+    },
+    "size": "4,057 B",
+    "scope": {
+      "kind": "loop",
+      "why": [
+        "A coding agent inspected contact traces and camera images, then edited the Python controller and ran it again.",
+        "编程智能体根据接触记录和相机画面修改 Python 控制器并重新运行。"
+      ],
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/HISTORY.md"
     },
     "topic": "solved-jepa"
   },
@@ -2457,12 +2580,12 @@
     "author": "Hanxiao Jiang · Chenhao Hong et al.",
     "year": 2026,
     "summary": [
-      "A coding agent uses 50 demonstrations per task to fit robot motions and write visual rules. The deployed program takes camera images and runs without a neural network.",
-      "编程智能体根据每项任务的 50 条示范拟合运动、编写视觉规则。部署时程序读取相机图像，推理无需神经网络。"
+      "In Push-T, the program locates a T-shaped block in a 96 × 96 image. It plans 16 XY targets, follows up to eight and looks again.",
+      "在 Push-T 中，程序从 96 × 96 图像里定位 T 形块。每次规划 16 个目标点，最多执行前 8 个后重新观察。"
     ],
     "detail": [
-      "Browse the authors’ robot recordings, simulated hands, drone races and RoboTwin trials. The published RoboTwin test logs contain 3,912 successes in 5,000 episodes (78.24%). The authors link 499 recordings from the first ten tests of each task. Each outcome shown here comes from their log. The empty-cup playlist starts at test 2.",
-      "可查看作者的真机录像、仿真灵巧手、无人机竞速和 RoboTwin 测试。按作者测试记录汇总，5,000 个回合中成功 3,912 次（78.24%）。官网从每项前十次测试中列出 499 段录像，成功和失败标签均来自该记录。放空杯任务从测试 2 开始。"
+      "The program reads the pusher position and a color image. It aims to cover more than 95% of the green target. The authors used 206 demonstrations for Push-T and 50 per task for RoboTwin. Browse the authors’ robot recordings, simulated hands, drone races and RoboTwin trials. The published RoboTwin test logs contain 3,912 successes in 5,000 episodes (78.24%). The authors link 499 recordings from the first ten tests of each task. Each outcome shown here comes from their log. The empty-cup playlist starts at test 2.",
+      "程序读取推盘位置和彩色图像，目标是让 T 形块覆盖绿色目标区域的 95% 以上。作者在 Push-T 使用了 206 条示范，在 RoboTwin 每项任务使用 50 条。可查看作者的真机录像、仿真灵巧手、无人机竞速和 RoboTwin 测试。按作者测试记录汇总，5,000 个回合中成功 3,912 次（78.24%）。官网从每项前十次测试中列出 499 段录像，成功和失败标签均来自该记录。放空杯任务从测试 2 开始。"
     ],
     "links": {
       "Project": "https://jianghanxiao.github.io/pixel-code-policy/",
@@ -2473,7 +2596,8 @@
       "Paper": "https://arxiv.org/abs/2611.40331",
       "RoboTwin": "https://jianghanxiao.github.io/pixel-code-policy/robotwin/index.html",
       "Protocol": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f#4-pick-the-best-of-the-three-with-validation-rollouts",
-      "X": "https://x.com/jiang_hanxiao/status/2127440223667945863"
+      "X": "https://x.com/jiang_hanxiao/status/2127440223667945863",
+      "Push-T": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f/sim_tasks/push_t"
     },
     "scope": {
       "kind": "imitation",

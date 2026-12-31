@@ -7,7 +7,7 @@ const proofs={
   '63-start':['100,987','104,497','115,471'],
   '63-selected':['105,412','83,383','84,416']
 };
-function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic}){
+function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
   if(id==='tiny-return')return row('Tiny Return · 864 B · MuJoCo 3.3.7',
@@ -58,6 +58,24 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic}){
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='jepa1827')return row('geraldpeng6 · 1,827 / 2,862 B · PiPER',
+    t('Three 320 × 240 cameras supply RGB. Neither program receives a task name. The 7,500 starts come from three frozen plans with 500 layouts per task in each plan.',
+      '输入来自三台 320 × 240 的 RGB 相机。两份程序都看不到任务名。三个冻结测试计划共 7,500 个开局，每组每项各 500 局。'),
+    t('Chrome and native Python agreed on all 40 sampled outcomes. Both passed Robust start 757 where the author recorded a miss. The two wide ranges with Small are extra tests. Camera frames and trajectories can differ.',
+      '抽测 40 组，Chrome 与原生 Python 的成败一致。第 757 局 Robust 两端都通过，作者记录为失败。Small 的两个扩展范围为额外测试。相机画面和轨迹会有差异。'),
+    'gerald/README.md','gerald/results.csv');
+  if(id==='giuliano')return row('Giuliano · 4,057 B · MuJoCo 3.3.7',
+    t('Chrome and native Python each passed all 5,000 published starts. Every verdict and stopping time matched the author’s record, including 1,000 recovery trials with 1,476 pushes.',
+      'Chrome 和原生 Python 均通过全部 5,000 个公开开局。逐局判定和结束步数与作者一致，其中 1,000 局恢复任务共含 1,476 次推扰。'),
+    t('The arms see overhead RGB in controlled lighting. Chrome matched 16,008 of 16,222 published images exactly. Only 219 robot command sequences matched byte for byte.',
+      '仿真双臂只读取固定光照下的俯视 RGB。浏览器有 16,008 / 16,222 帧图像与作者逐字节相同。整局机器人指令逐字节相同的有 219 局。'),
+    'giuliano/README.md','giuliano/holdout.csv');
+  if(id==='jepa4plus1')return row('PzMNo1 · 23,423 B · MuJoCo 4.2.0',
+    t('The two published tests used different starting positions. Chrome and native Python matched all 1,000 published verdicts and stopping times. Version 1 passed 499/500 and version 2 passed 500/500.',
+      '两版公开测试使用不同起点。Chrome 和原生 Python 的 1,000 组判定和终止时刻均与作者一致。第一版通过 499/500，第二版通过 500/500。'),
+    t('On the first set’s cube #57, version 1 registered 288 steps with both grippers under load in Chrome and 287 in native MuJoCo. The test needs 540. Version 2 held for 700 in both. The cube pose is fixed, while the initial wrist angles depend on the program.',
+      '第 1 组魔方第 57 局，初版双爪同时受力在 Chrome 累计 288 步，原生为 287 步。要求至少 540 步。新版在两端都达到 700 步。这组对照固定魔方位姿，两版各自设置手腕初始角度。'),
+    'jepa4plus1/README.md','jepa4plus1/results.csv');
   if(id==='five4564')return row('Five tasks · MuJoCo 4.2.0',
     t('The 4,564 B controller reads joint state and simulated object poses. Chrome and native Python matched all 1,000 published verdicts. Each passed 500 normal and 499 of 500 shifted starts. The two groups use different seeds.',
       '4,564 字节程序读取关节状态和仿真物体位姿。Chrome 和原生 Python 的 1,000 次判定都与作者一致。常规组均通过 500 次，平移组均通过 499/500 次。两组使用不同种子。'),
@@ -112,6 +130,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic}){
     t('Chrome passed 286 and 492 on those starts. The requested cameras and timing matched all 1,000 logs. WebGL and MuJoCo 4.2 can differ from native rendering and physics in 3.3.7.',
       'Chrome 在相同开局上分别通过 286 局和 492 局。1,000 局的相机调用和时机均与原日志相符。WebGL 和 MuJoCo 4.2 的图像与物理过程可能与原生 3.3.7 不同。'),
     'gain/README.md','gain/checks.json');
+  if(id==='kori-five'&&revision?.startsWith('gerald-'))return row('Gerald · 2,545 B · 11M-ACT',
+    t('The 2,545-byte file expands to 6,160 bytes of Python. Chrome and native MuJoCo agreed with the author on all 960 outcomes, including 880 passes. In strong letter start 18, Chrome stopped one decision later. Trajectories differ.',
+      '2,545 字节原件展开为 6,160 字节的 Python 程序。Chrome 和原生 MuJoCo 均通过 880 / 960，逐局成败都与作者一致。字母强扰动第 18 局，浏览器多运行一个决策步。轨迹存在差异。'),
+    t('The program sees the task and object poses. Repeat strong cube start 1 and strong letter start 29 with Shuai to see when each controller fails.',
+      '程序直接读取任务和物体位姿。选择强扰动，分别在魔方第 1 局和字母第 29 局与 Shuai 比较，观察两套策略的失误。'),
+    'gerald-push/README.md','gerald-push/comparison.csv');
   if(id==='kori-five')return row('11M-ACT · PiPER',
     t('In native MuJoCo all 2,460 trial verdicts matched the study. Replaying clean commands failed on all 24 paired starts. Pose feedback recovered all 24.',
       '在原生 MuJoCo 中，2,460 次测试的成败判定全部与作者一致。24 组双推实验中，重放原指令全部失败，读取位姿后全部恢复。'),
@@ -259,9 +283,21 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic}){
     t('The custom evaluator requires a credited landing and no crash in eight seconds. Seeds 1000–1099 use small reset noise. The two earlier controllers scored 0/100.',
       '独立评测要求 8 秒内至少一次有效落地并全程无摔倒。种子 1000–1099 只含小幅初始噪声。早期两版均为 0/100。'),
     'hopper/README.md','hopper/report.json');
+  if(id==='jepa-copula'&&task==='shuffle')return row('Copula Lab · MuJoCo 3.3.8',
+    t('Chrome matched the two reference files byte for byte. All 50 development cases passed, covering 234 turns. Disabling alignment, wrist roll or grip caused the three expected failures.',
+      'Chrome 的两份结果与作者记录逐字节一致。50 个开发案例全部通过，累计 234 次转面。另 3 次分别禁用抓取对齐、手腕滚转或夹持，均如预期失败。'),
+    t('The planner reads all 54 stickers and the simulated pose. Six unpowered hinges turn by contact. The corners change places in software. The 5,081 B benchmark and real hardware are outside this test.',
+      '程序读取 54 个色块和仿真位姿。接触力带动六个无动力铰链，角块的位置用离散置换更新。这些结果独立于 5,081 字节评测，未测试实机。'),
+    'solve/README.md','solve/results.csv');
+  if(id==='jepa-copula'&&force)return row('Copula Lab · xbsheng',
+    t('Chrome matched all 400 published verdicts. At 1× force both directions passed 100/100. On 100 other starts at 2×, the original direction passed 54 and reversing Y passed 87.',
+      'Chrome 的 400 次判定与公开记录一致。原推力下两个方向都通过 100/100 次。在另一组 100 个开局中，推力加倍后原方向通过 54 次，反转 Y 后通过 87 次。'),
+    t('Only the Y force changes sign in a pair. Three durations and four displacements differed from the published values. Native Python on Apple silicon passed 85/100 with the stronger reversed push. The JavaScript port in Chrome passed 87/100.',
+      '每对只反转 Y 推力。Chrome 有 3 次用时和 4 次位移与公开记录不同。双倍反向力下，Apple 芯片上原生 Python 通过 85/100 次，Chrome 的 JavaScript 移植通过 87/100 次。'),
+    'copula/README.md#paired-push-test','copula/paired.csv');
   if(id==='jepa-copula')return row('Copula Lab · PiPER',
-    t('In Chrome the current policy passed all 5,000 test runs. Verdicts and durations agree with the published results. On 600 trials of earlier revisions one verdict changed near the 4 mm cutoff.',
-      '现行版本在 Chrome 中通过 5,000 次测试，判定和时长与原结果一致。早期版本 600 次测试中，有一次在 4 毫米阈值附近出现判定差异。'),
+    t('In Chrome the current policy passed all 5,000 test runs. Verdicts and durations agree with the published results. Three cube programs ran on the same 200 development starts. One of the 600 verdicts changed near the 4 mm cutoff.',
+      '现行版本在 Chrome 中通过 5,000 次测试，判定和时长与原结果一致。另用同一组 200 个开发开局测试三版魔方控制器。600 次判定中有一次在 4 毫米阈值附近出现差异。'),
     t('A separate step comparison covered 128,536 MuJoCo steps on 32 starts. Moving the object by hand changes the experiment.',
       '另选 32 个起点，对照 Python 核对了 128,536 个 MuJoCo 物理步。手动移动物体后属于自定义试验。'),
     'copula/README.md','copula/chrome.json');
@@ -307,6 +343,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic}){
     t('The six pairs illustrate a rule helping on a training photo and hurting on a validation photo. The classifier has ten labels. A photo of another object still gets one of them.',
       '六组对照分别展示同一条规则如何把训练图改对、把验证图改错。程序只有十个候选标签，其他物体也会被分到这十类中。'),
     'hlimage/README.md','hlimage/browser.csv',t('Browser predictions','浏览器逐张预测'));
+  if(id==='pixel')return row('Pixel Code Policy · Push-T',
+    t('Chrome and native Python agreed on all 550 verdicts. Both reached the target in 495 of 500 held-out starts and 50 of 50 additional starts. The full sequence of commands matched on 520 starts.',
+      'Chrome 与原生 Python 的 550 局判定全部一致。两端留出组均通过 495/500 局，附加组均通过 50/50 局。520 局的完整指令序列一致。'),
+    t('The program reads 96 × 96 RGB pixels and the disc position. A separate check fed the same recorded actions to both simulators. All 70,495 camera frames matched byte for byte under those fixed actions.',
+      '程序读取 96 × 96 的 RGB 图像和推盘位置。另一次检查给两个仿真器输入相同的已记录动作，此时 70,495 帧相机图像逐字节相同。'),
+    'pixel/README.md','pixel/results.csv');
   if(id==='pybot')return row(t('PyBot · Public release','PyBot · 公开版'),
     t('We tested five conversations in Chrome and native Python. All 20 replies, 45 candidates and 11,155 executed line numbers in turn() matched in order.',
       '在 Chrome 和本机 Python 中分别运行 5 段对话。20 条回答、45 条候选回复和 turn() 中的 11,155 次执行行记录按顺序逐项一致。'),
@@ -347,6 +389,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic}){
     t('Native MuJoCo and the browser agreed on all 6,144 sweep outcomes and 2,048 validation outcomes. Rounded turn counts differed by up to 0.14 in the sweep and 0.05 in validation.',
       '原生和浏览器版 MuJoCo 逐次对照，6,144 次筛选和 2,048 次验证的成败全部一致。圈数保留两位小数，最大差异分别为 0.14 和 0.05 圈。'),
     'pen/README.md','pen/validation.csv',t('Paired drops','配对结果'));
+  if(id==='g1flip')return row('Unitree G1 · MuJoCo 4.2.0',
+    t('All 48 runs passed on the eight calibrated surfaces. We checked each flip at its normal duration and again to 9.5 seconds. The original evaluator reproduced all 2,016 published fields in Chrome and Node.',
+      '八种标定地面、三种翻转，分别按原时长和延长至 9.5 秒各跑一次，48 次全部通过。用原始评测程序检查 Chrome 与 Node 的输出，2,016 个字段均与作者公开记录一致。'),
+    t('In the single flip, rotation starts before takeoff and ends after landing. In the double and triple, both the pelvis and torso must complete the target rotation in the air. These are simulator tests.',
+      '单周的动作从蹬地时开始，落地后结束。双周和三周要求骨盆与躯干都在腾空期间转满目标角度。这里测试的是仿真。'),
+    'g1flip/README.md','g1flip/browser.csv');
   if(id==='g1walk')return row(t('G1 · 38 s automatic run','G1 · 38 秒自动行走'),
     t('Given identical observations, all 551,000 joint targets matched Python exactly. The browser also ran all 19,000 steps independently. Its lowest pelvis height was 0.748 m.',
       '输入相同的观测时，551,000 个关节目标与 Python 逐项相同。浏览器独立仿真也走完了 19,000 步，骨盆最低高度为 0.748 米。'),

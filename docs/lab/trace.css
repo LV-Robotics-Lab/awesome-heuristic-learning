@@ -2,6 +2,8 @@
 .exec-bar{display:flex;align-items:center;flex:none;gap:12px;min-width:0;padding:6px 15px;background:#191d1b;border-bottom:1px solid #323b36;font-size:12px;line-height:1.45}
 .exec-no{color:#9cd1c5;font:12px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .exec-path{font:12px var(--mono);color:#dde1de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* A BDI keeps the order of names and arrows intact. Clip the root first. */
+.exec-path:has(>bdi){direction:rtl;text-align:left}
 .exec-button{font:inherit;color:#f2f4f2;margin-left:auto;white-space:nowrap;background:#303732;border:1px solid #465048;border-radius:5px;padding:3px 8px}
 .exec-button[aria-expanded=true]{background:#482e22;color:#ffb591}
 .exec-list,.exec-view>.scrollcode{flex:1 1 auto;min-height:0}

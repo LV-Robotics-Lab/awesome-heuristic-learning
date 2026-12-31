@@ -1340,6 +1340,15 @@
       ],
       "kind": "x",
       "source": "https://x.com/JiarenCai/status/2137975218140479567"
+    },
+    {
+      "label": [
+        "Paired push experiment · xbsheng",
+        "成对推力对照 · xbsheng"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xbsheng/heuristic-learning-robustness-audit/243c261874610b4852f094581a49aaf317eeaf3e/media/heuristic-learning-replay.mp4",
+      "source": "https://github.com/xbsheng/heuristic-learning-robustness-audit/blob/243c261874610b4852f094581a49aaf317eeaf3e/media/heuristic-learning-replay.mp4"
     }
   ],
   "jepa999": [
@@ -2292,6 +2301,109 @@
         "Contours through a moving view",
         "移动视角中的轮廓"
       ]
+    }
+  ],
+  "giuliano": [
+    {
+      "label": [
+        "Five tasks · full reel",
+        "五项任务 · 完整演示"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/five-tasks.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/five-tasks.mp4"
+    },
+    {
+      "label": [
+        "Arrange the letters",
+        "排列字母"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/01-letters.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/01-letters.mp4"
+    },
+    {
+      "label": [
+        "Turn the cube",
+        "转动魔方"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/02-cube.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/02-cube.mp4"
+    },
+    {
+      "label": [
+        "Insert both markers",
+        "插入两支白板笔"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/03-markers.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/03-markers.mp4"
+    },
+    {
+      "label": [
+        "Place the earbud",
+        "耳机入盒"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/04-pod.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/04-pod.mp4"
+    },
+    {
+      "label": [
+        "Recover after two pushes",
+        "两次受推后恢复"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/05-recovery.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/full/05-recovery.mp4"
+    },
+    {
+      "label": [
+        "Early miss · Cube",
+        "开发期失败 · 魔方"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/failures/dev3_dense-cube-8.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/failures/dev3_dense-cube-8.mp4"
+    },
+    {
+      "label": [
+        "Early miss · Recovery",
+        "开发期失败 · 受推恢复"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/failures/dev4-recovery-31.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/failures/dev4-recovery-31.mp4"
+    },
+    {
+      "label": [
+        "Early miss · Earbud",
+        "开发期失败 · 耳机"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/failures/dev5-pod-35.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/failures/dev5-pod-35.mp4"
+    },
+    {
+      "label": [
+        "Early miss · Markers",
+        "开发期失败 · 白板笔"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giuliano1101/jepa-4plus1-heuristic-rgb/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/failures/dev6-markers-82.mp4",
+      "source": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/media/failures/dev6-markers-82.mp4"
+    }
+  ],
+  "g1flip": [
+    {
+      "label": [
+        "Backflips on the G1",
+        "G1 后空翻"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/ZHT1235456/heuristic-learning/b5f1c7910501565e7e289109d8d97fbe2b853379/reports/preview.mp4",
+      "source": "https://github.com/ZHT1235456/heuristic-learning/blob/b5f1c7910501565e7e289109d8d97fbe2b853379/reports/preview.mp4"
     }
   ]
 }

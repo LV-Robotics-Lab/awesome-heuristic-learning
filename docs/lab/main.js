@@ -9,6 +9,9 @@ import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
 import {settings as adroitOptions,controls as adroitControls} from './adroit/controls.js';
 import {settings as transportOptions,controls as transportControls} from './transport/controls.js';
 import {settings as neroOptions,controls as neroControls} from './nero/controls.js';
+import {settings as geraldOptions,controls as geraldControls} from './gerald/controls.js';
+import {settings as giOptions,controls as giControls} from './giuliano/controls.js';
+import {settings as pzmOptions,controls as pzmControls} from './jepa4plus1/controls.js';
 import {settings as evOptions,controls as evControls} from './five4564/controls.js';
 import {settings as wangOptions,controls as wangControls} from './camera4999/controls.js';
 import {settings as lihuaOptions,controls as lihuaControls} from './piper3658/controls.js';
@@ -25,17 +28,18 @@ import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js'
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=traffic1';
-import {attachChecks} from './checks.js?v=traffic1';
+import {attachChecks} from './checks.js?v=solve1';
+import {g1Family} from './g1flip/controls.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=traffic1';
+import {tables,visibleTables,tableParams} from './tables.js?v=solve1';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
-import {copulaOptions,controls as copulaControls} from './copula/menu.js';
+import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=solve1';
 import {sceneMenu} from './envpool/controls.js?v=traffic1';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
-import {tracePanel} from './trace-panel.js?v=traffic1';
+import {tracePanel} from './trace-panel.js?v=solve1';
 import {annotations} from './inspect.js?v=traffic1';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js';
 const sweep=window.penSweep;
@@ -95,6 +99,8 @@ const tableMenus={
   adroit:[adroitOptions,adroitControls],
   transport:[transportOptions,transportControls],
   nero:[neroOptions,neroControls],
+  jepa4plus1:[pzmOptions,pzmControls],
+  giuliano:[giOptions,giControls],
   five4564:[evOptions,evControls],
   camera4999:[wangOptions,wangControls],
   piper3658:[lihuaOptions,lihuaControls],
@@ -115,6 +121,7 @@ const tableMenus={
   copula:[copulaOptions,copulaControls],
   jepalive:[piperOptions,piperControls],
   jepa2265:[pairOptions,pairControls],
+  gerald:[geraldOptions,geraldControls],
 };
 const sports=['tiny-return','billiards','air-hockey'];
 function sportPicker(id){
@@ -127,7 +134,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['kori-load','wuji','dexcuber','dex-keypoints','kws','ink396','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','kori-load','wuji','dexcuber','dex-keypoints','kws','ink396','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
@@ -171,6 +178,7 @@ const icons={
   expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',down:'m6 9 6 6 6-6',
   orbit:'M18.8 9.5C20 17 9 20 6 14.8S7 3 14 6c7 3 0 11-8 12-11 1 0-9 12-11 8-1 6 4 1 7',
   target:'M12 2v5m10 5h-5M12 22v-5M2 12h5M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0',
+  pixel:'M9 3h13v5h-4v12h-5V8H9ZM2 14a3 3 0 1 0 6 0 3 3 0 1 0-6 0ZM8 14h3',
   agendex:'M4 7h12v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3ZM16 9h2a3 3 0 0 1 0 6h-2M7 2v2m5-2v2',
   fivedemos:'M4 3h16M12 3v6M7 9h10l3 5-3 3M7 9l-3 5 3 3M9 15h6v6H9Z',
   pen:'m4 16 12-12 4 4-12 12-5 1ZM13 7l4 4M3 9c0-4 4-6 8-6M21 15c0 4-4 6-8 6',
@@ -285,6 +293,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='billiards')for(const p of ['group','seed'])url.searchParams.delete(p);
     if(active==='ball')for(const k of ['duration','thumb','ballPolicy','ballTrial'])url.searchParams.delete(k);
     if(active==='kori-load')for(const p of ['seed','mass','motion'])url.searchParams.delete(p);
+    if(active==='g1flip')for(const k of ['ground','turns','hold'])url.searchParams.delete(k);
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
     if(active==='cbwbt')for(const p of ['clip','condition','budget','seed'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
@@ -298,6 +307,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='ink396')for(const p of ['digit','draw','ink'])url.searchParams.delete(p);
     if(active==='flow')for(const k of ['compare','fluid','inlet','jet','jetRef'])url.searchParams.delete(k);
     if(active==='imagenet')for(const key of ['photo','gallery'])url.searchParams.delete(key);
+    if(active==='pixel')url.searchParams.delete('pushSeed');
     if(active==='hlimage')url.searchParams.delete('pair');
     if(['commands','kws'].includes(active)&&!['commands','kws'].includes(id))
       for(const key of ['word','set'])url.searchParams.delete(key);
@@ -311,9 +321,9 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='ink396'?'mnist':sports.includes(id)?sports[0]:id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='g1flip'?'g1walk':id==='ink396'?'mnist':sports.includes(id)?sports[0]:id==='kws'?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['kws','pybot','hlimage','imagenet','flow','maskless','codefield','rps','billiards'].includes(id)){
+  if(['kws','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -365,15 +375,17 @@ function choose(id,scroll=false,restore=null){
     return;
   }
   const search=new URL(location.href).searchParams;
-  const entry=id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
-  const source=window.catalog.entries.find(e=>e.id===entry);
   const pool=id==='cbwbt'||id==='kori-locomotion'||id==='envpool'||id==='ant'||id==='backflip'?sceneMenu(id,search,tr,svg):null;
   const hand=handControls(id,search,tr,svg);
   const tabletop=tables[id];
   const sensor=id==='jepa999'&&search.get('fixture')==='probe';
   const menu=sensor?[sensorOptions,sensorControls]:tableMenus[tabletop?.dir];
   const loadStudy=id==='kori-load';
-  const options=loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
+  const family=g1Family(id,search,tr);
+  const options=family?.flip?family.options:loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
+  const posePolicy=id==='kori-five'&&options?.policy==='gerald';
+  const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
+  const source=window.catalog.entries.find(e=>e.id===entry);
   const loadUI=loadStudy?loadControls(options,tr,svg):null;
   const grip=id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard';
   const walker=id==='g1walk'?keyboardUI(tr):null;
@@ -390,16 +402,16 @@ function choose(id,scroll=false,restore=null){
       '<label class="phase" hidden><select aria-label="'+tr('Fixed starting tick, 0 to 47','固定起始拍，0 到 47')+'">'+
       sweep.counts.map((x,i)=>'<option value="'+i+'">'+i+(i===sweep.tick&&grip==='standard'?' ★':'')+'</option>').join('')+'</select>'+svg('down')+'</label></div>':'')+
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
-    (go?go.modes:'')+(walker?.head||'')+(hand?.head||'')+
+    (go?go.modes:'')+(family?.head||'')+(walker?.head||'')+(hand?.head||'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
     (loadStudy||id==='pen'?gripMenu(loadStudy?options.mass:grip,tr,svg):'')+(loadUI?.jump||'')+
     (id==='ball'?ballMenu(tr,svg):'')+
     (hand?.overlay||'')+
-    (id==='agendex'||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (id==='agendex'||family?.flip||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
     (pool?.scene==='drone'?'<button class="grasp-jump">'+tr('Gate 2','查看 2 号门')+'</button>':'')+
     (pool?.scene==='kori-quad'?'<button class="grasp-jump">'+tr('Go to fault','跳到干扰')+'</button>':'')+
     (id==='agendex'?'<button class="grasp-jump">'+tr('Inspect grip','查看抓握调整')+'</button>':'')+
-    (walker?.pad||'')+
+    (walker?.pad||'')+(family?.extra||'')+
     (physics?'<button class="home" title="'+tr('Reset camera','恢复视角')+'" aria-label="'+tr('Reset camera','恢复视角')+'">'+svg('target')+'</button>':'')+
     '<div class="measure"></div></div>'+
     '<div class="editor"><div class="editor-head">'+svg('code')+'<strong>'+tr('Program','程序')+'</strong><span class="program-size">'+(pool?.extra?'EnvPool 1.4':id==='ant'?(pool.scene==='gait'?tr('Gait ','步态 ')+pool.trial:tr('96 plans','96 个方案')):pool?.scene==='cheetah'?(pool.staged?'Tree MPC':pool.cpg?'PD–CPG':'EnvPool 1.4'):pool?.bytes||hand?.size||(id==='ball'&&options.size)||cfg[3])+'</span>'+
@@ -417,9 +429,14 @@ function choose(id,scroll=false,restore=null){
     ['feedback','nofoot','gym'].includes(search.get('policy'));
   const revision=specialWalker?'koriwalker':id==='classic'&&search.get('env')==='acro'?search.get('policy'):options?.revision;
   const traffic=id==='drive'?search.get('traffic'):null;
-  attachChecks(panel,{id:entry,t:tr,pool,grip,sensor,player:go?.player,revision,traffic});
+  attachChecks(panel,{id:posePolicy?id:entry,t:tr,pool,grip,sensor,player:go?.player,revision,traffic,force:options?.force,task:options?.task});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
+    g1flip:family?.options?.turns===1?tr(
+      'Choose Landing plan to pause as the controller tries different opening times in a copy of the simulation. The live robot waits for the result.',
+      '点「展体预测」，在控制器试算多种伸腿时机时暂停。预测用的是仿真副本，当前机器人等它算完再动。'):tr(
+      'Watch the eight foot contacts go dark at liftoff. Both the pelvis and torso must complete every turn before a foot touches down.',
+      '腾空时足底八个接触点会全部熄灭。骨盆和躯干都要在脚再次触地前转够圈数。'),
     agendex:tr('Switch mug positions to compare grasps. Select Cloud to see the sampled surfaces. The controller reads joint angles and point clouds at 120 Hz.',
       '切换杯子位置来比较抓法。点“点云”查看采样表面。控制器每秒接收 120 次关节角度和点云。'),
     'kori-load':options?.mode==='sensor'
@@ -465,7 +482,7 @@ function choose(id,scroll=false,restore=null){
   const historyView=tracePanel(scroller,tr,line=>{
     if(playing){playing=false;drive?.clear();buttons()}
     selected=-1;lineFocus(line);
-  },{signal});
+  },{signal,activeCall:!!tabletop||!!family?.flip});
   let fixedTick=null,selected=-1,explainCode;
   let task,runner,worker,stage,ready=false,clock=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,
       busy=false,finishing=false,mode='trace',last,raf,rows=[],alive=true,visible=true,hasError=false;
@@ -505,8 +522,20 @@ function choose(id,scroll=false,restore=null){
     if(!ready||finishing)return;
     playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
   });
+  if(family?.flip)slider.value='0.5';
+  family?.bind(panel,(url,focus)=>{
+    const expanded=bench.classList.contains('expanded');
+    history.replaceState(null,'',url);
+    const key=url.hash.slice(1),same=key===id;
+    active='';choose(key,false,{playing:last?.done?true:playing,mode:same?mode:'trace',
+      selected:-1,speed:same?slider.value:key==='g1flip'?'0.5':'1',focus});
+    if(expanded)q('.enlarge').click();
+  },()=>{
+    if(!ready||finishing)return;
+    playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
+  });
   let paintHand;
-  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.load-decision,.dex-options select,.dk-controls select,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key')];
+  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.load-decision,.dex-options select,.dk-controls select,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key,.g1-inspect')];
   const en=()=>{for(const el of actions)el.disabled=!ready||finishing};
   en();
   function buttons(){
@@ -553,6 +582,8 @@ function choose(id,scroll=false,restore=null){
         raw.append(copy);
       }
     }
+    table?.originals?.(raw,scroller,task,originals,signal);
+    family?.originals(raw,scroller,task,originals);
     pool?.originals?.(raw,scroller);
     if(task?.liveSource)task.originals?.(raw,scroller);
     if(id==='mnist'&&task.raw)text(q('.program-size'),task.raw.length+' B');
@@ -631,6 +662,7 @@ function choose(id,scroll=false,restore=null){
     if(mode!=='raw')explainCode(state,mode==='guide',selected,visit);
     text(q('.elapsed'),state.time);
     drive?.paint(state);
+    family?.paint(state);
     const inspecting=mode==='trace'&&selected>=0&&(selected!==state.line||(visit&&visit!==state.trace.ops.at(-1)));
     const lineLabel=inspecting?tr('Scene at line ','画面停在第 '):tr('Line ','第 ');
     text(q('.watch span'),mode==='raw'?rawKind:state.line<0?tr('Ready','就绪'):lineLabel+(state.line+1)+tr('',' 行'));
@@ -722,7 +754,7 @@ function choose(id,scroll=false,restore=null){
     if(restore){
       show(restore.mode);playing=restore.playing;slider.value=restore.speed;
       if(restore.selected>=0&&rows[restore.selected])lineFocus(restore.selected);
-      q('.pen-grip select,.pool-scene select')?.focus({preventScroll:true});
+      q(restore.focus||'.pen-grip select,.pool-scene select')?.focus({preventScroll:true});
     }else if(params.get('view')==='guide')show('guide');
     else if(id===firstDemo&&ticket===1){
       const i=Number(params.get('line'))-1;
@@ -732,8 +764,8 @@ function choose(id,scroll=false,restore=null){
   }
   async function init(){
     if(physics){
-      const studio=id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=traffic1');
-      worker=new Worker(new URL('./worker.js?v=traffic1',import.meta.url),{type:'module'});
+      const studio=id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=solve1');
+      worker=new Worker(new URL('./worker.js?v=solve1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
