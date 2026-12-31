@@ -1,11 +1,12 @@
 import {invoke,nested,entered} from '../../calls.js';
 import {vector} from '../trace.js';
-import {settings} from './settings.js';
+import {settings} from './settings.js?v=sawyer1';
 import {setup} from './controller.js';
 import {script,valueOf} from './trace.js';
 
 export async function load({options=settings(new URLSearchParams()),zh=false,compare=false,
   signal=new AbortController().signal}={}){
+  if(options.task?.startsWith('mw-'))return (await import('../../mw-golf/index.js')).load({options,zh,compare,signal});
   const t=(en,cn)=>zh?cn:en;
   const {task,tag,seed}=options,hand=task==='hand',pick=task==='pick';
   const {sim,code}=await setup(options,signal,compare);

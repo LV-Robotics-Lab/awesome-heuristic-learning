@@ -8,6 +8,8 @@
 
 **Try a robot.** On [FetchReach](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=reach&seed=300049#golf-robot), switch between 26 and 30 bytes. Both versions finish inside the target on all 500 starts. The extra four bytes reduce median time to first contact with the goal region from 33 to 4 decisions. On [Shadow Hand](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=hand&seed=300016#golf-robot) the program has to turn the cube and keep it aligned. [See what changes across five tasks](fetch/).
 
+**Watch a grasp change the next command.** [Sawyer pushes a cylinder](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=mw-push&seed=300000#golf-robot) with 62 bytes of Python. The policy checks the gripper opening. Once it narrows, the next target moves from the cylinder to the goal. The [ten Meta-World tasks](../mw-golf/) include all 500 starts each, including the [drawer that times out](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=mw-drawer-close&seed=300095#golf-robot).
+
 ## What changes on a second machine?
 
 Each program ran once per seed from 300000 through 300499 with the original [episode function][rules]. These are public evaluation starts. They provide a repeatability check on known problems.

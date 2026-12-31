@@ -3767,8 +3767,8 @@
     "author": "tantansir",
     "year": 2026,
     "summary": [
-      "Four bytes cut the median time to reach a target from 33 decisions to four. Run the arm, a dexterous hand and three Push-T variants. All 26 main policies together take 2,579 bytes.",
-      "多写 4 字节，机械臂首次到达目标的中位步数从 33 降到 4。可以实跑机械臂、灵巧手和三版 Push-T。26 个主程序共 2,579 字节。"
+      "Watch a 62-byte program switch targets when the gripper closes on a cylinder. The 26 programs in Policy Golf take 2,579 bytes in total.",
+      "夹爪夹住圆柱后，62 字节的程序就会切换目标。Policy Golf 的 26 个主程序合计 2,579 字节。"
     ],
     "links": {
       "Code": "https://github.com/tantansir/policy-golf/tree/27be6f38f7f6bae18d95d5cf1020db3eb769c311",
@@ -3780,8 +3780,8 @@
       "Leaderboard": "https://tantansir.github.io/policy-golf/board.html"
     },
     "detail": [
-      "The 360 B policy reads RGB and the disc position. The 257 B one reads five state values. Both stop above 95% coverage. The separate 283 B variant has to hold that overlap until step 300. Chrome and native Python agree on 2,996 of 3,000 outcomes. In a separate native check of all 26 main tasks, 25 success counts matched. FetchSlide passed 480 starts against the published 479.",
-      "360 字节版读取 RGB 和推杆位置，257 字节版用五个状态量。两者覆盖率超过 95% 就结束。额外的 283 字节版只看第 300 步。Chrome 与原生 Python 的 3,000 局有 2,996 局判定一致。另对正式的 26 项任务做原生复测，25 项通过数相同，滑块任务为 480 局，作者记录 479 局。"
+      "The Sawyer arm uses finger spacing to decide when to push. Across ten Meta-World tasks, Chrome and native Python each passed 4,999 of 5,000 runs. A drawer timed out on seed 300095. On FetchReach, four extra bytes cut the median time to reach the target from 33 decisions to four. The Push-T variants let you compare an RGB camera with direct access to position and angle.",
+      "Sawyer 根据指间距离决定何时推圆柱。十个 Meta-World 任务中，Chrome 与原生 Python 都通过 4,999/5,000 局，关抽屉在种子 300095 超时。FetchReach 多写 4 字节，首次到达目标的中位步数从 33 降到 4。Push-T 还能对比读取 RGB 和直接读取位置、角度。"
     ],
     "scope": {
       "kind": "named",

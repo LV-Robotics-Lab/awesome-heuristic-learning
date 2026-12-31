@@ -1,0 +1,6 @@
+*.py.txt -text
+LICENSE -text
+LICENSE-MetaWorld.txt -text
+*.bin binary
+trace.py text eol=lf
+fixtures.js text eol=lf

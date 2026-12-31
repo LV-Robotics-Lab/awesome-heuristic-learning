@@ -19,7 +19,7 @@ const choices=[
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['?task=shuffle&layout=27#jepa-copula','54'],
   ['?task=disturb&push=2&layout=20000#jepa-copula','400'],['#jepa4plus1','4,391'],['?revision=v2#jepa4plus1','23,423'],
   ['?task=cube&revision=first#jepa4plus1','4,391'],['?revision=state#jepa4plus1','1,449'],['#giuliano','4,057'],['#jepa1827','7,500'],
-  ['#golf-robot','2,477'],['?task=hand&seed=300016#golf-robot','2,477'],
+  ['?task=mw-push&seed=300000#golf-robot','781,888'],['?task=mw-drawer-close&seed=300095#golf-robot','4,816'],['#golf-robot','2,477'],['?task=hand&seed=300016#golf-robot','2,477'],
   ['#hl15mw','4,997'],['?task=StickPull&layout=74&revision=loss#hl15mw','4,997'],
   ['?task=push&layout=559#hl15','133,881'],['?task=buds&layout=1244&actor=ref#hl15','14,484'],
   ['#jepa-jiufeng','0.70'],['?task=tracking&revision=scheduled&layout=40100#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],

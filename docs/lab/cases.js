@@ -50,7 +50,7 @@ window.labCases = {
   'kori-transport':['Transport','协作搬箱','Four agents · VMAS','3,407 B','physics'],
   'nerone':['NERO · Grip selection','NERO · 夹取位置','YusenTheBot','8,717 B','physics'],
   'nero':['NERO','NERO','Depth · Desk clearing','14,098 B','physics'],
-  'golf-robot':['Policy Golf','Policy Golf','Fetch & Shadow','66 B','physics'],
+  'golf-robot':['Policy Golf','Policy Golf','Fetch · Shadow · Sawyer','66 B','physics'],
   'kori-fetch':['Fetch','Fetch 机械臂','Slide · Push · Pick','12,078 B','physics'],
   'airpods499':['SCARA','SCARA','AirPods','499 B','physics'],
   'jepa-hl':['PiPER','PiPER','JEPA-HL','4,856 B','physics'],

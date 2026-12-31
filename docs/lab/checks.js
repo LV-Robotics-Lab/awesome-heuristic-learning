@@ -166,6 +166,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Chrome and native MuJoCo passed all 3,000 trials at the same stopping times. Final position errors differed by at most 0.157 mm. The controller receives poses and joint feedback directly. An arm must push the passive lid after seating the earbud.',
       'Chrome 和原生 MuJoCo 的 3,000 局都通过，逐局结束时刻一致，最终位置误差最多相差 0.157 毫米。程序直接读取仿真位姿和关节反馈。放好耳机后，机械臂还须推动被动盒盖。'),
     'moyi/README.md','moyi/results.csv');
+  if(id==='golf-robot'&&task?.startsWith('mw-'))return row('Policy Golf · Meta-World',
+    t('On all 781,888 identical inputs, Chrome matched the raw Python outputs and clipped commands. Independent runs agreed on all 5,000 outcomes and on 4,816 stopping steps.',
+      '同一批 781,888 个观测上，Chrome 的原始输出和裁剪后的指令均与 Python 一致。分别运行闭环后，5,000 局的成败全部相同，4,816 局结束步数一致。'),
+    t('MT1 measures the first success within 500 calls. Native Python passed 4,999 trials and Chrome passed 4,999. Try Close drawer #300095 to see the 65 mm limit matter.',
+      'MT1 看 500 步内能否首次达标。原生 Python 通过 4,999 局，Chrome 通过 4,999 局。关抽屉种子 300095 可以看到 65 毫米门槛的影响。'),
+    'mw-golf/README.md','mw-golf/results.csv');
   if(id==='golf-robot')return row('Policy Golf · Fetch & Shadow Hand',
     t('Chrome and native Python agreed on 2,477 of 2,500 final outcomes. All 500 hand trials agreed on the first alignment and final verdict. The trace returned the original actions on all 175,000 identical inputs, including the faster Reach controller.',
       'Chrome 和原生 Python 在 2,500 局中有 2,477 局末步判定相同。手掌转块的 500 局连首次达标步数也一致。包括加速伸手版在内，逐行追踪在相同输入下的 175,000 次动作与原代码相同。'),

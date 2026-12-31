@@ -1,0 +1,1240 @@
+{
+  "mw-reach": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "goal",
+      "tick › play",
+      null
+    ],
+    [
+      "hand",
+      "tick › play",
+      null
+    ],
+    [
+      "diff",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › _set_pos_site",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects › mj_fwdPosition",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ],
+  "mw-push": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "carry",
+      "tick › play",
+      null
+    ],
+    [
+      "offset",
+      "tick › play",
+      null
+    ],
+    [
+      "aim",
+      "tick › play",
+      null
+    ],
+    [
+      "hand",
+      "tick › play",
+      null
+    ],
+    [
+      "diff",
+      "tick › play",
+      null
+    ],
+    [
+      "move",
+      "tick › play",
+      null
+    ],
+    [
+      "grip",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › _set_pos_site",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects › mj_fwdPosition",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ],
+  "mw-pick-place": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "carry",
+      "tick › play",
+      null
+    ],
+    [
+      "offset",
+      "tick › play",
+      null
+    ],
+    [
+      "aim",
+      "tick › play",
+      null
+    ],
+    [
+      "hand",
+      "tick › play",
+      null
+    ],
+    [
+      "diff",
+      "tick › play",
+      null
+    ],
+    [
+      "move",
+      "tick › play",
+      null
+    ],
+    [
+      "grip",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › _set_pos_site",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects › mj_fwdPosition",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ],
+  "mw-button-press-topdown": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "left",
+      "tick › play",
+      null
+    ],
+    [
+      "right",
+      "tick › play",
+      null
+    ],
+    [
+      "diff",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ],
+  "mw-window-open": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "left",
+      "tick › play",
+      null
+    ],
+    [
+      "right",
+      "tick › play",
+      null
+    ],
+    [
+      "diff",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › _set_pos_site",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ],
+  "mw-window-close": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "left",
+      "tick › play",
+      null
+    ],
+    [
+      "right",
+      "tick › play",
+      null
+    ],
+    [
+      "ratio",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › _set_pos_site",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ],
+  "mw-peg-insert-side": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "approach",
+      "tick › play",
+      null
+    ],
+    [
+      "insert",
+      "tick › play",
+      null
+    ],
+    [
+      "carry",
+      "tick › play",
+      null
+    ],
+    [
+      "diff",
+      "tick › play",
+      null
+    ],
+    [
+      "move",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › _set_pos_site",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ],
+  "mw-drawer-open": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "x",
+      "tick › play",
+      null
+    ],
+    [
+      "height",
+      "tick › play",
+      null
+    ],
+    [
+      "y",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › _set_pos_site",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ],
+  "mw-drawer-close": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "slice",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › _set_pos_site",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ],
+  "mw-door-open": [
+    [
+      "o",
+      "tick",
+      null
+    ],
+    [
+      "left",
+      "tick › play",
+      null
+    ],
+    [
+      "right",
+      "tick › play",
+      null
+    ],
+    [
+      "diff",
+      "tick › play",
+      null
+    ],
+    [
+      "action",
+      "tick › play",
+      null
+    ],
+    [
+      "clip",
+      "tick",
+      [
+        {
+          "path": "tick › clip",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "target",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_xyz_action",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "fingers",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › set_ctrl",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "physics",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › do_simulation",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_step",
+          "n": 5
+        },
+        {
+          "path": "tick › env.step › do_simulation › mj_forward",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › gripper_contact",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "sense",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › _get_obs",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › get_endeff_pos",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › opening",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_pos_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects",
+          "n": 1
+        },
+        {
+          "path": "tick › env.step › _get_obs › _get_quat_objects › mj_fwdPosition",
+          "n": 1
+        }
+      ]
+    ],
+    [
+      "success",
+      "tick › env.step",
+      [
+        {
+          "path": "tick › env.step › evaluate_success",
+          "n": 1
+        }
+      ]
+    ]
+  ]
+}
