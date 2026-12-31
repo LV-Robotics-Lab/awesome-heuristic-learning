@@ -60,6 +60,7 @@ window.labCases = {
   letters1746:['JEPA letters','JEPA 拼字','Ken Wu','1,746 B','physics'],
   'demoparty':['YAM','双臂','DemoParty','26,071 B','physics'],
   hl15:['HL-15','HL-15','Di Zhang','RGB','physics'],
+  hl15mw:['HL-15 Meta-World','HL-15 Meta-World','Di Zhang','RGB','physics'],
   'myjepa':['MyJEPA','MyJEPA','Haochen Zhao','4,335 B','physics'],
   fivedemos:['Tabletop','桌面操作','MuJoCo','4,796 B','physics'],
   pixel:['Push-T','推动 T 块','Pixel Code Policy · Push-T','RGB + XY','pixel'],

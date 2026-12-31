@@ -1,0 +1,14 @@
+task,group,trial,seed,published_first,vertex_first,classic_first,published_any,vertex_any,classic_any,published_final,vertex_final,classic_final
+Basketball,quality,118,11686961,192,,192,1,0,1,0,0,0
+Basketball,quality,258,12528034,204,,204,1,0,1,0,0,0
+Basketball,quality,346,13099433,200,,200,1,0,1,0,0,0
+BoxClose,quality,312,12921426,288,,288,1,0,1,1,0,1
+StickPull,quality,43,11234445,288,288,288,1,1,1,0,1,1
+StickPull,quality,74,11456356,284,284,284,1,1,1,1,0,0
+StickPull,quality,203,12247749,307,299,299,1,1,1,0,1,1
+Basketball,paired,254,18599633,202,,202,1,0,1,0,0,0
+Basketball,timed,254,18599633,497,,497,1,0,1,1,0,1
+Basketball,paired,258,18636890,201,,202,1,0,1,0,0,0
+Basketball,timed,258,18636890,497,,497,1,0,1,1,0,1
+Basketball,paired,423,19489862,205,,205,1,0,1,0,0,0
+Basketball,timed,423,19489862,497,,497,1,0,1,1,0,1

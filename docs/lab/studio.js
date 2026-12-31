@@ -1,4 +1,5 @@
-import {tables} from './tables.js?v=guide1';
+import {tables} from './tables.js?v=terminal1';
+import {sawyerStage} from './hl15mw/stage.js';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
 import {hlStage} from './hl3550/studio.js';
@@ -104,6 +105,7 @@ function motionTargets(scene,order){
   };
 }
 export function studio(view,id,initial){
+  if(id==='hl15mw')return sawyerStage(view,initial);
   if(id==='hl3550')return hlStage(view,initial);
   if(id==='kori-adroit')return adroitStage(view,initial);
   if(id==='kori-transport')return transportStage(view,initial);

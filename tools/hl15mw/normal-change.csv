@@ -1,0 +1,13 @@
+task,group,n,any_vertex_mismatches,any_classic_mismatches,any_corrected,any_new_diff,final_vertex_mismatches,final_classic_mismatches,final_corrected,final_new_diff,first_vertex_mismatches,first_classic_mismatches,first_corrected,first_new_diff,vertex_action_identical,classic_action_identical
+Assembly,quality,500,0,0,0,0,0,0,0,0,45,45,0,0,430,430
+Basketball,quality,500,3,0,3,0,0,0,0,0,37,8,34,5,0,42
+BinPicking,quality,500,0,0,0,0,0,0,0,0,169,51,122,4,0,431
+BoxClose,quality,500,1,0,1,0,1,0,1,0,4,3,1,0,282,282
+Disassemble,quality,500,0,0,0,0,0,0,0,0,2,2,0,0,454,454
+PegInsertSide,quality,500,0,0,0,0,0,0,0,0,9,4,5,0,340,388
+PickPlaceWall,quality,500,0,0,0,0,0,0,0,0,6,6,0,0,248,248
+ShelfPlace,quality,500,0,0,0,0,0,0,0,0,163,4,160,1,54,451
+StickPull,quality,500,0,0,0,0,3,3,0,0,30,30,0,0,172,172
+StickPush,quality,500,0,0,0,0,0,0,0,0,8,3,6,1,0,429
+Basketball,paired,500,3,0,3,0,0,0,0,0,40,11,33,4,0,52
+Basketball,timed,500,3,0,3,0,3,0,3,0,3,0,3,0,0,51

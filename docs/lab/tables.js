@@ -36,6 +36,7 @@ const programs={
   letters1746:{label:['Ken Wu · JEPA','Ken Wu · 拼字'],dir:'letters',runtime:'python',finish:true},
   'demoparty':{label:['DemoParty · YAM','DemoParty · YAM'],dir:'demoparty',runtime:'python',finish:true},
   hl15:{label:['HL-15 · Di Zhang','HL-15 · Di Zhang'],dir:'hl15',physics:'mj42',finish:true},
+  hl15mw:{label:['HL-15 · Meta-World','HL-15 · Meta-World'],dir:'hl15mw',runtime:'python',finish:true},
   'myjepa':{label:['MyJEPA · PiPER','MyJEPA · PiPER'],dir:'myjepa',physics:'mj42',finish:true},
   jepa4868:{label:['Tang · Approach','Tang · 接近测试'],dir:'gaofive',finish:true},
 };

@@ -2559,8 +2559,8 @@
     "author": "Di Zhang",
     "year": 2026,
     "summary": [
-      "Run two RGB controllers on the same workbench. See how changes in arm assignment, wrist angles and move timing recover a missed grasp.",
-      "在同一张工作台上运行两版 RGB 策略，观察机械臂分工、腕部角度和动作时长怎样影响抓取。"
+      "Compare two RGB policies on the same workbench, then try ten Meta-World tasks. A later release can change the score even when both shots go through the hoop.",
+      "在同一张工作台上对照两版 RGB 策略，再试十项 Meta-World 任务。两次投篮都能穿过篮筐，晚一点松手却能改变得分。"
     ],
     "links": {
       "Code": "https://github.com/trotsky1997/embodied-hl-15/tree/bfba8728e36c6d11a11ad30d0745a6d201a82c1a",
@@ -2569,11 +2569,13 @@
       "Meta-World": "https://github.com/trotsky1997/embodied-hl-15/blob/bfba8728e36c6d11a11ad30d0745a6d201a82c1a/data/latest-quality-external.csv",
       "X": "https://x.com/di_zhang_fdu/status/2138506921925910677",
       "Author reply": "https://x.com/di_zhang_fdu/status/2138490298288488560",
-      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/hl15"
+      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/hl15",
+      "Timing": "https://github.com/trotsky1997/embodied-hl-15/blob/bfba8728e36c6d11a11ad30d0745a6d201a82c1a/docs/BASKETBALL-TERMINAL.md",
+      "Terminal score": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hl15mw"
     },
     "detail": [
-      "Across five tasks, the author reports 24,985 and 25,000 passes on the same 25,000 starts. The gallery lets you revisit all 15 differences. In a separate ten-task Meta-World test, the policy reached the goal during 4,994 of 5,000 trials and finished there in 4,488. A ball that goes through the hoop keeps falling.",
-      "作者在五项任务的相同 25,000 个开局上分别通过 24,985 和 25,000 局。可以逐个切换查看 15 个结果不同的开局。另有十项 Meta-World 测试，5,000 局中途达标 4,994 局，结束时仍达标 4,488 局。例如篮球穿过篮筐后还会继续下落。"
+      "In five tabletop tasks the author reports 24,985 and 25,000 passes on the same 25,000 starts. Revisit all 15 differences. Across ten Meta-World tasks the browser and author agree on 4,994 transient or sustained successes. At step 500 the browser counts 4,489 and the author counts 4,488. Three StickPull starts account for the difference. On a separate 500 paired starts the ordinary policy opens on steps 198–294 (median 214). The timed policy always opens on step 489. Terminal successes rise from 0 to 500.",
+      "五项桌面任务使用相同的 25,000 个开局，作者记录了 24,985 和 25,000 次成功。可逐个查看有差异的 15 局。另有十项 Meta-World 测试，作者和浏览器都记录到 4,994 局至少达标一次。只看第 500 步，作者记录 4,488 局，浏览器为 4,489 局，差异来自三局拉杆。单独配对的 500 局投篮中，常规版在第 198 至 294 步开爪（中位数 214），定时版固定在第 489 步开爪，末步达标从 0 局变成 500 局。"
     ],
     "scope": {
       "kind": "named",

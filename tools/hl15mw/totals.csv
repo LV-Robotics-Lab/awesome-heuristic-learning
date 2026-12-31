@@ -1,0 +1,12 @@
+task,n,published_any,live_any,published_any_only,live_any_only,published_final,live_final,published_final_only,live_final_only,same_first,same_action_bytes,images,changed_verdicts
+Assembly,500,500,500,0,0,500,500,0,0,455,430,1500,0
+Basketball,500,500,500,0,0,0,0,0,0,492,42,500,0
+BinPicking,500,500,500,0,0,500,500,0,0,449,431,500,0
+BoxClose,500,500,500,0,0,500,500,0,0,497,282,500,0
+Disassemble,500,500,500,0,0,500,500,0,0,498,454,500,0
+PegInsertSide,500,500,500,0,0,500,500,0,0,496,388,500,0
+PickPlaceWall,500,500,500,0,0,500,500,0,0,494,248,1222,0
+ShelfPlace,500,500,500,0,0,500,500,0,0,496,451,500,0
+StickPull,500,494,494,0,0,488,489,1,2,470,172,3279,3
+StickPush,500,500,500,0,0,500,500,0,0,497,429,500,0
+All,5000,4994,4994,0,0,4488,4489,1,2,4844,3327,9501,3

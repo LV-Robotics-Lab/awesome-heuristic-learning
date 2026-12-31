@@ -220,6 +220,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The goal and the three rail observations are fixed camera inputs. The arms start after the forecast. Python controls the two arms from freshly rendered head and wrist images. Across 1,968 paired runs, seven verdicts differed, all among the motion baselines.',
       '目标照片和三张导轨照片是固定的相机输入。预测完才启动双臂。Python 根据实时渲染的头部和腕部图像控制双臂。对照 1,968 次运行，有 7 次判分不同，均出现在移动目标的对照算法中。'),
     'motion/README.md','motion/results.csv');
+  if(id==='hl15mw')return row('Di Zhang · Meta-World',
+    t('On 5,000 starts Chrome with MuJoCo normals matched every any-step verdict and 4,997 final verdicts. It finished with 4,489 final passes to the published 4,488. Three StickPull results changed. Native EnvPool matched all 66 sampled action digests.',
+      '5,000 局中，Chrome 用 MuJoCo 法线时曾达标判定全同，末步判定 4,997 局相同。末步达标 4,489 局，作者记录 4,488 局，三处差异都在拉杆。抽查 66 局原生 EnvPool，动作摘要全同。'),
+    t('The vertex-only comparison changed seven verdict pairs. On 500 separate paired Basketball starts, ordinary and timed programs passed step 500 on 0 and 500 starts with MuJoCo normals, 0 and 497 with vertex normals. The RGB gap cannot confirm contact loss.',
+      '仅顶点法线的对照有 7 局判定不同。另用 500 个投篮起点配对，常规和定时策略的末步达标数在 MuJoCo 法线下为 0、500，仅顶点法线下为 0、497。图像中投影距离增大不能确认脱离接触。'),
+    'hl15mw/README.md','hl15mw/different.csv',t('Changed results','逐局差异'));
   if(id==='hl15')return row('Di Zhang · HL-15 RGB',
     t('We ran both controllers on 40 shared starts, including all 15 published baseline misses. The original Python action hashes matched all 80 records. Chrome reproduced the verdicts, terminal times and error labels, with 133,881 tool commands overall.',
       '两版策略各跑 40 个相同起点，包含作者记录的全部 15 次基线失手。原版 Python 的动作摘要与 80 条发表记录全部一致。Chrome 判分、终止时间、错误标签一致，共发出 133,881 条双臂指令。'),

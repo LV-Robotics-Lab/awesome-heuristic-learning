@@ -283,6 +283,8 @@ def bullet(e, site, lang):
         if key=='lambda-star':
             label=('Check commands','核对指令')
         refs.append(link(label[lang],site+'#'+key))
+        if key=='hl15':
+            refs.append(link(('Timed basketball','定时投篮')[lang],site+'#hl15mw'))
         if key=='kori-locomotion':
             refs.append(link(('Swimmer','游动')[lang],SITE+('?lang=zh&' if lang else '?')+'control=swim#kori-locomotion'))
             refs.append(link(('Walker','双足')[lang],SITE+('?lang=zh&' if lang else '?')+'env=walker&policy=feedback#classic'))
