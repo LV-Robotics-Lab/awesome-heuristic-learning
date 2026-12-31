@@ -203,6 +203,7 @@ VARIANTS = {
     'rulf': {'demo': 'pen', 'query': 'grip=rulf&seed=4024983466'},
     'pen-reach': {'demo': 'pen', 'query': 'grip=reach&seed=88000000'},
     'richard': {'demo': 'jepa-copula', 'query': 'task=disturb&revision=richard&push=2&layout=20007'},
+    'cbwbt-cross': {'demo': 'cbwbt', 'query': 'clip=unitree_g1&condition=hardware&seed=0'},
     'policy-golf': {'demo': 'pixel', 'query': 'pushPolicy=360'},
     'pusht2032': {'demo': 'pixel', 'query': 'pushPolicy=2032'},
     'revo91': {'demo': 'ball', 'query': 'ballPolicy=91'},

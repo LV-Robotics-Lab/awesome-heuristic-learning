@@ -362,7 +362,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='codetrack')for(const k of ['condition','trial'])url.searchParams.delete(k);
     if(active==='g1flip')for(const k of ['ground','turns','hold'])url.searchParams.delete(k);
     if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
-    if(active==='cbwbt')for(const p of ['clip','condition','budget','seed'])url.searchParams.delete(p);
+    if(active==='cbwbt')for(const p of ['clip','condition','budget','level','seed'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='loopback')for(const k of ['bench','controller','stress','seed'])url.searchParams.delete(k);
     if(active==='classic')for(const p of ['env','policy','start','threshold','power','golfPy'])url.searchParams.delete(p);
@@ -951,7 +951,7 @@ function choose(id,scroll=false,restore=null){
           if(s.finished||s.checkpoint)buttons();
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round,level:pool.level}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'classic1':'traffic1'));
       if(ticket!==session)return;
@@ -1138,6 +1138,7 @@ function choose(id,scroll=false,restore=null){
           else url.searchParams.delete(el.dataset.x2);
         }
         if(next!==id)url.searchParams.delete('seed');
+        if(next!=='cbwbt'||['dance','squat_and_reach'].includes(url.searchParams.get('clip')))url.searchParams.delete('level');
       }
       if(control==='x2'||control==='ant'||control==='double'||control==='backflip')url.searchParams.delete('control');
       else url.searchParams.set('control',control);

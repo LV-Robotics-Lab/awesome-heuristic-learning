@@ -5435,6 +5435,39 @@
     }
   },
   {
+    "id": "cbwbt-cross",
+    "category": "control",
+    "name": [
+      "One program for fourteen humanoids",
+      "同一套程序跟踪十四种人形机器人"
+    ],
+    "author": "Fengze Xie, Yuyang Wang, Yisong Yue",
+    "year": 2026,
+    "summary": [
+      "The same feedback controller finished 833 of 840 simulated trials with constants scaled to the robot and 834 with fixed X2 settings.",
+      "同一反馈控制器在仿真中按机型缩放常数后完成 833/840 次，保留 X2 固定常数时完成 834/840 次。"
+    ],
+    "links": {
+      "Code": "https://github.com/fxxie2/cbwbt_blog/tree/94e310af0566c157805ee3ba2387d6d2121e8142/code_cross",
+      "Project": "https://fxxie2.github.io/cbwbt_blog/cross.html",
+      "Results": "https://github.com/fxxie2/cbwbt_blog/blob/94e310af0566c157805ee3ba2387d6d2121e8142/numbers/cross.json",
+      "X": "https://x.com/www1162506/status/2138538092785185204"
+    },
+    "detail": [
+      "The planner always uses the selected body and motors. Only its tuning constants change. Four models added later finished 237 of 240 trials in either setting. The six browser examples use the released squat and turn references. The study used twelve other motions.",
+      "规划器始终读取当前机型和电机参数，切换时只改变控制常数。后加入的四种机型在两种设置下都完成 237/240 次。浏览器运行随附的六个下蹲转身示例，作者另测了十二段动作。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/fxxie2/cbwbt_blog/blob/94e310af0566c157805ee3ba2387d6d2121e8142/README.md",
+      "why": [
+        "Yuyang Wang extended the tracking program developed by coding agents through simulated trials. The authors document changes to the state estimator after testing new bodies.",
+        "Yuyang Wang负责将仿真反馈迭代出的跟踪程序扩展到多种机型。作者记录了在新机型测试后对状态估计的修改。"
+      ]
+    },
+    "size": "93,788 B"
+  },
+  {
     "id": "codetrack",
     "category": "control",
     "name": [

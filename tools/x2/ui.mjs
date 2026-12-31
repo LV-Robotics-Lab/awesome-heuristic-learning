@@ -38,8 +38,9 @@ try{
       line:[...document.querySelectorAll('.listing .statement')].findIndex(el=>el.parentElement.classList.contains('on')),
       time:document.querySelector('.elapsed').textContent,value:document.querySelector('.watch output').textContent}));
     assert.deepEqual(displayed,{line:a.line,time:a.time,value:a.label});
-    assert.equal(a.pos.length,210);
-    assert.equal(a.rot.length,630);
+    const bodies=a.x2.clip?{unitree_g1:31,unitree_h1:21,t2:33,x2_ultra:35,booster_t1_29dof:29,engineai_pm01:26}[a.x2.clip]:35;
+    assert.equal(a.pos.length,6*bodies);
+    assert.equal(a.rot.length,18*bodies);
     return a;
   };
   const open=async suffix=>{
@@ -73,6 +74,7 @@ try{
     });
     assert.deepEqual(issues,[],String(width)+'px '+issues.join(', '));
   }
+  if(!process.env.CROSS_ONLY){
   await open('');
   const initial=await current();
   assert.equal(initial.x2.lag,40);
@@ -150,6 +152,8 @@ try{
   await $('.step:enabled').waitFor();
   assert.ok(page.url().endsWith('#cbwbt'));
   assert.equal((await current()).x2.available,501);
+  }
+  await (await import('./cross/ui.mjs')).check({base,page,$,current,next,layout});
   assert.deepEqual(errors,[]);
   console.log('X2 UI · step/branches, call paths, pause, source, overlay, push through step 500, two languages and picker route passed');
 }finally{await browser.close()}

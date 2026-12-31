@@ -28,6 +28,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The programs use two rounds of built-in proposals. Separate diagnostics show the first lander update and three rejected proposals. These simulations test fixed controllers without model calls or hardware.',
       '控制器来自两轮内置候选。额外诊断展示着陆器的第一次更新，以及另三项被拒候选。仿真测试使用冻结程序，不调用语言模型，也不涉及实机。'),
     'loopback/README.md','loopback/results.csv');
+  if(id==='cbwbt'&&pool?.cross)return row('CBWBT · MuJoCo 3.11.0',
+    t('Six robot models track two squats and a turn. Across two tuning rules, three conditions and three seeds, both Chrome and native Python completed all 108 simulations with the clock off. The traced and plain browser runs matched over 54,000 control cycles.',
+      '六种机型跟踪两次下蹲和转身。两种调参方式、三种条件、三个种子，关闭计时后 Chrome 和原生 Python 均完成 108 局。浏览器开关跟踪时的 54,000 个决策周期记录完全相同。'),
+    t('With the same sensor and command history, 1,404,000 targets differed by 0.02097 rad RMS and up to 2.940 rad. Final base positions differed by up to 391 mm in closed loop. This checks the six supplied clips in simulation. Live timing depends on the device.',
+      '相同传感器和指令历史下，1,404,000 个关节目标的均方根差为 0.02097 弧度，最大差 2.940 弧度。闭环终点基座位置最大相差 391 毫米。这里只测试六段随附仿真动作。实测耗时取决于设备。'),
+    'x2/cross/README.md','x2/cross/results.csv');
   if(id==='cbwbt')return row('AgiBot X2 Ultra · MuJoCo 3.11.0',
     t('The two authored clips, five conditions and three seeds cover 15,000 tracking decisions. Native Python and Chrome completed all 30 runs with timing disabled.',
       '两个作者编写的动作、五种条件和三个种子，共 15,000 个跟踪决策。关闭计时后，原生 Python 与 Chrome 都完成了 30 局。'),

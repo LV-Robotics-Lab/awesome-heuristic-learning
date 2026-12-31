@@ -1,3 +1,4 @@
+import {isCross} from './cross/robots.js';
 import {entered,nested} from '../calls.js';
 import {session} from './runtime.js';
 import {source} from './world.js';
@@ -37,6 +38,10 @@ function value(ev,t){
 }
 
 export async function load({zh=false,signal=new AbortController().signal,seed=0,options={}}={}){
+  if(isCross(options.rule)){
+    const {cross}=await import('./cross/index.js');
+    return cross({zh,signal,seed,options});
+  }
   const t=(en,cn)=>zh?cn:en;
   const code=await session(signal,options.verify);
   const clip=options.rule||'squat_and_reach',mode=options.trial||'official_delay',wall=options.round==='wall';

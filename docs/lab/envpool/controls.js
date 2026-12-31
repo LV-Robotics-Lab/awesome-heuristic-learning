@@ -30,7 +30,7 @@ export function sceneMenu(id,search,t,svg){
   const picked=history.find(([n])=>search.get('policy')==='gait-'+n)??history.find(([n])=>n===10);
   const trial=picked[0];
   const labels={
-    x2:'AgiBot X2',
+    x2:t('Tracking','动作跟踪'),
     drone:t('Drone','无人机'),
     'kori-quad':t('Quadruped','四足奔跑'),
     backflip:t('Backflip','后空翻'),hopper:t('Hopper','单腿跳'),walker:t('Walker2d','双足走'),pusher:t('Pusher','推圆盘'),

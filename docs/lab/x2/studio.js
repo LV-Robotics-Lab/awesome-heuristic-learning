@@ -5,7 +5,7 @@ const vec=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 
 // Local shell transforms have already been folded into the source vertices.
 // Both copies get the same body-space mesh, camera and world coordinates.
-function robot(shapes,meshes,ref,geometry){
+function robot(shapes,meshes,ref,geometry,bodies,linear){
   const root=new T.Group(),parts=[];
   for(const {i,mesh,color} of shapes){
     let g=geometry[mesh];
@@ -15,14 +15,14 @@ function robot(shapes,meshes,ref,geometry){
       g.setIndex(new T.BufferAttribute(meshes[mesh].f,1));
       g.computeVertexNormals();
     }
-    const tint=new T.Color().setRGB(...color.slice(0,3),T.SRGBColorSpace);
+    const tint=new T.Color().setRGB(...color.slice(0,3),linear?T.LinearSRGBColorSpace:T.SRGBColorSpace);
     if(ref)tint.lerp(new T.Color(color[0]<.5?0x0a5c82:0x2393c7),.87);
     const mat=new T.MeshStandardMaterial({color:tint,metalness:ref ? .17 : .22,
       roughness:ref ? .42 : .37,emissive:ref?0x011623:0x040404});
     const m=new T.Mesh(g,mat);
     m.matrixAutoUpdate=false;
     m.renderOrder=ref?2:1;
-    root.add(m);parts.push([i+35*ref,m]);
+    root.add(m);parts.push([i+bodies*ref,m]);
   }
   return {root,pose(pos,rot){
     for(const [i,m] of parts){
@@ -41,7 +41,7 @@ function robot(shapes,meshes,ref,geometry){
   }};
 }
 
-function ground(scene){
+function ground(scene,bodies,anchors){
   const floor=new T.Mesh(new T.PlaneGeometry(16,16),new T.ShaderMaterial({
     transparent:true,depthWrite:false,
     vertexShader:`varying vec2 p;
@@ -73,8 +73,8 @@ function ground(scene){
   }
   const shadows=[blob(.94,.92),blob(.44,.29),blob(.44,.29)];
   return (positions,j)=>{
-    [1,8,15].forEach((id,k)=>{
-      const at=(id+35*j)*3;
+    anchors.forEach((id,k)=>{
+      const at=(id+bodies*j)*3;
       const m=shadows[k];
       m.position.set(positions[at],positions[at+1],-.004);
       m.material.opacity=k ? .8*Math.max(.05,1-positions[at+2]*4) : .26;
@@ -97,21 +97,27 @@ function interfaceBox(view,t){
   const spike=add('b','impact',t('Push · 0.5 m/s','推扰 · 0.5 米/秒'));
   spike.hidden=true;
   view.append(box);
-  return {box,toggle,refresh({step,result,hit,k,issued,sim},pair){
+  return {box,toggle,refresh({step,result,hit,k,issued,sim,shove,loss,dropped,active,clip},pair){
     toggle.textContent=pair?t('Overlay','重叠对比'):t('Side by side','并排对比');
     toggle.setAttribute('aria-pressed',String(!pair));
     box.classList.toggle('paired',pair);
     label.textContent=t('Robot','仿真机器人');
     goal.textContent=t('Target','参考动作');
+    const held=clip?active===false&&sim>0:issued<k;
     const text=result?(result.done ? t('Complete','完成'):result.fail==='fell'?t('Fell','跌倒'):t('Stopped','停止')):
-      (issued<k&&step<500?t('Hold · ','保持 · '):'')+Math.floor(sim/4)+' / 500';
+      (held&&step<500?t('Hold · ','保持 · '):'')+Math.floor(sim/4)+' / 500';
     if(progress.textContent!==text)progress.textContent=text;
-    spike.hidden=hit===null||k-hit>=25;
+    const showPush=hit!==null&&k-hit<25;
+    const showLoss=loss!=null&&k-loss<20;
+    spike.hidden=!showPush&&!showLoss;
+    if(shove&&showPush)spike.textContent=t('Push · ','推扰 · ')+shove.magnitude.toFixed(2)+' m/s';
+    else if(showLoss)spike.textContent=t('Command lost · ','丢包 · ')+dropped;
   }};
 }
 
 export function studio(view,id,initial){
   const t=(en,cn)=>initial.camera.zh?cn:en;
+  const {camera:{body,height},bodies=35,shadows=[1,8,15]}=initial;
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(27,1,.04,24);
   camera.up.set(0,0,1);
@@ -119,7 +125,7 @@ export function studio(view,id,initial){
   renderer.autoClear=false;
   const canvas=renderer.domElement;
   canvas.className='robot-view x2-robot';
-  canvas.setAttribute('aria-label',t('X2 simulation and reference at matching times','X2 仿真与同一时刻的参考动作'));
+  canvas.setAttribute('aria-label',(body||'X2')+t(' simulation and reference at matching times',' 仿真与同一时刻的参考动作'));
   view.append(canvas);
   const ui=interfaceBox(view,t);
   const controls=new OrbitControls(camera,canvas);
@@ -133,9 +139,18 @@ export function studio(view,id,initial){
   light(0xfff1dd,2.4,2,-3,4.4);
   light(0xb0d9fe,2.7,-2,2.5,3.1);
   light(0xffe4d0,.6,2,2,.8);
-  const mats={},actual=robot(initial.shapes,initial.meshes,0,mats),reference=robot(initial.shapes,initial.meshes,1,mats);
+  const linear=['unitree_h1','t2'].includes(initial.camera.clip);
+  const mats={},actual=robot(initial.shapes,initial.meshes,0,mats,bodies,linear);
+  const reference=robot(initial.shapes,initial.meshes,1,mats,bodies,linear);
   scene.add(actual.root,reference.root);
-  const shade=ground(scene);
+  const shade=ground(scene,bodies,shadows);
+  // The disturbance is a world-space root delta-v. Keep the arrow fixed
+  // to this direction when the camera orbits. It is absent in clean clips.
+  const arrow=body?new T.ArrowHelper(vec(1,0,0),vec(),.42,0xff8026,.10,.062):null;
+  if(arrow){
+    arrow.visible=false;
+    scene.add(arrow);
+  }
   let w=0,h=0,frame=null,pair=true,scale=1,destroyed=false;
   function render(){
     if(!w||!h||!frame||destroyed)return;
@@ -147,12 +162,23 @@ export function studio(view,id,initial){
       renderer.clear();
       actual.root.visible=!pair||!i;reference.root.visible=!pair||!!i;
       shade(frame.pos,i);
+      if(arrow){
+        const {shove,k,hit}=frame.x2;
+        arrow.visible=!i&&!!shove&&k-hit<25;
+        if(arrow.visible){
+          const theta=shove.angle*Math.PI/180;
+          const dir=vec(Math.cos(theta),Math.sin(theta),0);
+          const n=shadows[0]*3;
+          arrow.position.fromArray(frame.pos,n).addScaledVector(dir,-.59);
+          arrow.setDirection(dir);
+        }
+      }
       renderer.render(scene,camera);
     }
     renderer.setScissorTest(false);
   }
   function home(){
-    controls.target.set(.03,initial.camera.clip==='dance' ? .074 : .006,.65);
+    controls.target.set(.03,initial.camera.clip==='dance' ? .074 : .006,height?height*.91:.65);
     camera.position.copy(vec(1,-.38,.225).normalize().multiplyScalar(scale)).add(controls.target);
     controls.update();render();
   }
@@ -163,9 +189,9 @@ export function studio(view,id,initial){
     renderer.setSize(w,h,false);
     camera.aspect=w/(pair?2:1)/h;
     camera.updateProjectionMatrix();
-    const width=initial.camera.clip==='dance'?1.62:1.25;
-    const height=(initial.camera.clip==='dance'?1.58:1.48)*h/Math.max(130,h-65);
-    const distance=Math.max(height,width/camera.aspect)/(2*Math.tan(camera.fov*Math.PI/360));
+    const width=height?1.64*height:initial.camera.clip==='dance'?1.62:1.25;
+    const vertical=(height?2.08*height:initial.camera.clip==='dance'?1.58:1.48)*h/Math.max(130,h-65);
+    const distance=Math.max(vertical,width/camera.aspect)/(2*Math.tan(camera.fov*Math.PI/360));
     if(frame)camera.position.sub(controls.target).multiplyScalar(distance/scale).add(controls.target);
     scale=distance;
     render();
