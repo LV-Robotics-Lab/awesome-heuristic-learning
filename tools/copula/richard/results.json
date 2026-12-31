@@ -1,0 +1,1602 @@
+{
+  "commit": "5365eab770d759e6e35c48e5cf7aaedc21372c2b",
+  "sha256": {
+    "richard": "59ac937bea045d0d7121b32507f07d98b74804cc40d268772168b457680e7812",
+    "richard-base": "d2decf8e18c39ab21b444bcec97fbffa058d0111e15ff7cd9e7d589793a0e754"
+  },
+  "python": "3.12.15",
+  "numpy": "2.5.5",
+  "mujoco": "4.2.0",
+  "machine": "arm64",
+  "rounding": "separate",
+  "published": {
+    "jepa_arrange/stock/release": 1000,
+    "jepa_arrange/shift5/release": 1000,
+    "jepa_perturb/stock/release": 1000,
+    "jepa_perturb/shift5/release": 1000,
+    "marker_insert/stock/release": 1000,
+    "marker_insert/shift5/release": 1000,
+    "airpods_insert/stock/release": 1000,
+    "airpods_insert/shift5/release": 1000,
+    "rubiks_turn/stock/release": 1000,
+    "rubiks_turn/shift5/release": 1000,
+    "jepa_perturb/double/original": 524,
+    "jepa_perturb/double/release": 1000,
+    "jepa_perturb/double_reverse/original": 847,
+    "jepa_perturb/double_reverse/release": 995
+  },
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "mujoco": "4.2.0"
+  },
+  "cases": 27,
+  "matched": {
+    "verdicts": 27,
+    "seconds": 27,
+    "publishedVerdicts": 27,
+    "publishedTime": 27,
+    "phases": 26,
+    "sameInput": {
+      "commands": 340196,
+      "exact": 12686,
+      "maxAbs": 1.567634910770721e-13,
+      "phases": 27
+    }
+  },
+  "coverage": {
+    "richard-base": {
+      "22": 380,
+      "68": 402,
+      "72": 402,
+      "78": 52,
+      "101": 52,
+      "107": 52,
+      "108": 52,
+      "109": 52,
+      "110": 52,
+      "113": 43,
+      "115": 43,
+      "117": 43,
+      "118": 43,
+      "119": 43,
+      "120": 43,
+      "124": 35404,
+      "125": 5,
+      "141": 104142,
+      "142": 104142,
+      "145": 350,
+      "148": 104492,
+      "150": 104492
+    },
+    "richard": {
+      "22": 813,
+      "51": 2,
+      "52": 2,
+      "53": 2,
+      "54": 2,
+      "55": 2,
+      "56": 2,
+      "57": 2,
+      "58": 2,
+      "59": 2,
+      "64": 1856,
+      "68": 1856,
+      "69": 6,
+      "74": 112,
+      "88": 106,
+      "90": 106,
+      "93": 16,
+      "94": 4,
+      "102": 102,
+      "106": 40,
+      "107": 10,
+      "115": 92,
+      "121": 98,
+      "122": 98,
+      "123": 98,
+      "124": 98,
+      "127": 82,
+      "129": 6,
+      "130": 6,
+      "131": 6,
+      "133": 76,
+      "135": 76,
+      "136": 1,
+      "137": 82,
+      "138": 2,
+      "139": 82,
+      "140": 82,
+      "141": 82,
+      "142": 82,
+      "145": 63843,
+      "146": 9,
+      "162": 232904,
+      "163": 232904,
+      "166": 2800,
+      "169": 235704,
+      "171": 235704
+    }
+  },
+  "calls": [
+    "tick › disturb",
+    "tick › Policy.step › plan",
+    "tick › Policy.step › plan › rank",
+    "tick › Policy.step › plan › rank › blocked",
+    "tick › Policy.step › plan › pick",
+    "tick › Policy.step › plan › pick › ik",
+    "tick › Policy.step › plan › go",
+    "tick › ctrl.set",
+    "tick › mj_step",
+    "tick › checkSolver",
+    "tick › measure",
+    "tick › Policy.step › finish",
+    "tick › Policy.step › finish › blocked",
+    "tick › Policy.step › finish › drop",
+    "tick › Policy.step › finish › drop › ik",
+    "tick › Policy.step › finish › go",
+    "tick › Policy.step › plan › ik",
+    "tick › settle",
+    "tick › judge",
+    "tick › Policy.step › finish › ik",
+    "tick › Policy.step › plan › pair",
+    "tick › Policy.step › plan › pair › ik"
+  ],
+  "rows": [
+    {
+      "seed": "20007",
+      "revision": "richard-base",
+      "mode": "double",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 252.49,
+        "push_target": "placed",
+        "push_step": 2405,
+        "push_index": 0,
+        "moves": []
+      },
+      "native": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 252.49,
+        "push_step": 2405,
+        "push_index": 0,
+        "push_target": "placed",
+        "moves": []
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 252.49,
+        "push_step": 2405,
+        "push_index": 0,
+        "push_target": "placed",
+        "moves": []
+      },
+      "ticks": 19400,
+      "stops": 162229,
+      "controls": {
+        "commands": 19400,
+        "exact": 0,
+        "maxAbs": 1.0391687510491465e-13,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 76,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 152,
+      "maxTarget": 0.0011796879672214544,
+      "maxPosition": 0.00017017500563372423
+    },
+    {
+      "seed": "20007",
+      "revision": "richard",
+      "mode": "double",
+      "task": "disturb",
+      "published": {
+        "passed": true,
+        "seconds": 26.76,
+        "push_mm": 252.49,
+        "push_target": "placed",
+        "push_step": 2405,
+        "push_index": 0,
+        "moves": [
+          "sweep"
+        ],
+        "max_error_mm": 1.074
+      },
+      "native": {
+        "passed": true,
+        "seconds": 26.76,
+        "push_mm": 252.49,
+        "push_step": 2405,
+        "push_index": 0,
+        "push_target": "placed",
+        "moves": [
+          "sweep"
+        ],
+        "max_error_mm": 1.074,
+        "min_grip_steps": 998
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 26.76,
+        "push_mm": 252.49,
+        "push_step": 2405,
+        "push_index": 0,
+        "push_target": "placed",
+        "moves": [
+          "sweep"
+        ],
+        "max_error_mm": 1.074,
+        "min_grip_steps": 998
+      },
+      "ticks": 13380,
+      "stops": 111340,
+      "controls": {
+        "commands": 13380,
+        "exact": 0,
+        "maxAbs": 8.038014698286133e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 48,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 101,
+      "maxTarget": 1.0217382495625316e-11,
+      "maxPosition": 2.4819590827007687e-12
+    },
+    {
+      "seed": "207118928615574724",
+      "revision": "richard-base",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": true,
+        "seconds": 24.442,
+        "push_mm": 126.93,
+        "push_target": "active",
+        "push_step": 4728,
+        "push_index": 2,
+        "moves": [
+          "recover"
+        ],
+        "max_error_mm": 1.132
+      },
+      "native": {
+        "passed": true,
+        "seconds": 24.442,
+        "push_mm": 126.93,
+        "push_step": 4728,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ],
+        "max_error_mm": 1.132,
+        "min_grip_steps": 740
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 24.442,
+        "push_mm": 126.93,
+        "push_step": 4728,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ],
+        "max_error_mm": 1.132,
+        "min_grip_steps": 740
+      },
+      "ticks": 12221,
+      "stops": 102163,
+      "controls": {
+        "commands": 12221,
+        "exact": 0,
+        "maxAbs": 8.08242361927114e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 48,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 96,
+      "maxTarget": 0.00000719133750132217,
+      "maxPosition": 0.000004955547292708612
+    },
+    {
+      "seed": "207118928615574724",
+      "revision": "richard",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 126.93,
+        "push_target": "active",
+        "push_step": 4728,
+        "push_index": 2,
+        "moves": [
+          "recover",
+          "drag",
+          "flip",
+          "sweep"
+        ]
+      },
+      "native": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 126.93,
+        "push_step": 4728,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag",
+          "flip"
+        ]
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 126.93,
+        "push_step": 4728,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag",
+          "flip",
+          "sweep"
+        ]
+      },
+      "ticks": 19400,
+      "stops": 160862,
+      "controls": {
+        "commands": 19400,
+        "exact": 0,
+        "maxAbs": 8.08242361927114e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 65,
+        "matchedChanges": true
+      },
+      "differentFields": [
+        "moves"
+      ],
+      "identicalPhases": false,
+      "samples": 141,
+      "maxTarget": 1.7383759758985136,
+      "maxPosition": 1.4448198390386031
+    },
+    {
+      "seed": "614098493425898056",
+      "revision": "richard-base",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 29.342,
+        "reason": "letter pose",
+        "push_mm": 115.18,
+        "push_target": "active",
+        "push_step": 4863,
+        "push_index": 2,
+        "moves": [
+          "recover"
+        ],
+        "max_error_mm": 1.029
+      },
+      "native": {
+        "passed": false,
+        "seconds": 29.342,
+        "reason": "letter pose",
+        "push_mm": 115.18,
+        "push_step": 4863,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ],
+        "max_error_mm": 1.029,
+        "min_grip_steps": 906
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 29.342,
+        "reason": "letter pose",
+        "push_mm": 115.18,
+        "push_step": 4863,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ],
+        "max_error_mm": 1.029,
+        "min_grip_steps": 906
+      },
+      "ticks": 14671,
+      "stops": 122680,
+      "controls": {
+        "commands": 14671,
+        "exact": 0,
+        "maxAbs": 1.2256862191861728e-13,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 57,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 115,
+      "maxTarget": 0.0000024542617756972973,
+      "maxPosition": 0.000002877760311408104
+    },
+    {
+      "seed": "614098493425898056",
+      "revision": "richard",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 115.18,
+        "push_target": "active",
+        "push_step": 4863,
+        "push_index": 2,
+        "moves": [
+          "recover",
+          "drag"
+        ]
+      },
+      "native": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 115.18,
+        "push_step": 4863,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag"
+        ]
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 115.18,
+        "push_step": 4863,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag"
+        ]
+      },
+      "ticks": 19400,
+      "stops": 161012,
+      "controls": {
+        "commands": 19400,
+        "exact": 0,
+        "maxAbs": 8.08242361927114e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 69,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 146,
+      "maxTarget": 1.6552148540682765e-11,
+      "maxPosition": 1.6269263714008275e-11
+    },
+    {
+      "seed": "489991438566666858",
+      "revision": "richard-base",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 173.64,
+        "push_target": "active",
+        "push_step": 7069,
+        "push_index": 3,
+        "moves": [
+          "recover"
+        ]
+      },
+      "native": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 173.64,
+        "push_step": 7069,
+        "push_index": 3,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ]
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 173.64,
+        "push_step": 7069,
+        "push_index": 3,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ]
+      },
+      "ticks": 19400,
+      "stops": 162011,
+      "controls": {
+        "commands": 19400,
+        "exact": 0,
+        "maxAbs": 8.304468224196171e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 76,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 153,
+      "maxTarget": 2.1415381357137164e-8,
+      "maxPosition": 1.4785770864611525e-8
+    },
+    {
+      "seed": "489991438566666858",
+      "revision": "richard",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 173.64,
+        "push_target": "active",
+        "push_step": 7069,
+        "push_index": 3,
+        "moves": [
+          "recover",
+          "drag"
+        ]
+      },
+      "native": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 173.64,
+        "push_step": 7069,
+        "push_index": 3,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag"
+        ]
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 173.64,
+        "push_step": 7069,
+        "push_index": 3,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag"
+        ]
+      },
+      "ticks": 19400,
+      "stops": 161015,
+      "controls": {
+        "commands": 19400,
+        "exact": 0,
+        "maxAbs": 8.304468224196171e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 70,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 147,
+      "maxTarget": 2.053607750518438e-8,
+      "maxPosition": 3.356566441459208e-8
+    },
+    {
+      "seed": "651061212410394331",
+      "revision": "richard-base",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 89.28,
+        "push_target": "active",
+        "push_step": 4858,
+        "push_index": 2,
+        "moves": [
+          "recover"
+        ]
+      },
+      "native": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 89.28,
+        "push_step": 4858,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ]
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 89.28,
+        "push_step": 4858,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ]
+      },
+      "ticks": 19400,
+      "stops": 162011,
+      "controls": {
+        "commands": 19400,
+        "exact": 0,
+        "maxAbs": 8.526512829121202e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 75,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 152,
+      "maxTarget": 0.000018993502936548445,
+      "maxPosition": 0.00013312761203531807
+    },
+    {
+      "seed": "651061212410394331",
+      "revision": "richard",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 89.28,
+        "push_target": "active",
+        "push_step": 4858,
+        "push_index": 2,
+        "moves": [
+          "recover",
+          "drag"
+        ]
+      },
+      "native": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 89.28,
+        "push_step": 4858,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag"
+        ]
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 89.28,
+        "push_step": 4858,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag"
+        ]
+      },
+      "ticks": 19400,
+      "stops": 161780,
+      "controls": {
+        "commands": 19400,
+        "exact": 0,
+        "maxAbs": 8.526512829121202e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 72,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 149,
+      "maxTarget": 0.0000011804425623651582,
+      "maxPosition": 0.0000071119144824383085
+    },
+    {
+      "seed": "73346110176081129",
+      "revision": "richard-base",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 111.01,
+        "push_target": "active",
+        "push_step": 4727,
+        "push_index": 2,
+        "moves": [
+          "recover"
+        ]
+      },
+      "native": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 111.01,
+        "push_step": 4727,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ]
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 111.01,
+        "push_step": 4727,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover"
+        ]
+      },
+      "ticks": 19400,
+      "stops": 162011,
+      "controls": {
+        "commands": 19400,
+        "exact": 0,
+        "maxAbs": 8.482103908136196e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 76,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 153,
+      "maxTarget": 0.0000013398634907679785,
+      "maxPosition": 0.0000033603089820005705
+    },
+    {
+      "seed": "73346110176081129",
+      "revision": "richard",
+      "mode": "double_reverse",
+      "task": "disturb",
+      "published": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 111.01,
+        "push_target": "active",
+        "push_step": 4727,
+        "push_index": 2,
+        "moves": [
+          "recover",
+          "drag",
+          "flip",
+          "sweep"
+        ]
+      },
+      "native": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 111.01,
+        "push_step": 4727,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag",
+          "flip",
+          "sweep"
+        ]
+      },
+      "chrome": {
+        "passed": false,
+        "seconds": 38.8,
+        "reason": "timeout",
+        "push_mm": 111.01,
+        "push_step": 4727,
+        "push_index": 2,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag",
+          "flip",
+          "sweep"
+        ]
+      },
+      "ticks": 19400,
+      "stops": 160862,
+      "controls": {
+        "commands": 19400,
+        "exact": 0,
+        "maxAbs": 1.5187850976872141e-13,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 65,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 142,
+      "maxTarget": 1.7847404734191579,
+      "maxPosition": 0.24147431640672828
+    },
+    {
+      "seed": "20013",
+      "revision": "richard",
+      "mode": "double",
+      "task": "disturb",
+      "published": {
+        "passed": true,
+        "seconds": 20.58,
+        "push_mm": 280.77,
+        "push_target": "active",
+        "push_step": 157,
+        "push_index": 0,
+        "moves": [
+          "recover",
+          "via"
+        ],
+        "max_error_mm": 1.245
+      },
+      "native": {
+        "passed": true,
+        "seconds": 20.58,
+        "push_mm": 280.77,
+        "push_step": 157,
+        "push_index": 0,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "via"
+        ],
+        "max_error_mm": 1.245,
+        "min_grip_steps": 1005
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 20.58,
+        "push_mm": 280.77,
+        "push_step": 157,
+        "push_index": 0,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "via"
+        ],
+        "max_error_mm": 1.245,
+        "min_grip_steps": 1005
+      },
+      "ticks": 10290,
+      "stops": 86017,
+      "controls": {
+        "commands": 10290,
+        "exact": 0,
+        "maxAbs": 1.3455903058456897e-13,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 40,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 81,
+      "maxTarget": 1.224924877085698e-7,
+      "maxPosition": 5.69272431985568e-7
+    },
+    {
+      "seed": "20004",
+      "revision": "richard",
+      "mode": "double",
+      "task": "disturb",
+      "published": {
+        "passed": true,
+        "seconds": 22.434,
+        "push_mm": 67.25,
+        "push_target": "active",
+        "push_step": 109,
+        "push_index": 0,
+        "moves": [
+          "recover",
+          "drag"
+        ],
+        "max_error_mm": 0.768
+      },
+      "native": {
+        "passed": true,
+        "seconds": 22.434,
+        "push_mm": 67.25,
+        "push_step": 109,
+        "push_index": 0,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag"
+        ],
+        "max_error_mm": 0.768,
+        "min_grip_steps": 1004
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 22.434,
+        "push_mm": 67.25,
+        "push_step": 109,
+        "push_index": 0,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag"
+        ],
+        "max_error_mm": 0.768,
+        "min_grip_steps": 1004
+      },
+      "ticks": 11217,
+      "stops": 93398,
+      "controls": {
+        "commands": 11217,
+        "exact": 0,
+        "maxAbs": 8.260059303211165e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 41,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 85,
+      "maxTarget": 0.0000021309961977244996,
+      "maxPosition": 0.0000012350441632652054
+    },
+    {
+      "seed": "20028",
+      "revision": "richard",
+      "mode": "double",
+      "task": "disturb",
+      "published": {
+        "passed": true,
+        "seconds": 26.95,
+        "push_mm": 104.9,
+        "push_target": "active",
+        "push_step": 86,
+        "push_index": 0,
+        "moves": [
+          "recover",
+          "drag",
+          "flip"
+        ],
+        "max_error_mm": 0.628
+      },
+      "native": {
+        "passed": true,
+        "seconds": 26.95,
+        "push_mm": 104.9,
+        "push_step": 86,
+        "push_index": 0,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag",
+          "flip"
+        ],
+        "max_error_mm": 0.628,
+        "min_grip_steps": 1005
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 26.95,
+        "push_mm": 104.9,
+        "push_step": 86,
+        "push_index": 0,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag",
+          "flip"
+        ],
+        "max_error_mm": 0.628,
+        "min_grip_steps": 1005
+      },
+      "ticks": 13475,
+      "stops": 112220,
+      "controls": {
+        "commands": 13475,
+        "exact": 0,
+        "maxAbs": 8.482103908136196e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 48,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 101,
+      "maxTarget": 0.0000025483665964110003,
+      "maxPosition": 0.00001650692613854119
+    },
+    {
+      "seed": "229256558673981022",
+      "revision": "richard",
+      "mode": "double",
+      "task": "disturb",
+      "published": {
+        "passed": true,
+        "seconds": 26.76,
+        "push_mm": 273.81,
+        "push_target": "placed",
+        "push_step": 4782,
+        "push_index": 1,
+        "moves": [
+          "sweep"
+        ],
+        "max_error_mm": 0.982
+      },
+      "native": {
+        "passed": true,
+        "seconds": 26.76,
+        "push_mm": 273.81,
+        "push_step": 4782,
+        "push_index": 1,
+        "push_target": "placed",
+        "moves": [
+          "sweep"
+        ],
+        "max_error_mm": 0.982,
+        "min_grip_steps": 992
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 26.76,
+        "push_mm": 273.81,
+        "push_step": 4782,
+        "push_index": 1,
+        "push_target": "placed",
+        "moves": [
+          "sweep"
+        ],
+        "max_error_mm": 0.982,
+        "min_grip_steps": 992
+      },
+      "ticks": 13380,
+      "stops": 111340,
+      "controls": {
+        "commands": 13380,
+        "exact": 0,
+        "maxAbs": 8.482103908136196e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 48,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 101,
+      "maxTarget": 2.4547752719428217e-11,
+      "maxPosition": 1.3722829773563094e-10
+    },
+    {
+      "seed": "349552428945442379",
+      "revision": "richard",
+      "mode": "double",
+      "task": "disturb",
+      "published": {
+        "passed": true,
+        "seconds": 26.944,
+        "push_mm": 76.65,
+        "push_target": "active",
+        "push_step": 84,
+        "push_index": 0,
+        "moves": [
+          "recover",
+          "drag",
+          "flip"
+        ],
+        "max_error_mm": 0.827
+      },
+      "native": {
+        "passed": true,
+        "seconds": 26.944,
+        "push_mm": 76.65,
+        "push_step": 84,
+        "push_index": 0,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag",
+          "flip"
+        ],
+        "max_error_mm": 0.827,
+        "min_grip_steps": 1004
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 26.944,
+        "push_mm": 76.65,
+        "push_step": 84,
+        "push_index": 0,
+        "push_target": "active",
+        "moves": [
+          "recover",
+          "drag",
+          "flip"
+        ],
+        "max_error_mm": 0.827,
+        "min_grip_steps": 1004
+      },
+      "ticks": 13472,
+      "stops": 112193,
+      "controls": {
+        "commands": 13472,
+        "exact": 0,
+        "maxAbs": 8.08242361927114e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 48,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 101,
+      "maxTarget": 0.00782792157138068,
+      "maxPosition": 0.010640587237016956
+    },
+    {
+      "seed": "292758353449167504",
+      "revision": "richard",
+      "mode": "stock",
+      "task": "jepa",
+      "published": {
+        "passed": true,
+        "seconds": 18.87,
+        "max_error_mm": 0.538
+      },
+      "native": {
+        "passed": true,
+        "seconds": 18.87,
+        "moves": [],
+        "max_error_mm": 0.538,
+        "min_grip_steps": 1005
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 18.87,
+        "moves": [],
+        "max_error_mm": 0.538,
+        "min_grip_steps": 1005
+      },
+      "ticks": 9435,
+      "stops": 69544,
+      "controls": {
+        "commands": 9435,
+        "exact": 0,
+        "maxAbs": 8.038014698286133e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 37,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 73,
+      "maxTarget": 6.457692761085987e-8,
+      "maxPosition": 0.0000018111442991109632
+    },
+    {
+      "seed": "292758353449167504",
+      "revision": "richard",
+      "mode": "shift5",
+      "task": "jepa",
+      "published": {
+        "passed": true,
+        "seconds": 18.87,
+        "max_error_mm": 0.544
+      },
+      "native": {
+        "passed": true,
+        "seconds": 18.87,
+        "moves": [],
+        "max_error_mm": 0.544,
+        "min_grip_steps": 1005
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 18.87,
+        "moves": [],
+        "max_error_mm": 0.544,
+        "min_grip_steps": 1005
+      },
+      "ticks": 9435,
+      "stops": 69544,
+      "controls": {
+        "commands": 9435,
+        "exact": 0,
+        "maxAbs": 8.060219158778636e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 37,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 73,
+      "maxTarget": 2.5543733794819445e-11,
+      "maxPosition": 2.625211558554552e-10
+    },
+    {
+      "seed": "997504704787745134",
+      "revision": "richard",
+      "mode": "stock",
+      "task": "disturb",
+      "published": {
+        "passed": true,
+        "seconds": 23.5,
+        "push_mm": 30.79,
+        "push_target": "placed",
+        "push_step": 2416,
+        "push_index": 0,
+        "max_error_mm": 0.734
+      },
+      "native": {
+        "passed": true,
+        "seconds": 23.5,
+        "push_mm": 30.79,
+        "push_step": 2416,
+        "push_index": 0,
+        "push_target": "placed",
+        "moves": [],
+        "max_error_mm": 0.734,
+        "min_grip_steps": 1004
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 23.5,
+        "push_mm": 30.79,
+        "push_step": 2416,
+        "push_index": 0,
+        "push_target": "placed",
+        "moves": [],
+        "max_error_mm": 0.734,
+        "min_grip_steps": 1004
+      },
+      "ticks": 11750,
+      "stops": 98286,
+      "controls": {
+        "commands": 11750,
+        "exact": 0,
+        "maxAbs": 1.1057821325266559e-13,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 46,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 91,
+      "maxTarget": 2.353518180342462e-8,
+      "maxPosition": 7.671316719535745e-7
+    },
+    {
+      "seed": "997504704787745134",
+      "revision": "richard",
+      "mode": "shift5",
+      "task": "disturb",
+      "published": {
+        "passed": true,
+        "seconds": 23.5,
+        "push_mm": 30.79,
+        "push_target": "placed",
+        "push_step": 2416,
+        "push_index": 0,
+        "max_error_mm": 0.734
+      },
+      "native": {
+        "passed": true,
+        "seconds": 23.5,
+        "push_mm": 30.79,
+        "push_step": 2416,
+        "push_index": 0,
+        "push_target": "placed",
+        "moves": [],
+        "max_error_mm": 0.734,
+        "min_grip_steps": 1005
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 23.5,
+        "push_mm": 30.79,
+        "push_step": 2416,
+        "push_index": 0,
+        "push_target": "placed",
+        "moves": [],
+        "max_error_mm": 0.734,
+        "min_grip_steps": 1005
+      },
+      "ticks": 11750,
+      "stops": 98286,
+      "controls": {
+        "commands": 11750,
+        "exact": 0,
+        "maxAbs": 9.85878045867139e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 46,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 91,
+      "maxTarget": 2.381302288689824e-8,
+      "maxPosition": 0.0000019903402181433165
+    },
+    {
+      "seed": "1108216405508572505",
+      "revision": "richard",
+      "mode": "stock",
+      "task": "marker",
+      "published": {
+        "passed": true,
+        "seconds": 10.45,
+        "max_error_mm": 0.087
+      },
+      "native": {
+        "passed": true,
+        "seconds": 10.45,
+        "moves": [],
+        "max_error_mm": 0.087,
+        "min_grip_steps": 1170
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 10.45,
+        "moves": [],
+        "max_error_mm": 0.087,
+        "min_grip_steps": 1170
+      },
+      "ticks": 5225,
+      "stops": 36614,
+      "controls": {
+        "commands": 5225,
+        "exact": 3466,
+        "maxAbs": 1.567634910770721e-13,
+        "startMaxAbs": 0,
+        "changes": 19,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 39,
+      "maxTarget": 1.442035379994877e-10,
+      "maxPosition": 6.864179642860382e-10
+    },
+    {
+      "seed": "1108216405508572505",
+      "revision": "richard",
+      "mode": "shift5",
+      "task": "marker",
+      "published": {
+        "passed": true,
+        "seconds": 10.45,
+        "max_error_mm": 0.087
+      },
+      "native": {
+        "passed": true,
+        "seconds": 10.45,
+        "moves": [],
+        "max_error_mm": 0.087,
+        "min_grip_steps": 1170
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 10.45,
+        "moves": [],
+        "max_error_mm": 0.087,
+        "min_grip_steps": 1170
+      },
+      "ticks": 5225,
+      "stops": 36614,
+      "controls": {
+        "commands": 5225,
+        "exact": 3600,
+        "maxAbs": 8.482103908136196e-14,
+        "startMaxAbs": 0,
+        "changes": 19,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 39,
+      "maxTarget": 3.1296076841158538e-12,
+      "maxPosition": 1.012147603820764e-12
+    },
+    {
+      "seed": "447012112380076870",
+      "revision": "richard",
+      "mode": "stock",
+      "task": "pods",
+      "published": {
+        "passed": true,
+        "seconds": 5.82,
+        "max_error_mm": 0.284
+      },
+      "native": {
+        "passed": true,
+        "seconds": 5.82,
+        "moves": [],
+        "max_error_mm": 0.284,
+        "min_grip_steps": 1458
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 5.82,
+        "moves": [],
+        "max_error_mm": 0.284,
+        "min_grip_steps": 1458
+      },
+      "ticks": 2910,
+      "stops": 20392,
+      "controls": {
+        "commands": 2910,
+        "exact": 1517,
+        "maxAbs": 1.0125233984581428e-13,
+        "startMaxAbs": 0,
+        "changes": 11,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 22,
+      "maxTarget": 4.801641671618208e-9,
+      "maxPosition": 0.000009743397544976096
+    },
+    {
+      "seed": "447012112380076870",
+      "revision": "richard",
+      "mode": "shift5",
+      "task": "pods",
+      "published": {
+        "passed": true,
+        "seconds": 5.82,
+        "max_error_mm": 0.295
+      },
+      "native": {
+        "passed": true,
+        "seconds": 5.82,
+        "moves": [],
+        "max_error_mm": 0.295,
+        "min_grip_steps": 1458
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 5.82,
+        "moves": [],
+        "max_error_mm": 0.295,
+        "min_grip_steps": 1458
+      },
+      "ticks": 2910,
+      "stops": 20392,
+      "controls": {
+        "commands": 2910,
+        "exact": 2056,
+        "maxAbs": 1.0125233984581428e-13,
+        "startMaxAbs": 0,
+        "changes": 11,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 22,
+      "maxTarget": 6.531448715207944e-10,
+      "maxPosition": 4.6247597463558356e-7
+    },
+    {
+      "seed": "567171546949982213",
+      "revision": "richard",
+      "mode": "stock",
+      "task": "cube",
+      "published": {
+        "passed": true,
+        "seconds": 4.85,
+        "max_error_mm": 0.386
+      },
+      "native": {
+        "passed": true,
+        "seconds": 4.85,
+        "moves": [],
+        "max_error_mm": 0.386,
+        "dual_steps": 667
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 4.85,
+        "moves": [],
+        "max_error_mm": 0.386,
+        "dual_steps": 667
+      },
+      "ticks": 2425,
+      "stops": 16999,
+      "controls": {
+        "commands": 2425,
+        "exact": 1005,
+        "maxAbs": 8.038014698286133e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 9,
+        "matchedChanges": true
+      },
+      "differentFields": [],
+      "identicalPhases": true,
+      "samples": 17,
+      "maxTarget": 0.000007058374204893525,
+      "maxPosition": 0.000008191784173883221
+    },
+    {
+      "seed": "567171546949982213",
+      "revision": "richard",
+      "mode": "shift5",
+      "task": "cube",
+      "published": {
+        "passed": true,
+        "seconds": 4.85,
+        "max_error_mm": 2.195
+      },
+      "native": {
+        "passed": true,
+        "seconds": 4.85,
+        "moves": [],
+        "max_error_mm": 2.201,
+        "dual_steps": 670
+      },
+      "chrome": {
+        "passed": true,
+        "seconds": 4.85,
+        "moves": [],
+        "max_error_mm": 2.193,
+        "dual_steps": 670
+      },
+      "ticks": 2425,
+      "stops": 16999,
+      "controls": {
+        "commands": 2425,
+        "exact": 1042,
+        "maxAbs": 8.08242361927114e-14,
+        "startMaxAbs": 2.220446049250313e-16,
+        "changes": 9,
+        "matchedChanges": true
+      },
+      "differentFields": [
+        "max_error_mm"
+      ],
+      "identicalPhases": true,
+      "samples": 17,
+      "maxTarget": 0.0011195019536784923,
+      "maxPosition": 0.0000637968409211428
+    }
+  ]
+}

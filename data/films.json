@@ -2692,6 +2692,14 @@
       "kind": "video",
       "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/pour_liquid_random.mp4",
       "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/pour_liquid_random.mp4"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Xingwu Zhang · project overview",
+        "Xingwu Zhang · 项目总览"
+      ],
+      "source": "https://x.com/xingwuzhang1/status/2138481905595236649"
     }
   ],
   "pusht2032": [
@@ -2928,6 +2936,37 @@
       ],
       "source": "https://hzyjerry.github.io/writing/robotics-at-home/",
       "url": "https://hzyjerry.github.io/writing/films/nudge-and-pickup.mp4"
+    }
+  ],
+  "openarm-skill": [
+    {
+      "kind": "x",
+      "label": [
+        "Right arm · first attempt at 2.5×",
+        "右臂 · 首次尝试，2.5 倍速"
+      ],
+      "source": "https://x.com/XinLi1997/status/2138493775223894039"
+    }
+  ],
+  "walnuts": [
+    {
+      "kind": "x",
+      "label": [
+        "Two walnuts · fixed wrist in MuJoCo",
+        "双核桃 · MuJoCo 固定手腕"
+      ],
+      "source": "https://x.com/meowsu24/status/2138305959101604222"
+    }
+  ],
+  "richard": [
+    {
+      "label": [
+        "Grip recovery · same initial placement",
+        "抓取补救 · 同开局对比"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/Richardafcs/control-challenges/5365eab770d759e6e35c48e5cf7aaedc21372c2b/jepa-4plus1/media/demo.mp4",
+      "source": "https://github.com/Richardafcs/control-challenges/blob/5365eab770d759e6e35c48e5cf7aaedc21372c2b/jepa-4plus1/media/demo.mp4"
     }
   ]
 }

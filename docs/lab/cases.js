@@ -79,6 +79,7 @@ window.labCases = {
   classic:['Classic control','经典控制','Gymnasium','MountainCar-v0','classic'],
   loopback:['Loopback HL','回环控制','Loopback HL','Python','loopback'],
   'sketch-4kb':['Sketch 4 KB','草图补全','Arshia Afzal','4,066 B','sketch-4kb'],
+  swiftvo:['SwiftVO','视觉里程计','SwiftVO','9,093 B','swiftvo'],
   flow:['Flow control','流体控制','BEACON','Algorithms 8, 11–13','flow'],
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
   backflip:['Backflip','单腿后空翻','Hopper-v5','223 B','physics'],

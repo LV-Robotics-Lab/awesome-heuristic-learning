@@ -1,5 +1,6 @@
 // Fits the Tabletop controls contract. The two test plans are disjoint.
 // Picking another controller keeps both the seed and the exact current offset.
+import {richOptions,richControls} from './richard/menu.js';
 import seeds from './seeds.js';
 import {settings as solveSettings} from '../solve/cases.js';
 import {solveControls} from './solve-controls.js';
@@ -9,6 +10,7 @@ import {verdict} from './notes.js?v=push1';
 
 export function copulaOptions(params){
   if(params.get('task')==='shuffle')return solveSettings(params);
+  if(['richard','richard-base'].includes(params.get('revision')))return richOptions(params);
   const task=Object.hasOwn(seeds,params.get('task'))?params.get('task'):'cube';
   const rev=params.get('revision');
   const revision=task==='cube'&&['fixed','measured','center'].includes(rev)?rev:'center';
@@ -49,6 +51,7 @@ export function controls({panel,options,t,reload,send}){
   const cube=task==='cube',q=s=>panel.querySelector(s),view=q('.viewport');
   const names={cube:t('Cube · turn','魔方转面'),shuffle:t('Cube · solve','魔方复原'),jepa:t('Letters','拼字'),disturb:t('Push','扰动'),
     marker:t('Markers','插笔'),pods:t('Earbud','耳机')};
+  if(!options.richard)names.richard=t('Push · 4,897 B','拨回 · 4,897 B');
   const rev={fixed:t('Fixed','固定'),measured:t('Measured','测量'),center:t('Centered','居中')};
   const label=i=>force?'#'+ids[i]:i<500?t('Test ','测试 ')+(i+1):i<1000?'+5 · '+(i-499):cube?t('Dev ','开发 ')+(i-999):t('Prior miss','旧例');
   const header=q('.stage-head');
@@ -85,7 +88,10 @@ export function controls({panel,options,t,reload,send}){
     return picker;
   }
   select(t('PiPER task','PiPER 任务'),'task',names,task,task=>
+    task==='richard'?change({task:'disturb',revision:'richard',layout:'20007',push:2,shift:null,offset:null,seed:null,depth:null,mix:null,pose:null}):
+    options.richard&&task!=='shuffle'?change({task,layout:null,push:task==='disturb'?2:null,shift:null,offset:null}):
     change({task,layout:null,revision:null,shift:null,offset:null,push:null,seed:null,depth:null,mix:null,pose:null}));
+  if(options.richard)return richControls({options,t,q,view,el,button,change,select,send});
   if(task==='shuffle')return solveControls({options,t,q,view,el,button,change,select,send});
   const n=ids.indexOf(seed),custom=!!offset||shifted!==planShift(task,n);
   const direction=reverse=>reverse?t('Flip Y','反转 Y'):t('Original','原方向');

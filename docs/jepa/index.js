@@ -79,6 +79,8 @@
     if(id==='jepa-copula')linkset.push(
       [local('',id,'task=disturb&push=2&layout=20000'),['Reverse a push →','反向推力 →'],'run'],
       [local('',id,'task=shuffle&layout=27'),['Solve the cube →','六面复原 →'],'run']);
+    if(id==='richard')linkset.push(
+      [local('','jepa-copula','task=disturb&revision=richard&push=2r&layout=207118928615574724'),['Where the original wins →','看原版胜出的开局 →'],'run']);
     if(id==='jepa1827')linkset.push(
       [local('',id,'layout=plus-5&revision=small'),['Wider starts →','放宽开局 →'],'run'],
       [local('','kori-five','task=cube&revision=gerald-strong&layout=1'),['Pose feedback →','位姿反馈 →'],'run']);
@@ -107,6 +109,7 @@
       'jepa-fivecpu':['Chrome and native MuJoCo each finished 498/500. The case lid failed to close in two starts.','本站 Chrome 与原生 MuJoCo 各通过 498/500 次。有两次耳机盒盖未关好。'],
       'jepa4868':['Our browser test checks the first approach on synthetic RGB pairs. It tracks a 10 mm shift in 460/500 pairs.','本站浏览器只测合成 RGB 上的首次接近。500 对图中有 460 对跟上了 10 毫米的平移。'],
       'code2jepa':['The original Python policy passed 38/40 trials in our reconstructed gripper scenes. The two misses both involved markers.','原 Python 策略在本站重建的夹爪环境中通过 38/40 次。两次失败都发生在插笔任务。'],
+      richard:['Run the same push on both programs. In start 20007 the new gripper plan recovers J at the edge. Reverse the Y component on the linked test case and only the original finishes in time.','用同一推力对比两版。开发例 20007 中，新版能把桌边的 J 拨回。另一个反 Y 测试中，只有原版在规定时间内完成。'],
       'intact5kb':['The shared PiPER demo opens on layout 40100 with the 4,430-byte INTACT program. Try timed recovery, letters, the cube and markers. The earbud task and the 384-layout arm study are documented separately.','共用的 PiPER 演示从开局 40100 启动 4,430 字节的 INTACT 程序。可运行定时恢复、字母排列、魔方和插笔。耳机任务和 384 个开局的分臂实验仅提供原始资料。'],
       'jepa-jiufeng':['The browser runs the Trinkle and INTACT reconstructions. The full seven-task release has a different size.','本站运行 Trinkle 和 INTACT 两套重建环境。完整七任务包的大小另计。'],
       'jepa1593':['Switch programs on the same PiPER start to compare the cameras and recovery decisions.','在同一个 PiPER 开局上切换两套程序，可对比两者的取帧和恢复决策。']

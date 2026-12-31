@@ -1,0 +1,811 @@
+{
+  "sequence": "campus_train1",
+  "source": "https://www.diag.uniroma1.it/campus_train1/campus_train1_00.bag",
+  "camera": "/camera_left/image_raw",
+  "license": "CC BY-SA 4.0",
+  "gt": "https://www.diag.uniroma1.it/campus_train1/campus_train1_gt.txt",
+  "calibration": "https://www.diag.uniroma1.it/campus_train1/vbr_calib.yaml",
+  "T_body_camera": [
+    [
+      0.005617112780309785,
+      -0.0012881145325502978,
+      0.9999832905520013,
+      0.07073856167431194
+    ],
+    [
+      -0.9999833070153535,
+      -0.0013285236613379636,
+      0.005615378227348316,
+      0.23435089305558293
+    ],
+    [
+      0.001321217132003304,
+      -0.9999982616209818,
+      -0.0012955402899334433,
+      -0.6660491439765341
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "frames": [
+    {
+      "seq": 0,
+      "stamp_ns": 1259092964640,
+      "bag_ns": 1259092964640,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "480cc3b3b7e1af20f13d9230b86aafb076ec4d05a86ceed980eaa4d5fa6b7ba4",
+      "index": 430,
+      "offset": 1654861145,
+      "size": 975735,
+      "chunkSha": "8a7dfc3774e82bae79d45df4b28018a6ef5a12cb09785fe1a0af6def2d9ac362",
+      "gt_lidar": [
+        63.004597,
+        13.750814,
+        -0.161902,
+        -0.00199,
+        0.016096,
+        0.979852,
+        0.199064
+      ],
+      "relative_camera_x_z_yaw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "file": "430.png",
+      "rgbSha": "7669aa8c1b1d194a8f3eb4930e700c0a4a9f177983065584010b33f49bfcc874",
+      "pngSha": "26cbd630ebf0feca2973d83af1a67e714eeabf29efe86917986542e45d310bbd"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259142948500,
+      "bag_ns": 1259142948500,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "2aca0a157ce2ca42869bfa0232e5a716a91ffe5b551eae84f5dbe1d011dd5237",
+      "index": 431,
+      "offset": 1658709631,
+      "size": 975735,
+      "chunkSha": "57b3e22d8274a4464391a60beaa83c47974cd0451e73ebbe79b97b01a33f3fd1",
+      "gt_lidar": [
+        62.847191,
+        13.783352,
+        -0.163078,
+        -0.002013,
+        0.015964,
+        0.982289,
+        0.186682
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.032029846298,
+        0.151629757431,
+        -0.025234573206
+      ],
+      "file": "431.png",
+      "rgbSha": "30ba97addb2cb3c9448eb4bcb67811d743660d15b2cc5850f4392569708c25be",
+      "pngSha": "251df98cb5ee17122607c8293d16027c0478ff0433dd1a4f58e7a4bb7a81e806"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259192931520,
+      "bag_ns": 1259192931520,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "86351499228ed4df9c9b1b1a29bd3d788d6c811cf6aefa130839db60367718aa",
+      "index": 432,
+      "offset": 1662558117,
+      "size": 975735,
+      "chunkSha": "2ed0bfbf100302c1706aefbce85790732ccad093aec567be3c4b9b6727813784",
+      "gt_lidar": [
+        62.687401,
+        13.816458,
+        -0.169062,
+        -0.002303,
+        0.016381,
+        0.984521,
+        0.174483
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.0647696796,
+        0.305299378607,
+        -0.050028866604
+      ],
+      "file": "432.png",
+      "rgbSha": "f5da97e95f9f8a6398e1b3fac667955f02ff76f71b2eaa52c890c7ea484a5548",
+      "pngSha": "63acb3763a66590134a63dd485cb7caeb7e37b0fddc7dfb31f5e5bda25853f66"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259242920320,
+      "bag_ns": 1259242920320,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "271556e8277a4111fcca557a148d8a40aa0428fe58a9443c606b9e6f584a3966",
+      "index": 433,
+      "offset": 1666406603,
+      "size": 975735,
+      "chunkSha": "6f65a0ad622a74eef5c073d96fc5f0309a8aad56a5544c76eabd28633f1e5e8e",
+      "gt_lidar": [
+        62.526901,
+        13.845215,
+        -0.169177,
+        -0.002323,
+        0.016667,
+        0.986561,
+        0.162523
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.101692521735,
+        0.458358532952,
+        -0.074293122353
+      ],
+      "file": "433.png",
+      "rgbSha": "3163c0e608c638433be8e7874c53d47b7ac0ef46ffcb030bf170e49e5a3fba5a",
+      "pngSha": "64667c7728dd265ff7daf630ef17774b788fcf36323b0c51fc763cd6794f3710"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259292907890,
+      "bag_ns": 1259292907890,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "d0f4221641a1aa3e0fee4286dbf3cafd3ad8356d8356083a65c60d63a28fb7bb",
+      "index": 434,
+      "offset": 1670255089,
+      "size": 975735,
+      "chunkSha": "d1d5d354f90db01ca1ec6b87afa02a4face834fe189a058306558c0539d66267",
+      "gt_lidar": [
+        62.365299,
+        13.87175,
+        -0.172449,
+        -0.002379,
+        0.017072,
+        0.988387,
+        0.150978
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.1409524264,
+        0.611714012652,
+        -0.097669024643
+      ],
+      "file": "434.png",
+      "rgbSha": "4ccc5f5c2bfe92316a0e77ed5beb8fabe9aadb03d27b8d571d6b52c660e229b6",
+      "pngSha": "ffffc56110861b5c4cf242b4edb800bbb840e268214d10be4f127759808d665e"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259342903760,
+      "bag_ns": 1259342903760,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "fa52feb8c4de93b5352936e9920ad8cdf60ece6cd6eee5913038cfcee036b6c1",
+      "index": 435,
+      "offset": 1674103575,
+      "size": 975735,
+      "chunkSha": "9d8d82628353ae84a6365096b338a4a54541bb3778de518028942cabff67262a",
+      "gt_lidar": [
+        62.201401,
+        13.898188,
+        -0.174248,
+        -0.001966,
+        0.017191,
+        0.99003,
+        0.139789
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.180850475853,
+        0.767985129863,
+        -0.120297667505
+      ],
+      "file": "435.png",
+      "rgbSha": "eb14e7b1d42a46717939d337c758e28885ef6bd8870a9ba42b4e9d5e1f38f11d",
+      "pngSha": "7ca8648f86821186b53d13d1a13310206e7a44ca1dcd622cdf2a6fc3cd34e7ea"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259392906020,
+      "bag_ns": 1259392906020,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "e4340a7f97865e25d5c6b5b36659df909ae6c8eeca877dfc9749868800267b99",
+      "index": 436,
+      "offset": 1677952061,
+      "size": 975735,
+      "chunkSha": "230dd831db3681bef0ba368a36960179c6b5c27715189166fc403585db261046",
+      "gt_lidar": [
+        62.033768,
+        13.917943,
+        -0.176115,
+        -0.001922,
+        0.017704,
+        0.991476,
+        0.129063
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.228577707474,
+        0.924740808545,
+        -0.141946629549
+      ],
+      "file": "436.png",
+      "rgbSha": "33b6d00a2c5a283cd74f5e3bfd5c727bf819bd0666652ef619d7948210ced483",
+      "pngSha": "7ad0946a0adfcf2e3cc5f03dc1d67d232fc898f66cf544e6519d52e1e523569d"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259442910190,
+      "bag_ns": 1259442910190,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "1c035f168ec971d6f7f53fa2628377049d9b64c1f16eecb2fd830c898faf1287",
+      "index": 437,
+      "offset": 1681800547,
+      "size": 975735,
+      "chunkSha": "b67a1a4ca18f6c9d305f161d1107edd4d91d85b21ff67f0febcb05c3ae216a96",
+      "gt_lidar": [
+        61.866108,
+        13.940478,
+        -0.176659,
+        -0.001372,
+        0.017556,
+        0.992823,
+        0.11829
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.273011331626,
+        1.083412309743,
+        -0.163672959147
+      ],
+      "file": "437.png",
+      "rgbSha": "7c458bf50114ed6f37085693494f2f64043ba1b2e61b5ccedecec5e71dec210a",
+      "pngSha": "2b52f15bf15b8810b138033d3ec0da402dd96874619d14f8b208c30ec8c587ff"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259492920190,
+      "bag_ns": 1259492920190,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "d5c5bfb4a645b891bebf4bc59737b249801f16e13b431ccc0976816a040a7892",
+      "index": 438,
+      "offset": 1685649033,
+      "size": 975735,
+      "chunkSha": "94fb9d8efe4fb0bf9a6b9ba64a1e8f110c46c4a95dd7af53ddbe0c7534e2cf58",
+      "gt_lidar": [
+        61.694221,
+        13.95782,
+        -0.177497,
+        -0.001346,
+        0.017686,
+        0.994004,
+        0.107895
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.323891392177,
+        1.243405948838,
+        -0.184596167673
+      ],
+      "file": "438.png",
+      "rgbSha": "3a9bf8e7b24f2168be5dfe0768fb29ed39873d19b972c0f8698701c8d5d8517b",
+      "pngSha": "a228d86e7057cda2ff4ce004ce36e3f2bdef92378ed64da134b99c5fabe88e64"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259542938060,
+      "bag_ns": 1259542938060,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "7185b7baa4f923361369abdeb4ed36d0a9a7bf2ea14eb6ef36d73f9ea7a927dc",
+      "index": 439,
+      "offset": 1689497519,
+      "size": 975735,
+      "chunkSha": "ce00e416482ea97e488affeab2fe3c0266a0dc33583da60a3e62ffc0d1e8271e",
+      "gt_lidar": [
+        61.520088,
+        13.972503,
+        -0.179043,
+        -0.001087,
+        0.017864,
+        0.995056,
+        0.09769
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.378103330349,
+        1.404821695132,
+        -0.205120861526
+      ],
+      "file": "439.png",
+      "rgbSha": "f34b969c5b9843b0f10d0b8ea76533091932967161c923e2e7f7b3ec15cb84b4",
+      "pngSha": "6a95d3561ee589f368f0d917a834aa65f6493e944bd24d7017ce8adab7772f31"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259592944870,
+      "bag_ns": 1259592944870,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "54b140e01c4cf3d4d1b57c6b24fb8eba283475c8f97d911180e6fe0607cb9227",
+      "index": 440,
+      "offset": 1693346005,
+      "size": 975735,
+      "chunkSha": "66da497c52af2bd1735b82152454e38a889bd953cb13a35e93147f7c22627fd9",
+      "gt_lidar": [
+        61.348759,
+        13.985317,
+        -0.180805,
+        -0.001123,
+        0.018106,
+        0.995965,
+        0.087892
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.432804512626,
+        1.56273357907,
+        -0.22479960724
+      ],
+      "file": "440.png",
+      "rgbSha": "5483131423e08aa36c8a050fd45a88cf226ed7a3f77fe84995f5500394e9441d",
+      "pngSha": "7659337c938405ac3a5828aacd339adf7c76cba2694918559c1717185630f207"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259642959530,
+      "bag_ns": 1259642959530,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "b5fc8c4eb88199cec8d098232122cbb5de6ffc8c5ed5761e3a78d3157145c6c1",
+      "index": 441,
+      "offset": 1697194491,
+      "size": 975735,
+      "chunkSha": "1ab7a71f56cc61a81cb87c116a65adbab94d21bf19311a7ff7f29ad6272f724e",
+      "gt_lidar": [
+        61.17363,
+        13.994118,
+        -0.179755,
+        -0.000731,
+        0.017937,
+        0.996751,
+        0.07852
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.492303930608,
+        1.72349527786,
+        -0.243617664206
+      ],
+      "file": "441.png",
+      "rgbSha": "9d7f2afb2ce5938f402f2e6cdf0bbfbad16900f2358dbbfb2f2c2ccd0273f6f0",
+      "pngSha": "a51f8dd2eef9c8ff124aecede68659236a86f5f77db6d4f837d61e80c4d37cdf"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259692972560,
+      "bag_ns": 1259692972560,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "da3a3994efcd73185a5c43ddff537388e01a5298f1bf093beff4e0c5016ca2fb",
+      "index": 442,
+      "offset": 1701042977,
+      "size": 975735,
+      "chunkSha": "510e18427747300b3904cbef2ab99909320049c2c19a42e6ca7cec3de5301095",
+      "gt_lidar": [
+        60.996349,
+        13.999772,
+        -0.181044,
+        -5e-06,
+        0.017499,
+        0.997422,
+        0.069593
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.555186476827,
+        1.885820521021,
+        -0.261538844322
+      ],
+      "file": "442.png",
+      "rgbSha": "47b39d84090c13883b9881c6577c228df2c5cdcb3038062d02f896ec5ab7101f",
+      "pngSha": "a4bfe95073cc172a8a3a4ed9f9b317e57e5f5325f6fd8187286e93ee96bd79cf"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259742984910,
+      "bag_ns": 1259742984910,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "8e1fd18a6a0d6b84d6d5ba44b90f7249ff2024a64eab2ae00ecff8b7279ea952",
+      "index": 443,
+      "offset": 1704891463,
+      "size": 975735,
+      "chunkSha": "56e18b5210d5f7f216f9aa1e9f69d5e1d090334f74ab3c1105e822585364251b",
+      "gt_lidar": [
+        60.817474,
+        14.004371,
+        -0.183817,
+        0.000673,
+        0.017266,
+        0.997988,
+        0.061004
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.619787166053,
+        2.049256497749,
+        -0.278770953863
+      ],
+      "file": "443.png",
+      "rgbSha": "9c5d878f3c6401621fd1c7b11dd0778bf62951da90ce792bc4643a3aa56580e6",
+      "pngSha": "3ae7934565b413f8e44c1ecfb7aaae48488c204d65da7372fd618939d8af172e"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259792989640,
+      "bag_ns": 1259792989640,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "475ffaa68bc380122722c6bc87b2f5a074693d262967ac52a953b73181437901",
+      "index": 444,
+      "offset": 1708739949,
+      "size": 975735,
+      "chunkSha": "811632362a45da69615d60749114ec3b45c1aed500597a8c6cf96c7d08338ebc",
+      "gt_lidar": [
+        60.634682,
+        14.006864,
+        -0.184642,
+        0.001429,
+        0.016891,
+        0.998475,
+        0.052535
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.687695611193,
+        2.215698392752,
+        -0.295756000818
+      ],
+      "file": "444.png",
+      "rgbSha": "3357923585a0e67d21e5b9e017e40a0aab4e3c0519165f32aebcff9bdca957c1",
+      "pngSha": "fbc384f295c5b966fdbef1f4c8086c707260e799eee3ee9faa53e79f32ed4b43"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259842977220,
+      "bag_ns": 1259842977220,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "8a0eac774c759636c53d50d2bd1ddf1ccd536a05110697fd9ed72192ac613ab1",
+      "index": 445,
+      "offset": 1712588435,
+      "size": 975735,
+      "chunkSha": "25c85ca3e805f05bf650810c96b3482c1c99fee6a9c95ff719b72c8bc9a7c0eb",
+      "gt_lidar": [
+        60.452885,
+        14.004353,
+        -0.18558,
+        0.001835,
+        0.016488,
+        0.998872,
+        0.044486
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.759590175243,
+        2.379095067592,
+        -0.311883352958
+      ],
+      "file": "445.png",
+      "rgbSha": "3ede61254d3fcff1b3ac14eb22abb114f0903b0cf13eb3076ad507af78dde6d6",
+      "pngSha": "b6a8dd77236114bd71d17bf74bc2cc66a8dd1d1c68e093249594f1e084dbcfe8"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259892973370,
+      "bag_ns": 1259892973370,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "729a0898dd5774836731dd662b6f0f17d937e90e44f2035dee7c18b0c36e9ce6",
+      "index": 446,
+      "offset": 1716436921,
+      "size": 975735,
+      "chunkSha": "e2925224104170520caa9060ffb220835ce1e361cda1bafd1dfc2f3a7641e760",
+      "gt_lidar": [
+        60.269684,
+        14.004934,
+        -0.186452,
+        0.002651,
+        0.015814,
+        0.999193,
+        0.036828
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.828981985089,
+        2.545818984672,
+        -0.327235378651
+      ],
+      "file": "446.png",
+      "rgbSha": "55c5f8e3fafae1b7cf1299bfab4002c744377a5ca56d1bfa03d6b44df205d13f",
+      "pngSha": "4fd3f1df89f724a29ecbafd2a00d5145b5a0509f7b8cb2d904d428e91a9d753d"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259942964750,
+      "bag_ns": 1259942964750,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "cef328ce6eff376f66eb3ff3e86c76ceb3a3b63d86206233e5b87dc838ec98cd",
+      "index": 447,
+      "offset": 1720285407,
+      "size": 975735,
+      "chunkSha": "2297c625b26a91d2aee07f3069b05f4751cdbcd107542f0c0f69ffc4ccd81e4a",
+      "gt_lidar": [
+        60.082382,
+        14.001253,
+        -0.187726,
+        0.003046,
+        0.015438,
+        0.999438,
+        0.029616
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.904014779444,
+        2.714267612302,
+        -0.341678627874
+      ],
+      "file": "447.png",
+      "rgbSha": "9f98e35cf1c8ee0a98a85c70572c0f52c244cc49efe9b73ed830513448a17584",
+      "pngSha": "9e033670adf2d78387ffea2380a37afc876bae52ee8434e757ce29b35bbbf8a5"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1259992961470,
+      "bag_ns": 1259992961470,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "46cccc00f0c66e8aad11f7b7ee2854d9a703ffcf43c446273a83cc56dcebdd6e",
+      "index": 448,
+      "offset": 1724133893,
+      "size": 975735,
+      "chunkSha": "303dcb312979b32d78858ab81e3e58db32e8300cd4acb9c7f13c264abf050bb3",
+      "gt_lidar": [
+        59.892941,
+        13.997374,
+        -0.188662,
+        0.003396,
+        0.015066,
+        0.999619,
+        0.022865
+      ],
+      "relative_camera_x_z_yaw": [
+        -0.980018705113,
+        2.884794977715,
+        -0.355195639559
+      ],
+      "file": "448.png",
+      "rgbSha": "f47c0d9de1bed3e94e7e2a10c6a374dbc03036cf36e09d3ffa3c53dd119b9649",
+      "pngSha": "13e4e7438b04f6bd1c740d4fb84678bf5b009159e8de25108214a50b2a71cea3"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1260042967670,
+      "bag_ns": 1260042967670,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "c5a9a4cfb23016cf39d159349da90b8b5f8c500077b53fffb707fd58e23b5301",
+      "index": 449,
+      "offset": 1727982379,
+      "size": 975735,
+      "chunkSha": "3cd3f70d21f328a16a29a28355f30c0868dac5b442d2ab03bb0d4b3c1093b35e",
+      "gt_lidar": [
+        59.70134,
+        13.993294,
+        -0.190301,
+        0.003467,
+        0.014621,
+        0.999749,
+        0.016599
+      ],
+      "relative_camera_x_z_yaw": [
+        -1.056771710873,
+        3.057193443906,
+        -0.367733289884
+      ],
+      "file": "449.png",
+      "rgbSha": "d6a564a902c78751e64bd0cf33ab8e08c3611b885c819e8784ef847ca39ccda9",
+      "pngSha": "194ade94cb9ae7096aafc07a52da6d161fe477c6bcce39b4796c5ac0ffe127c4"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1260092971490,
+      "bag_ns": 1260092971490,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "1b36ece6bf36046aaff876d0fdc1bcecbf5801b41e92c5874222262841ef48fb",
+      "index": 450,
+      "offset": 1731830865,
+      "size": 975735,
+      "chunkSha": "a044df680c433ab8d21ab1fdf691ecaa70630ad112fd31694e5e4d04c01f385d",
+      "gt_lidar": [
+        59.509388,
+        13.986719,
+        -0.190954,
+        0.003186,
+        0.014566,
+        0.999829,
+        0.010961
+      ],
+      "relative_camera_x_z_yaw": [
+        -1.13628765651,
+        3.228645411866,
+        -0.379001155375
+      ],
+      "file": "450.png",
+      "rgbSha": "acbec8142a6cee0ed8ebcf0d1e489c469b66159d870711434ddbe769aacc34a7",
+      "pngSha": "2b9042fd26f8f1f5a7f7630f610c2eef7fe66c316bc77bc6f68a3056b3dac0c3"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1260142972790,
+      "bag_ns": 1260142972790,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "b5ac9efbba73eb224b9881df34a5d3038a13e4f2665d7d44aee0a37c60897cb3",
+      "index": 451,
+      "offset": 1735679351,
+      "size": 975735,
+      "chunkSha": "b41eba7e169c29f0f77fc53d15994400d077b6be6a40af3efcd5f8b1ca93564a",
+      "gt_lidar": [
+        59.313698,
+        13.981414,
+        -0.18834,
+        0.003651,
+        0.014377,
+        0.999873,
+        0.005844
+      ],
+      "relative_camera_x_z_yaw": [
+        -1.21636917618,
+        3.405248981634,
+        -0.389249252021
+      ],
+      "file": "451.png",
+      "rgbSha": "b127821d749f39d4222207135f1e404d51153f40d9ffd885f39e1c490787c276",
+      "pngSha": "85227e22223b31b798f7df8e4d147c378331d55e1fc13243612c3e270f1f3fcc"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1260192981350,
+      "bag_ns": 1260192981350,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "64605d248eccf28d74d14a8f7347d1e8f80a0d70f8f8e9a3a40f1b3756fe0750",
+      "index": 452,
+      "offset": 1739527837,
+      "size": 975735,
+      "chunkSha": "83fc6222f07f550504619ac292beb5bbd701381763a9d2fa9be4f8f920aa4c24",
+      "gt_lidar": [
+        59.113365,
+        13.975282,
+        -0.190968,
+        0.003567,
+        0.014181,
+        0.999892,
+        0.001184
+      ],
+      "relative_camera_x_z_yaw": [
+        -1.298561560959,
+        3.585446155781,
+        -0.398567003865
+      ],
+      "file": "452.png",
+      "rgbSha": "d6e3d60bf96b5f1e54222d7d8d591cbde986cf0159cee808e5d67f634ac1213c",
+      "pngSha": "1e4d393ec6a82c4eee386d1b2a458d5359daf3d7e3746001e5f4066145db1e18"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1260242984810,
+      "bag_ns": 1260242984810,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "55039ecd32aded2ba54ef582ae3c4fd22c4a27fb2be497d4545ee2bddb378120",
+      "index": 453,
+      "offset": 1743376323,
+      "size": 975735,
+      "chunkSha": "9276f865d4d00798f1af555eff896accb8a1438603eb7ce5f8f999f74cae75ac",
+      "gt_lidar": [
+        58.912708,
+        13.968967,
+        -0.190693,
+        -0.003756,
+        -0.014083,
+        -0.999889,
+        0.003051
+      ],
+      "relative_camera_x_z_yaw": [
+        -1.381396563206,
+        3.766340653321,
+        -0.407042333243
+      ],
+      "file": "453.png",
+      "rgbSha": "4d80da502be2911889e0ba9c0c42f0f631bf48bc8e1e76da93a1175c7543c048",
+      "pngSha": "b013cbeb800d206e0c9b31f30ad3f79f893620b2bd3ad5b3a8d4dff9ed15ce85"
+    },
+    {
+      "seq": 0,
+      "stamp_ns": 1260292989440,
+      "bag_ns": 1260292989440,
+      "frame": "camera_left/optical_frame",
+      "width": 1388,
+      "height": 700,
+      "encoding": "bayer_rggb8",
+      "sha256": "5e098152f972f420a91c41c50ffc8ee94cde7015abdda7e24e172002c7ecd610",
+      "index": 454,
+      "offset": 1747224809,
+      "size": 975735,
+      "chunkSha": "263f0be546a36879fb31072a93812003c9586653a2e70d218204d7709a8840af",
+      "gt_lidar": [
+        58.709435,
+        13.96012,
+        -0.189913,
+        -0.004034,
+        -0.013728,
+        -0.999873,
+        0.006978
+      ],
+      "relative_camera_x_z_yaw": [
+        -1.467323243091,
+        3.949070020878,
+        -0.414906373139
+      ],
+      "file": "454.png",
+      "rgbSha": "e77c27eb6cdbf023753dc1789559662a36b0241e3dbe1034f88e28670ee54b7d",
+      "pngSha": "f9191295bf578ca2589feb0881e49548eead8b7c3697ecb0249c7e529d8c0ba6"
+    }
+  ]
+}

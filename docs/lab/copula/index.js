@@ -18,6 +18,10 @@ function camera(task){
 }
 
 export async function load({mj,zh=false,signal,options={}}){
+  if(options.revision==='richard'||options.revision==='richard-base'){
+    const richard=await import('./richard/index.js');
+    return richard.load({mj,zh,signal,options});
+  }
   if(options.task==='shuffle'){
     const solver=await import('../solve/index.js');
     return solver.load({mj,zh,signal,options});

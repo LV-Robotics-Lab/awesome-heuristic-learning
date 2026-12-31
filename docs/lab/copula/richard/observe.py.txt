@@ -1,0 +1,161 @@
+"""Read selected source events without altering either pinned Python program."""
+import json
+import sys
+from types import CodeType
+
+import numpy as np
+
+mon=sys.monitoring
+tool=mon.PROFILER_ID
+mon.use_tool_id(tool,"PiPER recovery")
+events=mon.events
+classes={}
+objects={}
+active=False
+trace=[]
+calls=[]
+codes=set()
+release=False
+
+
+def capture(line, values):
+    trace.append((line, values, tuple(calls), agent.phase, int(agent.i), int(agent.n)))
+    calls.clear()
+
+
+def begin(code, offset):
+    if not active or code.co_name=="step":
+        return
+    names=[]
+    frame=sys._getframe(1)
+    while frame and frame.f_code in codes:
+        fn=frame.f_code
+        if fn.co_name=="step":
+            break
+        label=fn.co_name
+        if label=="<lambda>":
+            label="pick" if fn.co_firstlineno in (104,118) else "drop"
+        if label!="<genexpr>":
+            names.append(label)
+        frame=frame.f_back
+    if names:
+        calls.append(" › ".join(reversed(names)))
+
+
+def on_line(code, line):
+    if not active:
+        return
+    # LINE is delivered before this statement, so report the preceding
+    # assignment only if control actually reached its following instruction.
+    r=release
+    if code.co_name=="step":
+        if line==(145 if r else 124) and agent.task=="j" and agent.phase in ("approach","lower","grasp"):
+            obs=sys._getframe(1).f_locals["p"]
+            capture(line, float(np.linalg.norm(obs[agent.i]-agent.src)))
+        elif line==(149 if r else 128):
+            capture(line-3, [int(q[1]) for q in (agent.Q if r else agent.queue)])
+        elif line==(163 if r else 142):
+            loc=sys._getframe(1).f_locals
+            capture(line-1, [int(loc["n"]),float(loc["r"])])
+        elif line==(164 if r else 143):
+            row=agent.q[0 if isinstance(agent.arm,slice) else agent.arm]
+            capture(line-1,[float(row[0]),float(row[1]),float(row[5])])
+        elif line==(167 if r else 146) and agent.phase=="done":
+            capture(line-1,agent.phase)
+        elif line==(170 if r else 149):
+            u=sys._getframe(1).f_locals["u"]
+            capture(line-1,[float(u[0,0]),float(u[1,0])])
+    elif code.co_name=="plan":
+        if line==(66 if r else 70):
+            capture(line-2,sys._getframe(1).f_locals["todo"])
+        elif line==(70 if r else 74):
+            index=int(sys._getframe(1).f_locals["i"])
+            capture(line-(2 if agent.task=="j" else 1),index)
+        elif line==(75 if r else 79):
+            capture(line-1,[agent.arm,*agent.src.tolist()])
+        elif r and line==90:
+            loc=sys._getframe(1).f_locals
+            capture(88,bool(loc["flip"]))
+            capture(line,float(loc["y"]))
+        elif r and line==102:
+            loc=sys._getframe(1).f_locals
+            capture(line,[bool(loc[k]) for k in ("edge","near","jam")])
+        elif line==(118 if r else 104) and agent.task=="j":
+            loc=sys._getframe(1).f_locals
+            capture(line-3,[float(loc[k]) for k in ("x","y","a")])
+        elif line==(55 if r else 59) and agent.task=="r":
+            loc=sys._getframe(1).f_locals
+            capture(line-1,[float(loc[k]) for k in ("x","y","z")])
+    elif code.co_name=="finish" and r and agent.task=="j":
+        if line==127:
+            capture(line,bool(sys._getframe(1).f_locals["flip"]))
+        elif line==135:
+            capture(line,float(sys._getframe(1).f_locals["y"]))
+
+
+def returned(code, offset, result):
+    if not active:
+        return
+    fn=code.co_name
+    if fn=="step":
+        capture(171 if release else 150, [float(result[k]) for k in (0,6,7,13)])
+    elif fn=="go":
+        caller=sys._getframe(1).f_back
+        phase,n,q,width=(agent.Q if release else agent.queue)[-1]
+        capture(caller.f_lineno,[phase,int(n),float(width)])
+    elif fn=="blocked":
+        caller=sys._getframe(1).f_back
+        if caller.f_code.co_name=="finish":
+            capture(caller.f_lineno,bool(result))
+    elif fn=="ik":
+        capture(22,[float(result[j]) for j in (0,1,4,5)])
+
+
+def watch(co):
+    for c in co.co_consts:
+        if isinstance(c, CodeType):
+            if c.co_name not in ("Policy","<genexpr>","__init__"):
+                codes.add(c)
+                mask=events.PY_START | events.PY_RETURN
+                if c.co_name in ("plan","step","finish"):
+                    mask|=events.LINE
+                mon.set_local_events(tool,c,mask)
+            watch(c)
+
+
+for name,fn in (("LINE",on_line),("PY_START",begin),("PY_RETURN",returned)):
+    mon.register_callback(tool,getattr(events,name),fn)
+
+
+def install(version,text):
+    scope={"__name__":version}
+    code=compile(text,version+".py","exec")
+    exec(code,scope)
+    classes[version]=scope["Policy"]
+    watch(code)
+
+
+def reset(slot,version,settings):
+    name,bases,goals=json.loads(settings)
+    policy=classes[version](name,bases,goals)
+    n=len(goals)
+    qe=16+7*n+int(name=="rubiks_turn")
+    ve=qe+16+6*n+int(name=="rubiks_turn")
+    objects[slot]=(version=="richard",policy,qe,ve,ve+3*n)
+    return json.dumps(policy.home.tolist())
+
+
+def tick(slot,view):
+    global agent,release,active
+    release,agent,qe,ve,pe=objects[slot]
+    obs=np.frombuffer(view.to_py(),dtype="f8")
+    obs.flags.writeable=False
+    calls.clear()
+    trace.clear()
+    active=slot==0
+    try:
+        result=agent.step(obs[:qe],obs[qe:ve],obs[ve:pe].reshape(-1,3),obs[pe:].reshape(-1,9))
+    finally:
+        active=False
+    return json.dumps((trace,agent.phase,int(agent.i),int(agent.n),result.tolist()),
+                      separators=(",",":"),allow_nan=False)

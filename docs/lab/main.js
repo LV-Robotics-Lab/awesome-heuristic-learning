@@ -30,7 +30,7 @@ import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js'
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=step6';
-import {attachChecks} from './checks.js?v=letters1';
+import {attachChecks} from './checks.js?v=vo1';
 import {g1Family} from './g1flip/controls.js?v=step6';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -38,7 +38,7 @@ import {settings as piperOptions,controls as piperControls} from './jepalive/con
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
 import {tables,visibleTables,tableParams} from './tables.js?v=step6';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
-import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=solve1';
+import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=push2';
 import {sceneMenu} from './envpool/controls.js?v=traffic1';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
@@ -227,6 +227,7 @@ const icons={
   classic:'M2 19 9 7l4 7 3-5 6 10ZM16 9V2m0 0h5l-2 2 2 2h-5',
   loopback:'M12 2C9 5 8 8 8 14h8c0-6-1-9-4-12ZM8 9l-4 4v5l4-3m8-6 4 4v5l-4-3m-6 2 2 5 2-5M12 8v1',
   'sketch-4kb':'M4 16 16.5 3.5a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M12 21h9',
+  swiftvo:'M3 7h12v11H3ZM15 10l6-4v13l-6-4ZM7 12h4m-2-2v4',
   flow:'M3 6q2-4 6 0t6 0 6 0M3 12q2-4 6 0t6 0 6 0M3 18q2-4 6 0t6 0 6 0',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
   ant:'M8 10h8v4H8ZM8 10 5 5 2 8m14 2 3-5 3 3M8 14l-3 5-3-3m14-2 3 5 3-3',
@@ -343,6 +344,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='ftlc')for(const key of ['ftlc','ftIndex','ftTurn','ftPivot'])url.searchParams.delete(key);
     if(active==='mnist')url.searchParams.delete('model');
     if(active==='ink396')for(const p of ['digit','draw','ink'])url.searchParams.delete(p);
+    if(active==='swiftvo')url.searchParams.delete('voFrame');
     if(active==='flow')for(const k of ['compare','fluid','inlet','jet','jetRef'])url.searchParams.delete(k);
     if(active==='imagenet')for(const key of ['photo','gallery'])url.searchParams.delete(key);
     if(active==='pixel')for(const key of ['pushSeed','pushPolicy'])url.searchParams.delete(key);
@@ -368,7 +370,7 @@ function choose(id,scroll=false,restore=null){
   const ctrl=new AbortController(), signal=ctrl.signal;
   markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
-  if(['sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','word-switch','g1-snowboard'].includes(id)){
+  if(['swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','word-switch','g1-snowboard'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -849,7 +851,7 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=pulse');
-      worker=new Worker(new URL('./worker.js?v=step6',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=push2',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

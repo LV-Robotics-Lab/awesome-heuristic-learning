@@ -1,0 +1,31 @@
+.piper-pair .rich-policy{
+  position:absolute;top:14px;right:14px;max-width:52%;padding:6px;
+  background:#1b201ff2;color:#ffdfcc;border-radius:7px;border:1px solid #505955;
+  font:500 12px var(--sans,system-ui);text-overflow:ellipsis;cursor:pointer;
+}
+.piper-pair .rich-policy:focus-visible{outline:2px solid #ff7b50}
+.piper-pair .table-status{max-width:calc(48% - 38px)}
+.piper-pair .rich-examples{margin-top:10px}
+.piper-pair .rich-examples button:hover{background:#3b4641}
+.piper-pair .compact{padding-inline:8px;line-height:1.54}
+.piper-pair .rich-line{display:block;padding-left:4ch;position:relative;min-height:1.54em}
+.piper-pair .rich-line:before{
+  content:attr(data-line);position:absolute;left:0;width:3ch;text-align:right;color:#929893;
+  font-variant-numeric:tabular-nums;user-select:none
+}
+.piper-pair .rich-line.rich-current{background:#56332395}
+.piper-pair .rich-line.rich-current:before{color:#ff996f}
+@container stage (max-width:580px){
+  .tabletop.piper-pair .stage-head .table-task{grid-column:1}
+  .tabletop.piper-pair .stage-head .table-force{grid-column:2}
+  .tabletop.piper-pair .stage-head .table-layout{grid-column:3}
+}
+@container stage (max-width:450px){
+  .piper-pair .rich-policy{top:9px;right:9px;font-size:11px}
+  .piper-pair .table-status{max-width:calc(48% - 24px)}
+}
+@container stage (max-width:345px){
+  .piper-pair .rich-policy{font-size:10.5px;padding:5px 2px}
+  .piper-pair .table-status{font-size:10.5px;padding:6px}
+  .piper-pair .table-actions button{padding:6px 5px;font-size:10.5px}
+}

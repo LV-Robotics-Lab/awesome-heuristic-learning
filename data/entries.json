@@ -148,6 +148,38 @@
     }
   },
   {
+    "id": "walnuts",
+    "category": "control",
+    "name": [
+      "Two walnuts in one Wuji hand",
+      "舞肌灵巧手盘双核桃"
+    ],
+    "author": "起风了 · meowsu24",
+    "year": 2026,
+    "summary": [
+      "One initial hand pose and 81 packed codes produce 729 sets of targets for 20 joints with the wrist fixed.",
+      "固定手腕，程序从手指初始角度和 81 个压缩编码生成 729 组指令，每组控制 20 个关节。"
+    ],
+    "links": {
+      "X": "https://x.com/meowsu24/status/2138305959101604222",
+      "Source image": "https://x.com/meowsu24/status/2138307682180399190",
+      "Command check": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/walnuts"
+    },
+    "detail": [
+      "The author reports ten exchanges in 14.58 seconds in MuJoCo. The nine-line program smooths each pose over nine steps. We checked the commands from a transcription against a scalar implementation. Reproducing the exchanges requires the original scene, starting pose and contact parameters.",
+      "作者报告 MuJoCo 中 14.58 秒交换 10 次。九行程序将每个姿势平滑为九拍。我们从代码图转录程序，并用独立标量实现核对了控制指令。复现交换结果还需要原场景、初始姿势和接触参数。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/meowsu24/status/2138305959101604222",
+      "why": [
+        "The author credits Weng’s pen experiment. The published program shows how the hand moves. The search that produced the pose codes remains undocumented.",
+        "作者说明灵感来自翁家翌的转笔实验。原帖展示了如何控制手指，尚未说明这组编码是怎样找到的。"
+      ]
+    },
+    "size": "453 B"
+  },
+  {
     "id": "g1-dishes",
     "category": "control",
     "name": [
@@ -2363,6 +2395,40 @@
     "topic": "solved-jepa"
   },
   {
+    "id": "richard",
+    "category": "control",
+    "name": [
+      "JEPA 4+1 · Pulling J back into reach",
+      "JEPA 4+1 · 把 J 拨回来"
+    ],
+    "author": "Richardafcs",
+    "year": 2026,
+    "summary": [
+      "When the letter J slides beyond a vertical grasp, the PiPER gripper tilts, sweeps it closer and measures its pose again.",
+      "当字母 J 滑出垂直抓取范围，PiPER 夹爪倾斜绕到外侧，把它拨回，再测位姿。"
+    ],
+    "links": {
+      "Code": "https://github.com/Richardafcs/control-challenges/blob/5365eab770d759e6e35c48e5cf7aaedc21372c2b/jepa-4plus1/sim/policy.py",
+      "Report": "https://github.com/Richardafcs/control-challenges/tree/5365eab770d759e6e35c48e5cf7aaedc21372c2b/jepa-4plus1",
+      "Baseline": "https://github.com/Richardafcs/control-challenges/blob/5365eab770d759e6e35c48e5cf7aaedc21372c2b/jepa-4plus1/baseline/copula.py",
+      "Trials": "https://github.com/Richardafcs/control-challenges/blob/5365eab770d759e6e35c48e5cf7aaedc21372c2b/jepa-4plus1/results/trials.jsonl"
+    },
+    "detail": [
+      "The policy reads joint and object state. In the author’s 1,000 paired double-push tests, Copula Lab passed 524 and the revision passed all 1,000. Reversing the Y force changed those counts to 847 and 995. Try seed 207118928615574724 to see the one reversed case that only the original solved.",
+      "策略读取关节状态与物体位姿。作者以同一批 1,000 个开局测试双倍推力，Copula Lab 原版通过 524 局，新版通过 1,000 局。反转 Y 方向推力后，分别通过 847 局和 995 局。种子 207118928615574724 是反 Y 测试中唯一原版通过而新版失败的开局。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/Richardafcs/control-challenges/tree/5365eab770d759e6e35c48e5cf7aaedc21372c2b/jepa-4plus1",
+      "why": [
+        "Codex helped adapt Copula Lab’s policy after development pushes exposed failed grasps. The author froze the revised code before drawing test starts.",
+        "开发时增强推力暴露出反复抓空的问题。作者借助 Codex 扩展 Copula Lab 的程序，并在抽取测试开局前冻结策略。"
+      ]
+    },
+    "size": "4,897 B",
+    "topic": "solved-jepa"
+  },
+  {
     "id": "jepa999",
     "category": "control",
     "name": [
@@ -3909,7 +3975,9 @@
       "Protocol": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/workflow.md",
       "Inputs": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/XPolicyLab/policy/RUHL/deploy.py",
       "Router": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/XPolicyLab/policy/RUHL/router.py#L16-L52",
-      "Rules": "https://robodojo-benchmark.com/leaderboard/agent-rule"
+      "Rules": "https://robodojo-benchmark.com/leaderboard/agent-rule",
+      "X": "https://x.com/xingwuzhang1/status/2138481905595236649",
+      "Follow-up": "https://x.com/xingwuzhang1/status/2138482502625042933"
     },
     "detail": [
       "An instruction selects a Python routine. It uses head and wrist images, camera calibration and robot state. Across 1,700 seed-0 simulation episodes, the reported score averages memory, precision, long-horizon and generalization. The author used failure cases to revise task-specific code. These are project results. RoboDojo’s agent rules restrict task-specific scripts and benchmark feedback during development.",
@@ -3921,6 +3989,35 @@
       "why": [
         "The workflow includes an observation check, failure analysis and policy revision before evaluation.",
         "流程包含观测检查、失败分析和评测前的策略修订。"
+      ]
+    }
+  },
+  {
+    "id": "openarm-skill",
+    "category": "control",
+    "name": [
+      "OpenArm · Switching hands",
+      "OpenArm · 从左臂换到右臂"
+    ],
+    "author": "Xin Li",
+    "year": 2026,
+    "summary": [
+      "A coding agent refined a pick-and-place routine on a real left arm. The right arm completed the task on its first try without another edit.",
+      "编程智能体在真机左臂上改进拾放程序，右臂不用修改，首次尝试就完成了任务。"
+    ],
+    "links": {
+      "X": "https://x.com/XinLi1997/status/2138493775223894039"
+    },
+    "detail": [
+      "Li reports that three revisions cut planning latency from 18 to 3 seconds. That measures the wait for a plan. The clip runs at 2.5× speed. A two-arm handoff still failed. The post gives no repeated-trial success rate and describes the code release as future work.",
+      "据作者报告，三轮修改让等待规划结果的时间从 18 秒降到 3 秒。这个数字不包含手臂执行时间，视频加速至 2.5 倍。双臂交接仍然失败。原帖没有提供重复测试的成功率，代码计划后续公开。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://x.com/XinLi1997/status/2138493775223894039",
+      "why": [
+        "The author describes an independent loop of code revisions and physical trials. The post cites Weng’s work after the experiment.",
+        "作者独立进行了代码修改和真机测试，发帖时引用了翁家翌的工作。"
       ]
     }
   },

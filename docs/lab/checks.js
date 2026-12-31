@@ -307,6 +307,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The planner reads all 54 stickers and the simulated pose. Six unpowered hinges turn by contact. The corners change places in software. The 5,081 B benchmark and real hardware are outside this test.',
       '程序读取 54 个色块和仿真位姿。接触力带动六个无动力铰链，角块的位置用离散置换更新。这些结果独立于 5,081 字节评测，未测试实机。'),
     'solve/README.md','solve/results.csv');
+  if(id==='jepa-copula'&&['richard','richard-base'].includes(revision))return row('Richardafcs · Copula Lab · PiPER',
+    t('Chrome matched native MuJoCo and the published verdict and time on 27 runs. The new policy solved development start 20007 in 26.760 s. With Y reversed on test 207118928615574724 it timed out at 38.800 s. The original passed in 24.442 s.',
+      'Chrome 抽测 27 局，判定和用时均与原生 MuJoCo 及作者记录一致。新版在开发例 20007 用时 26.760 秒通过，在反向测试 207118928615574724 中 38.800 秒超时，原版则在 24.442 秒通过。'),
+    t('For identical observations all 340,196 control vectors agreed within 1.57 × 10⁻¹³ per component. In separate simulations the final recovery sequence on the timeout differs. The author published 14,000 test rows.',
+      '同输入复算 340,196 组指令，单个分量的最大绝对误差为 1.57 × 10⁻¹³。独立仿真中，反例末段的补救动作有出入。14,000 行完整测试数据由作者公布。'),
+    'copula/richard/README.md','copula/richard/results.json');
   if(id==='jepa-copula'&&force)return row('Copula Lab · xbsheng',
     t('Chrome matched all 400 published verdicts. At 1× force both directions passed 100/100. On 100 other starts at 2×, the original direction passed 54 and reversing Y passed 87.',
       'Chrome 的 400 次判定与公开记录一致。原推力下两个方向都通过 100/100 次。在另一组 100 个开局中，推力加倍后原方向通过 54 次，反转 Y 后通过 87 次。'),
@@ -337,6 +343,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('On the fixed 90-photo sample, browser Top‑1 was 57/90 (63.3%) and Top‑5 72/90 (80%); all 90 first choices and 85 ordered top fives matched 6.3. Nine classes only, not a randomized benchmark. The curated tour is not part of the reported accuracy.',
       '固定 90 张照片中，浏览器 Top‑1 57/90（63.3%）、Top‑5 72/90（80%）；与 6.3 原记录首选 90 张一致、前五顺序 85 张一致。仅九类，非随机评测。默认精选演示不用于报告准确率。'),
     'imagenet/README.md','imagenet/browser.csv',t('Browser ranks','浏览器排名'));
+  if(id==='swiftvo')return row(t('SwiftVO · VBR Campus 1','SwiftVO · VBR 校园路线 1'),
+    t('On 25 consecutive left-camera frames, native Python and Chrome agreed on 16,801 trace stops across both modes. The largest absolute difference in any returned pose entry was 5.56 × 10⁻¹⁷ or less.',
+      '输入连续 25 帧左相机图像。本机 Python 与 Chrome 的两种执行模式共核对 16,801 个停点，行号与调用一致。返回的位姿矩阵元素最大绝对差不超过 5.56 × 10⁻¹⁷。'),
+    t('This short run starts at frame 430 after demosaicing and resizing. Camera reference poses use meters. SwiftVO retains its own scale. This comparison does not measure full-route accuracy.',
+      '本段从第 430 帧起步，输入经过拜耳解码和缩放。参考轨迹使用米制单位，SwiftVO 保留自身尺度。此对照不评价整条路线的精度。'),
+    'swiftvo/README.md','swiftvo/checks.json',t('Trace comparison','执行对照'));
   if(id==='flow'&&fluid==='film')return row(t('Falling film · Algorithm 8','液膜消波 · 论文算法 8'),
     t('We ran the same four seeds for 400 actions each. Average score was −0.382 with the 11-step delay, −2.329 without the delay and −2.239 with jets off. A score of zero means a flat film at the target thickness throughout.',
       '三组各用相同的四个种子，每次跑满 400 步。延迟 11 步平均得 −0.382，立即响应得 −2.329，关闭喷口得 −2.239。全程厚度都保持为 1 时得 0 分。'),
