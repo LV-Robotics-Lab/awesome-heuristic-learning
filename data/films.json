@@ -969,6 +969,22 @@
       ],
       "kind": "x",
       "source": "https://x.com/UnitreeRobotics/status/2137506962111955271"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Ido Zuk · Speed limit of 8 rad/s",
+        "Ido Zuk · 每秒 8 弧度的限速"
+      ],
+      "source": "https://x.com/ido_zuk/status/2138329590389194908"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Ido Zuk · Moving the pen’s balance point",
+        "Ido Zuk · 改变笔的重心"
+      ],
+      "source": "https://x.com/ido_zuk/status/2138329594948391065"
     }
   ],
   "wuji": [
@@ -1653,6 +1669,14 @@
       "kind": "video",
       "url": "https://yuankjing.github.io/Drill-project-page/static/videos/sim/lb-kitchen6_mug_microwave.mp4",
       "source": "https://yuankjing.github.io/Drill-project-page/#sim-demos"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Hardware and benchmark overview",
+        "真机任务与仿真基准概览"
+      ],
+      "source": "https://x.com/benjamin050227/status/2138271023355351290"
     }
   ],
   "agendex": [
@@ -2756,6 +2780,154 @@
         "仿真中的十个单板动作"
       ],
       "source": "https://x.com/kfortuan/status/2138171275092590655"
+    }
+  ],
+  "leng-cube": [
+    {
+      "kind": "x",
+      "label": [
+        "Physical hand and cube",
+        "真机灵巧手转方块"
+      ],
+      "source": "https://x.com/lengtx20/status/2138098344660754743"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "PPO and code in simulation",
+        "仿真复测 PPO 与代码"
+      ],
+      "source": "https://x.com/lengtx20/status/2138379234406216020"
+    }
+  ],
+  "pen-smoothing": [
+    {
+      "kind": "x",
+      "label": [
+        "Matched drops under a 1 N·m limit",
+        "限力 1 N·m 下的成对落笔"
+      ],
+      "source": "https://x.com/Thee_BlackMamba/status/2138395095795671513"
+    }
+  ],
+  "envpool": [
+    {
+      "kind": "x",
+      "label": [
+        "Di Zhang’s separate 15-task experiment",
+        "Di Zhang 独立开展的 15 项实验"
+      ],
+      "source": "https://x.com/di_zhang_fdu/status/2138490116045988006"
+    }
+  ],
+  "booster-chairs": [
+    {
+      "kind": "x",
+      "label": [
+        "T2 in a simulated conference room",
+        "T2 在仿真会议室收椅子"
+      ],
+      "source": "https://x.com/boosterobotics/status/2138143376545636701"
+    }
+  ],
+  "g1-dishes": [
+    {
+      "kind": "x",
+      "label": [
+        "Plate handling in MuJoCo",
+        "MuJoCo 双手处理盘子"
+      ],
+      "source": "https://x.com/frankzydou/status/2138355072912527860"
+    }
+  ],
+  "swiftvo": [
+    {
+      "label": [
+        "Four VBR routes · estimate and reference",
+        "四条 VBR 路线 · 估计与参考轨迹"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/sqc-cyh/SwiftVO/5c15144a8e77acf1606915e589de7fa237634305/media/VBR_Heuristic_CPU_4up.mp4",
+      "source": "https://github.com/sqc-cyh/SwiftVO/blob/5c15144a8e77acf1606915e589de7fa237634305/media/VBR_Heuristic_CPU_4up.mp4"
+    }
+  ],
+  "code-nvs": [
+    {
+      "kind": "x",
+      "label": [
+        "Moving the target camera",
+        "移动目标相机"
+      ],
+      "source": "https://x.com/huachengao666/status/2137919807182049653"
+    }
+  ],
+  "sketch-4kb": [
+    {
+      "kind": "x",
+      "label": [
+        "Completing three kinds of sketches",
+        "三类简笔画补全"
+      ],
+      "source": "https://x.com/rshia_afz/status/2138319202364629221"
+    }
+  ],
+  "emnist": [
+    {
+      "kind": "x",
+      "label": [
+        "Handwritten letters · author demonstration",
+        "手写字母识别 · 作者演示"
+      ],
+      "source": "https://x.com/Qsing0/status/2138372049890685343"
+    }
+  ],
+  "joshi-cifar": [
+    {
+      "kind": "x",
+      "label": [
+        "The author’s multi-view demonstration",
+        "多视角演示"
+      ],
+      "source": "https://x.com/PrateekVJoshi/status/2138351664855744756"
+    }
+  ],
+  "leo-tactile": [
+    {
+      "kind": "x",
+      "label": [
+        "RGB and touch · reported trials",
+        "视觉与触觉 · 作者演示"
+      ],
+      "source": "https://x.com/jsadklwer/status/2138254338778956235"
+    }
+  ],
+  "jerry-cube": [
+    {
+      "kind": "video",
+      "label": [
+        "Three turns in one take",
+        "连续三次转动"
+      ],
+      "source": "https://hzyjerry.github.io/writing/robotics-at-home/",
+      "url": "https://hzyjerry.github.io/writing/films/three.mp4"
+    },
+    {
+      "kind": "video",
+      "label": [
+        "Recovery on the desk",
+        "桌面恢复"
+      ],
+      "source": "https://hzyjerry.github.io/writing/robotics-at-home/",
+      "url": "https://hzyjerry.github.io/writing/films/recovery.mp4"
+    },
+    {
+      "kind": "video",
+      "label": [
+        "Nudge and pick up",
+        "推正后拿起"
+      ],
+      "source": "https://hzyjerry.github.io/writing/robotics-at-home/",
+      "url": "https://hzyjerry.github.io/writing/films/nudge-and-pickup.mp4"
     }
   ]
 }

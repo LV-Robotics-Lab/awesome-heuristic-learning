@@ -6,7 +6,9 @@ window.postLinks = {
     "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271",
     "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609",
     "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382",
-    "Balance test": "https://x.com/ido_zuk/status/2138329586228474204"
+    "Balance test": "https://x.com/ido_zuk/status/2138329586228474204",
+    "Velocity limit": "https://x.com/ido_zuk/status/2138329590389194908",
+    "Off-center mass": "https://x.com/ido_zuk/status/2138329594948391065"
   },
   "ball": {
     "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
@@ -61,7 +63,8 @@ window.postLinks = {
     "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
     "Recoveries": "https://x.com/sharpricha65871/status/2138035944112771482",
     "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574",
-    "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056"
+    "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056",
+    "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440"
   },
   "flow": {
     "X": "https://x.com/pg_dons/status/2056411691026354654",
@@ -71,7 +74,8 @@ window.postLinks = {
     "Code": "https://github.com/xisen-w/hl-imagenet",
     "Correction": "https://x.com/learningPikachu/status/2054189494207693244",
     "Phase 2": "https://x.com/learningPikachu/status/2058748470299619503",
-    "Weng’s quote": "https://x.com/Trinkle23897/status/2054084570329550933"
+    "Weng’s quote": "https://x.com/Trinkle23897/status/2054084570329550933",
+    "Discussion": "https://x.com/learningPikachu/status/2138475625782673562"
   },
   "lambda-star": {
     "Code": "https://github.com/sc2musa/lambda-star",

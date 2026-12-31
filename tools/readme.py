@@ -24,6 +24,12 @@ GROUPS = {
     'discovery': ('Policy benchmarks', '策略评测'),
 }
 LABELS = {
+    'Lookup table':'查找表', 'Near the wrist':'腕部失误', 'PPO retest':'PPO 复测',
+    'Robot model':'机器人模型','Dynamics':'动力学','Author reply':'作者回复',
+    '15-task prompt':'15 项任务提示词', 'Lab thread':'实验室原帖',
+    'Velocity limit':'速度上限','Off-center mass':'重心偏移','Release plan':'发布计划',
+    'Test set':'测试集','Quarter turns':'直角旋转','Upright':'正立版',
+    'Earlier version':'早期版本','Evaluation proposal':'评测提议',
     'Algorithm 8': '算法 8',
     'Algorithm 11': '算法 11',
     'Algorithm 12': '算法 12',

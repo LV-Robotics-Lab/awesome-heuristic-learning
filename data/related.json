@@ -35,6 +35,35 @@
     }
   },
   {
+    "id": "compression-agent",
+    "category": "algorithms",
+    "name": [
+      "Data Compression via Coding Agents",
+      "用编码智能体压缩数据"
+    ],
+    "author": "Yaniv Leviathan",
+    "year": 2026,
+    "summary": [
+      "A coding agent writes a decoder for each file. The size comparison charges for the whole self-extracting program.",
+      "编码智能体为每个文件编写解码器。压缩体积包括完整的自解压程序。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.43157"
+    },
+    "detail": [
+      "Across 49 real files, the reported result beats a per-file choice among 18 compressors on 42 files. Total size falls from 39.0 to 29.7 MB under the paper’s resource limits.",
+      "在论文给定资源限制下，作者报告 49 个真实文件中有 42 个优于逐文件从 18 个压缩器里选择的最佳结果。总体积从 39.0 MB 降到 29.7 MB。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://arxiv.org/abs/2612.43157",
+      "why": [
+        "The method searches for a lossless representation of one file at a time. Reusing a policy across new inputs is a different objective.",
+        "每次搜索针对一个文件的无损表示，并未要求同一程序迁移至其他输入。"
+      ]
+    }
+  },
+  {
     "id": "sakib",
     "category": "recognition",
     "name": [
@@ -220,6 +249,38 @@
     }
   },
   {
+    "id": "code-nvs",
+    "category": "generation",
+    "name": [
+      "Code-NVS · Least View Synthesis Model",
+      "Code-NVS · 新视角合成"
+    ],
+    "author": "Huachen Gao",
+    "year": 2026,
+    "summary": [
+      "Two calibrated photographs and a target camera pose define a new view. Geometry places the pixels and 24 learned trees adjust their colors.",
+      "给定两张已标定的照片和目标相机位姿。程序按几何关系投影像素，再用 24 棵训练得到的树修正颜色。"
+    ],
+    "links": {
+      "Code": "https://github.com/GaoHchen/code-nvs/tree/6551f10f647cb52e9d206516b002e616e70998c4",
+      "Training": "https://github.com/GaoHchen/code-nvs/blob/6551f10f647cb52e9d206516b002e616e70998c4/docs/training.md",
+      "Scores": "https://github.com/GaoHchen/code-nvs/tree/6551f10f647cb52e9d206516b002e616e70998c4#realestate10k",
+      "X": "https://x.com/huachengao666/status/2137919807182049653"
+    },
+    "detail": [
+      "A third photograph supplies the training target for the color corrections. The released measurements give 25.48 dB PSNR across 18,805 target views, versus 29.16 dB for LVSM Decoder-Only. The public benchmark informed development. The separate holdout uses 1,024 distinct source videos.",
+      "训练时用第三张照片监督颜色修正。公开的 18,805 个目标视角逐项汇总后，平均 PSNR 为 25.48 dB，对照 LVSM Decoder-Only 为 29.16 dB。开发中用过这个公开基准。另设的一组留出数据来自 1,024 个不同的源视频。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/huachengao666/status/2137919807182049653",
+      "why": [
+        "The program fits decision trees and linear coefficients at the leaves. Its predictor requires separate parameter files.",
+        "预测器拟合决策树及叶节点线性系数，运行时需要独立参数文件。"
+      ]
+    }
+  },
+  {
     "id": "pico",
     "category": "generation",
     "name": [
@@ -378,6 +439,35 @@
     }
   },
   {
+    "id": "joshi-cifar",
+    "category": "recognition",
+    "name": [
+      "CIFAR-10 in 42,750 bytes",
+      "42,750 字节的 CIFAR-10 分类器"
+    ],
+    "author": "Prateek Joshi",
+    "year": 2026,
+    "summary": [
+      "Joshi reports 90.29% accuracy on 10,000 test images with multiple views and counts the weights in the size.",
+      "作者报告在一万张测试图上采用多视角预测，准确率为 90.29%，体积包含权重。"
+    ],
+    "links": {
+      "X": "https://x.com/PrateekVJoshi/status/2138351664855744756"
+    },
+    "detail": [
+      "The post includes a demonstration. Details of the views, model and fitting procedure are still needed to repeat the result.",
+      "原帖提供演示，复现还需要具体视角、模型与拟合方法。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/PrateekVJoshi/status/2138351664855744756",
+      "why": [
+        "Model size and test accuracy alone do not establish a program search.",
+        "模型体积和测试精度不足以判断是否进行过程序搜索。"
+      ]
+    }
+  },
+  {
     "id": "revo-feedback",
     "category": "control",
     "name": [
@@ -497,6 +587,69 @@
     }
   },
   {
+    "id": "robotaskbench",
+    "category": "discovery",
+    "name": [
+      "RoboTaskBench · Placing a fork",
+      "RoboTaskBench · 摆放餐叉"
+    ],
+    "author": "Dan McInerney",
+    "year": 2026,
+    "summary": [
+      "On a simulated B601 arm, four grasp heights compete across the same 16 layouts. The best setting places the fork correctly on 64 new layouts.",
+      "在模拟 B601 机械臂上，四种抓取高度在同一批 16 个开局中比较。选出的高度在另 64 个开局中均放好了餐叉。"
+    ],
+    "links": {
+      "Report": "https://mcinerney.ai/writings/robotaskbench/",
+      "Code": "https://mcinerney.ai/writings/robotaskbench/assets/fork.py",
+      "Trials": "https://mcinerney.ai/writings/robotaskbench/assets/fork-results.csv",
+      "Bench": "https://github.com/DanMcInerney/robotaskbench/tree/e3a8cc000eea047eff42fdc6afbfdd0268b49f7c"
+    },
+    "detail": [
+      "The 40 mm baseline passed 43 of 64 new layouts. The selected 32 mm grasp passed all 64. This experiment isolates placing a fork, one step in one task of the benchmark.",
+      "40 毫米基线在新开局中通过 43/64，选出的 32 毫米通过 64/64。该实验单独考察整套评测中某一项任务里的摆放餐叉步骤。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://mcinerney.ai/writings/robotaskbench/",
+      "why": [
+        "A small parameter sweep isolates one control decision. The experiment leaves the rest of the program fixed.",
+        "小范围参数扫描只改变一个控制决策，程序其余部分保持固定。"
+      ]
+    }
+  },
+  {
+    "id": "nanoskydive",
+    "category": "control",
+    "name": [
+      "NanoSkyDive · Switching controllers",
+      "NanoSkyDive · 切换控制器"
+    ],
+    "author": "Cardinal AI Lab",
+    "year": 2026,
+    "summary": [
+      "A fast controller keeps acting while a slower planner chooses its replacement. The offline example moves a block to C twice.",
+      "低层控制器继续执行，同时上层规划器决定下次切换。离线示例把物块两次移至 C。"
+    ],
+    "links": {
+      "Code": "https://github.com/InfRec-Cardinal/NanoSkyDive/blob/1171d5a444cd3f4c1735a79dd50c3f8ea55ce894/examples/nanoskydive/heuristics.mjs",
+      "Method": "https://github.com/InfRec-Cardinal/NanoSkyDive/blob/1171d5a444cd3f4c1735a79dd50c3f8ea55ce894/docs/heuristics.md",
+      "X": "https://x.com/LanceZPF1/status/2138323942280765625"
+    },
+    "detail": [
+      "The example uses local functions to simulate planner delay. The framework also supports a model-driven handoff.",
+      "离线示例用本地函数模拟规划延迟。框架另有模型驱动的切换方式。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/LanceZPF1/status/2138323942280765625",
+      "why": [
+        "The example shows runtime selection among controllers. It gives no evidence of offline program search.",
+        "示例展示运行时切换控制器，未提供离线程序搜索证据。"
+      ]
+    }
+  },
+  {
     "id": "emnistletters",
     "category": "recognition",
     "name": [
@@ -518,6 +671,39 @@
       "why": [
         "This is a neural compression comparison on letters. The post counts both networks and weights in 18,956 bytes. It describes no feedback-guided search over programs.",
         "这是用手写字母测试神经网络压缩的对照。作者将两个网络和权重合计为 18,956 字节。原帖未说明有根据评测反馈改写程序的过程。"
+      ]
+    }
+  },
+  {
+    "id": "bytehand",
+    "category": "recognition",
+    "name": [
+      "ByteHand · 2D hand pose",
+      "ByteHand · 二维手部姿态"
+    ],
+    "author": "Daniel Sungho Jung and Kyoung Mu Lee",
+    "year": 2026,
+    "summary": [
+      "A cropped 64 × 64 RGB image goes in. Twenty-one joint positions come out. Two versions fit code and weights into 1,017 and 16,374 bytes.",
+      "输入 64 × 64 的彩色手部裁剪图，输出 21 个关节的二维坐标。两个版本连代码带权重分别占 1,017 和 16,374 字节。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.47693",
+      "Project": "https://bytehand-release.github.io/",
+      "Code": "https://github.com/dqj5182/ByteHand_RELEASE/tree/c40d58aba40600dd9dd798ad2d8f9ebf7ab0134d",
+      "X": "https://x.com/dqj5182/status/2138307874992554269",
+      "Paper thread": "https://x.com/dqj5182/status/2138500376043429964"
+    },
+    "detail": [
+      "On FreiHAND, 33.07% and 55.44% of joints land within one tenth of the crop width. The evaluation constructs crops using annotations, so the scores do not measure finding hands in a full image.",
+      "在 FreiHAND 上，两版有 33.07% 和 55.44% 的关节定位误差不超过裁剪框宽度的十分之一。评测用标注确定裁剪框，定位成绩不包含从整张图寻找手部的过程。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://arxiv.org/abs/2612.47693",
+      "why": [
+        "The authors cite the compact MNIST challenge. The programs contain fitted parameters and the 1 KB method uses gradient optimization.",
+        "作者受到极小 MNIST 挑战启发。程序含拟合参数，1 KB 版本使用梯度优化。"
       ]
     }
   },

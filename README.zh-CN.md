@@ -36,6 +36,7 @@
 - **[Unitree Dex5-S · 灵巧手转笔](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree)** – 根据落笔时的高度和朝向选定起始拍，之后每 960 毫秒循环八个手势。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pen) · [对比握法](https://lv-robotics-lab.github.io/awesome-heuristic-learning/jiayi/?lang=zh#grips) · [48 个起点对照](https://lv-robotics-lab.github.io/awesome-heuristic-learning/essay/#phase-sweep) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pen)
 - **[BrainCo Revo3 · 掌内转球](https://github.com/DavidLXu/revo3-heuristic-learning)** – 共享的正弦波配合相位偏移驱动 21 个关节，每个关节的权重编码为一个字节。 <sub>Lixin Xu · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ball) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-ball)
 - **[舞肌灵巧手 · 转双球与翻骰子](https://github.com/ImDipsy/heuristic-hands)** – 什么时候换手势？在同一批 512 个 MuJoCo 初始状态中，按时钟切换有 489 次能连续转双球一分钟，加入两个小指关节角度后增至 505 次。 <sub>dipsy · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#wuji) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-wuji)
+- **[G1 双舞肌手洗盘](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/351f8268fced7d398e2cb597c28ba35295438b3f/PlayGround_Reconstruction/dishwashing)** – 固定基座的 G1 驱动 69 个执行器，两只舞肌手在水槽上方传递盘子。盘子由重力和接触带动。 <sub>Zhiyang Dou · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1-dishes)
 - **[宇树 G1 · 行走与转向](https://github.com/DavidLXu/g1-heuristic-learning)** – 用方向键控制仿真里的 G1。即便按键不变，躯干朝向和实测速度也会改变下一步动作。 <sub>Lixin Xu · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#g1walk) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1walk)
 - **[宇树 G1 · 后空翻](https://github.com/ZHT1235456/heuristic-learning)** – 仿真 G1 一次起跳完成一至三周后空翻。切换地面，观察双脚何时离地、在哪里落下。 <sub>ZHT1235456 · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#g1flip) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1flip)
 - **[G1 单板滑雪](https://github.com/kk-wjl/g1-snowboard/tree/6eee3bf96bb6d6d53bae92a89a0b18e22588d968)** – G1 在空中收腿、展体。先看它在 38° 坡上双前翻摔倒，再把坡度提前告知控制器，比较着陆动作。 <sub>Jialan Wu · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#g1-snowboard) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1-snowboard)
@@ -43,15 +44,18 @@
 - **[499 字节双耳归仓](https://github.com/yuefengw/airpods-499b/blob/525fd4095e6bbc0e6113a6e412b72bb547ff8050/docklab/characters/policy499.py)** – 仿真 SCARA 机械臂只在开局获取一次带噪的双耳与充电盒位姿。此后仅凭升降轴高度，判断耳机是否卡住并选择新的落点。 <sub>yuefengw · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#airpods499) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-airpods499)
 - **[GraspByCode · NERO 桌面清理](https://github.com/yusenthebot/GraspByCode/blob/87fed3d84505bce26dd6544172fc068b691a1d6f/sim/policy.py)** – 机械臂接近前后各拍一次腕部深度图。物体若被撞开，程序可以放弃这次夹取，退回重新扫描。 <sub>YusenTheBot · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#nero) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-nero)
 - **[MuJoCo 四足行走](https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/mujoco/ant)** – 每 50 毫秒，步态程序给出八个电机指令。MuJoCo 试走 96 个方案，只执行最优方案的第一步修正。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ant) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-ant)
-- **[EnvPool 启发式策略](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py)** – 11 种 MuJoCo 控制器各有 256 个起点。看七关节机械臂推圆盘、单腿机器人调整落脚，或在两套评测中比较 HalfCheetah 的步态与规划。 <sub>EnvPool · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#envpool) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-envpool)
+- **[EnvPool 启发式策略](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py)** – 11 种 MuJoCo 控制器各有 256 个起点。看七关节机械臂推圆盘、单腿机器人调整落脚，或在两套评测中比较 HalfCheetah 的步态与规划。 <sub>EnvPool · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#envpool) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-envpool)
 - **[单腿连续后空翻](https://github.com/ljding94/backflip-hl/blob/246784b86fe5e134da53671ef436b5a848d010c1/policy_golf.py)** – 69 个字符编码了 23 组髋、膝和踝指令。跳跃之间靠倾角和速度保持平衡。223 字节的程序在 100 个留出起点上都完成了三次后空翻。 <sub>ljding94 · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#backflip) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-backflip)
 - **[RHO](https://rho-robotics.github.io/)** – HELIX 根据仿真轨迹修改机器人策略仓库。CaP-Bench 配置在执行阶段直接运行生成的代码，无需调用语言模型。 <sub>Elmaaroufi et al. · 2026</sub> · [论文](https://arxiv.org/abs/2606.16458) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-rho)
 - **[ENPIRE](https://github.com/NVlabs/ENPIRE)** – 真机重复执行任务、记录结果并复位，编程智能体据此修改 Python 技能脚本。 <sub>Xiao et al. · 2026</sub> · [论文](https://arxiv.org/abs/2606.19980) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-enpire)
 - **[HyMeS](https://arxiv.org/abs/2608.09410)** – 机器人需要记住已完成哪些步骤。编程智能体修改记忆逻辑，视觉语言动作模型负责执行动作。 <sub>Zhao et al. · 2026</sub>
 - **[G1 动作重定向](https://github.com/skywalkertzh/agent-humanoid-retargeter)** – 把人体动作转换为宇树 G1 的 29 个关节角。逐版比较十二个实现如何在脚滑与其他误差间取舍。 <sub>skywalkertzh · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1)
 - **[Code-General-Tracking · G1 动作跟踪](https://github.com/wangjingbo1219/Code-General-Tracking)** – AI 编写的 G1 动作跟踪器估计躯干状态并在线优化控制计划，执行不依赖神经策略。 <sub>Jingbo Wang · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-code-general-tracking)
+- **[绕桌收起八把椅子](https://x.com/boosterobotics/status/2138143376545636701)** – T2 在 MuJoCo 中绕桌行走，将一把椅子转过 180°，再收好全部八把椅子。324 KB 的 Python 任务程序调用预训练全身控制器。 <sub>Booster Robotics · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-booster-chairs)
+- **[SIMON · 人形机器人动作生成](https://arxiv.org/abs/2612.35514)** – 编码智能体为开冰箱取饮料等任务编写并测试工具。冻结的 HERO-S 跟踪器负责把生成的动作转成关节控制。 <sub>Runpei Dong et al. · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-simon)
 - **[五项 MuJoCo 操作任务](https://github.com/YasinOlin/five-demos-mujoco)** – 夹爪撞上耳机盒盖后，新策略先把耳机往外拨，再抓取。两个版本都可以重跑触发失败的初始条件。 <sub>YasinOlin · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#fivedemos) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-fivedemos)
 - **[SO-101 桌面真机操作](https://xuyangzz.github.io/writing/so101-sim-to-real.zh.html)** – 作者报告，单侧间隙 1 毫米的双槽移杆任务完成了 30/30 次往返。另一项双环套杆任务完成了 31/36 轮。 <sub>XuyangZz · sharp richard · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-so101)
+- **[双 SO-101 机械臂转二阶魔方](https://hzyjerry.github.io/writing/robotics-at-home/)** – 两台机械臂借助四路相机检查每次转动。方块落歪后，下一步可以是推正方块或换个观察角度。 <sub>Jerry He · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jerry-cube)
 - **[闭环机器人软件的学习与迁移](https://arxiv.org/abs/2609.19906)** – 编程智能体依据示范和仿真结果改进 RoboCasa 策略，把通过验证的程序留给后续新任务参考。 <sub>Kuroki et al. · 2026</sub>
 - **[LOGIC](https://arxiv.org/abs/2612.30258)** – 智能体把操作任务的几何假设写成程序。一次失败的执行也可能促使它修改假设本身。 <sub>Duan et al. · 2026</sub>
 - **[不足 1 KB 的驾驶策略](https://github.com/ziangit/beating-driving-nns-with-1kb)** – 三套驾驶程序各不到 1 KB。一套沿连通路面驶过发卡弯，另外两套预测高速公路与环岛中的车流间隙。 <sub>ziangit · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#drive) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-drive)
@@ -95,6 +99,7 @@
 - **[双臂拼字 · 中途复查](https://github.com/chingswy/code2policy/blob/fc17747acb13e92e3565230ee38c0614f44f0074/jepa_policy.py)** – 双臂摆放 JEPA 四个字母。接近过程中，腕部图像若显示字母移动，程序会中断本次抓取。 <sub>chingswy · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-letters-track)
 - **[五项操作 · Neon 4](https://x.com/mylanyuer/status/2138126863172247586)** – 作者报告 5,100 字节程序在 1,000 次 MuJoCo 试验里成功 993 次。 <sub>mylanyuer · 2026</sub> · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jepa5100)
 - **[RUHL · RoboDojo](https://github.com/xwzhang221/RUHL)** – 双臂程序读取 RGB 图像和机器人状态。作者报告 46 种 RoboDojo 配置的平均任务得分为 90.66%，整局成功率为 85.19%。 <sub>Xingwu Zhang · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-ruhl)
+- **[彩色视觉与触觉操作](https://x.com/jsadklwer/status/2138254338778956235)** – 作者报告每项任务先探索 50 次，生成的 Python 程序平均每项 15.02 KB，随后在 800 次测试中成功 768 次。 <sub>Shawn Leo · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-leo-tactile)
 - **[JEPA · 2,985 字节](https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/sim/policy.py)** – 机械臂接近时检查所有字母，任一字母在某一轴上移动超过 10 毫米就更新计划。 <sub>Yiru Dong · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#jepa2985) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jepa2985)
 - **[中途换词的拼字挑战](https://github.com/Angrycain/heuristic-learning-jepa)** – 走完两步后，把目标从 JEPA 换成 CODE。对照四版 RGB 策略，看看夹爪为何需要再次读图。 <sub>Angrycain · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#word-switch) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-word-switch)
 - **[JEPA · 3,633 字节的 RGB 策略](https://x.com/Toutou035/status/2138243389007298723)** – 控制器据图判断需要完成五项任务中的哪一项。作者报告在 MuJoCo 中通过 1,000/1,000 次随机试验。 <sub>@Toutou035 · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jepa3633)
@@ -110,6 +115,7 @@
 - **[GrimoDex](https://arxiv.org/abs/2612.28344)** – 智能体利用仿真与触觉反馈修改 Python 控制器。作者报告在 12 种配置、26 个 Bench2Dex 任务上达到 80.3%。 <sub>Wenhui Huang et al. · 2026</sub> · [项目页](https://oscarhuangwind.github.io/GrimoDex/)
 - **[Robocurve · 机械臂翻瓶](https://runs.robocurve.org/bottle-flip-2026-12-28/b2237a74/index.html)** – YAM 机械臂尝试抛瓶翻转后直立落地。一次开发记录里有 135 次最终直立，只有 134 次算真正的翻瓶。 <sub>Robocurve · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-yam-flip)
 - **[DexCuber](https://github.com/8august8/dexcuber)** – 两只舞肌手还原乱序魔方。转半圈时，食指拨第一下，中指接着拨完第二下。 <sub>8august8 · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#dexcuber) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-dexcuber)
+- **[真机方块重定向](https://x.com/lengtx20/status/2138098344660754743)** – 给定方块当前朝向和目标朝向，控制器在 14 MB 的程序中查找手势、动作和微调规则。 <sub>Tingxuan Leng · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-leng-cube)
 - **[Code-based whole-body tracking · X2 Ultra](https://github.com/fxxie2/cbwbt_blog)** – 智元 X2 Ultra 跟随参考动作，反馈控制器决定落脚位置和起跳时机。 <sub>Fengze Xie et al. · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cbwbt) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-cbwbt)
 - **[CodeTrack · Unitree G1](https://github.com/Huy-Quang-Dao/codeTrack)** – 宇树 G1 双脚不挪步，跟踪一段 18.6 秒的舞蹈。作者报告真机完成两次，仿真完成 70 次。 <sub>Huy-Quang Dao · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#codetrack) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-codetrack)
 - **[Heuristic Mimic · 宇树 R1](https://github.com/JiahuiLei/Heuristic-Mimic)** – 宇树 R1 在仿真中完成四段舞蹈。团队报告真机 26 次尝试完成 12 次，第 81 号舞蹈两次都失败。 <sub>Jiahui Lei · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#r1) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-r1)
@@ -142,13 +148,18 @@
 ## 识别
 
 - **[MNIST 手写数字识别](https://paperpaper886.github.io/mnist-byte-golf-bench/)** – 两个 NumPy 程序对 10,000 张测试图中的 453 张给出了不同答案。可以在演示页逐张对照。 <sub>Miles Cranmer · aiusecaneverything · Wolfino · Eugenio · Angad Basandrai · MancerAI · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#mnist) · [复算方法](tools/MNIST.md) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-mnist)
+- **[FTLC · 旋转手写数字](https://github.com/catethos/ftlc-mnist/tree/c6a3ec94f44e7300cf6e84458b38134c23f9b195)** – 两段 C 程序读取同一张数字图像。第一段按正立方向识别，第二段比较四个朝向后再选答案。 <sub>catethos · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-ftlc)
+- **[650 字节识别手写字母](https://x.com/Qsing0/status/2138372049890685343)** – 程序把一个手写字母转为 64 个特征和 41 个分数。不同的得分位置可以映射到同一个字母。 <sub>浅伤 · Qsing0 · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-emnist)
 - **[CIFAR-100 · 规则分类器](https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports)** – 作者的 1.62 MB 规则分类器在 10,000 张 CIFAR-100 测试图片中答对 7,207 张（72.07%），验证集为 72.02%。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cifar100) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-cifar100)
 - **[ImageNet 图像分类](https://github.com/Trinkle23897/beating-neural-nets/tree/main/imagenet)** – 6.3 用学到的 992 个视觉模式给 1,000 个类别打分。在作者的 ImageNet 验证集上，50,000 张照片中首选答对了 32,997 张。 <sub>Jiayi Weng · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#imagenet) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-imagenet)
 - **[HL-ImageNet](https://github.com/xisen-w/hl-imagenet)** – 附加规则在训练集上改对了 579 张、改错了 6 张。在 2,000 张验证图片上，改对了 167 张，却改错了 194 张。 <sub>Xisen Wang · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hlimage) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hlimage)
 - **[micro-langid 语种识别](https://github.com/krisgale34/micro-langid)** – 程序统计 20 种语言的文本模式命中次数。改动一个字母，就能看到哪些语言多得一票。 <sub>@heydengai · krisgale34 · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#langid) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-langid)
+- **[X 回复分类](https://github.com/hetaoBackend/x-ai-reply-bench/blob/6e8b958ac6a1a797d4fd94183643763f437f57e6/detector/detector.py)** – 智能体反复修改规则，最终用 4,961 字节的 Python 预测三个语言模型对 X 回复的投票结果。 <sub>RonnyHe · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-x-replies)
+- **[记忆系统何时应该交回判断](https://www.nowledge-labs.ai/blog/what-can-intelligence-compile-away)** – 短程序可以自行判断，也可以交给原系统。识别宿主注入上下文时，在 300 条消息中接手 153 条，接手部分零错误。 <sub>Wey Gu · Nowledge Labs · 2026</sub> · [原帖](https://x.com/wey_gu/status/2138239527605223517)
 - **[英语语音口令识别](https://x.com/LotusDecoder/status/2137430865584238683)** – 一秒录音得到十二个分数，选出十种口令、静音或其他词。可以听答对的录音，也可以听错例。 <sub>LotusDecoder · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#commands) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-commands)
 - **[micro-emg2pose 肌电手势跟踪](https://github.com/superabe/micro-emg2pose/tree/8e36b2884203e15520ab8549aadb91e2d4afad08)** – 输入已知的起始手势与 16 路腕部肌电信号，每 20 毫秒更新 20 个关节角。对调两组测试信号，看看哪些手指会弯曲。 <sub>Alex Zhang · @_d_zhang · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#emg) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-emg)
 - **[Maskless · 视频分割](https://github.com/ZemingL/Maskless/blob/306994860edf42668151c2e1e3fcf6d4d14b67cc/kernel.py)** – 给出首帧掩码后，1,492 字节的程序逐帧跟踪物体。在 DAVIS 2017 验证集上的 J&F 为 56.39。 <sub>ZemingL · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#maskless) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-maskless)
+- **[SwiftVO · 单目视觉里程计](https://github.com/sqc-cyh/SwiftVO/blob/5c15144a8e77acf1606915e589de7fa237634305/swiftvo.py)** – 9,093 字节的 NumPy 程序跨帧匹配图像块，结合 1,065 个标定系数估计相机转向和行进距离。 <sub>Yihang Chen · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-swiftvo)
 - **[流式语音降噪](https://x.com/futurelkc/status/2137605320801472631)** – 通过搜索得到的公式计算降噪增益。作者报告在 VoiceBank + DEMAND 上平均提升 5.82 dB SI-SDR。 <sub>futurelkc · 2026</sub> · [原视频](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-denoise761)
 - **[Evolved NIR · 光谱回归](https://github.com/ranxxxyu/evolved-nir)** – 程序从近红外光谱估计肉样与柴油的性质。两项指标未通过项目预设的留出检验。 <sub>ranxxxyu · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#evolved-nir) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-evolved-nir)
 - **[表格数据上的启发式学习](https://github.com/NJUAgent/Heuristic-Learning-Tabular)** – 三种程序把表格特征转换为欺诈风险分数。其中一个用 11 字节字符串编码 22 个权重。 <sub>NJUAgent · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hl-tabular)
@@ -181,6 +192,7 @@
 - **[Heuristic Code Field · 场景表示](https://github.com/henry123-boy/heuristic-code-field)** – 给定字节预算，挖掘机还能留下多少细节？同一乐高场景有九段 Python 表示，从 496 字节的轮廓到 29,879 字节的独立履带片。 <sub>Yuxi Xiao · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#codefield) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-codefield)
 - **[青龙 · 根据渲染结果修改建模程序](https://github.com/sdbds/qinglong-CPP3Dmodeling-skills)** – 智能体可根据渲染和几何检查结果修改 C++ 建模程序。送审前最多进行五轮修正与复检。 <sub>青龍聖者 · sdbds · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-qinglong)
 - **[反过来写 MNIST](https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/diffusion/solution.py)** – 给定数字和 21 个噪声值，程序用九个控制点画出新的手写数字。 <sub>zirui · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ink396) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-ink396)
+- **[4 KB 补画简笔画](https://github.com/arshiaafzal/sketch-4kb/blob/f522476b965fbf047c2036476251e0a70b807b40/programs/mix3_4096.js)** – 画出猫、人脸或自行车的一部分。一个 JavaScript 函数只看起笔轨迹，自行补完余下的线条。 <sub>Arshia Afzal · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-sketch-4kb)
 - **[HL-Code](https://gist.github.com/yitianlian/6025e9b20f884d1d9cb5fa85ba52a996/c0cd5dd63b169d966749def19e061bf74f723082)** – 程序从一组输入输出推断类型，用匹配的规则生成 Python 函数。 <sub>Chengxing Xie et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hl-code)
 - **[997 字节积木轮廓](https://x.com/NanXue7/status/2138161444134793262)** – 用一小段程序描绘 NeRF Synthetic 积木场景的轮廓。 <sub>@NanXue7 · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-boundary997)
 
@@ -226,7 +238,7 @@
 - **[ControlHarbor](https://arxiv.org/abs/2611.16867)** – 每次提交一个 Python 控制器。测试检查它能否在扰动和留出种子下继续满足设计要求。 <sub>Wei et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-controlharbor)
 - **[SEAL](https://arxiv.org/abs/2607.24300)** – 当智能体同时写策略和测试，会发生什么？独立检查可以拒绝那些只在自编测试上有效的修改。 <sub>Guo et al. · 2026</sub>
 - **[Heuristic-NLP · 15 项评测](https://heuristic-nlp.github.io/)** – 十个编程智能体分别用三轮迭代为 15 项语言评测编写程序。 <sub>Heuristic-NLP · 2026</sub> · [代码](https://github.com/heuristic-nlp/heuristic-nlp.github.io) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-nlp-benchmark)
-- **[转笔手势平滑测试](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md)** – 给每个执行器人为施加 1.0 N·m 上限后，四帧平滑将 64 次新落笔中的通过数从 9 次提高到 57 次。 <sub>Christopher Bryan · 2026</sub> · [代码](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pen-smoothing)
+- **[转笔手势平滑测试](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md)** – 给每个执行器人为施加 1.0 N·m 上限后，四帧平滑将 64 次新落笔中的通过数从 9 次提高到 57 次。 <sub>Christopher Bryan · 2026</sub> · [代码](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pen-smoothing)
 - **[猫还是大象？](https://github.com/ChannelMinusOne/cat-or-elephant)** – 当纹理与轮廓矛盾时，翁家翌的 ImageNet 程序相信哪一个？在 1,200 张冲突图上，它选了 648 次纹理，114 次轮廓。 <sub>ChannelMinusOne · 2026</sub> · [评测器](https://github.com/ChannelMinusOne/cat-or-elephant/blob/37ca8a4dde55249c9981d7dbb22888268814576a/look.py) · [图片](https://github.com/rgeirhos/texture-vs-shape)
 
 ## 相关资料
@@ -234,13 +246,14 @@
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 27 项相关资料</b></summary>
+<summary><b>浏览 33 项相关资料</b></summary>
 
 **机器人控制**
 
 - [Revo3 · 跟踪指定转速](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#revo-feedback) <sub>@changd0u</sub>
 - [如果笔自己会转呢？](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#penscript) <sub>Weihang Guo</sub>
 - [卡住的柜门与掉落的柠檬](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cabinet) <sub>@VectorWang2</sub>
+- [NanoSkyDive · 切换控制器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#nanoskydive) <sub>Cardinal AI Lab</sub>
 
 **识别**
 
@@ -254,7 +267,9 @@
 - [热狗图像分类](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hotdog) <sub>Divam Gupta</sub>
 - [MNIST · Astra 与 λM](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#astra) <sub>Prateek Joshi · csgbwk</sub>
 - [Cifaraki · CIFAR-10](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cifaraki) <sub>Dimitris Papailiopoulos</sub>
+- [42,750 字节的 CIFAR-10 分类器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#joshi-cifar) <sub>Prateek Joshi</sub>
 - [EMNIST 字母 · 两个小型网络](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#emnistletters) <sub>Prateek Joshi</sub>
+- [ByteHand · 二维手部姿态](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#bytehand) <sub>Daniel Sungho Jung and Kyoung Mu Lee</sub>
 - [Bitboard MNIST · v2](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#bitboard) <sub>turlockmike</sub>
 - [Tiny Sleep · B_F](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#tiny-sleep) <sub>Cortexa AI</sub>
 - [996 字节行人检测](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ped996) <sub>Jeet Dhandha</sub>
@@ -263,6 +278,7 @@
 **生成**
 
 - [计算机图形学示例](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#render) <sub>Jiayi Weng</sub>
+- [Code-NVS · 新视角合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#code-nvs) <sub>Huachen Gao</sub>
 - [PicoTTS 语音合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pico) <sub>Bojian Yin · @CastileYin</sub>
 - [small-tts · 26 KiB 语音合成](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#smalltts) <sub>rockyfellr</sub>
 - [用代码建模的角色](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#codedavatar) <sub>青龍聖者</sub>
@@ -271,11 +287,13 @@
 
 **学习算法**
 
+- [用编码智能体压缩数据](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#compression-agent) <sub>Yaniv Leviathan</sub>
 - [60 字节红绿灯](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#traffic60) <sub>Mingshuo Cai</sub>
 
 **策略评测**
 
 - [LatentBench-Robo · 零示范控制](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#latentbench) <sub>Weiyang Jin</sub>
+- [RoboTaskBench · 摆放餐叉](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#robotaskbench) <sub>Dan McInerney</sub>
 - [Sonder4 项目索引](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#sonder-index) <sub>Sonder4</sub>
 
 </details>

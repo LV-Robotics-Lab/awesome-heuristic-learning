@@ -20,7 +20,9 @@
       "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271",
       "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609",
       "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382",
-      "Balance test": "https://x.com/ido_zuk/status/2138329586228474204"
+      "Balance test": "https://x.com/ido_zuk/status/2138329586228474204",
+      "Velocity limit": "https://x.com/ido_zuk/status/2138329590389194908",
+      "Off-center mass": "https://x.com/ido_zuk/status/2138329594948391065"
     },
     "cover": "pen",
     "size": "365 B",
@@ -143,6 +145,38 @@
         "作者明确称 218 字节的 Paced 由 Astra 6.3 Max 通过启发式学习找到。仓库还公开了另外三段程序及其试验记录。它们运行时读取的信号各有不同。"
       ],
       "source": "https://x.com/DipsyXavier/status/2137865892407246914"
+    }
+  },
+  {
+    "id": "g1-dishes",
+    "category": "control",
+    "name": [
+      "G1 and two Wuji hands at the sink",
+      "G1 双舞肌手洗盘"
+    ],
+    "author": "Zhiyang Dou",
+    "year": 2026,
+    "summary": [
+      "A fixed-base G1 drives 69 actuators. The plate stack moves through contact and gravity as two Wuji hands pass plates across a sink.",
+      "固定基座的 G1 驱动 69 个执行器，两只舞肌手在水槽上方传递盘子。盘子由重力和接触带动。"
+    ],
+    "links": {
+      "X": "https://x.com/frankzydou/status/2138355072912527860",
+      "Code": "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/351f8268fced7d398e2cb597c28ba35295438b3f/PlayGround_Reconstruction/dishwashing",
+      "Control": "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/351f8268fced7d398e2cb597c28ba35295438b3f/PlayGround_Reconstruction/dishwashing/src/full_drive.py",
+      "Dynamics": "https://x.com/frankzydou/status/2138359158206591052"
+    },
+    "detail": [
+      "The published stack begins with 26 plates and ends with seven still on it. The controller was tuned for this arrangement. The author checked a second execution of 22,008 steps on the same scene. Water and detailed sponge deformation do not affect the simulation.",
+      "原记录中盘堆从 26 只减至 7 只。控制程序针对这个摆放方式调过参数，作者另用同一场景复跑了 22,008 步。水流和海绵的精细形变均不参与动力学。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/frankzydou/status/2138355072912527860",
+      "why": [
+        "Dou credits Astra for the reconstruction. Matching a second run establishes repeatability for one setup. The post gives no transfer results on new stacks.",
+        "作者用 Astra 辅助还原任务。同一场景复跑检验了可重复性，尚无换一叠盘子的泛化结果。"
+      ]
     }
   },
   {
@@ -433,6 +467,72 @@
         "MancerAI 记录了如何在训练集上拟合、筛选二值权重。其他作者公开的搜索细节各不相同。"
       ]
     }
+  },
+  {
+    "id": "ftlc",
+    "category": "recognition",
+    "name": [
+      "FTLC · Rotating MNIST",
+      "FTLC · 旋转手写数字"
+    ],
+    "author": "catethos",
+    "year": 2026,
+    "summary": [
+      "Two tiny C programs read the same digit. One assumes it is upright. The other compares four orientations before making a choice.",
+      "两段 C 程序读取同一张数字图像。第一段按正立方向识别，第二段比较四个朝向后再选答案。"
+    ],
+    "links": {
+      "Code": "https://github.com/catethos/ftlc-mnist/tree/c6a3ec94f44e7300cf6e84458b38134c23f9b195",
+      "Upright": "https://github.com/catethos/ftlc-mnist/blob/c6a3ec94f44e7300cf6e84458b38134c23f9b195/outputs/TinyMNIST/stroke/classifier.c",
+      "Quarter turns": "https://github.com/catethos/ftlc-mnist/blob/c6a3ec94f44e7300cf6e84458b38134c23f9b195/outputs/TinyMNIST/jointspin/classifier.c",
+      "Scores": "https://github.com/catethos/ftlc-mnist/blob/c6a3ec94f44e7300cf6e84458b38134c23f9b195/outputs/TinyMNIST/jointspin/results.csv",
+      "Demo": "https://catethos.github.io/ftlc-mnist/",
+      "X": "https://x.com/catethos/status/2138194233022706127"
+    },
+    "detail": [
+      "The upright 992-byte program got 9,912 of 10,000 test digits right. The 975-byte program got 9,641 right. Its rotation checks use 90°, 180° and 270° about two centers, half a pixel apart on each axis. The byte counts cover C source including the encoded weights.",
+      "992 字节的正立版在一万张测试图上答对 9,912 张，975 字节版答对 9,641 张。旋转测试分别绕两个中心旋转 90°、180° 和 270°，中心在每个轴上相差半个像素。字节数计入了 C 源码里的编码权重。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://x.com/catethos/status/2138194233022706127",
+      "why": [
+        "The developer describes evolving feature extraction and weight encoding together.",
+        "作者描述了联合搜索特征提取和权重编码的过程。"
+      ]
+    }
+  },
+  {
+    "id": "emnist",
+    "category": "recognition",
+    "name": [
+      "EMNIST Letters in 650 bytes",
+      "650 字节识别手写字母"
+    ],
+    "author": "浅伤 · Qsing0",
+    "year": 2026,
+    "summary": [
+      "A handwritten letter becomes 64 measurements and 41 scores. Several scores can point to the same letter of the alphabet.",
+      "程序把一个手写字母转为 64 个特征和 41 个分数。不同的得分位置可以映射到同一个字母。"
+    ],
+    "links": {
+      "X": "https://x.com/Qsing0/status/2138372049890685343",
+      "Data": "https://www.nist.gov/itl/products-and-services/emnist-dataset",
+      "Test set": "https://huggingface.co/datasets/Heliosoph/EMNIST/tree/e1ce0ec731a6482d8a708c641c2030d6a6cc1f31"
+    },
+    "detail": [
+      "The NumPy function estimates slant from the ink and pools stroke directions in a 4 × 4 grid. The 650 bytes include the CP850 encoding declaration and a packed string of 328 characters. On the official test split we reproduced 18,692 correct out of 20,800 after transposing the stored images.",
+      "NumPy 程序根据笔迹估计倾斜度，在 4 × 4 格子中汇总笔画方向。650 字节包括 CP850 编码声明和 328 个压缩字符。将文件里的图像转置后，原程序在 20,800 张测试图中正确识别 18,692 张。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/Qsing0/status/2138372049890685343",
+      "why": [
+        "The author calls this Heuristic Learning and publishes the full classifier. The post does not document how the packed values were chosen.",
+        "作者称其为启发式学习，并公布完整分类器。尚无编码参数的选择过程。"
+      ]
+    },
+    "size": "650 B"
   },
   {
     "id": "classic",
@@ -829,7 +929,8 @@
     "links": {
       "Control": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py",
       "Atari": "https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/atari/heuristic.py",
-      "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/results/mujoco11.csv"
+      "Scores": "https://github.com/Trinkle23897/beating-neural-nets/blob/main/results/mujoco11.csv",
+      "15-task prompt": "https://x.com/di_zhang_fdu/status/2138490116045988006"
     },
     "scope": {
       "kind": "named",
@@ -838,7 +939,11 @@
         "Weng describes how task feedback guided revisions to each program. EnvPool distributes the resulting controllers. The browser computes the motor commands, contacts and rewards from the selected seed.",
         "Weng 记录了如何依据任务反馈修改程序，EnvPool 发布了所得控制器。浏览器按所选种子独立计算电机指令、接触和奖励。"
       ]
-    }
+    },
+    "detail": [
+      "The underlying release provides controls for 11 MuJoCo tasks. Di Zhang’s separate post shares a prompt for 15 tasks and a video. The post gives no policy files or per-task scores.",
+      "原仓库提供 11 个 MuJoCo 任务的控制程序。 另附 Di Zhang 独立尝试 15 个任务的提示词和视频。该帖未列出策略文件或逐项分数。"
+    ]
   },
   {
     "id": "backflip",
@@ -1095,6 +1200,68 @@
     }
   },
   {
+    "id": "booster-chairs",
+    "category": "control",
+    "name": [
+      "Tucking in eight chairs",
+      "绕桌收起八把椅子"
+    ],
+    "author": "Booster Robotics",
+    "year": 2026,
+    "summary": [
+      "In MuJoCo a T2 walks around a table, turns one chair 180° and pushes all eight in. A 324 KB Python program directs a pretrained whole-body controller.",
+      "T2 在 MuJoCo 中绕桌行走，将一把椅子转过 180°，再收好全部八把椅子。324 KB 的 Python 任务程序调用预训练全身控制器。"
+    ],
+    "links": {
+      "X": "https://x.com/boosterobotics/status/2138143376545636701",
+      "Robot model": "https://github.com/BoosterRobotics/booster_assets/tree/12a97516f57469078707afb587a5f84c1cb110d1/robots/T2/T2_31dof"
+    },
+    "detail": [
+      "The team reports head-mounted stereo RGB and proprioception only. The program starts without a chair count or map. The overhead view was rendered afterward. The eight chairs belong to a single demonstration.",
+      "作者说明程序只读取头部双目彩色图像和本体感知，预先不知道椅子数量和分布。俯视画面是事后渲染的。八把椅子来自同一段演示。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/boosterobotics/status/2138143376545636701",
+      "why": [
+        "The team credits Weng. It reports no extra training for this task. The post leaves the task program and its development loop unspecified. The linked model supplies robot geometry.",
+        "作者提到翁家翌，并称新任务无须额外训练。帖子未提供任务程序或反馈迭代记录。模型链接仅供核对机器人结构。"
+      ]
+    }
+  },
+  {
+    "id": "simon",
+    "category": "control",
+    "name": [
+      "SIMON · Humanoid motion synthesis",
+      "SIMON · 人形机器人动作生成"
+    ],
+    "author": "Runpei Dong et al.",
+    "year": 2026,
+    "summary": [
+      "A coding agent builds and tests tools for tasks such as fetching a can from a refrigerator. A frozen HERO-S tracker turns the resulting motions into joint actions.",
+      "编码智能体为开冰箱取饮料等任务编写并测试工具。冻结的 HERO-S 跟踪器负责把生成的动作转成关节控制。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.35514",
+      "Project": "https://simon-agentic-humanoid.github.io/",
+      "Article": "https://runpeidong.web.illinois.edu/blog/simon/index.html",
+      "X": "https://x.com/RunpeiDong/status/2138472457493492091"
+    },
+    "detail": [
+      "The agent retains skills, explanations and reusable tools across attempts. Dong draws a clear boundary around the low-level tracking network when discussing Weng’s locomotion challenge.",
+      "智能体在多次尝试中保留技能、经验和可复用工具。作者在讨论翁家翌的运动控制挑战时特别说明，底层跟踪仍使用神经网络。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://x.com/RunpeiDong/status/2138472457493492091",
+      "why": [
+        "Simulation feedback shapes the high-level code and context. The pretrained controller remains in the execution path.",
+        "仿真反馈影响高层程序和上下文，执行时仍调用预训练控制器。"
+      ]
+    }
+  },
+  {
     "id": "fivedemos",
     "category": "control",
     "name": [
@@ -1163,7 +1330,8 @@
       "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
       "Recoveries": "https://x.com/sharpricha65871/status/2138035944112771482",
       "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574",
-      "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056"
+      "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056",
+      "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440"
     },
     "scope": {
       "kind": "named",
@@ -1172,6 +1340,37 @@
         "Claude 编写动作程序。经过 MuJoCo 试验和真机测试，作者把肘关节卡滞等问题加入仿真，再让 Claude 修改 Python 控制程序。作者将这套过程称为 Heuristic Learning。"
       ],
       "source": "https://xuyangzz.github.io/writing/so101-sim-to-real.html"
+    }
+  },
+  {
+    "id": "jerry-cube",
+    "category": "control",
+    "name": [
+      "Two SO-101 arms turn a 2×2 cube",
+      "双 SO-101 机械臂转二阶魔方"
+    ],
+    "author": "Jerry He",
+    "year": 2026,
+    "summary": [
+      "Four cameras help two arms check each turn. If the cube lands askew, the next step can be to nudge it or get a better view.",
+      "两台机械臂借助四路相机检查每次转动。方块落歪后，下一步可以是推正方块或换个观察角度。"
+    ],
+    "links": {
+      "Article": "https://hzyjerry.github.io/writing/robotics-at-home/",
+      "X": "https://x.com/_herobotics_/status/2138000799385137497",
+      "Code status": "https://github.com/hzyjerry/robotics-at-home-2x2/tree/991c68b00a32a82e5504d57025962514a7d5115c"
+    },
+    "detail": [
+      "He filmed the final two moves 3 hours and 11 minutes after the first prompt. A separate take shows three consecutive turns. The article also shows drops and recovery. There is no reported success rate over a fixed scramble set.",
+      "从第一次提示到拍下最后两步用了 3 小时 11 分钟。另一段连续镜头展示了三次转动。作者也公开掉落和恢复片段，尚无固定打乱集上的通过率。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://hzyjerry.github.io/writing/robotics-at-home/",
+      "why": [
+        "The account describes the coding agents developing manipulation tools and handling failures on physical arms. The GitHub page hosts a discussion.",
+        "文章记录编程智能体如何开发动作工具并处理真机上的失败。GitHub 页面目前用于讨论。"
+      ]
     }
   },
   {
@@ -1316,7 +1515,9 @@
       "History": "https://github.com/xisen-w/hl-imagenet/blob/main/logs/README.md",
       "Correction": "https://x.com/learningPikachu/status/2054189494207693244",
       "Phase 2": "https://x.com/learningPikachu/status/2058748470299619503",
-      "Weng’s quote": "https://x.com/Trinkle23897/status/2054084570329550933"
+      "Weng’s quote": "https://x.com/Trinkle23897/status/2054084570329550933",
+      "Evaluation proposal": "https://www.wangxisen.com/blogs/hl-for-llm-eval",
+      "Discussion": "https://x.com/learningPikachu/status/2138475625782673562"
     },
     "scope": {
       "kind": "named",
@@ -1638,6 +1839,69 @@
       "source": "https://github.com/krisgale34/micro-langid/blob/306b9e4463ada92012d0cd8b4dd2c09d96bce7ad/train_pack.py"
     },
     "size": "497 B JS · 487 B Python"
+  },
+  {
+    "id": "x-replies",
+    "category": "recognition",
+    "name": [
+      "X reply classification",
+      "X 回复分类"
+    ],
+    "author": "RonnyHe",
+    "year": 2026,
+    "summary": [
+      "An agent revised 4,961 bytes of Python to predict how three language models would label replies on X.",
+      "智能体反复修改规则，最终用 4,961 字节的 Python 预测三个语言模型对 X 回复的投票结果。"
+    ],
+    "links": {
+      "Code": "https://github.com/hetaoBackend/x-ai-reply-bench/blob/6e8b958ac6a1a797d4fd94183643763f437f57e6/detector/detector.py",
+      "Protocol": "https://github.com/hetaoBackend/x-ai-reply-bench/tree/6e8b958ac6a1a797d4fd94183643763f437f57e6#splits",
+      "Evaluation": "https://github.com/hetaoBackend/x-ai-reply-bench/tree/6e8b958ac6a1a797d4fd94183643763f437f57e6#results-on-the-locked-test-set",
+      "X": "https://x.com/Ronny_MiniMax/status/2138457734504951882"
+    },
+    "detail": [
+      "The 4,254 replies are split by reply author. Of the 999 test items with a binary label, the rules matched 49 of 55 positive votes and flagged none of 944 negatives. F1 of 0.942 measures agreement with the judges. They cannot establish who actually wrote a reply.",
+      "4,254 条回复按回复者分组划分。测试集中有 999 条获得二元标签，规则命中 55 个正例中的 49 个，944 个负例无误报。F1 为 0.942，衡量与评委投票的一致性，无法证明回复由谁撰写。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/Ronny_MiniMax/status/2138457734504951882",
+      "why": [
+        "The author documents how an agent revised a short rule set on the development portion of the benchmark.",
+        "作者说明智能体怎样在开发集上反复修改一小段判断规则。"
+      ]
+    },
+    "size": "4,961 B"
+  },
+  {
+    "id": "nowledge",
+    "category": "recognition",
+    "name": [
+      "Deciding when a memory system should defer",
+      "记忆系统何时应该交回判断"
+    ],
+    "author": "Wey Gu · Nowledge Labs",
+    "year": 2026,
+    "summary": [
+      "A short program can answer or defer. On 300 messages it decided 153 cases of host-injected context without an error and passed the rest on.",
+      "短程序可以自行判断，也可以交给原系统。识别宿主注入上下文时，在 300 条消息中接手 153 条，接手部分零错误。"
+    ],
+    "links": {
+      "Report": "https://www.nowledge-labs.ai/blog/what-can-intelligence-compile-away",
+      "X": "https://x.com/wey_gu/status/2138239527605223517"
+    },
+    "detail": [
+      "The team froze the code before testing four judgments on 1,200 items. Forced to classify all host-context messages, the code scored F1 0.817 against a small network’s 0.918. On a separate page-shell task it made 15 errors in 240 accepted cases.",
+      "团队冻结程序后，在 1,200 条记录上测试四种判断。要求每条都回答时，宿主注入识别的 F1 为 0.817，小网络为 0.918。另一项网页外壳检测中，接手的 240 条里错了 15 条。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/wey_gu/status/2138239527605223517",
+      "why": [
+        "The report describes feedback-guided code revisions and a frozen evaluation. The results separate coverage from errors among accepted cases.",
+        "报告描述根据反馈改写代码和冻结评测，区分覆盖率与接手样本的错误率。"
+      ]
+    }
   },
   {
     "id": "commands",
@@ -2526,15 +2790,18 @@
       "Method": "https://yuankjing.github.io/Drill-project-page/#method",
       "Scores": "https://yuankjing.github.io/Drill-project-page/#experiments",
       "Video": "https://yuankjing.github.io/Drill-project-page/#demos",
-      "Demo": "https://yuankjing.github.io/Drill-project-page/#film"
+      "Demo": "https://yuankjing.github.io/Drill-project-page/#film",
+      "X": "https://x.com/benjamin050227/status/2138271023355351290",
+      "Hardware": "https://x.com/benjamin050227/status/2138271665117364730",
+      "Simulation": "https://x.com/benjamin050227/status/2138271800224346374"
     },
     "label": [
       "Stage-local learning & retry",
       "阶段局部学习与重试"
     ],
     "scope": {
-      "kind": "loop",
-      "source": "https://yuankjing.github.io/Drill-project-page/#method",
+      "kind": "named",
+      "source": "https://x.com/benjamin050227/status/2138271023355351290",
       "why": [
         "The agent writes testable stages, diagnoses a failed stage from execution logs, edits it, reconstructs a rest state for local retest, and verifies the full program. A deployed retry stays within its program rather than invoking the agent.",
         "智能体编写可验证的阶段，根据执行日志诊断失败并改写，从重建的静止状态局部测试，最后验证完整程序；部署时小失败由程序自行重试。"
@@ -3025,7 +3292,9 @@
       "Project": "https://um-arm-lab.github.io/wisp/",
       "Paper": "https://arxiv.org/abs/2612.29333",
       "Code status": "https://github.com/UM-ARM-Lab/wisp",
-      "X": "https://x.com/ZiqianWang55/status/2137930812150743469"
+      "X": "https://x.com/ZiqianWang55/status/2137930812150743469",
+      "Author reply": "https://x.com/FanYang_evan/status/2138415449025183908",
+      "Lab thread": "https://x.com/umicharmlab/status/2133634317154975972"
     },
     "scope": {
       "kind": "wsp",
@@ -3458,6 +3727,39 @@
     "size": "1,492 B"
   },
   {
+    "id": "swiftvo",
+    "category": "recognition",
+    "name": [
+      "SwiftVO · Monocular visual odometry",
+      "SwiftVO · 单目视觉里程计"
+    ],
+    "author": "Yihang Chen",
+    "year": 2026,
+    "summary": [
+      "Match patches across frames to estimate a camera’s yaw and travel. The 9,093-byte program uses NumPy and 1,065 calibrated coefficients.",
+      "9,093 字节的 NumPy 程序跨帧匹配图像块，结合 1,065 个标定系数估计相机转向和行进距离。"
+    ],
+    "links": {
+      "Code": "https://github.com/sqc-cyh/SwiftVO/blob/5c15144a8e77acf1606915e589de7fa237634305/swiftvo.py",
+      "Report": "https://github.com/sqc-cyh/SwiftVO/tree/5c15144a8e77acf1606915e589de7fa237634305",
+      "Data": "https://rvp-group.net/slam-dataset.html",
+      "X": "https://x.com/QingShi83756/status/2138478149461512570"
+    },
+    "detail": [
+      "The program compares images one, four and twelve frames apart. Chen reports a pose for each of 86,678 frames and a mean error of 2.7278 m after aligning each trajectory by a similarity transform. All seven VBR routes contributed to development and calibration. Accuracy on new routes remains open.",
+      "程序比对相隔 1、4、12 帧的画面。作者报告 86,678 帧均给出位姿，各轨迹按相似变换对齐后，七条路线的均方根位置误差平均为 2.7278 米。七条 VBR 路线都参与了开发和标定，新路线表现未知。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/QingShi83756/status/2138478149461512570",
+      "why": [
+        "Chen explicitly credits Heuristic Learning. The fitted calibration terms are part of the released estimator.",
+        "作者明确说明使用启发式学习，拟合的标定系数包含在发布的估计器里。"
+      ]
+    },
+    "size": "9,093 B"
+  },
+  {
     "id": "denoise761",
     "category": "recognition",
     "name": [
@@ -3619,6 +3921,37 @@
       "why": [
         "The workflow includes an observation check, failure analysis and policy revision before evaluation.",
         "流程包含观测检查、失败分析和评测前的策略修订。"
+      ]
+    }
+  },
+  {
+    "id": "leo-tactile",
+    "category": "control",
+    "name": [
+      "Manipulation with RGB and touch",
+      "彩色视觉与触觉操作"
+    ],
+    "author": "Shawn Leo",
+    "year": 2026,
+    "summary": [
+      "Leo reports 768 successes in 800 trials after 50 exploration attempts per task. The resulting Python programs average 15.02 KB per task.",
+      "作者报告每项任务先探索 50 次，生成的 Python 程序平均每项 15.02 KB，随后在 800 次测试中成功 768 次。"
+    ],
+    "links": {
+      "X": "https://x.com/jsadklwer/status/2138254338778956235",
+      "Earlier version": "https://x.com/jsadklwer/status/2138254402821746932",
+      "Discussion": "https://x.com/jsadklwer/status/2138162364956745849"
+    },
+    "detail": [
+      "The post reports perfect scores on seven tasks. An earlier version with 50 expert examples per task reached 89% with about 1 KB of code per task. The posts do not specify a shared evaluation protocol or the hardware.",
+      "作者称其中七项任务全部通过。早期版本每项使用 50 条专家数据，约 1 KB 代码，总成功率为 89%。两版是否采用相同评测协议、具体运行平台，原帖均未说明。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/jsadklwer/status/2138254338778956235",
+      "why": [
+        "The author distinguishes agent exploration from demonstrations. The posts provide aggregate scores without a runnable policy or trial records.",
+        "作者区分了自主探索和专家示范。原帖公布了汇总结果，还缺可运行程序和逐次记录。"
       ]
     }
   },
@@ -4284,6 +4617,39 @@
     }
   },
   {
+    "id": "leng-cube",
+    "category": "control",
+    "name": [
+      "Cube reorientation on a real hand",
+      "真机方块重定向"
+    ],
+    "author": "Tingxuan Leng",
+    "year": 2026,
+    "summary": [
+      "The controller uses the current and desired orientations of a cube to select finger motions and small corrections from a 14 MB program.",
+      "给定方块当前朝向和目标朝向，控制器在 14 MB 的程序中查找手势、动作和微调规则。"
+    ],
+    "links": {
+      "X": "https://x.com/lengtx20/status/2138098344660754743",
+      "Lookup table": "https://x.com/lengtx20/status/2138098347760115882",
+      "Near the wrist": "https://x.com/lengtx20/status/2138348940386852931",
+      "PPO retest": "https://x.com/lengtx20/status/2138379234406216020"
+    },
+    "detail": [
+      "Leng reports over 90% success on hardware without giving a trial count. The hand struggles near the wrist. An early comparison suggested parity with PPO. In a later simulation test the author found the 2.2 MB PPO policy substantially stronger.",
+      "作者报告真机总体成功率超过 90%，未给出测试次数。方块滚到腕部附近时容易失败。早期说明认为与 PPO 表现接近，作者后来在仿真复测中发现 2.2 MB 的 PPO 策略明显更强。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/lengtx20/status/2138098344660754743",
+      "why": [
+        "Leng credits Weng’s Heuristic Learning and describes the controller’s lookup table. The trial protocol and table remain unpublished in the thread.",
+        "作者明确提及翁家翌的启发式学习，并说明查表方法。帖子未附完整测试协议和动作表。"
+      ]
+    },
+    "size": "14 MB"
+  },
+  {
     "id": "cbwbt",
     "category": "control",
     "name": [
@@ -4547,11 +4913,12 @@
       "Report": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md",
       "Code": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation",
       "Protocol": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/confirm_force_protocol.json",
-      "Evaluator": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/run.py"
+      "Evaluator": "https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/run.py",
+      "X": "https://x.com/Thee_BlackMamba/status/2138395095795671513"
     },
     "detail": [
-      "All three policies face the same drops. The baseline jumps directly between poses. A second program eases into each target without looking again. A third uses feedback to correct timing and passed 50 of the 64 trials. The cap changes the test, so these scores apply only to the limited hand.",
-      "三种程序使用相同的开局。原版直接切换手势，第二种在手势间插值，无须再次观测。第三种根据反馈修正节拍，通过 50 次。限力改变了评测条件，不能直接和原始手的成功率比较。"
+      "Four-frame smoothing needs only the initial observation. At 1.0 N·m it raised the count from 10 to 57 of 64 in the discovery set, then from 9 to 57 of 64 on fresh drops. Phase feedback reached 50 of 64 on the latter set. At 0.75 N·m all three failed every one of 32 drops. At nominal torque the baseline and smoothing passed 111 and 114 of 128.",
+      "四帧平滑只用开局观测。限力 1.0 N·m 时，发现组从 10/64 提高至 57/64，另一批新开局从 9/64 提高至 57/64。后者若用相位反馈可通过 50/64。上限降到 0.75 N·m 时三者均为 0/32，原始力矩条件下原版与平滑版分别为 111/128、114/128。"
     ],
     "scope": {
       "kind": "benchmark",
@@ -5247,6 +5614,40 @@
       ]
     },
     "size": "396 B"
+  },
+  {
+    "id": "sketch-4kb",
+    "category": "generation",
+    "name": [
+      "Sketch completion in 4 KB",
+      "4 KB 补画简笔画"
+    ],
+    "author": "Arshia Afzal",
+    "year": 2026,
+    "summary": [
+      "Start a cat, a face or a bicycle. A single JavaScript function finishes the strokes without a class label.",
+      "画出猫、人脸或自行车的一部分。一个 JavaScript 函数只看起笔轨迹，自行补完余下的线条。"
+    ],
+    "links": {
+      "Code": "https://github.com/arshiaafzal/sketch-4kb/blob/f522476b965fbf047c2036476251e0a70b807b40/programs/mix3_4096.js",
+      "Protocol": "https://github.com/arshiaafzal/sketch-4kb/tree/f522476b965fbf047c2036476251e0a70b807b40",
+      "Scores": "https://github.com/arshiaafzal/sketch-4kb/blob/f522476b965fbf047c2036476251e0a70b807b40/results.json",
+      "Demo": "https://arshiaafzal.github.io/sketch-4kb/",
+      "X": "https://x.com/rshia_afz/status/2138319202364629221"
+    },
+    "detail": [
+      "Afzal tested 750 drawings cut at 25%, 50% and 75% of their ink length. The author’s classifier recognized 51.87%, 72.67% and 83.73% of the completions. Neural judges helped select programs and score their output. The deployed function uses only JavaScript.",
+      "作者把 750 幅画按笔迹总长度截到 25%、50% 和 75%，评判器对补全结果的识别率分别为 51.87%、72.67% 和 83.73%。搜索和评分用到了神经网络，补画函数本身只运行 JavaScript。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/arshiaafzal/sketch-4kb/tree/f522476b965fbf047c2036476251e0a70b807b40",
+      "why": [
+        "The search evaluates candidate completions with trained recognizers. Its output is a standalone program.",
+        "搜索时用训练好的识别器给候选补画打分，最终得到可独立运行的程序。"
+      ]
+    },
+    "size": "4,066 B"
   },
   {
     "id": "coap",
