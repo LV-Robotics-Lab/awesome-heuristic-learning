@@ -1,0 +1,38 @@
+[
+  {
+    "group": "360-300000",
+    "seed": 300455,
+    "attempted": 279,
+    "frameDigest": "b2747a2cd4c400c735eb9419c12fb4e8bd15727edf4e6622e9dabf9f2c696aa6",
+    "xy": [
+      473.7332676970475,
+      511.9998601567339
+    ],
+    "maskYX": [
+      [
+        95,
+        95
+      ]
+    ],
+    "pixelValues": [
+      [
+        141,
+        156,
+        170
+      ]
+    ],
+    "target": [
+      "NaN",
+      "NaN"
+    ],
+    "nativeRaw": [
+      "nan",
+      "nan"
+    ],
+    "nativeClipped": [
+      "nan",
+      "nan"
+    ],
+    "nativeValid": false
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "files": {
+    "LICENSE": [
+      1066,
+      "07f76564a408631ee57407bc7eb43a5a9524685fe5746a99e88548df3df7642d"
+    ],
+    "common.py": [
+      8146,
+      "fcf9d4893f537debc140eecc9a1bf4d97d95f946535ca2a7d7574efe887b05d3"
+    ],
+    "results/agents/pusht_min.json": [
+      5806,
+      "53695c56fbe0ac9a8f8707bbfad72cefaa227e0ecd7cb24244e6b264da898b61"
+    ],
+    "results/agents/pusht_pixels.json": [
+      6559,
+      "3e465509a3994814c3dd0da0570936466d553f5fade5567702cea4212e345378"
+    ],
+    "results/verified.json": [
+      8817,
+      "7ff05bdfe20f33136e506e65f902711664a3c26df6540def76a3b3b5f925ad98"
+    ],
+    "tasks/extra/pusht_hold.py": [
+      283,
+      "ada9fe9cbd99d164a6040807565cafe56e86f149dc2af835a93baae820688226"
+    ],
+    "tasks/pusht-pixels.py": [
+      360,
+      "ef9e52bf2136c5c367d38b35c169f97c95f54821ee929f7fc7a56df6428524e5"
+    ],
+    "tasks/pusht.py": [
+      257,
+      "d3ef467a5890d1a63ec0aa3bde43095ddb51b3b2dd56b5c40c0a313816651177"
+    ],
+    "tasks/readable/pusht-pixels.py": [
+      5468,
+      "bd4d7df84ec6764b3a22392f52b4a967bdf7349fa86a7014db4f6466041fdde1"
+    ],
+    "tasks/readable/pusht.py": [
+      5249,
+      "3ac97e6b5967966f60ad641c5d5f97f7162b0a8bb73bac6c17d183f3bb3e229e"
+    ]
+  },
+  "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311"
+}

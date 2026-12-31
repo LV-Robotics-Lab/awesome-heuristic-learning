@@ -10,6 +10,8 @@ const choices=[
   ['#mmpga','149'],['?way=1#mmpga','149'],['#motion','240'],['?layout=2&pair=1&revision=constant#motion','240'],['?layout=g11&revision=forward#motion','240'],
   ['#walk977','1,040'],['?walker=go1&shove=0.5&seconds=20#walk977','15.814'],
   ['#go2','1,490'],['?test=offset&sensor=plus15&version=4&seed=3930861555#go2','1,490'],
+  ['?pushPolicy=360#pixel','56,729'],['?pushPolicy=257&pushSeed=300360#pixel','58,289'],
+  ['?pushPolicy=283&pushSeed=100468#pixel','100468'],
   ['#lambda-star','935'],['#penlogic','698'],['?pushPolicy=2032#pixel','621'],
   ['?task=disturb&revision=richard&push=2&layout=20007#jepa-copula','340,196'],['?voFrame=442#swiftvo','16,801'],['#sketch-4kb','309,936'],['#emnist','18,692'],['#ftlc','9,912'],['#evolved-nir','1,422'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
   ['?condition=push&trial=44#codetrack','260,470'],['?elf=ccw#elf3','19.986'],

@@ -3721,6 +3721,41 @@
     "size": "2,032 B"
   },
   {
+    "id": "policy-golf",
+    "category": "control",
+    "name": [
+      "Policy Golf",
+      "Policy Golf"
+    ],
+    "author": "tantansir",
+    "year": 2026,
+    "summary": [
+      "Can one extra byte change how a robot moves? Try three Push-T programs, inspect their inputs and test a different push. The study spans 26 tasks in 2,579 bytes of Python.",
+      "多一个字节，机器人会怎么动？切换三版 Push-T，检查每步输入，也可以换个方向推一下。原研究的 26 项程序总计 2,579 字节。"
+    ],
+    "links": {
+      "Code": "https://github.com/tantansir/policy-golf/tree/27be6f38f7f6bae18d95d5cf1020db3eb769c311",
+      "Policy": "https://github.com/tantansir/policy-golf/blob/27be6f38f7f6bae18d95d5cf1020db3eb769c311/tasks/pusht-pixels.py",
+      "Rules": "https://github.com/tantansir/policy-golf/blob/27be6f38f7f6bae18d95d5cf1020db3eb769c311/common.py",
+      "Results": "https://github.com/tantansir/policy-golf/blob/27be6f38f7f6bae18d95d5cf1020db3eb769c311/results/verified.json",
+      "Reproduction": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/policy-golf",
+      "Push-T": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/push-golf",
+      "Leaderboard": "https://tantansir.github.io/policy-golf/board.html"
+    },
+    "detail": [
+      "The 360 B policy reads RGB and the disc position. The 257 B one reads five state values. Both stop above 95% coverage. The separate 283 B variant has to hold that overlap until step 300. Chrome and native Python agree on 2,996 of 3,000 outcomes. In a separate native check of all 26 main tasks, 25 success counts matched. FetchSlide passed 480 starts against the published 479.",
+      "360 字节版读取 RGB 和推杆位置，257 字节版用五个状态量。两者覆盖率超过 95% 就结束。额外的 283 字节版只看第 300 步。Chrome 与原生 Python 的 3,000 局有 2,996 局判定一致。另对正式的 26 项任务做原生复测，25 项通过数相同，滑块任务为 480 局，作者记录 479 局。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/tantansir/policy-golf/tree/27be6f38f7f6bae18d95d5cf1020db3eb769c311",
+      "why": [
+        "Coding agents tried and shortened programs using simulator feedback. The author calls this Heuristic Learning and reserves separate starts for evaluation.",
+        "作者称这一做法为启发式学习。编程智能体根据仿真反馈试验并缩短程序，评测另用独立开局。"
+      ]
+    }
+  },
+  {
     "id": "deng",
     "category": "control",
     "name": [

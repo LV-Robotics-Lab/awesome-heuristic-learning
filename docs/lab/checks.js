@@ -433,6 +433,24 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The six pairs illustrate a rule helping on a training photo and hurting on a validation photo. The classifier has ten labels. A photo of another object still gets one of them.',
       '六组对照分别展示同一条规则如何把训练图改对、把验证图改错。程序只有十个候选标签，其他物体也会被分到这十类中。'),
     'hlimage/README.md','hlimage/browser.csv',t('Browser predictions','浏览器逐张预测'));
+  if(id==='pusht360')return row('Policy Golf · 360 B · RGB + XY',
+    t('On seeds 300000–300499, the release and native Python each passed 497/500. Chrome passed 498/500. Three native and browser verdicts differed. All XY commands matched on 478 starts.',
+      '在 300000–300499，作者与原生 Python 各通过 497/500，Chrome 通过 498/500。原生与网页有 3 局判定不同，478 局整串指令相同。'),
+    t('The policy sees a 96 × 96 RGB frame and disc XY. On identical native inputs, 56,729 of 56,732 targets matched. All differences were on 300455. In the independent Chrome run its 279th target was invalid.',
+      '策略只读 96 × 96 RGB 图和盘坐标。原生输入逐条重算，56,732 条指令中 56,729 条完全相同，差异都在 300455。网页独立运行该局时第 279 次调用返回无效坐标。'),
+    'push-golf/README.md','push-golf/results.csv');
+  if(id==='pusht257')return row('Policy Golf · 257 B · '+t('State','五维状态'),
+    t('All 500 seeds from 300000 to 300499 passed in the release, native Python and Chrome. Each run stops at the first overlap strictly above 95%.',
+      '种子 300000–300499 的 500 局，作者、原生 Python 和 Chrome 全部通过。每局在覆盖率首次严格大于 95% 时结束。'),
+    t('The policy receives disc XY and block XY and angle. All 58,289 commands matched on identical native observations. Independent physics runs produced identical command sequences on 495 starts.',
+      '策略读取蓝盘坐标、T 块坐标及角度。相同原生输入下 58,289 条指令完全一致。两端独立推进物理时，495 局整串指令相同。'),
+    'push-golf/README.md','push-golf/results.csv');
+  if(id==='pusht283')return row('Policy Golf · 283 B · '+t('Hold to step 300','保持至第 300 步'),
+    t('On seeds 100000–100499, 498 starts crossed 95% at least once in both runs. At step 300, Chrome passed 496 and native Python passed 497. Try 100468 to compare the first crossing and the final position.',
+      '种子 100000–100499，两端各有 498 局曾超过 95%。第 300 步 Chrome 通过 496 局，原生 Python 通过 497 局。可用 100468 对比首次过线与终局。'),
+    t('The author’s log lists 284 B and 496 passes. This file is 283 B. We implemented the published final-step rule because the runner was not released. A separate 300000–300499 check gave 497 passes in each runtime.',
+      '作者旧记录写 284 B、496 局通过。当前文件实测 283 B。原评测脚本未发布，本站按公开规则重建末步验收。另测 300000–300499，两端各通过 497 局。'),
+    'push-golf/README.md','push-golf/results.csv');
   if(id==='pusht2032')return row('Chorispora · RGB · 2,032 B',
     t('Chrome and gym-pusht 0.1.8 agreed on all 12 sampled starts. All 621 XY targets and 633 RGB frames matched exactly. The greatest overlap difference was below 4 × 10⁻¹⁵.',
       'Chrome 和原生 gym-pusht 0.1.8 抽测 12 局，结果均相符。621 条 XY 指令、633 帧 RGB 完全一致，覆盖率最大误差小于 4 × 10⁻¹⁵。'),

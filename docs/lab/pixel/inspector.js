@@ -40,10 +40,10 @@ export function inspector({panel,signal,t,pretty,seek,stop,log,profile}){
   const frame=code.closest('.exec-view');
   function init(source,commit) {
     root='https://github.com/Jianghanxiao/PixelCodePolicy/blob/'+commit+'/';
-    for(const {name,file,body} of source)docs.set(name,{name,file,lines:body.split('\n')});
+    for(const {name,file,body,local} of source)docs.set(name,{name,file,local,lines:body.split('\n')});
     if(profile){
       root=profile.source+commit+'/';
-      for(const name of docs.keys())files.add(new Option(name,name));
+      for(const [name,file] of docs)files.add(new Option(file.local?name+t(' · site',' · 本站'):name,name));
       return;
     }
     docs.set('background.npz',{name:'background.npz',file:'sim_tasks/push_t/policy/background.npz'});
@@ -74,7 +74,8 @@ export function inspector({panel,signal,t,pretty,seek,stop,log,profile}){
     if(!src)return;
     const changed=src!==doc;
     const use=op.file===src.name,line=use?op.line:0;
-    open.href=root+src.file+(line?'#L'+line:'');
+    open.href=src.local?new URL('../push-golf/'+src.file,import.meta.url).href:root+src.file+(line?'#L'+line:'');
+    open.textContent=src.local?t('Here ↗','本站 ↗'):'GitHub ↗';
     if(changed) {
       doc=src;
       listing.hidden=!src.lines;
@@ -96,10 +97,15 @@ export function inspector({panel,signal,t,pretty,seek,stop,log,profile}){
     }
     if(!src.lines)return;
     const on=listing.children[line-1],prior=listing.querySelector('.pcp-active');
-    if(prior&&prior!==on)prior.classList.remove('pcp-active');
+    if(prior&&prior!==on){
+      prior.classList.remove('pcp-active');
+      if(prior.querySelector('mark'))prior.replaceChildren(pretty(src.lines[Number(prior.dataset.line)-1]));
+    }
     if(on){
       on.classList.add('pcp-active');
-      if((changed||prior!==on)&&toggles.checked)listing.scrollTop=on.offsetTop-listing.clientHeight*.34;
+      const mark=profile?.highlight?.(on,src.lines[line-1],op,pretty);
+      if((changed||prior!==on||mark)&&toggles.checked)
+        listing.scrollTop=on.offsetTop+(mark?.offsetTop||0)-listing.clientHeight*.34;
     }
   }
 
@@ -118,6 +124,7 @@ export function inspector({panel,signal,t,pretty,seek,stop,log,profile}){
     btn.title=op.file+' · L'+op.line;
     code.append(pretty(op.span?source.lines[op.line-1].slice(...op.span):expression(source.lines,op.line,op.key)));
     btn.append(num,code);
+    profile?.annotate?.(btn,s);
     row.append(btn);
     return row;
   }

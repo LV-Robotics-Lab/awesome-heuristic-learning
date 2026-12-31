@@ -1,3 +1,4 @@
+import {golf} from '../push-golf/profile.js';
 import {createHistory,describe,skill} from './timeline.js';
 
 const github='https://github.com/Chorispora/pusht-2kb';
@@ -87,6 +88,12 @@ export function pushT(q,t,switchPush){
   select.className='pt-method';
   select.setAttribute('aria-label',t('Push-T controller','Push-T 控制器'));
   select.append(new Option('Pixel Code','pixel'),new Option('2,032 B','2032'));
+  const variant=params.get('pushPolicy');
+  const group=document.createElement('optgroup');
+  group.label='Policy Golf';
+  group.append(new Option('360 B · RGB','360'),new Option('257 B · XYθ','257'),
+    new Option(t('283 B · Hold','283 B · 保持'),'283'));
+  select.append(group);
   select.value=tiny?'2032':'pixel';
   select.title=tiny?'Chorispora · RGB · gym-pusht 0.1.8':'Pixel Code Policy · RGB + XY · gym-pusht 0.1.5';
   select.onchange=()=>switchPush(select.value);
@@ -94,6 +101,12 @@ export function pushT(q,t,switchPush){
   summary.className='pt-kind';
   summary.textContent=tiny?t('Chorispora · RGB only','Chorispora · 仅 RGB'):'RGB + XY';
   q('.pcp-author').replaceWith(select,summary);
+  if(['360','257','283'].includes(variant)){
+    select.value=variant;
+    select.title='Policy Golf · '+variant+' B · gym-pusht 0.1.8';
+    summary.textContent=variant==='360'?'RGB + XY':variant==='257'?t('State','五维状态'):t('State · 300','状态 · 300 步');
+    return golf(q,t,switchPush,Number(variant));
+  }
   if(!tiny)return null;
 
   q('.pcp').dataset.pushPolicy='2032';

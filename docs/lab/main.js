@@ -33,7 +33,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=terminal1';
+import {attachChecks} from './checks.js?v=golf1';
 import {g1Family} from './g1flip/controls.js?v=bones1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -403,7 +403,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./'+id+'/index.js?v='+(id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'rgb2032':'views')).then(async ({mount})=>{
+    import('./'+id+'/index.js?v='+(id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -420,7 +420,12 @@ function choose(id,scroll=false,restore=null){
         if(signal.aborted||id!=='pixel')return;
         const url=new URL(location.href);
         const seed=Number(url.searchParams.get('pushSeed'));
-        if(name==='2032')url.searchParams.set('pushPolicy',name);
+        if(['2032','360','257','283'].includes(name)){
+          // A variant change keeps the displayed Policy Golf start, including default seeds.
+          if(panel.querySelector('.pcp.pg')&&['360','257','283'].includes(name))
+            url.searchParams.set('pushSeed',panel.querySelector('.pcp .seed select').value);
+          url.searchParams.set('pushPolicy',name);
+        }
         else{
           url.searchParams.delete('pushPolicy');
           if(!(seed>=1000&&seed<1500||seed>=100000&&seed<100050))url.searchParams.delete('pushSeed');
@@ -450,7 +455,8 @@ function choose(id,scroll=false,restore=null){
         if(id==='ruhl')panel.querySelector('.rh-title')?.replaceWith(tablePicker(id));
         if(id==='word-switch')panel.querySelector('.ws-title')?.replaceWith(tablePicker(id));
         if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
-        const checks=id==='pixel'&&panel.querySelector('[data-push-policy="2032"]')?'pusht2032':id;
+        const pushId=id==='pixel'&&panel.querySelector('[data-push-policy]')?.dataset.pushPolicy;
+        const checks=pushId?'pusht'+pushId:id;
         attachChecks(panel,{id:checks,t:tr,fluid:panel.querySelector('[data-fluid]')?.dataset.fluid});
         if(id==='pixel'&&restore){
           if(restore.expanded)panel.querySelector('.enlarge').click();

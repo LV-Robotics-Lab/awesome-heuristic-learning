@@ -1,7 +1,7 @@
 import {createHistory,skill,xy,pct} from './timeline.js';
 import {scene,raster} from './scene.js';
-import {inspector} from './inspector.js?v=rgb2032';
-import {pushT} from '../pusht/profile.js';
+import {inspector} from './inspector.js?v=golf1';
+import {pushT} from '../pusht/profile.js?v=golf1';
 import {markup} from './markup.js';
 
 const inside=n=>Number.isInteger(n)&&(n>=1000&&n<1500||n>=100000&&n<100050);
@@ -30,8 +30,9 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
   let generation=0,position=-1,ready=false,blocked=true,failed=false,mode='',timer=0,delta=false;
   let reviewUntil=-1;
   const valid=profile?.inside||inside;
-  let seed=Number(new URL(location.href).searchParams.get('pushSeed')||'1000');
-  if(!valid(seed))seed=1000;
+  const fallback=profile?.defaultSeed??1000;
+  let seed=Number(new URL(location.href).searchParams.get('pushSeed')||fallback);
+  if(!valid(seed))seed=fallback;
   if(profile)profile.seedMenu(picker,seed,t);
   else for(const [start,total,label] of [[1000,500,t('Holdout','留出集')],[100000,50,t('Diffusion Policy','扩散策略基准')]]){
     const group=document.createElement('optgroup');
@@ -42,7 +43,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
   picker.value=String(seed);
 
   function controls(){
-    const s=log[position],running=mode==='play',available=ready&&!!s&&!failed;
+    const s=log[position],running=mode==='play'||mode==='cross'||mode==='end',available=ready&&!!s&&!failed;
     picker.disabled=q('.pcp-next').disabled=!ready||failed;
     for(const node of panel.querySelectorAll('[data-pcp-view],.pcp-at,.pcp-channel button'))node.disabled=!available;
     modes[1].disabled=!available||!s?.evidence;
@@ -63,10 +64,11 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
     bench.classList.toggle('playing',running);
     const review=position<reviewUntil;
     set(status,failed?t('Error','出错'):!available?t('Loading','加载中'):
-      s.end?s.end.success?t('Success','已成功'):t('Limit reached','步数用尽'):
+      s.end?s.end.success?t('Success','已成功'):s.end.invalid?t('Invalid XY','指令无效'):s.hold?t('Not held','未保持'):t('Limit reached','步数用尽'):
       running?review?t('Review','回看中'):t('Running','运行中'):
       mode?t('Computing','计算中'):review?t('Review','回看'):s.issued||profile&&s.op.key!=='reset'?t('Paused','已暂停'):t('Ready','就绪'));
     bench.setAttribute('aria-busy',String(blocked));
+    profile?.controls?.(available?s:null,!!mode,blocked);
   }
   function paint(){
     const s=log[position];
@@ -85,12 +87,13 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
     set(q('.pcp-camera small span'),'#'+s.camera);
     set(q('.pcp-disc b'),xy(s.physical));
     set(q('.pcp-goal b'),xy(s.target||s.chunk?.[0]));
-    set(q('.pcp-status b'),s.end?s.end.success?t('Success','成功'):t('Timeout','超时'):(profile?.skill||skill)(s.skill,t));
+    set(q('.pcp-status b'),s.end?s.end.success?t('Success','成功'):s.end.invalid?t('Invalid XY','指令无效'):s.hold?t('Not held','未保持'):t('Timeout','超时'):(profile?.skill||skill)(s.skill,t));
     set(q('.pcp-score'),pct(s.coverage));
     q('.pcp-score').title=String(s.coverage);
     q('.pcp-meter i').style.width=(100*s.coverage)+'%';
     set(q('.pcp-steps b'),s.issued+' / 300');
     read.paint(position);
+    profile?.paint?.(s,seed,position);
     controls();
   }
   function stop(){
@@ -116,11 +119,13 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
     position++;
     if(mode==='target'){
       while(position+1<log.length&&log[position].op.key!=='step')position++;
-    }else if(mode==='play'&&speed.value==='finish'){
+    }else if(mode==='cross'){
+      while(position+1<log.length&&!log[position].first)position++;
+    }else if(mode==='end'||mode==='play'&&speed.value==='finish'){
       position=log.length-1;
     }
     const s=log[position];
-    if(mode==='call'||s.end||(mode==='target'&&s.op.key==='step'))mode='';
+    if(mode==='call'||s.end||(mode==='cross'&&s.first)||(mode==='target'&&s.op.key==='step'))mode='';
     paint();
     if(!mode)return;
     const pace=speed.value;
@@ -142,7 +147,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
   }
   function begin(n){
     stop();
-    seed=valid(n)?n:1000;
+    seed=valid(n)?n:fallback;
     picker.value=String(seed);
     position=-1;
     generation++;
@@ -151,7 +156,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
     log.length=0;
     blocked=true;
     waiting.hidden=false;
-    set(q('.pcp-waiting b'),t('Reading the first camera frame…','正在读取第一帧图像…'));
+    set(q('.pcp-waiting b'),profile?.loading||t('Reading the first camera frame…','正在读取第一帧图像…'));
     set(q('.pcp-waiting span'),'Push-T · '+t('Seed ','种子 ')+seed);
     controls();
     worker.postMessage({kind:'start',seed,epoch:generation});
@@ -183,7 +188,9 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
         read.init(d.source,d.commit);
         ready=true;begin(seed);return;
       }
-      if(d.epoch!==generation||d.kind!=='events')return;
+      if(d.epoch!==generation)return;
+      if(d.kind==='trial'){profile?.trial?.(d);return}
+      if(d.kind!=='events')return;
       blocked=false;
       for(const item of d.items){
         if(item.kind==='reset')read.background(item.background);
@@ -211,7 +218,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
     stop();
     window.dispatchEvent(new CustomEvent('notes',{detail:'pixel'}));
   };
-  toggle.onclick=()=>mode==='play'?stop():request('play');
+  toggle.onclick=()=>mode==='play'||mode==='cross'||mode==='end'?stop():request('play');
   step.onclick=()=>request('target');
   call.onclick=()=>request('call');
   q('.reset').onclick=()=>begin(seed);
@@ -230,6 +237,8 @@ export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
     clearTimeout(timer);worker.terminate();
     document.body.classList.remove('big-lab');
   },{once:true});
+  profile?.connect?.({signal,log,seek,stop,request,change,current:()=>log[position],cursor:()=>position,
+    send:d=>worker.postMessage({...d,epoch:generation})});
   controls();
   worker.postMessage({kind:'load'});
 }

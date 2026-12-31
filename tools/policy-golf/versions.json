@@ -1,0 +1,17 @@
+{
+  "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311",
+  "python": "3.12.15",
+  "versions": {
+    "numpy": "1.26.4",
+    "gymnasium": "1.4.0",
+    "gym-pusht": "0.1.8",
+    "pymunk": "6.11.1",
+    "pygame": "2.6.1",
+    "shapely": "2.2.0",
+    "opencv-python": "4.11.0.86",
+    "mujoco": "3.3.0",
+    "gymnasium-robotics": "1.4.3",
+    "metaworld": "3.1.2",
+    "robosuite": "1.5.2"
+  }
+}

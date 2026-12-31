@@ -1,0 +1,309 @@
+{
+  "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311",
+  "node": "v26.15.0",
+  "engine": "621053a56eaf942b0a24e75237188b5b752d41f5aa7b3c92e1e2902a3bb26d3e",
+  "groups": {
+    "360-300000": {
+      "episodes": 500,
+      "steps": 56732,
+      "states": 57232,
+      "images": 57232,
+      "imageDifferences": 1729,
+      "maskedInputs": 56732,
+      "maskDifferences": 1678,
+      "firstImageDifferences": [
+        {
+          "seed": 300016,
+          "frame": 80,
+          "poseDelta": 0.3699398810794037,
+          "firstMask": 80
+        },
+        {
+          "seed": 300159,
+          "frame": 72,
+          "poseDelta": 0.16206675983145402,
+          "firstMask": 72
+        },
+        {
+          "seed": 300178,
+          "frame": 103,
+          "poseDelta": 0.49217689927723995,
+          "firstMask": 103
+        },
+        {
+          "seed": 300204,
+          "frame": 90,
+          "poseDelta": 0.13477613330667282,
+          "firstMask": 90
+        },
+        {
+          "seed": 300234,
+          "frame": 71,
+          "poseDelta": 0.01903158888666212,
+          "firstMask": 71
+        },
+        {
+          "seed": 300269,
+          "frame": 104,
+          "poseDelta": 0.04096881948979103,
+          "firstMask": 109
+        },
+        {
+          "seed": 300282,
+          "frame": 57,
+          "poseDelta": 0.20687360383681153,
+          "firstMask": 57
+        },
+        {
+          "seed": 300305,
+          "frame": 113,
+          "poseDelta": 0.019232563412970194,
+          "firstMask": 113
+        },
+        {
+          "seed": 300307,
+          "frame": 86,
+          "poseDelta": 0.17811305571694902,
+          "firstMask": 86
+        },
+        {
+          "seed": 300326,
+          "frame": 77,
+          "poseDelta": 0.14990860526546612,
+          "firstMask": 77
+        },
+        {
+          "seed": 300345,
+          "frame": 69,
+          "poseDelta": 0.006904872146861862,
+          "firstMask": 69
+        },
+        {
+          "seed": 300357,
+          "frame": 115,
+          "poseDelta": 0.0007486973453296741,
+          "firstMask": 115
+        },
+        {
+          "seed": 300359,
+          "frame": 85,
+          "poseDelta": 0.5017158418565373,
+          "firstMask": 85
+        },
+        {
+          "seed": 300371,
+          "frame": 103,
+          "poseDelta": 0.24032535305659053,
+          "firstMask": 103
+        },
+        {
+          "seed": 300417,
+          "frame": 91,
+          "poseDelta": 0.009429048163212883,
+          "firstMask": 91
+        },
+        {
+          "seed": 300433,
+          "frame": 83,
+          "poseDelta": 0.029341286843532544,
+          "firstMask": 83
+        },
+        {
+          "seed": 300463,
+          "frame": 97,
+          "poseDelta": 0.4537840787311893,
+          "firstMask": 97
+        },
+        {
+          "seed": 300468,
+          "frame": 119,
+          "poseDelta": 0.07864459992376283,
+          "firstMask": 119
+        },
+        {
+          "seed": 300475,
+          "frame": 81,
+          "poseDelta": 0.03182860949357291,
+          "firstMask": 83
+        },
+        {
+          "seed": 300485,
+          "frame": 116,
+          "poseDelta": 0.3657945911947422,
+          "firstMask": 116
+        },
+        {
+          "seed": 300486,
+          "frame": 88,
+          "poseDelta": 0.07000740196446031,
+          "firstMask": 89
+        }
+      ],
+      "contactDifferences": 942,
+      "thresholdDifferences": 7,
+      "poseOver1eMinus9": 6602,
+      "poseOver1eMinus6": 3901,
+      "poseOver1": 1173,
+      "episodesOver1eMinus6": 33,
+      "episodesOver1": 12,
+      "maxDisc": 0,
+      "maxPose": 449.10054274906514,
+      "maxBlockVelocity": 1139.300784892282,
+      "maxCoverage": 0.9754301303453543
+    },
+    "257-300000": {
+      "episodes": 500,
+      "steps": 58289,
+      "states": 58789,
+      "images": 0,
+      "imageDifferences": 0,
+      "maskedInputs": 0,
+      "maskDifferences": 0,
+      "firstImageDifferences": [],
+      "contactDifferences": 0,
+      "thresholdDifferences": 0,
+      "poseOver1eMinus9": 1770,
+      "poseOver1eMinus6": 289,
+      "poseOver1": 0,
+      "episodesOver1eMinus6": 4,
+      "episodesOver1": 0,
+      "maxDisc": 0,
+      "maxPose": 0.2771740500755868,
+      "maxBlockVelocity": 19.642598295328163,
+      "maxCoverage": 0.004022457121683365
+    },
+    "283-100000": {
+      "episodes": 500,
+      "steps": 150000,
+      "states": 150500,
+      "images": 0,
+      "imageDifferences": 0,
+      "maskedInputs": 0,
+      "maskDifferences": 0,
+      "firstImageDifferences": [],
+      "contactDifferences": 318,
+      "thresholdDifferences": 39,
+      "poseOver1eMinus9": 7726,
+      "poseOver1eMinus6": 2760,
+      "poseOver1": 375,
+      "episodesOver1eMinus6": 14,
+      "episodesOver1": 2,
+      "maxDisc": 0,
+      "maxPose": 239.48672413020228,
+      "maxBlockVelocity": 598.0207871579181,
+      "maxCoverage": 0.9693428070772933
+    },
+    "283-300000": {
+      "episodes": 500,
+      "steps": 150000,
+      "states": 150500,
+      "images": 0,
+      "imageDifferences": 0,
+      "maskedInputs": 0,
+      "maskDifferences": 0,
+      "firstImageDifferences": [],
+      "contactDifferences": 132,
+      "thresholdDifferences": 0,
+      "poseOver1eMinus9": 9228,
+      "poseOver1eMinus6": 1776,
+      "poseOver1": 168,
+      "episodesOver1eMinus6": 9,
+      "episodesOver1": 2,
+      "maxDisc": 0,
+      "maxPose": 296.5314846904149,
+      "maxBlockVelocity": 648.8573159033903,
+      "maxCoverage": 0.9315954052246215
+    },
+    "360-100000": {
+      "episodes": 500,
+      "steps": 58524,
+      "states": 59024,
+      "images": 59024,
+      "imageDifferences": 305,
+      "maskedInputs": 58524,
+      "maskDifferences": 262,
+      "firstImageDifferences": [
+        {
+          "seed": 100004,
+          "frame": 71,
+          "poseDelta": 0.00239007857258855,
+          "firstMask": 71
+        },
+        {
+          "seed": 100017,
+          "frame": 64,
+          "poseDelta": 0.041013776025508264,
+          "firstMask": 65
+        },
+        {
+          "seed": 100046,
+          "frame": 95,
+          "poseDelta": 0.025220637969596282,
+          "firstMask": 95
+        },
+        {
+          "seed": 100094,
+          "frame": 74,
+          "poseDelta": 0.0021468231051926523,
+          "firstMask": 74
+        },
+        {
+          "seed": 100118,
+          "frame": 86,
+          "poseDelta": 0.02405674750508524,
+          "firstMask": 86
+        },
+        {
+          "seed": 100196,
+          "frame": 84,
+          "poseDelta": 0.013001431466534541,
+          "firstMask": 84
+        },
+        {
+          "seed": 100280,
+          "frame": 78,
+          "poseDelta": 0.012043117888495658,
+          "firstMask": 78
+        },
+        {
+          "seed": 100464,
+          "frame": 113,
+          "poseDelta": 0.005218793068081595,
+          "firstMask": 113
+        }
+      ],
+      "contactDifferences": 52,
+      "thresholdDifferences": 1,
+      "poseOver1eMinus9": 5835,
+      "poseOver1eMinus6": 2057,
+      "poseOver1": 63,
+      "episodesOver1eMinus6": 29,
+      "episodesOver1": 2,
+      "maxDisc": 0,
+      "maxPose": 5.218970821907476,
+      "maxBlockVelocity": 69.9650552148313,
+      "maxCoverage": 0.023784083215295126
+    },
+    "257-100000": {
+      "episodes": 500,
+      "steps": 60058,
+      "states": 60558,
+      "images": 0,
+      "imageDifferences": 0,
+      "maskedInputs": 0,
+      "maskDifferences": 0,
+      "firstImageDifferences": [],
+      "contactDifferences": 0,
+      "thresholdDifferences": 0,
+      "poseOver1eMinus9": 1782,
+      "poseOver1eMinus6": 8,
+      "poseOver1": 0,
+      "episodesOver1eMinus6": 2,
+      "episodesOver1": 0,
+      "maxDisc": 0,
+      "maxPose": 0.0000011517433051722037,
+      "maxBlockVelocity": 0.00002823430975951169,
+      "maxCoverage": 9.43449851575906e-9
+    }
+  }
+}

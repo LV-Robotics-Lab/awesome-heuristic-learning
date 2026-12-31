@@ -203,6 +203,7 @@ VARIANTS = {
     'rulf': {'demo': 'pen', 'query': 'grip=rulf&seed=4024983466'},
     'pen-reach': {'demo': 'pen', 'query': 'grip=reach&seed=88000000'},
     'richard': {'demo': 'jepa-copula', 'query': 'task=disturb&revision=richard&push=2&layout=20007'},
+    'policy-golf': {'demo': 'pixel', 'query': 'pushPolicy=360'},
     'pusht2032': {'demo': 'pixel', 'query': 'pushPolicy=2032'},
     'revo91': {'demo': 'ball', 'query': 'ballPolicy=91'},
     'intact5kb': {'demo': 'jepa-jiufeng', 'query': 'task=tracking&revision=scheduled&layout=40100'},
@@ -289,6 +290,8 @@ def bullet(e, site, lang):
             refs.append(link(('Swimmer','游动')[lang],SITE+('?lang=zh&' if lang else '?')+'control=swim#kori-locomotion'))
             refs.append(link(('Walker','双足')[lang],SITE+('?lang=zh&' if lang else '?')+'env=walker&policy=feedback#classic'))
             refs.append(link(('Drone','无人机')[lang],SITE+('?lang=zh&' if lang else '?')+'control=drone&policy=live&seed=250000#kori-locomotion'))
+    if key=='policy-golf':
+        refs.append(link(('26 tasks','26 项实测')[lang],links.pop('Reproduction')))
     if key=='bnn':
         refs.append(link(('Experiment index','实验索引')[lang],SITE+'jiayi/'+('?lang=zh' if lang else '')))
     if key=='lbg':

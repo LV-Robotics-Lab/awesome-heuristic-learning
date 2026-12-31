@@ -1,0 +1,425 @@
+{
+  "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311",
+  "native": {
+    "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311",
+    "python": "3.12.15",
+    "machine": "arm64",
+    "versions": {
+      "gymnasium": "1.4.0",
+      "gym-pusht": "0.1.8",
+      "numpy": "1.26.4",
+      "pymunk": "6.11.1",
+      "pygame": "2.6.1",
+      "opencv-python": "4.11.0.86",
+      "shapely": "2.2.0"
+    },
+    "published": {
+      "360-300000": {
+        "success": 497,
+        "mean_steps": 112.888,
+        "failed": [
+          300269,
+          300455,
+          300486
+        ]
+      },
+      "257-300000": {
+        "success": 500,
+        "mean_steps": 116.578,
+        "failed": []
+      },
+      "283-100000": {
+        "success": 496,
+        "ever": 498,
+        "failed": [
+          100026,
+          100098,
+          100107,
+          100468
+        ],
+        "mean_steps": 300,
+        "historical_size": 284
+      }
+    },
+    "earlierAgentLogs": {
+      "360-100000": {
+        "file": "pusht-pixels-99.py",
+        "bytes": 360,
+        "success": 500
+      },
+      "257-100000": {
+        "file": "pusht.py",
+        "bytes": 258,
+        "success": 500
+      }
+    },
+    "sample": false
+  },
+  "chrome": "159.0.8154.113",
+  "groups": {
+    "360-300000": {
+      "versions": {
+        "python": "3.14.2",
+        "numpy": "2.4.6",
+        "bytes": 360,
+        "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311"
+      },
+      "episodes": 500,
+      "invalid": [
+        {
+          "seed": 300455,
+          "step": 278,
+          "attempted": 279,
+          "input": [
+            473.7332676970475,
+            511.9998601567339
+          ],
+          "rgb": "b2747a2cd4c400c735eb9419c12fb4e8bd15727edf4e6622e9dabf9f2c696aa6",
+          "pixels": [
+            9215
+          ],
+          "moment": [
+            [
+              0,
+              0
+            ],
+            [
+              "NaN",
+              "NaN"
+            ]
+          ],
+          "target": [
+            "NaN",
+            "NaN"
+          ]
+        }
+      ],
+      "checks": {
+        "reset": 500,
+        "read": 56415,
+        "mask": 56415,
+        "center": 56415,
+        "moment": 56415,
+        "axis": 56415,
+        "need": 56415,
+        "angle": 56415,
+        "rank": 56415,
+        "choose": 56415,
+        "clip": 56415,
+        "step": 56414
+      },
+      "published": {
+        "success": 497,
+        "mean_steps": 112.888,
+        "failed": [
+          300269,
+          300455,
+          300486
+        ]
+      },
+      "native": 497,
+      "chrome": 498,
+      "nativeEver": 497,
+      "chromeEver": 498,
+      "nativeFailed": [
+        300269,
+        300326,
+        300455
+      ],
+      "chromeFailed": [
+        300455,
+        300486
+      ],
+      "verdictMismatch": [
+        300269,
+        300326,
+        300486
+      ],
+      "firstMismatch": [
+        300016,
+        300159,
+        300204,
+        300234,
+        300269,
+        300282,
+        300305,
+        300326,
+        300345,
+        300359,
+        300371,
+        300468,
+        300475,
+        300485,
+        300486
+      ],
+      "nativeSteps": 56732,
+      "chromeSteps": 56414,
+      "ticks": 564140,
+      "operations": 621064,
+      "push": 20999,
+      "stay": 0,
+      "allCommandMatches": 478,
+      "allRGBMatches": 478,
+      "allContactMatches": 478,
+      "numericObservationMatches": 478,
+      "maxCoverageError": 0.9635469224707034,
+      "maxPoseError": 563.7658666797381,
+      "maxActionError": 512
+    },
+    "257-300000": {
+      "versions": {
+        "python": "3.14.2",
+        "numpy": "2.4.6",
+        "bytes": 257,
+        "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311"
+      },
+      "episodes": 500,
+      "invalid": [],
+      "checks": {
+        "reset": 500,
+        "read": 58289,
+        "pose": 58289,
+        "candidate": 349734,
+        "choose": 58289,
+        "clip": 58289,
+        "step": 58289
+      },
+      "published": {
+        "success": 500,
+        "mean_steps": 116.578,
+        "failed": []
+      },
+      "native": 500,
+      "chrome": 500,
+      "nativeEver": 500,
+      "chromeEver": 500,
+      "nativeFailed": [],
+      "chromeFailed": [],
+      "verdictMismatch": [],
+      "firstMismatch": [],
+      "nativeSteps": 58289,
+      "chromeSteps": 58289,
+      "ticks": 582890,
+      "operations": 641679,
+      "push": 17667,
+      "stay": 0,
+      "allCommandMatches": 495,
+      "allRGBMatches": null,
+      "allContactMatches": 500,
+      "numericObservationMatches": 469,
+      "maxCoverageError": 0.00006035674592030915,
+      "maxPoseError": 0.005860759566758134,
+      "maxActionError": 0.008148193359375
+    },
+    "283-100000": {
+      "versions": {
+        "python": "3.14.2",
+        "numpy": "2.4.6",
+        "bytes": 283,
+        "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311"
+      },
+      "episodes": 500,
+      "invalid": [],
+      "checks": {
+        "reset": 500,
+        "read": 150000,
+        "pose": 150000,
+        "idle": 150000,
+        "candidate": 900000,
+        "choose": 150000,
+        "clip": 150000,
+        "step": 150000
+      },
+      "published": {
+        "success": 496,
+        "ever": 498,
+        "failed": [
+          100026,
+          100098,
+          100107,
+          100468
+        ],
+        "mean_steps": 300,
+        "historical_size": 284
+      },
+      "native": 497,
+      "chrome": 496,
+      "nativeEver": 498,
+      "chromeEver": 498,
+      "nativeFailed": [
+        100026,
+        100107,
+        100468
+      ],
+      "chromeFailed": [
+        100026,
+        100098,
+        100107,
+        100468
+      ],
+      "verdictMismatch": [
+        100098
+      ],
+      "firstMismatch": [],
+      "nativeSteps": 150000,
+      "chromeSteps": 150000,
+      "ticks": 1500000,
+      "operations": 1800500,
+      "push": 31057,
+      "stay": 72211,
+      "allCommandMatches": 484,
+      "allRGBMatches": null,
+      "allContactMatches": 498,
+      "numericObservationMatches": 451,
+      "maxCoverageError": 0.03526609245889045,
+      "maxPoseError": 3.3179075198511327,
+      "maxActionError": 176.5376739501953
+    },
+    "283-300000": {
+      "versions": {
+        "python": "3.14.2",
+        "numpy": "2.4.6",
+        "bytes": 283,
+        "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311"
+      },
+      "episodes": 500,
+      "invalid": [],
+      "checks": {
+        "reset": 500,
+        "read": 150000,
+        "pose": 150000,
+        "idle": 150000,
+        "candidate": 900000,
+        "choose": 150000,
+        "clip": 150000,
+        "step": 150000
+      },
+      "published": null,
+      "native": 497,
+      "chrome": 497,
+      "nativeEver": 497,
+      "chromeEver": 498,
+      "nativeFailed": [
+        300105,
+        300297,
+        300476
+      ],
+      "chromeFailed": [
+        300105,
+        300297,
+        300476
+      ],
+      "verdictMismatch": [],
+      "firstMismatch": [
+        300105
+      ],
+      "nativeSteps": 150000,
+      "chromeSteps": 150000,
+      "ticks": 1500000,
+      "operations": 1800500,
+      "push": 31720,
+      "stay": 70532,
+      "allCommandMatches": 486,
+      "allRGBMatches": null,
+      "allContactMatches": 498,
+      "numericObservationMatches": 434,
+      "maxCoverageError": 0.5239143125334187,
+      "maxPoseError": 121.87838631179608,
+      "maxActionError": 310.9922466278076
+    },
+    "360-100000": {
+      "versions": {
+        "python": "3.14.2",
+        "numpy": "2.4.6",
+        "bytes": 360,
+        "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311"
+      },
+      "episodes": 500,
+      "invalid": [],
+      "checks": {
+        "reset": 500,
+        "read": 58612,
+        "mask": 58612,
+        "center": 58612,
+        "moment": 58612,
+        "axis": 58612,
+        "need": 58612,
+        "angle": 58612,
+        "rank": 58612,
+        "choose": 58612,
+        "clip": 58612,
+        "step": 58612
+      },
+      "published": null,
+      "native": 500,
+      "chrome": 500,
+      "nativeEver": 500,
+      "chromeEver": 500,
+      "nativeFailed": [],
+      "chromeFailed": [],
+      "verdictMismatch": [],
+      "firstMismatch": [
+        100004,
+        100017,
+        100094,
+        100118,
+        100280,
+        100464
+      ],
+      "nativeSteps": 58524,
+      "chromeSteps": 58612,
+      "ticks": 586120,
+      "operations": 645232,
+      "push": 22111,
+      "stay": 0,
+      "allCommandMatches": 492,
+      "allRGBMatches": 492,
+      "allContactMatches": 491,
+      "numericObservationMatches": 492,
+      "maxCoverageError": 0.6173392982850672,
+      "maxPoseError": 178.96616937484896,
+      "maxActionError": 325.9151916503906
+    },
+    "257-100000": {
+      "versions": {
+        "python": "3.14.2",
+        "numpy": "2.4.6",
+        "bytes": 257,
+        "pin": "27be6f38f7f6bae18d95d5cf1020db3eb769c311"
+      },
+      "episodes": 500,
+      "invalid": [],
+      "checks": {
+        "reset": 500,
+        "read": 60058,
+        "pose": 60058,
+        "candidate": 360348,
+        "choose": 60058,
+        "clip": 60058,
+        "step": 60058
+      },
+      "published": null,
+      "native": 500,
+      "chrome": 500,
+      "nativeEver": 500,
+      "chromeEver": 500,
+      "nativeFailed": [],
+      "chromeFailed": [],
+      "verdictMismatch": [],
+      "firstMismatch": [],
+      "nativeSteps": 60058,
+      "chromeSteps": 60058,
+      "ticks": 600580,
+      "operations": 661138,
+      "push": 18206,
+      "stay": 0,
+      "allCommandMatches": 495,
+      "allRGBMatches": null,
+      "allContactMatches": 500,
+      "numericObservationMatches": 471,
+      "maxCoverageError": 3.8885617614781154e-7,
+      "maxPoseError": 0.000035312705222168006,
+      "maxActionError": 0.00006103515625
+    }
+  }
+}
