@@ -431,6 +431,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('A pass requires contact and at least ten net effective turns in 60 s without a drop or warning. Chrome matched Python on all 768 command sequences and verdicts. Live sensor uses a new noise draw.',
       '通过需在 60 秒内接触过笔、净转至少十圈且没有落地或仿真警告。浏览器与原生 Python 的 768 组指令和判定全部一致。实时测量使用新噪声。'),
     'pen/load/README.md','pen/load/results.csv');
+  if(id==='pen'&&grip?.startsWith('rulf'))return row(t('Rulf Pen Lab · Full-state control','Rulf Pen Lab · 完整状态控制'),
+    t('Round six kept 1,017 earlier wins and rescued three more, reaching 1,020 of 1,024 pairs. Both diameters must pass. The author released three example starts. Chrome and native Python agreed in all 18 tests on verdicts, contacts, drops, interventions and the two-move decision packets.',
+      '作者第六轮在 1,024 对开局中保住原有 1,017 对，新增 3 对，共通过 1,020 对。两种笔径都要成功。公开了三组示例开局。Chrome 和原生 Python 的 18 局在成败、首次触笔、落地、干预和组合动作决策包上全部一致。'),
+    t('The controller uses full simulation state, geometry and previews. Both v1 and v2 are round-six menus. The three pairs were selected after evaluation. Contact trajectories can differ. Three complete trajectory hashes matched, and the largest turn difference was 0.00491.',
+      '控制器使用完整仿真状态、几何参数和预演。v1 和 v2 都是第六轮的菜单。三组开局由作者在评测后选出。接触轨迹会有数值差异。3 局的完整轨迹哈希一致，圈数差不超过 0.00491。'),
+    'pen/rulf/README.md','pen/rulf/results.json');
   if(id==='pen'&&grip?.startsWith('reach'))return row(t('Paired releases · 365 B and 1,000 B','同一开局 · 365 B 与 1,000 B'),
     t('In the author’s paired data the 16 mm result rose from 899 to 963 of 1,024. At 17.6 mm it rose from 434 to 489 of 512. These diameters were used in tuning or selection. The two new diameters, 14.4 and 19.2 mm, scored 377 → 372 and 290 → 427 of 512. Only the first two models run here.',
       '作者同开局数据中，16 毫米通过数从 899 增至 963，共 1,024 局。17.6 毫米从 434 增至 489，共 512 局。这两种笔径用于调优或筛选。未见过的 14.4 与 19.2 毫米各 512 局，分别为 377→372 和 290→427。此页可运行前两种模型。'),
@@ -491,6 +497,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Both runs reached 158/160. Chrome missed #18 and #134, the archive #24 and #159. They agreed on 156 outcomes. The wrists and state observations are idealized.',
       '同为 158/160，但浏览器第 18、134 局失败，作者记录第 24、159 局失败，逐局一致 156 次。使用理想化手腕和仿真真值。'),
     'dexcuber/README.md','dexcuber/held-out.csv',t('160 scrambles','160 局明细'));
+  if(id==='cyberdex')return row(t('CyberDex · Four timed motions','CyberDex · 四种定时手内操作'),
+    t('All 52 entry conditions passed in native Python and Chrome. The four nominal runs gave identical joint targets at every 2 ms step. On 72 additional tests the verdicts agreed in 71 cases.',
+      '本机 Python 与 Chrome 均通过全部 52 个入选条件。四项标准运行每 2 毫秒的关节目标逐值相同。另有 72 个扩展条件，其中 71 个判定一致。'),
+    t('A ball with a 3 mm smaller radius left the native hand at 11.4 s and stayed in the browser hand. Contact trajectories vary across builds. Each controller has 63 bytes of CMA-ES coefficients. Simulation only.',
+      '球半径减小 3 毫米时，本机在约 11.4 秒脱手，浏览器保留到结束。编译环境可影响接触轨迹。每项含 63 字节 CMA-ES 搜索系数，只测仿真。'),
+    'cyberdex/README.md','cyberdex/checks.json',t('All 124 conditions','124 项逐条件结果'));
   if(id==='wuji'&&task==='dice')return row(t('Wuji · Paired die releases','舞肌 · 翻骰子配对测试'),
     t('The same 256 seeds drove Lite and Paced at two release scales. With double offsets, Lite cleared the rolling test on 249 starts, up from 245. Paced cleared the strict test on 185, down from 230.',
       'Lite 和 Paced 都使用同一批 256 个开局，分别测试两档偏移。偏移加倍后，Lite 的连续翻转通过数从 245 升到 249，Paced 的严格通过数从 230 降到 185。'),

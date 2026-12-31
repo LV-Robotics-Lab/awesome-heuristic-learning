@@ -20,6 +20,9 @@ export function gripMenu(variant,t,svg){
     '<optgroup label="'+t('Same release · PR 22','同一开局 · PR 22')+'">'+
     option('reach',t('16 mm · Reach','16 mm · 伸指接笔'))+
     option('reach-wide',t('17.6 mm · Reach','17.6 mm · 伸指接笔'))+'</optgroup>'+
+    '<optgroup label="'+t('Rulf · Full state','Rulf · 完整状态')+'">'+
+    option('rulf','16 mm · Rulf')+
+    option('rulf-wide','17.6 mm · Rulf')+'</optgroup>'+
     '<optgroup label="'+t('Change the mass · 16 mm','换笔重 · 直径 16 mm')+'">'+
     masses.map((g,i)=>option(g,g+t(' g · ',' 克 · ')+[t('Light pen','轻笔'),t('Standard pen','标准笔'),t('Heavy pen','重笔')][i])).join('')+
     '</optgroup></select>'+svg('down')+'</label>';
@@ -61,7 +64,7 @@ export function destination(variant,mode,seed){
     if(seed)u.searchParams.set('seed',seed);
   }else{
     if(variant!=='standard')u.searchParams.set('grip',variant);
-    if(variant.startsWith('reach')&&seed)u.searchParams.set('seed',seed);
+    if((variant.startsWith('reach')||variant.startsWith('rulf'))&&seed)u.searchParams.set('seed',seed);
     u.hash='pen';
   }
   return u;

@@ -28,9 +28,10 @@ import {settings as yamOptions,controls as yamControls} from './demoparty/contro
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
+import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
-import {handControls} from './wuji/controls.js?v=step6';
-import {attachChecks} from './checks.js?v=bones1';
+import {handControls} from './wuji/controls.js?v=rulf1';
+import {attachChecks} from './checks.js?v=rulf1';
 import {g1Family} from './g1flip/controls.js?v=bones1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -44,8 +45,9 @@ import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
 import {annotations} from './inspect.js?v=traffic1';
-import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=catch1';
+import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=rulf1';
 import {reachControls} from './pen/reach/menu.js';
+import {rulfControls} from './pen/rulf/menu.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -138,7 +140,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','boneseed','kori-load','wuji','dexcuber','dex-keypoints','kws','wake-score','ftlc','emnist','ink396','nlp-rules','lambda-star','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','boneseed','kori-load','wuji','cyberdex','dexcuber','dex-keypoints','kws','wake-score','ftlc','emnist','ink396','nlp-rules','lambda-star','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt'].includes(id));
 function tablePicker(id){
   const select=document.createElement('select');
   select.className='table-source';
@@ -314,6 +316,7 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('line');
     url.searchParams.delete('sample');
     url.searchParams.delete('move');
+    if(active==='cyberdex')for(const k of ['dexMove','dexTrial'])url.searchParams.delete(k);
     if(active==='dex-keypoints')for(const k of ['dexHand','dexMove','dexPolicy'])url.searchParams.delete(k);
     if(active==='dexcuber')for(const k of ['scramble','planner'])url.searchParams.delete(k);
     if(active==='wuji')for(const k of ['wuji','wujiSeed','wujiWide'])url.searchParams.delete(k);
@@ -371,7 +374,7 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='boneseed'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='boneseed'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score'].includes(id)?'commands':id==='kori-load'?'pen':id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   // Interactive tasks that run in response to user input own their controls.
   if(['swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
@@ -467,13 +470,14 @@ function choose(id,scroll=false,restore=null){
   const menu=sensor?[sensorOptions,sensorControls]:tableMenus[tabletop?.dir];
   const loadStudy=id==='kori-load';
   const family=id==='elf3'?elf3(search,tr,signal):id==='r1'?danceView(search,tr):g1Family(id,search,tr);
-  const options=id==='r1'?family.options:id==='agendex'?graspOptions(search):family?.flip||family?.recover||family?.track||family?.pulse||family?.elf?family.options:loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'||id==='dex-keypoints'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
+  const options=id==='r1'?family.options:id==='agendex'?graspOptions(search):family?.flip||family?.recover||family?.track||family?.pulse||family?.elf?family.options:loadStudy?loadSettings(search):id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
   const posePolicy=id==='kori-five'&&options?.policy==='gerald';
   const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
-  const source=window.catalog.entries.find(e=>e.id===entry);
-  const reach=id==='pen'?reachControls(search,tr,svg):null;
+  const reach=id==='pen'?reachControls(search,tr,svg)??rulfControls(search,tr,svg):null;
   const loadUI=loadStudy?loadControls(options,tr,svg):reach;
   const grip=reach?.grip??(id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard');
+  const listingId=reach?(grip.startsWith('rulf')?'rulf':'pen-reach'):entry;
+  const source=window.catalog.entries.find(e=>e.id===listingId);
   const walker=id==='g1walk'?keyboardUI(tr):null;
   const rawKind=pool?.scene==='gait'?tr('Parameters','参数'):id==='envpool'&&pool.scene==='cheetah'?tr('Excerpt','原文节选'):tr('Original','原始代码');
   const mediaName=source.media||source.films? id==='tanks'?tr('Original plot','原图'):tr('Original video','原视频'):tr('Project details','项目资料');
@@ -537,6 +541,7 @@ function choose(id,scroll=false,restore=null){
         '前 48 拍后强制切换到指定动作。用开局 23660003 对比 17.5 克和 70 克两种笔重。'),
     pen:tr('One reading of the pen’s height and direction sets the start. The same eight poses then repeat.','只在松笔时读取一次高度和方向，选好起点后循环执行八个手势。'),
     wuji:hand?.note,
+    cyberdex:hand?.note,
     dexcuber:hand?.note,
     'dex-keypoints':hand?.note,
     r1:tr('Blue is the reference dance. The silver robot balances in MuJoCo with feedback from its joints and IMU. Orange rings mark foot contacts. Choose Inspect plan to pause after a solve.', '蓝色为参考舞步，银色机器人根据关节和惯性反馈在 MuJoCo 中维持平衡。橙圈标记足底接触。点“查看规划”可在一次求解后停下。'),
@@ -625,7 +630,7 @@ function choose(id,scroll=false,restore=null){
     playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
   });
   let paintHand;
-  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.wuji-double,.load-decision,.dex-options select,.dk-controls select,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key,.g1-inspect,.g1-pulse select,.elf-key')];
+  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.wuji-double,.load-decision,.dex-options select,.dk-controls select,.cy-controls select,.cy-controls button,.cy-joint,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key,.g1-inspect,.g1-pulse select,.elf-key')];
   const en=()=>{for(const el of actions)el.disabled=!ready||finishing};
   en();
   function buttons(){
@@ -719,17 +724,17 @@ function choose(id,scroll=false,restore=null){
   function listing(){
     selected=-1;
     code.replaceChildren();
-    const listingId=reach?'pen-reach':id;
+    const traceId=reach?listingId:id;
     rows=task.lines.map((line,i)=>{
       const r=document.createElement('div'),button=document.createElement('button');
       button.className='statement';
-      button.setAttribute('aria-controls','note-'+listingId+'-'+i);
+      button.setAttribute('aria-controls','note-'+traceId+'-'+i);
       button.onclick=()=>lineFocus(i);
       const num=document.createElement('b'),statement=document.createElement('code');
       num.textContent=i+1;statement.append(pretty(line));
       button.append(num,statement);r.append(button);code.append(r);return r;
     });
-    explainCode=annotations(listingId,task,tr,intro,rows);
+    explainCode=annotations(traceId,task,tr,intro,rows);
     if(reach)explainCode=reach.inspect(task,intro,explainCode);
     markSelection();originals();
     explainCode({values:[]},mode==='guide',selected);
@@ -858,8 +863,8 @@ function choose(id,scroll=false,restore=null){
   async function init(){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
-      const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=pulse');
-      worker=new Worker(new URL('./worker.js?v=catch1',import.meta.url),{type:'module'});
+      const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=rulf1');
+      worker=new Worker(new URL('./worker.js?v=rulf1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -926,9 +931,10 @@ function choose(id,scroll=false,restore=null){
   slider.onchange=()=>{if(slider.value==='trace')show('trace');clock=0;buttons()};
   if(hand){
     function switchHand(name,seed,settings={}){
-      const target=name==='dexcuber'||name==='ball'||name==='dex-keypoints'?name:'wuji';
+      const target=name==='dexcuber'||name==='ball'||name==='dex-keypoints'||name==='cyberdex'?name:'wuji';
       const url=new URL(location.href);
-      for(const key of ['line','thumb','duration','ballPolicy','ballTrial','dexHand','dexMove','dexPolicy','wuji','wujiSeed','wujiWide','scramble','planner'])url.searchParams.delete(key);
+      for(const key of ['line','thumb','duration','ballPolicy','ballTrial','dexHand','dexMove','dexPolicy','dexTrial','wuji','wujiSeed','wujiWide','scramble','planner'])url.searchParams.delete(key);
+      if(target==='cyberdex')setCyberTrial(url,settings);
       if(target==='dex-keypoints')setKeypoints(url,settings);
       if(target==='wuji'&&name!=='pinky')url.searchParams.set('wuji',name);
       if(seed!=null)url.searchParams.set('wujiSeed',String(seed));
@@ -1002,7 +1008,7 @@ function choose(id,scroll=false,restore=null){
     const gripPicker=q('.pen-grip select');
     gripPicker.value=grip;
     gripPicker.onchange=()=>{
-      if(Number(gripPicker.value)||gripPicker.value.startsWith('reach'))return changePen(gripPicker.value);
+      if(Number(gripPicker.value)||/^(reach|rulf)/.test(gripPicker.value))return changePen(gripPicker.value);
       const url=new URL(location.href);
       if(gripPicker.value==='standard')url.searchParams.delete('grip');
       else url.searchParams.set('grip',gripPicker.value);
@@ -1112,7 +1118,7 @@ function choose(id,scroll=false,restore=null){
   };
   if(physics)q('.home').onclick=()=>stage?.home();
   q('.notes').onclick=()=>{
-    window.dispatchEvent(new CustomEvent('notes',{detail:entry}));
+    window.dispatchEvent(new CustomEvent('notes',{detail:listingId}));
     if(id==='mnist'){
       const btn=document.querySelector('[data-media="'+({154:'cranmer154',147:'solstice147',130:'solstice130',128:'film-0',96:'film-1',78:'film-2',80:'film-3'}[task?.raw?.length])+'"]');
       if(btn&&btn.getAttribute('aria-pressed')==='false')btn.click();

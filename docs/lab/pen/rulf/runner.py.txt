@@ -1,0 +1,257 @@
+"""Execute the pinned Rulf Python logic with synchronous MuJoCo WASM calls.
+
+Instrument a temporary AST, leaving the Apache source files and rules intact.
+Only the native bindings, the suspend points and scheduling of the first
+independent branch differ. No commands or forecasts are loaded from disk.
+"""
+import ast
+import json
+import sys
+from types import SimpleNamespace
+from hashlib import sha256
+
+import numpy as np
+
+
+def encode(value):
+    return json.dumps(value, separators=(',', ':'), allow_nan=False, default=lambda x:x.item())
+
+
+def axis(quat):
+    w, x, y, z = quat.T
+    return np.stack((1-2*(y*y+z*z), 2*(x*y+w*z), 2*(x*z-w*y)), axis=-1)
+
+
+class Directory:
+    def __init__(self, texts, key=None):
+        self.texts, self.key = texts, key
+
+    def __truediv__(self, key):
+        return Directory(self.texts, key)
+
+    def read_bytes(self):
+        return self.texts[self.key].encode()
+
+
+def source(name, code):
+    env = {'__name__':name}
+    exec(compile(code, name, 'exec'), env)
+    return SimpleNamespace(**env)
+
+
+# The original improve() reads only the first check, the starting state and
+# the table. Run its search as soon as these are available, before writing
+# the first live target. No later result can influence the chosen action.
+FIRST_CHECK = """
+if t == 0:
+    p.first = ck
+    if p.version != 'base':
+        correction = yield from search(fs, p, raw, target, ck)
+        p.rescue = correction
+        if correction is not None and correction['answer']['index'] >= 0:
+            final, path, mid_state, extra = yield from actout(p, fs, target, raw, ck, correction)
+            return final, path
+"""
+
+def instrument(text):
+    add = {
+        220: "if k: p.curve = curve(block[:4*k0+1], hit)",
+        244: "yield at('menu',244,count=len(menu),depth=details['depth'])",
+        249: "yield at('original',249,forecast=m,cap=cap,grade=original['grade'],curve=p.curve)",
+        258: "yield at('single',257,index=i,move=a,forecast=m,grade=grade,curve=p.curve)",
+        267: "yield at('picked',266,index=j,count=len(rows),valid=len(possible))",
+        274: "p.bind(target); yield at('goals',274,head=target[0,:3].tolist())",
+        288: "yield at('project',288,tick=t,forecast=m,work=k,curve=curve(normal[0]['q'],m['floor']))",
+        290: "yield at('sense',290,tick=t,mode=details['mode'],depth=details['depth'])",
+        309: FIRST_CHECK,
+        354: "p.curve=curve(points[:4*end+1],int(4*pos+hit[0]) if len(hit) else -1)",
+        376: "yield at('request',376,active=pkt is not None,rows=pkt['rows'] if pkt else [])",
+        381: "yield at('screen',380,count=len(plan),active=fs.relay_calls[-1]['leaves'][0]['outputs']['report']['active'])",
+        393: "yield at('bridge',393,index=j,move=m,measured=fact,eligible=bool(trial['eligible']),curve=p.curve)",
+        399: "yield at('choose',398,index=a['index'],valid=good,count=len(facts),move=plan[a['index']] if a['index']>=0 else [])",
+        413: "yield at('first',413,move=first,cut=cut,shift=shift,pulse=pulse)",
+        417: "yield at('switch',417,cut=cut,phase=phase,shift=shift,pulse=pulse)",
+        436: "yield at('project',436,tick=t,forecast=m,work=k,curve=curve(normal[0]['q'],m['floor']))",
+        438: "yield at('sense',438,tick=t,mode=details['mode'],depth=details['depth'])",
+    }
+    class Observe(ast.NodeTransformer):
+        def visit_Assign(self, node):
+            if node.lineno in [295,445]:
+                if node.value.func.id != 'choose':
+                    raise ValueError('Unexpected call')
+                node.value = ast.copy_location(ast.YieldFrom(value=node.value),node.value)
+            if node.lineno in [310,414,418,460]:
+                if node.value.func.attr != 'advance':
+                    raise ValueError('Unexpected call')
+                node.value.func.attr = 'live'
+                node.value = ast.copy_location(ast.YieldFrom(value=node.value),node.value)
+            return self.generic_visit(node)
+
+        def generic_visit(self, node):
+            result=super().generic_visit(node)
+            if isinstance(node, ast.stmt) and node.lineno in add:
+                extra = ast.parse(add.pop(node.lineno)).body
+                for part in extra:
+                    ast.increment_lineno(part,node.lineno-1)
+                return [result,*extra]
+            return result
+
+    tree = ast.parse(text, filename='physics.py')
+    tree.body = [stmt for stmt in tree.body if stmt.lineno >= 20]
+    tree = Observe().visit(tree)
+    if add:
+        raise ValueError('Unexpected Rulf layout '+str(sorted(add)))
+    return compile(ast.fix_missing_locations(tree),'physics.py','exec')
+
+
+def curve(q, floor):
+    n = min(len(q)-1, floor if floor > 0 else 1200)
+    limit = min(192, n)
+    stride = 3
+    times = [*range(0, limit, stride), limit]
+    return [limit,stride,[round(1000*float(q[i,24])) for i in times]]
+
+
+monitor = sys.monitoring
+monitor.use_tool_id(monitor.PROFILER_ID,'Rulf hand')
+calls = []
+
+
+def path(frame):
+    names = []
+    while frame:
+        code = frame.f_code
+        if code.co_filename in ('physics.py','flows.py','sustain.py','start.py'):
+            names.append('play' if code.co_name=='<lambda>' else code.co_qualname)
+        elif code.co_name in ('live','advance','restore','snapshot'):
+            names.append(code.co_name)
+        elif code.co_filename.endswith('.py') and '/methods/' in '/'+code.co_filename:
+            names.append(code.co_filename.split('/')[-2])
+        frame = frame.f_back
+    return ' › '.join(names[::-1])
+
+
+def entered(code, offset):
+    calls.append(path(sys._getframe(1)))
+
+
+monitor.register_callback(monitor.PROFILER_ID, monitor.events.PY_START, entered)
+
+
+def register(fn):
+    monitor.set_local_events(monitor.PROFILER_ID, fn.__code__, monitor.events.PY_START)
+
+
+def at(action,line,**data):
+    stack = path(sys._getframe(1))
+    out = dict(action=action,line=line,path=stack,calls=calls.copy(),**data)
+    calls.clear()
+    return out
+
+
+def install(bundle, initial):
+    global lib, programs, hand
+    data=json.loads(bundle)
+    texts=data['texts']
+    release=json.loads(texts['release.json'])
+    for key, code in texts.items():
+        if key != 'release.json' and sha256(code.encode()).hexdigest()!=release['files'][key]:
+            raise ValueError('Unexpected Python file '+key)
+    if sha256(initial.encode()).hexdigest()!=release['inputs']['sources/start.py']:
+        raise ValueError('Starting controller mismatch')
+    start=source('start.py',initial)
+    flows=source('flows.py',texts['flows.py'])
+    sustain=source('sustain.py',texts['sustain.py'])
+    env=dict(__name__='physics', np=np,ev=SimpleNamespace(axis=axis),play=start.play,h=flows.sha,
+             H=flows.digest,sustain=sustain.summarize,curve=curve,at=at)
+    exec(instrument(texts['physics.py']),env)
+    lib=SimpleNamespace(**env)
+    programs={k:flows.Program(Directory(texts),release,k) for k in ('v1','v2')}
+    for program in programs.values():
+        for method in program.methods.values():
+            register(method)
+    for fn in (start.play,flows.Program.evaluate,flows.Program.relay,sustain.summarize,
+               lib.goals,lib.classify,lib.rule,lib.chain,lib.project,lib.probe,lib.foresee,
+               lib.request,lib.history,lib.Plant.score,lib.Guard.score,lib.search,lib.choose,lib.actout):
+        register(fn)
+
+    class Hand(lib.Guard):
+        def __init__(self, scene, version, simulation):
+            self.scene, self.version=scene,version
+            self.simulation=simulation
+            self.data,self.scratch=simulation.live,simulation.branch
+            self.r,self.half=self.data.radius,self.data.half
+            self.rescue=self.first=None
+
+        def bind(self, targets):
+            self.simulation.setTargets(encode(targets.tolist()))
+
+        def snapshot(self, d):
+            return bytes(d.snapshot().to_py())
+
+        def restore(self, d, raw):
+            d.restore(raw)
+            if self.snapshot(d)!=raw:
+                raise ValueError('Incomplete integration state')
+
+        def advance(self,d,targets,start,n,phase,delay,pulse,touch,q):
+            if d is not self.scratch:
+                raise ValueError('Preview attempted in the main world')
+            out=d.preview(start,n,phase,delay,pulse)
+            q[:4*n+1]=np.frombuffer(out.to_py(),dtype='<f8').reshape(-1,29)
+            if not np.isfinite(q[:4*n+1]).all():
+                raise ValueError('Invalid projection')
+            return (touch or d.contact() or None,4*n,False)
+
+        def live(self,d,targets,start,n,phase,delay,pulse,touch,q):
+            if d is not self.data:
+                raise ValueError('Real motion attempted in a preview')
+            q[0]=np.frombuffer(d.position().to_py(),dtype='<f8')
+            for i in range(n):
+                tick=start+i
+                modify=pulse if delay<=i<delay+6 else 0
+                d.write(tick,phase,modify)
+                yield at('write',104 if modify else 102,tick=tick,phase=phase,pulse=modify)
+                for j in range(4):
+                    contact=d.step()
+                    k=4*i+j+1
+                    if touch is None and contact:
+                        touch=4*start+k
+                    q[k]=np.frombuffer(d.position().to_py(),dtype='<f8')
+                    yield at('step',107,step=4*start+k,touch=touch)
+            if not np.isfinite(q[:n*4+1]).all():
+                raise ValueError('Invalid live motion')
+            return (touch,n*4,False)
+
+    hand=Hand
+    for fn in (Hand.advance, Hand.restore, Hand.snapshot):
+        register(fn)
+    return sys.version.split()[0]+' / '+np.__version__
+
+
+def begin(scene, version, eye, simulation):
+    global player,result,tracker,program
+    program=programs['v1' if version=='v1' else 'v2']
+    program.relay_calls.clear()
+    tracker=hand(scene,version,simulation)
+    result=None
+    calls.clear()
+    player=lib.control(tracker,program,json.loads(eye))
+
+
+def next_call():
+    global result
+    try:
+        return encode(next(player))
+    except StopIteration as stop:
+        result,q=stop.value
+        return encode(at('judge',92,passed=result['passed'],floor=result['floor'],
+                         turns=result['turns'],actions=result['actions'],
+                         sustained=result['sustain']['sustained']))
+
+
+def audit_report():
+    if result is None:
+        raise ValueError('No complete run')
+    return encode(dict(stats=result,first=tracker.first,relay=tracker.rescue,
+                       reports=program.relay_calls))

@@ -1,0 +1,55 @@
+.stage-head:has(.rulf-method) .rulf-pair select{width:5.2ch;padding-inline-end:15px}
+.rulf-method button[aria-pressed=true]{background:#553621;color:#ffbc94}
+.stage:has(.rulf-method) .measure{gap:6px;justify-content:space-between}
+.stage:has(.rulf-method) .measure>span{gap:6px;white-space:nowrap}
+.rulf-chart{position:absolute;left:53%;transform:translateX(-50%);bottom:63px;width:min(48%,234px);padding:6px 10px;background:#111613ed;border:1px solid #3b4641;border-radius:7px;pointer-events:none;font-variant-numeric:tabular-nums;color:#ecf2ed}
+.rulf-chart>div{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px}
+.rulf-chart b{font-weight:520;color:#b4e6d7}
+.rulf-chart.selected b{color:#ffb994}
+.rulf-chart span{font:12px var(--mono)}
+.rulf-chart small{display:block;color:#c8ccca;margin-top:2px;font-size:11px;white-space:nowrap}
+.rulf-chart svg:not(#wave){width:100%;height:33px;margin-block:4px}
+.rulf-chart path{fill:none;stroke-linecap:round}
+.rulf-chart .rulf-axis{stroke:#45504b;stroke-width:1}
+.rulf-chart .rulf-curve{stroke:#8fdccb;stroke-width:2}
+.rulf-chart circle{stroke:none;fill:#8fdccb}
+.rulf-chart.dropping circle{fill:#ffa87f}
+.rulf-chart.dropping .rulf-curve{stroke:#ffb089}
+.rulf-inspect{background:#121713;color:#d6ded5;border-radius:9px;padding:12px 14px;margin-top:12px}
+.rulf-inspect dl{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0;gap:6px 14px;font-size:12px}
+.rulf-inspect dd{color:#b7e3d6;font:12px/1.35 var(--mono);margin:0;overflow-wrap:anywhere}
+.rulf-inspect summary{color:#ffba96;font-size:13px;cursor:pointer;margin-top:12px}
+.rulf-inspect table{width:100%;font-size:12px;line-height:1.65;margin-block:7px}
+.rulf-inspect :is(td,th){font:12px var(--mono);text-align:right;padding-block:4px}
+.rulf-inspect th{text-align:left;color:#f4e9df}
+.rulf-inspect thead th{text-align:right}
+.rulf-inspect thead th:first-child{text-align:left}
+.rulf-inspect tr:nth-child(even){background:#252924}
+.rulf-inspect details p{font-size:12px}
+.rulf-inspect a{color:#ffba96}
+.rulf-on{background:#643720;color:#fff0e3;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rulf-files{position:sticky;top:0;display:block;font:12px var(--mono);max-width:90%;background:#28312a;color:#f3f4ee;border:1px solid #556257;padding:5px 8px;border-radius:6px;margin-bottom:8px;cursor:pointer}
+.compact:has(.rulf-files){font-size:13px;line-height:1.58}
+@container stage (max-width:510px){
+  .stage:has(.rulf-method) .measure>span{display:grid;gap:2px}
+  .stage:has(.rulf-method) .measure{justify-content:space-around}
+  .stage:has(.rulf-method) .pen-grip select{max-width:50cqw}
+  .rulf-chart{left:56%;bottom:59px;width:min(49%,207px);padding:6px 8px}
+  .rulf-chart>div,.rulf-chart span,.rulf-chart small{font-size:10px}
+}
+@container stage (max-width:365px){
+  .stage-head:has(.rulf-method) .elapsed{position:static;margin-left:0;padding:0;font-size:10px}
+  .stage-head:has(.rulf-method){justify-content:space-between}
+  .stage-head:has(.rulf-method) .rulf-pair{padding-inline:3px}
+  .stage-head:has(.rulf-method) .start-method button{font-size:10px;padding:5px 4px}
+  .stage:has(.rulf-method) .pool-finish{font-size:10px;padding:5px}
+  .stage:has(.rulf-method) .home{right:7px;width:25px;height:25px}
+  .rulf-chart{left:56%;width:45%;padding:4px}
+  .rulf-chart>div,.rulf-chart span,.rulf-chart small{font-size:9px}
+  .rulf-chart svg:not(#wave){height:23px;margin-block:1px}
+}
+@media(max-width:430px){
+  .rulf-inspect{padding:8px}
+  .rulf-inspect dl{gap:5px 8px}
+  .rulf-inspect dd,.rulf-inspect :is(td,th){font-size:10.5px}
+}

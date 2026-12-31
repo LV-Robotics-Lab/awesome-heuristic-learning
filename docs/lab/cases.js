@@ -10,6 +10,7 @@ window.labCases = {
   jepa4868:['Tabletop','桌面操作','Tang · Approach','4,868 B','physics'],
   'kori-load':['Pen spinning','转笔','Unitree Dex5-S','50 Hz','physics'],
   pen: ['Pen spinning','转笔','Unitree Dex5-S','365 B','physics'],
+  cyberdex:['In-hand skills','掌内操作','21 DoF','63 B','physics'],
   wuji:['Balls & die','掌内双球','Wuji Hand','208 B','physics'],
   'dex-keypoints':['Retarget','重定向','Unitree Dex5-S','358 B','physics'],
   dexcuber:['DexCuber','双手魔方','Wuji × 2','CFOP','physics'],

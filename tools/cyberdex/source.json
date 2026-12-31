@@ -1,0 +1,20 @@
+{
+  "repo": "https://github.com/CyberOrigin2077/CyberStudio",
+  "commit": "aa0dafb0371ec61d8a6f270029203cae5b74cab1",
+  "sha256": {
+    "NOTICE": "970a0afe8755b4b1f1edd9dd28cf00fd3398c38b2670808c1469c87ccf42b7e8",
+    "LICENSE-DATA": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "CyberAgent/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "CyberAgent/README.md": "32d78c0c14b3a099cd6d1ff750deb9ea78b755521e85165b0a756a257513ceb6",
+    "CyberAgent/cyberstudio/web/assets/physics/inhand.json": "6aab6775d689730028b960834277a0f477dee1029a205bd3f6394a289fc9d621",
+    "CyberAgent/tests/test_inhand.py": "78dce385c580bdf0d881f1dce721b969a99f212e2b12c419bfb52d0abc686898",
+    "CyberAgent/tools/physics/rig.py": "061fbf79ab5e4b2b9a74d73c6bf84cfba37fa7ebbb8e2688da7b33bb367c95c8",
+    "CyberAgent/tools/physics/inhand.py": "79beeab7df66f263e0470b6f2f0663986e297b675d2033af8e130565b9783aa5",
+    "CyberAgent/tools/physics/cyberdex/right.xml": "352f4b7717a3aee276fffe840e0e99b56a8abf898f9b22b27cf9df4fd7f861e9",
+    "CyberAgent/tools/physics/cyberdex/meshes.npz": "c1b93f85927b067b81225dfc0b21cd1b69dab24ebe2950d6692b8a1cfc49904f",
+    "CyberAgent/tools/physics/cyberdex/inhand/spin.json": "760592de886bbd7bfa14615ea193bc337ee5b116a19aef18376b6715c52d363c",
+    "CyberAgent/tools/physics/cyberdex/inhand/cube.json": "fa94a832e0f8f4e346796515ce25867962decc30dce25fdde718e44a8242c66d",
+    "CyberAgent/tools/physics/cyberdex/inhand/roll.json": "3d2ad2bb4ce785ba2f7f6f0544a75a7e4e2098070d241db491ac35255bc74d58",
+    "CyberAgent/tools/physics/cyberdex/inhand/knob.json": "ee000c636bf09f6b13f3a6104f6d97004d1c353e85a1ffae64732d728683e2a2"
+  }
+}

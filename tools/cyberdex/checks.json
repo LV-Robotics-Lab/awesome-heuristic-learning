@@ -1,0 +1,4232 @@
+{
+  "revision": "aa0dafb0371ec61d8a6f270029203cae5b74cab1",
+  "native": "Darwin arm64",
+  "chrome": "159.0.8154.113",
+  "summaries": {
+    "spin": {
+      "checked": 33,
+      "matched": 32,
+      "entryChecked": 13,
+      "entryPassed": 13,
+      "entryMatched": 13
+    },
+    "cube": {
+      "checked": 33,
+      "matched": 33,
+      "entryChecked": 13,
+      "entryPassed": 13,
+      "entryMatched": 13
+    },
+    "roll": {
+      "checked": 33,
+      "matched": 33,
+      "entryChecked": 13,
+      "entryPassed": 13,
+      "entryMatched": 13
+    },
+    "knob": {
+      "checked": 25,
+      "matched": 25,
+      "entryChecked": 13,
+      "entryPassed": 13,
+      "entryMatched": 13
+    }
+  },
+  "cases": [
+    {
+      "move": "spin",
+      "trial": "rest",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.892152420407115,
+        "off_axis_turns": 1.0045408668111877,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0102,
+        "contacts": 1.982,
+        "drift_mm": 40.749300282881116,
+        "lean_deg": 60.9241172381644,
+        "depth_mm": 0.32908359768800177,
+        "deepest_mm": 3.261677048023104,
+        "servo_at_limit": 0.008214285714285714
+      },
+      "samples": {
+        "commands": 10000,
+        "targets": 210000,
+        "changed": 0,
+        "maxCtrlRad": 0,
+        "maxJointRad": 0.15610219295859035,
+        "maxCentreMM": 8.811877130175574,
+        "maxTurns": 0.07518032800709484,
+        "maxLeanDeg": 46.70005646434596,
+        "firstJointGap": 5092
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.05610162639127836,
+        "lean_deg": -3.1994559799382216,
+        "no_contact": 0.00010000000000000113
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-1",
+      "offset": [
+        0.0000709297482015403,
+        0.002702782177955612,
+        -0.0021350423236821976
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.913201936714652,
+        "off_axis_turns": 0.8736398774562574,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.01,
+        "contacts": 1.9925,
+        "drift_mm": 42.987950263498284,
+        "lean_deg": 72.69314129156342,
+        "depth_mm": 0.3275981171993741,
+        "deepest_mm": 3.091347280334854,
+        "servo_at_limit": 0.008004761904761905
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0000033654991078435614,
+        "lean_deg": -0.000017647239673124204,
+        "no_contact": 0.0000999999999999994
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-2",
+      "offset": [
+        0.002691896682823463,
+        -0.0011290112879370872,
+        -0.0004600413061645461
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.94166405489561,
+        "off_axis_turns": 0.6695203450948785,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0102,
+        "contacts": 1.9845,
+        "drift_mm": 45.206507465575775,
+        "lean_deg": 76.7639498948026,
+        "depth_mm": 0.3268059292044152,
+        "deepest_mm": 2.712845246083978,
+        "servo_at_limit": 0.007976190476190477
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0000065418285863927395,
+        "lean_deg": -0.0050993176595710565,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-3",
+      "offset": [
+        0.0019662155629226507,
+        -0.0005448051817850323,
+        0.00029756212603835696
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.909788754508723,
+        "off_axis_turns": 0.8653992284941058,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0089,
+        "contacts": 1.9846,
+        "drift_mm": 43.88248896554698,
+        "lean_deg": 97.3851604169671,
+        "depth_mm": 0.3271727686030448,
+        "deepest_mm": 3.1273932619026446,
+        "servo_at_limit": 0.008204761904761904
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.022913518537444943,
+        "lean_deg": 18.451597367099893,
+        "no_contact": 0.0008000000000000004
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-4",
+      "offset": [
+        -0.00283464532054159,
+        0.0015210786520488395,
+        0.0002288598793156693
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.963173486840702,
+        "off_axis_turns": 0.674886182796179,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.009,
+        "contacts": 1.987,
+        "drift_mm": 36.934980959127095,
+        "lean_deg": 80.83657987581589,
+        "depth_mm": 0.32870258957510917,
+        "deepest_mm": 2.934165982466909,
+        "servo_at_limit": 0.008014285714285715
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.08343568791278422,
+        "lean_deg": 6.032291950975264,
+        "no_contact": -0.0012000000000000014
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-5",
+      "offset": [
+        -0.001021609701005447,
+        0.001730572220570426,
+        -0.0011808310242501301
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.923591049787458,
+        "off_axis_turns": 0.8786368687052067,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0102,
+        "contacts": 1.9798,
+        "drift_mm": 40.87397187166349,
+        "lean_deg": 71.51990474582134,
+        "depth_mm": 0.32760897828449975,
+        "deepest_mm": 3.5543149242182186,
+        "servo_at_limit": 0.008214285714285714
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.01237835879437732,
+        "lean_deg": -5.309741538077773,
+        "no_contact": 0.000700000000000001
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-6",
+      "offset": [
+        -0.000279012663116091,
+        -0.0021957498165170114,
+        -0.0005813220813172247
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.941890531950268,
+        "off_axis_turns": 0.6509913723704114,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0089,
+        "contacts": 1.9749,
+        "drift_mm": 40.51578453119762,
+        "lean_deg": 69.5944946733261,
+        "depth_mm": 0.32644590958292596,
+        "deepest_mm": 3.35605706305446,
+        "servo_at_limit": 0.007961904761904762
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.01095540719956034,
+        "lean_deg": -5.128765094276503,
+        "no_contact": -0.0008999999999999998
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-7",
+      "offset": [
+        -0.0017792685559431024,
+        -0.001426119957348903,
+        0.0015021880357803156
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.89282278601144,
+        "off_axis_turns": 0.8622818067874896,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0099,
+        "contacts": 1.9855,
+        "drift_mm": 38.321750060371585,
+        "lean_deg": 59.66514647828552,
+        "depth_mm": 0.3279595955916665,
+        "deepest_mm": 3.478783036033786,
+        "servo_at_limit": 0.00811904761904762
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.022844929624799448,
+        "lean_deg": -0.000013774662718901709,
+        "no_contact": 0.00020000000000000052
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-8",
+      "offset": [
+        -0.0013175474520837605,
+        -0.00008885415341018965,
+        0.002884423198807432
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.969645230578466,
+        "off_axis_turns": 0.7557693514180749,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0096,
+        "contacts": 1.9873,
+        "drift_mm": 38.487736726477216,
+        "lean_deg": 96.60677577521514,
+        "depth_mm": 0.3272349562230869,
+        "deepest_mm": 3.4574679261826016,
+        "servo_at_limit": 0.008076190476190476
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.05055568452047865,
+        "lean_deg": -1.131492725871695,
+        "no_contact": -0.00010000000000000113
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-9",
+      "offset": [
+        0.0027699431619827206,
+        0.0013487396446412018,
+        0.0002473611332846053
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.91455022138623,
+        "off_axis_turns": 0.8469220128134389,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0113,
+        "contacts": 1.9969,
+        "drift_mm": 44.08316552893089,
+        "lean_deg": 65.61237374190547,
+        "depth_mm": 0.32731409019271196,
+        "deepest_mm": 3.262327009858665,
+        "servo_at_limit": 0.007966666666666667
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.006733742658516562,
+        "lean_deg": 0.00012118073178157829,
+        "no_contact": 0.0004999999999999987
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "start-10",
+      "offset": [
+        -0.001338652775727775,
+        -0.0020360879473492388,
+        0.0028195524792967953
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.904525499084222,
+        "off_axis_turns": 0.985164322399001,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0105,
+        "contacts": 1.9804,
+        "drift_mm": 38.508062391426044,
+        "lean_deg": 86.33460115630913,
+        "depth_mm": 0.3295922237877948,
+        "deepest_mm": 2.8762277313622713,
+        "servo_at_limit": 0.0081
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.000011366557401970567,
+        "lean_deg": 0.00016068656842094242,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "mu-0.9",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.922582775067337,
+        "off_axis_turns": 1.0457033242930331,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0099,
+        "contacts": 1.9709,
+        "drift_mm": 40.85383657364613,
+        "lean_deg": 103.47692356263036,
+        "depth_mm": 0.3205736979189696,
+        "deepest_mm": 3.2722193145268768,
+        "servo_at_limit": 0.008271428571428572
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.01124931006258656,
+        "lean_deg": 36.64346193469777,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "mu-1.3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.782330350077343,
+        "off_axis_turns": 0.5460253268489854,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.008,
+        "contacts": 1.993,
+        "drift_mm": 40.06841539784838,
+        "lean_deg": 64.60046247316261,
+        "depth_mm": 0.33351403690398324,
+        "deepest_mm": 3.226494105293583,
+        "servo_at_limit": 0.008104761904761905
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.023752694268182495,
+        "lean_deg": 0.4449476855353396,
+        "no_contact": -0.0009999999999999992
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "mu-0.4",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 58,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": 0.09025471106126164,
+        "off_axis_turns": 0.20082382069054647,
+        "seconds": 0.116,
+        "lost_at_s": 0.11600000000000009,
+        "no_contact": 0.15517241379310345,
+        "contacts": 1.5689655172413792,
+        "drift_mm": 60.79042012797843,
+        "lean_deg": 68.58666778294726,
+        "depth_mm": 0.6463500732069674,
+        "deepest_mm": 3.479921514167518,
+        "servo_at_limit": 0.03694581280788178
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": 8.465450562766819e-16,
+        "lean_deg": 1.8474111129762605e-13,
+        "no_contact": 0
+      },
+      "nativeLost": 0.11600000000000009
+    },
+    {
+      "move": "spin",
+      "trial": "mu-0.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.885586611185598,
+        "off_axis_turns": 2.0143733018395293,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0114,
+        "contacts": 1.9231,
+        "drift_mm": 44.12291050792006,
+        "lean_deg": 85.6898997525938,
+        "depth_mm": 0.2981500605808293,
+        "deepest_mm": 3.4929472178600247,
+        "servo_at_limit": 0.006842857142857143
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0010316029165071683,
+        "lean_deg": -60.079319678120626,
+        "no_contact": 0.0026
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "mu-0.7",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.827349932884145,
+        "off_axis_turns": 1.3408906792323727,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0067,
+        "contacts": 1.9808,
+        "drift_mm": 41.595985621058496,
+        "lean_deg": 91.81306774573554,
+        "depth_mm": 0.31419056006483875,
+        "deepest_mm": 3.2050084226759172,
+        "servo_at_limit": 0.0082
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.00921465767597418,
+        "lean_deg": -0.0004435751652778208,
+        "no_contact": -0.0008999999999999998
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "mu-1.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.595341280581065,
+        "off_axis_turns": 0.7758234782524446,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0076,
+        "contacts": 2.0343,
+        "drift_mm": 39.717301470085275,
+        "lean_deg": 94.21334166358352,
+        "depth_mm": 0.33965745175760137,
+        "deepest_mm": 3.2376655879733165,
+        "servo_at_limit": 0.008223809523809524
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0000010702704500431537,
+        "lean_deg": 7.819545260190353e-7,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "grow--3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.613988154197672,
+        "off_axis_turns": 2.1068545470264866,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0211,
+        "contacts": 1.918,
+        "drift_mm": 46.835442239851915,
+        "lean_deg": 108.87334759470495,
+        "depth_mm": 0.29684093287314844,
+        "deepest_mm": 1.937039040381311,
+        "servo_at_limit": 0.0037047619047619047
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": 5.976563506120644,
+        "lean_deg": -1.4495071809506044e-12,
+        "no_contact": -0.0032859649122807012
+      },
+      "nativeLost": 11.400000000000476
+    },
+    {
+      "move": "spin",
+      "trial": "grow--2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.989437269451875,
+        "off_axis_turns": 1.3206317824245388,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0153,
+        "contacts": 1.9018,
+        "drift_mm": 46.10144119942485,
+        "lean_deg": 126.50463241548313,
+        "depth_mm": 0.2987678798833162,
+        "deepest_mm": 2.3918863709841074,
+        "servo_at_limit": 0.004523809523809524
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.024307977602934017,
+        "lean_deg": 42.52059183406013,
+        "no_contact": 0.0010999999999999985
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "grow--1",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 14.256706354283196,
+        "off_axis_turns": 0.5949748759474642,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0097,
+        "contacts": 1.9245,
+        "drift_mm": 39.28695510283789,
+        "lean_deg": 140.38409098720092,
+        "depth_mm": 0.31389128128919686,
+        "deepest_mm": 2.9229987131519226,
+        "servo_at_limit": 0.006080952380952381
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.06857414354090885,
+        "lean_deg": 19.78865682353822,
+        "no_contact": -0.0005999999999999998
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "grow-1",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 13.35749511630351,
+        "off_axis_turns": 1.5089933825468325,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0077,
+        "contacts": 2.07,
+        "drift_mm": 42.51802148627042,
+        "lean_deg": 75.01664988065136,
+        "depth_mm": 0.3380199912745687,
+        "deepest_mm": 3.5943299016500325,
+        "servo_at_limit": 0.009357142857142857
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -2.1674873451615895e-8,
+        "lean_deg": -0.000006948455961719446,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "grow-2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.969498225152535,
+        "off_axis_turns": 1.920664858089109,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0223,
+        "contacts": 2.0699,
+        "drift_mm": 44.37400165093339,
+        "lean_deg": 103.08697458068855,
+        "depth_mm": 0.34830233747061323,
+        "deepest_mm": 4.0175168520714815,
+        "servo_at_limit": 0.009942857142857142
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.005323712771904354,
+        "lean_deg": 0.0001983891977630492,
+        "no_contact": -0.0000999999999999994
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "grow-3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 4.510213368747609,
+        "off_axis_turns": 0.32113045132092377,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.011,
+        "contacts": 2.6355,
+        "drift_mm": 44.62703726453167,
+        "lean_deg": 74.24535892004786,
+        "depth_mm": 0.4952654631921333,
+        "deepest_mm": 3.720946504765732,
+        "servo_at_limit": 0.010342857142857143
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 1.3039960222727132e-9,
+        "lean_deg": -8.384404281969182e-13,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "gain-0.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 12.304863684628561,
+        "off_axis_turns": 2.7288270332967333,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0182,
+        "contacts": 1.8218,
+        "drift_mm": 43.174460353422816,
+        "lean_deg": 100.45405219084418,
+        "depth_mm": 0.2189252575017514,
+        "deepest_mm": 1.4881294131461469,
+        "servo_at_limit": 0
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.08178834095767229,
+        "lean_deg": -8.963774184793493,
+        "no_contact": 0.0028000000000000004
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "gain-2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 12.328081994074497,
+        "off_axis_turns": 5.616841320360909,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0219,
+        "contacts": 1.9762,
+        "drift_mm": 55.67434044235481,
+        "lean_deg": 88.15502467114945,
+        "depth_mm": 0.4318103734743801,
+        "deepest_mm": 2.662262220615788,
+        "servo_at_limit": 0.03690952380952381
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.12695655663542915,
+        "lean_deg": 7.38983096551766,
+        "no_contact": -0.0015000000000000013
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "tilt-5-fingertips",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 0,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": 0,
+        "lost_at_s": 0,
+        "no_contact": 1,
+        "lean_deg": 0,
+        "seconds": 0
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": 0,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": 0
+    },
+    {
+      "move": "spin",
+      "trial": "tilt-5-wrist",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 5.106681827573807,
+        "off_axis_turns": 0.5396577497260389,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0046,
+        "contacts": 2.6807,
+        "drift_mm": 42.99136640719796,
+        "lean_deg": 64.09471307033121,
+        "depth_mm": 0.4527975930943837,
+        "deepest_mm": 3.2779067915639852,
+        "servo_at_limit": 0.008285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -3.2744122080430316e-8,
+        "lean_deg": 4.143885234952904e-11,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "tilt-5-thumb",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.52256632715918,
+        "off_axis_turns": 1.0855981749091599,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0216,
+        "contacts": 2.2032,
+        "drift_mm": 40.62639030528355,
+        "lean_deg": 78.12798251764366,
+        "depth_mm": 0.32263348854735413,
+        "deepest_mm": 3.051540454263639,
+        "servo_at_limit": 0.009638095238095237
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0008530743644374894,
+        "lean_deg": -0.000007324743378944731,
+        "no_contact": -0.0003999999999999976
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "tilt-5-little",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 12.673488596696252,
+        "off_axis_turns": 2.7030858977405527,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0275,
+        "contacts": 1.99,
+        "drift_mm": 48.010380038422134,
+        "lean_deg": 105.88913302579405,
+        "depth_mm": 0.3301231705436446,
+        "deepest_mm": 3.5881189501897266,
+        "servo_at_limit": 0.008604761904761905
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.004510410707100121,
+        "lean_deg": -3.591635788779968e-8,
+        "no_contact": 0.0000999999999999994
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "tilt-10-fingertips",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 0,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": 0,
+        "lost_at_s": 0,
+        "no_contact": 1,
+        "lean_deg": 0,
+        "seconds": 0
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": 0,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": 0
+    },
+    {
+      "move": "spin",
+      "trial": "tilt-10-wrist",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 1235,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": 0.3914098269742101,
+        "off_axis_turns": 0.23732184830660022,
+        "seconds": 2.47,
+        "lost_at_s": 2.4699999999999496,
+        "no_contact": 0.01700404858299595,
+        "contacts": 2.434817813765182,
+        "drift_mm": 60.08975790089728,
+        "lean_deg": 81.48091187033309,
+        "depth_mm": 0.48939866522648745,
+        "deepest_mm": 3.315758851965764,
+        "servo_at_limit": 0.00863697705802969
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": -1.1657341758564144e-15,
+        "lean_deg": 5.684341886080802e-14,
+        "no_contact": 0
+      },
+      "nativeLost": 2.4699999999999496
+    },
+    {
+      "move": "spin",
+      "trial": "tilt-10-thumb",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 9.110925160823069,
+        "off_axis_turns": 1.037420863328877,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0262,
+        "contacts": 2.2227,
+        "drift_mm": 40.56512817309954,
+        "lean_deg": 91.16040940051384,
+        "depth_mm": 0.3189756424307877,
+        "deepest_mm": 2.9612901464248638,
+        "servo_at_limit": 0.0091
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -2.541627353025433e-9,
+        "lean_deg": -7.09157177425368e-7,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "spin",
+      "trial": "tilt-10-little",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.965709949827403,
+        "off_axis_turns": 2.64150819137986,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0308,
+        "contacts": 2.0058,
+        "drift_mm": 48.74152009038196,
+        "lean_deg": 84.95898494656916,
+        "depth_mm": 0.33759846934293875,
+        "deepest_mm": 3.527799169254685,
+        "servo_at_limit": 0.008204761904761904
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.056122086400446136,
+        "lean_deg": 1.9827524511129013e-8,
+        "no_contact": 0.0005000000000000004
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "rest",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2481867149973493,
+        "off_axis_turns": 0.09459541298765929,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0078,
+        "contacts": 4.997,
+        "drift_mm": 10.311685404141038,
+        "lean_deg": 9.286192982529178,
+        "depth_mm": 0.09123333143126926,
+        "deepest_mm": 0.6610215176565024,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "samples": {
+        "commands": 10000,
+        "targets": 210000,
+        "changed": 0,
+        "maxCtrlRad": 0,
+        "maxJointRad": 0.052216903111942034,
+        "maxCentreMM": 2.392710669947419,
+        "maxTurns": 0.008449957706712308,
+        "maxLeanDeg": 3.5994787771599457,
+        "firstJointGap": 94
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.003170706324856276,
+        "lean_deg": 0.013366074190479083,
+        "no_contact": 0.0004999999999999996
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-1",
+      "offset": [
+        0.0000709297482015403,
+        0.002702782177955612,
+        -0.0021350423236821976
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.252939596654156,
+        "off_axis_turns": 0.08986787319918374,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0078,
+        "contacts": 5.0034,
+        "drift_mm": 9.40572810695089,
+        "lean_deg": 9.213098049883389,
+        "depth_mm": 0.09226120127748513,
+        "deepest_mm": 2.3659235839756163,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.002594585227777557,
+        "lean_deg": -0.0004240513456803541,
+        "no_contact": -0.0026
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-2",
+      "offset": [
+        0.002691896682823463,
+        -0.0011290112879370872,
+        -0.0004600413061645461
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.253541419749445,
+        "off_axis_turns": 0.08102690909462897,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0082,
+        "contacts": 5.0189,
+        "drift_mm": 12.507520111973891,
+        "lean_deg": 9.12747284152683,
+        "depth_mm": 0.0912010580390512,
+        "deepest_mm": 0.9184586602234724,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0023888391696393896,
+        "lean_deg": -0.12307122153260686,
+        "no_contact": 0.002000000000000001
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-3",
+      "offset": [
+        0.0019662155629226507,
+        -0.0005448051817850323,
+        0.00029756212603835696
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2508713943807064,
+        "off_axis_turns": 0.08114776826248574,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0068,
+        "contacts": 4.9853,
+        "drift_mm": 12.21839327837706,
+        "lean_deg": 9.25668009594847,
+        "depth_mm": 0.09070568878197646,
+        "deepest_mm": 0.7363667680692143,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0003122932199670636,
+        "lean_deg": 0.010993716878239468,
+        "no_contact": -0.0008000000000000004
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-4",
+      "offset": [
+        -0.00283464532054159,
+        0.0015210786520488395,
+        0.0002288598793156693
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2499348482882837,
+        "off_axis_turns": 0.0736957361380774,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0067,
+        "contacts": 5.0018,
+        "drift_mm": 8.809836556322617,
+        "lean_deg": 9.332194535483133,
+        "depth_mm": 0.0905996365343174,
+        "deepest_mm": 0.8283463064961712,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0006835119806187784,
+        "lean_deg": 2.362554596402333e-13,
+        "no_contact": -0.0004000000000000002
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-5",
+      "offset": [
+        -0.001021609701005447,
+        0.001730572220570426,
+        -0.0011808310242501301
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.249665915185069,
+        "off_axis_turns": 0.09388626648673322,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0071,
+        "contacts": 4.978,
+        "drift_mm": 9.237019182282934,
+        "lean_deg": 9.193982549829927,
+        "depth_mm": 0.09002201070817788,
+        "deepest_mm": 1.4382321669063984,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.006016335313580701,
+        "lean_deg": -0.013683896821737207,
+        "no_contact": 0.0014000000000000002
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-6",
+      "offset": [
+        -0.000279012663116091,
+        -0.0021957498165170114,
+        -0.0005813220813172247
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2555267992846724,
+        "off_axis_turns": 0.08412639493836492,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0076,
+        "contacts": 5.0548,
+        "drift_mm": 12.283012635497913,
+        "lean_deg": 9.256479258603056,
+        "depth_mm": 0.09149826693200847,
+        "deepest_mm": 0.8362279819692925,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0034988829525199883,
+        "lean_deg": 0.04790807879217596,
+        "no_contact": 0.0011000000000000003
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-7",
+      "offset": [
+        -0.0017792685559431024,
+        -0.001426119957348903,
+        0.0015021880357803156
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.253656062716657,
+        "off_axis_turns": 0.08728603334577509,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.008,
+        "contacts": 4.9907,
+        "drift_mm": 11.390844097681263,
+        "lean_deg": 9.767677682269184,
+        "depth_mm": 0.08940879787196493,
+        "deepest_mm": 0.7846792002317635,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0007969714458679888,
+        "lean_deg": 0.31838399737364576,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-8",
+      "offset": [
+        -0.0013175474520837605,
+        -0.00008885415341018965,
+        0.002884423198807432
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.250796530139903,
+        "off_axis_turns": 0.08159297574961138,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0094,
+        "contacts": 4.9943,
+        "drift_mm": 9.924672260544376,
+        "lean_deg": 9.240027109406135,
+        "depth_mm": 0.09010240547870173,
+        "deepest_mm": 0.843479122666455,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.003914413005038142,
+        "lean_deg": -0.08885784961911547,
+        "no_contact": 0.0016000000000000007
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-9",
+      "offset": [
+        0.0027699431619827206,
+        0.0013487396446412018,
+        0.0002473611332846053
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2533303932591773,
+        "off_axis_turns": 0.0794972108668401,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0078,
+        "contacts": 4.9958,
+        "drift_mm": 11.230797693512578,
+        "lean_deg": 9.18607208775513,
+        "depth_mm": 0.08929479626044567,
+        "deepest_mm": 0.8655358104099471,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0009808060328815316,
+        "lean_deg": -0.06141052248460355,
+        "no_contact": -0.0011000000000000003
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "start-10",
+      "offset": [
+        -0.001338652775727775,
+        -0.0020360879473492388,
+        0.0028195524792967953
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2495097583247676,
+        "off_axis_turns": 0.08674570826088303,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0098,
+        "contacts": 5.0096,
+        "drift_mm": 11.684696283197182,
+        "lean_deg": 9.265200631755595,
+        "depth_mm": 0.09405988677673702,
+        "deepest_mm": 0.8224109553071534,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.004607520395060849,
+        "lean_deg": 0.056636382289275033,
+        "no_contact": 0.0027999999999999995
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "mu-0.9",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2567769648066442,
+        "off_axis_turns": 0.08784373144569692,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0096,
+        "contacts": 4.9084,
+        "drift_mm": 10.119272232264546,
+        "lean_deg": 8.730581163816169,
+        "depth_mm": 0.0839978379078438,
+        "deepest_mm": 0.5559845209152099,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.00021874452284098567,
+        "lean_deg": -0.01330454151159799,
+        "no_contact": -0.00020000000000000052
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "mu-1.3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2398641799031753,
+        "off_axis_turns": 0.05512750007488776,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0079,
+        "contacts": 5.1102,
+        "drift_mm": 10.342031248315742,
+        "lean_deg": 9.405291506131016,
+        "depth_mm": 0.1016161524996382,
+        "deepest_mm": 0.7522008133395272,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.009626664524312822,
+        "lean_deg": -0.0010705076691710502,
+        "no_contact": -0.0005999999999999998
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "mu-0.4",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": -0.15435459480357883,
+        "off_axis_turns": 0.20071715788707511,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0732,
+        "contacts": 4.564,
+        "drift_mm": 45.55365632807389,
+        "lean_deg": 31.83221515597726,
+        "depth_mm": 0.054448015205903144,
+        "deepest_mm": 0.4574335793780386,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": -0.005926803760348598,
+        "lean_deg": -0.4413334959202686,
+        "no_contact": 0.004600000000000007
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "mu-0.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": -0.1302018351045537,
+        "off_axis_turns": 0.21477528394864023,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.082,
+        "contacts": 4.4649,
+        "drift_mm": 49.389678793207715,
+        "lean_deg": 32.4597267833198,
+        "depth_mm": 0.050920745212724605,
+        "deepest_mm": 0.5525950160652269,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": -0.009587463772528698,
+        "lean_deg": -0.07414241752213968,
+        "no_contact": 0.004400000000000001
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "mu-0.7",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2690041490825594,
+        "off_axis_turns": 0.1913083259946185,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0221,
+        "contacts": 4.5723,
+        "drift_mm": 13.926757165001083,
+        "lean_deg": 15.633740188021743,
+        "depth_mm": 0.07828070363941217,
+        "deepest_mm": 0.7477394108683931,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.002211872537839721,
+        "lean_deg": -0.4238156701204332,
+        "no_contact": -0.0023
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "mu-1.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2435781533296977,
+        "off_axis_turns": 0.048751016817639485,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0074,
+        "contacts": 5.057,
+        "drift_mm": 11.305981403009373,
+        "lean_deg": 9.492856753985633,
+        "depth_mm": 0.09789155055333879,
+        "deepest_mm": 0.8944204858441613,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.008772551652618699,
+        "lean_deg": -2.6684408456170345,
+        "no_contact": 0.00020000000000000052
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "grow--3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": 0.22520069568109385,
+        "off_axis_turns": 0.1185309011319582,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0789,
+        "contacts": 2.6757,
+        "drift_mm": 47.640881607076246,
+        "lean_deg": 50.84771523808661,
+        "depth_mm": 0.056707096785469695,
+        "deepest_mm": 0.5458503814213325,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": -0.013651178097683375,
+        "lean_deg": 1.9106494164589094e-11,
+        "no_contact": -0.0031000000000000055
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "grow--2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": 0.677302580912838,
+        "off_axis_turns": 0.08712857674732208,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0512,
+        "contacts": 3.1122,
+        "drift_mm": 58.00146485702665,
+        "lean_deg": 48.52963419531661,
+        "depth_mm": 0.06758738974651732,
+        "deepest_mm": 0.7051673100811404,
+        "servo_at_limit": 0.0001
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": -0.047421638093642415,
+        "lean_deg": 2.3970659354210113,
+        "no_contact": 0.009100000000000004
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "grow--1",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.262397272800505,
+        "off_axis_turns": 0.12038967571525311,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0125,
+        "contacts": 4.7509,
+        "drift_mm": 10.932178763469576,
+        "lean_deg": 8.74975245759204,
+        "depth_mm": 0.07933580308409734,
+        "deepest_mm": 0.8660695247510517,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.00454993131493886,
+        "lean_deg": -0.05014774086527218,
+        "no_contact": 0.0008000000000000004
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "grow-1",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.233165492946172,
+        "off_axis_turns": 0.029579847297780147,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0084,
+        "contacts": 5.1248,
+        "drift_mm": 11.335497159339548,
+        "lean_deg": 9.668723789220326,
+        "depth_mm": 0.11005996801615925,
+        "deepest_mm": 0.6140996498806335,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.004323353436054944,
+        "lean_deg": 0.044853690702394644,
+        "no_contact": 0.0003999999999999993
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "grow-2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 2.799875603677374,
+        "off_axis_turns": 0.10601725590236451,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0169,
+        "contacts": 5.4748,
+        "drift_mm": 12.667613287341837,
+        "lean_deg": 16.67252046551605,
+        "depth_mm": 0.1185437268982137,
+        "deepest_mm": 0.8823290928001318,
+        "servo_at_limit": 0.00019047619047619048
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.016637380247520817,
+        "lean_deg": 0.4737065373002203,
+        "no_contact": -0.002700000000000001
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "grow-3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 2.4351963324819423,
+        "off_axis_turns": 0.11233665899309427,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0206,
+        "contacts": 5.7489,
+        "drift_mm": 12.644644546770708,
+        "lean_deg": 14.086904027462722,
+        "depth_mm": 0.14233862477262985,
+        "deepest_mm": 0.8877228009756326,
+        "servo_at_limit": 0.00030476190476190474
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.01655730553189727,
+        "lean_deg": 1.058723812024132,
+        "no_contact": 0.0007999999999999986
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "gain-0.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 2.416257845228827,
+        "off_axis_turns": 0.052405878440016006,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.017,
+        "contacts": 4.5228,
+        "drift_mm": 15.862182700744846,
+        "lean_deg": 11.89076612219712,
+        "depth_mm": 0.06314289883354465,
+        "deepest_mm": 0.592021200497325,
+        "servo_at_limit": 0
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.07343567714144816,
+        "lean_deg": 0.7926766764770079,
+        "no_contact": 0.0020000000000000018
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "gain-2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.243385459214189,
+        "off_axis_turns": 0.07312641767054603,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0213,
+        "contacts": 5.4329,
+        "drift_mm": 11.621491165241363,
+        "lean_deg": 14.247731965349217,
+        "depth_mm": 0.14220008262413858,
+        "deepest_mm": 1.0621862357582834,
+        "servo_at_limit": 0.004876190476190476
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.02017632305497674,
+        "lean_deg": 2.890381320863513,
+        "no_contact": 0.0057
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "tilt-5-fingertips",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.254121341248367,
+        "off_axis_turns": 0.08815194614897266,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0059,
+        "contacts": 4.908,
+        "drift_mm": 10.973308797348448,
+        "lean_deg": 10.191053420065403,
+        "depth_mm": 0.08971488895895276,
+        "deepest_mm": 0.9276267157348206,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0012178942789868863,
+        "lean_deg": -0.048267366983886006,
+        "no_contact": -0.0012000000000000005
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "tilt-5-wrist",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2519472806358714,
+        "off_axis_turns": 0.08845515789311299,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0061,
+        "contacts": 5.006,
+        "drift_mm": 10.72731321490046,
+        "lean_deg": 10.12309879027976,
+        "depth_mm": 0.08904361144323578,
+        "deepest_mm": 0.7843504037797702,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.005447669554822898,
+        "lean_deg": 0.0054318346505297654,
+        "no_contact": -0.0034999999999999988
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "tilt-5-thumb",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2560577906911146,
+        "off_axis_turns": 0.09389313262442041,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0087,
+        "contacts": 4.9552,
+        "drift_mm": 11.956761259447854,
+        "lean_deg": 9.541226385051743,
+        "depth_mm": 0.08946838480774828,
+        "deepest_mm": 0.6866762084819765,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0034933205804854595,
+        "lean_deg": 0.14000084204134033,
+        "no_contact": 0.0000999999999999994
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "tilt-5-little",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2450570245491406,
+        "off_axis_turns": 0.07375757512865298,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0076,
+        "contacts": 5.0594,
+        "drift_mm": 9.879257250272756,
+        "lean_deg": 10.16022562566946,
+        "depth_mm": 0.09578802183233907,
+        "deepest_mm": 0.7446830626779444,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.005725601566259897,
+        "lean_deg": 1.1487879200328468,
+        "no_contact": 0.0018999999999999998
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "tilt-10-fingertips",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.264263916157154,
+        "off_axis_turns": 0.06687209055381124,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0087,
+        "contacts": 4.8957,
+        "drift_mm": 11.840700575214397,
+        "lean_deg": 16.23166010601137,
+        "depth_mm": 0.09356820068158728,
+        "deepest_mm": 0.7012258747626521,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.005150719653629565,
+        "lean_deg": 2.3092638912203256e-13,
+        "no_contact": 0.0008999999999999998
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "tilt-10-wrist",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.244035381405305,
+        "off_axis_turns": 0.08732125017803397,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0095,
+        "contacts": 5.0261,
+        "drift_mm": 11.516599070843556,
+        "lean_deg": 11.337180896274294,
+        "depth_mm": 0.08940766879169235,
+        "deepest_mm": 0.7493407268539636,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0032191285888965027,
+        "lean_deg": 6.483702463810914e-13,
+        "no_contact": 0.0005999999999999998
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "tilt-10-thumb",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.252979134781987,
+        "off_axis_turns": 0.0896805489210587,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0086,
+        "contacts": 4.8813,
+        "drift_mm": 12.688268180038376,
+        "lean_deg": 9.225254431072921,
+        "depth_mm": 0.08964236631744688,
+        "deepest_mm": 0.8806878245244086,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0002865036066568294,
+        "lean_deg": -0.09335582514590612,
+        "no_contact": -0.0006999999999999992
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "cube",
+      "trial": "tilt-10-little",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 3.2296770495675764,
+        "off_axis_turns": 0.015629367041047205,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0114,
+        "contacts": 5.1407,
+        "drift_mm": 14.094034673415564,
+        "lean_deg": 12.703083008214957,
+        "depth_mm": 0.11358102792802127,
+        "deepest_mm": 0.8294629836532461,
+        "servo_at_limit": 0.00003809523809523809
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0021954453024664033,
+        "lean_deg": -8.668621376273222e-13,
+        "no_contact": -0.0003999999999999993
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "rest",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -21.854853418060795,
+        "off_axis_turns": 0.05172881337331665,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0167,
+        "contacts": 3.5984,
+        "drift_mm": 27.357752964795765,
+        "lean_deg": 12.873772569808636,
+        "depth_mm": 0.20811834683515223,
+        "deepest_mm": 0.7511658466777503,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "samples": {
+        "commands": 10000,
+        "targets": 210000,
+        "changed": 0,
+        "maxCtrlRad": 0,
+        "maxJointRad": 0.04644665790638691,
+        "maxCentreMM": 7.045957084061395,
+        "maxTurns": 0.14695628278032657,
+        "maxLeanDeg": 4.749994207583516,
+        "firstJointGap": 1096
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.1456258104711523,
+        "lean_deg": 0.3996197493974609,
+        "no_contact": 0.003299999999999999
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-1",
+      "offset": [
+        0.0000709297482015403,
+        0.002702782177955612,
+        -0.0021350423236821976
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -21.81574528938387,
+        "off_axis_turns": 0.09114755365969181,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0136,
+        "contacts": 3.6026,
+        "drift_mm": 29.661570592402533,
+        "lean_deg": 12.40347253906662,
+        "depth_mm": 0.20670125622031357,
+        "deepest_mm": 2.3373452965271158,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.1123354368245586,
+        "lean_deg": -1.1211732296178916,
+        "no_contact": -0.0009000000000000015
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-2",
+      "offset": [
+        0.002691896682823463,
+        -0.0011290112879370872,
+        -0.0004600413061645461
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -22.032407955405155,
+        "off_axis_turns": 0.03672596903061773,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.013,
+        "contacts": 3.6121,
+        "drift_mm": 29.91839700807469,
+        "lean_deg": 12.831684136689349,
+        "depth_mm": 0.20718347262803655,
+        "deepest_mm": 1.6145932331407888,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0075073864777799315,
+        "lean_deg": 0.2777913599692301,
+        "no_contact": -0.00040000000000000105
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-3",
+      "offset": [
+        0.0019662155629226507,
+        -0.0005448051817850323,
+        0.00029756212603835696
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -22.068528283337223,
+        "off_axis_turns": 0.052844342435003126,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0142,
+        "contacts": 3.6036,
+        "drift_mm": 28.96221729793051,
+        "lean_deg": 12.800054155101417,
+        "depth_mm": 0.2078235812019483,
+        "deepest_mm": 0.7818816975301359,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.007317933334970661,
+        "lean_deg": 0.3923000177501539,
+        "no_contact": 0.000700000000000001
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-4",
+      "offset": [
+        -0.00283464532054159,
+        0.0015210786520488395,
+        0.0002288598793156693
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -22.003090857244242,
+        "off_axis_turns": 0.06912950239616457,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0138,
+        "contacts": 3.6109,
+        "drift_mm": 24.601454468373827,
+        "lean_deg": 12.185266920971808,
+        "depth_mm": 0.20801041998859338,
+        "deepest_mm": 0.8358160874591725,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.08805836505684539,
+        "lean_deg": -0.6402405142469636,
+        "no_contact": 0.0011000000000000003
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-5",
+      "offset": [
+        -0.001021609701005447,
+        0.001730572220570426,
+        -0.0011808310242501301
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -21.943638752219655,
+        "off_axis_turns": 0.08136523954138726,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.013,
+        "contacts": 3.6064,
+        "drift_mm": 27.56540987433276,
+        "lean_deg": 12.40989523222738,
+        "depth_mm": 0.2092877650867623,
+        "deepest_mm": 1.3386131046952399,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.1601074951488819,
+        "lean_deg": -0.6043625051736203,
+        "no_contact": 0.0004999999999999987
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-6",
+      "offset": [
+        -0.000279012663116091,
+        -0.0021957498165170114,
+        -0.0005813220813172247
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -22.067487325447168,
+        "off_axis_turns": 0.11826536842460081,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0126,
+        "contacts": 3.6093,
+        "drift_mm": 26.496163194737736,
+        "lean_deg": 12.796340814342368,
+        "depth_mm": 0.20612626199567438,
+        "deepest_mm": 0.8469886392196022,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.005188929495133721,
+        "lean_deg": 0.34529661095519515,
+        "no_contact": -0.0006999999999999992
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-7",
+      "offset": [
+        -0.0017792685559431024,
+        -0.001426119957348903,
+        0.0015021880357803156
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -22.172749668802343,
+        "off_axis_turns": 0.12043285002453662,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0157,
+        "contacts": 3.6103,
+        "drift_mm": 25.52719880652532,
+        "lean_deg": 12.852841499398284,
+        "depth_mm": 0.20764587905663523,
+        "deepest_mm": 0.8396111718827353,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.07942595437308242,
+        "lean_deg": 0.038607989241842944,
+        "no_contact": -0.00010000000000000286
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-8",
+      "offset": [
+        -0.0013175474520837605,
+        -0.00008885415341018965,
+        0.002884423198807432
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -21.948962277967393,
+        "off_axis_turns": 0.051472650824811464,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.015,
+        "contacts": 3.6025,
+        "drift_mm": 26.10417972523908,
+        "lean_deg": 12.105285219757864,
+        "depth_mm": 0.20654334536910382,
+        "deepest_mm": 0.7809291589196277,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.14254519128535748,
+        "lean_deg": -0.19002682389458414,
+        "no_contact": 0.0026
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-9",
+      "offset": [
+        0.0027699431619827206,
+        0.0013487396446412018,
+        0.0002473611332846053
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -22.000474977139557,
+        "off_axis_turns": 0.013469018381912853,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0145,
+        "contacts": 3.6056,
+        "drift_mm": 30.312664043556964,
+        "lean_deg": 12.996681413592018,
+        "depth_mm": 0.20921707194507042,
+        "deepest_mm": 1.5935011794207024,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.16351346682763435,
+        "lean_deg": 0.23701020714800158,
+        "no_contact": 0.0014000000000000002
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "start-10",
+      "offset": [
+        -0.001338652775727775,
+        -0.0020360879473492388,
+        0.0028195524792967953
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -22.060545892810353,
+        "off_axis_turns": 0.03932455697506307,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0154,
+        "contacts": 3.5976,
+        "drift_mm": 25.298325363015223,
+        "lean_deg": 12.48040723017111,
+        "depth_mm": 0.20802163474490162,
+        "deepest_mm": 0.9660027877752316,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.03859964720285447,
+        "lean_deg": 0.15511331693215347,
+        "no_contact": -0.00040000000000000105
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "mu-0.9",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -21.690082478395183,
+        "off_axis_turns": 0.039958334371341914,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0147,
+        "contacts": 3.55,
+        "drift_mm": 26.39798764073098,
+        "lean_deg": 13.30248109838295,
+        "depth_mm": 0.21979994204763773,
+        "deepest_mm": 1.0009188575474943,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.06327361659234398,
+        "lean_deg": 0.12916495415540297,
+        "no_contact": -0.0020999999999999994
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "mu-1.3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -21.98990436950663,
+        "off_axis_turns": 0.06273366682689112,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0094,
+        "contacts": 3.5751,
+        "drift_mm": 28.76839127950817,
+        "lean_deg": 11.691496815088671,
+        "depth_mm": 0.2019653289140609,
+        "deepest_mm": 0.7320200887848238,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.16333245471765423,
+        "lean_deg": 0.3942815512271505,
+        "no_contact": 0.000700000000000001
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "mu-0.4",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -9.963487823072276,
+        "off_axis_turns": 0.020363484102768076,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.043,
+        "contacts": 3.2712,
+        "drift_mm": 38.87906225964924,
+        "lean_deg": 12.046755272479816,
+        "depth_mm": 0.17271410244523244,
+        "deepest_mm": 0.7923571788781677,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.08387931116438985,
+        "lean_deg": 0.1686793640763895,
+        "no_contact": -0.002700000000000001
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "mu-0.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -10.742676885641478,
+        "off_axis_turns": 0.010822991086065523,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0471,
+        "contacts": 3.3478,
+        "drift_mm": 35.88569287011402,
+        "lean_deg": 10.966201468933043,
+        "depth_mm": 0.18053405923525595,
+        "deepest_mm": 0.7903917257390137,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.05962828665973596,
+        "lean_deg": -0.5924246548090135,
+        "no_contact": 0.00030000000000000165
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "mu-0.7",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -13.580128193827777,
+        "off_axis_turns": 0.03719143109446407,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0524,
+        "contacts": 3.4051,
+        "drift_mm": 31.145652567047012,
+        "lean_deg": 10.36076884567309,
+        "depth_mm": 0.19017101213328855,
+        "deepest_mm": 0.9379318898047991,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -1.6993152480589888,
+        "lean_deg": 0.2030534907024144,
+        "no_contact": 0.001899999999999999
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "mu-1.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -21.495347693674763,
+        "off_axis_turns": 0.03722119261811771,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0076,
+        "contacts": 3.5583,
+        "drift_mm": 28.532155454604005,
+        "lean_deg": 12.162236078689943,
+        "depth_mm": 0.20582433560659621,
+        "deepest_mm": 0.6774473871909323,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.07003643477395016,
+        "lean_deg": -1.2226953761867136,
+        "no_contact": 0.0008999999999999998
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "grow--3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -11.941163560520915,
+        "off_axis_turns": 0.02107794158814623,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0685,
+        "contacts": 2.6845,
+        "drift_mm": 24.644038031664,
+        "lean_deg": 10.055844739799912,
+        "depth_mm": 0.09489229888350041,
+        "deepest_mm": 1.037231755307985,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.07919896882695454,
+        "lean_deg": 0.06323458046268904,
+        "no_contact": -0.0016999999999999932
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "grow--2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -11.615874428024243,
+        "off_axis_turns": 0.03565780326952108,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0702,
+        "contacts": 2.8907,
+        "drift_mm": 32.015391508753396,
+        "lean_deg": 10.026858620483123,
+        "depth_mm": 0.12145390641645466,
+        "deepest_mm": 0.7881594877360587,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.12415305759427042,
+        "lean_deg": -0.5915054898116754,
+        "no_contact": -0.0003999999999999976
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "grow--1",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 198,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": 0.018683461677074874,
+        "off_axis_turns": 0.24357543128019735,
+        "seconds": 0.396,
+        "lost_at_s": 0.3960000000000003,
+        "no_contact": 0.3484848484848485,
+        "contacts": 1.0353535353535352,
+        "drift_mm": 60.489159198108986,
+        "lean_deg": 89.80280445724847,
+        "depth_mm": 0.04453714322493416,
+        "deepest_mm": 0.482296643198198,
+        "servo_at_limit": 0.0007215007215007215
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": 0.003381035644266549,
+        "lean_deg": 3.405003890037861,
+        "no_contact": 0.008383325642208894
+      },
+      "nativeLost": 0.3940000000000003
+    },
+    {
+      "move": "roll",
+      "trial": "grow-1",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -20.132507005838903,
+        "off_axis_turns": 0.04960041366626977,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.005,
+        "contacts": 3.7013,
+        "drift_mm": 22.81548560839814,
+        "lean_deg": 13.734102689893824,
+        "depth_mm": 0.21886700205723533,
+        "deepest_mm": 0.6881143245597462,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.14145316166086985,
+        "lean_deg": 0.31916392189035747,
+        "no_contact": 0.0007000000000000001
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "grow-2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -17.862204723759127,
+        "off_axis_turns": 0.05329705051946581,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0025,
+        "contacts": 3.7768,
+        "drift_mm": 28.95414099347651,
+        "lean_deg": 12.94395010201978,
+        "depth_mm": 0.24361982285020947,
+        "deepest_mm": 0.7493767818302196,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0927256497015847,
+        "lean_deg": -0.00022140600207976036,
+        "no_contact": 0.0005
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "grow-3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -13.322427992761225,
+        "off_axis_turns": 0.03274187095593712,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0077,
+        "contacts": 3.8914,
+        "drift_mm": 34.300936897961336,
+        "lean_deg": 16.77559251399099,
+        "depth_mm": 0.27476154010563664,
+        "deepest_mm": 0.6894971098430983,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.3668594619110159,
+        "lean_deg": -0.12898796477362495,
+        "no_contact": 0.0015000000000000005
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "gain-0.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -13.091507867327596,
+        "off_axis_turns": 0.06722954060501339,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0427,
+        "contacts": 3.0711,
+        "drift_mm": 33.97028678012825,
+        "lean_deg": 10.262826267926147,
+        "depth_mm": 0.10095182083950816,
+        "deepest_mm": 0.7660767853238625,
+        "servo_at_limit": 0
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.8559586223275879,
+        "lean_deg": -0.5912567628191407,
+        "no_contact": 0.000900000000000005
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "gain-2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -22.48554254659576,
+        "off_axis_turns": 0.0762829574673839,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0054,
+        "contacts": 3.9066,
+        "drift_mm": 24.900451193660466,
+        "lean_deg": 12.302099323771998,
+        "depth_mm": 0.32511731583448644,
+        "deepest_mm": 0.8486744712649082,
+        "servo_at_limit": 0.00009523809523809524
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.06231821229944856,
+        "lean_deg": -0.15729427875550606,
+        "no_contact": -0.00019999999999999966
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "tilt-5-fingertips",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": -22.501502986932653,
+        "off_axis_turns": 0.08084808486268258,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0205,
+        "contacts": 3.6063,
+        "drift_mm": 35.85165853546101,
+        "lean_deg": 22.275525000950342,
+        "depth_mm": 0.20409063067634906,
+        "deepest_mm": 0.9737984860714608,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": 0.09735650002849994,
+        "lean_deg": -0.267389277351878,
+        "no_contact": 0.0032000000000000015
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "tilt-5-wrist",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 271,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": -0.06874059330334767,
+        "off_axis_turns": 0.25570830024138513,
+        "seconds": 0.542,
+        "lost_at_s": 0.5420000000000004,
+        "no_contact": 0.2029520295202952,
+        "contacts": 1.5387453874538746,
+        "drift_mm": 60.22466245473739,
+        "lean_deg": 88.27271012192772,
+        "depth_mm": 0.10996236870251673,
+        "deepest_mm": 0.4242272584005424,
+        "servo_at_limit": 0.0005271481286241434
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": -0.019926841550590393,
+        "lean_deg": 1.1168122445064483,
+        "no_contact": -0.0044553778871122
+      },
+      "nativeLost": 0.5400000000000004
+    },
+    {
+      "move": "roll",
+      "trial": "tilt-5-thumb",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -20.8166917559023,
+        "off_axis_turns": 0.05776971292532209,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.012,
+        "contacts": 3.6003,
+        "drift_mm": 26.665369620855717,
+        "lean_deg": 9.690342001389585,
+        "depth_mm": 0.21131901227853098,
+        "deepest_mm": 1.074900610366254,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0685039996887511,
+        "lean_deg": 0.05386345525074532,
+        "no_contact": 0.0014000000000000002
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "tilt-5-little",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -22.314851475051146,
+        "off_axis_turns": 0.05573818897156914,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0141,
+        "contacts": 3.6084,
+        "drift_mm": 30.802450365206205,
+        "lean_deg": 15.036216276242731,
+        "depth_mm": 0.2012727116004717,
+        "deepest_mm": 0.7385155754759154,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.3612831365701048,
+        "lean_deg": -0.068555739740912,
+        "no_contact": -0.003400000000000002
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "tilt-10-fingertips",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 2837,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": -6.591303662652244,
+        "off_axis_turns": 0.48950378237940223,
+        "seconds": 5.674,
+        "lost_at_s": 5.673999999999597,
+        "no_contact": 0.04018329221008107,
+        "contacts": 3.3302784631653153,
+        "drift_mm": 60.107373595030104,
+        "lean_deg": 68.33253448708363,
+        "depth_mm": 0.21018026383453914,
+        "deepest_mm": 0.8508720803489509,
+        "servo_at_limit": 0.00005035500276952515
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": 2.098342284508954,
+        "lean_deg": -9.572586559701278,
+        "no_contact": 0.010087108530279647
+      },
+      "nativeLost": 6.445999999999512
+    },
+    {
+      "move": "roll",
+      "trial": "tilt-10-wrist",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 76,
+      "passed": false,
+      "works": false,
+      "result": {
+        "turns": 0.09468447976495895,
+        "off_axis_turns": 0.10641917168320071,
+        "seconds": 0.152,
+        "lost_at_s": 0.1520000000000001,
+        "no_contact": 0.618421052631579,
+        "contacts": 0.4605263157894737,
+        "drift_mm": 60.04986798847292,
+        "lean_deg": 43.816870263386264,
+        "depth_mm": 0.04074388883047314,
+        "deepest_mm": 0.28379641472310363,
+        "servo_at_limit": 0.0018796992481203006
+      },
+      "nativePassed": false,
+      "delta": {
+        "turns": -0.000005985924230206274,
+        "lean_deg": 0.001507581243771483,
+        "no_contact": 0
+      },
+      "nativeLost": 0.1520000000000001
+    },
+    {
+      "move": "roll",
+      "trial": "tilt-10-thumb",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -19.72391410885507,
+        "off_axis_turns": 0.04790994829700933,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0118,
+        "contacts": 3.5441,
+        "drift_mm": 28.20373296738232,
+        "lean_deg": 9.404997136677828,
+        "depth_mm": 0.20423450201514232,
+        "deepest_mm": 0.9185704841342909,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.02393445843364006,
+        "lean_deg": -0.07184257871217348,
+        "no_contact": 0.0003999999999999993
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "roll",
+      "trial": "tilt-10-little",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": -23.29312165810104,
+        "off_axis_turns": 0.13701578856626412,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0096,
+        "contacts": 3.6055,
+        "drift_mm": 33.414383014223645,
+        "lean_deg": 19.13509770553053,
+        "depth_mm": 0.20107770106791356,
+        "deepest_mm": 0.7780950191959941,
+        "servo_at_limit": 0.000014285714285714285
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.8439612833643793,
+        "lean_deg": 1.007728053070796,
+        "no_contact": -0.004600000000000002
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "rest",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.061404618688448,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0013,
+        "contacts": 2.0857,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4882019194829099,
+        "deepest_mm": 0.9142273589762565,
+        "servo_at_limit": 0.0035666666666666668
+      },
+      "samples": {
+        "commands": 10000,
+        "targets": 210000,
+        "changed": 0,
+        "maxCtrlRad": 0,
+        "maxJointRad": 0.014604855618357337,
+        "maxCentreMM": 0,
+        "maxTurns": 0.0004746701295246236,
+        "maxLeanDeg": 0.0000012074182697257333,
+        "firstJointGap": 480
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0003136885141117318,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-1",
+      "offset": [
+        0.0000709297482015403,
+        0.002702782177955612,
+        -0.0021350423236821976
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.703794132468708,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0013,
+        "contacts": 1.7664,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.5002641369300813,
+        "deepest_mm": 1.8014931171052622,
+        "servo_at_limit": 0.00009523809523809524
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.000008883048435492924,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-2",
+      "offset": [
+        0.002691896682823463,
+        -0.0011290112879370872,
+        -0.0004600413061645461
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.860149658471087,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0015,
+        "contacts": 2.2521,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.434449557420793,
+        "deepest_mm": 1.542328086298023,
+        "servo_at_limit": 0.004380952380952381
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.000046287753246332386,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-3",
+      "offset": [
+        0.0019662155629226507,
+        -0.0005448051817850323,
+        0.00029756212603835696
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.434666394835917,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0014,
+        "contacts": 2.2576,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.46517081940333566,
+        "deepest_mm": 1.6525627452010498,
+        "servo_at_limit": 0.004733333333333333
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0002083932751624218,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-4",
+      "offset": [
+        -0.00283464532054159,
+        0.0015210786520488395,
+        0.0002288598793156693
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.190931723601693,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0015,
+        "contacts": 2.0988,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4785025844878398,
+        "deepest_mm": 1.6690125092507202,
+        "servo_at_limit": 0.0018571428571428571
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.000021097528213331884,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-5",
+      "offset": [
+        -0.001021609701005447,
+        0.001730572220570426,
+        -0.0011808310242501301
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.686816321398293,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0014,
+        "contacts": 1.9261,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4906714828516653,
+        "deepest_mm": 1.11684872750168,
+        "servo_at_limit": 0.0010714285714285715
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.007423634454736927,
+        "lean_deg": 0,
+        "no_contact": 0.00010000000000000005
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-6",
+      "offset": [
+        -0.000279012663116091,
+        -0.0021957498165170114,
+        -0.0005813220813172247
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.425586350421773,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0018,
+        "contacts": 2.0884,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4310745011888723,
+        "deepest_mm": 1.158532617228563,
+        "servo_at_limit": 0.0027285714285714287
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.013195380803443513,
+        "lean_deg": 0,
+        "no_contact": -0.0002000000000000001
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-7",
+      "offset": [
+        -0.0017792685559431024,
+        -0.001426119957348903,
+        0.0015021880357803156
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.343745915769587,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0014,
+        "contacts": 2.6713,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.43733845518184145,
+        "deepest_mm": 1.5114912688031323,
+        "servo_at_limit": 0.0042
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.00000870510526951307,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-8",
+      "offset": [
+        -0.0013175474520837605,
+        -0.00008885415341018965,
+        0.002884423198807432
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 9.784418338911854,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0012,
+        "contacts": 2.7076,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4563829650770877,
+        "deepest_mm": 1.6894999781211069,
+        "servo_at_limit": 0.005847619047619048
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.000009098967975518235,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-9",
+      "offset": [
+        0.0027699431619827206,
+        0.0013487396446412018,
+        0.0002473611332846053
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.876968190083854,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0012,
+        "contacts": 1.8807,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.506028783452364,
+        "deepest_mm": 1.9762989314340311,
+        "servo_at_limit": 0.007142857142857143
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.000023141724991404544,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "start-10",
+      "offset": [
+        -0.001338652775727775,
+        -0.0020360879473492388,
+        0.0028195524792967953
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 9.765821657178815,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0012,
+        "contacts": 2.6704,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.42677697032963136,
+        "deepest_mm": 1.4229060986462092,
+        "servo_at_limit": 0.0057714285714285714
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0000027745590287509003,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "mu-0.9",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.001010170345381,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0014,
+        "contacts": 2.1392,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.45809635270349525,
+        "deepest_mm": 0.8778253589125783,
+        "servo_at_limit": 0.003519047619047619
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0001320248156169157,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "mu-1.3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": true,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.121593143627656,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0013,
+        "contacts": 2.2086,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.5038678668701061,
+        "deepest_mm": 0.9927309834149045,
+        "servo_at_limit": 0.0037571428571428573
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0005658970669344399,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "mu-0.4",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 9.578722513419734,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.004,
+        "contacts": 2.0605,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4183493723261629,
+        "deepest_mm": 1.0522468441771644,
+        "servo_at_limit": 0.0034714285714285715
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.00004517455347574639,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "mu-0.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.161584163732977,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0019,
+        "contacts": 2.1066,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4128249567925092,
+        "deepest_mm": 0.9657677321988484,
+        "servo_at_limit": 0.0034333333333333334
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.000028181118615577816,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "mu-0.7",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.74839284053861,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0016,
+        "contacts": 2.0434,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4340243650875159,
+        "deepest_mm": 0.8688988058643488,
+        "servo_at_limit": 0.0034333333333333334
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.0016322254495459987,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "mu-1.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.163030142260038,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0013,
+        "contacts": 2.2664,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.5251283044297168,
+        "deepest_mm": 1.1887528335341735,
+        "servo_at_limit": 0.0038285714285714286
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.000007943945984578704,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "grow--3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.64832740908841,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0042,
+        "contacts": 2.538,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.42377288702977456,
+        "deepest_mm": 1.295512958837252,
+        "servo_at_limit": 0.00009523809523809524
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.00008008417744420626,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "grow--2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.726994565380565,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0017,
+        "contacts": 1.9365,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4372304856441205,
+        "deepest_mm": 1.4974585498357031,
+        "servo_at_limit": 0.0015523809523809524
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.00030736833222277937,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "grow--1",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 11.46536601121541,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0016,
+        "contacts": 2.148,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.44893062267502054,
+        "deepest_mm": 1.5888565217395785,
+        "servo_at_limit": 0.0029714285714285715
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.000015441056644860396,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "grow-1",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.565332560407573,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0013,
+        "contacts": 1.9446,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.5185133081447599,
+        "deepest_mm": 1.6169054116462553,
+        "servo_at_limit": 0.004061904761904762
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.000027011780485253212,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "grow-2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.054296446349865,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0012,
+        "contacts": 1.8607,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.5099628848118036,
+        "deepest_mm": 1.3204095081248242,
+        "servo_at_limit": 0.0044476190476190475
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.00063799999016112,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "grow-3",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 9.664362373035937,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0012,
+        "contacts": 1.864,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.4992923047356637,
+        "deepest_mm": 1.9639258857691069,
+        "servo_at_limit": 0.006857142857142857
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": 0.000008045747728502306,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "gain-0.5",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 9.016546245653688,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0094,
+        "contacts": 1.9303,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.3210255601621777,
+        "deepest_mm": 0.8673281343348996,
+        "servo_at_limit": 0
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.000003574652481574958,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    },
+    {
+      "move": "knob",
+      "trial": "gain-2",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "entry": false,
+      "steps": 10000,
+      "passed": true,
+      "works": true,
+      "result": {
+        "turns": 10.911317300013035,
+        "off_axis_turns": 0,
+        "seconds": 20,
+        "lost_at_s": null,
+        "no_contact": 0.0011,
+        "contacts": 1.9461,
+        "drift_mm": 0,
+        "lean_deg": 0.0000012074182697257333,
+        "depth_mm": 0.5725990750998426,
+        "deepest_mm": 2.1447810650034222,
+        "servo_at_limit": 0.062471428571428574
+      },
+      "nativePassed": true,
+      "delta": {
+        "turns": -0.0002664033086894335,
+        "lean_deg": 0,
+        "no_contact": 0
+      },
+      "nativeLost": null
+    }
+  ],
+  "engine": "4.2.0",
+  "firstCycle": [
+    {
+      "line": 0,
+      "python": 340,
+      "owner": "tick › load",
+      "calls": [
+        "tick › load › bytes.fromhex"
+      ]
+    },
+    {
+      "line": 1,
+      "python": 333,
+      "owner": "tick › load",
+      "calls": [
+        "tick › load › from_bytes"
+      ]
+    },
+    {
+      "line": 2,
+      "python": 232,
+      "owner": "tick › rollout › command",
+      "calls": [
+        "tick › rollout › command › sin",
+        "tick › rollout › command › cos"
+      ]
+    },
+    {
+      "line": 3,
+      "python": 232,
+      "owner": "tick › rollout › command"
+    },
+    {
+      "line": 4,
+      "python": 250,
+      "owner": "tick › rollout"
+    },
+    {
+      "line": 5,
+      "python": 251,
+      "owner": "tick › rollout",
+      "calls": [
+        "tick › rollout › mj_step"
+      ]
+    },
+    {
+      "line": 6,
+      "python": 253,
+      "owner": "tick › rollout",
+      "calls": [
+        "tick › rollout › rotation",
+        "tick › rollout › rotation › mj_objectVelocity"
+      ]
+    },
+    {
+      "line": 7,
+      "python": 262,
+      "owner": "tick › rollout",
+      "calls": [
+        "tick › rollout › contacts"
+      ]
+    },
+    {
+      "line": 8,
+      "python": 269,
+      "owner": "tick › rollout",
+      "calls": [
+        "tick › rollout › drift_and_lean"
+      ]
+    }
+  ]
+}

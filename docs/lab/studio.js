@@ -10,6 +10,7 @@ import {handTargets} from './dex-keypoints/markers.js';
 import {letterTargets} from './kori/targets.js';
 import {contactStage} from './code2jepa/stage.js';
 import {copulaStage} from './copula/stage.js?v=solve1';
+import {paintCyber,cyberLighting,cyberTouch} from './cyberdex/paint.js';
 import {paintWuji,wujiLighting} from './wuji/paint.js';
 import * as T from './vendor/three.module.min.js';
 import {paintLink,poolSurface,axles} from './envpool/stage.js?v=gym11';
@@ -64,6 +65,7 @@ function shapeOf(o,meshes,id,scene){
     default:return;
   }
   const obj=new T.Mesh(geo,mat);
+  if(id==='cyberdex')paintCyber(obj,o);
   if(id==='wuji')paintWuji(obj,o);
   if(tables[id]&&!tables[id].custom){
     mat.color.setRGB(o.color[0],o.color[1],o.color[2],T.SRGBColorSpace);
@@ -129,7 +131,8 @@ export function studio(view,id,initial){
     if(obj&&id==='jepa3d')paintColor(T,obj,s,settings.tiles);
     if(obj){objects.push([s.i,obj]);scene.add(obj)}
   }
-  const targets=id==='dex-keypoints'?handTargets(T,scene,view,()=>renderer.render(scene,camera)):
+  const targets=id==='cyberdex'?cyberTouch(objects,view,()=>renderer.render(scene,camera)):
+    id==='dex-keypoints'?handTargets(T,scene,view,()=>renderer.render(scene,camera)):
     settings.letterGoals?letterTargets(T,scene,settings.letterGoals):null;
   const pivots=['cheetah','walker','hopper'].includes(settings.scene)?axles(scene,settings.scene):null;
   let followFloor=poolSurface(settings.scene,scene,renderer);
@@ -149,6 +152,8 @@ export function studio(view,id,initial){
     key.shadow.bias=-.00012;key.shadow.normalBias=.00055;scene.add(key);
     scene.add(new T.HemisphereLight(0xeaf4ff,0xb4c6d4,1.32));
     const rim=new T.DirectionalLight(0xe4f1ff,.74);rim.position.set(.3,.4,.3);scene.add(rim);
+  }else if(id==='cyberdex'){
+    cyberLighting(scene,renderer);
   }else if(id==='wuji'){
     wujiLighting(scene,renderer);
   }else if(id==='g1walk'||id==='g1-996'){

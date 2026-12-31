@@ -1,0 +1,91 @@
+/* Hand family. Keep all choices reachable when two-column panels narrow. */
+.stage-head:has([data-hand=cyberdex]){gap:9px;padding-inline:14px}
+.stage-head .hand-modes:has([data-hand=cyberdex]) button{padding-inline:8px}
+@container stage (max-width:625px){
+  .stage-head:has([data-hand=cyberdex])>strong{display:none}
+  .stage-head:has([data-hand=cyberdex]){padding-inline:9px;gap:5px}
+  .stage-head .hand-modes:has([data-hand=cyberdex]) button{padding-inline:6px}
+}
+@container stage (max-width:481px){
+  .stage-head:has([data-hand=cyberdex]){padding-inline:7px;flex-wrap:nowrap;justify-content:space-between}
+  .stage-head .hand-modes:has([data-hand=cyberdex]){display:grid;grid-template-columns:repeat(3,1fr);gap:1px;padding:2px;flex:1}
+  .stage-head .hand-modes:has([data-hand=cyberdex]) button{padding:2px 3px;font-size:11.5px;line-height:15px}
+  .stage-head .hand-modes:has([data-hand=cyberdex])~.elapsed{flex:0 0 auto;font-size:11px;margin:0}
+}
+.cy-controls,.cy-angles,.cy-touch,.cy-diff,.cy-sheet{position:absolute;left:14px;right:14px;display:flex;gap:6px;align-items:center;font-size:12px}
+.cy-controls{top:60px;justify-content:flex-start}
+.cy-controls select,.cy-controls button,.cy-angles select,.cy-files select,.cy-tabs button{min-width:0;cursor:pointer;max-width:100%;border-radius:6px;color:#e2eae6;background:#202722f2;border:1px solid #47554b;font:inherit;padding:6px 8px}
+.cy-controls button,.cy-tabs button{white-space:nowrap}
+.cy-controls :is(button,select):hover,.cy-tabs button:hover,.cy-angles select:hover,.cy-files select:hover{background:#34413a}
+.cy-controls [aria-pressed=true],.cy-tabs [aria-pressed=true]{background:#573322;border-color:#e3754b;color:#fff0e3}
+.cy-controls option,.cy-controls optgroup,.cy-files option,.cy-angles option{background:#1b201d;color:#f3f7f3}
+.cy-controls .cy-trial{max-width:195px}
+.cy-report{margin-left:auto}
+.cy-touch{top:98px;right:auto;gap:3px;line-height:18px}
+.cy-touch i{font:11px/18px var(--mono);min-width:19px;display:block;background:#1e2522d9;color:#b3bfb7;border:1px solid #3c4840;text-align:center;border-radius:6px}
+.cy-touch .cy-on{background:#215747;border-color:#80c9a8;color:#e3fff4}
+.cy-diff{top:98px;right:14px;left:auto;pointer-events:none;color:#ffc0a4;font-size:11px;background:#251d18ed;padding:4px 7px;border-radius:5px}
+.cy-angles{left:auto;bottom:65px;right:63px;color:#ffe3b9;background:#181e1bec;border-radius:6px;padding-right:6px}
+.cy-angles select{color:inherit;max-width:90px;padding-block:5px}
+.cy-angles output{font:12px var(--mono);white-space:nowrap}
+.cy-sheet{position:absolute;inset:95px 12px 52px;z-index:2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;gap:0;background:#19201dfc;border:1px solid #535f56;border-radius:10px;overflow:hidden;color:#e1e9e5;box-shadow:0 6px 20px #10171266}
+.cy-sheet [hidden],.cy-sheet[hidden],.cy-diff[hidden]{display:none}
+.cy-tabs{display:flex;align-items:center;gap:5px;padding:6px 9px;border-bottom:1px solid #47544b}
+.cy-tabs button{padding:4px 10px}
+.cy-tabs .cy-close{margin-left:auto;font-size:17px;line-height:14px}
+.cy-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-color:#49594e transparent;scrollbar-width:thin}
+.cy-sheet table{width:100%;font:12px/1.2 var(--mono);letter-spacing:-.015em;border-collapse:collapse;color:#e2ece5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cy-sheet th,.cy-sheet td{padding:5px;text-align:right;font-weight:400}
+.cy-sheet th:first-child{text-align:left;padding-left:11px}
+.cy-sheet th:last-child,.cy-sheet td:last-child{padding-right:12px}
+.cy-sheet thead{position:sticky;top:0;color:#c0cfc7;background:#27332d}
+.cy-sheet tbody tr:nth-child(even){background:#222d273d}
+.cy-matrix .cy-active,.cy-matrix tbody tr:hover{background:#473324!important;color:#ffe6c9}
+.cy-matrix [data-joint]{font-family:Geist,sans-serif;color:#b5efce;border-bottom:1px dotted #82c4a360}
+.cy-matrix tr td:nth-child(5){color:#ffd7a0}
+.cy-matrix tr td:nth-child(6){color:#9ee6d6}
+.cy-sheet .cy-key{margin:0;padding:6px 10px;color:#c1ccc5;line-height:1.4;font-size:11.5px;border-top:1px solid #425048}
+.cy-result p{padding:6px 10px;line-height:1.4;margin:0}
+.cy-result .cy-case{color:#b5efce}
+.cy-result .cy-test-stats{font:11.5px/1.5 var(--mono);color:#f6d6a8}
+.cy-files{padding:8px 12px}
+.cy-files pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--mono);color:#f3e4cc}
+.cy-files a{margin-left:12px;color:#a5ecd7;text-decoration:underline}
+.compact::highlight(cy-line){background:#ffd6a2;color:#271a0a}
+.stage:has(.cy-controls) .measure{justify-content:space-between;padding-inline:14px;gap:5px}
+@container stage (max-width:469px){
+  .cy-controls,.cy-touch{left:9px}
+  .cy-controls{gap:4px;right:9px}
+  .cy-controls select,.cy-controls button,.cy-angles select{padding:5px 6px;font-size:11.5px}
+  .cy-angles{right:51px;gap:5px;bottom:62px}
+  .cy-angles output,.cy-angles select{font-size:10.5px}
+  .cy-diff{right:8px}
+  .cy-touch,.cy-diff{top:93px}
+  .cy-sheet{inset:91px 7px 50px}
+  .cy-sheet table{font-size:11px}
+  .cy-sheet th,.cy-sheet td{padding:5px 3px}
+  .cy-tabs{padding:5px;gap:4px}
+  .cy-tabs button{font-size:11.5px;padding:4px 6px}
+  .cy-tabs .cy-close{font-size:17px}
+  .stage:has(.cy-controls) .measure{padding-inline:11px}
+  .stage:has(.cy-controls) .measure>span{display:grid;gap:1px}
+}
+@container stage (max-width:393px){
+  .cy-controls{font-size:11px;gap:3px;left:7px;right:7px;display:grid;grid-template-columns:1fr 1.2fr auto auto}
+  .cy-controls select,.cy-controls button{padding-inline:4px;width:100%;font-size:11px}
+  .cy-sheet table{font-size:10px}
+  .cy-sheet th,.cy-sheet td{padding:5px 2px}
+  .cy-sheet th:first-child{padding-left:6px}
+  .cy-sheet th:last-child,.cy-sheet td:last-child{padding-right:6px}
+  .cy-sheet .cy-key{font-size:10.5px;padding:5px}
+  .cy-angles{bottom:99px;right:9px}
+  .cy-diff{top:116px}
+  .cy-touch{top:91px}
+  .cy-touch i{line-height:15px;min-width:16px}
+}
+@container stage (max-width:312px){
+  .cy-tabs{gap:2px}
+  .cy-tabs button{padding:4px;font-size:11px}
+  .cy-sheet table{font-size:9px}
+  .cy-result p{font-size:11px}
+}

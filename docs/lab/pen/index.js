@@ -119,6 +119,10 @@ export function observe(data, drop) {
 }
 
 export async function load({zh,signal,options,accelerate=true}) {
+  if(/^rulf(-wide)?(-base|-v1)?$/.test(options?.grip)){
+    const extension=await import('./rulf/index.js');
+    return extension.load({zh,signal,options,accelerate});
+  }
   if(/^reach(-wide)?(-base)?$/.test(options?.grip)){
     const extension=await import('./reach/index.js');
     return extension.load({zh,signal,options,accelerate});

@@ -89,6 +89,39 @@
     "size": "1,000 B"
   },
   {
+    "id": "rulf",
+    "category": "control",
+    "name": [
+      "Rulf Pen Lab",
+      "Rulf 双直径转笔"
+    ],
+    "author": "Rulf Pen Lab",
+    "year": 2026,
+    "summary": [
+      "Can a second move save a missed catch? Starting from the same release, the controller tests a change of phase in a second simulator before moving the hand.",
+      "第一招接不住时，能否中途换招？控制器先在另一个仿真场景里预演同一次落笔，试出换招的时机，再驱动手指。"
+    ],
+    "links": {
+      "Code": "https://github.com/amingclawdev/rulf-pen/tree/913911375e136894e7c7ccc2053d78e709ed642b/rulf-pen-run-06",
+      "Paired trials": "https://github.com/amingclawdev/rulf-pen/blob/913911375e136894e7c7ccc2053d78e709ed642b/experiments/round6.csv",
+      "Project": "https://rulf.dev/lab/run.html#standalone",
+      "X": "https://x.com/aming_inAI/status/2138297005453582754",
+      "中文": "https://x.com/aming_inAI/status/2138299023958446117"
+    },
+    "detail": [
+      "Round six kept 1,017 successes and rescued three more on 1,024 paired starts. Both the 16 and 17.6 mm pens have to spin for at least ten net turns in a minute without hitting the floor. The three published examples include one recovery, one persistent miss and one clean catch.",
+      "第六轮在 1,024 对开局中保住 1,017 对成功，另救回 3 对。直径 16 和 17.6 毫米的两支笔都要在一分钟里净转至少十圈且不能落地。作者公开的三组开局分别展示了换招成功、仍然漏接和直接接住。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/amingclawdev/rulf-pen/blob/913911375e136894e7c7ccc2053d78e709ed642b/experiments/README.md",
+      "why": [
+        "Early rules used one reading at release. Later rounds tested responses to failed catches using the full simulator state and known pen diameter. The extra information changes the task.",
+        "前两轮只在松笔时观测一次，之后根据漏接情况，加入完整仿真状态、笔径和动作预演。可用信息已经不同，成绩应分开比较。"
+      ]
+    }
+  },
+  {
     "id": "ball",
     "category": "control",
     "name": [
@@ -139,6 +172,39 @@
         "Lixin Xu 的项目名使用了 heuristic learning。仓库描述了优化教师策略、符号回归和关节字节的离散搜索，对编程智能体逐轮改写程序的过程记录较少。"
       ]
     }
+  },
+  {
+    "id": "cyberdex",
+    "category": "control",
+    "name": [
+      "CyberDex in-hand manipulation",
+      "CyberDex 手内操作"
+    ],
+    "author": "CyberOrigin",
+    "year": 2026,
+    "summary": [
+      "A 21-joint hand spins a ball, rolls a rod, turns a cube or twists a knob. Try changing the grip conditions while keeping the joint commands fixed.",
+      "21 关节灵巧手转球、滚杆、转方块或拧旋钮。可以在指令不变的情况下，改变摩擦系数、重力方向或物体尺寸。"
+    ],
+    "links": {
+      "Code": "https://github.com/CyberOrigin2077/CyberStudio/blob/aa0dafb0371ec61d8a6f270029203cae5b74cab1/CyberAgent/tools/physics/inhand.py",
+      "Parameters": "https://github.com/CyberOrigin2077/CyberStudio/tree/aa0dafb0371ec61d8a6f270029203cae5b74cab1/CyberAgent/tools/physics/cyberdex/inhand",
+      "Model": "https://github.com/CyberOrigin2077/CyberStudio/blob/aa0dafb0371ec61d8a6f270029203cae5b74cab1/CyberAgent/tools/physics/cyberdex/right.xml",
+      "Comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/cyberdex"
+    },
+    "detail": [
+      "The program reads time and sends 21 targets every 2 ms. Each motion stores 63 bytes of coefficients. Python and Chrome agreed on all 840,000 nominal targets and 123 of 124 test outcomes. With a 3 mm smaller ball radius, only the native hand lost the ball.",
+      "程序只读时间，每 2 毫秒写入 21 个关节目标。每项动作的系数占 63 字节。Python 和 Chrome 在四个标准动作的 840,000 个关节目标上逐值一致，124 项测试中 123 项判定相同。球半径减小 3 毫米时，只有本机仿真脱手。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/CyberOrigin2077/CyberStudio/tree/aa0dafb0371ec61d8a6f270029203cae5b74cab1/CyberAgent/tools/physics/cyberdex/inhand",
+      "why": [
+        "CMA-ES tuned three coefficients per joint using simulation scores. The published files document parameter search with a fixed rule. The controller runs open loop.",
+        "CMA-ES 按仿真得分优化每个关节的三个系数。公开材料能确认的是固定公式下的参数搜索，执行时开环控制。"
+      ]
+    },
+    "size": "63 B × 4"
   },
   {
     "id": "wuji",
