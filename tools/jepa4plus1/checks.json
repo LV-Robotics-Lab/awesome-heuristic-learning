@@ -1,0 +1,431 @@
+{
+  "controllers": {
+    "v1": {
+      "commit": "004333a71b88c6891b05b093addd19d3206a730b",
+      "policy_sha256": "51dd062001beb22ce8500e525ff731e13503997367e4508a7867ba1f30da727d",
+      "bytes": 20956
+    },
+    "v2": {
+      "commit": "5a00756bd0161f524bd21f2a29b2ae99c5649360",
+      "policy_sha256": "d8cb7cf77985348746d7672d1d4842fb95d0c8235b42973021f25ceed3116a49",
+      "bytes": 23423
+    }
+  },
+  "native": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.15",
+    "numpy": "2.6.0",
+    "mujoco": "4.2.0"
+  },
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "mujoco": "4.2.0",
+    "sizes": [
+      20956,
+      23423
+    ]
+  },
+  "scope": "Published source and holdout for each revision. One extra v2 run on v1 cube #57.",
+  "holdouts": {
+    "v1": {
+      "plan_sha256": "65a578e067c022b7105f831a8ab533dba2b490a281d8d2ec6c3ae5c0c129c6f1",
+      "count": 500,
+      "by_task": {
+        "jepa": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100,
+          "native_fields": 50,
+          "chrome_fields": 47
+        },
+        "disturb": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100,
+          "native_fields": 31,
+          "chrome_fields": 32
+        },
+        "marker": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100,
+          "native_fields": 97,
+          "chrome_fields": 99
+        },
+        "pods": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100,
+          "native_fields": 4,
+          "chrome_fields": 2
+        },
+        "cube": {
+          "published": 99,
+          "native": 99,
+          "chrome": 99,
+          "native_fields": 74,
+          "chrome_fields": 70
+        }
+      },
+      "published": 499,
+      "native": 499,
+      "chrome": 499,
+      "native_fields": 256,
+      "chrome_fields": 250,
+      "browser_steps": 3002183,
+      "native_verdict_matches": 500,
+      "native_time_matches": 500,
+      "chrome_verdict_matches": 500,
+      "chrome_time_matches": 500,
+      "max_position_error_delta_mm": 0.352,
+      "browser_native_verdict_matches": 500,
+      "browser_native_time_matches": 500,
+      "browser_native_field_matches": 269,
+      "max_chrome_published_error_delta_mm": 0.352,
+      "push_targets": {
+        "active": 59,
+        "placed": 41
+      }
+    },
+    "v2": {
+      "plan_sha256": "3c4f30fecb9cfc77e7aa4e45558f8001cbfe1c286e6670c4baa2d95fb0077686",
+      "count": 500,
+      "by_task": {
+        "jepa": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100,
+          "native_fields": 42,
+          "chrome_fields": 40
+        },
+        "disturb": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100,
+          "native_fields": 27,
+          "chrome_fields": 28
+        },
+        "marker": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100,
+          "native_fields": 96,
+          "chrome_fields": 95
+        },
+        "pods": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100,
+          "native_fields": 6,
+          "chrome_fields": 7
+        },
+        "cube": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100,
+          "native_fields": 38,
+          "chrome_fields": 41
+        }
+      },
+      "published": 500,
+      "native": 500,
+      "chrome": 500,
+      "native_fields": 209,
+      "chrome_fields": 211,
+      "browser_steps": 3046103,
+      "native_verdict_matches": 500,
+      "native_time_matches": 500,
+      "chrome_verdict_matches": 500,
+      "chrome_time_matches": 500,
+      "max_position_error_delta_mm": 0.295,
+      "browser_native_verdict_matches": 500,
+      "browser_native_time_matches": 500,
+      "browser_native_field_matches": 223,
+      "max_chrome_published_error_delta_mm": 0.276,
+      "push_targets": {
+        "placed": 45,
+        "active": 55
+      }
+    }
+  },
+  "cube57": {
+    "v1": {
+      "native": {
+        "seed": 1778688832831675,
+        "passed": false,
+        "seconds": 3.47,
+        "max_error_mm": 0.263,
+        "clearance_mm": 135.33,
+        "drift_mm": 1e-06,
+        "degrees": 90.416,
+        "dual_steps": 287,
+        "initial_deg": -90.0,
+        "remaining_deg": 0.416,
+        "reason": "face turn or bimanual grip"
+      },
+      "browser": {
+        "seed": 1778688832831675,
+        "passed": false,
+        "seconds": 3.47,
+        "max_error_mm": 0.263,
+        "clearance_mm": 135.33,
+        "drift_mm": 1e-06,
+        "degrees": 90.416,
+        "dual_steps": 288,
+        "initial_deg": -90,
+        "remaining_deg": 0.416,
+        "reason": "face turn or bimanual grip"
+      },
+      "published": {
+        "seed": 1778688832831675,
+        "passed": false,
+        "seconds": 3.47,
+        "max_error_mm": 0.263,
+        "clearance_mm": 135.33,
+        "drift_mm": 1e-06,
+        "degrees": 90.416,
+        "dual_steps": 288,
+        "initial_deg": -90.0,
+        "remaining_deg": 0.416,
+        "reason": "face turn or bimanual grip"
+      }
+    },
+    "v2": {
+      "native": {
+        "seed": 1778688832831675,
+        "passed": true,
+        "seconds": 4.21,
+        "max_error_mm": 0.307,
+        "clearance_mm": 135.33,
+        "drift_mm": 1e-06,
+        "degrees": 90.401,
+        "dual_steps": 700,
+        "initial_deg": -90.0,
+        "remaining_deg": 0.401
+      },
+      "browser": {
+        "seed": 1778688832831675,
+        "passed": true,
+        "seconds": 4.21,
+        "max_error_mm": 0.307,
+        "clearance_mm": 135.33,
+        "drift_mm": 1e-06,
+        "degrees": 90.401,
+        "dual_steps": 700,
+        "initial_deg": -90,
+        "remaining_deg": 0.401
+      }
+    }
+  },
+  "paired_actions": {
+    "segments": 14,
+    "commands": 86372,
+    "max_abs": 1.7275070263167436e-13,
+    "exact_commands": 0,
+    "max_start_error": 1.3322676295501878e-15,
+    "matched_phase_item_changes": 328,
+    "operations": 584174,
+    "source_stops": 279022,
+    "runs": [
+      {
+        "case": "v1-v1-cube-1",
+        "seed": 7887892953699896,
+        "commands": 1735,
+        "exact_commands": 0,
+        "max_abs": 8.659739592076221e-14,
+        "peak_step": 107,
+        "max_start_error": 3.3306690738754696e-16,
+        "matched_phase_item_changes": 6,
+        "highlighted_ops": 5223,
+        "operations": 10604,
+        "checkpoint_after": 430,
+        "different_call_paths": 21
+      },
+      {
+        "case": "v1-v1-cube-57",
+        "seed": 1778688832831675,
+        "commands": 1735,
+        "exact_commands": 0,
+        "max_abs": 8.659739592076221e-14,
+        "peak_step": 107,
+        "max_start_error": 3.3306690738754696e-16,
+        "matched_phase_item_changes": 6,
+        "highlighted_ops": 5223,
+        "operations": 10604,
+        "checkpoint_after": 430,
+        "different_call_paths": 21
+      },
+      {
+        "case": "v1-v1-disturb-1",
+        "seed": 4433406128559679,
+        "commands": 10006,
+        "exact_commands": 0,
+        "max_abs": 1.0702549957386509e-13,
+        "peak_step": 3331,
+        "max_start_error": 4.440892098500626e-16,
+        "matched_phase_item_changes": 39,
+        "highlighted_ops": 33390,
+        "operations": 73590,
+        "checkpoint_after": 2531,
+        "different_call_paths": 27
+      },
+      {
+        "case": "v1-v1-disturb-5",
+        "seed": 3146049689095378,
+        "commands": 11775,
+        "exact_commands": 0,
+        "max_abs": 1.723066134218243e-13,
+        "peak_step": 11257,
+        "max_start_error": 4.440892098500626e-16,
+        "matched_phase_item_changes": 46,
+        "highlighted_ops": 39233,
+        "operations": 86509,
+        "checkpoint_after": 9280,
+        "different_call_paths": 25
+      },
+      {
+        "case": "v1-v1-jepa-1",
+        "seed": 499212337239425,
+        "commands": 9455,
+        "exact_commands": 0,
+        "max_abs": 9.681144774731365e-14,
+        "peak_step": 6120,
+        "max_start_error": 4.440892098500626e-16,
+        "matched_phase_item_changes": 37,
+        "highlighted_ops": 31490,
+        "operations": 60031,
+        "checkpoint_after": 740,
+        "different_call_paths": 24
+      },
+      {
+        "case": "v1-v1-marker-1",
+        "seed": 8039936831144210,
+        "commands": 5245,
+        "exact_commands": 0,
+        "max_abs": 1.7275070263167436e-13,
+        "peak_step": 4708,
+        "max_start_error": 1.1102230246251565e-15,
+        "matched_phase_item_changes": 19,
+        "highlighted_ops": 15789,
+        "operations": 31700,
+        "checkpoint_after": 995,
+        "different_call_paths": 25
+      },
+      {
+        "case": "v1-v1-pods-1",
+        "seed": 629912075981712,
+        "commands": 2860,
+        "exact_commands": 0,
+        "max_abs": 1.7275070263167436e-13,
+        "peak_step": 1481,
+        "max_start_error": 1.3322676295501878e-15,
+        "matched_phase_item_changes": 10,
+        "highlighted_ops": 8634,
+        "operations": 17390,
+        "checkpoint_after": 1500,
+        "different_call_paths": 39
+      },
+      {
+        "case": "v2-v1-cube-57",
+        "seed": 1778688832831675,
+        "commands": 2105,
+        "exact_commands": 0,
+        "max_abs": 1.7275070263167436e-13,
+        "peak_step": 229,
+        "max_start_error": 5.551115123125783e-16,
+        "matched_phase_item_changes": 7,
+        "highlighted_ops": 6161,
+        "operations": 12652,
+        "checkpoint_after": 480,
+        "different_call_paths": 23
+      },
+      {
+        "case": "v2-v2-cube-1",
+        "seed": 4182341463147159,
+        "commands": 2105,
+        "exact_commands": 0,
+        "max_abs": 9.636735853746359e-14,
+        "peak_step": 212,
+        "max_start_error": 5.551115123125783e-16,
+        "matched_phase_item_changes": 7,
+        "highlighted_ops": 6161,
+        "operations": 12652,
+        "checkpoint_after": 480,
+        "different_call_paths": 23
+      },
+      {
+        "case": "v2-v2-disturb-1",
+        "seed": 7446224931985259,
+        "commands": 11775,
+        "exact_commands": 0,
+        "max_abs": 1.723066134218243e-13,
+        "peak_step": 6194,
+        "max_start_error": 4.440892098500626e-16,
+        "matched_phase_item_changes": 46,
+        "highlighted_ops": 39068,
+        "operations": 86344,
+        "checkpoint_after": 4640,
+        "different_call_paths": 34
+      },
+      {
+        "case": "v2-v2-disturb-3",
+        "seed": 518480113311905,
+        "commands": 10016,
+        "exact_commands": 0,
+        "max_abs": 1.5232259897857148e-13,
+        "peak_step": 8741,
+        "max_start_error": 4.440892098500626e-16,
+        "matched_phase_item_changes": 39,
+        "highlighted_ops": 33257,
+        "operations": 73497,
+        "checkpoint_after": 2541,
+        "different_call_paths": 37
+      },
+      {
+        "case": "v2-v2-jepa-1",
+        "seed": 4098124636731746,
+        "commands": 9455,
+        "exact_commands": 0,
+        "max_abs": 1.723066134218243e-13,
+        "peak_step": 511,
+        "max_start_error": 4.440892098500626e-16,
+        "matched_phase_item_changes": 37,
+        "highlighted_ops": 31324,
+        "operations": 59865,
+        "checkpoint_after": 740,
+        "different_call_paths": 33
+      },
+      {
+        "case": "v2-v2-marker-1",
+        "seed": 4333359036641294,
+        "commands": 5245,
+        "exact_commands": 0,
+        "max_abs": 1.7275070263167436e-13,
+        "peak_step": 1546,
+        "max_start_error": 1.1102230246251565e-15,
+        "matched_phase_item_changes": 19,
+        "highlighted_ops": 15609,
+        "operations": 31520,
+        "checkpoint_after": 995,
+        "different_call_paths": 25
+      },
+      {
+        "case": "v2-v2-pods-1",
+        "seed": 6925959920579816,
+        "commands": 2860,
+        "exact_commands": 0,
+        "max_abs": 1.0702549957386509e-13,
+        "peak_step": 1536,
+        "max_start_error": 1.3322676295501878e-15,
+        "matched_phase_item_changes": 10,
+        "highlighted_ops": 8460,
+        "operations": 17216,
+        "checkpoint_after": 1500,
+        "different_call_paths": 39
+      }
+    ]
+  }
+}

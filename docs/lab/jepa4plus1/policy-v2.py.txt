@@ -1,0 +1,584 @@
+"""Hand-written Heuristic Learning controller for the five reconstructed
+INTACT-Zero / "solved JEPA" tasks.
+
+No neural network, no demonstration data, no gradient updates.  The policy
+uses analytic goal transforms, numerical inverse kinematics on the public
+MuJoCo model, scripted pick/place state machines, and contact/state feedback
+to detect and recover from a mid-run push.
+"""
+
+import math
+
+import mujoco as mj
+import numpy as np
+
+# Geometry of the AgileX PiPER gripper in the Menagerie MJCF used here:
+# grip centre is 0.10603 m from link6 along the tool z axis.
+GRIP = 0.10603
+PICK_Z = 0.031
+LETTER_OPEN = 0.011
+LETTER_RELEASE = 0.012
+SAFE_Z = 0.12
+RZPI = np.diag([-1.0, -1.0, 1.0])
+
+# Position-servo stabiliser around the desired joint trajectory.
+KP = np.array([22.0, 22.0, 22.0, 24.0, 55.0, 55.0])
+KD = np.array([0.22, 0.28, 0.16, 0.03, 0.10, 0.045])
+FF = np.array([0.0625, 0.0625, 0.0625, 0.125, 0.15, 0.15])
+
+
+def R_down(psi):
+    """Top-down tool frame: tool z points down, tool x has world yaw psi."""
+    c, s = math.cos(psi), math.sin(psi)
+    return np.array([[c, s, 0.0], [s, -c, 0.0], [0.0, 0.0, -1.0]])
+
+
+def Rz(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+
+
+def Ry(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]])
+
+
+def cols(x, y, z):
+    return np.column_stack([x, y, z])
+
+
+class Move:
+    __slots__ = ("name", "arm", "qT", "n", "f")
+
+    def __init__(self, name, arm, qT, n, f):
+        self.name = name
+        self.arm = arm          # 0, 1, or -1 for both arms
+        self.qT = qT            # (2, 6) target joint positions
+        self.n = n
+        self.f = f              # (2,) finger position targets
+
+
+class Policy:
+    def __init__(self, task, b, g, m=None):
+        self.T = task
+        self.b = np.asarray(b, dtype=float)
+        self.g = [list(map(float, row)) for row in g]
+        self.n = len(g)
+        if m is None:
+            raise RuntimeError("Policy needs the MuJoCo model for IK")
+        self.m = m
+        self.d0 = mj.MjData(m)
+        self.qfull = np.array(m.qpos0, dtype=float)
+        self.arms = []
+        for arm in (0, 1):
+            base = 0 if arm == 0 else 8
+            jid = 0 if arm == 0 else 8
+            self.arms.append({
+                "body": m.body(("L" if arm == 0 else "R") + "link6").id,
+                "qi": base,
+                "lo": np.array([m.jnt_range[jid + k][0] for k in range(6)]),
+                "hi": np.array([m.jnt_range[jid + k][1] for k in range(6)]),
+            })
+        self.seeds = [
+            np.array([0.0, 1.9, -0.72, 0.0, -1.09, 0.0]),
+            np.array([0.0, 1.8, -1.0, 0.0, 0.8, 0.0]),
+            np.array([0.0, 1.5, -0.8, 0.0, 0.6, 0.0]),
+            np.array([0.0, 2.0, -1.1, 0.0, 0.78, 0.0]),
+        ]
+        self.qs = np.zeros((2, 6))
+        self.home = np.zeros((2, 6))
+        for arm in (0, 1):
+            pos, Rd = self._home_pose(arm)
+            q, score = self._ik_best(arm, pos, Rd, starts=None)
+            if score > 2e-2:
+                raise RuntimeError(f"home IK failed for arm {arm}: {score}")
+            self.home[arm] = q
+        self.qs[:] = self.home
+        self.fs = np.array([0.035, 0.035])
+        self.phase = "ready"
+        self.i = -1
+        self.queue = []
+        self.cur = None
+        self.done = False
+        self.active = None
+        self.active_arm = 0
+        self.src = None
+        self.letter_grasps = {}
+        self.p = None
+        self.R = None
+        self.air_Rplace = None
+        self.air_arm = 0
+        self.reanchor = False
+
+    # ---------------- kinematics ----------------
+    def _home_pose(self, arm):
+        T = self.T
+        if T in ("jepa_arrange", "jepa_perturb"):
+            return np.array([-0.344 if arm == 0 else 0.344, -0.052, 0.151]), R_down(0.0)
+        if T == "marker_insert":
+            return np.array([-0.40 if arm == 0 else 0.40, -0.06, 0.15]), R_down(0.0)
+        if T == "airpods_insert":
+            if arm == 0:
+                return np.array([-0.30, -0.07, 0.14]), R_down(0.0)
+            return np.array([0.30, 0.26, 0.16]), R_down(0.0)
+        # Horizontal cube stances. Tool x down keeps wrist roll near zero,
+        # leaving room to track either sign of cube yaw before the turn.
+        inward = 1 if arm == 0 else -1
+        return (np.array([-0.16 * inward, 0.0, 0.17]),
+                cols((0, 0, -1), (0, inward, 0), (inward, 0, 0)))
+
+    def _ik(self, arm, pos, Rdes, seed, maxit=120):
+        m, d, info = self.m, self.d0, self.arms[arm]
+        d.qpos[:] = self.qfull
+        qi = info["qi"]
+        q = np.clip(np.asarray(seed, dtype=float), info["lo"], info["hi"])
+        d.qpos[qi:qi + 6] = q
+        jacp = np.zeros((3, m.nv))
+        jacr = np.zeros((3, m.nv))
+        pos = np.asarray(pos, dtype=float)
+        tip = np.array([0.0, 0.0, GRIP])
+        score = 1e9
+        for _ in range(maxit):
+            mj.mj_kinematics(m, d)
+            mj.mj_comPos(m, d)
+            R = d.xmat[info["body"]].reshape(3, 3)
+            G = d.xpos[info["body"]] + R @ tip
+            ep = pos - G
+            er = 0.5 * (np.cross(R[:, 0], Rdes[:, 0])
+                        + np.cross(R[:, 1], Rdes[:, 1])
+                        + np.cross(R[:, 2], Rdes[:, 2]))
+            ne, nr = float(np.linalg.norm(ep)), float(np.linalg.norm(er))
+            score = ne + nr
+            if ne < 6e-5 and nr < 2e-3:
+                return q.copy(), score
+            mj.mj_jac(m, d, jacp, jacr, G, info["body"])
+            J = np.vstack([jacp[:, qi:qi + 6], jacr[:, qi:qi + 6]])
+            lam = 0.03
+            dq = J.T @ np.linalg.solve(J @ J.T + lam * lam * np.eye(6),
+                                       np.concatenate([ep, er]))
+            n = float(np.linalg.norm(dq))
+            if n > 0.35:
+                dq *= 0.35 / n
+            q = np.clip(q + dq, info["lo"], info["hi"])
+            d.qpos[qi:qi + 6] = q
+        return q.copy(), score
+
+    def _ik_best(self, arm, pos, Rdes, starts=None):
+        seeds = list(starts) if starts is not None else []
+        seeds += [self.qs[arm], self.home[arm]] + self.seeds
+        best_q, best = None, 1e9
+        for s in seeds:
+            q, score = self._ik(arm, pos, Rdes, s)
+            if score < best:
+                best_q, best = q, score
+            if score < 2e-3:
+                break
+        return best_q, best
+
+    # ---------------- motion queue helpers ----------------
+    def _move(self, name, arm, qT, n, f):
+        """Normalise a single-arm target into a two-arm Move."""
+        Q = self.qs.copy()
+        F = self.fs.copy()
+        if arm == -1:
+            Q[:] = qT
+            F[:] = f
+        else:
+            Q[arm] = qT
+            F[arm] = f
+        return Move(name, arm, Q, n, F)
+
+    def _seq(self, arm, poses):
+        """Solve IK for a list of (name, pos, R, n, f[, 'joint']) steps."""
+        out = []
+        seed = self.qs[arm].copy()
+        for pose in poses:
+            name, pos, Rd, n, f = pose[:5]
+            if len(pose) > 5 and pose[5] == "joint":
+                qT = np.asarray(pos, dtype=float)
+                seed = qT.copy()
+            else:
+                qT, score = self._ik_best(arm, pos, Rd, starts=[seed])
+                if score > 5e-3:
+                    return None
+                seed = qT
+            out.append(self._move(name, arm, qT, n, f))
+        return out
+
+    def _queue_block(self, arm, Rpick, Rplace, Gpick, Gplace, zsafe=0.125):
+        poses = [
+            ("approach", (Gpick[0], Gpick[1], zsafe), Rpick, 340, LETTER_OPEN),
+            ("lower", Gpick, Rpick, 190, LETTER_OPEN),
+            ("grasp", (Gpick[0], Gpick[1], Gpick[2]), Rpick, 210, 0.0),
+            ("lift", (Gpick[0], Gpick[1], zsafe), Rpick, 240, 0.0),
+            ("transfer", (Gplace[0], Gplace[1], zsafe), Rplace, 380, 0.0),
+            ("place", (Gplace[0], Gplace[1], Gplace[2]), Rplace, 220, 0.0),
+            ("release", Gplace, Rplace, 210, LETTER_RELEASE),
+            ("retract", (Gplace[0], Gplace[1], zsafe), Rplace, 210, LETTER_RELEASE),
+        ]
+        moves = self._seq(arm, poses)
+        if moves is None:
+            return None
+        moves.append(self._move("return", arm, self.home[arm], 320, 0.035))
+        return moves
+
+    def _fk_tool(self, arm):
+        m, d, info = self.m, self.d0, self.arms[arm]
+        d.qpos[:] = self.qfull
+        mj.mj_kinematics(m, d)
+        R = d.xmat[info["body"]].reshape(3, 3)
+        G = d.xpos[info["body"]] + R @ np.array([0.0, 0.0, GRIP])
+        return G, R
+
+    def _reanchor_airpods(self):
+        self.reanchor = True
+        arm, Rplace = self.air_arm, self.air_Rplace
+        Gcur, _ = self._fk_tool(arm)
+        gx, gy, gz, _ = self.g[0]
+        pdes = np.array([gx, gy, gz + 0.004])
+        Gfin = Gcur + (pdes - self.p[0])
+        z0, z1 = Gcur[2], Gfin[2]
+        zmid = min(z0, z1 + 0.006)
+        zs = [z0 + (zmid - z0) * f for f in (0.2, 0.4, 0.6, 0.8, 1.0)]
+        poses = [("lower", (Gfin[0], Gfin[1], z), Rplace, 45, 0.0) for z in zs]
+        poses += [
+            ("lower", (Gfin[0], Gfin[1], 0.5 * (zmid + z1)), Rplace, 70, 0.0),
+            ("lower", (Gfin[0], Gfin[1], z1), Rplace, 70, 0.0),
+            ("lower", (Gfin[0], Gfin[1], z1), Rplace, 60, 0.0),
+            ("release", (Gfin[0], Gfin[1], z1), Rplace, 220, 0.012),
+            ("retract", (Gfin[0], Gfin[1], 0.14), Rplace, 220, 0.012),
+        ]
+        moves = self._seq(arm, poses)
+        if moves is None:
+            return
+        moves.append(self._move("return", arm, self.home[arm], 320, 0.035))
+        self.queue = moves
+
+    # ---------------- task planning ----------------
+    def _plan(self):
+        T = self.T
+        if T in ("jepa_arrange", "jepa_perturb"):
+            self._plan_jepa()
+        elif T == "marker_insert":
+            self._plan_marker()
+        elif T == "airpods_insert":
+            self._plan_airpods()
+        elif T == "rubiks_turn":
+            self._plan_cube()
+
+    def _go_home_then_done(self):
+        need = [a for a in (0, 1) if np.max(np.abs(self.qs[a] - self.home[a])) > 1e-3]
+        if need:
+            Q = self.qs.copy()
+            F = self.fs.copy()
+            for a in need:
+                Q[a] = self.home[a]
+                F[a] = 0.035
+            self.queue.append(Move("return", -1, Q, 320, F))
+        else:
+            self.done = True
+            self.phase = "done"
+
+    def _cand_score(self, moves, arm):
+        score = 0.0
+        for mv in moves:
+            d = mv.qT[arm] - self.qs[arm]
+            score += float(np.dot(d, d))
+            score += 8.0 * abs(float(mv.qT[arm][5]))
+        return score
+
+    def _letter_candidates(self, i):
+        """Up to three distinct points on the first stroke, in letter coordinates."""
+        m, d = self.m, self.d0
+        u, v, t = self.g[i][3:6]
+        strokes = np.flatnonzero(m.geom_bodyid == m.body(f"item{i}").id)
+        first = min(strokes, key=lambda k: np.linalg.norm(m.geom_pos[k, :2] - (u, v)))
+        # Use the model boxes in scratch data. All four pads are identical,
+        # with local x along the stroke and local y vertical during pickup.
+        for k in strokes:
+            d.geom_xpos[k] = m.geom_pos[k]
+            mj.mju_quat2Mat(d.geom_xmat[k], m.geom_quat[k])
+        pad = m.geom("L7").id
+        half, _, depth = m.geom_size[pad]
+        along, normal, up = Rz(t).T
+        d.geom_xmat[pad] = cols(along, up, -normal).ravel()
+
+        def clear(point):
+            for gap in (LETTER_OPEN, LETTER_RELEASE):
+                for side in (-1, 1):
+                    d.geom_xpos[pad] = point + side * (gap + depth) * normal
+                    if any(mj.mj_geomDistance(m, d, pad, k, 0.01, None) < 0.00075
+                           for k in strokes):
+                        return False
+            return True
+
+        # Prefer the midpoint, then well-separated alternatives. Narrow
+        # openings like A's may only allow millimetre-scale adjustments.
+        points = []
+        for mm in (0, -5, 5, -10, 10, -15, 15, -20, 20, -1, 1):
+            shift = mm * 0.001
+            if abs(shift) + half > m.geom_size[first, 0]:
+                continue
+            point = np.array([u, v, PICK_Z - self.g[i][2]]) + shift * along
+            if clear(point):
+                points.append(point[:2])
+                if len(points) == 3:
+                    break
+        return points
+
+    def _plan_jepa(self):
+        p, R = self.p, self.R
+        todo = []
+        for i in range(self.n):
+            err = np.linalg.norm(p[i] - np.array(self.g[i][:3]))
+            upright = R[i][0, 0] > 0.998 and R[i][2, 2] > 0.998
+            if err > 0.0045 or not upright:
+                todo.append(i)
+        if not todo:
+            self._go_home_then_done()
+            return
+        i = min(todo)
+        self.i = i
+        if i not in self.letter_grasps:
+            self.letter_grasps[i] = self._letter_candidates(i)
+        # Consume each point once, including failed IK or a missed placement.
+        # Recompute the arm plan from the latest pose on each attempt.
+        candidates = self.letter_grasps[i]
+        while candidates:
+            best = self._plan_letter_grasp(i, *candidates.pop(0))
+            if best is not None:
+                _, self.queue, self.active_arm = best
+                self.active = {"kind": "block", "i": i}
+                self.src = p[i].copy()
+                return
+        self._go_home_then_done()
+
+    def _plan_letter_grasp(self, i, u, v):
+        p, R = self.p, self.R
+        best = None
+        th = math.atan2(R[i][1, 0], R[i][0, 0])
+        t = self.g[i][5]
+        px = p[i, 0] + u * math.cos(th) - v * math.sin(th)
+        py = p[i, 1] + u * math.sin(th) + v * math.cos(th)
+        Gpick = np.array([px, py, PICK_Z])
+        Rgoal = np.eye(3)
+        pgoal = np.array(self.g[i][:3])
+        side = int(self.g[i][0] > 0.0)
+        for arm in (side, 1 - side):
+            for flip in (0, 1):
+                Rpick = R_down(th + t)
+                if flip:
+                    Rpick = Rpick @ RZPI
+                off = Rpick.T @ (p[i] - Gpick)
+                Rplace = Rgoal @ R[i].T @ Rpick
+                Gplace = pgoal - Rplace @ off
+                moves = self._queue_block(arm, Rpick, Rplace, Gpick, Gplace)
+                if moves is not None:
+                    cost = self._cand_score(moves, arm)
+                    if best is None or cost < best[0]:
+                        best = (cost, moves, arm)
+        return best
+
+    def _abort_letter_grasp(self):
+        arm = self.active_arm
+        self.cur = None
+        self.queue = [self._move("recover", arm, self.home[arm], 340, 0.035)]
+        self.active = None
+
+    def _plan_marker(self):
+        p, R = self.p, self.R
+        placed = []
+        for i in range(self.n):
+            err = np.linalg.norm(p[i] - np.array(self.g[i][:3]))
+            placed.append(err < 0.005 and R[i][2, 0] > 0.995)
+        if all(placed):
+            self._go_home_then_done()
+            return
+        i = 0 if not placed[0] else 1
+        arm = i
+        a = math.atan2(R[i][1, 0], R[i][0, 0])
+        Gpick = np.array([p[i, 0] + 0.025 * math.cos(a),
+                          p[i, 1] + 0.025 * math.sin(a), PICK_Z])
+        Rgoal = Rz(0.0 if arm == 0 else math.pi) @ Ry(-math.pi / 2)
+        pgoal = np.array(self.g[i][:3])
+        best = None
+        for flip in (0, 1):
+            Rpick = R_down(a)
+            if flip:
+                Rpick = Rpick @ RZPI
+            off = Rpick.T @ (p[i] - Gpick)
+            Rplace = Rgoal @ R[i].T @ Rpick
+            Gplace = pgoal - Rplace @ off
+            poses = [
+                ("approach", (Gpick[0], Gpick[1], 0.13), Rpick, 350, 0.035),
+                ("lower", (Gpick[0], Gpick[1], Gpick[2]), Rpick, 185, 0.035),
+                ("grasp", (Gpick[0], Gpick[1], Gpick[2]), Rpick, 225, 0.0),
+                ("lift", (Gpick[0], Gpick[1], 0.12), Rpick, 235, 0.0),
+                ("transfer", (Gplace[0], Gplace[1], 0.225), Rplace, 580, 0.0),
+                ("lower", (Gplace[0], Gplace[1], Gplace[2] + 0.002), Rplace, 225, 0.0),
+                ("release", (Gplace[0], Gplace[1], Gplace[2] + 0.002), Rplace, 215, 0.035),
+                ("retract", (Gplace[0], Gplace[1], 0.241), Rplace, 200, 0.035),
+            ]
+            moves = self._seq(arm, poses)
+            if moves is None:
+                continue
+            moves.append(self._move("return", arm, self.home[arm], 320, 0.035))
+            cost = self._cand_score(moves, arm)
+            if best is None or cost < best[0]:
+                best = (cost, moves)
+        if best is None:
+            self.queue = [self._move("recover", arm, self.home[arm], 320, 0.035)]
+            return
+        self.queue = best[1]
+
+    def _plan_airpods(self):
+        p, R = self.p, self.R
+        gx, gy, gz, gyaw = self.g[0]
+        err = np.linalg.norm(p[0] - np.array([gx, gy, gz]))
+        yaw = math.atan2(-R[0][0, 1], R[0][1, 1])
+        if err < 0.0038 and R[0][2, 0] > 0.9985 and abs(p[0, 2] - gz) < 0.0008 \
+                and abs(gyaw - yaw) < 0.058:
+            self._go_home_then_done()
+            return
+        best = None
+        for arm in (0,):
+            a = math.atan2(R[0, 1, 0], R[0, 0, 0])
+            Gpick = np.array([p[0, 0], p[0, 1], PICK_Z])
+            phi = math.atan2(gy - self.b[arm][1], gx - self.b[arm][0])
+            Rgoal = Rz(phi) @ Ry(-math.pi / 2)
+            for flip in (0, 1):
+                Rpick = R_down(a)
+                if flip:
+                    Rpick = Rpick @ RZPI
+                off = Rpick.T @ (p[0] - Gpick)
+                Rplace = Rgoal @ R[0].T @ Rpick
+                Gplace = np.array([gx, gy, gz]) - Rplace @ off
+                poses = [
+                    ("approach", (Gpick[0], Gpick[1], 0.105), Rpick, 340, 0.02),
+                    ("lower", (Gpick[0], Gpick[1], Gpick[2]), Rpick, 190, 0.02),
+                    ("grasp", (Gpick[0], Gpick[1], Gpick[2]), Rpick, 210, 0.0),
+                    ("lift", (Gpick[0], Gpick[1], 0.11), Rpick, 240, 0.0),
+                    ("transfer", (Gplace[0], Gplace[1], 0.14), Rplace, 520, 0.0),
+                    ("lower", (Gplace[0], Gplace[1], 0.121), Rplace, 45, 0.0),
+                    ("lower", (Gplace[0], Gplace[1], 0.101), Rplace, 45, 0.0),
+                    ("lower", (Gplace[0], Gplace[1], 0.081), Rplace, 45, 0.0),
+                    ("lower", (Gplace[0], Gplace[1], 0.062), Rplace, 45, 0.0),
+                    ("lower", (Gplace[0], Gplace[1], 0.047), Rplace, 45, 0.0),
+                    ("lower", (Gplace[0], Gplace[1], Gplace[2] + 0.002), Rplace, 50, 0.0),
+                    ("release", (Gplace[0], Gplace[1], Gplace[2] + 0.002), Rplace, 220, 0.012),
+                    ("retract", (Gplace[0], Gplace[1], 0.14), Rplace, 220, 0.012),
+                ]
+                moves = self._seq(arm, poses)
+                if moves is None:
+                    continue
+                moves.append(self._move("return", arm, self.home[arm], 320, 0.035))
+                cost = self._cand_score(moves, arm)
+                if best is None or cost < best[0]:
+                    best = (cost, moves, Rplace, arm)
+        if best is None:
+            self.queue = [self._move("recover", 0, self.home[0], 320, 0.035)]
+            return
+        self.queue = best[1]
+        self.air_Rplace = best[2]
+        self.air_arm = best[3]
+        self.reanchor = False
+
+    def _plan_cube(self):
+        center, frame = self.p[0], self.R[0]
+        turn = float(self.qfull[-1] - self.m.qpos0[-1])
+        if turn > 1.55 and center[2] > 0.166:
+            self._go_home_then_done()
+            return
+        phi = 1.578
+        c, s = math.cos(phi), math.sin(phi)
+        Rx = np.array([[1.0, 0.0, 0.0], [0.0, c, -s], [0.0, s, c]])
+        seqs = {}
+        for arm, offset in enumerate((-0.038, 0.043)):
+            pre, local = self._home_pose(arm)
+            pre = center + frame @ (pre - self.g[0])
+            grasp = center + frame[:, 0] * offset
+            Rd = frame @ local
+            # Both grip centres lie on the hinge. Rotate just the right
+            # wrist about local x and keep it rolled until clear of the slab.
+            Rd_end = Rd if arm == 0 else frame @ Rx @ local
+            poses = [
+                ("approach", grasp, Rd, 240, 0.034),
+                ("grasp", grasp, Rd, 240, 0.0),
+                ("turn", grasp, Rd_end, 700, 0.0),
+                ("release", grasp, Rd_end, 190, 0.035),
+                ("retract", pre, Rd_end, 240, 0.035),
+            ]
+            qs = self._seq(arm, poses)
+            if qs is None:
+                self.queue = [self._move("recover", arm, self.home[arm], 320, 0.035)]
+                return
+            seqs[arm] = qs
+        moves = []
+        for k in range(len(seqs[0])):
+            a, b = seqs[0][k], seqs[1][k]
+            Q = np.zeros((2, 6))
+            Q[0] = a.qT[0]
+            Q[1] = b.qT[1]
+            F = np.array([a.f[0], b.f[1]])
+            moves.append(Move(a.name, -1, Q, a.n, F))
+        self.queue = moves
+
+    # ---------------- control loop ----------------
+    def step(self, q, v, p, M):
+        self.qfull[:] = q
+        self.p = np.array(p, dtype=float)
+        self.R = np.array(M, dtype=float).reshape(self.n, 3, 3)
+
+        # Mid-run push on the active letter: abandon the stale grasp, return
+        # home with open fingers in a phase marked "recover", then re-plan.
+        if (self.active is not None and self.phase in ("approach", "lower", "grasp")
+                and self.src is not None):
+            i = self.active["i"]
+            if np.linalg.norm(self.p[i] - self.src) > 0.013:
+                self._abort_letter_grasp()
+        # Gate the queued transfer on the measured rise after the lift.
+        if self.active is not None and self.phase == "lift" and self.cur is None:
+            if self.p[self.active["i"], 2] - self.src[2] < 0.05:
+                self._abort_letter_grasp()
+
+        if (self.T == "airpods_insert" and self.cur is None and self.queue
+                and self.queue[0].name == "lower" and self.phase == "transfer"
+                and not self.reanchor):
+            self._reanchor_airpods()
+        if self.cur is None and not self.done:
+            if self.queue:
+                self._begin(self.queue.pop(0))
+            else:
+                self._plan()
+                if self.queue:
+                    self._begin(self.queue.pop(0))
+
+        old = self.qs.copy()
+        if self.cur is not None:
+            c = self.cur
+            c["k"] += 1
+            r = min(1.0, c["k"] / c["n"])
+            sm = r * r * (3.0 - 2.0 * r)
+            self.qs = c["q0"] + (c["qT"] - c["q0"]) * sm
+            self.fs = c["f"]
+            self.phase = c["name"]
+            if c["k"] >= c["n"]:
+                self.cur = None
+        elif self.done:
+            self.phase = "done"
+
+        u = (self.qs - old) * 500.0
+        qa = q[:16].reshape(2, 8)[:, :6]
+        va = v[:16].reshape(2, 8)[:, :6]
+        ctrl = self.qs + KP * (self.qs - qa) + KD * (u - va) + u * FF
+        out = np.empty(14)
+        out[0:6] = ctrl[0]
+        out[6] = self.fs[0]
+        out[7:13] = ctrl[1]
+        out[13] = self.fs[1]
+        return out
+
+    def _begin(self, mv):
+        self.cur = {"name": mv.name, "arm": mv.arm, "qT": mv.qT, "n": mv.n,
+                    "f": mv.f, "k": 0, "q0": self.qs.copy()}
+        self.phase = mv.name

@@ -1,0 +1,234 @@
+"""Adapter for unmodified PzMNo1 policies. Simulated observations enter only through tick()."""
+import json
+import math
+import sys
+from types import CodeType, ModuleType, SimpleNamespace
+
+import numpy as np
+
+
+class Model:
+    def __init__(self, fields):
+        self.nv = fields["nv"]
+        self.qpos0 = np.array(fields["qpos"], dtype=float)
+        self.jnt_range = np.array(fields["limits"], dtype=float).reshape(-1, 2)
+        self.ids = fields["bodies"]
+        self.geoms = fields["geoms"]
+        self.geom_bodyid = np.array(fields["geom_bodyid"], dtype=np.int32)
+        self.geom_pos = np.array(fields["geom_pos"], dtype=float).reshape(-1, 3)
+        self.geom_size = np.array(fields["geom_size"], dtype=float).reshape(-1, 3)
+        self.geom_quat = np.array(fields["geom_quat"], dtype=float).reshape(-1, 4)
+
+    def body(self, name):
+        return SimpleNamespace(id=self.ids[name])
+
+    def geom(self, name):
+        return SimpleNamespace(id=self.geoms[name])
+
+
+class MjData:
+    def __init__(self, m):
+        self.qpos = m.qpos0.copy()
+        self.xpos = np.empty((max(m.ids.values())+1, 3))
+        self.xmat = np.empty((len(self.xpos), 9))
+        self.geom_xpos = np.empty_like(m.geom_pos)
+        self.geom_xmat = np.empty((len(m.geom_pos), 9))
+
+
+def mj_kinematics(m, d):
+    links = api.kin(*d.qpos).to_py()
+    for i, name in enumerate(("Llink6", "Rlink6")):
+        idx = m.ids[name]
+        d.xpos[idx] = links[12*i:12*i+3]
+        d.xmat[idx] = links[12*i+3:12*i+12]
+
+
+def mj_comPos(m, d):
+    api.com()
+
+
+def mj_jac(m, d, pos, rot, p, body):
+    pair = np.frombuffer(api.jac(body, *p).to_py(), "f8").reshape(6, m.nv)
+    pos[:] = pair[:3]
+    rot[:] = pair[3:]
+
+
+def mju_quat2Mat(mat, q):
+    mat[:] = api.rotation(*q).to_py()
+
+
+def mj_geomDistance(m, d, a, b, distmax, fromto):
+    assert fromto is None
+    return api.distance(int(a), int(b), distmax, *d.geom_xpos[a], *d.geom_xmat[a],
+                        *d.geom_xpos[b], *d.geom_xmat[b])
+
+
+mj = sys.modules["mujoco"] = ModuleType("mujoco")
+physics = (mj_kinematics, mj_comPos, mj_jac, mju_quat2Mat, mj_geomDistance)
+for fn in (*physics, MjData):
+    setattr(mj, fn.__name__, fn)
+
+# Keep a prefix of executed source locations and real Python stack entries for
+# each operation. One 2 ms transaction is evaluated once. No motion is applied
+# until the JS driver reaches the separate ctrl.set and mj_step operations.
+mon = sys.monitoring
+tool = mon.PROFILER_ID
+mon.use_tool_id(tool, "PzMNo1")
+codes = set()
+active = False
+calls, steps, lines = [], [], {}
+events = mon.events
+
+
+def emit(key, line, value):
+    steps.append([key, line, value, list(calls), s.phase, int(s.i), len(lines)])
+    calls.clear()
+
+
+def path(frame, leaf=None):
+    names = [leaf] if leaf else []
+    while frame and frame.f_code in codes:
+        if frame.f_code.co_name != "step":
+            names.append(frame.f_code.co_qualname.replace(".<locals>.", "."))
+        frame = frame.f_back
+    if names:
+        calls.append(" › ".join(reversed(names)))
+
+
+def entered(c, offset):
+    if not active:
+        return
+    frame = sys._getframe(1)
+    path(frame)
+    if c.co_name == "step":
+        p = frame.f_locals["p"]
+        idx = s.i if 0 <= s.i < len(p) else 0
+        if s.T == "marker_insert" and s.cur is not None:
+            idx = max(s.cur["arm"], 0)
+        emit("sense", c.co_firstlineno, [int(idx), p[idx].tolist()])
+
+
+def called(c, offset, fn, arg):
+    if not active:
+        return
+    if fn is np.linalg.solve:
+        path(sys._getframe(1), "numpy.linalg.solve")
+    elif any(fn is f for f in physics):
+        path(sys._getframe(1), fn.__name__)
+
+
+def observed(c, ln):
+    if not active:
+        return
+    lines[ln] = None
+    op = points.get(ln)
+    if op is None:
+        return
+    loc = sys._getframe(1).f_locals
+    if op == "drift":
+        i = loc["i"]
+        emit(op, ln, [int(i), math.dist(s.p[i], s.src)])
+    elif op == "height":
+        i = s.active["i"]
+        emit(op, ln, [int(i), float(s.p[i, 2]-s.src[2])])
+    elif op == "slide":
+        emit(op, ln, [int(loc["arm"]), loc["grasp"].tolist()])
+    elif op == "stroke":
+        emit(op, ln, [int(loc["i"]), float(loc["u"]), float(loc["v"])])
+    elif op == "marker":
+        emit(op, ln, [int(loc["arm"]), loc["Gpick"].tolist()])
+    elif op == "anchor":
+        emit(op, ln, (loc["Gfin"]-loc["Gcur"]).tolist())
+    elif op == "smooth":
+        cmd = loc["c"]
+        emit(op, ln, [cmd["name"], int(cmd["k"]), int(cmd["n"]), float(loc["sm"])])
+
+
+def returned(c, offset, value):
+    if not active:
+        return
+    name = c.co_name
+    if name not in ("step", "_begin", "_plan", "_letter_candidates", "_ik_best"):
+        return
+    frame = sys._getframe(1)
+    ln, loc = frame.f_lineno, frame.f_locals
+    if name == "_ik_best":
+        emit("ik", ln, [int(loc["arm"]), float(value[1])])
+    elif name == "_letter_candidates":
+        emit("clear", ln, [int(loc["i"]), len(value)])
+    elif name == "_plan":
+        emit("queue", ln, [len(s.queue), bool(s.done)])
+    elif name == "_begin":
+        mv = loc["mv"]
+        emit("motion", ln, [int(mv.arm), mv.name, int(mv.n)])
+    elif name == "step":
+        emit("control", ln, [float(value[0]),float(value[7])])
+
+
+def watch(code):
+    for c in code.co_consts:
+        if isinstance(c, CodeType):
+            if c.co_name != "Policy":
+                codes.add(c)
+                mask = events.PY_START | events.PY_RETURN | events.LINE
+                if c.co_name in ("_ik", "_fk_tool", "_letter_candidates", "<genexpr>"):
+                    mask |= events.CALL
+                if c.co_name == "<genexpr>":
+                    mask |= events.PY_RESUME
+                mon.set_local_events(tool, c, mask)
+            watch(c)
+
+
+for name, callback in (("LINE",observed),("PY_START",entered),("PY_RESUME",entered),
+                       ("PY_RETURN",returned),("CALL",called)):
+    mon.register_callback(tool, getattr(events,name), callback)
+
+
+def install(text):
+    global Policy, points
+    # Event anchors apply only if this exact statement is executed.
+    anchors = {
+        "if np.linalg.norm(self.p[i] - self.src) >": "drift",
+        'if self.p[self.active["i"], 2] - self.src[2] <': "height",
+        "qs = self._seq(arm, poses)": "slide",
+        "px = p[i, 0] +": "stroke",
+        "Rgoal = Rz(0.0 if arm == 0 else math.pi)": "marker",
+        "z0, z1 = Gcur[2], Gfin[2]": "anchor",
+        'self.phase = c["name"]': "smooth",
+    }
+    points = {i:k for i,row in enumerate(text.splitlines(),1) for lhs,k in anchors.items()
+              if row.strip().startswith(lhs)}
+    assert len(points) == len(set(points.values()))
+    module = {"__name__":"policy"}
+    code = compile(text,"/policy.py","exec")
+    exec(code, module)
+    Policy = module["Policy"]
+    watch(code)
+
+
+def reset(scene, binding):
+    global api, s, qend, vend, pend
+    name, bases, goals, fields = json.loads(scene)
+    api = binding
+    s = Policy(name, bases, goals, Model(fields))
+    n = len(goals)
+    qend = 16 + 7*n + int(name == "rubiks_turn")
+    vend = qend + 16 + 6*n + int(name == "rubiks_turn")
+    pend = vend + 3*n
+    return json.dumps(s.home.tolist())
+
+
+def tick(view):
+    global active
+    obs = np.frombuffer(view.to_py(), dtype="f8")
+    obs.flags.writeable = False
+    calls.clear()
+    steps.clear()
+    lines.clear()
+    active = True
+    try:
+        ctrl = s.step(obs[:qend], obs[qend:vend], obs[vend:pend].reshape(-1, 3),
+                      obs[pend:].reshape(-1, 9))
+    finally:
+        active = False
+    return json.dumps((steps,list(lines),ctrl.tolist()), separators=(",",":"), allow_nan=False)
