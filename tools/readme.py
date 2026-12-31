@@ -293,6 +293,7 @@ def bullet(e, site, lang):
             refs.append(link(('Drone','无人机')[lang],SITE+('?lang=zh&' if lang else '?')+'control=drone&policy=live&seed=250000#kori-locomotion'))
     if key=='policy-golf':
         refs.append(link(('Fetch','机械臂')[lang],site+'#golf-robot'))
+        refs.append(link('Panda',SITE+('?lang=zh&' if lang else '?')+'task=rs-NutAssemblySquare&seed=300098#golf-robot'))
         refs.append(link('Meta-World',SITE+('?lang=zh&' if lang else '?')+'task=mw-push&seed=300000#golf-robot'))
         refs.append(link(('Shadow Hand','灵巧手')[lang],SITE+('?lang=zh&' if lang else '?')+'task=hand#golf-robot'))
         refs.append(link(('Classic control','经典控制')[lang],SITE+('?lang=zh&' if lang else '?')+'env=acro&policy=golf&start=300130#classic'))

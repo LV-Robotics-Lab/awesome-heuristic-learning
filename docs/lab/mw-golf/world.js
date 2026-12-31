@@ -1,7 +1,7 @@
 // MT1 / v3, Meta-World 3.1.2. The Python benchmark reads only the
 // observation, termination, truncation and info.success. No dense reward.
 import {fixtures} from './fixtures.js';
-import {solver} from '../vendor/mj330/index.js';
+import {solver} from '../vendor/mj330/index.js?v=e1890acd';
 import {exact} from '../jepa2265/simulation.js';
 import {invoke} from '../calls.js';
 import {compile} from './assets.js';

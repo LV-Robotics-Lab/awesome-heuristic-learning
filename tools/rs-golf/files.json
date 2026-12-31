@@ -1,0 +1,13 @@
+{
+  "common.py": "fcf9d4893f537debc140eecc9a1bf4d97d95f946535ca2a7d7574efe887b05d3",
+  "LICENSE": "07f76564a408631ee57407bc7eb43a5a9524685fe5746a99e88548df3df7642d",
+  "results/verified.json": "7ff05bdfe20f33136e506e65f902711664a3c26df6540def76a3b3b5f925ad98",
+  "tasks/rs-Lift.py": "74ae166bf3736c785f6b6f2b857c79087be9025f569c103ac5cc16be7f994ea8",
+  "tasks/rs-NutAssemblySquare.py": "d01d521543dc502f5aeb2fdbf7024e3c4aa654d4cb17d8980dade24ba2ca3095",
+  "tasks/rs-PickPlaceCan.py": "775825470316159299a848464685dd10533f26c9ed509f38745ad90d503f13ed",
+  "tasks/rs-Stack.py": "997a0fd75a1c3434f3f091a4ed461141babd7df6483e5b73006f5b8fdb85d579",
+  "tasks/readable/rs-Lift.py": "a9f244e739ac5d0237c6e0c23546b9b6a3a8b5d38045100bb3556602da187f89",
+  "tasks/readable/rs-NutAssemblySquare.py": "80fde0d66cf19f59e00f2925cabc68491b3f8855d00e2ab7fb42f174330c784f",
+  "tasks/readable/rs-PickPlaceCan.py": "9f835b4ba434981cb5dfe0f5f11c8b76ed90e87eb0902395ea9f672fecc604c6",
+  "tasks/readable/rs-Stack.py": "50ae35af150b22dd07467c2b10cafe4a3ff1072a3838291e1cdcba7fdb91d677"
+}

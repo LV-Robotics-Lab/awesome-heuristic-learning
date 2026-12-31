@@ -1,8 +1,10 @@
 import {menus} from '../../jepa2265/controls.js';
 import {sourceTrace} from '../../jepa2265/trace.js';
-import {settings,tasks} from './settings.js?v=sawyer1';
+import {settings,tasks} from './settings.js?v=panda1';
 import {groupTasks,variants} from '../../mw-golf/settings.js';
 import {mwControls} from '../../mw-golf/controls.js';
+import {pandaTasks} from '../../rs-golf/settings.js';
+import {pandaControls} from '../../rs-golf/controls.js';
 export {settings};
 
 function coefficients(view,t){
@@ -66,11 +68,17 @@ export function controls(ctx){
   const pick=menus(ctx,(key,value)=>{
     const url=new URL(location.href),p=url.searchParams;
     p.set('seed',String(seed));p.set('task',task);p.set('revision',revision);p.delete('line');
-    if(key==='task'){if(!Object.hasOwn(variants,task)||!Object.hasOwn(variants,value))p.delete('seed');p.delete('revision')}
+    if(Object.hasOwn(pandaTasks,task))p.delete('revision');
+    if(key==='task'){
+      if(![variants,pandaTasks].some(f=>Object.hasOwn(f,task)&&Object.hasOwn(f,value)))p.delete('seed');
+      if(!Object.hasOwn(pandaTasks,value))p.delete('servo');
+      p.delete('revision');
+    }
     p.set(key==='layout'?'seed':key,value);history.replaceState(null,'',url);reload();
   });
   const select=pick('task',t('Robot task','机器人任务'),Object.entries(tasks).map(([k,c])=>[k,t(...c.label)]),task);
   groupTasks(select,tasks);
+  if(Object.hasOwn(pandaTasks,task))return pandaControls(ctx,pick,mark);
   if(Object.hasOwn(variants,task))return mwControls(ctx,pick,mark);
   if(task==='reach')pick('revision',t('Position gain','位置增益'),[['26','26 B · 1×'],['30','30 B · 9×']],revision);
   pick('layout',t('Held-out seed','测试种子'),Array.from({length:500},(_,i)=>[300000+i,'#'+(300000+i)]),seed);

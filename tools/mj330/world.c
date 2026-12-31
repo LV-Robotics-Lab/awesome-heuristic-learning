@@ -111,3 +111,7 @@ SHOW(site_id) int site_id(char *name) { return mj_name2id(model,mjOBJ_SITE,name)
 SHOW(joint_id) int joint_id(char *name) { return mj_name2id(model,mjOBJ_JOINT,name); }
 SHOW(constant) void constant(void) { mj_setConst(model, data); }
 SHOW(release) void release(void *at) { free(at); }
+
+// robosuite's lite_physics path computes torques after the kinematic update.
+SHOW(step1) void step1(void) { mj_step1(model, data); }
+SHOW(step2) void step2(void) { mj_step2(model, data); }

@@ -20,7 +20,7 @@ Use Emscripten 4.0.23 with its normal SDK environment. Give [build.py](build.py)
 nice -n 12 python3 -IB build.py "$EMSDK/upstream/emscripten" /tmp/mj-sources
 ```
 
-The default check compares the decompressed Wasm, JavaScript, notices and manifest. Use `--write` to regenerate the package. [build.js](../../docs/lab/vendor/mj330/build.js) pins the uncompressed byte count and SHA-256 used when loading it. Verify [Fetch and Shadow Hand](../policy-golf/fetch/) after changing the engine.
+The default check compares the decompressed Wasm, JavaScript, notices and manifest. Use `--write` to regenerate the package. [build.js](../../docs/lab/vendor/mj330/build.js) pins the uncompressed byte count and SHA-256 used when loading it. This build also exposes `mj_step1` and `mj_step2` so the [Panda controller](../rs-golf/) can apply feedback between kinematics and integration. The loader pins `e1890acd` in the JavaScript URLs and the full digest in the binary URL. After changing the engine, check [Fetch and Shadow Hand](../policy-golf/fetch/), [Sawyer](../mw-golf/) and [Panda](../rs-golf/). The [compatibility test](../rs-golf/compat.mjs) also compares complete sampled state sequences with the preceding build.
 
 ## Attribution
 

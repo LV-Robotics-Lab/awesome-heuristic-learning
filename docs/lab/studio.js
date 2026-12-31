@@ -1,12 +1,13 @@
-import {tables} from './tables.js?v=sawyer1';
+import {tables} from './tables.js?v=panda1';
 import {sawyerStage} from './hl15mw/stage.js';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
 import {hlStage} from './hl3550/studio.js';
 import {transportStage} from './transport/studio.js';
-import {neroStage} from './nero/studio.js?v=sawyer1';
+import {neroStage} from './nero/studio.js?v=panda1';
 import {podsStage} from './pods499/studio.js';
 import {shadowStage} from './fetch/golf/hand.js';
+import {pandaStage} from './rs-golf/studio.js';
 import {mwGolfStage} from './mw-golf/studio.js';
 import {fetchStage} from './fetch/studio.js';
 import {handTargets} from './dex-keypoints/markers.js';
@@ -113,6 +114,7 @@ export function studio(view,id,initial){
   if(id==='kori-transport')return transportStage(view,initial);
   if(id==='nero'||id==='nerone')return neroStage(view,initial);
   if(id==='airpods499')return podsStage(view,initial);
+  if(id==='golf-robot'&&initial.camera.family==='rs-golf')return pandaStage(view,initial);
   if(id==='golf-robot'&&initial.camera.family==='mw-golf')return mwGolfStage(view,initial);
   if(id==='golf-robot'&&initial.camera.task==='hand')return shadowStage(view,initial);
   if(id==='kori-fetch'||id==='golf-robot')return fetchStage(view,initial);

@@ -1,7 +1,7 @@
 // Gymnasium-Robotics 1.4.3. The XML compiler and physics use MuJoCo 3.3.0.
 // No frames, observations following reset, actions or answers are bundled.
 import {fixtures} from './fixtures.js';
-import {solver} from '../../vendor/mj330/index.js';
+import {solver} from '../../vendor/mj330/index.js?v=e1890acd';
 import {exact} from '../../jepa2265/simulation.js';
 import {loadAssets} from '../wheel.js';
 import {invoke} from '../../calls.js';

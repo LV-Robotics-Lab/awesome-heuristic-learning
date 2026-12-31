@@ -1,10 +1,10 @@
 // Official CPU dynamics and MJCF compiler. One model per worker.
-import MakeWorld from './scene.js';
-import {sha,size} from './build.js';
+import MakeWorld from './scene.js?v=e1890acd';
+import {sha,size} from './build.js?v=e1890acd';
 import {exact} from '../../jepa2265/simulation.js';
 
 export async function solver(signal){
-  const result=await fetch(new URL('./engine.bin',import.meta.url),{signal});
+  const result=await fetch(new URL('./engine.bin?v='+sha,import.meta.url),{signal});
   if(!result.ok)throw Error('MuJoCo package HTTP '+result.status);
   const wasmBinary=await exact(result.body.pipeThrough(new DecompressionStream('gzip')),size,sha);
   signal?.throwIfAborted();
@@ -14,6 +14,7 @@ export async function solver(signal){
 
 export function compiler(module){
   const {FS,world:e,UTF8ToString:decode}=module;
+  if(typeof e.step1!=='function'||typeof e.step2!=='function')throw Error('MuJoCo 3.3.0 split-step API missing');
   const encode=str=>{
     const bytes=new TextEncoder().encode(str+'\0'),address=e.buffer(bytes.length);
     if(!address)throw Error('Out of memory');
@@ -71,6 +72,7 @@ export function compiler(module){
     function close(){if(!closed){closed=true;e.release(scratch);e.close()}}
     model.delete=close;
     return {model,data,renderState,mj_resetData:e.reset,mj_forward:e.forward,mj_step:e.step,
+      mj_step1:e.step1,mj_step2:e.step2,
       mj_fwdPosition(){e.draw(renderState.time)},mj_setConst:e.constant,warning:e.warning,contact:e.contact,
       jacSite(id){e.jac_site(jp.byteOffset,jr.byteOffset,id);return [jp,jr]},
       fullMass(){e.full_mass(full.byteOffset);return full},

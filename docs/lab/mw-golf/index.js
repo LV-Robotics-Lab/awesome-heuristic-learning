@@ -1,6 +1,6 @@
 import {invoke,nested} from '../calls.js';
 import {vector,mm} from '../fetch/trace.js';
-import {setup} from './controller.js';
+import {setup} from './controller.js?v=e1890acd';
 import {script,valueOf} from './trace.js';
 import {variants} from './settings.js';
 

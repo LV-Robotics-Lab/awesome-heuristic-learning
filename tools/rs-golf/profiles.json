@@ -1,0 +1,963 @@
+{
+  "rs-Lift": {
+    "source": "https://github.com/tantansir/policy-golf/blob/27be6f38f7f6bae18d95d5cf1020db3eb769c311/tasks/rs-Lift.py",
+    "ast": {
+      "action": "[*o[16:18]*9,2-57*o[7],0,0,0,o[18]]",
+      "approach": "o[16:18]",
+      "move": "o[16:18]*9",
+      "finger": "o[7]",
+      "vertical": "2-57*o[7]",
+      "grip": "o[18]"
+    },
+    "ops": [
+      {
+        "key": "flat",
+        "line": 0,
+        "owner": "tick"
+      },
+      {
+        "key": "approach",
+        "line": 1,
+        "owner": "tick › play",
+        "reads": [
+          [
+            16,
+            18
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "move",
+        "line": 2,
+        "owner": "tick › play"
+      },
+      {
+        "key": "finger",
+        "line": 3,
+        "owner": "tick › play",
+        "reads": [
+          [
+            7,
+            8
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "vertical",
+        "line": 4,
+        "owner": "tick › play"
+      },
+      {
+        "key": "grip",
+        "line": 5,
+        "owner": "tick › play",
+        "reads": [
+          [
+            18,
+            19
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "action",
+        "line": 6,
+        "owner": "tick › play"
+      },
+      {
+        "key": "clip",
+        "line": 7,
+        "owner": "tick",
+        "groups": {
+          "tick › clip": 1
+        }
+      },
+      {
+        "key": "first",
+        "line": 8,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step1": 1,
+          "tick › env.step › contacts": 1
+        }
+      },
+      {
+        "key": "goal",
+        "line": 9,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › set_goal": 1,
+          "tick › env.step › set_goal › rotateDelta": 1
+        }
+      },
+      {
+        "key": "fingers",
+        "line": 10,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › format_action": 1
+        }
+      },
+      {
+        "key": "torque",
+        "line": 11,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › run_controller": 1,
+          "tick › env.step › run_controller › mj_jacSite": 1,
+          "tick › env.step › run_controller › orientation_error": 1,
+          "tick › env.step › run_controller › opspace_matrices": 1,
+          "tick › env.step › run_controller › nullspace_torques": 1
+        }
+      },
+      {
+        "key": "step",
+        "line": 12,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step2": 1
+        }
+      },
+      {
+        "key": "tail",
+        "line": 13,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step1": 24,
+          "tick › env.step › run_controller": 24,
+          "tick › env.step › run_controller › mj_jacSite": 24,
+          "tick › env.step › run_controller › orientation_error": 24,
+          "tick › env.step › run_controller › opspace_matrices": 24,
+          "tick › env.step › run_controller › nullspace_torques": 24,
+          "tick › env.step › mj_step2": 24,
+          "tick › env.step › contacts": 1
+        }
+      },
+      {
+        "key": "sense",
+        "line": 14,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › _get_observations": 1
+        }
+      },
+      {
+        "key": "success",
+        "line": 15,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › _check_success": 1
+        }
+      }
+    ]
+  },
+  "rs-PickPlaceCan": {
+    "source": "https://github.com/tantansir/policy-golf/blob/27be6f38f7f6bae18d95d5cf1020db3eb769c311/tasks/rs-PickPlaceCan.py",
+    "ast": {
+      "action": "[*((o[16:18],(.15,.35))[o[18]>.96]-o[:2])*9,min(2.5-70*o[7],9-9*o[18]),0,0,0,.06-o[11]-o[7]-(o[17]>.32)]",
+      "can": "o[16:18]",
+      "drop": "(.15,.35)",
+      "high": "o[18]>.96",
+      "aim": "(o[16:18],(.15,.35))[o[18]>.96]",
+      "move": "((o[16:18],(.15,.35))[o[18]>.96]-o[:2])*9",
+      "lift": "2.5-70*o[7]",
+      "cap": "9-9*o[18]",
+      "vertical": "min(2.5-70*o[7],9-9*o[18])",
+      "relative": "o[11]",
+      "release": "o[17]>.32",
+      "grip": ".06-o[11]-o[7]-(o[17]>.32)"
+    },
+    "ops": [
+      {
+        "key": "flat",
+        "line": 0,
+        "owner": "tick"
+      },
+      {
+        "key": "can",
+        "line": 1,
+        "owner": "tick › play",
+        "reads": [
+          [
+            16,
+            18
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "drop",
+        "line": 2,
+        "owner": "tick › play"
+      },
+      {
+        "key": "high",
+        "line": 3,
+        "owner": "tick › play",
+        "reads": [
+          [
+            18,
+            19
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "aim",
+        "line": 4,
+        "owner": "tick › play"
+      },
+      {
+        "key": "move",
+        "line": 5,
+        "owner": "tick › play",
+        "reads": [
+          [
+            0,
+            2
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "lift",
+        "line": 6,
+        "owner": "tick › play",
+        "reads": [
+          [
+            7,
+            8
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "cap",
+        "line": 7,
+        "owner": "tick › play",
+        "reads": [
+          [
+            18,
+            19
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "vertical",
+        "line": 8,
+        "owner": "tick › play",
+        "groups": {
+          "tick › play › min": 1
+        }
+      },
+      {
+        "key": "relative",
+        "line": 9,
+        "owner": "tick › play",
+        "reads": [
+          [
+            11,
+            12
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "release",
+        "line": 10,
+        "owner": "tick › play",
+        "reads": [
+          [
+            7,
+            8
+          ],
+          [
+            17,
+            18
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 2
+        }
+      },
+      {
+        "key": "grip",
+        "line": 11,
+        "owner": "tick › play"
+      },
+      {
+        "key": "action",
+        "line": 12,
+        "owner": "tick › play"
+      },
+      {
+        "key": "clip",
+        "line": 13,
+        "owner": "tick",
+        "groups": {
+          "tick › clip": 1
+        }
+      },
+      {
+        "key": "first",
+        "line": 14,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step1": 1,
+          "tick › env.step › contacts": 1
+        }
+      },
+      {
+        "key": "goal",
+        "line": 15,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › set_goal": 1,
+          "tick › env.step › set_goal › rotateDelta": 1
+        }
+      },
+      {
+        "key": "fingers",
+        "line": 16,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › format_action": 1
+        }
+      },
+      {
+        "key": "torque",
+        "line": 17,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › run_controller": 1,
+          "tick › env.step › run_controller › mj_jacSite": 1,
+          "tick › env.step › run_controller › orientation_error": 1,
+          "tick › env.step › run_controller › opspace_matrices": 1,
+          "tick › env.step › run_controller › nullspace_torques": 1
+        }
+      },
+      {
+        "key": "step",
+        "line": 18,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step2": 1
+        }
+      },
+      {
+        "key": "tail",
+        "line": 19,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step1": 24,
+          "tick › env.step › run_controller": 24,
+          "tick › env.step › run_controller › mj_jacSite": 24,
+          "tick › env.step › run_controller › orientation_error": 24,
+          "tick › env.step › run_controller › opspace_matrices": 24,
+          "tick › env.step › run_controller › nullspace_torques": 24,
+          "tick › env.step › mj_step2": 24,
+          "tick › env.step › contacts": 1
+        }
+      },
+      {
+        "key": "sense",
+        "line": 20,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › _get_observations": 1,
+          "tick › env.step › _get_observations › relative_pose": 1
+        }
+      },
+      {
+        "key": "success",
+        "line": 21,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › _check_success": 1
+        }
+      }
+    ]
+  },
+  "rs-Stack": {
+    "source": "https://github.com/tantansir/policy-golf/blob/27be6f38f7f6bae18d95d5cf1020db3eb769c311/tasks/rs-Stack.py",
+    "ast": {
+      "action": "[*(o[26:28],e:=o[23:25])[o[11]>.88]*9,6.5-5.5*o[11]-57*o[7],0,0,(e[1]**2>e[0]**2)*3.5-o[4]*5,o[28]+.01-(e@e<1e-4)]",
+      "approach": "o[26:28]",
+      "distance": "e:=o[23:25]",
+      "high": "o[11]>.88",
+      "move": "(o[26:28],e:=o[23:25])[o[11]>.88]*9",
+      "finger": "o[7]",
+      "vertical": "6.5-5.5*o[11]-57*o[7]",
+      "across": "e[1]**2>e[0]**2",
+      "yaw": "(e[1]**2>e[0]**2)*3.5-o[4]*5",
+      "release": "e@e<1e-4",
+      "grip": "o[28]+.01-(e@e<1e-4)"
+    },
+    "ops": [
+      {
+        "key": "flat",
+        "line": 0,
+        "owner": "tick"
+      },
+      {
+        "key": "approach",
+        "line": 1,
+        "owner": "tick › play",
+        "reads": [
+          [
+            26,
+            28
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "distance",
+        "line": 2,
+        "owner": "tick › play",
+        "reads": [
+          [
+            23,
+            25
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "high",
+        "line": 3,
+        "owner": "tick › play",
+        "reads": [
+          [
+            11,
+            12
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "move",
+        "line": 4,
+        "owner": "tick › play"
+      },
+      {
+        "key": "finger",
+        "line": 5,
+        "owner": "tick › play",
+        "reads": [
+          [
+            11,
+            12
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 2
+        }
+      },
+      {
+        "key": "vertical",
+        "line": 6,
+        "owner": "tick › play"
+      },
+      {
+        "key": "across",
+        "line": 7,
+        "owner": "tick › play"
+      },
+      {
+        "key": "yaw",
+        "line": 8,
+        "owner": "tick › play",
+        "reads": [
+          [
+            4,
+            5
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "release",
+        "line": 9,
+        "owner": "tick › play",
+        "reads": [
+          [
+            28,
+            29
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "grip",
+        "line": 10,
+        "owner": "tick › play"
+      },
+      {
+        "key": "action",
+        "line": 11,
+        "owner": "tick › play"
+      },
+      {
+        "key": "clip",
+        "line": 12,
+        "owner": "tick",
+        "groups": {
+          "tick › clip": 1
+        }
+      },
+      {
+        "key": "first",
+        "line": 13,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step1": 1,
+          "tick › env.step › contacts": 1
+        }
+      },
+      {
+        "key": "goal",
+        "line": 14,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › set_goal": 1,
+          "tick › env.step › set_goal › rotateDelta": 1
+        }
+      },
+      {
+        "key": "fingers",
+        "line": 15,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › format_action": 1
+        }
+      },
+      {
+        "key": "torque",
+        "line": 16,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › run_controller": 1,
+          "tick › env.step › run_controller › mj_jacSite": 1,
+          "tick › env.step › run_controller › orientation_error": 1,
+          "tick › env.step › run_controller › opspace_matrices": 1,
+          "tick › env.step › run_controller › nullspace_torques": 1
+        }
+      },
+      {
+        "key": "step",
+        "line": 17,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step2": 1
+        }
+      },
+      {
+        "key": "tail",
+        "line": 18,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step1": 24,
+          "tick › env.step › run_controller": 24,
+          "tick › env.step › run_controller › mj_jacSite": 24,
+          "tick › env.step › run_controller › orientation_error": 24,
+          "tick › env.step › run_controller › opspace_matrices": 24,
+          "tick › env.step › run_controller › nullspace_torques": 24,
+          "tick › env.step › mj_step2": 24,
+          "tick › env.step › contacts": 1
+        }
+      },
+      {
+        "key": "sense",
+        "line": 19,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › _get_observations": 1
+        }
+      },
+      {
+        "key": "success",
+        "line": 20,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › _check_success": 1
+        }
+      }
+    ]
+  },
+  "rs-NutAssemblySquare": {
+    "source": "https://github.com/tantansir/policy-golf/blob/27be6f38f7f6bae18d95d5cf1020db3eb769c311/tasks/rs-NutAssemblySquare.py",
+    "ast": {
+      "action": "[*((N:=o[16:18])+(c:=.06-.12*(z:=o[21])*z,s:=.12*z*o[22])-o[:2],P:=(.23,.1)-N)[h:=(Z:=o[18])>.97]*20,min((o[7]-o[8]<.033)+4*(d:=Z-o[2])-.03,9-9*Z),9*o[3:5]@(o[6],-o[5]),9*o[3:5]@o[5:7],(3*((o[12]-1j*o[13])**4).imag,1667*s*c)[h],d+.044-o[7]-(P@P<9e-6)]",
+      "nut": "N:=o[16:18]",
+      "cos": "c:=.06-.12*(z:=o[21])*z",
+      "sin": "s:=.12*z*o[22]",
+      "approach": "(N:=o[16:18])+(c:=.06-.12*(z:=o[21])*z,s:=.12*z*o[22])-o[:2]",
+      "distance": "P:=(.23,.1)-N",
+      "high": "h:=(Z:=o[18])>.97",
+      "move": "((N:=o[16:18])+(c:=.06-.12*(z:=o[21])*z,s:=.12*z*o[22])-o[:2],P:=(.23,.1)-N)[h:=(Z:=o[18])>.97]*20",
+      "narrow": "o[7]-o[8]<.033",
+      "delta": "d:=Z-o[2]",
+      "lift": "(o[7]-o[8]<.033)+4*(d:=Z-o[2])-.03",
+      "cap": "9-9*Z",
+      "vertical": "min((o[7]-o[8]<.033)+4*(d:=Z-o[2])-.03,9-9*Z)",
+      "levelX": "9*o[3:5]@(o[6],-o[5])",
+      "levelY": "9*o[3:5]@o[5:7]",
+      "align": "3*((o[12]-1j*o[13])**4).imag",
+      "turn": "1667*s*c",
+      "yaw": "(3*((o[12]-1j*o[13])**4).imag,1667*s*c)[h]",
+      "release": "P@P<9e-6",
+      "grip": "d+.044-o[7]-(P@P<9e-6)"
+    },
+    "ops": [
+      {
+        "key": "flat",
+        "line": 0,
+        "owner": "tick"
+      },
+      {
+        "key": "nut",
+        "line": 1,
+        "owner": "tick › play",
+        "reads": [
+          [
+            16,
+            18
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "cos",
+        "line": 2,
+        "owner": "tick › play",
+        "reads": [
+          [
+            21,
+            22
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "sin",
+        "line": 3,
+        "owner": "tick › play",
+        "reads": [
+          [
+            22,
+            23
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "approach",
+        "line": 4,
+        "owner": "tick › play",
+        "reads": [
+          [
+            0,
+            2
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "distance",
+        "line": 5,
+        "owner": "tick › play"
+      },
+      {
+        "key": "high",
+        "line": 6,
+        "owner": "tick › play",
+        "reads": [
+          [
+            18,
+            19
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "move",
+        "line": 7,
+        "owner": "tick › play"
+      },
+      {
+        "key": "narrow",
+        "line": 8,
+        "owner": "tick › play",
+        "reads": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 2
+        }
+      },
+      {
+        "key": "delta",
+        "line": 9,
+        "owner": "tick › play",
+        "reads": [
+          [
+            2,
+            3
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "lift",
+        "line": 10,
+        "owner": "tick › play"
+      },
+      {
+        "key": "cap",
+        "line": 11,
+        "owner": "tick › play"
+      },
+      {
+        "key": "vertical",
+        "line": 12,
+        "owner": "tick › play",
+        "groups": {
+          "tick › play › min": 1
+        }
+      },
+      {
+        "key": "levelX",
+        "line": 13,
+        "owner": "tick › play",
+        "reads": [
+          [
+            3,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 3
+        }
+      },
+      {
+        "key": "levelY",
+        "line": 14,
+        "owner": "tick › play",
+        "reads": [
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 2
+        }
+      },
+      {
+        "key": "align",
+        "line": 15,
+        "owner": "tick › play",
+        "reads": [
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 2
+        }
+      },
+      {
+        "key": "turn",
+        "line": 16,
+        "owner": "tick › play"
+      },
+      {
+        "key": "yaw",
+        "line": 17,
+        "owner": "tick › play"
+      },
+      {
+        "key": "release",
+        "line": 18,
+        "owner": "tick › play",
+        "reads": [
+          [
+            7,
+            8
+          ]
+        ],
+        "groups": {
+          "tick › play › ndarray.__getitem__": 1
+        }
+      },
+      {
+        "key": "grip",
+        "line": 19,
+        "owner": "tick › play"
+      },
+      {
+        "key": "action",
+        "line": 20,
+        "owner": "tick › play"
+      },
+      {
+        "key": "clip",
+        "line": 21,
+        "owner": "tick",
+        "groups": {
+          "tick › clip": 1
+        }
+      },
+      {
+        "key": "first",
+        "line": 22,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step1": 1,
+          "tick › env.step › contacts": 1
+        }
+      },
+      {
+        "key": "goal",
+        "line": 23,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › set_goal": 1,
+          "tick › env.step › set_goal › rotateDelta": 1
+        }
+      },
+      {
+        "key": "fingers",
+        "line": 24,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › format_action": 1
+        }
+      },
+      {
+        "key": "torque",
+        "line": 25,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › run_controller": 1,
+          "tick › env.step › run_controller › mj_jacSite": 1,
+          "tick › env.step › run_controller › orientation_error": 1,
+          "tick › env.step › run_controller › opspace_matrices": 1,
+          "tick › env.step › run_controller › nullspace_torques": 1
+        }
+      },
+      {
+        "key": "step",
+        "line": 26,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step2": 1
+        }
+      },
+      {
+        "key": "tail",
+        "line": 27,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › mj_step1": 24,
+          "tick › env.step › run_controller": 24,
+          "tick › env.step › run_controller › mj_jacSite": 24,
+          "tick › env.step › run_controller › orientation_error": 24,
+          "tick › env.step › run_controller › opspace_matrices": 24,
+          "tick › env.step › run_controller › nullspace_torques": 24,
+          "tick › env.step › mj_step2": 24,
+          "tick › env.step › contacts": 1
+        }
+      },
+      {
+        "key": "sense",
+        "line": 28,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › _get_observations": 1,
+          "tick › env.step › _get_observations › relative_pose": 1
+        }
+      },
+      {
+        "key": "success",
+        "line": 29,
+        "owner": "tick › env.step",
+        "groups": {
+          "tick › env.step › _check_success": 1
+        }
+      }
+    ]
+  }
+}

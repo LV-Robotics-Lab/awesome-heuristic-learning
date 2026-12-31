@@ -1,0 +1,6 @@
+*.py.txt -text
+LICENSE -text
+LICENSE-robosuite.txt -text -whitespace
+*.bin binary
+trace.py text eol=lf
+fixtures.js text eol=lf

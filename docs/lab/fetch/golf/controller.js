@@ -1,7 +1,7 @@
 import {fixed} from '../../jepa2265/simulation.js';
 import {runtime} from '../../jepa2265/source.js';
 import {fixtures} from './fixtures.js';
-import {world} from './world.js';
+import {world} from './world.js?v=e1890acd';
 
 export async function setup(options,signal,compare){
   const {task,tag,local,legacy}=options,program=fixtures.programs[tag];

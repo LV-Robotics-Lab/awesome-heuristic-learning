@@ -172,6 +172,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Chrome and native MuJoCo passed all 3,000 trials at the same stopping times. Final position errors differed by at most 0.157 mm. The controller receives poses and joint feedback directly. An arm must push the passive lid after seating the earbud.',
       'Chrome 和原生 MuJoCo 的 3,000 局都通过，逐局结束时刻一致，最终位置误差最多相差 0.157 毫米。程序直接读取仿真位姿和关节反馈。放好耳机后，机械臂还须推动被动盒盖。'),
     'moyi/README.md','moyi/results.csv');
+  if(id==='golf-robot'&&task?.startsWith('rs-'))return row('Policy Golf · robosuite',
+    t('Native Python and Chrome each passed 1,982 of 2,000 held-out starts. The 18 timeouts were the same, all in Square Nut. The two runs stopped on the same step in 1,977 trials.',
+      '原生 Python 与 Chrome 各通过 1,982 / 2,000 局。18 个超时开局逐一相同，均在方螺母任务。两端有 1,977 局结束步数相同。'),
+    t('The four original programs use state input at 20 Hz. Each decision drives 25 torque updates in MuJoCo 3.3.0. On nut seed 300099 both runs timed out after following different paths.',
+      '四份原始程序每秒读 20 次状态，每步在 MuJoCo 3.3.0 中更新 25 次力矩。方螺母 300099 号开局两端都超时，但轨迹不同。'),
+    'rs-golf/README.md','rs-golf/results.csv');
   if(id==='golf-robot'&&task?.startsWith('mw-'))return row('Policy Golf · Meta-World',
     t('On all 781,888 identical inputs, Chrome matched the raw Python outputs and clipped commands. Independent runs agreed on all 5,000 outcomes and on 4,816 stopping steps.',
       '同一批 781,888 个观测上，Chrome 的原始输出和裁剪后的指令均与 Python 一致。分别运行闭环后，5,000 局的成败全部相同，4,816 局结束步数一致。'),

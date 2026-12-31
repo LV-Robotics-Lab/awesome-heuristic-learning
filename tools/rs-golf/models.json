@@ -1,0 +1,62 @@
+{
+  "rs-Lift": {
+    "fields": 41,
+    "original": 90,
+    "retained": 36,
+    "substeps": 2200,
+    "peakArena": 120472,
+    "nativeArena": 1311768576,
+    "siteArena": 16777216
+  },
+  "rs-PickPlaceCan": {
+    "fields": 41,
+    "original": 126,
+    "retained": 72,
+    "substeps": 3600,
+    "peakArena": 123720,
+    "nativeArena": 1321205760,
+    "siteArena": 16777216
+  },
+  "rs-Stack": {
+    "fields": 41,
+    "original": 92,
+    "retained": 38,
+    "substeps": 2925,
+    "peakArena": 120576,
+    "nativeArena": 1314914304,
+    "siteArena": 16777216
+  },
+  "rs-NutAssemblySquare": {
+    "fields": 41,
+    "original": 120,
+    "retained": 66,
+    "substeps": 3375,
+    "peakArena": 167140,
+    "nativeArena": 1314914304,
+    "siteArena": 16777216
+  },
+  "visual": {
+    "vertices": 92921,
+    "triangles": 168208,
+    "maxVertexErrorMetres": 1.075146657956249e-05
+  },
+  "meshSources": {
+    "robots/panda/meshes/link0.stl": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa",
+    "robots/panda/meshes/link1.stl": "d24e332dffccf260b91d05dde17c5998bb9559d37da8608a8ee5213d9661f603",
+    "robots/panda/meshes/link2.stl": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039",
+    "robots/panda/meshes/link3.stl": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1",
+    "robots/panda/meshes/link4.stl": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d",
+    "robots/panda/meshes/link5.stl": "dd17e688c7870e722283525879643d53a74c0024d328b0e14b034b54c8b6c31a",
+    "robots/panda/meshes/link6.stl": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77",
+    "robots/panda/meshes/link7.stl": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c",
+    "grippers/meshes/panda_gripper/hand.stl": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed",
+    "grippers/meshes/panda_gripper/finger.stl": "2d07a740392f3b9b0816f65d64fff9927d3d57c897870fc4b6ff9c56fff3a0c8",
+    "objects/meshes/milk.stl": "e7880b8da658d7612990cbafa83fb8d358005319a5cab7be6db6993b4b830b6b",
+    "objects/meshes/bread.stl": "7c6646bcf9ec086d972d4d89141e8bb8081f14170306376bae59d3be59a6ace2",
+    "objects/meshes/cereal.stl": "fd415818056831cb6fa4b40112280f463de8624b06e23d188a7e0f83ae5be1df",
+    "objects/meshes/can.stl": "cb459d8f0dcfc855aadc91815462d69ba58b4f5bcc289631043f17eccbf937d3",
+    "objects/meshes/milk.msh": "92dbdf689a2fc2a46ddf3d5390cac3bde7fba9bfec642e6693acf205a201a40d",
+    "objects/meshes/cereal.msh": "baee1abe4b11299a3cacab3db566273953f6444241c92a32ba3c8dcbf7fe8d5d",
+    "objects/meshes/can.msh": "3a0e736201604130d47abe6f93e9173b11b1d49df6e2f7093537a435c061cbb8"
+  }
+}

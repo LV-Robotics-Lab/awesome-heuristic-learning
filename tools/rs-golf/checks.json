@@ -1,0 +1,552 @@
+{
+  "revision": "27be6f38f7f6bae18d95d5cf1020db3eb769c311",
+  "first": 300000,
+  "last": 300499,
+  "chrome": "159.0.8154.113",
+  "python": "Pyodide 0.26.4 / CPython 3.12.1",
+  "numpy": "1.26.4",
+  "mujoco": "3.3.0",
+  "robosuite": "1.5.2",
+  "fullInnerSeeds": [
+    300000,
+    300097,
+    300499
+  ],
+  "tasks": {
+    "rs-Lift": {
+      "bytes": 49,
+      "count": 500,
+      "authorFullMean": 86.588,
+      "published": 500,
+      "native": 500,
+      "chrome": 500,
+      "authorNative": [],
+      "nativeChrome": [],
+      "previousNative": [],
+      "previousDifferentStop": 0,
+      "differentStop": 0,
+      "meanNative": 86.588,
+      "meanChrome": 86.588,
+      "nativeDecisions": 43294,
+      "chromeDecisions": 43294,
+      "innerSteps": 6475,
+      "operations": 692704,
+      "commonDecisions": 43294,
+      "actionDifferent": 43276,
+      "fixedDifferent": 0,
+      "fixedClippedDifferent": 0,
+      "firstGoalDifferent": 0,
+      "firstReleaseDifferent": 0,
+      "anyGoalDifferent": 0,
+      "anyReleaseDifferent": 0,
+      "oneMmDifference": 0,
+      "innerGradeDifferent": 0,
+      "quaternionSignChanges": 0,
+      "linearSolveFallbacks": 0,
+      "maxima": {
+        "reset_obs": {
+          "value": 8.881784197001252e-16,
+          "seed": 300238
+        },
+        "reset_q": {
+          "value": 0,
+          "seed": null
+        },
+        "max_action": {
+          "value": 0.009402832105014136,
+          "seed": 300330
+        },
+        "max_obs": {
+          "value": 0.0022648419515127896,
+          "seed": 300377
+        },
+        "max_arm": {
+          "value": 0.0014883979538612424,
+          "seed": 300330
+        },
+        "max_torque": {
+          "value": 0.9820644901447224,
+          "seed": 300330
+        },
+        "max_xyz": {
+          "value": 0.0005526853367187057,
+          "seed": 300330
+        },
+        "same_raw": {
+          "value": 0,
+          "seed": null
+        },
+        "same_clip": {
+          "value": 0,
+          "seed": null
+        },
+        "same_goal": {
+          "value": 8.881784197001252e-16,
+          "seed": 300201
+        },
+        "same_rot": {
+          "value": 2.55351295663786e-15,
+          "seed": 300346
+        },
+        "same_torque": {
+          "value": 8.739675649849232e-13,
+          "seed": 300437
+        },
+        "same_finger": {
+          "value": 0,
+          "seed": null
+        },
+        "same_rel_xyz": {
+          "value": 0,
+          "seed": null
+        },
+        "same_rel_quat": {
+          "value": 0,
+          "seed": null
+        },
+        "inner_torque": {
+          "value": 2.1600499167107046e-12,
+          "seed": 300499
+        },
+        "inner_finger": {
+          "value": 0,
+          "seed": null
+        },
+        "inner_obs": {
+          "value": 7.771561172376096e-16,
+          "seed": 300097
+        }
+      },
+      "examples": {}
+    },
+    "rs-PickPlaceCan": {
+      "bytes": 118,
+      "count": 500,
+      "authorFullMean": 147.12,
+      "published": 500,
+      "native": 500,
+      "chrome": 500,
+      "authorNative": [],
+      "nativeChrome": [],
+      "previousNative": [],
+      "previousDifferentStop": 0,
+      "differentStop": 11,
+      "meanNative": 147.11,
+      "meanChrome": 147.116,
+      "nativeDecisions": 73555,
+      "chromeDecisions": 73558,
+      "innerSteps": 10850,
+      "operations": 1618276,
+      "commonDecisions": 73551,
+      "actionDifferent": 72830,
+      "fixedDifferent": 0,
+      "fixedClippedDifferent": 0,
+      "firstGoalDifferent": 7,
+      "firstReleaseDifferent": 11,
+      "anyGoalDifferent": 12,
+      "anyReleaseDifferent": 11,
+      "oneMmDifference": 33,
+      "innerGradeDifferent": 0,
+      "quaternionSignChanges": 0,
+      "linearSolveFallbacks": 0,
+      "maxima": {
+        "reset_obs": {
+          "value": 7.771561172376096e-16,
+          "seed": 300317
+        },
+        "reset_q": {
+          "value": 0,
+          "seed": null
+        },
+        "max_action": {
+          "value": 1.0026939579831056,
+          "seed": 300318
+        },
+        "max_obs": {
+          "value": 1.996571123600006,
+          "seed": 300402
+        },
+        "max_arm": {
+          "value": 0.04099105704150441,
+          "seed": 300205
+        },
+        "max_torque": {
+          "value": 50.24232372449042,
+          "seed": 300326
+        },
+        "max_xyz": {
+          "value": 0.05535751005762424,
+          "seed": 300199
+        },
+        "same_raw": {
+          "value": 0,
+          "seed": null
+        },
+        "same_clip": {
+          "value": 0,
+          "seed": null
+        },
+        "same_goal": {
+          "value": 1.1102230246251565e-15,
+          "seed": 300139
+        },
+        "same_rot": {
+          "value": 2.55351295663786e-15,
+          "seed": 300356
+        },
+        "same_torque": {
+          "value": 1.1084466677857563e-12,
+          "seed": 300310
+        },
+        "same_finger": {
+          "value": 0,
+          "seed": null
+        },
+        "same_rel_xyz": {
+          "value": 0,
+          "seed": null
+        },
+        "same_rel_quat": {
+          "value": 4.172325134277344e-7,
+          "seed": 300005
+        },
+        "inner_torque": {
+          "value": 2.106759211528697e-12,
+          "seed": 300000
+        },
+        "inner_finger": {
+          "value": 0,
+          "seed": null
+        },
+        "inner_obs": {
+          "value": 1.4901161193847656e-7,
+          "seed": 300000
+        }
+      },
+      "examples": {}
+    },
+    "rs-Stack": {
+      "bytes": 128,
+      "count": 500,
+      "authorFullMean": 126.44,
+      "published": 500,
+      "native": 500,
+      "chrome": 500,
+      "authorNative": [],
+      "nativeChrome": [],
+      "previousNative": [],
+      "previousDifferentStop": 0,
+      "differentStop": 0,
+      "meanNative": 126.438,
+      "meanChrome": 126.438,
+      "nativeDecisions": 63219,
+      "chromeDecisions": 63219,
+      "innerSteps": 8875,
+      "operations": 1327599,
+      "commonDecisions": 63219,
+      "actionDifferent": 63201,
+      "fixedDifferent": 0,
+      "fixedClippedDifferent": 0,
+      "firstGoalDifferent": 0,
+      "firstReleaseDifferent": 0,
+      "anyGoalDifferent": 0,
+      "anyReleaseDifferent": 0,
+      "oneMmDifference": 2,
+      "innerGradeDifferent": 0,
+      "quaternionSignChanges": 0,
+      "linearSolveFallbacks": 0,
+      "maxima": {
+        "reset_obs": {
+          "value": 9.992007221626409e-16,
+          "seed": 300056
+        },
+        "reset_q": {
+          "value": 0,
+          "seed": null
+        },
+        "max_action": {
+          "value": 0.022042368088823983,
+          "seed": 300055
+        },
+        "max_obs": {
+          "value": 0.02892921764513573,
+          "seed": 300306
+        },
+        "max_arm": {
+          "value": 0.018978410638105264,
+          "seed": 300055
+        },
+        "max_torque": {
+          "value": 1.5706556937550147,
+          "seed": 300055
+        },
+        "max_xyz": {
+          "value": 0.0033824428876090273,
+          "seed": 300055
+        },
+        "same_raw": {
+          "value": 0,
+          "seed": null
+        },
+        "same_clip": {
+          "value": 0,
+          "seed": null
+        },
+        "same_goal": {
+          "value": 9.992007221626409e-16,
+          "seed": 300444
+        },
+        "same_rot": {
+          "value": 2.6645352591003757e-15,
+          "seed": 300217
+        },
+        "same_torque": {
+          "value": 1.898166956948444e-9,
+          "seed": 300470
+        },
+        "same_finger": {
+          "value": 0,
+          "seed": null
+        },
+        "same_rel_xyz": {
+          "value": 0,
+          "seed": null
+        },
+        "same_rel_quat": {
+          "value": 0,
+          "seed": null
+        },
+        "inner_torque": {
+          "value": 2.1742607714259066e-12,
+          "seed": 300000
+        },
+        "inner_finger": {
+          "value": 0,
+          "seed": null
+        },
+        "inner_obs": {
+          "value": 8.881784197001252e-16,
+          "seed": 300499
+        }
+      },
+      "examples": {}
+    },
+    "rs-NutAssemblySquare": {
+      "bytes": 265,
+      "count": 500,
+      "authorFullMean": 144.178,
+      "published": 482,
+      "native": 482,
+      "chrome": 482,
+      "authorNative": [],
+      "nativeChrome": [],
+      "previousNative": [],
+      "previousDifferentStop": 0,
+      "differentStop": 12,
+      "meanNative": 144.264,
+      "meanChrome": 144.268,
+      "nativeDecisions": 72132,
+      "chromeDecisions": 72134,
+      "innerSteps": 19750,
+      "operations": 2164020,
+      "commonDecisions": 72100,
+      "actionDifferent": 72100,
+      "fixedDifferent": 35300,
+      "fixedClippedDifferent": 35265,
+      "firstGoalDifferent": 4,
+      "firstReleaseDifferent": 7,
+      "anyGoalDifferent": 17,
+      "anyReleaseDifferent": 24,
+      "oneMmDifference": 70,
+      "innerGradeDifferent": 0,
+      "quaternionSignChanges": 0,
+      "linearSolveFallbacks": 0,
+      "maxima": {
+        "reset_obs": {
+          "value": 9.992007221626409e-16,
+          "seed": 300056
+        },
+        "reset_q": {
+          "value": 0,
+          "seed": null
+        },
+        "max_action": {
+          "value": 2,
+          "seed": 300099
+        },
+        "max_obs": {
+          "value": 2,
+          "seed": 300200
+        },
+        "max_arm": {
+          "value": 0.6888147973112826,
+          "seed": 300099
+        },
+        "max_torque": {
+          "value": 160,
+          "seed": 300309
+        },
+        "max_xyz": {
+          "value": 0.9704172467503507,
+          "seed": 300099
+        },
+        "same_raw": {
+          "value": 4.440892098500626e-16,
+          "seed": 300166
+        },
+        "same_clip": {
+          "value": 1.1102230246251565e-16,
+          "seed": 300002
+        },
+        "same_goal": {
+          "value": 1.1102230246251565e-15,
+          "seed": 300417
+        },
+        "same_rot": {
+          "value": 2.6645352591003757e-15,
+          "seed": 300257
+        },
+        "same_torque": {
+          "value": 2.748893166426569e-7,
+          "seed": 300037
+        },
+        "same_finger": {
+          "value": 0,
+          "seed": null
+        },
+        "same_rel_xyz": {
+          "value": 0,
+          "seed": null
+        },
+        "same_rel_quat": {
+          "value": 4.172325134277344e-7,
+          "seed": 300136
+        },
+        "inner_torque": {
+          "value": 4.790279639621531e-8,
+          "seed": 300097
+        },
+        "inner_finger": {
+          "value": 0,
+          "seed": null
+        },
+        "inner_obs": {
+          "value": 3.5762786865234375e-7,
+          "seed": 300097
+        }
+      },
+      "examples": {
+        "300000": {
+          "nativeLastInput": [
+            0.2306498219153163,
+            0.10042576720264183,
+            0.9148526985966173
+          ],
+          "chromeLastInput": [
+            0.23060893668153173,
+            0.10041634005834317,
+            0.9150355815071444
+          ],
+          "nativePeakInputZ": 1.0161806877157837,
+          "chromePeakInputZ": 1.0161721457376602,
+          "chromeFinal": [
+            0.23053060730000155,
+            0.10034656151259622,
+            0.8403727884459781
+          ],
+          "judge": {
+            "success": true,
+            "height": 0.8403727884459781,
+            "inside": true,
+            "distance": 0.16688881704535669,
+            "reach": 0.06859546433662622,
+            "xy": 0.0006337578313740175
+          }
+        },
+        "300097": {
+          "nativeLastInput": [
+            0.2422402279238838,
+            0.11122728136984368,
+            0.9454280657380316
+          ],
+          "chromeLastInput": [
+            0.24223773600104148,
+            0.11121926377217947,
+            0.9454259692488064
+          ],
+          "nativePeakInputZ": 1.030457816092092,
+          "chromePeakInputZ": 1.0304578053026263,
+          "chromeFinal": [
+            0.24221935763612473,
+            0.11125947036819717,
+            0.9453803238230529
+          ],
+          "judge": {
+            "success": false,
+            "height": 0.9453803238230529,
+            "inside": false,
+            "distance": 0.045006372011677065,
+            "reach": 0.578048618143806,
+            "xy": 0.016615907258161665
+          }
+        },
+        "300098": {
+          "nativeLastInput": [
+            0.22444920936107662,
+            0.09889576127028442,
+            0.9133394899702643
+          ],
+          "chromeLastInput": [
+            0.22443033877831092,
+            0.09889512083754193,
+            0.9133390016543443
+          ],
+          "nativePeakInputZ": 0.9986273681783467,
+          "chromePeakInputZ": 0.9986277928093087,
+          "chromeFinal": [
+            0.2275427777482344,
+            0.09774794380877379,
+            0.8432795840407347
+          ],
+          "judge": {
+            "success": true,
+            "height": 0.8432795840407347,
+            "inside": true,
+            "distance": 0.14993924953994997,
+            "reach": 0.09496158685539213,
+            "xy": 0.0033331214023813215
+          }
+        },
+        "300099": {
+          "nativeLastInput": [
+            -0.13511837136428323,
+            0.43630351536073253,
+            0.009989472928888264
+          ],
+          "chromeLastInput": [
+            -0.09578113301761286,
+            0.1012880326389631,
+            0.9657046222980951
+          ],
+          "nativePeakInputZ": 0.896431422703476,
+          "chromePeakInputZ": 0.980406719679239,
+          "chromeFinal": [
+            -0.10104387853237187,
+            0.1018721806532502,
+            0.9667416069660587
+          ],
+          "judge": {
+            "success": false,
+            "height": 0.9667416069660587,
+            "inside": false,
+            "distance": 0.06034731320815803,
+            "reach": 0.46048364053490487,
+            "xy": 0.33104917244142784
+          }
+        }
+      }
+    }
+  },
+  "engine": "e1890acd7436feeb3a0e1edeab9be801e65591ac1f583f66d093f3c3f84a7438",
+  "results": "8f6756f11207c0c88d9df8c00fe17af3f3c5d7f88df074ad0210152c9b93aa18"
+}

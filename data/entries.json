@@ -3817,8 +3817,8 @@
       "Leaderboard": "https://tantansir.github.io/policy-golf/board.html"
     },
     "detail": [
-      "The Sawyer arm uses finger spacing to decide when to push. Across ten Meta-World tasks, Chrome and native Python each passed 4,999 of 5,000 runs. A drawer timed out on seed 300095. On FetchReach, four extra bytes cut the median time to reach the target from 33 decisions to four. The Push-T variants let you compare an RGB camera with direct access to position and angle.",
-      "Sawyer 根据指间距离决定何时推圆柱。十个 Meta-World 任务中，Chrome 与原生 Python 都通过 4,999/5,000 局，关抽屉在种子 300095 超时。FetchReach 多写 4 字节，首次到达目标的中位步数从 33 降到 4。Push-T 还能对比读取 RGB 和直接读取位置、角度。"
+      "The Sawyer arm uses finger spacing to decide when to push. Across ten Meta-World tasks, Chrome and native Python each passed 4,999 of 5,000 runs. Among four Panda tasks, all 18 timeouts came from fitting a square nut onto a peg. On FetchReach, four extra bytes cut the median time to reach the target from 33 decisions to four. The Push-T variants let you compare an RGB camera with direct access to position and angle.",
+      "Sawyer 根据指间距离决定何时推圆柱。十个 Meta-World 任务中，Chrome 与原生 Python 都通过 4,999/5,000 局。Panda 的四个任务共 18 次超时，都出现在把方螺母套上柱子的任务。FetchReach 多写 4 字节，首次到达目标的中位步数从 33 降到 4。Push-T 还能对比读取 RGB 和直接读取位置、角度。"
     ],
     "scope": {
       "kind": "named",
@@ -4832,6 +4832,7 @@
       "通过相机运动估计、动作重定向、机械臂规划和多目标跟踪，研究哪些决策能交给短程序处理。"
     ],
     "links": {
+      "Paper": "https://arxiv.org/abs/2612.48653",
       "Essay": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/docs/Heuristic-Learning-EN.pdf",
       "Code": "https://github.com/giogio444/heuristic-learning",
       "G1": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/pivot_lite.py",
@@ -4844,8 +4845,8 @@
       "Camera post": "https://x.com/jiachenzen9oxr/status/2138315081930907701"
     },
     "detail": [
-      "The authors revised intermediate representations against the final task. Both G1 retargeters completed 51/52 clips with the same frozen SONIC controller. The tracking experiment kept detections fixed and sped up association from 22.595 to 0.152 ms/frame. That ratio covers only the step linking boxes across frames.",
-      "作者对照任务结果修改模块之间传递的信息。两套 G1 重定向算法都由同一个冻结的 SONIC 控制器执行，各完成 51/52 段。跟踪实验固定检测框，帧间关联从 22.595 降至 0.152 毫秒/帧。这个加速比只覆盖关联步骤。"
+      "Zeng and Long compared replacements on the same inputs and tested combinations against the final task. On 126 layouts solved by both Panda planners, the fifth revision cut mean solve time from the first revision’s 1.077 ms to 0.607 ms, yet won on only 45 layouts. A few hard cases account for most of the gain. Both G1 retargeters completed 51 of 52 clips with the same frozen SONIC controller. The tracking test kept detections fixed. Its speedup from 22.595 to 0.152 ms per frame applies to box association alone.",
+      "作者让不同实现处理同一份输入，再用整项任务的结果比较模块组合。两版 Panda 规划器共同解决的 126 个场景中，第五版的平均耗时从第一版的 1.077 毫秒降至 0.607 毫秒，但只在 45 个场景更快，大部分收益来自少数难例。两种 G1 重定向方法共用冻结的 SONIC 控制器，都完成了 52 段动作中的 51 段。跟踪实验固定检测框，每帧从 22.595 毫秒降至 0.152 毫秒仅指跨帧关联。"
     ],
     "scope": {
       "kind": "named",
