@@ -12,6 +12,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='baxter'?await import('../baxter/engine.js'):
       id==='g1nav'?await import('../g1nav/engine.js'):
       id==='boneseed'?await import('../boneseed/engine.js'):
+      id==='so101'?await import('../so101/engine.js'):
       id==='ruhl'?await import('../ruhl/engine.js'):
       id==='word-switch'?await import('../word-switch/engine.js'):
       id==='sketch-4kb'?await import('../sketch-4kb/engine.js'):

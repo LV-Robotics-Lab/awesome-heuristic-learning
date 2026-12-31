@@ -124,6 +124,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('All 5,166 code locations and times matched across 18 trials. After the crash, final heading, peak body force (7953.4 vs 12713.2 N) and distance differ. Nominal scores describe a particular hill and starting speed. In the author’s 48 paired examples at 16 m/s, fixed passed 16 and linear passed 34.',
       '18 局共 5,166 个代码停点一一对应。摔倒后，终点朝向、身体接触力峰值（7953.4 与 12713.2 牛）和滑出距离出现分歧。标准成绩只代表指定的坡度与初速度。作者另测 16 米/秒下的 48 组配对样例，固定版通过 16 组，插值版通过 34 组。'),
     'g1-snowboard/README.md','g1-snowboard/results.json');
+  if(id==='so101')return row(t('SO-101 · Two cameras and contact','SO-101 · 双相机与接触'),
+    t('The published simulation code and its Chrome run both passed 40/40 slot swaps and 24/24 two-ring stacks under the default settings.',
+      '同一份原作仿真程序按默认配置分别在原生环境和 Chrome 运行，各通过 40/40 次换位和 24/24 组双环套柱。'),
+    t('The same seeds can produce different trajectories. With only 0.15 mm of clearance per side, native passed 26/33 attempts and Chrome passed 33/37. A failed first swap can stop the group. Hardware results are separate.',
+      '同一种子也可能走出不同轨迹。将单侧间隙缩至 0.15 毫米后，原生通过 26/33 次，Chrome 通过 33/37 次。首轮失败可能提前终止一组，两端尝试数因而不同。真机报告另列。'),
+    'so101/README.md','so101/checks.json',t('Paired runs','逐组对照'));
   if(id==='ruhl')return row(t('RUHL · Synthetic conveyor regression','RUHL · 传送带合成输入回归测试'),
     t('Native Python and Chrome passed 16 parameterized tests with identical RGB inputs and 785 issued joint commands in the same order. The largest tool-center coordinate difference was below 0.000082 mm.',
       '本机 Python 与 Chrome 都通过了 16 个参数化用例。RGB 输入完全一致，785 条关节指令的顺序相同，工具中心坐标的最大差异小于 0.000082 mm。'),

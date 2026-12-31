@@ -376,6 +376,67 @@
     }
   },
   {
+    "id": "ramen180",
+    "category": "recognition",
+    "name": [
+      "Ramen or Starbucks?",
+      "拉面还是星巴克？"
+    ],
+    "author": "Otak",
+    "year": 2026,
+    "summary": [
+      "Two NumPy classifiers use channel statistics from three nested crops. The shorter one expands 27 bytes into 54 coefficients.",
+      "两个 NumPy 分类器在三个尺度上计算通道统计量。更短的版本用 27 字节生成 54 个系数。"
+    ],
+    "links": {
+      "193 B": "https://x.com/0x7c0x80386/status/2138117962712351120",
+      "180 B": "https://x.com/0x7c0x80386/status/2138190456932680095"
+    },
+    "detail": [
+      "The author reports 80.5% and 81.1% on the same 318 pictures. Both versions take differences along the image axes. The same test pattern can change class when the input switches from floating point to unsigned bytes. The posts omit the input convention and the evaluation split.",
+      "作者在同一组 318 张图上报告 80.5% 和 81.1%。两版都沿图像轴做差分。同一张测试图用浮点数和无符号字节表示，可能给出相反结论。原帖未说明输入约定和评测划分。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/0x7c0x80386/status/2138190456932680095",
+      "why": [
+        "The programs are public. How the author selected the features and coefficients remains unclear.",
+        "程序已公开，特征与系数的筛选方法尚不明确。"
+      ]
+    }
+  },
+  {
+    "id": "curry396",
+    "category": "recognition",
+    "name": [
+      "Tiny Curry",
+      "微型咖喱分类器"
+    ],
+    "author": "Yasuhiro Matsumoto",
+    "year": 2026,
+    "summary": [
+      "A 396-byte Python program classifies a 32 × 32 photo. Each character stores two nine-level convolution weights.",
+      "396 字节的 Python 程序判断 32 × 32 的照片里是否有咖喱。每个字符存两个九级量化卷积权重。"
+    ],
+    "links": {
+      "X": "https://x.com/mattn_jp/status/2138089947425091821",
+      "Code": "https://github.com/mattn/tiny-curry/blob/7cbb037abae69e248e684db034191193d70b2ab2/curry.py",
+      "Training": "https://github.com/mattn/tiny-curry/blob/7cbb037abae69e248e684db034191193d70b2ab2/README.md"
+    },
+    "detail": [
+      "The program unpacks 225 characters into 450 learned weights. The author reports 82.9% accuracy on 164 held-out photos, including 95 curry dishes. The images are unavailable for an independent check.",
+      "程序把 225 个字符解码为 450 个训练得到的权重。作者在 164 张未参与训练的照片上报告 82.9% 准确率，其中 95 张是咖喱。原图未发布，无法独立核对这项成绩。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/mattn/tiny-curry/blob/7cbb037abae69e248e684db034191193d70b2ab2/curry.py",
+      "why": [
+        "A compact neural classifier for comparing code size and parameter storage.",
+        "压缩神经分类器，用于比较源码大小和参数存储量。"
+      ]
+    }
+  },
+  {
     "id": "astra",
     "category": "recognition",
     "name": [
@@ -889,6 +950,72 @@
       "why": [
         "The post describes a neural teacher and threshold tuning. It does not establish an agent rewriting the detector in a feedback loop.",
         "原帖说明了教师模型和阈值选择，未给出编程智能体按评估结果改写检测器的证据。"
+      ]
+    }
+  },
+  {
+    "id": "tiny-vision",
+    "category": "recognition",
+    "name": [
+      "Tiny Vision 5K",
+      "Tiny Vision 5K 行人检测"
+    ],
+    "author": "Otak",
+    "year": 2026,
+    "summary": [
+      "A camera frame goes in. The detector draws a box around each person it finds. Its weights and detection settings take 4,805 bytes.",
+      "输入一帧画面，检测器给识别到的行人画框。权重和检测设置共占 4,805 字节。"
+    ],
+    "links": {
+      "X": "https://x.com/0x7c0x80386/status/2138524575348687235",
+      "Demo": "https://tsuyoshi-otake.github.io/tiny-vision/",
+      "Payload": "https://github.com/tsuyoshi-otake/tiny-vision/blob/6fa43a462548e676fe1b19919e0d2a261ae5d3b0/release/vision-5k-v25.bin",
+      "JavaScript": "https://github.com/tsuyoshi-otake/tiny-vision/blob/6fa43a462548e676fe1b19919e0d2a261ae5d3b0/release/tiny-vision-5k-v25.3.js",
+      "Evaluation": "https://github.com/tsuyoshi-otake/tiny-vision/blob/6fa43a462548e676fe1b19919e0d2a261ae5d3b0/README.md"
+    },
+    "detail": [
+      "Version 25.3 stores a compressed convolutional detector and its settings in the small payload. The separate JavaScript file is 184,250 bytes. The author reports a detection F1 of 59.24% on a fixed set of 200 COCO validation images.",
+      "25.3 版把卷积检测器与检测设置压缩存储，另有 184,250 字节的 JavaScript 文件。作者在固定的 200 张 COCO 验证图像上报告检测 F1 为 59.24%。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/tsuyoshi-otake/tiny-vision/blob/6fa43a462548e676fe1b19919e0d2a261ae5d3b0/README.md",
+      "why": [
+        "The byte limit covers the learned weights and configuration. The viewer runs a convolutional network.",
+        "字节限制只包括训练所得的权重和配置，网页推理仍运行卷积网络。"
+      ]
+    }
+  },
+  {
+    "id": "kana-power",
+    "category": "recognition",
+    "name": [
+      "Kana Power Context",
+      "Kana Power Context 单字识别"
+    ],
+    "author": "Otak",
+    "year": 2026,
+    "summary": [
+      "Three convolutional networks propose Japanese characters. A font matcher redraws the leading candidates and can change their order.",
+      "三个卷积网络给出日文单字候选，字体匹配器用本机字体重绘靠前的字符，并可调整排序。"
+    ],
+    "links": {
+      "X": "https://x.com/0x7c0x80386/status/2137566707690643820",
+      "Demo": "https://tsuyoshi-otake.github.io/kana-power-context/#print",
+      "Source": "https://github.com/tsuyoshi-otake/kana-power-context/blob/2c52290bb0ed4973e3ad4b6d375920dde12626e8/web/vision.js",
+      "Fonts": "https://github.com/tsuyoshi-otake/kana-power-context/blob/2c52290bb0ed4973e3ad4b6d375920dde12626e8/web/print-match.js",
+      "Training": "https://github.com/tsuyoshi-otake/kana-power-context/blob/2c52290bb0ed4973e3ad4b6d375920dde12626e8/src/net.py"
+    },
+    "detail": [
+      "The single-character models occupy 879,857 bytes. A browser check on 28 locally rendered symbols found eight changed rankings after font matching. None of the twelve handwritten examples changed order. This small check isolates the effect of the font rule.",
+      "单字模型共 879,857 字节。浏览器在 28 个本机渲染的字符上复测，字体匹配改变了 8 个字符的候选排序。另测的 12 个手写样本排序都没有变化。这组小测试只考察字体规则的作用。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/tsuyoshi-otake/kana-power-context/blob/2c52290bb0ed4973e3ad4b6d375920dde12626e8/web/vision.js",
+      "why": [
+        "The font rule works alongside trained neural features.",
+        "字体规则和训练得到的神经特征共同工作。"
       ]
     }
   },

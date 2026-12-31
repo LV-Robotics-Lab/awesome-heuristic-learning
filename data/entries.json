@@ -942,7 +942,10 @@
       "80 B": "https://x.com/MancerAI_/status/2137703007429263416",
       "85 B": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/digit85.utf8",
       "86 B": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit86.utf8",
-      "Translation test": "https://x.com/loveCDaily/status/2138231120831426906"
+      "Translation test": "https://x.com/loveCDaily/status/2138231120831426906",
+      "Go port": "https://x.com/mattn_jp/status/2137407743426441687",
+      "Go source": "https://github.com/mattn/go-neo-mnist/blob/154eb1c916245a8e0a318bb55915dea3e3f0e8dd/classify.go",
+      "Table check": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/neo"
     },
     "cover": "digits",
     "size": "78–154 B",
@@ -960,8 +963,8 @@
       "两个 Python 程序对 10,000 张图中的 453 张给出了不同答案。"
     ],
     "detail": [
-      "The 154 B and 147 B programs correctly classify 9,511 and 9,526 images. Both get 9,324 right. Of the disagreements, only the longer program is right on 187, only the shorter on 202, and neither on 64. Select a digit below to inspect their decisions.",
-      "154 B 和 147 B 程序分别答对 9,511 和 9,526 张，其中 9,324 张都答对。在答案不一致的样本里，187 张只有前者正确，202 张只有后者正确，64 张双方都错。选择下方样本可以查看两个程序的判断。"
+      "The 154 B and 147 B programs correctly classify 9,511 and 9,526 images. Both get 9,324 right. Of the disagreements, only the longer program is right on 187, only the shorter on 202, and neither on 64. Select a digit below to inspect their decisions. For 154 B, switch from FFT to Table. Yasuhiro Matsumoto’s Go port turns the 57 key bytes into a 367.5 KiB table. Both browser paths give the same answers on all 10,000 test images.",
+      "154 B 和 147 B 程序分别答对 9,511 和 9,526 张，其中 9,324 张都答对。在答案不一致的样本里，187 张只有前者正确，202 张只有后者正确，64 张双方都错。选择下方样本可以查看两个程序的判断。选 154 B，把 FFT 切到查表。Yasuhiro Matsumoto 的 Go 移植把 57 字节的 key 展开成 367.5 KiB 的表。两条浏览器计算路径在 10,000 张测试图上的预测完全一致。"
     ],
     "note": [
       "All 100,000 predictions match the original programs. On test image #2118 only the 86 B program gets the 6 right. It first guesses 0. The 130 B and 128 B programs agree on every image. Jelly and Python count bytes differently.",
@@ -1856,8 +1859,8 @@
       "早期版本让真机在两个槽位间连续往返换位 30 次，全部成功。另一次套双环测试通过 31/36 轮。这两组成绩都来自开源整理之前。"
     ],
     "detail": [
-      "The overhead camera helps locate the bar and a wrist camera checks alignment. The arm can straighten the box or retry a grasp. In the ring task, a 34 KB linear classifier checks the flat ring’s tilt. With the public version, the author reports four successful one-way transfers, three using rules and one using Gemini. In a separate test with the aim shifted by 6 mm, the tall ring tipped against the post and the arm had to grasp it again.",
-      "俯视相机帮助定位横杆，腕部相机检查对齐。机械臂可以扶正盒子或重新抓取。套环时，一个 34 KB 的线性分类器负责判断扁环的倾斜。作者用公开版做了四次单向换位，三次使用规则，一次使用 Gemini，均成功。另一次套环测试故意偏移 6 毫米，高环碰柱倾斜，机械臂需要重新抓取。"
+      "The overhead camera helps locate the bar and a wrist camera checks alignment. The arm can straighten the box or retry a grasp. In the ring task, a 34 KB linear classifier checks the flat ring’s tilt. With the public version, the author reports four successful one-way transfers, three using rules and one using Gemini. In a separate test with the aim shifted by 6 mm, the tall ring tipped against the post and the arm had to grasp it again. In the public simulations, native Python and Chrome both passed all 40 slot transfers and 24 pairs of rings at the original settings. Reducing the side clearance to 0.15 mm caused failures on both platforms.",
+      "俯视相机帮助定位横杆，腕部相机检查对齐。机械臂可以扶正盒子或重新抓取。套环时，一个 34 KB 的线性分类器负责判断扁环的倾斜。作者用公开版做了四次单向换位，三次使用规则，一次使用 Gemini，均成功。另一次套环测试故意偏移 6 毫米，高环碰柱倾斜，机械臂需要重新抓取。我们按公开仿真的默认设置复测，原生 Python 和 Chrome 均通过 40 次换位及 24 组双环套柱。单侧间隙缩至 0.15 毫米时，两端都出现了失败。"
     ],
     "note": [
       "Choose a task to compare the author’s hardware recordings, simulations and joint log replays. The write-ups describe the controller. We could not verify a public release of the program used on the arm.",
@@ -1876,7 +1879,8 @@
       "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574",
       "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056",
       "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
-      "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440"
+      "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440",
+      "Simulation checks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/so101"
     },
     "scope": {
       "kind": "named",

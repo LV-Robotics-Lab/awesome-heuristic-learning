@@ -29,7 +29,8 @@ window.postLinks = {
     "Feature walkthrough": "https://x.com/AIchanyi/status/2137781727196266581",
     "78 B": "https://x.com/AngadBasandrai/status/2137844243133784074",
     "80 B": "https://x.com/MancerAI_/status/2137703007429263416",
-    "Translation test": "https://x.com/loveCDaily/status/2138231120831426906"
+    "Translation test": "https://x.com/loveCDaily/status/2138231120831426906",
+    "Go port": "https://x.com/mattn_jp/status/2137407743426441687"
   },
   "bnn": {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets",

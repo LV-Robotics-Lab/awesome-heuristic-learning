@@ -1,3 +1,4 @@
+import {foldedLines,foldedInference} from './fold.js';
 import {invoke,nested} from '../calls.js';
 import {binaryLines, binaryInference} from './binary.js?v=readout';
 import {hexKey, sineInference, sineLines} from './sine.js?v=paths';
@@ -116,6 +117,7 @@ function powers(key) {
 }
 
 export function linesFor(program) {
+  if (program.size === 154 && program.folded) return foldedLines(program);
   if (program.size <= 86) return binaryLines(program);
   if (program.size <= 130) return sineLines(program.key, program.packed);
   return [
@@ -135,6 +137,8 @@ export function linesFor(program) {
 // Yield at operation boundaries. Components exposed to the view are the
 // intermediate arrays of this invocation and are never read from a prediction table.
 export function* infer(state, program, pixels) {
+  if (program.size === 154 && program.folded) return yield* nested('foldedInference',
+    foldedInference(state,program,pixels,{powers,derivative,secondOrder}));
   if (program.size <= 86) return yield* nested('binaryInference',binaryInference(state,program,pixels));
   if (program.size <= 130) return yield* nested('sineInference',sineInference(state, program.key, pixels, program.packed));
   state.input = invoke('Uint8Array.from',()=>Uint8Array.from(pixels));

@@ -3,6 +3,7 @@ window.labCases = {
   g1nav:['G1 navigation','G1 导航','Joey Wang','50 Hz','g1nav'],
   boneseed:['BONES tracking','BONES 跟踪','Unitree G1','50 Hz','boneseed'],
   'g1-snowboard':['G1 snowboard','G1 单板','kk-wjl · G1','29 motors','g1-snowboard'],
+  so101:['Tabletop','桌面操作','SO-101 · XuyangZz','RGB · 50 Hz','so101'],
   ruhl:['Tabletop','桌面操作','RUHL · ARX X5','RGB · IK','ruhl'],
   'word-switch':['Tabletop','桌面操作','Angrycain · RGB','2,619 B','word-switch'],
   hl3550:['Tabletop','桌面操作','cooleryu · RGB','3,550 B','physics'],

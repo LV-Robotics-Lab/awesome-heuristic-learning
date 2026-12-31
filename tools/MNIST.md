@@ -11,6 +11,10 @@ We extracted five programs from records 1, 2, 4, 5 and 6 in the [benchmark data]
 - [MancerAI, 80 B](https://x.com/MancerAI_/status/2137703007429263416) smooths the image nine times. The [search notes](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/six/README.md#how-the-choices-were-made) separate 50,000 fitting images from 10,000 validation images within the training split. The [79 B and 86 B pair](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/README.md) uses a separate set of frozen weights for each readout. The [85 B classifier](https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/README.md#how-the-8486-byte-programs-were-chosen) projects onto seven sine modes.
 - [MNIST test images](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz) and [labels](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz) are the unmodified gzipped files referenced in [bench.py](https://github.com/paperpaper886/mnist-byte-golf-bench/blob/c3ba9f390b811a86a77c479929c320d5ca96d34e/bench.py). Both headers indicate 10,000 samples.
 
+## Two evaluation paths for 154 B
+
+[Build the table](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?model=154&kernel=table#mnist) and switch back to **FFT** on the same image. [Yasuhiro Matsumoto’s Go implementation](https://github.com/mattn/go-neo-mnist/blob/154eb1c916245a8e0a318bb55915dea3e3f0e8dd/classify.go) moves the transform into a one-time initialization. Its 367.5 KiB table depends only on the 57 key bytes. [Check the arithmetic and every test prediction](neo/).
+
 ## Interactive test
 
 Open [image 290](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?sample=290&model=154#mnist) to compare ten predictions on a single image. Select **Test all** to run the complete test set in the browser. Follow the [interpreter comparison](compact/README.md#check-all-ten-programs) to verify each of the 100,000 decisions against the two Python submissions and eight Jelly submissions.

@@ -109,7 +109,7 @@ export function testSet({root,programs,tr,select,examples,signal}){
     stop();error='';stats=null;progress.value=0;
     const fail=()=>{stop();error=tr('Test interrupted','测试中断');paint()};
     try{
-      const w=worker=new Worker(new URL('./test-worker.js?v=readout',import.meta.url),{type:'module'});
+      const w=worker=new Worker(new URL('./test-worker.js?v=fold1',import.meta.url),{type:'module'});
       w.onerror=e=>{e.preventDefault();if(w===worker)fail()};
       w.onmessage=({data})=>{
         if(worker!==w)return;

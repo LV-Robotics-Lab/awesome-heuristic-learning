@@ -276,7 +276,7 @@
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 34 项相关资料</b></summary>
+<summary><b>浏览 38 项相关资料</b></summary>
 
 **机器人控制**
 
@@ -296,6 +296,8 @@
 - [x86-64 数字挑战](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#machine) <sub>Peter Marreck</sub>
 - [随机水平对照](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hash) <sub>yihong0618</sub>
 - [热狗图像分类](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hotdog) <sub>Divam Gupta</sub>
+- [拉面还是星巴克？](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ramen180) <sub>Otak</sub>
+- [微型咖喱分类器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#curry396) <sub>Yasuhiro Matsumoto</sub>
 - [MNIST · Astra 与 λM](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#astra) <sub>Prateek Joshi · csgbwk</sub>
 - [Cifaraki · CIFAR-10](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cifaraki) <sub>Dimitris Papailiopoulos</sub>
 - [42,750 字节的 CIFAR-10 分类器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#joshi-cifar) <sub>Prateek Joshi</sub>
@@ -304,6 +306,8 @@
 - [Bitboard MNIST · v2](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#bitboard) <sub>turlockmike</sub>
 - [Tiny Sleep · B_F](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#tiny-sleep) <sub>Cortexa AI</sub>
 - [996 字节行人检测](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ped996) <sub>Jeet Dhandha</sub>
+- [Tiny Vision 5K 行人检测](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#tiny-vision) <sub>Otak</sub>
+- [Kana Power Context 单字识别](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#kana-power) <sub>Otak</sub>
 - [读取自身源码](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ocr986) <sub>Jeet Dhandha</sub>
 
 **生成**

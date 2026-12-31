@@ -35,13 +35,13 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=o1b1';
+import {attachChecks} from './checks.js?v=arm1';
 import {g1Family} from './g1flip/controls.js?v=o1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=shared-links1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=panda1';
+import {tables,visibleTables,tableParams} from './tables.js?v=arm1';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=push2';
@@ -49,7 +49,7 @@ import {sceneMenu} from './envpool/controls.js?v=traffic1';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
-import {annotations} from './inspect.js?v=traffic1';
+import {annotations} from './inspect.js?v=fold1';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=rulf1';
 import {reachControls} from './pen/reach/menu.js';
 import {rulfControls} from './pen/rulf/menu.js';
@@ -382,9 +382,10 @@ function choose(id,scroll=false,restore=null){
     url.searchParams.delete('frame');
     if(active==='emnist')for(const key of ['letterIndex','letterAxes'])url.searchParams.delete(key);
     if(active==='ftlc')for(const key of ['ftlc','ftIndex','ftTurn','ftPivot'])url.searchParams.delete(key);
-    if(active==='mnist')url.searchParams.delete('model');
+    if(active==='mnist')for(const key of ['model','kernel','sample'])url.searchParams.delete(key);
     if(active==='ink396')for(const p of ['digit','draw','ink'])url.searchParams.delete(p);
     if(active==='swiftvo')url.searchParams.delete('voFrame');
+    if(active==='so101')for(const key of ['gap','drift'])url.searchParams.delete(key);
     if(active==='ruhl')for(const key of ['belt','travel'])url.searchParams.delete(key);
     if(active==='flow')for(const k of ['compare','fluid','inlet','jet','jetRef'])url.searchParams.delete(k);
     if(active==='imagenet')for(const key of ['photo','gallery'])url.searchParams.delete(key);
@@ -424,7 +425,7 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&policy!=='golf')panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(classicGolf||['baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','ruhl','word-switch','g1-snowboard','boneseed','g1nav'].includes(id)){
+  if(classicGolf||['baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','lambda-star','nlp-rules','table-grid','kws','wake-score','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','ruhl','word-switch','g1-snowboard','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -483,6 +484,7 @@ function choose(id,scroll=false,restore=null){
             if(restore.focus)panel.querySelector('.walking-picker')?.focus({preventScroll:true});
           }
         }
+        if(id==='so101')panel.querySelector('.so-title')?.replaceWith(tablePicker(id));
         if(id==='ruhl')panel.querySelector('.rh-title')?.replaceWith(tablePicker(id));
         if(id==='word-switch')panel.querySelector('.ws-title')?.replaceWith(tablePicker(id));
         if(id==='billiards')panel.querySelector('.bill-title')?.replaceWith(sportPicker(id));
@@ -969,7 +971,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round,level:pool.level}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'ipgolf1':'traffic1'));
+      const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'ipgolf1':id==='mnist'?'fold1':'traffic1'));
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='mnist'||id==='ink396'){

@@ -1,8 +1,9 @@
 import {binaryPrograms,readBinary,layout,base250,splitBits} from './binary.js?v=readout';
+import {clearTable,goSource} from './fold.js';
 import {nested} from '../calls.js';
 import {referenceFile} from '../reference.js';
-import {testSet} from './test-set.js?v=readout';
-import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=readout';
+import {testSet} from './test-set.js?v=fold1';
+import {parsePrograms, infer, linesFor, source, revision} from './engine.js?v=fold1';
 
 const ink = '#f1f2ec', soft = '#b6bcb7', accent = '#ff6538', grid = '#363c39';
 const mono = 'ui-monospace, "SFMono-Regular", Consolas, monospace';
@@ -19,6 +20,8 @@ const css = [
   [' .d-model button[aria-pressed=true]','background:#edf0eb;color:#171917'],
   [' .d-tools>button','border:1px solid #515651'],
   [' .d-tools>button[aria-pressed=true]','color:#ff8d68;border-color:#ff8d68'],
+  [' .d-kernel','height:30px;max-width:100%;background:#282b28;color:#edf0eb;border-radius:5px;font:500 13px Geist,system-ui,sans-serif;padding:0 4px;border:1px solid #515651;cursor:pointer'],
+  [' .d-kernel:focus-visible','outline:2px solid #ff6538;outline-offset:1px'],
   [' .d-display','display:block;flex:1 1 0;width:100%;min-height:0;touch-action:pan-y'],
   [' .d-strip','display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;flex-shrink:0;padding:3px 1px'],
   [' .d-strip button','flex:1 0 26px;padding:0;border:1px solid #424642;aspect-ratio:1;min-height:26px;max-height:44px'],
@@ -40,6 +43,11 @@ function raster(ctx, data, x, y, width, rows = 28, cols = 28, signed = false) {
   ctx.globalAlpha = 1;
 }
 
+// Each small image is a real slice of K, the first of six input channels
+// for one candidate digit. The view never writes into the inference arrays.
+function sliceK(table,digit){
+  return Float64Array.from({length:784},(_,i)=>table[i*60+digit]);
+}
 function plot(canvas, state, sample, hand, active, tr, jelly) {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (w < 40 || h < 50) return;
@@ -76,6 +84,11 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
     line(ox + x, oy + y, 1.5, y ? -9 : 9, border);
   }
   raster(ctx, sample.pixels, ox, oy, size);
+  if (state.folded && state.scan!=null && state.prediction==null) {
+    const y=oy+state.scan*size/28;
+    line(ox,y,size,size/28,'rgba(255,101,56,.28)');
+    line(ox,y,size,1,accent);
+  }
   if (hand && !sample.pixels.some(Boolean)) {
     label(tr('Draw here', '在此手写'), ox + size / 2, oy + size / 2, ink, small, 'center');
   }
@@ -92,7 +105,13 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
     // Show the current operation’s output. The flattened patch and responses
     // keep their outer dimension so all entries fit the thumbnail.
     const bits=jelly>0&&jelly<=86;
-    if(bits){
+    if(state.folded){
+      bands[0]=[state.d1?.[0],'∂y',active===7,28,28];
+      bands[1]=[state.d2?.[2],'∂²y',active===8,28,28];
+      bands[2]=state.table ? [sliceK(state.table,state.prediction??0),'K · '+(state.prediction??0),active===11,28,28]
+        : [state.key,'key',true,3,19];
+      if(active===2)bands[2]=[state.w.flatMap(a=>[...a]),'W',true,10,57];
+    }else if(bits){
       const {rounds,bins}=layout(jelly);
       bands[0]=[state.x,active<=0?'X':active===1?state.pass+'/'+rounds:'√X',active>=0&&active<=2,state.h,state.width];
       bands[1]=[active===3?state.g.re:state.z?.im,active===3?'Re g':'Im Z',active===3||active===4,state.h,state.width];
@@ -105,7 +124,7 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
       if(jelly===96&&active===4)bands[2]=[state.mode.flat(),'B',true,5,27];
       if(jelly===96&&active===5)bands[2]=[state.responses,'5×5×3',true,5,15];
     }else if(active===4)bands[2]=[state.patch,'iFFT',true,4,18];
-    if(active===(jelly?7:6)){
+    if(!state.folded&&active===(jelly?7:6)){
       const rows=state.key.length===38?2:state.key.length===40||state.key.length===45?5:state.key.length===64?8:state.key.length===54?6:3;
       bands[2]=[state.key,'key',true,rows,state.key.length/rows];
     }
@@ -113,7 +132,7 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
       const columns=state.w[0].length;
       bands[2]=[state.w.flatMap(row=>[...row,...Array(columns-row.length).fill(0)]),'W',true,10,columns];
     }
-    else if(active===(jelly?8:7))bands[2]=[state.w.flatMap(a=>Array.from(a)),'W',true,10,state.key.length];
+    else if(!state.folded&&active===(jelly?8:7))bands[2]=[state.w.flatMap(a=>Array.from(a)),'W',true,10,state.key.length];
     bands.forEach(([map, title, focus, rows, cols], index) => {
       const x = ox + (size - fh) * index / 2, y = oy + size + 8;
       line(x, y, fh, fh, '#212522');
@@ -124,9 +143,26 @@ function plot(canvas, state, sample, hand, active, tr, jelly) {
   }
 
   const sx = Math.ceil(.52 * w), end = w - 6;
+  if(state.folded && !state.input){
+    const n=state.terms??0, available=end-sx;
+    label(tr('Build table','生成查找表'),sx,17,ink,small);
+    label(n+'/57',end,17,accent,small,'right');
+    line(sx,32,available,3,grid);
+    line(sx,32,available*n/57,3,accent);
+    const height=(h-69)/5, width=available/2;
+    const side=Math.max(1,Math.min(height-5,width-18));
+    for(let d=0;d<10;d++){
+      const x=sx+width*(d%2), y=44+Math.floor(d/2)*height;
+      label(d,x,y+side/2,soft,small);
+      line(x+16,y,side,side,'#232724');
+      if(state.table)raster(ctx,sliceK(state.table,d),x+16,y,side,28,28,true);
+    }
+    label('K[:, :, 0, 0, d]',sx,h-9,soft,small-1);
+    return {ox,oy,size};
+  }
   const first = jelly===86 && state.first && active<11;
   const second = jelly===86 && state.first && !first;
-  const title = first ? tr('Pass 1', '第一轮') : second ? tr('Pass 2', '第二轮') : tr('Prediction','预测数字');
+  const title = state.folded && state.prediction==null ? tr('Row ','行 ')+(state.rows??0)+'/28' : first ? tr('Pass 1', '第一轮') : second ? tr('Pass 2', '第二轮') : tr('Prediction','预测数字');
   label(title, sx, 17, ink, small);
   const choice = first ? state.firstWinner : state.prediction;
   label(state.digits?.length>1?tr('Tie','平分'):choice ?? '·', end - 6, 18, choice == null ? soft : accent, narrow ? 29 : 34, 'right');
@@ -171,6 +207,7 @@ export async function load({view, zh, signal, restart}) {
   const root = document.createElement('div'); root.className = 'hp-digit';
   root.innerHTML = '<style>' + css + '</style><div class="d-tools">' +
     '<div class="d-model">'+programs.map(p=>'<button>'+p.size+' B</button>').join('')+'</div>' +
+    '<select class="d-kernel"><option value="fft">FFT</option><option value="table">'+tr('Table','查表')+'</option></select>' +
     '<button class="d-mode"></button><button class="d-next"></button></div>' +
     '<canvas class="d-display"></canvas><div class="d-strip"></div>';
   view.replaceChildren(root);
@@ -178,6 +215,10 @@ export async function load({view, zh, signal, restart}) {
   const canvas = q('.d-display'), strip = q('.d-strip'), mode = q('.d-mode'), next = q('.d-next');
   const selectors = [...root.querySelectorAll('.d-model button')];
   let variant = Math.max(0, programs.findIndex(p => p.size === Number(new URL(location.href).searchParams.get('model')))), index = 7, hand = false, active = -1, state = {}, dirty = true;
+  const kernel=q('.d-kernel'), direct=programs[0], folded={...direct,folded:true};
+  kernel.ariaLabel=kernel.title=tr('154 B · inverse FFT or precomputed table','154 B · 逆傅里叶变换或预先生成查找表');
+  const isFolded=()=>variant===0&&programs[0]===folded;
+  if(variant===0&&new URL(location.href).searchParams.get('kernel')==='table')programs[0]=folded;
   if(extra.some(p=>!p)){
     const notice = document.createElement('span');
     notice.textContent = binaryPrograms.filter((_,i)=>!extra[i]).map(p=>p.size+' B').join(', ')+tr(' unavailable',' 暂不可用');
@@ -221,6 +262,8 @@ export async function load({view, zh, signal, restart}) {
     return result;
   });
   function sync() {
+    kernel.hidden=variant!==0;
+    kernel.value=isFolded()?'table':'fft';
     test.update(external?.index,variant);
     selectors.forEach((b, i) => {
       b.setAttribute('aria-pressed', variant === i);
@@ -231,7 +274,8 @@ export async function load({view, zh, signal, restart}) {
       b.removeAttribute('aria-label');
       if(!external){answer.textContent='';return}
       const result={};
-      for(const _ of infer(result,programs[i],external.pixels)){}
+      // Keep the comparison outside the live trace and its initialization.
+      for(const _ of infer(result,i===0?direct:programs[i],external.pixels)){}
       const digit=result.prediction,correct=digit===external.label;
       answer.textContent=digit;
       answer.classList.toggle('d-wrong',!correct);
@@ -257,6 +301,7 @@ export async function load({view, zh, signal, restart}) {
   }
 
   function reset() {
+    clearTable(folded);
     index = 7; hand = false; manual = !!external; advance = false; active = -1; state = {}; stroke = null;
     sync();
   }
@@ -265,14 +310,22 @@ export async function load({view, zh, signal, restart}) {
     manual = once; advance = false; active = -1; state = {}; stroke = null;
     sync(); restart();
   }
-  selectors.forEach((button, i) => button.onclick = () => {
+  kernel.onchange=()=>{
+    clearTable(folded);
+    programs[0]=kernel.value==='table'?folded:direct;
+    selectProgram(0);
+  };
+  selectors.forEach((button, i) => button.onclick = () => selectProgram(i));
+  function selectProgram(i){
     variant = i;
     const url = new URL(location.href);
     url.searchParams.set('model', programs[i].size);
+    if(isFolded())url.searchParams.set('kernel','table');
+    else url.searchParams.delete('kernel');
     history.replaceState(null, '', url);
     api.lines = linesFor(programs[i]); api.raw = programs[i].raw;
     begin(true);
-  });
+  }
   next.onclick = () => {
     if (hand) sketch.pixels.fill(0);
     else if(external)return test.next();
@@ -338,7 +391,7 @@ export async function load({view, zh, signal, restart}) {
   function draw() {
     if (!dirty) return;
     bounds = plot(canvas, state, current(), hand, active, tr, programs[variant].size <= 130 ? programs[variant].size : 0);
-    canvas.setAttribute('aria-description',state.first ? tr('Pass 1','第一轮')+' · '+state.firstWinner : '');
+    canvas.setAttribute('aria-description',state.folded ? 'K '+(state.terms??0)+'/57 · '+tr('Row ','行 ')+(state.rows??0)+'/28' : state.first ? tr('Pass 1','第一轮')+' · '+state.firstWinner : '');
     canvas.setAttribute('aria-label', (hand ? tr('Handwriting', '手写输入') : '#' + current().index)
       + ' · ' + tr('prediction ', '预测 ') + (state.prediction ?? '—'));
     dirty = !bounds;
@@ -346,6 +399,14 @@ export async function load({view, zh, signal, restart}) {
   const resize = new ResizeObserver(() => { mark(); draw(); });
   resize.observe(canvas);
   const api = {
+    get liveSource(){return isFolded()},
+    originals(raw){
+      const link=document.createElement('a');
+      link.href=goSource;
+      link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent=tr('Go table implementation · mattn','Go 查表实现 · mattn');
+      raw.append(document.createElement('br'),link);
+    },
     get language() { return variant >= 2 ? 'Jelly' : 'Python + NumPy'; },
     get source() { return programs[variant].source ?? source; },
     get bitRows(){
@@ -353,9 +414,10 @@ export async function load({view, zh, signal, restart}) {
       return p.size<=86 ? splitBits(base250(p.key),layout(p.size).chunk) : null;
     },
     get key() { return programs[variant].key; },
-    lines: linesFor(programs[variant]), raw: programs[variant].raw, tick, reset, draw, dt: 1.32,
-    time: () => (external ? '' : (hand ? tr('Handwriting', '手写') : '#' + current().index) + ' · ') + (variant >= 2 ? 'Jelly' : 'NumPy') + ' ' + programs[variant].size + ' B',
+    lines: linesFor(programs[variant]), raw: programs[variant].raw, tick, reset, draw, get dt(){return isFolded() ? .41 : 1.32},
+    time: () => (external ? '' : (hand ? tr('Handwriting', '手写') : '#' + current().index) + ' · ') + (isFolded()?tr('Table · 367.5 KiB','查表 · 367.5 KiB'):(variant >= 2 ? 'Jelly' : 'NumPy') + ' ' + programs[variant].size + ' B'),
     readout: () => [
+      ...(isFolded()?[[tr('Ink','笔画像素'),String(state.ink??'—')]]:[]),
       hand ? [tr('Input', '输入'), '28 × 28'] : [tr('Label', '真值'), String(current().label)],
       [tr('Prediction', '预测'), String(state.digits?.join(', ') ?? state.prediction ?? '—')]
     ],

@@ -276,7 +276,7 @@ The [weight-space index](https://lv-robotics-lab.github.io/awesome-heuristic-lea
 These examples cover compressed networks, alternative scoring rules and other approaches. Each entry links to its sources and any available original media.
 
 <details>
-<summary><b>Browse 34 related sources</b></summary>
+<summary><b>Browse 38 related sources</b></summary>
 
 **Robot control**
 
@@ -296,6 +296,8 @@ These examples cover compressed networks, alternative scoring rules and other ap
 - [x86-64 digit challenge](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#machine) <sub>Peter Marreck</sub>
 - [A chance baseline](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hash) <sub>yihong0618</sub>
 - [Hot dog classifier](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hotdog) <sub>Divam Gupta</sub>
+- [Ramen or Starbucks?](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ramen180) <sub>Otak</sub>
+- [Tiny Curry](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#curry396) <sub>Yasuhiro Matsumoto</sub>
 - [MNIST · Astra and λM](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#astra) <sub>Prateek Joshi · csgbwk</sub>
 - [Cifaraki · CIFAR-10](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#cifaraki) <sub>Dimitris Papailiopoulos</sub>
 - [CIFAR-10 in 42,750 bytes](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#joshi-cifar) <sub>Prateek Joshi</sub>
@@ -304,6 +306,8 @@ These examples cover compressed networks, alternative scoring rules and other ap
 - [Bitboard MNIST · v2](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#bitboard) <sub>turlockmike</sub>
 - [Tiny Sleep · B_F](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#tiny-sleep) <sub>Cortexa AI</sub>
 - [Pedestrian detection in 996 bytes](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ped996) <sub>Jeet Dhandha</sub>
+- [Tiny Vision 5K](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#tiny-vision) <sub>Otak</sub>
+- [Kana Power Context](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#kana-power) <sub>Otak</sub>
 - [Reading its own code](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#ocr986) <sub>Jeet Dhandha</sub>
 
 **Generation**

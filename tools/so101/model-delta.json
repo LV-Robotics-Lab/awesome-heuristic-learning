@@ -1,0 +1,61 @@
+{
+  "swap-0": {
+    "count": 2386,
+    "delta": {
+      "body_inertia": 6.776263578034403e-20,
+      "geom_size": 2.7755575615628914e-17,
+      "geom_pos": 1.3877787807814457e-17,
+      "geom_quat": 2.220446049250313e-16,
+      "cam_pos": 5.551115123125783e-17,
+      "cam_fovy": 1.4210854715202004e-14
+    },
+    "timestep": 0.002,
+    "impratio": 500,
+    "noslip": 100
+  },
+  "swap-1-0.15": {
+    "count": 2386,
+    "delta": {
+      "body_inertia": 6.776263578034403e-20,
+      "geom_size": 2.7755575615628914e-17,
+      "geom_pos": 1.3877787807814457e-17,
+      "geom_quat": 2.220446049250313e-16,
+      "cam_pos": 5.551115123125783e-17,
+      "cam_fovy": 1.4210854715202004e-14
+    },
+    "timestep": 0.002,
+    "impratio": 500,
+    "noslip": 100
+  },
+  "stack-0": {
+    "count": 7073,
+    "delta": {
+      "body_inertia": 6.776263578034403e-20,
+      "geom_size": 2.7755575615628914e-17,
+      "geom_pos": 1.3877787807814457e-17,
+      "geom_quat": 2.7755575615628914e-16,
+      "cam_pos": 5.551115123125783e-17,
+      "cam_fovy": 1.4210854715202004e-14,
+      "cameraCorrection": 1.1102230246251565e-16
+    },
+    "timestep": 0.002,
+    "impratio": 500,
+    "noslip": 100
+  },
+  "stack-1-5": {
+    "count": 7073,
+    "delta": {
+      "body_inertia": 6.776263578034403e-20,
+      "geom_size": 2.7755575615628914e-17,
+      "geom_friction": 1.1102230246251565e-16,
+      "geom_pos": 1.3877787807814457e-17,
+      "geom_quat": 2.7755575615628914e-16,
+      "cam_pos": 5.551115123125783e-17,
+      "cam_fovy": 1.4210854715202004e-14,
+      "cameraCorrection": 4.336808689942018e-19
+    },
+    "timestep": 0.002,
+    "impratio": 500,
+    "noslip": 100
+  }
+}

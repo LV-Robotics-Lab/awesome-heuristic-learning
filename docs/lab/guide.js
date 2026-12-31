@@ -48,6 +48,25 @@ export function guide(id, lines, t) {
       t('m describes the hand and ball. MuJoCo computes contact and friction, then advances d by 2 ms. The original loop takes 5,000 steps.','m 描述手和球。MuJoCo 求解接触和摩擦，将状态 d 推进 2 毫秒。原脚本共推进 5,000 步。')
     ]);
   if(id==='mnist'){
+    if(lines[1]==='if K is None:')return pack(
+      t('Move the transform out of the image loop','把变换移到读图之前'),
+      t('Miles Cranmer’s 154-byte classifier can score the same digit two ways. Yasuhiro Matsumoto folds the inverse Fourier transform and the ten weight rows into 47,040 numbers (367.5 KiB). The first image builds it. Later images reuse it. Reset to watch the build again.',
+        'Miles Cranmer 的 154 字节分类器有两条计算路径。Yasuhiro Matsumoto 把逆傅里叶变换和十行权重合成一张含 47,040 个数的表（367.5 KiB）。第一张图需要建表，后续图片可以复用，重置可再看一次建表过程。'),
+      [
+        t('The same 57 bytes appear in the original Python expression. They determine every entry of the table.','这 57 个字节来自原始 Python 表达式，整张表都由它们决定。'),
+        t('A cached table lets this image skip the next four lines. No example labels or predictions are cached.','如果已有表，就跳过接下来的四行。表中不存样本标签或预测答案。'),
+        t('Raise each byte to powers 11 through 20. Preserve signed 64-bit overflow before using the numbers as weights.','每个字节取 11 到 20 次幂，保留有符号 64 位整数溢出结果，得到十行权重。'),
+        t('There are 28 × 28 pixels, 3 × 2 derivative channels and 10 possible digits. Storing all 47,040 entries in double precision takes 367.5 KiB at run time.','28 × 28 个像素、3 × 2 个导数通道、10 个候选数字。共 47,040 个双精度数，在运行时占 367.5 KiB。'),
+        t('Visit the first 57 coefficients in the transposed inverse transform, in the same order as the FFT version.','按 FFT 版本的顺序，依次取转置后逆变换的前 57 个系数。'),
+        t('Each coefficient contributes a cosine wave scaled by ten weights. Interior frequencies have a reflected partner. The ten maps on the left show the growing first channel for digits 0 to 9.','每个系数贡献一张余弦图，分别乘十个权重。内部频率要计入镜像项。左侧十张小图显示数字 0 到 9 的第一个通道如何累加。'),
+        t('Read the 784 brightness values only after K is ready. The gallery code computes these operations in JavaScript. Original links to the Python and Go sources.','表 K 备好后读入 784 个亮度值。展台用 JavaScript 执行这些运算，原始代码页提供 Python 和 Go 来源。'),
+        t('Measure local changes along rows and columns. Use one-sided differences on the image boundary.','沿行列方向计算亮度变化，图像边界使用单边差分。'),
+        t('Differentiate the two fields again along the channel, row and column axes. These six fields have a matching entry in K at each pixel.','再沿通道、行和列对两个梯度场求差分，每个像素产生六个量，分别对应 K 中的六个通道。'),
+        t('Start ten scores at zero. Every image gets a fresh set of scores.','每张图都从十个零分开始累加。'),
+        t('The orange band follows the row currently being scored. Empty rows leave all bars unchanged.','橙色横条跟随正在计算的行。空白行不会改变任何分数。'),
+        t('Skip black pixels. Multiply brightness by each of the six derivatives and add the corresponding ten weighted contributions. The common FFT divisor of 9,072 drops out of the ranking.','跳过黑色像素。用亮度乘六个导数，再把对应的十组加权结果累加。省去 FFT 共有的除数 9,072 不影响排序。'),
+        t('The lowest score wins. On the full MNIST test set the table and FFT agree on all 10,000 predictions and get 9,511 right.','取分数最低的数字。完整 MNIST 测试集中，查表与 FFT 路径的 10,000 次预测完全一致，均答对 9,511 张。')
+      ]);
     const jelly=lines[7].startsWith('key ='), small=lines[1].startsWith('dx,');
     const image=t('X has 28 rows and 28 columns. Each pixel is an integer from 0 (background) to 255 (bright ink).','X 有 28 行、28 列。每个像素取 0（背景）到 255（最亮的笔画）之间的整数。');
     const dot=t('Each row of W votes for one digit. The dot product with f gives ten raw scores, one per candidate.','W 的每行对应一个数字。与 f 做点积，得到十个候选数字的原始分数。');
