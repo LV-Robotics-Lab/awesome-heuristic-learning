@@ -1,0 +1,115 @@
+{
+  "policy": "4da5b97aa21bb40cde0b867089b57970fafcbe5c",
+  "simulator": "b1e4271737ced929d0bee74a064f362596ab4372",
+  "browser": "159.0.8154.113",
+  "python": "3.13.18",
+  "numpy": "2.6.0",
+  "mujoco": "4.2.0",
+  "archive": {
+    "brian-orig": {
+      "n": 2500,
+      "successes": 2499,
+      "miss_rows": [
+        2377
+      ],
+      "sha256": "f7c82f01dd4830ddeb1b9d1501613aa5691b5050307ddffafc7c94ef1735cefa"
+    },
+    "small-orig": {
+      "n": 2500,
+      "successes": 2500,
+      "miss_rows": [],
+      "sha256": "86efbb95f218a43f6d1e750b3fe9e7d2ce4fbb7fca1b0d3af715fac33f003dc7"
+    },
+    "robust-orig": {
+      "n": 2500,
+      "successes": 2499,
+      "miss_rows": [
+        757
+      ],
+      "sha256": "8eae7c24c61ed933e9f3a77969225e1636a786c3f15979699ec4fb33d8f2b345"
+    },
+    "robust-wide": {
+      "n": 2500,
+      "successes": 2500,
+      "miss_rows": [],
+      "sha256": "ad6d04c1515ae806a8dec3936bc4d0b3902e72ecd0decc920d5b1e1aea08fb9d"
+    },
+    "robust-plus": {
+      "n": 2500,
+      "successes": 2500,
+      "miss_rows": [],
+      "sha256": "f6f028e03ff5ef235d3374e3e3b058133eac8f3038d38098ee36dc7c4f99a2c6"
+    }
+  },
+  "matched_trials": 40,
+  "independent": {
+    "groups": {
+      "robust-orig": {
+        "n": 10,
+        "native": 10,
+        "chrome": 10
+      },
+      "robust-plus": {
+        "n": 5,
+        "native": 5,
+        "chrome": 5
+      },
+      "robust-wide": {
+        "n": 5,
+        "native": 5,
+        "chrome": 5
+      },
+      "small-orig": {
+        "n": 10,
+        "native": 10,
+        "chrome": 10
+      },
+      "small-plus": {
+        "n": 5,
+        "native": 1,
+        "chrome": 1
+      },
+      "small-wide": {
+        "n": 5,
+        "native": 0,
+        "chrome": 0
+      }
+    },
+    "reportable": 30,
+    "native_vs_release": [
+      "757-robust"
+    ],
+    "chrome_vs_release": [
+      "757-robust"
+    ],
+    "native_vs_chrome": [],
+    "step_count_differences": 24,
+    "native_steps": 465243,
+    "chrome_steps": 463701,
+    "native_images": 247,
+    "chrome_images": 247,
+    "same_schedule": 20,
+    "same_index_camera_step": 134,
+    "identical_images": 0,
+    "paired_mae": 1.016013,
+    "ui_events": 1455169,
+    "repeated_after_reset": 9600
+  },
+  "same_rgb": {
+    "controls": 463701,
+    "max_abs": 1.1102230246251565e-15,
+    "equal_camera_schedules": 40,
+    "source_yields": 463948,
+    "equal_source_sequences": 40,
+    "starts_and_resumes": 1203975,
+    "call_count_delta": 0
+  },
+  "same_controls": {
+    "exact_initial_arrays": 400,
+    "stride": 20,
+    "sampled_qpos": 23164,
+    "max_abs_arm_qpos": 0.00040605047711163083,
+    "max_abs_qpos": 0.07391209762041284,
+    "verdict_mismatches": []
+  }
+}
