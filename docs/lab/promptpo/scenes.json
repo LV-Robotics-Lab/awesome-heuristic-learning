@@ -1,0 +1,786 @@
+{
+  "reach": {
+    "key": "reach",
+    "task": "reacher",
+    "id": "Reacher-v5",
+    "cap": 50,
+    "envClass": "ReacherEnv",
+    "obsClass": "MujocoReacherObservation",
+    "rewardClass": "ReacherRewardFunction",
+    "policyClass": "ReacherV5Policy",
+    "gym": "reacher_v5.py",
+    "xml": "reacher.xml",
+    "programs": {
+      "1": "representitive_policies/reacher_v5/reacher_v5_prompted_policy_generated_round_1_1_ng10.py",
+      "5": "representitive_policies/reacher_v5/reacher_v5_prompted_policy_generated_round_5_1_ng10.py",
+      "observation": "observations/mujoco_reacher_observation.py",
+      "reward": "reward_functions/reacher_gt_rew_fns.py"
+    },
+    "sizes": {
+      "1": 2340,
+      "5": 3035,
+      "observation": 3239,
+      "reward": 1455
+    },
+    "terminate": false,
+    "dt": 0.02,
+    "tick": 0.01,
+    "skip": 2,
+    "geoms": [
+      {
+        "name": "ground",
+        "body": "world",
+        "size": [
+          1.0,
+          1.0,
+          10.0
+        ],
+        "type": 0
+      },
+      {
+        "name": "sideS",
+        "body": "world",
+        "size": [
+          0.02,
+          0.3,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "sideE",
+        "body": "world",
+        "size": [
+          0.02,
+          0.3,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "sideN",
+        "body": "world",
+        "size": [
+          0.02,
+          0.3,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "sideW",
+        "body": "world",
+        "size": [
+          0.02,
+          0.3,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "root",
+        "body": "world",
+        "size": [
+          0.011,
+          0.01,
+          0.0
+        ],
+        "type": 5
+      },
+      {
+        "name": "link0",
+        "body": "body0",
+        "size": [
+          0.01,
+          0.05,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "link1",
+        "body": "body1",
+        "size": [
+          0.01,
+          0.05,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "fingertip",
+        "body": "fingertip",
+        "size": [
+          0.01,
+          0.0,
+          0.0
+        ],
+        "type": 2
+      },
+      {
+        "name": "target",
+        "body": "target",
+        "size": [
+          0.009,
+          0.0,
+          0.0
+        ],
+        "type": 2
+      }
+    ],
+    "nq": 4,
+    "nv": 4,
+    "nu": 2,
+    "nbody": 5,
+    "ngeom": 10,
+    "nsite": 0,
+    "njnt": 4,
+    "nobs": 10,
+    "motors": [
+      "joint0",
+      "joint1"
+    ],
+    "bodies": [
+      "world",
+      "body0",
+      "body1",
+      "fingertip",
+      "target"
+    ]
+  },
+  "swim": {
+    "key": "swim",
+    "task": "swimmer",
+    "id": "Swimmer-v5",
+    "cap": 1000,
+    "envClass": "SwimmerEnv",
+    "obsClass": "MujocoSwimmerObservation",
+    "rewardClass": "SwimmerRewardFunction",
+    "policyClass": "SwimmerV5Policy",
+    "gym": "swimmer_v5.py",
+    "xml": "swimmer.xml",
+    "programs": {
+      "1": "representitive_policies/swimmer_v5/swimmer_v5_prompted_policy_generated_round_1_1_ng10.py",
+      "5": "representitive_policies/swimmer_v5/swimmer_v5_prompted_policy_generated_round_5_1_ng10.py",
+      "observation": "observations/mujoco_swimmer_observation.py",
+      "reward": "reward_functions/swimmer_gt_rew_fns.py"
+    },
+    "sizes": {
+      "1": 2629,
+      "5": 3204,
+      "observation": 3375,
+      "reward": 1414
+    },
+    "terminate": false,
+    "dt": 0.04,
+    "tick": 0.01,
+    "skip": 4,
+    "geoms": [
+      {
+        "name": "floor",
+        "body": "world",
+        "size": [
+          40.0,
+          40.0,
+          0.1
+        ],
+        "type": 0
+      },
+      {
+        "name": "",
+        "body": "torso",
+        "size": [
+          0.1,
+          0.5,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "",
+        "body": "mid",
+        "size": [
+          0.1,
+          0.5,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "",
+        "body": "back",
+        "size": [
+          0.1,
+          0.5,
+          0.0
+        ],
+        "type": 3
+      }
+    ],
+    "nq": 5,
+    "nv": 5,
+    "nu": 2,
+    "nbody": 4,
+    "ngeom": 4,
+    "nsite": 0,
+    "njnt": 5,
+    "nobs": 8,
+    "motors": [
+      "motor1_rot",
+      "motor2_rot"
+    ],
+    "bodies": [
+      "world",
+      "torso",
+      "mid",
+      "back"
+    ]
+  },
+  "hopper": {
+    "key": "hopper",
+    "task": "hopper",
+    "id": "Hopper-v5",
+    "cap": 1000,
+    "envClass": "HopperEnv",
+    "obsClass": "MujocoHopperObservation",
+    "rewardClass": "HopperRewardFunction",
+    "policyClass": "HopperV5Policy",
+    "gym": "hopper_v5.py",
+    "xml": "hopper.xml",
+    "programs": {
+      "1": "representitive_policies/hopper_v5/hopper_v5_prompted_policy_generated_round_1_1_ng10.py",
+      "5": "representitive_policies/hopper_v5/hopper_v5_prompted_policy_generated_round_5_1_ng10.py",
+      "observation": "observations/mujoco_hopper_observation.py",
+      "reward": "reward_functions/hopper_gt_rew_fns.py"
+    },
+    "sizes": {
+      "1": 3597,
+      "5": 4146,
+      "observation": 4552,
+      "reward": 2691
+    },
+    "terminate": true,
+    "dt": 0.008,
+    "tick": 0.002,
+    "skip": 4,
+    "geoms": [
+      {
+        "name": "floor",
+        "body": "world",
+        "size": [
+          20.0,
+          20.0,
+          0.125
+        ],
+        "type": 0
+      },
+      {
+        "name": "torso_geom",
+        "body": "torso",
+        "size": [
+          0.05,
+          0.19999999999999996,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "thigh_geom",
+        "body": "thigh",
+        "size": [
+          0.05,
+          0.22500000000000003,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "leg_geom",
+        "body": "leg",
+        "size": [
+          0.04,
+          0.25,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "foot_geom",
+        "body": "foot",
+        "size": [
+          0.06,
+          0.195,
+          0.0
+        ],
+        "type": 3
+      }
+    ],
+    "nq": 6,
+    "nv": 6,
+    "nu": 3,
+    "nbody": 5,
+    "ngeom": 5,
+    "nsite": 0,
+    "njnt": 6,
+    "nobs": 11,
+    "motors": [
+      "thigh_joint",
+      "leg_joint",
+      "foot_joint"
+    ],
+    "bodies": [
+      "world",
+      "torso",
+      "thigh",
+      "leg",
+      "foot"
+    ]
+  },
+  "ant": {
+    "key": "ant",
+    "task": "ant",
+    "id": "Ant-v5",
+    "cap": 1000,
+    "envClass": "AntEnv",
+    "obsClass": "MujocoAntObservation",
+    "rewardClass": "AntRewardFunction",
+    "policyClass": "AntV5Policy",
+    "gym": "ant_v5.py",
+    "xml": "ant.xml",
+    "programs": {
+      "1": "representitive_policies/ant_v5/ant_v5_prompted_policy_generated_round_1_1_ng10.py",
+      "5": "representitive_policies/ant_v5/ant_v5_prompted_policy_generated_round_5_1_ng10.py",
+      "observation": "observations/mujoco_ant_observation.py",
+      "reward": "reward_functions/ant_gt_rew_fns.py"
+    },
+    "sizes": {
+      "1": 3613,
+      "5": 4443,
+      "observation": 5344,
+      "reward": 2418
+    },
+    "terminate": true,
+    "dt": 0.05,
+    "tick": 0.01,
+    "skip": 5,
+    "geoms": [
+      {
+        "name": "floor",
+        "body": "world",
+        "size": [
+          40.0,
+          40.0,
+          40.0
+        ],
+        "type": 0
+      },
+      {
+        "name": "torso_geom",
+        "body": "torso",
+        "size": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "type": 2
+      },
+      {
+        "name": "aux_1_geom",
+        "body": "front_left_leg",
+        "size": [
+          0.08,
+          0.14142135623730953,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "left_leg_geom",
+        "body": "aux_1",
+        "size": [
+          0.08,
+          0.14142135623730953,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "left_ankle_geom",
+        "body": "",
+        "size": [
+          0.08,
+          0.28284271247461906,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "aux_2_geom",
+        "body": "front_right_leg",
+        "size": [
+          0.08,
+          0.14142135623730953,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "right_leg_geom",
+        "body": "aux_2",
+        "size": [
+          0.08,
+          0.14142135623730953,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "right_ankle_geom",
+        "body": "",
+        "size": [
+          0.08,
+          0.28284271247461906,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "aux_3_geom",
+        "body": "back_leg",
+        "size": [
+          0.08,
+          0.14142135623730953,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "back_leg_geom",
+        "body": "aux_3",
+        "size": [
+          0.08,
+          0.14142135623730953,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "third_ankle_geom",
+        "body": "",
+        "size": [
+          0.08,
+          0.28284271247461906,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "aux_4_geom",
+        "body": "right_back_leg",
+        "size": [
+          0.08,
+          0.14142135623730953,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "rightback_leg_geom",
+        "body": "aux_4",
+        "size": [
+          0.08,
+          0.14142135623730953,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "fourth_ankle_geom",
+        "body": "",
+        "size": [
+          0.08,
+          0.28284271247461906,
+          0.0
+        ],
+        "type": 3
+      }
+    ],
+    "nq": 15,
+    "nv": 14,
+    "nu": 8,
+    "nbody": 14,
+    "ngeom": 14,
+    "nsite": 0,
+    "njnt": 9,
+    "nobs": 105,
+    "motors": [
+      "hip_4",
+      "ankle_4",
+      "hip_1",
+      "ankle_1",
+      "hip_2",
+      "ankle_2",
+      "hip_3",
+      "ankle_3"
+    ],
+    "bodies": [
+      "world",
+      "torso",
+      "front_left_leg",
+      "aux_1",
+      "",
+      "front_right_leg",
+      "aux_2",
+      "",
+      "back_leg",
+      "aux_3",
+      "",
+      "right_back_leg",
+      "aux_4",
+      ""
+    ]
+  },
+  "cheetah": {
+    "key": "cheetah",
+    "task": "halfcheetah",
+    "id": "HalfCheetah-v5",
+    "cap": 1000,
+    "envClass": "HalfCheetahEnv",
+    "obsClass": "MujocoHalfCheetahObservation",
+    "rewardClass": "HalfcheetahRewardFunction",
+    "policyClass": "HalfcheetahV5Policy",
+    "gym": "half_cheetah_v5.py",
+    "xml": "half_cheetah.xml",
+    "programs": {
+      "1": "representitive_policies/halfcheetah_v5/halfcheetah_v5_prompted_policy_generated_round_1_1_ng10.py",
+      "5": "representitive_policies/halfcheetah_v5/halfcheetah_v5_prompted_policy_generated_round_5_1_ng10.py",
+      "observation": "observations/mujoco_halfcheetah_observation.py",
+      "reward": "reward_functions/halfcheetah_gt_rew_fns.py"
+    },
+    "sizes": {
+      "1": 2199,
+      "5": 3221,
+      "observation": 3324,
+      "reward": 1660
+    },
+    "terminate": false,
+    "dt": 0.05,
+    "tick": 0.01,
+    "skip": 5,
+    "geoms": [
+      {
+        "name": "floor",
+        "body": "world",
+        "size": [
+          40.0,
+          40.0,
+          40.0
+        ],
+        "type": 0
+      },
+      {
+        "name": "torso",
+        "body": "torso",
+        "size": [
+          0.046,
+          0.5,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "head",
+        "body": "torso",
+        "size": [
+          0.046,
+          0.15,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "bthigh",
+        "body": "bthigh",
+        "size": [
+          0.046,
+          0.145,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "bshin",
+        "body": "bshin",
+        "size": [
+          0.046,
+          0.15,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "bfoot",
+        "body": "bfoot",
+        "size": [
+          0.046,
+          0.094,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "fthigh",
+        "body": "fthigh",
+        "size": [
+          0.046,
+          0.133,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "fshin",
+        "body": "fshin",
+        "size": [
+          0.046,
+          0.106,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "ffoot",
+        "body": "ffoot",
+        "size": [
+          0.046,
+          0.07,
+          0.0
+        ],
+        "type": 3
+      }
+    ],
+    "nq": 9,
+    "nv": 9,
+    "nu": 6,
+    "nbody": 8,
+    "ngeom": 9,
+    "nsite": 0,
+    "njnt": 9,
+    "nobs": 17,
+    "motors": [
+      "bthigh",
+      "bshin",
+      "bfoot",
+      "fthigh",
+      "fshin",
+      "ffoot"
+    ],
+    "bodies": [
+      "world",
+      "torso",
+      "bthigh",
+      "bshin",
+      "bfoot",
+      "fthigh",
+      "fshin",
+      "ffoot"
+    ]
+  },
+  "double": {
+    "key": "double",
+    "task": "inverted_double_pendulum",
+    "id": "InvertedDoublePendulum-v5",
+    "cap": 1000,
+    "envClass": "InvertedDoublePendulumEnv",
+    "obsClass": "MujocoInvertedDoublePendulumObservation",
+    "rewardClass": "InvertedDoublePendulumRewardFunction",
+    "policyClass": "InvertedDoublePendulumV5Policy",
+    "gym": "inverted_double_pendulum_v5.py",
+    "xml": "inverted_double_pendulum.xml",
+    "programs": {
+      "1": "representitive_policies/inverted_double_pendulum_v5/inverted_double_pendulum_v5_prompted_policy_generated_round_1_1_ng10.py",
+      "5": "representitive_policies/inverted_double_pendulum_v5/inverted_double_pendulum_v5_prompted_policy_generated_round_5_1_ng10.py",
+      "observation": "observations/mujoco_inverted_double_pendulum_observation.py",
+      "reward": "reward_functions/inverted_double_pendulum_gt_rew_fns.py"
+    },
+    "sizes": {
+      "1": 2071,
+      "5": 2403,
+      "observation": 3288,
+      "reward": 1621
+    },
+    "terminate": false,
+    "dt": 0.05,
+    "tick": 0.01,
+    "skip": 5,
+    "geoms": [
+      {
+        "name": "floor",
+        "body": "world",
+        "size": [
+          40.0,
+          40.0,
+          40.0
+        ],
+        "type": 0
+      },
+      {
+        "name": "rail",
+        "body": "world",
+        "size": [
+          0.02,
+          1.0,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "cart",
+        "body": "cart",
+        "size": [
+          0.1,
+          0.1,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "cpole",
+        "body": "pole",
+        "size": [
+          0.045,
+          0.3,
+          0.0
+        ],
+        "type": 3
+      },
+      {
+        "name": "cpole2",
+        "body": "pole2",
+        "size": [
+          0.045,
+          0.3,
+          0.0
+        ],
+        "type": 3
+      }
+    ],
+    "nq": 3,
+    "nv": 3,
+    "nu": 1,
+    "nbody": 4,
+    "ngeom": 5,
+    "nsite": 1,
+    "njnt": 3,
+    "nobs": 9,
+    "motors": [
+      "slider"
+    ],
+    "bodies": [
+      "world",
+      "cart",
+      "pole",
+      "pole2"
+    ]
+  }
+}

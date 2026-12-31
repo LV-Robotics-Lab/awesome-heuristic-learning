@@ -1,13 +1,13 @@
 import {x2Menu} from '../x2/menu.js';
 import {droneMenu} from '../drone/menu.js';
-import {motionMenu,motionHead,swimPolicies} from '../korimove/menu.js';
+import {motionMenu,motionHead,swimPolicies} from '../korimove/menu.js?v=pp1';
 import {START,configs} from './simulation.js?v=paths';
 
 // Keep the original #ant and #envpool links. Both routes select the same tab.
 export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
   const env=search.get('policy')==='envpool';
-  const scene=id==='cbwbt'?'x2':id==='kori-locomotion'?(key==='drone'?'drone':key==='swim'?'kori-swim':'kori-quad'):id==='backflip'?'backflip':id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
+  const scene=id==='skydio'?'skydio':id==='cbwbt'?'x2':id==='kori-locomotion'?(key==='drone'?'drone':key==='swim'?'kori-swim':'kori-quad'):id==='backflip'?'backflip':id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
     key==='cheetah'?(env?'stride':'cheetah'):
     ['hopper','walker','pusher'].includes(key)||Object.hasOwn(configs,key)?key:'double';
   const activeScene=scene==='kori-swim'?'swim':scene==='stride'?'cheetah':['gait','trot'].includes(scene)?'ant':scene;
@@ -31,7 +31,7 @@ export function sceneMenu(id,search,t,svg){
   const trial=picked[0];
   const labels={
     x2:t('Tracking','动作跟踪'),
-    drone:t('Drone','无人机'),
+    drone:t('Drone race','无人机竞速'),skydio:t('X2 flips','X2 前翻'),
     'kori-quad':t('Quadruped','四足奔跑'),
     backflip:t('Backflip','后空翻'),hopper:t('Hopper','单腿跳'),walker:t('Walker2d','双足走'),pusher:t('Pusher','推圆盘'),
     humanoid:t('Humanoid','人形奔跑'),stand:t('Stand up','起身站稳'),
@@ -68,7 +68,8 @@ export function sceneMenu(id,search,t,svg){
   };
   const opt=k=>'<option value="'+k+'"'+(activeScene===k?' selected':'')+'>'+labels[k]+'</option>';
   const selector='<label class="pool-scene"><select aria-label="'+t('MuJoCo environment','MuJoCo 环境')+'">'+
-    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','backflip','kori-quad','drone','x2','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
+    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','backflip','kori-quad','drone','skydio','x2','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
+  if(scene==='skydio')return {selector,scene};
   if(scene==='x2')return x2Menu(selector,search,t,svg);
   if(scene==='drone')return droneMenu(selector,search,t,svg);
   if(id==='kori-locomotion')return motionMenu(scene,selector,search,t,svg);
@@ -76,8 +77,12 @@ export function sceneMenu(id,search,t,svg){
   const envPolicy=['envpool',t('EnvPool · 256','EnvPool · 256 局')];
   const versions=[['golf','223 B'],['r02','855 B'],['r01','814 B'],['r00','124 B']];
   const [round,bytes]=versions.find(a=>a[0]===search.get('policy'))||versions[0];
-  const policies=scene==='swim'?swimPolicies(t):id==='backflip'?versions.map(([key,n])=>[key,key+' · '+n]):id==='ant'?[['ant','MPC'],envPolicy,...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
+  let policies=scene==='swim'?swimPolicies(t):id==='backflip'?versions.map(([key,n])=>[key,key+' · '+n]):id==='ant'?[['ant','MPC'],envPolicy,...history.map(([n,name])=>[gaitId(n),n+' · '+name])]:
     activeScene==='cheetah'?[['gallop',t('Gallop','奔跑')],['cpg','PD–CPG'],['staged',t('Tree MPC','树搜索 MPC')],envPolicy]:null;
+  if(['reach','hopper','ant','cheetah','double'].includes(activeScene)){
+    policies??=[['base','EnvPool']];
+    policies.push(['pp1','PromptPO 1'],['pp5','PromptPO 5']);
+  }
   const active=scene==='swim'?'envpool':id==='backflip'?round:extra?'envpool':id==='ant'?(scene==='gait'?gaitId(trial):scene):staged?'staged':cpg?'cpg':'gallop';
   const policy=policies?'<label class="pool-policy"><select aria-label="'+t('Controller','控制器')+'">'+policies.map(([value,title])=>
     '<option value="'+value+'"'+(value===active?' selected':'')+'>'+title+'</option>').join('')+'</select>'+svg('down')+'</label>':'';

@@ -28,6 +28,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The programs use two rounds of built-in proposals. Separate diagnostics show the first lander update and three rejected proposals. These simulations test fixed controllers without model calls or hardware.',
       '控制器来自两轮内置候选。额外诊断展示着陆器的第一次更新，以及另三项被拒候选。仿真测试使用冻结程序，不调用语言模型，也不涉及实机。'),
     'loopback/README.md','loopback/results.csv');
+  if(id==='skydio')return row('Skydio X2 · MuJoCo 4.2.0',
+    t('We ran the eight Python lines in native MuJoCo. All 3,600 four-motor commands matched the browser port exactly. Each launch completed four forward turns without contact.',
+      '原帖的 8 行 Python 在原生 MuJoCo 运行。3,600 拍的四路电机指令逐值与网页移植版相同。三次起飞各完成四次前翻，全程无接触。'),
+    t('We chose the starts at 10, 30 and 100 cm, a 10 ms step and a 12 s horizon. The author posted one demonstration without a trial protocol. The 236 bytes cover the controller only.',
+      '本站设置 10、30、100 厘米三种起飞高度，步长 10 毫秒，时长 12 秒。作者公开了演示，未给测试协议。236 字节只计控制片段。'),
+    'skydio','skydio/verified.json');
   if(id==='cbwbt'&&pool?.cross)return row('CBWBT · MuJoCo 3.11.0',
     t('Six robot models track two squats and a turn. Across two tuning rules, three conditions and three seeds, both Chrome and native Python completed all 108 simulations with the clock off. The traced and plain browser runs matched over 54,000 control cycles.',
       '六种机型跟踪两次下蹲和转身。两种调参方式、三种条件、三个种子，关闭计时后 Chrome 和原生 Python 均完成 108 局。浏览器开关跟踪时的 54,000 个决策周期记录完全相同。'),
@@ -762,6 +768,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Pyodide normally uses 32-bit integer powers here and gets 441 right. We widened just the exponents to 64 bits to reproduce the original run. The author published the weights without explaining the search.',
       'Pyodide 默认用 32 位整数幂，只答对 441 张。我们仅将指数向量改为 64 位整数，重现原结果。作者公开了权重，尚未说明怎样搜索得到它们。'),
     'emnist/README.md','emnist/browser.json',t('Results and digests','结果与摘要'));
+  if(id==='hog979')return row('Jiufeng Li · HOG · 979 B',
+    t('Native Python and Chrome matched the published prediction on all 10,000 MNIST test images, both with and without stops. Each got 9,870 right. Explore all 130 errors, starting at #320.',
+      'MNIST 的 10,000 张测试图中，原生 Python 和 Chrome 的原程序及单步版均与作者的预测逐张一致，答对 9,870 张。从 #320 开始可查看全部 130 个错例。'),
+    t('The author fit 2,880 weights with labeled examples. We checked inference. The largest score difference was below 1.8 × 10⁻¹³. Your drawings are separate.',
+      '作者用带标签的数据拟合 2,880 个权重。这里核对推理，得分最大绝对差小于 1.8 × 10⁻¹³。现场手写样本单独运行，不计入测试集。'),
+    'hog979/README.md','hog979/results.csv',t('Per-image predictions','逐张预测'));
   if(id==='ftlc')return row(t('catethos · two C classifiers','catethos · 两个 C 分类器'),
     t('On 10,000 MNIST test images, native C, the original browser modules and the author’s predictions agreed image by image. The single view got 9,912 right. The four-view version got 9,641.',
       'MNIST 公开测试集 10,000 张，原生 C、原版浏览器模块与作者预测逐图一致。单视角答对 9,912 张，四视角答对 9,641 张。'),
@@ -810,6 +822,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The public tests cover 42 sentences and 9 substitutions. The two private tests and the separate corpus of 9,003 sentences were unavailable.',
       '公开测试包括 42 句和 9 组替换。未公开的两套试题和另行收集的 9,003 句语料未计入。'),
     'nlp-rules/README.md','nlp-rules/results.json');
+  if(id==='promptpo')return row('PromptPO · Gymnasium v5',
+    t('Rounds 1 and 5 started from 64 seeds in each of six tasks. Chrome and native Python agreed on all 768 resets and stopping steps. Swimmer and Hopper matched through 256,000 steps. Reacher returns differed by up to 4.45 × 10⁻¹⁵.',
+      '六项任务的第 1、5 轮程序各从 64 个种子出发。Chrome 与原生 Python 的 768 局初始观测、停止步数和原因均一致。游泳与单腿跳共 256,000 步的动作和观测逐值相同。伸臂的整局回报差不超过 4.45 × 10⁻¹⁵。'),
+    t('With default NumPy, 25 of 64 Ant comparisons changed winner and HalfCheetah returns differed by up to 744.57. The optional Arm64 math check matched actions and scores on all 256 of these runs. This evaluates released controllers in simulation.',
+      '默认 NumPy 下，蚂蚁的 64 组比较有 25 组胜负变化，半身猎豹的整局回报最多相差 744.57。切到 Arm64 数值对照后，这两项共 256 局的动作和回报均一致。这里检验的是已发布控制器在仿真中的表现。'),
+    'promptpo/BROWSER.md','promptpo/browser.json',t('Six-task comparison','六项对照'));
   if(id==='exoplanet')return row(t('Transit vetting · 1,534 targets','凌星候选筛选 · 1,534 个目标'),
     t('Four original NumPy programs agreed with their expanded traces on all 6,136 decisions. Chrome and native Python reproduced all four F1 and AUC results. The largest absolute score difference was 0.000707 or less.',
       '四个 NumPy 原作与展开计算的 6,136 次判定全部一致。Chrome 和原生 Python 复现了四组 F1 与 AUC，原始分数最大绝对差小于 0.000707。'),

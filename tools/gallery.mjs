@@ -8,7 +8,12 @@ const base=process.argv[2]||'http://127.0.0.1:4198/';
 const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
 const choices=[
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
+  ['#skydio','3,600'],['?height=30#skydio','236'],['?height=100#skydio','3,600'],
   ['#ocr','1,073'],
+  ['#hog979','9,870'],['?hogIndex=320#hog979','10,000'],['?hogIndex=902#hog979','2,880'],
+  ['#promptpo','768'],['?control=reach&round=1&seed=0#promptpo','768'],['?control=swim&round=5&seed=63#promptpo','768'],
+  ['?control=hopper&round=1&seed=4#promptpo','256,000'],['?control=double&round=5&seed=6#promptpo','768'],
+  ['?control=ant&round=5&seed=52&trig=arm64#promptpo','744.57'],['?control=cheetah&round=1&seed=1#promptpo','744.57'],
   ['#mmpga','149'],['?way=1#mmpga','149'],['#motion','240'],['?layout=2&pair=1&revision=constant#motion','240'],['?layout=g11&revision=forward#motion','240'],
   ['#o1','246,993'],['?course=gap22#o1','246,993'],['?o1Plan=reverse#o1','246,993'],
   ['#walk977','1,040'],['?walker=go1&shove=0.5&seconds=20#walk977','15.814'],
@@ -136,7 +141,7 @@ try{
       id:r.dataset.project,sources:[...r.querySelectorAll('.thread-posts a')].map(a=>a.href),
       notes:r.querySelector('a').href,run:r.querySelector('.go-link')?.href
     })));
-    assert.equal(items.length,21);
+    assert.equal(items.length,24);
     const hardware=items.find(r=>r.id==='locomotion-challenge');
     assert.ok(hardware&&!hardware.run);
     assert.deepEqual(hardware.sources,[
@@ -148,7 +153,7 @@ try{
     ]);
     assert.equal(new Set(items.map(r=>r.id)).size,items.length);
     const expectedWeng={'locomotion-challenge':3,pybot:2,pen:3,deng:3,life:2,render:2,
-      r1:0,codetrack:0,penlogic:0,'lambda-star':0,'wukong-hl':0};
+      r1:0,codetrack:0,elf3:0,penlogic:0,'lambda-star':0,'wukong-hl':0};
     const linked=await page.evaluate(()=>window.postLinks);
     let quotes=0;
     for(const {id,notes,run,sources} of items){
@@ -156,7 +161,7 @@ try{
       for(const href of sources)assert.ok(href.startsWith('https://x.com/')||
         (id==='pybot'&&href==='https://github.com/huggingface/pybot')||
         (id==='go'&&href===linked.go['Independent analysis'])||
-        (id==='r1'&&href===linked.r1['Hardware trials'])||
+        (['r1','codetrack','elf3'].includes(id)&&href===linked[id]['Hardware trials'])||
         (['lambda-star','wukong-hl','penlogic'].includes(id)&&href===linked[id].Code)||
         (id==='deng'&&href===new URL((lang==='zh'?'?lang=zh':'')+'#fivedemos',base).href)||
         (id==='deng'&&href===new URL('jepa/'+(lang==='zh'?'?lang=zh':''),base).href)||
@@ -171,14 +176,14 @@ try{
       assert.equal(notes,new URL(prefix+'#notes-'+id,base).href);
       if(run)assert.equal(run,new URL(prefix+'#'+(id==='go'?'go63':id),base).href);
     }
-    assert.equal(quotes,23);
+    assert.equal(quotes,25);
     const checkbox=page.locator('.thread-toggle input');
     for(const width of [1440,820,375,320]){
       await page.setViewportSize({width,height:820});
       assert.ok(await page.locator('#discussion').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await checkbox.check();
       assert.deepEqual(await list.evaluateAll(rr=>rr.map(el=>el.dataset.project)),items.filter(r=>r.run).map(r=>r.id));
-      assert.equal(await list.count(),14);
+      assert.equal(await list.count(),16);
       await checkbox.uncheck();
       assert.equal(await list.count(),items.length);
     }

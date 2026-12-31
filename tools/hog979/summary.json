@@ -1,0 +1,167 @@
+{
+  "count": 10000,
+  "calls": {
+    "input": [],
+    "axis": [],
+    "xy": [
+      "sum"
+    ],
+    "yy": [
+      "sum"
+    ],
+    "slope": [],
+    "warp": [
+      "affine_transform"
+    ],
+    "grad": [
+      "gradient"
+    ],
+    "window": [
+      "exp"
+    ],
+    "compass": [
+      "exp"
+    ],
+    "project": [],
+    "clip": [
+      "ndarray.clip"
+    ],
+    "cube": [],
+    "vertical": [],
+    "hist": [],
+    "packed": [
+      "map"
+    ],
+    "radix": [],
+    "trits": [],
+    "weights": [
+      "ndarray.reshape"
+    ],
+    "total": [
+      "ndarray.sum"
+    ],
+    "features": [
+      "sqrt"
+    ],
+    "scores": [],
+    "winner": [
+      "argmax"
+    ],
+    "return": [
+      "int"
+    ]
+  },
+  "weights_sha256": "addeedcf89f55d5cab11eb968c1649fbf1656d234c78a1e1fa80a9570f11f44a",
+  "ordinals_sha256": "a2a115eccfc6b01c165545561d3d3f4a2d02493e325d3e75a6dee7dba6edb401",
+  "coefficient_counts": {
+    "0": 659,
+    "1": 1520,
+    "2": 701
+  },
+  "max_common_offset_residual": 4.263256414560601e-14,
+  "versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "pin": "e09413711f227d591508bc6e7f9ba263451959e7",
+  "digests": {
+    "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+    "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+    "results/predictions980.csv": "33b5e431d6eb8d9fc7f54d965f866b1b65ac3cf9f19b4a39240f46a4d5d81e7d",
+    "models/mnist980_hog.py": "e0af3ac5771b98185bedc0fee6ad09cd9164db913cdfefb34757d9d934d90312"
+  },
+  "author_correct": 9870,
+  "native_correct": 9870,
+  "prediction_sha256": "9955334e10e183a7caaf895f4967213cee0abc9447a9c89b415bfd87afacdc68",
+  "author_differences": [],
+  "errors_by_label": [
+    4,
+    5,
+    11,
+    11,
+    9,
+    5,
+    21,
+    16,
+    13,
+    35
+  ],
+  "chrome": {
+    "count": 10000,
+    "calls": {
+      "input": [],
+      "axis": [],
+      "xy": [
+        "sum"
+      ],
+      "yy": [
+        "sum"
+      ],
+      "slope": [],
+      "warp": [
+        "affine_transform"
+      ],
+      "grad": [
+        "gradient"
+      ],
+      "window": [
+        "exp"
+      ],
+      "compass": [
+        "exp"
+      ],
+      "project": [],
+      "clip": [
+        "ndarray.clip"
+      ],
+      "cube": [],
+      "vertical": [],
+      "hist": [],
+      "packed": [
+        "map"
+      ],
+      "radix": [],
+      "trits": [],
+      "weights": [
+        "ndarray.reshape"
+      ],
+      "total": [
+        "ndarray.sum"
+      ],
+      "features": [
+        "sqrt"
+      ],
+      "scores": [],
+      "winner": [
+        "argmax"
+      ],
+      "return": [
+        "int"
+      ]
+    },
+    "weights_sha256": "addeedcf89f55d5cab11eb968c1649fbf1656d234c78a1e1fa80a9570f11f44a",
+    "ordinals_sha256": "a2a115eccfc6b01c165545561d3d3f4a2d02493e325d3e75a6dee7dba6edb401",
+    "coefficient_counts": {
+      "0": 659,
+      "1": 1520,
+      "2": 701
+    },
+    "max_common_offset_residual": 1.5631940186722204e-13,
+    "versions": {
+      "python": "3.14.2",
+      "numpy": "2.4.6",
+      "scipy": "1.18.0"
+    },
+    "runtime": "159.0.8154.113",
+    "source": "https://raw.githubusercontent.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/e09413711f227d591508bc6e7f9ba263451959e7/models/mnist980_hog.py",
+    "correct": 9870,
+    "prediction_sha256": "9955334e10e183a7caaf895f4967213cee0abc9447a9c89b415bfd87afacdc68"
+  },
+  "native_chrome_disagreements": [],
+  "max_abs_difference": {
+    "shear": 0,
+    "feature": 1.3322676295501878e-15,
+    "score": 1.7053025658242404e-13
+  }
+}

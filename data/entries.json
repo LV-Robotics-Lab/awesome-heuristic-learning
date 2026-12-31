@@ -1361,11 +1361,12 @@
       "Code": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/tree/e09413711f227d591508bc6e7f9ba263451959e7",
       "Classifier": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/blob/e09413711f227d591508bc6e7f9ba263451959e7/models/mnist980_hog.py",
       "Training": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/blob/e09413711f227d591508bc6e7f9ba263451959e7/mnist/train/hog.py",
-      "Feature demo": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/blob/e09413711f227d591508bc6e7f9ba263451959e7/demos/hog.html"
+      "Feature demo": "https://github.com/CoreSheep/MNIST-Under-1KB-Without-Neural-Nets/blob/e09413711f227d591508bc6e7f9ba263451959e7/demos/hog.html",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/hog979"
     },
     "detail": [
-      "The 979 bytes include code and packed weights. The author reports 9,870 correct predictions on 10,000 test digits. Training fits a reweighted ridge regression, then tries −1, 0 and 1 one coefficient at a time. The image gradients describe edges.",
-      "979 字节包括程序和打包权重。作者报告测试集 10,000 张中答对 9,870 张。训练先做重加权岭回归，再逐个系数尝试 −1、0 和 1。图像梯度描述笔画边缘。"
+      "The 979 bytes include code and packed weights. Native Python and Chrome matched all 10,000 published predictions, including the 130 mistakes. Training fits a reweighted ridge regression, then tries −1, 0 and 1 for one coefficient at a time. Image gradients here measure changes in brightness across pixels.",
+      "979 字节包括代码和打包权重。原生 Python 和 Chrome 在 10,000 张测试图上逐张复现了作者的预测，连 130 张错例也一致。训练先做重加权岭回归，再逐个系数尝试 −1、0 和 1。这里的图像梯度表示像素之间的亮度变化。"
     ],
     "scope": {
       "kind": "search",
@@ -1636,11 +1637,11 @@
       "Code": "https://github.com/Stephanehk/PromptPO/blob/d025b783dd6d20cd31f84d42ce19b65388e855a6/train_policy_via_prompting.py",
       "Policies": "https://github.com/Stephanehk/PromptPO/tree/d025b783dd6d20cd31f84d42ce19b65388e855a6/representitive_policies",
       "Discussion": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/22",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/promptpo"
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/promptpo/BROWSER.md"
     },
     "detail": [
-      "We compared two snapshots from six tasks on the same 64 starts per task. Round 5 improved return over round 1 on 63 Reacher starts and 59 Swimmer starts. It lost all 64 comparisons on HalfCheetah. These are local evaluations of released programs.",
-      "六个任务各用相同的 64 个开局比较两版程序。第五轮的回报在 Reacher 有 63 局更高，Swimmer 有 59 局更高，HalfCheetah 则 64 局全部更低。这些数字是本站复测公开程序的结果。"
+      "We ran the released programs from rounds 1 and 5 on 64 matched starts in each of six tasks. On native Python, round 5 scored higher on 63 Reacher starts and 59 Swimmer starts. It lost all 64 HalfCheetah comparisons. In Chrome, numerical differences reversed the winner on 25 Ant starts. Try the Arm64 option on seed 52 to see why.",
+      "我们用原生 Python 运行了六项任务公开的第一、五轮程序，每项用相同的 64 个开局。第五轮在 Reacher 有 63 局回报更高，在 Swimmer 有 59 局更高，在 HalfCheetah 则 64 局全部更低。在 Chrome 里，数值差异让 Ant 有 25 局改变了胜负。用种子 52 切换到 Arm64 数值对照，可以看到分歧怎样出现。"
     ],
     "scope": {
       "kind": "loop",
@@ -2156,6 +2157,39 @@
       ],
       "source": "https://github.com/ljding94/backflip-hl/blob/246784b86fe5e134da53671ef436b5a848d010c1/docs/research/hl-evolution-log.md"
     }
+  },
+  {
+    "id": "skydio",
+    "category": "control",
+    "name": [
+      "Skydio X2 · Four forward flips",
+      "Skydio X2 · 连续四次前翻"
+    ],
+    "author": "Randy Chen",
+    "year": 2026,
+    "summary": [
+      "A timer gives the rear rotors a 150 ms kick. The drone coasts upside down, then reads its pose and velocity to brake the turn and return to a one-metre hover.",
+      "时钟触发后桨发力 150 毫秒。无人机借惯性倒转，再用姿态和速度反馈制动，回到离地约一米处悬停。"
+    ],
+    "links": {
+      "X": "https://x.com/RandytheReal/status/2138573108189507783",
+      "Model": "https://github.com/google-deepmind/mujoco_menagerie/tree/fb36886b3023db08c198264e1e9956ab202c3e3b/skydio_x2",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/skydio",
+      "Inspiration": "https://x.com/Trinkle23897/status/2137789994047852852"
+    },
+    "detail": [
+      "Try the first brake at 0.81 s. The front rotors can request more than 26 N each. The X2 motors cap each at 13 N. Across three starts we chose, the browser matched all 3,600 commands from the published Python fragment. The author did not specify a test protocol.",
+      "从 10 厘米起飞，停在 0.81 秒的第一次制动。两个前桨各自请求超过 26 牛，模型将每桨推力限制在 13 牛。本站自选三个初始高度，浏览器的 3,600 拍指令都与原帖 Python 一致。原帖没有给出测试协议。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/RandytheReal/status/2138573108189507783",
+      "why": [
+        "Randy Chen describes this as Heuristic Learning. The post gives the program and a flight, with no development trace.",
+        "Randy Chen 在原帖中称其为启发式学习，公开了控制代码和飞行演示，未展示开发迭代。"
+      ]
+    },
+    "size": "236 B"
   },
   {
     "id": "cifar100",
@@ -6556,11 +6590,14 @@
       "Project": "https://fxxie2.github.io/cbwbt_blog/cross.html",
       "Results": "https://github.com/fxxie2/cbwbt_blog/blob/94e310af0566c157805ee3ba2387d6d2121e8142/numbers/cross.json",
       "X": "https://x.com/www1162506/status/2138538092785185204",
-      "BONES-SEED": "https://x.com/www1162506/status/2138621008018042984"
+      "BONES-SEED": "https://x.com/www1162506/status/2138621008018042984",
+      "MimicNow comparison": "https://x.com/wangyenjen/status/2138627123590078530",
+      "Transfer limits": "https://github.com/fxxie2/cbwbt_blog/blob/064905b23bf6bed5b646fec45d0df22d769df7ab/code_cross/README.md#limits",
+      "Baseline": "https://github.com/wangyenjen/MimicNow/blob/6ca65f6157b7d014d845c875b8c8599a97e77614/README.md#L58-L68"
     },
     "detail": [
-      "Four robots added later completed 237 of 240 trials with each set of controller gains. Try the six released squat-and-turn clips here. Separately, on 129,514 BONES-SEED motions with G1, Yuyang Wang reports 99.04% completion in the team’s simulator and 96.94% in MimicNow. Both evaluations ran in simulation.",
-      "后加入的四种机型换用两套控制参数各通过 237/240。这里可运行作者发布的六段下蹲转身动作。另据 Yuyang Wang 报告，在 G1 上跟踪 BONES-SEED 的 129,514 段动作，自建仿真完成率 99.04%，MimicNow 为 96.94%。两组都是仿真。"
+      "Two parameter settings each finished 237/240 on four later robots. The authors describe shared corrections after an earlier fast run. Here you can try six published clips. In a separate simulation test, Yen-Jen Wang reports 99.04% success in the authors’ environment and 96.94% in MimicNow over 129,514 BONES-SEED motions on G1. The trained MimicNow baseline reached 100%.",
+      "在后加入的四种机型上，两套参数各完成 237/240。作者记录了早期快跑测试后做的通用修正。本站可运行六段公开动作。另据实测者 Yen-Jen Wang 报告，同一程序在 G1 上跟踪 129,514 段 BONES-SEED 动作，原团队仿真环境成功率为 99.04%，MimicNow 仿真为 96.94%，训练过的 MimicNow 基线为 100%。"
     ],
     "scope": {
       "kind": "named",
@@ -6591,7 +6628,8 @@
       "Rules": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/include/codetrack/Rules.h",
       "Tests": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/results/sim_gate_dance1_subject3.csv",
       "X": "https://x.com/QuangHuyDao2203/status/2138238232618054138",
-      "Standing policy": "https://x.com/QuangHuyDao2203/status/2138238512663236780"
+      "Standing policy": "https://x.com/QuangHuyDao2203/status/2138238512663236780",
+      "Hardware trials": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/README.md#L58-L62"
     },
     "detail": [
       "Coding agents revised the law and constants after simulation failures. A trained standing policy runs before and after the hardware dance. The published tracker handles the dance itself. The browser downloads and checks the G1 motion from LAFAN1 and reconstructs the reference locally.",
@@ -6625,10 +6663,10 @@
     ],
     "links": {
       "Code": "https://github.com/JiahuiLei/Heuristic-Mimic",
-      "Hardware trials": "https://jiahuilei.com/blog/heuristic-mimic/",
+      "Hardware trials": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/README.md#L62",
       "Controller": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/controller/runtime/runtime.cc",
       "Simulation": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/simulation/simulate.py",
-      "Report": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/README.md",
+      "Report": "https://jiahuilei.com/blog/heuristic-mimic/",
       "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
       "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
       "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
@@ -6874,7 +6912,8 @@
       "Policy": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/magic.py",
       "Source": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/policy/heuristic_walk.py",
       "Results": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/reports/scorecard.json",
-      "X": "https://x.com/bxirobotics/status/2138470115851276326"
+      "X": "https://x.com/bxirobotics/status/2138470115851276326",
+      "Hardware trials": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/README.md#L9-L19"
     },
     "detail": [
       "After each fall the developer inspected the sensor traces, edited the rules and reran the same seeds. The full program passed 12 of 12 basic starts, 33 of 48 randomized starts, 27 of 48 independent flat trials and 24 of 48 trials including slopes. An older hardware clip shows a person helping the robot.",

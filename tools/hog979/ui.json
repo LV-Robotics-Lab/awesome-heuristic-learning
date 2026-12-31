@@ -1,0 +1,322 @@
+{
+  "chrome": "159.0.8154.113",
+  "checks": [
+    {
+      "name": "pause and step",
+      "paused": "xy"
+    },
+    {
+      "name": "call revisit, original, explained, window, score and result",
+      "image": 7,
+      "score": 87.44
+    },
+    {
+      "name": "2,880 weights, five trits, escaped ordinal and full-file digest"
+    },
+    {
+      "name": "error, narrow win and reset",
+      "error": 320,
+      "near": 902
+    },
+    {
+      "name": "offline drawing and PNG",
+      "drawn": "f → 1",
+      "file": "f → 0",
+      "extraRemoteRequests": 0,
+      "faviconRequests": 1
+    },
+    {
+      "name": "Chinese auto, expand, source, shared tab exit"
+    }
+  ],
+  "sizes": [
+    {
+      "lang": "en",
+      "width": 390,
+      "op": "return",
+      "pane": "hg-params",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "return",
+      "pane": "hg-params",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 375,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 375,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 414,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 821,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 1366,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "input",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "axis",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "xy",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "yy",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "slope",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "warp",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "grad",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "window",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "compass",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "project",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "clip",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "cube",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "vertical",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "hist",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "packed",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "radix",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "trits",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "weights",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "total",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "features",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "scores",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "winner",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "op": "return",
+      "pane": "hg-write",
+      "over": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "op": "return",
+      "pane": "hg-write",
+      "over": []
+    },
+    {
+      "lang": "zh-CN",
+      "width": 320,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "zh-CN",
+      "width": 390,
+      "op": "return",
+      "pane": "hg-trace",
+      "over": []
+    },
+    {
+      "lang": "zh-CN",
+      "width": 320,
+      "op": "return",
+      "pane": "hg-params",
+      "over": []
+    },
+    {
+      "lang": "zh-CN",
+      "width": 390,
+      "op": "return",
+      "pane": "hg-params",
+      "over": []
+    },
+    {
+      "lang": "zh-CN",
+      "width": 1220,
+      "op": "return",
+      "pane": "hg-params",
+      "over": []
+    }
+  ],
+  "errors": []
+}

@@ -76,6 +76,7 @@ window.labCases = {
   drive:['Driving','自动驾驶','CarRacing-v3','996 B · JS','drive'],
   mnist:['Handwriting','手写识别','MNIST','78–154 B','mnist'],
   emnist:['EMNIST Letters','EMNIST 字母','Qsing0','650 B','emnist'],
+  hog979:['HOG digits','方向梯度识别','Jiufeng Li','979 B','hog979'],
   ftlc:['FTLC digits','FTLC 数字识别','catethos','992 / 975 B','ftlc'],
   ink396:['Digit generation','手写数字生成','MNIST','396 B','ink396'],
   cifar100:['Image classification','图像分类','CIFAR-100','1,624,148 B','cifar100/book'],
@@ -104,6 +105,8 @@ window.labCases = {
   flow:['Flow control','流体控制','BEACON','Algorithms 8, 11–13','flow'],
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
   backflip:['Backflip','单腿后空翻','Hopper-v5','223 B','physics'],
+  skydio:['Skydio X2 flips','Skydio X2 连续前翻','Skydio X2','236 B','skydio'],
+  promptpo:['PromptPO','PromptPO','Hatgis-Kessell & Brunskill','Gymnasium v5','promptpo'],
   envpool:['MuJoCo','MuJoCo','MuJoCo','EnvPool 1.4','physics'],
   rps:['Rock paper scissors','石头剪刀布','muto404','19 B','rps'],
 };

@@ -1147,7 +1147,9 @@
       "Index": "https://everloom-129.github.io/heuristic-learning-index/",
       "Code": "https://github.com/Everloom-129/heuristic-learning-index/tree/3317d75f06ec181b713b10e822adcf30b2162308",
       "Results": "https://github.com/Everloom-129/heuristic-learning-index/blob/3317d75f06ec181b713b10e822adcf30b2162308/data/results.json",
-      "X": "https://x.com/JieWang_ZJUI/status/2138624705804525796"
+      "X": "https://x.com/JieWang_ZJUI/status/2138624705804525796",
+      "Robot attempts": "https://x.com/JieWang_ZJUI/status/2138626655946162333",
+      "Tracks": "https://github.com/Everloom-129/heuristic-learning-index/blob/3317d75f06ec181b713b10e822adcf30b2162308/data/tracks.json"
     },
     "scope": {
       "kind": "reference",

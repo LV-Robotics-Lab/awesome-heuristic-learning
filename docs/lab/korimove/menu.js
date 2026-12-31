@@ -17,13 +17,13 @@ export function motionHead(selector){
 
 export function swimPolicies(t){
   return [['steer',t('Kori · Steer','Kori · 转向')],['blind',t('No heading','屏蔽朝向')],
-    ['pulse',t('Clock only','只用时钟')],['envpool','EnvPool · 256']];
+    ['pulse',t('Clock only','只用时钟')],['envpool','EnvPool · 256'],['pp1','PromptPO 1'],['pp5','PromptPO 5']];
 }
 export function motionMenu(scene,selector,search,t,svg){
   const dog=scene==='kori-quad';
   const choices=dog?[['ease',t('Ease','缓启')],['recover',t('Recover','恢复')],
     ['continue',t('Continue','继续')]]:swimPolicies(t);
-  const rule=choices.filter(([v])=>v!=='envpool').find(([v])=>v===search.get('policy'))?.[0]||choices[0][0];
+  const rule=choices.filter(([v])=>!['envpool','pp1','pp5'].includes(v)).find(([v])=>v===search.get('policy'))?.[0]||choices[0][0];
   const policy='<label class="pool-policy"><select aria-label="'+t('Controller','控制器')+'">'+
     choices.map(([v,label])=>'<option value="'+v+'"'+(v===rule?' selected':'')+'>'+label+'</option>').join('')+
     '</select>'+svg('down')+'</label>';

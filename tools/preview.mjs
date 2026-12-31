@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = await realpath(fileURLToPath(new URL('../docs/', import.meta.url)));
 const port = Number(process.argv[2] || 4176);
-const types = {'.xml':'application/xml','.gz':'application/gzip','.bin':'application/octet-stream','.wasm':'application/wasm','.json':'application/json','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
+const types = {'.obj':'model/obj','.xml':'application/xml','.gz':'application/gzip','.bin':'application/octet-stream','.wasm':'application/wasm','.json':'application/json','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
   '.in':'text/plain; charset=utf-8','.h':'text/plain; charset=utf-8','.c':'text/plain; charset=utf-8',
   '.mjs':'text/javascript','.npz':'application/octet-stream','.whl':'application/octet-stream','.py':'text/plain; charset=utf-8','.zip':'application/zip',
   '.woff2':'font/woff2','.svg':'image/svg+xml','.wav':'audio/wav','.mp4':'video/mp4','.jpg':'image/jpeg',

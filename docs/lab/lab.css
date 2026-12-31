@@ -322,6 +322,7 @@ body.big-lab{overflow:hidden}
 .pool-policy:focus-within{outline:2px solid var(--action)}
 .stage-head:has(.pool-policy) .pool-scene select{width:125px}
 .stage-head:has(.pool-policy){gap:10px}
+.stage-head:has(.pool-policy) .seed select{min-width:31px}
 @media(max-width:560px),(min-width:861px) and (max-width:1120px){
   .stage-head:has(.pool-policy) .seed span{display:none}
   .stage-head:has(.pool-policy){gap:6px;padding-inline:10px}
@@ -333,6 +334,7 @@ body.big-lab{overflow:hidden}
 @container stage (max-width:349px){
   .stage-head:has(.pool-policy) .pool-policy{margin-left:auto}
   .stage-head:has(.pool-policy) .seed{position:absolute;left:9px;top:55px;z-index:2;background:#242927eb}
+  .stage-head:has(.pool-policy) .push{top:92px}
 }
 
 /* The evidence belongs to the active demo, below its controls. */

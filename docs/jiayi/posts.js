@@ -55,6 +55,10 @@ window.postLinks = {
     "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/vizdoom",
     "X": "https://x.com/Trinkle23897/status/2053284496116703620"
   },
+  "skydio": {
+    "X": "https://x.com/RandytheReal/status/2138573108189507783",
+    "Inspiration": "https://x.com/Trinkle23897/status/2137789994047852852"
+  },
   "cifar100": {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports",
     "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082",
@@ -205,15 +209,21 @@ window.postLinks = {
   "codetrack": {
     "Code": "https://github.com/Huy-Quang-Dao/codeTrack",
     "X": "https://x.com/QuangHuyDao2203/status/2138238232618054138",
-    "Standing policy": "https://x.com/QuangHuyDao2203/status/2138238512663236780"
+    "Standing policy": "https://x.com/QuangHuyDao2203/status/2138238512663236780",
+    "Hardware trials": "https://github.com/Huy-Quang-Dao/codeTrack/blob/d8d49ca71bb942029c98166ef3deeb31d15816c5/README.md#L58-L62"
   },
   "r1": {
     "Code": "https://github.com/JiahuiLei/Heuristic-Mimic",
-    "Hardware trials": "https://jiahuilei.com/blog/heuristic-mimic/",
+    "Hardware trials": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/README.md#L62",
     "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
     "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
     "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
     "Hardware video": "https://x.com/JiahuiLei1998/status/2138449133363200409"
+  },
+  "elf3": {
+    "Code": "https://github.com/MineSunshineone/elf3-heuristic-learning",
+    "X": "https://x.com/bxirobotics/status/2138470115851276326",
+    "Hardware trials": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/README.md#L9-L19"
   },
   "turntable-letters": {
     "X": "https://x.com/ziang_cao/status/2137888749824639213",

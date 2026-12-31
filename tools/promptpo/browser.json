@@ -1,0 +1,274 @@
+{
+  "reacher": {
+    "episodes": 128,
+    "native_steps": 6400,
+    "browser_steps": 6400,
+    "native_control_exact": 3854,
+    "same_input_matching_sha": 38,
+    "paired_resets_exact": 128,
+    "closed_matching_sha": 38,
+    "stop_diffs": [],
+    "verdict_diffs": [],
+    "native_means": [
+      -4.969073135243688,
+      -3.8812005154441733
+    ],
+    "browser_means": [
+      -4.969073135243688,
+      -3.8812005154441733
+    ],
+    "native_wins": 63,
+    "browser_wins": 63,
+    "win_changes": [],
+    "mean_return_abs": 4.3194614551822497e-16,
+    "max_return_abs": 4.440892098500626e-15,
+    "worst": [
+      29,
+      5
+    ],
+    "max_gym_abs": 4.440892098500626e-15,
+    "maxima": {
+      "max_step_delta": 0.0,
+      "start_abs": 0.0,
+      "obs_abs": 6.217248937900877e-15,
+      "qpos_abs": 8.881784197001252e-16,
+      "qvel_abs": 6.217248937900877e-15,
+      "full_abs": 6.217248937900877e-15,
+      "geom_abs": 4.440892098500626e-16,
+      "command_abs": 4.440892098500626e-16,
+      "reward_abs": 2.7755575615628914e-16,
+      "native_input_abs": 4.440892098500626e-16
+    }
+  },
+  "swimmer": {
+    "episodes": 128,
+    "native_steps": 128000,
+    "browser_steps": 128000,
+    "native_control_exact": 128000,
+    "same_input_matching_sha": 128,
+    "paired_resets_exact": 128,
+    "closed_matching_sha": 128,
+    "stop_diffs": [],
+    "verdict_diffs": [],
+    "native_means": [
+      302.8901900641555,
+      314.087017610938
+    ],
+    "browser_means": [
+      302.8901900641555,
+      314.087017610938
+    ],
+    "native_wins": 59,
+    "browser_wins": 59,
+    "win_changes": [],
+    "mean_return_abs": 0.0,
+    "max_return_abs": 0.0,
+    "worst": [
+      0,
+      1
+    ],
+    "max_gym_abs": 0.0,
+    "maxima": {
+      "max_step_delta": 0.0,
+      "start_abs": 0.0,
+      "obs_abs": 0.0,
+      "qpos_abs": 0.0,
+      "qvel_abs": 0.0,
+      "full_abs": 0.0,
+      "geom_abs": 0.0,
+      "command_abs": 0.0,
+      "reward_abs": 0.0,
+      "native_input_abs": 0.0
+    }
+  },
+  "hopper": {
+    "episodes": 128,
+    "native_steps": 128000,
+    "browser_steps": 128000,
+    "native_control_exact": 128000,
+    "same_input_matching_sha": 128,
+    "paired_resets_exact": 128,
+    "closed_matching_sha": 128,
+    "stop_diffs": [],
+    "verdict_diffs": [],
+    "native_means": [
+      997.557535421479,
+      997.6050359852346
+    ],
+    "browser_means": [
+      997.557535421479,
+      997.6050359852346
+    ],
+    "native_wins": 64,
+    "browser_wins": 64,
+    "win_changes": [],
+    "mean_return_abs": 0.0,
+    "max_return_abs": 0.0,
+    "worst": [
+      0,
+      1
+    ],
+    "max_gym_abs": 0.0,
+    "maxima": {
+      "max_step_delta": 0.0,
+      "start_abs": 0.0,
+      "obs_abs": 0.0,
+      "qpos_abs": 0.0,
+      "qvel_abs": 0.0,
+      "full_abs": 0.0,
+      "geom_abs": 0.0,
+      "command_abs": 0.0,
+      "reward_abs": 0.0,
+      "native_input_abs": 0.0
+    }
+  },
+  "ant": {
+    "episodes": 128,
+    "native_steps": 126040,
+    "browser_steps": 126040,
+    "native_control_exact": 119957,
+    "same_input_matching_sha": 0,
+    "paired_resets_exact": 128,
+    "closed_matching_sha": 0,
+    "stop_diffs": [],
+    "verdict_diffs": [],
+    "native_means": [
+      735.0381654863352,
+      635.8870926959883
+    ],
+    "browser_means": [
+      735.0381654863352,
+      667.7730307602916
+    ],
+    "native_wins": 25,
+    "browser_wins": 32,
+    "win_changes": [
+      2,
+      3,
+      4,
+      5,
+      10,
+      12,
+      13,
+      18,
+      19,
+      22,
+      25,
+      27,
+      28,
+      29,
+      30,
+      37,
+      40,
+      43,
+      44,
+      45,
+      46,
+      48,
+      51,
+      52,
+      63
+    ],
+    "mean_return_abs": 75.55911814060542,
+    "max_return_abs": 480.5538057091883,
+    "worst": [
+      52,
+      5
+    ],
+    "max_gym_abs": 480.5538057091883,
+    "maxima": {
+      "max_step_delta": 4.440892098500626e-16,
+      "start_abs": 0.0,
+      "obs_abs": 4.508160405831996,
+      "qpos_abs": 48.398558198073665,
+      "qvel_abs": 4.508160405831996,
+      "full_abs": 106.59421329526309,
+      "geom_abs": 10.704095704291714,
+      "command_abs": 0.06971850575044758,
+      "reward_abs": 3.2022301297272007,
+      "native_input_abs": 2.220446049250313e-16
+    }
+  },
+  "halfcheetah": {
+    "episodes": 128,
+    "native_steps": 128000,
+    "browser_steps": 128000,
+    "native_control_exact": 122463,
+    "same_input_matching_sha": 64,
+    "paired_resets_exact": 128,
+    "closed_matching_sha": 64,
+    "stop_diffs": [],
+    "verdict_diffs": [],
+    "native_means": [
+      84.47897508765624,
+      -197.1883899765995
+    ],
+    "browser_means": [
+      84.77287918940594,
+      -205.93927514223077
+    ],
+    "native_wins": 0,
+    "browser_wins": 0,
+    "win_changes": [],
+    "mean_return_abs": 32.2011873974565,
+    "max_return_abs": 744.5662242906423,
+    "worst": [
+      0,
+      5
+    ],
+    "max_gym_abs": 744.5662242906423,
+    "maxima": {
+      "max_step_delta": 0.0,
+      "start_abs": 0.0,
+      "obs_abs": 32.02682122184574,
+      "qpos_abs": 38.162441685571004,
+      "qvel_abs": 32.02682122184574,
+      "full_abs": 38.162441685571004,
+      "geom_abs": 38.553549204804895,
+      "command_abs": 2.0,
+      "reward_abs": 6.41826122591376,
+      "native_input_abs": 4.440892098500626e-16
+    }
+  },
+  "inverted_double_pendulum": {
+    "episodes": 128,
+    "native_steps": 1138,
+    "browser_steps": 1138,
+    "native_control_exact": 1138,
+    "same_input_matching_sha": 128,
+    "paired_resets_exact": 128,
+    "closed_matching_sha": 128,
+    "stop_diffs": [],
+    "verdict_diffs": [],
+    "native_means": [
+      53.44663998585384,
+      88.73423909626759
+    ],
+    "browser_means": [
+      53.44663998585384,
+      88.73423909626759
+    ],
+    "native_wins": 61,
+    "browser_wins": 61,
+    "win_changes": [],
+    "mean_return_abs": 0.0,
+    "max_return_abs": 0.0,
+    "worst": [
+      0,
+      1
+    ],
+    "max_gym_abs": 0.0,
+    "maxima": {
+      "max_step_delta": 1.7763568394002505e-15,
+      "start_abs": 0.0,
+      "obs_abs": 1.1102230246251565e-16,
+      "qpos_abs": 0.0,
+      "qvel_abs": 0.0,
+      "full_abs": 1.1102230246251565e-16,
+      "geom_abs": 0.0,
+      "command_abs": 0.0,
+      "reward_abs": 4.440892098500626e-16,
+      "native_input_abs": 0.0
+    }
+  }
+}

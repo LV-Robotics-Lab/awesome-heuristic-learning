@@ -1,0 +1,187 @@
+{
+  "browser": "159.0.8154.113",
+  "layouts": [
+    "reach-en",
+    "stop",
+    "input",
+    "params",
+    "gym",
+    "swim",
+    "hopper",
+    "ant",
+    "cheetah",
+    "double",
+    "ant-en-320",
+    "obs-en-320",
+    "ant-en-360",
+    "ant-en-390",
+    "obs-en-390",
+    "ant-en-720",
+    "ant-en-820",
+    "ant-en-880",
+    "ant-en-1040",
+    "obs-en-1040",
+    "ant-en-1260",
+    "ant-en-1512",
+    "ant-zh-320",
+    "obs-zh-320",
+    "ant-zh-360",
+    "ant-zh-390",
+    "obs-zh-390",
+    "ant-zh-720",
+    "ant-zh-820",
+    "ant-zh-880",
+    "ant-zh-1040",
+    "obs-zh-1040",
+    "ant-zh-1260",
+    "ant-zh-1512"
+  ],
+  "episodes": [
+    {
+      "task": "reach",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 5,
+      "steps": 50,
+      "score": -3.526355770878182,
+      "stops": 2203
+    },
+    {
+      "task": "reach",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 1,
+      "steps": 50,
+      "score": -4.927607571343181,
+      "stops": 1553
+    },
+    {
+      "task": "swim",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 5,
+      "steps": 1000,
+      "score": 315.09918509457975,
+      "stops": 17003
+    },
+    {
+      "task": "swim",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 1,
+      "steps": 1000,
+      "score": 301.31434793458675,
+      "stops": 17003
+    },
+    {
+      "task": "hopper",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 5,
+      "steps": 1000,
+      "score": 997.9459373531008,
+      "stops": 29003
+    },
+    {
+      "task": "hopper",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 1,
+      "steps": 1000,
+      "score": 997.904963290766,
+      "stops": 26003
+    },
+    {
+      "task": "ant",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 5,
+      "steps": 1000,
+      "score": 554.7584085975441,
+      "stops": 25003
+    },
+    {
+      "task": "ant",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 1,
+      "steps": 1000,
+      "score": 743.5735798987644,
+      "stops": 25003
+    },
+    {
+      "task": "ant",
+      "trig": "arm64",
+      "seed": 0,
+      "rep": 1,
+      "steps": 1000,
+      "score": 743.5735798987641,
+      "stops": 25003
+    },
+    {
+      "task": "ant",
+      "trig": "arm64",
+      "seed": 0,
+      "rep": 5,
+      "steps": 1000,
+      "score": 344.27058912280296,
+      "stops": 25003
+    },
+    {
+      "task": "cheetah",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 5,
+      "steps": 1000,
+      "score": -1061.0143536026876,
+      "stops": 13003
+    },
+    {
+      "task": "cheetah",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 1,
+      "steps": 1000,
+      "score": 86.19117819296137,
+      "stops": 17003
+    },
+    {
+      "task": "cheetah",
+      "trig": "arm64",
+      "seed": 0,
+      "rep": 1,
+      "steps": 1000,
+      "score": 85.45966188524801,
+      "stops": 17003
+    },
+    {
+      "task": "cheetah",
+      "trig": "arm64",
+      "seed": 0,
+      "rep": 5,
+      "steps": 1000,
+      "score": -316.44812931204535,
+      "stops": 13003
+    },
+    {
+      "task": "double",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 5,
+      "steps": 9,
+      "score": 72.61515052441418,
+      "stops": 192
+    },
+    {
+      "task": "double",
+      "trig": "numpy",
+      "seed": 0,
+      "rep": 1,
+      "steps": 6,
+      "score": 43.99443812355097,
+      "stops": 135
+    }
+  ],
+  "stepChecks": 44,
+  "sources": 13
+}

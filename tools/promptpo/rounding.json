@@ -1,0 +1,17 @@
+{
+  "0.1": {
+    "count": 4096,
+    "two_roundings_differ": 1861,
+    "one_rounding_differs": 0
+  },
+  "0.2": {
+    "count": 4096,
+    "two_roundings_differ": 1861,
+    "one_rounding_differs": 0
+  },
+  "0.005": {
+    "count": 4096,
+    "two_roundings_differ": 2079,
+    "one_rounding_differs": 0
+  }
+}

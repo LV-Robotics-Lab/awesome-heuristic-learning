@@ -1,0 +1,43 @@
+{
+  "browser": "159.0.8154.113",
+  "seeds": 64,
+  "arm": true,
+  "runs": {
+    "ant": {
+      "episodes": 128,
+      "steps": 126040,
+      "stops": 3151384,
+      "stackCalls": 11852752,
+      "policyStops": 2394760,
+      "ifs": [
+        0,
+        0
+      ],
+      "iterations": 0,
+      "poses": 126168,
+      "actionDigests": 128,
+      "unvisited": {
+        "1": [],
+        "5": []
+      }
+    },
+    "cheetah": {
+      "episodes": 128,
+      "steps": 128000,
+      "stops": 1920384,
+      "stackCalls": 11396224,
+      "policyStops": 1152000,
+      "ifs": [
+        0,
+        0
+      ],
+      "iterations": 0,
+      "poses": 128128,
+      "actionDigests": 128,
+      "unvisited": {
+        "1": [],
+        "5": []
+      }
+    }
+  }
+}

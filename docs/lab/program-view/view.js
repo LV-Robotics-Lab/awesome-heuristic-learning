@@ -51,7 +51,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
   const modeButtons=all('[data-version]'),toggle=$('.toggle'),step=$('.step'),reset=$('.reset');
   const speed=$('.speed select'),finish=$('.rv-end'),prev=$('.rv-prev'),seek=$('.rv-seek');
   const watcher=$('.watch output'),locationButton=$('.rv-location'),resize=$('.enlarge');
-  const worker=new Worker(new URL('./worker.js?v=exo1',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=pp1',import.meta.url),{type:'module'});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let session=0,config=null,info,events=[],cursor=-1,pend=false,hold=false,started=false,ready=false,failed=false;
   let mode='trace',intent='',timer=0,marks=[],rows=[],explain=[],catalog=[],rawLines=[],rawKey='',sources={};
@@ -140,7 +140,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     const source=sources[file].text.split('\n');
     area.replaceChildren();guide.replaceChildren();
     for(const [pos,title,note,path=file] of lines){
-      const i=pos-1,raw=(path===file?source:sources[path].text.split('\n'))[i].trim(),row=tag(area,'div','rv-row');
+      const i=pos-1,raw=scene.statement?.(pos,path)??(path===file?source:sources[path].text.split('\n'))[i].trim(),row=tag(area,'div','rv-row');
       rows[i]=row;row.dataset.source=path;row.dataset.pos=pos;
       const b=tag(row,'button','statement');b.type='button';
       tag(b,'b','',String(pos));
@@ -311,5 +311,5 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
   const wanted=new URLSearchParams(location.search).get('view');
   showMode(['guide','raw'].includes(wanted)?wanted:'trace');
   wait(s.loading);actions.note(s.note);
-  worker.postMessage({type:'boot',id:s.id});
+  worker.postMessage({type:'boot',id:s.id,payload:s.boot});
 }

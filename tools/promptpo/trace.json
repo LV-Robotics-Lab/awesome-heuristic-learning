@@ -1,0 +1,126 @@
+{
+  "browser": "159.0.8154.113",
+  "seeds": 64,
+  "arm": false,
+  "runs": {
+    "reach": {
+      "episodes": 128,
+      "steps": 6400,
+      "stops": 243384,
+      "stackCalls": 557272,
+      "policyStops": 204600,
+      "ifs": [
+        4900,
+        4700
+      ],
+      "iterations": 6400,
+      "poses": 6528,
+      "actionDigests": 128,
+      "unvisited": {
+        "1": [],
+        "5": [
+          28,
+          29,
+          30,
+          31
+        ]
+      }
+    },
+    "swim": {
+      "episodes": 128,
+      "steps": 128000,
+      "stops": 2176384,
+      "stackCalls": 6532608,
+      "policyStops": 1408000,
+      "ifs": [
+        0,
+        0
+      ],
+      "iterations": 0,
+      "poses": 128128,
+      "actionDigests": 128,
+      "unvisited": {
+        "1": [],
+        "5": []
+      }
+    },
+    "hopper": {
+      "episodes": 128,
+      "steps": 128000,
+      "stops": 3520384,
+      "stackCalls": 7428480,
+      "policyStops": 2752000,
+      "ifs": [
+        64658,
+        191342
+      ],
+      "iterations": 0,
+      "poses": 128128,
+      "actionDigests": 128,
+      "unvisited": {
+        "1": [
+          47,
+          78,
+          79
+        ],
+        "5": [
+          59
+        ]
+      }
+    },
+    "ant": {
+      "episodes": 128,
+      "steps": 126040,
+      "stops": 3151384,
+      "stackCalls": 9836112,
+      "policyStops": 2394760,
+      "ifs": [
+        0,
+        0
+      ],
+      "iterations": 0,
+      "poses": 126168,
+      "actionDigests": 128,
+      "unvisited": {
+        "1": [],
+        "5": []
+      }
+    },
+    "cheetah": {
+      "episodes": 128,
+      "steps": 128000,
+      "stops": 1920384,
+      "stackCalls": 5764224,
+      "policyStops": 1152000,
+      "ifs": [
+        0,
+        0
+      ],
+      "iterations": 0,
+      "poses": 128128,
+      "actionDigests": 128,
+      "unvisited": {
+        "1": [],
+        "5": []
+      }
+    },
+    "double": {
+      "episodes": 128,
+      "steps": 1138,
+      "stops": 24729,
+      "stackCalls": 53414,
+      "policyStops": 17517,
+      "ifs": [
+        0,
+        0
+      ],
+      "iterations": 0,
+      "poses": 1266,
+      "actionDigests": 128,
+      "unvisited": {
+        "1": [],
+        "5": []
+      }
+    }
+  }
+}

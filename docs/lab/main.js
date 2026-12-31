@@ -35,7 +35,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=rgbg1';
+import {attachChecks} from './checks.js?v=hog979pp1';
 import {g1Family} from './g1flip/controls.js?v=o1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -45,7 +45,7 @@ import {tables,visibleTables,tableParams} from './tables.js?v=arm1';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=stack1';
-import {sceneMenu} from './envpool/controls.js?v=traffic1';
+import {sceneMenu} from './envpool/controls.js?v=x2flip1';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
@@ -153,7 +153,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','boneseed','g1nav','o1','walk977','kori-load','wuji','dex5s-pair','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','ftlc','emnist','ink396','nlp-rules','lambda-star','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt','sharpa-lift'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','boneseed','g1nav','o1','walk977','kori-load','wuji','dex5s-pair','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','ftlc','emnist','ink396','nlp-rules','lambda-star','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt','skydio','promptpo','sharpa-lift'].includes(id));
 function walkingPicker(id){
   const select=document.createElement('select');
   select.className='walking-picker';
@@ -204,6 +204,7 @@ function digitPicker(id){
   select.className='digit-picker';
   select.ariaLabel=tr('Handwriting experiment','手写实验');
   select.add(new Option(tr('Recognize','识别'),'mnist'));
+  select.add(new Option('HOG · 979 B','hog979'));
   select.add(new Option('FTLC','ftlc'));
   select.add(new Option('EMNIST','emnist'));
   select.add(new Option(tr('Generate','生成'),'ink396'));
@@ -393,6 +394,8 @@ function choose(id,scroll=false,restore=null){
     if(active==='codetrack')for(const k of ['condition','trial'])url.searchParams.delete(k);
     if(active==='g1flip')for(const k of ['ground','turns','hold'])url.searchParams.delete(k);
     if(active==='pen')for(const p of ['grip','seed','phase','jointDrag'])url.searchParams.delete(p);
+    if(active==='skydio')url.searchParams.delete('height');
+    if(active==='promptpo')for(const p of ['control','round','seed','trig'])url.searchParams.delete(p);
     if(active==='cbwbt')for(const p of ['clip','condition','budget','level','seed'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='loopback')for(const k of ['bench','controller','stress','seed'])url.searchParams.delete(k);
@@ -402,6 +405,7 @@ function choose(id,scroll=false,restore=null){
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
     url.searchParams.delete('frame');
     if(active==='emnist')for(const key of ['letterIndex','letterAxes'])url.searchParams.delete(key);
+    if(active==='hog979')url.searchParams.delete('hogIndex');
     if(active==='ftlc')for(const key of ['ftlc','ftIndex','ftTurn','ftPivot'])url.searchParams.delete(key);
     if(active==='mnist')for(const key of ['model','kernel','sample'])url.searchParams.delete(key);
     if(active==='ink396')for(const p of ['digit','draw','ink'])url.searchParams.delete(p);
@@ -433,7 +437,7 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='sharpa-lift'?'agendex':id==='walk977'||id==='o1'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='boneseed'||id==='g1nav'?'g1walk':['ink396','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='sharpa-lift'?'agendex':id==='walk977'||id==='o1'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='boneseed'||id==='g1nav'?'g1walk':['ink396','hog979','ftlc','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||id==='skydio'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   const classicGolf=id==='classic'&&new URL(location.href).searchParams.get('policy')==='golf';
   const gauges=id==='classic'&&new URL(location.href).searchParams.get('policy')==='gauges';
   const switchClassic=(env,policy,start)=>{
@@ -450,7 +454,7 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&!custom)panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(gauges||classicGolf||['baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','ruhl','word-switch','g1-snowboard','boneseed','g1nav'].includes(id)){
+  if(gauges||classicGolf||['skydio','promptpo','baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','ruhl','word-switch','g1-snowboard','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -489,8 +493,27 @@ function choose(id,scroll=false,restore=null){
         active='';
         choose(id,false,{expanded,focus:true});
       };
-      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,digitPicker,languagePicker,switchFluid,switchPush,switchClassic});
+      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,digitPicker,languagePicker,switchFluid,switchPush,switchClassic,
+        pool:id==='skydio'?sceneMenu(id,new URLSearchParams(location.search),tr,svg):null,restore});
       if(!signal.aborted){
+        if(id==='skydio'){
+          const picker=panel.querySelector('.pool-scene select');
+          if(restore?.expanded)panel.querySelector('.enlarge').click();
+          if(restore?.focus)picker.focus({preventScroll:true});
+          picker.onchange=()=>{
+            const control=picker.value;
+            const next=control==='x2'?'cbwbt':['drone','kori-quad'].includes(control)?'kori-locomotion':
+              ['backflip','ant'].includes(control)?control:'envpool';
+            const url=new URL(location.href);url.hash=next;
+            for(const k of ['height','policy','seed','line','control','view','calls'])url.searchParams.delete(k);
+            if(!['ant','backflip','double','x2'].includes(control))url.searchParams.set('control',control);
+            history.replaceState(null,'',url);
+            const expanded=panel.querySelector('.bench').classList.contains('expanded');
+            active='';choose(next,false,{playing:true,mode:'trace',selected:-1,
+              speed:control==='reach'?'0.25':'1',focus:'.pool-scene select'});
+            if(expanded)panel.querySelector('.enlarge')?.click();
+          };
+        }
         if(id==='g1-snowboard'||id==='boneseed'||id==='g1nav'){
           const family=g1Family(id,new URL(location.href).searchParams,tr);
           panel.querySelector('.snow-title, .bone-title, .nav-title').outerHTML=family.head;
@@ -1232,6 +1255,21 @@ function choose(id,scroll=false,restore=null){
     };
     const policy=q('.pool-policy select');
     function changePool(control,method){
+      if(control==='skydio'){
+        const url=new URL(location.href);url.hash=control;
+        for(const k of ['seed','episode','policy','line','control','clip','condition','budget','level','view','calls'])url.searchParams.delete(k);
+        history.replaceState(null,'',url);
+        const expanded=bench.classList.contains('expanded');
+        active='';choose(control,false,{expanded,focus:true});return;
+      }
+      if(method==='pp1'||method==='pp5'){
+        const url=new URL(location.href);
+        url.hash='promptpo';
+        for(const k of ['line','policy','episode'])url.searchParams.delete(k);
+        for(const [k,v] of Object.entries({control,round:method.slice(-1),seed:0}))url.searchParams.set(k,v);
+        history.replaceState(null,'',url);
+        active='';choose('promptpo',false);return;
+      }
       const motion=control==='drone'||control==='kori-quad'||control==='swim'&&['steer','blind','pulse'].includes(method);
       const url=new URL(location.href),next=control==='x2'?'cbwbt':motion?'kori-locomotion':control==='backflip'?'backflip':['ant','gait'].includes(control)?'ant':'envpool';
       url.hash=next;

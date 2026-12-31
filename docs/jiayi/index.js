@@ -360,6 +360,9 @@ function discussion(){
       ['codetrack','CodeTrack · Unitree G1',['X','Standing policy'],true,
        t('The G1 keeps both feet planted during an 18.6-second dance. The authors report two hardware completions and explain that a separate trained policy handles standing before and after the dance.',
          'G1 双脚留在原地，跟踪 18.6 秒的舞蹈动作。作者报告真机完成两次，并补充说明舞蹈前后的站立由另一套训练好的策略负责。')],
+      ['elf3','BXI · ELF3',['X','Hardware trials'],true,
+       t('A person steadies the robot in the early walking footage. The team reports 27 passes in 48 held-out flat-ground simulations. The current controller has no published series of unaided hardware trials.',
+         '早期录像里有人扶着机器人。团队报告的 27/48 是单独一组平地仿真成绩，当前策略尚无公开的连续自主真机试验记录。')],
       ['so101','SO-101 · XuyangZz',normal,false,
        t('The arm checks two cameras and joint readings while placing objects. The author reports that the arm completed all 30 round trips between two slots. No public controller has been verified.',
          '机械臂搬运物体时检查两路画面和关节读数。作者报告双槽移杆 30 次往返全部完成。可看真机录像，尚未找到控制程序的公开链接。')],
@@ -375,6 +378,12 @@ function discussion(){
       ['deng',t('Five tabletop tasks','五项桌面任务'),['Task video','Challenge'],false,
        t('Weng suggested solving the tasks in the demonstration with code. Jiaxin Deng used a separate simulation. The interactive version by YasinOlin uses another setup.',
          '翁家翌提出用程序解决视频中的任务。Jiaxin Deng 另建仿真环境，本站可运行的 YasinOlin 版本也有独立设置。')],
+      ['jepa4993',t('Five tasks from RGB · Ben Liu','纯 RGB 五任务 · Ben Liu'),['X','Challenge criteria'],false,
+       t('In a reply to Weng, Liu reports 7,000 successes in 7,000 simulated trials. The 4,993 bytes include a compressed program and runner. The source before compression takes 9,658 bytes.',
+         'Ben Liu 在翁家翌的帖子下报告了 7,000 次仿真全部成功。4,993 字节是附带运行器的压缩包大小，压缩前的程序占 9,658 字节。')],
+      ['skydio',t('Four flips · Skydio X2','四次前翻 · Skydio X2'),['X','Inspiration'],true,
+       t('Randy Chen credits the pen spinner. A timer starts a flip, and pose and velocity feedback bring the quadrotor back to a hover. Try three launch heights in simulation.',
+         'Randy Chen 从转笔程序得到启发。定时器启动前翻，姿态和速度反馈让无人机重新悬停。可在仿真里切换三种起飞高度。')],
       ['flow',t('Flow control · Garnier et al.','流体控制 · Garnier 等'),normal,true,
        t('Try four tasks from the paper. Change the mixing interval, time five jets to smooth a film, check the moving tank’s height limit or drive a vibrating cylinder.',
          '论文的十三项流体任务中有四项可运行。改变染料箱换向间隔，调整五个喷口的响应时机，检查水箱何时越界，或观察受激振动的圆柱。')]
@@ -444,7 +453,11 @@ function discussion(){
             link(t('Weng on simulation','翁家翌谈仿真'),urls['Weng’s reply']),
             ...pair('Hardware question','On hardware safeguards',t('Hardware safeguards','真机保护提问'),t('Weng’s reply','翁家翌回复'))]:
           id==='r1'?pair(...keys,t('Lei’s reply','Lei 的回复'),t('Hardware trials','真机试验')):
-          id==='codetrack'?pair(...keys,original,t('Standing policy','站立策略')):
+          id==='codetrack'?[...pair(...keys,original,t('Standing policy','站立策略')),
+            link(t('Hardware setup','真机设置'),urls['Hardware trials'])]:
+          id==='elf3'?pair(...keys,original,t('Hardware footage','真机录像')):
+          id==='skydio'?pair(...keys,original,t('Weng’s pen spinner','翁家翌的转笔程序')):
+          id==='jepa4993'?pair(...keys,t('Liu’s reply','Liu 的回复'),t('Weng’s criteria','翁家翌的评测条件')):
           id==='penscript'?pair(...keys,original,t('Weng’s reply','翁家翌回复')):
           id==='go'?pair(...keys,t('Weng on direct play','翁家翌谈模型对弈'),t('Independent analysis','独立分析')):
           ['lambda-star','wukong-hl','penlogic'].includes(id)?pair(...keys,t('Author’s reply','作者回复'),t('Code','代码')):

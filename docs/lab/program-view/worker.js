@@ -18,13 +18,14 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='word-switch'?await import('../word-switch/engine.js'):
       id==='sketch-4kb'?await import('../sketch-4kb/engine.js'):
       id==='penlogic'?await import('../penlogic/engine.js'):
+      id==='promptpo'?await import('../promptpo/engine.js?v=pp1'):
       id==='exoplanet'?await import('../exoplanet/engine.js?v=exo1'):
       id==='evolved-nir'?await import('../evolved-nir/engine.js'):
       id==='algodig'?await import('../algodig/engine.js'):
       id==='wake-score'?await import('../wake-score/engine.js'):
       id==='lambda-star'?await import('../lambda-star/engine.js'):
       id==='nlp-rules'?await import('../nlp-rules/engine.js'):await import('../table-grid/engine.js');
-    driver=await module.init(ctrl.signal);
+    driver=id==='promptpo'?await module.init(ctrl.signal,payload):await module.init(ctrl.signal);
     postMessage({type:'ready',info:driver.info});
     return;
   }

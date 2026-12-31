@@ -40,7 +40,7 @@ def discussion_links(records):
     items = {}
     for entry in records:
         links = entry.get('links', {})
-        if entry['id'] not in {'lambda-star', 'wukong-hl', 'codetrack', 'penlogic'} and not any(
+        if entry['id'] not in {'lambda-star', 'wukong-hl', 'codetrack', 'elf3', 'penlogic'} and not any(
                 url.startswith('https://x.com/Trinkle23897/status/') for url in links.values()):
             continue
         items[entry['id']] = {k:v for k,v in links.items()
