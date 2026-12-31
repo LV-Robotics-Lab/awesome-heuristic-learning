@@ -1,0 +1,114 @@
+{
+  "browser": "159.0.8154.113",
+  "requests": [
+    "raw.githubusercontent.com",
+    "raw.githubusercontent.com"
+  ],
+  "versions": {
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "cv2": "4.11.0",
+    "skimage": "0.26.0"
+  },
+  "observed": [
+    {
+      "suite": "fresh",
+      "item": 5,
+      "visits": 990,
+      "cpp": 920,
+      "points": 88,
+      "candidates": 20,
+      "signed": [
+        7,
+        3,
+        0,
+        1,
+        1,
+        4,
+        2,
+        1,
+        -3,
+        0,
+        -1,
+        -1,
+        -1,
+        -3,
+        -2,
+        0
+      ],
+      "winners": [
+        3,
+        3,
+        3
+      ],
+      "gap": 2.4311974829918697,
+      "review": true
+    },
+    {
+      "suite": "official",
+      "item": 1,
+      "visits": 990,
+      "cpp": 920,
+      "points": 88,
+      "candidates": 20,
+      "signed": [
+        7,
+        3,
+        0,
+        1,
+        1,
+        4,
+        2,
+        1,
+        -3,
+        0,
+        -1,
+        -1,
+        -1,
+        -3,
+        -2,
+        0
+      ],
+      "winners": [
+        7,
+        7,
+        7
+      ],
+      "gap": 2.2037312780157734,
+      "review": true
+    },
+    {
+      "suite": "expanded",
+      "item": 1,
+      "visits": 990,
+      "cpp": 920,
+      "points": 88,
+      "candidates": 20,
+      "signed": [
+        7,
+        3,
+        0,
+        1,
+        1,
+        4,
+        2,
+        1,
+        -3,
+        0,
+        -1,
+        -1,
+        -1,
+        -3,
+        -2,
+        0
+      ],
+      "winners": [
+        0,
+        0,
+        0
+      ],
+      "gap": 6.618900838318048,
+      "review": true
+    }
+  ]
+}

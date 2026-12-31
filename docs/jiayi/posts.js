@@ -62,7 +62,9 @@ window.postLinks = {
     "Teacher vs program": "https://x.com/Trinkle23897/status/2137966330502639952",
     "Independent analysis": "https://alanchen.me/blog/models-that-write-go-programs/",
     "Analysis post": "https://x.com/AlanJiaqiChen/status/2136990316372844676",
-    "Search comparison": "https://x.com/edward40e/status/2138356357569085583"
+    "Search comparison": "https://x.com/edward40e/status/2138356357569085583",
+    "Follow-up": "https://x.com/edward40e/status/2138648540486455555",
+    "Game matches": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/go/edward.csv"
   },
   "vercel-racing": {
     "Discussion": "https://x.com/jz2letters/status/2137268193341390898",
@@ -300,5 +302,10 @@ window.postLinks = {
   "co-retarget": {
     "X": "https://x.com/chongximeng/status/2137793887901225202",
     "Weng’s post": "https://x.com/Trinkle23897/status/2137792253796175998"
+  },
+  "galaxy-four": {
+    "X": "https://x.com/GalaxyGao42/status/2138413115096363384",
+    "Author reply": "https://x.com/GalaxyGao42/status/2137883619234562231",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2137820380375261663"
   }
 };

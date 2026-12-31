@@ -78,6 +78,7 @@ window.labCases = {
   mnist:['Handwriting','手写识别','MNIST','78–154 B','mnist'],
   emnist:['EMNIST Letters','EMNIST 字母','Qsing0','650 B','emnist'],
   hog979:['HOG digits','方向梯度识别','Jiufeng Li','979 B','hog979'],
+  inkmatch:['InkMatch','InkMatch','ArtificialZeng','Omniglot','inkmatch'],
   ftlc:['FTLC digits','FTLC 数字识别','catethos','992 / 975 B','ftlc'],
   ink396:['Digit generation','手写数字生成','MNIST','396 B','ink396'],
   cifar100:['Image classification','图像分类','CIFAR-100','1,624,148 B','cifar100/book'],

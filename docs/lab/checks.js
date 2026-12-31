@@ -787,6 +787,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The author fit 2,880 weights with labeled examples. We checked inference. The largest score difference was below 1.8 × 10⁻¹³. Your drawings are separate.',
       '作者用带标签的数据拟合 2,880 个权重。这里核对推理，得分最大绝对差小于 1.8 × 10⁻¹³。现场手写样本单独运行，不计入测试集。'),
     'hog979/README.md','hog979/results.csv',t('Per-image predictions','逐张预测'));
+  if(id==='inkmatch')return row('InkMatch · Omniglot',
+    t('Pocket got 1,660 of 1,880 fresh queries right in Chrome. The default NumPy path matched every published Pocket choice on that set. Three review flags changed. The 8 bytes cover only 16 fitted coefficients.',
+      '在 1,880 道新图题中，Chrome 的 Pocket 答对 1,660 题。默认 NumPy 的首选逐题与原表相同，复核标记有 3 处变化。8 字节只计 16 个拟合系数。'),
+    t('Over all 5,480 queries, default Chrome changed 10 of 16,440 choices and 8 Pocket flags. With the optional 832 B Arm64 power table, all choices and flags agreed with native Python and the archive. Some costs still differed. Drawings made here have no answer key.',
+      '三套共 5,480 题。默认 Chrome 有 10 个首选和 8 个 Pocket 复核标记与原表不同。另用 832 字节 Arm64 幂表对照时，16,440 个首选和全部复核标记均与原生及原表一致，部分代价仍有差别。现场手写没有标准答案。'),
+    'inkmatch/README.md','inkmatch/results.json',t('Numerical comparisons','数值对照'));
   if(id==='ftlc')return row(t('catethos · two C classifiers','catethos · 两个 C 分类器'),
     t('On 10,000 MNIST test images, native C, the original browser modules and the author’s predictions agreed image by image. The single view got 9,912 right. The four-view version got 9,641.',
       'MNIST 公开测试集 10,000 张，原生 C、原版浏览器模块与作者预测逐图一致。单视角答对 9,912 张，四视角答对 9,641 张。'),

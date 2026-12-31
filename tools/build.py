@@ -44,7 +44,7 @@ def discussion_links(records):
                 url.startswith('https://x.com/Trinkle23897/status/') for url in links.values()):
             continue
         items[entry['id']] = {k:v for k,v in links.items()
-                              if v.startswith('https://x.com/') or k in ('Code','Hardware trials','Independent analysis')}
+                              if v.startswith('https://x.com/') or k in ('Code','Hardware trials','Independent analysis','Game matches')}
     (DOCS/'jiayi/posts.js').write_text(
         '// Generated from the catalogue by tools/build.py\nwindow.postLinks = ' +
         json.dumps(items, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')

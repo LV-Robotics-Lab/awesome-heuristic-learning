@@ -5,6 +5,7 @@ const ctrl=new AbortController();
 async function handle({type,id,seq,payload,count,untilCycle}){
   if(type==='boot'){
     const module=id==='swiftvo'?await import('../swiftvo/engine.js'):
+      id==='inkmatch'?await import('../inkmatch/engine.js?v=inkmatch1'):
       id==='emnist'?await import('../emnist/engine.js'):
       id==='ftlc'?await import('../ftlc/engine.js'):
       id==='go2'?await import('../go2/engine.js'):

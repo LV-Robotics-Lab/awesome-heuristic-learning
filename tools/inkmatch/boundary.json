@@ -1,0 +1,850 @@
+{
+  "browser": "159.0.8154.113",
+  "metrics": [
+    "Pocket",
+    "Full",
+    "Lite"
+  ],
+  "splits": {
+    "fresh": {
+      "sampling": {
+        "images": 3760,
+        "changed_skeleton": 0,
+        "changed_scale": 182,
+        "changed_indices": 182,
+        "changed_index_set": 163,
+        "changed_positions": 182,
+        "restored_positions_with_native_scale": 182,
+        "max_scale_delta": 0.00000762939453125
+      },
+      "diagnostic": [
+        {
+          "episode": 1,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 0.00002561509609222412,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000005082080239304787,
+              0.0000473408092944716,
+              2.60770320892334e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              6.848109102008948e-8,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 13,
+          "gallery_delta": 4.172325134277344e-7,
+          "query_delta": 4.172325134277344e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000006638075173981406,
+              0.000002053019108494425,
+              1.862645149230957e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.7266591090248085e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 27,
+          "gallery_delta": 3.2782554626464844e-7,
+          "query_delta": 3.5762786865234375e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000004843661663755938,
+              0.000001423269440969932,
+              5.587935447692871e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.0777887737845049e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 28,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 2.980232238769531e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.0000047307265447216196,
+              0.0000014639103564917377,
+              9.313225746154785e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              2.5004794235172767e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 33,
+          "gallery_delta": 2.980232238769531e-7,
+          "query_delta": 0.000034011900424957275,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.0002231597900390625,
+              0.000029005219807309857,
+              5.587935447692871e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.586918667584314e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 52,
+          "gallery_delta": 4.172325134277344e-7,
+          "query_delta": 0.000014424324035644531,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.0000050067901611328125,
+              0.000019812452257905733,
+              1.30385160446167e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.7281149844450283e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 61,
+          "gallery_delta": 4.172325134277344e-7,
+          "query_delta": 4.954636096954346e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.00006129867152182555,
+              0.000012969786560734775,
+              2.551823854446411e-7
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              8.716427757349265e-8,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 73,
+          "gallery_delta": 2.980232238769531e-7,
+          "query_delta": 2.980232238769531e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.00000476837158203125,
+              0.0000014678145943136656,
+              5.587935447692871e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.1600523830423981e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        }
+      ]
+    },
+    "official": {
+      "sampling": {
+        "images": 800,
+        "changed_skeleton": 0,
+        "changed_scale": 36,
+        "changed_indices": 36,
+        "changed_index_set": 35,
+        "changed_positions": 36,
+        "restored_positions_with_native_scale": 36,
+        "max_scale_delta": 0.00000762939453125
+      },
+      "diagnostic": [
+        {
+          "episode": 1,
+          "gallery_delta": 2.980232238769531e-7,
+          "query_delta": 4.172325134277344e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000004881306701065569,
+              0.0000012957128658896977,
+              7.450580596923828e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.5738348224658694e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 15,
+          "gallery_delta": 0.000006705522537231445,
+          "query_delta": 5.364418029785156e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000006788655333878069,
+              0.0000019586549102612594,
+              1.862645149230957e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.2439484819992686e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 19,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 3.5762786865234375e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.00000476837158203125,
+              0.000001264452980542785,
+              7.450580596923828e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.7266590823794559e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        }
+      ]
+    },
+    "expanded": {
+      "sampling": {
+        "images": 6400,
+        "changed_skeleton": 0,
+        "changed_scale": 306,
+        "changed_indices": 306,
+        "changed_index_set": 274,
+        "changed_positions": 306,
+        "restored_positions_with_native_scale": 306,
+        "max_scale_delta": 0.00000762939453125
+      },
+      "diagnostic": [
+        {
+          "episode": 1,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 4.76837158203125e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000005031886853856804,
+              0.000002028917154062171,
+              2.2351741790771484e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.5202023195826087e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 3,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 4.76837158203125e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000004278986079242486,
+              0.0000024616841036717574,
+              1.4901161193847656e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              1.4210854715202004e-14,
+              1.604899928508985e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 22,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 4.172325134277344e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000004918951738375199,
+              0.0000014554470109118256,
+              9.313225746154785e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.5045303847216474e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 28,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 4.172325134277344e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.00000476837158203125,
+              0.000001719308644565487,
+              1.862645149230957e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              1.24363511488923e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 36,
+          "gallery_delta": 4.76837158203125e-7,
+          "query_delta": 0.000015012919902801514,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000004918951734822485,
+              0.00006235958252220897,
+              1.4901161193847656e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              9.127226618943496e-8,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 62,
+          "gallery_delta": 4.172325134277344e-7,
+          "query_delta": 4.172325134277344e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.0000048436616602032245,
+              0.0000017079637251171675,
+              5.587935447692871e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              0.000001430511474609375,
+              1.7324872914059597e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 85,
+          "gallery_delta": 2.980232238769531e-7,
+          "query_delta": 0.0000372081995010376,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000004806016622893594,
+              0.00013757913729239846,
+              7.450580596923828e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              4.2848171988296713e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 100,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 4.172325134277344e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.0000051573703174767616,
+              0.0000024096999480249792,
+              1.4901161193847656e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              0.000003337860107421875,
+              2.9560056002964075e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 106,
+          "gallery_delta": 4.76837158203125e-7,
+          "query_delta": 4.76837158203125e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000005082080239304787,
+              0.0000015630158944901495,
+              1.862645149230957e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              3.552713678800501e-15,
+              8.054544409219488e-8,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 122,
+          "gallery_delta": 2.980232238769531e-7,
+          "query_delta": 3.5762786865234375e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000005069531894719148,
+              0.0000014859492827312692,
+              5.587935447692871e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              2.12262905918692e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 124,
+          "gallery_delta": 0.00006537139415740967,
+          "query_delta": 2.980232238769531e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.00000499424181299446,
+              0.000004198257877341405,
+              5.587935447692871e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              2.4927242314731757e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 127,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 3.5762786865234375e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000004843661656650511,
+              0.0000014636517979838004,
+              5.587935447692871e-9
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              1.4210854715202004e-14,
+              2.4788231023364915e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 143,
+          "gallery_delta": 3.5762786865234375e-7,
+          "query_delta": 4.172325134277344e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000004918951738375199,
+              0.0000015073526906661527,
+              1.4901161193847656e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              7.105427357601002e-15,
+              7.776923105495825e-8,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        },
+        {
+          "episode": 147,
+          "gallery_delta": 2.980232238769531e-7,
+          "query_delta": 4.172325134277344e-7,
+          "from_native_sites": {
+            "max_score_delta": [
+              0.000004918951738375199,
+              0.0000023187972226779152,
+              1.1175870895385742e-8
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          },
+          "from_native_channels": {
+            "max_score_delta": [
+              0.0000016689300537109375,
+              1.478002769061959e-7,
+              0
+            ],
+            "top_changes": [
+              [],
+              [],
+              []
+            ],
+            "review_changes": []
+          }
+        }
+      ]
+    }
+  },
+  "changedPowers": [
+    {
+      "span": 7,
+      "exponent": 0.45,
+      "native": 2.4004578590393066,
+      "chrome": 2.4004580974578857,
+      "doubleRounded": 2.4004580974578857
+    },
+    {
+      "span": 57,
+      "exponent": 0.55,
+      "native": 9.241259574890137,
+      "chrome": 9.241260528564453,
+      "doubleRounded": 9.241259574890137
+    },
+    {
+      "span": 86,
+      "exponent": 0.45,
+      "native": 7.422057151794434,
+      "chrome": 7.422056674957275,
+      "doubleRounded": 7.422056674957275
+    }
+  ]
+}

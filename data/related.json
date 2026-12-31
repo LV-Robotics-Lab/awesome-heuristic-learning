@@ -1254,6 +1254,37 @@
     }
   },
   {
+    "id": "galaxy-four",
+    "category": "control",
+    "name": [
+      "Industrial assembly in simulation",
+      "工业装配仿真"
+    ],
+    "author": "Galaxy Gao",
+    "year": 2026,
+    "summary": [
+      "Four clips show a robot aligning a bolt, inserting a charger, feeding a flexible cable and turning an M16 fastener under disturbances.",
+      "四段仿真展示扰动下的螺栓装配、充电器插接、柔缆插入和 M16 旋合。"
+    ],
+    "links": {
+      "X": "https://x.com/GalaxyGao42/status/2138413115096363384",
+      "Author reply": "https://x.com/GalaxyGao42/status/2137883619234562231",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2137820380375261663"
+    },
+    "detail": [
+      "Gao reports 98.44% for cable insertion and 20.31% for ACT. The video labels the M16 scene as a reenactment. For the bolt and charger, the two costs use different units, per thousand successes and per thousand attempts.",
+      "视频标注柔缆插入通过率为 98.44%，ACT 为 20.31%。M16 片段标为重演。螺栓与充电器的两组成本分别按每千次成功和每千次尝试计算，不能直接相除。"
+    ],
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/GalaxyGao42/status/2138413115096363384",
+      "why": [
+        "The video gives group rates. The policy, trial counts and individual starts are unavailable for independent comparison.",
+        "视频标出分组通过率。缺少策略、试验次数和逐局开局，暂时无法独立对照。"
+      ]
+    }
+  },
+  {
     "id": "ifelse",
     "category": "recognition",
     "name": [

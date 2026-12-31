@@ -142,7 +142,7 @@ try{
       id:r.dataset.project,sources:[...r.querySelectorAll('.thread-posts a')].map(a=>a.href),
       notes:r.querySelector('a').href,run:r.querySelector('.go-link')?.href
     })));
-    assert.equal(items.length,33);
+    assert.equal(items.length,34);
     const hardware=items.find(r=>r.id==='locomotion-challenge');
     assert.ok(hardware&&!hardware.run);
     assert.deepEqual(hardware.sources,[
@@ -161,7 +161,7 @@ try{
       assert.ok(sources.length>=2);
       for(const href of sources)assert.ok(href.startsWith('https://x.com/')||
         (id==='pybot'&&href==='https://github.com/huggingface/pybot')||
-        (id==='go'&&href===linked.go['Independent analysis'])||
+        (id==='go'&&[linked.go['Independent analysis'],linked.go['Game matches'],new URL((lang==='zh'?'?lang=zh&':'?')+'player=63-selected&rival=pachi&game=1&move=147#go-check',base).href].includes(href))||
         (['r1','codetrack','elf3'].includes(id)&&href===linked[id]['Hardware trials'])||
         (['lambda-star','wukong-hl','penlogic'].includes(id)&&href===linked[id].Code)||
         (id==='deng'&&href===new URL((lang==='zh'?'?lang=zh':'')+'#fivedemos',base).href)||
@@ -183,7 +183,7 @@ try{
       if(expected)assert.equal(run,new URL(prefix+(lang==='zh'?'&':'?')+expected,base).href);
       else if(run)assert.equal(run,new URL(prefix+'#'+(id==='go'?'go63':id),base).href);
     }
-    assert.equal(quotes,34);
+    assert.equal(quotes,35);
     const checkbox=page.locator('.thread-toggle input');
     for(const width of [1440,820,375,320]){
       await page.setViewportSize({width,height:820});

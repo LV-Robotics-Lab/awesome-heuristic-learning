@@ -1,0 +1,58 @@
+{
+  "browser": "159.0.8154.113",
+  "errors": [],
+  "local": [
+    {
+      "pow": "numpy",
+      "set": "fresh",
+      "episode": 1,
+      "item": 5,
+      "answer": 12,
+      "winners": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "pow": "numpy",
+      "set": "expanded",
+      "episode": 1,
+      "item": 1,
+      "answer": 1,
+      "winners": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "pow": "arm64",
+      "set": "official",
+      "episode": 1,
+      "item": 1,
+      "answer": 8,
+      "winners": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "pow": "arm64",
+      "set": "official",
+      "episode": 1,
+      "item": 2,
+      "answer": 9,
+      "winners": [
+        9,
+        9,
+        9
+      ]
+    }
+  ],
+  "rejected": 4,
+  "retries": 2,
+  "unexpectedRequests": 0,
+  "blockedImageRequests": 8
+}

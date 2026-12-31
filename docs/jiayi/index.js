@@ -369,6 +369,9 @@ function discussion(){
       ['pen',t('Pen spinning · Unitree Dex5-S','转笔 · Unitree Dex5-S'),['Task video','X'],true,
        t('Unitree posted the task. Weng’s 365-byte solution reads the pen once at release, then cycles through eight hand poses.',
          '宇树发布任务。翁家翌的 365 字节程序只在松笔时读一次笔的状态，选定起点后循环执行八个手势。')],
+      ['galaxy-four',t('Industrial assembly · Galaxy Gao','工业装配 · Galaxy Gao'),['Author reply','Weng’s post'],false,
+       t('Gao shows four assembly tasks in simulation. The M16 clip is marked as a reenactment. For the bolt and charger, one cost counts successes and the other counts attempts.',
+         '四项工业装配均在仿真中演示，M16 片段标为重演。螺栓与充电器的两组成本分别按成功数和尝试数计算。')],
       ['rulf',t('Recovering a missed catch · Rulf','Rulf · 失手后怎么救回来'),['Author reply','Weng’s post'],true,
        t('Rulf kept 1,017 successful pairs and rescued three misses in the sixth round. For a pair to pass, the same release must work with both pen diameters. Try the recovery on seed 4024983466.',
          'Rulf 第六轮保住原来的 1,017 对成功，另救回 3 对。一次开局换两种笔径都过关才算成功。可用种子 4024983466 查看救场过程。')],
@@ -439,8 +442,8 @@ function discussion(){
        t('JZ links to a racing experiment. Eight models write Rust drivers, run test races and use telemetry to improve when to brake or overtake. You can race the resulting drivers on Vercel’s site.',
          'JZ 提到一项赛车实验。八个模型各自编写 Rust 驾驶程序，试跑后用遥测记录改进刹车和超车时机。在 Vercel 的网站上可以和这些程序同场比赛。')],
       ['go',t('Go · who plays the moves?','围棋 · 谁在落子？'),['Teacher vs program','Independent analysis'],true,
-       t('Weng compares the language model playing directly with a program it wrote. Alan Chen examines what the Go experiment measures. Check the opponent and the search budget before comparing results.',
-         '翁家翌比较了语言模型直接下棋和它写出的程序下棋。Alan Chen 另文分析了这项实验。比较胜率时需核对对手版本和搜索预算。')],
+       t('Who gets to search? Edward reports 31 wins in 32 games for standalone Pachi search. His code player’s 22 wins are from games 1–32 of Weng’s archive. The full record is 384/512. Our rematch won 20/32 on those starts and 358/512 overall.',
+         '谁可以搜索？Edward 单用 Pachi 搜索赢了 31/32 局。他列出的代码加搜索组 22 胜来自翁家翌原档案第 1 至 32 局，完整档案为 384/512。本站同组开局重赛 20/32，全场 358/512。')],
       ['penlogic','PenLogic · BIG-Bench Hard',['X','Code'],true,
        t('Can a program still track an object when two people change names? Run the original solver and its revision on the same swaps. The frozen program answered 698 of 1,080 questions correctly, counting abstentions as misses.',
          '只换掉两个人的名字，程序还能跟住物体吗？在同一组交换操作上运行原版和修订版。把弃答计为错误后，冻结版在 1,080 道题里答对了 698 道。')],
@@ -491,7 +494,10 @@ function discussion(){
           ['lambda-star','wukong-hl','penlogic'].includes(id)?pair(...keys,t('Author’s reply','作者回复'),t('Code','代码')):
           pair(...keys,original,reply);
         if(id==='render')refs.push(link(t('Matching noise levels','相同噪声水平'),urls['Noise comparison']));
-        if(id==='go')refs.push(link(t('Chen’s post','Chen 的原帖'),urls['Analysis post']));
+        if(id==='go')refs.push(link(t('Chen’s post','Chen 的原帖'),urls['Analysis post']),
+          link(t('Edward’s comparison','Edward 的搜索对照'),urls['Follow-up']),
+          link(t('32 game matches','32 局对照表'),urls['Game matches']),
+          run(t('Recompute move 147','现算第 147 手'),'go-check','player=63-selected&rival=pachi&game=1&move=147'));
         if(id==='pybot')refs.push(link(t('Second reply','回复二'),urls['Weng’s reply']));
         if(id==='life')refs.push(...pair('Yibo Wen','Weng on Wen','Yibo Wen',t('Weng on Wen','翁家翌引用 Wen')));
         if(id==='deng')refs.push(link(t('Unseen starts','未见开局'),urls['Holdout advice']),
@@ -505,6 +511,7 @@ function discussion(){
           link(t('A thicker pen','更粗的笔'),urls['Pen diameter']));
         if(id==='mnist')refs.push(link(t('Rules','规则'),urls.Rules));
         if(id==='hlimage')refs.push(link(t('Phase 2','第二阶段'),urls['Phase 2']));
+        if(id==='galaxy-four')refs.push(link(t('Video','视频'),urls.X));
         if(id==='rulf')refs.push(link(t('Development notes','开发过程'),urls.Development));
         const label=(id==='lambda-star'?t('Check','核对'):t('Run','运行'))+' ↗';
         const target=!live?'':

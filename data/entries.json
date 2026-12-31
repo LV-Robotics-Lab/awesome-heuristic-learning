@@ -360,6 +360,47 @@
     "size": "920 B"
   },
   {
+    "id": "sharpa-general",
+    "category": "control",
+    "name": [
+      "One Sharpa grip for ten objects",
+      "十种物体共用一套 Sharpa 抓取程序"
+    ],
+    "author": "HaoFangHowFun",
+    "year": 2026,
+    "summary": [
+      "A floating hand measures the narrow side of each shape. As its fingers meet resistance, their measured angles limit how much tighter they close.",
+      "悬浮的右手先量出物体较窄的一面。合拢时，程序根据实测关节角限制指尖继续收紧的幅度。"
+    ],
+    "detail": [
+      "The same 17 parameters cleared all 250 development cases, including 80 with both a shift and a rotation, according to the author. The target is a supported 20 cm lift. The test ends at the first qualifying step.",
+      "作者报告同一组 17 个参数通过 250 个开发条件，其中平移和旋转同时变化的 80 例全过。物体离桌、手提供向上支撑且质心升高 20 厘米，当步即停止。"
+    ],
+    "links": {
+      "Code": "https://github.com/HaoFangHowFun/heuristic_learning_for_general_grasp/blob/7d0b0d4163f0b98161fc0fea9e5dd1fd96f1b406/freeze/nominal/policy.py",
+      "Project": "https://github.com/HaoFangHowFun/heuristic_learning_for_general_grasp/tree/7d0b0d4163f0b98161fc0fea9e5dd1fd96f1b406",
+      "Task": "https://github.com/HaoFangHowFun/heuristic_learning_for_general_grasp/blob/7d0b0d4163f0b98161fc0fea9e5dd1fd96f1b406/TASK.md",
+      "Prompt": "https://github.com/HaoFangHowFun/heuristic_learning_for_general_grasp/blob/7d0b0d4163f0b98161fc0fea9e5dd1fd96f1b406/prompt.txt",
+      "History": "https://github.com/HaoFangHowFun/heuristic_learning_for_general_grasp/blob/7d0b0d4163f0b98161fc0fea9e5dd1fd96f1b406/research_log.md",
+      "Report": "https://github.com/HaoFangHowFun/heuristic_learning_for_general_grasp/blob/7d0b0d4163f0b98161fc0fea9e5dd1fd96f1b406/REPORT.md",
+      "Results": "https://github.com/HaoFangHowFun/heuristic_learning_for_general_grasp/blob/7d0b0d4163f0b98161fc0fea9e5dd1fd96f1b406/experiments/summary.json",
+      "Test set": "https://github.com/HaoFangHowFun/heuristic_learning_for_general_grasp/blob/7d0b0d4163f0b98161fc0fea9e5dd1fd96f1b406/development.csv"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/HaoFangHowFun/heuristic_learning_for_general_grasp/blob/7d0b0d4163f0b98161fc0fea9e5dd1fd96f1b406/research_log.md",
+      "why": [
+        "The task prompt asks for independent search. The log records 4,590 episodes and explains how failed lifts changed the approach height, travel and finger feedback.",
+        "任务提示要求自主搜索。逐轮日志记录了 4,590 局实验，说明抓取失败如何促成进入高度、上提行程和手指反馈的修改。"
+      ]
+    },
+    "note": [
+      "The controller reads the object mesh and simulator state. The release includes the development poses and grouped counts. Scores on unseen objects remain open.",
+      "程序读取物体网格和仿真状态。公开材料含开发姿态与分组统计，未公布陌生物体成绩。"
+    ],
+    "size": "2,826 B"
+  },
+  {
     "id": "myo-reach",
     "category": "control",
     "name": [
@@ -1509,7 +1550,8 @@
       "Pocket": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/pocket.py",
       "Original 400": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/evidence/pocket/official.csv",
       "Fresh 1,880": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/evidence/pocket/fresh.csv",
-      "Fashion-MNIST": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/fashion/README.md"
+      "Fashion-MNIST": "https://github.com/ArtificialZeng/InkMatch/blob/48df330dd15231bd13db6aa68def0452f4336627/fashion/README.md",
+      "Browser comparison": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/inkmatch"
     },
     "detail": [
       "Pocket stores 16 four-bit coefficients in eight bytes. Its code and gallery are extra. It reached 97.25% on the 400 queries revisited during development and 88.30% on 1,880 fresh ones. Full scored 88.99% on the fresh draws. The separate clothing study uses a reflection-invariant kernel.",
@@ -1521,6 +1563,38 @@
       "why": [
         "The project compares geometric matching rules and selects the compact coefficients on background characters. Its fresh split tests that choice on new drawings.",
         "作者比较几何匹配规则，用背景字符筛选压缩系数，再以新笔迹检验选择。"
+      ]
+    }
+  },
+  {
+    "id": "slice-and-dice-hl",
+    "category": "recognition",
+    "name": [
+      "Slice and Dice",
+      "从多视角重建水果切分"
+    ],
+    "author": "Wooa Team",
+    "year": 2026,
+    "summary": [
+      "Five synchronized cameras watch fruit being cut. The solver chooses which piece split and estimates the two new shapes as the knife and fingers hide the cut.",
+      "五台相机同步观察切水果。即使刀和手指挡住切口，程序也要判断哪块水果被切开，并估计两块新形状。"
+    ],
+    "detail": [
+      "One release supplies 1,476 time points. Three starting objects undergo 12 splits and end as 15 pieces. Input masks and hand poses are already estimated. The release requires a 1.81 GB archive and an offline CPU pipeline.",
+      "公开样例有 1,476 个采样时刻。三件物体经 12 次切分变成 15 块。输入已含估计好的掩码和手部姿态。离线流程另需约 1.81 GB 的输入压缩包。"
+    ],
+    "links": {
+      "Code": "https://github.com/WooaTeam/SliceAndDice-HL/tree/6e1ef737dbd9d6fa13e704e769631aab8fb4f091",
+      "Method": "https://github.com/WooaTeam/SliceAndDice-HL/blob/6e1ef737dbd9d6fa13e704e769631aab8fb4f091/README.md",
+      "Verification": "https://github.com/WooaTeam/SliceAndDice-HL/blob/6e1ef737dbd9d6fa13e704e769631aab8fb4f091/verify.py",
+      "Release": "https://github.com/WooaTeam/SliceAndDice-HL/releases/tag/v1.0.0"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/WooaTeam/SliceAndDice-HL/blob/6e1ef737dbd9d6fa13e704e769631aab8fb4f091/README.md",
+      "why": [
+        "The authors describe the reconstruction stage as Heuristic Learning. Their release starts after learned upstream components have produced observations.",
+        "作者将重建阶段称为启发式学习。可复现的流程从上游模型已生成的观测开始。"
       ]
     }
   },
@@ -1623,6 +1697,38 @@
       "why": [
         "The experiment varies access to training feedback while holding the number of revisions fixed.",
         "在允许相同改写次数的情况下，实验单独改变开发时能看到的反馈。"
+      ]
+    }
+  },
+  {
+    "id": "patch-or-train",
+    "category": "control",
+    "name": [
+      "Patch or Train",
+      "改写控制程序还是微调网络"
+    ],
+    "author": "Thomasliu04",
+    "year": 2026,
+    "summary": [
+      "At gravity −14 a landing rule failed more often than PPO. How much did each recover after about 49,000 physics steps?",
+      "把重力改到 −14 后，着陆规则比 PPO 失败得更频繁。给双方约 4.9 万步适应时间，各自能挽回多少？"
+    ],
+    "detail": [
+      "On 200 held-out starts the reported rule score rose from 46% to 95%. PPO rose from 65.5% to 78% averaged over three training seeds. The code revisions form one development run.",
+      "作者在 200 个留出开局上测得，规则成功率从 46% 升至 95%，PPO 三个训练种子的均值从 65.5% 升至 78%。程序改写只进行了一轮独立开发。"
+    ],
+    "links": {
+      "Code": "https://github.com/Thomasliu04/patch-or-train/blob/93d2b83824527916ab1b6a7864134d8e02968210/exp1_gravity/hl/g14_v9.py",
+      "Project": "https://github.com/Thomasliu04/patch-or-train/tree/93d2b83824527916ab1b6a7864134d8e02968210",
+      "History": "https://github.com/Thomasliu04/patch-or-train/blob/93d2b83824527916ab1b6a7864134d8e02968210/exp1_gravity/hl/ledger_g14.jsonl",
+      "Results": "https://github.com/Thomasliu04/patch-or-train/blob/93d2b83824527916ab1b6a7864134d8e02968210/exp1_gravity/results/test.jsonl"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/Thomasliu04/patch-or-train/blob/93d2b83824527916ab1b6a7864134d8e02968210/README.md",
+      "why": [
+        "A coding agent inspected failures and revised the state controller. Its last change rolled back a gain that made lateral swings worse. The image experiments include separate trained networks.",
+        "编程智能体逐次检查失败并修改状态控制器。最后一次改写撤回导致横摆加剧的增益。另有图像实验使用训练过的网络。"
       ]
     }
   },
@@ -1736,6 +1842,44 @@
         "笔记本运行已拟合的连续时间模型，80 字节存了 40 个参数。预测传感器读数并评价误差属于系统辨识。公开实现未展示根据误差逐次改写代码的过程。"
       ]
     }
+  },
+  {
+    "id": "hedo",
+    "category": "dynamics",
+    "name": [
+      "HeDO cloth solver",
+      "HeDO 布料求解器"
+    ],
+    "author": "wangmiaowei",
+    "year": 2026,
+    "summary": [
+      "A small solver compares how forces change after each move. It uses the response to estimate how strongly the cloth resists the next move.",
+      "程序比较每次移动前后的受力变化，用它估计下一步拉动布料时的阻力。"
+    ],
+    "detail": [
+      "The Python example hangs a 24 × 24 spring grid from two corners. The interactive version adds contact forces and checks for crossings. The author reports faster convergence than NeDO in seven of eight separate scenes without self-contact.",
+      "Python 示例用两个角悬挂一张 24 × 24 的弹簧网。交互版另加接触力和穿层检测。作者另测 8 个没有自接触的场景，报告其中 7 个比 NeDO 收敛更快。"
+    ],
+    "links": {
+      "Code": "https://github.com/wangmiaowei/cloth-simulator/blob/cb88cce524efeb30e4745c81e8b0b16449cbf0de/rule.py",
+      "Method": "https://github.com/wangmiaowei/cloth-simulator/blob/cb88cce524efeb30e4745c81e8b0b16449cbf0de/README.md",
+      "Run": "https://github.com/wangmiaowei/cloth-simulator/blob/cb88cce524efeb30e4745c81e8b0b16449cbf0de/example.py",
+      "Web source": "https://github.com/wangmiaowei/cloth-simulator/blob/cb88cce524efeb30e4745c81e8b0b16449cbf0de/index.html",
+      "Demo": "https://wangmiaowei.github.io/cloth-simulator/"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/wangmiaowei/cloth-simulator/blob/cb88cce524efeb30e4745c81e8b0b16449cbf0de/README.md",
+      "why": [
+        "The author describes a coding agent revising the update rule using trial scores. The deployed rule adapts a local spring model from the solver’s own iterations.",
+        "作者说明编程智能体按试验得分改写更新规则。求解时，规则再根据迭代中的受力变化估计局部弹性。"
+      ]
+    },
+    "note": [
+      "The size covers rule.py. The published timing uses a separate C++ implementation on one CPU thread. The eight benchmark scenes and timing harness are missing from this snapshot.",
+      "字节数仅计 rule.py。作者用另一个 C++ 版本在单 CPU 线程上计时，该提交未附 8 个测试场景与计时程序。"
+    ],
+    "size": "4,885 B"
   },
   {
     "id": "bnn",
@@ -1884,7 +2028,10 @@
       "Teacher vs program": "https://x.com/Trinkle23897/status/2137966330502639952",
       "Independent analysis": "https://alanchen.me/blog/models-that-write-go-programs/",
       "Analysis post": "https://x.com/AlanJiaqiChen/status/2136990316372844676",
-      "Search comparison": "https://x.com/edward40e/status/2138356357569085583"
+      "Search comparison": "https://x.com/edward40e/status/2138356357569085583",
+      "Follow-up": "https://x.com/edward40e/status/2138648540486455555",
+      "Board comparison": "https://github.com/SASUKE40/astra-go-ablation/blob/2a3950c81d7cb65a54e476893dd22e203d120a50/site/index.html",
+      "Game matches": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/go/edward.csv"
     },
     "scope": {
       "kind": "named",
@@ -1893,7 +2040,11 @@
         "Game records guided changes to the reusable player. The 6.2 starter scores moves directly. The other three players use tree search. Their rules stay fixed during play.",
         "开发时根据对局记录修改程序。6.2 初版直接给落点评分，另外三版使用树搜索。对弈中规则保持不变。"
       ]
-    }
+    },
+    "detail": [
+      "Edward’s 22 wins come from games 1–32 of the 512-game Pachi archive. The same starts gave 20 wins in our rematch. His separate Pachi search won 31 of 32. The search methods and budgets vary, so the difference cannot isolate what code writing contributed.",
+      "Edward 的 22 胜来自原档案对 Pachi 的第 1 至 32 局。相同种子与执色在本站重赛中胜 20 局。他另测的独立 Pachi 搜索胜 31 局。各组搜索实现与预算不同，无法单独量出写代码带来的提升。"
+    ]
   },
   {
     "id": "vercel-racing",
@@ -3597,7 +3748,8 @@
       "Results": "https://github.com/ruiqini/Heuristic-LIBERO/blob/9be553d57df34d6646abd31b8caa9bde9e2cfd0a/results/episodes.csv",
       "Vision": "https://github.com/ruiqini/Heuristic-LIBERO/blob/9be553d57df34d6646abd31b8caa9bde9e2cfd0a/controller/vision.py",
       "X": "https://x.com/RuiqiNi/status/2138519753501323384",
-      "Evaluation notes": "https://x.com/RuiqiNi/status/2138519811013681192"
+      "Evaluation notes": "https://x.com/RuiqiNi/status/2138519811013681192",
+      "Use terms": "https://github.com/ruiqini/Heuristic-LIBERO/blob/df4280c68021e064116075313330bf17ad40223a/LICENSE"
     },
     "detail": [
       "Two RGB views, instructions and proprioception guide the arm. The authors tuned all eight tasks and perturbation families, then froze the code and drew twelve seeds. Their logs show 3,590 passes in 3,972 trials over 331 variations. Some initial states may have appeared in development. Book condition S06 passed twice in 12 starts.",
@@ -4683,6 +4835,47 @@
     "topic": "solved-jepa"
   },
   {
+    "id": "pushjepa",
+    "category": "control",
+    "name": [
+      "Push JEPA with wrist depth",
+      "腕部深度相机推排 JEPA"
+    ],
+    "author": "Runze Lv",
+    "year": 2026,
+    "summary": [
+      "After every push, one arm scans four loose letters and chooses its next contact. Can the same plan still work when friction and mass change?",
+      "单臂每推一下，就用腕部深度相机重新定位四个字母。改变摩擦和质量后，原来那串动作还管用吗？"
+    ],
+    "detail": [
+      "The author reports 50/50 on the main layouts. On 20 different layouts with altered dynamics and noisy pose estimates, replanning solved 20/20 and replaying the original commands solved 0/20. Both conditions use the same 20 starts.",
+      "作者主测 50 局全过。另取 20 个开局，改变摩擦与质量并给估计位姿加噪。闭环重规划 20/20，照搬原动作 0/20。两组使用相同的 20 个开局。"
+    ],
+    "links": {
+      "Code": "https://github.com/lrz8/pushJEPA/blob/fb1cf8e61e3b83928391b2c6e280aa17ee65508e/policy.py",
+      "Project": "https://github.com/lrz8/pushJEPA/tree/fb1cf8e61e3b83928391b2c6e280aa17ee65508e",
+      "Method": "https://github.com/lrz8/pushJEPA/blob/fb1cf8e61e3b83928391b2c6e280aa17ee65508e/vision.py",
+      "Protocol": "https://github.com/lrz8/pushJEPA/blob/fb1cf8e61e3b83928391b2c6e280aa17ee65508e/PROTOCOL.md",
+      "History": "https://github.com/lrz8/pushJEPA/blob/fb1cf8e61e3b83928391b2c6e280aa17ee65508e/ITERATIONS.md",
+      "Results": "https://github.com/lrz8/pushJEPA/blob/fb1cf8e61e3b83928391b2c6e280aa17ee65508e/evidence/scores.csv",
+      "Ablations": "https://github.com/lrz8/pushJEPA/blob/fb1cf8e61e3b83928391b2c6e280aa17ee65508e/evidence/depth.csv",
+      "Use terms": "https://github.com/lrz8/pushJEPA/blob/fb1cf8e61e3b83928391b2c6e280aa17ee65508e/LICENSE"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/lrz8/pushJEPA/blob/fb1cf8e61e3b83928391b2c6e280aa17ee65508e/ITERATIONS.md",
+      "why": [
+        "A Codex agent revised the contact search against simulation failures. A paired development test led it to drop a two-push lookahead and keep the one-push replanner.",
+        "Codex 根据仿真失败修改接触搜索。开发集配对测试表明两步前瞻更费动作，最终保留了逐推重规划。"
+      ]
+    },
+    "note": [
+      "The four letters must stay within 8 mm and 8° of their goals for the last half second. An offline table of 24,120 simulated pushes supplies predictions. The custom license restricts Claude use. No physical trials are reported.",
+      "四个字母最后半秒必须保持在目标位置 8 毫米、角度 8° 以内。预测查表来自 24,120 次离线仿真试推。源码许可限制 Claude 使用。结果仅为仿真。"
+    ],
+    "topic": "solved-jepa"
+  },
+  {
     "id": "giuliano",
     "category": "control",
     "name": [
@@ -5239,6 +5432,38 @@
         "搜索对象是学习算法本身的指令，每个候选程序都要经过训练与评估。"
       ],
       "source": "https://proceedings.mlr.press/v119/real20a.html"
+    }
+  },
+  {
+    "id": "evoforest",
+    "category": "algorithms",
+    "name": [
+      "EvoForest",
+      "EvoForest 计算图演化"
+    ],
+    "author": "Kamer Ali Yuksel · Hassan Sawaf",
+    "year": 2026,
+    "summary": [
+      "An LLM edits a reusable graph of computations. A small ridge regression scores the features each graph produces.",
+      "语言模型改写可复用的计算图，岭回归根据每张图产生的特征评估其效果。"
+    ],
+    "detail": [
+      "The original paper covers time series. A later MNIST contribution reports 99.0% accuracy on clean images and with 16 pixels of padding, and 98.6% with noise at σ = 0.2. Its fixed feature bank still needs a fitted readout.",
+      "原论文研究时间序列。作者后续提交的 MNIST 基线报告，原图与 16 像素填充图准确率均为 99.0%，σ = 0.2 的噪声下为 98.6%。特征组合确定后仍需拟合读出层。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2604.19761",
+      "Method": "https://github.com/Trinkle23897/beating-neural-nets/issues/24",
+      "Results": "https://github.com/SakanaAI/sheaf-admm/pull/1",
+      "Code": "https://github.com/SakanaAI/sheaf-admm/pull/1/commits/8256ff2e6cb79d97d7877befc6e729433817a887"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/Trinkle23897/beating-neural-nets/issues/24",
+      "why": [
+        "Yuksel explains that an evaluator produces diagnostics and an LLM proposes graph edits in response. The paper also allows trainable continuous components.",
+        "Yuksel 说明评测器返回诊断，语言模型据此修改计算图。论文也允许图中含可训练的连续参数。"
+      ]
     }
   },
   {
@@ -7800,6 +8025,73 @@
     "size": "4,066 B"
   },
   {
+    "id": "tinytts",
+    "category": "generation",
+    "name": [
+      "tinyTTS",
+      "tinyTTS 中英文语音合成"
+    ],
+    "author": "nanguoyu",
+    "year": 2026,
+    "summary": [
+      "A pronunciation dictionary, compressed acoustic tables and a hand-coded vocoder turn Chinese and English text into speech.",
+      "发音词典、压缩的声学表和手写声码器一起把中英文文本合成为语音。"
+    ],
+    "detail": [
+      "The author reports 31 iterations. The 98,237-byte Python script generates 16 kHz audio. A separate C99 build generates 24 kHz. A Whisper model scores intelligibility offline. It is absent from synthesis.",
+      "作者报告经过 31 轮迭代。98,237 字节的 Python 脚本生成 16 kHz 语音，另一个 C99 版本生成 24 kHz 语音。Whisper 只在离线评测时检查可懂度。"
+    ],
+    "links": {
+      "Code": "https://github.com/nanguoyu/tinyTTS/blob/9d36446d894eedd3def872fd847f3a336da7c134/zh_tts.py",
+      "Project": "https://github.com/nanguoyu/tinyTTS/tree/9d36446d894eedd3def872fd847f3a336da7c134",
+      "History": "https://github.com/nanguoyu/tinyTTS/blob/9d36446d894eedd3def872fd847f3a336da7c134/progress.md",
+      "Method": "https://github.com/nanguoyu/tinyTTS/blob/9d36446d894eedd3def872fd847f3a336da7c134/decisions.md",
+      "Demo": "https://wangdongdong.wang/project/tinyTTS/"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/nanguoyu/tinyTTS/blob/9d36446d894eedd3def872fd847f3a336da7c134/README.md",
+      "why": [
+        "The author cites Weng and describes changing acoustic and pronunciation rules based on test errors. The deployed script stores data-derived tables.",
+        "作者引用翁家翌，按实测错误修改声学和发音规则。部署脚本包含由数据生成的压缩表。"
+      ]
+    }
+  },
+  {
+    "id": "edit-reality",
+    "category": "generation",
+    "name": [
+      "Learning to Edit Reality",
+      "用程序编辑视频"
+    ],
+    "author": "Zhiyu He",
+    "year": 2026,
+    "summary": [
+      "A renderer fits moving strokes to five seconds of footage. To choose motion blur for a new object, it first tries to restore a masked object whose appearance is known.",
+      "程序用运动笔触拟合五秒视频。要给新物体选运动模糊强度，先遮住原片中的物体，再试着把它还原。"
+    ],
+    "links": {
+      "X": "https://x.com/VictorHeAI/status/2138298675667603870",
+      "Code": "https://github.com/Victor-HZY/learning-to-edit-reality/tree/5134bf4ce86f7f3b0abd5292d17a9dd4d6649476",
+      "Experiments": "https://github.com/Victor-HZY/learning-to-edit-reality/blob/5134bf4ce86f7f3b0abd5292d17a9dd4d6649476/docs/experiments.md",
+      "Error by frame": "https://github.com/Victor-HZY/learning-to-edit-reality/blob/5134bf4ce86f7f3b0abd5292d17a9dd4d6649476/evidence/metrics.json",
+      "Size": "https://github.com/Victor-HZY/learning-to-edit-reality/blob/5134bf4ce86f7f3b0abd5292d17a9dd4d6649476/evidence/size-7.json",
+      "Evaluator": "https://github.com/Victor-HZY/learning-to-edit-reality/blob/5134bf4ce86f7f3b0abd5292d17a9dd4d6649476/evidence/judge.json"
+    },
+    "detail": [
+      "On the same 120 frames, mean absolute RGB error fell from 12.86 to 1.40 over seven passes. Pass seven uses 9,897 bytes of drawing logic plus 47,635,575 bytes of declarations. The separate edited scene takes 75.19 MB of source. Its path is hand-set and has no filmed target for comparison.",
+      "对同一段 120 帧画面，七轮重建将 RGB 平均绝对误差从 12.86 降至 1.40。第七轮绘制逻辑 9,897 字节，另有 47,635,575 字节的拟合数据声明。另一个编辑后场景的源码为 75.19 MB。轨迹手动指定，没有实拍目标可对照。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/VictorHeAI/status/2138298675667603870",
+      "why": [
+        "He credits Weng and describes an agent editing code after each render. The repository also describes human review of error maps and separate coefficient fitting.",
+        "作者明确引用翁家翌，说明智能体如何按渲染误差修改程序。仓库也记录了人工查看误差图和另行拟合系数的过程。"
+      ]
+    }
+  },
+  {
     "id": "coap",
     "category": "control",
     "name": [
@@ -8230,6 +8522,39 @@
       "why": [
         "The project describes how feedback changed the rule library and its search order. The same puzzles were used during development.",
         "作者说明了反馈如何改变规则库和搜索顺序，开发时用过同一批题目。"
+      ]
+    }
+  },
+  {
+    "id": "puzzle-hl-bench",
+    "category": "algorithms",
+    "name": [
+      "Puzzle HL",
+      "数织与斜转魔方求解"
+    ],
+    "author": "PzMNo1",
+    "year": 2026,
+    "summary": [
+      "Row and column clues fix the black cells. A separate verifier checks the answer. How many grids can the solver finish before it runs out of search nodes?",
+      "行列线索约束黑格的位置，独立程序检查答案。搜索节点用完前，求解器能完成多少张方格图？"
+    ],
+    "detail": [
+      "On 60 frozen puzzles per task, three solver versions passed 0, 57 and 60 Nonograms and 21, 60 and 60 Skewb cases. The broader atlas deliberately uses instances that its solvers can handle reliably.",
+      "每项各有 60 道冻结题。三版数织程序分别通过 0、57、60 题，斜转魔方分别通过 21、60、60 题。另一个题库专门选择了现有程序可稳定处理的实例。"
+    ],
+    "links": {
+      "Code": "https://github.com/PzMNo1/puzzle-hl-bench/blob/53dc5dbae18045d68ba6f05b977d295cf58954e1/solvers/nonogram_v2.py",
+      "Project": "https://github.com/PzMNo1/puzzle-hl-bench/tree/53dc5dbae18045d68ba6f05b977d295cf58954e1",
+      "History": "https://github.com/PzMNo1/puzzle-hl-bench/blob/53dc5dbae18045d68ba6f05b977d295cf58954e1/docs/iteration_log.md",
+      "Results": "https://github.com/PzMNo1/puzzle-hl-bench/blob/53dc5dbae18045d68ba6f05b977d295cf58954e1/results/summary.json",
+      "Demo": "https://www.paomian233.com/puzzlehl-56c7d81e/"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/PzMNo1/puzzle-hl-bench/blob/53dc5dbae18045d68ba6f05b977d295cf58954e1/README.md",
+      "why": [
+        "The project calls its solver revisions Heuristic Learning and publishes three versions, a fixed seed manifest and independent answer checks.",
+        "作者将求解程序的修改称为启发式学习，公开了三版结果、冻结种子清单和独立验算程序。"
       ]
     }
   },

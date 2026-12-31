@@ -33,6 +33,16 @@ The [viewer](../../docs/lab/go63/archive.js) checks the original compressed file
 
 Run `HP_BROWSER=chrome node tools/go/records.mjs http://127.0.0.1:4198/` to exercise the published-game controls, inspect exactly what the page sends to the engine and check SGF exports. For offline use, copy each compressed game file into `docs/media/sources/` as `go62-start-games.csv.gz` or `go63-start-games.csv.gz` for `cold.csv.gz` and `go62-games.csv.gz` or `go63-games.csv.gz` for `endpoint.csv.gz`.
 
+## How much does search change the comparison?
+
+[Recompute R7 in game 1](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-selected&rival=pachi&game=1&move=147#go-check) · [Edward’s experiment](https://x.com/edward40e/status/2138648540486455555) · [Positions](https://edward40.com/astra-go-ablation/) · [Matched games](edward.csv)
+
+Edward reports 22 wins in 32 games for 6.3 with search. All 32 come from the same archive as Weng’s 384 wins in 512 games. We matched each displayed middle and final board, the highlighted move, game length, side and margin against the 512 Pachi games. Each pair of positions uniquely identifies one game. In order they match games 1–32, covering 16 seeds with both colors. The seeds in our table come from the identified archive games. In [our rematch](rematch.csv), 6.3 won 20 of those first 32 and 358 of 512 overall.
+
+Edward’s other conditions used separate runs. Against Pachi 500, a standalone Pachi search won 31/32 and Astra with search won 23/32. Direct play and his policy with search disabled each scored 0/32. Edward resumed six interrupted standalone games and three assisted games. He could not reproduce the reported 18.75% direct-play result. Different implementations, tools and search budgets leave the source of the gain open. The 3,072-visit limit is a ceiling. The complete archive records 118,557,638 new simulations in 105,412 program decisions, about 1,125 per decision.
+
+To check the mapping, download the pinned [comparison page](https://raw.githubusercontent.com/SASUKE40/astra-go-ablation/2a3950c81d7cb65a54e476893dd22e203d120a50/site/index.html) and run `python3 tools/go/edward.py /path/to/index.html`. The script verifies both file hashes and checks the 64 board diagrams. It does not run Edward’s other players.
+
 ## A new match against Pachi 500
 
 [Check our first game](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-selected&rival=rerun&game=1#go-check) · [Check the author’s first game](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?player=63-selected&rival=pachi&game=1#go-check)
