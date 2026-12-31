@@ -1,5 +1,6 @@
 // Stable fragments connect the collection and both READMEs to these runners.
 window.labCases = {
+  'word-switch':['Tabletop','桌面操作','Angrycain · RGB','2,619 B','word-switch'],
   hl3550:['Tabletop','桌面操作','cooleryu · RGB','3,550 B','physics'],
   jepa3d:['Tabletop','桌面操作','DrErwin · JEPA 3D','4,489 B','physics'],
   'jepa-fivecpu':['Tabletop','桌面操作','Gao · Five on CPU','4,918 B','physics'],
@@ -58,9 +59,11 @@ window.labCases = {
   cifar100:['Image classification','图像分类','CIFAR-100','1,624,148 B','cifar100/book'],
   imagenet:['Image classification','图像分类','ImageNet · 6.3','62.18 MiB','imagenet'],
   hlimage:['HL-ImageNet','HL-ImageNet','HL-ImageNet','Python','hlimage'],
+  'evolved-nir':['NIR spectra','近红外光谱','ranxxxyu','175 LOC','evolved-nir'],
   'table-grid':['Table structure','表格结构','Saidgurbuz','996 / 15,904 B','table-grid'],
   maskless:['Video segmentation','视频分割','Maskless','1,492 B','maskless'],
   codefield:['Code Field','三维代码场','NeRF Synthetic · Lego','496–29,879 B','codefield'],
+  penlogic:['PenLogic','PenLogic','tcmartin','Python · BBH','penlogic'],
   'lambda-star':['Check commands','核对指令','Ma, Yang & Zhao','λ-Star','lambda-star'],
   'nlp-rules':['Language','语言','SaladDay','7,836 B JS','nlp-rules'],
   langid:['Language','语言','micro-langid','497 B','langid'],

@@ -7,7 +7,8 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
 const tasks=['pen','ball','go63','g1walk','r1','elf3','agendex','fivedemos','pixel','tiny-return','drive','mnist','imagenet','table-grid','maskless','codefield','langid','commands','emg','pybot','classic','loopback','flow','tanks','envpool','rps'];
 const choices=[
-  ['#lambda-star','935'],['?dance=81#r1','30,504'],
+  ['#lambda-star','935'],['#penlogic','698'],['?pushPolicy=2032#pixel','621'],
+  ['#evolved-nir','1,422'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
   ['?condition=push&trial=44#codetrack','260,470'],['?elf=ccw#elf3','19.986'],
   ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#g1flip','2,016'],['#zero-nn-g1','355'],['#agendex','962'],['?graspScene=belt#agendex','219'],['?graspScene=bowl&seed=20001#agendex','219'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['?task=shuffle&layout=27#jepa-copula','54'],
@@ -104,7 +105,7 @@ try{
       id:r.dataset.project,sources:[...r.querySelectorAll('.thread-posts a')].map(a=>a.href),
       notes:r.querySelector('a').href,run:r.querySelector('.go-link')?.href
     })));
-    assert.equal(items.length,20);
+    assert.equal(items.length,21);
     const hardware=items.find(r=>r.id==='locomotion-challenge');
     assert.ok(hardware&&!hardware.run);
     assert.deepEqual(hardware.sources,[
@@ -116,7 +117,7 @@ try{
     ]);
     assert.equal(new Set(items.map(r=>r.id)).size,items.length);
     const expectedWeng={'locomotion-challenge':3,pybot:2,pen:3,deng:3,life:2,render:2,
-      r1:0,codetrack:0,'lambda-star':0,'wukong-hl':0};
+      r1:0,codetrack:0,penlogic:0,'lambda-star':0,'wukong-hl':0};
     const linked=await page.evaluate(()=>window.postLinks);
     let quotes=0;
     for(const {id,notes,run,sources} of items){
@@ -125,7 +126,7 @@ try{
         (id==='pybot'&&href==='https://github.com/huggingface/pybot')||
         (id==='go'&&href===linked.go['Independent analysis'])||
         (id==='r1'&&href===linked.r1['Hardware trials'])||
-        (['lambda-star','wukong-hl'].includes(id)&&href===linked[id].Code)||
+        (['lambda-star','wukong-hl','penlogic'].includes(id)&&href===linked[id].Code)||
         (id==='deng'&&href===new URL((lang==='zh'?'?lang=zh':'')+'#fivedemos',base).href)||
         (id==='deng'&&href===new URL('jepa/'+(lang==='zh'?'?lang=zh':''),base).href)||
         (id==='so101'&&href.startsWith(base)&&new URL(href).hash.startsWith('#notes-so101/')),href);
@@ -146,7 +147,7 @@ try{
       assert.ok(await page.locator('#discussion').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await checkbox.check();
       assert.deepEqual(await list.evaluateAll(rr=>rr.map(el=>el.dataset.project)),items.filter(r=>r.run).map(r=>r.id));
-      assert.equal(await list.count(),13);
+      assert.equal(await list.count(),14);
       await checkbox.uncheck();
       assert.equal(await list.count(),items.length);
     }

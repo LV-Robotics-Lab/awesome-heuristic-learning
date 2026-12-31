@@ -1,0 +1,13 @@
+[
+  {"policy":"policy","mode":"switch","split":"dev","seed":7,"pair":["JEPA","CODE"]},
+  {"policy":"first","mode":"switch","split":"dev","seed":7,"pair":["JEPA","CODE"]},
+  {"policy":"refill","mode":"switch","split":"dev","seed":7,"pair":["JEPA","CODE"]},
+  {"policy":"angles","mode":"switch","split":"dev","seed":7,"pair":["JEPA","CODE"]},
+  {"policy":"policy","mode":"combo","split":"test","seed":799949705},
+  {"policy":"policy","mode":"remove","split":"test","seed":799949694},
+  {"policy":"policy","mode":"cycle","split":"test","seed":799949694},
+  {"policy":"policy","mode":"steady","split":"test","seed":799949694},
+  {"policy":"policy","mode":"tilt","split":"test","seed":799949695},
+  {"policy":"angles","mode":"tilt","split":"test","seed":799949695},
+  {"policy":"policy","mode":"switch","split":"test","seed":799949694}
+]

@@ -1,6 +1,7 @@
 import {createHistory,skill,xy,pct} from './timeline.js';
 import {scene,raster} from './scene.js';
-import {inspector} from './inspector.js';
+import {inspector} from './inspector.js?v=rgb2032';
+import {pushT} from '../pusht/profile.js';
 import {markup} from './markup.js';
 
 const inside=n=>Number.isInteger(n)&&(n>=1000&&n<1500||n>=100000&&n<100050);
@@ -14,22 +15,25 @@ function style(){
   document.head.append(link);
 }
 
-export async function mount({panel,signal,svg,tr:t,pretty}){
+export async function mount({panel,signal,svg,tr:t,pretty,switchPush}){
   style();
   const q=path=>panel.querySelector(path);
   panel.innerHTML=markup(t,svg);
-  const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+  const profile=pushT(q,t,switchPush);
+  const worker=new Worker(profile?.worker||new URL('./worker.js',import.meta.url),{type:'module'});
   const bench=q('.bench'),status=q('.runstate'),toggle=q('.toggle'),call=q('.pcp-call'),step=q('.pcp-command');
   const waiting=q('.pcp-waiting'),picker=q('.seed select'),range=q('.pcp-history input'),speed=q('.speed select');
   const modes=[...panel.querySelectorAll('.pcp-channel button')];
-  const historyLog=createHistory(),log=historyLog.log;
+  const historyLog=(profile?.createHistory||createHistory)(),log=historyLog.log;
   const showScene=scene(q('.pcp-scene')),input=raster(q('.pcp-input'));
-  const read=inspector({panel,signal,t,pretty,seek,stop,log});
+  const read=inspector({panel,signal,t,pretty,seek,stop,log,profile});
   let generation=0,position=-1,ready=false,blocked=true,failed=false,mode='',timer=0,delta=false;
   let reviewUntil=-1;
-  let seed=Number(new URL(location.href).searchParams.get('pushSeed'));
-  if(!inside(seed))seed=1000;
-  for(const [start,total,label] of [[1000,500,t('Holdout','留出集')],[100000,50,t('Diffusion Policy','扩散策略基准')]]){
+  const valid=profile?.inside||inside;
+  let seed=Number(new URL(location.href).searchParams.get('pushSeed')||'1000');
+  if(!valid(seed))seed=1000;
+  if(profile)profile.seedMenu(picker,seed,t);
+  else for(const [start,total,label] of [[1000,500,t('Holdout','留出集')],[100000,50,t('Diffusion Policy','扩散策略基准')]]){
     const group=document.createElement('optgroup');
     group.label=label;
     for(let i=0;i<total;i++)group.append(new Option(String(start+i),String(start+i)));
@@ -61,7 +65,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     set(status,failed?t('Error','出错'):!available?t('Loading','加载中'):
       s.end?s.end.success?t('Success','已成功'):t('Limit reached','步数用尽'):
       running?review?t('Review','回看中'):t('Running','运行中'):
-      mode?t('Computing','计算中'):review?t('Review','回看'):s.issued?t('Paused','已暂停'):t('Ready','就绪'));
+      mode?t('Computing','计算中'):review?t('Review','回看'):s.issued||profile&&s.op.key!=='reset'?t('Paused','已暂停'):t('Ready','就绪'));
     bench.setAttribute('aria-busy',String(blocked));
   }
   function paint(){
@@ -74,13 +78,14 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     bench.dataset.success=String(!!s.end?.success);
     q('.pcp-input').dataset.camera=String(s.camera);
     showScene(s);
+    profile?.drawContacts(q('.pcp-scene'),s);
     const mask=delta&&s.evidence;
     input(mask||s.input);
     modes.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===Number(!!mask))));
     set(q('.pcp-camera small span'),'#'+s.camera);
     set(q('.pcp-disc b'),xy(s.physical));
     set(q('.pcp-goal b'),xy(s.target||s.chunk?.[0]));
-    set(q('.pcp-status b'),s.end?s.end.success?t('Success','成功'):t('Timeout','超时'):skill(s.skill,t));
+    set(q('.pcp-status b'),s.end?s.end.success?t('Success','成功'):t('Timeout','超时'):(profile?.skill||skill)(s.skill,t));
     set(q('.pcp-score'),pct(s.coverage));
     q('.pcp-score').title=String(s.coverage);
     q('.pcp-meter i').style.width=(100*s.coverage)+'%';
@@ -121,7 +126,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     const pace=speed.value;
     const motion=['model_step','_propagate','on_action_issued','step'].includes(s.op.key);
     const delay=mode!=='play'||pace==='finish'?0:pace==='slow'?360:
-      (motion?s.op.key==='step'?43:19:42)/(pace==='fast'?3:1);
+      (profile?(s.op.key==='step'?60:14):motion?s.op.key==='step'?43:19:42)/(pace==='fast'?3:1);
     timer=setTimeout(drive,delay);
   }
   function request(next){
@@ -137,7 +142,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
   }
   function begin(n){
     stop();
-    seed=inside(n)?n:1000;
+    seed=valid(n)?n:1000;
     picker.value=String(seed);
     position=-1;
     generation++;
@@ -164,13 +169,13 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     waiting.hidden=false;
     set(q('.pcp-waiting b'),t('Could not run Push-T','无法运行 Push-T'));
     set(q('.pcp-waiting span'),String(message).split('\n').slice(-2).join(' ').slice(0,220));
-    controls();worker.terminate();
+    controls();worker.terminate();profile?.fail();
   }
   worker.onmessage=({data:d})=>{
     if(signal.aborted||failed)return;
     try{
       if(d.kind==='progress'){
-        set(q('.pcp-waiting b'),d.stage==='packages'?t('Loading NumPy, OpenCV and SciPy…','正在加载 NumPy、OpenCV 与 SciPy…'):
+        set(q('.pcp-waiting b'),profile?profile.progress(d.stage):d.stage==='packages'?t('Loading NumPy, OpenCV and SciPy…','正在加载 NumPy、OpenCV 与 SciPy…'):
           t('Starting the released policy…','正在启动原版策略…'));return;
       }
       if(d.kind==='failure'){if(!d.epoch||d.epoch===generation)fail(d.message);return}
@@ -202,7 +207,7 @@ export async function mount({panel,signal,svg,tr:t,pretty}){
     b.setAttribute('aria-label',b.title);
   }
   q('.enlarge').onclick=expand;
-  q('.notes').onclick=()=>{
+  if(q('.notes'))q('.notes').onclick=()=>{
     stop();
     window.dispatchEvent(new CustomEvent('notes',{detail:'pixel'}));
   };

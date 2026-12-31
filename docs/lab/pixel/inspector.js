@@ -22,7 +22,8 @@ function expression(lines,n,key){
   return value;
 }
 
-export function inspector({panel,signal,t,pretty,seek,stop,log}){
+export function inspector({panel,signal,t,pretty,seek,stop,log,profile}){
+  const explain=profile?.describe||describe;
   const q=sel=>panel.querySelector(sel);
   const code=q('.pcp-lines'),files=q('.pcp-pick'),full=q('.pcp-source'),listing=q('.pcp-file');
   const tabs=[...panel.querySelectorAll('[data-pcp-view]')];
@@ -32,7 +33,7 @@ export function inspector({panel,signal,t,pretty,seek,stop,log}){
   const rows=[],docs=new Map();
   let view='live',packet,position=-1,base=-1,active=-1,root='',doc=null,background;
   const trace=tracePanel(q('.pcp-scroll'),t,(line,i)=>seek(base+i),{
-    signal,python:true,note:t(
+    signal,python:true,note:profile?.note||t(
       'Selected Python returns in this decision. Each row points to its actual caller. Choose a visit to review its scene.',
       '本轮决策中实际返回的关键 Python 调用。每一行指向调用方，点击可查看当时的场景。')
   });
@@ -40,6 +41,11 @@ export function inspector({panel,signal,t,pretty,seek,stop,log}){
   function init(source,commit) {
     root='https://github.com/Jianghanxiao/PixelCodePolicy/blob/'+commit+'/';
     for(const {name,file,body} of source)docs.set(name,{name,file,lines:body.split('\n')});
+    if(profile){
+      root=profile.source+commit+'/';
+      for(const name of docs.keys())files.add(new Option(name,name));
+      return;
+    }
     docs.set('background.npz',{name:'background.npz',file:'sim_tasks/push_t/policy/background.npz'});
     for(const name of ['eval_pusht.py','policy.py','te_vision.py','te_planner.py','te_model.py',
         'params.json','background.npz','task_graph.json','manifest.json','task_config.json',
@@ -108,9 +114,9 @@ export function inspector({panel,signal,t,pretty,seek,stop,log}){
     btn.type='button';
     btn.className='statement';
     btn.onclick=()=>seek(base+i);
-    num.textContent=String(i+1);
+    num.textContent=String(profile?op.line:i+1);
     btn.title=op.file+' · L'+op.line;
-    code.append(pretty(expression(source.lines,op.line,op.key)));
+    code.append(pretty(op.span?source.lines[op.line-1].slice(...op.span):expression(source.lines,op.line,op.key)));
     btn.append(num,code);
     row.append(btn);
     return row;
@@ -135,8 +141,8 @@ export function inspector({panel,signal,t,pretty,seek,stop,log}){
     here.classList.add('on');
     const ops=rows.map((row,line)=>{
       const s=row.bound;
-      return {line,owner:s.op.path.slice(0,-1).join(' › '),calls:[{path:s.op.path.join(' › '),n:1}],
-        value:describe(s.op,t,s)[0]};
+      return {line,sourceLine:profile?s.op.line:null,owner:s.op.path.slice(0,-1).join(' › '),calls:[{path:s.op.path.join(' › '),n:1}],
+        value:explain(s.op,t,s)[0]};
     });
     const seq=packet.seq;
     const snap={seq,ops,visited:rows.map(()=>seq),complete:!!packet.end,
@@ -146,6 +152,7 @@ export function inspector({panel,signal,t,pretty,seek,stop,log}){
   }
 
   function commands(){
+    if(profile)return profile.commands(packet,table,q('.pcp-wait'));
     const values=packet.chunk||packet.proposed;
     q('.pcp-wait').hidden=!!values;
     table.hidden=!values;
@@ -174,10 +181,10 @@ export function inspector({panel,signal,t,pretty,seek,stop,log}){
     packet=log[cursor];
     if(!packet)return;
     const {op}=packet;
-    const [value,explain]=describe(op,t,packet);
+    const [value,caption]=explain(op,t,packet);
     text(label,op.file+' L'+op.line);
     text(title,value);title.title=value;
-    text(q('.pcp-why'),explain);
+    text(q('.pcp-why'),caption);
     const isLive=view==='live';
     frame.hidden=!isLive;
     full.hidden=view!=='original';

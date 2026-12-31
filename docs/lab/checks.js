@@ -64,6 +64,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='word-switch')return row(t('Angrycain · Word switch','Angrycain · 中途改词'),
+    t('The release pairs 400 seeds across six conditions and four policies. The final version scored 400/400 on a change of word, 400/400 with tilted tiles and 321/400 under combined stress.',
+      '原作让四版程序在六种条件下共用 400 个种子。最终版中途改词与大角度摆牌各通过 400/400，组合压力测试通过 321/400。'),
+    t('The local check compares 11 episodes in native Python and Chrome, including the failure on seed 799949705. The picture shown as RGB is the synthetic observation. The movable 3D view uses the simulation state.',
+      '本站抽查原生 Python 与 Chrome 的 11 局对照，包含种子 799949705 的失败。RGB 视图显示程序实际收到的合成图，立体视图按仿真状态绘制。'),
+    'word-switch/README.md','word-switch/results.json');
   if(id==='jepa1827')return row('geraldpeng6 · 1,827 / 2,862 B · PiPER',
     t('Three 320 × 240 cameras supply RGB. Neither program receives a task name. The 7,500 starts come from three frozen plans with 500 layouts per task in each plan.',
       '输入来自三台 320 × 240 的 RGB 相机。两份程序都看不到任务名。三个冻结测试计划共 7,500 个开局，每组每项各 500 局。'),
@@ -355,6 +361,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The six pairs illustrate a rule helping on a training photo and hurting on a validation photo. The classifier has ten labels. A photo of another object still gets one of them.',
       '六组对照分别展示同一条规则如何把训练图改对、把验证图改错。程序只有十个候选标签，其他物体也会被分到这十类中。'),
     'hlimage/README.md','hlimage/browser.csv',t('Browser predictions','浏览器逐张预测'));
+  if(id==='pusht2032')return row('Chorispora · RGB · 2,032 B',
+    t('Chrome and gym-pusht 0.1.8 agreed on all 12 sampled starts. All 621 XY targets and 633 RGB frames matched exactly. The greatest overlap difference was below 4 × 10⁻¹⁵.',
+      'Chrome 和原生 gym-pusht 0.1.8 抽测 12 局，结果均相符。621 条 XY 指令、633 帧 RGB 完全一致，覆盖率最大误差小于 4 × 10⁻¹⁵。'),
+    t('The author reports 500/500 public starts and 5,000/5,000 additional starts. We checked both result tables and reran 12 cases. Only the RGB image enters this controller.',
+      '作者报告公开组 500/500、附加组 5,000/5,000。本站核对两份原始记录并独立复跑其中 12 局。此策略只读取 RGB 图像。'),
+    'pusht/README.md','pusht/results.csv');
   if(id==='pixel')return row('Pixel Code Policy · Push-T',
     t('Chrome and native Python agreed on all 550 verdicts. Both reached the target in 495 of 500 held-out starts and 50 of 50 additional starts. The full sequence of commands matched on 520 starts.',
       'Chrome 与原生 Python 的 550 局判定全部一致。两端留出组均通过 495/500 局，附加组均通过 50/50 局。520 局的完整指令序列一致。'),
@@ -504,6 +516,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Chrome reran the first 36 images and all 14 close calls within five points. All 5,000 class scores matched Node. The byte count covers the original x86 program and weights.',
       'Chrome 另测前 36 张图，以及前两名分差不超过 5 分的全部 14 张图。5,000 个类别分数均与 Node 一致。字节数包含原版 x86 程序和权重。'),
     'cifar100/book/README.md','cifar100/book/verification.json',t('Counts and digests','计数与校验值'));
+  if(id==='penlogic')return row(t('PenLogic · BIG-Bench Hard','PenLogic · BIG-Bench Hard'),
+    t('Browser and native Python matched on the author’s 1,080-question split. The frozen solver got 698 right, with 349 abstentions. Removing the expanded labels gave 692. Qwen3.5-0.8B got 408 in the saved direct-answer run.',
+      '浏览器和原生 Python 在作者自定的 1,080 题上逐项统计一致。冻结版答对 698 题，弃答 349 题。移除扩展词表后答对 692 题。作者存档中的 Qwen3.5-0.8B 直接回答答对 408 题。'),
+    t('Rename two people and the frozen solver drops from 120/120 to 0/120 on swaps. The separate follow-up parser keeps 120/120. The five short examples are outside the scored split.',
+      '交换题仅改两个人名，冻结版从 120/120 降至 0/120。后续独立解析器仍为 120/120。画面上的五类短例不计入评测。'),
+    'penlogic/README.md','penlogic/results.json');
   if(id==='lambda-star')return row(t('λ-Star · Offline command check','λ-Star · 离线指令核对'),
     t('On 1,460 fixed inputs from training seed 700900009, the browser matched native Python for both policies. Final matched all 427 non-empty lists and all 1,033 empty lists from the archive. Mid matched 144 non-empty lists and 791 empty ones, for 935 matches.',
       '用训练样本 700900009 的 1,460 份固定输入重算，两版浏览器输出均与原生 Python 一致。Final 与记录逐步相同，含 427 份非空列表和 1,033 份空列表。Mid 相同的 935 步含 144 份非空列表和 791 份空列表。'),
@@ -516,6 +534,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The public tests cover 42 sentences and 9 substitutions. The two private tests and the separate corpus of 9,003 sentences were unavailable.',
       '公开测试包括 42 句和 9 组替换。未公开的两套试题和另行收集的 9,003 句语料未计入。'),
     'nlp-rules/README.md','nlp-rules/results.json');
+  if(id==='evolved-nir')return row(t('Evolved NIR · 79 measured spectra','Evolved NIR · 79 条实测光谱'),
+    t('Each spectrum has three targets. Across six input conditions all 1,422 predictions matched the author’s JavaScript exactly. Native Python used the same correction branches and differed by at most 0.000037 in the original target units.',
+      '每条光谱有三个目标，六种输入条件共 1,422 次预测，结果与作者的 JavaScript 完全一致。原版 Python 采用相同的校正分支，按各目标原单位计，最大差值低于 0.000037。'),
+    t('Inference only, using the published fitted state. The original verdict was KILL. Holdout error exceeded the 25% increase allowed over cross-validation for moisture and density.',
+      '使用发布的拟合状态核对推理。原报告总判定为 KILL，水分、密度两项的留出误差较交叉验证的增幅超过 25%。'),
+    'evolved-nir/README.md','evolved-nir/results.json');
   if(id==='table-grid')return row(t('Table structure · two predictors','表格结构 · 两版程序'),
     t('On 10 crops and two original programs, Chrome matched all 20 native results down to the boundary pixels and merged cells. On Regional totals, the smaller program found all eight merges. The larger found four.',
       '在 10 张表格上分别运行两版原程序，Chrome 与原生 Python 的 20 次结果逐条边界和合并格一致。在地区汇总图上，小程序找对全部 8 处合并，大程序只找到 4 处。'),

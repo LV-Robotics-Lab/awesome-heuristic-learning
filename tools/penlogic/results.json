@@ -1,0 +1,215 @@
+{
+  "penlogic": "e2538389df1c82cf58e9859e88e5a4e9eb5ab749",
+  "bbh": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+  "files_columns": [
+    "strict",
+    "strict_manual",
+    "saved_qwen",
+    "abstained"
+  ],
+  "transfer_columns": [
+    "count",
+    "frozen",
+    "followup"
+  ],
+  "results": {
+    "abstained": 349,
+    "capped": 280,
+    "capped_wrong": 170,
+    "correct": 698,
+    "files": {
+      "boolean_expressions": [
+        40,
+        40,
+        29,
+        0
+      ],
+      "causal_judgement": [
+        0,
+        0,
+        11,
+        40
+      ],
+      "date_understanding": [
+        24,
+        24,
+        20,
+        9
+      ],
+      "disambiguation_qa": [
+        0,
+        0,
+        22,
+        40
+      ],
+      "dyck_languages": [
+        40,
+        40,
+        1,
+        0
+      ],
+      "formal_fallacies": [
+        0,
+        0,
+        19,
+        40
+      ],
+      "geometric_shapes": [
+        33,
+        33,
+        8,
+        1
+      ],
+      "hyperbaton": [
+        32,
+        26,
+        22,
+        8
+      ],
+      "logical_deduction_five_objects": [
+        40,
+        40,
+        12,
+        0
+      ],
+      "logical_deduction_seven_objects": [
+        40,
+        40,
+        7,
+        0
+      ],
+      "logical_deduction_three_objects": [
+        40,
+        40,
+        19,
+        0
+      ],
+      "movie_recommendation": [
+        0,
+        0,
+        27,
+        40
+      ],
+      "multistep_arithmetic_two": [
+        40,
+        40,
+        0,
+        0
+      ],
+      "navigate": [
+        40,
+        40,
+        24,
+        0
+      ],
+      "object_counting": [
+        32,
+        32,
+        19,
+        0
+      ],
+      "penguins_in_a_table": [
+        22,
+        22,
+        15,
+        6
+      ],
+      "reasoning_about_colored_objects": [
+        35,
+        35,
+        18,
+        5
+      ],
+      "ruin_names": [
+        0,
+        0,
+        16,
+        40
+      ],
+      "salient_translation_error_detection": [
+        0,
+        0,
+        13,
+        40
+      ],
+      "snarks": [
+        0,
+        0,
+        23,
+        40
+      ],
+      "sports_understanding": [
+        0,
+        0,
+        18,
+        40
+      ],
+      "temporal_sequences": [
+        40,
+        40,
+        10,
+        0
+      ],
+      "tracking_shuffled_objects_five_objects": [
+        40,
+        40,
+        10,
+        0
+      ],
+      "tracking_shuffled_objects_seven_objects": [
+        40,
+        40,
+        5,
+        0
+      ],
+      "tracking_shuffled_objects_three_objects": [
+        40,
+        40,
+        14,
+        0
+      ],
+      "web_of_lies": [
+        40,
+        40,
+        22,
+        0
+      ],
+      "word_sorting": [
+        40,
+        40,
+        4,
+        0
+      ]
+    },
+    "lost": 174,
+    "manual": 692,
+    "model": 408,
+    "output_sha256": {
+      "frozen": "690a573e0929825a030092d0fe6c53e6ac5d1c7e7b01fdb28b4985b5811ac272",
+      "manual": "ad746c2698e2e04676b0b56b6507f3282c32f608f4589c0f330c9fa346e298a9"
+    },
+    "swap_original": 120,
+    "swap_renamed": 0,
+    "swap_total": 120,
+    "ties": 442,
+    "total": 1080,
+    "transfer": {
+      "generated": [
+        1000,
+        0,
+        1000
+      ],
+      "original": [
+        120,
+        120,
+        120
+      ],
+      "renamed": [
+        120,
+        0,
+        120
+      ]
+    },
+    "won": 464
+  }
+}

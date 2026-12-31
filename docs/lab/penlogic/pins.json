@@ -1,0 +1,53 @@
+{
+  "program": {
+    "repo": "tcmartin/penlogic",
+    "sha": "e2538389df1c82cf58e9859e88e5a4e9eb5ab749",
+    "files": {
+      "baseline.json": "7674e9d27a91018063cee4e1077b45c138a9e0234d09dc188a2f0d7aaeb2d291",
+      "extra.py": "404c13fa092ad6f20cff95618f8e6ea9bc08949bf9254b5dab8fb931d29a57de",
+      "lexicon.json": "67d29ff98a3079bd66f7b788d04d1a64fcc4034dddee04e76dfa53620d202baa",
+      "puzzle.txt": "af34b7328e9f2811a1c4755fda3b4a58dc012b459d3440c5e718ba9abf4c3e9b",
+      "replay.py": "cc52c8a433d1bf2b08a61ae39d9582259178619f4f728e891d1250eadcf5c201",
+      "seeds.py": "5ee29c0ecbb57bcca6053f123d89060359e9f8a421a61dd8493c4e2f3cc94222",
+      "solve.py": "8d0774eedc5704cfd05c43683303db90120911b1d3acda1cd91345c93ab22d7a",
+      "transfer.py": "e863b1c86040e2161589b3d125cccbe1ce85d4646584d05d81fda9ae23d26933"
+    }
+  },
+  "benchmark": {
+    "repo": "suzgunmirac/BIG-Bench-Hard",
+    "sha": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+    "files": {
+      "boolean_expressions.json": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+      "causal_judgement.json": "6e8bca44dd402008ed41c07a3d0a1d5e7b03db7001a7e002fcdf4c60985ea081",
+      "date_understanding.json": "0148d4ac5fca05b2f82373e5fef7208e15363b9c6079493034d77b3dab496bf5",
+      "disambiguation_qa.json": "cf06df9ebf911b883671cb1b35d3fbd1a1c306b19b9e9a012407e596c85fe8c6",
+      "dyck_languages.json": "3f9badedf15c2be1ce53d94fdf016299bb30ba231ef087ab9f51a7ed6d0bdc25",
+      "formal_fallacies.json": "4c1adb664821157faade1d4153685403afcc02648f3c180a608a18f17f589629",
+      "geometric_shapes.json": "07be68a124420caa2ebc0b2c858ad79fc55c5c8806170e496e1e17ebfb11f31c",
+      "hyperbaton.json": "b6d7f55c75f5d02f2987a4f3123802dfa093872089a56a334144aae8a7264fdc",
+      "logical_deduction_five_objects.json": "d2df31394b903b7f0e085d42a69572a092987856eac076799017d70ef266fa8f",
+      "logical_deduction_seven_objects.json": "2896c7e3482eea318dd37bcc370d24ec3cc91e8374c1784287b5dbd38a529e33",
+      "logical_deduction_three_objects.json": "e590fae72e3a6041fbd23bd8ff6b74baf44ca563f6ba40a041c55e7b867c1681",
+      "movie_recommendation.json": "a8b53a87ee21a865b7248e694f388a9b8f7cf6b839b11d44796a2dd3fc088983",
+      "multistep_arithmetic_two.json": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+      "navigate.json": "b7944dfd3c81da5c4815bd75b00d6fa3c64140823498e78ed496f4c3d36f7f0d",
+      "object_counting.json": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+      "penguins_in_a_table.json": "bb87ee449698eee51215e025a453b1bcb2f5e6589c2063b2c79e68b8f0655228",
+      "reasoning_about_colored_objects.json": "0a8850cf95166020fce7a78244026ceedd7ea839302471512b4f8744e85a6a49",
+      "ruin_names.json": "b6f723aef2bafdd4c7bfc3c7e0329c7e8a8279391a609969c8ed76c9319f5f7f",
+      "salient_translation_error_detection.json": "becf3eb8dd53c821a555ecd5c1334ecd93eb25f980e63be963c518e7138de5da",
+      "snarks.json": "54a0661fe2de06167645a4965e6bcf963c4ba307e76262a7c750998b0e3d0d0e",
+      "sports_understanding.json": "63ca262858f6176864515cd8cf53cdaa40839ebecc155b726d77930855d167bf",
+      "temporal_sequences.json": "92a1189faaa84aacc4c405aaa13f13f48c2992eb884772eedb622505252baef5",
+      "tracking_shuffled_objects_five_objects.json": "2063a46a4fb484236ed4310523606543a3e1dd4a4dc34eda65d407910ece25a5",
+      "tracking_shuffled_objects_seven_objects.json": "b59fd05b850c37cf57cb514ae1e6975c00b1638ade2291722056b2af3c54084d",
+      "tracking_shuffled_objects_three_objects.json": "546cc7bf10c6a01a6a4c17ae28a4966485f21f29fd5d111f37858ec78e354f6b",
+      "web_of_lies.json": "3e60323f8514a107fdb4edf35f8832a9171c5a09c0eaa47823559de905e8ab8b",
+      "word_sorting.json": "2a6132d2c99f00d0d2eb1113ac6b4a918bd969d863c48749210d969713db8d43"
+    }
+  },
+  "adapters": {
+    "observe.py": "cfdf577b348df44c3f7b67e6a7dc206eb9215b923402d2c2b49fa00788b32e15",
+    "score.py": "bb3f7d788bba8e8b2beb3e9602bce10e7fd56256c797470c003176f3619c884e"
+  }
+}

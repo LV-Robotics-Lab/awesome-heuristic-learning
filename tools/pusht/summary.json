@@ -1,0 +1,70 @@
+{
+  "source": "9b5017e0ac0fa9cf8ccd01a7db40249783275dad",
+  "publishedTables": {
+    "public": {
+      "rows": 500,
+      "success": 500,
+      "commands": 21900
+    },
+    "fresh": {
+      "rows": 5000,
+      "success": 5000,
+      "commands": 215159
+    }
+  },
+  "native": {
+    "python": "3.12.15",
+    "machine": "arm64",
+    "packages": {
+      "gym-pusht": "0.1.8",
+      "gymnasium": "1.4.0",
+      "numpy": "2.6.0",
+      "opencv-python": "4.11.0.86",
+      "pygame": "2.6.1",
+      "pymunk": "6.11.1",
+      "shapely": "2.2.0"
+    }
+  },
+  "web": {
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "commit": "9b5017e0ac0fa9cf8ccd01a7db40249783275dad",
+    "chrome": "159.0.8154.113"
+  },
+  "trace": {
+    "reset": 12,
+    "wait": 621,
+    "mask": 621,
+    "see": 621,
+    "disc": 621,
+    "scores": 621,
+    "choose": 621,
+    "cost": 1246,
+    "approach": 346,
+    "around": 245,
+    "clip": 621,
+    "yield": 621,
+    "contains": 621,
+    "step": 621,
+    "align": 17,
+    "push": 194,
+    "free": 64,
+    "escape": 2
+  },
+  "sample": {
+    "episodes": 12,
+    "nativeSuccess": 12,
+    "chromeSuccess": 12,
+    "steps": 621,
+    "images": 633,
+    "ticks": 6210,
+    "visits": 8336,
+    "publishedMatches": 12,
+    "verdictMatches": 12,
+    "lengthMatches": 12,
+    "commandMatches": 12,
+    "cameraMatches": 12,
+    "maxCoverageDelta": 3.6637359812630166e-15,
+    "maxRewardDelta": 3.774758283725532e-15
+  }
+}

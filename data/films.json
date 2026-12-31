@@ -2405,5 +2405,337 @@
       "url": "https://raw.githubusercontent.com/ZHT1235456/heuristic-learning/b5f1c7910501565e7e289109d8d97fbe2b853379/reports/preview.mp4",
       "source": "https://github.com/ZHT1235456/heuristic-learning/blob/b5f1c7910501565e7e289109d8d97fbe2b853379/reports/preview.mp4"
     }
+  ],
+  "hl-extensions": [
+    {
+      "label": [
+        "Monocular camera motion",
+        "单目相机运动"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giogio444/heuristic-learning/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/camera.en.mp4",
+      "source": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/camera.en.mp4",
+      "zhUrl": "https://raw.githubusercontent.com/giogio444/heuristic-learning/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/camera.mp4"
+    },
+    {
+      "label": [
+        "G1 motion retargeting",
+        "G1 动作重定向"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giogio444/heuristic-learning/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/pivot.en.mp4",
+      "source": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/pivot.en.mp4",
+      "zhUrl": "https://raw.githubusercontent.com/giogio444/heuristic-learning/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/pivot.mp4"
+    },
+    {
+      "label": [
+        "Baxter arm planning",
+        "Baxter 双臂规划"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giogio444/heuristic-learning/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/planning.en.mp4",
+      "source": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/planning.en.mp4",
+      "zhUrl": "https://raw.githubusercontent.com/giogio444/heuristic-learning/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/planning.mp4"
+    },
+    {
+      "label": [
+        "Multi-object tracking",
+        "多目标跟踪"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/giogio444/heuristic-learning/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/tracking.en.mp4",
+      "source": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/tracking.en.mp4",
+      "zhUrl": "https://raw.githubusercontent.com/giogio444/heuristic-learning/6172f08db58723af49ecdb24c9fa491bbb4c5415/demos/tracking.mp4"
+    }
+  ],
+  "g1-sports": [
+    {
+      "kind": "x",
+      "label": [
+        "All seven sports",
+        "七项合集"
+      ],
+      "source": "https://x.com/advay_c/status/2138152069487899115"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Basketball · 818 B",
+        "篮球 · 818 字节"
+      ],
+      "source": "https://x.com/advay_c/status/2138156150453321991"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Badminton · 574 B",
+        "羽毛球 · 574 字节"
+      ],
+      "source": "https://x.com/advay_c/status/2138156785718407592"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Table tennis · 276 B",
+        "乒乓球 · 276 字节"
+      ],
+      "source": "https://x.com/advay_c/status/2138157023929700650"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Soccer · 452 B",
+        "足球 · 452 字节"
+      ],
+      "source": "https://x.com/advay_c/status/2138157250778706020"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Volleyball · 270 B",
+        "排球 · 270 字节"
+      ],
+      "source": "https://x.com/advay_c/status/2138157507344253213"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Dodgeball · 236 B",
+        "躲避球 · 236 字节"
+      ],
+      "source": "https://x.com/advay_c/status/2138157748328054819"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Baseball · 478 B",
+        "棒球 · 478 字节"
+      ],
+      "source": "https://x.com/advay_c/status/2138157854703976457"
+    }
+  ],
+  "g1-1318": [
+    {
+      "kind": "x",
+      "label": [
+        "Fall recovery",
+        "跌倒恢复"
+      ],
+      "source": "https://x.com/ZenCao2/status/2138370446269780158"
+    }
+  ],
+  "shanning": [
+    {
+      "kind": "x",
+      "label": [
+        "Walking and running",
+        "行走与跑步"
+      ],
+      "source": "https://x.com/ShanningZhuang/status/2138113947773600111"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Push, load and friction",
+        "侧推、负重与摩擦"
+      ],
+      "source": "https://x.com/ShanningZhuang/status/2138232693754298771"
+    }
+  ],
+  "ruhl": [
+    {
+      "label": [
+        "Pick from a conveyor",
+        "传送带抓取"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/match_conveyor.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/match_conveyor.mp4"
+    },
+    {
+      "label": [
+        "Plug in a charger",
+        "插入充电器"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/hero_charger.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/hero_charger.mp4"
+    },
+    {
+      "label": [
+        "Insert a key",
+        "插钥匙"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/hero_key.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/hero_key.mp4"
+    },
+    {
+      "label": [
+        "Xylophone",
+        "木琴"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/hero_xylophone.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/hero_xylophone.mp4"
+    },
+    {
+      "label": [
+        "Press by number",
+        "按数字操作"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/press_by_number.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/press_by_number.mp4"
+    },
+    {
+      "label": [
+        "Fasten screws",
+        "拧螺丝"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/fasten_screws.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/fasten_screws.mp4"
+    },
+    {
+      "label": [
+        "Stacking toy",
+        "叠放玩具"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/play_stacking_toy.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/play_stacking_toy.mp4"
+    },
+    {
+      "label": [
+        "Sort objects",
+        "物体分类"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/classify_objects.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/classify_objects.mp4"
+    },
+    {
+      "label": [
+        "Make Kong",
+        "制作 Kong"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/make_kong.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/make_kong.mp4"
+    },
+    {
+      "label": [
+        "Push a T and fold clothes",
+        "推 T 形块与叠衣物"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/hero_general.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/hero_general.mp4"
+    },
+    {
+      "label": [
+        "Dolls · random",
+        "玩偶 · 随机"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/dolls_random.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/dolls_random.mp4"
+    },
+    {
+      "label": [
+        "Stack blocks · random",
+        "叠方块 · 随机"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/stack_blocks_random.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/stack_blocks_random.mp4"
+    },
+    {
+      "label": [
+        "Arrange the largest number · random",
+        "排出最大数 · 随机"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/arrange_largest_random.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/arrange_largest_random.mp4"
+    },
+    {
+      "label": [
+        "Pour liquid · random",
+        "倒液体 · 随机"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/xwzhang221/RUHL/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/pour_liquid_random.mp4",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/media/pour_liquid_random.mp4"
+    }
+  ],
+  "pusht2032": [
+    {
+      "kind": "x",
+      "label": [
+        "RGB policy",
+        "RGB 策略"
+      ],
+      "source": "https://x.com/Chorispto/status/2138340203630833729"
+    }
+  ],
+  "jepa3633": [
+    {
+      "kind": "x",
+      "label": [
+        "Five tabletop tasks",
+        "五项桌面任务"
+      ],
+      "source": "https://x.com/Toutou035/status/2138243389007298723"
+    }
+  ],
+  "dhav1": [
+    {
+      "kind": "x",
+      "label": [
+        "Trotting and push tests",
+        "小跑与受推测试"
+      ],
+      "source": "https://x.com/nimesh6798/status/2138213731415052406"
+    }
+  ],
+  "hand-walk": [
+    {
+      "kind": "x",
+      "label": [
+        "Two simulated hands",
+        "两种仿真手"
+      ],
+      "source": "https://x.com/ysysimon/status/2138406899779604876"
+    }
+  ],
+  "shuai-sim2real": [
+    {
+      "kind": "x",
+      "label": [
+        "Hardware",
+        "实机"
+      ],
+      "source": "https://x.com/ShuaiYANG_03/status/2138314902385336399"
+    },
+    {
+      "kind": "x",
+      "label": [
+        "Simulation",
+        "仿真"
+      ],
+      "source": "https://x.com/ShuaiYANG_03/status/2138316549882781963"
+    }
+  ],
+  "advay-fetch": [
+    {
+      "kind": "x",
+      "label": [
+        "Holding the targets",
+        "保持目标姿态"
+      ],
+      "source": "https://x.com/advay_c/status/2138150529062563918"
+    }
   ]
 }

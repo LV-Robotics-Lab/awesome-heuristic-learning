@@ -1,0 +1,567 @@
+{
+  "sha": "76727bd81966d0312c98100a0ea17d674f380175",
+  "node": "v26.15.0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "python": "3.12.15",
+  "predictions": 1422,
+  "jsVsTraceMaxAbs": 0,
+  "routes": {
+    "clean": 515,
+    "slipped": 267,
+    "noisy_2": 395,
+    "noisy_1": 245
+  },
+  "stopVisits": {
+    "83": 3428,
+    "102": 2877,
+    "161": 3626,
+    "162": 3626,
+    "170": 3626,
+    "173": 7252,
+    "175": 7252,
+    "176": 7252,
+    "179": 1422,
+    "184": 1422,
+    "186": 1422,
+    "187": 1422,
+    "188": 1422,
+    "189": 1422,
+    "190": 1422,
+    "191": 1422,
+    "193": 640,
+    "195": 640,
+    "196": 640,
+    "199": 267,
+    "200": 267,
+    "203": 1422,
+    "204": 1422,
+    "205": 1422,
+    "229": 1422
+  },
+  "gate": {
+    "verdict": "KILL",
+    "limit": 25,
+    "gaps": {
+      "tecator.moisture": 43.55585752248987,
+      "diesel.d4052": 27.619404145599713
+    }
+  },
+  "targets": {
+    "tecator.moisture": {
+      "n": 54,
+      "cv": 0.5311812389733619,
+      "publishedRMSEP": 0.7625417826067958,
+      "cleanRMSEP": 0.7625418513952104,
+      "gapPct": 43.555870472573474,
+      "exceeds25": true,
+      "maskedRMSEP": 4.963240302395012,
+      "maskedPublished": 4.963240411334227,
+      "maxAbsAuthorsPred": 8.095161518895111e-8,
+      "bandErrors": [
+        1.258205521992295e-7,
+        3.001110826517106e-7,
+        6.399199543594136e-7
+      ],
+      "modes": {
+        "clean": {
+          "rmsep": 0.7625418513952104,
+          "route": {
+            "clean": 53,
+            "slipped": 1
+          },
+          "maxAbsPredictionVsPython": 3.7787117435073014e-8,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.168404344971009e-19,
+          "maxAbsSlip": 3.102893358919445e-10
+        },
+        "mask": {
+          "rmsep": 4.963240302395012,
+          "route": {
+            "noisy_2": 54
+          },
+          "maxAbsPredictionVsPython": 0.000004486822959393066,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 3.9817312919021575e-9,
+          "maxAbsSlip": 6.618971581939803e-8
+        },
+        "spike": {
+          "rmsep": 0.7593109906672998,
+          "route": {
+            "clean": 53,
+            "slipped": 1
+          },
+          "maxAbsPredictionVsPython": 0.000036329195751250154,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.3151543856385175e-9,
+          "maxAbsSlip": 0.00005286629362324935
+        },
+        "shift": {
+          "rmsep": 1.0597687421537876,
+          "route": {
+            "slipped": 52,
+            "clean": 2
+          },
+          "maxAbsPredictionVsPython": 0.000004023763125360347,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 1.0842021724855044e-19,
+          "maxAbsSlip": 4.4343584937323044e-7
+        },
+        "mild": {
+          "rmsep": 1.1466868984555265,
+          "route": {
+            "noisy_1": 54
+          },
+          "maxAbsPredictionVsPython": 0.000006153237748662832,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 3.0815097747799447e-9,
+          "maxAbsSlip": 0.000003625549004331735
+        },
+        "noise": {
+          "rmsep": 1.7152516097626653,
+          "route": {
+            "noisy_2": 54
+          },
+          "maxAbsPredictionVsPython": 0.000005477170489598393,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.2368108962278477e-9,
+          "maxAbsSlip": 6.915454512680663e-7
+        }
+      }
+    },
+    "tecator.fat": {
+      "n": 54,
+      "cv": 0.5062186736855366,
+      "publishedRMSEP": 0.5552766698748135,
+      "cleanRMSEP": 0.5552767575445562,
+      "gapPct": 9.691085376572751,
+      "exceeds25": false,
+      "maskedRMSEP": 34.483980111361745,
+      "maskedPublished": 34.48397980144529,
+      "maxAbsAuthorsPred": 2.419961475652599e-8,
+      "bandErrors": [
+        1.216907206114115e-7,
+        2.871739437360077e-7,
+        4.659461527722897e-8
+      ],
+      "modes": {
+        "clean": {
+          "rmsep": 0.5552767575445562,
+          "route": {
+            "clean": 53,
+            "slipped": 1
+          },
+          "maxAbsPredictionVsPython": 1.310601405180023e-8,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.168404344971009e-19,
+          "maxAbsSlip": 3.102893358919445e-10
+        },
+        "mask": {
+          "rmsep": 34.483980111361745,
+          "route": {
+            "noisy_2": 54
+          },
+          "maxAbsPredictionVsPython": 0.000003298964458053888,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 4.85644048586753e-9,
+          "maxAbsSlip": 5.8435204283030506e-8
+        },
+        "spike": {
+          "rmsep": 0.5548260268875439,
+          "route": {
+            "clean": 53,
+            "slipped": 1
+          },
+          "maxAbsPredictionVsPython": 0.000009897911377620972,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.3151543856385175e-9,
+          "maxAbsSlip": 0.00005286629362324935
+        },
+        "shift": {
+          "rmsep": 0.789650235179162,
+          "route": {
+            "slipped": 52,
+            "clean": 2
+          },
+          "maxAbsPredictionVsPython": 0.000013744600494192127,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 1.0842021724855044e-19,
+          "maxAbsSlip": 4.4343584937323044e-7
+        },
+        "mild": {
+          "rmsep": 0.8475953470333618,
+          "route": {
+            "noisy_1": 54
+          },
+          "maxAbsPredictionVsPython": 0.000008595286665524782,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 3.0815097747799447e-9,
+          "maxAbsSlip": 0.000003625549004331735
+        },
+        "noise": {
+          "rmsep": 1.7148766450548947,
+          "route": {
+            "noisy_2": 54
+          },
+          "maxAbsPredictionVsPython": 0.00000495746281536924,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.2368108962278477e-9,
+          "maxAbsSlip": 6.915454512680663e-7
+        }
+      }
+    },
+    "tecator.protein": {
+      "n": 54,
+      "cv": 0.5336725223097589,
+      "publishedRMSEP": 0.36717205236210204,
+      "cleanRMSEP": 0.36717204517655466,
+      "gapPct": -31.198997544895622,
+      "exceeds25": false,
+      "maskedRMSEP": 7.038530962246933,
+      "maskedPublished": 7.038530693966892,
+      "maxAbsAuthorsPred": 2.158896705850566e-8,
+      "bandErrors": [
+        5.372210907239605e-7,
+        3.3740457539011004e-7,
+        1.9192682643165426e-7
+      ],
+      "modes": {
+        "clean": {
+          "rmsep": 0.36717204517655466,
+          "route": {
+            "clean": 53,
+            "slipped": 1
+          },
+          "maxAbsPredictionVsPython": 1.6908483502220406e-8,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.168404344971009e-19,
+          "maxAbsSlip": 3.102893358919445e-10
+        },
+        "mask": {
+          "rmsep": 7.038530962246933,
+          "route": {
+            "noisy_1": 4,
+            "noisy_2": 50
+          },
+          "maxAbsPredictionVsPython": 0.000002711675715971751,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 5.758275686135184e-9,
+          "maxAbsSlip": 9.30095115370122e-8
+        },
+        "spike": {
+          "rmsep": 0.3679434708717952,
+          "route": {
+            "clean": 53,
+            "slipped": 1
+          },
+          "maxAbsPredictionVsPython": 0.000018517036565413036,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.3151543856385175e-9,
+          "maxAbsSlip": 0.00005286629362324935
+        },
+        "shift": {
+          "rmsep": 0.5463358466583573,
+          "route": {
+            "slipped": 52,
+            "clean": 2
+          },
+          "maxAbsPredictionVsPython": 0.000004742344199115678,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 1.0842021724855044e-19,
+          "maxAbsSlip": 4.4343584937323044e-7
+        },
+        "mild": {
+          "rmsep": 1.155152951765466,
+          "route": {
+            "noisy_1": 54
+          },
+          "maxAbsPredictionVsPython": 0.000008335095529332648,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 3.0815097747799447e-9,
+          "maxAbsSlip": 0.000003625549004331735
+        },
+        "noise": {
+          "rmsep": 1.3499033310603397,
+          "route": {
+            "noisy_2": 54
+          },
+          "maxAbsPredictionVsPython": 0.0000027435183014290487,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.2368108962278477e-9,
+          "maxAbsSlip": 6.915454512680663e-7
+        }
+      }
+    },
+    "diesel.bp50": {
+      "n": 25,
+      "cv": 5.101526748022362,
+      "publishedRMSEP": 4.556038958008221,
+      "cleanRMSEP": 4.5560389317095416,
+      "gapPct": -10.692638562059532,
+      "exceeds25": false,
+      "maskedRMSEP": 22.07890514245234,
+      "maskedPublished": 22.0789040418242,
+      "maxAbsAuthorsPred": 8.049240705076954e-7,
+      "bandErrors": [
+        1.4385838476016488e-7,
+        3.0779411286374625e-7,
+        2.1873903466307354e-7
+      ],
+      "modes": {
+        "clean": {
+          "rmsep": 4.5560389317095416,
+          "route": {
+            "clean": 25
+          },
+          "maxAbsPredictionVsPython": 7.849897087908175e-7,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 8.278336891855143e-12,
+          "maxAbsSlip": 2.8231800282968456e-8
+        },
+        "mask": {
+          "rmsep": 22.07890514245234,
+          "route": {
+            "slipped": 7,
+            "noisy_1": 1,
+            "clean": 17
+          },
+          "maxAbsPredictionVsPython": 0.000010393096658845025,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 1.420420549843454e-10,
+          "maxAbsSlip": 1.5270098324693393e-8
+        },
+        "spike": {
+          "rmsep": 4.576664799627457,
+          "route": {
+            "clean": 25
+          },
+          "maxAbsPredictionVsPython": 0.000006698820357087243,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 5.6475972986733125e-12,
+          "maxAbsSlip": 2.2816937256253667e-8
+        },
+        "shift": {
+          "rmsep": 4.716039291510789,
+          "route": {
+            "slipped": 25
+          },
+          "maxAbsPredictionVsPython": 0.000005394061361130298,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.650873577939028e-9,
+          "maxAbsSlip": 1.2877858579507517e-7
+        },
+        "mild": {
+          "rmsep": 5.114059990525942,
+          "route": {
+            "noisy_1": 25
+          },
+          "maxAbsPredictionVsPython": 0.0000199310021855581,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.994401341466224e-11,
+          "maxAbsSlip": 1.1930364657991577e-8
+        },
+        "noise": {
+          "rmsep": 13.879366830829104,
+          "route": {
+            "noisy_2": 25
+          },
+          "maxAbsPredictionVsPython": 0.000014507605214930663,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 1.4599101441636897e-11,
+          "maxAbsSlip": 1.4213519111683226e-9
+        }
+      }
+    },
+    "diesel.d4052": {
+      "n": 25,
+      "cv": 0.0019942198688053282,
+      "publishedRMSEP": 0.0025450115139225202,
+      "cleanRMSEP": 0.0025450115129934275,
+      "gapPct": 27.619404099010424,
+      "exceeds25": true,
+      "maskedRMSEP": 0.020187064945539717,
+      "maskedPublished": 0.02018706371235067,
+      "maxAbsAuthorsPred": 2.702060797332706e-12,
+      "bandErrors": [
+        1.0203725200712277e-8,
+        5.4163585088383426e-9,
+        3.0660165833984194e-7
+      ],
+      "modes": {
+        "clean": {
+          "rmsep": 0.0025450115129934275,
+          "route": {
+            "clean": 25
+          },
+          "maxAbsPredictionVsPython": 1.0141887329950805e-12,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.168404344971009e-19,
+          "maxAbsSlip": 4.5564246820006815e-14
+        },
+        "mask": {
+          "rmsep": 0.020187064945539717,
+          "route": {
+            "noisy_1": 3,
+            "clean": 12,
+            "slipped": 10
+          },
+          "maxAbsPredictionVsPython": 2.95590707466431e-9,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 6.350513026684088e-10,
+          "maxAbsSlip": 1.0556573719344708e-7
+        },
+        "spike": {
+          "rmsep": 0.002550153145754573,
+          "route": {
+            "clean": 25
+          },
+          "maxAbsPredictionVsPython": 2.1971339192461414e-9,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 4.656132792692225e-12,
+          "maxAbsSlip": 2.7070252001364786e-9
+        },
+        "shift": {
+          "rmsep": 0.0025568496840918035,
+          "route": {
+            "slipped": 25
+          },
+          "maxAbsPredictionVsPython": 1.6248759004966473e-9,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.637202311129433e-9,
+          "maxAbsSlip": 1.2251023617793066e-7
+        },
+        "mild": {
+          "rmsep": 0.002779819751853102,
+          "route": {
+            "noisy_1": 25
+          },
+          "maxAbsPredictionVsPython": 8.525683381499505e-9,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.994401341466224e-11,
+          "maxAbsSlip": 1.891614520403706e-8
+        },
+        "noise": {
+          "rmsep": 0.008987749342696071,
+          "route": {
+            "noisy_2": 25
+          },
+          "maxAbsPredictionVsPython": 1.0308261799707452e-8,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 1.4599101441636897e-11,
+          "maxAbsSlip": 1.4213519111683226e-9
+        }
+      }
+    },
+    "diesel.visc": {
+      "n": 25,
+      "cv": 0.1682369997852512,
+      "publishedRMSEP": 0.18749690649832837,
+      "cleanRMSEP": 0.18749690651819403,
+      "gapPct": 11.448080242471903,
+      "exceeds25": false,
+      "maskedRMSEP": 0.4994527513472511,
+      "maskedPublished": 0.49945276523782445,
+      "maxAbsAuthorsPred": 2.284705757915617e-11,
+      "bandErrors": [
+        1.966243791395872e-7,
+        3.610627062056171e-7,
+        1.790110040894577e-7
+      ],
+      "modes": {
+        "clean": {
+          "rmsep": 0.18749690651819403,
+          "route": {
+            "clean": 25
+          },
+          "maxAbsPredictionVsPython": 1.9134027695599798e-11,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.168404344971009e-19,
+          "maxAbsSlip": 4.5564246820006815e-14
+        },
+        "mask": {
+          "rmsep": 0.4994527513472511,
+          "route": {
+            "slipped": 13,
+            "clean": 12
+          },
+          "maxAbsPredictionVsPython": 5.9100039528914294e-8,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 1.53419957402319e-10,
+          "maxAbsSlip": 1.709472537830825e-8
+        },
+        "spike": {
+          "rmsep": 0.1876802036461287,
+          "route": {
+            "clean": 25
+          },
+          "maxAbsPredictionVsPython": 1.0530964100752271e-7,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 4.656132792692225e-12,
+          "maxAbsSlip": 2.7070252001364786e-9
+        },
+        "shift": {
+          "rmsep": 0.18935423860379644,
+          "route": {
+            "slipped": 25
+          },
+          "maxAbsPredictionVsPython": 1.6041464601102007e-7,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.650873577939028e-9,
+          "maxAbsSlip": 1.2877858579507517e-7
+        },
+        "mild": {
+          "rmsep": 0.2042913974775712,
+          "route": {
+            "noisy_1": 25
+          },
+          "maxAbsPredictionVsPython": 4.0006194623742886e-7,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 2.994401341466224e-11,
+          "maxAbsSlip": 1.891614520403706e-8
+        },
+        "noise": {
+          "rmsep": 0.4226264880617289,
+          "route": {
+            "noisy_2": 25
+          },
+          "maxAbsPredictionVsPython": 3.5949251220301903e-7,
+          "routeMismatch": 0,
+          "maxAbsRoughness": 1.4599101441636897e-11,
+          "maxAbsSlip": 1.4213519111683226e-9
+        }
+      }
+    }
+  },
+  "browser": {
+    "version": "159.0.8154.113",
+    "n": 1422,
+    "stops": 58457,
+    "routes": {
+      "clean": 515,
+      "slipped": 267,
+      "noisy_2": 395,
+      "noisy_1": 245
+    },
+    "comparedWithOriginalJS": {
+      "maxAbsPrediction": 0,
+      "correctedSpectraIdentical": true,
+      "branchMismatch": 0
+    },
+    "maxAbsBrowserVsNode": 3.269313708642585e-9,
+    "rawDieselRequested": true,
+    "localFileCheck": [
+      "wrong-hash rejected",
+      "accepted original bytes"
+    ],
+    "widths": [
+      1360,
+      901,
+      830,
+      820,
+      515,
+      390,
+      320
+    ],
+    "inputHash": "6fa2e02ada60ca25a5d984d38f10380e5ab917be5765b3c913a2b668cb2903be"
+  }
+}

@@ -5,7 +5,8 @@ window.postLinks = {
     "X": "https://x.com/Trinkle23897/status/2137789994047852852",
     "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271",
     "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609",
-    "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382"
+    "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382",
+    "Balance test": "https://x.com/ido_zuk/status/2138329586228474204"
   },
   "ball": {
     "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
@@ -25,7 +26,8 @@ window.postLinks = {
     "Weng’s quote": "https://x.com/Trinkle23897/status/2137361777864372682",
     "Feature walkthrough": "https://x.com/AIchanyi/status/2137781727196266581",
     "78 B": "https://x.com/AngadBasandrai/status/2137844243133784074",
-    "80 B": "https://x.com/MancerAI_/status/2137703007429263416"
+    "80 B": "https://x.com/MancerAI_/status/2137703007429263416",
+    "Translation test": "https://x.com/loveCDaily/status/2138231120831426906"
   },
   "bnn": {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets",
@@ -40,7 +42,8 @@ window.postLinks = {
     "Code": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/go",
     "Teacher vs program": "https://x.com/Trinkle23897/status/2137966330502639952",
     "Independent analysis": "https://alanchen.me/blog/models-that-write-go-programs/",
-    "Analysis post": "https://x.com/AlanJiaqiChen/status/2136990316372844676"
+    "Analysis post": "https://x.com/AlanJiaqiChen/status/2136990316372844676",
+    "Search comparison": "https://x.com/edward40e/status/2138356357569085583"
   },
   "doom": {
     "Code": "https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/vizdoom",
@@ -73,6 +76,10 @@ window.postLinks = {
   "lambda-star": {
     "Code": "https://github.com/sc2musa/lambda-star",
     "X": "https://x.com/meisah111/status/2136835906573357517"
+  },
+  "penlogic": {
+    "Code": "https://github.com/tcmartin/penlogic",
+    "X": "https://x.com/Trev0rMartin/status/2138428206717763608"
   },
   "wukong-hl": {
     "Code": "https://github.com/joojie/wukong-hl-bot",

@@ -1,0 +1,21 @@
+{
+  "repo": "Angrycain/heuristic-learning-jepa",
+  "sha": "756cfabe2702c6898076cedb0f3fb30c3a92b88d",
+  "files": {
+    "bench.py": "9d03dc15897fee920ed5b2b3d50ef997cac5cb6b9341e9b15e69a935501279dc",
+    "scene.py": "3b8f160908e6db10c6c1d0b58cdfcd824bb4d57d16cb394c3060bc417c3221f2",
+    "physics.py": "9504aae83a10f0fd3afe7bc468829216e86ce98daa88363a9df01e658cd68d30",
+    "first.py": "a66277550126c6b3cffad6d573efed368d57e57e218f91ca2a8aaca2a40ee4cd",
+    "refill.py": "4fe775f0a5784d841892c7110265561dc104f2fef26626b61ea9b401fa35e113",
+    "angles.py": "62b189b031d3893fd4b22f7aa9c615ee5cca0799fce9579e0b4c4c21063547b0",
+    "policy.py": "d64c8d16fd8dcffb017f2fee9413a3d303ace9e9270c4f84d835e5c3970c1515"
+  },
+  "adapters": {
+    "bridge.py": "83522839545d4449cc96053ef1cadf43e5d76c1ecdc40d8d7f971a05b5e135cf",
+    "observe.py": "12d9c25d6442b4327e6876e687f9a0a4e122699db2e6526a1cae64195379addb"
+  },
+  "reference": {
+    "frozen.json": "2ce24df7bb6f56ed87a79ea2fb844edc52fc758be67e7d9ba732310d99022fb6",
+    "holdout.csv": "fbcb36b6f76f0953e9d8a73e9b3221d992f4584592d2f5500db7909f9a60e5b1"
+  }
+}

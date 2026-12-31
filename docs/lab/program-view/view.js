@@ -1,4 +1,4 @@
-import {tracePanel} from '../trace-panel.js';
+import {tracePanel} from '../trace-panel.js?v=survey4';
 
 export function tag(parent,name,cls,text){
   const el=document.createElement(name);
@@ -47,7 +47,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
   const modeButtons=all('[data-version]'),toggle=$('.toggle'),step=$('.step'),reset=$('.reset');
   const speed=$('.speed select'),finish=$('.rv-end'),prev=$('.rv-prev'),seek=$('.rv-seek');
   const watcher=$('.watch output'),locationButton=$('.rv-location'),resize=$('.enlarge');
-  const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=survey4',import.meta.url),{type:'module'});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let session=0,config=null,info,events=[],cursor=-1,pend=false,hold=false,started=false,ready=false,failed=false;
   let mode='trace',intent='',timer=0,marks=[],rows=[],explain=[],catalog=[],rawLines=[],rawKey='',sources={};
@@ -122,9 +122,9 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     $('.program-size').textContent=size;
     const source=sources[file].text.split('\n');
     area.replaceChildren();guide.replaceChildren();
-    for(const [pos,title,note] of lines){
-      const i=pos-1,raw=source[i].trim(),row=tag(area,'div','rv-row');
-      rows[i]=row;row.dataset.source=file;row.dataset.pos=pos;
+    for(const [pos,title,note,path=file] of lines){
+      const i=pos-1,raw=(path===file?source:sources[path].text.split('\n'))[i].trim(),row=tag(area,'div','rv-row');
+      rows[i]=row;row.dataset.source=path;row.dataset.pos=pos;
       const b=tag(row,'button','statement');b.type='button';
       tag(b,'b','',String(pos));
       const body=tag(b,'span','rv-statement');
@@ -133,12 +133,12 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
       const section=tag(guide,'section','');explain[i]=section;
       tag(section,'h4','','L'+pos+' · '+title);
       tag(section,'p','',note);
-      const link=tag(section,'a','','↗ '+file.split('/').at(-1)+' L'+pos);
-      link.href=sources[file].link+'#L'+pos;link.target='_blank';link.rel='noopener noreferrer';
+      const link=tag(section,'a','','↗ '+path.split('/').at(-1)+' L'+pos);
+      link.href=sources[path].link+'#L'+pos;link.target='_blank';link.rel='noopener noreferrer';
       b.onclick=()=>{
         const idx=events.findLastIndex(e=>e.pos===pos);
         if(idx>=0)inspect(idx);
-        else {actions.pause();showMode('raw');showRaw(file,pos,true)}
+        else {actions.pause();showMode('raw');showRaw(path,pos,true)}
       };
       marks.push({i,pos,title,row});
     }
@@ -175,8 +175,8 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     if(mode==='trace')reveal(rows[i]);
     else if(mode==='guide')reveal(explain[i]);
     else if(bench.dataset.file){
-      const k=rawChoice.value||bench.dataset.file;
-      showRaw(k,k===bench.dataset.file?e?.pos:0);
+      const k=s.followFiles&&e?rows[i].dataset.source:rawChoice.value||bench.dataset.file;
+      showRaw(k,k===rows[i]?.dataset.source?e?.pos:0);
     }
     controls();
   }

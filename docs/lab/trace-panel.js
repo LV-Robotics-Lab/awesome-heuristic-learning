@@ -104,7 +104,7 @@ export function tracePanel(scroll,t,focus,options={}){
         item=li;
       }
       const b=item.firstChild;
-      text(b.children[0],'L'+(e.line+1));
+      text(b.children[0],'L'+(e.sourceLine??(e.line+1)));
       text(b.children[1],describe(e));text(b.children[2],e.value);
       at(b,'title',rows[e.line]?.querySelector('.statement code')?.textContent||'');
     });

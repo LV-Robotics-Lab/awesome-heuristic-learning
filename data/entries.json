@@ -19,7 +19,8 @@
       "X": "https://x.com/Trinkle23897/status/2137789994047852852",
       "Task video": "https://x.com/UnitreeRobotics/status/2137506962111955271",
       "Weng on feedback": "https://x.com/Trinkle23897/status/2138141831519256609",
-      "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382"
+      "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382",
+      "Balance test": "https://x.com/ido_zuk/status/2138329586228474204"
     },
     "cover": "pen",
     "size": "365 B",
@@ -365,7 +366,8 @@
       "79 B": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit79.utf8",
       "80 B": "https://x.com/MancerAI_/status/2137703007429263416",
       "85 B": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/digit85.utf8",
-      "86 B": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit86.utf8"
+      "86 B": "https://github.com/Paulander/mnist-146/blob/4de54519a4050d3b59e13e2947d1a17180864657/compact_loop/digit86.utf8",
+      "Translation test": "https://x.com/loveCDaily/status/2138231120831426906"
     },
     "cover": "digits",
     "size": "78–154 B",
@@ -565,7 +567,9 @@
       "Experiments": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md",
       "Data": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/DATA.md",
       "X": "https://x.com/ShuaizhiC54843/status/2138191238205780321",
-      "Overview": "https://x.com/ShuaizhiC54843/status/2138194152148123741"
+      "Overview": "https://x.com/ShuaizhiC54843/status/2138194152148123741",
+      "Paper": "https://arxiv.org/abs/2612.48218",
+      "Paper thread": "https://x.com/ShuaizhiC54843/status/2138483941577568338"
     },
     "scope": {
       "kind": "named",
@@ -595,7 +599,8 @@
       "Prompt": "https://github.com/Trinkle23897/beating-neural-nets/tree/main/prompts/go",
       "Teacher vs program": "https://x.com/Trinkle23897/status/2137966330502639952",
       "Independent analysis": "https://alanchen.me/blog/models-that-write-go-programs/",
-      "Analysis post": "https://x.com/AlanJiaqiChen/status/2136990316372844676"
+      "Analysis post": "https://x.com/AlanJiaqiChen/status/2136990316372844676",
+      "Search comparison": "https://x.com/edward40e/status/2138356357569085583"
     },
     "scope": {
       "kind": "named",
@@ -1354,6 +1359,40 @@
       "why": [
         "The game interface supplies match evidence for a coding model to revise a policy. The evaluation separates development games from held-out games.",
         "模型依据对局反馈修改可执行策略，开发对局与留出测试分开。"
+      ]
+    }
+  },
+  {
+    "id": "penlogic",
+    "category": "algorithms",
+    "name": [
+      "PenLogic · BIG-Bench Hard",
+      "PenLogic · BIG-Bench Hard"
+    ],
+    "author": "Trevor Martin",
+    "year": 2026,
+    "summary": [
+      "A Python solver answered 698 of 1,080 questions correctly on a custom split. Changing two names alone broke all 120 object-tracking tests.",
+      "Python 程序在自定义划分的 1,080 道题中答对 698 道。交换物品任务只改两个人名，原版 120 道题全部答错。"
+    ],
+    "links": {
+      "Code": "https://github.com/tcmartin/penlogic",
+      "X": "https://x.com/Trev0rMartin/status/2138428206717763608",
+      "Essay": "https://github.com/tcmartin/penlogic/blob/e2538389df1c82cf58e9859e88e5a4e9eb5ab749/BLOG.md",
+      "Policy": "https://github.com/tcmartin/penlogic/blob/e2538389df1c82cf58e9859e88e5a4e9eb5ab749/solve.py",
+      "Results": "https://github.com/tcmartin/penlogic/blob/e2538389df1c82cf58e9859e88e5a4e9eb5ab749/final.log",
+      "Assignment test": "https://github.com/tcmartin/penlogic/blob/e2538389df1c82cf58e9859e88e5a4e9eb5ab749/transfer.py"
+    },
+    "detail": [
+      "The program includes a vocabulary extracted from Qwen3.5-0.8B. It beat saved model answers in 464 of 638 non-ties (72.7%). Counting its 349 abstentions as misses gives 64.6% accuracy. A later parser restored 120/120 on renamed swaps. The interactive puzzles trace the two solvers on small examples.",
+      "程序使用从 Qwen3.5-0.8B 提取的词表。在双方成绩不同的 638 题中，程序胜出 464 题（72.7%）。把 349 次弃答计入错误，全体准确率为 64.6%。后续解析器在改名测试上恢复到 120/120。互动示例可追踪这两版程序。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/tcmartin/penlogic/blob/e2538389df1c82cf58e9859e88e5a4e9eb5ab749/BLOG.md",
+      "why": [
+        "The author describes using development questions to revise a rule solver, freezing it for comparison and then testing a separate repair.",
+        "作者描述了根据开发题修订规则、冻结程序对照评测，再单独检验修订方案的过程。"
       ]
     }
   },
@@ -2703,6 +2742,41 @@
     "release": "5ff98aa107f3326cef1c5fc96ab97d45a1784c9f"
   },
   {
+    "id": "pusht2032",
+    "category": "control",
+    "name": [
+      "Push-T · RGB contact selection",
+      "Push-T · RGB 接触点选择"
+    ],
+    "author": "Chorispora",
+    "year": 2026,
+    "summary": [
+      "A 96 × 96 RGB frame guides a disc around a T. The author reports 500/500 public starts and 5,000/5,000 additional starts above 95% coverage.",
+      "圆盘只靠 96 × 96 的 RGB 图像推 T 形块。作者记录中的 500 个公开开局和 5,000 个追加开局都达到超过 95% 的目标覆盖率。"
+    ],
+    "links": {
+      "Code": "https://github.com/Chorispora/pusht-2kb",
+      "X": "https://x.com/Chorispto/status/2138340203630833729",
+      "Policy": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/policy.py",
+      "Protocol": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/results/plan.json",
+      "Results": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/results/public.csv",
+      "Holdout": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/results/fresh.csv"
+    },
+    "detail": [
+      "The controller scores 21 contacts, picks a waypoint and estimates the next disc position from earlier targets. The browser follows gym-pusht 0.1.8. Across 12 starts, its 621 commands, 633 images and 12 outcomes matched an independent native run. The author’s 5,500 logs cover a larger set.",
+      "程序为 21 个接触点打分、选择路径点，根据先前目标推算圆盘下次的位置。浏览器使用 gym-pusht 0.1.8 的设置。抽查 12 个开局，621 条指令、633 帧图像和 12 个终局结果与原生运行一致。5,500 局是作者的公开记录。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/README.md",
+      "why": [
+        "The author describes how Codex revised the geometric rules after watching failed simulation episodes in the Heuristic Learning challenge.",
+        "作者受启发式学习挑战启发，记录了 Codex 如何根据仿真失败回合改写几何规则。"
+      ]
+    },
+    "size": "2,032 B"
+  },
+  {
     "id": "deng",
     "category": "control",
     "name": [
@@ -3071,18 +3145,19 @@
       "G1 · recovering from a push",
       "G1 · 行走中受推恢复"
     ],
-    "author": "jingze4042",
+    "author": "Jingze Zhang",
     "year": 2026,
     "summary": [
-      "The G1 recovered from all 96 pushes at 40 N and 61 of 96 at 60 N. Each push lasted 100 ms.",
-      "G1 在 40 牛推力下 96 次全部恢复，在 60 牛下恢复 61 次。每次推力持续 100 毫秒。"
+      "The simulated G1 recovered from all 96 pushes at each of 30 N and 40 N, then 61 of 96 at 60 N. Each push lasted 100 ms.",
+      "仿真中 G1 在 30 牛和 40 牛两档下各恢复 96/96 次，在 60 牛下恢复 61/96 次。每次推力持续 100 毫秒。"
     ],
     "links": {
-      "X": "https://x.com/jingze4042/status/2137995146826588307"
+      "X": "https://x.com/jingze4042/status/2137995146826588307",
+      "Inputs": "https://x.com/jingze4042/status/2137995395225780557"
     },
     "detail": [
-      "The 996 B Python function sets joint targets. A separate 500 Hz PD controller tracks them. The author reports 96 successful speed trials with randomized conditions. The push test fixes friction at 0.8 and speed at 0.3 m/s and covers twelve directions.",
-      "996 字节的 Python 函数给出关节目标，另有 500 Hz 的关节 PD 控制器负责跟踪。作者报告随机条件下的速度测试 96 次均通过。推力测试把摩擦系数固定为 0.8，行走速度固定为 0.3 米每秒，覆盖 12 个方向。"
+      "The Python policy reads velocity commands, time, pelvis orientation and angular velocity. A separate 500 Hz PD loop tracks its 29 joint targets. The author reports 96/96 speed trials across variations in friction (0.65–1.05), payload, heading, IMU noise and control delay. A separate test pushed the pelvis from 12 directions at 0.3 m/s and friction 0.8.",
+      "Python 策略读取速度指令、时间、骨盆姿态与角速度，输出 29 个目标关节角，再由独立的 500 Hz PD 控制器跟踪。作者在随机摩擦系数（0.65–1.05）、负载、朝向、惯性测量噪声和控制延迟下报告 96/96 次速度跟踪通过。另一组实验固定速度 0.3 米每秒、摩擦系数 0.8，从 12 个方向推骨盆。"
     ],
     "scope": {
       "kind": "unknown",
@@ -3093,6 +3168,227 @@
       ]
     },
     "size": "996 B"
+  },
+  {
+    "id": "g1-1318",
+    "category": "control",
+    "name": [
+      "G1 · stand up and return",
+      "G1 · 起身与回到原路"
+    ],
+    "author": "Zen Cao",
+    "year": 2026,
+    "summary": [
+      "A one-line controller gets the G1 back on its feet and steers it toward its previous path in MuJoCo.",
+      "一行程序让 MuJoCo 中的 G1 跌倒后重新站起，转回先前的路线。"
+    ],
+    "links": {
+      "X": "https://x.com/ZenCao2/status/2138370446269780158",
+      "Code": "https://x.com/ZenCao2/status/2138387559755751545",
+      "Challenge reply": "https://x.com/ZenCao2/status/2138472389738648058"
+    },
+    "detail": [
+      "The compact post decodes to 1,557 bytes of Python and NumPy. The controller combines a heading command, time and inertial measurements with state it keeps between calls. The author illustrates recovery in simulation. No set of independent hardware trials accompanies this clip.",
+      "原帖解包后得到 1,557 字节的 Python 和 NumPy 源码。控制器结合航向指令、时间、惯性测量值和前几拍的内部状态。作者展示了仿真中的恢复过程，未随视频提供独立真机试验记录。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/ZenCao2/status/2138387559755751545",
+      "why": [
+        "The posts make the controller inspectable and include an ablation. Repeating the run also requires the sensor order, robot model and trial harness.",
+        "作者给出完整策略及消融图。要重跑还需对齐传感器顺序、机器人模型与试验设置。"
+      ]
+    },
+    "size": "1,318 B"
+  },
+  {
+    "id": "g1-sports",
+    "category": "control",
+    "name": [
+      "G1 · seven sports",
+      "G1 · 七项球类运动"
+    ],
+    "author": "Advay",
+    "year": 2026,
+    "summary": [
+      "Seven Python controllers adjust shots, kicks and swings in MuJoCo. The author reports 2,048/2,048 tests across a custom simulator.",
+      "七段 Python 策略在 MuJoCo 中控制投篮、踢球和挥拍。作者在自建仿真环境中合计报告 2,048/2,048 次测试通过。"
+    ],
+    "links": {
+      "X": "https://x.com/advay_c/status/2138152069487899115",
+      "Basketball": "https://x.com/advay_c/status/2138156150453321991",
+      "Badminton": "https://x.com/advay_c/status/2138156785718407592",
+      "Table tennis": "https://x.com/advay_c/status/2138157023929700650",
+      "Soccer": "https://x.com/advay_c/status/2138157250778706020",
+      "Volleyball": "https://x.com/advay_c/status/2138157507344253213",
+      "Dodgeball": "https://x.com/advay_c/status/2138157748328054819",
+      "Baseball": "https://x.com/advay_c/status/2138157854703976457"
+    },
+    "detail": [
+      "The table tennis program changes contact time with serve speed. The soccer program changes ankle angle with ball position. The 3,104 B count sums seven separately tuned programs, including constants. The posts share the programs and clips. Repeating the tests would also require the scenes, control interfaces and scoring code.",
+      "乒乓球程序按来球速度调整触球时刻，足球程序按球的初始位置改变脚踝角度。3,104 字节是七个独立调参的程序及常量之和。帖子提供代码和录像，要复测还需场景、控制接口和判分程序。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://x.com/advay_c/status/2138152069487899115",
+      "why": [
+        "The author selected motion timings and angles by trying candidate moves and scoring their outcomes in simulation.",
+        "作者在仿真中尝试多组动作，用结果筛选时序和角度。"
+      ]
+    },
+    "size": "3,104 B"
+  },
+  {
+    "id": "advay-fetch",
+    "category": "control",
+    "name": [
+      "Fetch and Shadow Hand · target holding",
+      "Fetch 与 Shadow Hand · 保持目标位置"
+    ],
+    "author": "Advay",
+    "year": 2026,
+    "summary": [
+      "Two small controllers hold a cube or maintain fingertip targets. The author reports 1,024/1,024 for Fetch and 948/1,024 for Shadow Hand.",
+      "两段小程序分别把方块保持在目标位置或让指尖保持目标姿态。作者报告 Fetch 通过 1,024/1,024，Shadow Hand 通过 948/1,024。"
+    ],
+    "links": {
+      "X": "https://x.com/advay_c/status/2138150529062563918"
+    },
+    "detail": [
+      "The two scripts total 801 bytes. Changing a single digit lowered Fetch’s success rate to 12.5% in the author’s simulator. The comparison measures sensitivity to a controller constant.",
+      "两段代码合计 801 字节。作者在自建模拟器中改动一个数字，Fetch 成功率就降到 12.5%。这项对比检验了控制器对常数的敏感性。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://x.com/advay_c/status/2138150529062563918",
+      "why": [
+        "The author used heuristic search to tune both policies in a custom simulator.",
+        "作者在自建仿真环境中用启发式搜索调整两套策略。"
+      ]
+    },
+    "size": "801 B"
+  },
+  {
+    "id": "shanning",
+    "category": "control",
+    "name": [
+      "Musculoskeletal walking and push recovery",
+      "肌骨模型行走与受推恢复"
+    ],
+    "author": "Shanning Zhuang",
+    "year": 2026,
+    "summary": [
+      "A simulated body with 700 muscles walks and runs. A follow-up explores how a running controller identifies a push, an added load and a change in friction.",
+      "首个仿真演示用约 700 块肌肉驱动行走和跑步。后续实验展示了跑步时如何识别外推、负重和摩擦变化。"
+    ],
+    "links": {
+      "X": "https://x.com/ShanningZhuang/status/2138113947773600111",
+      "Follow-up": "https://x.com/ShanningZhuang/status/2138232693754298771",
+      "Method": "https://x.com/ShanningZhuang/status/2138232925783216601"
+    },
+    "detail": [
+      "The follow-up combines a 0.56 s running cycle with phase-specific LQR feedback and joint PD at 500 Hz. Its author reports estimating a 125 N lateral force in 20 ms, locating a 4 kg load in 160 ms and identifying a friction change in 80 ms. These timings measure estimation in individual examples. They give no recovery rate.",
+      "后续控制器以 0.56 秒为跑步周期，在各相位用时变 LQR 纠偏，底层关节 PD 以 500 Hz 运行。作者分别展示了 20 毫秒估出 125 牛侧推力、160 毫秒辨识 4 公斤负重及其位置、80 毫秒辨识摩擦变化。这些时间衡量单次辨识速度，无法据此计算恢复成功率。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/ShanningZhuang/status/2138232925783216601",
+      "why": [
+        "The posts describe Codex experiments and online parameter estimation but do not provide the controller or the simulation setup for an independent run.",
+        "作者描述了 Codex 的实验和在线参数辨识。帖子未给出独立复现实验所需的控制器与仿真配置。"
+      ]
+    }
+  },
+  {
+    "id": "dhav1",
+    "category": "control",
+    "name": [
+      "DHAV-1 · quadruped trot",
+      "DHAV-1 · 四足小跑"
+    ],
+    "author": "Nimesh Khandelwal",
+    "year": 2026,
+    "summary": [
+      "The 17.8 kg quadruped reached 1.18 m/s in MuJoCo and stayed upright in 72/72 push trials, according to its author.",
+      "作者报告，重 17.8 公斤的四足机器人在 MuJoCo 中最高达到 1.18 米每秒，72 次受推试验均保持站立。"
+    ],
+    "links": {
+      "X": "https://x.com/nimesh6798/status/2138213731415052406",
+      "Follow-up": "https://x.com/nimesh6798/status/2138213864810623089"
+    },
+    "detail": [
+      "The strongest reported pushes were 105 N for 100 ms. The video shows 13 lines of Python at 0:04–0:11. Repeating the test needs the robot model, actuation settings and trial protocol.",
+      "作者报告最大推力为 105 牛，持续 100 毫秒。视频第 4 至 11 秒可见 13 行 Python。重现实验还需机器人模型、执行器设置和评测流程。"
+    ],
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/nimesh6798/status/2138213731415052406",
+      "why": [
+        "The author credits Weng and the 996 B G1 policy. The report describes how the controller was tested but gives few details of how feedback changed it.",
+        "作者提到翁家翌及 996 字节 G1 策略。帖子描述了测试，较少涉及反馈如何改变控制器。"
+      ]
+    },
+    "size": "994 B"
+  },
+  {
+    "id": "hand-walk",
+    "category": "control",
+    "name": [
+      "Walking on a hand while carrying an object",
+      "灵巧手负重行走"
+    ],
+    "author": "@ysysimon",
+    "year": 2026,
+    "summary": [
+      "A MuJoCo controller makes a robotic hand walk while holding an object. The author shows two hand designs.",
+      "在 MuJoCo 仿真中，机械手一边拿东西一边走。作者展示了两种型号的手。"
+    ],
+    "links": {
+      "X": "https://x.com/ysysimon/status/2138406899779604876"
+    },
+    "detail": [
+      "The clip illustrates a transfer between simulated hands. The post gives no count of trials, hardware tests or downloadable environment.",
+      "视频展示了两种仿真手上的效果。帖子未给出试验次数、真机测试或可下载的环境。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://x.com/ysysimon/status/2138406899779604876",
+      "why": [
+        "The author describes repeated rounds of failure diagnosis in MuJoCo, code changes by Codex and new rollouts.",
+        "作者描述了 Codex 反复诊断 MuJoCo 中的失败原因、修改控制算法并重跑的过程。"
+      ]
+    }
+  },
+  {
+    "id": "shuai-sim2real",
+    "category": "control",
+    "name": [
+      "Dexterous manipulation from a video of the setup",
+      "用场景视频搭建灵巧操作仿真"
+    ],
+    "author": "Shuai Yang",
+    "year": 2026,
+    "summary": [
+      "The author reports transferring a dexterous manipulation program from simulation to hardware after using one video to build the scene.",
+      "作者报告用一段视频搭建仿真场景，再把灵巧操作程序从仿真迁移到真机。"
+    ],
+    "links": {
+      "X": "https://x.com/ShuaiYANG_03/status/2138314902385336399",
+      "Method": "https://x.com/ShuaiYANG_03/status/2138315885404364910",
+      "Simulation": "https://x.com/ShuaiYANG_03/status/2138316549882781963"
+    },
+    "detail": [
+      "The posts show the physical setup and a simulation rollout. The author reports no hardware tuning. The available clips do not establish a success rate across randomized starts.",
+      "帖子展示了实物装置和一次仿真运行。作者称部署前未在真机调参。仅凭这些片段无法计算随机开局的成功率。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/ShuaiYANG_03/status/2138315885404364910",
+      "why": [
+        "The author describes a coding agent practicing in a simulated copy of the workspace before transferring the program to the physical hand.",
+        "据作者说明，编程智能体在复建的仿真场景里试验，再把程序迁移到实体手。"
+      ]
+    }
   },
   {
     "id": "maskless",
@@ -3266,25 +3562,27 @@
       "RUHL · RoboDojo",
       "RUHL · RoboDojo"
     ],
-    "author": "xwzhang221",
+    "author": "Xingwu Zhang",
     "year": 2026,
     "summary": [
-      "An agent revises dual-arm policies after examining failed trials. The authors report 86.4% across 44 completed RoboDojo Agent Track tasks.",
-      "智能体查看失败试验后改写双臂策略。作者报告在完成评测的 44 项 RoboDojo Agent Track 任务上总体为 86.4%。"
+      "Dual-arm policies use RGB and robot state. The author reports a 90.66% mean task score and 85.19% episode success across 46 RoboDojo configurations.",
+      "双臂程序读取 RGB 图像和机器人状态。作者报告 46 种 RoboDojo 配置的平均任务得分为 90.66%，整局成功率为 85.19%。"
     ],
     "links": {
-      "Code": "https://github.com/xwzhang221/RUHL",
       "Project": "https://xwzhang221.github.io/RUHL/",
-      "Protocol": "https://github.com/xwzhang221/RUHL/blob/0edc02506addd3204abd134b6cb9dd9e0c5f8eef/docs/workflow.md",
-      "Inputs": "https://github.com/xwzhang221/RUHL/blob/0edc02506addd3204abd134b6cb9dd9e0c5f8eef/XPolicyLab/policy/RUHL/deploy.py"
+      "Code": "https://github.com/xwzhang221/RUHL",
+      "Protocol": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/workflow.md",
+      "Inputs": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/XPolicyLab/policy/RUHL/deploy.py",
+      "Router": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/XPolicyLab/policy/RUHL/router.py#L16-L52",
+      "Rules": "https://robodojo-benchmark.com/leaderboard/agent-rule"
     },
     "detail": [
-      "Python reads head and wrist RGB, camera calibration, joint state and a language instruction. The deployment interface limits what the policy can read. The reported aggregate covers the released seed-0 evaluations, including memory tasks and precision manipulation.",
-      "Python 读取头部与腕部彩色图像、相机标定、机械臂本体状态和文字指令。部署接口限制策略可见的信息。上述成绩来自公开的 0 号种子评测，涵盖记忆与精细操作等任务。"
+      "An instruction selects a Python routine. It uses head and wrist images, camera calibration and robot state. Across 1,700 seed-0 simulation episodes, the reported score averages memory, precision, long-horizon and generalization. The author used failure cases to revise task-specific code. These are project results. RoboDojo’s agent rules restrict task-specific scripts and benchmark feedback during development.",
+      "指令决定调用哪段 Python 程序。程序使用头部和腕部图像、相机标定与机器人状态。作者在种子 0 的 1,700 个仿真回合上评测，综合分是记忆、精度、长程、泛化四项的平均。项目依据失败样例修订特定任务的代码。RoboDojo 的智能体赛道限制专用脚本和开发时使用评测反馈，以上为项目自报结果。"
     ],
     "scope": {
       "kind": "named",
-      "source": "https://github.com/xwzhang221/RUHL/blob/0edc02506addd3204abd134b6cb9dd9e0c5f8eef/docs/workflow.md",
+      "source": "https://github.com/xwzhang221/RUHL/blob/ec38d04bb5511ff43bd4b3a071b4c8588ea43e71/docs/workflow.md",
       "why": [
         "The workflow includes an observation check, failure analysis and policy revision before evaluation.",
         "流程包含观测检查、失败分析和评测前的策略修订。"
@@ -3310,11 +3608,15 @@
       "G1": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/pivot_lite.py",
       "Baxter": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/baxter.cpp",
       "Tracking": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/gap_return.py",
-      "Method": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/skills/heuristic-learning/SKILL.en.md"
+      "Method": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/skills/heuristic-learning/SKILL.en.md",
+      "X": "https://x.com/jiachenzen9oxr/status/2138315214953259332",
+      "Camera": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/compact/hz604.py",
+      "Results": "https://github.com/giogio444/heuristic-learning/blob/6172f08db58723af49ecdb24c9fa491bbb4c5415/docs/evaluation.md",
+      "Camera post": "https://x.com/jiachenzen9oxr/status/2138315081930907701"
     },
     "detail": [
-      "The authors change how modules share information and replay cases where a rule disagrees with an existing component. For example, the SportsMOT experiment holds the detector fixed and changes how boxes are linked across frames. Its timing comparison covers association only.",
-      "作者同时改动模块之间传递的信息，并复查规则与已有组件决策不同的样本。例如，SportsMOT 实验固定检测器，改写相邻帧之间的框关联规则，计时对比只覆盖关联阶段。"
+      "The authors revised intermediate representations against the final task. Both G1 retargeters completed 51/52 clips with the same frozen SONIC controller. The tracking experiment kept detections fixed and sped up association from 22.595 to 0.152 ms/frame. That ratio covers only the step linking boxes across frames.",
+      "作者对照任务结果修改模块之间传递的信息。两套 G1 重定向算法都由同一个冻结的 SONIC 控制器执行，各完成 51/52 段。跟踪实验固定检测框，帧间关联从 22.595 降至 0.152 毫秒/帧。这个加速比只覆盖关联步骤。"
     ],
     "scope": {
       "kind": "named",
@@ -3322,6 +3624,39 @@
       "why": [
         "The authors describe using end-task results to improve both individual rules and the inputs passed between them.",
         "作者用最终任务表现来改进模块规则及模块之间传递的信息。"
+      ]
+    }
+  },
+  {
+    "id": "evolved-nir",
+    "category": "recognition",
+    "name": [
+      "Evolved NIR · spectral regression",
+      "Evolved NIR · 光谱回归"
+    ],
+    "author": "ranxxxyu",
+    "year": 2026,
+    "summary": [
+      "A program estimates properties of meat and diesel from near-infrared spectra. Two targets missed the project’s holdout criterion.",
+      "程序从近红外光谱估计肉样与柴油的性质。两项指标未通过项目预设的留出检验。"
+    ],
+    "links": {
+      "Code": "https://github.com/ranxxxyu/evolved-nir",
+      "X": "https://x.com/Comz0814/status/2138109102270369978",
+      "Follow-up": "https://x.com/Comz0814/status/2138109114790330446",
+      "Results": "https://github.com/ranxxxyu/evolved-nir/blob/76727bd81966d0312c98100a0ea17d674f380175/results/holdout_verdict.json#L1096-L1133",
+      "Demo": "https://ranxxxyu.github.io/evolved-nir/"
+    },
+    "detail": [
+      "The original verdict was KILL. Relative to cross-validation, holdout error rose 43.56% for moisture and 27.62% for density, above the 25% limit. The browser uses the released fitted state (1,852,561 B in the source experiment). All 1,422 traced predictions matched the author’s JavaScript.",
+      "原项目判定为 KILL。水分与密度的留出误差比交叉验证分别增加 43.56% 和 27.62%，超过 25% 上限。网页运行作者发布的拟合结果（源实验中占 1,852,561 字节）。1,422 次逐步预测与作者的 JavaScript 结果一致。"
+    ],
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/ranxxxyu/evolved-nir/blob/76727bd81966d0312c98100a0ea17d674f380175/README.md",
+      "why": [
+        "The project searches spectral transformations and fits numerical state on calibration data. Separate holdout tests evaluate the selected program.",
+        "项目搜索光谱变换，用标定数据拟合参数，再在留出样本上评估选中的程序。"
       ]
     }
   },
@@ -3436,7 +3771,7 @@
       "JEPA · 2,985 B",
       "JEPA · 2,985 字节"
     ],
-    "author": "moyi-dong",
+    "author": "Yiru Dong",
     "year": 2026,
     "summary": [
       "The controller checks every letter while reaching and redirects the arm when one shifts by more than 10 mm along any axis.",
@@ -3447,7 +3782,8 @@
       "Readable": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/sim/policy_readable.py",
       "Protocol": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/README.md",
       "Seeds": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/results/plan.json",
-      "Score": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/sim/eval.py"
+      "Score": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/sim/eval.py",
+      "X": "https://x.com/Moyiaw/status/2138295196953858197"
     },
     "detail": [
       "The policy reads simulator poses and joint feedback. The author reports 1,500 standard and 1,500 shifted successes on paired seeds in reconstructed Copula scenes. The earbud test adds a passive lid and checks that the arm closes it.",
@@ -3462,6 +3798,73 @@
       ]
     },
     "size": "2,985 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "word-switch",
+    "category": "control",
+    "name": [
+      "Spell a moving target",
+      "中途换词的拼字挑战"
+    ],
+    "author": "Angrycain",
+    "year": 2026,
+    "summary": [
+      "Change the target from JEPA to CODE after two moves. Four RGB policies show why a gripper has to read the target again.",
+      "走完两步后，把目标从 JEPA 换成 CODE。对照四版 RGB 策略，看看夹爪为何需要再次读图。"
+    ],
+    "links": {
+      "Code": "https://github.com/Angrycain/heuristic-learning-jepa",
+      "Policy": "https://github.com/Angrycain/heuristic-learning-jepa/blob/756cfabe2702c6898076cedb0f3fb30c3a92b88d/policy.py",
+      "Results": "https://github.com/Angrycain/heuristic-learning-jepa/blob/756cfabe2702c6898076cedb0f3fb30c3a92b88d/holdout.csv",
+      "Protocol": "https://github.com/Angrycain/heuristic-learning-jepa/blob/756cfabe2702c6898076cedb0f3fb30c3a92b88d/holdout.py",
+      "Simulation": "https://github.com/Angrycain/heuristic-learning-jepa/blob/756cfabe2702c6898076cedb0f3fb30c3a92b88d/physics.py"
+    },
+    "detail": [
+      "This experiment extends the spelling task alone. A two-finger gantry reads a synthetic overhead image and moves one tile at a time. The final version solved 400/400 word changes and 321/400 combined disturbances in the author’s logs. Native Python and Chrome agreed on the 11 episodes we checked, including a miss with a rotated tile.",
+      "该实验单独扩展了拼字任务。双指龙门夹爪读取合成俯视图，每次移动一块字牌。作者记录中，最终版中途改词通过 400/400，组合扰动通过 321/400。本站抽查 11 局，原生 Python 与 Chrome 结果一致，包含一次字牌角度偏差导致的失败。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Angrycain/heuristic-learning-jepa/blob/756cfabe2702c6898076cedb0f3fb30c3a92b88d/README.md",
+      "why": [
+        "Failed plans led to repeated readings of the card, orientation checks and a way to pick up a misaligned tile again. Try each revision on the same starting layout.",
+        "作者从失败局中加入重读目标、检查方向和重新抓取歪斜字牌的步骤。可以在相同开局下切换四版程序。"
+      ]
+    },
+    "size": "2,619 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "jepa3633",
+    "category": "control",
+    "name": [
+      "JEPA · 3,633 B from RGB",
+      "JEPA · 3,633 字节的 RGB 策略"
+    ],
+    "author": "@Toutou035",
+    "year": 2026,
+    "summary": [
+      "A controller infers which of five tasks to perform from the image. The author reports 1,000/1,000 randomized trials in MuJoCo.",
+      "控制器据图判断需要完成五项任务中的哪一项。作者报告在 MuJoCo 中通过 1,000/1,000 次随机试验。"
+    ],
+    "links": {
+      "X": "https://x.com/Toutou035/status/2138243389007298723",
+      "Vision": "https://x.com/Toutou035/status/2138243877207433632"
+    },
+    "detail": [
+      "The published vision function groups pixels by color, fits a rotated rectangle to each group and turns the center and angle into planar coordinates. The post gives a video and this function. The full control program, environment and test seeds are still needed to rerun the trials.",
+      "已公开的视觉函数按颜色分组，用最小外接矩形估计每组的位置与朝向，再换算成平面坐标。原帖附有视频和这段函数。完整控制程序、环境与测试种子仍待补齐。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/Toutou035/status/2138243877207433632",
+      "why": [
+        "The author describes how Astra inspected failed trajectories, searched control parameters and compressed the resulting policy.",
+        "作者说明 Astra 如何分析失败轨迹、搜索控制参数，再压缩最终策略。"
+      ]
+    },
+    "size": "3,633 B",
     "topic": "solved-jepa"
   },
   {
@@ -3854,7 +4257,7 @@
       "Code-based whole-body tracking · X2 Ultra",
       "Code-based whole-body tracking · X2 Ultra"
     ],
-    "author": "fxxie2",
+    "author": "Fengze Xie et al.",
     "year": 2026,
     "summary": [
       "An AgiBot X2 Ultra follows a motion reference while a feedback controller places its feet and times the next jump.",
@@ -3864,7 +4267,8 @@
       "Code": "https://github.com/fxxie2/cbwbt_blog",
       "Project": "https://fxxie2.github.io/cbwbt_blog/",
       "Policy": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/controller.py",
-      "Planner": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/plan.c"
+      "Planner": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/plan.c",
+      "X": "https://x.com/xie_fengze32905/status/2138193552928821454"
     },
     "detail": [
       "Coding agents changed the program after simulated trials. The controller uses two small tables computed from the robot model for flips and handstands. The project also compares a learned controller and tests impacts during motion.",
@@ -4132,17 +4536,18 @@
       "ELF3 walking",
       "ELF3 行走"
     ],
-    "author": "MineSunshineone",
+    "author": "BXI Robotics · MineSunshineone",
     "year": 2026,
     "summary": [
-      "A 43 kg humanoid uses inertial and joint readings to estimate its velocity, shift weight and choose where to step.",
-      "一台 43 公斤的人形机器人从惯性与关节读数估计速度和双脚承重，实时调整落脚点。"
+      "The full 14,941 B feedback policy passed 12/12 basic and 27/48 independent flat-ground simulations. A separate 941 B formula produces 31 joint targets.",
+      "14,941 字节的完整反馈策略在平地仿真中通过 12/12 项基础测试、27/48 项独立验证。另有 941 字节的公式用于生成 31 个目标关节角。"
     ],
     "links": {
       "Code": "https://github.com/MineSunshineone/elf3-heuristic-learning",
       "Policy": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/magic.py",
       "Source": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/policy/heuristic_walk.py",
-      "Results": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/reports/scorecard.json"
+      "Results": "https://github.com/MineSunshineone/elf3-heuristic-learning/blob/faccdd84fc9f02d219c40d15a6d1533c262bc2fa/reports/scorecard.json",
+      "X": "https://x.com/bxirobotics/status/2138470115851276326"
     },
     "detail": [
       "After each fall the developer inspected the sensor traces, edited the rules and reran the same seeds. The full program passed 12 of 12 basic starts, 33 of 48 randomized starts, 27 of 48 independent flat trials and 24 of 48 trials including slopes. An older hardware clip shows a person helping the robot.",

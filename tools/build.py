@@ -40,7 +40,7 @@ def discussion_links(records):
     items = {}
     for entry in records:
         links = entry.get('links', {})
-        if entry['id'] not in {'lambda-star', 'wukong-hl', 'codetrack'} and not any(
+        if entry['id'] not in {'lambda-star', 'wukong-hl', 'codetrack', 'penlogic'} and not any(
                 url.startswith('https://x.com/Trinkle23897/status/') for url in links.values()):
             continue
         items[entry['id']] = {k:v for k,v in links.items()
@@ -117,6 +117,7 @@ def generate():
     for key, variant in readme.VARIANTS.items():
         assert key in ids and variant['demo'] in readme.RUNNABLE
     bundle['variants'] = readme.VARIANTS
+    bundle['labels'] = readme.LABELS
     bundle['markdown'] = []
     for i, name in enumerate(('README.md', 'README.zh-CN.md')):
         content = readme.render(entries, media, load('results'), i, related, bundle['bibtex'])

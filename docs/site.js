@@ -15,7 +15,7 @@ const meanings={
   wsp:['The model tests weight edits and uses the results to revise a neural network.','模型测试权重改动的效果，再根据结果修改神经网络。'],
   model:['The input is a known pump command. The model predicts the sensor reading.','输入已知的水泵指令，模型预测传感器读数。'],
   benchmark:['A test for controllers. Each submission has its own development history.','基准评测控制器。各项提交的开发过程需要分别核实。'],
-  unknown:['The final program is public. Its discovery process remains unclear.','可查到最终程序，发现过程尚未确认。']
+  unknown:['Public descriptions or code give limited evidence of how feedback changed the program.','可查到方法说明或最终程序，反馈如何改变程序的证据有限。']
 };
 function changeScope(value){
   evidence=value;
@@ -29,61 +29,7 @@ $('#scope').onchange=ev=>changeScope(ev.target.value);
 
 const tr=(en,cn)=>zh?cn:en, pick=a=>a[+zh];
 const groups={all:['All','全部'],control:['Robotics','机器人'],jepa:['Solved JEPA & related','Solved JEPA 专题'],recognition:['Recognition','识别'],generation:['Generation','生成'],dynamics:['Dynamics','动力学'],games:['Games','游戏'],weights:['Weight space','权重空间'],algorithms:['Learning algorithms','学习算法'],discovery:['Benchmarks','策略评测'],essays:['Essays','文章'],live:['Runnable','可运行'],video:['With video','有视频']};
-const labels={
-  'R1 response':'R1 作者回应','Follow-up':'后续讨论','Assignment test':'分配测试',
-  'Noise comparison':'噪声对比','Independent analysis':'独立分析','Challenge reply':'挑战回帖',
-  'Pen diameter':'笔的直径','Author’s simulator':'作者模拟器','Analysis post':'分析原帖',
-  'Standing policy':'站立策略','Hardware question':'真机提问','Randomized trials':'随机试验',
-  'Both versions':'两个版本','On hardware safeguards':'真机保护措施','Hardware trials':'真机试验',
-  'Submission rules':'投稿要求','Holdout advice':'留出测试','Offline check':'离线核对',
-  'Teacher vs program':'模型与程序的胜率','Weng’s citation':'翁家翌提及','Simulation':'仿真',
-  'Ring trials':'套环试验','Overview':'概览',
-  'Simulation question':'仿真提问',
-  'Highway':'高速路','Roundabout':'环岛','Racetrack':'赛道',
-  'Version 0.2':'0.2 版发布帖','Release notes':'版本说明','Paired results':'配对结果','Check results':'核对试验记录',
-  'Head model':'头部代码','Views':'八视图','Experiment':'实验',
-  'Feature walkthrough':'特征解读',
-  'One bit':'改一位',
-  'Balls':'双球',
-  'Dice':'骰子',
-  'Trials':'试验记录',
-  'Links':'作者链接',
-  'Baseline':'基线',
-  'Benchmark':'基准',
-  'Release':'发布版本',
-  'Motion':'运动定义',
-  'Check':'检查脚本',
-  'Iterations':'迭代记录',
-  'Loss':'失败棋局',
-  'Voxel constraint':'体素限制',
-  'Field':'场程序',
-  'Search':'搜索过程',
-  'Photos':'原帖图片',
-  'Modeling tools':'建模工具',
-  'Discussion':'讨论',
-
-  'What counts as a model?':'模型有多大？',Runtime:'对话程序',Demo:'在线体验',  'Weng’s quote':'翁家翌引用',
-  'Code status':'代码发布说明',
-  'Weng’s reply':'翁家翌回复',
-  'Test results':'测试结果',Results:'成绩',Holdout:'独立测试',
-  'First policy':'原始策略','Revised policy':'修订策略',
-  'Pose policy':'位姿策略','Push tests':'推扰实验',
-  'Single flip':'单周控制器','Multiple flips':'多周控制器','Test protocol':'测试方法',
-  'Cube update':'魔方更新帖',
-  'Six-face solver':'六面复原源码',
-  'Push test':'反向推力实验',
-  'Second reply':'另一条回复',
-  'Slot transfer':'移杆入槽',
-  'Ring stacking':'双环套杆',
-  'Cube placement':'方块搬运',
-  'Correction':'作者更正',
-  'Phase 2':'第二阶段',
-  'Arbiter':'仲裁代码',
-  'Weng on Wu':'翁家翌引用 Wu',
-  'Weng on Wen':'翁家翌引用 Wen',
-  'Task video':'任务视频',
-  'Algorithm 13':'算法 13',
-  '100 rounds':'百轮实验','Folding towels':'叠毛巾','LEAP cube':'LEAP 方块旋转','Pen spinning':'转笔',Tests:'测试',Credits:'出处与许可',Release:'发布帖','Tykoo · Commentary':'Tykoo · 观点整理',Challenge:'原挑战',Archive:'压缩包',Calibration:'标定',Vision:'视觉',Refit:'权重拟合',Limits:'局限',Data:'数据',Usage:'用法',Comment:'相关讨论',Inspiration:'灵感来源',Context:'背景',Code:'代码',Task:'任务',Method:'方法',Loop:'控制循环',Rules:'规则',Scores:'评测',Bench:'测评页',Notebook:'笔记本',Essay:'原文',Project:'项目页',Paper:'论文',Prompt:'提示词',Control:'控制',Optimizer:'优化器','Other tasks':'其他任务','Full text':'全文',Report:'实验分析',History:'迭代记录',Policy:'策略',Prompts:'提示词',Video:'视频',Protocol:'实验设置'};
+const labels=window.catalog.labels;
 const paths={play:'M6 4 20 12 6 20Z',plus:'M4 12h16M12 4v16',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',arrow:'M4 12h16m-7-7 7 7-7 7',code:'m8 6-6 6 6 6m8-12 6 6-6 6',book:'M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4c-3 0-7 0-10 2v14',chart:'M3 20h18M5 16l5-8 4 6 6-11'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+k+'"><path d="'+paths[k]+'"/></svg>';
 function localizedLink(url,label){

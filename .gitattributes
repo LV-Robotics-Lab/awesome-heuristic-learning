@@ -11,3 +11,4 @@ docs/lab/pybot/runtime.txt -whitespace linguist-vendored
 docs/lab/loopback/loopback_hl/core.py whitespace=-blank-at-eof linguist-vendored
 docs/lab/jepalive/bridge.py -whitespace
 docs/lab/hopper/evaluator.py.txt -whitespace
+docs/lab/evolved-nir/nirEngine.js whitespace=-blank-at-eof linguist-vendored
