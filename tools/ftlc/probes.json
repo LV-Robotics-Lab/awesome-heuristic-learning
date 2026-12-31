@@ -1,0 +1,103 @@
+{
+  "chrome": "159.0.8154.113",
+  "ids": [
+    0,
+    18,
+    149,
+    211,
+    9999
+  ],
+  "variants": [
+    {
+      "id": "stroke",
+      "originals": [
+        7,
+        3,
+        8,
+        3,
+        6
+      ],
+      "views": 19,
+      "liveStops": 2983,
+      "reviewStops": 2983,
+      "bins": 63232,
+      "bytes": 7296,
+      "scoreChecks": 24320,
+      "returns": 19,
+      "cancellations": 5,
+      "paths": {
+        "f › hypot › wasm[3] › wasm[2]": 7626,
+        "f › hypot › wasm[3]": 12168,
+        "f › hypot": 13794,
+        "f › cos › wasm[15]": 1751838,
+        "f › sin › wasm[15]": 1751838,
+        "f › cos": 1765632,
+        "f › sin": 1765632,
+        "f › fmax": 5296896,
+        "f › pow": 2432
+      },
+      "extraPredictions": [
+        9,
+        9,
+        4,
+        6,
+        8,
+        4,
+        6,
+        8,
+        4,
+        8,
+        8,
+        4,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "jointspin",
+      "originals": [
+        7,
+        8,
+        8,
+        5,
+        6
+      ],
+      "views": 76,
+      "liveStops": 12312,
+      "reviewStops": 12312,
+      "bins": 301568,
+      "bytes": 21128,
+      "scoreChecks": 97280,
+      "returns": 19,
+      "cancellations": 5,
+      "paths": {
+        "f › hypot": 75392,
+        "f › cos › wasm[15]": 9574784,
+        "f › sin › wasm[15]": 9574784,
+        "f › cos": 9650176,
+        "f › sin": 9650176,
+        "f › fmax": 28950528,
+        "f › hypot › wasm[3] › wasm[2]": 39879,
+        "f › hypot › wasm[3]": 50704,
+        "f › pow": 9728
+      },
+      "extraPredictions": [
+        0,
+        1,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  ],
+  "closed": true
+}

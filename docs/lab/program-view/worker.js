@@ -4,7 +4,8 @@ let driver,session=-1,iterator,chain=Promise.resolve();
 const ctrl=new AbortController();
 async function handle({type,id,seq,payload,count}){
   if(type==='boot'){
-    const module=id==='g1-snowboard'?await import('../g1-snowboard/engine.js'):
+    const module=id==='ftlc'?await import('../ftlc/engine.js'):
+      id==='g1-snowboard'?await import('../g1-snowboard/engine.js'):
       id==='word-switch'?await import('../word-switch/engine.js'):
       id==='penlogic'?await import('../penlogic/engine.js'):
       id==='evolved-nir'?await import('../evolved-nir/engine.js'):

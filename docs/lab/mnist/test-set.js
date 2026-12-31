@@ -16,7 +16,7 @@ async function idx(name,hash,offset,length,signal){
   throw Error('Could not verify '+name);
 }
 
-async function dataset(signal){
+export async function dataset(signal){
   const [images,labels]=await Promise.all([
     idx('t10k-images-idx3-ubyte.gz','8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6',16,7840000,signal),
     idx('t10k-labels-idx1-ubyte.gz','f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6',8,10000,signal)

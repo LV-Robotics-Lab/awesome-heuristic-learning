@@ -8,7 +8,7 @@ const base=process.argv[2]||'http://127.0.0.1:4198/';
 const tasks=['pen','ball','go63','g1walk','r1','elf3','agendex','fivedemos','pixel','tiny-return','drive','mnist','imagenet','table-grid','maskless','codefield','langid','commands','emg','pybot','classic','loopback','flow','tanks','envpool','rps'];
 const choices=[
   ['#lambda-star','935'],['#penlogic','698'],['?pushPolicy=2032#pixel','621'],
-  ['#evolved-nir','1,422'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
+  ['#ftlc','9,912'],['#evolved-nir','1,422'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
   ['?condition=push&trial=44#codetrack','260,470'],['?elf=ccw#elf3','19.986'],
   ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#go63','105,412'],['#rps','321,040'],['#g1walk','551,000'],['#g1-snowboard','5,166'],['#g1-996','93/96'],['#g1flip','2,016'],['#zero-nn-g1','355'],['#agendex','962'],['?graspScene=belt#agendex','219'],['?graspScene=bowl&seed=20001#agendex','219'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#jepa-copula','128,536'],['?task=shuffle&layout=27#jepa-copula','54'],

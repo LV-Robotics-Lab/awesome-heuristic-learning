@@ -1,0 +1,24 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "flags": [
+    "-std=c23",
+    "-O3",
+    "-fno-fast-math"
+  ],
+  "platform": "darwin",
+  "arch": "arm64",
+  "rows": [
+    {
+      "id": "stroke",
+      "correct": 9912,
+      "changed": 0,
+      "sha256": "055ae478b7533618a96929d2b27695f76e9b1613c40c4b33be389668bd21ebfa"
+    },
+    {
+      "id": "jointspin",
+      "correct": 9641,
+      "changed": 0,
+      "sha256": "0f319e4eb2d119e538e9893a46aab4ae3a34cc5e882569235560aff5182a8ac0"
+    }
+  ]
+}

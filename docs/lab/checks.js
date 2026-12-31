@@ -510,6 +510,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('All reported numbers matched in 1,963 trials. The largest differences were 0.03107 mm and 0.07206°. Individual contact paths can differ.',
       '1,963 次实验的全部报告值完全一致。位置最大偏差 0.03107 毫米，角度最大偏差 0.07206°。接触过程可能有差别。'),
     'fivedemos/README.md','fivedemos/episodes.csv');
+  if(id==='ftlc')return row(t('catethos · two C classifiers','catethos · 两个 C 分类器'),
+    t('On 10,000 MNIST test images, native C, the original browser modules and the author’s predictions agreed image by image. The single view got 9,912 right. The four-view version got 9,641.',
+      'MNIST 公开测试集 10,000 张，原生 C、原版浏览器模块与作者预测逐图一致。单视角答对 9,912 张，四视角答对 9,641 张。'),
+    t('Six more four-view runs covered 90°, 180° and 270° at centers 13.5 and 14 with grayscale up to 255. All predictions held. These checks cover the published settings. The author used the test set during development.',
+      '另核对四视角版在中心 13.5 和 14、旋转 90°、180°、270°、灰度上限 255 下的六组测试，预测均未变。结论仅限上述设置。作者开发时参考过测试集。'),
+    'ftlc/README.md','ftlc/rotations.json',t('Results and digests','结果与摘要'));
   if(id==='ink396')return row('EvoCode · 396 B · NumPy + SciPy',
     t('Chrome reproduced 5,000 images from the original inputs. All 3,920,000 grayscale bytes matched Python. We also checked the noise, curve and pixel coordinates.',
       'Chrome 根据原始输入生成 5,000 张图像。3,920,000 个灰度字节全部与 Python 一致。另核对了噪声、曲线和像素坐标。'),

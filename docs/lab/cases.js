@@ -57,6 +57,7 @@ window.labCases = {
   'tiny-return':['Robot sports','机器人球类','Table tennis','864 B · Brotli','tt864'],
   drive:['Driving','自动驾驶','CarRacing-v3','996 B · JS','drive'],
   mnist:['MNIST','手写数字','MNIST','78–154 B','mnist'],
+  ftlc:['FTLC digits','FTLC 数字识别','catethos','992 / 975 B','ftlc'],
   ink396:['Digit generation','手写数字生成','MNIST','396 B','ink396'],
   cifar100:['Image classification','图像分类','CIFAR-100','1,624,148 B','cifar100/book'],
   imagenet:['Image classification','图像分类','ImageNet · 6.3','62.18 MiB','imagenet'],
