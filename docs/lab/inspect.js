@@ -1,6 +1,6 @@
 import {inspectHand} from './dex-keypoints/inspect.js';
 import {inspectWuji} from './wuji/inspect.js';
-import {guide} from './guide.js?v=fold1';
+import {guide} from './guide.js?v=drag1';
 
 function add(parent, tag, className, label) {
   const el=document.createElement(tag);

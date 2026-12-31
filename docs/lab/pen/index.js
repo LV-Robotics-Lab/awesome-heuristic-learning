@@ -144,6 +144,19 @@ export async function load({zh,signal,options,accelerate=true}) {
     throw new Error('Unexpected Dex5-S model. Use MuJoCo 3.15.0');
   }
   const staticFriction = model.dof_frictionloss.slice(0,22);
+  // The independent joint-loss study casts each limit to float64 before
+  // multiplying it and computing the span. Preserve the original float32
+  // subtraction for the default scene. Pen contact geometry never changes.
+  const {speed}=plant;
+  let kinetic=plant.kinetic,span=plant.span;
+  const drag=options?.jointDrag;
+  const study=!thick&&Number.isInteger(drag)&&drag>=2&&drag<=10;
+  if(study){
+    const factor=drag/10;
+    for(let j=0;j<22;j++)staticFriction[j]*=factor;
+    kinetic=kinetic.map(v=>v*factor);
+    span=kinetic.map((v,j)=>staticFriction[j]-v);
+  }
   const radius = model.geom_size[3*48], half = model.geom_size[3*48+1];
   if(Math.abs(radius - (thick ? .0088 : .008)) > 1e-9)throw new Error('Wrong pen radius');
   const packed = String.fromCodePoint(...(adjusted ? wideCodes : targetCodes));
@@ -160,8 +173,8 @@ export async function load({zh,signal,options,accelerate=true}) {
     const next = release ?? drops[Number(seed) - firstSeed] ?? heldOut(seed);
     if (!next) throw new RangeError('Dex5-S seed must be 845230–845357 or 1845230–1846253');
     drop = next;
-    mj.mj_resetData(model, data);
     model.dof_frictionloss.set(staticFriction);
+    mj.mj_resetData(model, data);
     data.qpos.fill(0,0,22);
     data.qpos.set(drop.q,22);
     mj.mj_forward(model,data);
@@ -172,7 +185,6 @@ export async function load({zh,signal,options,accelerate=true}) {
   }
 
   function advance() {
-    const {kinetic, span, speed} = plant;
     const f = model.dof_frictionloss, vel = data.qvel;
     for (let k=0; k<22; k++)
       f[k] = kinetic[k] + span[k] * mj.decay(-((vel[k]/speed)**2));
@@ -225,7 +237,8 @@ export async function load({zh,signal,options,accelerate=true}) {
     count++;
     if (!result && count >= ticksPerDrop)
       result = touched && turns()>=10 ? tr('Pass','通过') : tr('Fail','未通过');
-    yield {line:9-skip, value:data.time.toFixed(3)+' s'};
+    const loss=study?' · f₀ '+model.dof_frictionloss[0].toFixed(5)+' N·m':'';
+    yield {line:9-skip, value:data.time.toFixed(3)+' s'+loss};
     return Boolean(result);
   }
 
@@ -234,18 +247,20 @@ export async function load({zh,signal,options,accelerate=true}) {
       [tr('Result','结果'),result] : [tr('Pose','手势'),pose===null?'—':(pose+1)+' / 8']];
   }
   reset();
-  const trace=[...prelude,payload,...cycle];
+  const loop=cycle.slice();
+  if(study)loop[loop.length-1]='step_with_friction(max_steps=4, joint_scale='+(drag/10).toFixed(1)+')';
+  const trace=[...prelude,payload,...loop];
   // Absolute tick 0 is the beginning of the first encoded pose.
   // The old fixed comparison used the start chosen for seed 845230 (tick 36).
   function fixPhase(tick=null){
     if(tick!==null&&(!Number.isInteger(tick)||tick<0||tick>=48))throw new RangeError('Expected a tick in 0–47');
     fixed=tick;
     const setup=tick===null ? prelude : ['a = '+tick+'  # fixed starting tick'];
-    trace.splice(0,trace.length,...setup,payload,...cycle);
+    trace.splice(0,trace.length,...setup,payload,...loop);
   }
   function startTick(){
     return phase===null?null:((Math.floor(phase)%48)+48)%48;
   }
   return {mj,model,data,raw,lines:trace,source,tick,reset,readout,camera,dt,fixPhase,startTick,
-    getObservation:()=>measurement, poseIndex:()=>pose, packed, weights, original};
+    getObservation:()=>measurement, turns, poseIndex:()=>pose, packed, weights, original};
 }

@@ -22,7 +22,9 @@
       "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382",
       "Balance test": "https://x.com/ido_zuk/status/2138329586228474204",
       "Velocity limit": "https://x.com/ido_zuk/status/2138329590389194908",
-      "Off-center mass": "https://x.com/ido_zuk/status/2138329594948391065"
+      "Off-center mass": "https://x.com/ido_zuk/status/2138329594948391065",
+      "Joint friction": "https://github.com/NanguangChou/unitree-pen-spin-reproduction/tree/a21b32908e93a34159a15c2d13cbba803dfc066d",
+      "Paired releases": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/drag"
     },
     "cover": "pen",
     "size": "365 B",

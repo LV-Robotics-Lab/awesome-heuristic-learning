@@ -15,6 +15,7 @@ export function gripMenu(variant,t,svg){
   return '<label class="pen-grip"><select aria-label="'+t('Pen diameter, grip and mass','笔直径、抓握策略与重量')+'">'+
     '<optgroup label="'+t('Diameter and grip','粗细与抓握')+'">'+
     option('standard',t('16 mm · Original grip','16 mm · 原始抓握'))+
+    option('drag',t('16 mm · Joint friction','16 mm · 关节摩擦'))+
     option('wide',t('17.6 mm · Original grip','17.6 mm · 原始抓握'))+
     option('adjusted',t('17.6 mm · Adjusted grip','17.6 mm · 调整抓握'))+'</optgroup>'+
     '<optgroup label="'+t('Same release · PR 22','同一开局 · PR 22')+'">'+
@@ -57,7 +58,7 @@ export function controls(o,t,svg){
 
 export function destination(variant,mode,seed){
   const u=new URL(location.href);
-  for(const p of ['mass','motion','grip','phase','seed','line'])u.searchParams.delete(p);
+  for(const p of ['mass','motion','grip','jointDrag','phase','seed','line'])u.searchParams.delete(p);
   if(masses.includes(Number(variant))){
     u.hash='kori-load';u.searchParams.set('mass',variant);
     if(mode&&mode!=='record')u.searchParams.set('motion',mode);

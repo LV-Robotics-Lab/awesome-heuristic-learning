@@ -35,7 +35,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=orbit1';
-import {attachChecks} from './checks.js?v=arm1';
+import {attachChecks} from './checks.js?v=drag1';
 import {g1Family} from './g1flip/controls.js?v=o1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -49,8 +49,9 @@ import {sceneMenu} from './envpool/controls.js?v=traffic1';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
-import {annotations} from './inspect.js?v=fold1';
-import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=rulf1';
+import {annotations} from './inspect.js?v=drag1';
+import {jointDrag,dragMenu,dragNote} from './pen/drag.js';
+import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=drag1';
 import {reachControls} from './pen/reach/menu.js';
 import {rulfControls} from './pen/rulf/menu.js';
 const sweep=window.penSweep;
@@ -371,7 +372,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='g1-996')for(const k of ['newtons','angle','slot'])url.searchParams.delete(k);
     if(active==='codetrack')for(const k of ['condition','trial'])url.searchParams.delete(k);
     if(active==='g1flip')for(const k of ['ground','turns','hold'])url.searchParams.delete(k);
-    if(active==='pen')for(const p of ['grip','seed','phase'])url.searchParams.delete(p);
+    if(active==='pen')for(const p of ['grip','seed','phase','jointDrag'])url.searchParams.delete(p);
     if(active==='cbwbt')for(const p of ['clip','condition','budget','level','seed'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='loopback')for(const k of ['bench','controller','stress','seed'])url.searchParams.delete(k);
@@ -542,7 +543,8 @@ function choose(id,scroll=false,restore=null){
   const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
   const reach=id==='pen'?reachControls(search,tr,svg)??rulfControls(search,tr,svg):null;
   const loadUI=loadStudy?loadControls(options,tr,svg):reach;
-  const grip=reach?.grip??(id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard');
+  const drag=id==='pen'&&!reach?jointDrag(search):undefined;
+  const grip=reach?.grip??(drag?'drag':id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard');
   const listingId=reach?(grip.startsWith('rulf')?'rulf':'pen-reach'):id==='hl15mw'?'hl15':id==='golf-robot'?'policy-golf':entry;
   const source=window.catalog.entries.find(e=>e.id===listingId);
   const walker=id==='g1walk'?keyboardUI(tr):null;
@@ -561,7 +563,7 @@ function choose(id,scroll=false,restore=null){
     (id==='tanks'?'<span class="signal-path">'+tr('Pump voltage → lower tank level','水泵电压 → 下水箱水位')+'</span>':'')+
     (go?go.modes:'')+(family?.head||'')+(walker?.head||'')+(hand?.head||'')+
     '<span class="elapsed"></span></div><div class="viewport"></div>'+
-    (loadStudy||id==='pen'?gripMenu(loadStudy?options.mass:reach?.menu??grip,tr,svg):'')+(loadUI?.jump||'')+
+    (loadStudy||id==='pen'?gripMenu(loadStudy?options.mass:reach?.menu??grip,tr,svg):'')+dragMenu(drag,tr)+(loadUI?.jump||'')+
     (id==='ball'?ballMenu(tr,svg):'')+
     (hand?.overlay||'')+
     (id==='r1'||id==='agendex'||family?.flip||family?.recover||family?.track||family?.pulse||family?.elf&&options.number||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
@@ -698,7 +700,7 @@ function choose(id,scroll=false,restore=null){
     playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
   });
   let paintHand;
-  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.wuji-double,.orbit-select select,.orbit-data,.load-decision,.dex-options select,.dk-controls select,.cy-controls select,.cy-controls button,.cy-joint,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key,.g1-inspect,.g1-pulse select,.elf-key')];
+  const actions=[toggle,step,reset,slider,...host.querySelectorAll('.version button,.stage-head button,.stage-head select,.pen-grip select,.drag-factor select,.wuji-double,.orbit-select select,.orbit-data,.load-decision,.dex-options select,.dk-controls select,.cy-controls select,.cy-controls button,.cy-joint,.dk-joint,.dk-visibility,.dex-close,.pool-finish,.grasp-jump,.home,.g1-key,.g1-inspect,.g1-pulse select,.elf-key')];
   const en=()=>{for(const el of actions)el.disabled=!ready||finishing};
   en();
   function buttons(){
@@ -932,7 +934,7 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       const studio=id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
-      worker=new Worker(new URL('./worker.js?v=panda1',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=drag1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -969,7 +971,7 @@ function choose(id,scroll=false,restore=null){
           if(s.finished||s.checkpoint)buttons();
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round,level:pool.level}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip,jointDrag:drag}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round,level:pool.level}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'ipgolf1':id==='mnist'?'fold1':'traffic1'));
       if(ticket!==session)return;
@@ -1080,9 +1082,13 @@ function choose(id,scroll=false,restore=null){
     if([...options.options].some(o=>o.value===param))options.value=param;
     const gripPicker=q('.pen-grip select');
     gripPicker.value=grip;
+    const scale=q('.drag-factor select');
+    if(scale)scale.onchange=()=>gripPicker.onchange();
     gripPicker.onchange=()=>{
       if(Number(gripPicker.value)||/^(reach|rulf)/.test(gripPicker.value))return changePen(gripPicker.value);
       const url=new URL(location.href);
+      if(gripPicker.value==='drag')url.searchParams.set('jointDrag',scale?.value??'0.6');
+      else url.searchParams.delete('jointDrag');
       if(gripPicker.value==='standard')url.searchParams.delete('grip');
       else url.searchParams.set('grip',gripPicker.value);
       url.searchParams.set('seed',options.value);url.hash='pen';
@@ -1103,7 +1109,7 @@ function choose(id,scroll=false,restore=null){
       q('.phase').hidden=!forced;
       fixed.title=tr('Ignore the pen. Start every drop at tick '+phase.value+'.','不读取笔的位置和方向，每次从第 '+phase.value+' 拍开始。');
       measured.title=tr('Read height and direction once to choose the starting tick.','根据松笔时的高度和朝向选起始拍。');
-      phase.title=grip!=='standard'?tr('Manual starting tick for the 17.6 mm pen.','手动指定粗笔的起始拍。'):tr('★ Tick '+sweep.tick+' worked best on the 128 selection drops.','★ 第 '+sweep.tick+' 拍在筛选集的 128 次落笔中表现最好。');
+      phase.title=drag?tr('Manual starting tick for this friction setting.','指定该摩擦倍率下的起始拍。'):grip!=='standard'?tr('Manual starting tick for the 17.6 mm pen.','手动指定粗笔的起始拍。'):tr('★ Tick '+sweep.tick+' worked best on the 128 selection drops.','★ 第 '+sweep.tick+' 拍在筛选集的 128 次落笔中表现最好。');
       const rate=sweep.counts[fixedTick];
       const validation=Number(options.value)>=1845230;
       options.title=validation?tr('Validation · 1,024 new drops','验证集 · 1,024 次新落笔'):tr('Selection · 128 drops','筛选集 · 128 次落笔');
@@ -1118,8 +1124,11 @@ function choose(id,scroll=false,restore=null){
       const thickNote=grip==='adjusted'
         ?tr('Same 17.6 mm pen. The adjusted program changes 62 of 176 joint targets. The timing rule stays the same.','同一支 17.6 毫米的笔。调整版改动了 176 个关节目标中的 62 个，起始拍公式不变。')
         :tr('The pen is 10% thicker. The program still uses all 176 original joint targets.','笔加粗了 10%，程序保留原来的 176 个关节目标。');
-      text(q('.blurb'),grip==='standard'?note:thickNote+(forced?tr(' Manual start at tick '+fixedTick+'.','当前手动固定在第 '+fixedTick+' 拍。'):''));
-      if(grip!=='standard')text(q('.phase-link'),tr('16 mm · 48 starts','16 mm · 48 起点'));
+      text(q('.blurb'),drag?dragNote(drag,fixedTick,tr):grip==='standard'?note:thickNote+(forced?tr(' Manual start at tick '+fixedTick+'.','当前手动固定在第 '+fixedTick+' 拍。'):''));
+      if(drag){
+        q('.phase-link').href='https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/drag';
+        text(q('.phase-link'),tr('Nine settings','九档摩擦对照'));
+      }else if(grip!=='standard')text(q('.phase-link'),tr('16 mm · 48 starts','16 mm · 48 起点'));
       text(q('.program-size'),forced&&mode!=='raw'?tr('Fixed','固定实验'):cfg[3]);
     }
     describe();

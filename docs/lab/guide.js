@@ -32,6 +32,9 @@ export function guide(id, lines, t) {
           'ord 取字符的数值编码。平移和取余把它们解码为 22 个带符号的整数 u。'),
         t('Each unit of u represents 0.014 radians. ctrl[::2] writes these target angles to the even actuator slots. Actual angles depend on contact and dynamics.',
           'u 的每个单位代表 0.014 弧度。ctrl[::2] 将目标角写入偶数编号的控制通道。实际关节角还取决于接触和动力学。'),
+        lines.at(-1).includes('joint_scale=')?t(
+          'Scale the static and sliding friction limits of all 22 finger joints once. For each 5 ms substep the joint speeds set the current limits. f₀ is the first joint’s friction limit at the last substep. The pen surface and all 176 targets stay unchanged.',
+          '将 22 个手指关节的静摩擦和动摩擦上限一次性乘以指定倍率。每个 5 毫秒物理步按关节速度更新当前上限。f₀ 是最后一个物理步第一个关节的摩擦力矩上限。笔表面和 176 个目标角保持不变。'):
         t('MuJoCo takes up to four 5 ms steps, updating friction from joint speed. A drop or a simulation warning stops the loop early. The hand never reads the score.',
           'MuJoCo 最多推进四个 5 毫秒物理步，按关节速度更新摩擦。笔落地或仿真出现警告时提前结束。策略不读取评分。')
       ]);

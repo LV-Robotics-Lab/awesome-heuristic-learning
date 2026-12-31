@@ -563,6 +563,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('We checked every target on 1,536 paired inputs. Chrome and native Python differed by at most 4.45 × 10⁻¹⁶ rad. In 16 selected full runs with MuJoCo 3.15.0, verdicts, drop times and turns at the published precision matched. The examples include regressions.',
       '逐项核对 1,536 对输入的全部指令，Chrome 与原生 Python 相差不超过 4.45 × 10⁻¹⁶ 弧度。另选 16 局完整运行 MuJoCo 3.15.0，判定、落地时刻及公开精度下的圈数均一致，含新版退步的实例。'),
     'pen/reach/README.md','pen/reach/results.json');
+  if(id==='pen'&&grip==='drag')return row(t('16 mm pen · Joint friction','16 mm 转笔 · 关节摩擦'),
+    t('At 60% joint friction the original timing rule passed 99/128 releases in native MuJoCo and 102/128 in Chrome. All three disagreements are in the paired results.',
+      '关节摩擦降至 60% 时，按原版起拍规则，原生 MuJoCo 通过 99/128，Chrome 通过 102/128。对照表列出了该档结果不同的三个种子。'),
+    t('Each multiplier uses the same releases and first commands. The table covers Read pen once. A manual tick changes the experiment.',
+      '九档都使用相同的释放状态和起始指令。表中统计「观测一次」的结果，固定起拍可另作试验。'),
+    'pen/drag/README.md','pen/drag/pairs.csv');
   if(id==='pen'&&grip!=='standard')return row(t('17.6 mm pen · Two grips','17.6 mm 粗笔 · 两套抓握'),
     t('On 128 releases per grip, Python and the browser agreed on every pass and failure. The original grip passed 113 times. Changing 62 joint targets raised that to 118.',
       '两套抓握各测了 128 次释放，Python 和浏览器的成败判断逐次一致。原始抓握成功 113 次，改动 62 个关节目标后成功 118 次。'),
