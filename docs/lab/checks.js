@@ -1013,6 +1013,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The author also used 257 noise clips without publishing their offsets. The reported 70.9% balanced accuracy remains unverified.',
       '作者另用了 257 段背景噪声，没有公布截取起点，暂时无法核实原文的 70.9% 平衡准确率。'),
     'compact/README.md#speech-commands','compact/speech-list.csv',t('Clip predictions','逐条预测'));
+  if(id==='battery53')return row(t('Battery health · Python','电池健康 · Python'),
+    t('On 14,170 MIT test readings, mean absolute percentage error is 0.309% for the formula and 0.636% averaged over ten archived network runs. The formula has lower error on 20 of 23 cells.',
+      'MIT 的 14,170 条测试记录上，公式的平均绝对百分比误差为 0.309%，归档网络十次结果的均值是 0.636%。逐块看，公式在 23 块中的 20 块上误差更低。'),
+    t('The MIT filter uses capacity labels. Six cells recur in the 2018 group. No list of cells used to fit the formula is public. On 144,366 HUST readings the error rises to 5.04%.',
+      'MIT 测试集的异常筛选用到了容量标签，2018 年组与它重叠 6 块。作者未列出拟合公式用过的电池。在 HUST 的 144,366 条记录上，公式的误差升至 5.04%。'),
+    'battery53/README.md','battery53/cells.csv',t('Results by cell','逐块结果'));
   if(id==='tanks')return row(t('Cascaded tanks · Sensor prediction','级联水箱 · 传感器预测'),
     t('All 974 predictions and 3,896 integration slopes matched the notebook. The root mean square error against the lower sensor was 0.218923 V.',
       '974 个预测值和 3,896 次积分斜率均与原始笔记本一致。对比下水箱的真实传感器读数，均方根误差为 0.218923 伏。'),

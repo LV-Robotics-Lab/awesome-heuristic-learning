@@ -121,6 +121,7 @@ window.labCases = {
   'sketch-4kb':['Sketch 4 KB','草图补全','Arshia Afzal','4,066 B','sketch-4kb'],
   swiftvo:['SwiftVO','视觉里程计','SwiftVO','9,093 B','swiftvo'],
   flow:['Flow control','流体控制','BEACON','Algorithms 8, 11–13','flow'],
+  battery53:['Battery health','电池健康','Zaixi · 53 B','53 B','battery53'],
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
   backflip:['Backflip','单腿后空翻','Hopper-v5','223 B','physics'],
   skydio:['Skydio X2 flips','Skydio X2 连续前翻','Skydio X2','236 B','skydio'],

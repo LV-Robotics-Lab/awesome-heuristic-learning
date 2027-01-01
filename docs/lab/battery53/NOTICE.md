@@ -1,0 +1,7 @@
+# Battery health
+
+The 53-byte expression in [observe.py](observe.py) comes from [Zaixi](https://x.com/lizaixi01/status/2138879382521602555). See also the [calibration note](https://x.com/lizaixi01/status/2138879693080453563). The surrounding Python is a gallery instrument for recording the calculations.
+
+The tables adapt **Fujin Wang, [PINN4SOH v1](https://doi.org/10.5281/zenodo.11046967)**, published April 23, 2024 under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Wang, Zhai, Zhao et al. describe the [battery study](https://doi.org/10.1038/s41467-024-48779-z). The underlying experiments are documented in the [MIT battery data](https://data.matr.io/1/projects/5c48dd2bc625d700019f3204) and the [HUST battery data](https://data.mendeley.com/datasets/nsc7hnsg4s/2).
+
+The gallery selects three charge features and measured capacity, retains row order, applies the published filtering and pairing to the MIT test only, and packs the columns as little-endian numbers compressed with gzip. The test table includes retained row indices and ten archived predictions per observation. `cells.json` records cell names, lengths, offsets and uncompressed file digests. The other two datasets keep every published feature row for the selected batteries. The diagram and trace are new. See the [reproduction notes](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/battery53) for metric definitions and limits.

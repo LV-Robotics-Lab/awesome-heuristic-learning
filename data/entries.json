@@ -7947,7 +7947,11 @@
       "Project": "https://fxxie2.github.io/cbwbt_blog/",
       "Policy": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/controller.py",
       "Planner": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/plan.c",
-      "X": "https://x.com/xie_fengze32905/status/2138193552928821454"
+      "X": "https://x.com/xie_fengze32905/status/2138193552928821454",
+      "Later X2 program": "https://github.com/fxxie2/cbwbt_blog/tree/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code/controllers/x2",
+      "Later X2 trials": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/README.md#L18-L26",
+      "Six draws": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/numbers/data.json#L3-L957",
+      "SuperMimic counts": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/numbers/data.json#L2155-L2342"
     },
     "detail": [
       "Coding agents changed the program after simulated trials. The controller uses two small tables computed from the robot model for flips and handstands. The project also compares a learned controller and tests impacts during motion.",
@@ -11172,6 +11176,47 @@
       "why": [
         "The search runs Python controllers in simulation. A language model sees earlier programs and scores before proposing the next controllers. The author first shared this experiment in December 2025.",
         "搜索程序在仿真中执行 Python 控制器。语言模型根据历次程序及其得分提出新版本，交给仿真器再测。作者于 2025 年 12 月首次公开这项实验。"
+      ]
+    }
+  },
+  {
+    "id": "cbwbt-t2",
+    "category": "control",
+    "name": [
+      "Whole-body tracking on Booster T2",
+      "加速进化 T2 全身动作跟踪"
+    ],
+    "author": "Fengze Xie et al.",
+    "year": 2026,
+    "size": "89,587 B",
+    "summary": [
+      "A controller written for the Booster T2 finished 268 of 282 LAFAN1 trials in simulation. With delayed commands, weaker motors and other disturbances, it finished 247.",
+      "这套专为加速进化 T2 编写的控制器在 282 次 LAFAN1 仿真试验中完成 268 次。加入指令延迟、电机减力等扰动后完成 247 次。"
+    ],
+    "detail": [
+      "At 50 Hz the controller combines noisy joint and torso measurements with up to a second of upcoming reference motion. The plan covers 0.32 seconds in normal stance and extends to 0.40 seconds in low poses. It finished 42 of 48 cartwheels but only 3 of 42 backflips in the standard simulation. The authors have yet to run it on a physical T2.",
+      "控制器以 50 赫兹读取带噪声的关节和躯干传感器数据，并参考未来最多一秒的目标动作。常规姿态下向前规划 0.32 秒，低姿态时延长至 0.40 秒。标准仿真中，侧手翻 48 次完成 42 次，后空翻 42 次只完成 3 次。作者尚未在 T2 实机上运行这套程序。"
+    ],
+    "links": {
+      "Code": "https://github.com/fxxie2/cbwbt_blog/tree/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/controllers/t2",
+      "Results": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/README.md#L27-L42",
+      "Six draws": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/numbers/data.json#L959-L1913",
+      "Controller": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/controllers/t2/controller.py#L47-L87",
+      "Planning": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/controllers/t2/plan.c#L1567-L1588",
+      "Sensors": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/cbwbt/sensors.py#L1-L10",
+      "Scoring": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/cbwbt/evaluate.py#L199-L225",
+      "Height limit": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/cbwbt/plant.py#L87-L92",
+      "Example": "https://github.com/fxxie2/cbwbt_blog/tree/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/examples",
+      "Comparison": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/cbwbt/compare.py#L16-L35",
+      "License": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/LICENSE",
+      "Model license": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/assets/LICENSE"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/README.md#L3-L12",
+      "why": [
+        "Coding agents adapted the X2 tracker to the T2 through repeated simulation. This program has its own estimator and planner. The same project also tests a shared controller on fourteen robots.",
+        "编程智能体在反复仿真中将 X2 的程序改写为 T2 专用版本，含独立的状态估计器和规划器。该项目还用另一套通用控制器测试了十四款机器人。"
       ]
     }
   }

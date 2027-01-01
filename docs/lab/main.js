@@ -37,7 +37,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=whole1';
+import {attachChecks} from './checks.js?v=cell1';
 import {g1Family} from './g1flip/controls.js?v=ride1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -288,6 +288,7 @@ const icons={
   'sketch-4kb':'M4 16 16.5 3.5a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M12 21h9',
   swiftvo:'M3 7h12v11H3ZM15 10l6-4v13l-6-4ZM7 12h4m-2-2v4',
   flow:'M3 6q2-4 6 0t6 0 6 0M3 12q2-4 6 0t6 0 6 0M3 18q2-4 6 0t6 0 6 0',
+  battery53:'M4 6h15v12H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM22 10v4M7 10v4m4-4v4m4-4v4',
   tanks:'M2 5h8v10H2Zm0 4h8m4 1h8v10h-8zm0 5h8M6 5V2m4 10h2v-5h6v3',
   ant:'M8 10h8v4H8ZM8 10 5 5 2 8m14 2 3-5 3 3M8 14l-3 5-3-3m14-2 3 5 3-3',
   envpool:'M2 21h20M8 21v-4h8v4m-4-4 4-7-7-6M6 4a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm8 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z',
@@ -400,6 +401,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='mmpga')url.searchParams.delete('way');
     if(active==='go2')for(const p of ['test','sensor','version','seed','walk'])url.searchParams.delete(p);
     if(active==='baxter')for(const k of ['rack','rackMM','bxAt'])url.searchParams.delete(k);
+    if(active==='battery53')for(const k of ['sampleSet','reading','cell'])url.searchParams.delete(k);
     if(active==='g1bike')for(const k of ['bike','ride','rider','bikeAt','bikeCam'])url.searchParams.delete(k);
     if(active==='g1nav')for(const k of ['course','navSeed','navAt','navPace','navSense','navView','navTick'])url.searchParams.delete(k);
     if(active==='boneseed')for(const p of ['boneTick','boneJoint'])url.searchParams.delete(p);
@@ -489,7 +491,7 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&!custom)panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(gauges||classicGolf||['domino','skydio','promptpo','g1bike','baxter','walk977','go2','o1','s10piper','microduck-kaiwen','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
+  if(gauges||classicGolf||['battery53','domino','skydio','promptpo','g1bike','baxter','walk977','go2','o1','s10piper','microduck-kaiwen','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};

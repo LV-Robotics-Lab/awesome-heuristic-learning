@@ -5,12 +5,13 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','tanks','envpool','rps'];
+const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','tanks','envpool','rps'];
 const choices=[
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#skydio','3,600'],['?height=30#skydio','236'],['?height=100#skydio','3,600'],
   ['#ocr','1,073'],
   ['?grip=whole&seed=11937687497#pen','2,048'],['?grip=whole-base&seed=11937687497#pen','2,048'],
+  ['#battery53','14,170'],['?sampleSet=hust#battery53','144,366'],
   ['#g1bike','415'],['?bike=bolted&rider=1&ride=shove-left-150N-at-5s&bikeAt=post#g1bike','420'],
   ['?traffic=line#drive','610,310'],['?traffic=line&track=D-007&pilot=V5&versus=V6#drive','1,168'],
   ['#hog979','9,870'],['?hogIndex=320#hog979','10,000'],['?hogIndex=902#hog979','2,880'],
