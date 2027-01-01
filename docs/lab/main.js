@@ -37,8 +37,8 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=foam1';
-import {g1Family} from './g1flip/controls.js?v=gw1';
+import {attachChecks} from './checks.js?v=whole1';
+import {g1Family} from './g1flip/controls.js?v=ride1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=handoff1';
@@ -54,10 +54,11 @@ import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
 import {annotations} from './inspect.js?v=drag1';
 import {jointDrag,dragMenu,dragNote} from './pen/drag.js';
-import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=penopen1';
+import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=whole1';
 import {reachControls} from './pen/reach/menu.js?v=reach22';
 import {stageControls} from './pen/stages/menu.js';
 import {rehearsalControls} from './pen/rehearsal/menu.js';
+import {wholeControls} from './pen/ws/menu.js';
 import {rulfControls} from './pen/rulf/menu.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
@@ -158,7 +159,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','g1-dishes','g1world','boneseed','g1nav','o1','s10piper','walk977','kori-load','wuji','dex5s-pair','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt','skydio','promptpo','sharpa-walk','sharpa-lift'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','g1-dishes','g1world','boneseed','g1nav','g1bike','o1','s10piper','microduck-kaiwen','walk977','kori-load','wuji','dex5s-pair','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt','skydio','promptpo','sharpa-walk','sharpa-lift'].includes(id));
 function walkingPicker(id){
   const select=document.createElement('select');
   select.className='walking-picker';
@@ -166,6 +167,7 @@ function walkingPicker(id){
   select.add(new Option(tr('Go2 · Targets','Go2 · 到点'),'go2'));
   select.add(new Option(tr('Go2 · Three hits','Go2 · 三次侧撞'),'hits'));
   select.add(new Option(tr('Go2 · Rise & walk','Go2 · 起身行走'),'zou4'));
+  select.add(new Option('MicroDuck · Kaiwen','microduck-kaiwen'));
   select.add(new Option('S10 + PiPER','s10piper'));
   select.add(new Option(tr('O1 · Terrain','O1 · 地形'),'o1'));
   select.add(new Option(tr('G1 · Navigation','G1 · 自主导航'),'g1nav'));
@@ -384,19 +386,21 @@ function choose(id,scroll=false,restore=null){
     if(active==='sharpa-lift')url.searchParams.delete('wave');
     if(active==='agendex')for(const p of ['seed','graspScene'])url.searchParams.delete(p);
     if(active==='tiny-return')for(const p of ['match','shot'])url.searchParams.delete(p);
-    if(active==='drive')for(const k of ['track','traffic','scenario'])url.searchParams.delete(k);
+    if(active==='drive')for(const k of ['track','traffic','scenario','pilot','versus','lineMath'])url.searchParams.delete(k);
     if(active==='air-hockey')for(const p of ['hockey','hockeySeed'])url.searchParams.delete(p);
     if(active==='billiards')for(const p of ['group','seed'])url.searchParams.delete(p);
     if(active==='ball')for(const k of ['duration','thumb','ballPolicy','ballTrial'])url.searchParams.delete(k);
     if(active==='kori-load')for(const p of ['seed','mass','motion'])url.searchParams.delete(p);
     if(active==='elf3')url.searchParams.delete('elf');
     if(active==='zero-nn-g1')for(const k of ['mode','trial','dv'])url.searchParams.delete(k);
+    if(active==='microduck-kaiwen')for(const p of ['kwFloor','kwPose','kwFit','kwSeed','kwPair','kwReset'])url.searchParams.delete(p);
     if(active==='s10piper')for(const p of ['lesson','version','drive','s10At'])url.searchParams.delete(p);
     if(active==='o1')for(const p of ['course','o1Plan','o1Mu','o1Speed'])url.searchParams.delete(p);
     if(active==='walk977')for(const p of ['walker','shove','seconds'])url.searchParams.delete(p);
     if(active==='mmpga')url.searchParams.delete('way');
     if(active==='go2')for(const p of ['test','sensor','version','seed','walk'])url.searchParams.delete(p);
     if(active==='baxter')for(const k of ['rack','rackMM','bxAt'])url.searchParams.delete(k);
+    if(active==='g1bike')for(const k of ['bike','ride','rider','bikeAt','bikeCam'])url.searchParams.delete(k);
     if(active==='g1nav')for(const k of ['course','navSeed','navAt','navPace','navSense','navView','navTick'])url.searchParams.delete(k);
     if(active==='boneseed')for(const p of ['boneTick','boneJoint'])url.searchParams.delete(p);
     if(active==='offline-browser')for(const p of ['hcuSeed','hcuPolicy'])url.searchParams.delete(p);
@@ -452,9 +456,25 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='sharpa-walk'||id==='sharpa-lift'?'agendex':id==='walk977'||id==='o1'||id==='s10piper'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='boneseed'||id==='g1nav'?'g1walk':['ink396','hog979','ftlc','inkmatch','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||id==='skydio'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='sharpa-walk'||id==='sharpa-lift'?'agendex':id==='walk977'||id==='o1'||id==='s10piper'||id==='microduck-kaiwen'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='boneseed'||id==='g1bike'||id==='g1nav'?'g1walk':['ink396','hog979','ftlc','inkmatch','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||id==='skydio'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   const classicGolf=id==='classic'&&new URL(location.href).searchParams.get('policy')==='golf';
   const gauges=id==='classic'&&new URL(location.href).searchParams.get('policy')==='gauges';
+  if(id==='drive'&&new URLSearchParams(location.search).get('traffic')==='line'){
+    panel.textContent=tr('Loading experiment…','正在加载实验…');
+    refreshPlayer=()=>{};
+    close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
+    import('./playground/index.js').then(({mount})=>{
+      if(signal.aborted)return;
+      mount({panel,signal,svg,tr,pretty});
+      attachChecks(panel,{id:'hl-playground',t:tr});
+    }).catch(error=>{
+      if(!signal.aborted){
+        panel.textContent=tr('Could not load this experiment. Reload to retry.','无法加载实验，请刷新重试。');
+        console.error(error);
+      }
+    });
+    return;
+  }
   const switchClassic=(env,policy,start)=>{
     if(signal.aborted||id!=='classic')return;
     const url=new URL(location.href);
@@ -469,13 +489,13 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&!custom)panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(gauges||classicGolf||['domino','skydio','promptpo','baxter','walk977','go2','o1','s10piper','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
+  if(gauges||classicGolf||['domino','skydio','promptpo','g1bike','baxter','walk977','go2','o1','s10piper','microduck-kaiwen','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
     const walk=id==='go2'&&new URLSearchParams(location.search).get('walk');
     const zou4=walk==='gerald',hits=walk==='hits';
-    import('./'+(gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='g1-dishes'?'dishes':id==='libero-67kb'?'libero67':id==='novak-jepa'?'novakfoam':id)+'/index.js?v='+(classicGolf?'rgbg1':id==='classic'&&!gauges?'bound1':id==='hl879'?'anu2':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
+    import('./'+(gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='microduck-kaiwen'?'kwduck':id==='g1-dishes'?'dishes':id==='libero-67kb'?'libero67':id==='novak-jepa'?'novakfoam':id)+'/index.js?v='+(classicGolf?'rgbg1':id==='classic'&&!gauges?'bound1':id==='hl879'?'anu2':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -534,9 +554,9 @@ function choose(id,scroll=false,restore=null){
             if(expanded)panel.querySelector('.enlarge')?.click();
           };
         }
-        if(id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='boneseed'||id==='g1nav'){
+        if(id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='boneseed'||id==='g1bike'||id==='g1nav'){
           const family=g1Family(id,new URL(location.href).searchParams,tr);
-          panel.querySelector('.snow-title, .bone-title, .nav-title, .dish-title, .gw-title').outerHTML=family.head;
+          panel.querySelector('.snow-title, .bone-title, .gb-title, .nav-title, .dish-title, .gw-title').outerHTML=family.head;
           family.bind(panel,(url,focus)=>{
             const expanded=panel.querySelector('.bench').classList.contains('expanded');
             history.replaceState(null,'',url);
@@ -547,8 +567,8 @@ function choose(id,scroll=false,restore=null){
           });
           if(restore?.focus)panel.querySelector('.g1-skill').focus({preventScroll:true});
         }
-        if(id==='go2'||id==='walk977'||id==='o1'||id==='s10piper'){
-          panel.querySelector('.go2-title,.walk977-title,.o1-title,.s10-title')?.replaceWith(walkingPicker(id));
+        if(id==='go2'||id==='walk977'||id==='o1'||id==='s10piper'||id==='microduck-kaiwen'){
+          panel.querySelector('.go2-title,.walk977-title,.o1-title,.s10-title,.kw-title')?.replaceWith(walkingPicker(id));
           if((id==='o1'||id==='go2')&&restore){
             if(restore.expanded)panel.querySelector('.enlarge')?.click();
             if(restore.focus)panel.querySelector('.walking-picker')?.focus({preventScroll:true});
@@ -615,7 +635,7 @@ function choose(id,scroll=false,restore=null){
   const options=fingers?walkOptions(search):wave?{wave:search.get('wave')==='201'?'201':'479',graspScene:'wave'}:id==='r1'?family.options:id==='agendex'?graspOptions(search):family?.flip||family?.recover||family?.track||family?.pulse||family?.elf?family.options:loadStudy?loadSettings(search):id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
   const posePolicy=id==='kori-five'&&options?.policy==='gerald';
   const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
-  const reach=id==='pen'?reachControls(search,tr,svg)??rulfControls(search,tr,svg)??rehearsalControls(search,tr,svg)??stageControls(search,tr,svg):null;
+  const reach=id==='pen'?reachControls(search,tr,svg)??rulfControls(search,tr,svg)??rehearsalControls(search,tr,svg)??wholeControls(search,tr,svg)??stageControls(search,tr,svg):null;
   const loadUI=loadStudy?loadControls(options,tr,svg):reach;
   const drag=id==='pen'&&!reach?jointDrag(search):undefined;
   const grip=reach?.grip??(drag?'drag':id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard');
@@ -1036,7 +1056,7 @@ function choose(id,scroll=false,restore=null){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       if(id==='green-j'){options.input=await table.request(loading,signal);if(!alive)return}
       const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave?import('./sharpa/stage.js?v=walk011'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
-      worker=new Worker(new URL('./worker.js?v=pair1',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=whole1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -1075,7 +1095,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip,jointDrag:drag}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round,level:pool.level}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'pair1':id==='mnist'?'fold1':'traffic1'));
+      const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'pair1':id==='mnist'?'fold1':id==='drive'?'line1':'traffic1'));
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='mnist'||id==='ink396'){
@@ -1221,7 +1241,7 @@ function choose(id,scroll=false,restore=null){
     const scale=q('.drag-factor select');
     if(scale)scale.onchange=()=>gripPicker.onchange();
     gripPicker.onchange=()=>{
-      if(Number(gripPicker.value)||/^(reach|rulf|rehearse|catch995|settle|look)/.test(gripPicker.value))return changePen(gripPicker.value);
+      if(Number(gripPicker.value)||/^(reach|rulf|rehearse|whole|catch995|settle|look)/.test(gripPicker.value))return changePen(gripPicker.value);
       const url=new URL(location.href);
       if(gripPicker.value==='drag')url.searchParams.set('jointDrag',scale?.value??'0.6');
       else url.searchParams.delete('jointDrag');

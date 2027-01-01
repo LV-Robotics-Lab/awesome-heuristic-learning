@@ -45,6 +45,7 @@ export async function load({view,zh,signal,restart,seekTo}){
   family.add(new Option(t('CarRacing','赛道'),'car'));
   family.add(new Option(t('Highway','高速路'),'highway'));
   family.add(new Option(t('Roundabout','环岛'),'roundabout'));
+  family.add(new Option(t('Line follower','小车循迹'),'line'));
   family.value=['highway','roundabout'].includes(kind)?kind:'car';
   pickers.append(family);
   family.onchange=()=>{

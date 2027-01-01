@@ -35,7 +35,9 @@
       "Phase and push": "https://github.com/Quriosity-agent/articles/blob/d55dc7bbcc70af4fd0f0f1997138a19125291b1f/2026-12-29/2026-12-29-dex5s-365-byte-pen-en.md",
       "转笔对照": "https://github.com/Quriosity-agent/articles/blob/d55dc7bbcc70af4fd0f0f1997138a19125291b1f/2026-12-29/2026-12-29-dex5s-365-byte-pen.md",
       "Paired data": "https://github.com/Quriosity-agent/articles/tree/d55dc7bbcc70af4fd0f0f1997138a19125291b1f/2026-12-29/sources/dex5s-365-byte-pen",
-      "Independent illustration": "https://github.com/netcan/agi-evolution-film/blob/18a28af3caf6efaecdd8dce0fc53aa17872555c9/simlab/README.md#L10-L16"
+      "Independent illustration": "https://github.com/netcan/agi-evolution-film/blob/18a28af3caf6efaecdd8dce0fc53aa17872555c9/simlab/README.md#L10-L16",
+      "Initial phase": "https://x.com/ido_zuk/status/2138329599725666350",
+      "Noesis encoding": "https://github.com/nightwhite/noesis/blob/691b2eed4d5553798826ca21edefc5e112f3462a/tests/pen_spin_parity.rs#L5-L48"
     },
     "cover": "pen",
     "size": "365 B",
@@ -265,7 +267,8 @@
       "中文": "https://x.com/aming_inAI/status/2138299023958446117",
       "Author reply": "https://x.com/aming_inAI/status/2138332879520235602",
       "Weng’s post": "https://x.com/Trinkle23897/status/2138326977622987140",
-      "Development": "https://x.com/aming_inAI/status/2138334582340714872"
+      "Development": "https://x.com/aming_inAI/status/2138334582340714872",
+      "Search rules": "https://x.com/aming_inAI/status/2138297890309321180"
     },
     "detail": [
       "Round six kept 1,017 successes and rescued three more on 1,024 paired starts. Both the 16 and 17.6 mm pens have to spin for at least ten net turns in a minute without hitting the floor. The three published examples include one recovery, one persistent miss and one clean catch.",
@@ -717,7 +720,8 @@
     "links": {
       "X": "https://x.com/meowsu24/status/2138305959101604222",
       "Source image": "https://x.com/meowsu24/status/2138307682180399190",
-      "Command check": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/walnuts"
+      "Command check": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/walnuts",
+      "Related object assets": "https://x.com/meowsu24/status/2138307400230993956"
     },
     "detail": [
       "The author reports ten exchanges in 14.58 seconds in MuJoCo. The nine-line program smooths each pose over nine steps. We checked the commands from a transcription against a scalar implementation. Reproducing the exchanges requires the original scene, starting pose and contact parameters.",
@@ -1036,7 +1040,8 @@
       "Results": "https://github.com/geraldpeng6/robot-homework/tree/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk/results/exam4",
       "X": "https://x.com/geraldpppppp/status/2138586857294434389",
       "Comparison": "https://x.com/geraldpppppp/status/2138587077545796053",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go2/gerald"
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/go2/gerald",
+      "Simulation scope": "https://x.com/geraldpppppp/status/2138747119549001795"
     },
     "detail": [
       "The published MuJoCo logs show 1,000/1,000 undisturbed finishes and 491/500 after a push. With default friction settings the feet creep and 229/300 pass, below the target of 270. All of these tests are in simulation.",
@@ -3193,7 +3198,9 @@
       "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056",
       "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
       "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440",
-      "Simulation checks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/so101"
+      "Simulation checks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/so101",
+      "Policy inputs": "https://x.com/sharpricha65871/status/2138065320384536999",
+      "Calibration": "https://x.com/sharpricha65871/status/2138196092932284611"
     },
     "scope": {
       "kind": "named",
@@ -4650,7 +4657,8 @@
       "Study": "https://github.com/SatoriYoukai/heuristic-learning-studies/blob/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/green-j/README.md",
       "Trial data": "https://github.com/SatoriYoukai/heuristic-learning-studies/blob/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/green-j/trials.csv",
       "YQ baseline": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/compact.py",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/green-j"
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/green-j",
+      "Author’s post": "https://x.com/SatoriSociety/status/2138670013691347346"
     },
     "detail": [
       "Compare 301 with 302 on layout 84. The first matches stroke patterns. The second looks for J only among blue and red regions. Try both on the same camera view. Across three palettes, nine programs and twelve independently selected starts, Chrome and native MuJoCo agreed on all 324 outcomes. Each passed 216 trials. The study published command hashes and outcomes but omitted the original starts.",
@@ -4744,7 +4752,8 @@
       "Adapt": "https://github.com/geraldpeng6/robot-homework/blob/e713c1adc845c9e34559db93e5a2fa65f9a0c313/five/robust.py",
       "Room colors": "https://github.com/geraldpeng6/robot-homework/tree/e713c1adc845c9e34559db93e5a2fa65f9a0c313/results/looks",
       "Color update": "https://x.com/geraldpppppp/status/2138735509631558139",
-      "Wrist masks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/gerald/LOOKS.md"
+      "Wrist masks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/gerald/LOOKS.md",
+      "Robust trials": "https://x.com/geraldpppppp/status/2138533992748237165"
     },
     "size": "1,827 / 2,862 / 2,880 B",
     "scope": {
@@ -4991,7 +5000,8 @@
       "JS arrange port": "https://github.com/Gonglitian/demo-mujoco-wasm/blob/c37286cd3b4f7257836753efc9e9397cd4837d48/hl/jepa/README.md",
       "JS differences": "https://github.com/Gonglitian/demo-mujoco-wasm/blob/c37286cd3b4f7257836753efc9e9397cd4837d48/hl/jepa/PROTOCOL.md",
       "JS controller": "https://github.com/Gonglitian/demo-mujoco-wasm/blob/c37286cd3b4f7257836753efc9e9397cd4837d48/hl/jepa/controller.mjs",
-      "JS logs": "https://github.com/Gonglitian/demo-mujoco-wasm/tree/c37286cd3b4f7257836753efc9e9397cd4837d48/hl/jepa/runs"
+      "JS logs": "https://github.com/Gonglitian/demo-mujoco-wasm/tree/c37286cd3b4f7257836753efc9e9397cd4837d48/hl/jepa/runs",
+      "Cube shuffle": "https://x.com/JiarenCai/status/2138189863606428038"
     },
     "size": "5,081 B",
     "scope": {
@@ -5285,7 +5295,8 @@
       "Policy": "https://github.com/cheng-haha/DemoParty/blob/1d80b1c23427e8443a91773499082eaf0ce0288f/policy.py",
       "Evaluator": "https://github.com/cheng-haha/DemoParty/blob/1d80b1c23427e8443a91773499082eaf0ce0288f/judge.py",
       "X": "https://x.com/z_code68632/status/2138270706257584404",
-      "Randomized trials": "https://x.com/z_code68632/status/2138273722075418943"
+      "Randomized trials": "https://x.com/z_code68632/status/2138273722075418943",
+      "Code post": "https://x.com/z_code68632/status/2138274200418926709"
     },
     "scope": {
       "kind": "named",
@@ -5535,7 +5546,8 @@
       "Paper": "https://arxiv.org/abs/2612.06252",
       "X": "https://x.com/YolandaXZhu/status/2138079670637940921",
       "Method": "https://github.com/YolandaXZhu/ARISE-harness/tree/main/arise",
-      "Scores": "https://github.com/YolandaXZhu/ARISE-harness/tree/main/programs"
+      "Scores": "https://github.com/YolandaXZhu/ARISE-harness/tree/main/programs",
+      "Tasks and held-out scenes": "https://x.com/YolandaXZhu/status/2138421133179523338"
     },
     "size": "54 tasks",
     "scope": {
@@ -5626,7 +5638,10 @@
       "Fixed assignment": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/policy_spatial.py",
       "Revised policy": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/policy_arms.py",
       "Protocol": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/ARMS_PROTOCOL.md",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/jepalive/arms"
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/jepalive/arms",
+      "Layout ablation": "https://x.com/WWWWzy3/status/2138189108677935396",
+      "Incomplete tests": "https://x.com/WWWWzy3/status/2138189321283002692",
+      "Stopping point": "https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/ARMS.md#L101-L108"
     },
     "size": "4,430–4,821 B",
     "scope": {
@@ -5823,7 +5838,8 @@
       "Protocol": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/METHOD.md",
       "Scores": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/evidence/final/trials.jsonl",
       "History": "https://github.com/giuliano1101/jepa-4plus1-heuristic-rgb/blob/0081bbf8f5d2354ab49f61babffc41308d26b0c8/HISTORY.md",
-      "X": "https://x.com/Yubin_Shi1101/status/2138374959122833577"
+      "X": "https://x.com/Yubin_Shi1101/status/2138374959122833577",
+      "Author’s test scope": "https://x.com/Yubin_Shi1101/status/2138375659349225901"
     },
     "size": "4,057 B",
     "scope": {
@@ -5903,7 +5919,8 @@
       "Push-T": "https://github.com/Jianghanxiao/PixelCodePolicy/tree/5ff98aa107f3326cef1c5fc96ab97d45a1784c9f/sim_tasks/push_t",
       "Blog": "https://yunzhuli.github.io/blog/cost-of-next-task/",
       "Author reply": "https://x.com/YunzhuLiYZ/status/2138344428666499232",
-      "Drone reply": "https://x.com/jiang_hanxiao/status/2136867099578687493"
+      "Drone reply": "https://x.com/jiang_hanxiao/status/2136867099578687493",
+      "Simulation tasks": "https://x.com/jiang_hanxiao/status/2137939837277917196"
     },
     "scope": {
       "kind": "imitation",
@@ -5934,7 +5951,8 @@
       "Policy": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/policy.py",
       "Protocol": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/results/plan.json",
       "Results": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/results/public.csv",
-      "Holdout": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/results/fresh.csv"
+      "Holdout": "https://github.com/Chorispora/pusht-2kb/blob/9b5017e0ac0fa9cf8ccd01a7db40249783275dad/results/fresh.csv",
+      "Logs and replays": "https://x.com/Chorispto/status/2138342913054855459"
     },
     "detail": [
       "The controller scores 21 contacts, picks a waypoint and estimates the next disc position from earlier targets. The browser follows gym-pusht 0.1.8. Across 12 starts, its 621 commands, 633 images and 12 outcomes matched an independent native run. The author’s 5,500 logs cover a larger set.",
@@ -6696,7 +6714,8 @@
       "Simulation": "https://x.com/ShuaiYANG_03/status/2138316549882781963",
       "Yishu Shen": "https://x.com/YishuSHEN_Cyrus/status/2138338345130578117",
       "Hardware": "https://x.com/YishuSHEN_Cyrus/status/2138339219961753776",
-      "Pen simulation": "https://x.com/YishuSHEN_Cyrus/status/2138345002774429960"
+      "Pen simulation": "https://x.com/YishuSHEN_Cyrus/status/2138345002774429960",
+      "Simulation view": "https://x.com/YishuSHEN_Cyrus/status/2138339623063765496"
     },
     "detail": [
       "The posts show the physical setup and a simulation rollout. The author reports no hardware tuning. The available clips do not establish a success rate across randomized starts.",
@@ -7203,7 +7222,8 @@
       "X": "https://x.com/zijinoier/status/2138491671830831300",
       "Credits": "https://licheng.cv/tinymt/credits",
       "Results": "https://licheng.cv/tinymt/data.json",
-      "Source": "https://licheng.cv/tinymt/SOURCES.md"
+      "Source": "https://licheng.cv/tinymt/SOURCES.md",
+      "English post": "https://x.com/zijinoier/status/2138492111842668923"
     },
     "detail": [
       "Coding agents revised Python rules against translation errors. HU59, the 260,981-byte everyday edition, scores 16.79 BLEU for English to Chinese and 5.58 in reverse on FLORES-200 dev. At 261,637 bytes, the separate RV73 benchmark edition scores 20.01 and 8.38. The author reports development scores and documents indirect influence from frozen language models on RV73. Both translators run locally without neural inference. The author hosts the programs while redistribution is on hold.",
@@ -7271,7 +7291,8 @@
       "Protocol": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/README.md",
       "Seeds": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/results/plan.json",
       "Score": "https://github.com/moyi-dong/jepa-2985/blob/96ac344547080e2eaefc57a8f58d8e3678247c67/sim/eval.py",
-      "X": "https://x.com/Moyiaw/status/2138295196953858197"
+      "X": "https://x.com/Moyiaw/status/2138295196953858197",
+      "Source release": "https://x.com/Moyiaw/status/2138299049413591382"
     },
     "detail": [
       "The policy reads simulator poses and joint feedback. The author reports 1,500 standard and 1,500 shifted successes on paired seeds in reconstructed Copula scenes. The earbud test adds a passive lid and checks that the arm closes it.",
@@ -7441,7 +7462,8 @@
       "Protocol": "https://github.com/DrErwin/heuristic-jepa-3d/blob/853ad169aab6ade81a75749ee9ff09e9aecff7a8/README.md",
       "Word task": "https://github.com/DrErwin/heuristic-jepa-3d/blob/853ad169aab6ade81a75749ee9ff09e9aecff7a8/mj_demo/policy_mj.py",
       "Demo": "https://jepa.erwinwu.cc/",
-      "X": "https://x.com/ErwinWu000/status/2138205387476349192"
+      "X": "https://x.com/ErwinWu000/status/2138205387476349192",
+      "Code post": "https://x.com/ErwinWu000/status/2138205391251182053"
     },
     "detail": [
       "The 4,489 B policy passed 99 of 100 clean starts and all 100 disturbed starts. The separate word task uses 23,609 B of code and a 511 B visual model. It also changes the font and vocabulary. The two tests answer different questions.",
@@ -7822,7 +7844,11 @@
     "links": {
       "Run": "https://runs.robocurve.org/bottle-flip-2026-12-28/b2237a74/index.html",
       "Benchmark": "https://robocurve.org/all-runs/?leaderboard=bottle-flip",
-      "X": "https://x.com/robocurve/status/2137661442371498180"
+      "X": "https://x.com/robocurve/status/2137661442371498180",
+      "Best run": "https://x.com/robocurve/status/2137661472637682052",
+      "Five runs": "https://x.com/robocurve/status/2137661477482049657",
+      "Hardware": "https://x.com/robocurve/status/2137699872149287157",
+      "Grading": "https://x.com/robocurve/status/2137677482996461617"
     },
     "detail": [
       "The agent built a MuJoCo model and adjusted its throw using observations from a physical arm. A video review of 342 attempts excluded one bottle that slipped from the opening gripper. The counts describe the search itself. Performance of a frozen controller on new starts remains open.",
@@ -8220,7 +8246,8 @@
       "Demo": "https://make-it-miss.togetherconsider.workers.dev/",
       "Results": "https://github.com/Misakago/make-it-miss/tree/9b6485bdd100982ba7b9d05c27e6cce05d2014c9/tools/fixed-wait",
       "X": "https://x.com/misakagogogo/status/2138292684402180285",
-      "Paired trials": "https://x.com/misakagogogo/status/2138294131239866606"
+      "Paired trials": "https://x.com/misakagogogo/status/2138294131239866606",
+      "Release timing": "https://x.com/misakagogogo/status/2138293670717915412"
     },
     "detail": [
       "The first throw misses the cup by 122.4 mm. The learned rule and a fixed 140 ms delay both bring that down to 5.6 mm on the same start. On 120 two-ball trials the fitted arm catches both balls 105 times. The fixed delay succeeds 97 times.",
@@ -8846,7 +8873,8 @@
       "Controller": "https://github.com/CharlieDreemur/robot-billiards/blob/4f9029bc8cb26961badef278b7043b048379390b/env/run.py",
       "Project": "https://github.com/CharlieDreemur/robot-billiards",
       "X": "https://x.com/CharlieDreemur/status/2138344949666173245",
-      "Author’s simulator": "https://cuelab-robotics.github.io/"
+      "Author’s simulator": "https://cuelab-robotics.github.io/",
+      "Code and demo": "https://x.com/CharlieDreemur/status/2138446882854846653"
     },
     "detail": [
       "The 4,494-byte function returns a cue-ball target from a 1,000 × 500 RGB frame. A separate controller drives the Panda arm in MuJoCo. The project reports 198, 198 and 197 successes on three sets of 200 layouts. Ball positions vary while the table, camera and physics stay fixed.",
@@ -9083,7 +9111,8 @@
       "Protocol": "https://github.com/arshiaafzal/sketch-4kb/tree/f522476b965fbf047c2036476251e0a70b807b40",
       "Scores": "https://github.com/arshiaafzal/sketch-4kb/blob/f522476b965fbf047c2036476251e0a70b807b40/results.json",
       "Demo": "https://arshiaafzal.github.io/sketch-4kb/",
-      "X": "https://x.com/rshia_afz/status/2138319202364629221"
+      "X": "https://x.com/rshia_afz/status/2138319202364629221",
+      "Prompt rules": "https://x.com/rshia_afz/status/2138319203018903641"
     },
     "detail": [
       "Afzal tested 750 drawings cut at 25%, 50% and 75% of their ink length. The author’s classifier recognized 51.87%, 72.67% and 83.73% of the completions. Neural judges helped select programs and score their output. The deployed function uses only JavaScript.",
@@ -10159,8 +10188,8 @@
       "Claude Opus 5.5 为仿真 G1 编写了九个 20 Hz 骑行控制器。练习范围内的 126 次测试中，程序完赛 122 次，PPO 完赛 95 次。这 27 次差距全部来自自由坐姿电动车。"
     ],
     "detail": [
-      "Each program had up to 30 practice rides. Across two e-bikes, with the rider bolted down or sitting freely, and a pedal bike, the controllers finished 67 of 126 tests beyond the practice range, against 55 for PPO. In a separate test, Opus picked joint targets directly. It finished 5 of 9 rides when physics paused for each decision and none of 9 on either timed clock.",
-      "每个程序最多练习 30 次。测试涵盖骑手固定的电动车、骑手自由坐姿的电动车和脚踏车。超出练习范围的 126 次测试中，程序完赛 67 次，PPO 完赛 55 次。另测 Opus 直接给出关节目标，每步暂停物理等待决策时完赛 5/9，限时三秒和实时两组均为 0/9。"
+      "Each program had up to 30 practice rides. Across two e-bikes, with the rider bolted down or sitting freely, and a pedal bike, the controllers finished 67 of 126 tests beyond the practice range, against 55 for PPO. In a separate test, Opus picked joint targets directly. It finished 5 of 9 rides when physics paused for each decision and none of 9 on either timed clock. In our runs, the released code reproduced all 420 published outcomes and stop times natively. Chrome matched 415 finish flags. The five differences were on the pedal bike.",
+      "每个程序最多练习 30 次。测试涵盖骑手固定的电动车、骑手自由坐姿的电动车和脚踏车。超出练习范围的 126 次测试中，程序完赛 67 次，PPO 完赛 55 次。另测 Opus 直接给出关节目标，每步暂停物理等待决策时完赛 5/9，限时三秒和实时两组均为 0/9。原生运行复现了全部 420 局的赛果和停止时间。Chrome 有 415 局的完赛判定一致，5 局差异均来自脚踏车。"
     ],
     "links": {
       "Paper": "https://arxiv.org/abs/2612.06920",
@@ -10173,7 +10202,9 @@
       "Test results": "https://github.com/By-Crux/thinking-faster/blob/3bc51c4efff2cfc3bd25a9d521d69f2e19c63fdc/data/results.csv",
       "Direct control": "https://github.com/By-Crux/thinking-faster/blob/3bc51c4efff2cfc3bd25a9d521d69f2e19c63fdc/data/runs.json",
       "Videos": "https://by-crux.github.io/thinking-faster/videos.html",
-      "Licenses": "https://github.com/By-Crux/thinking-faster/blob/3bc51c4efff2cfc3bd25a9d521d69f2e19c63fdc/LICENSE.md"
+      "Licenses": "https://github.com/By-Crux/thinking-faster/blob/3bc51c4efff2cfc3bd25a9d521d69f2e19c63fdc/LICENSE.md",
+      "Reproduction": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/g1bike",
+      "Browser results": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/g1bike/compare.csv"
     },
     "scope": {
       "kind": "loop",
@@ -10689,7 +10720,8 @@
       "Fresh wirings": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/results/cold.tsv",
       "Paired comparison": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/results/deepcube.json",
       "Search design": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/REPRODUCE.md#L43-L57",
-      "License": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/LICENSE"
+      "License": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/LICENSE",
+      "997-byte program demo": "https://x.com/T_Ccooper/status/2138888840152760715"
     },
     "scope": {
       "kind": "named",
@@ -10871,7 +10903,12 @@
       "Original videos": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L54-L71",
       "License": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/LICENSE",
       "Model license": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/model/LICENSE",
-      "Author post": "https://x.com/logiclogic1223/status/2138861594537034179"
+      "Author post": "https://x.com/logiclogic1223/status/2138861594537034179",
+      "Compression trials": "https://github.com/AidenNovak/open-heuristic-lab/blob/2eb1e8bdcc4350c07da1dfda15eae98fb9981fd1/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/README.md#L24-L42",
+      "8,648 B Python": "https://github.com/AidenNovak/open-heuristic-lab/blob/2eb1e8bdcc4350c07da1dfda15eae98fb9981fd1/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/policy.py",
+      "C99 source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2eb1e8bdcc4350c07da1dfda15eae98fb9981fd1/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/c/policy.c",
+      "C hardware record": "https://github.com/AidenNovak/open-heuristic-lab/blob/2eb1e8bdcc4350c07da1dfda15eae98fb9981fd1/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/c_v1_outcome.json",
+      "C verification": "https://github.com/AidenNovak/open-heuristic-lab/blob/2eb1e8bdcc4350c07da1dfda15eae98fb9981fd1/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/c/ci_c_verify.py#L214-L295"
     },
     "scope": {
       "kind": "named",
@@ -10970,8 +11007,8 @@
       "在 100 条新仿真赛道上，491 B 控制器每次都快于一次写成的程序。开发时只看汇总成绩的版本则有 77 次比它快，22 次比它慢，1 次持平。"
     ],
     "detail": [
-      "A sensor 1.2 m ahead measures line offset. Every 20 ms the program uses it and both wheel speeds to set the next commands. Aggregate scores alone yielded 868.28 s total and 0.297 m mean lateral RMS error. The full feedback version took 891.10 s with 0.183 m error. Each method had one development run.",
-      "前置 1.2 米的传感器测量相对路线的偏移量，程序每 20 毫秒结合左右轮速发出新指令。只看成绩的版本总用时 868.28 秒，场均横向均方根误差 0.297 米。完整反馈版用时 891.10 秒，误差 0.183 米。每种方法只经历了一次开发过程。"
+      "A sensor 1.2 m ahead measures line offset. Every 20 ms the program uses it and both wheel speeds to set the next commands. Aggregate scores alone yielded 868.28 s total and 0.297 m mean lateral RMS error. The full feedback version took 891.10 s with 0.183 m error. Each method had one development run. The browser can run both programs on the same track. In D-007 both ask to turn at −0.85 rad/s. At 5 s, V5 manages −0.008 and V6 reaches −0.769.",
+      "前置 1.2 米的传感器测量相对路线的偏移量，程序每 20 毫秒结合左右轮速发出新指令。只看成绩的版本总用时 868.28 秒，场均横向均方根误差 0.297 米。完整反馈版用时 891.10 秒，误差 0.183 米。每种方法只经历了一次开发过程。浏览器可让两版程序跑同一赛道。D-007 第 5 秒两者都要求以 −0.85 rad/s 转弯，V5 只达到 −0.008，V6 达到 −0.769。"
     ],
     "links": {
       "Project": "https://github.com/notwoguge-dev/hl-playground/tree/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574",
@@ -10981,7 +11018,9 @@
       "Paired results": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/HL-Evaluation-F/pairs.json",
       "Test runs": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/HL-Evaluation-F/%E6%98%8E%E7%BB%86.csv",
       "First holdout": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/HL-Evaluation-E/%E6%98%8E%E7%BB%86.csv",
-      "Archive": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/snapshot.json"
+      "Archive": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/snapshot.json",
+      "Reproduction": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/hl-playground",
+      "Browser results": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/hl-playground/results.csv"
     },
     "scope": {
       "kind": "named",
@@ -10989,6 +11028,150 @@
       "why": [
         "Yang credits Weng’s work and gives a coding model failure replays to revise the controller. The comparison freezes that controller before racing on new tracks.",
         "作者引用翁家翌的工作，让编程模型根据失败回放修改控制器。对照试验将这版程序冻结后再用新赛道比赛。"
+      ]
+    }
+  },
+  {
+    "id": "go2-depth",
+    "category": "control",
+    "name": [
+      "Go2 · Rough terrain with depth sensing",
+      "Go2 深度感知越野"
+    ],
+    "author": "Brody Yang",
+    "year": 2026,
+    "size": "4,087 B",
+    "summary": [
+      "Yang shows a Unitree Go2 negotiating uneven ground in MuJoCo with keyboard commands and a depth camera. He reports a 4,087-byte controller found by GPT-6.3 Astra.",
+      "杨在 MuJoCo 中展示了宇树 Go2 如何结合键盘指令和深度相机跨越不平地面。他称 GPT-6.3 Astra 搜索出的控制器为 4,087 字节。"
+    ],
+    "detail": [
+      "The clip shows one simulation. Yang later noted that unanticipated situations make robust control difficult. The post supplies no controller file, terrain definition, command sequence or aggregate success rate.",
+      "视频展示了一次仿真。作者后来指出，未预料的场景会给控制器的鲁棒性带来困难。原帖未附控制程序、地形定义、指令序列或总体成功率。"
+    ],
+    "links": {
+      "X": "https://x.com/BrodyYanggl/status/2138269559865921644",
+      "Author follow-up": "https://x.com/BrodyYanggl/status/2138447108948852929"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/BrodyYanggl/status/2138269559865921644",
+      "why": [
+        "Yang credits Jiayi Weng and describes a heuristic search without reinforcement learning or a neural controller.",
+        "作者明确提到翁家翌，并说明其启发式搜索未使用强化学习或神经网络控制器。"
+      ]
+    }
+  },
+  {
+    "id": "korntts",
+    "category": "generation",
+    "name": [
+      "KornTTS",
+      "KornTTS 中英混读"
+    ],
+    "author": "Visoar · UllrAI",
+    "year": 2026,
+    "size": "290,487 B",
+    "summary": [
+      "C rules handle pronunciation, phrasing and waveform synthesis. Three voices share a small neural model for timing, pitch and spectral detail.",
+      "C 规则处理发音、分句和波形合成。三种声线共用一个小型神经网络，预测时长、音高和频谱细节。"
+    ],
+    "detail": [
+      "The WebAssembly file includes the engine, pronunciation tables and voice parameters. At 24 kHz synthesis was faster than playback for all 14 clips on the ESP32-S3 and none of three on the ESP32-C3. These timings measure speed only. The fitted parameters are licensed for noncommercial research.",
+      "WebAssembly 文件包括引擎、发音表和声线参数。输出 24 kHz 音频时，ESP32-S3 的 14 条样本合成耗时均短于播放时长，ESP32-C3 的 3 条均超过播放时长。计时仅反映速度。拟合参数仅限非商业研究。"
+    ],
+    "links": {
+      "Code": "https://github.com/UllrAI/KornTTS/tree/6f3217368231e75e9b2296aa9af7b3b788a7da4b",
+      "Architecture": "https://github.com/UllrAI/KornTTS/blob/6f3217368231e75e9b2296aa9af7b3b788a7da4b/docs/engine.md#L7-L12",
+      "Results": "https://github.com/UllrAI/KornTTS/blob/6f3217368231e75e9b2296aa9af7b3b788a7da4b/examples/esp32/measurements.csv",
+      "Hardware": "https://github.com/UllrAI/KornTTS/blob/6f3217368231e75e9b2296aa9af7b3b788a7da4b/examples/esp32/README.md#L7-L23",
+      "Demo": "https://korntts.ullrai.com/",
+      "Parameter terms": "https://github.com/UllrAI/KornTTS/blob/6f3217368231e75e9b2296aa9af7b3b788a7da4b/MODEL-LICENSE#L1-L10",
+      "X": "https://x.com/VisoarCN/status/2138658664592654424",
+      "Earlier build": "https://github.com/UllrAI/KornTTS/blob/0776b5453b7f71df267409fb320135b512ada402/web/korntts.wasm",
+      "Repository post": "https://x.com/VisoarCN/status/2138658695722754272"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/UllrAI/KornTTS/blob/6f3217368231e75e9b2296aa9af7b3b788a7da4b/README.md#L98",
+      "why": [
+        "The authors cite Weng’s Beating Neural Nets with Code as the inspiration for testing pronunciation rules on unseen sentences. The acoustic model still uses learned weights.",
+        "作者明确提到受翁家翌《Beating Neural Nets with Code》启发，用未见句子检验发音规则。声学模型仍使用学习得到的权重。"
+      ]
+    }
+  },
+  {
+    "id": "battery53",
+    "category": "recognition",
+    "name": [
+      "Battery health in 53 bytes",
+      "53 字节估算电池健康度"
+    ],
+    "author": "Zaixi · @lizaixi01",
+    "year": 2027,
+    "size": "53 B",
+    "summary": [
+      "A polynomial estimates capacity as a fraction of the rated value from two charging durations and one charge measurement. On the PINN paper’s 14,170 test records from 23 MIT cells, its mean absolute percentage error was 0.309% versus 0.636% for the archived neural network predictions.",
+      "用两段充电时长和一段充入的电量估算容量与额定容量的比值。按基准论文的划分，在 MIT 的 23 块测试电池、14,170 条记录上，公式的平均绝对百分比误差为 0.309%，归档的神经网络预测为 0.636%。"
+    ],
+    "detail": [
+      "The rule had lower error on 20 of 23 cells. On all unfiltered records, error was 0.356% for the 36 MIT cells from 2018 and 5.04% for 77 HUST cells. MIT varied the charging protocol, HUST the discharge protocol. Six MIT cells appear in both sets.",
+      "逐块比较，公式在 23 块中的 20 块上误差更低。保留全部原始记录时，2018 年整批 36 块 MIT 电池的误差为 0.356%，换到 HUST 的 77 块电池则为 5.04%。MIT 改变充电协议，HUST 改变放电协议。两组 MIT 测试有 6 块电池重叠。"
+    ],
+    "links": {
+      "X": "https://x.com/lizaixi01/status/2138879382521602555",
+      "Test conditions": "https://x.com/lizaixi01/status/2138879693080453563",
+      "Archive": "https://doi.org/10.5281/zenodo.11046967",
+      "Paper": "https://doi.org/10.1038/s41467-024-48779-z",
+      "MIT data": "https://data.matr.io/1/projects/5c48dd2bc625d700019f3204",
+      "HUST data": "https://data.mendeley.com/datasets/nsc7hnsg4s/2"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/lizaixi01/status/2138879382521602555",
+      "why": [
+        "Zaixi credits Weng’s pen experiment and describes fitting five coefficients on 2017 data through heuristic learning. The posts do not say whether that search excluded the 17 test cells from 2017.",
+        "作者明确受翁家翌转笔实验启发，自述以启发式学习在 2017 年数据上拟合五个系数。公开帖未说明拟合时是否排除了同年 17 块测试电池。"
+      ]
+    }
+  },
+  {
+    "id": "simple-shinka",
+    "category": "control",
+    "name": [
+      "SimpleShinka · BipedalWalker",
+      "SimpleShinka · 双足行走"
+    ],
+    "author": "Matteo · the-puzzler",
+    "year": 2025,
+    "size": "699 B",
+    "summary": [
+      "The published 699-byte controller uses four torso measurements to command both hips and knees. The search ranks policies by distance, then by distance per step.",
+      "公开的 699 字节控制器读取躯干的四项观测，控制两髋两膝。搜索先比前进距离，再用每步位移打破平局。"
+    ],
+    "detail": [
+      "In ten searches per method, the best distance score per run averaged 5.41 for ten separate lineages and 4.71 for a shared archive. Gymnasium also charges for motor effort and requires 300 points in 1,600 steps on the normal course.",
+      "两种方法各搜索十次，每次取最佳距离分。十条独立分支的均值为 5.41，共用候选库的均值为 4.71。Gymnasium 的回报还要扣除驱动成本，普通赛道要求在 1,600 步内得到 300 分。"
+    ],
+    "links": {
+      "Project": "https://github.com/the-puzzler/program_synth_llm/tree/74d7b80b94d1737f2c62e3278b2f1390975565f3",
+      "Program": "https://github.com/the-puzzler/program_synth_llm/blob/74d7b80b94d1737f2c62e3278b2f1390975565f3/src/program_synth/policy.py",
+      "Policy listing": "https://github.com/the-puzzler/program_synth_llm/blob/74d7b80b94d1737f2c62e3278b2f1390975565f3/README.md#L15-L30",
+      "Feedback": "https://github.com/the-puzzler/program_synth_llm/blob/74d7b80b94d1737f2c62e3278b2f1390975565f3/src/program_synth/loops/bipedal_fitness_loop.py#L174-L238",
+      "Scoring": "https://github.com/the-puzzler/program_synth_llm/blob/74d7b80b94d1737f2c62e3278b2f1390975565f3/src/program_synth/loops/bipedal_fitness_loop.py#L713-L757",
+      "Restarts": "https://github.com/the-puzzler/program_synth_llm/blob/74d7b80b94d1737f2c62e3278b2f1390975565f3/src/program_synth/loops/bipedal_fitness_loop_islands.py#L395-L407",
+      "Search results": "https://github.com/the-puzzler/program_synth_llm/blob/74d7b80b94d1737f2c62e3278b2f1390975565f3/bipedal_islands_comparison.csv",
+      "Report": "https://the-puzzler.github.io/blog/optimiser-i-hardly-know-er/",
+      "X": "https://x.com/MozarellaPesto/status/2003025232769282433",
+      "Later experiment": "https://x.com/MozarellaPesto/status/2138398115912937794",
+      "Gymnasium scoring": "https://gymnasium.farama.org/environments/box2d/bipedal_walker/"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/the-puzzler/program_synth_llm/blob/74d7b80b94d1737f2c62e3278b2f1390975565f3/README.md#L92-L98",
+      "why": [
+        "The search runs Python controllers in simulation. A language model sees earlier programs and scores before proposing the next controllers. The author first shared this experiment in December 2025.",
+        "搜索程序在仿真中执行 Python 控制器。语言模型根据历次程序及其得分提出新版本，交给仿真器再测。作者于 2025 年 12 月首次公开这项实验。"
       ]
     }
   }

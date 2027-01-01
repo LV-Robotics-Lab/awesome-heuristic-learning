@@ -1,0 +1,45 @@
+{
+  "chrome": "159.0.8154.113",
+  "valid": [
+    11937686784,
+    11937687497,
+    11937687807
+  ],
+  "invalidCount": 7,
+  "tested": [
+    {
+      "file": "draws.bin",
+      "hostsSimulated": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "file": "policy.py.txt",
+      "hostsSimulated": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "file": "bridge.py.txt",
+      "hostsSimulated": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "file": "motion_oracle.py.txt",
+      "hostsSimulated": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "file": "365b.py.txt",
+      "hostsSimulated": [
+        "127.0.0.1",
+        "raw.githubusercontent.com",
+        "cdn.jsdelivr.net",
+        "api.github.com"
+      ]
+    }
+  ],
+  "interpreterWrites": 0
+}

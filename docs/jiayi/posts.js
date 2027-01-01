@@ -8,7 +8,8 @@ window.postLinks = {
     "Pen diameter": "https://x.com/Trinkle23897/status/2137798350317752382",
     "Balance test": "https://x.com/ido_zuk/status/2138329586228474204",
     "Velocity limit": "https://x.com/ido_zuk/status/2138329590389194908",
-    "Off-center mass": "https://x.com/ido_zuk/status/2138329594948391065"
+    "Off-center mass": "https://x.com/ido_zuk/status/2138329594948391065",
+    "Initial phase": "https://x.com/ido_zuk/status/2138329599725666350"
   },
   "rulf": {
     "Code": "https://github.com/amingclawdev/rulf-pen/tree/913911375e136894e7c7ccc2053d78e709ed642b/rulf-pen-run-06",
@@ -16,7 +17,8 @@ window.postLinks = {
     "中文": "https://x.com/aming_inAI/status/2138299023958446117",
     "Author reply": "https://x.com/aming_inAI/status/2138332879520235602",
     "Weng’s post": "https://x.com/Trinkle23897/status/2138326977622987140",
-    "Development": "https://x.com/aming_inAI/status/2138334582340714872"
+    "Development": "https://x.com/aming_inAI/status/2138334582340714872",
+    "Search rules": "https://x.com/aming_inAI/status/2138297890309321180"
   },
   "ball": {
     "Code": "https://github.com/DavidLXu/revo3-heuristic-learning",
@@ -108,7 +110,9 @@ window.postLinks = {
     "Offline revision": "https://x.com/sharpricha65871/status/2138107300128993574",
     "Ring trials": "https://x.com/sharpricha65871/status/2137955659266261056",
     "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
-    "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440"
+    "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440",
+    "Policy inputs": "https://x.com/sharpricha65871/status/2138065320384536999",
+    "Calibration": "https://x.com/sharpricha65871/status/2138196092932284611"
   },
   "flow": {
     "X": "https://x.com/pg_dons/status/2056411691026354654",
@@ -191,7 +195,8 @@ window.postLinks = {
     "White fingers": "https://x.com/geraldpppppp/status/2138558979639022049",
     "Author reply": "https://x.com/geraldpppppp/status/2138526593622622506",
     "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306",
-    "Color update": "https://x.com/geraldpppppp/status/2138735509631558139"
+    "Color update": "https://x.com/geraldpppppp/status/2138735509631558139",
+    "Robust trials": "https://x.com/geraldpppppp/status/2138533992748237165"
   },
   "twintable": {
     "Code": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/policy.py",
@@ -231,7 +236,8 @@ window.postLinks = {
     "Cube update": "https://x.com/JiarenCai/status/2138191007573536931",
     "Weng’s citation": "https://x.com/Trinkle23897/status/2138158839744917961",
     "Overlap report": "https://x.com/_ChangYo_/status/2138182415785021835",
-    "Recovery": "https://x.com/JiarenCai/status/2138224895549194480"
+    "Recovery": "https://x.com/JiarenCai/status/2138224895549194480",
+    "Cube shuffle": "https://x.com/JiarenCai/status/2138189863606428038"
   },
   "jepa999": {
     "X": "https://x.com/cheng_zhenglin/status/2137841881212150237",
@@ -263,7 +269,9 @@ window.postLinks = {
     "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
     "Assignment test": "https://x.com/WWWWzy3/status/2137923732312338530",
     "Author reply": "https://x.com/WWWWzy3/status/2138188138774458509",
-    "Weng’s post": "https://x.com/Trinkle23897/status/2138187184964256041"
+    "Weng’s post": "https://x.com/Trinkle23897/status/2138187184964256041",
+    "Layout ablation": "https://x.com/WWWWzy3/status/2138189108677935396",
+    "Incomplete tests": "https://x.com/WWWWzy3/status/2138189321283002692"
   },
   "deng": {
     "X": "https://x.com/Luckystrik59211/status/2137864788151808078",

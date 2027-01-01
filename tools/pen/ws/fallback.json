@@ -1,0 +1,116 @@
+{
+  "runs": 22,
+  "same": 22,
+  "checks": [
+    {
+      "seed": 11937686784,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686784,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686786,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686786,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686791,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686791,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686802,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686802,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686828,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686828,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686877,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686877,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686887,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686887,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686905,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937686905,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937687496,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937687496,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937687497,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937687497,
+      "program": "ws",
+      "differentFields": []
+    },
+    {
+      "seed": 11937687807,
+      "program": "base",
+      "differentFields": []
+    },
+    {
+      "seed": 11937687807,
+      "program": "ws",
+      "differentFields": []
+    }
+  ]
+}

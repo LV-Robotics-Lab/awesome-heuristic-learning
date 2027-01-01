@@ -123,6 +123,10 @@ export async function load({zh,signal,options,accelerate=true}) {
     const extension=await import('./stages/index.js');
     return extension.load({zh,signal,options,accelerate});
   }
+  if(/^whole(-base)?$/.test(options?.grip)){
+    const extension=await import('./ws/index.js');
+    return extension.load({zh,signal,options,accelerate});
+  }
   if(/^rehearse(-base)?$/.test(options?.grip)){
     const extension=await import('./rehearsal/index.js');
     return extension.load({zh,signal,options,accelerate});

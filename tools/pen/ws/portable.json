@@ -1,0 +1,67 @@
+{
+  "verified": 11,
+  "trial": [
+    {
+      "seed": 11937687497,
+      "passed": true,
+      "effective_turns": 11.524648576767913,
+      "genuine_proxy_pass": false
+    },
+    {
+      "seed": 11937686784,
+      "passed": true,
+      "effective_turns": 11.966345769346429,
+      "genuine_proxy_pass": true
+    },
+    {
+      "seed": 11937686786,
+      "passed": true,
+      "effective_turns": 12.067640136569437,
+      "genuine_proxy_pass": true
+    },
+    {
+      "seed": 11937686802,
+      "passed": false,
+      "effective_turns": 0.07861442100988895
+    },
+    {
+      "seed": 11937686877,
+      "passed": false,
+      "effective_turns": 3.7707038349919095
+    },
+    {
+      "seed": 11937686791,
+      "passed": true,
+      "effective_turns": 12.313858849090312,
+      "genuine_proxy_pass": true
+    },
+    {
+      "seed": 11937686887,
+      "passed": true,
+      "effective_turns": 12.26472481035646,
+      "genuine_proxy_pass": true
+    },
+    {
+      "seed": 11937686828,
+      "passed": true,
+      "effective_turns": 12.382790936578148,
+      "genuine_proxy_pass": true
+    },
+    {
+      "seed": 11937687807,
+      "passed": false,
+      "effective_turns": 0.1865283474353781
+    },
+    {
+      "seed": 11937686905,
+      "passed": false,
+      "effective_turns": 10.982540244367772
+    },
+    {
+      "seed": 11937687496,
+      "passed": true,
+      "effective_turns": 12.185123874321603,
+      "genuine_proxy_pass": true
+    }
+  ]
+}

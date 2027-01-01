@@ -1,0 +1,46 @@
+{
+  "chrome": "159.0.8154.113",
+  "results": [
+    {
+      "lang": "en",
+      "width": 1440,
+      "checked": [
+        1280,
+        1024,
+        840,
+        768,
+        430,
+        390,
+        360,
+        320
+      ],
+      "final": [
+        "true",
+        "true"
+      ],
+      "reference": [
+        "true",
+        "true"
+      ],
+      "seed": 11937686802
+    },
+    {
+      "lang": "zh",
+      "width": 390,
+      "checked": [
+        430,
+        360,
+        320
+      ],
+      "final": [
+        "true",
+        "true"
+      ],
+      "reference": [
+        "true",
+        "true"
+      ],
+      "seed": 11937686791
+    }
+  ]
+}

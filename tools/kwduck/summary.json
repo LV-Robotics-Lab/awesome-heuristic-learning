@@ -1,0 +1,732 @@
+{
+  "reviewed": {
+    "chrome": "159.0.8154.113",
+    "python_numpy": "3.12.1 / 1.26.4",
+    "audit": {
+      "total": 918,
+      "maxTargetError": 1.1102230246251565e-16,
+      "maxInitialPositionError": 0.0,
+      "nativeEqualsGiven": 918,
+      "browserEqualsGivenPass": 884,
+      "traceMatchesLiteral": 918,
+      "sameSubstepClockThroughCommonCalls": 918,
+      "inputChangedOver1e_9": 717,
+      "nativeCalls": 90618,
+      "commands": 90605,
+      "integration_steps": 361966,
+      "browserTicks": 361918,
+      "statements": 13595254
+    },
+    "fresh_audit": {
+      "total": 432,
+      "maxTargetError": 1.1102230246251565e-16,
+      "maxInitialPositionError": 0.0,
+      "nativeEqualsGiven": 432,
+      "browserEqualsGivenPass": 414,
+      "traceMatchesLiteral": 432,
+      "sameSubstepClockThroughCommonCalls": 432,
+      "inputChangedOver1e_9": 333,
+      "nativeCalls": 46452,
+      "commands": 46437,
+      "integration_steps": 185480,
+      "browserTicks": 185424,
+      "statements": 6967494
+    },
+    "fresh": {
+      "given": {
+        "scalar": {
+          "total": 216,
+          "passed": 138,
+          "stops": {
+            "complete": 140,
+            "tilt or height": 76
+          },
+          "mat": 51,
+          "mat_n": 72,
+          "wood": 56,
+          "wood_n": 72,
+          "edge": 31,
+          "edge_n": 72,
+          "wood_finish": 1
+        },
+        "no_drive": {
+          "total": 216,
+          "passed": 191,
+          "stops": {
+            "complete": 195,
+            "tilt or height": 21
+          },
+          "mat": 63,
+          "mat_n": 72,
+          "wood": 72,
+          "wood_n": 72,
+          "edge": 56,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 133,
+            "failpass": 58,
+            "failfail": 20,
+            "passfail": 5
+          },
+          "median_among_two_passes": [
+            5.57,
+            4.08
+          ]
+        }
+      },
+      "native": {
+        "scalar": {
+          "total": 216,
+          "passed": 138,
+          "stops": {
+            "complete": 140,
+            "tilt or height": 76
+          },
+          "mat": 51,
+          "mat_n": 72,
+          "wood": 56,
+          "wood_n": 72,
+          "edge": 31,
+          "edge_n": 72,
+          "wood_finish": 1
+        },
+        "no_drive": {
+          "total": 216,
+          "passed": 191,
+          "stops": {
+            "complete": 195,
+            "tilt or height": 21
+          },
+          "mat": 63,
+          "mat_n": 72,
+          "wood": 72,
+          "wood_n": 72,
+          "edge": 56,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 133,
+            "failpass": 58,
+            "failfail": 20,
+            "passfail": 5
+          },
+          "median_among_two_passes": [
+            5.57,
+            4.08
+          ]
+        },
+        "pass_changed_vs_given": {
+          "scalar": 0,
+          "no_drive": 0
+        }
+      },
+      "browser": {
+        "scalar": {
+          "total": 216,
+          "passed": 134,
+          "stops": {
+            "complete": 136,
+            "tilt or height": 80
+          },
+          "mat": 48,
+          "mat_n": 72,
+          "wood": 56,
+          "wood_n": 72,
+          "edge": 30,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "no_drive": {
+          "total": 216,
+          "passed": 193,
+          "stops": {
+            "complete": 197,
+            "tilt or height": 19
+          },
+          "mat": 63,
+          "mat_n": 72,
+          "wood": 72,
+          "wood_n": 72,
+          "edge": 58,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 132,
+            "failpass": 61,
+            "failfail": 21,
+            "passfail": 2
+          },
+          "median_among_two_passes": [
+            5.515000000000001,
+            4.105
+          ]
+        },
+        "pass_changed_vs_given": {
+          "scalar": 16,
+          "no_drive": 2
+        }
+      }
+    },
+    "development": {
+      "given": {
+        "start": {
+          "total": 162,
+          "passed": 10,
+          "stops": {
+            "tilt or height": 152,
+            "complete": 10
+          },
+          "mat": 9,
+          "mat_n": 54,
+          "wood": 0,
+          "wood_n": 54,
+          "edge": 1,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "scalar": {
+          "total": 162,
+          "passed": 111,
+          "stops": {
+            "complete": 113,
+            "tilt or height": 49
+          },
+          "mat": 45,
+          "mat_n": 54,
+          "wood": 43,
+          "wood_n": 54,
+          "edge": 23,
+          "edge_n": 54,
+          "wood_finish": 1
+        },
+        "no_drive": {
+          "total": 162,
+          "passed": 139,
+          "stops": {
+            "complete": 143,
+            "tilt or height": 19
+          },
+          "mat": 45,
+          "mat_n": 54,
+          "wood": 54,
+          "wood_n": 54,
+          "edge": 40,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 107,
+            "failpass": 32,
+            "failfail": 19,
+            "passfail": 4
+          },
+          "median_among_two_passes": [
+            5.74,
+            4.19
+          ]
+        }
+      },
+      "native": {
+        "start": {
+          "total": 162,
+          "passed": 10,
+          "stops": {
+            "tilt or height": 152,
+            "complete": 10
+          },
+          "mat": 9,
+          "mat_n": 54,
+          "wood": 0,
+          "wood_n": 54,
+          "edge": 1,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "scalar": {
+          "total": 162,
+          "passed": 111,
+          "stops": {
+            "complete": 113,
+            "tilt or height": 49
+          },
+          "mat": 45,
+          "mat_n": 54,
+          "wood": 43,
+          "wood_n": 54,
+          "edge": 23,
+          "edge_n": 54,
+          "wood_finish": 1
+        },
+        "no_drive": {
+          "total": 162,
+          "passed": 139,
+          "stops": {
+            "complete": 143,
+            "tilt or height": 19
+          },
+          "mat": 45,
+          "mat_n": 54,
+          "wood": 54,
+          "wood_n": 54,
+          "edge": 40,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 107,
+            "failpass": 32,
+            "failfail": 19,
+            "passfail": 4
+          },
+          "median_among_two_passes": [
+            5.74,
+            4.19
+          ]
+        },
+        "pass_changed_vs_given": {
+          "start": 0,
+          "scalar": 0,
+          "no_drive": 0
+        }
+      },
+      "browser": {
+        "start": {
+          "total": 162,
+          "passed": 11,
+          "stops": {
+            "tilt or height": 151,
+            "complete": 11
+          },
+          "mat": 9,
+          "mat_n": 54,
+          "wood": 0,
+          "wood_n": 54,
+          "edge": 2,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "scalar": {
+          "total": 162,
+          "passed": 109,
+          "stops": {
+            "complete": 111,
+            "tilt or height": 51
+          },
+          "mat": 43,
+          "mat_n": 54,
+          "wood": 43,
+          "wood_n": 54,
+          "edge": 23,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "no_drive": {
+          "total": 162,
+          "passed": 138,
+          "stops": {
+            "complete": 142,
+            "tilt or height": 20
+          },
+          "mat": 44,
+          "mat_n": 54,
+          "wood": 54,
+          "wood_n": 54,
+          "edge": 40,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 105,
+            "failpass": 33,
+            "failfail": 20,
+            "passfail": 4
+          },
+          "median_among_two_passes": [
+            5.63,
+            4.19
+          ]
+        },
+        "pass_changed_vs_given": {
+          "start": 5,
+          "scalar": 10,
+          "no_drive": 1
+        }
+      }
+    }
+  },
+  "historical": {
+    "chrome": "159.0.8154.113",
+    "python_numpy": "3.12.1 / 1.26.4",
+    "audit": {
+      "total": 918,
+      "maxTargetError": 1.1102230246251565e-16,
+      "maxInitialPositionError": 0.0,
+      "nativeEqualsGiven": 918,
+      "browserEqualsGivenPass": 898,
+      "traceMatchesLiteral": 918,
+      "sameSubstepClockThroughCommonCalls": 918,
+      "inputChangedOver1e_9": 730,
+      "nativeCalls": 90066,
+      "commands": 89860,
+      "integration_steps": 359760,
+      "browserTicks": 358949,
+      "statements": 13483526
+    },
+    "fresh_audit": {
+      "total": 432,
+      "maxTargetError": 1.1102230246251565e-16,
+      "maxInitialPositionError": 0.0,
+      "nativeEqualsGiven": 432,
+      "browserEqualsGivenPass": 423,
+      "traceMatchesLiteral": 432,
+      "sameSubstepClockThroughCommonCalls": 432,
+      "inputChangedOver1e_9": 342,
+      "nativeCalls": 46234,
+      "commands": 46118,
+      "integration_steps": 184605,
+      "browserTicks": 184139,
+      "statements": 6919626
+    },
+    "fresh": {
+      "given": {
+        "scalar": {
+          "total": 216,
+          "passed": 144,
+          "stops": {
+            "complete": 144,
+            "tilt or height": 72
+          },
+          "mat": 54,
+          "mat_n": 72,
+          "wood": 57,
+          "wood_n": 72,
+          "edge": 33,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "no_drive": {
+          "total": 216,
+          "passed": 189,
+          "stops": {
+            "complete": 191,
+            "tilt or height": 25
+          },
+          "mat": 62,
+          "mat_n": 72,
+          "wood": 72,
+          "wood_n": 72,
+          "edge": 55,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 142,
+            "failfail": 25,
+            "failpass": 47,
+            "passfail": 2
+          },
+          "median_among_two_passes": [
+            5.545,
+            3.975
+          ]
+        }
+      },
+      "native": {
+        "scalar": {
+          "total": 216,
+          "passed": 144,
+          "stops": {
+            "complete": 144,
+            "tilt or height": 72
+          },
+          "mat": 54,
+          "mat_n": 72,
+          "wood": 57,
+          "wood_n": 72,
+          "edge": 33,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "no_drive": {
+          "total": 216,
+          "passed": 189,
+          "stops": {
+            "complete": 191,
+            "tilt or height": 25
+          },
+          "mat": 62,
+          "mat_n": 72,
+          "wood": 72,
+          "wood_n": 72,
+          "edge": 55,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 142,
+            "failfail": 25,
+            "failpass": 47,
+            "passfail": 2
+          },
+          "median_among_two_passes": [
+            5.545,
+            3.975
+          ]
+        },
+        "pass_changed_vs_given": {
+          "scalar": 0,
+          "no_drive": 0
+        }
+      },
+      "browser": {
+        "scalar": {
+          "total": 216,
+          "passed": 142,
+          "stops": {
+            "complete": 142,
+            "tilt or height": 74
+          },
+          "mat": 54,
+          "mat_n": 72,
+          "wood": 54,
+          "wood_n": 72,
+          "edge": 34,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "no_drive": {
+          "total": 216,
+          "passed": 188,
+          "stops": {
+            "complete": 190,
+            "tilt or height": 26
+          },
+          "mat": 61,
+          "mat_n": 72,
+          "wood": 72,
+          "wood_n": 72,
+          "edge": 55,
+          "edge_n": 72,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 140,
+            "failfail": 26,
+            "failpass": 48,
+            "passfail": 2
+          },
+          "median_among_two_passes": [
+            5.49,
+            4.03
+          ]
+        },
+        "pass_changed_vs_given": {
+          "scalar": 6,
+          "no_drive": 3
+        }
+      }
+    },
+    "development": {
+      "given": {
+        "start": {
+          "total": 162,
+          "passed": 10,
+          "stops": {
+            "tilt or height": 150,
+            "complete": 12
+          },
+          "mat": 9,
+          "mat_n": 54,
+          "wood": 0,
+          "wood_n": 54,
+          "edge": 1,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "scalar": {
+          "total": 162,
+          "passed": 109,
+          "stops": {
+            "complete": 109,
+            "tilt or height": 53
+          },
+          "mat": 45,
+          "mat_n": 54,
+          "wood": 41,
+          "wood_n": 54,
+          "edge": 23,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "no_drive": {
+          "total": 162,
+          "passed": 140,
+          "stops": {
+            "complete": 142,
+            "tilt or height": 20
+          },
+          "mat": 46,
+          "mat_n": 54,
+          "wood": 53,
+          "wood_n": 54,
+          "edge": 41,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 105,
+            "failpass": 35,
+            "failfail": 18,
+            "passfail": 4
+          },
+          "median_among_two_passes": [
+            5.78,
+            4.14
+          ]
+        }
+      },
+      "native": {
+        "start": {
+          "total": 162,
+          "passed": 10,
+          "stops": {
+            "tilt or height": 150,
+            "complete": 12
+          },
+          "mat": 9,
+          "mat_n": 54,
+          "wood": 0,
+          "wood_n": 54,
+          "edge": 1,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "scalar": {
+          "total": 162,
+          "passed": 109,
+          "stops": {
+            "complete": 109,
+            "tilt or height": 53
+          },
+          "mat": 45,
+          "mat_n": 54,
+          "wood": 41,
+          "wood_n": 54,
+          "edge": 23,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "no_drive": {
+          "total": 162,
+          "passed": 140,
+          "stops": {
+            "complete": 142,
+            "tilt or height": 20
+          },
+          "mat": 46,
+          "mat_n": 54,
+          "wood": 53,
+          "wood_n": 54,
+          "edge": 41,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 105,
+            "failpass": 35,
+            "failfail": 18,
+            "passfail": 4
+          },
+          "median_among_two_passes": [
+            5.78,
+            4.14
+          ]
+        },
+        "pass_changed_vs_given": {
+          "start": 0,
+          "scalar": 0,
+          "no_drive": 0
+        }
+      },
+      "browser": {
+        "start": {
+          "total": 162,
+          "passed": 10,
+          "stops": {
+            "tilt or height": 148,
+            "complete": 14
+          },
+          "mat": 9,
+          "mat_n": 54,
+          "wood": 0,
+          "wood_n": 54,
+          "edge": 1,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "scalar": {
+          "total": 162,
+          "passed": 108,
+          "stops": {
+            "complete": 108,
+            "tilt or height": 54
+          },
+          "mat": 44,
+          "mat_n": 54,
+          "wood": 40,
+          "wood_n": 54,
+          "edge": 24,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "no_drive": {
+          "total": 162,
+          "passed": 138,
+          "stops": {
+            "complete": 141,
+            "tilt or height": 21
+          },
+          "mat": 45,
+          "mat_n": 54,
+          "wood": 53,
+          "wood_n": 54,
+          "edge": 40,
+          "edge_n": 54,
+          "wood_finish": 0
+        },
+        "same_case": {
+          "outcomes": {
+            "passpass": 102,
+            "failpass": 36,
+            "failfail": 18,
+            "passfail": 6
+          },
+          "median_among_two_passes": [
+            5.725,
+            4.13
+          ]
+        },
+        "pass_changed_vs_given": {
+          "start": 0,
+          "scalar": 9,
+          "no_drive": 2
+        }
+      }
+    }
+  }
+}

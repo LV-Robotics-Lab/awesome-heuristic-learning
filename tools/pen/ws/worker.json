@@ -1,0 +1,527 @@
+{
+  "chrome": "159.0.8154.113",
+  "report": [
+    {
+      "seed": 11937687497,
+      "grip": "whole",
+      "frames": 907,
+      "execution": 752,
+      "geoms": 49,
+      "positionMaxFloat32Delta": 2.418218592037391e-8,
+      "rotationMaxFloat32Delta": 2.9802315282267955e-8,
+      "maxAxisError": 1.720270388570956e-7,
+      "score": {
+        "passed": true,
+        "turns": 12.031373034501312,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 55,
+        "steps": 12000
+      },
+      "additional": true,
+      "adjust": null,
+      "group": 30,
+      "phase": 28,
+      "pathSamples": {
+        "367": {
+          "line": 4,
+          "value": "L367 · 80.82°",
+          "owner": "tick › plan",
+          "calls": [
+            {
+              "path": "tick › plan › np.arctan2",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › np.degrees",
+              "n": 1
+            }
+          ]
+        },
+        "433": {
+          "line": 59,
+          "value": "L433 · #35 · 36 + 28 → empty",
+          "owner": "tick › plan",
+          "calls": [
+            {
+              "path": "tick › plan › expand",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › expand › np.asarray",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › expand › np.repeat",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › expand › astype",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › np.arange",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › np.concatenate",
+              "n": 1
+            }
+          ]
+        },
+        "write": {
+          "line": 79,
+          "value": "H17 · q₀ 1.0000 rad",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › ctrl.set",
+              "n": 1
+            }
+          ]
+        },
+        "advance": {
+          "line": 80,
+          "value": "1.480 s · 4/4",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › advance",
+              "n": 1
+            },
+            {
+              "path": "tick › advance › mj_step",
+              "n": 1
+            }
+          ]
+        },
+        "measure": {
+          "line": 81,
+          "value": "Touch 0.275 s · 10.945",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › measure",
+              "n": 1
+            }
+          ]
+        },
+        "gate": {
+          "line": 84,
+          "value": "✓ verified 12 · continuous yes",
+          "owner": "tick",
+          "calls": null
+        }
+      },
+      "calls": [
+        "tick › observe",
+        "tick › np.asarray",
+        "tick › plan",
+        "tick › plan › np.arctan2",
+        "tick › plan › np.degrees",
+        "tick › plan › np.clip",
+        "tick › plan › np.arctanh",
+        "tick › plan › np.searchsorted",
+        "tick › plan › np.sign",
+        "tick › plan › expand",
+        "tick › plan › expand › np.asarray",
+        "tick › plan › expand › np.repeat",
+        "tick › plan › expand › astype",
+        "tick › plan › np.empty",
+        "tick › plan › np.arange",
+        "tick › plan › np.concatenate",
+        "tick › plan › np.sqrt",
+        "tick › plan › np.rint",
+        "tick › plan › clip",
+        "tick › plan › astype",
+        "tick › plan › np.asarray",
+        "tick › plan › np.isin",
+        "tick › plan › np.where",
+        "tick › plan › np.ones",
+        "tick › plan › np.stack",
+        "tick › plan › sum",
+        "tick › plan › np.full",
+        "tick › ctrl.set",
+        "tick › advance",
+        "tick › advance › mj_step",
+        "tick › measure"
+      ]
+    },
+    {
+      "seed": 11937687497,
+      "grip": "whole-base",
+      "frames": 758,
+      "execution": 752,
+      "geoms": 49,
+      "positionMaxFloat32Delta": 2.418218592037391e-8,
+      "rotationMaxFloat32Delta": 2.9801965895082105e-8,
+      "maxAxisError": 1.7202704033350267e-7,
+      "score": {
+        "passed": true,
+        "turns": 30.78766471944292,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 54,
+        "steps": 12000
+      },
+      "additional": true,
+      "adjust": null,
+      "phase": 7,
+      "pathSamples": {
+        "write": {
+          "line": 3,
+          "value": "P6 · q₀ -0.2240 rad",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › ctrl.set",
+              "n": 1
+            }
+          ]
+        },
+        "advance": {
+          "line": 4,
+          "value": "1.480 s · 4/4",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › advance",
+              "n": 1
+            },
+            {
+              "path": "tick › advance › mj_step",
+              "n": 1
+            }
+          ]
+        },
+        "measure": {
+          "line": 5,
+          "value": "Touch 0.270 s · 28.211",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › measure",
+              "n": 1
+            }
+          ]
+        },
+        "gate": {
+          "line": 8,
+          "value": "✓ verified 30 · continuous yes",
+          "owner": "tick",
+          "calls": null
+        }
+      },
+      "calls": [
+        "tick › observe",
+        "tick › play",
+        "tick › play › range",
+        "tick › play › int",
+        "tick › play › ord",
+        "tick › identifyPhase",
+        "tick › ctrl.set",
+        "tick › advance",
+        "tick › advance › mj_step",
+        "tick › measure"
+      ]
+    },
+    {
+      "seed": 11937686791,
+      "grip": "whole",
+      "frames": 891,
+      "execution": 752,
+      "geoms": 49,
+      "positionMaxFloat32Delta": 2.919916053389926e-8,
+      "rotationMaxFloat32Delta": 2.9801477730018178e-8,
+      "maxAxisError": 1.7202703940629623e-7,
+      "score": {
+        "passed": true,
+        "turns": 12.268722674204065,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 60,
+        "steps": 12000
+      },
+      "additional": true,
+      "adjust": "RECENTER",
+      "group": 18,
+      "phase": 28,
+      "pathSamples": {
+        "367": {
+          "line": 4,
+          "value": "L367 · -2.60°",
+          "owner": "tick › plan",
+          "calls": [
+            {
+              "path": "tick › plan › np.arctan2",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › np.degrees",
+              "n": 1
+            }
+          ]
+        },
+        "433": {
+          "line": 59,
+          "value": "L433 · #35 · 36 + 28 → empty",
+          "owner": "tick › plan",
+          "calls": [
+            {
+              "path": "tick › plan › expand",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › expand › np.asarray",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › expand › np.repeat",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › expand › astype",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › np.arange",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › np.concatenate",
+              "n": 1
+            }
+          ]
+        },
+        "write": {
+          "line": 79,
+          "value": "H17 · q₀ 1.0000 rad",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › ctrl.set",
+              "n": 1
+            }
+          ]
+        },
+        "advance": {
+          "line": 80,
+          "value": "1.480 s · 4/4",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › advance",
+              "n": 1
+            },
+            {
+              "path": "tick › advance › mj_step",
+              "n": 1
+            }
+          ]
+        },
+        "measure": {
+          "line": 81,
+          "value": "Touch 0.300 s · 11.205",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › measure",
+              "n": 1
+            }
+          ]
+        },
+        "gate": {
+          "line": 84,
+          "value": "✓ verified 12 · continuous yes",
+          "owner": "tick",
+          "calls": null
+        }
+      },
+      "calls": [
+        "tick › observe",
+        "tick › np.asarray",
+        "tick › plan",
+        "tick › plan › np.arctan2",
+        "tick › plan › np.degrees",
+        "tick › plan › np.clip",
+        "tick › plan › np.arctanh",
+        "tick › plan › np.searchsorted",
+        "tick › plan › np.sign",
+        "tick › plan › expand",
+        "tick › plan › expand › np.asarray",
+        "tick › plan › expand › np.repeat",
+        "tick › plan › expand › astype",
+        "tick › plan › np.empty",
+        "tick › plan › np.arange",
+        "tick › plan › np.concatenate",
+        "tick › plan › np.sqrt",
+        "tick › plan › np.rint",
+        "tick › plan › clip",
+        "tick › plan › astype",
+        "tick › plan › np.asarray",
+        "tick › plan › np.isin",
+        "tick › plan › np.where",
+        "tick › plan › np.ones",
+        "tick › plan › np.stack",
+        "tick › plan › sum",
+        "tick › plan › np.full",
+        "tick › ctrl.set",
+        "tick › advance",
+        "tick › advance › mj_step",
+        "tick › measure"
+      ]
+    },
+    {
+      "seed": 11937686877,
+      "grip": "whole",
+      "frames": 891,
+      "execution": 752,
+      "geoms": 49,
+      "positionMaxFloat32Delta": 1.4651343804850114e-8,
+      "rotationMaxFloat32Delta": 2.9802204037920887e-8,
+      "maxAxisError": 1.720270398390165e-7,
+      "score": {
+        "passed": true,
+        "turns": 12.26046167082034,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 41,
+        "steps": 12000
+      },
+      "additional": true,
+      "adjust": "TRANSFER",
+      "group": 17,
+      "phase": 28,
+      "pathSamples": {
+        "367": {
+          "line": 4,
+          "value": "L367 · -12.95°",
+          "owner": "tick › plan",
+          "calls": [
+            {
+              "path": "tick › plan › np.arctan2",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › np.degrees",
+              "n": 1
+            }
+          ]
+        },
+        "433": {
+          "line": 59,
+          "value": "L433 · #35 · 36 + 28 → empty",
+          "owner": "tick › plan",
+          "calls": [
+            {
+              "path": "tick › plan › expand",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › expand › np.asarray",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › expand › np.repeat",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › expand › astype",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › np.arange",
+              "n": 1
+            },
+            {
+              "path": "tick › plan › np.concatenate",
+              "n": 1
+            }
+          ]
+        },
+        "write": {
+          "line": 79,
+          "value": "H17 · q₀ 1.0000 rad",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › ctrl.set",
+              "n": 1
+            }
+          ]
+        },
+        "advance": {
+          "line": 80,
+          "value": "1.480 s · 4/4",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › advance",
+              "n": 1
+            },
+            {
+              "path": "tick › advance › mj_step",
+              "n": 1
+            }
+          ]
+        },
+        "measure": {
+          "line": 81,
+          "value": "Touch 0.205 s · 11.176",
+          "owner": "tick",
+          "calls": [
+            {
+              "path": "tick › measure",
+              "n": 1
+            }
+          ]
+        },
+        "gate": {
+          "line": 84,
+          "value": "✓ verified 12 · continuous yes",
+          "owner": "tick",
+          "calls": null
+        }
+      },
+      "calls": [
+        "tick › observe",
+        "tick › np.asarray",
+        "tick › plan",
+        "tick › plan › np.arctan2",
+        "tick › plan › np.degrees",
+        "tick › plan › np.clip",
+        "tick › plan › np.arctanh",
+        "tick › plan › np.searchsorted",
+        "tick › plan › np.sign",
+        "tick › plan › expand",
+        "tick › plan › expand › np.asarray",
+        "tick › plan › expand › np.repeat",
+        "tick › plan › expand › astype",
+        "tick › plan › np.empty",
+        "tick › plan › np.arange",
+        "tick › plan › np.concatenate",
+        "tick › plan › np.sqrt",
+        "tick › plan › np.rint",
+        "tick › plan › clip",
+        "tick › plan › astype",
+        "tick › plan › np.asarray",
+        "tick › plan › np.isin",
+        "tick › plan › np.where",
+        "tick › plan › np.ones",
+        "tick › plan › np.stack",
+        "tick › plan › sum",
+        "tick › plan › np.full",
+        "tick › ctrl.set",
+        "tick › advance",
+        "tick › advance › mj_step",
+        "tick › measure"
+      ]
+    }
+  ],
+  "publicScores": [],
+  "frames": 3447
+}

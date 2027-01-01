@@ -1,0 +1,7883 @@
+{
+  "chrome": "159.0.8154.113",
+  "runs": 37,
+  "steps": 444000,
+  "identicalControls": 37,
+  "identicalContactTicks": 37,
+  "identicalFloorTicks": 19,
+  "identicalVerdicts": 19,
+  "examples": [
+    11937687497,
+    11937686784,
+    11937686786,
+    11937686802,
+    11937686877,
+    11937686791,
+    11937686887,
+    11937686828,
+    11937687807,
+    11937686905,
+    11937687496
+  ],
+  "fullBatchDisagreements": true,
+  "sharedDecay": {
+    "exact": 37,
+    "verdictMatches": 37,
+    "checks": [
+      {
+        "seed": 11937687497,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 55,
+          "floor": null,
+          "seed": 11937687497,
+          "passed": true,
+          "effective_turns": 12.031373034501275,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.031373034501312,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 55,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686784,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 62,
+          "floor": null,
+          "seed": 11937686784,
+          "passed": true,
+          "effective_turns": 11.980797392112201,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 11.980797392112176,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 62,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686786,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 53,
+          "floor": null,
+          "seed": 11937686786,
+          "passed": true,
+          "effective_turns": 12.082379693433658,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.082379693433692,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 53,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686802,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 64,
+          "floor": 116,
+          "seed": 11937686802,
+          "passed": false,
+          "effective_turns": 0.07861442100988895,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 0.07861442100988907,
+          "reason": "floor",
+          "floor": 116,
+          "touched": true,
+          "contact": 64,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937686877,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 41,
+          "floor": null,
+          "seed": 11937686877,
+          "passed": true,
+          "effective_turns": 12.260461670820362,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.26046167082034,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 41,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686791,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 60,
+          "floor": null,
+          "seed": 11937686791,
+          "passed": true,
+          "effective_turns": 12.268722674204062,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.268722674204065,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 60,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686887,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 53,
+          "floor": null,
+          "seed": 11937686887,
+          "passed": true,
+          "effective_turns": 12.241877232965928,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.241877232965916,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 53,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686828,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 43,
+          "floor": null,
+          "seed": 11937686828,
+          "passed": true,
+          "effective_turns": 12.335113581248857,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.335113581248855,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 43,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687807,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 51,
+          "floor": 353,
+          "seed": 11937687807,
+          "passed": false,
+          "effective_turns": 0.1865283474353781,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 0.18652834743537816,
+          "reason": "floor",
+          "floor": 353,
+          "touched": true,
+          "contact": 51,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937686905,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 60,
+          "floor": null,
+          "seed": 11937686905,
+          "passed": true,
+          "effective_turns": 12.14720330532102,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.147203305321039,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 60,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687496,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 55,
+          "floor": 1742,
+          "seed": 11937687496,
+          "passed": false,
+          "effective_turns": 1.6672208594135014,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 1.6672208594135012,
+          "reason": "floor",
+          "floor": 1742,
+          "touched": true,
+          "contact": 55,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937686993,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 57,
+          "floor": null,
+          "seed": 11937686993,
+          "passed": true,
+          "effective_turns": 12.03366617615913,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.033666176159153,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 57,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686999,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 66,
+          "floor": null,
+          "seed": 11937686999,
+          "passed": true,
+          "effective_turns": 11.9903326948387,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 11.990332694838669,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 66,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687095,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 61,
+          "floor": null,
+          "seed": 11937687095,
+          "passed": true,
+          "effective_turns": 11.89294416726848,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 11.892944167268437,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 61,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687143,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 59,
+          "floor": 7973,
+          "seed": 11937687143,
+          "passed": false,
+          "effective_turns": 7.976054783708356,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 7.976054783708346,
+          "reason": "floor",
+          "floor": 7973,
+          "touched": true,
+          "contact": 59,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937687185,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 62,
+          "floor": null,
+          "seed": 11937687185,
+          "passed": true,
+          "effective_turns": 12.001668207709692,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.001668207709722,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 62,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687210,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 63,
+          "floor": 10891,
+          "seed": 11937687210,
+          "passed": false,
+          "effective_turns": 9.65932319901699,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 9.659323199016995,
+          "reason": "floor",
+          "floor": 10891,
+          "touched": true,
+          "contact": 63,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937687258,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 51,
+          "floor": 10917,
+          "seed": 11937687258,
+          "passed": false,
+          "effective_turns": 8.87674786916806,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 8.876747869168009,
+          "reason": "floor",
+          "floor": 10917,
+          "touched": true,
+          "contact": 51,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937687395,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 49,
+          "floor": null,
+          "seed": 11937687395,
+          "passed": true,
+          "effective_turns": 12.192537635109892,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.192537635109968,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 49,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687487,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 49,
+          "floor": 7576,
+          "seed": 11937687487,
+          "passed": false,
+          "effective_turns": 6.771713535548122,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 6.771713535548125,
+          "reason": "floor",
+          "floor": 7576,
+          "touched": true,
+          "contact": 49,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937687528,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 42,
+          "floor": null,
+          "seed": 11937687528,
+          "passed": true,
+          "effective_turns": 11.894244282944081,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 11.894244282944037,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 42,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687575,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 59,
+          "floor": null,
+          "seed": 11937687575,
+          "passed": true,
+          "effective_turns": 12.039580579580743,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.03958057958074,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 59,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687582,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 58,
+          "floor": 1367,
+          "seed": 11937687582,
+          "passed": false,
+          "effective_turns": 0.6739457420441177,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 0.6739457420441184,
+          "reason": "floor",
+          "floor": 1367,
+          "touched": true,
+          "contact": 58,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937687623,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 53,
+          "floor": null,
+          "seed": 11937687623,
+          "passed": true,
+          "effective_turns": 12.183139939151644,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.1831399391517,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 53,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687642,
+        "variant": "ws",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 63,
+          "floor": null,
+          "seed": 11937687642,
+          "passed": true,
+          "effective_turns": 12.211395669938002,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 12.211395669938021,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 63,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687497,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 54,
+          "floor": null,
+          "seed": 11937687497,
+          "passed": true,
+          "effective_turns": 30.787664719442965,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 30.78766471944292,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 54,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686784,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 61,
+          "floor": null,
+          "seed": 11937686784,
+          "passed": true,
+          "effective_turns": 30.731158021639025,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 30.73115802163897,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 61,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686786,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 51,
+          "floor": 1723,
+          "seed": 11937686786,
+          "passed": false,
+          "effective_turns": 4.189030104621476,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 4.18903010462148,
+          "reason": "floor",
+          "floor": 1723,
+          "touched": true,
+          "contact": 51,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937686802,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 63,
+          "floor": null,
+          "seed": 11937686802,
+          "passed": true,
+          "effective_turns": 30.74718997625438,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 30.747189976254365,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 63,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686877,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 42,
+          "floor": 295,
+          "seed": 11937686877,
+          "passed": false,
+          "effective_turns": 0.3573063768116427,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 0.3573063768116425,
+          "reason": "floor",
+          "floor": 295,
+          "touched": true,
+          "contact": 42,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937686791,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 60,
+          "floor": 124,
+          "seed": 11937686791,
+          "passed": false,
+          "effective_turns": 0.009597537155730904,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 0.009597537155730897,
+          "reason": "floor",
+          "floor": 124,
+          "touched": true,
+          "contact": 60,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937686887,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 54,
+          "floor": null,
+          "seed": 11937686887,
+          "passed": true,
+          "effective_turns": 30.79985395604625,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 30.7998539560462,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 54,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937686828,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 40,
+          "floor": 1926,
+          "seed": 11937686828,
+          "passed": false,
+          "effective_turns": 0.0774302478743443,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 0.07743024787434465,
+          "reason": "floor",
+          "floor": 1926,
+          "touched": true,
+          "contact": 40,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937687807,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 50,
+          "floor": 210,
+          "seed": 11937687807,
+          "passed": false,
+          "effective_turns": 0.6692813308316949,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 0.6692813308316952,
+          "reason": "floor",
+          "floor": 210,
+          "touched": true,
+          "contact": 50,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      },
+      {
+        "seed": 11937686905,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 61,
+          "floor": null,
+          "seed": 11937686905,
+          "passed": true,
+          "effective_turns": 30.72821807991934,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 30.728218079919333,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 61,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687496,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 57,
+          "floor": null,
+          "seed": 11937687496,
+          "passed": true,
+          "effective_turns": 30.73676178596735,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": true,
+          "turns": 30.736761785967335,
+          "reason": "pass",
+          "floor": null,
+          "touched": true,
+          "contact": 57,
+          "steps": 12000,
+          "additional": true
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          }
+        }
+      },
+      {
+        "seed": 11937687697,
+        "variant": "base",
+        "python": {
+          "steps": 12000,
+          "firstTouch": 62,
+          "floor": 10660,
+          "seed": 11937687697,
+          "passed": false,
+          "effective_turns": 27.077431516707563,
+          "sharedDecayCalls": 12000
+        },
+        "chrome": {
+          "passed": false,
+          "turns": 27.077431516707485,
+          "reason": "floor",
+          "floor": 10660,
+          "touched": true,
+          "contact": 62,
+          "steps": 12000
+        },
+        "identical": {
+          "target": 12000,
+          "loss": 12000,
+          "joints": 12000,
+          "pen": 12000,
+          "qvel": 12000,
+          "qacc": 12000
+        },
+        "first": {},
+        "largest": {},
+        "beforeFloor": {
+          "centerMM": {
+            "step": 1,
+            "delta": 0
+          },
+          "arcDegrees": {
+            "step": 1,
+            "delta": 0
+          }
+        },
+        "clock": {
+          "200": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "1000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "2000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "6000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": true
+          },
+          "11000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          },
+          "12000": {
+            "centerMM": 0,
+            "arcDegrees": 0,
+            "preFloor": false
+          }
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "seed": 11937687497,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 55,
+        "floor": null,
+        "seed": 11937687497,
+        "passed": true,
+        "effective_turns": 11.524648576767913
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.031373034501312,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 55,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 4809,
+        "joints": 4432,
+        "pen": 4432,
+        "qvel": 4432,
+        "qacc": 4432
+      },
+      "first": {
+        "loss": {
+          "step": 615,
+          "j": 21,
+          "python": 0.07408111375893045,
+          "chrome": 0.07408111375893046,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.02664914764145743
+        },
+        "joints": {
+          "step": 4433,
+          "j": 18,
+          "python": -0.3488850110947522,
+          "chrome": -0.3488850110947521,
+          "delta": 5.551115123125783e-17
+        },
+        "pen": {
+          "step": 4433,
+          "j": 1,
+          "python": 0.0008931618132519846,
+          "chrome": 0.0008931618132519786,
+          "delta": 5.9631119486702744e-18
+        },
+        "qvel": {
+          "step": 4433,
+          "j": 11,
+          "python": -0.10057683273455957,
+          "chrome": -0.10057683273455953,
+          "delta": 4.163336342344337e-17
+        },
+        "qacc": {
+          "step": 4433,
+          "j": 9,
+          "python": 160.95512753884103,
+          "chrome": 160.95512753884108,
+          "delta": 5.684341886080802e-14
+        },
+        "arcDegrees": {
+          "step": 4543,
+          "delta": 0.001017186273070442
+        },
+        "centerMM": {
+          "step": 4546,
+          "delta": 0.001073045062688785
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 6576,
+          "j": 19,
+          "delta": 0.16484519325106345
+        },
+        "joints": {
+          "step": 11338,
+          "j": 5,
+          "delta": 0.6661324307214689
+        },
+        "pen": {
+          "step": 7363,
+          "j": 4,
+          "delta": 1.9896447635630325
+        },
+        "qvel": {
+          "step": 11572,
+          "j": 25,
+          "delta": 101.47166699828253
+        },
+        "qacc": {
+          "step": 9952,
+          "j": 25,
+          "delta": 18708.769834182232
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 11166,
+          "delta": 56.55503435446476
+        },
+        "arcDegrees": {
+          "step": 11734,
+          "delta": 179.88181676604466
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 6.138960026564465,
+          "arcDegrees": 0.9642420388554548,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 21.87772119315502,
+          "arcDegrees": 14.041635804868005,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 16.063762474484918,
+          "arcDegrees": 154.60530246767263,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937686784,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 62,
+        "floor": null,
+        "seed": 11937686784,
+        "passed": true,
+        "effective_turns": 11.966345769346429
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 11.980797392112176,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 62,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 5438,
+        "joints": 5080,
+        "pen": 5080,
+        "qvel": 5080,
+        "qacc": 5080
+      },
+      "first": {
+        "loss": {
+          "step": 2596,
+          "j": 3,
+          "python": 0.08887129259122788,
+          "chrome": 0.08887129259122786,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.05633866678413696
+        },
+        "joints": {
+          "step": 5081,
+          "j": 0,
+          "python": 0.10340801197586132,
+          "chrome": 0.10340801197586134,
+          "delta": 2.7755575615628914e-17
+        },
+        "pen": {
+          "step": 5081,
+          "j": 1,
+          "python": 0.020678906662342553,
+          "chrome": 0.020678906662342563,
+          "delta": 1.0408340855860843e-17
+        },
+        "qvel": {
+          "step": 5081,
+          "j": 0,
+          "python": -6.313440976898112,
+          "chrome": -6.313440976898107,
+          "delta": 4.440892098500626e-15
+        },
+        "qacc": {
+          "step": 5081,
+          "j": 0,
+          "python": 884.6248999078697,
+          "chrome": 884.6248999078699,
+          "delta": 2.2737367544323206e-13
+        },
+        "centerMM": {
+          "step": 5416,
+          "delta": 0.0010270292090163633
+        },
+        "arcDegrees": {
+          "step": 5422,
+          "delta": 0.0017603046877768531
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 8487,
+          "j": 19,
+          "delta": 0.16484229786554508
+        },
+        "joints": {
+          "step": 5915,
+          "j": 20,
+          "delta": 0.39973366735691007
+        },
+        "pen": {
+          "step": 9744,
+          "j": 4,
+          "delta": 1.4799365373341384
+        },
+        "qvel": {
+          "step": 9689,
+          "j": 25,
+          "delta": 82.19347718729574
+        },
+        "qacc": {
+          "step": 8999,
+          "j": 25,
+          "delta": 24804.458804871683
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 10463,
+          "delta": 19.52585151468063
+        },
+        "arcDegrees": {
+          "step": 6352,
+          "delta": 17.644675798857527
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 9.242897657939222,
+          "arcDegrees": 2.337002298955674,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 1.1947650629060933,
+          "arcDegrees": 1.715384621785361,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 2.731717098970567,
+          "arcDegrees": 4.3998038860362465,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937686786,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 53,
+        "floor": null,
+        "seed": 11937686786,
+        "passed": true,
+        "effective_turns": 12.067640136569437
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.082379693433692,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 53,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 2919,
+        "joints": 2441,
+        "pen": 2448,
+        "qvel": 2441,
+        "qacc": 2441
+      },
+      "first": {
+        "loss": {
+          "step": 2442,
+          "j": 3,
+          "python": 0.09122910160071501,
+          "chrome": 0.09122910160071503,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.05510889082800032
+        },
+        "joints": {
+          "step": 2442,
+          "j": 21,
+          "python": -0.4875062477936607,
+          "chrome": -0.48750624779366064,
+          "delta": 5.551115123125783e-17
+        },
+        "qvel": {
+          "step": 2442,
+          "j": 0,
+          "python": 0.6972441471069251,
+          "chrome": 0.6972441471069245,
+          "delta": 5.551115123125783e-16
+        },
+        "qacc": {
+          "step": 2442,
+          "j": 19,
+          "python": 31.83533581485387,
+          "chrome": 31.835335814853806,
+          "delta": 6.394884621840902e-14
+        },
+        "pen": {
+          "step": 2449,
+          "j": 0,
+          "python": -0.08495507773462316,
+          "chrome": -0.08495507773462309,
+          "delta": 6.938893903907228e-17
+        },
+        "centerMM": {
+          "step": 2561,
+          "delta": 0.0012346153480359819
+        },
+        "arcDegrees": {
+          "step": 2562,
+          "delta": 0.0010250714807806584
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 6845,
+          "j": 19,
+          "delta": 0.16481953578159148
+        },
+        "joints": {
+          "step": 3058,
+          "j": 20,
+          "delta": 0.4452043505601836
+        },
+        "qvel": {
+          "step": 9608,
+          "j": 25,
+          "delta": 93.385210984237
+        },
+        "qacc": {
+          "step": 7336,
+          "j": 25,
+          "delta": 25601.962348042434
+        },
+        "pen": {
+          "step": 7829,
+          "j": 3,
+          "delta": 1.987647454237126
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 10225,
+          "delta": 18.08175839843396
+        },
+        "arcDegrees": {
+          "step": 4387,
+          "delta": 18.54817437889086
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 9.242820661494246,
+          "arcDegrees": 6.063601165147651,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 4.044609931989251,
+          "arcDegrees": 1.72315932418346,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 2.654529856004915,
+          "arcDegrees": 0.22182511165989421,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937686802,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 64,
+        "floor": 116,
+        "seed": 11937686802,
+        "passed": false,
+        "effective_turns": 0.07861442100988895
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.07861442100988907,
+        "reason": "floor",
+        "floor": 116,
+        "touched": true,
+        "contact": 64,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 11980,
+        "joints": 12000,
+        "pen": 12000,
+        "qvel": 11994,
+        "qacc": 11994
+      },
+      "first": {
+        "loss": {
+          "step": 1344,
+          "j": 17,
+          "python": 0.25159171238401273,
+          "chrome": 0.2515917123840128,
+          "delta": 5.551115123125783e-17,
+          "previousVelocity": -0.007705122161820137
+        },
+        "qvel": {
+          "step": 2268,
+          "j": 17,
+          "python": 0.03079624817693901,
+          "chrome": 0.030796248176939035,
+          "delta": 2.42861286636753e-17
+        },
+        "qacc": {
+          "step": 2268,
+          "j": 17,
+          "python": -0.6481294937544869,
+          "chrome": -0.6481294937544887,
+          "delta": 1.7763568394002505e-15
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 1344,
+          "j": 17,
+          "delta": 5.551115123125783e-17
+        },
+        "qvel": {
+          "step": 10612,
+          "j": 11,
+          "delta": 5.551115123125783e-17
+        },
+        "qacc": {
+          "step": 5269,
+          "j": 8,
+          "delta": 1.8189894035458565e-12
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 1,
+          "delta": 0
+        },
+        "arcDegrees": {
+          "step": 1,
+          "delta": 0
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937686877,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 41,
+        "floor": 4238,
+        "seed": 11937686877,
+        "passed": false,
+        "effective_turns": 3.7707038349919095
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.26046167082034,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 41,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 2800,
+        "joints": 2352,
+        "pen": 2351,
+        "qvel": 2351,
+        "qacc": 2351
+      },
+      "first": {
+        "loss": {
+          "step": 132,
+          "j": 21,
+          "python": 0.08861547420468563,
+          "chrome": 0.08861547420468562,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.00006573841749937627
+        },
+        "pen": {
+          "step": 2352,
+          "j": 6,
+          "python": 0.1864928880921193,
+          "chrome": 0.18649288809211934,
+          "delta": 2.7755575615628914e-17
+        },
+        "qvel": {
+          "step": 2352,
+          "j": 0,
+          "python": 0.1365733544181811,
+          "chrome": 0.13657335441818122,
+          "delta": 1.1102230246251565e-16
+        },
+        "qacc": {
+          "step": 2352,
+          "j": 0,
+          "python": 6.050235909123819,
+          "chrome": 6.05023590912382,
+          "delta": 8.881784197001252e-16
+        },
+        "joints": {
+          "step": 2353,
+          "j": 1,
+          "python": -0.1326016450438156,
+          "chrome": -0.13260164504381564,
+          "delta": 2.7755575615628914e-17
+        },
+        "centerMM": {
+          "step": 2555,
+          "delta": 0.0010270166630124593
+        },
+        "arcDegrees": {
+          "step": 2557,
+          "delta": 0.0010708400093162487
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 3987,
+          "j": 19,
+          "delta": 0.16482550376391222
+        },
+        "pen": {
+          "step": 12000,
+          "j": 0,
+          "delta": 27.199856004773913
+        },
+        "qvel": {
+          "step": 6602,
+          "j": 25,
+          "delta": 161.82678552632504
+        },
+        "qacc": {
+          "step": 6602,
+          "j": 25,
+          "delta": 23670.399657976457
+        },
+        "joints": {
+          "step": 6587,
+          "j": 2,
+          "delta": 0.9125688345129026
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 4237,
+          "delta": 251.2216971297131
+        },
+        "arcDegrees": {
+          "step": 4180,
+          "delta": 167.25925671992113
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 6389.288301425524,
+          "arcDegrees": 103.63378857975896,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 23884.985394751795,
+          "arcDegrees": 173.5914551144482,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 27389.930590026794,
+          "arcDegrees": 129.76621747017091,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937686791,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 60,
+        "floor": null,
+        "seed": 11937686791,
+        "passed": true,
+        "effective_turns": 12.313858849090312
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.268722674204065,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 60,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 1028,
+        "joints": 428,
+        "pen": 428,
+        "qvel": 428,
+        "qacc": 428
+      },
+      "first": {
+        "loss": {
+          "step": 429,
+          "j": 6,
+          "python": 0.09126412871221616,
+          "chrome": 0.09126412871221615,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": 0.03668217915721957
+        },
+        "joints": {
+          "step": 429,
+          "j": 7,
+          "python": -0.05619137416736011,
+          "chrome": -0.05619137416736012,
+          "delta": 1.3877787807814457e-17
+        },
+        "pen": {
+          "step": 429,
+          "j": 1,
+          "python": -0.005769388690834263,
+          "chrome": -0.005769388690834262,
+          "delta": 1.734723475976807e-18
+        },
+        "qvel": {
+          "step": 429,
+          "j": 0,
+          "python": 2.347647049082848,
+          "chrome": 2.347647049082847,
+          "delta": 8.881784197001252e-16
+        },
+        "qacc": {
+          "step": 429,
+          "j": 0,
+          "python": 736.0169158199408,
+          "chrome": 736.0169158199407,
+          "delta": 1.1368683772161603e-13
+        },
+        "centerMM": {
+          "step": 654,
+          "delta": 0.0012916364467588418
+        },
+        "arcDegrees": {
+          "step": 655,
+          "delta": 0.0017320053395640412
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 11379,
+          "j": 19,
+          "delta": 0.1648423465299082
+        },
+        "joints": {
+          "step": 8293,
+          "j": 20,
+          "delta": 0.4156034152399176
+        },
+        "pen": {
+          "step": 11663,
+          "j": 3,
+          "delta": 1.9851942267347928
+        },
+        "qvel": {
+          "step": 10194,
+          "j": 25,
+          "delta": 97.47752352274858
+        },
+        "qacc": {
+          "step": 10194,
+          "j": 25,
+          "delta": 23448.991818286195
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 9776,
+          "delta": 18.877001884531552
+        },
+        "arcDegrees": {
+          "step": 2005,
+          "delta": 27.740220187807523
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0.7929665572655202,
+          "arcDegrees": 0.8357318114558157,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 9.223229932471984,
+          "arcDegrees": 20.931814176977543,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 3.9771909162626224,
+          "arcDegrees": 2.2168323377326518,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 2.793325605843084,
+          "arcDegrees": 0.8377750117691729,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 7.306171594189543,
+          "arcDegrees": 12.215880998562213,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937686887,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 53,
+        "floor": null,
+        "seed": 11937686887,
+        "passed": true,
+        "effective_turns": 12.26472481035646
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.241877232965916,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 53,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 5076,
+        "joints": 4698,
+        "pen": 4698,
+        "qvel": 4698,
+        "qacc": 4698
+      },
+      "first": {
+        "loss": {
+          "step": 191,
+          "j": 3,
+          "python": 0.19588915986436659,
+          "chrome": 0.1958891598643666,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": -0.0010972199966844465
+        },
+        "joints": {
+          "step": 4699,
+          "j": 17,
+          "python": 0.0025252220965376227,
+          "chrome": 0.00252522209653762,
+          "delta": 2.6020852139652106e-18
+        },
+        "pen": {
+          "step": 4699,
+          "j": 3,
+          "python": 0.11484275218032089,
+          "chrome": 0.11484275218032138,
+          "delta": 4.85722573273506e-16
+        },
+        "qvel": {
+          "step": 4699,
+          "j": 2,
+          "python": 1.0842139969631872,
+          "chrome": 1.0842139969631883,
+          "delta": 1.1102230246251565e-15
+        },
+        "qacc": {
+          "step": 4699,
+          "j": 0,
+          "python": -104.01407988287168,
+          "chrome": -104.0140798828718,
+          "delta": 1.1368683772161603e-13
+        },
+        "centerMM": {
+          "step": 4935,
+          "delta": 0.0018965625400221837
+        },
+        "arcDegrees": {
+          "step": 4935,
+          "delta": 0.0018199739891790526
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 9001,
+          "j": 19,
+          "delta": 0.16484803284713054
+        },
+        "joints": {
+          "step": 10198,
+          "j": 20,
+          "delta": 0.4675162287787564
+        },
+        "pen": {
+          "step": 7308,
+          "j": 6,
+          "delta": 1.7767508529225204
+        },
+        "qvel": {
+          "step": 6384,
+          "j": 25,
+          "delta": 85.03599981545293
+        },
+        "qacc": {
+          "step": 10428,
+          "j": 25,
+          "delta": 25107.25724136229
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 5494,
+          "delta": 14.467873116092106
+        },
+        "arcDegrees": {
+          "step": 8193,
+          "delta": 25.740084153302366
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 2.6475056708199927,
+          "arcDegrees": 0.8649421794560007,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 1.9694964054671558,
+          "arcDegrees": 0.9298852592071644,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 2.687945575037555,
+          "arcDegrees": 7.633155943018452,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937686828,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 43,
+        "floor": null,
+        "seed": 11937686828,
+        "passed": true,
+        "effective_turns": 12.382790936578148
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.335113581248855,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 43,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 7052,
+        "joints": 6815,
+        "pen": 6814,
+        "qvel": 6814,
+        "qacc": 6814
+      },
+      "first": {
+        "loss": {
+          "step": 51,
+          "j": 1,
+          "python": 0.1336924694820542,
+          "chrome": 0.13369246948205418,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": 0.006689990250940951
+        },
+        "pen": {
+          "step": 6815,
+          "j": 1,
+          "python": 0.00044432298722453295,
+          "chrome": 0.0004443229872245291,
+          "delta": 3.848917712323541e-18
+        },
+        "qvel": {
+          "step": 6815,
+          "j": 4,
+          "python": -3.590394913467654,
+          "chrome": -3.5903949134676547,
+          "delta": 8.881784197001252e-16
+        },
+        "qacc": {
+          "step": 6815,
+          "j": 4,
+          "python": 534.6460818406465,
+          "chrome": 534.6460818406466,
+          "delta": 1.1368683772161603e-13
+        },
+        "joints": {
+          "step": 6816,
+          "j": 4,
+          "python": -0.34122067628587666,
+          "chrome": -0.3412206762858766,
+          "delta": 5.551115123125783e-17
+        },
+        "centerMM": {
+          "step": 6888,
+          "delta": 0.0012316495718954516
+        },
+        "arcDegrees": {
+          "step": 6892,
+          "delta": 0.0010223154890992387
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 8079,
+          "j": 19,
+          "delta": 0.16484489669325061
+        },
+        "pen": {
+          "step": 10694,
+          "j": 6,
+          "delta": 1.9946180595880243
+        },
+        "qvel": {
+          "step": 8923,
+          "j": 25,
+          "delta": 71.8265007061908
+        },
+        "qacc": {
+          "step": 8924,
+          "j": 25,
+          "delta": 16850.199543114533
+        },
+        "joints": {
+          "step": 7817,
+          "j": 20,
+          "delta": 0.423289196245789
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 8790,
+          "delta": 21.306643657347973
+        },
+        "arcDegrees": {
+          "step": 11525,
+          "delta": 20.057875639814007
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 4.032895007321137,
+          "arcDegrees": 1.1884714446860474,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 6.296572397232161,
+          "arcDegrees": 19.708102973767065,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937687807,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 51,
+        "floor": 353,
+        "seed": 11937687807,
+        "passed": false,
+        "effective_turns": 0.1865283474353781
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.18652834743537816,
+        "reason": "floor",
+        "floor": 353,
+        "touched": true,
+        "contact": 51,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 11981,
+        "joints": 12000,
+        "pen": 12000,
+        "qvel": 12000,
+        "qacc": 11999
+      },
+      "first": {
+        "loss": {
+          "step": 525,
+          "j": 9,
+          "python": 0.14736624439283608,
+          "chrome": 0.1473662443928361,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": 0.01958808897467494
+        },
+        "qacc": {
+          "step": 525,
+          "j": 11,
+          "python": 16.254386296812818,
+          "chrome": 16.254386296812804,
+          "delta": 1.4210854715202004e-14
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 1141,
+          "j": 17,
+          "delta": 5.551115123125783e-17
+        },
+        "qacc": {
+          "step": 525,
+          "j": 11,
+          "delta": 1.4210854715202004e-14
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 1,
+          "delta": 0
+        },
+        "arcDegrees": {
+          "step": 1,
+          "delta": 0
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937686905,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 60,
+        "floor": 11198,
+        "seed": 11937686905,
+        "passed": false,
+        "effective_turns": 10.982540244367772
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.147203305321039,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 60,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 2621,
+        "joints": 2103,
+        "pen": 2102,
+        "qvel": 2100,
+        "qacc": 2100
+      },
+      "first": {
+        "loss": {
+          "step": 126,
+          "j": 21,
+          "python": 0.08417645428229929,
+          "chrome": 0.08417645428229928,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": 0.01401167223536162
+        },
+        "qvel": {
+          "step": 2101,
+          "j": 2,
+          "python": -0.028202850700099744,
+          "chrome": -0.02820285070009946,
+          "delta": 2.8449465006019636e-16
+        },
+        "qacc": {
+          "step": 2101,
+          "j": 2,
+          "python": 52.81996282098529,
+          "chrome": 52.81996282098528,
+          "delta": 7.105427357601002e-15
+        },
+        "pen": {
+          "step": 2103,
+          "j": 3,
+          "python": -0.10838232214222929,
+          "chrome": -0.10838232214222927,
+          "delta": 1.3877787807814457e-17
+        },
+        "joints": {
+          "step": 2104,
+          "j": 0,
+          "python": -0.009805419794584762,
+          "chrome": -0.009805419794585019,
+          "delta": 2.5673907444456745e-16
+        },
+        "centerMM": {
+          "step": 2315,
+          "delta": 0.008733232920036227
+        },
+        "arcDegrees": {
+          "step": 2315,
+          "delta": 0.006206140379478067
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 3514,
+          "j": 19,
+          "delta": 0.16481498912742978
+        },
+        "qvel": {
+          "step": 7787,
+          "j": 25,
+          "delta": 113.21700794338713
+        },
+        "qacc": {
+          "step": 7787,
+          "j": 25,
+          "delta": 28757.227254263722
+        },
+        "pen": {
+          "step": 7803,
+          "j": 3,
+          "delta": 1.623090065349537
+        },
+        "joints": {
+          "step": 11347,
+          "j": 2,
+          "delta": 0.8866406303751492
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 11197,
+          "delta": 108.20221066769791
+        },
+        "arcDegrees": {
+          "step": 11197,
+          "delta": 118.9929564500781
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 6.846627315836944,
+          "arcDegrees": 7.147818053513334,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 14.593414095374897,
+          "arcDegrees": 14.594232271904225,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 603.714713364193,
+          "arcDegrees": 80.86325427827455,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687496,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 55,
+        "floor": null,
+        "seed": 11937687496,
+        "passed": true,
+        "effective_turns": 12.185123874321603
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 1.6672208594135012,
+        "reason": "floor",
+        "floor": 1742,
+        "touched": true,
+        "contact": 55,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 1028,
+        "joints": 501,
+        "pen": 500,
+        "qvel": 493,
+        "qacc": 493
+      },
+      "first": {
+        "loss": {
+          "step": 494,
+          "j": 17,
+          "python": 0.22115304857515686,
+          "chrome": 0.22115304857515683,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": 0.027320746210569714
+        },
+        "qvel": {
+          "step": 494,
+          "j": 17,
+          "python": 0.02461677697759231,
+          "chrome": 0.02461677697759232,
+          "delta": 1.0408340855860843e-17
+        },
+        "qacc": {
+          "step": 494,
+          "j": 17,
+          "python": -0.6568570309366228,
+          "chrome": -0.6568570309366244,
+          "delta": 1.5543122344752192e-15
+        },
+        "pen": {
+          "step": 501,
+          "j": 4,
+          "python": 0.06920251043942366,
+          "chrome": 0.06920251043942367,
+          "delta": 1.3877787807814457e-17
+        },
+        "joints": {
+          "step": 502,
+          "j": 17,
+          "python": -0.023463990019420088,
+          "chrome": -0.023463990019420084,
+          "delta": 3.469446951953614e-18
+        },
+        "centerMM": {
+          "step": 661,
+          "delta": 0.002590026381556566
+        },
+        "arcDegrees": {
+          "step": 661,
+          "delta": 0.0011146255005010084
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 7067,
+          "j": 19,
+          "delta": 0.16484791410314345
+        },
+        "qvel": {
+          "step": 10080,
+          "j": 25,
+          "delta": 100.77367586534405
+        },
+        "qacc": {
+          "step": 11120,
+          "j": 25,
+          "delta": 17087.51786773953
+        },
+        "pen": {
+          "step": 12000,
+          "j": 1,
+          "delta": 14.209790070045567
+        },
+        "joints": {
+          "step": 11346,
+          "j": 2,
+          "delta": 0.9488937398742968
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 1741,
+          "delta": 119.84279154870367
+        },
+        "arcDegrees": {
+          "step": 1682,
+          "delta": 60.96895655241644
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 1.7713089601772483,
+          "arcDegrees": 2.196357043598623,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 500.19725357749144,
+          "arcDegrees": 107.83255687851914,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 6622.906476892406,
+          "arcDegrees": 171.739172383458,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 14333.184474765247,
+          "arcDegrees": 102.71680674331829,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 15877.849217753394,
+          "arcDegrees": 73.48347390547686,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937686993,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 57,
+        "floor": 2708,
+        "seed": 11937686993,
+        "passed": false,
+        "effective_turns": 2.3571706493971494
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.033666176159153,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 57,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 919,
+        "joints": 392,
+        "pen": 392,
+        "qvel": 392,
+        "qacc": 392
+      },
+      "first": {
+        "loss": {
+          "step": 226,
+          "j": 6,
+          "python": 0.12266914040860841,
+          "chrome": 0.1226691404086084,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.0007132700829302764
+        },
+        "joints": {
+          "step": 393,
+          "j": 3,
+          "python": -1.560357239444556,
+          "chrome": -1.5603572394445557,
+          "delta": 2.220446049250313e-16
+        },
+        "pen": {
+          "step": 393,
+          "j": 0,
+          "python": -0.09237833191294235,
+          "chrome": -0.09237833191294231,
+          "delta": 4.163336342344337e-17
+        },
+        "qvel": {
+          "step": 393,
+          "j": 0,
+          "python": 3.949449684789048,
+          "chrome": 3.9494496847890477,
+          "delta": 4.440892098500626e-16
+        },
+        "qacc": {
+          "step": 393,
+          "j": 1,
+          "python": -152.31919793768452,
+          "chrome": -152.3191979376844,
+          "delta": 1.1368683772161603e-13
+        },
+        "centerMM": {
+          "step": 657,
+          "delta": 0.0011053471630337087
+        },
+        "arcDegrees": {
+          "step": 658,
+          "delta": 0.001256296718327737
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 8508,
+          "j": 19,
+          "delta": 0.1648466288297762
+        },
+        "joints": {
+          "step": 8015,
+          "j": 2,
+          "delta": 0.9387699124244258
+        },
+        "pen": {
+          "step": 12000,
+          "j": 0,
+          "delta": 9.032914158984271
+        },
+        "qvel": {
+          "step": 8028,
+          "j": 25,
+          "delta": 143.05594137302083
+        },
+        "qacc": {
+          "step": 1624,
+          "j": 25,
+          "delta": 30994.10945925565
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 2669,
+          "delta": 49.70210579624739
+        },
+        "arcDegrees": {
+          "step": 2705,
+          "delta": 78.18805529285054
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 4.447225548759084,
+          "arcDegrees": 1.855845795745037,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 2.978931757679238,
+          "arcDegrees": 2.0978971856016617,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 3630.8893501744055,
+          "arcDegrees": 105.18332214066261,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 9920.179594657755,
+          "arcDegrees": 21.880174636452423,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 11190.838973219063,
+          "arcDegrees": 26.125746159111586,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937686999,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 66,
+        "floor": 7088,
+        "seed": 11937686999,
+        "passed": false,
+        "effective_turns": 6.362372044252325
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 11.990332694838669,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 66,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 2469,
+        "joints": 2025,
+        "pen": 2025,
+        "qvel": 2021,
+        "qacc": 2021
+      },
+      "first": {
+        "loss": {
+          "step": 220,
+          "j": 21,
+          "python": 0.06813537783010468,
+          "chrome": 0.06813537783010469,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.032725964746669646
+        },
+        "qvel": {
+          "step": 2022,
+          "j": 9,
+          "python": 3.727893842110529,
+          "chrome": 3.7278938421105297,
+          "delta": 4.440892098500626e-16
+        },
+        "qacc": {
+          "step": 2022,
+          "j": 9,
+          "python": 68.09699285305634,
+          "chrome": 68.09699285305632,
+          "delta": 1.4210854715202004e-14
+        },
+        "joints": {
+          "step": 2026,
+          "j": 4,
+          "python": -0.28855757014054545,
+          "chrome": -0.2885575701405455,
+          "delta": 5.551115123125783e-17
+        },
+        "pen": {
+          "step": 2026,
+          "j": 0,
+          "python": -0.08838242635929891,
+          "chrome": -0.08838242635929927,
+          "delta": 3.608224830031759e-16
+        },
+        "arcDegrees": {
+          "step": 2104,
+          "delta": 0.0015097453528624715
+        },
+        "centerMM": {
+          "step": 2106,
+          "delta": 0.0024864967230386623
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 6368,
+          "j": 19,
+          "delta": 0.16484853485231257
+        },
+        "qvel": {
+          "step": 3975,
+          "j": 25,
+          "delta": 108.68394853742215
+        },
+        "qacc": {
+          "step": 3975,
+          "j": 25,
+          "delta": 23483.282691305336
+        },
+        "joints": {
+          "step": 9918,
+          "j": 2,
+          "delta": 0.9347936921849106
+        },
+        "pen": {
+          "step": 12000,
+          "j": 1,
+          "delta": 5.502850128594789
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 7087,
+          "delta": 151.68330878780947
+        },
+        "arcDegrees": {
+          "step": 7035,
+          "delta": 176.2939150586707
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 0.5382751903204217,
+          "arcDegrees": 1.5355734589071721,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 5737.430377418887,
+          "arcDegrees": 117.98479847958296,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 7176.720137264753,
+          "arcDegrees": 73.6988084395469,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687095,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 61,
+        "floor": 3213,
+        "seed": 11937687095,
+        "passed": false,
+        "effective_turns": 2.5343105271307516
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 11.892944167268437,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 61,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 2964,
+        "joints": 2550,
+        "pen": 2550,
+        "qvel": 2549,
+        "qacc": 2549
+      },
+      "first": {
+        "loss": {
+          "step": 208,
+          "j": 2,
+          "python": 0.10747634201098731,
+          "chrome": 0.10747634201098732,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.020814847918100562
+        },
+        "qvel": {
+          "step": 1685,
+          "j": 7,
+          "python": -0.7721175313382743,
+          "chrome": -0.7721175313382744,
+          "delta": 1.1102230246251565e-16
+        },
+        "qacc": {
+          "step": 1686,
+          "j": 5,
+          "python": 267.5381196593362,
+          "chrome": 267.53811965933613,
+          "delta": 5.684341886080802e-14
+        },
+        "joints": {
+          "step": 2551,
+          "j": 17,
+          "python": -0.9027736290954675,
+          "chrome": -0.9027736290954674,
+          "delta": 1.1102230246251565e-16
+        },
+        "pen": {
+          "step": 2551,
+          "j": 4,
+          "python": -0.20458622691951286,
+          "chrome": -0.20458622691951284,
+          "delta": 2.7755575615628914e-17
+        },
+        "centerMM": {
+          "step": 2674,
+          "delta": 0.039644276286139306
+        },
+        "arcDegrees": {
+          "step": 2674,
+          "delta": 0.0517387007113299
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 4396,
+          "j": 19,
+          "delta": 0.16484847666505328
+        },
+        "qvel": {
+          "step": 4844,
+          "j": 25,
+          "delta": 100.99097212149465
+        },
+        "qacc": {
+          "step": 2736,
+          "j": 25,
+          "delta": 15627.400226585165
+        },
+        "joints": {
+          "step": 8491,
+          "j": 2,
+          "delta": 0.8986021342231263
+        },
+        "pen": {
+          "step": 12000,
+          "j": 0,
+          "delta": 7.871243479315949
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 3212,
+          "delta": 130.51748187093153
+        },
+        "arcDegrees": {
+          "step": 3210,
+          "delta": 150.33517924472395
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 2555.617877257275,
+          "arcDegrees": 112.3594194669566,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 6982.683488043158,
+          "arcDegrees": 164.93571011733277,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 7872.940482244458,
+          "arcDegrees": 127.76861966620565,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687143,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 59,
+        "floor": null,
+        "seed": 11937687143,
+        "passed": true,
+        "effective_turns": 12.247510966434392
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 7.976054783708346,
+        "reason": "floor",
+        "floor": 7973,
+        "touched": true,
+        "contact": 59,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 3528,
+        "joints": 3103,
+        "pen": 3103,
+        "qvel": 3102,
+        "qacc": 3102
+      },
+      "first": {
+        "loss": {
+          "step": 336,
+          "j": 10,
+          "python": 0.13476574609058817,
+          "chrome": 0.13476574609058814,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": 0.000158062648504237
+        },
+        "joints": {
+          "step": 3103,
+          "j": 7,
+          "python": 0.07355539320022648,
+          "chrome": 0.07355539320022647,
+          "delta": 1.3877787807814457e-17
+        },
+        "qvel": {
+          "step": 3103,
+          "j": 4,
+          "python": 0.08415447786068148,
+          "chrome": 0.08415447786068146,
+          "delta": 1.3877787807814457e-17
+        },
+        "qacc": {
+          "step": 3103,
+          "j": 5,
+          "python": 2.8963050853382692,
+          "chrome": 2.8963050853382746,
+          "delta": 5.329070518200751e-15
+        },
+        "pen": {
+          "step": 3104,
+          "j": 3,
+          "python": -0.05665933874718588,
+          "chrome": -0.05665933874718584,
+          "delta": 4.163336342344337e-17
+        },
+        "arcDegrees": {
+          "step": 3289,
+          "delta": 0.0012971614012431904
+        },
+        "centerMM": {
+          "step": 3290,
+          "delta": 0.0023864693704505075
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 8965,
+          "j": 19,
+          "delta": 0.16484853132869431
+        },
+        "joints": {
+          "step": 11823,
+          "j": 2,
+          "delta": 0.9076903673550678
+        },
+        "qvel": {
+          "step": 9685,
+          "j": 25,
+          "delta": 119.57952207809436
+        },
+        "qacc": {
+          "step": 7863,
+          "j": 25,
+          "delta": 15518.738072152097
+        },
+        "pen": {
+          "step": 12000,
+          "j": 1,
+          "delta": 7.890903689912134
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 7972,
+          "delta": 89.56405071172263
+        },
+        "arcDegrees": {
+          "step": 7972,
+          "delta": 87.38287761056488
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 7.8596129342699275,
+          "arcDegrees": 1.7452775666606177,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 6132.794433669078,
+          "arcDegrees": 117.63212069032893,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 8143.161176343923,
+          "arcDegrees": 143.9247668147962,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687185,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 62,
+        "floor": 3318,
+        "seed": 11937687185,
+        "passed": false,
+        "effective_turns": 2.593894272835171
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.001668207709722,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 62,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 973,
+        "joints": 434,
+        "pen": 434,
+        "qvel": 434,
+        "qacc": 434
+      },
+      "first": {
+        "loss": {
+          "step": 222,
+          "j": 14,
+          "python": 0.13715913896948315,
+          "chrome": 0.13715913896948312,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": -0.0017014180043157506
+        },
+        "joints": {
+          "step": 435,
+          "j": 20,
+          "python": 0.13565158568714372,
+          "chrome": 0.13565158568714375,
+          "delta": 2.7755575615628914e-17
+        },
+        "pen": {
+          "step": 435,
+          "j": 1,
+          "python": 0.036981148967778654,
+          "chrome": 0.03698114896777865,
+          "delta": 6.938893903907228e-18
+        },
+        "qvel": {
+          "step": 435,
+          "j": 0,
+          "python": 1.0135279913862503,
+          "chrome": 1.0135279913862505,
+          "delta": 2.220446049250313e-16
+        },
+        "qacc": {
+          "step": 435,
+          "j": 0,
+          "python": 281.4136122866484,
+          "chrome": 281.41361228664846,
+          "delta": 5.684341886080802e-14
+        },
+        "centerMM": {
+          "step": 654,
+          "delta": 0.0013529285597979378
+        },
+        "arcDegrees": {
+          "step": 654,
+          "delta": 0.0010949966204278692
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 879,
+          "j": 19,
+          "delta": 0.1648337042322605
+        },
+        "joints": {
+          "step": 11822,
+          "j": 2,
+          "delta": 0.940869677949045
+        },
+        "pen": {
+          "step": 12000,
+          "j": 0,
+          "delta": 5.719741345444602
+        },
+        "qvel": {
+          "step": 4953,
+          "j": 25,
+          "delta": 145.6090455934792
+        },
+        "qacc": {
+          "step": 4953,
+          "j": 25,
+          "delta": 27338.936371505297
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 3317,
+          "delta": 71.3202184249278
+        },
+        "arcDegrees": {
+          "step": 3225,
+          "delta": 175.19403665947604
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0.8411011713816938,
+          "arcDegrees": 1.6323505547105235,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 23.805317575957112,
+          "arcDegrees": 24.159655925635466,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 1867.4423001367613,
+          "arcDegrees": 130.81386713283362,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 5442.460702042105,
+          "arcDegrees": 145.3768954282956,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 6152.728862165945,
+          "arcDegrees": 112.17857664491841,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687210,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 63,
+        "floor": null,
+        "seed": 11937687210,
+        "passed": true,
+        "effective_turns": 11.988554809374955
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 9.659323199016995,
+        "reason": "floor",
+        "floor": 10891,
+        "touched": true,
+        "contact": 63,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 1182,
+        "joints": 646,
+        "pen": 646,
+        "qvel": 646,
+        "qacc": 646
+      },
+      "first": {
+        "loss": {
+          "step": 647,
+          "j": 6,
+          "python": 0.10313065166766874,
+          "chrome": 0.10313065166766876,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.027376589475778045
+        },
+        "joints": {
+          "step": 647,
+          "j": 21,
+          "python": 0.08157813633145994,
+          "chrome": 0.08157813633145992,
+          "delta": 1.3877787807814457e-17
+        },
+        "pen": {
+          "step": 647,
+          "j": 1,
+          "python": 0.006959636984267503,
+          "chrome": 0.006959636984267498,
+          "delta": 5.204170427930421e-18
+        },
+        "qvel": {
+          "step": 647,
+          "j": 1,
+          "python": 0.1724028073755552,
+          "chrome": 0.1724028073755567,
+          "delta": 1.4988010832439613e-15
+        },
+        "qacc": {
+          "step": 647,
+          "j": 3,
+          "python": 624.440310946528,
+          "chrome": 624.4403109465281,
+          "delta": 1.1368683772161603e-13
+        },
+        "centerMM": {
+          "step": 803,
+          "delta": 0.37350644426981316
+        },
+        "arcDegrees": {
+          "step": 803,
+          "delta": 1.0129423113822167
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 11827,
+          "j": 19,
+          "delta": 0.16484801321913956
+        },
+        "joints": {
+          "step": 11346,
+          "j": 2,
+          "delta": 0.8721002630792085
+        },
+        "pen": {
+          "step": 11645,
+          "j": 4,
+          "delta": 1.9951355153006562
+        },
+        "qvel": {
+          "step": 11850,
+          "j": 25,
+          "delta": 93.20867473303255
+        },
+        "qacc": {
+          "step": 3055,
+          "j": 25,
+          "delta": 22423.205713782616
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 10890,
+          "delta": 136.84636332613067
+        },
+        "arcDegrees": {
+          "step": 10367,
+          "delta": 166.90114764567585
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 3.462013705750916,
+          "arcDegrees": 0.2333656484550681,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 6.09669688852249,
+          "arcDegrees": 8.772659682385981,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 5.931174206172445,
+          "arcDegrees": 1.6974422397839426,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 289.83755137071694,
+          "arcDegrees": 111.4860985330915,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 1887.7729449693938,
+          "arcDegrees": 161.49883958218422,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687258,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 51,
+        "floor": null,
+        "seed": 11937687258,
+        "passed": true,
+        "effective_turns": 12.02065301564456
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 8.876747869168009,
+        "reason": "floor",
+        "floor": 10917,
+        "touched": true,
+        "contact": 51,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 2184,
+        "joints": 1652,
+        "pen": 1658,
+        "qvel": 1648,
+        "qacc": 1648
+      },
+      "first": {
+        "loss": {
+          "step": 205,
+          "j": 15,
+          "python": 0.11676350104488155,
+          "chrome": 0.11676350104488153,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.0011258017363041588
+        },
+        "qvel": {
+          "step": 1649,
+          "j": 17,
+          "python": -0.1610868437355792,
+          "chrome": -0.16108684373557905,
+          "delta": 1.3877787807814457e-16
+        },
+        "qacc": {
+          "step": 1649,
+          "j": 17,
+          "python": 13.737893193722288,
+          "chrome": 13.737893193722286,
+          "delta": 1.7763568394002505e-15
+        },
+        "joints": {
+          "step": 1652,
+          "j": 21,
+          "python": 0.0789195692113978,
+          "chrome": 0.07891956921139781,
+          "delta": 1.3877787807814457e-17
+        },
+        "pen": {
+          "step": 1659,
+          "j": 3,
+          "python": 0.22903866547429116,
+          "chrome": 0.22903866547429114,
+          "delta": 2.7755575615628914e-17
+        },
+        "centerMM": {
+          "step": 1904,
+          "delta": 0.005925261977710136
+        },
+        "arcDegrees": {
+          "step": 1904,
+          "delta": 0.003532214832825307
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 9460,
+          "j": 19,
+          "delta": 0.16484536154438492
+        },
+        "qvel": {
+          "step": 9906,
+          "j": 25,
+          "delta": 95.60873679279541
+        },
+        "qacc": {
+          "step": 9908,
+          "j": 25,
+          "delta": 19079.469550094716
+        },
+        "joints": {
+          "step": 11823,
+          "j": 2,
+          "delta": 0.8875180792078817
+        },
+        "pen": {
+          "step": 5922,
+          "j": 6,
+          "delta": 1.9939854862621398
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 10916,
+          "delta": 154.77007334908214
+        },
+        "arcDegrees": {
+          "step": 9415,
+          "delta": 162.79192160060194
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 3.472961892132114,
+          "arcDegrees": 3.472267659510803,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 7.185646662169831,
+          "arcDegrees": 1.0313638942245786,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 240.56843758182444,
+          "arcDegrees": 61.06821855216247,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 1096.035429325876,
+          "arcDegrees": 97.9323919219761,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687395,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 49,
+        "floor": 911,
+        "seed": 11937687395,
+        "passed": false,
+        "effective_turns": 0.3126637213192262
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.192537635109968,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 49,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 798,
+        "joints": 248,
+        "pen": 263,
+        "qvel": 248,
+        "qacc": 244
+      },
+      "first": {
+        "loss": {
+          "step": 244,
+          "j": 11,
+          "python": 0.046204816384338716,
+          "chrome": 0.04620481638433872,
+          "delta": 6.938893903907228e-18,
+          "previousVelocity": 0.06529527463439862
+        },
+        "qacc": {
+          "step": 244,
+          "j": 11,
+          "python": -29.521451228794124,
+          "chrome": -29.52145122879412,
+          "delta": 3.552713678800501e-15
+        },
+        "qvel": {
+          "step": 246,
+          "j": 11,
+          "python": -0.02944853241097912,
+          "chrome": -0.02944853241097855,
+          "delta": 5.689893001203927e-16
+        },
+        "joints": {
+          "step": 247,
+          "j": 11,
+          "python": 0.07371298847113053,
+          "chrome": 0.07371298847113054,
+          "delta": 1.3877787807814457e-17
+        },
+        "pen": {
+          "step": 264,
+          "j": 1,
+          "python": 0.0036415147027681147,
+          "chrome": 0.0036415147027681143,
+          "delta": 4.336808689942018e-19
+        },
+        "centerMM": {
+          "step": 433,
+          "delta": 0.0013161729300581035
+        },
+        "arcDegrees": {
+          "step": 435,
+          "delta": 0.0014277298263068927
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 8431,
+          "j": 19,
+          "delta": 0.16484782398504924
+        },
+        "qacc": {
+          "step": 4956,
+          "j": 25,
+          "delta": 22266.091078421854
+        },
+        "qvel": {
+          "step": 3957,
+          "j": 25,
+          "delta": 95.04144729475752
+        },
+        "joints": {
+          "step": 6110,
+          "j": 2,
+          "delta": 0.9105843405532504
+        },
+        "pen": {
+          "step": 12000,
+          "j": 0,
+          "delta": 7.190997103660611
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 910,
+          "delta": 108.95176210949289
+        },
+        "arcDegrees": {
+          "step": 845,
+          "delta": 168.3005308213742
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 212.23705306063138,
+          "arcDegrees": 139.2882190069585,
+          "preFloor": false
+        },
+        "2000": {
+          "centerMM": 915.8412463347859,
+          "arcDegrees": 102.74184480185747,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 3831.3648654192602,
+          "arcDegrees": 39.36253313949058,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 7457.88827983722,
+          "arcDegrees": 41.68380007856459,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 8181.131025167277,
+          "arcDegrees": 70.88776736301783,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687487,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 49,
+        "floor": null,
+        "seed": 11937687487,
+        "passed": true,
+        "effective_turns": 11.971570479937606
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 6.771713535548125,
+        "reason": "floor",
+        "floor": 7576,
+        "touched": true,
+        "contact": 49,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 2614,
+        "joints": 2126,
+        "pen": 2142,
+        "qvel": 2112,
+        "qacc": 2112
+      },
+      "first": {
+        "loss": {
+          "step": 216,
+          "j": 10,
+          "python": 0.13470369310889832,
+          "chrome": 0.13470369310889835,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": 0.001453250099219796
+        },
+        "qvel": {
+          "step": 985,
+          "j": 5,
+          "python": 0.8702094926619592,
+          "chrome": 0.8702094926619593,
+          "delta": 1.1102230246251565e-16
+        },
+        "qacc": {
+          "step": 2113,
+          "j": 15,
+          "python": -913.9541092823742,
+          "chrome": -913.9541092823741,
+          "delta": 1.1368683772161603e-13
+        },
+        "joints": {
+          "step": 2114,
+          "j": 14,
+          "python": -0.3522450557416763,
+          "chrome": -0.35224505574167625,
+          "delta": 5.551115123125783e-17
+        },
+        "pen": {
+          "step": 2143,
+          "j": 4,
+          "python": -0.06620123231888882,
+          "chrome": -0.0662012323188888,
+          "delta": 1.3877787807814457e-17
+        },
+        "centerMM": {
+          "step": 2524,
+          "delta": 0.002736072883571958
+        },
+        "arcDegrees": {
+          "step": 2524,
+          "delta": 0.002241931553364392
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 10888,
+          "j": 19,
+          "delta": 0.1648469124614405
+        },
+        "qvel": {
+          "step": 9261,
+          "j": 25,
+          "delta": 132.6063107582607
+        },
+        "qacc": {
+          "step": 9261,
+          "j": 25,
+          "delta": 19109.852856208785
+        },
+        "joints": {
+          "step": 8966,
+          "j": 2,
+          "delta": 0.9224411920329592
+        },
+        "pen": {
+          "step": 12000,
+          "j": 1,
+          "delta": 7.728830883212382
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 7575,
+          "delta": 173.68449205434703
+        },
+        "arcDegrees": {
+          "step": 7504,
+          "delta": 172.27180892219496
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 7.961228240133577,
+          "arcDegrees": 0.7329592131194023,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 6311.672111268958,
+          "arcDegrees": 85.66386983060673,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 8104.06877770394,
+          "arcDegrees": 132.92089329674255,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687528,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 42,
+        "floor": 3771,
+        "seed": 11937687528,
+        "passed": false,
+        "effective_turns": 3.273225652443943
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 11.894244282944037,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 42,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 744,
+        "joints": 203,
+        "pen": 202,
+        "qvel": 202,
+        "qacc": 202
+      },
+      "first": {
+        "loss": {
+          "step": 136,
+          "j": 21,
+          "python": 0.08861547178955623,
+          "chrome": 0.08861547178955621,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": 0.00006651515719192078
+        },
+        "pen": {
+          "step": 203,
+          "j": 1,
+          "python": 0.007252180547585125,
+          "chrome": 0.007252180547585124,
+          "delta": 8.673617379884035e-19
+        },
+        "qvel": {
+          "step": 203,
+          "j": 4,
+          "python": 0.005849318636360212,
+          "chrome": 0.005849318636359868,
+          "delta": 3.443426099813962e-16
+        },
+        "qacc": {
+          "step": 203,
+          "j": 4,
+          "python": 8.422342621039071,
+          "chrome": 8.422342621039073,
+          "delta": 1.7763568394002505e-15
+        },
+        "joints": {
+          "step": 204,
+          "j": 0,
+          "python": -0.05892672983158154,
+          "chrome": -0.058926729831581835,
+          "delta": 2.983724378680108e-16
+        },
+        "centerMM": {
+          "step": 396,
+          "delta": 0.002840309230304062
+        },
+        "arcDegrees": {
+          "step": 397,
+          "delta": 0.004074549086582953
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 5666,
+          "j": 19,
+          "delta": 0.1648397969657267
+        },
+        "pen": {
+          "step": 2598,
+          "j": 5,
+          "delta": 1.9925904486336177
+        },
+        "qvel": {
+          "step": 5433,
+          "j": 25,
+          "delta": 89.89232543877705
+        },
+        "qacc": {
+          "step": 5433,
+          "j": 25,
+          "delta": 23255.687173637678
+        },
+        "joints": {
+          "step": 7063,
+          "j": 2,
+          "delta": 0.9069157489512234
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 3770,
+          "delta": 149.26925817385518
+        },
+        "arcDegrees": {
+          "step": 3700,
+          "delta": 119.99201400203926
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 2.8116063334622705,
+          "arcDegrees": 1.3449637967546764,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 9.070876105963055,
+          "arcDegrees": 5.582179236595309,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 409.8845009824401,
+          "arcDegrees": 173.66051114599992,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 992.3925857352235,
+          "arcDegrees": 102.49577568174688,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 1108.0969715001634,
+          "arcDegrees": 65.36025704229472,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687575,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 59,
+        "floor": 9846,
+        "seed": 11937687575,
+        "passed": false,
+        "effective_turns": 9.674081894647289
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.03958057958074,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 59,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 5743,
+        "joints": 5422,
+        "pen": 5421,
+        "qvel": 5421,
+        "qacc": 5421
+      },
+      "first": {
+        "loss": {
+          "step": 178,
+          "j": 21,
+          "python": 0.058996135279837755,
+          "chrome": 0.05899613527983776,
+          "delta": 6.938893903907228e-18,
+          "previousVelocity": 0.04186459841251532
+        },
+        "pen": {
+          "step": 5422,
+          "j": 3,
+          "python": 0.07843797776496246,
+          "chrome": 0.07843797776496245,
+          "delta": 1.3877787807814457e-17
+        },
+        "qvel": {
+          "step": 5422,
+          "j": 1,
+          "python": 0.8261859252800422,
+          "chrome": 0.8261859252800423,
+          "delta": 1.1102230246251565e-16
+        },
+        "qacc": {
+          "step": 5422,
+          "j": 9,
+          "python": -1.422235764771008,
+          "chrome": -1.4222357647710113,
+          "delta": 3.3306690738754696e-15
+        },
+        "joints": {
+          "step": 5423,
+          "j": 0,
+          "python": -0.039554407332338275,
+          "chrome": -0.03955440733233048,
+          "delta": 7.792377854087817e-15
+        },
+        "centerMM": {
+          "step": 5588,
+          "delta": 0.0022694829614349665
+        },
+        "arcDegrees": {
+          "step": 5588,
+          "delta": 0.0022444444873117777
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 10429,
+          "j": 19,
+          "delta": 0.1648451446487562
+        },
+        "pen": {
+          "step": 12000,
+          "j": 1,
+          "delta": 3.5039361717072968
+        },
+        "qvel": {
+          "step": 10427,
+          "j": 25,
+          "delta": 92.27426382370277
+        },
+        "qacc": {
+          "step": 9692,
+          "j": 25,
+          "delta": 20068.41539658545
+        },
+        "joints": {
+          "step": 11823,
+          "j": 2,
+          "delta": 0.94547654025639
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 9845,
+          "delta": 111.8859677139546
+        },
+        "arcDegrees": {
+          "step": 9845,
+          "delta": 69.6797770970048
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 7.310930026085883,
+          "arcDegrees": 0.748271006644889,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 1938.8253388569597,
+          "arcDegrees": 111.51290168741107,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 3546.496676742547,
+          "arcDegrees": 147.92897102783368,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687582,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 58,
+        "floor": null,
+        "seed": 11937687582,
+        "passed": true,
+        "effective_turns": 12.199027700940526
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.6739457420441184,
+        "reason": "floor",
+        "floor": 1367,
+        "touched": true,
+        "contact": 58,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 570,
+        "joints": 55,
+        "pen": 66,
+        "qvel": 55,
+        "qacc": 55
+      },
+      "first": {
+        "loss": {
+          "step": 56,
+          "j": 11,
+          "python": 0.11460067686886703,
+          "chrome": 0.11460067686886705,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.016157228235369792
+        },
+        "joints": {
+          "step": 56,
+          "j": 11,
+          "python": 0.07257474325078338,
+          "chrome": 0.07257474325078339,
+          "delta": 1.3877787807814457e-17
+        },
+        "qvel": {
+          "step": 56,
+          "j": 11,
+          "python": 0.07375778167371765,
+          "chrome": 0.07375778167371821,
+          "delta": 5.689893001203927e-16
+        },
+        "qacc": {
+          "step": 56,
+          "j": 9,
+          "python": -802.6454309477809,
+          "chrome": -802.645430947781,
+          "delta": 1.1368683772161603e-13
+        },
+        "pen": {
+          "step": 67,
+          "j": 1,
+          "python": 0.005437642035334978,
+          "chrome": 0.0054376420353349775,
+          "delta": 8.673617379884035e-19
+        },
+        "centerMM": {
+          "step": 143,
+          "delta": 0.0010928832123967174
+        },
+        "arcDegrees": {
+          "step": 145,
+          "delta": 0.003415162836023225
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 4700,
+          "j": 19,
+          "delta": 0.16484853033035876
+        },
+        "joints": {
+          "step": 9443,
+          "j": 2,
+          "delta": 0.9756643660143717
+        },
+        "qvel": {
+          "step": 11118,
+          "j": 25,
+          "delta": 82.13856012731183
+        },
+        "qacc": {
+          "step": 11118,
+          "j": 25,
+          "delta": 19367.25712198382
+        },
+        "pen": {
+          "step": 2550,
+          "j": 3,
+          "delta": 1.9139519496042734
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 1366,
+          "delta": 168.6990177175034
+        },
+        "arcDegrees": {
+          "step": 1315,
+          "delta": 163.79077845481973
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0.9963127258762062,
+          "arcDegrees": 0.853629625282053,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 12.582387840075556,
+          "arcDegrees": 1.3472083834547786,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 320.38042061051704,
+          "arcDegrees": 161.5402368638559,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 751.2030694819292,
+          "arcDegrees": 112.21703859692308,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 1316.1398116148687,
+          "arcDegrees": 28.961322871571582,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 1437.6609637486918,
+          "arcDegrees": 24.347550247348703,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687623,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 53,
+        "floor": 4933,
+        "seed": 11937687623,
+        "passed": false,
+        "effective_turns": 4.576468092154224
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.1831399391517,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 53,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 846,
+        "joints": 303,
+        "pen": 303,
+        "qvel": 303,
+        "qacc": 303
+      },
+      "first": {
+        "loss": {
+          "step": 200,
+          "j": 3,
+          "python": 0.18998805241671485,
+          "chrome": 0.18998805241671482,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": 0.010115736501141556
+        },
+        "joints": {
+          "step": 304,
+          "j": 10,
+          "python": -0.3573302698173235,
+          "chrome": -0.3573302698173252,
+          "delta": 1.6653345369377348e-15
+        },
+        "pen": {
+          "step": 304,
+          "j": 0,
+          "python": -0.08213299992567247,
+          "chrome": -0.08213299992567283,
+          "delta": 3.608224830031759e-16
+        },
+        "qvel": {
+          "step": 304,
+          "j": 0,
+          "python": -0.5733900638156594,
+          "chrome": -0.5733900638156618,
+          "delta": 2.4424906541753444e-15
+        },
+        "qacc": {
+          "step": 304,
+          "j": 0,
+          "python": -23.69819047393079,
+          "chrome": -23.698190473931398,
+          "delta": 6.075140390748857e-13
+        },
+        "centerMM": {
+          "step": 611,
+          "delta": 0.0023724880465536406
+        },
+        "arcDegrees": {
+          "step": 611,
+          "delta": 0.0013378672424456583
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 5891,
+          "j": 19,
+          "delta": 0.16482283077796014
+        },
+        "joints": {
+          "step": 7062,
+          "j": 2,
+          "delta": 0.941420927653178
+        },
+        "pen": {
+          "step": 12000,
+          "j": 1,
+          "delta": 7.3144375336809935
+        },
+        "qvel": {
+          "step": 5384,
+          "j": 25,
+          "delta": 92.4128178554018
+        },
+        "qacc": {
+          "step": 4026,
+          "j": 25,
+          "delta": 20703.09033782639
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 4932,
+          "delta": 109.08667642513
+        },
+        "arcDegrees": {
+          "step": 4932,
+          "delta": 156.78923733032684
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0.703219714357058,
+          "arcDegrees": 0.8612972482471698,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0.8282237456857997,
+          "arcDegrees": 6.2532047543631775,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 1246.8991857311082,
+          "arcDegrees": 173.63101101073954,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 6653.660643581924,
+          "arcDegrees": 94.80959080091468,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 7719.553517763786,
+          "arcDegrees": 56.790219150016426,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687642,
+      "variant": "ws",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 63,
+        "floor": 5982,
+        "seed": 11937687642,
+        "passed": false,
+        "effective_turns": 5.666909850703927
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 12.211395669938021,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 63,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 1316,
+        "joints": 782,
+        "pen": 781,
+        "qvel": 781,
+        "qacc": 781
+      },
+      "first": {
+        "loss": {
+          "step": 782,
+          "j": 1,
+          "python": 0.09837730741490698,
+          "chrome": 0.09837730741490697,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.03984108457555804
+        },
+        "pen": {
+          "step": 782,
+          "j": 4,
+          "python": 0.12179880197826858,
+          "chrome": 0.12179880197826862,
+          "delta": 4.163336342344337e-17
+        },
+        "qvel": {
+          "step": 782,
+          "j": 9,
+          "python": -3.1757793918821,
+          "chrome": -3.175779391882101,
+          "delta": 8.881784197001252e-16
+        },
+        "qacc": {
+          "step": 782,
+          "j": 13,
+          "python": -40.53802691807873,
+          "chrome": -40.53802691807878,
+          "delta": 4.973799150320701e-14
+        },
+        "joints": {
+          "step": 783,
+          "j": 0,
+          "python": 0.9711083095128671,
+          "chrome": 0.9711083095128633,
+          "delta": 3.774758283725532e-15
+        },
+        "centerMM": {
+          "step": 942,
+          "delta": 0.0010092875111011106
+        },
+        "arcDegrees": {
+          "step": 1109,
+          "delta": 1.4019838027427252
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 11364,
+          "j": 19,
+          "delta": 0.16484727716701097
+        },
+        "pen": {
+          "step": 5479,
+          "j": 6,
+          "delta": 1.8787040805022146
+        },
+        "qvel": {
+          "step": 4450,
+          "j": 25,
+          "delta": 90.17966949851407
+        },
+        "qacc": {
+          "step": 4450,
+          "j": 25,
+          "delta": 22184.1010809843
+        },
+        "joints": {
+          "step": 9443,
+          "j": 2,
+          "delta": 0.8925273604934115
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 5981,
+          "delta": 114.71521035662738
+        },
+        "arcDegrees": {
+          "step": 5963,
+          "delta": 136.14581043789457
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0.0003456919685879982,
+          "arcDegrees": 0.00004174596555722083,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 5.151499662401972,
+          "arcDegrees": 1.4391721116056484,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 120.41003869236616,
+          "arcDegrees": 132.4731968956646,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 1356.2647801657765,
+          "arcDegrees": 153.58160132428694,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 1602.3496760825476,
+          "arcDegrees": 122.04344744190738,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687497,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 54,
+        "floor": null,
+        "seed": 11937687497,
+        "passed": true,
+        "effective_turns": 30.787664719419666
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.78766471944292,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 54,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 4301,
+        "joints": 3721,
+        "pen": 3725,
+        "qvel": 3717,
+        "qacc": 3717
+      },
+      "first": {
+        "loss": {
+          "step": 162,
+          "j": 3,
+          "python": 0.191637537948822,
+          "chrome": 0.19163753794882196,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": -0.008581807507569017
+        },
+        "qvel": {
+          "step": 3718,
+          "j": 17,
+          "python": -0.04370881979378693,
+          "chrome": -0.043708819793787,
+          "delta": 6.938893903907228e-17
+        },
+        "qacc": {
+          "step": 3718,
+          "j": 17,
+          "python": 22.984485148293665,
+          "chrome": 22.98448514829359,
+          "delta": 7.460698725481052e-14
+        },
+        "joints": {
+          "step": 3721,
+          "j": 21,
+          "python": 0.08257530697943002,
+          "chrome": 0.08257530697943001,
+          "delta": 1.3877787807814457e-17
+        },
+        "pen": {
+          "step": 3726,
+          "j": 1,
+          "python": 0.003769437838339205,
+          "chrome": 0.0037694378383392045,
+          "delta": 4.336808689942018e-19
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 10967,
+          "j": 17,
+          "delta": 5.542458406115891e-8
+        },
+        "qvel": {
+          "step": 10946,
+          "j": 25,
+          "delta": 0.000001852727265383436
+        },
+        "qacc": {
+          "step": 10955,
+          "j": 25,
+          "delta": 0.00022836155062577745
+        },
+        "joints": {
+          "step": 10953,
+          "j": 18,
+          "delta": 3.2613886036259032e-9
+        },
+        "pen": {
+          "step": 11023,
+          "j": 3,
+          "delta": 2.7970089133688703e-8
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 11153,
+          "delta": 5.058036814731315e-7
+        },
+        "arcDegrees": {
+          "step": 10950,
+          "delta": 4.694344017042283e-7
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 1.7285381406877164e-9,
+          "arcDegrees": 4.808412988604638e-10,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 2.798513400068665e-7,
+          "arcDegrees": 5.816575356652705e-8,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 9.641842341511184e-9,
+          "arcDegrees": 2.7159304520393243e-9,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937686784,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 61,
+        "floor": null,
+        "seed": 11937686784,
+        "passed": true,
+        "effective_turns": 30.731158021640216
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.73115802163897,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 61,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 7367,
+        "joints": 6949,
+        "pen": 6948,
+        "qvel": 6948,
+        "qacc": 6948
+      },
+      "first": {
+        "loss": {
+          "step": 195,
+          "j": 20,
+          "python": 0.04716569084045924,
+          "chrome": 0.04716569084045923,
+          "delta": 6.938893903907228e-18,
+          "previousVelocity": -0.08228530579320066
+        },
+        "pen": {
+          "step": 6949,
+          "j": 4,
+          "python": 0.12320667620352355,
+          "chrome": 0.12320667620352356,
+          "delta": 1.3877787807814457e-17
+        },
+        "qvel": {
+          "step": 6949,
+          "j": 0,
+          "python": -3.9424833255548837,
+          "chrome": -3.942483325554884,
+          "delta": 4.440892098500626e-16
+        },
+        "qacc": {
+          "step": 6949,
+          "j": 0,
+          "python": -881.2285845134733,
+          "chrome": -881.2285845134734,
+          "delta": 1.1368683772161603e-13
+        },
+        "joints": {
+          "step": 6950,
+          "j": 4,
+          "python": -0.0012688791271848086,
+          "chrome": -0.001268879127184805,
+          "delta": 3.469446951953614e-18
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 11931,
+          "j": 10,
+          "delta": 7.173425464745975e-10
+        },
+        "pen": {
+          "step": 11917,
+          "j": 3,
+          "delta": 3.040185325708933e-10
+        },
+        "qvel": {
+          "step": 11865,
+          "j": 25,
+          "delta": 2.571298907128039e-8
+        },
+        "qacc": {
+          "step": 11877,
+          "j": 25,
+          "delta": 0.000005205954835219018
+        },
+        "joints": {
+          "step": 11896,
+          "j": 5,
+          "delta": 1.5774714867689e-11
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 11886,
+          "delta": 6.580554492071192e-9
+        },
+        "arcDegrees": {
+          "step": 11869,
+          "delta": 1.0359556472111891e-8
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 9.63603247653318e-11,
+          "arcDegrees": 5.613613419090878e-11,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 4.9155302981834195e-9,
+          "arcDegrees": 7.870824645239364e-10,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937686786,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 51,
+        "floor": 1723,
+        "seed": 11937686786,
+        "passed": false,
+        "effective_turns": 4.189030104621476
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 4.18903010462148,
+        "reason": "floor",
+        "floor": 1723,
+        "touched": true,
+        "contact": 51,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 2724,
+        "joints": 1872,
+        "pen": 12000,
+        "qvel": 1872,
+        "qacc": 1872
+      },
+      "first": {
+        "loss": {
+          "step": 281,
+          "j": 6,
+          "python": 0.10974276074681534,
+          "chrome": 0.10974276074681533,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": 0.021683104662117394
+        },
+        "joints": {
+          "step": 1873,
+          "j": 9,
+          "python": 0.2665716069105027,
+          "chrome": 0.26657160691050263,
+          "delta": 5.551115123125783e-17
+        },
+        "qvel": {
+          "step": 1873,
+          "j": 9,
+          "python": 1.8953991165077793,
+          "chrome": 1.8953991165077624,
+          "delta": 1.687538997430238e-14
+        },
+        "qacc": {
+          "step": 1873,
+          "j": 10,
+          "python": 1619.6257085552427,
+          "chrome": 1619.625708555243,
+          "delta": 2.2737367544323206e-13
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 2399,
+          "j": 0,
+          "delta": 5.785649737077847e-13
+        },
+        "joints": {
+          "step": 2404,
+          "j": 0,
+          "delta": 3.039235529911366e-14
+        },
+        "qvel": {
+          "step": 2397,
+          "j": 1,
+          "delta": 2.8506363936031676e-12
+        },
+        "qacc": {
+          "step": 2397,
+          "j": 1,
+          "delta": 1.3396288522926625e-9
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 1,
+          "delta": 0
+        },
+        "arcDegrees": {
+          "step": 1,
+          "delta": 0
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937686802,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 63,
+        "floor": null,
+        "seed": 11937686802,
+        "passed": true,
+        "effective_turns": 30.747189976251946
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.747189976254365,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 63,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 1168,
+        "joints": 260,
+        "pen": 260,
+        "qvel": 260,
+        "qacc": 260
+      },
+      "first": {
+        "loss": {
+          "step": 261,
+          "j": 1,
+          "python": 0.1278076072431414,
+          "chrome": 0.12780760724314139,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": -0.015631278340165783
+        },
+        "joints": {
+          "step": 261,
+          "j": 4,
+          "python": 0.002703210761980588,
+          "chrome": 0.0027032107619805864,
+          "delta": 1.734723475976807e-18
+        },
+        "pen": {
+          "step": 261,
+          "j": 0,
+          "python": -0.09837082424087083,
+          "chrome": -0.09837082424087082,
+          "delta": 1.3877787807814457e-17
+        },
+        "qvel": {
+          "step": 261,
+          "j": 1,
+          "python": 0.11374784868088059,
+          "chrome": 0.1137478486808792,
+          "delta": 1.3877787807814457e-15
+        },
+        "qacc": {
+          "step": 261,
+          "j": 1,
+          "python": 60.05279866299982,
+          "chrome": 60.052798662999834,
+          "delta": 1.4210854715202004e-14
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 4332,
+          "j": 6,
+          "delta": 3.9099008197762686e-9
+        },
+        "joints": {
+          "step": 4472,
+          "j": 18,
+          "delta": 2.0034163217275136e-10
+        },
+        "pen": {
+          "step": 4408,
+          "j": 5,
+          "delta": 6.987051770490638e-9
+        },
+        "qvel": {
+          "step": 4307,
+          "j": 25,
+          "delta": 3.599918407815039e-7
+        },
+        "qacc": {
+          "step": 4307,
+          "j": 25,
+          "delta": 0.0000751332277104666
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 4129,
+          "delta": 4.895593010560237e-8
+        },
+        "arcDegrees": {
+          "step": 4326,
+          "delta": 7.114807567040288e-8
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 3.379329534376057e-10,
+          "arcDegrees": 3.0589717877508737e-10,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 3.050374549214107e-10,
+          "arcDegrees": 1.7090602092063523e-9,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 6.198301145786518e-10,
+          "arcDegrees": 1.8499765988085502e-10,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 5.77304899325093e-10,
+          "arcDegrees": 3.148363318885188e-10,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 4.5898518944787e-10,
+          "arcDegrees": 1.602101220776036e-10,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937686877,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 42,
+        "floor": 295,
+        "seed": 11937686877,
+        "passed": false,
+        "effective_turns": 0.3573063768116427
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.3573063768116425,
+        "reason": "floor",
+        "floor": 295,
+        "touched": true,
+        "contact": 42,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 9952,
+        "joints": 9781,
+        "pen": 12000,
+        "qvel": 9745,
+        "qacc": 9743
+      },
+      "first": {
+        "loss": {
+          "step": 763,
+          "j": 6,
+          "python": 0.10501316154009203,
+          "chrome": 0.10501316154009202,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.02582102562324898
+        },
+        "joints": {
+          "step": 3205,
+          "j": 21,
+          "python": 0.07464736877737059,
+          "chrome": 0.0746473687773706,
+          "delta": 1.3877787807814457e-17
+        },
+        "qvel": {
+          "step": 3205,
+          "j": 17,
+          "python": -0.03752309300540253,
+          "chrome": -0.037523093005403046,
+          "delta": 5.134781488891349e-16
+        },
+        "qacc": {
+          "step": 3205,
+          "j": 17,
+          "python": -2.3740037869815116,
+          "chrome": -2.374003786981495,
+          "delta": 1.6431300764452317e-14
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 10955,
+          "j": 0,
+          "delta": 4.16833234595515e-13
+        },
+        "joints": {
+          "step": 10960,
+          "j": 0,
+          "delta": 2.2162827129079687e-14
+        },
+        "qvel": {
+          "step": 10953,
+          "j": 1,
+          "delta": 1.831507168148505e-12
+        },
+        "qacc": {
+          "step": 10953,
+          "j": 1,
+          "delta": 8.602967227488989e-10
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 1,
+          "delta": 0
+        },
+        "arcDegrees": {
+          "step": 1,
+          "delta": 0
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937686791,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 60,
+        "floor": 124,
+        "seed": 11937686791,
+        "passed": false,
+        "effective_turns": 0.009597537155730904
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.009597537155730897,
+        "reason": "floor",
+        "floor": 124,
+        "touched": true,
+        "contact": 60,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 8556,
+        "joints": 8264,
+        "pen": 12000,
+        "qvel": 8225,
+        "qacc": 8224
+      },
+      "first": {
+        "loss": {
+          "step": 1706,
+          "j": 17,
+          "python": 0.17109396954332037,
+          "chrome": 0.17109396954332035,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": 0.0508160091161426
+        },
+        "qacc": {
+          "step": 1869,
+          "j": 1,
+          "python": -1452.53717964744,
+          "chrome": -1452.5371796474403,
+          "delta": 2.2737367544323206e-13
+        },
+        "qvel": {
+          "step": 5733,
+          "j": 17,
+          "python": -0.06405779456520848,
+          "chrome": -0.06405779456520834,
+          "delta": 1.3877787807814457e-16
+        },
+        "joints": {
+          "step": 8265,
+          "j": 8,
+          "python": -0.29605357330071397,
+          "chrome": -0.296053573300714,
+          "delta": 5.551115123125783e-17
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 11155,
+          "j": 0,
+          "delta": 2.904065876663253e-13
+        },
+        "qacc": {
+          "step": 11921,
+          "j": 1,
+          "delta": 6.377831596182659e-10
+        },
+        "qvel": {
+          "step": 11921,
+          "j": 1,
+          "delta": 1.3570256029993288e-12
+        },
+        "joints": {
+          "step": 11160,
+          "j": 0,
+          "delta": 1.5529244556944377e-14
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 1,
+          "delta": 0
+        },
+        "arcDegrees": {
+          "step": 1,
+          "delta": 0
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937686887,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 54,
+        "floor": null,
+        "seed": 11937686887,
+        "passed": true,
+        "effective_turns": 30.799853956044263
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.7998539560462,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 54,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 2976,
+        "joints": 2160,
+        "pen": 2160,
+        "qvel": 2160,
+        "qacc": 2160
+      },
+      "first": {
+        "loss": {
+          "step": 1167,
+          "j": 6,
+          "python": 0.1068777388910789,
+          "chrome": 0.10687773889107889,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": 0.024235836319786593
+        },
+        "joints": {
+          "step": 2161,
+          "j": 20,
+          "python": -0.8530279404239822,
+          "chrome": -0.8530279404239821,
+          "delta": 1.1102230246251565e-16
+        },
+        "pen": {
+          "step": 2161,
+          "j": 4,
+          "python": 0.21158367673125703,
+          "chrome": 0.21158367673125705,
+          "delta": 2.7755575615628914e-17
+        },
+        "qvel": {
+          "step": 2161,
+          "j": 18,
+          "python": -0.6229785752453129,
+          "chrome": -0.622978575245313,
+          "delta": 1.1102230246251565e-16
+        },
+        "qacc": {
+          "step": 2161,
+          "j": 0,
+          "python": -251.27520253055144,
+          "chrome": -251.27520253055138,
+          "delta": 5.684341886080802e-14
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 11056,
+          "j": 10,
+          "delta": 8.071129459219506e-10
+        },
+        "joints": {
+          "step": 11055,
+          "j": 18,
+          "delta": 4.834727063141031e-11
+        },
+        "pen": {
+          "step": 10158,
+          "j": 5,
+          "delta": 8.913864646409309e-10
+        },
+        "qvel": {
+          "step": 11473,
+          "j": 25,
+          "delta": 6.495786425420036e-8
+        },
+        "qacc": {
+          "step": 11430,
+          "j": 25,
+          "delta": 0.000011056403309339657
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 11236,
+          "delta": 1.910297374461605e-8
+        },
+        "arcDegrees": {
+          "step": 11010,
+          "delta": 2.0076001922007024e-8
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 3.339428952487685e-10,
+          "arcDegrees": 3.293596562056145e-10,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 1.0487563128831522e-8,
+          "arcDegrees": 1.4810328501595432e-8,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 2.7261790074098234e-9,
+          "arcDegrees": 6.310580113305522e-10,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937686828,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 40,
+        "floor": 1926,
+        "seed": 11937686828,
+        "passed": false,
+        "effective_turns": 0.0774302478743443
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.07743024787434465,
+        "reason": "floor",
+        "floor": 1926,
+        "touched": true,
+        "contact": 40,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 11988,
+        "joints": 12000,
+        "pen": 12000,
+        "qvel": 12000,
+        "qacc": 12000
+      },
+      "first": {
+        "loss": {
+          "step": 630,
+          "j": 6,
+          "python": 0.1184935377324423,
+          "chrome": 0.11849353773244231,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.011949652001626388
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 1430,
+          "j": 9,
+          "delta": 2.7755575615628914e-17
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 1,
+          "delta": 0
+        },
+        "arcDegrees": {
+          "step": 1,
+          "delta": 0
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937687807,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 50,
+        "floor": 210,
+        "seed": 11937687807,
+        "passed": false,
+        "effective_turns": 0.6692813308316949
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 0.6692813308316952,
+        "reason": "floor",
+        "floor": 210,
+        "touched": true,
+        "contact": 50,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 8766,
+        "joints": 8494,
+        "pen": 12000,
+        "qvel": 8468,
+        "qacc": 8466
+      },
+      "first": {
+        "loss": {
+          "step": 837,
+          "j": 6,
+          "python": 0.11945488057913409,
+          "chrome": 0.1194548805791341,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": -0.010455195102082092
+        },
+        "qvel": {
+          "step": 8467,
+          "j": 4,
+          "python": -0.14554625607618524,
+          "chrome": -0.1455462560761851,
+          "delta": 1.3877787807814457e-16
+        },
+        "qacc": {
+          "step": 8467,
+          "j": 4,
+          "python": -1.8038942314944977,
+          "chrome": -1.8038942314945068,
+          "delta": 9.103828801926284e-15
+        },
+        "joints": {
+          "step": 8472,
+          "j": 6,
+          "python": -0.029295105464260347,
+          "chrome": -0.029295105464260344,
+          "delta": 3.469446951953614e-18
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 11327,
+          "j": 0,
+          "delta": 3.6731728769723304e-13
+        },
+        "qvel": {
+          "step": 11325,
+          "j": 1,
+          "delta": 1.6094348076478582e-12
+        },
+        "qacc": {
+          "step": 11325,
+          "j": 1,
+          "delta": 7.557900971733034e-10
+        },
+        "joints": {
+          "step": 11332,
+          "j": 0,
+          "delta": 1.9415025143132425e-14
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 1,
+          "delta": 0
+        },
+        "arcDegrees": {
+          "step": 1,
+          "delta": 0
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "6000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "11000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": false
+        }
+      }
+    },
+    {
+      "seed": 11937686905,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 61,
+        "floor": null,
+        "seed": 11937686905,
+        "passed": true,
+        "effective_turns": 30.728218079920453
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.728218079919333,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 61,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 3657,
+        "joints": 2945,
+        "pen": 2944,
+        "qvel": 2944,
+        "qacc": 2944
+      },
+      "first": {
+        "loss": {
+          "step": 86,
+          "j": 5,
+          "python": 0.12363223605292208,
+          "chrome": 0.12363223605292209,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": 0.04919914176410451
+        },
+        "pen": {
+          "step": 2945,
+          "j": 4,
+          "python": 0.054164440375838396,
+          "chrome": 0.05416444037583839,
+          "delta": 6.938893903907228e-18
+        },
+        "qvel": {
+          "step": 2945,
+          "j": 4,
+          "python": 1.0830903512381058,
+          "chrome": 1.083090351238106,
+          "delta": 2.220446049250313e-16
+        },
+        "qacc": {
+          "step": 2945,
+          "j": 5,
+          "python": 22.552927222342582,
+          "chrome": 22.552927222342564,
+          "delta": 1.7763568394002505e-14
+        },
+        "joints": {
+          "step": 2946,
+          "j": 4,
+          "python": -0.33111008433201083,
+          "chrome": -0.33111008433201194,
+          "delta": 1.1102230246251565e-15
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 3529,
+          "j": 0,
+          "delta": 4.2267600530720983e-10
+        },
+        "pen": {
+          "step": 9249,
+          "j": 3,
+          "delta": 4.619353510815216e-10
+        },
+        "qvel": {
+          "step": 9194,
+          "j": 25,
+          "delta": 1.8722246863944747e-8
+        },
+        "qacc": {
+          "step": 9367,
+          "j": 25,
+          "delta": 0.000002959449375339318
+        },
+        "joints": {
+          "step": 9374,
+          "j": 18,
+          "delta": 1.9850510124541643e-11
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 9402,
+          "delta": 3.6730749574435274e-9
+        },
+        "arcDegrees": {
+          "step": 9345,
+          "delta": 4.704979998950518e-9
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 4.739743190162912e-10,
+          "arcDegrees": 6.228009677019686e-11,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 1.5956030114120669e-10,
+          "arcDegrees": 3.732410152718384e-11,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 4.4030115135493185e-10,
+          "arcDegrees": 1.107635904897185e-10,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937687496,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 57,
+        "floor": null,
+        "seed": 11937687496,
+        "passed": true,
+        "effective_turns": 30.736761785969975
+      },
+      "chrome": {
+        "passed": true,
+        "turns": 30.736761785967335,
+        "reason": "pass",
+        "floor": null,
+        "touched": true,
+        "contact": 57,
+        "steps": 12000,
+        "additional": true
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 3853,
+        "joints": 3130,
+        "pen": 3129,
+        "qvel": 3128,
+        "qacc": 3128
+      },
+      "first": {
+        "loss": {
+          "step": 31,
+          "j": 6,
+          "python": 0.0965272624557272,
+          "chrome": 0.09652726245572718,
+          "delta": 1.3877787807814457e-17,
+          "previousVelocity": 0.032611901127356416
+        },
+        "qvel": {
+          "step": 3129,
+          "j": 4,
+          "python": 0.16810194860222583,
+          "chrome": 0.16810194860222635,
+          "delta": 5.273559366969494e-16
+        },
+        "qacc": {
+          "step": 3129,
+          "j": 4,
+          "python": -72.5022977649609,
+          "chrome": -72.50229776496093,
+          "delta": 2.842170943040401e-14
+        },
+        "pen": {
+          "step": 3130,
+          "j": 3,
+          "python": -0.6002523167038765,
+          "chrome": -0.6002523167038764,
+          "delta": 1.1102230246251565e-16
+        },
+        "joints": {
+          "step": 3131,
+          "j": 4,
+          "python": -0.31268990953201525,
+          "chrome": -0.3126899095320167,
+          "delta": 1.4432899320127035e-15
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 10468,
+          "j": 1,
+          "delta": 3.6723486612766365e-9
+        },
+        "qvel": {
+          "step": 10489,
+          "j": 25,
+          "delta": 1.0181604537251587e-7
+        },
+        "qacc": {
+          "step": 10497,
+          "j": 25,
+          "delta": 0.000014592722436646
+        },
+        "pen": {
+          "step": 10689,
+          "j": 3,
+          "delta": 1.8638763865652663e-9
+        },
+        "joints": {
+          "step": 10472,
+          "j": 1,
+          "delta": 1.877233368752229e-10
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 10694,
+          "delta": 3.140663329270815e-8
+        },
+        "arcDegrees": {
+          "step": 9402,
+          "delta": 2.406550723584275e-8
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 1.0451402252106448e-10,
+          "arcDegrees": 2.2223308322411782e-11,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 1.2654096914186443e-8,
+          "arcDegrees": 3.250371516755835e-9,
+          "preFloor": true
+        },
+        "12000": {
+          "centerMM": 2.443917706182174e-9,
+          "arcDegrees": 8.540858060249318e-10,
+          "preFloor": true
+        }
+      }
+    },
+    {
+      "seed": 11937687697,
+      "variant": "base",
+      "python": {
+        "steps": 12000,
+        "firstTouch": 62,
+        "floor": null,
+        "seed": 11937687697,
+        "passed": true,
+        "effective_turns": 30.757556382317066
+      },
+      "chrome": {
+        "passed": false,
+        "turns": 27.077431516707485,
+        "reason": "floor",
+        "floor": 10660,
+        "touched": true,
+        "contact": 62,
+        "steps": 12000
+      },
+      "identical": {
+        "target": 12000,
+        "loss": 3626,
+        "joints": 3156,
+        "pen": 3156,
+        "qvel": 3156,
+        "qacc": 3156
+      },
+      "first": {
+        "loss": {
+          "step": 814,
+          "j": 1,
+          "python": 0.12661683335045057,
+          "chrome": 0.12661683335045054,
+          "delta": 2.7755575615628914e-17,
+          "previousVelocity": -0.016933231933843322
+        },
+        "joints": {
+          "step": 3157,
+          "j": 14,
+          "python": 0.005687679495365323,
+          "chrome": 0.005687679495365331,
+          "delta": 8.673617379884035e-18
+        },
+        "pen": {
+          "step": 3157,
+          "j": 1,
+          "python": -0.001591217884309745,
+          "chrome": -0.0015912178843097504,
+          "delta": 5.421010862427522e-18
+        },
+        "qvel": {
+          "step": 3157,
+          "j": 5,
+          "python": -0.03006551305439789,
+          "chrome": -0.030065513054397697,
+          "delta": 1.942890293094024e-16
+        },
+        "qacc": {
+          "step": 3157,
+          "j": 4,
+          "python": -2845.260547880823,
+          "chrome": -2845.2605478808227,
+          "delta": 4.547473508864641e-13
+        },
+        "arcDegrees": {
+          "step": 8329,
+          "delta": 0.0023522482648384757
+        },
+        "centerMM": {
+          "step": 8330,
+          "delta": 0.0013876881805467756
+        }
+      },
+      "largest": {
+        "loss": {
+          "step": 10684,
+          "j": 19,
+          "delta": 0.16484837889783055
+        },
+        "joints": {
+          "step": 11924,
+          "j": 18,
+          "delta": 0.12481498420459686
+        },
+        "pen": {
+          "step": 12000,
+          "j": 0,
+          "delta": 2.033148306883964
+        },
+        "qvel": {
+          "step": 11822,
+          "j": 25,
+          "delta": 105.36441916796124
+        },
+        "qacc": {
+          "step": 9139,
+          "j": 25,
+          "delta": 14112.846885333598
+        }
+      },
+      "beforeFloor": {
+        "centerMM": {
+          "step": 10659,
+          "delta": 92.96193872740102
+        },
+        "arcDegrees": {
+          "step": 10659,
+          "delta": 85.66133199166946
+        }
+      },
+      "clock": {
+        "200": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "1000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "2000": {
+          "centerMM": 0,
+          "arcDegrees": 0,
+          "preFloor": true
+        },
+        "6000": {
+          "centerMM": 7.907247595203613e-11,
+          "arcDegrees": 8.727377739148781e-11,
+          "preFloor": true
+        },
+        "11000": {
+          "centerMM": 652.139127805879,
+          "arcDegrees": 36.69350614219766,
+          "preFloor": false
+        },
+        "12000": {
+          "centerMM": 2279.4573351819417,
+          "arcDegrees": 112.52024027148931,
+          "preFloor": false
+        }
+      }
+    }
+  ]
+}

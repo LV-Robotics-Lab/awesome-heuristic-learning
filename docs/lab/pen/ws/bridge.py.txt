@@ -1,0 +1,253 @@
+"""Read-only inspection points for one measured release.
+
+A checked copy of policy.py is compiled in memory. Suspensions follow assignments
+in plan. NumPy masking and all arithmetic remain in the original statements.
+The official reference and the end-of-run geometry checker run without edits.
+"""
+import ast
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import sys
+
+import numpy as np
+
+ROOT = Path("/ws")
+MAIN, BASE, TEST = [ROOT / file for file in ("policy.py", "365b.py", "motion_oracle.py")]
+calls = []
+commands = None
+observation = None
+last_mask = None
+
+
+def stack():
+    result = []
+    frame = sys._getframe(1)
+    while frame:
+        if frame.f_code.co_filename == str(MAIN):
+            result.append(frame.f_code.co_name)
+        frame = frame.f_back
+    return result[::-1]
+
+
+def entry():
+    calls.append(" › ".join(stack()))
+
+
+def dispatch(name, fn, *args, **kwargs):
+    calls.append(" › ".join(stack() + [name]))
+    return fn(*args, **kwargs)
+
+
+def mask(value):
+    # Capture the actual boolean index, including writes which leave a group
+    # unchanged. Never run the predicate a second time.
+    global last_mask
+    last_mask = bool(value[0])
+    return value
+
+
+def record(line, value, owner=None):
+    event = dict(line=line, data=value, owner=owner or " › ".join(stack()), calls=calls.copy())
+    calls.clear()
+    return event
+
+
+def stop(line):
+    f = sys._getframe(1).f_locals
+    name = labels.get(line)
+    if name is not None:
+        value = f[name].tolist()
+    elif 376 <= line <= 424:
+        value = [int(f["group"][0]), last_mask]
+    elif line == 426:
+        value = len(f["grips"])
+    elif line == 427:
+        value = list(f["turn"].shape)
+    elif line == 428:
+        value = list(f["actions"].shape)
+    elif line == 433:
+        value = [f["i"], len(f["prefix"]), f["phase"], last_mask]
+    elif line == 444:
+        value = [bool(f["selected"][0]), f["stage"][0].tolist()]
+    elif line == 448:
+        value = [f["i"], last_mask]
+    elif line in (458, 459):
+        value = [int(f["threshold"][0]), last_mask]
+    elif line in (460, 462):
+        value = last_mask
+    else:
+        raise RuntimeError(f"Unmapped Python statement {line}")
+    return record(line, value)
+
+
+def ready(a):
+    global commands
+    commands = np.asarray(a, dtype="<f8", order="C")
+    if commands.shape != (48 if _base else 3000, 22) or not np.isfinite(commands).all():
+        raise ValueError("Unexpected targets")
+    return record(1 if _base else 463, list(commands.shape), "play" if _base else None)
+
+
+labels = {
+    365: "dx", 366: "dy", 367: "angle", 368: "local", 369: "x", 370: "y", 371: "height",
+    374: "group", 375: "parallel", 390: "timed",
+    438: "flight", 439: "clock", 440: "stage", 442: "selected", 443: "t",
+    450: "slope", 451: "sign", 453: "features", 454: "offset", 457: "threshold",
+    461: "moderate"
+}
+
+
+class Reader(ast.NodeTransformer):
+    def visit_FunctionDef(self, node):
+        self.generic_visit(node)
+        node.body.insert(0, ast.parse("_entry()").body[0])
+        return node
+
+    def visit_Call(self, node):
+        self.generic_visit(node)
+        if node.lineno < 52 or node.lineno == 343:
+            return node
+        if isinstance(node.func, ast.Attribute):
+            name = node.func.attr
+            if isinstance(node.func.value, ast.Name) and node.func.value.id == "np":
+                name = "np." + name
+            node.args = [ast.Constant(name), node.func, *node.args]
+            node.func = ast.Name("_dispatch", ast.Load())
+        return node
+
+    def visit_Assign(self, node):
+        self.generic_visit(node)
+        if node.lineno < 365:
+            return node
+        target = node.targets[0]
+        if isinstance(target, ast.Subscript):
+            if isinstance(target.slice, ast.Tuple):
+                target.slice.elts[0] = ast.Call(ast.Name("_mask", ast.Load()),
+                                                [target.slice.elts[0]], [])
+            else:
+                target.slice = ast.Call(ast.Name("_mask", ast.Load()), [target.slice], [])
+        line = node.end_lineno
+        # Stop once per complete iteration in the two eager loops.
+        if line in (430, 431, 432, 446, 447):
+            return node
+        return [node, ast.parse(f"yield _stop({line})").body[0]]
+
+    def visit_Return(self, node):
+        self.generic_visit(node)
+        if node.lineno == 463:
+            return [ast.parse("yield _ready(actions[0])").body[0], node]
+        return node
+
+
+def install():
+    if _base:
+        return runpy.run_path(str(BASE))["play"], {}
+    source = MAIN.read_bytes()
+    tree = ast.parse(source, str(MAIN))
+    meta = {"rows": {}, "lines": {}, "names": []}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Assign):
+            continue
+        if node.lineno == 425:
+            meta["names"] = [x.id for x in node.value.elts]
+        if node.lineno < 363 and isinstance(node.value, ast.List):
+            name = node.targets[0].id
+            meta["rows"][name] = ast.literal_eval(node.value)
+            meta["lines"][name] = [x.lineno for x in node.value.elts]
+    env = dict(_entry=entry, _dispatch=dispatch, _mask=mask, _stop=stop, _ready=ready)
+    exec(compile(ast.fix_missing_locations(Reader().visit(tree)), str(MAIN), "exec"), env)
+    meta["offset"] = env["OFFSET"].tolist()
+    assert len(meta["names"]) == 36 and len(meta["rows"]["HALF_TURN"]) == 38
+    return env["plan"], meta
+
+
+program, tables = install()
+audit = runpy.run_path(str(TEST))["analyze"]
+version = sys.version.split()[0] + " · NumPy " + np.__version__
+
+
+def reference(eye):
+    # Keep the author's one-line lambda intact. CPython records the conversions
+    # inside its two comprehensions, in call order. No re-decoding is needed.
+    monitor = sys.monitoring
+    tool = monitor.PROFILER_ID
+
+    def called(code, offset, fn, arg):
+        if fn is int or fn is ord or fn is range:
+            calls.append("play › " + fn.__name__)
+
+    monitor.use_tool_id(tool, "pen reference")
+    try:
+        monitor.register_callback(tool, monitor.events.CALL, called)
+        monitor.set_local_events(tool, program.__code__, monitor.events.CALL)
+        calls.append("play")
+        return program(eye)
+    finally:
+        monitor.set_local_events(tool, program.__code__, 0)
+        monitor.register_callback(tool, monitor.events.CALL, None)
+        monitor.free_tool_id(tool)
+
+
+def begin(text):
+    global commands, observation, last_mask
+    calls.clear()
+    commands = None
+    last_mask = None
+    eye = list(np.asarray(json.loads(text), dtype=np.float64))
+    if _base:
+        observation = eye
+        intro, loop = reference(eye)
+        if len(intro):
+            raise ValueError("Unexpected prefix")
+        yield ready(loop)
+    else:
+        observation = np.asarray([eye], dtype=np.float32)
+        calls.append("np.asarray")
+        yield record(0, observation[0].tolist(), "driver")
+        yield from program(observation)
+
+
+def stream(text):
+    for event in begin(text):
+        yield json.dumps(event, allow_nan=False, separators=(",", ":"))
+
+
+def direct():
+    # The test harness alone calls this. Compare with a separate execution
+    # of the uninstrumented source on precisely the same received observation.
+    env = runpy.run_path(str(BASE if _base else MAIN))
+    a = env["play"](observation)[1] if _base else env["plan"](observation)[0]
+    data = np.asarray(a, dtype="<f8", order="C")
+    return hashlib.sha256(data.tobytes()).hexdigest()
+
+
+def check(poses):
+    # The checker only reads center positions and quaternions from columns 22:29.
+    q = np.zeros((12001, 29))
+    q[:, 22:] = np.asarray(poses.to_py(), dtype=np.float64).reshape((-1, 7))
+    events, frames = [], []
+    tool = sys.monitoring.PROFILER_ID
+    monitor = sys.monitoring
+
+    def returned(code, offset, result):
+        if code.co_filename != str(TEST):
+            return
+        if code.co_name == "analyze":
+            events.extend(sys._getframe(1).f_locals["events"])
+        elif code.co_name in ("axis", "projected"):
+            frames.append("analyze › " + code.co_name)
+
+    monitor.use_tool_id(tool, "pen geometry")
+    try:
+        monitor.register_callback(tool, monitor.events.PY_RETURN, returned)
+        monitor.set_events(tool, monitor.events.PY_RETURN)
+        diag = audit(q, None, ground=0, contact=1, warn=False)
+    finally:
+        monitor.set_events(tool, 0)
+        monitor.register_callback(tool, monitor.events.PY_RETURN, None)
+        monitor.free_tool_id(tool)
+    assert len(events) == diag["whole_crossings"]
+    diag.update(events=events, calls=["analyze", *frames])
+    return json.dumps(diag, allow_nan=False, separators=(",", ":"))

@@ -1,0 +1,7 @@
+# Third-party materials
+
+The Unitree Dex5s robot visual meshes, compiled geometry and their derivatives in Blender scenes originate from https://github.com/unitreerobotics/unitree_dex5s_pen_spin/tree/c94e1e8496f743f469d14475475166b14923747c and the scene published at https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/unitree . Both original BSD 3-Clause notices are reproduced verbatim in `notices/` and in the render project notice folders. They apply to the source/derived robot assets, including embedded mesh geometry in `.blend` files. The project MIT license does not replace them.
+
+The upstream repository at the inspected commit has no root license granting a blanket relicensing of its evaluator or reference controller. Accordingly, we do not vendor those Python files: `fetch_upstream.py` retrieves the pinned originals for local reproduction, checking their digests. Downloaded files are excluded from git. Consult their upstream terms before redistributing them. The compiled scene downloaded by that script includes Unitree asset material covered by the notices above.
+
+NumPy, MuJoCo and Pillow are separately installed dependencies with their own licenses. Blender and FFmpeg are external tools, not distributed here. macOS fonts used for rendering are not included. No frames, footage or controller code from Jiayi Weng's original demonstration are included in our film.

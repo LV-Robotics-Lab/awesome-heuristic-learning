@@ -985,6 +985,14 @@
         "Ido Zuk · 改变笔的重心"
       ],
       "source": "https://x.com/ido_zuk/status/2138329594948391065"
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/ido_zuk/status/2138329599725666350",
+      "label": [
+        "Ido Zuk · Choosing the first hand pose",
+        "Ido Zuk · 选择起始手势"
+      ]
     }
   ],
   "wuji": [
@@ -1365,6 +1373,14 @@
       "kind": "video",
       "url": "https://raw.githubusercontent.com/xbsheng/heuristic-learning-robustness-audit/243c261874610b4852f094581a49aaf317eeaf3e/media/heuristic-learning-replay.mp4",
       "source": "https://github.com/xbsheng/heuristic-learning-robustness-audit/blob/243c261874610b4852f094581a49aaf317eeaf3e/media/heuristic-learning-replay.mp4"
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/JiarenCai/status/2138189863606428038",
+      "label": [
+        "Moving the cube and shuffling its faces",
+        "移动魔方并打乱色块"
+      ]
     }
   ],
   "jepa999": [
@@ -2012,6 +2028,14 @@
       ],
       "kind": "x",
       "source": "https://x.com/robocurve/status/2137661442371498180"
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/robocurve/status/2137661472637682052",
+      "label": [
+        "Opus 5.6 · Best development run",
+        "Opus 5.6 · 表现最佳的开发回合"
+      ]
     }
   ],
   "airpods499": [
@@ -3037,6 +3061,14 @@
         "一次漏接与第二只球"
       ],
       "source": "https://x.com/misakagogogo/status/2138292684402180285"
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/misakagogogo/status/2138293670717915412",
+      "label": [
+        "Comparing release times on shots 011 and 002",
+        "011 与 002 两次投掷的松手时刻对照"
+      ]
     }
   ],
   "hl-libero": [
@@ -3770,6 +3802,163 @@
       "label": [
         "Trial 10 · pass · 57.07 s",
         "第 10 次 · 通过 · 57.07 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2eb1e8bdcc4350c07da1dfda15eae98fb9981fd1/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/README.md#L17-L20",
+      "url": "https://raw.githubusercontent.com/AidenNovak/open-heuristic-lab/2eb1e8bdcc4350c07da1dfda15eae98fb9981fd1/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/media/v10_tricam.mp4",
+      "label": [
+        "Python v10 · One physical trial in 56.36 s",
+        "Python 第 10 版 · 一次真机试验，56.36 秒"
+      ]
+    }
+  ],
+  "go2-depth": [
+    {
+      "kind": "x",
+      "source": "https://x.com/BrodyYanggl/status/2138269559865921644",
+      "label": [
+        "Keyboard commands and a depth camera in MuJoCo",
+        "MuJoCo 中的键盘操控与深度感知"
+      ]
+    }
+  ],
+  "rough-gaits": [
+    {
+      "kind": "x",
+      "source": "https://x.com/Fromotherstar/status/2138340739058995208",
+      "label": [
+        "Two gaits on rough courses",
+        "崎岖赛道的两种步态"
+      ]
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/Fromotherstar/status/2138354868742136287",
+      "label": [
+        "Removing individual capabilities",
+        "逐项关闭机器狗的功能"
+      ]
+    }
+  ],
+  "jepa1827": [
+    {
+      "kind": "x",
+      "source": "https://x.com/geraldpppppp/status/2138533992748237165",
+      "label": [
+        "Robust · Five tasks with three cameras",
+        "稳健版 · 三路相机完成五项任务"
+      ]
+    }
+  ],
+  "rulf": [
+    {
+      "kind": "x",
+      "source": "https://x.com/aming_inAI/status/2138297005453582754",
+      "label": [
+        "Rulf · Both pen diameters",
+        "Rulf · 两种直径的笔"
+      ]
+    }
+  ],
+  "anonymous-cube": [
+    {
+      "kind": "x",
+      "source": "https://x.com/T_Ccooper/status/2138888840152760715",
+      "label": [
+        "Learning an unknown wiring and solving the cube",
+        "辨认接线并复原魔方"
+      ]
+    }
+  ],
+  "roborchestra": [
+    {
+      "kind": "x",
+      "source": "https://x.com/davidxulixin/status/2134062825824038933",
+      "label": [
+        "Roborchestra · Lixin Xu’s project overview",
+        "Roborchestra · Lixin Xu 的项目介绍"
+      ]
+    }
+  ],
+  "settle355": [
+    {
+      "kind": "x",
+      "source": "https://x.com/geraldpppppp/status/2138534666034635228",
+      "label": [
+        "355 B · The first three pen drops",
+        "355 字节 · 测试集的前三次落笔"
+      ]
+    }
+  ],
+  "zou4": [
+    {
+      "kind": "x",
+      "source": "https://x.com/geraldpppppp/status/2138586857294434389",
+      "label": [
+        "Go2 in simulation · Stand, walk and stop",
+        "Go2 仿真 · 起身、行走、停稳"
+      ]
+    }
+  ],
+  "eight-arms": [
+    {
+      "kind": "x",
+      "source": "https://x.com/CongWangAI/status/2138738569879458233",
+      "label": [
+        "Eight arms in simulation · 40 targets",
+        "八臂仿真 · 40 个目标"
+      ]
+    }
+  ],
+  "go2-hits": [
+    {
+      "kind": "x",
+      "source": "https://x.com/Chorispto/status/2138547121871781892",
+      "label": [
+        "Go2 in MuJoCo · Three pendulum strikes",
+        "MuJoCo 中的 Go2 · 三次摆锤冲击"
+      ]
+    }
+  ],
+  "simple-shinka": [
+    {
+      "kind": "x",
+      "source": "https://x.com/MozarellaPesto/status/2003025232769282433",
+      "label": [
+        "BipedalWalker after 100 search iterations · December 2025",
+        "双足行走 · 2025 年 12 月的 100 轮搜索演示"
+      ]
+    }
+  ],
+  "r1": [
+    {
+      "kind": "x",
+      "source": "https://x.com/JiahuiLei1998/status/2138449133363200409",
+      "label": [
+        "Motion tracking on a physical Unitree R1",
+        "宇树 R1 实机动作跟踪"
+      ]
+    }
+  ],
+  "demoparty": [
+    {
+      "kind": "x",
+      "source": "https://x.com/z_code68632/status/2138273722075418943",
+      "label": [
+        "Two simulated YAM arms · Randomized trials",
+        "YAM 双臂仿真 · 随机测试"
+      ]
+    }
+  ],
+  "jepa3d": [
+    {
+      "kind": "x",
+      "source": "https://x.com/ErwinWu000/status/2138205387476349192",
+      "label": [
+        "Two clips of the simulated JEPA task",
+        "JEPA 任务的两段仿真演示"
       ]
     }
   ]

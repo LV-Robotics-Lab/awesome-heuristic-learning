@@ -265,7 +265,8 @@
       "Code": "https://github.com/GaoHchen/code-nvs/tree/6551f10f647cb52e9d206516b002e616e70998c4",
       "Training": "https://github.com/GaoHchen/code-nvs/blob/6551f10f647cb52e9d206516b002e616e70998c4/docs/training.md",
       "Scores": "https://github.com/GaoHchen/code-nvs/tree/6551f10f647cb52e9d206516b002e616e70998c4#realestate10k",
-      "X": "https://x.com/huachengao666/status/2137919807182049653"
+      "X": "https://x.com/huachengao666/status/2137919807182049653",
+      "Code post": "https://x.com/huachengao666/status/2137919813473505455"
     },
     "detail": [
       "A third photograph supplies the training target for the color corrections. The released measurements give 25.48 dB PSNR across 18,805 target views, versus 29.16 dB for LVSM Decoder-Only. The public benchmark informed development. The separate holdout uses 1,024 distinct source videos.",
@@ -455,7 +456,8 @@
     "links": {
       "X": "https://x.com/mattn_jp/status/2138089947425091821",
       "Code": "https://github.com/mattn/tiny-curry/blob/7cbb037abae69e248e684db034191193d70b2ab2/curry.py",
-      "Training": "https://github.com/mattn/tiny-curry/blob/7cbb037abae69e248e684db034191193d70b2ab2/README.md"
+      "Training": "https://github.com/mattn/tiny-curry/blob/7cbb037abae69e248e684db034191193d70b2ab2/README.md",
+      "Author’s code post": "https://x.com/mattn_jp/status/2138096032886263934"
     },
     "detail": [
       "The program unpacks 225 characters into 450 learned weights. The author reports 82.9% accuracy on 164 held-out photos, including 95 curry dishes. The images are unavailable for an independent check.",
@@ -1993,6 +1995,140 @@
       "why": [
         "The project cites Weng’s work and reports a comparison on development data. The held-out score remains unknown.",
         "项目直接引用翁家翌的文章，报告开发集上的比较。独立测试分数尚未公布。"
+      ]
+    }
+  },
+  {
+    "id": "xiangqi-hl",
+    "category": "games",
+    "name": [
+      "XiangqiHL",
+      "XiangqiHL 中国象棋"
+    ],
+    "author": "Hchnr",
+    "year": 2027,
+    "summary": [
+      "The R595 engine scored 53.32% against its predecessor R397 across 256 openings played from both sides. It won 232 games, drew 82 and lost 198.",
+      "R595 引擎与前版 R397 在 256 个开局中交换先后手，共 232 胜、82 和、198 负，得分率为 53.32%。"
+    ],
+    "detail": [
+      "Draws count for half a point. Against a version retaining the same search changes but removing the new fitted weights, R595 scored 52.54%. The one-sided 95% lower bound was 49.32%, leaving the added value of those weights uncertain.",
+      "和棋按半分计。对手保留相同的搜索改动，移除本批新增的拟合权重，R595 的得分率为 52.54%。单侧 95% 下界为 49.32%，新增权重带来的收益仍有不确定性。"
+    ],
+    "links": {
+      "Project": "https://github.com/Hchnr/XiangqiHL",
+      "Protocol": "https://github.com/Hchnr/XiangqiHL/blob/e39301a73ed36508f222b79a665313c410620383/bench/hl600.md#L9-L14",
+      "Confirmation": "https://github.com/Hchnr/XiangqiHL/blob/e39301a73ed36508f222b79a665313c410620383/bench/hl600.md#L32-L43",
+      "Development table": "https://github.com/Hchnr/XiangqiHL/blob/e39301a73ed36508f222b79a665313c410620383/bench/dev595.csv",
+      "Separate search trials": "https://github.com/Hchnr/XiangqiHL/blob/e39301a73ed36508f222b79a665313c410620383/bench/search-tuning.md#L99-L127"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/Hchnr/XiangqiHL/blob/e39301a73ed36508f222b79a665313c410620383/bench/hl600.md#L9-L14",
+      "why": [
+        "The author calls this heuristic learning. The documented process alternates fitting integer weights and testing search changes. The report does not establish that a coding agent wrote each revision.",
+        "作者称之为启发式学习，报告记录了整数权重拟合与搜索改动的交替评测，未说明每版是否由编程智能体改写。"
+      ]
+    }
+  },
+  {
+    "id": "camel-td3",
+    "category": "control",
+    "name": [
+      "CAMEL · Action masking",
+      "CAMEL 动作掩码"
+    ],
+    "author": "Yanxiao Zhao, Yangge Qian, Jingyang Shan and Xiaolin Qin",
+    "year": 2025,
+    "summary": [
+      "Gemini wrote five Python controllers for each of three simulated robots. People watched the runs and selected a controller to guide the first stages of reinforcement learning.",
+      "Gemini 为三种仿真机器人各写了五套 Python 控制器。研究人员观看运行视频，每种机器人选一套程序引导强化学习初期的探索。"
+    ],
+    "detail": [
+      "The selected program constrains the actions that TD3 explores during training. Evaluations disable that constraint. Across ten seeds the authors report faster learning on Hopper and Ant, with little change on Walker2d. Its generated policies tended to stand still or lean.",
+      "选中的程序在训练时约束 TD3 探索的动作范围，评测时撤去约束。作者报告了十个种子的结果，Hopper 和 Ant 学得更快，Walker2d 变化很小。后者生成的控制器往往只能让机器人站立或倾斜。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2502.11896v1",
+      "Candidate selection": "https://arxiv.org/html/2502.11896v1#S3.SS1",
+      "Training": "https://arxiv.org/html/2502.11896v1#alg1",
+      "Evaluation": "https://arxiv.org/html/2502.11896v1#S4.F4",
+      "Results": "https://arxiv.org/html/2502.11896v1#S4.SS2",
+      "Author comment": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/17"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/17",
+      "why": [
+        "The authors shared this earlier work in Jiayi Weng’s discussion. The generated controller guides training and the final policy is a neural network.",
+        "作者在翁家翌的讨论中介绍了这项早期研究。生成的控制器引导训练，最终执行的策略是神经网络。"
+      ]
+    }
+  },
+  {
+    "id": "rough-gaits",
+    "category": "control",
+    "name": [
+      "Trot or bound on rough ground",
+      "崎岖地面上的快步与四足跳跃"
+    ],
+    "author": "@Fromotherstar",
+    "year": 2026,
+    "summary": [
+      "The author searched 12 parameters in MuJoCo. A fast trot finished none of 20 new rough courses, while a gait that bounced on all four legs finished 18.",
+      "作者在 MuJoCo 中搜索 12 个参数。面对 20 条新崎岖赛道，快速小跑一次也未完赛，四足同跳完成了 18 条。"
+    ],
+    "detail": [
+      "In a separate comparison the author reports 18 finishes with balance sensing and three without it across 20 courses. The posts do not identify the robot model, specify the sensor or share trial logs for either comparison.",
+      "另一项对照中，作者报告 20 条赛道上开启平衡感知后完成 18 条，关闭后完成 3 条。帖子未给出机器狗型号、传感器定义或两组逐场记录。"
+    ],
+    "links": {
+      "X": "https://x.com/Fromotherstar/status/2138340739058995208",
+      "Sensing comparison": "https://x.com/Fromotherstar/status/2138354872160510015",
+      "Author video": "https://x.com/Fromotherstar/status/2138354868742136287",
+      "Inspiration": "https://x.com/BrodyYanggl/status/2138269559865921644"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/Fromotherstar/status/2138340739058995208",
+      "why": [
+        "This parameter search credits Brody Yang’s demonstration. The author gives no evidence of a coding agent revising the controller.",
+        "作者说明此参数搜索受 Brody Yang 的演示启发，未说明是否由编程智能体修改控制程序。"
+      ]
+    }
+  },
+  {
+    "id": "noesis-pen",
+    "category": "control",
+    "name": [
+      "Noesis · Dex5-S pen spin",
+      "Noesis · Dex5-S 转笔"
+    ],
+    "author": "nightwhite · Noesis",
+    "year": 2026,
+    "size": "324 B",
+    "summary": [
+      "Two 324-byte programs encode Weng’s eight hand poses for the regular and wider pens. Each uses the initial pen direction and height to choose a starting phase for 48 commands.",
+      "两份程序各 324 字节，分别编码翁家翌普通笔和粗笔版本的八个手势。每份根据笔的初始方向和高度选定 48 拍指令的起始相位。"
+    ],
+    "detail": [
+      "Each table matches all 176 target values in its corresponding Python version. The new phase formula uses atan2 directly. It picked the same poses on 1,152 release observations for each pen, although rounding near a phase boundary can change the pose. This comparison checks commands only.",
+      "两张表各有 176 个目标值，逐个与对应 Python 版相同。新公式直接用 atan2 求相位。在每种笔的 1,152 组开局观测上，两种写法选出的手势一致。接近相位分界时仍可能选择不同手势。此处仅核对指令。"
+    ],
+    "links": {
+      "Code": "https://github.com/nightwhite/noesis/blob/691b2eed4d5553798826ca21edefc5e112f3462a/examples/dex_pen_spin.noe",
+      "Thick pen": "https://github.com/nightwhite/noesis/blob/691b2eed4d5553798826ca21edefc5e112f3462a/examples/dex_pen_spin_thick.noe",
+      "Author’s test": "https://github.com/nightwhite/noesis/blob/691b2eed4d5553798826ca21edefc5e112f3462a/tests/pen_spin_parity.rs#L39-L147",
+      "Interpreter": "https://github.com/nightwhite/noesis/blob/691b2eed4d5553798826ca21edefc5e112f3462a/src/vm.rs#L263-L279",
+      "Pose decoding": "https://github.com/nightwhite/noesis/blob/691b2eed4d5553798826ca21edefc5e112f3462a/src/ir.rs#L95-L120",
+      "Original": "https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/nightwhite/noesis/blob/691b2eed4d5553798826ca21edefc5e112f3462a/tests/pen_spin_parity.rs#L5-L7",
+      "why": [
+        "The authors identify Weng’s controller as their reference and test the encoding and phase calculation. Both pose tables come from that controller.",
+        "作者明确以翁家翌的控制器为基准，检验编码和相位计算。两张手势表均来自该控制器。"
       ]
     }
   }

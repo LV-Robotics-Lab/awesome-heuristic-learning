@@ -1,0 +1,73 @@
+"""Frozen endpoint-motion validator, outside search sandbox.
+Calibrated by replay inspection: own 441B upright precession rejected; own
+rotor seed77037 full rotations accepted. A geometric proxy, not visual proof.
+"""
+import numpy as np,math,json,csv
+from pathlib import Path
+ROOT=Path('.')
+def axis(quat):
+ w,x,y,z=quat.T
+ return np.stack((1-2*(y*y+z*z),2*(x*y+w*z),2*(x*z-w*y)),-1)
+def projected(v):
+    x=v[:,:2]
+    phi=np.arctan2(x[:-1,0]*x[1:,1]-x[:-1,1]*x[1:,0],(x[:-1]*x[1:]).sum(1))
+    return np.r_[0,np.cumsum(phi)]/math.tau
+def analyze(q,tag,ground=0,contact=1,warn=False):
+    pos=q[:,22:25]
+    v=axis(q[:,25:])
+    tips=pos[:,None,:]+np.array([.115,-.115])[None,:,None]*v[:,None,:]
+    formal=np.r_[0,np.cumsum(np.cross(v[:-1],v[1:])[:,2])]/math.tau
+    radius=np.linalg.norm(v[:,:2],axis=1)
+    angle=projected(v)
+    stop=int(ground) if ground else len(q)-1
+    start=200
+    valid=(radius>=.70)&(np.arange(len(v))>=start)&(np.arange(len(v))<=stop)
+    # Cut when a tick has an implausible jump, or the planar projection is too short.
+    valid[1:]&=(np.sum(v[1:]*v[:-1],axis=1)>.96)
+    on=np.diff(np.r_[False,valid,False].astype(int))
+    starts=np.flatnonzero(on==1);ends=np.flatnonzero(on==-1)
+    events=[];sweep=0.;travel=0.;confirmed=0;late=0.;windows=np.zeros(12)
+    for l,u in zip(starts,ends):
+        if u-l<2:continue
+        a=angle[l:u]
+        sign=1 if a[-1]>a[0] else -1
+        sweep+=a[-1]-a[0];travel+=np.abs(np.diff(a)).sum()
+        if u>11001:late+=a[-1]-angle[max(11000,l)]
+        for k in range(12):
+            i=max(k*1000,l);j=min(k*1000+1000,u-1)
+            if i<j:windows[k]+=angle[j]-angle[i]
+        # Non-overlapping 360 degree traversals. First crossing of each quadrant.
+        i=l
+        while i<u-1:
+            a=sign*(angle[i:u]-angle[i])
+            if a.max()<1:break
+            ticks=i+np.searchsorted(np.maximum.accumulate(a),[0,.25,.5,.75,1])
+            b,c,d,e=ticks[1:]
+            va=v[ticks]
+            rev=float(1/np.abs(np.diff(angle[i:e+1])).sum())
+            # Opposing endpoints have to exchange sides in 3D. Additionally,
+            # require broad travel of both physical caps in world coordinates.
+            opp=float(max(va[0]@va[2],va[1]@va[3]))
+            back=float(va[0]@va[-1])
+            dist=np.linalg.norm(tips[ticks[2:4]]-tips[ticks[:2]],axis=2)
+            diam=np.ptp(tips[i:e+1,:,:2],axis=0)
+            reach=float(np.min(np.max(dist,axis=0)))
+            span=float(diam.min())
+            ok=opp<-.48 and back>.48 and reach>.135 and span>.086 and rev>.57
+            events.append([len(events)+1,*[int(x) for x in ticks],int(sign),float(radius[i:e+1].min()),opp,back,reach,span,rev,int(ok)])
+            confirmed+=int(ok);i=e
+    holds=bool((contact is None or contact) and not ground and not warn and stop==12000)
+    good=bool(holds and confirmed>=2 and abs(late)>=1 and np.min(np.sign(sweep)*windows[1:])>=.55 and abs(sweep)>.63*travel)
+    stats=dict(tag=tag,first_contact_tick=int(contact) if contact is not None else None,first_floor_tick=int(ground),hold=holds,formal_turns=float(abs(formal[stop])),
+        formal_pass=bool(holds and abs(formal[stop])>=10),formal_last5=float(abs(formal[-1]-formal[-1001])) if holds else 0.,
+        horizontal_radius_min=float(radius[start:stop+1].min()) if stop>=start else 0.,valid_fraction=float(valid[start:].mean()),
+        intervals=len(starts),signed_sweep=float(sweep),total_travel=float(travel),whole_crossings=len(events),verified_turns=confirmed,
+        final_5s_sweep=float(late),windows_5s=windows.tolist(),continuous_turns=good,
+        orientation_z_range=[float(v[start:,2].min()),float(v[start:,2].max())])
+    if tag:
+        (ROOT/(tag+'.json')).write_text(json.dumps(stats,indent=2)+'\n')
+        with (ROOT/(tag+'-crossings.csv')).open('w') as f:
+            wr=csv.writer(f);wr.writerow('number start_tick quarter_tick opposite_tick threequarter_tick end_tick sign min_projection opposite_dot return_dot min_excursion_m min_span_m directness verified'.split())
+            wr.writerows(events)
+        np.savez_compressed(ROOT/(tag+'-endpoints'),endpoints=tips,axis=v,tick=np.arange(len(q)),horizontal_radius=radius,angle=angle,valid=valid,official=formal)
+    return stats

@@ -94,6 +94,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='microduck-kaiwen')return row('MicroDuck · Yuan Kaiwen · MuJoCo 4.1.0',
+    t('Native Python matched all 1,836 published scalar trials. On the 216 paired starts with the corrected floor, removing the hip sine term raised the pass count from 138 to 191 natively and from 134 to 193 in Chrome. The browser agreed on 414 of 432 pass decisions.',
+      '原生 Python 复算 1,836 局，与作者结果逐项一致。在修正地面的 216 对开局中，去掉髋正弦项后，短程通过数在原生由 138 升至 191，Chrome 由 134 升至 193。共 432 个判定，双方相同 414 个。'),
+    t('A short pass need not clear the edge. Without sine, neither engine finished with both feet only on wood in any of 72 edge starts. We rechecked 698 hardware packets from an earlier, table-based controller. No long trial passed the ten-second test.',
+      '短程达标并不保证走出垫子。去正弦版的 72 个垫边开局，两端都没有一次以双脚只接触木板结束。另用早期查表控制器的 698 个实机数据包复核判分，三次长试均未通过十秒目标。'),
+    'kwduck/README.md','kwduck/results.csv');
   if(id==='s10piper')return row('S10 + PiPER · MuJoCo 3.16.0',
     t('Run the original Python with two parameter sets on twelve lessons, plus an eight-second descent. In 26 runs the trace and unmodified controller matched on 39,200 ticks in Chrome.',
       '用两套参数跑 12 项任务，并加测 8 秒下楼。Chrome 共 26 局，逐行版与未插桩原程序的 39,200 拍状态和指令一致。'),
@@ -136,6 +142,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The inspector checks the returned path using the VAMP collision model. On medium case 594 the two builds found different valid paths. Motion is geometric, with eight seconds of display time.',
       '页面用 VAMP 碰撞模型另行复查返回路径。中等难度第 594 题，两端找到的有效路径不同。画面按八秒插值展示几何路径。'),
     'baxter/README.md','baxter/results.csv');
+  if(id==='g1bike')return row(t('G1 cycling · MuJoCo 3.16.0','G1 骑行 · MuJoCo 3.16.0'),
+    t('15 Python riders × 28 conditions. Native Python matched all 420 published results. Chrome matched 415 finish flags and 378 stop times.',
+      '15 套 Python 骑行程序各测 28 种条件。原生 Python 复核与作者 420 局记录一致。Chrome 有 415 局是否完赛一致，378 局结束时刻一致。'),
+    t('All five verdict changes involve pedalling. Each run advances in simulation time. A post strike alone does not end the ride.',
+      '5 局成败差异都发生在脚踏组。仿真按模拟时间推进，碰杆单独记录，仍可继续骑行。'),
+    'g1bike/README.md','g1bike/compare.csv');
   if(id==='g1nav')return row(t('G1 navigation · MuJoCo 3.13.0','G1 自主导航 · MuJoCo 3.13.0'),
     t('The planner reads the map. The tracker receives odometry, joint and inertial readings and a range scan every 15 ticks. Only the four 5 ms steps in Plant.step move the scored robot.',
       '规划器使用地图。跟踪器接收里程计、关节和惯性读数，每 15 拍测距。只有 Plant.step 内的四个 5 毫秒步推进被评测的机器人。'),
@@ -421,6 +433,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
         'JavaScript 移植版以 15 Hz 推进五辆车。接近停车时转角最大相差 0.0021 弧度，位置各分量误差小于 0.000003 米。开发日志记载零碰撞，本次两组开发集都出现了碰撞。'),
       'drive/traffic/README.md','drive/traffic/results.csv');
   }
+  if(id==='hl-playground')return row('HL Playground · 50 Hz · JavaScript',
+    t('With reference trigonometry Chrome matched all 610,310 recorded samples in 1,168 runs, including wheel targets and failures. On F, Score and HL both finished 100/100. Score was faster on 77 tracks. HL had 38.26% lower mean axle RMS.',
+      '使用参考三角函数时，Chrome 在 1,168 局中逐一匹配全部 610,310 个采样点，含轮速指令和失败局。F 组 Score 与 HL 均完赛 100/100，Score 快 77 局，HL 的平均车轴 RMS 低 38.26%。'),
+    t('The check includes 168 development runs and 300 + 700 held-out runs. Node matched all outcomes and times. With device math Chrome stopped 20 ms earlier in E-064 with V12. The benchmark uses ideal sensors and a planar model.',
+      '核对包含 168 局开发样本及两批 300 与 700 局盲测。Node 的判定与用时全部一致。Chrome 使用本机三角函数时，V12 在 E-064 提前 20 毫秒完赛。原实验采用理想传感器和平面模型。'),
+    'hl-playground/README.md','hl-playground/results.csv');
   if(id==='drive')return row('CarRacing-v3 · 996 B · Box2D',
     t('Chrome matched all 100 published returns and step counts. It averaged 895.7781 with 53 scores of at least 900. Across 116 tracks the browser and Python agreed on 105,626 actions and 96,330,912 sampled green values.',
       '保留集 100 条赛道的回报与步数逐条吻合作者记录，平均 895.7781，其中 53 条达到 900。共 116 条赛道，浏览器和 Python 的 105,626 组动作与 96,330,912 个绿色采样值都一致。'),
@@ -705,6 +723,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('On 1,024 independent drops, the same loop passed 984 with the wait and 859 without. Only 221 starts triggered the wait. It saved 131 and lost six. Try 1845233 and 1845374. Chrome and native Python agreed throughout.',
       '独立的 1,024 个开局中，同一套循环保留等待通过 984 局，去掉等待通过 859 局。只有 221 局触发等待，救回 131 局，另丢 6 局。试试 1845233 和 1845374。Chrome 和原生 Python 逐局一致。'),
     'pen/stages/README.md','pen/stages/all/trials.csv');
+  if(id==='pen'&&grip?.startsWith('whole'))return row(t('16 mm · Whole turns · 1,024 paired releases','16 毫米 · 整圈检查 · 1,024 组配对开局'),
+    t('Native matched all 2,048 published scores. The 30,019 B and 365 B programs passed 983 and 911 times, or 982 and 911 with the extra check. The author applied that check only to the larger program.',
+      '原生复测逐条对齐原作的 2,048 个分数。30,019 B 和 365 B 各过 983、911 局，追加检查后各过 982、911 局。原作只给较大程序做了这项检查。'),
+    t('Chrome issued identical target angles but passed 988 and 910 times in both tests. At 11937687497 the larger program swept 0.60 turn in the last five seconds on native and 1.12 in Chrome. See the friction comparison.',
+      'Chrome 的目标关节角逐项一致，两项检查都各过 988、910 局。种子 11937687497 的较大程序末五秒在原生中仅转 0.60 圈，Chrome 中转了 1.12 圈。详见摩擦计算对照。'),
+    'pen/ws/README.md','pen/ws/pairs.csv',t('Paired releases','逐局对照'));
   if(id==='pen'&&grip?.startsWith('rehearse'))return row(t('PenRehearsal · 16 mm · 384 paired releases','试算选招 · 16 毫米 · 384 组配对开局'),
     t('With the same noisy reading, the 365 B loop passed 111/128 public releases and 222/256 additional releases. The planner passed 114 and 241. Chrome and native Python agreed on all 768 outcomes and all 5,065 short-test decisions.',
       '同一个带噪观测下，365 字节程序在公开组通过 111/128，在追加组通过 222/256。试算版分别通过 114 和 241 局。Chrome 与原生 Python 的 768 个正式判定和 5,065 次短试算判定全部一致。'),

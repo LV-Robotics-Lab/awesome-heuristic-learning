@@ -1,0 +1,87 @@
+{
+  "archived_supervisor": {
+    "live13": {
+      "packets": 51,
+      "effective_seconds": 0.9411274010000028,
+      "lifts": 3,
+      "occupied_seconds": 1,
+      "max_gap_seconds": 9.060573902000002,
+      "projected_cm": 2.582763234599558,
+      "yaw_deg": -7.961294431381828,
+      "last_supervisor_action": [
+        "move",
+        0.0
+      ],
+      "ten_second_pass": false
+    },
+    "live14": {
+      "packets": 176,
+      "effective_seconds": 3.438977661999999,
+      "lifts": 11,
+      "occupied_seconds": 4,
+      "max_gap_seconds": 6.798280446,
+      "projected_cm": 24.647605653510325,
+      "yaw_deg": -38.98529750539751,
+      "last_supervisor_action": [
+        "abort",
+        "walking envelope"
+      ],
+      "ten_second_pass": false
+    },
+    "live15": {
+      "packets": 270,
+      "effective_seconds": 5.3185037459999975,
+      "lifts": 17,
+      "occupied_seconds": 6,
+      "max_gap_seconds": 4.622918114000001,
+      "projected_cm": 73.06046694569118,
+      "yaw_deg": -29.798369340742433,
+      "last_supervisor_action": [
+        "move",
+        0.0
+      ],
+      "ten_second_pass": false
+    },
+    "live16": {
+      "packets": 201,
+      "effective_seconds": 3.921610831999999,
+      "lifts": 14,
+      "occupied_seconds": 4,
+      "max_gap_seconds": 6.243574815000002,
+      "projected_cm": 65.56709031027734,
+      "yaw_deg": 18.745481030412282,
+      "last_supervisor_action": [
+        "abort",
+        "walking envelope"
+      ],
+      "ten_second_pass": false
+    }
+  },
+  "synthetic_inputs_per_graph": 1100,
+  "graph_max_absolute_action_error": {
+    "live13": 6.2550377077919e-07,
+    "live14": 6.2550377077919e-07,
+    "live15": 6.2550377077919e-07,
+    "live16": 6.2550377077919e-07
+  },
+  "trial15_sims": {
+    "nominal": {
+      "samples": 270,
+      "projected_cm": 37.47358044677087,
+      "yaw_deg": 14.792606086733162
+    },
+    "fitted_to_same_trial": {
+      "samples": 270,
+      "projected_cm": 72.26784590634396,
+      "yaw_deg": -30.11494005054595
+    }
+  },
+  "setup_summary": {
+    "current_stops": 9,
+    "attempts": {
+      "factory": 1,
+      "pair": 8
+    },
+    "timed": 0
+  }
+}

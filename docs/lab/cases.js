@@ -1,5 +1,6 @@
 // Stable fragments connect the collection and both READMEs to these runners.
 window.labCases = {
+  g1bike:['G1 cycling','G1 骑行','Sam Padilla · By Crux','20 Hz','g1bike'],
   g1nav:['G1 navigation','G1 导航','Joey Wang','50 Hz','g1nav'],
   boneseed:['BONES tracking','BONES 跟踪','Unitree G1','50 Hz','boneseed'],
   g1world:['G1 · Transfers','G1 · 搬运','kaku-san · G1','600 Hz','g1world'],
@@ -29,6 +30,7 @@ window.labCases = {
   'myo-reach':['MyoSuite','肌肉控制','MyoHand','39 muscles','physics'],
   ball:['In-hand skills','掌内操作','BrainCo Revo3','103 B','physics'],
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
+  'microduck-kaiwen':['MicroDuck','MicroDuck','Yuan Kaiwen','2,054 B','kwduck'],
   s10piper:['S10 + PiPER','S10 + PiPER','Yutian Zhang et al.','200 Hz','s10piper'],
   o1:['O1 terrain','O1 地形','hangtianxia · O1','29 joints','o1'],
   walk977:['977 B Walk','977 B 步行','Optimax14','977 B','walk977'],

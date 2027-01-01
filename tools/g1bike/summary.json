@@ -1,0 +1,28 @@
+{
+  "results_sha256": "3674c7254ab5b20003cd2441e5019f10fe9c8089f09a2da0a4f8c07650f30de7",
+  "chrome": [
+    "159.0.8154.113"
+  ],
+  "total": 420,
+  "native_result_matches": 420,
+  "native_finishes": 328,
+  "chrome_finishes": 329,
+  "native_timeouts": 9,
+  "chrome_timeouts": 10,
+  "same_finish_flag": 415,
+  "same_verdict": 414,
+  "same_stop_tick": 378,
+  "same_gate_ticks": 376,
+  "same_contact_flag": 417,
+  "same_qpos_digest": 0,
+  "chrome_controller_ticks": 109958,
+  "chrome_lines": 11241650,
+  "chrome_calls": 12561396,
+  "same_input": {
+    "trials": 420,
+    "ticks": 109502,
+    "outputs": 1666531,
+    "equal": 1051750,
+    "max_abs_error": 6.939307461983901e-10
+  }
+}
