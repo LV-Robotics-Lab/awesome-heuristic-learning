@@ -40,6 +40,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('On the open map with 24 moving columns and seed 40, both LiDAR pilots finished. Both depth pilots collided at 7.570 s. In Rooms with depth, Compact mapped 15.52% before timeout. Perf mapped 95.01% in 156.6 s. These are public simulations and include custom conditions.',
       '空场放 24 根移动柱，种子 40。两套雷达策略都通过，两套深度策略都在 7.570 秒碰撞。用深度相机探索房间时，Compact 超时时覆盖 15.52%，Perf 在 156.6 秒达到 95.01%。这些公开仿真包含自设条件。'),
     'flight-nav/README.md','flight-nav/results.csv');
+  if(id==='card-inhand')return row('CARD · InHand · MuJoCo 3.3.2',
+    t('The 853-byte JavaScript policy receives the geometry, joint angles and spin at 1 kHz. Tap the hand for a 140 ms disturbance. The original display advances the simulation at 0.82×.',
+      '853 字节的 JavaScript 策略每毫秒读取形状、关节角和物体自旋。轻触手部可施加 140 毫秒的扰动。作者展示页以 0.82 倍速推进仿真。'),
+    t('Across twelve shapes and three conditions, all 112,176 physics steps matched the original in Chrome 159. The author supplies no pass threshold.',
+      '在 Chrome 159 对十二种形状分别测试无扰动、推手腕与推手指。共 112,176 个物理步，数值均与原版一致。作者没有规定成功阈值。'),
+    'card-inhand/README.md','card-inhand/verification.json');
   if(id==='card-rocket-chairs')return row('CARD · Rocket Chairs · MuJoCo 3.3.2',
     t('Each rocket reads its own state and a shared pad occupancy signal at 15 Hz. The simulation advances at 60 Hz. After the last pad fills, every rocket must stay safe for the final 30 ticks.',
       '火箭每秒读取 15 次自身状态和各平台的占用信号。物理仿真每秒推进 60 步。最后一个平台满员后，所有火箭都须在最后 30 步保持稳定。'),

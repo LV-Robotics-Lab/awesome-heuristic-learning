@@ -6,6 +6,7 @@ import {menu as keypointMenu} from '../dex-keypoints/menu.js';
 import {menu as cubeMenu} from '../dexcuber/menu.js';
 import {isWuji,startPicker,validSeed,isPaired,firstPair} from './menu.js';
 
+export const handTarget=name=>name==='card'?'ball':name==='paced'||name==='pinky'||name==='lite'||name==='clock'?'wuji':name;
 export function handControls(id,query,t,svg){
   const cube=id==='dexcuber';
   const retarget=id==='dex-keypoints';
@@ -21,8 +22,8 @@ export function handControls(id,query,t,svg){
   const seed=validSeed(name,query.get('wujiSeed')??(stress?firstPair:null));
   const wide=stress&&isPaired(seed);
   const options=single?null:{wuji:name,seed,wide,task:balls?'balls':'dice'};
-  const selected=myo?id:baoding?'pinky':retarget||cyber?id:cube?'dexcuber':single?'ball':balls?'pinky':'paced';
-  const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['paced',t('Flip die','骰子')],['cyberdex','CyberDex'],['dexcuber',t('Cube','魔方')],['dex-keypoints',t('Retarget','重定向')],['myo-reach',t('MyoSuite','肌肉控制')]];
+  const selected=single&&query.get('ballPolicy')==='card'?'card':myo?id:baoding?'pinky':retarget||cyber?id:cube?'dexcuber':single?'ball':balls?'pinky':'paced';
+  const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['card','CARD'],['paced',t('Flip die','骰子')],['cyberdex','CyberDex'],['dexcuber',t('Cube','魔方')],['dex-keypoints',t('Retarget','重定向')],['myo-reach',t('MyoSuite','肌肉控制')]];
   const tabs=family.map(([value,label])=>'<button type="button" data-hand="'+value+'" aria-pressed="'+(selected===value)+'">'+label+'</button>');
   const head='<div class="hand-modes" role="group" aria-label="'+t('Hand task','掌内操作')+'">'+tabs.join('')+'</div>';
   if(myo)return myoMenu(head,query,t);

@@ -259,6 +259,7 @@
 - **[传感器偏移后修复 Microduck 步态](https://github.com/joeldushouyu/microduck-heuristic-repair-test/tree/ad958ba62356bf3d98886f8129f7e361fb1317e3)** – 仿真中的小鸭站得很稳，惯性传感器却报出前倾 4°、侧倾 3°。行走程序试图纠正这次误报，结果向后摔倒。 <sub>joeldushouyu · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#microduck-repair) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-microduck-repair)
 - **[用足底触地时机调整 Walker2d 步频](https://github.com/travisergodic/mojoco-heuristic-learning/tree/adcd17a3662230efa7108d950cb9a1beccc01262)** – 两个振荡器交替驱动双腿。控制器估计脚掌何时落地，再重置步态相位，并按前进速度调整下一步。 <sub>travisergodic · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-walker2d-cpg)
 - **[机械臂的三个视图](https://x.com/jollymoo/status/2139080224310788279)** – Ye Fan 将机械臂实物、仿真重建和启发式学习实验并排展示。智能体还模拟了电机指令。 <sub>Ye Fan · 2027</sub>
+- **[244 字节的机器鸭舞步](https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/boogie.py)** – 如果失去平衡感，机器鸭还能跳完整支舞吗？作者在仿真中测试了 400 只机器鸭。开启反馈时 369 只完成，关闭陀螺仪和重力方向信号后没有一只完成。 <sub>Itay Kadosh · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-microduck-boogie)
 
 转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。
 
@@ -460,7 +461,7 @@
 - [JX1 · 用 Sarvam Indus 搜索步态](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#jx1-gait) <sub>Srijito Ghosh</sub>
 - [CARD 的 LIBERO 控制器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-libero) <sub>oceans</sub>
 - [CARD 人形行走](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-humanoid) <sub>oceans</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&control=humanoid&policy=card-balance&condition=side&seed=74#envpool)
-- [CARD 掌中操控](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-inhand) <sub>oceans</sub>
+- [CARD 掌中操控](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-inhand) <sub>oceans</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&ballPolicy=card#ball)
 - [PhysicalRSI 具身技能迭代](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#physical-rsi) <sub>MMLab & PhysicalRSI contributors</sub>
 - [HuGo · 全身控制策略编程](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hugo) <sub>Seoyeon Choi et al.</sub>
 - [Explicit Intelligence · 机器人状态图](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#explicit-intelligence) <sub>Jianfei Guo et al.</sub>

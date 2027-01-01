@@ -1,0 +1,59 @@
+.bench.rc-inhand{--stage:clamp(455px,36vw,620px);--rv-inset:clamp(9px,1.15vw,18px)}
+.rc-inhand .rv-main{display:grid;grid-template-rows:minmax(0,1fr) 68px}
+.ci-world{position:relative;background:radial-gradient(ellipse at 50% 49%,#334347,#171f22 82%);min-height:0;overflow:hidden;user-select:none;isolation:isolate;font:12px/1.35 system-ui,sans-serif}
+.ci-world:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#b3d5d61c 1px,transparent 1.1px);background-size:19px 19px;pointer-events:none}
+.ci-world canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.ci-world canvas:active{cursor:grabbing}
+.ci-pick,.ci-home,.ci-time,.ci-push{position:absolute;background:#162326db;border:1px solid #91adb757;color:#f1f8fc;border-radius:7px;display:flex;align-items:center;min-height:32px;padding:6px 10px;box-shadow:0 2px 7px #07141728}
+.ci-time{bottom:12px;left:12px;font:600 12px/1.45 var(--mono);pointer-events:none}
+.ci-home{right:12px;top:12px;font-size:18px;line-height:1}
+.ci-push{right:12px;bottom:12px;background:#ffddc8;color:#572910;font-weight:600}
+.ci-push:disabled{opacity:.5}
+.ci-world .ci-push:hover{background:#fff0e2}
+.rc-inhand:not([data-pushed="0"]) .ci-push{background:#ffa75f}
+.ci-pick{top:12px;left:12px;gap:3px;padding:0;overflow:hidden}
+.ci-world .ci-pick select{min-width:116px;background:transparent;border:0;border-radius:0;color:#e9f4f4;font-size:12px;padding-inline:0}
+.ci-pick button{font:500 19px/1 system-ui,sans-serif;padding:2px 8px 5px;align-self:stretch}
+.ci-pick button:hover,.ci-home:hover{background:#39515a}
+.ci-read{background:#1b2322;display:grid;grid-template-columns:1.15fr 1.25fr 1fr 1fr;gap:9px;align-items:center;padding:4px var(--rv-inset);border-top:1px solid #90aab733}
+.ci-read label{display:grid;align-content:center;color:#b8c9c2;gap:3px;font:12px/1.35 system-ui,sans-serif}
+.ci-read output{color:#f8fbf7;font:600 15px/1.4 var(--mono);white-space:nowrap}
+.ci-read output small{font-size:11px;color:#a3b9be}
+.ci-omega{color:#ffae83}
+.ci-drive-a,.ci-drive-b{color:#b5e7db!important}
+.rc-inhand .rv-row .statement{display:grid!important;grid-template-columns:24px minmax(0,1fr) auto;gap:5px;padding-right:10px}
+.rc-inhand .rv-row .statement b{width:auto}
+.rc-inhand .rv-row .statement output{overflow:hidden;text-overflow:ellipsis;color:#a8e1ce;white-space:nowrap;font:11px/1.4 var(--mono)}
+.rc-inhand .rv-row.on .statement output{color:#ffd0b5}
+.rc-inhand .rv-row .statement code{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.rc-inhand .rv-row:not(.ran) .statement{opacity:.72}
+.rc-inhand .rv-guide code{font:12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#ffcfb6}
+.rc-inhand .rv-guide button{color:#ffb391;font:12px/1.4 system-ui,sans-serif;margin-right:15px}
+@media(max-width:1194px) and (min-width:821px),(max-width:545px){
+  .rc-inhand .rv-row .statement output{grid-column:2;line-height:1.15}
+  .rc-inhand .rv-row .statement output:empty{display:none}
+  .rc-inhand .rv-row .statement{grid-template-columns:27px minmax(0,1fr);gap:1px 5px}
+}
+@media(max-width:820px){.bench.rc-inhand{--stage:clamp(402px,65vw,510px)}}
+@media(max-width:453px){
+  .ci-read{gap:4px;padding-inline:9px}
+  .ci-read label{font-size:11px}
+  .ci-read output{font-size:13px}
+  .ci-read output small{font-size:9px}
+}
+@media(max-width:359px){
+  .ci-read output{font-size:12px}
+  .ci-read output small{display:block}
+  .ci-time,.ci-push{bottom:8px}
+  .ci-pick,.ci-home{top:8px}
+  .ci-pick,.ci-time{left:8px}
+  .ci-home,.ci-push{right:8px}
+}
+.ci-auto{position:absolute;right:57px;top:12px;background:#17252acc;border:1px solid #91adb757;color:#d7eae2;border-radius:7px;min-height:32px;padding:5px 9px;font-weight:600}
+.ci-auto[aria-pressed="true"]{background:#234d42;border-color:#7ecbb38c;color:#bbf3dc}
+.ci-auto:hover{border-color:#bbf3dc}
+@media(max-width:359px){
+  .ci-auto{right:51px;top:8px;font-size:11px;padding-inline:6px}
+  .ci-world .ci-pick select{min-width:0;width:100px;font-size:11px}
+  .ci-pick button{padding-inline:6px}
+}

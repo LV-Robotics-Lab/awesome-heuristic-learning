@@ -12072,7 +12072,8 @@
       "DuckVoice": "https://x.com/NickleLyu/status/2139049765308670396",
       "Speech versions": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/GUIDE.md#L50-L68",
       "Voice API": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/components/microduck_zero/duckvoice.h#L10-L57",
-      "Speech trials": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/training_history/batches/20261231T011723629845Z-359d8bab27b4/trials.jsonl"
+      "Speech trials": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/training_history/batches/20261231T011723629845Z-359d8bab27b4/trials.jsonl",
+      "Development": "https://x.com/NickleLyu/status/2139087442087129512"
     },
     "scope": {
       "kind": "named",
@@ -13395,6 +13396,43 @@
       "why": [
         "The authors describe using numerical feedback to revise executable expressions and fit their coefficients. The output is a prediction of a physical field.",
         "作者说明了如何依据数值反馈改写表达式并拟合系数。输出是物理场预测结果。"
+      ]
+    }
+  },
+  {
+    "id": "microduck-boogie",
+    "category": "control",
+    "year": 2027,
+    "author": "Itay Kadosh",
+    "name": [
+      "A 244-byte dance for Microduck",
+      "244 字节的机器鸭舞步"
+    ],
+    "summary": [
+      "Can a robot keep dancing if it loses its sense of balance? On 400 simulated Microducks, the author reports 369 full dances with feedback. None finished with the gyro and gravity signals muted.",
+      "如果失去平衡感，机器鸭还能跳完整支舞吗？作者在仿真中测试了 400 只机器鸭。开启反馈时 369 只完成，关闭陀螺仪和重力方向信号后没有一只完成。"
+    ],
+    "detail": [
+      "Every 240 ms a character picks one of five leg poses. The head follows a four-beat wave. Between beats, the program uses two angular velocities and one gravity component to correct the hips and ankles 50 times a second. Claude Opus 5.6 wrote the program and an evolutionary search tuned its numbers.",
+      "每隔 240 毫秒，一个字符从五种腿部姿势中选一种。头部按四拍周期摆动。两拍之间，程序每秒读取 50 次两个角速度和一个重力方向分量，调整髋关节和脚踝。Claude Opus 5.6 编写了程序，演化搜索调节参数。"
+    ],
+    "note": [
+      "Three passes through 32 beats take 23.04 seconds. The hardest setting yielded 272 finishes in 400 trials. The test checks whether the duck stays upright. Legs collide with the body and some targets exceed joint limits. Simulation only.",
+      "32 拍重复三次，共 23.04 秒。加大随机变化后，400 次中有 272 次完成。评测只检查是否站稳，舞步中腿部会撞到机身，部分指令超过关节限位。仅限仿真。"
+    ],
+    "links": {
+      "Project": "https://github.com/Optimax14/heuristic-duck/tree/0559297c9b6017750df6134665d70e9fe6cfd5f9",
+      "Code": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/boogie.py",
+      "Simulation": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/sim.py",
+      "Evaluation": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/run.py",
+      "Results": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/README.md#results"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/README.md",
+      "why": [
+        "The author credits heuristic learning and describes combining agent-written code with an evolutionary search over the constants in a feedback controller.",
+        "作者明确提及启发式学习，把智能体编写的反馈控制器与常数的演化搜索结合起来。"
       ]
     }
   }

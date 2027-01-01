@@ -1,0 +1,584 @@
+{
+  "chrome": "159.0.8154.113",
+  "sha": "074867f9eaadf31614170256779e09fbca568723",
+  "engine": 332,
+  "digests": {
+    "inhand/policy.js": "003e7c68f2646d9eac493542bae75961f5e696e8a5371e893af31f1e24f761db",
+    "inhand/motion.js": "2ee0420a29dc830eee30f01a7d5be070def5f3081c5dfab570113e321c41de7e",
+    "inhand/mujoco.js": "1106d016c5e93b60281736872a2f19269434ce6c86dfffa0c155be5f0fdac08b",
+    "inhand/studio.bin": "c9199db250403ddd1b266e6b2e3acba86eca670d7e6ec672c31fac9aa14c8065",
+    "inhand/mj332.bin": "1d2e4b2b91cd02cebefc204f21bfe11fd06a876120051503745fb8503a4f8efe"
+  },
+  "fields": [
+    "q",
+    "v",
+    "clock",
+    "ctrl",
+    "pos",
+    "rot",
+    "torque",
+    "force",
+    "com"
+  ],
+  "steps": 112176,
+  "exactValues": 48475584,
+  "opCount": {
+    "sense": 112212,
+    "span": 607815,
+    "nearest": 607815,
+    "width": 317934,
+    "goal": 112212,
+    "wrist": 112212,
+    "solve": 224424,
+    "grip": 224424,
+    "curl": 336636,
+    "return": 112212,
+    "init": 36,
+    "forward": 36,
+    "issue": 112176,
+    "advance": 112176,
+    "pulse": 3360
+  },
+  "runs": [
+    {
+      "index": 0,
+      "name": "Tetra",
+      "id": "prism",
+      "parts": 6,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8217138423702592,
+        "rmseTo3_8": 0.05382943535335395,
+        "maxAbs": 3.9089156790673867,
+        "last": 3.845895872525263
+      },
+      "finalZ": 0.14572916051360452
+    },
+    {
+      "index": 0,
+      "name": "Tetra",
+      "id": "prism",
+      "parts": 6,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8230840143671148,
+        "rmseTo3_8": 0.0573741472429531,
+        "maxAbs": 3.9597019095700765,
+        "last": 3.8459906725970696
+      },
+      "finalZ": 0.14572373883429224
+    },
+    {
+      "index": 0,
+      "name": "Tetra",
+      "id": "prism",
+      "parts": 6,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8205206059985644,
+        "rmseTo3_8": 0.08305035766592926,
+        "maxAbs": 4.191978580583425,
+        "last": 3.8454058511062064
+      },
+      "finalZ": 0.1457448700726364
+    },
+    {
+      "index": 1,
+      "name": "Halo",
+      "id": "halo",
+      "parts": 24,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8147947059547556,
+        "rmseTo3_8": 0.05334489098818877,
+        "maxAbs": 3.9040142276603,
+        "last": 3.8782234459249563
+      },
+      "finalZ": 0.14571350927839247
+    },
+    {
+      "index": 1,
+      "name": "Halo",
+      "id": "halo",
+      "parts": 24,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8160036426171815,
+        "rmseTo3_8": 0.05661978058501528,
+        "maxAbs": 3.9395465860181895,
+        "last": 3.878321579976332
+      },
+      "finalZ": 0.14570798574123442
+    },
+    {
+      "index": 1,
+      "name": "Halo",
+      "id": "halo",
+      "parts": 24,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.813756517839113,
+        "rmseTo3_8": 0.08343629528789807,
+        "maxAbs": 4.174847457053219,
+        "last": 3.877844859414935
+      },
+      "finalZ": 0.14572893761330935
+    },
+    {
+      "index": 2,
+      "name": "Chip",
+      "id": "chip",
+      "parts": 1,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.821628685408775,
+        "rmseTo3_8": 0.17229277646882032,
+        "maxAbs": 4.11749299034388,
+        "last": 3.7547795222465217
+      },
+      "finalZ": 0.14544665366384
+    },
+    {
+      "index": 2,
+      "name": "Chip",
+      "id": "chip",
+      "parts": 1,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8234177552791206,
+        "rmseTo3_8": 0.17324282403267657,
+        "maxAbs": 4.11749299034388,
+        "last": 3.750811691894934
+      },
+      "finalZ": 0.14543916934455947
+    },
+    {
+      "index": 2,
+      "name": "Chip",
+      "id": "chip",
+      "parts": 1,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.82015796704518,
+        "rmseTo3_8": 0.18365847954362158,
+        "maxAbs": 4.167947793663454,
+        "last": 3.7669646912957186
+      },
+      "finalZ": 0.14546996337131973
+    },
+    {
+      "index": 3,
+      "name": "Amanita",
+      "id": "amanita",
+      "parts": 3,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.852779858489215,
+        "rmseTo3_8": 0.09258815189444157,
+        "maxAbs": 3.9913561265656754,
+        "last": 3.979080573363455
+      },
+      "finalZ": 0.14592362355741575
+    },
+    {
+      "index": 3,
+      "name": "Amanita",
+      "id": "amanita",
+      "parts": 3,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8543613234694893,
+        "rmseTo3_8": 0.09722786350703239,
+        "maxAbs": 4.101486573674316,
+        "last": 3.979067095525645
+      },
+      "finalZ": 0.14591794864803737
+    },
+    {
+      "index": 3,
+      "name": "Amanita",
+      "id": "amanita",
+      "parts": 3,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8516489288727276,
+        "rmseTo3_8": 0.11333107264283515,
+        "maxAbs": 4.36401983014473,
+        "last": 3.9795971589178065
+      },
+      "finalZ": 0.14593617295066175
+    },
+    {
+      "index": 4,
+      "name": "Arcade",
+      "id": "arcade",
+      "parts": 4,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8580937940484077,
+        "rmseTo3_8": 0.08203820937522914,
+        "maxAbs": 3.980994151395924,
+        "last": 3.954641602598301
+      },
+      "finalZ": 0.1568256049118311
+    },
+    {
+      "index": 4,
+      "name": "Arcade",
+      "id": "arcade",
+      "parts": 4,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.859513535079559,
+        "rmseTo3_8": 0.09020199031810414,
+        "maxAbs": 4.105033944675111,
+        "last": 3.954720361454151
+      },
+      "finalZ": 0.15682189532832355
+    },
+    {
+      "index": 4,
+      "name": "Arcade",
+      "id": "arcade",
+      "parts": 4,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8571839289335945,
+        "rmseTo3_8": 0.08751041765619846,
+        "maxAbs": 4.006105249253398,
+        "last": 3.9544775292019745
+      },
+      "finalZ": 0.1568434665150199
+    },
+    {
+      "index": 5,
+      "name": "Baton",
+      "id": "arc",
+      "parts": 8,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8310761041758,
+        "rmseTo3_8": 0.0739953771627924,
+        "maxAbs": 3.983063865858611,
+        "last": 3.8954435887347754
+      },
+      "finalZ": 0.14840419665635562
+    },
+    {
+      "index": 5,
+      "name": "Baton",
+      "id": "arc",
+      "parts": 8,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8327005713696383,
+        "rmseTo3_8": 0.07912191668008067,
+        "maxAbs": 4.082892121366001,
+        "last": 3.895537092694113
+      },
+      "finalZ": 0.14839941746721924
+    },
+    {
+      "index": 5,
+      "name": "Baton",
+      "id": "arc",
+      "parts": 8,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8297986714604217,
+        "rmseTo3_8": 0.0957393597572052,
+        "maxAbs": 4.308990151736522,
+        "last": 3.8951142020619773
+      },
+      "finalZ": 0.14841961885664748
+    },
+    {
+      "index": 6,
+      "name": "Hi-Five",
+      "id": "glove",
+      "parts": 7,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.858803850002462,
+        "rmseTo3_8": 0.07940853885711795,
+        "maxAbs": 3.964294888080189,
+        "last": 3.830617810123019
+      },
+      "finalZ": 0.14571336266575807
+    },
+    {
+      "index": 6,
+      "name": "Hi-Five",
+      "id": "glove",
+      "parts": 7,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.862358502959559,
+        "rmseTo3_8": 0.08486468260163793,
+        "maxAbs": 4.0451350726129975,
+        "last": 3.8306807432454275
+      },
+      "finalZ": 0.1457094184149695
+    },
+    {
+      "index": 6,
+      "name": "Hi-Five",
+      "id": "glove",
+      "parts": 7,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8570036938551695,
+        "rmseTo3_8": 0.09962730053572914,
+        "maxAbs": 4.265647842740255,
+        "last": 3.830152927149121
+      },
+      "finalZ": 0.1457278425046115
+    },
+    {
+      "index": 7,
+      "name": "Marker",
+      "id": "marker",
+      "parts": 1,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.812581926644941,
+        "rmseTo3_8": 0.10089042965218956,
+        "maxAbs": 4.0101116357736855,
+        "last": 3.789770466702591
+      },
+      "finalZ": 0.14687677233003368
+    },
+    {
+      "index": 7,
+      "name": "Marker",
+      "id": "marker",
+      "parts": 1,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8144497689678687,
+        "rmseTo3_8": 0.10479067705286463,
+        "maxAbs": 4.042355807841078,
+        "last": 3.789782949656959
+      },
+      "finalZ": 0.14687190964489588
+    },
+    {
+      "index": 7,
+      "name": "Marker",
+      "id": "marker",
+      "parts": 1,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.810947825803058,
+        "rmseTo3_8": 0.12149705315621204,
+        "maxAbs": 4.288928714479013,
+        "last": 3.789343986569989
+      },
+      "finalZ": 0.14689169109093114
+    },
+    {
+      "index": 8,
+      "name": "Puff",
+      "id": "puff",
+      "parts": 6,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8376733820898528,
+        "rmseTo3_8": 0.0635261076142128,
+        "maxAbs": 3.9170850351324935,
+        "last": 3.8603644421743883
+      },
+      "finalZ": 0.145981102602269
+    },
+    {
+      "index": 8,
+      "name": "Puff",
+      "id": "puff",
+      "parts": 6,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8394751006154393,
+        "rmseTo3_8": 0.06705820488421797,
+        "maxAbs": 3.9868139964476446,
+        "last": 3.8595729758207296
+      },
+      "finalZ": 0.1459740351559245
+    },
+    {
+      "index": 8,
+      "name": "Puff",
+      "id": "puff",
+      "parts": 6,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.836226742976894,
+        "rmseTo3_8": 0.09244787004998366,
+        "maxAbs": 4.225557647192859,
+        "last": 3.860480159374762
+      },
+      "finalZ": 0.14599193161240692
+    },
+    {
+      "index": 9,
+      "name": "Dice",
+      "id": "dice",
+      "parts": 1,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.834693223216785,
+        "rmseTo3_8": 0.05247225284782647,
+        "maxAbs": 3.904055235485721,
+        "last": 3.8746136966255054
+      },
+      "finalZ": 0.14582536111980485
+    },
+    {
+      "index": 9,
+      "name": "Dice",
+      "id": "dice",
+      "parts": 1,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8363990042055143,
+        "rmseTo3_8": 0.056785279212385555,
+        "maxAbs": 3.9968129274215993,
+        "last": 3.8745995550498122
+      },
+      "finalZ": 0.1458208769746481
+    },
+    {
+      "index": 9,
+      "name": "Dice",
+      "id": "dice",
+      "parts": 1,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8329487775929665,
+        "rmseTo3_8": 0.08082742282360511,
+        "maxAbs": 4.211473206172359,
+        "last": 3.8743260267024953
+      },
+      "finalZ": 0.1458411962385091
+    },
+    {
+      "index": 10,
+      "name": "Hoops",
+      "id": "orb",
+      "parts": 1,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8287541241210095,
+        "rmseTo3_8": 0.05758947991660498,
+        "maxAbs": 3.9025673863233634,
+        "last": 3.8669608530169297
+      },
+      "finalZ": 0.14587557485554087
+    },
+    {
+      "index": 10,
+      "name": "Hoops",
+      "id": "orb",
+      "parts": 1,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.830219750958116,
+        "rmseTo3_8": 0.06080383242820322,
+        "maxAbs": 3.957590796674157,
+        "last": 3.866908613117419
+      },
+      "finalZ": 0.14587040338439655
+    },
+    {
+      "index": 10,
+      "name": "Hoops",
+      "id": "orb",
+      "parts": 1,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8275989686119254,
+        "rmseTo3_8": 0.0871622885362489,
+        "maxAbs": 4.196197217904171,
+        "last": 3.8646446928452862
+      },
+      "finalZ": 0.1458881615356508
+    },
+    {
+      "index": 11,
+      "name": "Axle",
+      "id": "bobbin",
+      "parts": 3,
+      "push": "none",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8077178045563684,
+        "rmseTo3_8": 0.1140890592937041,
+        "maxAbs": 4.029283314451785,
+        "last": 3.772758360803549
+      },
+      "finalZ": 0.14545841188895967
+    },
+    {
+      "index": 11,
+      "name": "Axle",
+      "id": "bobbin",
+      "parts": 3,
+      "push": "wrist",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.80969311080618,
+        "rmseTo3_8": 0.11853618026891952,
+        "maxAbs": 4.072721449694993,
+        "last": 3.7729439675346357
+      },
+      "finalZ": 0.1454541620681341
+    },
+    {
+      "index": 11,
+      "name": "Axle",
+      "id": "bobbin",
+      "parts": 3,
+      "push": "finger",
+      "steps": 3116,
+      "spinAfter1s": {
+        "mean": 3.8057960295813698,
+        "rmseTo3_8": 0.13604198327401842,
+        "maxAbs": 4.327165594584819,
+        "last": 3.7724883936405686
+      },
+      "finalZ": 0.14547319552982035
+    }
+  ]
+}

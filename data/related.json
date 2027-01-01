@@ -1522,7 +1522,8 @@
       "Task list": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/libero/sim/tasks.json",
       "Benchmark display": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/libero/assets/main.js",
       "X": "https://x.com/haohaihong1/status/2138746512645750923",
-      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848",
+      "Model source": "https://x.com/haohaihong1/status/2139092174553956555"
     },
     "scope": {
       "kind": "reference",
@@ -1560,7 +1561,8 @@
       "Simulator": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/humanoid/assets/episode.worker.js",
       "X": "https://x.com/haohaihong1/status/2138746512645750923",
       "Update": "https://x.com/haohaihong1/status/2139071159044034613",
-      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848",
+      "Model source": "https://x.com/haohaihong1/status/2139092174553956555"
     },
     "scope": {
       "kind": "reference",
@@ -1598,7 +1600,8 @@
       "Author demo": "https://card.fayo.ai/quickdraw/",
       "Evaluation": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/quickdraw/assets/main.js",
       "X": "https://x.com/haohaihong1/status/2138746512645750923",
-      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848",
+      "Model source": "https://x.com/haohaihong1/status/2139092174553956555"
     },
     "scope": {
       "kind": "reference",
@@ -1633,7 +1636,8 @@
       "Evaluation": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/animated-drawings/assets/main.js",
       "Motion credits": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/animated-drawings/licenses/NOTICE.txt",
       "X": "https://x.com/haohaihong1/status/2138746512645750923",
-      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848",
+      "Model source": "https://x.com/haohaihong1/status/2139092174553956555"
     },
     "scope": {
       "kind": "reference",
@@ -1659,16 +1663,17 @@
       "仿真手根据已知的物体外形调整手指姿态。点手可以扰动抓握，点物体可以换一个形状。"
     ],
     "detail": [
-      "The controller receives the object geometry and reads the clock and selected position and velocity values. The simulation updates every millisecond and cycles through 12 objects. A tap on the hand applies a 140-step disturbance. The demo gives no success rate.",
-      "控制器直接获得物体几何，并读取时钟、部分位置和速度值。仿真每毫秒更新一次，依次展示 12 个物体。点击手部会施加持续 140 步的扰动。演示未给出成功率。"
+      "The 853-byte program reads known geometry, time, joint angles and object spin. MuJoCo advances in 1 ms steps. Try the ring, then tap the hand to push it for 140 ms. Tap the object to switch shapes, or let the viewer cycle through all twelve.",
+      "这段 853 字节的程序读取已知几何形状、时钟、关节角和物体自旋。MuJoCo 每步推进 1 毫秒。试试圆环，再轻触手部，给它一个持续 140 毫秒的推力。点物体可以切换形状，也可以自动轮播全部 12 种。"
     ],
     "links": {
-      "Code": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/inhand/policy.js",
+      "Code": "https://github.com/oceanhao/card/blob/074867f9eaadf31614170256779e09fbca568723/inhand/policy.js",
       "Author demo": "https://card.fayo.ai/",
-      "Simulation": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/inhand/motion.js",
-      "Objects": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/inhand/show.js",
+      "Simulation": "https://github.com/oceanhao/card/blob/074867f9eaadf31614170256779e09fbca568723/inhand/motion.js",
+      "Objects": "https://github.com/oceanhao/card/blob/074867f9eaadf31614170256779e09fbca568723/inhand/show.js",
       "X": "https://x.com/haohaihong1/status/2138746512645750923",
-      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848",
+      "Model source": "https://x.com/haohaihong1/status/2139092174553956555"
     },
     "scope": {
       "kind": "reference",
@@ -1678,7 +1683,11 @@
         "公开演示展示了控制函数和物理循环。该示例尚未给出策略迭代记录或计分试验方案。"
       ]
     },
-    "size": "853 B"
+    "size": "853 B",
+    "note": [
+      "Each object gets 3.8 seconds on screen at 0.82× speed. In Chrome, all 112,176 steps matched the original across three conditions per shape. The author gives no pass criterion.",
+      "每种形状按 0.82 倍速展示 3.8 秒。每种形状分别测试三种条件，Chrome 中共 112,176 步与原版数值一致。作者未给出成功判据。"
+    ]
   },
   {
     "id": "physical-rsi",
@@ -2407,7 +2416,8 @@
       "X": "https://x.com/haohaihong1/status/2139071159044034613",
       "Python": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/rocket-chairs/policy.py",
       "Evaluation": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/rocket-chairs/app.js",
-      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848",
+      "Model source": "https://x.com/haohaihong1/status/2139092174553956555"
     },
     "scope": {
       "kind": "reference",
@@ -2448,7 +2458,8 @@
       "X": "https://x.com/haohaihong1/status/2139071159044034613",
       "Python": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/parking/policy.py",
       "Sensors": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/parking/app.js",
-      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848",
+      "Model source": "https://x.com/haohaihong1/status/2139092174553956555"
     },
     "scope": {
       "kind": "reference",
@@ -2489,7 +2500,8 @@
       "X": "https://x.com/haohaihong1/status/2139071159044034613",
       "Worker": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/xyzoo/worker.js",
       "Image credits": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/xyzoo/NOTICE.txt",
-      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848",
+      "Model source": "https://x.com/haohaihong1/status/2139092174553956555"
     },
     "scope": {
       "kind": "reference",
