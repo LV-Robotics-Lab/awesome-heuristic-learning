@@ -1889,5 +1889,111 @@
         "智能体在评测前改进代码。公开仓库提供仿真程序和评测记录，真机成绩来自论文。"
       ]
     }
+  },
+  {
+    "id": "humanoid05",
+    "name": [
+      "Humanoid-0.5 · From keyframes to motion",
+      "Humanoid-0.5 · 从关键帧到动作"
+    ],
+    "category": "control",
+    "author": "Sirui Chen",
+    "year": 2026,
+    "summary": [
+      "In a Unitree G1 simulation, a motion module between the planner and tracker completed 30 of 30 table commands. Interpolation completed 22. Feeding keyframes straight to the tracker completed one. These comparisons used a script to issue the commands.",
+      "在宇树 G1 仿真中，规划器与动作跟踪器之间加入运动模块后完成了 30 条桌面指令中的全部 30 条。使用插值完成 22 条，直接向跟踪器输入关键帧完成 1 条。三组对照都由脚本发出指令。"
+    ],
+    "detail": [
+      "The system uses MotionBricks to fill in motion between keyframes and SuperMimic to control the body. Feedback adjusts hand motion, steps and squats. Separate videos show Claude planning from camera views and robot state. The author gives individual demonstrations without a Claude success rate.",
+      "系统用 MotionBricks 在关键帧间补全动作，由 SuperMimic 控制身体，并通过反馈修正手部动作、步幅与下蹲。其他视频展示 Claude 依据相机画面和机器人状态规划。这些视频是单次演示，未报告 Claude 的成功率。"
+    ],
+    "links": {
+      "X": "https://x.com/eric_srchen/status/2138842719342727596",
+      "Project": "https://ericcsr.github.io/Humanoid-0.5/",
+      "Code": "https://github.com/Ericcsr/Humanoid-0.5/tree/d2b220cf51e7591ee48de622a8fb2cf0ebc0cd9f",
+      "Protocol": "https://github.com/Ericcsr/Humanoid-0.5/blob/d2b220cf51e7591ee48de622a8fb2cf0ebc0cd9f/README.md#L22-L38",
+      "Results": "https://github.com/Ericcsr/Humanoid-0.5/blob/d2b220cf51e7591ee48de622a8fb2cf0ebc0cd9f/report/data/system05.jsonl",
+      "Run index": "https://github.com/Ericcsr/Humanoid-0.5/blob/d2b220cf51e7591ee48de622a8fb2cf0ebc0cd9f/report/data/README.md",
+      "Motion module": "https://github.com/Ericcsr/Humanoid-0.5/blob/d2b220cf51e7591ee48de622a8fb2cf0ebc0cd9f/g1/inbetween.py",
+      "Model terms": "https://github.com/Ericcsr/Humanoid-0.5/blob/d2b220cf51e7591ee48de622a8fb2cf0ebc0cd9f/README.md#L180-L186"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/Ericcsr/Humanoid-0.5/blob/d2b220cf51e7591ee48de622a8fb2cf0ebc0cd9f/README.md#L3-L20",
+      "why": [
+        "The program coordinates pretrained motion models, with Claude optionally supplying high-level commands. The benchmark isolates that interface with scripted inputs.",
+        "程序协调预训练运动模型，Claude 可提供高层指令。对照实验以脚本输入单独评估接口。"
+      ]
+    }
+  },
+  {
+    "id": "codemodels",
+    "category": "discovery",
+    "name": [
+      "CodeModels · Local inference benchmarks",
+      "CodeModels · 本地推理基准"
+    ],
+    "author": "Harzva",
+    "year": 2026,
+    "summary": [
+      "CodeModels compares short programs with small neural networks on three tasks. Both CartPole controllers reached 500 steps on 100 seeds. Across five batches of 5,000 items, the packing program used 3.30% more bins than the volume lower bound. The neural baseline used 4.41% more.",
+      "CodeModels 用三项任务对比短程序与小型神经网络。两种倒立摆控制器在 100 个种子上均达到 500 步。五组各含 5,000 个物品的装箱测试中，程序用箱数比按总体积计算的下界高 3.30%，神经基线高 4.41%。"
+    ],
+    "detail": [
+      "The project reports local measurements on an Apple M1 Max. It times short code in batches of 64 calls and compares it with the faster median PyTorch time on CPU or GPU. Cloud response times and token costs are estimates.",
+      "项目在 Apple M1 Max 上实测，将短程序每 64 次调用合并计时，并与 PyTorch 在 CPU 和 GPU 上两个延迟中位数中较快的一项比较。云端响应时间与 token 成本为估算。"
+    ],
+    "links": {
+      "Project": "https://github.com/Harzva/CodeModels/tree/4a15a8dc20a9fd66bc0f14e688b477a9980ded72",
+      "Measurements": "https://github.com/Harzva/CodeModels/blob/4a15a8dc20a9fd66bc0f14e688b477a9980ded72/benchmarks/results/m1max_receipt.json",
+      "Packing": "https://github.com/Harzva/CodeModels/blob/4a15a8dc20a9fd66bc0f14e688b477a9980ded72/benchmarks/artifacts/bin_packing_policy.py",
+      "Balancing": "https://github.com/Harzva/CodeModels/blob/4a15a8dc20a9fd66bc0f14e688b477a9980ded72/benchmarks/artifacts/cartpole_policy.py",
+      "Formula": "https://github.com/Harzva/CodeModels/blob/4a15a8dc20a9fd66bc0f14e688b477a9980ded72/benchmarks/artifacts/feynman_formula.py",
+      "License": "https://github.com/Harzva/CodeModels/blob/4a15a8dc20a9fd66bc0f14e688b477a9980ded72/LICENSE",
+      "Runner": "https://github.com/Harzva/CodeModels/blob/4a15a8dc20a9fd66bc0f14e688b477a9980ded72/benchmarks/run_m1max.py#L431-L480"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/Harzva/CodeModels/blob/4a15a8dc20a9fd66bc0f14e688b477a9980ded72/README.md#L74-L82",
+      "why": [
+        "The registry lists Weng’s work. Its three local benchmarks study the cost and quality of different programs, including a closed-form controller.",
+        "目录收录了翁家翌的工作。三项本地基准比较不同程序的成本和表现，其中包括解析求解的控制器。"
+      ]
+    }
+  },
+  {
+    "id": "hl-ecg",
+    "category": "recognition",
+    "name": [
+      "HL_ECG · PTB-XL development results",
+      "HL_ECG · PTB-XL 开发集结果"
+    ],
+    "author": "ryanguo13",
+    "year": 2027,
+    "size": "41,676 B",
+    "summary": [
+      "Five families of programs compete on a public ECG classification benchmark. The selected F3 candidate scored 0.91901 macro AUROC on development fold 9. Test fold 10 was sealed at this release.",
+      "作者在公开心电图分类基准上比较五类程序。选出的 F3 在第 9 折开发集上的宏平均 AUROC 为 0.91901。此版本仍封存第 10 折测试集。"
+    ],
+    "detail": [
+      "The report averages five class scores over 2,146 development examples. The baseline scored 0.89554 on the same split. The declared size includes 18,346 bytes of inference code, 23,162 bytes of fitted weights and 168 bytes of thresholds. These are research benchmark results. Clinical performance remains untested.",
+      "作者对 2,146 条开发样本的五类分数取宏平均。同一划分的基线为 0.89554。作者报告的大小包含 18,346 字节推理代码、23,162 字节拟合权重和 168 字节阈值。这些研究数据无法说明临床表现。"
+    ],
+    "links": {
+      "Project": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/README.md#L7-L25",
+      "Protocol": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/README.md#L27-L34",
+      "Development metrics": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/arena/F3/metrics.json#L2-L34",
+      "Baseline metrics": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/arena/seed_v0/metrics.json#L2-L34",
+      "Byte count": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/arena/F3/metrics.json#L184-L189",
+      "Test split": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/harness/README.md#L42-L53"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/README.md#L1-L9",
+      "why": [
+        "The project cites Weng’s work and reports a comparison on development data. The held-out score remains unknown.",
+        "项目直接引用翁家翌的文章，报告开发集上的比较。独立测试分数尚未公布。"
+      ]
+    }
   }
 ]

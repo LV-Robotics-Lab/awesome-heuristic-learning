@@ -17,6 +17,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='baxter'?await import('../baxter/engine.js'):
       id==='g1nav'?await import('../g1nav/engine.js'):
       id==='boneseed'?await import('../boneseed/engine.js'):
+      id==='bimanual-hl'?await import('../bimanual-hl/engine.js?v=bi1'):
       id==='libero-67kb'?await import('../libero67/engine.js?v=l671'):
       id==='novak-jepa'?await import('../novakfoam/engine.js?v=foam1'):
       id==='novak101'?await import('../novak101/engine.js?v=novak1'):
@@ -32,7 +33,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='wake-score'?await import('../wake-score/engine.js'):
       id==='lambda-star'?await import('../lambda-star/engine.js'):
       id==='nlp-rules'?await import('../nlp-rules/engine.js'):await import('../table-grid/engine.js');
-    driver=id==='libero-67kb'||id==='promptpo'||id==='novak101'?await module.init(ctrl.signal,payload):await module.init(ctrl.signal);
+    driver=id==='bimanual-hl'||id==='libero-67kb'||id==='promptpo'||id==='novak101'?await module.init(ctrl.signal,payload):await module.init(ctrl.signal);
     postMessage({type:'ready',info:driver.info});
     return;
   }

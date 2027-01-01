@@ -35,6 +35,7 @@ const programs={
   'one-miss':{label:['Panda · Throw','Panda · 投球'],dir:'throw',physics:'mj42',custom:true,finish:true},
   'make-it-miss':{label:['Misakago · Five','Misakago · 五项'],dir:'missfive',physics:'mj42',runtime:'python',custom:true,finish:true},
   so101:{label:['SO-101 · Two tasks','SO-101 · 两项任务'],dir:'so101',custom:true},
+  'bimanual-hl':{label:['Metal + PiPER · Lid','Metal + PiPER · 开盖'],dir:'bimanual-hl',custom:true},
   'libero-67kb':{label:['LIBERO · Moving targets','LIBERO · 移动目标'],dir:'libero67',custom:true},
   'novak-jepa':{label:['SO-101 · Foam letters','SO-101 · 泡棉排字'],dir:'novakfoam',custom:true},
   novak101:{label:['SO-101 · Printed part','SO-101 · 打印件'],dir:'novak101',custom:true},
@@ -53,4 +54,4 @@ const programs={
 };
 export const tables=Object.freeze(Object.assign(Object.create(null),programs));
 export const visibleTables=Object.keys(programs).filter(id=>!tables[id].alias);
-export const tableParams=['paint','task','rule','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue','servo','golfPy','arm','sight','roster'];
+export const tableParams=['paint','task','rule','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue','servo','golfPy','arm','ledger','rect','jpeg','sight','roster'];

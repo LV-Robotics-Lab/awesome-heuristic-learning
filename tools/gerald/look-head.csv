@@ -1,0 +1,5 @@
+frame,median_source,median_r,median_g,median_b,J,E,P,A,branch_line,condition
+native,native,145.0,61.0,57.0,0,847,132,0,175,observed
+native,chrome,144.0,62.0,57.0,54,750,135,0,189,median substitution
+chrome,native,145.0,61.0,57.0,0,848,133,0,175,median substitution
+chrome,chrome,144.0,62.0,57.0,56,766,136,0,189,observed

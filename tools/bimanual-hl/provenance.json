@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "task": "lid_open",
+  "trial_dir": "data/provenance_samples/trial_14",
+  "policy_sha256": "db705f7003c25dcf4f0c8fe6e4b2b8d6f153133d6c4c8995b5462b14762aee6f",
+  "calibration_sha256": "c36ea97a5e58ba459d1c8d755c0b45e8eeba1d9abe39a23dadbb66ea41e243c9",
+  "steps_replayed": 65,
+  "exact_matches": 65,
+  "rust_log_entries": 1253,
+  "final_rolling_cmd_hash": "f455295d407b5bbce41e02345ab315d51991b23ed32b54ed270c8025e2309ab9",
+  "errors": []
+}

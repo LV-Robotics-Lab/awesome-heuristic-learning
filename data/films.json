@@ -3580,5 +3580,197 @@
         "骑手固定 · 电动车 12.00 秒"
       ]
     }
+  ],
+  "microduck-kaiwen": [
+    {
+      "kind": "x",
+      "source": "https://x.com/Kaiwen66lc/status/2138860326074659049",
+      "label": [
+        "Microduck · First hardware and simulation trial",
+        "Microduck · 初次实机与仿真对照"
+      ]
+    }
+  ],
+  "marin-water": [
+    {
+      "kind": "x",
+      "source": "https://x.com/CongWangAI/status/2138855608119939244",
+      "label": [
+        "MARIN footage alongside the Warp simulation",
+        "MARIN 实验与 Warp 仿真同屏"
+      ]
+    }
+  ],
+  "pen30019": [
+    {
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/woosukji/hl-pen-spin-reproduction/2095b8177ff00eb85df38405d7b30a46fb469317/media/PenSpin-v3.mp4",
+      "source": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/media/PenSpin-v3.mp4",
+      "label": [
+        "One drop followed by four selected trials · 20.8 s",
+        "一次落笔和四段精选片段 · 20.8 秒"
+      ]
+    }
+  ],
+  "humanoid05": [
+    {
+      "kind": "x",
+      "source": "https://x.com/eric_srchen/status/2138842719342727596",
+      "label": [
+        "System 0.5 · Unitree G1 in simulation",
+        "System 0.5 · 宇树 G1 仿真"
+      ]
+    }
+  ],
+  "bed-rise": [
+    {
+      "kind": "x",
+      "source": "https://x.com/cminosniu/status/2138858820558520646",
+      "label": [
+        "Rolling over and sitting up in MuJoCo",
+        "MuJoCo 中翻身坐起"
+      ]
+    }
+  ],
+  "g1trail": [
+    {
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/requiemk0612/hlrobot/e3145d9c40cba6f816ebc8ba5dbe560c63146397/media/G1-trail.mp4",
+      "source": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/README.md#L5-L11",
+      "label": [
+        "Mountain course · 36-second edit",
+        "山路骑行 · 36 秒剪辑"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/requiemk0612/hlrobot/e3145d9c40cba6f816ebc8ba5dbe560c63146397/media/summit/recovery.mp4",
+      "source": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/README.md#L24-L30",
+      "label": [
+        "Trial 2 · Both feet reconnect for 2.663 s",
+        "第 2 号开局 · 双脚重新接踏 2.663 秒"
+      ]
+    }
+  ],
+  "heuristic-mimic": [
+    {
+      "kind": "gif",
+      "source": "https://github.com/han-xudong/HeuristicMimic/blob/062851a88e3189199e65f1fd6dbe064c50524400/README.md#L3-L9",
+      "url": "https://raw.githubusercontent.com/han-xudong/HeuristicMimic/062851a88e3189199e65f1fd6dbe064c50524400/assets/teaser.gif",
+      "label": [
+        "G1 in MuJoCo alongside the reference in blue",
+        "MuJoCo 中的 G1 与蓝色参考动作"
+      ]
+    }
+  ],
+  "novak-pa": [
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/04_pa_v9_10trials_tricam_horizontal.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L56",
+      "label": [
+        "All ten physical trials · edited highlights",
+        "十次真机试验 · 三机位剪辑"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v1_zeroshot_01_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L58",
+      "label": [
+        "First attempt · v1 failure",
+        "首次真机尝试 · 第 1 版失败"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_01_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L62",
+      "label": [
+        "Trial 01 · pass · 314.54 s",
+        "第 1 次 · 通过 · 314.54 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_02_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L63",
+      "label": [
+        "Trial 02 · pass · 56.09 s",
+        "第 2 次 · 通过 · 56.09 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_03_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L64",
+      "label": [
+        "Trial 03 · pass · 53.91 s",
+        "第 3 次 · 通过 · 53.91 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_04_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L65",
+      "label": [
+        "Trial 04 · pass · 53.35 s",
+        "第 4 次 · 通过 · 53.35 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_05_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L66",
+      "label": [
+        "Trial 05 · gripper stall · 159.74 s",
+        "第 5 次 · 夹爪卡住 · 159.74 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_06_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L67",
+      "label": [
+        "Trial 06 · pass · 496.57 s",
+        "第 6 次 · 通过 · 496.57 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_07_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L68",
+      "label": [
+        "Trial 07 · pass · 54.10 s",
+        "第 7 次 · 通过 · 54.10 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_08_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L69",
+      "label": [
+        "Trial 08 · pass · 54.72 s",
+        "第 8 次 · 通过 · 54.72 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_09_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L70",
+      "label": [
+        "Trial 09 · pass · 73.76 s",
+        "第 9 次 · 通过 · 73.76 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://github.com/AidenNovak/open-heuristic-lab/releases/download/v0.3.0/pa_v9_trial_10_tri.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L71",
+      "label": [
+        "Trial 10 · pass · 57.07 s",
+        "第 10 次 · 通过 · 57.07 秒"
+      ]
+    }
   ]
 }

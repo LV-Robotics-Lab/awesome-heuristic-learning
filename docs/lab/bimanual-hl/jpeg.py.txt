@@ -1,0 +1,22 @@
+"""Use a libjpeg-turbo decoder on the frozen JPEG frames of Trial 14 only."""
+from pathlib import Path
+import numpy as np
+from PIL import Image
+import solver
+import hl.scripts.verify_provenance as verify
+
+
+class Decoded:
+    @staticmethod
+    def open(path):
+        with Image.open(path) as im:
+            if im.format!='JPEG' or im.mode!='RGB':
+                raise ValueError('Expected a pinned RGB JPEG')
+            w,h=im.size
+        buf=np.empty((h,w,3),dtype=np.uint8)
+        src=np.frombuffer(Path(path).read_bytes(),np.uint8)
+        solver.decode(src,w,h,buf)
+        return Image.fromarray(buf)
+
+
+verify.Image=Decoded

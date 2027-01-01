@@ -1,0 +1,225 @@
+{
+  "browser": "159.0.8154.113",
+  "mode": "local",
+  "checks": [
+    {
+      "operation": "reset",
+      "revision": "r13",
+      "cycle": "0",
+      "steps": "20",
+      "verdict": "",
+      "key": "hl/arena.py#L1405",
+      "angle": "-0.0013144365264517277"
+    },
+    {
+      "operation": "policy",
+      "revision": "r13",
+      "cycle": "1",
+      "steps": "20",
+      "verdict": "",
+      "key": "hl/arena.py#L1407",
+      "angle": "-0.0013144365264517277"
+    },
+    {
+      "operation": "audit",
+      "revision": "r13",
+      "cycle": "2",
+      "steps": "80",
+      "verdict": "",
+      "key": "hl/arena.py#L793",
+      "angle": "-0.0013210385663788588"
+    },
+    {
+      "operation": "audit",
+      "revision": "r13",
+      "cycle": "2",
+      "steps": "81",
+      "verdict": "",
+      "key": "hl/arena.py#L793",
+      "angle": "-0.0013210385668467857"
+    },
+    {
+      "operation": "reset",
+      "revision": "v1",
+      "cycle": "0",
+      "steps": "20",
+      "verdict": "",
+      "key": "hl/arena.py#L1405",
+      "angle": "-0.0013144365264517277"
+    },
+    {
+      "operation": "error",
+      "revision": "v1",
+      "cycle": "6",
+      "steps": "4078",
+      "verdict": "key-error",
+      "key": "releases/release_sim_v1/primitives.py#L77",
+      "angle": "-0.0013210385684715555"
+    },
+    {
+      "operation": "policy",
+      "revision": "r13",
+      "cycle": "35",
+      "steps": "17432",
+      "verdict": "",
+      "key": "hl/arena.py#L1407",
+      "angle": "0.6634774634765622"
+    },
+    {
+      "operation": "policy",
+      "revision": "r13",
+      "cycle": "55",
+      "steps": "25121",
+      "verdict": "",
+      "key": "hl/arena.py#L1407",
+      "angle": "13.206951683640865"
+    },
+    {
+      "operation": "open",
+      "revision": "r13",
+      "cycle": "78",
+      "steps": "31993",
+      "verdict": "",
+      "key": "hl/referee.py#L269",
+      "angle": "180.00132086444248"
+    },
+    {
+      "operation": "verdict",
+      "revision": "r13",
+      "cycle": "78",
+      "steps": "31993",
+      "verdict": "pass",
+      "key": "hl/arena.py#L1409",
+      "angle": "180.00132086444248"
+    },
+    {
+      "operation": "verdict",
+      "revision": "r13",
+      "cycle": "78",
+      "steps": "31993",
+      "verdict": "pass",
+      "key": "hl/arena.py#L1409",
+      "angle": "180.00132086444248"
+    },
+    {
+      "operation": "reset",
+      "revision": "r12",
+      "cycle": "0",
+      "steps": "20",
+      "verdict": "",
+      "key": "hl/arena.py#L1405",
+      "angle": "-0.0013144365264517277"
+    },
+    {
+      "operation": "verdict",
+      "revision": "r12",
+      "cycle": "64",
+      "steps": "29148",
+      "verdict": "fail",
+      "key": "hl/arena.py#L1409",
+      "angle": "-0.0013210385684715718"
+    },
+    {
+      "operation": "restore",
+      "revision": "r12",
+      "cycle": "1",
+      "steps": "",
+      "verdict": "",
+      "key": "hl/scripts/verify_provenance.py#L547",
+      "angle": ""
+    },
+    {
+      "operation": "verified",
+      "revision": "r12",
+      "cycle": "65",
+      "steps": "",
+      "verdict": "pass",
+      "key": "hl/scripts/verify_provenance.py#L610",
+      "angle": ""
+    },
+    {
+      "operation": "restore",
+      "revision": "r12",
+      "cycle": "1",
+      "steps": "",
+      "verdict": "",
+      "key": "hl/scripts/verify_provenance.py#L547",
+      "angle": ""
+    },
+    {
+      "operation": "verified",
+      "revision": "r12",
+      "cycle": "65",
+      "steps": "",
+      "verdict": "fail",
+      "key": "hl/scripts/verify_provenance.py#L610",
+      "angle": ""
+    },
+    {
+      "operation": "restore",
+      "revision": "r12",
+      "cycle": "1",
+      "steps": "",
+      "verdict": "",
+      "key": "hl/scripts/verify_provenance.py#L547",
+      "angle": ""
+    },
+    {
+      "operation": "verified",
+      "revision": "r12",
+      "cycle": "65",
+      "steps": "",
+      "verdict": "fail",
+      "key": "hl/scripts/verify_provenance.py#L610",
+      "angle": ""
+    },
+    {
+      "operation": "restore",
+      "revision": "r12",
+      "cycle": "1",
+      "steps": "",
+      "verdict": "",
+      "key": "hl/scripts/verify_provenance.py#L547",
+      "angle": ""
+    },
+    {
+      "operation": "verified",
+      "revision": "r12",
+      "cycle": "65",
+      "steps": "",
+      "verdict": "fail",
+      "key": "hl/scripts/verify_provenance.py#L610",
+      "angle": ""
+    }
+  ],
+  "sizes": [
+    {
+      "name": "desktop",
+      "width": 1263.796875,
+      "viewport": 1420,
+      "overflow": [],
+      "overlap": []
+    },
+    {
+      "name": "phone",
+      "width": 354.890625,
+      "viewport": 390,
+      "overflow": [],
+      "overlap": []
+    },
+    {
+      "name": "narrow",
+      "width": 314.859375,
+      "viewport": 346,
+      "overflow": [],
+      "overlap": []
+    },
+    {
+      "name": "trial-phone",
+      "width": 354.890625,
+      "viewport": 390,
+      "overflow": [],
+      "overlap": []
+    }
+  ]
+}

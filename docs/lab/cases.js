@@ -6,6 +6,7 @@ window.labCases = {
   'g1-dishes':['G1 dishwashing','G1 洗碗','Zhiyang Dou · G1','1,800 Hz','g1-dishes'],
   'g1-snowboard':['G1 snowboard','G1 单板','kk-wjl · G1','29 motors','g1-snowboard'],
   so101:['Tabletop','桌面操作','SO-101 · XuyangZz','RGB · 50 Hz','so101'],
+  'bimanual-hl':['Tabletop','桌面操作','Metal + PiPER','H1.5','bimanual-hl'],
   'libero-67kb':['Tabletop','桌面操作','LIBERO · Panda','67,430 B','libero-67kb'],
   'novak-jepa':['Tabletop','桌面操作','SO-101 · JEPA','35,784 B','novak-jepa'],
   novak101:['Tabletop','桌面操作','SO-101 · AidenNovak','RGB · 50 Hz','novak101'],

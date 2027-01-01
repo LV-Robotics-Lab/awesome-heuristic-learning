@@ -1,0 +1,1086 @@
+{
+  "summary": {
+    "cases": 38,
+    "substeps": 760,
+    "peak_abs": {
+      "qpos": 2.168404344971009e-19,
+      "qvel": 8.326672684688674e-17,
+      "ctrl": 1.3877787807814457e-17,
+      "xpos": 3.469446951953614e-18,
+      "site_xpos": 6.938893903907228e-18,
+      "ncon": 0.0,
+      "time": 0.0
+    },
+    "same_browser_input": 38,
+    "same_native_rgb": 0,
+    "camera_mae": 0.09972453513340644,
+    "peak_mae": 0.14595160590277778,
+    "within_2": 0.9981090380573833
+  },
+  "cases": [
+    {
+      "index": 0,
+      "label": "run00_unrestrained_lid_pull",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 1.734723475976807e-18,
+        "site_xpos": 6.938893903907228e-18,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "6110d7f77ee6e4234793e9b78c7a351f6c85728570adf69babe304c183edc6bc",
+        "browser_rgb": "0ccaee10680ac15db296a937567af9db677e0e39bce2358b7086fc8704b18120",
+        "mean_abs": 0.10252459490740741,
+        "rmse": 0.6152815008038852,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9158141637731482,
+        "within2": 0.9986650028935186,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 1,
+      "label": "run01_high_pin_slip_tilt",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "d7222f5d71b26352f299f923b9bec039d35b91f7f09da4c6e402922bf56b4746",
+        "browser_rgb": "3b027640fbb0d8acf11a0a884c62c2e524a5c62c821b57bc98211a96a2ec2d7c",
+        "mean_abs": 0.10315104166666667,
+        "rmse": 0.6265195647753519,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9156467013888889,
+        "within2": 0.9987174479166666,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 2,
+      "label": "run02_paired_slip_and_clean_open",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "2d4450ab5fa62baca245092ce22ac772a35d9f9dcfd0c1de35071029eeea8233",
+        "browser_rgb": "3e42b34e3c8806105ca151e2b68d621f0cf6c6b22c818fa9692969a1d9c9b659",
+        "mean_abs": 0.09918981481481481,
+        "rmse": 0.5715881060369985,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9159537760416666,
+        "within2": 0.9989445891203703,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 3,
+      "label": "run03_far_pad_lid_stall",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "65eef94356dcd38917c5606d22440c93b5b52be3a5f8ac9daed097d6a8a95de1",
+        "browser_rgb": "fb1ed8ac5e6025f666894fe5b9f16a94a740d8e24232ce8947db0cc6fb2f0c6a",
+        "mean_abs": 0.10328052662037036,
+        "rmse": 0.6281028303624011,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9157729311342593,
+        "within2": 0.9986852575231482,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 4,
+      "label": "run04_motion_timeout_settlement",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "ec80c24410292bbe65b27625842dd044223e54ae74e662c3015dd2e8ba0c6e3d",
+        "browser_rgb": "834345d1565b1fb6c26c878885728019e86f2a2a1e39caa254eaa1bdcd8aaaf2",
+        "mean_abs": 0.10800419560185186,
+        "rmse": 0.689695043821704,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9156564670138889,
+        "within2": 0.9983734809027778,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 5,
+      "label": "run05_corner_pin_81mm_trap",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 1.734723475976807e-18,
+        "site_xpos": 6.938893903907228e-18,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "d3670870b40d68f43ae73c26755bf7c7011f715043f4a923b59dc22a05a3a7dc",
+        "browser_rgb": "e4b4c3c55b0e3822369744bca9dcfd2a46d4e6e38759963c1f610691fa1db840",
+        "mean_abs": 0.10431785300925926,
+        "rmse": 0.6370578759175013,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9156749131944445,
+        "within2": 0.9985792824074075,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 6,
+      "label": "run06_elastic_width_relaxation",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 1.734723475976807e-18,
+        "site_xpos": 6.938893903907228e-18,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "7ee3e289e568871250e56489c8b4a7dc3c3cd859b2f0ffa81108232bdc84827b",
+        "browser_rgb": "77f127ecac8de677f218015aa24e96a4c1f3c6bb1ee264f360e12014e34bcbd7",
+        "mean_abs": 0.10873083043981481,
+        "rmse": 0.6963194305929544,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9153826678240741,
+        "within2": 0.9983648003472222,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 7,
+      "label": "run10_inward_undercut_jam",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "23aaa8be6c59c7d5e513b7099947a51a1fbb123497231ba83c92f40a0d0c24fc",
+        "browser_rgb": "fd065e689b62860eca1d4631f8265d115d9622fda6793a9469c4e015f773aebb",
+        "mean_abs": 0.10813548900462963,
+        "rmse": 0.6824967885048576,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9152455873842592,
+        "within2": 0.9983213975694445,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 8,
+      "label": "run11_grip_collapse_and_55ms_can_gap",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "b52110c662d85b3364122148275a85b3a6acd4a4a1048765f7292ab1808543a4",
+        "browser_rgb": "713e54827ab6bcf1112b87b8443ddd602ee2a8bcf8853292c74d2ba560c7c3d6",
+        "mean_abs": 0.09815321180555556,
+        "rmse": 0.5530206927177989,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9159682436342592,
+        "within2": 0.9990075231481481,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 9,
+      "label": "run12_225958Z_can_stale_transport",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 1.734723475976807e-18,
+        "site_xpos": 6.938893903907228e-18,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "0a902fc00030433303de2cc2e5d497b82120dd5db49a29ce732a09553db5b1fe",
+        "browser_rgb": "1e31787624c9cdf8810f752d684affdd4fdaa10c9349f2cc2502f95d6a0abf82",
+        "mean_abs": 0.10454282407407407,
+        "rmse": 0.6480963934363354,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9156260850694444,
+        "within2": 0.9986476417824074,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 10,
+      "label": "run14_shallow_bevel_peeloff",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "09bc62e589b6f814f9722803d73120c4f0fac2f861a7f90f3e5877e256c9307d",
+        "browser_rgb": "07ef303c7131dcbc4eb2bf4d4258631cfb5e9038eae530eb56918bda10963fca",
+        "mean_abs": 0.10700954861111112,
+        "rmse": 0.6700138412403909,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9153757957175926,
+        "within2": 0.9984331597222222,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 11,
+      "label": "run15_wall_crush_latch_binding",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 1.734723475976807e-18,
+        "site_xpos": 6.938893903907228e-18,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "c93db377707829a0f783bcedb6fe3d41211df5b36ab84014ffdd1aa40e73147d",
+        "browser_rgb": "c801fded348c38e139b6eb0fa72170ea0706b7167d62570384fedfdbaaf31a4c",
+        "mean_abs": 0.10682074652777777,
+        "rmse": 0.6679165800235612,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9153949652777778,
+        "within2": 0.998439308449074,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 12,
+      "label": "h2_trial01_8mm_x_offset_and_keepin",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "0b824e71629f157ee04d043932126ef2350220a059a1ccb41b36334414fa8549",
+        "browser_rgb": "7f1149249387fca2b03609249aedcada66acd7491dcd017c6547ed33cce50ba4",
+        "mean_abs": 0.1058763744212963,
+        "rmse": 0.6440350748694026,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9149482783564815,
+        "within2": 0.9985749421296296,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 13,
+      "label": "h2_wide_pose_lighting_layout_bias",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 8.326672684688674e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "674f4c0a0b6571170d7dfec399c1e95cbaa35ef5a95d49e5d7cf082f1c292b3b",
+        "browser_rgb": "485062f72443cb95325e9404f9be73b4ee4e28c8ecda60d451a3186c1b047156",
+        "mean_abs": 0.06895543981481482,
+        "rmse": 0.48112071375456666,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 45,
+        "same": 0.9475090422453704,
+        "within2": 0.9976841001157407,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 14,
+      "label": "sim_seed_7003",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "7a18ea42d5cddf195d2e801c95721bc04f0a107ced92012e45f032ef56b25c50",
+        "browser_rgb": "2a1aa237fdd9f7dac63570bd1ea70394e36745cf7d29781ddf58f9ff7b58ec12",
+        "mean_abs": 0.11052625868055556,
+        "rmse": 0.7185041346790747,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9153313078703704,
+        "within2": 0.9982501446759259,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 15,
+      "label": "sim_seed_7006",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "5414f377279f786447ed7c910be3a36a1a618459437285d6863bbb39f34e1692",
+        "browser_rgb": "468808d9d2198e2deffc5a79a15e0e5f1f0dedc75a5693dda44337bacf4bf88b",
+        "mean_abs": 0.10656539351851851,
+        "rmse": 0.6610144508001823,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9153338396990741,
+        "within2": 0.9984309895833333,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 16,
+      "label": "sim_seed_7015",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "ed2f309252646f82058061ff2bc523ff07ac4ce1e9e6984fb8742e7c781758e4",
+        "browser_rgb": "855dbf3708249224c8d462c4d924274305dbe930ffd32af88d5dedba429bf745",
+        "mean_abs": 0.11030924479166666,
+        "rmse": 0.7072952462681469,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9151056134259259,
+        "within2": 0.9981362123842593,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 17,
+      "label": "sim_seed_7022",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "31eec90136639933f193b321931ca45a376b4716ac53d6d67c7dbac02739d64b",
+        "browser_rgb": "efc8bc67b88607872c345b5c74cf8f87634b599a7318ef60d6a430aabbe64917",
+        "mean_abs": 0.10102973090277778,
+        "rmse": 0.5986001344379017,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9159056712962963,
+        "within2": 0.9988523582175926,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 18,
+      "label": "sim_seed_8004",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "69bf14cb8101a72b78f6ed1ca6b25a0208ab5a7a4caf801f18cb6d530dc1a5ff",
+        "browser_rgb": "ae472527e84b570dedd976356c0991f2534bd3cc7582e13bafedc7234b38b5fe",
+        "mean_abs": 0.10260959201388889,
+        "rmse": 0.6129023031589884,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9156174045138888,
+        "within2": 0.9986780237268519,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 19,
+      "label": "sim_seed_8006",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 1.734723475976807e-18,
+        "site_xpos": 6.938893903907228e-18,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "235a4e5a9773120a09a9f0c3b0fd0e65d7dc84062a6f73403af0a27d010db077",
+        "browser_rgb": "1f3e137c8c25f8cb566233dc928f6c44d3a3f403deec42934f3f663eabdb8e30",
+        "mean_abs": 0.09973813657407407,
+        "rmse": 0.576767362354856,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9161519820601852,
+        "within2": 0.9988595920138889,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 20,
+      "label": "sim_seed_8008",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "92fb2d992ca6d9f2c9af17acbcf92b89658804c4ebdad6cb28bd2f9ebe51a8d2",
+        "browser_rgb": "53e6715a8b871e8d67aa0f64ddddbaf7effc70df68d902f6f1a0824bede687cf",
+        "mean_abs": 0.10464735243055556,
+        "rmse": 0.6448051291001715,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9156901041666666,
+        "within2": 0.9985691550925926,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 21,
+      "label": "sim_seed_8018",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "5f5be96f61c9fdd98dba20fd1dec514cb72c80517a9e90be943d9342ecb0dbed",
+        "browser_rgb": "628ad4c541235024c4a23f993dbbeeed871164dd8ff01e008461ecea8f0b3265",
+        "mean_abs": 0.10475405092592592,
+        "rmse": 0.6337940347401687,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 77,
+        "same": 0.9154296875,
+        "within2": 0.9984939236111111,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 22,
+      "label": "dev_10000",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "ddf0a7cec076afd531080d65587738ef057ead153eb6dd1127ae360223e22284",
+        "browser_rgb": "c5fe8f17fe3dd1464770ff3e4ea63eacf07d4d05e68f6bde1943bfe44d7373f9",
+        "mean_abs": 0.06748046875,
+        "rmse": 0.6145798022497431,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 2.0,
+        "max": 80,
+        "same": 0.9618326822916666,
+        "within2": 0.9979969618055555,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 23,
+      "label": "dev_10001",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 8.326672684688674e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "fad8e4e941ff9fc68dc3dd382fe52a639810f7292b059bf43fd7d5e7f38c0c04",
+        "browser_rgb": "7359b35847bdd4c92188f9e65209435962eb62301e5f3d6c1d8175d394107f97",
+        "mean_abs": 0.05404875578703704,
+        "rmse": 0.46666744171562624,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 1.0,
+        "max": 59,
+        "same": 0.961183449074074,
+        "within2": 0.9986881510416666,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 24,
+      "label": "dev_10002",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "fd163c6dfbdc078a1d428be0c821f8767b8e53db41f27e5435fd2f3fc6838fd1",
+        "browser_rgb": "ea5742defdf19afe195fdd7dce284836ccdd5e673b983248e1e7d4d8f9cd8eaf",
+        "mean_abs": 0.07406611689814815,
+        "rmse": 0.5424253500866886,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 73,
+        "same": 0.9396911168981481,
+        "within2": 0.9988151041666666,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 25,
+      "label": "dev_10003",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "ca311d5944574418eb9f478af6d16eceebd6c5c354df7e0c901eb1182dc78964",
+        "browser_rgb": "2d8ac12f9291e89f0d77aff181c660332a206aa6484a95c3e0fc92a649acf0a9",
+        "mean_abs": 0.074208984375,
+        "rmse": 0.5954006660434635,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 107,
+        "same": 0.9419455295138889,
+        "within2": 0.9989594184027778,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 26,
+      "label": "dev_10004",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "ded0dcbe73fcb23b4e3401cb406e9339c7f6ff736cc4d5c4ea3cf8834702bc05",
+        "browser_rgb": "d941432bd9d453a6d39dd5f795799d37cc3bb16458da4603685cb7adb3fed679",
+        "mean_abs": 0.13040943287037038,
+        "rmse": 0.6750889430427064,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 2.0,
+        "max": 87,
+        "same": 0.8951001880787037,
+        "within2": 0.9988700810185185,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 27,
+      "label": "dev_10005",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 8.673617379884035e-19,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "720b27297c333293df288907b5030d3b6e37db9418c9964cd99695513b2d338b",
+        "browser_rgb": "16a6722a3b177f6a717e05364cdc5c8c8b955b318a228a0277cf828f9eb73d9d",
+        "mean_abs": 0.13324037905092592,
+        "rmse": 0.7267193553305409,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 3.0,
+        "max": 61,
+        "same": 0.9209631799768518,
+        "within2": 0.9892845775462963,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 28,
+      "label": "dev_10006",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "1f89a7810fe90ea0d397aa6c3216a6214fcef2287df8585cded2e28202700aca",
+        "browser_rgb": "6db4764752857fae65b7f69599b052e7ae5af0a8231449d16816bd06ac6b747b",
+        "mean_abs": 0.08430700231481482,
+        "rmse": 0.9054865877792714,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 72,
+        "same": 0.9464073350694444,
+        "within2": 0.9983546730324074,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 29,
+      "label": "dev_10007",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "6496c53804a7d381f3eaf415467bb5370d5a25754b0887ce7336aecd1b9d7eae",
+        "browser_rgb": "5591b5728a0c8434a08fe173d32a620746c8c2fa91efc09626452deadaf6463a",
+        "mean_abs": 0.09063331886574075,
+        "rmse": 0.6909093180467961,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 2.0,
+        "max": 83,
+        "same": 0.9390661168981481,
+        "within2": 0.9976866319444444,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 30,
+      "label": "dev_10008",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 3.469446951953614e-18,
+        "site_xpos": 6.938893903907228e-18,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "30575654f6275fe966f3b0425ec59ccce5055fb1e22ee39d69a71eca5417df78",
+        "browser_rgb": "5a1f10fdd5bbea092554abd5047ea8d0044bc19c6d31d11cf387a4492b5a1303",
+        "mean_abs": 0.14595160590277778,
+        "rmse": 0.8400073457157868,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 2.0,
+        "max": 61,
+        "same": 0.8947200520833334,
+        "within2": 0.9969223813657407,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 31,
+      "label": "dev_10009",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 8.673617379884035e-19,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "ed892a4ea4c7b07f5153cd04370f65cfc91a4293cfa29281fd72817fc9408a94",
+        "browser_rgb": "5842145399b516d520d3cf36aa0867263727846be2c933d746acf14b1e735b1a",
+        "mean_abs": 0.08731662326388889,
+        "rmse": 0.6211265969360001,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 69,
+        "same": 0.9294625289351852,
+        "within2": 0.9987427662037037,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 32,
+      "label": "dev_10010",
+      "peak_abs": {
+        "qpos": 1.0842021724855044e-19,
+        "qvel": 4.163336342344337e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 3.469446951953614e-18,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "f67dc8fdfe534b777c7696472b70a74ca062013c41e7718bdf940de416cde32a",
+        "browser_rgb": "88a2a3eb4bb708e4f1b5d1080134be93b439e5879090fb50a162ba3c275f9605",
+        "mean_abs": 0.1331177662037037,
+        "rmse": 1.1079517800837457,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 120,
+        "same": 0.9136820023148148,
+        "within2": 0.9975159143518518,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 33,
+      "label": "dev_10011",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 8.326672684688674e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "3f38ebe4debb7aaa9892daee43620f507788c993abb53c5d1664275d8577452b",
+        "browser_rgb": "e6dba5af5617629e7f5f43bcf4a4ddb7d61d8c160c6e95460f003597ecf38fd0",
+        "mean_abs": 0.07902741608796296,
+        "rmse": 0.5720564881012221,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 2.0,
+        "max": 117,
+        "same": 0.9425907841435185,
+        "within2": 0.99857421875,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 34,
+      "label": "dev_10012",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "f4a1ff308d9cdac1a026eac2bd672ff34b2389700b607e1153ee6104ece80a33",
+        "browser_rgb": "b7d0803261fffd2303f160e4b8f4c8dd9d955a8b28bdbeac4a462b5814c08246",
+        "mean_abs": 0.06355613425925925,
+        "rmse": 0.5623083521257446,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 1.0,
+        "max": 89,
+        "same": 0.9531340422453703,
+        "within2": 0.998720703125,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 35,
+      "label": "dev_10013",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "e5cda768bcb025b0a9fd9451175f9e68dc923b33838e92195da7b882a97a6eaa",
+        "browser_rgb": "5fe3fd0eadeb310514eb78dedc4f4d1b1b725f6e79e8ecfc2a3ae9d667290524",
+        "mean_abs": 0.07395146122685185,
+        "rmse": 0.7756206911868857,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 1.0,
+        "max": 67,
+        "same": 0.9530031105324074,
+        "within2": 0.9979000289351851,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 36,
+      "label": "dev_10014",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 5.551115123125783e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "07636ab3dde4de7d6eb843bf054fff5ce475bbd6b0515cea2ff62924b469cd3f",
+        "browser_rgb": "27e195d19429040a68cc275874099c505fae840e0399ce330a116275add8e7ac",
+        "mean_abs": 0.09736400462962963,
+        "rmse": 0.8648204995996439,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 2.0,
+        "max": 99,
+        "same": 0.9384588396990741,
+        "within2": 0.9968692129629629,
+        "same_browser_input": true
+      }
+    },
+    {
+      "index": 37,
+      "label": "dev_10015",
+      "peak_abs": {
+        "qpos": 2.168404344971009e-19,
+        "qvel": 2.7755575615628914e-17,
+        "ctrl": 1.3877787807814457e-17,
+        "xpos": 0.0,
+        "site_xpos": 0.0,
+        "ncon": 0.0,
+        "time": 0.0
+      },
+      "pixels": {
+        "width": 1280,
+        "height": 720,
+        "native_rgb": "c1c7903c247f35d82cbfd3337be4a993fb4ffdb1902e8207a009ea8f3142b099",
+        "browser_rgb": "3d19bb7194534797fbef7b6d50ab18eaea643b8d490f115a6eb70eb4e56969e2",
+        "mean_abs": 0.13198061342592593,
+        "rmse": 1.0440736080727613,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 2.0,
+        "max": 71,
+        "same": 0.9201171875,
+        "within2": 0.9965342881944445,
+        "same_browser_input": true
+      }
+    }
+  ]
+}

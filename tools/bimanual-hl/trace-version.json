@@ -1,0 +1,15 @@
+{
+  "browser": "159.0.8154.113",
+  "versions": {
+    "python": "3.14.2",
+    "pillow": "12.2.0",
+    "opencv": "4.11.0",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0"
+  },
+  "solver": "simd",
+  "samples": 4,
+  "trial": false,
+  "ledger": false,
+  "rect": false
+}

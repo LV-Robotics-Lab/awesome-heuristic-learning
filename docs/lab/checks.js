@@ -172,6 +172,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The same seeds can produce different trajectories. With only 0.15 mm of clearance per side, native passed 26/33 attempts and Chrome passed 33/37. A failed first swap can stop the group. Hardware results are separate.',
       '同一种子也可能走出不同轨迹。将单侧间隙缩至 0.15 毫米后，原生通过 26/33 次，Chrome 通过 33/37 次。首轮失败可能提前终止一组，两端尝试数因而不同。真机报告另列。'),
     'so101/README.md','so101/checks.json',t('Paired runs','逐组对照'));
+  if(id==='bimanual-hl')return row(t('Metal + PiPER · Open the lid','Metal + PiPER · 双臂开盖'),
+    t('r13 passed 21/22 golden and 14/16 development starts natively. Chrome measured 21/22 and 13/16. r12 and v1 run on the same starts. v1 can fail on a missing calibration field.',
+      'r13 原生通过 21/22 个回归开局和 14/16 个开发开局，Chrome 通过 21/22 和 13/16。r12 和 v1 从相同开局实跑，v1 可能触发缺少标定字段的原始异常。'),
+    t('A separate read-only check reproduced all 65 r12 command digests from the Trial 14 log. It did not repeat the physical experiment.',
+      '另用实机记录 14 的原照片和测量值重新计算 r12 动作，65 条指令的摘要全部吻合。未重做真机实验。'),
+    'bimanual-hl/README.md','bimanual-hl/pairs-413.csv',t('Paired runs','逐局对照'));
   if(id==='libero-67kb')return row('LIBERO · Panda',
     t('Cream cheese, 20 starts and four push conditions. Python and Chrome agreed on 160/160 verdicts. Live vision passed 80/80. Frame 0 passed 20/20 without pushes and 0/60 with them.',
       '奶酪入篮，20 个开局、四种扰动条件。原生与浏览器逐局判定 160/160 一致。实时视觉通过 80/80，冻结首帧时无扰动通过 20/20，有扰动通过 0/60。'),
@@ -223,8 +229,8 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
   if(id==='jepa1827'&&(revision==='adapt'||/^(table|all)-/.test(layout)))return row('geraldpeng6 · 2,880 / 2,974 B · PiPER',
     t('Gerald’s 1,000 table colors gave 219 passes with Masked and 1,000 with Adapt. On a second plan with new walls, arm colors and lighting, Adapt passed 998 of 1,000.',
       '作者的 1,000 个换桌面开局中，遮角版通过 219 个，换色版全部通过。另一组同时更换桌面、墙面、双臂配色与灯光，换色版通过 998 / 1,000。'),
-    t('Try letters, Room #299 and #570. Our two wrist frames lose the yellow A at different filters. Live WebGL pixels and trajectories may differ. Other color combinations are additional checks.',
-      '试试拼字的室内 #299 和 #570。复测时左腕图里的黄 A 分别在清杂点和遮角后消失。现场 WebGL 像素和轨迹可能有差异。其余配色组合是额外对照。'),
+    t('Native and Chrome matched all 2,000 Adapt verdicts. Masked passed 220 in native Python and 218 in Chrome, with 8 different verdicts. Try Room #299 and #570 to see the yellow A disappear at different filters.',
+      '换色版的 2,000 局，原生与 Chrome 逐局成败一致。遮角版在原生通过 220 局，在 Chrome 通过 218 局，8 局判定不同。试试室 #299 和 #570，观察黄 A 在哪一步消失。'),
     'gerald/LOOKS.md','gerald/look-results.csv');
   if(id==='jepa1827'&&(task==='airpods_insertion'||revision==='masked'))return row('geraldpeng6 · 2,862 / 2,880 B · PiPER',
     t('On the same 200 white-arm earbud starts, Robust passed 24 in native Python and 6 in Chrome. Masked passed all 200 in both. Try #2 A and open Wrist mask after the grasp.',

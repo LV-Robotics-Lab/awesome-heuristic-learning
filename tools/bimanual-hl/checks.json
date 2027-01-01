@@ -1,0 +1,355 @@
+{
+  "all": {
+    "n": 114,
+    "native": {
+      "status": {
+        "pass": 55,
+        "KeyError": 26,
+        "safe_refusal": 31,
+        "unsafe": 2
+      },
+      "substeps": 1909368
+    },
+    "browser": {
+      "status": {
+        "pass": 54,
+        "KeyError": 25,
+        "safe_refusal": 34,
+        "unsafe": 1
+      },
+      "substeps": 1898564
+    },
+    "same_status": 111,
+    "same_stop": 108,
+    "same_criteria": 86,
+    "same_phase_order": 111,
+    "same_phases": 103,
+    "same_looks": 105,
+    "same_digest": 15,
+    "same_substeps": 27,
+    "same_first_rgb": 0,
+    "verdict_pairs": 88,
+    "paired_exceptions": 25,
+    "differing_status": [
+      31,
+      31,
+      37
+    ],
+    "differing_criteria": [
+      31,
+      37
+    ],
+    "differing_stops": [
+      15,
+      30,
+      31,
+      31,
+      32,
+      37
+    ]
+  },
+  "golden": {
+    "r13": {
+      "n": 22,
+      "native": {
+        "status": {
+          "pass": 21,
+          "safe_refusal": 1
+        },
+        "substeps": 561665
+      },
+      "browser": {
+        "status": {
+          "pass": 21,
+          "safe_refusal": 1
+        },
+        "substeps": 562482
+      },
+      "same_status": 22,
+      "same_stop": 22,
+      "same_criteria": 22,
+      "same_phase_order": 22,
+      "same_phases": 19,
+      "same_looks": 19,
+      "same_digest": 0,
+      "same_substeps": 0,
+      "same_first_rgb": 0,
+      "verdict_pairs": 22,
+      "paired_exceptions": 0,
+      "differing_status": [],
+      "differing_criteria": [],
+      "differing_stops": []
+    },
+    "r12": {
+      "n": 22,
+      "native": {
+        "status": {
+          "pass": 19,
+          "safe_refusal": 3
+        },
+        "substeps": 560748
+      },
+      "browser": {
+        "status": {
+          "pass": 19,
+          "safe_refusal": 3
+        },
+        "substeps": 563410
+      },
+      "same_status": 22,
+      "same_stop": 21,
+      "same_criteria": 22,
+      "same_phase_order": 21,
+      "same_phases": 20,
+      "same_looks": 21,
+      "same_digest": 1,
+      "same_substeps": 2,
+      "same_first_rgb": 0,
+      "verdict_pairs": 22,
+      "paired_exceptions": 0,
+      "differing_status": [],
+      "differing_criteria": [],
+      "differing_stops": [
+        15
+      ]
+    },
+    "v1": {
+      "n": 22,
+      "native": {
+        "status": {
+          "KeyError": 21,
+          "safe_refusal": 1
+        },
+        "substeps": 91496
+      },
+      "browser": {
+        "status": {
+          "KeyError": 21,
+          "safe_refusal": 1
+        },
+        "substeps": 91481
+      },
+      "same_status": 22,
+      "same_stop": 22,
+      "same_criteria": 1,
+      "same_phase_order": 22,
+      "same_phases": 22,
+      "same_looks": 22,
+      "same_digest": 3,
+      "same_substeps": 12,
+      "same_first_rgb": 0,
+      "verdict_pairs": 1,
+      "paired_exceptions": 21,
+      "differing_status": [],
+      "differing_criteria": [],
+      "differing_stops": []
+    }
+  },
+  "development": {
+    "r13": {
+      "n": 16,
+      "native": {
+        "status": {
+          "safe_refusal": 2,
+          "pass": 14
+        },
+        "substeps": 406196
+      },
+      "browser": {
+        "status": {
+          "safe_refusal": 3,
+          "pass": 13
+        },
+        "substeps": 402313
+      },
+      "same_status": 15,
+      "same_stop": 15,
+      "same_criteria": 15,
+      "same_phase_order": 15,
+      "same_phases": 13,
+      "same_looks": 14,
+      "same_digest": 0,
+      "same_substeps": 0,
+      "same_first_rgb": 0,
+      "verdict_pairs": 16,
+      "paired_exceptions": 0,
+      "differing_status": [
+        37
+      ],
+      "differing_criteria": [
+        37
+      ],
+      "differing_stops": [
+        37
+      ]
+    },
+    "r12": {
+      "n": 16,
+      "native": {
+        "status": {
+          "safe_refusal": 13,
+          "unsafe": 2,
+          "pass": 1
+        },
+        "substeps": 226526
+      },
+      "browser": {
+        "status": {
+          "safe_refusal": 14,
+          "unsafe": 1,
+          "pass": 1
+        },
+        "substeps": 216492
+      },
+      "same_status": 15,
+      "same_stop": 14,
+      "same_criteria": 15,
+      "same_phase_order": 15,
+      "same_phases": 13,
+      "same_looks": 13,
+      "same_digest": 1,
+      "same_substeps": 2,
+      "same_first_rgb": 0,
+      "verdict_pairs": 16,
+      "paired_exceptions": 0,
+      "differing_status": [
+        31
+      ],
+      "differing_criteria": [
+        31
+      ],
+      "differing_stops": [
+        31,
+        32
+      ]
+    },
+    "v1": {
+      "n": 16,
+      "native": {
+        "status": {
+          "safe_refusal": 11,
+          "KeyError": 5
+        },
+        "substeps": 62737
+      },
+      "browser": {
+        "status": {
+          "safe_refusal": 12,
+          "KeyError": 4
+        },
+        "substeps": 62386
+      },
+      "same_status": 15,
+      "same_stop": 14,
+      "same_criteria": 11,
+      "same_phase_order": 16,
+      "same_phases": 16,
+      "same_looks": 16,
+      "same_digest": 10,
+      "same_substeps": 11,
+      "same_first_rgb": 0,
+      "verdict_pairs": 11,
+      "paired_exceptions": 4,
+      "differing_status": [
+        31
+      ],
+      "differing_criteria": [],
+      "differing_stops": [
+        30,
+        31
+      ]
+    }
+  },
+  "traced": [
+    {
+      "index": 14,
+      "version": "r13",
+      "events": 3258,
+      "physics": 511,
+      "inputs": 7,
+      "parameters": 25,
+      "single": 1,
+      "synced": 511
+    },
+    {
+      "index": 14,
+      "version": "r12",
+      "events": 2903,
+      "physics": 466,
+      "inputs": 4,
+      "parameters": 21,
+      "single": 1,
+      "synced": 466
+    },
+    {
+      "index": 14,
+      "version": "v1",
+      "events": 382,
+      "physics": 67,
+      "inputs": 2,
+      "parameters": 4,
+      "single": 1,
+      "synced": 67
+    },
+    {
+      "index": 31,
+      "version": "r13",
+      "events": 2584,
+      "physics": 408,
+      "inputs": 7,
+      "parameters": 28,
+      "single": 1,
+      "synced": 408
+    },
+    {
+      "index": 31,
+      "version": "r12",
+      "events": 1699,
+      "physics": 273,
+      "inputs": 4,
+      "parameters": 20,
+      "single": 1,
+      "synced": 273
+    },
+    {
+      "index": 31,
+      "version": "v1",
+      "events": 355,
+      "physics": 62,
+      "inputs": 2,
+      "parameters": 5,
+      "single": 1,
+      "synced": 62
+    },
+    {
+      "index": 37,
+      "version": "r13",
+      "events": 2278,
+      "physics": 361,
+      "inputs": 4,
+      "parameters": 27,
+      "single": 1,
+      "synced": 361
+    },
+    {
+      "index": 37,
+      "version": "r12",
+      "events": 2895,
+      "physics": 449,
+      "inputs": 7,
+      "parameters": 27,
+      "single": 1,
+      "synced": 449
+    },
+    {
+      "index": 37,
+      "version": "v1",
+      "events": 417,
+      "physics": 74,
+      "inputs": 2,
+      "parameters": 8,
+      "single": 1,
+      "synced": 74
+    }
+  ]
+}

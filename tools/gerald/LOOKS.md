@@ -30,25 +30,32 @@ The head count uses its own crop. The four wrist columns refer to the same noisy
 
 ## Published and reproduced results / 原始成绩与复测
 
-Each plan contains 200 starts for each of five tasks. The two table-only runs share the same starts. The room plan uses a different set of seeds. The Chrome column here includes only settings with a corresponding published row. It is a deliberately selected diagnostic sample.
+Each plan contains 200 starts for each of five tasks. The two table-only runs share the same starts. The room plan uses a different set of seeds. Chrome ran every published setting in a separate worker. Matching verdicts compare the native run with the author’s ledger.
 
-每份计划含五种任务，各 200 个开局。两次单独换桌面用的是同一份开局，联合换色使用另一份种子表。下表的 Chrome 列只统计能逐局对照作者记录的部分，样本按诊断目的选取。
+每份计划含五种任务，各 200 个开局。两次单独换桌面用的是同一份开局，联合换色使用另一份种子表。Chrome 为每个开局另启一个线程，完整复测原表。判定一致数是原生与作者记录的比较。
 
-| Plan | Program | Published | Native | Matching verdicts | Chrome sample |
+| Plan | Program | Published | Native | Native vs. published | Chrome |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Table | Masked | 219/1,000 | 220/1,000 | 997/1,000 | 3/10 |
-| Table | Adapt | 1,000/1,000 | 1,000/1,000 | 1,000/1,000 | 10/10 |
-| Room | Adapt | 998/1,000 | 998/1,000 | 1,000/1,000 | 5/7 |
+| Table | Masked | 219/1,000 | 220/1,000 | 997/1,000 | 218/1,000 |
+| Table | Adapt | 1,000/1,000 | 1,000/1,000 | 1,000/1,000 | 1,000/1,000 |
+| Room | Adapt | 998/1,000 | 998/1,000 | 1,000/1,000 | 998/1,000 |
 
-These starts changed verdict between the author’s ledger and the native run. The figures after each verdict count control steps. The published rows alone cannot identify the first point of divergence.
+Here are all starts where any two verdicts differed. Open a start to rerun Chrome with the original program and colors. Each cell gives the verdict and the number of controls. The author recorded zero on an exception. Native and Chrome count the commands integrated before the stop.
 
-以下开局的判定与作者记录不同。成败后的数字是控制步数。仅凭原始结果表无法确认首次分歧发生在哪里。
+以下是三方成败判定未完全一致的全部开局。点击编号可按对应程序与配色实跑。表中列出成败及控制步数。作者遇到异常时记零，原生和浏览器记录中止前实际积分的步数。
 
-| Start | Program | Task | Published | Native |
-| --- | --- | --- | ---: | ---: |
-| [table-252](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-252&revision=masked#jepa1827) | Masked | letters · 拼字 | Miss · 24,236 | Pass · 19,764 |
-| [table-620](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-620&revision=masked#jepa1827) | Masked | earbud · 耳机入盒 | Pass · 6,273 | Miss · 616 |
-| [table-753](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-753&revision=masked#jepa1827) | Masked | recovery · 扰动拼字 | Miss · 22,733 | Pass · 18,104 |
+| Start · 开局 | Program · 程序 | Task · 任务 | Published · 作者 | Native · 原生 | Chrome |
+| --- | --- | --- | ---: | ---: | ---: |
+| [table-42](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-42&revision=masked#jepa1827) | Masked | earbud · 耳机入盒 | × 0 | × 3,667 | ✓ 6,096 |
+| [table-252](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-252&revision=masked#jepa1827) | Masked | letters · 拼字 | × 24,236 | ✓ 19,764 | × 24,128 |
+| [table-562](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-562&revision=masked#jepa1827) | Masked | earbud · 耳机入盒 | × 5,804 | × 5,804 | ✓ 5,798 |
+| [table-564](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-564&revision=masked#jepa1827) | Masked | recovery · 扰动拼字 | ✓ 22,192 | ✓ 21,608 | × 22,208 |
+| [table-617](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-617&revision=masked#jepa1827) | Masked | markers · 笔入杯 | ✓ 5,097 | ✓ 5,097 | × 5,087 |
+| [table-620](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-620&revision=masked#jepa1827) | Masked | earbud · 耳机入盒 | ✓ 6,273 | × 616 | × 632 |
+| [table-636](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-636&revision=masked#jepa1827) | Masked | earbud · 耳机入盒 | × 5,423 | × 5,423 | ✓ 5,414 |
+| [table-671](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-671&revision=masked#jepa1827) | Masked | letters · 拼字 | ✓ 15,379 | ✓ 13,109 | × 15,340 |
+| [table-753](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-753&revision=masked#jepa1827) | Masked | recovery · 扰动拼字 | × 22,733 | ✓ 18,104 | ✓ 13,478 |
+| [table-869](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-869&revision=masked#jepa1827) | Masked | markers · 笔入杯 | ✓ 4,842 | ✓ 4,842 | × 6,632 |
 
 [Per-trial results](look-results.csv) · [Frame comparisons](look-frames.csv) · [Summary](look-checks.json) · [Author’s plans and results](https://github.com/geraldpeng6/robot-homework/tree/e713c1adc845c9e34559db93e5a2fa65f9a0c313/results/looks)
 
@@ -65,6 +72,50 @@ A second check bypasses the browser renderer and feeds the same noisy native RGB
 43 局浏览器实跑来自 17 个不同开局。先运行原始程序和现场物理仿真，结束后测试工具才能读取原生图像。包括桌面 0–9 号的新旧版本、联合换色 0、1、2、7、8、299、570 号和 16 组还原对照。其中 43/43 局的成败与原生一致，24/43 局的步数一致。按请求序号、相机与拍摄步数对齐的 214 帧中，RGB 通道平均绝对差为 0.829，取值范围 0–255。
 
 另在浏览器中单独送入相同的原生带噪声 RGB，逐次核对请求。共 273 次相机请求，349,105 条控制指令在绝对误差 10⁻⁹ 内全部一致，最大分量误差为 8.88e-16。换色版 198 帧的前景和颜色掩码哈希均相同。该项只检查程序执行，真实摄像和物理效果以上面的浏览器实跑为准。
+
+### Full closed-loop comparison / 完整闭环对照
+
+The host page retains the compiled MuJoCo and Python modules for the code cache. Each trial creates a fresh worker, Python interpreter, MuJoCo instance and simulation state. Only the program’s requested camera replies enter the policy. The browser renders the observations and advances MuJoCo. The host passes the start, program version and appearance options. The worker receives no published answer, native images or controls in this run. The full run covers 3,000 trials on 2,000 starts. The 27 overlapping diagnostics matched across both runs, including RGB and control hashes. Each counts once. The other 16 controls remain separate.
+
+宿主页保留编译后的 MuJoCo 与 Python 模块供代码缓存使用。每局都创建独立的浏览器工作线程、解释器、MuJoCo 实例与仿真状态。浏览器现场渲染相机并运行 MuJoCo，策略只能接收自己请求的图像。测试端传入开局、程序版本和配色选项。闭环运行时没有作者判定、原生图像或控制序列。完整对照为 2,000 个开局上的 3,000 局。诊断中重复的 27 局均逐局核对 RGB 与指令哈希，一致后只计一次，另外 16 个还原对照单列。
+
+| Plan | Program | Chrome vs. published | Chrome vs. native | Chrome vs. native steps |
+| --- | --- | ---: | ---: | ---: |
+| Table | Masked | 991 | 992 | 698 |
+| Table | Adapt | 1,000 | 1,000 | 595 |
+| Room | Adapt | 1,000 | 1,000 | 563 |
+| **Total** | | **2,991/3,000** | **2,992/3,000** | **1,856/3,000** |
+
+[Verdict differences](look-differences.csv) include all starts where at least two of the three verdicts differed. We ran each again in native Python and a fresh browser worker, checked the native camera schedule and control count, then compared both browser runs including RGB, commands and end checks. Only after the second live run did another Python interpreter receive a copy of the native RGB and compare generated actions. A matching fixed-input run checks the policy on the native stream. The author's ledger contains no matching frames, so it cannot identify a divergence in the author's camera or decisions.
+
+[判定差异表](look-differences.csv)列出作者、原生与浏览器三方成败未完全一致的开局。对每个开局重新实跑原生和浏览器，核对两次原生的相机请求时刻与控制步数，并比较两次浏览器的 RGB、指令及终局指标。第二次浏览器实跑结束后，另开 Python 解释器，在相同的原生 RGB 输入上核对动作。这个对照只验证原生图像序列上的程序行为。作者原表未提供逐帧输入，不能据此确定作者那一局最早在哪次观察或动作产生差异。
+
+The native and browser programs took different task branches in 1 of the 10 disputed trials. On the same 80 native images, the browser program matched the native camera schedule, stopping condition and controls within 10⁻⁹ on 10/10 trials (98,034 controls, maximum absolute component difference 1.11e-15).
+
+10 局有成败分歧，其中原生和浏览器实跑的任务分支有 1 局不同。另用相同的 80 张原生图像核对，10/10 局的相机请求、结束条件及误差 10⁻⁹ 内的控制指令均一致。共 98,034 条指令，最大分量绝对差 1.11e-15。
+
+For the reverse check, native Python read all 91 frames saved from the live Chrome runs. It matched Chrome’s requests, stopping condition and actions in 10/10 cases (104,813 controls, maximum absolute component difference 1.11e-15).
+
+再把 Chrome 实跑得到的 91 张图像交给原生程序检查。相机请求、结束条件和动作一致的有 10/10 局。共 104,813 条指令，最大分量绝对差 1.11e-15。
+
+In the difference table, `native_branch` and `chrome_branch` are the first executed lines of the selected task routines. `live_prefix_1e_9` counts the common sequence of 14-dimensional actions within the componentwise tolerance, stopping when either program ends or the first component differs by more than 10⁻⁹. Matching camera times do not imply identical positions or images. `native_checks` and `chrome_checks` contain the returned score fields and task, stability, clearance and warning tests when a score exists. An exception or timeout can end a trial before scoring.
+
+差异表的两个 `branch` 字段是实际进入所选任务分支的第一行。`live_prefix_1e_9` 表示两次实跑从开始连续一致的 14 维指令数量，遇到首个分量绝对差超过 10⁻⁹ 或任一程序结束即停止。相机请求时间相同不保证位姿和图像相同。两个 `checks` 字段记录任务目标、稳定性、机械臂离开物体、仿真告警和原判定函数返回的指标。若发生异常或超时，可能来不及调用终局判定。
+
+### A one-level change in green / 绿色中位数只差一级
+
+On [Table #869](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=table-869&revision=masked#jepa1827), the first 60 controls matched. Both programs then requested the head camera. The task was to insert two markers. At line 71 **Masked** divides each RGB channel by its full-image median. Line 39 tests whether normalized blue minus green exceeds 0.29. In this image, one pixel passing that test inside the crop is enough to select the letter routine.
+
+[桌面 #869](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&layout=table-869&revision=masked#jepa1827) 要求两支笔入杯。两端前 60 条指令一致，然后都请求头部图像。遮角版第 71 行按整幅图像的各通道中位数归一化。第 39 行要求归一化后的蓝色减绿色大于 0.29。在这个开局里，只要裁剪区域内有一个像素符合条件，程序就会走拼字分支。
+
+| First frame · 首帧 | J pixels with native medians · 原生中位数 | J pixels with Chrome medians · 浏览器中位数 |
+| --- | ---: | ---: |
+| Native | **0** | 54 |
+| Chrome | 0 | **56** |
+
+Bold cells use each renderer’s own frame and medians. Native RGB had medians (145, 61, 57) and entered the marker routine at line 175. Chrome had (144, 62, 57) and entered the letter routine at line 189. Its two markers ended at 7.99 mm above the table. The [other two cells](look-head.csv) hold all pixels fixed and swap only the normalization vector. The J test ignores red, and the blue median stayed at 57. Moving the green median from 61 to 62 changed the branch on both images. These are offline checks of the first decision only.
+
+加粗的是实际组合。原生 RGB 中位数为 (145, 61, 57)，程序进入第 175 行的笔入杯分支。Chrome 的中位数为 (144, 62, 57)，程序进入第 189 行的拼字分支，两支笔最后都只有 7.99 毫米高。[另两格](look-head.csv)保留每个像素，只替换归一化用的中位数。J 的判断不使用红色，蓝色中位数也都为 57。仅绿色中位数从 61 变为 62 就足以使两张图片的判断都翻转。这里只离线检查首个决策，不给替换中位数的组合打整局分。
 
 ## What actually runs / 实际执行内容
 
@@ -136,3 +187,16 @@ python "$g/look-compare.py" "$work/published.csv" "$work/full" "$work/paired" "$
 Run sequentially. The working directories hold trial outputs outside the preview server. The native and Chrome scripts skip completed trials, and a file named `pause` in a batch directory stops after the current trial. Remove that flag before resuming. Keep a separate directory for each change of runtime or code. A new `--suite yellow --detail` batch runs just the eight paired starts for the two failures. `look-yellow.py` also accepts that directory.
 
 顺序运行。临时目录不放在预览站内。两个批处理都能从已完成的试验续跑，在批次目录放一个 `pause` 文件会在当前局结束后停下，续跑前移走该文件。更换代码或运行环境后使用新目录。若只核查黄色 A 的两组开局，可在新目录用 `--suite yellow --detail` 生成八组对照，再将目录传给 `look-yellow.py` 和 `looks-browser.mjs`。
+
+To check the complete browser comparison, continue with the same native directory and run sequentially. `looks-browser.mjs` also accepts two extra zero-based job indices, inclusive start and exclusive end, to split a long run. Each group of three rows contains both versions on one table and Adapt in one room. Only the discrepancy pass writes browser RGB and control arrays to scratch storage for reverse checks. The website has no access to that directory.
+
+若要复现完整 Chrome 对照，保留上面的原生目录，继续顺序执行。可在 `looks-browser.mjs` 命令末尾追加起始行号与结束行号，按零起算、左闭右开分段。每三行是同一桌面两个版本和另一组联合换色开局的换色版。仅差异复查会把浏览器的图像和控制数组存入临时目录，供原生反查。预览站点无法读取该目录。
+
+```sh
+nice -n 12 node "$g/looks-browser.mjs" "$url" "$work/full"
+python "$g/look-compare.py" "$work/published.csv" "$work/full" "$work/paired" "$work/report" --require-full-browser
+nice -n 12 python "$g/look-disagreements.py" "$BRIAN" "$COLOR" "$work/full" "$work/different"
+nice -n 12 node "$g/looks-browser.mjs" "$url" "$work/different"
+python "$g/look-disagreements.py" "$BRIAN" "$COLOR" "$work/full" "$work/different" --report "$work/report/look-differences.csv"
+python "$g/look-head.py" "$work/different" "$work/report/look-head.csv"
+```

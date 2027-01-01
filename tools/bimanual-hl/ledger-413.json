@@ -1,0 +1,1210 @@
+{
+  "browser": "159.0.8154.113",
+  "versions": {
+    "python": "3.14.2",
+    "pillow": "12.2.0",
+    "opencv": "4.11.0",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0"
+  },
+  "trial": true,
+  "ledger": true,
+  "rect": true,
+  "result": {
+    "passed": false,
+    "task": "lid_open",
+    "trial_dir": "/hinge/data/provenance_samples/trial_14",
+    "policy_sha256": "db705f7003c25dcf4f0c8fe6e4b2b8d6f153133d6c4c8995b5462b14762aee6f",
+    "calibration_sha256": "c36ea97a5e58ba459d1c8d755c0b45e8eeba1d9abe39a23dadbb66ea41e243c9",
+    "steps_replayed": 65,
+    "exact_matches": 52,
+    "rust_log_entries": 1253,
+    "final_rolling_cmd_hash": "7f2648974142ab0159bb4fc5641a1792212d964829cd7b5eae93362351442eb0",
+    "errors": [
+      "step 2: rolling_cmd_hash mismatch (replayed=de2bc1013c19459a08353b5771f88fe2ca77b0584c9daaa6e1788761a3f616b4 != logged=9ec6d51c1acf5d1d55292b209a323338a106bc9b8badbbbcc8ba19117b85b131)",
+      "step 2: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=ecaee61efc5f vs logged=76febda698ab",
+      "step 2: Rust world/log.jsonl check call disagrees with replayed CHECK",
+      "step 3: rolling_cmd_hash mismatch (replayed=dddcda7924b27607952342ae1bdcf58f6bf85bfef162aef71e4c8e0a6d4e8b63 != logged=c46f9d1c1094d40dc3188ad9a8ca513012df454fa43f8edfaf03afc574b486df)",
+      "step 4: rolling_cmd_hash mismatch (replayed=3a806fc2e87762327384f3d2b1181ba62617cee601d0b6f210890492999f2a48 != logged=75c6fdc0c9e4933e8321d7a56fd88c3e86a94047abb56b445940013f6df6bd04)",
+      "step 5: rolling_cmd_hash mismatch (replayed=8235152981d352bd6e63606eb97ba31a40b979bd405ff3d902736f35c3c8962a != logged=17f019c74d40b341ecb9779a4bc12697efe43f344ee45bd97e3ed6681910b401)",
+      "step 5: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=791b032c3fa1 vs logged=f50a8bbd7357",
+      "step 5: Rust world/log.jsonl check call disagrees with replayed CHECK",
+      "step 6: rolling_cmd_hash mismatch (replayed=67b0dc0cc7558924794de9c5aa8645f9f599312b6723f5fb3b490278ca08cccc != logged=480ae9e172c65fdae5a86e8fca0857ae7055ad4dcc583c3af13485a31384a383)",
+      "step 6: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=e2b4474bee09 vs logged=22f80a04c4a7",
+      "step 6: Rust world/log.jsonl missing matching check for move_pose",
+      "step 6: Rust move call target disagrees with replayed move_pose",
+      "step 7: rolling_cmd_hash mismatch (replayed=92df6c2f8154c2d5798bbcd3cc83a716ba5012feab5e10ea3945c0c142ab49c7 != logged=9ab9c300526c9eb3c3d17ba6c0bf0470ab90ef0bef62c6e8f691b21970bdfdf5)",
+      "step 7: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=f4d9f3ec572e vs logged=d16f13dd49c0",
+      "step 7: Rust world/log.jsonl check call disagrees with replayed CHECK",
+      "step 8: rolling_cmd_hash mismatch (replayed=ab2223da66d4c1181f9cbe954013f922cf520ce25f84ce130582dc3d722e218d != logged=451ef4d0ef099053dfa908b51daa2afd3fc84e8d1111e20e87825144db915b81)",
+      "step 8: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=c089d6c321ce vs logged=db46b4eb2823",
+      "step 8: Rust world/log.jsonl check call disagrees with replayed CHECK",
+      "step 9: rolling_cmd_hash mismatch (replayed=73e17b85e2f9f59b3d54dc3660dc440e96e5b0ae62eda2475e3be4804bb7efc9 != logged=8d5ac85990890975b7c5be52b728428453fced841371cca63f3bb3a789be3e62)",
+      "step 9: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=c089d6c321ce vs logged=db46b4eb2823",
+      "step 9: Rust world/log.jsonl check call disagrees with replayed CHECK",
+      "step 10: rolling_cmd_hash mismatch (replayed=ac12923fc14b53de2a2d34f54a0085b36d90cd56ed04a2aaacba61c30242a27c != logged=37706026d7fd9ad9ba84bb8e590617c77a1d718552dbacf15a5c478d42e5cc32)",
+      "step 10: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=9e5f74cb3ae6 vs logged=6b83cd49be5a",
+      "step 10: Rust world/log.jsonl missing matching check for move_pose",
+      "step 10: Rust move call target disagrees with replayed move_pose",
+      "step 11: rolling_cmd_hash mismatch (replayed=a708c56822db90c04c9a806ce107e6aba8207a30b54b34189a4e5f4fe51ed7a7 != logged=99e53c7ae98aab4f36c00a9e9cf86dd828dee79d5a8272d61da398951976e7ed)",
+      "step 12: rolling_cmd_hash mismatch (replayed=433032433d5d92c853ef6887ab81a1f59d3e034565b9706d2b30578763cae2aa != logged=cea5c254a28b39ecc98a7e33b2e664e6b19226ea5d85766c482cbb207fb0f6e3)",
+      "step 12: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=51fb30ecbcda vs logged=366e0a73596f",
+      "step 12: Rust world/log.jsonl check call disagrees with replayed CHECK",
+      "step 13: rolling_cmd_hash mismatch (replayed=1e94ddc1fa74222d8a957a4f2b9fa80212989389825045128ac90d6c65f75f74 != logged=d3df1c75c1dfbee3e07b0ba802158c4fa7b34bca92b46aa37d781cfdb8a482e4)",
+      "step 13: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=51fb30ecbcda vs logged=366e0a73596f",
+      "step 13: Rust world/log.jsonl check call disagrees with replayed CHECK",
+      "step 14: rolling_cmd_hash mismatch (replayed=6f898a4a6857f37cd891270e4d4c158ec5d14b6b1e29510e3da78b38756de0bb != logged=1a6ecb45585935595ee9b431652a780567af9c3000e1834617e603ce12006586)",
+      "step 14: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=b49879102660 vs logged=8760e4b805a8",
+      "step 14: Rust world/log.jsonl missing matching check for move_pose",
+      "step 14: Rust move call target disagrees with replayed move_pose",
+      "step 15: rolling_cmd_hash mismatch (replayed=1fdb385fb4261008ed38f41ca1190e1f39047cd760edc7ee0c4bca42c0e49519 != logged=61ae8b3347ce7956b8d97cd3c0286e587c845edc98307ae31c4f2d3cc31e1260)",
+      "step 16: rolling_cmd_hash mismatch (replayed=e08a70345472cf83b7c00e82796889cd1a6b7c558aa3fdb5d016cc445dd189eb != logged=067666f6b80c0fac5b9d0aa8d02a62cd005a62c29e91e5405585a1b9875e47ac)",
+      "step 16: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=042a8cc1eac2 vs logged=815fdc8d492c",
+      "step 16: Rust world/log.jsonl check call disagrees with replayed CHECK",
+      "step 17: rolling_cmd_hash mismatch (replayed=8f1972d6a9caa2342bae8500108284937d3ba1c22b707a3f1fb0cfa99ddb2c44 != logged=d98cba3f23318db5cb955162129f72fea25d3af53b03f224773ae86ac2717753)",
+      "step 17: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=042a8cc1eac2 vs logged=815fdc8d492c",
+      "step 17: Rust world/log.jsonl check call disagrees with replayed CHECK",
+      "step 18: rolling_cmd_hash mismatch (replayed=e617348ec49627dd869fb1aa6cb004e405e600d91c77d3f9a9391ccffcfcc47a != logged=dfe3e51a9be114ec14866d16031d13441d37dbef776ce5f20b0004057cf53dd3)",
+      "step 18: REPLAY MISMATCH on keys ['position_m', 'rpy_rad']: replayed=8c4c2e16dc17 vs logged=4b703552daef",
+      "step 18: Rust world/log.jsonl missing matching check for move_pose",
+      "step 18: Rust move call target disagrees with replayed move_pose",
+      "step 19: rolling_cmd_hash mismatch (replayed=79ee7749bc91931a5f1360831705f47da7f4cd5635f494841f8266459672b8db != logged=ca9d5594d99ebcb07169d6705cadc7248158f123525a8a520f87ce962ae73369)",
+      "step 20: rolling_cmd_hash mismatch (replayed=6502aa53da517ca21dd51186dbd59fa126286394f4820ea7de160952d71b5372 != logged=b78f4c30690213832c75a7589526b1fec19d3c8e9566b2e1dfec55249281c615)",
+      "step 21: rolling_cmd_hash mismatch (replayed=3561a72515208d0e95fa753251e4cdfb825cc1225d35f94b0f522a4b1389d118 != logged=f569c1d2a80c300e2710d75f0992d75ce37067a542b2d60711a1f3794d13147b)",
+      "step 22: rolling_cmd_hash mismatch (replayed=0591860ec1a8ea7f19f0d416ee958a09901f4ee6613d30a26b8327b52f5a85ce != logged=30133aab73a4be030ad161da23f56542af4f46af545d07d0a04c3fde8f691c8d)",
+      "step 23: rolling_cmd_hash mismatch (replayed=1e66e2da5b398ce87a4c883be9a6f1d14f0cb770430e4e7faeadbbd9609eb856 != logged=eed863e82e20eb4156270e1b5e7edff917b3735244fc6889391f098986bde4a1)",
+      "step 24: rolling_cmd_hash mismatch (replayed=20e3e0e61afe6c83416fb03cc69867e9b007c690488d1a66d6697f0f67b1fb22 != logged=f1682fbc7d7824e6706b0d3a0913b7b1bd1fe68f40a1f7f6f80d4e5edde63c55)",
+      "step 25: rolling_cmd_hash mismatch (replayed=62a08409ffcbb28055425bb1bf53a83991315ca529fd3587c482f400e617d5de != logged=f906c973722aaa36fed623a21a503cb00356c3bd34283841c766381722be8884)",
+      "step 26: rolling_cmd_hash mismatch (replayed=222d6ce204a8a6a413f3de3cc60ce4b518e68ad1a2654a2a18fd15f2453e1a41 != logged=62cf8d7f74e0d2a2b8ae556a2e72f2d01751623ede383296b1494c4e6f0a7ca5)",
+      "step 27: rolling_cmd_hash mismatch (replayed=9491712b70db5b6e303970e5ea7576151515ccb0334e22c2bfb443b3d7fc178a != logged=3faa0c9dfd8dfa03f43ac8c10358a4ab2eaea3f71b9632998a2f9edf4d9b7be7)",
+      "step 28: rolling_cmd_hash mismatch (replayed=59aa041155ac883b9d2210dcda9af022d77305525f13b9c12ada6d3ffccb6d75 != logged=e438a6c6af98f097bb0ff0ae69785334c240aabb7cdeb1c75215b895c4b31860)",
+      "step 29: rolling_cmd_hash mismatch (replayed=b693709a919e362fd90d0f49102ee19c77dbf13fa501e8509324829a7fb4ed2d != logged=cdf9ef6424bc8c7cd7e2298e3a7539770e6148379c1e11a419f9e7f2c01577c8)",
+      "step 30: rolling_cmd_hash mismatch (replayed=9fadea0aa6f7c54c806fe127595987a2f69c1ddb30b09c7956456a2928f083fc != logged=191514dab217f34ee369aff33f38b886939507c3f6db64aeda7b803fec704cbe)",
+      "step 31: rolling_cmd_hash mismatch (replayed=998ee5ef742565aaee1942240cd1b69185cd410229021101022ad90583783cb5 != logged=5c977103062a8e679e9474657c6887a3c8fb24b2a1c737c10b5f23e0106b2525)",
+      "step 32: rolling_cmd_hash mismatch (replayed=4c2501029f965d7bfb1ca3ee6fd76f5a0bb2eb633e5d629916c995a1e60d5df9 != logged=5e045220a7f60827b3db5af2e8a40987a70a30863bef7bebe8acd439a268216e)",
+      "step 33: rolling_cmd_hash mismatch (replayed=72cd18ccdab7741cf995a27f812dfaf82aaa21b95cfef22fe3eed1ba4549dda3 != logged=c909a2045d040f94ebb8452b9b3e070ae805189ee165abde5622f684140ee048)",
+      "step 34: rolling_cmd_hash mismatch (replayed=afc01b77a62d24df1007a569d15e18b8b88c5bb68e8ce8b30f5c6dca68c03b39 != logged=7f50d5a2a30632ab4cc6992d1ff6dddb75003bd48c7a93fb35d790e496ecc672)",
+      "step 35: rolling_cmd_hash mismatch (replayed=979ba35aa3816f2b7b58fcf02a86b17b8bb25ee97fd44a3a06026fb1f5c5290a != logged=b27a7813e322b4c7464b7a1105fbfd6518c2d91f2bb0d5d03ec199767ff95d8a)",
+      "step 36: rolling_cmd_hash mismatch (replayed=db9644f6771abad604029c78d7e09a9b02cc08d29d276837c2f767594207bbb4 != logged=d8f0a8d8a35b3e6ebd28e84eef37f03f27c06c6eca7cbc8c3dbbeafcfe9c3a78)",
+      "step 37: rolling_cmd_hash mismatch (replayed=85cf1d7b0c63ea11415739ae398959ba7f92231622c4b6b5b7973cb09a051e16 != logged=34c64b6075e9f6684239993c104e2a7c69043125b1d2b6fc39b68addab59eff6)",
+      "step 38: rolling_cmd_hash mismatch (replayed=4e46d367398c3d504198868a20f58d3718771e256ec00ac31f57913b1e59d390 != logged=50881430e19ab55a3f9dfbb5f9125774365f3d08ed954b41433d08f78e551f2e)",
+      "step 39: rolling_cmd_hash mismatch (replayed=7a1dc43c031f690f518aa60f75ec1407b9ed16daf1b3f9f87610c326ed457685 != logged=6371cda0e6115bf39b4e91e32d9835a5479ee76191067ca6a2e441b6f52da707)",
+      "step 40: rolling_cmd_hash mismatch (replayed=7aad4eece61d1f276d8045bdc6d621dc5bfa667c7aa8609280d74feae2b04c57 != logged=ad2c9d95444bb282c95965b51150e4fa840b90055edde06bccd31c7ccdac9db2)",
+      "step 41: rolling_cmd_hash mismatch (replayed=37f39950282f1f3715232df26e959f9717d3146ccc966a903c67851659e52d70 != logged=b7f80e8d109bcaca7e803d92d1ed868149115635bb9139e332fe1a09d5c0640c)",
+      "step 42: rolling_cmd_hash mismatch (replayed=ddcec77d568a7fdba045d3ade5efc773abf7a75860895b372b4336690653a6b8 != logged=791c8dfadd7863fc08ae2d3212e9d636d1d0b8569805c28d8acf776dad77117b)",
+      "step 43: rolling_cmd_hash mismatch (replayed=c325eb0e3259513dbb00908647ca55768e284a7da8b0cd7f07d6a914bd851465 != logged=f89e6879b289da6353f850da37e8c41ea663a9de9a99e4a869cbb0eb63053875)",
+      "step 44: rolling_cmd_hash mismatch (replayed=2cad9c780841c8d4ae90770a7226607d131549efa0dc8a98b3288bc3026bc094 != logged=391054782a3f6f8c6ff973dd6a030919478be522dff8a0ee0a1e741c89ddde79)",
+      "step 45: rolling_cmd_hash mismatch (replayed=179d3741e7cb0d640ffd8a7bb6c8ef9a4d41a1ac2fd94422cc53d852f6333e58 != logged=34ea95b6cab9d65612ea4dad194c5f71cea16b475b6c50542a5651ff894b0cf1)",
+      "step 46: rolling_cmd_hash mismatch (replayed=df633464e8536167ff099c529f492bcd23a901b92700192551620f974e844b7a != logged=0a619989161adede923fa0d190715f4ef729c33f50c0cb1dddefe424ca72ce91)",
+      "step 47: rolling_cmd_hash mismatch (replayed=165e09f60c81fb2b48181aec9927e15f89890ee7c3010508b7e05a39298dfacd != logged=04f9c1922ba5ef0fea98a100e7d25a0fddd24930c344b78f00af51b800b0f5b2)",
+      "step 48: rolling_cmd_hash mismatch (replayed=6023897b389cfd2409ab792d0308fea7b8ac1b55e68180417d64e4adac6a80d5 != logged=db723df73e946539feda3dec254295402f14f5c2d0e7e431e40accd2b205e640)",
+      "step 49: rolling_cmd_hash mismatch (replayed=8e5e9cea6b93d7028f2bed2ccb69aa9b959c38c877daa3046eeb8b31e08b3563 != logged=9f4a4f833b745ef2bea9d0c1a7d6a5b910360b9c73c604e7b8b696e0ced59610)",
+      "step 50: rolling_cmd_hash mismatch (replayed=6f750c923189409cdf0760912bd977fd52306f704a536b71edf3f0e669a5a1d5 != logged=bb1f55e22c8f8794592855e0f1681ea444c9e672a8f8b0d8c35ead68e3c6083e)",
+      "step 51: rolling_cmd_hash mismatch (replayed=e9ad704e543acc6547b15226c20916c896be133322d60cd56bc346350d8beaba != logged=d9550408dbdc20d7be69a707198408007748d12fc217e678afde171a7f0c225f)",
+      "step 52: rolling_cmd_hash mismatch (replayed=45595e71db81246a0470d7f8bfc03207847e2308afe4f225712072b505baffc6 != logged=cfdaf43c741821da237b874aa64cf81781ef3d6c4e47d658bb37325227ea15a5)",
+      "step 53: rolling_cmd_hash mismatch (replayed=b7c2639ad02b021a2c6cdc9ab2150a44f3ee189c00b1ce8f12d35e703de436b5 != logged=9ff51594f51442a7ff68a93ac47739eaeb8288ee98368bfb98538113c16509d3)",
+      "step 54: rolling_cmd_hash mismatch (replayed=025262f3efb52b3e9a44f3d07ab186e99b4e8829fb2de7c1a46703065854bf5b != logged=eaa3e6a58b506dc92fba9ffc6e6e0bcca4eaa871f96543e0ade314aca09acbd8)",
+      "step 55: rolling_cmd_hash mismatch (replayed=23686107a5b2af2d3550d5668350a1dc54e135a2bec46395e21a40886692103d != logged=5dd03265cf880083a85e10f4b8394eec078fbd8c70e9d71fad22d171715516db)",
+      "step 56: rolling_cmd_hash mismatch (replayed=f03e8e71ff1b04d1bb3248c7bb9b6c19d902f8f33507567678e7a239b52ca587 != logged=9644fb01f5181d3c870ec639ebac21ed19c8bfdf481953d5f2e776b4c1e368d9)",
+      "step 57: rolling_cmd_hash mismatch (replayed=2a7cdd67ac722bcf8c3137c18352e5108c0e1c44a34a5ccdd85dad3ab9c011be != logged=47c029809c2bd7f2e265d2d92f36e525552f39d52a3fc1715ef249f0aa0c3701)",
+      "step 58: rolling_cmd_hash mismatch (replayed=a8bb38beedf83eb653cd79414d453e712ffd293869b2fe665a64c1e228a1213b != logged=23054f139459b4ba90086b2f30d36bcc46f8b25d879087fcb809e30f85403d49)",
+      "step 59: rolling_cmd_hash mismatch (replayed=df33065762437bfb6dc61464f4dbf9e687a3283b9cb09b25c172d0271d947de6 != logged=9f8ed90e32687e4b5238f39ef34b03f1cf7f7e0a55520259f099ef773dcf1ffd)",
+      "step 60: rolling_cmd_hash mismatch (replayed=52259e724a31783a1c7c7ddf7f63b9b3b0b1d9574a9c14a303d2e3f3c7f53822 != logged=d428267e8b3901d5915ecd10d17bda90733b6a13a1a5c1db31ff8b84b24d5348)",
+      "step 61: rolling_cmd_hash mismatch (replayed=9c727880e2d2f2156b1eb622535b59ecec34def3105e4f4749b0cd7d7efe59c5 != logged=e1e3fd66126a408cdc928c9d06147a0206424251f4e18d83527f9ea4a5c4320a)",
+      "step 62: rolling_cmd_hash mismatch (replayed=3477546004a5169f76ad929e75911507c1614fb5041728c66e327200948c6706 != logged=9da28e91eeb6aa05a648aa452338d06af91c7be26dba68ae45d258cdd483474e)",
+      "step 63: rolling_cmd_hash mismatch (replayed=f5ac23fb40874581fb47021191cdb3fa068ed5e574eea842b3b74566b43c1760 != logged=5985d2d8e4802fb67234b7bbb998dc27d57079e5aba7baabc97b71fb3932e533)",
+      "step 64: rolling_cmd_hash mismatch (replayed=7f2648974142ab0159bb4fc5641a1792212d964829cd7b5eae93362351442eb0 != logged=f455295d407b5bbce41e02345ab315d51991b23ed32b54ed270c8025e2309ab9)"
+    ],
+    "detail": {
+      "checked": 65,
+      "within_1e_minus_6": 52,
+      "categorical": 0,
+      "peak": 0.0007246380000001107,
+      "first": 2,
+      "images": {
+        "9fd66224f1c7b6de049fe32b18d2b7c5c506e3d27c181d52cfe8a6af0353eea0": "885f98b31f20621cf3b86e9e257f109ce4924b788bf9c616a6d524bbbb3a4b24",
+        "6e99444f7fb4f720b70e01ec29fa5d0b00645c161c7f4445c93227a0c7c77f47": "4c50b456c230a3c6c971b9d0d06166730462ba8a7a2669583cbaff4cbaa84721",
+        "b332ca2e191aa7d4b56805fef71c6183d952af90bae3df0167cbc608d0c241bd": "30745c7d0925ab555dbfc09d0d0ff9f687db5af7c7e989268d34cae8960e3dae",
+        "0d71b0a6ef2bbcd9e37d1fd5c24cb1e7af88caa7a5e9a4212ac1307aed257825": "c5c439b98e5151ef52d96a3d83dc2eca862cd036c6689db4719d820813923f94",
+        "a37ce0e2e0a0f5901613af21c507817b7f746bd007186108bdd3d8a0a9e7783b": "532050611ca31fd1a9ffabdc30a531c3a3bef32d17820f726854072c5f852f75",
+        "b078cc35d1304ad7774d05bfbdedb3a30a3750ded8edfe2da0b6f730b2be812e": "86e675357188bd58ad2bf50a18024377913f376ef8528a3dbc4f72e84b94434b",
+        "506742092591eb214a9f5014d9564e298ebd61554396a0d9cfecb7a51c7cfa73": "be623475349894a2e88f698fdc150a4fb86e8e90b8b14b283f93941253a5324f",
+        "66e953130fe1cf29b45a12dba557530e67640b0e27074b7e173a65ef73a1ce73": "3c383e36789986974912fd8407ec1dd3e2526ce2cb8ebc60a02ae31a681f1e6a",
+        "7377507f4b8f96d73687088eb1368077787b746372be2b6a29a79ee261b6836a": "ca980ce9a8f55b26a343b9e22c4819d9ddcd737b6c4cfa5b769d15c2434f7f1c",
+        "b1819fcbba2a4d36bd7900806a52cb0af2fcb51db8af555403335c178051d7a3": "b286ec400924556c1b8e81309e68e95baefccff4ab5a865b73c603fd92f128c1"
+      }
+    }
+  },
+  "rows": [
+    {
+      "n": 1,
+      "kind": "look",
+      "actual": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+      "expected": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+      "exact": true,
+      "count": 2,
+      "chain": "a8b98be07dc859c491d5b1df955ae4d78350765e9e9c74910a875a2a627818a3",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 2,
+      "kind": "grasp",
+      "actual": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+      "expected": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+      "exact": true,
+      "count": 2,
+      "chain": "4af7f86c1a46f8a29c99faa41d6637e30a22a01646af2b96736910d254e9abbb",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 3,
+      "kind": "check",
+      "actual": "ecaee61efc5f64455f9521b6778e7ca11c5e8963ae5072c17eb9357539b3bb51",
+      "expected": "76febda698ab21f984e4206e3517d028c801537c613d08ba60172808f6c4e15b",
+      "exact": false,
+      "count": 2,
+      "chain": "de2bc1013c19459a08353b5771f88fe2ca77b0584c9daaa6e1788761a3f616b4",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.00006318199999999496,
+        0.00000711600000002921,
+        0.0007246380000001107
+      ]
+    },
+    {
+      "n": 4,
+      "kind": "move_joints",
+      "actual": "6cd3aa75ab46be423287ae81a32d7eb22f4e264e3c48b26e49fb2c0067fdc0c0",
+      "expected": "6cd3aa75ab46be423287ae81a32d7eb22f4e264e3c48b26e49fb2c0067fdc0c0",
+      "exact": true,
+      "count": 3,
+      "chain": "dddcda7924b27607952342ae1bdcf58f6bf85bfef162aef71e4c8e0a6d4e8b63",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 5,
+      "kind": "look",
+      "actual": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+      "expected": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+      "exact": true,
+      "count": 2,
+      "chain": "3a806fc2e87762327384f3d2b1181ba62617cee601d0b6f210890492999f2a48",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 6,
+      "kind": "check",
+      "actual": "791b032c3fa1a4869d06bbb61908f02a2aec36a045f6f7a511a7adfdb4680c3c",
+      "expected": "f50a8bbd7357efce292a1726a12004c108d3b59b9d708672186471960499ce85",
+      "exact": false,
+      "count": 2,
+      "chain": "8235152981d352bd6e63606eb97ba31a40b979bd405ff3d902736f35c3c8962a",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0007128349999999672,
+        0.00002554200000004503,
+        0.000640615000000011
+      ]
+    },
+    {
+      "n": 7,
+      "kind": "move_pose",
+      "actual": "e2b4474bee09b7f3639179862ad6e68f757076026292f293ce090865246606fb",
+      "expected": "22f80a04c4a708480fb47ad425fd151b46098ac1bc3d376cc2fa89da8dd69c98",
+      "exact": false,
+      "count": 3,
+      "chain": "67b0dc0cc7558924794de9c5aa8645f9f599312b6723f5fb3b490278ca08cccc",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0007128349999999672,
+        0.00002554200000004503,
+        0.000640615000000011
+      ]
+    },
+    {
+      "n": 8,
+      "kind": "check",
+      "actual": "f4d9f3ec572eb7420c2c280f3ef7f0e05bb0299c7f56fd221f8b290e0f8af411",
+      "expected": "d16f13dd49c0fb2a042f3c8b20f17d42a575f11aa74944735ad948ff8023eb7a",
+      "exact": false,
+      "count": 2,
+      "chain": "92df6c2f8154c2d5798bbcd3cc83a716ba5012feab5e10ea3945c0c142ab49c7",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0006814540000000258,
+        0.000024748000000018866,
+        0.000640615000000011
+      ]
+    },
+    {
+      "n": 9,
+      "kind": "check",
+      "actual": "c089d6c321cecd8499c7bc8f5c9d49a5a0899fb1ec6764ff5f0fbe4cda81fd86",
+      "expected": "db46b4eb28230469e24a920b9eea9581bc3405c27cec3e50893983a3cb860d58",
+      "exact": false,
+      "count": 2,
+      "chain": "ab2223da66d4c1181f9cbe954013f922cf520ce25f84ce130582dc3d722e218d",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0007128349999999672,
+        0.00002554200000004503,
+        0.000640615000000011
+      ]
+    },
+    {
+      "n": 10,
+      "kind": "check",
+      "actual": "c089d6c321cecd8499c7bc8f5c9d49a5a0899fb1ec6764ff5f0fbe4cda81fd86",
+      "expected": "db46b4eb28230469e24a920b9eea9581bc3405c27cec3e50893983a3cb860d58",
+      "exact": false,
+      "count": 2,
+      "chain": "73e17b85e2f9f59b3d54dc3660dc440e96e5b0ae62eda2475e3be4804bb7efc9",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0007128349999999672,
+        0.00002554200000004503,
+        0.000640615000000011
+      ]
+    },
+    {
+      "n": 11,
+      "kind": "move_pose",
+      "actual": "9e5f74cb3ae69ea8d493f006a6e3350e64af10704157f74f2dbfdb0f4f54a45a",
+      "expected": "6b83cd49be5a045c96935af14668557808c0efbdc225723cfba65d5dd8f5b590",
+      "exact": false,
+      "count": 3,
+      "chain": "ac12923fc14b53de2a2d34f54a0085b36d90cd56ed04a2aaacba61c30242a27c",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0007128349999999672,
+        0.00002554200000004503,
+        0.000640615000000011
+      ]
+    },
+    {
+      "n": 12,
+      "kind": "look",
+      "actual": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+      "expected": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+      "exact": true,
+      "count": 2,
+      "chain": "a708c56822db90c04c9a806ce107e6aba8207a30b54b34189a4e5f4fe51ed7a7",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 13,
+      "kind": "check",
+      "actual": "51fb30ecbcda91ae1d606e35a00b48a8f7dfb9be1925367f4dccd96518f47f64",
+      "expected": "366e0a73596f043b2965293407b326c348c239ce30a19414779b16baa1c31092",
+      "exact": false,
+      "count": 2,
+      "chain": "433032433d5d92c853ef6887ab81a1f59d3e034565b9706d2b30578763cae2aa",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0006814540000000258,
+        0.000024748000000018866,
+        0.000640615000000011
+      ]
+    },
+    {
+      "n": 14,
+      "kind": "check",
+      "actual": "51fb30ecbcda91ae1d606e35a00b48a8f7dfb9be1925367f4dccd96518f47f64",
+      "expected": "366e0a73596f043b2965293407b326c348c239ce30a19414779b16baa1c31092",
+      "exact": false,
+      "count": 2,
+      "chain": "1e94ddc1fa74222d8a957a4f2b9fa80212989389825045128ac90d6c65f75f74",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0006814540000000258,
+        0.000024748000000018866,
+        0.000640615000000011
+      ]
+    },
+    {
+      "n": 15,
+      "kind": "move_pose",
+      "actual": "b49879102660f42a6a4c2769fe1835e353104c5dc913008a082d83547fdb7525",
+      "expected": "8760e4b805a8317340eb917fb55f02fd4ee299e2097a60fd083f93b663fc0922",
+      "exact": false,
+      "count": 3,
+      "chain": "6f898a4a6857f37cd891270e4d4c158ec5d14b6b1e29510e3da78b38756de0bb",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0006814540000000258,
+        0.000024748000000018866,
+        0.000640615000000011
+      ]
+    },
+    {
+      "n": 16,
+      "kind": "grasp",
+      "actual": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+      "expected": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+      "exact": true,
+      "count": 2,
+      "chain": "1fdb385fb4261008ed38f41ca1190e1f39047cd760edc7ee0c4bca42c0e49519",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 17,
+      "kind": "check",
+      "actual": "042a8cc1eac20b97af89ee22c5b268ccde63d429f953202e9e1c08ddb6a38003",
+      "expected": "815fdc8d492cf6fcfba83115017ebe8a4e79363a5ae937e64222036a89ce5ae8",
+      "exact": false,
+      "count": 2,
+      "chain": "e08a70345472cf83b7c00e82796889cd1a6b7c558aa3fdb5d016cc445dd189eb",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0003407260000000134,
+        0.000012426000000009818,
+        0.0003203070000001862
+      ]
+    },
+    {
+      "n": 18,
+      "kind": "check",
+      "actual": "042a8cc1eac20b97af89ee22c5b268ccde63d429f953202e9e1c08ddb6a38003",
+      "expected": "815fdc8d492cf6fcfba83115017ebe8a4e79363a5ae937e64222036a89ce5ae8",
+      "exact": false,
+      "count": 2,
+      "chain": "8f1972d6a9caa2342bae8500108284937d3ba1c22b707a3f1fb0cfa99ddb2c44",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0003407260000000134,
+        0.000012426000000009818,
+        0.0003203070000001862
+      ]
+    },
+    {
+      "n": 19,
+      "kind": "move_pose",
+      "actual": "8c4c2e16dc172a6ccbbb089fd945477e2f282708f0e1c7914f34b5bba72e8d56",
+      "expected": "4b703552daef7e7ef823451aa6811bf43973dcf65f418c7c4bed3e985673225a",
+      "exact": false,
+      "count": 3,
+      "chain": "e617348ec49627dd869fb1aa6cb004e405e600d91c77d3f9a9391ccffcfcc47a",
+      "tolerant": false,
+      "fields": [
+        "position_m[0]",
+        "position_m[1]",
+        "rpy_rad[2]"
+      ],
+      "deltas": [
+        0.0003407260000000134,
+        0.000012426000000009818,
+        0.0003203070000001862
+      ]
+    },
+    {
+      "n": 20,
+      "kind": "check",
+      "actual": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+      "expected": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+      "exact": true,
+      "count": 2,
+      "chain": "79ee7749bc91931a5f1360831705f47da7f4cd5635f494841f8266459672b8db",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 21,
+      "kind": "check",
+      "actual": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+      "expected": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+      "exact": true,
+      "count": 2,
+      "chain": "6502aa53da517ca21dd51186dbd59fa126286394f4820ea7de160952d71b5372",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 22,
+      "kind": "move_pose",
+      "actual": "4d6ce6eb7fd14eeea9555c7ef85fa26163eff0d8026c91e342fae98521ce381e",
+      "expected": "4d6ce6eb7fd14eeea9555c7ef85fa26163eff0d8026c91e342fae98521ce381e",
+      "exact": true,
+      "count": 3,
+      "chain": "3561a72515208d0e95fa753251e4cdfb825cc1225d35f94b0f522a4b1389d118",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 23,
+      "kind": "look",
+      "actual": "28f56ca104ebebc73b02ad8a81c5178c4d7dda91742c9271f899f18b473b72a7",
+      "expected": "28f56ca104ebebc73b02ad8a81c5178c4d7dda91742c9271f899f18b473b72a7",
+      "exact": true,
+      "count": 2,
+      "chain": "0591860ec1a8ea7f19f0d416ee958a09901f4ee6613d30a26b8327b52f5a85ce",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 24,
+      "kind": "grasp",
+      "actual": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+      "expected": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+      "exact": true,
+      "count": 2,
+      "chain": "1e66e2da5b398ce87a4c883be9a6f1d14f0cb770430e4e7faeadbbd9609eb856",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 25,
+      "kind": "check",
+      "actual": "f77f63979b0087cd40b589d41506051eb07d98eac907a618a16538e505f2ecff",
+      "expected": "f77f63979b0087cd40b589d41506051eb07d98eac907a618a16538e505f2ecff",
+      "exact": true,
+      "count": 2,
+      "chain": "20e3e0e61afe6c83416fb03cc69867e9b007c690488d1a66d6697f0f67b1fb22",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 26,
+      "kind": "move_joints",
+      "actual": "f36e813a8978d4e17cf0c48439a768d8e2af873f1d691c657dd57b6b176ccdbf",
+      "expected": "f36e813a8978d4e17cf0c48439a768d8e2af873f1d691c657dd57b6b176ccdbf",
+      "exact": true,
+      "count": 3,
+      "chain": "62a08409ffcbb28055425bb1bf53a83991315ca529fd3587c482f400e617d5de",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 27,
+      "kind": "check",
+      "actual": "194808799693116bcedac032ae6f28dae85a6a02b2682efdc2d048b74a15384c",
+      "expected": "194808799693116bcedac032ae6f28dae85a6a02b2682efdc2d048b74a15384c",
+      "exact": true,
+      "count": 2,
+      "chain": "222d6ce204a8a6a413f3de3cc60ce4b518e68ad1a2654a2a18fd15f2453e1a41",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 28,
+      "kind": "move_joints",
+      "actual": "a3a7f3d169351e48eb8ddeb481bd4c17fef93708168cbac478b0c7e579960f94",
+      "expected": "a3a7f3d169351e48eb8ddeb481bd4c17fef93708168cbac478b0c7e579960f94",
+      "exact": true,
+      "count": 3,
+      "chain": "9491712b70db5b6e303970e5ea7576151515ccb0334e22c2bfb443b3d7fc178a",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 29,
+      "kind": "check",
+      "actual": "0f6fdd164f67991d49f0421ffc50b0fcfb3bb580452f5bcc84f88fdea44f21b3",
+      "expected": "0f6fdd164f67991d49f0421ffc50b0fcfb3bb580452f5bcc84f88fdea44f21b3",
+      "exact": true,
+      "count": 2,
+      "chain": "59aa041155ac883b9d2210dcda9af022d77305525f13b9c12ada6d3ffccb6d75",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 30,
+      "kind": "move_joints",
+      "actual": "3d90564295b383b888edbdc59a3b50125a324fcf40ddb6397a602422235df99c",
+      "expected": "3d90564295b383b888edbdc59a3b50125a324fcf40ddb6397a602422235df99c",
+      "exact": true,
+      "count": 3,
+      "chain": "b693709a919e362fd90d0f49102ee19c77dbf13fa501e8509324829a7fb4ed2d",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 31,
+      "kind": "check",
+      "actual": "adc40553336484683d9189848aeadd8dc229347d339de4bfa0ab617d29a80de4",
+      "expected": "adc40553336484683d9189848aeadd8dc229347d339de4bfa0ab617d29a80de4",
+      "exact": true,
+      "count": 2,
+      "chain": "9fadea0aa6f7c54c806fe127595987a2f69c1ddb30b09c7956456a2928f083fc",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 32,
+      "kind": "move_pose",
+      "actual": "e58afd141db10c441ae52e66ea10ef1acb8abc609a69046da65103da6879f180",
+      "expected": "e58afd141db10c441ae52e66ea10ef1acb8abc609a69046da65103da6879f180",
+      "exact": true,
+      "count": 3,
+      "chain": "998ee5ef742565aaee1942240cd1b69185cd410229021101022ad90583783cb5",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 33,
+      "kind": "move_pose",
+      "actual": "7ac9e766e8d660f25cb0723eadc0261e0809cd55654f73d5f8df80cb0c576d4f",
+      "expected": "7ac9e766e8d660f25cb0723eadc0261e0809cd55654f73d5f8df80cb0c576d4f",
+      "exact": true,
+      "count": 3,
+      "chain": "4c2501029f965d7bfb1ca3ee6fd76f5a0bb2eb633e5d629916c995a1e60d5df9",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 34,
+      "kind": "grasp",
+      "actual": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+      "expected": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+      "exact": true,
+      "count": 2,
+      "chain": "72cd18ccdab7741cf995a27f812dfaf82aaa21b95cfef22fe3eed1ba4549dda3",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 35,
+      "kind": "move_pose",
+      "actual": "c5056a77bb20fffe8c26f47ac0a47dfdffbdb294da84d628abe4a397d3f7a62b",
+      "expected": "c5056a77bb20fffe8c26f47ac0a47dfdffbdb294da84d628abe4a397d3f7a62b",
+      "exact": true,
+      "count": 3,
+      "chain": "afc01b77a62d24df1007a569d15e18b8b88c5bb68e8ce8b30f5c6dca68c03b39",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 36,
+      "kind": "grasp",
+      "actual": "2017cee13e7690c4ce828bef5915e16ac3c264eee3f31fa7ae65a075316abf17",
+      "expected": "2017cee13e7690c4ce828bef5915e16ac3c264eee3f31fa7ae65a075316abf17",
+      "exact": true,
+      "count": 2,
+      "chain": "979ba35aa3816f2b7b58fcf02a86b17b8bb25ee97fd44a3a06026fb1f5c5290a",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 37,
+      "kind": "move_pose",
+      "actual": "f608bfc906fc9aaba47964526bd4e029329c60929c5f0ec463833bc20ec12abf",
+      "expected": "f608bfc906fc9aaba47964526bd4e029329c60929c5f0ec463833bc20ec12abf",
+      "exact": true,
+      "count": 3,
+      "chain": "db9644f6771abad604029c78d7e09a9b02cc08d29d276837c2f767594207bbb4",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 38,
+      "kind": "move_pose",
+      "actual": "b27c7746369ea690f5c3f1d87576d229aeb99f2b92d72a75ad08b3fe94d17321",
+      "expected": "b27c7746369ea690f5c3f1d87576d229aeb99f2b92d72a75ad08b3fe94d17321",
+      "exact": true,
+      "count": 3,
+      "chain": "85cf1d7b0c63ea11415739ae398959ba7f92231622c4b6b5b7973cb09a051e16",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 39,
+      "kind": "grasp",
+      "actual": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+      "expected": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+      "exact": true,
+      "count": 2,
+      "chain": "4e46d367398c3d504198868a20f58d3718771e256ec00ac31f57913b1e59d390",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 40,
+      "kind": "move_pose",
+      "actual": "dff43096df7b8cb4a7f91a8564a1b9c030f916284492927ccc431edf64d75e42",
+      "expected": "dff43096df7b8cb4a7f91a8564a1b9c030f916284492927ccc431edf64d75e42",
+      "exact": true,
+      "count": 3,
+      "chain": "7a1dc43c031f690f518aa60f75ec1407b9ed16daf1b3f9f87610c326ed457685",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 41,
+      "kind": "move_pose",
+      "actual": "ddfa2f894e33091c4156653de9c28dccbd8a9f3415b3c770afe1441c6fccfef7",
+      "expected": "ddfa2f894e33091c4156653de9c28dccbd8a9f3415b3c770afe1441c6fccfef7",
+      "exact": true,
+      "count": 3,
+      "chain": "7aad4eece61d1f276d8045bdc6d621dc5bfa667c7aa8609280d74feae2b04c57",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 42,
+      "kind": "move_pose",
+      "actual": "b928999fb6cf1fea9ef8cad4e322c6e3b9f189e2b58c0c98fb1d32b8c224407b",
+      "expected": "b928999fb6cf1fea9ef8cad4e322c6e3b9f189e2b58c0c98fb1d32b8c224407b",
+      "exact": true,
+      "count": 3,
+      "chain": "37f39950282f1f3715232df26e959f9717d3146ccc966a903c67851659e52d70",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 43,
+      "kind": "grasp",
+      "actual": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+      "expected": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+      "exact": true,
+      "count": 2,
+      "chain": "ddcec77d568a7fdba045d3ade5efc773abf7a75860895b372b4336690653a6b8",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 44,
+      "kind": "move_pose",
+      "actual": "64b03e4341dfcde19a962ce08ff24496bb69a17826578840f24f2d5964ccc807",
+      "expected": "64b03e4341dfcde19a962ce08ff24496bb69a17826578840f24f2d5964ccc807",
+      "exact": true,
+      "count": 3,
+      "chain": "c325eb0e3259513dbb00908647ca55768e284a7da8b0cd7f07d6a914bd851465",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 45,
+      "kind": "move_pose",
+      "actual": "831e9f4d0c7837da40875248a1d3265ad929c556d84f5521903642a560cce8d2",
+      "expected": "831e9f4d0c7837da40875248a1d3265ad929c556d84f5521903642a560cce8d2",
+      "exact": true,
+      "count": 3,
+      "chain": "2cad9c780841c8d4ae90770a7226607d131549efa0dc8a98b3288bc3026bc094",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 46,
+      "kind": "grasp",
+      "actual": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+      "expected": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+      "exact": true,
+      "count": 2,
+      "chain": "179d3741e7cb0d640ffd8a7bb6c8ef9a4d41a1ac2fd94422cc53d852f6333e58",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 47,
+      "kind": "check",
+      "actual": "5754c07571e3904d1a2d91bf7b7b46e52acb95046a118f502d6f5a070f2de581",
+      "expected": "5754c07571e3904d1a2d91bf7b7b46e52acb95046a118f502d6f5a070f2de581",
+      "exact": true,
+      "count": 2,
+      "chain": "df633464e8536167ff099c529f492bcd23a901b92700192551620f974e844b7a",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 48,
+      "kind": "move_pose",
+      "actual": "95722280c99f338135d833398cb1121b1500256d4bce2844a1391d260ab18160",
+      "expected": "95722280c99f338135d833398cb1121b1500256d4bce2844a1391d260ab18160",
+      "exact": true,
+      "count": 3,
+      "chain": "165e09f60c81fb2b48181aec9927e15f89890ee7c3010508b7e05a39298dfacd",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 49,
+      "kind": "grasp",
+      "actual": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+      "expected": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+      "exact": true,
+      "count": 2,
+      "chain": "6023897b389cfd2409ab792d0308fea7b8ac1b55e68180417d64e4adac6a80d5",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 50,
+      "kind": "move_pose",
+      "actual": "3b027fac36e6777cfcb23301fdcf9cdd1db184b52a9112fce7ba2a97687df47b",
+      "expected": "3b027fac36e6777cfcb23301fdcf9cdd1db184b52a9112fce7ba2a97687df47b",
+      "exact": true,
+      "count": 3,
+      "chain": "8e5e9cea6b93d7028f2bed2ccb69aa9b959c38c877daa3046eeb8b31e08b3563",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 51,
+      "kind": "move_pose",
+      "actual": "fea07c243ce6ca029675f2280ffc511e48b0d7433823c326173db64c5405a190",
+      "expected": "fea07c243ce6ca029675f2280ffc511e48b0d7433823c326173db64c5405a190",
+      "exact": true,
+      "count": 3,
+      "chain": "6f750c923189409cdf0760912bd977fd52306f704a536b71edf3f0e669a5a1d5",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 52,
+      "kind": "move_pose",
+      "actual": "02830d050747ee182b982aac4f72568c70517993f7a09e0447540d56be04ec4f",
+      "expected": "02830d050747ee182b982aac4f72568c70517993f7a09e0447540d56be04ec4f",
+      "exact": true,
+      "count": 3,
+      "chain": "e9ad704e543acc6547b15226c20916c896be133322d60cd56bc346350d8beaba",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 53,
+      "kind": "move_pose",
+      "actual": "29512735048007cc30c28b01e10b4d627f82d0d3f98af252c7d8887836fa0c51",
+      "expected": "29512735048007cc30c28b01e10b4d627f82d0d3f98af252c7d8887836fa0c51",
+      "exact": true,
+      "count": 3,
+      "chain": "45595e71db81246a0470d7f8bfc03207847e2308afe4f225712072b505baffc6",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 54,
+      "kind": "grasp",
+      "actual": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+      "expected": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+      "exact": true,
+      "count": 2,
+      "chain": "b7c2639ad02b021a2c6cdc9ab2150a44f3ee189c00b1ce8f12d35e703de436b5",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 55,
+      "kind": "check",
+      "actual": "8a9e88366889442baaaa638ae81412949964a85de47a5d6eb1ff0ef9832156cf",
+      "expected": "8a9e88366889442baaaa638ae81412949964a85de47a5d6eb1ff0ef9832156cf",
+      "exact": true,
+      "count": 2,
+      "chain": "025262f3efb52b3e9a44f3d07ab186e99b4e8829fb2de7c1a46703065854bf5b",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 56,
+      "kind": "move_pose",
+      "actual": "d7b132672a3ebd361a3faafbe10a106ff64b57c5a3597ed78254d425924615e3",
+      "expected": "d7b132672a3ebd361a3faafbe10a106ff64b57c5a3597ed78254d425924615e3",
+      "exact": true,
+      "count": 3,
+      "chain": "23686107a5b2af2d3550d5668350a1dc54e135a2bec46395e21a40886692103d",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 57,
+      "kind": "look",
+      "actual": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+      "expected": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+      "exact": true,
+      "count": 2,
+      "chain": "f03e8e71ff1b04d1bb3248c7bb9b6c19d902f8f33507567678e7a239b52ca587",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 58,
+      "kind": "grasp",
+      "actual": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+      "expected": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+      "exact": true,
+      "count": 2,
+      "chain": "2a7cdd67ac722bcf8c3137c18352e5108c0e1c44a34a5ccdd85dad3ab9c011be",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 59,
+      "kind": "check",
+      "actual": "f5199ec097dffb6db02654c58f901599eb9220d98c79fb82b634573afa6dd527",
+      "expected": "f5199ec097dffb6db02654c58f901599eb9220d98c79fb82b634573afa6dd527",
+      "exact": true,
+      "count": 2,
+      "chain": "a8bb38beedf83eb653cd79414d453e712ffd293869b2fe665a64c1e228a1213b",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 60,
+      "kind": "move_pose",
+      "actual": "e3cca892e5a43e48de727fb735830992fa3d23bad7da09ff2cf59b2fd30fa463",
+      "expected": "e3cca892e5a43e48de727fb735830992fa3d23bad7da09ff2cf59b2fd30fa463",
+      "exact": true,
+      "count": 3,
+      "chain": "df33065762437bfb6dc61464f4dbf9e687a3283b9cb09b25c172d0271d947de6",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 61,
+      "kind": "check",
+      "actual": "7b4597d4f13b9b9b3f10e5be731d99c772f2492807015b3421c5fb551180664e",
+      "expected": "7b4597d4f13b9b9b3f10e5be731d99c772f2492807015b3421c5fb551180664e",
+      "exact": true,
+      "count": 2,
+      "chain": "52259e724a31783a1c7c7ddf7f63b9b3b0b1d9574a9c14a303d2e3f3c7f53822",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 62,
+      "kind": "move_pose",
+      "actual": "6cbde37e73fa6c8de2c1d19c21f96b231a9e39043c487c1de66be1ab72d21b53",
+      "expected": "6cbde37e73fa6c8de2c1d19c21f96b231a9e39043c487c1de66be1ab72d21b53",
+      "exact": true,
+      "count": 3,
+      "chain": "9c727880e2d2f2156b1eb622535b59ecec34def3105e4f4749b0cd7d7efe59c5",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 63,
+      "kind": "look",
+      "actual": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+      "expected": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+      "exact": true,
+      "count": 2,
+      "chain": "3477546004a5169f76ad929e75911507c1614fb5041728c66e327200948c6706",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 64,
+      "kind": "look",
+      "actual": "4ebbe0b64b350308018362bd08501560a7ae32d730b7ce93b824490148911d3f",
+      "expected": "4ebbe0b64b350308018362bd08501560a7ae32d730b7ce93b824490148911d3f",
+      "exact": true,
+      "count": 2,
+      "chain": "f5ac23fb40874581fb47021191cdb3fa068ed5e574eea842b3b74566b43c1760",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    },
+    {
+      "n": 65,
+      "kind": "done",
+      "actual": "f575b870bbc1568c7fe842722f711feadf1b73ba966895b232bcbc526ffd4824",
+      "expected": "f575b870bbc1568c7fe842722f711feadf1b73ba966895b232bcbc526ffd4824",
+      "exact": true,
+      "count": 1,
+      "chain": "7f2648974142ab0159bb4fc5641a1792212d964829cd7b5eae93362351442eb0",
+      "tolerant": true,
+      "fields": [],
+      "deltas": []
+    }
+  ],
+  "evidence": {
+    "events": 594,
+    "keys": {
+      "restore": 65,
+      "policy": 65,
+      "fault": 65,
+      "estimate": 65,
+      "select": 65,
+      "send": 65,
+      "exact": 65,
+      "chain": 65,
+      "reply": 64,
+      "wrist": 1,
+      "brace": 1,
+      "engage": 2,
+      "pull": 3,
+      "proof": 2,
+      "verified": 1
+    },
+    "calls": {
+      "act": 65,
+      "run": 65,
+      "brace": 23,
+      "capture": 14,
+      "fault": 65,
+      "update": 65,
+      "from_images": 65,
+      "transported": 65,
+      "supported": 72,
+      "tracked_angle": 65,
+      "classify_latch": 134,
+      "rz": 238,
+      "ry": 115,
+      "frame_fresh": 13,
+      "start_pose": 2,
+      "box": 5,
+      "flat_pose": 71,
+      "pin": 5,
+      "check_result": 64,
+      "frame_key": 12,
+      "projection": 8,
+      "box_pose": 9,
+      "patch": 33,
+      "rectangle": 131,
+      "minAreaRect": 163,
+      "open_rack": 8,
+      "rim_supported": 3,
+      "collar_center": 3,
+      "hazards": 4,
+      "transfer": 12,
+      "pin_pose": 11,
+      "world_pose": 30,
+      "wrist_box": 2,
+      "clear_route": 6,
+      "metal": 24,
+      "tool": 58,
+      "brace_pose": 4,
+      "blade_size": 6,
+      "blade_bounds": 6,
+      "edge": 168,
+      "center_jaws": 5,
+      "guarded_metal": 5,
+      "metal_wrist_offset": 1,
+      "qualified": 1,
+      "slide_to_work": 7,
+      "qualify_pin": 1,
+      "engage": 20,
+      "grip": 6,
+      "__init__": 3,
+      "guard": 18,
+      "view": 3,
+      "checked_piper": 6,
+      "piper": 15,
+      "pose": 13,
+      "release": 6,
+      "open_lid": 22,
+      "lower_brace": 5,
+      "carry": 1,
+      "carry_pose": 1,
+      "withdraw": 5,
+      "corr": 84,
+      "rack_proof": 2
+    },
+    "reads": {
+      "pin_effort_nm": {
+        "n": 74,
+        "value": 1
+      },
+      "j5_limit_nm": {
+        "n": 150,
+        "value": 4.6
+      },
+      "load_limit_n": {
+        "n": 152,
+        "value": 26
+      },
+      "pin_open_mm": {
+        "n": 2,
+        "value": 95
+      },
+      "metal_load_limit_n": {
+        "n": 8,
+        "value": 32
+      },
+      "pin_pitch_deg": {
+        "n": 3,
+        "value": 18
+      },
+      "pin_y_mm": {
+        "n": 3,
+        "value": 34
+      },
+      "pin_z_mm": {
+        "n": 3,
+        "value": 16
+      },
+      "pin_close_mm": {
+        "n": 5,
+        "value": 77
+      },
+      "ready_gap_mm": {
+        "n": 2,
+        "value": 45
+      },
+      "latch_roll_deg": {
+        "n": 3,
+        "value": 90
+      },
+      "retry_count": {
+        "n": 1,
+        "value": 5
+      },
+      "edge_x_mm": {
+        "n": 3,
+        "value": -32.5
+      },
+      "edge_z_mm": {
+        "n": 3,
+        "value": 48.5
+      },
+      "latch_yaw_deg": {
+        "n": 2,
+        "value": 0
+      },
+      "latch_pitch_deg": {
+        "n": 2,
+        "value": 20
+      },
+      "sweep_pitch_deg": {
+        "n": 2,
+        "value": 20
+      },
+      "bite_gap_mm": {
+        "n": 2,
+        "value": 20
+      },
+      "bite_effort_nm": {
+        "n": 5,
+        "value": 2.4
+      },
+      "outward_mm": {
+        "n": 1,
+        "value": 3.8
+      },
+      "unhook_mm": {
+        "n": 1,
+        "value": 10
+      },
+      "sweep_gap_mm": {
+        "n": 1,
+        "value": 33.5
+      },
+      "sweep_speed": {
+        "n": 6,
+        "value": 0.135
+      },
+      "low_gap_mm": {
+        "n": 3,
+        "value": 73
+      }
+    },
+    "steps": 0,
+    "images": 10,
+    "actions": 65,
+    "arms": 0
+  }
+}

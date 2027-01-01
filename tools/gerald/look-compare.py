@@ -143,8 +143,12 @@ def main():
                 for k in ('seed','task','native','native_steps','native_line'):
                     assert row[k]==prior[k], (ident,k,row[k],prior[k])
                 if prior['chrome']!='':
-                    for k in ('chrome','chrome_steps','chrome_line'):
-                        assert row[k]==prior[k], (ident,k,row[k],prior[k])
+                    first = load(args.full / (ident + '.chrome.json'))
+                    # 'commands' and 'images' hash the complete sequences. Compare
+                    # after each closed loop, before considering fixed RGB tests.
+                    for k in ('chrome','ok','steps','err','fault','branch','calls',
+                              'cameras','observations','commands','images'):
+                        assert first[k] == live[k], (ident, k)
             rows[ident]=row
     assert len(rows)==3016
     if args.require_full_browser:

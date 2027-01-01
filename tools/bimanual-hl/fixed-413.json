@@ -1,0 +1,3616 @@
+{
+  "browser": "159.0.8154.113",
+  "rect": true,
+  "experiments": [
+    {
+      "index": 31,
+      "seed": 10009,
+      "version": "r12",
+      "frames": 6,
+      "steps": 67,
+      "digest": "5e6479ad8434acd21cf386d85b28e5ddb00d22591febb74e1c2906e8b610dd48",
+      "tested": 67,
+      "same": 67,
+      "kind": 67,
+      "phase": 67,
+      "first": null,
+      "closed_loop": {
+        "actions": 37,
+        "first_observation": 1,
+        "first_action": 2,
+        "first_kind": 35,
+        "first_phase": 35
+      },
+      "rows": [
+        {
+          "index": 0,
+          "obs": "dd200cae34acfb4a6379e9f5b5911513147dc07ecef24538bba6f6432d407973",
+          "kind_ref": "look",
+          "phase_ref": "inspect",
+          "expected": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+          "actual": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 1,
+          "obs": "26c9687a23af02fc4f56f3feb3dfd80e40d0a170404e90e631a8a29a0b13e39d",
+          "kind_ref": "grasp",
+          "phase_ref": "inspect",
+          "expected": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+          "actual": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 2,
+          "obs": "33f302c17b70ad4838c20e9db6cdcb10f0e2a0f48a72afed51a559a23254a669",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "8014096d8d64b5b0e3fe5a455a3f1f2faa95bb09840b63cc5838243609a0bb7c",
+          "actual": "8014096d8d64b5b0e3fe5a455a3f1f2faa95bb09840b63cc5838243609a0bb7c",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 3,
+          "obs": "1d127d39b3d8dbc7e327181eafd04b43174e9e529516ba6f2a30dddf9af65a77",
+          "kind_ref": "move_joints",
+          "phase_ref": "approach",
+          "expected": "896cb6720668ce9f5fc7e15c61054f72091f2c9082bc6ab8adec4ecd733c7ce3",
+          "actual": "896cb6720668ce9f5fc7e15c61054f72091f2c9082bc6ab8adec4ecd733c7ce3",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 4,
+          "obs": "283a0605513a8423e099ae1b99653a77897eee987223b3796977a97d28e96ba9",
+          "kind_ref": "look",
+          "phase_ref": "approach",
+          "expected": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "actual": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 5,
+          "obs": "bcf5a8c728e3cd85d9ca123a160942f223afd92603ffc42fc2419d738582542c",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "af37f4bd0a768cbc40f8c62cbf458d24568ae11b648cc567dcb15620967c5c7e",
+          "actual": "af37f4bd0a768cbc40f8c62cbf458d24568ae11b648cc567dcb15620967c5c7e",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 1.1102230246251565e-16
+          }
+        },
+        {
+          "index": 6,
+          "obs": "f0436b4a51ddd16f30daf503a510938317503532f254d76f90d277cf118d96ce",
+          "kind_ref": "move_pose",
+          "phase_ref": "approach",
+          "expected": "75abad26d025b5b3c8177bfa7c3d31d02de8b06775337319bac8e8369bb1f113",
+          "actual": "75abad26d025b5b3c8177bfa7c3d31d02de8b06775337319bac8e8369bb1f113",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 1.1102230246251565e-16
+          }
+        },
+        {
+          "index": 7,
+          "obs": "30dd6fc1ac0e19be60cc66d5bdba512c079ce603fcbca8988d0160655ac7f66f",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "ebae02c5aedc10e1ff1e4692f8c1e8e0e01aeb6d6bef9f294fc9f789a88eb68e",
+          "actual": "ebae02c5aedc10e1ff1e4692f8c1e8e0e01aeb6d6bef9f294fc9f789a88eb68e",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 8,
+          "obs": "e2482c9fedf2b331ba79dcb51aae5284f64a4c2459c94333dbc63a34c910c6c1",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "bcb3e5cd0e59e02f6b9e8fe047a7e83188a97e253e4b8b8ed7f48322fe3b9761",
+          "actual": "bcb3e5cd0e59e02f6b9e8fe047a7e83188a97e253e4b8b8ed7f48322fe3b9761",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 9,
+          "obs": "d4ed44a0df269ca6ff3ce6f00d0493d617b25e94c94e26ad792fe6f8625081a4",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "bcb3e5cd0e59e02f6b9e8fe047a7e83188a97e253e4b8b8ed7f48322fe3b9761",
+          "actual": "bcb3e5cd0e59e02f6b9e8fe047a7e83188a97e253e4b8b8ed7f48322fe3b9761",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 10,
+          "obs": "916ba159b13a33545a467c400272d3cf6c78c0f2651e07e878662d20306b697f",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "d98aea97f142520c96071698cfb5f59c986aa9690191175173651a20797c81c1",
+          "actual": "d98aea97f142520c96071698cfb5f59c986aa9690191175173651a20797c81c1",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 11,
+          "obs": "f706b48d601b96996a1320e23ebbb60131082e230c60fcd04b2848a7b961fd94",
+          "kind_ref": "look",
+          "phase_ref": "brace",
+          "expected": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+          "actual": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 12,
+          "obs": "41ad8cbb4ad747d03857e5f74d5add6f2a236c93f8480cd1a17fdddd0d604ac1",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "a9be69d2d286d632e6532a207070b5a19b1315ddd7197627cbb684cdbfb87c71",
+          "actual": "a9be69d2d286d632e6532a207070b5a19b1315ddd7197627cbb684cdbfb87c71",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 13,
+          "obs": "c3f8e871dd95381e3ae628872408ec862fd00940f93f603893b90aa8ecd0068b",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "a9be69d2d286d632e6532a207070b5a19b1315ddd7197627cbb684cdbfb87c71",
+          "actual": "a9be69d2d286d632e6532a207070b5a19b1315ddd7197627cbb684cdbfb87c71",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 14,
+          "obs": "6f7319da5907c2bbc145a44f1673790a3c8a734cdf25f5af5dcc89f317bd3d24",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "2e77ef49f7e8fd62877c7b63e702642a6f46333c0a3c5a7e5e94e780d1b036d1",
+          "actual": "2e77ef49f7e8fd62877c7b63e702642a6f46333c0a3c5a7e5e94e780d1b036d1",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 15,
+          "obs": "027b5ed17b7cb883c61f30f9cc5b3dcfc3e81513313b9bdc3c9cfc5777364237",
+          "kind_ref": "grasp",
+          "phase_ref": "brace",
+          "expected": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+          "actual": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 16,
+          "obs": "a68ee41e7154bc48dc216c8a9f9736997d6e993131f0bb727e41bd8dd05844c8",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "37dfef0886b5c87c0bdc59aa49d5487c7cc5d9c795d525087c99b28b6f0900c6",
+          "actual": "37dfef0886b5c87c0bdc59aa49d5487c7cc5d9c795d525087c99b28b6f0900c6",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 17,
+          "obs": "dab5463d0ed16c23db502ddbcae900eb5879839a3323242c5b5677e4e73f185f",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "37dfef0886b5c87c0bdc59aa49d5487c7cc5d9c795d525087c99b28b6f0900c6",
+          "actual": "37dfef0886b5c87c0bdc59aa49d5487c7cc5d9c795d525087c99b28b6f0900c6",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 18,
+          "obs": "01a60372a37679b1c2388d7dba9ac05789266b9f7830bdcf28e5b6de688652e8",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "d89008f493ab957eb29fae1e51659c34a83ba1ee474499e915a1006c5bb6459e",
+          "actual": "d89008f493ab957eb29fae1e51659c34a83ba1ee474499e915a1006c5bb6459e",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 19,
+          "obs": "e9d8dc1e95bf3e76b40f86c6f87d1dccd93328353bc71e3d8e2a2f671e793562",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+          "actual": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 20,
+          "obs": "78a8a016f14c0730167c1bcc0f7f851e566bc1acb0f89e7c19af260669df51c5",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+          "actual": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 21,
+          "obs": "fb76fbd4c9258a1865bda035c40e86452dd0a23709e19b6d9dd34057549d6fc1",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "4d6ce6eb7fd14eeea9555c7ef85fa26163eff0d8026c91e342fae98521ce381e",
+          "actual": "4d6ce6eb7fd14eeea9555c7ef85fa26163eff0d8026c91e342fae98521ce381e",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 22,
+          "obs": "a35e668de517a8ec98ea19c789a101eaae7253c00e2c80348534503f890fa56f",
+          "kind_ref": "look",
+          "phase_ref": "engage",
+          "expected": "28f56ca104ebebc73b02ad8a81c5178c4d7dda91742c9271f899f18b473b72a7",
+          "actual": "28f56ca104ebebc73b02ad8a81c5178c4d7dda91742c9271f899f18b473b72a7",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 23,
+          "obs": "e2bde132355d5aed621e65263388a3ca8c468d52b9de5910d4788c8488d02212",
+          "kind_ref": "grasp",
+          "phase_ref": "engage",
+          "expected": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+          "actual": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 24,
+          "obs": "c9d32615d8eb3587d2370a2032446f0ebae7c4a50e89619b11d2efe3893fcb3c",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "c34fc39099f7a7ed92843e92283c141d4a71e69ffbb02b70e461f37d70d9cf32",
+          "actual": "c34fc39099f7a7ed92843e92283c141d4a71e69ffbb02b70e461f37d70d9cf32",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 25,
+          "obs": "dbe3ff03c9bbc85e343f71b6a28228a1a3a3fedc4d9743a0a8b508bd8c4d020a",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "e11d44cbf261f51c5d5a2b206cc334d09cc60c0fabff998da6a9621d7f7f2a3f",
+          "actual": "e11d44cbf261f51c5d5a2b206cc334d09cc60c0fabff998da6a9621d7f7f2a3f",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 26,
+          "obs": "f969722a31f77daa93ff1845231ce5faebd13541d24dbdf080e93637dbbc2522",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "26e6a7145581c892805b309c1c58bbb69c785b779f164c3ce7e22079b8588bfc",
+          "actual": "26e6a7145581c892805b309c1c58bbb69c785b779f164c3ce7e22079b8588bfc",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 27,
+          "obs": "8e2209f244cb67575955e4c72e1e815513cf5621109f72ece7658dafbf762f4b",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "ba34ad2854b6edef7b8aa01ea577619d2720aa8f103b77c1a2ed8ed736e93648",
+          "actual": "ba34ad2854b6edef7b8aa01ea577619d2720aa8f103b77c1a2ed8ed736e93648",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 28,
+          "obs": "c6c913fd3f0f8fa36f322bea11164341b8fe22b076a9b285c3cae76cc4e4f63d",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "afea5f1c989510c6b84e4f91d41d52debaf1181449147796d6fb40775bd912b5",
+          "actual": "afea5f1c989510c6b84e4f91d41d52debaf1181449147796d6fb40775bd912b5",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 29,
+          "obs": "a6da0041408b0fa16477284c5d42adfbc05c48a506c72b8881e669d0b1844eab",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "d4796b89a3303f97388bc1171b1a039688ef375828b916de6ff5435486efb36e",
+          "actual": "d4796b89a3303f97388bc1171b1a039688ef375828b916de6ff5435486efb36e",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 30,
+          "obs": "d91e746ed9df830475f5945deb56c7ba80cc5c42f958a0241da8bbbd366d86a9",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "d36ead1157c3fcc16c2b87f0259d9ecea98be5c88f4633273ca23a11f662af97",
+          "actual": "d36ead1157c3fcc16c2b87f0259d9ecea98be5c88f4633273ca23a11f662af97",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 31,
+          "obs": "13ed5bea7364d5d07991eaa6a9c8512021e2025508bb6cf79481c469a3983bba",
+          "kind_ref": "move_pose",
+          "phase_ref": "engage",
+          "expected": "aa77669d45a583191697529490c008761df5c514719d4c6f89ea4f23937c3479",
+          "actual": "aa77669d45a583191697529490c008761df5c514719d4c6f89ea4f23937c3479",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 32,
+          "obs": "0f67ab6aae75cddde7263d0e0d809413022940c1bf99dcc5bfa0eea367fda6f2",
+          "kind_ref": "move_pose",
+          "phase_ref": "engage",
+          "expected": "0c23f207e784dc63e8432d5eef41befe3146d5171eca2ea99dd5b88a7262ff38",
+          "actual": "0c23f207e784dc63e8432d5eef41befe3146d5171eca2ea99dd5b88a7262ff38",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 33,
+          "obs": "c5d2fad4c9cc6a27b5dde43bc40916586bd1950cc448ead506061657919157f9",
+          "kind_ref": "grasp",
+          "phase_ref": "regrip",
+          "expected": "2017cee13e7690c4ce828bef5915e16ac3c264eee3f31fa7ae65a075316abf17",
+          "actual": "2017cee13e7690c4ce828bef5915e16ac3c264eee3f31fa7ae65a075316abf17",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 34,
+          "obs": "386a23c3868453aa702a050123b2ef6364eecb11f026502061b6b25fc211d68e",
+          "kind_ref": "move_pose",
+          "phase_ref": "regrip",
+          "expected": "927f8c1ac0cbce2e291bd7ab3cef7a0d89cb7644e08930ac3e17e0d0bd1558d5",
+          "actual": "927f8c1ac0cbce2e291bd7ab3cef7a0d89cb7644e08930ac3e17e0d0bd1558d5",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 35,
+          "obs": "794a209c3a199a97d1ac06ce83dcc965d4863e3f47de7bd30b4d2451d7b8fb81",
+          "kind_ref": "move_pose",
+          "phase_ref": "engage",
+          "expected": "3194b2af97c777b47aa435c8fa31ddceb35138d62d6ebc8a7092314435e21812",
+          "actual": "3194b2af97c777b47aa435c8fa31ddceb35138d62d6ebc8a7092314435e21812",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 36,
+          "obs": "5db86ea3a7350145387beee90b5aa4c41f661c1bd65b03deb206897759f4422e",
+          "kind_ref": "grasp",
+          "phase_ref": "engage",
+          "expected": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+          "actual": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 37,
+          "obs": "b9c458a3d3b10782ecefde362c3f0f892d6e97118b8c492c1d318a8518c4558a",
+          "kind_ref": "move_pose",
+          "phase_ref": "unhook",
+          "expected": "b9ad2d91e0eae09d8ed9e6777eb24020896e4f014c3b3b3de782cc5b3f74106e",
+          "actual": "b9ad2d91e0eae09d8ed9e6777eb24020896e4f014c3b3b3de782cc5b3f74106e",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 38,
+          "obs": "e080b7ba3f7ff92d0ec4d787253f613fef4e6ae8b6096cb96d83795e42ba84ea",
+          "kind_ref": "move_pose",
+          "phase_ref": "unhook",
+          "expected": "c323607c2819c2e3a00ef6bbd730c0139cf865b1ba29c79357a1b3d920dfd1f9",
+          "actual": "c323607c2819c2e3a00ef6bbd730c0139cf865b1ba29c79357a1b3d920dfd1f9",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 39,
+          "obs": "bba7e1b01f0e4aefe474a10253ee0e154e08dd7d45814652f111433c60cbe0f7",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "bc03e0a73332a5a6ac2390e42515700a78100df9750643769e578438d1e916e4",
+          "actual": "bc03e0a73332a5a6ac2390e42515700a78100df9750643769e578438d1e916e4",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 40,
+          "obs": "c5c6ccb2e18752e7e5f068b6cc6e92e1d4e8ffb9cfe595f83b6db5df495aae2b",
+          "kind_ref": "grasp",
+          "phase_ref": "sweep",
+          "expected": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+          "actual": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 41,
+          "obs": "fe69db39de7d478675b317e66d4ecf5ddf0e531d2211925a90952a94386fd757",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "70fbcc4be53404c296c72c6e563c622fa061d7ee9303ea392120a41d4a5f916e",
+          "actual": "70fbcc4be53404c296c72c6e563c622fa061d7ee9303ea392120a41d4a5f916e",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 42,
+          "obs": "eca7cccd45a59749670929687c79e03116a3ebc5c315464f84cd4d99a4665a62",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "3779b424d13d62208e1ddca5a950bb4cd8a73ecb7cc36cdd6c6456801d6ea359",
+          "actual": "3779b424d13d62208e1ddca5a950bb4cd8a73ecb7cc36cdd6c6456801d6ea359",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 43,
+          "obs": "ba0d39e5cba939056673fba8c0424470e9c90fe6e14ae6c8d491407ea1c0299d",
+          "kind_ref": "grasp",
+          "phase_ref": "regrip",
+          "expected": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+          "actual": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 44,
+          "obs": "48ec01b34ec48644894bf1ff83297e8d7fb94e3a02a8a8481a9feb0c34658a28",
+          "kind_ref": "check",
+          "phase_ref": "regrip",
+          "expected": "c0361505e1a48c9f23a5bdd775f6704f08ac99da4ee395251e391097860b264c",
+          "actual": "c0361505e1a48c9f23a5bdd775f6704f08ac99da4ee395251e391097860b264c",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 45,
+          "obs": "a255736b84e6a4eab9308a32debe234751c628fa9cecabfee0fadb7735018e98",
+          "kind_ref": "move_pose",
+          "phase_ref": "regrip",
+          "expected": "a03e97a86831b5d0fd1e1f63060768382cfda76a2f8ee209d3c3e1f3c0b396ea",
+          "actual": "a03e97a86831b5d0fd1e1f63060768382cfda76a2f8ee209d3c3e1f3c0b396ea",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 46,
+          "obs": "cc420308eebf13a6ee72089ba1fa37d7ffccf00920036b8c3c78dedd452c261c",
+          "kind_ref": "grasp",
+          "phase_ref": "regrip",
+          "expected": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+          "actual": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 47,
+          "obs": "d0a166f404e3226b90af99ee15f9d2b0b0d0be6ef6c45e22eebc0fdb0028e786",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "54c386bae5bec35f611992968a899bc0bcb338efaa50d3a3e4c1a92adc0f8ab7",
+          "actual": "54c386bae5bec35f611992968a899bc0bcb338efaa50d3a3e4c1a92adc0f8ab7",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 48,
+          "obs": "d3318fd97dfc914ed17aa82fe7d878a273e93a7f13d89fdb4e103c160688cfc5",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "9fac87b81ebe5613d9d23eba0c52600dd6648b87a7e64987ddb2c1d1c7a95596",
+          "actual": "9fac87b81ebe5613d9d23eba0c52600dd6648b87a7e64987ddb2c1d1c7a95596",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 49,
+          "obs": "47d42ad6b2256e1056c87ae6a9df3151da1005ef4a40897bda3f2c1eef10253b",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "e076a504d323f96d45c8a3c655ac4858eafc92a7732a5bf24c789d7a718d52d8",
+          "actual": "e076a504d323f96d45c8a3c655ac4858eafc92a7732a5bf24c789d7a718d52d8",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 50,
+          "obs": "0297ea963466f875082de39b00f216314c281d73bb8f13c1c8c21435b694f88b",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "69372dceb061ab5c9c93fe99dd0c643170b54548be3b1b94f3fd2359dfd30d2e",
+          "actual": "69372dceb061ab5c9c93fe99dd0c643170b54548be3b1b94f3fd2359dfd30d2e",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 51,
+          "obs": "7b4635b7e3514ff5bccb0fd71f45bbe7d8c6e994fb39cade6e9003a350132395",
+          "kind_ref": "grasp",
+          "phase_ref": "retreat",
+          "expected": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+          "actual": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 52,
+          "obs": "aeed7a67205b82237088e8aedb87226b70504c4a55701a61c75025f081f95f47",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "fc22827096b70ddf641043532225d89a9099b2600681aec3536b54ea3bfd15b5",
+          "actual": "fc22827096b70ddf641043532225d89a9099b2600681aec3536b54ea3bfd15b5",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 53,
+          "obs": "9f660302bc27c6cea024876f1022d8aec60acbcf33748ed6c51001c2e2902340",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "f96d4da3c21e14534a2c4df26e1bd1d8d035063c3bef267d9697d61f0210b147",
+          "actual": "f96d4da3c21e14534a2c4df26e1bd1d8d035063c3bef267d9697d61f0210b147",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 54,
+          "obs": "21090a42f7ebc927e071f4a2d4ffb2e660f50fc22502c6bd521c7426ac624aaa",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "5a51ee924622fff9d2acc733d142fd20432bdbea02df4ab4af31b8a06019867c",
+          "actual": "5a51ee924622fff9d2acc733d142fd20432bdbea02df4ab4af31b8a06019867c",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 55,
+          "obs": "80a59c071d2d9b1f9f584f4184f4c419a11d4c4fbd24082bd284c185dae5296f",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "3230b6b34f48c7ae1f6ae17463887dba978e2ed213e591ec99b51d33303083ee",
+          "actual": "3230b6b34f48c7ae1f6ae17463887dba978e2ed213e591ec99b51d33303083ee",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 56,
+          "obs": "0a73c6a4bf3daee429f82184a54d636368fa6e49e88c31e97e2e88d27bfec106",
+          "kind_ref": "look",
+          "phase_ref": "retreat",
+          "expected": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+          "actual": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 57,
+          "obs": "556a956357b83882f71dc11bb71c716cdc135f6f37d779c7258c47c4c398433d",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "6843109c0950dcff70655d79d695dd932da9297f7d5d6e6a1fb50adc5cfa563a",
+          "actual": "6843109c0950dcff70655d79d695dd932da9297f7d5d6e6a1fb50adc5cfa563a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 58,
+          "obs": "b6df17222dbd30e014cf4fa8a2e8052ab9be512fd4fc08da2194a2fbe22fddab",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "6843109c0950dcff70655d79d695dd932da9297f7d5d6e6a1fb50adc5cfa563a",
+          "actual": "6843109c0950dcff70655d79d695dd932da9297f7d5d6e6a1fb50adc5cfa563a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 59,
+          "obs": "4987dd3c3d5ec230da2d4b4d30750f3dd843abf15b6a6b8973be7fba2d352ab3",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "57d77a9fac8950d8c65f57e0f935a8f43d10d11b4b8646667e60a2f8b566d392",
+          "actual": "57d77a9fac8950d8c65f57e0f935a8f43d10d11b4b8646667e60a2f8b566d392",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 60,
+          "obs": "edf9e52d7f103fb53ee8bbb487338b4baf448da3824350627808db5b72b75ca7",
+          "kind_ref": "grasp",
+          "phase_ref": "retreat",
+          "expected": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+          "actual": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 61,
+          "obs": "ceb6a940fea3c2c7fc93a4c1a65b38667eafe9695b58406dea42dfe404fb23f5",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "689c388368c3b2fbc79c99d8e94316566b2dd88e960178ae02df3d3b637f0985",
+          "actual": "689c388368c3b2fbc79c99d8e94316566b2dd88e960178ae02df3d3b637f0985",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 62,
+          "obs": "da6b645bee2316a86e4559326c9652e5267d19be187dbb0ce67b758c3276e20f",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "c637c17c5c9a9430b5be411aecd38b4974b984840b05ed31c81316f727fbe820",
+          "actual": "c637c17c5c9a9430b5be411aecd38b4974b984840b05ed31c81316f727fbe820",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 63,
+          "obs": "e7f9043eb90b9ce64bcb4802548fe726cb5325711fb467e8fb762e12e2935b18",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "3a5acd47205b79675af0e5b39911b3b602a2c3887f59e262ef83550cb205c47f",
+          "actual": "3a5acd47205b79675af0e5b39911b3b602a2c3887f59e262ef83550cb205c47f",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 64,
+          "obs": "a676a7631cced3ea8f7b9c4cab307d3f1d199c03ace33b23b8108d222022b69f",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "2777e00f190a0c207447a146b130eef5a61d5e6e1a2421d083f4f95c69321ce7",
+          "actual": "2777e00f190a0c207447a146b130eef5a61d5e6e1a2421d083f4f95c69321ce7",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 65,
+          "obs": "ed736a0efbda18affbf0e639d213cd875352a13915c096e986bf58007341986a",
+          "kind_ref": "look",
+          "phase_ref": "proof",
+          "expected": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+          "actual": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 66,
+          "obs": "61c52a3853b2fe3e99692c16e7895b08a44d3c7a73eefd5ef5341e45a378dfc0",
+          "kind_ref": "refuse",
+          "phase_ref": "proof",
+          "expected": "3a9264390936fb904334d8b8c23a3316b8ece597d647d225963a516120f6f781",
+          "actual": "3a9264390936fb904334d8b8c23a3316b8ece597d647d225963a516120f6f781",
+          "kind": "refuse",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "seed": 10009,
+      "version": "r13",
+      "frames": 7,
+      "steps": 60,
+      "digest": "db68e67bb8faef37a4407cea9cf9628989c82204209b84b57030c1491ddf1cc8",
+      "tested": 60,
+      "same": 60,
+      "kind": 60,
+      "phase": 60,
+      "first": null,
+      "closed_loop": {
+        "actions": 60,
+        "first_observation": 1,
+        "first_action": 2,
+        "first_kind": null,
+        "first_phase": null
+      },
+      "rows": [
+        {
+          "index": 0,
+          "obs": "dd200cae34acfb4a6379e9f5b5911513147dc07ecef24538bba6f6432d407973",
+          "kind_ref": "look",
+          "phase_ref": "inspect",
+          "expected": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+          "actual": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 1,
+          "obs": "26c9687a23af02fc4f56f3feb3dfd80e40d0a170404e90e631a8a29a0b13e39d",
+          "kind_ref": "grasp",
+          "phase_ref": "inspect",
+          "expected": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+          "actual": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 2,
+          "obs": "33f302c17b70ad4838c20e9db6cdcb10f0e2a0f48a72afed51a559a23254a669",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "14c3ac061607bcfc43a5ffa0a64224a291aef21084de731aa4e0eeb0efd429b6",
+          "actual": "14c3ac061607bcfc43a5ffa0a64224a291aef21084de731aa4e0eeb0efd429b6",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 3,
+          "obs": "5712b06e3750d60f11efb3e44c19ddc4f7c3388e266586c97df796ff00160367",
+          "kind_ref": "move_joints",
+          "phase_ref": "approach",
+          "expected": "535bb084ce8d27413d801b7a916617809ca424510602905c08e64a63302bf45b",
+          "actual": "535bb084ce8d27413d801b7a916617809ca424510602905c08e64a63302bf45b",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 4,
+          "obs": "5655f62a95f9fbc6bdb06ce871fa369bd61d0b8ec35e9721adf9b108e04c7ec6",
+          "kind_ref": "look",
+          "phase_ref": "approach",
+          "expected": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "actual": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 5,
+          "obs": "54ccc38f77133d11428ab8d65f3ed89cf71a06d8a1fe5029fb9cae09c53fe8bf",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "45301cda521052a97e1be5b8781da9637ff6ec75894aa36be47933b785771f7e",
+          "actual": "45301cda521052a97e1be5b8781da9637ff6ec75894aa36be47933b785771f7e",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 1.1102230246251565e-16
+          }
+        },
+        {
+          "index": 6,
+          "obs": "eadc96ffe7546f8336eddd109d095514049056f79d6ba065609d5c1c55fbcbea",
+          "kind_ref": "move_pose",
+          "phase_ref": "approach",
+          "expected": "40b7a8dbe8f6f374334281eeefbc8f7346faf75ed430077ba249d2135c6045f1",
+          "actual": "40b7a8dbe8f6f374334281eeefbc8f7346faf75ed430077ba249d2135c6045f1",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 1.1102230246251565e-16
+          }
+        },
+        {
+          "index": 7,
+          "obs": "9a281403fcfb6cdfcfa33aec4bb1992efa6faadd2bb88a9fa3052f10e2439519",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "266c2711ed1317d89da260af668b7be5028e4c4e04b0bba48eb759778cbc8d2f",
+          "actual": "266c2711ed1317d89da260af668b7be5028e4c4e04b0bba48eb759778cbc8d2f",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 8,
+          "obs": "d5c329817e82fd45777e685290943ec597001f6926894d5ec40670ff28794132",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "6f9d6e131e9ba9bfc6bcee53e3b9b60e6dc569475ad53f3f89a751fedcee1371",
+          "actual": "6f9d6e131e9ba9bfc6bcee53e3b9b60e6dc569475ad53f3f89a751fedcee1371",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 9,
+          "obs": "09b0ef381abdad79bad7b05bbef1c17a0952d4d311c6dedad55bbd70e870e79a",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "6f9d6e131e9ba9bfc6bcee53e3b9b60e6dc569475ad53f3f89a751fedcee1371",
+          "actual": "6f9d6e131e9ba9bfc6bcee53e3b9b60e6dc569475ad53f3f89a751fedcee1371",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 10,
+          "obs": "4f53c5198f96c98fae7ef20ac0c345e143b089d1fe0ed7ca7fb607bcfa054c36",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "c3bb23c2c21331be1310c788a70c9fe6144d0630bf124f520d1d98577f85ae8a",
+          "actual": "c3bb23c2c21331be1310c788a70c9fe6144d0630bf124f520d1d98577f85ae8a",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 11,
+          "obs": "e9b529350821a6cdb09718100d0dbbe4d467605374313ef0be77bea0ee1827ce",
+          "kind_ref": "look",
+          "phase_ref": "brace",
+          "expected": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+          "actual": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 12,
+          "obs": "4276c9576269427cbd76040eb5e1b128d36499707b4e6464c85b84fbf26cee57",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "f8b2773d57656a13bd9133596e05f66889f21af0977507bedbd6564ace833375",
+          "actual": "f8b2773d57656a13bd9133596e05f66889f21af0977507bedbd6564ace833375",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 13,
+          "obs": "8d23e5ab50118f9973026d947025f2265f83d0ae762268fde890d1939af0b89e",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "f8b2773d57656a13bd9133596e05f66889f21af0977507bedbd6564ace833375",
+          "actual": "f8b2773d57656a13bd9133596e05f66889f21af0977507bedbd6564ace833375",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 14,
+          "obs": "35a24b516894475bf7ec7d062614cac3aabab9f0a27e80b3f7c81417ff9047cb",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "67e2d292ff3402daa55741a125ef45ee17d268d71f8568c933cbceeb4d9aae93",
+          "actual": "67e2d292ff3402daa55741a125ef45ee17d268d71f8568c933cbceeb4d9aae93",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 15,
+          "obs": "eb836715a711d39e79da1f2279920ef1ec26eebbf9088af4e6fa5985abf38a20",
+          "kind_ref": "grasp",
+          "phase_ref": "brace",
+          "expected": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+          "actual": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 16,
+          "obs": "42ff69a423b376cc2ce60f5fdb8e6ed890188da0deb0735440cd966b41dcbf8e",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "4b39d467966819e19ed644a6c6fa35355150ba6906c17a7a34d1e4f8e89c25db",
+          "actual": "4b39d467966819e19ed644a6c6fa35355150ba6906c17a7a34d1e4f8e89c25db",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 17,
+          "obs": "bad47031649ee8d85dc281f77d8f40040d8fd14ec3d4a1bbe418b8cc5813239c",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "4b39d467966819e19ed644a6c6fa35355150ba6906c17a7a34d1e4f8e89c25db",
+          "actual": "4b39d467966819e19ed644a6c6fa35355150ba6906c17a7a34d1e4f8e89c25db",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 18,
+          "obs": "0affe7bd6d6e263a76456d42dc0db4341f563c434cdc4188abad96815666be1a",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "a088df01c62754896952cd7898b2310753e1d07dca3e649ffb2fe5b211723016",
+          "actual": "a088df01c62754896952cd7898b2310753e1d07dca3e649ffb2fe5b211723016",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 19,
+          "obs": "6a1720d4483a69756af632dc6d51e71926dcff4b5e22f57e286edc07c3913394",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+          "actual": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 20,
+          "obs": "f39a63368492d43e8ba04fc55d6134da94e0f1a600436e07240b33a1309960b0",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+          "actual": "4730e63dc3253f413ce80f8b3aeb01819ba8f491c3e0e8d3c5f5201530cc8731",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 21,
+          "obs": "c30727c75e6453a2d7045a38a0df69f36a79881740826de86f79931eac3e3753",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "4d6ce6eb7fd14eeea9555c7ef85fa26163eff0d8026c91e342fae98521ce381e",
+          "actual": "4d6ce6eb7fd14eeea9555c7ef85fa26163eff0d8026c91e342fae98521ce381e",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 22,
+          "obs": "00d35e180dcfee8ec9a1adc873324fa3ff3fd7b1a39d9db99601abe0811a2f58",
+          "kind_ref": "grasp",
+          "phase_ref": "engage",
+          "expected": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+          "actual": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 23,
+          "obs": "ab3ee5cff653a9342af7892b9a191fd207aac1923662e0c41edf14055356c990",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "a5fa78ef0d53adbdf06f4c22ccc05054d1eccc24a0c37de0670dae06fa40381b",
+          "actual": "a5fa78ef0d53adbdf06f4c22ccc05054d1eccc24a0c37de0670dae06fa40381b",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 24,
+          "obs": "bfcc5866e6eb15562c705ff426134c5e21dbc4dc21ab99fd8ce0c53453387e32",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "7a3e9441391ee338386b9ebbe5749eb9cd80785d17e2347fcc00eb21fd7da9c8",
+          "actual": "7a3e9441391ee338386b9ebbe5749eb9cd80785d17e2347fcc00eb21fd7da9c8",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 25,
+          "obs": "e2f9c11b67cc6d7e8750fd9460ff63e183e27053c3c9073ec0dff7c4fd013255",
+          "kind_ref": "look",
+          "phase_ref": "engage",
+          "expected": "76f853b73bd1b71a548bd6b76b498636a450ad1530d481b8384be66f58043244",
+          "actual": "76f853b73bd1b71a548bd6b76b498636a450ad1530d481b8384be66f58043244",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 26,
+          "obs": "b0ef5992a9e87108cd86adf11a380975c6cc829876dd901d24f8428f39008ec5",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "c2088a3bfbfac5a64e58ebe6d9f73f5d7421980125ac6003f41df4b6b9a3b008",
+          "actual": "c2088a3bfbfac5a64e58ebe6d9f73f5d7421980125ac6003f41df4b6b9a3b008",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 27,
+          "obs": "9f6487635b9644b28d1bf41ef30467bf9484749dba67a520de8bd214a195b5e8",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "d7e35b70da4d212d525ab78fde9a2ea7b8de04e51a4cf464ee2648e4294e241c",
+          "actual": "d7e35b70da4d212d525ab78fde9a2ea7b8de04e51a4cf464ee2648e4294e241c",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 28,
+          "obs": "a1bd79a0e0a32fedbf16aabb75cc68da53143a8fbdd116a823c09192f41e6c32",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "d6232dfea69e5e84ecca6d95e8aeea9774a1ede010749bb5e82dfe2b1ae2fa41",
+          "actual": "d6232dfea69e5e84ecca6d95e8aeea9774a1ede010749bb5e82dfe2b1ae2fa41",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 29,
+          "obs": "ec97e58bef2f30c8241591675b4c3b1cd8ce04401c97f5fe76c1e435f6eba02a",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "cea81def8b78aab95bcf53bc362ccb1363448392fff7a71fd97c5180ef68bf49",
+          "actual": "cea81def8b78aab95bcf53bc362ccb1363448392fff7a71fd97c5180ef68bf49",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 30,
+          "obs": "9566bb983f2e6fc89eba87e58019f99a726a12dd964f96a5a3a537e591a00344",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "8afe43633c407b295aa8cd384ca95d3a6b4594678651076fa495fb5ab2cbfbc3",
+          "actual": "8afe43633c407b295aa8cd384ca95d3a6b4594678651076fa495fb5ab2cbfbc3",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 31,
+          "obs": "c03194abaf70de624c05eaa9836be5ed245a7662184cdfd777c7a7d55bac52ec",
+          "kind_ref": "move_pose",
+          "phase_ref": "engage",
+          "expected": "5422af6d36a036f8fef3989f3c232ed141f4861823febd95890fef33fd0964c4",
+          "actual": "5422af6d36a036f8fef3989f3c232ed141f4861823febd95890fef33fd0964c4",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 32,
+          "obs": "ede9da11d6c360a582225a3a4f2977e4edb7e502bb35fe5257f5de7a0a1ad3aa",
+          "kind_ref": "move_pose",
+          "phase_ref": "engage",
+          "expected": "83afa3762cfbc04a6ba4e0da145fc9adc2af2ce0c081e6753a05acf1aebf85ac",
+          "actual": "83afa3762cfbc04a6ba4e0da145fc9adc2af2ce0c081e6753a05acf1aebf85ac",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 33,
+          "obs": "7f61dda479745934d4a6e5a69e3764229fa12017e36237e19d5f583238ba99f9",
+          "kind_ref": "grasp",
+          "phase_ref": "engage",
+          "expected": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+          "actual": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 34,
+          "obs": "acca15dd3c158f9ccac0012683a9634fc235e7fd5ddeab1369dcec6af5516393",
+          "kind_ref": "move_pose",
+          "phase_ref": "unhook",
+          "expected": "228c914db4e94f3984879ec26fac3aa2675afbcf045c3345a58697a626c130e2",
+          "actual": "228c914db4e94f3984879ec26fac3aa2675afbcf045c3345a58697a626c130e2",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 35,
+          "obs": "60a01554d65c669c49938b2de59b42918f957bef9ace4ce58b9c4544201e9597",
+          "kind_ref": "move_pose",
+          "phase_ref": "unhook",
+          "expected": "b5ac4cc0f3134ee442d7191cc9c7fda4a30bf042f4b66cdd9a9c5007c22e8ea7",
+          "actual": "b5ac4cc0f3134ee442d7191cc9c7fda4a30bf042f4b66cdd9a9c5007c22e8ea7",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 36,
+          "obs": "291fe283237fd499c2ea7943fcf6eaea3d269e0fca050470df6cd813124d502d",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "3f7945a92f14bd55bb87caa0a3916acd84f3677bfd212a71554b38eaf41a9f39",
+          "actual": "3f7945a92f14bd55bb87caa0a3916acd84f3677bfd212a71554b38eaf41a9f39",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 37,
+          "obs": "a90963a62cf8fa2ecc2f1e0df4540ef657befce62bea1f12f05ff84369e0bb8c",
+          "kind_ref": "grasp",
+          "phase_ref": "sweep",
+          "expected": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+          "actual": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 38,
+          "obs": "0f086f755692a76d9a25b75eca3007a6f537c2dd951f9e0448cd410daf82fd62",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "e988a197204eebd0a3fee7b0004263c1bcf707b04d80f71f38163ff0c025d6bd",
+          "actual": "e988a197204eebd0a3fee7b0004263c1bcf707b04d80f71f38163ff0c025d6bd",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 39,
+          "obs": "4d559b52e7333f53fa2875ba5d8cc3ac88d1cb9d3561065eda20bd4ac667bc70",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "191aca7c50da3e921d36bce1114b1195773591debb571d63afb8ef81ee7cc9c0",
+          "actual": "191aca7c50da3e921d36bce1114b1195773591debb571d63afb8ef81ee7cc9c0",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 40,
+          "obs": "711b3cda5685f6dd13281e07237930dbbc16781a0b5f7a7b2741065b8733267f",
+          "kind_ref": "grasp",
+          "phase_ref": "regrip",
+          "expected": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+          "actual": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 41,
+          "obs": "138f6bf249bc049f2bfe110708b672e3cb528dabb5a76c51c458a27548663956",
+          "kind_ref": "check",
+          "phase_ref": "regrip",
+          "expected": "71ea443724235e8dbbfa691e1e4aa1aae347e120654ec52844c7c94eb3351cb2",
+          "actual": "71ea443724235e8dbbfa691e1e4aa1aae347e120654ec52844c7c94eb3351cb2",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 42,
+          "obs": "5479eaa736fb6bb5f1104eaed0199b305f10bcf16bf16bc450f15368e9cda63d",
+          "kind_ref": "move_pose",
+          "phase_ref": "regrip",
+          "expected": "56ba9eb2e254a819564a819611aa44138e24a42965c40d6c7fe0edc579b15a3f",
+          "actual": "56ba9eb2e254a819564a819611aa44138e24a42965c40d6c7fe0edc579b15a3f",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 43,
+          "obs": "1c233198eb1da8a31f443462360b977a458cf92885ae4a1c6619d194a9ae2dcc",
+          "kind_ref": "grasp",
+          "phase_ref": "regrip",
+          "expected": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+          "actual": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 44,
+          "obs": "e982fe983c4f919155f9deebb301aa0b7e2f8548902afdaa19f9b5c85185764b",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "a8c4b3b4eb4cfe392c5df9934b688f6346e86a4f073c74c8672b7b7489f4ff2d",
+          "actual": "a8c4b3b4eb4cfe392c5df9934b688f6346e86a4f073c74c8672b7b7489f4ff2d",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 45,
+          "obs": "df126d0ddbe694549e20581d12734a9cb291ac80f1e060ebaabf5cb3c06cedcf",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "172f579c3a9a7d37073557b80371d8d6199bb38ec6a7769bdf6d7ff5ed1f0f7f",
+          "actual": "172f579c3a9a7d37073557b80371d8d6199bb38ec6a7769bdf6d7ff5ed1f0f7f",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 46,
+          "obs": "8c6fd8fdc64295a41fd82e1728d4c119f18c6e84c349113f7a18b8030627d82d",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "cfaeb474f80a0812ed8ea7dd41eddbf5188608541fe436639a37005e8c9fec9e",
+          "actual": "cfaeb474f80a0812ed8ea7dd41eddbf5188608541fe436639a37005e8c9fec9e",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 47,
+          "obs": "c3878b9d2dd75791a55ff16d27d98ed961cffc08b2c835cef3b4b96c3b762525",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "dab675daa4b47f8080cc7ec9a4935d3e3e8a064e5923fcc3461bdbaa5899b8f6",
+          "actual": "dab675daa4b47f8080cc7ec9a4935d3e3e8a064e5923fcc3461bdbaa5899b8f6",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 48,
+          "obs": "e0687912a3575acd372ea06563b2c54cfc96f8165cf8b8ec719fcb447ec68c2e",
+          "kind_ref": "grasp",
+          "phase_ref": "retreat",
+          "expected": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+          "actual": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 49,
+          "obs": "f4c15b7ce6625a393127e77756d8f376f9cbb97320c37cb8564e40bd28f7d09d",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "d6cee15a4559b0ec30c9e31375b5d37a250cc9cb722e79fa31dbc71bf00f3c73",
+          "actual": "d6cee15a4559b0ec30c9e31375b5d37a250cc9cb722e79fa31dbc71bf00f3c73",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 50,
+          "obs": "766cd950fc4800a9485583c2fff3e3e1f38f3a12962aaf5490bc8015eba94a26",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "eaea5f1e8856354a14903d72e6387a33a0ae98ea88ffb9ab0cd3e19830d318b3",
+          "actual": "eaea5f1e8856354a14903d72e6387a33a0ae98ea88ffb9ab0cd3e19830d318b3",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 51,
+          "obs": "10b3380ff0920dd4cdbfac6ee5cc0bcd8a20c5221da5989dda300168e4d2f23f",
+          "kind_ref": "look",
+          "phase_ref": "retreat",
+          "expected": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+          "actual": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 52,
+          "obs": "a90ba7f6de2581393ec621bbabb5f30534dd72d95f40b3573fabb70333070edc",
+          "kind_ref": "grasp",
+          "phase_ref": "retreat",
+          "expected": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+          "actual": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 53,
+          "obs": "b401e190deba1dd5d85cbe0e6233ca606d59a3bb58fa5a30b9b36acb3a7d3bd7",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "c14c20a5c62f6498bab0ff2b617f2912a4d7db0ff9554209c5d6b20c4138a76c",
+          "actual": "c14c20a5c62f6498bab0ff2b617f2912a4d7db0ff9554209c5d6b20c4138a76c",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 54,
+          "obs": "0b5671bd39cce801be27e57227721b39129e15d43417c2781ecdf281ef716ebf",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "c6c378ad904f2e8ac0272ac484a10dd1bc2096194badc7d69556a6b8a3238ae3",
+          "actual": "c6c378ad904f2e8ac0272ac484a10dd1bc2096194badc7d69556a6b8a3238ae3",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 55,
+          "obs": "ef2c6eeb473989f617ede686125a9200eccdb98e0cceb04ea9e1260567acba05",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "35380ce501c72730dbe7901e783f84848d827e4a0d8a6d3e3578f71943b16ca4",
+          "actual": "35380ce501c72730dbe7901e783f84848d827e4a0d8a6d3e3578f71943b16ca4",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 56,
+          "obs": "c4500dbd7c0ea63d725db2d84ce6f0e8da5dafe34520c003af05bde69fe124cd",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "53a6e9aeeb3235f6e4274d0b293b9f480081eeb53a338b99ec5e92a489d2cdbc",
+          "actual": "53a6e9aeeb3235f6e4274d0b293b9f480081eeb53a338b99ec5e92a489d2cdbc",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 57,
+          "obs": "3a3ee43b1cff0e0b27d904253558d17b5a9c88a88ec9aa97256b15a6bad351b2",
+          "kind_ref": "look",
+          "phase_ref": "proof",
+          "expected": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+          "actual": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 58,
+          "obs": "94d64b99926882858ece5c084eb1db469f5f87e433ee4908dd87854c3c0378fc",
+          "kind_ref": "look",
+          "phase_ref": "proof",
+          "expected": "4ebbe0b64b350308018362bd08501560a7ae32d730b7ce93b824490148911d3f",
+          "actual": "4ebbe0b64b350308018362bd08501560a7ae32d730b7ce93b824490148911d3f",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 59,
+          "obs": "dbffb687aee34f21feb877fe84f036dc8436146c51b2bef46d6102b2e59213ab",
+          "kind_ref": "done",
+          "phase_ref": "done",
+          "expected": "fdb3e9ebcb0cf9d85b9d3f0f7109ffa21b2c0bff3867341d96fa3845656ddb5e",
+          "actual": "fdb3e9ebcb0cf9d85b9d3f0f7109ffa21b2c0bff3867341d96fa3845656ddb5e",
+          "kind": "done",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "seed": 10009,
+      "version": "v1",
+      "frames": 2,
+      "steps": 6,
+      "digest": "ad938a8f4a44b3d186466b210fa5c9dca3861b879800775dbeca08a416ec9d4f",
+      "tested": 6,
+      "same": 6,
+      "kind": 6,
+      "phase": 6,
+      "first": null,
+      "closed_loop": {
+        "actions": 5,
+        "first_observation": 1,
+        "first_action": 4,
+        "first_kind": 4,
+        "first_phase": null
+      },
+      "rows": [
+        {
+          "index": 0,
+          "obs": "dd200cae34acfb4a6379e9f5b5911513147dc07ecef24538bba6f6432d407973",
+          "kind_ref": "look",
+          "phase_ref": "inspect",
+          "expected": "d97e716c6e46483d79bba67fe04687758b4658d1edcc2cc064c0427d6d78253f",
+          "actual": "d97e716c6e46483d79bba67fe04687758b4658d1edcc2cc064c0427d6d78253f",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 1,
+          "obs": "fd6f132d722dffeeb80e9eb623595ffd6f8aadcc9ea589e7621d5196f11521a9",
+          "kind_ref": "grasp",
+          "phase_ref": "inspect",
+          "expected": "c34b5bc9ed8713932c65d3d1e59d85c60178e8694380ab504f32ce47d87feb57",
+          "actual": "c34b5bc9ed8713932c65d3d1e59d85c60178e8694380ab504f32ce47d87feb57",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 2,
+          "obs": "c480e8ef39ab75205b8fed8a7ad8dfe4814a38fd9887cc0b9e241750edfac36c",
+          "kind_ref": "move_joints",
+          "phase_ref": "approach",
+          "expected": "b502e15f4ded857c2a39a03639ecca9b5cda5fadefaddc050a73eb4a0d9119d1",
+          "actual": "b502e15f4ded857c2a39a03639ecca9b5cda5fadefaddc050a73eb4a0d9119d1",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 3,
+          "obs": "6efa3cbd90f4445bb35433a500ef70aac7198b887958d2f4ddff271ed7d36a05",
+          "kind_ref": "look",
+          "phase_ref": "approach",
+          "expected": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "actual": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 4,
+          "obs": "62455a20a976f9df80fedb4368a6147ce0154c77a9ec5bef2906fcbfebbee8b4",
+          "kind_ref": "move_pose",
+          "phase_ref": "approach",
+          "expected": "48e5cb352b6610a223048fab5d8554fa1c7b52340a9de68cd4d8bc6f6b442062",
+          "actual": "48e5cb352b6610a223048fab5d8554fa1c7b52340a9de68cd4d8bc6f6b442062",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 1.1102230246251565e-16
+          }
+        },
+        {
+          "index": 5,
+          "obs": "41b15407a1ffbe2881692d6310be908809aca43d04f6e4f00619ee3eb588557f",
+          "kind_ref": "KeyError",
+          "phase_ref": "approach",
+          "expected": "ffe68d5d5e0e002276b9a0337c863d97f3f4566772c2b7f4dd3b336726b14850",
+          "actual": "ffe68d5d5e0e002276b9a0337c863d97f3f4566772c2b7f4dd3b336726b14850",
+          "kind": "KeyError",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "seed": 10015,
+      "version": "r12",
+      "frames": 7,
+      "steps": 68,
+      "digest": "c00c9b9c719584c1f639710209e4b108fa0def0b29d3f20dfe3a3732fca263ec",
+      "tested": 68,
+      "same": 68,
+      "kind": 68,
+      "phase": 68,
+      "first": null,
+      "closed_loop": {
+        "actions": 71,
+        "first_observation": 1,
+        "first_action": 2,
+        "first_kind": 60,
+        "first_phase": 65
+      },
+      "rows": [
+        {
+          "index": 0,
+          "obs": "b6cd01b059dffa5521f73291f144c4f2f8d9427a395a23b5cf0e6c21ee4d0039",
+          "kind_ref": "look",
+          "phase_ref": "inspect",
+          "expected": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+          "actual": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 1,
+          "obs": "d2d3ac189fb7d3e79dfa79d2837870589ca6564556eef092c7d2afb3bac116b5",
+          "kind_ref": "grasp",
+          "phase_ref": "inspect",
+          "expected": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+          "actual": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 2,
+          "obs": "dc348b6060030c3640c335edf74473b62c31c7af04407be387891448d7ac1ef5",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "8639532fb51e9b2bedd6beaf9d240ff8bb327beea2e01c83aef869aa3a5fb680",
+          "actual": "8639532fb51e9b2bedd6beaf9d240ff8bb327beea2e01c83aef869aa3a5fb680",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 3,
+          "obs": "6016750a8be1e046a53ab1eecc891dc78756e8596dfd9f432fea4a06bc706b70",
+          "kind_ref": "move_joints",
+          "phase_ref": "approach",
+          "expected": "3bfc6427c591204b45aa109c01e5b5f5c0816ff5dc6c90fc92f00573c1fe2bd2",
+          "actual": "3bfc6427c591204b45aa109c01e5b5f5c0816ff5dc6c90fc92f00573c1fe2bd2",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 4,
+          "obs": "f484f5b15343bca6432f1a3abf7d9617a235a8c2b1035b4cdc2127908f6102d5",
+          "kind_ref": "look",
+          "phase_ref": "approach",
+          "expected": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "actual": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 5,
+          "obs": "dfb09b13931ddb640f47b0e59998df785392f640feb04c6481c8d039374daeab",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "c224d0b673e6ebf35c41f6429fecca057f970770e4a7c4c6eb66f0728b05514a",
+          "actual": "c224d0b673e6ebf35c41f6429fecca057f970770e4a7c4c6eb66f0728b05514a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 6,
+          "obs": "c168748fe066e3c77a338e0a629148a3df46a1096190007f5c79802f46cc387e",
+          "kind_ref": "move_pose",
+          "phase_ref": "approach",
+          "expected": "7a7398634e573fc34a3ca8d958d6affc6e3fd9611f9ab4a55116dafad4e4cce7",
+          "actual": "7a7398634e573fc34a3ca8d958d6affc6e3fd9611f9ab4a55116dafad4e4cce7",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 7,
+          "obs": "4981d3ccf52bf970470dc6ff52e7acfa0a42b2f5dc953005d6ba79fd9422a0c5",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "c3e9f37de24d539eb783394d1336a2857e91253b9411531f1db42fa90b1bb67b",
+          "actual": "c3e9f37de24d539eb783394d1336a2857e91253b9411531f1db42fa90b1bb67b",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 8,
+          "obs": "9e7138b5ba1dcda7840b70ef16166b14111f086fa3f47c2cf2489e808ef3a8e5",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "7c29232278a4a5afd7e6b5f26b84c14f34c8b6671d0e3eb70d0c336a4e829513",
+          "actual": "7c29232278a4a5afd7e6b5f26b84c14f34c8b6671d0e3eb70d0c336a4e829513",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 9,
+          "obs": "18ae98abd71883088471b0e1c5a32464277c9ca5462dcca55ce16424cc508dde",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "7c29232278a4a5afd7e6b5f26b84c14f34c8b6671d0e3eb70d0c336a4e829513",
+          "actual": "7c29232278a4a5afd7e6b5f26b84c14f34c8b6671d0e3eb70d0c336a4e829513",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 10,
+          "obs": "13fbdf7b8bd36be23ff4decc8f69ad0952fa74ee53f045e91976adddbe3e65b0",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "bc1bc089e8aeb1cf9af66a67292bb237772a359ccd5de82d9fbbd1c3944e13e2",
+          "actual": "bc1bc089e8aeb1cf9af66a67292bb237772a359ccd5de82d9fbbd1c3944e13e2",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 11,
+          "obs": "684713dd7c02034b05becd92a5a18709fab1b4c9badf782da33a0496107a3856",
+          "kind_ref": "look",
+          "phase_ref": "brace",
+          "expected": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+          "actual": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 12,
+          "obs": "79b40e47623e7d5b8817c161aa9c80f16e915110e50f10c237246990a7a60b15",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "cdedde511ad724dd3272cb5212615773a350838ec886a0e34e6c15da2aa9b95a",
+          "actual": "cdedde511ad724dd3272cb5212615773a350838ec886a0e34e6c15da2aa9b95a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 13,
+          "obs": "24db3ca6132921364315ed43548677b0a758c6192474549a599871921bd4bbc4",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "cdedde511ad724dd3272cb5212615773a350838ec886a0e34e6c15da2aa9b95a",
+          "actual": "cdedde511ad724dd3272cb5212615773a350838ec886a0e34e6c15da2aa9b95a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 14,
+          "obs": "f4c5a2fd46b6ec7231a21aec23438839b1681f54c22431fff0960f8f2fb8900e",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "b3b795e89dcbea93f1cff12b84c42918f72b2ea577054acfb6a78475366ce537",
+          "actual": "b3b795e89dcbea93f1cff12b84c42918f72b2ea577054acfb6a78475366ce537",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 15,
+          "obs": "2f0182d95d0860e1452c9711646a2afaca0fb7f21c43478aa76bafa10109be27",
+          "kind_ref": "grasp",
+          "phase_ref": "brace",
+          "expected": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+          "actual": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 16,
+          "obs": "a09c7ad19856d93b4aa0373f65136347abe2976a713dd130578d97ef15642d5d",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "9d4be8bfe889268e2920e0c505f15fc36c6db9fe7e5efe865658bc61bf74629e",
+          "actual": "9d4be8bfe889268e2920e0c505f15fc36c6db9fe7e5efe865658bc61bf74629e",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 17,
+          "obs": "555d0241476e7b3a52ca36daf236ad2f627d392c4a01b4ee00a75d3f2d384b23",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "9d4be8bfe889268e2920e0c505f15fc36c6db9fe7e5efe865658bc61bf74629e",
+          "actual": "9d4be8bfe889268e2920e0c505f15fc36c6db9fe7e5efe865658bc61bf74629e",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 18,
+          "obs": "f395cedd53dac9f9dbd30b10e68a90001dae40938f35c221e7c3e5b403a13226",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "5bc0b6406d42c4887cf56eae5d005bf58bfed67995a68e06548d74073c2fd4a1",
+          "actual": "5bc0b6406d42c4887cf56eae5d005bf58bfed67995a68e06548d74073c2fd4a1",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 19,
+          "obs": "e88f5638aa1d0f34e9f1adf8e24ef229a76c30804f3c6f897fb74b1c09cb4a30",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "60a9d5d818c017431de930a8adcd291be910da522b595bbad84fb6f27c55715a",
+          "actual": "60a9d5d818c017431de930a8adcd291be910da522b595bbad84fb6f27c55715a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 20,
+          "obs": "5514153afd13715c0e8a648d9a742cbb940cb0d7757c170ee555e06a1748c394",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "60a9d5d818c017431de930a8adcd291be910da522b595bbad84fb6f27c55715a",
+          "actual": "60a9d5d818c017431de930a8adcd291be910da522b595bbad84fb6f27c55715a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 21,
+          "obs": "96b005bae92fe9438b8f60bc6f6ef5317914b689bcd281c1eddbf11863909c4d",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "72ffc3c06810469ed67260f4eba34d07308a0733a2ee41cc834055718f644958",
+          "actual": "72ffc3c06810469ed67260f4eba34d07308a0733a2ee41cc834055718f644958",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 22,
+          "obs": "4415e4a922f30bcedecb79b605f399b5b0363c1381665a4e9f26db7ef4d037c8",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "e0437dc6383fbe915b32dbd7fa08849800f7018516fa31b9a494e8c4db66e7f8",
+          "actual": "e0437dc6383fbe915b32dbd7fa08849800f7018516fa31b9a494e8c4db66e7f8",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 23,
+          "obs": "2ac459b4a8a0030caf90933ca14b9fb81bdd169ed4a9bcd8163c23e86ca1891e",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "e0437dc6383fbe915b32dbd7fa08849800f7018516fa31b9a494e8c4db66e7f8",
+          "actual": "e0437dc6383fbe915b32dbd7fa08849800f7018516fa31b9a494e8c4db66e7f8",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 24,
+          "obs": "cd797607c4c05c6f386efb46994574b10f4f628559f40e030f1d8d375cb6682f",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "7ca85fb18eb358d5f157c14563085c1345987e41ce57d3de0c22f4e87153d54d",
+          "actual": "7ca85fb18eb358d5f157c14563085c1345987e41ce57d3de0c22f4e87153d54d",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 25,
+          "obs": "a7ecf6dda9cd18a7b98434efbd82e0e47cb4334d23d2104ca3e56989fe194ccb",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "f66f7b1c51c0380b973fe66df2d45a840a328ea54e2bd89dd5d96d55bdc317fe",
+          "actual": "f66f7b1c51c0380b973fe66df2d45a840a328ea54e2bd89dd5d96d55bdc317fe",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 26,
+          "obs": "97ea1d5e6ac4cbb8c7dd10075d136f5df7077f6151edcb14be9678607e9bbec5",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "f66f7b1c51c0380b973fe66df2d45a840a328ea54e2bd89dd5d96d55bdc317fe",
+          "actual": "f66f7b1c51c0380b973fe66df2d45a840a328ea54e2bd89dd5d96d55bdc317fe",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 27,
+          "obs": "8327cc2c50b4f6b53d4e774fcc8747372e386ff91838b2e972de68884c8922d0",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "7f571bde1503a59cd64dd56a3ebd2545f9ab6ad86a344db5da25edbb1c792d74",
+          "actual": "7f571bde1503a59cd64dd56a3ebd2545f9ab6ad86a344db5da25edbb1c792d74",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 28,
+          "obs": "4e04174fb235d807144fc75b3a9eeb3d532e7a0a66088e17248ceb2d39559516",
+          "kind_ref": "look",
+          "phase_ref": "engage",
+          "expected": "28f56ca104ebebc73b02ad8a81c5178c4d7dda91742c9271f899f18b473b72a7",
+          "actual": "28f56ca104ebebc73b02ad8a81c5178c4d7dda91742c9271f899f18b473b72a7",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 29,
+          "obs": "64bf7d83fba1deac870cb0029fd4782ef95ada737bd29df833c7e29f210fc480",
+          "kind_ref": "grasp",
+          "phase_ref": "engage",
+          "expected": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+          "actual": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 30,
+          "obs": "c741edd06ce50b96a2237640bd47eb5be031fc225827683c6dac0dbadfbc620e",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "7f3000ebe47599f89259b97e3065c725ec1b4d5236f81afab3a437c616ecb61f",
+          "actual": "7f3000ebe47599f89259b97e3065c725ec1b4d5236f81afab3a437c616ecb61f",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 31,
+          "obs": "b6208baec3a10070f2b34a332c749b2a0e21f96a7668d3a76995eb29a56c8875",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "c63613bf61135082ea97c83a9b89ca5dd508582cb339e8707573aa9c944383d3",
+          "actual": "c63613bf61135082ea97c83a9b89ca5dd508582cb339e8707573aa9c944383d3",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 32,
+          "obs": "0590ab718c6da195674ec4ceec0c6e53b9ca9df7b398c3e87b3f95095802b152",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "e3630488d9591f8e77239ee231a339e23530c7e26530328e5f3aceae3dcc5d99",
+          "actual": "e3630488d9591f8e77239ee231a339e23530c7e26530328e5f3aceae3dcc5d99",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 33,
+          "obs": "74d460fa1dbd60170397fec44d3056738824653fc6f5a86e7b689e8d62b39b42",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "43ae542425cc27f73f62aced3774f20e5194d8b6b2bf3920ff45e4b681f35e65",
+          "actual": "43ae542425cc27f73f62aced3774f20e5194d8b6b2bf3920ff45e4b681f35e65",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 34,
+          "obs": "2a17693e6e8e05a838380545171e740475d02e9196b99f3a1783516badf31eb0",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "2a628faa68454c3766d8e4e614f905ab299e1fdbbad6134b5e67478c18f18be5",
+          "actual": "2a628faa68454c3766d8e4e614f905ab299e1fdbbad6134b5e67478c18f18be5",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 35,
+          "obs": "b01595c835d0a0a3c40da8ff90a2c80ca1e4f3c6dc4519fa3607dad1db9dd23d",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "e75bd07cf301c1fa5acf51e9242de79e579933f5cc35e0ff4dd0b1093d5327f4",
+          "actual": "e75bd07cf301c1fa5acf51e9242de79e579933f5cc35e0ff4dd0b1093d5327f4",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 36,
+          "obs": "a747b5f474c774484f83db08ccf32941519bb7ed4a62ec06d89a729d785a199f",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "8d8b080465b939e1717c0afd1209fde0d3fd03c1aa11b48b758a1407f09fbd67",
+          "actual": "8d8b080465b939e1717c0afd1209fde0d3fd03c1aa11b48b758a1407f09fbd67",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 37,
+          "obs": "b7acf7bc2fb896e2af68b15aa1d02af4aae26cda86e546b0b122bfc3cc903c03",
+          "kind_ref": "move_pose",
+          "phase_ref": "engage",
+          "expected": "33b21df2b122914fd2929346470b87aacf863fa054d088b9da998750ae23fdf0",
+          "actual": "33b21df2b122914fd2929346470b87aacf863fa054d088b9da998750ae23fdf0",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 38,
+          "obs": "c65fd1ce94622928b9d9f9b89ecd9f3414464768104ecc340bef5b5fcf75136f",
+          "kind_ref": "move_pose",
+          "phase_ref": "engage",
+          "expected": "4ed9b259333cf76e68a64b8bdbc34d97153d9bbe32bf60c861185b48e01df520",
+          "actual": "4ed9b259333cf76e68a64b8bdbc34d97153d9bbe32bf60c861185b48e01df520",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 39,
+          "obs": "9dcc25ad9e89db10d73746718c66a28c40790ecde8b0d739ca877456abfc98ca",
+          "kind_ref": "grasp",
+          "phase_ref": "engage",
+          "expected": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+          "actual": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 40,
+          "obs": "5651c6fb4d626d5cc35a738a75b26db2065c29bb525da7ced3ddd202b69c37f4",
+          "kind_ref": "move_pose",
+          "phase_ref": "unhook",
+          "expected": "ca9d7d8c7a283c87b6f356b21668c9e718f7555709df1023dda3e65511d45618",
+          "actual": "ca9d7d8c7a283c87b6f356b21668c9e718f7555709df1023dda3e65511d45618",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 41,
+          "obs": "52895c409a1cf31523e469de15b6379d65244480814b9d80d70cb72831d040a5",
+          "kind_ref": "move_pose",
+          "phase_ref": "unhook",
+          "expected": "5de9ad11dc305a27c47a4a563bd5ded4f370afd4192d061c23a447024e8a06c5",
+          "actual": "5de9ad11dc305a27c47a4a563bd5ded4f370afd4192d061c23a447024e8a06c5",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 42,
+          "obs": "2c28a71c52dac1fec2788129d6417d181ed30febfa4f0d358716011281682baf",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "8f0fb10483d8e299925913bb0a5e68c21b5079e6f1bc647075932dd7be2fe481",
+          "actual": "8f0fb10483d8e299925913bb0a5e68c21b5079e6f1bc647075932dd7be2fe481",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 43,
+          "obs": "dc2cc77bd8acdf63e786d88c7be11024f4419b725d99e6d5e0505a13e40c9c15",
+          "kind_ref": "grasp",
+          "phase_ref": "sweep",
+          "expected": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+          "actual": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 44,
+          "obs": "7524ba49cd2fd6d2f164e83a5a860312a332aaf7737e890ad9d31468e03e44ad",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "4ca7d29f1bb0498ef3d8ffafc677519db2a863316b3f14eeeae26db472a0a8ec",
+          "actual": "4ca7d29f1bb0498ef3d8ffafc677519db2a863316b3f14eeeae26db472a0a8ec",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 45,
+          "obs": "82f3812cbe1354f0b4a06ca45337b1b0a90f96fb75948f3a5ae989917c6b7323",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "328b00eb8825aed364328cfab5222cfce187ca6b331fa7e8d11c81266d8e346e",
+          "actual": "328b00eb8825aed364328cfab5222cfce187ca6b331fa7e8d11c81266d8e346e",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 46,
+          "obs": "a1a200a00ac223f4541ec8cb329035b0ee29e92f192ee54af056e5dff994c2ab",
+          "kind_ref": "grasp",
+          "phase_ref": "regrip",
+          "expected": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+          "actual": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 47,
+          "obs": "fd00283665195c6a2df7f9c87044bc4d5e5c3bb4dbf20d1bd8a4c7ecb7d369fb",
+          "kind_ref": "check",
+          "phase_ref": "regrip",
+          "expected": "8d1ad81894f3ade1a8d71545d4f7f39638d651f5e07578cdf3e7ab1eac150f44",
+          "actual": "8d1ad81894f3ade1a8d71545d4f7f39638d651f5e07578cdf3e7ab1eac150f44",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 48,
+          "obs": "dc7fc1e1e1134a46233c16bf9286bd80928d687b9d1de413eb3f9d8ebe64a64b",
+          "kind_ref": "move_pose",
+          "phase_ref": "regrip",
+          "expected": "55b5f5740ec0d0e42ed216ecac3274a6166f2d86ef84724b5f90e5ec5353e4fc",
+          "actual": "55b5f5740ec0d0e42ed216ecac3274a6166f2d86ef84724b5f90e5ec5353e4fc",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 49,
+          "obs": "9154b1d2b936ef1e9b14a6e23d37dccd638555be6540b88eca15d5cfb28a48bf",
+          "kind_ref": "grasp",
+          "phase_ref": "regrip",
+          "expected": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+          "actual": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 50,
+          "obs": "33b9995fe8e968605488765f83c05fef340cf90a0a7effaa5b7c6f7819c42950",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "686acdc62830a78a8783f76633566551d09a4e119d3cc51ce727986616f92801",
+          "actual": "686acdc62830a78a8783f76633566551d09a4e119d3cc51ce727986616f92801",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 51,
+          "obs": "bca53c943983d060de4caefd6b1059afa50e68c26bb1425ebb0cd31c73c21568",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "c04ed3311c974f1958596a6cc75bbfaaeb9b8ce834b3ecea06b3f356fd9500a5",
+          "actual": "c04ed3311c974f1958596a6cc75bbfaaeb9b8ce834b3ecea06b3f356fd9500a5",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 52,
+          "obs": "b320d7a79a2523e50ad228473ac5b54a48df223c51aa383b20012d87b9f1d656",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "23fad7d1fad393b2f4b6c7707a613265e2cd3e1a770e36ad63cbe5e002ce202d",
+          "actual": "23fad7d1fad393b2f4b6c7707a613265e2cd3e1a770e36ad63cbe5e002ce202d",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 53,
+          "obs": "8ee3252e9e80daf9affd4b6849e5fa9b8dc409950e44ab4f2c40f335fff9784f",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "18561a99fe04c737b44d4d42a8f743ed4e8efdcf666e55c082201bc88a5180bb",
+          "actual": "18561a99fe04c737b44d4d42a8f743ed4e8efdcf666e55c082201bc88a5180bb",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 54,
+          "obs": "e5ffd3fa7378dc40d60a2d2e1578000a1374b4d280d24bba51e55e757b179fa2",
+          "kind_ref": "grasp",
+          "phase_ref": "retreat",
+          "expected": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+          "actual": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 55,
+          "obs": "e358c23385d2ba5f493457bed8c9e006e838201de88cda45bffd1e971534cc66",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "3fca63678cd251e04afb6124941809db0451d7aad8f2abea22aead92b3773850",
+          "actual": "3fca63678cd251e04afb6124941809db0451d7aad8f2abea22aead92b3773850",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "position_m": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 56,
+          "obs": "82857cfcf09c6918f3e12a996a4cd53af80d3b39e946fb9a3c1a541bbd614a5a",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "ee385b8cd80447918f00dc32d34d8f6d071792d66789d3c2e87fb0c677985077",
+          "actual": "ee385b8cd80447918f00dc32d34d8f6d071792d66789d3c2e87fb0c677985077",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "position_m": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 57,
+          "obs": "db692903ad4cc7d009974b129164b5fd81acbe612cf4c01c2296f8c57524c938",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "5b2fff2866492df6976af197a5602d3e163b3cddfa831990ad8cf468706af5c7",
+          "actual": "5b2fff2866492df6976af197a5602d3e163b3cddfa831990ad8cf468706af5c7",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 58,
+          "obs": "168701a5d0286a64c3132c31e2c7d2f55c97d015d3e401248f1d27625f57ce09",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "ce256f590e804a5ce84595e39ede87797d5e8b22e22ccc99147436eb4232ae4e",
+          "actual": "ce256f590e804a5ce84595e39ede87797d5e8b22e22ccc99147436eb4232ae4e",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 59,
+          "obs": "7ed0dd70fcd3e8c6dc2c49957f228b36c2b3631ea86ebff6f801c1fb2ce20889",
+          "kind_ref": "look",
+          "phase_ref": "retreat",
+          "expected": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+          "actual": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 60,
+          "obs": "d17e233de41e08c191deee71312571870c1a53f68f294d6be26f9ffe1692aaf9",
+          "kind_ref": "grasp",
+          "phase_ref": "retreat",
+          "expected": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+          "actual": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 61,
+          "obs": "8e6213a888999828912629434d1dc1e08845932837ca63e6f3c871be90b4bf3e",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "e21fa31757281a65eb914efacd0ed71baf65e3c839a219d255353c286068d473",
+          "actual": "e21fa31757281a65eb914efacd0ed71baf65e3c839a219d255353c286068d473",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 62,
+          "obs": "567ec20616b886e22216e8f32c16d968c3b19f8f0e26b83a69a544d7a245e0dd",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "068a424ef9520031d5f8a4f3a5b6ed393f3613770a18ea640e71e9f79041785c",
+          "actual": "068a424ef9520031d5f8a4f3a5b6ed393f3613770a18ea640e71e9f79041785c",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 63,
+          "obs": "f1ee7b139c81175fc0e7d74eddc6079d1f6fb8624dbeeddb3c8b750cb708a7d1",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "484bd0062e678d3bea40d5943a9f6d367e141f6c0542934784c28b42963760ff",
+          "actual": "484bd0062e678d3bea40d5943a9f6d367e141f6c0542934784c28b42963760ff",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 64,
+          "obs": "b4a18653991f8e7b20a8326de04ea9359fa71b5d9504af0b8170b2dd7dc2b23f",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "65a9e17fcb2f6ab47fc5eb8cd0bfedf2b32ced7ffd17a57b4b8f8210c1139f09",
+          "actual": "65a9e17fcb2f6ab47fc5eb8cd0bfedf2b32ced7ffd17a57b4b8f8210c1139f09",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 65,
+          "obs": "657b97ac4bb811b132ad75296e3554041d84d1268f233af082c39fdf91569cff",
+          "kind_ref": "look",
+          "phase_ref": "proof",
+          "expected": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+          "actual": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 66,
+          "obs": "13332313b2bc163992b95371f66deb48a32bd0b54ee638d791de23c77ec1d7a4",
+          "kind_ref": "look",
+          "phase_ref": "proof",
+          "expected": "4ebbe0b64b350308018362bd08501560a7ae32d730b7ce93b824490148911d3f",
+          "actual": "4ebbe0b64b350308018362bd08501560a7ae32d730b7ce93b824490148911d3f",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 67,
+          "obs": "f17873e013b63d8d84db1e3ea6a46f6529707fc4047bdfa6822ebe0a29f1e857",
+          "kind_ref": "done",
+          "phase_ref": "done",
+          "expected": "7e4a4debbd98775e29f553eb6c68667399669a22f583c5c51e147724ffa90220",
+          "actual": "7e4a4debbd98775e29f553eb6c68667399669a22f583c5c51e147724ffa90220",
+          "kind": "done",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "seed": 10015,
+      "version": "r13",
+      "frames": 7,
+      "steps": 66,
+      "digest": "dc9d3fb4e863ad822f74d70ac6eadfd3dd937fc1b26960f5a3a86b88721374d5",
+      "tested": 66,
+      "same": 66,
+      "kind": 66,
+      "phase": 66,
+      "first": null,
+      "closed_loop": {
+        "actions": 52,
+        "first_observation": 1,
+        "first_action": 2,
+        "first_kind": 50,
+        "first_phase": 50
+      },
+      "rows": [
+        {
+          "index": 0,
+          "obs": "b6cd01b059dffa5521f73291f144c4f2f8d9427a395a23b5cf0e6c21ee4d0039",
+          "kind_ref": "look",
+          "phase_ref": "inspect",
+          "expected": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+          "actual": "3c19b2703a30907e0991481e88401f09f2616d06584c5958e94fe8d976c27039",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 1,
+          "obs": "d2d3ac189fb7d3e79dfa79d2837870589ca6564556eef092c7d2afb3bac116b5",
+          "kind_ref": "grasp",
+          "phase_ref": "inspect",
+          "expected": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+          "actual": "a8f4cf41b447df8e169f3f53a38a82ad1c20fd7130548f79ce9143839b4be5f0",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 2,
+          "obs": "dc348b6060030c3640c335edf74473b62c31c7af04407be387891448d7ac1ef5",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "603d79982019dda89f717d9f5d872307383e7af254c2c88c48186c5b5a675ddb",
+          "actual": "603d79982019dda89f717d9f5d872307383e7af254c2c88c48186c5b5a675ddb",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 3,
+          "obs": "7eb5f906e9e4e79c0c15f3a864839ae378e38b31c10b9781c70d4528cb77ca88",
+          "kind_ref": "move_joints",
+          "phase_ref": "approach",
+          "expected": "46609d5cff62f0d4346352072f96e025f16eb3a4a77d350ead2b051463609442",
+          "actual": "46609d5cff62f0d4346352072f96e025f16eb3a4a77d350ead2b051463609442",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 4,
+          "obs": "0b76a6bfc7c63901e18cd0ed72f8797bc5018944948abdadded9bbd4146bca6d",
+          "kind_ref": "look",
+          "phase_ref": "approach",
+          "expected": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "actual": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 5,
+          "obs": "aa21e515b28569e8c4192d803868c701fbf13c0cf41400e8ee77d0827d177b8e",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "6d794263fd799a337df124ecbc52462f21724b27447f5191f37f6dba51b3513f",
+          "actual": "6d794263fd799a337df124ecbc52462f21724b27447f5191f37f6dba51b3513f",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 6,
+          "obs": "65dcbefaa9ddfdbf29a6572811496730476c55fce00d50fb4f76f215392e5977",
+          "kind_ref": "move_pose",
+          "phase_ref": "approach",
+          "expected": "ec2dacd3498614ed2942d51b5bbad7e78fb4b291ee99e7327309b28ab13c3af1",
+          "actual": "ec2dacd3498614ed2942d51b5bbad7e78fb4b291ee99e7327309b28ab13c3af1",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 7,
+          "obs": "541569e348778b4b9fc1e2a5318e3978f4ecd5f9b020c6fc1a1ec9abd3ca4407",
+          "kind_ref": "check",
+          "phase_ref": "approach",
+          "expected": "6ffdb5b89acdd169c18ab6502c4597ae49882f6054b33ff53d431a298a846de9",
+          "actual": "6ffdb5b89acdd169c18ab6502c4597ae49882f6054b33ff53d431a298a846de9",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 8,
+          "obs": "fea0c1fbe9d60c7da78c1fbe7aec596e38f7f99033520a1b43cd32e98b461539",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "9d85500fe996d740425b96786a38e9dd59e9188c0edbeb7aa4462987a9300976",
+          "actual": "9d85500fe996d740425b96786a38e9dd59e9188c0edbeb7aa4462987a9300976",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 9,
+          "obs": "868d81aae3204ae30f2547f9e041e42d01d751bae35343d9f3ac43d0f68239b4",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "9d85500fe996d740425b96786a38e9dd59e9188c0edbeb7aa4462987a9300976",
+          "actual": "9d85500fe996d740425b96786a38e9dd59e9188c0edbeb7aa4462987a9300976",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 10,
+          "obs": "c0dbc18bdf99888e8c42502443570300f0b83860c7296250c1e869fd7bbfe5ae",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "ced3f3fed66183d6ffb5cbaddc0ef519632801f8b49e787721d8d6908d5f1518",
+          "actual": "ced3f3fed66183d6ffb5cbaddc0ef519632801f8b49e787721d8d6908d5f1518",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 11,
+          "obs": "a0c4617cd0e230b46005e8718c57ff70c710db36eaa96ad6f22c91281f1b6f43",
+          "kind_ref": "look",
+          "phase_ref": "brace",
+          "expected": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+          "actual": "140dae8842827fa6c407b34fba0da41d5d416a535e1585c8c94177c681fef44a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 12,
+          "obs": "36d1463eabd2a85384ca6b29981c28b4af0fc83f13f084850b37d90cb918a350",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "19bdfdc3f71112d8a5ab233a197617a3fb906d83d886efb382683757aec4c06a",
+          "actual": "19bdfdc3f71112d8a5ab233a197617a3fb906d83d886efb382683757aec4c06a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 13,
+          "obs": "40f55c74775fba3fc7429f0958132ac0b16118dbe611b740c3c3c7bb2af152ec",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "19bdfdc3f71112d8a5ab233a197617a3fb906d83d886efb382683757aec4c06a",
+          "actual": "19bdfdc3f71112d8a5ab233a197617a3fb906d83d886efb382683757aec4c06a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 14,
+          "obs": "d0759f56047227dbceaa75ac19674f91fade8d7ce582db7457954c0e5f5fc274",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "af8bd19cbb3cba632ce210d0efd39ccc78a8cc5597338486cb67c31539766348",
+          "actual": "af8bd19cbb3cba632ce210d0efd39ccc78a8cc5597338486cb67c31539766348",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 15,
+          "obs": "1eafb47e08a6ff5abcdf7093a8cdf53b99965402acbd05c4de61b4f56877816d",
+          "kind_ref": "grasp",
+          "phase_ref": "brace",
+          "expected": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+          "actual": "94e1a5d83903e0475320bb3543fb59335ca2ee2bf1b5e68f7ec02290102cb3e5",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 16,
+          "obs": "1530938597d7351fc1b664656d0dbd6f3e5f6457cef279d1a50180ea2abd0e73",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "2932d1d586eaf6ed5f3e9618954cc9fa0482721c5bd8a1e9fbe3f8c2c6181183",
+          "actual": "2932d1d586eaf6ed5f3e9618954cc9fa0482721c5bd8a1e9fbe3f8c2c6181183",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 17,
+          "obs": "5b9740648df165408b16c68422acc6b2ef661e8f31c044c6ed86d0173774e578",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "2932d1d586eaf6ed5f3e9618954cc9fa0482721c5bd8a1e9fbe3f8c2c6181183",
+          "actual": "2932d1d586eaf6ed5f3e9618954cc9fa0482721c5bd8a1e9fbe3f8c2c6181183",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 18,
+          "obs": "9bf353a44df41735bae83cfd470b66861a4c067ede884cb68cb9fa959ff1d4b5",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "c7243c285d0e4bce61490f3ce11b576391bc64ad829faea8ece8b8889ea3a5d1",
+          "actual": "c7243c285d0e4bce61490f3ce11b576391bc64ad829faea8ece8b8889ea3a5d1",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 19,
+          "obs": "54d15bb6cc257d2155cc6c746ec9c20d81116f7e72475062dc1bf96fc1a6bb50",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "dc5bc19b88c55ccca6deb5beebc8c79b128f9dd493e4f673b379687557d2228a",
+          "actual": "dc5bc19b88c55ccca6deb5beebc8c79b128f9dd493e4f673b379687557d2228a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 20,
+          "obs": "109af85c68fe685fe353cb22ad21118111924ea2182bbaa7aed00fef5327a04c",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "dc5bc19b88c55ccca6deb5beebc8c79b128f9dd493e4f673b379687557d2228a",
+          "actual": "dc5bc19b88c55ccca6deb5beebc8c79b128f9dd493e4f673b379687557d2228a",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 21,
+          "obs": "251c585d6742137ff50dfef9b919cf10ecf0fc41719c4693392bb96b1bff8653",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "0235207116d6316dde0749388a635015213efb19812e888775a1356dffdcf889",
+          "actual": "0235207116d6316dde0749388a635015213efb19812e888775a1356dffdcf889",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 22,
+          "obs": "c2d92b51c6f5804309c625a5c4261e4b179ddccf89f8795d8d53fa803f158bcf",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "010e87fe9254207e42dd8c3f41630664f070f9cbba0a909c8b827068393973e7",
+          "actual": "010e87fe9254207e42dd8c3f41630664f070f9cbba0a909c8b827068393973e7",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 23,
+          "obs": "ca3747a5209a45945864829b90dd71fa6e2fde2a7d9652ebfe6a1d668b47dfa2",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "010e87fe9254207e42dd8c3f41630664f070f9cbba0a909c8b827068393973e7",
+          "actual": "010e87fe9254207e42dd8c3f41630664f070f9cbba0a909c8b827068393973e7",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 24,
+          "obs": "0c98513d753b5b7d9e278ad47090b6c0fc7e6942964ceef4443e8f5e6e6a70a5",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "9566de5de5b43d3af008d87a7259b0a86bf20ad0637ad932acc5cb7b316bbdeb",
+          "actual": "9566de5de5b43d3af008d87a7259b0a86bf20ad0637ad932acc5cb7b316bbdeb",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 25,
+          "obs": "f528b8983801a4cb7d21fc4cf45c66beee8212251435d179d46e254bd70e8d5f",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "f66f7b1c51c0380b973fe66df2d45a840a328ea54e2bd89dd5d96d55bdc317fe",
+          "actual": "f66f7b1c51c0380b973fe66df2d45a840a328ea54e2bd89dd5d96d55bdc317fe",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 26,
+          "obs": "f3d5ec1c34017c499aa8dbe5943ab213eeba3ad29972e00c0991c813be982ff0",
+          "kind_ref": "check",
+          "phase_ref": "brace",
+          "expected": "f66f7b1c51c0380b973fe66df2d45a840a328ea54e2bd89dd5d96d55bdc317fe",
+          "actual": "f66f7b1c51c0380b973fe66df2d45a840a328ea54e2bd89dd5d96d55bdc317fe",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 27,
+          "obs": "219c80f91d6648b568221a50213b24d975d88dc5df156590f2b8b683bcea6234",
+          "kind_ref": "move_pose",
+          "phase_ref": "brace",
+          "expected": "7f571bde1503a59cd64dd56a3ebd2545f9ab6ad86a344db5da25edbb1c792d74",
+          "actual": "7f571bde1503a59cd64dd56a3ebd2545f9ab6ad86a344db5da25edbb1c792d74",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 28,
+          "obs": "b74a27cba80fc1bfbe57a4b174b84ee3f9091c76a719eebcfbb9c4301f66a7ae",
+          "kind_ref": "grasp",
+          "phase_ref": "engage",
+          "expected": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+          "actual": "c7b49ffc21ce447df9bdade59c63d1605e499a26baa730754265185d62aaf3b2",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 29,
+          "obs": "c6fb6edc5d2e44185f1a20cbc2952500afb031f08977f7ae6852abec956def35",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "c1c35e55e79f176dc02968bf7e1892f17f463f3a5d6c48b566c01173707f4467",
+          "actual": "c1c35e55e79f176dc02968bf7e1892f17f463f3a5d6c48b566c01173707f4467",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "position_m": 2.7755575615628914e-17
+          }
+        },
+        {
+          "index": 30,
+          "obs": "a5755f5cf2777ebdfcbf50ffa9bb6e1ce13e3839fb68c3272f2b02040664cf4f",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "2cec490b371a71c277d5c9261d931488676091db2cbd0144328e1d7bb2efec70",
+          "actual": "2cec490b371a71c277d5c9261d931488676091db2cbd0144328e1d7bb2efec70",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 31,
+          "obs": "73364a8ad60ba4218429e151104cc4d56773094b8fe0504a25a5d8054f45d113",
+          "kind_ref": "look",
+          "phase_ref": "engage",
+          "expected": "76f853b73bd1b71a548bd6b76b498636a450ad1530d481b8384be66f58043244",
+          "actual": "76f853b73bd1b71a548bd6b76b498636a450ad1530d481b8384be66f58043244",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 32,
+          "obs": "45dc16dfd5cd7d6985ae44d4b303280ebc5e12ab998a48b5871e6f81b30bde7e",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "0d0af4273c03c4b04d74b84f973df71564e1cfc662e61f3af8124277cfba26c8",
+          "actual": "0d0af4273c03c4b04d74b84f973df71564e1cfc662e61f3af8124277cfba26c8",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 33,
+          "obs": "c0351ba1ca39c174b83447d700c8df689153161f9b740b374b8b82a192ef5624",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "9738dd053d86f38d3b65e0685f0be9056b355ece7014c9e57a47f3a5a358d0f9",
+          "actual": "9738dd053d86f38d3b65e0685f0be9056b355ece7014c9e57a47f3a5a358d0f9",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 34,
+          "obs": "8333a9df4babd65849fd238a45bb79a937aec183ec91f2c38d376a5ac80badda",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "6506faa2dd5e287148cf1639657adfd7d519eb0cd970a4b19ef8f68112d821b2",
+          "actual": "6506faa2dd5e287148cf1639657adfd7d519eb0cd970a4b19ef8f68112d821b2",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 35,
+          "obs": "06ecd12d2c8ccc132ecde35cba6abc67a72b11f04dd33d3dafbc083bda777a87",
+          "kind_ref": "move_joints",
+          "phase_ref": "engage",
+          "expected": "a53a643edf563f2f80a0f52c88e15302713228030ace1c925daec065cb177b56",
+          "actual": "a53a643edf563f2f80a0f52c88e15302713228030ace1c925daec065cb177b56",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 36,
+          "obs": "a80da2b482361e679385eb4d1257d7a74d8ba93cfe2b0840a799bffafbcb44b5",
+          "kind_ref": "check",
+          "phase_ref": "engage",
+          "expected": "d979d8f282eee839433ece602fced674c6bb6a269c647ae92020e91f3e918f50",
+          "actual": "d979d8f282eee839433ece602fced674c6bb6a269c647ae92020e91f3e918f50",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 37,
+          "obs": "23e0df6b51f486c9283a414e4c85a21287e6d4be3c66548051da76c91a6e6b70",
+          "kind_ref": "move_pose",
+          "phase_ref": "engage",
+          "expected": "9b9a00bfb52499c593013d8dc37aefc0a87b5c744e5672aa1456d18659c58236",
+          "actual": "9b9a00bfb52499c593013d8dc37aefc0a87b5c744e5672aa1456d18659c58236",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 38,
+          "obs": "87bdc584ab5d83493decd1540a760800a543323106dabd7418bbef7aa7c011d5",
+          "kind_ref": "move_pose",
+          "phase_ref": "engage",
+          "expected": "97b59146899cd79d888d2763f02a950f0b76773c181990c75630bc7b6e9f4684",
+          "actual": "97b59146899cd79d888d2763f02a950f0b76773c181990c75630bc7b6e9f4684",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 39,
+          "obs": "9d64f3b90f1c27576cb954dbbb5c55e62f6818428c303b08cd0129528ad2a940",
+          "kind_ref": "grasp",
+          "phase_ref": "engage",
+          "expected": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+          "actual": "595eac540299dd17554bd16fe47a5510e27fa4900df19068c0fe1d5b2017a0f3",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 40,
+          "obs": "b5e0c22dbb616a74cd9e1e45a185f59f6b4926b845f585611a1d86faca258c77",
+          "kind_ref": "move_pose",
+          "phase_ref": "unhook",
+          "expected": "2d04c93d56f7170303dadf3faeb8028304b1b6a343fa64a00a51a8725c2d3eab",
+          "actual": "2d04c93d56f7170303dadf3faeb8028304b1b6a343fa64a00a51a8725c2d3eab",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 41,
+          "obs": "3743751d1cfa69ffc7af5241e7d29de7fe0952829ea56ca724cc9da67caccbb4",
+          "kind_ref": "move_pose",
+          "phase_ref": "unhook",
+          "expected": "d49b2b853aaf3b4210c8fc98a334e8506ebbdb79488b129b29a02276cfb8e12f",
+          "actual": "d49b2b853aaf3b4210c8fc98a334e8506ebbdb79488b129b29a02276cfb8e12f",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 42,
+          "obs": "56fe0e2700766cbf937a91ba1128abde87d0910293bfe92082dc072acd00991e",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "fb527aa0e1334e9db6186fb813ceec2d4094708ba1e9a001e97647724a0044ed",
+          "actual": "fb527aa0e1334e9db6186fb813ceec2d4094708ba1e9a001e97647724a0044ed",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 43,
+          "obs": "e8a1a9b7e8413d82611204f7c0a7ca13d1dd110b6ca3541aace3cd21de77d817",
+          "kind_ref": "grasp",
+          "phase_ref": "sweep",
+          "expected": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+          "actual": "9288a3efb2da57a4f807db4ba7d228de9ca614fcd5d177b313c426b0bae269f9",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 44,
+          "obs": "e07a702cb058e406e7c35d21d5f03619511a643922dd550ddf68178184a6b11f",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "907dd0ce56374e6a9353a1dcb60f5c80fd5c1c0f1325b4f543644b16fd10edf4",
+          "actual": "907dd0ce56374e6a9353a1dcb60f5c80fd5c1c0f1325b4f543644b16fd10edf4",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 45,
+          "obs": "b0b8b9dabb33513ddee65e71937e29312261b8b82f1bd6e369b41472190a5be4",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "e163b467cafb7570f5a7ab7a19fbb9352445080fa483578a187610d985285807",
+          "actual": "e163b467cafb7570f5a7ab7a19fbb9352445080fa483578a187610d985285807",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 46,
+          "obs": "7c0c49d63e744c01a51116dea69bb0210d477e799dd5cbcc8c8f9ee0737dbf4c",
+          "kind_ref": "grasp",
+          "phase_ref": "regrip",
+          "expected": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+          "actual": "f87dddac9754f2540bc62fe5c8d3765950bb8d5318c29ee02d71b561e3c4c6dc",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 47,
+          "obs": "b25b59b7f242f2ca9a3d81d398e1437ee04838527911a1c9062818dd8e799729",
+          "kind_ref": "check",
+          "phase_ref": "regrip",
+          "expected": "cf1fa1db47e2b602b896a9d68bc79fe49469dd74edda8563391c09a99781f9ac",
+          "actual": "cf1fa1db47e2b602b896a9d68bc79fe49469dd74edda8563391c09a99781f9ac",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 48,
+          "obs": "bb45fab3b729692798e3e6f86b84c63464d01212303fef40e4c89ea0f0cf968e",
+          "kind_ref": "move_pose",
+          "phase_ref": "regrip",
+          "expected": "14041cea69230d579b84dffe82aa78cc5ed6ae14b19700d657aceada4d3d4115",
+          "actual": "14041cea69230d579b84dffe82aa78cc5ed6ae14b19700d657aceada4d3d4115",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 49,
+          "obs": "ac0fa63b31c09d126ce67f6c9b2c608ff4fd6b24bf9b215b3598d431887dd1ac",
+          "kind_ref": "grasp",
+          "phase_ref": "regrip",
+          "expected": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+          "actual": "8b12f3b3912cae210ee46f289d3cc56d20aff2f56e18bd72399e537cbbcc6a8a",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 50,
+          "obs": "c1a9a308a4b7ff383c036bd5d5aae1bd5afb5cac546c5d98d875bbe067a18802",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "3fb78973a1b6f820f26b49261bb8f48a7aae49930141451931759d38dbc175eb",
+          "actual": "3fb78973a1b6f820f26b49261bb8f48a7aae49930141451931759d38dbc175eb",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 51,
+          "obs": "8e7f1fb5d45623152c65f30b553f99f3a361153ef4a29ab896750987466c6eb4",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "b63b5db5f68032ede9e6cda1326498a28bffd2b6e7fc081d0da43c788a5c7327",
+          "actual": "b63b5db5f68032ede9e6cda1326498a28bffd2b6e7fc081d0da43c788a5c7327",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 52,
+          "obs": "af7d11ac592731d50c3c076c046b240972c1370d57df6059732c8e41f4e365df",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "fb3f5b58aad78b9850b7f5aa727d6234ca1d8cd83024f30f206175c6a618c2ae",
+          "actual": "fb3f5b58aad78b9850b7f5aa727d6234ca1d8cd83024f30f206175c6a618c2ae",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 53,
+          "obs": "0e673eb7408cfb08ef78a5768cfcd53e9099307bab46b18b149f0fcbb0ada02c",
+          "kind_ref": "move_pose",
+          "phase_ref": "sweep",
+          "expected": "a45a491365e349c31a40ca1628b9429ddf4a223cf3d7aa5380348a7c7a628669",
+          "actual": "a45a491365e349c31a40ca1628b9429ddf4a223cf3d7aa5380348a7c7a628669",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 54,
+          "obs": "5219fab8dfcff41ea52ae87cd147db672aab4625b470d27ddb2b492ef98a6a66",
+          "kind_ref": "grasp",
+          "phase_ref": "retreat",
+          "expected": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+          "actual": "1fcbf17f9b91104ff50a90c7bac508e3dcb69b9114f221e0fd875b897108c86b",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 55,
+          "obs": "74fb26edacb1c689ae97197e21a1fc78cfcc934c4ca1694b6437879fa830d22c",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "6e0d5937272388f0ada70ae8801489545a931b633b69a55dd6ad50ee8574799e",
+          "actual": "6e0d5937272388f0ada70ae8801489545a931b633b69a55dd6ad50ee8574799e",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 56,
+          "obs": "9d4768c36cad030359552afffd85b3556cf69fd59f2cda49ec3683eb23b4145d",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "9029d8ffd736521cbef9698fd32b3f020270c14dbae0efe47b14bdf46cf07088",
+          "actual": "9029d8ffd736521cbef9698fd32b3f020270c14dbae0efe47b14bdf46cf07088",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 57,
+          "obs": "c5a792f4d5ace1e9f48bab561995894d41432bcda0757300ddaab85edb603dd5",
+          "kind_ref": "look",
+          "phase_ref": "retreat",
+          "expected": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+          "actual": "41b00b0935ff9ebf4572f9ab2662e94f394db3107eccd1e0c9db52a1a642f22a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 58,
+          "obs": "bbe03e66c65239c8ffa6c65835546e858dbf8b9d2812ce219a85c979296f55cf",
+          "kind_ref": "grasp",
+          "phase_ref": "retreat",
+          "expected": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+          "actual": "c4a000a03f71caf1489a71799742625323fd4482e9935ff86ad1d2622fba8db7",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 59,
+          "obs": "d5f21eadd405129be2c7f317e606e6dbaca02cccd6dba108578e078d4688abcb",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "7ebebb98ecc089336b67e8e48ddb778f29313759d0b61070504de96ca1d6ba06",
+          "actual": "7ebebb98ecc089336b67e8e48ddb778f29313759d0b61070504de96ca1d6ba06",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16,
+            "position_m": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 60,
+          "obs": "09a825a5c14a17422e8268a77f87424adea4a901b0571a538a6ac8fc60affb59",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "99c1892885093f92dafe25a1384975fef07f0d91b028ac915526097ee7187fd6",
+          "actual": "99c1892885093f92dafe25a1384975fef07f0d91b028ac915526097ee7187fd6",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16,
+            "position_m": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 61,
+          "obs": "d228de6c14b368a4785d238658ab54b719ea80239468c4863e964d9926e58c34",
+          "kind_ref": "check",
+          "phase_ref": "retreat",
+          "expected": "bc8ce9e2731ee02d320e3e650af5e6cf7076d983781aec2225688f842b4f229c",
+          "actual": "bc8ce9e2731ee02d320e3e650af5e6cf7076d983781aec2225688f842b4f229c",
+          "kind": "check",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16,
+            "position_m": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 62,
+          "obs": "738cd01cc411fe5bf81fa193da2a441db4f0d0bfb559e62d02e2cbc068b410c1",
+          "kind_ref": "move_pose",
+          "phase_ref": "retreat",
+          "expected": "f4fcf80aa572b67cbb3f75c0f28586f59c48e38e91c681b9c03cea3c8526b322",
+          "actual": "f4fcf80aa572b67cbb3f75c0f28586f59c48e38e91c681b9c03cea3c8526b322",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16,
+            "position_m": 5.551115123125783e-17
+          }
+        },
+        {
+          "index": 63,
+          "obs": "4a6c4b86865fca578db5038f298a67729e152981d0ff67613fefb2b60d4620ac",
+          "kind_ref": "look",
+          "phase_ref": "proof",
+          "expected": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+          "actual": "1179c26fa9315e9b01fee658c356d00f121e47c3868d5a6237d7b4860b5acbea",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 64,
+          "obs": "215827288adb5abf61d87e5ef5ec6e47d60ad2000e84dbd4d79965cffc7813a8",
+          "kind_ref": "look",
+          "phase_ref": "proof",
+          "expected": "4ebbe0b64b350308018362bd08501560a7ae32d730b7ce93b824490148911d3f",
+          "actual": "4ebbe0b64b350308018362bd08501560a7ae32d730b7ce93b824490148911d3f",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 65,
+          "obs": "41c7d2e2367ef9a9bd2f923bfb46b758cbb078986d5868a0634af4cbb93d0951",
+          "kind_ref": "done",
+          "phase_ref": "done",
+          "expected": "38c844a4f9c83c2ac63c2e7d018f39bdd42de6d983682907d25525dc58b774a8",
+          "actual": "38c844a4f9c83c2ac63c2e7d018f39bdd42de6d983682907d25525dc58b774a8",
+          "kind": "done",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "seed": 10015,
+      "version": "v1",
+      "frames": 2,
+      "steps": 6,
+      "digest": "51fc4a6598de87fc88de58f746e819e2f3deebf73cd663b56bbfe8af2c57511f",
+      "tested": 6,
+      "same": 6,
+      "kind": 6,
+      "phase": 6,
+      "first": null,
+      "closed_loop": {
+        "actions": 5,
+        "first_observation": 1,
+        "first_action": 4,
+        "first_kind": null,
+        "first_phase": null
+      },
+      "rows": [
+        {
+          "index": 0,
+          "obs": "b6cd01b059dffa5521f73291f144c4f2f8d9427a395a23b5cf0e6c21ee4d0039",
+          "kind_ref": "look",
+          "phase_ref": "inspect",
+          "expected": "d97e716c6e46483d79bba67fe04687758b4658d1edcc2cc064c0427d6d78253f",
+          "actual": "d97e716c6e46483d79bba67fe04687758b4658d1edcc2cc064c0427d6d78253f",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 1,
+          "obs": "9fdeaa4427c20c6e380a5dd509b9a36b2d51398038b626d4cd617593a59f6bd5",
+          "kind_ref": "grasp",
+          "phase_ref": "inspect",
+          "expected": "c34b5bc9ed8713932c65d3d1e59d85c60178e8694380ab504f32ce47d87feb57",
+          "actual": "c34b5bc9ed8713932c65d3d1e59d85c60178e8694380ab504f32ce47d87feb57",
+          "kind": "grasp",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 2,
+          "obs": "1e0fbce28d0e969039bc5349335069eb772b1aaf5c2dcd9cbdb5db092494c766",
+          "kind_ref": "move_joints",
+          "phase_ref": "approach",
+          "expected": "b502e15f4ded857c2a39a03639ecca9b5cda5fadefaddc050a73eb4a0d9119d1",
+          "actual": "b502e15f4ded857c2a39a03639ecca9b5cda5fadefaddc050a73eb4a0d9119d1",
+          "kind": "move_joints",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 3,
+          "obs": "2e20695ed5051d1192792563345a81951e602f5f82452d99f96c215a74fabf03",
+          "kind_ref": "look",
+          "phase_ref": "approach",
+          "expected": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "actual": "c9892043b28a6b3679ec3fb47a9c5078d660325d50e57e6484d4e9e321f6922a",
+          "kind": "look",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        },
+        {
+          "index": 4,
+          "obs": "0bc2f8326d8294928fe18a4c595474bbd2ca939d055a9aa31a733c4beb044753",
+          "kind_ref": "move_pose",
+          "phase_ref": "approach",
+          "expected": "77260c45a9b6a77304aba80f7a9277052db66fc257bb878eb6236471ea35b5f1",
+          "actual": "77260c45a9b6a77304aba80f7a9277052db66fc257bb878eb6236471ea35b5f1",
+          "kind": "move_pose",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {
+            "rpy_rad": 2.220446049250313e-16
+          }
+        },
+        {
+          "index": 5,
+          "obs": "06890e15afcb9b84726a77a358f4cbf1cdf587907b4af3bcf8798830915fcdbe",
+          "kind_ref": "KeyError",
+          "phase_ref": "approach",
+          "expected": "ffe68d5d5e0e002276b9a0337c863d97f3f4566772c2b7f4dd3b336726b14850",
+          "actual": "ffe68d5d5e0e002276b9a0337c863d97f3f4566772c2b7f4dd3b336726b14850",
+          "kind": "KeyError",
+          "same_kind": true,
+          "same_phase": true,
+          "fields": {}
+        }
+      ]
+    }
+  ]
+}

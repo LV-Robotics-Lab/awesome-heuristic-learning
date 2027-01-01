@@ -28,7 +28,14 @@
       "HL Try": "https://github.com/Hades-HY-LI/HL-try/tree/f303b54b7554e9e4ab7c66fbbe04d2068b4b66f2",
       "Camera test": "https://github.com/Hades-HY-LI/HL-try/blob/f303b54b7554e9e4ab7c66fbbe04d2068b4b66f2/docs/lesson.md",
       "Mask inputs": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=look&seed=1845240#pen",
-      "Input results": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/factors"
+      "Input results": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/factors",
+      "Five 128-seed runs": "https://github.com/hydraxman/pen-spin-365b-demo/blob/7ac62c6a7c93526d246c9c9eeae21b81669c4b13/README.md#L51-L62",
+      "Hydraxman runner": "https://github.com/hydraxman/pen-spin-365b-demo/blob/7ac62c6a7c93526d246c9c9eeae21b81669c4b13/run_benchmark.py#L36-L128",
+      "Hydraxman file hashes": "https://github.com/hydraxman/pen-spin-365b-demo/blob/7ac62c6a7c93526d246c9c9eeae21b81669c4b13/fetch_upstream.py#L17-L28",
+      "Phase and push": "https://github.com/Quriosity-agent/articles/blob/d55dc7bbcc70af4fd0f0f1997138a19125291b1f/2026-12-29/2026-12-29-dex5s-365-byte-pen-en.md",
+      "转笔对照": "https://github.com/Quriosity-agent/articles/blob/d55dc7bbcc70af4fd0f0f1997138a19125291b1f/2026-12-29/2026-12-29-dex5s-365-byte-pen.md",
+      "Paired data": "https://github.com/Quriosity-agent/articles/tree/d55dc7bbcc70af4fd0f0f1997138a19125291b1f/2026-12-29/sources/dex5s-365-byte-pen",
+      "Independent illustration": "https://github.com/netcan/agi-evolution-film/blob/18a28af3caf6efaecdd8dce0fc53aa17872555c9/simlab/README.md#L10-L16"
     },
     "cover": "pen",
     "size": "365 B",
@@ -45,8 +52,8 @@
       "作者报告仿真中 1,024 次落笔成功 913 次。"
     ],
     "detail": [
-      "The agent used the pen trajectory to score and revise the program. A success requires contact, at least ten effective net turns and no floor contact over 60 seconds. The author reports 89.2% on the 16 mm pen. A 17.6 mm pen lowered success to 84.9%. Changing the grip using a trace of the original pen brought it to 90.1%. On the separate CPU starts the two grips passed 113 and 118 of 128 drops respectively.",
-      "智能体根据笔的运动轨迹给动作打分，反复改写程序。成功条件是碰到笔、60 秒内不落地，且净转动至少 10 个有效圈。作者报告直径 16 mm 时成功率为 89.2%。换成 17.6 mm 的笔后降至 84.9%，根据原笔轨迹调整握法后回升到 90.1%。在单独的 128 个 CPU 测试起点上，两版握法对粗笔分别成功 113 和 118 次。"
+      "The agent used the pen trajectory to score and revise the program. A success requires contact, at least ten effective net turns and no floor contact over 60 seconds. The author reports 89.2% on the 16 mm pen. A 17.6 mm pen lowered success to 84.9%. Changing the grip using a trace of the original pen brought it to 90.1%. On the separate CPU starts the two grips passed 113 and 118 of 128 drops respectively. Starting one tick later kept the same total on the original 128 openings, but rescued nine drops and spoiled nine others.",
+      "智能体根据笔的运动轨迹给动作打分，反复改写程序。成功条件是碰到笔、60 秒内不落地，且净转动至少 10 个有效圈。作者报告直径 16 mm 时成功率为 89.2%。换成 17.6 mm 的笔后降至 84.9%，根据原笔轨迹调整握法后回升到 90.1%。在单独的 128 个 CPU 测试起点上，两版握法对粗笔分别成功 113 和 118 次。原版在 128 个开局中把起始相位加一拍，总通过数不变，却救回了九局，也让另外九局失败。"
     ],
     "note": [
       "365 bytes include the eight sets of 22 joint targets. The scene and evaluator are separate. On our own 1,024 fresh drops, measuring once passed 895 times. The best fixed start from a separate 128-drop sweep passed 417 times.",
@@ -495,11 +502,14 @@
       "X": "https://x.com/CongWangAI/status/2138738569879458233",
       "Timing": "https://x.com/CongWangAI/status/2138738573285429564",
       "Code post": "https://x.com/CongWangAI/status/2138738575143219522",
-      "Contacts": "https://x.com/CongWangAI/status/2138738571712565425"
+      "Contacts": "https://x.com/CongWangAI/status/2138738571712565425",
+      "Dwell fix": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/planner_short/policy.py#L95-L105",
+      "Updated runs": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/results/planner_short_repeats.jsonl",
+      "Updated comparison": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/README.md#L7-L20"
     },
     "detail": [
-      "Both planners reached 400/400 targets in simulation. Mean motion took 8.29 s and 13.57 s, excluding planning. The team’s cuArms run took 13.89 s of motion. The objectives, speed limits and collision geometry differ. Mesh checks at 1 ms found contacts on eight cuArms schedules accepted by its sphere model. The twelve cells used for version selection gave 435/484 and 426/484.",
-      "两套规划器都在仿真中完成了 400/400 个目标。平均运动用时 8.29 和 13.57 秒，均另计规划时间。团队运行的 cuArms 平均运动用时 13.89 秒。三者的优化目标、限速和碰撞几何有差异。cuArms 球体模型验收通过的计划中，有八份在每毫秒的网格检查中出现接触。用于选版的十二个工位分别完成 435/484 和 426/484。"
+      "Both planners reached all 400 targets in every pass. Motion alone averaged 8.29 s for the full planner and 13.27 s for the revised short one. The team measured 13.89 s for cuArms under different constraints. Mesh checks at 1 ms found contacts on eight schedules its sphere model accepted. The 12 layouts used to select versions gave 435 and 424 to 426 hits out of 484.",
+      "两种规划器每轮都完成 400 个目标。扣除规划耗时，长版与修订后的短版运动时间平均为 8.29 秒和 13.27 秒。团队在不同约束下测得 cuArms 为 13.89 秒。按 1 毫秒间隔检查网格时，cuArms 球体模型通过的方案中有八项出现碰撞。用于选版的 12 个布局中，长版命中 435/484，短版为 424–426/484。"
     ],
     "scope": {
       "kind": "loop",
@@ -2775,7 +2785,10 @@
       "Inspiration": "https://x.com/DmitryRybin1/status/2136751578006909082",
       "Weng’s quote": "https://x.com/Trinkle23897/status/2137075352849789240",
       "What counts as a model?": "https://trinkle23897.github.io/beating-neural-nets/#en-llms",
-      "Both versions": "https://x.com/Trinkle23897/status/2137076470451495129"
+      "Both versions": "https://x.com/Trinkle23897/status/2137076470451495129",
+      "Paired edits": "https://github.com/Quriosity-agent/articles/blob/d55dc7bbcc70af4fd0f0f1997138a19125291b1f/2026-12-29/2026-12-29-heuristic-learning-code-as-model-en.md",
+      "逐图对照": "https://github.com/Quriosity-agent/articles/blob/d55dc7bbcc70af4fd0f0f1997138a19125291b1f/2026-12-29/2026-12-29-heuristic-learning-code-as-model.md",
+      "Per-class changes": "https://github.com/Quriosity-agent/articles/blob/d55dc7bbcc70af4fd0f0f1997138a19125291b1f/2026-12-29/sources/heuristic-learning-code-as-model/classes.csv"
     },
     "scope": {
       "kind": "named",
@@ -3244,8 +3257,8 @@
       "一个 C 控制器在 MuJoCo 中通过全部 3,072 次短程直行。长距离与反复起停暴露出九次跌倒。两种原版配置在相同七项测试中均未跌倒。"
     ],
     "detail": [
-      "At 50 Hz, the controller reads gravity direction, angular velocity, joint state, the previous action and the current command. It passed only 304 of 1,024 trials requiring 50 starts and stops. Five falls occurred there and four on 10 m walks. The authors kept the original controller. In a separate hardware trial with a gamepad on one HD1910, the robot received nonzero commands on 3,635 of 5,961 walk frames. Three tilt flags appeared while walking control was enabled. The report lacks enough evidence to infer a fall rate. The q09 update added eight actions and ran 20 tests on a mock bus.",
-      "控制器每秒读取 50 次重力方向、角速度、关节状态、上一动作和当前指令。要求连续起停 50 次时，1,024 局仅通过 304 局，其中五局跌倒。其余四次跌倒发生在 10 米直行。作者保留了原版控制器。上述结果来自仿真。另一次真机试验中，作者用手柄操控一台 HD1910，5,961 个行走控制帧中有 3,635 帧包含非零指令。行走控制启用期间出现三次倾倒标记，现有证据无法推算跌倒率。q09 新增八项动作，20 项回归测试只在模拟总线上进行。"
+      "At 50 Hz, the controller reads gravity direction, angular velocity, joint state, the previous action and the current command. It passed only 304 of 1,024 trials requiring 50 starts and stops. Five falls occurred there and four on 10 m walks. The authors kept the original controller. In a separate hardware trial with a gamepad on one HD1910, the robot received nonzero commands on 3,635 of 5,961 walk frames. Three tilt flags appeared while walking control was enabled. The report lacks enough evidence to infer a fall rate. The q09 update added eight actions and ran 20 tests on a mock bus. A later field report describes trouble on a soft mat. On 1,024 paired simulations of starting in reverse on wood, a candidate raised passes from 744 to 874 but doubled falls from four to eight. The authors kept q09.",
+      "控制器每秒读取 50 次重力方向、角速度、关节状态、上一动作和当前指令。要求连续起停 50 次时，1,024 局仅通过 304 局，其中五局跌倒。其余四次跌倒发生在 10 米直行。作者保留了原版控制器。上述结果来自仿真。另一次真机试验中，作者用手柄操控一台 HD1910，5,961 个行走控制帧中有 3,635 帧包含非零指令。行走控制启用期间出现三次倾倒标记，现有证据无法推算跌倒率。q09 新增八项动作，20 项回归测试只在模拟总线上进行。后续现场记录提到软垫行走不稳。另在模拟木地板上配对测试后退起步，候选程序把通过次数从 744/1,024 提到 874/1,024，跌倒次数也从 4 增至 8。作者保留了 q09。"
     ],
     "links": {
       "Project": "https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/README.en.md",
@@ -3259,7 +3272,12 @@
       "Drive events": "https://github.com/DesertsP/microduck_hl/blob/78a50f51c184ae9f98e05c6782eb7f2528f60546/real/evidence/q08-events.csv",
       "Input counter": "https://github.com/DesertsP/microduck_hl/blob/c026bcd1bedb527fc98af54c842ec8ee969e0ca3/real/service/adapt.py#L126-L134",
       "Host checks": "https://github.com/DesertsP/microduck_hl/blob/78a50f51c184ae9f98e05c6782eb7f2528f60546/real/Q09.md",
-      "Mock results": "https://github.com/DesertsP/microduck_hl/blob/78a50f51c184ae9f98e05c6782eb7f2528f60546/real/evidence/q09-host.csv"
+      "Mock results": "https://github.com/DesertsP/microduck_hl/blob/78a50f51c184ae9f98e05c6782eb7f2528f60546/real/evidence/q09-host.csv",
+      "Field observations": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/terrain/FIELD.md#L3-L16",
+      "Simulation follow-up": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/terrain/README.md#L5-L13",
+      "Paired trials": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/terrain/README.md#L21-L41",
+      "Reverse starts": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/reverse/README.md#L26-L35",
+      "Walk test registry": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/terrain/EXPERIMENT_REGISTRY.csv"
     },
     "scope": {
       "kind": "named",
@@ -3284,8 +3302,8 @@
       "一只机械臂固定吸头盒，另一只打开卡扣。初版在 100 次仿真中全过，换到真机却失败了。直到第 14 次才首次完整开盖。"
     ],
     "detail": [
-      "The hardware log spans 15 attempts and 13 policy versions. Version r12 opened the lid to 180° on attempts 14 and 15. Only attempt 14 includes a full 65-step observation and action trace. The later r13 passed 21 of 22 regression cases and 14 of 16 development cases in simulation.",
-      "实机记录覆盖 15 次尝试和 13 个策略版本。r12 在第 14 和 15 次将盒盖打开到 180°。公开样本中只有第 14 次附有完整的 65 步观测与动作记录。后续 r13 仿真通过了 22 个回归案例中的 21 个和 16 个开发案例中的 14 个。"
+      "The hardware log spans 15 attempts and 13 policy versions. Version r12 opened the lid to 180° on attempts 14 and 15. Only attempt 14 includes a full 65-step observation and action trace. The later r13 passed 21 of 22 regression cases and 14 of 16 development cases in simulation. Chrome matched 111 of 114 native outcomes. On development case 37, r13 lost its support in the browser. For hardware trial 14, the published observations reproduce all 65 action digests.",
+      "实机记录覆盖 15 次尝试和 13 个策略版本。r12 在第 14 和 15 次将盒盖打开到 180°。公开样本中只有第 14 次附有完整的 65 步观测与动作记录。后续 r13 仿真通过了 22 个回归案例中的 21 个和 16 个开发案例中的 14 个。浏览器与原生仿真有 111/114 局结果相同。开发集第 37 局，浏览器里的 r13 没能压稳盒子。把第 14 次实机观测交给原程序，65 条动作的摘要全部吻合。"
     ],
     "links": {
       "Code": "https://github.com/caoandong/bimanual_hl/tree/5ef2e551013834c5b08f0bb1a9411218558f9f1c",
@@ -3337,7 +3355,10 @@
       "License": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/LICENSE",
       "Model license": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement/model/LICENSE",
       "Companion CLI": "https://github.com/AidenNovak/heuristic-setup/blob/12f8a5819ce4e4a9360bbcb7f55b5216c986d54f/README.md#L5-L16",
-      "Verification template": "https://github.com/AidenNovak/heuristic-setup/blob/12f8a5819ce4e4a9360bbcb7f55b5216c986d54f/templates/ci_check.py"
+      "Verification template": "https://github.com/AidenNovak/heuristic-setup/blob/12f8a5819ce4e4a9360bbcb7f55b5216c986d54f/templates/ci_check.py",
+      "X": "https://x.com/logiclogic1223/status/2138861594537034179",
+      "Author video": "https://x.com/logiclogic1223/status/2138861599721157024",
+      "Three-letter variant": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp3-acp-perturbation-and-ci/README.md"
     },
     "scope": {
       "kind": "named",
@@ -4694,8 +4715,8 @@
       "双臂按需从三台相机取图。把指尖涂成白色，看看哪份程序会抓错位置。"
     ],
     "detail": [
-      "Small passed all 2,500 original starts in the author’s test. Robust passed 2,499 and completed two wider sets of 2,500 each. After a question from Brian Muen, geraldpeng6 changed the arm color. With white fingers, Robust seated the earbud in 8 of 100 trials. A mask in the new version excludes both lower corners of the wrist image. With randomized desktops, the author reports 219/1,000 for Masked and 1,000/1,000 for Adapt. We reproduced 220 and 1,000 in native simulation. When the room, arms and lighting also varied, Adapt lost the yellow A twice in 1,000 starts.",
-      "作者在 2,500 个原始开局上测得 Small 全部通过，Robust 通过 2,499 个，另有两组各 2,500 个扩大范围的开局均通过。Brian Muen 问起改变涂装的影响。白色指尖下，Robust 的耳机入盒只通过 8/100 局。新版在腕部图像中排除了下方两个角。 随机改变桌面颜色时，作者记录遮角版 219/1,000、换色版 1,000/1,000。原生仿真复核分别为 220 和 1,000。房间、双臂和光照也变化后，换色版在 1,000 局里两次找不到黄色 A。"
+      "Small passed all 2,500 original starts in the author’s test. Robust passed 2,499 and completed two wider sets of 2,500 each. After a question from Brian Muen, geraldpeng6 changed the arm color. With white fingers, Robust seated the earbud in 8 of 100 trials. A mask in the new version excludes both lower corners of the wrist image. With randomized desktops, the author reports 219/1,000 for Masked and 1,000/1,000 for Adapt. We reproduced 220 and 1,000 in native simulation. When the room, arms and lighting also varied, Adapt lost the yellow A twice in 1,000 starts. Chrome passed 218 of the 1,000 desktop trials with Masked. With Adapt, Chrome and native simulation agreed on every outcome across both sets of 1,000.",
+      "作者在 2,500 个原始开局上测得 Small 全部通过，Robust 通过 2,499 个，另有两组各 2,500 个扩大范围的开局均通过。Brian Muen 问起改变涂装的影响。白色指尖下，Robust 的耳机入盒只通过 8/100 局。新版在腕部图像中排除了下方两个角。 随机改变桌面颜色时，作者记录遮角版 219/1,000、换色版 1,000/1,000。原生仿真复核分别为 220 和 1,000。房间、双臂和光照也变化后，换色版在 1,000 局里两次找不到黄色 A。浏览器中，Masked 通过 218/1,000 次桌面换色。Adapt 两组共 2,000 局的成败都与原生仿真一致。"
     ],
     "note": [
       "The three programs expand to 3,711, 6,571 and 6,606 bytes. Select Earbud and start #2 A, then switch between Robust and Masked. The separate 2,545-byte push policy reads simulator poses.",
@@ -9266,11 +9287,14 @@
       "Code": "https://github.com/YesianRohn/ocr-without-neural-nets/tree/5629076e619c3a6cf2fdf10a5c69f6dfa63984b2",
       "Results": "https://github.com/YesianRohn/ocr-without-neural-nets/blob/5629076e619c3a6cf2fdf10a5c69f6dfa63984b2/results/comparison.csv",
       "Demo": "https://huggingface.co/spaces/Yesianrohn/ocr-without-neural-nets",
-      "Reproduction": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/ocr"
+      "Reproduction": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/ocr",
+      "Independent stress test": "https://github.com/netcan/agi-evolution-film/blob/18a28af3caf6efaecdd8dce0fc53aa17872555c9/ocrtest/README.md#L1-L15",
+      "Paired records": "https://github.com/netcan/agi-evolution-film/blob/18a28af3caf6efaecdd8dce0fc53aa17872555c9/ocrtest/results.csv",
+      "Raw outputs": "https://github.com/netcan/agi-evolution-film/blob/18a28af3caf6efaecdd8dce0fc53aa17872555c9/ocrtest/run.json"
     },
     "detail": [
-      "The authors fit classifiers to 269,624 synthetic glyphs with regularized least squares. Three model files add 57.39 MB. The reported 99.11% applies to isolated 40 px Noto Sans SC characters with known boundaries. In the browser, all 24 outputs matched native Python, including some shared mistakes.",
-      "作者对 269,624 个合成字形做正则化最小二乘拟合。三个模型文件共 57.39 MB。论文的 99.11% 限于已经切好的 40 像素 Noto Sans SC 单字。浏览器的 24 组输出全部与原生 Python 一致，也包括两边共同的错字。"
+      "The authors fit classifiers to 269,624 synthetic glyphs with regularized least squares. Three model files add 57.39 MB. The reported 99.11% applies to isolated 40 px Noto Sans SC characters with known boundaries. In the browser, all 24 outputs matched native Python, including some shared mistakes. On 95 renderings of one sentence in an independent test, whole-page OCR got 58 exactly right. Specifying a single line raised that to 70, with 25 fixes and 13 new errors.",
+      "作者对 269,624 个合成字形做正则化最小二乘拟合。三个模型文件共 57.39 MB。论文的 99.11% 限于已经切好的 40 像素 Noto Sans SC 单字。浏览器的 24 组输出全部与原生 Python 一致，也包括两边共同的错字。另有一组独立实验，把同一句话渲染成 95 张图片。整图识别完全正确 58 张，指定单行后正确 70 张，其中改对 25 张、改错 13 张。"
     ],
     "scope": {
       "kind": "unknown",
@@ -9995,7 +10019,9 @@
       "Earlier test": "https://github.com/tonyzhu163/robodojo-gen12/blob/6e1e727686de335488409954824ec5d83c110eda/docs/heldout.md#L1-L22",
       "Practice records": "https://github.com/tonyzhu163/robodojo-gen12/blob/6e1e727686de335488409954824ec5d83c110eda/docs/study.json",
       "Source comparison": "https://github.com/tonyzhu163/robodojo-gen12/blob/6e1e727686de335488409954824ec5d83c110eda/docs/checkpoint.json",
-      "Runtime requirements": "https://github.com/tonyzhu163/robodojo-gen12/blob/6e1e727686de335488409954824ec5d83c110eda/docs/compute.md#L58-L76"
+      "Runtime requirements": "https://github.com/tonyzhu163/robodojo-gen12/blob/6e1e727686de335488409954824ec5d83c110eda/docs/compute.md#L58-L76",
+      "Experiment": "https://x.com/tonyzhu/status/2138845581552611817",
+      "Split note": "https://x.com/tonyzhu/status/2138848210978484695"
     },
     "scope": {
       "kind": "named",
@@ -10155,6 +10181,814 @@
       "why": [
         "A coding agent tests its controller on practice rides and revises the code before a separate panel of 28 test rides. The submitted controller reads simulator state during each ride.",
         "编程智能体在练习中试跑并修改控制器，提交后再参加独立的 28 项骑行测试。骑行期间，提交的程序读取仿真状态并控制机器人。"
+      ]
+    }
+  },
+  {
+    "id": "microduck-kaiwen",
+    "name": [
+      "MicroDuck · Walking off the mat",
+      "MicroDuck · 从垫子走向木地板"
+    ],
+    "category": "control",
+    "author": "Yuan Kaiwen",
+    "year": 2027,
+    "summary": [
+      "Removing a hip oscillation raised the short-walk score from 138 to 191 of 216 simulations. The simpler gait never finished with both feet on wood in 72 edge trials.",
+      "去掉髋部的一项正弦驱动后，仿真短程行走从 138/216 提高到 191/216。但从垫子边缘起步的 72 次里，简化版没有一次以双足停在木地板上结束。"
+    ],
+    "detail": [
+      "The 50 Hz program uses joint angles, gravity and pitch rate. It must advance over 2 cm in 1.28 seconds and finish braking without a stop. The corrected simulator reused the original cases. Nine hardware setups stopped before timed testing. An earlier controller with tables derived from a factory network reached 5.32 seconds in trial 15. None of its three long trials met the ten-second goal. The size covers walk.py alone.",
+      "50 Hz 程序读取关节角、重力分量与俯仰角速度，需在 1.28 秒内前进超过 2 厘米，并完成制动且不触发保护。修正后的仿真沿用原开局。九次实机准备都在计时前中止。早期控制器使用从出厂网络提取的表格，第 15 次连续驱动 5.32 秒，三次长程试验均未达到十秒目标。仅计 walk.py 的大小。"
+    ],
+    "links": {
+      "X": "https://x.com/Kaiwen66lc/status/2138860326074659049",
+      "Earlier setup": "https://x.com/Kaiwen66lc/status/2137786234798002271",
+      "Code": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/walk.py",
+      "Protocol": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/PROTOCOL.md",
+      "Paired runs": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/evidence/reviewed/fresh.json",
+      "Original reset": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/evidence/fresh.json",
+      "Scoring": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/sim/bench.py#L142-L162",
+      "Hardware trials": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/EXPERIMENTS.md#L50-L72",
+      "Hardware log": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/evidence/hardware.json",
+      "Setup stops": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/evidence/setup.json",
+      "Table provenance": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/archive/NOTICE",
+      "Robot model": "https://github.com/pollen-robotics/microduck_rl/blob/5cb94acc14fdaeca0e0e2b20e076b18761db0aaf/src/mjlab_microduck/robot/microduck/robot_allcollisions.xml",
+      "Dependencies": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/setup.sh",
+      "Original videos": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/README.md#L5-L11"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/KleinYuan/micorduck-hl/blob/8f5670ec397167060370f7ee9e97111a4f7ff876/README.md#L43-L47",
+      "why": [
+        "Yuan credits Weng’s physical robot challenge. The stand-alone equations and the earlier hardware controller use different policies. The release documents no frozen ten-trial hardware series.",
+        "作者明确响应翁家翌的真机挑战。独立公式与早期实机控制器采用不同策略，仓库未给出冻结同一策略的十次实机试验。"
+      ]
+    },
+    "size": "2,054 B"
+  },
+  {
+    "id": "heuristic-lm",
+    "name": [
+      "heuristic-lm · Predicting short stories",
+      "heuristic-lm · 短篇故事预测"
+    ],
+    "category": "generation",
+    "author": "Ian Zhang (BeIanChang)",
+    "year": 2027,
+    "size": "4,178,733 B",
+    "summary": [
+      "On 15,194 TinyStories validation stories, the program used 0.79906 bits per byte to predict the full text, versus 0.82171 for compressed TinyStories-1M. Excluding the first word and end marker reversed the ranking.",
+      "在 15,194 篇 TinyStories 验证故事中，预测全文时程序平均每字节使用 0.79906 比特，压缩版 TinyStories-1M 使用 0.82171 比特。去掉首词和结束标记的损失后，排名反转。"
+    ],
+    "detail": [
+      "The program combines counts of observed continuations with rules for reusing phrases and tracking characters. It saved 28.05 bits per story on the first word and end marker, but used 9.14 more on the body. Body loss was 0.79421 versus 0.78327 bits per source byte. The smaller Transformer used 3,097,165 bytes including its runtime and tokenizer.",
+      "程序结合后续词序列的出现次数、短语复用和角色跟踪规则。首词和结束标记合计每篇节省 28.05 比特，正文则多花 9.14 比特。按全部原文字节数计算，正文损失为每字节 0.79421 比特，对照为 0.78327 比特。压缩版 Transformer 连同运行时和分词器共占 3,097,165 字节。"
+    ],
+    "links": {
+      "X": "https://x.com/youngendes/status/2138849506603258295",
+      "Author reply": "https://x.com/youngendes/status/2138850045646844124",
+      "Code": "https://github.com/BeIanChang/heuristic-lm/tree/9b8a073705b91299a6db7bd9b7dc5a75b46698bb",
+      "Scoring": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/scripts/evaluate.py#L20-L28",
+      "Protocol": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/cycles/05/validation/PROTOCOL.md",
+      "Validation": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/cycles/05/validation/README.md",
+      "Selection": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/cycles/05/validation/selection.json",
+      "Results": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/cycles/05/validation/summary.csv",
+      "Paired intervals": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/cycles/05/validation/intervals.csv",
+      "Timing setup": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/README.md#L41-L44",
+      "Timing runs": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/cycles/05/calibration/timing.csv",
+      "License": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/LICENSE"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/BeIanChang/heuristic-lm/blob/9b8a073705b91299a6db7bd9b7dc5a75b46698bb/README.md#L9-L11",
+      "why": [
+        "Zhang credits Weng’s heuristic learning experiments. Coding agents proposed and tested prediction rules. The model also stores statistics learned from training text.",
+        "作者明确提到翁家翌的启发式学习实验。编程智能体提出并测试预测规则，模型也保存了从训练文本中学到的统计信息。"
+      ]
+    }
+  },
+  {
+    "id": "marin-water",
+    "name": [
+      "MARIN · Simulating a dam break",
+      "MARIN · 溃坝水流仿真"
+    ],
+    "category": "dynamics",
+    "author": "Cong Wang",
+    "year": 2027,
+    "size": "1,332 lines",
+    "summary": [
+      "A split-screen video compares a physical dam-break experiment at MARIN with a fluid simulation written by GPT-6.3 Astra.",
+      "同屏视频对比了 MARIN 的溃坝水流实验和 GPT-6.3 Astra 编写的流体仿真。"
+    ],
+    "detail": [
+      "Wang reports 1,332 lines of code built on NVIDIA Warp, with no neural network or training. SPHERIC Test 02 provides the experiment geometry and measurements. The post gives a visual comparison without an error metric or a link to the simulator.",
+      "作者称模拟器基于 NVIDIA Warp，共 1,332 行代码，未使用神经网络，也未训练。SPHERIC Test 02 提供实验几何与测量数据。原帖给出画面对比，未列误差指标或模拟器代码链接。"
+    ],
+    "links": {
+      "X": "https://x.com/CongWangAI/status/2138855608119939244",
+      "Author reply": "https://x.com/CongWangAI/status/2138855609994826060",
+      "Experimental data": "https://www.spheric-sph.org/tests/test-02"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/CongWangAI/status/2138855608119939244",
+      "why": [
+        "Wang credits Jiayi Weng for the method. The author’s follow-up identifies the implementation platform and the source of the reference footage.",
+        "作者明确将方法归于翁家翌，并在跟帖注明仿真平台和对照影片出处。"
+      ]
+    }
+  },
+  {
+    "id": "passage-retrieval",
+    "name": [
+      "Passage retrieval without a neural network",
+      "非神经网络的段落检索"
+    ],
+    "category": "algorithms",
+    "author": "Run-Ze Fan",
+    "year": 2026,
+    "summary": [
+      "Four coding agents built separate retrievers. On 6,980 MS MARCO development queries, the best scored 0.370 MRR@10 against 0.352 for BGE-base. Across 13 BEIR collections, BGE-base led 0.550 to 0.464 on mean nDCG@10.",
+      "四个编程智能体分别实现检索程序。在 MS MARCO 的 6,980 个开发集查询上，最好的程序 MRR@10 达 0.370，BGE-base 为 0.352。换到 BEIR 的 13 个语料集，平均 nDCG@10 则由 BGE-base 以 0.550 比 0.464 领先。"
+    ],
+    "detail": [
+      "Program C learns which terms can stand in for a missing query word and examines 20,000 candidate passages. Its fitted model occupies 2.13 GB and the passage index 6.3 GB. Excluding 51 queries also seen in training leaves its MRR@10 at 0.370. The original BERT reranking scores come from a 2019 paper.",
+      "程序 C 学习哪些词可替代缺失的查询词，细查 20,000 个候选段落。拟合后的模型占 2.13 GB，段落索引占 6.3 GB。排除训练中见过的 51 条查询，MRR@10 仍为 0.370。原版 BERT 重排分数来自 2019 年论文。"
+    ],
+    "links": {
+      "Code": "https://github.com/RZFan525/beating-bert-without-neural-network/tree/1cdd76ca076911a0eba52650afbaaed353c698e2",
+      "Program C": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/programs/C/README.md",
+      "Article": "https://rzfan525.github.io/beating-bert-without-neural-network/",
+      "Setup": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/experiment/README.md",
+      "Results": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/results/scores.csv",
+      "Per-query results": "https://github.com/RZFan525/beating-bert-without-neural-network/tree/1cdd76ca076911a0eba52650afbaaed353c698e2/results/per-query",
+      "Paired scores": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/results/paired.csv",
+      "Verification": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/verify.py",
+      "License": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/LICENSE",
+      "BERT paper": "https://arxiv.org/abs/1901.04085"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/README.md#L86-L90",
+      "why": [
+        "Fan credits Weng’s experiments. Each coding agent builds a retrieval program that can fit statistics to labeled training queries.",
+        "作者明确致谢翁家翌的实验。各编程智能体构建的程序可用带标注的训练查询拟合统计量。"
+      ]
+    }
+  },
+  {
+    "id": "deja-si",
+    "name": [
+      "Deja-SI · Signs, sentiment and simulated encounters",
+      "Deja-SI · 路标、情感和模拟会遇"
+    ],
+    "category": "recognition",
+    "author": "KAI-YUE",
+    "year": 2026,
+    "summary": [
+      "A program using edge and color features recognized 12,538 of 12,630 GTSRB signs (99.27%). The author’s five CNNs recognized 12,585 (99.64%). Separate sentiment programs scored 88.47% accuracy on SST-2 and 66.86% mean recall on TweetEval.",
+      "使用边缘和颜色特征的程序认对了 GTSRB 的 12,630 张路标图中的 12,538 张（99.27%），作者的五个卷积网络集成认对 12,585 张（99.64%）。另两个情感分析程序在 SST-2 上准确率为 88.47%，在 TweetEval 上平均召回率为 66.86%。"
+    ],
+    "detail": [
+      "Claude wrote the rules and features. The second SST-2 version adds IMDB word counts and scores 1,611 of 1,821 test sentences, one of which also occurs in training. HorizontalCAS is a separate simulation. In 10,000 late encounters with random turns, the program recorded 1,260 passes within 500 ft versus 2,041 for the networks, but a higher average penalty (3.16 versus 2.98).",
+      "Claude 编写规则和特征。SST-2 第二版增加 IMDB 词频，1,821 个测试句中答对 1,611 个，有一个测试句也在训练集中。另一项 HorizontalCAS 仅限仿真。10,000 次发现较晚、对方随机转弯的会遇中，程序与网络分别有 1,260 和 2,041 次进入 500 英尺以内，但程序的平均惩罚更高（3.16 对 2.98）。"
+    ],
+    "links": {
+      "Code": "https://github.com/KAI-YUE/Deja-SI/tree/12a5ef155a9af4cf94dbf14af83a5c5a45117a93",
+      "GTSRB": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/heuristic-computer-vision/GTSRB/README.md",
+      "Sign predictions": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/heuristic-computer-vision/GTSRB/results/v1/guesses.csv",
+      "SST-2": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/heuristic-sentiment-analysis/SST-2/README.md",
+      "Stanford test scores": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/heuristic-sentiment-analysis/SST-2/results/v2/stanford_test.tsv",
+      "TweetEval": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/heuristic-sentiment-analysis/TweetEval/README.md",
+      "Tweet predictions": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/heuristic-sentiment-analysis/TweetEval/results/v1/test.tsv",
+      "HorizontalCAS": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/heuristic-control/HorizontalCAS/README.md",
+      "Simulated encounters": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/heuristic-control/HorizontalCAS/results/seed2027.json",
+      "License": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/LICENSE"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/KAI-YUE/Deja-SI/blob/12a5ef155a9af4cf94dbf14af83a5c5a45117a93/README.md#L5-L18",
+      "why": [
+        "The author credits Weng’s Beating Neural Nets with Code. Programs combine rules with counts and fitted classical models, including kernel ridge regression for signs.",
+        "作者明确写明灵感来自翁家翌的《用代码击败神经网络》。程序结合规则、计数和拟合的传统模型，路标识别使用核岭回归。"
+      ]
+    }
+  },
+  {
+    "id": "hlgym",
+    "name": [
+      "HLGym · Three small Python benchmarks",
+      "HLGym · 三项小型 Python 基准"
+    ],
+    "category": "control",
+    "author": "gdsgzdx",
+    "year": 2027,
+    "summary": [
+      "The 260-byte example controller keeps an inverted pendulum upright for 500 steps on each of five preset starts. It selects a direction from the pole angle, cart position and their rates of change.",
+      "260 字节的示例控制器在五个预设开局中都保持倒立摆直立 500 步。它根据摆角、小车位置及两者的变化率选择用力方向。"
+    ],
+    "detail": [
+      "The teaching kit records failed trials and program sizes. The balance test uses seeds 42 through 46 by default. The other exercises use three fixed starts for a brick-breaking game and 200 noisy 5 × 5 digit images. These small tests do not measure performance on unseen starts or full-size datasets.",
+      "教学工具记录失败案例和程序大小。平衡任务默认使用种子 42 至 46，另两项练习分别用三个固定开局测试打砖块程序，用 200 张带噪声的 5 × 5 数字图测试识别程序。这些小测试未衡量未见开局或完整数据集的表现。"
+    ],
+    "links": {
+      "Code": "https://github.com/gdsgzdx/hlgym/tree/f9216e8769beb634ae6ad1140e6a8464d944e549",
+      "Balance program": "https://github.com/gdsgzdx/hlgym/blob/f9216e8769beb634ae6ad1140e6a8464d944e549/examples/evolved_balance.py",
+      "Balance dynamics": "https://github.com/gdsgzdx/hlgym/blob/f9216e8769beb634ae6ad1140e6a8464d944e549/hlgym.py#L125-L146",
+      "Starts": "https://github.com/gdsgzdx/hlgym/blob/f9216e8769beb634ae6ad1140e6a8464d944e549/hlgym.py#L179-L187",
+      "Test": "https://github.com/gdsgzdx/hlgym/blob/f9216e8769beb634ae6ad1140e6a8464d944e549/test_hlgym.py#L35-L41",
+      "Limits": "https://github.com/gdsgzdx/hlgym/blob/f9216e8769beb634ae6ad1140e6a8464d944e549/README.md#L49-L60"
+    },
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://github.com/gdsgzdx/hlgym/blob/f9216e8769beb634ae6ad1140e6a8464d944e549/README.md#L15-L22",
+      "why": [
+        "The toolkit draws on two essays by Jiayi Weng. It lets a person or a coding agent inspect execution failures, revise Python source and test the change.",
+        "工具参考翁家翌的两篇文章，供人或编程智能体查看失败记录、修改 Python 源码并复测。"
+      ]
+    }
+  },
+  {
+    "id": "pen30019",
+    "name": [
+      "Dex5-S · Testing whole pen turns",
+      "Dex5-S · 检查转笔是否转满整圈"
+    ],
+    "category": "control",
+    "author": "woosukji",
+    "year": 2026,
+    "size": "30,019 B",
+    "summary": [
+      "On the same 1,024 simulated drops, the new controller passed Weng’s test 983 times and the 365-byte reference passed 911 times. An extra check of endpoint motion reduced the new controller’s count to 982. Only the new controller received that check.",
+      "在相同的 1,024 次模拟落笔中，新程序通过翁家翌的原测试 983 次，365 字节原版通过 911 次。追加笔尖与笔尾运动检查后，新程序通过 982 次。原版未做这项追加检查。"
+    ],
+    "detail": [
+      "One noisy reading of the pen’s center and direction determines 3,000 commands for 22 joints over 60 seconds. Under human supervision, the agent revised a strategy that could score by wobbling an upright pen. One drop passed the original test and completed 11 full turns but turned only 0.60 of a revolution in the final five seconds. The extra test requires at least one there.",
+      "程序从一次带噪的笔心与方向观测生成 3,000 条命令，随后开环控制 22 个关节共 60 秒。在人工指导下，智能体修正了让竖笔晃动也能得分的策略。有一局通过原测试并完成 11 整圈，但最后 5 秒只转 0.60 圈，未达到追加检查要求的 1 圈。"
+    ],
+    "links": {
+      "Code": "https://github.com/woosukji/hl-pen-spin-reproduction/tree/2095b8177ff00eb85df38405d7b30a46fb469317",
+      "Controller": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/policy.py",
+      "Input and scoring": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/evaluate.py#L13-L36",
+      "Motion check": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/motion_oracle.py#L15-L63",
+      "Held-out trials": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/results/holdout-b1965ecdcb91fd65/trials.jsonl",
+      "Matched reference": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/results/paired-reference-b1965ecdcb91fd65/trials.jsonl",
+      "Motion records": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/results/genuine-motion.json",
+      "Original protocol": "https://github.com/Trinkle23897/beating-neural-nets/blob/0a8b3111993b4d71584fcee4a73641dab42c0d54/unitree/eval.py#L21-L105",
+      "Pinned inputs": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/upstream-lock.json",
+      "Film": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/media/PenSpin-v3.mp4",
+      "Review": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/VERIFICATION.md",
+      "License": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/LICENSE",
+      "Asset terms": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/THIRD_PARTY.md"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/woosukji/hl-pen-spin-reproduction/blob/2095b8177ff00eb85df38405d7b30a46fb469317/README.md#L7-L17",
+      "why": [
+        "The author adapted Weng’s task to CPU MuJoCo and gave the coding agent feedback on failed attempts. The file includes pose tables and coefficients. The test permits a larger program than the 365-byte reference.",
+        "作者将翁家翌的任务移到 CPU 版 MuJoCo，并向编程智能体反馈失败案例。文件含姿势表与系数，实验放宽了策略大小限制。"
+      ]
+    }
+  },
+  {
+    "id": "solve-uav",
+    "name": [
+      "Solve UAV · Finishing the route and keeping the subject in view",
+      "Solve UAV · 飞完全程与拍清主体"
+    ],
+    "category": "control",
+    "author": "superboySB",
+    "year": 2026,
+    "summary": [
+      "Across 32 simulation experiments, the authors compare small flight programs with learned controllers. In a 12 m/s filming task, the rule-based controller finished 111 of 128 runs and PPO finished 89. The subject stayed in view for 66.17% of scheduled frames under the rules and 79.25% under PPO.",
+      "作者用 32 组仿真实验对比短程序和学习控制器。在 12 米/秒的跟拍任务中，规则程序飞完 111/128 局，PPO 飞完 89/128 局。按原计划拍摄的全部帧统计，主体入镜率分别为 66.17% 和 79.25%。"
+    ],
+    "detail": [
+      "The simulator continues reporting relative position when the subject leaves the frame. The 4,113-byte count includes the entire helper file. In another test, revising the range-based controller recovered 103 runs and lost 31 out of the same 512 starts. The release contains reports, a player and 108 recorded simulations. It does not supply the flight controllers.",
+      "主体出画后，仿真器仍提供相对位置。跟拍程序的 4,113 字节包含整个辅助文件。另一项带噪测距避障实验复用了相同的 512 个开局，改版后挽回 103 局，也丢掉了原先能过的 31 局。作者公开了实验说明、播放器和 108 段仿真录像，未附飞行控制程序。"
+    ],
+    "links": {
+      "Project": "https://github.com/superboySB/solve-uav/tree/8c02e813e1ffcb2311753f909e1af78556fa0e53",
+      "Gallery": "https://flight-atlas-zipeng.superboysb.chatgpt.site/",
+      "Paired tests": "https://flight-atlas-zipeng.superboysb.chatgpt.site/?view=paired",
+      "Filming task": "https://github.com/superboySB/solve-uav/blob/8c02e813e1ffcb2311753f909e1af78556fa0e53/12-%E9%AB%98%E9%80%9F%E8%B7%9F%E6%8B%8D%E4%B9%9F%E8%A6%81%E9%A1%BE%E6%9E%84%E5%9B%BE/README.md",
+      "Camera comparison": "https://flight-atlas-zipeng.superboysb.chatgpt.site/#film-60",
+      "Paired counts": "https://github.com/superboySB/solve-uav/blob/8c02e813e1ffcb2311753f909e1af78556fa0e53/README.md#L55-L68",
+      "Release scope": "https://github.com/superboySB/solve-uav/blob/8c02e813e1ffcb2311753f909e1af78556fa0e53/README.md#L148-L158"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/superboySB/solve-uav/blob/8c02e813e1ffcb2311753f909e1af78556fa0e53/README.md#L18-L23",
+      "why": [
+        "The authors explicitly answer Jiayi Weng’s December 26 discussion. They describe revising programs after failures and evaluating selected versions on changed starts or disturbances.",
+        "作者明确回应翁家翌 12 月 26 日的讨论，并说明了如何根据失败修改程序，在开发集选定版本后，换用其他初态或扰动复测。"
+      ]
+    }
+  },
+  {
+    "id": "bed-rise",
+    "name": [
+      "A humanoid sits up in bed",
+      "人形机器人从卧姿翻身坐起"
+    ],
+    "category": "control",
+    "author": "C. Minos Niu",
+    "year": 2027,
+    "size": "113 lines",
+    "summary": [
+      "Niu shows a simulated humanoid turning over and sitting up on a bed in MuJoCo. The author reports five rounds of changes and one pruning pass, leaving 113 lines of Python.",
+      "Niu 展示了 MuJoCo 中的人形机器人从卧姿翻身坐起。作者称经过五轮迭代和一轮剪枝，最终留下 113 行 Python。"
+    ],
+    "detail": [
+      "Niu reports that PPO did not get the robot upright after more than 5.5 million training steps in the same environment. The post includes a short clip without source code, a scoring rule or a trial count.",
+      "作者称在相同环境中，PPO 训练超过 550 万步后仍未能坐起。原帖附短片，未给出程序、判分标准或测试次数。"
+    ],
+    "links": {
+      "X": "https://x.com/cminosniu/status/2138858820558520646"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/cminosniu/status/2138858820558520646",
+      "why": [
+        "The author says Weng’s heuristic learning work prompted this new attempt. Both approaches were tested in simulation.",
+        "作者说明此次重试受翁家翌的启发式学习工作启发。两种方法均在仿真中测试。"
+      ]
+    }
+  },
+  {
+    "id": "g1trail",
+    "name": [
+      "G1 · Pedaling a mountain route",
+      "G1 · 山路骑行"
+    ],
+    "category": "control",
+    "author": "requiemk0612",
+    "year": 2026,
+    "summary": [
+      "A Unitree G1 rider starts from rest, pedals along a roughly 445 m route, stops and dismounts. The program completed 89 of 100 standard simulations, one short of its target. It completed 96 of 100 in a stress test on different routes.",
+      "宇树 G1 从静止起步，蹬踏骑过约 445 米山路，再刹停下车。程序完成 89/100 次标准仿真，差一次达到预定目标。压力测试另抽路线，完成 96/100 次。"
+    ],
+    "detail": [
+      "The controller sends torques to 29 joints every 2 ms. It steers with the hands and drives the pedals through foot contact. After riding on one foot, the robot failed to keep both feet on the pedals for three seconds in 9 standard and 4 stress runs. The simulator gives noise-free geometry and uses 70 mm wide flat tires.",
+      "控制器每 2 毫秒向 29 个关节输出力矩，双手转向，脚与踏板接触传力。单脚骑行后，标准组 9 次、压力组 4 次未能让双脚重新连续接踏 3 秒。仿真提供无噪声的几何观测，并使用 70 毫米宽的平底轮胎。"
+    ],
+    "links": {
+      "Project": "https://github.com/requiemk0612/hlrobot/tree/e3145d9c40cba6f816ebc8ba5dbe560c63146397",
+      "Control law": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/trail/policy.h",
+      "Physical model": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/trail/world.py",
+      "Scoring": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/trail/judge.py",
+      "Frozen program": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/trail_evidence/frozen3.json",
+      "Standard trials": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/trail_evidence/test3/results.jsonl",
+      "Stress trials": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/trail_evidence/stress3/results.jsonl",
+      "Earlier ablations": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/trail_evidence/controls/results.jsonl",
+      "City task": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/CITY.md",
+      "Replay": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/media/summit/index.html",
+      "Sources and terms": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/docs/sources.md"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/requiemk0612/hlrobot/blob/e3145d9c40cba6f816ebc8ba5dbe560c63146397/README.md#L34-L40",
+      "why": [
+        "The author cites Weng and revises control code after examining failed trajectories. By Crux’s bicycle study informed the G1 model setup. The bicycle, courses and evaluation criteria differ.",
+        "作者明确引用翁家翌，并根据失败轨迹修改控制程序。G1 模型设置参考 By Crux 的自行车实验，两者使用不同的车、赛道和判据。"
+      ]
+    }
+  },
+  {
+    "id": "q4flight",
+    "name": [
+      "Q4 · Rolling through tilted gates",
+      "Q4 · 连续横滚穿越倾斜窄门"
+    ],
+    "category": "control",
+    "author": "ZHT1235456",
+    "year": 2026,
+    "summary": [
+      "A simulated quadcopter rolls 101 times as it flies through 16 tilted gates in 24 seconds. In one continuous 100-lap MuJoCo run, it cleared all 1,600 gates without contact. The smallest reported clearance was 2.929 mm.",
+      "四旋翼仿真中每圈 24 秒，连续横滚 101 周，穿过 16 道倾斜窄门。MuJoCo 连续飞行 100 圈，1,600 次穿门均无接触。这段长测报告的最小净空为 2.929 毫米。"
+    ],
+    "detail": [
+      "The circuit starts in flight and assumes reversible thrust, full state feedback and no wind. In a separate test, a 92 mm thick body passed a 94 mm horizontal opening on 1,024 perturbed starts. With the opening reduced to 93 mm the test recorded contact. Neither experiment used a physical aircraft.",
+      "环线从飞行中开始，假设推力可反向、状态完全可见且无风。另一项测试中，厚 92 毫米的机身在 1,024 组扰动初态下通过了高 94 毫米的横缝。开口缩至 93 毫米时，测试检出接触。两项实验均为仿真。"
+    ],
+    "links": {
+      "Project": "https://github.com/ZHT1235456/heuristic-quadcopter/tree/78d38702f68c53f734c1dc8f324e39b186f12b88",
+      "Circuit controller": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/src/sim/circuit.ts",
+      "Flight control": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/src/sim/controller.ts",
+      "Reference physics": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/src/sim/mujoco.ts",
+      "Circuit tests": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/reports/circuit.json",
+      "Slit tests": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/reports/mujoco.json",
+      "Lap setup": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/reports/README.md#L32-L36",
+      "Model assumptions": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/README.md#L130-L134"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/README.md#L22-L25",
+      "why": [
+        "The author credits Weng’s two essays and releases the control code, tuning examples and physics checks. An in-house rigid-body model and MuJoCo 4.2.0 evaluate the same course.",
+        "作者明确引用翁家翌的两篇文章，并公开控制代码、调参样例和物理核验。自建刚体模型与 MuJoCo 4.2.0 分别测试同一环线。"
+      ]
+    }
+  },
+  {
+    "id": "rps-vision",
+    "name": [
+      "Recognizing hand gestures on a laptop",
+      "笔记本摄像头识别猜拳手势"
+    ],
+    "category": "recognition",
+    "author": "杨林",
+    "year": 2026,
+    "summary": [
+      "On 48 clips from one person, revised rules combining geometry and a frozen CNN improved from 35 to 36 passes. MediaPipe passed 41. The geometric classifier alone passed 37.",
+      "在同一人的 48 段录像中，结合几何和冻结卷积网络的规则由 35 段通过提升到 36 段。MediaPipe 通过 41 段，单独用几何分类器通过 37 段。"
+    ],
+    "detail": [
+      "Each method saw 24 examples of rock, paper or scissors and 24 clips of an empty frame, a relaxed hand or a cup. The revised rules recognized 12 gestures and rejected all 24 negatives during the scored holds. They fixed one previous miss and introduced no new failures. The test covered ordinary light, backlighting, rotation and distance.",
+      "每种方法都测试了 24 段目标手势和 24 段空框、自然放手或拿杯画面。改版规则在计分保持期认对 12 个手势，拒绝全部 24 个负例。与初版相比修正一例，没有新增失败。测试覆盖日常光线、逆光、旋转和远距离。"
+    ],
+    "links": {
+      "Code": "https://github.com/notwoguge-dev/heuristic-programming-gesture-recognition/tree/52e0081973ae8017f8620a9f6d7f82bc61b5d82e",
+      "Original fusion": "https://github.com/notwoguge-dev/heuristic-programming-gesture-recognition/blob/52e0081973ae8017f8620a9f6d7f82bc61b5d82e/rps_hl/recognizers/fusion.py",
+      "Revised fusion": "https://github.com/notwoguge-dev/heuristic-programming-gesture-recognition/blob/52e0081973ae8017f8620a9f6d7f82bc61b5d82e/rps_hl/recognizers/fusion_hl.py",
+      "Geometry": "https://github.com/notwoguge-dev/heuristic-programming-gesture-recognition/blob/52e0081973ae8017f8620a9f6d7f82bc61b5d82e/rps_hl/recognizers/version_b.py",
+      "Evaluation": "https://github.com/notwoguge-dev/heuristic-programming-gesture-recognition/blob/52e0081973ae8017f8620a9f6d7f82bc61b5d82e/challenge_blind.py",
+      "Results": "https://github.com/notwoguge-dev/heuristic-programming-gesture-recognition/blob/52e0081973ae8017f8620a9f6d7f82bc61b5d82e/snapshot/eval_outputs/challenge/batch_20261231_181017/summary_all.json",
+      "License": "https://github.com/notwoguge-dev/heuristic-programming-gesture-recognition/blob/52e0081973ae8017f8620a9f6d7f82bc61b5d82e/LICENSE"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/notwoguge-dev/heuristic-programming-gesture-recognition/blob/52e0081973ae8017f8620a9f6d7f82bc61b5d82e/README.md#L1-L17",
+      "why": [
+        "Yang explicitly credits Weng and revises the decision rules after reviewing failures. The final revision keeps both the geometry code and CNN weights fixed.",
+        "作者明确提到翁家翌，并根据失败片段修改决策规则。最终修订中，几何方法与卷积网络权重保持不变。"
+      ]
+    }
+  },
+  {
+    "id": "heuristic-mimic",
+    "category": "control",
+    "name": [
+      "HeuristicMimic · G1 motion tracking",
+      "HeuristicMimic · G1 动作跟踪"
+    ],
+    "author": "han-xudong",
+    "year": 2026,
+    "summary": [
+      "A simulated Unitree G1 follows a human motion recording at 50 Hz. It finished all 40 LAFAN clips with at most 20 cm root mean square error in horizontal pelvis position. Requiring every command within 20 ms reduced that count to 39 on the first run and 38 on a repeat.",
+      "仿真中的宇树 G1 以 50 Hz 跟踪人体动作。LAFAN 的 40 段动作全部完成，骨盆水平位置的均方根误差均在 20 厘米以内。再要求每条指令都在 20 毫秒内送达，首次通过 39 段，复测通过 38 段。"
+    ],
+    "detail": [
+      "Ten recent observations and the next 200 ms of reference motion guide 29 joint targets. The controller combines feedback with trajectory optimization. On 40 separately prepared motions it finished 27 and met both the 20 cm and timing limits on 26. It finished just 3 of 10 jumps.",
+      "控制器结合反馈与轨迹优化，用最近十帧观测和未来 200 毫秒的参考动作设定 29 个关节目标。另测 40 段动作，完成 27 段，其中 26 段同时达到 20 厘米误差与时间要求。十段跳跃仅完成三段。"
+    ],
+    "links": {
+      "Project": "https://github.com/han-xudong/HeuristicMimic/tree/062851a88e3189199e65f1fd6dbe064c50524400",
+      "Controller": "https://github.com/han-xudong/HeuristicMimic/blob/062851a88e3189199e65f1fd6dbe064c50524400/src/controller.py#L163",
+      "Observations": "https://github.com/han-xudong/HeuristicMimic/blob/062851a88e3189199e65f1fd6dbe064c50524400/src/observation.py#L49-L111",
+      "Solver": "https://github.com/han-xudong/HeuristicMimic/blob/062851a88e3189199e65f1fd6dbe064c50524400/src/mpc.hpp",
+      "Scoring": "https://github.com/han-xudong/HeuristicMimic/blob/062851a88e3189199e65f1fd6dbe064c50524400/scripts/run.py#L72-L80",
+      "Results": "https://github.com/han-xudong/HeuristicMimic/blob/062851a88e3189199e65f1fd6dbe064c50524400/README.md#L17-L40",
+      "External clips": "https://github.com/han-xudong/HeuristicMimic/blob/062851a88e3189199e65f1fd6dbe064c50524400/README.md#L44-L60",
+      "Motion data": "https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset/tree/ce1572906efe6157840e8474d5a0d7aa87481e74",
+      "Terms": "https://github.com/han-xudong/HeuristicMimic/blob/062851a88e3189199e65f1fd6dbe064c50524400/README.md#L110-L114"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/han-xudong/HeuristicMimic/blob/062851a88e3189199e65f1fd6dbe064c50524400/README.md#L112-L114",
+      "why": [
+        "The authors cite Weng’s Learning Beyond Gradients and describe how they revised the controller using failures, ablations and replays.",
+        "作者引用翁家翌的《Learning Beyond Gradients》，并说明如何利用失败记录、消融实验和回放修订控制器。"
+      ]
+    }
+  },
+  {
+    "id": "anonymous-cube",
+    "category": "algorithms",
+    "name": [
+      "The Anonymous Cube",
+      "匿名魔方"
+    ],
+    "author": "the0cp",
+    "year": 2027,
+    "summary": [
+      "A 997-byte Python program learns what 12 unlabeled buttons do by watching 54 shuffled color readings. It identified the wiring and solved all 1,000 simulated tests without a reset. By the 36th press it had identified 988 wirings, compared with 8 for random probing.",
+      "997 字节的 Python 程序观察 54 个顺序打乱的颜色读数，推断 12 个无标记按钮的作用。每次仿真都换接线，1,000 次均在没有重置的情况下辨明接线并复原魔方。按到第 36 次时已辨明 988 组，随机探测仅 8 组。"
+    ],
+    "detail": [
+      "Every probe changes the puzzle. Once calibrated, the program needed 110.571 quarter turns on average on a separate set of 1,000 states, versus 21.349 for DeepCubeA’s published plans. The byte count excludes the table built at runtime and the simulator.",
+      "每次探测都会改变魔方状态。在另外 1,000 个起始状态上，校准后的程序平均需要 110.571 次四分之一圈转动，DeepCubeA 的公开解法平均需要 21.349 次。字节数只计算控制程序，运行时建立的表和仿真器另计。"
+    ],
+    "links": {
+      "Project": "https://github.com/the0cp/anonymous-cube/tree/def58a55827b4f164a43f873cc81789b8b82a093",
+      "Program": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/small.py",
+      "Explanation": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/readable.py",
+      "Probe records": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/results/probes.tsv",
+      "Fresh wirings": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/results/cold.tsv",
+      "Paired comparison": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/results/deepcube.json",
+      "Search design": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/REPRODUCE.md#L43-L57",
+      "License": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/LICENSE"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/the0cp/anonymous-cube/blob/def58a55827b4f164a43f873cc81789b8b82a093/README.md#L112-L114",
+      "why": [
+        "The project credits Jiayi Weng and Richard Korf. It compares probe selection rules on matched devices and tests the selected rule on fresh wirings.",
+        "作者注明受翁家翌和 Richard Korf 启发。项目在相同设备上比较探测规则，并用新接线测试选定的规则。"
+      ]
+    }
+  },
+  {
+    "id": "pulse-filter",
+    "category": "recognition",
+    "name": [
+      "Pulse detection and signal denoising",
+      "脉冲检测与信号去噪"
+    ],
+    "author": "HaotheChosenOne",
+    "year": 2026,
+    "summary": [
+      "A 100 Hz pulse detector checks whether a rise persists, which helps reject one-sample spikes. On 20 unseen simulated devices, its event F1 rose from 0.225 to 0.984. It scored 0.900 on 20 more devices under shifted conditions.",
+      "100 Hz 脉冲检测器检查读数升高后能否持续，从而排除只出现一拍的尖峰。在 20 台未参与调试的模拟设备上，事件 F1 从 0.225 提升到 0.984。改变测试条件后，在另 20 台模拟设备上得分为 0.900。"
+    ],
+    "detail": [
+      "The detector took 41.9 ms on average to flag a true event, within an 80 ms window. A separate denoising experiment compared eight programs across two rounds. On 24 held-out signals, mean absolute error fell from 11.073 to 5.941 and then 5.681. The paired 95% interval for the second improvement includes zero.",
+      "检测器在 80 毫秒的匹配窗口内平均用 41.9 毫秒报出真实事件。另一项去噪实验分两轮比较八份程序，在 24 段留出信号上，平均绝对误差从 11.073 降至 5.941，再到 5.681。第二轮相对首轮改善的配对 95% 区间包含零。"
+    ],
+    "links": {
+      "Project": "https://github.com/HaotheChosenOne/heuristic-learning/tree/1ef369e8500738d950e950fcf8334e5e3442f512",
+      "Detector": "https://github.com/HaotheChosenOne/heuristic-learning/blob/1ef369e8500738d950e950fcf8334e5e3442f512/examples/sensor/policy.py",
+      "Pulse criteria": "https://github.com/HaotheChosenOne/heuristic-learning/blob/1ef369e8500738d950e950fcf8334e5e3442f512/examples/sensor/task.md",
+      "Pulse results": "https://github.com/HaotheChosenOne/heuristic-learning/blob/1ef369e8500738d950e950fcf8334e5e3442f512/examples/sensor/scores.json",
+      "Test generator": "https://github.com/HaotheChosenOne/heuristic-learning/blob/1ef369e8500738d950e950fcf8334e5e3442f512/examples/sensor/generate.py",
+      "Signal trials": "https://github.com/HaotheChosenOne/heuristic-learning/blob/1ef369e8500738d950e950fcf8334e5e3442f512/examples/denoise/README.md#L7-L29",
+      "Filter": "https://github.com/HaotheChosenOne/heuristic-learning/blob/1ef369e8500738d950e950fcf8334e5e3442f512/examples/denoise/submissions/U.py",
+      "Filter results": "https://github.com/HaotheChosenOne/heuristic-learning/blob/1ef369e8500738d950e950fcf8334e5e3442f512/examples/denoise/scores.json",
+      "License": "https://github.com/HaotheChosenOne/heuristic-learning/blob/1ef369e8500738d950e950fcf8334e5e3442f512/LICENSE"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/HaotheChosenOne/heuristic-learning/blob/1ef369e8500738d950e950fcf8334e5e3442f512/README.md#L55-L57",
+      "why": [
+        "The author adapts the search instructions from Appendix A.1 of Weng’s Beating Neural Nets with Code. Both experiments use synthetic recordings.",
+        "作者参考翁家翌《Beating Neural Nets with Code》附录 A.1 的探索提示，两项实验均使用合成信号。"
+      ]
+    }
+  },
+  {
+    "id": "rangelab",
+    "category": "recognition",
+    "name": [
+      "RangeLab · Golf swing detection",
+      "RangeLab · 高尔夫挥杆检测"
+    ],
+    "author": "from-idea-to-product",
+    "year": 2026,
+    "summary": [
+      "RangeLab combines body motion, impact sound and the ball leaving the tee to find golf shots. On four new simulated recordings with six target shots, it detected five, four with camera shake and five with sound muted. Each condition used the same six shots.",
+      "RangeLab 结合身体动作、击球声和球离开球座的迹象识别击球。四段新仿真录像共六次目标击球，原画面中检出五次，加入抖动后四次，静音后五次。这三组用的都是同样六次击球。"
+    ],
+    "detail": [
+      "The search revised the rules while keeping a linear motion scorer fitted on GolfDB fixed. All 200 hits in 206 GolfDB regression clips came from motion cues. Of those hits, 191 made usable single-shot clips. Automatic detection missed the one real 1080p phone recording.",
+      "搜索过程修改判定规则，保留在 GolfDB 上拟合的线性动作评分器。206 段 GolfDB 回归录像中有 200 次命中，均来自动作线索，其中 191 次得到可用的单次击球片段。唯一一段 1080p 手机实拍录像未能自动检出。"
+    ],
+    "links": {
+      "Project": "https://github.com/from-idea-to-product/rangelab/tree/aeb52d04d742a2fcc3cd97acb15148d79d7ee280",
+      "Rules": "https://github.com/from-idea-to-product/rangelab/blob/aeb52d04d742a2fcc3cd97acb15148d79d7ee280/runs/final/policy.py",
+      "Version C": "https://github.com/from-idea-to-product/rangelab/blob/aeb52d04d742a2fcc3cd97acb15148d79d7ee280/occupancy.py",
+      "Confirmation plan": "https://github.com/from-idea-to-product/rangelab/blob/aeb52d04d742a2fcc3cd97acb15148d79d7ee280/confirm_protocol.json",
+      "Labeled events": "https://github.com/from-idea-to-product/rangelab/blob/aeb52d04d742a2fcc3cd97acb15148d79d7ee280/confirm/events.csv",
+      "New results": "https://github.com/from-idea-to-product/rangelab/blob/aeb52d04d742a2fcc3cd97acb15148d79d7ee280/runs/confirmation/confirm-scores.csv",
+      "Prior results": "https://github.com/from-idea-to-product/rangelab/blob/aeb52d04d742a2fcc3cd97acb15148d79d7ee280/runs/confirmation/test-scores.csv",
+      "Limitations": "https://github.com/from-idea-to-product/rangelab/blob/aeb52d04d742a2fcc3cd97acb15148d79d7ee280/README.md#L117-L137"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/from-idea-to-product/rangelab/blob/aeb52d04d742a2fcc3cd97acb15148d79d7ee280/README.md#L13-L21",
+      "why": [
+        "The author cites Weng and uses errors to guide both automated rule edits and changes to the evidence the detector sees.",
+        "作者引用翁家翌，用误检和漏检指导程序自动修改规则，也让编程智能体改进检测器所用的信号。"
+      ]
+    }
+  },
+  {
+    "id": "code-as-models",
+    "category": "weights",
+    "name": [
+      "Code-as-Models · Embodied AI",
+      "Code-as-Models · 具身智能"
+    ],
+    "author": "Code-as-Models contributors",
+    "year": 2026,
+    "summary": [
+      "An LLM wrote programs that construct robot network weights. A simulated G1 tracked 160 held-out motions using a new encoder and the teacher’s decoder. Its mean score was 0.671 across seven valid runs, or 0.587 counting the eighth as zero. The teacher scored 0.800.",
+      "大模型编写程序构造机器人网络权重。仿真 G1 用新编码器和教师模型的解码器跟踪 160 段留出动作。七次有效运行的均分为 0.671，第八次无效运行按零计入后为 0.587。教师模型得分 0.800。"
+    ],
+    "detail": [
+      "The tactile test reused 740 development questions from one scan. A separate camera correction preserved all 54 episode outcomes for known color shifts between simulations. The authors report softer contact and friction than the official setup. They have published the overview only.",
+      "触觉测试复用了同一次扫描产生的 740 道开发问题。另一项相机校正在两个仿真环境间处理已知色偏，54 局结果全部保持不变。作者采用的接触和摩擦条件比官方设置宽松，目前仅发布项目介绍。"
+    ],
+    "links": {
+      "Overview": "https://github.com/gulucaptain/Code-as-Models/tree/c781aa93c02d6d94b5d51d6450f2fbb957caddfa",
+      "Inputs": "https://github.com/gulucaptain/Code-as-Models/blob/c781aa93c02d6d94b5d51d6450f2fbb957caddfa/README.md#L86-L92",
+      "Results": "https://github.com/gulucaptain/Code-as-Models/blob/c781aa93c02d6d94b5d51d6450f2fbb957caddfa/README.md#L93-L110",
+      "Release status": "https://github.com/gulucaptain/Code-as-Models/blob/c781aa93c02d6d94b5d51d6450f2fbb957caddfa/README.md#L139-L151",
+      "Teacher": "https://github.com/han-xudong/SuperMimicLite"
+    },
+    "scope": {
+      "kind": "wsp",
+      "source": "https://github.com/gulucaptain/Code-as-Models/blob/c781aa93c02d6d94b5d51d6450f2fbb957caddfa/README.md#L144-L147",
+      "why": [
+        "The project studies weight-space programming. Its programs construct neural components for existing models. The authors cite both Weng and prior work on writing weights.",
+        "项目研究权重空间编程，用程序为已有模型构造神经网络组件。作者同时引用了翁家翌和此前直接写入权重的工作。"
+      ]
+    }
+  },
+  {
+    "id": "shuffl-dev",
+    "category": "games",
+    "name": [
+      "2048 · Development trials",
+      "2048 · 开发集实验"
+    ],
+    "author": "shufflgl",
+    "year": 2026,
+    "summary": [
+      "The selected program averaged 74,787.56 points and reached the 2048 tile in 62 of 64 games. All 64 seeds contributed to development and selection. Independent test results remain pending.",
+      "选定程序平均得分 74,787.56，64 局中有 62 局合出 2048。全部 64 个种子都参与了开发和筛选，独立测试结果仍待公布。"
+    ],
+    "detail": [
+      "The evaluator allowed 25 ms of CPU time per decision. Two of 216,380 calls exceeded the limit in one game. Repeating that seed without those timeouts lowered its score from 113,660 to 71,984. The published mean keeps the original run.",
+      "每次决策限用 25 毫秒 CPU 时间。216,380 次调用中有两次超时，都发生在同一局。用同一种子重测时没有超时，得分从 113,660 降到 71,984。公开均分保留了原始结果。"
+    ],
+    "links": {
+      "Study": "https://github.com/shufflgl/heuristic-learning/tree/3bbbe9dc15c84118fe2891cceee9f2c22d6ce825",
+      "Report": "https://github.com/shufflgl/heuristic-learning/blob/3bbbe9dc15c84118fe2891cceee9f2c22d6ce825/experiments/2048/report.md#L1-L16",
+      "Timing and retests": "https://github.com/shufflgl/heuristic-learning/blob/3bbbe9dc15c84118fe2891cceee9f2c22d6ce825/experiments/2048/report.md#L68-L83",
+      "Trial records": "https://github.com/shufflgl/heuristic-learning/blob/3bbbe9dc15c84118fe2891cceee9f2c22d6ce825/experiments/2048/trials/33_final.json",
+      "Retest": "https://github.com/shufflgl/heuristic-learning/blob/3bbbe9dc15c84118fe2891cceee9f2c22d6ce825/experiments/2048/trials/34_retest.json"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/shufflgl/heuristic-learning/blob/3bbbe9dc15c84118fe2891cceee9f2c22d6ce825/README.md#L3-L5",
+      "why": [
+        "The author cites Weng and reports how coding agents compared candidate programs with common seeds and froze the selected version.",
+        "作者引用翁家翌，记录编程智能体如何用相同种子比较候选程序并锁定最后的版本。"
+      ]
+    }
+  },
+  {
+    "id": "novak-pa",
+    "category": "control",
+    "name": [
+      "SO-101 arranges P and A",
+      "SO-101 排列 P 和 A"
+    ],
+    "author": "Aiden Novak",
+    "year": 2027,
+    "size": "21,827 B",
+    "summary": [
+      "An SO-101 places a red P to the left of a yellow A. The same program passed 9 of 10 physical trials. The gripper stalled in trial 5.",
+      "SO-101 将红色 P 摆在黄色 A 的左侧。同一程序在 10 次真机试验中通过 9 次，第 5 次因夹爪卡住而中止。"
+    ],
+    "detail": [
+      "One overhead camera measures the letters. Four observations over at least 1.5 seconds must stay within 25 mm and 18° of the targets, with drift at most 4 mm and 4°. The earlier, tighter limits accept 7 of the same 10 trials. Only P started outside tolerance in eight trials. In MuJoCo, 19 of 20 fixed starts passed, including six reused in regression tests. The size counts policy.py alone.",
+      "程序用俯视相机测量字母。在至少 1.5 秒内，四帧观测的位置和角度误差均需在 25 毫米和 18° 内，漂移不超过 4 毫米和 4°。按早期更严的标准重判同一批记录，7 次通过。8 次开局只有 P 超差。MuJoCo 固定 20 个开局通过 19 个，其中 6 个也用于回归测试。仅计 policy.py 的大小。"
+    ],
+    "links": {
+      "Code": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/policy.py",
+      "Protocol": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/REPORT.md#L22-L33",
+      "Results": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/real_eval.jsonl#L7-L16",
+      "Resets": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/reset.jsonl#L6-L16",
+      "Scoring": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/policy.py#L133-L150",
+      "Overhead view": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/real_env.py#L173-L186",
+      "Freeze": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/freeze_pa_v9.sha256",
+      "Simulation": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/sim_env.py#L166-L184",
+      "Fixed starts": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/holdout_v9_1798775843694833000.jsonl",
+      "Regression tests": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/ci_check.py#L175",
+      "Original videos": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/README.md#L54-L71",
+      "License": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/LICENSE",
+      "Model license": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp4-pa-speed-compression/model/LICENSE",
+      "Author post": "https://x.com/logiclogic1223/status/2138861594537034179"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/README.md#L181",
+      "why": [
+        "Novak credits Jiayi Weng’s heuristic learning work. Coding agents revised the grasping rules using physical trials before freezing version 9. The side and front cameras record the experiments.",
+        "Novak 明确提到翁家翌的启发式学习。编程智能体利用真机反馈修订抓取规则，随后冻结第 9 版。侧视和正视相机用于记录实验。"
+      ]
+    }
+  },
+  {
+    "id": "swiftbox",
+    "category": "recognition",
+    "name": [
+      "HeurSwiftBox object detection",
+      "HeurSwiftBox 目标检测"
+    ],
+    "author": "NJU-SOARLAB",
+    "year": 2027,
+    "size": "73,356 B",
+    "summary": [
+      "The 18-view web detector scores 42.40% mAP50 on 4,952 VOC 2007 test images. On all 5,000 COCO val2017 images it scores 16.79% AP50 for the same 20 classes.",
+      "18 视图网页版在 VOC 2007 的 4,952 张测试图上取得 42.40% mAP50。在 COCO val2017 全部 5,000 张图上按相同 20 类计算，AP50 为 16.79%。"
+    ],
+    "detail": [
+      "Gradient features, ternary templates and boosted trees use labeled training data. The browser loads 37,534 B of SIMD Wasm and 35,822 B of parameters for inference. VOC uses 11-point AP and the team checked test results across versions. A separate 999 B C mask routine gets 73.79% mean IoU on 607 VOC objects given their true boxes.",
+      "梯度特征、三值模板和提升树用标注数据拟合。浏览器推理用 37,534 B SIMD Wasm 和 35,822 B 参数。VOC 采用 11 点法，团队开发时多次查看测试结果。另有 999 B 的 C 分割程序，给定 607 个 VOC 实例的真实外接框后平均 IoU 为 73.79%。"
+    ],
+    "links": {
+      "Project": "https://github.com/NJU-SOARLAB/HeurSwiftBox/tree/671481abc5e2ea23ee1617f33453f9ac7ffc7848",
+      "Author demo": "https://www.soar-lab.org/swiftbox/",
+      "Browser results": "https://github.com/NJU-SOARLAB/HeurSwiftBox/blob/671481abc5e2ea23ee1617f33453f9ac7ffc7848/reports/web/swiftbox-quality.json",
+      "COCO": "https://github.com/NJU-SOARLAB/HeurSwiftBox/blob/671481abc5e2ea23ee1617f33453f9ac7ffc7848/reports/coco/web-shared-swiftbox.json",
+      "Size comparison": "https://github.com/NJU-SOARLAB/HeurSwiftBox/blob/671481abc5e2ea23ee1617f33453f9ac7ffc7848/docs/report.md#L5-L26",
+      "Test reuse": "https://github.com/NJU-SOARLAB/HeurSwiftBox/blob/671481abc5e2ea23ee1617f33453f9ac7ffc7848/docs/report.md#L109-L113",
+      "Training": "https://github.com/NJU-SOARLAB/HeurSwiftBox/blob/671481abc5e2ea23ee1617f33453f9ac7ffc7848/docs/training.md#L36-L39",
+      "Masks": "https://github.com/NJU-SOARLAB/HeurSwiftBox/blob/671481abc5e2ea23ee1617f33453f9ac7ffc7848/mask/README.md#L38-L47"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/NJU-SOARLAB/HeurSwiftBox/blob/671481abc5e2ea23ee1617f33453f9ac7ffc7848/docs/method.md#L3-L17",
+      "why": [
+        "The authors cite both of Jiayi Weng’s essays and adapt the evaluator feedback loop to non-neural object detection.",
+        "作者引用翁家翌的两篇文章，说明如何用评测反馈改写非神经网络的目标检测程序。"
+      ]
+    }
+  },
+  {
+    "id": "hl-snake-pilot",
+    "category": "games",
+    "name": [
+      "HL Snake Pilot",
+      "贪吃蛇策略实验"
+    ],
+    "author": "iamsamyiok",
+    "year": 2027,
+    "summary": [
+      "The best spatial scoring policy averaged 98.72 food items on 200 development runs, up from 8.57. By the sixth revision the mean was 96.93.",
+      "空间打分策略在 200 次开发测试中平均获得的食物数从 8.57 升至 98.72，第六轮回落到 96.93。"
+    ],
+    "detail": [
+      "The scorer reused seeds 0 to 199 on a 12 × 12 board with a 2,000-step limit. On 50 new seeds the hybrid averaged 85.66 after reloading its parameters and 78.22 from scratch. The table policy showed the opposite pattern at 68.34 and 76.20. The report gives no result on the reserved confirmation seeds.",
+      "评分器在 12 × 12 棋盘上重复使用种子 0 到 199，每局最多 2,000 步。另用 50 个新种子，混合策略载入已学参数后平均得 85.66，从头开始为 78.22。表格策略的结果相反，分别为 68.34 和 76.20。报告未列出封存确认集的成绩。"
+    ],
+    "links": {
+      "Project": "https://github.com/iamsamyiok/hl-snake-pilot/tree/caac2e75733a93c658e2a0de6b06317395fdcd7a",
+      "Results": "https://github.com/iamsamyiok/hl-snake-pilot/blob/caac2e75733a93c658e2a0de6b06317395fdcd7a/reports/REPORT.md#L5-L25",
+      "Seed split": "https://github.com/iamsamyiok/hl-snake-pilot/blob/caac2e75733a93c658e2a0de6b06317395fdcd7a/reports/experiment-log.md#L2-L4",
+      "Peak": "https://github.com/iamsamyiok/hl-snake-pilot/blob/caac2e75733a93c658e2a0de6b06317395fdcd7a/reports/round3.md#L1-L4",
+      "Final round": "https://github.com/iamsamyiok/hl-snake-pilot/blob/caac2e75733a93c658e2a0de6b06317395fdcd7a/reports/round6.md",
+      "Transfer protocol": "https://github.com/iamsamyiok/hl-snake-pilot/blob/caac2e75733a93c658e2a0de6b06317395fdcd7a/sim/verify_self_learning.py#L15-L23",
+      "Hybrid": "https://github.com/iamsamyiok/hl-snake-pilot/blob/caac2e75733a93c658e2a0de6b06317395fdcd7a/reports/verify-d.txt",
+      "Table": "https://github.com/iamsamyiok/hl-snake-pilot/blob/caac2e75733a93c658e2a0de6b06317395fdcd7a/reports/verify-c.txt"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/iamsamyiok/hl-snake-pilot/blob/caac2e75733a93c658e2a0de6b06317395fdcd7a/brief.md#L1-L5",
+      "why": [
+        "The coding brief cites Jiayi Weng’s experiment. One model revised the policies and a separate evaluator scored each change.",
+        "任务说明直接引用翁家翌的实验。模型负责修改策略，独立评分器逐轮检验每次改动。"
+      ]
+    }
+  },
+  {
+    "id": "hl-playground",
+    "category": "control",
+    "name": [
+      "HL Playground · Line following",
+      "HL Playground 差速小车循迹"
+    ],
+    "author": "杨林",
+    "year": 2027,
+    "size": "491 B",
+    "summary": [
+      "On 100 new simulated tracks, the 491 B controller beat the one-shot program every time. The version developed with scores alone was faster on 77 tracks, slower on 22 and tied on one.",
+      "在 100 条新仿真赛道上，491 B 控制器每次都快于一次写成的程序。开发时只看汇总成绩的版本则有 77 次比它快，22 次比它慢，1 次持平。"
+    ],
+    "detail": [
+      "A sensor 1.2 m ahead measures line offset. Every 20 ms the program uses it and both wheel speeds to set the next commands. Aggregate scores alone yielded 868.28 s total and 0.297 m mean lateral RMS error. The full feedback version took 891.10 s with 0.183 m error. Each method had one development run.",
+      "前置 1.2 米的传感器测量相对路线的偏移量，程序每 20 毫秒结合左右轮速发出新指令。只看成绩的版本总用时 868.28 秒，场均横向均方根误差 0.297 米。完整反馈版用时 891.10 秒，误差 0.183 米。每种方法只经历了一次开发过程。"
+    ],
+    "links": {
+      "Project": "https://github.com/notwoguge-dev/hl-playground/tree/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574",
+      "Controller": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/HL-Evaluation-D/selected.js",
+      "Simulation": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/HL-Evaluation-C/engine.mjs#L24-L63",
+      "Protocol": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/HL-Evaluation-F/protocol.md#L1-L7",
+      "Paired results": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/HL-Evaluation-F/pairs.json",
+      "Test runs": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/HL-Evaluation-F/%E6%98%8E%E7%BB%86.csv",
+      "First holdout": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/HL-Evaluation-E/%E6%98%8E%E7%BB%86.csv",
+      "Archive": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/snapshot.json"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/notwoguge-dev/hl-playground/blob/9a4dc2ff81c6cfbcc880e94a51c8760b5d93d574/README.md#L1-L7",
+      "why": [
+        "Yang credits Weng’s work and gives a coding model failure replays to revise the controller. The comparison freezes that controller before racing on new tracks.",
+        "作者引用翁家翌的工作，让编程模型根据失败回放修改控制器。对照试验将这版程序冻结后再用新赛道比赛。"
       ]
     }
   }

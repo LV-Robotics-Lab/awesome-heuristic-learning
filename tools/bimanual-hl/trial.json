@@ -1,0 +1,121 @@
+{
+  "steps": 65,
+  "input_photos": 10,
+  "frames_in_folder": 250,
+  "trace_sha256": "243156e74c0df1bf45ee27498b77e82b2b61ac6fc13c3f4d541e95e8c4895be0",
+  "calls": 156,
+  "kinds": {
+    "look": 7,
+    "grasp": 11,
+    "check": 19,
+    "move_joints": 4,
+    "move_pose": 23,
+    "done": 1
+  },
+  "recorded": {
+    "browser": "159.0.8154.113",
+    "passed": false,
+    "exact": 26,
+    "kind": 65,
+    "within_1e_minus_6": 52,
+    "first_different_index": 2,
+    "decoded_rgb_exact": 0,
+    "categorical": 0,
+    "max_abs_by_field": {
+      "position_m": 0.0007128309999999694,
+      "rpy_rad": 0.0007246460000001065
+    }
+  },
+  "ledger": {
+    "browser": "159.0.8154.113",
+    "passed": false,
+    "exact": 26,
+    "kind": 65,
+    "within_1e_minus_6": 52,
+    "first_different_index": 2,
+    "decoded_rgb_exact": 0,
+    "categorical": 0,
+    "max_abs_by_field": {
+      "position_m": 0.0007128309999999694,
+      "rpy_rad": 0.0007246460000001065
+    }
+  },
+  "recorded-413": {
+    "browser": "159.0.8154.113",
+    "passed": false,
+    "exact": 52,
+    "kind": 65,
+    "within_1e_minus_6": 52,
+    "first_different_index": 2,
+    "decoded_rgb_exact": 0,
+    "categorical": 0,
+    "max_abs_by_field": {
+      "position_m": 0.0007128349999999672,
+      "rpy_rad": 0.0007246380000001107
+    }
+  },
+  "ledger-413": {
+    "browser": "159.0.8154.113",
+    "passed": false,
+    "exact": 52,
+    "kind": 65,
+    "within_1e_minus_6": 52,
+    "first_different_index": 2,
+    "decoded_rgb_exact": 0,
+    "categorical": 0,
+    "max_abs_by_field": {
+      "position_m": 0.0007128349999999672,
+      "rpy_rad": 0.0007246380000001107
+    }
+  },
+  "recorded-turbo": {
+    "browser": "159.0.8154.113",
+    "passed": false,
+    "exact": 26,
+    "kind": 65,
+    "within_1e_minus_6": 65,
+    "first_different_index": 2,
+    "decoded_rgb_exact": 10,
+    "categorical": 0,
+    "max_abs_by_field": {
+      "position_m": 1.4999999992104662e-08,
+      "rpy_rad": 1.3799999987185174e-07
+    }
+  },
+  "ledger-turbo": {
+    "browser": "159.0.8154.113",
+    "passed": false,
+    "exact": 26,
+    "kind": 65,
+    "within_1e_minus_6": 65,
+    "first_different_index": 2,
+    "decoded_rgb_exact": 10,
+    "categorical": 0,
+    "max_abs_by_field": {
+      "position_m": 1.4999999992104662e-08,
+      "rpy_rad": 1.3799999987185174e-07
+    }
+  },
+  "recorded-413-turbo": {
+    "browser": "159.0.8154.113",
+    "passed": true,
+    "exact": 65,
+    "kind": 65,
+    "within_1e_minus_6": 65,
+    "first_different_index": null,
+    "decoded_rgb_exact": 10,
+    "categorical": 0,
+    "max_abs_by_field": {}
+  },
+  "ledger-413-turbo": {
+    "browser": "159.0.8154.113",
+    "passed": true,
+    "exact": 65,
+    "kind": 65,
+    "within_1e_minus_6": 65,
+    "first_different_index": null,
+    "decoded_rgb_exact": 10,
+    "categorical": 0,
+    "max_abs_by_field": {}
+  }
+}

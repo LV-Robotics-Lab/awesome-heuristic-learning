@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "task": "lid_open",
+  "policy_sha256": "2c1948e179d40b07085d10e321d8651d7c45084e6fa138301b25264cd96dd0dd",
+  "adapter_sha256": "b338977c7cd9a462b1add509b94309588bf6889e5571f1955680dae0235cf81c",
+  "files_audited": [
+    "hl/adapters/__init__.py",
+    "hl/adapters/hardware_adapter.py",
+    "hl/adapters/run_real.py",
+    "hl/contract.py",
+    "hl/eval_sim.py",
+    "hl/policy/__init__.py",
+    "hl/policy/adapter.py",
+    "hl/policy/contact.py",
+    "hl/policy/perception.py",
+    "hl/policy/policy.py",
+    "hl/policy/primitives.py",
+    "hl/scripts/audit_recursive_zero_nn.py"
+  ],
+  "import_edges": {
+    "hl/policy/__init__.py": [
+      "__future__",
+      "pathlib",
+      "typing"
+    ],
+    "hl/policy/adapter.py": [
+      "__future__",
+      "hl.contract",
+      "json",
+      "numpy",
+      "pathlib"
+    ],
+    "hl/policy/contact.py": [
+      "__future__",
+      "hl.contract",
+      "numpy"
+    ],
+    "hl/policy/perception.py": [
+      "__future__",
+      "cv2",
+      "hl.contract",
+      "numpy"
+    ],
+    "hl/policy/policy.py": [
+      "__future__",
+      "dataclasses",
+      "hl.contract",
+      "numpy"
+    ],
+    "hl/policy/primitives.py": [
+      "__future__",
+      "hl.contract",
+      "numpy"
+    ],
+    "hl/adapters/__init__.py": [],
+    "hl/adapters/hardware_adapter.py": [
+      "PIL",
+      "__future__",
+      "base64",
+      "io",
+      "json",
+      "numpy",
+      "pathlib",
+      "socket",
+      "time",
+      "typing"
+    ],
+    "hl/adapters/run_real.py": [
+      "PIL",
+      "__future__",
+      "argparse",
+      "base64",
+      "datetime",
+      "hashlib",
+      "io",
+      "json",
+      "os",
+      "pathlib",
+      "socket",
+      "subprocess",
+      "tempfile",
+      "threading",
+      "time",
+      "typing"
+    ],
+    "hl/eval_sim.py": [
+      "__future__",
+      "argparse",
+      "concurrent.futures",
+      "hashlib",
+      "importlib",
+      "json",
+      "pathlib",
+      "sim.lid_scene",
+      "sys",
+      "typing"
+    ],
+    "hl/contract.py": [
+      "__future__",
+      "dataclasses",
+      "enum",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "typing"
+    ],
+    "hl/scripts/audit_recursive_zero_nn.py": [
+      "__future__",
+      "argparse",
+      "ast",
+      "collections",
+      "dataclasses",
+      "hashlib",
+      "json",
+      "pathlib",
+      "re",
+      "sys",
+      "tempfile",
+      "typing"
+    ]
+  },
+  "call_graph_nodes": 273,
+  "call_graph_edges": 1422,
+  "limits": {
+    "max_policy_loc": 1200,
+    "max_policy_control_loc": 700,
+    "max_policy_cv_loc": 500,
+    "max_policy_scalars": 50,
+    "max_policy_phases": 10,
+    "max_policy_artifacts_bytes": 163840,
+    "max_adapter_file_loc": 650,
+    "max_adapter_total_loc": 1200,
+    "max_adapter_total_funcs": 48
+  },
+  "metrics": {
+    "policy_logical_loc": 1126,
+    "policy_control_loc": 673,
+    "policy_cv_loc": 453,
+    "policy_raw_loc": 1353,
+    "policy_loc_by_file": {
+      "hl/policy/__init__.py": 16,
+      "hl/policy/adapter.py": 41,
+      "hl/policy/contact.py": 24,
+      "hl/policy/perception.py": 453,
+      "hl/policy/policy.py": 510,
+      "hl/policy/primitives.py": 82
+    },
+    "adapter_logical_loc": 1175,
+    "adapter_func_count": 35,
+    "policy_param_scalars": 34,
+    "policy_extra_module_scalars": 0,
+    "policy_total_scalars": 34,
+    "policy_phase_count": 10,
+    "policy_phases": [
+      "inspect",
+      "approach",
+      "brace",
+      "engage",
+      "unhook",
+      "sweep",
+      "regrip",
+      "retreat",
+      "proof",
+      "done"
+    ],
+    "policy_artifact_bytes": 937
+  },
+  "violations": []
+}

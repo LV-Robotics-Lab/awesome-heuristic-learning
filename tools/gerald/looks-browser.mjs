@@ -66,7 +66,7 @@ async function trial({base,layout,arm,revision}){
   if(branch&&!raw[branch.line-1].trim())throw Error('Branch line mismatch');
   const commands=ctrl.subarray(0,14*count);
   const out={task:options.task,layout,seed:p.seed,arm,revision,source,look:p.look,
-    steps:count,ok:!!res.success,err:res.error||'',fault:res.error?p.line:null,branch,cameras,
+    score:res,steps:count,ok:!!res.success,err:res.error||'',fault:res.error?p.line:null,branch,cameras,
     calls:Array.from(paths),observations,commands:await hash(commands),
     images:await hash(await new Blob(images).arrayBuffer())};
   task.dispose();
@@ -112,6 +112,15 @@ async function trial({base,layout,arm,revision}){
   py.FS.writeFile('/commands',new Uint8Array(targets.buffer));
   py.FS.writeFile('/schedule',JSON.stringify(native.meta.cameras));
   out.fixed=JSON.parse(py.runPython(native.check));
+  // Only disputed rows get a second, reverse test. Save the exact live
+  // worker bytes outside the website for the native policy-only comparison.
+  if(native.capture){
+    async function zip(parts){
+      const stream=new Blob(parts).stream().pipeThrough(new CompressionStream('gzip'));
+      return new Uint8Array(await new Response(stream).arrayBuffer()).toBase64();
+    }
+    out.capture={images:await zip(images),commands:await zip([commands])};
+  }
   return out;
 }
 
@@ -165,6 +174,19 @@ try{
   await page.goto(base+'gerald/files.json');
   console.log('Chrome',browser.version(),plan.suite);
   const start=Date.now();
+  // Keep immutable modules available to the engine's own compiled-code cache.
+  // Fresh workers still load each file, initialize their own memory, and run
+  // the original simulator. No instance, Python runtime or trial data is shared.
+  await page.evaluate(async base=>{
+    const a=await fetch(base+'pybot/python/pyodide.asm.wasm');
+    const b=await fetch(base+'vendor/mj42/mujoco.bin');
+    if(!a.ok||!b.ok)throw Error('Missing runtime');
+    const bytes=await new Response(b.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    globalThis.runtimeCode=[
+      await WebAssembly.compile(await a.arrayBuffer()),await WebAssembly.compile(bytes)
+    ];
+  },base);
+
   for(let i=+lo;i<Math.min(+hi,plan.jobs.length);i++){
     if(existsSync(join(dir,'pause')))break;
     const job=plan.jobs[i],target=join(dir,job.id+'.chrome.json');
@@ -174,6 +196,7 @@ try{
     const script='('+trial.toString()+')('+JSON.stringify(arg)+
       ').then(r=>postMessage({r}),e=>postMessage({error:String(e),stack:e.stack}))';
     const native=plan.detail?{
+      capture:plan.suite==='different',
       meta:JSON.parse(readFileSync(join(dir,job.id+'.native.json'))),
       rgb:readFileSync(join(dir,job.id+'.images.gz')).toString('base64'),
       ctrl:readFileSync(join(dir,job.id+'.commands.gz')).toString('base64'),check}:null;
@@ -190,6 +213,13 @@ try{
     }),{script,native});
     if(job.task!==result.task||job.seed!==result.seed)throw Error('Seed mismatch at '+job.id);
     result.chrome=browser.version();
+    if(plan.suite==='different'){
+      for(const field of ['images','commands']){
+        const path=join(dir,job.id+'.web.'+field+'.gz');
+        writeFileSync(path,Buffer.from(result.capture[field],'base64'));
+      }
+      delete result.capture;
+    }
     writeFileSync(target+'.tmp',JSON.stringify(result,null,2)+'\n');
     renameSync(target+'.tmp',target);
     console.log((i+1)+'/'+plan.jobs.length,job.id,job.published===null?'-':+job.published,+result.ok,result.steps,

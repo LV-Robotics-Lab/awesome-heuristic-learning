@@ -1,0 +1,458 @@
+"""Pause a simulation or a recorded-input check without altering policy bodies."""
+import ast
+import dis
+from functools import lru_cache
+import hashlib
+import importlib
+import inspect
+import json
+import math
+from pathlib import Path
+import sys
+import textwrap
+import traceback
+
+import cv2
+import numpy as np
+import scipy
+import mujoco as mj
+import solver
+from hl import arena
+from hl.contract import ObservationMode, canonical_json, sha256_canonical
+from hl.scenario_generator import EpisodeSpec
+from hl.scripts import verify_provenance as vp
+
+ROOT = str(Path(__file__).resolve().parent) + '/'
+MODULE = {'r13':'hl.policy', 'r12':'releases.release_r12', 'v1':'releases.release_sim_v1'}
+LOG = Path(ROOT)/'data/provenance_samples/trial_14'
+cv2.setNumThreads(1)
+
+
+def _name(frame):
+    filename = frame.f_code.co_filename
+    if filename.startswith(ROOT):
+        return filename[len(ROOT):]
+    return ''
+
+
+def _values(vars):
+    flat = {}
+    for key,value in vars.items():
+        if not key.startswith('_'):
+            if isinstance(value,(float,int,str,np.integer,np.floating,bool,np.bool_)) and len(str(value)) < 96:
+                flat[key] = value.item() if isinstance(value,np.generic) else value
+            elif isinstance(value,np.ndarray) and value.dtype.kind in 'iuf' and value.size <= 6:
+                flat[key] = value.tolist()
+    return flat
+
+
+def _finite(v):
+    if isinstance(v,np.generic):
+        return _finite(v.item())
+    if isinstance(v,float) and not math.isfinite(v):
+        return str(v)
+    if isinstance(v,dict):
+        return {k:_finite(x) for k,x in v.items()}
+    if isinstance(v,(list,tuple)):
+        return [_finite(x) for x in v]
+    return v
+
+
+def packet(v):
+    return json.dumps(_finite(v),separators=(',',':'),allow_nan=False)
+
+
+def _stack(f):
+    chain=[]
+    while f and _name(f) and _name(f)!='engine.py':
+        if not f.f_code.co_name.startswith('<'):
+            chain.append(f.f_code.co_name)
+        f=f.f_back
+    return list(reversed(chain))
+
+
+@lru_cache(maxsize=256)
+def _literal_accesses(code):
+    # Only decode an unambiguous load of p["name"] or self.params["name"].
+    # Never infer that a branch was taken because a source line contains a key.
+    # Conditional expressions, dynamic keys and unrecognized opcodes are omitted.
+    ops=list(dis.get_instructions(code))
+    lookup={}
+    for i,op in enumerate(ops):
+        if i<2 or op.is_jump_target:
+            continue
+        if not (op.opname=='BINARY_SUBSCR' or op.opname=='BINARY_OP' and op.argrepr=='[]'):
+            continue
+        key=ops[i-1]
+        if key.opname!='LOAD_CONST' or key.is_jump_target or type(key.argval) is not str:
+            continue
+        var=ops[i-2]
+        attribute=var.opname=='LOAD_ATTR' and var.argval=='params'
+        if attribute:
+            if i<3 or var.is_jump_target:
+                continue
+            var=ops[i-3]
+        if var.opname in ('LOAD_FAST','LOAD_FAST_BORROW','LOAD_DEREF') and type(var.argval) is str:
+            lookup[op.offset]=(var.argval,attribute,key.argval)
+    return lookup
+
+
+class Trace:
+    """Aggregate repeated Python calls by their actual call site and parent.
+
+    Only selected boundaries are traced. Numeric state always comes straight from
+    the run. The tracer does not supply observations or control values.
+    """
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.calls = {}
+        self.last = {}
+        self.error = None
+        self.read = None
+        self.params = None
+
+    def trace(self,frame,event,arg):
+        if event!='call':
+            return None
+        path = _name(frame)
+        name = frame.f_code.co_name
+        if not path or path=='engine.py' or name.startswith('<') or path=='hl/contract.py':
+            return None
+        if name=='act' and path.endswith('/policy.py'):
+            self.params=frame.f_locals['self'].params
+        direct=None
+        if self.params is not None and path.startswith(('hl/policy/','releases/')):
+            direct=_literal_accesses(frame.f_code)
+            if direct:
+                frame.f_trace_opcodes=True
+        if name=='update' and path.endswith('/perception.py') and 'observation' in frame.f_locals:
+            self.read=[(cam.camera_id,cam.sha256) for cam in frame.f_locals['observation'].cameras]
+        parent=frame.f_back
+        if not parent:
+            return None
+        # The recorded parent always comes from Python's active stack, including
+        # the current resume point of yield-from generators.
+        caller=(_name(parent),parent.f_lineno,parent.f_code.co_name)
+        stack=tuple(_stack(frame))
+        key=(stack,caller,path,frame.f_code.co_firstlineno,name)
+        if key not in self.calls:
+            entry=dict(file=path,name=name,start=frame.f_code.co_firstlineno,
+                       line=frame.f_lineno,caller=caller,n=0,lines=[],values={},stack=stack)
+            self.calls[key]=entry
+        entry=self.calls[key]
+        entry['n']+=1
+        def local(f,e,value):
+            if e=='opcode' and direct and f.f_lasti in direct:
+                owner,attribute,token=direct[f.f_lasti]
+                container=f.f_locals.get(owner)
+                if attribute:
+                    container=getattr(container,'params',None)
+                if container is self.params and type(container.get(token)) in (float,int,list):
+                    reads=entry.setdefault('reads',{})
+                    saved=reads.setdefault(token,dict(value=container[token],lines=[],n=0))
+                    saved['n']+=1
+                    if f.f_lineno not in saved['lines']:
+                        saved['lines'].append(f.f_lineno)
+            if e=='line':
+                entry['line']=f.f_lineno
+                if f.f_lineno not in entry['lines']:
+                    entry['lines'].append(f.f_lineno)
+            if e=='return':
+                entry['values']=_values(f.f_locals)
+                if isinstance(value,(float,int,str,np.integer,np.floating,bool,np.bool_)) and len(str(value)) < 96:
+                    entry['values']['return']=value
+                if name=='_resolve_target_joints' and isinstance(value,tuple):
+                    entry['values']['arm']=value[0]
+                    entry['values']['joints']=np.asarray(value[1]).tolist()
+                if name=='_plan_and_check_path' and isinstance(value,tuple):
+                    entry['values']['clear']=bool(value[0])
+                    entry['values']['knots']=len(value[1])
+                    entry['values']['reason']=str(value[2])
+                self.last[name]=entry
+            if e=='exception' and value[0] is KeyError and self.error is None:
+                self.error=(path,f.f_lineno)
+            return local
+        return local
+
+
+def differences(a,b,key=''):
+    # Compare the two already-canonical actions. Keep categorical disagreements
+    # separate from any discrepancy in a position or angle.
+    if a==b and type(a)==type(b):
+        return []
+    if isinstance(a,dict) and isinstance(b,dict) and a.keys()==b.keys():
+        return [d for k in a for d in differences(a[k],b[k],k)]
+    if isinstance(a,list) and isinstance(b,list) and len(a)==len(b):
+        return [d for i,(x,y) in enumerate(zip(a,b)) for d in differences(x,y,f'{key}[{i}]')]
+    dx=abs(a-b) if all(type(v) in (int,float) for v in (a,b)) else None
+    return [dict(key=key,actual=a,logged=b,delta=dx)]
+
+
+def attach_rgb(obs):
+    for c in obs.cameras:
+        if c.rgb is not None:
+            img = np.ascontiguousarray(c.rgb,dtype=np.uint8)
+            solver.image(c.camera_id,c.sha256,c.width,c.height,img)
+
+
+def belief(policy):
+    s=getattr(policy,'scene',None)
+    if s is None:
+        return None
+    return dict(valid=s.valid,box=s.box.to_dict(),seam=s.seam_z_m,angle=s.lid_angle_deg,
+                lower=s.lid_angle_lower95_deg,latch=s.latch_state.value,notes=s.notes,
+                sources=s.source_frame_hashes,registration=np.asarray(getattr(policy,'registration',[])).tolist())
+
+
+def frame_state(a):
+    d,m=a._d,a._m
+    audit=a._auditor.summary
+    box=d.body('tip_box')
+    pairs=[]
+    for idx,speed in a._solvers.slip.speeds.items():
+        pairs.append([m.pair(idx).name,float(speed),float(m.pair_friction[idx,0])])
+    contacts=[]
+    for c in d.contact:
+        if c.efc_address>=0:
+            first,second=m.geom(c.geom1).name,m.geom(c.geom2).name
+            contacts.append([first,second,float(c.dist)*1000,c.pos.tolist()])
+    return dict(t=d.time,steps=audit.steps,ncon=d.ncon,ctrl=d.ctrl.tolist(),
+                joints=d.qpos.tolist(),forces=d.actuator_force.tolist(),
+                lid=math.degrees(float(d.joint('lid_hinge').qpos[0])),
+                flex=math.degrees(float(d.joint('latch_flex').qpos[0])),
+                crush=1000*float(d.joint('box_front_flex').qpos[0]+d.joint('box_rear_flex').qpos[0]),
+                bow=1000*float(d.joint('catch_bow').qpos[0]),
+                box=box.xpos.tolist(),tilt=arena._tilt_deg(box.xmat),
+                metal=d.site('metal_fingertip').xpos.tolist(),piper=d.site('piper_fingertip').xpos.tolist(),
+                pairs=pairs,contacts=contacts,penetration=audit.max_penetration_mm,
+                worst=audit.worst_contact,peakTilt=audit.peak_box_tilt_deg,
+                collisions=audit.arm_arm_collision_steps,metalLid=audit.metal_lid_contact_steps,
+                peakOpening=audit.peak_open_box_tilt_deg,peakLoad=audit.peak_piper_j5_nm)
+
+
+class Tap:
+    def __init__(self,version,trace,stride):
+        self.version,self.trace,self.stride = version,trace,stride
+        self.trial_stats=dict(checked=0,within_1e_minus_6=0,categorical=0,peak=0,first=None,images={})
+        self.env=self.obs=self.policy=self.first=self.act=None
+        self.phases,self.looks,self.commands=[],[],[]
+        self.marks=Trace()
+        self.samples=0
+        self.listening=self.due=False
+        self.steps_line=0
+        self.return_line=0
+        self.force=False
+        self.saved=[]
+
+    diff=staticmethod(differences)
+
+    def listen(self):
+        if self.trace:
+            self.marks.reset()
+            sys.settrace(self.marks.trace)
+            self.listening=True
+
+    def quiet(self):
+        if self.listening:
+            sys.settrace(None)
+            self.listening=False
+
+    def before(self,line):
+        self.steps_line=line
+        if self.listening:
+            self.quiet()
+            self.saved=list(self.marks.calls.values())
+            self.marks.reset()
+        self.samples+=1
+        self.due=self.trace and (self.force or self.samples>=self.stride)
+        if self.due:
+            self.samples=0
+            self.force=False
+            self.listen()
+
+    def observe(self,kind,env,policy,obs,action=None,report=None):
+        self.quiet()
+        self.env=env
+        self.policy=policy
+        self.obs=obs
+        if obs.privileged_geometry is not None:
+            raise AssertionError('Unexpected privileged observation')
+        if kind=='record':
+            stats=self.trial_stats
+            stats['checked']+=1
+            stats['within_1e_minus_6']+=int(report['tolerant'])
+            if not report['exact'] and stats['first'] is None:
+                stats['first']=obs.step_index
+            stats['categorical']+=int(any(d['delta'] is None for d in report['changes']))
+            for change in report['changes']:
+                if change['delta'] is not None:
+                    stats['peak']=max(stats['peak'],change['delta'])
+            for c in obs.cameras:
+                if c.sha256 not in stats['images'] and c.rgb is not None:
+                    stats['images'][c.sha256]=hashlib.sha256(c.rgb.tobytes()).hexdigest()
+        if kind in ('policy','record'):
+            self.read=self.marks.read
+            self.act=action
+            self.commands.append(action.to_dict())
+            j=obs.step_index
+            if not self.phases or self.phases[-1][1]!=policy.phase:
+                self.phases.append([j,policy.phase])
+            if action.kind.value=='look':
+                self.looks.append([j,action.camera])
+            if self.first is None and obs.cameras:
+                self.first=hashlib.sha256(obs.cameras[0].rgb.tobytes()).hexdigest()
+        if kind=='ack':
+            self.samples=0
+            self.force=False
+        if self.trace or kind=='record':
+            if kind in ('ack','record'):
+                attach_rgb(obs)
+            return self.snap(kind,report)
+        return None
+
+    def snap(self,kind,report=None):
+        self.quiet()
+        a,p,o=self.env,self.policy,self.obs
+        traces=list(self.marks.calls.values())
+        if kind in ('motion','ack'):
+            traces=self.saved+traces
+            self.saved=[]
+            self.marks.reset()
+        r=dict(kind=kind,phase=p.phase,n=len(self.commands),action=self.act.to_dict() if self.act else None,
+               trace=traces,line=self.steps_line,returnLine=self.return_line,
+               state=frame_state(a) if a is not None else None,estimate=belief(p),
+               feedback=o.to_dict(include_image_path=False) if kind!='motion' else None)
+        if kind=='policy':
+            r['input_sha']=sha256_canonical(r['feedback'])
+            r['action_sha']=sha256_canonical(r['action'])
+        if kind=='reset':
+            r['calibration']={'received':sorted(p.cal),'removed':sorted(k for k in arena.DESK_OBJECT_PRIOR_KEYS if k not in p.cal)}
+            if len(r['calibration']['removed'])!=len(arena.DESK_OBJECT_PRIOR_KEYS):
+                raise AssertionError('Unexpected object prior')
+        r['read']=getattr(self,'read',None)
+        if r['feedback']:
+            r['feedback'].pop('recent_events',None)
+        if report is not None:
+            r['report']=report
+        return r
+
+    def finish(self,verdict):
+        self.quiet()
+        verdict.pop('wall_s',None)
+        return dict(**verdict,version=self.version,first=self.first,phases=self.phases,
+                    looks=self.looks,digest=hashlib.sha256(canonical_json(self.commands).encode()).hexdigest())
+
+
+def insert(node,s):
+    part=ast.parse(s).body
+    for child in part:
+        for n in ast.walk(child):
+            if hasattr(n,'lineno'):
+                n.lineno=n.end_lineno=node.lineno
+    return part
+
+
+class Pauses(ast.NodeTransformer):
+    """Source-preserving suspension points. No replacement predicates or targets."""
+    def visit_Expr(self,node):
+        src=ast.unparse(node)
+        if src.startswith('self._physics_step('):
+            return (insert(node,f'_tap.before({node.lineno})')+[node]+
+                    insert(node,'if _tap.due:\n    yield _tap.snap("motion")'))
+        if src=='policy.reset(arena.calibration(), policy_config)':
+            return insert(node,'_tap.listen()')+[node]+insert(node,'yield _tap.observe("reset",arena,policy,obs)')
+        return node
+
+    def visit_Return(self,node):
+        if self.fn=='step':
+            return insert(node,f'_tap.return_line={node.lineno}')+[node]
+        return node
+
+    def visit_Assign(self,node):
+        src=ast.unparse(node)
+        if src=='act = policy.act(obs)':
+            return insert(node,'_tap.act=None\n_tap.listen()')+[node]+insert(node,'yield _tap.observe("policy",arena,policy,obs,act)')
+        if src=='obs = arena.step(act)':
+            node.value=ast.copy_location(ast.YieldFrom(node.value),node.value)
+            return insert(node,'_tap.listen()')+[node]+insert(node,'yield _tap.observe("ack",arena,policy,obs)')
+        if src=='v = arena.verdict()':
+            return insert(node,'_tap.listen()')+[node]+insert(node,'_tap.quiet()')
+        if src=='replayed_action = policy.act(obs)':
+            return insert(node,'_tap.listen()')+[node]+insert(node,'_tap.quiet()')
+        return node
+
+    def visit_AugAssign(self,node):
+        if ast.unparse(node)=='steps_replayed += 1':
+            return [node]+insert(node,
+                'yield _tap.observe("record",None,policy,obs,replayed_action,dict('
+                'expected=logged_canon,expectedHash=logged_sha,actualHash=replayed_sha,exact=exact_step,'
+                'changes=_tap.diff(replayed_canon,logged_canon),'
+                'tolerant=_actions_within_tol(replayed_canon,logged_canon,1e-6),'
+                'cids=row.get("harness_call_ids",[]),chain=rolling_cmd_hash,errors=list(errors)))')
+        return node
+
+
+def suspend(fn):
+    src,line=inspect.getsourcelines(fn)
+    code=ast.parse(textwrap.dedent(''.join(src)))
+    ast.increment_lineno(code,line-1)
+    hook=Pauses()
+    hook.fn=fn.__name__
+    code=ast.fix_missing_locations(hook.visit(code))
+    names={}
+    exec(compile(code,fn.__code__.co_filename,'exec'),fn.__globals__,names)
+    updated=names[fn.__name__]
+    assert inspect.isgeneratorfunction(updated),fn.__name__
+    return updated
+
+
+# The runtime loader selects an exact, versioned MJB before arena.reset.
+# Do not send the distribution or the hidden object poses to the policy.
+arena.lid_model_in_memory=mj.MjModel
+arena.ThreeStageArena.step=suspend(arena.ThreeStageArena.step)
+episode=suspend(arena.run_episode)
+recorded=suspend(vp.verify_trial_provenance)
+
+
+def evaluate(spec,version,trace=True,stride=60):
+    t=Tap(version,trace,int(stride))
+    arena._tap=vp._tap=t
+    try:
+        if spec is None:
+            assert version=='r12'
+            result=yield from recorded(LOG,policy_dir=Path(ROOT)/'releases/release_r12')
+            outcome=dict(kind='verified',report={**result.to_dict(), 'detail':t.trial_stats})
+        else:
+            ep=EpisodeSpec.from_dict(json.loads(spec))
+            policy=importlib.import_module(MODULE[version]).HeuristicPolicy()
+            try:
+                v,_=yield from episode(policy,ep,mode=ObservationMode.FULL_CV)
+                report=t.finish(v.to_dict())
+                outcome=t.snap('verdict',report) if trace else dict(kind='verdict',report=report)
+            except KeyError as exc:
+                t.quiet()
+                line=traceback.extract_tb(exc.__traceback__)[-1]
+                if version!='v1' or exc.args!=('T_world_plate',) or line.lineno!=77 or not line.filename.endswith('/primitives.py'):
+                    raise
+                report=t.finish(dict(seed=ep.seed,suite=ep.suite,mode='full_cv',passed=None,unsafe=None,
+                     steps=len(t.commands),sim_steps=t.env._auditor.summary.steps,error='KeyError',key=exc.args[0],
+                     source='primitives.py',line=line.lineno))
+                outcome=t.snap('error',report) if trace else dict(kind='error',report=report)
+        yield outcome
+    finally:
+        t.quiet()
+        arena._tap=vp._tap=None
+
+
+def single():
+    if getattr(arena,'_tap',None):
+        arena._tap.force=True
+
+
+def next_packet(iterator):
+    while True:
+        item=next(iterator)
+        if item is not None:
+            return packet(item)

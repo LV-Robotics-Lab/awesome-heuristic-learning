@@ -1,0 +1,33 @@
+{
+  "commit": "5ef2e551013834c5b08f0bb1a9411218558f9f1c",
+  "blobs_checked": 675,
+  "unmodified_sources": 61,
+  "default_trial_inputs": 13,
+  "local_folder_inputs": 254,
+  "programs": {
+    "r13": {
+      "path": "hl/policy",
+      "sha256": "2c1948e179d40b07085d10e321d8651d7c45084e6fa138301b25264cd96dd0dd",
+      "files": 7,
+      "scalar_keys": 34,
+      "vector_lengths": {}
+    },
+    "r12": {
+      "path": "releases/release_r12",
+      "sha256": "db705f7003c25dcf4f0c8fe6e4b2b8d6f153133d6c4c8995b5462b14762aee6f",
+      "files": 7,
+      "scalar_keys": 34,
+      "vector_lengths": {}
+    },
+    "v1": {
+      "path": "releases/release_sim_v1",
+      "sha256": "90d318effd4cd2dde04a9b4edc110bc384a528344092559021a5617931b568c2",
+      "files": 7,
+      "scalar_keys": 31,
+      "vector_lengths": {
+        "work_pose": 3,
+        "proof_pose": 3
+      }
+    }
+  }
+}

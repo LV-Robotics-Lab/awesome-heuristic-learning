@@ -1,0 +1,153 @@
+"""Bindings used by the frozen lid-only case. The actual dynamics run in MuJoCo 3.6.0."""
+import json
+from types import SimpleNamespace as NS
+import numpy as np
+import solver
+
+mjtObj = NS(mjOBJ_BODY='body', mjOBJ_GEOM='geom', mjOBJ_JOINT='jnt', mjOBJ_SITE='site')
+__version__ = '3.6.0'
+
+
+def mj_versionString():
+    return __version__
+
+
+def _views(dest, table, store):
+    for key,(offset,kind,n,c) in table.items():
+        shape = (n,c) if c != 1 else (n,)
+        setattr(dest,key,np.ndarray(shape,dtype=kind,buffer=store,offset=offset))
+
+
+class _Names:
+    def __init__(self, model, kind):
+        self.objects = []
+        self.ids = {}
+        table = model.names.tobytes()
+        for i,offset in enumerate(getattr(model, 'name_'+kind+'adr')):
+            name = table[offset:table.index(b'\0', offset)].decode() if offset >= 0 else ''
+            item = NS(id=i,name=name)
+            self.objects.append(item)
+            if name:
+                self.ids[name] = i
+            if kind=='jnt':
+                item.dofadr = model.jnt_dofadr[i:i+1]
+                item.qposadr = model.jnt_qposadr[i:i+1]
+            elif kind=='numeric':
+                pos = model.numeric_adr[i]
+                item.data = model.numeric_data[pos:pos+model.numeric_size[i]]
+            elif kind=='body':
+                item.pos = model.body_pos[i]
+            elif kind=='actuator':
+                for field in ('gainprm','biasprm','gear','ctrlrange','forcerange'):
+                    setattr(item,field,getattr(model,kind+'_'+field)[i])
+
+    def __call__(self, key):
+        return self.objects[self.ids[key] if isinstance(key,str) else key]
+
+
+class MjModel:
+    def __init__(self, *args, **kwargs):
+        self._abi = json.loads(solver.abi)
+        self._store = bytearray(self._abi['bytes'])
+        solver.copy(self._store)
+        self.__dict__.update(self._abi['sizes'])
+        _views(self, self._abi['m'], self._store)
+        self.opt = NS(timestep=self.dt)
+        self.vis = NS(global_=NS(offwidth=1280,offheight=720),headlight=NS(ambient=self.ambient))
+        for name in ('body','geom','jnt','site','cam','tendon','actuator','pair','numeric'):
+            setattr(self,name,_Names(self,name))
+        self.joint,self.camera = self.jnt,self.cam
+
+
+class _DataView:
+    def __init__(self,index,objects):
+        self.ids,self.objects = index.ids,objects
+
+    def __call__(self,key):
+        return self.objects[self.ids[key] if isinstance(key,str) else key]
+
+
+class _Contact:
+    __slots__ = ('geom1','geom2','dist','exclude','efc_address','pos','frame','_row')
+
+    def __init__(self,row):
+        self._row = row
+        self.pos,self.frame = row[5:8],row[8:]
+
+    def update(self):
+        r = self._row
+        self.geom1,self.geom2 = int(r[0]),int(r[1])
+        self.dist,self.exclude,self.efc_address = r[2],int(r[3]),int(r[4])
+
+    @property
+    def geom(self):
+        return np.array([self.geom1,self.geom2],dtype=int)
+
+
+class MjData:
+    def __init__(self,m):
+        self._store = m._store
+        _views(self, m._abi['d'], self._store)
+        self.time,self.ncon,self.nefc = 0.,0,0
+        self.body = _DataView(m.body,[NS(xpos=p,xmat=q) for p,q in zip(self.xpos,self.xmat)])
+        self.site = _DataView(m.site,[NS(xpos=p,xmat=q) for p,q in zip(self.site_xpos,self.site_xmat)])
+        self.joint = _DataView(m.joint,[NS(qpos=self.qpos[a:b]) for a,b in
+                            zip(m.jnt_qposadr,[*m.jnt_qposadr[1:],m.nq])])
+        self._all = [_Contact(row) for row in self.contacts]
+        self.contact = []
+        self.warning = NS(number=None)
+
+    def _advance(self, op):
+        solver.advance(op, self._store)
+        p = self.metrics
+        self.time = float(p[0])
+        n = self.ncon = int(p[1])
+        self.nefc = int(p[2])
+        self.warning.number = p[4:4+int(p[3])]
+        self.efc_force = p[16:16+self.nefc]
+        self.contact = self._all[:n]
+        for c in self.contact:
+            c.update()
+
+
+def mj_name2id(model,kind,name):
+    return getattr(model,kind).ids.get(name,-1)
+
+
+def mj_forward(model,data):
+    data._advance(0)
+
+
+def mj_fwdPosition(model,data):
+    data._advance(1)
+
+
+def mj_step(model,data):
+    data._advance(2)
+
+
+def mj_jac(model,data,jac,jacr,point,body):
+    if jacr is not None:
+        raise NotImplementedError('Position Jacobian only')
+    solver.jac(int(body),float(point[0]),float(point[1]),float(point[2]),jac)
+
+
+def mj_contactForce(model,data,index,result):
+    solver.force(int(index),result)
+
+
+class Renderer:
+    def __init__(self,model,height,width):
+        self.cam = model.camera
+        self.w,self.h = width,height
+
+    def update_scene(self,data,camera):
+        self.camera = self.cam(camera).id
+
+    def render(self):
+        out = np.empty((self.h,self.w,3),dtype=np.uint8)
+        solver.draw(self.camera,self.w,self.h,out)
+        return out
+
+    def close(self):
+        pass

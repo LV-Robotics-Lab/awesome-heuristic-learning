@@ -1,0 +1,33 @@
+{
+  "browser": "159.0.8154.113",
+  "mode": "full local log",
+  "checks": [
+    {
+      "operation": "restore",
+      "revision": "r12",
+      "cycle": "1",
+      "steps": "",
+      "verdict": "",
+      "key": "hl/scripts/verify_provenance.py#L547",
+      "angle": ""
+    },
+    {
+      "operation": "verified",
+      "revision": "r12",
+      "cycle": "65",
+      "steps": "",
+      "verdict": "pass",
+      "key": "hl/scripts/verify_provenance.py#L610",
+      "angle": ""
+    }
+  ],
+  "sizes": [
+    {
+      "name": "trial-phone",
+      "width": 354.890625,
+      "viewport": 390,
+      "overflow": [],
+      "overlap": []
+    }
+  ]
+}
