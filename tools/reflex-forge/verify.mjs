@@ -1,6 +1,7 @@
 // Compare all upstream trace fields at every frame and replay every inspected
 // frame from its observation. Public data are frozen, independent of this rerun.
 import {local} from '../dyno/local.mjs';
+import * as swing from './upstream.mjs?swing';
 import {episodes,upstream,codeOf} from './upstream.mjs';
 import {presets,seeds,variants} from '../../docs/lab/reflex-forge/flight.js';
 import {strict as assert} from 'node:assert';
@@ -10,7 +11,7 @@ import {createHash} from 'node:crypto';
 const out=resolve(process.argv[2]||'reflex-results');
 mkdirSync(out,{recursive:true});
 const fields=['step','x','y','vx','vy','angle','fuel','cargoX','cargoY','cargoVx','cargoVy','ropeAngle','ropeOmega','windX','fx','fy'];
-const columns=[...fields,...Array.from({length:8},(_,i)=>'ray'+i),'gapY1','gapY2',...Array.from({length:8},(_,i)=>'cargoRay'+i),'score'];
+const columns=[...fields,...Array.from({length:8},(_,i)=>'ray'+i),'gapY1','gapY2',...Array.from({length:8},(_,i)=>'cargoRay'+i),'score','swingScore','swingSum'];
 const configs=[
   ['development',seeds(0),'base',true],
   ['unseen',[1,2,3,4].flatMap(seeds),'base',true],
@@ -44,6 +45,16 @@ async function run(key,seed,layout,wind) {
       check(events.find(e=>e.id===382).data.cargoX===s.cargoX,'cargo');
       check(events.find(e=>e.id===396).data.atPad===Boolean(s.reason.endsWith('delivery')),'pad');
       check(events.find(e=>e.id===1075).data.score===s.score,'score');
+      check(events.at(-1).data.swingScore===s.swingScore,'paired score');
+      check(events.at(-2).id>2000 && events.at(-2).data.score===s.swingScore,'second engine');
+      check(events.find(e=>e.id===2385).data.swingSum===s.swingSum,'absolute swing');
+      if(!s.reason.endsWith('delivery')){
+        check(events.find(e=>e.id===2327).data.avgSwing===s.swingSum/s.step,'mean swing');
+        check(events.find(e=>e.id===2330).data.points===s.swingScore,'new partial score');
+      }else{
+        check(!events.some(e=>e.id===2327),'partial score after delivery');
+        check(events.at(-2).id===(s.passed?2424:2435),'touchdown score');
+      }
       if(key!=='gen0'){
         const visits=events.filter(e=>e.id===-18);
         check(visits.length===events.filter(e=>e.id===-17).length && visits.length>=1,'gate iteration');
@@ -52,7 +63,7 @@ async function run(key,seed,layout,wind) {
         check(events.filter(e=>e.id===-13).map(e=>e.data.caller).join(',')==='14,33,36,37','clip caller');
       }
       for(const e of events)counts[e.id]=(counts[e.id]||0)+1;
-      frames.push(...fields.map(f=>f==='fx'?s.lastFx:f==='fy'?s.lastFy:s[f]),...s.rays,...s.gateSnapshots.map(g=>g.gapY),...s.cargoRays,s.score);
+      frames.push(...fields.map(f=>f==='fx'?s.lastFx:f==='fy'?s.lastFy:s[f]),...s.rays,...s.gateSnapshots.map(g=>g.gapY),...s.cargoRays,s.score,s.swingScore,s.swingSum);
     }
     return {frames,counts,final};
   },{key,seed,layout,wind,fields});
@@ -62,16 +73,23 @@ try{
   for(const [group,input,layout,wind] of configs){
     for(const policy of variants){
       const ref=episodes(policy,{seeds:input,obstacles:presets[layout],wind});
-      runs.push({group,policy,n:input.length,passed:ref.passCount,avgScore:ref.avgScore,failures:ref.failureCounts});
+      const second=swing.episodes(policy,{seeds:input,obstacles:presets[layout],wind});
+      assert.equal(ref.passCount,second.passCount);
+      runs.push({group,policy,n:input.length,passed:ref.passCount,avgScore:ref.avgScore,avgSwingScore:second.avgScore,failures:ref.failureCounts});
       for(const e of ref.episodes){
         const s=upstream.createInitialState(e.seed,presets[layout],wind);
+        const twin=swing.upstream.createInitialState(e.seed,presets[layout],wind);
+        const b=second.episodes.find(x=>x.seed===e.seed);
+        assert.deepEqual([e.passed,e.steps,e.reason],[b.passed,b.steps,b.reason]);
+        assert.deepEqual(e.trace,b.trace,'source engines must produce the same flight');
         const {frames,counts,final}=await run(policy,e.seed,layout,wind);
         assert.equal(frames.length,e.steps*columns.length);
-        assert.deepEqual([final.reason,final.score,final.step],[e.reason,e.score,e.steps]);
+        assert.deepEqual([final.reason,final.score,final.swingScore,final.step],[e.reason,e.score,b.score,e.steps]);
         let cursor=0;
         for(const f of e.trace){
           upstream.stepSim(s,{fx:f.fx,fy:f.fy});
-          const expected=[...fields.map(c=>f[c]),...f.rays,...f.gateYs,...s.cargoRays,s.score];
+          swing.upstream.stepSim(twin,{fx:f.fx,fy:f.fy});
+          const expected=[...fields.map(c=>f[c]),...f.rays,...f.gateYs,...s.cargoRays,s.score,twin.score,twin.swingSum];
           for(let k=0;k<columns.length;k++){
             const d=Math.abs(expected[k]-frames[cursor++]),field=columns[k];
             if(!(d<=1e-9)) throw Error(group+' '+policy+' '+e.seed+' step '+s.step+' '+field+' Δ'+d);
@@ -82,10 +100,11 @@ try{
         for(const [id,count] of Object.entries(counts)){
           nEvents+=count; calls[id]=(calls[id]||0)+count;
         }
-        rows.push({group,policy,seed:e.seed,layout,wind,passed:e.passed,reason:e.reason,steps:e.steps,score:e.score,
+        rows.push({group,policy,seed:e.seed,layout,wind,passed:e.passed,reason:e.reason,steps:e.steps,score:e.score,swingScore:b.score,
+          meanAbsAngle:twin.swingSum/twin.step,peakAbsAngle:Math.max(...e.trace.map(v=>Math.abs(v.ropeAngle))),
           x:s.x,y:s.y,cargoX:s.cargoX,cargoY:s.cargoY,speed:Math.hypot(s.cargoVx,s.cargoVy),angle:s.ropeAngle,omega:s.ropeOmega,fuel:s.fuel});
       }
-      console.log(group,policy,ref.passCount+'/'+input.length,ref.avgScore,JSON.stringify(ref.failureCounts));
+      console.log(group,policy,ref.passCount+'/'+input.length,ref.avgScore,second.avgScore,JSON.stringify(ref.failureCounts));
     }
   }
   assert.deepEqual(errors,[]);
@@ -93,7 +112,7 @@ try{
 const keys=Object.keys(rows[0]);
 const csv=keys.join(',')+'\n'+rows.map(row=>keys.map(k=>row[k]).join(',')).join('\n')+'\n';
 const sha256=s=>createHash('sha256').update(s).digest('hex');
-const result={source:'bd16f80ac0af9e481e76219068283aaf3c201b87',node:process.version,chrome:version,
+const result={source:'bd16f80ac0af9e481e76219068283aaf3c201b87',swingSource:'40c2f50e6d64e2110b8b684bbdec81a24eead3fc',node:process.version,chrome:version,
   hashes:Object.fromEntries(variants.map(k=>[k,sha256(codeOf(k))])),
   resultsSHA256:sha256(csv),runs,nRuns:rows.length,nFrames,nEvents,nColumns:columns.length,maxima,calls};
 console.log('Episodes',rows.length,'frames',nFrames,'events',nEvents,'max Δ',Math.max(...Object.values(maxima)));

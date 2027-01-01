@@ -39,7 +39,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls,handTarget} from './wuji/controls.js?v=cardhand1';
-import {attachChecks} from './checks.js?v=queen1';
+import {attachChecks} from './checks.js?v=swing2';
 import {g1Family} from './g1flip/controls.js?v=contactchairs';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -568,7 +568,7 @@ function choose(id,scroll=false,restore=null){
     const walk=id==='go2'&&new URLSearchParams(location.search).get('walk');
     const airNav=id==='flight-lab'&&new URLSearchParams(location.search).has('airTask');
     const zou4=walk==='gerald',hits=walk==='hits';
-    import('./'+(cardHand?'card-inhand':chairs?'rocket':airNav?'flight-nav':luoject?'classic/luoject':gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='microduck-kaiwen'?'kwduck':id==='g1-dishes'?'dishes':id==='libero-67kb'?'libero67':id==='novak-jepa'?'novakfoam':id==='hl-lab-handwriting'?'inkpanda':id)+'/index.js?v='+(id==='patch-antenna'?'antenna2':id==='microduck-boogie'?'dance1':id==='microduck-repair'?'tilt2':id==='evolved-nir'?'liquid1':id==='novak-jepa'?'pa9':id==='battery53'?'rod1':classicGolf?'rgbg1':id==='classic'&&!gauges?'bound1':id==='hl879'?'anu2':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
+    import('./'+(cardHand?'card-inhand':chairs?'rocket':airNav?'flight-nav':luoject?'classic/luoject':gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='microduck-kaiwen'?'kwduck':id==='g1-dishes'?'dishes':id==='libero-67kb'?'libero67':id==='novak-jepa'?'novakfoam':id==='hl-lab-handwriting'?'inkpanda':id)+'/index.js?v='+(id==='patch-antenna'?'antenna2':id==='microduck-boogie'?'dance1':id==='microduck-repair'?'tilt2':id==='evolved-nir'?'liquid1':id==='novak-jepa'?'pa9':id==='battery53'?'rod1':classicGolf?'rgbg1':id==='classic'&&!gauges?'bound1':id==='hl879'?'anu2':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':id==='reflex-forge'?'swing2':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;

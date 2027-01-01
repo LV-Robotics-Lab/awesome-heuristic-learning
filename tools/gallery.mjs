@@ -14,7 +14,8 @@ const choices=[
   ['?airTask=tracking&navCue=missing#flight-lab','95.01%'],['?airTask=depth&navMap=rooms#flight-lab','15.52%'],
   ['#flight-lab','118/120'],['?flight=compact&course=stress&airSeed=43010#flight-lab','120/120'],
   ['?flight=perf&course=dev&airSeed=620005#flight-lab','620005'],['?course=slalom_loop&airSeed=910008#flight-lab','910008'],
-  ['#reflex-forge','29/32'],['?rfSeed=404&rfPolicy=gen0#reflex-forge','51,930'],
+  ['#reflex-forge','29/32'],['?rfSeed=404&rfPolicy=gen0#reflex-forge','101,532'],
+  ['?rfPolicy=lab-swing&rfSeed=505&rfLayout=ceiling&rfCompare=1#reflex-forge','32/32'],
   ['#q4flight','1,600'],['?q4Mode=zero#q4flight','64/64'],['?q4Mode=tight#q4flight','94'],
   ['#ocr','1,073'],
   ['?grip=fingers-05t&seed=845230#pen','1,370'],['?grip=fingers-05m&seed=845742#pen','584'],
@@ -135,6 +136,12 @@ try{
       if(zh)url.searchParams.set('lang','zh');
       await page.goto('about:blank');
       await page.goto(url.href,{waitUntil:'domcontentloaded'});
+      if(url.hash==='#reflex-forge'){
+        const lab=page.locator('.rf[data-rf-playing]');
+        await lab.waitFor();
+        assert.equal(await lab.getAttribute('data-rf-policy'),url.searchParams.get('rfPolicy')||'lab-final');
+        if(url.searchParams.has('rfCompare'))assert.equal(await lab.locator('.rf-ghost').getAttribute('aria-pressed'),'true');
+      }
       const button=page.locator('button.check-toggle');
       // Some demos attach their evidence after fetching the example index.
       await page.locator('button.check-toggle[aria-expanded]').waitFor({state:'attached'}).catch(error=>{

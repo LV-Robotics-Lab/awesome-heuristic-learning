@@ -1,13 +1,15 @@
 import {tracePanel} from '../trace-panel.js?v=survey4';
 import {tag} from '../program-view/view.js?v=survey4';
-import {programs} from './listings.js';
+import {programs} from './listings.js?v=swing2';
 
 export const revision='bd16f80ac0af9e481e76219068283aaf3c201b87';
 export const github='https://github.com/zxem/Reflex-Forge';
+const swingRevision='40c2f50e6d64e2110b8b684bbdec81a24eead3fc';
 const up=github+'/blob/'+revision+'/src/sim/';
 const own='https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/docs/lab/reflex-forge/';
 export const labels=t=>({
-  'lab-final':t('Lab · tuned','Lab · 调参后'),
+  'lab-final':t('Lab · search A','Lab · 搜索 A'),
+  'lab-swing':t('Lab · search B','Lab · 搜索 B'),
   'lab-start':t('Lab · initial','Lab · 初稿'),
   gen0:t('Gen 0 · zxem','第 0 代 · zxem')
 });
@@ -15,9 +17,10 @@ export const set=(el,s)=>{if(el.textContent!==s)el.textContent=s};
 const num=v=>Array.isArray(v)?v.map(num).join(' '):
   typeof v==='number'&&Number.isFinite(v)?String(+v.toFixed(5)):String(v);
 const fmt=data=>Object.entries(data).map(([k,v])=>k+' '+num(v)).join(' · ');
-const lineNo=id=>id>1000?id-1000:Math.abs(id);
-const fileOf=(id,key)=>id<0?key:id>1000?'worker':'engine';
+const lineNo=id=>id>2000?id-2000:id>1000?id-1000:Math.abs(id);
+const fileOf=(id,key)=>id<0?key:id>2000?'swing':id>1000?'worker':'engine';
 const owner=id=>{
+  if(id>2000)return 'B › stepSim'+(id>=2323&&id<=2330?' › computePartialScore':'');
   if(id===1073)return 'runEpisodes › buildObs';
   if(id===1074)return 'runEpisodes › policy';
   if(id<0)return 'runEpisodes › policy'+(id===-13?' › clip':'');
@@ -42,19 +45,20 @@ export async function editor({panel,tr:t,pretty,signal},visit,stop){
     if(!resp.ok)throw Error(path+' · HTTP '+resp.status);
     return resp.text();
   }
-  const [engine,worker]=await Promise.all([local('environments.ts'),local('sandboxWorker.ts.txt')]);
+  const [engine,worker,swing]=await Promise.all([local('environments.ts'),local('sandboxWorker.ts.txt'),local('swing.ts')]);
   if(signal.aborted)return;
-  const strings={...programs,engine,worker};
+  const strings={...programs,engine,worker,swing};
   const files=Object.fromEntries(Object.entries(strings).map(([k,v])=>[k,v.trimEnd().split('\n')]));
-  const titles={...names,engine:'environments.ts',worker:'sandboxWorker.ts'};
+  const titles={...names,engine:'A · environments.ts',swing:'B · environments.ts',worker:'sandboxWorker.ts'};
   const urls={'lab-final':own+'lab-final.js','lab-start':own+'lab-start.js',
-    gen0:up+'environments.ts',engine:up+'environments.ts',worker:up+'sandboxWorker.ts'};
+    'lab-swing':own+'lab-swing.js',gen0:up+'environments.ts',engine:up+'environments.ts',worker:up+'sandboxWorker.ts',
+    swing:github+'/blob/'+swingRevision+'/src/sim/environments.ts'};
   for(const [id,name] of Object.entries(titles))chooser.add(new Option(name,id));
 
   let mode='trace',key,packet,current,signature='',rows=[];
   const calls=tracePanel(scroll,t,(_,pos)=>visit(pos),{signal,python:true,activeCall:true,
-    note:t('One flight step in execution order. Rows are probes in the source, including both pendulum updates, each range reading and each contact test. Select a visit to see its state. At speed the panel follows the active decision.',
-      '按执行顺序显示一拍的源码记录，包括两次吊绳积分、每条测距射线和每次接触判断。点选记录可回看当时的状态。连续播放时跟随当前决策。')});
+    note:t('One flight step in execution order. Rows are probes in the source, including both pendulum updates, each range reading and each contact test. The second engine runs the same thrust and shows its scoring lines. Select a visit to see its state. At speed the panel follows the active decision.',
+      '按执行顺序显示一拍的源码记录，包括两次吊绳积分、每条测距射线和每次接触判断。第二套引擎使用相同推力，只展开计分代码。点选记录可回看当时的状态。连续播放时跟随当前决策。')});
   $('.exec-button').addEventListener('click',stop,{signal,capture:true});
   const drawRaw=(file,line)=>{
     chooser.value=file;source.replaceChildren();
@@ -90,6 +94,10 @@ export async function editor({panel,tr:t,pretty,signal},visit,stop){
         id===93?t('The index selects one of eight directions separated by 45°. Multiply range by maxDist for distance in pixels.','索引 i 对应 8 个相隔 45° 的方向之一。range 乘以 maxDist 得到像素距离。'):
         id===103?t('Find the nearest point on the rectangle. Contact occurs if its squared distance is no greater than r². r is 13 for the drone, 10 for cargo and 3 for the midpoint.','取矩形上距离圆心最近的点，距离平方不超过 r² 时算接触。机身半径 13、货箱 10、绳中点 3。'):
         id>=374&&id<=385?t('Each pendulum step contains two half steps. theta and omega are angle and angular velocity. The new box position follows from the drone and rope geometry.','每拍用两个半步积分。theta 和 omega 分别表示绳角和角速度。由机身位置和绳的几何关系得到货箱的新位置。'):
+        id===2385?t('Engine B adds the absolute rope angle once per step, after both half steps. Dividing this sum by the step count gives mean swing in radians.','引擎 B 每拍积分两个半步，再累计一次绳角绝对值。总和除以步数是平均摆角，单位为弧度。'):
+        id===2435?t('Hard delivery ends this run. Engine B awards four more points for exactly the same impact. Both engines still count it as a failure.','硬着陆立即结束。相同的落地状态在 B 版多得 4 分，两版都判失败。'):
+        id===2424?t('A soft landing earns the same score in both engines. Time and the final rope angle affect these points.','平稳送达时两套引擎同分。分数取决于用时和落地绳角。'):
+        id>2000?t('B uses the mean absolute rope angle in radians. Above 0.22 it rounds the excess times 36 to a penalty of up to 24 points. At most 0.28 and past x = 250, it adds 8. The bonus and penalty can both apply.','B 用平均绝对绳角计分。超过 0.22 弧度的部分乘 36 再四舍五入，最多扣 24 分。最远位置超过 x = 250 且均值不大于 0.28 时加 8 分。两项可能同时生效。'):
         id>1000?t('runEpisodes builds the current observation, passes it to the selected policy and applies one physics step. The first observation has step 0.','runEpisodes 读取当前观测，调用所选策略，再推进一拍物理仿真。第一拍的输入 step 为 0。'):'';
 
       const box=add(owner(id)+' · L'+lineNo(id),fmt(data));
@@ -97,6 +105,9 @@ export async function editor({panel,tr:t,pretty,signal},visit,stop){
       if(explainLine)tag(box,'p','',explainLine);
       tag(box,'button','rf-link',t('See this line','定位到源码')).onclick=()=>show('raw');
     }
+    add(t('Two scores for one flight','同一次飞行，两套评分'),t(
+      'The score button shows the original points on the left and the revised points on the right. Tap it to inspect the calculation. A and B see identical thrust. In B the partial score uses the mean absolute rope angle, progress and new gate thresholds. Hard deliveries gain four points. The pass test stays fixed.',
+      '得分按钮左侧是原版，右侧是修订版。点击可看计分过程。A 和 B 读取相同推力。B 的过程分纳入平均绝对绳角，调整了进度权重和过闸阈值。硬着陆加 4 分。送达条件保持不变。'));
     add(t('What does the controller see?','策略能看到什么？'),t(
       'Each step starts with rounded position, velocity, rope angle and swing rate, the current wind, wall rectangles, moving gaps and landing pad. The program receives numbers in pixels and steps. Neither policy needs the 16 range rays. Turn on Rays to inspect them.',
       '每拍输入取整到指定精度的位置、速度、绳角、摆动角速度，以及风、墙的矩形范围、闸门开口和投放区。坐标单位是像素，时间单位是步。两个策略都没用到另外提供的 16 条测距射线，可以打开“射线”查看。'));
@@ -113,11 +124,14 @@ export async function editor({panel,tr:t,pretty,signal},visit,stop){
       'The box center must enter the green zone. At first entry its speed must be at most 2.6 px/step, the absolute rope angle at most 0.34 rad and the absolute swing rate at most 0.08 rad/step. The simulator ends immediately even on a hard delivery.',
       '货箱中心首次进入绿色区域时，速度最多 2.6 像素/步，绳角绝对值最多 0.34 弧度，角速度绝对值最多 0.08 弧度/步。首次触达就结算，硬着陆也会结束。'));
     add(t('Whose program is running?','运行的是谁的程序？'),t(
-      'zxem published the simulator, Gen 0 and a parameter search. The reported Gen 4 result was 4/8. Its code was unavailable. We wrote a separate Lab controller. Five hard deliveries in the initial eight led us to run the original search. It reduced maxVx from 2.5 to 1.375 and kp from 0.19 to 0.105, and raised anticipate from 0.7 to 2.8.',
-      'zxem 发布了仿真器、第 0 代和参数搜索器。第 4 代的报告结果是 4/8，未找到该版源码。Lab 策略由我们独立编写。初稿 8 局中有 5 次硬着陆。运行原版搜索器后 maxVx 从 2.5 降到 1.375，kp 从 0.19 降到 0.105，anticipate 从 0.7 提到 2.8。'));
+      'zxem published the simulator, Gen 0 and both parameter searches. The project reports separate cloud runs of 4/8 at Gen 4 and 1/8 at Gen 8. Neither controller was available. We wrote the Lab draft. After five hard deliveries in eight starts, search A reduced maxVx from 2.5 to 1.375 and kp from 0.19 to 0.105, and raised anticipate from 0.7 to 2.8.',
+      'zxem 发布了仿真器、第 0 代和两版搜索器。两次云端实验分别报告第 4 代 4/8 和第 8 代 1/8，都未提供对应源码。Lab 初稿由我们独立编写，8 局中有 5 次硬着陆。搜索 A 将 maxVx 从 2.5 降到 1.375，kp 从 0.19 降到 0.105，anticipate 从 0.7 提到 2.8。'));
+    add(t('Where search B loses time','搜索 B 为什么会超时'),t(
+      'We ran both published local optimizers on the same Lab draft. Revision B also changes the search steps, bounds and time budget. Its chosen speed target was 0.75 px/step, down from A’s 1.375. Try seed 505. B delivers at step 836 of 840. Add the overhead wall and B runs out of time. Overlay shows the other tuned flight.',
+      '两版公开搜索器从相同的 Lab 初稿出发。B 也修改了搜索步长、参数范围和时间预算。B 选出的目标速度是每步 0.75 像素，A 为 1.375。试试种子 505，B 到第 836 步才送达，上限 840 步。加悬挂墙后 B 超时。打开叠加可查看另一版调参轨迹。'));
     add(t('Try a failure','试着复现一次失败'),t(
-      'Seed 1404 catches the box on the first wall. Seed 2707 reaches the pad too hard. Switch wind off to change the start. This also shifts the random draw for both gate phases. Draw a wall to change just the layout.',
-      '种子 1404 的货箱会被第一道墙挂住，2707 会硬着陆。关闭风也会改变原程序中两道闸门的随机初相。只想改变障碍时，可以画一面墙。'));
+      'With search A, seed 1404 catches the box on the first wall. Seed 2707 reaches the pad too hard. Switch wind off to change the start. This also shifts the random draw for both gate phases. Draw a wall to change just the layout.',
+      '搜索 A 的策略在种子 1404 下，货箱会被第一道墙挂住，2707 会硬着陆。关闭风也会改变原程序中两道闸门的随机初相。只想改变障碍时，可以画一面墙。'));
     scroll.scrollTop=0;
   }
 
@@ -146,12 +160,12 @@ export async function editor({panel,tr:t,pretty,signal},visit,stop){
       set(r.lastElementChild.querySelector('output'),values[i]||'');
     });
     if(!calls.expanded)follow(rows[pin],scroll);
-    set(where,current?t('Line ','行 ')+lineNo(current.id):t('Start','起点'));
+    set(where,current?(current.id>2000?'B · ':'')+t('Line ','行 ')+lineNo(current.id):t('Start','起点'));
     set(value,current?fmt(current.data):'');value.title=value.textContent;
   }
   function list(ids){
     listing.replaceChildren();rows=[];
-    const sectionNames={worker:'runEpisodes',engine:'stepSim',[key]:names[key]+' · policy'};
+    const sectionNames={worker:'runEpisodes',engine:'A · stepSim',swing:'B · stepSim',[key]:names[key]+' · policy'};
     let prev;
     for(const id of ids){
       const currentFile=fileOf(id,key),line=lineNo(id);
@@ -163,7 +177,7 @@ export async function editor({panel,tr:t,pretty,signal},visit,stop){
       row.dataset.source=id;
       const stopLine=currentFile==='engine'?({396:400,402:406,438:443,451:456,374:374})[line]:
         (id===-2&&key!=='gen0'?12:0);
-      const first=currentFile==='engine'&&line===374?371:line;
+      const first=id===2424?416:id===2435?431:currentFile==='engine'&&line===374?371:line;
       const statement=files[currentFile].slice(first-1,stopLine||line).map(s=>s.trim()).join(' ');
       tag(b,'b','',String(line));
       const mid=tag(b,'span','rf-src');

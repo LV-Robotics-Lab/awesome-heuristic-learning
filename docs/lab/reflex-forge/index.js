@@ -1,9 +1,9 @@
 import {mountFrame,tag} from '../program-view/view.js?v=survey4';
-import {createFlight,presets,seeds,variants} from './flight.js';
-import {programs} from './listings.js';
-import {editor,set,labels,github,revision} from './editor.js';
+import {createFlight,presets,seeds,variants} from './flight.js?v=swing2';
+import {programs} from './listings.js?v=swing2';
+import {editor,set,labels,github,revision} from './editor.js?v=swing2';
 import {painter} from './scene.js';
-import {MAX_STEPS} from './runtime.js';
+import {MAX_STEPS} from './runtime.js?v=swing2';
 
 const batches=[0,1,2,3,4];
 const allSeeds=batches.flatMap(seeds);
@@ -16,8 +16,9 @@ function layout(t,pool){
   }).join('');
   const action=(key,text,title)=>'<button class="rf-'+key+'" aria-pressed="false" title="'+title+'">'+text+'</button>';
   const options=opts({base:t('Original','原场景'),floor:t('Floor wall','落地墙'),ceiling:t('Overhead','悬挂墙')});
+  const judge='<button class="rf-judge" title="'+t('Inspect the revised score for this step','查看本步修订版得分计算')+'">'+t('Scores A → B','得分 A → B')+'</button>';
   return {
-    id:'rf',style:new URL('./style.css',import.meta.url),link:github+'/tree/'+revision,
+    id:'rf',style:new URL('./style.css?v=swing2',import.meta.url),link:github+'/tree/'+revision,
     top:selector+
       '<select class="rf-policy" aria-label="'+t('Policy','策略')+'">'+opts(labels(t))+'</select>'+
       '<select class="rf-seed" aria-label="'+t('Initial seed','初始种子')+'">'+seedMenu+'</select>'+
@@ -32,11 +33,11 @@ function layout(t,pool){
       '</div><div class="rf-view"><canvas width="800" height="500" aria-label="'+
       t('Drone carrying a box through two moving gates','无人机吊运货箱穿过两道移动闸门')+'"></canvas>'+
       '<output class="rf-hud"></output><output class="rf-wind-read"></output></div>'+
-      '<div class="rf-readouts">'+[t('Box speed','箱速'),t('Swing','绳角'),t('Swing rate','角速度'),t('Score','得分')].map(name=>
+      '<div class="rf-readouts">'+[t('Box speed','箱速'),t('Swing','绳角'),t('Swing rate','角速度'),judge].map(name=>
       '<div><span>'+name+'</span><b></b><small></small></div>').join('')+'</div>'+
       '<section class="rf-batch" hidden><div><b>'+t('Same eight starts','同一组八个开局')+
       '</b><button class="rf-close">'+t('Close','关闭')+' ×</button></div><p class="rf-batch-note"></p>'+
-      '<div class="rf-matrix"></div><p class="rf-batch-limit"></p></section>',
+      '<div class="rf-matrix"></div><button class="rf-timeout">'+t('Try the overhead wall · 505','试试悬挂墙 · 505')+' ↗</button><p class="rf-batch-limit"></p></section>',
   };
 }
 const pressed=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
@@ -62,6 +63,7 @@ function outcome(s,t){
     fuel_empty:t('Fuel exhausted','燃料耗尽'),timeout:t('Time limit','超时')
   }[s.reason]||s.reason;
 }
+const alternate=key=>key==='lab-final'?'lab-swing':'lab-final';
 function attention(record){
   const {events,after:s}=record;
   const index=id=>events.findLastIndex(e=>e.id===id);
@@ -107,8 +109,8 @@ export async function mount(args){
   attr($('.reset'),t('Reset flight','重置飞行'));
   attr(expand,t('Expand','展开'));attr(end,t('Run to end','运行到结束'));
   seek.max=String(MAX_STEPS);
-  const label=t('Lab is our controller in zxem’s simulator. Try Compare for the same starts. Draw a wall to change the route.',
-    'Lab 是我们在 zxem 仿真器中编写的策略。可对比同一开局，也可以画墙改变航线。');
+  const label=t('Two versions of zxem’s optimizer tuned our Lab controller. Compare the same starts or draw a wall.',
+    '用 zxem 两版搜索器优化我们的 Lab 策略。可对比同一批开局，或画一道墙。');
   set($('.blurb'),label);
   onFrame();
 
@@ -149,7 +151,7 @@ export async function mount(args){
     pressed(windBtn,wind);pressed(raysBtn,rays);pressed(ghostBtn,ghost);
     pressed($('.rf-draw'),tool==='draw');pressed($('.rf-erase'),tool==='erase');
     canvas.dataset.mode=tool;
-    const pick=menu.value==='lab-final'?'lab-start':'lab-final';
+    const pick=alternate(menu.value);
     ghostBtn.title=t('Dashed trail · ','虚线轨迹 · ')+names[pick];
     set($('.program-size'),new TextEncoder().encode(programs[menu.value]).length.toLocaleString('en-US')+' B');
     bench.dataset.rfSeed=seed.value;
@@ -168,11 +170,18 @@ export async function mount(args){
     draw({...framePayload,rays,draft});
     const s=framePayload.state;
     const cargoSpeed=Math.hypot(s.cargoVx,s.cargoVy);
-    const values=[cargoSpeed,s.ropeAngle,s.ropeOmega,s.score],limits=[2.6,.34,.08,100];
-    const units=[t('px/step','像素/步'),'rad',t('rad/step','弧度/步'),t('points','分')];
+    const values=[cargoSpeed,s.ropeAngle,s.ropeOmega],limits=[2.6,.34,.08];
+    const units=[t('px/step','像素/步'),'rad',t('rad/step','弧度/步')];
     panel.querySelectorAll('.rf-readouts>div').forEach((el,i)=>{
+      if(i===3){
+        const avg=s.step>0?number(s.swingSum/s.step,3):'—';
+        set(el.children[1],s.score+' → '+s.swingScore);
+        set(el.children[2],t('Mean |θ| ','平均 |θ| ')+avg);
+        el.querySelector('button').disabled=!n;
+        return;
+      }
       set(el.children[1],number(values[i],[2,3,4,0][i]));
-      set(el.children[2],(i===3?'/ ':'≤ ')+limits[i]+' '+units[i]);
+      set(el.children[2],'≤ '+limits[i]+' '+units[i]);
       el.dataset.over=String(Math.abs(values[i])>limits[i]);
     });
     const stateText=tool==='draw'?t('Drag to add a wall','拖动画墙'):tool==='erase'?t('Tap a wall to erase','点墙擦除'):
@@ -225,7 +234,7 @@ export async function mount(args){
     cancelAnimationFrame(timer);playing=false;hideSheet();code.live();customMenu();
     draft=origin=null;tool='';
     flight=createFlight(menu.value,+seed.value,walls,wind);
-    other=createFlight(menu.value==='lab-final'?'lab-start':'lab-final',+seed.value,walls,wind);
+    other=createFlight(alternate(menu.value),+seed.value,walls,wind);
     show(at,op);
     if(autoplay&&!reduce)play();
   }
@@ -240,25 +249,27 @@ export async function mount(args){
     stop();tool='';draft=origin=null;refresh();
     sheet.hidden=false;compare.setAttribute('aria-expanded','true');
     const batch=Math.floor(+seed.value/1000),group=seeds(batch);
-    set($('.rf-batch-note'),t('Select a score to fly that run. A check means a soft delivery.','点击得分回看本局。对勾代表平稳送达。'));
+    set($('.rf-batch-note'),t('Points A → B for one flight. A single number means equal scores. Select a cell to fly.','同一局的 A → B 得分。两版同分时只列一个数字。点击可运行。'));
     const mat=$('.rf-matrix');mat.replaceChildren();
-    const order=['gen0','lab-start','lab-final'];
-    tag(mat,'span','',t('Seed','种子'));for(const k of order)tag(mat,'span','',names[k]);
-    const wins=[0,0,0];
+    const order=['gen0','lab-start','lab-final','lab-swing'];
+    tag(mat,'span','',t('Seed','种子'));
+    for(const k of [t('Gen 0','第 0 代'),t('Lab draft','Lab 初稿'),t('Lab A','Lab A'),t('Lab B','Lab B')])tag(mat,'span','',k);
+    const wins=order.map(()=>0);
     for(const startSeed of group){
       tag(mat,'b','',String(startSeed));
       order.forEach((key,i)=>{
         const result=createFlight(key,startSeed,walls,wind).to(MAX_STEPS);
         wins[i]+=Number(result.passed);
-        const b=tag(mat,'button','',(result.passed?'✓ ':'× ')+result.score);
+        const pair=result.score===result.swingScore?String(result.score):result.score+'→'+result.swingScore;
+        const b=tag(mat,'button','',(result.passed?'✓ ':'× ')+pair);
         b.dataset.pass=String(result.passed);b.dataset.seed=startSeed;b.dataset.policy=key;
-        attr(b,startSeed+' · '+names[key]+' · '+outcome(result,t)+' · '+result.score);
+        attr(b,startSeed+' · '+names[key]+' · '+outcome(result,t)+' · '+pair+' · '+result.step+t(' steps',' 步'));
         b.onclick=()=>{seed.value=startSeed;menu.value=key;start(true,reduce?result.step:0)};
       });
     }
     tag(mat,'b','',t('Pass','送达'));for(const nPass of wins)tag(mat,'strong','',nPass+'/8');
-    set($('.rf-batch-limit'),t('Lab is independent. The author’s Gen 4 program was unavailable. Turning wind off also changes gate phases.',
-      'Lab 是独立程序。未取得作者第 4 代源码。关闭风也会改变闸门相位。'));
+    set($('.rf-batch-limit'),t('Lab A and B share one draft and use different searches. Turning wind off also changes gate phases.',
+      'Lab A 与 B 从同一初稿出发，分别用两版搜索器调参。关闭风也会改变闸门相位。'));
   }
 
   try{
@@ -277,6 +288,13 @@ export async function mount(args){
   windBtn.onclick=()=>{wind=!wind;start()};
   raysBtn.onclick=()=>{rays=!rays;refresh();drawFrame();sync()};
   ghostBtn.onclick=()=>{ghost=!ghost;refresh();drawFrame();sync()};
+  $('.rf-judge').onclick=()=>{
+    if(record)visit(record.events.length-2);
+  };
+  $('.rf-timeout').onclick=()=>{
+    custom=null;walls=presets.ceiling;layoutPick.value='ceiling';wind=true;ghost=true;
+    seed.value='505';menu.value='lab-swing';start(true,reduce?MAX_STEPS:0);
+  };
   compare.onclick=compareStarts;$('.rf-close').onclick=()=>{hideSheet();compare.focus({preventScroll:true})};
   toggle.onclick=()=>playing?stop():play();
   $('.reset').onclick=()=>start(false);
@@ -336,7 +354,7 @@ export async function mount(args){
     else if(tool){tool='';draft=origin=null;refresh();drawFrame()}
     else if(bench.classList.contains('expanded'))expand.click();
   },{signal});
-  const shortNames={'lab-final':t('Lab ES','Lab 调参'),'lab-start':t('Lab v1','Lab 初稿'),gen0:t('Gen 0','第 0 代')};
+  const shortNames={'lab-final':'Lab A','lab-swing':'Lab B','lab-start':t('Draft','Lab 初稿'),gen0:t('Gen 0','第 0 代')};
   const ro=new ResizeObserver(()=>{
     const narrow=$('.stage').clientWidth<400;
     const cargo=$('.pool-scene [value="reflex-forge"]');

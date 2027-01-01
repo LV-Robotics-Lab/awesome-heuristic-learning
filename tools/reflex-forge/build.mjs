@@ -9,12 +9,42 @@ const emit=(name,s)=>writeFileSync(new URL(name,lab),header+s.trimEnd()+'\n');
 const worker=readFileSync(new URL('upstream/sandboxWorker.ts',import.meta.url),'utf8');
 writeFileSync(new URL('sandboxWorker.ts.txt',lab),worker);
 const control=worker.split('\n').slice(72,75);
-const programs=['gen0','lab-start','lab-final'];
+const programs=['gen0','lab-start','lab-final','lab-swing'];
 const src=Object.fromEntries(programs.map(k=>[k,codeOf(k)]));
-assert.equal(src['lab-start'].replace(/const P = \{[^}]+\}/,'P'),src['lab-final'].replace(/const P = \{[^}]+\}/,'P'));
+for (const key of ['lab-swing','lab-final']) assert.equal(src['lab-start'].replace(/const P = \{[^}]+\}/,'P'),src[key].replace(/const P = \{[^}]+\}/,'P'));
 emit('listings.js','export const programs='+JSON.stringify(src,null,2)+';\nexport const loop='+JSON.stringify(control)+';');
 
+// The second engine runs the identical action from a copy of the incoming state.
+// Only score probes are needed here. Keep the upstream line numbers for both versions.
+const swingText=readFileSync(new URL('upstream/swing/environments.ts',import.meta.url),'utf8');
+writeFileSync(new URL('swing.ts',lab),swingText);
+const alt=stripTypeScriptTypes(swingText,{mode:'strip'}).split('\n').map(s=>s.trimEnd());
+const altProbe=(line,params)=>{
+  assert(alt[line-1].includes(';'),line);
+  alt[line-1]+=' show('+(2000+line)+',{'+params+'});';
+};
+for (const [line,args] of Object.entries({
+  385:'theta,swingSum:state.swingSum',
+  323:'progress',324:'distCargo',325:'prox',326:'gateBonus',327:'avgSwing',
+  328:'whipPenalty',329:'calmBonus',
+  424:'score:state.score,cargoSpeed',435:'score:state.score,cargoSpeed',
+  453:'score:state.score',466:'score:state.score',478:'score:state.score',
+  489:'score:state.score',505:'score:state.score',519:'score:state.score',
+  530:'score:state.score',534:'score:state.score'
+}))altProbe(+line,args);
+assert(alt[329].includes('return clamp('));
+alt[329]=alt[329].replace('return clamp(','const points = clamp(')+' show(2330,{points}); return points;';
+emit('swing.js',alt.join('\n')+`
+let probe;
+function show(id,data){if(probe)probe(id,data)}
+export function second(state, action, listener){
+  probe=listener;
+  try{stepSim(state,action)}finally{probe=null}
+}
+`);
+
 const lead=`
+import {second} from './swing.js';
 // Positive ids point into environments.ts. Negative ids index the active policy.
 // Leave values untouched, including false, zero, arrays and negative angles.
 let sink;
@@ -90,9 +120,25 @@ for(const n of [468,477,478,492,504,505]){
   rewrite(n,', o)',', o))');
 }
 rewrite(520,'if (state.step >= MAX_STEPS)','if (test(520,"timeout",state.step >= MAX_STEPS))');
-const body=control.map((s,i)=>s+[' mark(1073,{x:obs.x,y:obs.y,vx:obs.vx,vy:obs.vy});',' mark(1074,action);',' mark(1075,{step:state.step,score:state.score,reason:state.reason});'][i]).join('\n');
+const shadow=`
+      // Each engine starts on the same state. The policy has no access to either score.
+      const twin={...state,score:state.swingScore};
+      stepSim(state, action);
+      second(twin,action,listener?(id,data)=>{
+        if(id===2385)state.swingSum=data.swingSum;
+        if(Object.hasOwn(data,'score'))state.swingScore=data.score;
+        mark(id,data);
+      }:null);
+      state.swingSum=twin.swingSum;
+      state.swingScore=twin.score;
+      if(twin.reason!==state.reason||twin.step!==state.step||twin.ropeAngle!==state.ropeAngle){
+        throw Error('ReflexForge engine mismatch');
+      }\n      `;
+assert.equal(control[2].trim(),'stepSim(state, action);');
+control[2]=shadow;
+const body=control.map((s,i)=>s+[' mark(1073,{x:obs.x,y:obs.y,vx:obs.vx,vy:obs.vy});',' mark(1074,action);',' mark(1075,{step:state.step,score:state.score,swingScore:state.swingScore,reason:state.reason});'][i]).join('\n');
 emit('runtime.js',lead+core.join('\n')+'\n'+programs.map((p,i)=>policy(p,'policy'+i)).join('\n')+`
-const policies={'gen0':policy0,'lab-start':policy1,'lab-final':policy2};
+const policies={'gen0':policy0,'lab-start':policy1,'lab-final':policy2,'lab-swing':policy3};
 export function tick(state, key, mem, listener) {
   if (state.done) throw Error('Episode complete');
   const policyFn=policies[key];

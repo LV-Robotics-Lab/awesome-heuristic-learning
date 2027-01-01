@@ -13509,8 +13509,8 @@
       "仿真器检查货箱的速度、吊绳角度和摆动角速度。智能体读取失败飞行的碰撞信息与轨迹，改写候选程序。随后本地搜索在八个种子上调整控制参数。"
     ],
     "note": [
-      "The initial controller delivers 0/8 here. The author reports 4/8 for generation four, whose program is missing from the release. In the same simulator, our controller improves from 3/8 to 8/8 after tuning three constants. It delivers 29/32 on fresh starts with the constants fixed.",
-      "作者的初版程序送达 0/8，报告第四代为 4/8，公开版本缺少第四代程序。在原仿真器里，我们另写的控制器只改三个参数，从 3/8 提升到 8/8。冻结参数后在新开局中送达 29/32。"
+      "The two published searches each took our controller from 3/8 to 8/8 on the same eight starts. With the code frozen, A delivered 29/32 and B delivered 32/32 on fresh starts. Adding an overhead wall reversed their order at 8/8 and 5/8. The author’s separate cloud runs reached 4/8 and 1/8. Neither final program was released.",
+      "用同一个初稿和八个开局，两版搜索都把我们的送达次数从 3 次提高到 8 次。冻结程序后，A 和 B 在新开局分别送达 29/32、32/32。加一道悬挂墙，顺序就反过来了，A 送达 8/8，B 送达 5/8。作者另做过两次云端实验，分别送达 4/8 和 1/8，均未提供终版程序。"
     ],
     "links": {
       "Project": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/README.md#L1-L19",
@@ -13521,7 +13521,9 @@
       "Results": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/PROJECT.md#L131-L138",
       "License": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/LICENSE",
       "Demo": "https://reflexforge.cloud.run/",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/reflex-forge"
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/reflex-forge",
+      "Revised search": "https://github.com/zxem/Reflex-Forge/blob/40c2f50e6d64e2110b8b684bbdec81a24eead3fc/src/sim/sandboxWorker.ts#L177-L313",
+      "Revised results": "https://github.com/zxem/Reflex-Forge/blob/40c2f50e6d64e2110b8b684bbdec81a24eead3fc/PROJECT.md#L135-L138"
     },
     "scope": {
       "kind": "named",

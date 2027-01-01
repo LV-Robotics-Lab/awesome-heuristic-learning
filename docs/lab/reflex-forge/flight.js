@@ -1,4 +1,4 @@
-import {DEFAULT_SEEDS,DEFAULT_OBSTACLES,createInitialState,tick} from './runtime.js';
+import {DEFAULT_SEEDS,DEFAULT_OBSTACLES,createInitialState,tick} from './runtime.js?v=swing2';
 
 export const presets={
   base: DEFAULT_OBSTACLES,
@@ -6,13 +6,13 @@ export const presets={
   ceiling: [...DEFAULT_OBSTACLES,{id:'ceiling',x:464,y:0,w:35,h:165,userAdded:true}]
 };
 export const seeds=batch=>DEFAULT_SEEDS.map(s=>s+batch*1000);
-export const variants=['lab-final','lab-start','gen0'];
+export const variants=['lab-final','lab-swing','lab-start','gen0'];
 
 export function createFlight(key,seed,obstacles=presets.base,wind=true) {
   if(!variants.includes(key))throw Error('Unknown policy');
   // The framework replaces gate/range arrays on each tick. Policies are stateless
-  // and none of the three mutate observations. One shallow copy keeps a checkpoint.
-  const states=[createInitialState(seed,obstacles,wind)];
+  // and none of the four mutate observations. One shallow copy keeps a checkpoint.
+  const states=[{...createInitialState(seed,obstacles,wind),swingSum:0,swingScore:0}];
   const mem={};
   let last;
   function advance(){
@@ -42,7 +42,7 @@ export function createFlight(key,seed,obstacles=presets.base,wind=true) {
 export function summarize(states) {
   const s=states.at(-1);
   return {
-    step:s.step,reason:s.reason,score:s.score,passed:s.passed,
+    step:s.step,reason:s.reason,score:s.score,swingScore:s.swingScore,swingSum:s.swingSum,passed:s.passed,
     speed:Math.hypot(s.cargoVx,s.cargoVy),swing:s.ropeAngle,omega:s.ropeOmega,
     x:s.x,y:s.y,cargoX:s.cargoX,cargoY:s.cargoY,fuel:s.fuel,
   };

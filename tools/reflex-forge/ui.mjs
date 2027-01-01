@@ -19,7 +19,7 @@ const check=async()=>{
   const issues=await page.evaluate(()=>{
     const items=[];
     if(document.documentElement.scrollWidth>innerWidth+1)items.push('page');
-    for(const el of document.querySelectorAll('.rf, .rf .stage-head, .rf .editor-head, .rf .rf-readouts, .rf .rf-options, .rf .tools, .rf .measure,.rf .watch,.rf .rf-batch'))
+    for(const el of document.querySelectorAll('.rf, .rf .stage-head, .rf .editor-head, .rf .rf-readouts, .rf .rf-options, .rf .tools, .rf .measure,.rf .watch,.rf .rf-batch,.rf .rf-readouts>div,.rf .rf-matrix button'))
       if(el.offsetWidth>0&&el.scrollWidth>el.clientWidth+2)items.push([el.className,el.scrollWidth,el.clientWidth]);
     const r=document.querySelector('.rf canvas').getBoundingClientRect();
     if(r.width<240||Math.abs(r.width/r.height-1.6)>.02)items.push(['canvas',r.width,r.height]);
@@ -66,13 +66,47 @@ try{
   assert.match(await $('#run-checks').innerText(),/29\/32/);
   await click('button.check-toggle');
   await click('.rf-compare');
-  assert.deepEqual(await $('.rf-matrix strong').allTextContents(),['0/8','3/8','8/8']);
+  assert.deepEqual(await $('.rf-matrix strong').allTextContents(),['0/8','3/8','8/8','8/8']);
   await photo('compare');
+  assert.match(await $('.rf-matrix button[data-seed="101"][data-policy="gen0"]').textContent(),/11→0/);
+  await click('.rf-timeout');
+  await click('.rf .rv-end');
+  assert.equal(await data('rf-policy'),'lab-swing');
+  assert.equal(await data('rf-step'),'840');
+  assert.equal(await data('outcome'),'timeout');
+  assert.equal(new URL(page.url()).searchParams.get('rfCompare'),'1');
+  await photo('timeout');
+  await click('.rf-compare');
+  assert.deepEqual(await $('.rf-matrix strong').allTextContents(),['0/8','2/8','8/8','5/8']);
+  await click('.rf-close');
+  await $('.rf-layout').selectOption('base');
+  await click('.rf .rv-end');
+  assert.equal(await data('rf-step'),'836');
+  assert.equal(await data('outcome'),'clean_delivery');
+  await click('.rf-judge');
+  assert.equal(await data('active-line'),'2424');
+  await click('.rf-ghost');
+  await click('.rf-compare');
   await click('.rf-matrix button[data-seed="202"][data-policy="lab-start"]');
   await click('.rf .rv-end');assert.equal(await data('outcome'),'hard_delivery');
+  assert.equal(await $('.rf .rf-readouts b').last().textContent(),'63 → 67');
+  await click('.rf-judge');
+  assert.equal(await data('active-line'),'2435');
+  await click('[data-version="raw"]');
+  assert.equal(await $('.rf .rv-rawbar select').inputValue(),'swing');
+  assert.match(await $('.rf .rv-rawbar a').getAttribute('href'),/40c2f50e/);
+  await click('[data-version="trace"]');
   await $('.rf-policy').selectOption('gen0');
   await page.waitForFunction(()=>document.querySelector('.rf').dataset.outcome==='drone_wall_hit');
-  await click('.rf .toggle');await click('.rf .reset');
+  assert.equal(await $('.rf .rf-readouts b').last().textContent(),'11 → 0');
+  await click('.rf-judge');
+  await photo('anti');
+  await click('.rf .rv-prev');
+  assert.equal(await data('active-line'),'2330');
+  await click('[data-version="raw"]');
+  assert.match(await $('.rf .rv-hot code').last().textContent(),/calmBonus - whipPenalty/);
+  await click('[data-version="trace"]');
+  await click('.rf .reset');
   assert.equal(await data('rf-step'),'0');
   await click('.rf .step');assert.equal(await data('active-line'),'1073');
   await click('.rf .step');assert.equal(await data('active-line'),'-1');
@@ -85,7 +119,7 @@ try{
   await $('.rf-layout').selectOption('floor');await click('.rf .rv-end');
   assert.equal(await data('outcome'),'drone_gate_hit');
   await click('.rf-compare');
-  assert.deepEqual(await $('.rf-matrix strong').allTextContents(),['0/8','0/8','2/8']);
+  assert.deepEqual(await $('.rf-matrix strong').allTextContents(),['0/8','0/8','2/8','0/8']);
   await click('.rf-close');
   await $('.rf-layout').selectOption('base');
   await click('.rf-wind');
@@ -133,8 +167,12 @@ try{
     await page.setViewportSize({width,height:845});
     await waits('?lang='+lang+'&rfAt=244&rfSeed=404');
     await photo('w'+width);await check();
-    await click('.rf-compare');await check();await click('.rf-close');
-    await click('button.check-toggle');assert.match(await $('#run-checks').innerText(),/51,930/);
+    const mobileName=await $('.rf-policy option[value="lab-swing"]').innerText();
+    assert.ok(mobileName&&mobileName.includes('B'));
+    await click('.rf-compare');await check();
+    if(width<=375)await photo('compare'+width);
+    await click('.rf-close');
+    await click('button.check-toggle');assert.match(await $('#run-checks').innerText(),/101,532/);
     console.log('layout',width,lang,await data('rf-step'));
   }
   assert.deepEqual(errors,[]);

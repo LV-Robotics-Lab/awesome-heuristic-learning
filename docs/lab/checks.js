@@ -77,10 +77,10 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
       '两个 C++ 飞控都能读到 20 个值，其中包含两道门的信息。复测包含 72 个公开场景和 48 个生成场景，独立于作者盲测和冯宸的另一套飞控。原生版换用与 WebAssembly 相同的单精度三角函数后，675,061 步的 30 个导出字段逐字节一致。'),
     'flight-lab/README.md','flight-lab/results.csv');
   if(id==='reflex-forge')return row(t('ReflexForge · 2D cargo drone','ReflexForge · 二维无人机吊运'),
-    t('On the eight development seeds, Gen 0 delivered 0/8. Our Lab policy went from 3/8 to 8/8 with the original parameter search. The frozen version delivered 29/32 on four new batches.',
-      '原版第 0 代在八个开发种子上送达 0/8。我们的 Lab 策略经原版参数搜索从 3/8 提升到 8/8。冻结参数后在四组新种子上送达 29/32。'),
-    t('An extra floor barrier reduced Lab to 2/8. In 192 runs, Chrome agreed with the original TypeScript on all outcomes and to 2.3 × 10⁻¹³ over 51,930 steps. The author reports 4/8 for Gen 4. Its program was unavailable.',
-      '加一道落地墙后 Lab 仅送达 2/8。192 局中浏览器与原版 TypeScript 的判定全部一致，51,930 步最大绝对差小于 2.3 × 10⁻¹³。作者报告第 4 代为 4/8，未找到该版程序。'),
+    t('Gen 0 delivered 0/8. Both searches took our Lab draft from 3/8 to 8/8 on the same starts. Search A delivered 29/32 and B delivered 32/32 on new seeds. With an overhead wall A delivered 8/8 and B delivered 5/8. With a floor wall A delivered 2/8 and B delivered 0/8.',
+      '原版第 0 代送达 0/8。两版搜索都让同一个 Lab 初稿在开发组从 3/8 提升到 8/8。新种子下，A 和 B 分别送达 29/32、32/32。加悬挂墙后分别为 8/8、5/8，加落地墙后为 2/8、0/8。'),
+    t('Both engines agreed on all 256 outcomes. Chrome matched both TypeScript scores at every step. Over 101,532 steps the largest absolute difference was below 2.3 × 10⁻¹³. The author reported 4/8 for Gen 4. Its program was unavailable.',
+      '两版引擎对 256 局的送达判定一致。Chrome 每步均与两版 TypeScript 原始得分相符。101,532 步中最大绝对差小于 2.3 × 10⁻¹³。作者报告第 4 代为 4/8，未找到该版程序。'),
     'reflex-forge/README.md','reflex-forge/results.csv');
   if(id==='q4flight')return row('Q4 · ZHT1235456 · MuJoCo 4.2.0',
     t('Native MuJoCo and Chrome each cleared 64/64 perturbed starts. In a separate 100-lap run each crossed 1,600 gates and completed 10,100 rolls without a contact. The smallest sampled gap was 2.929 mm in that run.',
