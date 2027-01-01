@@ -40,6 +40,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('On the open map with 24 moving columns and seed 40, both LiDAR pilots finished. Both depth pilots collided at 7.570 s. In Rooms with depth, Compact mapped 15.52% before timeout. Perf mapped 95.01% in 156.6 s. These are public simulations and include custom conditions.',
       '空场放 24 根移动柱，种子 40。两套雷达策略都通过，两套深度策略都在 7.570 秒碰撞。用深度相机探索房间时，Compact 超时时覆盖 15.52%，Perf 在 156.6 秒达到 95.01%。这些公开仿真包含自设条件。'),
     'flight-nav/README.md','flight-nav/results.csv');
+  if(id==='card-rocket-chairs')return row('CARD · Rocket Chairs · MuJoCo 3.3.2',
+    t('Each rocket reads its own state and a shared pad occupancy signal at 15 Hz. The simulation advances at 60 Hz. After the last pad fills, every rocket must stay safe for the final 30 ticks.',
+      '火箭每秒读取 15 次自身状态和各平台的占用信号。物理仿真每秒推进 60 步。最后一个平台满员后，所有火箭都须在最后 30 步保持稳定。'),
+    t('In Chrome, all 560 paired runs matched the published JavaScript over 349,468 physics steps. Both versions passed 558 rounds. In each of the other two rounds the same rocket tipped over at the same tick in both versions.',
+      '在 Chrome 中与作者的 JavaScript 逐步对照，560 组共 349,468 个物理步全部相符。两版均通过 558 局，另两局翻倒的火箭编号与时刻也完全一致。'),
+    'card-rocket/README.md','card-rocket/verification.json');
   if(id==='flight-lab')return row('QuadRace · Xijie Huang · C++ · 100 Hz',
     t('Across 120 paired simulations Compact finished 120/120 in both Chrome and native C++. Perf finished 118/120 on both platforms. Two outcomes changed. On dev seed 620005 only Chrome finished. On the generated slalom with seed 910008 only native C++ finished.',
       '同一批 120 个开局，Compact 在 Chrome 和原生 C++ 中均完赛 120/120。Perf 两端都是 118/120，但有两局结局相反。开发集 620005 只有 Chrome 完赛，生成的蛇形赛道 910008 只有原生版完赛。'),
@@ -861,6 +867,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('In the single flip, rotation starts before takeoff and ends after landing. In the double and triple, both the pelvis and torso must complete the target rotation in the air. These are simulator tests.',
       '单周的动作从蹬地时开始，落地后结束。双周和三周要求骨盆与躯干都在腾空期间转满目标角度。这里测试的是仿真。'),
     'g1flip/README.md','g1flip/browser.csv');
+  if(id==='g1-cem-walk')return row(t('Unitree G1 · Contact gait','宇树 G1 · 触地步态'),
+    t('The baseline moved at least 2.16 m in all four runs but made no qualifying foot switches. The contact gait passed 4/4 with 32 switches per run. One start was also used in search. The other three were held out.',
+      '基线四次都前进至少 2.16 米，合格换步均为零。触地反馈版 4/4 通过，每局换步 32 次。其中一个初态用于搜索，另三个是留出初态。'),
+    t('The same scoring rule gave eight matching verdicts on published, native and browser measurements. Final forward distance differed by up to 1.46 cm between native and Chrome. Individual contact loads differed by up to 230.65 N and landing times by up to 6 ms.',
+      '以同一规则判定，八次仿真的公开记录、原生和浏览器结果一致。原生与 Chrome 的最终前进距离最多相差 1.46 厘米，单脚瞬时载荷最大相差 230.65 N，落脚时刻最大相差 6 毫秒。'),
+    'g1-cem-walk/README.md','g1-cem-walk/results.csv');
   if(id==='dyno-g1')return row(t('G1 · Four Dyno programs on 20 starts each','G1 · 四个 Dyno 程序各测 20 个开局'),
     t('Chrome and native MuJoCo agreed on the result and stopping step in all 80 runs. Sonnet, Opus and Fable finished 20/20 each, averaging 47.89, 34.72 and 24.02 m. Haiku fell in 20/20 and averaged 1.02 m.',
       'Chrome 与原生 MuJoCo 的 80 次结果和终止步数一致。Sonnet、Opus、Fable 各完赛 20/20，平均前进 47.89、34.72、24.02 米。Haiku 20 次均跌倒，平均前进 1.02 米。'),

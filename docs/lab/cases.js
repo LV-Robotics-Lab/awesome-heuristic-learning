@@ -39,6 +39,7 @@ window.labCases = {
   walk977:['977 B Walk','977 B 步行','Optimax14','977 B','walk977'],
   go2:['Legged walking','足式行走','Angrycain · Go2','250 Hz','go2'],
   g1walk:['Unitree G1','宇树 G1','Unitree G1','816 B','physics'],
+  'g1-cem-walk':['G1 · Contact gait','G1 · 触地步态','JIMI','500 Hz','g1-cem-walk'],
   'dyno-g1':['Unitree G1','宇树 G1','Unitree G1','Dyno','physics'],
   'g1-996':['Unitree G1','宇树 G1','Unitree G1','996 B','physics'],
   'zero-nn-g1':['Unitree G1','宇树 G1','Unitree G1','29 DoF','physics'],

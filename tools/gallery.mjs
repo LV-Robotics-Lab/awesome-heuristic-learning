@@ -35,6 +35,7 @@ const choices=[
   ['#microduck-zero','347,840'],['?duck=push320-251-back-3&duckTick=163#microduck-zero','133/168'],
   ['#microduck-kaiwen','1,836'],['?kwFit=after&kwPose=live22#microduck-kaiwen','414'],
   ['#s10piper','39,200'],['?lesson=ascent&version=initial#s10piper','39,200'],
+  ['#g1-cem-walk','1.46'],['?cemCase=2&cemSide=0#g1-cem-walk','2.16'],
   ['#dyno-g1','617,889'],['?race=opus&raceSeed=119#dyno-g1','34.72'],
   ['#g1-tennis','5009'],['?gtPlay=single&gtSeed=4000&gtAt=5#g1-tennis','5009'],
   ['#zllm-gait','480,579'],['?zGait=flat-roll-112&zTick=795#zllm-gait','480,579'],

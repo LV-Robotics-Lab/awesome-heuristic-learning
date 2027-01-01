@@ -3258,7 +3258,8 @@
       "Revision": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/real_iter1.jsonl",
       "Holdout": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/holdout_iter2.jsonl",
       "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/novak101",
-      "Follow-up study": "https://github.com/AidenNovak/open-heuristic-lab/tree/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement"
+      "Follow-up study": "https://github.com/AidenNovak/open-heuristic-lab/tree/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement",
+      "Community Efforts": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/35bd097e17a71ee3fcb3ec2ec462ae26204d2bbe/README.md#L86"
     },
     "detail": [
       "The first two hardware attempts failed, first with glare and an orientation ambiguity, then with a grasp inside the slot. After correcting the geometry the author reports 45/45 in simulation. The linked holdout contains 20 of those simulations. A physical retest is still needed.",
@@ -3392,7 +3393,8 @@
       "Verification template": "https://github.com/AidenNovak/heuristic-setup/blob/12f8a5819ce4e4a9360bbcb7f55b5216c986d54f/templates/ci_check.py",
       "X": "https://x.com/logiclogic1223/status/2138861594537034179",
       "Author video": "https://x.com/logiclogic1223/status/2138861599721157024",
-      "Three-letter variant": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp3-acp-perturbation-and-ci/README.md"
+      "Three-letter variant": "https://github.com/AidenNovak/open-heuristic-lab/blob/2f4e9131e28b3643a95fdcc06b37d0d239d1667c/03-heuristic-learning-experiments/exp3-acp-perturbation-and-ci/README.md",
+      "Community Efforts": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/35bd097e17a71ee3fcb3ec2ec462ae26204d2bbe/README.md#L86"
     },
     "scope": {
       "kind": "named",
@@ -11099,7 +11101,8 @@
       "22 lines": "https://github.com/AidenNovak/open-heuristic-lab/blob/ef036c1f7aaf6499c2457ea43bdaf4d26270d0fa/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/policy_v11.py",
       "Inline trial": "https://github.com/AidenNovak/open-heuristic-lab/blob/ef036c1f7aaf6499c2457ea43bdaf4d26270d0fa/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/v11_outcome.json",
       "Ten revisions": "https://github.com/AidenNovak/open-heuristic-lab/blob/ef036c1f7aaf6499c2457ea43bdaf4d26270d0fa/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/README.md#L99-L120",
-      "Table construction": "https://github.com/AidenNovak/open-heuristic-lab/blob/ef036c1f7aaf6499c2457ea43bdaf4d26270d0fa/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/lut/build_lut.py#L112-L164"
+      "Table construction": "https://github.com/AidenNovak/open-heuristic-lab/blob/ef036c1f7aaf6499c2457ea43bdaf4d26270d0fa/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/lut/build_lut.py#L112-L164",
+      "Community Efforts": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/35bd097e17a71ee3fcb3ec2ec462ae26204d2bbe/README.md#L86"
     },
     "scope": {
       "kind": "named",
@@ -12420,7 +12423,8 @@
       "Overlap check": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/overlap.csv",
       "Author’s submission": "https://github.com/Trinkle23897/learning-beyond-gradients/pull/26",
       "X": "https://x.com/SimonDailyNote/status/2139067989135929528",
-      "Earlier 439-line version": "https://x.com/SimonDailyNote/status/2139075318119878953"
+      "Earlier 439-line version": "https://x.com/SimonDailyNote/status/2139075318119878953",
+      "Community Efforts": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/35bd097e17a71ee3fcb3ec2ec462ae26204d2bbe/README.md#L85"
     },
     "scope": {
       "kind": "named",
@@ -13351,6 +13355,46 @@
       "why": [
         "The author identifies the third view as heuristic learning. The development process and hardware transfer are undocumented.",
         "作者将第三个画面称为启发式学习。尚未公开程序迭代过程或迁移到硬件的测试记录。"
+      ]
+    }
+  },
+  {
+    "id": "patch-antenna",
+    "category": "dynamics",
+    "year": 2027,
+    "author": "SheenaAsuka",
+    "name": [
+      "Where does a 5 GHz antenna radiate?",
+      "5 GHz 贴片天线向哪里辐射？"
+    ],
+    "summary": [
+      "A binary mask marks the metal on a 64 × 64 mm board. Two small programs predict the antenna’s radiation pattern. On 128 simulated designs, the mean error in normalized power fell from 0.11592 to 0.02490 RMSE.",
+      "一张二值图标出 64 × 64 毫米电路板上的金属区域。两个程序根据它预测天线辐射方向图。在 128 个仿真设计上，归一化功率的平均均方根误差从 0.11592 降到 0.02490。"
+    ],
+    "detail": [
+      "H9 estimates where current flows from the shape of the patch. H10 solves for propagation through the patch and fits the effect of the edges. Four rounds of search tested 156 configurations for the radiation formula. The authors used a separate set of 64 patches to select the program.",
+      "H9 根据贴片形状估算电流路径。H10 求解贴片内部的传播过程，拟合边缘的影响。作者经过四轮搜索，为辐射公式测试了 156 种配置，再用独立的 64 个贴片选择程序。"
+    ],
+    "note": [
+      "All designs have a centered feed and a symmetry axis. A numerical simulator supplies the reference fields. A companion electrostatics study reports 0.00139% mean relative field error for a 403-byte program that uses a banded solve.",
+      "所有设计都采用中央馈电并满足对称约束，参考电场来自数值仿真。同一仓库的静电场实验中，403 字节的程序通过带状矩阵求解取得 0.00139% 的平均相对场误差。"
+    ],
+    "links": {
+      "Project": "https://github.com/SheenaAsuka/heuristic-learning-poisson/tree/9c69e27137a392a0847ed14fe0593e290090679a",
+      "Method": "https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/9c69e27137a392a0847ed14fe0593e290090679a/ANTENNA.md#L200-L217",
+      "Code": "https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/9c69e27137a392a0847ed14fe0593e290090679a/src/antenna/stage2.py",
+      "Earlier solver": "https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/9c69e27137a392a0847ed14fe0593e290090679a/src/antenna/stage1.py",
+      "Scores": "https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/9c69e27137a392a0847ed14fe0593e290090679a/results/antenna/scores.csv",
+      "Author demo": "https://sheenaasuka.github.io/heuristic-learning-poisson/patch/#lab",
+      "Electrostatics": "https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/9c69e27137a392a0847ed14fe0593e290090679a/POISSON.md#L48-L52",
+      "Poisson code": "https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/9c69e27137a392a0847ed14fe0593e290090679a/src/p403.py"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/9c69e27137a392a0847ed14fe0593e290090679a/ANTENNA.md#L200-L217",
+      "why": [
+        "The authors describe using numerical feedback to revise executable expressions and fit their coefficients. The output is a prediction of a physical field.",
+        "作者说明了如何依据数值反馈改写表达式并拟合系数。输出是物理场预测结果。"
       ]
     }
   }

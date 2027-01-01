@@ -52,6 +52,7 @@ export function mount(ctx){
       toggle.dataset.title=name;toggle.setAttribute('aria-label',name);
     }
     for(const m of menus)m.disabled=!config||busy;
+    load.disabled=$('.dr-import').disabled=!config||busy;
     toggle.disabled=!config||busy;step.disabled=next20.disabled=next5.disabled=!can||ending;
     reset.disabled=!can;finish.disabled=!can||ending||jump?.end===true;
     prev.disabled=!can||(cursor===0&&pos<0);
@@ -60,7 +61,7 @@ export function mount(ctx){
     bench.classList.toggle('playing',on);
     bench.dataset.ready=String(can);bench.dataset.done=String(ending);
     bench.dataset.tick=cursor;bench.dataset.line=pos;
-    put($('.runstate'),busy?t('Loading','加载中'):!ready?t('Ready','就绪'):jump?t('Computing','计算中'):
+    put($('.runstate'),(busy||!config)?t('Loading','加载中'):!ready?t('Ready','就绪'):jump?t('Computing','计算中'):
       playing?t('Running','运行中'):ending?t('Complete','已完成'):t('Paused','已暂停'));
     zoom.setAttribute('aria-label',bench.classList.contains('expanded')?t('Collapse','收起'):t('Expand','展开'));
   }
@@ -174,7 +175,7 @@ export function mount(ctx){
   function fail(error){
     if(!live())return;
     stop();busy=ready=false;worker?.terminate();worker=null;timeline.length=0;
-    splash.hidden=false;load.disabled=false;$('.dr-import').disabled=false;
+    splash.hidden=false;
     put(load,t('Retry','重试'));
     put(log,t('Unable to start. Retry or choose all 39 original STLs locally. ','启动失败，请重试或从本地选择 39 个原始 STL 文件。')+String(error?.message||error));
     controls();
@@ -201,7 +202,7 @@ export function mount(ctx){
   }
   async function boot(local){
     if(!live()||busy||!config)return;
-    busy=true;load.disabled=true;$('.dr-import').disabled=true;controls();
+    busy=true;controls();
     const report=n=>put(log,'STL · '+n+' / '+files.length);
     try{
       report(meshes.size);
@@ -261,11 +262,13 @@ export function mount(ctx){
   },{signal});
   $('.notes').onclick=()=>window.dispatchEvent(new CustomEvent('notes',{detail:id}));
   signal.addEventListener('abort',()=>{closed=true;stop();worker?.terminate();scene?.close();meshes.clear();timeline.length=0},{once:true});
-  put(wait,t('Checking programs…','正在核对程序…'));controls();
+  put(wait,t('Checking programs…','正在核对程序…'));put(log,wait.textContent);controls();
   source(signal).then(data=>{
     if(!live())return;
-    config=data;wait.hidden=true;
+    config=data;wait.hidden=true;put(log,'');
     editor=pane(ctx,data,{visit:i=>visit(cursor,i),switchTo,pause});
     configure();editor.trace();
-  }).catch(e=>{if(live())put(wait,String(e))});
+  }).catch(e=>{if(live()){
+    put(wait,String(e));put(log,String(e));put($('.runstate'),t('Could not load','未能加载'));
+  }});
 }

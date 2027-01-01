@@ -1,0 +1,7 @@
+# G1 contact gait
+
+[The paired walking experiment by JIMI](https://github.com/jliu44490-create/g1-heuristic-walk/tree/cef4822be0c8361c7770fe3516e7aef65fe83660) retains its own terms. The page obtains the seven files identified by `manifest.js` only after a visitor chooses to start. The visitor may supply those exact files locally. The worker checks byte counts and SHA-256 digests before using any source. This distribution omits the demo Python files, tuned parameters, logs, media and published evaluation. The forward baseline adapts [Lixin Xu's controller](https://github.com/DavidLXu/g1-heuristic-learning/tree/5f46cce8d5ef7f24faa5c3469204b6073acebc75). See the [MIT notice](licenses/DavidLXu-MIT.txt).
+
+The 40 [Unitree G1 model files](https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/g1) are distributed under [BSD-3-Clause](licenses/Unitree-BSD-3-Clause.txt). The compressed scene adds nine files and reuses the other 31 byte-identical meshes from the adjacent Dyno package. Each model file has a pinned length and SHA-256 digest in [inputs.json](../../../tools/g1-cem-walk/inputs.json).
+
+`mujoco.js` and the gzipped `wasm.bin` come from the official [@mujoco/mujoco 3.10.0 distribution](https://www.npmjs.com/package/@mujoco/mujoco/v/3.10.0). See [Apache License 2.0](licenses/LICENSE) and [third-party notices](licenses/LICENSES_THIRD_PARTY.md). The page also reuses the site's Three.js, OrbitControls, Pyodide, NumPy and SciPy installations.
