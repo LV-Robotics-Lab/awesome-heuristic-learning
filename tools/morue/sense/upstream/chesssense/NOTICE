@@ -1,0 +1,11 @@
+The code in this folder is free software under the GNU General Public License, version 3, like the rest of the repository.
+
+Work by others:
+- Stockfish 12. GPL v3. Its source is not included: "make fetch" downloads it from https://github.com/official-stockfish/Stockfish (tag sf_12).
+  engine/hook.cpp and referee/ref_eval.h are written against its interfaces and are linked with it. All matches use its search.
+- The first official network of Stockfish, nn-82215d0fd0df.nnue. CC0, as all official networks (https://github.com/official-stockfish/networks).
+  Not included: "make fetch-net" downloads it from https://tests.stockfishchess.org. Needed only to measure speed and as the teacher in rules/label.py.
+- python-chess, GPL v3 or later; NumPy, SciPy and matplotlib, BSD-style licenses. Installed from requirements.txt, not included.
+
+The idea of letting coding agents write what they learn as code comes from "Beating Neural Nets with Code" by Jiayi Weng
+(https://github.com/Trinkle23897/beating-neural-nets). None of its text, code or images is used here.

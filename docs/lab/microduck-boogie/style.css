@@ -1,0 +1,89 @@
+.bench.microduck-boogie{--stage:clamp(462px,36vw,610px);--rv-inset:clamp(10px,1.19vw,18px)}
+.microduck-boogie .stage-head .walking-picker{margin-right:auto;min-width:0;max-width:62%}
+.microduck-boogie .db-seed{flex:0 1 auto;font-variant-numeric:tabular-nums}
+.db-viewport{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.db-room{position:relative;isolation:isolate;background:#c5dada;min-height:0;overflow:hidden;user-select:none;font:12px/1.34 system-ui,sans-serif}
+.db-room canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.db-room canvas:active{cursor:grabbing}
+.db-modes,.db-camera,.db-time,.db-results,.db-status{position:absolute;display:flex;align-items:center;min-height:32px;background:#143336e6;color:#f5faf4;padding:5px 10px;border:1px solid #f7fffe38;box-shadow:0 2px 7px #0b232c1c;border-radius:8px}
+.db-modes{top:12px;left:12px;padding:3px;gap:2px}
+.db-modes button{font:inherit;padding:5px 9px;border-radius:5px;white-space:nowrap;font-weight:550}
+.db-modes button[aria-pressed=true]{color:#142e2e;background:#b8f3df}
+.db-modes button[data-db-mode=blind][aria-pressed=true]{background:#ffddca;color:#5c270f}
+.db-modes button[aria-pressed=false]:hover,.db-camera:hover,.db-results:hover{background:#355a5e}
+.db-camera{top:12px;right:12px;font-size:21px;line-height:1;justify-content:center;width:38px;height:36px}
+.db-time,.db-status{bottom:12px;left:12px;font:600 12px/1.4 var(--mono);pointer-events:none}
+.db-status{left:50%;transform:translateX(-50%);background:#0c5848}
+.microduck-boogie[data-fell=true] .db-status{background:#8d3811}
+.db-results{bottom:12px;right:12px;color:#18302e;background:#f8fffaec;border:1px solid #44686470;font-weight:550}
+.db-results:hover{color:white}
+.db-notes{background:#1a2321;border-top:1px solid #354843;padding:10px var(--rv-inset) 11px}
+.db-read{display:grid;grid-template-columns:1fr .8fr 1.1fr 1fr;gap:8px;align-items:center}
+.db-read label{display:grid;align-content:center;gap:2px;color:#b9c9c3;font:12px/1.4 system-ui,sans-serif;white-space:nowrap}
+.db-read output{color:#f3fcf6;font:600 15px/1.42 var(--mono)}
+.db-read .db-ankle,.db-read .db-hip{color:#afe6ce}
+.db-read .db-pose{color:#ffb58d}
+.db-track{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin-top:9px}
+.db-track button{font:13px/1.45 var(--mono);color:#cad7d2;min-width:0;height:25px;background:#30403d;border:1px solid #435955;border-radius:4px;padding:0}
+.db-track button:hover{background:#526a64}
+.db-track button[aria-pressed=true]{background:#b5f2d2;color:#123b34;box-shadow:0 0 0 1px #8fc8ac}
+.db-entry{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:12px;justify-content:safe center;overflow:auto;background:radial-gradient(ellipse at 50% 43%,#23423f,#122120 87%);text-align:center;padding:18px 28px;color:#f3fbf6;font:14px/1.5 system-ui,sans-serif;z-index:3}
+.db-entry strong{font-size:clamp(18px,1.42vw,23px);font-weight:640;line-height:1.2;letter-spacing:-.025em}
+.db-entry p{margin:0;max-width:32em;color:#cee3da;text-wrap:pretty}
+.db-entry table{border-spacing:0;font-size:13px;text-align:right;width:min(95%,372px);color:#d9ece4}
+.db-entry caption{font-size:12px;text-align:left;color:#adccc1;padding:0 4px 5px}
+.db-entry th,.db-entry td{padding:4px 7px;border-bottom:1px solid #ffffff22;font-weight:500}
+.db-entry td{font:600 13px/1.42 var(--mono);color:#ecfff5}
+.db-entry th:first-child{text-align:left}
+.db-entry tbody tr:last-child>*{color:#b6f5d9}
+.db-entry .db-load{padding:9px 22px;background:#ff7844;color:#241308;font-weight:620;line-height:1.4;border-radius:7px}
+.db-entry .db-load:hover:not(:disabled){background:#ffa073}
+.db-entry :disabled{opacity:.55}
+.db-entry output,.db-entry small{color:#c1d7cf;font:12px/1.45 system-ui,sans-serif}
+.db-entry output{max-width:96%;overflow-wrap:anywhere}
+.db-entry a,.db-entry .db-files,.microduck-boogie+.lab-note .blurb a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.db-entry .db-files{font:inherit}
+.db-entry :is(a,.db-files):hover{color:#fff}
+.microduck-boogie .rv-row .statement{display:grid!important;grid-template-columns:25px minmax(0,1fr) auto;gap:6px;padding-right:10px}
+.microduck-boogie .rv-row .statement b{width:auto}
+.microduck-boogie .rv-row .statement output{min-width:0;max-width:17em;overflow:hidden;text-overflow:ellipsis;color:#aae6d2;font:11px/1.38 var(--mono);white-space:nowrap}
+.microduck-boogie .rv-row.on .statement output{color:#ffc3a3}
+.microduck-boogie .rv-row .statement code{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.microduck-boogie .rv-row:not(.ran) .statement{opacity:.78}
+.microduck-boogie .rv-raw pre:has(.db-packed){font:clamp(13px,1.1vw,16px)/1.72 var(--mono)}
+.microduck-boogie .db-packed{color:#b1da98;white-space:break-spaces;overflow-wrap:anywhere}
+.microduck-boogie .db-packed .pose{color:#321605;background:#ffa06b;border-radius:2px}
+.microduck-boogie .db-packed .order{color:#133027;background:#88f6c4;border-radius:2px}
+.microduck-boogie .rv-guide code{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#ffcfb6}
+.microduck-boogie .rv-guide button{color:#ffb593;font:12px/1.4 system-ui,sans-serif;margin-right:15px}
+@media(min-width:821px) and (max-width:1194px),(max-width:545px){
+  .microduck-boogie .rv-row .statement{grid-template-columns:25px minmax(0,1fr);gap:1px 6px}
+  .microduck-boogie .rv-row .statement output{grid-column:2;max-width:none;line-height:1.22}
+  .microduck-boogie .rv-row .statement output:empty{display:none}
+  .db-entry{padding:15px;gap:10px;font-size:13px}
+  .db-track{grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+  .db-track button{height:19px}
+}
+@media(max-width:820px){.bench.microduck-boogie{--stage:clamp(428px,72vw,500px)}}
+@media(max-width:440px){
+  .db-modes,.db-camera{top:9px}
+  .db-modes,.db-time{left:9px}
+  .db-camera,.db-results{right:9px}
+  .db-time,.db-results,.db-status{bottom:9px}
+  .db-time,.db-status{font-size:11px;padding:5px 7px}
+  .db-read{gap:5px}
+  .db-read label{font-size:11px}
+  .db-read output{font-size:13px}
+  .db-modes button{padding-inline:7px}
+  .db-entry{font-size:12px;padding:13px;gap:9px}
+  .db-entry th,.db-entry td{padding:3px}
+  .microduck-boogie .stage-head select{font-size:12px;padding-inline:5px}
+}
+@media(max-width:355px){
+  .db-read{grid-template-columns:1fr .7fr 1.2fr 1fr;gap:3px}
+  .db-read output{font-size:12px}
+  .db-read label{font-size:10px}
+  .db-modes button{font-size:11px}
+  .db-entry small,.db-entry output{font-size:11px}
+  .db-entry table{width:100%}
+}

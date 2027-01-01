@@ -2532,22 +2532,27 @@
       "一毫米和一度的偏差就可能让指尖按错键。使用精确的仿真状态时，程序在 100 次试验中全部解锁平板。加入固定的位姿偏差后只成功 12 次，每步重新加噪后成功 18 次。"
     ],
     "detail": [
-      "A coding agent had up to an hour per task to find a controller without demonstrations. The authors froze one program for each of six single-arm and five bimanual tasks. Each program ran on 100 new starts, paired across all four conditions. Ten tasks retained perfect scores under both forms of sensor error.",
-      "每个任务给编程智能体至多一小时，在没有示范的条件下寻找控制器。作者为六项单臂与五项双臂任务各固定一个程序，每项使用相同的 100 个新开局比较四种条件。其余十项任务在两种传感误差下仍然满分。"
+      "A coding agent had up to an hour per task, without demonstrations. The first eleven programs scored 1,100/1,100 from nominal starts and 1,099/1,100 with randomized dynamics. A second independent search scored 1,000 and 998. Its camera kept the logo in view but missed the benchmark’s required camera position.",
+      "编程智能体每项最多用一小时，无需示范。首轮的 11 个程序在标准条件下成功 1,100/1,100 次，动力学随机化后为 1,099/1,100。第二轮独立搜索分别成功 1,000 和 998 次。新的拍照程序能让标志留在画面中，但相机未到达评分要求的位置。"
     ],
     "note": [
-      "The authors count 1,100 successes out of 1,100 nominal starts and 1,099 with randomized dynamics. The starts span a narrow range, and two bimanual tasks passed with one active hand. Public reports and tables document the tests. The controller scripts are unavailable.",
-      "作者报告标准条件下成功 1,100/1,100，动力学随机化后为 1,099/1,100。初始状态变化范围有限，两项双臂任务仅用一只手也能通过。公开材料包含报告和表格，尚缺控制程序。"
+      "The second tablet program improved to 28/100 with fixed bias and 46/100 with fresh noise. The programs read simulator state. Starts span a narrow range, and two bimanual tasks passed with one active hand. The reports include data tables but omit the controller scripts.",
+      "第二轮平板解锁程序在固定偏差下提升到 28/100，每步加噪时为 46/100。程序读取仿真状态，开局变化范围有限，两项双臂任务仅用一只手也能通过。公开材料包含报告与表格，尚缺控制程序。"
     ],
     "links": {
-      "Project": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/reports/dex11_overview.md",
-      "Results": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/tables/dex11_frontier.csv",
-      "Protocol": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/reports/dex11_overview.md#L29-L33",
-      "Tasks": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/tables/dex11_main_results.csv"
+      "Project": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/reports/dex11_overview.md",
+      "Results": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/tables/dex11_frontier.csv",
+      "Protocol": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/reports/dex11_overview.md#L29-L33",
+      "Tasks": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/tables/dex11_main_results.csv",
+      "Two searches": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/tables/dex11_rediscovery.csv",
+      "Tablet": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/tables/dex11_tablet_rediscovery.csv",
+      "Camera geometry": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/reports/dex11_photography.md",
+      "Hanoi revisions": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/reports/dex11_hanoi.md",
+      "Hanoi layouts": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/tables/dex11_layout_groups.csv"
     },
     "scope": {
       "kind": "reference",
-      "source": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/reports/dex11_overview.md#L1-L12",
+      "source": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/reports/dex11_overview.md#L1-L12",
       "why": [
         "The authors study heuristic learning with precise simulator observations. Public measurements allow comparisons across perturbations.",
         "作者明确研究精确仿真观测下的启发式学习，公开了多种扰动条件的对比数据。"

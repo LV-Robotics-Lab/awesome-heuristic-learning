@@ -156,6 +156,8 @@ function lane(duck,track,soft){
   }
   return {scene,set,move};
 }
+// Shared Pollen rendering helpers. Physics uses each experiment's own scene.
+export {shape,shadow,texture};
 export function arena(host,worlds,meshes){
   const base=shape(worlds.env_02,meshes),track=runway(),spot=shadow();
   const pair=[lane(base,track,spot),lane(base.clone(),track,spot)];

@@ -1,0 +1,875 @@
+{
+  "dev1692": {
+    "fen": "r1bqkbnr/1p1pp1pp/p1n5/2p2p2/8/NPP4N/P2PPPPP/R1BQKB1R w KQkq - 0 5",
+    "runs": [
+      {
+        "best": "a3c4",
+        "depth": 1,
+        "raw": -63,
+        "score": -30,
+        "kind": "cp",
+        "nodes": 22,
+        "limit": 1,
+        "completedDepth": 1,
+        "selectedRaw": -63,
+        "evals": 23,
+        "finished": 21,
+        "rows": []
+      },
+      {
+        "best": "e2e3",
+        "depth": 2,
+        "raw": -54,
+        "score": -25,
+        "kind": "cp",
+        "nodes": 57,
+        "limit": 2,
+        "completedDepth": 2,
+        "selectedRaw": -54,
+        "evals": 33,
+        "finished": 42,
+        "rows": []
+      },
+      {
+        "best": "g2g3",
+        "depth": 3,
+        "raw": -45,
+        "score": -21,
+        "kind": "cp",
+        "nodes": 162,
+        "limit": 3,
+        "completedDepth": 3,
+        "selectedRaw": -45,
+        "evals": 100,
+        "finished": 63,
+        "rows": []
+      },
+      {
+        "best": "h3f4",
+        "depth": 4,
+        "raw": -120,
+        "score": -57,
+        "kind": "cp",
+        "nodes": 634,
+        "limit": 4,
+        "completedDepth": 4,
+        "selectedRaw": -120,
+        "evals": 296,
+        "finished": 147,
+        "rows": [
+          {
+            "candidate": 121,
+            "d": 4,
+            "depth": 4,
+            "order": 16,
+            "move": "h3f4",
+            "alphaRaw": -120,
+            "alpha": -57,
+            "alphaKind": "cp",
+            "betaRaw": -69,
+            "beta": -33,
+            "betaKind": "cp",
+            "raw": -120,
+            "score": -57,
+            "kind": "cp",
+            "bound": "upper",
+            "better": false,
+            "best": "g2g3",
+            "highRaw": -158,
+            "high": -75,
+            "highKind": "cp",
+            "nodes": 33,
+            "n": 404,
+            "evals": 15,
+            "leaf": {
+              "fen": "r1bqkbnr/1p1pp2p/p1n5/2p2pp1/5N2/NPP5/P2PPPPP/R1BQKB1R w KQkq - 0 6",
+              "line": 799,
+              "path": [
+                "h3f4",
+                "g7g5"
+              ],
+              "n": 376,
+              "i": 173,
+              "stm": "w",
+              "cp": -32,
+              "raw": -96,
+              "scaled": -68,
+              "base": 0,
+              "phase": 24,
+              "square": [
+                -571,
+                379
+              ],
+              "material": [
+                0,
+                0
+              ],
+              "pawn": [
+                507,
+                243
+              ],
+              "piece": [
+                -719,
+                1016
+              ],
+              "fast": -4,
+              "mg": -783,
+              "eg": 1638,
+              "v": -48,
+              "lazy": false,
+              "tempo": 28,
+              "rule50": 0
+            },
+            "tests": [
+              {
+                "line": 1248,
+                "depth": 2,
+                "raw": -110,
+                "score": -52,
+                "kind": "cp",
+                "n": 377,
+                "evals": 174
+              },
+              {
+                "line": 1264,
+                "depth": 3,
+                "raw": -118,
+                "score": -56,
+                "kind": "cp",
+                "n": 387,
+                "evals": 179
+              },
+              {
+                "line": 1286,
+                "depth": 3,
+                "raw": -120,
+                "score": -57,
+                "kind": "cp",
+                "n": 404,
+                "evals": 187
+              }
+            ]
+          },
+          {
+            "candidate": 139,
+            "d": 4,
+            "depth": 4,
+            "order": 13,
+            "move": "a3c2",
+            "alphaRaw": -150,
+            "alpha": -72,
+            "alphaKind": "cp",
+            "betaRaw": -94,
+            "beta": -45,
+            "betaKind": "cp",
+            "raw": -142,
+            "score": -68,
+            "kind": "cp",
+            "bound": "exact",
+            "better": true,
+            "best": "a3c2",
+            "highRaw": -142,
+            "high": -68,
+            "highKind": "cp",
+            "nodes": 34,
+            "n": 586,
+            "evals": 13,
+            "leaf": {
+              "fen": "r1bqkbnr/1p1pp2p/p1n3p1/2p2p2/8/1PP4N/P1NPPPPP/R1BQKB1R w KQkq - 0 6",
+              "line": 799,
+              "path": [
+                "a3c2",
+                "g7g6"
+              ],
+              "n": 556,
+              "i": 263,
+              "stm": "w",
+              "cp": -50,
+              "raw": -134,
+              "scaled": -106,
+              "base": 0,
+              "phase": 24,
+              "square": [
+                -1401,
+                -214
+              ],
+              "material": [
+                0,
+                0
+              ],
+              "pawn": [
+                471,
+                216
+              ],
+              "piece": [
+                -153,
+                1036
+              ],
+              "fast": -58,
+              "mg": -1083,
+              "eg": 1038,
+              "v": -67,
+              "lazy": false,
+              "tempo": 28,
+              "rule50": 0
+            },
+            "tests": [
+              {
+                "line": 1248,
+                "depth": 2,
+                "raw": -134,
+                "score": -64,
+                "kind": "cp",
+                "n": 557,
+                "evals": 264
+              },
+              {
+                "line": 1264,
+                "depth": 3,
+                "raw": -136,
+                "score": -65,
+                "kind": "cp",
+                "n": 565,
+                "evals": 269
+              },
+              {
+                "line": 1286,
+                "depth": 3,
+                "raw": -142,
+                "score": -68,
+                "kind": "cp",
+                "n": 586,
+                "evals": 275
+              }
+            ]
+          },
+          {
+            "candidate": 142,
+            "d": 4,
+            "depth": 4,
+            "order": 16,
+            "move": "h3f4",
+            "alphaRaw": -142,
+            "alpha": -68,
+            "alphaKind": "cp",
+            "betaRaw": -94,
+            "beta": -45,
+            "betaKind": "cp",
+            "raw": -120,
+            "score": -57,
+            "kind": "cp",
+            "bound": "exact",
+            "better": true,
+            "best": "h3f4",
+            "highRaw": -120,
+            "high": -57,
+            "highKind": "cp",
+            "nodes": 41,
+            "n": 629,
+            "evals": 21,
+            "leaf": {
+              "fen": "r1b1kbnr/1pqpp1pp/p1n5/2p2p2/5N2/NPP5/P2PPPPP/R1BQKB1R w KQkq - 2 6",
+              "line": 799,
+              "path": [
+                "h3f4",
+                "d8c7"
+              ],
+              "n": 594,
+              "i": 276,
+              "stm": "w",
+              "cp": -51,
+              "raw": -138,
+              "scaled": -107,
+              "base": 0,
+              "phase": 24,
+              "square": [
+                -1147,
+                0
+              ],
+              "material": [
+                0,
+                0
+              ],
+              "pawn": [
+                438,
+                362
+              ],
+              "piece": [
+                -409,
+                1737
+              ],
+              "fast": -44,
+              "mg": -1118,
+              "eg": 2099,
+              "v": -69,
+              "lazy": false,
+              "tempo": 28,
+              "rule50": 2
+            },
+            "tests": [
+              {
+                "line": 1248,
+                "depth": 2,
+                "raw": -120,
+                "score": -57,
+                "kind": "cp",
+                "n": 590,
+                "evals": 275
+              },
+              {
+                "line": 1264,
+                "depth": 3,
+                "raw": -126,
+                "score": -60,
+                "kind": "cp",
+                "n": 608,
+                "evals": 289
+              },
+              {
+                "line": 1286,
+                "depth": 3,
+                "raw": -120,
+                "score": -57,
+                "kind": "cp",
+                "n": 629,
+                "evals": 296
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "best": "a3c2",
+        "depth": 12,
+        "raw": -71,
+        "score": -34,
+        "kind": "cp",
+        "nodes": 20009,
+        "limit": 20000,
+        "completedDepth": 11,
+        "selectedRaw": -71,
+        "evals": 12481,
+        "finished": 343,
+        "rows": [
+          {
+            "candidate": 261,
+            "d": 8,
+            "depth": 8,
+            "order": 7,
+            "move": "a3c2",
+            "alphaRaw": -149,
+            "alpha": -71,
+            "alphaKind": "cp",
+            "betaRaw": -114,
+            "beta": -54,
+            "betaKind": "cp",
+            "raw": -141,
+            "score": -67,
+            "kind": "cp",
+            "bound": "exact",
+            "better": true,
+            "best": "a3c2",
+            "highRaw": -141,
+            "high": -67,
+            "highKind": "cp",
+            "nodes": 599,
+            "n": 4090,
+            "evals": 350,
+            "leaf": {
+              "fen": "r1bqkb1r/1p1p2pp/p1n2n2/2p1pp2/2P5/1P4PN/P1NPPP1P/R1BQKB1R b KQkq - 0 7",
+              "line": 799,
+              "path": [
+                "a3c2",
+                "g8f6",
+                "g2g3",
+                "e7e5",
+                "c3c4"
+              ],
+              "n": 3496,
+              "i": 1959,
+              "stm": "b",
+              "cp": 110,
+              "raw": 202,
+              "scaled": 230,
+              "base": 0,
+              "phase": 24,
+              "square": [
+                -1350,
+                -946
+              ],
+              "material": [
+                0,
+                0
+              ],
+              "pawn": [
+                383,
+                634
+              ],
+              "piece": [
+                -655,
+                -77
+              ],
+              "fast": -60,
+              "mg": -1622,
+              "eg": -389,
+              "v": -101,
+              "lazy": false,
+              "tempo": 28,
+              "rule50": 0
+            },
+            "tests": [
+              {
+                "line": 1248,
+                "depth": 6,
+                "raw": -148,
+                "score": -71,
+                "kind": "cp",
+                "n": 3630,
+                "evals": 2052
+              },
+              {
+                "line": 1264,
+                "depth": 7,
+                "raw": -148,
+                "score": -71,
+                "kind": "cp",
+                "n": 3835,
+                "evals": 2131
+              },
+              {
+                "line": 1286,
+                "depth": 7,
+                "raw": -141,
+                "score": -67,
+                "kind": "cp",
+                "n": 4090,
+                "evals": 2308
+              }
+            ]
+          },
+          {
+            "candidate": 344,
+            "d": 12,
+            "depth": 12,
+            "order": 1,
+            "move": "a3c2",
+            "alphaRaw": -88,
+            "alpha": -42,
+            "alphaKind": "cp",
+            "betaRaw": -54,
+            "beta": -25,
+            "betaKind": "cp",
+            "raw": null,
+            "score": null,
+            "kind": null,
+            "bound": "interrupted",
+            "better": false,
+            "best": null,
+            "highRaw": null,
+            "high": null,
+            "highKind": null,
+            "nodes": 3944,
+            "n": 20009,
+            "evals": 2666,
+            "leaf": {
+              "fen": "r1bqkb1r/1p2p1pp/2n2n2/p2p1p2/3P4/1P4PN/P1N1PPBP/R1BQK2R b KQkq - 2 9",
+              "line": 799,
+              "path": [
+                "a3c2",
+                "d7d5",
+                "d2d4",
+                "a6a5",
+                "g2g3",
+                "c5d4",
+                "c3d4",
+                "g8f6",
+                "f1g2"
+              ],
+              "n": 16074,
+              "i": 9816,
+              "stm": "b",
+              "cp": 11,
+              "raw": -4,
+              "scaled": 23,
+              "base": 0,
+              "phase": 24,
+              "square": [
+                -319,
+                532
+              ],
+              "material": [
+                0,
+                0
+              ],
+              "pawn": [
+                351,
+                510
+              ],
+              "piece": [
+                11,
+                259
+              ],
+              "fast": 2,
+              "mg": 43,
+              "eg": 1301,
+              "v": 2,
+              "lazy": false,
+              "tempo": 28,
+              "rule50": 2
+            },
+            "tests": [
+              {
+                "line": 1286,
+                "depth": 11,
+                "raw": null,
+                "score": null,
+                "kind": null,
+                "n": 20009,
+                "evals": 12481
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dev696": {
+    "fen": "rnbqkbnr/ppp1ppp1/3p3p/8/1PP5/8/PB1PPP1P/RN1QKBNR w KQkq - 2 5",
+    "runs": [
+      {
+        "best": "f1g2",
+        "depth": 1,
+        "raw": -126,
+        "score": -60,
+        "kind": "cp",
+        "nodes": 30,
+        "limit": 1,
+        "completedDepth": 1,
+        "selectedRaw": -126,
+        "evals": 30,
+        "finished": 29,
+        "rows": []
+      },
+      {
+        "best": "g1f3",
+        "depth": 2,
+        "raw": -164,
+        "score": -78,
+        "kind": "cp",
+        "nodes": 75,
+        "limit": 2,
+        "completedDepth": 2,
+        "selectedRaw": -164,
+        "evals": 41,
+        "finished": 58,
+        "rows": []
+      },
+      {
+        "best": "a2a3",
+        "depth": 3,
+        "raw": -142,
+        "score": -68,
+        "kind": "cp",
+        "nodes": 190,
+        "limit": 3,
+        "completedDepth": 3,
+        "selectedRaw": -142,
+        "evals": 107,
+        "finished": 87,
+        "rows": []
+      },
+      {
+        "best": "f2f4",
+        "depth": 4,
+        "raw": -229,
+        "score": -110,
+        "kind": "cp",
+        "nodes": 750,
+        "limit": 4,
+        "completedDepth": 4,
+        "selectedRaw": -229,
+        "evals": 358,
+        "finished": 203,
+        "rows": [
+          {
+            "candidate": 185,
+            "d": 4,
+            "depth": 4,
+            "order": 11,
+            "move": "d2d4",
+            "alphaRaw": -248,
+            "alpha": -119,
+            "alphaKind": "cp",
+            "betaRaw": -189,
+            "beta": -90,
+            "betaKind": "cp",
+            "raw": -236,
+            "score": -113,
+            "kind": "cp",
+            "bound": "exact",
+            "better": true,
+            "best": "d2d4",
+            "highRaw": -236,
+            "high": -113,
+            "highKind": "cp",
+            "nodes": 50,
+            "n": 663,
+            "evals": 23,
+            "leaf": {
+              "fen": "rnbqkb1r/ppp1ppp1/3p1n1p/8/1PPP4/8/PB2PPBP/RN1QK1NR b KQkq - 2 6",
+              "line": 1497,
+              "path": [
+                "d2d4",
+                "g8f6",
+                "f1g2"
+              ],
+              "n": 616,
+              "i": 295,
+              "stm": "b",
+              "cp": 95,
+              "raw": 176,
+              "scaled": 199,
+              "base": -200,
+              "phase": 24,
+              "square": [
+                2574,
+                1191
+              ],
+              "material": [
+                58,
+                592
+              ],
+              "pawn": [
+                -628,
+                -43
+              ],
+              "piece": [
+                -197,
+                320
+              ],
+              "fast": -75,
+              "mg": 1807,
+              "eg": 2060,
+              "v": -88,
+              "lazy": false,
+              "tempo": 28,
+              "rule50": 2
+            },
+            "tests": [
+              {
+                "line": 1248,
+                "depth": 2,
+                "raw": -199,
+                "score": -95,
+                "kind": "cp",
+                "n": 619,
+                "evals": 297
+              },
+              {
+                "line": 1264,
+                "depth": 3,
+                "raw": -246,
+                "score": -118,
+                "kind": "cp",
+                "n": 632,
+                "evals": 305
+              },
+              {
+                "line": 1286,
+                "depth": 3,
+                "raw": -236,
+                "score": -113,
+                "kind": "cp",
+                "n": 663,
+                "evals": 317
+              }
+            ]
+          },
+          {
+            "candidate": 187,
+            "d": 4,
+            "depth": 4,
+            "order": 13,
+            "move": "f2f4",
+            "alphaRaw": -236,
+            "alpha": -113,
+            "alphaKind": "cp",
+            "betaRaw": -189,
+            "beta": -90,
+            "betaKind": "cp",
+            "raw": -229,
+            "score": -110,
+            "kind": "cp",
+            "bound": "exact",
+            "better": true,
+            "best": "f2f4",
+            "highRaw": -229,
+            "high": -110,
+            "highKind": "cp",
+            "nodes": 57,
+            "n": 721,
+            "evals": 32,
+            "leaf": {
+              "fen": "rnbqkb1r/ppp1ppp1/3p1n1p/8/1PP2P2/8/PB1PP2P/RN1QKBNR w KQkq - 1 6",
+              "line": 799,
+              "path": [
+                "f2f4",
+                "g8f6"
+              ],
+              "n": 668,
+              "i": 318,
+              "stm": "w",
+              "cp": -105,
+              "raw": -250,
+              "scaled": -219,
+              "base": -200,
+              "phase": 24,
+              "square": [
+                2315,
+                1073
+              ],
+              "material": [
+                58,
+                592
+              ],
+              "pawn": [
+                -819,
+                68
+              ],
+              "piece": [
+                -343,
+                1840
+              ],
+              "fast": -103,
+              "mg": 1211,
+              "eg": 3573,
+              "v": -125,
+              "lazy": false,
+              "tempo": 28,
+              "rule50": 1
+            },
+            "tests": [
+              {
+                "line": 1248,
+                "depth": 2,
+                "raw": -228,
+                "score": -109,
+                "kind": "cp",
+                "n": 674,
+                "evals": 324
+              },
+              {
+                "line": 1264,
+                "depth": 3,
+                "raw": -229,
+                "score": -110,
+                "kind": "cp",
+                "n": 695,
+                "evals": 339
+              },
+              {
+                "line": 1286,
+                "depth": 3,
+                "raw": -229,
+                "score": -110,
+                "kind": "cp",
+                "n": 721,
+                "evals": 349
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "best": "d2d4",
+        "depth": 10,
+        "raw": -244,
+        "score": -117,
+        "kind": "cp",
+        "nodes": 20026,
+        "limit": 20000,
+        "completedDepth": 9,
+        "selectedRaw": -244,
+        "evals": 12697,
+        "finished": 528,
+        "rows": [
+          {
+            "candidate": 529,
+            "d": 10,
+            "depth": 10,
+            "order": 1,
+            "move": "d2d4",
+            "alphaRaw": -261,
+            "alpha": -125,
+            "alphaKind": "cp",
+            "betaRaw": -227,
+            "beta": -109,
+            "betaKind": "cp",
+            "raw": null,
+            "score": null,
+            "kind": null,
+            "bound": "interrupted",
+            "better": false,
+            "best": null,
+            "highRaw": null,
+            "high": null,
+            "highKind": null,
+            "nodes": 524,
+            "n": 20026,
+            "evals": 403,
+            "leaf": {
+              "fen": "rnbqkb1r/ppp1ppp1/3p1n1p/8/1PPP4/8/PB2PP1P/RN1QKBNR w KQkq - 1 6",
+              "line": 799,
+              "path": [
+                "d2d4",
+                "g8f6"
+              ],
+              "n": 19509,
+              "i": 12295,
+              "stm": "w",
+              "cp": -112,
+              "raw": -264,
+              "scaled": -233,
+              "base": -200,
+              "phase": 24,
+              "square": [
+                2120,
+                578
+              ],
+              "material": [
+                58,
+                592
+              ],
+              "pawn": [
+                -628,
+                -43
+              ],
+              "piece": [
+                -461,
+                1395
+              ],
+              "fast": -104,
+              "mg": 1089,
+              "eg": 2522,
+              "v": -132,
+              "lazy": false,
+              "tempo": 28,
+              "rule50": 1
+            },
+            "tests": [
+              {
+                "line": 1286,
+                "depth": 9,
+                "raw": null,
+                "score": null,
+                "kind": null,
+                "n": 20026,
+                "evals": 12697
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

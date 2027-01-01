@@ -10,6 +10,18 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task,layout}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='morue')return row('Morue · E0, H1, E2a',
+    t('Chrome and native Rust matched on 7,866 searches, including the legal moves, choice, score and nodes visited. At depth three, the king rule changed 59 of 113 endgame replies. The bishop rule changed 49 of 2,000 development openings.',
+      '7,866 次搜索中，Chrome 与原生 Rust 的合法着法、选择、分数和节点数一致。三层搜索下，王表在残局的 113 个后续局面中改变了 59 手，双象规则在 2,000 个开发集开局中改变了 49 手。'),
+    t('The three evaluators use the same search. The two studies highlight specific rules. Counting changed decisions cannot establish playing strength.',
+      '三版评价函数共用同一套搜索。两个专题局面是特意挑来说明规则的。换招次数不能衡量棋力。'),
+    'morue/README.md','morue/results.csv');
+  if(id==='chess-sense')return row('ChessSense · Stockfish 12',
+    t('On 2,000 development openings, Chrome with tracing on and off matched native UCI for all 10,000 searches. The comparisons cover the move, score, score type, depth and node count at depths one through four and a separate 20,000-node budget.',
+      '在 2,000 个开发集开局上分别搜索一至四层，再用两万节点预算搜索。共 10,000 次，Chrome 开关追踪均与原生 UCI 的着法、分数、分数类型、深度和节点数一致。'),
+    t('This tests the research engine with a fresh search at each turn. The 668,152-byte evaluation table was fitted offline. A search interrupted during a candidate can use the last completed result.',
+      '每回合从当前局面重新搜索。研究版使用离线拟合的 668,152 字节表。搜索可能在一手候选尚未计算完时耗尽预算，此时需要区分中断的候选和最终落子。'),
+    'morue/sense/README.md','morue/sense/dev/positions.csv');
   if(id==='patch-antenna')return row(t('5 GHz patch antenna · H9 and H10','5 GHz 贴片天线 · H9 与 H10'),
     t('Over 128 boards, mean power RMSE fell from 0.11592 to 0.02490. H9 was below 0.1 on 58/128 and H10 on 127/128. Browser and native Python agreed on all 256 threshold decisions.',
       '128 块板的平均功率 RMSE 从 0.11592 降到 0.02490。低于 0.1 的板数从 H9 的 58/128 增至 H10 的 127/128。浏览器与原生 Python 的 256 次判定全部一致。'),
@@ -148,6 +160,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='microduck-boogie')return row('Microduck · MuJoCo 3.10.0',
+    t('A 244-byte Python program picks leg poses from a table. Tilt and angular velocity fine-tune the hips and ankles. The simulator applies servo lag and computes motor torque every 5 ms.',
+      '244 字节的 Python 程序从表中选择腿部姿势，再根据倾斜和角速度微调髋关节与脚踝。仿真器每 5 毫秒处理舵机延迟并计算力矩。'),
+    t('Out of 400 seeds per setting, the author reports 369 normal finishes, 272 hard and 0 with balance signals off. Native Python finished 363, 269 and 0. Chrome finished 360, 265 and 0. The test scores whether the robot stays upright for 23.04 s. Some targets exceed the joint limits. Simulation only.',
+      '每组 400 个种子。按正常、高扰动、关闭平衡信号排序，作者报告分别完成 369、272、0 次。原生 Python 完成 363、269、0 次，Chrome 完成 360、265、0 次。判定只检查能否站满 23.04 秒。部分目标超出关节限位，仅限仿真。'),
+    'microduck-boogie/README.md','microduck-boogie/browser.csv');
   if(id==='microduck-repair')return row('Microduck · MuJoCo 4.2.0',
     t('On the tilted IMU, the frozen gait failed all ten seeds and the selected repair passed all ten. At 0.20 m/s on seed 1000, the original toppled at 1.36 s. The repair completed 5 s at 0.1882 m/s.',
       '在 IMU 装歪的仿真中，原步态 10 个种子全失败，锁定版 10 个全通过。种子 1000、目标 0.20 米/秒时，原版在 1.36 秒跌倒，锁定版完成 5 秒，均速 0.1882 米/秒。'),

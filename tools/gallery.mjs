@@ -5,8 +5,9 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','rps'];
+const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','rps'];
 const choices=[
+  ['?chess=king&chessAt=last#morue','7,866'],['?chess=dev&chessN=53&chessAt=last#chess-sense','10,000'],
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#skydio','3,600'],['?height=30#skydio','236'],['?height=100#skydio','3,600'],
   ['?airTask=dynamic_lidar#flight-lab','276,814'],['?airTask=static_depth#flight-lab','7.570'],
@@ -32,6 +33,7 @@ const choices=[
   ['?cue=retry#libero-67kb','160/160'],
   ['?foam=pa&seed=100&cue=retry#novak-jepa','19/20'],['?foam=pa&seed=109&cue=end#novak-jepa','123'],
   ['?cue=fit#novak-jepa','2,808'],['?seed=101&cue=split#novak-jepa','331'],
+  ['#microduck-boogie','23.04'],['?beatMode=blind&beatSeed=200000&beatAt=125#microduck-boogie','23.04'],
   ['#microduck-repair','0.1882'],['?drCase=env_03.heldout.1002#microduck-repair','18/60'],
   ['#microduck-zero','347,840'],['?duck=push320-251-back-3&duckTick=163#microduck-zero','133/168'],
   ['#microduck-kaiwen','1,836'],['?kwFit=after&kwPose=live22#microduck-kaiwen','414'],

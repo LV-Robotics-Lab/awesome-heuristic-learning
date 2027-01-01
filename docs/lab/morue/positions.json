@@ -1,0 +1,11 @@
+[
+  ["king","Bring out the king","王要出动吗","5k2/p7/2p3pp/1p3p2/1P3P1P/8/P1P3P1/5K2 w - - 0 1",1],
+  ["pair","Keep both bishops?","要换掉一只象吗","7k/2p2ppp/b2n4/pp6/8/B2B4/PPP2PPP/4K3 w - - 0 1",2],
+  ["start","New game","从头开局","rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",2],
+  ["castle","Castling","王车易位","r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",1],
+  ["ep","En passant","吃过路兵","8/8/8/3pP3/8/8/8/K6k w - d6 0 1",1],
+  ["promote","Promotion","升变","8/2P5/8/8/8/8/8/k6K w - - 0 1",1],
+  ["black","Black to move","黑方升变","K6k/8/8/8/8/8/2p5/8 b - - 0 1",2],
+  ["mate","Mate in one","一步将死","rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",2],
+  ["rook","Two rooks","双车残局","r3k3/8/8/8/8/8/8/R5K1 w - - 0 1",1]
+]

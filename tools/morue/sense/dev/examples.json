@@ -1,0 +1,1300 @@
+[
+  {
+    "index": 1,
+    "limit": 1,
+    "move": "b2b3",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/3p4/6P1/PPP4P/3PPP2/RNBQKBNR b KQkq - 0 5",
+      "line": 1497,
+      "path": [
+        "b2b3"
+      ],
+      "n": 1,
+      "i": 2,
+      "stm": "b",
+      "cp": 55,
+      "raw": 88,
+      "scaled": 116,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        -27,
+        350
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        207,
+        -191
+      ],
+      "piece": [
+        -884,
+        -1597
+      ],
+      "fast": 11,
+      "mg": -704,
+      "eg": -1438,
+      "v": -44,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": 88
+  },
+  {
+    "index": 1,
+    "limit": 2,
+    "move": "b2b3",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/3p4/6P1/PPP4P/3PPP2/RNBQKBNR b KQkq - 0 5",
+      "line": 1497,
+      "path": [
+        "b2b3"
+      ],
+      "n": 1,
+      "i": 2,
+      "stm": "b",
+      "cp": 55,
+      "raw": 88,
+      "scaled": 116,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        -27,
+        350
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        207,
+        -191
+      ],
+      "piece": [
+        -884,
+        -1597
+      ],
+      "fast": 11,
+      "mg": -704,
+      "eg": -1438,
+      "v": -44,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": 88
+  },
+  {
+    "index": 1,
+    "limit": 2,
+    "move": "f1g2",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/8/3p2P1/P1P4P/1P1PPPB1/RNBQK1NR w KQkq - 0 6",
+      "line": 1497,
+      "path": [
+        "f1g2",
+        "d5d4"
+      ],
+      "n": 21,
+      "i": 21,
+      "stm": "w",
+      "cp": 226,
+      "raw": 444,
+      "scaled": 472,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        622,
+        637
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        573,
+        324
+      ],
+      "piece": [
+        2368,
+        3406
+      ],
+      "fast": 74,
+      "mg": 3563,
+      "eg": 4367,
+      "v": 222,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": 444
+  },
+  {
+    "index": 1,
+    "limit": 3,
+    "move": "b2b3",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/3p4/6P1/PPP4P/3PPP2/RNBQKBNR b KQkq - 0 5",
+      "line": 1497,
+      "path": [
+        "b2b3"
+      ],
+      "n": 1,
+      "i": 2,
+      "stm": "b",
+      "cp": 55,
+      "raw": 88,
+      "scaled": 116,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        -27,
+        350
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        207,
+        -191
+      ],
+      "piece": [
+        -884,
+        -1597
+      ],
+      "fast": 11,
+      "mg": -704,
+      "eg": -1438,
+      "v": -44,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": 88
+  },
+  {
+    "index": 1,
+    "limit": 3,
+    "move": "f1g2",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/8/3p2P1/P1P4P/1P1PPPB1/RNBQK1NR w KQkq - 0 6",
+      "line": 1497,
+      "path": [
+        "f1g2",
+        "d5d4"
+      ],
+      "n": 21,
+      "i": 21,
+      "stm": "w",
+      "cp": 226,
+      "raw": 444,
+      "scaled": 472,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        622,
+        637
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        573,
+        324
+      ],
+      "piece": [
+        2368,
+        3406
+      ],
+      "fast": 74,
+      "mg": 3563,
+      "eg": 4367,
+      "v": 222,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": 444
+  },
+  {
+    "index": 1,
+    "limit": 4,
+    "move": "b2b3",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/3p4/6P1/PPP4P/3PPP2/RNBQKBNR b KQkq - 0 5",
+      "line": 1497,
+      "path": [
+        "b2b3"
+      ],
+      "n": 1,
+      "i": 2,
+      "stm": "b",
+      "cp": 55,
+      "raw": 88,
+      "scaled": 116,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        -27,
+        350
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        207,
+        -191
+      ],
+      "piece": [
+        -884,
+        -1597
+      ],
+      "fast": 11,
+      "mg": -704,
+      "eg": -1438,
+      "v": -44,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": 88
+  },
+  {
+    "index": 1,
+    "limit": 4,
+    "move": "f1g2",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/8/3p2P1/P1P4P/1P1PPPB1/RNBQK1NR w KQkq - 0 6",
+      "line": 1497,
+      "path": [
+        "f1g2",
+        "d5d4"
+      ],
+      "n": 21,
+      "i": 21,
+      "stm": "w",
+      "cp": 226,
+      "raw": 444,
+      "scaled": 472,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        622,
+        637
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        573,
+        324
+      ],
+      "piece": [
+        2368,
+        3406
+      ],
+      "fast": 74,
+      "mg": 3563,
+      "eg": 4367,
+      "v": 222,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": 444
+  },
+  {
+    "index": 1,
+    "limit": 4,
+    "move": "c3c4",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/8/2p3P1/P6P/1P1PPP2/RNBQKBNR w KQkq - 0 6",
+      "line": 799,
+      "path": [
+        "c3c4",
+        "d5c4"
+      ],
+      "n": 114,
+      "i": 39,
+      "stm": "w",
+      "cp": -65,
+      "raw": -164,
+      "scaled": -136,
+      "base": -200,
+      "phase": 24,
+      "square": [
+        2252,
+        0
+      ],
+      "material": [
+        58,
+        592
+      ],
+      "pawn": [
+        387,
+        217
+      ],
+      "piece": [
+        -800,
+        -1096
+      ],
+      "fast": -32,
+      "mg": 1897,
+      "eg": -287,
+      "v": -82,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -164
+  },
+  {
+    "index": 1,
+    "limit": 20000,
+    "move": "b2b3",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/3p4/6P1/PPP4P/3PPP2/RNBQKBNR b KQkq - 0 5",
+      "line": 1497,
+      "path": [
+        "b2b3"
+      ],
+      "n": 1,
+      "i": 2,
+      "stm": "b",
+      "cp": 55,
+      "raw": 88,
+      "scaled": 116,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        -27,
+        350
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        207,
+        -191
+      ],
+      "piece": [
+        -884,
+        -1597
+      ],
+      "fast": 11,
+      "mg": -704,
+      "eg": -1438,
+      "v": -44,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": 88
+  },
+  {
+    "index": 1,
+    "limit": 20000,
+    "move": "f1g2",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/8/3p2P1/P1P4P/1P1PPPB1/RNBQK1NR w KQkq - 0 6",
+      "line": 1497,
+      "path": [
+        "f1g2",
+        "d5d4"
+      ],
+      "n": 21,
+      "i": 21,
+      "stm": "w",
+      "cp": 226,
+      "raw": 444,
+      "scaled": 472,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        622,
+        637
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        573,
+        324
+      ],
+      "piece": [
+        2368,
+        3406
+      ],
+      "fast": 74,
+      "mg": 3563,
+      "eg": 4367,
+      "v": 222,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": 444
+  },
+  {
+    "index": 1,
+    "limit": 20000,
+    "move": "c3c4",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/8/2p3P1/P6P/1P1PPP2/RNBQKBNR w KQkq - 0 6",
+      "line": 799,
+      "path": [
+        "c3c4",
+        "d5c4"
+      ],
+      "n": 114,
+      "i": 39,
+      "stm": "w",
+      "cp": -65,
+      "raw": -164,
+      "scaled": -136,
+      "base": -200,
+      "phase": 24,
+      "square": [
+        2252,
+        0
+      ],
+      "material": [
+        58,
+        592
+      ],
+      "pawn": [
+        387,
+        217
+      ],
+      "piece": [
+        -800,
+        -1096
+      ],
+      "fast": -32,
+      "mg": 1897,
+      "eg": -287,
+      "v": -82,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -164
+  },
+  {
+    "index": 1,
+    "limit": 20000,
+    "move": "f1g2",
+    "leaf": {
+      "fen": "rnbqkb1r/p1pnpppp/1p6/3p4/6P1/P1P4P/1P1PPPB1/RNBQK1NR b KQkq - 1 5",
+      "line": 799,
+      "path": [
+        "f1g2"
+      ],
+      "n": 2800,
+      "i": 1487,
+      "stm": "b",
+      "cp": -17,
+      "raw": -66,
+      "scaled": -37,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        700,
+        1071
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        402,
+        105
+      ],
+      "piece": [
+        -562,
+        -1541
+      ],
+      "fast": 68,
+      "mg": 540,
+      "eg": -365,
+      "v": 33,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 1
+    },
+    "nativeRaw": -66
+  },
+  {
+    "index": 2,
+    "limit": 1,
+    "move": "d1a4",
+    "leaf": {
+      "fen": "rnbqkb1r/2p1pppp/p4n2/1p1p4/Q6P/N1P2P2/PP1PP1P1/R1B1KBNR w KQkq - 0 6",
+      "line": 1497,
+      "path": [
+        "d1a4",
+        "b6b5"
+      ],
+      "n": 24,
+      "i": 24,
+      "stm": "w",
+      "cp": -180,
+      "raw": -404,
+      "scaled": -376,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        -1380,
+        2680
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        0,
+        1042
+      ],
+      "piece": [
+        -1865,
+        -1386
+      ],
+      "fast": -86,
+      "mg": -3245,
+      "eg": 2336,
+      "v": -202,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -404
+  },
+  {
+    "index": 2,
+    "limit": 3,
+    "move": "b2b3",
+    "leaf": {
+      "fen": "rnbqkb1r/2p2ppp/pp2pn2/3p4/7P/NPP2P2/P2PP1P1/R1BQKBNR w KQkq - 0 6",
+      "line": 799,
+      "path": [
+        "b2b3",
+        "e7e6"
+      ],
+      "n": 71,
+      "i": 40,
+      "stm": "w",
+      "cp": -147,
+      "raw": -334,
+      "scaled": -306,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        -1488,
+        769
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        -376,
+        424
+      ],
+      "piece": [
+        -822,
+        -1614
+      ],
+      "fast": -116,
+      "mg": -2686,
+      "eg": -421,
+      "v": -167,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -334
+  },
+  {
+    "index": 4,
+    "limit": 20000,
+    "move": "d4e6",
+    "leaf": {
+      "fen": "r1bNkbnr/2ppp1pp/p1n5/1p3p2/5P2/8/PPPPPKPP/RNBQ1B1R b kq - 0 5",
+      "line": 799,
+      "path": [
+        "d4e6",
+        "0000",
+        "e6d8"
+      ],
+      "n": 13602,
+      "i": 8329,
+      "stm": "b",
+      "cp": -1331,
+      "raw": -2798,
+      "scaled": -2770,
+      "base": 1800,
+      "phase": 20,
+      "square": [
+        -2087,
+        -2153
+      ],
+      "material": [
+        -4716,
+        -1418
+      ],
+      "pawn": [
+        -115,
+        -384
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1399,
+      "mg": -6918,
+      "eg": -3955,
+      "v": 1399,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2798
+  },
+  {
+    "index": 5,
+    "limit": 2,
+    "move": "g1f3",
+    "leaf": {
+      "fen": "rnb1kbnr/1p1p1ppp/p7/4p3/1p5N/2P1P3/P2PKPPP/RNBQ1B1R b kq - 0 6",
+      "line": 1497,
+      "path": [
+        "g1f3",
+        "c5b4",
+        "f3h4"
+      ],
+      "n": 116,
+      "i": 66,
+      "stm": "b",
+      "cp": -1218,
+      "raw": -2562,
+      "scaled": -2534,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -518,
+        -2684
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        -169,
+        352
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1281,
+      "mg": -5445,
+      "eg": -3444,
+      "v": 1281,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2562
+  },
+  {
+    "index": 5,
+    "limit": 3,
+    "move": "g1f3",
+    "leaf": {
+      "fen": "rnb1kbnr/1p1p1ppp/p7/4p3/1p5N/2P1P3/P2PKPPP/RNBQ1B1R b kq - 0 6",
+      "line": 1497,
+      "path": [
+        "g1f3",
+        "c5b4",
+        "f3h4"
+      ],
+      "n": 116,
+      "i": 66,
+      "stm": "b",
+      "cp": -1218,
+      "raw": -2562,
+      "scaled": -2534,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -518,
+        -2684
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        -169,
+        352
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1281,
+      "mg": -5445,
+      "eg": -3444,
+      "v": 1281,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2562
+  },
+  {
+    "index": 5,
+    "limit": 4,
+    "move": "g1f3",
+    "leaf": {
+      "fen": "rnb1kbnr/1p1p1ppp/p7/4p3/1p5N/2P1P3/P2PKPPP/RNBQ1B1R b kq - 0 6",
+      "line": 1497,
+      "path": [
+        "g1f3",
+        "c5b4",
+        "f3h4"
+      ],
+      "n": 116,
+      "i": 66,
+      "stm": "b",
+      "cp": -1218,
+      "raw": -2562,
+      "scaled": -2534,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -518,
+        -2684
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        -169,
+        352
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1281,
+      "mg": -5445,
+      "eg": -3444,
+      "v": 1281,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2562
+  },
+  {
+    "index": 5,
+    "limit": 20000,
+    "move": "g1f3",
+    "leaf": {
+      "fen": "rnb1kbnr/1p1p1ppp/p7/4p3/1p5N/2P1P3/P2PKPPP/RNBQ1B1R b kq - 0 6",
+      "line": 1497,
+      "path": [
+        "g1f3",
+        "c5b4",
+        "f3h4"
+      ],
+      "n": 116,
+      "i": 66,
+      "stm": "b",
+      "cp": -1218,
+      "raw": -2562,
+      "scaled": -2534,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -518,
+        -2684
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        -169,
+        352
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1281,
+      "mg": -5445,
+      "eg": -3444,
+      "v": 1281,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2562
+  },
+  {
+    "index": 28,
+    "limit": 1,
+    "move": "h5f7",
+    "leaf": {
+      "fen": "r1bq1b1r/ppppnkpp/2n5/8/4p3/4P3/PPPPBPPP/RNB1K1NR w KQ - 0 6",
+      "line": 1497,
+      "path": [
+        "h5f7",
+        "e8f7"
+      ],
+      "n": 48,
+      "i": 45,
+      "stm": "w",
+      "cp": -1173,
+      "raw": -2468,
+      "scaled": -2440,
+      "base": -1600,
+      "phase": 20,
+      "square": [
+        54,
+        2118
+      ],
+      "material": [
+        4758,
+        1112
+      ],
+      "pawn": [
+        1413,
+        793
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": -1234,
+      "mg": 6225,
+      "eg": 4023,
+      "v": -1234,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2468
+  },
+  {
+    "index": 63,
+    "limit": 3,
+    "move": "f3b7",
+    "leaf": {
+      "fen": "1n1qkbnr/rbpp1ppp/p7/4p3/6P1/2P1P3/PP1P1P1P/RNB1KBNR w KQk - 0 6",
+      "line": 799,
+      "path": [
+        "f3b7",
+        "c8b7"
+      ],
+      "n": 228,
+      "i": 116,
+      "stm": "w",
+      "cp": -1272,
+      "raw": -2674,
+      "scaled": -2646,
+      "base": -1600,
+      "phase": 20,
+      "square": [
+        -646,
+        1885
+      ],
+      "material": [
+        4758,
+        1112
+      ],
+      "pawn": [
+        132,
+        1089
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": -1337,
+      "mg": 4244,
+      "eg": 4086,
+      "v": -1337,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2674
+  },
+  {
+    "index": 63,
+    "limit": 4,
+    "move": "f3b7",
+    "leaf": {
+      "fen": "1n1qkbnr/rbpp1ppp/p7/4p3/6P1/2P1P3/PP1P1P1P/RNB1KBNR w KQk - 0 6",
+      "line": 799,
+      "path": [
+        "f3b7",
+        "c8b7"
+      ],
+      "n": 228,
+      "i": 116,
+      "stm": "w",
+      "cp": -1272,
+      "raw": -2674,
+      "scaled": -2646,
+      "base": -1600,
+      "phase": 20,
+      "square": [
+        -646,
+        1885
+      ],
+      "material": [
+        4758,
+        1112
+      ],
+      "pawn": [
+        132,
+        1089
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": -1337,
+      "mg": 4244,
+      "eg": 4086,
+      "v": -1337,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2674
+  },
+  {
+    "index": 612,
+    "limit": 2,
+    "move": "d1a4",
+    "leaf": {
+      "fen": "rnbqk2r/pp2bppp/2ppp2n/8/Q5P1/2P5/PP1PPPBP/RNB1K1NR w KQkq - 0 6",
+      "line": 799,
+      "path": [
+        "d1a4",
+        "c7c6"
+      ],
+      "n": 75,
+      "i": 40,
+      "stm": "w",
+      "cp": -50,
+      "raw": -132,
+      "scaled": -104,
+      "base": 0,
+      "phase": 24,
+      "square": [
+        -190,
+        1713
+      ],
+      "material": [
+        0,
+        0
+      ],
+      "pawn": [
+        -31,
+        150
+      ],
+      "piece": [
+        -844,
+        -975
+      ],
+      "fast": -13,
+      "mg": -1065,
+      "eg": 888,
+      "v": -66,
+      "lazy": false,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -132
+  },
+  {
+    "index": 962,
+    "limit": 1,
+    "move": "c2d3",
+    "leaf": {
+      "fen": "rnbk1bnr/ppp1pppp/7Q/8/4p3/3P3N/PP1P1PPP/RNB1KB1R b KQ - 0 5",
+      "line": 1497,
+      "path": [
+        "c2d3"
+      ],
+      "n": 8,
+      "i": 9,
+      "stm": "b",
+      "cp": -1250,
+      "raw": -2630,
+      "scaled": -2602,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -641,
+        -460
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        289,
+        -259
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1315,
+      "mg": -5110,
+      "eg": -1831,
+      "v": 1315,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2630
+  },
+  {
+    "index": 962,
+    "limit": 2,
+    "move": "c2d3",
+    "leaf": {
+      "fen": "rnbk1bnr/ppp1pppp/7Q/8/4p3/3P3N/PP1P1PPP/RNB1KB1R b KQ - 0 5",
+      "line": 1497,
+      "path": [
+        "c2d3"
+      ],
+      "n": 8,
+      "i": 9,
+      "stm": "b",
+      "cp": -1250,
+      "raw": -2630,
+      "scaled": -2602,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -641,
+        -460
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        289,
+        -259
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1315,
+      "mg": -5110,
+      "eg": -1831,
+      "v": 1315,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2630
+  },
+  {
+    "index": 962,
+    "limit": 3,
+    "move": "c2d3",
+    "leaf": {
+      "fen": "rnbk1bnr/ppp1pppp/7Q/8/4p3/3P3N/PP1P1PPP/RNB1KB1R b KQ - 0 5",
+      "line": 1497,
+      "path": [
+        "c2d3"
+      ],
+      "n": 8,
+      "i": 9,
+      "stm": "b",
+      "cp": -1250,
+      "raw": -2630,
+      "scaled": -2602,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -641,
+        -460
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        289,
+        -259
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1315,
+      "mg": -5110,
+      "eg": -1831,
+      "v": 1315,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2630
+  },
+  {
+    "index": 962,
+    "limit": 4,
+    "move": "c2d3",
+    "leaf": {
+      "fen": "rnbk1bnr/ppp1pppp/7Q/8/4p3/3P3N/PP1P1PPP/RNB1KB1R b KQ - 0 5",
+      "line": 1497,
+      "path": [
+        "c2d3"
+      ],
+      "n": 8,
+      "i": 9,
+      "stm": "b",
+      "cp": -1250,
+      "raw": -2630,
+      "scaled": -2602,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -641,
+        -460
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        289,
+        -259
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1315,
+      "mg": -5110,
+      "eg": -1831,
+      "v": 1315,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2630
+  },
+  {
+    "index": 962,
+    "limit": 20000,
+    "move": "c2d3",
+    "leaf": {
+      "fen": "rnbk1bnr/ppp1pppp/7Q/8/4p3/3P3N/PP1P1PPP/RNB1KB1R b KQ - 0 5",
+      "line": 1497,
+      "path": [
+        "c2d3"
+      ],
+      "n": 8,
+      "i": 9,
+      "stm": "b",
+      "cp": -1250,
+      "raw": -2630,
+      "scaled": -2602,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -641,
+        -460
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        289,
+        -259
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1315,
+      "mg": -5110,
+      "eg": -1831,
+      "v": 1315,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2630
+  },
+  {
+    "index": 962,
+    "limit": 20000,
+    "move": "c2d3",
+    "leaf": {
+      "fen": "rnbk1bnr/ppp1pppp/7Q/8/4p3/3P3N/PP1P1PPP/RNB1KB1R b KQ - 0 5",
+      "line": 799,
+      "path": [
+        "c2d3"
+      ],
+      "n": 1486,
+      "i": 811,
+      "stm": "b",
+      "cp": -1250,
+      "raw": -2630,
+      "scaled": -2602,
+      "base": 1600,
+      "phase": 20,
+      "square": [
+        -641,
+        -460
+      ],
+      "material": [
+        -4758,
+        -1112
+      ],
+      "pawn": [
+        289,
+        -259
+      ],
+      "piece": [
+        0,
+        0
+      ],
+      "fast": 1315,
+      "mg": -5110,
+      "eg": -1831,
+      "v": 1315,
+      "lazy": true,
+      "tempo": 28,
+      "rule50": 0
+    },
+    "nativeRaw": -2630
+  }
+]

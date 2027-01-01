@@ -1,0 +1,166 @@
+{
+  "positions": "morue + controls",
+  "fenSHA": "a4279afd1d85cd583399af37c7cb706bfdc04f14e3e0421f92c7474183c99215",
+  "count": 17,
+  "trace": true,
+  "limits": {
+    "1": {
+      "matched": 17,
+      "nodes": 544,
+      "evals": 442,
+      "choices": 286,
+      "leaves": 280,
+      "noLeaf": 6,
+      "split": 30,
+      "lazy": 22,
+      "mate": 2,
+      "root": 16,
+      "upper": 239,
+      "lower": 0,
+      "exact": 47,
+      "interrupted": 0,
+      "incomplete": 0,
+      "stages": {
+        "1248": 0,
+        "1264": 269,
+        "1286": 47
+      },
+      "lines": {
+        "799": 20,
+        "1497": 276
+      },
+      "maxPath": 2,
+      "tableChecks": 296
+    },
+    "2": {
+      "matched": 17,
+      "nodes": 1366,
+      "evals": 758,
+      "choices": 572,
+      "leaves": 341,
+      "noLeaf": 231,
+      "split": 37,
+      "lazy": 24,
+      "mate": 2,
+      "root": 16,
+      "upper": 501,
+      "lower": 0,
+      "exact": 71,
+      "interrupted": 0,
+      "incomplete": 0,
+      "stages": {
+        "1248": 0,
+        "1264": 538,
+        "1286": 71
+      },
+      "lines": {
+        "799": 23,
+        "1497": 334
+      },
+      "maxPath": 6,
+      "tableChecks": 357
+    },
+    "3": {
+      "matched": 17,
+      "nodes": 3283,
+      "evals": 1645,
+      "choices": 858,
+      "leaves": 432,
+      "noLeaf": 426,
+      "split": 44,
+      "lazy": 34,
+      "mate": 2,
+      "root": 16,
+      "upper": 764,
+      "lower": 0,
+      "exact": 94,
+      "interrupted": 0,
+      "incomplete": 0,
+      "stages": {
+        "1248": 224,
+        "1264": 583,
+        "1286": 95
+      },
+      "lines": {
+        "799": 53,
+        "1497": 395
+      },
+      "maxPath": 8,
+      "tableChecks": 448
+    },
+    "4": {
+      "matched": 17,
+      "nodes": 6369,
+      "evals": 2920,
+      "choices": 1251,
+      "leaves": 522,
+      "noLeaf": 729,
+      "split": 48,
+      "lazy": 48,
+      "mate": 2,
+      "root": 16,
+      "upper": 1131,
+      "lower": 8,
+      "exact": 112,
+      "interrupted": 0,
+      "incomplete": 0,
+      "stages": {
+        "1248": 505,
+        "1264": 664,
+        "1286": 130
+      },
+      "lines": {
+        "799": 95,
+        "1497": 443
+      },
+      "maxPath": 8,
+      "tableChecks": 538
+    },
+    "20000": {
+      "matched": 17,
+      "nodes": 313875,
+      "evals": 111643,
+      "choices": 18147,
+      "leaves": 1415,
+      "noLeaf": 16747,
+      "split": 69,
+      "lazy": 173,
+      "mate": 3,
+      "root": 16,
+      "upper": 17360,
+      "lower": 70,
+      "exact": 717,
+      "interrupted": 15,
+      "incomplete": 15,
+      "stages": {
+        "1248": 14959,
+        "1264": 2333,
+        "1286": 941
+      },
+      "lines": {
+        "799": 628,
+        "1497": 803
+      },
+      "maxPath": 17,
+      "tableChecks": 1431
+    }
+  },
+  "mismatches": [],
+  "host": "Chrome 159.0.8154.113",
+  "traceOffMatches": {
+    "1": 17,
+    "2": 17,
+    "3": 17,
+    "4": 17,
+    "20000": 17
+  },
+  "hashes": {
+    "positions.csv": "e08b76e651109b47d24af7dd67884f282abd9295399ad1b600295c3695792725",
+    "examples.json": "cf78bf4170f326c40ce31593bbed99a75dbe6fc53fa6fd8242a92566c93d19bb",
+    "engine.js": "16e950aeb4b1a6ba9ee490bc258cce2e18e5a0c9f9695e8ef70772dad6711897",
+    "engine.wasm": "c477f89fc85c91eccd39e62003c46685e21e9fdfabbb38c7f298ec19cbb0df93",
+    "table.bin": "b6d2832cc875a2a64f62dcf8bf142c3a9682148ac219b0f358db998a01eaf741",
+    "source.json": "551e3d891366a976ad892281800b385b2ebb767a95610760f9cfce8a32d81d6e",
+    "table-probe.js": "fe90ef4eeb21d63172fc48b54240a9903480980a3ace513dc8b3f343b13e69a9"
+  }
+}

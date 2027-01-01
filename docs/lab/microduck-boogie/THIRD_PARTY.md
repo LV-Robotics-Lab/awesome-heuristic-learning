@@ -1,0 +1,13 @@
+# Dancing Microduck
+
+[Itay Kadosh’s Heuristic Duck](https://github.com/Optimax14/heuristic-duck/tree/0559297c9b6017750df6134665d70e9fe6cfd5f9) is © 2027 Itay Kadosh, [MIT](licenses/MIT.txt). `source.bin` contains the original `boogie.py`, `sim.py` and `run.py`. The browser inserts probes into an in-memory copy of the Python syntax tree, connects the original `Duck` methods to MuJoCo in a worker and drives the test loop one tick at a time. The browser constructs the studio and code floor separately. The controller runs without neural inference.
+
+[Pollen Robotics microduck_rl](https://github.com/pollen-robotics/microduck_rl/tree/5cb94acc14fdaeca0e0e2b20e076b18761db0aaf) supplies the simulator descriptions, home pose, actuator configuration and command delay. [Apache 2.0](../microduck-repair/licenses/Apache-2.0.txt). The packed descriptions apply the same actuator and friction settings as the original CPU setup. The worker traces the delay selected at each physical step.
+
+[Rhoban BAM](https://github.com/Rhoban/bam/tree/7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec) is © 2025 Marc Duclusaud & Grégoire Passault, [Apache 2.0](../microduck-repair/licenses/Apache-2.0.txt). The build extracts the Python friction, control, torque, clamping and update methods with the two XL330 parameter sets. The browser restores those arrays and adapts access to the simulator’s live data.
+
+The [39 robot meshes](https://github.com/pollen-robotics/microduck_rl/tree/5cb94acc14fdaeca0e0e2b20e076b18761db0aaf/src/mjlab_microduck/robot/microduck/assets) are © Pollen Robotics, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See the [license for the model files](../microduck-repair/licenses/LICENSE-MODELS.md). When a visitor starts the dance, the gallery fetches the [identical files shared by the other Microduck demo](https://github.com/pollen-robotics/microduck_rl/tree/29fe1f1a50ba2f05f196c3979da8b42622413d21/src/mjlab_microduck/robot/microduck/assets) or reads the visitor’s local selection. It checks SHA-256 for each file. The repository leaves these assets with Pollen. MuJoCo uses the original bytes. The display simplifies vertices and computes normals in memory. Simplified geometry and views of the model are also under CC BY-NC-SA 4.0.
+
+MuJoCo 3.10.0 reuses the gallery’s [official WebAssembly package](../g1-cem-walk/THIRD_PARTY.md), [license](../g1-cem-walk/licenses/LICENSE) and [notices](../g1-cem-walk/licenses/LICENSES_THIRD_PARTY.md). This demo also shares Three.js, OrbitControls, Pyodide and NumPy with the other programs.
+
+See the [reproduction guide](../../../tools/microduck-boogie/README.md) for dependency hashes, measurement procedures and the boundary between the original program and the browser adapter.

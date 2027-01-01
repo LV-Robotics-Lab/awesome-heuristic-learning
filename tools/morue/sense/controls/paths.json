@@ -1,0 +1,10 @@
+{
+  "chess": "1.11.2",
+  "positions": 17,
+  "legalRootMoves": 286,
+  "events": 21129,
+  "plies": 5454,
+  "distinctPaths": 1314,
+  "measured": 2990,
+  "nullMoves": 142
+}
