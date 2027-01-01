@@ -1,0 +1,322 @@
+{
+  "browser": "159.0.8154.113",
+  "source": "public HTTPS",
+  "widths": [
+    {
+      "language": "en",
+      "width": 1440,
+      "overflow": [],
+      "screen": 1440,
+      "frame": [
+        682,
+        338
+      ],
+      "buffer": [
+        682,
+        338
+      ]
+    },
+    {
+      "language": "en",
+      "width": 1024,
+      "overflow": [],
+      "screen": 1024,
+      "frame": [
+        495,
+        323
+      ],
+      "buffer": [
+        495,
+        323
+      ]
+    },
+    {
+      "language": "en",
+      "width": 830,
+      "overflow": [],
+      "screen": 830,
+      "frame": [
+        401,
+        323
+      ],
+      "buffer": [
+        401,
+        323
+      ]
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "overflow": [],
+      "screen": 768,
+      "frame": [
+        699,
+        383
+      ],
+      "buffer": [
+        699,
+        383
+      ]
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "overflow": [],
+      "screen": 390,
+      "frame": [
+        355,
+        277
+      ],
+      "buffer": [
+        355,
+        277
+      ]
+    },
+    {
+      "language": "en",
+      "width": 375,
+      "overflow": [],
+      "screen": 375,
+      "frame": [
+        341,
+        277
+      ],
+      "buffer": [
+        341,
+        277
+      ]
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "overflow": [],
+      "screen": 320,
+      "frame": [
+        293,
+        277
+      ],
+      "buffer": [
+        293,
+        277
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 1440,
+      "overflow": [],
+      "screen": 1440,
+      "frame": [
+        682,
+        338
+      ],
+      "buffer": [
+        682,
+        338
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 1024,
+      "overflow": [],
+      "screen": 1024,
+      "frame": [
+        495,
+        323
+      ],
+      "buffer": [
+        495,
+        323
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 830,
+      "overflow": [],
+      "screen": 830,
+      "frame": [
+        401,
+        323
+      ],
+      "buffer": [
+        401,
+        323
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 768,
+      "overflow": [],
+      "screen": 768,
+      "frame": [
+        699,
+        383
+      ],
+      "buffer": [
+        699,
+        383
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 390,
+      "overflow": [],
+      "screen": 390,
+      "frame": [
+        355,
+        277
+      ],
+      "buffer": [
+        355,
+        277
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 375,
+      "overflow": [],
+      "screen": 375,
+      "frame": [
+        341,
+        277
+      ],
+      "buffer": [
+        341,
+        277
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 320,
+      "overflow": [],
+      "screen": 320,
+      "frame": [
+        293,
+        277
+      ],
+      "buffer": [
+        293,
+        277
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "name": "gate 1",
+      "ms": 1144,
+      "gates": 1,
+      "outcome": "",
+      "stop": "c102",
+      "active": "c45",
+      "gap": "G1 · 8.597 mm +"
+    },
+    {
+      "name": "no trim",
+      "ms": 1116.9999999999568,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 1117.00 ms −"
+    },
+    {
+      "name": "94 mm",
+      "ms": 1088.7499999999472,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 1088.75 ms −"
+    },
+    {
+      "name": "before contact",
+      "ms": 1088,
+      "gates": 0,
+      "outcome": "",
+      "stop": "c102",
+      "active": "m128",
+      "gap": "G1 · 2.440 mm +"
+    },
+    {
+      "name": "next contact",
+      "ms": 1088.7499999999472,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 1088.75 ms −"
+    },
+    {
+      "name": "same tick tuned",
+      "ms": 1089,
+      "gates": 0,
+      "outcome": "",
+      "stop": "c102",
+      "active": "m128",
+      "gap": "G1 · 11.215 mm +"
+    },
+    {
+      "name": "gate 2",
+      "ms": 2687,
+      "gates": 2,
+      "outcome": "",
+      "stop": "c102",
+      "active": "m128",
+      "gap": "G2 · 2.929 mm −"
+    },
+    {
+      "name": "seed 54",
+      "ms": 24000,
+      "gates": 16,
+      "outcome": "lap",
+      "stop": "c102",
+      "active": "c102",
+      "gap": "Lap min · 2.882 mm +"
+    },
+    {
+      "name": "nominal finish",
+      "ms": 24000,
+      "gates": 16,
+      "outcome": "lap",
+      "stop": "c102",
+      "active": "c102",
+      "gap": "Lap min · 2.929 mm +"
+    },
+    {
+      "name": "fourth raw trial",
+      "ms": 24000,
+      "gates": 16,
+      "outcome": "lap",
+      "stop": "c102",
+      "active": "c102",
+      "gap": "Lap min · 3.129 mm +"
+    },
+    {
+      "name": "二号门",
+      "ms": 2687,
+      "gates": 2,
+      "outcome": "",
+      "stop": "c102",
+      "active": "m128",
+      "gap": "门 2 · 2.929 mm −"
+    },
+    {
+      "name": "autoplay 94 mm",
+      "ms": 1088.7499999999472,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 1088.75 ms −"
+    }
+  ],
+  "cycle": {
+    "stops": 245,
+    "mjStep": [
+      114,
+      153,
+      192,
+      231
+    ]
+  },
+  "digestMismatchBlocked": true
+}

@@ -1,0 +1,34 @@
+{
+  "conan": {
+    "paired.py": "14c1f9e726c95623f3daa4b5a33e8ed3f165e8e150436ebc6cb49ca4b155cf48",
+    "seven.py": "30b53b4b79fe3bb17d52630e652fb20b560fcd96762e350abc7dccb507d72bf4",
+    "phase48.py": "798caedea9c9e7781053ef3650022de634e5db74047d65acbb5b365270248c15",
+    "dynamics.py": "66288e99cf886935f942f53939c44427946940c88b305b4ff3ed3327c7c3d3ed",
+    "catch_check.py": "62afb8e83115f0472f5a568727be1279021618fcef1111a0efedd34e45ebc6fa",
+    "hour_compare.py": "da93c7272adc220b6c9bda2781bf853f24171bc4a25c965e05da296ae39d45b7",
+    "sixscreen.py": "18f3af7eb1dd3b6b3ab1a3234085e6d1760d600336d8c87b39c308d022566d8d",
+    "sixvalidate.py": "7eb05c46103cde7267b8ae6618ffb1807e6537d5a83ee549bfbc4a2a2990495c",
+    "LICENSE": "faeb369d1e2f304933b1ca1d630fe2c82fc0b288ad76d4bf6d3210b12f24c44b",
+    "evidence/catch_check.csv": "bc09d1adad03d470a78647cc34caf5b84474ff07b941b30d1c976f555fbfad45",
+    "evidence/seven.csv": "257404a629c2783b005293795876d7f08a7f60d75b02156c6e5145164861705a",
+    "evidence/hour78.csv": "14cc64b90a44ddd237586584a23a632a180387eff493e222bf685d64ae15b67c"
+  },
+  "unitree": {
+    "eval.py": "9130a1f182bdc7e12cc4635c536236ebbe925ad14209e1d6a874ff2af6d86205",
+    "365b.py": "03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b",
+    "365b-thick.py": "856e02999b8ace66e52a9cb970f21fcc03d5f7cbc7e811b0c8d4696e3ff6c19e",
+    "scene.npz": "04d32013c179d2f3272e0d4bb07e473465a25f9193ab30be94ae449903fd22cc"
+  },
+  "noesis": {
+    "src/parser.rs": "7ffe2e410cdf11a437bc727c0bf4846ec894c8589e522c48a55c2ff0ee2fa391",
+    "src/base85.rs": "7974d43a0b692cbde3d51e2d7a1eca40f3ab26b1dc3a6ff0864996d3bd7c528c",
+    "src/binary.rs": "64cd0e6326de38b4684fa5b988199bbecda8d548d0bdc4a98c2d6fd5ae1903be",
+    "src/vm.rs": "451f1df2d8558c139f050bd5aa330549e598d0702fcf04e470cb4fe304eada30",
+    "src/ir.rs": "187b2ee04c993a3ebf99e161f62892b8d834bfd3dd061b5ce71ae5c60e71dc09",
+    "tests/pen_spin_parity.rs": "e635b546520c1112379e650555c0401456c7b2992d2149a201414a3b3ac7c92f",
+    "examples/dex_pen_spin.noe": "58d895c76cc8081c9d3c067389d2f9c668f1535fd5a6b538a5bd2d659dc56049",
+    "examples/dex_pen_spin_thick.noe": "e8fa7fece026a7659cc160b3bc8b21bc32b356479f31c067f7085f142ff67815",
+    "examples/reflex_classifier.noe": "2c0dc387e243d8d5f7aad3c4f87afb0ddfac356be5fd95e7f4152339f96d8f64",
+    "LICENSE-MIT": "86994caa3d6166db451727845a5acbeb909535c898e12e20d92d030331e0531c"
+  }
+}

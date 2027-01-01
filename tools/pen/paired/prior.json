@@ -1,0 +1,61 @@
+{
+  "128": {
+    "releases": 128,
+    "sources": {
+      "selection.csv": "de38b6de3d3c8c3816e91d60d3e0aa00c7df3db36144e86be6f6e67b65b026c0",
+      "native.csv": "cb9e635e66ed1369f9bed63f1998ce27f394f9f479c7bf7db5530ffaa28df317"
+    },
+    "compared": {
+      "chrome": {
+        "startTickChanges": [],
+        "passChanges": [],
+        "twoDecimalChanges": [],
+        "firstFloorOrTimeoutChanges": []
+      },
+      "native": {
+        "startTickChanges": [],
+        "passChanges": [],
+        "twoDecimalChanges": []
+      }
+    }
+  },
+  "1024": {
+    "releases": 1024,
+    "sources": {
+      "validation.csv": "1c02acdbb364f0b5109b8820e21a4de70c0f4eb7a9a40d28536fab27e4df7669",
+      "native-validation.csv": "052d2f7e7baec3f773bd7aecb7fc32acf8cb665975d3278d856d1d3027868166"
+    },
+    "compared": {
+      "chrome": {
+        "startTickChanges": [],
+        "passChanges": [],
+        "twoDecimalChanges": [],
+        "firstFloorOrTimeoutChanges": []
+      },
+      "native": {
+        "startTickChanges": [],
+        "passChanges": [],
+        "twoDecimalChanges": []
+      }
+    }
+  },
+  "adjusted": {
+    "releases": 128,
+    "sources": {
+      "grips.csv": "337c981f64ed847cec5a6326a5f6ad48f43576c87142d3170ccbdc611a5bdafc"
+    },
+    "compared": {
+      "chrome": {
+        "startTickChanges": [],
+        "passChanges": [],
+        "twoDecimalChanges": [],
+        "firstFloorOrTimeoutChanges": []
+      },
+      "native": {
+        "startTickChanges": [],
+        "passChanges": [],
+        "twoDecimalChanges": []
+      }
+    }
+  }
+}

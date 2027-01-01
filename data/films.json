@@ -959,6 +959,16 @@
       "url": "https://xuyangzz.github.io/images/so101-cube-plate/force.mp4",
       "source": "https://xuyangzz.github.io/projects/so101-cube-plate.en.html",
       "clip": "cube/force"
+    },
+    {
+      "kind": "gif",
+      "label": [
+        "Real arm · One scored clip and two rehearsals",
+        "真机 · 一段计分与两段排练"
+      ],
+      "source": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/3d47aa4e438d3831618dc998a7880869fbf47819/docs/three_tasks.gif",
+      "url": "https://raw.githubusercontent.com/XuyangZz/heuristic-learning-swap-stack-so101/3d47aa4e438d3831618dc998a7880869fbf47819/docs/three_tasks.gif",
+      "clip": "overview/three-tasks"
     }
   ],
   "pen": [
@@ -2886,6 +2896,14 @@
         "MuJoCo 双手处理盘子"
       ],
       "source": "https://x.com/frankzydou/status/2138355072912527860"
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/frankzydou/status/2138498662552445236",
+      "label": [
+        "Separate test · Changing plate brittleness",
+        "另一次仿真 · 改变盘子的脆性"
+      ]
     }
   ],
   "swiftvo": [
@@ -3828,6 +3846,24 @@
         "Python v10 · One physical trial in 56.36 s",
         "Python 第 10 版 · 一次真机试验，56.36 秒"
       ]
+    },
+    {
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/AidenNovak/open-heuristic-lab/ef036c1f7aaf6499c2457ea43bdaf4d26270d0fa/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/media/lut_v1_tricam.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/ef036c1f7aaf6499c2457ea43bdaf4d26270d0fa/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/README.md#L30-L34",
+      "label": [
+        "Lookup tables · An empty grasp and a retry in 78.67 s",
+        "查表版 · 首次抓空后重试，用时 78.67 秒"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/AidenNovak/open-heuristic-lab/ef036c1f7aaf6499c2457ea43bdaf4d26270d0fa/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/media/v11_tricam.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/ef036c1f7aaf6499c2457ea43bdaf4d26270d0fa/03-heuristic-learning-experiments/exp5-pa-minimal-and-pure-c/README.md#L116-L120",
+      "label": [
+        "Inline tables · Both letters moved on the first attempt in 96.76 s",
+        "内联查表版 · 两个字母均首抓成功，用时 96.76 秒"
+      ]
     }
   ],
   "go2-depth": [
@@ -3975,6 +4011,131 @@
       "label": [
         "Two clips of the simulated JEPA task",
         "JEPA 任务的两段仿真演示"
+      ]
+    }
+  ],
+  "pochen-jepa": [
+    {
+      "label": [
+        "Five tasks · full reel",
+        "五项任务 · 完整演示"
+      ],
+      "kind": "video",
+      "source": "https://github.com/pochenai/jepa/blob/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/five-tasks.mp4",
+      "url": "https://raw.githubusercontent.com/pochenai/jepa/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/five-tasks.mp4"
+    },
+    {
+      "label": [
+        "Arrange the letters",
+        "排列字母"
+      ],
+      "kind": "video",
+      "source": "https://github.com/pochenai/jepa/blob/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/jepa.mp4",
+      "url": "https://raw.githubusercontent.com/pochenai/jepa/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/jepa.mp4"
+    },
+    {
+      "label": [
+        "Turn one cube face",
+        "转动魔方一面"
+      ],
+      "kind": "video",
+      "source": "https://github.com/pochenai/jepa/blob/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/cube_turn.mp4",
+      "url": "https://raw.githubusercontent.com/pochenai/jepa/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/cube_turn.mp4"
+    },
+    {
+      "label": [
+        "Insert both markers",
+        "插入两支白板笔"
+      ],
+      "kind": "video",
+      "source": "https://github.com/pochenai/jepa/blob/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/marker_insertion.mp4",
+      "url": "https://raw.githubusercontent.com/pochenai/jepa/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/marker_insertion.mp4"
+    },
+    {
+      "label": [
+        "Seat an earbud and close the lid",
+        "耳机入盒并合盖"
+      ],
+      "kind": "video",
+      "source": "https://github.com/pochenai/jepa/blob/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/airpods_insertion.mp4",
+      "url": "https://raw.githubusercontent.com/pochenai/jepa/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/airpods_insertion.mp4"
+    },
+    {
+      "label": [
+        "Recover after two displacements",
+        "两次移位后恢复"
+      ],
+      "kind": "video",
+      "source": "https://github.com/pochenai/jepa/blob/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/jepa_perturbation.mp4",
+      "url": "https://raw.githubusercontent.com/pochenai/jepa/dd550e4c0ac5128033f4c585c84a1679c9c413e8/media/jepa_perturbation.mp4"
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/pochenai/status/2138903989496488126",
+      "label": [
+        "Author’s clip",
+        "作者短片"
+      ]
+    }
+  ],
+  "nerogolf": [
+    {
+      "kind": "video",
+      "source": "https://github.com/yusenthebot/GraspByCode/blob/bde6ded5bc0a2cdc97c6215ded418e6f6e8dee51/docs/demo/grasp-cost.mp4",
+      "url": "https://raw.githubusercontent.com/yusenthebot/GraspByCode/bde6ded5bc0a2cdc97c6215ded418e6f6e8dee51/docs/demo/grasp-cost.mp4",
+      "label": [
+        "Grip depth · 15 objects at 4× speed",
+        "抓取深度 · 15 件物品，4 倍速"
+      ]
+    }
+  ],
+  "nerone": [
+    {
+      "kind": "video",
+      "source": "https://github.com/yusenthebot/GraspByCode/blob/bde6ded5bc0a2cdc97c6215ded418e6f6e8dee51/docs/demo/one-score.mp4",
+      "url": "https://raw.githubusercontent.com/yusenthebot/GraspByCode/bde6ded5bc0a2cdc97c6215ded418e6f6e8dee51/docs/demo/one-score.mp4",
+      "label": [
+        "Earlier rule · The scissors experiment",
+        "早期规则 · 剪刀实验"
+      ]
+    }
+  ],
+  "simon-wbt": [
+    {
+      "kind": "x",
+      "source": "https://x.com/RunpeiDong/status/2138923164969398400",
+      "label": [
+        "G1 whole-body tracking · simulation",
+        "G1 全身跟踪 · 仿真"
+      ]
+    }
+  ],
+  "univtac": [
+    {
+      "kind": "x",
+      "source": "https://x.com/WenxinChen06/status/2138929038731210880",
+      "label": [
+        "The hidden slant · failed insertion",
+        "孔道倾斜 · 插入失败"
+      ]
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/WenxinChen06/status/2138929050802331925",
+      "label": [
+        "Early release · insertion",
+        "提前松手 · 插入"
+      ]
+    }
+  ],
+  "zllm-gait": [
+    {
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/missionhub-oss/zllm/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait/media/indoor.mp4",
+      "source": "https://github.com/missionhub-oss/zllm/blob/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait/README.md#L3-L19",
+      "label": [
+        "Indoor circuit · Seed 112, 107 s",
+        "室内连续动作 · 种子 112，107 秒"
       ]
     }
   ]

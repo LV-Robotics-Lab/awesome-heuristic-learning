@@ -1,0 +1,242 @@
+{
+  "scope": "Independent reconstruction with the two observed endpoints at each interval",
+  "versions": {
+    "python": "3.12.15",
+    "node": "v26.15.0",
+    "chrome": "159.0.8154.113",
+    "host": "darwin arm64"
+  },
+  "tests": [
+    {
+      "hz": 5,
+      "changed": false,
+      "runs": 9
+    },
+    {
+      "hz": 5,
+      "changed": true,
+      "runs": 9
+    },
+    {
+      "hz": 1,
+      "changed": false,
+      "runs": 9
+    },
+    {
+      "hz": 1,
+      "changed": true,
+      "runs": 9
+    }
+  ],
+  "coverage": {
+    "fixed": 194400,
+    "manual": 194400,
+    "per_runtime": true
+  },
+  "peaks": {
+    "fixed": {
+      "node": 7.815970093361102e-14,
+      "chrome": 7.815970093361102e-14
+    },
+    "manual": {
+      "node": 7.105427357601002e-14,
+      "chrome": 7.105427357601002e-14
+    }
+  },
+  "holdout": [
+    {
+      "hz": 5,
+      "law": "none",
+      "points": 18000,
+      "python": 8.61557838456353,
+      "node": 8.615578384563543,
+      "chrome": 8.615578384563543
+    },
+    {
+      "hz": 5,
+      "law": "proportional",
+      "points": 18000,
+      "python": 0.4885799977485881,
+      "node": 0.4885799977485867,
+      "chrome": 0.48857999774858824
+    },
+    {
+      "hz": 5,
+      "law": "constant",
+      "points": 18000,
+      "python": 4.199613416069554,
+      "node": 4.199613416069585,
+      "chrome": 4.199613416069585
+    },
+    {
+      "hz": 1,
+      "law": "none",
+      "points": 3600,
+      "python": 8.622876108472482,
+      "node": 8.622876108472488,
+      "chrome": 8.622876108472488
+    },
+    {
+      "hz": 1,
+      "law": "proportional",
+      "points": 3600,
+      "python": 0.4891342964563287,
+      "node": 0.4891342964563253,
+      "chrome": 0.48913429645632484
+    },
+    {
+      "hz": 1,
+      "law": "constant",
+      "points": 3600,
+      "python": 4.2027240824742815,
+      "node": 4.2027240824743055,
+      "chrome": 4.2027240824743055
+    }
+  ],
+  "lastMinuteTC3": [
+    {
+      "hz": 5,
+      "trial": "100al1",
+      "law": "none",
+      "tc3": 54.87818292429495,
+      "measured": 42.02860465116281,
+      "nLast": 301
+    },
+    {
+      "hz": 5,
+      "trial": "100al2",
+      "law": "none",
+      "tc3": 54.47103286388615,
+      "measured": 41.994518272425196,
+      "nLast": 301
+    },
+    {
+      "hz": 5,
+      "trial": "100al3",
+      "law": "none",
+      "tc3": 55.61315312942777,
+      "measured": 42.939368770764105,
+      "nLast": 301
+    },
+    {
+      "hz": 5,
+      "trial": "100al1",
+      "law": "proportional",
+      "tc3": 42.690388761003604,
+      "measured": 42.02860465116281,
+      "nLast": 301
+    },
+    {
+      "hz": 5,
+      "trial": "100al2",
+      "law": "proportional",
+      "tc3": 42.39507651135469,
+      "measured": 41.994518272425196,
+      "nLast": 301
+    },
+    {
+      "hz": 5,
+      "trial": "100al3",
+      "law": "proportional",
+      "tc3": 43.28408431552187,
+      "measured": 42.939368770764105,
+      "nLast": 301
+    },
+    {
+      "hz": 5,
+      "trial": "100al1",
+      "law": "constant",
+      "tc3": 48.28094458952887,
+      "measured": 42.02860465116281,
+      "nLast": 301
+    },
+    {
+      "hz": 5,
+      "trial": "100al2",
+      "law": "constant",
+      "tc3": 47.92448530951083,
+      "measured": 41.994518272425196,
+      "nLast": 301
+    },
+    {
+      "hz": 5,
+      "trial": "100al3",
+      "law": "constant",
+      "tc3": 49.07509259774883,
+      "measured": 42.939368770764105,
+      "nLast": 301
+    },
+    {
+      "hz": 1,
+      "trial": "100al1",
+      "law": "none",
+      "tc3": 54.87511201503249,
+      "measured": 42.02688524590167,
+      "nLast": 61
+    },
+    {
+      "hz": 1,
+      "trial": "100al2",
+      "law": "none",
+      "tc3": 54.469563335620656,
+      "measured": 41.996885245901645,
+      "nLast": 61
+    },
+    {
+      "hz": 1,
+      "trial": "100al3",
+      "law": "none",
+      "tc3": 55.61545103459043,
+      "measured": 42.93573770491803,
+      "nLast": 61
+    },
+    {
+      "hz": 1,
+      "trial": "100al1",
+      "law": "proportional",
+      "tc3": 42.68807524983802,
+      "measured": 42.02688524590167,
+      "nLast": 61
+    },
+    {
+      "hz": 1,
+      "trial": "100al2",
+      "law": "proportional",
+      "tc3": 42.393335064517416,
+      "measured": 41.996885245901645,
+      "nLast": 61
+    },
+    {
+      "hz": 1,
+      "trial": "100al3",
+      "law": "proportional",
+      "tc3": 43.28394370157509,
+      "measured": 42.93573770491803,
+      "nLast": 61
+    },
+    {
+      "hz": 1,
+      "trial": "100al1",
+      "law": "constant",
+      "tc3": 48.23419815402672,
+      "measured": 42.02688524590167,
+      "nLast": 61
+    },
+    {
+      "hz": 1,
+      "trial": "100al2",
+      "law": "constant",
+      "tc3": 47.88173912716428,
+      "measured": 41.996885245901645,
+      "nLast": 61
+    },
+    {
+      "hz": 1,
+      "trial": "100al3",
+      "law": "constant",
+      "tc3": 49.034099782166315,
+      "measured": 42.93573770491803,
+      "nLast": 61
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "shape": [
+    9,
+    1501,
+    6
+  ],
+  "bytes": 162108,
+  "sha256": "22561d286ed57a1107b49c892f710f84e90f0ea1ecc45734557a7b26948c3745",
+  "measured_temperatures": 81054,
+  "archive_verified": true,
+  "held_out_interior_predictions_per_model_5Hz": 18000,
+  "fixed_coefficients": 194400,
+  "perturbed_coefficients": 194400,
+  "stationary_profile": "passed",
+  "initial_condition": "passed",
+  "withheld_targets": "passed",
+  "future_endpoints": "passed",
+  "test_split": "passed",
+  "pooled_error_both_rates": "passed",
+  "python": "3.12.15"
+}

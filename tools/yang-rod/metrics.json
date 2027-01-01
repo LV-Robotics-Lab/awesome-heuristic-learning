@@ -1,0 +1,166 @@
+{
+  "train": [
+    "50al1.csv",
+    "50al2.csv",
+    "50al3.csv",
+    "75al1.csv",
+    "75al2.csv",
+    "75al3.csv"
+  ],
+  "test": [
+    "100al1.csv",
+    "100al2.csv",
+    "100al3.csv"
+  ],
+  "numpy": "2.4.6",
+  "scipy": "1.18.1",
+  "boundary": "Independent refit from nine public data files. The author did not specify the original parameter bounds or the numerical scheme, so the matching rounded RMSEs do not establish algorithm identity.",
+  "method": "Continuous-time diffusion with linearly interpolated measured endpoints, arithmetic mean squared error over four internal sensors and all forecast times. Positive rates. No upper bounds, including for the alternative constant-loss control.",
+  "reported_in_article": {
+    "none": 8.62,
+    "proportional": 0.49,
+    "constant": 4.2
+  },
+  "full_rate": {
+    "dt_s": 0.2,
+    "drop_t0": true,
+    "none": {
+      "parameters": [
+        0.10673533628949386
+      ],
+      "rmse_train": 5.255048007771269,
+      "rmse_test": 8.615578384563536,
+      "per_test": [
+        8.668117001485488,
+        8.566976511958776,
+        8.611343321095736
+      ],
+      "TC3_last_min": [
+        54.87818292429495,
+        54.47103286388613,
+        55.613153129427744
+      ],
+      "success": true,
+      "evals": 39,
+      "stop": "`ftol` termination condition is satisfied."
+    },
+    "proportional": {
+      "parameters": [
+        0.6605153729174313,
+        0.06729771668019877
+      ],
+      "rmse_train": 0.30445044924365744,
+      "rmse_test": 0.48857999774858796,
+      "per_test": [
+        0.47368738880677186,
+        0.47629171824287414,
+        0.5146821343496425
+      ],
+      "TC3_last_min": [
+        42.69038876100359,
+        42.39507651135467,
+        43.28408431552185
+      ],
+      "success": true,
+      "evals": 7,
+      "stop": "`ftol` termination condition is satisfied."
+    },
+    "constant": {
+      "parameters": [
+        6.121457873025904,
+        13.427567199250682
+      ],
+      "rmse_train": 1.797136420596261,
+      "rmse_test": 4.199613416069552,
+      "per_test": [
+        4.278929468819748,
+        4.125963566136702,
+        4.1925464559230115
+      ],
+      "TC3_last_min": [
+        48.28094458952882,
+        47.9244853095108,
+        49.07509259774879
+      ],
+      "success": true,
+      "evals": 24,
+      "stop": "`ftol` termination condition is satisfied."
+    },
+    "measured_TC3_last_min": [
+      42.02860465116281,
+      41.994518272425196,
+      42.939368770764105
+    ]
+  },
+  "coarser_sensitivity": {
+    "dt_s": 1.0,
+    "drop_t0": true,
+    "none": {
+      "parameters": [
+        0.10668893985800422
+      ],
+      "rmse_train": 5.260126389288115,
+      "rmse_test": 8.62287610847248,
+      "per_test": [
+        8.672824981089354,
+        8.574583529012099,
+        8.620939699219768
+      ],
+      "TC3_last_min": [
+        54.875112015032485,
+        54.469563335620656,
+        55.61545103459042
+      ],
+      "success": true,
+      "evals": 39,
+      "stop": "`ftol` termination condition is satisfied."
+    },
+    "proportional": {
+      "parameters": [
+        0.6613085215252406,
+        0.06738618515869621
+      ],
+      "rmse_train": 0.3047126770178413,
+      "rmse_test": 0.4891342964563288,
+      "per_test": [
+        0.47550826648502514,
+        0.4774309553285032,
+        0.5135257065697904
+      ],
+      "TC3_last_min": [
+        42.68807524983798,
+        42.393335064517366,
+        43.283943701575055
+      ],
+      "success": true,
+      "evals": 7,
+      "stop": "`ftol` termination condition is satisfied."
+    },
+    "constant": {
+      "parameters": [
+        1158767.9231343507,
+        2558888.2899896665
+      ],
+      "rmse_train": 1.7858563452454108,
+      "rmse_test": 4.202724082474281,
+      "per_test": [
+        4.279603954430433,
+        4.130105068315241,
+        4.197128930367521
+      ],
+      "TC3_last_min": [
+        48.2341981540267,
+        47.881739127164245,
+        49.034099782166265
+      ],
+      "success": true,
+      "evals": 43,
+      "stop": "`gtol` termination condition is satisfied."
+    },
+    "measured_TC3_last_min": [
+      42.02688524590167,
+      41.996885245901645,
+      42.93573770491803
+    ]
+  }
+}

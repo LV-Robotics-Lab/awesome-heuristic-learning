@@ -1,0 +1,223 @@
+"""Run both checked 365 B programs intact. Pen Spin Lab uses the original
+phase library, replacement function, normal planner and hour schedule.
+The browser supplies model geometry, observations, integration and scoring.
+"""
+import ast
+import copy
+import hashlib
+from hashlib import sha256
+import json
+from pathlib import Path
+from runpy import run_path
+import sys
+
+import numpy as np
+
+ROOT = Path("/paired")
+POLICY = ROOT / ("365b-thick.py" if _wide else "365b.py")
+calls = []
+commands = None
+result = None
+base = None
+records = {}
+mode = _variant
+program = run_path(str(POLICY))["play"]
+
+# Read the numerical subexpression before +i directly from the verified
+# single-line Python file. This second calculation explains its rounding
+# boundary only. Commands come from play, never from this diagnostic.
+tree = ast.parse(POLICY.read_text())
+offset = next(n.left for n in ast.walk(tree)
+              if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add)
+              and isinstance(n.right, ast.Name) and n.right.id == 'i')
+inspector = ast.parse('def read_offset(e): return 0')
+inspector.body[0].body[0].value = offset
+exec(compile(inspector, '<read-only phase inspector>', 'exec'), globals())
+
+
+def section(name):
+    if name not in records:
+        path = ROOT / (name + ".py")
+        records[name] = ast.parse(path.read_text(), str(path))
+    return records[name]
+
+
+def retrieve(file, name):
+    return copy.deepcopy(next(n for n in ast.walk(section(file))
+                              if isinstance(n, ast.FunctionDef) and n.name == name))
+
+
+def install(file, nodes):
+    block = ast.fix_missing_locations(ast.Module(body=nodes, type_ignores=[]))
+    exec(compile(block, str(ROOT / (file + ".py")), "exec"), globals())
+
+
+def point(line, expression):
+    row = ast.parse(f"yield ({line},{expression})").body[0]
+    return ast.increment_lineno(row, line-1)
+
+
+def instrument(fn, stops):
+    class Mark(ast.NodeTransformer):
+        def visit_Assign(self, node):
+            if node.lineno in stops:
+                return [node, point(node.lineno, stops[node.lineno])]
+            return node
+    return Mark().visit(fn)
+
+
+if _seven:
+    install("phase48", [retrieve("phase48", n) for n in ("digest", "net", "library")])
+    planner = retrieve("dynamics", "plan")
+    FINGERS = ["index", "middle", "ring", "little", "thumb"]
+    install("dynamics", [instrument(planner, {
+        29: "cut", 30: "list(p.shape)", 32: "float(old[0])",
+        43: "width", 44: "len(cycle)"
+    })])
+    change = retrieve("seven", "edit")
+    install("seven", [instrument(change, {
+        18: "pose", 19: "cut", 20: "len(cycle)", 21: "np.flatnonzero(mask).tolist()",
+        22: "float(cycle[mask][0,0])"
+    })])
+    # Only the command construction block from hour_compare.measure.
+    # Reference-file assertions, reader and solver stay outside this code.
+    hour = ast.parse("def hour_schedule(loops,k,npose):\n return None").body[0]
+    hour.body = [n for n in retrieve("hour_compare", "measure").body if 37 <= n.lineno <= 46]
+    for node in hour.body:
+        if node.lineno == 41:
+            node.body = [s for s in node.body if s.lineno != 43]
+    hour.body.append(ast.increment_lineno(ast.parse("return left,right,cut").body[0], 45))
+    install("hour_compare", [instrument(hour, {
+        37: "len(orig)", 38: "cut", 39: "len(right)", 42: "float(right[0,0])",
+        45: "len(left)"
+    })])
+    # Lines 14–15 compute the two prefix windows. The live solver supplies
+    # the axes. This helper is used only on the original eight-pose prefix.
+    trial = ast.parse("def windows(u):\n return None").body[0]
+    trial.body = [n for n in retrieve("catch_check", "score").body if 14 <= n.lineno <= 15]
+    trial.body.append(ast.increment_lineno(ast.parse("return start,last").body[0], 15))
+    install("catch_check", [trial])
+
+
+def trace_call(code, offset, callable_, arg):
+    if not code.co_filename.startswith("/paired/"):
+        return
+    label = getattr(callable_, "__name__", "")
+    if not label or label in ("point", "locals", "event", "_stop"):
+        return
+    owner = "play" if code.co_name == "<lambda>" else code.co_name
+    if label == "<lambda>":
+        return
+    if owner == "play":
+        if label in ("range", "ord", "int"):
+            calls.append(("library › " if calls and calls[0] == "library" else "") + "play › " + label)
+        return
+    if label in ("roll", "repeat", "array", "unique", "arange", "vdot", "asarray",
+                 "imag", "shape", "array_equal", "flatnonzero"):
+        label = "np." + label
+    if owner == "net" and calls and calls[0] == "windows":
+        owner = "windows › net"
+    if owner == "digest":
+        owner = "library › digest" if calls and calls[0] == "library" else "digest"
+    calls.append(owner + " › " + label)
+
+
+def trace_start(code, offset):
+    if code.co_filename == str(POLICY) and code.co_name == "<lambda>":
+        calls.append(("library › " if calls and calls[0] == "library" else "") + "play")
+
+
+def watch(fn, *args):
+    m = sys.monitoring
+    tool = m.PROFILER_ID
+    m.use_tool_id(tool, "paired-programs")
+    try:
+        m.register_callback(tool, m.events.CALL, trace_call)
+        m.register_callback(tool, m.events.PY_START, trace_start)
+        m.set_events(tool, m.events.CALL | m.events.PY_START)
+        return fn(*args)
+    finally:
+        m.set_events(tool, 0)
+        m.register_callback(tool, m.events.CALL, None)
+        m.register_callback(tool, m.events.PY_START, None)
+        m.free_tool_id(tool)
+
+
+def event(key, value, owner):
+    item = json.dumps(dict(key=str(key), value=value, owner=owner, calls=calls),
+                      allow_nan=False, separators=(",", ":"))
+    calls.clear()
+    return item
+
+
+def stream(text):
+    global base, commands, result
+    calls.clear()
+    base = commands = result = None
+    eye = list(np.asarray(json.loads(text), dtype=np.float64))
+    if _seven:
+        calls.append("library")
+        play, loops, keys = watch(library, ROOT)
+        yield event("library", len(keys), "library")
+    else:
+        play = program
+    intro, orig = watch(play, eye)
+    assert not intro and len(orig) == 48
+    base = np.array(orig, dtype="<f8")
+    assert base.shape == (48, 22) and np.isfinite(base).all()
+    yield event("play", len(orig), "play")
+    calls.append("read_offset")
+    yield event("offset", float(read_offset(eye)), "read_offset")
+    if not _seven:
+        commands = base
+        return
+    calls.append("digest")
+    k = keys[watch(digest, orig)]
+    yield event("key", k, "digest")
+
+    if _hour:
+        gen, name = hour_schedule(loops, k, 8 if mode == "normal" else 7), "hour_schedule"
+    elif mode == "normal":
+        gen, name = plan(None, loops[k], k, mode), "plan"
+    else:
+        gen, name = edit(None, loops[k], k, mode), "edit"
+    calls.append(name)
+    while True:
+        try:
+            n, x = watch(next, gen)
+        except StopIteration as done:
+            left, right, cut = done.value
+            break
+        yield event(n, x, name)
+    assert len(left) == cut and right.shape == (48, 22)
+    commands = np.concatenate((left, right), axis=0)
+    calls.append("np.concatenate")
+    result = [cut, len(right)]
+    yield event("join", result, "adapter")
+
+
+def plain(text):
+    # Verification only. No state from the instrumented program is reused.
+    eye = list(np.asarray(json.loads(text), dtype=np.float64))
+    head, loop = run_path(str(POLICY))["play"](eye)
+    assert not head
+    ref = np.asarray(loop, dtype="<f8")
+    return sha256(ref.tobytes()).hexdigest()
+
+
+def signature(arr):
+    """Hash outputs or the common physical prefix for independent inspection."""
+    data = np.asarray(arr.to_py(), dtype="<f8")
+    return sha256(data.tobytes()).hexdigest()
+
+
+def meter(arr, kind):
+    calls.clear()
+    u = np.asarray(arr.to_py(), dtype=np.float64).reshape(-1, 3)
+    if kind == "check":
+        calls.append("windows")
+        values = watch(windows, u)
+    else:
+        calls.append("net")
+        values = watch(net, u)
+    return event(kind, values, "windows" if kind == "check" else "net")

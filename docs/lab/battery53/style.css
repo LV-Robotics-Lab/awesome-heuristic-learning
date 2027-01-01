@@ -117,3 +117,10 @@
  .bc-line code,.bc-line output{font-size:11px}
  .bc-result-list>*{font-size:10px;grid-template-columns:1.8fr .65fr .9fr .9fr}
 }
+
+@media(max-width:490px){
+ .battery53 .stage-head:has(.measure-picker){padding-inline:6px;gap:4px}
+ .battery53 .stage-head:has(.measure-picker) select{font-size:11.5px;padding-inline:3px}
+ .battery53 .stage-head .measure-picker{flex:.9}
+ .battery53 .stage-head:has(.measure-picker) .bc-cell{flex:1.66}
+}

@@ -204,7 +204,7 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-RUNNABLE = {'battery53','microduck-kaiwen','g1bike','novak-jepa','libero-67kb','twintable','s10piper','green-j','sharpa-walk','novak101','hl879','g1world','offline-browser','retry','domino','pushjepa','inkmatch','g1-dishes','hog979','promptpo','skydio','exoplanet','algodig','myo-reach','sharpa-lift','o1','baxter','ocr','g1nav','nerone','mmpga','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'yang-rod','battery53','microduck-kaiwen','g1bike','novak-jepa','libero-67kb','twintable','s10piper','green-j','sharpa-walk','novak101','hl879','g1world','offline-browser','retry','domino','pushjepa','inkmatch','g1-dishes','hog979','promptpo','skydio','q4flight','exoplanet','algodig','myo-reach','sharpa-lift','o1','baxter','ocr','g1nav','nerone','mmpga','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 # Alternate programs share an existing simulation and its tab.
 VARIANTS = {
     'hl-playground': {'demo': 'drive', 'query': 'traffic=line'},
@@ -214,6 +214,8 @@ VARIANTS = {
     'zou4': {'demo': 'go2', 'query': 'walk=gerald&test=main&seed=5000000'},
     'hl-extensions': {'demo': 'baxter', 'query': 'rack=demo'},
     'rulf': {'demo': 'pen', 'query': 'grip=rulf&seed=4024983466'},
+    'pen-phase': {'demo': 'pen', 'query': 'grip=seven&seed=1034312'},
+    'noesis-pen': {'demo': 'pen', 'query': 'grip=noesis&seed=10075554'},
     'pen30019': {'demo': 'pen', 'query': 'grip=whole&seed=11937687497'},
     'pen-reach': {'demo': 'pen', 'query': 'grip=reach&seed=88000000'},
     'richard': {'demo': 'jepa-copula', 'query': 'task=disturb&revision=richard&push=2&layout=20007'},
@@ -384,9 +386,15 @@ def related_sources(related, site, lang):
     count = len(related)
     title = (f'Browse {count} related sources', f'浏览 {count} 项相关资料')[lang]
     parts = [f'<details>\n<summary><b>{title}</b></summary>']
+    def item(e):
+        label = f'- {link(e["name"][lang], site + "#" + e["id"])} <sub>{e["author"]}</sub>'
+        if e['id'] in VARIANTS:
+            variant = VARIANTS[e['id']]
+            href = SITE + ('?lang=zh&' if lang else '?') + variant['query'] + '#' + variant['demo']
+            label += ' · ' + link(('Run', '运行')[lang], href)
+        return label
     for category, names in GROUPS.items():
-        rows = [f'- {link(e["name"][lang], site + "#" + e["id"])} <sub>{e["author"]}</sub>'
-                for e in related if e['category'] == category]
+        rows = [item(e) for e in related if e['category'] == category]
         if rows:
             parts.extend([f'**{names[lang]}**', '\n'.join(rows)])
     parts.append('</details>')
@@ -424,8 +432,8 @@ def render(entries,media,results,lang,related,bibtex):
                            '转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。'))
         if category=='weights':
             wsp = SITE+'wsp/'+('?lang=zh' if lang else '')
-            parts.append(t(f'The [weight-space index]({wsp}) compares 349 works. See which ones use feedback to revise a program and which ones edit a network directly.',
-                           f'[权重空间编程索引]({wsp})涵盖 349 项工作，可按证据区分哪些用反馈修改程序、哪些直接修改网络。'))
+            parts.append(t(f'The [weight-space index]({wsp}) compares 350 works. See which ones use feedback to revise a program and which ones edit a network directly.',
+                           f'[权重空间编程索引]({wsp})涵盖 350 项工作，可按证据区分哪些用反馈修改程序、哪些直接修改网络。'))
         if category=='recognition':
             scores = {r['source']:r for r in results['entries'] + results['additional']}
             rows = [t('| MNIST demo | Author | Language | Test accuracy |','| MNIST 来源 | 作者 | 语言 | 测试准确率 |'),

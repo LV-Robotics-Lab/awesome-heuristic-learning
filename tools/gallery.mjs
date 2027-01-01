@@ -9,8 +9,12 @@ const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','b
 const choices=[
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#skydio','3,600'],['?height=30#skydio','236'],['?height=100#skydio','3,600'],
+  ['#q4flight','1,600'],['?q4Mode=zero#q4flight','64/64'],['?q4Mode=tight#q4flight','94'],
   ['#ocr','1,073'],
+  ['?grip=seven&seed=1034312#pen','1034281'],['?grip=seven-hour&seed=1034312#pen','350.775'],
+  ['?grip=noesis&seed=10075554#pen','1,056'],['?grip=noesis-wide&seed=1845266#pen','1845536'],
   ['?grip=whole&seed=11937687497#pen','2,048'],['?grip=whole-base&seed=11937687497#pen','2,048'],
+  ['#yang-rod','18,000'],['?rodAt=300&rodTC=3&rodModel=none#yang-rod','8.61558'],['?rodHz=1&rodModel=constant#yang-rod','194,400'],
   ['#battery53','14,170'],['?sampleSet=hust#battery53','144,366'],
   ['#g1bike','415'],['?bike=bolted&rider=1&ride=shove-left-150N-at-5s&bikeAt=post#g1bike','420'],
   ['?traffic=line#drive','610,310'],['?traffic=line&track=D-007&pilot=V5&versus=V6#drive','1,168'],

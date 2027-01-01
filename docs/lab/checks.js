@@ -34,6 +34,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The programs use two rounds of built-in proposals. Separate diagnostics show the first lander update and three rejected proposals. These simulations test fixed controllers without model calls or hardware.',
       '控制器来自两轮内置候选。额外诊断展示着陆器的第一次更新，以及另三项被拒候选。仿真测试使用冻结程序，不调用语言模型，也不涉及实机。'),
     'loopback/README.md','loopback/results.csv');
+  if(id==='q4flight')return row('Q4 · ZHT1235456 · MuJoCo 4.2.0',
+    t('Native MuJoCo and Chrome each cleared 64/64 perturbed starts. In a separate 100-lap run each crossed 1,600 gates and completed 10,100 rolls without a contact. The smallest sampled gap was 2.929 mm in that run.',
+      '原生 MuJoCo 和 Chrome 分别通过 64/64 次扰动开局。另一次连续 100 圈实验中，两端都穿过 1,600 道门、完成 10,100 次横滚，零接触。该次最小采样间距为 2.929 毫米。'),
+    t('The circuit starts in flight with full state feedback, reversible motors and no wind. Removing the correction or reducing the opening to 94 mm leads to contact at gate 1. This check covers the circuit in simulation only.',
+      '环线飞行中起步，使用完整状态反馈、双向电机和无风环境。去掉补偿或将短边收窄至 94 毫米，都会撞上首门。仅核验仿真环线。'),
+    'q4flight/README.md','q4flight/verified.csv');
   if(id==='skydio')return row('Skydio X2 · MuJoCo 4.2.0',
     t('We ran the eight Python lines in native MuJoCo. All 3,600 four-motor commands matched the browser port exactly. Each launch completed four forward turns without contact.',
       '原帖的 8 行 Python 在原生 MuJoCo 运行。3,600 拍的四路电机指令逐值与网页移植版相同。三次起飞各完成四次前翻，全程无接触。'),
@@ -723,6 +729,24 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('On 1,024 independent drops, the same loop passed 984 with the wait and 859 without. Only 221 starts triggered the wait. It saved 131 and lost six. Try 1845233 and 1845374. Chrome and native Python agreed throughout.',
       '独立的 1,024 个开局中，同一套循环保留等待通过 984 局，去掉等待通过 859 局。只有 221 局触发等待，救回 131 局，另丢 6 局。试试 1845233 和 1845374。Chrome 和原生 Python 逐局一致。'),
     'pen/stages/README.md','pen/stages/all/trials.csv');
+  if(id==='pen'&&grip?.startsWith('seven-hour'))return row(t('Extra hour · Seven and eight poses','切换后一小时 · 七姿与八姿'),
+    t('Of 112 qualifying releases in Conan’s test, 82 kept spinning for the extra hour with eight poses and 54 with seven. Each ten-second interval needs at least one effective turn.',
+      '原作中有 112 次接笔达到前段要求。再加一小时，八姿通过 82 局，七姿通过 54 局，要求每个十秒窗口至少一圈有效净转量。'),
+    t('We reran seven selected pairs. At 1034312, seven poses passed the minute. The first floor hit came at 350.775 s in the published record, 1,374.180 s on Mac and 2,059.845 s in Chrome.',
+      '本机复测七对。1034312 的七姿版都通过了第一分钟，随后首次触地时刻为原作 350.775 秒、Mac 1,374.180 秒、Chrome 2,059.845 秒。'),
+    'pen/paired/README.md','pen/paired/hour.csv',t('Hour results','逐局时长'));
+  if(id==='pen'&&grip?.startsWith('seven'))return row(t('16 mm · Seven and eight poses','16 毫米 · 七姿与八姿'),
+    t('Across 128 identical releases, Mac and Chrome passed 110 with eight poses, 112 by repeating P7 after the catch, 106 by repeating it from release and none by replacing P3 with P2.',
+      '同样的 128 次释放，八姿通过 110 局，接笔后延长 P7 通过 112 局，从开局就延长通过 106 局，P3 换成 P2 全败。Mac 与 Chrome 逐局判定相同。'),
+    t('The published eight-pose total is 109. At 1034281 the Linux run hit the floor at 49.375 s. Both local runs passed the minute. The other 511 results match.',
+      '原作八姿通过 109 局。1034281 在 Linux 记录中 49.375 秒触地，两次本地复测都通过了一分钟。另 511 个判定一致。'),
+    'pen/paired/README.md','pen/paired/seven.csv',t('Paired releases','逐局对照'));
+  if(id==='pen'&&grip?.startsWith('noesis'))return row(t('Noesis · 324 B and 365 B','Noesis · 324 B 与 365 B'),
+    t('Noesis and Python agreed on all 1,056 angles for 1,152 releases per diameter. Both engines passed the same 1,006 with 16 mm. Both passed 1,015 with 17.6 mm. Two verdicts reversed at 1845266 and 1845536.',
+      '两种笔径各测 1,152 组，Noesis 与 Python 每次返回的 1,056 个目标角完全一致。普通笔两端通过同样的 1,006 局。17.6 毫米版两端都通过 1,015 局，其中 1845266、1845536 的判定互换。'),
+    t('These are independent MuJoCo tests. Each 324 B text encodes to 227 B without the interpreter. Extra release 10075554 crosses a timing boundary and changes 8 of 48 commands.',
+      '这里独立做 MuJoCo 仿真。各 324 字节的源码可编码成 227 字节，不计解释器。额外开局 10075554 刚好跨过取整边界，48 拍中有 8 拍不同。'),
+    'pen/paired/README.md','pen/paired/noesis.csv',t('Paired releases','逐局对照'));
   if(id==='pen'&&grip?.startsWith('whole'))return row(t('16 mm · Whole turns · 1,024 paired releases','16 毫米 · 整圈检查 · 1,024 组配对开局'),
     t('Native matched all 2,048 published scores. The 30,019 B and 365 B programs passed 983 and 911 times, or 982 and 911 with the extra check. The author applied that check only to the larger program.',
       '原生复测逐条对齐原作的 2,048 个分数。30,019 B 和 365 B 各过 983、911 局，追加检查后各过 982、911 局。原作只给较大程序做了这项检查。'),
@@ -1013,6 +1037,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The author also used 257 noise clips without publishing their offsets. The reported 70.9% balanced accuracy remains unverified.',
       '作者另用了 257 段背景噪声，没有公布截取起点，暂时无法核实原文的 70.9% 平衡准确率。'),
     'compact/README.md#speech-commands','compact/speech-list.csv',t('Clip predictions','逐条预测'));
+  if(id==='yang-rod')return row(t('Aluminum rod · Independent solver','铝杆传热 · 独立求解器'),
+    t('At 5 Hz the three held-out 100 °C experiments yield 18,000 errors per equation. The pooled RMSE is 8.61558 °C for diffusion, 0.48858 °C for loss proportional to temperature rise and 4.19961 °C for constant loss.',
+      '按 5 Hz 计算，三次留出的 100 °C 实验每种方程产生 18,000 个误差。仅导热、按温升散热和固定散热的合并均方根误差依次为 8.61558、0.48858、4.19961 °C。'),
+    t('With fixed SciPy fits, Python and Chrome agree within 10⁻⁹ °C on all 194,400 interior predictions at 5 and 1 Hz. Yang reported rounded scores. His solver is unavailable. This test supplies both outer temperature histories at a single airflow.',
+      '固定 SciPy 拟合系数，Python 与 Chrome 在 5 和 1 Hz 下共 194,400 个内部预测值的差异均小于 10⁻⁹ °C。Yang 报告了舍入后的成绩，求解器未公开。实验只有一种风速，给定了两端温度记录。'),
+    'yang-rod/README.md','yang-rod/results.csv',t('Errors by trial','逐次误差'));
   if(id==='battery53')return row(t('Battery health · Python','电池健康 · Python'),
     t('On 14,170 MIT test readings, mean absolute percentage error is 0.309% for the formula and 0.636% averaged over ten archived network runs. The formula has lower error on 20 of 23 cells.',
       'MIT 的 14,170 条测试记录上，公式的平均绝对百分比误差为 0.309%，归档网络十次结果的均值是 0.636%。逐块看，公式在 23 块中的 20 块上误差更低。'),

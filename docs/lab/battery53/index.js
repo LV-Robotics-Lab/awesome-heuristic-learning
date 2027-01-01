@@ -28,7 +28,7 @@ export async function mount(ctx){
     '<div class="bc-bottom"><button class="bc-results"><b></b><span></span>'+svg('right')+'</button>'+
     '<a target="_blank" rel="noopener noreferrer" href="'+ARCHIVE+'">Wang et al. ↗</a></div>'+
     '<div class="bc-sheet" hidden></div>';
-  mountFrame(ctx,{id:'battery53',style:new URL('./style.css',import.meta.url),link:POST,top,html:section});
+  mountFrame(ctx,{id:'battery53',style:new URL('./style.css?v=rod1',import.meta.url),link:POST,top,html:section});
   onFrame?.();
   const bench=$('.bench'),seek=$('.rv-seek'),wait=$('.rv-wait'),run=$('.toggle'),step=$('.step'),reset=$('.reset'),previous=$('.rv-prev');
   const last=$('.rv-end'),dataset=$('.bc-set'),cell=$('.bc-cell'),speed=$('.speed select'),sheet=$('.bc-sheet'),detail=$('.bc-results');

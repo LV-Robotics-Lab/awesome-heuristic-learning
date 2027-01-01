@@ -1,0 +1,17 @@
+{
+  "chrome": "159.0.8154.113",
+  "cases": [
+    {
+      "grip": "seven",
+      "name": "365b.py",
+      "rejectedMutation": true,
+      "acceptedOriginal": true
+    },
+    {
+      "grip": "noesis-wide",
+      "name": "365b-thick.py",
+      "rejectedMutation": true,
+      "acceptedOriginal": true
+    }
+  ]
+}

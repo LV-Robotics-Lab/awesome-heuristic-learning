@@ -159,7 +159,8 @@ window.postLinks = {
     "Limits": "https://x.com/LotusDecoder/status/2137434448136430075",
     "Usage": "https://x.com/LotusDecoder/status/2137434551811015070",
     "Comment": "https://x.com/Trinkle23897/status/2137446937641247145",
-    "X": "https://x.com/LotusDecoder/status/2137430681869492327"
+    "X": "https://x.com/LotusDecoder/status/2137430681869492327",
+    "Development": "https://x.com/LotusDecoder/status/2137434902790545582"
   },
   "pybot": {
     "Code": "https://github.com/huggingface/pybot",
@@ -328,6 +329,10 @@ window.postLinks = {
     "Weng’s question": "https://x.com/Trinkle23897/status/2138824366423257484",
     "Duan’s response": "https://x.com/chenru_duan/status/2138826506575008000"
   },
+  "market1501": {
+    "X": "https://x.com/LiangZheng_06/status/2138555778558816280",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2136741783677829219"
+  },
   "life": {
     "Code": "https://github.com/Open-SSI/life.zip",
     "Context": "https://x.com/yibo_02/status/2137397696864342398",
@@ -355,6 +360,12 @@ window.postLinks = {
   "galaxy-four": {
     "X": "https://x.com/GalaxyGao42/status/2138413115096363384",
     "Author reply": "https://x.com/GalaxyGao42/status/2137883619234562231",
-    "Weng’s post": "https://x.com/Trinkle23897/status/2137820380375261663"
+    "Weng’s post": "https://x.com/Trinkle23897/status/2137820380375261663",
+    "Hardware reply": "https://x.com/GalaxyGao42/status/2138940066777170137"
+  },
+  "climate-o3": {
+    "Code": "https://github.com/rlacombe/LLM-Calibration/blob/cba3b29caa79bc4a5dd162c442818038a6625c9a/xp/xp-20250526/o3-synthetic-heuristic.py",
+    "Author reply": "https://x.com/rlacombe/status/2138935140210610590",
+    "Weng’s post": "https://x.com/Trinkle23897/status/2136741783677829219"
   }
 };

@@ -4,10 +4,10 @@
     "name": "Awesome Weight-Space Programming",
     "owner": "Bo Li",
     "url": "https://github.com/Boom5426/Awesome-Weight-Space-Programming",
-    "revision": "7663976259091df672f0e97ad942066be6f8956e",
-    "catalog": "https://github.com/Boom5426/Awesome-Weight-Space-Programming/blob/7663976259091df672f0e97ad942066be6f8956e/data/entries.json",
-    "notice": "https://github.com/Boom5426/Awesome-Weight-Space-Programming/blob/7663976259091df672f0e97ad942066be6f8956e/LICENSE",
-    "entries": 353
+    "revision": "1a7efdca123cb3c60cc09a91f2b199d40c1fcab8",
+    "catalog": "https://github.com/Boom5426/Awesome-Weight-Space-Programming/blob/1a7efdca123cb3c60cc09a91f2b199d40c1fcab8/data/entries.json",
+    "notice": "https://github.com/Boom5426/Awesome-Weight-Space-Programming/blob/1a7efdca123cb3c60cc09a91f2b199d40c1fcab8/LICENSE",
+    "entries": 354
   },
   "categories": {
     "core": {
@@ -6423,6 +6423,24 @@
       "locator": [
         "Task-level generation · real-world evaluation",
         "任务级生成与真机评测"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "id": "wsp-turkish-audit",
+      "title": "Weight-space programming on Turkish models",
+      "year": 2026,
+      "category": "cross",
+      "reason": [
+        "The ELECTRA-TR sweep ranks weight edits by validation AUC and breaks ties by accuracy. With the original calibration, the chosen edit scored 89.5% versus 89.6% on the held-out in-domain test and tied the baseline at 93.9% on external data.",
+        "ELECTRA-TR 先按验证集 AUC 选权重修改方案，同分再比准确率。沿用原校准时，入选方案在同分布留出集上获 89.5%，基线为 89.6%。外部数据上两者均为 93.9%。"
+      ],
+      "source": "https://github.com/Mohammed-Darrige/wsp-turkish-audit",
+      "evidence": "https://github.com/Mohammed-Darrige/wsp-turkish-audit/blob/137c3cf270eee959e1e30078122f4906570c2894/experiments/encoders/electra_surgery.py#L498-L502",
+      "material": "https://github.com/Mohammed-Darrige/wsp-turkish-audit/blob/137c3cf270eee959e1e30078122f4906570c2894/results/electra_tr_sealed.json",
+      "locator": [
+        "ELECTRA-TR selection · two sealed tests of 2,000 examples each",
+        "ELECTRA-TR 候选筛选与两组封存测试，每组 2,000 例"
       ],
       "duplicateOf": null
     }

@@ -1,0 +1,497 @@
+{
+  "sha": "78d38702f68c53f734c1dc8f324e39b186f12b88",
+  "node": "26.15.0",
+  "host": [
+    "darwin",
+    "arm64"
+  ],
+  "browser": "159.0.8154.113",
+  "delivery": {
+    "raw.githubusercontent.com": 13
+  },
+  "chapters": {
+    "internal": "Aircraft, JS midpoint",
+    "reference": "MuJoCo 4.2.0, RK4, 4 x 0.25 ms"
+  },
+  "counts": {
+    "perEngine": {
+      "nominal": 1,
+      "seeded": 64,
+      "continuousLaps": 100
+    }
+  },
+  "generator": {
+    "count": 24000,
+    "n": 696000,
+    "substeps": 96000,
+    "visits": 5637654,
+    "errors": 0,
+    "largest": 0,
+    "keys": {
+      "c72": 24000,
+      "c73": 24000,
+      "c74": 24000,
+      "c75": 24000,
+      "c76": 24000,
+      "c77": 24000,
+      "c39": 24000,
+      "c40": 24000,
+      "c41": 24000,
+      "c43": 24000,
+      "c44": 24000,
+      "c45": 24000,
+      "c46": 24000,
+      "c47": 24000,
+      "c48": 24000,
+      "c51": 24000,
+      "c53": 24000,
+      "c58": 24000,
+      "c78": 24000,
+      "c79": 24000,
+      "c80": 24000,
+      "c81": 24000,
+      "c82": 24000,
+      "c83": 24000,
+      "c84": 24000,
+      "c85": 24000,
+      "c87": 24000,
+      "c88": 24000,
+      "c89": 24000,
+      "c90": 24000,
+      "a101": 24000,
+      "a104": 96000,
+      "a105": 96000,
+      "a106": 96000,
+      "a107": 96000,
+      "a108": 96000,
+      "a110": 24000,
+      "a111": 24000,
+      "a112": 24000,
+      "c91": 24000,
+      "c95": 96000,
+      "c96": 96000,
+      "c97": 96000,
+      "c98": 96000,
+      "m81": 1,
+      "m82": 1,
+      "m83": 1,
+      "m84": 1,
+      "m85": 1,
+      "m89": 24000,
+      "m91": 96000,
+      "m93": 24000,
+      "m96": 384000,
+      "m97": 384000,
+      "m98": 384000,
+      "m99": 384000,
+      "m100": 384000,
+      "m101": 384000,
+      "m102": 384000,
+      "m103": 384000,
+      "m105": 96000,
+      "m110": 96000,
+      "m112": 96000,
+      "m116": 96000,
+      "m118": 34720,
+      "m123": 34720,
+      "m133": 96000,
+      "m142": 24000,
+      "m143": 24000,
+      "m144": 24000,
+      "m145": 24000,
+      "c100": 24000,
+      "c101": 24000,
+      "c102": 24000,
+      "m128": 209
+    },
+    "branches": {
+      "0": 895,
+      "1": 3136,
+      "2": 19969
+    },
+    "sha256": "c5d876500591e7a89cb50c70a72dd496dff4d55a9547377ad6866005d3c297a0",
+    "metrics": {
+      "contacts": 0,
+      "groundMm": 968.1105559885704,
+      "portalGapsMm": [
+        8.59723222551285,
+        2.929062165219402,
+        4.619635024053352,
+        7.203124395982143,
+        3.379064060400831,
+        6.800980328736043,
+        5.056362155170698,
+        5.019373885171165,
+        8.69652789603529,
+        3.6361423981911067,
+        6.322293903170187,
+        5.907723774219908,
+        3.486851770366232,
+        8.783982286378484,
+        3.8248453019077653,
+        3.8323164000997054
+      ],
+      "gapMm": 2.929062165219402,
+      "closestMs": 2686.9999999998704,
+      "pair": [
+        "disc2",
+        "g1_lower"
+      ]
+    },
+    "shown": {
+      "0": 8.59723222551285,
+      "1": 2.929062165219402
+    }
+  },
+  "gallery": {
+    "starts": 65,
+    "crossings": 1040,
+    "markers": 1042,
+    "maxAxisErrorMm": 3.679131133083047e-8,
+    "maxGapDeltaMm": 0,
+    "contacts": [
+      {
+        "mode": "zero",
+        "ms": 1116.9999999999568,
+        "pair": [
+          "g0_upper",
+          "chassis"
+        ],
+        "depth": -0.003587264453064791
+      },
+      {
+        "mode": "tight",
+        "ms": 1088.7499999999472,
+        "pair": [
+          "disc0",
+          "g0_upper"
+        ],
+        "depth": -0.40285657243204454
+      }
+    ],
+    "raw": [
+      {
+        "mode": "fit1",
+        "minimumMm": 1.387331951002653,
+        "contact": null,
+        "passes": 16,
+        "rolls": 101
+      },
+      {
+        "mode": "fit2",
+        "minimumMm": 2.929520742075525,
+        "contact": null,
+        "passes": 16,
+        "rolls": 101
+      },
+      {
+        "mode": "fit3",
+        "minimumMm": 3.1294978339109423,
+        "contact": null,
+        "passes": 16,
+        "rolls": 101
+      }
+    ]
+  },
+  "sha256": {
+    "internal": [
+      "108c8b1746f5f9476c2e109dc4ba1f366a32a6f7dfe46eb807886d97ef94efa4",
+      "108c8b1746f5f9476c2e109dc4ba1f366a32a6f7dfe46eb807886d97ef94efa4",
+      "b7c7a688a9268d8c9c68a1ccab62317a7e6c5ba66708fa083f5d606b505affaf"
+    ],
+    "reference": [
+      "cd317278782213a490ba07a13cf92def35509f393d266397d85f02a550d07cda",
+      "cd317278782213a490ba07a13cf92def35509f393d266397d85f02a550d07cda",
+      "cb67d62df2789bfbef5523549a8381a093bfaa66c571a080261e9db0484ad1cb"
+    ]
+  },
+  "outcomes": {
+    "internal": [
+      {
+        "engine": "native",
+        "passes": 64,
+        "nominalMm": 2.121765198,
+        "minimumTrialMm": 1.321186261,
+        "minSeed": 24,
+        "finishMm": 2.035072419e-12
+      },
+      {
+        "engine": "wasm",
+        "passes": 64,
+        "nominalMm": 2.121765198,
+        "minimumTrialMm": 1.321186261,
+        "minSeed": 24,
+        "finishMm": 2.035072419e-12
+      },
+      {
+        "engine": "chrome",
+        "passes": 64,
+        "nominalMm": 2.121765198,
+        "minimumTrialMm": 1.321186261,
+        "minSeed": 24,
+        "finishMm": 0
+      }
+    ],
+    "reference": [
+      {
+        "engine": "native",
+        "passes": 64,
+        "nominalMm": 2.929062165,
+        "minimumTrialMm": 2.881732776,
+        "minSeed": 54,
+        "finishMm": 0.1582769886
+      },
+      {
+        "engine": "wasm",
+        "passes": 64,
+        "nominalMm": 2.929062165,
+        "minimumTrialMm": 2.881732776,
+        "minSeed": 54,
+        "finishMm": 0.1582769886
+      },
+      {
+        "engine": "chrome",
+        "passes": 64,
+        "nominalMm": 2.929062165,
+        "minimumTrialMm": 2.881732775,
+        "minSeed": 54,
+        "finishMm": 0.1582769886
+      }
+    ]
+  },
+  "deltas": {
+    "internal": {
+      "maxTrialGapOrBoundMm": 7.826672643318489e-11,
+      "maxPerPortalMm": 0,
+      "maxLapReturnMm": 3.58664796e-12,
+      "nativeChromeCheckpointMax": {
+        "xyzM": 6.217248937900877e-15,
+        "quaternion": 9.575673587391975e-16,
+        "velocityMps": 1.0658141036401503e-14,
+        "rateRadS": 3.430589146091734e-14,
+        "phaseRad": 9.890754881780595e-12,
+        "speedRadS": 1.3027090517425677e-10,
+        "forceN": 2.2301605007157832e-13,
+        "rollDeg": 1.8189894035458565e-12
+      }
+    },
+    "reference": {
+      "maxTrialGapOrBoundMm": 5.144733439266247e-8,
+      "maxPerPortalMm": 5.144733439266247e-8,
+      "maxLapReturnMm": 0,
+      "nativeChromeCheckpointMax": {
+        "xyzM": 8.881784197001252e-15,
+        "quaternion": 1.231653667943533e-15,
+        "velocityMps": 1.0658141036401503e-14,
+        "rateRadS": 3.907985046680551e-14,
+        "phaseRad": 9.777068044058979e-12,
+        "speedRadS": 1.1027623258996755e-10,
+        "forceN": 1.9934054407144686e-13,
+        "rollDeg": 7.275957614183426e-12
+      }
+    }
+  },
+  "trials": [
+    {
+      "engine": "native",
+      "selected": 2,
+      "boundsMm": [
+        -9.016772817448366,
+        0.6526247375593962,
+        2.1222204937806577,
+        2.0902957833330498
+      ],
+      "fitted": [
+        0.01864,
+        -0.11828,
+        0.06897,
+        -0.06185,
+        0.07173,
+        0.14443
+      ],
+      "noTrim": {
+        "reachedEnd": false,
+        "atMs": 1116.9999999999568,
+        "pair": [
+          "g0_upper",
+          "chassis"
+        ],
+        "depthMm": -0.0035872644533231006
+      },
+      "shorter": {
+        "heightMm": 94,
+        "atMs": 1088.75,
+        "pair": [
+          "disc0",
+          "g0_upper"
+        ],
+        "depthMm": -0.4028565724
+      },
+      "perturbations": {
+        "count": 64,
+        "failed": [],
+        "minForwardMps": 3.687199142,
+        "minRateDegS": 10.66468386,
+        "minBoundMm": 1.24247061,
+        "maxErrorDeg": 0.3199066886,
+        "worstPositionMm": 0.1582769913,
+        "worstAttitudeDeg": 0.00008097807872,
+        "minGapMm": 2.881732776,
+        "contactRuns": 0
+      },
+      "continuous": {
+        "steps": 9600000,
+        "contacts": 0,
+        "minimumMm": 2.929062165
+      },
+      "convergence": [
+        [
+          0.5,
+          2.935137954
+        ],
+        [
+          0.25,
+          2.929062165
+        ],
+        [
+          0.125,
+          2.92756372
+        ]
+      ]
+    },
+    {
+      "engine": "wasm",
+      "selected": 2,
+      "boundsMm": [
+        -9.016772817448366,
+        0.6526247375593962,
+        2.1222204937806577,
+        2.0902957833330498
+      ],
+      "fitted": [
+        0.01864,
+        -0.11828,
+        0.06897,
+        -0.06185,
+        0.07173,
+        0.14443
+      ],
+      "noTrim": {
+        "reachedEnd": false,
+        "atMs": 1116.9999999999568,
+        "pair": [
+          "g0_upper",
+          "chassis"
+        ],
+        "depthMm": -0.0035872644533231006
+      },
+      "shorter": {
+        "heightMm": 94,
+        "atMs": 1088.75,
+        "pair": [
+          "disc0",
+          "g0_upper"
+        ],
+        "depthMm": -0.4028565724
+      },
+      "perturbations": {
+        "count": 64,
+        "failed": [],
+        "minForwardMps": 3.687199142,
+        "minRateDegS": 10.66468386,
+        "minBoundMm": 1.24247061,
+        "maxErrorDeg": 0.3199066886,
+        "worstPositionMm": 0.1582769913,
+        "worstAttitudeDeg": 0.00008097807872,
+        "minGapMm": 2.881732776,
+        "contactRuns": 0
+      },
+      "continuous": {
+        "steps": 9600000,
+        "contacts": 0,
+        "minimumMm": 2.929062165
+      },
+      "convergence": [
+        [
+          0.5,
+          2.935137954
+        ],
+        [
+          0.25,
+          2.929062165
+        ],
+        [
+          0.125,
+          2.92756372
+        ]
+      ]
+    },
+    {
+      "engine": "chrome",
+      "selected": 2,
+      "boundsMm": [
+        -9.01677281770241,
+        0.6526247375396632,
+        2.1222204936413394,
+        2.09029578327478
+      ],
+      "fitted": [
+        0.01864,
+        -0.11828,
+        0.06897,
+        -0.06185,
+        0.07173,
+        0.14443
+      ],
+      "noTrim": {
+        "reachedEnd": false,
+        "atMs": 1116.9999999999568,
+        "pair": [
+          "g0_upper",
+          "chassis"
+        ],
+        "depthMm": -0.003587264453064791
+      },
+      "shorter": {
+        "heightMm": 94,
+        "atMs": 1088.75,
+        "pair": [
+          "disc0",
+          "g0_upper"
+        ],
+        "depthMm": -0.4028565724
+      },
+      "perturbations": {
+        "count": 64,
+        "failed": [],
+        "minForwardMps": 3.687199142,
+        "minRateDegS": 10.66468386,
+        "minBoundMm": 1.24247061,
+        "maxErrorDeg": 0.3199066886,
+        "worstPositionMm": 0.1582769913,
+        "worstAttitudeDeg": 0.00008096007359,
+        "minGapMm": 2.881732775,
+        "contactRuns": 0
+      },
+      "continuous": {
+        "steps": 9600000,
+        "contacts": 0,
+        "minimumMm": 2.929062165
+      },
+      "convergence": [
+        [
+          0.5,
+          2.935137954
+        ],
+        [
+          0.25,
+          2.929062165
+        ],
+        [
+          0.125,
+          2.92756372
+        ]
+      ]
+    }
+  ]
+}

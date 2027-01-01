@@ -109,12 +109,12 @@ function renderList(){
     return (category==='all'||e.category===category||(category==='jepa'&&e.topic==='solved-jepa')||(category==='live'&&live(e.id))||(category==='video'&&hasFilm(e)))&&terms.every(q=>line.includes(q));
   });
   const more=related.filter(e=>evidence==='all'&&
-    (category==='all'||category===e.category||category==='video'&&hasFilm(e))&&
+    (category==='all'||category===e.category||category==='live'&&live(e.id)||category==='video'&&hasFilm(e))&&
     terms.every(q=>[e.name,e.author,e.summary,e.detail,e.category,groups[e.category]].flat().join(' ').toLowerCase().includes(q)));
   $('#related').hidden=!more.length;
   $('.related-count').textContent=more.length;
-  if(terms.some(Boolean))$('#related').open=more.length>0;
-  $('.related-items').innerHTML=more.map(e=>'<button data-open="'+e.id+'"><b>'+heading(e)+'</b><span>'+e.author+(hasFilm(e)?' · '+tr('Video','原视频'):'')+'</span><span>'+pick(e.summary)+'</span></button>').join('');
+  if(terms.some(Boolean)||category==='live')$('#related').open=more.length>0;
+  $('.related-items').innerHTML=more.map(e=>'<button data-open="'+e.id+'"><b>'+heading(e)+'</b><span>'+e.author+(live(e.id)?' · '+tr('Runnable','可运行'):'')+(hasFilm(e)?' · '+tr('Video','原视频'):'')+'</span><span>'+pick(e.summary)+'</span></button>').join('');
   $('#total').textContent=visible.length;
   $('#results').textContent=visible.length+tr(' entries',' 条结果');
   $('#list').innerHTML=visible.map(e=>{

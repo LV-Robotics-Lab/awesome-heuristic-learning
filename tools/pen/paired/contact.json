@@ -1,0 +1,382 @@
+[
+  {
+    "seed": 1845266,
+    "chrome": "159.0.8154.113",
+    "host": {
+      "env": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python": "3.12.15",
+        "numpy": "2.2.6",
+        "mujoco": "3.15.0"
+      },
+      "seed": 1845266,
+      "mm": 17.6,
+      "commands": "0e09dc12b360a1c74006a9f575261d60a591a3c5cf870f39f87ef17211d8552b",
+      "eye": [
+        -0.013415103471103095,
+        0.032664785851996794,
+        0.2358799575528028,
+        0.8986630799902532,
+        -0.4349881624252046,
+        0.05647979472674709
+      ],
+      "floor": 9503,
+      "passed": false,
+      "turns": 24.196048943673944,
+      "poseSHA256": "e253f6dd3e54e4cac0bdc514c96dd32d865e65ddf40be3e43fa84e039caa932a"
+    },
+    "browser": [
+      {
+        "accelerated": true,
+        "python": {
+          "grip": "noesis-wide-base",
+          "accelerated": true,
+          "phase": 40,
+          "eye": [
+            -0.013415103471103093,
+            0.03266478585199681,
+            0.23587995755280278,
+            0.8986630799902532,
+            -0.4349881624252046,
+            0.05647979472674708
+          ],
+          "commands": "0e09dc12b360a1c74006a9f575261d60a591a3c5cf870f39f87ef17211d8552b",
+          "floor": null,
+          "turns": 30.728672143743314,
+          "passed": true,
+          "poseSHA256": "c2a50aa187cd2cd6a413d7562cc82c834001b8fa61f0127c78f71920f17c8a09"
+        },
+        "vm": {
+          "grip": "noesis-wide",
+          "accelerated": true,
+          "phase": 40,
+          "eye": [
+            -0.013415103471103093,
+            0.03266478585199681,
+            0.23587995755280278,
+            0.8986630799902532,
+            -0.4349881624252046,
+            0.05647979472674708
+          ],
+          "commands": "0e09dc12b360a1c74006a9f575261d60a591a3c5cf870f39f87ef17211d8552b",
+          "floor": null,
+          "turns": 30.728672143743314,
+          "passed": true,
+          "poseSHA256": "c2a50aa187cd2cd6a413d7562cc82c834001b8fa61f0127c78f71920f17c8a09"
+        },
+        "vsCPU": {
+          "frames": 12001,
+          "maxEyeDifference": 2.7755575615628914e-17,
+          "firstUnequalPenStep": 2421,
+          "center30sMm": 5.561928797364274e-7,
+          "beforeEitherFloor": {
+            "count": 9503,
+            "peakCenterMm": 92.6478677885744,
+            "step": 9501
+          },
+          "centersFirstMeet": [
+            {
+              "mm": 0.000001,
+              "step": 6786
+            },
+            {
+              "mm": 0.001,
+              "step": 6835
+            },
+            {
+              "mm": 0.1,
+              "step": 6908
+            },
+            {
+              "mm": 1,
+              "step": 6924
+            },
+            {
+              "mm": 10,
+              "step": 7452
+            },
+            {
+              "mm": 50,
+              "step": 9471
+            },
+            {
+              "mm": 100,
+              "step": 9535
+            }
+          ]
+        }
+      },
+      {
+        "accelerated": false,
+        "python": {
+          "grip": "noesis-wide-base",
+          "accelerated": false,
+          "phase": 40,
+          "eye": [
+            -0.013415103471103093,
+            0.03266478585199681,
+            0.23587995755280278,
+            0.8986630799902532,
+            -0.4349881624252046,
+            0.05647979472674708
+          ],
+          "commands": "0e09dc12b360a1c74006a9f575261d60a591a3c5cf870f39f87ef17211d8552b",
+          "floor": null,
+          "turns": 30.728672143743314,
+          "passed": true,
+          "poseSHA256": "c2a50aa187cd2cd6a413d7562cc82c834001b8fa61f0127c78f71920f17c8a09"
+        },
+        "vm": {
+          "grip": "noesis-wide",
+          "accelerated": false,
+          "phase": 40,
+          "eye": [
+            -0.013415103471103093,
+            0.03266478585199681,
+            0.23587995755280278,
+            0.8986630799902532,
+            -0.4349881624252046,
+            0.05647979472674708
+          ],
+          "commands": "0e09dc12b360a1c74006a9f575261d60a591a3c5cf870f39f87ef17211d8552b",
+          "floor": null,
+          "turns": 30.728672143743314,
+          "passed": true,
+          "poseSHA256": "c2a50aa187cd2cd6a413d7562cc82c834001b8fa61f0127c78f71920f17c8a09"
+        },
+        "vsCPU": {
+          "frames": 12001,
+          "maxEyeDifference": 2.7755575615628914e-17,
+          "firstUnequalPenStep": 2421,
+          "center30sMm": 5.561928797364274e-7,
+          "beforeEitherFloor": {
+            "count": 9503,
+            "peakCenterMm": 92.6478677885744,
+            "step": 9501
+          },
+          "centersFirstMeet": [
+            {
+              "mm": 0.000001,
+              "step": 6786
+            },
+            {
+              "mm": 0.001,
+              "step": 6835
+            },
+            {
+              "mm": 0.1,
+              "step": 6908
+            },
+            {
+              "mm": 1,
+              "step": 6924
+            },
+            {
+              "mm": 10,
+              "step": 7452
+            },
+            {
+              "mm": 50,
+              "step": 9471
+            },
+            {
+              "mm": 100,
+              "step": 9535
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1845536,
+    "chrome": "159.0.8154.113",
+    "host": {
+      "env": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python": "3.12.15",
+        "numpy": "2.2.6",
+        "mujoco": "3.15.0"
+      },
+      "seed": 1845536,
+      "mm": 17.6,
+      "commands": "d724385b55b46fe28db12e06a2515b376cf72321712eca4c4cab350ec4f011e1",
+      "eye": [
+        -0.008979164706763423,
+        0.032752519490196315,
+        0.23278756394011094,
+        -0.9883263865019866,
+        -0.15234835834395974,
+        -0.0009651185548450458
+      ],
+      "floor": null,
+      "passed": true,
+      "turns": 30.767808900967964,
+      "poseSHA256": "75779d9b877746f20ad19408ff014711e6e4072309381567756c63f1a46e55cd"
+    },
+    "browser": [
+      {
+        "accelerated": true,
+        "python": {
+          "grip": "noesis-wide-base",
+          "accelerated": true,
+          "phase": 31,
+          "eye": [
+            -0.008979164706763423,
+            0.032752519490196315,
+            0.23278756394011094,
+            -0.9883263865019866,
+            -0.15234835834395974,
+            -0.0009651185548450458
+          ],
+          "commands": "d724385b55b46fe28db12e06a2515b376cf72321712eca4c4cab350ec4f011e1",
+          "floor": 9068,
+          "turns": 23.247262413310036,
+          "passed": false,
+          "poseSHA256": "cefc2f889d967aa805c76594e51b9e499905f841cdfd75cba78f51fe1fafc013"
+        },
+        "vm": {
+          "grip": "noesis-wide",
+          "accelerated": true,
+          "phase": 31,
+          "eye": [
+            -0.008979164706763423,
+            0.032752519490196315,
+            0.23278756394011094,
+            -0.9883263865019866,
+            -0.15234835834395974,
+            -0.0009651185548450458
+          ],
+          "commands": "d724385b55b46fe28db12e06a2515b376cf72321712eca4c4cab350ec4f011e1",
+          "floor": 9068,
+          "turns": 23.247262413310036,
+          "passed": false,
+          "poseSHA256": "cefc2f889d967aa805c76594e51b9e499905f841cdfd75cba78f51fe1fafc013"
+        },
+        "vsCPU": {
+          "frames": 12001,
+          "maxEyeDifference": 0,
+          "firstUnequalPenStep": 1365,
+          "center30sMm": 6.714037401503521,
+          "beforeEitherFloor": {
+            "count": 9068,
+            "peakCenterMm": 99.0041959763489,
+            "step": 9067
+          },
+          "centersFirstMeet": [
+            {
+              "mm": 0.000001,
+              "step": 5524
+            },
+            {
+              "mm": 0.001,
+              "step": 5609
+            },
+            {
+              "mm": 0.1,
+              "step": 5749
+            },
+            {
+              "mm": 1,
+              "step": 5754
+            },
+            {
+              "mm": 10,
+              "step": 6044
+            },
+            {
+              "mm": 50,
+              "step": 8942
+            },
+            {
+              "mm": 100,
+              "step": 9068
+            }
+          ]
+        }
+      },
+      {
+        "accelerated": false,
+        "python": {
+          "grip": "noesis-wide-base",
+          "accelerated": false,
+          "phase": 31,
+          "eye": [
+            -0.008979164706763423,
+            0.032752519490196315,
+            0.23278756394011094,
+            -0.9883263865019866,
+            -0.15234835834395974,
+            -0.0009651185548450458
+          ],
+          "commands": "d724385b55b46fe28db12e06a2515b376cf72321712eca4c4cab350ec4f011e1",
+          "floor": 9068,
+          "turns": 23.247262413310036,
+          "passed": false,
+          "poseSHA256": "cefc2f889d967aa805c76594e51b9e499905f841cdfd75cba78f51fe1fafc013"
+        },
+        "vm": {
+          "grip": "noesis-wide",
+          "accelerated": false,
+          "phase": 31,
+          "eye": [
+            -0.008979164706763423,
+            0.032752519490196315,
+            0.23278756394011094,
+            -0.9883263865019866,
+            -0.15234835834395974,
+            -0.0009651185548450458
+          ],
+          "commands": "d724385b55b46fe28db12e06a2515b376cf72321712eca4c4cab350ec4f011e1",
+          "floor": 9068,
+          "turns": 23.247262413310036,
+          "passed": false,
+          "poseSHA256": "cefc2f889d967aa805c76594e51b9e499905f841cdfd75cba78f51fe1fafc013"
+        },
+        "vsCPU": {
+          "frames": 12001,
+          "maxEyeDifference": 0,
+          "firstUnequalPenStep": 1365,
+          "center30sMm": 6.714037401503521,
+          "beforeEitherFloor": {
+            "count": 9068,
+            "peakCenterMm": 99.0041959763489,
+            "step": 9067
+          },
+          "centersFirstMeet": [
+            {
+              "mm": 0.000001,
+              "step": 5524
+            },
+            {
+              "mm": 0.001,
+              "step": 5609
+            },
+            {
+              "mm": 0.1,
+              "step": 5749
+            },
+            {
+              "mm": 1,
+              "step": 5754
+            },
+            {
+              "mm": 10,
+              "step": 6044
+            },
+            {
+              "mm": 50,
+              "step": 8942
+            },
+            {
+              "mm": 100,
+              "step": 9068
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

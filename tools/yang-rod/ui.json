@@ -1,0 +1,140 @@
+{
+  "browser": "159.0.8154.113",
+  "viewports": [
+    {
+      "width": 1440,
+      "lang": "en"
+    },
+    {
+      "width": 1280,
+      "lang": "zh"
+    },
+    {
+      "width": 1024,
+      "lang": "en"
+    },
+    {
+      "width": 900,
+      "lang": "zh"
+    },
+    {
+      "width": 821,
+      "lang": "en"
+    },
+    {
+      "width": 820,
+      "lang": "zh"
+    },
+    {
+      "width": 768,
+      "lang": "en"
+    },
+    {
+      "width": 525,
+      "lang": "en"
+    },
+    {
+      "width": 420,
+      "lang": "en"
+    },
+    {
+      "width": 390,
+      "lang": "zh"
+    },
+    {
+      "width": 375,
+      "lang": "en"
+    },
+    {
+      "width": 360,
+      "lang": "zh"
+    },
+    {
+      "width": 320,
+      "lang": "en"
+    },
+    {
+      "width": 320,
+      "lang": "zh"
+    }
+  ],
+  "worker": [
+    {
+      "hz": 1,
+      "constantTrainLocal": 1.7858562907022517,
+      "constantTrainWide": 1.7858562907022575,
+      "heldOutWide": [
+        {
+          "law": "none",
+          "rmse": 8.622876495500707
+        },
+        {
+          "law": "proportional",
+          "rmse": 0.48913429401324404
+        },
+        {
+          "law": "constant",
+          "rmse": 4.202724086165725
+        }
+      ]
+    },
+    {
+      "hz": 5,
+      "constantTrainLocal": 1.7971364205780571,
+      "constantTrainWide": 1.7966996043058405,
+      "heldOutWide": [
+        {
+          "law": "none",
+          "rmse": 8.615578749961685
+        },
+        {
+          "law": "proportional",
+          "rmse": 0.4885799979626521
+        },
+        {
+          "law": "constant",
+          "rmse": 4.212736675006651
+        }
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "model": "none",
+      "branch": "none",
+      "path": "step › propagate › coefficients"
+    },
+    {
+      "model": "constant",
+      "branch": "constant",
+      "path": "step › propagate › coefficients"
+    },
+    {
+      "model": "proportional",
+      "branch": "beta",
+      "path": "step › propagate › coefficients"
+    }
+  ],
+  "checks": [
+    "line stepping",
+    "score timing",
+    "31 calls and operations",
+    "re-entry",
+    "source locations",
+    "sensor choice",
+    "plot drag",
+    "residuals",
+    "slider edits",
+    "two rates",
+    "URL reload",
+    "fit and test workers",
+    "timed step",
+    "pause",
+    "seek during play",
+    "continuous 300 seconds",
+    "expanded",
+    "measurement navigation",
+    "cancel and restart",
+    "corrupt input rejected"
+  ]
+}

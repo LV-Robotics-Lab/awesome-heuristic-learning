@@ -1,0 +1,27 @@
+{
+  "chrome": "159.0.8154.113",
+  "seed": 1034200,
+  "poses": 8,
+  "cut": 522,
+  "steps": 722088,
+  "seconds": 3610.44,
+  "labels": [
+    "published",
+    "Mac",
+    "Chrome",
+    "current"
+  ],
+  "values": [
+    "× 2677.285 s",
+    "✓ 5.07",
+    "✓ 5.07",
+    "✓ 5.07"
+  ],
+  "verdicts": [
+    "false",
+    "true",
+    "true",
+    "true"
+  ],
+  "reset": true
+}

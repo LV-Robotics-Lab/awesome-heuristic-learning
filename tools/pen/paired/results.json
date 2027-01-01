@@ -1,0 +1,786 @@
+{
+  "pins": {
+    "unitree": "bbf62bc062c414a93d293769867ca0a9adfae2ae",
+    "conan": "191941b9ecc132bc718a45fd7312597b56931762",
+    "noesis": "691b2eed4d5553798826ca21edefc5e112f3462a"
+  },
+  "alternate": "e474aa969ba603e232554e2f2ac97b1f5824fb5d",
+  "native": {
+    "machine": "arm64",
+    "mujoco": "3.15.0",
+    "numpy": "2.2.6",
+    "python": "3.12.15",
+    "system": "Darwin"
+  },
+  "chrome": "159.0.8154.113",
+  "pyodide": "314.0.8",
+  "pyodidePython": "3.14.2",
+  "pyodideNumpy": "2.4.6",
+  "fused": true,
+  "penPhase": {
+    "fullMinute": {
+      "runs": 512,
+      "fullCommandHashMatches": 512,
+      "steps": 6144000,
+      "writes": 1536000,
+      "maxReadingError": 1.1102230246251565e-16,
+      "equalDurations": 512,
+      "contactChanges": [],
+      "absoluteTurnDifference": {
+        "median": 4.96624963375325e-12,
+        "max": 0.053301656487796834
+      },
+      "posePairs": 2560,
+      "centerDifferenceMm": {
+        "median": 0.0,
+        "max": 2359.0920502552235
+      },
+      "directedAxisDifferenceDeg": {
+        "median": 0.0,
+        "max": 19.267038645456033
+      },
+      "beforeEitherFloor": {
+        "posePairs": 1965,
+        "centerDifferenceMm": {
+          "median": 0.0,
+          "max": 18.250092779066957
+        },
+        "directedAxisDifferenceDeg": {
+          "median": 0.0,
+          "max": 19.267038645456033
+        }
+      }
+    },
+    "commonPrefixes": 128,
+    "identicalNativeChromePrefixes": 79,
+    "prefixesIdenticalToPublished": {
+      "native": 0,
+      "chrome": 0
+    },
+    "ready": {
+      "paper": 112,
+      "native": 112,
+      "chrome": 112,
+      "total": 128,
+      "nativeChrome": [],
+      "paperNative": [],
+      "paperChrome": []
+    },
+    "heldToCut": {
+      "paper": 113,
+      "native": 113,
+      "chrome": 113
+    },
+    "normal": {
+      "formal": {
+        "paper": 109,
+        "native": 110,
+        "chrome": 110,
+        "total": 128,
+        "nativeChrome": [],
+        "paperNative": [
+          1034281
+        ],
+        "paperChrome": [
+          1034281
+        ]
+      },
+      "maintained": {
+        "paper": 109,
+        "native": 110,
+        "chrome": 110,
+        "total": 128,
+        "nativeChrome": [],
+        "paperNative": [
+          1034281
+        ],
+        "paperChrome": [
+          1034281
+        ]
+      },
+      "last10Missing": 18,
+      "firstFloorChanges": []
+    },
+    "replace7_late": {
+      "formal": {
+        "paper": 112,
+        "native": 112,
+        "chrome": 112,
+        "total": 128,
+        "nativeChrome": [],
+        "paperNative": [],
+        "paperChrome": []
+      },
+      "maintained": {
+        "paper": 112,
+        "native": 112,
+        "chrome": 112,
+        "total": 128,
+        "nativeChrome": [],
+        "paperNative": [],
+        "paperChrome": []
+      },
+      "last10Missing": 16,
+      "firstFloorChanges": []
+    },
+    "replace7_early": {
+      "formal": {
+        "paper": 106,
+        "native": 106,
+        "chrome": 106,
+        "total": 128,
+        "nativeChrome": [],
+        "paperNative": [],
+        "paperChrome": []
+      },
+      "maintained": {
+        "paper": 106,
+        "native": 106,
+        "chrome": 106,
+        "total": 128,
+        "nativeChrome": [],
+        "paperNative": [],
+        "paperChrome": []
+      },
+      "last10Missing": 22,
+      "firstFloorChanges": []
+    },
+    "replace2_late": {
+      "formal": {
+        "paper": 0,
+        "native": 0,
+        "chrome": 0,
+        "total": 128,
+        "nativeChrome": [],
+        "paperNative": [],
+        "paperChrome": []
+      },
+      "maintained": {
+        "paper": 0,
+        "native": 0,
+        "chrome": 0,
+        "total": 128,
+        "nativeChrome": [],
+        "paperNative": [],
+        "paperChrome": []
+      },
+      "last10Missing": 128,
+      "firstFloorChanges": []
+    },
+    "minutePairs": {
+      "paper": {
+        "lateThenNormal": {
+          "both": 109,
+          "firstOnly": 3,
+          "secondOnly": 0,
+          "firstOnlySeeds": [
+            1034241,
+            1034281,
+            1034312
+          ],
+          "secondOnlySeeds": []
+        },
+        "lateThenEarly": {
+          "both": 103,
+          "firstOnly": 9,
+          "secondOnly": 3,
+          "firstOnlySeeds": [
+            1034242,
+            1034247,
+            1034263,
+            1034266,
+            1034280,
+            1034282,
+            1034293,
+            1034295,
+            1034308
+          ],
+          "secondOnlySeeds": [
+            1034218,
+            1034238,
+            1034273
+          ]
+        }
+      },
+      "native": {
+        "lateThenNormal": {
+          "both": 110,
+          "firstOnly": 2,
+          "secondOnly": 0,
+          "firstOnlySeeds": [
+            1034241,
+            1034312
+          ],
+          "secondOnlySeeds": []
+        },
+        "lateThenEarly": {
+          "both": 103,
+          "firstOnly": 9,
+          "secondOnly": 3,
+          "firstOnlySeeds": [
+            1034242,
+            1034247,
+            1034263,
+            1034266,
+            1034280,
+            1034282,
+            1034293,
+            1034295,
+            1034308
+          ],
+          "secondOnlySeeds": [
+            1034218,
+            1034238,
+            1034273
+          ]
+        }
+      },
+      "chrome": {
+        "lateThenNormal": {
+          "both": 110,
+          "firstOnly": 2,
+          "secondOnly": 0,
+          "firstOnlySeeds": [
+            1034241,
+            1034312
+          ],
+          "secondOnlySeeds": []
+        },
+        "lateThenEarly": {
+          "both": 103,
+          "firstOnly": 9,
+          "secondOnly": 3,
+          "firstOnlySeeds": [
+            1034242,
+            1034247,
+            1034263,
+            1034266,
+            1034280,
+            1034282,
+            1034293,
+            1034295,
+            1034308
+          ],
+          "secondOnlySeeds": [
+            1034218,
+            1034238,
+            1034273
+          ]
+        }
+      }
+    },
+    "extended": {
+      "selected": [
+        1034200,
+        1034202,
+        1034312,
+        1034241,
+        1034228,
+        1034281,
+        1034242
+      ],
+      "checks": {
+        "runs": 14,
+        "fullCommandHashMatches": 14,
+        "steps": 7269044,
+        "writes": 1817261,
+        "maxReadingError": 1.3877787807814457e-17,
+        "equalDurations": 14,
+        "contactChanges": [],
+        "absoluteTurnDifference": {
+          "median": 0.09813234889088562,
+          "max": 1439.7411256210085
+        },
+        "posePairs": 100,
+        "centerDifferenceMm": {
+          "median": 1.5232278124539064e-09,
+          "max": 1009712.9872802858
+        },
+        "directedAxisDifferenceDeg": {
+          "median": 2.3263153639533275e-06,
+          "max": 176.216074204557
+        },
+        "beforeEitherFloor": {
+          "posePairs": 83,
+          "centerDifferenceMm": {
+            "median": 2.28686397508244e-10,
+            "max": 15.200000387997532
+          },
+          "directedAxisDifferenceDeg": {
+            "median": 1.4787793334710982e-06,
+            "max": 13.405723289415604
+          }
+        }
+      },
+      "paper": {
+        "total": 128,
+        "eight": 82,
+        "seven": 54,
+        "both": 41,
+        "neither": 33
+      },
+      "authorEligible": {
+        "total": 112,
+        "eight": 82,
+        "seven": 54,
+        "both": 41,
+        "eightOnly": 41,
+        "sevenOnly": 13,
+        "neither": 17
+      },
+      "native": {
+        "total": 7,
+        "eight": 4,
+        "seven": 4,
+        "both": 3,
+        "neither": 2
+      },
+      "chrome": {
+        "total": 7,
+        "eight": 4,
+        "seven": 3,
+        "both": 3,
+        "neither": 3
+      },
+      "7": {
+        "paper": 3,
+        "native": 4,
+        "chrome": 3,
+        "total": 7,
+        "nativeChrome": [
+          1034202,
+          1034241,
+          1034242
+        ],
+        "paperNative": [
+          1034202,
+          1034241,
+          1034242
+        ],
+        "paperChrome": []
+      },
+      "8": {
+        "paper": 2,
+        "native": 4,
+        "chrome": 4,
+        "total": 7,
+        "nativeChrome": [],
+        "paperNative": [
+          1034200,
+          1034281
+        ],
+        "paperChrome": [
+          1034200,
+          1034281
+        ]
+      }
+    }
+  },
+  "noesis": {
+    "16": {
+      "module": {
+        "bytes": 324,
+        "canonical": 323,
+        "binary": 227,
+        "tokens": 27,
+        "weights": 176,
+        "matrixSHA": "dccd67708d24b2674380a9ec0c499069844c221ebf2d64cf3267e37741e65c9c",
+        "binarySHA": "7ed454dd59208f0dac38f07c47c79426ece5c0eee78268cfdf6581023877af9f",
+        "topology": "feaf060964349179",
+        "fuel": 492,
+        "bound": 492
+      },
+      "confirmedCycles": 48,
+      "exactProgramMatches": 1152,
+      "phaseGapMax": 1.710048316283519e-06,
+      "phaseGapSeed": 1845270,
+      "vmNativeChromeMaxPhaseError": 1.4210854715202004e-14,
+      "nativePythonRepeats": 1153,
+      "chromePythonRepeats": 389,
+      "all": {
+        "native": 1006,
+        "chrome": 1006,
+        "total": 1152,
+        "nativeChrome": []
+      },
+      "extra": {
+        "seed": 10075554,
+        "mm": "16",
+        "set": "extra",
+        "native_python_phase": 32.99999995714444,
+        "native_vm_phase": 33.00000040065658,
+        "chrome_python_phase": 32.99999995714444,
+        "chrome_vm_phase": 33.00000040065658,
+        "python_start": 32,
+        "vm_start": 33,
+        "changed_rows": 8,
+        "peak_rad": 1.288,
+        "native_passed": 1,
+        "chrome_passed": 1,
+        "native_turns": 30.78470655,
+        "chrome_turns": 30.78470655,
+        "native_floor": null,
+        "chrome_floor": null,
+        "native_python_passed": 1,
+        "chrome_python_passed": 1,
+        "native_python_turns": 30.777038469,
+        "chrome_python_turns": 30.777038469,
+        "native_python_floor": null,
+        "chrome_python_floor": null
+      },
+      "128": {
+        "native": 111,
+        "chrome": 111,
+        "total": 128,
+        "nativeChrome": []
+      },
+      "1024": {
+        "native": 895,
+        "chrome": 895,
+        "total": 1024,
+        "nativeChrome": []
+      }
+    },
+    "17.6": {
+      "module": {
+        "bytes": 324,
+        "canonical": 323,
+        "binary": 227,
+        "tokens": 27,
+        "weights": 176,
+        "matrixSHA": "d23ba4a5b585fda150c183b3e046d3397550457a7c987a22d8f915491aa3141a",
+        "binarySHA": "244aa8e5c1f7a9db3aa33faa6173ebb9e7a7bb24d9faa5297a789a8b485f6f12",
+        "topology": "feaf060964349179",
+        "fuel": 492,
+        "bound": 492
+      },
+      "confirmedCycles": 48,
+      "exactProgramMatches": 1152,
+      "phaseGapMax": 1.710048316283519e-06,
+      "phaseGapSeed": 1845270,
+      "vmNativeChromeMaxPhaseError": 1.4210854715202004e-14,
+      "nativePythonRepeats": 1153,
+      "chromePythonRepeats": 389,
+      "all": {
+        "native": 1015,
+        "chrome": 1015,
+        "total": 1152,
+        "nativeChrome": [
+          1845266,
+          1845536
+        ]
+      },
+      "extra": {
+        "seed": 10075554,
+        "mm": "17.6",
+        "set": "extra",
+        "native_python_phase": 32.99999995714444,
+        "native_vm_phase": 33.00000040065658,
+        "chrome_python_phase": 32.99999995714444,
+        "chrome_vm_phase": 33.00000040065658,
+        "python_start": 32,
+        "vm_start": 33,
+        "changed_rows": 8,
+        "peak_rad": 1.302,
+        "native_passed": 1,
+        "chrome_passed": 1,
+        "native_turns": 30.764909765,
+        "chrome_turns": 30.764909765,
+        "native_floor": null,
+        "chrome_floor": null,
+        "native_python_passed": 1,
+        "chrome_python_passed": 1,
+        "native_python_turns": 30.740810164,
+        "chrome_python_turns": 30.740810164,
+        "native_python_floor": null,
+        "chrome_python_floor": null
+      },
+      "128": {
+        "native": 118,
+        "chrome": 118,
+        "total": 128,
+        "nativeChrome": []
+      },
+      "1024": {
+        "native": 897,
+        "chrome": 897,
+        "total": 1024,
+        "nativeChrome": [
+          1845266,
+          1845536
+        ]
+      }
+    },
+    "paired": {
+      "runs": 2306,
+      "fullCommandHashMatches": 2306,
+      "steps": 27672000,
+      "writes": 6918000,
+      "maxReadingError": 1.1102230246251565e-16,
+      "equalDurations": 2306,
+      "contactChanges": [],
+      "absoluteTurnDifference": {
+        "median": 2.5703883466121624e-12,
+        "max": 7.520546487657928
+      },
+      "posePairs": 11530,
+      "centerDifferenceMm": {
+        "median": 0.0,
+        "max": 5262.232846483837
+      },
+      "directedAxisDifferenceDeg": {
+        "median": 0.0,
+        "max": 153.67528767812001
+      },
+      "beforeEitherFloor": {
+        "posePairs": 10225,
+        "centerDifferenceMm": {
+          "median": 0.0,
+          "max": 31.98017979104762
+        },
+        "directedAxisDifferenceDeg": {
+          "median": 0.0,
+          "max": 19.070701544272666
+        }
+      }
+    },
+    "python": {
+      "runs": 778,
+      "fullCommandHashMatches": 778,
+      "steps": 9336000,
+      "writes": 2334000,
+      "maxReadingError": 1.1102230246251565e-16,
+      "equalDurations": 778,
+      "contactChanges": [],
+      "absoluteTurnDifference": {
+        "median": 2.815525590449397e-12,
+        "max": 7.520546487657928
+      },
+      "posePairs": 3890,
+      "centerDifferenceMm": {
+        "median": 0.0,
+        "max": 5262.232846483837
+      },
+      "directedAxisDifferenceDeg": {
+        "median": 0.0,
+        "max": 153.67528767812001
+      },
+      "beforeEitherFloor": {
+        "posePairs": 3441,
+        "centerDifferenceMm": {
+          "median": 0.0,
+          "max": 25.100061536041583
+        },
+        "directedAxisDifferenceDeg": {
+          "median": 0.0,
+          "max": 19.070701544272666
+        }
+      }
+    },
+    "widths": {
+      "native": {
+        "both": 965,
+        "regularOnly": 41,
+        "wideOnly": 50,
+        "regularOnlySeeds": [
+          845298,
+          845306,
+          1845230,
+          1845241,
+          1845243,
+          1845247,
+          1845266,
+          1845274,
+          1845340,
+          1845350,
+          1845378,
+          1845384,
+          1845504,
+          1845516,
+          1845540,
+          1845549,
+          1845565,
+          1845575,
+          1845581,
+          1845585,
+          1845594,
+          1845613,
+          1845626,
+          1845684,
+          1845762,
+          1845795,
+          1845828,
+          1845861,
+          1845869,
+          1845885,
+          1845947,
+          1845978,
+          1845993,
+          1846004,
+          1846147,
+          1846148,
+          1846198,
+          1846201,
+          1846208,
+          1846234,
+          1846243
+        ],
+        "wideOnlySeeds": [
+          845239,
+          845268,
+          845270,
+          845276,
+          845303,
+          845308,
+          845320,
+          845353,
+          845356,
+          1845250,
+          1845258,
+          1845282,
+          1845290,
+          1845294,
+          1845310,
+          1845334,
+          1845349,
+          1845377,
+          1845424,
+          1845453,
+          1845482,
+          1845517,
+          1845541,
+          1845547,
+          1845583,
+          1845630,
+          1845696,
+          1845727,
+          1845748,
+          1845750,
+          1845787,
+          1845816,
+          1845818,
+          1845850,
+          1845855,
+          1845864,
+          1845893,
+          1845930,
+          1845943,
+          1846009,
+          1846023,
+          1846043,
+          1846045,
+          1846046,
+          1846081,
+          1846141,
+          1846163,
+          1846187,
+          1846196,
+          1846236
+        ],
+        "neither": 96
+      },
+      "chrome": {
+        "both": 965,
+        "regularOnly": 41,
+        "wideOnly": 50,
+        "regularOnlySeeds": [
+          845298,
+          845306,
+          1845230,
+          1845241,
+          1845243,
+          1845247,
+          1845274,
+          1845340,
+          1845350,
+          1845378,
+          1845384,
+          1845504,
+          1845516,
+          1845536,
+          1845540,
+          1845549,
+          1845565,
+          1845575,
+          1845581,
+          1845585,
+          1845594,
+          1845613,
+          1845626,
+          1845684,
+          1845762,
+          1845795,
+          1845828,
+          1845861,
+          1845869,
+          1845885,
+          1845947,
+          1845978,
+          1845993,
+          1846004,
+          1846147,
+          1846148,
+          1846198,
+          1846201,
+          1846208,
+          1846234,
+          1846243
+        ],
+        "wideOnlySeeds": [
+          845239,
+          845268,
+          845270,
+          845276,
+          845303,
+          845308,
+          845320,
+          845353,
+          845356,
+          1845250,
+          1845258,
+          1845282,
+          1845290,
+          1845294,
+          1845310,
+          1845334,
+          1845349,
+          1845377,
+          1845424,
+          1845453,
+          1845482,
+          1845517,
+          1845541,
+          1845547,
+          1845583,
+          1845630,
+          1845696,
+          1845727,
+          1845748,
+          1845750,
+          1845787,
+          1845816,
+          1845818,
+          1845850,
+          1845855,
+          1845864,
+          1845893,
+          1845930,
+          1845943,
+          1846009,
+          1846023,
+          1846043,
+          1846045,
+          1846046,
+          1846081,
+          1846141,
+          1846163,
+          1846187,
+          1846196,
+          1846236
+        ],
+        "neither": 96
+      }
+    }
+  },
+  "outcomeTable": "c6b40f21db58d3fbe03ed3526ccd57cc0d22017c89f19f8c8485d91caee4cb62"
+}

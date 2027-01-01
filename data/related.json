@@ -1019,7 +1019,11 @@
         "The post describes a neural teacher and threshold tuning. It does not establish an agent rewriting the detector in a feedback loop.",
         "原帖说明了教师模型和阈值选择，未给出编程智能体按评估结果改写检测器的证据。"
       ]
-    }
+    },
+    "detail": [
+      "Dhandha tuned the three detectors’ thresholds on 16 Penn photos. The 996-byte program takes a grayscale image. Its default threshold is 0.503, while the clip uses 0.538.",
+      "Dhandha 用 16 张 Penn 照片给三个检测器调阈值。这段 996 字节的程序接收灰度图，默认阈值为 0.503，演示视频用的是 0.538。"
+    ]
   },
   {
     "id": "tiny-vision",
@@ -1271,7 +1275,8 @@
     ],
     "links": {
       "X": "https://x.com/PeterYChong/status/2138552302927831252",
-      "World Chase Tag": "https://x.com/PeterYChong/status/2138579459938939206"
+      "World Chase Tag": "https://x.com/PeterYChong/status/2138579459938939206",
+      "Prompt": "https://x.com/PeterYChong/status/2138552625742381437"
     },
     "detail": [
       "The author describes 144 lines of time-varying LQR in the latent space of SuperMimic. The learned tracker supplies the joint-level behavior. Zhong also credits a friend for a sliding maneuver in World Chase Tag. That clip uses depth and an agent-written TV-LQR. The post leaves the underlying controller unspecified.",
@@ -1302,11 +1307,12 @@
     "links": {
       "X": "https://x.com/GalaxyGao42/status/2138413115096363384",
       "Author reply": "https://x.com/GalaxyGao42/status/2137883619234562231",
-      "Weng’s post": "https://x.com/Trinkle23897/status/2137820380375261663"
+      "Weng’s post": "https://x.com/Trinkle23897/status/2137820380375261663",
+      "Hardware reply": "https://x.com/GalaxyGao42/status/2138940066777170137"
     },
     "detail": [
-      "Gao reports 98.44% for cable insertion and 20.31% for ACT. The video labels the M16 scene as a reenactment. For the bolt and charger, the two costs use different units, per thousand successes and per thousand attempts.",
-      "视频标注柔缆插入通过率为 98.44%，ACT 为 20.31%。M16 片段标为重演。螺栓与充电器的两组成本分别按每千次成功和每千次尝试计算，不能直接相除。"
+      "Gao reports 98.44% for cable insertion and 20.31% for ACT. The video labels the M16 scene as a reenactment. For the bolt and charger, the two costs use different units, per thousand successes and per thousand attempts. Gao later reported a successful hardware test at work and cited confidentiality. The reply gives no task name or trial count.",
+      "视频标注柔缆插入通过率为 98.44%，ACT 为 20.31%。M16 片段标为重演。螺栓与充电器的两组成本分别按每千次成功和每千次尝试计算，不能直接相除。Gao 后来称在公司通过了真机测试，因保密未公开，回复没有给出任务名或试验次数。"
     ],
     "scope": {
       "kind": "reference",
@@ -1394,8 +1400,8 @@
       "编码智能体为每段视频重新写一个程序，生成掩码、跟踪特征点或估计深度。它能查看视频帧和自己的输出。"
     ],
     "detail": [
-      "The benchmark lists 303 examples across nine tasks. On 75 TAP-Vid videos the project reports average Jaccard scores of 0.749 for the agent and 0.707 for CoTracker3. On 12 Sintel videos its optical flow error was 5.303 pixels, compared with 1.690 for VideoFlow.",
-      "基准含 9 项任务、303 个样例。项目报告在 75 段 TAP-Vid 视频上，智能体的平均 Jaccard 得分为 0.749，CoTracker3 为 0.707。在 12 段 Sintel 视频上，智能体的光流端点误差为 5.303 像素，VideoFlow 为 1.690 像素。"
+      "The benchmark lists 303 examples across nine tasks. On 75 TAP-Vid videos the project reports average Jaccard scores of 0.749 for the agent and 0.707 for CoTracker3. On 12 Sintel videos its optical flow error was 5.303 pixels, compared with 1.690 for VideoFlow. Deng compared iterative and single-pass coding on 50 samples. Both start with previews. Revision led on six of nine tasks, but none of the differences met the threshold after adjustment for multiple comparisons.",
+      "基准含 9 项任务、303 个样例。项目报告在 75 段 TAP-Vid 视频上，智能体的平均 Jaccard 得分为 0.749，CoTracker3 为 0.707。在 12 段 Sintel 视频上，智能体的光流端点误差为 5.303 像素，VideoFlow 为 1.690 像素。Deng 另用 50 个样本比较反复修改与一次写完。两组都先看到预览。反复修改在九项任务中的六项得分更高，但经多重比较校正后，差异均未达显著。"
     ],
     "links": {
       "Project": "https://code-vision-model.com/",
@@ -1405,7 +1411,11 @@
       "Data": "https://huggingface.co/datasets/Omni-Reason/code-vision",
       "Use terms": "https://github.com/hokindeng/code-vision-bench/blob/1d1960faa8f29151b72ee8bdeb4c597d515a3291/LICENSES.md",
       "X": "https://x.com/DengHokin/status/2138704651486896176",
-      "Method": "https://x.com/DengHokin/status/2138715258785260016"
+      "Method": "https://x.com/DengHokin/status/2138715258785260016",
+      "Weng comparison": "https://x.com/DengHokin/status/2138855757949120650",
+      "Question": "https://x.com/Xidong_Feng/status/2138876316388818997",
+      "One-pass comparison": "https://x.com/DengHokin/status/2138909198469533894",
+      "Table 5": "https://hokindeng.com/code-vision.pdf#page=18"
     },
     "scope": {
       "kind": "reference",
@@ -1767,8 +1777,8 @@
       "HuGo 依据执行轨迹和视频关键帧修改高层策略代码。两项任务各选三个仿真策略在 G1 真机上测试，最佳策略按按钮成功 14/15 次，抬箱成功 10/15 次。"
     ],
     "detail": [
-      "The team tried five tasks in simulation and two on hardware. Motion capture supplied state to the G1. One button policy transferred at only 20% success. After four rounds of code changes using hardware feedback, the final candidate passed 9 of 10 trials.",
-      "研究覆盖五项仿真任务，其中两项在真机验证。真机用动作捕捉获取状态。有一份按按钮策略迁移后的成功率仅 20%。根据真机反馈修改四轮代码后，最终候选成功 9/10 次。"
+      "The benchmark covers five tasks in simulation. Two policies each passed 90 of 100 button trials. On the same 15 starts on hardware, one succeeded 14 times and the other three. A policy revised over four rounds of hardware feedback passed 9 of 10 trials. Motion capture supplies the robot state.",
+      "五项仿真任务中，按按钮的两份策略都通过了 90/100 次。换到有动作捕捉的真机、同样的 15 个起点，一份成功 14 次，另一份只成功 3 次。再根据真机反馈改四轮，最终候选通过 9/10 次。"
     ],
     "links": {
       "Paper": "https://arxiv.org/abs/2609.30594",
@@ -1776,7 +1786,8 @@
       "Feedback": "https://arxiv.org/html/2609.30594v2#S4.SS2",
       "Hardware": "https://arxiv.org/html/2609.30594v2#S6.SS2",
       "Refinement": "https://arxiv.org/html/2609.30594v2#S6.SS3",
-      "Project files": "https://github.com/labicon/HuGo/tree/7a2a6e4952d428bfebc7f11a1f100991adf495a7"
+      "Project files": "https://github.com/labicon/HuGo/tree/7a2a6e4952d428bfebc7f11a1f100991adf495a7",
+      "Challenge discussion": "https://x.com/vtaohu/status/2138907922960617751"
     },
     "scope": {
       "kind": "reference",
@@ -2129,6 +2140,215 @@
       "why": [
         "The authors identify Weng’s controller as their reference and test the encoding and phase calculation. Both pose tables come from that controller.",
         "作者明确以翁家翌的控制器为基准，检验编码和相位计算。两张手势表均来自该控制器。"
+      ]
+    }
+  },
+  {
+    "id": "meta-harness",
+    "category": "discovery",
+    "name": [
+      "Meta-Harness",
+      "Meta-Harness"
+    ],
+    "author": "Yoonho Lee et al.",
+    "year": 2026,
+    "summary": [
+      "An agent rewrites how a language model retrieves worked examples. On 200 new math problems, five models averaged 38.8% correct with the chosen program and 34.1% without retrieval.",
+      "智能体改写语言模型检索例题的程序。在 200 道新数学题上，五个模型使用选出的程序后平均答对 38.8%，不检索时为 34.1%。"
+    ],
+    "detail": [
+      "The search used 250 problems and produced 109 candidate programs over 40 rounds. The authors selected one using GPT-OSS-20B. Four other models first appeared at evaluation. Each score averages three answers per problem.",
+      "搜索阶段使用 250 道题，40 轮得到 109 个候选程序。作者用 GPT-OSS-20B 选出其中一个，另外四个模型只在评测时加入。每道题生成三份答案，再取平均正确率。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2603.28052",
+      "Math experiment": "https://arxiv.org/html/2603.28052v1#S4.SS2",
+      "Math results": "https://arxiv.org/html/2603.28052v1#S4.T6",
+      "Coding experiment": "https://arxiv.org/html/2603.28052v1#S4.T7",
+      "Coding release": "https://github.com/stanford-iris-lab/meta-harness-tbench2-artifact/tree/57fefdb2ff84af3fd81b69d67814acbe69bd0743",
+      "Weng’s comment": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/7#issuecomment-4413236445"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/7#issuecomment-4413236445",
+      "why": [
+        "Weng highlights this work in the discussion of his paper. The base model stays fixed while a second model revises the surrounding program using previous versions, scores and execution traces.",
+        "翁家翌在论文讨论中专门提到这项工作。底层模型保持不变，另一模型根据旧版程序、得分与执行轨迹修改外围代码。"
+      ]
+    }
+  },
+  {
+    "id": "escher-loop",
+    "category": "discovery",
+    "name": [
+      "Escher-Loop",
+      "Escher-Loop · 同时改写程序与优化器"
+    ],
+    "author": "Ziyang Liu et al.",
+    "year": 2026,
+    "summary": [
+      "One group of agents solves a task while another rewrites the optimizers. On packing 26 circles into a square, the mean best score rose from 0.961 with OpenEvolve to 0.987 with Escher-Loop.",
+      "一组智能体解题，另一组改写优化器。在正方形里摆放 26 个圆的实验中，OpenEvolve 的平均最优得分为 0.961，Escher-Loop 为 0.987。"
+    ],
+    "detail": [
+      "The score divides the sum of radii by 2.635. Each method had three runs with a budget equivalent to ten million tokens per run. A fixed set of 50 optimizers reached 0.988. It tied Escher-Loop at 0.966 for the area under the progress curve.",
+      "得分为圆的半径之和除以 2.635。每种方法各跑三次，每次预算折合一千万个词元。固定使用 50 个优化器得到的平均最优分为 0.988。它与 Escher-Loop 的归一化进度曲线下面积同为 0.966。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2604.23472v2",
+      "Comparison": "https://arxiv.org/html/2604.23472v2#S3.T1.st2",
+      "Code": "https://github.com/scaling-group/escher-loop/tree/acc8241e10058bf8ea1b1ea5299efc4eaf054e1f/examples",
+      "Scoring": "https://github.com/scaling-group/escher-loop/blob/acc8241e10058bf8ea1b1ea5299efc4eaf054e1f/examples/README.md#L3-L20",
+      "Protocol": "https://github.com/scaling-group/escher-loop/blob/acc8241e10058bf8ea1b1ea5299efc4eaf054e1f/README.md#L50-L68",
+      "Example": "https://github.com/scaling-group/escher-loop/tree/acc8241e10058bf8ea1b1ea5299efc4eaf054e1f/examples/circle_packing",
+      "Discussion": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/13"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/13",
+      "why": [
+        "A contributor brought the project to Weng’s discussion after the preprint appeared. The outcome of each proposed program helps rank the optimizers that produced it.",
+        "预印本公开后，项目参与者在翁家翌的讨论中介绍了这项工作。候选程序的实际得分也用于评价提出它的优化器。"
+      ]
+    }
+  },
+  {
+    "id": "heldout-search",
+    "category": "algorithms",
+    "year": 2026,
+    "author": "Jeet Dhandha",
+    "name": [
+      "heldout · Does a search tree beat retries?",
+      "heldout · 树搜索能胜过反复重试吗？"
+    ],
+    "summary": [
+      "Dhandha compared a search tree with simple retries on a materials prediction task. Each side made 25 model calls. Retries led once and tree search led once. Both differences fell inside the chosen margin.",
+      "Dhandha 在材料性质预测任务上比较树搜索和反复重试，每组都调用模型 25 次。两次比较中，两种方法各领先一次，差距都没有超过预设门槛。"
+    ],
+    "detail": [
+      "The absolute differences in root mean squared logarithmic error were 0.00479 and 0.00216, below the 0.005 margin. Tree search used scores on the 240-case split to decide which changes to keep. The retry baseline used that split only for its final score.",
+      "两次对比的均方根对数误差相差 0.00479 和 0.00216，均小于预设的 0.005。树搜索用 240 个样本上的得分来决定是否保留修改。反复重试的一组只在最终评分时使用这些样本。"
+    ],
+    "links": {
+      "Code": "https://github.com/jeet-dhandha/heldout/tree/bcd77ff106c26978b89e4140340406c5d589d9b0",
+      "Decision rule": "https://github.com/jeet-dhandha/heldout/blob/bcd77ff106c26978b89e4140340406c5d589d9b0/docs/prereg-phase2.md#L184-L193",
+      "First comparison": "https://github.com/jeet-dhandha/heldout/blob/bcd77ff106c26978b89e4140340406c5d589d9b0/docs/phase2-results.md#L11-L24",
+      "Revised search": "https://github.com/jeet-dhandha/heldout/blob/bcd77ff106c26978b89e4140340406c5d589d9b0/docs/prereg-phase2b.md#L45-L65",
+      "Second comparison": "https://github.com/jeet-dhandha/heldout/blob/bcd77ff106c26978b89e4140340406c5d589d9b0/docs/phase2b-results.md#L11-L48",
+      "Run records": "https://github.com/jeet-dhandha/heldout/tree/bcd77ff106c26978b89e4140340406c5d589d9b0/adapters/mle-bench/runs"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/jeet-dhandha/heldout/tree/bcd77ff106c26978b89e4140340406c5d589d9b0",
+      "why": [
+        "This earlier experiment illustrates how the choice of a search procedure can affect evaluation. Each method ran once per setting on one task.",
+        "这项较早的实验展示了搜索方法如何影响评测。作者只测试了一项任务，每个设置下每种方法各跑了一次。"
+      ]
+    }
+  },
+  {
+    "id": "climate-o3",
+    "category": "recognition",
+    "name": [
+      "ClimateX · Predicting expert confidence",
+      "ClimateX · 预测专家给出的置信等级"
+    ],
+    "author": "Romain Lacombe, Kerrie Wu and Eddie Dilworth",
+    "year": 2025,
+    "size": "1,331 B",
+    "summary": [
+      "Asked to label 300 climate statements, o3 wrote a Python program that looks for phrases such as “virtually certain.” It matched the experts’ confidence level in 122 cases (40.7%). Three non-experts averaged 36.2%, and a fine-tuned RoBERTa scored 53.7%.",
+      "面对 300 条气候陈述，o3 写了一个按措辞判断置信等级的 Python 程序。它有 122 次与专家标注一致（40.7%）。三位非专业评估者的平均准确率为 36.2%，微调后的 RoBERTa 为 53.7%。"
+    ],
+    "detail": [
+      "The task has four levels. The script predicted high confidence 199 times, but chose low and very high just once each. Running the original file reproduced the published CSV byte for byte. The authors did not ask for code or report a cycle of testing and editing it.",
+      "任务有四个等级。程序有 199 次选择高置信度，低和很高各选一次。运行原文件得到的 CSV 与作者公开文件逐字节一致。作者没有要求模型写代码，也未报告反复测试和修改程序的过程。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2508.15050",
+      "Table 1": "https://arxiv.org/pdf/2508.15050#page=5",
+      "Program synthesis": "https://arxiv.org/pdf/2508.15050#page=8",
+      "Code": "https://github.com/rlacombe/LLM-Calibration/blob/cba3b29caa79bc4a5dd162c442818038a6625c9a/xp/xp-20250526/o3-synthetic-heuristic.py",
+      "Input": "https://github.com/rlacombe/LLM-Calibration/blob/cba3b29caa79bc4a5dd162c442818038a6625c9a/xp/xp-20250526/ipcc_statements_trimmed.csv",
+      "Output": "https://github.com/rlacombe/LLM-Calibration/blob/cba3b29caa79bc4a5dd162c442818038a6625c9a/xp/xp-20250526/ipcc_statements_with_confidence_o3.csv",
+      "Labels": "https://github.com/rlacombe/LLM-Calibration/blob/cba3b29caa79bc4a5dd162c442818038a6625c9a/xp/xp-20250710/results-synthetic-o3.tsv",
+      "Author reply": "https://x.com/rlacombe/status/2138935140210610590",
+      "Weng’s post": "https://x.com/Trinkle23897/status/2136741783677829219"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/rlacombe/status/2138935140210610590",
+      "why": [
+        "In a reply to Weng, Lacombe pointed to this earlier example of a model writing a classifier on its own initiative. The paper reports one script and its results without documenting any revisions based on those results.",
+        "Lacombe 在回复翁家翌时提到这项早期实验。模型主动写出分类程序，论文给出其测试结果，未记录基于结果反复修改程序的过程。"
+      ]
+    }
+  },
+  {
+    "id": "aide2",
+    "category": "discovery",
+    "name": [
+      "AIDE² · Revising a research agent",
+      "AIDE² · 改写研究智能体"
+    ],
+    "author": "Dhruv Srikanth et al.",
+    "year": 2026,
+    "summary": [
+      "An outer agent tried 99 revisions to a research agent over eight days. It kept seven, raising the selection score from 0.703 to 0.778. One change compressed repetitive logs before the agent read them.",
+      "外层智能体用八天尝试了 99 次程序修改，保留其中 7 次，把筛选得分从 0.703 提高到 0.778。其中一次让研究智能体先压缩冗长日志再阅读。"
+    ],
+    "detail": [
+      "Four external tests played no part in selecting the revisions. Among the tested agents, revision 85 led on ALE-Bench and FML-Bench. Revision 47 led on MLE-Bench and WeatherBench 2. Two repeats of the search accepted two and four changes.",
+      "四项外部测试均未参与筛选。在作者测试的智能体中，第 85 版在 ALE-Bench 和 FML-Bench 上表现最好，第 47 版则在 MLE-Bench 和 WeatherBench 2 上领先。另两次从头搜索分别保留了 2 次和 4 次改动。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2609.26457",
+      "Selection": "https://arxiv.org/pdf/2609.26457#page=5",
+      "Seven revisions": "https://arxiv.org/pdf/2609.26457#page=6",
+      "External tests": "https://arxiv.org/pdf/2609.26457#page=7",
+      "Authors’ report": "https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement",
+      "Discussion": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/23"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/23",
+      "why": [
+        "A reader linked this work in the discussion of Weng’s paper. An outer agent uses task scores to select changes to the inner agent’s search program. Some inner tasks train models.",
+        "读者在翁家翌论文的讨论区推荐这项工作。外层智能体依任务得分筛选对内层搜索程序的修改。部分内层任务会训练模型。"
+      ]
+    }
+  },
+  {
+    "id": "autoresearch",
+    "category": "discovery",
+    "name": [
+      "Autoresearch",
+      "Autoresearch"
+    ],
+    "author": "Andrej Karpathy",
+    "year": 2026,
+    "summary": [
+      "An agent changes a language model’s training code, gives each trial five minutes of GPU training after warm-up, then compares validation bits per byte. Lower scores favor the change.",
+      "智能体修改语言模型的训练代码，预热后每次给五分钟 GPU 训练时间，再比较验证集上每字节的比特数。得分越低越好。"
+    ],
+    "detail": [
+      "The agent can change the architecture, optimizer or training loop. Data preparation and evaluation stay fixed. The inner loop still computes gradients and updates the model weights.",
+      "模型架构、优化器和训练循环都可以修改，数据准备与评测规则固定。内层循环仍要计算梯度并更新模型权重。"
+    ],
+    "links": {
+      "Repository": "https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117",
+      "Search procedure": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md#L90-L104",
+      "Training": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/train.py",
+      "Time budget": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/prepare.py#L31",
+      "Evaluation": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/prepare.py#L344-L366",
+      "Weng’s comment": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/8#issuecomment-4413248100"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/8#issuecomment-4413248100",
+      "why": [
+        "Weng places this project alongside heuristic learning because an agent revises software between runs. He distinguishes its goal of training a neural model from improving an executable policy directly.",
+        "翁家翌把它列为相邻研究。两者都让智能体根据试验改写程序。他区分了训练出更好的神经模型和直接改进可执行策略这两个目标。"
       ]
     }
   }

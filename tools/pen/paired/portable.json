@@ -1,0 +1,50 @@
+{
+  "chrome": "159.0.8154.113",
+  "acceleratedMain": true,
+  "checks": [
+    {
+      "grip": "noesis",
+      "seed": 10075554,
+      "commands": "89beedf512eb14d1d2a17f55aab54d7a017b0ae9dbd0127703846955e2ededcb",
+      "steps": 12000,
+      "passSame": true,
+      "sameSamples": true,
+      "samples": 6,
+      "identicalScore": true,
+      "turnError": 0.0
+    },
+    {
+      "grip": "noesis-wide",
+      "seed": 10075554,
+      "commands": "d9e46d4008f814d98cac21d9ff4243e08c88a1ef5b3834256ada6d2af4cd86de",
+      "steps": 12000,
+      "passSame": true,
+      "sameSamples": true,
+      "samples": 6,
+      "identicalScore": true,
+      "turnError": 0.0
+    },
+    {
+      "grip": "seven",
+      "seed": 1034312,
+      "commands": "d196046d1f53fda93fff6d945a1fab63666f38a4b6d230faab3e6275946e3215",
+      "steps": 12000,
+      "passSame": true,
+      "sameSamples": true,
+      "samples": 6,
+      "identicalScore": true,
+      "turnError": 0.0
+    },
+    {
+      "grip": "seven-base",
+      "seed": 1034312,
+      "commands": "22be7b79a8171d50fada1b061874767988c42d2a188fc62d0a2b2f8f391a116a",
+      "steps": 12000,
+      "passSame": true,
+      "sameSamples": true,
+      "samples": 6,
+      "identicalScore": true,
+      "turnError": 0.0
+    }
+  ]
+}

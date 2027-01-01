@@ -7,7 +7,7 @@ import {START,configs} from './simulation.js?v=paths';
 export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
   const env=search.get('policy')==='envpool';
-  const scene=id==='skydio'?'skydio':id==='cbwbt'?'x2':id==='kori-locomotion'?(key==='drone'?'drone':key==='swim'?'kori-swim':'kori-quad'):id==='backflip'?'backflip':id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
+  const scene=id==='skydio'||id==='q4flight'?id:id==='cbwbt'?'x2':id==='kori-locomotion'?(key==='drone'?'drone':key==='swim'?'kori-swim':'kori-quad'):id==='backflip'?'backflip':id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
     key==='cheetah'?(env?'stride':'cheetah'):
     ['hopper','walker','pusher'].includes(key)||Object.hasOwn(configs,key)?key:'double';
   const activeScene=scene==='kori-swim'?'swim':scene==='stride'?'cheetah':['gait','trot'].includes(scene)?'ant':scene;
@@ -31,7 +31,7 @@ export function sceneMenu(id,search,t,svg){
   const trial=picked[0];
   const labels={
     x2:t('Tracking','动作跟踪'),
-    drone:t('Drone race','无人机竞速'),skydio:t('X2 flips','X2 前翻'),
+    drone:t('Drone race','无人机竞速'),skydio:t('X2 flips','X2 前翻'),q4flight:t('Q4 · tilted gates','Q4 · 斜门穿越'),
     'kori-quad':t('Quadruped','四足奔跑'),
     backflip:t('Backflip','后空翻'),hopper:t('Hopper','单腿跳'),walker:t('Walker2d','双足走'),pusher:t('Pusher','推圆盘'),
     humanoid:t('Humanoid','人形奔跑'),stand:t('Stand up','起身站稳'),
@@ -68,8 +68,8 @@ export function sceneMenu(id,search,t,svg){
   };
   const opt=k=>'<option value="'+k+'"'+(activeScene===k?' selected':'')+'>'+labels[k]+'</option>';
   const selector='<label class="pool-scene"><select aria-label="'+t('MuJoCo environment','MuJoCo 环境')+'">'+
-    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','backflip','kori-quad','drone','skydio','x2','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
-  if(scene==='skydio')return {selector,scene};
+    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','backflip','kori-quad','drone','skydio','q4flight','x2','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
+  if(scene==='skydio'||scene==='q4flight')return {selector,scene};
   if(scene==='x2')return x2Menu(selector,search,t,svg);
   if(scene==='drone')return droneMenu(selector,search,t,svg);
   if(id==='kori-locomotion')return motionMenu(scene,selector,search,t,svg);
