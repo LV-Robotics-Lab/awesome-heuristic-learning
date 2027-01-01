@@ -15,6 +15,7 @@ const choices=[
   ['?control=hopper&round=1&seed=4#promptpo','256,000'],['?control=double&round=5&seed=6#promptpo','768'],
   ['?control=ant&round=5&seed=52&trig=arm64#promptpo','744.57'],['?control=cheetah&round=1&seed=1#promptpo','744.57'],
   ['#mmpga','149'],['?way=1#mmpga','149'],['#motion','240'],['?layout=2&pair=1&revision=constant#motion','240'],['?layout=g11&revision=forward#motion','240'],
+  ['#s10piper','39,200'],['?lesson=ascent&version=initial#s10piper','39,200'],
   ['#o1','246,993'],['?course=gap22#o1','246,993'],['?o1Plan=reverse#o1','246,993'],
   ['#walk977','1,040'],['?walker=go1&shove=0.5&seconds=20#walk977','15.814'],
   ['?walk=hits&test=course&seed=90031000#go2','1,998'],['?walk=hits&test=stock&seed=90031399#go2','8,419,383'],
@@ -55,6 +56,7 @@ const choices=[
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#cbwbt','15,000'],['?clip=unitree_g1&condition=hardware#cbwbt','54,000'],['?clip=t2&level=0#cbwbt','54,000'],
   ['#kori-locomotion','60,000'],['?control=swim#kori-locomotion','240,000'],
+  ['#twintable','124/124'],['?task=bud&layout=809&shift=1&revision=after#twintable','124/124'],
   ['#kori-transport','1,024'],['#jepa3d','4,489'],['#one-miss','122.4'],['#hl3550','3,550'],['#kori-load','168'],['#kws','23'],['#wake-score','4,890'],['#domino','327'],['?domino=36009#domino','327'],['#novak101','180'],['?seed=300&layout=block&revision=initial&cue=grip&draw=boxes#novak101','180'],['#hl879','879'],['?task=sequence&layout=paired&seed=9#hl879','879'],['#retry','500'],['?fixture=T001&rule=Delayed&sight=partial#retry','500'],['#pushjepa','10037'],['?seed=30000&depth=level#pushjepa','10037'],['#loopback','384'],['#camera4999','4,999'],['#tiny-return','610'],['#billiards','600'],['#air-hockey','60'],['#five4564','4,564'],['#maskless','236'],['#ink396','3,920,000'],['#drive','105,626'],['?traffic=highway#drive','12,080'],['?traffic=roundabout#drive','4,535'],['#evojepa','2,999'],['#dex-keypoints','12,960'],['#nero','14,098'],['#nerone','8,717'],['#piper3658','3,658'],['?revision=301&layout=84&paint=EPJA#green-j','324'],['#jepa2985','2,985'],['#kori-fetch','1,662'],['#kori-adroit','64,000'],['?task=hammer&revision=pulse#kori-adroit','1,024'],['?fixture=probe&task=push#jepa999','500'],['#airpods499','499'],['#jepa-hl','287'],['#kori-five','2,460'],['?task=cube&revision=gerald-strong&layout=1#kori-five','2,545'],['#make-it-miss','49,999'],['?task=earbuds&cue=white&revision=next#make-it-miss','576'],['?task=earbuds&revision=frontier&shift=1#make-it-miss','574'],['#letters1746','785'],['#demoparty','1,200'],['#myjepa','24,980'],['#jepa999','15,684'],['#mnist','100,000'],['?model=86#mnist','100,000'],['?model=78#mnist','1,317'],['#imagenet','32,997'],['#hlimage','4,000'],['#wuji','50.62'],['?wuji=paced&wujiWide=1#wuji','1,024'],['#langid','2,368'],['#nlp-rules','186'],['#table-grid','40.09'],['#commands','6,835'],
   ['#emg','56,600,000'],['#pybot','11,155'],['#pixel','495'],['#classic','287,049'],['?env=acro&policy=golf&start=300145#classic','519,521'],['?policy=golf&env=inverted&start=851027616#classic','500,000'],['?env=acro&policy=treeyeert#classic','634,746'],['#flow','7.425'],['#tanks','0.218923'],['#envpool','2,339,427'],
   ['#go','545,534'],['?player=62-selected#go63','106,219'],['?player=63-start#go-check','100,987'],
@@ -196,7 +198,7 @@ try{
       assert.ok(await page.locator('#discussion').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await checkbox.check();
       assert.deepEqual(await list.evaluateAll(rr=>rr.map(el=>el.dataset.project)),items.filter(r=>r.run).map(r=>r.id));
-      assert.equal(await list.count(),21);
+      assert.equal(await list.count(),22);
       await checkbox.uncheck();
       assert.equal(await list.count(),items.length);
     }

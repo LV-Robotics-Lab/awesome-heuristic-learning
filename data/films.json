@@ -3499,5 +3499,16 @@
         "YAM 双臂真机拼图"
       ]
     }
+  ],
+  "s10piper": [
+    {
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/Ytydt-Reuz/heuristic-learning-s10piper/28fbd5e117419906d35743f1d8ffe5d4e6b76558/docs/figures/paired.mp4",
+      "source": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/docs/figures/paired.mp4",
+      "label": [
+        "Hardware and simulation aligned by motion phase",
+        "按动作阶段对齐的真机与仿真"
+      ]
+    }
   ]
 }

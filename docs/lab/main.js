@@ -30,19 +30,20 @@ import {settings as lettersOptions,controls as lettersControls} from './letters/
 import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
 import {settings as hl15Options,controls as hl15Controls} from './hl15/controls.js';
 import {settings as mw15Options,controls as mw15Controls} from './hl15mw/controls.js';
+import {settings as twinOptions,controls as twinControls} from './twintable/controls.js';
 import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=jgreen1';
+import {attachChecks} from './checks.js?v=s10t1';
 import {g1Family} from './g1flip/controls.js?v=gw1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=handoff1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=jgreen1';
+import {tables,visibleTables,tableParams} from './tables.js?v=twin1';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {settings as greenOptions,controls as greenControls} from './green-j/controls.js';
@@ -131,6 +132,7 @@ const tableMenus={
   missfive:[missfiveOptions,missfiveControls],
   letters:[lettersOptions,lettersControls],
   demoparty:[yamOptions,yamControls],
+  twintable:[twinOptions,twinControls],
   myjepa:[myOptions,myControls],
   hl15:[hl15Options,hl15Controls],
   hl15mw:[mw15Options,mw15Controls],
@@ -156,7 +158,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','g1-dishes','g1world','boneseed','g1nav','o1','walk977','kori-load','wuji','dex5s-pair','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt','skydio','promptpo','sharpa-walk','sharpa-lift'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['g1flip','zero-nn-g1','codetrack','g1-996','g1-snowboard','g1-dishes','g1world','boneseed','g1nav','o1','s10piper','walk977','kori-load','wuji','dex5s-pair','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt','skydio','promptpo','sharpa-walk','sharpa-lift'].includes(id));
 function walkingPicker(id){
   const select=document.createElement('select');
   select.className='walking-picker';
@@ -164,6 +166,7 @@ function walkingPicker(id){
   select.add(new Option(tr('Go2 · Targets','Go2 · 到点'),'go2'));
   select.add(new Option(tr('Go2 · Three hits','Go2 · 三次侧撞'),'hits'));
   select.add(new Option(tr('Go2 · Rise & walk','Go2 · 起身行走'),'zou4'));
+  select.add(new Option('S10 + PiPER','s10piper'));
   select.add(new Option(tr('O1 · Terrain','O1 · 地形'),'o1'));
   select.add(new Option(tr('G1 · Navigation','G1 · 自主导航'),'g1nav'));
   select.add(new Option(tr('G1 · Skills','G1 · 技能'),'g1walk'));
@@ -388,6 +391,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='kori-load')for(const p of ['seed','mass','motion'])url.searchParams.delete(p);
     if(active==='elf3')url.searchParams.delete('elf');
     if(active==='zero-nn-g1')for(const k of ['mode','trial','dv'])url.searchParams.delete(k);
+    if(active==='s10piper')for(const p of ['lesson','version','drive','s10At'])url.searchParams.delete(p);
     if(active==='o1')for(const p of ['course','o1Plan','o1Mu','o1Speed'])url.searchParams.delete(p);
     if(active==='walk977')for(const p of ['walker','shove','seconds'])url.searchParams.delete(p);
     if(active==='mmpga')url.searchParams.delete('way');
@@ -448,7 +452,7 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='sharpa-walk'||id==='sharpa-lift'?'agendex':id==='walk977'||id==='o1'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='boneseed'||id==='g1nav'?'g1walk':['ink396','hog979','ftlc','inkmatch','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||id==='skydio'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='sharpa-walk'||id==='sharpa-lift'?'agendex':id==='walk977'||id==='o1'||id==='s10piper'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='boneseed'||id==='g1nav'?'g1walk':['ink396','hog979','ftlc','inkmatch','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||id==='skydio'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   const classicGolf=id==='classic'&&new URL(location.href).searchParams.get('policy')==='golf';
   const gauges=id==='classic'&&new URL(location.href).searchParams.get('policy')==='gauges';
   const switchClassic=(env,policy,start)=>{
@@ -465,7 +469,7 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&!custom)panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(gauges||classicGolf||['domino','skydio','promptpo','baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
+  if(gauges||classicGolf||['domino','skydio','promptpo','baxter','walk977','go2','o1','s10piper','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -538,8 +542,8 @@ function choose(id,scroll=false,restore=null){
           });
           if(restore?.focus)panel.querySelector('.g1-skill').focus({preventScroll:true});
         }
-        if(id==='go2'||id==='walk977'||id==='o1'){
-          panel.querySelector('.go2-title,.walk977-title,.o1-title')?.replaceWith(walkingPicker(id));
+        if(id==='go2'||id==='walk977'||id==='o1'||id==='s10piper'){
+          panel.querySelector('.go2-title,.walk977-title,.o1-title,.s10-title')?.replaceWith(walkingPicker(id));
           if((id==='o1'||id==='go2')&&restore){
             if(restore.expanded)panel.querySelector('.enlarge')?.click();
             if(restore.focus)panel.querySelector('.walking-picker')?.focus({preventScroll:true});
@@ -1026,8 +1030,8 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       if(id==='green-j'){options.input=await table.request(loading,signal);if(!alive)return}
-      const studio=id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave?import('./sharpa/stage.js?v=walk011'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
-      worker=new Worker(new URL('./worker.js?v=reach22',import.meta.url),{type:'module'});
+      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave?import('./sharpa/stage.js?v=walk011'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
+      worker=new Worker(new URL('./worker.js?v=twin1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

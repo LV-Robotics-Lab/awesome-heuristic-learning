@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=panda1';
+import {tables} from './tables.js?v=twin1';
 import {Runner} from './runner.js?v=traffic1';
 
 let runner, task, mj, renderState, renderModel;

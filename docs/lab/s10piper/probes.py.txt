@@ -1,0 +1,180 @@
+"""Observe completed Python statements and suspend just before their successors.
+The statements, array operations, branch tests and values come from upstream.
+"""
+import ast
+import sys
+import importlib.util
+import json
+from pathlib import Path
+import numpy as np
+
+ROOT = Path("/s10")
+sys.path.insert(0, str(ROOT))
+FILES = ["train/rollout.py", "s10/env.py", "s10/motion.py", "s10/arm.py"]
+START = 18
+STEP = 1000+162
+RESULT = 56
+SCORE = 88
+
+# Indexing uses the physical statement's first source line.
+WATCH = [
+    {18:"env",81:"target",86:"error",87:"ground"},
+    {133:"gyro",140:"cmd[:,3]",145:"cmd[:,3]",149:"axes",150:"(pitch,yaw)",151:"cmd[:,3]",
+     155:"self.home[:6]",157:"self.arm.lean",159:"torque[:,3]",160:"hold[:6]",161:"d.ctrl[:4]",162:"d.time"},
+    {30:"(self.pitch,self.yaw)",55:"self.v",56:"self.turn",60:"error",65:"correction",
+     74:"target[0,:3]",77:"trim",84:"self.wave",86:"lift",100:"target[0,:3]",
+     103:"target[:,3]",106:"target[:,3]",144:"self.locked",
+     147:"self.prev[:,3]",152:"self.pitch",154:"(lo,hi)",157:"self.hold",
+     164:"row",166:"cmd[0,:3]",167:"turn",172:"turn",176:"cmd[:,3]"},
+    {126:"self.pitch",129:"lag",134:"self.rate[:3]",140:"target",144:"self.error",154:"J.shape",
+     159:"dq",168:"self.ref[:3]",172:"self.q"}
+]
+# The normal Python order of evaluation determines which calls actually happen.
+# Only selected functions in the project's modules and the edges to libraries
+# are exposed. No Python profiler runs in NumPy or inside MuJoCo.
+pending = {}
+stack = []
+current = None
+
+def log(name):
+    path = " › ".join([*stack, name])
+    pending[path] = pending.get(path,0)+1
+
+def call(name, fn, *args, **kwargs):
+    log(name)
+    stack.append(name)
+    try:
+        return fn(*args, **kwargs)
+    finally:
+        stack.pop()
+
+def enter(name, it):
+    log(name)
+    stack.append(name)
+    try:
+        result = yield from it
+        if name=="rollout.run":
+            yield emit(RESULT,result)
+        elif name=="rollout.loss":
+            yield emit(SCORE,result)
+        return result
+    finally:
+        stack.pop()
+
+def clean(value):
+    if isinstance(value,np.ndarray):
+        return value.tolist()
+    if isinstance(value,np.generic):
+        return value.item()
+    return value
+
+def emit(idx,value):
+    global current
+    if idx==START:
+        current=value
+        value=current.total
+    env=current
+    c=env.climb
+    tick=0 if idx==START else env.total if idx<1000 else env.k+1
+    event = [idx, clean(value), tick, " › ".join(stack), list(pending.items()), None]
+    pending.clear()
+    if idx==STEP or idx==START:
+        event[5]=[env.d.time,
+                  float(c.pitch if c else env.attitude.pitch),
+                  float(c.yaw if c else env.attitude.yaw),
+                  int(bool(c and c.locked))*2+int(bool(c and c.hold is not None)),
+                  int(c.k if c else env.k+int(idx==STEP)),
+                  float(env.arm.error if env.arm else 0),
+                  float(env.arm.lean if env.arm else 0)]
+    return event
+
+class Stops(ast.NodeTransformer):
+    def __init__(self, index):
+        self.index=index
+        self.method=None
+        self.seen=set()
+
+    def visit_FunctionDef(self,node):
+        before=self.method
+        self.method=node.name
+        if node.name in ("run","step","target","update","loss","schedule","model","jacobian","wrap"):
+            self.generic_visit(node)
+        self.method=before
+        return node
+
+    def visit_Call(self,node):
+        name=ast.unparse(node.func)
+        self.generic_visit(node)
+        child={"env.step":"World.step","self.climb.step":"Ascent.step",
+               "self.target":"Ascent.target","self.motion.step":"Motion.step",
+               "self.attitude.update":"Attitude.update","self.arm.step":"Arm.step"}.get(name)
+        if child:
+            wrapper=ast.Call(ast.Name("_enter",ast.Load()),[ast.Constant(child),node],[])
+            return ast.copy_location(ast.YieldFrom(wrapper),node)
+        if (name.startswith(("mj.","np.","math.")) or name in
+            ("World","model","wrap","ry","rz","clearance","valid","jacobian","twist","Ascent","Motion","Arm")):
+            return ast.copy_location(ast.Call(ast.Name("_call",ast.Load()),
+                [ast.Constant(name),node.func,*node.args],node.keywords),node)
+        return node
+
+    def visit(self,node):
+        out=super().visit(node)
+        if self.method is None or not isinstance(node,(ast.Assign,ast.AugAssign,ast.Expr)):
+            return out
+        n=node.lineno
+        if n not in WATCH[self.index]:
+            return out
+        key=self.index*1000+n
+        self.seen.add(n)
+        value="env" if key==START else WATCH[self.index][n]
+        stop=ast.parse(f"yield _emit({key}, {value})").body[0]
+        return [out,ast.copy_location(stop,node)]
+
+def install(idx):
+    path=ROOT/FILES[idx]
+    name=FILES[idx][:-3].replace("/",".")
+    spec=importlib.util.spec_from_file_location(name,path)
+    module=importlib.util.module_from_spec(spec)
+    sys.modules[name]=module
+    visitor=Stops(idx)
+    tree=ast.fix_missing_locations(visitor.visit(ast.parse(path.read_text())))
+    assert visitor.seen==set(WATCH[idx]), (path,set(WATCH[idx])-visitor.seen)
+    module.__dict__.update(_emit=emit,_call=call,_enter=enter)
+    exec(compile(tree,str(path),"exec"),module.__dict__)
+    return module
+
+import s10, train
+arm, motion, envmod, rollout = [install(i) for i in (3,2,1,0)]
+released=json.loads((ROOT/"configs/policy.json").read_text())
+initial=json.loads((ROOT/"start.json").read_text())
+terrain=None
+stream=None
+
+def prepare(lesson):
+    global terrain
+    key=envmod.LESSONS[lesson]["terrain"]
+    if key!=terrain:
+        envmod.build.cache_clear()
+        terrain=key
+    m,_=envmod.build(key)
+    return json.dumps(m.terrain)
+
+def execute(lesson,variant):
+    row = yield from enter("rollout.run",rollout.run(initial if variant=="initial" else released,lesson))
+    yield from enter("rollout.loss",rollout.loss(row))
+
+def begin(lesson,variant,short):
+    global stream,current
+    if stream is not None:
+        stream.close()
+    current=None
+    stack.clear()
+    pending.clear()
+    envmod.LESSONS["descent"]["seconds"]=8.0 if short else 10.0
+    spec=prepare(lesson)
+    stream=execute(lesson,variant)
+    return spec
+
+def step():
+    event = next(stream)
+    return json.dumps(event,allow_nan=False,ensure_ascii=False,separators=(",",":"))

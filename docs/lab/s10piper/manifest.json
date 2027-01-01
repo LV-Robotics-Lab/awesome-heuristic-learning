@@ -1,0 +1,237 @@
+{
+  "commit": "28fbd5e117419906d35743f1d8ffe5d4e6b76558",
+  "files": {
+    "LICENSE": [
+      0,
+      1059,
+      "2ca03125a2d81a6f6b5ada39978d9295f12a7a0a9c3f775c9f70db6493a6db47"
+    ],
+    "assets/s10_piper/LICENSE.txt": [
+      1059,
+      1502,
+      "6bc5967b1cfbdb83b0798942a5f11d4e0555ad8de17697bd4d7eaab6e22f9be5"
+    ],
+    "assets/s10_piper/S10_Piper.xml": [
+      2561,
+      24970,
+      "c27a423b00db28f71bc13083869972f89c8100fea94e332ff8b2fdc391b93b83"
+    ],
+    "s10/__init__.py": [
+      27531,
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "s10/arm.py": [
+      27531,
+      5359,
+      "4148bba5d90883cf9c58d73ca70dd2a8e9373a8314f6c116a14fbec1860c3062"
+    ],
+    "s10/env.py": [
+      32890,
+      6327,
+      "0ca5e49695f60bdeee97bc4598e9fefdae9b2f23c8e141e8c7c08282c9d42d65"
+    ],
+    "s10/motion.py": [
+      39217,
+      6680,
+      "775464c57fc7b5b5062c3cac25739507d18b86a323155cdd510b77b4b9648e43"
+    ],
+    "train/__init__.py": [
+      45897,
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "train/rollout.py": [
+      45897,
+      3734,
+      "05d27fcd120ef18fe3499ca1a220bbd0ee8fcefe3c77096b422ca7031785c47d"
+    ],
+    "train/search.py": [
+      49631,
+      5572,
+      "474d2d05f9a7c479aa44d50a63fe61802e22beeeb43ee76f988eed7174929999"
+    ],
+    "train/replay.py": [
+      55203,
+      4893,
+      "295be489a9bd89bede49d906962ed4b475cef159e3516cefb8f0501e3888d434"
+    ],
+    "configs/ascent_seed.json": [
+      60096,
+      2845,
+      "f7976485614dcd6870555e35a20970fb2bab7299e79964e399296806fd07b7d1"
+    ],
+    "configs/curriculum.json": [
+      62941,
+      876,
+      "b88c1d298e2dca0bf4f03ad1e4cf1e6b7eb1e4037727de65805bc394449c7113"
+    ],
+    "configs/fit.json": [
+      63817,
+      583,
+      "bc1277db834ff7273be58a0ce40056f405ee1340d42cadec1c9feb934249d0b9"
+    ],
+    "configs/initial.json": [
+      64400,
+      370,
+      "8b07f591624f141043c23f749407e537c0828ee9114a8fc067dbd738957def0b"
+    ],
+    "configs/policy.json": [
+      64770,
+      4057,
+      "32dd4fd682c53e93226055e59bfa0f54bd4eb4dea240a6d09946a0c915a10496"
+    ],
+    "configs/search.json": [
+      68827,
+      827,
+      "a36156ff19e39ba17574dc3e68353361c174d19c712b874d9b4101ce798efa6c"
+    ],
+    "configs/world.json": [
+      69654,
+      429,
+      "8ba9237dc2144c8d6e49d77af9a5f5b3dae6b7f48b6fa02bb0fbec648a152ba5"
+    ],
+    "assets/s10_piper/meshes/base_link.STL": [
+      70083,
+      4830534,
+      "394585c0badd48741c72fc57874d0485e123c7ecc76cf9cebe8a0685c0eaf9af"
+    ],
+    "assets/s10_piper/meshes/fl_hipx.STL": [
+      4900617,
+      850884,
+      "72d06cc250037d44013640698a7a54874e4884dd2f5c057323ce55a85fdb78a4"
+    ],
+    "assets/s10_piper/meshes/fl_hipy.STL": [
+      5751501,
+      826884,
+      "03f98411f2d7ce43b270912f44466421bbeaf30173663c15bdd219b674a4855c"
+    ],
+    "assets/s10_piper/meshes/fl_knee.STL": [
+      6578385,
+      770534,
+      "47d0405e3eb4791d7caf342f03bc957cc1051ee7d249631f81c9ecb09bf7a0db"
+    ],
+    "assets/s10_piper/meshes/fl_wheel.STL": [
+      7348919,
+      731384,
+      "ebef6a0bd850f0b7883d46f24233c7e0dacd403caf5f1b8dc18d742d0bfaf2f9"
+    ],
+    "assets/s10_piper/meshes/fr_hipx.STL": [
+      8080303,
+      863184,
+      "ad314bb25f6d33e15b963b5c7dc6a84052dba48e865f634d09dc061051338f73"
+    ],
+    "assets/s10_piper/meshes/fr_hipy.STL": [
+      8943487,
+      826534,
+      "aa844e64649fe0e0d84303f804dfa6a81c755e27c243379b36e2cf78d887815c"
+    ],
+    "assets/s10_piper/meshes/fr_knee.STL": [
+      9770021,
+      770134,
+      "eeb40a8b020990d696d2a3a382e7895cffd23bc862ae23c3ef558f4f00444bc1"
+    ],
+    "assets/s10_piper/meshes/fr_wheel.STL": [
+      10540155,
+      731684,
+      "3ba672f805fb63cfbda409959325d5a17e16985622d5c4dc97cafb64bf3a2784"
+    ],
+    "assets/s10_piper/meshes/hl_hipx.STL": [
+      11271839,
+      863184,
+      "e4e0b5e2dbaaab069a9b3b12e18ad56aa2f03ecb1c9167d9360d16e86fa1f52f"
+    ],
+    "assets/s10_piper/meshes/hl_hipy.STL": [
+      12135023,
+      826534,
+      "d6649a94ca73d931ede00ecf3f741f1f7685e794e811152af1ab5744053b0ae5"
+    ],
+    "assets/s10_piper/meshes/hl_knee.STL": [
+      12961557,
+      769834,
+      "0d393cc959dac947c9e7147aa9150f49a614991f7ba66b7aca679662f29b74fd"
+    ],
+    "assets/s10_piper/meshes/hl_wheel.STL": [
+      13731391,
+      731284,
+      "e57e1e80dd230a2da4f49e439e59c06adf9f23f37e20130e7ec5eb150ba27adc"
+    ],
+    "assets/s10_piper/meshes/hr_hipx.STL": [
+      14462675,
+      851484,
+      "0258c98230264d511011dc97e625b625493797f05f6ae4b8e48f7f5aa0d78a12"
+    ],
+    "assets/s10_piper/meshes/hr_hipy.STL": [
+      15314159,
+      826534,
+      "312c0795118f105279e509baa36e4025d34e263ea2cfd22100e0f5141e63eb50"
+    ],
+    "assets/s10_piper/meshes/hr_knee.STL": [
+      16140693,
+      770134,
+      "a27c78d383457f6cda39eca3b19949a89504bc85a42a1bc750faa150ba03f634"
+    ],
+    "assets/s10_piper/meshes/hr_wheel.STL": [
+      16910827,
+      731584,
+      "9e74e87e07e1c4717f8185d5669fbaacba0a0079c299d45a9a5d5494e0b3b212"
+    ],
+    "assets/s10_piper/meshes/piper/arm_base_link.STL": [
+      17642411,
+      607384,
+      "fd4a3d6d0266205fe3f725f048645be66592c23564db22e08b0807d5569b2c64"
+    ],
+    "assets/s10_piper/meshes/piper/gripper_base.STL": [
+      18249795,
+      649484,
+      "2895bfa6f1eef2d0ad2cb9dfdedd5f6c760ec07388bcde2b4d1e412e1189c9cb"
+    ],
+    "assets/s10_piper/meshes/piper/link1.STL": [
+      18899279,
+      447784,
+      "9ee6e1d67c0241f42a0dbaf5c676d19230375ed078ee1943bb8c4c37ab303d14"
+    ],
+    "assets/s10_piper/meshes/piper/link2.STL": [
+      19347063,
+      3658384,
+      "0d37675b699b643f2e15348de99aed535fac10dc5f09a79b8e4b0acfaf4e0378"
+    ],
+    "assets/s10_piper/meshes/piper/link3.STL": [
+      23005447,
+      1845784,
+      "e8ae51f17c0c7f6d67b753922e2cc269f5e8372a65734f859231639a64fe8fad"
+    ],
+    "assets/s10_piper/meshes/piper/link4.STL": [
+      24851231,
+      877984,
+      "efa33022976218f246f736a6133494b5d0e5486e8b50b52900c42f285ae85558"
+    ],
+    "assets/s10_piper/meshes/piper/link5.STL": [
+      25729215,
+      833684,
+      "a1c69d1c7f6f8c60e2c82331c0f444725200ed4053d3e5ec23aa82cb5db5b29f"
+    ],
+    "assets/s10_piper/meshes/piper/link6.STL": [
+      26562899,
+      58884,
+      "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92"
+    ],
+    "assets/s10_piper/meshes/piper/link7.STL": [
+      26621783,
+      104384,
+      "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d"
+    ],
+    "assets/s10_piper/meshes/piper/link8.STL": [
+      26726167,
+      104384,
+      "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606"
+    ],
+    "start.json": [
+      26830551,
+      4050,
+      "352f49a557d3aada45b397d325159098127a157fb3d880ae6f9cfd8e31ef7e99"
+    ]
+  },
+  "sha256": "00cd3bdaf33c0bb4ff86c66b7366cbc941bc641bca94e3ce5796046c3b38d872",
+  "size": 15249990
+}

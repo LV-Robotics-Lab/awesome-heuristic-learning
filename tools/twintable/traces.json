@@ -1,0 +1,1572 @@
+{
+  "bud_1_809_before": {
+    "source": "e0c2c6828c94756515987e1d00b4753c7d5509d7fe8c56d4a6a04e8f85c35c84",
+    "reported": {
+      "passed": false,
+      "reason": "lid before insertion"
+    },
+    "native": {
+      "task": "bud",
+      "shift": true,
+      "seed": 809,
+      "passed": false,
+      "reason": "lid before insertion",
+      "ticks": 941,
+      "images": 1,
+      "lifts": [
+        154
+      ],
+      "hands": 1
+    },
+    "browser": {
+      "task": "bud",
+      "shift": true,
+      "seed": 809,
+      "passed": false,
+      "reason": "lid before insertion",
+      "ticks": 941,
+      "images": 1,
+      "lifts": [
+        154
+      ],
+      "hands": 1
+    },
+    "native_input_sha256": [
+      "632674e429240fe3f1c11f39ef7209a0a1167f5df6f5ce20290d4727ef0a9096"
+    ],
+    "native_masks_sha256": [
+      "bc368697cc93eb8baa544491b188e62d0871463d7415d9ca1b3cf7f3bf3eb3b7"
+    ],
+    "first": {
+      "bud": 333,
+      "left": 336,
+      "right": 941
+    },
+    "visits": 4084,
+    "calls": {
+      "tick › trial": 1,
+      "tick › trial › scene.reset": 1,
+      "tick › trial › scene.reset › scene.control": 1,
+      "tick › trial › scene.reset › mj_forward": 1,
+      "tick › trial › scene.reset › mj_step × 80": 1,
+      "tick › trial › policy": 1,
+      "tick › trial › rgb.render": 1,
+      "tick › trial › policy › vision": 1,
+      "tick › trial › policy › pose": 2,
+      "tick › trial › policy › place": 1,
+      "tick › trial › policy › place › move": 8,
+      "tick › trial › scene.control": 941,
+      "tick › trial › mj_step × 4": 941,
+      "tick › trial › policy › move": 4,
+      "tick › trial › fail": 1,
+      "tick › trial › fail › result": 1
+    },
+    "entries": {
+      "tick › trial": 2825,
+      "tick › trial › policy": 15,
+      "tick › trial › policy › vision": 3,
+      "tick › trial › policy › pose": 234,
+      "tick › trial › policy › place": 19,
+      "tick › trial › policy › place › move": 566,
+      "tick › trial › policy › move": 422
+    },
+    "conditions": {
+      "44/false": 1,
+      "68/false": 1,
+      "84/false": 1,
+      "15/true": 1,
+      "15/false": 1,
+      "22/true": 24,
+      "22/false": 77
+    },
+    "first_yield": {
+      "init": [
+        -45,
+        [
+          "trial"
+        ]
+      ],
+      "set": [
+        29,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "request": [
+        43,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "frame": [
+        -95,
+        [
+          "trial"
+        ]
+      ],
+      "masks": [
+        7,
+        [
+          "trial",
+          "policy",
+          "vision"
+        ]
+      ],
+      "branch": [
+        44,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "helper": [
+        16,
+        [
+          "trial",
+          "policy",
+          "pose"
+        ]
+      ],
+      "delegate": [
+        91,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "target": [
+        38,
+        [
+          "trial",
+          "policy",
+          "place",
+          "move"
+        ]
+      ],
+      "command": [
+        -109,
+        [
+          "trial"
+        ]
+      ],
+      "step": [
+        -110,
+        [
+          "trial"
+        ]
+      ],
+      "score": [
+        -131,
+        [
+          "trial"
+        ]
+      ],
+      "verdict": [
+        -128,
+        [
+          "trial"
+        ]
+      ]
+    }
+  },
+  "bud_1_809_after": {
+    "source": "eb6f3f549c0d30b3ac67023eed6716b98133c1da3a133870f7a4cd8f2feb8d55",
+    "reported": {
+      "passed": true,
+      "reason": "ok"
+    },
+    "native": {
+      "task": "bud",
+      "shift": true,
+      "seed": 809,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 1349,
+      "images": 1,
+      "lifts": [
+        299
+      ],
+      "hands": 1,
+      "xyz": [
+        [
+          118.34,
+          -74.65,
+          43
+        ]
+      ],
+      "tilt": [
+        0
+      ],
+      "error_mm": [
+        0.16
+      ],
+      "lid": 0
+    },
+    "browser": {
+      "task": "bud",
+      "shift": true,
+      "seed": 809,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 1349,
+      "images": 1,
+      "lifts": [
+        299
+      ],
+      "hands": 1,
+      "xyz": [
+        [
+          118.34,
+          -74.65,
+          43
+        ]
+      ],
+      "tilt": [
+        0
+      ],
+      "error_mm": [
+        0.16
+      ],
+      "lid": 0
+    },
+    "native_input_sha256": [
+      "632674e429240fe3f1c11f39ef7209a0a1167f5df6f5ce20290d4727ef0a9096"
+    ],
+    "native_masks_sha256": [
+      "bc368697cc93eb8baa544491b188e62d0871463d7415d9ca1b3cf7f3bf3eb3b7"
+    ],
+    "first": {
+      "right": 1040,
+      "bud": 1219
+    },
+    "visits": 5984,
+    "calls": {
+      "tick › trial": 1,
+      "tick › trial › scene.reset": 1,
+      "tick › trial › scene.reset › scene.control": 1,
+      "tick › trial › scene.reset › mj_forward": 1,
+      "tick › trial › scene.reset › mj_step × 80": 1,
+      "tick › trial › policy": 1,
+      "tick › trial › rgb.render": 1,
+      "tick › trial › policy › vision": 1,
+      "tick › trial › policy › pose": 2,
+      "tick › trial › policy › place": 1,
+      "tick › trial › policy › place › move": 8,
+      "tick › trial › scene.control": 1349,
+      "tick › trial › mj_step × 4": 1349,
+      "tick › trial › policy › move": 15,
+      "tick › trial › mj_step × 120": 1,
+      "tick › trial › result": 1
+    },
+    "entries": {
+      "tick › trial": 4251,
+      "tick › trial › policy": 36,
+      "tick › trial › policy › vision": 3,
+      "tick › trial › policy › pose": 234,
+      "tick › trial › policy › place": 19,
+      "tick › trial › policy › place › move": 668,
+      "tick › trial › policy › move": 773
+    },
+    "conditions": {
+      "44/false": 1,
+      "68/false": 1,
+      "84/false": 1,
+      "15/true": 1,
+      "15/false": 1,
+      "22/true": 24,
+      "22/false": 77
+    },
+    "first_yield": {
+      "init": [
+        -45,
+        [
+          "trial"
+        ]
+      ],
+      "set": [
+        29,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "request": [
+        43,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "frame": [
+        -95,
+        [
+          "trial"
+        ]
+      ],
+      "masks": [
+        7,
+        [
+          "trial",
+          "policy",
+          "vision"
+        ]
+      ],
+      "branch": [
+        44,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "helper": [
+        16,
+        [
+          "trial",
+          "policy",
+          "pose"
+        ]
+      ],
+      "delegate": [
+        91,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "target": [
+        38,
+        [
+          "trial",
+          "policy",
+          "place",
+          "move"
+        ]
+      ],
+      "command": [
+        -109,
+        [
+          "trial"
+        ]
+      ],
+      "step": [
+        -110,
+        [
+          "trial"
+        ]
+      ],
+      "score": [
+        -131,
+        [
+          "trial"
+        ]
+      ],
+      "closed": [
+        -129,
+        [
+          "trial"
+        ]
+      ],
+      "settle": [
+        -172,
+        [
+          "trial"
+        ]
+      ],
+      "verdict": [
+        -206,
+        [
+          "trial"
+        ]
+      ]
+    }
+  },
+  "letters_1_20001_after": {
+    "source": "eb6f3f549c0d30b3ac67023eed6716b98133c1da3a133870f7a4cd8f2feb8d55",
+    "reported": {
+      "passed": true,
+      "reason": "ok",
+      "ticks": 2320,
+      "images": 5
+    },
+    "native": {
+      "task": "letters",
+      "shift": true,
+      "seed": 20001,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 2320,
+      "images": 5,
+      "lifts": [
+        166,
+        175,
+        160,
+        206
+      ],
+      "hands": 3,
+      "xyz": [
+        [
+          -102.42,
+          -114.87,
+          11
+        ],
+        [
+          -22.84,
+          -114.87,
+          11
+        ],
+        [
+          56.22,
+          -114.89,
+          11
+        ],
+        [
+          136.74,
+          -114.87,
+          11
+        ]
+      ],
+      "error_mm": [
+        0.28,
+        0.14,
+        1.08,
+        0.57
+      ],
+      "yaw": [
+        -0.35,
+        -0.14,
+        0.55,
+        0.27
+      ],
+      "push_mm": []
+    },
+    "browser": {
+      "task": "letters",
+      "shift": true,
+      "seed": 20001,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 2320,
+      "images": 5,
+      "lifts": [
+        166,
+        175,
+        160,
+        206
+      ],
+      "hands": 3,
+      "xyz": [
+        [
+          -102.42,
+          -114.87,
+          11
+        ],
+        [
+          -22.84,
+          -114.87,
+          11
+        ],
+        [
+          56.22,
+          -114.89,
+          11
+        ],
+        [
+          136.74,
+          -114.87,
+          11
+        ]
+      ],
+      "error_mm": [
+        0.28,
+        0.14,
+        1.08,
+        0.57
+      ],
+      "yaw": [
+        -0.35,
+        -0.14,
+        0.55,
+        0.27
+      ],
+      "push_mm": []
+    },
+    "native_input_sha256": [
+      "06bd30e3ca0250c39f29d96988adacfa22b1bc6d69b3ab58acc801fba19f4b84",
+      "5c8b0310a91cc642a3af0b63dbae803d78bbbe98274055fc9877825453779827",
+      "fd0c0036363e36d1d1f01988793a2a301d90171479794266e87fceea215cd5c3",
+      "9638f818f3935b46f3e94de3b08539a96f2a4a84f1e113c50522dfc887441d80",
+      "ecbd4d8dc99935bf73412e28fd62536599129887adf95d11161cfe19aa50c62f"
+    ],
+    "native_masks_sha256": [
+      "ceb1186b979b93e7efdf977ada138da0a8d9fab02acbd8f7568140e248f8e5b3",
+      "cc81136d29bf3b53d15e43000ff4f6432f2e947f75f9b2d2be6bd0cb537dec82",
+      "ad909a16446bd2a37cd3a7df6c58916f983fc0efbbc6017c90c7bc5847900e71",
+      "8027fe65d6fca5f8e590c82930067ddda87121c60ecf9efe781707099f47704b",
+      "716b3b7fc3f8d6e03eda5ec19b899dfee2811fb2b00306c31b0c7882d402728c"
+    ],
+    "first": {},
+    "visits": 11700,
+    "calls": {
+      "tick › trial": 1,
+      "tick › trial › scene.reset": 1,
+      "tick › trial › scene.reset › scene.control": 1,
+      "tick › trial › scene.reset › mj_forward": 1,
+      "tick › trial › scene.reset › mj_step × 80": 1,
+      "tick › trial › policy": 1,
+      "tick › trial › rgb.render": 5,
+      "tick › trial › policy › vision": 5,
+      "tick › trial › policy › pose": 9,
+      "tick › trial › policy › place": 4,
+      "tick › trial › policy › place › move": 32,
+      "tick › trial › scene.control": 2320,
+      "tick › trial › mj_step × 4": 2320,
+      "tick › trial › policy › move": 5,
+      "tick › trial › mj_step × 120": 1,
+      "tick › trial › result": 1
+    },
+    "entries": {
+      "tick › trial": 6968,
+      "tick › trial › policy": 64,
+      "tick › trial › policy › vision": 15,
+      "tick › trial › policy › pose": 2109,
+      "tick › trial › policy › place": 76,
+      "tick › trial › policy › place › move": 2097,
+      "tick › trial › policy › move": 371
+    },
+    "conditions": {
+      "44/false": 1,
+      "68/true": 1,
+      "15/true": 1,
+      "15/false": 8,
+      "22/true": 457,
+      "22/false": 351,
+      "75/false": 4,
+      "75/true": 4,
+      "80/false": 3,
+      "80/true": 1
+    },
+    "first_yield": {
+      "init": [
+        -45,
+        [
+          "trial"
+        ]
+      ],
+      "set": [
+        29,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "request": [
+        43,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "frame": [
+        -95,
+        [
+          "trial"
+        ]
+      ],
+      "masks": [
+        7,
+        [
+          "trial",
+          "policy",
+          "vision"
+        ]
+      ],
+      "branch": [
+        44,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "helper": [
+        16,
+        [
+          "trial",
+          "policy",
+          "pose"
+        ]
+      ],
+      "delegate": [
+        77,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "target": [
+        38,
+        [
+          "trial",
+          "policy",
+          "place",
+          "move"
+        ]
+      ],
+      "command": [
+        -109,
+        [
+          "trial"
+        ]
+      ],
+      "step": [
+        -110,
+        [
+          "trial"
+        ]
+      ],
+      "score": [
+        -131,
+        [
+          "trial"
+        ]
+      ],
+      "settle": [
+        -172,
+        [
+          "trial"
+        ]
+      ],
+      "verdict": [
+        -206,
+        [
+          "trial"
+        ]
+      ]
+    }
+  },
+  "disturbed_1_20003_after": {
+    "source": "eb6f3f549c0d30b3ac67023eed6716b98133c1da3a133870f7a4cd8f2feb8d55",
+    "reported": {
+      "passed": true,
+      "reason": "ok",
+      "ticks": 2918,
+      "images": 7
+    },
+    "native": {
+      "task": "disturbed",
+      "shift": true,
+      "seed": 20003,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 2918,
+      "images": 7,
+      "lifts": [
+        212,
+        253,
+        130,
+        159
+      ],
+      "hands": 3,
+      "xyz": [
+        [
+          -92.22,
+          -98.96,
+          11
+        ],
+        [
+          -12.43,
+          -98.96,
+          11
+        ],
+        [
+          67.61,
+          -98.96,
+          11
+        ],
+        [
+          146.17,
+          -99.02,
+          11
+        ]
+      ],
+      "error_mm": [
+        0.2,
+        0.1,
+        0.09,
+        1.44
+      ],
+      "yaw": [
+        -0.07,
+        0.06,
+        0.01,
+        2.07
+      ],
+      "push_mm": [
+        59.76,
+        65.49
+      ]
+    },
+    "browser": {
+      "task": "disturbed",
+      "shift": true,
+      "seed": 20003,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 2918,
+      "images": 7,
+      "lifts": [
+        212,
+        253,
+        130,
+        159
+      ],
+      "hands": 3,
+      "xyz": [
+        [
+          -92.22,
+          -98.96,
+          11
+        ],
+        [
+          -12.43,
+          -98.96,
+          11
+        ],
+        [
+          67.61,
+          -98.96,
+          11
+        ],
+        [
+          146.17,
+          -99.02,
+          11
+        ]
+      ],
+      "error_mm": [
+        0.2,
+        0.1,
+        0.09,
+        1.44
+      ],
+      "yaw": [
+        -0.07,
+        0.06,
+        0.01,
+        2.07
+      ],
+      "push_mm": [
+        59.76,
+        65.49
+      ]
+    },
+    "native_input_sha256": [
+      "2dcd43a8ab7ec10205d7e1ea6d9c4949d6e8e6c011fdfc3d06c4f7a19511a681",
+      "a54ce8fcb4cabe83c16c56426eba79e11cecb80081a0e0052997cea4fe109cf2",
+      "f400f04007cbe785952fcbfdcfd64c37b014e795db1ecd7433992d6c263b3a25",
+      "adfec5ece21c213623f8bbc7bb1f42d66f88fe85a5b87f3bfc19181ed61f917c",
+      "239e24c6d7fb2d4209f455438b2b5d23b14174ab5fb35636616c49e5606edd96",
+      "ee90140a85566beb0a781ccdd7e53f259299350a0f964f56b7ed8e1662bb2da9",
+      "21ab7e89d3e9186fcce4a7cfd2cd6b6c5e0a000f533718ceed68c9fec634dfe2"
+    ],
+    "native_masks_sha256": [
+      "2353ee02d8fa9a57f168a75f02ac4790f8064f47aacf41e229f8e0b3a97a6e13",
+      "a27c4b6db41f07f62fab544e3cf2f2bae9655c6da81b878eba4b2f8328da1bb4",
+      "4856aa0f7e9784325329d3ebcfb9561df70ba50486d514a370b88032ace10b40",
+      "95c428d883d6bb86a7c9b62bc17535bf5b4a51e493ceaacb0beb4c0e9d99ab3d",
+      "14fc14714ee030a39272d7050be0989c0f62b0ae838c5b65313a8d7a4f6586de",
+      "f03066067b8af810cb9c5dde036f858c3dea05656675c823163f3c2d3b69febb",
+      "482b88eb2515a55efc50b2fe93418f21640b1edb09c3c4384c874ab05c6cd88f"
+    ],
+    "first": {
+      "push": 375
+    },
+    "visits": 14174,
+    "calls": {
+      "tick › trial": 1,
+      "tick › trial › scene.reset": 1,
+      "tick › trial › scene.reset › scene.control": 1,
+      "tick › trial › scene.reset › mj_forward": 1,
+      "tick › trial › scene.reset › mj_step × 80": 1,
+      "tick › trial › policy": 1,
+      "tick › trial › rgb.render": 7,
+      "tick › trial › policy › vision": 7,
+      "tick › trial › policy › pose": 9,
+      "tick › trial › policy › place": 6,
+      "tick › trial › policy › place › move": 48,
+      "tick › trial › scene.control": 2918,
+      "tick › trial › mj_step × 4": 2918,
+      "tick › trial › policy › move": 7,
+      "tick › trial › mj_step × 120": 1,
+      "tick › trial › result": 1
+    },
+    "entries": {
+      "tick › trial": 8768,
+      "tick › trial › policy": 72,
+      "tick › trial › policy › vision": 21,
+      "tick › trial › policy › pose": 2061,
+      "tick › trial › policy › place": 114,
+      "tick › trial › policy › place › move": 2646,
+      "tick › trial › policy › move": 492
+    },
+    "conditions": {
+      "44/false": 1,
+      "68/true": 1,
+      "15/true": 1,
+      "15/false": 8,
+      "22/true": 409,
+      "22/false": 399,
+      "75/false": 6,
+      "80/false": 3,
+      "80/true": 1,
+      "75/true": 2
+    },
+    "first_yield": {
+      "init": [
+        -45,
+        [
+          "trial"
+        ]
+      ],
+      "set": [
+        29,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "request": [
+        43,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "frame": [
+        -95,
+        [
+          "trial"
+        ]
+      ],
+      "masks": [
+        7,
+        [
+          "trial",
+          "policy",
+          "vision"
+        ]
+      ],
+      "branch": [
+        44,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "helper": [
+        16,
+        [
+          "trial",
+          "policy",
+          "pose"
+        ]
+      ],
+      "delegate": [
+        77,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "target": [
+        38,
+        [
+          "trial",
+          "policy",
+          "place",
+          "move"
+        ]
+      ],
+      "command": [
+        -109,
+        [
+          "trial"
+        ]
+      ],
+      "step": [
+        -110,
+        [
+          "trial"
+        ]
+      ],
+      "score": [
+        -131,
+        [
+          "trial"
+        ]
+      ],
+      "push": [
+        -169,
+        [
+          "trial"
+        ]
+      ],
+      "amplitude": [
+        -159,
+        [
+          "trial"
+        ]
+      ],
+      "settle": [
+        -172,
+        [
+          "trial"
+        ]
+      ],
+      "verdict": [
+        -206,
+        [
+          "trial"
+        ]
+      ]
+    }
+  },
+  "cube_1_20005_after": {
+    "source": "eb6f3f549c0d30b3ac67023eed6716b98133c1da3a133870f7a4cd8f2feb8d55",
+    "reported": {
+      "passed": true,
+      "reason": "ok",
+      "ticks": 682,
+      "images": 1
+    },
+    "native": {
+      "task": "cube",
+      "shift": true,
+      "seed": 20005,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 682,
+      "images": 1,
+      "lifts": [
+        262
+      ],
+      "hands": 3,
+      "xyz": [
+        [
+          -25.84,
+          -32.3,
+          30
+        ]
+      ],
+      "error_mm": 0.26,
+      "angle": 90,
+      "core_deg": 0.11
+    },
+    "browser": {
+      "task": "cube",
+      "shift": true,
+      "seed": 20005,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 682,
+      "images": 1,
+      "lifts": [
+        262
+      ],
+      "hands": 3,
+      "xyz": [
+        [
+          -25.84,
+          -32.3,
+          30
+        ]
+      ],
+      "error_mm": 0.26,
+      "angle": 90,
+      "core_deg": 0.11
+    },
+    "native_input_sha256": [
+      "d6fcb0452bf660af7523f749b17f45298f4cb8a19848dd82cde49dc4073e737a"
+    ],
+    "native_masks_sha256": [
+      "d5966d89eb837bd411f0b6d9acfb74048026498af1251e14a0dd7bca660f0a75"
+    ],
+    "first": {},
+    "visits": 2908,
+    "calls": {
+      "tick › trial": 1,
+      "tick › trial › scene.reset": 1,
+      "tick › trial › scene.reset › scene.control": 1,
+      "tick › trial › scene.reset › mj_forward": 1,
+      "tick › trial › scene.reset › mj_step × 80": 1,
+      "tick › trial › policy": 1,
+      "tick › trial › rgb.render": 1,
+      "tick › trial › policy › vision": 1,
+      "tick › trial › policy › pose": 2,
+      "tick › trial › policy › cube": 7,
+      "tick › trial › policy › move": 10,
+      "tick › trial › scene.control": 682,
+      "tick › trial › mj_step × 4": 682,
+      "tick › trial › mj_step × 120": 1,
+      "tick › trial › result": 1
+    },
+    "entries": {
+      "tick › trial": 2140,
+      "tick › trial › policy": 28,
+      "tick › trial › policy › vision": 3,
+      "tick › trial › policy › pose": 8,
+      "tick › trial › policy › cube": 7,
+      "tick › trial › policy › move": 722
+    },
+    "conditions": {
+      "44/true": 1,
+      "15/true": 2
+    },
+    "first_yield": {
+      "init": [
+        -45,
+        [
+          "trial"
+        ]
+      ],
+      "set": [
+        29,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "request": [
+        43,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "frame": [
+        -95,
+        [
+          "trial"
+        ]
+      ],
+      "masks": [
+        7,
+        [
+          "trial",
+          "policy",
+          "vision"
+        ]
+      ],
+      "branch": [
+        44,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "helper": [
+        16,
+        [
+          "trial",
+          "policy",
+          "pose"
+        ]
+      ],
+      "delegate": [
+        54,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "target": [
+        38,
+        [
+          "trial",
+          "policy",
+          "move"
+        ]
+      ],
+      "command": [
+        -109,
+        [
+          "trial"
+        ]
+      ],
+      "step": [
+        -110,
+        [
+          "trial"
+        ]
+      ],
+      "score": [
+        -131,
+        [
+          "trial"
+        ]
+      ],
+      "turn": [
+        -147,
+        [
+          "trial"
+        ]
+      ],
+      "withdraw": [
+        -152,
+        [
+          "trial"
+        ]
+      ],
+      "settle": [
+        -172,
+        [
+          "trial"
+        ]
+      ],
+      "verdict": [
+        -206,
+        [
+          "trial"
+        ]
+      ]
+    }
+  },
+  "markers_1_20007_after": {
+    "source": "eb6f3f549c0d30b3ac67023eed6716b98133c1da3a133870f7a4cd8f2feb8d55",
+    "reported": {
+      "passed": true,
+      "reason": "ok",
+      "ticks": 1327,
+      "images": 1
+    },
+    "native": {
+      "task": "markers",
+      "shift": true,
+      "seed": 20007,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 1327,
+      "images": 1,
+      "lifts": [
+        302,
+        292
+      ],
+      "hands": 3,
+      "xyz": [
+        [
+          -3.71,
+          -99.96,
+          98
+        ],
+        [
+          31.19,
+          -99.95,
+          98
+        ]
+      ],
+      "tilt": [
+        0,
+        0.01
+      ],
+      "error_mm": [
+        13.68,
+        21.22
+      ]
+    },
+    "browser": {
+      "task": "markers",
+      "shift": true,
+      "seed": 20007,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 1327,
+      "images": 1,
+      "lifts": [
+        302,
+        292
+      ],
+      "hands": 3,
+      "xyz": [
+        [
+          -3.71,
+          -99.96,
+          98
+        ],
+        [
+          31.19,
+          -99.95,
+          98
+        ]
+      ],
+      "tilt": [
+        0.01,
+        0.01
+      ],
+      "error_mm": [
+        13.68,
+        21.22
+      ]
+    },
+    "native_input_sha256": [
+      "acc97d462ad03f5326d716cb46913689c53481142e80bedb67fc07da67a4a8f3"
+    ],
+    "native_masks_sha256": [
+      "ceb6b3446738cecd17570055cdd5bd016823c3ed42c7d174e264b51768b8a05b"
+    ],
+    "first": {},
+    "visits": 5972,
+    "calls": {
+      "tick › trial": 1,
+      "tick › trial › scene.reset": 1,
+      "tick › trial › scene.reset › scene.control": 1,
+      "tick › trial › scene.reset › mj_forward": 1,
+      "tick › trial › scene.reset › mj_step × 80": 1,
+      "tick › trial › policy": 1,
+      "tick › trial › rgb.render": 1,
+      "tick › trial › policy › vision": 1,
+      "tick › trial › policy › pose": 3,
+      "tick › trial › policy › place": 2,
+      "tick › trial › policy › place › move": 16,
+      "tick › trial › scene.control": 1327,
+      "tick › trial › mj_step × 4": 1327,
+      "tick › trial › policy › move": 2,
+      "tick › trial › mj_step × 120": 1,
+      "tick › trial › result": 1
+    },
+    "entries": {
+      "tick › trial": 3987,
+      "tick › trial › policy": 14,
+      "tick › trial › policy › vision": 3,
+      "tick › trial › policy › pose": 531,
+      "tick › trial › policy › place": 38,
+      "tick › trial › policy › place › move": 1174,
+      "tick › trial › policy › move": 225
+    },
+    "conditions": {
+      "44/false": 1,
+      "68/false": 1,
+      "84/true": 1,
+      "15/true": 1,
+      "15/false": 2,
+      "22/true": 115,
+      "22/false": 87
+    },
+    "first_yield": {
+      "init": [
+        -45,
+        [
+          "trial"
+        ]
+      ],
+      "set": [
+        29,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "request": [
+        43,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "frame": [
+        -95,
+        [
+          "trial"
+        ]
+      ],
+      "masks": [
+        7,
+        [
+          "trial",
+          "policy",
+          "vision"
+        ]
+      ],
+      "branch": [
+        44,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "helper": [
+        16,
+        [
+          "trial",
+          "policy",
+          "pose"
+        ]
+      ],
+      "delegate": [
+        87,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "target": [
+        38,
+        [
+          "trial",
+          "policy",
+          "place",
+          "move"
+        ]
+      ],
+      "command": [
+        -109,
+        [
+          "trial"
+        ]
+      ],
+      "step": [
+        -110,
+        [
+          "trial"
+        ]
+      ],
+      "score": [
+        -131,
+        [
+          "trial"
+        ]
+      ],
+      "handoff": [
+        -143,
+        [
+          "trial"
+        ]
+      ],
+      "settle": [
+        -172,
+        [
+          "trial"
+        ]
+      ],
+      "verdict": [
+        -206,
+        [
+          "trial"
+        ]
+      ]
+    }
+  },
+  "bud_1_20009_after": {
+    "source": "eb6f3f549c0d30b3ac67023eed6716b98133c1da3a133870f7a4cd8f2feb8d55",
+    "reported": {
+      "passed": true,
+      "reason": "ok",
+      "ticks": 1326,
+      "images": 1
+    },
+    "native": {
+      "task": "bud",
+      "shift": true,
+      "seed": 20009,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 1326,
+      "images": 1,
+      "lifts": [
+        296
+      ],
+      "hands": 1,
+      "xyz": [
+        [
+          95.14,
+          -32.85,
+          43
+        ]
+      ],
+      "tilt": [
+        0
+      ],
+      "error_mm": [
+        0.51
+      ],
+      "lid": 0
+    },
+    "browser": {
+      "task": "bud",
+      "shift": true,
+      "seed": 20009,
+      "passed": true,
+      "reason": "ok",
+      "ticks": 1326,
+      "images": 1,
+      "lifts": [
+        296
+      ],
+      "hands": 1,
+      "xyz": [
+        [
+          95.14,
+          -32.85,
+          43
+        ]
+      ],
+      "tilt": [
+        0
+      ],
+      "error_mm": [
+        0.51
+      ],
+      "lid": 0
+    },
+    "native_input_sha256": [
+      "be94b2354a311f7c3aad9c0667bde1a06a7798a235300548bbbe4809db5da015"
+    ],
+    "native_masks_sha256": [
+      "7747fcef4c1df60a52c66bee721cb640b52540515e73c8c82984acecb7dd29fe"
+    ],
+    "first": {
+      "right": 1004,
+      "bud": 1196
+    },
+    "visits": 5923,
+    "calls": {
+      "tick › trial": 1,
+      "tick › trial › scene.reset": 1,
+      "tick › trial › scene.reset › scene.control": 1,
+      "tick › trial › scene.reset › mj_forward": 1,
+      "tick › trial › scene.reset › mj_step × 80": 1,
+      "tick › trial › policy": 1,
+      "tick › trial › rgb.render": 1,
+      "tick › trial › policy › vision": 1,
+      "tick › trial › policy › pose": 2,
+      "tick › trial › policy › place": 1,
+      "tick › trial › policy › place › move": 8,
+      "tick › trial › scene.control": 1326,
+      "tick › trial › mj_step × 4": 1326,
+      "tick › trial › policy › move": 15,
+      "tick › trial › mj_step × 120": 1,
+      "tick › trial › result": 1
+    },
+    "entries": {
+      "tick › trial": 4186,
+      "tick › trial › policy": 36,
+      "tick › trial › policy › vision": 3,
+      "tick › trial › policy › pose": 261,
+      "tick › trial › policy › place": 19,
+      "tick › trial › policy › place › move": 671,
+      "tick › trial › policy › move": 747
+    },
+    "conditions": {
+      "44/false": 1,
+      "68/false": 1,
+      "84/false": 1,
+      "15/true": 1,
+      "15/false": 1,
+      "22/true": 51,
+      "22/false": 50
+    },
+    "first_yield": {
+      "init": [
+        -45,
+        [
+          "trial"
+        ]
+      ],
+      "set": [
+        29,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "request": [
+        43,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "frame": [
+        -95,
+        [
+          "trial"
+        ]
+      ],
+      "masks": [
+        7,
+        [
+          "trial",
+          "policy",
+          "vision"
+        ]
+      ],
+      "branch": [
+        44,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "helper": [
+        16,
+        [
+          "trial",
+          "policy",
+          "pose"
+        ]
+      ],
+      "delegate": [
+        91,
+        [
+          "trial",
+          "policy"
+        ]
+      ],
+      "target": [
+        38,
+        [
+          "trial",
+          "policy",
+          "place",
+          "move"
+        ]
+      ],
+      "command": [
+        -109,
+        [
+          "trial"
+        ]
+      ],
+      "step": [
+        -110,
+        [
+          "trial"
+        ]
+      ],
+      "score": [
+        -131,
+        [
+          "trial"
+        ]
+      ],
+      "closed": [
+        -129,
+        [
+          "trial"
+        ]
+      ],
+      "settle": [
+        -172,
+        [
+          "trial"
+        ]
+      ],
+      "verdict": [
+        -206,
+        [
+          "trial"
+        ]
+      ]
+    }
+  }
+}

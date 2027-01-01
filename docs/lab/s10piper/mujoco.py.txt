@@ -1,0 +1,58 @@
+"""Small Python interface to the MuJoCo 3.16 WebAssembly instance."""
+import json
+from types import SimpleNamespace
+import numpy as np
+import s10_wasm as core
+
+class MjModel:
+    @classmethod
+    def from_xml_string(cls, xml):
+        return cls(json.loads(core.compile(xml)))
+
+    def __init__(self, spec):
+        self.names = spec["names"]
+        self.terrain = spec["terrain"]
+        for key, width, dtype in (
+            ("actuator_trnid", 2, int), ("actuator_ctrlrange", 2, float),
+            ("geom_friction", 3, float), ("jnt_qposadr", 0, int), ("jnt_dofadr", 0, int),
+        ):
+            a = np.asarray(spec[key], dtype=dtype)
+            setattr(self, key, a.reshape(-1, width) if width else a)
+
+    def body(self, name):
+        return SimpleNamespace(id=self.names.index(name))
+
+class MjData:
+    def __init__(self, m):
+        core.reset(m.geom_friction)
+        state = self.raw = np.zeros(461, dtype=np.float64)
+        self.qpos = state[:31]
+        self.qvel = state[31:61]
+        self.ctrl = state[61:85]
+        self.gyro = state[85:88]
+        self.xpos = state[88:181].reshape(31,3)
+        self.xmat = state[181:460].reshape(31,9)
+
+    @property
+    def time(self):
+        return float(self.raw[460])
+
+    def sensor(self, name):
+        if name != "body_rates":
+            raise KeyError(name)
+        return SimpleNamespace(data=self.gyro)
+
+def mj_forward(m, d):
+    core.forward(d.raw)
+
+def mj_fwdPosition(m, d):
+    core.position()
+
+def mj_fwdVelocity(m, d):
+    core.velocity()
+
+def mj_sensorVel(m, d):
+    core.sensor(d.raw)
+
+def mj_step(m, d, nstep):
+    core.advance(d.raw, nstep)

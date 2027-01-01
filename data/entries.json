@@ -841,7 +841,8 @@
       "Arm": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/s10/arm.py",
       "Training": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/docs/training.md",
       "Tasks": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/configs/curriculum.json",
-      "Agent trace": "https://huggingface.co/datasets/HL-locomotion/heuristic-learning-agent-trace/tree/e414a7de3d441749064aa7d978854da85be83fee"
+      "Agent trace": "https://huggingface.co/datasets/HL-locomotion/heuristic-learning-agent-trace/tree/e414a7de3d441749064aa7d978854da85be83fee",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/s10piper"
     },
     "detail": [
       "The agent edits the motion rules. A search compares simulated trials, adjusting the timing of leg lifts and wheel speeds on stairs. Twelve MuJoCo lessons cover turning, ramps, three steps in each direction and reaching. In the moving reach test the arm tracks a point without a payload.",
@@ -4561,7 +4562,8 @@
       "Repair": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/evidence/repair.json",
       "Results": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/evidence/results.json",
       "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
-      "Clarification": "https://x.com/Trinkle23897/status/2138333168549929306"
+      "Clarification": "https://x.com/Trinkle23897/status/2138333168549929306",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/twintable"
     },
     "detail": [
       "One overhead RGB program controls two Cartesian grippers and infers which of five tasks to perform. Raising the carry height from 120 to 185 mm improved the public earpiece stress test from 10/32 to 32/32. The author reports 1,264/1,280 and 1,280/1,280 on different private rounds. This independent MuJoCo setup uses simplified objects and contact pads without arm kinematics.",

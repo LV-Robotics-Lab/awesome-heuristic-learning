@@ -1,0 +1,74 @@
+.rv-bench.s10piper {--stage:clamp(396px,32.5vw,496px)}
+.s10piper .stage-head {display:grid;grid-template-columns:1.18fr 1.12fr .91fr}
+.s10piper .stage-head select {width:100%;font-size:clamp(12px,1.02vw,15px);text-overflow:ellipsis}
+.s10piper .rv-main {display:grid;grid-template-rows:minmax(0,1fr) auto}
+.s10-camera {position:relative;min-height:0;overflow:hidden;background:#192423}
+.s10-camera canvas {display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}
+.s10-camera canvas:active {cursor:grabbing}
+.s10-hud,.s10-strip {position:absolute;left:var(--rv-inset);right:var(--rv-inset);display:flex;
+  align-items:center;gap:8px;justify-content:space-between;pointer-events:none}
+.s10-hud {top:12px;font:var(--rv-mono);font-size:clamp(12px,.98vw,14px);color:#fff}
+.s10-hud span:not(:empty) {background:#101614ca;padding:5px 8px;border-radius:5px}
+.s10-state {color:#abebd1}
+.s10-state.warning {color:#ff976c}
+.s10-strip {bottom:10px}
+.s10piper .s10-strip>* {min-height:30px;pointer-events:auto;font-size:13px;
+  border-radius:6px;color:#f8f9f4;background:#17211fee;border:1px solid #6e807d;padding:5px 10px;font-weight:500}
+.s10piper .s10-strip select {padding-right:27px;background-color:#17211fee}
+.s10piper .s10-strip button:not(:disabled):hover {border-color:#b9e0d3;color:#b9e0d3}
+.s10-stats {display:grid;border-top:1px solid var(--border);grid-template-columns:1fr 1fr 1.12fr;align-items:stretch;
+  min-width:0;background:#171b19}
+.s10piper button.s10-metric {display:flex;align-items:flex-start;flex-direction:column;gap:3px;
+  padding:10px 0 10px var(--rv-inset);min-width:0;border-radius:0;color:#f1f4f1}
+.s10-metric+.s10-metric {border-left:1px solid #303835}
+.s10piper .s10-metric:hover {background:#24302a}
+.s10-metric small {font-size:clamp(11px,1vw,14px);color:#aebbb5;white-space:nowrap}
+.s10-metric output {font:var(--rv-mono);font-size:clamp(13px,1.21vw,18px);letter-spacing:-.02em;white-space:nowrap}
+.s10-metric.two output {color:var(--rv-hot)}
+.s10-metric.three output {color:#a3ddc6}
+.s10piper .rv-statement small {display:flex;justify-content:space-between;align-items:baseline;gap:.8em;min-width:0}
+.s10piper .rv-statement small output {font:var(--rv-mono);color:#a3ddc6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s10piper .rv-row.on .rv-statement small output {color:#ffc6a6}
+.s10piper .rv-row.on .rv-statement code {overflow-wrap:anywhere;white-space:pre-wrap!important;text-overflow:clip}
+.s10piper .rv-row .statement b {flex-shrink:0}
+@media(max-width:1110px) {
+  .rv-bench.s10piper {--stage:405px}
+  .s10piper .stage-head {gap:4px}
+  .s10piper .stage-head select {font-size:12px;padding-left:6px;padding-right:18px}
+}
+@media(max-width:540px) {
+  .rv-bench.s10piper {--stage:clamp(328px,90vw,394px);--rv-inset:10px}
+  .s10piper .stage-head select {font-size:11.5px;padding-inline:4px 15px}
+  .s10piper .stage-head {grid-template-columns:1.12fr 1.04fr .92fr}
+  .s10piper .s10-strip>* {font-size:12px;padding:4px 7px}
+  .s10piper button.s10-metric {padding:7px 0 7px 8px}
+  .s10-metric small {font-size:clamp(10px,2.9vw,12px)}
+  .s10-metric output {font-size:clamp(12px,3.45vw,15px)}
+  .s10-hud {top:8px;font-size:11px}
+  .s10-stats {grid-template-columns:.9fr 1fr 1.15fr}
+  .s10piper .rv-row .statement b {width:30px}
+}
+@media(max-width:370px){
+  .s10piper .stage-head select {font-size:10.5px}
+  .s10piper button.s10-metric {padding-left:5px}
+  .s10piper .s10-metric.three small {font-size:9.5px}
+}
+
+/* Reserve the arrow once even in native pickers with a wide disclosure area. */
+.rv-bench.s10piper .stage-head select {
+  appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#dde7df 51%),linear-gradient(135deg,#dde7df 50%,transparent 51%);
+  background-position:right 9px center,right 5px center;
+  background-size:4px 4px;
+  background-repeat:no-repeat;
+  padding-right:17px
+}
+.s10piper .speed select:has(option[value="0.125"]:checked){width:83px}
+@media(max-width:540px) {
+  .rv-bench.s10piper .stage-head {grid-template-columns:1.12fr 1.14fr .84fr}
+  .rv-bench.s10piper .stage-head select {padding-inline:4px 14px;letter-spacing:-.018em}
+  .s10piper .speed select:has(option[value="0.125"]:checked){width:76px}
+}
+@media(forced-colors:active) {
+  .rv-bench.s10piper .stage-head select {appearance:auto;background-image:none;padding-right:2px}
+}

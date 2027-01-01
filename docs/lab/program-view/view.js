@@ -51,7 +51,7 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
   const modeButtons=all('[data-version]'),toggle=$('.toggle'),step=$('.step'),reset=$('.reset');
   const speed=$('.speed select'),finish=$('.rv-end'),prev=$('.rv-prev'),seek=$('.rv-seek');
   const watcher=$('.watch output'),locationButton=$('.rv-location'),resize=$('.enlarge');
-  const worker=new Worker(new URL(s.id==='novak101'?'./worker.js?v=novak1':'./worker.js?v=anu2',import.meta.url),{type:'module'});
+  const worker=new Worker(s.worker||new URL(s.id==='novak101'?'./worker.js?v=novak1':'./worker.js?v=anu2',import.meta.url),{type:'module'});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let session=0,config=null,info,events=[],cursor=-1,pend=false,hold=false,started=false,ready=false,failed=false;
   let mode='trace',intent='',timer=0,marks=[],rows=[],explain=[],catalog=[],rawLines=[],rawKey='',sources={};
@@ -95,6 +95,12 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     playing:()=>intent==='play',
     pause(){scene.pause?.();intent='';if(pend)hold=true;clearTimeout(timer);controls()},
     check(payload){if(ready)worker.postMessage({type:'check',seq:session,payload})},
+    seekTo(f){
+      if(!active())return false;
+      const hit=events.findIndex(f);
+      if(hit>=0){inspect(hit);return true}
+      return actions.forwardTo(f);
+    },
     forwardTo(f){
       if(!active()||done())return false;
       for(let i=cursor+1;i<events.length;i++){
@@ -239,13 +245,19 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     const untilCycle=intent==='play'&&s.cycles&&!scene.byLine?.();
     if(review()){
       cursor=intent==='end'?events.length-1:cursor+1;
-      if(untilCycle)while(review()&&!here().cycleEnd&&!here().yieldFrame)cursor++;
+      if(untilCycle){
+        for(let n=1;n<=(s.cyclesPerFrame||1);n++){
+          while(review()&&!here().cycleEnd&&!here().yieldFrame)cursor++;
+          if(!review()||here().yieldFrame||n===(s.cyclesPerFrame||1))break;
+          cursor++;
+        }
+      }
       paint();schedule();return;
     }
     if(done()){intent='';controls();return}
     pend=true;
     worker.postMessage({type:started?'next':'start',seq:session,payload:started?null:config,
-      untilCycle,count:intent==='seek'&&s.seekChunk?s.seekChunk:intent==='end'||intent==='seek'?s.chunk||48:untilCycle?128:1});
+      untilCycle,cyclesPerFrame:s.cyclesPerFrame||1,count:intent==='seek'&&s.seekChunk?s.seekChunk:intent==='end'||intent==='seek'?s.chunk||48:untilCycle?128:1});
     started=true;controls();
   }
   worker.onmessage=({data:d})=>{

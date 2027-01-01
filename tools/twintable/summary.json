@@ -1,0 +1,343 @@
+{
+  "commit": "c27230c32d5e919816d3cc27ae8facdeca816f7d",
+  "suite": "all",
+  "native": {
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5",
+    "python": "3.12.15",
+    "system": "Darwin",
+    "machine": "arm64",
+    "gl": "glfw"
+  },
+  "browser": {
+    "versions": [
+      "3.14.2",
+      "2.4.6"
+    ],
+    "identity": "a5460b2a826e9bc448060cc693a612a57fadefab8b3f5c06855fe1dd64302519",
+    "chrome": "159.0.8154.113",
+    "commit": "c27230c32d5e919816d3cc27ae8facdeca816f7d"
+  },
+  "totals": {
+    "repair/before": {
+      "runs": 32,
+      "native_pass": 10,
+      "browser_pass": 10,
+      "agree": 32,
+      "original": 32,
+      "checked": 32
+    },
+    "repair/after": {
+      "runs": 32,
+      "native_pass": 32,
+      "browser_pass": 32,
+      "agree": 32,
+      "original": 32,
+      "checked": 32
+    },
+    "examples/after": {
+      "runs": 10,
+      "native_pass": 10,
+      "browser_pass": 10,
+      "agree": 10,
+      "original": 10,
+      "checked": 10
+    },
+    "examples/idle": {
+      "runs": 10,
+      "native_pass": 0,
+      "browser_pass": 0,
+      "agree": 10,
+      "original": 10,
+      "checked": 10
+    },
+    "extra/after": {
+      "runs": 40,
+      "native_pass": 40,
+      "browser_pass": 40,
+      "agree": 40,
+      "original": 0,
+      "checked": 0
+    }
+  },
+  "runs": 124,
+  "verdict_reason_ticks_and_reads": 124,
+  "event_timing": 124,
+  "before_gain": {
+    "frames": 214,
+    "exact": 214,
+    "pixels": 65740800,
+    "differing": 0,
+    "peak": 0,
+    "errors": []
+  },
+  "after_gain": {
+    "native": 214,
+    "browser": 214,
+    "paired": 214,
+    "exact": 214,
+    "mask_sets_exact": 214,
+    "changed_pixels": 0
+  },
+  "commands": {
+    "native": 164387,
+    "browser": 164387,
+    "fixed": {
+      "paired": 164387,
+      "exact": 160231,
+      "within_1e_minus_10": 164387,
+      "max_delta": 1.1368683772161603e-13
+    },
+    "closed": {
+      "paired": 164387,
+      "exact": 160231,
+      "within_1e_minus_10": 164387,
+      "max_delta": 1.1368683772161603e-13
+    }
+  },
+  "states": {
+    "native": 164489,
+    "paired": 164489,
+    "max_free_body_delta_mm": 2.541890060029702,
+    "worst": [
+      [
+        "bud",
+        1,
+        3164,
+        "before"
+      ]
+    ]
+  },
+  "exec_visits": 754047,
+  "numerically_equal_reports": 114,
+  "signedZeroOnly": [
+    "disturbed_0_71371_after",
+    "disturbed_0_446087_after"
+  ],
+  "differences": [
+    {
+      "key": "bud_0_3102_after",
+      "native_then_browser": {
+        "xyz": [
+          [
+            [
+              98.44,
+              -68.32,
+              43
+            ]
+          ],
+          [
+            [
+              98.43,
+              -68.32,
+              43
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "key": "markers_0_20006_after",
+      "native_then_browser": {
+        "tilt": [
+          [
+            0,
+            0.01
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "key": "markers_1_20007_after",
+      "native_then_browser": {
+        "tilt": [
+          [
+            0,
+            0.01
+          ],
+          [
+            0.01,
+            0.01
+          ]
+        ]
+      }
+    },
+    {
+      "key": "markers_0_668325_after",
+      "native_then_browser": {
+        "error_mm": [
+          [
+            14.43,
+            21.03
+          ],
+          [
+            14.42,
+            21.03
+          ]
+        ]
+      }
+    },
+    {
+      "key": "markers_0_44792_after",
+      "native_then_browser": {
+        "tilt": [
+          [
+            0.01,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "key": "markers_0_205836_after",
+      "native_then_browser": {
+        "xyz": [
+          [
+            [
+              25.93,
+              -86.44,
+              98
+            ],
+            [
+              60.63,
+              -86.43,
+              98
+            ]
+          ],
+          [
+            [
+              25.92,
+              -86.43,
+              98
+            ],
+            [
+              60.62,
+              -86.43,
+              98
+            ]
+          ]
+        ],
+        "tilt": [
+          [
+            0.01,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "key": "markers_0_171728_after",
+      "native_then_browser": {
+        "xyz": [
+          [
+            [
+              -41.96,
+              -89.12,
+              98
+            ],
+            [
+              -6.5,
+              -89.11,
+              98
+            ]
+          ],
+          [
+            [
+              -41.96,
+              -89.12,
+              98
+            ],
+            [
+              -6.5,
+              -89.12,
+              98
+            ]
+          ]
+        ],
+        "tilt": [
+          [
+            0.01,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "key": "markers_1_688972_after",
+      "native_then_browser": {
+        "xyz": [
+          [
+            [
+              -48.47,
+              -91.65,
+              98
+            ],
+            [
+              -13.33,
+              -91.65,
+              98
+            ]
+          ],
+          [
+            [
+              -48.47,
+              -91.64,
+              98
+            ],
+            [
+              -13.33,
+              -91.64,
+              98
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "key": "markers_1_805756_after",
+      "native_then_browser": {
+        "error_mm": [
+          [
+            14.36,
+            21.14
+          ],
+          [
+            14.36,
+            21.15
+          ]
+        ]
+      }
+    },
+    {
+      "key": "markers_1_885445_after",
+      "native_then_browser": {
+        "error_mm": [
+          [
+            14.16,
+            21.23
+          ],
+          [
+            14.17,
+            21.24
+          ]
+        ]
+      }
+    }
+  ]
+}

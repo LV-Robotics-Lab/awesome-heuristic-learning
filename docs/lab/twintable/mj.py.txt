@@ -1,0 +1,100 @@
+"""The subset of MuJoCo's Python API used by these four pinned files.
+
+MuJoCo-WASM owns the bodies, integration, contacts, and constraint solver.
+Views remain valid while Cell.trial retains slices of xpos and xmat.
+"""
+from types import SimpleNamespace as NS
+import json
+import js
+import numpy as np
+
+
+class MjModel:
+    @classmethod
+    def from_xml_string(cls, text):
+        return cls(json.loads(js.tt_model(text)))
+
+    def __init__(self, attrs):
+        self.spec = attrs["spec"]
+        self.geom_bodyid = np.asarray(attrs["geom_bodyid"], np.int32)
+        self.jnt_qposadr = np.asarray(attrs["jnt_qposadr"], np.int32)
+        self.qpos0 = np.asarray(attrs["qpos0"], float)
+        self.geoms, self.joints = attrs["geom"], attrs["joint"]
+        self.names = attrs["body"]
+        self.body_pos = np.asarray(attrs["body_pos"], float).reshape(-1,3)
+        self.bodies = [NS(id=i, pos=self.body_pos[i], jntadr=(j,))
+                       for i,j in enumerate(attrs["body_jntadr"])]
+
+    def body(self, name):
+        return self.bodies[self.names.index(name)]
+
+    def geom(self, name):
+        return NS(id=self.geoms.index(name))
+
+
+class MjData:
+    def __init__(self, m):
+        self.m = m
+        js.tt_reset()
+        self.buffer = np.zeros(sum(m.spec.values()))
+        self.a = {}
+        i = 0
+        for key,n in m.spec.items():
+            self.a[key] = self.buffer[i:i+n]
+            i += n
+        self.qpos,self.qvel,self.ctrl = (self.a[k] for k in ("qpos","qvel","ctrl"))
+        self.qpos[:] = m.qpos0
+        for name,n in (("xpos",3),("xmat",9),("geom_xpos",3),("mocap_pos",3),("xfrc_applied",6)):
+            setattr(self,name,self.a[name].reshape(-1,n))
+        self.warning = NS(number=self.a["warning"])
+        self.contact = NS()
+        self.efc_force = self.a["forces"]
+
+    def joint(self, name):
+        k = self.m.joints.index(name) if isinstance(name,str) else name
+        start = self.m.jnt_qposadr[k]
+        # The scene writes free-object joints (seven values) and the last lid hinge.
+        return NS(qpos=self.qpos[start:start+7])
+
+    def body(self, name):
+        return NS(xpos=self.xpos[self.m.body(name).id])
+
+    def geom(self, name):
+        return NS(xpos=self.geom_xpos[self.m.geom(name).id])
+
+    def sync(self, op, steps):
+        if op=="forward":
+            self.a["body_pos"][:] = self.m.body_pos.ravel()
+        count = js.tt_sync(op,steps,self.buffer)
+        self.contact.geom = self.a["pairs"][:2*count].reshape(-1,2).astype(np.int32)
+        self.contact.efc_address = self.a["addr"][:count].astype(np.int32)
+
+
+def mj_step(m, d, nstep=1):
+    js.tt_call("trial › "+("scene.reset › " if nstep==80 else "")+"mj_step × "+str(nstep))
+    d.sync("step",nstep)
+
+
+def mj_forward(m,d):
+    js.tt_call("trial › scene.reset › mj_forward")
+    d.sync("forward",0)
+
+
+class Renderer:
+    def __init__(self, m, h, w):
+        if (h,w)!=(480,640):
+            raise ValueError("Unexpected camera size")
+
+    def update_scene(self, d, camera):
+        if camera!="rgb":
+            raise ValueError("Unknown camera")
+        self.data = d
+
+    def render(self):
+        pixels = np.empty((480,640,3),np.uint8)
+        js.tt_call("trial › rgb.render")
+        js.tt_frame(pixels)
+        return pixels
+
+    def close(self):
+        pass

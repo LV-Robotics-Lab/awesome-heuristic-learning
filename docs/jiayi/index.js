@@ -356,7 +356,7 @@ function discussion(){
       ['locomotion-challenge',t('Real-world manipulation and locomotion','真机操作与运动控制挑战'),['Challenge','Simulation question'],false,
        t('Which details of the simulator matter when a robot grasps or walks? Weng asks for the first hardware success rate and the number of edits prompted by real runs. The usual target is 90% or better over at least ten independent trials. Failed transfers are welcome.',
          '抓取和行走上真机时，仿真里的哪些细节真正影响结果？翁家翌请大家记录首次迁移成功率和根据真机反馈修改策略的次数。通常要求至少 10 次独立真机试验，成功率不低于 90%，也欢迎分享失败案例。')],
-      ['s10piper',t('S10 + PiPER · Wheels, legs and arm','S10 + PiPER · 轮、腿与机械臂'),['X','Challenge reply'],false,
+      ['s10piper',t('S10 + PiPER · Wheels, legs and arm','S10 + PiPER · 轮、腿与机械臂'),['X','Challenge reply'],true,
        t('A robot dog takes side steps and moves its arm on the go. The team reports a successful first hardware run. The video pairs real motion with simulated values by phase. The twelve simulation lessons use a continuous loss.',
          '轮足机器狗能横移、边走边伸臂。团队报告首次上机成功。视频把真实动作与仿真数值按阶段配对，12 项仿真任务使用连续损失评分。')],
       ['jethexa',t('JetHexa · Foot speed at touchdown','JetHexa · 换脚时的速度'),['Challenge','Code'],false,

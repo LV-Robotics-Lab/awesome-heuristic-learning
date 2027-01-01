@@ -1,0 +1,20 @@
+{
+  "repo": "cxroop/twintable-hl",
+  "rev": "c27230c32d5e919816d3cc27ae8facdeca816f7d",
+  "sha256": {
+    "sim.py": "40ca81622160229f47422361d8ea415c496b9f72d36a0dabf2a835a2acddcdd7",
+    "scene.py": "5d7870e1a46377177ce2ddf225eff52e2dff8c7ad03be4e738d4143c34fac98a",
+    "policy.py": "eb6f3f549c0d30b3ac67023eed6716b98133c1da3a133870f7a4cd8f2feb8d55",
+    "base.py": "b477d6be675405989c954b0985cda951ddbf01de7fc336f5cd2173831847eb67",
+    "SPEC.md": "746901b7012f8c19983e2825475ba86a67eec4644edc7f6878d7a33b625cd6c4",
+    "SCORING.md": "07449f5ba90aec07af2166b8ec677b6db2b91bfbf09517dc680a0f3ecc2a71f5",
+    "requirements.txt": "9c2ff3536d0d4ebbd55512ef79196677511e0ab8f66683bf6a28f17dae614691",
+    "evaluate.py": "c3b6ea36a127eaddc2615dd81bf1ef56621d042dfa3c2cb00fa341f3cd4b5c3a",
+    "LOCK.sha256": "a0f050e52a68eb9be0fd12b4147e29656bc1290ab2ab368f6568cf15c122e3c8",
+    "evidence/first-round.json": "338331247200005c7535b1083b5ec9023777a7f08dfeb1bc7afc654712485945",
+    "evidence/examples.json": "3e56943d6df3cafe16e74814029eb8d8baa64da94ec17c94304da6f617e404ed",
+    "evidence/repair.json": "bfff7fbba5888322e0df5d2e322df288a59d72250e024822bb90b0142522b040",
+    "evidence/results.json": "f4807ac63d2f5f92736068088d85e45f580275076df371b8ab0d95222f077682",
+    "before": "e0c2c6828c94756515987e1d00b4753c7d5509d7fe8c56d4a6a04e8f85c35c84"
+  }
+}

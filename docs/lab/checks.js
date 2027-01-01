@@ -94,6 +94,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='s10piper')return row('S10 + PiPER · MuJoCo 3.16.0',
+    t('Run the original Python with two parameter sets on twelve lessons, plus an eight-second descent. In 26 runs the trace and unmodified controller matched on 39,200 ticks in Chrome.',
+      '用两套参数跑 12 项任务，并加测 8 秒下楼。Chrome 共 26 局，逐行版与未插桩原程序的 39,200 拍状态和指令一致。'),
+    t('Climbing with the selected parameters ends at x = 2.107 m on Linux x86-64. Chrome and macOS trigger protection at tick 2,201. These are simulations. The video shows the authors’ hardware.',
+      '发布参数上楼时，Linux x86-64 终点 x 为 2.107 米。Chrome 和 macOS 在第 2,201 拍触发保护。这里运行仿真，视频中是真机。'),
+    's10piper/README.md','s10piper/verification.json');
   if(id==='o1')return row(t('O1 · Supervised terrain feedback','O1 · 有监督地形反馈'),
     t('At 0.40 m/s and μ = 0.80, Node, Chrome and native MuJoCo recorded no fall in 15 of 16 test windows. All three fell at 3.74 s over the 22 cm gap. On 8,517 Chrome sensor frames, all 246,993 outputs agreed with NumPy within the author’s tolerance.',
       '速度指令 0.40 m/s、摩擦系数 0.80。Node、Chrome 和原生 MuJoCo 在 16 个测试时窗中均有 15 个未跌倒，22 cm 沟槽均于 3.74 秒跌倒。将 Chrome 的 8,517 帧观测交给 NumPy，246,993 个输出都在作者容差内。'),
@@ -352,6 +358,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('This is a selected comparison, separate from the published 25,000 paired starts. Of 339 camera frames, 297 matched byte for byte. Differences changed none of the overhead colour tests or 14,484 wrist samples. The browser uses a JavaScript port with MuJoCo 4.2.',
       '这里选取了部分起点，作者完整报告覆盖 25,000 对。339 张相机图中 297 张逐字节相同。差异没有改变俯视颜色判断，14,484 个腕部采样值全部一致。浏览器运行 JavaScript 移植与 MuJoCo 4.2。'),
     'hl15/README.md','hl15/browser.csv');
+  if(id==='twintable')return row('TwinTable · MuJoCo 4.2.0',
+    t('Chrome matched native outcomes, reasons, ticks and camera requests in 124/124 runs. All 214 RGB inputs matched byte for byte. The two carry heights solved 10/32 and 32/32 public lid tests.',
+      '124/124 局的成败、原因、步数和读图次数与原生一致。214 帧 RGB 逐字节相同。两种搬运高度分别通过 10/32 和 32/32 个公开盒盖测试。'),
+    t('The 120 mm version is reconstructed and hash checked. Ten final reports differ in a rounded value. The two private test sets were unavailable.',
+      '120 毫米版按作者说明还原并校验哈希。10 局末态的舍入数值有差异。未取得作者两轮私有测试开局。'),
+    'twintable/README.md','twintable/comparison.csv');
   if(id==='myjepa')return row('Haochen Zhao · MyJEPA',
     t('The native RGB evaluator passed 24,980 of 25,000 trials. Chrome reproduced all detailed outcomes on 45 selected starts, including all 20 native failures. Both runs issued 68,746 commands and took all 195 images at the same steps.',
       '原生 RGB 评测通过 24,980 / 25,000 次。浏览器复现了 45 个选定起点的全部判定和错误标签，涵盖原生程序的 20 次失败。末端指令共 68,746 条，各组数量及 195 次读图时刻一致。'),

@@ -89,11 +89,15 @@
     if(Code)linkset.push([Code,['Code ↗','源码 ↗']]);
     if(Demo)linkset.push([Demo,['Author’s demo ↗','原作者演示 ↗']]);
     if(X)linkset.push([X,['Post ↗','原帖 ↗']]);
+    if(id==='twintable')linkset.push(
+      [local('',id,'task=bud&layout=809&shift=1&revision=after'),['Clear the lid →','越过盒盖 →'],'run'],
+      [local('',id,'task=disturbed&layout=20003&shift=1'),['Two pushes →','两次扰动 →'],'run']);
     if(id==='green-j')linkset.push(
       [local('',id,'revision=301&layout=84&paint=EPJA'),['Match the strokes →','按笔画识别 →'],'run'],
       [local('',id,'revision=302&layout=84&paint=EPJA'),['Compare colors →','按色块识别 →'],'run']);
     if(id==='hl879')linkset.push([local('',id,'task=sequence&layout=paired&seed=9'),['Compare trial 9 →','对照开局 9 →'],'run']);
     const boundaries={
+      twintable:['On the same earbud start, watch a 120 mm carry collide and a 185 mm carry clear the lid. The two heights pass 10 and 32 of the 32 public stress cases respectively.','同一耳机开局，搬运高度 120 毫米时碰盖，185 毫米时越过盒盖。32 个公开压力测试中分别通过 10 个和 32 个。'],
       'green-j':['Layout 84 keeps the letters in place while you swap their paint. Open First choice to see which region each program picks for J.','开局 84 只换涂色，字母位置不变。查看首次选择，对比两份程序把哪个区域认成了 J。'],
       hl879:['One point cloud program handles the letters, cube, pen and earbud. Its fifth task is a sequence of three. Run paired trial 9, then switch to N5 to see how the final placement changes. The environment checks gripper geometry.', '同一程序看点云排列字母、转魔方、插笔和放耳机。第五项把三项任务连做。在配对组的 9 号开局切换到 N5，观察字母的最终位置。环境按夹爪几何判定。'],
       'jepa3d':["Push two letters out of place on layout 70101. Watch each wrist camera as the arms recheck their grip. Chrome and native MuJoCo both missed J on clean layout 70094.", "试试开局 70101，把两个字母推开，再看双臂如何用腕部相机检查抓取。无扰动的 70094 中，Chrome 和原生 MuJoCo 都没放好 J。"],

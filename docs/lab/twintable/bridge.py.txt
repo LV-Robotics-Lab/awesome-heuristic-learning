@@ -1,0 +1,321 @@
+"""Suspend the checked controller at real Python expressions.
+
+Original commands still travel through Cell.trial. A typed marker distinguishes
+instrumentation pauses from the controller's two protocol values (RGB request
+or 2 x 7 Cartesian command). Generator sends and return values are preserved.
+"""
+import ast
+import json
+from pathlib import Path
+import sys
+from types import ModuleType
+import js
+import numpy as np
+
+ROOT = Path("/twin")
+
+
+def module(name, **extra):
+    obj = ModuleType(name)
+    obj.__dict__.update(extra)
+    sys.modules[name] = obj
+    return obj
+
+
+def init(name, filename):
+    o = module(name)
+    exec(compile((ROOT / filename).read_bytes(), filename, "exec"),o.__dict__)
+    return o
+
+
+init("mujoco","mj.py")
+scene = init("scene","scene.py")
+STOP = object()
+
+
+class Visit:
+    __slots__ = ("payload",)
+
+    def __init__(self, tag, row, value=None, more=None):
+        f = sys._getframe(1)
+        frames = []
+        while f:
+            if f.f_code.co_filename in ("sim.py","policy.py","base.py"):
+                frames.append(f.f_code.co_name)
+            f=f.f_back
+        self.payload=[tag,row,value,more,frames[::-1]]
+
+
+def trace_entry():
+    # Fired at function entry, once for a generator's first resume.
+    frames=Visit("",0).payload[4]
+    js.tt_call(" › ".join(frames))
+
+
+def short(v):
+    if isinstance(v, np.ndarray):
+        return v.tolist() if v.size <= 20 else list(v.shape)
+    if isinstance(v, np.generic):
+        return v.item()
+    if isinstance(v, (list,tuple)):
+        return [short(x) for x in v]
+    return v
+
+
+def assign(n, value):
+    return Visit("set",n,short(value))
+
+
+def branch(n, value):
+    yield Visit("branch",n,bool(value))
+    return value
+
+
+def complete(n, value):
+    if n==7:
+        # Snapshot the actual returned masks. One bit per mask in return order.
+        packed=np.packbits(np.asarray(value),axis=0,bitorder="little")[0]
+        js.tt_masks(packed)
+        counts=[int(x.sum()) for x in value]
+        yield Visit("masks",n,counts)
+    else:
+        yield Visit("helper",n,short(value))
+    return value
+
+
+def issue(n, value):
+    if value is None:
+        yield Visit("request",n)
+    else:
+        yield Visit("target",n,short(value))
+    answer=yield value
+    return answer
+
+
+def request(agent, observation):
+    try:
+        v=agent.send(observation)
+        while isinstance(v,Visit):
+            yield v
+            v=next(agent)
+    except StopIteration:
+        return STOP
+    return v
+
+
+def verdict(n, result):
+    yield Visit("verdict",-n,result)
+    return result
+
+
+def expr(code):
+    return ast.parse(code,mode="eval").body
+
+
+def stmt(code):
+    return ast.parse(code).body
+
+
+def call(name,*args):
+    return ast.Call(func=ast.Name(id=name,ctx=ast.Load()),args=list(args),keywords=[])
+
+
+class Program(ast.NodeTransformer):
+    def visit_FunctionDef(self,node):
+        self.generic_visit(node)
+        node.body[0:0]=stmt("_entry()")
+        return node
+
+    # Source line numbers refer to the fixed SHA-256 revision only.
+    inspect = {5:"img.shape",6:"int(red.sum())",13:"len(x)",14:"len(y)",
+               21:"(a,area,u.min(),u.max(),v.min(),v.max())",25:"p",29:"home",30:"state",33:"end",
+               34:"d",35:"n",39:"state",43:"len(m)",45:"(x,y)",46:"(u,v)",
+               47:"a",60:"(x,y,a)",61:"g",62:"op",69:"(cx,cy)",
+               71:"i",72:"(u,v)",74:"obj",79:"len(m)",85:"(x,y)",90:"(x,y)"}
+
+    def visit_Assign(self,node):
+        n=node.lineno
+        self.generic_visit(node)
+        if n in self.inspect:
+            return [node,*stmt(f"yield _assign({n},{self.inspect[n]})")]
+        return node
+
+    def visit_If(self,node):
+        self.generic_visit(node)
+        node.test=ast.YieldFrom(value=call("_branch",ast.Constant(node.lineno),node.test))
+        return node
+
+    def visit_For(self,node):
+        n=node.lineno
+        self.generic_visit(node)
+        if n not in (18,37,40,2):
+            values={52:"p",55:"(z,g)",63:"(h,f)",65:"(h,f)",70:"j",73:"_",86:"(i,obj)",94:"a"}
+            if n in values:
+                node.body[:0]=stmt(f"yield _assign({n},{values[n]})")
+        return node
+
+    def visit_Return(self,node):
+        self.generic_visit(node)
+        if node.value is not None:
+            node.value=ast.YieldFrom(value=call("_complete",ast.Constant(node.lineno),node.value))
+        return node
+
+    def visit_Yield(self,node):
+        node=self.generic_visit(node)
+        return ast.copy_location(ast.YieldFrom(value=call("_issue",ast.Constant(node.lineno),
+                                    node.value if node.value is not None else ast.Constant(None))),node)
+
+    def visit_Expr(self,node):
+        was_call=isinstance(node.value,ast.YieldFrom)
+        node=self.generic_visit(node)
+        if was_call:
+            q=node.value.value.func.id
+            return [*stmt(f"yield _Visit('delegate',{node.lineno},'{q}')"),node]
+        return node
+
+    def visit_Call(self,node):
+        self.generic_visit(node)
+        if isinstance(node.func,ast.Name) and node.func.id in ("vision","pose","cube"):
+            return ast.copy_location(ast.YieldFrom(value=node),node)
+        return node
+
+
+class Trial(ast.NodeTransformer):
+    # Instrument the verified evaluator at its API boundaries, leaving all
+    # original branch tests, data views, command checks and verdicts intact.
+    def visit_FunctionDef(self,node):
+        if node.name=="trial":
+            self.generic_visit(node)
+        if node.name in ("trial","fail","result"):
+            node.body[0:0]=stmt("_entry()")
+        return node
+
+    def visit_Assign(self,node):
+        n=node.lineno
+        if n==82:
+            node.value=ast.YieldFrom(value=call("_send",expr("agent"),expr("observation")))
+            return [node,*stmt("if action is _STOP: break")]
+        updates={
+            45:"yield _Visit('init',-45,int(seed))",
+            95:"_gain(pixels)\nyield _Visit('frame',-95,reads)",
+            109:"yield _Visit('command',-109,step+1)",
+            129:"yield _Visit('closed',-129,step)",
+            147:"yield _Visit('turn',-147,float(d.qpos[-1]))",
+            152:"yield _Visit('withdraw',-152,bool(withdrawn))",
+            169:"yield _Visit('push',-169,i,d.xfrc_applied[self.ids+i,:2].tolist())"
+        }
+        if n in updates:
+            return [node,*stmt(updates[n])]
+        return node
+
+    def visit_Expr(self,node):
+        n=node.lineno
+        if n==110:return [node,*stmt("yield _Visit('step',-110,step+1,len(d.contact.geom))")]
+        if n==143:return [node,*stmt("yield _Visit('handoff',-143,list(handoff))")]
+        if n==159:return [node,*stmt("yield _Visit('amplitude',-159,amp[-1])")]
+        if n==172:return [node,*stmt("yield _Visit('settle',-172,step+30)")]
+        return node
+
+    def visit_While(self,node):
+        self.generic_visit(node)
+        node.body.extend(stmt("yield _Visit('score',-131,bits,list(lifted))"))
+        return node
+
+    def visit_Return(self,node):
+        node.value=ast.YieldFrom(value=call("_verdict",ast.Constant(node.lineno),node.value))
+        return node
+
+
+def observe_scene(name):
+    fn=getattr(scene,name)
+    def called(*args,**kwargs):
+        path="trial › scene."+name
+        if name=="control" and sys._getframe(1).f_code.co_name=="reset":
+            path="trial › scene.reset › scene.control"
+        js.tt_call(path)
+        return fn(*args,**kwargs)
+    setattr(scene,name,called)
+
+
+for _name in ("reset","control"):
+    observe_scene(_name)
+
+
+def compile_observed(filename, visitor, name):
+    src=(ROOT/filename).read_bytes()
+    tree=ast.parse(src,filename)
+    tree=visitor.visit(tree)
+    ast.fix_missing_locations(tree)
+    ns=module(name,_entry=trace_entry,_Visit=Visit,_send=request,_STOP=STOP,_gain=js.tt_gain,
+              _verdict=verdict)
+    exec(compile(tree,filename,"exec"),ns.__dict__)
+    return ns
+
+
+sim=compile_observed("sim.py",Trial(),"_trial")
+cell=current=None
+agents={}
+original={}
+
+
+def setup(kind, filename):
+    # The old policy is the verified inverse edit, compiled under the same basename.
+    src=(ROOT/filename).read_bytes()
+    base="base.py" if kind=="idle" else "policy.py"
+    env={}
+    exec(compile(src,base,"exec"),env)
+    original[kind]=env["policy"]
+    tree=Program().visit(ast.parse(src,base))
+    ast.fix_missing_locations(tree)
+    ns=dict(_entry=trace_entry,_Visit=Visit,_assign=assign,_branch=branch,_complete=complete,_issue=issue)
+    exec(compile(tree,base,"exec"),ns)
+    agents[kind]=ns["policy"]
+
+
+for _kind,_file in (("before","old.py"),("after","policy.py"),("idle","base.py")):
+    setup(_kind,_file)
+
+
+def begin(task, seed, shift, kind):
+    global cell,current
+    if current is not None:
+        current.close()
+    if cell is None or cell.task!=task:
+        cell=sim.Cell(task)
+    current=cell.trial(agents[kind],int(seed),bool(shift))
+    return advance()
+
+
+def advance():
+    try:
+        event=next(current)
+    except StopIteration as finished:
+        return json.dumps(["end",0,finished.value,None,[]],allow_nan=False)
+    if not isinstance(event,Visit):
+        raise ValueError("Unexpected pause")
+    return json.dumps(event.payload,allow_nan=False)
+
+
+def fixed_inputs(kind, images):
+    # Test-only path. A fresh, uninstrumented policy sees native image requests.
+    agent=original[kind]()
+    obs=None
+    idx=0
+    out=[]
+    frames=np.frombuffer(images.to_py(),dtype=np.uint8).reshape(-1,480,640,3)
+    while True:
+        try:
+            a=agent.send(obs)
+        except StopIteration:
+            break
+        obs=None
+        if a is None:
+            if idx>=len(frames):
+                break
+            obs=frames[idx]
+            idx+=1
+        else:
+            out.append(np.asarray(a,float))
+        if len(out)>3600:
+            raise ValueError("Unexpected control duration")
+    return np.asarray(out,dtype=float)
