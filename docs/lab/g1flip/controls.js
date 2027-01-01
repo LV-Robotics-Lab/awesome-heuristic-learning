@@ -15,10 +15,10 @@ export function g1Family(id,search,t){
   const recover=id==='zero-nn-g1';
   const track=id==='codetrack';
   const world=id==='g1world',dishes=id==='g1-dishes',snow=id==='g1-snowboard',bone=id==='boneseed',nav=id==='g1nav',bike=id==='g1bike';
-  const contact=id==='g1-cem-walk';
+  const contact=id==='g1-cem-walk',pace=id==='pace17';
   const race=id==='dyno-g1'?raceControls(search,t,picker):null;
   const pulse=id==='g1-996'?pulseControls(search,t,picker):null;
-  if(!flip&&!recover&&!track&&!pulse&&!contact&&!race&&!world&&!dishes&&!snow&&!bone&&!nav&&!bike&&id!=='g1walk')return;
+  if(!flip&&!recover&&!track&&!pulse&&!contact&&!pace&&!race&&!world&&!dishes&&!snow&&!bone&&!nav&&!bike&&id!=='g1walk')return;
   const dance=track?danceControls(search,t,picker):null;
   const recovery=recover?recoveryControls(search,t,picker):null;
   const turns=flip?(/^[123]$/.test(search.get('turns'))?Number(search.get('turns')):2):0;
@@ -28,9 +28,9 @@ export function g1Family(id,search,t){
     [0,t('Drive','键盘行走')],...[1,2,3].map(n=>[n,t('Flip ','后空翻 ')+360*n+'°']),...recoverySkills(t),
     [9,t('CodeTrack dance','CodeTrack 舞蹈')], [10,t('996 B · push','996 B · 受推')], [20,t('Contact gait','触地步态')], [19,t('Dyno race','Dyno 直道赛')],
     [11,t('Snowboard','单板滑雪')], [12,t('BONES tracking','BONES 跟踪')],
-    [13,t('Navigation','自主导航')], [14,t('O1 · Terrain','O1 · 地形')],
+    [13,t('Navigation','自主导航')], [21,t('Pace terrain','Pace 地形行走')], [14,t('O1 · Terrain','O1 · 地形')],
     [15,t('Dishwashing','洗碗')], [16,t('Cup & carton','放杯与搬箱')], [17,t('Cycling','骑行')], [18,t('Tennis','网球')]
-  ],contact?20:race?19:bike?17:world?16:dishes?15:nav?13:bone?12:snow?11:pulse?10:track?9:recovery?.skill??turns)+(race?race.head:pulse?pulse.head:track?dance.head:recover?recovery.head:flip?picker('floor',t('Landing surface','落地表面'),floors.map((l,i)=>[i,t(...l)]),ground):'');
+  ],pace?21:contact?20:race?19:bike?17:world?16:dishes?15:nav?13:bone?12:snow?11:pulse?10:track?9:recovery?.skill??turns)+(race?race.head:pulse?pulse.head:track?dance.head:recover?recovery.head:flip?picker('floor',t('Landing surface','落地表面'),floors.map((l,i)=>[i,t(...l)]),ground):'');
   const extra=track?dance.extra:recover?recovery.extra:flip?
     '<div class="g1-probes"><span>'+t('Foot contact','足底接触')+'</span><div class="g1-sole">'+
     '<i></i>'.repeat(8)+'</div><span class="g1-air"></span></div>'+
@@ -43,7 +43,8 @@ export function g1Family(id,search,t){
     skill.onchange=()=>{
       const newTurns=Number(skill.value);
       const url=new URL(location.href);
-      for(const k of ['cup','cupMode','carton','cartonMode','wash','turns','ground','hold','line','mode','dv','trial','condition','newtons','angle','slot','trick','slope','calibration','velocity','snowGrip','surface','boneTick','boneJoint','course','navSeed','navAt','navPace','navSense','navView','navTick','bike','rider','ride','bikeAt','bikeCam','race','raceSeed','cemCase','cemAt','cemSide'])url.searchParams.delete(k);
+      for(const k of ['cup','cupMode','carton','cartonMode','wash','turns','ground','hold','line','mode','dv','trial','condition','newtons','angle','slot','trick','slope','calibration','velocity','snowGrip','surface','boneTick','boneJoint','course','navSeed','navAt','navPace','navSense','navView','navTick','bike','rider','ride','bikeAt','bikeCam','race','raceSeed','cemCase','cemAt','cemSide','pacePolicy','paceLane','paceMode','paceSeed','paceTick','paceOp','paceSub','pacePair','paceCam','paceCell','paceMotor'])url.searchParams.delete(k);
+      if(newTurns===21){url.hash='pace17';return reload(url,'.g1-skill')}
       if(newTurns===20){url.hash='g1-cem-walk';return reload(url,'.g1-skill')}
       if(newTurns===19){url.hash='dyno-g1';return reload(url,'.g1-skill')}
       if(newTurns===18){url.hash='g1-tennis';return reload(url,'.sport-picker')}

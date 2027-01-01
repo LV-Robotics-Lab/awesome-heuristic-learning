@@ -1,6 +1,7 @@
 // Stable fragments connect the collection and both READMEs to these runners.
 window.labCases = {
   g1bike:['G1 cycling','G1 骑行','Sam Padilla · By Crux','20 Hz','g1bike'],
+  pace17:['G1 terrain','G1 地形行走','Srinivas Kantha Reddy et al.','50 Hz','pace17'],
   g1nav:['G1 navigation','G1 导航','Joey Wang','50 Hz','g1nav'],
   boneseed:['BONES tracking','BONES 跟踪','Unitree G1','50 Hz','boneseed'],
   g1world:['G1 · Transfers','G1 · 搬运','kaku-san · G1','600 Hz','g1world'],

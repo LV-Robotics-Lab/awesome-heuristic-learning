@@ -1,0 +1,321 @@
+{
+  "runtime": {
+    "version": 3016000,
+    "binary17": "3cc0fec60bf6523627d377cf7020c0f191a406a7051b38fab2fbc0c5a4a81e04",
+    "binary24": "57a0d947fd62c19195357c8e148b81b784a4fd3244ee8a9c7adb955f1a173603",
+    "chrome": "159.0.8154.113"
+  },
+  "noise_sha256": {
+    "5": {
+      "start": "09d47d1d2dbcc6633002a5f86f040064f02409eeeeb082ee1b314cdc39836a61",
+      "drift": "bb89799164785385c4d3abfaf9f8ba592e91d82d07c064e77159257046d29502",
+      "sensors": "e43b7ddf1154cf54eaa4d10d5de204c04058559cc1bed80697e21b26afa7ad35",
+      "scan": "c92479ab9c380f11573e7346bc2a8741526a6c0669c6295a90dddf0d5d2f6e35",
+      "pushes": "f353f754519e17f76429bcb9aab413086b82168cfd31582cb7876173cba8239c"
+    },
+    "0": {
+      "start": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+      "drift": "686ff16ca825df83108793938c37263435ea934a69c50f0bff167c3e96a320a0",
+      "sensors": "65580a6bd00b25df4a81f6abe9bf6a9e146cb34e1b56b8ad3516247766a2edfa",
+      "scan": "13501f981ce1754254d82eaac3576ff705cdbb879d2659f925a30bd516d2daf6",
+      "pushes": "87c8f407e4f603e2eb0f27f97de21e23a1e9972ed21a024bca653f9e95aaae2d"
+    },
+    "17": {
+      "start": "4162205643b9236cd4595d2c4f5e2cc73baf89bd675f96442e05c052fd559248",
+      "drift": "19cea9197a2cf34d3576993052c4dad0e1b40111035b94f6dabe91a3c6eae0d4",
+      "sensors": "da7e7129623f917c909f9eff00c91d97fee7954129dc5db680be5bb2d745e046",
+      "scan": "a282e42a3a1fd40aa6aeb9239bd1dc0155e3e8525d48b9f9a9242758c6229c7e",
+      "pushes": "97e83ac4edcedfbf38ee65dbe54c5a8b6c8b25a78447bc521c21906a233ede63"
+    },
+    "24": {
+      "start": "99e5225d0e2bbc3289ba011513109c1c5ec491d9b63ae3d9ce0ad41caa9a0322",
+      "drift": "73730ccfe5b4aa8a16c774aefe35f2c1c35b6350f9591b3b47ce400ed77daa81",
+      "sensors": "49196a8bd9063824ed1d23235c05c6433494e3b3b217ae260e4d2a2724c32fa6",
+      "scan": "8b6564b19cd819579133e6efa2eb30f7c81dad9bd0b173377949e53a6d9c8fc8",
+      "pushes": "9b7e59e8a6c9c2d05053c6e9030f23c163a061866e66ff51617cbcade42d03d6"
+    }
+  },
+  "epsilon": 1e-06,
+  "all": {
+    "count": 256,
+    "native": {
+      "updates": 184455,
+      "other": [
+        "019",
+        "112",
+        "245",
+        "251"
+      ],
+      "results": {
+        "crossed line": 252,
+        "fell": 4
+      }
+    },
+    "browser": {
+      "updates": 184292,
+      "other": [
+        "019",
+        "112",
+        "173",
+        "220",
+        "245",
+        "251",
+        "253"
+      ],
+      "results": {
+        "crossed line": 249,
+        "fell": 5,
+        "timeout": 1,
+        "left lane": 1
+      },
+      "physics_ticks": 1842664,
+      "bridge_calls": 32170087,
+      "ground_rays": 15781337,
+      "shoves": 402
+    },
+    "same_input": {
+      "checked_order_values": 21396780,
+      "maximum": {
+        "centres": 6.1631255654504e-14,
+        "target": 4.1914249848673535e-12,
+        "kp": 6.423306331271306e-12,
+        "kd": 3.907985046680551e-13,
+        "ff": 6.5637806301310775e-09,
+        "log": 77.00897135777942
+      },
+      "over": {
+        "centres": 0,
+        "target": 0,
+        "kp": 0,
+        "kd": 0,
+        "ff": 0,
+        "log": 1713
+      },
+      "debug_entries_over": {
+        "56": {
+          "updates": 1713,
+          "peak": 77.00897135777942
+        }
+      },
+      "log56_equal_previous": {
+        "native": 822,
+        "browser": 891,
+        "neither": 0
+      },
+      "log56_peak_smaller_abs": 2.1316282072803006e-14
+    },
+    "closed_loop": {
+      "common_updates": 183987,
+      "same_result": 253,
+      "same_end_time": 168,
+      "different": [
+        "173",
+        "220",
+        "253"
+      ],
+      "maximum": {
+        "qpos": 2.807954743429902,
+        "qvel": 29.232149040970004,
+        "ctrl": 552.6166110489191,
+        "obs": 27.527624012015657,
+        "centres": 0.657355461968654,
+        "patches": 0.7099205891352951,
+        "order": 272.3196580131259,
+        "log": 762.7658515748384
+      },
+      "over": {
+        "qpos": 21604,
+        "qvel": 28061,
+        "ctrl": 35910,
+        "obs": 28145,
+        "centres": 20794,
+        "patches": 17991,
+        "order": 36020,
+        "log": 37055
+      },
+      "base_over_1cm": 105,
+      "base_over_10cm": 38
+    }
+  },
+  "pace24": {
+    "count": 128,
+    "native": {
+      "updates": 88971,
+      "other": [
+        "112"
+      ],
+      "results": {
+        "crossed line": 127,
+        "fell": 1
+      }
+    },
+    "browser": {
+      "updates": 89052,
+      "other": [
+        "112",
+        "220"
+      ],
+      "results": {
+        "crossed line": 126,
+        "fell": 1,
+        "timeout": 1
+      },
+      "physics_ticks": 890392,
+      "bridge_calls": 15544884,
+      "ground_rays": 7619553,
+      "shoves": 192
+    },
+    "same_input": {
+      "checked_order_values": 10320636,
+      "maximum": {
+        "centres": 5.157679838774243e-14,
+        "target": 2.142286348316702e-12,
+        "kp": 6.366462912410498e-12,
+        "kd": 3.872457909892546e-13,
+        "ff": 6.5637806301310775e-09,
+        "log": 1.0682072115741903e-08
+      },
+      "over": {
+        "centres": 0,
+        "target": 0,
+        "kp": 0,
+        "kd": 0,
+        "ff": 0,
+        "log": 0
+      },
+      "debug_entries_over": {},
+      "log56_equal_previous": {
+        "native": 0,
+        "browser": 0,
+        "neither": 0
+      },
+      "log56_peak_smaller_abs": 0
+    },
+    "closed_loop": {
+      "common_updates": 88806,
+      "same_result": 127,
+      "same_end_time": 87,
+      "different": [
+        "220"
+      ],
+      "maximum": {
+        "qpos": 2.807954743429902,
+        "qvel": 29.232149040970004,
+        "ctrl": 552.6166110489191,
+        "obs": 27.527624012015657,
+        "centres": 0.657355461968654,
+        "patches": 0.7050856256504254,
+        "order": 261.30784891054003,
+        "log": 762.7658515748384
+      },
+      "over": {
+        "qpos": 9805,
+        "qvel": 12781,
+        "ctrl": 16241,
+        "obs": 12835,
+        "centres": 9347,
+        "patches": 8279,
+        "order": 16243,
+        "log": 16142
+      },
+      "base_over_1cm": 52,
+      "base_over_10cm": 18
+    }
+  },
+  "pace17": {
+    "count": 128,
+    "native": {
+      "updates": 95484,
+      "other": [
+        "019",
+        "245",
+        "251"
+      ],
+      "results": {
+        "crossed line": 125,
+        "fell": 3
+      }
+    },
+    "browser": {
+      "updates": 95240,
+      "other": [
+        "019",
+        "173",
+        "245",
+        "251",
+        "253"
+      ],
+      "results": {
+        "crossed line": 123,
+        "fell": 4,
+        "left lane": 1
+      },
+      "physics_ticks": 952272,
+      "bridge_calls": 16625203,
+      "ground_rays": 8161784,
+      "shoves": 210
+    },
+    "same_input": {
+      "checked_order_values": 11076144,
+      "maximum": {
+        "centres": 6.1631255654504e-14,
+        "target": 4.1914249848673535e-12,
+        "kp": 6.423306331271306e-12,
+        "kd": 3.907985046680551e-13,
+        "ff": 6.553676712428569e-09,
+        "log": 77.00897135777942
+      },
+      "over": {
+        "centres": 0,
+        "target": 0,
+        "kp": 0,
+        "kd": 0,
+        "ff": 0,
+        "log": 1713
+      },
+      "debug_entries_over": {
+        "56": {
+          "updates": 1713,
+          "peak": 77.00897135777942
+        }
+      },
+      "log56_equal_previous": {
+        "native": 822,
+        "browser": 891,
+        "neither": 0
+      },
+      "log56_peak_smaller_abs": 2.1316282072803006e-14
+    },
+    "closed_loop": {
+      "common_updates": 95181,
+      "same_result": 126,
+      "same_end_time": 81,
+      "different": [
+        "173",
+        "253"
+      ],
+      "maximum": {
+        "qpos": 1.6287316288319147,
+        "qvel": 25.155462638794216,
+        "ctrl": 247.0512251076122,
+        "obs": 23.589512462956325,
+        "centres": 0.5331729228990761,
+        "patches": 0.7099205891352951,
+        "order": 272.3196580131259,
+        "log": 569.8362227524952
+      },
+      "over": {
+        "qpos": 11799,
+        "qvel": 15280,
+        "ctrl": 19669,
+        "obs": 15310,
+        "centres": 11447,
+        "patches": 9712,
+        "order": 19777,
+        "log": 20913
+      },
+      "base_over_1cm": 53,
+      "base_over_10cm": 20
+    }
+  }
+}

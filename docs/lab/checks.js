@@ -250,6 +250,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('All five verdict changes involve pedalling. Each run advances in simulation time. A post strike alone does not end the ride.',
       '5 局成败差异都发生在脚踏组。仿真按模拟时间推进，碰杆单独记录，仍可继续骑行。'),
     'g1bike/README.md','g1bike/compare.csv');
+  if(id==='pace17')return row(t('G1 · Pace24 and Pace17 · MuJoCo 3.16.0','G1 · Pace24 与 Pace17 · MuJoCo 3.16.0'),
+    t('Eight lanes, four seeds and four conditions per controller. At 1 m/s, Pace24 crossed the line in 127/128 native and 126/128 Chrome runs. Pace17 crossed in 125/128 and 123/128. These lanes differ from the Isaac Lab study.',
+      '每版在 8 条赛道上各测 4 个种子和 4 种扰动条件，目标速度为 1 米每秒。Pace24 在原生和 Chrome 分别过线 127/128、126/128 局。Pace17 分别过线 125/128、123/128 局。这里与文章的 Isaac Lab 场地不同。'),
+    t('With 184,455 identical inputs, motor orders differed by less than 6.57 × 10⁻⁹. One Pace17 debug value diverged. Independent walks agreed on 253/256 outcomes. All three differences were on the obstacle lane.',
+      '重送相同的 184,455 组输入，电机指令最大差小于 6.57 × 10⁻⁹。Pace17 有一个调试字段出现偏差。独立闭环的终局一致率为 253/256，3 处差异均在障碍物赛道。'),
+    'pace/README.md','pace/trials.csv');
   if(id==='g1nav')return row(t('G1 navigation · MuJoCo 3.13.0','G1 自主导航 · MuJoCo 3.13.0'),
     t('The planner reads the map. The tracker receives odometry, joint and inertial readings and a range scan every 15 ticks. Only the four 5 ms steps in Plant.step move the scored robot.',
       '规划器使用地图。跟踪器接收里程计、关节和惯性读数，每 15 拍测距。只有 Plant.step 内的四个 5 毫秒步推进被评测的机器人。'),

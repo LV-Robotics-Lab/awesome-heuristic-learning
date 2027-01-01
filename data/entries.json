@@ -1399,14 +1399,15 @@
       "仿真中的 G1 每 20 毫秒选择两小块地面观察，更新局部地图，决定下一脚何时落在哪里。"
     ],
     "detail": [
-      "Pace17 averaged 97.8% of the four-meter target across 3,744 starts in 39 Isaac Lab corridors. The Watch Your Step demo policy averaged 98.7%. The score counts the farthest progress in 12 seconds, including distance before a fall. The authors’ interactive MuJoCo demo uses a later controller with different arm and climbing rules.",
-      "在 Isaac Lab 的 39 条走廊、3,744 个开局中，Pace17 平均走到 4 米目标的 97.8%，Watch Your Step 演示策略为 98.7%。计分取 12 秒内最远进度，摔倒前的距离也算。作者的 MuJoCo 交互演示采用后续版本，改动了手臂和攀爬规则。"
+      "In Isaac Lab, Pace17 averaged 97.8% of the four-meter target across 3,744 starts in 39 corridors. Watch Your Step averaged 98.7%. The measure counts the best progress over 12 seconds, even if the robot falls. Here you can compare Pace17 and Pace24 in the authors’ separate MuJoCo demo. Give both the same push or remove it for one walk and compare the next footfall.",
+      "在 Isaac Lab 的 39 条走廊、3,744 个开局中，Pace17 平均走到 4 米目标的 97.8%，Watch Your Step 为 98.7%。计分取 12 秒内最远进度，摔倒前的距离也算。这里运行作者另一套 MuJoCo 演示。可以在相同推力下比较 Pace17 和 Pace24，也可以只撤掉其中一台的推力，看下一脚落在哪里。"
     ],
     "links": {
       "Study": "https://rpm-lab-umn.github.io/perceptive-locomotion/",
-      "Pace17": "https://github.com/sri299792458/perceptive-humanoid-locomotion/tree/00fdc00a7067d0363e225d64309fa5134cfbd382/pace17",
-      "Newer controller": "https://github.com/sri299792458/perceptive-humanoid-locomotion/tree/00fdc00a7067d0363e225d64309fa5134cfbd382/closer_arm",
-      "Version guide": "https://github.com/sri299792458/perceptive-humanoid-locomotion/tree/00fdc00a7067d0363e225d64309fa5134cfbd382#which-controller-should-i-run",
+      "Pace17": "https://github.com/sri299792458/perceptive-humanoid-locomotion/tree/57a7d97c226472e2dc4ef34117583c04e8915de9/pace17",
+      "Pace24": "https://github.com/sri299792458/perceptive-humanoid-locomotion/tree/57a7d97c226472e2dc4ef34117583c04e8915de9/pace24",
+      "Version guide": "https://github.com/sri299792458/perceptive-humanoid-locomotion/tree/57a7d97c226472e2dc4ef34117583c04e8915de9#which-controller-should-i-run",
+      "Browser tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pace",
       "Corridor results": "https://github.com/RPM-lab-UMN/perceptive-locomotion/blob/0cb2ee000c656e44e057764906b670578e21d3e0/assets/corridor.csv",
       "Baseline": "https://leggedrobotics.github.io/watch-your-step/",
       "X": "https://x.com/sri299792458/status/2138767997741187139",
