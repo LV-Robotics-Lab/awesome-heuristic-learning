@@ -1,0 +1,1 @@
+Shadow 817800 {"qpos":0.0,"qvel":0.0,"xpos":0.0,"site_xpos":0.0}

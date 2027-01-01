@@ -1,0 +1,865 @@
+{
+  "chrome": "159.0.8154.113",
+  "recording": {
+    "versions": [
+      "3.14.2",
+      "2.4.6",
+      "4.11.0"
+    ],
+    "demo": true
+  },
+  "demo": {
+    "result": {
+      "steps": 217,
+      "sha256": "36d08ccd5dd208a23e729668fb19f3547bed2238051e1bd337615862dd05c28e",
+      "exact": false,
+      "rounded": "e8a4ac0098d2c5df92908c68e46672fbd993826de4086bf27dbb78df29ddca4c",
+      "requests": "11300300300300300303333333333333333333333333000000000001100001000010000100333003003003003003333333333333333333333300000000000100001000010000100001000030030030030030030030030030030030030033003003003003000000000000000000",
+      "phases": [
+        [
+          0,
+          "look"
+        ],
+        [
+          1,
+          "approach"
+        ],
+        [
+          18,
+          "descend"
+        ],
+        [
+          43,
+          "close"
+        ],
+        [
+          54,
+          "lift"
+        ],
+        [
+          55,
+          "retract"
+        ],
+        [
+          73,
+          "inspect"
+        ],
+        [
+          75,
+          "approach"
+        ],
+        [
+          91,
+          "descend"
+        ],
+        [
+          113,
+          "close"
+        ],
+        [
+          124,
+          "lift"
+        ],
+        [
+          149,
+          "transfer"
+        ],
+        [
+          186,
+          "lower"
+        ],
+        [
+          199,
+          "release"
+        ],
+        [
+          209,
+          "withdraw"
+        ],
+        [
+          217,
+          "done"
+        ]
+      ]
+    },
+    "evidence": {
+      "kinds": {
+        "initDemo": 1,
+        "feed": 218,
+        "match": 93,
+        "targets": 91,
+        "servo": 217,
+        "cmdDemo": 218,
+        "cross": 5,
+        "gate": 2,
+        "retry": 1,
+        "shiftItem": 1,
+        "shiftBasket": 4,
+        "verified": 1
+      },
+      "hits": {
+        "initDemo": 0,
+        "feed": 1,
+        "match": 1,
+        "targets": 1,
+        "servo": 1,
+        "cmdDemo": 1,
+        "cross": 40,
+        "gate": 56,
+        "retry": 56,
+        "shiftItem": 75,
+        "shiftBasket": 160,
+        "verified": 218
+      },
+      "frames": 218,
+      "controls": 217,
+      "retries": 1,
+      "pathCount": 93
+    }
+  },
+  "live": {
+    "versions": [
+      "3.14.2",
+      "2.4.6",
+      "4.11.0"
+    ],
+    "demo": false,
+    "samples": 4
+  },
+  "traced": {
+    "both": {
+      "first": {
+        "pose": [
+          -0.138829986567908,
+          0.003627967464207348,
+          0.2806269159077559,
+          0.9996285138340113,
+          0.0004503453450096506,
+          -0.027249699881177012,
+          -0.0002921907936549034,
+          0.038724310062447066,
+          -0.03872126256253542
+        ],
+        "front": "218e5936b9332ae0313c41a39d9f5c94455060a863bee42cdf3b1564c08c694b",
+        "wrist": "a577296110a963992f51aac25f98a42c02a443ddf79ff51fbee369abae03bcea"
+      },
+      "evidence": {
+        "kinds": {
+          "home": 2,
+          "init": 1,
+          "read": 237,
+          "ask": 218,
+          "match": 93,
+          "targets": 91,
+          "servo": 217,
+          "cmd": 218,
+          "force": 237,
+          "need": 237,
+          "torque": 237,
+          "sample": 237,
+          "physics": 237,
+          "check": 237,
+          "after": 237,
+          "cross": 5,
+          "gate": 2,
+          "retry": 1,
+          "shiftItem": 1,
+          "shiftBasket": 4,
+          "open": 20,
+          "report": 1
+        },
+        "hits": {
+          "home": 0,
+          "init": 0,
+          "read": 1,
+          "ask": 1,
+          "match": 1,
+          "targets": 1,
+          "servo": 1,
+          "cmd": 1,
+          "force": 1,
+          "need": 1,
+          "torque": 1,
+          "sample": 1,
+          "physics": 1,
+          "check": 1,
+          "after": 1,
+          "cross": 40,
+          "gate": 56,
+          "retry": 56,
+          "shiftItem": 75,
+          "shiftBasket": 160,
+          "open": 218,
+          "report": 238
+        },
+        "frames": 239,
+        "controls": 217,
+        "retries": 1,
+        "pathCount": 199
+      },
+      "same": true
+    },
+    "basket": {
+      "first": {
+        "pose": [
+          -0.138829986567908,
+          0.003627967464207348,
+          0.2806269159077559,
+          0.9996285138340113,
+          0.0004503453450096506,
+          -0.027249699881177012,
+          -0.0002921907936549034,
+          0.038724310062447066,
+          -0.03872126256253542
+        ],
+        "front": "218e5936b9332ae0313c41a39d9f5c94455060a863bee42cdf3b1564c08c694b",
+        "wrist": "a577296110a963992f51aac25f98a42c02a443ddf79ff51fbee369abae03bcea"
+      },
+      "evidence": {
+        "kinds": {
+          "home": 2,
+          "init": 1,
+          "read": 159,
+          "ask": 140,
+          "match": 53,
+          "targets": 51,
+          "servo": 139,
+          "cmd": 140,
+          "force": 159,
+          "need": 159,
+          "torque": 159,
+          "sample": 159,
+          "physics": 159,
+          "check": 159,
+          "after": 159,
+          "cross": 1,
+          "gate": 1,
+          "shiftBasket": 4,
+          "open": 20,
+          "report": 1
+        },
+        "hits": {
+          "home": 0,
+          "init": 0,
+          "read": 1,
+          "ask": 1,
+          "match": 1,
+          "targets": 1,
+          "servo": 1,
+          "cmd": 1,
+          "force": 1,
+          "need": 1,
+          "torque": 1,
+          "sample": 1,
+          "physics": 1,
+          "check": 1,
+          "after": 1,
+          "cross": 42,
+          "gate": 78,
+          "shiftBasket": 85,
+          "open": 140,
+          "report": 160
+        },
+        "frames": 161,
+        "controls": 139,
+        "retries": 0,
+        "pathCount": 193
+      },
+      "same": true
+    },
+    "basket-frozen": {
+      "first": {
+        "pose": [
+          -0.138829986567908,
+          0.003627967464207348,
+          0.2806269159077559,
+          0.9996285138340113,
+          0.0004503453450096506,
+          -0.027249699881177012,
+          -0.0002921907936549034,
+          0.038724310062447066,
+          -0.03872126256253542
+        ],
+        "front": "218e5936b9332ae0313c41a39d9f5c94455060a863bee42cdf3b1564c08c694b",
+        "wrist": "a577296110a963992f51aac25f98a42c02a443ddf79ff51fbee369abae03bcea"
+      },
+      "evidence": {
+        "kinds": {
+          "home": 2,
+          "init": 1,
+          "read": 160,
+          "ask": 141,
+          "match": 54,
+          "targets": 52,
+          "servo": 140,
+          "cmd": 141,
+          "force": 160,
+          "need": 160,
+          "torque": 160,
+          "sample": 160,
+          "physics": 160,
+          "check": 160,
+          "after": 160,
+          "gate": 1,
+          "open": 20,
+          "report": 1
+        },
+        "hits": {
+          "home": 0,
+          "init": 0,
+          "read": 1,
+          "ask": 1,
+          "match": 1,
+          "targets": 1,
+          "servo": 1,
+          "cmd": 1,
+          "force": 1,
+          "need": 1,
+          "torque": 1,
+          "sample": 1,
+          "physics": 1,
+          "check": 1,
+          "after": 1,
+          "gate": 78,
+          "open": 141,
+          "report": 161
+        },
+        "frames": 162,
+        "controls": 140,
+        "retries": 0,
+        "pathCount": 185
+      },
+      "same": true
+    }
+  },
+  "pairs": {
+    "both": {
+      "count": 20,
+      "native": 20,
+      "chrome": 20,
+      "equal": {
+        "success": [
+          20,
+          20
+        ],
+        "hit": [
+          20,
+          20
+        ],
+        "kept": [
+          20,
+          20
+        ],
+        "valid_push": [
+          20,
+          20
+        ],
+        "released": [
+          20,
+          20
+        ],
+        "withdrew": [
+          20,
+          20
+        ],
+        "lifted": [
+          20,
+          20
+        ],
+        "steps": [
+          19,
+          20
+        ],
+        "phases": [
+          19,
+          20
+        ],
+        "requests": [
+          19,
+          20
+        ],
+        "events": [
+          20,
+          20
+        ],
+        "actions_sha256": [
+          0,
+          20
+        ],
+        "item_cm": [
+          20,
+          20
+        ],
+        "basket_cm": [
+          20,
+          20
+        ]
+      },
+      "changed": []
+    },
+    "both-frozen": {
+      "count": 20,
+      "native": 0,
+      "chrome": 0,
+      "equal": {
+        "success": [
+          20,
+          20
+        ],
+        "hit": [
+          20,
+          20
+        ],
+        "kept": [
+          20,
+          20
+        ],
+        "valid_push": [
+          20,
+          20
+        ],
+        "released": [
+          20,
+          20
+        ],
+        "withdrew": [
+          20,
+          20
+        ],
+        "lifted": [
+          20,
+          20
+        ],
+        "steps": [
+          20,
+          20
+        ],
+        "phases": [
+          19,
+          20
+        ],
+        "requests": [
+          19,
+          20
+        ],
+        "events": [
+          20,
+          20
+        ],
+        "actions_sha256": [
+          0,
+          20
+        ],
+        "item_cm": [
+          20,
+          20
+        ],
+        "basket_cm": [
+          20,
+          20
+        ]
+      },
+      "changed": []
+    },
+    "basket": {
+      "count": 20,
+      "native": 20,
+      "chrome": 20,
+      "equal": {
+        "success": [
+          20,
+          20
+        ],
+        "hit": [
+          20,
+          20
+        ],
+        "kept": [
+          20,
+          20
+        ],
+        "valid_push": [
+          20,
+          20
+        ],
+        "released": [
+          20,
+          20
+        ],
+        "withdrew": [
+          20,
+          20
+        ],
+        "lifted": [
+          20,
+          20
+        ],
+        "steps": [
+          20,
+          20
+        ],
+        "phases": [
+          20,
+          20
+        ],
+        "requests": [
+          20,
+          20
+        ],
+        "events": [
+          20,
+          20
+        ],
+        "actions_sha256": [
+          0,
+          20
+        ],
+        "item_cm": [
+          20,
+          20
+        ],
+        "basket_cm": [
+          20,
+          20
+        ]
+      },
+      "changed": []
+    },
+    "basket-frozen": {
+      "count": 20,
+      "native": 0,
+      "chrome": 0,
+      "equal": {
+        "success": [
+          20,
+          20
+        ],
+        "hit": [
+          20,
+          20
+        ],
+        "kept": [
+          20,
+          20
+        ],
+        "valid_push": [
+          20,
+          20
+        ],
+        "released": [
+          20,
+          20
+        ],
+        "withdrew": [
+          20,
+          20
+        ],
+        "lifted": [
+          20,
+          20
+        ],
+        "steps": [
+          19,
+          20
+        ],
+        "phases": [
+          19,
+          20
+        ],
+        "requests": [
+          19,
+          20
+        ],
+        "events": [
+          20,
+          20
+        ],
+        "actions_sha256": [
+          0,
+          20
+        ],
+        "item_cm": [
+          20,
+          20
+        ],
+        "basket_cm": [
+          20,
+          20
+        ]
+      },
+      "changed": []
+    },
+    "item": {
+      "count": 20,
+      "native": 20,
+      "chrome": 20,
+      "equal": {
+        "success": [
+          20,
+          20
+        ],
+        "hit": [
+          20,
+          20
+        ],
+        "kept": [
+          20,
+          20
+        ],
+        "valid_push": [
+          20,
+          20
+        ],
+        "released": [
+          20,
+          20
+        ],
+        "withdrew": [
+          20,
+          20
+        ],
+        "lifted": [
+          20,
+          20
+        ],
+        "steps": [
+          20,
+          20
+        ],
+        "phases": [
+          20,
+          20
+        ],
+        "requests": [
+          20,
+          20
+        ],
+        "events": [
+          20,
+          20
+        ],
+        "actions_sha256": [
+          0,
+          20
+        ],
+        "item_cm": [
+          20,
+          20
+        ],
+        "basket_cm": [
+          20,
+          20
+        ]
+      },
+      "changed": []
+    },
+    "item-frozen": {
+      "count": 20,
+      "native": 0,
+      "chrome": 0,
+      "equal": {
+        "success": [
+          20,
+          20
+        ],
+        "hit": [
+          20,
+          20
+        ],
+        "kept": [
+          20,
+          20
+        ],
+        "valid_push": [
+          20,
+          20
+        ],
+        "released": [
+          20,
+          20
+        ],
+        "withdrew": [
+          20,
+          20
+        ],
+        "lifted": [
+          20,
+          20
+        ],
+        "steps": [
+          20,
+          20
+        ],
+        "phases": [
+          19,
+          20
+        ],
+        "requests": [
+          19,
+          20
+        ],
+        "events": [
+          20,
+          20
+        ],
+        "actions_sha256": [
+          0,
+          20
+        ],
+        "item_cm": [
+          20,
+          20
+        ],
+        "basket_cm": [
+          20,
+          20
+        ]
+      },
+      "changed": []
+    },
+    "none": {
+      "count": 20,
+      "native": 20,
+      "chrome": 20,
+      "equal": {
+        "success": [
+          20,
+          20
+        ],
+        "hit": [
+          20,
+          20
+        ],
+        "kept": [
+          20,
+          20
+        ],
+        "steps": [
+          20,
+          20
+        ],
+        "phases": [
+          20,
+          20
+        ],
+        "requests": [
+          20,
+          20
+        ],
+        "events": [
+          20,
+          20
+        ],
+        "actions_sha256": [
+          0,
+          20
+        ]
+      },
+      "changed": []
+    },
+    "none-frozen": {
+      "count": 20,
+      "native": 20,
+      "chrome": 20,
+      "equal": {
+        "success": [
+          20,
+          20
+        ],
+        "hit": [
+          20,
+          20
+        ],
+        "kept": [
+          20,
+          20
+        ],
+        "steps": [
+          20,
+          20
+        ],
+        "phases": [
+          20,
+          20
+        ],
+        "requests": [
+          20,
+          20
+        ],
+        "events": [
+          20,
+          20
+        ],
+        "actions_sha256": [
+          0,
+          20
+        ]
+      },
+      "changed": []
+    },
+    "all": {
+      "count": 160,
+      "native": 100,
+      "chrome": 100,
+      "equal": {
+        "success": [
+          160,
+          160
+        ],
+        "hit": [
+          160,
+          160
+        ],
+        "kept": [
+          160,
+          160
+        ],
+        "valid_push": [
+          120,
+          120
+        ],
+        "released": [
+          120,
+          120
+        ],
+        "withdrew": [
+          120,
+          120
+        ],
+        "lifted": [
+          120,
+          120
+        ],
+        "steps": [
+          158,
+          160
+        ],
+        "phases": [
+          156,
+          160
+        ],
+        "requests": [
+          156,
+          160
+        ],
+        "events": [
+          160,
+          160
+        ],
+        "actions_sha256": [
+          0,
+          160
+        ],
+        "item_cm": [
+          120,
+          120
+        ],
+        "basket_cm": [
+          120,
+          120
+        ]
+      },
+      "changed": []
+    }
+  }
+}

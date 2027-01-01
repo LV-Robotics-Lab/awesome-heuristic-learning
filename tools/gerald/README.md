@@ -1,6 +1,10 @@
-# Three PiPER policies from geraldpeng6
+# Four PiPER policies from geraldpeng6
 
-[Open the comparison](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=cube_turn&layout=1&revision=small#jepa1827) and switch between **Small**, **Robust** and **Masked**. All three programs solve five tasks from on-demand images of the current scene. The starting pose, sensor seeds and object parameters stay fixed when you switch. This is Brian Muen’s reconstruction of the challenge in simulation. Hardware and geraldpeng6’s separate four-task push experiment are outside this comparison.
+[Open the comparison](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?task=cube_turn&layout=1&revision=small#jepa1827) and switch between **Small**, **Robust**, **Masked** and **Adapt**. All four programs solve five tasks from on-demand images of the current scene. The starting pose, sensor seeds and object parameters stay fixed when you switch. This is Brian Muen’s reconstruction of the challenge in simulation. Hardware and geraldpeng6’s separate four-task push experiment are outside this comparison.
+
+[Changing the table and lighting](LOOKS.md) covers the fourth program, another 2,000 starts and the two yellow A failures. [Open the color test](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=all-299&revision=adapt#jepa1827) and select **To wrist A**.
+
+[桌面与灯光对照](LOOKS.md)包含第四份程序、另外 2,000 个开局和两次黄 A 失手。[打开换色实验](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&layout=all-299&revision=adapt#jepa1827)，点击「到黄 A 腕图」。
 
 ## What to try
 
@@ -14,13 +18,14 @@ The start menu uses zero-based indices in each of the three main plans. A plain 
 
 ## What runs
 
-The browser verifies the exact [Small](https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/small.py), [Robust](https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/robust.py) and [Masked](https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/five/robust.py) submissions. It extracts each Latin-1 literal as data, bounds the raw DEFLATE output and checks SHA-256 again before running the reviewed Python in Pyodide. **Original** displays that exact executable payload. The separate `robust_src.py` differs from the submitted payload.
+The browser verifies the exact [Small](https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/small.py), [Robust](https://github.com/geraldpeng6/robot-homework/blob/4da5b97aa21bb40cde0b867089b57970fafcbe5c/five/robust.py), [Masked](https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/five/robust.py) and [Adapt](https://github.com/geraldpeng6/robot-homework/blob/e713c1adc845c9e34559db93e5a2fa65f9a0c313/five/robust.py) submissions. It extracts each Latin-1 literal as data, bounds the raw DEFLATE output and checks SHA-256 again before running the reviewed Python in Pyodide. **Original** displays that exact executable payload. The separate `robust_src.py` differs from the submitted payload.
 
 | Program | Submission | Executed Python |
 | --- | ---: | ---: |
 | Small | 1,827 B | 3,711 B |
 | Robust | 2,862 B | 6,571 B |
 | Masked | 2,880 B | 6,606 B |
+| Adapt | 2,974 B | 6,696 B |
 
 Only 320 × 240 RGB from the head or a wrist reaches the program. The policy receives no task identity, object poses, joint states or success flag. The inset shows the noisy frame sent to Python. A 14-value control advances MuJoCo by 2 ms. Image requests take no physics time. Motion between requests uses the program’s internal state. The viewer offers an independent orbit camera.
 
@@ -101,7 +106,7 @@ python tools/gerald/compare.py "$BRIAN" "$GERALD" "$work/native" "$work/web" "$w
 
 For a quick check, append `--only 1,757` to both `native.py` and `compare.py`, and `1,757` to `browser.mjs`. Set `PLAYWRIGHT_CORE` to an installed module directory if Node cannot resolve it. Preserve the `seed` column as text when opening the CSV in a spreadsheet.
 
-The three submissions are covered by [geraldpeng6’s MIT notice](../../docs/lab/gerald/LICENSE-Gerald.txt). The shared PiPER geometry retains [RosenYin’s MIT notice](../../docs/lab/jepa2265/LICENSE-PiPER.txt). Brian’s simulator has no repository-wide license at the pinned revision. Its Python source is supplied by the reproducer’s own checkout.
+The four submissions are covered by [geraldpeng6’s MIT notice](../../docs/lab/gerald/LICENSE-Gerald.txt). The shared PiPER geometry retains [RosenYin’s MIT notice](../../docs/lab/jepa2265/LICENSE-PiPER.txt). Brian’s simulator has no repository-wide license at the pinned revision. Its Python source is supplied by the reproducer’s own checkout.
 
 ### Repeat the color comparison
 

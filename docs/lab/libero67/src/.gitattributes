@@ -1,0 +1,2 @@
+# The browser verifies the SHA-256 of each of these upstream files.
+** -text -whitespace linguist-vendored

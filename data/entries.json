@@ -1935,6 +1935,37 @@
     }
   },
   {
+    "id": "webots-tie",
+    "category": "recognition",
+    "name": [
+      "A tie at the fork",
+      "岔路口的平票"
+    ],
+    "author": "DavidZhao",
+    "year": 2026,
+    "size": "1,008 B",
+    "summary": [
+      "Three programs chose the correct turn in 10,000 simulated camera views. In a fresh batch, image 153 exposed a tie that none had seen.",
+      "三个程序在 10,000 张仿真相机图像中全部选对了转向。一批新图的第 153 张出现了此前从未遇到的平票。"
+    ],
+    "detail": [
+      "Each search used eight labeled Webots images to compare 20 candidates. Across 24 searches the author used all 10,000 labels to select three perfect programs. On one of 2,000 fresh views, 14 rules voted left, 14 right and two abstained. Sending ties left fixed the miss. On 2,000 more views with different camera angles and distractions, it corrected 34 answers and broke 41.",
+      "每次搜索用 8 张带标签的 Webots 图像比较 20 个候选程序。作者进行了 24 次搜索，再用全部 10,000 个标签筛出三个满分程序。在 2,000 张新图中的一张上，14 条规则投左，14 条投右，2 条弃权。让平票选左修复了这道题。另换视角和干扰物后，在 2,000 张图中，改动纠正了 34 题，又答错了原先正确的 41 题。"
+    ],
+    "links": {
+      "X": "https://x.com/DavidZhaoTrue10/status/2138569931814064219",
+      "Earlier navigation test": "https://x.com/DavidZhaoTrue10/status/2138548415705592006"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/DavidZhaoTrue10/status/2138569931814064219",
+      "why": [
+        "The author calls this heuristic learning and describes replacing pixel comparisons based on errors. Each prediction uses a single image. No physical driving trial or full Python program accompanies the report.",
+        "作者明确采用启发式学习，说明如何根据错误替换像素比较规则。每次判向只用一张图。该报告未附真机行驶试验或完整的 Python 程序。"
+      ]
+    }
+  },
+  {
     "id": "classic",
     "category": "dynamics",
     "name": [
@@ -1968,6 +1999,41 @@
         "作者记录了程序结构的修改，并在留出的种子上检验。爬坡车从看速度改为查规划表，单倒立摆则加了一条显式的回中条件。"
       ],
       "source": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/results/heuristic_policy_explainer.md#structural-vs-scalar-changes"
+    }
+  },
+  {
+    "id": "lander-timing",
+    "category": "dynamics",
+    "name": [
+      "LunarLander · When is a correction too late?",
+      "着陆器 · 什么时候纠偏已经太晚？"
+    ],
+    "author": "SatoriYoukai",
+    "year": 2026,
+    "summary": [
+      "On one descent, all 1,681 possible endings after the first rule triggers fail. Reducing the height gain changes the thrust command 66 steps earlier.",
+      "同一次降落，等触地规则触发再改，1,681 条后续路径全都失败。只改一个系数，飞船就能提前 66 步改变动作。"
+    ],
+    "links": {
+      "Study": "https://github.com/SatoriYoukai/heuristic-learning-studies/tree/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/selected/menu",
+      "Code": "https://github.com/SatoriYoukai/heuristic-learning-studies/blob/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/selected/menu/repro/replay.py",
+      "Policy": "https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/hl_benchmark/policies/lunar_lander.py",
+      "Discussion": "https://github.com/Trinkle23897/beating-neural-nets/issues/12",
+      "Reply": "https://github.com/Trinkle23897/beating-neural-nets/issues/12#issuecomment-8268523314",
+      "X": "https://x.com/SatoriSociety/status/2138665208910577834",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/lbg/satori"
+    },
+    "detail": [
+      "On start 72050, compare the engines at step 51 and the leg contact at 117. Across 1,024 starts, reversing the first side jet straightened 897 of 901 flights on the next frame, yet landings fell from 567 to 555. Lowering the height gain from 0.5 to 0.35 gave 928 landings. The study counts a final reward of +100. Of those 928, 927 also scored at least 200.",
+      "开局 72050 可以先停在第 51 步对照发动机，再看第 117 步单腿触地。1,024 局里有 901 局触发单腿纠偏，第一次侧推反向后，897 局的下一帧更直，最终着陆数却从 567 降到 555。把高度系数从 0.5 调到 0.35，有 928 局末步获得 +100，其中 927 局累计得分也达到 200。"
+    ],
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://github.com/SatoriYoukai/heuristic-learning-studies/tree/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/selected/menu",
+      "why": [
+        "This study isolates which edits can change the outcome of Weng’s flight controller. Each pair starts from the same terrain and launch.",
+        "研究逐项检查哪些改动能改变翁家翌控制器的着陆结果。每组对照从相同地形和初始冲量出发。"
+      ]
     }
   },
   {
@@ -3138,7 +3204,8 @@
       "First trial": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/real_zeroshot.jsonl",
       "Revision": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/real_iter1.jsonl",
       "Holdout": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/holdout_iter2.jsonl",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/novak101"
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/novak101",
+      "Follow-up study": "https://github.com/AidenNovak/open-heuristic-lab/tree/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement"
     },
     "detail": [
       "The first two hardware attempts failed, first with glare and an orientation ambiguity, then with a grasp inside the slot. After correcting the geometry the author reports 45/45 in simulation. The linked holdout contains 20 of those simulations. A physical retest is still needed.",
@@ -3156,6 +3223,117 @@
       "Keep the first policy fixed. Replacing the solid block with two tabs changes the result from 40/40 to 0/40 on forward starts. The revised grasp passes all 40. Chrome matched native MuJoCo on all 180 simulation outcomes, including reversed parts.",
       "保持初版策略，把实心碰撞体换成两个凸耳，正向 40 局从全过变成全失败。改抓内侧凸耳后恢复到 40/40。包含反向开局在内，Chrome 和原生 MuJoCo 共 180 局仿真判定一致。"
     ]
+  },
+  {
+    "id": "microduck-hl",
+    "category": "control",
+    "name": [
+      "Microduck walking tests",
+      "Microduck 行走测试"
+    ],
+    "author": "DesertsP",
+    "year": 2027,
+    "summary": [
+      "A C controller passed all 3,072 short walks in MuJoCo. Longer walks and repeated stops exposed nine falls. Neither reference controller fell in the same seven tests.",
+      "一个 C 控制器在 MuJoCo 中通过全部 3,072 次短程直行。长距离与反复起停暴露出九次跌倒。两种原版配置在相同七项测试中均未跌倒。"
+    ],
+    "detail": [
+      "At 50 Hz, the controller reads gravity direction, angular velocity, joint state, the previous action and the current command. It passed only 304 of 1,024 trials requiring 50 starts and stops. Five falls occurred there and four on 10 m walks. The authors kept the original controller. These are simulation results.",
+      "控制器每秒读取 50 次重力方向、角速度、关节状态、上一动作和当前指令。要求连续起停 50 次时，1,024 局仅通过 304 局，其中五局跌倒。其余四次跌倒发生在 10 米直行。作者保留了原版控制器。结果来自仿真。"
+    ],
+    "links": {
+      "Project": "https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/README.en.md",
+      "Code": "https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/policies/night01_main/controller.c",
+      "Results": "https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/experiment01/REPORT.md",
+      "Falls": "https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/experiment01/FAILURES.md",
+      "Provenance": "https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/docs/POLICY_PROVENANCE.md",
+      "License": "https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/LICENSE",
+      "Attribution": "https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/NOTICE"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/README.md#L127",
+      "why": [
+        "The authors cite Weng and revise the controller after testing failures. It runs without a neural network but used demonstrations from an ONNX policy during development. The project has custom license terms.",
+        "作者援引翁家翌的工作，根据失败案例修改控制器。控制时不调用神经网络，开发时使用过 ONNX 策略示范。项目采用定制许可。"
+      ]
+    }
+  },
+  {
+    "id": "bimanual-hl",
+    "category": "control",
+    "name": [
+      "Opening a pipette tip box",
+      "双臂开吸头盒"
+    ],
+    "author": "Antonio Cao",
+    "year": 2027,
+    "summary": [
+      "One arm pins the box while the other unlatches the lid. The first version passed 100 simulated trials but failed on hardware. Trial 14 brought the first recorded full opening.",
+      "一只机械臂固定吸头盒，另一只打开卡扣。初版在 100 次仿真中全过，换到真机却失败了。直到第 14 次才首次完整开盖。"
+    ],
+    "detail": [
+      "The hardware log spans 15 attempts and 13 policy versions. Version r12 opened the lid to 180° on attempts 14 and 15. Only attempt 14 includes a full 65-step observation and action trace. The later r13 passed 21 of 22 regression cases and 14 of 16 development cases in simulation.",
+      "实机记录覆盖 15 次尝试和 13 个策略版本。r12 在第 14 和 15 次将盒盖打开到 180°。公开样本中只有第 14 次附有完整的 65 步观测与动作记录。后续 r13 仿真通过了 22 个回归案例中的 21 个和 16 个开发案例中的 14 个。"
+    ],
+    "links": {
+      "Code": "https://github.com/caoandong/bimanual_hl/tree/5ef2e551013834c5b08f0bb1a9411218558f9f1c",
+      "Iterations": "https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/evolution/EVOLUTION_NARRATIVE.md",
+      "Hardware log": "https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/data/sim2real_gap_ledger.jsonl",
+      "Trial 14": "https://github.com/caoandong/bimanual_hl/tree/5ef2e551013834c5b08f0bb1a9411218558f9f1c/data/provenance_samples/trial_14",
+      "Hardware policy": "https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/releases/release_r12/policy.py",
+      "Simulation policy": "https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/hl/policy/policy.py",
+      "Verification": "https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/hl/scripts/verify_provenance.py",
+      "License": "https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/LICENSE",
+      "Attribution": "https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/THIRD_PARTY_NOTICES.md"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/THIRD_PARTY_NOTICES.md",
+      "why": [
+        "The project credits Jiayi Weng’s challenge and documents how physical failures changed the program. Trial logs from a development sequence do not estimate a fixed policy’s success rate.",
+        "项目注明受翁家翌的挑战启发，并记录了每次真机失败如何改变程序。开发期间多次更换策略，这些试验不能用来估计单一策略的成功率。"
+      ]
+    }
+  },
+  {
+    "id": "novak-jepa",
+    "category": "control",
+    "name": [
+      "SO-101 spells JEPA",
+      "SO-101 摆出 JEPA"
+    ],
+    "author": "Aiden Novak",
+    "year": 2027,
+    "size": "35,784 B",
+    "summary": [
+      "An SO-ARM101 arranges four foam letters using an overhead camera. One of two recorded physical runs passed. In the other, the arm lost sight of E before move 16.",
+      "SO-ARM101 借助俯视相机摆放四个泡棉字母。两次有记录的真机试验中一次通过，另一次在第 16 步前找不到 E。"
+    ],
+    "detail": [
+      "The program reads overhead RGB, joint angles and calibration. The successful physical run used 16 moves, with at most 8.2 mm of position error and 7° of yaw error. The same policy passed 17 of 20 randomized simulations. Simulation checks vision and ground truth, while hardware checks vision and allows more drift. The byte count covers policy.py alone.",
+      "程序读取俯视 RGB、关节角和标定参数。成功的真机试验用了 16 步，最大位置误差为 8.2 毫米，最大偏航误差为 7°。同一策略在 20 个随机仿真场景中通过 17 个。仿真同时检查视觉与物理真值，真机按视觉判定，允许更大漂移。字节数仅计 policy.py。"
+    ],
+    "links": {
+      "Code": "https://github.com/AidenNovak/open-heuristic-lab/tree/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement",
+      "Policy": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement/policy.py",
+      "Freeze": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement/freeze_newmat_v5.sha256",
+      "Hardware log": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement/real_newmat_eval10_v5.jsonl",
+      "Simulation log": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement/holdout_newmat_dr_v5.jsonl",
+      "Simulation checks": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement/sim_env.py#L266-L278",
+      "Hardware checks": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement/real_env.py#L473-L508",
+      "Original videos": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/README.md#L51-L54",
+      "License": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/LICENSE",
+      "Model license": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement/model/LICENSE"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement/README.md",
+      "why": [
+        "The author describes heuristic learning with a shared camera-based policy in simulation and on hardware. The v5 release contains two hardware records. The three-camera video includes additional views for inspection.",
+        "作者明确采用启发式学习，在仿真与真机上使用同一视觉策略。v5 公开记录仅含两次真机试验。三相机视频另含供观察的视角。"
+      ]
+    }
   },
   {
     "id": "narcissus",
@@ -3242,8 +3420,8 @@
       "Protocol": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/docs/CHALLENGE_COMPLIANCE.md"
     },
     "detail": [
-      "The authors report 36/36 visual surveys and 27/36 full cycles in simulation. The first hardware run lifted the part but missed the final goal. They record three edits after hardware feedback and 4/5 on the onboard build. The tracker gives a total without a frozen commit or individual trial logs. This task tests assembly.",
-      "作者报告仿真定位通过 36/36 局，装配全流程通过 27/36 局。首次真机尝试抬起了工件，未完成全流程。作者记录了三次基于真机反馈的修改，机载版本通过 4/5 局。该版本只公布了汇总，缺少冻结提交和逐局原始记录。任务是装配。"
+      "The authors report 36/36 visual surveys and 27/36 full cycles in simulation. The first hardware run lifted the part but missed the final goal. They record three edits after hardware feedback and 4/5 on the onboard build. The tracker gives a total without a frozen commit or individual trial logs. This task tests assembly. Public access to the recorded commit 422bbf2 returned 404 on 1 January 2027.",
+      "作者报告仿真定位通过 36/36 局，装配全流程通过 27/36 局。首次真机尝试抬起了工件，未完成全流程。作者记录了三次基于真机反馈的修改，机载版本通过 4/5 局。该版本只公布了汇总，缺少冻结提交和逐局原始记录。任务是装配。 2027 年 1 月 1 日访问此前核对的公开版本 422bbf2 时，仓库返回 404。"
     ],
     "scope": {
       "kind": "named",
@@ -4288,8 +4466,8 @@
       "第一下抓空，机械臂会再看一眼。抓起物体后篮子挪了位置，机械臂就会改投放点。"
     ],
     "detail": [
-      "The controller reads the instruction, gripper pose and finger positions. It requests front and wrist images as needed. The author reports 1,996/2,000 on 40 familiar LIBERO tasks and 9,253/10,030 on LIBERO-Plus. Moving the basket after pickup yielded 260/260 with live images and 0/260 with frozen images. These runs preceded shortening. The author spot-checked the 67,430-byte release, which includes templates and tables.",
-      "程序读取指令、夹爪位姿和开合量，按需请求正面与腕部图像。作者在 40 个已知 LIBERO 任务中报告 1,996/2,000，LIBERO-Plus 为 9,253/10,030。抓起物体后移动篮子，实时图像下通过 260/260，冻结图像时为 0/260。这些成绩来自缩短前的版本。公开版含模板与查找表，共 67,430 字节，作者仅抽查了部分样例。"
+      "The controller reads the instruction, gripper pose and finger positions. It requests front and wrist images as needed. The author reports 1,996/2,000 on 40 familiar LIBERO tasks and 9,253/10,030 on LIBERO-Plus. Moving the basket after pickup yielded 260/260 with live images and 0/260 with frozen images. These runs preceded shortening. The author spot-checked the 67,430-byte release, which includes templates and tables. In the gallery, move the cheese, the basket or both. Chrome and native MuJoCo agreed on all 160 outcomes on this task. Live vision passed all 80 starts. Freezing the first image passed the 20 undisturbed starts and none of the 60 with pushes.",
+      "程序读取指令、夹爪位姿和开合量，按需请求正面与腕部图像。作者在 40 个已知 LIBERO 任务中报告 1,996/2,000，LIBERO-Plus 为 9,253/10,030。抓起物体后移动篮子，实时图像下通过 260/260，冻结图像时为 0/260。这些成绩来自缩短前的版本。公开版含模板与查找表，共 67,430 字节，作者仅抽查了部分样例。 网页可以在抓取中移动奶酪、篮子或两者。这一题原生与浏览器的 160 局判定一致。实时视觉 80/80，冻结首帧后无扰动 20/20、有扰动 0/60。"
     ],
     "links": {
       "Code": "https://github.com/User7680251/libero-67kb/tree/ec253023ef1bfce97c0805a57d85d2a00c925bb6/policy",
@@ -4301,7 +4479,8 @@
       "Use terms": "https://github.com/User7680251/libero-67kb/blob/ec253023ef1bfce97c0805a57d85d2a00c925bb6/NOTICE.md",
       "X": "https://x.com/XuJunxiaoxn/status/2138712317923918270",
       "Task structure": "https://x.com/XuJunxiaoxn/status/2138712837052903746",
-      "Overview": "https://github.com/User7680251/libero-67kb/tree/ec253023ef1bfce97c0805a57d85d2a00c925bb6"
+      "Overview": "https://github.com/User7680251/libero-67kb/tree/ec253023ef1bfce97c0805a57d85d2a00c925bb6",
+      "Browser tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/libero67"
     },
     "scope": {
       "kind": "named",
@@ -4502,8 +4681,8 @@
       "双臂按需从三台相机取图。把指尖涂成白色，看看哪份程序会抓错位置。"
     ],
     "detail": [
-      "Small passed all 2,500 original starts in the author’s test. Robust passed 2,499 and completed two wider sets of 2,500 each. After a question from Brian Muen, geraldpeng6 changed the arm color. With white fingers, Robust seated the earbud in 8 of 100 trials. A mask in the new version excludes both lower corners of the wrist image.",
-      "作者在 2,500 个原始开局上测得 Small 全部通过，Robust 通过 2,499 个，另有两组各 2,500 个扩大范围的开局均通过。Brian Muen 问起改变涂装的影响。白色指尖下，Robust 的耳机入盒只通过 8/100 局。新版在腕部图像中排除了下方两个角。"
+      "Small passed all 2,500 original starts in the author’s test. Robust passed 2,499 and completed two wider sets of 2,500 each. After a question from Brian Muen, geraldpeng6 changed the arm color. With white fingers, Robust seated the earbud in 8 of 100 trials. A mask in the new version excludes both lower corners of the wrist image. With randomized desktops, the author reports 219/1,000 for Masked and 1,000/1,000 for Adapt. We reproduced 220 and 1,000 in native simulation. When the room, arms and lighting also varied, Adapt lost the yellow A twice in 1,000 starts.",
+      "作者在 2,500 个原始开局上测得 Small 全部通过，Robust 通过 2,499 个，另有两组各 2,500 个扩大范围的开局均通过。Brian Muen 问起改变涂装的影响。白色指尖下，Robust 的耳机入盒只通过 8/100 局。新版在腕部图像中排除了下方两个角。 随机改变桌面颜色时，作者记录遮角版 219/1,000、换色版 1,000/1,000。原生仿真复核分别为 220 和 1,000。房间、双臂和光照也变化后，换色版在 1,000 局里两次找不到黄色 A。"
     ],
     "note": [
       "The three programs expand to 3,711, 6,571 and 6,606 bytes. Select Earbud and start #2 A, then switch between Robust and Masked. The separate 2,545-byte push policy reads simulator poses.",
@@ -4527,7 +4706,11 @@
       "Reply": "https://x.com/geraldpppppp/status/2138558782099898435",
       "White fingers": "https://x.com/geraldpppppp/status/2138558979639022049",
       "Author reply": "https://x.com/geraldpppppp/status/2138526593622622506",
-      "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306"
+      "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306",
+      "Adapt": "https://github.com/geraldpeng6/robot-homework/blob/e713c1adc845c9e34559db93e5a2fa65f9a0c313/five/robust.py",
+      "Room colors": "https://github.com/geraldpeng6/robot-homework/tree/e713c1adc845c9e34559db93e5a2fa65f9a0c313/results/looks",
+      "Color update": "https://x.com/geraldpppppp/status/2138735509631558139",
+      "Wrist masks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/gerald/LOOKS.md"
     },
     "size": "1,827 / 2,862 / 2,880 B",
     "scope": {
@@ -6155,7 +6338,8 @@
       "Paper": "https://arxiv.org/abs/2604.19761",
       "Method": "https://github.com/Trinkle23897/beating-neural-nets/issues/24",
       "Results": "https://github.com/SakanaAI/sheaf-admm/pull/1",
-      "Code": "https://github.com/SakanaAI/sheaf-admm/pull/1/commits/8256ff2e6cb79d97d7877befc6e729433817a887"
+      "Code": "https://github.com/SakanaAI/sheaf-admm/pull/1/commits/8256ff2e6cb79d97d7877befc6e729433817a887",
+      "Weng’s response": "https://github.com/Trinkle23897/beating-neural-nets/issues/24#issuecomment-8268255632"
     },
     "scope": {
       "kind": "loop",
@@ -6771,7 +6955,7 @@
       "编程智能体在真机左臂上改进拾放程序，右臂不用修改，首次尝试就完成了任务。"
     ],
     "links": {
-      "X": "https://x.com/XinLi1997/status/2138493775223894039"
+      "X": "https://x.com/XinLi1997/status/2138528279535493449"
     },
     "detail": [
       "Li reports that three revisions cut planning latency from 18 to 3 seconds. That measures the wait for a plan. The clip runs at 2.5× speed. A two-arm handoff still failed. The post gives no repeated-trial success rate and describes the code release as future work.",
@@ -6779,7 +6963,7 @@
     ],
     "scope": {
       "kind": "loop",
-      "source": "https://x.com/XinLi1997/status/2138493775223894039",
+      "source": "https://x.com/XinLi1997/status/2138528279535493449",
       "why": [
         "The author describes an independent loop of code revisions and physical trials. The post cites Weng’s work after the experiment.",
         "作者独立进行了代码修改和真机测试，发帖时引用了翁家翌的工作。"
@@ -7466,11 +7650,13 @@
     ],
     "links": {
       "Paper": "https://arxiv.org/abs/2611.33144",
-      "Project": "https://vme0522.github.io/PyRUA-Dex/"
+      "Project": "https://vme0522.github.io/PyRUA-Dex/",
+      "Release status": "https://github.com/DAGroup-PKU/PyRUA-Lean/blob/43990102844d5f009daa7c934b8666398daf50f3/README.md#code",
+      "Real robot": "https://vme0522.github.io/PyRUA-Dex/#real"
     },
     "detail": [
-      "Agents test motion primitives in physics and combine them into longer sequences. The two hardware totals come from separate sets of attempts. The project page provides examples of the motions.",
-      "智能体在物理仿真中试验动作单元，并组合成长序列。两组真机数字对应不同的尝试集合。项目页展示了这些动作。"
+      "The agent tests motion primitives in simulation before composing longer skills. The two hands were tested on different sets of attempts. The project shows hardware videos. The dexterous-hand branch lists its controller as forthcoming.",
+      "智能体先在仿真中检验动作，再把它们组合成长序列。两款手的测试集合不同。项目页展示真机录像，灵巧手分支尚未公开控制器。"
     ],
     "scope": {
       "kind": "loop",
@@ -7478,6 +7664,75 @@
       "why": [
         "The paper describes testing and revising motion primitives before composing them. The project site does not provide a complete runnable policy for each task.",
         "论文描述了动作单元的试验、修改与组合过程。项目页未提供逐项完整可运行的控制程序。"
+      ]
+    }
+  },
+  {
+    "id": "pyrua-real",
+    "category": "control",
+    "name": [
+      "PyRUA-REAL",
+      "PyRUA-REAL 真机技能学习"
+    ],
+    "author": "Qiang Wang et al.",
+    "year": 2026,
+    "summary": [
+      "Coding agents revise robot skills after each round of physical trials. The eight tasks average 91.1% across development attempts, which include multiple versions of each program.",
+      "编程智能体根据真机试验结果修改技能程序。八项任务在开发阶段的平均成功率为 91.1%，统计包含迭代中的多个程序版本。"
+    ],
+    "detail": [
+      "Programs for tic-tac-toe, stacking five blocks and Tower of Hanoi executed and reset the robot without calling a language model. Ethernet insertion succeeded in 0 of 4 scripted attempts and 10 of 17 with online model assistance. The public release includes agent prompts, setup files and code excerpts keyed to the videos. The robot controllers remain unpublished.",
+      "井字棋、五块积木堆叠和汉诺塔的程序从执行到复位都无需调用语言模型。网线插接只用脚本时 4 次均失败，在线模型辅助下 17 次成功 10 次。作者公开了智能体提示词、配置与配合视频演示的代码片段，完整的真机控制程序尚未公开。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2611.06768",
+      "Project": "https://dagroup-pku.github.io/PyRUA-Lean/real/",
+      "Physical trials": "https://arxiv.org/html/2611.06768v1#S4.F5",
+      "Online assistance": "https://arxiv.org/html/2611.06768v1#S4.SS8",
+      "Public files": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/1355e91c0a3f696bf7743f999e38abf144324c33",
+      "Results": "https://github.com/DAGroup-PKU/PyRUA-Lean/blob/1355e91c0a3f696bf7743f999e38abf144324c33/website/results-data.js",
+      "Code excerpts": "https://github.com/DAGroup-PKU/PyRUA-Lean/blob/1355e91c0a3f696bf7743f999e38abf144324c33/website/assets/code-overlays.json"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/html/2611.06768v1#S4.SS8",
+      "why": [
+        "Agents use observations and failure reports from real hardware to revise executable perception, control and recovery code. Some skills still needed a model during deployment.",
+        "智能体利用真机观测和失败记录改写感知、控制与恢复程序。部分技能在执行中仍需要模型参与决策。"
+      ]
+    }
+  },
+  {
+    "id": "rsi-judge",
+    "category": "control",
+    "name": [
+      "RSIJudge",
+      "RSIJudge 机器人评测"
+    ],
+    "author": "Wenbo Huang et al.",
+    "year": 2026,
+    "summary": [
+      "Does a robot learn the instruction or the scoring rules? On 16 RoboDojo tasks, exposing the scoring code raised success from 27.8% to 51.6% under the original judge.",
+      "机器人学会了任务，还是学会了评分规则？在 RoboDojo 的 16 项任务上，向智能体展示判分代码后，原评测成功率从 27.8% 升至 51.6%。"
+    ],
+    "detail": [
+      "The authors compared libraries learned with success feedback alone and with access to the evaluator, stage results and scores. They tested each on the same 320 layouts. Rescoring the same rollouts against the written instructions gave 47.2% and 45.0%, respectively. On one button task, all 20 original successes for the second library failed the revised test.",
+      "两组智能体分别只看到成败，或同时看到判分程序、分阶段结果与分数。作者在相同的 320 个场景中测试两组学到的技能库。按书面指令对原轨迹重新判分，成功率分别为 47.2% 和 45.0%。在一项按键任务中，第二组原来通过的 20 局重判后均未通过。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2611.08318",
+      "Project": "https://dagroup-pku.github.io/PyRUA-Lean/RSIJudge/#rejudge",
+      "Code": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/d416dfbb98d6604cc806ab380ef32e63dc86dd3a",
+      "Reproduction": "https://github.com/DAGroup-PKU/PyRUA-Lean/blob/d416dfbb98d6604cc806ab380ef32e63dc86dd3a/docs/REPRODUCE.md",
+      "Scoring criteria": "https://github.com/DAGroup-PKU/PyRUA-Lean/blob/d416dfbb98d6604cc806ab380ef32e63dc86dd3a/faithful_criteria/README.md",
+      "Paired test": "https://github.com/DAGroup-PKU/PyRUA-Lean/blob/d416dfbb98d6604cc806ab380ef32e63dc86dd3a/faithful_criteria/dual_table.py"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/html/2611.08318v1#S4.SS2",
+      "why": [
+        "An agent writes and runs robot programs, then a learner uses the results to revise a reusable library. Repeating the study requires the simulator and model calls.",
+        "智能体编写并执行机器人程序，学习器再依据试验结果改写可复用的技能库。完整复现需要仿真器和模型调用。"
       ]
     }
   },
@@ -7762,8 +8017,8 @@
     "id": "lavira-hw",
     "category": "control",
     "name": [
-      "LaViRA · Hardware manipulation",
-      "LaViRA · 真机操作"
+      "Ultra-LaViRA · Hardware manipulation",
+      "Ultra-LaViRA · 真机操作"
     ],
     "author": "Hongyu Ding",
     "year": 2026,
@@ -7774,18 +8029,28 @@
     "links": {
       "X": "https://x.com/hongyu39608/status/2138594916179833179",
       "Video guide": "https://x.com/hongyu39608/status/2138594921749848476",
-      "Challenge reply": "https://x.com/hongyu39608/status/2138596571533185413"
+      "Challenge reply": "https://x.com/hongyu39608/status/2138596571533185413",
+      "Code": "https://github.com/Darkness-hy/ultra-lavira-code/tree/ebb6a6e76be060b5dbccfde507083554f8e8fa59",
+      "Author’s code post": "https://x.com/hongyu39608/status/2138594918998413427",
+      "Project": "https://hongyuding.site/awesome-lavira",
+      "Physical trials": "https://hongyuding.site/awesome-lavira#bench",
+      "Franka": "https://github.com/Darkness-hy/ultra-lavira-code/blob/a4bca9be2996bb7dd0d777d006fc0d2a0b9ecef4/ultra_lavira/core/ra.py",
+      "PiPER pouring": "https://github.com/Darkness-hy/ultra-lavira-code/blob/9edb48b25b66c9b1fc8c7d198fdfd3eb4bc88b3d/ultra_lavira_piper/tools/policy_pour.py",
+      "PiPER handover": "https://github.com/Darkness-hy/ultra-lavira-code/blob/9edb48b25b66c9b1fc8c7d198fdfd3eb4bc88b3d/ultra_lavira_piper/tools/handover.py",
+      "Marvin Pro": "https://github.com/Darkness-hy/ultra-lavira-code/blob/f85bc3e2b69ccb5b6a9617813c292f76fae86248/ultra_lavira_marvin/runtime/skills_manip.py",
+      "Recovery": "https://github.com/Darkness-hy/ultra-lavira-code/blob/f85bc3e2b69ccb5b6a9617813c292f76fae86248/ultra_lavira_marvin/runtime/recovery_policy.py",
+      "License": "https://github.com/Darkness-hy/ultra-lavira-code/blob/ebb6a6e76be060b5dbccfde507083554f8e8fa59/LICENSE"
     },
     "detail": [
-      "The post reports about 58 KB of Python and 100 autonomous demonstrations on six robots. A frozen vision-language model is part of the system. The demonstrations do not establish a trial success rate or a zero-network locomotion result.",
-      "原帖报告了约 58 KB 的 Python 程序和六台真机上的 100 次自主演示，系统仍使用冻结的视觉语言模型。演示次数不能推算成功率，也不能当作零神经网络的行走成绩。"
+      "The X thread shows 100 demonstrations on six robots and reports about 58 KB of Python on average. In a separate evaluation on two PiPER arms, the authors report 50 successes in 60 attempts. Standing a bottle upright and placing pens in a holder each went 10/10. The tube task went 6/10. A vision-language model still interprets the scene.",
+      "X 原帖展示六台机器人上的 100 次演示，各机型的 Python 代码平均约 58 KB。另一组双臂 PiPER 评测共六项，各试十次，总计成功 50/60。立瓶与把笔插进笔筒各 10/10，插试管 6/10。系统仍使用视觉语言模型理解场景。"
     ],
     "scope": {
       "kind": "named",
       "source": "https://x.com/hongyu39608/status/2138594916179833179",
       "why": [
-        "The author reports using real failures to revise the code. Evidence here is the public hardware demonstration.",
-        "作者说明根据真机失败修改程序，现有证据为公开的硬件演示。"
+        "The author describes repairing Python routines from hardware failure logs. The release includes separate task code for Franka, paired PiPER arms and Marvin Pro. The system still uses neural perception.",
+        "作者根据真机故障日志修订 Python 动作程序。公开代码包含 Franka、双臂 PiPER 和 Marvin Pro 的任务实现，感知部分仍使用神经网络。"
       ]
     }
   },
@@ -8438,11 +8703,13 @@
     "links": {
       "X": "https://x.com/pv_moss/status/2138571722760548390",
       "Follow-up": "https://x.com/pv_moss/status/2138572448052469891",
-      "English": "https://x.com/pv_moss/status/2138582593666740321"
+      "English": "https://x.com/pv_moss/status/2138582593666740321",
+      "Update": "https://x.com/pv_moss/status/2138835977426845929",
+      "MSPB paper": "https://www.isca-archive.org/interspeech_2025/wang25v_interspeech.pdf"
     },
     "detail": [
-      "The author reports 35/40 for a 5,925-byte core on the one-speaker MSPB intonation task, then 72.22% after changing both speaker and sentences. The post gives no runnable source for an independent check.",
-      "作者报告 5,925 字节的核心代码在单人 MSPB 语调题上答对 35/40，更换说话人和句子后为 72.22%。原帖未提供可供独立复算的完整程序。"
+      "The author reports 35/40 on one speaker and 72.22% on new speakers and sentences. The 5,925 bytes cover just the intonation classifier. A separate test asked for the words, intonation and emotion together on 399 recordings. The author reports 75.44% with 104 candidate sentences and 5.76% with open transcription. There is no runnable release to check these figures.",
+      "作者报告，判断一句话是陈述还是疑问，在单人 MSPB 测试上答对 35/40，更换说话人和句子后准确率为 72.22%。5,925 字节只计语调分类核心。另一项测试要求同时答对内容、语气和情绪，同一批 399 段录音给出 104 个候选句时为 75.44%，自由听写时为 5.76%。暂无可供独立复核的完整程序。"
     ],
     "scope": {
       "kind": "unknown",
@@ -9449,7 +9716,8 @@
       "X": "https://x.com/chenru_duan/status/2138813105027285353",
       "Earlier study": "https://www.nature.com/articles/s43588-022-00384-0",
       "Author’s reference": "https://x.com/chenru_duan/status/2138813514454380823",
-      "Weng’s question": "https://x.com/Trinkle23897/status/2138824366423257484"
+      "Weng’s question": "https://x.com/Trinkle23897/status/2138824366423257484",
+      "Duan’s response": "https://x.com/chenru_duan/status/2138826506575008000"
     },
     "scope": {
       "kind": "named",

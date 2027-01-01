@@ -15,6 +15,7 @@ const choices=[
   ['?control=hopper&round=1&seed=4#promptpo','256,000'],['?control=double&round=5&seed=6#promptpo','768'],
   ['?control=ant&round=5&seed=52&trig=arm64#promptpo','744.57'],['?control=cheetah&round=1&seed=1#promptpo','744.57'],
   ['#mmpga','149'],['?way=1#mmpga','149'],['#motion','240'],['?layout=2&pair=1&revision=constant#motion','240'],['?layout=g11&revision=forward#motion','240'],
+  ['?cue=retry#libero-67kb','160/160'],
   ['#s10piper','39,200'],['?lesson=ascent&version=initial#s10piper','39,200'],
   ['#o1','246,993'],['?course=gap22#o1','246,993'],['?o1Plan=reverse#o1','246,993'],
   ['#walk977','1,040'],['?walker=go1&shove=0.5&seconds=20#walk977','15.814'],
@@ -45,6 +46,7 @@ const choices=[
   ['?task=stack#jepa-copula','496,860'],['?task=stack&revision=single&layout=28#jepa-copula','19.370'],
   ['?task=disturb&push=2&layout=20000#jepa-copula','400'],['#jepa4plus1','4,391'],['?revision=v2#jepa4plus1','23,423'],
   ['?task=cube&revision=first#jepa4plus1','4,391'],['?revision=state#jepa4plus1','1,449'],['#giuliano','4,057'],['#jepa1827','7,500'],['?task=airpods_insertion&arm=white&layout=first-2&revision=masked#jepa1827','2,880'],
+  ['?layout=all-299&revision=adapt#jepa1827','998'],['?layout=table-2&revision=masked#jepa1827','219'],
   ['?task=rs-Lift&seed=300000&servo=0#golf-robot','1,982'],['?task=rs-Stack&seed=300025&servo=1#golf-robot','1,982'],['?task=rs-PickPlaceCan&seed=300048&servo=0#golf-robot','1,982'],['?task=rs-NutAssemblySquare&seed=300098&servo=1#golf-robot','1,982'],
   ['?task=mw-push&seed=300000#golf-robot','781,888'],['?task=mw-drawer-close&seed=300095#golf-robot','4,816'],['#golf-robot','2,477'],['?task=hand&seed=300016#golf-robot','2,477'],
   ['#hl15mw','4,997'],['?task=StickPull&layout=74&revision=loss#hl15mw','4,997'],
@@ -52,6 +54,7 @@ const choices=[
   ['?cup=2&cupMode=gentle#g1world','3.3.2'],['?carton=302&cartonMode=tactile#g1world','3.3.2'],
   ['?hcuSeed=930839168&hcuPolicy=02#offline-browser','288'],['#g1-dishes','22,008'],['?task=swap&revision=reset&layout=01-PAJE#jepa-jiufeng','384'],
   ['?task=swap&revision=fixed&layout=16-PJAE#jepa-jiufeng','384'],['#jepa-jiufeng','0.70'],['?task=tracking&revision=scheduled&layout=40100#jepa-jiufeng','0.70'],['#jepa2265','34'],['#jepa1593','34'],['#jepa-fivecpu','254,900'],['#jepa4868','460'],['#code2jepa','31,592'],['#jepa4948','0.01131'],
+  ['?env=lunar&policy=timing&start=72050&edit=20#classic','21,504'],
   ['?env=acro&policy=gauges&gauge=B1_2&start=3088134597945439696#classic','198,641'],
   ['?env=walker&policy=feedback#classic','297,074'],
   ['#cbwbt','15,000'],['?clip=unitree_g1&condition=hardware#cbwbt','54,000'],['?clip=t2&level=0#cbwbt','54,000'],
@@ -97,7 +100,9 @@ try{
       await page.goto(url.href,{waitUntil:'domcontentloaded'});
       const button=page.locator('button.check-toggle');
       // Some demos attach their evidence after fetching the example index.
-      await page.locator('button.check-toggle[aria-expanded]').waitFor({state:'attached'});
+      await page.locator('button.check-toggle[aria-expanded]').waitFor({state:'attached'}).catch(error=>{
+        throw new Error('Missing verification on '+url.href+' at width '+width,{cause:error});
+      });
       assert.equal(await button.textContent(),zh?'复现核对':'Verification');
       const tabs=page.locator('.lab-tabs a');
       assert.deepEqual(await tabs.evaluateAll(aa=>aa.map(a=>a.hash.slice(1))),tasks);
@@ -149,7 +154,8 @@ try{
     assert.equal(items.length,39);
     assert.deepEqual(items.find(r=>r.id==='functional-choice').sources,[
       'https://x.com/chenru_duan/status/2138813105027285353',
-      'https://x.com/Trinkle23897/status/2138824366423257484'
+      'https://x.com/Trinkle23897/status/2138824366423257484',
+      'https://x.com/chenru_duan/status/2138826506575008000'
     ]);
     const hardware=items.find(r=>r.id==='locomotion-challenge');
     assert.ok(hardware&&!hardware.run);

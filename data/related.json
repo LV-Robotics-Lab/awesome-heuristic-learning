@@ -1647,5 +1647,73 @@
       ]
     },
     "size": "853 B"
+  },
+  {
+    "id": "latent-space-programming",
+    "category": "control",
+    "name": [
+      "Latent Space Programming",
+      "潜空间编程"
+    ],
+    "author": "Shantanu Jaiswal, Anurag Bagchi, Martial Hebert and Deepak Pathak",
+    "year": 2026,
+    "summary": [
+      "An LLM writes code to steer a frozen neural policy during inference. It runs the code, checks the outcome and revises the edits to the model’s internal states.",
+      "大语言模型编写程序，在神经策略推理时修改其中间状态。程序执行后，模型检查结果、调整修改方式，底层策略的权重保持冻结。"
+    ],
+    "detail": [
+      "In paired simulations, GR00T N1.6 put a cup away and closed the drawer in 22/400 trials on its own and 57/400 with the program. It chose the target plate in 32/200 and 54/200 trials respectively. On one held-out LIBERO-90 task, π0.5 opened the top drawer in 1/44 trials unaided and 32/44 with steering.",
+      "在同开局的配对仿真中，GR00T N1.6 把杯子放进抽屉并关好的次数从 22/400 增至 57/400，放到目标盘子的次数从 32/200 增至 54/200。在 LIBERO-90 的一个留出任务中，π0.5 打开上层抽屉的次数从 1/44 增至 32/44。"
+    ],
+    "links": {
+      "Project": "https://latent-space-programming.github.io/",
+      "Robot tasks": "https://latent-space-programming.github.io/#policy",
+      "Program revisions": "https://latent-space-programming.github.io/#title-summary",
+      "X": "https://x.com/deepakpathak/status/2138320054005686614",
+      "Author’s explanation": "https://x.com/deepakpathak/status/2138320055805092166",
+      "Comparison with HL": "https://x.com/yifansu312/status/2138826311749730327"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://latent-space-programming.github.io/#policy",
+      "why": [
+        "The program edits activations during generation. The trained neural policy still produces the robot actions and the reported trials took place in simulation.",
+        "程序在生成过程中修改激活值。机器人动作仍由训练过的神经策略产生，上述试验均在仿真中进行。"
+      ]
+    }
+  },
+  {
+    "id": "physical-rsi",
+    "name": [
+      "PhysicalRSI",
+      "PhysicalRSI 具身技能迭代"
+    ],
+    "category": "control",
+    "author": "MMLab & PhysicalRSI contributors",
+    "year": 2026,
+    "summary": [
+      "An agent proposes changes to its robot skills and keeps variants that perform better. Some candidate changes to RoboDojo insertion routines made them less reliable.",
+      "智能体提出机器人技能改法，按实测表现筛选新版本。部分修改反而降低了 RoboDojo 插入任务的成功率。"
+    ],
+    "detail": [
+      "Each revision faced 50 paired starts. The baseline inserted the tube 22 times, the revision 13 times. For the key, the baseline succeeded 26 times and the revision failed on all 50 starts. A model chooses skills at the start of each episode. The library includes programs, π0.5 and a variant with sparse memory.",
+      "两项对照各用 50 个相同开局。插管程序修改后通过 13 局，基线为 22 局。插钥匙程序修改后没有通过，基线为 26 局。发布的系统在每局开始时调用模型选择技能，技能库包含代码程序、π0.5 和带稀疏记忆的版本。"
+    ],
+    "links": {
+      "Project": "https://mmlab.hk/research/PhysicalRSI",
+      "Method": "https://yanming03.github.io/PhysicalRSI/v2/",
+      "Framework": "https://github.com/PhysicalRSI/PhysicalRSI/tree/2574f72bebf9b357140ebe376db71e782575fe65",
+      "RoboDojo adapter": "https://github.com/XPolicyLab/XPolicyLab/tree/f5b3c9ced3961ead0308a982fe72f70bad6d33b8/policy/PhysicalRSI",
+      "Revision audit": "https://github.com/XPolicyLab/XPolicyLab/blob/f5b3c9ced3961ead0308a982fe72f70bad6d33b8/policy/PhysicalRSI/ASSET_AUDIT.md",
+      "Asset manifest": "https://github.com/PhysicalRSI/XPolicyLab/releases/download/physicalrsi-skill-assets-v4/assets.json"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/XPolicyLab/XPolicyLab/blob/f5b3c9ced3961ead0308a982fe72f70bad6d33b8/policy/PhysicalRSI/README.md",
+      "why": [
+        "The project studies revisions to executable skills. Its RoboDojo system also uses an online model, frozen memory and neural controllers, so overall scores do not isolate the code skills.",
+        "该项目研究可执行技能的迭代。RoboDojo 系统同时使用在线模型、冻结记忆和神经控制器，整体得分无法单独衡量代码技能。"
+      ]
+    }
   }
 ]

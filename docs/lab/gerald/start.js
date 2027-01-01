@@ -1,6 +1,7 @@
 import {painted,coatings,extraStarts,armPlans} from './paint.js';
 import {manifest} from './plans.js';
-import {slot} from './trials.js?v=arm1';
+import {slot,isLook} from './trials.js?v=look1';
+import {lookStarts} from './looks.js';
 import {physics,fixed,exact} from '../jepa2265/simulation.js';
 import {Scene as Base} from '../jepa2265/scene.js';
 
@@ -46,7 +47,7 @@ export class Scene extends Base {
 async function startRow(task,slot,signal){
   const files=JSON.parse(await fixed(new URL('files.json',import.meta.url),manifest,signal));
   const extra=Object.hasOwn(armPlans,slot.plan);
-  const {name,size,sha}=extra?extraStarts:files[task].starts;
+  const {name,size,sha}=isLook(slot.plan)?lookStarts:extra?extraStarts:files[task].starts;
   const response=await fetch(new URL(name,import.meta.url),{signal});
   if(!response.ok)throw Error('Starts HTTP '+response.status);
   const b=await exact(response.body.pipeThrough(new DecompressionStream('gzip')),size,sha);
@@ -63,7 +64,24 @@ export async function open(mj,options,signal,program){
   ]);
   const m=sim.model,meta=sim.meta;
   if(m.opt.timestep!==.002||m.nu!==14||m.ncam!==3)throw Error('Unexpected scene');
-  if(Object.hasOwn(coatings,options.arm)){
+  if(isLook(pick.plan)){
+    // Only visual materials and lamp gains differ. The packed poses and
+    // per-seed random draws below are identical across the four settings.
+    const {t,arm,q,m:gain}=row[4],mode=options.arm;
+    const desk=mode==='all'||mode==='table',room=mode==='all'||mode==='other';
+    if(desk&&!t||room&&(!arm||!q||!gain))throw Error('Missing appearance draw');
+    meta.look={t:desk?t:null,arm:room?arm:null,q:room?q:null,m:room?gain:1};
+    const ids=new Set(painted[task]);
+    let walls=0,tables=0;
+    for(const shape of meta.shapes){
+      let rgb;
+      if(ids.delete(shape.i))rgb=meta.look.arm;
+      else if(shape.name==='table'){rgb=meta.look.t;tables++}
+      else if(shape.name.startsWith('wall_')){rgb=meta.look.q;walls++}
+      if(rgb)shape.color.splice(0,4,...rgb.map(Math.fround),1);
+    }
+    if(ids.size||tables!==1||walls!==3)throw Error('Room geometry mismatch');
+  }else if(Object.hasOwn(coatings,options.arm)){
     // Change the same visible geoms as Brian's ARM_COLORS override. Both
     // cameras read these colours before they create their draw buffers.
     const ids=new Set(painted[task]);
@@ -89,7 +107,7 @@ export async function open(mj,options,signal,program){
   for(let i=0;i<m.ncam;i++)for(let j=0;j<2;j++)xyz[3*i+j]+=cameras[2*i+j];
   mj.mj_setConst(m,sim.data);
   meta.qpos.splice(16,props.length,...props);
-  meta.seed=seed;meta.trigger=trigger;meta.span=Object.hasOwn(armPlans,pick.plan)?'orig':pick.plan;meta.index=pick.index;
+  meta.seed=seed;meta.trigger=trigger;meta.span=isLook(pick.plan)?'wide':Object.hasOwn(armPlans,pick.plan)?'orig':pick.plan;meta.index=pick.index;
   meta.poses=Object.fromEntries(meta.objects.map(k=>[k,null]));
   if(task==='cube_turn')meta.poses.cube=extra;
   if(task==='airpods_insertion')meta.mate_side=extra;

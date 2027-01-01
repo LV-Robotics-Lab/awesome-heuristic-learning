@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=twin1';
+import {tables} from './tables.js?v=pair1';
 import {Runner} from './runner.js?v=traffic1';
 
 let runner, task, mj, renderState, renderModel;
@@ -61,7 +61,7 @@ function frame(extra={}){
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const sensor=id==='jepa999'&&options?.fixture==='probe';
-  const mod=await import('./'+(id==='sharpa-walk'?'sharpa/walk':id==='sharpa-lift'?'sharpa':id==='myo-reach'?'myo-hand':id==='dex5s-pair'?'baoding':id==='zero-nn-g1'?'g1recover':id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v='+(id==='myo-reach'?'armm2':id==='jepa-jiufeng'?'swap1':id==='jepa1827'?'arm1':id==='golf-robot'?'panda1':id==='pen'?'reach22':id==='myjepa'?'workcell1':id==='jepa-copula'?'push2':id==='jepa4plus1'?'pz3':'traffic1'));
+  const mod=await import('./'+(id==='sharpa-walk'?'sharpa/walk':id==='sharpa-lift'?'sharpa':id==='myo-reach'?'myo-hand':id==='dex5s-pair'?'baoding':id==='zero-nn-g1'?'g1recover':id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v='+(id==='myo-reach'?'armm2':id==='jepa-jiufeng'?'swap1':id==='jepa1827'?'look1':id==='golf-robot'?'panda1':id==='pen'?'reach22':id==='myjepa'?'workcell1':id==='jepa-copula'?'push2':id==='jepa4plus1'?'pz3':'traffic1'));
   mj=id==='myo-reach'||id==='elf3'||id==='r1'||(id==='jepa-copula'&&options?.task==='shuffle')||id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='sharpa-walk'||id==='sharpa-lift'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||id==='g1-996'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;

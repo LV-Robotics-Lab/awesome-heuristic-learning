@@ -1,8 +1,9 @@
 import {verified} from '../../upstream.js';
 import {loadBox,simulateBox} from './physics.js';
+import {comparison,streamAt} from './timing.js';
 import {trials} from './parameters.js';
 export {boxProgram,boxOptions} from './program.js';
-export {boxStudio} from './stage.js';
+export {boxStudio} from './stage.js?v=pair1';
 export {tickBox} from './policy.js?v=paths';
 
 export const isBox=k=>k==='lunar'||k==='walker';
@@ -14,8 +15,9 @@ async function bytes(file,digest,signal){
 }
 
 export async function boxEngine(signal){
-  const [kernel,streams,order]=await Promise.all([
-    bytes('world.wasm','52e0529ad2353f75d5d9e9bd0241b311d9f013a50c3d6145f147771562357259',signal).then(loadBox),
+  const [[kernel,second],starts,streams,order]=await Promise.all([
+    bytes('world.wasm','52e0529ad2353f75d5d9e9bd0241b311d9f013a50c3d6145f147771562357259',signal).then(b=>Promise.all([loadBox(b),loadBox(b)])),
+    bytes('starts.bin','c5811e7040a5a7c92eb12a5936c42d3ed8bd2d34a8007ba342a0c7128543ffae',signal),
     bytes('seeds.json','7653e3631fe04165a7ed44c19e4fe2f1c845591e25e604cfff2efe26244d64be',signal)
       .then(b=>JSON.parse(new TextDecoder().decode(b))),
     bytes('order.bin','bf730b2a896b5ce1398abc62cc2c1fbb5ffd69fc5cf30a7d2a4d21dce958b48d',signal)
@@ -33,7 +35,8 @@ export async function boxEngine(signal){
       }
       return simulateBox(kernel,key,streams[i],slots);
     },
-    dispose(){kernel.dispose()}
+    pair(seed,variant){return comparison([kernel,second],streamAt(starts,seed),variant,seed)},
+    dispose(){kernel.dispose();second.dispose()}
   };
 }
 export function meters(env,t){

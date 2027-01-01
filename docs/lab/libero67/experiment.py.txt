@@ -1,0 +1,330 @@
+"""Instrument the two upstream entry points. No policy source rewrites."""
+import ast
+from pathlib import Path
+from types import SimpleNamespace as NS
+from hashlib import sha256
+import json
+import sys
+import cv2
+import numpy as np
+import lenses
+from policy import agent
+from benchmark import controller
+
+ROOT=Path(__file__).parent
+front_camera='agentview_image'
+wrist_camera='robot0_eye_in_hand_image'
+cv2.setNumThreads(1)
+
+
+def normal(x):
+    if isinstance(x,np.ndarray):
+        return x.tolist()
+    if isinstance(x,np.generic):
+        return x.item()
+    raise TypeError(type(x))
+
+
+def packet(x):
+    return json.dumps(x,default=normal,allow_nan=False,separators=(',',':'))
+
+
+def contour(policy):
+    return dict(phase=policy.b,retries=policy.ab,attempt=policy.o,
+                item=getattr(policy,'a',None), basket=getattr(policy,'d',None),
+                confidence=[getattr(policy,k,None) for k in ('D','I')],
+                changes=[getattr(policy,k,0) for k in ('ap','ao')],
+                fallback=bool(getattr(policy,'R',False)))
+
+
+class Probe:
+    """Read executed Python frame entries and returns between real yields."""
+    def __init__(self,trace):
+        self.trace=trace
+        self.cycle=0
+        self.requests=[]
+        self.phases=[]
+        self.queue=[]
+        self.calls={}
+        self.demo=False
+
+    def emit(self,kind,owner=None,**detail):
+        calls=[dict(path=k,n=n) for k,n in self.calls.items()]
+        self.calls.clear()
+        return packet(dict(kind=kind,cycle=self.cycle,owner=owner or self.path(sys._getframe(1)),
+                           calls=calls,**detail))
+
+    def path(self,frame):
+        levels=[]
+        while frame:
+            name=frame.f_code.co_qualname.replace('.<locals>.','.')
+            if frame.f_code.co_filename.startswith('/l67/') and name not in (
+                    'Probe.pause','Probe.emit','Probe.run','Probe.drain','evaluate','mark','next_packet'):
+                if not name.startswith('<') and '<' not in name:
+                    levels.append(name)
+            frame=frame.f_back
+        return ' › '.join(reversed(levels)) or ('main' if self.demo else 'episode')
+
+    def watch(self,frame,event,value):
+        if event!='call':
+            return
+        co=frame.f_code
+        source=co.co_filename
+        if not source.startswith('/l67/') or '<' in co.co_name or co.co_name.startswith('__') and co.co_name!='__init__':
+            return
+        if source.endswith('/experiment.py') and not co.co_qualname.startswith('Env.'):
+            return
+        path=self.path(frame)
+        self.calls[path]=self.calls.get(path,0)+1
+        if source.endswith('/policy/agent.py') and co.co_qualname in ('bA.i','bA.P','j.ar','aF.f','aF.p','j.Z'):
+            return self.policy
+
+    def policy(self,frame,event,value):
+        n=frame.f_lineno
+        if event=='return' and n in (324,330) and value is not None:
+            fields=frame.f_locals
+            key=fields.get('g') if n==330 else fields.get('j')
+            if key in ('cream_cheese','basket'):
+                self.queue.append(self.emit('match' if n==330 else 'cross',self.path(frame),
+                    label=key,xy=value[0],score=value[1],extra=value[2] if n==324 else None))
+        elif event=='return' and n==37 and value is not None:
+            a=frame.f_locals
+            self.queue.append(self.emit('servo',self.path(frame),aim=[a['p'],a['h'],a['z']],
+                delta=a['g'],phase=a['S'].b,move=value))
+        elif event=='line' and n in (42,50,393,426,449):
+            a=frame.f_locals
+            S=a['S']
+            if n==42 and a.get('p') is not None:
+                self.queue.append(self.emit('retry',self.path(frame),phase=S.b,gap=S.k,number=a['j']))
+            elif n==50:
+                self.queue.append(self.emit('gate',self.path(frame),lift=bool(a['n']),gap=S.k,limit=a['p'].k))
+            elif n==393:
+                self.queue.append(self.emit('targets',self.path(frame),**contour(S)))
+            elif n==426 and a.get('d',0)>.019:
+                self.queue.append(self.emit('shiftItem',self.path(frame),xy=a['p'],change=a['d']))
+            elif n==449 and a.get('d',0)>.019:
+                self.queue.append(self.emit('shiftBasket',self.path(frame),xy=a['p'],change=a['d']))
+        return self.policy
+
+    def drain(self):
+        yield from self.queue
+        self.queue.clear()
+
+    def pause(self,n,a):
+        self.demo='robot' in a and 'poses' in a
+        demo=self.demo
+        t=a.get('step' if demo else 't',-1)
+        self.cycle=t+1
+        policy=a.get('robot' if demo else 'policy')
+        if n==66:
+            if self.trace and a['_'] in (0,9):
+                yield self.emit('home',warm=a['_']+1,view=True,cycleEnd=True,
+                                sensor=a['env'].sensor,pose=a['env'].measured)
+        elif n in (57,88):
+            if self.trace:
+                yield self.emit('initDemo' if demo else 'init',task=policy.K,preset=policy.A,
+                         budget=a.get('budget'),seed=a.get('rng'),salt=a.get('salt'))
+        elif n==101:
+            if self.trace:
+                yield self.emit('read',pose=a['x'],t=t,settle=a['n'] is not None)
+        elif n in (68,106):
+            mask=int(a['expected'] if demo else a['mask'])
+            self.requests.append(str(mask))
+            if self.trace:
+                if demo:
+                    lenses.record(a['image'],a['hand'])
+                yield self.emit('feed' if demo else 'ask',mask=mask,pose=a['pose' if demo else 'x'],
+                               rec=demo,phase=policy.b,frozen=bool(a.get('freeze')),t=t)
+        elif n in (69,110):
+            cmd=a['action' if demo else 'cmd']
+            if not self.phases or self.phases[-1][1]!=policy.b:
+                self.phases.append([t,policy.b])
+            if self.trace:
+                yield from self.drain()
+                yield self.emit('cmdDemo' if demo else 'cmd',move=cmd,t=t,
+                                cycleEnd=demo and cmd is not None,**contour(policy))
+        elif n==114 and self.trace:
+            yield self.emit('open',t=t,settled=t-a['n']+1,move=a['action'])
+        elif n==119 and self.trace:
+            events=a['scoring'].arm.events
+            event=events[-1] if events and 'end' not in events[-1] else None
+            yield self.emit('force',push=event,t=t)
+        elif n==123 and self.trace:
+            yield self.emit('need',need=a['need'],t=t)
+        elif n==126 and self.trace:
+            yield self.emit('check',ok=a['hit'],facts=a['env'].facts(),t=t,cycleEnd=a['scoring'] is None)
+        elif n==128 and self.trace:
+            s=a['scoring']
+            yield self.emit('after',t=t,ok=a['hit'],calm=s.calms[-1],lifted=s.lifted[0],
+                            grasped=s.grabbed[0],touch=s.history[-1][-2:],events=s.arm.events,cycleEnd=True)
+        elif n==83:
+            arr=np.array(a['actions'],dtype='<f8')
+            digest=sha256(arr.tobytes()).hexdigest()
+            yield self.emit('verified',result=dict(steps=len(arr),sha256=digest,
+                exact=digest==example['ACTIONS'],rounded=sha256(np.rint(arr*1000).astype('<i8').tobytes()).hexdigest(),
+                requests=''.join(self.requests),phases=self.phases),cycleEnd=True,last=True)
+        elif n==146:
+            report=a.get('report',{})
+            events=[[e['type'],e['start'],e.get('end'),e.get('samples'),e.get('end_touch')] for e in report.get('forces',[])]
+            result=dict(**a['row'],j=a['j'],phases=self.phases,requests=''.join(self.requests),events=events)
+            yield self.emit('report',result=result,t=t,report=report,cycleEnd=True,last=True)
+
+
+def mark(line,scope):
+    return probe.pause(line,scope)
+
+
+class Instrument(ast.NodeTransformer):
+    """Insert observation stops into the benchmark, not into the agent."""
+    def __init__(self,demo):
+        self.demo=demo
+        self.targets={57,68,69,83} if demo else {66,88,101,106,110,114,119,123,126,128,146}
+        self.found=set()
+
+    def visit(self,node):
+        if not isinstance(node,ast.stmt) or getattr(node,'lineno',0) not in self.targets:
+            return super().visit(node)
+        n=node.lineno
+        self.found.add(n)
+        stop=ast.parse('yield from mark(%d,locals())'%n).body[0]
+        ast.copy_location(stop,node)
+        return [stop,node] if n==146 else [node,stop]
+
+    def visit_Assign(self,node):
+        if not self.demo and node.lineno in (86,124):
+            if node.lineno==86:
+                node.value=ast.YieldFrom(node.value)
+            else:
+                node.value.value=ast.YieldFrom(node.value.value)
+        return node
+
+
+def entry(path,demo):
+    p=ROOT/path
+    tree=ast.parse(p.read_text(),filename=str(p))
+    if not demo:
+        # Device-only imports and suite creation are unnecessary in WebAssembly.
+        tree.body=[n for n in tree.body if not (
+            isinstance(n,ast.Import) and n.names[0].name=='torch' or
+            isinstance(n,ast.ImportFrom) and n.module.startswith('libero.') or
+            isinstance(n,ast.Expr) and ast.unparse(n).startswith('torch.'))]
+    walker=Instrument(demo)
+    tree=walker.visit(tree)
+    assert walker.found==walker.targets, walker.targets-walker.found
+    mod=dict(__name__='example' if demo else 'benchmark.simulation',__file__=str(p),
+             __package__=None if demo else 'benchmark',mark=mark)
+    exec(compile(ast.fix_missing_locations(tree),str(p),'exec'),mod)
+    return mod
+
+
+class Env:
+    def __init__(self,j):
+        self.j=j
+        self._observables={k:NS(_enabled=True) for k in (front_camera,wrist_camera)}
+        self.env=self
+        self.noise=0
+        self.warm=0
+
+    def seed(self,s):
+        self.rng=s
+
+    def reset(self):
+        self.warm=0
+
+    def set_init_state(self,values):
+        assert np.array_equal(values,cell.states[self.j])
+        self.env=self.sim=box=cell.Cell(self.j)
+        self.obj_of_interest=box.obj_of_interest
+        self.robots=box.robots
+        box._observables=self._observables
+        box.step=self.step
+
+    def check_success(self):
+        return self.env.check_success()
+
+    def facts(self):
+        box=self.env
+        d=box.data
+        return [d.xpos[box.item].tolist(),d.xpos[box.basket].tolist()]
+
+    def observe(self,last=True):
+        mask=sum(bit for bit,k in [(1,front_camera),(2,wrist_camera)] if self._observables[k]._enabled)
+        x=self.measured=self.env.robot()
+        self.sensor=self.env.data.time
+        obs=dict(robot0_eef_pos=x[:3],robot0_eef_quat=x[3:7],robot0_gripper_qpos=x[7:9])
+        if last:
+            lenses.sample(mask,self.sensor)
+            for bit,key in [(1,front_camera),(2,wrist_camera)]:
+                if mask&bit:
+                    frame=np.empty((256,256,3),np.uint8)
+                    lenses.read(bit,frame)
+                    obs[key]=frame[::-1].copy()
+        return obs
+
+    def step(self,action):
+        if self.warm<10:
+            self.warm+=1
+            for sub in range(25):
+                self.env.advance(action,sub)
+                if sub==23:
+                    obs=self.observe(self.warm==10 or (probe.trace and self.warm==1))
+            return obs,
+        return self.drive(action)
+
+    def drive(self,action):
+        d=self.env.data
+        for sub in range(25):
+            self.env.advance(action,sub)
+            if sub==0 and probe.trace:
+                yield probe.emit('torque',ctrl=d.ctrl,goal=self.env.osc.goal_pos,load=d.xfrc_applied[[self.env.item,self.env.basket]])
+            if sub==23:
+                obs=self.observe()
+                if probe.trace:
+                    yield probe.emit('sample',sensor=self.sensor,pose=self.measured,view=True,ctrl=d.ctrl)
+        if probe.trace:
+            yield probe.emit('physics',ctrl=d.ctrl,seconds=d.time)
+        return obs,
+
+
+if (ROOT/'states.zip').is_file():
+    import cell
+    from benchmark.cases import push_seed
+    example=None
+    simulation=entry('benchmark/simulation.py',False)
+    factory=controller.load()
+else:
+    example=entry('demo.py',True)
+
+
+def evaluate(j,mode,trace=True):
+    global probe
+    reader=probe=Probe(trace)
+    reader.demo=example is not None
+    if example:
+        iterator=example['main']()
+    else:
+        env=Env(j)
+        iterator=simulation['episode'](env,cell.states[j],cell.spec['language'],factory,
+            1,1,j,mode.split('-')[0],push_seed(1,1,j),mode.endswith('-frozen'),None)
+    try:
+        while True:
+            try:
+                if trace:
+                    sys.settrace(reader.watch)
+                try:
+                    out=next(iterator)
+                finally:
+                    if trace:
+                        sys.settrace(None)
+            except StopIteration:
+                return
+            yield out
+    finally:
+        iterator.close()
+
+
+def next_packet(it):
+    record=next(it)
+    if '"last":true' in record:
+        assert next(it,None) is None
+    return record

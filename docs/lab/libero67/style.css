@@ -1,0 +1,67 @@
+.rv-bench.libero-67kb{--stage:clamp(442px,34vw,508px);--l67-tint:#8dd7bc;--l67-soft:#a7b5ad}
+.libero-67kb .stage-head{gap:6px}
+.libero-67kb .stage-head .table-source,.libero-67kb .l67-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libero-67kb .stage-head select{font-size:12px;padding-inline:6px}
+.libero-67kb .l67-mode{max-width:136px}
+.libero-67kb .l67-j{width:62px}
+.l67-stage{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px;padding:10px 13px 9px;background:#111713;color:#edf1ec;min-width:0;container-type:inline-size}
+.l67-stage button{border:1px solid #465049;border-radius:6px;color:#e2e8e4;background:#242d27;padding:5px 8px;font:500 12px/1.35 system-ui,sans-serif;cursor:pointer}
+.l67-stage button[aria-pressed=true]{border-color:#79c4a6;background:#19392e;color:#b5f9df}
+.l67-stage button:disabled{cursor:default;opacity:.58}
+.l67-options{display:flex;gap:6px;align-items:center}
+.l67-options select{flex:1;font-size:12px;min-width:0}
+.l67-badge{flex:1;font-size:12px;color:var(--l67-tint)}
+.l67-body{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(112px,1fr);min-height:0;gap:9px}
+.l67-cam,.l67-wview{min-width:0;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;background:#090e0b;border-radius:8px;border:1px solid #37403a}
+.l67-stage canvas{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.l67-side{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:7px;min-width:0}
+.l67-status{display:grid;gap:3px;min-width:0;font:12px/1.25 system-ui,sans-serif}
+.l67-status>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l67-status strong{font-size:14px;letter-spacing:.01em;color:var(--l67-tint)}
+.l67-status small{font-size:11px;color:var(--l67-soft)}
+.l67-hud,.l67-wview>span{position:absolute;z-index:1;top:6px;left:6px;max-width:calc(100% - 12px);font:500 11px/1.48 system-ui,sans-serif;background:#102119de;color:#d6f4e8;padding:2px 6px;border-radius:4px;pointer-events:none}
+.l67-eye{position:absolute;z-index:1;bottom:6px;right:6px;opacity:.92}
+.l67-cam[data-orbit=true] canvas{cursor:grab;touch-action:none}
+.l67-strip{display:grid;gap:6px;min-width:0}
+.l67-tabs{display:flex;gap:3px}
+.l67-tabs button{padding:3px 2px;flex:1;min-width:0;font-size:11px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.l67-data{height:84px;box-sizing:border-box;font:12px/1.38 system-ui,sans-serif;color:#cfdbd2;overflow:auto}
+.l67-data dl{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;margin:0;row-gap:3px;column-gap:10px}
+.l67-data dd,.l67-data dt{margin:0}
+.l67-data dd{font:12px/1.35 var(--mono);font-variant-numeric:tabular-nums;white-space:pre-wrap;overflow-wrap:anywhere;color:#f1f6f1}
+.l67-data dt{color:var(--l67-soft)}
+.l67-data a,.libero-67kb .rv-wait a{color:#ffae85;text-decoration:underline}
+.l67-data p{margin:3px 0}
+.l67-data .l67-good,.l67-status .l67-good{color:var(--l67-tint)}
+.l67-data .l67-no,.l67-status .l67-no{color:#ffab82}
+.libero-67kb .rv-wait.l67-missing{display:block;word-break:break-word}
+.l67-missing label{display:inline-block;cursor:pointer;padding:5px 9px;color:var(--l67-tint);margin:8px 4px;border:1px solid #496150;border-radius:4px}
+.l67-missing input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.l67-missing a{display:block;overflow-wrap:anywhere;font-size:11px;margin:4px}
+@container(max-width:365px){
+ .l67-options select,.l67-stage button,.l67-status,.l67-data{font-size:11px}
+ .l67-body{grid-template-columns:minmax(0,1.7fr) minmax(98px,1fr);gap:6px}
+ .l67-status strong{font-size:12px}
+ .l67-tabs button{font-size:10px}
+ .l67-data dd{font-size:11px}
+ .l67-hud,.l67-wview>span{font-size:10px;top:2px;left:2px}
+}
+@media(max-width:540px){
+ .rv-bench.libero-67kb{--stage:clamp(385px,103vw,446px)}
+ .l67-stage{padding-inline:8px;gap:6px}
+ .libero-67kb .stage-head{padding-inline:8px;gap:4px}
+ .libero-67kb .stage-head select{font-size:11px;padding-inline:3px}
+ .libero-67kb .l67-mode{max-width:95px}
+ .libero-67kb .l67-j{max-width:54px}
+}
+.l67-input{position:absolute;z-index:1;bottom:6px;left:6px;opacity:.94}
+.l67-cam button,.l67-cam .l67-hud{background:#0d1914de;color:#f2f8f1}
+.l67-cam button{padding-block:3px}
+.l67-pair{margin-block-start:4px}
+.l67-data:has(.l67-pair) p{font-size:11px;display:inline;margin-inline-start:7px}
+.l67-stage :is(.l67-eye,.l67-input):disabled{opacity:.42}
+.libero-67kb .rv-statement small{display:flex;align-items:baseline;gap:10px;min-width:0}
+.libero-67kb .rv-statement small output{color:var(--l67-tint);font:11px/1.35 var(--mono);margin-inline-start:auto;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.libero-67kb .rv-row.on .rv-statement small output{color:#ffd4bd}
+.l67-data{scrollbar-width:thin;scrollbar-color:#607567 #1b231e}
+.l67-data dl{row-gap:1px}

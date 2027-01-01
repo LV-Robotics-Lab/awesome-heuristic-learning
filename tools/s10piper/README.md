@@ -20,7 +20,7 @@ The [release](https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/tree/28f
 | macOS arm64 | 2,201 | 0.0792 | 6.5273 |
 | Chrome, WebAssembly | 2,201 | 0.0995 | 6.5347 |
 
-All three use MuJoCo 3.16.0 and the same XML, policy and schedule. Physics diverges before the guard. On the two desktop builds, the first recorded difference above 10⁻¹¹ appears at tick 1,212. The first control difference above that threshold follows one tick later. Horizontal positions differ by a centimetre at tick 2,108. The same run in Chrome first departs from the Linux build at tick 1,214. These comparisons locate differences without assigning them to a particular contact or floating-point instruction. The gallery always shows the outcome its own physics produced.
+All 26 runs were checked across the three builds. The selected ascent was the only case where their protection decisions differed. All three use MuJoCo 3.16.0 and the same XML, policy and schedule. Physics diverges before the guard. On the two desktop builds, the first recorded difference above 10⁻¹¹ appears at tick 1,212. The first control difference above that threshold follows one tick later. Horizontal positions differ by a centimetre at tick 2,108. The same run in Chrome first departs from the Linux build at tick 1,214. These comparisons locate differences without assigning them to a particular contact or floating-point instruction. The gallery always shows the outcome its own physics produced.
 
 ## How the trace works
 

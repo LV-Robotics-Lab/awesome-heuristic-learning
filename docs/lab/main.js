@@ -13,7 +13,7 @@ import {settings as adroitOptions,controls as adroitControls} from './adroit/con
 import {settings as transportOptions,controls as transportControls} from './transport/controls.js';
 import {settings as oneOptions,controls as oneControls} from './nerone/controls.js';
 import {settings as neroOptions,controls as neroControls} from './nero/controls.js';
-import {settings as geraldOptions,controls as geraldControls} from './gerald/controls.js?v=arm1';
+import {settings as geraldOptions,controls as geraldControls} from './gerald/controls.js?v=look1';
 import {settings as giOptions,controls as giControls} from './giuliano/controls.js';
 import {settings as pzmOptions,controls as pzmControls} from './jepa4plus1/controls.js';
 import {settings as evOptions,controls as evControls} from './five4564/controls.js';
@@ -37,13 +37,13 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=s10t1';
+import {attachChecks} from './checks.js?v=pair1';
 import {g1Family} from './g1flip/controls.js?v=gw1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=handoff1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=twin1';
+import {tables,visibleTables,tableParams} from './tables.js?v=pair1';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {settings as greenOptions,controls as greenControls} from './green-j/controls.js';
@@ -413,7 +413,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='domino')url.searchParams.delete('domino');
     if(active==='loopback')for(const k of ['bench','controller','stress','seed'])url.searchParams.delete(k);
-    if(active==='classic')for(const p of ['env','policy','start','threshold','power','golfPy','gauge'])url.searchParams.delete(p);
+    if(active==='classic')for(const p of ['env','policy','start','threshold','power','golfPy','gauge','edit'])url.searchParams.delete(p);
     if(active==='go')url.searchParams.delete('goSeed');
     if(active==='go-check')for(const k of ['rival','game'])url.searchParams.delete(k);
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
@@ -458,7 +458,7 @@ function choose(id,scroll=false,restore=null){
   const switchClassic=(env,policy,start)=>{
     if(signal.aborted||id!=='classic')return;
     const url=new URL(location.href);
-    for(const key of ['line','frame','env','policy','start','threshold','power','golfPy','gauge'])url.searchParams.delete(key);
+    for(const key of ['line','frame','env','policy','start','threshold','power','golfPy','gauge','edit'])url.searchParams.delete(key);
     url.searchParams.set('env',env);
     if(policy)url.searchParams.set('policy',policy);
     if(start!=null)url.searchParams.set('start',start);
@@ -469,13 +469,13 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&!custom)panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(gauges||classicGolf||['domino','skydio','promptpo','baxter','walk977','go2','o1','s10piper','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
+  if(gauges||classicGolf||['domino','skydio','promptpo','baxter','walk977','go2','o1','s10piper','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','libero-67kb','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
     const walk=id==='go2'&&new URLSearchParams(location.search).get('walk');
     const zou4=walk==='gerald',hits=walk==='hits';
-    import('./'+(gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='g1-dishes'?'dishes':id)+'/index.js?v='+(classicGolf?'rgbg1':id==='hl879'?'anu2':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
+    import('./'+(gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='g1-dishes'?'dishes':id==='libero-67kb'?'libero67':id)+'/index.js?v='+(classicGolf?'rgbg1':id==='hl879'?'anu2':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -509,6 +509,11 @@ function choose(id,scroll=false,restore=null){
         choose(id,false,{expanded,focus:true});
       };
       await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,digitPicker,languagePicker,switchFluid,switchPush,switchClassic,
+        onFrame(){
+          if(signal.aborted)return;
+          panel.querySelector('.l67-title')?.replaceWith(tablePicker(id));
+          attachChecks(panel,{id,t:tr});
+        },
         pool:id==='skydio'?sceneMenu(id,new URLSearchParams(location.search),tr,svg):null,restore});
       if(!signal.aborted){
         if(id==='skydio'){
@@ -659,9 +664,9 @@ function choose(id,scroll=false,restore=null){
   // The evidence button can be opened before the control module loads.
   const specialWalker=id==='classic'&&search.get('env')==='walker'&&
     ['feedback','nofoot','gym'].includes(search.get('policy'));
-  const revision=specialWalker?'koriwalker':id==='classic'&&search.get('env')==='acro'?search.get('policy'):options?.revision;
+  const revision=specialWalker?'koriwalker':id==='classic'&&['lunar','acro'].includes(search.get('env'))?search.get('policy'):options?.revision;
   const traffic=id==='drive'?search.get('traffic'):null;
-  attachChecks(panel,{id:posePolicy?id:entry,t:tr,pool,grip,sensor,player:go?.player,revision,traffic,force:options?.force,task:id==='agendex'?options.graspScene:options?.task});
+  attachChecks(panel,{id:posePolicy?id:entry,t:tr,pool,grip,sensor,player:go?.player,revision,layout:options?.layout,traffic,force:options?.force,task:id==='agendex'?options.graspScene:options?.task});
   const bench=q('.bench'), view=q('.viewport'),code=q('.listing'),raw=q('.compact'),slider=q('.speed select'), buf=q('.measure');
   const notes={
     'zero-nn-g1':options?.mode==='push'?tr('Change the trial to change the starting state and push direction. The two velocity increments occur at 2.5 and 5 seconds.','切换局号会同时改变初态和受推方向。第 2.5 秒和第 5 秒各施加一次速度增量。'):options?.mode==='omni'?tr('Observe turning, sidesteps, stopping and reversing. The controller estimates height from its legs.','观察转弯、横移、停步和后退。控制器利用腿部姿态估算高度。'):options?.mode==='walk'?tr('Watch the left and right support weights. Orange dots mark actual contacts.','观察左右支撑权重。橙点标记实际接触。'):tr('Chest orientation chooses whether G1 must roll first. Jump to the handover to inspect both torque commands.','胸口朝向决定是否先翻身。点「起步交接」查看两组力矩如何衔接。'),
@@ -1031,7 +1036,7 @@ function choose(id,scroll=false,restore=null){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       if(id==='green-j'){options.input=await table.request(loading,signal);if(!alive)return}
       const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave?import('./sharpa/stage.js?v=walk011'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
-      worker=new Worker(new URL('./worker.js?v=twin1',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./worker.js?v=pair1',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -1070,7 +1075,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip,jointDrag:drag}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round,level:pool.level}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'rgbg1':id==='mnist'?'fold1':'traffic1'));
+      const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'pair1':id==='mnist'?'fold1':'traffic1'));
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='mnist'||id==='ink396'){

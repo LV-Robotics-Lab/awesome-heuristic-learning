@@ -190,7 +190,8 @@ window.postLinks = {
     "Reply": "https://x.com/geraldpppppp/status/2138558782099898435",
     "White fingers": "https://x.com/geraldpppppp/status/2138558979639022049",
     "Author reply": "https://x.com/geraldpppppp/status/2138526593622622506",
-    "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306"
+    "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306",
+    "Color update": "https://x.com/geraldpppppp/status/2138735509631558139"
   },
   "twintable": {
     "Code": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/policy.py",
@@ -316,7 +317,8 @@ window.postLinks = {
   "functional-choice": {
     "X": "https://x.com/chenru_duan/status/2138813105027285353",
     "Author’s reference": "https://x.com/chenru_duan/status/2138813514454380823",
-    "Weng’s question": "https://x.com/Trinkle23897/status/2138824366423257484"
+    "Weng’s question": "https://x.com/Trinkle23897/status/2138824366423257484",
+    "Duan’s response": "https://x.com/chenru_duan/status/2138826506575008000"
   },
   "life": {
     "Code": "https://github.com/Open-SSI/life.zip",

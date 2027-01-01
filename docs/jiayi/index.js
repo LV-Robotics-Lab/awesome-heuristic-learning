@@ -55,7 +55,7 @@ function studies(){
     [src('MountainCar','lbg',hl+'mountain_car.py'),t('Momentum took 117.98 steps on average. Planning took 107.64. Both match Python on every action over 50 starts.','顺势加速平均 117.98 步，查表规划 107.64 步。50 个起点上的所有动作与 Python 一致。'),run(t('Run','运行'),'classic','env=mountain')],
     [src('CartPole','lbg',hl+'cartpole.py'),t('Both versions lasted 500 steps on every start. The new guard never fired.','两个版本每次都坚持到 500 步。新增的回中条件从未触发。'),run(t('Run','运行'),'classic','env=cart')],
     [src('Acrobot','lbg',hl+'acrobot.py'),t('Both rules and a PPO tree match all 150 published returns and lengths in Chrome. The revised rule reaches the goal on seed 1033 but times out on 1021.','初版、改进版和 PPO 蒸馏树在 Chrome 中均复现原始 150 局得分和步数。改进版在 1033 成功，在 1021 超时。'),run(t('Try 1033','试 1033'),'classic','env=acro&start=1033')+' · '+run('1021','classic','env=acro&start=1021')],
-    [src('LunarLander','lbg',hl+'lunar_lander.py'),t('All 150 flights match the archive. On seed 1009 the initial rule leaves the flight area at −150.92 points. The tuned rule lands at 270.22.','150 局的步数和得分都与原记录一致。种子 1009 上，初版飞出范围，得 −150.92 分。调参版成功着陆，得 270.22 分。'),run(t('Tuned','调参版'),'classic','env=lunar&policy=tuned&start=1009')+' · '+run(t('Initial','初版'),'classic','env=lunar&policy=initial&start=1009')],
+    [src('LunarLander','lbg',hl+'lunar_lander.py'),t('All 150 flights match the archive. On seed 1009 the initial rule leaves the flight area at −150.92 points. The tuned rule lands at 270.22.','150 局的步数和得分都与原记录一致。种子 1009 上，初版飞出范围，得 −150.92 分。调参版成功着陆，得 270.22 分。'),run(t('Tuned','调参版'),'classic','env=lunar&policy=tuned&start=1009')+' · '+run(t('Initial','初版'),'classic','env=lunar&policy=initial&start=1009')+' · '+run(t('Compare two flights','同局对照'),'classic','env=lunar&policy=timing&start=72050&edit=20')],
     [src('BipedalWalker','lbg',hl+'bipedal_walker.py'),t('Five rules, 50 terrains each. All 250 returns and lengths match. On seed 1025 the second gait falls at step 805. The third stays upright for all 1,600 steps.','5 个版本各跑 50 个地形，250 局得分和步数都与原记录一致。种子 1025 上，步态 2 在第 805 步摔倒，步态 3 坚持到 1,600 步上限。'),run(t('Gait 3','步态 3'),'classic','env=walker&policy=improved&start=1025')+' · '+run(t('Gait 2','步态 2'),'classic','env=walker&policy=gait2&start=1025')]
   ];
   const part2=[
@@ -506,7 +506,7 @@ function discussion(){
             link(t('Hardware setup','真机设置'),urls['Hardware trials'])]:
           id==='elf3'?pair(...keys,original,t('Hardware footage','真机录像')):
           keys[1]==='Weng’s post'?pair(...keys,t('Reply','回复'),t('Weng’s post','翁家翌原帖')):
-          id==='functional-choice'?pair(...keys,t('Duan’s experiment','Duan 的实验'),t('Weng’s question','翁家翌的提问')):
+          id==='functional-choice'?[...pair(...keys,t('Duan’s experiment','Duan 的实验'),t('Weng’s question','翁家翌的提问')),link(t('Duan’s reply','Duan 的回复'),urls['Duan’s response'])]:
           id==='skydio'?pair(...keys,original,t('Weng’s pen spinner','翁家翌的转笔程序')):
           id==='jepa4993'?pair(...keys,t('Liu’s reply','Liu 的回复'),t('Weng’s criteria','翁家翌的评测条件')):
           id==='penscript'?pair(...keys,original,t('Weng’s reply','翁家翌回复')):

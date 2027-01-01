@@ -1,7 +1,8 @@
-import {start} from './run.js?v=arm1';
-import {settings} from './trials.js?v=arm1';
+import {start} from './run.js?v=look1';
+import {settings,slot,isLook} from './trials.js?v=look1';
 
-function outline({task,revision},t){
+function outline({task,revision,layout},t){
+  const adaptive=revision==='adapt',legacy=revision==='masked'&&isLook(slot(layout).plan);
   const shifts=task==='jepa_perturbation',letters=task==='jepa'||shifts;
   const title={
     jepa:t('Can the wrists identify four letters?','腕部相机能认出四个字母吗？'),
@@ -10,7 +11,9 @@ function outline({task,revision},t){
     airpods_insertion:t('Find the empty slot and close the lid','找到空槽，放入耳机并合盖'),
     jepa_perturbation:t('What happens when a letter moves?','字母被移走后会怎样？')
   }[task];
-  const policy=revision==='masked'?t(
+  const policy=adaptive?t(
+    'At L43 ea measures how far each RGB pixel is from the median in a fixed crop. It drops background pixels, tests color ratios, then uses two passes of na to remove specks. At L215 the wrist must still find the selected color after the corner mask.',
+    '第 43 行的 ea 比较每个像素与固定区域 RGB 中位数的差，去掉背景，按颜色比例分类，再用两次 na 清理杂点。拼字时，第 215 行要求在腕部图像遮角后仍能检出目标颜色。'):revision==='masked'?t(
     'The 2,880 B revision ignores the two lower corners of the wrist image when selecting pixels for the earbud, cube and letters. The fingers can enter these corners. Compare the same white arm and start with Robust.',
     '2,880 字节版在耳机、方块与拼字任务中忽略腕部图像的两个下角，防止把伸入画面的指尖当成目标。可以保持白色机械臂和开局不变，切回 Robust 对照。'):revision==='small'?t(
     'Small requests its first head image at time zero. Color masks choose a task. Wrist views refine the cube, earbud and letter grasps. The shorter program approaches the markers from the head image alone.',
@@ -35,7 +38,12 @@ function outline({task,revision},t){
     ['see','reply = scene.see(camera)',t(
       'Render 320 × 240 RGB from the live MuJoCo camera. Seeded light and sensor noise change each image. The inset shows exactly what the next Python call receives. No simulation time passes here.',
       '用当前 MuJoCo 相机渲染 320 × 240 的 RGB 图像。每帧光照和噪声由种子控制。小窗展示 Python 下一次收到的确切像素，此步不推进物理时间。')],
-    ...(task==='airpods_insertion'&&revision!=='small'?[['grasp',revision==='masked'?'c, u = e(w[O0 & (R > 120)], 7)':'c, u = e(w[R > 120], 7)',t(
+    ...(adaptive||legacy?[['mask',adaptive?'m, c, *rest = ea(G)':'J, E, P, A = j(r, g, b)',adaptive?t(
+      'These are the masks that ea returned in this policy call. J, E, P and A mean blue, green, red and yellow. The wrist target shows counts after the color test, background rejection, cleanup and crop. A zero leaves no points for estimating orientation. Open Masks for the current frame. Playback pauses when a wrist target vanishes.',
+      '在本次策略调用中，ea 返回的四色掩码对应蓝 J、绿 E、红 P、黄 A。腕部目标依次显示颜色阈值、去背景、清理、遮角后保留的像素数。若归零，程序就没有可估算朝向的点。点「掩码」查看当前图。腕部目标归零时自动暂停。'):t(
+      'j tests RGB ratios relative to the per-channel median of the whole image. Counts show the masks in the center crop. The first branch separately tests whether any normalized red value exceeds 3.',
+      'j 用全图各通道中位数归一化，再判断颜色。计数显示裁剪区域内的掩码。第一处分支还会检查归一化红色通道是否有值大于 3。')]]:[]),
+    ...(task==='airpods_insertion'&&revision!=='small'&&!adaptive?[['grasp',revision==='masked'?'c, u = e(w[O0 & (R > 120)], 7)':'c, u = e(w[R > 120], 7)',t(
       'On the left wrist frame, R is the red channel and w maps pixels to table coordinates. The line reports the number of selected pixels and the commanded grasp point c − 24u in millimeters. Open Wrist mask to inspect the pixels.',
       '在左腕图像里，R 是红色通道，w 把像素映射到桌面坐标。这里显示选中的像素数和夹取位置 c − 24u，单位为毫米。点「腕部掩码」查看原图与选区。')]]:[]),
     ['action','target = policy.send(reply)',t(
@@ -72,16 +80,20 @@ export async function load({mj,zh=false,id,options=settings(new URLSearchParams(
   const t=(en,cn)=>zh?cn:en;
   const run=await start(mj,options,signal,t),{sim,code,scene}=run;
   const {indices,lines,guide}=outline(options,t);
-  // Only the spectator view hides booth walls, to allow orbiting the scene.
-  const shapes=sim.visual.shapes.filter(o=>!o.name.startsWith('wall_'));
+  // Side walls obstruct the orbit view. RGB always includes all three walls.
+  const shapes=sim.visual.shapes.filter(o=>!o.name.startsWith('wall_')||
+    sim.meta.look&&o.name==='wall_back');
   return {
     mj:sim.renderer,model:sim.model,data:sim.data,visual:{shapes,meshes:sim.visual.meshes},
-    camera:{eye:[.12,-.83,.92],target:[0,-.04,.145],fit:1.10,fov:41},dt:.002,
+    camera:sim.meta.look?{eye:[.08,-.955,1.07],target:[0,-.04,.145],fit:1.18,fov:41}:
+      {eye:[.12,-.83,.92],target:[0,-.04,.145],fit:1.10,fov:41},dt:.002,
     source:code.source,raw:code.code,language:'Python',lines,guide,indices,
+    paceByEvent:options.revision==='adapt'||options.revision==='masked'&&isLook(slot(options.layout).plan),
     *tick(){
-      for(const {kind,value} of run.tick())yield {line:indices[kind],value};
+      for(const {kind,value,hold} of run.tick())yield {line:indices[kind],value,hold:kind==='step' ? .002 : hold};
       return scene.verdict!==null;
     },
+    checkpoint:run.checkpoint,sampleIndex:run.sampleIndex,
     reset:run.reset,detail:run.detail,readout:run.readout,dispose:run.dispose,
     result:()=>scene.verdict
   };

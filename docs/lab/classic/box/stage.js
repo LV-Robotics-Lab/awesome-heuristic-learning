@@ -256,9 +256,13 @@ function robot(g,env){
   g.restore();
 }
 
-function paint(g,env,w,h){
+function paint(g,env,w,h,paired=false){
   const [x,y]=env.pose,lunar=env.key==='lunar',floorY=floorAt(env,x);
-  const scale=lunar?min(h/max(5.1,(y-min(3.3,floorY)+1.56)/.773),w/(max(5.9,abs(x-10)+5.6))):min(h/5.13,w/7.2);
+  // Leave room above the hull for the side-by-side jet indicators even
+  // when the vehicle starts directly under them on a phone.
+  const climb=y-min(3.3,floorY);
+  const vertical=paired?max(1,.773*h-33)/max(3.3,climb+1):h/max(5.1,(climb+1.56)/.773);
+  const scale=lunar?min(vertical,w/max(5.9,abs(x-10)+5.6)):min(h/5.13,w/7.2);
   const cx=lunar?10+(x-10)*.53:x+.115*w/scale;
   const base=lunar?min(3.3,floorY,y-.08)-.227*h/scale:min(floorY,env.pose[1]-.25)-.253*h/scale;
   if(lunar)night(g,w,h,cx-10);else morning(g,w,h,x);
@@ -286,7 +290,15 @@ export function boxStudio(holder){
       canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);
     }
     g.setTransform(r,0,0,r,0,0);g.lineJoin='round';g.lineCap='round';
-    paint(g,env,w,h);
+    if(!env.pair){paint(g,env,w,h);return}
+    for(let i=0;i<2;i++){
+      const half=w/2;
+      g.save();g.translate(half*i,0);
+      g.beginPath();g.rect(0,0,half,h);g.clip();
+      paint(g,env.pair[i],half,h,true);
+      g.restore();
+    }
+    rect(g,Math.floor(w/2)-1,0,2,h,'#152322');
   }
   const watch=new ResizeObserver(render);
   watch.observe(holder);

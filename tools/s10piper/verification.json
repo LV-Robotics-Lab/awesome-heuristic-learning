@@ -555,6 +555,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 0.0004295931210971382
+      },
+      "linux_x86_emulated": {
+        "x": 4.357619870113104,
+        "y": 0.17078670960943984,
+        "yaw": 0.02394904225649137,
+        "loss": 0.6285910070368476,
+        "peak_tilt_cost": 0.15139615590681788,
+        "rest_cost": 0.025674797398172383,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          1.081002234827413,
+          1.0813300817496414,
+          1.0807619928010594,
+          1.081138271138968
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": 899,
+        "ctrl_1e-11": 910,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 0.00014034843408960995
+      },
+      "mac_vs_linux": {
+        "any_1e-11": 900,
+        "ctrl_1e-11": 901,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 0.0003153469891370442
       }
     },
     "ramp_up-initial": {
@@ -602,6 +635,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 0.0004295931210971382
+      },
+      "linux_x86_emulated": {
+        "x": 4.357619870113104,
+        "y": 0.17078670960943984,
+        "yaw": 0.02394904225649137,
+        "loss": 0.6285910070368476,
+        "peak_tilt_cost": 0.15139615590681788,
+        "rest_cost": 0.025674797398172383,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          1.081002234827413,
+          1.0813300817496414,
+          1.0807619928010594,
+          1.081138271138968
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": 899,
+        "ctrl_1e-11": 910,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 0.00014034843408960995
+      },
+      "mac_vs_linux": {
+        "any_1e-11": 900,
+        "ctrl_1e-11": 901,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 0.0003153469891370442
       }
     },
     "ramp_down-selected": {
@@ -649,6 +715,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 0.0023901730571673774
+      },
+      "linux_x86_emulated": {
+        "x": 3.8146247616271727,
+        "y": -0.02237432411931322,
+        "yaw": -0.02203991405012335,
+        "loss": 0.14255369718597286,
+        "peak_tilt_cost": 0.15706880319600158,
+        "rest_cost": 0.01224467541548573,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08087475475470907,
+          0.08128693189887508,
+          0.08076669816248587,
+          0.0811446164720429
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": 638,
+        "ctrl_1e-11": 639,
+        "x_1mm": 944,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 0.0034790339777828194
+      },
+      "mac_vs_linux": {
+        "any_1e-11": 631,
+        "ctrl_1e-11": 632,
+        "x_1mm": 1064,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 0.0011606782028086293
       }
     },
     "ramp_down-initial": {
@@ -696,6 +795,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 0.0023901730571673774
+      },
+      "linux_x86_emulated": {
+        "x": 3.8146247616271727,
+        "y": -0.02237432411931322,
+        "yaw": -0.02203991405012335,
+        "loss": 0.14255369718597286,
+        "peak_tilt_cost": 0.15706880319600158,
+        "rest_cost": 0.01224467541548573,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08087475475470907,
+          0.08128693189887508,
+          0.08076669816248587,
+          0.0811446164720429
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": 638,
+        "ctrl_1e-11": 639,
+        "x_1mm": 944,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 0.0034790339777828194
+      },
+      "mac_vs_linux": {
+        "any_1e-11": 631,
+        "ctrl_1e-11": 632,
+        "x_1mm": 1064,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 0.0011606782028086293
       }
     },
     "forward-selected": {
@@ -743,6 +875,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 8.881784197001252e-16
+      },
+      "linux_x86_emulated": {
+        "x": 1.048663806525717,
+        "y": 0.0016221983005342208,
+        "yaw": -0.0007551116066998182,
+        "loss": 0.0033919258858511932,
+        "peak_tilt_cost": 0.0006670883396138194,
+        "rest_cost": 0.006223821125521831,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08069180555960632,
+          0.0807124546668153,
+          0.08124260628954608,
+          0.0810562392500387
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 3.885780586188048e-16
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.0408340855860843e-15
       }
     },
     "forward-initial": {
@@ -790,6 +955,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 8.881784197001252e-16
+      },
+      "linux_x86_emulated": {
+        "x": 1.048663806525717,
+        "y": 0.0016221983005342208,
+        "yaw": -0.0007551116066998182,
+        "loss": 0.0033919258858511932,
+        "peak_tilt_cost": 0.0006670883396138194,
+        "rest_cost": 0.006223821125521831,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08069180555960632,
+          0.0807124546668153,
+          0.08124260628954608,
+          0.0810562392500387
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 3.885780586188048e-16
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.0408340855860843e-15
       }
     },
     "backward-selected": {
@@ -837,6 +1035,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 1.5543122344752192e-15
+      },
+      "linux_x86_emulated": {
+        "x": -1.044612587216488,
+        "y": 0.0030813203535129804,
+        "yaw": -0.0013190121159869248,
+        "loss": 0.007566309540428684,
+        "peak_tilt_cost": 0.0006670883396138194,
+        "rest_cost": 0.006702481612037851,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08069301094912391,
+          0.08070196251525412,
+          0.08128551897306804,
+          0.08108139511948573
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.3322676295501878e-15
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 5.850354922731782e-16
       }
     },
     "backward-initial": {
@@ -884,6 +1115,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 1.5543122344752192e-15
+      },
+      "linux_x86_emulated": {
+        "x": -1.044612587216488,
+        "y": 0.0030813203535129804,
+        "yaw": -0.0013190121159869248,
+        "loss": 0.007566309540428684,
+        "peak_tilt_cost": 0.0006670883396138194,
+        "rest_cost": 0.006702481612037851,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08069301094912391,
+          0.08070196251525412,
+          0.08128551897306804,
+          0.08108139511948573
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.3322676295501878e-15
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 5.850354922731782e-16
       }
     },
     "left-selected": {
@@ -931,6 +1195,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 4.385380947269368e-15
+      },
+      "linux_x86_emulated": {
+        "x": 0.03339935709301205,
+        "y": 0.502754203468602,
+        "yaw": -0.02412520435011201,
+        "loss": 0.07112660253755136,
+        "peak_tilt_cost": 0.0013288408223056658,
+        "rest_cost": 0.04510030754103011,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08066253078501508,
+          0.08074602818391853,
+          0.08192525484628335,
+          0.08175807033595196
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 3.7816971776294395e-15
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 6.869504964868156e-16
       }
     },
     "left-initial": {
@@ -978,6 +1275,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 1.573394192710964e-15
+      },
+      "linux_x86_emulated": {
+        "x": -0.01525623922874749,
+        "y": -0.024638498348141427,
+        "yaw": 0.0010104899451168,
+        "loss": 0.47819928282049795,
+        "peak_tilt_cost": 0.0006670883396138194,
+        "rest_cost": 0.04934455271592313,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.0810874074977835,
+          0.08094735370097347,
+          0.08151296167185774,
+          0.08124118942928192
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 7.632783294297951e-16
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.1553258350005535e-15
       }
     },
     "right-selected": {
@@ -1025,6 +1355,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 9.783840404509192e-16
+      },
+      "linux_x86_emulated": {
+        "x": -0.013442911443070676,
+        "y": -0.37185912811328853,
+        "yaw": 0.04299832543175098,
+        "loss": 0.09402883241718278,
+        "peak_tilt_cost": 0.001438848279859184,
+        "rest_cost": 0.05111087574386922,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08134668930481587,
+          0.08104015853822358,
+          0.08073330971642953,
+          0.08082829842824792
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 5.863365348801608e-16
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.1796119636642288e-15
       }
     },
     "right-initial": {
@@ -1072,6 +1435,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 8.448103328007051e-16
+      },
+      "linux_x86_emulated": {
+        "x": 0.08709147482531518,
+        "y": -0.027132330411615852,
+        "yaw": 0.11829352021145619,
+        "loss": 0.45007286867008356,
+        "peak_tilt_cost": 0.0006670883396138194,
+        "rest_cost": 0.033236591993502436,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08097109040986974,
+          0.08072580420479883,
+          0.08073533194995627,
+          0.08085698062819573
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 7.771561172376096e-16
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.1657341758564144e-15
       }
     },
     "cw-selected": {
@@ -1119,6 +1515,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 1.8540724511240114e-14
+      },
+      "linux_x86_emulated": {
+        "x": 0.19562683694011815,
+        "y": 0.07492446773052185,
+        "yaw": -1.2919725313954329,
+        "loss": 0.26784818305458913,
+        "peak_tilt_cost": 0.007750914743344328,
+        "rest_cost": 0.08373803263324157,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08244547947553213,
+          0.08256835848183788,
+          0.08199216893436548,
+          0.08200213813338329
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 2.8727020762175925e-14
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.0574874309554616e-14
       }
     },
     "cw-initial": {
@@ -1166,6 +1595,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 1.493596912816031e-15
+      },
+      "linux_x86_emulated": {
+        "x": 0.37102037204864724,
+        "y": 0.04236049422526283,
+        "yaw": -0.1912362776666104,
+        "loss": 1.3082288080555147,
+        "peak_tilt_cost": 0.0027706139862163637,
+        "rest_cost": 0.03265008341999496,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08236460905367024,
+          0.08243441020941661,
+          0.08105781372829611,
+          0.08120351754925172
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.2212453270876722e-15
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.6653345369377348e-15
       }
     },
     "ccw-selected": {
@@ -1213,6 +1675,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 3.899658373995862e-15
+      },
+      "linux_x86_emulated": {
+        "x": 0.08718626677674339,
+        "y": -0.127173120986877,
+        "yaw": 1.2556503071362832,
+        "loss": 0.24747446786011418,
+        "peak_tilt_cost": 0.006472891735059161,
+        "rest_cost": 0.03195118002295646,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08244970505912938,
+          0.08258749416649262,
+          0.08124661699907872,
+          0.08096058169387027
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 9.381384558082573e-15
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 6.536438057480609e-15
       }
     },
     "ccw-initial": {
@@ -1260,6 +1755,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 1.7763568394002505e-15
+      },
+      "linux_x86_emulated": {
+        "x": 0.20937508242238465,
+        "y": -0.03473750403827044,
+        "yaw": 0.31727942157249767,
+        "loss": 1.1467820963910504,
+        "peak_tilt_cost": 0.0022214676889152907,
+        "rest_cost": 0.02484948688600151,
+        "mean_tool_error": 0.0,
+        "wheel_z": [
+          0.08232501628754635,
+          0.08248942052945986,
+          0.08090196775456317,
+          0.08070892539227803
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 3.913536161803677e-15
+      },
+      "mac_vs_linux": {
+        "any_1e-11": 456,
+        "ctrl_1e-11": 456,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 5.440092820663267e-15
       }
     },
     "reach-selected": {
@@ -1307,6 +1835,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 8.534839501805891e-16
+      },
+      "linux_x86_emulated": {
+        "x": 0.001504568497596032,
+        "y": 0.0017551206309876011,
+        "yaw": -0.0013609296690183634,
+        "loss": 0.11881535077050508,
+        "peak_tilt_cost": 0.0006476562073055581,
+        "rest_cost": 0.009410285546702266,
+        "mean_tool_error": 0.011487357386539351,
+        "wheel_z": [
+          0.08070714403364722,
+          0.08071186316348486,
+          0.08121677372348797,
+          0.08100238559593027
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 5.2562121322097255e-16
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 1.1622647289044608e-15
       }
     },
     "reach-initial": {
@@ -1354,6 +1915,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 2.5286305167793177e-16
+      },
+      "linux_x86_emulated": {
+        "x": 0.0015099470850135773,
+        "y": 0.0017485267160426423,
+        "yaw": -0.0013588369989208195,
+        "loss": 0.2063144797810012,
+        "peak_tilt_cost": 0.0006424742467011635,
+        "rest_cost": 0.011892379642847417,
+        "mean_tool_error": 0.02022524169421971,
+        "wheel_z": [
+          0.08070648547159356,
+          0.08071114152378513,
+          0.0812173763993685,
+          0.08100367525624234
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 2.6085904270001237e-16
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 2.9652929417478546e-16
       }
     },
     "carry-selected": {
@@ -1401,6 +1995,39 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 8.604228440844963e-16
+      },
+      "linux_x86_emulated": {
+        "x": 1.048462506248252,
+        "y": 0.001715086506949199,
+        "yaw": -0.0009275163729976236,
+        "loss": 0.05779209970073358,
+        "peak_tilt_cost": 0.0006476562073055581,
+        "rest_cost": 0.02597750318466915,
+        "mean_tool_error": 0.005323592853457293,
+        "wheel_z": [
+          0.08070917662128328,
+          0.08072260610182823,
+          0.08119587547851202,
+          0.08099285185461605
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 4.440892098500626e-16
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 9.992007221626409e-16
       }
     },
     "carry-initial": {
@@ -1448,13 +2075,46 @@
         "x_10mm": null,
         "x_100mm": null,
         "max_abs_x_m": 8.881784197001252e-16
+      },
+      "linux_x86_emulated": {
+        "x": 1.04843897873196,
+        "y": 0.001724338922959543,
+        "yaw": -0.0009182018763758066,
+        "loss": 0.13275298333950472,
+        "peak_tilt_cost": 0.0006424742467011635,
+        "rest_cost": 0.012333202237449995,
+        "mean_tool_error": 0.012886525534133633,
+        "wheel_z": [
+          0.08071011315674176,
+          0.08072368022219857,
+          0.08119626209012301,
+          0.08099259259059337
+        ],
+        "hold": false,
+        "guard": null
+      },
+      "browser_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 6.661338147750939e-16
+      },
+      "mac_vs_linux": {
+        "any_1e-11": null,
+        "ctrl_1e-11": null,
+        "x_1mm": null,
+        "x_10mm": null,
+        "x_100mm": null,
+        "max_abs_x_m": 4.996003610813204e-16
       }
     }
   },
   "counts": {
     "browser": 26,
     "mac": 26,
-    "linux_x86_emulated": 6,
+    "linux_x86_emulated": 26,
     "ticks": 39200,
     "exact_values": 3449600
   }

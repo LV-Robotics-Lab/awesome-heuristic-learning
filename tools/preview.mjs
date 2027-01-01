@@ -2,12 +2,13 @@
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat, realpath } from 'node:fs/promises';
-import { extname, sep, resolve } from 'node:path';
+import { basename, extname, sep, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = await realpath(fileURLToPath(new URL('../docs/', import.meta.url)));
 const port = Number(process.argv[2] || 4176);
 const types = {'.obj':'model/obj','.xml':'application/xml','.gz':'application/gzip','.bin':'application/octet-stream','.wasm':'application/wasm','.json':'application/json','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
+  '.md':'text/markdown; charset=utf-8',
   '.i4':'application/octet-stream','.f32':'application/octet-stream',
   '.in':'text/plain; charset=utf-8','.h':'text/plain; charset=utf-8','.c':'text/plain; charset=utf-8',
   '.mjs':'text/javascript','.npz':'application/octet-stream','.whl':'application/octet-stream','.py':'text/plain; charset=utf-8','.zip':'application/zip',
@@ -19,7 +20,8 @@ createServer(async (req,res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
     const file = await realpath(resolve(root, '.' + (pathname.endsWith('/') ? pathname+'index.html' : pathname)));
-    if (!file.startsWith(root+sep)||!types[extname(file)]) return end(404);
+    const mime=basename(file)==='LICENSE'?types['.txt']:types[extname(file)];
+    if (!file.startsWith(root+sep)||!mime) return end(404);
     const {size}=await stat(file);
     let start=0, stop=size-1;
     const range=req.headers.range;
@@ -31,7 +33,7 @@ createServer(async (req,res) => {
       if (start>stop) {res.setHeader('Content-Range','bytes */'+size);return end(416)}
       res.setHeader('Content-Range','bytes '+start+'-'+stop+'/'+size);
     }
-    res.writeHead(range?206:200,{'Content-Type':types[extname(file)],'Content-Length':stop-start+1,
+    res.writeHead(range?206:200,{'Content-Type':mime,'Content-Length':stop-start+1,
       'Accept-Ranges':'bytes','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
     if(req.method==='HEAD')return res.end();
     createReadStream(file,{start,end:stop}).on('error',()=>res.destroy()).pipe(res);

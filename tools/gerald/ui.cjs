@@ -1,5 +1,5 @@
 // Check the public simulator without injecting any code or fixtures into the page.
-const {chromium}=require('playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright');
 const {createHash}=require('node:crypto');
 const {mkdirSync}=require('node:fs');
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -30,7 +30,7 @@ const url=process.argv[2]||'http://127.0.0.1:4176/';
     });
     console.log('ready',JSON.stringify(m));
     assert.equal(m.size,{small:'1,827 B',robust:'2,862 B',masked:'2,880 B'}[rev]);
-    assert.equal(m.choices,1700);
+    assert.equal(m.choices,2100);
     assert(m.overflow<=0);
     if(await p.locator('.bench').evaluate(b=>b.classList.contains('playing')))await p.click('.toggle');
     return m;

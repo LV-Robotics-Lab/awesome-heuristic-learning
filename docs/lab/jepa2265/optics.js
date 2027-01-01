@@ -18,7 +18,7 @@ void main(){
 const fragment=`#version 300 es
 precision highp float;
 uniform vec3 tint,ambient,head;
-uniform float diffuse;
+uniform float diffuse,worldDiffuse;
 uniform int freecam;
 in vec3 world;
 out vec4 color;
@@ -27,7 +27,7 @@ void main(){
   float key=max(0.,dot(n,head))*diffuse;
   vec3 spot=normalize(vec3(0.,-.25,1.25)-world);
   float fill=freecam>0?.55*max(0.,n.z):
-      (spot.z>.7071?.045*pow(spot.z,10.)*max(0.,dot(n,spot)):0.);
+      (spot.z>.7071?worldDiffuse*pow(spot.z,10.)*max(0.,dot(n,spot)):0.);
   color=vec4(tint*(ambient+vec3(key+fill)),1.);
 }`;
 
@@ -100,7 +100,7 @@ export function camera({meta:m,data:d,visual},free=false){
   gl.linkProgram(pg);
   if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg));
   gl.useProgram(pg);
-  const u=Object.fromEntries(['origin','scale','eye','object','camera','lens','tint','head','ambient','diffuse','freecam'].map(k=>[k,gl.getUniformLocation(pg,k)]));
+  const u=Object.fromEntries(['origin','scale','eye','object','camera','lens','tint','head','ambient','diffuse','worldDiffuse','freecam'].map(k=>[k,gl.getUniformLocation(pg,k)]));
   const {near,far}=m,samples=free?0:Math.min(4,gl.getParameter(gl.MAX_SAMPLES));
   gl.uniform1i(u.freecam,free?1:0);
   function target(msaa){
@@ -151,6 +151,11 @@ export function camera({meta:m,data:d,visual},free=false){
     const pos=d.geom_xpos,rotations=d.geom_xmat;
     const zoom=1/Math.tan(fov*Math.PI/360),fx=H/W*zoom,dx=Math.hypot(1,fx),dy=Math.hypot(1,zoom);
     gl.uniform4f(u.lens,fx,zoom,(far+near)/(far-near),2*near*far/(far-near));
+    // Gerald's looks plan scales both lights after initialization as float32.
+    const gain=m.look?.m??1;
+    const scale=x=>Math.fround(Math.fround(x)*Math.fround(gain));
+    if(gain!==1)light=light.map(scale);
+    gl.uniform1f(u.worldDiffuse,scale(.045));
     gl.uniform3f(u.ambient,light[0],light[1],light[2]);
     gl.uniform1f(u.diffuse,light[3]);
     gl.bindFramebuffer(gl.FRAMEBUFFER,multisample);

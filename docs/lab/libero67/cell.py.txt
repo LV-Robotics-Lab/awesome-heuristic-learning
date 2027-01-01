@@ -1,0 +1,149 @@
+"""Subset of the robosuite 1.4.1 environment API for a single LIBERO problem."""
+import json
+import sys
+import zipfile
+import struct
+from pathlib import Path
+from types import SimpleNamespace as NS
+import numpy as np
+
+import dynamics as mj
+
+
+def full_mass(model, dest, source):
+    np.copyto(dest, source)
+
+
+# Only these dependency symbols are used in this task. Each controller module
+# itself is imported byte for byte. The NumPy math runs without Numba.
+sys.modules['mujoco'] = NS(mj_fullM=full_mass)
+sys.modules['robosuite.macros'] = NS(SIMULATION_TIMESTEP=.002)
+sys.modules['robosuite.utils.numba'] = NS(jit_decorator=lambda f:f)
+sys.modules['robosuite.utils.mjcf_utils'] = NS(string_to_array=lambda s:np.fromstring(s, sep=' '))
+
+from robosuite.controllers.osc import OperationalSpaceController
+from libero.site_object import SiteObject
+
+spec=json.loads(Path('model.json').read_text())
+config=json.loads(Path('robosuite/controllers/config/osc_pose.json').read_text())
+OPEN = [0.0]*6 + [-1.0]
+
+
+def decode_states():
+    # Load the sole ndarray from the SHA-checked archive without invoking
+    # pickle. Compare the decoded table to the original in native.py.
+    with zipfile.ZipFile('states.zip') as z:
+        raw=z.read('archive/data.pkl')
+    assert raw[188:189] == b'X'
+    n, = struct.unpack_from('<I', raw, 189)
+    return np.frombuffer(raw[193:193+n].decode().encode('latin1'),'<f8').reshape(50,110)
+
+
+states=decode_states()
+
+
+class Data:
+    def __init__(self, m):
+        self._data=self
+        n,b,s,q=m.nv,spec['nb'],spec['ns'],spec['nq']
+        self.flat=np.zeros(q+2*n+16*b+12*s)
+        j=0
+        for name,shape in [('qpos',(q,)),('qvel',(n,)),('qfrc_bias',(n,)),('xpos',(b,3)),
+                           ('xquat',(b,4)),('xmat',(b,3,3)),('site_xpos',(s,3)),('site_xmat',(s,9))]:
+            end=j+int(np.prod(shape))
+            setattr(self,name,self.flat[j:end].reshape(shape))
+            j=end
+        self.inputs=np.zeros(9+6*b)
+        self.ctrl=self.inputs[:9]
+        self.xfrc_applied=self.inputs[9:].reshape(b,6)
+        self.workspace=np.zeros(n*6+n*n)
+        self.jp=self.workspace[:n*3].reshape(3,n)
+        self.jr=self.workspace[n*3:n*6].reshape(3,n)
+        self.qM=self.workspace[n*6:].reshape(n,n)
+        self.ipos=m.body_ipos
+        self.time=0.
+
+    @property
+    def contact(self):
+        return [NS(geom=g) for g in json.loads(mj.contacts())]
+
+    @property
+    def xipos(self):
+        return self.xpos+np.einsum('ijk,ik->ij', self.xmat,self.ipos)
+
+    def get_site_jacp(self,name):
+        return self.jp
+
+    def get_site_jacr(self,name):
+        return self.jr
+
+    def get_site_xvelp(self,name):
+        return self.jp @ self.qvel
+
+    def get_site_xvelr(self,name):
+        return self.jr @ self.qvel
+
+
+class Cell:
+    def __init__(self,j):
+        self.env=self
+        self.sim=self
+        self.obj_of_interest=spec['keys']
+        self.objects_dict={k:NS(root_body=v) for k,v in spec['names'].items()}
+        self.robots=[NS(gripper=NS(important_geoms=spec['fingers']))]
+        m=self.model=NS(nv=spec['nv'],opt=NS(timestep=.002),
+                        site_name2id=lambda name:spec['site'],
+                        body=lambda name:NS(id=spec['bodies'][name]),
+                        geom=lambda name:NS(id=spec['geoms'][name]))
+        m._model=m
+        for k in ['body_ipos','body_mass','body_jntadr','jnt_dofadr','geom_bodyid','actuator_ctrlrange']:
+            setattr(m,k,np.array(spec[k]))
+        self.region=SiteObject('basket_1_contain_region', 'basket_1',size=np.array(spec['half']))
+        self.item=m.body(spec['names']['cream_cheese_1']).id
+        self.basket=m.body(spec['names']['basket_1']).id
+        d=self.data=Data(m)
+        assert 30<=j<50 and not states[j,0]
+        state=states[j,1:]
+        # SingleArm.reset instantiates its controller before it writes the
+        # nominal finger joint coordinates. LIBERO installs the start afterward.
+        home=state.copy()
+        home[:7]=spec['home'][:7]
+        home[7:9]=0
+        home[spec['nq']:]=0
+        mj.reset(home)
+        self.lo,self.hi=m.actuator_ctrlrange.T
+        self.weight=(self.hi[7:]-self.lo[7:])/2
+        self.bias=(self.hi[7:]+self.lo[7:])/2
+        self.grip=np.zeros(1)
+        idx=list(range(7))
+        self.osc=OperationalSpaceController(self,spec['name'],
+                    dict(joints=idx,qpos=idx,qvel=idx),(self.lo[:7],self.hi[:7]),**config)
+        mj.reset(state)
+        mj.forward(d.flat)
+
+    def forward(self):
+        mj.controller(self.data.flat,self.data.workspace)
+
+    def _pre_action(self,action,policy_step=False):
+        if policy_step:
+            self.osc.set_goal(action[:6])
+        torque=self.osc.run_controller()
+        self.grip=np.clip(self.grip+np.array([-1.,1.])*.01*np.sign(action[6]),-1.,1.)
+        self.data.ctrl[7:]=self.bias+self.weight*self.grip
+        self.data.ctrl[:7]=np.clip(torque,self.lo[:7],self.hi[:7])
+
+    def advance(self,action,substep):
+        d=self.data
+        mj.forward(d.flat)
+        self._pre_action(action,substep==0)
+        d.time=mj.step(d.inputs,d.flat)
+
+    def robot(self):
+        d=self.data
+        q=d.xquat[spec['eef']]
+        return np.concatenate((d.site_xpos[spec['site']],q[1:],q[:1],d.qpos[7:9]))
+
+    def check_success(self):
+        d=self.data
+        k=spec['region']
+        return bool(self.region.in_box(d.site_xpos[k],d.site_xmat[k].reshape(3,3),d.xpos[self.item]))

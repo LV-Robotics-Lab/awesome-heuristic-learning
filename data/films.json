@@ -2945,7 +2945,7 @@
         "Right arm · first attempt at 2.5×",
         "右臂 · 首次尝试，2.5 倍速"
       ],
-      "source": "https://x.com/XinLi1997/status/2138493775223894039"
+      "source": "https://x.com/XinLi1997/status/2138528279535493449"
     }
   ],
   "walnuts": [
@@ -3508,6 +3508,45 @@
       "label": [
         "Hardware and simulation aligned by motion phase",
         "按动作阶段对齐的真机与仿真"
+      ]
+    }
+  ],
+  "lavira-hw": [
+    {
+      "kind": "x",
+      "source": "https://x.com/hongyu39608/status/2138594916179833179",
+      "label": [
+        "Six real robots and three controller repairs",
+        "六台真实机器人与三次控制程序修复"
+      ]
+    }
+  ],
+  "novak-jepa": [
+    {
+      "kind": "video",
+      "url": "https://lab.aidenovak.com/media/sim_vs_real_jepa.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/README.md#L52",
+      "label": [
+        "MuJoCo and hardware side by side",
+        "仿真与真机并排对照"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://lab.aidenovak.com/media/jepa_real_pass_full.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/README.md#L53",
+      "label": [
+        "Successful physical run · real_v5_01",
+        "真机成功案例 · real_v5_01"
+      ]
+    },
+    {
+      "kind": "video",
+      "url": "https://lab.aidenovak.com/media/jepa_tricam_row_highlight.mp4",
+      "source": "https://github.com/AidenNovak/open-heuristic-lab/blob/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/README.md#L51",
+      "label": [
+        "Three simultaneous views for inspection",
+        "三路相机同步观察"
       ]
     }
   ]

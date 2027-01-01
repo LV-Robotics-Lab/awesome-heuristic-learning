@@ -35,6 +35,7 @@ const programs={
   'one-miss':{label:['Panda · Throw','Panda · 投球'],dir:'throw',physics:'mj42',custom:true,finish:true},
   'make-it-miss':{label:['Misakago · Five','Misakago · 五项'],dir:'missfive',physics:'mj42',runtime:'python',custom:true,finish:true},
   so101:{label:['SO-101 · Two tasks','SO-101 · 两项任务'],dir:'so101',custom:true},
+  'libero-67kb':{label:['LIBERO · Moving targets','LIBERO · 移动目标'],dir:'libero67',custom:true},
   novak101:{label:['SO-101 · Printed part','SO-101 · 打印件'],dir:'novak101',custom:true},
   ruhl:{label:['RUHL · Conveyor','RUHL · 传送带'],dir:'ruhl',custom:true},
   hl879:{label:['HL879 · Point cloud','HL879 · 点云'],dir:'hl879',runtime:'python',custom:true,finish:true},

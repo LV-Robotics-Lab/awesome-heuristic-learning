@@ -96,3 +96,60 @@
   .kw-motors{width:113px;padding:5px}
   .kw-motors>div:first-child{letter-spacing:-.2px}
 }
+
+/* Independent landers share controls and time. Each has a separate camera. */
+.classic.lt-open{grid-template-rows:46px 38px minmax(0,1fr) 45px}
+.lt-open .cl-legend,.lt-open .cl-event{display:none}
+.lt-settings:not([hidden]),.lt-jump:not([hidden]){
+  display:flex;align-items:center;gap:8px;padding:0 14px;background:#171a19;min-width:0}
+.lt-settings{padding-bottom:6px!important;color:#edf1ee;font-size:13px}
+.lt-settings span{flex-shrink:0;color:#c1cac7;white-space:nowrap}
+.lt-settings select,.lt-settings button,.lt-jump button{
+  display:block;background:#252b29;color:#f1f3ed;border:1px solid #424d48;border-radius:6px;
+  font:500 13px/1.25 Geist,system-ui,sans-serif;height:30px;cursor:pointer;padding:4px 10px;
+  min-width:0;white-space:nowrap}
+.lt-settings select{color:#a3e7d1;max-width:58%;text-overflow:ellipsis}
+.lt-settings .lt-swap[hidden]{display:none}
+.lt-settings button,.lt-jump button:last-child{margin-left:auto}
+.lt-settings button:hover,.lt-settings select:hover,.lt-jump button:enabled:hover{border-color:#ff9464}
+.lt-jump button:disabled{opacity:.57;cursor:default}
+.lt-jump button:first-child:enabled{border-color:#a05b3d;color:#ffc5a8;background:#4a2e23}
+.lt-hud:not([hidden]){position:absolute;inset:0;display:grid;pointer-events:none;grid-template-columns:1fr 1fr}
+.lt-hud>div{position:relative;min-width:0}
+.lt-hud strong,.lt-hud span,.lt-hud output{
+  position:absolute;top:8px;background:#111b20e6;color:#f4f2ec;line-height:1;
+  border-radius:5px;padding:5px 8px;font-size:13px;white-space:nowrap}
+.lt-hud strong{left:9px;color:#ffb289}
+.lt-hud span{left:36px}
+.lt-hud output{right:9px;font-family:var(--mono);color:#cedcda}
+.lt-hud [data-read=true] strong{color:#20190f;background:#ff976b}
+.lt-hud>div:nth-child(2) strong{color:#9be8cd}
+.lt-hud>div:nth-child(2)[data-read=true] strong{color:#001712;background:#9be8cd}
+.lt-hud [data-result]:not([data-result=""]) span{color:#ff9879}
+.lt-hud [data-result=landed] span{color:#9be8cd}
+@container stage (max-width:490px){
+  .classic.lt-open {grid-template-rows:42px 37px minmax(0,1fr) 43px}
+  .classic.lt-open .cl-controls {display:grid;grid-template-columns:1.25fr .95fr .78fr}
+  .lt-settings:not([hidden]),.lt-jump:not([hidden]){gap:5px;padding-inline:7px}
+  .lt-jump{justify-content:space-between}
+  .lt-settings,.lt-settings select,.lt-settings button,.lt-jump button{font-size:12px;padding-inline:5px}
+  .lt-hud output{top:auto;bottom:7px;right:auto;left:7px}
+  .lt-hud strong,.lt-hud span,.lt-hud output{font-size:12px;padding:4px 6px}
+  .lt-hud strong{left:7px}
+  .lt-hud span{left:30px}
+}
+@container stage (max-width:370px){
+  .lt-settings,.lt-settings select,.lt-settings button,.lt-jump button{font-size:11px;padding-inline:4px}
+  .lt-settings select{max-width:49%}
+  .lt-jump:not([hidden]){gap:3px;padding-inline:4px}
+  .classic.lt-open .cl-controls{padding-inline:5px;gap:4px;grid-template-columns:1.32fr 1fr .76fr}
+  .classic.lt-open .cl-controls select{font-size:11px}
+}
+.lt-jump button.lt-at:enabled{color:#1d211d;background:#ff9b6d;border-color:#ff9b6d}
+
+.stage:has(.lt-open){grid-template-columns:minmax(0,1fr)}
+@container stage (max-width:445px){
+  .stage:has(.lt-open) .measure{min-width:0;justify-content:space-evenly;gap:3px;padding-inline:4px}
+  .stage:has(.lt-open) .measure>span{flex-direction:column;align-items:center;gap:2px}
+  .stage:has(.lt-open) .measure b{font-size:12px}
+}

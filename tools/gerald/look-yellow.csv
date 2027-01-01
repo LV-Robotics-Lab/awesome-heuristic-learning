@@ -1,0 +1,9 @@
+layout,surface,native_passed,frame,step,camera,previous_head_A,yellow,foreground_yellow,cleaned,inside_crop
+all-299,all,0,9,8053,left,182,67579,400,0,0
+all-299,other,1,9,8059,left,346,3529,3529,3505,3505
+all-299,table,1,9,8056,left,255,68245,3862,3464,3464
+all-299,stock,1,9,8058,left,346,3515,3515,3489,3489
+all-570,all,0,9,8581,left,247,76800,7604,7322,0
+all-570,other,1,9,8578,left,271,10743,10743,10741,3518
+all-570,table,1,9,8581,left,247,69656,3806,3510,3510
+all-570,stock,1,9,8578,left,271,3551,3551,3547,3547

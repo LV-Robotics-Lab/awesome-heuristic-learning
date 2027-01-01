@@ -2,7 +2,9 @@ import {golfOptions,golfBytes} from '../classic-golf/menu.js?v=rgbg1';
 import {special,walkerMenu} from '../koriwalker/menu.js?v=rgbg1';
 import {nested} from '../calls.js';
 import {environment,simulate,height} from './dynamics.js?v=torque';
-import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=paths';
+import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=pair1';
+import {timingPanel} from './box/timing-panel.js';
+import {pairStep} from './box/timing.js';
 import {tick} from './policy.js?v=torque';
 import {planner} from './planner.js';
 import {describe} from './program.js?v=elbow';
@@ -72,6 +74,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
   if(/^(10[0-4]\d)$/.test(params.get('start')))start.value=params.get('start');
   const walker=walkerMenu({panel,pick,version,start,finish,t,params,signal,seekTo});
   let task,key,env,policy;
+  const timing=timingPanel({panel,start,viewport,t,params,seekTo,configure});
   const runs={};
   const inputs=new Map();
   const fetchPolicy=async key=>{
@@ -113,15 +116,17 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
   task={draw,reset(){
       last=null;
       const i=Number(start.value)-1000;
+      if(policy==='timing')return env=engine.pair(Number(start.value),timing.variant);
       env=special(policy)?walker.reset(policy):isBox(key)?engine.reset(key,policy,i):simulate(key,inputs.get(key)[i]);
       if(policy==='treeyeert'){
         env.strength=Number(motor.value)/100;
         env.threshold=clock();
       }
     },
-    time(){return env.steps+' / '+environment[key].limit},
-    tick(){return special(policy)?walker.tick(task.emit):isBox(key)?nested('tickBox',tickBox(env,policy)):tick(env,policy,tree)},
+    time(){return env.pair?timing.time(env):env.steps+' / '+environment[key].limit},
+    tick(){return env.pair?nested('compare',pairStep(env)):special(policy)?walker.tick(task.emit):isBox(key)?nested('tickBox',tickBox(env,policy)):tick(env,policy,tree)},
     readout(){
+      if(env.pair)return timing.readout(env);
       if(isBox(key))return meters(env,t);
       const [x,v,a]=env.state;
       if(key==='acro')return [
@@ -137,6 +142,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
   };
   function draw(){
     scene.paint(env);
+    if(env.pair){timing.render(env);return}
     if(isBox(key)){
       if(special(policy))walker.render(reading,force,notice);
       else legend(env,policy,t,reading,force,notice);
@@ -211,6 +217,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
       if(isBox(key)){
         fetchPolicy(key);
         const choices=boxOptions(key,t);
+        if(key==='lunar')choices.push(['timing',t('Compare','同局对照')]);
         if(key==='walker')choices.push(...walker.choices);
         version.replaceChildren(...choices.map(([v,name])=>new Option(name,v)));
         if(!update&&choices.some(([v])=>v===params.get('policy')))version.value=params.get('policy');
@@ -240,19 +247,27 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
     policy=version.value;
     treeLink.hidden=policy!=='tree';
     trialLink.hidden=!isBox(key);
+    const paired=policy==='timing';
+    task.paceByEvent=paired;
+    if(!paired)timing.close();
     const custom=walker.configure(policy);
+    const study=paired?timing.setup(()=>task.reset()):null;
     trialLink.textContent=custom?t('Experiment guide','实验说明'):t('Trial parameters','实验参数');
-    if(custom)trialLink.href=custom.reference;
+    if(study){
+      trialLink.textContent=t('Landing study','着陆实验');
+      trialLink.href=study.reference;
+    }else if(custom)trialLink.href=custom.reference;
     else if(isBox(key))trialLink.href=link('heuristic_learning/results/trials.jsonl#L'+lineFor(key,policy));
     const six=policy==='treeyeert';
     comparison.hidden=!six;
     const changed=six&&(threshold.value!=='52'||motor.value!=='100');
-    if(custom)Object.assign(task,custom);
+    if(study)Object.assign(task,runs[key],study);
+    else if(custom)Object.assign(task,custom);
     else Object.assign(task,six?alternate:runs[key],six?thresholdProgram(t,clock(),Number(motor.value)/100):
       isBox(key)?boxProgram(key,policy,t):describe(key,policy,t));
-    verify?.(custom?'koriwalker':six?policy:null);
+    verify?.(paired?'timing':custom?'koriwalker':six?policy:null);
     task.dt=(isBox(key)||key==='cart') ? .02 : key==='acro' ? .2 : .071;
-    el.textContent=custom?(policy==='gym'?'Gymnasium':'Kori · 50 Hz'):six?(changed?t('Variant','对照组'):'178 B'):environment[key].name.split('-')[0];
+    el.textContent=paired?'50 Hz × 2':custom?(policy==='gym'?'Gymnasium':'Kori · 50 Hz'):six?(changed?t('Variant','对照组'):'178 B'):environment[key].name.split('-')[0];
     task.reset();
     if(update){
       const url=new URL(location.href);
@@ -261,6 +276,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
         if(six&&value!==standard)url.searchParams.set(name,value);
         else url.searchParams.delete(name);
       }
+      if(paired)url.searchParams.set('edit',timing.variant);else url.searchParams.delete('edit');
       url.searchParams.delete('line');history.replaceState(null,'',url);restart();
     }
   }

@@ -7,7 +7,7 @@ const proofs={
   '63-start':['100,987','104,497','115,471'],
   '63-selected':['105,412','83,383','84,416']
 };
-function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task}){
+function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task,layout}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
   if(id==='r1')return row('Heuristic Mimic · C++ · MuJoCo 3.16.0',
@@ -172,6 +172,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The same seeds can produce different trajectories. With only 0.15 mm of clearance per side, native passed 26/33 attempts and Chrome passed 33/37. A failed first swap can stop the group. Hardware results are separate.',
       '同一种子也可能走出不同轨迹。将单侧间隙缩至 0.15 毫米后，原生通过 26/33 次，Chrome 通过 33/37 次。首轮失败可能提前终止一组，两端尝试数因而不同。真机报告另列。'),
     'so101/README.md','so101/checks.json',t('Paired runs','逐组对照'));
+  if(id==='libero-67kb')return row('LIBERO · Panda',
+    t('Cream cheese, 20 starts and four push conditions. Python and Chrome agreed on 160/160 verdicts. Live vision passed 80/80. Frame 0 passed 20/20 without pushes and 0/60 with them.',
+      '奶酪入篮，20 个开局、四种扰动条件。原生与浏览器逐局判定 160/160 一致。实时视觉通过 80/80，冻结首帧时无扰动通过 20/20，有扰动通过 0/60。'),
+    t('156/160 phase schedules matched. Live commands differ. On the author’s recorded inputs all 1,519 recomputed components matched between these two runs.',
+      '阶段时刻 156/160 一致，闭环连续指令存在差异。另用作者记录的同一组输入，两端重算的 1,519 个动作分量逐值相同。'),
+    'libero67/README.md','libero67/pairs.csv',t('Paired runs','逐局对照'));
   if(id==='novak101')return row(t('SO-101 · The missing gap','SO-101 · 碰撞体里的空槽'),
     t('Native Python and Chrome agree on 180/180 verdicts. With the initial policy, a solid proxy passed 40/40 unrotated trials. Replacing that proxy with two lugs gave 0/40. The final policy passed all 45 two-lug trials, including five half-turns.',
       '原生 Python 与 Chrome 的 180 局判定一致。初版策略在单块模型上通过 40/40 个正向开局，换成双耳后通过 0/40。末版策略在双耳上通过 45/45 局，含 5 个反向开局。'),
@@ -208,15 +214,21 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The local check compares 11 episodes in native Python and Chrome, including the failure on seed 799949705. The picture shown as RGB is the synthetic observation. The movable 3D view uses the simulation state.',
       '本站抽查原生 Python 与 Chrome 的 11 局对照，包含种子 799949705 的失败。RGB 视图显示程序实际收到的合成图，立体视图按仿真状态绘制。'),
     'word-switch/README.md','word-switch/results.json');
+  if(id==='jepa1827'&&(revision==='adapt'||/^(table|all)-/.test(layout)))return row('geraldpeng6 · 2,880 / 2,974 B · PiPER',
+    t('Gerald’s 1,000 table colors gave 219 passes with Masked and 1,000 with Adapt. On a second plan with new walls, arm colors and lighting, Adapt passed 998 of 1,000.',
+      '作者的 1,000 个换桌面开局中，遮角版通过 219 个，换色版全部通过。另一组同时更换桌面、墙面、双臂配色与灯光，换色版通过 998 / 1,000。'),
+    t('Try letters, Room #299 and #570. Our two wrist frames lose the yellow A at different filters. Live WebGL pixels and trajectories may differ. Other color combinations are additional checks.',
+      '试试拼字的室内 #299 和 #570。复测时左腕图里的黄 A 分别在清杂点和遮角后消失。现场 WebGL 像素和轨迹可能有差异。其余配色组合是额外对照。'),
+    'gerald/LOOKS.md','gerald/look-results.csv');
   if(id==='jepa1827'&&(task==='airpods_insertion'||revision==='masked'))return row('geraldpeng6 · 2,862 / 2,880 B · PiPER',
     t('On the same 200 white-arm earbud starts, Robust passed 24 in native Python and 6 in Chrome. Masked passed all 200 in both. Try #2 A and open Wrist mask after the grasp.',
       '同一批 200 个白色机械臂耳机入盒开局，Robust 在原生 Python 通过 24 个，在 Chrome 通过 6 个。遮角版两端均通过 200 个。试试 #2 A，抓取后打开「腕部掩码」。'),
     t('Plans A and B each add 100 starts per task. Camera pixels can vary between renderers. These figures cover the simulated earbud task only.',
       'A、B 组各增加每项 100 个开局。渲染器会影响相机像素，以上数字只对应耳机入盒仿真。'),
     'gerald/README.md#the-gripper-in-the-picture','gerald/arm-results.csv');
-  if(id==='jepa1827')return row('geraldpeng6 · 1,827 / 2,862 / 2,880 B · PiPER',
-    t('Three 320 × 240 cameras supply RGB. Each program infers the task. Three main plans supply 7,500 starts and two color plans add 1,000.',
-      '输入来自三台 320 × 240 的 RGB 相机。三份程序都自行判断任务。三组主测试有 7,500 个开局，涂装测试另有 1,000 个。'),
+  if(id==='jepa1827')return row('geraldpeng6 · 1,827 / 2,862 / 2,880 / 2,974 B · PiPER',
+    t('Three 320 × 240 cameras supply RGB. Each program infers the task. Three main plans supply 7,500 starts and two color plans add 1,000. Try Adapt on 2,000 further starts with new table colors.',
+      '输入来自三台 320 × 240 的 RGB 相机。四份程序都自行判断任务。主测试有 7,500 个开局，涂装测试另有 1,000 个。换色版可试另外 2,000 个开局。'),
     t('Chrome and native Python agreed on 40/40 Small and Robust samples with the original coating. Both passed Robust start 757 where the author recorded a miss. The two wide ranges with Small are extra tests. Camera frames and trajectories can differ.',
       '原涂装下抽测 Small 和 Robust 共 40 组，Chrome 与原生 Python 的成败一致。第 757 局 Robust 两端都通过，作者记录为失败。Small 的两个扩展范围为额外测试。相机画面和轨迹会有差异。'),
     'gerald/README.md','gerald/results.csv');
@@ -990,6 +1002,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Acrobot met the return threshold 458 times. In independent runs, CartPole 300172 chose 40 different actions but kept all 500 points. Pendulum torques can differ slightly. See the separate NumPy 1.26.4 comparison in Method.',
       'Acrobot 有 458 局达到回报门槛。独立闭环中，CartPole 种子 300172 有 40 次动作不同，仍拿到 500 分。Pendulum 的力矩有微小差异。复现方法中另有 NumPy 1.26.4 对照。'),
     'classic-golf/README.md','classic-golf/results.csv');
+  if(id==='classic'&&revision==='timing')return row('LunarLander · 1,024 × 21',
+    t('The WebAssembly simulation and Gymnasium agreed on the landing outcome, step count and return for all 21,504 flights. The contact rule lands 567 times. A height gain of 0.35 lands 928 times, with 927 returns of at least 200.',
+      '21,504 局中，WebAssembly 和 Gymnasium 的着陆判定、步数与得分一致。触地版着陆 567 次，高度系数改为 0.35 后着陆 928 次，其中 927 局累计得分达到 200。'),
+    t('On start 72050 we replayed every possible sequence from step 117. All 1,681 failed. The engines first disagree at step 51 with the new gain. Both sides use the same launch and random draws.',
+      '开局 72050 从第 117 步起尝试全部物理动作，1,681 条终局路径全部失败。改高度系数后，两侧在第 51 步就选了不同的动作。双方初始冲量和随机数序列一致。'),
+    'lbg/satori/README.md','lbg/satori/verification.json');
   if(id==='classic'&&revision==='koriwalker')return row('BipedalWalker · Kori · Box2D',
     t('On 80 terrains the landing controller finished 77 times, the fixed landing rule 72 times and the Gymnasium heuristic 6 times. Chrome and native Python agreed on all 297,074 actions, observations and rewards.',
       '80 个地形中，落脚修正版走完全程 77 次，固定落脚版 72 次，Gymnasium 自带策略 6 次。Chrome 与原生 Python 的 297,074 步动作、观测和奖励逐项一致。'),

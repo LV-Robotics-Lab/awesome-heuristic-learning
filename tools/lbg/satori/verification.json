@@ -1,0 +1,374 @@
+{
+  "starts": 1024,
+  "versions": 21,
+  "totalSteps": 4917871,
+  "differed": 0,
+  "oracle": 745,
+  "stats": [
+    {
+      "id": 0,
+      "landed": 701,
+      "scoreAtLeast200": 679,
+      "matched": 1024,
+      "ticks": 254166,
+      "largestScoreError": 0
+    },
+    {
+      "id": 1,
+      "landed": 609,
+      "scoreAtLeast200": 598,
+      "matched": 1024,
+      "ticks": 226510,
+      "largestScoreError": 0
+    },
+    {
+      "id": 2,
+      "landed": 630,
+      "scoreAtLeast200": 618,
+      "matched": 1024,
+      "ticks": 238609,
+      "largestScoreError": 0
+    },
+    {
+      "id": 3,
+      "landed": 564,
+      "scoreAtLeast200": 559,
+      "matched": 1024,
+      "ticks": 215622,
+      "largestScoreError": 0
+    },
+    {
+      "id": 4,
+      "landed": 723,
+      "scoreAtLeast200": 704,
+      "matched": 1024,
+      "ticks": 237066,
+      "largestScoreError": 0
+    },
+    {
+      "id": 5,
+      "landed": 618,
+      "scoreAtLeast200": 605,
+      "matched": 1024,
+      "ticks": 221997,
+      "largestScoreError": 0
+    },
+    {
+      "id": 6,
+      "landed": 650,
+      "scoreAtLeast200": 636,
+      "matched": 1024,
+      "ticks": 228655,
+      "largestScoreError": 0
+    },
+    {
+      "id": 7,
+      "landed": 569,
+      "scoreAtLeast200": 562,
+      "matched": 1024,
+      "ticks": 212803,
+      "largestScoreError": 0
+    },
+    {
+      "id": 8,
+      "landed": 711,
+      "scoreAtLeast200": 688,
+      "matched": 1024,
+      "ticks": 260093,
+      "largestScoreError": 0
+    },
+    {
+      "id": 9,
+      "landed": 619,
+      "scoreAtLeast200": 606,
+      "matched": 1024,
+      "ticks": 230554,
+      "largestScoreError": 0
+    },
+    {
+      "id": 10,
+      "landed": 641,
+      "scoreAtLeast200": 627,
+      "matched": 1024,
+      "ticks": 247906,
+      "largestScoreError": 0
+    },
+    {
+      "id": 11,
+      "landed": 568,
+      "scoreAtLeast200": 561,
+      "matched": 1024,
+      "ticks": 218301,
+      "largestScoreError": 0
+    },
+    {
+      "id": 12,
+      "landed": 720,
+      "scoreAtLeast200": 699,
+      "matched": 1024,
+      "ticks": 244176,
+      "largestScoreError": 0
+    },
+    {
+      "id": 13,
+      "landed": 617,
+      "scoreAtLeast200": 602,
+      "matched": 1024,
+      "ticks": 228482,
+      "largestScoreError": 0
+    },
+    {
+      "id": 14,
+      "landed": 653,
+      "scoreAtLeast200": 641,
+      "matched": 1024,
+      "ticks": 234894,
+      "largestScoreError": 0
+    },
+    {
+      "id": 15,
+      "landed": 567,
+      "scoreAtLeast200": 560,
+      "matched": 1024,
+      "ticks": 217445,
+      "largestScoreError": 0
+    },
+    {
+      "id": 16,
+      "landed": 536,
+      "scoreAtLeast200": 529,
+      "matched": 1024,
+      "ticks": 210025,
+      "largestScoreError": 0
+    },
+    {
+      "id": 17,
+      "landed": 666,
+      "scoreAtLeast200": 659,
+      "matched": 1024,
+      "ticks": 228285,
+      "largestScoreError": 0
+    },
+    {
+      "id": 18,
+      "landed": 1021,
+      "scoreAtLeast200": 1020,
+      "matched": 1024,
+      "ticks": 286481,
+      "largestScoreError": 0
+    },
+    {
+      "id": 19,
+      "landed": 555,
+      "scoreAtLeast200": 547,
+      "matched": 1024,
+      "ticks": 216751,
+      "largestScoreError": 0
+    },
+    {
+      "id": 20,
+      "landed": 928,
+      "scoreAtLeast200": 927,
+      "matched": 1024,
+      "ticks": 259050,
+      "largestScoreError": 0
+    }
+  ],
+  "example": [
+    {
+      "seed": 72050,
+      "id": 15,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 0,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 1,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 2,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 3,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 4,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 5,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 6,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 7,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 8,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 9,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 10,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 11,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 12,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 13,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 14,
+      "landed": false,
+      "score": -28.529230636338013,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": -1
+    },
+    {
+      "seed": 72050,
+      "id": 16,
+      "landed": false,
+      "score": -18.63518030688371,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": 117
+    },
+    {
+      "seed": 72050,
+      "id": 17,
+      "landed": false,
+      "score": -18.63518030688371,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": 117
+    },
+    {
+      "seed": 72050,
+      "id": 18,
+      "landed": true,
+      "score": 297.1193597697238,
+      "ticks": 322,
+      "firstRule": 276,
+      "split": 8
+    },
+    {
+      "seed": 72050,
+      "id": 19,
+      "landed": false,
+      "score": -25.61696277340721,
+      "ticks": 122,
+      "firstRule": 117,
+      "split": 117
+    },
+    {
+      "seed": 72050,
+      "id": 20,
+      "landed": true,
+      "score": 307.7686977449205,
+      "ticks": 315,
+      "firstRule": 216,
+      "split": 51
+    }
+  ],
+  "hashes": {
+    "wasm": "52e0529ad2353f75d5d9e9bd0241b311d9f013a50c3d6145f147771562357259",
+    "streams": "c5811e7040a5a7c92eb12a5936c42d3ed8bd2d34a8007ba342a0c7128543ffae",
+    "native": "5242f888fdb057a798f6e9f54aba6cde907bf41e6e63e9e1a2695c66f39ad7c3"
+  },
+  "sample": []
+}

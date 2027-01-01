@@ -1,0 +1,29 @@
+{
+  "boundedSearchOpen": [
+    72615
+  ],
+  "fixedMisses": 279,
+  "freeAt117": {
+    "byLength": {
+      "5": 813,
+      "6": 836,
+      "7": 32
+    },
+    "largestScoreError": 0.0,
+    "matched": 1681
+  },
+  "panel": {
+    "largestScoreError": 1.7763568394002505e-12,
+    "matched": 21504
+  },
+  "publishedFailureTrees": {
+    "leaves": 11347,
+    "matched": 176
+  },
+  "reverseFirstJet": {
+    "gained": 50,
+    "lost": 62,
+    "straighter": 897,
+    "triggered": 901
+  }
+}
