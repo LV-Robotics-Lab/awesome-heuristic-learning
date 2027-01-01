@@ -1,7 +1,10 @@
-// Browser adapter for Jiayi Weng's four released Go players.
-// Source revision, checksums and deterministic build flags are in build.py.
+// Browser adapter for Jiayi Weng's match and development Go players.
+// See build.py for the four match builds and rounds/ for the development players.
 // The browser verifies the published file before supplying it to this module.
 #include <stdlib.h>  // board.h uses the global integer abs()
+#ifdef GO_REVISION
+#include "rounds/observe.hh"
+#endif
 #include "solution.h"
 #include <memory>
 #include <streambuf>
@@ -31,7 +34,9 @@ extern "C" float __wrap_log1pf(float value) {
 
 namespace {
 using namespace go19;
-#if defined(GO62_START) || defined(GO63_START)
+#if defined(GO_REVISION)
+size_t policy_size=0;
+#elif defined(GO62_START) || defined(GO63_START)
 constexpr size_t policy_size = 0;
 #elif defined(GO62_SELECTED)
 constexpr size_t policy_size = 44283920;
@@ -59,8 +64,14 @@ int sims=0, branches=0;
 }
 #define EX(name) extern "C" __attribute__((export_name(#name)))
 
+#ifdef GO_REVISION
+EX(allocate) char* allocate_policy(size_t length) {
+  if(ready || length>64u*1024u*1024u)return nullptr;
+  policy_size=length;
+#else
 EX(allocate) char* allocate_policy() {
   if(ready)return nullptr;
+#endif
   bytes.resize(policy_size);
   return bytes.data();
 }
@@ -70,6 +81,9 @@ EX(load) int load_policy() {
   ready=true;  // Both upstream Model::load implementations are empty.
   return 1;
 #else
+#ifdef GO_REVISION
+  if(bytes.empty()){ready=true; return 1;}
+#endif
   Input input(bytes);
   std::istream in(&input);
 #ifdef GO62_SELECTED
@@ -79,7 +93,11 @@ EX(load) int load_policy() {
 #ifdef GO62_SELECTED
   reading_model = false;
 #endif
-#if defined(GO62_SELECTED)
+#if defined(GO_REVISION)
+  ready = !in.fail() && input.consumed();
+  std::vector<char>().swap(bytes);
+  return ready?1:0;
+#elif defined(GO62_SELECTED)
   ready = !in.fail() && input.consumed() && model.current_policy &&
       model.bins.size()==learner::Features::total && model.ownership.joints.ready();
   std::vector<char>().swap(bytes);
@@ -127,10 +145,17 @@ EX(play) int play_move(int i){
 EX(search) int choose_move(int budget){
   if(!player||finished()||budget<1||budget>3072)return -1;
   task::Counts root{};
+#ifdef GO_REVISION
+  ah_view::begin();
+#endif
   sims=player->search(board,history,budget,root);
   if(sims<0||sims>budget)return -1;
   priors.fill(0);
-#if defined(GO62_START)
+#if defined(GO_REVISION)
+  ah_view::scores(6,0,root);
+  branches=0;
+  for(int p=0;p<extent;++p)if(root[p])++branches;
+#elif defined(GO62_START)
   branches=0;
   for(int p=0;p<extent;++p)if(root[p])++branches;
 #elif defined(GO62_SELECTED)
@@ -155,6 +180,9 @@ EX(search) int choose_move(int budget){
     if(root[p]&&(best<0||root[p]>root[best]))best=p;
   }
   for(int i=0;i<=361;++i)counts[i]=root[point(i)];
+#ifdef GO_REVISION
+  ah_view::scores(7,0,root);
+#endif
   return best<0?-1:go19::index(best);
 }
 EX(counts) const int32_t* read_counts(){return counts.data();}

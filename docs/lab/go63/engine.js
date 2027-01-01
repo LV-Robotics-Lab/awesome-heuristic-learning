@@ -53,7 +53,8 @@ export async function sha256(bytes){
 }
 
 export async function openEngine(binary,policy,id='63-selected') {
-  const {policySize,policyHash,wasmHash}=players[id];
+  const config=typeof id==='string'?players[id]:id;
+  const {policySize,policyHash,wasmHash}=config;
   if(await sha256(binary)!==wasmHash)throw Error('wasm-hash');
   if(policySize&&(policy?.byteLength!==policySize||await sha256(policy)!==policyHash))throw Error('policy-hash');
   let api;
@@ -73,7 +74,8 @@ export async function openEngine(binary,policy,id='63-selected') {
   api=instance.exports;
   api._initialize();
   if(policySize){
-    const ptr=api.allocate();
+    const ptr=api.allocate(policySize);
+    if(!ptr)throw Error('allocation');
     new Uint8Array(api.memory.buffer,ptr,policySize).set(new Uint8Array(policy));
   }
   const trees=api.load();
@@ -105,8 +107,14 @@ export async function openEngine(binary,policy,id='63-selected') {
     const counts=read(Int32Array,api.counts(),362);
     const priors=read(Float32Array,api.priors(),362);
     return {choice,counts,priors,elapsed:performance.now()-start,ply:api.ply()+1,
-      side:api.turn(),fresh:api.simulations(),branches:api.branches(),budget:Math.min(budget,players[id].max)};
+      side:api.turn(),fresh:api.simulations(),branches:api.branches(),budget:Math.min(budget,config.max)};
   }
   reset();
-  return {play,state,reset,search,trees};
+  // Copy after the call completes. Subsequent searches reuse the WASM buffer.
+  function trace(){
+    const n=api.trace_rows();
+    if(n<3||n>4096)throw Error('trace-size');
+    return {rows:n,notes:read(Int32Array,api.trace_meta(),n*4),values:read(Float32Array,api.trace_data(),n*362)};
+  }
+  return {play,state,reset,search,trees,trace:api.trace_rows?trace:null};
 }

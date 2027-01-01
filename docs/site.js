@@ -424,6 +424,7 @@ function openItem(key,autoplay=true,recording=''){
     body.innerHTML='<div class="kicker">'+pick(groups[e.category])+' &nbsp; / &nbsp; '+e.year+'</div><h2 id="dialog-title">'+heading(e)+'</h2><div class="byline">'+e.author+(e.size&&e.id!=='mnist'?' &nbsp; · &nbsp; '+e.size:'')+'</div>'+
       (e.id==='go'&&live('go63')?'<button class="notes-run" data-run="go63">'+icon('play')+tr('Choose an opponent','选择对手')+'</button>':'')+
       (live(e.id)?'<button class="notes-run" data-run="'+e.id+'">'+icon('play')+(e.id==='lambda-star'?tr('Check commands','核对指令'):e.id==='go'?tr('Watch self-play','观看自弈'):tr('Run in browser','浏览器运行'))+'</button>':'')+
+      (e.id==='go'&&live('go63')?'<a class="notes-run" href="'+tr('?','?lang=zh&amp;')+'goRound=9&amp;goCompare=8&amp;goPly=8#go63">'+tr('Compare rounds','迭代对照')+'</a>':'')+
       (e.id==='go'&&live('go-check')?'<button class="notes-run" data-run="go-check">'+icon('play')+tr('Verify a game','核对原局')+'</button>':'')+
       studyLink(e)+(e.id==='pong'?'<section class="pong-studies"></section>':'')+why(e)+
       (attached.length?'<h3>'+tr('Original media','作者原始演示')+'</h3>':'')+

@@ -39,7 +39,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls,handTarget} from './wuji/controls.js?v=cardhand1';
-import {attachChecks} from './checks.js?v=cardhand1';
+import {attachChecks} from './checks.js?v=rounds1';
 import {g1Family} from './g1flip/controls.js?v=contactchairs';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -76,24 +76,33 @@ function penSeeds(){
     .map(([first,length,label])=>'<optgroup label="'+label+'">'+
       Array.from({length},(_,i)=>'<option value="'+(first+i)+'">'+(first+i)+'</option>').join('')+'</optgroup>').join('');
 }
+const roundKeys=['goRound','goCompare','goPly','goSide','goSpot','goFocus'];
 function goControls(id,signal){
   const current=new URL(location.href);
   const requested=current.searchParams.get('player');
+  const rounds=id==='go63'&&current.searchParams.has('goRound');
   const player=goVariants.includes(requested)?requested:(id==='go'?'62-start':'63-selected');
   const name=key=>key[0]+'.'+key[1]+' '+(key.endsWith('start')?tr('Starter','初版'):tr('Final','终版'));
   function link(mode){
     const u=new URL(location.href);
-    for(const k of ['move','line','goSeed','view'])u.searchParams.delete(k);
+    for(const k of ['move','line','goSeed','view',...roundKeys])u.searchParams.delete(k);
     if(mode!=='go-check')for(const k of ['rival','game'])u.searchParams.delete(k);
     u.searchParams.set('player',player);
+    if(mode==='rounds'){
+      const major=player.slice(0,2);
+      u.searchParams.set('goRound',major==='62'?'149':'9');
+      u.searchParams.set('goCompare',major==='62'?'148':'8');
+      u.searchParams.set('goPly',8);
+      mode='go63';
+    }
     u.hash=mode;
     return u.search+u.hash;
   }
-  const modes='<select class="g-player" aria-label="'+tr('Go player','围棋版本')+'">'+goVariants.map(key=>
+  const modes=(rounds?'':'<select class="g-player" aria-label="'+tr('Go player','围棋版本')+'">'+goVariants.map(key=>
     '<option value="'+key+'"'+(player===key?' selected':'')+'>'+name(key)+'</option>').join('')+
-    '</select><div class="go-modes" role="group" aria-label="'+tr('Go mode','对局方式')+'">'+
-    [['go63',tr('Play','对弈')],['go',tr('Self-play','自弈')],['go-check',tr('Verify','核对棋谱')]].map(([key,label])=>
-      '<a href="'+link(key).replaceAll('&','&amp;').replaceAll('"','&quot;')+'"'+(id===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
+    '</select>')+'<div class="go-modes" role="group" aria-label="'+tr('Go mode','对局方式')+'">'+
+    [['go63',tr('Play','对弈')],['go',tr('Self-play','自弈')],['go-check',tr('Verify','核对棋谱')],['rounds',tr('Rounds','迭代')]].map(([key,label])=>
+      '<a href="'+link(key).replaceAll('&','&amp;').replaceAll('"','&quot;')+'"'+((rounds?'rounds':id)===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
   panel.addEventListener('change',event=>{
     if(!event.target.matches('.g-player'))return;
     const url=new URL(link(id),location.href);
@@ -108,9 +117,10 @@ function goControls(id,signal){
     event.preventDefault();
     if(a.getAttribute('aria-current'))return;
     history.pushState(null,'',a.href);
+    if(rounds||a.search.includes('goRound='))active='';
     choose(a.hash.slice(1));
   },{signal});
-  return {player,modes,label:name(player),watch:id!=='go63',verify:id==='go-check'};
+  return {player,modes,rounds,label:name(player),watch:id!=='go63',verify:id==='go-check'};
 }
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
@@ -453,6 +463,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='go')url.searchParams.delete('goSeed');
     if(active==='go-check')for(const k of ['rival','game'])url.searchParams.delete(k);
     if(goModes.includes(active)&&!goModes.includes(id))url.searchParams.delete('player');
+    if(id!=='go63')for(const k of roundKeys)url.searchParams.delete(k);
     url.searchParams.delete('frame');
     if(active==='emnist')for(const key of ['letterIndex','letterAxes'])url.searchParams.delete(key);
     if(active==='hog979')url.searchParams.delete('hogIndex');
@@ -681,10 +692,10 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Preparing board…','正在准备棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./go63/index.js?v=traffic1').then(({mount})=>{
+    import(go.rounds?'./go63/rounds/index.js?v=rounds1':'./go63/index.js?v=traffic1').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,...go});
-      attachChecks(panel,{id,t:tr,player:go.player});
+      attachChecks(panel,{id:go.rounds?'go-rounds':id,t:tr,player:go.player});
     }).catch(error=>{
       if(!signal.aborted){
         panel.textContent=tr('Could not open the board. Reload to retry.','棋盘载入失败，请刷新重试。');
@@ -1515,6 +1526,11 @@ if(location.protocol!=='file:'){
     if(a&&a.hash===location.hash)choose(a.hash.slice(1),true);
   });
   window.addEventListener('hashchange',()=>route(!host.contains(document.activeElement)));
+  window.addEventListener('popstate',()=>{
+    if(active==='go63'&&fragment()==='go63'){
+      active='';choose('go63');
+    }
+  });
   window.addEventListener('language',()=>{const id=active;active='';choose(id)});
   window.addEventListener('selectdemo',e=>{choose(e.detail,true)});
   document.addEventListener('visibilitychange',()=>refreshPlayer());

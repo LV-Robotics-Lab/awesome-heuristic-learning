@@ -2411,8 +2411,8 @@
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "Play against any of four players or check a recorded game. Against Pachi 500, the 6.3 final player won 384/512 in Weng’s tests and 358/512 in our browser rematch with a different Pachi build.",
-      "四个版本都能对弈、自弈和逐手核对。对阵 Pachi 500，6.3 终版在作者评测中胜 384/512 局。我们用本地编译的 Pachi 重赛，浏览器版胜 358/512 局。"
+      "Play against any development round of Go 6.2 or 6.3. Compare two players on the same position and step to their first disagreement. Against Pachi 500, the 6.3 final player won 384/512 in Weng’s tests and 358/512 in our browser rematch with a different Pachi build.",
+      "可与围棋 6.2 或 6.3 的任意一轮对弈，或在同一局面逐步对照两轮棋手的首次分歧。6.3 终版对 Pachi 500 在翁家翌的测试中赢了 384/512 局，本站使用另一构建版本的 Pachi 复赛赢了 358/512 局。"
     ],
     "links": {
       "Essay": "https://trinkle23897.github.io/beating-neural-nets/#zh",
@@ -2424,7 +2424,9 @@
       "Search comparison": "https://x.com/edward40e/status/2138356357569085583",
       "Follow-up": "https://x.com/edward40e/status/2138648540486455555",
       "Board comparison": "https://github.com/SASUKE40/astra-go-ablation/blob/2a3950c81d7cb65a54e476893dd22e203d120a50/site/index.html",
-      "Game matches": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/go/edward.csv"
+      "Game matches": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/go/edward.csv",
+      "6.3 rounds": "https://github.com/Trinkle23897/beating-neural-nets/tree/fec97ae6f94a085f1cb5a778f6124891bc632cba/go/6.3",
+      "6.2 rounds": "https://github.com/Trinkle23897/beating-neural-nets/tree/fec97ae6f94a085f1cb5a778f6124891bc632cba/go/6.2"
     },
     "scope": {
       "kind": "named",
@@ -13425,7 +13427,11 @@
       "Code": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/boogie.py",
       "Simulation": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/sim.py",
       "Evaluation": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/run.py",
-      "Results": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/README.md#results"
+      "Results": "https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/README.md#results",
+      "X": "https://x.com/Itay_Kadosh/status/2139099251330138126",
+      "Author notes": "https://x.com/Itay_Kadosh/status/2139099283286524369",
+      "Author results": "https://x.com/Itay_Kadosh/status/2139099289343099168",
+      "Prior work": "https://x.com/Itay_Kadosh/status/2139099294015594524"
     },
     "scope": {
       "kind": "named",
@@ -13433,6 +13439,44 @@
       "why": [
         "The author credits heuristic learning and describes combining agent-written code with an evolutionary search over the constants in a feedback controller.",
         "作者明确提及启发式学习，把智能体编写的反馈控制器与常数的演化搜索结合起来。"
+      ]
+    }
+  },
+  {
+    "id": "morue",
+    "category": "games",
+    "year": 2027,
+    "author": "Thibaut Vercueil",
+    "name": [
+      "Morue · Teaching a chess engine when to move the king",
+      "Morue · 国际象棋的王何时出动"
+    ],
+    "summary": [
+      "Should a king stay sheltered or take the center? The engine blends two tables according to which pieces remain. On 11,694 held-out positions, the authors report a drop in mean absolute evaluation error from 140.3 to 139.2 centipawns.",
+      "王该躲在兵后，还是主动占据中心？程序根据盘面剩余子力，在两张王的位置表之间插值。作者报告，在 11,694 个留出局面上，静态估值的平均绝对误差由 140.3 降至 139.2 厘兵。"
+    ],
+    "detail": [
+      "Three agents revised the evaluator in parallel using errors against Lichess cloud evaluations. One changed how the king is scored. The others tried rewarding passed pawns or a pair of bishops. The engine uses the resulting evaluation to compare positions in its search.",
+      "三个智能体分别根据 Lichess 云端估值与程序的误差改写评价函数。一个调整王的位置分，另外两个分别尝试给通路兵和双象加分。引擎在搜索时用这个评价函数比较不同局面。"
+    ],
+    "note": [
+      "All three proposals missed the original acceptance rule. The author retained the king tables under a revised rule and later added a separate 40-centipawn bishop-pair bonus. The reported change measures agreement with position labels. It does not measure wins or Elo.",
+      "三种方案都没有通过最初的验收标准。作者调整规则后保留了王的位置表，随后又单独引入 40 厘兵的双象奖励。这里的误差衡量估值与参考标签的接近程度，无法直接换算成胜率或等级分。"
+    ],
+    "links": {
+      "Project": "https://github.com/thibthibaut/morue/tree/e02ab9e170bdb537de63a43836293e1926ab5b24",
+      "Code": "https://github.com/thibthibaut/morue/blob/e02ab9e170bdb537de63a43836293e1926ab5b24/src/eval.rs",
+      "Search": "https://github.com/thibthibaut/morue/blob/e02ab9e170bdb537de63a43836293e1926ab5b24/src/search.rs",
+      "Method": "https://github.com/thibthibaut/morue/blob/e02ab9e170bdb537de63a43836293e1926ab5b24/EXPERIMENTS.md#L139-L204",
+      "Results": "https://github.com/thibthibaut/morue/blob/e02ab9e170bdb537de63a43836293e1926ab5b24/experiments/metrics.csv#L1-L17",
+      "License": "https://github.com/thibthibaut/morue/blob/e02ab9e170bdb537de63a43836293e1926ab5b24/LICENSE"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/thibthibaut/morue/blob/e02ab9e170bdb537de63a43836293e1926ab5b24/EXPERIMENTS.md#L1-L17",
+      "why": [
+        "The author calls this heuristic learning and records how agents changed the evaluation code after measuring errors.",
+        "作者将方法称为启发式学习，并记录了智能体如何根据评估误差修改函数。"
       ]
     }
   }

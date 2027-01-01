@@ -304,6 +304,7 @@ def bullet(e, site, lang):
     if key=='go':
         refs.append(link(('Play 6.3','对弈 6.3')[lang],site+'#go63'))
         refs.append(link(('6.2 self-play','6.2 自弈')[lang],site+'#go'))
+        refs.append(link(('Compare rounds','迭代对照')[lang],SITE+('?lang=zh&' if lang else '?')+'goRound=9&goCompare=8&goPly=8#go63'))
         refs.append(link(('Pachi rematch','Pachi 重赛')[lang],SITE+('?lang=zh&' if lang else '?')+'player=63-selected&rival=rerun&game=1#go-check'))
     elif key in VARIANTS:
         variant = VARIANTS[key]

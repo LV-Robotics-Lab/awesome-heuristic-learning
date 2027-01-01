@@ -743,6 +743,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('This tests the published Hugging Face code. Weng’s revised bot and the full SmolTalkBench evaluation are outside this check.',
       '核对范围是 Hugging Face 的公开代码，未验证翁家翌的改写版或完整的 SmolTalkBench 评测。'),
     'pybot/README.md','pybot/native.json',t('Test conversations','测试对话'));
+  if(id==='go-rounds')return row('Jiayi Weng · Go 6.2 / 6.3 · R0–R300',
+    t('All 372 distinct players from 602 rounds were checked on an empty board and after 8 and 42 moves. Chrome and the unmodified C++ driver agreed on the move, all 362 output weights and the number of new simulations in 1,116 of 1,116 checks.',
+      '两条路线共 602 轮，去重后有 372 组程序与权重。分别测试空盘、第 8 手后和第 42 手后。Chrome 和未修改的原生 C++ 程序在 1,116 次测试中的落点、362 个输出权重和新增模拟次数全部一致。'),
+    t('Each position starts fresh with seed 789692860 and a budget of 3,072. The search events come from the running C++ player. The 32-game development results come from the author’s logs. Human play carries the search state forward.',
+      '每个局面都从头开始计算，种子为 789692860，预算为 3,072。事件来自实际运行的 C++ 棋手，开发阶段每组 32 局的成绩取自作者记录。人机对弈时搜索状态随棋局延续。'),
+    'go/rounds/README.md','go/rounds/decisions.csv');
   if(player){
     if(id==='go'&&player==='62-start')return row(t('6.2 starter · Self-play','6.2 初版 · 自弈'),
       t('The JavaScript trace and native C++ agreed on all 1,507 moves and 545,534 move weights across four complete games.',

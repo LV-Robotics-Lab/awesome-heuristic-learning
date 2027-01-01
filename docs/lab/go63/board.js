@@ -7,7 +7,7 @@ export function goBoard(canvas,signal,move,preview,tr,viewOnly=false){
   const g=canvas.getContext('2d');
   let base, state, human=1, active=false, hover=-1, pending=-1, focus=180, hint=-1, hintSide, proposed=null, key=false;
   const desc=viewOnly?tr('Self-play board','自弈棋盘'):tr('Go board. Use arrow keys and Enter to play.','围棋盘，方向键选点，回车落子。');
-  let dpr=0;
+  let dpr=0,overlay=null;
   function surface(){
     const pixels=Math.ceil(canvas.clientWidth*Math.min(devicePixelRatio,3));
     if(!pixels||pixels===canvas.width&&base)return;
@@ -70,6 +70,34 @@ export function goBoard(canvas,signal,move,preview,tr,viewOnly=false){
         const [x,y]=xy(last);
         g.strokeStyle=state.board[last]===1?'#ff8a56':'#db3902';g.lineWidth=3.2;
         circle(x,y,6);g.stroke();
+      }
+      if(overlay){
+        // The markers come from one actual root snapshot. A thin outer ring
+        // marks the other version's final choice, never a search input.
+        const {top,other,tint,focus}=overlay;
+        g.save();
+        for(const [i,strength,k] of top){
+          if(i===pass||state.board[i])continue;
+          const [x,y]=xy(i);
+          g.fillStyle=tint;
+          g.globalAlpha=k<3?1:.24+.66*Math.sqrt(strength);
+          circle(x,y,k===0?14:k<3?12:5+7*Math.sqrt(strength));g.fill();
+          if(k<3){
+            g.globalAlpha=1;g.strokeStyle='#30251d';g.lineWidth=1.75;g.stroke();
+            g.fillStyle='#14211c';g.font='bold 16px system-ui';g.textAlign='center';
+            g.textBaseline='middle';g.fillText(k+1,x,y+.5);
+          }
+        }
+        if(other>=0&&other<pass&&!state.board[other]){
+          const [x,y]=xy(other);
+          g.globalAlpha=1;circle(x,y,16);g.strokeStyle='#352610';g.lineWidth=6;g.stroke();
+          g.strokeStyle=overlay.peer;g.lineWidth=3.2;g.stroke();
+        }
+        if(focus>=0&&focus<pass&&!state.board[focus]){
+          const [x,y]=xy(focus);
+          g.globalAlpha=1;g.strokeStyle='#402411';g.lineWidth=2;g.strokeRect(x-14,y-14,28,28);
+        }
+        g.restore();
       }
       const p=hint>=0?hint:proposed?.choice;
       if(p>=0&&p<pass){
@@ -134,7 +162,8 @@ export function goBoard(canvas,signal,move,preview,tr,viewOnly=false){
   };
   resize();
   return {
-    sync(s,side,canMove,proposal=null){
+    sync(s,side,canMove,proposal=null,marks=null){
+      overlay=marks;
       if(state!==s||proposed!==proposal)hint=-1;
       proposed=proposal;
       if(s?.ply===0||s?.ply===1&&side===2)focus=180;

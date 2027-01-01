@@ -2,7 +2,9 @@
 
 [Play the 6.3 final player](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go63) · [Watch 6.2 play a full game](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#go)
 
-Select a version on the board and switch between **Play**, **Self-play** and **Verify**. Each release includes the initial program and the one selected after training. All three modes use deterministic GTP move selection. Self-play uses a single player for both sides and a default seed of 1. Training used sampled moves.
+Open [Rounds](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?goRound=9&goCompare=8&goPly=8#go63) to run any two development rounds on one position or play either color against one of them. [The comparison guide](rounds/README.md) explains the numbered points, the ring, and the difference between search visits and final move weights.
+
+For the four match players, switch between **Play**, **Self-play** and **Verify**. Each release includes the initial program and the one selected after training. All three modes use deterministic GTP move selection. Self-play uses a single player for both sides and a default seed of 1. Training used sampled moves.
 
 | Player | How it chooses a move | Weights | Wins vs Pachi 500 | Wins vs GNU Go 10 | Wins vs KataGo S65M |
 | --- | --- | ---: | ---: | ---: | ---: |
