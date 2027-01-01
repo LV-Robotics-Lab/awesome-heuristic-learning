@@ -10,6 +10,12 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task,layout}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='patch-antenna')return row(t('5 GHz patch antenna · H9 and H10','5 GHz 贴片天线 · H9 与 H10'),
+    t('Over 128 boards, mean power RMSE fell from 0.11592 to 0.02490. H9 was below 0.1 on 58/128 and H10 on 127/128. Browser and native Python agreed on all 256 threshold decisions.',
+      '128 块板的平均功率 RMSE 从 0.11592 降到 0.02490。低于 0.1 的板数从 H9 的 58/128 增至 H10 的 127/128。浏览器与原生 Python 的 256 次判定全部一致。'),
+    t('Original E patch 20 reached 0.11655 with H10. The reference uses one simulation cell through the substrate. Both sets cover the same 16 shape families.',
+      '原测试第 20 号 E 形板的 H10 功率 RMSE 仍有 0.11655。参考仿真在基板厚度方向只有一层网格。两组测试采用相同的 16 类形状。'),
+    'patch-antenna/README.md','patch-antenna/results.csv');
   if(id==='r1')return row('Heuristic Mimic v0.3 · C++ · MuJoCo 3.16.0',
     t('Chrome finished dances 48, 50, 54 and 81 in 30,504 physics steps. Their mean joint errors of 4.1°, 3.2°, 3.5° and 3.6° match the published precision. On dance 54 Chrome recorded one more 50 Hz sample than our native run.',
       'Chrome 共推进 30,504 个物理步，完成 48、50、54、81 号舞蹈。平均关节误差依次为 4.1°、3.2°、3.5°、3.6°，与作者公布的精度一致。第 54 号比本机原生程序多记了一个 50 Hz 样本。'),

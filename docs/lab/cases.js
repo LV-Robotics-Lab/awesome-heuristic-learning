@@ -134,6 +134,7 @@ window.labCases = {
   flow:['Flow control','流体控制','BEACON','Algorithms 8, 11–13','flow'],
   'yang-rod':['Aluminum rod','铝杆传热','Jianwei Yang','6 TC','yang-rod'],
   battery53:['Measurements','实验测量','Zaixi · 53 B','53 B','battery53'],
+  'patch-antenna':['Patch antenna','贴片天线','SheenaAsuka','H9 / H10','patch-antenna'],
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
   backflip:['Backflip','单腿后空翻','Hopper-v5','223 B','physics'],
   'flight-lab':['QuadRace','四旋翼竞速','Xijie Huang','100 Hz','flight-lab'],
