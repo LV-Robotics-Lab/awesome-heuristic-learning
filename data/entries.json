@@ -3223,7 +3223,8 @@
       "Cube in simulation": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/3d47aa4e438d3831618dc998a7880869fbf47819/results/20261231_135545_cube_plate",
       "Slots in simulation": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/3d47aa4e438d3831618dc998a7880869fbf47819/results/20261231_135548_slot_swap",
       "Rings in simulation": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/3d47aa4e438d3831618dc998a7880869fbf47819/results/20261231_135551_ring_stack",
-      "Layout check": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/3d47aa4e438d3831618dc998a7880869fbf47819/tools/trials.py#L441-L463"
+      "Layout check": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/3d47aa4e438d3831618dc998a7880869fbf47819/tools/trials.py#L441-L463",
+      "January release plan": "https://x.com/sharpricha65871/status/2139040102886392017"
     },
     "scope": {
       "kind": "named",
@@ -4778,7 +4779,8 @@
       "Room colors": "https://github.com/geraldpeng6/robot-homework/tree/e713c1adc845c9e34559db93e5a2fa65f9a0c313/results/looks",
       "Color update": "https://x.com/geraldpppppp/status/2138735509631558139",
       "Wrist masks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/gerald/LOOKS.md",
-      "Robust trials": "https://x.com/geraldpppppp/status/2138533992748237165"
+      "Robust trials": "https://x.com/geraldpppppp/status/2138533992748237165",
+      "Matching colors": "https://x.com/geraldpppppp/status/2139052085673173231"
     },
     "size": "1,827 / 2,862 / 2,880 B",
     "scope": {
@@ -8692,8 +8694,8 @@
     "author": "Xijie Huang",
     "year": 2026,
     "summary": [
-      "Fly through gates, evade obstacles, track a moving target or explore a map in four browser simulations.",
-      "在作者的四种浏览器仿真里穿越门框、绕开障碍、追踪移动目标或探索地图。"
+      "Race a quadrotor through a three-lap course. Two C++ pilots turn state and gate positions into four independent motor commands at 100 Hz.",
+      "驾驶四旋翼飞完三圈。两套 C++ 飞控根据机体状态和门的位置，每秒更新 100 次四路独立电机指令。"
     ],
     "links": {
       "Code": "https://github.com/xinjiu612/hl-flying-robotics/tree/778e819caa50bb8fb56bb23ba7173f47ce0d7226",
@@ -8703,12 +8705,15 @@
       "Web source": "https://github.com/xinjiu612/hl-flying-robotics-web",
       "Article": "https://xinjiu612.github.io/hl-flying-robotics-web/",
       "Playground": "https://xinjiu612.github.io/hl-flying-robotics-web/#playground?task=2",
-      "Racing": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/wasm_src/racing.cpp",
-      "X": "https://x.com/xinjiu612/status/2138570401689305156"
+      "Racing": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp/racing.cpp",
+      "X": "https://x.com/xinjiu612/status/2138570401689305156",
+      "Perf": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp/procedural_racing/hl_racing_perf.hpp",
+      "Compact": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp/procedural_racing/hl_racing_compact.hpp",
+      "Web simulator": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/wasm_src/racing.cpp"
     },
     "detail": [
-      "The project ships Python and ROS 1 entry points, benchmark drivers and prompts. Starting from hover, an agent compiles revisions and tests them on public trials. The author reports 62/64 blind trials for compact LiDAR avoidance and 44/48 for the racing performance controller. The browser playground has its own cases.",
-      "主仓库包含 Python、ROS 1、测试环境和提示词。智能体从悬停起步，编译修改后的代码并在公开场景试飞。作者报告小型激光雷达避障版盲测通过 62/64，竞速性能版为 44/48。浏览器练习场另有自己的测试场景。"
+      "A coding agent began with hover and used trial results to revise the program. Perf tries different routes in an internal simulation as each new gate comes into view. Compact chooses a route by cost. Both use the current gate and one beyond it. The author also covers obstacle avoidance, tracking and exploration and reports 62/64 on the blind compact LiDAR test and 44/48 for the blind Perf racing test. Our races use public and generated courses.",
+      "编程智能体从悬停开始，根据试飞结果反复改写程序。切换目标门后，Perf 用内部仿真预演路线，Compact 根据代价选路。两者都知道目标门和后一道门的位置。作者还公开了避障、追踪和探索任务，报告小型激光雷达避障版盲测通过 62/64，竞速 Perf 版盲测通过 44/48。本站使用公开赛道和生成赛道。"
     ],
     "scope": {
       "kind": "named",
@@ -12052,7 +12057,11 @@
       "Model files": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/model/assets.sha256",
       "Gait parameters": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/gait_rounds.json",
       "Same push · round 203": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/training_history/batches/20261230T234031229339Z-b19b00659053/trials.jsonl#L317",
-      "Same push · round 251": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/training_history/batches/20261230T234031229339Z-b19b00659053/trials.jsonl#L261"
+      "Same push · round 251": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/training_history/batches/20261230T234031229339Z-b19b00659053/trials.jsonl#L261",
+      "DuckVoice": "https://x.com/NickleLyu/status/2139049765308670396",
+      "Speech versions": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/GUIDE.md#L50-L68",
+      "Voice API": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/components/microduck_zero/duckvoice.h#L10-L57",
+      "Speech trials": "https://github.com/nicklelu/MicroduckZero-Lab/blob/db426c01a4281271f47d683417e23248bbdf19d2/training_history/batches/20261231T011723629845Z-359d8bab27b4/trials.jsonl"
     },
     "scope": {
       "kind": "named",
@@ -12731,6 +12740,196 @@
       "why": [
         "The audit compares existing heuristic programs and trained policies under controlled changes to sensors and dynamics.",
         "这组独立评测在受控的传感器与动力学扰动下，比较已有启发式程序和训练所得策略。"
+      ]
+    }
+  },
+  {
+    "id": "bottle-line-counter",
+    "category": "recognition",
+    "name": [
+      "Counting bottles on a conveyor",
+      "传送带上的瓶子计数"
+    ],
+    "author": "Tsuyoshi Otake",
+    "year": 2027,
+    "summary": [
+      "Before the capping machine, 16 learned pixel comparisons find bare bottle necks. After it, the tracker looks for red caps. It counted all four crossings in one recording.",
+      "瓶子进入压盖机前，程序用学到的 16 组像素比较找瓶口。出来后，程序改认红色瓶盖。同一段实拍里，四次过线全部数对。"
+    ],
+    "detail": [
+      "The camera stays fixed. Otake selected the pixel pairs using 116 boxes on 29 frames, then adjusted the detector after it missed a partly visible cap. The 16 rules take 96 bytes. Tracking the same bottle across frames keeps it from counting twice.",
+      "相机位置固定。Otake 用 29 帧里的 116 个标注框筛选像素对，又针对只露出一部分的瓶盖调整检测规则。16 组规则占 96 字节。跨帧跟踪同一个瓶子，避免重复计数。"
+    ],
+    "note": [
+      "The full sequence includes development frames. The last seven annotated test frames contain one crossing. The tracker found seven of nine boxes and added one false detection. In grayscale it missed all four crossings. Timings come from an ESP32 emulator.",
+      "整段录像包含开发帧。后段测试的七张标注图只覆盖一次过线，九个框中识别出七个，另有一个误检。输入改成灰度图后，四次过线全漏掉。耗时来自 ESP32 模拟器。"
+    ],
+    "links": {
+      "Project": "https://github.com/tsuyoshi-otake/bottle-line-counter/tree/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic",
+      "Code": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic/core.c",
+      "Rules": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic/rules.h",
+      "Learning": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic/learn.py",
+      "Recorded inputs": "https://github.com/tsuyoshi-otake/bottle-line-counter/releases/tag/heuristic-v0.1.0",
+      "Evaluation": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic/README.md#L39-L65",
+      "Stress tests": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic/evidence/host-checks/stress.json",
+      "License": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/DATASET_LICENSES.md",
+      "X": "https://x.com/0x7c0x80386/status/2139049091502068178"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic/README.md#L67-L75",
+      "why": [
+        "Otake credits Heuristic Learning and describes how a missed cap led to another search over detection rules.",
+        "Otake 明确引用启发式学习，并展示了如何根据一次漏检继续搜索检测规则。"
+      ]
+    }
+  },
+  {
+    "id": "hl-lab-dex5s",
+    "category": "control",
+    "name": [
+      "Dex5-S · A horizontal spin",
+      "Dex5-S · 水平转笔"
+    ],
+    "author": "Ziyang Song",
+    "year": 2027,
+    "summary": [
+      "The hand gets one look at a falling pen. It plans all 3,000 joint targets for the next minute before it knows whether it caught the pen.",
+      "手在笔落下时只观测一次。还没知道能否接住笔，就排好了随后一分钟的 3,000 组关节指令。"
+    ],
+    "detail": [
+      "A groove across the palm steadies the pen. The fingertips then squeeze it to limit sliding. Each half turn trades the ends and restores the grip. The third controller occupies 5,245 bytes.",
+      "笔杆先靠在掌心的凹槽上，滚到指尖时手指夹紧以限制滑动。每半圈笔的两端调换位置，手又回到原来的握姿。第三版程序占 5,245 字节。"
+    ],
+    "note": [
+      "On the same 256 local starts, 214 spins passed the added horizontal criterion, up from 36 for the 1,694-byte version. The ordinary task check passed 215. These are the author’s development runs.",
+      "在同一批 256 个本地开局中，通过额外水平旋转判据的次数从 1,694 字节版的 36 次增至 214 次。按原任务判据则有 215 次通过。这些是作者开发时的记录。"
+    ],
+    "links": {
+      "Project": "https://github.com/zysilm/heuristic-learning-lab/tree/5933bddd1261942bdd7af36b4813228f6747e1be/projects/dex5s_pen_spinning",
+      "Task": "https://github.com/zysilm/heuristic-learning-lab/blob/5933bddd1261942bdd7af36b4813228f6747e1be/projects/dex5s_pen_spinning/workspace/TASK.md",
+      "Session": "https://github.com/zysilm/heuristic-learning-lab/blob/5933bddd1261942bdd7af36b4813228f6747e1be/sessions/dex5s_pen_spinning/20270101-015726-7f2628.zip",
+      "HL Lab": "https://github.com/zysilm/heuristic-learning-lab/tree/5933bddd1261942bdd7af36b4813228f6747e1be/",
+      "X": "https://x.com/zysilm/status/2139054113400762707"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/zysilm/heuristic-learning-lab/blob/5933bddd1261942bdd7af36b4813228f6747e1be/README.md#L21-L36",
+      "why": [
+        "Song’s HL Lab records how a coding agent uses simulation results to revise each controller.",
+        "HL Lab 记录了编码智能体根据仿真结果修改控制器的过程。"
+      ]
+    }
+  },
+  {
+    "id": "hl-lab-parking",
+    "category": "control",
+    "name": [
+      "Chrono · Parallel parking",
+      "Chrono · 侧方停车"
+    ],
+    "author": "Ziyang Song",
+    "year": 2027,
+    "summary": [
+      "A simulated sedan steers into a 6.64 m space. The controller uses the car’s pose to line up for the reverse maneuver and adjust its path as it moves.",
+      "轿车驶入一个长 6.64 米的侧方车位。控制器根据车身位姿调整倒车前的朝向，行驶中继续修正轨迹。"
+    ],
+    "detail": [
+      "The second version adds an approach maneuver for cars that start at a steep angle. The evaluator considers clearance, shifts, time, use of road space, final gaps and smoothness.",
+      "第二版增加了入位前的调整动作，以应对初始角度很大的情况。评测会综合考虑安全间距、换挡次数、用时、占道宽度、前后空隙和平顺性。"
+    ],
+    "note": [
+      "The frozen program passed all 1,000 standard and 1,000 wider starts in the author’s local logs. It reads ground truth in Project Chrono. The 6,641-byte compressed program expands to 16,597 bytes of Python.",
+      "作者本地记录中的 1,000 个常规开局和 1,000 个更宽范围开局全部通过。程序使用 Project Chrono 仿真真值，压缩后 6,641 字节，展开为 16,597 字节的 Python 代码。"
+    ],
+    "links": {
+      "Project": "https://github.com/zysilm/heuristic-learning-lab/tree/5933bddd1261942bdd7af36b4813228f6747e1be/projects/chrono_parallel_parking",
+      "Task": "https://github.com/zysilm/heuristic-learning-lab/blob/5933bddd1261942bdd7af36b4813228f6747e1be/projects/chrono_parallel_parking/workspace/TASK.md",
+      "Session": "https://github.com/zysilm/heuristic-learning-lab/blob/5933bddd1261942bdd7af36b4813228f6747e1be/sessions/chrono_parallel_parking/20270101-030714-487edc.zip",
+      "HL Lab": "https://github.com/zysilm/heuristic-learning-lab/tree/5933bddd1261942bdd7af36b4813228f6747e1be/",
+      "X": "https://x.com/zysilm/status/2139054113400762707"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/zysilm/heuristic-learning-lab/blob/5933bddd1261942bdd7af36b4813228f6747e1be/README.md#L21-L36",
+      "why": [
+        "Song’s HL Lab records how a coding agent uses simulation results to revise each controller.",
+        "HL Lab 记录了编码智能体根据仿真结果修改控制器的过程。"
+      ]
+    }
+  },
+  {
+    "id": "hl-lab-handwriting",
+    "category": "control",
+    "name": [
+      "Panda + Allegro · Handwriting",
+      "Panda 与 Allegro · 拾笔书写"
+    ],
+    "author": "Ziyang Song",
+    "year": 2027,
+    "summary": [
+      "The robot picks a pen up from a desk and copies a line of text from a grayscale image. It has to leave a legible mark and lift the pen at the end.",
+      "机械手从桌上拾起笔，照着灰度图书写一行文字。它需要留下可辨认的字迹，并在结束时提笔。"
+    ],
+    "detail": [
+      "No character codes or stroke paths are supplied. The controller estimates where to grasp the pen from delayed camera measurements and sends 23 joint targets every 10 ms. It gets no ink or pressure feedback.",
+      "输入不含字符编码或笔画路径。控制器利用有延迟的相机观测估计抓取位置，每 10 毫秒给出 23 个关节目标角。书写时没有墨迹或压力反馈。"
+    ],
+    "note": [
+      "The author’s 140 local trials passed, including 32 with 新年好 and 108 with other layouts or text. The formal evaluation uses fresh starts. The submitted file occupies 7,559 bytes and expands to 13,507 bytes.",
+      "作者的 140 次本地试写均通过，其中 32 次写「新年好」，另有 108 次测试其他内容或版式。正式验收会另抽开局。提交文件占 7,559 字节，展开后为 13,507 字节。"
+    ],
+    "links": {
+      "Project": "https://github.com/zysilm/heuristic-learning-lab/tree/5933bddd1261942bdd7af36b4813228f6747e1be/projects/panda_allegro_handwriting",
+      "Task": "https://github.com/zysilm/heuristic-learning-lab/blob/5933bddd1261942bdd7af36b4813228f6747e1be/projects/panda_allegro_handwriting/workspace/TASK.md",
+      "Session": "https://github.com/zysilm/heuristic-learning-lab/blob/5933bddd1261942bdd7af36b4813228f6747e1be/sessions/panda_allegro_handwriting/20270101-165415-517bb5.zip",
+      "HL Lab": "https://github.com/zysilm/heuristic-learning-lab/tree/5933bddd1261942bdd7af36b4813228f6747e1be/",
+      "X": "https://x.com/zysilm/status/2139054113400762707"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/zysilm/heuristic-learning-lab/blob/5933bddd1261942bdd7af36b4813228f6747e1be/README.md#L21-L36",
+      "why": [
+        "Song’s HL Lab records how a coding agent uses simulation results to revise each controller.",
+        "HL Lab 记录了编码智能体根据仿真结果修改控制器的过程。"
+      ]
+    }
+  },
+  {
+    "id": "ethanol-window",
+    "category": "recognition",
+    "name": [
+      "EthanolLevel · Choosing a spectral window",
+      "EthanolLevel · 选择光谱窗口"
+    ],
+    "author": "fckmusk",
+    "year": 2027,
+    "summary": [
+      "Can a spectrum distinguish 38% alcohol from 40% through a bottle? Seven lines of Python use 470 consecutive readings to estimate the concentration and choose one of four labels.",
+      "隔着瓶身能分清 38% 和 40% 的酒精吗？七行 Python 用连续 470 个光谱读数估计浓度，再从四种标签里选一个。"
+    ],
+    "detail": [
+      "A search compared 116 candidates over 20 rounds. The short version fits ridge regression on 504 training spectra and rounds its estimate to the nearest of 35%, 38%, 40% and 45%. The test bottles are different types.",
+      "20 轮搜索共比较 116 个候选方案。短版用 504 条训练光谱拟合岭回归，再把估计浓度归到 35%、38%、40% 和 45% 中最近的一档。测试集使用不同类型的瓶子。"
+    ],
+    "note": [
+      "The primary model selected before testing got 477 of 500 correct. The seven-line comparison got 479. The author highlighted the shorter one after seeing the test results. Data preparation and library code are separate.",
+      "测试前选定的主模型答对 477/500。事先列入对比的七行版本答对 479/500，作者看到测试结果后选择重点展示短版。数据准备和库实现另计。"
+    ],
+    "links": {
+      "Project": "https://github.com/troy-writes-code/ethanol-in-7-lines/tree/439c94b1b1b794add5d1607d347da0983bfa5d5f",
+      "Code": "https://github.com/troy-writes-code/ethanol-in-7-lines/blob/439c94b1b1b794add5d1607d347da0983bfa5d5f/ridge958.py",
+      "Verification": "https://github.com/troy-writes-code/ethanol-in-7-lines/blob/439c94b1b1b794add5d1607d347da0983bfa5d5f/verify.py",
+      "Method": "https://github.com/troy-writes-code/ethanol-in-7-lines/blob/439c94b1b1b794add5d1607d347da0983bfa5d5f/README.md#L51-L57",
+      "Data": "https://www.timeseriesclassification.com/description.php?Dataset=EthanolLevel",
+      "X": "https://x.com/fckmuskmusk48/status/2139052625245176151"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/fckmuskmusk48/status/2139052625245176151",
+      "why": [
+        "The author credits Heuristic Learning for finding the spectral window. The coefficients are fitted by ridge regression.",
+        "作者明确说明用启发式学习找光谱窗口。回归系数仍由岭回归拟合。"
       ]
     }
   }

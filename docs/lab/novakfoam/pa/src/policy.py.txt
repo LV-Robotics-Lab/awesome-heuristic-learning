@@ -1,0 +1,526 @@
+from dataclasses import dataclass
+from functools import lru_cache
+from math import acos, asin, atan2, cos, degrees, hypot, pi, radians, sin
+import cv2
+import numpy as np
+
+LETTERS = ("P","A")
+OBB = {"P":(94,67), "A":(90,83)}
+ORTHO = np.array([[0.,-1.,245.],[-1.,0.,360.],[0.,0.,1.]])
+MAX_MOVES, NO_PROGRESS = 150, 28
+
+# -------- 字形坐标为右、下，单位 mm，原点为外框中心 --------
+SHAPES = {
+    "P": [[(-31,-42),(3,-42),(14,-40),(23,-35),(29,-27),(31,-16),(29,-5),
+           (23,3),(14,9),(4,11),(-14,11),(-14,42),(-31,42)],
+          [(-14,-28),(3,-28),(10,-26),(14,-21),(15,-15),(13,-9),(9,-5),(3,-3),(-14,-3)]],
+    "A": [[(-11,-42),(10,-42),(38,42),(20,42),(14,22),(-14,22),(-20,42),(-38,42)],
+          [(-1,-25),(1,-25),(10,8),(-10,8)]]
+}
+
+def wrap(a):
+    return (a+180.)%360.-180.
+
+def rot(deg):
+    t=radians(deg)
+    return np.array([[cos(t),-sin(t)],[sin(t),cos(t)]])
+
+def box(label,pose):
+    x,y,yaw=pose
+    h,w=OBB[label]
+    return np.array([(-h,-w),(-h,w),(h,w),(h,-w)],float)*.5@rot(yaw).T+[x,y]
+
+def gap(a,b):
+    # -------- 有向矩形的分离轴下界 --------
+    axes=np.vstack((a[1:3]-a[:2],b[1:3]-b[:2]))
+    axes/=np.linalg.norm(axes,axis=1)[:,None]
+    pa,pb=axes@a.T,axes@b.T
+    return float(np.maximum(pa.min(1)-pb.max(1),pb.min(1)-pa.max(1)).max())
+
+@lru_cache(maxsize=2048)
+def template(label,yaw,scale):
+    mask=np.zeros((144,144),np.uint8)
+    for i,path in enumerate(SHAPES[label]):
+        pts=np.rint(np.asarray(path)@rot(-yaw).T*scale+72).astype(np.int32)
+        cv2.fillPoly(mask,[pts],int(i==0))
+    m=cv2.moments(mask)
+    return mask,int(m["m00"]),np.array([m["m10"],m["m01"]])/m["m00"]-72
+
+def fit(label,mask,c):
+    x,y,w,h=cv2.boundingRect(mask)
+    m=cv2.moments(mask)
+    n=int(m["m00"])
+    if not 1650<=n<=5650 or max(w,h)>130:
+        return None
+    center=np.array([m["m10"],m["m01"]])/n
+    pad=cv2.copyMakeBorder(mask,104,104,104,104,cv2.BORDER_CONSTANT)
+    fov=None
+    if y+h>=250:
+        fov=cv2.warpPerspective(np.ones((720,1280),np.uint8),ORTHO@np.array(c["uv_to_mm"]),(490,330),flags=cv2.INTER_NEAREST)
+        fov=cv2.copyMakeBorder(fov,104,104,104,104,cv2.BORDER_CONSTANT)
+    def score(yaw,scale,margin):
+        mat,area,delta=template(label,yaw,scale)
+        pt=np.rint(center-delta).astype(int)
+        u,v=pt+32
+        obs=pad[v-margin:v+144+margin,u-margin:u+144+margin]
+        if fov is not None and margin>=5:
+            valid=fov[v-margin:v+144+margin,u-margin:u+144+margin]
+            hits=np.rint(cv2.matchTemplate(obs,mat,cv2.TM_CCORR))
+            visible=np.rint(cv2.matchTemplate(valid,mat,cv2.TM_CCORR))
+            ious=hits/np.maximum(n+visible-hits,1)
+            ious[visible<.72*area]=0
+            _,val,_,loc=cv2.minMaxLoc(ious)
+            pt+=np.array(loc)-margin
+            return val,wrap(yaw),scale,int(pt[0]),int(pt[1])
+        if margin:
+            _,val,_,loc=cv2.minMaxLoc(cv2.matchTemplate(obs,mat,cv2.TM_CCORR))
+            pt+=np.array(loc)-margin
+            hit=round(val)
+        else:
+            hit=cv2.countNonZero(cv2.bitwise_and(obs,mat))
+        return hit/(area+n-hit),wrap(yaw),scale,int(pt[0]),int(pt[1])
+    best=max(score(y,1.,0) for y in range(-180,180,6))
+    best=max(score(best[1]+d,scale,5) for d in (-6,-3,0,3,6) for scale in (.94,1.,1.06,1.12))
+    best=max([best]+[score(best[1]+d,best[2],5) for d in (-2,-1,1,2)])
+    if best[0]<.74 and y+h>=250:
+        # -------- 画面下沿截断字形，质心偏向视野中央，放宽平移配准 --------
+        best=max([best]+[score(best[1]+d,scale,19)
+                         for d in range(-16,17,2) for scale in (.94,1.,1.06)])
+    return best
+
+def ortho(frame,c):
+    if frame.shape!=(720,1280,3):
+        raise ValueError(frame.shape)
+    return cv2.warpPerspective(frame,ORTHO@np.array(c["uv_to_mm"]),(490,330))
+
+def masks(frame,c):
+    hsv=cv2.cvtColor(ortho(frame,c),cv2.COLOR_BGR2HSV)
+    h,s,v=cv2.split(hsv)
+    vivid=(s>=70)&(v>=27)
+    # -------- 高光降低饱和度，阴影靠色相区分 --------
+    vivid|=(s>=45)&(v>=210)
+    kernel=np.ones((3,3),np.uint8)
+    for k,b in (("P",(h<=12)|(h>=165)),("A",(h>=13)&(h<=38)),("C",(h>=40)&(h<=87))):
+        m=cv2.morphologyEx((vivid&b).astype(np.uint8),cv2.MORPH_OPEN,kernel)
+        yield k,cv2.morphologyEx(m,cv2.MORPH_CLOSE,kernel)
+
+def detect_letters(frame,c):
+    found={}
+    for k,m in masks(frame,c):
+        if k not in LETTERS:
+            continue
+        if any(max(item[2:4])>130 and item[4]>=1650 for item in cv2.connectedComponentsWithStats(m)[2][1:]):
+            m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)))
+        n,l,st,cen=cv2.connectedComponentsWithStats(m)
+        hits=[]
+        for j in range(1,n):
+            if st[j,4]<1650:
+                continue
+            r=fit(k,(l==j).astype(np.uint8),c)
+            if r is not None and r[0]>=.58:
+                iou,ang,scale,u,v=r
+                hits.append(dict(x=360-v,y=245-u,yaw=ang,iou=iou,scale=scale,area=int(st[j,4])))
+        if len(hits)==1:
+            found[k]=hits[0]
+    return found
+
+def poses(det):
+    return {k:(d["x"],d["y"],d["yaw"]) for k,d in det.items()}
+
+def error(a,b):
+    return hypot(a[0]-b[0],a[1]-b[1]),abs(wrap(a[2]-b[2]))
+
+def evaluate(det,c):
+    p=poses(det)
+    if set(p)!=set(LETTERS):
+        return {"pass":False,"missing":sorted(set(LETTERS)-set(p))}
+    per={k:error(p[k],c["goal_poses_mm_deg"][k]) for k in LETTERS}
+    order=p["P"][1]>p["A"][1]
+    clearance=gap(box("P",p["P"]),box("A",p["A"]))
+    ok=order and clearance>0 and all(r<=c["success_criteria"]["max_pos_err_mm"] and a<=c["success_criteria"]["max_yaw_err_deg"] for r,a in per.values())
+    return {"pass":bool(ok),"order":bool(order),"gap_mm":clearance,"errors_mm_deg":per}
+
+def settled(samples,c,elapsed):
+    if any(set(d)!=set(LETTERS) for d in samples) or len(samples)<2:
+        return {"pass":False,"reason":"缺失或样本不足"}
+    pp=list(map(poses,samples))
+    drift=np.max([error(a[k],b[k]) for a in pp for b in pp for k in LETTERS],axis=0)
+    result=evaluate(samples[-1],c)
+    ok=all(evaluate(d,c)["pass"] for d in samples) and elapsed>=c["success_criteria"]["settle_sec"] and drift[0]<=c["success_criteria"]["drift_mm"] and drift[1]<=c["success_criteria"]["drift_deg"]
+    return {**result,"pass":bool(ok),"drift_mm_deg":drift.tolist(),"settle_s":elapsed}
+
+# -------- 笔画中心、夹持法向、厚度 --------
+STROKES={"P":((-27,22,90,20),(13,22,90,20),(-4,3,0,14)),
+         "A":((-28,25,73,17),(-28,-25,-73,17),(-15,0,0,14),(29,0,90,28))}
+L1,L2=hypot(28,112.57),hypot(134.9,5.2)
+A1,A2=atan2(112.57,28),atan2(5.2,134.9)
+ROLL=2*atan2(.0172091,.706897)
+
+def world(label,pose,i):
+    x,y,t=pose
+    a,b,angle,width=STROKES[label][i]
+    return (x,y)+rot(t)@[a,b],t+angle,width
+
+def perturb(k):
+    if not k:
+        return (0.,0.,0.,0.)
+    radius=1.25+((k*7)%20)*.1
+    t=k*2.399963
+    return (radius*cos(t),radius*sin(t),(1.8,-1.2,1.2,-2.2,.6,-.4,-1.7)[(k-1)%7],
+            (-1 if k%2 else 1)*(2+(k*3%6)*.5))
+
+def unique(pick,past):
+    x,y,z=pick
+    return all(abs(z-t)>=.6 or hypot(x-a,y-b)>=1 for a,b,t in past)
+
+def q6(tk,c):
+    return (tk-c["zero_ticks"][5])/c["ticks_per_rad"]
+
+def solve(x,y,z,yaw,gap,jaw,c):
+    # -------- 单边动爪，闭合时手腕同步平移半个余量 --------
+    a=radians(yaw)
+    x-=(gap-15.8)*.5*cos(a)+.18*sin(a)
+    y-=(gap-15.8)*.5*sin(a)-.18*cos(a)
+    r=hypot(x,y)
+    if r<70:
+        return
+    head=atan2(y,x)+asin(.1778/r)
+    roll=(a-head+ROLL+c["wrist_roll_offset_rad"]+pi)%(2*pi)-pi
+    if not -2.987<=roll<=-.014:
+        return
+    r=(r*r-.1778**2)**.5-30.3992
+    h=z+40.9
+    d=(r*r+h*h-L1*L1-L2*L2)/(2*L1*L2)
+    if abs(d)>=1:
+        return
+    el=acos(d)
+    alpha=atan2(h,r)+atan2(L2*sin(el),L1+L2*cos(el))
+    shoulder=A1-alpha
+    flex=A2+el-A1
+    q=(-head,shoulder,flex,pi/2-shoulder-flex,roll,jaw)
+    if all(lo<=v<=hi for v,lo,hi in zip(q,c["joint_lo_rad"],c["joint_hi_rad"])):
+        return np.array(q)
+
+def aperture(ticks,c):
+    return (ticks-c["jaw_free_zero_ticks"])/c["jaw_ticks_per_mm"]
+
+def opening_ticks(width,c,tight=False):
+    floor=c["open_tight_min"] if tight else c["open_normal_min"]
+    return max(floor,min(c["open_max"],round(c["jaw_free_zero_ticks"]+width*c["jaw_ticks_per_mm"])))
+
+def fingertip_gap(center,yaw,opening,obstacle):
+    # -------- 两侧爪垫及开合扫过的范围 --------
+    u,v=rot(yaw).T
+    delta=obstacle-center
+    lo,hi=sorted((float(min(delta@v)),float(max(delta@v))))
+    if lo>=13 or hi<=-13:
+        return max(lo,-hi)-11
+    extent=opening*.5+9
+    corners=np.array([center+dx*u+dy*v for dx,dy in ((-extent,-10),(extent,-10),(extent,10),(-extent,10))])
+    return gap(corners,obstacle)
+
+@dataclass
+class Move:
+    label:str
+    src:tuple
+    dst:tuple
+    slot:int
+    pick:tuple
+    drop:tuple
+    perturb:tuple
+    slack:float
+    stage:bool
+    steps:tuple
+    cost:float
+
+def contact_ok(move,ticks,load,c):
+    width=STROKES[move.label][move.slot][3]
+    return bool(1795<ticks<=c["id6_closed_stop_ticks"]+10.9*width+14 and abs(load)>=50)
+
+def compressed(move,ticks,load,c):
+    return ticks>1795 and abs(load)>=120 and not contact_ok(move,ticks,load,c)
+
+def empty_release(steps):
+    # -------- 原位先解除垫面负载，固定腕部缓慢张爪，再退到正上方 --------
+    pressure=steps["grip_close"]*.42+steps["test_lift"]*.58
+    opened=pressure.copy()
+    opened[5]=steps["above"][5]
+    return (("unload",pressure),("open_in_place",opened),("above",steps["above"]),
+            ("orient",steps["orient"]),("return",steps["return"]),("park",steps["park"]))
+
+def height(q):
+    s,e,w=q[1:4]
+    return 119+L1*sin(A1-s)+L2*sin(A2-s-e)-159.9*sin(s+e+w)
+
+def bound_pick(steps,c,tip_z):
+    # -------- 统一裁定全部补偿后的指尖高度，预留编码器量化余量 --------
+    base=c["grasp_z_mm"]
+    for name,above in (("descend_pick","above"),("grip_close","test_lift")):
+        q=steps[name].copy()
+        delta=steps[above]-q
+        ceiling=base+1.45 if tip_z>=base else max(base-1.85,tip_z+.35)
+        target=np.clip(height(q),base-1.85,ceiling)
+        for _ in range(4):
+            dz=height(q+.01*delta)-height(q)
+            if dz<.01:
+                raise ValueError("非竖直进给")
+            q+=delta*((target-height(q))*.01/dz)
+        if not np.all((q>=c["joint_lo_rad"])&(q<=c["joint_hi_rad"])):
+            raise ValueError("抓取补偿越限")
+        actual=(np.rint(np.asarray(c["zero_ticks"])+q*c["ticks_per_rad"])-c["zero_ticks"])/c["ticks_per_rad"]
+        if not base-2.2<=height(actual)<=base+1.8:
+            raise ValueError(("量化后高度",height(actual)))
+        steps[name]=q
+
+def relieve(steps,observed,c,tip_z):
+    # -------- 下探末端的额外垂直跟踪误差对应受压，退到刚接触处上方 --------
+    touch=steps["descend_pick"]
+    excess=height(observed)-height(touch)
+    if excess<.75:
+        return 0.
+    delta=min(3.2,excess+.65)
+    for key,to in (("descend_pick","above"),("grip_close","test_lift"),("descend_place","transfer"),("grip_open","retreat")):
+        scale=delta/(height(steps[to])-height(steps[key]))
+        steps[key]=steps[key]+scale*(steps[to]-steps[key])
+    bound_pick(steps,c,tip_z)
+    return float(delta)
+
+def trim_pitch(steps,observed,c,tip_z):
+    # -------- 空载到达上方后，仅用编码器静差补偿负载下垂 --------
+    error=steps["above"][1:4]-np.array(observed)[1:4]
+    adjust=np.clip(error*.92,-.022,.022)
+    for name in ("descend_pick","grip_close","test_lift","lift","transfer","descend_place","grip_open","retreat"):
+        q=steps[name].copy()
+        q[1:4]=np.clip(q[1:4]+adjust,c["joint_lo_rad"][1:4],c["joint_hi_rad"][1:4])
+        steps[name]=q
+    bound_pick(steps,c,tip_z)
+
+def move_waypoints(move,c):
+    return move.steps
+
+def make_move(k,src,dst,other,c,*,past=(),stage=False,allowed=None):
+    src,dst=tuple(src),tuple(dst)
+    neighbor="A" if k=="P" else "P"
+    obstacle=box(neighbor,other)
+    if gap(box(k,dst),obstacle)<7:
+        return
+    best=None
+    nslots=len(STROKES[k])
+    for offset in range(nslots):
+        slot=(len(past)+offset)%nslots
+        xy,yaw,w=world(k,src,slot)
+        dest,_,_=world(k,dst,slot)
+        delta=wrap(dst[2]-src[2])
+        if allowed and not allowed(xy,dest):
+            continue
+        if hypot(*dest)>229 or hypot(*xy)>233:
+            continue
+        for j in range(64 if past else 1):
+            dx,dy,dz,da=perturb(len(past)+j)
+            pick=xy+[dx,dy]
+            drop=dest+rot(delta)@[dx,dy]
+            z=c["grasp_z_mm"]+dz
+            point=(*map(float,pick),z)
+            if not unique(point,past) or (allowed and not allowed(pick,drop)):
+                continue
+            if stage and hypot(*drop)>226:
+                continue
+            if not 93<=hypot(*pick)<=232 or not 93<=hypot(*drop)<=230:
+                continue
+            yaw0=yaw+da
+            # -------- 对开口取整后重新计算爪尖包络，定爪在负法向 --------
+            open_tk=opening_ticks(w+c["slack_mm"],c)
+            while True:
+                opening=aperture(open_tk,c)
+                free=min(fingertip_gap(pick,yaw0,opening,obstacle),
+                         fingertip_gap(drop,yaw0+delta,opening,obstacle))
+                if free>=4 or open_tk==c["open_tight_min"]:
+                    break
+                open_tk=opening_ticks(opening-2*(4.5-free),c,True)
+            if free<4 or opening<w+7:
+                continue
+            slack=opening-w
+            firm=q6(c["close_ticks_firm"],c)
+            opened=q6(open_tk,c)
+            lz,pz=c["lift_z_mm"],c["place_z_mm"]
+            found=False
+            for flip in (0,180):
+                ya=yaw0+flip
+                yb=ya+delta
+                params=((pick,lz,ya,w+slack,opened),(pick,z,ya,w+slack,opened),
+                        (pick,z,ya,w,firm),(pick,lz,ya,w,firm),
+                        (drop,lz,yb,w,firm),(drop,pz,yb,w,firm),
+                        (drop,pz,yb,w+slack,opened),(drop,lz,yb,w+slack,opened))
+                qs=[]
+                for pos,height,angle,g,qjaw in params:
+                    q=solve(*pos,height,angle,g,qjaw,c)
+                    if q is None:
+                        break
+                    qs.append(q)
+                if len(qs)!=8:
+                    continue
+                if abs(wrap(degrees(qs[4][4]-qs[3][4]-qs[4][0]+qs[3][0])-delta))>.6:
+                    continue
+                # -------- 高位再转底座，末端在同一侧进出 --------
+                def raised(q):
+                    return np.array([q[0],-.45,.15,1.20,q[4],q[5]])
+                park=np.asarray(c["park_q_rad"])
+                test_lift=solve(*pick,z+9,ya,w,firm,c)
+                if test_lift is None:
+                    continue
+                steps=(("rise",raised(park)),("orient",raised(qs[0])),
+                       ("above",qs[0]),("descend_pick",qs[1]),("grip_close",qs[2]),
+                       ("test_lift",test_lift),*zip(("lift","transfer","descend_place","grip_open","retreat"),qs[3:]),
+                       ("clear",raised(qs[-1])),("return",raised(park)),("park",park))
+                risk=max(0,29-free)*.45+abs(qs[3][4]-qs[4][4])+max(abs(q[4]+1.5) for q in qs)
+                # -------- 优先开放端，窄孔只作为受限姿态的备选 --------
+                penalty={"P":(0.,4.,23.),"A":(0.,0.,31.,46.)}[k][slot]
+                if src[0]<124 and pick[0]<124:
+                    penalty+=18
+                repeated=sum(hypot(point[0]-u,point[1]-v)<9 for u,v,_ in past)
+                cost=risk+penalty+offset*.9+repeated*13+j*.03
+                if best is None or cost<best.cost:
+                    best=Move(k,src,dst,slot,point,(*map(float,drop),pz),(dx,dy,dz,da),
+                              slack,stage,steps,cost)
+                found=True
+            if found:
+                break
+    return best
+
+def park_clear(label,pose):
+    # -------- 后靠和卸力时，固定爪沿基座中线的投影 --------
+    local=rot(-pose[2])@(np.array([91.,4.])-pose[:2])
+    d=np.maximum(abs(local)-np.array(OBB[label])/2,0.)
+    return hypot(*d)>17.
+
+def _find_staging_pose(k,src,other,goal,other_goal,c,past=(),avoid=()):
+    # -------- 前向检查中转后的两段可行性 --------
+    n="A" if k=="P" else "P"
+    blocked=gap(box(k,goal),box(n,other))<7
+    if blocked:
+        centers=[(138,158),(138,-158),(158,157),(158,-157),(120,166),(120,-166),(240,0),(228,0)]
+    else:
+        centers=[goal[:2],src[:2],(175,goal[1]),(146,115),(146,-115),(181,32),(181,-32),(185,0),(124,145),(124,-145)]
+    middle=wrap(src[2]+wrap(goal[2]-src[2])*.5)
+    angles=(0,180,middle,90,-90,45,-45,135,-135) if blocked else (middle,45,-45,90,-90,135,-135,0,180)
+    if blocked:
+        centers=[(135,146),(135,-146),(130,148),(130,-148),(136,152),(136,-152),*centers]
+        centers.sort(key=lambda xy:hypot(xy[0]-src[0],xy[1]-src[1]))
+        angles=tuple(sorted(angles,key=lambda v:abs(wrap(v-src[2]))))
+    best=None
+    for yaw in (*angles,*range(-165,180,15)):
+        for x,y in centers:
+            dst=(x,y,yaw)
+            if any(error(dst,a)[0]<12 and error(dst,a)[1]<12 for a in (src,*avoid)):
+                continue
+            b=box(k,dst)
+            if not park_clear(k,dst) or b[:,0].min()<71 or abs(b[:,1]).max()>203 or gap(b,box(n,other))<10:
+                continue
+            if blocked and gap(b,box(n,other_goal))<12:
+                continue
+            if not blocked and error(dst,goal)[1]>=max(115,error(src,goal)[1]-8):
+                continue
+            m=make_move(k,src,dst,other,c,past=past,stage=True)
+            if not m:
+                continue
+            successor=make_move(k,dst,goal,other_goal if blocked else other,c)
+            if not successor:
+                continue
+            if successor.slot>=2:
+                m.cost+=18
+            if blocked and not make_move(n,other,other_goal,dst,c):
+                # -------- 另一字母也需换手时，至少给出不相交的第二步 --------
+                if not any(make_move(n,other,(*other_goal[:2],a),dst,c,stage=True)
+                           and make_move(n,(*other_goal[:2],a),other_goal,dst,c)
+                           for a in (90,-90,45,-45,135,-135,0)):
+                    continue
+            if best is None or m.cost<best.cost:
+                best=m
+            if m.slot<2 and m.cost<12:
+                return m
+        if best is not None and best.cost<18:
+            return best
+    return best
+
+class Session:
+    def __init__(self,c):
+        self.c=c
+        self.tried_picks={k:[] for k in LETTERS}
+        self.bias={k:np.zeros(3) for k in LETTERS}
+        self.staged={k:[] for k in LETTERS}
+        self.no_progress=0
+
+    def next_move(self,det):
+        if set(det)!=set(LETTERS) or self.no_progress>=NO_PROGRESS:
+            return
+        p=poses(det)
+        goals=self.c["goal_poses_mm_deg"]
+        if evaluate(det,self.c)["pass"]:
+            return
+        jobs=[]
+        for k,n in (("P","A"),("A","P")):
+            r,a=error(p[k],goals[k])
+            if r<=self.c["success_criteria"]["max_pos_err_mm"] and a<=self.c["success_criteria"]["max_yaw_err_deg"]:
+                continue
+            dst=tuple(np.array(goals[k])+self.bias[k])
+            jobs.append((k,n,dst))
+        direct=[]
+        for k,n,dst in jobs:
+            m=make_move(k,p[k],dst,p[n],self.c,past=self.tried_picks[k])
+            if m:
+                direct.append(m)
+        if direct:
+            committed=[m for m in direct if self.staged[m.label] and not self.tried_picks[m.label] and m.slot<2]
+            if committed:
+                return min(committed,key=lambda m:m.cost)
+            chosen=min(direct,key=lambda m:m.cost+len(self.tried_picks[m.label]))
+            if chosen.cost<21:
+                return chosen
+        jobs.sort(key=lambda j:(gap(box(j[0],j[2]),box(j[1],p[j[1]]))<7,len(self.staged[j[0]])))
+        via=[]
+        for k,n,dst in jobs:
+            if direct and all(m.label!=k for m in direct):
+                continue
+            m=_find_staging_pose(k,p[k],p[n],dst,goals[n],self.c,
+                                 self.tried_picks[k],self.staged[k][-6:])
+            if m:
+                via.append(m)
+                if m.cost<8 and not direct and not self.staged[k] and p[k][0]<124:
+                    return m
+        choices=direct+via
+        if choices:
+            return min(choices,key=lambda m:m.cost+(8+14*len(self.staged[m.label]) if m.stage else 0)
+                       + (14 if m.stage and error(m.src,m.dst)[0]<25 and error(m.src,m.dst)[1]<20 else 0))
+
+    def observe(self,m,before,after,held):
+        k=m.label
+        p,b=poses(after),poses(before)
+        n="A" if k=="P" else "P"
+        if k not in p or n not in p:
+            self.tried_picks[k].append(m.pick)
+            self.no_progress+=1
+            return
+        moved,turned=error(p[k],m.src)
+        err,ang=error(p[k],m.dst)
+        nr,na=error(p[n],b[n])
+        failed=not held or (moved<3 and turned<3)
+        if failed:
+            self.tried_picks[k].append(m.pick)
+            self.no_progress+=1
+            return
+        if m.stage and (err>22 or ang>20):
+            self.no_progress+=1
+        else:
+            self.no_progress=0
+        if m.stage:
+            self.staged[k].extend((m.src,m.dst))
+        if err>22 or ang>20:
+            self.tried_picks[k].append(m.pick)
+        if (not m.stage and err<=12 and ang<=10 and nr<3 and na<3 and
+                min(after[k]["iou"],before[k]["iou"])>=.72 and moved>=8):
+            residual=np.array(m.dst)-np.array(p[k])
+            residual[2]=wrap(residual[2])
+            self.bias[k]=np.clip(.6*self.bias[k]+.55*residual,[-6,-6,-5],[6,6,5])
+
+def plan_next_move(det,c):
+    return Session(c).next_move(det)

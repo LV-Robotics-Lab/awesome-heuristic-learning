@@ -34,6 +34,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The programs use two rounds of built-in proposals. Separate diagnostics show the first lander update and three rejected proposals. These simulations test fixed controllers without model calls or hardware.',
       '控制器来自两轮内置候选。额外诊断展示着陆器的第一次更新，以及另三项被拒候选。仿真测试使用冻结程序，不调用语言模型，也不涉及实机。'),
     'loopback/README.md','loopback/results.csv');
+  if(id==='flight-lab')return row('QuadRace · Xijie Huang · C++ · 100 Hz',
+    t('Across 120 paired simulations Compact finished 120/120 in both Chrome and native C++. Perf finished 118/120 on both platforms. Two outcomes changed. On dev seed 620005 only Chrome finished. On the generated slalom with seed 910008 only native C++ finished.',
+      '同一批 120 个开局，Compact 在 Chrome 和原生 C++ 中均完赛 120/120。Perf 两端都是 118/120，但有两局结局相反。开发集 620005 只有 Chrome 完赛，生成的蛇形赛道 910008 只有原生版完赛。'),
+    t('Both C++ controllers receive 20 values, including two gates. We ran 72 public scenarios and 48 generated ones, separate from the author’s blind test and from Chen Feng’s drone. The browser executed 675,061 physical steps. Forecasts run inside Perf and do not advance the aircraft.',
+      '两个 C++ 飞控都能读到 20 个值，其中包含两道门的信息。复测包含 72 个公开场景和 48 个生成场景，独立于作者盲测和冯宸的另一套飞控。浏览器共推进 675,061 个物理步，Perf 的内部预演不推进飞机。'),
+    'flight-lab/README.md','flight-lab/results.csv');
   if(id==='q4flight')return row('Q4 · ZHT1235456 · MuJoCo 4.2.0',
     t('Native MuJoCo and Chrome each cleared 64/64 perturbed starts. In a separate 100-lap run each crossed 1,600 gates and completed 10,100 rolls without a contact. The smallest sampled gap was 2.929 mm in that run.',
       '原生 MuJoCo 和 Chrome 分别通过 64/64 次扰动开局。另一次连续 100 圈实验中，两端都穿过 1,600 道门、完成 10,100 次横滚，零接触。该次最小采样间距为 2.929 毫米。'),
@@ -232,6 +238,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('156/160 phase schedules matched. Live commands differ. On the author’s recorded inputs all 1,519 recomputed components matched between these two runs.',
       '阶段时刻 156/160 一致，闭环连续指令存在差异。另用作者记录的同一组输入，两端重算的 1,519 个动作分量逐值相同。'),
     'libero67/README.md','libero67/pairs.csv',t('Paired runs','逐局对照'));
+  if(id==='novak-jepa'&&new URLSearchParams(location.search).get('foam')==='pa')return row(t('SO-101 · P+A V9','SO-101 · P+A V9'),
+    t('The author and our native rerun each passed 19/20, failing on 116. Chrome passed 19/20 but missed A in its camera check on 109. On 116 it recovered after two extra attempts. With identical inputs the planners agreed on all 123 decisions.',
+      '作者与本地原生复测均通过 19/20，116 失败。Chrome 实时取景通过 19/20，109 视觉漏检 A，116 多尝试两次后通过。固定输入时，两端 123 次规划结果全部一致。'),
+    t('Six starts also appear in regression tests. Simulation checks five readings over 1.6 s, including independent body poses. Novak reports 9/10 hardware trials under the V9 thresholds, or 7/10 on the same saved readings with earlier thresholds.',
+      '六个开局也用于回归测试。仿真在 1.6 秒内检查五组读数，另含独立的刚体位姿验收。作者报告真机按 V9 容差通过 9/10，将相同读数按早期容差复判为 7/10。'),
+    'novak-pa/README.md','../docs/lab/novakfoam/pa/pairs.json',t('20 paired runs','20 局对照'));
   if(id==='novak-jepa')return row(t('SO-101 · Four foam letters','SO-101 · 四个泡棉字母'),
     t('The published simulation and our native run passed 17/20. Chrome passed 16/20 with a live WebGL camera. Verdicts differed on seeds 101, 103 and 116. The separate hardware log contains two trials, one successful.',
       '公开仿真和原生复测均通过 17/20。Chrome 实时取景通过 16/20，种子 101、103、116 判定不同。另有两次真机记录，一次通过。'),

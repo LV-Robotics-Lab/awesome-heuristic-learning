@@ -2,15 +2,15 @@ import {view,tag} from '../program-view/view.js?v=novak1';
 import {sources,asset} from './assets.js';
 import {statements,order} from './source-map.js';
 import {guide,describe,f,vec,leg,verdict} from './guide.js';
-import {viewer} from './scene.js';
-import {lens} from './lens.js';
+import {viewer} from './scene.js?v=pa9';
+import {lens} from './lens.js?v=pa9';
 
 const letters=['J','E','P','A'];
 const sourceLine=pos=>statements[order[pos-1]][1];
 const looks=e=>e.kind==='plan';
-const caught=e=>e.kind==='hold'&&e.stage.endsWith(':grip_close');
+const caught=e=>e.kind==='contact'||e.kind==='hold'&&e.stage.endsWith(':grip_close');
 const feedback=e=>['lost','slip','update'].includes(e.kind);
-const decisions={plan:looks,grip:caught,check:feedback,retry:e=>e.kind==='slip',end:e=>e.last};
+const decisions={plan:looks,grip:caught,check:feedback,retry:e=>e.kind==='slip'||e.kind==='update'&&e.missed,end:e=>e.last};
 const splitAt=(r,e)=>e.kind==='plan'&&e.move===r?.first?.[0];
 function url(seed,cue,move){
   const u=new URL(location.href);
@@ -31,7 +31,7 @@ function frame(prev,e){
   }
   if(e.kind==='colors')s.mask=e.pixels;
   if(e.kind==='letters')s.found=e.found;
-  if(e.kind==='plan')s.plan=e.plan;
+  if(e.kind==='plan'){s.plan=e.plan;s.decision=null}
   if(e.kind==='stage')s.stage=e.stage;
   if(e.ctrl)s.ctrl=e.ctrl;
   if(feedback(e))s.decision=e;
@@ -62,17 +62,18 @@ function labels(s,t){
   return [l+' · '+(s.stage?leg(s.stage,t):plan.is_staging?t('Make space','先腾位置'):t('Move to goal','移到目标')),
     t('Grasp ','抓法 ')+'#'+plan.grasp_idx+' → '+vec(plan.dst_pose.slice(0,2),1)+' mm'];
 }
-function ui(t){
+function ui(t,letters){
   const choice=(cls,title,items)=>'<select class="nf-'+cls+'" aria-label="'+title+'">'+items.map(
     ([id,label])=>'<option value="'+id+'">'+label+'</option>').join('')+'</select>';
   const buttons=items=>items.map(([id,label])=>'<button type="button" data-nf="'+id+'">'+label+'</button>').join('');
   const top='<strong class="nv-title">SO-101 · JEPA</strong>'+
+    choice('foam',t('Foam task','泡棉任务'),[['jepa','JEPA · V5'],['pa','P+A · V9']])+
     choice('seed',t('Starting layout','初始布局'),Array.from({length:20},(_,i)=>[i+100,t('Seed ','种子 ')+(i+100)]))+
     '<button class="nf-record" type="button" aria-pressed="false">'+t('20 runs','20 局对照')+'</button>';
   const html='<div class="nf-board"><div class="nf-menu"><div>'+buttons([
     ['arm','3D'],['rgb','RGB'],['colors',t('Masks','掩膜')],['axes',t('Joints','关节')],['score',t('Score','判定')]])+'</div>'+
     choice('camera',t('Inspection camera','观察视角'),[['arm',t('Arm','全景')],['top',t('Top','俯视')],['grip',t('Grasp','抓取')]])+'</div>'+
-    '<div class="nf-body"><div class="nf-screen"><canvas class="nf-world" aria-label="'+t('Simulated SO-101 arm and four foam letters','仿真 SO-101 机械臂与四个泡棉字母')+'"></canvas>'+
+    '<div class="nf-body"><div class="nf-screen"><canvas class="nf-world" aria-label="'+t('Simulated SO-101 arm and foam letters','仿真 SO-101 机械臂与泡棉字母')+'"></canvas>'+
     '<div class="nf-image" hidden><canvas class="nf-photo"></canvas><small class="nf-image-text"></small></div>'+
     '<div class="nf-report" hidden></div></div><aside class="nf-side">'+
     '<button class="nf-preview" type="button"><span class="nf-shot"></span><canvas></canvas></button>'+
@@ -88,17 +89,24 @@ function ui(t){
   return {top,html};
 }
 
-function dashboard(api,data,choose){
+function dashboard(api,data,choose,pa){
   const {$,t}=api,box=$('.nf-pairs'),open=$('.nf-record');
   const buttons=[];
   const head=tag(box,'div','nf-nav');
-  tag(head,'strong','',t('Same 20 layouts','相同的 20 个开局'));
+  tag(head,'strong','',(pa?'P+A · V9':'JEPA · V5')+' · '+t('20 layouts','20 个开局'));
   const close=tag(head,'button','',t('Back','返回')+' ×');
   const wrap=tag(box,'div','nf-log');
-  tag(wrap,'p','',t('Native Python passed 17. Chrome passed 16. The verdict changed on three starts. Select any row to run that layout.',
+  const total=key=>data.rows.filter(r=>r[key].pass).length;
+  tag(wrap,'p','',pa?t(
+    'Python passed '+total('native')+'/20. Chrome passed '+total('browser')+'/20. These are fixed P+A layouts. Six also appear in regression tests. Select a row to run it.',
+    '原生 Python 通过 '+total('native')+'/20，Chrome 通过 '+total('browser')+'/20。P+A 使用固定开局，其中六个也用于回归。点击任意一行开始仿真。'
+  ):t('Native Python passed 17. Chrome passed 16. The verdict changed on three starts. Select any row to run that layout.',
     '原生 Python 通过 17 局，Chrome 通过 16 局。其中三局结论不同。点选任意一行可实跑该局。'));
   tag(wrap,'p','nf-muted',t('Each result shows the verdict and number of moves. The last column gives the first different letter, grasp or temporary placement. Your device may produce a different run.',
     '每格给出成败和搬运次数。末列标出两次运行首次选不同字母、抓法或临时位置的手数。当前设备可能得出不同的结果。'));
+  if(pa)tag(wrap,'p','nf-muted',t(
+    'The failures differ. Chrome missed A in the final camera check on 109 even though the letters were in place. On 116, the native run ended after four attempts. Chrome tried twice more and succeeded.',
+    '失败开局不同。109 已经摆好，但 Chrome 的最终视觉检查漏掉了 A。116 中原生程序在第四次尝试后停止，Chrome 又试了两次，最后通过。'));
   const cols=tag(wrap,'div','nf-comp nf-muted');
   for(const h of [t('Seed','种子'),t('Native','原生'),'Chrome',t('Split','分歧')])tag(cols,'span','',h);
   for(const row of data.rows){
@@ -110,7 +118,10 @@ function dashboard(api,data,choose){
     b.onclick=()=>{show(false);choose(row.seed)};
     buttons.push([b,row.seed]);
   }
-  tag(wrap,'p','nf-muted',t('With identical photographs and OpenCV 4.11, the two interpreters agreed on all 331 decisions. Here the camera and physics run afresh. Hardware logs cover two trials, one successful.',
+  tag(wrap,'p','nf-muted',pa?t(
+    'Hardware results are separate. Novak reports 9/10, including one aborted run as a failure. Rechecking the saved readings at earlier tolerances gives 7/10.',
+    '真机单独评测。Novak 报告 9/10，含一次中止计为失败。把同批观测按早期容差重新判定，结果为 7/10。'
+  ):t('With identical photographs and OpenCV 4.11, the two interpreters agreed on all 331 decisions. Here the camera and physics run afresh. Hardware logs cover two trials, one successful.',
     '同一批照片和 OpenCV 4.11 下，两种解释器的 331 次选择完全一致。这里相机与物理过程都会重新计算。另有两次真机记录，一次成功。'));
   function show(on){
     if(on){api.pause();for(const [b,id] of buttons)b.setAttribute('aria-current',String(id===Number($('.nf-seed').value)))}
@@ -122,7 +133,7 @@ function dashboard(api,data,choose){
   return show;
 }
 
-function report(el,tab,s,t){
+function report(el,tab,s,t,scorecard){
   el.replaceChildren();
   const line=(...fields)=>{
     const d=tag(el,'div','nf-line');
@@ -140,6 +151,7 @@ function report(el,tab,s,t){
   }else{
     const r=s?.test;
     tag(el,'strong','',t('Final errors · mm and degrees','最终误差 · 毫米和度'));
+    if(scorecard)return scorecard(el,s,line,t);
     if(!r){
       tag(el,'p','',t('After the last move, the arm parks for one second. The evaluator then compares the overhead estimate and simulator state to the four goals.',
         '最后一次搬运之后机械臂停靠一秒。评测器分别检查视觉和物理真值与四个目标的偏差。'));
@@ -159,7 +171,10 @@ function report(el,tab,s,t){
   }
 }
 
+const v5={asset,sources,labels,guide,describe,letters,order,statements,sourceLine};
 export async function mount(context){
+  const pa=new URLSearchParams(location.search).get('foam')==='pa';
+  const {asset,sources,labels,guide,describe,letters,order,statements,sourceLine,scorecard}=pa?await import('./pa/edition.js'):v5;
   const {tr:t,signal}=context;
   const [files,bytes]=await Promise.all([sources(signal),asset('pairs.json',signal)]);
   if(signal.aborted)return;
@@ -167,10 +182,11 @@ export async function mount(context){
   const calib=JSON.parse(files['calib_sim.json'].text);
   const link=files['policy.py'].link;
   return view(context,{
-    id:'novak-jepa',worker:new URL('../program-view/worker.js?v=foam1',import.meta.url),
-    style:new URL('style.css',import.meta.url),link,chunk:384,seekChunk:65,cycles:true,showInitial:true,
-    followFiles:true,delay:17,...ui(t),
-    note:t('The SO-101 sees the mat before and after each move. A slip can change the next grasp.','SO-101 在每次搬运前后看一眼垫子。滑脱后，下一次抓法可能改变。'),
+    id:'novak-jepa',noteId:pa?'novak-pa':'novak-jepa',worker:new URL('../program-view/worker.js?v=pa9'+(pa?'&foam=pa':''),import.meta.url),
+    style:new URL('style.css?v=pa9',import.meta.url),link,chunk:384,seekChunk:65,cycles:true,showInitial:true,
+    followFiles:true,delay:17,...ui(t,letters),
+    note:pa?t('Put the red P left of the yellow A. Seed 100 weakens the first grasp. Watch the jaw load and the next pick.',
+      '把红 P 放在黄 A 左边。种子 100 会减弱首次夹持。观察夹爪负载和下一次抓点。'):t('The SO-101 sees the mat before and after each move. A slip can change the next grasp.','SO-101 在每次搬运前后看一眼垫子。滑脱后，下一次抓法可能改变。'),
     traceNote:t('Actual calls from the Python simulation. The trace stops at selected results. Counts cover entries since the previous stop. One motor command spans ten 2 ms physics steps. Select a row to inspect its source or revisit that operation in this cycle.',
       '按真实的 Python 调用顺序，在选定的计算结果处停下。计数覆盖上一个停点后的函数调用。每条电机指令下有十个 2 毫秒的物理步。点击一行可看原文或回到本周期的相应操作。'),
     loading:t('Loading the SO-101, MuJoCo 3.15, Python and OpenCV…','正在加载 SO-101、MuJoCo 3.15、Python 和 OpenCV…'),
@@ -185,7 +201,8 @@ export async function mount(context){
         camera.value=atEnd?'top':'arm';world.set(camera.value);
       }
       const input=lens(api,calib);
-      const table=dashboard(api,data,choose);
+      const table=dashboard(api,data,choose,pa);
+      $('.nf-foam').value=pa?'pa':'jepa';
       const u=new URLSearchParams(location.search);
       const n=Number(u.get('seed')),g=Number(u.get('attempt'));
       const cue=u.get('cue')||'',wanted=Number.isInteger(g)&&g>0&&g<=100?g:1;
@@ -193,7 +210,7 @@ export async function mount(context){
       seed.value=String(first);
       const pair=()=>data.rows.find(r=>r.seed===+seed.value);
       const split=new Option(t('First split','首次分歧'),'split');
-      const fit=new Option(t('Compare E and P','比较 E 和 P'),'fit');
+      const fit=new Option(pa?t('Fit the P','匹配 P'):t('Compare E and P','比较 E 和 P'),'fit');
       jump.add(fit,2);jump.add(split,jump.options.length-1);
       const limits={...decisions,split:e=>splitAt(pair(),e),fit:e=>e.kind==='fit'&&e.letter==='P'};
       const lines=guide(t);
@@ -216,7 +233,7 @@ export async function mount(context){
       };
       next.onclick=()=>{
         const after=s?.e.kind==='plan'||s?.stage||s?.decision||s?.e.mode==='after';
-        const m=(s?.e.move||0)+(after?1:0);
+        const m=Math.max(1,(s?.e.move||0)+(after?1:0));
         api.forwardTo(looks);url(config.seed,'plan',m);
       };
       camera.onchange=camera.onpointerdown=()=>{free=true;world?.set(camera.value)};
@@ -234,11 +251,11 @@ export async function mount(context){
         $('.nf-world').hidden=tab!=='arm';$('.nf-image').hidden=!image;
         $('.nf-report').hidden=!stats;camera.hidden=tab!=='arm';
         if(tab==='arm')world?.paint(s);
-        if(stats)report($('.nf-report'),tab,s,t);
+        if(stats)report($('.nf-report'),tab,s,t,scorecard);
         input(s,tab);
         if(!s){
           $('.nf-time').textContent='—';$('.nf-move').textContent=t('Ready','就位');
-          $('.nf-title').textContent=t('Spell JEPA','排出 JEPA');$('.nf-detail').textContent='SO-101';
+          $('.nf-title').textContent=pa?t('P left · A right','P 左 A 右'):t('Spell JEPA','排出 JEPA');$('.nf-detail').textContent='SO-101';
         }else{
           const {e}=s,[name,description]=labels(s,t);
           $('.nf-title').textContent=name;$('.nf-detail').textContent=description;
@@ -248,7 +265,7 @@ export async function mount(context){
             $('.nf-detail').textContent=t('Recorded split · native ','对照分歧 · 原生 ')+act(native)+' · Chrome '+act(recorded);
           }
           $('.nf-title').dataset.status=e.last?(e.result.pass?'pass':'fail'):'';
-          $('.nf-time').textContent=f(e.kind==='model'?0:.4+e.tick*.02,2)+' s';
+          $('.nf-time').textContent=f(e.time??(e.kind==='model'?0:.4+e.tick*.02),2)+' s';
           $('.nf-move').textContent=e.last?t('Finished','结束'):e.mode==='rest'||e.mode==='verify'||(e.kind==='plan'&&!s.plan)?t('Check','验收'):e.move?t('Move ','搬运 ')+e.move:t('Set up','准备');
           bench.dataset.nfEvent=e.kind;bench.dataset.nfFrame=e.frame;bench.dataset.nfSeed=config.seed;
           bench.dataset.nfMove=e.move;bench.dataset.nfTime=e.tick;
@@ -273,13 +290,13 @@ export async function mount(context){
           return {seed:first};
         },
         landmark(){
-          if(Object.hasOwn(limits,cue)&&(cue!=='split'||pair()?.first))return e=>limits[cue](e)&&e.move>=wanted;
+          if(Object.hasOwn(limits,cue)&&(cue!=='split'||pair()?.first))return e=>limits[cue](e)&&(wanted===1||e.move>=wanted);
           return matchMedia('(prefers-reduced-motion: reduce)').matches?looks:null;
         },
         program(c){
           split.disabled=!pair()?.first;
           config=c;frames=[];s=null;table(false);world?.clear();adjustCamera(false);
-          return {file:'policy.py',size:'35,784 B',lines};
+          return {file:'policy.py',size:pa?'21,827 B':'35,784 B',lines};
         },
         sourceLine,
         statement(pos,path){

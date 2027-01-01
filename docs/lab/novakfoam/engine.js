@@ -4,12 +4,12 @@ import {text} from '../novak101/sources.js';
 import {physics} from './models.js';
 import {asset,sources} from './assets.js';
 
-export async function init(signal,{fast=true,armDot=true,review=false}={}){
+export const init=(signal,opts)=>simulateFoam(signal,{physics,sources,asset,bindLine,dir:'/novakfoam/'},opts);
+export async function simulateFoam(signal,{physics,sources,asset,bindLine,dir},{fast=true,armDot=true,review=false}={}){
   const [files,shim,stops,py,backend]=await Promise.all([
     sources(signal),asset('mujoco.py',signal),asset('stops.py',signal),
     runtime(['numpy','opencv-python']),physics(signal,{fast,armDot})
   ]);
-  const dir='/novakfoam/';
   py.FS.mkdirTree(dir+'model');
   for(const [path,f] of Object.entries(files))py.FS.writeFile(dir+path,f.text);
   py.FS.writeFile(dir+'mujoco.py',shim);

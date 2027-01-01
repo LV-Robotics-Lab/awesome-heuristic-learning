@@ -10,6 +10,7 @@ uniform vec3 tint,offset,scale,eye;
 uniform mat3 frame;
 uniform vec4 material;
 uniform vec2 energy;
+uniform vec4 lamp;
 out vec3 lit;
 out vec2 uv;
 void main(){
@@ -21,12 +22,12 @@ void main(){
     (-(farPlane+nearPlane)*delta.z-2.*farPlane*nearPlane)/(farPlane-nearPlane),-delta.z);
   uv=point.xy*material.zw*vec2(.5,-.5)-vec2(.5);
   vec3 view=normalize(-delta),n=normalize(axis*frame),key=vec3(0.,0.,1.);
-  vec3 spot=normalize(vec3(.2,0.,.9)-p);
+  vec3 spot=normalize(lamp.xyz-p);
   float cone=spot.z>.70710678?pow(spot.z,10.):0.;
   float d=max(0.,dot(n,spot)),z=max(0.,n.z);
   float s0=z>0.?pow(max(0.,dot(n,normalize(key+view))),material.y):0.;
   float s1=d>0.?pow(max(0.,dot(n,normalize(spot+view))),material.y):0.;
-  lit=clamp(tint*(.1+.4*z+cone*(energy.x+energy.y*d))+vec3(material.x*(.5*s0+cone*.06*s1)),0.,1.);
+  lit=clamp(tint*(.1+.4*z+cone*(energy.x+energy.y*d))+vec3(material.x*(.5*s0+cone*lamp.w*s1)),0.,1.);
 }`;
 const fragment=`#version 300 es
 precision highp float;
@@ -78,7 +79,7 @@ export function camera(scene,textures){
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  const u=Object.fromEntries(['tint','offset','scale','eye','frame','material','energy','mat'].map(s=>[s,gl.getUniformLocation(program,s)]));
+  const u=Object.fromEntries(['tint','offset','scale','eye','frame','material','energy','lamp','mat'].map(s=>[s,gl.getUniformLocation(program,s)]));
   const samples=Math.min(gl.getParameter(gl.MAX_SAMPLES),4);
   function target(layered){
     const fb=gl.createFramebuffer();
@@ -128,6 +129,7 @@ export function camera(scene,textures){
     gl.bindFramebuffer(gl.FRAMEBUFFER,multi);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform3fv(u.eye,cfg.camera);
+    gl.uniform4fv(u.lamp,scene.pa?[.21,0,.82,.02]:[.2,0,.9,.06]);
     gl.uniform2f(u.energy,cfg.ambient,cfg.diffuse);
     for(const g of scene.parts){
       const j=g.id,p=j*3,i=j*9;
@@ -138,7 +140,10 @@ export function camera(scene,textures){
       if(g.mesh<0)gl.uniform3fv(u.scale,g.size);
       else gl.uniform3f(u.scale,1,1,1);
       gl.uniform3f(u.tint,g.rgba[0],g.rgba[1],g.rgba[2]);
-      if(g.name==='white_board'){
+      if(scene.pa&&(g.name==='EPE'||g.name==='desk')){
+        gl.uniform4f(u.material,.03,.05*128,1,1);
+        gl.bindTexture(gl.TEXTURE_2D,g.name==='EPE'?foam:desk);
+      }else if(g.name==='white_board'){
         gl.uniform4f(u.material,.04,.04*128,2,2);gl.bindTexture(gl.TEXTURE_2D,foam);
       }else if(g.name==='desk_floor'){
         gl.uniform4f(u.material,.25,.2*128,1,1);gl.bindTexture(gl.TEXTURE_2D,desk);

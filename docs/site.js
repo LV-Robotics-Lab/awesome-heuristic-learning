@@ -142,7 +142,10 @@ function flightTable(edits,video){
 }
 function flightComparisons(){
   const link=(query,name)=>'<a href="?'+tr('','lang=zh&amp;')+query+'">'+name+' ↗</a>';
-  return '<section class="flight-compare"><h3>'+tr('Fly two other open-source controllers','运行另外两套开源飞控')+'</h3>'+
+  return '<section class="flight-compare"><h3>'+tr('Try other open-source flight controllers','运行其他开源飞控')+'</h3>'+
+    '<p>'+link('flight=perf&amp;course=official&amp;airSeed=43010#flight-lab','QuadRace')+' '+
+    tr('Watch four motor commands change at 100 Hz. This controller can see the target gate and the one after it.',
+      '观察每秒更新 100 次的四路电机指令。这套控制器知道目标门和再下一道门的位置。')+'</p>'+
     '<p>'+link('control=drone&amp;policy=live&amp;seed=250000#kori-locomotion','LSY Drone Racing')+' '+
     tr('Watch the pilot correct its route when a gate moves.','看第二扇门偏离地图后，飞控怎样修正航线。')+'</p>'+
     '<p>'+link('q4At=2687&amp;q4Cam=slot#q4flight','Q4')+' '+

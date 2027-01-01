@@ -4187,5 +4187,25 @@
         "HL-RoboDojo · 双臂 ARX X5"
       ]
     }
+  ],
+  "bottle-line-counter": [
+    {
+      "kind": "x",
+      "label": [
+        "Bottle counting · Same conveyor, two methods",
+        "瓶子计数 · 同一条传送带上对比两种方法"
+      ],
+      "source": "https://x.com/0x7c0x80386/status/2139049091502068178"
+    }
+  ],
+  "hl-lab-handwriting": [
+    {
+      "kind": "x",
+      "source": "https://x.com/zysilm/status/2139054113400762707",
+      "label": [
+        "HL Lab · Three simulations",
+        "HL Lab · 三项仿真实验"
+      ]
+    }
   ]
 }

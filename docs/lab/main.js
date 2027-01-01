@@ -38,18 +38,18 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=massland1';
+import {attachChecks} from './checks.js?v=racepa1';
 import {g1Family} from './g1flip/controls.js?v=dynopen1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=handoff1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=berkeley1';
+import {tables,visibleTables,tableParams} from './tables.js?v=racepa1';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {settings as greenOptions,controls as greenControls} from './green-j/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=stack1';
-import {sceneMenu} from './envpool/controls.js?v=massland1';
+import {sceneMenu} from './envpool/controls.js?v=racepa1';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
@@ -163,7 +163,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['yang-rod','g1flip','zero-nn-g1','codetrack','g1-996','dyno-g1','g1-snowboard','g1-dishes','g1world','boneseed','g1nav','g1bike','o1','zllm-gait','s10piper','microduck-kaiwen','microduck-zero','walk977','kori-load','wuji','dex5s-pair','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt','skydio','q4flight','promptpo','sharpa-walk','sharpa-lift'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['yang-rod','g1flip','zero-nn-g1','codetrack','g1-996','dyno-g1','g1-snowboard','g1-dishes','g1world','boneseed','g1nav','g1bike','o1','zllm-gait','s10piper','microduck-kaiwen','microduck-zero','walk977','kori-load','wuji','dex5s-pair','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','evolved-nir','hlimage','cifar100','backflip','kori-locomotion','cbwbt','skydio','q4flight','flight-lab','promptpo','sharpa-walk','sharpa-lift'].includes(id));
 function walkingPicker(id){
   const select=document.createElement('select');
   select.className='walking-picker';
@@ -434,6 +434,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='codetrack')for(const k of ['condition','trial'])url.searchParams.delete(k);
     if(active==='g1flip')for(const k of ['ground','turns','hold'])url.searchParams.delete(k);
     if(active==='pen')for(const p of ['grip','seed','phase','jointDrag'])url.searchParams.delete(p);
+    if(active==='flight-lab')for(const k of ['flight','course','airSeed','airStress','flyAt','flyOp','flyCam'])url.searchParams.delete(k);
     if(active==='q4flight')for(const k of ['q4Mode','q4Seed','q4At','q4Cam'])url.searchParams.delete(k);
     if(active==='skydio')url.searchParams.delete('height');
     if(active==='promptpo')for(const p of ['control','round','seed','trig'])url.searchParams.delete(p);
@@ -480,7 +481,7 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='yang-rod'?'battery53':id==='sharpa-walk'||id==='sharpa-lift'?'agendex':id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='dyno-g1'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='boneseed'||id==='g1bike'||id==='g1nav'?'g1walk':['ink396','hog979','ftlc','inkmatch','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||id==='skydio'||id==='q4flight'?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
+  markTab(id==='yang-rod'?'battery53':id==='sharpa-walk'||id==='sharpa-lift'?'agendex':id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='dyno-g1'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='boneseed'||id==='g1bike'||id==='g1nav'?'g1walk':['ink396','hog979','ftlc','inkmatch','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||['skydio','q4flight','flight-lab'].includes(id)?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100'].includes(id)?'imagenet':id);
   const classicGolf=id==='classic'&&new URL(location.href).searchParams.get('policy')==='golf';
   const luoject=id==='classic'&&['luoject','luoject-initial'].includes(new URL(location.href).searchParams.get('policy'));
   const gauges=id==='classic'&&new URL(location.href).searchParams.get('policy')==='gauges';
@@ -514,13 +515,13 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&!custom)panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(luoject||gauges||classicGolf||['yang-rod','battery53','domino','skydio','q4flight','promptpo','g1bike','g1-tennis','baxter','walk977','go2','o1','zllm-gait','s10piper','microduck-kaiwen','microduck-zero','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
+  if(luoject||gauges||classicGolf||['yang-rod','battery53','domino','skydio','q4flight','flight-lab','promptpo','g1bike','g1-tennis','baxter','walk977','go2','o1','zllm-gait','s10piper','microduck-kaiwen','microduck-zero','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
     const walk=id==='go2'&&new URLSearchParams(location.search).get('walk');
     const zou4=walk==='gerald',hits=walk==='hits';
-    import('./'+(luoject?'classic/luoject':gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='microduck-kaiwen'?'kwduck':id==='g1-dishes'?'dishes':id==='libero-67kb'?'libero67':id==='novak-jepa'?'novakfoam':id)+'/index.js?v='+(id==='battery53'?'rod1':classicGolf?'rgbg1':id==='classic'&&!gauges?'bound1':id==='hl879'?'anu2':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
+    import('./'+(luoject?'classic/luoject':gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='microduck-kaiwen'?'kwduck':id==='g1-dishes'?'dishes':id==='libero-67kb'?'libero67':id==='novak-jepa'?'novakfoam':id)+'/index.js?v='+(id==='novak-jepa'?'pa9':id==='battery53'?'rod1':classicGolf?'rgbg1':id==='classic'&&!gauges?'bound1':id==='hl879'?'anu2':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -561,19 +562,19 @@ function choose(id,scroll=false,restore=null){
           panel.querySelector('.l67-title,.bh-title')?.replaceWith(tablePicker(id));
           attachChecks(panel,{id,t:tr});
         },
-        pool:id==='skydio'||id==='q4flight'?sceneMenu(id,new URLSearchParams(location.search),tr,svg):null,restore});
+        pool:['skydio','q4flight','flight-lab'].includes(id)?sceneMenu(id,new URLSearchParams(location.search),tr,svg):null,restore});
       if(!signal.aborted){
-        if(id==='skydio'||id==='q4flight'){
+        if(['skydio','q4flight','flight-lab'].includes(id)){
           const picker=panel.querySelector('.pool-scene select');
           if(restore?.expanded)panel.querySelector('.enlarge').click();
           if(restore?.focus)picker.focus({preventScroll:true});
           picker.onchange=()=>{
             const control=picker.value;
-            const next=control==='q4flight'||control==='skydio'?control:control==='x2'?'cbwbt':['drone','kori-quad'].includes(control)?'kori-locomotion':
+            const next=['q4flight','skydio','flight-lab'].includes(control)?control:control==='x2'?'cbwbt':['drone','kori-quad'].includes(control)?'kori-locomotion':
               ['backflip','ant'].includes(control)?control:'envpool';
             const url=new URL(location.href);url.hash=next;
-            for(const k of ['height','q4Mode','q4Seed','q4At','q4Cam','policy','seed','line','control','view','calls'])url.searchParams.delete(k);
-            if(!['q4flight','skydio','ant','backflip','double','x2'].includes(control))url.searchParams.set('control',control);
+            for(const k of ['height','q4Mode','q4Seed','q4At','q4Cam','flight','course','airSeed','airStress','flyAt','flyOp','flyCam','policy','seed','line','control','view','calls'])url.searchParams.delete(k);
+            if(!['q4flight','skydio','flight-lab','ant','backflip','double','x2'].includes(control))url.searchParams.set('control',control);
             history.replaceState(null,'',url);
             const expanded=panel.querySelector('.bench').classList.contains('expanded');
             active='';choose(next,false,{playing:true,mode:'trace',selected:-1,
@@ -603,6 +604,20 @@ function choose(id,scroll=false,restore=null){
         }
         if(id==='so101')panel.querySelector('.so-title')?.replaceWith(tablePicker(id));
         if(id==='novak-jepa'||id==='novak101')panel.querySelector('.nv-title')?.replaceWith(tablePicker(id));
+        if(id==='novak-jepa'){
+          const task=panel.querySelector('.nf-foam');
+          task.onchange=()=>{
+            const url=new URL(location.href);
+            for(const k of ['foam','cue','attempt'])url.searchParams.delete(k);
+            if(task.value==='pa')url.searchParams.set('foam','pa');
+            history.replaceState(null,'',url);
+            const expanded=!!panel.querySelector('.bench.expanded');
+            active='';
+            choose(id,false,{expanded,focus:true});
+          };
+          if(restore?.expanded)panel.querySelector('.enlarge')?.click();
+          if(restore?.focus)task.focus({preventScroll:true});
+        }
         if(id==='ruhl')panel.querySelector('.rh-title')?.replaceWith(tablePicker(id));
         if(id==='hl879')panel.querySelector('.anu-title')?.replaceWith(tablePicker(id));
         if(id==='retry')panel.querySelector('.rp-title')?.replaceWith(tablePicker(id));
@@ -1358,7 +1373,7 @@ function choose(id,scroll=false,restore=null){
     };
     const policy=q('.pool-policy select');
     function changePool(control,method){
-      if(control==='skydio'||control==='q4flight'){
+      if(['q4flight','skydio','flight-lab'].includes(control)){
         const url=new URL(location.href);url.hash=control;
         for(const k of ['seed','episode','policy','line','control','clip','condition','budget','level','tracker','view','calls'])url.searchParams.delete(k);
         history.replaceState(null,'',url);

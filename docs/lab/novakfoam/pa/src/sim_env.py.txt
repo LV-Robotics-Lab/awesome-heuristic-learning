@@ -1,0 +1,214 @@
+import os
+import sys
+import json
+import hashlib
+from concurrent.futures import ProcessPoolExecutor
+from math import atan2, degrees, radians
+from pathlib import Path
+
+import cv2
+import mujoco as mj
+import numpy as np
+
+import policy as p
+from layouts import layout,perturbations
+from sim_world import build
+from media import Video
+
+ROOT=Path(__file__).resolve().parent
+cv2.setNumThreads(1)
+
+def jaw_ctrl(q,c):
+    # -------- 将空载张开行程映射到 MJCF 指面角度，受力闭合保持原始目标 --------
+    tk=q*c["ticks_per_rad"]+c["zero_ticks"][5]
+    firm=c["close_ticks_firm"]
+    free=c["jaw_free_zero_ticks"]
+    stop=p.q6(c["id6_closed_stop_ticks"],c)
+    if tk<=firm:
+        return q
+    if tk<free:
+        return p.q6(firm,c)+(tk-firm)/(free-firm)*(stop-p.q6(firm,c))
+    r=np.hypot(75.4,12.3)
+    return stop+np.arcsin((p.aperture(tk,c)-28.1)/r)-np.arcsin(-28.1/r)
+
+def dr_image(dr):
+    cols=np.arange(1280,dtype=np.float32)
+    rows=np.arange(720,dtype=np.float32)[:,None]
+    split=np.clip((cols-dr["cutoff"]+.16*(rows-360))*dr["side"]/45+.5,0,1)
+    gain=dr["shadow"]+(dr["sun"]-dr["shadow"])*split
+    gains=(gain[:,:,None]*dr["wb"]).astype(np.float32)
+    x,y,ang=dr["cam"]
+    mat=cv2.getRotationMatrix2D((640,360),ang,1.)
+    mat[:,2]+=(-2*y,-2*x)
+    def apply(frame):
+        a=cv2.warpAffine(frame,mat,(1280,720))
+        return np.clip(a*gains,0,255).astype(np.uint8)
+    return apply
+
+def truth(m,d):
+    state={}
+    for k in p.LETTERS:
+        b=d.body(k)
+        x,y,z=b.xpos*1000
+        state[k]=dict(x=float(x),y=float(y),z=float(z),yaw=degrees(atan2(b.xmat[3],b.xmat[0])),
+                      upright=float(b.xmat[8]))
+    return state
+
+def run_episode(seed,video=None,max_moves=p.MAX_MOVES,case=None):
+    c=json.loads((ROOT/"calib_sim.json").read_text())
+    kind,poses=layout(seed) if case is None else case
+    dr=perturbations(seed)
+    m=build(poses,dr,c)
+    d=mj.MjData(m)
+    d.ctrl[:]=d.qpos[:6]=c["park_q_rad"]
+    d.ctrl[5]=d.qpos[5]=jaw_ctrl(d.ctrl[5],c)
+    mj.mj_step(m,d,nstep=200)
+    cam=mj.Renderer(m,720,1280)
+    sub=mj.Renderer(m,288,512) if video else None
+    out=Video(ROOT/video,12) if video else None
+    optics=dr_image(dr)
+    def render(r,name):
+        r.update_scene(d,camera=name)
+        return cv2.cvtColor(r.render(),cv2.COLOR_RGB2BGR)
+    def top():
+        return optics(render(cam,"top"))
+    def capture(name):
+        if out:
+            out.write(top(),render(sub,"front"),render(sub,"side"),f"MuJoCo   /   seed {seed}   /   {name}")
+    def read():
+        return p.detect_letters(top(),c)
+    dt=.02
+    nstep=round(dt/m.opt.timestep)
+    command=np.array(c["park_q_rad"])
+    cycle=0
+    bias=np.radians(dr["bias"])
+    lo=np.array(c["joint_lo_rad"])
+    hi=np.array(c["joint_hi_rad"])
+    lash=np.zeros(5)
+    def move(name,q,motion):
+        nonlocal command,cycle
+        start=command.copy()
+        distance=float(abs(q-start).max())
+        speed=.27 if name in ("unload","open_in_place","above") else .40 if name in ("test_lift","lift","descend_place","grip_open","grip_close","descend_pick","transfer") else 1.24
+        if name=="transfer" and abs(start[4]-q[4])>1.6:
+            speed=.31
+        steps=max(10,int(np.ceil(distance*1.5/(dt*speed))))
+        hold=20 if name=="grip_close" else 14 if name in ("grip_open","park","descend_place") else 6
+        delta=q-start
+        turning=abs(delta[:5])>.005
+        lash[turning]=np.sign(delta[:5][turning])*radians(dr["backlash"]*.5)
+        for i in range(1,steps+hold+1):
+            u=min(i/steps,1.)
+            command=start+delta*(u*u*(3-2*u))
+            real=command.copy()
+            real[5]=jaw_ctrl(command[5],c)
+            real[:5]+=bias+lash
+            sag=radians(dr["sag"])*np.cos(command[1]+command[2])
+            real[1]+=.50*sag
+            real[2]+=.50*sag
+            d.ctrl[:]=np.clip(real,lo,hi)
+            mj.mj_step(m,d,nstep=nstep)
+            cycle+=1
+            if out and cycle%8==0:
+                capture(f"{motion}  {name}")
+    logs=[]
+    controller=p.Session(c)
+    try:
+        det=read()
+        initial=det
+        capture("initial")
+        for i in range(1,max_moves+1):
+            plan=controller.next_move(det)
+            if not plan:
+                break
+            steps=dict(p.move_waypoints(plan,c))
+            held=True
+            force=m.actuator_forcerange[5].copy()
+            fault=kind=="slip" and i==1
+            name=f"#{i}  {plan.label}"
+            samples=[]
+            for stage,q in steps.items():
+                if fault and stage=="grip_close":
+                    m.actuator_forcerange[5]=[-.001,.001]
+                move(stage,q,name)
+                if stage=="above":
+                    encoder=d.qpos[:6].copy()
+                    encoder[:5]-=bias
+                    p.trim_pitch(steps,encoder,c,plan.pick[2])
+                if stage=="descend_pick":
+                    encoder=d.qpos[:6].copy()
+                    encoder[:5]-=bias
+                    pressure=p.relieve(steps,encoder,c,plan.pick[2])
+                    if pressure:
+                        move("unload",steps[stage],name)
+                if stage in ("grip_close","test_lift","lift","transfer","descend_place"):
+                    tk=round(d.qpos[5]*c["ticks_per_rad"]+c["zero_ticks"][5])
+                    load=round(abs(d.actuator_force[5])*520/.48)
+                    samples.append([stage,tk,load])
+                    if stage=="grip_close" and p.compressed(plan,tk,load,c):
+                        move("unload",p.empty_release(steps)[0][1],name)
+                        tk=round(d.qpos[5]*c["ticks_per_rad"]+c["zero_ticks"][5])
+                        load=round(abs(d.actuator_force[5])*520/.48)
+                        samples.append(["unload",tk,load])
+                    held=held and p.contact_ok(plan,tk,load,c)
+                    if not held and stage in ("grip_close","test_lift","lift"):
+                        m.actuator_forcerange[5]=force
+                        for back,target in p.empty_release(steps):
+                            move(back,target,name)
+                        break
+            m.actuator_forcerange[5]=force
+            after=read()
+            controller.observe(plan,det,after,held)
+            logs.append(dict(label=plan.label,stage=plan.stage,slot=plan.slot,source=plan.src,
+                dst=plan.dst,pick=plan.pick,perturb=plan.perturb,held=bool(held),contact=samples,
+                detected=after,fault=fault,relief=pressure))
+            det=after
+        start=d.time
+        visual=[read()]
+        independent=[truth(m,d)]
+        for i in range(16):
+            mj.mj_step(m,d,nstep=50)
+            if i%4==3:
+                visual.append(read())
+                independent.append(truth(m,d))
+            capture("settle")
+        elapsed=d.time-start
+        vis=p.settled(visual,c,elapsed)
+        gt=p.settled(independent,c,elapsed)
+        flat=all(v["upright"]>.98 and abs(v["z"]-21-dr["mat"])<3 for obs in independent for v in obs.values())
+        ok=vis["pass"] and gt["pass"] and flat
+        capture("PASS" if ok else "FAIL")
+        return {"seed":seed,"kind":kind,"pass":bool(ok),"moves":len(logs),"sim_s":round(d.time,3),
+                "visual":vis,"physics":gt,"flat":bool(flat),"gt":independent[-1],"initial":initial,
+                "layout":poses,"dr":{k:v.tolist() if isinstance(v,np.ndarray) else v for k,v in dr.items()},
+                "trace":logs,"video":video,"sha256":hashlib.sha256((ROOT/"policy.py").read_bytes()).hexdigest()}
+    finally:
+        cam.close()
+        if sub:
+            sub.close()
+        if out:
+            out.close()
+
+def worker(arg):
+    seed,path=arg
+    case=None
+    if seed in (601,602,603,604):
+        tag="initial" if seed==601 else "move_011"
+        file="v2_move_004.jpg" if seed==603 else f"v1_{tag}.jpg"
+        if seed==604:
+            file="v3_park.jpg"
+        fixture=cv2.imread(str(ROOT/"failures"/file))
+        real=json.loads((ROOT/"calib_real.json").read_text())
+        case=("replay",p.poses(p.detect_letters(fixture,real)))
+    row=run_episode(seed,path,case=case)
+    print("MuJoCo",seed,row["kind"],"PASS" if row["pass"] else "FAIL",row["moves"],
+          row["physics"].get("errors_mm_deg"),flush=True)
+    return row
+
+def batch(seeds,videos=None):
+    with ProcessPoolExecutor(max_workers=min(8,len(seeds),os.cpu_count() or 1)) as pool:
+        return list(pool.map(worker,[(s,(videos or {}).get(s)) for s in seeds]))
+
+if __name__=="__main__":
+    from gates import holdout
+    holdout()

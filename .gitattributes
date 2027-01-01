@@ -28,3 +28,5 @@ tools/pochen-jepa/COPYRIGHT-library.html.txt -whitespace linguist-vendored
 docs/lab/g1-tennis/source/*.py.txt -text -whitespace linguist-vendored
 docs/lab/microduck-zero/mj340/Emscripten-LICENSE.txt -whitespace linguist-vendored
 docs/lab/dyno/source/*.dy -text whitespace=-blank-at-eol linguist-vendored
+docs/lab/flight-lab/Eigen-MPL2.txt whitespace=-blank-at-eol linguist-vendored
+docs/lab/flight-lab/Emscripten-LICENSE.txt -whitespace linguist-vendored

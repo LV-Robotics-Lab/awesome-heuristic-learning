@@ -130,6 +130,7 @@ window.labCases = {
   battery53:['Measurements','实验测量','Zaixi · 53 B','53 B','battery53'],
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
   backflip:['Backflip','单腿后空翻','Hopper-v5','223 B','physics'],
+  'flight-lab':['QuadRace','四旋翼竞速','Xijie Huang','100 Hz','flight-lab'],
   q4flight:['Q4 · Tilted gates','Q4 · 斜门穿越','ZHT1235456','1 kHz','q4flight'],
   skydio:['Skydio X2 flips','Skydio X2 连续前翻','Skydio X2','236 B','skydio'],
   promptpo:['PromptPO','PromptPO','Hatgis-Kessell & Brunskill','Gymnasium v5','promptpo'],

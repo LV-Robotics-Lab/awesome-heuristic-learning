@@ -1,5 +1,4 @@
 // Only camera pixels and policy outputs enter these canvases. No object truth.
-const lm=['J','E','P','A'];
 const palette=[[31,47,47],[64,144,236],[248,199,51],[249,98,73]];
 const colors=new Map([['J','#67b3ff'],['E','#ff8a76'],['P','#ff8a76'],['A','#f5d060']]);
 function bitmap(w,h,data,mask){
@@ -35,7 +34,9 @@ function fitView(g,event,w,h){
 function draw(canvas,view,state,goals,t,detail){
   const g=canvas.getContext('2d');
   const image=view==='rgb'?state?.photo:state?.mask;
-  const rect=view!=='rgb',w=rect?440:384,h=rect?300:216;
+  const lm=Object.keys(goals),pa=lm.length===2;
+  const rect=view!=='rgb',w=rect?(pa?490:440):384,h=rect?(pa?330:300):216;
+  const cx=w/2,cy=pa?360:340,radius=pa?25:15;
   const ratio=detail?2:1;
   canvas.width=w*ratio;canvas.height=h*ratio;
   g.scale(ratio,ratio);
@@ -51,14 +52,14 @@ function draw(canvas,view,state,goals,t,detail){
     g.setLineDash([3,4]);g.strokeStyle='#b3ccc8';g.lineWidth=1.4;
     for(const l of lm){
       const [x,y]=goals[l];
-      g.beginPath();g.arc(220-y,340-x,15,0,Math.PI*2);g.stroke();
+      g.beginPath();g.arc(cx-y,cy-x,radius,0,Math.PI*2);g.stroke();
     }
     g.setLineDash([]);
   }
   const p=state.plan;
   if(p&&state.e.mode==='before'){
-    const [a,b]=p.src_pose,[x,y]=p.dst_pose;
-    g.save();g.translate(220-b,340-a);
+    const [a,b]=p.src_pose||p.src,[x,y]=p.dst_pose||p.dst;
+    g.save();g.translate(cx-b,cy-a);
     g.rotate(Math.atan2(a-x,b-y));
     const len=Math.hypot(a-x,b-y);
     if(len>4){
@@ -71,7 +72,7 @@ function draw(canvas,view,state,goals,t,detail){
   }
   if(!state.found)return;
   for(const [l,d] of Object.entries(state.found)){
-    const x=220-d.y,y=340-d.x;
+    const x=cx-d.y,y=cy-d.x;
     g.fillStyle='#101716';g.beginPath();g.arc(x,y,4.5,0,Math.PI*2);g.fill();
     g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
     if(!detail)continue;

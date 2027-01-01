@@ -19,6 +19,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='boneseed'?await import('../boneseed/engine.js'):
       id==='bimanual-hl'?await import('../bimanual-hl/engine.js?v=bi1'):
       id==='libero-67kb'?await import('../libero67/engine.js?v=l671'):
+      id==='novak-jepa'&&new URL(location.href).searchParams.get('foam')==='pa'?await import('../novakfoam/pa/engine.js'):
       id==='novak-jepa'?await import('../novakfoam/engine.js?v=foam1'):
       id==='novak101'?await import('../novak101/engine.js?v=novak1'):
       id==='so101'?await import('../so101/engine.js'):

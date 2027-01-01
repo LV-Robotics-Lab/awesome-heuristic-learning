@@ -9,6 +9,8 @@ const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','b
 const choices=[
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#skydio','3,600'],['?height=30#skydio','236'],['?height=100#skydio','3,600'],
+  ['#flight-lab','118/120'],['?flight=compact&course=stress&airSeed=43010#flight-lab','120/120'],
+  ['?flight=perf&course=dev&airSeed=620005#flight-lab','620005'],['?course=slalom_loop&airSeed=910008#flight-lab','910008'],
   ['#q4flight','1,600'],['?q4Mode=zero#q4flight','64/64'],['?q4Mode=tight#q4flight','94'],
   ['#ocr','1,073'],
   ['?grip=fingers-05t&seed=845230#pen','1,370'],['?grip=fingers-05m&seed=845742#pen','584'],
@@ -25,6 +27,7 @@ const choices=[
   ['?control=ant&round=5&seed=52&trig=arm64#promptpo','744.57'],['?control=cheetah&round=1&seed=1#promptpo','744.57'],
   ['#mmpga','149'],['?way=1#mmpga','149'],['#motion','240'],['?layout=2&pair=1&revision=constant#motion','240'],['?layout=g11&revision=forward#motion','240'],
   ['?cue=retry#libero-67kb','160/160'],
+  ['?foam=pa&seed=100&cue=retry#novak-jepa','19/20'],['?foam=pa&seed=109&cue=end#novak-jepa','123'],
   ['?cue=fit#novak-jepa','2,808'],['?seed=101&cue=split#novak-jepa','331'],
   ['#microduck-zero','347,840'],['?duck=push320-251-back-3&duckTick=163#microduck-zero','133/168'],
   ['#microduck-kaiwen','1,836'],['?kwFit=after&kwPose=live22#microduck-kaiwen','414'],
@@ -254,7 +257,8 @@ try{
     ]));
     assert.deepEqual(settings,[[39,38,0],[42,38,72],[43.5,80,84],[45,142,97],[49,187,99],[52,117,97]]
       .map(([time,lines,rate])=>['https://www.bilibili.com/video/BV1Qj2rzvEp4/?t='+time,String(lines),rate+'%']));
-    assert.equal(await page.locator('dialog[open] .flight-compare a').count(),2);
+    assert.equal(await page.locator('dialog[open] .flight-compare a').count(),3);
+    assert.equal(await page.locator('dialog[open] .flight-compare a[href$="#flight-lab"]').count(),1);
     assert.equal(await page.locator('dialog[open] .notes-run').count(),0);
     assert.ok(await challenge.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await page.goto(url.href,{waitUntil:'domcontentloaded'});

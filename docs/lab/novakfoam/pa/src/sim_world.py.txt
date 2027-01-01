@@ -1,0 +1,95 @@
+from math import cos,sin,atan2,hypot,radians
+from pathlib import Path
+from xml.etree import ElementTree as E
+import mujoco as mj
+import numpy as np
+
+ROOT=Path(__file__).resolve().parent
+def vec(nums):
+    return " ".join(f"{v:.10g}" for v in nums)
+def mm(*args):
+    return vec(np.array(args)*.001)
+def quat(a):
+    return vec([cos(a/2),0,0,sin(a/2)])
+
+# -------- 空心泡棉的分段几何 --------
+SEGMENTS={
+ "P":[((-42,22.5),(42,22.5),20),((35,14),(35,-5),14),
+      ((34,-4),(29,-18),15),((30,-16),(21,-23),15),((23,-23),(7,-23),16),
+      ((9,-23),(0,-18),16),((1,-18),(-4,-4),15),((-4,-5),(-4,14),14)],
+ "A":[((-41,29),(40,4),16),((-41,-29),(40,-4),16),((34,-10),(34,10),15),
+      ((-15,-19),(-15,19),14)]
+}
+
+def build(poses,dr,c):
+    xml=E.parse(ROOT/"model/so101_new_calib_camera.xml").getroot()
+    xml.find("compiler").set("meshdir",str(ROOT/"model/assets"))
+    hand=xml.find(".//body[@name='gripper']")
+    hand.remove(hand.find("body[@name='wrist_camera_mount']"))
+    # -------- 原 STL 的整块凸包封住指缝，按实物拆成掌体、指根与两块软接触面 --------
+    jaw=hand.find("body[@name='moving_jaw_so101_v1']")
+    for body,mesh in ((hand,"wrist_roll_follower_so101_v1"),(jaw,"moving_jaw_so101_v1")):
+        body.remove(body.find(f"geom[@class='collision'][@mesh='{mesh}']"))
+    def block(body,name,pos,size,pad=False):
+        props=dict(priority="2",condim="6",friction="1.38 .012 .002",
+                   solref=".006 1",solimp=".78 .96 .0015") if pad else {}
+        E.SubElement(body,"geom",name=name,type="box",group="3",rgba="0 0 0 0",
+                     pos=mm(*pos),size=mm(*size),**props)
+    block(hand,"palm",(0,0,-22),(23,18,18))
+    block(hand,"fixed_root",(-15,0,-62),(5,8,23))
+    block(hand,"fixed_tip",(-11.4,-.18,-91.3),(3.5,7,7.5),True)
+    block(jaw,"mobile_root",(-6,-35,18.98),(5,8+18,8))
+    block(jaw,"mobile_tip",(-8.8,-67.9,18.98),(3.5,7.5,7),True)
+    for mat in xml.findall("asset/material"):
+        mat.set("rgba",".14 .14 .14 1" if "sts3215" in mat.get("name") else ".89 .89 .86 1")
+    for i,name in enumerate(("wrist_roll","gripper"),4):
+        joint=xml.find(f".//joint[@name='{name}']")
+        act=xml.find(f"actuator/position[@name='{name}']")
+        lim=vec((c['joint_lo_rad'][i],c['joint_hi_rad'][i]))
+        joint.set("range",lim)
+        act.set("ctrlrange",lim)
+        if i==4:
+            joint.set("ref",str(c["wrist_roll_offset_rad"]))
+        else:
+            # -------- 舵机坐标相对 MJCF 爪面几何零位 --------
+            zero=np.arcsin(-28.1/hypot(75.4,12.3))+atan2(12.3,75.4)
+            joint.set("ref",str((c["id6_closed_stop_ticks"]-2055)/c["ticks_per_rad"]-zero))
+            act.set("forcerange","-.48 .48")
+            act.set("kp","41")
+            act.set("kv",".92")
+            joint.set("armature",".003")
+            joint.set("frictionloss",".015")
+    E.SubElement(xml,"option",timestep=".002",iterations="55",cone="elliptic",impratio="10")
+    E.SubElement(E.SubElement(xml,"visual"),"global",offwidth="1280",offheight="720")
+    world=xml.find("worldbody")
+    world.find("body").set("pos","-.0388353 0 .0024")
+    asset=xml.find("asset")
+    for name,filename in (("foam","foam_mat_tex.png"),("desk","desk_tex.png")):
+        E.SubElement(asset,"texture",type="2d",name=name,file=str(ROOT/filename))
+        E.SubElement(asset,"material",name=name,texture=name,specular=".03",shininess=".05")
+    E.SubElement(world,"light",pos=".21 0 .82",dir="0 0 -1",diffuse=".65 .65 .65",
+                 ambient=".31 .31 .31",specular=".02 .02 .02",castshadow="true")
+    E.SubElement(world,"geom",name="desk",type="box",size=".48 .52 .008",pos=".2 0 -.009",material="desk")
+    z=c['board_z_mm']+dr['mat']
+    E.SubElement(world,"geom",name="EPE",type="box",size=mm(195,260,6),pos=mm(245,0,z-6),
+                 material="foam",friction=".55 .004 .0002",condim="4",solref=".008 1",solimp=".82 .97 .002")
+    E.SubElement(world,"camera",name="top",pos=mm(185,0,464.55844),xyaxes="0 -1 0 1 0 0",fovy="45")
+    E.SubElement(world,"camera",name="front",pos=".485 0 .095",xyaxes="0 1 0 -.22 0 .976",fovy="48")
+    E.SubElement(world,"camera",name="side",pos=".18 -.47 .30",xyaxes="1 0 0 0 .52 .854",fovy="50")
+    for label,(x,y,yaw) in poses.items():
+        body=E.SubElement(world,"body",name=label,pos=mm(x,y,z+.15),quat=quat(radians(yaw)))
+        E.SubElement(body,"freejoint",name="joint_"+label)
+        color=".81 .13 .10 1" if label=="P" else ".94 .67 .09 1"
+        for i,((ax,ay),(bx,by),width) in enumerate(SEGMENTS[label]):
+            cx,cy=(ax+bx)/2,(ay+by)/2
+            theta=atan2(by-ay,bx-ax)
+            length=hypot(bx-ax,by-ay)
+            E.SubElement(body,"geom",type="box",pos=mm(cx,cy,4.5),quat=quat(theta),
+                name=f"{label}_{i}",size=mm(length*.5,width*.5,4.5),rgba=".93 .93 .9 1",
+                density=str(dr["density"][label]),condim="4",priority="1",
+                friction=vec([dr["mu"][label],.008,.00045]),solref=".005 1",solimp=".82 .98 .0016")
+            E.SubElement(body,"geom",type="box",pos=mm(cx,cy,8.6),quat=quat(theta),
+                size=mm(length*.5,width*.5,.55),rgba=color,contype="0",conaffinity="0",mass="0")
+    m=mj.MjModel.from_xml_string(E.tostring(xml,encoding="unicode"))
+    m.dof_frictionloss[:5]*=dr["stick"]
+    return m

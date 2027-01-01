@@ -1,0 +1,38 @@
+import numpy as np
+from math import hypot
+import policy as p
+
+def layout(seed):
+    rng=np.random.default_rng(seed)
+    u=rng.uniform
+    kind=seed%6
+    if kind==0:
+        return "swap",dict(P=(154,-55,0),A=(154,55,0))
+    if kind==1:
+        gap=u(.6,4.8)
+        yaw=u(-24,24)
+        delta=p.rot(yaw)@[0,(75+gap)/2]
+        center=np.array([u(142,180),u(-28,28)])
+        return "touch",dict(P=(*map(float,center-delta),yaw),A=(*map(float,center+delta),yaw))
+    if kind==2:
+        a=float(rng.choice([-180,180,u(150,180)]))
+        return "seam",dict(P=(150,-75,a),A=(162,72,-u(150,180)))
+    if kind==3:
+        return "edge",dict(P=(u(109,123),u(-57,-43),u(-150,150)),A=(u(192,205),u(75,90),u(-165,165)))
+    if kind==4:
+        return "slip",dict(P=(u(141,171),u(-84,-67),u(-160,160)),A=(u(143,171),u(68,91),u(-160,160)))
+    for _ in range(1000):
+        a,b=[(u(114,215),u(-140,140),u(-180,180)) for _ in range(2)]
+        if max(hypot(*s[:2]) for s in (a,b))>225 or p.gap(p.box("P",a),p.box("A",b))<4:
+            continue
+        return "random",dict(P=a,A=b)
+    raise RuntimeError(seed)
+
+def perturbations(seed):
+    rng=np.random.default_rng(seed+7217)
+    u=rng.uniform
+    return dict(mat=u(-2.5,2.5),density={k:u(182,378) for k in p.LETTERS},
+                mu={k:u(.6175,1.2825) for k in p.LETTERS},cam=[u(-2.5,2.5),u(-2.5,2.5),u(-1.5,1.5)],
+                bias=u(-1,1,5)*np.array([1.2,.65,.65,1.2,1.5]),sag=u(-1.5,1.5),stick=u(.68,1.4),
+                backlash=u(.1,.48),wb=u(.90,1.10,3),sun=u(1.38,1.75),shadow=u(.30,.60),
+                cutoff=u(460,820),side=int(rng.choice((-1,1))))

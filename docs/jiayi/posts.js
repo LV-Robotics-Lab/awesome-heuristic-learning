@@ -114,7 +114,8 @@ window.postLinks = {
     "Code status": "https://x.com/sharpricha65871/status/2138000745651904853",
     "Release plan": "https://x.com/sharpricha65871/status/2138467707880366440",
     "Policy inputs": "https://x.com/sharpricha65871/status/2138065320384536999",
-    "Calibration": "https://x.com/sharpricha65871/status/2138196092932284611"
+    "Calibration": "https://x.com/sharpricha65871/status/2138196092932284611",
+    "January release plan": "https://x.com/sharpricha65871/status/2139040102886392017"
   },
   "flow": {
     "X": "https://x.com/pg_dons/status/2056411691026354654",
@@ -199,7 +200,8 @@ window.postLinks = {
     "Author reply": "https://x.com/geraldpppppp/status/2138526593622622506",
     "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306",
     "Color update": "https://x.com/geraldpppppp/status/2138735509631558139",
-    "Robust trials": "https://x.com/geraldpppppp/status/2138533992748237165"
+    "Robust trials": "https://x.com/geraldpppppp/status/2138533992748237165",
+    "Matching colors": "https://x.com/geraldpppppp/status/2139052085673173231"
   },
   "twintable": {
     "Code": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/policy.py",

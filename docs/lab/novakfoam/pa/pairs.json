@@ -1,0 +1,1635 @@
+{
+  "summary": {
+    "author": 19,
+    "nativeExact": 20,
+    "native": 19,
+    "browser": 19,
+    "different": [
+      109,
+      116
+    ],
+    "steps": 1399650
+  },
+  "runtime": {
+    "versions": [
+      "3.14.2",
+      "2.4.6",
+      "4.11.0"
+    ],
+    "accelerated": true,
+    "live": true,
+    "chrome": "159.0.8154.113"
+  },
+  "rows": [
+    {
+      "seed": 100,
+      "layout": "slip",
+      "native": {
+        "moves": 4,
+        "sim_s": 109.26,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            4.6028,
+            0.3142
+          ],
+          "A": [
+            9.8116,
+            4.14
+          ]
+        },
+        "held": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 4,
+        "sim_s": 109.26,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            4.6028,
+            0.3143
+          ],
+          "A": [
+            9.8116,
+            4.14
+          ]
+        },
+        "held": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 54630,
+      "samples": 4,
+      "trace": {
+        "events": {
+          "model": 1,
+          "start": 1,
+          "exposure": 10,
+          "colors": 20,
+          "fit": 20,
+          "letters": 10,
+          "plan": 5,
+          "targets": 4,
+          "stage": 53,
+          "command": 5363,
+          "motion": 5363,
+          "trim": 4,
+          "relieve": 4,
+          "fault": 1,
+          "contact": 16,
+          "restore": 1,
+          "update": 4,
+          "rest": 16,
+          "visual": 1,
+          "truth": 1,
+          "verify": 1,
+          "done": 1
+        },
+        "owners": 6,
+        "paths": 141
+      },
+      "commandReplay": {
+        "calls": 5380,
+        "frames": 54630,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 5,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 101,
+      "layout": "random",
+      "native": {
+        "moves": 4,
+        "sim_s": 114.96,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            9.9086,
+            0.793
+          ],
+          "A": [
+            8.0462,
+            1.0936
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 4,
+        "sim_s": 114.96,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            9.9086,
+            0.793
+          ],
+          "A": [
+            8.0462,
+            1.0936
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 57480,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 5665,
+        "frames": 57480,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 5,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 102,
+      "layout": "swap",
+      "native": {
+        "moves": 5,
+        "sim_s": 125.82,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            8.9956,
+            1.0575
+          ],
+          "A": [
+            11.3812,
+            1.054
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 5,
+        "sim_s": 125.96,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            8.9924,
+            1.0578
+          ],
+          "A": [
+            11.3812,
+            1.054
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 62980,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 6208,
+        "frames": 62910,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 6,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 103,
+      "layout": "touch",
+      "native": {
+        "moves": 4,
+        "sim_s": 110.6,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            10.3882,
+            0.2264
+          ],
+          "A": [
+            8.8868,
+            0.1538
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 4,
+        "sim_s": 110.44,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            8.8351,
+            0.2379
+          ],
+          "A": [
+            8.8868,
+            0.1538
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 55220,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 5447,
+        "frames": 55300,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 5,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 104,
+      "layout": "seam",
+      "native": {
+        "moves": 23,
+        "sim_s": 580.88,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            12.8856,
+            4.9514
+          ],
+          "A": [
+            10.9713,
+            1.3086
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 20,
+        "sim_s": 528.78,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            10.9032,
+            0.3794
+          ],
+          "A": [
+            10.9713,
+            1.3086
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      "first": [
+        7,
+        [
+          "P",
+          1,
+          true
+        ],
+        [
+          "P",
+          2,
+          false
+        ]
+      ],
+      "author": true,
+      "nativeExact": true,
+      "steps": 264390,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 28961,
+        "frames": 290440,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 24,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 105,
+      "layout": "edge",
+      "native": {
+        "moves": 4,
+        "sim_s": 124.28,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            7.106,
+            1.3892
+          ],
+          "A": [
+            8.8858,
+            1.2602
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 4,
+        "sim_s": 124.04,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            7.1184,
+            1.3704
+          ],
+          "A": [
+            8.9359,
+            1.2633
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 62020,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 6131,
+        "frames": 62140,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 5,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 106,
+      "layout": "slip",
+      "native": {
+        "moves": 6,
+        "sim_s": 166.76,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            7.5096,
+            0.3354
+          ],
+          "A": [
+            11.6338,
+            4.9121
+          ]
+        },
+        "held": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 6,
+        "sim_s": 166.76,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            7.5096,
+            0.3354
+          ],
+          "A": [
+            9.0553,
+            4.491
+          ]
+        },
+        "held": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 83380,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 8255,
+        "frames": 83380,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 7,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 107,
+      "layout": "random",
+      "native": {
+        "moves": 5,
+        "sim_s": 139.32,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            8.4759,
+            1.659
+          ],
+          "A": [
+            12.8308,
+            0.5476
+          ]
+        },
+        "held": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 5,
+        "sim_s": 139.5,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            8.4952,
+            1.6565
+          ],
+          "A": [
+            12.8308,
+            0.5476
+          ]
+        },
+        "held": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 69750,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 6883,
+        "frames": 69660,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 6,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 108,
+      "layout": "swap",
+      "native": {
+        "moves": 4,
+        "sim_s": 102.26,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            6.9339,
+            4.1628
+          ],
+          "A": [
+            9.3387,
+            3.3624
+          ]
+        },
+        "held": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 4,
+        "sim_s": 102.54,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            7.3411,
+            4.1469
+          ],
+          "A": [
+            9.4176,
+            3.3919
+          ]
+        },
+        "held": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 51270,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 5030,
+        "frames": 51130,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 5,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 109,
+      "layout": "touch",
+      "native": {
+        "moves": 3,
+        "sim_s": 79.32,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            2.8783,
+            0.1676
+          ],
+          "A": [
+            8.7732,
+            0.0098
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 3,
+        "sim_s": 79.78,
+        "vision": false,
+        "physical": true,
+        "flat": true,
+        "missing": [
+          "A"
+        ],
+        "errors": {
+          "P": [
+            3.9266,
+            0.1834
+          ],
+          "A": [
+            9.1958,
+            0.015
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true
+        ],
+        "pass": false
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 39890,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 3883,
+        "frames": 39660,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 4,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 110,
+      "layout": "seam",
+      "native": {
+        "moves": 4,
+        "sim_s": 117.58,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            7.9379,
+            1.2065
+          ],
+          "A": [
+            12.5002,
+            1.0372
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 4,
+        "sim_s": 117.58,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            7.9379,
+            1.2065
+          ],
+          "A": [
+            12.5002,
+            1.0372
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 58790,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 5796,
+        "frames": 58790,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 5,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 111,
+      "layout": "edge",
+      "native": {
+        "moves": 4,
+        "sim_s": 119.94,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            8.9524,
+            1.0971
+          ],
+          "A": [
+            10.7342,
+            1.1881
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 4,
+        "sim_s": 119.8,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            8.9338,
+            1.0758
+          ],
+          "A": [
+            10.7342,
+            1.188
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 59900,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 5914,
+        "frames": 59970,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 5,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 112,
+      "layout": "slip",
+      "native": {
+        "moves": 5,
+        "sim_s": 139.22,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            10.106,
+            0.4616
+          ],
+          "A": [
+            10.8674,
+            2.4987
+          ]
+        },
+        "held": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 5,
+        "sim_s": 139.22,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            10.0823,
+            0.4499
+          ],
+          "A": [
+            10.8674,
+            2.4987
+          ]
+        },
+        "held": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 69610,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 6878,
+        "frames": 69610,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 6,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 113,
+      "layout": "random",
+      "native": {
+        "moves": 3,
+        "sim_s": 77.24,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            9.5618,
+            0.8348
+          ],
+          "A": [
+            11.2198,
+            0.8824
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 3,
+        "sim_s": 77.24,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            9.5618,
+            0.8348
+          ],
+          "A": [
+            11.2198,
+            0.8824
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 38620,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 3779,
+        "frames": 38620,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 4,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 114,
+      "layout": "swap",
+      "native": {
+        "moves": 5,
+        "sim_s": 126.9,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            6.085,
+            1.5725
+          ],
+          "A": [
+            10.0855,
+            1.3304
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 5,
+        "sim_s": 126.9,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            6.0849,
+            1.5725
+          ],
+          "A": [
+            10.0855,
+            1.3304
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 63450,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 6262,
+        "frames": 63450,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 6,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 115,
+      "layout": "touch",
+      "native": {
+        "moves": 5,
+        "sim_s": 125.86,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            9.408,
+            0.7634
+          ],
+          "A": [
+            9.2565,
+            0.5221
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 5,
+        "sim_s": 125.86,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            9.4081,
+            0.7634
+          ],
+          "A": [
+            9.2565,
+            0.5221
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 62930,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 6210,
+        "frames": 62930,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 6,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 116,
+      "layout": "seam",
+      "native": {
+        "moves": 4,
+        "sim_s": 118.14,
+        "vision": false,
+        "physical": false,
+        "flat": false,
+        "missing": [
+          "P"
+        ],
+        "errors": {
+          "P": [
+            6.2481,
+            1.6887
+          ],
+          "A": [
+            140.6374,
+            126.597
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "pass": false
+      },
+      "browser": {
+        "moves": 6,
+        "sim_s": 163.56,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            6.232,
+            1.5857
+          ],
+          "A": [
+            5.6034,
+            4.611
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      "first": [
+        5,
+        null,
+        [
+          "A",
+          2,
+          false
+        ]
+      ],
+      "author": false,
+      "nativeExact": true,
+      "steps": 81780,
+      "samples": 4,
+      "trace": {
+        "events": {
+          "model": 1,
+          "start": 1,
+          "exposure": 12,
+          "colors": 24,
+          "fit": 24,
+          "letters": 12,
+          "plan": 7,
+          "targets": 6,
+          "stage": 82,
+          "command": 8078,
+          "motion": 8078,
+          "trim": 6,
+          "relieve": 6,
+          "contact": 22,
+          "update": 6,
+          "restore": 2,
+          "rest": 16,
+          "visual": 1,
+          "truth": 1,
+          "verify": 1,
+          "done": 1
+        },
+        "owners": 6,
+        "paths": 145
+      },
+      "commandReplay": {
+        "calls": 5824,
+        "frames": 59070,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 5,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 117,
+      "layout": "edge",
+      "native": {
+        "moves": 3,
+        "sim_s": 97.46,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            9.4876,
+            1.6607
+          ],
+          "A": [
+            4.7929,
+            1.6346
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 3,
+        "sim_s": 97.46,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            9.4876,
+            1.6607
+          ],
+          "A": [
+            4.7929,
+            1.6346
+          ]
+        },
+        "held": [
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 48730,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 4790,
+        "frames": 48730,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 4,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 118,
+      "layout": "slip",
+      "native": {
+        "moves": 6,
+        "sim_s": 167.18,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            12.3806,
+            2.2885
+          ],
+          "A": [
+            9.4799,
+            0.0818
+          ]
+        },
+        "held": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 6,
+        "sim_s": 167.14,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            12.3661,
+            2.4335
+          ],
+          "A": [
+            9.5115,
+            0.0822
+          ]
+        },
+        "held": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 83570,
+      "samples": 4,
+      "commandReplay": {
+        "calls": 8276,
+        "frames": 83590,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 7,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    },
+    {
+      "seed": 119,
+      "layout": "random",
+      "native": {
+        "moves": 2,
+        "sim_s": 62.52,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            3.1083,
+            1.5028
+          ],
+          "A": [
+            11.2508,
+            1.1917
+          ]
+        },
+        "held": [
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "browser": {
+        "moves": 2,
+        "sim_s": 62.52,
+        "vision": true,
+        "physical": true,
+        "flat": true,
+        "missing": [],
+        "errors": {
+          "P": [
+            3.1083,
+            1.5028
+          ],
+          "A": [
+            11.2508,
+            1.1917
+          ]
+        },
+        "held": [
+          true,
+          true
+        ],
+        "pass": true
+      },
+      "first": null,
+      "author": true,
+      "nativeExact": true,
+      "steps": 31260,
+      "samples": 4,
+      "trace": {
+        "events": {
+          "model": 1,
+          "start": 1,
+          "exposure": 8,
+          "colors": 16,
+          "fit": 16,
+          "letters": 8,
+          "plan": 3,
+          "targets": 2,
+          "stage": 28,
+          "command": 3026,
+          "motion": 3026,
+          "trim": 2,
+          "relieve": 2,
+          "contact": 10,
+          "update": 2,
+          "rest": 16,
+          "visual": 1,
+          "truth": 1,
+          "verify": 1,
+          "done": 1
+        },
+        "owners": 6,
+        "paths": 110
+      },
+      "commandReplay": {
+        "calls": 3043,
+        "frames": 31260,
+        "drift": 0,
+        "load": 0,
+        "maxInitial": 0,
+        "firstDrift": null
+      },
+      "planner": {
+        "decisions": 3,
+        "disagreements": [],
+        "maxPick": 0,
+        "maxDrop": 0
+      }
+    }
+  ]
+}

@@ -57,7 +57,7 @@ export function viewer(canvas,signal,pause){
   function build(start){
     clear();
     spec=start.scene;free=false;
-    const [foam,wood]=start.textures.map((d,i)=>own(texture(d,i?1:2)));
+    const [foam,wood]=start.textures.map((d,i)=>own(texture(d,i||spec.pa?1:2)));
     for(const name of spec.names){
       const body=new T.Group();body.name=name;body.matrixAutoUpdate=false;
       bodies.push(body);scene.add(body);
@@ -71,8 +71,8 @@ export function viewer(canvas,signal,pause){
     });
     for(const g of spec.parts){
       const geo=g.mesh>=0?geometry[g.mesh]:own(new T.BoxGeometry(...g.size.map(x=>2*x)));
-      const map=g.name==='white_board'?foam:g.name==='desk_floor'?wood:null;
-      const letter=g.body>=10,top=letter&&g.name.includes('_top_');
+      const map=g.name===(spec.pa?'EPE':'white_board')?foam:g.name===(spec.pa?'desk':'desk_floor')?wood:null;
+      const letter=g.body>=(spec.pa?8:10),top=letter&&(spec.pa?!g.name:g.name.includes('_top_'));
       const color=new T.Color().setRGB(...g.rgba.slice(0,3),T.SRGBColorSpace);
       const mat=own(new T.MeshStandardMaterial({
         color:map?0xf6f5f3:color,map,metalness:letter||map?0:.22,
@@ -94,7 +94,7 @@ export function viewer(canvas,signal,pause){
       t.set(.193,0,.018);offset.set(-.0001,0,.598);
     }else if(preset==='grip'){
       const label=current.plan?.label||current.decision?.letter;
-      const id=label?spec.names.indexOf('letter_'+label):-1;
+      const id=label?spec.names.indexOf(spec.pa?label:'letter_'+label):-1;
       if(id>=0){
         t.setFromMatrixPosition(bodies[id].matrix);t.z+=.026;
         offset.set(.19,-.166,.14);

@@ -1,0 +1,85 @@
+{
+  "uv_to_mm": [
+    [
+      0,
+      -0.5,
+      365
+    ],
+    [
+      -0.5,
+      0,
+      320
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "board_z_mm": 21.0,
+  "grasp_z_mm": 23.0,
+  "place_z_mm": 25.0,
+  "lift_z_mm": 58.0,
+  "wrist_roll_offset_rad": -3.141592653589793,
+  "goal_poses_mm_deg": {
+    "P": [
+      154,
+      55,
+      0
+    ],
+    "A": [
+      154,
+      -55,
+      0
+    ]
+  },
+  "joint_lo_rad": [
+    -1.91,
+    -1.745,
+    -1.69,
+    -1.658,
+    -3.0,
+    -0.54
+  ],
+  "joint_hi_rad": [
+    1.91,
+    1.745,
+    1.69,
+    1.658,
+    0,
+    1.1
+  ],
+  "park_q_rad": [
+    -1.6873788666742053,
+    -1.718058482431918,
+    1.0492428589137786,
+    1.6183497312193513,
+    -1.193437052975029,
+    -0.16106798272799233
+  ],
+  "zero_ticks": [
+    2048.0,
+    2370.0,
+    2276.0,
+    1085.0,
+    2048.0,
+    2055.0
+  ],
+  "ticks_per_rad": 651.8986469044033,
+  "close_ticks_firm": 1710,
+  "gripper_torque_limit": 520,
+  "id6_closed_stop_ticks": 1766,
+  "slack_mm": 23,
+  "success_criteria": {
+    "max_pos_err_mm": 25.0,
+    "max_yaw_err_deg": 18.0,
+    "settle_sec": 1.5,
+    "drift_mm": 4.0,
+    "drift_deg": 4.0
+  },
+  "jaw_free_zero_ticks": 1890,
+  "jaw_ticks_per_mm": 10.1,
+  "open_tight_min": 2180,
+  "open_normal_min": 2280,
+  "open_max": 2400
+}
