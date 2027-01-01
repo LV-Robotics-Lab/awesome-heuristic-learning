@@ -154,6 +154,15 @@ nav .cite-action svg:not(#wave){width:17px;height:17px;stroke-width:2}
 .flight-edits :is(th,td){font-weight:inherit;text-align:inherit;padding:7px 6px;border-bottom:1px solid var(--line)}
 .flight-edits tr>:first-child{text-align:left;color:var(--dim)}
 .flight-edits thead{color:var(--dim);font-size:13px}
+.flight-edits tr>:nth-child(2){text-align:left}
+.flight-edits b{display:inline-block;min-width:3em;font-weight:600}
+.flight-edits td:first-child a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.flight-edits td:first-child a:hover{color:var(--ink)}
+@media(max-width:560px){
+  .flight-edits b{display:block}
+  .flight-edits tbody tr>:nth-child(2){width:36%;line-height:1.35}
+  .flight-edits tbody td{white-space:nowrap}
+}
 .flight-edits tbody tr:last-child{font-weight:600;background:#fff2ea;color:#a9300a}
 #content .flight-compare{margin-top:22px}
 #content .flight-compare p{font-size:14px;margin-top:6px}

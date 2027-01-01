@@ -4149,5 +4149,25 @@
         "Microduck Zero · 仿真步行与冲刺"
       ]
     }
+  ],
+  "g1-cem-walk": [
+    {
+      "kind": "x",
+      "label": [
+        "Walking before and after tuning",
+        "步态调参前后"
+      ],
+      "source": "https://x.com/lijnmng1428875/status/2139008514752417985"
+    }
+  ],
+  "dyno-g1": [
+    {
+      "kind": "x",
+      "label": [
+        "Four G1 controllers on the same lane",
+        "同一条赛道上的四套 G1 控制器"
+      ],
+      "source": "https://x.com/dynolang/status/2138969873208459717"
+    }
   ]
 }

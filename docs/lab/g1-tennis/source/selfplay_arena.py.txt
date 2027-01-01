@@ -1,0 +1,951 @@
+#!/usr/bin/env python3
+"""Dual-G1 1v1 Self-Play Tennis Arena (Full DR + Enforced Wide Target Aiming).
+
+Deploys TWO copies of the 29-DoF Unitree G1 + 3D-printed tennis racket on opposite sides of the
+12m x 6.4m indoor court:
+  - Player A (`p1_`, red jersey): plays on `x < 0` facing `+X`
+  - Player B (`p2_`, blue jersey): plays on `x > 0` facing `-X` (180-deg Z-rotation transform applied
+    to Player B's noisy 20ms-delayed MoCap observations so any single-player `Policy` runs identically
+    on both robots with zero privileged info)
+
+Benchmark guarantees:
+  1. Full Dynamics Randomization enabled by default (`dr_enabled=True`): air drag `U(0.01, 0.04)`,
+     court COR `U(0.71, 0.79)`, tangential friction `U(0.40, 0.70)`, ball mass ±5%, BOTH robots'
+     body masses ±25%, torso CoM ±5cm, racket mass ±20%, racket CoM ±10cm, foot friction `U(1.0, 2.5)`,
+     joint friction ±25%, armature +0..5%, and BOTH robots' motor Kp/Kd ±15%.
+  2. Enforced randomized wide cross-court aiming (`require_target=True`, `target_radius_m=1.5`):
+     On every exchange, each player receives a fresh wide `return_target_xy` (`x in [2.2, 4.6]`,
+     wide lateral `y in [-2.0, -0.65] U [0.65, 2.0]`), crediting `rally_hits` only on verified
+     in-bounds on-target landings.
+  3. Full lateral movement and accuracy telemetry (`p1_y_std_m`, `p2_y_std_m`, `p1_path_m`, `p2_path_m`, `mean_target_err_m`).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import shutil as _shutil
+import subprocess
+import sys
+from collections import deque
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import mujoco
+import numpy as np
+
+THIS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = THIS_DIR.parent
+for _p in (str(THIS_DIR), str(REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+try:
+    from tennis_env_clean import (
+        DEFAULT_JOINT_QPOS,
+        JOINT_HIGH,
+        JOINT_LOW,
+        KDS,
+        KPS,
+        NUM_JOINT,
+        TORQUE_LIMIT,
+        OfficialLatentTennisEnv,
+        _FIREWALL,
+        _cor_to_solref_damping,
+        _quat_mul,
+        _quat_rotate_inv,
+        _solve_ball_serve_velocity,
+        load_policy_latent,
+    )
+except ImportError:
+    from env.tennis_env import (
+        DEFAULT_JOINT_QPOS,
+        JOINT_HIGH,
+        JOINT_LOW,
+        KDS,
+        KPS,
+        NUM_JOINT,
+        TORQUE_LIMIT,
+        OfficialLatentTennisEnv,
+        _FIREWALL,
+        _cor_to_solref_damping,
+        _quat_mul,
+        _quat_rotate_inv,
+        _solve_ball_serve_velocity,
+        load_policy_latent,
+    )
+
+FFMPEG_BIN = os.environ.get("FFMPEG_BIN", _shutil.which("ffmpeg") or "ffmpeg")
+Q_ROT_Z_PI = np.array([0.0, 0.0, 0.0, 1.0], dtype=np.float64)
+
+
+def _flip_xy_vec(v: np.ndarray) -> np.ndarray:
+    return np.array([-v[0], -v[1], v[2]], dtype=np.float64)
+
+
+class DualG1SelfPlayArena:
+    """Two 29-DoF Unitree G1s playing continuous 1v1 target-aimed tennis under full DR."""
+
+    COURT_HALF_X = 6.0
+    COURT_HALF_Y = 3.2
+    NET_HEIGHT = 0.91
+    BALL_RADIUS = 0.0335
+    BALL_MASS = 0.058
+    CTRL_DT = 0.02
+    SIM_DT = 0.0005
+    N_SUBSTEPS = 40
+
+    def __init__(
+        self,
+        asset_dir: Optional[Path] = None,
+        *,
+        dr_enabled: bool = True,
+        obs_noise_enabled: bool = True,
+        require_target: bool = True,
+        target_radius_m: float = 1.5,
+        drag_k: float = 0.022,
+    ):
+        self.asset_dir = Path(
+            asset_dir
+            or os.environ.get(
+                "TENNIS_ASSET_DIR",
+                os.environ.get("LATENT_ASSET_DIR", str(REPO_ROOT / "assets" / "unitree_g1")),
+            )
+        )
+        self.dr_enabled = bool(dr_enabled)
+        self.obs_noise_enabled = bool(obs_noise_enabled)
+        self.require_target = bool(require_target)
+        self.target_radius_m = float(target_radius_m)
+        self._base_drag_k = float(drag_k)
+        self.drag_k = float(drag_k)
+        self._kp1 = KPS.copy()
+        self._kd1 = KDS.copy()
+        self._kp2 = KPS.copy()
+        self._kd2 = KDS.copy()
+        self.model, self.data = self._build_dual_model()
+        self._cache_ids()
+        self._save_nominal_dr_arrays()
+
+    def _build_dual_model(self) -> Tuple[mujoco.MjModel, mujoco.MjData]:
+        g1_xml = self.asset_dir / "g1_mjx_w_racket_wo_ball.xml"
+        if not g1_xml.is_file():
+            raise FileNotFoundError(
+                f"Unitree G1 + racket MJCF missing (set TENNIS_ASSET_DIR or pass --asset-dir): {g1_xml}"
+            )
+        world = mujoco.MjSpec()
+        world.modelname = "clean_dual_g1_selfplay"
+        world.option.timestep = self.SIM_DT
+        world.option.iterations = 30
+        world.option.ls_iterations = 10
+        world.visual.quality.shadowsize = 4096
+        world.visual.quality.offsamples = 4
+        world.visual.map.znear = 0.15
+        world.visual.global_.offwidth = 1280
+        world.visual.global_.offheight = 720
+
+        # Floor + 12m x 6.4m indoor green court + white markings + net
+        fl = world.worldbody.add_geom()
+        fl.name = "floor"
+        fl.type = mujoco.mjtGeom.mjGEOM_PLANE
+        fl.size = [0.0, 0.0, 0.05]
+        fl.rgba = [0.10, 0.12, 0.14, 1.0]
+        fl.contype = 0
+        fl.conaffinity = 0
+
+        for nm, pos, sz, rgba in [
+            ("court_outer", [0.0, 0.0, 0.0015], [7.6, 4.5, 0.0015], [0.14, 0.36, 0.24, 1.0]),
+            ("court_inner", [0.0, 0.0, 0.0028], [6.0, 3.2, 0.0012], [0.18, 0.50, 0.31, 1.0]),
+            ("line_base_l", [-6.0, 0.0, 0.0048], [0.04, 3.24, 0.001], [0.95, 0.96, 0.97, 1.0]),
+            ("line_base_r", [6.0, 0.0, 0.0048], [0.04, 3.24, 0.001], [0.95, 0.96, 0.97, 1.0]),
+            ("line_side_t", [0.0, 3.2, 0.0048], [6.04, 0.04, 0.001], [0.95, 0.96, 0.97, 1.0]),
+            ("line_side_b", [0.0, -3.2, 0.0048], [6.04, 0.04, 0.001], [0.95, 0.96, 0.97, 1.0]),
+            ("line_srv_l", [-3.3, 0.0, 0.0048], [0.03, 2.4, 0.001], [0.95, 0.96, 0.97, 1.0]),
+            ("line_srv_r", [3.3, 0.0, 0.0048], [0.03, 2.4, 0.001], [0.95, 0.96, 0.97, 1.0]),
+            ("line_mid", [0.0, 0.0, 0.0048], [3.3, 0.03, 0.001], [0.95, 0.96, 0.97, 1.0]),
+            ("line_sing_t", [0.0, 2.4, 0.0048], [6.0, 0.03, 0.001], [0.95, 0.96, 0.97, 1.0]),
+            ("line_sing_b", [0.0, -2.4, 0.0048], [6.0, 0.03, 0.001], [0.95, 0.96, 0.97, 1.0]),
+            ("tennis_net_geom", [0.0, 0.0, 0.455], [0.015, 3.6, 0.455], [0.15, 0.17, 0.20, 0.80]),
+            ("tennis_net_tape", [0.0, 0.0, 0.91], [0.022, 3.62, 0.028], [0.96, 0.96, 0.96, 1.0]),
+        ]:
+            g = world.worldbody.add_geom()
+            g.name = nm
+            g.type = mujoco.mjtGeom.mjGEOM_BOX
+            g.pos = pos
+            g.size = sz
+            g.rgba = rgba
+            g.contype = 0
+            g.conaffinity = 0
+
+        for sy, nm in [(-3.65, "net_post_b"), (3.65, "net_post_t")]:
+            p = world.worldbody.add_geom()
+            p.name = nm
+            p.type = mujoco.mjtGeom.mjGEOM_CYLINDER
+            p.pos = [0.0, sy, 0.52]
+            p.size = [0.045, 0.52, 0.0]
+            p.rgba = [0.20, 0.22, 0.25, 1.0]
+            p.contype = 0
+            p.conaffinity = 0
+
+        # Target visual rings for P1's aim (on x>0) and P2's aim (on x<0)
+        for nm, pos, rgba in [
+            ("p1_target_ring", [3.4, 0.0, 0.007], [0.95, 0.35, 0.30, 0.45]),
+            ("p2_target_ring", [-3.4, 0.0, 0.007], [0.25, 0.58, 0.96, 0.45]),
+        ]:
+            tb = world.worldbody.add_body()
+            tb.name = nm
+            tb.mocap = True
+            tb.pos = pos
+            tg = tb.add_geom()
+            tg.name = f"{nm}_geom"
+            tg.type = mujoco.mjtGeom.mjGEOM_CYLINDER
+            tg.size = [0.65, 0.0025, 0.0]
+            tg.rgba = rgba
+            tg.contype = 0
+            tg.conaffinity = 0
+
+        # Attach Player 1 (`p1_`) and Player 2 (`p2_`) from official G1+racket XML
+        self._p1_body_geom_names: List[str] = []
+        self._p2_body_geom_names: List[str] = []
+        self._p1_foot_pair_names: List[str] = []
+        self._p2_foot_pair_names: List[str] = []
+        for pref, tint, body_list, foot_pairs in [
+            ("p1_", [0.88, 0.22, 0.22, 1.0], self._p1_body_geom_names, self._p1_foot_pair_names),
+            ("p2_", [0.20, 0.48, 0.92, 1.0], self._p2_body_geom_names, self._p2_foot_pair_names),
+        ]:
+            sub = mujoco.MjSpec.from_file(str(g1_xml))
+            # Sync sub-spec compiler/option/visual settings to parent to eliminate MjSpec attach conflict warnings
+            sub.option.timestep = world.option.timestep
+            sub.option.iterations = world.option.iterations
+            sub.option.ls_iterations = world.option.ls_iterations
+            try:
+                world.option.impratio = sub.option.impratio
+                world.option.cone = sub.option.cone
+                world.option.solver = sub.option.solver
+                world.compiler.eulerseq = sub.compiler.eulerseq
+            except Exception:
+                pass
+            for lt in list(sub.lights):
+                sub.delete(lt)
+            floor_geoms = []
+            for pr in list(sub.pairs):
+                if pr.geomname1 == "floor":
+                    floor_geoms.append(pr.geomname2)
+                    sub.delete(pr)
+                elif pr.geomname2 == "floor":
+                    floor_geoms.append(pr.geomname1)
+                    sub.delete(pr)
+            if "tennis_racket_collision" not in floor_geoms:
+                floor_geoms.append("tennis_racket_collision")
+            for b in sub.bodies:
+                for gi, g in enumerate(b.geoms):
+                    if g.type == mujoco.mjtGeom.mjGEOM_MESH:
+                        continue
+                    if g.name == "tennis_racket_collision":
+                        continue
+                    if not g.name:
+                        g.name = f"{b.name}_prim_{gi}"
+                    body_list.append(f"{pref}{g.name}")
+            for b in sub.bodies:
+                if b.name == "torso_link":
+                    badge = b.add_geom()
+                    badge.name = "team_jersey"
+                    badge.type = mujoco.mjtGeom.mjGEOM_BOX
+                    badge.pos = [0.0, 0.0, 0.14]
+                    badge.size = [0.09, 0.13, 0.10]
+                    badge.rgba = tint
+                    badge.contype = 0
+                    badge.conaffinity = 0
+                    break
+            fr = world.worldbody.add_frame()
+            world.attach(sub, prefix=pref, frame=fr)
+            for gnm in sorted(set(floor_geoms)):
+                pr = world.add_pair()
+                pnm = f"{pref}{gnm}_floor"
+                pr.name = pnm
+                pr.geomname1 = f"{pref}{gnm}"
+                pr.geomname2 = "floor"
+                pr.condim = 3
+                pr.friction = [1.2, 1.2, 0.005, 0.001, 0.001]
+                if "foot" in gnm or "ankle" in gnm:
+                    foot_pairs.append(pnm)
+
+        # Shared Tennis Ball
+        bb = world.worldbody.add_body()
+        bb.name = "tennis_ball"
+        bb.pos = [0.0, 0.0, 1.5]
+        bj = bb.add_freejoint()
+        bj.name = "tennis_ball_free"
+        bg = bb.add_geom()
+        bg.name = "tennis_ball_geom"
+        bg.type = mujoco.mjtGeom.mjGEOM_SPHERE
+        bg.size = [self.BALL_RADIUS, 0.0, 0.0]
+        bg.mass = self.BALL_MASS
+        bg.rgba = [0.86, 0.98, 0.12, 1.0]
+        bg.contype = 0
+        bg.conaffinity = 0
+
+        for nm, g2, sr, fr in [
+            ("ball_floor", "floor", [0.014, 0.09], [0.55, 0.55, 0.005, 0.001, 0.001]),
+            ("ball_racket_p1", "p1_tennis_racket_collision", [0.012, 0.08], [0.65, 0.65, 0.005, 0.001, 0.001]),
+            ("ball_racket_p2", "p2_tennis_racket_collision", [0.012, 0.08], [0.65, 0.65, 0.005, 0.001, 0.001]),
+            ("ball_net", "tennis_net_geom", [0.030, 1.5], [0.60, 0.60, 0.005, 0.001, 0.001]),
+        ]:
+            pr = world.add_pair()
+            pr.name = nm
+            pr.geomname1 = "tennis_ball_geom"
+            pr.geomname2 = g2
+            pr.condim = 3
+            pr.solref = sr
+            pr.solimp = [0.95, 0.99, 0.001, 0.5, 2.0]
+            pr.friction = fr
+        for gnm in self._p1_body_geom_names + self._p2_body_geom_names:
+            pr = world.add_pair()
+            pr.name = f"ball_body_{gnm}"
+            pr.geomname1 = "tennis_ball_geom"
+            pr.geomname2 = gnm
+            pr.condim = 3
+            pr.solref = [0.020, 0.80]
+            pr.solimp = [0.90, 0.98, 0.001, 0.5, 2.0]
+            pr.friction = [0.50, 0.50, 0.005, 0.001, 0.001]
+
+        c1 = world.worldbody.add_camera()
+        c1.name = "broadcast_side"
+        c1.pos = [0.0, -11.4, 5.7]
+        c1.quat = [0.8431, 0.5377, 0.0, 0.0]
+        c1.fovy = 43.0
+
+        c2 = world.worldbody.add_camera()
+        c2.name = "broadcast_end"
+        c2.pos = [-10.2, -2.8, 4.6]
+        c2.mode = mujoco.mjtCamLight.mjCAMLIGHT_TARGETBODY
+        c2.targetbody = "tennis_ball"
+        c2.fovy = 42.0
+
+        for pos, ldir, dif, amb in [
+            ([0.0, -4.0, 11.0], [0.05, 0.25, -1.0], [0.68, 0.68, 0.68], [0.28, 0.28, 0.28]),
+            ([0.0, 4.5, 10.0], [-0.05, -0.25, -1.0], [0.34, 0.34, 0.36], [0.08, 0.08, 0.08]),
+        ]:
+            lt = world.worldbody.add_light()
+            lt.type = mujoco.mjtLightType.mjLIGHT_DIRECTIONAL
+            lt.pos = pos
+            lt.dir = ldir
+            lt.diffuse = dif
+            lt.ambient = amb
+            lt.castshadow = False
+
+        m = world.compile()
+        m.mat_reflectance[:] = 0.0
+        for li in range(m.nlight):
+            m.light_castshadow[li] = 0
+        d = mujoco.MjData(m)
+        return m, d
+
+    def _cache_ids(self) -> None:
+        m = self.model
+        self._p1_pelvis = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "p1_pelvis")
+        self._p2_pelvis = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "p2_pelvis")
+        self._p1_torso = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "p1_torso_link")
+        self._p2_torso = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "p2_torso_link")
+        self._p1_racket_bid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "p1_right_wrist_yaw_link")
+        self._p2_racket_bid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "p2_right_wrist_yaw_link")
+        self._p1_racket_gid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "p1_tennis_racket_collision")
+        self._p2_racket_gid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "p2_tennis_racket_collision")
+        self._ball_bid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "tennis_ball")
+        self._ball_gid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "tennis_ball_geom")
+        self._floor_gid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "floor")
+        self._net_gid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "tennis_net_geom")
+        self._pair_ball_floor = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_PAIR, "ball_floor")
+        self._p1_ring_mid = int(m.body_mocapid[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "p1_target_ring")])
+        self._p2_ring_mid = int(m.body_mocapid[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "p2_target_ring")])
+        self._p1_body_gids = {mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, gnm) for gnm in self._p1_body_geom_names} - {-1}
+        self._p2_body_gids = {mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, gnm) for gnm in self._p2_body_geom_names} - {-1}
+        self._p1_foot_pids = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_PAIR, nm) for nm in self._p1_foot_pair_names]
+        self._p2_foot_pids = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_PAIR, nm) for nm in self._p2_foot_pair_names]
+        self._p1_body_ids = [
+            bi for bi in range(1, m.nbody) if (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, bi) or "").startswith("p1_")
+        ]
+        self._p2_body_ids = [
+            bi for bi in range(1, m.nbody) if (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, bi) or "").startswith("p2_")
+        ]
+
+        def _free_jnt_for_body(bid: int) -> Tuple[int, int]:
+            for j in range(m.njnt):
+                if m.jnt_type[j] == mujoco.mjtJoint.mjJNT_FREE and int(m.jnt_bodyid[j]) == bid:
+                    return int(m.jnt_qposadr[j]), int(m.jnt_dofadr[j])
+            raise RuntimeError(f"No freejoint for body {bid}")
+
+        self._p1_q0, self._p1_v0 = _free_jnt_for_body(self._p1_pelvis)
+        self._p2_q0, self._p2_v0 = _free_jnt_for_body(self._p2_pelvis)
+        self._bq0, self._bv0 = _free_jnt_for_body(self._ball_bid)
+
+        self._p1_acts = np.array(
+            [i for i in range(m.nu) if (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_ACTUATOR, i) or "").startswith("p1_")],
+            dtype=np.int32,
+        )
+        self._p2_acts = np.array(
+            [i for i in range(m.nu) if (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_ACTUATOR, i) or "").startswith("p2_")],
+            dtype=np.int32,
+        )
+        assert len(self._p1_acts) == NUM_JOINT and len(self._p2_acts) == NUM_JOINT
+
+    def _save_nominal_dr_arrays(self) -> None:
+        self._nom_body_mass = self.model.body_mass.copy()
+        self._nom_body_ipos = self.model.body_ipos.copy()
+        self._nom_dof_floss = self.model.dof_frictionloss.copy()
+        self._nom_dof_arm = self.model.dof_armature.copy()
+        self._nom_pair_fric = self.model.pair_friction.copy()
+        self._nom_pair_solref = self.model.pair_solref.copy()
+
+    def _apply_dual_dr(self, rng: np.random.Generator) -> None:
+        self.model.body_mass[:] = self._nom_body_mass
+        self.model.body_ipos[:] = self._nom_body_ipos
+        self.model.dof_frictionloss[:] = self._nom_dof_floss
+        self.model.dof_armature[:] = self._nom_dof_arm
+        self.model.pair_friction[:] = self._nom_pair_fric
+        self.model.pair_solref[:] = self._nom_pair_solref
+
+        if not self.dr_enabled:
+            self.drag_k = self._base_drag_k
+            self._kp1, self._kd1 = KPS.copy(), KDS.copy()
+            self._kp2, self._kd2 = KPS.copy(), KDS.copy()
+            mujoco.mj_setConst(self.model, self.data)
+            return
+
+        # Full Table 2 DR applied to court, ball, AND BOTH Unitree G1 robots!
+        self.drag_k = float(rng.uniform(0.01, 0.04))
+        cor = float(rng.uniform(0.71, 0.79))
+        tang_f = float(rng.uniform(0.40, 0.70))
+        self.model.pair_solref[self._pair_ball_floor] = [0.014, _cor_to_solref_damping(cor)]
+        self.model.pair_friction[self._pair_ball_floor, 0:2] = tang_f
+        self.model.body_mass[self._ball_bid] *= float(rng.uniform(0.95, 1.05))
+
+        for body_ids, torso_id, racket_id, v0, foot_pids, player_idx in [
+            (self._p1_body_ids, self._p1_torso, self._p1_racket_bid, self._p1_v0, self._p1_foot_pids, 1),
+            (self._p2_body_ids, self._p2_torso, self._p2_racket_bid, self._p2_v0, self._p2_foot_pids, 2),
+        ]:
+            for bi in body_ids:
+                if bi == racket_id:
+                    self.model.body_mass[bi] *= float(rng.uniform(0.80, 1.20))
+                else:
+                    self.model.body_mass[bi] *= float(rng.uniform(0.75, 1.25))
+            if torso_id >= 0:
+                self.model.body_ipos[torso_id] += rng.uniform(-0.05, 0.05, size=3)
+            if racket_id >= 0:
+                self.model.body_ipos[racket_id] += rng.uniform(-0.10, 0.10, size=3)
+            foot_f = float(rng.uniform(1.0, 2.5))
+            for pid in foot_pids:
+                if pid >= 0:
+                    self.model.pair_friction[pid, 0:2] = foot_f
+            self.model.dof_frictionloss[v0 + 6 : v0 + 6 + NUM_JOINT] *= rng.uniform(0.75, 1.25, size=NUM_JOINT)
+            self.model.dof_armature[v0 + 6 : v0 + 6 + NUM_JOINT] *= rng.uniform(1.0, 1.05, size=NUM_JOINT)
+            kp = KPS * rng.uniform(0.85, 1.15, size=NUM_JOINT)
+            kd = KDS * rng.uniform(0.85, 1.15, size=NUM_JOINT)
+            if player_idx == 1:
+                self._kp1, self._kd1 = kp, kd
+            else:
+                self._kp2, self._kd2 = kp, kd
+        mujoco.mj_setConst(self.model, self.data)
+
+    def _sample_wide_target(self, rng: np.random.Generator, prev_y: Optional[float] = None) -> np.ndarray:
+        """Sample a wide target on opponent's half-court (forces genuine left/right + deep/short movement)."""
+        tx = float(rng.uniform(2.2, 4.6))
+        if prev_y is not None and float(rng.random()) < 0.72:
+            # Bias 72% cross-court switches so players must actually sprint laterally rather than standing still
+            sign = -1.0 if prev_y > 0.0 else 1.0
+        else:
+            sign = -1.0 if float(rng.random()) < 0.5 else 1.0
+        ty = float(sign * rng.uniform(0.65, 2.00))
+        return np.array([tx, ty], dtype=np.float64)
+
+    def _push_player_mocap(
+        self,
+        player: int,
+        rng: np.random.Generator,
+        raw_q: deque,
+        ball_q: deque,
+        r_win: deque,
+        b_win: deque,
+        last_b: List[np.ndarray],
+    ) -> None:
+        if player == 1:
+            pid = self._p1_pelvis
+            rq = self.data.xquat[pid].copy()
+            rp = self.data.xpos[pid].copy()
+            bp = self.data.xpos[self._ball_bid].copy()
+        else:
+            pid = self._p2_pelvis
+            rq = _quat_mul(Q_ROT_Z_PI, self.data.xquat[pid])
+            rp = _flip_xy_vec(self.data.xpos[pid])
+            bp = _flip_xy_vec(self.data.xpos[self._ball_bid])
+
+        if self.obs_noise_enabled:
+            rp = rp + rng.uniform(-0.010, 0.010, size=3)
+            ax = rng.normal(0.0, 1.0, size=3)
+            ax /= max(float(np.linalg.norm(ax)), 1e-9)
+            ang = float(rng.uniform(-0.015, 0.015))
+            dq = np.array([math.cos(0.5 * ang), *(math.sin(0.5 * ang) * ax)])
+            rq = _quat_mul(dq, rq)
+            rq /= max(float(np.linalg.norm(rq)), 1e-9)
+            if float(rng.random()) < 0.03 and last_b:
+                bp = last_b[0].copy()
+            else:
+                bp = bp + rng.uniform(-0.015, 0.015, size=3)
+                last_b[:] = [bp.copy()]
+        else:
+            last_b[:] = [bp.copy()]
+
+        raw_q.append((rp, rq))
+        ball_q.append(bp)
+        lat_rp, _ = raw_q[-2] if len(raw_q) >= 2 else raw_q[-1]
+        lat_bp = ball_q[-2] if len(ball_q) >= 2 else ball_q[-1]
+        r_win.append(lat_rp.copy())
+        b_win.append(lat_bp.copy())
+
+    def _build_obs(
+        self,
+        player: int,
+        rng: np.random.Generator,
+        last_act: np.ndarray,
+        raw_q: deque,
+        ball_q: deque,
+        r_win: deque,
+        b_win: deque,
+        aim_xy: np.ndarray,
+    ) -> Dict[str, Any]:
+        q0, v0, pid = (self._p1_q0, self._p1_v0, self._p1_pelvis) if player == 1 else (self._p2_q0, self._p2_v0, self._p2_pelvis)
+        lat_rp, lat_rq = raw_q[-2] if len(raw_q) >= 2 else raw_q[-1]
+        lat_bp = ball_q[-2] if len(ball_q) >= 2 else ball_q[-1]
+        rvel = (r_win[-1] - r_win[0]) / ((len(r_win) - 1) * self.CTRL_DT) if len(r_win) >= 2 else np.zeros(3)
+        bvel = (b_win[-1] - b_win[0]) / ((len(b_win) - 1) * self.CTRL_DT) if len(b_win) >= 2 else np.zeros(3)
+        ang_vel = self.data.qvel[v0 + 3 : v0 + 6].copy()
+        proj_g = _quat_rotate_inv(self.data.xquat[pid], np.array([0.0, 0.0, -1.0]))
+        jpos = self.data.qpos[q0 + 7 : q0 + 7 + NUM_JOINT].copy()
+        jvel = self.data.qvel[v0 + 6 : v0 + 6 + NUM_JOINT].copy()
+        if self.obs_noise_enabled:
+            ang_vel = ang_vel + rng.uniform(-0.05, 0.05, size=3)
+            proj_g = proj_g + rng.uniform(-0.02, 0.02, size=3)
+            proj_g /= max(float(np.linalg.norm(proj_g)), 1e-9)
+            jpos = jpos + rng.uniform(-0.01, 0.01, size=NUM_JOINT)
+            jvel = jvel + rng.uniform(-0.10, 0.10, size=NUM_JOINT)
+        return {
+            "ang_vel": ang_vel,
+            "projected_gravity": proj_g,
+            "joint_pos": jpos,
+            "joint_vel": jvel,
+            "last_action": last_act.copy(),
+            "root_pos": lat_rp.copy(),
+            "root_quat": lat_rq.copy(),
+            "root_lin_vel_est": rvel,
+            "ball_pos": lat_bp.copy(),
+            "ball_vel_est": bvel,
+            "return_target_xy": aim_xy.copy(),
+            "time": float(self.data.time),
+        }
+
+    def run_rally(
+        self,
+        pol_a_path: Path,
+        pol_b_path: Path,
+        *,
+        seed: int = 0,
+        max_steps: int = 2500,
+        record_mp4: Optional[Path] = None,
+    ) -> Dict[str, Any]:
+        rng = np.random.default_rng(int(seed) * 99991 + 42)
+        mujoco.mj_resetData(self.model, self.data)
+        self._apply_dual_dr(rng)
+
+        # Initialize Player 1 at x=-4.0 facing +X, Player 2 at x=+4.0 facing -X
+        self.data.qpos[self._p1_q0 : self._p1_q0 + 3] = [-4.0, float(rng.uniform(-0.3, 0.3)), 0.768]
+        self.data.qpos[self._p1_q0 + 3 : self._p1_q0 + 7] = [1.0, 0.0, 0.0, 0.0]
+        self.data.qpos[self._p1_q0 + 7 : self._p1_q0 + 7 + NUM_JOINT] = DEFAULT_JOINT_QPOS
+        self.data.qpos[self._p2_q0 : self._p2_q0 + 3] = [4.0, float(rng.uniform(-0.3, 0.3)), 0.768]
+        self.data.qpos[self._p2_q0 + 3 : self._p2_q0 + 7] = Q_ROT_Z_PI
+        self.data.qpos[self._p2_q0 + 7 : self._p2_q0 + 7 + NUM_JOINT] = DEFAULT_JOINT_QPOS
+        self.data.qvel[:] = 0.0
+
+        # Opening neutral serve toward Player 1
+        bx0 = float(rng.uniform(-3.6, -2.5))
+        by0 = float(rng.uniform(-1.5, 1.5))
+        p0 = np.array([3.5, float(rng.uniform(-0.8, 0.8)), 1.35], dtype=np.float64)
+        v0 = _solve_ball_serve_velocity(p0, np.array([bx0, by0]), self.drag_k, 0.78, self.NET_HEIGHT)
+        self.data.qpos[self._bq0 : self._bq0 + 3] = p0
+        self.data.qpos[self._bq0 + 3 : self._bq0 + 7] = [1.0, 0.0, 0.0, 0.0]
+        self.data.qvel[self._bv0 : self._bv0 + 3] = v0
+
+        aim_a = self._sample_wide_target(rng)
+        aim_b = self._sample_wide_target(rng)
+        self.data.mocap_pos[self._p1_ring_mid] = [aim_a[0], aim_a[1], 0.007]
+        self.data.mocap_pos[self._p2_ring_mid] = [-aim_b[0], -aim_b[1], 0.007]
+        mujoco.mj_forward(self.model, self.data)
+
+        pol_a = load_policy_latent(pol_a_path)
+        pol_b = load_policy_latent(pol_b_path)
+        dummy = OfficialLatentTennisEnv(dr_enabled=False, obs_noise_enabled=False, asset_dir=self.asset_dir)
+        tinfo = dummy.task_info()
+        dummy.close()
+
+        la_a, la_b = DEFAULT_JOINT_QPOS.copy(), DEFAULT_JOINT_QPOS.copy()
+        rq_a, bq_a, rw_a, bw_a, lb_a = deque(maxlen=4), deque(maxlen=4), deque(maxlen=4), deque(maxlen=4), []
+        rq_b, bq_b, rw_b, bw_b, lb_b = deque(maxlen=4), deque(maxlen=4), deque(maxlen=4), deque(maxlen=4), []
+        for _ in range(4):
+            self._push_player_mocap(1, rng, rq_a, bq_a, rw_a, bw_a, lb_a)
+            self._push_player_mocap(2, rng, rq_b, bq_b, rw_b, bw_b, lb_b)
+        obs_a = self._build_obs(1, rng, la_a, rq_a, bq_a, rw_a, bw_a, aim_a)
+        obs_b = self._build_obs(2, rng, la_b, rq_b, bq_b, rw_b, bw_b, aim_b)
+        _FIREWALL.active = True
+        try:
+            if hasattr(pol_a, "reset"):
+                pol_a.reset(obs_a, tinfo)
+            if hasattr(pol_b, "reset"):
+                pol_b.reset(obs_b, tinfo)
+        finally:
+            _FIREWALL.active = False
+
+        ren = None
+        ff = None
+        if record_mp4 is not None:
+            ren = mujoco.Renderer(self.model, height=720, width=1280)
+            record_mp4.parent.mkdir(parents=True, exist_ok=True)
+            ff = subprocess.Popen(
+                [
+                    FFMPEG_BIN, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                    "-s", "1280x720", "-r", "50", "-i", "-", "-c:v", "libx264", "-preset", "fast",
+                    "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(record_mp4),
+                ],
+                stdin=subprocess.PIPE,
+            )
+            cam_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_CAMERA, "broadcast_side")
+
+        rally_hits = 0
+        last_hitter = 2
+        bounces_this_side = 0
+        dead_reason = "max_steps"
+        in_floor_contact = False
+        floor_sep_steps = 0
+        in_r1_contact = False
+        r1_sep_steps = 0
+        in_r2_contact = False
+        r2_sep_steps = 0
+        aim_a_updated_this_flight = True
+        aim_b_updated_this_flight = False
+        # Snapshot the hitter's commanded target AT IMPACT so we verify true aiming!
+        active_shot_target_world: Optional[np.ndarray] = None
+        target_errors: List[float] = []
+        p1_ys: List[float] = []
+        p2_ys: List[float] = []
+        p1_path = 0.0
+        p2_path = 0.0
+        p1_prev = self.data.xpos[self._p1_pelvis][:2].copy()
+        p2_prev = self.data.xpos[self._p2_pelvis][:2].copy()
+        physics_ok = True
+        severe_pen_steps = 0
+
+        for st in range(max_steps):
+            _FIREWALL.active = True
+            try:
+                q_a = np.clip(np.asarray(pol_a.act(obs_a, st), dtype=np.float64).reshape(-1)[:NUM_JOINT], JOINT_LOW, JOINT_HIGH)
+                q_b = np.clip(np.asarray(pol_b.act(obs_b, st), dtype=np.float64).reshape(-1)[:NUM_JOINT], JOINT_LOW, JOINT_HIGH)
+            finally:
+                _FIREWALL.active = False
+            la_a, la_b = q_a.copy(), q_b.copy()
+
+            ended = False
+            for _ in range(self.N_SUBSTEPS):
+                qa_cur = self.data.qpos[self._p1_q0 + 7 : self._p1_q0 + 7 + NUM_JOINT]
+                dqa_cur = self.data.qvel[self._p1_v0 + 6 : self._p1_v0 + 6 + NUM_JOINT]
+                qb_cur = self.data.qpos[self._p2_q0 + 7 : self._p2_q0 + 7 + NUM_JOINT]
+                dqb_cur = self.data.qvel[self._p2_v0 + 6 : self._p2_v0 + 6 + NUM_JOINT]
+                self.data.ctrl[self._p1_acts] = np.clip(self._kp1 * (q_a - qa_cur) - self._kd1 * dqa_cur, -TORQUE_LIMIT, TORQUE_LIMIT)
+                self.data.ctrl[self._p2_acts] = np.clip(self._kp2 * (q_b - qb_cur) - self._kd2 * dqb_cur, -TORQUE_LIMIT, TORQUE_LIMIT)
+
+                bv = self.data.qvel[self._bv0 : self._bv0 + 3]
+                spd = float(np.linalg.norm(bv))
+                bm = float(self.model.body_mass[self._ball_bid])
+                self.data.xfrc_applied[self._ball_bid, :3] = -self.drag_k * bm * spd * bv
+                mujoco.mj_step(self.model, self.data)
+
+                if (
+                    self.data.warning[mujoco.mjtWarning.mjWARN_BADQPOS].number > 0
+                    or self.data.warning[mujoco.mjtWarning.mjWARN_BADQVEL].number > 0
+                    or self.data.warning[mujoco.mjtWarning.mjWARN_BADQACC].number > 0
+                    or self.data.warning[mujoco.mjtWarning.mjWARN_INERTIA].number > 0
+                ):
+                    physics_ok = False
+                    dead_reason = "physics_bad:mujoco_solver_warning"
+                    ended = True
+                    break
+                if not (np.all(np.isfinite(self.data.qpos)) and np.all(np.isfinite(self.data.qvel))):
+                    physics_ok = False
+                    dead_reason = "physics_bad:nan_or_inf"
+                    ended = True
+                    break
+                rq1 = float(np.max(np.abs(self.data.qvel[self._p1_v0 : self._p1_v0 + 6 + NUM_JOINT])))
+                rq2 = float(np.max(np.abs(self.data.qvel[self._p2_v0 : self._p2_v0 + 6 + NUM_JOINT])))
+                bl_spd = float(np.linalg.norm(self.data.qvel[self._bv0 : self._bv0 + 3]))
+                bs_spd = float(np.linalg.norm(self.data.qvel[self._bv0 + 3 : self._bv0 + 6]))
+                if max(rq1, rq2) > 140.0 or bl_spd > 80.0 or bs_spd > 1200.0:
+                    physics_ok = False
+                    dead_reason = "physics_bad:runaway_vel"
+                    ended = True
+                    break
+
+                hit_fl = hit_r1 = hit_r2 = hit_b1 = hit_b2 = False
+                for ci in range(int(self.data.ncon)):
+                    g1, g2 = int(self.data.contact.geom1[ci]), int(self.data.contact.geom2[ci])
+                    if g1 != self._ball_gid and g2 != self._ball_gid:
+                        continue
+                    oth = g2 if g1 == self._ball_gid else g1
+                    if oth == self._floor_gid:
+                        hit_fl = True
+                    elif oth == self._p1_racket_gid:
+                        hit_r1 = True
+                    elif oth == self._p2_racket_gid:
+                        hit_r2 = True
+                    elif oth in self._p1_body_gids:
+                        hit_b1 = True
+                    elif oth in self._p2_body_gids:
+                        hit_b2 = True
+
+                if hit_b1:
+                    dead_reason = "p1_body_hit"
+                    ended = True
+                    break
+                if hit_b2:
+                    dead_reason = "p2_body_hit"
+                    ended = True
+                    break
+
+                bx = float(self.data.xpos[self._ball_bid][0])
+                by = float(self.data.xpos[self._ball_bid][1])
+
+                if hit_fl and not in_floor_contact:
+                    in_floor_contact = True
+                    floor_sep_steps = 0
+                    if last_hitter == 1 and bx <= 0.0:
+                        dead_reason = "p1_own_side_fault"
+                        ended = True
+                        break
+                    if last_hitter == 2 and bx >= 0.0:
+                        dead_reason = "p2_own_side_fault"
+                        ended = True
+                        break
+                    bounces_this_side += 1
+                    if bounces_this_side == 1:
+                        if abs(bx) > self.COURT_HALF_X or abs(by) > self.COURT_HALF_Y:
+                            dead_reason = "out_of_bounds"
+                            ended = True
+                            break
+                        if active_shot_target_world is not None:
+                            err = float(math.hypot(bx - active_shot_target_world[0], by - active_shot_target_world[1]))
+                            active_shot_target_world = None
+                            if self.require_target and err > self.target_radius_m:
+                                dead_reason = f"p{last_hitter}_missed_target:{err:.2f}m"
+                                ended = True
+                                break
+                            # Credit rally hit ONLY after a verified in-bounds, on-target landing!
+                            target_errors.append(err)
+                            rally_hits += 1
+                    if bounces_this_side >= 2:
+                        dead_reason = "double_bounce"
+                        ended = True
+                        break
+                elif hit_fl:
+                    floor_sep_steps = 0
+                elif in_floor_contact:
+                    floor_sep_steps += 1
+                    if floor_sep_steps >= 4:
+                        in_floor_contact = False
+
+                new_r1 = hit_r1 and not in_r1_contact
+                new_r2 = hit_r2 and not in_r2_contact
+                if hit_r1:
+                    in_r1_contact = True
+                    r1_sep_steps = 0
+                elif in_r1_contact:
+                    r1_sep_steps += 1
+                    if r1_sep_steps >= 24:
+                        in_r1_contact = False
+                if hit_r2:
+                    in_r2_contact = True
+                    r2_sep_steps = 0
+                elif in_r2_contact:
+                    r2_sep_steps += 1
+                    if r2_sep_steps >= 24:
+                        in_r2_contact = False
+
+                if new_r1:
+                    if last_hitter == 1:
+                        dead_reason = "p1_double_hit"
+                        ended = True
+                        break
+                    if bounces_this_side == 0 or bx >= 0.0:
+                        dead_reason = "p1_illegal_volley"
+                        ended = True
+                        break
+                    last_hitter = 1
+                    bounces_this_side = 0
+                    active_shot_target_world = aim_a.copy()
+                elif new_r2:
+                    if last_hitter == 2:
+                        dead_reason = "p2_double_hit"
+                        ended = True
+                        break
+                    if bounces_this_side == 0 or bx <= 0.0:
+                        dead_reason = "p2_illegal_volley"
+                        ended = True
+                        break
+                    last_hitter = 2
+                    bounces_this_side = 0
+                    # Player 2's local frame is rotated 180 deg around Z -> world target is (-aim_b[0], -aim_b[1])
+                    active_shot_target_world = np.array([-aim_b[0], -aim_b[1]], dtype=np.float64)
+
+                if abs(bx) > 8.0 or abs(by) > 5.0:
+                    dead_reason = "ball_escaped"
+                    ended = True
+                    break
+
+            p1_xy = self.data.xpos[self._p1_pelvis][:2].copy()
+            p2_xy = self.data.xpos[self._p2_pelvis][:2].copy()
+            p1_path += float(np.linalg.norm(p1_xy - p1_prev))
+            p2_path += float(np.linalg.norm(p2_xy - p2_prev))
+            p1_prev, p2_prev = p1_xy, p2_xy
+            p1_ys.append(float(p1_xy[1]))
+            p2_ys.append(float(p2_xy[1]))
+
+            if ren is not None and ff is not None:
+                ren.update_scene(self.data, camera=cam_id)
+                ff.stdin.write(ren.render().tobytes())
+
+            ncon_c = int(self.data.ncon)
+            if ncon_c > 0:
+                pen_c = float(np.max(np.maximum(0.0, -self.data.contact.dist[:ncon_c])))
+                if pen_c > 0.055:
+                    severe_pen_steps += 1
+                    if severe_pen_steps >= 8:
+                        physics_ok = False
+                        if not ended:
+                            dead_reason = f"physics_bad:sustained_penetration:{pen_c*1000:.1f}mm"
+                            ended = True
+            qa_c = self.data.qpos[self._p1_q0 + 7 : self._p1_q0 + 7 + NUM_JOINT]
+            qb_c = self.data.qpos[self._p2_q0 + 7 : self._p2_q0 + 7 + NUM_JOINT]
+            jv_c = max(
+                float(np.max(np.maximum(0.0, np.maximum(JOINT_LOW - qa_c, qa_c - JOINT_HIGH)))),
+                float(np.max(np.maximum(0.0, np.maximum(JOINT_LOW - qb_c, qb_c - JOINT_HIGH)))),
+            )
+            if jv_c > 0.16:
+                physics_ok = False
+                if not ended:
+                    dead_reason = f"physics_bad:joint_limit_breach:{math.degrees(jv_c):.1f}deg"
+                    ended = True
+
+            p1z, p2z = float(self.data.xpos[self._p1_pelvis][2]), float(self.data.xpos[self._p2_pelvis][2])
+            if not ended and (p1z < 0.45 or p2z < 0.45):
+                dead_reason = "player_fell"
+                break
+            if ended:
+                break
+
+            self._push_player_mocap(1, rng, rq_a, bq_a, rw_a, bw_a, lb_a)
+            self._push_player_mocap(2, rng, rq_b, bq_b, rw_b, bw_b, lb_b)
+
+            # Refresh each player's wide target once their previous returned ball has crossed into opponent half
+            obs_bx_a = float(bq_a[0][0])
+            obs_bx_b = float(bq_b[0][0])
+            if obs_bx_a < -0.5:
+                aim_a_updated_this_flight = False
+            elif obs_bx_a > 1.5 and not aim_a_updated_this_flight:
+                aim_a_updated_this_flight = True
+                aim_a = self._sample_wide_target(rng, prev_y=float(aim_a[1]))
+                self.data.mocap_pos[self._p1_ring_mid] = [aim_a[0], aim_a[1], 0.007]
+            if obs_bx_b < -0.5:
+                aim_b_updated_this_flight = False
+            elif obs_bx_b > 1.5 and not aim_b_updated_this_flight:
+                aim_b_updated_this_flight = True
+                aim_b = self._sample_wide_target(rng, prev_y=float(aim_b[1]))
+                self.data.mocap_pos[self._p2_ring_mid] = [-aim_b[0], -aim_b[1], 0.007]
+
+            obs_a = self._build_obs(1, rng, la_a, rq_a, bq_a, rw_a, bw_a, aim_a)
+            obs_b = self._build_obs(2, rng, la_b, rq_b, bq_b, rw_b, bw_b, aim_b)
+
+        if ff is not None:
+            ff.stdin.close()
+            ff.wait(timeout=120)
+            if record_mp4 is not None:
+                record_mp4.chmod(0o644)
+        if ren is not None:
+            ren.close()
+
+        return {
+            "seed": int(seed),
+            "rally_hits": int(rally_hits),
+            "steps": st + 1,
+            "end_reason": dead_reason,
+            "physics_ok": bool(physics_ok),
+            "dr_enabled": self.dr_enabled,
+            "require_target": self.require_target,
+            "n_scored_landings": len(target_errors),
+            "mean_target_err_m": round(float(np.mean(target_errors)), 3) if target_errors else None,
+            "max_target_err_m": round(float(np.max(target_errors)), 3) if target_errors else None,
+            "p1_y_std_m": round(float(np.std(p1_ys)), 3) if p1_ys else 0.0,
+            "p2_y_std_m": round(float(np.std(p2_ys)), 3) if p2_ys else 0.0,
+            "p1_path_m": round(float(p1_path), 2),
+            "p2_path_m": round(float(p2_path), 2),
+        }
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--policy-a", type=Path, required=True)
+    ap.add_argument("--policy-b", type=Path, default=None)
+    ap.add_argument("--asset-dir", type=Path, default=None)
+    ap.add_argument("--n-games", type=int, default=20)
+    ap.add_argument("--seed-start", type=int, default=5000)
+    ap.add_argument("--no-dr", action="store_true")
+    ap.add_argument("--no-target-check", action="store_true")
+    ap.add_argument("--out-json", type=Path, default=None)
+    ap.add_argument("--record-best-mp4", type=Path, default=None)
+    args = ap.parse_args()
+    pol_b = args.policy_b or args.policy_a
+
+    arena = DualG1SelfPlayArena(
+        asset_dir=args.asset_dir,
+        dr_enabled=not args.no_dr,
+        obs_noise_enabled=True,
+        require_target=not args.no_target_check,
+    )
+    games = []
+    for s in range(args.n_games):
+        res = arena.run_rally(args.policy_a, pol_b, seed=args.seed_start + s)
+        games.append(res)
+        print(
+            f"  [SELFPLAY {s:02d}/{args.n_games}] hits={res['rally_hits']:2d} err={res['mean_target_err_m']} "
+            f"y_std=({res['p1_y_std_m']:.2f},{res['p2_y_std_m']:.2f}) end={res['end_reason']}",
+            flush=True,
+        )
+    hits = [g["rally_hits"] for g in games]
+    errs = [g["mean_target_err_m"] for g in games if g["mean_target_err_m"] is not None]
+    ystds = [0.5 * (g["p1_y_std_m"] + g["p2_y_std_m"]) for g in games]
+    summary = {
+        "n_games": len(games),
+        "dr_enabled": not args.no_dr,
+        "require_target": not args.no_target_check,
+        "max_rally_hits": int(max(hits)),
+        "mean_rally_hits": round(float(np.mean(hits)), 2),
+        "median_rally_hits": float(np.median(hits)),
+        "pct_ge_5": round(100.0 * sum(h >= 5 for h in hits) / len(hits), 1),
+        "pct_ge_10": round(100.0 * sum(h >= 10 for h in hits) / len(hits), 1),
+        "physics_ok_rate": round(sum(1 for g in games if g["physics_ok"]) / len(games), 4),
+        "mean_target_err_m": round(float(np.mean(errs)), 3) if errs else None,
+        "mean_lateral_std_m": round(float(np.mean(ystds)), 3),
+        "games": games,
+    }
+    if args.out_json is not None:
+        args.out_json.parent.mkdir(parents=True, exist_ok=True)
+        args.out_json.write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    print("SELFPLAY_SUMMARY:", {k: v for k, v in summary.items() if k != "games"}, flush=True)
+    if args.record_best_mp4 is not None:
+        best_g = max(games, key=lambda g: g["rally_hits"])
+        print(f"Recording best seed={best_g['seed']} (hits={best_g['rally_hits']}) -> {args.record_best_mp4}", flush=True)
+        arena.run_rally(args.policy_a, pol_b, seed=best_g["seed"], record_mp4=args.record_best_mp4)

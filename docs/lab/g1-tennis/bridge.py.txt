@@ -1,0 +1,333 @@
+"""Thin Python view of MuJoCo 3.6.0. The browser worker owns the simulator."""
+import sys, json, types, math, ast
+from types import SimpleNamespace as NS
+from pathlib import Path
+import numpy as np
+
+class Alerts:
+    def __getitem__(self,i):
+        self.number=self.state[2+i]
+        return self
+
+class Data:
+    @property
+    def time(self): return float(self.snap[0])
+    @property
+    def ncon(self): return int(self.snap[1])
+
+def lookup(m,kind,name):
+    try: return m.names[kind].index(name)
+    except ValueError: return -1
+
+def objects(m):
+    return NS(**{'mjOBJ_'+k.upper():k for k in m.names})
+
+mj=types.ModuleType('mujoco')
+mj.mjtJoint=NS(mjJNT_FREE=0)
+mj.mjtWarning=NS(mjWARN_INERTIA=0,mjWARN_BADQPOS=4,mjWARN_BADQVEL=5,mjWARN_BADQACC=6)
+mj.mj_id2name=lambda m,k,j:m.names[k][j] or None
+mj.mj_name2id=lookup
+mj.mj_forward=lambda m,d:integrate(1)
+mj.mj_resetData=lambda m,d:integrate(2)
+mj.mj_setConst=lambda m,d:integrate(3)
+def advance(m,d):
+    integrate(0)
+    if watching: physics(sys._getframe(1).f_lineno)
+mj.mj_step=advance
+sys.modules['mujoco']=mj
+
+def assembled(self):
+    # Construction of the static environment took place in pack.py.
+    # Episode randomization and mj_setConst still run here on every reset.
+    vars(self).update(meta['extra'])
+    return model,world
+
+sys.path.insert(0,'/tennis')
+import env.tennis_env as single
+sys.modules['tennis_env']=single
+import env.selfplay_arena as dual
+single.OfficialLatentTennisEnv._build_model=assembled
+dual.DualG1SelfPlayArena._build_dual_model=assembled
+
+# Suspend the unmodified policy and runner between decisions. Probe actual
+# branches in the referee, including short contacts inside the physics loop.
+# The line pins refer to the two audited Python sources in ./source.
+watching=False
+def instrument(module, methods, probes):
+    import __future__
+    code=ast.parse(Path(module.__file__).read_text())
+    body=[]
+    hits=set()
+    class Tap(ast.NodeTransformer):
+        def visit_For(self,node):
+            self.generic_visit(node)
+            if isinstance(node.target,ast.Name) and node.target.id=='st':
+                node.body.insert(0,ast.copy_location(ast.Expr(ast.Yield(ast.Name('st',ast.Load()))),node))
+            return node
+        def after(self,node):
+            ln=node.lineno
+            expr=probes.get(ln)
+            if not expr and module is dual and ln>640 and isinstance(node.targets[0],ast.Name) and node.targets[0].id=='dead_reason':
+                expr="'fault',dead_reason"
+            if expr:
+                hits.add(ln)
+                stmt=ast.parse("if _show: _mark("+str(ln)+","+expr+")").body[0]
+                return [node,ast.copy_location(stmt,node)]
+            return node
+        visit_Assign=after
+        def visit_AugAssign(self,node):
+            return self.after(node) if node.lineno in probes else node
+        def visit_Expr(self,node):
+            return self.after(node) if node.lineno in probes else node
+
+    for name,cls in methods.items():
+        fn=next(f for f in ast.walk(code) if isinstance(f,ast.FunctionDef) and f.name==name)
+        body.append(Tap().visit(fn))
+    if probes.keys()-hits:raise ValueError(('probe line drift',probes.keys()-hits))
+    module._show=False
+    scope=dict(vars(module))
+    # The functions must have the actual module namespace as __globals__.
+    # Keep unrelated module bindings intact.
+    exec(compile(ast.fix_missing_locations(ast.Module(body,[])),module.__file__,'exec',
+                 flags=__future__.annotations.compiler_flag),vars(module),scope)
+    for name,cls in methods.items():setattr(cls,name,scope[name])
+
+def prepare_hooks():
+    C=single.OfficialLatentTennisEnv
+    instrument(single,{'evaluate_latent_inproc':single,'step':C,'_check_contacts_substep':C,'_finalize_inflight_return':C},{
+        1100:"'clip',1,q_des",
+        1107:"'serve',self._serve_records[-1]['launch_speed'],self._cur_return_target",
+        1052:"'bounce',bx,by",
+        1062:"'strike',1,self._cur_return_target",
+        1073:"'net',z_cross",
+        1088:"'land',1,[bx,by],self._cur_return_target,err,rec['landed_target_2p5m']",
+        794:"'project',1,[bx,by],self._cur_return_target,err,rec['landed_target_2p5m']",
+        1019:"'fault','body_hit'",1046:"'fault','illegal_volley'",1054:"'fault','out_of_bounds'",
+        1058:"'fault','double_bounce'",1066:"'fault','double_hit'",1078:"'fault','own_side_fault'",
+        1201:"'sense',self._ball_raw_queue[-2]",
+        1331:"'grade',g['passed']",
+    })
+    instrument(dual,{'run_rally':dual.DualG1SelfPlayArena},{
+        648:"'clip',1,q_a",649:"'clip',2,q_b",
+        734:"'bounce',bx,by",
+        741:"'land',last_hitter,[bx,by],active_shot_target_world,err,not self.require_target or err<=self.target_radius_m",
+        749:"'credit',rally_hits",
+        789:"'strike',1,active_shot_target_world",
+        802:"'strike',2,active_shot_target_world",
+        869:"'sense',obs_a['ball_pos'],1",870:"'sense',obs_b['ball_pos'],2",
+    })
+prepare_hooks()
+
+def boot(memory,config,struct):
+    global model,world,meta,options,game,match_dual,env,score,step,policyfile
+    options=json.loads(config)
+    meta=json.loads(struct)
+    model=NS(**meta['params'],names=meta['name'])
+    world=Data()
+    for k,vals in meta['indices'].items():
+        setattr(model,k,np.asarray(vals,dtype=np.int32))
+    for k,(off,shape) in meta['layout'].items():
+        a=np.ndarray(shape,np.float64,memory,offset=off)
+        setattr(model if k.startswith(('body_','dof_','pair_')) else world,k,a)
+    mj.mjtObj=objects(model)
+    world.warning=Alerts()
+    world.warning.state=world.snap
+    world.contact=NS(geom1=world.snap[10:138],geom2=world.snap[138:266],dist=world.snap[266:])
+    policyfile=Path('/tennis/policies')/options['policy']
+    seed=int(options['seed'])
+    audit=single.audit_policy_latent(policyfile)
+    if not audit['valid']:raise ValueError(audit)
+    match_dual=options['mode']=='dual'
+    if match_dual:
+        env=dual.DualG1SelfPlayArena()
+        game=env.run_rally(policyfile,policyfile,seed=seed,max_steps=4000)
+    else:
+        mode=options['mode']
+        game=single.evaluate_latent_inproc(policyfile,[seed],interval_range=(1.60,1.80) if mode=='fast' else (1.85,2.45),
+            force_stroke='backhand' if mode=='backhand' else None)
+    score=None
+    single._show=dual._show=False
+    try: step=next(game)
+    except StopIteration as ex: raise RuntimeError(str(ex.value)[:1300])
+    if not match_dual: env=game.gi_frame.f_locals['env']
+    initialize()
+    return json.dumps(dict(audit=audit,dt=env.SIM_DT,max=4000 if match_dual else int(env.max_steps)))
+
+def one():
+    global step,score
+    try:step=next(game)
+    except StopIteration as ex:
+        score=ex.value if match_dual else ex.value['episodes'][0]
+        if not match_dual and not score.get('metrics'): raise RuntimeError(str(score))
+        step+=1
+
+def examine(n=1):
+    for _ in range(n):
+        if score is not None:break
+        one()
+    return json.dumps(dict(st=step,t=world.time,ball=world.xpos[env._ball_bid].tolist(),
+        q=world.qpos[:7].tolist(),result=score),default=float)
+
+# Observe selected function boundaries. The wrappers are installed independently
+# on the two policy modules *after* the original loader, audit and reset ran.
+# Rows are in call order. Each carries the caller's real file + line number.
+FUNCTIONS={
+ 'compact':{'Ball.update':'track','Ball.fit':'fit','Ball.fix':'correct','Ball.cal':'cal',
+            'Policy.plan':'plan','Ball.aim':'aim','Arm.ref':'arm','Walk.step':'walk','Fit.update':'tune'},
+ 'precision':{'bi':'track','bl':'correct','bm':'cal','bn':'plan','bo':'intercept','bf':'aim',
+              'bk':'arm','bj':'walk','dh':'tune'},
+ 'readable':{'Ball.update':'track','Ball._fit':'fit','Ball._correct':'correct','Ball.calibrate':'cal',
+             'Policy.approach':'plan','Policy.intercept':'intercept','Ball.aim':'aim',
+             'Arm.reference':'arm','Walker.step':'walk','InertialObserver.update':'tune'}
+}
+
+def array(x):
+    if x is None:return None
+    return np.asarray(x).ravel().tolist()
+
+def finite(x):
+    return float(x) if np.isfinite(x) else None
+
+def stack(f):
+    calls=[]
+    while f is not None:
+        code=f.f_code
+        if code.co_filename.startswith('/tennis/'):
+            calls.append(code.co_qualname)
+            if code.co_name in ('run_rally','evaluate_latent_inproc'):break
+        f=f.f_back
+    return ' › '.join(reversed(calls))
+
+def watch(fn,kind,player):
+    def measured(*a,**kwargs):
+        global depth
+        caller=sys._getframe(1)
+        line=caller.f_lineno
+        row=[kind,player,depth,line,fn.__qualname__,None,sub,stack(caller)+' › '+fn.__qualname__]
+        rows.append(row)
+        if kind=='act':
+            o=a[1]
+            # Snapshot the complete input before any in-place operations.
+            row[5]={k:float(x) if k=='time' else array(x) for k,x in o.items()}
+        elif kind=='walk':row[5]=array(a[2])
+        elif kind=='arm':row[5]=[finite(a[3]),array(a[4])]
+        depth+=1
+        try:v=fn(*a,**kwargs)
+        finally:depth-=1
+        if kind in ('track','correct'):row[5]=bool(v)
+        elif kind=='fit':row[5]=finite(a[0].t if options['variant']=='compact' else a[0].bounce)
+        elif kind=='plan':
+            when=getattr(a[0],{'compact':'h','precision':'c','readable':'hit'}[options['variant']])
+            row[5]=finite(when)
+        elif kind=='intercept':row[5]=finite(v)
+        elif kind=='aim':row[5]=[finite(a[1]),array(v[0]),array(v[1]),array(v[2])]
+        elif kind=='tune':row[5]=step
+        elif kind=='cal':row[5]=finite(a[1])
+        return v
+    return measured
+
+def connect(p,player):
+    ns=p.act.__func__.__globals__
+    for name,kind in [('Policy.act','act'),*FUNCTIONS[options['variant']].items()]:
+        cls,_,method=name.rpartition('.')
+        if cls:
+            owner=ns[cls]
+            setattr(owner,method,watch(getattr(owner,method),kind,player))
+        else:ns[method]=watch(ns[method],kind,player)
+
+def initialize():
+    global watching,depth,rows,sub,good,throws,goal,landing,stops
+    watching=single._show=dual._show=bool(options.get('trace'))
+    depth=good=sub=throws=0
+    rows=[]
+    goal=landing=None
+    stops={}
+    if watching:
+        single._mark=dual._mark=mark
+        ctx=game.gi_frame.f_locals
+        if match_dual:
+            connect(ctx['pol_a'],1)
+            connect(ctx['pol_b'],2)
+        else:connect(ctx['pol'],1)
+
+def mark(line,kind,*args):
+    global good,throws,goal,landing
+    val=list(args)
+    player=0
+    if kind=='clip':
+        player=args[0]
+        val=array(args[1])
+    elif kind=='sense':
+        player=args[1] if len(args)>1 else 1
+        val=array(args[0])
+    elif kind=='serve':
+        throws+=1
+        # _launch_serve writes qpos & qvel before mj_step updates xpos.
+        # Feed the pose directly to the inspector, never call mj_forward here.
+        goal=landing=None
+        q=env._ball_qadr
+        v=env._ball_vadr
+        val=[args[0],array(args[1]),array(world.qpos[q:q+3]),array(world.qvel[v:v+3])]
+    elif kind=='strike':
+        player=int(args[0])
+        goal=[player,array(args[1])]
+        val=[array(world.xpos[env._ball_bid]),goal[1]]
+    elif kind in ('land','project'):
+        player,xy,target,err,ok=args
+        val=[array(xy),array(target),float(err),bool(ok)]
+        landing=[step+1,player,kind,*val]
+        goal=None
+        if not match_dual:good+=int(ok)
+    elif kind=='credit':good=args[0]
+    elif kind in ('grade','fault'):val=args[0]
+    caller=sys._getframe(1)
+    owner=stack(caller)
+    callee={'clip':'np.clip','grade':'grade','serve':'_launch_serve','sense':'_build_obs' if match_dual else '_push_mocap_sample'}.get(kind)
+    if callee:owner+=' › '+callee
+    rows.append([kind,player,0,line,callee or caller.f_code.co_name,val,sub,owner])
+    if kind in ('strike','land','bounce','fault','net') and 0<sub<env.N_SUBSTEPS and sub not in stops:
+        stops[sub]=[world.time,array(world.xpos)+array(world.xquat),array(world.qvel[(env._bv0 if match_dual else env._ball_vadr):][:3])]
+
+def physics(line):
+    global sub,run
+    sub+=1
+    # Consecutive integrations are batched. A bounce/hit splits the run,
+    # so the row preceding a contact stops at the contact substep.
+    if not rows or rows[-1][0]!='physics':
+        # Record the first bounded PD commands in the group, indexed in policy
+        # order even if a model changes the ordering of its actuators.
+        owner=stack(sys._getframe(2))
+        if match_dual:
+            for player,ids in enumerate([env._p1_acts,env._p2_acts],1):
+                rows.append(['pd',player,0,659+player,'np.clip',array(world.ctrl[ids]),sub-1,owner+' › np.clip'])
+        else:rows.append(['pd',1,0,1114,'np.clip',array(world.ctrl),sub-1,owner+' › np.clip'])
+        run=['physics',0,0,line,'mj_step',[sub,sub],sub,owner+' › mj_step']
+        rows.append(run)
+    else:
+        run[5][1]=run[6]=sub
+
+def observation():
+    if score is not None:return []
+    ctx=game.gi_frame.f_locals
+    return [ctx[key] for key in (('obs_a','obs_b') if match_dual else ('obs',))]
+
+def frame(perform=True):
+    global rows,sub,stops
+    if not watching:raise RuntimeError('Enable trace on reset')
+    if perform and score is None:
+        rows=[]
+        sub=0
+        stops={}
+        one()
+        if score is not None and match_dual:
+            rows.append(['done',0,0,880,'run_rally',score['end_reason'],sub,'run_rally'])
+    v=env._bv0 if match_dual else env._ball_vadr
+    shots=None if match_dual or not env._serve_records else env._serve_records[-1]
+    if score is not None:
+        check=score['rally_hits'] if match_dual else sum(r['landed_target_2p5m'] for r in score['metrics']['serve_records'])
+        if check!=good:raise RuntimeError('Referee event mismatch')
+    return json.dumps(dict(st=step,t=world.time,ball=array(world.xpos[env._ball_bid]),
+        vel=array(world.qvel[v:v+3]),anchors=world.mocap_pos.tolist(),
+        rows=rows,stops=stops,good=good,n=throws,shot=shots,goal=goal,land=landing,
+        waiting=not match_dual and env._shot_state=='waiting',result=score),
+        default=float,allow_nan=False,separators=(',',':'))

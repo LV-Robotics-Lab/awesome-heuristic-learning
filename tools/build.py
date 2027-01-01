@@ -81,6 +81,13 @@ def generate():
     seen = set()
     for e in records:
         assert (e['category'] in readme.GROUPS and all(v.startswith('https://') for v in e['links'].values())), e['id']
+        if 'flightEdits' in e:
+            frames = e['flightEdits']
+            assert e['links']['Bilibili'].startswith('https://www.bilibili.com/video/')
+            assert all(0 <= f['finish'] <= 100 and f['lines'] > 0 and isinstance(f['at'], (int, float)) and f['at'] >= 0 for f in frames)
+            assert all(a['at'] < b['at'] for a, b in zip(frames, frames[1:]))
+            assert frames[-1]['edit'] is None
+            assert all(len(f['change']) == 2 and all(f['change']) for f in frames)
         if e['id'] in films:
             e['films'] = films[e['id']]
             if e['id']=='so101':

@@ -23,3 +23,7 @@ docs/lab/classic/gauges/LICENSE-RLPy.txt -whitespace linguist-vendored
 
 # Preserve the upstream Rust standard library notice as distributed.
 tools/pochen-jepa/COPYRIGHT-library.html.txt -whitespace linguist-vendored
+
+# The original policies and referees are measured in bytes and checked on load.
+docs/lab/g1-tennis/source/*.py.txt -text -whitespace linguist-vendored
+docs/lab/microduck-zero/mj340/Emscripten-LICENSE.txt -whitespace linguist-vendored

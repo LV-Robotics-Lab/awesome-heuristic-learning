@@ -106,6 +106,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='microduck-zero')return row('Microduck Zero · Nickle Lyu · MuJoCo 3.4.0',
+    t('The sprint crossed 2 m at 6.94 s and stopped upright. Across 717 simulations, Chrome and native MuJoCo agreed on every pass and fall. All 347,840 control ticks matched the native trajectory at the author’s float32 precision. At full precision, tilt differed by up to 1.12 × 10⁻¹⁶ rad.',
+      '冲刺版在 6.94 秒越过 2 米线并站稳。Chrome 与原生 MuJoCo 的 717 次仿真通过与跌倒判定全部一致。按作者的单精度记录，347,840 个控制周期的轨迹全部相同。双精度下倾角最大差值为 1.12 × 10⁻¹⁶ 弧度以内。'),
+    t('A backward push at 3.72 s toppled R203 while R251 recovered. At 3.26 s the outcome reversed. R251 passed 56/56 in the main window and 133/168 in the other three. All four windows informed tuning. These are simulation tests.',
+      '3.72 秒时向后推，R203 摔倒，R251 恢复。改到 3.26 秒时，结果反转。R251 在主时间窗通过 56/56，其他三组共通过 133/168。四组均参与过调参。全部结果来自仿真。'),
+    'microduck-zero/README.md','microduck-zero/results.csv');
   if(id==='microduck-kaiwen')return row('MicroDuck · Yuan Kaiwen · MuJoCo 4.1.0',
     t('Native Python matched all 1,836 published scalar trials. On the 216 paired starts with the corrected floor, removing the hip sine term raised the pass count from 138 to 191 natively and from 134 to 193 in Chrome. The browser agreed on 414 of 432 pass decisions.',
       '原生 Python 复算 1,836 局，与作者结果逐项一致。在修正地面的 216 对开局中，去掉髋正弦项后，短程通过数在原生由 138 升至 191，Chrome 由 134 升至 193。共 432 个判定，双方相同 414 个。'),
@@ -160,6 +166,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The inspector checks the returned path using the VAMP collision model. On medium case 594 the two builds found different valid paths. Motion is geometric, with eight seconds of display time.',
       '页面用 VAMP 碰撞模型另行复查返回路径。中等难度第 594 题，两端找到的有效路径不同。画面按八秒插值展示几何路径。'),
     'baxter/README.md','baxter/results.csv');
+  if(id==='g1-tennis')return row(t('G1 tennis · MuJoCo 3.6.0','G1 网球 · MuJoCo 3.6.0'),
+    t('Compact self-play on the same 50 seeds. Native and Chrome both reached 59 valid returns. The medians were 5.5 and 6. On seed 5009 the native run scored 59 and Chrome scored 4.',
+      '紧凑版双机对打在同一组 50 个开局上测试。原生和 Chrome 最高都回了 59 球，中位数分别为 5.5 和 6。种子 5009 在原生环境回了 59 球，在 Chrome 回了 4 球。'),
+    t('One return counts on the first in-bounds landing within 1.5 m of the target in self-play. The eight-serve test uses 2.5 m and can project a ball still in flight. The Compare panel separates stored results from your live run.',
+      '双机每次回球要在界内首次落地，且距目标不超过 1.5 米。八球测试的半径为 2.5 米，裁判可对仍在飞行的回球推演落点。对照面板分列记录值和本机这次实跑值。'),
+    'g1-tennis/README.md','g1-tennis/compare.csv');
   if(id==='g1bike')return row(t('G1 cycling · MuJoCo 3.16.0','G1 骑行 · MuJoCo 3.16.0'),
     t('15 Python riders × 28 conditions. Native Python matched all 420 published results. Chrome matched 415 finish flags and 378 stop times.',
       '15 套 Python 骑行程序各测 28 种条件。原生 Python 复核与作者 420 局记录一致。Chrome 有 415 局是否完赛一致，378 局结束时刻一致。'),

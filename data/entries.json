@@ -2358,7 +2358,8 @@
       "X": "https://x.com/ShuaizhiC54843/status/2138191238205780321",
       "Overview": "https://x.com/ShuaizhiC54843/status/2138194152148123741",
       "Paper": "https://arxiv.org/abs/2612.48218",
-      "Paper thread": "https://x.com/ShuaizhiC54843/status/2138483941577568338"
+      "Paper thread": "https://x.com/ShuaizhiC54843/status/2138483941577568338",
+      "Chinese thread": "https://x.com/ShuaizhiC54843/status/2138699111448924383"
     },
     "scope": {
       "kind": "named",
@@ -8541,21 +8542,26 @@
     "author": "Chen Feng",
     "year": 2026,
     "summary": [
-      "Every 2 ms, a 117-line Python program reads the drone’s state and the next gate, then sets four motor throttles. Chen Feng reports 97 finishes on 100 unseen tracks in simulation.",
-      "每 2 毫秒，117 行 Python 程序读取机体状态和下一扇门的信息，输出四路电机油门。作者报告在 100 条未见的仿真赛道上完赛 97 次。"
+      "Every 2 ms, a 117-line Python program reads the drone’s state and the position of the next gate, then sets four motor throttles. Chen Feng reports 97 finishes on 100 unseen tracks in simulation.",
+      "每 2 毫秒，117 行 Python 程序读取机体状态和下一道门的位置，输出四路电机油门。作者报告在 100 条未见的仿真赛道上完赛 97 次。"
     ],
     "links": {
       "X": "https://x.com/FengChe17411381/status/2138068711852454267",
+      "Bilibili": "https://www.bilibili.com/video/BV1Qj2rzvEp4/",
       "Policy input": "https://x.com/FengChe17411381/status/2138313178102767878",
       "Next gate": "https://x.com/FengChe17411381/status/2138313599127032180",
       "Policy stays fixed": "https://x.com/FengChe17411381/status/2138316869908177003",
       "Demo scope": "https://x.com/FengChe17411381/status/2138313123207717109",
       "Reply to Weng": "https://x.com/FengChe17411381/status/2138069023111762182",
-      "Quote of Weng": "https://x.com/FengChe17411381/status/2138081458485096658"
+      "Quote of Weng": "https://x.com/FengChe17411381/status/2138081458485096658",
+      "Visual input": "https://www.bilibili.com/video/BV1Qj2rzvEp4/#reply328629206832",
+      "Gate information": "https://www.bilibili.com/video/BV1Qj2rzvEp4/#reply328540737152",
+      "Optimizer": "https://www.bilibili.com/video/BV1Qj2rzvEp4/#reply328540632784",
+      "Single-track expert": "https://www.bilibili.com/video/BV1Qj2rzvEp4/#reply328540898368"
     },
     "detail": [
-      "The controller uses position, velocity, attitude and angular velocity. A coding agent revises the program between batches of simulated flights. During a flight the program stays fixed and updates four DShot commands 500 times per second. Feng reports a peak speed above 70 km/h.",
-      "机体状态包括位置、速度、姿态和角速度。开发时，编程智能体根据一批批仿真试飞的结果修改策略。飞行时程序保持不变，仍会根据新状态每秒调整 500 次四路 DShot 指令。作者报告峰值时速超过 70 公里。"
+      "The inputs include position, velocity, attitude and angular velocity. During development, a coding agent revised the program between batches of simulated flights. Feng says he used no optimizer. In flight the program stays fixed and sends four DShot commands 500 times a second without an intermediate flight controller. Feng used bench and flight data to set the simulation parameters and reports a simulated top speed above 70 km/h.",
+      "机体状态包括位置、速度、姿态和角速度。开发时，编程智能体根据一批批仿真试飞的结果改代码。冯宸说没有使用优化器。飞行时程序固定，每秒更新 500 次四路 DShot 指令，中间没有另接飞控。真机台架和试飞数据用于设置仿真参数，仿真峰值时速超过 70 公里。"
     ],
     "scope": {
       "kind": "named",
@@ -8567,37 +8573,75 @@
     },
     "size": "7 KB",
     "note": [
-      "The 100-track result refers to the final version. The earlier scores have no published test split. The video shows 22,000 trial flights in seven seconds during development and about 7 μs per control step on one laptop CPU core. The post omits the source code and test seeds.",
-      "100 条未见赛道的成绩对应终版，早期版本用的测试集没有公布。片中另有两项速度数据，开发时 7 秒完成 2.2 万次试飞，运行时在笔记本单个 CPU 核上每步约 7 微秒。原帖未提供策略源码和测试种子。"
+      "Feng reports about ten minutes of iteration. Only the final version has a specified test set of 100 unseen tracks. The earlier 99% and final 97% may cover different courses. The lap statistic is unspecified. During development, 22,000 flights took seven seconds. During a race, one control step took about 7 μs on one laptop CPU core. Neither post includes the policy or test seeds.",
+      "作者报告迭代约十分钟。只有终版明确在 100 条未见赛道上测试，早期 99% 和终版 97% 可能来自不同赛道。单圈用时按画面标注，统计方式未说明。开发时 7 秒完成 2.2 万次仿真试飞，飞行时在笔记本单个 CPU 核上每步约 7 微秒。两处原帖均未附策略源码和测试种子。"
     ],
     "flightEdits": [
       {
-        "at": 38.8,
+        "at": 39,
         "edit": 1,
         "lines": 38,
         "finish": 0,
-        "lap": null
+        "lap": null,
+        "change": [
+          "Aim at the next gate",
+          "直奔下一道门"
+        ]
       },
       {
-        "at": 43.66,
+        "at": 42,
+        "edit": 3,
+        "lines": 38,
+        "finish": 72,
+        "lap": 8.4,
+        "change": [
+          "Speed setting 4 → 6",
+          "速度参数 4 → 6"
+        ]
+      },
+      {
+        "at": 43.5,
         "edit": 21,
         "lines": 80,
         "finish": 84,
-        "lap": 5.9
+        "lap": 5.9,
+        "change": [
+          "Circle back after a miss",
+          "漏门后绕回"
+        ]
       },
       {
-        "at": 48.78,
+        "at": 45,
+        "edit": 62,
+        "lines": 142,
+        "finish": 97,
+        "lap": 5.4,
+        "change": [
+          "Pick the fastest route",
+          "选用最快路径"
+        ]
+      },
+      {
+        "at": 49,
         "edit": 143,
         "lines": 187,
         "finish": 99,
-        "lap": 4.2
+        "lap": 4.2,
+        "change": [
+          "Turn before clearing the gate",
+          "提前转向"
+        ]
       },
       {
-        "at": 51.38,
+        "at": 52,
         "edit": null,
         "lines": 117,
         "finish": 97,
-        "lap": 3.6
+        "lap": 3.6,
+        "change": [
+          "Drop extra checks",
+          "删去多余条件"
+        ]
       }
     ]
   },
@@ -12131,8 +12175,8 @@
       "白晨旭报告，100 局共安排 800 次发球，回球命中率按计划球数计为 62.5%，按实际发球数计为 63.1%。来球须先落地，回球要落在界内且距目标不超过 2.5 米。"
     ],
     "note": [
-      "In 50 games between two simulated G1s, the best rally had 59 verified returns and the median was 5.5. Each return had to land within 1.5 m of its target. The release includes three controllers and the evaluator, without individual match logs.",
-      "在两台仿真 G1 的 50 局对打中，最长一局有 59 次有效回球，中位数为 5.5 次。每次回球须落在目标 1.5 米内。原仓提供三个控制器和评测程序，未附逐局日志。"
+      "Bai reports a median of 5.5 valid returns and a best of 59 over 50 self-play starts, with a tighter 1.5 m target. Run the same seeds with any of the three published policies. On Compact, seed 5009 gave us 59 returns in native MuJoCo and four in Chrome. On Precision, seed 5022 reached 59 in both.",
+      "白晨旭报告，双机对打把目标半径收紧到 1.5 米，50 局有效回球中位数为 5.5 次，最高 59 次。可用三份原始程序分别重跑。紧凑版在开局 5009 上，原生 MuJoCo 回了 59 球，Chrome 回了 4 球。换成精确版的 5022，两边都回了 59 球。"
     ],
     "links": {
       "Article": "https://a1henu.github.io/blogs/humanoid-tennis-heuristic-learning/",
@@ -12235,6 +12279,272 @@
       "why": [
         "Reusable code selected from development feedback and held fixed on test fields is the heuristic-learning overlap. Per-instance edits alone do not establish reusable learning, and the frozen neural backbone remains essential.",
         "基于开发反馈选出的可复用程序在测试视野中保持不变，这才是与启发式学习的交集。仅对单个样本改写程序并不能证明学到了可复用经验，冻结神经网络仍是必要组件。"
+      ]
+    }
+  },
+  {
+    "id": "g1-lqr-flip",
+    "name": [
+      "G1 · feedback during a backflip",
+      "G1 · 后空翻时的反馈控制"
+    ],
+    "author": "九霄 Josephi",
+    "year": 2027,
+    "category": "control",
+    "summary": [
+      "A simulated G1 follows a 2.6-second flip plan from standing to standing. Every 2 ms, a different feedback matrix corrects deviations from that step of the plan.",
+      "仿真 G1 从站立起跳，按 2.6 秒的计划翻转后重新站稳。控制器每 2 毫秒使用该步对应的反馈矩阵纠正偏差。"
+    ],
+    "detail": [
+      "Josephi reports 1,019 landings on 1,024 simulated robots with varying motor strength, mass, latency, floor friction and IMU errors. A separate test without the time-varying LQR feedback recorded no landings in 256 attempts.",
+      "作者在仿真中改变电机强度、质量、延迟、地面摩擦和惯性测量误差，报告 1,024 次试验中有 1,019 次落地成功。另一次关闭时变 LQR 反馈的测试中，256 次均未成功。"
+    ],
+    "note": [
+      "The controller estimates a midair push from inertial measurements, joint encoders and motor torques. The post links the approach to Shanning Zhuang’s running controller. It gives no executable policy or trial records.",
+      "控制器根据惯性测量、关节编码器和电机力矩估算腾空时受到的推力。作者说明方法借鉴了 Shanning Zhuang 的跑步控制器，原帖未附可执行程序或逐次记录。"
+    ],
+    "links": {
+      "X": "https://x.com/0Josephi/status/2138961675638235415",
+      "Running method": "https://x.com/ShanningZhuang/status/2138232925783216601"
+    },
+    "scope": {
+      "kind": "unknown",
+      "source": "https://x.com/0Josephi/status/2138961675638235415",
+      "why": [
+        "Josephi credits Zhuang’s running method. The post describes a planned trajectory and feedback but does not establish how a coding agent searched for the solution.",
+        "作者说明借鉴了跑步项目。原帖披露了轨迹规划和反馈方法，没有说明编程智能体怎样搜索这套方案。"
+      ]
+    }
+  },
+  {
+    "id": "hlsweep",
+    "name": [
+      "HLSweep · novel views from cluttered photos",
+      "HLSweep · 从杂乱照片合成新视角"
+    ],
+    "author": "Yiqing Zhang",
+    "year": 2027,
+    "category": "generation",
+    "summary": [
+      "HLSweep estimates depth from calibrated photographs, then blends six renderings to show a scene from a new camera position. The renderer uses geometry and the original photographs.",
+      "HLSweep 根据标定照片估计深度，融合六次渲染的结果，合成新相机位置所见的画面。渲染依赖几何关系和原始照片。"
+    ],
+    "detail": [
+      "Zhang reports 20.446 dB PSNR, 0.7265 SSIM and 0.2172 LPIPS for HLSweep03 on DF3DV-41. The evaluation averages 1,631 test views within 41 scenes, then gives each scene equal weight.",
+      "作者在 DF3DV-41 上报告 HLSweep03 的 PSNR 为 20.446 dB，SSIM 为 0.7265，LPIPS 为 0.2172。评测先在各场景内对测试视角取平均，再对 41 个场景等权平均，共 1,631 个测试视角。"
+    ],
+    "note": [
+      "The renderer uses no neural network. The separate evaluator uses AlexNet for LPIPS. The team checked three versions on the same public test set. These local scores had no official ranking on 1 January 2027.",
+      "渲染器不使用神经网络。独立评分程序使用 AlexNet 计算 LPIPS。团队在同一公开测试集上检查了三个版本。2027 年 1 月 1 日的公开榜单尚未列出这组本地分数。"
+    ],
+    "links": {
+      "Project": "https://github.com/Benson722/HLSweep/tree/afea5105480abaca5544d6af48ee6fe41e448079",
+      "Frozen solver": "https://github.com/Benson722/HLSweep/tree/ca5024208142daff898b82e65a98b9c3aae9d499/src",
+      "Protocol": "https://github.com/Benson722/HLSweep/blob/afea5105480abaca5544d6af48ee6fe41e448079/PROTOCOL.md",
+      "Per-scene scores": "https://github.com/Benson722/HLSweep/blob/afea5105480abaca5544d6af48ee6fe41e448079/records/experiments/HLSweep03/official.csv",
+      "Leaderboard": "https://johnnylu305.github.io/df3dv1k_web/#leaderboard"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Benson722/HLSweep/blob/afea5105480abaca5544d6af48ee6fe41e448079/README.md#L30-L36",
+      "why": [
+        "Zhang adapts Jiayi Weng’s robot challenge to vision. A coding agent examines reconstruction errors, changes the solver and tests alternatives before each full evaluation.",
+        "作者将翁家翌的机器人挑战规则用于视觉任务。编程智能体分析重建误差，修改求解程序，测试不同方案，再固定版本进行完整评测。"
+      ]
+    }
+  },
+  {
+    "id": "rallytrace",
+    "name": [
+      "RallyTrace · shuttlecock tracking",
+      "RallyTrace · 羽毛球追踪"
+    ],
+    "author": "simonsysun",
+    "year": 2027,
+    "category": "recognition",
+    "summary": [
+      "When the shuttlecock changes direction, RallyTrace checks for a new bright streak. The 491-line C++ detector uses four frames and a background estimated across the clip, so it works offline.",
+      "羽毛球急转时，RallyTrace 会寻找沿新方向出现的明亮拖影。491 行 C++ 检测程序用连续四帧和整段视频估算的背景，离线定位羽毛球。"
+    ],
+    "detail": [
+      "Across 23 professional matches, v5 located 501 of 988 sharp turns within four pixels, up from 387 in v4. On all 69,092 labeled frames, F1 rose from 86.03 to 86.34. MS-TrackNetV3 at the 0.2 threshold reached 88.45.",
+      "在 23 场职业比赛中，988 帧急转画面里有 501 帧的定位误差不超过 4 像素，上一版为 387 帧。按全部 69,092 帧标注计算，F1 从 86.03 升至 86.34。阈值为 0.2 的 MS-TrackNetV3 得到 88.45。"
+    ],
+    "note": [
+      "V5 uses no neural network at inference. Some coefficients come from supervised fits. Both detectors saw the same input. The network’s training footage may overlap with the test footage.",
+      "第 5 版推理不用神经网络，部分系数由带标注的样本拟合得到。两种检测器接收相同的输入，网络训练视频与测试视频可能重叠。"
+    ],
+    "links": {
+      "Project": "https://github.com/simonsysun/rallytrace/tree/93731068f4eec514de50e3e2ad3abd7579f775d0",
+      "Detector": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/fifth.cpp",
+      "Methods": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/METHODS.md",
+      "Match counts": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/counts.csv",
+      "Overlap check": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/overlap.csv",
+      "Author’s submission": "https://github.com/Trinkle23897/learning-beyond-gradients/pull/26"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/METHODS.md#L24-L40",
+      "why": [
+        "The author cites Jiayi Weng and describes using heuristic learning to revise the detector after reviewing errors. Only the professional matches were held out from the v5 changes.",
+        "作者引用翁家翌的工作，说明如何用启发式学习复盘错误并修改检测程序。第 5 版的修改只留出了职业比赛数据作测试。"
+      ]
+    }
+  },
+  {
+    "id": "g1-cem-walk",
+    "category": "control",
+    "name": [
+      "G1 · foot contact and gait timing",
+      "G1 · 足底接触与步态节奏"
+    ],
+    "author": "JIMI (jliu44490-create)",
+    "year": 2027,
+    "summary": [
+      "A MuJoCo G1 adjusts its gait when a foot stays loaded or lands early. A cross-entropy search tuned 18 parameters. Every 2 ms the controller reads simulated motion and foot loads and sends 29 joint torques.",
+      "MuJoCo 里的 G1 会根据离地时的残余负载或提前触地情况调节步态。作者用交叉熵法搜索 18 个参数。控制器每 2 毫秒读取仿真状态和足底负载，输出 29 路关节力矩。"
+    ],
+    "detail": [
+      "On three small held-out perturbations, the tuned controller covered 2.952 to 2.992 m in 10 seconds, with 32 qualifying alternating steps each time. The straight-walking baseline also stayed upright but recorded no qualifying steps.",
+      "在三个留出的小扰动初态下，调参版每次都在 10 秒内前进 2.952 至 2.992 米，记录到 32 次有效交替落脚。直行基线也都保持站立，但未记录到有效交替落脚。"
+    ],
+    "note": [
+      "The baseline adapts part of Lixin Xu’s controller to this flat scene. A landing counts only after enough airtime, lift, advance and sustained contact. The nominal start also appeared in training.",
+      "这里的基线把 Lixin Xu 控制器的直行部分移植到这个平地场景。落脚须满足腾空时间、抬脚高度、前摆距离和持续受力的要求。另一个名义初态也用于训练。"
+    ],
+    "links": {
+      "X": "https://x.com/lijnmng1428875/status/2139008514752417985",
+      "Project": "https://github.com/jliu44490-create/g1-heuristic-walk/tree/cef4822be0c8361c7770fe3516e7aef65fe83660",
+      "Controller": "https://github.com/jliu44490-create/g1-heuristic-walk/blob/cef4822be0c8361c7770fe3516e7aef65fe83660/demos/g1_heuristic_walk/controller.py",
+      "Evaluation": "https://github.com/jliu44490-create/g1-heuristic-walk/blob/cef4822be0c8361c7770fe3516e7aef65fe83660/demos/g1_heuristic_walk/artifacts/evaluation.json",
+      "Criteria": "https://github.com/jliu44490-create/g1-heuristic-walk/blob/cef4822be0c8361c7770fe3516e7aef65fe83660/demos/g1_heuristic_walk/README.md#L90-L95",
+      "Comparison video": "https://github.com/jliu44490-create/g1-heuristic-walk/blob/cef4822be0c8361c7770fe3516e7aef65fe83660/demos/g1_heuristic_walk/artifacts/g1_walk_comparison.mp4",
+      "Baseline": "https://github.com/DavidLXu/g1-heuristic-learning/tree/5f46cce8d5ef7f24faa5c3469204b6073acebc75"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/jliu44490-create/g1-heuristic-walk/blob/cef4822be0c8361c7770fe3516e7aef65fe83660/README.md#L37-L42",
+      "why": [
+        "The project credits Jiayi Weng for heuristic learning and Lixin Xu for the starting gait. It adds contact feedback and two rounds of numerical parameter search.",
+        "项目注明启发式学习思路来自翁家翌，初始步态来自 Lixin Xu。作者增添了接触反馈，并分两阶段搜索参数。"
+      ]
+    }
+  },
+  {
+    "id": "pen-fingers",
+    "category": "control",
+    "name": [
+      "Dex5-S · changing finger lengths",
+      "Dex5-S · 改变手指长度"
+    ],
+    "author": "penglingwei",
+    "year": 2027,
+    "summary": [
+      "What happens to a pen-spinning routine when the fingers get longer or shorter? A program adjusts the poses and timing of Jiayi Weng’s eight-gesture loop for five simulated hands.",
+      "手指变长或变短后，转笔动作还管用吗？作者模拟五种手型，用程序调整翁家翌八个手势的姿态和节奏。"
+    ],
+    "detail": [
+      "For 11 hand and pen settings the tuned scripts passed 1,370 of 1,408 practice drops. On 128 new seeds per setting, the total fell to 584 of 1,408. The third hand had no successful drops in any of its three settings and is outside those totals.",
+      "在 11 组手型与用笔配置中，适配脚本在调参用的 1,408 次落笔中通过 1,370 次。每组换用 128 个新种子后，总通过数降至 584 次。第三只手的三种配置均未成功，未计入这 11 组。"
+    ],
+    "note": [
+      "The hand reads the pen once at release. Fine bins of that reading can identify familiar starts. The adapted programs exceed the original 365 bytes. All trials use CPU MuJoCo and change joint spacing while retaining the meshes and masses.",
+      "控制器只在释放时读取一次笔的状态。把读数细分后，脚本可以辨认熟悉的开局。适配版超过原来的 365 字节。实验运行在 CPU 版 MuJoCo 中，只改关节间距，网格形状和质量保持不变。"
+    ],
+    "links": {
+      "Project": "https://github.com/penglingwei/pen-spin/tree/719dc26bd6745db11ee4ee2d72cabc9f905c57b9",
+      "Results": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/docs/EXPERIMENTS.md#L460-L484",
+      "Search loop": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/runtime/meta_loop.py",
+      "Trial data": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/data/robustness.json",
+      "Timing policy": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/runtime/policies/meta-generalized/365b-hand5.py",
+      "Later tests": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/docs/EXPERIMENTS.md#L524-L575"
+    },
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/docs/EXPERIMENTS.md#L544-L575",
+      "why": [
+        "The search program evaluates pose gains, starting phases and hold times on simulated drops, then generates a separate controller for each selected setting.",
+        "搜索程序在仿真落笔中评估姿态增益、起始相位和手势保持时长，再为选中的每种配置生成独立脚本。"
+      ]
+    }
+  },
+  {
+    "id": "webots-posts",
+    "category": "control",
+    "name": [
+      "Webots · the second post",
+      "Webots · 第二根路桩"
+    ],
+    "author": "David Zhao (Gelmezon)",
+    "year": 2027,
+    "summary": [
+      "A Webots rover reads a 160 × 120 RGB frame ten times a second and sets two wheel speeds. After six rounds of code revisions it avoided a single post on all 24 test drives.",
+      "Webots 小车每秒读取 10 帧 160 × 120 的彩色图像，决定左右轮转速。代码迭代六轮后，它在 24 次单桩测试中全部绕行成功。"
+    ],
+    "detail": [
+      "The previous driver hit the post on all 24 drives. What happens if a second post stands farther along the road? The new driver hit it on all eight trials. Once the rover completes its first detour, a flag named done leaves lane following on but skips obstacle detection.",
+      "前一版在同一组 24 次测试中次次撞桩。在路上再加一根桩会怎样？新版 8 次都撞上了第二根。绕过第一根后，程序把 done 置为真。小车继续循迹，此后每一帧都跳过障碍物检测。"
+    ],
+    "note": [
+      "The model wrote and revised Python between runs. Only the Python driver runs on the rover. The author designed the two-post test after reading the code. In a separate camera test, all 24 drives finished and 11 met the tighter limits.",
+      "语言模型在试跑之间编写和修改 Python，车上只运行这段程序。作者读过代码后才设计双桩测试。另一次实验同时改变相机高度、俯仰和视场，24 次都到达终点，其中 11 次通过更严格的判据。"
+    ],
+    "links": {
+      "X": "https://x.com/DavidZhaoTrue10/status/2139022665910489558",
+      "Project": "https://github.com/Gelmezon/hl-driving/tree/590055a43ead5f24f774746732a616b88932f546",
+      "Code": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/drivers/hl6.py#L111-L139",
+      "Single post": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/data/05-06/rows.csv",
+      "Two posts": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/data/Z00/double.csv",
+      "Scoring": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/sim/bench.py#L209-L222",
+      "中文": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/notes/zh.md#L11-L25",
+      "Video": "https://github.com/Gelmezon/hl-driving/releases/tag/hl06"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/README.md#L11-L26",
+      "why": [
+        "The author calls this Heuristic Learning. A language model picks practice routes, reads driving traces and rewrites the camera controller between trials.",
+        "作者将这一过程称为启发式学习。语言模型选择练习路线、查看驾驶轨迹，在两次试车之间改写视觉控制器。"
+      ]
+    }
+  },
+  {
+    "id": "dyno-g1",
+    "category": "control",
+    "name": [
+      "Dyno · G1 in a lane",
+      "Dyno · G1 直道赛"
+    ],
+    "author": "Dyno (@dynolang)",
+    "year": 2027,
+    "summary": [
+      "Four coding agents each wrote a gait for the same simulated Unitree G1. The fastest program covered an average of 47.9 m in 20 seconds and stayed up on all 20 unseen starts.",
+      "四个编程智能体各为同一台仿真宇树 G1 写了一套步态。最快的程序在 20 秒内平均前进 47.9 米，在 20 个新开局中全部走完全程。"
+    ],
+    "detail": [
+      "The winning controller adjusts where the feet land using body tilt, angular velocity and heading. Its first settings led to a fall within 1.5 seconds. Sonnet searched 28 settings with CMA-ES, first on single starts and then on groups of randomized starts.",
+      "最快的控制器每 10 毫秒读取机身倾角、角速度和朝向，修正步态。初版 1.5 秒内就倒了。Sonnet 用 CMA-ES 搜索 28 个参数，先看单次起步，再用多组随机开局筛选。"
+    ],
+    "note": [
+      "The leading entry adds 5,001 bytes to a shared 3,149-byte joint interface. The other three averaged 34.7, 24.0 and 1.0 m. Each agent had one session. The simulation allows more torque at the ankles and two waist joints than the manufacturer specifies.",
+      "冠军程序在共享的 3,149 字节关节接口后增加 5,001 字节。另三个程序平均前进 34.7、24.0 和 1.0 米。每个智能体只参与一轮开发。仿真给踝关节和两个腰关节的扭矩上限高于真机标称值。"
+    ],
+    "links": {
+      "X": "https://x.com/dynolang/status/2138969873208459717",
+      "Project": "https://github.com/dyno-lang/dyno/tree/1d92bdd3140999bc4d7a92c251a03970dccdb419/experiments/g1-race",
+      "Code": "https://github.com/dyno-lang/dyno/blob/1d92bdd3140999bc4d7a92c251a03970dccdb419/experiments/g1-race/entries/sonnet.dy#L208-L234",
+      "Tuning notes": "https://github.com/dyno-lang/dyno/blob/1d92bdd3140999bc4d7a92c251a03970dccdb419/experiments/g1-race/notes/sonnet.md",
+      "Rules": "https://github.com/dyno-lang/dyno/blob/1d92bdd3140999bc4d7a92c251a03970dccdb419/experiments/g1-race/RULES.md#L14-L22",
+      "All trials": "https://github.com/dyno-lang/dyno/tree/1d92bdd3140999bc4d7a92c251a03970dccdb419/experiments/g1-race/scores",
+      "Scoring": "https://github.com/dyno-lang/dyno/blob/1d92bdd3140999bc4d7a92c251a03970dccdb419/experiments/g1-race/arena.py#L52-L93",
+      "G1 model": "https://github.com/google-deepmind/mujoco_menagerie/tree/c78175e250ba36b0c131b8886bdce64eb77bb22a/unitree_g1"
+    },
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/dyno-lang/dyno/blob/1d92bdd3140999bc4d7a92c251a03970dccdb419/experiments/g1-race/notes/sonnet.md#L2-L7",
+      "why": [
+        "A coding agent used feedback from simulated runs to tune 28 gait parameters, then compared the strongest candidates on additional starts.",
+        "编程智能体根据仿真试跑结果调整 28 个步态参数，再更换开局比较候选策略。"
       ]
     }
   }

@@ -132,12 +132,12 @@ function indexHref(anchor=''){
 function guideHref(dir){
   return './'+dir+'/'+(location.protocol==='file:'?'index.html':'')+tr('','?lang=zh');
 }
-function flightTable(edits){
-  const columns=tr(['Video','Edit','Lines','Finish rate','Lap'],['片中时间','修改轮次','行数','完赛率','单圈']);
-  const rows=edits.map(({at,edit,lines,finish,lap})=>
-    '<tr><td>'+format(at)+'</td><th scope="row">'+(edit??tr('Final','终版'))+'</th>'+
+function flightTable(edits,video){
+  const columns=tr(['Video','Policy edit','Lines','Finish rate','Lap'],['时间','策略修改','行数','完赛率','单圈']);
+  const rows=edits.map(({at,edit,lines,finish,lap,change})=>
+    '<tr><td>'+external(video+'?t='+at,format(at)+(Number.isInteger(at)?'':String(at%1).slice(1))+' ↗')+'</td><th scope="row"><b>'+(edit??tr('Final','终版'))+'</b> '+pick(change)+'</th>'+
     '<td>'+lines+'</td><td>'+finish+'%</td><td>'+(lap==null?'—':lap+' s')+'</td></tr>').join('');
-  return '<table class="flight-edits"><caption>'+tr('Four versions shown in the original video','原片中的四个版本')+'</caption>'+
+  return '<table class="flight-edits"><caption>'+tr('Watch each version on Bilibili','点击时间在 B 站查看对应版本')+'</caption>'+
     '<thead><tr>'+columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>';
 }
 function flightComparisons(){
@@ -410,7 +410,7 @@ function openItem(key,autoplay=true,recording=''){
       (attached.length?'<div id="player"></div>':'')+
       (e.metric?'<h3>'+pick(e.metric)+'</h3>':'')+(e.id==='pong'?'':'<p>'+pick(e.summary)+'</p>')+
       (e.detail?'<p>'+pick(e.detail)+'</p>':'')+(e.id==='mnist'?'<div id="examples"></div>':'')+
-      (e.flightEdits?flightTable(e.flightEdits):'')+
+      (e.flightEdits?flightTable(e.flightEdits,e.links.Bilibili):'')+
       (e.note?'<p class="note">'+pick(e.note)+'</p>':'')+
       (e.flightEdits?flightComparisons():'')+'<div class="links">'+Object.entries(e.id==='pong'?{Report:e.links.Report,History:e.links.History}:e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
     if(attached.length&&e.id!=='so101')setPlayer(e,attached[0],autoplay);

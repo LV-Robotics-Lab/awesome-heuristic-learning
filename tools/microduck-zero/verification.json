@@ -1,0 +1,265 @@
+{
+  "native": {
+    "mujoco": "3.4.0",
+    "numpy": "2.2.6",
+    "python": "3.12.15",
+    "system": "Darwin",
+    "arch": "arm64",
+    "source": "db426c01a4281271f47d683417e23248bbdf19d2",
+    "cc": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+  },
+  "chrome": "159.0.8154.113",
+  "worker": {
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "fast": true,
+    "pin": "db426c01a4281271f47d683417e23248bbdf19d2",
+    "zero": "a035d046007e1c91c57cd9d04ad7cd69b7283aeaf32c4cdfe692af5919beecad",
+    "plain": "a9f2e458e378e59b3144f3ac96644b5d5620ddca8b1ea913a5036ce19cc5a6b3",
+    "live": "e25d189aae5147552517d3e6ddaec6fd16e41d606c82e99eafe74dc88f5553e6",
+    "engine": "b8e36ef8799e81d13f83d5c3e53f4ab3355f5b67dec48e372857a20bb1de288e"
+  },
+  "fastPath": true,
+  "fallbackPath": false,
+  "sameResultsOnBothPaths": true,
+  "controlTargets": 4869760,
+  "physicsSteps": 1391360,
+  "instrumentedCEvents": 76449688,
+  "totals": {
+    "trials": 717,
+    "ticks": 347840,
+    "passes": 527,
+    "falls": 189,
+    "receipts": 381
+  },
+  "groups": {
+    "sprint": {
+      "trials": 5,
+      "ticks": 2245,
+      "passes": 5,
+      "falls": 0,
+      "receipts": 5
+    },
+    "zero": {
+      "trials": 9,
+      "ticks": 8979,
+      "passes": 9,
+      "falls": 0,
+      "receipts": 9
+    },
+    "initial": {
+      "trials": 1,
+      "ticks": 3084,
+      "passes": 0,
+      "falls": 0,
+      "receipts": 1
+    },
+    "round": {
+      "trials": 254,
+      "ticks": 143592,
+      "passes": 176,
+      "falls": 78,
+      "receipts": 254
+    },
+    "push-251": {
+      "trials": 56,
+      "ticks": 25145,
+      "passes": 56,
+      "falls": 0,
+      "receipts": 56
+    },
+    "push-203": {
+      "trials": 56,
+      "ticks": 23784,
+      "passes": 42,
+      "falls": 14,
+      "receipts": 56
+    },
+    "push320-251": {
+      "trials": 56,
+      "ticks": 23255,
+      "passes": 40,
+      "falls": 16,
+      "receipts": 0
+    },
+    "push320-203": {
+      "trials": 56,
+      "ticks": 22550,
+      "passes": 34,
+      "falls": 22,
+      "receipts": 0
+    },
+    "push400-251": {
+      "trials": 56,
+      "ticks": 24033,
+      "passes": 43,
+      "falls": 13,
+      "receipts": 0
+    },
+    "push400-203": {
+      "trials": 56,
+      "ticks": 23139,
+      "passes": 35,
+      "falls": 21,
+      "receipts": 0
+    },
+    "push440-251": {
+      "trials": 56,
+      "ticks": 24508,
+      "passes": 50,
+      "falls": 6,
+      "receipts": 0
+    },
+    "push440-203": {
+      "trials": 56,
+      "ticks": 23526,
+      "passes": 37,
+      "falls": 19,
+      "receipts": 0
+    }
+  },
+  "flight": {
+    "phaseCount": 34,
+    "samples": 40,
+    "supportHash": "85e3df1ea1d52ec3ce48664d4951cbfe5dde9261d38151b3360c7e239dac8332"
+  },
+  "differences": {
+    "f64Counts": {
+      "tilt": 21512
+    },
+    "f64MaxAbs": {
+      "tilt": 1.1102230246251565e-16
+    },
+    "metricCounts": {
+      "peakTilt": 43,
+      "middleSpeed": 1
+    },
+    "metricMaxAbs": {
+      "peakTilt": 7.105427357601002e-15,
+      "middleSpeed": 5.551115123125783e-17
+    }
+  },
+  "atan2Probe": {
+    "different": 119,
+    "inputs": 10000000,
+    "maxAbsRad": 4.440892098500626e-16
+  },
+  "stepTest": {
+    "chrome": "159.0.8154.113",
+    "result": {
+      "visits": 251,
+      "solves": 4,
+      "firstFlightSubstep": 437,
+      "brakeStop": 347,
+      "backAt3_72": [
+        452,
+        268
+      ],
+      "backAt3_26": [
+        394,
+        452
+      ],
+      "pairedPhysics": true,
+      "rewindToVisit": 166,
+      "all": {
+        "run": 15,
+        "Zero.step": 12,
+        "zero_step": 3,
+        "zero_step_gait": 23,
+        "valid": 76,
+        "clamp": 10,
+        "control": 108,
+        "advance": 4
+      }
+    }
+  },
+  "controllerLineVisits": {
+    "43": 1737095,
+    "45": 1737095,
+    "48": 1391360,
+    "50": 11826560,
+    "51": 11826560,
+    "53": 1391360,
+    "67": 347840,
+    "70": 347840,
+    "71": 347840,
+    "73": 347840,
+    "74": 347840,
+    "76": 347840,
+    "78": 347840,
+    "79": 347840,
+    "80": 347840,
+    "83": 347840,
+    "86": 347840,
+    "87": 347840,
+    "88": 347840,
+    "89": 347840,
+    "91": 347840,
+    "93": 347840,
+    "96": 347840,
+    "98": 9739520,
+    "99": 695680,
+    "100": 695680,
+    "102": 695680,
+    "104": 682912,
+    "105": 682912,
+    "106": 682912,
+    "107": 792448,
+    "108": 682912,
+    "110": 682912,
+    "111": 682912,
+    "115": 12768,
+    "116": 12768,
+    "118": 695680,
+    "119": 695680,
+    "120": 695680,
+    "123": 347840,
+    "124": 4869760,
+    "125": 4869760,
+    "128": 347840,
+    "130": 347840,
+    "131": 347840,
+    "132": 347840,
+    "133": 341456,
+    "134": 341456,
+    "135": 341456,
+    "136": 186,
+    "137": 186,
+    "138": 186,
+    "139": 186,
+    "140": 186,
+    "143": 347840,
+    "145": 111249,
+    "147": 222498,
+    "150": 347840,
+    "153": 347840,
+    "154": 347840,
+    "155": 347840,
+    "157": 347840,
+    "159": 347840,
+    "160": 347840,
+    "161": 347840,
+    "162": 447026,
+    "163": 347840,
+    "164": 347840,
+    "167": 347123,
+    "169": 347123,
+    "171": 347840,
+    "173": 599,
+    "174": 599,
+    "176": 347840,
+    "177": 347840,
+    "178": 54869,
+    "179": 54869,
+    "180": 54869,
+    "182": 347840,
+    "183": 347840,
+    "184": 347840,
+    "185": 347840,
+    "186": 347840,
+    "187": 347840,
+    "188": 347840,
+    "189": 347840
+  },
+  "csvSHA256": "71c4b52e0a157de838cd352edee197fa920956b04b613a8e949f6cc9935f30f7"
+}
