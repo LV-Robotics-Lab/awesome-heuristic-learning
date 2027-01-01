@@ -3,7 +3,7 @@ import {entered,invoke,nested} from '../../calls.js';
 import {solver,world} from '../../vendor/mj315/index.js?v=contacts';
 import {camera,penAxis,sceneBytes} from '../index.js?v=traffic1';
 import {plant} from '../inputs.js?v=dex';
-import {plan,controller,releases} from './source.js';
+import {plan,controller,releases} from './source.js?v=reach22';
 import {describe} from './guide.js';
 
 const three=x=>x.toFixed(3),deg=x=>(x*180/Math.PI).toFixed(1)+'°';

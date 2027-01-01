@@ -22,9 +22,9 @@ else:
     from lbg.resize_panel import measure as resize_panel
 
 ROOT = Path(__file__).resolve().parents[1]
-BNN = 'bbf62bc062c414a93d293769867ca0a9adfae2ae'
+BNN = '534a76f5f96d96003623579c8688f964e093af1e'
 EVAL = 'e474aa969ba603e232554e2f2ac97b1f5824fb5d'
-LBG = '7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15'
+LBG = 'b143d3499b4cba9bc3e4866456267320162a6b13'
 EP = '3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74'
 LOCAL = ROOT / 'tools/lbg'
 OUT = ROOT / 'docs/jiayi/records.js'
@@ -251,9 +251,22 @@ def build():
     ep=Tree(args.ep,EP)
     changed=set(bnn.blobs)^set(evaluated.blobs)
     changed.update(p for p in bnn.blobs if bnn.blobs[p]!=evaluated.blobs.get(p))
-    assert changed=={'beating-neural-nets.en.md','beating-neural-nets.md','index.html'}
+    # Keep the study trees current without moving the baseline evidence.
+    assert changed == {
+        'beating-neural-nets.en.md', 'beating-neural-nets.md', 'index.html', 'build.py',
+        'site/comments.js', 'site/comments.css', 'REPRODUCE.md', 'REPRODUCE.zh.md',
+        'unitree/.gitattributes', 'unitree/1000b.csv', 'unitree/1000b.py', 'unitree/README.md',
+        'imagenet/evaluate.py', 'imagenet/6.3/model/model.py', 'imagenet/test_evaluate.py',
+        'prompts/imagenet/6.3/mac.md', 'env/mujoco_eval.py', 'env/test_mujoco_eval.py'
+    }, changed
+    # The upstream merge must agree with the fork used in the browser comparison.
+    reach = json.loads((ROOT / 'tools/pen/reach/results.json').read_text())['source']
+    for name in ('1000b.py', '365b.py', 'eval.py', '1000b.csv'):
+        raw = subprocess.check_output(['git', '-C', args.bnn, 'show', BNN + ':unitree/' + name])
+        assert hashlib.sha256(raw).hexdigest() == reach[name], name
+    assert 'oid sha256:' + reach['scene.npz'] in git(args.bnn, 'show', BNN + ':unitree/scene.npz')
     assert '{body}' in lbg.read('site/template.html')
-    all_files={'bnn':names(bnn,567),'lbg':names(lbg,128)}
+    all_files={'bnn':names(bnn,572),'lbg':names(lbg,128)}
     for path in [p for p in all_files['lbg'] if p.endswith('.mp4')]:
         assert any(path.rsplit('/',1)[1] in m.get('file','') for m in
                    json.loads((ROOT/'data/media.json').read_text()).values()) or path.endswith('/montezuma_400_render_seed10001.mp4')
@@ -267,7 +280,7 @@ def build():
     else:
         OUT.parent.mkdir(exist_ok=True)
         OUT.write_text(output)
-    print('Indexed 695 paths, 23 section links, 11 control tasks, 114 search summaries and 112 Atari configurations.')
+    print(f'Indexed {sum(map(len, all_files.values()))} paths, 23 section links, 11 control tasks, 114 search summaries and 112 Atari configurations.')
 
 
 if __name__=='__main__':

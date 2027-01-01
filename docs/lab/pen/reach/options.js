@@ -1,4 +1,4 @@
-export const repo='bingj1e/beating-neural-nets-fork',sha='471f12247e3c43930d56d27bc1a8316595e73304';
+export const repo='Trinkle23897/beating-neural-nets',sha='534a76f5f96d96003623579c8688f964e093af1e';
 const root='https://github.com/'+repo+'/blob/'+sha+'/unitree/';
 export function plan(grip){
   if(!/^reach(-wide)?(-base)?$/.test(grip))throw Error('Unknown reach option');

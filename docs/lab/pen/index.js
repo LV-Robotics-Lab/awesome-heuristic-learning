@@ -132,7 +132,7 @@ export async function load({zh,signal,options,accelerate=true}) {
     return extension.load({zh,signal,options,accelerate});
   }
   if(/^reach(-wide)?(-base)?$/.test(options?.grip)){
-    const extension=await import('./reach/index.js');
+    const extension=await import('./reach/index.js?v=reach22');
     return extension.load({zh,signal,options,accelerate});
   }
   const adjusted = options?.grip === 'adjusted';

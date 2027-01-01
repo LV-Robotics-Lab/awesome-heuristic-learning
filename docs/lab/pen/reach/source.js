@@ -1,7 +1,7 @@
 import {original,verified} from '../../upstream.js';
 import {runtime} from '../../jepa2265/source.js';
 
-import {repo,sha,plan} from './options.js';
+import {repo,sha,plan} from './options.js?v=reach22';
 export {plan};
 const hashes={
   '1000b':'25606af846be4ffbfe518880969cfbc0ac7fdeeced36aef89eaacc452a5fc393',

@@ -1,8 +1,10 @@
 # Same pen release, two policies · 同一开局的两种转笔程序
 
-[bingj1e’s PR #22](https://github.com/Trinkle23897/beating-neural-nets/pull/22) adds a [1,000-byte policy](https://github.com/bingj1e/beating-neural-nets-fork/blob/471f12247e3c43930d56d27bc1a8316595e73304/unitree/1000b.py) alongside [Jiayi Weng’s 365-byte program](https://github.com/bingj1e/beating-neural-nets-fork/blob/471f12247e3c43930d56d27bc1a8316595e73304/unitree/365b.py). Both read six noisy numbers once at release. The original chooses the starting pose from height and heading. The new policy uses lateral position as well. A short reach fades during the opening. Both then repeat eight poses on a 48-tick cycle. A predictor helped search for parameters and is absent at execution.
+[bingj1e’s PR #22](https://github.com/Trinkle23897/beating-neural-nets/pull/22) adds a [1,000-byte policy](https://github.com/Trinkle23897/beating-neural-nets/blob/534a76f5f96d96003623579c8688f964e093af1e/unitree/1000b.py) alongside [Jiayi Weng’s 365-byte program](https://github.com/Trinkle23897/beating-neural-nets/blob/534a76f5f96d96003623579c8688f964e093af1e/unitree/365b.py). Both read six noisy numbers once at release. The original chooses the starting pose from height and heading. The new policy uses lateral position as well. A short reach fades during the opening. Both then repeat eight poses on a 48-tick cycle. A predictor helped search for parameters and is absent at execution.
 
 在转笔页选择「伸指接笔」，切换 365 B 和 1,000 B 会保留笔径、开局和松笔时的带噪读数。原版用高度与方向决定起拍。新版同时考虑落点，接笔前逐渐收回伸指补偿，再循环八个手势。作者搜索参数时借助了预测器。实际运行只执行短程序，每局观测一次。
+
+The [merged release](https://github.com/Trinkle23897/beating-neural-nets/tree/534a76f5f96d96003623579c8688f964e093af1e/unitree) and [bingj1e’s submission](https://github.com/bingj1e/beating-neural-nets-fork/tree/471f12247e3c43930d56d27bc1a8316595e73304/unitree) share the same two programs, paired results, evaluator and scene. [Source checks](../../coverage.py) verify the four files and the Git LFS object ID against the original measurement record.
 
 ## Examples · 配对实例
 
@@ -17,7 +19,7 @@ Add `-base` to the grip value to start with 365 B. First touch recalculates from
 
 ## Published evaluation · 作者逐局数据
 
-Counts come from all 2,560 rows of the [paired CSV](https://github.com/bingj1e/beating-neural-nets-fork/blob/471f12247e3c43930d56d27bc1a8316595e73304/unitree/1000b.csv). The [author’s notes](https://github.com/bingj1e/beating-neural-nets-fork/blob/471f12247e3c43930d56d27bc1a8316595e73304/unitree/README.md) describe the selection protocol.
+Counts come from all 2,560 rows of the [paired CSV](https://github.com/Trinkle23897/beating-neural-nets/blob/534a76f5f96d96003623579c8688f964e093af1e/unitree/1000b.csv). The [author’s notes](https://github.com/Trinkle23897/beating-neural-nets/blob/534a76f5f96d96003623579c8688f964e093af1e/unitree/README.md) describe the selection protocol.
 
 | Diameter | Release seeds | 365 B | 1,000 B | Only 365 B passed | Only 1,000 B passed | Scope |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -32,9 +34,9 @@ The separately published 923/1,024 at 17.6 mm used `365b-thick.py` and different
 
 ## What the page runs · 运行与核对
 
-The gallery worker fetches the chosen Python file at commit `471f12247e3c43930d56d27bc1a8316595e73304`, checks SHA-256 and byte count, then runs its unmodified `play` in Pyodide. The pages do not package either upstream program in this extension. Network or integrity failures stop the run. [Unitree’s scene notice](../../../docs/lab/pen/LICENSE.txt) covers the shared Dex5-S assets.
+The gallery worker fetches the chosen Python file at commit `534a76f5f96d96003623579c8688f964e093af1e`, checks SHA-256 and byte count, then runs its unmodified `play` in Pyodide. The pages do not package either upstream program in this extension. Network or integrity failures stop the run. [Unitree’s scene notice](../../../docs/lab/pen/LICENSE.txt) covers the shared Dex5-S assets.
 
-- `drops.bin` stores just seven initial pose values and six noisy observation values per seed from [the upstream evaluator](https://github.com/bingj1e/beating-neural-nets-fork/blob/471f12247e3c43930d56d27bc1a8316595e73304/unitree/eval.py). No commands, trajectories, verdicts or candidate predictions are saved in this input.
+- `drops.bin` stores just seven initial pose values and six noisy observation values per seed from [the upstream evaluator](https://github.com/Trinkle23897/beating-neural-nets/blob/534a76f5f96d96003623579c8688f964e093af1e/unitree/eval.py). No commands, trajectories, verdicts or candidate predictions are saved in this input.
 - CPython monitoring captures real function arguments, generator terms and return-frame locals during one call. The trace groups these by expression. L numbers refer to the original Python lines. The remaining operations show the browser evaluator. Explain decodes the two packed blocks at run time, including all 24 columns of the 15-feature readout and 22 joints × 8 poses.
 - Each target drives four 5 ms MuJoCo steps with velocity-dependent joint friction. Turn credit stops just before the first floor hit. The simulation still integrates all 60 seconds. Passing requires contact, at least ten net effective turns, no drop and no warning.
 - [Results](results.json) compare 3,072 calls across 1,536 paired releases. On Apple arm64 with Python 3.12.15, NumPy 2.2.6 and MuJoCo 3.15.0 versus Chrome 159 and Pyodide Python 3.14.2, 212,638 of 221,184 rows matched exactly across all 22 joints. The largest difference was 4.44 × 10⁻¹⁶ rad. The original 365 B outputs matched exactly throughout.

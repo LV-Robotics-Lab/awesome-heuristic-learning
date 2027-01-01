@@ -1,4 +1,4 @@
-import {plan} from './options.js';
+import {plan} from './options.js?v=reach22';
 
 const fixed=(x,n=3)=>x==null?'—':x.toFixed(n);
 const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
