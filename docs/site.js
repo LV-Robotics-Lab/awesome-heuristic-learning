@@ -140,6 +140,24 @@ function flightTable(edits,video){
   return '<table class="flight-edits"><caption>'+tr('Watch each version on Bilibili','点击时间在 B 站查看对应版本')+'</caption>'+
     '<thead><tr>'+columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>';
 }
+function flightExperiments(){
+  const link=(query,name)=>'<a href="?'+tr('','lang=zh&amp;')+query+'#flight-lab">'+name+' ↗</a>';
+  const columns='&amp;airSeed=40&amp;navMap=open&amp;navCount=24&amp;navSpeed=6&amp;navPatrol=4';
+  return '<section class="flight-compare"><h3>'+tr('Try a decision in each task','查看每类任务中的一次决策')+'</h3>'+
+    '<p>'+link('airSeed=43010&amp;flyAt=84&amp;flyOp=15',tr('Race','竞速'))+' '+
+    tr('Step through a forecast. Only the simulated copy moves until the pilot commits to a route.',
+      '单步查看预飞。选定路线之前，只有用于试算的飞行器副本在动。')+'</p>'+
+    '<p>'+link('airTask=dynamic_depth'+columns+'&amp;navAt=379',tr('Avoid','避障'))+' '+
+    tr('At 7.570 s the depth pilot hits a moving column. Run ','深度版在 7.570 秒撞上移动柱。切换到')+
+    link('airTask=dynamic_lidar'+columns+'&amp;navAt=379',tr('LiDAR','激光雷达'))+
+    tr(' with the same 24 columns, or choose Compare to try all four programs.','查看同一刻的飞行位置，或点击“对比”运行全部四套程序。')+'</p>'+
+    '<p>'+link('airTask=tracking&amp;navCue=missing',tr('Pursue','追踪'))+' '+
+    tr('The target is in view, but the latest update is missing. Check the age of the last measurement.',
+       '目标还在视野里，这一拍却没收到更新。看看上一次测量距今多久。')+'</p>'+
+    '<p>'+link('airTask=depth&amp;navMap=rooms&amp;navAt=120',tr('Explore','探索'))+' '+
+    tr('Compare the two depth programs in Rooms. Only one maps 95% of the reachable space before time runs out.',
+      '用深度相机探索房间。两套程序中，只有一套在限时内覆盖了 95% 的可达空间。')+'</p></section>';
+}
 function flightComparisons(){
   const link=(query,name)=>'<a href="?'+tr('','lang=zh&amp;')+query+'">'+name+' ↗</a>';
   return '<section class="flight-compare"><h3>'+tr('Try other open-source flight controllers','运行其他开源飞控')+'</h3>'+
@@ -415,7 +433,7 @@ function openItem(key,autoplay=true,recording=''){
       (e.detail?'<p>'+pick(e.detail)+'</p>':'')+(e.id==='mnist'?'<div id="examples"></div>':'')+
       (e.flightEdits?flightTable(e.flightEdits,e.links.Bilibili):'')+
       (e.note?'<p class="note">'+pick(e.note)+'</p>':'')+
-      (e.flightEdits?flightComparisons():'')+'<div class="links">'+Object.entries(e.id==='pong'?{Report:e.links.Report,History:e.links.History}:e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
+      (e.flightEdits?flightComparisons():e.id==='flight-lab'?flightExperiments():'')+'<div class="links">'+Object.entries(e.id==='pong'?{Report:e.links.Report,History:e.links.History}:e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
     if(attached.length&&e.id!=='so101')setPlayer(e,attached[0],autoplay);
     if(e.id==='so101')armRecordings(e,recording,autoplay);
     else if(groupsOfClips)pixelSelector($('.clip-selectors'),groupsOfClips,k=>setPlayer(e,k),tr);

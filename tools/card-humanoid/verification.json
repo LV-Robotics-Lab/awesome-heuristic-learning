@@ -1,0 +1,260 @@
+{
+  "chrome": "159.0.8154.113",
+  "repo": "oceanhao/card",
+  "sha": "1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba",
+  "reference": "humanoid/assets/episode.worker.js",
+  "seeds": [
+    0,
+    42,
+    74
+  ],
+  "steps": 16062,
+  "ops": 138648,
+  "max": {
+    "step": 0,
+    "score": 0,
+    "x": 0,
+    "vx": 0,
+    "height": 0,
+    "reward": 0,
+    "effort": 0,
+    "motor": 0,
+    "bodyPosition": 0,
+    "bodyQuaternion": 0
+  },
+  "trace": {
+    "balance": [
+      "tick › observe",
+      "tick › Policy.step › pairSignals",
+      "tick › Policy.step › dot",
+      "tick › Policy.step › dot",
+      "tick › Policy.step › mergeSides",
+      "tick › Policy.step › clipFloat32",
+      "tick › d.ctrl.set",
+      "tick › set_torso_force",
+      "tick › mj_step",
+      "tick › evaluate"
+    ],
+    "score": [
+      "tick › observe",
+      "tick › Policy.step › pairSignals",
+      "tick › Policy.step › dot",
+      "tick › Policy.step › dot",
+      "tick › Policy.step › mergeSides",
+      "tick › Policy.step › clipFloat32",
+      "tick › d.ctrl.set",
+      "tick › set_torso_force",
+      "tick › mj_step",
+      "tick › evaluate"
+    ],
+    "handstand": [
+      "tick › observe",
+      "tick › Policy.step › dot",
+      "tick › Policy.step › clip",
+      "tick › d.ctrl.set",
+      "tick › set_torso_force",
+      "tick › mj_step",
+      "tick › check_handstand"
+    ]
+  },
+  "runs": [
+    {
+      "mode": "balance",
+      "trial": "free",
+      "seed": 0,
+      "steps": 1000,
+      "total": 9105.657262621085,
+      "distance": 53.70043513541909,
+      "end": "time",
+      "pushes": 0,
+      "seenContact": true
+    },
+    {
+      "mode": "balance",
+      "trial": "free",
+      "seed": 42,
+      "steps": 1000,
+      "total": 9087.890983060915,
+      "distance": 53.68893918224215,
+      "end": "time",
+      "pushes": 0,
+      "seenContact": true
+    },
+    {
+      "mode": "balance",
+      "trial": "free",
+      "seed": 74,
+      "steps": 1000,
+      "total": 9054.191913964467,
+      "distance": 53.34355342662206,
+      "end": "time",
+      "pushes": 0,
+      "seenContact": true
+    },
+    {
+      "mode": "balance",
+      "trial": "side",
+      "seed": 0,
+      "steps": 1000,
+      "total": 9081.153266511543,
+      "distance": 53.637111717122096,
+      "end": "time",
+      "pushes": 6,
+      "seenContact": true
+    },
+    {
+      "mode": "balance",
+      "trial": "side",
+      "seed": 42,
+      "steps": 1000,
+      "total": 9070.038938793316,
+      "distance": 53.75488484335918,
+      "end": "time",
+      "pushes": 6,
+      "seenContact": true
+    },
+    {
+      "mode": "balance",
+      "trial": "side",
+      "seed": 74,
+      "steps": 1000,
+      "total": 9046.096435282825,
+      "distance": 53.3750815385266,
+      "end": "time",
+      "pushes": 6,
+      "seenContact": true
+    },
+    {
+      "mode": "score",
+      "trial": "free",
+      "seed": 0,
+      "steps": 1000,
+      "total": 9291.102327313283,
+      "distance": 57.30525369037703,
+      "end": "time",
+      "pushes": 0,
+      "seenContact": false
+    },
+    {
+      "mode": "score",
+      "trial": "free",
+      "seed": 42,
+      "steps": 1000,
+      "total": 9300.579370373916,
+      "distance": 57.432382075304595,
+      "end": "time",
+      "pushes": 0,
+      "seenContact": false
+    },
+    {
+      "mode": "score",
+      "trial": "free",
+      "seed": 74,
+      "steps": 1000,
+      "total": 9289.222112149171,
+      "distance": 57.094266130748515,
+      "end": "time",
+      "pushes": 0,
+      "seenContact": false
+    },
+    {
+      "mode": "score",
+      "trial": "side",
+      "seed": 0,
+      "steps": 343,
+      "total": 2870.492912431198,
+      "distance": 15.579518033990263,
+      "end": "height",
+      "pushes": 6,
+      "seenContact": true
+    },
+    {
+      "mode": "score",
+      "trial": "side",
+      "seed": 42,
+      "steps": 375,
+      "total": 3186.2077186799384,
+      "distance": 17.82505645599193,
+      "end": "height",
+      "pushes": 6,
+      "seenContact": true
+    },
+    {
+      "mode": "score",
+      "trial": "side",
+      "seed": 74,
+      "steps": 344,
+      "total": 2876.471061817778,
+      "distance": 15.484901073368366,
+      "end": "height",
+      "pushes": 6,
+      "seenContact": true
+    },
+    {
+      "mode": "handstand",
+      "trial": "free",
+      "seed": 0,
+      "steps": 1000,
+      "total": 5165.288866504976,
+      "distance": 4.769878388075027,
+      "end": "time",
+      "pushes": 0,
+      "seenContact": false
+    },
+    {
+      "mode": "handstand",
+      "trial": "free",
+      "seed": 42,
+      "steps": 1000,
+      "total": 5172.285688976116,
+      "distance": 4.849222476368866,
+      "end": "time",
+      "pushes": 0,
+      "seenContact": false
+    },
+    {
+      "mode": "handstand",
+      "trial": "free",
+      "seed": 74,
+      "steps": 1000,
+      "total": 5171.850027210686,
+      "distance": 4.843796093894776,
+      "end": "time",
+      "pushes": 0,
+      "seenContact": false
+    },
+    {
+      "mode": "handstand",
+      "trial": "side",
+      "seed": 0,
+      "steps": 1000,
+      "total": 5170.1008002235685,
+      "distance": 4.832040432260882,
+      "end": "time",
+      "pushes": 6,
+      "seenContact": true
+    },
+    {
+      "mode": "handstand",
+      "trial": "side",
+      "seed": 42,
+      "steps": 1000,
+      "total": 5166.066521138379,
+      "distance": 4.770302558792785,
+      "end": "time",
+      "pushes": 6,
+      "seenContact": true
+    },
+    {
+      "mode": "handstand",
+      "trial": "side",
+      "seed": 74,
+      "steps": 1000,
+      "total": 5173.9535646244,
+      "distance": 4.871952144925504,
+      "end": "time",
+      "pushes": 6,
+      "seenContact": true
+    }
+  ]
+}

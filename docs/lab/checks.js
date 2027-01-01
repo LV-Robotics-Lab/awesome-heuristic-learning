@@ -34,6 +34,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The programs use two rounds of built-in proposals. Separate diagnostics show the first lander update and three rejected proposals. These simulations test fixed controllers without model calls or hardware.',
       '控制器来自两轮内置候选。额外诊断展示着陆器的第一次更新，以及另三项被拒候选。仿真测试使用冻结程序，不调用语言模型，也不涉及实机。'),
     'loopback/README.md','loopback/results.csv');
+  if(id==='flight-lab'&&new URLSearchParams(location.search).has('airTask'))return row('Xijie Huang · C++ · 50 Hz / 500 Hz',
+    t('All 14 navigation programs ran in Chrome and native C++. Across 82 paired flights, every published simulator frame, scene and map update matched byte for byte after excluding execution time. That includes 276,814 ticks, collisions and timeouts.',
+      '14 套导航程序在 Chrome 和原生 C++ 上完成 82 组对照，共 276,814 个周期。排除程序运行耗时后，两端输出的每帧仿真状态、场景和地图更新均逐字节一致，包括碰撞与超时。'),
+    t('On the open map with 24 moving columns and seed 40, both LiDAR pilots finished. Both depth pilots collided at 7.570 s. In Rooms with depth, Compact mapped 15.52% before timeout. Perf mapped 95.01% in 156.6 s. These are public simulations and include custom conditions.',
+      '空场放 24 根移动柱，种子 40。两套雷达策略都通过，两套深度策略都在 7.570 秒碰撞。用深度相机探索房间时，Compact 超时时覆盖 15.52%，Perf 在 156.6 秒达到 95.01%。这些公开仿真包含自设条件。'),
+    'flight-nav/README.md','flight-nav/results.csv');
   if(id==='flight-lab')return row('QuadRace · Xijie Huang · C++ · 100 Hz',
     t('Across 120 paired simulations Compact finished 120/120 in both Chrome and native C++. Perf finished 118/120 on both platforms. Two outcomes changed. On dev seed 620005 only Chrome finished. On the generated slalom with seed 910008 only native C++ finished.',
       '同一批 120 个开局，Compact 在 Chrome 和原生 C++ 中均完赛 120/120。Perf 两端都是 118/120，但有两局结局相反。开发集 620005 只有 Chrome 完赛，生成的蛇形赛道 910008 只有原生版完赛。'),
@@ -118,6 +124,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Across eight fixed starts, native MuJoCo delivered 57 of 57 items and Chrome delivered 56. Both grasped the same objects in the same order. One tray ended 22 mm outside the bin in Chrome. Both runs cancelled a grip when the eraser moved.',
       '八个固定开局中，原生 MuJoCo 成功放入 57 件，Chrome 放入 56 件。两边夹取顺序一致。浏览器里一个小托盘最终越过箱沿 22 毫米。两边都在橡皮被撞开后撤回了一次抓取。'),
     'nero/README.md','nero/verification.json');
+  if(id==='microduck-repair')return row('Microduck · MuJoCo 4.2.0',
+    t('On the tilted IMU, the frozen gait failed all ten seeds and the selected repair passed all ten. At 0.20 m/s on seed 1000, the original toppled at 1.36 s. The repair completed 5 s at 0.1882 m/s.',
+      '在 IMU 装歪的仿真中，原步态 10 个种子全失败，锁定版 10 个全通过。种子 1000、目标 0.20 米/秒时，原版在 1.36 秒跌倒，锁定版完成 5 秒，均速 0.1882 米/秒。'),
+    t('Each walk seed requires all four tests. Across six faults, walking improved from 0/60 to 18/60. Each fault and skill has its own selected program. Published, native and browser verdicts agreed on 720/720 trials. Native and browser scores differed by up to 1.3064 points.',
+      '每个种子须通过四项行走测试。合并六种故障，行走从 0/60 提高到 18/60。每个故障和技能分别选用程序。720 次仿真中公开记录、原生复测和浏览器的通过判定全相同。原生与浏览器最大相差 1.3064 分。'),
+    'microduck-repair/README.md','microduck-repair/results.csv');
   if(id==='microduck-zero')return row('Microduck Zero · Nickle Lyu · MuJoCo 3.4.0',
     t('The sprint crossed 2 m at 6.94 s and stopped upright. Across 717 simulations, Chrome and native MuJoCo agreed on every pass and fall. All 347,840 control ticks matched the native trajectory at the author’s float32 precision. At full precision, tilt differed by up to 1.12 × 10⁻¹⁶ rad.',
       '冲刺版在 6.94 秒越过 2 米线并站稳。Chrome 与原生 MuJoCo 的 717 次仿真通过与跌倒判定全部一致。按作者的单精度记录，347,840 个控制周期的轨迹全部相同。双精度下倾角最大差值为 1.12 × 10⁻¹⁶ 弧度以内。'),
@@ -1208,6 +1220,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('These runs use seeds 100–104. The EnvPool option uses a different simulator version and 256 starts.',
       '本组使用种子 100 到 104。EnvPool 选项的仿真器版本和起点集不同，共测了 256 个起点。'),
     'mj36/README.md',pool.staged?'mj36/plan-verification.json':'mj36/episodes.json');
+  if(pool?.card)return row('CARD · MuJoCo 3.3.2',
+    t('In the author’s 95 N push test, Balance lasted 1,000 steps on 1,011 of 1,024 starts. Score lasted on 166. Handstand uses a smaller 6 N push and a different start.',
+      '在作者的 95 牛侧推测试中，抗扰版有 1,011/1,024 局跑满 1,000 步，得分版为 166 局。倒立版使用不同的起始姿态和较小的 6 牛侧推。'),
+    t('In Chrome, all 16,062 decisions across 18 runs matched the published browser worker exactly on all 17 motor commands, body poses and rewards. Use seed 74 with a side push. Score falls on step 344 and Balance reaches 1,000.',
+      'Chrome 中 18 局共 16,062 个决策，17 路电机、各部位姿态和奖励逐步与原作者网页程序完全一致。选种子 74 并开启侧推，得分版第 344 步跌倒，抗扰版走满 1,000 步。'),
+    'card-humanoid/README.md','card-humanoid/verification.json');
   if(pool?.mass)return row('Walker2d-v5 · MuJoCo 3.6.0',
     t('In Chrome the adaptive controller reached step 1,000 on 87/96 starts. The base gait finished 48, the threshold controller 46 and the fixed-gain ablation 48. On the 48 heavier starts, adaptive finished 43 and the base gait 7.',
       'Chrome 中自适应控制器有 87/96 局达到 1,000 步，基础步态为 48 局，阈值法 46 局，固定增益 48 局。在 48 个增重起点上，自适应完成 43 次，基础步态 7 次。'),

@@ -30,6 +30,7 @@ window.labCases = {
   'myo-reach':['MyoSuite','肌肉控制','MyoHand','39 muscles','physics'],
   ball:['In-hand skills','掌内操作','BrainCo Revo3','103 B','physics'],
   go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
+  'microduck-repair':['Microduck · Repair','Microduck · 修复','joeldushouyu','Python · 50 Hz','microduck-repair'],
   'microduck-zero':['Microduck Zero','Microduck Zero','Nickle Lyu','C · 50 Hz','microduck-zero'],
   'microduck-kaiwen':['MicroDuck','MicroDuck','Yuan Kaiwen','2,054 B','kwduck'],
   s10piper:['S10 + PiPER','S10 + PiPER','Yutian Zhang et al.','200 Hz','s10piper'],

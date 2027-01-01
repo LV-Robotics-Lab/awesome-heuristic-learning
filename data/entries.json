@@ -8701,8 +8701,8 @@
     "author": "Xijie Huang",
     "year": 2026,
     "summary": [
-      "Race a quadrotor through a three-lap course. Two C++ pilots turn state and gate positions into four independent motor commands at 100 Hz.",
-      "驾驶四旋翼飞完三圈。两套 C++ 飞控根据机体状态和门的位置，每秒更新 100 次四路独立电机指令。"
+      "Race through gates, dodge moving columns, follow a second drone or map a cave. Compare 16 C++ controllers in simulation.",
+      "穿越竞速门、绕开移动柱、追踪另一架无人机，或探索洞穴。比较 16 套 C++ 飞控在仿真中的表现。"
     ],
     "links": {
       "Code": "https://github.com/xinjiu612/hl-flying-robotics/tree/778e819caa50bb8fb56bb23ba7173f47ce0d7226",
@@ -8716,11 +8716,12 @@
       "X": "https://x.com/xinjiu612/status/2138570401689305156",
       "Perf": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp/procedural_racing/hl_racing_perf.hpp",
       "Compact": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp/procedural_racing/hl_racing_compact.hpp",
-      "Web simulator": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/wasm_src/racing.cpp"
+      "Web simulator": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/wasm_src/racing.cpp",
+      "Navigation": "https://github.com/xinjiu612/hl-flying-robotics/tree/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp"
     },
     "detail": [
-      "A coding agent began with hover and used trial results to revise the program. Perf tries different routes in an internal simulation as each new gate comes into view. Compact chooses a route by cost. Both use the current gate and one beyond it. The author also covers obstacle avoidance, tracking and exploration and reports 62/64 on the blind compact LiDAR test and 44/48 for the blind Perf racing test. Our races use public and generated courses.",
-      "编程智能体从悬停开始，根据试飞结果反复改写程序。切换目标门后，Perf 用内部仿真预演路线，Compact 根据代价选路。两者都知道目标门和后一道门的位置。作者还公开了避障、追踪和探索任务，报告小型激光雷达避障版盲测通过 62/64，竞速 Perf 版盲测通过 44/48。本站使用公开赛道和生成赛道。"
+      "A coding agent started with hover and revised the program after trial flights. Both race pilots use the next two gates and issue four motor commands at 100 Hz. Perf flies several routes in an internal simulation before it picks one. In the other tasks, the navigator sets a target every 20 ms and a separate controller updates the motors every 2 ms. The author reports 62/64 for Compact LiDAR avoidance and 44/48 for Perf racing on sealed tests. Here you can change the scene and repeat public or generated trials.",
+      "编程智能体从悬停开始，根据试飞反馈改写程序。两套竞速策略知道前方两道门的位置，每秒直接更新 100 次四路电机指令。Perf 选路前还会在内部仿真中预飞几条路线。其他任务由导航程序每 20 毫秒给出控制目标，底层飞控每 2 毫秒调整电机。作者报告 Compact 激光雷达避障版盲测通过 62/64，竞速 Perf 版盲测通过 44/48。本站可更换场景，复跑公开及生成案例。"
     ],
     "scope": {
       "kind": "named",
@@ -12418,7 +12419,8 @@
       "Match counts": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/counts.csv",
       "Overlap check": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/overlap.csv",
       "Author’s submission": "https://github.com/Trinkle23897/learning-beyond-gradients/pull/26",
-      "X": "https://x.com/SimonDailyNote/status/2139067989135929528"
+      "X": "https://x.com/SimonDailyNote/status/2139067989135929528",
+      "Earlier 439-line version": "https://x.com/SimonDailyNote/status/2139075318119878953"
     },
     "scope": {
       "kind": "named",
@@ -13032,12 +13034,12 @@
       "仿真中的小鸭站得很稳，惯性传感器却报出前倾 4°、侧倾 3°。行走程序试图纠正这次误报，结果向后摔倒。"
     ],
     "detail": [
-      "In environment 02, Opus revised the controller to subtract the bias. The author reports that the duck went from 0 to 10 successful walks in 10 starts. The next three submissions kept the same code.",
-      "在环境 02 中，Opus 让控制器先扣除偏差。作者报告，在 10 次开局中，行走成功次数从 0 次变成 10 次。后续三次提交沿用了同一份代码。"
+      "In environment 02, Opus combined a fixed gravity direction with an estimate from the legs at startup. A rotation corrects the reported gravity and angular velocity on each step. The same code ran on attempts 1–4. The author froze attempt 3 and reported 10 successful walks in 10 starts, up from zero.",
+      "在环境 02 中，Opus 把固定的重力方向与开局双腿给出的估计结合起来，再用旋转矩阵逐步校正重力和角速度读数。前四次提交的代码相同，作者选定第 3 次提交，报告行走从 0/10 提高到 10/10。"
     ],
     "note": [
-      "Across six changed environments, strict walking improved from 0/60 to 18/60. The study also tests standing up and picking objects off the ground. All trials use simulation.",
-      "合并六种环境变化后，严格行走判据下的成绩从 0/60 提高到 18/60。另有起立和地面拾取两项，全部为仿真实验。"
+      "Across six changed environments, the controller passed the strict walking test on 18 of 60 starts, up from zero. Other tests ask the duck to stand up or lower its beak toward the floor and stand again. All trials use simulation.",
+      "合并六种环境变化后，按严格判据，行走从 0/60 提高到 18/60。另两项考查起立，以及让喙接近地面后恢复站立。全部为仿真实验。"
     ],
     "links": {
       "Project": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/tree/ad958ba62356bf3d98886f8129f7e361fb1317e3",
@@ -13045,7 +13047,11 @@
       "Walking policy": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/blob/ad958ba62356bf3d98886f8129f7e361fb1317e3/phase1/walk.py",
       "Evaluation": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/blob/ad958ba62356bf3d98886f8129f7e361fb1317e3/scripts/regrade.py",
       "Report": "https://joeldushouyu.github.io/microduck-heuristic-repair-test/",
-      "Logs": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/releases/tag/v0.1"
+      "Logs": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/releases/tag/v0.1",
+      "X": "https://x.com/Joel66776909/status/2139073736309621073",
+      "Test conditions": "https://x.com/Joel66776909/status/2139073841196650825",
+      "Repair rules": "https://x.com/Joel66776909/status/2139073893281468894",
+      "Author links": "https://x.com/Joel66776909/status/2139073973656949164"
     },
     "scope": {
       "kind": "named",
@@ -13122,7 +13128,8 @@
       "Decoder": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/evolution/hl_policy.hpp",
       "Search": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/evolution/evolve.py",
       "Pass 1": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/results/68-1/summary.json",
-      "Pass 2": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/results/68-2/summary.json"
+      "Pass 2": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/results/68-2/summary.json",
+      "X": "https://x.com/T_Ccooper/status/2139082452081803574"
     },
     "scope": {
       "kind": "named",
@@ -13273,6 +13280,77 @@
       "why": [
         "The author explicitly applies heuristic learning to the search for motion parameters.",
         "作者将启发式学习用于动作参数搜索。"
+      ]
+    }
+  },
+  {
+    "id": "hl-face-generation",
+    "category": "generation",
+    "year": 2027,
+    "author": "Xin Zhao",
+    "name": [
+      "Can Coding Solve Image Generation?",
+      "用代码生成人脸照片"
+    ],
+    "summary": [
+      "Three coding agents wrote different ways to generate 128 × 128 faces. Each could fit parameters on the same 60,000 FFHQ photographs. A random seed then controls sampling.",
+      "三位编程智能体在同一组 6 万张 FFHQ 照片上拟合参数，分别写出用随机种子生成 128 × 128 人脸的程序。"
+    ],
+    "detail": [
+      "Astra initially spliced three horizontal strips, cutting through hair. A later version kept one curved frame and matched eyes and a lower face to it. The 266-line sampler and its fitted data take 634 MiB. The release omits those parameters because they retain parts of real photographs.",
+      "Astra 最初水平拼接三条图像，常会切断头发。后续版本保留一整片弧形外框，再匹配眼部和下半张脸。266 行采样程序连同拟合数据占 634 MiB。由于参数保留了可还原的照片局部，作者没有公开这些参数。"
+    ],
+    "note": [
+      "After development, the author compared 1,000 generated images per version with 5,000 held-out photographs. FID fell from 34.98 to 27.11 for Astra. The other two generators scored worse on their final runs. Inception supplied features only for external evaluation.",
+      "定稿后，作者把每版生成的 1,000 张图与留出的 5,000 张照片对比。Astra 的 FID 从 34.98 降至 27.11，另两个生成器的末版分数反而变差。Inception 仅用于事后评测提取特征。"
+    ],
+    "links": {
+      "Project": "https://github.com/TtoastXin/heuristic-image-generation/tree/538785bde111427073d0e6265f058a95c69713aa",
+      "Article": "https://ttoastxin.github.io/blog/can-coding-solve-image-generation/en.html",
+      "Method": "https://github.com/TtoastXin/heuristic-image-generation/blob/538785bde111427073d0e6265f058a95c69713aa/reproduce/records/astra-log.md",
+      "Sampler": "https://github.com/TtoastXin/heuristic-image-generation/blob/538785bde111427073d0e6265f058a95c69713aa/reproduce/source/astra/final/generate.py",
+      "Gemini": "https://github.com/TtoastXin/heuristic-image-generation/blob/538785bde111427073d0e6265f058a95c69713aa/reproduce/source/gemini/final/generate.py",
+      "Claude": "https://github.com/TtoastXin/heuristic-image-generation/blob/538785bde111427073d0e6265f058a95c69713aa/reproduce/source/claude/final/generate.py",
+      "Evaluation": "https://github.com/TtoastXin/heuristic-image-generation/blob/538785bde111427073d0e6265f058a95c69713aa/reproduce/external/README.md",
+      "Results": "https://github.com/TtoastXin/heuristic-image-generation/blob/538785bde111427073d0e6265f058a95c69713aa/reproduce/external/scores.csv",
+      "Provenance": "https://ttoastxin.github.io/blog/can-coding-solve-image-generation/animation/credits.html",
+      "X": "https://x.com/TtoastXin/status/2139079567679913989"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/TtoastXin/status/2139079567679913989",
+      "why": [
+        "The author describes heuristic learning. The run log records visual defects and the changes they prompted in the sampler.",
+        "作者明确称为启发式学习，开发记录列出了生成图像的具体缺陷及据此修改的采样规则。"
+      ]
+    }
+  },
+  {
+    "id": "jollymoo-arm",
+    "category": "control",
+    "year": 2027,
+    "author": "Ye Fan",
+    "name": [
+      "A robot arm in three views",
+      "机械臂的三个视图"
+    ],
+    "summary": [
+      "Ye Fan places a physical arm, a simulated reconstruction and a heuristic learning experiment side by side. The agent also models motor commands.",
+      "Ye Fan 将机械臂实物、仿真重建和启发式学习实验并排展示。智能体还模拟了电机指令。"
+    ],
+    "detail": [
+      "The comparison raises a practical question. Which parts of a robot must a simulator model for the controller to work? The post includes a video but no program, calibration files or trial logs.",
+      "这个对比提出了一个实际问题。为了让控制器工作，仿真需要还原机器人哪些部分？帖子附有视频，未提供程序、标定文件或试验记录。"
+    ],
+    "links": {
+      "X": "https://x.com/jollymoo/status/2139080224310788279"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/jollymoo/status/2139080224310788279",
+      "why": [
+        "The author identifies the third view as heuristic learning. The development process and hardware transfer are undocumented.",
+        "作者将第三个画面称为启发式学习。尚未公开程序迭代过程或迁移到硬件的测试记录。"
       ]
     }
   }

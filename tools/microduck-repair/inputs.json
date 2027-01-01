@@ -1,0 +1,444 @@
+{
+  "src": {
+    "repo": "joeldushouyu/microduck-heuristic-repair-test",
+    "commit": "ad958ba62356bf3d98886f8129f7e361fb1317e3",
+    "files": {
+      "LICENSE": [
+        1088,
+        "0778bd5a64f824b48209735e1d03e358731babc55278cd221e461541717eaa0b"
+      ],
+      "LICENSES/Apache-2.0.txt": [
+        11357,
+        "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+      ],
+      "NOTICE": [
+        929,
+        "001382815b7198a85b5dade3b0c948fa40f7416ec95b0160e1abfe655d60c64f"
+      ],
+      "phase1/ground_pick.py": [
+        7703,
+        "3269eef4ee71b6b9ef5a7e28a0be0e57351d281e5b3947ea4d17b081f3ae2f8d"
+      ],
+      "phase1/manifest.json": [
+        304,
+        "f915d6d0ce962d7139c703a6ca9e8ca06be5dfb0de782259fcb7cebd4bfaebd0"
+      ],
+      "phase1/sit_stand.py": [
+        6606,
+        "498c6058e284877f86f7024a57a985b267f65923120bd0914b789b2bb1864c5c"
+      ],
+      "phase1/walk.py": [
+        8348,
+        "004d836b1c8cf9d2e16c63fcb87cd45b67faef1905d3012fff7f900844f48d8a"
+      ],
+      "src/duck_lab/__init__.py": [
+        47,
+        "0f8265effc293b6b25c7c33dc3268fab485504b46a270223be538de50b61cfa1"
+      ],
+      "src/duck_lab/actions.py": [
+        11862,
+        "083464cb202f60025626bf3499bc3b2b588355522b344186d4eafc66a61ab288"
+      ],
+      "src/duck_lab/bam_ctrl.py": [
+        11783,
+        "b593b2a30f6526395494a3de80c1fa6e99cd860999903528cb0a51c6227f95c1"
+      ],
+      "src/duck_lab/constants.py": [
+        4319,
+        "476ddb655ed91961b2275296e52b8868b20d7225cc8c74f02a5d708fec0b8010"
+      ],
+      "src/duck_lab/envs.py": [
+        13531,
+        "f08076a352b1f109be99cbd8d7ad02a756284233fb2aed3abda8b8a1d45d621a"
+      ],
+      "src/duck_lab/runner.py": [
+        15658,
+        "5a71c91be3d339c05a2a7f5096170c850b12d0c1ddaa4e496b416fc2edeb3117"
+      ],
+      "src/duck_lab/sensors.py": [
+        11476,
+        "dbaf29787cc4482ddf70176b11156d1418566c2e035812edebe7200f66a776d4"
+      ],
+      "src/duck_lab/v2/__init__.py": [
+        86,
+        "cf15b43a2221d74d27bb767cab8a2bc22cae9d6c3c11ec9e59ba1148949c011c"
+      ],
+      "src/duck_lab/v2/isolation.py": [
+        8795,
+        "312cbbc93adaf37f1d3d06b4f3374e414459cd3ec8d80d7252b4dcbca396e1e0"
+      ],
+      "src/duck_lab/v2/policy_gate.py": [
+        9994,
+        "dc1befddd2992b0157da609a9942eb471a531f32d20f772a64793fe367b60204"
+      ],
+      "src/duck_lab/v2/sandbox.py": [
+        21780,
+        "ce80408441fab62462f0755e936f2a5902961240c5ed8365f7e5c515472b8671"
+      ],
+      "src/duck_lab/v2/spec.py": [
+        21459,
+        "8633dd79dcdd627191eb849eca7adc599890fc220882ad6f21639a1e18147806"
+      ],
+      "src/duck_lab/v2/verifier.py": [
+        28517,
+        "359aa8e2ebe326c4d1568e3f22c93b12c27dc1b1090c762b6eb397c6c42acd6a"
+      ],
+      "src/duck_lab/v2/worker.py": [
+        6864,
+        "ab669c436b976862e1e7255194f1a801b0756f3e419946412931abb1748085ad"
+      ]
+    }
+  },
+  "bam": {
+    "repo": "Rhoban/bam",
+    "commit": "7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec",
+    "files": {
+      "LICENSE": [
+        11357,
+        "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+      ],
+      "bam/__init__.py": [
+        281,
+        "def3c0cf098a3aa9003a8c746efc7ad0305525df42ba6f380589f64ae415ac09"
+      ],
+      "bam/actuator.py": [
+        16049,
+        "6927d7b2341cbaca0e5d872fae4ddce6200056885310d9ee5acaba1f34e09c13"
+      ],
+      "bam/actuators.py": [
+        1463,
+        "fe2b81c7b6edfcd9f45afd67aabcf2c5b01181fc1230762ee6f57a42253bdee2"
+      ],
+      "bam/drive_backdrive.py": [
+        2310,
+        "f66c0e5c70f5015984dcfbd3dea4d06c7ec31230b775cf5eeb2b8cb7c816108d"
+      ],
+      "bam/dynamixel/__init__.py": [
+        281,
+        "def3c0cf098a3aa9003a8c746efc7ad0305525df42ba6f380589f64ae415ac09"
+      ],
+      "bam/dynamixel/actuator.py": [
+        6130,
+        "36e10513f5d47d2c9931fc5779f967d88a527d6f282993c1b705c6f4da85d793"
+      ],
+      "bam/dynamixel/all_record.py": [
+        2050,
+        "0f0f9a2d2c6631904d9d750c2fa85774ec53e838158b2733b03a61bb12a9c79d"
+      ],
+      "bam/dynamixel/dynamixel.py": [
+        10574,
+        "31cf03013d57829d8e6248aabdb1b856ddaac4c1e30b4b08d956a5bbba25cdee"
+      ],
+      "bam/dynamixel/record.py": [
+        5473,
+        "ec9a8955202336ef4400f4c3a5b0b9077b0347bf5f7e882ffb45f640558bca01"
+      ],
+      "bam/erob/__init__.py": [
+        281,
+        "def3c0cf098a3aa9003a8c746efc7ad0305525df42ba6f380589f64ae415ac09"
+      ],
+      "bam/erob/actuator.py": [
+        2853,
+        "6520cbff0364f14618f7b80f9db30a7c452208eda7734d37f285bd6cec80e8ba"
+      ],
+      "bam/erob/all_record.py": [
+        1832,
+        "263a4aa64596e6775b85beb061ca710a7b992e398439f0a64c7091524bc97761"
+      ],
+      "bam/erob/etherban.py": [
+        5346,
+        "697e105c1f3d93c75fbe646bff9275cdd04cc6c1d6a2aae0498961f6c915349f"
+      ],
+      "bam/erob/record.py": [
+        2690,
+        "17c94567c611256d318a5a0358a29378512c75cc22f79f3bf49422eb72b6ffd5"
+      ],
+      "bam/erob/static.py": [
+        1902,
+        "fc15d572ce272ceaf0eb2fbb3bf5195b8145b26a1aef36d11283843a85443c7b"
+      ],
+      "bam/feetech/__init__.py": [
+        281,
+        "def3c0cf098a3aa9003a8c746efc7ad0305525df42ba6f380589f64ae415ac09"
+      ],
+      "bam/feetech/actuator.py": [
+        3085,
+        "ae099a23194795baee76842995b39814c950f76a7dbd0cc1f56f0301eb773805"
+      ],
+      "bam/feetech/all_record.py": [
+        1764,
+        "5c97584f8913f59f5eb2cffd2365cf10eace392cfe61f547a89ba17ef09a9393"
+      ],
+      "bam/feetech/record.py": [
+        5035,
+        "b3b25c1dd7fb3c6f1e903de368e70ccd3c3ff6ce6b1370e389cd1430f362330f"
+      ],
+      "bam/fit.py": [
+        7244,
+        "28161006b65e71615a5b5faeb98c866b67c1553fd818425d1378db7d68d554bb"
+      ],
+      "bam/jitter.py": [
+        1360,
+        "ff39f8dbc7e1d266084ba80f1964c9e87d06726e9ca38e24a9f3842ae286d2c8"
+      ],
+      "bam/logs.py": [
+        3689,
+        "45a46a4f186b41c387690bfb6aa64adaa8dab0af3fc24ea2e9fb46d96d71a54e"
+      ],
+      "bam/mae.py": [
+        7226,
+        "bfbccb38756a24cac934b80099aa20047bef5c585cc8d9927097d603600e077e"
+      ],
+      "bam/message.py": [
+        1171,
+        "91149c92e0c229de7dc96fc5f6c8b7135934c1e16ea01cc582685db5a83cfd5c"
+      ],
+      "bam/mjlab.py": [
+        45267,
+        "af3de252939ca868712423979c2ab52e198d382d7aca613b5b33c77d74baa440"
+      ],
+      "bam/model.py": [
+        12707,
+        "dd79c8d022e475a2259a2ba6db7951a60daeba0654e7e8dd2305b2c4bb7a4c37"
+      ],
+      "bam/mujoco.py": [
+        14794,
+        "62256992ef0d7a4d07e61aff19ff1b930b7e17deb522519f21687764ca02894d"
+      ],
+      "bam/parameter.py": [
+        994,
+        "6bd9f2c37d4ed82131925bbb1e885948a4dcdfc71542ec35362bc35ccd55bf7f"
+      ],
+      "bam/params/xl330/m6.json": [
+        719,
+        "61c699362fb3fabdde93eeba5e1ad3bf4ef9ca2f71d03e316b1924ff005b20d3"
+      ],
+      "bam/params/xl330m288t-MG/m6.json": [
+        719,
+        "0afad44843d518967bee3f8eab7f70747fe50f41a58ec4720f11de17fba8d20a"
+      ],
+      "bam/plot.py": [
+        5475,
+        "d877480a60934420594ce5c6fe340f9c263b2b9957c719715461d576622e20ef"
+      ],
+      "bam/process.py": [
+        1783,
+        "d4da0ab04627204749fa614357b7dcfc5733d5b9838b09d7c3366ae6b84f7362"
+      ],
+      "bam/simulate.py": [
+        4989,
+        "6c252d4cdabb84595f22d36997fefd60b1c18b64813aeb65a62769cc91b9078d"
+      ],
+      "bam/testbench.py": [
+        2402,
+        "bd1c211ab4c9e428112d6a0e96664d5a122c90a78f8c00930c0f672a2114928f"
+      ],
+      "bam/testbench_mujoco.py": [
+        8108,
+        "68ba1b5ffcd9e5f3c53730dd7333c95c483f14afe62028d9b4a99b1436c7944e"
+      ],
+      "bam/to_mujoco.py": [
+        1186,
+        "7a5056d32db04f50816c4a277fe8b00337d59123f7f2ba9393e9b27371c423d5"
+      ],
+      "bam/trajectory.py": [
+        4694,
+        "a23bfba8c543f5d1672bbe0106a4bf5aeb71097a5ca88785c4d434bb2a572193"
+      ],
+      "bam/unitree/__init__.py": [
+        281,
+        "def3c0cf098a3aa9003a8c746efc7ad0305525df42ba6f380589f64ae415ac09"
+      ],
+      "bam/unitree/actuator.py": [
+        2693,
+        "8986329ca7cf34561235e07a0da83c94c5f903e472407c0c9da9518324124aa2"
+      ]
+    }
+  },
+  "microduck_rl": {
+    "repo": "pollen-robotics/microduck_rl",
+    "commit": "29fe1f1a50ba2f05f196c3979da8b42622413d21",
+    "files": {
+      "LICENSE": [
+        11351,
+        "2d3fd9ffffa70a4307498ec630b14a6b4731e010f8ddda92686eaf65733c2dfe"
+      ],
+      "LICENSE-MODELS.md": [
+        1148,
+        "51526767ce31785f88f318ede4870f4b0d466267c79ce6fb9009c682f798da30"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/22x16x4_bearing__configuration__22x16x4_sealed.stl": [
+        144084,
+        "1279b22013fe7bddadc353e36042b95038626f6e09647c68ad1fe2878b586829"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/ankle_left.stl": [
+        345684,
+        "39a7b5ea50c1e2ebfdd247d856e819ef0a7e1b96c1e902a5d81a61fe802a1e0e"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/ankle_right.stl": [
+        362384,
+        "16aac0038696ce18414a33e1f6351c567c0e5157196c96c81c3d54574ca1fb35"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/bearing_f6700.stl": [
+        100884,
+        "7ecc2bdd7ce31e0b1056d1e31e29d861cfb419121f6d04916d8c6a61dcb2a4fd"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/bottom_head_shell.stl": [
+        688484,
+        "a38c5f029b6bb3bb5deb58aeb8fddd56180be72387446e6575ee197dc1f9ec6e"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/cable_guide.stl": [
+        393784,
+        "3cc282a4936536d082b4ae4199f9bb9484fd416de0e6e5d6c5eec5c5a768190d"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/eye.stl": [
+        656884,
+        "11457f6c0859354bc8b8cfa94e45ad4f8f5f809c70f01b02ecbb128231b77c59"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/face_part.stl": [
+        1048484,
+        "0be71cd7116f50fd1fc650a299b29f273bdb292b819fd60b5b1d4152283b211f"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/flash_lens.stl": [
+        129684,
+        "8f2b32157766c0b562593d13127474234900ee58e57d654d47094a2352221f9f"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/foot_left.stl": [
+        1048484,
+        "eb75b43af299fa935eb214ab71aa8fbf41caa3d5da7b3a6816dbd970941916b3"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/foot_right.stl": [
+        1048484,
+        "986a0f244b96dafc3a58b6918107b825bbfa7cfb6021a951fa241f0a5bfe069d"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/hip_l.stl": [
+        1048584,
+        "8225d254c22c5ad71d49fb04ec50a858ce16f28a3e1adcfcdef134e8934457d2"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/jaw.stl": [
+        754084,
+        "cca791b9705d0ec7b793f0af097e85319b449bc6772982625622e705ecbf1490"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/jaw_soft.stl": [
+        336984,
+        "abcdc0e4e5c4419c0e979b3b8f4a090ab587c078b8dadfd1a6c537189fc6786a"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/left_shell.stl": [
+        1048584,
+        "2c5015af4bf06c4efc0e14623d4dfaa9d0cba978bb12f42d68785e842db66056"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/leg_left.stl": [
+        1048584,
+        "3838560ed575452cf019b244a1715427ec8c2939a3af7a41d2f0621a9fddd6e4"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/leg_right.stl": [
+        1048584,
+        "a8dc1fbc3e5a1691fff64318ba4102ecf9aaec9e6062f0ebd8c85abd31f4131e"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/neck.stl": [
+        217884,
+        "d7573e284c100fcfac24bda25754695e8d15984947947dc294c85bb4e6f5cfd3"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/neck_pitch.stl": [
+        1048584,
+        "cc01af6d897245d8ea6460618327cb498e35d2c972c3f59393efbc000da0309c"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/np_f550_f570_3200mah.stl": [
+        1048584,
+        "444d7ad53e1d68e8d4342515f34694380b015f1a5e9c4f572b89e9c0438c9f88"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/power_support.stl": [
+        1048484,
+        "e4b9a9851bf6452960b25234a5fc8508a61c39f32d1a6e44180ed03b5066c22c"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/prt0001.stl": [
+        1048584,
+        "01e269aa9a1be109f2ce2b35287b1a23b894677c362a70d5e66585396d6ec3fe"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/right_shell.stl": [
+        1048484,
+        "8772f7de32828a084919616c1c9dc704333a524f5e8b4866e59aa78b672479fa"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/shaft_sleeve.stl": [
+        201684,
+        "1d066b17a36e449afaa77b4b31e19a2bf9c8004ad1560965660af05e705a4fc2"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/soft_mouth_top.stl": [
+        500784,
+        "632f05f7722e7005ce5ef83ffbe74fc9795815a9b60383a63536472afbc9a61b"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/sole_left__insert_molding.stl": [
+        1048584,
+        "cad07306452af0b3fdc8d9a63a3eb8a03c645b6036e6fc53a0d137e7f167a602"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/sole_right__insert_molding.stl": [
+        1048584,
+        "b019f0bfad94565030ecdadd6fc0039f89c8d10cf8dafd6c81c0b21c4d5061f9"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/th_6p_l5_8_w5_8_p2_00_ls4_5_tl.stl": [
+        152084,
+        "2c4724c3d3b2d6fbf4ae23b25879e847a3ac00f7fbbcb65a36aa0cde0722a6a7"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/top_head_shell.stl": [
+        1048584,
+        "4f4950847c9e209f1668e0b4c83a42b6c9027b7834ec1682cc0b7fa0f7465272"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/trunk_base.stl": [
+        430084,
+        "fc28059f231c8cca0e1f8a17f8759b6696b85a4beaa8a292a24969f45e142466"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/upper_leg_left.stl": [
+        595084,
+        "92e4cfd73b333c1bd56077799546aa05eadd43b3e8f67a1df10adaafa407fda6"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/upper_leg_right.stl": [
+        611684,
+        "b1d64011edea11bda103659546f79b4e49509091adaa984e0ad41a27b19af272"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/upper_leg_rigidity_plate_left.stl": [
+        657884,
+        "4bf9866cebc3a016ae8daafbd6418d7afba60ada7ea0ab69b29e515623a67506"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/upper_leg_rigidity_plate_right.stl": [
+        674484,
+        "a0685148103906574499b62286869b271bb918b6f90b9b7680e128a7707dfe38"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/xl330_mg.stl": [
+        206384,
+        "e988d9db496060b847aec8a6a5c9fe92b5f5bd873433673cee4442b0ed514bfa"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/xl330_pg.stl": [
+        206384,
+        "96238ed0d020ce0009cf1a5aa4b6926176c800840318ee65e4375be2298d2744"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/yaw2roll.stl": [
+        1048584,
+        "119c15279cc758b308bee5a7580be0c4bb4f80f7dc7a7e6bda7d9ec1614251b7"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/yaw_bearing_surface.stl": [
+        226684,
+        "f1033e0482a73f100817b6d3ab0e84d830734291ec22441a14752c7fb242e385"
+      ],
+      "src/mjlab_microduck/robot/microduck/assets/yaw_roll_motion.stl": [
+        393784,
+        "d37bc9ecfe7afd34662d300364809976241c00e696ff8338b2587a2b97da91ab"
+      ],
+      "src/mjlab_microduck/robot/microduck/robot_allcollisions.xml": [
+        56278,
+        "41eddfd9ea811ccad6247fa2448dcc9b9fca250a5ff2bfbb6dcea4c3d16e78e7"
+      ],
+      "src/mjlab_microduck/robot/microduck/robot_allcollisions_backlash.xml": [
+        58634,
+        "530a7007d9f438bd4683ccc342c4a9acf88e96b271c3a0a61a5959acbe2c8915"
+      ],
+      "src/mjlab_microduck/robot/microduck/scene_allcollisions.xml": [
+        2522,
+        "e4a1c237ffd376082be51a8eeffd3d3f887de3a4c6e161d3e97162e8aada4a3c"
+      ],
+      "src/mjlab_microduck/robot/microduck/scene_allcollisions_backlash.xml": [
+        3135,
+        "95659c903f5855879a3b6ae118f8ba07467051a5df125b528dfbab6ed2be119d"
+      ]
+    }
+  }
+}

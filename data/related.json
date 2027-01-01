@@ -1521,7 +1521,8 @@
       "Author demo": "https://card.fayo.ai/libero/",
       "Task list": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/libero/sim/tasks.json",
       "Benchmark display": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/libero/assets/main.js",
-      "X": "https://x.com/haohaihong1/status/2138746512645750923"
+      "X": "https://x.com/haohaihong1/status/2138746512645750923",
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
     },
     "scope": {
       "kind": "reference",
@@ -1558,7 +1559,8 @@
       "Evaluation": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/humanoid/assets/main.js",
       "Simulator": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/humanoid/assets/episode.worker.js",
       "X": "https://x.com/haohaihong1/status/2138746512645750923",
-      "Update": "https://x.com/haohaihong1/status/2139071159044034613"
+      "Update": "https://x.com/haohaihong1/status/2139071159044034613",
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
     },
     "scope": {
       "kind": "reference",
@@ -1595,7 +1597,8 @@
       "Code": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/quickdraw/policy.js",
       "Author demo": "https://card.fayo.ai/quickdraw/",
       "Evaluation": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/quickdraw/assets/main.js",
-      "X": "https://x.com/haohaihong1/status/2138746512645750923"
+      "X": "https://x.com/haohaihong1/status/2138746512645750923",
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
     },
     "scope": {
       "kind": "reference",
@@ -1629,7 +1632,8 @@
       "Author demo": "https://card.fayo.ai/animated-drawings/",
       "Evaluation": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/animated-drawings/assets/main.js",
       "Motion credits": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/animated-drawings/licenses/NOTICE.txt",
-      "X": "https://x.com/haohaihong1/status/2138746512645750923"
+      "X": "https://x.com/haohaihong1/status/2138746512645750923",
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
     },
     "scope": {
       "kind": "reference",
@@ -1663,7 +1667,8 @@
       "Author demo": "https://card.fayo.ai/",
       "Simulation": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/inhand/motion.js",
       "Objects": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/inhand/show.js",
-      "X": "https://x.com/haohaihong1/status/2138746512645750923"
+      "X": "https://x.com/haohaihong1/status/2138746512645750923",
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
     },
     "scope": {
       "kind": "reference",
@@ -2391,8 +2396,8 @@
       "团队要在 18 秒内停满可用名额，并稳住至少两秒。多出的火箭要继续悬停，任意一枚失控便全队失败。"
     ],
     "note": [
-      "The author reports 4,984 successes in 5,000 simulated rounds across several combinations of rockets and pads. The 825-byte JavaScript rule runs at 60 Hz.",
-      "作者报告，在多种火箭与平台数量组合下的 5,000 局仿真中成功了 4,984 局。825 字节的 JavaScript 策略以 60 Hz 运行。"
+      "The author reports 4,984 successful rounds out of 5,000 across several team sizes. The simulation advances at 60 Hz. Every fourth step, the 825-byte JavaScript controller updates each rocket that is still flying.",
+      "作者报告，在多种队伍规模下的 5,000 局中成功了 4,984 局。仿真每秒运行 60 步。每隔 4 步，825 字节的 JavaScript 控制器为每枚仍在飞行的火箭更新一次指令。"
     ],
     "links": {
       "Project": "https://github.com/oceanhao/card/tree/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba",
@@ -2401,7 +2406,8 @@
       "Author demo": "https://card.fayo.ai/rocket-chairs/",
       "X": "https://x.com/haohaihong1/status/2139071159044034613",
       "Python": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/rocket-chairs/policy.py",
-      "Evaluation": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/rocket-chairs/app.js"
+      "Evaluation": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/rocket-chairs/app.js",
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
     },
     "scope": {
       "kind": "reference",
@@ -2441,7 +2447,8 @@
       "Author demo": "https://card.fayo.ai/parking/",
       "X": "https://x.com/haohaihong1/status/2139071159044034613",
       "Python": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/parking/policy.py",
-      "Sensors": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/parking/app.js"
+      "Sensors": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/parking/app.js",
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
     },
     "scope": {
       "kind": "reference",
@@ -2481,7 +2488,8 @@
       "Author demo": "https://card.fayo.ai/xyzoo/",
       "X": "https://x.com/haohaihong1/status/2139071159044034613",
       "Worker": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/xyzoo/worker.js",
-      "Image credits": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/xyzoo/NOTICE.txt"
+      "Image credits": "https://github.com/oceanhao/card/blob/1bd4738723f0e2b2f6e1296b828c0fba04c1b4ba/xyzoo/NOTICE.txt",
+      "CARD method": "https://x.com/haohaihong1/status/2139075834338332848"
     },
     "scope": {
       "kind": "reference",

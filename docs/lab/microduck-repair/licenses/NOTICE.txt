@@ -1,0 +1,14 @@
+The MIT licence in LICENSE covers the code and text written for this project. It does not cover:
+
+- Rhoban/bam (Apache-2.0), https://github.com/Rhoban/bam
+  src/duck_lab/bam_ctrl.py is a CPU port of its actuator model, with changes.
+- Pollen Robotics microduck_rl (Apache-2.0), https://github.com/pollen-robotics/microduck_rl
+  Not included here; scripts/setup_assets.py fetches it. The exam rules follow its benchmark scripts.
+- Pollen Robotics microduck-policies, https://huggingface.co/pollen-robotics/microduck-policies
+  Not included here; fetched by scripts/setup_assets.py under its own terms.
+- Microduck 3D model files, Copyright Pollen Robotics, CC BY-NC-SA 4.0,
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+  Videos and pictures that show the robot are renders of these files. They are shared under the
+  same CC BY-NC-SA 4.0 licence, not under MIT.
+
+The Apache License 2.0 text is in LICENSES/Apache-2.0.txt.

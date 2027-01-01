@@ -1,0 +1,172 @@
+{
+  "runtime": {
+    "version": "159.0.8154.113",
+    "python": "3.14.2",
+    "numpy": "2.4.6",
+    "source": "d84ae9a155db113d863764791644f21140b52028b90548d42592390c6ebca0a7"
+  },
+  "episodes": 720,
+  "passed_seeds_out_of_60": {
+    "walk": {
+      "frozen": {
+        "published": 0,
+        "native": 0,
+        "browser": 0
+      },
+      "repair": {
+        "published": 18,
+        "native": 18,
+        "browser": 18
+      }
+    },
+    "sit_stand": {
+      "frozen": {
+        "published": 24,
+        "native": 24,
+        "browser": 24
+      },
+      "repair": {
+        "published": 51,
+        "native": 51,
+        "browser": 51
+      }
+    },
+    "ground_pick": {
+      "frozen": {
+        "published": 20,
+        "native": 20,
+        "browser": 20
+      },
+      "repair": {
+        "published": 40,
+        "native": 40,
+        "browser": 40
+      }
+    }
+  },
+  "totals": {
+    "steps": 549868,
+    "frames": 137467,
+    "calls": 8128558,
+    "lines": 149789791
+  },
+  "flips": [],
+  "drift": {
+    "published_native": {
+      "pass": {
+        "max": 0,
+        "case": {
+          "env": "env_01",
+          "skill": "walk",
+          "version": "frozen",
+          "test": "slow",
+          "seed": 1000
+        },
+        "differences": 0
+      },
+      "seconds": {
+        "max": 0.0,
+        "case": {
+          "env": "env_01",
+          "skill": "walk",
+          "version": "frozen",
+          "test": "slow",
+          "seed": 1000
+        },
+        "differences": 0
+      },
+      "score": {
+        "max": 0.06224232075828695,
+        "case": {
+          "env": "env_02",
+          "skill": "walk",
+          "version": "repair",
+          "test": "endurance",
+          "seed": 1007
+        },
+        "differences": 658
+      }
+    },
+    "native_browser": {
+      "pass": {
+        "max": 0,
+        "case": {
+          "env": "env_01",
+          "skill": "walk",
+          "version": "frozen",
+          "test": "slow",
+          "seed": 1000
+        },
+        "differences": 0
+      },
+      "seconds": {
+        "max": 0.0,
+        "case": {
+          "env": "env_01",
+          "skill": "walk",
+          "version": "frozen",
+          "test": "slow",
+          "seed": 1000
+        },
+        "differences": 0
+      },
+      "score": {
+        "max": 1.3063693496475821,
+        "case": {
+          "env": "env_02",
+          "skill": "walk",
+          "version": "repair",
+          "test": "endurance",
+          "seed": 1000
+        },
+        "differences": 674
+      }
+    },
+    "published_browser": {
+      "pass": {
+        "max": 0,
+        "case": {
+          "env": "env_01",
+          "skill": "walk",
+          "version": "frozen",
+          "test": "slow",
+          "seed": 1000
+        },
+        "differences": 0
+      },
+      "seconds": {
+        "max": 0.0,
+        "case": {
+          "env": "env_01",
+          "skill": "walk",
+          "version": "frozen",
+          "test": "slow",
+          "seed": 1000
+        },
+        "differences": 0
+      },
+      "score": {
+        "max": 1.3096773840480722,
+        "case": {
+          "env": "env_02",
+          "skill": "walk",
+          "version": "repair",
+          "test": "endurance",
+          "seed": 1000
+        },
+        "differences": 664
+      }
+    }
+  },
+  "seed1000": {
+    "pairs": 72,
+    "length_mismatches": 0,
+    "peak_abs_difference": {
+      "max_q": 0.08751296884421123,
+      "max_cmd": 0.22320035664093096,
+      "max_gyro": 1.1248860594666013,
+      "max_g": 0.034232390379073704,
+      "max_volts": 0.012190584601310839
+    }
+  }
+}

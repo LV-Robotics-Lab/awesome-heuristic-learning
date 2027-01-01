@@ -1,0 +1,182 @@
+{
+  "env_01/walk/frozen": {
+    "sha": "004d836b1c8cf9d2e16c63fcb87cd45b67faef1905d3012fff7f900844f48d8a",
+    "source": "src/phase1/walk.py",
+    "shaResult": "d05f3d56c86ab3cbb8c15dc26ccd7281b59acf78cbfd8e6bc93e2f89888766ee"
+  },
+  "env_01/walk/repair": {
+    "sha": "004d836b1c8cf9d2e16c63fcb87cd45b67faef1905d3012fff7f900844f48d8a",
+    "source": "release/runs_v2/env_01/walk/opus/0/try_0/controller.py",
+    "shaResult": "7c5b422cbf17e293c77a08a486e08e7b756272b9ac1353ec5173ca7390264aa3"
+  },
+  "env_01/sit_stand/frozen": {
+    "sha": "498c6058e284877f86f7024a57a985b267f65923120bd0914b789b2bb1864c5c",
+    "source": "src/phase1/sit_stand.py",
+    "shaResult": "bad4058e2d77d43b5fe535c6470db4be383422760ea04f94b02965eca76476c2"
+  },
+  "env_01/sit_stand/repair": {
+    "sha": "498c6058e284877f86f7024a57a985b267f65923120bd0914b789b2bb1864c5c",
+    "source": "release/runs_v2/env_01/sit_stand/opus/0/try_0/controller.py",
+    "shaResult": "50884e53f5cfbcf4ad54803a121252c8d11bc2bfe4cf8ec48d8f2b2b6bfdb2d7"
+  },
+  "env_01/ground_pick/frozen": {
+    "sha": "3269eef4ee71b6b9ef5a7e28a0be0e57351d281e5b3947ea4d17b081f3ae2f8d",
+    "source": "src/phase1/ground_pick.py",
+    "shaResult": "caa9fd252e33e6e6ce91c2c3e27352712a13cde9e3f37107cf3996dea9565b06"
+  },
+  "env_01/ground_pick/repair": {
+    "sha": "996664848b08a7b2aec6cb85da6bc9c378171bf52c686ea11a82ae29173701cc",
+    "source": "release/runs_v2/env_01/ground_pick/opus/0/try_1/controller.py",
+    "shaResult": "0d26738d4e82dafb59d6fbc9d146a4217f3d26caa31b7db663e7cbb1776b4db0"
+  },
+  "env_02/walk/frozen": {
+    "sha": "004d836b1c8cf9d2e16c63fcb87cd45b67faef1905d3012fff7f900844f48d8a",
+    "source": "src/phase1/walk.py",
+    "shaResult": "2b9fd7ea608b87bd30763a26330214e994b85612aa370880d3c75db43071b13c"
+  },
+  "env_02/walk/repair": {
+    "sha": "94e7ca27c494e5d706bc98ef9a555a9f1a63fd588d5a352e879e36e64b802ed0",
+    "source": "release/runs_v2/env_02/walk/opus/0/try_3/controller.py",
+    "shaResult": "0383c0858df3cac8deddab345cd3735a8d00e3fa666e3bcac9691f0496957830"
+  },
+  "env_02/sit_stand/frozen": {
+    "sha": "498c6058e284877f86f7024a57a985b267f65923120bd0914b789b2bb1864c5c",
+    "source": "src/phase1/sit_stand.py",
+    "shaResult": "9096b6c1f8b0c408bdc63fa88ddaaa83c9aeaf0e44d4ff833548b39d97ef3f4d"
+  },
+  "env_02/sit_stand/repair": {
+    "sha": "05624b8930131fba2df3f19e787fe9f1abada6c13327e13d0b8d751dea1347f2",
+    "source": "release/runs_v2/env_02/sit_stand/opus/0/try_3/controller.py",
+    "shaResult": "01a91da47412435682f37be644adb081e223427aee79c366d9e109f0e0ed67d4"
+  },
+  "env_02/ground_pick/frozen": {
+    "sha": "3269eef4ee71b6b9ef5a7e28a0be0e57351d281e5b3947ea4d17b081f3ae2f8d",
+    "source": "src/phase1/ground_pick.py",
+    "shaResult": "d0c3c421a949f30530284f3c812844f879c03fedac947729af470f6b9f8091ef"
+  },
+  "env_02/ground_pick/repair": {
+    "sha": "06f10b6ea67f3795ed219387cd452bca230c58c09bb3202a046a0679838add8b",
+    "source": "release/runs_v2/env_02/ground_pick/opus/0/try_4/controller.py",
+    "shaResult": "7994110a81e4991ef3a620e9bc855a84e126e40ea199012c5d4468b5dbbb3f4e"
+  },
+  "env_03/walk/frozen": {
+    "sha": "004d836b1c8cf9d2e16c63fcb87cd45b67faef1905d3012fff7f900844f48d8a",
+    "source": "src/phase1/walk.py",
+    "shaResult": "adca5525ec169a85795d15ed9600b8767981f3d2eba1ed25d55b3c3d0a9ad229"
+  },
+  "env_03/walk/repair": {
+    "sha": "1db2efccbb3bbeac86ee346bcd53e7eec9a31fdc47612e2c99d77667e72debae",
+    "source": "release/runs_v2/env_03/walk/opus/0/try_4/controller.py",
+    "shaResult": "32a082e17cf5fb227944fbce265c691e4f33cadba18b06bf18825581613f1c05"
+  },
+  "env_03/sit_stand/frozen": {
+    "sha": "498c6058e284877f86f7024a57a985b267f65923120bd0914b789b2bb1864c5c",
+    "source": "src/phase1/sit_stand.py",
+    "shaResult": "1805231c9c2e213249c56e3b11cd54628b73b0e0832ba56b364d8bc401d65769"
+  },
+  "env_03/sit_stand/repair": {
+    "sha": "1182e9088b9ad713ce64839d248897c5c3c940c48a6e1d882bd9847ef5725607",
+    "source": "release/runs_v2/env_03/sit_stand/opus/0/try_4/controller.py",
+    "shaResult": "9586640f33a835b48750b1474033914a32ac18daf8f937738cc946e7d4bde3eb"
+  },
+  "env_03/ground_pick/frozen": {
+    "sha": "3269eef4ee71b6b9ef5a7e28a0be0e57351d281e5b3947ea4d17b081f3ae2f8d",
+    "source": "src/phase1/ground_pick.py",
+    "shaResult": "650dad853f18a785890f0957fd5308c09e4ae7d3170276fd8bfedbed302c5983"
+  },
+  "env_03/ground_pick/repair": {
+    "sha": "3269eef4ee71b6b9ef5a7e28a0be0e57351d281e5b3947ea4d17b081f3ae2f8d",
+    "source": "release/runs_v2/env_03/ground_pick/opus/0/try_0/controller.py",
+    "shaResult": "747e95a618e303eb1713eb7b0f5d3e85fe5ccced218ae3d13642143c63decd38"
+  },
+  "env_04/walk/frozen": {
+    "sha": "004d836b1c8cf9d2e16c63fcb87cd45b67faef1905d3012fff7f900844f48d8a",
+    "source": "src/phase1/walk.py",
+    "shaResult": "77a4b8218f5fc864089e4f4907011e8b176f26e56a3936576cf96b59e0ad17d7"
+  },
+  "env_04/walk/repair": {
+    "sha": "004d836b1c8cf9d2e16c63fcb87cd45b67faef1905d3012fff7f900844f48d8a",
+    "source": "release/runs_v2/env_04/walk/opus/0/try_0/controller.py",
+    "shaResult": "29afd8c8b8aa464c501a57180a1b60593029dbe3e8292dea0afbb69bfe77d835"
+  },
+  "env_04/sit_stand/frozen": {
+    "sha": "498c6058e284877f86f7024a57a985b267f65923120bd0914b789b2bb1864c5c",
+    "source": "src/phase1/sit_stand.py",
+    "shaResult": "527be454b1f0eea7a2fd5e4a8b1424f3a607fc054b1a20ee6d71a9863cdb427b"
+  },
+  "env_04/sit_stand/repair": {
+    "sha": "498c6058e284877f86f7024a57a985b267f65923120bd0914b789b2bb1864c5c",
+    "source": "release/runs_v2/env_04/sit_stand/opus/0/try_0/controller.py",
+    "shaResult": "472b99dc7887cd010e9d661e475c34d55e5dae9b2f9422601292ebe7c67a6f3d"
+  },
+  "env_04/ground_pick/frozen": {
+    "sha": "3269eef4ee71b6b9ef5a7e28a0be0e57351d281e5b3947ea4d17b081f3ae2f8d",
+    "source": "src/phase1/ground_pick.py",
+    "shaResult": "b740b5e8261f615a31c74682d7a71c08c418dd361b6ce2620d8ea811468e5c65"
+  },
+  "env_04/ground_pick/repair": {
+    "sha": "0254ea29516c8335e0e6c8961b987d9492bd8c75d09c72cbfc60908b8075f323",
+    "source": "release/runs_v2/env_04/ground_pick/opus/0/try_3/controller.py",
+    "shaResult": "8e09f1944ce1f4481caaf8bb65c8de645952ac3d76aa825a1121a4f2ccdae1ad"
+  },
+  "env_05/walk/frozen": {
+    "sha": "004d836b1c8cf9d2e16c63fcb87cd45b67faef1905d3012fff7f900844f48d8a",
+    "source": "src/phase1/walk.py",
+    "shaResult": "9d569520abb7a95d3b150966f740d05224ba49ec8b12113e11b829998c5ea7ea"
+  },
+  "env_05/walk/repair": {
+    "sha": "c3ca94d6fe543507a98e001ec5a229866ae966d6e8f3d05482aad81af14db54c",
+    "source": "release/runs_v2/env_05/walk/opus/0/try_1/controller.py",
+    "shaResult": "ff98a42f716e429bc97d6c2dee7b572706b45e34294c09f28347debc8f46646e"
+  },
+  "env_05/sit_stand/frozen": {
+    "sha": "498c6058e284877f86f7024a57a985b267f65923120bd0914b789b2bb1864c5c",
+    "source": "src/phase1/sit_stand.py",
+    "shaResult": "77913cc87464f7038a065e1866516c44eec668103d8d00dd8e74d577d05a428f"
+  },
+  "env_05/sit_stand/repair": {
+    "sha": "5852e9dd422977a85d31fc56c82fde774c91306dcfb0f63cb55d37757f4161da",
+    "source": "release/runs_v2/env_05/sit_stand/opus/0/try_3/controller.py",
+    "shaResult": "fd29c041acecd877050106a9b11a04e8047c296ef7b965b6da9c2a9bb8fd68bf"
+  },
+  "env_05/ground_pick/frozen": {
+    "sha": "3269eef4ee71b6b9ef5a7e28a0be0e57351d281e5b3947ea4d17b081f3ae2f8d",
+    "source": "src/phase1/ground_pick.py",
+    "shaResult": "0c6b5f12f4ac321b055c9ccf18dc893c67dcff019f8765761523b42173c930ca"
+  },
+  "env_05/ground_pick/repair": {
+    "sha": "a595bdeedf6d4c3d23bba65a39ff20f0d0b7aeb4fa9f4d7402cb5317f9d859a7",
+    "source": "release/runs_v2/env_05/ground_pick/opus/0/try_4/controller.py",
+    "shaResult": "267b3f0281ae35fdb38c5f6918c66c8165616499bb68ff459ea21360b3f9201a"
+  },
+  "env_06/walk/frozen": {
+    "sha": "004d836b1c8cf9d2e16c63fcb87cd45b67faef1905d3012fff7f900844f48d8a",
+    "source": "src/phase1/walk.py",
+    "shaResult": "17aadf9f350e39d880619ec4874cd2a623012e3acb9977b89d289123cdcd422b"
+  },
+  "env_06/walk/repair": {
+    "sha": "50851ab83ca7474d76bfa054800b4d171339b240c13518fb76770eee3b0368cf",
+    "source": "release/runs_v2/env_06/walk/opus/0/try_1/controller.py",
+    "shaResult": "8791cdd3f3594e293b1784ef3fb3ea071433e3dfddbd72c11de19bc33cb053f1"
+  },
+  "env_06/sit_stand/frozen": {
+    "sha": "498c6058e284877f86f7024a57a985b267f65923120bd0914b789b2bb1864c5c",
+    "source": "src/phase1/sit_stand.py",
+    "shaResult": "8f11707599706556da831b839cea2c71c505f61bb41368d96ba3d385af4894c3"
+  },
+  "env_06/sit_stand/repair": {
+    "sha": "74bb9f3422637d2b4a391b4fa4c8d8abe4aaf2b41a531819721dee4d69e844d8",
+    "source": "release/runs_v2/env_06/sit_stand/opus/0/try_2/controller.py",
+    "shaResult": "bb21aa712f2ae5082f4412b36c1ca7fd5841cc12e8d84894d8b6ec4901be75a8"
+  },
+  "env_06/ground_pick/frozen": {
+    "sha": "3269eef4ee71b6b9ef5a7e28a0be0e57351d281e5b3947ea4d17b081f3ae2f8d",
+    "source": "src/phase1/ground_pick.py",
+    "shaResult": "93433f251d53bcde84dac7c8ae07e7c2a3930035137b8c352f87fe70ebeb39dd"
+  },
+  "env_06/ground_pick/repair": {
+    "sha": "99f35cf1416ed81e3ab11d35fa6f36c1a952b9a728fd97b94359b773c1281a27",
+    "source": "release/runs_v2/env_06/ground_pick/opus/0/try_4/controller.py",
+    "shaResult": "222378d9feb6add98c407e871d6ad8b6ac35767ed28eb687b7901109fb0b1952"
+  }
+}

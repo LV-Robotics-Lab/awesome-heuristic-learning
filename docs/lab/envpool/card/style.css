@@ -1,0 +1,95 @@
+.stage-head:has(.card-method) .pool-scene select {width:108px}
+.stage-head:has(.card-method) .card-method select {width:144px}
+.stage .stage-head .card-seed {margin-left:0;position:static;min-width:0}
+.stage .stage-head .card-seed select {min-width:0;max-width:88px;width:auto;overflow:hidden;text-overflow:ellipsis}
+.stage:has(.card-hud) {container-type:inline-size}
+.card-hud,.card-buttons,.card-details {
+  position:absolute;color:#e6eee9;font:12px/1.4 var(--sans,system-ui);
+  font-variant-numeric:tabular-nums;
+}
+.card-hud {
+  top:62px;left:13px;display:grid;grid-template-columns:auto auto;
+  background:#131716dd;border-radius:9px;padding:8px 12px 6px;column-gap:15px;
+  box-shadow:0 0 0 1px #ffffff1a;color:#c5cfc8;pointer-events:none;
+}
+.card-hud output {display:block;font:15px/1.45 var(--mono);color:#fff;letter-spacing:-.04em}
+.card-hud>div:nth-child(2) output {color:#a1e2cd}
+.card-forces {display:flex;grid-column:1/-1;align-items:stretch;gap:3px;position:relative;height:27px;margin:4px 0 3px}
+.card-forces::before {content:'';position:absolute;top:50%;left:0;right:0;border-bottom:1px solid #a2aaa6}
+.card-forces i {position:relative;flex:1;border-radius:2px;background:#67706c44}
+.card-forces i::after {content:'';position:absolute;bottom:50%;background:#9adbc5;left:0;width:100%;height:var(--amount);border-radius:1px}
+.card-forces i.reverse::after {top:50%;bottom:auto;background:#ff9265}
+.card-phase {grid-column:1/-1;white-space:nowrap;font-size:11px}
+.card-active .card-phase {color:#ffae86}
+.card-active {box-shadow:0 0 0 2px #ff9869}
+.card-buttons {right:14px;top:62px;display:flex;flex-direction:column;gap:6px}
+.card-buttons>div {display:flex;gap:5px}
+.card-buttons button,.card-details button,.card-details select {
+  border:1px solid #6f7973;border-radius:7px;background:#202724ea;
+  color:#eef4f0;padding:6px 9px;font:inherit;flex:1;
+}
+.card-buttons button[aria-pressed="true"] {background:#a3e1cb;color:#13271e;border-color:#a3e1cb}
+.card-buttons button:hover,.card-details button:hover,.card-details select:hover {border-color:#ff9869}
+.card-details {
+  z-index:4;inset:49px 0;overflow:auto;background:#171b19fa;
+  display:flex;flex-direction:column;gap:8px;padding:12px 20px;overscroll-behavior:contain;
+}
+.card-details[hidden] {display:none}
+.card-details header,.card-form {display:flex;align-items:center;gap:10px;justify-content:space-between}
+.card-details header {border:0;position:static;min-height:28px}
+.card-details header b {font-size:14px;color:#f7faf7}
+.card-details header button {flex:none;font:16px/1.1 var(--mono);padding:4px 8px}
+.card-form output {font-family:var(--mono);color:#a3e1cb;text-align:right}
+.card-form label {white-space:nowrap}
+.card-term {font-size:12px;color:#cad2cc;margin:0}
+.card-grid {flex:1 0 88px;overflow:auto;border-top:1px solid #3e4641}
+.card-grid table {border-spacing:0;width:100%;font:12px/1.45 var(--mono)}
+.card-grid th,.card-grid td {padding:3px 7px;border-bottom:1px solid #333c36;text-align:right;font-weight:400}
+.card-grid tr :first-child {text-align:left;color:#bacec3}
+.card-grid th {color:#acb9b2}
+.card-grid thead th {position:sticky;top:0;background:#242a26}
+.card-grid td:last-child {color:#ffac80}
+.card-details summary {color:#ffb38e;cursor:pointer;align-self:stretch}
+.card-details pre {white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.4 var(--mono);max-height:120px;overflow:auto;color:#d4edc7;margin:6px 0}
+@container (max-width:539px) {
+  .stage .stage-head:has(.card-method) .elapsed {
+    position:absolute;left:53%;right:auto;top:59px;bottom:auto;
+    transform:translateX(-50%);padding:4px 5px;background:#1b1f1cd9;
+    border-radius:5px;min-width:0;white-space:nowrap;pointer-events:none;
+  }
+}
+@container (max-width:510px) {
+  .stage-head:has(.card-method) {gap:5px}
+  .stage-head:has(.card-method) .pool-scene select {width:88px}
+  .stage-head:has(.card-method) .card-method select {width:128px}
+  .stage .stage-head .card-seed select {max-width:64px}
+  .card-hud {top:57px;left:8px;padding:5px 8px;column-gap:10px}
+  .card-hud output {font-size:12px}
+  .card-hud,.card-buttons,.card-details,.card-term {font-size:11px}
+  .card-forces {height:19px;gap:2px}
+  .card-phase {font-size:10px}
+  .card-buttons {top:57px;right:8px;gap:4px}
+  .card-buttons button {padding:5px 7px}
+  .card-details {gap:6px;inset:44px 0;padding:9px 11px}
+  .card-details header b {font-size:12px}
+  .card-grid table {font-size:10.5px}
+  .card-grid th,.card-grid td {padding:3px}
+}
+@container (max-width:390px) {
+  .stage-head:has(.card-method) .pool-scene select {width:82px}
+  .stage-head:has(.card-method) .card-method select {width:114px}
+  .stage-head:has(.card-method) select {font-size:11px}
+  .stage .stage-head .card-seed select {max-width:53px}
+  .stage-head:has(.card-method) .elapsed {font-size:10.5px}
+  .card-hud {column-gap:6px;font-size:10.5px}
+  .card-hud output {font-size:11px}
+  .card-buttons button {padding:5px 6px}
+  .card-details {gap:5px;padding:8px}
+  .card-details .card-term {line-height:1.25}
+}
+@container (max-width:332px) {
+  .stage-head:has(.card-method) .card-method select {width:125px}
+  .card-buttons,.card-phase {font-size:10px}
+}
+
+.stage .card-buttons button[aria-pressed="true"]:hover {color:#13271e;background:#b2eed4;border-color:#d4fce7}

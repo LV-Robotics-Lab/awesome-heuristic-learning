@@ -9,6 +9,8 @@ const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','b
 const choices=[
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#skydio','3,600'],['?height=30#skydio','236'],['?height=100#skydio','3,600'],
+  ['?airTask=dynamic_lidar#flight-lab','276,814'],['?airTask=static_depth#flight-lab','7.570'],
+  ['?airTask=tracking&navCue=missing#flight-lab','95.01%'],['?airTask=depth&navMap=rooms#flight-lab','15.52%'],
   ['#flight-lab','118/120'],['?flight=compact&course=stress&airSeed=43010#flight-lab','120/120'],
   ['?flight=perf&course=dev&airSeed=620005#flight-lab','620005'],['?course=slalom_loop&airSeed=910008#flight-lab','910008'],
   ['#q4flight','1,600'],['?q4Mode=zero#q4flight','64/64'],['?q4Mode=tight#q4flight','94'],
@@ -29,6 +31,7 @@ const choices=[
   ['?cue=retry#libero-67kb','160/160'],
   ['?foam=pa&seed=100&cue=retry#novak-jepa','19/20'],['?foam=pa&seed=109&cue=end#novak-jepa','123'],
   ['?cue=fit#novak-jepa','2,808'],['?seed=101&cue=split#novak-jepa','331'],
+  ['#microduck-repair','0.1882'],['?drCase=env_03.heldout.1002#microduck-repair','18/60'],
   ['#microduck-zero','347,840'],['?duck=push320-251-back-3&duckTick=163#microduck-zero','133/168'],
   ['#microduck-kaiwen','1,836'],['?kwFit=after&kwPose=live22#microduck-kaiwen','414'],
   ['#s10piper','39,200'],['?lesson=ascent&version=initial#s10piper','39,200'],
