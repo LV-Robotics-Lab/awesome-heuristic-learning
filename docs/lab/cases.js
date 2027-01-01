@@ -36,6 +36,7 @@ window.labCases = {
   codetrack:['Unitree G1','宇树 G1','Unitree G1','200 Hz','physics'],
   elf3:['ELF3','ELF3','ELF3','31 DoF','physics'],
   g1flip:['Unitree G1','宇树 G1','Unitree G1','29 DoF','physics'],
+  'sharpa-walk':['Grasping','灵巧抓取','Sharpa Wave 01','2,345 B','physics'],
   'sharpa-lift':['Grasping','灵巧抓取','Sharpa Wave 01','920 B','physics'],
   agendex:['Grasping','灵巧抓取','XHand · xArm7','A077','physics'],
   mmpga:['Home robot','公寓整理','york1to · MMPGA','500 Hz','mmpga'],

@@ -3339,5 +3339,145 @@
       ],
       "source": "https://x.com/JW17582/status/2138634457267802219"
     }
+  ],
+  "sharpa-walk": [
+    {
+      "label": [
+        "F3 at unit friction",
+        "F3 · 摩擦系数为 1"
+      ],
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/HaoFangHowFun/sharpa_wave_locomotion/9f28473aea67b2cacf35610435ca9c7add3c706b/experiments/runs/F3_100.mp4",
+      "source": "https://github.com/HaoFangHowFun/sharpa_wave_locomotion/blob/9f28473aea67b2cacf35610435ca9c7add3c706b/experiments/runs/F3_100.mp4"
+    }
+  ],
+  "walk977": [
+    {
+      "kind": "x",
+      "source": "https://x.com/Itay_Kadosh/status/2138679599068258702",
+      "label": [
+        "Twelve robots in simulation",
+        "12 款仿真机器人"
+      ]
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/Itay_Kadosh/status/2138679621193437643",
+      "label": [
+        "Random shoves on flat ground",
+        "平地随机侧推"
+      ]
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/Itay_Kadosh/status/2138679643712692382",
+      "label": [
+        "Uneven ground without a map",
+        "没有地图的起伏地面"
+      ]
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/Itay_Kadosh/status/2138679659781108040",
+      "label": [
+        "288 of the 1,040 trials",
+        "1,040 次测试中的 288 次"
+      ]
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/Itay_Kadosh/status/2138679680643497990",
+      "label": [
+        "Eighteen more robots",
+        "另 18 款机器人"
+      ]
+    }
+  ],
+  "libero-67kb": [
+    {
+      "kind": "x",
+      "source": "https://x.com/XuJunxiaoxn/status/2138712317923918270",
+      "label": [
+        "LIBERO and mid-task disturbances",
+        "LIBERO 与任务中途的扰动"
+      ]
+    },
+    {
+      "kind": "gif",
+      "source": "https://github.com/User7680251/libero-67kb/blob/ec253023ef1bfce97c0805a57d85d2a00c925bb6/example/cheese.gif",
+      "url": "https://raw.githubusercontent.com/User7680251/libero-67kb/ec253023ef1bfce97c0805a57d85d2a00c925bb6/example/cheese.gif",
+      "label": [
+        "A missed grasp and a moving basket",
+        "抓空重试与移动的篮子"
+      ]
+    }
+  ],
+  "pace17": [
+    {
+      "kind": "x",
+      "source": "https://x.com/sri299792458/status/2138767997741187139",
+      "label": [
+        "G1 on uneven terrain",
+        "G1 穿越起伏地形"
+      ]
+    }
+  ],
+  "newyear-brush": [
+    {
+      "kind": "x",
+      "source": "https://x.com/alanchen0077/status/2138673694490972183",
+      "label": [
+        "The four-character greeting",
+        "毛笔书写新年祝福"
+      ]
+    }
+  ],
+  "microduck": [
+    {
+      "kind": "x",
+      "source": "https://x.com/antonch44379293/status/2138764524333543919",
+      "label": [
+        "Microduck on a skateboard",
+        "Microduck 滑板演示"
+      ]
+    }
+  ],
+  "jx1-gait": [
+    {
+      "kind": "x",
+      "source": "https://x.com/SrijitoGhosh/status/2138741685861658720",
+      "label": [
+        "JX1 gait",
+        "JX1 步态演示"
+      ]
+    }
+  ],
+  "openeta-rl": [
+    {
+      "kind": "x",
+      "source": "https://x.com/1997yrrr/status/2138681036074779055",
+      "label": [
+        "Robot demonstrations",
+        "机器人演示"
+      ]
+    }
+  ],
+  "code-vision": [
+    {
+      "kind": "x",
+      "source": "https://x.com/DengHokin/status/2138710424216629742",
+      "label": [
+        "Tracking the car mask",
+        "跟踪汽车掩码"
+      ]
+    },
+    {
+      "kind": "x",
+      "source": "https://x.com/DengHokin/status/2138710682120151078",
+      "label": [
+        "Point tracking on blocks",
+        "积木特征点跟踪"
+      ]
+    }
   ]
 }

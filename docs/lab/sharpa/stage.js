@@ -2,7 +2,7 @@ import * as T from '../vendor/three.module.min.js';
 import {OrbitControls} from '../vendor/OrbitControls.js';
 
 const vec=(...v)=>new T.Vector3(...v);
-function lights(scene,renderer){
+export function lights(scene,renderer){
   const key=new T.DirectionalLight(0xfff3dd,2.15);
   key.position.set(.31,-.26,.73);
   key.castShadow=true;
@@ -41,7 +41,7 @@ function surface(scene){
     map:grid,roughness:.86,metalness:.04,envMapIntensity:.14}));
   floor.position.z=-.00006;floor.receiveShadow=true;scene.add(floor);
 }
-function robot(scene,initial){
+export function robot(scene,initial){
   const meshes=new Map();
   for(const [key,{v,f}] of Object.entries(initial.meshes)){
     const geo=new T.BufferGeometry();

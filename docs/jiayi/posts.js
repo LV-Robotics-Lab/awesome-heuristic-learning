@@ -168,6 +168,10 @@ window.postLinks = {
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138156935421755597",
     "Weng’s citation": "https://x.com/Trinkle23897/status/2138158578032849206"
   },
+  "kilobyte-libero": {
+    "Code": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/shift/policy.py",
+    "Inspiration": "https://x.com/Trinkle23897/status/2137789994047852852"
+  },
   "jepa2265": {
     "Code": "https://github.com/brian-muen/2265",
     "X": "https://x.com/brianmuen/status/2137909978983747622",
@@ -187,6 +191,11 @@ window.postLinks = {
     "White fingers": "https://x.com/geraldpppppp/status/2138558979639022049",
     "Author reply": "https://x.com/geraldpppppp/status/2138526593622622506",
     "Weng’s post": "https://x.com/Trinkle23897/status/2138333168549929306"
+  },
+  "twintable": {
+    "Code": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/policy.py",
+    "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
+    "Clarification": "https://x.com/Trinkle23897/status/2138333168549929306"
   },
   "jepa4948": {
     "Code": "https://github.com/ziangit/5kb-robot",

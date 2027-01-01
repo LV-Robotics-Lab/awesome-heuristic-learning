@@ -32,6 +32,7 @@ const choices=[
   ['?myoTask=arm&myoPath=eight&myoSample=24&myoPolicy=feedback#myo-reach','585'],
   ['?myoTask=body&myoSeed=15970075#myo-reach','254'],['?myoTask=body&myoPolicy=open#myo-reach','251'],
   ['#myo-reach','252'],['?myoSeed=15970037#myo-reach','56'],['?myoGoal=fixed#myo-reach','252'],
+  ['#sharpa-walk','2,145'],['?gait=B0#sharpa-walk','2,145'],
   ['#sharpa-lift','457'],['?wave=201#sharpa-lift','0.184'],
   ['?grip=look-direction&seed=1845240#pen','879'],['?grip=look&seed=1845257#pen','895'],
   ['?grip=catch995&seed=845239#pen','845346'],['?grip=catch995-wide-thick&seed=845346#pen','995'],

@@ -607,7 +607,8 @@
     ],
     "links": {
       "X": "https://x.com/DavidZhaoTrue10/status/2138548415705592006",
-      "Earlier post": "https://x.com/DavidZhaoTrue10/status/2138535558611653048"
+      "Earlier post": "https://x.com/DavidZhaoTrue10/status/2138535558611653048",
+      "Next steps": "https://x.com/DavidZhaoTrue10/status/2138795333601607964"
     },
     "detail": [
       "In one simulation the robot covered 8.88 m in 30 seconds. Reversing the commands took it back to within 0.18 m of the start. Increasing the left command by 2% on the return caused a collision and a 2.88 m error. A separate test of the 160 × 120 color detector changed an orange box to match the floor. The robot hit it after 0.89 m. Each comparison uses one room and a single run per condition.",
@@ -1374,6 +1375,107 @@
       "why": [
         "The developers describe a parallel design. The public materials do not establish a code revision loop for the complete engine.",
         "作者称其设计思路相似。现有材料未完整说明如何根据反馈迭代引擎代码。"
+      ]
+    }
+  },
+  {
+    "id": "code-vision",
+    "category": "recognition",
+    "name": [
+      "Code Vision Bench",
+      "Code Vision Bench · 逐视频编程"
+    ],
+    "author": "Hokin Deng",
+    "year": 2026,
+    "summary": [
+      "For each video, a coding agent writes a fresh program to produce masks, track points or predict depth. It can inspect the frames and its own output.",
+      "编码智能体为每段视频重新写一个程序，生成掩码、跟踪特征点或估计深度。它能查看视频帧和自己的输出。"
+    ],
+    "detail": [
+      "The benchmark lists 303 examples across nine tasks. On 75 TAP-Vid videos the project reports average Jaccard scores of 0.749 for the agent and 0.707 for CoTracker3. On 12 Sintel videos its optical flow error was 5.303 pixels, compared with 1.690 for VideoFlow.",
+      "基准含 9 项任务、303 个样例。项目报告在 75 段 TAP-Vid 视频上，智能体的平均 Jaccard 得分为 0.749，CoTracker3 为 0.707。在 12 段 Sintel 视频上，智能体的光流端点误差为 5.303 像素，VideoFlow 为 1.690 像素。"
+    ],
+    "links": {
+      "Project": "https://code-vision-model.com/",
+      "Paper": "https://hokindeng.com/code-vision.pdf",
+      "Code": "https://github.com/hokindeng/code-vision-bench/tree/1d1960faa8f29151b72ee8bdeb4c597d515a3291",
+      "Task registry": "https://github.com/hokindeng/code-vision-bench/blob/1d1960faa8f29151b72ee8bdeb4c597d515a3291/registry.json",
+      "Data": "https://huggingface.co/datasets/Omni-Reason/code-vision",
+      "Use terms": "https://github.com/hokindeng/code-vision-bench/blob/1d1960faa8f29151b72ee8bdeb4c597d515a3291/LICENSES.md",
+      "X": "https://x.com/DengHokin/status/2138704651486896176",
+      "Method": "https://x.com/DengHokin/status/2138715258785260016"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/DengHokin/status/2138715258785260016",
+      "why": [
+        "Deng explains that each video starts from scratch. The agent checks its output without receiving ground truth, a task score or a reward.",
+        "作者在回复中说明，每段视频都从头开始。智能体检查自己的输出，评测过程不向它反馈真值、分数或奖励。"
+      ]
+    }
+  },
+  {
+    "id": "openeta-rl",
+    "category": "control",
+    "name": [
+      "OpenETA-RL · Writing robot code at run time",
+      "OpenETA-RL · 运行时编写机器人代码"
+    ],
+    "author": "OpenMOSS",
+    "year": 2026,
+    "summary": [
+      "A model writes and runs control code as the robot works. The team released 20 trajectories from simulation and hardware.",
+      "机器人执行任务期间，模型编写并运行控制代码。团队公开了来自仿真和实机的 20 条轨迹。"
+    ],
+    "detail": [
+      "The team trained a 27-billion-parameter model in simulation with verifiable rewards. Their real-robot evaluation used a Franka Research 3 and a dual-arm PiPER, with ten trials per task.",
+      "团队在仿真中用可验证奖励训练了一个 270 亿参数模型。实机测试使用 Franka Research 3 和双臂 PiPER，每项任务试 10 次。"
+    ],
+    "links": {
+      "Code": "https://github.com/OpenMOSS/OpenETA-RL/tree/e55a1800f55b7fb89caf935243fdcf4fb91e8cc1",
+      "Paper": "https://arxiv.org/abs/2612.45317",
+      "Project": "https://openmoss.ai/OpenETA-RL/",
+      "Weights": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "Trajectories": "https://huggingface.co/datasets/glowingspirits/OpenETA-RL-Trajectories",
+      "X": "https://x.com/1997yrrr/status/2138681036074779055",
+      "Reply": "https://x.com/1997yrrr/status/2138696346198778203",
+      "Robot tests": "https://github.com/OpenMOSS/OpenETA-RL/tree/e55a1800f55b7fb89caf935243fdcf4fb91e8cc1#real-world-zero-shot-transfer"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/OpenMOSS/OpenETA-RL/tree/e55a1800f55b7fb89caf935243fdcf4fb91e8cc1",
+      "why": [
+        "The authors train the code-writing model by reinforcement learning. That trained model remains part of the robot’s control loop.",
+        "作者用强化学习训练负责写代码的模型，该模型在执行时仍参与控制。"
+      ]
+    }
+  },
+  {
+    "id": "jx1-gait",
+    "category": "control",
+    "name": [
+      "JX1 · Gait search with Sarvam Indus",
+      "JX1 · 用 Sarvam Indus 搜索步态"
+    ],
+    "author": "Srijito Ghosh",
+    "year": 2026,
+    "summary": [
+      "Ghosh asked Sarvam Indus to search for a gait for JX1. The resulting walk reminded him of a Bollywood dance.",
+      "Ghosh 让 Sarvam Indus 为 JX1 搜索步态。走出来的样子让他想起宝莱坞舞步。"
+    ],
+    "detail": [
+      "The author reports using heuristic search for the gait and shows a 16-second clip. The post gives no controller listing, evaluation protocol or trial counts.",
+      "作者称步态来自启发式搜索，附有 16 秒视频。原帖未给出控制程序、评测规程或试验次数。"
+    ],
+    "links": {
+      "X": "https://x.com/SrijitoGhosh/status/2138741685861658720"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/SrijitoGhosh/status/2138741685861658720",
+      "why": [
+        "Ghosh credits Weng’s idea and describes the search. The feedback used to compare candidate gaits remains unclear.",
+        "Ghosh 说明灵感来自翁家翌并提到搜索过程，尚不清楚搜索依据何种反馈比较候选步态。"
       ]
     }
   }

@@ -360,6 +360,40 @@
     "size": "920 B"
   },
   {
+    "id": "sharpa-walk",
+    "category": "control",
+    "name": [
+      "Sharpa Wave 01 finger walking",
+      "Sharpa Wave 01 五指行走"
+    ],
+    "author": "HaoFangHowFun",
+    "year": 2026,
+    "summary": [
+      "A loose robot hand walks on its fingertips. Switch off steering to see the fingers keep their rhythm as the palm drifts sideways.",
+      "一只没有连接手臂的手靠指尖走路。试试开环步态，手指依然有节奏地交替，手掌却渐渐走偏。"
+    ],
+    "links": {
+      "Code": "https://github.com/HaoFangHowFun/sharpa_wave_locomotion/blob/9f28473aea67b2cacf35610435ca9c7add3c706b/freeze/nominal/policy.py",
+      "Method": "https://github.com/HaoFangHowFun/sharpa_wave_locomotion/blob/9f28473aea67b2cacf35610435ca9c7add3c706b/research_log.md",
+      "Report": "https://github.com/HaoFangHowFun/sharpa_wave_locomotion/blob/9f28473aea67b2cacf35610435ca9c7add3c706b/REPORT.md",
+      "Task": "https://github.com/HaoFangHowFun/sharpa_wave_locomotion/blob/9f28473aea67b2cacf35610435ca9c7add3c706b/TASK.md",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/sharpa/walk"
+    },
+    "detail": [
+      "The hand reads the palm position and orientation 100 times a second and writes 22 joint targets. Peak sideways drift falls from 22.39 cm in B0 to 0.77 cm in C0. The frozen F3 walks 1.23 m in ten seconds at unit friction. All 41 development settings and 20 further friction draws meet the numerical criteria. Watch the fingertips to judge continuity.",
+      "程序每秒读取 100 次掌心位姿，输出 22 个关节目标。B0 的最大横向偏移为 22.39 厘米，C0 降到 0.77 厘米。摩擦系数为 1 时，冻结版 F3 在 10 秒里前进 1.23 米。41 个开发条件和另外 20 次摩擦采样都达到数值门槛，步态是否连贯还需要看指尖接触。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/HaoFangHowFun/sharpa_wave_locomotion/blob/9f28473aea67b2cacf35610435ca9c7add3c706b/research_log.md",
+      "why": [
+        "The log links the change in steering to lateral drift, then tests support across ground friction settings.",
+        "实验记录展示了作者如何根据横向漂移改进转向，再改变地面摩擦检查指尖支撑。"
+      ]
+    },
+    "size": "2,345 B"
+  },
+  {
     "id": "sharpa-general",
     "category": "control",
     "name": [
@@ -399,6 +433,82 @@
       "程序读取物体网格和仿真状态。公开材料含开发姿态与分组统计，未公布陌生物体成绩。"
     ],
     "size": "2,826 B"
+  },
+  {
+    "id": "graspprog",
+    "category": "control",
+    "name": [
+      "GraspProg · Grasp selection from point clouds",
+      "GraspProg · 从点云选择抓姿"
+    ],
+    "author": "Srinivas Kantha Reddy, Avinash Siravuru and Karthik Desingh",
+    "year": 2026,
+    "summary": [
+      "Fit simple shapes to an object’s point cloud and rank possible grasps by what lies between the fingers. A separate planner checks whether the arm can reach each pose.",
+      "先用几何体拟合物体点云，再看夹爪两指之间有哪些点，为候选抓姿排序。独立规划器检查机械臂能否到达。"
+    ],
+    "detail": [
+      "In FetchBench simulation, the authors report 341 of 588 retrievals for GraspProg and 314 for GraspGen. In one UR5e session with 16 objects in 25 placements, GraspProg held 18 through the lift and GraspGen-X held 19. Each had one attempt per placement. The released programs cover shape fitting and grasp proposals.",
+      "作者在 FetchBench 仿真中报告，588 次任务里 GraspProg 取回 341 次，GraspGen 取回 314 次。UR5e 实机一次测试将 16 个物体摆放 25 次，每种方法每次摆放各试一次。GraspProg 在抬起后仍抓稳 18 次，GraspGen-X 为 19 次。公开程序覆盖形状拟合与候选抓姿生成。"
+    ],
+    "links": {
+      "Code": "https://github.com/sri299792458/GraspProg/tree/625bcfc0c6b23544286ed3b0973f0e4d09cb700c",
+      "Franka": "https://github.com/sri299792458/GraspProg/blob/625bcfc0c6b23544286ed3b0973f0e4d09cb700c/graspprog/franka/cpu/grasp.py",
+      "Robotiq": "https://github.com/sri299792458/GraspProg/blob/625bcfc0c6b23544286ed3b0973f0e4d09cb700c/graspprog/robotiq_2f85/_program_cuda.py",
+      "Paper": "https://rpm-lab-umn.github.io/graspprog/paper.pdf",
+      "Results": "https://rpm-lab-umn.github.io/graspprog/#results",
+      "Robot trials": "https://rpm-lab-umn.github.io/graspprog/#robot",
+      "Implementation": "https://github.com/sri299792458/GraspProg/tree/625bcfc0c6b23544286ed3b0973f0e4d09cb700c#read-the-code",
+      "X": "https://x.com/sri299792458/status/2138768001595809814"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://rpm-lab-umn.github.io/graspprog/",
+      "why": [
+        "Coding agents changed rules and their weights, ran them on training objects and used labeled grasps to decide which edits to keep.",
+        "编码智能体调整规则及其权重，在训练物体上运行，再用标注抓姿判断保留哪些修改。"
+      ]
+    }
+  },
+  {
+    "id": "eight-arms",
+    "category": "control",
+    "name": [
+      "Eight Arms · Shared workspace",
+      "八条机械臂共用一处工位"
+    ],
+    "author": "CongWangAI",
+    "year": 2026,
+    "summary": [
+      "Eight robot arms share a workspace and visit forty targets. A plan that looks clear at each stop can still collide between checks.",
+      "八条机械臂在同一处工位访问四十个目标。每次停稳时都留有空隙，途中也可能相撞。"
+    ],
+    "links": {
+      "Code": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/planner_short/policy.py",
+      "Project": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/README.md",
+      "Development": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/reproduce/authoring/README.md",
+      "Protocol": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/REPRODUCE.md",
+      "Results": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/results/planner_repeats.jsonl",
+      "Short planner": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/results/planner_short_repeats.jsonl",
+      "Baseline": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/results/cuarms_baseline.jsonl",
+      "cuArms": "https://github.com/NVlabs/cuarms/tree/6589fad02f128ff5803caa588f22c9693ab17266",
+      "X": "https://x.com/CongWangAI/status/2138738569879458233",
+      "Timing": "https://x.com/CongWangAI/status/2138738573285429564",
+      "Code post": "https://x.com/CongWangAI/status/2138738575143219522",
+      "Contacts": "https://x.com/CongWangAI/status/2138738571712565425"
+    },
+    "detail": [
+      "Both planners reached 400/400 targets in simulation. Mean motion took 8.29 s and 13.57 s, excluding planning. The team’s cuArms run took 13.89 s of motion. The objectives, speed limits and collision geometry differ. Mesh checks at 1 ms found contacts on eight cuArms schedules accepted by its sphere model. The twelve cells used for version selection gave 435/484 and 426/484.",
+      "两套规划器都在仿真中完成了 400/400 个目标。平均运动用时 8.29 和 13.57 秒，均另计规划时间。团队运行的 cuArms 平均运动用时 13.89 秒。三者的优化目标、限速和碰撞几何有差异。cuArms 球体模型验收通过的计划中，有八份在每毫秒的网格检查中出现接触。用于选版的十二个工位分别完成 435/484 和 426/484。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/reproduce/authoring/README.md",
+      "why": [
+        "The initial planner missed contacts between 100 ms steps. GPT-6.3 Astra repaired the program with a finer check and wrote a short variant. Claude later revised both using ablations and timing tests.",
+        "初版规划器漏掉了两个 100 毫秒检查点之间的碰撞。GPT-6.3 Astra 根据更细的检查修复程序，并另写短版。Claude 再结合消融和计时试验修改两版。"
+      ]
+    }
   },
   {
     "id": "myo-reach",
@@ -751,6 +861,42 @@
     }
   },
   {
+    "id": "muse-rover",
+    "category": "control",
+    "name": [
+      "Muse Rover · A forward-only turn",
+      "Muse Rover · 只能前进的小车"
+    ],
+    "author": "nanodo2026",
+    "year": 2026,
+    "summary": [
+      "A small rover cannot reverse. How often can it set off safely when its starting direction changes?",
+      "小车不能倒车。换个出发朝向，它还有多大机会安全抵达？"
+    ],
+    "links": {
+      "Code": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/policy/v20.go#L325",
+      "Inputs": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/policy/policy.go#L34",
+      "Project": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/README.md",
+      "Development": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/ITERATION_LOG.md",
+      "Simulation": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/sim/sim.go",
+      "Perturbed": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/results/go-v39-seeds200-perturb75.json",
+      "Uniform": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/results/go-v39-seeds200-uniform.json",
+      "Fresh starts": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/results/go-v39-seeds300-uniform.json"
+    },
+    "detail": [
+      "The simulator projects obstacle edges and target cues under ideal segmentation. The Go controller uses a map, a particle filter and steering commands. Version 39 reached 90/100 goals with headings within 75° of the target and 64/100 with uniform headings. Fresh seeds gave 84 and 57. The second round showed no clear gain over version 29. These are simulated point-to-point routes.",
+      "仿真器在理想分割条件下投影障碍边缘和目标线索。Go 控制器用地图、粒子滤波和转向指令导航。第 39 版从朝向目标左右 75° 内出发时成功 90/100，均匀朝向时 64/100。另一批种子分别为 84 和 57，第二轮与第 29 版相比没有明确增益。成绩限于仿真点到点路线。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/ITERATION_LOG.md#round-2-conclusion",
+      "why": [
+        "The author reports an LLM revising the driving program in simulation. Trials of localisation pauses, particle counts and competing pose estimates led to version 39. Later changes were discarded after testing.",
+        "作者记录了大模型依据仿真结果迭代行驶程序。第 39 版综合了停车定位、粒子数量和位姿估算的对照结果，后续改动未在测试后保留。"
+      ]
+    }
+  },
+  {
     "id": "jethexa",
     "category": "control",
     "name": [
@@ -1015,7 +1161,14 @@
       "Code": "https://github.com/Optimax14/robotics-in-977-bytes/tree/646dd81b2d5f5611bd5b6a1072621fb61f394c4d",
       "Policy": "https://github.com/Optimax14/robotics-in-977-bytes/blob/646dd81b2d5f5611bd5b6a1072621fb61f394c4d/walk.py",
       "Run": "https://github.com/Optimax14/robotics-in-977-bytes/blob/646dd81b2d5f5611bd5b6a1072621fb61f394c4d/run.py",
-      "Inspiration": "https://trinkle23897.github.io/learning-beyond-gradients/"
+      "Inspiration": "https://trinkle23897.github.io/learning-beyond-gradients/",
+      "X": "https://x.com/Itay_Kadosh/status/2138679599068258702",
+      "Author’s code": "https://x.com/Itay_Kadosh/status/2138679605623968218",
+      "Flat ground": "https://x.com/Itay_Kadosh/status/2138679621193437643",
+      "Uneven ground": "https://x.com/Itay_Kadosh/status/2138679643712692382",
+      "Test set": "https://x.com/Itay_Kadosh/status/2138679659781108040",
+      "18 new robots": "https://x.com/Itay_Kadosh/status/2138679680643497990",
+      "Report": "https://github.com/Optimax14/robotics-in-977-bytes/tree/e847154593e3cecd2df6140a3dd5463c127a1193"
     },
     "detail": [
       "The author reports 919 passes in 1,040 straight walks, including just one of 80 G1 trials on slabs. The public runner covers five robots with ideal state and optional shoves. The terrain suite and full logs are missing.",
@@ -1209,6 +1362,44 @@
       "The three-stop course requires a full second inside each target at a speed of at most 0.1 m/s. Choose Overhead to see all three goals.",
       "三站巡行要求每站在目标圈内停留一整秒，速度不超过 0.1 米每秒。选俯视可以同时看到三站。"
     ]
+  },
+  {
+    "id": "pace17",
+    "category": "control",
+    "name": [
+      "G1 · Choosing where to look and step",
+      "G1 · 看哪里，踩哪里"
+    ],
+    "author": "Srinivas Kantha Reddy, Avinash Siravuru and Karthik Desingh",
+    "year": 2026,
+    "summary": [
+      "Every 20 ms, a simulated G1 picks two patches of ground to inspect. It updates a local map and chooses when and where to land its next foot.",
+      "仿真中的 G1 每 20 毫秒选择两小块地面观察，更新局部地图，决定下一脚何时落在哪里。"
+    ],
+    "detail": [
+      "Pace17 averaged 97.8% of the four-meter target across 3,744 starts in 39 Isaac Lab corridors. The Watch Your Step demo policy averaged 98.7%. The score counts the farthest progress in 12 seconds, including distance before a fall. The authors’ interactive MuJoCo demo uses a later controller with different arm and climbing rules.",
+      "在 Isaac Lab 的 39 条走廊、3,744 个开局中，Pace17 平均走到 4 米目标的 97.8%，Watch Your Step 演示策略为 98.7%。计分取 12 秒内最远进度，摔倒前的距离也算。作者的 MuJoCo 交互演示采用后续版本，改动了手臂和攀爬规则。"
+    ],
+    "links": {
+      "Study": "https://rpm-lab-umn.github.io/perceptive-locomotion/",
+      "Pace17": "https://github.com/sri299792458/perceptive-humanoid-locomotion/tree/00fdc00a7067d0363e225d64309fa5134cfbd382/pace17",
+      "Newer controller": "https://github.com/sri299792458/perceptive-humanoid-locomotion/tree/00fdc00a7067d0363e225d64309fa5134cfbd382/closer_arm",
+      "Version guide": "https://github.com/sri299792458/perceptive-humanoid-locomotion/tree/00fdc00a7067d0363e225d64309fa5134cfbd382#which-controller-should-i-run",
+      "Corridor results": "https://github.com/RPM-lab-UMN/perceptive-locomotion/blob/0cb2ee000c656e44e057764906b670578e21d3e0/assets/corridor.csv",
+      "Baseline": "https://leggedrobotics.github.io/watch-your-step/",
+      "X": "https://x.com/sri299792458/status/2138767997741187139",
+      "Corridors": "https://x.com/sri299792458/status/2138767999360204970",
+      "Background": "https://x.com/sri299792458/status/2138768001595809814",
+      "Tracking results": "https://github.com/RPM-lab-UMN/perceptive-locomotion/blob/0cb2ee000c656e44e057764906b670578e21d3e0/assets/tracking.csv"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://rpm-lab-umn.github.io/perceptive-locomotion/",
+      "why": [
+        "Coding agents examined hip torques and foot forces after failed climbs. They tested longer double support, then used the rear foot’s angle to decide when to extend it.",
+        "编码智能体从攀爬失败时的髋关节力矩和足底受力找原因。试过延长双脚支撑时间后，它们改用后脚倾角判断何时延长。"
+      ]
+    }
   },
   {
     "id": "g1-dojo",
@@ -3113,6 +3304,42 @@
     ]
   },
   {
+    "id": "zeroweight",
+    "category": "control",
+    "name": [
+      "ZeroWeight R5 · Steering",
+      "ZeroWeight R5 · 转向控制"
+    ],
+    "author": "Felix.D · duanfuxiang0",
+    "year": 2026,
+    "summary": [
+      "Every tenth of a second, the controller plans 14 steering changes, applies the first one and uses its last ten prediction errors to correct the next forecast.",
+      "每 0.1 秒规划 14 次转向变化，执行第一步，再用最近 10 个预测误差修正下一轮预测。"
+    ],
+    "detail": [
+      "The author’s local report on 5,000 simulated drives gives a cost of 46.613 for R5 and 110.255 for the supplied PID baseline. Lower is better. The 14,529-byte NumPy controller includes a fitted linear filter. The simulator uses an ONNX model. Some routes appeared during development of earlier versions.",
+      "作者用 5,000 段模拟驾驶数据在本地评测，R5 的成本为 46.613，随附 PID 基线为 110.255，越低越好。14,529 字节的 NumPy 控制器含离线拟合的线性滤波器，仿真器使用 ONNX 模型。部分路线在早期版本开发中出现过。"
+    ],
+    "links": {
+      "Code": "https://github.com/duanfuxiang0/zeroweight-controls/blob/58ef291b32dcff7832a3cece3d84f26bb78d8823/zeroweight_r5.py",
+      "Development": "https://github.com/duanfuxiang0/zeroweight-controls/tree/58ef291b32dcff7832a3cece3d84f26bb78d8823#how-it-works",
+      "Report": "https://github.com/duanfuxiang0/zeroweight-controls/blob/58ef291b32dcff7832a3cece3d84f26bb78d8823/report.html",
+      "Checksums": "https://github.com/duanfuxiang0/zeroweight-controls/blob/58ef291b32dcff7832a3cece3d84f26bb78d8823/SHA256SUMS",
+      "Simulation": "https://github.com/commaai/controls_challenge/blob/826392a2e8487a848206fd6f48810fefe4623263/tinyphysics.py",
+      "Evaluation": "https://github.com/commaai/controls_challenge/blob/826392a2e8487a848206fd6f48810fefe4623263/eval.py",
+      "X": "https://x.com/buyiyouxi/status/2138683333253181872"
+    },
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/duanfuxiang0/zeroweight-controls/tree/58ef291b32dcff7832a3cece3d84f26bb78d8823#how-it-works",
+      "why": [
+        "The author describes AI-assisted code search in simulation and a new error filter. The report compares the final controller with PID. It gives no sequence of agent edits and scores.",
+        "作者说明用 AI 辅助搜索代码，并为新版本加入误差滤波器。报告比较了最终控制器与 PID，未列出智能体历次修改及相应分数。"
+      ]
+    },
+    "size": "14,529 B"
+  },
+  {
     "id": "flow",
     "category": "dynamics",
     "name": [
@@ -3881,6 +4108,112 @@
     }
   },
   {
+    "id": "newyear-brush",
+    "category": "control",
+    "name": [
+      "Writing a New Year greeting",
+      "机械臂写「新年快乐」"
+    ],
+    "author": "Alan · @alanchen0077",
+    "year": 2026,
+    "summary": [
+      "A simulated arm locates the paper, dips a brush in ink and writes four Chinese characters.",
+      "仿真机械臂先找纸张，再蘸墨，用毛笔写下「新年快乐」。"
+    ],
+    "detail": [
+      "Alan reports that a 4.2 KB Python policy written by Claude Opus 5.6 passed 250 of 250 simulations. The video shows one run. The post does not specify how the trials were sampled or how handwriting was judged.",
+      "Alan 称 Claude Opus 5.6 写出的 4.2 KB Python 策略在 250 次仿真中全部通过。视频展示一次书写，原帖没有说明如何抽取测试条件或判定字迹合格。"
+    ],
+    "links": {
+      "X": "https://x.com/alanchen0077/status/2138673694490972183"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/alanchen0077/status/2138673694490972183",
+      "why": [
+        "Alan credits Weng and labels the experiment heuristic learning. The public post gives the task and score but leaves the revisions undocumented.",
+        "Alan 提到受翁家翌启发，并标注启发式学习。公开帖子给出了任务和分数，未说明各轮如何修改程序。"
+      ]
+    },
+    "size": "4.2 KB"
+  },
+  {
+    "id": "kilobyte-libero",
+    "category": "control",
+    "name": [
+      "Kilobyte LIBERO · A moving basket",
+      "Kilobyte LIBERO · 换了位置的篮子"
+    ],
+    "author": "619lyz",
+    "year": 2026,
+    "summary": [
+      "A robot sees one noisy image before moving. Can it still deliver objects if the destination changes between trials?",
+      "机器人在起步前只能看一张带噪图像。每次换一个放置点，它还能把物品送到吗？"
+    ],
+    "links": {
+      "Code": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/shift/policy.py",
+      "Readable": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/shift/readable.py",
+      "Project": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/README.md",
+      "Development": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/docs/iterations.md",
+      "Protocol": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/docs/reproduce.md",
+      "Trials": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/shift/pairs.csv",
+      "Checks": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/check.py",
+      "Inspiration": "https://x.com/Trinkle23897/status/2137789994047852852"
+    },
+    "detail": [
+      "In 400 matched starts of a modified LIBERO-Long suite, reaching the goal at least once improved from 155 to 384. Requiring an open gripper and a sustained goal over the final ten steps gave 140 to 353. On the book task this stricter count fell from 13/40 to 7/40. Familiar initial states were reused with fresh destinations and noise. Ground truth was available during development.",
+      "改版 LIBERO-Long 共有 400 对开局。至少一拍达到目标的次数从 155 升到 384，末十拍持续达标且夹爪张开的次数从 140 升到 353。放书任务的严格成绩却从 13/40 降到 7/40。试验沿用熟悉的初始状态，重新抽取目的地和噪声，开发时可用仿真真值。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/docs/iterations.md",
+      "why": [
+        "A coding agent tested rules for identifying destinations, fitting a byte budget and releasing objects. Estimating the basket location from the first frame replaced a fixed drop point.",
+        "代码智能体实测了目的地识别、字节预算和释放动作的多版规则。初版使用固定投放点，新版从首帧估计篮筐位置。"
+      ]
+    },
+    "size": "994 B"
+  },
+  {
+    "id": "libero-67kb",
+    "category": "control",
+    "name": [
+      "LIBERO in 67 KB",
+      "67 KB 的 LIBERO 控制器"
+    ],
+    "author": "Xu Junxiao",
+    "year": 2026,
+    "summary": [
+      "When the first grasp misses, the arm takes another look. If the basket moves after pickup, the arm changes where it drops the object.",
+      "第一下抓空，机械臂会再看一眼。抓起物体后篮子挪了位置，机械臂就会改投放点。"
+    ],
+    "detail": [
+      "The controller reads the instruction, gripper pose and finger positions. It requests front and wrist images as needed. The author reports 1,996/2,000 on 40 familiar LIBERO tasks and 9,253/10,030 on LIBERO-Plus. Moving the basket after pickup yielded 260/260 with live images and 0/260 with frozen images. These runs preceded shortening. The author spot-checked the 67,430-byte release, which includes templates and tables.",
+      "程序读取指令、夹爪位姿和开合量，按需请求正面与腕部图像。作者在 40 个已知 LIBERO 任务中报告 1,996/2,000，LIBERO-Plus 为 9,253/10,030。抓起物体后移动篮子，实时图像下通过 260/260，冻结图像时为 0/260。这些成绩来自缩短前的版本。公开版含模板与查找表，共 67,430 字节，作者仅抽查了部分样例。"
+    ],
+    "links": {
+      "Code": "https://github.com/User7680251/libero-67kb/tree/ec253023ef1bfce97c0805a57d85d2a00c925bb6/policy",
+      "Camera inputs": "https://github.com/User7680251/libero-67kb/blob/ec253023ef1bfce97c0805a57d85d2a00c925bb6/benchmark/controller.py",
+      "Simulation": "https://github.com/User7680251/libero-67kb/blob/ec253023ef1bfce97c0805a57d85d2a00c925bb6/benchmark/simulation.py",
+      "Evaluation": "https://github.com/User7680251/libero-67kb/blob/ec253023ef1bfce97c0805a57d85d2a00c925bb6/benchmark/README.md#scoring",
+      "217 actions": "https://github.com/User7680251/libero-67kb/blob/ec253023ef1bfce97c0805a57d85d2a00c925bb6/demo.py",
+      "Example": "https://github.com/User7680251/libero-67kb/tree/ec253023ef1bfce97c0805a57d85d2a00c925bb6/example",
+      "Use terms": "https://github.com/User7680251/libero-67kb/blob/ec253023ef1bfce97c0805a57d85d2a00c925bb6/NOTICE.md",
+      "X": "https://x.com/XuJunxiaoxn/status/2138712317923918270",
+      "Task structure": "https://x.com/XuJunxiaoxn/status/2138712837052903746",
+      "Overview": "https://github.com/User7680251/libero-67kb/tree/ec253023ef1bfce97c0805a57d85d2a00c925bb6"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/XuJunxiaoxn/status/2138712317923918270",
+      "why": [
+        "Xu calls this heuristic learning and explains how visual templates exploit the structure of 40 known tasks. The included example recomputes 217 actions from recorded observations.",
+        "作者将这个实验称为启发式学习，并说明视觉模板如何利用 40 个已知任务的结构。仓库示例从记录的观测重新计算 217 次动作。"
+      ]
+    },
+    "size": "67,430 B"
+  },
+  {
     "id": "coffee",
     "category": "control",
     "name": [
@@ -4071,6 +4404,45 @@
       ],
       "source": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/README.md"
     },
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "twintable",
+    "category": "control",
+    "name": [
+      "TwinTable · Clearing the lid",
+      "TwinTable · 跨过盒盖"
+    ],
+    "author": "cxroop",
+    "year": 2026,
+    "summary": [
+      "An earpiece hits the open lid on the way into its case. How much higher should the gripper lift it?",
+      "耳机入盒前先撞上了打开的盒盖。夹爪要再抬高多少才够？"
+    ],
+    "links": {
+      "Code": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/policy.py",
+      "Project": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/README.md",
+      "Scene": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/scene.py",
+      "Evaluation": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/SCORING.md",
+      "First round": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/evidence/first-round.json",
+      "Repair": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/evidence/repair.json",
+      "Results": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/evidence/results.json",
+      "Challenge": "https://x.com/Trinkle23897/status/2137792253796175998",
+      "Clarification": "https://x.com/Trinkle23897/status/2138333168549929306"
+    },
+    "detail": [
+      "One overhead RGB program controls two Cartesian grippers and infers which of five tasks to perform. Raising the carry height from 120 to 185 mm improved the public earpiece stress test from 10/32 to 32/32. The author reports 1,264/1,280 and 1,280/1,280 on different private rounds. This independent MuJoCo setup uses simplified objects and contact pads without arm kinematics.",
+      "程序从俯视 RGB 图像判断五项任务并控制两个直角坐标夹爪。把搬运高度从 120 毫米改到 185 毫米，耳机公开压力测试从 10/32 提升到 32/32。作者另在两批不同的私有开局上报告 1,264/1,280 和 1,280/1,280。自建 MuJoCo 场景采用简化物体和接触指垫，未模拟机械臂关节。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/README.md#what-changed-during-development",
+      "why": [
+        "Two agents tested alternative controllers from a common starting point. After a rejected evaluation, the team traced a collision to the 130 mm lid and compared two height repairs on the same 32 public layouts.",
+        "两个智能体从同一初版写出两套控制器并实测。首轮验收未过后，团队查明碰撞与高 130 毫米的盒盖有关，在同一组 32 个公开开局上比较了两种抬高方案。"
+      ]
+    },
+    "size": "3,274 B",
     "topic": "solved-jepa"
   },
   {
@@ -6820,6 +7192,35 @@
     "size": "282 B"
   },
   {
+    "id": "microduck",
+    "category": "control",
+    "name": [
+      "Microduck · Ollie and manual",
+      "Microduck · 豚跳与两轮平衡"
+    ],
+    "author": "Anthony Chen",
+    "year": 2026,
+    "summary": [
+      "Chen tried to make Microduck perform an ollie and a manual. The 17-second clip shows the attempt.",
+      "Chen 尝试让 Microduck 完成豚跳和滑板两轮平衡，发布了 17 秒演示。"
+    ],
+    "detail": [
+      "The author gives a code size of “12.3 kb”. The post leaves the unit, observation inputs, test conditions and success rate unspecified.",
+      "原帖把代码大小写作「12.3 kb」，没有进一步注明单位、观测输入、测试条件或成功率。"
+    ],
+    "links": {
+      "X": "https://x.com/antonch44379293/status/2138764524333543919"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/antonch44379293/status/2138764524333543919",
+      "why": [
+        "Chen calls the attempt heuristic learning and credits Weng. The visible post supplies a video without the program or a record of revisions.",
+        "Chen 明确使用启发式学习一词并提到翁家翌。可见原帖附有视频，未附程序和迭代记录。"
+      ]
+    }
+  },
+  {
     "id": "aria7",
     "category": "control",
     "name": [
@@ -8692,6 +9093,43 @@
     }
   },
   {
+    "id": "cawl-inferior",
+    "category": "algorithms",
+    "name": [
+      "Cawl Inferior · Learning rules from examples",
+      "Cawl Inferior · 从样例归纳规则"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "Teach the system a few commands and it can infer how to repeat or reorder them. If two rules fit, it can ask for an example that separates them.",
+      "给出几条指令及对应结果，系统就能归纳重复或换序规则。若有两种解释都说得通，它可以请求一个能区分两者的例子。"
+    ],
+    "detail": [
+      "The core contains 337,699 bytes of Python and 36,290 bytes of rule tables. Other solvers and resources add to that size. Published outcomes show 128/128 on sampled SCAN commands and 194/276 on fixed-choice BBH questions. On a separate set of 1,536 multiple-choice questions, Cawl scored 44.3% and the three small language models scored 46.7% to 52.0%.",
+      "核心含 337,699 字节 Python 源码和 36,290 字节规则表，其他求解器和资源另计。公开逐题结果显示，SCAN 指令抽样答对 128/128，BBH 选择题答对 194/276。另一组 1,536 道选择题中，Cawl 为 44.3%，三个小语言模型为 46.7% 至 52.0%。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/cawl-inferior/tree/47884e04edd91a44e0e36c7cc0f6351185a2eeed/src",
+      "Demo": "https://github.com/koriyoshi2041/cawl-inferior/blob/47884e04edd91a44e0e36c7cc0f6351185a2eeed/demo.py",
+      "Teaching": "https://github.com/koriyoshi2041/cawl-inferior/blob/47884e04edd91a44e0e36c7cc0f6351185a2eeed/docs/usage.md",
+      "Core files": "https://github.com/koriyoshi2041/cawl-inferior/blob/47884e04edd91a44e0e36c7cc0f6351185a2eeed/benchmarks/core.sha256",
+      "Evaluation": "https://github.com/koriyoshi2041/cawl-inferior/blob/47884e04edd91a44e0e36c7cc0f6351185a2eeed/docs/evaluation.md",
+      "Outcomes": "https://github.com/koriyoshi2041/cawl-inferior/blob/47884e04edd91a44e0e36c7cc0f6351185a2eeed/benchmarks/outcomes.csv",
+      "All panels": "https://github.com/koriyoshi2041/cawl-inferior/blob/47884e04edd91a44e0e36c7cc0f6351185a2eeed/benchmarks/results.csv",
+      "X": "https://x.com/ShuaizhiC54843/status/2138630487447126271"
+    },
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/koriyoshi2041/cawl-inferior/blob/47884e04edd91a44e0e36c7cc0f6351185a2eeed/docs/usage.md",
+      "why": [
+        "The program learns from teaching examples within a session. The release documents that process and the benchmark protocols but leaves the coding agent’s role in revising the core unclear.",
+        "程序能在一次会话中根据教学样例学习。公开资料说明了这一过程和测试方法，尚不清楚编码智能体如何依据反馈修改核心。"
+      ]
+    },
+    "size": "373,989 B core"
+  },
+  {
     "id": "gshl",
     "category": "generation",
     "name": [
@@ -8852,6 +9290,37 @@
       "why": [
         "The search archive separates feature program revisions, fitted coefficients and evaluation rounds. The project identifies each test-set evaluation.",
         "搜索记录区分特征程序修订、系数拟合和评测轮次，作者列出了每次使用测试集的时间。"
+      ]
+    }
+  },
+  {
+    "id": "functional-choice",
+    "category": "algorithms",
+    "name": [
+      "Choosing a density functional",
+      "选择密度泛函"
+    ],
+    "author": "Chenru Duan",
+    "year": 2027,
+    "summary": [
+      "Which density functional should a chemist use for a given complex? A five-round experiment improved the error on familiar examples and raised it on a different collection.",
+      "对给定配合物，选哪一种密度泛函？经过五轮实验，原分布上的误差下降，换一批实验配合物后误差反而上升。"
+    ],
+    "detail": [
+      "Duan reports mean absolute errors of 2.00 and 3.24 kcal/mol on the in-distribution split and on experimental complexes from the Cambridge Structural Database. A neural recommender scored 2.10 and 3.04 respectively. The 2022 paper describes the earlier recommender and data.",
+      "Duan 报告，启发式方法在同分布测试集及剑桥结构数据库的实验配合物上的平均绝对误差分别为 2.00 和 3.24 kcal/mol。神经网络推荐器对应的误差为 2.10 和 3.04。2022 年论文介绍的是早期推荐器及其数据。"
+    ],
+    "links": {
+      "X": "https://x.com/chenru_duan/status/2138813105027285353",
+      "Earlier study": "https://www.nature.com/articles/s43588-022-00384-0",
+      "Author’s reference": "https://x.com/chenru_duan/status/2138813514454380823"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/chenru_duan/status/2138813105027285353",
+      "why": [
+        "Duan describes five rounds with Astra 6.3, inspired by Weng’s robotics experiments. The post calls this heuristic learning but gives no new program, test counts or per-round scores.",
+        "Duan 说明实验受翁家翌的机器人项目启发，与 Astra 6.3 迭代了五轮，并称为启发式学习。帖子未附新程序、测试样本数或逐轮成绩。"
       ]
     }
   },

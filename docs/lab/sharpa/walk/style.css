@@ -1,0 +1,46 @@
+.stage-head:has(.sw-gait) :is(.sw-gait,.sw-floor){
+  font:13px var(--mono);height:29px;padding-inline:5px;min-width:60px}
+.stage-head .sw-gait{max-width:76px}
+.stage-head .sw-floor{max-width:116px}
+.stage:has(.sw-gait) .pool-finish{line-height:1.3}
+.stage:has(.sw-gait) .sw-sample{left:120px}
+.stage:has(.sw-gait) .sw-walk-status{font-variant-numeric:tabular-nums}
+.stage:has(.sw-gait) .sw-walk-status strong{font-size:13px;white-space:nowrap}
+.stage:has(.sw-gait) .sw-walk-status span{font:12px var(--mono);white-space:nowrap;color:#d7e2ed}
+.sw-loads{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:grid;gap:7px;
+  padding:7px 8px 10px;color:#eaf6ff;text-align:left;background:#0e1a25c2;border-radius:8px;
+  border:1px solid #7893a451;line-height:1.2}
+.sw-loads:focus-visible,.sw-loads:hover{border-color:#94d6db}
+.sw-loads strong{font-size:11px;font-weight:500;letter-spacing:.03em;color:#b4ccd5}
+.sw-loads strong::after{content:'⇄';float:right}
+.sw-loads span{display:flex;gap:6px;justify-content:space-between;position:relative;min-width:66px}
+.sw-loads b,.sw-loads i{font:11px var(--mono);line-height:1.2;font-variant-numeric:tabular-nums}
+.sw-loads b{font-family:inherit;color:var(--finger)}
+.sw-loads span:after{position:absolute;content:'';bottom:-3px;height:2px;background:linear-gradient(90deg,var(--finger) var(--amount),#ffffff1f var(--amount));width:100%;border-radius:1px}
+@container stage (max-width:570px){
+  .stage-head:has(.sw-gait) strong{display:none}
+  .stage:has(.sw-gait) .sw-sample{left:110px}
+  .stage-head:has(.sw-gait) :is(.sw-gait,.sw-floor){height:27px;font-size:12px;min-width:55px}
+  .stage-head .sw-gait{max-width:71px}
+  .stage-head .sw-floor{max-width:107px}
+  .stage:has(.sw-gait) .sw-walk-status strong,.stage:has(.sw-gait) .sw-walk-status span{font-size:11px}
+  .sw-loads{left:9px;font-size:10px;gap:6px;padding:6px 6px 9px}
+  .sw-loads span{min-width:58px;gap:4px}
+  .sw-loads i,.sw-loads b,.sw-loads strong{font-size:10px}
+}
+@container stage (max-width:395px){
+  .stage-head:has(.sw-gait){padding-inline:7px;gap:5px}
+  .stage-head:has(.sw-gait) .ag-scene{max-width:110px}
+  .stage-head .sw-floor{max-width:88px}
+  .stage:has(.sw-gait) .sw-walk-views{right:6px;padding:1px}
+  .stage:has(.sw-gait) .sw-walk-views button{font-size:10.5px;padding-inline:5px}
+  .stage:has(.sw-gait) .sw-sample{left:106px}
+}
+@container stage (max-width:335px){
+  .stage-head:has(.sw-gait) .ag-scene{max-width:88px;font-size:10.5px;padding-inline:3px}
+  .stage-head:has(.sw-gait) .sw-gait{max-width:56px}
+  .stage-head:has(.sw-gait) .sw-floor{max-width:79px;font-size:10.5px;padding-inline:2px}
+  .stage:has(.sw-gait) .sw-walk-status strong{font-size:10px}
+  .stage:has(.sw-gait) .sw-walk-views button{padding-inline:3px}
+  .stage:has(.sw-gait) .sw-walk-status{left:6px}
+}

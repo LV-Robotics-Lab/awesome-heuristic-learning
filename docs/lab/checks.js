@@ -511,6 +511,10 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('A separate step comparison covered 128,536 MuJoCo steps on 32 starts. Moving the object by hand changes the experiment.',
       '另选 32 个起点，对照 Python 核对了 128,536 个 MuJoCo 物理步。手动移动物体后属于自定义试验。'),
     'copula/README.md','copula/chrome.json');
+  if(id==='sharpa-walk')return row('Sharpa Wave 01 · MuJoCo 3.6',
+    t('The author logged 2,145 development trials. The 2,345-byte F3 controller passed numerical checks at all 41 development friction settings.','作者记录了 2,145 次开发试验。2,345 字节的 F3 控制器在 41 个开发摩擦值上都达到了数值门槛。'),
+    t('Python and Chrome agreed on 274 passes and 55 failures. F3 met the thresholds on 20 extra draws. Continuous walking needs visual review.','Python 和 Chrome 逐组同判，274 组达标、55 组失败。F3 在另抽的 20 组也达标。仍需目视复核行走是否持续。'),
+    'sharpa/walk/README.md','sharpa/walk/comparison.csv');
   if(id==='sharpa-lift')return row('Sharpa Wave 01 · MuJoCo 3.6',
     t('Chrome and Python issued the same 220 commands across two fixed-scene lifts. V479 reached 200.37 mm at 1,080 ms. The hand supported the cube on all 457 samples after liftoff.',
       '在同一固定场景，两次举升合计 220 条指令，Chrome 和原生 Python 逐项相同。V479 在 1,080 毫秒抬升至 200.37 毫米，离桌后的 457 次采样均有手指承托。'),
