@@ -100,6 +100,7 @@ window.labCases = {
   hog979:['HOG digits','方向梯度识别','Jiufeng Li','979 B','hog979'],
   inkmatch:['InkMatch','InkMatch','ArtificialZeng','Omniglot','inkmatch'],
   ftlc:['FTLC digits','FTLC 数字识别','catethos','992 / 975 B','ftlc'],
+  'hl-lab-handwriting':['Panda + Allegro','Panda + Allegro','Ziyang Song','7,559 B','inkpanda'],
   ink396:['Digit generation','手写数字生成','MNIST','396 B','ink396'],
   cifar100:['Computer vision','计算机视觉','CIFAR-100','1,624,148 B','cifar100/book'],
   imagenet:['Computer vision','计算机视觉','ImageNet · 6.3','62.18 MiB','imagenet'],

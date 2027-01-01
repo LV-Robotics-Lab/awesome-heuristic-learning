@@ -13,7 +13,7 @@ const types = {'.obj':'model/obj','.xml':'application/xml','.gz':'application/gz
   '.in':'text/plain; charset=utf-8','.h':'text/plain; charset=utf-8','.c':'text/plain; charset=utf-8',
   '.mjs':'text/javascript','.npz':'application/octet-stream','.whl':'application/octet-stream','.py':'text/plain; charset=utf-8','.zip':'application/zip',
   '.woff2':'font/woff2','.svg':'image/svg+xml','.wav':'audio/wav','.mp4':'video/mp4','.jpg':'image/jpeg',
-  '.png':'image/png','.gif':'image/gif','.bib':'text/plain; charset=utf-8','.csv':'text/csv; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+  '.webp':'image/webp','.ply':'application/octet-stream','.png':'image/png','.gif':'image/gif','.bib':'text/plain; charset=utf-8','.csv':'text/csv; charset=utf-8','.txt':'text/plain; charset=utf-8'};
 createServer(async (req,res) => {
   const end = n => {res.writeHead(n); res.end()};
   if (!['GET','HEAD'].includes(req.method)) return end(405);

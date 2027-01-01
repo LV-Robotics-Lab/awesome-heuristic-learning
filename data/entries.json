@@ -12417,7 +12417,8 @@
       "Methods": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/METHODS.md",
       "Match counts": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/counts.csv",
       "Overlap check": "https://github.com/simonsysun/rallytrace/blob/93731068f4eec514de50e3e2ad3abd7579f775d0/v5/overlap.csv",
-      "Author’s submission": "https://github.com/Trinkle23897/learning-beyond-gradients/pull/26"
+      "Author’s submission": "https://github.com/Trinkle23897/learning-beyond-gradients/pull/26",
+      "X": "https://x.com/SimonDailyNote/status/2139067989135929528"
     },
     "scope": {
       "kind": "named",
@@ -12884,8 +12885,8 @@
       "输入不含字符编码或笔画路径。控制器利用有延迟的相机观测估计抓取位置，每 10 毫秒给出 23 个关节目标角。书写时没有墨迹或压力反馈。"
     ],
     "note": [
-      "The author’s 140 local trials passed, including 32 with 新年好 and 108 with other layouts or text. The formal evaluation uses fresh starts. The submitted file occupies 7,559 bytes and expands to 13,507 bytes.",
-      "作者的 140 次本地试写均通过，其中 32 次写「新年好」，另有 108 次测试其他内容或版式。正式验收会另抽开局。提交文件占 7,559 字节，展开后为 13,507 字节。"
+      "Chrome passed the same 140 local trials as the author, including 32 with 新年好. Compare the early and final programs on “Go Wild!” to see how the hand loses ink on G. Official evaluation uses fresh starts. The 7,559-byte submission expands to 13,507 bytes.",
+      "我们在 Chrome 重跑了作者的 140 局本地测试，均通过，其中 32 局写「新年好」。切到「Go Wild!」比较初版和终版，看看字母 G 的墨迹如何偏离目标。正式验收另抽开局。提交文件占 7,559 字节，展开后为 13,507 字节。"
     ],
     "links": {
       "Project": "https://github.com/zysilm/heuristic-learning-lab/tree/5933bddd1261942bdd7af36b4813228f6747e1be/projects/panda_allegro_handwriting",
@@ -13014,6 +13015,264 @@
       "why": [
         "The agent changed the alignment program between rounds using force and power measurements from the real apparatus.",
         "智能体利用真实设备采集的接触力和光功率读数逐轮修改对准程序。"
+      ]
+    }
+  },
+  {
+    "id": "microduck-repair",
+    "category": "control",
+    "year": 2027,
+    "author": "joeldushouyu",
+    "name": [
+      "Repairing Microduck after a sensor shift",
+      "传感器偏移后修复 Microduck 步态"
+    ],
+    "summary": [
+      "An IMU reports a forward lean of 4° and a sideways tilt of 3° while the simulated duck stands level. The walking program tries to correct the tilt and falls backward.",
+      "仿真中的小鸭站得很稳，惯性传感器却报出前倾 4°、侧倾 3°。行走程序试图纠正这次误报，结果向后摔倒。"
+    ],
+    "detail": [
+      "In environment 02, Opus revised the controller to subtract the bias. The author reports that the duck went from 0 to 10 successful walks in 10 starts. The next three submissions kept the same code.",
+      "在环境 02 中，Opus 让控制器先扣除偏差。作者报告，在 10 次开局中，行走成功次数从 0 次变成 10 次。后续三次提交沿用了同一份代码。"
+    ],
+    "note": [
+      "Across six changed environments, strict walking improved from 0/60 to 18/60. The study also tests standing up and picking objects off the ground. All trials use simulation.",
+      "合并六种环境变化后，严格行走判据下的成绩从 0/60 提高到 18/60。另有起立和地面拾取两项，全部为仿真实验。"
+    ],
+    "links": {
+      "Project": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/tree/ad958ba62356bf3d98886f8129f7e361fb1317e3",
+      "Method": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/blob/ad958ba62356bf3d98886f8129f7e361fb1317e3/FEEDBACK_LOOP.md",
+      "Walking policy": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/blob/ad958ba62356bf3d98886f8129f7e361fb1317e3/phase1/walk.py",
+      "Evaluation": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/blob/ad958ba62356bf3d98886f8129f7e361fb1317e3/scripts/regrade.py",
+      "Report": "https://joeldushouyu.github.io/microduck-heuristic-repair-test/",
+      "Logs": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/releases/tag/v0.1"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/joeldushouyu/microduck-heuristic-repair-test/blob/ad958ba62356bf3d98886f8129f7e361fb1317e3/FEEDBACK_LOOP.md",
+      "why": [
+        "The experiment freezes a working controller, changes its environment and lets a coding agent repair it from failures.",
+        "实验先冻结控制器，再改变环境，让编程智能体根据失败记录修改控制器。"
+      ]
+    }
+  },
+  {
+    "id": "walker2d-cpg",
+    "category": "control",
+    "year": 2027,
+    "author": "travisergodic",
+    "name": [
+      "Using foot contact to time Walker2d’s stride",
+      "用足底触地时机调整 Walker2d 步频"
+    ],
+    "summary": [
+      "A pair of alternating oscillators moves the legs. The controller estimates when a foot touches down, resets the clock and adjusts the next stride to the walker’s speed.",
+      "两个振荡器交替驱动双腿。控制器估计脚掌何时落地，再重置步态相位，并按前进速度调整下一步。"
+    ],
+    "detail": [
+      "On 50 held-out starts in Gymnasium Walker2d-v5, the logged mean return rises from 1,955.12 for the basic oscillator to 5,908.58 with feedback. Testing candidate actions online brings it to 6,125.40.",
+      "在 Gymnasium Walker2d-v5 的 50 个留出开局中，作者日志里的平均回报从基础振荡器的 1,955.12 提高到带反馈的 5,908.58。加入在线候选动作试算后达到 6,125.40。"
+    ],
+    "note": [
+      "Each episode lasts at most 1,000 steps. All three variants stayed upright in those runs. This benchmark uses a fixed body mass.",
+      "每次最长运行 1,000 步。上述三个版本在这些开局中均未摔倒，实验中的躯干质量固定。"
+    ],
+    "links": {
+      "Project": "https://github.com/travisergodic/mojoco-heuristic-learning/tree/adcd17a3662230efa7108d950cb9a1beccc01262",
+      "Method": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/docs/iteration_notes.md",
+      "Oscillator": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/hl_walker/policies/cpg.py",
+      "Planner": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/hl_walker/policies/mpc.py",
+      "Results": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/results/summary.csv",
+      "Trials": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/results/trials.jsonl"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/docs/iteration_notes.md",
+      "why": [
+        "The author records how falls and slow strides prompted changes to contact timing and feedback.",
+        "作者记录了摔倒和步速过慢如何促使策略调整触地时机和反馈控制。"
+      ]
+    }
+  },
+  {
+    "id": "hl-moe",
+    "category": "algorithms",
+    "year": 2027,
+    "author": "the0cp",
+    "name": [
+      "A 68-byte expert scheduler",
+      "68 字节的专家调度器"
+    ],
+    "summary": [
+      "Qwen3-Coder-Next chooses which experts a token needs. A small program decides whether to use weights already on the GPU, run the expert on the CPU or bring its weights into GPU memory.",
+      "Qwen3-Coder-Next 先为每个词元选出专家。一段小程序再决定复用显存中的权重、让 CPU 执行，还是把专家权重调入显存。"
+    ],
+    "detail": [
+      "The author evolved decision trees on recorded requests and compressed a 93-byte program to 68 bytes. On one RTX 5060 Ti with 16 GB of memory, the published two-pass test reports 53.55 decoded tokens per second against 47.85 for a fixed rule.",
+      "作者在录制的请求上演化决策树，将 93 字节的程序压缩到 68 字节。公开的两轮测试使用一张 16 GB 的 RTX 5060 Ti，解码速度为每秒 53.55 个词元，固定规则为 47.85 个。"
+    ],
+    "note": [
+      "The 68 bytes encode the scheduling rules. The model still runs neural experts. This test measures speed on one machine.",
+      "68 字节只包含调度规则。专家仍由神经网络实现，测试衡量的是单台机器的运行速度。"
+    ],
+    "links": {
+      "Project": "https://github.com/the0cp/hl-moe/tree/4c667fbfc8eab7501da7808d4cba56b38031c1a3",
+      "Method": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/docs/method.md",
+      "Program": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/policies/68.bin",
+      "Decoder": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/evolution/hl_policy.hpp",
+      "Search": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/evolution/evolve.py",
+      "Pass 1": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/results/68-1/summary.json",
+      "Pass 2": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/results/68-2/summary.json"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/the0cp/hl-moe/blob/4c667fbfc8eab7501da7808d4cba56b38031c1a3/docs/method.md",
+      "why": [
+        "The author uses genetic programming to learn an executable scheduler from measured costs.",
+        "作者用遗传编程根据实测开销搜索可执行的调度规则。"
+      ]
+    }
+  },
+  {
+    "id": "hl-mlx-diffusion",
+    "category": "generation",
+    "year": 2027,
+    "author": "whypuss",
+    "name": [
+      "Searching for a five-step image sampler",
+      "搜索五步图像采样器"
+    ],
+    "summary": [
+      "With only five opportunities to remove noise, how should the sampler spend each step? The search changes the timing and strength of guidance while keeping the Stable Diffusion 1.5 weights fixed.",
+      "如果只有五次去噪机会，每一步该如何安排？搜索程序调整时间步和引导强度，保持 Stable Diffusion 1.5 的权重不变。"
+    ],
+    "detail": [
+      "After 50 rounds, the author reports a spectral score of 72.218 on four held-out prompts. A hand-tuned sampler scored 62.749 under the same five-step limit.",
+      "经过 50 轮搜索后，作者报告在四条留出提示词上的频谱评分为 72.218。相同五步限制下，人工调节的采样器得分为 62.749。"
+    ],
+    "note": [
+      "The score comes from the project’s image evaluator. The baseline was tuned for at least eight steps, and the neural denoiser still generates each image.",
+      "分数来自项目的图像评估器。基线原本针对至少八步的采样过程调节，生成图像时仍须调用神经去噪器。"
+    ],
+    "links": {
+      "Project": "https://github.com/whypuss/hl-mlx-diffusion/tree/d371eeec12d0f3f6837987b3aada0d58eaf6f5fd",
+      "Method": "https://github.com/whypuss/hl-mlx-diffusion/blob/d371eeec12d0f3f6837987b3aada0d58eaf6f5fd/README.md#L21-L47",
+      "Search": "https://github.com/whypuss/hl-mlx-diffusion/blob/d371eeec12d0f3f6837987b3aada0d58eaf6f5fd/loop/evolve_5step_frontier.py",
+      "Sampler": "https://github.com/whypuss/hl-mlx-diffusion/blob/d371eeec12d0f3f6837987b3aada0d58eaf6f5fd/diffusion/heuristics_hl50.py",
+      "Evaluator": "https://github.com/whypuss/hl-mlx-diffusion/blob/d371eeec12d0f3f6837987b3aada0d58eaf6f5fd/critic/spectral_judge.py"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/whypuss/hl-mlx-diffusion/blob/d371eeec12d0f3f6837987b3aada0d58eaf6f5fd/README.md#L21-L47",
+      "why": [
+        "The search evaluates and revises rules for a sampler attached to a fixed generative model.",
+        "搜索过程在固定生成模型上评估和修改采样规则。"
+      ]
+    }
+  },
+  {
+    "id": "alfworld-hl",
+    "category": "games",
+    "year": 2027,
+    "author": "stap1e",
+    "name": [
+      "Breaking a search loop in ALFWorld",
+      "打破 ALFWorld 中的搜寻死循环"
+    ],
+    "summary": [
+      "Asked to find two objects, a text agent repeatedly searches the same place. The author traced the failure to a desk and its drawer sharing a location and revised the search rule.",
+      "文字环境中的智能体要找两件物品，却在同一地点反复搜寻。作者发现书桌和抽屉共用一个位置，因而修改了搜寻规则。"
+    ],
+    "detail": [
+      "The author reports that the first program solved 139 of 140 tasks in familiar layouts and all 134 in unfamiliar layouts. The revised program solved all tasks on both validation splits.",
+      "作者报告，初版在熟悉布局中解决了 140 项任务中的 139 项，在陌生布局中完成了全部 134 项。修改后，两个验证集都全部通过。"
+    ],
+    "note": [
+      "Both versions ran on the same validation tasks. The reported scores cover the standalone text policy. The automated revision loop has only a mock run.",
+      "两个版本使用的是同一批验证任务。成绩对应独立运行的文字策略，自动改写流程仅用模拟调用测试过。"
+    ],
+    "links": {
+      "Project": "https://github.com/stap1e/HLALFWorld/tree/7c945584a97fe6e1a673719069b1baff92380e82",
+      "Method": "https://github.com/stap1e/HLALFWorld/blob/7c945584a97fe6e1a673719069b1baff92380e82/README.md#L134-L158",
+      "Policy": "https://github.com/stap1e/HLALFWorld/blob/7c945584a97fe6e1a673719069b1baff92380e82/alfworld_hl/policy_seed/solver.py",
+      "Orchestrator": "https://github.com/stap1e/HLALFWorld/blob/7c945584a97fe6e1a673719069b1baff92380e82/alfworld_hl/orchestrator.py"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/stap1e/HLALFWorld/blob/7c945584a97fe6e1a673719069b1baff92380e82/README.md#L134-L158",
+      "why": [
+        "The report documents an observed failure, a targeted code change and another evaluation of the frozen program.",
+        "报告记录了一次失败、针对性的代码修改和再次冻结策略后的评测。"
+      ]
+    }
+  },
+  {
+    "id": "hou-hl-vs-nn",
+    "category": "discovery",
+    "year": 2027,
+    "author": "Dengzhe Hou",
+    "name": [
+      "Do better coding agents narrow the gap?",
+      "编程智能体变强后，准确率差距会缩小吗？"
+    ],
+    "summary": [
+      "One route allows neural networks and the other uses non-neural programs. Each gets four initial rewrites and four more attempts after reviewing diagnostics.",
+      "两条路线都可以先改写四次程序，再根据诊断结果改写四次。一条路线可以拟合神经网络，另一条使用非神经程序。"
+    ],
+    "detail": [
+      "In the published study, switching from GPT-6 to GPT-6.3 reduced the gap in accuracy between the neural and non-neural programs by 7.93 points on CIFAR-10, 7.95 on CIFAR-100 and 8.42 on speech. The gap grew by 3.60 points on Covertype and 0.22 on AG News.",
+      "从 GPT-6 换成 GPT-6.3 后，神经网络相对非神经程序的准确率差值在 CIFAR-10、CIFAR-100 和语音任务上分别减少 7.93、7.95 和 8.42 个百分点，在 Covertype 和 AG News 上则增加 3.60 和 0.22 个百分点。"
+    ],
+    "note": [
+      "The gap is neural accuracy minus non-neural accuracy. The study repeated the search three times on the same data splits using the full fitting set under Policy A.",
+      "这些数字衡量两条路线之间差值的变化。作者按方案 A 使用完整拟合集，在相同的数据划分上独立搜索了三轮。"
+    ],
+    "links": {
+      "Project": "https://github.com/dengzhe-hou/HL-vs-NN/tree/64dab956ff33674724a80e68eea9a9c86b79b56a",
+      "Method": "https://github.com/dengzhe-hou/HL-vs-NN/blob/64dab956ff33674724a80e68eea9a9c86b79b56a/protocol/PROTOCOL.md",
+      "Results": "https://github.com/dengzhe-hou/HL-vs-NN/blob/64dab956ff33674724a80e68eea9a9c86b79b56a/results/MAIN.md",
+      "Study page": "https://dengzhe-hou.github.io/HL-vs-NN/"
+    },
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://github.com/dengzhe-hou/HL-vs-NN/blob/64dab956ff33674724a80e68eea9a9c86b79b56a/protocol/PROTOCOL.md",
+      "why": [
+        "The study compares feedback-driven program revision with and without access to neural models.",
+        "该研究比较在允许和禁用神经网络两种条件下，依据反馈修改程序的结果。"
+      ]
+    }
+  },
+  {
+    "id": "hand-motion-search",
+    "category": "essays",
+    "year": 2027,
+    "author": "yuyang-rgb094",
+    "name": [
+      "Searching for natural hand motions",
+      "用评分搜索自然的手部动作"
+    ],
+    "summary": [
+      "When two hands assemble an object, a good grip needs room for the fingers and a path the arm can follow. The author scores poses against joint limits and collisions.",
+      "双手装配零件时，手指需要足够空间，手臂也要能顺利到达。作者用关节限位和碰撞情况给候选姿势打分。"
+    ],
+    "detail": [
+      "For one nine-step assembly sequence, the author reports storing 33 grips and 22 detours in a 15 kB table. The examples include driving screws and plugging in a cable.",
+      "作者用一个九步装配流程举例，把 33 种抓握和 22 条绕行路径存入一张 15 kB 的表中，其中包括拧螺丝和插电缆。"
+    ],
+    "note": [
+      "The article explains the search and includes snippets. The complete scene and motion table are unavailable.",
+      "文章介绍了搜索方法并附有代码片段，完整场景和动作表尚未公开。"
+    ],
+    "links": {
+      "Project": "https://github.com/yuyang-rgb094/heuristic-hand-motion/tree/f0b94c5c8dc020305ed26d4126005d06aabf14f9",
+      "Method": "https://github.com/yuyang-rgb094/heuristic-hand-motion/blob/f0b94c5c8dc020305ed26d4126005d06aabf14f9/README.md#L32-L35"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/yuyang-rgb094/heuristic-hand-motion/blob/f0b94c5c8dc020305ed26d4126005d06aabf14f9/README.md#L32-L35",
+      "why": [
+        "The author explicitly applies heuristic learning to the search for motion parameters.",
+        "作者将启发式学习用于动作参数搜索。"
       ]
     }
   }

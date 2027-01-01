@@ -1,0 +1,2887 @@
+{
+  "revision": "5933bddd1261942bdd7af36b4813228f6747e1be",
+  "archiveSHA256": "ad9400820527fa8ff11634ff37e0eb881ebf13cd081bf68b128dbcc360895dbd",
+  "policySHA256": "b214df86c186e7ce4b2a1f5bf2702037b917d177fcfebe7169e8bf962df361d1",
+  "earlierPolicySHA256": "7f4ff23afb4f10438d7cc4526673fba9a3b9fe4e1c1bbf189f4546a89c65bf42",
+  "versions": {
+    "native": {
+      "python": "3.12.15",
+      "numpy": "2.2.6",
+      "pillow": "13.0.0",
+      "mujoco": "3.15.0"
+    },
+    "browser": {
+      "version": [
+        "3.14.2",
+        "2.4.6",
+        "12.2.0"
+      ],
+      "accelerated": true,
+      "chrome": "159.0.8154.113"
+    }
+  },
+  "summary": {
+    "n": 140,
+    "authorPassed": 140,
+    "browserPassed": 140,
+    "different": [],
+    "meanAuthor": 96.38425583688921,
+    "meanChrome": 96.38385902779913,
+    "meanAbsoluteError": 0.006958166287098574,
+    "largestReportedDelta": 0.10737689241999249,
+    "nativeSample": 12,
+    "nativePassed": 12,
+    "maxDelta": 0.05574118564832986,
+    "maxReportedNativeDelta": 0.05520587723580661,
+    "traces": 12,
+    "tracedSteps": 333775,
+    "tracedDots": 224527,
+    "tracedEvents": 836694
+  },
+  "paired": [
+    {
+      "seed": 810701,
+      "native": [
+        {
+          "success": false,
+          "reason": "poor_match",
+          "score": 87.97076276607658,
+          "ticks": 4776,
+          "dots": 16656,
+          "precision": 0.6780104712041884,
+          "recall": 0.7983870967741935
+        },
+        {
+          "success": true,
+          "reason": "success",
+          "score": 95.7424256043515,
+          "ticks": 4776,
+          "dots": 16555,
+          "precision": 0.9736070381231672,
+          "recall": 1.0
+        }
+      ],
+      "nativeChange": {
+        "tick": 879,
+        "seconds": 8.790000000000001,
+        "changed": 6,
+        "joint": 5,
+        "first": 0.3869174920591368,
+        "final": 0.38705941425658935,
+        "maxDeltaRad": 0.00014192219745257084
+      },
+      "chrome": [
+        {
+          "success": false,
+          "reason": "poor_match",
+          "score": 87.94608844548817,
+          "ticks": 4776,
+          "dots": 16655,
+          "precision": 0.675392670157068,
+          "recall": 0.7983870967741935
+        },
+        {
+          "success": true,
+          "reason": "success",
+          "score": 95.72373064018349,
+          "ticks": 4776,
+          "dots": 16555,
+          "precision": 0.9736070381231672,
+          "recall": 1
+        }
+      ],
+      "chromeChange": {
+        "tick": 879,
+        "seconds": 8.790000000000001,
+        "changed": 6,
+        "joint": 5,
+        "first": 0.38691749176845003,
+        "final": 0.3870594142565892,
+        "maxDeltaRad": 0.00014192248813915675
+      },
+      "traced": [
+        {
+          "events": 60409,
+          "steps": 23880,
+          "dots": 16655
+        },
+        {
+          "events": 60365,
+          "steps": 23880,
+          "dots": 16555
+        }
+      ],
+      "author": [
+        {
+          "reason": "poor_match",
+          "score": 87.98
+        },
+        {
+          "reason": "success",
+          "score": 95.74
+        }
+      ]
+    },
+    {
+      "seed": 810704,
+      "native": [
+        {
+          "success": false,
+          "reason": "poor_match",
+          "score": 87.60034709254434,
+          "ticks": 4781,
+          "dots": 16635,
+          "precision": 0.7368421052631579,
+          "recall": 0.8790322580645161
+        },
+        {
+          "success": true,
+          "reason": "success",
+          "score": 95.6843156442207,
+          "ticks": 4781,
+          "dots": 16547,
+          "precision": 0.9578313253012049,
+          "recall": 1.0
+        }
+      ],
+      "nativeChange": {
+        "tick": 884,
+        "seconds": 8.84,
+        "changed": 6,
+        "joint": 2,
+        "first": 1.4008410447928616,
+        "final": 1.4007172270102788,
+        "maxDeltaRad": 0.00012381778258285792
+      },
+      "chrome": [
+        {
+          "success": false,
+          "reason": "poor_match",
+          "score": 87.69638598265607,
+          "ticks": 4781,
+          "dots": 16631,
+          "precision": 0.7403314917127072,
+          "recall": 0.8790322580645161
+        },
+        {
+          "success": true,
+          "reason": "success",
+          "score": 95.6674098355828,
+          "ticks": 4781,
+          "dots": 16550,
+          "precision": 0.9548192771084337,
+          "recall": 1
+        }
+      ],
+      "chromeChange": {
+        "tick": 884,
+        "seconds": 8.84,
+        "changed": 6,
+        "joint": 2,
+        "first": 1.4008410432835563,
+        "final": 1.4007172270102788,
+        "maxDeltaRad": 0.00012381627327751055
+      },
+      "traced": [
+        {
+          "events": 60437,
+          "steps": 23905,
+          "dots": 16631
+        },
+        {
+          "events": 60408,
+          "steps": 23905,
+          "dots": 16550
+        }
+      ],
+      "author": [
+        {
+          "reason": "poor_match",
+          "score": 87.6
+        },
+        {
+          "reason": "success",
+          "score": 95.68
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "name": "target",
+      "seed": 910000,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.57474845264336,
+        "ticks": 5575,
+        "dots": 18587
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.57583748704889,
+        "ticks": 5575,
+        "dots": 18588
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 96.57474845264336,
+        "ticks": 5575,
+        "dots": 18587
+      },
+      "traced": {
+        "events": 69744,
+        "steps": 27875,
+        "dots": 18588
+      },
+      "maxJointCommandDeltaRad": 0.0033879736299167185
+    },
+    {
+      "name": "target",
+      "seed": 910001,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.201080698423,
+        "ticks": 5575,
+        "dots": 18593
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.19933628667697,
+        "ticks": 5575,
+        "dots": 18594
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910002,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.90131066879638,
+        "ticks": 5951,
+        "dots": 18613
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.9012814503541,
+        "ticks": 5951,
+        "dots": 18613
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910003,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.67017881945807,
+        "ticks": 5575,
+        "dots": 18600
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.67248744927866,
+        "ticks": 5575,
+        "dots": 18598
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910004,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 97.0423567764712,
+        "ticks": 5575,
+        "dots": 18621
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 97.04248637554942,
+        "ticks": 5575,
+        "dots": 18621
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910005,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.73148371879624,
+        "ticks": 5616,
+        "dots": 18610
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.73132750383361,
+        "ticks": 5616,
+        "dots": 18610
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910006,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.9395362595542,
+        "ticks": 5725,
+        "dots": 18602
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.93922640646022,
+        "ticks": 5725,
+        "dots": 18601
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910007,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.6056033717612,
+        "ticks": 5575,
+        "dots": 18636
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.60551469621142,
+        "ticks": 5575,
+        "dots": 18637
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910008,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.52198866712185,
+        "ticks": 5575,
+        "dots": 18513
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.5219407287357,
+        "ticks": 5575,
+        "dots": 18513
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910009,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.50187232099124,
+        "ticks": 5575,
+        "dots": 18613
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.50081202330874,
+        "ticks": 5575,
+        "dots": 18613
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910010,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.82226797437579,
+        "ticks": 5855,
+        "dots": 18550
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.82232636634023,
+        "ticks": 5855,
+        "dots": 18550
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910011,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.87027533991717,
+        "ticks": 5955,
+        "dots": 18257
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.8703086613146,
+        "ticks": 5955,
+        "dots": 18257
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910012,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.38406206512398,
+        "ticks": 5575,
+        "dots": 18553
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.36096212133754,
+        "ticks": 5575,
+        "dots": 18552
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910013,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.81988657157977,
+        "ticks": 5819,
+        "dots": 18511
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.81855097781427,
+        "ticks": 5819,
+        "dots": 18512
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910014,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.77070098806496,
+        "ticks": 5625,
+        "dots": 18625
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.7704585414122,
+        "ticks": 5625,
+        "dots": 18625
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910015,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.81750394500976,
+        "ticks": 5575,
+        "dots": 18601
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.8172754397881,
+        "ticks": 5575,
+        "dots": 18600
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910016,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.52878626648994,
+        "ticks": 5739,
+        "dots": 18518
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.5285012097501,
+        "ticks": 5739,
+        "dots": 18519
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910017,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.8800996641939,
+        "ticks": 5575,
+        "dots": 18595
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.89667168618027,
+        "ticks": 5575,
+        "dots": 18595
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910018,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.55111168461175,
+        "ticks": 5955,
+        "dots": 18370
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.55107273718208,
+        "ticks": 5955,
+        "dots": 18371
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910019,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.8426678121341,
+        "ticks": 5611,
+        "dots": 18586
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.84283844922655,
+        "ticks": 5611,
+        "dots": 18586
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910020,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.52893993780654,
+        "ticks": 5575,
+        "dots": 18579
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.5289538178709,
+        "ticks": 5575,
+        "dots": 18579
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910021,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.49972485983848,
+        "ticks": 5575,
+        "dots": 18555
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.45708427772773,
+        "ticks": 5575,
+        "dots": 18556
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910022,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.25197880310584,
+        "ticks": 5575,
+        "dots": 18550
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.2520701048873,
+        "ticks": 5575,
+        "dots": 18551
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910023,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.36034811366955,
+        "ticks": 5580,
+        "dots": 18535
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.38146759534018,
+        "ticks": 5580,
+        "dots": 18535
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910024,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.8666492954047,
+        "ticks": 5611,
+        "dots": 18556
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.86669630126408,
+        "ticks": 5611,
+        "dots": 18556
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910025,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.97337621406865,
+        "ticks": 5575,
+        "dots": 18629
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.97343281384943,
+        "ticks": 5575,
+        "dots": 18629
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910026,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.87706973690109,
+        "ticks": 5885,
+        "dots": 18586
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.87651122613079,
+        "ticks": 5885,
+        "dots": 18587
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910027,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.53598716977011,
+        "ticks": 5612,
+        "dots": 18589
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.53319874572513,
+        "ticks": 5612,
+        "dots": 18590
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910028,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 97.01350066299793,
+        "ticks": 5900,
+        "dots": 18614
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 97.01351347464521,
+        "ticks": 5900,
+        "dots": 18614
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910029,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.58159738724714,
+        "ticks": 5575,
+        "dots": 18542
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.58161785120443,
+        "ticks": 5575,
+        "dots": 18542
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910030,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.82692175490898,
+        "ticks": 5575,
+        "dots": 18606
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.82718938242888,
+        "ticks": 5575,
+        "dots": 18606
+      }
+    },
+    {
+      "name": "target",
+      "seed": 910031,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.67609974197256,
+        "ticks": 5627,
+        "dots": 18647
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.67604737454236,
+        "ticks": 5627,
+        "dots": 18647
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910100,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.53279438930858,
+        "ticks": 5955,
+        "dots": 20494
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.5325983243556,
+        "ticks": 5955,
+        "dots": 20494
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 96.53279438930858,
+        "ticks": 5955,
+        "dots": 20494
+      },
+      "traced": {
+        "events": 75123,
+        "steps": 29775,
+        "dots": 20494
+      },
+      "maxJointCommandDeltaRad": 0.0021241254619828176
+    },
+    {
+      "name": "kai",
+      "seed": 910101,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.0612324827101,
+        "ticks": 5953,
+        "dots": 20384
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.06186569860482,
+        "ticks": 5953,
+        "dots": 20384
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910102,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.91742281570106,
+        "ticks": 5955,
+        "dots": 20562
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.91747840194458,
+        "ticks": 5955,
+        "dots": 20562
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910103,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.25439668302026,
+        "ticks": 5954,
+        "dots": 20277
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.27308998433735,
+        "ticks": 5954,
+        "dots": 20278
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910104,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.63450403807354,
+        "ticks": 5951,
+        "dots": 20412
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.63435266463713,
+        "ticks": 5951,
+        "dots": 20413
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910105,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.87347143913361,
+        "ticks": 5955,
+        "dots": 20508
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.87360365757229,
+        "ticks": 5955,
+        "dots": 20508
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910106,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.71386911946314,
+        "ticks": 5953,
+        "dots": 20485
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.71385201151807,
+        "ticks": 5953,
+        "dots": 20485
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910107,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.82171930376364,
+        "ticks": 5970,
+        "dots": 19383
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.82097891167888,
+        "ticks": 5970,
+        "dots": 19384
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910108,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.92515368669737,
+        "ticks": 5955,
+        "dots": 20539
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.92540626976044,
+        "ticks": 5955,
+        "dots": 20539
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910109,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.67627098740954,
+        "ticks": 5955,
+        "dots": 20589
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.67679276861702,
+        "ticks": 5955,
+        "dots": 20589
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910110,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.98762694531239,
+        "ticks": 5953,
+        "dots": 20460
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.98785118208122,
+        "ticks": 5953,
+        "dots": 20460
+      }
+    },
+    {
+      "name": "kai",
+      "seed": 910111,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.80751680788256,
+        "ticks": 5953,
+        "dots": 20101
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.80687863990858,
+        "ticks": 5953,
+        "dots": 20103
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910200,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.91018979633151,
+        "ticks": 5950,
+        "dots": 18294
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.91357534237586,
+        "ticks": 5950,
+        "dots": 18302
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 95.91018979633151,
+        "ticks": 5950,
+        "dots": 18294
+      },
+      "traced": {
+        "events": 72862,
+        "steps": 29750,
+        "dots": 18302
+      },
+      "maxJointCommandDeltaRad": 0.002473624540517208
+    },
+    {
+      "name": "han",
+      "seed": 910201,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.87386447456102,
+        "ticks": 5950,
+        "dots": 19353
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.87687908666469,
+        "ticks": 5950,
+        "dots": 19355
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910202,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.17741010444935,
+        "ticks": 5950,
+        "dots": 18671
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.16039968610534,
+        "ticks": 5950,
+        "dots": 18676
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910203,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.54879155828625,
+        "ticks": 5950,
+        "dots": 19066
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.54546113658651,
+        "ticks": 5950,
+        "dots": 19062
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910204,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.10303235349721,
+        "ticks": 5950,
+        "dots": 18679
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.12185431118063,
+        "ticks": 5950,
+        "dots": 18682
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910205,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 94.62613969079466,
+        "ticks": 5961,
+        "dots": 16369
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 94.62552625174663,
+        "ticks": 5961,
+        "dots": 16370
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910206,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.93739841742953,
+        "ticks": 5954,
+        "dots": 19288
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.93723126918354,
+        "ticks": 5954,
+        "dots": 19290
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910207,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 94.95416553395263,
+        "ticks": 5958,
+        "dots": 16898
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 94.94958392675616,
+        "ticks": 5958,
+        "dots": 16893
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910208,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.95016511803398,
+        "ticks": 5957,
+        "dots": 16525
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.98621783625578,
+        "ticks": 5957,
+        "dots": 16528
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910209,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.68431602591052,
+        "ticks": 5959,
+        "dots": 18348
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.68420815783571,
+        "ticks": 5959,
+        "dots": 18348
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910210,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.52719438151546,
+        "ticks": 5957,
+        "dots": 19148
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.54578950656716,
+        "ticks": 5957,
+        "dots": 19152
+      }
+    },
+    {
+      "name": "han",
+      "seed": 910211,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.66704607638633,
+        "ticks": 5950,
+        "dots": 19361
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.66707876410823,
+        "ticks": 5950,
+        "dots": 19361
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910300,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.96363610203247,
+        "ticks": 5678,
+        "dots": 18998
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.96386005781886,
+        "ticks": 5678,
+        "dots": 18998
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 95.9637140200224,
+        "ticks": 5678,
+        "dots": 18998
+      },
+      "traced": {
+        "events": 71067,
+        "steps": 28390,
+        "dots": 18998
+      },
+      "maxJointCommandDeltaRad": 0.0029100004724869066
+    },
+    {
+      "name": "latin",
+      "seed": 910301,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.38738496988663,
+        "ticks": 5470,
+        "dots": 18947
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.38785937815229,
+        "ticks": 5470,
+        "dots": 18948
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910302,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.67518795525379,
+        "ticks": 5563,
+        "dots": 18942
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.6748630161845,
+        "ticks": 5563,
+        "dots": 18942
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910303,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.15020174510244,
+        "ticks": 5530,
+        "dots": 18984
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.15090392269049,
+        "ticks": 5530,
+        "dots": 18983
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910304,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 94.773801893015,
+        "ticks": 5470,
+        "dots": 18946
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 94.7310754538673,
+        "ticks": 5470,
+        "dots": 18946
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910305,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 97.06331739947812,
+        "ticks": 5766,
+        "dots": 18939
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 97.06378115072565,
+        "ticks": 5766,
+        "dots": 18939
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910306,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.18017044452168,
+        "ticks": 5505,
+        "dots": 18868
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.18050833832478,
+        "ticks": 5505,
+        "dots": 18870
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910307,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.01603473070055,
+        "ticks": 5471,
+        "dots": 18960
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.99761717987272,
+        "ticks": 5471,
+        "dots": 18960
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910308,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.96250731804469,
+        "ticks": 5495,
+        "dots": 19007
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.9626397053698,
+        "ticks": 5495,
+        "dots": 19007
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910309,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.71115545999164,
+        "ticks": 5470,
+        "dots": 18975
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.71120129767351,
+        "ticks": 5470,
+        "dots": 18975
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910310,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 97.03566509621007,
+        "ticks": 5471,
+        "dots": 18954
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 97.03557316451243,
+        "ticks": 5471,
+        "dots": 18955
+      }
+    },
+    {
+      "name": "latin",
+      "seed": 910311,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.76460015325893,
+        "ticks": 5471,
+        "dots": 18945
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.76453475426541,
+        "ticks": 5471,
+        "dots": 18945
+      }
+    },
+    {
+      "name": "mountain",
+      "seed": 910400,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.87617267805801,
+        "ticks": 5957,
+        "dots": 20599
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.89525384613411,
+        "ticks": 5957,
+        "dots": 20599
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 95.87617267805801,
+        "ticks": 5957,
+        "dots": 20599
+      },
+      "traced": {
+        "events": 75190,
+        "steps": 29785,
+        "dots": 20599
+      },
+      "maxJointCommandDeltaRad": 0.0016210881839040236
+    },
+    {
+      "name": "mountain",
+      "seed": 910401,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.83679806112617,
+        "ticks": 5967,
+        "dots": 18911
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.83647975322889,
+        "ticks": 5967,
+        "dots": 18910
+      }
+    },
+    {
+      "name": "mountain",
+      "seed": 910402,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.43410720860214,
+        "ticks": 5958,
+        "dots": 20580
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.4348580755263,
+        "ticks": 5958,
+        "dots": 20580
+      }
+    },
+    {
+      "name": "mountain",
+      "seed": 910403,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.71645616048605,
+        "ticks": 5968,
+        "dots": 19314
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.69812285032317,
+        "ticks": 5968,
+        "dots": 19314
+      }
+    },
+    {
+      "name": "mountain",
+      "seed": 910404,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.73240619057431,
+        "ticks": 5955,
+        "dots": 20507
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.76806145526403,
+        "ticks": 5955,
+        "dots": 20507
+      }
+    },
+    {
+      "name": "mountain",
+      "seed": 910405,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.58895052393123,
+        "ticks": 5959,
+        "dots": 20246
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.59034802331541,
+        "ticks": 5959,
+        "dots": 20245
+      }
+    },
+    {
+      "name": "shine",
+      "seed": 910500,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.81084646009005,
+        "ticks": 5954,
+        "dots": 19994
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.8242188881154,
+        "ticks": 5954,
+        "dots": 19991
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 95.81084646009005,
+        "ticks": 5954,
+        "dots": 19994
+      },
+      "traced": {
+        "events": 74569,
+        "steps": 29770,
+        "dots": 19991
+      },
+      "maxJointCommandDeltaRad": 0.002282689075093318
+    },
+    {
+      "name": "shine",
+      "seed": 910501,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.27718005728683,
+        "ticks": 5956,
+        "dots": 20183
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.27713901420734,
+        "ticks": 5956,
+        "dots": 20183
+      }
+    },
+    {
+      "name": "shine",
+      "seed": 910502,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.31942534227045,
+        "ticks": 5957,
+        "dots": 20069
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.31935385298448,
+        "ticks": 5957,
+        "dots": 20069
+      }
+    },
+    {
+      "name": "shine",
+      "seed": 910503,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.54015606360285,
+        "ticks": 5953,
+        "dots": 19252
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.54218379327935,
+        "ticks": 5953,
+        "dots": 19256
+      }
+    },
+    {
+      "name": "shine",
+      "seed": 910504,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.90366135077186,
+        "ticks": 5954,
+        "dots": 20178
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.90318264766385,
+        "ticks": 5954,
+        "dots": 20179
+      }
+    },
+    {
+      "name": "shine",
+      "seed": 910505,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.86108551350173,
+        "ticks": 5953,
+        "dots": 20139
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.86171979828727,
+        "ticks": 5953,
+        "dots": 20137
+      }
+    },
+    {
+      "name": "word",
+      "seed": 910600,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.90418861611975,
+        "ticks": 4600,
+        "dots": 16560
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.90540613124038,
+        "ticks": 4600,
+        "dots": 16561
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 95.90418861611975,
+        "ticks": 4600,
+        "dots": 16560
+      },
+      "traced": {
+        "events": 58755,
+        "steps": 23000,
+        "dots": 16561
+      },
+      "maxJointCommandDeltaRad": 0.0016192016109785046
+    },
+    {
+      "name": "word",
+      "seed": 910601,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.48267737565881,
+        "ticks": 4595,
+        "dots": 16551
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.46810686643697,
+        "ticks": 4595,
+        "dots": 16550
+      }
+    },
+    {
+      "name": "word",
+      "seed": 910602,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 94.5291094932842,
+        "ticks": 4635,
+        "dots": 16564
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 94.54205825449299,
+        "ticks": 4635,
+        "dots": 16564
+      }
+    },
+    {
+      "name": "word",
+      "seed": 910603,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.56450080738067,
+        "ticks": 4595,
+        "dots": 16573
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.56669958973606,
+        "ticks": 4595,
+        "dots": 16571
+      }
+    },
+    {
+      "name": "word",
+      "seed": 910604,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.78575854217371,
+        "ticks": 4824,
+        "dots": 16564
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.78568411802672,
+        "ticks": 4824,
+        "dots": 16564
+      }
+    },
+    {
+      "name": "word",
+      "seed": 910605,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.76620187176187,
+        "ticks": 4595,
+        "dots": 16581
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.7662570160513,
+        "ticks": 4595,
+        "dots": 16581
+      }
+    },
+    {
+      "name": "phrase",
+      "seed": 910700,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.46428591111452,
+        "ticks": 4967,
+        "dots": 16596
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.46482121952704,
+        "ticks": 4967,
+        "dots": 16596
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 96.40908003387871,
+        "ticks": 4967,
+        "dots": 16596
+      },
+      "traced": {
+        "events": 62171,
+        "steps": 24835,
+        "dots": 16596
+      },
+      "maxJointCommandDeltaRad": 0.003018976977945481
+    },
+    {
+      "name": "phrase",
+      "seed": 910701,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.52213028880216,
+        "ticks": 5194,
+        "dots": 16407
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.50632638575627,
+        "ticks": 5194,
+        "dots": 16408
+      }
+    },
+    {
+      "name": "phrase",
+      "seed": 910702,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.47072871442826,
+        "ticks": 4785,
+        "dots": 16522
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.47075591845243,
+        "ticks": 4785,
+        "dots": 16522
+      }
+    },
+    {
+      "name": "phrase",
+      "seed": 910703,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.85545574118863,
+        "ticks": 4798,
+        "dots": 16538
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.854618249152,
+        "ticks": 4798,
+        "dots": 16538
+      }
+    },
+    {
+      "name": "phrase",
+      "seed": 910704,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.97435894855276,
+        "ticks": 4776,
+        "dots": 16546
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.97426717884595,
+        "ticks": 4776,
+        "dots": 16546
+      }
+    },
+    {
+      "name": "phrase",
+      "seed": 910705,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.39549046196292,
+        "ticks": 4776,
+        "dots": 16460
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.39468836165166,
+        "ticks": 4776,
+        "dots": 16460
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910800,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.96472364039339,
+        "ticks": 5958,
+        "dots": 19221
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.96481068652929,
+        "ticks": 5958,
+        "dots": 19220
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 96.96426317550817,
+        "ticks": 5958,
+        "dots": 19220
+      },
+      "traced": {
+        "events": 73852,
+        "steps": 29790,
+        "dots": 19220
+      },
+      "maxJointCommandDeltaRad": 0.0029877843747766197
+    },
+    {
+      "name": "forest",
+      "seed": 910801,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.40355059060181,
+        "ticks": 5953,
+        "dots": 19128
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.40384264100643,
+        "ticks": 5953,
+        "dots": 19127
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910802,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.43213615286582,
+        "ticks": 5958,
+        "dots": 19366
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.43195607999407,
+        "ticks": 5958,
+        "dots": 19367
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910803,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.62577568260221,
+        "ticks": 5958,
+        "dots": 19188
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.62497373534615,
+        "ticks": 5958,
+        "dots": 19187
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910804,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.50570894990722,
+        "ticks": 5955,
+        "dots": 19078
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.50553327934131,
+        "ticks": 5955,
+        "dots": 19078
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910805,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.26383018496288,
+        "ticks": 5950,
+        "dots": 18027
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.28970311423036,
+        "ticks": 5950,
+        "dots": 18028
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910806,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.84926336964628,
+        "ticks": 5958,
+        "dots": 19248
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.85081136937022,
+        "ticks": 5958,
+        "dots": 19248
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910807,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.85437724201151,
+        "ticks": 5955,
+        "dots": 18833
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.85377434648193,
+        "ticks": 5955,
+        "dots": 18834
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910808,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.65864370627428,
+        "ticks": 5960,
+        "dots": 19160
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.65839736699164,
+        "ticks": 5960,
+        "dots": 19160
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910809,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 94.53260447617915,
+        "ticks": 5961,
+        "dots": 14911
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 94.53526950380729,
+        "ticks": 5961,
+        "dots": 14900
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910810,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.4170859716064,
+        "ticks": 5955,
+        "dots": 18930
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.41489131426533,
+        "ticks": 5955,
+        "dots": 18930
+      }
+    },
+    {
+      "name": "forest",
+      "seed": 910811,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.65709567138123,
+        "ticks": 5958,
+        "dots": 19110
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.63006738890631,
+        "ticks": 5958,
+        "dots": 19109
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910900,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.82433116960095,
+        "ticks": 5974,
+        "dots": 19381
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.81058706663227,
+        "ticks": 5974,
+        "dots": 19381
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 95.7978630468469,
+        "ticks": 5974,
+        "dots": 19377
+      },
+      "traced": {
+        "events": 74100,
+        "steps": 29870,
+        "dots": 19381
+      },
+      "maxJointCommandDeltaRad": 0.003455353237098363
+    },
+    {
+      "name": "river",
+      "seed": 910901,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.41177628086756,
+        "ticks": 5975,
+        "dots": 19522
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.38918275523312,
+        "ticks": 5975,
+        "dots": 19520
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910902,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.68064369077948,
+        "ticks": 5974,
+        "dots": 19729
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.68351835227324,
+        "ticks": 5974,
+        "dots": 19730
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910903,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.73711582540292,
+        "ticks": 5951,
+        "dots": 18565
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.81940706382127,
+        "ticks": 5951,
+        "dots": 18573
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910904,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.4517247806046,
+        "ticks": 5973,
+        "dots": 19823
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.40464846879293,
+        "ticks": 5973,
+        "dots": 19823
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910905,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.56666917157861,
+        "ticks": 5957,
+        "dots": 17591
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.56584372758105,
+        "ticks": 5957,
+        "dots": 17591
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910906,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.38620220146412,
+        "ticks": 5954,
+        "dots": 18155
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.38296754093946,
+        "ticks": 5954,
+        "dots": 18154
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910907,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.66954615276296,
+        "ticks": 5949,
+        "dots": 19392
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.68095865634002,
+        "ticks": 5949,
+        "dots": 19393
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910908,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.53945820888201,
+        "ticks": 5974,
+        "dots": 19678
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.55158081089135,
+        "ticks": 5974,
+        "dots": 19679
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910909,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.44433670545997,
+        "ticks": 5952,
+        "dots": 19387
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.4407896262407,
+        "ticks": 5952,
+        "dots": 19385
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910910,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.23521454202053,
+        "ticks": 5974,
+        "dots": 19859
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.23685584375733,
+        "ticks": 5974,
+        "dots": 19856
+      }
+    },
+    {
+      "name": "river",
+      "seed": 910911,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.1926781919819,
+        "ticks": 5974,
+        "dots": 19819
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.21373786122484,
+        "ticks": 5974,
+        "dots": 19821
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911000,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.90597600980905,
+        "ticks": 4834,
+        "dots": 17757
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.90603602281278,
+        "ticks": 4834,
+        "dots": 17757
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 96.90563084063758,
+        "ticks": 4834,
+        "dots": 17757
+      },
+      "traced": {
+        "events": 62124,
+        "steps": 24170,
+        "dots": 17757
+      },
+      "maxJointCommandDeltaRad": 0.0014101783015740832
+    },
+    {
+      "name": "solo",
+      "seed": 911001,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.79364484265344,
+        "ticks": 4856,
+        "dots": 17741
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.76469680825161,
+        "ticks": 4856,
+        "dots": 17741
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911002,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.80805976654312,
+        "ticks": 4834,
+        "dots": 17756
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.80778234129339,
+        "ticks": 4834,
+        "dots": 17756
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911003,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.94757037033978,
+        "ticks": 4834,
+        "dots": 17727
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.94764316664197,
+        "ticks": 4834,
+        "dots": 17728
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911004,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 95.19772471921505,
+        "ticks": 4834,
+        "dots": 17732
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 95.09034782679505,
+        "ticks": 4834,
+        "dots": 17732
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911005,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.87687285839036,
+        "ticks": 5130,
+        "dots": 17721
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.87694812658387,
+        "ticks": 5130,
+        "dots": 17721
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911006,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.40510344734588,
+        "ticks": 4889,
+        "dots": 17724
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.42354050734548,
+        "ticks": 4889,
+        "dots": 17725
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911007,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.60092495594236,
+        "ticks": 5276,
+        "dots": 17720
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.60109217149837,
+        "ticks": 5276,
+        "dots": 17720
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911008,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.48793464234866,
+        "ticks": 5184,
+        "dots": 17752
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.48757911766134,
+        "ticks": 5184,
+        "dots": 17752
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911009,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.73741363784393,
+        "ticks": 4898,
+        "dots": 17743
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.73691016023209,
+        "ticks": 4898,
+        "dots": 17743
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911010,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 94.9873460714156,
+        "ticks": 4834,
+        "dots": 17764
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 94.98653229660562,
+        "ticks": 4834,
+        "dots": 17765
+      }
+    },
+    {
+      "name": "solo",
+      "seed": 911011,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.30287899233208,
+        "ticks": 4877,
+        "dots": 17717
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.30313274789967,
+        "ticks": 4877,
+        "dots": 17717
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911100,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.63153404188387,
+        "ticks": 5353,
+        "dots": 18040
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.6303683874634,
+        "ticks": 5353,
+        "dots": 18040
+      },
+      "native": {
+        "success": true,
+        "reason": "success",
+        "score": 96.63153404188387,
+        "ticks": 5353,
+        "dots": 18040
+      },
+      "traced": {
+        "events": 67137,
+        "steps": 26765,
+        "dots": 18040
+      },
+      "maxJointCommandDeltaRad": 0.003263126374729003
+    },
+    {
+      "name": "line",
+      "seed": 911101,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.72410490399925,
+        "ticks": 5736,
+        "dots": 17968
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.72329657285105,
+        "ticks": 5736,
+        "dots": 17968
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911102,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.3684485891859,
+        "ticks": 5353,
+        "dots": 18111
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.36871771224658,
+        "ticks": 5353,
+        "dots": 18109
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911103,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.46831300322155,
+        "ticks": 5353,
+        "dots": 17880
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.44847887963233,
+        "ticks": 5353,
+        "dots": 17877
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911104,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 97.07421411571526,
+        "ticks": 5389,
+        "dots": 18051
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 97.07430346493724,
+        "ticks": 5389,
+        "dots": 18051
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911105,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.00561540188903,
+        "ticks": 5613,
+        "dots": 18033
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.03788510680484,
+        "ticks": 5613,
+        "dots": 18035
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911106,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.16679038423783,
+        "ticks": 5353,
+        "dots": 18003
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.17752726531953,
+        "ticks": 5353,
+        "dots": 18002
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911107,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.69268277478426,
+        "ticks": 5353,
+        "dots": 18095
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.69055843801729,
+        "ticks": 5353,
+        "dots": 18093
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911108,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.91424553113671,
+        "ticks": 5353,
+        "dots": 18044
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.91424337589518,
+        "ticks": 5353,
+        "dots": 18044
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911109,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.79327617894752,
+        "ticks": 5589,
+        "dots": 17926
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.78899850117843,
+        "ticks": 5589,
+        "dots": 17921
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911110,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.44604453534744,
+        "ticks": 5814,
+        "dots": 18031
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.44635259614142,
+        "ticks": 5814,
+        "dots": 18030
+      }
+    },
+    {
+      "name": "line",
+      "seed": 911111,
+      "author": {
+        "success": true,
+        "reason": "success",
+        "score": 96.72340120706401,
+        "ticks": 5369,
+        "dots": 17996
+      },
+      "chrome": {
+        "success": true,
+        "reason": "success",
+        "score": 96.71260163681298,
+        "ticks": 5369,
+        "dots": 17996
+      }
+    }
+  ]
+}

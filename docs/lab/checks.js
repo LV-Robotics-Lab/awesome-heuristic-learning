@@ -991,6 +991,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The author fit 2,880 weights with labeled examples. We checked inference. The largest score difference was below 1.8 × 10⁻¹³. Your drawings are separate.',
       '作者用带标签的数据拟合 2,880 个权重。这里核对推理，得分最大绝对差小于 1.8 × 10⁻¹³。现场手写样本单独运行，不计入测试集。'),
     'hog979/README.md','hog979/results.csv',t('Per-image predictions','逐张预测'));
+  if(id==='hl-lab-handwriting')return row(t('Panda + Allegro · Writing','Panda + Allegro · 拾笔书写'),
+    t('The author passed 140/140 local simulation trials. Chrome passed 140/140 on the same seeds. Independent native runs passed 12/12, one per target. The largest native and browser score difference on those 12 was 0.056 points.',
+      '作者本地仿真通过 140/140，Chrome 在相同种子上通过 140/140。另按每张目标图的第一个种子独立运行原生环境，通过 12/12。这 12 局中原生与浏览器最大分差为 0.056 分。'),
+    t('The frozen 7,559-byte file expands to 13,507 bytes of Python. The browser runs that program and the original evaluator using MuJoCo 3.15. The policy sees delayed estimates of pen pose. The pressure display comes from the evaluator. These seeds are public and do not count as fresh tests.',
+      '7,559 字节的冻结提交展开为 13,507 字节的 Python 程序。浏览器用 MuJoCo 3.15 执行该程序与原评测逻辑。策略能看到有延迟的笔位姿估计，压力显示来自评测器。这里复测的是公开种子，不能算作独立新测试。'),
+    'inkpanda/README.md','../docs/lab/inkpanda/pairs.json',t('Per-trial results','每局结果'));
   if(id==='inkmatch')return row('InkMatch · Omniglot',
     t('Pocket got 1,660 of 1,880 fresh queries right in Chrome. The default NumPy path matched every published Pocket choice on that set. Three review flags changed. The 8 bytes cover only 16 fitted coefficients.',
       '在 1,880 道新图题中，Chrome 的 Pocket 答对 1,660 题。默认 NumPy 的首选逐题与原表相同，复核标记有 3 处变化。8 字节只计 16 个拟合系数。'),
