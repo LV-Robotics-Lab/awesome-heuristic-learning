@@ -11443,12 +11443,12 @@
     "author": "Luoject",
     "year": 2026,
     "summary": [
-      "A rule-based controller chooses among four thruster actions. The released evaluation reports 30 landings in 30 trials, yet its mean return of 194.15 missed the project’s training target.",
-      "规则控制器在四种推进动作中选择。公开评估文件称 30 次尝试全部着陆，但平均回报 194.15 未达到项目的训练目标。"
+      "A NumPy lander chooses one of four engine commands every 50 ms. On the same 30 starts, the saved controller landed 29 times and the hand-set version landed none.",
+      "NumPy 着陆器每 50 毫秒从四个动作中选一个。在相同的 30 个开局中，公开的参数成功着陆 29 次，初始手调参数为 0 次。"
     ],
     "detail": [
-      "Landing requires contact on both legs and absolute speed below 0.5 on each axis. Training also requires a mean return of 195 in the NumPy simulator or 200 in Gym. The evaluation file omits the simulator name. All six console runs used NumPy and reported different means.",
-      "着陆判据要求双腿触地，且水平和垂直速度的绝对值都小于 0.5。训练还要求平均回报在 NumPy 仿真中达到 195，在 Gym 中达到 200。评估文件未写明使用哪个环境。控制台记录的六次训练都使用 NumPy，均值均与该文件不同。"
+      "Both feet must register contact with each speed below 0.5 in magnitude. The released evaluation reports 30/30 and mean return 194.15 without seeds or a backend. In the NumPy simulator on the script’s default evaluation seeds, Chrome and Python agree on 29/30 and 187.79. Seed 11135 timed out. Both means fall short of the NumPy target of 195.",
+      "着陆要求双脚触地，两个速度分量的绝对值均低于 0.5。公开评估文件报告 30/30、平均回报 194.15，未注明种子与运行环境。采用脚本默认评估种子时，浏览器与原生 Python 在 NumPy 仿真中都得到 29/30、平均 187.79。种子 11135 超时。两份均值都低于 NumPy 训练目标 195。"
     ],
     "links": {
       "Author discussion": "https://github.com/Trinkle23897/learning-beyond-gradients/issues/15",
@@ -11460,7 +11460,9 @@
       "Landing": "https://github.com/Luoject/software_as_llm/blob/91053c6c12282e1c8610f4120afd04ab37bc4a03/lunar_lander_v2_PPO/lunar_lander_HS/hl_eval.py#L24-L55",
       "Final returns": "https://github.com/Luoject/software_as_llm/blob/91053c6c12282e1c8610f4120afd04ab37bc4a03/lunar_lander_v2_PPO/lunar_lander_HS/HS_checkpoints/final_evaluation.json",
       "Environment": "https://github.com/Luoject/software_as_llm/blob/91053c6c12282e1c8610f4120afd04ab37bc4a03/lunar_lander_v2_PPO/lunar_lander_HS/hl_env.py#L150-L157",
-      "Console": "https://github.com/Luoject/software_as_llm/blob/91053c6c12282e1c8610f4120afd04ab37bc4a03/lunar_lander_v2_PPO/lunar_lander_HS/HL_logs/hl_train_console.log#L216-L247"
+      "Console": "https://github.com/Luoject/software_as_llm/blob/91053c6c12282e1c8610f4120afd04ab37bc4a03/lunar_lander_v2_PPO/lunar_lander_HS/HL_logs/hl_train_console.log#L216-L247",
+      "Parameters": "https://github.com/Luoject/software_as_llm/blob/91053c6c12282e1c8610f4120afd04ab37bc4a03/lunar_lander_v2_PPO/lunar_lander_HS/HS_checkpoints/heuristic_lunar_lander_best.json",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/luoject-lander"
     },
     "scope": {
       "kind": "named",
@@ -12658,16 +12660,16 @@
     "author": "chivee",
     "year": 2027,
     "summary": [
-      "What happens when a walker suddenly gets heavier or lighter? With online mass estimation, it reached 1,000 steps in 85 of 96 simulated trials. Turning off mass compensation cut this to 43.",
-      "行走途中突然变重或变轻，机器人能走下去吗？在 96 次仿真试验中，在线估计质量的控制器有 85 次走满 1,000 步。关闭质量补偿后只剩 43 次。"
+      "What happens when a walker suddenly gets heavier or lighter? With online mass estimation it reached 1,000 steps in 85 of the author’s 96 trials, 88 in our native run and 87 in Chrome.",
+      "行走途中突然变重或变轻，机器人能走下去吗？在线估计质量的控制器在原作者的 96 局中有 85 局走满 1,000 步。我们在原生 MuJoCo 里测得 88 局，在 Chrome 里测得 87 局。"
     ],
     "detail": [
       "During a stride, the simulator increases or decreases the mass and inertia of every body by 8% to 18% without warning. The program compares torso and swinging foot motion with predictions for 49 possible scales. It uses the estimate to adjust EnvPool’s Walker2d commands.",
       "仿真器在未知时刻把所有刚体的质量与惯量同时调高或调低 8% 至 18%。程序用躯干和摆动脚的运动对照 49 种质量假设，据此调整 EnvPool 的 Walker2d 指令。"
     ],
     "note": [
-      "The original EnvPool policy reached 1,000 steps in seven of 48 heavier trials and 44 of 48 lighter trials. The adaptive version lasted 1,000 steps in 43 and 42 respectively. These 96 random trials are separate from the stress tests that selected difficult cases.",
-      "变重的 48 局中，原版走满 7 局，改进版走满 43 局。变轻时原版走满 44 局，改进版走满 42 局。这 96 局采用随机扰动，另有专门挑选困难情形的压力测试。"
+      "On 48 heavier starts, all three evaluations agree. The adaptive gait finished 43 and the original gait finished seven. On the lighter starts, the adaptive gait finished 42 for the author, 45 on macOS and 44 in Chrome. These random trials were separate from the stress tests.",
+      "增加质量的 48 局中，三次评估的结果一致。自适应完成 43 局，原版完成 7 局。减轻质量的 48 局中，自适应在作者、macOS 和 Chrome 的评估中分别完成 42、45、44 局。这批开局采用随机扰动，与另外的压力测试分开。"
     ],
     "links": {
       "Project": "https://github.com/chivee/ppl-heustic/tree/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia",
@@ -12681,7 +12683,8 @@
       "Ablation": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/world.py#L11-L77",
       "Base layer": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/direct/policy.py",
       "Versions": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/reproduce.md#L33",
-      "Frozen policy": "https://github.com/chivee/ppl-heustic/commit/74dd99b516dc1cbbe134bd480b8494e970176bf6"
+      "Frozen policy": "https://github.com/chivee/ppl-heustic/commit/74dd99b516dc1cbbe134bd480b8494e970176bf6",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/walker2d"
     },
     "scope": {
       "kind": "search",

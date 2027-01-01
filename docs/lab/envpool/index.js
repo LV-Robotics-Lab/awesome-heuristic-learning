@@ -20,6 +20,7 @@ const lines = [
 export async function load({mj,zh,signal,options}){
   if(options?.scene==='backflip')return (await import('../hopper/index.js')).load({zh,signal,options});
   const t=(en,cn)=>zh?cn:en;
+  if(options?.scene==='walker'&&options.rule)return (await import('./mass/index.js')).load({signal,t,method:options.rule});
   const key=Object.hasOwn(models,options?.scene)?options.scene:'double';
   async function file(name){
     const r=await fetch(new URL(name,import.meta.url),{signal});

@@ -1104,6 +1104,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The pump input is recorded. After initialization the model predicts the lower sensor without reading it again. The upper tank has no measured level.',
       '泵的输入来自记录。初始化后模型不再读取下水箱传感器，独立往后预测。上水箱没有实测水位。'),
     'compact/README.md#cascaded-tanks','compact/check_tanks.py',t('Notebook check','原程序核验'));
+  if(id==='luoject-lander')return row('Luoject · NumPy · 20 Hz',
+    t('Chrome and native Python chose the same 8,937 actions across 60 flights. The saved parameters landed 29 of 30 flights with mean return 187.79. The initial parameters landed none.',
+      '浏览器与原生 Python 在 60 场飞行中选出的 8,937 个动作全部一致。公开的参数成功着陆 29/30，平均回报 187.79。初始参数为 0/30。'),
+    t('Seed 11135 timed out after 300 steps. The release reports 30/30 and 194.15 without naming the seeds or backend. These runs use the script’s default evaluation seeds and NumPy, where the training target requires a mean of at least 195.',
+      '种子 11135 在 300 步超时。作者的评估文件报告 30/30、平均 194.15，未列出种子或后端。这里采用脚本默认评估种子与 NumPy 环境，训练目标要求平均回报至少 195。'),
+    'luoject-lander/README.md','luoject-lander/results.csv',t('Flights by seed','逐局记录'));
   if(id==='rgb-gauges')return row('Acrobot · RGB 6 × 257',
     t('All 2,800 tests succeeded in Chrome and Python. Given the same 198,641 RGB inputs, every torque matched.',
       'Chrome 与原生 Python 的 2,800 局均达标。输入相同的 198,641 张 RGB 仪表图，每一拍的力矩都一致。'),
@@ -1165,6 +1171,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('These runs use seeds 100–104. The EnvPool option uses a different simulator version and 256 starts.',
       '本组使用种子 100 到 104。EnvPool 选项的仿真器版本和起点集不同，共测了 256 个起点。'),
     'mj36/README.md',pool.staged?'mj36/plan-verification.json':'mj36/episodes.json');
+  if(pool?.mass)return row('Walker2d-v5 · MuJoCo 3.6.0',
+    t('In Chrome the adaptive controller reached step 1,000 on 87/96 starts. The base gait finished 48, the threshold controller 46 and the fixed-gain ablation 48. On the 48 heavier starts, adaptive finished 43 and the base gait 7.',
+      'Chrome 中自适应控制器有 87/96 局达到 1,000 步，基础步态为 48 局，阈值法 46 局，固定增益 48 局。在 48 个增重起点上，自适应完成 43 次，基础步态 7 次。'),
+    t('The author reported 85 adaptive completions. We counted 88 on native macOS. These contact simulations diverge numerically. Compare all four on your device using the same seed.',
+      '原作者报告自适应方法完成 85 次，macOS 原生复测为 88 次。接触仿真存在数值差异。点击对比可在本机用同一种子重跑四组。'),
+    'walker2d/README.md','walker2d/verification.json');
   if(pool)return row('EnvPool 1.4.0 · MuJoCo 3.11.0',
     t('All 11 tasks matched the published score, length and outcome on each of 256 starts. That covers 2,816 episodes.',
       '11 个任务各测 256 个起点，2,816 次运行的总分、步数和终局结果都和发布记录一致。'),

@@ -217,7 +217,10 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
       if(isBox(key)){
         fetchPolicy(key);
         const choices=boxOptions(key,t);
-        if(key==='lunar')choices.push(['timing',t('Compare','同局对照')]);
+        if(key==='lunar'){
+          choices.push(['timing',t('Compare','同局对照')]);
+          if(switchClassic)choices.push(['luoject','Luoject · NumPy']);
+        }
         if(key==='walker')choices.push(...walker.choices);
         version.replaceChildren(...choices.map(([v,name])=>new Option(name,v)));
         if(!update&&choices.some(([v])=>v===params.get('policy')))version.value=params.get('policy');
@@ -242,6 +245,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
       if(switchClassic&&golfBytes[key])version.add(new Option('Policy Golf · '+golfBytes[key]+' B','golf'));
       if(!update&&params.get('policy')==='initial')version.value='initial';
     }
+    if(version.value==='luoject')return switchClassic('lunar','luoject',10999);
     if(version.value==='gauges')return switchClassic('acro','gauges','3088134597945439696');
     if(version.value==='golf')return switchClassic(key,'golf',start.value);
     policy=version.value;

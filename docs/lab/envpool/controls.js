@@ -1,6 +1,7 @@
 import {x2Menu} from '../x2/menu.js?v=x291';
 import {droneMenu} from '../drone/menu.js';
 import {motionMenu,motionHead,swimPolicies} from '../korimove/menu.js?v=pp1';
+import {walkerMenu} from './mass/menu.js';
 import {START,configs} from './simulation.js?v=paths';
 
 // Keep the original #ant and #envpool links. Both routes select the same tab.
@@ -97,5 +98,6 @@ export function sceneMenu(id,search,t,svg){
     [1,2,3,4,5].map(i=>'<option value="'+i+'"'+(i===reset?' selected':'')+'>'+i+'</option>').join('')+
     '</select>'+svg('down')+'</label>';
   const head=(scene==='swim'?motionHead(selector):selector)+policy+(id==='ant'&&!extra?episode:seeds+push);
-  return {scene,head,cpg,staged,trial,extra,note:notes[scene],...id==='backflip'?{bytes,round}:{}};
+  const menu={scene,head,cpg,staged,trial,extra,note:notes[scene],...id==='backflip'?{bytes,round}:{}};
+  return scene==='walker'?walkerMenu(selector,search,t,svg,menu):menu;
 }

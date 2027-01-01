@@ -81,6 +81,10 @@ const choices=[
   ['#go','545,534'],['?player=62-selected#go63','106,219'],['?player=63-start#go-check','100,987'],
   ['?player=62-start#go-check','120,951'],['?grip=reach&seed=88000000#pen','1,536'],['?grip=rulf&seed=4024983466#pen','1,017'],['?grip=rulf-wide-base&seed=4024983466#pen','1,020'],['#ruhl','785'],['?grip=adjusted#pen','17.6'],
   ['#ant','5,000'],['?control=gait#ant','50,000'],['?control=cheetah&policy=staged#envpool','5,000'],
+  ['?control=walker&policy=mass&seed=6136582372#envpool','87/96'],
+  ['?control=walker&policy=mass&seed=6153666771#envpool','87/96'],
+  ['?env=lunar&policy=luoject&start=10999#classic','8,937'],
+  ['?env=lunar&policy=luoject-initial&start=11135#classic','8,937'],
   ['?control=cheetah&policy=envpool#envpool','2,816']
 ];
 const browser=await chromium.launch({headless:true,channel:process.env.HP_BROWSER||undefined,
