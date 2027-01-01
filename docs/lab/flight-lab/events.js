@@ -1,4 +1,4 @@
-import {sources} from './core.mjs';
+import {sources} from './core.mjs?v=wind1';
 
 export function status(n,t){
   return [t('Flying','飞行中'),t('Finished','完赛'),t('Stopped','中止'),t('Time limit','超时')][n];
@@ -16,7 +16,7 @@ const ref=v=>vec(v)+' · '+digits(v[3])+' s';
 
 // The regular listing follows call order on the first visit. Its row for a
 // loop carries the last completed visit. Calls keeps the ordered full prefix.
-export function definitions(t,original,compact,alt){
+export function definitions(t,original,compact,alt,pair){
   const sensor=alt?'procedural':'racing',kind=compact?'RacingCompact':'RacingPerf';
   const tick='Race::tick',op=tick+' › compute › '+kind+'::operator()';
   const plan=op+' › plan',control=op+' › control',identify=op+' › identify';
@@ -47,6 +47,28 @@ export function definitions(t,original,compact,alt){
       '飞机须从门的负 x 侧穿到正侧，步末在世界坐标每一轴与门心的差都要小于 32.5 厘米。判定还检查门框、地面、场地边界和机体角速度。显示的门框余量本身不能决定是否通过。')
   };
   const list=[];
+  function wrapper(n,start,end,owner,format,note){
+    const file='gust.hpp';
+    const statement=original[file].split('\n').slice(start-1,end).map(s=>s.trim().replace(/tap::[^;]+;/,'')).join(' ');
+    list.push({n,owner,format,file,start,statement,note});
+  }
+  if(pair){
+    wrapper(2008,8,9,'Lab › raceAir',v=>vec(v,2)+' m/s',t(
+      'The experiment changes horizontal wind at 1.00 s and restores it at 1.20 s. The velocity is in world coordinates. The flight policy receives no wind reading.',
+      '实验在 1.00 秒改变水平风速，到 1.20 秒恢复。这里显示世界坐标系下的风速，飞控的观测中没有风速。'));
+  }
+  if(pair?.copying){
+    const call='Lab › racePlay';
+    const fixed=t('Run the pilot without the added gust, save its four commands every 10 ms and apply them in order to a fresh simulation. The replay controller ignores the second flight’s observations.',
+      '先让原飞控在没有额外阵风时飞一遍，每 10 毫秒记下四路油门。再从相同起点重新仿真，按顺序执行这些指令。回放端不读第二次飞行的观测。');
+    wrapper(2001,15,15,call,four,fixed);
+    wrapper(1039,23,23,call+' › racing::advance',xyz,docs.move);
+    wrapper(alt?1043:1044,alt?27:29,alt?27:29,call+' › '+sensor+'::judge',v=>failure(v[1],t)||(v[0]?t('Pass','通过'):digits(v[2])+' m'),docs.judge);
+    wrapper(1046,32,32,call,v=>t('Passed ','已过 ')+v[0],docs.judge);
+    wrapper(1047,33,33,call,xyz,docs.move);
+    wrapper(1051,37,37,call,v=>digits(v[0]*.01)+' s · '+(v[1]||v[0]<pair.base.end[0]?status(v[1],t):t('Tape ended','指令耗尽')),fixed);
+    return list;
+  }
   function row(n,owner,format,group,end){
     const file=n>1000?sources[0]:sources[compact?2:1];
     const start=n%1000;

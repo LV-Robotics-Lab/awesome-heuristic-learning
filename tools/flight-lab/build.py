@@ -36,6 +36,7 @@ def bundle(root,cpp,site):
            'drone_racing/race.hpp','procedural_racing/race.hpp','random_course.hpp']
     sources = {f:(cpp/f).read_text() for f in raw}
     assert len(sources[PERF].encode())==11537 and len(sources[COMPACT].encode())==3617
+    sources['gust.hpp']=(HERE/'gust.hpp').read_text()
     put(site/'code.json',sources)
     tracks=json.loads((cpp/'official.json').read_text())
     output={'official':tracks['official_tracks'],'stress':tracks['stress']}
@@ -72,6 +73,8 @@ def build(args):
             print(exe,flush=True)
         sp.run([os.environ.get('CXX','c++'),*flags[:-1],str(HERE/'paired.cpp'),
                 '-o',str(work/'paired')],check=True,env=env)
+        sp.run([os.environ.get('CXX','c++'),*flags[:-1],str(HERE/'gust.cpp'),
+                '-o',str(work/'gust')],check=True,env=env)
     if args.sdk:
         sdk=args.sdk.resolve()
         assert '4.0.23' in sp.check_output([sdk/'em++','--version'],text=True,env=env)
@@ -82,7 +85,7 @@ def build(args):
                     '-fwasm-exceptions','--no-entry',
                     '-sENVIRONMENT=web,worker,node','-sMODULARIZE=1','-sEXPORT_ES6=1',
                     '-sFILESYSTEM=0','-sSTACK_SIZE=2MB','-sINITIAL_MEMORY=16MB',
-                    '-sEXPORTED_FUNCTIONS=_raceInput,_raceState,_raceGates,_raceTrace,_racePath,_raceOpen,_raceStep',
+                    '-sEXPORTED_FUNCTIONS=_raceInput,_raceState,_raceGates,_raceTrace,_racePath,_raceOpen,_raceStep,_raceAir,_racePlay',
                     '-sEXPORTED_RUNTIME_METHODS=HEAPF32,HEAPU8','-o',str(out)],env=env,check=True)
             if variant=='traced':
                 # Pages delivers .bin as an opaque asset. The loader passes the verified bytes.

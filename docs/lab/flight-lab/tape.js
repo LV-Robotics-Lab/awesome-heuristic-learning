@@ -1,13 +1,15 @@
 // Each frame is one real Race::tick. A stop within that tick sees only the
 // prefix before the cursor. The simulator commits its state at racing.cpp:47.
+import {prepare,weather,peer} from './wind.mjs?v=wind1';
 export class Flight {
-  constructor(rig,course,policy){
+  constructor(rig,course,policy,gust=null,copying=false){
+    this.pair=gust==null?null:prepare(rig,course,policy,gust,copying);
     this.rig=rig;
     const {state,gates}=rig.begin(course,policy);
     this.gates=gates;
     this.policy=policy;
     this.procedural=!!course.procedural||!!course.family;
-    this.max=state[5];
+    this.max=this.pair?.copying?this.pair.base.end[0]:state[5];
     this.frames=[{state,trace:[],path:null,angles:[0,0,0,0]}];
     this.at=0;
     this.index=-1;
@@ -15,11 +17,17 @@ export class Flight {
   get last(){return this.frames.length-1}
   get current(){return this.frames[this.at]}
   get complete(){return this.index===this.current.trace.length/6-1}
-  get done(){return this.complete&&!!this.current.state[2]}
+  get done(){return this.complete&&(!!this.current.state[2]||this.at===this.max)}
   append(){
     const last=this.frames[this.last];
     if(last.state[2])return;
-    const frame=this.rig.step();
+    const change=this.pair&&weather(this.rig,this.pair.air,this.last);
+    const frame=this.pair?.copying?this.rig.play(this.pair.base.frames[this.last+1].subarray(50,54)):this.rig.step();
+    if(change){
+      const data=new Float32Array(6+frame.trace.length);
+      data.set([2008,...change]);
+      data.set(frame.trace,6);frame.trace=data;
+    }
     // The disc angle is for rendering only. The dynamics uses rotor speed.
     frame.angles=last.angles.map((a,i)=>(a+[1,-1,-1,1][i]*15*(1+last.state[22+i]))%(Math.PI*2));
     this.frames.push(frame);
@@ -68,6 +76,7 @@ export class Flight {
         offset+=n;
       }
       if(op===96||op===237)written[values[0]]=true;
+      if(op===2001)written.fill(true);
       if(op===1039)advanced=true;
       if(op===1043||op===1044)judged=true;
       if(op===1046)passed=true;
@@ -82,7 +91,9 @@ export class Flight {
     const total=result[3]*result[4],goal=before[1]%result[4];
     const gate=Math.min(total-1,count)%result[4];
     const orders=written.map((set,j)=>set?result[50+j]:null);
-    return {at,index,events,op,complete,time,state,before,result,orders,angles,rotor,goal,gate,count,total,trials,
+    const f={at,index,events,op,complete,time,state,before,result,orders,angles,rotor,goal,gate,count,total,trials,
       peek:advanced&&!committed?result.subarray(58,61):null,passed,judged,committed,finished};
+    if(this.pair)f.peer=peer(this.pair,f);
+    return f;
   }
 }

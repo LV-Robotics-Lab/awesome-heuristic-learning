@@ -73,7 +73,9 @@ int raceStep(){
 }
 }
 
-#ifndef __EMSCRIPTEN__
+#include "gust.hpp"
+
+#if !defined(__EMSCRIPTEN__) && !defined(WIND_TEST)
 int main(int argc,char** argv){
   std::string json;
   const bool frames=argc>1 && !std::strcmp(argv[1],"frames");

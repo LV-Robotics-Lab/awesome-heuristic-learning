@@ -157,6 +157,14 @@ export function createScene(canvas,signal){
   rim.position.set(-7,4,4);scene.add(rim);
   scene.add(new T.HemisphereLight(0xeaf6ff,0x8b9ca4,1.51));
   const {body,pose}=vehicle();scene.add(body);
+  const twin=vehicle(),tint=ink(0x72ecff,{transparent:true,opacity:.56,depthWrite:false});
+  const trail=line(scene,0x72ecff,true);
+  const cross=new T.ArrowHelper(V(1,0,0),V(),.35,0xffe982,.067,.058);
+  const hit=mesh(scene,new T.TorusGeometry(.12,.009,8,32),ink(0xff6454,{depthTest:false}));
+  hit.renderOrder=5;scene.add(twin.body,cross);
+  const discard=new Set();
+  twin.body.traverse(o=>{if(o.material){discard.add(o.material);o.material=tint;}});
+  for(const m of discard)m.dispose();
   const shadow=mesh(scene,new T.CircleGeometry(.145,32),ink(0x081820,{transparent:true,opacity:.67,depthWrite:false}));
   shadow.rotation.x=-Math.PI/2;
   const trial=mesh(scene,new T.SphereGeometry(.033,16,10),ink(0xffe274,{transparent:true,opacity:.88,depthTest:false}));
@@ -209,6 +217,36 @@ export function createScene(canvas,signal){
       data.attr.setXYZ(n++,x+cs*p.at(-3)-sn*p.at(-2),-z-p.at(-1),y+sn*p.at(-3)+cs*p.at(-2));
       data.show(n);
     });
+  }
+  function comparison(f,history){
+    const {peer}=f,p=history.pair;
+    hit.visible=cross.visible=twin.body.visible=false;trail.show(0);
+    if(!peer)return;
+    const {s,k,gap,angles,done,old}=peer;
+    const color=p.copying?0xff9862:0x75f3ff;
+    tint.color.set(color);trail.object.material.color.set(color);
+    // The peer is a separate rollout. Keep the real scale and the exact separation.
+    twin.pose(s,angles,-1);tint.color.set(color);tint.opacity=.58;
+    if(peer.point===58)twin.body.position.set(s[58],-s[60],s[59]);
+    twin.body.visible=(!old&&gap>.012)||old;
+    const span=Math.min(k,view==='track'?k:70),stride=Math.max(1,Math.ceil(span/240));
+    let n=0;
+    for(let a=k;a>=k-span;a-=stride){
+      const u=p.other.frames[a],j=a===k?peer.point:6;
+      trail.attr.setXYZ(n++,u[j],-u[j+2],u[j+1]);
+    }
+    trail.show(twin.body.visible?n:0);
+    if(done&&s[55]){
+      hit.visible=true;hit.position.copy(twin.body.position);
+    }else if(f.judged&&f.result[55]){
+      hit.visible=true;hit.position.set(f.result[58],-f.result[60],f.result[59]);
+    }
+    if(f.at>100&&f.at<=120&&p.air.value){
+      cross.visible=true;
+      const v=V(p.air.xx-p.air.x,0,p.air.yy-p.air.y).normalize();
+      cross.setDirection(v);
+      cross.position.copy(body.position).addScaledVector(v,-.24);cross.position.y+=.18;
+    }
   }
   function render(){
     if(!last||signal.aborted)return;
@@ -275,6 +313,7 @@ export function createScene(canvas,signal){
       front.scale.setScalar(upper?1.35:1);
       if(!upper&&p.distanceTo(camera.position)>52)front.visible=false;
     }
+    if(hit.visible)hit.quaternion.copy(camera.quaternion);
     renderer.render(scene,camera);
   }
   function resize(){
@@ -315,6 +354,7 @@ export function createScene(canvas,signal){
       trial.visible=!!f.peek;
       if(f.peek)trial.position.set(f.peek[0],-f.peek[2],f.peek[1]);
       path(history,f);
+      comparison(f,history);
       render();
     }
   };

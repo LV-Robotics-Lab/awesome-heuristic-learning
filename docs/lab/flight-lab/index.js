@@ -1,10 +1,11 @@
 import {mountFrame,tag} from '../program-view/view.js?v=survey4';
-import {sha,families,load} from './core.mjs';
-import {layout,options} from './layout.js';
-import {Flight} from './tape.js';
-import {failure,status} from './events.js';
-import {editor} from './editor.js';
-import {createScene} from './scene.js';
+import {sha,families,load} from './core.mjs?v=wind1';
+import {layout,options} from './layout.js?v=wind1';
+import {Flight} from './tape.js?v=wind1';
+import {failure,status} from './events.js?v=wind1';
+import {editor} from './editor.js?v=wind1';
+import {windView,testBoth} from './wind-view.js?v=wind1';
+import {createScene} from './scene.js?v=wind1';
 
 const text=(n,s)=>{if(n.textContent!==s)n.textContent=s};
 const speed=s=>3.6*Math.hypot(s[9],s[10],s[11]);
@@ -35,7 +36,10 @@ export function mount(args){
   const motors=all('[data-m]').map(el=>({el,value:el.querySelector('output'),bar:el.querySelector('i'),spin:el.querySelector('small')}));
   const tick=document.createElement('button');
   tick.className='ar-tick';tick.textContent='+10 ms';step.after(tick);
-  const controls=[policy,course,custom,seed,drift,run,step,tick,prev,restart,finish,seek,jump,plan,camera,
+  const twin=windView($,t),gust=twin.level;
+  choice(gust,param.get('airGust'));
+  let copying=gust.value!==''&&param.get('airSide')==='tape';
+  const controls=[gust,twin.tape,twin.pilot,policy,course,custom,seed,drift,run,step,tick,prev,restart,finish,seek,jump,plan,camera,
     home,compare,sense,rate];
   const infoRows=[
     [0,3,t('Position','位置'),'m'],[3,3,t('Velocity','速度'),'m/s'],
@@ -71,6 +75,7 @@ export function mount(args){
     bench.classList.toggle('playing',playing);
     for(const n of controls)n.disabled=!ready||modal;
     step.disabled=tick.disabled=finish.disabled=jump.disabled=plan.disabled=!ready||modal||ended;
+    if(ready&&!modal&&race?.pair)plan.disabled=false;
     prev.disabled=!ready||modal||!race?.at;
     text($('.runstate'),failed?t('Error','出错'):!ready?t('Loading','加载中'):ended?t('Complete','已结束'):
       playing?t('Running','运行中'):race?.at?t('Paused','暂停'):t('Ready','就绪'));
@@ -89,9 +94,9 @@ export function mount(args){
     tag(wait,'button','',t('Retry','重试')).onclick=()=>location.reload();
   }
   function observations(){
-    if(info.hidden)return;
+    if(info.hidden||race.pair?.copying)return;
     const s=frame.result;
-    const measured=frame.events.length>1;
+    const measured=frame.events.some(e=>e.op===1036);
     for(const {start,n,value} of infoRows)text(value,measured?Array.from(s.subarray(30+start,30+start+n),x=>x.toFixed(3)).join(' '):'—');
   }
   function forecastText(f){
@@ -111,10 +116,16 @@ export function mount(args){
     let decision='',number='';
     if(judged&&s[55]){
       decision=failure(s[55],t);number=t('Gate ','门 ')+(f.goal+1);
+    }else if(done&&!s[2]){
+      decision=t('End of tape','指令耗尽');number=count+' / '+total;
     }else if(done){
       decision=status(s[2],t);number=count+' / '+total;
     }else if(passed||judged&&s[54]){
       decision=t('Clear · G','通过 · 门')+(f.goal+1);number=(s[56]*100).toFixed(1)+' cm';
+    }else if(f.op===2008){
+      decision=t('Wind · world','世界系风速');number=s[15].toFixed(1)+' '+s[16].toFixed(1)+' m/s';
+    }else if(f.op===2001){
+      decision=t('Recorded controls','已记录指令');number='#'+f.at;
     }else if(f.op===1036){
       decision=t('Gate offset','相对门心');number=Math.hypot(...s.subarray(30,33)).toFixed(2)+' m';
     }else if(f.op===220||f.op===78){
@@ -135,6 +146,11 @@ export function mount(args){
       decision=t('To gate','距门心');
       number=Math.hypot(g[0]-state[6],g[1]-state[7],g[2]-state[8]).toFixed(2)+' m';
     }
+    if(f.peer?.a&&f.orders.some(v=>v!=null)&&!judged&&!f.peek&&f.op!==2008){
+      let delta=0;
+      for(const [i,u]of f.orders.entries())if(u!=null)delta=Math.max(delta,Math.abs(u-f.peer.a[50+i])*50);
+      decision=t('Max throttle Δ','最大油门差');number=delta.toFixed(3)+t(' pp',' 个百分点');
+    }
     text(note,decision);text(detail,number);
     $('.ar-chip').dataset.flag=judged&&s[55]?'fail':passed?'pass':'';
     for(const [i,{el,bar,value,spin}] of motors.entries()){
@@ -145,6 +161,7 @@ export function mount(args){
       el.classList.toggle('active',f.rotor===i);
       el.title=u==null?t('Waiting for this command','待计算'):'u = '+u.toFixed(6);
     }
+    if(race.pair)twin.hud(f,race.pair,motors);
     buttons.forEach((b,i)=>{
       const k=lapN*n+i;
       const state=k<count?'clear':i===f.gate?s[55]&&judged?'fail':'active':'';
@@ -155,7 +172,7 @@ export function mount(args){
     seek.value=f.at;
     seek.setAttribute('aria-valuetext',seconds(f.time));
     text($('.rv-count'),count+' / '+total);
-    text(plan,policy.value==='compact'?t('Next plan','下次规划'):t('Forecast','预演'));
+    text(plan,race.pair?(race.pair.air.value?t('First Δ','首次修正'):t('To 1 s','到 1 秒')):policy.value==='compact'?t('Next plan','下次规划'):t('Forecast','预演'));
     text(jump,t('Next gate','下一道门'));
     observations();
   }
@@ -225,11 +242,16 @@ export function mount(args){
         custom.value=number(custom.value);
         config={family:course.value,seed:Number(custom.value),stress:Number(stress)};
       }else config=worker.tracks[course.value].find(d=>d.seed===Number(seed.value));
-      race=new Flight(worker.rig,config,policy.value);
+      race=new Flight(worker.rig,config,policy.value,gust.value===''?null:Number(gust.value),copying);
+      twin.setup(race.pair);
+      args.raceChecks?.(race.pair?'gust':'normal');
       world.setCourse(race.gates);world.camera(camera.value);
       code.change(race);
-      text($('.program-size'),policy.value==='perf'?'11,537 B':'3,617 B');
-      text(caption,t('Xijie Huang · The quad reads its state and two gates at 100 Hz. Drag to orbit. Pause to inspect the four commands or fly both policies from this start.',
+      text($('.program-size'),copying?t('Fixed · 100 Hz','固定 · 100 Hz'):policy.value==='perf'?'11,537 B':'3,617 B');
+      if(race.pair)text(caption,t(
+        'Wind test · Both aircraft face the same 0.20 s pulse. Feedback reads the new state. Fixed repeats the original throttles. Select either row to inspect its code.',
+        '侧风实验 · 两架飞机承受相同的 0.20 秒阵风。闭环端根据新状态重算油门，固定端照放原指令。点闭环或固定可切换视角和代码。'));
+      else text(caption,t('Xijie Huang · The quad reads its state and two gates at 100 Hz. Drag to orbit. Pause to inspect the four commands or fly both policies from this start.',
         'Xijie Huang · 飞机每秒读取 100 次自身状态和两道门的信息。拖动旋转视角，暂停可逐行查看四个电机的指令，也能在同一起点对跑。'));
       sense.setAttribute('aria-expanded','false');info.hidden=true;
       board.replaceChildren();buttons=race.gates.map((_,i)=>{
@@ -237,7 +259,7 @@ export function mount(args){
         b.onclick=()=>seekGate(i);return b;
       });
       race.to(at,visit);draw(at>0);
-      if(link)address({flight:policy.value,course:course.value,airSeed:config.seed,airStress:generated&&stress?1:null,
+      if(link)address({airGust:gust.value,airSide:copying?'tape':null,flight:policy.value,course:course.value,airSeed:config.seed,airStress:generated&&stress?1:null,
         view:null,calls:null,...(auto?{flyAt:null,flyOp:null}:atLink())});
       if(auto)start();
     }catch(e){bad(e)}
@@ -265,6 +287,13 @@ export function mount(args){
           if(n===259&&(trace[k+1]===1||trace[k+1]===state[62]))stop=630;
           if(n===237||n===96)stop=190;
           if(n===1037)stop=360;
+        }
+        if(race.pair){
+          stop=0;
+          if(n===2008)stop=440;
+          if(race.pair.air.value&&race.at===102&&(n===1037||n===2001))stop=720;
+          if(n===1051&&race.at===race.pair.other.end[0])stop=1250;
+          else if(n===1051&&race.at===120)stop=320;
         }
         if(stop){race.index=i;return stop}
       }
@@ -301,7 +330,7 @@ export function mount(args){
     pause();
     const round=++serial;
     dialog.hidden=false;sync();close.focus({preventScroll:true});
-    text($('#ar-title'),t('Same start','同一起点')+'  ·  #'+config.seed);
+    text($('#ar-title'),race.pair?t('Wind test','侧风实验')+' · '+policy.value+' · '+gust.value+' m/s':t('Same start','同一起点')+'  ·  #'+config.seed);
     const table=$('.ar-table'),desc=$('.ar-dialog p');
     table.replaceChildren();text(desc,t('Flying both controllers…','两套飞控正在从同一起点起飞…'));
     try{
@@ -310,7 +339,11 @@ export function mount(args){
       const fields=[t('Pilot','策略'),t('Gates','过门'),t('Peak','峰值'),t('Time','时间')];
       for(const field of fields)tag(table,'small','',field);
       const rows=[];
-      for(const pilot of ['perf','compact']){
+      if(race.pair){
+        for(const r of testBoth(other,config,policy.value,race.pair)){
+          rows.push({...r,pilot:r.copy?'tape':'pilot',exit:failure(r.cause,t)||(r.statusCode?status(r.statusCode,t):t('End of tape','指令耗尽'))});
+        }
+      }else for(const pilot of ['perf','compact']){
         const {state}=other.begin(config,pilot);
         let peak=0;
         const gates=[];
@@ -326,16 +359,19 @@ export function mount(args){
           }
         }
       }
-      text(desc,t('Both policies ran here with the same aircraft, course and wind. Pick a row to review the finish or the last gate attempt.',
+      if(race.pair)text(desc,t(
+        'Both flights use the same aircraft and start. The wind changes at 1.00 s and returns to its original value at 1.20 s. Choose a row for its last step.',
+        '两次飞行的机体和初始状态相同。1.00 秒时风速改变，1.20 秒时恢复原值。选择任一行查看最后一步。'));
+      else text(desc,t('Both policies ran here with the same aircraft, course and wind. Pick a row to review the finish or the last gate attempt.',
         '两套策略在当前浏览器中使用相同飞机、赛道和风速。点击任一行查看冲线或最后一次尝试。'));
       for(const {pilot,elapsed,statusCode,peak,exit,gates,total} of rows){
         const b=tag(table,'button');b.dataset.pilot=pilot;
-        tag(b,'b','',pilot==='perf'?'Perf':'Compact');
+        tag(b,'b','',race.pair?twin.side(pilot==='tape'):pilot==='perf'?'Perf':'Compact');
         tag(b,'span','',gates.length+' / '+total);
         tag(b,'span','',peak.toFixed(1)+' km/h');
         tag(b,'span','',seconds(elapsed));
         const note=tag(b,'small','',exit);note.dataset.won=String(statusCode===1);
-        b.onclick=()=>{dialog.hidden=true;policy.value=pilot;updateCourse(false,elapsed);run.focus({preventScroll:true})};
+        b.onclick=()=>{dialog.hidden=true;if(race.pair)copying=pilot==='tape';else policy.value=pilot;updateCourse(false,elapsed);run.focus({preventScroll:true})};
       }
     }catch(e){text(desc,String(e.message||e))}
   }
@@ -347,7 +383,16 @@ export function mount(args){
   seek.oninput=()=>skipTo(Number(seek.value));
   jump.onclick=()=>review(()=>race.nextGate());
   restart.onclick=()=>updateCourse();
-  plan.onclick=forecast;
+  plan.onclick=()=>race.pair?review(()=>twin.firstCorrection(race)):forecast();
+  gust.onchange=()=>{
+    if(gust.value==='')copying=false;
+    updateCourse(!reduced&&gust.value!=='',gust.value===''?frame.time:93);
+  };
+  twin.pilot.onclick=twin.tape.onclick=e=>{
+    const next=e.currentTarget===twin.tape;
+    if(copying===next)return;
+    copying=next;updateCourse(false,race.at);
+  };
   policy.onchange=()=>updateCourse(playing,playing?0:frame.time);
   course.onchange=()=>{
     const keep=['official','stress'].includes(course.value)&&config.seed>=43000&&config.seed<=43011;
@@ -362,7 +407,10 @@ export function mount(args){
     info.hidden=!info.hidden;sense.setAttribute('aria-expanded',String(!info.hidden));
     if(!info.hidden){
       pause();
-      if(frame.events.length<2)review(()=>race.to(Math.max(1,race.at),1));
+      if(!frame.events.some(e=>e.op===1036))review(()=>{
+        race.to(Math.max(1,race.at));
+        race.index=race.current.trace.findIndex((v,i)=>i%6===0&&v===1036)/6;
+      });
       observations();
     }
   };

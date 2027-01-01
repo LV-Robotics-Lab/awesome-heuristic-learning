@@ -70,6 +70,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('In Chrome, all 560 paired runs matched the published JavaScript over 349,468 physics steps. Both versions passed 558 rounds. In each of the other two rounds the same rocket tipped over at the same tick in both versions.',
       '在 Chrome 中与作者的 JavaScript 逐步对照，560 组共 349,468 个物理步全部相符。两版均通过 558 局，另两局翻倒的火箭编号与时刻也完全一致。'),
     'card-rocket/README.md','card-rocket/verification.json');
+  if(id==='flight-lab'&&(revision==='gust'||revision==null&&new URLSearchParams(location.search).has('airGust')))return row(t('Wind test · 120 starts','侧风实验 · 120 个开局'),
+    t('With +5 m/s for 0.20 s, Compact finished 120/120 with feedback and 0/120 with the recorded commands. Without the pulse both finished 120/120. Feedback first changed a motor command on tick 102.',
+      '额外施加 +5 m/s 的侧风，持续 0.20 秒，Compact 闭环完赛 120/120，固定指令完赛 0/120。不加阵风时两边均完赛 120/120。首次油门修正在第 102 拍。'),
+    t('We repeated the same starts with both pilots at six wind changes. Across 1,440 pairs Chrome and native C++ disagreed on six feedback outcomes. Nine recordings ran out of commands. Those count as incomplete. This is a separate simulation experiment.',
+      '两套飞控在同一批开局上分别试了六种风速变化。1,440 组对照中，Chrome 和原生 C++ 有六组闭环结果不同。九次固定回放用完了指令，均按未完赛计。这是独立的仿真实验。'),
+    'flight-lab/README.md','flight-lab/gust.csv');
   if(id==='flight-lab')return row('QuadRace · Xijie Huang · C++ · 100 Hz',
     t('Across 120 paired simulations Compact finished 120/120 in both Chrome and native C++. Perf finished 118/120 on both platforms. Two outcomes changed. On dev seed 620005 only Chrome finished. On the generated slalom with seed 910008 only native C++ finished.',
       '同一批 120 个开局，Compact 在 Chrome 和原生 C++ 中均完赛 120/120。Perf 两端都是 118/120，但有两局结局相反。开发集 620005 只有 Chrome 完赛，生成的蛇形赛道 910008 只有原生版完赛。'),

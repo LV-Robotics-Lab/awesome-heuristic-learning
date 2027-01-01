@@ -54,6 +54,39 @@ We ran two controls.
 
 With all groups aligned we obtained a byte-for-byte match for **30 exported fields at every one of the 675,061 ticks**. This covers the clock, race counters, airframe state, rotor responses and course parameters on the tested builds. Other versions of the compiler or math library may behave differently. Matching the simulator does not establish flight performance on hardware.
 
+## What does feedback buy in a turn?
+
+[See the separation](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?airSeed=43010&airGust=5&flyAt=162#flight-lab) · [Inspect the fixed flight](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?airSeed=43010&airGust=5&airSide=tape&flyAt=167#flight-lab) · [Paired results](gust.csv)
+
+This is an LV Robotics Lab experiment using Xijie Huang’s simulator and controllers. It is separate from the blind benchmark and from [Chen Feng’s flight](https://x.com/FengChe17411381/status/2138068711852454267).
+
+1. Run the original policy on a course. Save its four unrounded motor commands at each 10 ms tick. Keep the original wind, mass, drag and motor response.
+2. Reset two independent copies to that start. At 1.00 s add the same horizontal gust to both. At 1.20 s restore the initial wind. The direction stays along the lateral axis of the gate targeted at 1.00 s. A negative sign reverses it. The extra wind never enters the observation directly.
+3. **Feedback** runs the original controller on the new state. **Fixed** reads the stored actions in order. The [replay loop](gust.hpp) uses the original dynamics and judge. If a tape runs out before a verdict, stop without inventing another command.
+4. Select either row under the scene to follow that aircraft and step through its program. **First Δ** seeks the first difference between the motor outputs. **Compare** runs both through their own endpoints. A red ring marks the position rejected by the judge. The simulator retains the last accepted pose on impact.
+
+In the example above, the pulse first changes velocity in tick 101. Perf reacts in tick 102. The fourth motor gets 90.49% instead of 91.18%. At 1.62 s the aircraft are 24.3 cm apart. At 1.67 s the recorded flight hits gate 2. The feedback flight clears all 33 gates in 22.36 s in Chrome. At smaller wind changes fixed control can finish too, as in [Compact on development seed 620013](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?flight=compact&course=dev&airSeed=620013&airGust=2&airSide=tape&flyAt=2909#flight-lab).
+
+### Finishes on all 120 starts
+
+Each cell counts completed flights. Both controllers use the same 120 starts for every row. The zero row is an extra control with the original course wind. Each backend makes its own recording.
+
+| Added wind (m/s) | Perf Chrome | Perf native | Perf fixed, both | Compact Chrome | Compact native | Compact fixed, both |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 118 | 118 | 118 | 120 | 120 | 120 |
+| +2 | 119 | 119 | 2 | 120 | 120 | 4 |
+| −2 | 119 | 119 | 1 | 120 | 119 | 7 |
+| +5 | 117 | 115 | 0 | 120 | 120 | 0 |
+| −5 | 111 | 112 | 0 | 119 | 119 | 0 |
+| +10 | 100 | 100 | 0 | 119 | 119 | 0 |
+| −10 | 96 | 96 | 0 | 120 | 120 | 0 |
+
+Without an added gust, each backend recovered all 30 state fields at every step of its own baseline. In Chrome that covers 675,061 steps. With a gust, feedback first changed a command at tick 102 in all 1,440 pairs. Of the fixed flights, 14 finished, 1,417 hit a gate and 9 exhausted the command tape. The latter nine remain in the denominator. The two backends agreed on all 1,440 fixed outcomes and differed on six feedback outcomes. The two baseline verdict differences described above also carry into the zero row.
+
+These trials isolate a short wind change on simulated starts. Reusing starts and changing the sign or strength gives paired interventions on those starts. It does not create 1,440 independent tracks or establish hardware performance. A stronger gust can occasionally improve a particular run.
+
+`gust.csv` stores one row per start, policy and gust. The codes for `live` and `replay` are 0 (tape exhausted), 1 (finished), 2 (collision or limit) and 3 (time limit). A cause of 1 marks a gate, 2 the ground, 3 a bound or rate limit. `max_delta_pp` is the largest absolute difference across four commands in percentage points. The two gaps compare candidate positions at matching times up to the first termination. `axis_gate` is one-based. The six native columns use the same outcome, tick and gate definitions.
+
 ## Rebuild and verify
 
 Use a C++17 compiler, Python 3, Emscripten 4.0.23, Node.js, Playwright and Chrome. The recorded builds used Apple clang 21 and Chrome 159.0.8154.113. The build script disables fused multiply-add contraction and Eigen vectorization and uses the upstream Eigen headers. It writes both a plain test binary and a build with probes. The original source and license texts accompany the browser module.
@@ -70,6 +103,9 @@ With the preview still running, use a second terminal in the gallery root.
 ```sh
 HP_BROWSER=chrome node tools/flight-lab/verify.mjs http://127.0.0.1:4198/ /tmp/race-build /tmp/results.csv
 HP_BROWSER=chrome node tools/flight-lab/ui.mjs http://127.0.0.1:4198/
+HP_BROWSER=chrome node tools/flight-lab/gust.mjs /tmp/race-build /tmp
+cmp /tmp/gust.csv tools/flight-lab/gust.csv
+HP_BROWSER=chrome node tools/flight-lab/gust-ui.mjs http://127.0.0.1:4198/
 HP_BROWSER=chrome node tools/flight-lab/paired.mjs http://127.0.0.1:4198/ /tmp/race-build /tmp/paired.csv
 ```
 

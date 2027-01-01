@@ -147,6 +147,9 @@ function flightExperiments(){
     '<p>'+link('airSeed=43010&amp;flyAt=84&amp;flyOp=15',tr('Race','竞速'))+' '+
     tr('Step through a forecast. Only the simulated copy moves until the pilot commits to a route.',
       '单步查看预飞。选定路线之前，只有用于试算的飞行器副本在动。')+'</p>'+
+    '<p>'+link('airSeed=43010&amp;airGust=5&amp;flyAt=162',tr('Wind test','侧风实验'))+' '+
+    tr('At 1.62 s the two aircraft are 24 cm apart. Advance 50 ms to see the fixed commands miss gate 2.',
+      '1.62 秒时两架飞机已经相距 24 厘米。再走 50 毫秒，看看固定油门的一架怎样撞到第二道门。')+'</p>'+
     '<p>'+link('airTask=dynamic_depth'+columns+'&amp;navAt=379',tr('Avoid','避障'))+' '+
     tr('At 7.570 s the depth pilot hits a moving column. Run ','深度版在 7.570 秒撞上移动柱。切换到')+
     link('airTask=dynamic_lidar'+columns+'&amp;navAt=379',tr('LiDAR','激光雷达'))+
@@ -161,9 +164,9 @@ function flightExperiments(){
 function flightComparisons(){
   const link=(query,name)=>'<a href="?'+tr('','lang=zh&amp;')+query+'">'+name+' ↗</a>';
   return '<section class="flight-compare"><h3>'+tr('Try other open-source flight controllers','运行其他开源飞控')+'</h3>'+
-    '<p>'+link('flight=perf&amp;course=official&amp;airSeed=43010#flight-lab','QuadRace')+' '+
-    tr('Watch four motor commands change at 100 Hz. This controller can see the target gate and the one after it.',
-      '观察每秒更新 100 次的四路电机指令。这套控制器知道目标门和再下一道门的位置。')+'</p>'+
+    '<p>'+link('flight=perf&amp;course=official&amp;airSeed=43010&amp;airGust=5&amp;flyAt=162#flight-lab',tr('QuadRace · Wind test','QuadRace · 侧风实验'))+' '+
+    tr('Xijie Huang’s controller reads two gates at 100 Hz. Under the same gust one aircraft corrects its four throttles while the other repeats its original commands.',
+      'Xijie Huang 的飞控每秒读取 100 次状态和两道门的信息。遇到同一阵风，一架飞机重算四路油门，另一架按原样放指令。')+'</p>'+
     '<p>'+link('control=drone&amp;policy=live&amp;seed=250000#kori-locomotion','LSY Drone Racing')+' '+
     tr('Watch the pilot correct its route when a gate moves.','看第二扇门偏离地图后，飞控怎样修正航线。')+'</p>'+
     '<p>'+link('q4At=2687&amp;q4Cam=slot#q4flight','Q4')+' '+

@@ -8722,7 +8722,8 @@
       "Perf": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp/procedural_racing/hl_racing_perf.hpp",
       "Compact": "https://github.com/xinjiu612/hl-flying-robotics/blob/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp/procedural_racing/hl_racing_compact.hpp",
       "Web simulator": "https://github.com/xinjiu612/hl-flying-robotics-web/blob/573d03c9f932c813c19d0905353ad37f761f132e/wasm_src/racing.cpp",
-      "Navigation": "https://github.com/xinjiu612/hl-flying-robotics/tree/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp"
+      "Navigation": "https://github.com/xinjiu612/hl-flying-robotics/tree/778e819caa50bb8fb56bb23ba7173f47ce0d7226/python/cpp",
+      "Wind test": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/flight-lab/README.md#what-does-feedback-buy-in-a-turn"
     },
     "detail": [
       "A coding agent started with hover and revised the program after trial flights. Both race pilots use the next two gates and issue four motor commands at 100 Hz. Perf flies several routes in an internal simulation before it picks one. In the other tasks, the navigator sets a target every 20 ms and a separate controller updates the motors every 2 ms. The author reports 62/64 for Compact LiDAR avoidance and 44/48 for Perf racing on sealed tests. Here you can change the scene and repeat public or generated trials.",

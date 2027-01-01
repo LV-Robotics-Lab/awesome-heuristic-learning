@@ -1,9 +1,9 @@
-// The only simulation entry points are the two exports from driver.cpp.
+// Simulation calls use driver.cpp. The optional wind experiment adds gust.hpp.
 // All state (including the rotor response) comes from the compiled program.
 export const sha='778e819caa50bb8fb56bb23ba7173f47ce0d7226';
 export const sources=['racing.cpp','procedural_racing/hl_racing_perf.hpp',
   'procedural_racing/hl_racing_compact.hpp','drone_racing/interface.hpp',
-  'core/physics/racing/dynamics.hpp','drone_racing/race.hpp','procedural_racing/race.hpp','random_course.hpp'];
+  'core/physics/racing/dynamics.hpp','drone_racing/race.hpp','procedural_racing/race.hpp','random_course.hpp','gust.hpp'];
 export const families=['oval_sweep','slalom_loop','hairpin_circuit','figure8_3d','split_s_stack','random_polygon_3d'];
 export const root='https://github.com/xinjiu612/hl-flying-robotics/blob/'+sha+'/python/cpp/';
 
@@ -34,7 +34,20 @@ export function connect(api){
     const state=now();
     return {state,trace:rows(state[61]).slice(),path:state[63]?path(state[63]).slice():null};
   }
-  return {begin,step,tick,now,raw,rows,path};
+  function wind(x,y){
+    if(api._raceAir(x,y)!==0)throw Error('Invalid wind');
+  }
+  function replay(a){
+    const status=api._racePlay(a[0],a[1],a[2],a[3]);
+    if(status<0)throw Error('Invalid recorded input');
+    return status;
+  }
+  function play(a){
+    replay(a);
+    const state=now();
+    return {state,trace:rows(state[61]).slice(),path:null};
+  }
+  return {begin,step,tick,now,raw,rows,path,wind,replay,play};
 }
 
 export async function load(signal){
@@ -43,7 +56,7 @@ export async function load(signal){
     if(!r.ok)throw Error('Missing flight data · '+r.status);
     return r;
   };
-  const {commit,files}=await (await get('hashes.json')).json();
+  const {commit,files}=await (await get('hashes.json?v=gust1')).json();
   if(commit!==sha)throw Error('Unexpected source revision');
   async function read(file,json=true){
     const b=await (await get(file+'?v='+files[file].slice(0,12))).arrayBuffer();
