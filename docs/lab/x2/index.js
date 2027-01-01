@@ -2,7 +2,7 @@ import {isCross} from './cross/robots.js';
 import {entered,nested} from '../calls.js';
 import {session} from './runtime.js';
 import {source} from './world.js';
-import {listing} from './guide.js';
+import {listing} from './guide.js?v=x291';
 
 const f=(x,n=3)=>Number(x).toFixed(n);
 const advanceCount=ev=>ev.calls.filter(([p])=>p.endsWith(' › plan.advance')).reduce((v,[,n])=>v+n,0);
@@ -38,6 +38,10 @@ function value(ev,t){
 }
 
 export async function load({zh=false,signal=new AbortController().signal,seed=0,options={}}={}){
+  if(['v91-dance','v91-squat_and_reach'].includes(options.rule)){
+    const {track}=await import('./v91/index.js');
+    return track({zh,signal,seed,options});
+  }
   if(options.rule==='booster'){
     const {booster}=await import('./booster/index.js');
     return booster({zh,signal,seed,options});
@@ -50,14 +54,14 @@ export async function load({zh=false,signal=new AbortController().signal,seed=0,
   const code=await session(signal,options.verify);
   const clip=options.rule||'squat_and_reach',mode=options.trial||'official_delay',wall=options.round==='wall';
   const {index,lines,raw,guide}=listing(code.files,t,wall);
-  let selected,pending,ev,lag,estimated,score,error,ready,last,step,sim,hit,issued;
+  let selected,pending,ev,lag,estimated,score,error,ready,last,step,sim,hit,issued,requested,shove;
   function reset(next=0){
     selected=Number(next);
     pending=code.restart(clip,selected,mode,wall);
     if(pending.key!=='E135')throw Error('X2 reset');
     [lag]=pending.args;
     ready=false;
-    hit=last=score=error=ev=estimated=null;
+    shove=requested=hit=last=score=error=ev=estimated=null;
     issued=step=sim=0;
   }
   reset(seed);
@@ -77,8 +81,9 @@ export async function load({zh=false,signal=new AbortController().signal,seed=0,
       case 'E138':ready=a;hold=.001;break;
       case 'C97':estimated=a;hold=.001;break;
       case 'C173':hold=.001;break;
+      case 'E143':requested=a;break;
       case 'E152':issued=a;break;
-      case 'E154':hit=k;break;
+      case 'E154':hit=k;shove={angle:ev.args[1],magnitude:.5};break;
       case 'E159':
         sim++;
         hold=[0,ready ? .002 : .004,.005,.005,.002][a];
@@ -103,15 +108,15 @@ export async function load({zh=false,signal=new AbortController().signal,seed=0,
     const d=code.snapshot(),ref=code.data.qpos.subarray(38);
     return {x2:{key:ev?.key||null,k:ev?.k??0,seed:selected,lag,estimated,step,sim,issued,hit,
       pushAt:mode==='push'?(ev??pending).pushAt:null,available:(ev??pending).nframes,
-      active:ready,score,error,contacts:d.ncon,leftKnee:[d.q[10],d.ctrl[3],ref[10]],
+      active:ready,score,error,requested,shove,revision:82,contacts:d.ncon,leftKnee:[d.q[10],d.ctrl[3],ref[10]],
       result:last}};
   }
   return {
     model:{},mj:code.mj,data:code.data,visual:code.art||{},dt:.02,prime:true,paceByEvent:true,
-    lines,raw,guide,language:'Python + C',source,camera:{scene:'x2',zh,clip,mode,wall},
+    lines,raw,guide,language:'Python + C',source,camera:{scene:'x2',zh,clip,mode,wall,body:'AgiBot X2 Ultra'},
     reset,tick,detail,readout,
     time:()=>f(code.data.time)+' s',result:()=>last,
-    checkpoint:()=>hit!==null,
+    atDecision:k=>ev?.key==='E143'&&ev.k>=k,checkpoint:()=>hit!==null,
     snapshot:code.snapshot,used:code.used,versions:code.versions,dispose:code.dispose
   };
 }

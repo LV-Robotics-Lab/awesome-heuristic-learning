@@ -75,7 +75,7 @@ try{
     assert.deepEqual(issues,[],String(width)+'px '+issues.join(', '));
   }
   if(!process.env.CROSS_ONLY){
-  await open('');
+  await open('?tracker=82');
   const initial=await current();
   assert.equal(initial.x2.lag,40);
   for(const width of [320,375,821,1000,1360])await layout(width);
@@ -135,7 +135,7 @@ try{
   await $('.check-toggle').click();
   assert.ok((await $('#run-checks').textContent()).includes('15,000'));
   await $('.check-toggle').click();
-  await open('?lang=zh&clip=dance&condition=official&budget=wall&seed=2');
+  await open('?tracker=82&lang=zh&clip=dance&condition=official&budget=wall&seed=2');
   assert.equal((await current()).x2.lag,0);
   assert.equal((await current()).x2.seed,2);
   for(const width of [1360,900,768,390,320])await layout(width);

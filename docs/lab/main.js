@@ -38,7 +38,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=tennis1';
+import {attachChecks} from './checks.js?v=x291';
 import {g1Family} from './g1flip/controls.js?v=tennis1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -49,7 +49,7 @@ import {settings as railOptions,controls as railControls} from './motion/control
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {settings as greenOptions,controls as greenControls} from './green-j/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=stack1';
-import {sceneMenu} from './envpool/controls.js?v=t2ded';
+import {sceneMenu} from './envpool/controls.js?v=x291';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
@@ -435,7 +435,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='q4flight')for(const k of ['q4Mode','q4Seed','q4At','q4Cam'])url.searchParams.delete(k);
     if(active==='skydio')url.searchParams.delete('height');
     if(active==='promptpo')for(const p of ['control','round','seed','trig'])url.searchParams.delete(p);
-    if(active==='cbwbt')for(const p of ['clip','condition','budget','level','seed','trackFrame'])url.searchParams.delete(p);
+    if(active==='cbwbt')for(const p of ['clip','condition','budget','level','tracker','seed','trackFrame'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='domino')url.searchParams.delete('domino');
     if(active==='loopback')for(const k of ['bench','controller','stress','seed'])url.searchParams.delete(k);
@@ -688,7 +688,7 @@ function choose(id,scroll=false,restore=null){
     (id==='ball'?ballMenu(tr,svg):'')+
     (hand?.overlay||'')+
     (fingers||wave||id==='r1'||id==='agendex'||family?.flip||family?.recover||family?.track||family?.pulse||family?.elf&&options.number||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
-    (pool?.booster&&['hardware','push'].includes(pool.trial)?'<button class="grasp-jump x2-jump">'+tr('Jump to push','跳到推扰')+'</button>':'')+
+    ((pool?.booster||pool?.tracker)&&['hardware','push'].includes(pool.trial)?'<button class="grasp-jump x2-jump">'+tr('Jump to push','跳到推扰')+'</button>':'')+
     (pool?.scene==='drone'?'<button class="grasp-jump">'+tr('Gate 2','查看 2 号门')+'</button>':'')+
     (pool?.scene==='kori-quad'?'<button class="grasp-jump">'+tr('Go to fault','跳到干扰')+'</button>':'')+
     (fingers?'<div class="sw-sample"><button data-action="checkpoint">'+(options.gait==='F3'&&options.setting==='81'?tr('Find dip','查低支撑'):tr('To 5 s','至 5 秒'))+'</button><button class="sw-ms" data-action="sample">+10 ms</button></div>':'')+
@@ -1082,8 +1082,8 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       if(id==='green-j'){options.input=await table.request(loading,signal);if(!alive)return}
-      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave?import('./sharpa/stage.js?v=walk011'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js?v=t2ded'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
-      worker=new Worker(new URL('./worker.js?v=t2ded',import.meta.url),{type:'module'});
+      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave?import('./sharpa/stage.js?v=walk011'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js?v=x291'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
+      worker=new Worker(new URL('./worker.js?v=x291',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -1341,7 +1341,7 @@ function choose(id,scroll=false,restore=null){
     function changePool(control,method){
       if(control==='skydio'||control==='q4flight'){
         const url=new URL(location.href);url.hash=control;
-        for(const k of ['seed','episode','policy','line','control','clip','condition','budget','level','view','calls'])url.searchParams.delete(k);
+        for(const k of ['seed','episode','policy','line','control','clip','condition','budget','level','tracker','view','calls'])url.searchParams.delete(k);
         history.replaceState(null,'',url);
         const expanded=bench.classList.contains('expanded');
         active='';choose(control,false,{expanded,focus:true});return;
@@ -1364,6 +1364,12 @@ function choose(id,scroll=false,restore=null){
           else url.searchParams.delete(el.dataset.x2);
         }
         if(next!==id)url.searchParams.delete('seed');
+        const x2=next==='cbwbt'&&['dance','squat_and_reach'].includes(url.searchParams.get('clip'));
+        if(!x2)url.searchParams.delete('tracker');
+        if(x2&&pool.tracker&&pool.tracker!==url.searchParams.get('tracker')){
+          if(url.searchParams.get('condition')!=='hardware'&&!playing&&!last?.done&&Number.isInteger(last?.x2?.k))url.searchParams.set('trackFrame',last.x2.k);
+          if(url.searchParams.get('condition')==='hardware')url.searchParams.set('condition','official_delay');
+        }
         if(next==='cbwbt'&&url.searchParams.get('clip')==='booster'&&search.get('clip')!=='booster')url.searchParams.set('condition','hardware');
         if(next!=='cbwbt'||['dance','squat_and_reach','booster'].includes(url.searchParams.get('clip')))url.searchParams.delete('level');
       }

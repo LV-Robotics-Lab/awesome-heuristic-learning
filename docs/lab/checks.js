@@ -10,11 +10,11 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task,layout}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
-  if(id==='r1')return row('Heuristic Mimic · C++ · MuJoCo 3.16.0',
+  if(id==='r1')return row('Heuristic Mimic v0.3 · C++ · MuJoCo 3.16.0',
     t('Chrome finished dances 48, 50, 54 and 81 in 30,504 physics steps. Their mean joint errors of 4.1°, 3.2°, 3.5° and 3.6° match the published precision. On dance 54 Chrome recorded one more 50 Hz sample than our native run.',
       'Chrome 共推进 30,504 个物理步，完成 48、50、54、81 号舞蹈。平均关节误差依次为 4.1°、3.2°、3.5°、3.6°，与作者公布的精度一致。第 54 号比本机原生程序多记了一个 50 Hz 样本。'),
-    t('The C++ controller runs in WebAssembly. The browser port uses virtual planner delays. R1 completed 12 of 26 physical trials in the authors’ report, including zero of two for dance 81.',
-      'C++ 控制器在 WebAssembly 中运行，浏览器仿真按原版数据设置规划延迟。作者报告真机完成 12/26 次，其中第 81 号两次都失败。'),
+    t('The C++ controller runs in WebAssembly. The browser port uses virtual planner delays. R1 completed 12 of 26 v0.3 hardware trials in the authors’ report, including zero of two for dance 81.',
+      'C++ 控制器在 WebAssembly 中运行，浏览器仿真按原版数据设置规划延迟。作者报告 v0.3 真机完成 12/26 次，其中第 81 号两次都失败。'),
     'r1/README.md','r1/results.json');
   if(id==='tiny-return')return row('Tiny Return · 864 B · MuJoCo 3.3.7',
     t('On all 610 shots, Chrome matched the published verdict and the native C++ and Python result. The robot returned 143 of 217 Pro shots and 250 of 393 Elite shots. Both plans, impact times and collision times were checked.',
@@ -58,6 +58,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('With the same sensor and command history, 1,404,000 targets differed by 0.02097 rad RMS and up to 2.940 rad. Final base positions differed by up to 391 mm in closed loop. This checks the six supplied clips in simulation. Live timing depends on the device.',
       '相同传感器和指令历史下，1,404,000 个关节目标的均方根差为 0.02097 弧度，最大差 2.940 弧度。闭环终点基座位置最大相差 391 毫米。这里只测试六段随附仿真动作。实测耗时取决于设备。'),
     'x2/cross/README.md','x2/cross/results.csv');
+  if(id==='cbwbt'&&pool?.tracker==='91')return row('AgiBot X2 Ultra · 91,074 B · MuJoCo 3.11.0',
+    t('With the clock off, native Python and Chrome each completed 36 of 36 runs across two motions, six conditions and three seeds. Switching the trace on preserved all 18,000 browser states at decision boundaries.',
+      '关闭计时后，两个动作、六种工况、三个种子在原生 Python 和 Chrome 各完成 36/36 局。开关逐行追踪时，浏览器的 18,000 帧决策边界状态完全相同。'),
+    t('Given identical inputs, 522,000 joint targets differed by 0.01148 rad RMS and up to 1.455 rad. Independent runs ended up to 340 mm apart at the pelvis. Hardware sim adds disturbances in MuJoCo. Live timing depends on the device.',
+      '同一批输入下，52.2 万个关节目标的均方根差为 0.01148 弧度，最大差 1.455 弧度。独立闭环的骨盆终点最大相差 340 毫米。硬件扰动仅为仿真，计时结果受设备影响。'),
+    'x2/v91/README.md','x2/v91/results.csv');
   if(id==='cbwbt')return row('AgiBot X2 Ultra · MuJoCo 3.11.0',
     t('The two authored clips, five conditions and three seeds cover 15,000 tracking decisions. Native Python and Chrome completed all 30 runs with timing disabled.',
       '两个作者编写的动作、五种条件和三个种子，共 15,000 个跟踪决策。关闭计时后，原生 Python 与 Chrome 都完成了 30 局。'),

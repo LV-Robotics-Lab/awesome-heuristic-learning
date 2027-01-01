@@ -22,11 +22,11 @@
 .stage-head:has(.x2-scene) label:focus-within{outline:2px solid var(--action)}
 .stage-head:has(.x2-scene) option,.x2-source option{color:#1c201f;background:white}
 .stage:has(.x2-scene) .measure{padding-inline:13px;gap:10px;justify-content:space-between}
-.stage .stage-head:has(.x2-level){
+.stage .stage-head:has(:is(.x2-level,.x2-tracker)){
   grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.8fr) auto;
 }
-.stage-head:has(.x2-level) .x2-clip{grid-column:2 / span 2}
-.stage .stage-head:has(.x2-level) .elapsed{text-align:right;min-width:60px}
+.stage-head:has(:is(.x2-level,.x2-tracker)) .x2-clip{grid-column:2 / span 2}
+.stage .stage-head:has(:is(.x2-level,.x2-tracker)) .elapsed{text-align:right;min-width:60px}
 .x2-robot{background:radial-gradient(ellipse 58% 70% at 50% 45%,#32424b 0,#202c32 75%,#192328 100%)}
 .x2-overlay{
   pointer-events:none;position:absolute;inset:0;display:grid;grid-template-columns:1fr auto 1fr;
@@ -60,11 +60,11 @@
   font:12px/1.2 var(--mono);padding:0 8px;border:1px solid #556561;cursor:pointer;
 }
 @container stage (max-width:510px){
-  .stage .stage-head:has(.x2-level){
+  .stage .stage-head:has(:is(.x2-level,.x2-tracker)){
     position:static;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 69px;
   }
-  .stage .stage-head:has(.x2-level) .x2-clip{grid-column:2}
-  .stage .stage-head:has(.x2-level) .elapsed{
+  .stage .stage-head:has(:is(.x2-level,.x2-tracker)) .x2-clip{grid-column:2}
+  .stage .stage-head:has(:is(.x2-level,.x2-tracker)) .elapsed{
     position:absolute;top:auto;right:10px;bottom:98px;color:#dce4e2;
     padding:3px 6px;background:#131a1ebf;border-radius:5px;pointer-events:none;
     font-size:10.5px;min-width:0;z-index:2;
@@ -91,7 +91,7 @@
   .stage .stage-head:has(.x2-scene) select{padding-right:16px}
   .stage .stage-head:has(.x2-scene){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 51px}
   .stage .stage-head:has(.x2-scene) .elapsed{font-size:10.5px}
-  .stage .stage-head:has(.x2-level){grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) 62px}
+  .stage .stage-head:has(:is(.x2-level,.x2-tracker)){grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) 62px}
 }
 
 .x2-bend,.x2-reference{
@@ -99,6 +99,7 @@
   color:#dbe0de;font:500 11px/1.45 var(--mono);text-shadow:0 1px 2px #111;
 }
 .x2-reference{left:auto;right:12px;text-align:right;color:#a0dfff}
+.x2-bend{padding:2px 4px;background:#101a2094;border-radius:4px}
 .x2-bend span{display:block}
 .x2-bend .lit{color:#ffbe88}
 .stage .grasp-jump.x2-jump{
@@ -112,4 +113,16 @@
   .x2-bend,.x2-reference{font-size:10px}
   .stage .grasp-jump.x2-jump{bottom:57px;font-size:10px}
   .stage:has(.x2-jump) .x2-progress{bottom:42px}
+}
+
+@container stage (max-width:510px){
+  .stage .stage-head:has(.x2-tracker) .seed span{display:none}
+  .stage .stage-head:has(.x2-tracker) .seed{justify-content:center}
+  .stage .stage-head:has(.x2-tracker) .x2-tracker{grid-row:2;grid-column:3}
+  .stage .stage-head:has(.x2-tracker) .x2-budget{grid-row:2;grid-column:2}
+  .stage .stage-head:has(.x2-tracker) .x2-tracker select{padding-right:14px}
+}
+@container stage (max-width:330px){
+  .stage .stage-head:has(.x2-tracker) .x2-choice{font-size:11px;padding-inline:4px}
+  .stage .stage-head:has(.x2-tracker) .x2-choice select{padding-right:14px}
 }

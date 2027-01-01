@@ -107,26 +107,32 @@ function interfaceBox(view,t){
   const seen=()=>document.createElement('span');
   const actual=seen(),motor=seen(),plan=seen();
   bend.append(actual,motor,plan);
+  const sensed=seen();
   const progress=add('span','progress','');
   const spike=add('b','impact',t('Push · 0.5 m/s','推扰 · 0.5 米/秒'));
   spike.hidden=true;
   view.append(box);
-  return {box,toggle,refresh({step,result,hit,k,issued,sim,shove,loss,dropped,active,clip,leftKnee,requested,key},pair){
+  return {box,toggle,refresh({step,result,hit,k,issued,sim,shove,loss,dropped,active,clip,revision,sensorKnee,observerKnee,leftKnee,requested,key},pair){
     if(leftKnee){
+      if(revision===91){
+        if(!sensed.parentElement)bend.insertBefore(sensed,motor);
+        sensed.textContent=key==='C140'?t('Est. ','估计 ')+degree(observerKnee):t('Sensor ','读数 ')+degree(sensorKnee);
+        sensed.classList.toggle('lit',key==='C133'||key==='C140');
+      }
       actual.textContent=t('L knee ','左膝 ')+degree(leftKnee[0]);
       motor.textContent=t('Motor ','电机 ')+degree(leftKnee[1]);
       plan.textContent=t('Plan ','规划 ')+degree(requested);
       target.textContent=t('L knee ','左膝 ')+degree(leftKnee[2]);
-      actual.classList.toggle('lit',key==='E190');
-      motor.classList.toggle('lit',key==='E182'||key==='E188');
-      plan.classList.toggle('lit',key==='C82');
+      actual.classList.toggle('lit',revision===82?key==='E159':key==='E190');
+      motor.classList.toggle('lit',revision===82?key==='E151'||key==='E157':key==='E182'||key==='E188');
+      plan.classList.toggle('lit',key==='C82'||key==='C140'||key==='E143'||key==='E169');
     }
     toggle.textContent=pair?t('Overlay','重叠对比'):t('Side by side','并排对比');
     toggle.setAttribute('aria-pressed',String(!pair));
     box.classList.toggle('paired',pair);
     label.textContent=t('Robot','仿真机器人');
     goal.textContent=t('Target','参考动作');
-    const held=clip?active===false&&sim>0:issued<k;
+    const held=clip||revision?active===false&&sim>0:issued<k;
     const text=result?(result.done ? t('Complete','完成'):result.fail==='fell'?t('Fell','跌倒'):t('Stopped','停止')):
       (held&&step<500?t('Hold · ','保持 · '):'')+Math.floor(sim/4)+' / 500';
     if(progress.textContent!==text)progress.textContent=text;

@@ -70,7 +70,8 @@ export async function check({base,page,$,current,next,layout}){
   }
   await choose('clip','squat_and_reach');
   assert.equal(await $('[data-x2=level]').count(),0);
-  assert.equal((await current()).x2.key,'E135');
+  assert.equal((await current()).x2.key,'E159');
+  assert.equal((await current()).x2.revision,91);
   assert.ok(!page.url().includes('level='));
   console.log('Cross-robot UI · six rigs, source, calls, simulated push and sensor timing verified');
 }

@@ -13,6 +13,8 @@ The silver R1 balances under gravity. Blue shows the requested pose, aligned hor
 - The actual C++ planner, estimator, tracking law, limits and termination checks run in WebAssembly. `build.py` compiles the upstream units and extracts the control loop. `bridge.cc` replaces sockets, event descriptors and background threads with memory buffers and a single worker. It schedules results in virtual time with the authors’ seeded latency pairs. The display can suspend a C++ coroutine between operations. The browser driver ports the Python sensor packing, motor limits, interpolation and integration loop. The right panel summarizes operations in execution order. **Original** opens the unmodified published files.
 - The two-iteration optimizer keeps the portable solver and disables parallel execution. The browser run excludes the robot driver. The authors report [12 completions in 26 physical attempts](https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/README.md#L62) and two failures out of two on dance 81. No hardware test was performed here.
 
+The [v0.8 hardware clips](https://jiahuilei.com/blog/heuristic-mimic/) show motion 115 indoors and outdoors and motion 118 indoors. The authors did not report the total number of attempts for these clips. The 12/26 figure above applies to v0.3, the version you can run here.
+
 ## Four full runs
 
 | Dance | Published duration | Chrome duration | Native duration | Published error | Chrome error | Native error |

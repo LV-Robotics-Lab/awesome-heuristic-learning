@@ -306,7 +306,9 @@ window.postLinks = {
     "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
     "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
     "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
-    "Hardware video": "https://x.com/JiahuiLei1998/status/2138449133363200409"
+    "Hardware video": "https://x.com/JiahuiLei1998/status/2138449133363200409",
+    "V0.8 update": "https://x.com/JiahuiLei1998/status/2139027196782244342",
+    "V0.8 hardware": "https://x.com/JiahuiLei1998/status/2139028376988049850"
   },
   "elf3": {
     "Code": "https://github.com/MineSunshineone/elf3-heuristic-learning",

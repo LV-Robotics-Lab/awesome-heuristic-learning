@@ -43,10 +43,10 @@ async function visual(signal,assets,root){
 }
 
 export async function bundle(signal,shell=true,modelSpec=null){
-  const {manifest=assets,mapping=kernel,root=''}=modelSpec||{};
+  const {manifest=assets,mapping=kernel,root='',surface=root}=modelSpec||{};
   const [core,files,art]=await Promise.all([
     unpack(root+'tracker.bin',mapping,signal).then(WebAssembly.compile),
-    program(signal,manifest,root),shell?visual(signal,manifest,root):null
+    program(signal,manifest,root),shell?visual(signal,manifest,surface):null
   ]);
   return {core,files,art,bodies:manifest.bodies||35,mapping};
 }
@@ -122,6 +122,16 @@ export function reactor({core,files,bodies=35,mapping=kernel},py){
       matrixQuat(out,r){ptr=base;read(r,72);e.matrixQuat();write(out,base+72,32)},
       lag(){return e.lag()},
       planStatus(){return e.planStatus()},
+      sole(m,a,n,push){exchange(e.sole,m,a,n,push)},
+      stepX2(m,d,nominal,a,b,work,out,angles,filter,rows,sent,q,v,p,r,l,tick,k,n,h,palm,initial,deadline){
+        e.clearTrace();ptr=base;
+        const w=read(work,700*1024),y=read(out,31*8),x=read(angles,260*8),f=read(filter,8000*8);
+        const phase=e.stepX2(m,d,nominal,a,b,w,y,x,f,read(rows,k*72*8),read(sent,n*31*8),
+          read(q,h*38*8),read(v,h*37*8),read(p,h*42*8),read(r,h*56*8),read(l,h*42*8),
+          tick,k,n,h,palm,initial,deadline);
+        write(work,w,700*1024);write(out,y,31*8);write(filter,f,8000*8);
+        return phase;
+      },
       drive(m,d,a,b,work,filter,drives,rows,sent,q,v,p,r,l,out,tick,k,n,h,deadline){
         e.clearTrace();ptr=base;
         const storage=read(work,700*1024),f=read(filter,8000*8),motors=read(drives,3*31*8);

@@ -3993,6 +3993,14 @@
         "Motion tracking on a physical Unitree R1",
         "宇树 R1 实机动作跟踪"
       ]
+    },
+    {
+      "kind": "x",
+      "label": [
+        "V0.8 · Two motions on hardware",
+        "V0.8 · 真机完成两种动作"
+      ],
+      "source": "https://x.com/JiahuiLei1998/status/2139028376988049850"
     }
   ],
   "demoparty": [
@@ -4168,6 +4176,16 @@
         "同一条赛道上的四套 G1 控制器"
       ],
       "source": "https://x.com/dynolang/status/2138969873208459717"
+    }
+  ],
+  "hl-robodojo": [
+    {
+      "kind": "x",
+      "source": "https://x.com/yoomengw/status/2139022989173932066",
+      "label": [
+        "HL-RoboDojo · Two ARX X5 arms",
+        "HL-RoboDojo · 双臂 ARX X5"
+      ]
     }
   ]
 }

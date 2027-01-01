@@ -7992,8 +7992,8 @@
     "author": "Fengze Xie et al.",
     "year": 2026,
     "summary": [
-      "An AgiBot X2 Ultra follows a motion reference while a feedback controller places its feet and times the next jump.",
-      "智元 X2 Ultra 跟随参考动作，反馈控制器决定落脚位置和起跳时机。"
+      "Switch between two controllers as the AgiBot X2 Ultra dances or squats. Watch its knee follow the same reference with and without a delayed motor command.",
+      "让智元 X2 Ultra 跳舞或下蹲，切换两版控制器，观察电机指令有无延迟时膝关节怎样跟随同一条参考轨迹。"
     ],
     "links": {
       "Code": "https://github.com/fxxie2/cbwbt_blog",
@@ -8001,7 +8001,7 @@
       "Policy": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/controller.py",
       "Planner": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/plan.c",
       "X": "https://x.com/xie_fengze32905/status/2138193552928821454",
-      "Later X2 program": "https://github.com/fxxie2/cbwbt_blog/tree/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code/controllers/x2",
+      "Later X2 program": "https://github.com/fxxie2/cbwbt_blog/tree/1ea3412d004e88407d7dc9efed5748ae3e58a94d/code/controllers/x2",
       "Later X2 trials": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/README.md#L18-L26",
       "Six draws": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/numbers/data.json#L3-L957",
       "SuperMimic counts": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/numbers/data.json#L2155-L2342",
@@ -8011,11 +8011,12 @@
       "Ablations on X": "https://x.com/www1162506/status/2138951317989327182",
       "Ablation protocol": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/page.html#L85-L88",
       "Rules": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/numbers/data.json#L2766-L2787",
-      "Lookahead": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/numbers/data.json#L3380-L3413"
+      "Lookahead": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/numbers/data.json#L3380-L3413",
+      "Paired runs": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/x2/v91/paired.csv"
     },
     "detail": [
-      "Coding agents changed the program after simulated trials. The controller uses two small tables computed from the robot model for flips and handstands. The project also compares a learned controller and tests impacts during motion. After correcting the simulated floor, the authors report that the X2 program finished 222 of 282 LAFAN1 trials in the harder test. SuperMimic finished 274.",
-      "编程智能体根据仿真试验修改控制程序。空翻和倒立用到两张由机器人模型算出的小表。项目还与学习策略对比，并在运动中测试突然撞击。修正仿真地面后，作者报告 X2 程序在更难的 LAFAN1 测试中完成了 282 次中的 222 次，SuperMimic 完成了 274 次。"
+      "Coding agents refined the footwork after simulated trials. Two small tables computed from the robot model help with flips and handstands. In our 30 paired simulations of a dance and a squat sequence, both programs finished every run. The 91,074-byte version outscored the 82,355-byte version in 21 runs, though mean body position error rose from 38.35 to 44.43 mm. In a separate, harder LAFAN1 test with the corrected floor, the authors report 222/282 completions for X2 and 274/282 for SuperMimic.",
+      "编程智能体根据仿真反馈改进落脚策略。空翻和倒立用到两张由机器人模型算出的小表。我们对舞蹈和下蹲做了 30 组配对仿真，两版都全部完成。91,074 字节版有 21 组总分高于 82,355 字节版，但身体位置平均误差从 38.35 增至 44.43 毫米。另据作者报告，修正仿真地面后，在更难的 LAFAN1 测试中，X2 程序完成 222/282 次，SuperMimic 完成 274/282 次。"
     ],
     "scope": {
       "kind": "named",
@@ -8118,8 +8119,8 @@
     "author": "Jiahui Lei",
     "year": 2026,
     "summary": [
-      "A Unitree R1 follows four dances in simulation. On hardware the team reports 12 completions in 26 attempts. Both attempts at dance 81 failed.",
-      "宇树 R1 在仿真中完成四段舞蹈。团队报告真机 26 次尝试完成 12 次，第 81 号舞蹈两次都失败。"
+      "The v0.3 tracker follows four dances in MuJoCo. The team reported 12 completions in 26 physical attempts, with two falls in two attempts at dance 81.",
+      "v0.3 控制器在仿真中完成四段舞蹈。团队报告真机 26 次试验完成 12 次，81 号舞蹈尝试两次都跌倒。"
     ],
     "links": {
       "Code": "https://github.com/JiahuiLei/Heuristic-Mimic",
@@ -8130,15 +8131,20 @@
       "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
       "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
       "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
-      "Hardware video": "https://x.com/JiahuiLei1998/status/2138449133363200409"
+      "Hardware video": "https://x.com/JiahuiLei1998/status/2138449133363200409",
+      "V0.8 update": "https://x.com/JiahuiLei1998/status/2139027196782244342",
+      "V0.8 hardware": "https://x.com/JiahuiLei1998/status/2139028376988049850",
+      "115 outdoors": "https://jiahuilei.com/blog/heuristic-mimic/v0.8-115-outdoor.av1.mp4",
+      "115 indoors": "https://jiahuilei.com/blog/heuristic-mimic/v0.8-115-indoor.av1.mp4",
+      "118 indoors": "https://jiahuilei.com/blog/heuristic-mimic/v0.8-118-indoor.av1.mp4"
     },
     "detail": [
       "The input is a stream of target poses plus the robot’s joint and inertial measurements. Every 40 ms the planner can revise its torque plan. Every 4 ms the tracker corrects it using the estimated state. The simulator advances twice between motor commands.",
       "输入包括目标姿势序列、关节读数和惯性传感器读数。规划器每 40 毫秒有一次机会更新力矩计划，跟踪器每 4 毫秒根据估计状态修正指令。两次指令之间仿真推进两步。"
     ],
     "note": [
-      "The author shared this motion tracker under the locomotion challenge. The release includes the controller and simulator. Hardware requires a separate driver. The 12/26 figure covers all reported attempts and gives no separate zero-shot rate for a frozen policy.",
-      "作者在真机运动控制挑战下分享了这项动作跟踪工作。公开版本包含控制器和仿真器，真机还需独立驱动。12/26 是作者汇总的完成次数，无法由此计算冻结策略第一次上机的成功率。"
+      "The browser runs the public v0.3 controller. Three later hardware clips show one v0.8 tracker performing motion 115 indoors and outdoors and motion 118 indoors. The new clips give no trial total or zero-shot success rate.",
+      "浏览器运行开源的 v0.3。另三段真机视频使用同一套 v0.8 控制器，分别在室外和室内完成 115 号动作，在室内完成 118 号动作。新版视频没有给出总尝试次数或零样本成功率。"
     ],
     "scope": {
       "kind": "named",
@@ -11588,24 +11594,37 @@
       "HeuristicEEG · 跨被试脑电解码"
     ],
     "summary": [
-      "VexpaerW reports 69.46% accuracy for a program under 5 KB on a cross-subject decoding task using one EEG dataset.",
-      "VexpaerW 报告，一个不到 5 KB 的程序在一套脑电数据上做跨被试解码，准确率为 69.46%。"
+      "Can a program tell which hand someone imagines moving? On Shin2017A, programs capped at 5 KB averaged 69.46% accuracy across five folds. The primary analysis without a size limit reached 67.46%.",
+      "能从脑电信号判断一个人想象自己在动哪只手吗？在 Shin2017A 上，体积限制为 5 KB 的程序五折平均准确率为 69.46%，不限体积的主分析为 67.46%。"
     ],
     "detail": [
-      "The announcement leaves the dataset, subject split and neural baseline unspecified. The author plans to test additional datasets.",
-      "原帖没有指明所用数据集、受试者的分组方法或作为对照的神经网络。作者计划再测试其他数据集。"
+      "The test covered 1,740 trials from 29 people. Each fold held out different people. One program compares left and right signals in four frequency bands, then applies fitted weights. The differences from EEGNeX at 67.32% were statistically inconclusive.",
+      "实验包含 29 人的 1,740 次试验，每折留出不同的人做测试。其中一版程序在四个频段比较左右信号，再按拟合的权重打分。与 EEGNeX 的 67.32% 相比，差异尚无统计学定论。"
     ],
     "links": {
-      "X": "https://x.com/VexpaerW/status/2138917600361168993"
+      "Project": "https://github.com/vexpaer/HeuristicEEG/tree/d303d5e4be434be95d23929b4363c6a8281ba8f3",
+      "Shin2017A": "https://github.com/vexpaer/HeuristicEEG/blob/d303d5e4be434be95d23929b4363c6a8281ba8f3/shin2017a/README.md#L5-L38",
+      "Decoder": "https://github.com/vexpaer/HeuristicEEG/blob/d303d5e4be434be95d23929b4363c6a8281ba8f3/shin2017a/decode.py#L9-L27",
+      "Fold 1": "https://github.com/vexpaer/HeuristicEEG/blob/d303d5e4be434be95d23929b4363c6a8281ba8f3/shin2017a/models/fold0/HL5/predict.py",
+      "Model sizes": "https://github.com/vexpaer/HeuristicEEG/blob/d303d5e4be434be95d23929b4363c6a8281ba8f3/shin2017a/results/deployments.csv",
+      "PhysioNet-MI": "https://github.com/vexpaer/HeuristicEEG/blob/d303d5e4be434be95d23929b4363c6a8281ba8f3/physionet_mi/README.md#L15-L43",
+      "Results": "https://github.com/vexpaer/HeuristicEEG/blob/d303d5e4be434be95d23929b4363c6a8281ba8f3/results/visualization/candidate_metrics.csv",
+      "Article": "https://vexpaer.cmd.page/2027/01/01/heuristic-learning-eeg/",
+      "X": "https://x.com/VexpaerW/status/2138917600361168993",
+      "Follow-up": "https://x.com/VexpaerW/status/2139029903068852389"
     },
     "scope": {
       "kind": "named",
-      "source": "https://x.com/VexpaerW/status/2138917600361168993",
+      "source": "https://github.com/vexpaer/HeuristicEEG/blob/d303d5e4be434be95d23929b4363c6a8281ba8f3/README.md#L1-L5",
       "why": [
-        "VexpaerW explicitly cites Weng’s heuristic learning work. The available evidence is the author's preliminary result on a single dataset.",
-        "作者明确引用翁家翌的启发式学习工作。现有证据是作者在单套数据集上的初步结果。"
+        "Scores on training folds guide the search for executable signal-processing rules.",
+        "训练折上的得分引导程序搜索，得到可直接执行的信号处理规则。"
       ]
-    }
+    },
+    "note": [
+      "A separate four-class experiment on PhysioNet-MI achieved 64.61% balanced accuracy on 20 unseen participants. A later program chosen on validation reached 66.99% when the team reused those test data.",
+      "独立的 PhysioNet-MI 四分类实验在 20 名未见被试上取得 64.61% 的均衡准确率。后续依据验证集选出的程序在同一批测试数据上回顾性评估为 66.99%。"
+    ]
   },
   {
     "id": "heuristicbench",
@@ -12545,6 +12564,170 @@
       "why": [
         "A coding agent used feedback from simulated runs to tune 28 gait parameters, then compared the strongest candidates on additional starts.",
         "编程智能体根据仿真试跑结果调整 28 个步态参数，再更换开局比较候选策略。"
+      ]
+    }
+  },
+  {
+    "id": "chess-sense",
+    "category": "games",
+    "name": [
+      "ChessSense · How far ahead?",
+      "ChessSense · 多看几步的代价"
+    ],
+    "author": "Alex (@muse_0123)",
+    "year": 2027,
+    "summary": [
+      "ChessSense replaces the position evaluator inside Stockfish 12. With one move of lookahead and captures played out, its full table scored 63.8% of the points against the original neural evaluator. At 20,000 search nodes per move the table scored 30.7%.",
+      "ChessSense 替换了 Stockfish 12 的局面评估器。只往前看一步再算完吃子时，完整查表版与原神经网络评估器对弈，得分率为 63.8%。双方每步搜索 20,000 个节点时，查表版只拿到 30.7%。"
+    ],
+    "detail": [
+      "Each match covered 2,000 games, with half a point for a draw. Both sides used the same search. Self-play provided the examples for fitting the table. After each round, a coding agent used the match score against a handcrafted evaluator to revise the program.",
+      "两次对比各下 2,000 局，和棋各得半分。双方使用相同的搜索算法。查表参数由自我对弈样本拟合，编程智能体根据每轮对阵手工评估器的得分修改代码。"
+    ],
+    "note": [
+      "The browser coach uses a separate set of 40 rules. Stockfish’s neural evaluator scored moves to help fit their weights. At play time the coach uses the rules and a limited search.",
+      "浏览器教练另用 40 条规则。训练这些规则的权重时，Stockfish 的神经网络为候选着法打分。实战时教练按规则评分并做有限搜索。"
+    ],
+    "links": {
+      "Project": "https://github.com/muse0123/ChessSense/tree/eecf819d4433eabb52beb4c183c8f017dcf58e60",
+      "Match scores": "https://github.com/muse0123/ChessSense/blob/eecf819d4433eabb52beb4c183c8f017dcf58e60/research/results/network.csv",
+      "Full table": "https://github.com/muse0123/ChessSense/blob/eecf819d4433eabb52beb4c183c8f017dcf58e60/research/README.md#L74-L82",
+      "40 rules": "https://github.com/muse0123/ChessSense/blob/eecf819d4433eabb52beb4c183c8f017dcf58e60/extension/core/rules/rules40.js",
+      "Coach": "https://github.com/muse0123/ChessSense/blob/eecf819d4433eabb52beb4c183c8f017dcf58e60/extension/core/index.js",
+      "Teacher": "https://github.com/muse0123/ChessSense/blob/eecf819d4433eabb52beb4c183c8f017dcf58e60/research/README.md#L88-L102",
+      "Iterations": "https://github.com/muse0123/ChessSense/blob/eecf819d4433eabb52beb4c183c8f017dcf58e60/research/rounds.md#L5-L17",
+      "X": "https://x.com/muse_0123/status/2139023241863717102",
+      "Reply": "https://x.com/muse_0123/status/2139024668036145166"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/muse0123/ChessSense/blob/eecf819d4433eabb52beb4c183c8f017dcf58e60/README.md#L21-L23",
+      "why": [
+        "A coding agent revised the evaluator over five rounds using match scores. Self-play supplied positions for fitting the table.",
+        "编程智能体依据对弈得分迭代了五轮局面评估器，并利用自我对弈局面拟合评分表。"
+      ]
+    }
+  },
+  {
+    "id": "hl-robodojo",
+    "category": "control",
+    "name": [
+      "HL-RoboDojo · Two arms, 43 tasks",
+      "HL-RoboDojo · 双臂完成 43 项任务"
+    ],
+    "author": "Yumeng Wang",
+    "year": 2027,
+    "summary": [
+      "Two simulated ARX X5 arms share one Python controller across 43 tasks. It completed 841 of 1,075 episodes. A separate program for each task completed 1,028.",
+      "两台仿真 ARX X5 机械臂用一套 Python 程序处理 43 项任务，在 1,075 个回合中完成 841 个。为每项任务单写程序时，完成 1,028 个。"
+    ],
+    "detail": [
+      "GenKit v550 reads a short instruction, camera images and joint positions. It finds objects and chooses motions to pick, pour or insert them. It inserted the key on all 25 layouts but filled the pen holder on just four. The specialist filled it on 17.",
+      "GenKit v550 读取简短指令、相机图像和关节位置，定位物体后选择抓取、倾倒或插入等动作。插钥匙 25 次全部成功，装满笔筒只成功 4 次，专用程序完成了 17 次。"
+    ],
+    "note": [
+      "All 43 tasks informed development. Before ten of them were opened for practice, v445 and v448 each completed zero of 250 episodes on those tasks. The author reports some repeated layouts and reruns in the seed 0 results.",
+      "开发最终覆盖了全部 43 项任务。曾有 10 项留作未见测试，v445 和 v448 各测 250 局，均未成功。作者说明种子 0 的汇总包含部分重复布局和重跑。"
+    ],
+    "links": {
+      "Project": "https://github.com/yumeng-4213/hl-robodojo/tree/b34b06fb65caba8fa8361bee71a2b3f0d9de5c18",
+      "Code": "https://github.com/yumeng-4213/hl-robodojo/blob/b34b06fb65caba8fa8361bee71a2b3f0d9de5c18/general/GenKit/mind.py#L93-L130",
+      "Results": "https://github.com/yumeng-4213/hl-robodojo/blob/b34b06fb65caba8fa8361bee71a2b3f0d9de5c18/results/seed0.csv",
+      "Iterations": "https://github.com/yumeng-4213/hl-robodojo/blob/b34b06fb65caba8fa8361bee71a2b3f0d9de5c18/results/progress.csv",
+      "Held-out tasks": "https://github.com/yumeng-4213/hl-robodojo/blob/b34b06fb65caba8fa8361bee71a2b3f0d9de5c18/results/NOTES.md#L3-L13",
+      "Reruns": "https://github.com/yumeng-4213/hl-robodojo/blob/b34b06fb65caba8fa8361bee71a2b3f0d9de5c18/results/NOTES.md#L15-L24",
+      "Setup": "https://github.com/yumeng-4213/hl-robodojo/blob/b34b06fb65caba8fa8361bee71a2b3f0d9de5c18/README.md#L107-L130",
+      "X": "https://x.com/yoomengw/status/2139022989173932066"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/yumeng-4213/hl-robodojo/blob/b34b06fb65caba8fa8361bee71a2b3f0d9de5c18/README.md#L3-L5",
+      "why": [
+        "Wang explicitly credits heuristic learning. A coding agent uses simulation failures to revise the Python that drives both arms.",
+        "Wang 明确引用了启发式学习。编程智能体根据仿真失败修改控制双臂的 Python 程序。"
+      ]
+    }
+  },
+  {
+    "id": "walker2d-mass",
+    "category": "control",
+    "name": [
+      "Walker2d · A change of weight",
+      "Walker2d · 行走中途改变重量"
+    ],
+    "author": "chivee",
+    "year": 2027,
+    "summary": [
+      "What happens when a walker suddenly gets heavier or lighter? With online mass estimation, it reached 1,000 steps in 85 of 96 simulated trials. Turning off mass compensation cut this to 43.",
+      "行走途中突然变重或变轻，机器人能走下去吗？在 96 次仿真试验中，在线估计质量的控制器有 85 次走满 1,000 步。关闭质量补偿后只剩 43 次。"
+    ],
+    "detail": [
+      "During a stride, the simulator increases or decreases the mass and inertia of every body by 8% to 18% without warning. The program compares torso and swinging foot motion with predictions for 49 possible scales. It uses the estimate to adjust EnvPool’s Walker2d commands.",
+      "仿真器在未知时刻把所有刚体的质量与惯量同时调高或调低 8% 至 18%。程序用躯干和摆动脚的运动对照 49 种质量假设，据此调整 EnvPool 的 Walker2d 指令。"
+    ],
+    "note": [
+      "The original EnvPool policy reached 1,000 steps in seven of 48 heavier trials and 44 of 48 lighter trials. The adaptive version lasted 1,000 steps in 43 and 42 respectively. These 96 random trials are separate from the stress tests that selected difficult cases.",
+      "变重的 48 局中，原版走满 7 局，改进版走满 43 局。变轻时原版走满 44 局，改进版走满 42 局。这 96 局采用随机扰动，另有专门挑选困难情形的压力测试。"
+    ],
+    "links": {
+      "Project": "https://github.com/chivee/ppl-heustic/tree/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia",
+      "Code": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/policy.py#L84-L102",
+      "Estimator": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/posterior.py#L47-L106",
+      "Results": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/README.md#L46-L57",
+      "Logs": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/results/changes.jsonl",
+      "Stress tests": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/protocol.md",
+      "Development": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/development/README.md#L40-L53",
+      "Reproduction": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/reproduce.md",
+      "Ablation": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/world.py#L11-L77",
+      "Base layer": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/direct/policy.py",
+      "Versions": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/reproduce.md#L33",
+      "Frozen policy": "https://github.com/chivee/ppl-heustic/commit/74dd99b516dc1cbbe134bd480b8494e970176bf6"
+    },
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/chivee/ppl-heustic/blob/3da8450b3d77aa6071dc418e31183e31ab56139e/inertia/development/README.md#L40-L53",
+      "why": [
+        "The project extends an EnvPool heuristic. It searched for feedback gains in simulation and used human judgment to select among candidates.",
+        "这项工作扩展了 EnvPool 的启发式控制器，在仿真中搜索反馈增益，再由人工比较候选方案。"
+      ]
+    }
+  },
+  {
+    "id": "hl-policy-audit",
+    "category": "discovery",
+    "name": [
+      "HL Policy Audit · Delay and noise",
+      "HL Policy Audit · 延迟与噪声"
+    ],
+    "author": "Zihao Fan",
+    "year": 2026,
+    "summary": [
+      "Delay each action by one step. In six of 11 MuJoCo environments, the author reports higher mean return for EnvPool’s v2 programs than for the neural controls. Noisy sensors can reverse that advantage.",
+      "把每条动作指令延迟一步。作者报告，在 11 个 MuJoCo 环境中的 6 个，EnvPool v2 程序的平均回报高于神经网络对照。给传感器读数加噪声时，结果可能反过来。"
+    ],
+    "detail": [
+      "On Humanoid with a one-step delay, the program retained 28.7% of its usual return and TQC retained 7.5%. With Gaussian noise at a standard deviation of 0.05 in the observations, the figures were 5.7% and 73.9% respectively.",
+      "在 Humanoid 上，延迟一步时，代码策略保留正常回报的 28.7%，TQC 保留 7.5%。改成在观测上加入标准差为 0.05 的高斯噪声后，两者分别保留 5.7% 和 73.9%。"
+    ],
+    "note": [
+      "Each percentage uses the same policy’s own unperturbed return as its reference. The study also tests how removing individual branches affects recovery. The repository provides the scripts and figures. The reported scores lack public episode logs for a recount.",
+      "每个百分比的基准都是同一策略无扰动时的回报。研究还逐一移除代码分支，检查恢复能力如何变化。仓库提供脚本与图表，尚无逐局结果可供重新统计。"
+    ],
+    "links": {
+      "Project": "https://github.com/EZfan/hl-policy-audit/tree/f01af16142d1988925ec2e78d6c61c03f7082082",
+      "Study": "https://github.com/EZfan/hl-policy-audit/blob/f01af16142d1988925ec2e78d6c61c03f7082082/README.md#L25-L53",
+      "Code": "https://github.com/EZfan/hl-policy-audit/blob/f01af16142d1988925ec2e78d6c61c03f7082082/scripts/run_exp1_ood.py#L19-L110",
+      "Conditions": "https://github.com/EZfan/hl-policy-audit/blob/f01af16142d1988925ec2e78d6c61c03f7082082/src/hl_audit/perturbations.py#L63-L101",
+      "Retention": "https://github.com/EZfan/hl-policy-audit/blob/f01af16142d1988925ec2e78d6c61c03f7082082/scripts/plot_results.py#L68-L77",
+      "Baselines": "https://github.com/EZfan/hl-policy-audit/blob/f01af16142d1988925ec2e78d6c61c03f7082082/src/hl_audit/checkpoints.py#L24-L104",
+      "X": "https://x.com/D11PMINDER/status/2138183401844691371"
+    },
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://github.com/EZfan/hl-policy-audit/blob/f01af16142d1988925ec2e78d6c61c03f7082082/README.md#L3-L23",
+      "why": [
+        "The audit compares existing heuristic programs and trained policies under controlled changes to sensors and dynamics.",
+        "这组独立评测在受控的传感器与动力学扰动下，比较已有启发式程序和训练所得策略。"
       ]
     }
   }

@@ -2,7 +2,7 @@ import {text} from './world.js';
 
 // Public inputs, including the two little-endian payloads. Float32 values
 // below are printed as numbers that convert back to the exact original bits.
-function matrices(files){
+export function matrices(files){
   const bytes=files['controllers/x2/launch.dat'],buf=files['controllers/x2/rise.dat'];
   const launch=new Int8Array(bytes.buffer,bytes.byteOffset,bytes.length);
   const view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);

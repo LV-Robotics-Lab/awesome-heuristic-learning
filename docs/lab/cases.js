@@ -66,7 +66,7 @@ window.labCases = {
   jepa4948:['PiPER','PiPER','5 KB Robot','4,948 B','physics'],
   jepa999:['Cheng','Cheng','Zhenglin Cheng','999 B','physics'],
   code2jepa:['Code2JEPA','Code2JEPA','Code2JEPA','3,517 B','physics'],
-  cbwbt:['Motion tracking','动作跟踪','AgiBot X2 Ultra','82,355 B','physics'],
+  cbwbt:['Motion tracking','动作跟踪','AgiBot X2 Ultra','91,074 B','physics'],
   'kori-locomotion':['Swim & recover','游动与恢复','Kori · MuJoCo','Python','physics'],
   'kori-adroit':['Adroit Hand','Adroit 灵巧手','Relocate · Hammer','Python','physics'],
   'kori-transport':['Transport','协作搬箱','Four agents · VMAS','3,407 B','physics'],
