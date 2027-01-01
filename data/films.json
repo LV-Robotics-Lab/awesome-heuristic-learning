@@ -4139,5 +4139,15 @@
         "室内连续动作 · 种子 112，107 秒"
       ]
     }
+  ],
+  "microduck-zero": [
+    {
+      "kind": "x",
+      "source": "https://x.com/NickleLyu/status/2138974373260534009",
+      "label": [
+        "Microduck Zero · walking and sprinting in simulation",
+        "Microduck Zero · 仿真步行与冲刺"
+      ]
+    }
   ]
 }

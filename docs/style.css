@@ -148,3 +148,17 @@ nav .cite-action svg:not(#wave){width:17px;height:17px;stroke-width:2}
 @media(max-width:585px){nav #about,nav a[href$="#collection"]{display:none}}
 @media(max-width:451px){nav .repo span{display:none}.repo{min-width:29px}.repo img{width:21px;height:21px}.bar,nav{gap:10px}#lang{padding-left:10px}nav .cite-action{padding:0 9px}}
 @media(max-width:375px){nav .cite-action svg:not(#wave){display:none}.bar,nav{gap:7px}}
+
+.flight-edits{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.flight-edits caption{text-align:left;font-weight:600;font-size:16px;margin:22px 0 6px}
+.flight-edits :is(th,td){font-weight:inherit;text-align:inherit;padding:7px 6px;border-bottom:1px solid var(--line)}
+.flight-edits tr>:first-child{text-align:left;color:var(--dim)}
+.flight-edits thead{color:var(--dim);font-size:13px}
+.flight-edits tbody tr:last-child{font-weight:600;background:#fff2ea;color:#a9300a}
+#content .flight-compare{margin-top:22px}
+#content .flight-compare p{font-size:14px;margin-top:6px}
+.flight-compare a{font-weight:600;color:#a9300a;text-decoration:underline;text-underline-offset:3px;margin-right:4px}
+@media(max-width:460px){
+  .flight-edits,.flight-edits thead{font-size:12px}
+  .flight-edits :is(th,td){padding:7px 2px}
+}

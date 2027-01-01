@@ -132,6 +132,22 @@ function indexHref(anchor=''){
 function guideHref(dir){
   return './'+dir+'/'+(location.protocol==='file:'?'index.html':'')+tr('','?lang=zh');
 }
+function flightTable(edits){
+  const columns=tr(['Video','Edit','Lines','Finish rate','Lap'],['片中时间','修改轮次','行数','完赛率','单圈']);
+  const rows=edits.map(({at,edit,lines,finish,lap})=>
+    '<tr><td>'+format(at)+'</td><th scope="row">'+(edit??tr('Final','终版'))+'</th>'+
+    '<td>'+lines+'</td><td>'+finish+'%</td><td>'+(lap==null?'—':lap+' s')+'</td></tr>').join('');
+  return '<table class="flight-edits"><caption>'+tr('Four versions shown in the original video','原片中的四个版本')+'</caption>'+
+    '<thead><tr>'+columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>';
+}
+function flightComparisons(){
+  const link=(query,name)=>'<a href="?'+tr('','lang=zh&amp;')+query+'">'+name+' ↗</a>';
+  return '<section class="flight-compare"><h3>'+tr('Fly two other open-source controllers','运行另外两套开源飞控')+'</h3>'+
+    '<p>'+link('control=drone&amp;policy=live&amp;seed=250000#kori-locomotion','LSY Drone Racing')+' '+
+    tr('Watch the pilot correct its route when a gate moves.','看第二扇门偏离地图后，飞控怎样修正航线。')+'</p>'+
+    '<p>'+link('q4At=2687&amp;q4Cam=slot#q4flight','Q4')+' '+
+    tr('Inspect the 2.929 mm gap between the drone and a tilted gate.','从侧面观察机身与斜门之间 2.929 毫米的间隙。')+'</p></section>';
+}
 function studyLink(e){
   if(e.id==='kori')return '<a class="notes-run" href="'+guideHref('experiments')+'">'+tr('Browse 39 tasks ↗','浏览 39 项任务 ↗')+'</a>';
   if(e.topic==='solved-jepa')return '<a class="notes-run" href="'+guideHref('jepa')+'#'+e.id+'">'+tr('Compare JEPA policies ↗','JEPA 策略对比 ↗')+'</a>';
@@ -394,7 +410,9 @@ function openItem(key,autoplay=true,recording=''){
       (attached.length?'<div id="player"></div>':'')+
       (e.metric?'<h3>'+pick(e.metric)+'</h3>':'')+(e.id==='pong'?'':'<p>'+pick(e.summary)+'</p>')+
       (e.detail?'<p>'+pick(e.detail)+'</p>':'')+(e.id==='mnist'?'<div id="examples"></div>':'')+
-      (e.note?'<p class="note">'+pick(e.note)+'</p>':'')+'<div class="links">'+Object.entries(e.id==='pong'?{Report:e.links.Report,History:e.links.History}:e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
+      (e.flightEdits?flightTable(e.flightEdits):'')+
+      (e.note?'<p class="note">'+pick(e.note)+'</p>':'')+
+      (e.flightEdits?flightComparisons():'')+'<div class="links">'+Object.entries(e.id==='pong'?{Report:e.links.Report,History:e.links.History}:e.links).map(([l,u])=>external(u,sourceLabel(l))).join('')+'</div>';
     if(attached.length&&e.id!=='so101')setPlayer(e,attached[0],autoplay);
     if(e.id==='so101')armRecordings(e,recording,autoplay);
     else if(groupsOfClips)pixelSelector($('.clip-selectors'),groupsOfClips,k=>setPlayer(e,k),tr);

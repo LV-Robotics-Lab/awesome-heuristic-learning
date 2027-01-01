@@ -1,0 +1,1520 @@
+{
+  "pin": "dd550e4c0ac5128033f4c585c84a1679c9c413e8",
+  "browser": "159.0.8154.113",
+  "initial_states_verified": 3000,
+  "chrome_visual_decisions": {
+    "jepa": {
+      "line": 384,
+      "trials": 600,
+      "moves_per_trial": 0,
+      "waits_per_trial": {
+        "0": 368,
+        "1": 101,
+        "2": 53,
+        "3": 27,
+        "4": 12,
+        "5": 12,
+        "6": 7,
+        "7": 5,
+        "8": 3,
+        "9": 3,
+        "10": 4,
+        "11": 2,
+        "12": 1,
+        "14": 1,
+        "15": 1
+      },
+      "trials_with_wait": 232,
+      "trials_without_wait": 368
+    },
+    "jepa_perturbation": {
+      "line": 384,
+      "trials": 600,
+      "moves_per_trial": 2,
+      "waits_per_trial": {
+        "0": 365,
+        "1": 107,
+        "2": 46,
+        "3": 22,
+        "4": 24,
+        "5": 6,
+        "6": 10,
+        "7": 5,
+        "8": 4,
+        "9": 3,
+        "11": 2,
+        "12": 2,
+        "13": 2,
+        "14": 1,
+        "15": 1
+      },
+      "trials_with_wait": 235,
+      "trials_without_wait": 365
+    },
+    "airpods_insertion": {
+      "line": 363,
+      "trials": 600
+    },
+    "cube_turn": {
+      "line": 379,
+      "trials": 600
+    },
+    "marker_insertion": {
+      "line": 387,
+      "trials": 600
+    }
+  },
+  "fresh_worker_cases": [
+    "dev-0",
+    "dev-14",
+    "dev-3",
+    "dev-4",
+    "dev-6",
+    "perturbed-0",
+    "perturbed-1",
+    "perturbed-13",
+    "perturbed-15",
+    "perturbed-2",
+    "perturbed-350",
+    "perturbed-495",
+    "perturbed-684",
+    "perturbed-856",
+    "perturbed-94",
+    "standard-0",
+    "standard-1",
+    "standard-10",
+    "standard-15",
+    "standard-6"
+  ],
+  "total": {
+    "n": 3000,
+    "author": {
+      "passed": 2996,
+      "failures": [
+        "perturbed-94",
+        "perturbed-350",
+        "perturbed-684",
+        "perturbed-856"
+      ],
+      "actions": 27687888,
+      "images": 45631
+    },
+    "native": {
+      "passed": 2996,
+      "failures": [
+        "perturbed-94",
+        "perturbed-495",
+        "perturbed-684",
+        "perturbed-856"
+      ],
+      "actions": 28271366,
+      "images": 46830
+    },
+    "chrome": {
+      "passed": 2995,
+      "failures": [
+        "perturbed-94",
+        "perturbed-350",
+        "perturbed-495",
+        "perturbed-684",
+        "perturbed-856"
+      ],
+      "actions": 28719843,
+      "images": 47747
+    },
+    "author_native": {
+      "outcome": {
+        "00": 3,
+        "01": 1,
+        "10": 1,
+        "11": 2995
+      },
+      "disagreements": [
+        "perturbed-350",
+        "perturbed-495"
+      ],
+      "equal_action_counts": 1924,
+      "equal_camera_counts": 2594
+    },
+    "author_chrome": {
+      "outcome": {
+        "00": 4,
+        "01": 0,
+        "10": 1,
+        "11": 2995
+      },
+      "disagreements": [
+        "perturbed-495"
+      ],
+      "equal_action_counts": 1265,
+      "equal_camera_counts": 2361
+    },
+    "native_chrome": {
+      "outcome": {
+        "00": 4,
+        "01": 0,
+        "10": 1,
+        "11": 2995
+      },
+      "disagreements": [
+        "perturbed-350"
+      ],
+      "equal_action_counts": 1342,
+      "equal_camera_counts": 2460
+    }
+  },
+  "split": {
+    "standard": {
+      "overall": {
+        "n": 1000,
+        "author": {
+          "passed": 1000,
+          "failures": [],
+          "actions": 8986813,
+          "images": 14475
+        },
+        "native": {
+          "passed": 1000,
+          "failures": [],
+          "actions": 9157920,
+          "images": 14813
+        },
+        "chrome": {
+          "passed": 1000,
+          "failures": [],
+          "actions": 9354364,
+          "images": 15240
+        },
+        "author_native": {
+          "outcome": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 1000
+          },
+          "disagreements": [],
+          "equal_action_counts": 640,
+          "equal_camera_counts": 858
+        },
+        "author_chrome": {
+          "outcome": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 1000
+          },
+          "disagreements": [],
+          "equal_action_counts": 437,
+          "equal_camera_counts": 786
+        },
+        "native_chrome": {
+          "outcome": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 1000
+          },
+          "disagreements": [],
+          "equal_action_counts": 465,
+          "equal_camera_counts": 815
+        }
+      },
+      "tasks": {
+        "jepa": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 2582168,
+            "images": 5631
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 2666246,
+            "images": 5800
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 2795818,
+            "images": 6077
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 51,
+            "equal_camera_counts": 134
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 29,
+            "equal_camera_counts": 101
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 40,
+            "equal_camera_counts": 113
+          }
+        },
+        "cube_turn": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1152742,
+            "images": 537
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1152941,
+            "images": 539
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1140788,
+            "images": 530
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 182,
+            "equal_camera_counts": 196
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 161,
+            "equal_camera_counts": 191
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 163,
+            "equal_camera_counts": 189
+          }
+        },
+        "marker_insertion": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1077758,
+            "images": 600
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1077757,
+            "images": 600
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1077776,
+            "images": 600
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 197,
+            "equal_camera_counts": 200
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 166,
+            "equal_camera_counts": 200
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 167,
+            "equal_camera_counts": 200
+          }
+        },
+        "airpods_insertion": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 888314,
+            "images": 600
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 888317,
+            "images": 600
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 888276,
+            "images": 600
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 173,
+            "equal_camera_counts": 200
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 62,
+            "equal_camera_counts": 200
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 62,
+            "equal_camera_counts": 200
+          }
+        },
+        "jepa_perturbation": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3285831,
+            "images": 7107
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3372659,
+            "images": 7274
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3451706,
+            "images": 7433
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 37,
+            "equal_camera_counts": 128
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 19,
+            "equal_camera_counts": 94
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 33,
+            "equal_camera_counts": 113
+          }
+        }
+      }
+    },
+    "perturbed": {
+      "overall": {
+        "n": 1000,
+        "author": {
+          "passed": 996,
+          "failures": [
+            "perturbed-94",
+            "perturbed-350",
+            "perturbed-684",
+            "perturbed-856"
+          ],
+          "actions": 9675160,
+          "images": 16534
+        },
+        "native": {
+          "passed": 996,
+          "failures": [
+            "perturbed-94",
+            "perturbed-495",
+            "perturbed-684",
+            "perturbed-856"
+          ],
+          "actions": 9849016,
+          "images": 16911
+        },
+        "chrome": {
+          "passed": 995,
+          "failures": [
+            "perturbed-94",
+            "perturbed-350",
+            "perturbed-495",
+            "perturbed-684",
+            "perturbed-856"
+          ],
+          "actions": 9895685,
+          "images": 16984
+        },
+        "author_native": {
+          "outcome": {
+            "00": 3,
+            "01": 1,
+            "10": 1,
+            "11": 995
+          },
+          "disagreements": [
+            "perturbed-350",
+            "perturbed-495"
+          ],
+          "equal_action_counts": 626,
+          "equal_camera_counts": 871
+        },
+        "author_chrome": {
+          "outcome": {
+            "00": 4,
+            "01": 0,
+            "10": 1,
+            "11": 995
+          },
+          "disagreements": [
+            "perturbed-495"
+          ],
+          "equal_action_counts": 399,
+          "equal_camera_counts": 807
+        },
+        "native_chrome": {
+          "outcome": {
+            "00": 4,
+            "01": 0,
+            "10": 1,
+            "11": 995
+          },
+          "disagreements": [
+            "perturbed-350"
+          ],
+          "equal_action_counts": 426,
+          "equal_camera_counts": 838
+        }
+      },
+      "tasks": {
+        "jepa": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 2976780,
+            "images": 6764
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3050106,
+            "images": 6904
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3087698,
+            "images": 6999
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 50,
+            "equal_camera_counts": 149
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 26,
+            "equal_camera_counts": 116
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 42,
+            "equal_camera_counts": 133
+          }
+        },
+        "cube_turn": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1141483,
+            "images": 535
+          },
+          "native": {
+            "passed": 199,
+            "failures": [
+              "perturbed-495"
+            ],
+            "actions": 1141741,
+            "images": 534
+          },
+          "chrome": {
+            "passed": 199,
+            "failures": [
+              "perturbed-495"
+            ],
+            "actions": 1144561,
+            "images": 537
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 1,
+              "11": 199
+            },
+            "disagreements": [
+              "perturbed-495"
+            ],
+            "equal_action_counts": 188,
+            "equal_camera_counts": 197
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 1,
+              "11": 199
+            },
+            "disagreements": [
+              "perturbed-495"
+            ],
+            "equal_action_counts": 162,
+            "equal_camera_counts": 190
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 1,
+              "01": 0,
+              "10": 0,
+              "11": 199
+            },
+            "disagreements": [],
+            "equal_action_counts": 164,
+            "equal_camera_counts": 191
+          }
+        },
+        "marker_insertion": {
+          "n": 200,
+          "author": {
+            "passed": 198,
+            "failures": [
+              "perturbed-94",
+              "perturbed-350"
+            ],
+            "actions": 1080597,
+            "images": 600
+          },
+          "native": {
+            "passed": 199,
+            "failures": [
+              "perturbed-94"
+            ],
+            "actions": 1080589,
+            "images": 600
+          },
+          "chrome": {
+            "passed": 198,
+            "failures": [
+              "perturbed-94",
+              "perturbed-350"
+            ],
+            "actions": 1081093,
+            "images": 600
+          },
+          "author_native": {
+            "outcome": {
+              "00": 1,
+              "01": 1,
+              "10": 0,
+              "11": 198
+            },
+            "disagreements": [
+              "perturbed-350"
+            ],
+            "equal_action_counts": 190,
+            "equal_camera_counts": 200
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 2,
+              "01": 0,
+              "10": 0,
+              "11": 198
+            },
+            "disagreements": [],
+            "equal_action_counts": 132,
+            "equal_camera_counts": 200
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 1,
+              "01": 0,
+              "10": 1,
+              "11": 198
+            },
+            "disagreements": [
+              "perturbed-350"
+            ],
+            "equal_action_counts": 133,
+            "equal_camera_counts": 200
+          }
+        },
+        "airpods_insertion": {
+          "n": 200,
+          "author": {
+            "passed": 198,
+            "failures": [
+              "perturbed-684",
+              "perturbed-856"
+            ],
+            "actions": 886694,
+            "images": 600
+          },
+          "native": {
+            "passed": 198,
+            "failures": [
+              "perturbed-684",
+              "perturbed-856"
+            ],
+            "actions": 886687,
+            "images": 600
+          },
+          "chrome": {
+            "passed": 198,
+            "failures": [
+              "perturbed-684",
+              "perturbed-856"
+            ],
+            "actions": 886453,
+            "images": 600
+          },
+          "author_native": {
+            "outcome": {
+              "00": 2,
+              "01": 0,
+              "10": 0,
+              "11": 198
+            },
+            "disagreements": [],
+            "equal_action_counts": 167,
+            "equal_camera_counts": 200
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 2,
+              "01": 0,
+              "10": 0,
+              "11": 198
+            },
+            "disagreements": [],
+            "equal_action_counts": 61,
+            "equal_camera_counts": 200
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 2,
+              "01": 0,
+              "10": 0,
+              "11": 198
+            },
+            "disagreements": [],
+            "equal_action_counts": 58,
+            "equal_camera_counts": 200
+          }
+        },
+        "jepa_perturbation": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3589606,
+            "images": 8035
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3689893,
+            "images": 8273
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3695880,
+            "images": 8248
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 31,
+            "equal_camera_counts": 125
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 18,
+            "equal_camera_counts": 101
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 29,
+            "equal_camera_counts": 114
+          }
+        }
+      }
+    },
+    "dev": {
+      "overall": {
+        "n": 1000,
+        "author": {
+          "passed": 1000,
+          "failures": [],
+          "actions": 9025915,
+          "images": 14622
+        },
+        "native": {
+          "passed": 1000,
+          "failures": [],
+          "actions": 9264430,
+          "images": 15106
+        },
+        "chrome": {
+          "passed": 1000,
+          "failures": [],
+          "actions": 9469794,
+          "images": 15523
+        },
+        "author_native": {
+          "outcome": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 1000
+          },
+          "disagreements": [],
+          "equal_action_counts": 658,
+          "equal_camera_counts": 865
+        },
+        "author_chrome": {
+          "outcome": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 1000
+          },
+          "disagreements": [],
+          "equal_action_counts": 429,
+          "equal_camera_counts": 768
+        },
+        "native_chrome": {
+          "outcome": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 1000
+          },
+          "disagreements": [],
+          "equal_action_counts": 451,
+          "equal_camera_counts": 807
+        }
+      },
+      "tasks": {
+        "jepa": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 2632646,
+            "images": 5750
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 2734000,
+            "images": 5955
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 2859499,
+            "images": 6200
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 58,
+            "equal_camera_counts": 140
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 29,
+            "equal_camera_counts": 92
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 35,
+            "equal_camera_counts": 116
+          }
+        },
+        "cube_turn": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1132413,
+            "images": 534
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1132288,
+            "images": 535
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1123720,
+            "images": 531
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 188,
+            "equal_camera_counts": 199
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 161,
+            "equal_camera_counts": 193
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 158,
+            "equal_camera_counts": 192
+          }
+        },
+        "marker_insertion": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1074606,
+            "images": 600
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1074607,
+            "images": 600
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 1074625,
+            "images": 600
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 193,
+            "equal_camera_counts": 200
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 160,
+            "equal_camera_counts": 200
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 163,
+            "equal_camera_counts": 200
+          }
+        },
+        "airpods_insertion": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 888504,
+            "images": 600
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 888480,
+            "images": 600
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 888522,
+            "images": 600
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 173,
+            "equal_camera_counts": 200
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 61,
+            "equal_camera_counts": 200
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 64,
+            "equal_camera_counts": 200
+          }
+        },
+        "jepa_perturbation": {
+          "n": 200,
+          "author": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3297746,
+            "images": 7138
+          },
+          "native": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3435055,
+            "images": 7416
+          },
+          "chrome": {
+            "passed": 200,
+            "failures": [],
+            "actions": 3523428,
+            "images": 7592
+          },
+          "author_native": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 46,
+            "equal_camera_counts": 126
+          },
+          "author_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 18,
+            "equal_camera_counts": 83
+          },
+          "native_chrome": {
+            "outcome": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 200
+            },
+            "disagreements": [],
+            "equal_action_counts": 31,
+            "equal_camera_counts": 99
+          }
+        }
+      }
+    }
+  },
+  "misses": [
+    {
+      "case": "perturbed-94",
+      "task": "marker_insertion",
+      "seed": "9054819913455093415",
+      "author": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 5406,
+        "seconds": 10.812,
+        "black_z": 68.01,
+        "red_z": 66.56
+      },
+      "native": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 5406,
+        "seconds": 10.812,
+        "black_z": 68.01,
+        "red_z": 66.55
+      },
+      "chrome": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 5405,
+        "seconds": 10.81,
+        "stable": true,
+        "black_z": 68.02285634315385,
+        "red_z": 66.17377046822654,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "reason": [
+          "Red · axis 0.925 ≤ .96"
+        ],
+        "route": 387,
+        "detected": 0
+      }
+    },
+    {
+      "case": "perturbed-350",
+      "task": "marker_insertion",
+      "seed": "6527301450152714344",
+      "author": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 4876,
+        "seconds": 9.752,
+        "black_z": 67.6,
+        "red_z": 68.0
+      },
+      "native": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 4876,
+        "seconds": 9.752,
+        "black_z": 67.72,
+        "red_z": 68.0
+      },
+      "chrome": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 4876,
+        "seconds": 9.752,
+        "stable": true,
+        "black_z": 67.56575535439033,
+        "red_z": 67.99620972024617,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "reason": [
+          "Black · axis 0.958 ≤ .96"
+        ],
+        "route": 387,
+        "detected": 0
+      }
+    },
+    {
+      "case": "perturbed-495",
+      "task": "cube_turn",
+      "seed": "4638048242880648481",
+      "author": {
+        "success": true,
+        "frames": [
+          3,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 7249,
+        "seconds": 14.498,
+        "bimanual": true,
+        "turn": 90.0,
+        "turn_z": 99.61,
+        "z": 28.5
+      },
+      "native": {
+        "success": false,
+        "frames": [
+          4,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 10188,
+        "seconds": 20.376,
+        "bimanual": true,
+        "turn": 90.0,
+        "turn_z": 99.61,
+        "z": 28.5
+      },
+      "chrome": {
+        "success": false,
+        "frames": [
+          4,
+          0,
+          0
+        ],
+        "steps": 10188,
+        "seconds": 20.376,
+        "stable": true,
+        "bimanual": true,
+        "turn": 90.00000002006527,
+        "turn_z": 99.60535702922014,
+        "z": 28.497882286931503,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "reason": [
+          "Base drift 46.52 mm"
+        ],
+        "route": 379,
+        "detected": 0
+      }
+    },
+    {
+      "case": "perturbed-684",
+      "task": "airpods_insertion",
+      "seed": "8631568227702015098",
+      "author": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 4347,
+        "seconds": 8.694,
+        "x": 0.574,
+        "y": -0.562,
+        "z": 35.78,
+        "lid": -0.21,
+        "mate": 0.258,
+        "mate_side": -1,
+        "lean": 83.134
+      },
+      "native": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 4347,
+        "seconds": 8.694,
+        "x": 0.574,
+        "y": -0.562,
+        "z": 35.78,
+        "lid": -0.21,
+        "mate": 0.258,
+        "mate_side": -1,
+        "lean": 83.134
+      },
+      "chrome": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 4348,
+        "seconds": 8.696,
+        "stable": true,
+        "x": 0.8144498613519495,
+        "y": -0.8025048976366529,
+        "z": 35.94009406853557,
+        "lid": -0.21040571107783393,
+        "mate": 0.10381617871418139,
+        "mate_side": -1,
+        "lean": 82.80500544541877,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "reason": [
+          "Moved · tilt 82.81°"
+        ],
+        "route": 363,
+        "detected": 0
+      }
+    },
+    {
+      "case": "perturbed-856",
+      "task": "airpods_insertion",
+      "seed": "6771309111684058227",
+      "author": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 4262,
+        "seconds": 8.524,
+        "x": 3.45,
+        "y": -3.412,
+        "z": 36.91,
+        "lid": -0.21,
+        "mate": 0.0,
+        "mate_side": -1,
+        "lean": 80.764
+      },
+      "native": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 4262,
+        "seconds": 8.524,
+        "x": 3.45,
+        "y": -3.411,
+        "z": 36.91,
+        "lid": -0.21,
+        "mate": 0.0,
+        "mate_side": -1,
+        "lean": 80.764
+      },
+      "chrome": {
+        "success": false,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 4259,
+        "seconds": 8.518,
+        "stable": true,
+        "x": 3.7852006301314454,
+        "y": -3.729466900323204,
+        "z": 36.954632078355196,
+        "lid": -0.21040571107744446,
+        "mate": 1.0495598119066306e-05,
+        "mate_side": -1,
+        "lean": 80.6739892540759,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "reason": [
+          "Moved · slot error 3.79 mm",
+          "Moved · z 36.95 mm",
+          "Moved · tilt 80.67°"
+        ],
+        "route": 363,
+        "detected": 0
+      }
+    }
+  ],
+  "sha256": {
+    "lib.rs.txt": "a702dd7d2f3e36dcbd0f86ed25159ad45b72637e0fcbcad18560a06b7e4711d2",
+    "controller.wasm": "7450a00c4abdaff65f2ab01440140633c1f1ddf15aa29c88eb7d4cd36624439f",
+    "noise.wasm": "fbdf71c7c38815ec7b40688ef2e843222c276402f8465c13bb8668958895a473",
+    "files.json": "d3f3cb0f3da12f45027a4f9e8f3b75fa1cfc42193dbb5c3d37e738049605eade"
+  }
+}

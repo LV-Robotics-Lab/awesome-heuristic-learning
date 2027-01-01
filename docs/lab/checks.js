@@ -118,6 +118,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Climbing with the selected parameters ends at x = 2.107 m on Linux x86-64. Chrome and macOS trigger protection at tick 2,201. These are simulations. The video shows the authors’ hardware.',
       '发布参数上楼时，Linux x86-64 终点 x 为 2.107 米。Chrome 和 macOS 在第 2,201 拍触发保护。这里运行仿真，视频中是真机。'),
     's10piper/README.md','s10piper/verification.json');
+  if(id==='zllm-gait')return row(t('zLLM Gait · Berkeley Humanoid Lite','zLLM 步态 · Berkeley Humanoid Lite'),
+    t('The native C controller runs as Wasm. It sees quantized sensors and delayed images. On indoor circuit 112, native and Chrome both cleared four stages in 27,001 ticks, traveling 35.184 m and 35.149 m.',
+      '网页用 Wasm 执行 native 路径的 C 控制器，输入为量化传感数据和延迟图像。室内联程 112 中，原生和 Chrome 都用 27,001 拍通过四段，位移分别为 35.184 米和 35.149 米。'),
+    t('All commands matched over 480,579 ticks with identical input. With independent sensing and dynamics, 44 of 48 verdicts agreed. On outdoor 2304, the native run completed its roll, while Chrome fell. We tested simulation with a fixed clock. Zephyr on QEMU and physical hardware remain untested.',
+      '相同输入下，480,579 拍的指令逐位一致。两端独立感知和仿真时，48 组中有 44 组判定相同。户外 2304 的原生运行完成后滚翻，Chrome 跌倒。核验使用固定时钟仿真，未测 QEMU 上的 Zephyr 或实体硬件。'),
+    'zllm-gait/README.md','zllm-gait/results.json',t('Trial data','逐局数据'));
   if(id==='o1')return row(t('O1 · Supervised terrain feedback','O1 · 有监督地形反馈'),
     t('At 0.40 m/s and μ = 0.80, Node, Chrome and native MuJoCo recorded no fall in 15 of 16 test windows. All three fell at 3.74 s over the 22 cm gap. On 8,517 Chrome sensor frames, all 246,993 outputs agreed with NumPy within the author’s tolerance.',
       '速度指令 0.40 m/s、摩擦系数 0.80。Node、Chrome 和原生 MuJoCo 在 16 个测试时窗中均有 15 个未跌倒，22 cm 沟槽均于 3.74 秒跌倒。将 Chrome 的 8,517 帧观测交给 NumPy，246,993 个输出都在作者容差内。'),
@@ -885,6 +891,13 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('On independent starts, Chrome and native agreed on all 324 decisions, including 216 passes. Only 28 runs matched in length. The study released 324 records without the original starts.',
       '原研究发布了 324 条记录，未附原始开局。这里另选开局，Chrome 与原生 324 局成败一致，各通过 216 局。仅 28 局步数相同。'),
     'green-j/README.md','green-j/verification.json');
+  if(id==='pochen-jepa')return row('Po · 38,671 B · Rust · MuJoCo 4.2.0',
+    t('Five tasks, 3,000 public starts. Po and native each pass 2,996. Chrome passes 2,995. All three pass every standard and development trial.',
+      '五项任务公开 3,000 个开局，作者与原生各通过 2,996 局，Chrome 通过 2,995 局。三者在标准集和开发集都全过。'),
+    t('Rust decisions run as Wasm. A worker replaces the native thread and ports the evaluator. WebGL pixels can differ. Under wider perturbations, only native passes marker #350 and only Po passes cube #495.',
+      'Rust 决策编译为 Wasm，工作线程替换原生线程并移植评分逻辑。WebGL 像素存在差异。加大扰动后，插笔 #350 仅原生通过，方块 #495 仅作者通过。'),
+    'pochen-jepa/README.md','pochen-jepa/trials.csv');
+
   if(id==='jepa2265'||id==='jepa1593')return row('Brian × JEPA RGB',
     t('Both programs ran on the same 17 starts across five tasks. Chrome matched all 34 published verdicts and per-camera image counts, including four starts where the programs disagreed.',
       '两份程序分别运行同一组 17 个起点，覆盖五类任务。Chrome 的 34 次结果和各相机取帧数均符合公开记录，含两个程序结果不同的四个起点。'),

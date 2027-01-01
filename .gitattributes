@@ -20,3 +20,6 @@ docs/lab/algodig/upstream/*.py.txt -text whitespace=cr-at-eol linguist-vendored
 
 # Preserve the upstream RLPy license shipped with the Acrobot simulation.
 docs/lab/classic/gauges/LICENSE-RLPy.txt -whitespace linguist-vendored
+
+# Preserve the upstream Rust standard library notice as distributed.
+tools/pochen-jepa/COPYRIGHT-library.html.txt -whitespace linguist-vendored

@@ -36,7 +36,9 @@ window.postLinks = {
     "Code": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper",
     "X": "https://x.com/StuYt1111/status/2138682794179981569",
     "Challenge reply": "https://x.com/RunhanH/status/2138781631284494794",
-    "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161"
+    "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
+    "Hardware trials": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/71750141d71f65c1417335d97cf8d5ebb892d70f/README.md#L43-L59",
+    "Trial update": "https://x.com/StuYt1111/status/2138962703473344747"
   },
   "jethexa": {
     "Code": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/policy.py",
@@ -369,5 +371,9 @@ window.postLinks = {
     "Code": "https://github.com/rlacombe/LLM-Calibration/blob/cba3b29caa79bc4a5dd162c442818038a6625c9a/xp/xp-20250526/o3-synthetic-heuristic.py",
     "Author reply": "https://x.com/rlacombe/status/2138935140210610590",
     "Weng’s post": "https://x.com/Trinkle23897/status/2136741783677829219"
+  },
+  "huang-control-code": {
+    "X": "https://x.com/wenlong_huang/status/2138044822535749908",
+    "Pen spin": "https://x.com/Trinkle23897/status/2137789994047852852"
   }
 };

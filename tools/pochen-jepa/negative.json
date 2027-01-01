@@ -1,0 +1,521 @@
+[
+  {
+    "case": "dev-3",
+    "native": {
+      "task": "jepa",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 0,
+        "seconds": 0,
+        "mm": 381.214,
+        "deg": 31.521,
+        "shifts": 0
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 5425,
+        "seconds": 10.85,
+        "mm": 381.214,
+        "deg": 31.521,
+        "shifts": 0,
+        "requests": 3
+      }
+    },
+    "chrome": {
+      "task": "jepa",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "seconds": 0,
+        "stable": true,
+        "mm": 381.21358886482864,
+        "deg": 31.52078637973297,
+        "shifts": 0,
+        "clear": true,
+        "target": false,
+        "warnings": false
+      },
+      "live": {
+        "success": true,
+        "frames": [
+          13,
+          6,
+          7
+        ],
+        "steps": 12400,
+        "seconds": 24.8,
+        "stable": true,
+        "mm": 2.5469024409869423,
+        "deg": 0.1375241793184144,
+        "shifts": 0,
+        "clear": true,
+        "target": true,
+        "warnings": false,
+        "requests": 26
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 5425,
+        "seconds": 10.85,
+        "stable": true,
+        "mm": 381.2135920103355,
+        "deg": 31.520786379726566,
+        "shifts": 0,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "requests": 3
+      }
+    }
+  },
+  {
+    "case": "dev-4",
+    "native": {
+      "task": "cube_turn",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 0,
+        "seconds": 0,
+        "bimanual": false,
+        "turn": 0,
+        "turn_z": 0,
+        "z": 28.5
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 5425,
+        "seconds": 10.85,
+        "bimanual": false,
+        "turn": 0,
+        "turn_z": 0,
+        "z": 28.5,
+        "requests": 3
+      }
+    },
+    "chrome": {
+      "task": "cube_turn",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "seconds": 0,
+        "stable": true,
+        "bimanual": false,
+        "turn": 0,
+        "turn_z": 0,
+        "z": 28.5,
+        "clear": true,
+        "target": false,
+        "warnings": false
+      },
+      "live": {
+        "success": true,
+        "frames": [
+          2,
+          0,
+          0
+        ],
+        "steps": 4418,
+        "seconds": 8.836,
+        "stable": true,
+        "bimanual": true,
+        "turn": 90.00000001759844,
+        "turn_z": 104.27440800049544,
+        "z": 28.49785956522406,
+        "clear": true,
+        "target": true,
+        "warnings": false,
+        "requests": 2
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 5425,
+        "seconds": 10.85,
+        "stable": true,
+        "bimanual": false,
+        "turn": -1.834799505565484e-8,
+        "turn_z": 0,
+        "z": 28.497859565224097,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "requests": 3
+      }
+    }
+  },
+  {
+    "case": "dev-0",
+    "native": {
+      "task": "marker_insertion",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 0,
+        "seconds": 0,
+        "black_z": 8,
+        "red_z": 8
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 5425,
+        "seconds": 10.85,
+        "black_z": 7.99,
+        "red_z": 7.99,
+        "requests": 3
+      }
+    },
+    "chrome": {
+      "task": "marker_insertion",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "seconds": 0,
+        "stable": true,
+        "black_z": 8,
+        "red_z": 8,
+        "clear": true,
+        "target": false,
+        "warnings": false
+      },
+      "live": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 5396,
+        "seconds": 10.792,
+        "stable": true,
+        "black_z": 68.2409191170008,
+        "red_z": 67.99621789267195,
+        "clear": true,
+        "target": true,
+        "warnings": false,
+        "requests": 3
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 5425,
+        "seconds": 10.85,
+        "stable": true,
+        "black_z": 7.99334208635699,
+        "red_z": 7.993342086356988,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "requests": 3
+      }
+    }
+  },
+  {
+    "case": "dev-6",
+    "native": {
+      "task": "airpods_insertion",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 0,
+        "seconds": 0,
+        "x": -246.895,
+        "y": 187.367,
+        "z": 7,
+        "lid": 105.997,
+        "mate": 0,
+        "mate_side": -1,
+        "lean": 80.582
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 5425,
+        "seconds": 10.85,
+        "x": -246.898,
+        "y": 187.362,
+        "z": 6.99,
+        "lid": 106.234,
+        "mate": 0,
+        "mate_side": -1,
+        "lean": 80.604,
+        "requests": 3
+      }
+    },
+    "chrome": {
+      "task": "airpods_insertion",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "seconds": 0,
+        "stable": true,
+        "x": -246.89520331069716,
+        "y": 187.3668636004122,
+        "z": 7,
+        "lid": 105.9971920992023,
+        "mate": 3.972054645195637e-15,
+        "mate_side": -1,
+        "lean": 80.58197278004569,
+        "clear": true,
+        "target": false,
+        "warnings": false
+      },
+      "live": {
+        "success": true,
+        "frames": [
+          1,
+          1,
+          1
+        ],
+        "steps": 4382,
+        "seconds": 8.764,
+        "stable": true,
+        "x": -0.0004333465794150726,
+        "y": 0.00047314840619883114,
+        "z": 35.356224959600894,
+        "lid": -0.21040571107796915,
+        "mate": 3.539249927084726e-7,
+        "mate_side": -1,
+        "lean": 5.177419317934325,
+        "clear": true,
+        "target": true,
+        "warnings": false,
+        "requests": 3
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 5425,
+        "seconds": 10.85,
+        "stable": true,
+        "x": -246.89811122182996,
+        "y": 187.36232232547187,
+        "z": 6.988235608352613,
+        "lid": 106.23422807190741,
+        "mate": 3.519901696821657e-7,
+        "mate_side": -1,
+        "lean": 80.60354525560311,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "requests": 3
+      }
+    }
+  },
+  {
+    "case": "dev-14",
+    "native": {
+      "task": "jepa_perturbation",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 0,
+        "seconds": 0,
+        "mm": 170.37,
+        "deg": 17.191,
+        "shifts": 0
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 5425,
+        "seconds": 10.85,
+        "mm": 186.175,
+        "deg": 17.839,
+        "shifts": 1,
+        "requests": 3
+      },
+      "stale": {
+        "success": false,
+        "frames": [
+          1,
+          34,
+          2
+        ],
+        "stable": true,
+        "clear": true,
+        "steps": 22910,
+        "seconds": 45.82,
+        "mm": 460.949,
+        "deg": 11.932,
+        "shifts": 2,
+        "requests": 71
+      }
+    },
+    "chrome": {
+      "task": "jepa_perturbation",
+      "still": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "seconds": 0,
+        "stable": true,
+        "mm": 170.370004954966,
+        "deg": 17.19111147229809,
+        "shifts": 0,
+        "clear": true,
+        "target": false,
+        "warnings": false
+      },
+      "live": {
+        "success": true,
+        "frames": [
+          17,
+          10,
+          10
+        ],
+        "steps": 17398,
+        "seconds": 34.796,
+        "stable": true,
+        "mm": 3.1694351317882186,
+        "deg": 0.6513529745785425,
+        "shifts": 2,
+        "clear": true,
+        "target": true,
+        "warnings": false,
+        "requests": 37
+      },
+      "gray": {
+        "success": false,
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "steps": 5425,
+        "seconds": 10.85,
+        "stable": true,
+        "mm": 186.17510419272094,
+        "deg": 17.839337195814988,
+        "shifts": 1,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "requests": 3
+      },
+      "stale": {
+        "success": false,
+        "frames": [
+          1,
+          34,
+          2
+        ],
+        "steps": 22910,
+        "seconds": 45.82,
+        "stable": true,
+        "mm": 460.9485557925631,
+        "deg": 11.931795146734832,
+        "shifts": 2,
+        "clear": true,
+        "target": false,
+        "warnings": false,
+        "requests": 71
+      }
+    }
+  }
+]

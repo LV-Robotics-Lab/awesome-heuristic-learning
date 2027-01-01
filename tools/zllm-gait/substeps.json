@@ -1,0 +1,1150 @@
+[
+  {
+    "name": "flat-step-112",
+    "plant": "electric",
+    "count": 2251,
+    "free": {
+      "qpos": {
+        "first": [
+          2,
+          5,
+          3.469446951953614e-18
+        ],
+        "exceed": 92,
+        "peak": 0.00015349360901337612,
+        "where": [
+          96,
+          14
+        ],
+        "changed": 95
+      },
+      "qvel": {
+        "first": [
+          2,
+          24,
+          3.6637359812630166e-15
+        ],
+        "exceed": 93,
+        "peak": 0.10005822252072183,
+        "where": [
+          34,
+          21
+        ],
+        "changed": 95
+      },
+      "torque": {
+        "first": [
+          2,
+          18,
+          2.1367976832387114e-13
+        ],
+        "exceed": 93,
+        "peak": 0.3938003605638677,
+        "where": [
+          80,
+          17
+        ],
+        "changed": 95
+      },
+      "report": {
+        "first": [
+          2,
+          147,
+          3163064460
+        ],
+        "exceed": 11,
+        "peak": 3175506372,
+        "where": [
+          3,
+          66
+        ],
+        "changed": 11
+      },
+      "sent": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "launch": [
+        {
+          "step": 1,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 2,
+          "position": 3.469446951953614e-18,
+          "velocity": 3.6637359812630166e-15,
+          "torque": 2.1367976832387114e-13
+        },
+        {
+          "step": 3,
+          "position": 8.361228376330132e-13,
+          "velocity": 1.6722406805634582e-9,
+          "torque": 9.768508586055491e-8
+        },
+        {
+          "step": 4,
+          "position": 2.0460935723498608e-10,
+          "velocity": 4.075464668275297e-7,
+          "torque": 0.000023749142886442254
+        },
+        {
+          "step": 5,
+          "position": 5.4786946562801475e-8,
+          "velocity": 0.00010998311183430453,
+          "torque": 0.0066755348304113615
+        },
+        {
+          "step": 6,
+          "position": 4.866645897556865e-7,
+          "velocity": 0.0009797167338705553,
+          "torque": 0.03605335927845423
+        },
+        {
+          "step": 7,
+          "position": 0.000001070329544494708,
+          "velocity": 0.0016966664009826537,
+          "torque": 0.04812860656365442
+        },
+        {
+          "step": 8,
+          "position": 0.0000019815350923067185,
+          "velocity": 0.0027148596040546752,
+          "torque": 0.061480975793719785
+        }
+      ],
+      "steps": 96
+    },
+    "sameState": {
+      "qpos": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "qvel": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "torque": {
+        "first": [
+          2,
+          18,
+          2.1367976832387114e-13
+        ],
+        "exceed": 18005,
+        "peak": 0.44996890461166905,
+        "where": [
+          2758,
+          19
+        ],
+        "changed": 18007
+      },
+      "report": {
+        "first": [
+          2,
+          69,
+          2156280288
+        ],
+        "exceed": 2250,
+        "peak": 3195677883,
+        "where": [
+          40,
+          93
+        ],
+        "changed": 2250
+      },
+      "sent": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "launch": [
+        {
+          "step": 1,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 2,
+          "position": 0,
+          "velocity": 0,
+          "torque": 2.1367976832387114e-13
+        },
+        {
+          "step": 3,
+          "position": 0,
+          "velocity": 0,
+          "torque": 9.745423167062395e-8
+        },
+        {
+          "step": 4,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.00002371547343869851
+        },
+        {
+          "step": 5,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.00627979068154378
+        },
+        {
+          "step": 6,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.03549524426263275
+        },
+        {
+          "step": 7,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.05133859228634554
+        },
+        {
+          "step": 8,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.029421844980202692
+        }
+      ],
+      "steps": 18008
+    },
+    "chrome": "159.0.8154.113",
+    "math": {
+      "steps": 64,
+      "axes": 22,
+      "portable": {
+        "ops": [],
+        "peak": 0.20772371348224128,
+        "changed": 1371,
+        "first": {
+          "substep": 2,
+          "axis": 1,
+          "ref": -0.029011546500457393,
+          "observed": -0.029011546500457397,
+          "gap": 3.469446951953614e-18
+        },
+        "hash": "66bfc674b5a8a3592acca88cbf356e4285bb69d06a1c77d69794f82c2048b48d"
+      },
+      "exp": {
+        "ops": [
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 901
+          }
+        ],
+        "peak": 0.24901141224374213,
+        "changed": 1263,
+        "first": {
+          "substep": 2,
+          "axis": 1,
+          "ref": -0.029011546500457393,
+          "observed": -0.029011546500457397,
+          "gap": 3.469446951953614e-18
+        },
+        "hash": "4bb79f60968deac7fb194f07ce52d6b0407b79dd8b7e70e9f3bee445fbc65187"
+      },
+      "trig": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1036
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          }
+        ],
+        "peak": 0.24141813390929623,
+        "changed": 1370,
+        "first": {
+          "substep": 2,
+          "axis": 4,
+          "ref": 0.09236801262992506,
+          "observed": 0.09236801262992396,
+          "gap": 1.096345236817342e-15
+        },
+        "hash": "ec98ed9ee1b5486e2522fb8afe6b3c02a3ae50d61f9999ad57048cafa2cc0d3a"
+      },
+      "tanh": {
+        "ops": [
+          {
+            "name": "tanh",
+            "calls": 2816,
+            "changed": 565
+          }
+        ],
+        "peak": 0.20772371348224128,
+        "changed": 1371,
+        "first": {
+          "substep": 2,
+          "axis": 1,
+          "ref": -0.029011546500457393,
+          "observed": -0.029011546500457397,
+          "gap": 3.469446951953614e-18
+        },
+        "hash": "4576c9190280643ea5e6a18fca9fdfffb4f6bbefa3efb7aecf9de401b294e6da"
+      },
+      "all": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1036
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          },
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 817
+          },
+          {
+            "name": "log",
+            "calls": 705,
+            "changed": 0
+          },
+          {
+            "name": "tanh",
+            "calls": 2816,
+            "changed": 558
+          },
+          {
+            "name": "fmod",
+            "calls": 38082,
+            "changed": 0
+          },
+          {
+            "name": "hypot",
+            "calls": 7040,
+            "changed": 887
+          }
+        ],
+        "peak": 0.08762312544412976,
+        "changed": 811,
+        "first": {
+          "substep": 5,
+          "axis": 11,
+          "ref": 0.019405376877763343,
+          "observed": 0.019405376877763336,
+          "gap": 6.938893903907228e-18
+        },
+        "hash": "717abc887cb8f9d6e253d13a014f0d6fafc95c437fa8d05bea0908d793a787dc"
+      },
+      "paired": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1005
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          }
+        ],
+        "peak": 0.24141813390929623,
+        "changed": 1370,
+        "first": {
+          "substep": 2,
+          "axis": 4,
+          "ref": 0.09236801262992506,
+          "observed": 0.09236801262992396,
+          "gap": 1.096345236817342e-15
+        },
+        "hash": "263db6e87ac93f6c12a2cee6fa3f24f69c5d3b16c44ce9365c6d49a9b420a500"
+      },
+      "pairedExp": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1005
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          },
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 829
+          }
+        ],
+        "peak": 4.440892098500626e-16,
+        "changed": 93,
+        "first": {
+          "substep": 2,
+          "axis": 4,
+          "ref": 0.09236801262992506,
+          "observed": 0.09236801262992504,
+          "gap": 1.3877787807814457e-17
+        },
+        "hash": "c8d370dddc7a17cb3bc641f3b6dcd9e91f8e4eca91f047410ffa5dbcabcb2fd5"
+      },
+      "pairedExpTanh": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1005
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          },
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 829
+          },
+          {
+            "name": "tanh",
+            "calls": 2816,
+            "changed": 557
+          }
+        ],
+        "peak": 0,
+        "changed": 0,
+        "first": null,
+        "hash": "55a80140f8719567745a2f41b2713a485b01caefc2fbeec747fdf8b3ead27ec5"
+      },
+      "pairedAll": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1005
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          },
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 829
+          },
+          {
+            "name": "log",
+            "calls": 705,
+            "changed": 0
+          },
+          {
+            "name": "tanh",
+            "calls": 2816,
+            "changed": 557
+          },
+          {
+            "name": "fmod",
+            "calls": 38082,
+            "changed": 0
+          },
+          {
+            "name": "hypot",
+            "calls": 7040,
+            "changed": 881
+          }
+        ],
+        "peak": 0,
+        "changed": 0,
+        "first": null,
+        "hash": "55a80140f8719567745a2f41b2713a485b01caefc2fbeec747fdf8b3ead27ec5"
+      }
+    }
+  },
+  {
+    "name": "flat-step-112",
+    "plant": "ideal",
+    "count": 2251,
+    "free": {
+      "qpos": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "qvel": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "torque": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "report": {
+        "first": [
+          2,
+          111,
+          2183931478
+        ],
+        "exceed": 11,
+        "peak": 3170459396,
+        "where": [
+          12,
+          105
+        ],
+        "changed": 11
+      },
+      "sent": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "launch": [
+        {
+          "step": 1,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 2,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 3,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 4,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 5,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 6,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 7,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 8,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        }
+      ],
+      "steps": 96
+    },
+    "sameState": {
+      "qpos": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "qvel": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "torque": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "report": {
+        "first": [
+          2,
+          111,
+          2183931478
+        ],
+        "exceed": 2250,
+        "peak": 3193280276,
+        "where": [
+          298,
+          93
+        ],
+        "changed": 2250
+      },
+      "sent": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "launch": [
+        {
+          "step": 1,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 2,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 3,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 4,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 5,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 6,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 7,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 8,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        }
+      ],
+      "steps": 18008
+    },
+    "chrome": "159.0.8154.113"
+  },
+  {
+    "name": "flat-roll-112",
+    "plant": "electric",
+    "count": 3001,
+    "free": {
+      "qpos": {
+        "first": [
+          2,
+          5,
+          3.469446951953614e-18
+        ],
+        "exceed": 92,
+        "peak": 0.00015349360901337612,
+        "where": [
+          96,
+          14
+        ],
+        "changed": 95
+      },
+      "qvel": {
+        "first": [
+          2,
+          24,
+          3.6637359812630166e-15
+        ],
+        "exceed": 93,
+        "peak": 0.10005822252072183,
+        "where": [
+          34,
+          21
+        ],
+        "changed": 95
+      },
+      "torque": {
+        "first": [
+          2,
+          18,
+          2.1367976832387114e-13
+        ],
+        "exceed": 93,
+        "peak": 0.3938003605638677,
+        "where": [
+          80,
+          17
+        ],
+        "changed": 95
+      },
+      "report": {
+        "first": [
+          2,
+          147,
+          3163064460
+        ],
+        "exceed": 11,
+        "peak": 3175506372,
+        "where": [
+          3,
+          66
+        ],
+        "changed": 11
+      },
+      "sent": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "launch": [
+        {
+          "step": 1,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 2,
+          "position": 3.469446951953614e-18,
+          "velocity": 3.6637359812630166e-15,
+          "torque": 2.1367976832387114e-13
+        },
+        {
+          "step": 3,
+          "position": 8.361228376330132e-13,
+          "velocity": 1.6722406805634582e-9,
+          "torque": 9.768508586055491e-8
+        },
+        {
+          "step": 4,
+          "position": 2.0460935723498608e-10,
+          "velocity": 4.075464668275297e-7,
+          "torque": 0.000023749142886442254
+        },
+        {
+          "step": 5,
+          "position": 5.4786946562801475e-8,
+          "velocity": 0.00010998311183430453,
+          "torque": 0.0066755348304113615
+        },
+        {
+          "step": 6,
+          "position": 4.866645897556865e-7,
+          "velocity": 0.0009797167338705553,
+          "torque": 0.03605335927845423
+        },
+        {
+          "step": 7,
+          "position": 0.000001070329544494708,
+          "velocity": 0.0016966664009826537,
+          "torque": 0.04812860656365442
+        },
+        {
+          "step": 8,
+          "position": 0.0000019815350923067185,
+          "velocity": 0.0027148596040546752,
+          "torque": 0.061480975793719785
+        }
+      ],
+      "steps": 96
+    },
+    "sameState": {
+      "qpos": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "qvel": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "torque": {
+        "first": [
+          2,
+          18,
+          2.1367976832387114e-13
+        ],
+        "exceed": 24005,
+        "peak": 0.46177749495653364,
+        "where": [
+          11640,
+          13
+        ],
+        "changed": 24007
+      },
+      "report": {
+        "first": [
+          2,
+          69,
+          2156280288
+        ],
+        "exceed": 3000,
+        "peak": 3199225067,
+        "where": [
+          2239,
+          93
+        ],
+        "changed": 3000
+      },
+      "sent": {
+        "first": null,
+        "exceed": 0,
+        "peak": 0,
+        "where": null,
+        "changed": 0
+      },
+      "launch": [
+        {
+          "step": 1,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0
+        },
+        {
+          "step": 2,
+          "position": 0,
+          "velocity": 0,
+          "torque": 2.1367976832387114e-13
+        },
+        {
+          "step": 3,
+          "position": 0,
+          "velocity": 0,
+          "torque": 9.745423167062395e-8
+        },
+        {
+          "step": 4,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.00002371547343869851
+        },
+        {
+          "step": 5,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.00627979068154378
+        },
+        {
+          "step": 6,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.03549524426263275
+        },
+        {
+          "step": 7,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.05133859228634554
+        },
+        {
+          "step": 8,
+          "position": 0,
+          "velocity": 0,
+          "torque": 0.029421844980202692
+        }
+      ],
+      "steps": 24008
+    },
+    "chrome": "159.0.8154.113",
+    "math": {
+      "steps": 64,
+      "axes": 22,
+      "portable": {
+        "ops": [],
+        "peak": 0.20772371348224128,
+        "changed": 1371,
+        "first": {
+          "substep": 2,
+          "axis": 1,
+          "ref": -0.029011546500457393,
+          "observed": -0.029011546500457397,
+          "gap": 3.469446951953614e-18
+        },
+        "hash": "66bfc674b5a8a3592acca88cbf356e4285bb69d06a1c77d69794f82c2048b48d"
+      },
+      "exp": {
+        "ops": [
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 901
+          }
+        ],
+        "peak": 0.24901141224374213,
+        "changed": 1263,
+        "first": {
+          "substep": 2,
+          "axis": 1,
+          "ref": -0.029011546500457393,
+          "observed": -0.029011546500457397,
+          "gap": 3.469446951953614e-18
+        },
+        "hash": "4bb79f60968deac7fb194f07ce52d6b0407b79dd8b7e70e9f3bee445fbc65187"
+      },
+      "trig": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1036
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          }
+        ],
+        "peak": 0.24141813390929623,
+        "changed": 1370,
+        "first": {
+          "substep": 2,
+          "axis": 4,
+          "ref": 0.09236801262992506,
+          "observed": 0.09236801262992396,
+          "gap": 1.096345236817342e-15
+        },
+        "hash": "ec98ed9ee1b5486e2522fb8afe6b3c02a3ae50d61f9999ad57048cafa2cc0d3a"
+      },
+      "tanh": {
+        "ops": [
+          {
+            "name": "tanh",
+            "calls": 2816,
+            "changed": 565
+          }
+        ],
+        "peak": 0.20772371348224128,
+        "changed": 1371,
+        "first": {
+          "substep": 2,
+          "axis": 1,
+          "ref": -0.029011546500457393,
+          "observed": -0.029011546500457397,
+          "gap": 3.469446951953614e-18
+        },
+        "hash": "4576c9190280643ea5e6a18fca9fdfffb4f6bbefa3efb7aecf9de401b294e6da"
+      },
+      "all": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1036
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          },
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 817
+          },
+          {
+            "name": "log",
+            "calls": 705,
+            "changed": 0
+          },
+          {
+            "name": "tanh",
+            "calls": 2816,
+            "changed": 558
+          },
+          {
+            "name": "fmod",
+            "calls": 38082,
+            "changed": 0
+          },
+          {
+            "name": "hypot",
+            "calls": 7040,
+            "changed": 887
+          }
+        ],
+        "peak": 0.08762312544412976,
+        "changed": 811,
+        "first": {
+          "substep": 5,
+          "axis": 11,
+          "ref": 0.019405376877763343,
+          "observed": 0.019405376877763336,
+          "gap": 6.938893903907228e-18
+        },
+        "hash": "717abc887cb8f9d6e253d13a014f0d6fafc95c437fa8d05bea0908d793a787dc"
+      },
+      "paired": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1005
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          }
+        ],
+        "peak": 0.24141813390929623,
+        "changed": 1370,
+        "first": {
+          "substep": 2,
+          "axis": 4,
+          "ref": 0.09236801262992506,
+          "observed": 0.09236801262992396,
+          "gap": 1.096345236817342e-15
+        },
+        "hash": "263db6e87ac93f6c12a2cee6fa3f24f69c5d3b16c44ce9365c6d49a9b420a500"
+      },
+      "pairedExp": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1005
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          },
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 829
+          }
+        ],
+        "peak": 4.440892098500626e-16,
+        "changed": 93,
+        "first": {
+          "substep": 2,
+          "axis": 4,
+          "ref": 0.09236801262992506,
+          "observed": 0.09236801262992504,
+          "gap": 1.3877787807814457e-17
+        },
+        "hash": "c8d370dddc7a17cb3bc641f3b6dcd9e91f8e4eca91f047410ffa5dbcabcb2fd5"
+      },
+      "pairedExpTanh": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1005
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          },
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 829
+          },
+          {
+            "name": "tanh",
+            "calls": 2816,
+            "changed": 557
+          }
+        ],
+        "peak": 0,
+        "changed": 0,
+        "first": null,
+        "hash": "55a80140f8719567745a2f41b2713a485b01caefc2fbeec747fdf8b3ead27ec5"
+      },
+      "pairedAll": {
+        "ops": [
+          {
+            "name": "sin",
+            "calls": 28160,
+            "changed": 1005
+          },
+          {
+            "name": "cos",
+            "calls": 28160,
+            "changed": 948
+          },
+          {
+            "name": "exp",
+            "calls": 336337,
+            "changed": 829
+          },
+          {
+            "name": "log",
+            "calls": 705,
+            "changed": 0
+          },
+          {
+            "name": "tanh",
+            "calls": 2816,
+            "changed": 557
+          },
+          {
+            "name": "fmod",
+            "calls": 38082,
+            "changed": 0
+          },
+          {
+            "name": "hypot",
+            "calls": 7040,
+            "changed": 881
+          }
+        ],
+        "peak": 0,
+        "changed": 0,
+        "first": null,
+        "hash": "55a80140f8719567745a2f41b2713a485b01caefc2fbeec747fdf8b3ead27ec5"
+      }
+    }
+  }
+]

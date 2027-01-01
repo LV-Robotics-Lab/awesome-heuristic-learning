@@ -1,0 +1,65 @@
+zLLM Gait in Awesome Heuristic Learning
+========================================
+
+Controller, sensors, course generation, protocol and judges
+----------------------------------------------------------
+zLLM, Copyright (c) 2026 Process Mission and 2026 Chao Liu, Apache-2.0
+https://github.com/missionhub-oss/zllm/tree/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait
+
+See zLLM-NOTICE.txt, zLLM.txt and Apache-2.0.txt. The original files in
+the source ZIP keep their bytes. The gallery compiles the Native path for
+wasm32, instruments function entries and exits in its build directory and
+uses the compiled MuJoCo model. The gallery adds a host boundary, ported
+sensor code and a different optical renderer. Host files in the ZIP are
+gallery adaptations. Inertia parameters come from the upstream generator.
+This reproduction does not include a Zephyr or QEMU executable.
+
+Berkeley Humanoid Lite
+----------------------
+Hybrid Robotics Lab, University of California, Berkeley, and contributors
+https://lite.berkeley-humanoid.org/
+https://github.com/HybridRobotics/berkeley-humanoid-lite-assets/tree/fc90fedd008b1e56a22e3c5221548d6b24f49707
+
+Changes include the gait project's simulation and sensor setup, generated
+scenes, compiled collision models, decimated visual meshes, packed scene
+geometry and inertial parameters. The Berkeley-derived materials retain
+CC BY-SA 4.0, including the compiled models, inertial data and mesh bank.
+See Berkeley.txt and https://creativecommons.org/licenses/by-sa/4.0/.
+
+Reference gait
+--------------
+Horst, F., Lapuschkin, S., Samek, W., Müller, K.-R. and Schöllhorn, W. (2019).
+A public dataset of overground walking kinetics and full-body kinematics
+in healthy adult individuals, Mendeley Data, version 2.
+https://doi.org/10.17632/svx74xcrjr.2
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Horst, F., Lapuschkin, S., Samek, W., Müller, K.-R. and Schöllhorn, W. (2019).
+Explaining the unique nature of individual gait patterns with deep learning.
+Scientific Reports, 9, 2391. https://doi.org/10.1038/s41598-019-38748-8
+
+The upstream reference_gait.npz contains derived human gait statistics,
+computed after filtering and phase normalization. See Reference.md.
+The gallery retains the published aggregate for the walking judge only.
+The controller cannot read it.
+
+Native libraries in the WebAssembly build
+----------------------------------------
+MuJoCo 3.17.0, Google DeepMind and contributors, Apache-2.0
+https://github.com/google-deepmind/mujoco/tree/800a109a4bdd02cb60404d565db4ae16fb04a53b
+See MuJoCo.txt. The gallery uses a standalone dynamics build, implements
+the ABI in C and adapts reduction order and elementary functions.
+
+libccd, Copyright (c) 2010-2012 Daniel Fiser, BSD-3-Clause
+https://github.com/danfis/libccd/tree/7931e764a19ef6b21b443376c699bbc9c6d4fba8
+See ccd.txt.
+
+VQF 2.1.2, Copyright (c) 2021 Daniel Laidig, MIT
+https://github.com/dlaidig/vqf/tree/86ba56bdd3158b9b05f9f9fe5596866ba326438c
+See VQF.txt and the original SPDX notices in vqf.cpp and vqf.hpp.
+
+WASI SDK 35.0, wasi-libc and LLVM runtime
+https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-35
+See WASI.txt and libcxx.txt for the SDK and LLVM license notices.
+
+No endorsement by the authors, labs or data providers is implied.

@@ -8,6 +8,7 @@ const programs={
   motion:{...rgb,label:['Motion JEPA','动态 JEPA'],dir:'motion'},
   jepa2265:rgb,
   'green-j':{...rgb,label:['Satori · JEPA','Satori · JEPA'],dir:'green-j'},
+  'pochen-jepa':{label:['Po · Rust · RGB','Po · Rust · RGB'],dir:'pochen-jepa',physics:'mj42',finish:true},
   jepa1827:{label:['geraldpeng6 · RGB','geraldpeng6 · RGB'],dir:'gerald',physics:'mj42',runtime:'python',finish:true},
   jepa1593:{...rgb,alias:'jepa2265'},
   evojepa:{label:['zirui · 2,867 B','zirui · 2,867 B'],dir:'evojepa',physics:'mj42',runtime:'python',finish:true},

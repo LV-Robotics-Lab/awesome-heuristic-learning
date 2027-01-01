@@ -1043,7 +1043,11 @@
       "Demo": "https://tsuyoshi-otake.github.io/tiny-vision/",
       "Payload": "https://github.com/tsuyoshi-otake/tiny-vision/blob/6fa43a462548e676fe1b19919e0d2a261ae5d3b0/release/vision-5k-v25.bin",
       "JavaScript": "https://github.com/tsuyoshi-otake/tiny-vision/blob/6fa43a462548e676fe1b19919e0d2a261ae5d3b0/release/tiny-vision-5k-v25.3.js",
-      "Evaluation": "https://github.com/tsuyoshi-otake/tiny-vision/blob/6fa43a462548e676fe1b19919e0d2a261ae5d3b0/README.md"
+      "Evaluation": "https://github.com/tsuyoshi-otake/tiny-vision/blob/6fa43a462548e676fe1b19919e0d2a261ae5d3b0/README.md",
+      "v26.2 benchmark": "https://github.com/tsuyoshi-otake/tiny-vision/blob/cbef269feb16aa9bfeb82e45b769aab4817f48f0/README.md#L40-L67",
+      "v26.2 scores": "https://github.com/tsuyoshi-otake/tiny-vision/blob/cbef269feb16aa9bfeb82e45b769aab4817f48f0/results/coco26.2.json",
+      "v26 payload": "https://github.com/tsuyoshi-otake/tiny-vision/blob/cbef269feb16aa9bfeb82e45b769aab4817f48f0/release/vision-5k-v26.bin",
+      "v26.2 JS": "https://github.com/tsuyoshi-otake/tiny-vision/blob/cbef269feb16aa9bfeb82e45b769aab4817f48f0/release/tiny-vision-5k-v26.2.js"
     },
     "detail": [
       "Version 25.3 stores a compressed convolutional detector and its settings in the small payload. The separate JavaScript file is 184,250 bytes. The author reports a detection F1 of 59.24% on a fixed set of 200 COCO validation images.",
@@ -1056,7 +1060,11 @@
         "The byte limit covers the learned weights and configuration. The viewer runs a convolutional network.",
         "字节限制只包括训练所得的权重和配置，网页推理仍运行卷积网络。"
       ]
-    }
+    },
+    "note": [
+      "For still images, v26.2 appends 195 bytes to the same 4,805-byte file. The JavaScript runs separately. On 200 fixed COCO validation images, the author reports 59.63% F1 versus 59.24% with v25.3. The paired 95% interval for this difference includes zero.",
+      "26.2 版对静态图像追加 195 字节，保留原有的 4,805 字节。JavaScript 另计。作者在固定的 200 张 COCO 验证图像上报告 F1 为 59.63%，25.3 版为 59.24%。差值的配对 95% 区间包含零。"
+    ]
   },
   {
     "id": "kana-power",
@@ -2349,6 +2357,46 @@
       "why": [
         "Weng places this project alongside heuristic learning because an agent revises software between runs. He distinguishes its goal of training a neural model from improving an executable policy directly.",
         "翁家翌把它列为相邻研究。两者都让智能体根据试验改写程序。他区分了训练出更好的神经模型和直接改进可执行策略这两个目标。"
+      ]
+    }
+  },
+  {
+    "id": "huang-control-code",
+    "category": "control",
+    "name": [
+      "Robot code · Policies, maps and constraints",
+      "机器人代码 · 策略、地图与约束"
+    ],
+    "author": "Wenlong Huang",
+    "year": 2026,
+    "summary": [
+      "What should a coding agent write for a robot? Wenlong Huang raises this question in response to Weng’s pen spin and points to three earlier projects he worked on.",
+      "智能体该为机器人写出什么样的代码？Wenlong Huang 引用翁家翌的转笔演示，提出这个问题并回顾了自己参与的三项工作。"
+    ],
+    "detail": [
+      "Code as Policies generates Python routines that call robot skills. VoxPoser builds 3D maps that guide a motion planner. ReKep expresses relations between keypoints as constraints on motion.",
+      "Code as Policies 用 Python 程序调用机器人技能。VoxPoser 构建三维地图来引导运动规划。ReKep 把关键点之间的关系写成运动约束。"
+    ],
+    "note": [
+      "These earlier projects include physical demonstrations. The released VoxPoser and ReKep examples use simulators and omit parts of the real robots’ perception systems.",
+      "三项早期工作均有真机演示。VoxPoser 和 ReKep 公开的示例使用仿真器，实机感知系统没有完整公开。"
+    ],
+    "links": {
+      "X": "https://x.com/wenlong_huang/status/2138044822535749908",
+      "Pen spin": "https://x.com/Trinkle23897/status/2137789994047852852",
+      "Code as Policies": "https://code-as-policies.github.io/",
+      "VoxPoser": "https://voxposer.github.io/",
+      "ReKep": "https://rekep-robot.github.io/",
+      "Notebooks": "https://github.com/google-research/google-research/blob/c44fd359ce786bf536bf25f1add33835474b1036/code_as_policies/README.md#L7-L13",
+      "RLBench": "https://github.com/huangwl18/VoxPoser/blob/e3a4c9e57b6ecb45f91e19c80510091c8cbbcbce/README.md#L13-L15",
+      "OmniGibson": "https://github.com/huangwl18/ReKep/blob/63c43fdba60354980258beaeb8a7d48e088e1e3e/README.md#L11-L13"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/wenlong_huang/status/2138044822535749908",
+      "why": [
+        "Huang asks how code can express the fine details of contact and dexterity. These earlier projects use models to generate programs or constraints. His post reports no new run of Weng’s task.",
+        "Huang 讨论了代码如何表达接触与灵巧操作的细节。三项早期工作都用模型生成程序或约束。原帖没有新增转笔实验。"
       ]
     }
   }

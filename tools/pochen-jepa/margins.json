@@ -1,0 +1,171 @@
+[
+  {
+    "case": "perturbed-94",
+    "task": "marker_insertion",
+    "repeat_equal": true,
+    "observed": {
+      "success": false,
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "stable": true,
+      "clear": true,
+      "steps": 5406,
+      "seconds": 10.812,
+      "black_z": 68.01,
+      "red_z": 66.55
+    },
+    "measurements": {
+      "black": {
+        "distance_mm": 20.44717648695397,
+        "axis_y": 0.9709657772277244,
+        "peak_mm": 180.3479472865673,
+        "height_mm": 68.01228838212474
+      },
+      "red": {
+        "distance_mm": 16.78744201990189,
+        "axis_y": 0.933903247456719,
+        "peak_mm": 190.61415707393598,
+        "height_mm": 66.55069417336301
+      }
+    }
+  },
+  {
+    "case": "perturbed-350",
+    "task": "marker_insertion",
+    "repeat_equal": true,
+    "observed": {
+      "success": true,
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "stable": true,
+      "clear": true,
+      "steps": 4876,
+      "seconds": 9.752,
+      "black_z": 67.72,
+      "red_z": 68.0
+    },
+    "measurements": {
+      "black": {
+        "distance_mm": 19.075429019664732,
+        "axis_y": 0.9625654064989569,
+        "peak_mm": 179.91857362214662,
+        "height_mm": 67.72139381641807
+      },
+      "red": {
+        "distance_mm": 15.605232761162977,
+        "axis_y": 0.9999999970659659,
+        "peak_mm": 207.83570995969896,
+        "height_mm": 67.99620410717296
+      }
+    }
+  },
+  {
+    "case": "perturbed-495",
+    "task": "cube_turn",
+    "repeat_equal": true,
+    "observed": {
+      "success": false,
+      "frames": [
+        4,
+        0,
+        0
+      ],
+      "stable": true,
+      "clear": true,
+      "steps": 10188,
+      "seconds": 20.376,
+      "bimanual": true,
+      "turn": 90.0,
+      "turn_z": 99.61,
+      "z": 28.5
+    },
+    "measurements": {
+      "offset_mm": 49.230115507500955,
+      "axis_z": 0.9999999999432868,
+      "z_mm": 28.497882286931528,
+      "dual": true
+    }
+  },
+  {
+    "case": "perturbed-684",
+    "task": "airpods_insertion",
+    "repeat_equal": true,
+    "observed": {
+      "success": false,
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "stable": true,
+      "clear": true,
+      "steps": 4347,
+      "seconds": 8.694,
+      "x": 0.574,
+      "y": -0.562,
+      "z": 35.78,
+      "lid": -0.21,
+      "mate": 0.258,
+      "mate_side": -1,
+      "lean": 83.134
+    },
+    "measurements": {
+      "bud": {
+        "x_error_mm": 0.573605693934768,
+        "y_error_mm": -0.5621687517292496,
+        "z_error_mm": 0.4217158619296626,
+        "axis_y": 0.11955444804590937
+      },
+      "mate": {
+        "x_error_mm": -0.180361269289655,
+        "y_error_mm": -0.18504536491411383,
+        "z_error_mm": 0.1390063165390103,
+        "axis_y": 0.9990328953227479
+      }
+    }
+  },
+  {
+    "case": "perturbed-856",
+    "task": "airpods_insertion",
+    "repeat_equal": true,
+    "observed": {
+      "success": false,
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "stable": true,
+      "clear": true,
+      "steps": 4262,
+      "seconds": 8.524,
+      "x": 3.45,
+      "y": -3.411,
+      "z": 36.91,
+      "lid": -0.21,
+      "mate": 0.0,
+      "mate_side": -1,
+      "lean": 80.764
+    },
+    "measurements": {
+      "bud": {
+        "x_error_mm": 3.450279869427238,
+        "y_error_mm": -3.4114800753669123,
+        "z_error_mm": 1.5501530090685094,
+        "axis_y": 0.1605074742483414
+      },
+      "mate": {
+        "x_error_mm": -2.1190411860771974e-06,
+        "y_error_mm": 2.1843806238202865e-05,
+        "z_error_mm": -0.00567768482599007,
+        "axis_y": 0.9999952361634121
+      }
+    }
+  }
+]

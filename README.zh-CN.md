@@ -200,7 +200,7 @@
 - **[Code Solve JEPA](https://github.com/allen-yi-95/code-solve-jepa)** – 五个 MuJoCo 控制器从相机图像和机器人编码器读数决定下一步动作。 <sub>allen-yi-95 · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-allen-jepa)
 - **[ALOHA 折衣装盒](https://github.com/ZhongYeah1/aloha-fold-and-box)** – 双臂按衣服的位置修正示范动作，折叠衣服、装盒，再合上磁吸盖。 <sub>ZhongYeah1 · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-aloha-fold)
 - **[SCOPE](https://github.com/VDIGPKU/SCOPE)** – 视觉语言模型找到机器人操作首次受阻的位置，修改程序，再用过去成功的执行记录检查改动。 <sub>VDIGPKU · 2026</sub> · [搜索过程](https://github.com/VDIGPKU/SCOPE/blob/1439d1a6c71e9a1a58be1ed2f79297f7eb175973/scope/sim/cap/scope/search.py) · [修正](https://github.com/VDIGPKU/SCOPE/blob/1439d1a6c71e9a1a58be1ed2f79297f7eb175973/scope/sim/cap/scope/repair.py)
-- **[117 行无人机竞速](https://x.com/FengChe17411381/status/2138068711852454267)** – 7 KB 程序将飞行状态映射为四个电机的油门。作者报告在 100 条未见仿真赛道上完赛 97 次。 <sub>Chen Feng · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-feng-racing)
+- **[117 行无人机竞速](https://x.com/FengChe17411381/status/2138068711852454267)** – 每 2 毫秒，117 行 Python 程序读取机体状态和下一扇门的信息，输出四路电机油门。作者报告在 100 条未见的仿真赛道上完赛 97 次。 <sub>Chen Feng · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-feng-racing)
 - **[转盘上的 JEPA 字母](https://x.com/ziang_cao/status/2137888749824639213)** – 机器人伸手抓字母时，两个转盘突然反转。字形一变，原本的落指点变成了空隙。 <sub>Ziang Cao · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-turntable-letters)
 - **[飞行机器人 · 四类任务](https://github.com/xinjiu612/hl-flying-robotics/tree/778e819caa50bb8fb56bb23ba7173f47ce0d7226)** – 在作者的四种浏览器仿真里穿越门框、绕开障碍、追踪移动目标或探索地图。 <sub>Xijie Huang · 2026</sub> · [作者模拟器](https://xinjiu612.github.io/hl-flying-robotics-web/#playground?task=2) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-flight-lab)
 - **[换笔重转笔](https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/pen_load/smooth.py)** – 手指先感受 0.96 秒的负载，再根据一次比较决定后续动作是否平滑。 <sub>BIGPINE6000 · koriyoshi2041 · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#kori-load) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-kori-load)
@@ -233,11 +233,16 @@
 - **[SimpleShinka · 双足行走](https://github.com/the-puzzler/program_synth_llm/tree/74d7b80b94d1737f2c62e3278b2f1390975565f3)** – 公开的 699 字节控制器读取躯干的四项观测，控制两髋两膝。搜索先比前进距离，再用每步位移打破平局。 <sub>Matteo · the-puzzler · 2025</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-simple-shinka)
 - **[加速进化 T2 全身动作跟踪](https://github.com/fxxie2/cbwbt_blog/tree/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/controllers/t2)** – 这套专为加速进化 T2 编写的控制器在 282 次 LAFAN1 仿真试验中完成 268 次。加入指令延迟、电机减力等扰动后完成 247 次。 <sub>Fengze Xie et al. · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&clip=booster&condition=hardware&seed=0#cbwbt) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-cbwbt-t2)
 - **[Luoject 月球着陆器](https://github.com/Trinkle23897/learning-beyond-gradients/issues/15)** – 规则控制器在四种推进动作中选择。公开评估文件称 30 次尝试全部着陆，但平均回报 194.15 未达到项目的训练目标。 <sub>Luoject · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-luoject-lander)
-- **[用 Rust 看图完成五项操作](https://github.com/pochenai/jepa/blob/dd550e4c0ac5128033f4c585c84a1679c9c413e8/src/lib.rs)** – 两台仿真 PiPER 机械臂完成字母摆放、魔方转面、插笔、耳机入盒合盖和两次移位后的字母复原。加大扰动后，Rust 控制器在 1,000 局中通过 996 局。 <sub>Po (@pochenai) · 2027</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pochen-jepa)
+- **[用 Rust 看图完成五项操作](https://github.com/pochenai/jepa/blob/dd550e4c0ac5128033f4c585c84a1679c9c413e8/src/lib.rs)** – 两台仿真 PiPER 机械臂完成字母摆放、魔方转面、插笔、耳机入盒合盖和两次移位后的字母复原。加大扰动后，Rust 控制器在 1,000 局中通过 996 局。 <sub>Po (@pochenai) · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pochen-jepa) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pochen-jepa)
 - **[NERO · 夹爪能探到多深？](https://github.com/yusenthebot/GraspByCode/blob/bde6ded5bc0a2cdc97c6215ded418e6f6e8dee51/sim/golf.py)** – NERO 用腕部相机寻找能让夹爪探得更深的位置。两版程序首抓都通过了 208 件中的 205 件。新版抓住一条旧版首次失手的丝带，却在搬运一把挂锁时失去双指支撑。 <sub>YusenTheBot · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-nerogolf)
 - **[SIMON · 启发式全身跟踪器](https://github.com/RunpeiDong/Simon-Heuristic-WBT/blob/28bf4b7198ba553fd94bdabe6a3511553e70a251/controller/controller.py#L291-L323)** – 仿真中的 G1 受到 40 牛·秒的冲量。3 秒后，启发式控制器在 800 次测试中有 604 次保持站立且离目标位置不超过 10 厘米。神经网络版 HERO-S 有 176 次达到同一标准。 <sub>Runpei Dong · 2027</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-simon-wbt)
 - **[UniVTAC · 写程序时看过哪些资料？](https://cwx.world/blog/heuristic-learning/)** – 在五项仿真操作中，写程序的智能体能读仿真器和专家策略时，平均成功率为 87.8%。去掉这些资料、成功判据和详细诊断后，成功率降到 62.8%。已发布的 SimpleTouch 模型在相同种子下得到 77.2%。 <sub>Wenxin Chen · 2027</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-univtac)
-- **[zLLM Gait · 伯克利轻型人形机器人](https://github.com/missionhub-oss/zllm/tree/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait)** – 22 关节人形机器人跨过低栏，交替步行和跑步、上下坡、起跳，再后滚翻站起。QEMU 在 Zephyr 上运行 C 控制器，MuJoCo 模拟运动与接触。 <sub>Chao Liu (Zevorn) · 2027</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-zllm-gait)
+- **[zLLM Gait · 伯克利轻型人形机器人](https://github.com/missionhub-oss/zllm/tree/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait)** – 22 关节人形机器人跨过低栏，交替步行和跑步、上下坡、起跳，再后滚翻站起。QEMU 在 Zephyr 上运行 C 控制器，MuJoCo 模拟运动与接触。 <sub>Chao Liu (Zevorn) · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#zllm-gait) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-zllm-gait)
+- **[Code2Control · 四项手内操作](https://github.com/pengwei07/Code2Control/tree/61eff7814de4e5d4760f817ad25715b201f464ca)** – 22 关节灵巧手在仿真中转笔、盘双球、拧下灯泡和还原魔方。改变关节偏差和摩擦后，作者报告自家固定转笔程序的成功率为 1%，加入反馈的版本为 97%。 <sub>Ropeway · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-code2control)
+- **[Microduck Zero · 2 米冲刺](https://github.com/nicklelu/MicroduckZero-Lab/tree/db426c01a4281271f47d683417e23248bbdf19d2)** – Microduck 在 MuJoCo 仿真中跑完两米。C99 控制器用时 6.94 秒，含起跑前静止的一秒。 <sub>Nickle Lyu · 2027</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-microduck-zero)
+- **[LIBERO-Spatial · 找到指定的碗](https://github.com/KunKunXiang/heuristic-libero/tree/f4e8ddb6d942b99c2b928fd0e42f32ebb96c5e56)** – 仿真机械臂根据指令选中指定的黑碗并把它放到盘子上。作者报告 LIBERO-Spatial 的 10 项任务共 500 次开局，成功 488 次。 <sub>KunKunXiang · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-libero-spatial-488)
+- **[Dex5-S · 四种接笔方式的预演](https://x.com/liuyi96311498/status/2138992511192539225)** – 笔还在下落时，仿真器根据一张深度图预演四种起手方式。手选定其中一种，继续执行翁家翌固定的八个手势。 <sub>Yi Liu · 2027</sub> · [论文](https://github.com/xbx61/geometric-world-coordinates-dex5s/blob/a21edbd662e4d90871e7d4c77aa2f54a2a3df372/GWC_R4_2_1_EN.pdf) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pen-preview)
+- **[G1 网球 · 单机回球与双机对打](https://github.com/a1henu/heuristic-humanoid-tennis/tree/eb0b15fa1c0ed0fd7bb21a96f6fd289a5b1b544f)** – 一个 34,928 字节的 Python 控制器在 MuJoCo 中打网球。它读取带噪声的关节和惯性传感器、回球目标，以及延迟 20 毫秒的动作捕捉位置。 <sub>Chenxu Bai · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1-tennis)
 
 转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。
 
@@ -288,6 +293,7 @@
 - **[ImageNet 之外的四项视觉任务](https://github.com/Trinkle23897/beating-neural-nets/tree/534a76f5f96d96003623579c8688f964e093af1e/four-cv-tasks)** – 翁家翌在服饰分类、手写字符识别、街景分割和室内深度估计上重新拟合图像特征。用相同数据训练的卷积网络在四项对比中都占优。 <sub>Jiayi Weng · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-four-cv)
 - **[HeuristicEEG · 跨被试脑电解码](https://x.com/VexpaerW/status/2138917600361168993)** – VexpaerW 报告，一个不到 5 KB 的程序在一套脑电数据上做跨被试解码，准确率为 69.46%。 <sub>@VexpaerW · 2027</sub>
 - **[Market-1501 · 行人重识别](https://x.com/LiangZheng_06/status/2138555778558816280)** – 郑良将 Astra 找到的颜色特征与核方法结合，给图像相似度打分。他报告在 Market-1501 上取得 47.33% 的 mAP 和 71.73% 的首位命中率。ResNet 对照分别为 47.78% 和 73.90%。 <sub>Liang Zheng · 2026</sub> · [翁家翌原帖](https://x.com/Trinkle23897/status/2136741783677829219) · [基准](https://zheng-lab-anu.github.io/Project/project_reid.html)
+- **[Pure HL · 三种紧凑手写数字识别程序](https://github.com/DonaldShawnShang/pure-hl-mnist/tree/d2900e36114ac68353727f4de9f14f15fdb48911)** – 577 字节的 NumPy 程序在九个区域汇总图像梯度，用 540 个小整数系数识别手写数字。复测 MNIST 的 10,000 张测试图，答对 9,650 张。 <sub>DonaldShawnShang · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pure-hl-mnist)
 
 | MNIST 来源 | 作者 | 语言 | 测试准确率 |
 | --- | --- | --- | ---: |
@@ -353,6 +359,8 @@
 - **[SlimeVolley · 回合后的发球](https://github.com/Trinkle23897/learning-beyond-gradients/pull/21)** – 改写发球动作后，对内置对手的平均净得分从 −4.80 提升到 −0.22，随附循环网络策略为 −0.12。 <sub>imitation-alpha · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-slimevolley-report)
 - **[2048 · 开发集实验](https://github.com/shufflgl/heuristic-learning/tree/3bbbe9dc15c84118fe2891cceee9f2c22d6ce825)** – 选定程序平均得分 74,787.56，64 局中有 62 局合出 2048。全部 64 个种子都参与了开发和筛选，独立测试结果仍待公布。 <sub>shufflgl · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-shuffl-dev)
 - **[贪吃蛇策略实验](https://github.com/iamsamyiok/hl-snake-pilot/tree/caac2e75733a93c658e2a0de6b06317395fdcd7a)** – 空间打分策略在 200 次开发测试中平均获得的食物数从 8.57 升至 98.72，第六轮回落到 96.93。 <sub>iamsamyiok · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hl-snake-pilot)
+- **[从像素判断落点](https://github.com/travisergodic/arkanoid-heuristic-learning/tree/c3b5ba0e80470173be7102e67c3adcf7f57b499a)** – 程序观察球的运动，移动挡板准备下一次反弹。50 个留出开局里，最初的规则有 20 次通过全部八关，最后两版都达到 50 次。 <sub>travisergodic · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-brick-pixels)
+- **[俄罗斯方块 · 得分与存活](https://github.com/travisergodic/tetris-heuristic-learning/blob/e07027cbfbbfa98b8b5152fd9712b3281a2332c7/README.md#L1-L24)** – 以生存为目标的规则在 100 个留出开局里都没有堆到顶。另一版有两次堆到顶，但逐个开局比较，得分 100 次都更高。 <sub>travisergodic · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-tetris-score)
 
 ## 权重空间编程
 
@@ -381,6 +389,7 @@
 - **[HLRun 代码策略训练平台](https://github.com/qqiu7186-cpu/hlrun/tree/d914d909233a49e5cb3a643c032b111882c07cce)** – 编程智能体修改倒立摆和四机排程仿真的策略。在十个留出开局中，倒立摆平均回报从 9.3 升至 500。 <sub>HLRun Contributors · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hlrun)
 - **[非神经网络的段落检索](https://github.com/RZFan525/beating-bert-without-neural-network/tree/1cdd76ca076911a0eba52650afbaaed353c698e2)** – 四个编程智能体分别实现检索程序。在 MS MARCO 的 6,980 个开发集查询上，最好的程序 MRR@10 达 0.370，BGE-base 为 0.352。换到 BEIR 的 13 个语料集，平均 nDCG@10 则由 BGE-base 以 0.550 比 0.464 领先。 <sub>Run-Ze Fan · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-passage-retrieval)
 - **[匿名魔方](https://github.com/the0cp/anonymous-cube/tree/def58a55827b4f164a43f873cc81789b8b82a093)** – 997 字节的 Python 程序观察 54 个顺序打乱的颜色读数，推断 12 个无标记按钮的作用。每次仿真都换接线，1,000 次均在没有重置的情况下辨明接线并复原魔方。按到第 36 次时已辨明 988 组，随机探测仅 8 组。 <sub>the0cp · 2027</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-anonymous-cube)
+- **[在线装箱 · 80 组物品序列](https://doi.org/10.1038/s41586-023-06924-6)** – 物品一到就要装箱。Python 规则会检查放入后有多少箱子的剩余空间相近。在 OR-Library 的 20 组千件序列上，它用了 8,172 个箱子，FunSearch 用了 8,209 个。 <sub>BIGPINE6000 · koriyoshi2041 · 2027</sub> · [代码](https://github.com/koriyoshi2041/heuristic-learning-applications/tree/b6a0f317b571f966db7bc4dea03db0bee1eeda7a/science/bin-packing) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-kori-packing)
 
 ## 策略评测
 
@@ -397,13 +406,14 @@
 - **[NanoHeuristic 十六项测评](https://x.com/JinWeiyang18434/status/2138771790138892291)** – 十六项任务在分布偏移下，最终版 Python 程序平均得分 80.73，神经网络基线为 44.64。其中九项是机器人仿真。 <sub>Weiyang Jin · 2026</sub> · [代码](https://github.com/WayneJin0918/NanoHeuristic/tree/95bf67b341e582202ed31037bb4d1394f5be91dc) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-nanoheuristic)
 - **[化学预测中的启发式学习](https://github.com/zzhenglab/heuristic-learning/tree/30308c3124abd3174bb283cf327f8b20d842b2df)** – 编程智能体根据预测误差修改 Python 规则。在九项化学预测基准上，作者报告的平均相对测试损失为 0.7082，增强版为 0.6430。数值越低越好。 <sub>zzhenglab · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-chemistry-hl)
 - **[HeuristicBench · 经典方法在哪些任务上还差得远？](https://x.com/xdotli/status/2138922324997136438)** – Xiangyi Li 在原型基准中考察经典算法在哪些任务上仍然落后于神经网络。40 个案例里，21 个得分低于神经网络基线的 70%，12 个接近基线，4 个超过基线，另有 3 个暂不计分。 <sub>Xiangyi Li · 2027</sub>
+- **[Hone · 检查程序改动](https://github.com/botengyao/hone/tree/3be3a484661472dda594d9feb96cc7562482a606)** – 编程智能体提出改动并测试。另一个 Python 脚本读取测量记录，分别检查最终版本能否超越基线、是否满足原先的约束。 <sub>Boteng Yao · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hone)
 
 ## 相关资料
 
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 75 项相关资料</b></summary>
+<summary><b>浏览 76 项相关资料</b></summary>
 
 **机器人控制**
 
@@ -432,6 +442,7 @@
 - [CAMEL 动作掩码](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#camel-td3) <sub>Yanxiao Zhao, Yangge Qian, Jingyang Shan and Xiaolin Qin</sub>
 - [崎岖地面上的快步与四足跳跃](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#rough-gaits) <sub>@Fromotherstar</sub>
 - [Noesis · Dex5-S 转笔](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#noesis-pen) <sub>nightwhite · Noesis</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&grip=noesis&seed=10075554#pen)
+- [机器人代码 · 策略、地图与约束](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#huang-control-code) <sub>Wenlong Huang</sub>
 
 **识别**
 

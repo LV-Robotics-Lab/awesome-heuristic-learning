@@ -1,0 +1,15 @@
+{
+  "rust_sha256": "a702dd7d2f3e36dcbd0f86ed25159ad45b72637e0fcbcad18560a06b7e4711d2",
+  "wasm_sha256": "7450a00c4abdaff65f2ab01440140633c1f1ddf15aa29c88eb7d4cd36624439f",
+  "n": 3000,
+  "native_repeats_equal": 3000,
+  "native_repeat_differences": [],
+  "within_1e_11": 3000,
+  "schedule_matches": 3000,
+  "camera_returns": 46830,
+  "commands": 28271366,
+  "scalars": 395799124,
+  "exact_scalars": 364250260,
+  "max_abs": 2.6645352591003757e-15,
+  "differences": []
+}

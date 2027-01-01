@@ -1,0 +1,15 @@
+{
+  "commit": "dd550e4c0ac5128033f4c585c84a1679c9c413e8",
+  "primary_seed": 2026123023897,
+  "regenerated": 3000,
+  "above_javascript_safe_integer": 2995,
+  "separate_validation": {
+    "master": 987654321,
+    "purpose": "Generator sensitivity only. Neither manifest is asserted to be the evaluation set.",
+    "rows_per_variant": 5000,
+    "dev_0_standard_0_perturbed_1000": "0ae02f01f713b75b1d66e9e764bd6e8f11ea0eb07965f0d0067770da5aca852f",
+    "dev_200_standard_200_perturbed_1000": "e7055ed1481893e920db6d698e6e16513e25ae50dcf5ba15b44d88438d18af16",
+    "same_row_same_position": 0,
+    "seeds_in_both": 713
+  }
+}

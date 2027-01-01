@@ -1,0 +1,22 @@
+{
+  "Cargo.toml": "2dbc8af689807ef0225b8335ef4c0624e3446abf6246ce84cc9d38c21e5feca3",
+  "LICENSE": "41d5f0a26d5187e907ee243567efe052336d9bf5aa6d16704edbe2add88dd925",
+  "README-ZH.md": "c8e01d3eb22d4e6b60b0f06dadadf2876161d9afec316a9ae402e49a97daf0b0",
+  "README.md": "c03bdfb71d39e567098568b85d488260ac60cf40d57a6c2d6741c90c07a819db",
+  "benchmark/__init__.py": "5d2cf0a63bb176203acd77c702111e6fa5c839e97fc4a6b7b80a69fd0b2bfe83",
+  "benchmark/evaluate.py": "3cd538a95932123a65f240fe429a24dbd4e70059485a8ed5275774deee130e9b",
+  "benchmark/generate.py": "c4fe3db1721c14c9dcf6536ceb6b8f61e40f04935e526c48832b240eb782b09f",
+  "benchmark/glyphs.py": "d4562033d31a5b120039a6443aba9fa6b5ed6df4fe0109aa06e2788f41c321bd",
+  "benchmark/rig.py": "9ca3a25035c14d3cc365465a8d6e060f8ad947c18834b410da4754785a9bf3bc",
+  "benchmark/rust_bridge.py": "086048ff0978b37178f302659334fbdb3324f1ea2a6afb3fa3b19e110ed10f77",
+  "benchmark/scene.py": "b55669952d3adf9430717eed7b004dcb7146418e4531fcba57e010d2e7f0a82b",
+  "benchmark/test_benchmark.py": "7fdc6ed306ca0f07d151d94f33e3e4116006225415381325beeeb8a4dd551f12",
+  "benchmark/trials/dev.jsonl": "f4b1e36b570a092a1c5e045552cbe4d40b964050e87db597fe6764512838f49f",
+  "benchmark/trials/perturbed.jsonl": "c79fb5abe8786182c3cdebb9dc79a528da17d84fd117a955c9b2c3a01f8a6c82",
+  "benchmark/trials/seed.txt": "a80e3e307e0c089a4af5d2cb5bc8f1da5a4f6e2074e2d494f60926ae7735a4af",
+  "benchmark/trials/standard.jsonl": "bbe478dcee7b5c426745175cce23ae4c1f0939a0195c4c6c1eeadc2c263dc6e4",
+  "reports/dev.json": "05b3d0fe565ef7dcb382db093821e7943ecfbeb1555f3a8c881807cc8e93acb6",
+  "reports/perturbed.json": "e1aa99f1427df51db51c99206ef7466dc1cb669e15f6ddf44f187abf79899a53",
+  "reports/standard.json": "98a346607c3fb47f4d0193aefb5f05124b80ffa734bf193bbf0b42266df34a24",
+  "src/lib.rs": "a702dd7d2f3e36dcbd0f86ed25159ad45b72637e0fcbcad18560a06b7e4711d2"
+}
