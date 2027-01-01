@@ -946,6 +946,13 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
       'Rust 决策编译为 Wasm，工作线程替换原生线程并移植评分逻辑。WebGL 像素存在差异。加大扰动后，插笔 #350 仅原生通过，方块 #495 仅作者通过。'),
     'pochen-jepa/README.md','pochen-jepa/trials.csv');
 
+  if(id==='jepa4993')return row('Liu · R6 · 4,993 B · MuJoCo 4.2.0',
+    t('R6 passed all 7,000 published starts in both native Python and Chrome. Verdicts, step counts, camera requests and action phases matched the published logs.',
+      'R6 在原生 Python 和 Chrome 都通过了 7,000 个公开开局。各局判定、步数、相机请求和动作阶段与作者记录一致。'),
+    t('The same program requests RGB for five tasks. WebGL and MuJoCo Wasm produce different pixels and control values. The 216 paired development starts are scored separately.',
+      '五项任务共用同一份程序，按需读取 RGB。WebGL 与 MuJoCo Wasm 的像素和指令数值有差异。216 对开发开局另计。'),
+    'hlr6/README.md','hlr6/trials.csv');
+
   if(id==='jepa2265'||id==='jepa1593')return row('Brian × JEPA RGB',
     t('Both programs ran on the same 17 starts across five tasks. Chrome matched all 34 published verdicts and per-camera image counts, including four starts where the programs disagreed.',
       '两份程序分别运行同一组 17 个起点，覆盖五类任务。Chrome 的 34 次结果和各相机取帧数均符合公开记录，含两个程序结果不同的四个起点。'),
@@ -1056,6 +1063,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Only the four folded flux arrays enter the programs. The 141 B formula returned four NaN scores. These failed the strict comparison and counted as 0 only for ranking. The disk sketch illustrates timing with fixed radii.',
       '程序只读取四组折叠光变。141 B 公式产生 4 个 NaN，严格比较均为假，仅在排名时记作 0。圆盘以固定半径示意时序。'),
     'exoplanet/README.md','exoplanet/browser.json',t('Per-line check','逐行核对'));
+  if(id==='ethanol-window')return row(t('EthanolLevel · 500 test spectra','乙醇浓度 · 500 条测试光谱'),
+    t('Chrome fits 470 ridge coefficients from 504 training scans and matches all 500 published R05_02 decisions. It gets 479 labels right. The training and test sets use different bottle types.',
+      'Chrome 用 504 条训练光谱拟合 470 个岭回归系数，500 条测试预测逐项匹配 R05_02 发布结果，其中 479 条正确。训练集和测试集使用不同瓶型。'),
+    t('This seven-line comparison was highlighted after testing. The preselected R19_04 model got 477 right. The bottle is a schematic. The plot shows measured readings indexed from zero.',
+      '七行对照版本在测试后被选为展示实例。预先选定的主模型 R19_04 答对 477 条。瓶子是示意图，曲线显示从零编号的实测读数。'),
+    'ethanol-window/README.md','ethanol-window/verification.json');
   if(id==='evolved-nir')return row(t('Evolved NIR · 79 measured spectra','Evolved NIR · 79 条实测光谱'),
     t('Each spectrum has three targets. Across six input conditions all 1,422 predictions matched the author’s JavaScript exactly. Native Python used the same correction branches and differed by at most 0.000037 in the original target units.',
       '每条光谱有三个目标，六种输入条件共 1,422 次预测，结果与作者的 JavaScript 完全一致。原版 Python 采用相同的校正分支，按各目标原单位计，最大差值低于 0.000037。'),

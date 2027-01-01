@@ -3184,16 +3184,16 @@
     "author": "XuyangZz · sharp richard",
     "year": 2026,
     "summary": [
-      "The original arm swapped a bar between two slots on 30 consecutive round trips and stacked two rings in 31 of 36 rounds. These trials predate the public code release.",
-      "早期版本让真机在两个槽位间连续往返换位 30 次，全部成功。另一次套双环测试通过 31/36 轮。这两组成绩都来自开源整理之前。"
+      "An SO-101 reads overhead and wrist images to swap a bar between slots and place rings on posts. In ten scored transfers near the base, the arm completed nine.",
+      "SO-101 根据俯视和腕部图像给长条换槽、把环套上立柱。靠近底座的 10 次正式换槽测试中，真机完成 9 次。"
     ],
     "detail": [
-      "The overhead camera helps locate the bar and a wrist camera checks alignment. The arm can straighten the box or retry a grasp. In the ring task, a 34 KB linear classifier checks the flat ring’s tilt. With the public version, the author reports four successful one-way transfers, three using rules and one using Gemini. In a separate test with the aim shifted by 6 mm, the tall ring tipped against the post and the arm had to grasp it again. In the public simulations, native Python and Chrome both passed all 40 slot transfers and 24 pairs of rings at the original settings. Reducing the side clearance to 0.15 mm caused failures on both platforms. In a later release, the arm passed nine of ten scored slot transfers near its base. Restarting the control page interrupted the third attempt. Simulation passed all ten planned layouts.",
-      "俯视相机帮助定位横杆，腕部相机检查对齐。机械臂可以扶正盒子或重新抓取。套环时，一个 34 KB 的线性分类器负责判断扁环的倾斜。作者用公开版做了四次单向换位，三次使用规则，一次使用 Gemini，均成功。另一次套环测试故意偏移 6 毫米，高环碰柱倾斜，机械臂需要重新抓取。我们按公开仿真的默认设置复测，原生 Python 和 Chrome 均通过 40 次换位及 24 组双环套柱。单侧间隙缩至 0.15 毫米时，两端都出现了失败。在后续公开的近距离计分测试中，真机换槽通过 9/10 次。重启控制页中断了第三次试验。同一组计划布局在仿真中全部通过。"
+      "For the ten trials, the box sat 18 to 21 cm from the base axis. The drawing procedure excluded layouts the planner rejected. Restarting the control page interrupted trial three, which counted as a failure. The same ten layouts passed in simulation. During twelve later rehearsals the code changed between runs. At 40 cm the hand closed above the bar five times. A later version carried a box inward in two stages from 39 cm and completed the swap.",
+      "这 10 次测试中，盒子距底座转轴 18 至 21 厘米，抽签时排除了规划器无法处理的布局。第三局因控制页重启而中断，按事先约定计为失败。同组布局在仿真中全部通过。之后 12 次真机彩排期间程序多次修改。有一次盒子远在 40 厘米处，夹爪连续 5 次在长条上方抓空。后续版本将 39 厘米外的盒子分两次搬近，再完成换槽。"
     ],
     "note": [
-      "Choose a task to compare the author’s hardware recordings, simulations and joint log replays. The write-ups describe the controller. We could not verify a public release of the program used on the arm.",
-      "选择任务，对照作者的真机录像、仿真和关节日志回放。作者公开了搭建记录，我们尚未找到这组实测对应的公开控制程序。"
+      "The browser runs an earlier public simulator. At the default settings, native Python and Chrome each completed 40 slot transfers and 24 ring pairs. Both saw failures with 0.15 mm clearance per side. Before the release, the author reported 30 hardware round trips and 31 successful ring rounds out of 36. A later version used a 34 KB tilt classifier.",
+      "浏览器运行较早公开的仿真版本。默认参数下，原生 Python 和 Chrome 各通过 40 次换槽、24 组套环。单侧间隙缩至 0.15 毫米，两端都出现失败。开源前，作者报告真机换槽连续完成 30 个来回，套环完成 31/36 轮。后续版本还用到了 34 KB 的倾斜分类器。"
     ],
     "links": {
       "Code": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/f6b09f1932af9f056fcb77642997f609bcb102b6",
@@ -3224,7 +3224,10 @@
       "Slots in simulation": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/3d47aa4e438d3831618dc998a7880869fbf47819/results/20261231_135548_slot_swap",
       "Rings in simulation": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/3d47aa4e438d3831618dc998a7880869fbf47819/results/20261231_135551_ring_stack",
       "Layout check": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/3d47aa4e438d3831618dc998a7880869fbf47819/tools/trials.py#L441-L463",
-      "January release plan": "https://x.com/sharpricha65871/status/2139040102886392017"
+      "January release plan": "https://x.com/sharpricha65871/status/2139040102886392017",
+      "12 rehearsals": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/984655d005454dc7890d928b9c9a3c9afa03d8ce/docs/results.md#rehearsal-on-the-real-arm-not-scored",
+      "Rehearsal log": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/984655d005454dc7890d928b9c9a3c9afa03d8ce/docs/rehearsal_log.txt",
+      "Third simulation": "https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/984655d005454dc7890d928b9c9a3c9afa03d8ce/results/20270101_090200_ring_stack/report.md"
     },
     "scope": {
       "kind": "named",
@@ -4884,8 +4887,8 @@
     "author": "Ben Liu (@lysBenLiu)",
     "year": 2026,
     "summary": [
-      "Two PiPER arms use calibrated RGB images and a separate MuJoCo model to predict motion. Ben Liu reports 6,000 passes across five tasks and another 1,000 on fresh seeds.",
-      "两台 PiPER 机械臂用标定后的 RGB 图像和独立 MuJoCo 模型预测运动。作者报告五项任务通过 6,000 次，又用新种子通过 1,000 次。"
+      "Two PiPER arms use occasional overhead photos to check their own simulation of the table. How long can a push go unnoticed between photos?",
+      "两只 PiPER 机械臂按需拍摄 RGB 图像，检查内部仿真预测的桌面布局。字母被推走后，程序要等多久才能发现变化？"
     ],
     "links": {
       "X": "https://x.com/lysBenLiu/status/2138623051461972416",
@@ -4902,8 +4905,8 @@
       "License": "https://github.com/Liu123215/HL-R6-RGB/blob/d3e2489bffaf289616c29b7260aa4a4a4428a871/NOTICE.md"
     },
     "detail": [
-      "The planner knows the scene geometry, task templates and home pose. It requests five images during each letter trial. For the markers, earbud and cube it takes all views before moving. Each task has 600 standard starts and 600 starts with 5 mm offsets, plus 100 new starts per condition. The loader, archive and entry script occupy 4,993 B. The unpacked version uses 9,658 B, with simulator and judge counted separately. The extra 1,000 runs came from Dot under Liu’s setup.",
-      "规划器预先掌握场景几何、任务模板和初始姿态。两项字母任务每局分次取图 5 张。双笔、耳机和魔方任务都在动作前拍完。每项任务包含 600 个标准开局和 600 个偏移 5 毫米的开局，两种条件各另抽 100 个新开局。加载器、压缩包和入口共 4,993 字节，解包后为 9,658 字节。模拟器和评测器另计。额外 1,000 局由 Dot 在作者的环境中执行。"
+      "In layout 1-672, a push moves the letter E at 7.796 s. The arms keep going until a new frame at 8.442 s reveals a 35.5 mm error. The program updates its estimate before it moves the letter. Both letter tasks use five images. The other three tasks take all their images before the first action. The planner knows the scene geometry, task templates and home pose.",
+      "开局 1-672 中，字母 E 在 7.796 秒受到外力。双臂继续执行原动作，直到 8.442 秒拍到新图像，才发现约 35.5 毫米的偏差。程序先校正对位置的估计，再移动字母。两项字母任务每局拍 5 张图，双笔、耳机和魔方则在第一次动作前拍完。程序预先知道场景几何、任务模板和初始姿态。"
     ],
     "scope": {
       "kind": "named",
@@ -4913,7 +4916,11 @@
         "作者明确采用启发式学习复现早期 JEPA 任务。编程智能体查看仿真失败记录后修改了抓取和恢复逻辑。"
       ]
     },
-    "topic": "solved-jepa"
+    "topic": "solved-jepa",
+    "note": [
+      "Native Python and Chrome passed all 7,000 published trials. Action phases and camera timing agree, though pixels and commands differ. On 216 separate development layouts, R6b passed 214 and R6 passed all 216. The 4,993 bytes include the loader, archive and entry point. The expanded program takes 9,658 bytes, excluding simulation and scoring.",
+      "原生 Python 和 Chrome 均通过 7,000 个公开开局。动作阶段、拍照时机一致，像素和控制数值有差别。另有 216 个开发开局，R6b 通过 214 个，R6 全部通过。4,993 字节包括加载器、压缩包和入口，展开后 9,658 字节，仿真与评分程序另计。"
+    ]
   },
   {
     "id": "jepa-jiufeng",
@@ -12773,7 +12780,8 @@
       "Evaluation": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic/README.md#L39-L65",
       "Stress tests": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic/evidence/host-checks/stress.json",
       "License": "https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/DATASET_LICENSES.md",
-      "X": "https://x.com/0x7c0x80386/status/2139049091502068178"
+      "X": "https://x.com/0x7c0x80386/status/2139049091502068178",
+      "Camera placement": "https://x.com/0x7c0x80386/status/2139060833879834994"
     },
     "scope": {
       "kind": "named",
@@ -12922,7 +12930,9 @@
       "Verification": "https://github.com/troy-writes-code/ethanol-in-7-lines/blob/439c94b1b1b794add5d1607d347da0983bfa5d5f/verify.py",
       "Method": "https://github.com/troy-writes-code/ethanol-in-7-lines/blob/439c94b1b1b794add5d1607d347da0983bfa5d5f/README.md#L51-L57",
       "Data": "https://www.timeseriesclassification.com/description.php?Dataset=EthanolLevel",
-      "X": "https://x.com/fckmuskmusk48/status/2139052625245176151"
+      "X": "https://x.com/fckmuskmusk48/status/2139052625245176151",
+      "UCR spectra": "https://zenodo.org/records/11190985",
+      "Data license": "https://doi.org/10.5281/zenodo.11190985"
     },
     "scope": {
       "kind": "named",
@@ -12930,6 +12940,80 @@
       "why": [
         "The author credits Heuristic Learning for finding the spectral window. The coefficients are fitted by ridge regression.",
         "作者明确说明用启发式学习找光谱窗口。回归系数仍由岭回归拟合。"
+      ]
+    }
+  },
+  {
+    "id": "lee-bitter-lesson",
+    "category": "essays",
+    "year": 2027,
+    "author": "Jie-Ying Lee",
+    "name": [
+      "Can heuristic learning help us escape the bitter lesson?",
+      "启发式学习能让我们摆脱「苦涩的教训」吗？"
+    ],
+    "summary": [
+      "How should a small lab spend a limited budget? Lee weighs a hand controller that runs on a clock against tasks like ImageNet, where many labeled examples are already available.",
+      "预算有限的实验室该把算力花在哪里？Lee 对照了仅凭时钟驱动的灵巧手和已有大量标注样本的 ImageNet 任务。"
+    ],
+    "detail": [
+      "A third option combines an explicit equation with a few fitted parameters. Lee discusses how the chosen form constrains what the model can do with a small dataset.",
+      "还有一种折中办法，先写好方程形式，再用数据拟合少量参数。Lee 讨论了方程的结构如何约束小样本下的模型。"
+    ],
+    "note": [
+      "This essay discusses when an approach might be useful. It introduces no new benchmark score.",
+      "文章讨论不同方法的适用场景，未提供新的基准成绩。"
+    ],
+    "links": {
+      "Essay": "https://blog.jayinnn.dev/en/posts/heuristic-learning/",
+      "Discussion": "https://x.com/jayinnn/status/2139052751921524803",
+      "Thread": "https://x.com/jayinnn/status/2139052748696076586",
+      "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://blog.jayinnn.dev/en/posts/heuristic-learning/#where-nns-still-win",
+      "why": [
+        "Lee compares heuristic learning, fitted equations and neural networks under different data budgets.",
+        "Lee 比较了数据规模不同时启发式学习、拟合方程和神经网络的适用范围。"
+      ]
+    }
+  },
+  {
+    "id": "sage-phyrua",
+    "category": "control",
+    "year": 2026,
+    "author": "Wei Xiao et al.",
+    "name": [
+      "SAGE-PhyRUA",
+      "SAGE-PhyRUA"
+    ],
+    "summary": [
+      "A robot turning an optical mount can improve the power reading simply by leaning on the knob. The agent changed its code to check the reading again after the gripper let go.",
+      "机器人用夹爪按住旋钮时，光功率读数可能暂时升高。智能体于是修改代码，让机器人松开夹爪后再测一次。"
+    ],
+    "detail": [
+      "In round 31, a reading of 1.26 mW under pressure fell to 0.0954 mW after release. The agent revised how it centered the fingers, searched for the peak and released the knob. The authors report 1.224 mW after release in round 35 and a best result of 3.467 mW in round 48.",
+      "第 31 轮，夹住旋钮时读数为 1.26 mW，松手后只剩 0.0954 mW。智能体调整了夹爪对中、寻找峰值和松手的方法。作者报告第 35 轮松手后为 1.224 mW，第 48 轮最佳值为 3.467 mW。"
+    ],
+    "note": [
+      "These readings track development on a physical bench. The paper also covers placing devices and driving screws. The project page lists the code as forthcoming.",
+      "这些是实际光学台上的开发记录。论文还涵盖设备取放和拧螺钉。项目页标注代码待发布。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.43622",
+      "Project": "https://sage-physicalai.github.io/sage-phyrua/",
+      "Force feedback": "https://sage-physicalai.github.io/sage-phyrua/#assembly-iterations",
+      "Fiber alignment": "https://sage-physicalai.github.io/sage-phyrua/#tuning-rsi",
+      "Limitations": "https://sage-physicalai.github.io/sage-phyrua/#6-limitations",
+      "X": "https://x.com/WeiXiao6666666/status/2139052458274099539"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://sage-physicalai.github.io/sage-phyrua/#tuning-rsi",
+      "why": [
+        "The agent changed the alignment program between rounds using force and power measurements from the real apparatus.",
+        "智能体利用真实设备采集的接触力和光功率读数逐轮修改对准程序。"
       ]
     }
   }

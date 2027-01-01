@@ -1,0 +1,255 @@
+{
+  "commit": "d3e2489bffaf289616c29b7260aa4a4a4428a871",
+  "inputs_per_revision": 216,
+  "b": {
+    "n": 216,
+    "passed": {
+      "published": 214,
+      "native": 214,
+      "chrome": 214
+    },
+    "exposures": {
+      "published": 1055,
+      "native": 1055,
+      "chrome": 1055
+    },
+    "steps": {
+      "published": 3335007,
+      "native": 3335007,
+      "chrome": 3335007
+    },
+    "pairs": {
+      "published_native": {
+        "same": {
+          "verdict": 216,
+          "steps": 216,
+          "phase": 216,
+          "schedule": 216,
+          "rgb": 0,
+          "ctrl": 0,
+          "score": 57
+        },
+        "matched_frames": 1055,
+        "exact_frames": 0
+      },
+      "published_chrome": {
+        "same": {
+          "verdict": 216,
+          "steps": 216,
+          "phase": 216,
+          "schedule": 216,
+          "rgb": 0,
+          "ctrl": 0,
+          "score": 56
+        },
+        "matched_frames": 1055,
+        "exact_frames": 0
+      },
+      "native_chrome": {
+        "same": {
+          "verdict": 216,
+          "steps": 216,
+          "phase": 216,
+          "schedule": 216,
+          "rgb": 0,
+          "ctrl": 0,
+          "score": 77
+        },
+        "matched_frames": 1055,
+        "exact_frames": 0
+      }
+    },
+    "misses": [
+      {
+        "case": "b-41",
+        "task": "jepa_perturb",
+        "seed": 620000536,
+        "offset_mm": 0,
+        "url": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=b-41#jepa4993",
+        "published": {
+          "seed": 620000536,
+          "passed": false,
+          "push_mm": 38.01,
+          "push_target": "active",
+          "push_index": 1,
+          "push_step": 3918,
+          "seconds": 31.734,
+          "max_error_mm": 6.021,
+          "clearance_mm": 732.6,
+          "drift_mm": 0.0,
+          "min_lift_mm": 108.91,
+          "min_grip_steps": 1610,
+          "yaw_error_deg": 0.4591,
+          "reason": "letter pose"
+        },
+        "native": {
+          "seed": 620000536,
+          "passed": false,
+          "push_mm": 38.01,
+          "push_target": "active",
+          "push_index": 1,
+          "push_step": 3918,
+          "seconds": 31.734,
+          "max_error_mm": 6.021,
+          "clearance_mm": 732.6,
+          "drift_mm": 0.0,
+          "min_lift_mm": 108.91,
+          "min_grip_steps": 1610,
+          "yaw_error_deg": 0.459,
+          "reason": "letter pose"
+        },
+        "chrome": {
+          "seed": 620000536,
+          "passed": false,
+          "push_mm": 38.01,
+          "push_target": "active",
+          "push_index": 1,
+          "push_step": 3918,
+          "seconds": 31.734,
+          "max_error_mm": 6.021,
+          "clearance_mm": 732.6,
+          "drift_mm": 0,
+          "min_lift_mm": 108.91,
+          "min_grip_steps": 1610,
+          "yaw_error_deg": 0.4593,
+          "reason": "letter pose"
+        }
+      },
+      {
+        "case": "b-205",
+        "task": "jepa_perturb",
+        "seed": 620005461,
+        "offset_mm": 5,
+        "url": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?layout=b-205#jepa4993",
+        "published": {
+          "task": "jepa_perturb",
+          "offset_mm": [
+            [
+              4.888023392659612,
+              1.0522486934239526
+            ],
+            [
+              -0.5085014191349032,
+              4.974075422300891
+            ],
+            [
+              3.376935611108096,
+              3.6873168942240357
+            ],
+            [
+              -0.3570221167900718,
+              4.98723723198754
+            ]
+          ],
+          "seed": 620005461,
+          "passed": false,
+          "push_mm": 35.52,
+          "push_target": "active",
+          "push_index": 1,
+          "push_step": 3969,
+          "reason": "timeout",
+          "seconds": 38.8
+        },
+        "native": {
+          "task": "jepa_perturb",
+          "offset_mm": [
+            [
+              4.888023392659612,
+              1.052248693423953
+            ],
+            [
+              -0.5085014191349032,
+              4.974075422300891
+            ],
+            [
+              3.376935611108096,
+              3.6873168942240357
+            ],
+            [
+              -0.3570221167900729,
+              4.98723723198754
+            ]
+          ],
+          "seed": 620005461,
+          "passed": false,
+          "push_mm": 35.52,
+          "push_target": "active",
+          "push_index": 1,
+          "push_step": 3969,
+          "reason": "timeout",
+          "seconds": 38.8
+        },
+        "chrome": {
+          "seed": 620005461,
+          "passed": false,
+          "push_mm": 35.52,
+          "push_target": "active",
+          "push_index": 1,
+          "push_step": 3969,
+          "reason": "timeout",
+          "seconds": 38.8
+        }
+      }
+    ]
+  },
+  "p": {
+    "n": 216,
+    "passed": {
+      "published": 216,
+      "native": 216,
+      "chrome": 216
+    },
+    "exposures": {
+      "published": 1052,
+      "native": 1052,
+      "chrome": 1052
+    },
+    "steps": {
+      "published": 3337468,
+      "native": 3337468,
+      "chrome": 3337468
+    },
+    "pairs": {
+      "published_native": {
+        "same": {
+          "verdict": 216,
+          "steps": 216,
+          "phase": 216,
+          "schedule": 216,
+          "rgb": 0,
+          "ctrl": 0,
+          "score": 59
+        },
+        "matched_frames": 1052,
+        "exact_frames": 0
+      },
+      "published_chrome": {
+        "same": {
+          "verdict": 216,
+          "steps": 216,
+          "phase": 216,
+          "schedule": 216,
+          "rgb": 0,
+          "ctrl": 0,
+          "score": 57
+        },
+        "matched_frames": 1052,
+        "exact_frames": 0
+      },
+      "native_chrome": {
+        "same": {
+          "verdict": 216,
+          "steps": 216,
+          "phase": 216,
+          "schedule": 216,
+          "rgb": 0,
+          "ctrl": 0,
+          "score": 79
+        },
+        "matched_frames": 1052,
+        "exact_frames": 0
+      }
+    },
+    "misses": []
+  }
+}

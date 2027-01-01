@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','tanks','envpool','rps'];
+const tasks=['pen','ball','go63','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','tanks','envpool','rps'];
 const choices=[
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#skydio','3,600'],['?height=30#skydio','236'],['?height=100#skydio','3,600'],
@@ -44,7 +44,7 @@ const choices=[
   ['?pushPolicy=360#pixel','56,729'],['?pushPolicy=257&pushSeed=300360#pixel','58,289'],
   ['?pushPolicy=283&pushSeed=100468#pixel','100468'],
   ['#lambda-star','935'],['#penlogic','698'],['?pushPolicy=2032#pixel','621'],
-  ['?task=disturb&revision=richard&push=2&layout=20007#jepa-copula','340,196'],['?voFrame=442#swiftvo','16,801'],['#sketch-4kb','309,936'],['#emnist','18,692'],['#ftlc','9,912'],['#evolved-nir','1,422'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
+  ['?task=disturb&revision=richard&push=2&layout=20007#jepa-copula','340,196'],['?voFrame=442#swiftvo','16,801'],['#sketch-4kb','309,936'],['#emnist','18,692'],['#ftlc','9,912'],['#evolved-nir','1,422'],['?sample=18#ethanol-window','479'],['#word-switch','321/400'],['?dance=81#r1','30,504'],
   ['?condition=push&trial=44#codetrack','260,470'],['?elf=ccw#elf3','19.986'],
   ['#exoplanet','6,136'],['?star=EPIC_212428509&model=141#exoplanet','6,136'],['?star=TIC_365509373&model=141#exoplanet','0.000707'],
   ['#algodig','496'],['?digClip=35&digReverse=1#algodig','477'],
@@ -65,6 +65,7 @@ const choices=[
   ['?task=disturb&push=2&layout=20000#jepa-copula','400'],['#jepa4plus1','4,391'],['?revision=v2#jepa4plus1','23,423'],
   ['?task=cube&revision=first#jepa4plus1','4,391'],['?revision=state#jepa4plus1','1,449'],['#giuliano','4,057'],['#jepa1827','7,500'],['?task=airpods_insertion&arm=white&layout=first-2&revision=masked#jepa1827','2,880'],
   ['#pochen-jepa','38,671'],['?task=marker_insertion&layout=perturbed-350#pochen-jepa','38,671'],
+  ['#jepa4993','4,993'],['?task=cube&layout=7-9#jepa4993','4,993'],
   ['?layout=all-299&revision=adapt#jepa1827','998'],['?layout=table-2&revision=masked#jepa1827','219'],
   ['?task=rs-Lift&seed=300000&servo=0#golf-robot','1,982'],['?task=rs-Stack&seed=300025&servo=1#golf-robot','1,982'],['?task=rs-PickPlaceCan&seed=300048&servo=0#golf-robot','1,982'],['?task=rs-NutAssemblySquare&seed=300098&servo=1#golf-robot','1,982'],
   ['?task=mw-push&seed=300000#golf-robot','781,888'],['?task=mw-drawer-close&seed=300095#golf-robot','4,816'],['#golf-robot','2,477'],['?task=hand&seed=300016#golf-robot','2,477'],

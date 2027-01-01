@@ -341,6 +341,11 @@ window.postLinks = {
     "X": "https://x.com/LiangZheng_06/status/2138555778558816280",
     "Weng’s post": "https://x.com/Trinkle23897/status/2136741783677829219"
   },
+  "lee-bitter-lesson": {
+    "Discussion": "https://x.com/jayinnn/status/2139052751921524803",
+    "Thread": "https://x.com/jayinnn/status/2139052748696076586",
+    "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161"
+  },
   "life": {
     "Code": "https://github.com/Open-SSI/life.zip",
     "Context": "https://x.com/yibo_02/status/2137397696864342398",

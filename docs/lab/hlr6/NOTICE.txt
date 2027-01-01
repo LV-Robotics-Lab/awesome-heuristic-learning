@@ -1,0 +1,3 @@
+# Attribution
+
+This is an AI-assisted, independently developed controller and benchmark report by Ben Liu (GitHub Liu123215), using publicly available GPT-6.3 Astra in Codex. Codex performed the policy design and feedback-driven code modifications, including the grip and regrasp fixes. The final extra 1,000 simulations were independently executed by Dot using new seeds, not verified by Jiayi Weng or a third party. This release is provided under the MIT license; upstream Copula Lab MIT and PiPER asset license are retained in LICENSE and assets/agilex_piper/LICENSE. See README for exact upstream and inspiration links.

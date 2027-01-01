@@ -1,0 +1,7 @@
+{
+  "compared": 7000,
+  "exact_qpos": 909,
+  "max_abs_qpos": 2.220446049250313e-16,
+  "exact_goals": 5982,
+  "max_abs_goals": 2.7755575615628914e-17
+}

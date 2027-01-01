@@ -4,4 +4,6 @@ docs/media/
 *.zip
 !docs/lab/pybot/python/python_stdlib.zip
 !docs/lab/dishes/hands.zip
+!docs/lab/hlr6/p.zip
+!docs/lab/hlr6/r6b.zip
 MEDIA.zh-CN.md

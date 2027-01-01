@@ -86,6 +86,7 @@ function bind(api){
   const data=()=>info.datasets[config.dataset];
   const report=()=>info.verdict_metrics[config.dataset][config.target];
   fill(dataset,datasets);fill(test,modesText);
+  dataset.disabled=true;
   const draw=plot($('.nr-figure canvas'),i=>{
     if(!config||signal.aborted||i===channel)return;
     channel=i;write(config,data(),channel);render();
@@ -240,6 +241,7 @@ function bind(api){
   const apply=()=>chooseConfig({dataset:dataset.value,sample:sample.value,target:target.value,mode:test.value,channel});
   function ready(d){
     info=d;inspect=params(api,d);
+    dataset.add(new Option(t('EthanolLevel','乙醇浓度'),'ethanol'));dataset.disabled=false;
     for(const b of all('[data-pane]'))b.onclick=()=>tab(b.dataset.pane);
     $('.nr-verdict').onclick=()=>tab('holdout');
     $('.nr-evaluate').onclick=batch;
@@ -255,6 +257,7 @@ function bind(api){
       if(!signal.aborted&&!offline.hidden)getDiesel(afterLoad,bytes);
     };
     dataset.onchange=()=>{
+      if(dataset.value==='ethanol'){location.hash='ethanol-window';return}
       const opts={dataset:dataset.value,mode:test.value};
       if(opts.dataset==='diesel'&&!info.datasets.diesel)getDiesel(opts);
       else chooseConfig(opts);
@@ -277,7 +280,7 @@ export function mount(context){
     loading:t('Checking the model and measured spectra…','正在核对模型和实测光谱…'),
     note:t('ranxxxyu · Compare sample 69 before and after masking. The author’s overall verdict was KILL. Select Diesel to load its spectra from the author.',
       'ranxxxyu · 试试 69 号肉样，比较遮挡前后的脂肪预测。原版总体判定未通过。切换到柴油时从作者处加载光谱。'),
-    top:choose('dataset',t('NIR dataset','近红外数据集'))+choose('sample',t('Measured sample','实测样本'))+
+    top:choose('dataset',t('Spectral dataset','光谱数据集'))+choose('sample',t('Measured sample','实测样本'))+
       choose('target',t('Prediction target','预测目标'))+choose('test',t('Input perturbation','输入扰动')),
     html:markup(t),bind
   });

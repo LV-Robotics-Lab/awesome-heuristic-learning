@@ -1,0 +1,1442 @@
+{
+  "commit": "d3e2489bffaf289616c29b7260aa4a4a4428a871",
+  "versions": {
+    "chrome": [
+      "159.0.8154.113"
+    ],
+    "runtime": [
+      "{\"numpy\": \"2.4.6\", \"python\": \"3.14.2\", \"scipy\": \"1.18.0\"}"
+    ],
+    "raster_samples": {
+      "4": 7000
+    }
+  },
+  "signatures": {
+    "published": "6974a3a0f1806044037dc60d04ae1a23024650910df828ad526c2d848109bfb1",
+    "native": "771d180f07b151e83ad3284e72819889de273e5503533f1ae220db8e99da0e0a",
+    "chrome": "5ac25fc4448f300084fb0d612f801a8efda8a3c8aa9b0b262604222f69ddf593"
+  },
+  "totals": {
+    "all": {
+      "n": 7000,
+      "passed": {
+        "published": 7000,
+        "native": 7000,
+        "chrome": 7000
+      },
+      "exposures": {
+        "published": 25200,
+        "native": 25200,
+        "chrome": 25200
+      },
+      "steps": {
+        "published": 77260470,
+        "native": 77260470,
+        "chrome": 77260470
+      },
+      "pairs": {
+        "published_native": {
+          "same": {
+            "verdict": 7000,
+            "steps": 7000,
+            "phase": 7000,
+            "schedule": 7000,
+            "rgb": 0,
+            "ctrl": 0,
+            "score": 1035
+          },
+          "matched_frames": 25200,
+          "exact_frames": 0
+        },
+        "published_chrome": {
+          "same": {
+            "verdict": 7000,
+            "steps": 7000,
+            "phase": 7000,
+            "schedule": 7000,
+            "rgb": 0,
+            "ctrl": 0,
+            "score": 939
+          },
+          "matched_frames": 25200,
+          "exact_frames": 0
+        },
+        "native_chrome": {
+          "same": {
+            "verdict": 7000,
+            "steps": 7000,
+            "phase": 7000,
+            "schedule": 7000,
+            "rgb": 0,
+            "ctrl": 0,
+            "score": 1302
+          },
+          "matched_frames": 25200,
+          "exact_frames": 2
+        }
+      }
+    },
+    "frozen": {
+      "n": 6000,
+      "passed": {
+        "published": 6000,
+        "native": 6000,
+        "chrome": 6000
+      },
+      "exposures": {
+        "published": 21600,
+        "native": 21600,
+        "chrome": 21600
+      },
+      "steps": {
+        "published": 66182660,
+        "native": 66182660,
+        "chrome": 66182660
+      },
+      "pairs": {
+        "published_native": {
+          "same": {
+            "verdict": 6000,
+            "steps": 6000,
+            "phase": 6000,
+            "schedule": 6000,
+            "rgb": 0,
+            "ctrl": 0,
+            "score": 898
+          },
+          "matched_frames": 21600,
+          "exact_frames": 0
+        },
+        "published_chrome": {
+          "same": {
+            "verdict": 6000,
+            "steps": 6000,
+            "phase": 6000,
+            "schedule": 6000,
+            "rgb": 0,
+            "ctrl": 0,
+            "score": 814
+          },
+          "matched_frames": 21600,
+          "exact_frames": 0
+        },
+        "native_chrome": {
+          "same": {
+            "verdict": 6000,
+            "steps": 6000,
+            "phase": 6000,
+            "schedule": 6000,
+            "rgb": 0,
+            "ctrl": 0,
+            "score": 1112
+          },
+          "matched_frames": 21600,
+          "exact_frames": 1
+        }
+      }
+    },
+    "fresh": {
+      "n": 1000,
+      "passed": {
+        "published": 1000,
+        "native": 1000,
+        "chrome": 1000
+      },
+      "exposures": {
+        "published": 3600,
+        "native": 3600,
+        "chrome": 3600
+      },
+      "steps": {
+        "published": 11077810,
+        "native": 11077810,
+        "chrome": 11077810
+      },
+      "pairs": {
+        "published_native": {
+          "same": {
+            "verdict": 1000,
+            "steps": 1000,
+            "phase": 1000,
+            "schedule": 1000,
+            "rgb": 0,
+            "ctrl": 0,
+            "score": 137
+          },
+          "matched_frames": 3600,
+          "exact_frames": 0
+        },
+        "published_chrome": {
+          "same": {
+            "verdict": 1000,
+            "steps": 1000,
+            "phase": 1000,
+            "schedule": 1000,
+            "rgb": 0,
+            "ctrl": 0,
+            "score": 125
+          },
+          "matched_frames": 3600,
+          "exact_frames": 0
+        },
+        "native_chrome": {
+          "same": {
+            "verdict": 1000,
+            "steps": 1000,
+            "phase": 1000,
+            "schedule": 1000,
+            "rgb": 0,
+            "ctrl": 0,
+            "score": 190
+          },
+          "matched_frames": 3600,
+          "exact_frames": 1
+        }
+      }
+    }
+  },
+  "by_task": {
+    "frozen": [
+      {
+        "task": "jepa_arrange",
+        "offset_mm": 0,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 3000,
+          "native": 3000,
+          "chrome": 3000
+        },
+        "steps": {
+          "published": 9256200,
+          "native": 9256200,
+          "chrome": 9256200
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 351
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 339
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 470
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "jepa_arrange",
+        "offset_mm": 5,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 3000,
+          "native": 3000,
+          "chrome": 3000
+        },
+        "steps": {
+          "published": 9256200,
+          "native": 9256200,
+          "chrome": 9256200
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 19
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "jepa_perturb",
+        "offset_mm": 0,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 3000,
+          "native": 3000,
+          "chrome": 3000
+        },
+        "steps": {
+          "published": 10356770,
+          "native": 10356770,
+          "chrome": 10356770
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 282
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 274
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 412
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "jepa_perturb",
+        "offset_mm": 5,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 3000,
+          "native": 3000,
+          "chrome": 3000
+        },
+        "steps": {
+          "published": 10427490,
+          "native": 10427490,
+          "chrome": 10427490
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 12
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 3000,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "marker_insert",
+        "offset_mm": 0,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 1800,
+          "native": 1800,
+          "chrome": 1800
+        },
+        "steps": {
+          "published": 6753000,
+          "native": 6753000,
+          "chrome": 6753000
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 184
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 201
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 229
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "marker_insert",
+        "offset_mm": 5,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 1800,
+          "native": 1800,
+          "chrome": 1800
+        },
+        "steps": {
+          "published": 6753000,
+          "native": 6753000,
+          "chrome": 6753000
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 45
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "airpods_insert",
+        "offset_mm": 0,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 1800,
+          "native": 1800,
+          "chrome": 1800
+        },
+        "steps": {
+          "published": 3549000,
+          "native": 3549000,
+          "chrome": 3549000
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 2
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 1
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "airpods_insert",
+        "offset_mm": 5,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 1800,
+          "native": 1800,
+          "chrome": 1800
+        },
+        "steps": {
+          "published": 3549000,
+          "native": 3549000,
+          "chrome": 3549000
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 2
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1800,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1800,
+            "exact_frames": 1
+          }
+        }
+      },
+      {
+        "task": "rubiks_turn",
+        "offset_mm": 0,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 1200,
+          "native": 1200,
+          "chrome": 1200
+        },
+        "steps": {
+          "published": 3141000,
+          "native": 3141000,
+          "chrome": 3141000
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1200,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1200,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1200,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "rubiks_turn",
+        "offset_mm": 5,
+        "n": 600,
+        "passed": {
+          "published": 600,
+          "native": 600,
+          "chrome": 600
+        },
+        "exposures": {
+          "published": 1200,
+          "native": 1200,
+          "chrome": 1200
+        },
+        "steps": {
+          "published": 3141000,
+          "native": 3141000,
+          "chrome": 3141000
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 1
+            },
+            "matched_frames": 1200,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1200,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 600,
+              "steps": 600,
+              "phase": 600,
+              "schedule": 600,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 1200,
+            "exact_frames": 0
+          }
+        }
+      }
+    ],
+    "fresh": [
+      {
+        "task": "jepa_arrange",
+        "offset_mm": 0,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 500,
+          "native": 500,
+          "chrome": 500
+        },
+        "steps": {
+          "published": 1542700,
+          "native": 1542700,
+          "chrome": 1542700
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 56
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 55
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 82
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "jepa_arrange",
+        "offset_mm": 5,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 500,
+          "native": 500,
+          "chrome": 500
+        },
+        "steps": {
+          "published": 1542700,
+          "native": 1542700,
+          "chrome": 1542700
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 4
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "jepa_perturb",
+        "offset_mm": 0,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 500,
+          "native": 500,
+          "chrome": 500
+        },
+        "steps": {
+          "published": 1740880,
+          "native": 1740880,
+          "chrome": 1740880
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 37
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 38
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 67
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "jepa_perturb",
+        "offset_mm": 5,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 500,
+          "native": 500,
+          "chrome": 500
+        },
+        "steps": {
+          "published": 1770530,
+          "native": 1770530,
+          "chrome": 1770530
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 2
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 500,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "marker_insert",
+        "offset_mm": 0,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 300,
+          "native": 300,
+          "chrome": 300
+        },
+        "steps": {
+          "published": 1125500,
+          "native": 1125500,
+          "chrome": 1125500
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 28
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 31
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 41
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "marker_insert",
+        "offset_mm": 5,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 300,
+          "native": 300,
+          "chrome": 300
+        },
+        "steps": {
+          "published": 1125500,
+          "native": 1125500,
+          "chrome": 1125500
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 8
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "airpods_insert",
+        "offset_mm": 0,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 300,
+          "native": 300,
+          "chrome": 300
+        },
+        "steps": {
+          "published": 591500,
+          "native": 591500,
+          "chrome": 591500
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 1
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 1
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "airpods_insert",
+        "offset_mm": 5,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 300,
+          "native": 300,
+          "chrome": 300
+        },
+        "steps": {
+          "published": 591500,
+          "native": 591500,
+          "chrome": 591500
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 1
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 300,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 300,
+            "exact_frames": 1
+          }
+        }
+      },
+      {
+        "task": "rubiks_turn",
+        "offset_mm": 0,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 200,
+          "native": 200,
+          "chrome": 200
+        },
+        "steps": {
+          "published": 523500,
+          "native": 523500,
+          "chrome": 523500
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 200,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 200,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 200,
+            "exact_frames": 0
+          }
+        }
+      },
+      {
+        "task": "rubiks_turn",
+        "offset_mm": 5,
+        "n": 100,
+        "passed": {
+          "published": 100,
+          "native": 100,
+          "chrome": 100
+        },
+        "exposures": {
+          "published": 200,
+          "native": 200,
+          "chrome": 200
+        },
+        "steps": {
+          "published": 523500,
+          "native": 523500,
+          "chrome": 523500
+        },
+        "pairs": {
+          "published_native": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 200,
+            "exact_frames": 0
+          },
+          "published_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 200,
+            "exact_frames": 0
+          },
+          "native_chrome": {
+            "same": {
+              "verdict": 100,
+              "steps": 100,
+              "phase": 100,
+              "schedule": 100,
+              "rgb": 0,
+              "ctrl": 0,
+              "score": 0
+            },
+            "matched_frames": 200,
+            "exact_frames": 0
+          }
+        }
+      }
+    ]
+  },
+  "chrome_recovery": {
+    "placed": {
+      "count": 701,
+      "approach_repeat": 0,
+      "correction": 701,
+      "fixes": 701
+    },
+    "active": {
+      "count": 699,
+      "approach_repeat": 699,
+      "correction": 699,
+      "fixes": 701
+    }
+  },
+  "misses": [],
+  "different_verdicts": 0,
+  "different_lengths": 0,
+  "timing_examples": []
+}

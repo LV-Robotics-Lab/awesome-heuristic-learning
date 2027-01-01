@@ -1,0 +1,415 @@
+{
+  "version": "159.0.8154.113",
+  "checks": [
+    {
+      "id": "1-672",
+      "first": {
+        "arena": "0",
+        "model": "0",
+        "line": "0",
+        "images": "0",
+        "queue": "0",
+        "done": "false",
+        "fix": "0",
+        "time": "0.000 s",
+        "label": "Waiting for frame 1",
+        "detail": "Original seed 1842486875",
+        "path": "Waiting for the first operation",
+        "ready": true,
+        "mode": "ready"
+      },
+      "one": {
+        "arena": "0",
+        "model": "0",
+        "line": "159",
+        "images": "1",
+        "queue": "0",
+        "done": "false",
+        "fix": "0",
+        "time": "0.000 s",
+        "layer": "rgb",
+        "active": "159",
+        "label": "Received · Overhead",
+        "detail": "RGB 1 · 384² · 0.000 s",
+        "path": "tick › Policy.step › Policy.view › shot",
+        "ready": true,
+        "mode": "vision"
+      },
+      "initial": "50bda8395b453256f6422b8f6bf5d5937441309a444f11cda39e6949f372bc0d",
+      "sha": "5a465859f468bdb448902e16832cff28ee3662dffb514396b3d0ffb65683a2b7",
+      "jump": {
+        "arena": "3898",
+        "model": "4221",
+        "line": "270",
+        "images": "2",
+        "queue": "323",
+        "done": "false",
+        "fix": "0",
+        "time": "7.796 s",
+        "layer": "rgb",
+        "active": "270",
+        "label": "Push during approach · E",
+        "detail": "0.004, 0.070 N · 0 / 55",
+        "path": "tick › disturb",
+        "ready": true,
+        "mode": "arena"
+      },
+      "correction": {
+        "arena": "4221",
+        "model": "4221",
+        "line": "159",
+        "images": "3",
+        "queue": "0",
+        "done": "false",
+        "fix": "0",
+        "time": "8.442 s",
+        "layer": "rgb",
+        "active": "159",
+        "label": "Received · Overhead",
+        "detail": "RGB 3 · 384² · 8.442 s",
+        "path": "tick › Policy.step › Policy.view › shot",
+        "ready": true,
+        "mode": "vision"
+      },
+      "end": {
+        "arena": "19272",
+        "model": "19272",
+        "line": "275",
+        "images": "5",
+        "queue": "0",
+        "done": "true",
+        "fix": "2",
+        "time": "38.544 s",
+        "layer": "rgb",
+        "active": "275",
+        "label": "This run · Pass",
+        "detail": "Push 35.44 mm · Error 0.803 mm · 38.544 s",
+        "path": "disturb → … → judge",
+        "ready": false,
+        "mode": "pass"
+      }
+    },
+    {
+      "id": "1-672",
+      "sight": "stale",
+      "end": {
+        "arena": "19400",
+        "model": "19400",
+        "line": "275",
+        "images": "5",
+        "queue": "0",
+        "done": "true",
+        "fix": "3",
+        "time": "38.800 s",
+        "layer": "now",
+        "active": "275",
+        "label": "This run · timeout",
+        "detail": "Push 35.44 mm · 38.800 s",
+        "path": "disturb → … → measure",
+        "ready": false,
+        "mode": "fail"
+      }
+    },
+    {
+      "id": "1-2",
+      "lang": "zh",
+      "at": {
+        "arena": "11664",
+        "model": "11847",
+        "line": "270",
+        "images": "4",
+        "queue": "183",
+        "done": "false",
+        "fix": "0",
+        "time": "23.328 s",
+        "layer": "rgb",
+        "active": "270",
+        "label": "推开已放字母 · J",
+        "detail": "-0.004, -0.072 N · 0 / 55",
+        "path": "tick › disturb",
+        "ready": true,
+        "mode": "arena"
+      },
+      "end": {
+        "arena": "18832",
+        "model": "18832",
+        "line": "275",
+        "images": "5",
+        "queue": "0",
+        "done": "true",
+        "fix": "1",
+        "time": "37.664 s",
+        "layer": "rgb",
+        "active": "275",
+        "label": "本局 · 通过",
+        "detail": "推移 38.93 mm · 偏差 0.643 mm · 37.664 s",
+        "path": "disturb → … → judge",
+        "ready": false,
+        "mode": "pass"
+      }
+    },
+    {
+      "id": "1-4",
+      "lang": "en",
+      "at": {
+        "arena": "4464",
+        "model": "11255",
+        "line": "273",
+        "images": "3",
+        "queue": "6791",
+        "done": "false",
+        "fix": "0",
+        "time": "8.928 s",
+        "layer": "rgb",
+        "active": "273",
+        "label": "Move · Marker 1",
+        "detail": "6791 queued · 3509 grip steps",
+        "path": "tick › measure",
+        "ready": true,
+        "mode": "arena"
+      },
+      "end": {
+        "arena": "11255",
+        "model": "11255",
+        "line": "275",
+        "images": "3",
+        "queue": "0",
+        "done": "true",
+        "fix": "0",
+        "time": "22.510 s",
+        "layer": "rgb",
+        "active": "275",
+        "label": "This run · Pass",
+        "detail": "Error 0.031 mm · 22.510 s",
+        "path": "Python → … → judge",
+        "ready": false,
+        "mode": "pass"
+      }
+    },
+    {
+      "id": "1-6",
+      "lang": "zh",
+      "at": {
+        "arena": "2868",
+        "model": "5915",
+        "line": "273",
+        "images": "3",
+        "queue": "3047",
+        "done": "false",
+        "fix": "0",
+        "time": "5.736 s",
+        "layer": "rgb",
+        "active": "273",
+        "label": "移动 · 耳机",
+        "detail": "3047 拍待执行 · 1915 拍双指夹持",
+        "path": "tick › measure",
+        "ready": true,
+        "mode": "arena"
+      },
+      "end": {
+        "arena": "5915",
+        "model": "5915",
+        "line": "275",
+        "images": "3",
+        "queue": "0",
+        "done": "true",
+        "fix": "0",
+        "time": "11.830 s",
+        "layer": "rgb",
+        "active": "275",
+        "label": "本局 · 通过",
+        "detail": "偏差 0.064 mm · 11.830 s",
+        "path": "Python → … → judge",
+        "ready": false,
+        "mode": "pass"
+      }
+    },
+    {
+      "id": "1-8",
+      "lang": "en",
+      "at": {
+        "arena": "1881",
+        "model": "5235",
+        "line": "273",
+        "images": "2",
+        "queue": "3354",
+        "done": "false",
+        "fix": "0",
+        "time": "3.762 s",
+        "layer": "rgb",
+        "active": "273",
+        "label": "Two-hand turn",
+        "detail": "Contact bits 3 · 12",
+        "path": "tick › measure",
+        "ready": true,
+        "mode": "arena"
+      },
+      "end": {
+        "arena": "5235",
+        "model": "5235",
+        "line": "275",
+        "images": "2",
+        "queue": "0",
+        "done": "true",
+        "fix": "0",
+        "time": "10.470 s",
+        "layer": "rgb",
+        "active": "275",
+        "label": "This run · Pass",
+        "detail": "Error 0.769 mm · 10.470 s",
+        "path": "Python → … → judge",
+        "ready": false,
+        "mode": "pass"
+      }
+    },
+    {
+      "id": "1-0",
+      "lang": "zh",
+      "at": {
+        "arena": "1564",
+        "model": "4221",
+        "line": "273",
+        "images": "2",
+        "queue": "2657",
+        "done": "false",
+        "fix": "0",
+        "time": "3.128 s",
+        "layer": "rgb",
+        "active": "273",
+        "label": "移动 · J",
+        "detail": "2657 拍待执行 · 229 拍双指夹持",
+        "path": "tick › measure",
+        "ready": true,
+        "mode": "arena"
+      },
+      "end": {
+        "arena": "15427",
+        "model": "15427",
+        "line": "275",
+        "images": "5",
+        "queue": "0",
+        "done": "true",
+        "fix": "0",
+        "time": "30.854 s",
+        "layer": "rgb",
+        "active": "275",
+        "label": "本局 · 通过",
+        "detail": "偏差 1.022 mm · 30.854 s",
+        "path": "Python → … → judge",
+        "ready": false,
+        "mode": "pass"
+      }
+    }
+  ],
+  "widths": [
+    {
+      "width": 1440,
+      "page": 1440,
+      "view": [
+        664,
+        445
+      ],
+      "warnings": []
+    },
+    {
+      "width": 1180,
+      "page": 1180,
+      "view": [
+        544,
+        359
+      ],
+      "warnings": []
+    },
+    {
+      "width": 1024,
+      "page": 1024,
+      "view": [
+        465,
+        337
+      ],
+      "warnings": []
+    },
+    {
+      "width": 821,
+      "page": 821,
+      "view": [
+        373,
+        342
+      ],
+      "warnings": []
+    },
+    {
+      "width": 820,
+      "page": 820,
+      "view": [
+        746,
+        433
+      ],
+      "warnings": []
+    },
+    {
+      "width": 700,
+      "page": 700,
+      "view": [
+        637,
+        433
+      ],
+      "warnings": []
+    },
+    {
+      "width": 430,
+      "page": 430,
+      "view": [
+        391,
+        288
+      ],
+      "warnings": []
+    },
+    {
+      "width": 390,
+      "page": 390,
+      "view": [
+        355,
+        292
+      ],
+      "warnings": []
+    },
+    {
+      "width": 360,
+      "page": 360,
+      "view": [
+        328,
+        297
+      ],
+      "warnings": []
+    },
+    {
+      "width": 320,
+      "page": 320,
+      "view": [
+        291,
+        297
+      ],
+      "warnings": []
+    },
+    {
+      "width": 320,
+      "page": 320,
+      "view": [
+        291,
+        297
+      ],
+      "warnings": []
+    },
+    {
+      "width": 390,
+      "page": 390,
+      "view": [
+        355,
+        292
+      ],
+      "warnings": []
+    }
+  ],
+  "errors": []
+}

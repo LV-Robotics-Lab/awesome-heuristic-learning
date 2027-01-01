@@ -1,0 +1,270 @@
+{
+  "pin": "d3e2489bffaf289616c29b7260aa4a4a4428a871",
+  "manifest_sha256": "a535334c1a9f6c2409d1c51367dfb246d585165552288a8453957e4a936cedab",
+  "previous_seed_count": 38655,
+  "frozen": [
+    {
+      "task": "jepa_arrange",
+      "extra": false,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "15427": 600
+      },
+      "frames": {
+        "5": 600
+      }
+    },
+    {
+      "task": "jepa_arrange",
+      "extra": true,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "15427": 600
+      },
+      "frames": {
+        "5": 600
+      }
+    },
+    {
+      "task": "jepa_perturb",
+      "extra": false,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "18832": 281,
+        "15867": 318,
+        "19272": 1
+      },
+      "frames": {
+        "5": 600
+      },
+      "targets": {
+        "placed": 281,
+        "active": 319
+      }
+    },
+    {
+      "task": "jepa_perturb",
+      "extra": true,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "15867": 294,
+        "18832": 306
+      },
+      "frames": {
+        "5": 600
+      },
+      "targets": {
+        "active": 294,
+        "placed": 306
+      }
+    },
+    {
+      "task": "marker_insert",
+      "extra": false,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "11255": 600
+      },
+      "frames": {
+        "3": 600
+      }
+    },
+    {
+      "task": "marker_insert",
+      "extra": true,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "11255": 600
+      },
+      "frames": {
+        "3": 600
+      }
+    },
+    {
+      "task": "airpods_insert",
+      "extra": false,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "5915": 600
+      },
+      "frames": {
+        "3": 600
+      }
+    },
+    {
+      "task": "airpods_insert",
+      "extra": true,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "5915": 600
+      },
+      "frames": {
+        "3": 600
+      }
+    },
+    {
+      "task": "rubiks_turn",
+      "extra": false,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "5235": 600
+      },
+      "frames": {
+        "2": 600
+      }
+    },
+    {
+      "task": "rubiks_turn",
+      "extra": true,
+      "n": 600,
+      "passed": 600,
+      "steps": {
+        "5235": 600
+      },
+      "frames": {
+        "2": 600
+      }
+    }
+  ],
+  "fresh": [
+    {
+      "task": "jepa_arrange",
+      "extra": false,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "15427": 100
+      },
+      "frames": {
+        "5": 100
+      }
+    },
+    {
+      "task": "jepa_arrange",
+      "extra": true,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "15427": 100
+      },
+      "frames": {
+        "5": 100
+      }
+    },
+    {
+      "task": "jepa_perturb",
+      "extra": false,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "18832": 52,
+        "15867": 48
+      },
+      "frames": {
+        "5": 100
+      },
+      "targets": {
+        "placed": 52,
+        "active": 48
+      }
+    },
+    {
+      "task": "jepa_perturb",
+      "extra": true,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "18832": 62,
+        "15867": 38
+      },
+      "frames": {
+        "5": 100
+      },
+      "targets": {
+        "placed": 62,
+        "active": 38
+      }
+    },
+    {
+      "task": "marker_insert",
+      "extra": false,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "11255": 100
+      },
+      "frames": {
+        "3": 100
+      }
+    },
+    {
+      "task": "marker_insert",
+      "extra": true,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "11255": 100
+      },
+      "frames": {
+        "3": 100
+      }
+    },
+    {
+      "task": "airpods_insert",
+      "extra": false,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "5915": 100
+      },
+      "frames": {
+        "3": 100
+      }
+    },
+    {
+      "task": "airpods_insert",
+      "extra": true,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "5915": 100
+      },
+      "frames": {
+        "3": 100
+      }
+    },
+    {
+      "task": "rubiks_turn",
+      "extra": false,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "5235": 100
+      },
+      "frames": {
+        "2": 100
+      }
+    },
+    {
+      "task": "rubiks_turn",
+      "extra": true,
+      "n": 100,
+      "passed": 100,
+      "steps": {
+        "5235": 100
+      },
+      "frames": {
+        "2": 100
+      }
+    }
+  ]
+}

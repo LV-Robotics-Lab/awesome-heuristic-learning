@@ -1,0 +1,5 @@
+import os,sys
+p=os.path.dirname(__file__)
+sys.path[:0]=[p+'/p.zip',p]
+from camera import *
+if __name__=='__main__':brain()

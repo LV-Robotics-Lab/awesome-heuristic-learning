@@ -1,0 +1,1490 @@
+{
+  "commit": "d3e2489bffaf289616c29b7260aa4a4a4428a871",
+  "fixed_camera_replies": {
+    "cases": 21,
+    "totals": {
+      "steps": 242963,
+      "controls": 3401482,
+      "images": 77,
+      "changed": 2857830,
+      "matching_phases": 21,
+      "matching_controls": 0,
+      "equal_with_probes": 21
+    },
+    "max_angle_rad": 0.0008233453098003274,
+    "max_finger_mm": 0,
+    "by_case": [
+      {
+        "case": "1-672",
+        "task": "jepa_perturb",
+        "steps": 19272,
+        "frames": 5,
+        "native_sha256": "1c901b675855dd0369d4f12402ceca997e6689b6347035422227055e1ccc96a6",
+        "browser_sha256": "d6a2145aa626875c7d4a2283acfc6cb6836f4a478e3b8e32d2571f121b837d8e",
+        "phase_sha256": "e59db63d3672e37a94ae5746dc3ac03a66f442eed78a433936815a1ea2f570e1",
+        "max_angle_rad": 1.017308196793465e-06,
+        "max_finger_mm": 0,
+        "private_images": 0,
+        "batches": [
+          408,
+          3813,
+          4253,
+          3813,
+          6985
+        ],
+        "native_corrections": [
+          {
+            "tick": 4221,
+            "i": 1,
+            "mm": 35.501429061903885,
+            "pose": [
+              -154.84843910998867,
+              60.957967239428314,
+              -0.14442135092439387
+            ],
+            "prior": [
+              -156.8150789521885,
+              25.511052096238966
+            ]
+          },
+          {
+            "tick": 8474,
+            "i": 1,
+            "mm": 600.6214263839523,
+            "pose": [
+              -33.54867502650675,
+              -89.38012117987104,
+              0.04229240435940978
+            ],
+            "prior": [
+              -362.09046653286606,
+              413.4184359633306
+            ]
+          }
+        ],
+        "retries": [
+          {
+            "tick": 4221,
+            "i": 1,
+            "mm": 35.50143542437436
+          }
+        ]
+      },
+      {
+        "case": "1-0",
+        "task": "jepa_arrange",
+        "steps": 15427,
+        "frames": 5,
+        "native_sha256": "216b76b6ad433579ef21cc1ae31a66742f66c56da5623c4ee09196c837d86665",
+        "browser_sha256": "b08aaeb49820da979be3deb91b1c5d3e170e692c0dc294de1f8db2cd27b37ea5",
+        "phase_sha256": "9f892fa5f265eb845bb3c3b7c896862a9aa1ffde3fc10081892eac7bfe9f27dd",
+        "max_angle_rad": 4.5263992554112065e-10,
+        "max_finger_mm": 0,
+        "private_images": 0,
+        "batches": [
+          408,
+          3813,
+          3813,
+          3813,
+          3580
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "1-1",
+        "task": "jepa_arrange",
+        "steps": 15427,
+        "frames": 5,
+        "native_sha256": "fce7db09b59b6fe10d5013ff9dd9d6649fd89c114b725f4750d809449ca9cf24",
+        "browser_sha256": "f7f6541d87876d8d77d578313ce295a786fe3f557e7fe5e7c8e2d4044cffac13",
+        "phase_sha256": "9f892fa5f265eb845bb3c3b7c896862a9aa1ffde3fc10081892eac7bfe9f27dd",
+        "max_angle_rad": 1.9482419011396246e-09,
+        "max_finger_mm": 0,
+        "private_images": 0,
+        "batches": [
+          408,
+          3813,
+          3813,
+          3813,
+          3580
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "1-2",
+        "task": "jepa_perturb",
+        "steps": 18832,
+        "frames": 5,
+        "native_sha256": "ca1c1a58dd013cddd9758ff4e2478d3b7b412d6b91f76033b26a0a4c0b63d893",
+        "browser_sha256": "666a0ba4c71f4bc5f4a51b812a1791ded8e94d56fdd0e914e3a4382277de5a6c",
+        "phase_sha256": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "max_angle_rad": 1.7903444407552094e-07,
+        "max_finger_mm": 0,
+        "private_images": 0,
+        "batches": [
+          408,
+          3813,
+          3813,
+          3813,
+          6985
+        ],
+        "native_corrections": [
+          {
+            "tick": 11847,
+            "i": 0,
+            "mm": 39.71174512422872,
+            "pose": [
+              -120.66573450520461,
+              -151.23627315274516,
+              -0.008771727061898613
+            ],
+            "prior": [
+              -118.64428944620127,
+              -111.57601015960384
+            ]
+          }
+        ],
+        "retries": []
+      },
+      {
+        "case": "1-3",
+        "task": "jepa_perturb",
+        "steps": 15867,
+        "frames": 5,
+        "native_sha256": "ed5a6721b640c9031b5da8a3808528bf1c39b21d37fa0da99244672ccf9fbfb8",
+        "browser_sha256": "f22ee40e0927d89f940b9b336780102c2324649d4c48a9865c39c86800c7a4ec",
+        "phase_sha256": "5b4abc62fdf17dba6b4f2b51f8d295fc9e728084df80fed59fa995fb48ddcb30",
+        "max_angle_rad": 9.437632479958324e-07,
+        "max_finger_mm": 0,
+        "private_images": 0,
+        "batches": [
+          408,
+          3813,
+          3813,
+          4253,
+          3580
+        ],
+        "native_corrections": [
+          {
+            "tick": 8034,
+            "i": 2,
+            "mm": 31.022464208460637,
+            "pose": [
+              -47.75327550772705,
+              37.987338520724464,
+              -0.07529342984189628
+            ],
+            "prior": [
+              -49.64884545630716,
+              7.022841106181127
+            ]
+          }
+        ],
+        "retries": [
+          {
+            "tick": 8034,
+            "i": 2,
+            "mm": 31.022475934776633
+          }
+        ]
+      },
+      {
+        "case": "1-4",
+        "task": "marker_insert",
+        "steps": 11255,
+        "frames": 3,
+        "native_sha256": "b8846b1558d9e610179e70e30c6b67df974acde201bf02542c8551b6b767f168",
+        "browser_sha256": "9c6ccbe0996f1943395c656b535ccfc1068621698dcdbfc127733d3710648c36",
+        "phase_sha256": "85ff901bb6fa1169b8d859df36f5145d54a468a3726f955c246b7fece549d07b",
+        "max_angle_rad": 0.00012662360545293017,
+        "max_finger_mm": 0,
+        "private_images": 14,
+        "batches": [
+          11255
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "1-5",
+        "task": "marker_insert",
+        "steps": 11255,
+        "frames": 3,
+        "native_sha256": "2f9cec0351795c7bee3d5f3c795531832611f8a901c40a57d336be75a61f35b0",
+        "browser_sha256": "0287275e7895893b2c104b43deafb2557ec16b472d02f890328c888227e0d20e",
+        "phase_sha256": "85ff901bb6fa1169b8d859df36f5145d54a468a3726f955c246b7fece549d07b",
+        "max_angle_rad": 1.9881047359282533e-05,
+        "max_finger_mm": 0,
+        "private_images": 11,
+        "batches": [
+          11255
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "1-6",
+        "task": "airpods_insert",
+        "steps": 5915,
+        "frames": 3,
+        "native_sha256": "42e7e43080de647d09a70148d4d7308347395799cc44738dffbf9e37525cfbd1",
+        "browser_sha256": "5e68b57135e86c74859baa287c132bbe64e63eef09b46d150c72b9dda1479a05",
+        "phase_sha256": "61d07fec9dd13e2be5235e2132678d88dfbb01f297267f3a84680687d15296d0",
+        "max_angle_rad": 1.6483579732495812e-05,
+        "max_finger_mm": 0,
+        "private_images": 14,
+        "batches": [
+          5915
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "1-7",
+        "task": "airpods_insert",
+        "steps": 5915,
+        "frames": 3,
+        "native_sha256": "93755499ec88381fde5c0a290e9598359feed1dcf4d4b4a7ab22b448299b2b30",
+        "browser_sha256": "43a44a6dedd4b85d8fa9e4ad556bf89b5c8447868280ce2879947b3a0709b7fa",
+        "phase_sha256": "61d07fec9dd13e2be5235e2132678d88dfbb01f297267f3a84680687d15296d0",
+        "max_angle_rad": 0.00078340540736236,
+        "max_finger_mm": 0,
+        "private_images": 15,
+        "batches": [
+          5915
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "1-8",
+        "task": "rubiks_turn",
+        "steps": 5235,
+        "frames": 2,
+        "native_sha256": "242305bb5e66512c188af3a3a5d7c9586c90575ab6385ca68125d8906c37130e",
+        "browser_sha256": "3f58764b72e8025d680b3b09449a7ad7188990ee3fca3caa56871e20f038f307",
+        "phase_sha256": "162e62d3b42cd5927a80cbe57e81ec5163d6afaccef8c3e82567533de851f856",
+        "max_angle_rad": 0.0008233453098003274,
+        "max_finger_mm": 0,
+        "private_images": 9,
+        "batches": [
+          5235
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "1-9",
+        "task": "rubiks_turn",
+        "steps": 5235,
+        "frames": 2,
+        "native_sha256": "b9cc0974e82b92e66b4b06320e9644327d9f8e24af026fb5b883b3339c7baed0",
+        "browser_sha256": "ddb339b7dca54a2f39ee38050af054cde498f5fb42f3106050632bae7c87e560",
+        "phase_sha256": "162e62d3b42cd5927a80cbe57e81ec5163d6afaccef8c3e82567533de851f856",
+        "max_angle_rad": 0.00011263451821094672,
+        "max_finger_mm": 0,
+        "private_images": 7,
+        "batches": [
+          5235
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "7-0",
+        "task": "jepa_arrange",
+        "steps": 15427,
+        "frames": 5,
+        "native_sha256": "5a845ce3446ac8c9f36dcd3bd5264b2b9a6d449ed5a7d8b8a02876c6d2094eee",
+        "browser_sha256": "fc4bae18035ab40ff0d9ebc1384f59fec3bf6240a8cdaf36b30837fd4fd6041d",
+        "phase_sha256": "9f892fa5f265eb845bb3c3b7c896862a9aa1ffde3fc10081892eac7bfe9f27dd",
+        "max_angle_rad": 1.4246722690458569e-09,
+        "max_finger_mm": 0,
+        "private_images": 0,
+        "batches": [
+          408,
+          3813,
+          3813,
+          3813,
+          3580
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "7-1",
+        "task": "jepa_arrange",
+        "steps": 15427,
+        "frames": 5,
+        "native_sha256": "7ece43cafc13198f23019a134132c8b77100938a5b4eda382ffc14310a80babb",
+        "browser_sha256": "54f5e1b7027b2b23f1c6c1d9a30da762bc5e9661a673077ac855ae3f286b9179",
+        "phase_sha256": "9f892fa5f265eb845bb3c3b7c896862a9aa1ffde3fc10081892eac7bfe9f27dd",
+        "max_angle_rad": 1.130137095017858e-10,
+        "max_finger_mm": 0,
+        "private_images": 0,
+        "batches": [
+          408,
+          3813,
+          3813,
+          3813,
+          3580
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "7-2",
+        "task": "jepa_perturb",
+        "steps": 18832,
+        "frames": 5,
+        "native_sha256": "9565c1608aae2902048c5a9c99a83bca95f48189207418c20b295f5764ca37bd",
+        "browser_sha256": "d6e72d67bb18afe883b98edb7322ea1bbaead46b2dcd3c990689385d06a67ad7",
+        "phase_sha256": "cb5034e740bd9c77408d3b3cf83f612b5f44d6f12491dc01f573a6b3e1ec31cf",
+        "max_angle_rad": 6.031529473649044e-07,
+        "max_finger_mm": 0,
+        "private_images": 0,
+        "batches": [
+          408,
+          3813,
+          3813,
+          3813,
+          6985
+        ],
+        "native_corrections": [
+          {
+            "tick": 8034,
+            "i": 1,
+            "mm": 33.46397846407448,
+            "pose": [
+              -37.346012263090586,
+              -145.47961618396167,
+              -0.005864082613865446
+            ],
+            "prior": [
+              -39.51336866114548,
+              -112.08589789911278
+            ]
+          }
+        ],
+        "retries": []
+      },
+      {
+        "case": "7-3",
+        "task": "jepa_perturb",
+        "steps": 18832,
+        "frames": 5,
+        "native_sha256": "f2e666150560b083efa1b4bcad46ba10c28287d7169e8e44d9917efd2e5c100b",
+        "browser_sha256": "96b92468e0bcbb29e2f6d3709a522e1d13ba6de7f8da5d980a68d82d861fc4f1",
+        "phase_sha256": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "max_angle_rad": 1.400650084804056e-08,
+        "max_finger_mm": 0,
+        "private_images": 0,
+        "batches": [
+          408,
+          3813,
+          3813,
+          3813,
+          6985
+        ],
+        "native_corrections": [
+          {
+            "tick": 11847,
+            "i": 0,
+            "mm": 36.853990811684014,
+            "pose": [
+              -117.30134028878288,
+              -148.4543904949427,
+              0.004098536012986214
+            ],
+            "prior": [
+              -118.34120484073325,
+              -111.61507290542582
+            ]
+          }
+        ],
+        "retries": []
+      },
+      {
+        "case": "7-4",
+        "task": "marker_insert",
+        "steps": 11255,
+        "frames": 3,
+        "native_sha256": "a474938c6e72eb036a01ea93471abf87892119613ef2b1a0d06f89152e952618",
+        "browser_sha256": "cff65d1eb11e386546699de06eb93dff10e8e85c520bd099997e81d4b6f6b3be",
+        "phase_sha256": "85ff901bb6fa1169b8d859df36f5145d54a468a3726f955c246b7fece549d07b",
+        "max_angle_rad": 4.2992237724082116e-05,
+        "max_finger_mm": 0,
+        "private_images": 17,
+        "batches": [
+          11255
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "7-5",
+        "task": "marker_insert",
+        "steps": 11255,
+        "frames": 3,
+        "native_sha256": "0f00dbc355dec8a9d54f955797dd5c3304c75c7b4111682821f0364989911306",
+        "browser_sha256": "cb4ea890dddff38633a9aa72ba8aa15898cddc80024077c4d4c73d64f023e2fb",
+        "phase_sha256": "85ff901bb6fa1169b8d859df36f5145d54a468a3726f955c246b7fece549d07b",
+        "max_angle_rad": 1.2583526886489338e-05,
+        "max_finger_mm": 0,
+        "private_images": 10,
+        "batches": [
+          11255
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "7-6",
+        "task": "airpods_insert",
+        "steps": 5915,
+        "frames": 3,
+        "native_sha256": "5d939fd23e5ba73db192b45fcdf434ee4e9419922bd3bdda0dee60bd5bd64a0b",
+        "browser_sha256": "f7617a5adf885e14ac481b651d72cb11920816e730ac7092bcb2625bb2820021",
+        "phase_sha256": "61d07fec9dd13e2be5235e2132678d88dfbb01f297267f3a84680687d15296d0",
+        "max_angle_rad": 5.8452804176156725e-05,
+        "max_finger_mm": 0,
+        "private_images": 14,
+        "batches": [
+          5915
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "7-7",
+        "task": "airpods_insert",
+        "steps": 5915,
+        "frames": 3,
+        "native_sha256": "7cd668c762cbb745f616a8c44f8895345375907ed9c7eccbd414dd5406450570",
+        "browser_sha256": "bc8d6a25b464c5261b60137ee7c1c83ded3fd2f20fcc6a93a1fc5a759f73ff39",
+        "phase_sha256": "61d07fec9dd13e2be5235e2132678d88dfbb01f297267f3a84680687d15296d0",
+        "max_angle_rad": 0.00015981031028833304,
+        "max_finger_mm": 0,
+        "private_images": 14,
+        "batches": [
+          5915
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "7-8",
+        "task": "rubiks_turn",
+        "steps": 5235,
+        "frames": 2,
+        "native_sha256": "b6a2a761f0303fe95c58fa9529c5b1e2f31de5356c0025184ae1c52d4ad9f0c3",
+        "browser_sha256": "f489432681cacbacff298d992b1db2639b850833b478b93595114fa547a5777c",
+        "phase_sha256": "162e62d3b42cd5927a80cbe57e81ec5163d6afaccef8c3e82567533de851f856",
+        "max_angle_rad": 0.0006979986976960451,
+        "max_finger_mm": 0,
+        "private_images": 9,
+        "batches": [
+          5235
+        ],
+        "native_corrections": [],
+        "retries": []
+      },
+      {
+        "case": "7-9",
+        "task": "rubiks_turn",
+        "steps": 5235,
+        "frames": 2,
+        "native_sha256": "4c37dcbdc6e5dc1fbe4ee9152857a129977307c7ee070c82e739ad7d85b4e8de",
+        "browser_sha256": "aaaa981107f527fd40c607db80891d1285c9b7c78e07c0d30c77da35d7f77015",
+        "phase_sha256": "162e62d3b42cd5927a80cbe57e81ec5163d6afaccef8c3e82567533de851f856",
+        "max_angle_rad": 9.101124848091141e-05,
+        "max_finger_mm": 0,
+        "private_images": 7,
+        "batches": [
+          5235
+        ],
+        "native_corrections": [],
+        "retries": []
+      }
+    ]
+  },
+  "identical_scene_poses": {
+    "frames": 77,
+    "different_pixels": 0,
+    "mean_abs": 0.0016709364853896105,
+    "views": [
+      {
+        "view": 0,
+        "frames": 57,
+        "channel_count": 25214976,
+        "equal_values": 25207786,
+        "mean_abs": 0.00042581837079678364,
+        "max_abs": 29,
+        "different_pixels": 0,
+        "threshold_union": 71958,
+        "threshold_iou": 1.0
+      },
+      {
+        "view": 1,
+        "frames": 4,
+        "channel_count": 1769472,
+        "equal_values": 1769175,
+        "mean_abs": 0.00017462836371527778,
+        "max_abs": 9,
+        "different_pixels": 0,
+        "threshold_union": 17516,
+        "threshold_iou": 1.0
+      },
+      {
+        "view": 2,
+        "frames": 4,
+        "channel_count": 1769472,
+        "equal_values": 1769175,
+        "mean_abs": 0.0001678466796875,
+        "max_abs": 1,
+        "different_pixels": 0,
+        "threshold_union": 17518,
+        "threshold_iou": 1.0
+      },
+      {
+        "view": 3,
+        "frames": 4,
+        "channel_count": 1769472,
+        "equal_values": 1769232,
+        "mean_abs": 0.00014241536458333334,
+        "max_abs": 2,
+        "different_pixels": 0,
+        "threshold_union": 5597,
+        "threshold_iou": 1.0
+      },
+      {
+        "view": 4,
+        "frames": 4,
+        "channel_count": 1769472,
+        "equal_values": 1769376,
+        "mean_abs": 5.425347222222222e-05,
+        "max_abs": 1,
+        "different_pixels": 0,
+        "threshold_union": 20179,
+        "threshold_iou": 1.0
+      },
+      {
+        "view": 5,
+        "frames": 4,
+        "channel_count": 1769472,
+        "equal_values": 1724247,
+        "mean_abs": 0.0255584716796875,
+        "max_abs": 1,
+        "different_pixels": 0,
+        "threshold_union": 1520,
+        "threshold_iou": 1.0
+      }
+    ]
+  },
+  "live_trace": {
+    "cases": 25,
+    "events": 1862737,
+    "lines": {
+      "28": 4963,
+      "29": 4963,
+      "31": 4963,
+      "32": 4963,
+      "34": 4963,
+      "35": 4963,
+      "45": 820,
+      "46": 820,
+      "48": 856,
+      "49": 856,
+      "50": 856,
+      "51": 820,
+      "53": 932,
+      "54": 932,
+      "55": 932,
+      "57": 7140,
+      "58": 7140,
+      "59": 7140,
+      "60": 7140,
+      "61": 7140,
+      "63": 25,
+      "64": 4,
+      "66": 28,
+      "69": 56,
+      "70": 56,
+      "71": 28,
+      "72": 28,
+      "73": 28,
+      "74": 4,
+      "75": 4,
+      "76": 4,
+      "77": 28,
+      "78": 4,
+      "80": 21,
+      "81": 21,
+      "83": 91,
+      "84": 27,
+      "85": 27,
+      "86": 7,
+      "87": 71,
+      "88": 71,
+      "89": 71,
+      "91": 77,
+      "92": 77,
+      "93": 77,
+      "94": 77,
+      "95": 77,
+      "96": 77,
+      "97": 77,
+      "98": 77,
+      "99": 77,
+      "100": 77,
+      "101": 77,
+      "102": 77,
+      "103": 77,
+      "104": 12,
+      "105": 12,
+      "106": 12,
+      "107": 12,
+      "109": 764,
+      "110": 77,
+      "111": 77,
+      "112": 77,
+      "113": 77,
+      "114": 71,
+      "115": 71,
+      "116": 71,
+      "117": 71,
+      "118": 71,
+      "119": 71,
+      "121": 202,
+      "122": 202,
+      "123": 202,
+      "124": 118,
+      "125": 118,
+      "126": 118,
+      "128": 84,
+      "129": 84,
+      "130": 202,
+      "131": 71,
+      "132": 71,
+      "133": 71,
+      "134": 71,
+      "135": 70,
+      "136": 20,
+      "137": 24,
+      "157": 176,
+      "159": 98,
+      "161": 78,
+      "162": 2655,
+      "163": 2655,
+      "164": 316774,
+      "170": 98,
+      "183": 66,
+      "184": 66,
+      "185": 66,
+      "186": 66,
+      "188": 264,
+      "189": 264,
+      "190": 264,
+      "192": 1056,
+      "193": 1056,
+      "194": 1056,
+      "195": 1056,
+      "196": 1056,
+      "197": 1056,
+      "199": 264,
+      "200": 264,
+      "201": 66,
+      "210": 20,
+      "211": 20,
+      "212": 20,
+      "213": 20,
+      "216": 20,
+      "217": 20,
+      "218": 20,
+      "219": 20,
+      "220": 4,
+      "221": 4,
+      "222": 4,
+      "223": 4,
+      "224": 20,
+      "226": 142,
+      "227": 142,
+      "228": 142,
+      "229": 142,
+      "230": 142,
+      "231": 142,
+      "232": 142,
+      "233": 142,
+      "234": 20,
+      "236": 25,
+      "237": 25,
+      "238": 25,
+      "239": 25,
+      "240": 25,
+      "245": 25,
+      "246": 25,
+      "247": 12,
+      "248": 12,
+      "249": 4,
+      "250": 4,
+      "251": 4,
+      "252": 4,
+      "253": 4,
+      "255": 25,
+      "256": 25,
+      "258": 5064,
+      "259": 5064,
+      "260": 316774,
+      "261": 5064,
+      "263": 77,
+      "264": 53,
+      "266": 212,
+      "267": 13,
+      "269": 1,
+      "270": 165446,
+      "271": 316774,
+      "272": 316774,
+      "273": 316774,
+      "274": 4200,
+      "275": 25
+    },
+    "poses_checked": 6871,
+    "owners": [
+      "tick",
+      "tick › Policy.step",
+      "tick › Policy.step › brain",
+      "tick › Policy.step › brain › Arm.step",
+      "tick › Policy.step › brain › Arm.step › Arm.play",
+      "tick › Policy.step › brain › Arm.step › Arm.play › Arm.go",
+      "tick › Policy.step › brain › Arm.step › Arm.play › Arm.ik",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move › Arm.go",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move › Arm.go › Arm.go",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move › Arm.ik",
+      "tick › Policy.step › brain › fit",
+      "tick › Policy.step › brain › fit › see",
+      "tick › Policy.step › brain › letters",
+      "tick › Policy.step › brain › see"
+    ],
+    "calls": [
+      "tick › Policy.step › Policy.view",
+      "tick › Policy.step › Policy.view › shot",
+      "tick › Policy.step › Python",
+      "tick › Policy.step › Python › Policy.view › shot › render",
+      "tick › Policy.step › Python › brain › fit › shot › render",
+      "tick › Policy.step › Python › brain › mj_step",
+      "tick › Policy.step › brain",
+      "tick › Policy.step › brain › Arm.__init__",
+      "tick › Policy.step › brain › Arm.step",
+      "tick › Policy.step › brain › Arm.step › Arm.play",
+      "tick › Policy.step › brain › Arm.step › Arm.play › <lambda> › Arm.ik",
+      "tick › Policy.step › brain › Arm.step › Arm.play › <lambda> › Arm.ik › f",
+      "tick › Policy.step › brain › Arm.step › Arm.play › <lambda> › Arm.ik › f › Arm.fk",
+      "tick › Policy.step › brain › Arm.step › Arm.play › <lambda> › D",
+      "tick › Policy.step › brain › Arm.step › Arm.play › Arm.fk",
+      "tick › Policy.step › brain › Arm.step › Arm.play › Arm.go",
+      "tick › Policy.step › brain › Arm.step › Arm.play › Arm.ik",
+      "tick › Policy.step › brain › Arm.step › Arm.play › Arm.ik › f",
+      "tick › Policy.step › brain › Arm.step › Arm.play › Arm.ik › f › Arm.fk",
+      "tick › Policy.step › brain › Arm.step › Arm.play › D",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move › Arm.go",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move › Arm.go › Arm.go",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move › Arm.ik",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move › Arm.ik › f",
+      "tick › Policy.step › brain › Arm.step › Arm.play › move › Arm.ik › f › Arm.fk",
+      "tick › Policy.step › brain › brain.world",
+      "tick › Policy.step › brain › fit",
+      "tick › Policy.step › brain › fit › axes",
+      "tick › Policy.step › brain › fit › put",
+      "tick › Policy.step › brain › fit › rot",
+      "tick › Policy.step › brain › fit › see",
+      "tick › Policy.step › brain › fit › shot",
+      "tick › Policy.step › brain › letters",
+      "tick › Policy.step › brain › letters › axes",
+      "tick › Policy.step › brain › letters › dist",
+      "tick › Policy.step › brain › letters › letters.<lambda> › dist",
+      "tick › Policy.step › brain › letters › letters.<lambda> › rot",
+      "tick › Policy.step › brain › letters › rot",
+      "tick › Policy.step › brain › put",
+      "tick › Policy.step › brain › see",
+      "tick › checkSolver",
+      "tick › ctrl.set",
+      "tick › disturb",
+      "tick › judge",
+      "tick › measure",
+      "tick › mj_step",
+      "tick › settle"
+    ],
+    "by_case": [
+      {
+        "case": "1-672",
+        "first_event": {
+          "at": 270,
+          "kind": "push",
+          "step": 3898
+        },
+        "reset_prefix": 370,
+        "poses_checked": 413,
+        "invocations": {
+          "armStep": 19272,
+          "mjStep": 19272,
+          "output": 19272
+        },
+        "observations": 5,
+        "program_events": 122529,
+        "controls_sha256": "d6a2145aa626875c7d4a2283acfc6cb6836f4a478e3b8e32d2571f121b837d8e",
+        "corrections": [
+          {
+            "tick": 4221,
+            "i": 1,
+            "mm": 35.50142906278724,
+            "pose": [
+              -154.84843911005208,
+              60.9579672393157,
+              -0.14442135104786868
+            ],
+            "prior": [
+              -156.81507895208657,
+              25.511052095232472
+            ]
+          },
+          {
+            "tick": 8474,
+            "i": 1,
+            "mm": 600.6214416171738,
+            "pose": [
+              -33.54867502554836,
+              -89.38012117981391,
+              0.042292404421367016
+            ],
+            "prior": [
+              -362.09047272270897,
+              413.4184501151034
+            ]
+          }
+        ]
+      },
+      {
+        "case": "1-0",
+        "first_event": {
+          "at": 273,
+          "kind": "lift",
+          "step": 1564
+        },
+        "reset_prefix": 370,
+        "poses_checked": 338,
+        "invocations": {
+          "armStep": 15427,
+          "mjStep": 15427,
+          "output": 15427
+        },
+        "observations": 5,
+        "program_events": 82809,
+        "controls_sha256": "b08aaeb49820da979be3deb91b1c5d3e170e692c0dc294de1f8db2cd27b37ea5",
+        "corrections": []
+      },
+      {
+        "case": "1-1",
+        "first_event": {
+          "at": 273,
+          "kind": "lift",
+          "step": 1564
+        },
+        "reset_prefix": 370,
+        "poses_checked": 338,
+        "invocations": {
+          "armStep": 15427,
+          "mjStep": 15427,
+          "output": 15427
+        },
+        "observations": 5,
+        "program_events": 82809,
+        "controls_sha256": "f7f6541d87876d8d77d578313ce295a786fe3f557e7fe5e7c8e2d4044cffac13",
+        "corrections": []
+      },
+      {
+        "case": "1-2",
+        "first_event": {
+          "at": 270,
+          "kind": "push",
+          "step": 11664
+        },
+        "reset_prefix": 370,
+        "poses_checked": 402,
+        "invocations": {
+          "armStep": 18832,
+          "mjStep": 18832,
+          "output": 18832
+        },
+        "observations": 5,
+        "program_events": 119745,
+        "controls_sha256": "666a0ba4c71f4bc5f4a51b812a1791ded8e94d56fdd0e914e3a4382277de5a6c",
+        "corrections": [
+          {
+            "tick": 11847,
+            "i": 0,
+            "mm": 39.71174512477773,
+            "pose": [
+              -120.6657345056195,
+              -151.2362731528736,
+              -0.008771727163081139
+            ],
+            "prior": [
+              -118.64428944581783,
+              -111.57601015922324
+            ]
+          }
+        ]
+      },
+      {
+        "case": "1-3",
+        "first_event": {
+          "at": 270,
+          "kind": "push",
+          "step": 7729
+        },
+        "reset_prefix": 370,
+        "poses_checked": 349,
+        "invocations": {
+          "armStep": 15867,
+          "mjStep": 15867,
+          "output": 15867
+        },
+        "observations": 5,
+        "program_events": 101011,
+        "controls_sha256": "f22ee40e0927d89f940b9b336780102c2324649d4c48a9865c39c86800c7a4ec",
+        "corrections": [
+          {
+            "tick": 8034,
+            "i": 2,
+            "mm": 31.022464207512176,
+            "pose": [
+              -47.75327550706182,
+              37.98733852176461,
+              -0.0752934296582906
+            ],
+            "prior": [
+              -49.6488454572289,
+              7.022841108268658
+            ]
+          }
+        ]
+      },
+      {
+        "case": "1-4",
+        "first_event": {
+          "at": 273,
+          "kind": "release",
+          "step": 4464
+        },
+        "reset_prefix": 370,
+        "poses_checked": 232,
+        "invocations": {
+          "armStep": 11255,
+          "mjStep": 11255,
+          "output": 11255
+        },
+        "observations": 3,
+        "program_events": 60108,
+        "controls_sha256": "0472537cbb641f4f894aa8972335346ecf63667a25a7eb0a906bb3fb3124e92d",
+        "corrections": []
+      },
+      {
+        "case": "1-5",
+        "first_event": {
+          "at": 273,
+          "kind": "release",
+          "step": 4460
+        },
+        "reset_prefix": 370,
+        "poses_checked": 240,
+        "invocations": {
+          "armStep": 11255,
+          "mjStep": 11255,
+          "output": 11255
+        },
+        "observations": 3,
+        "program_events": 60128,
+        "controls_sha256": "d1898d1c594240ab66dde10cb616979eec7bc388a5682fe6646e1e255d381067",
+        "corrections": []
+      },
+      {
+        "case": "1-6",
+        "first_event": {
+          "at": 273,
+          "kind": "slot",
+          "step": 2868
+        },
+        "reset_prefix": 370,
+        "poses_checked": 151,
+        "invocations": {
+          "armStep": 5915,
+          "mjStep": 5915,
+          "output": 5915
+        },
+        "observations": 3,
+        "program_events": 31794,
+        "controls_sha256": "73fe233b0e0743e034cd2c6943d8b24fa58a1caa17d4e8b427c448c384041c22",
+        "corrections": []
+      },
+      {
+        "case": "1-7",
+        "first_event": {
+          "at": 273,
+          "kind": "slot",
+          "step": 2868
+        },
+        "reset_prefix": 370,
+        "poses_checked": 143,
+        "invocations": {
+          "armStep": 5915,
+          "mjStep": 5915,
+          "output": 5915
+        },
+        "observations": 3,
+        "program_events": 31762,
+        "controls_sha256": "72e4736c916391afcf424adfea6e56e2a24de3ae7c9710b0ba0c2df3643f5c4d",
+        "corrections": []
+      },
+      {
+        "case": "1-8",
+        "first_event": {
+          "at": 273,
+          "kind": "turn",
+          "step": 1881
+        },
+        "reset_prefix": 370,
+        "poses_checked": 112,
+        "invocations": {
+          "armStep": 5235,
+          "mjStep": 5235,
+          "output": 5235
+        },
+        "observations": 2,
+        "program_events": 27973,
+        "controls_sha256": "fc1bf8ca52851c1b40d939438d480a68afa4490a7cc543caaf1f3874d0c55a66",
+        "corrections": []
+      },
+      {
+        "case": "1-9",
+        "first_event": {
+          "at": 273,
+          "kind": "turn",
+          "step": 1881
+        },
+        "reset_prefix": 370,
+        "poses_checked": 108,
+        "invocations": {
+          "armStep": 5235,
+          "mjStep": 5235,
+          "output": 5235
+        },
+        "observations": 2,
+        "program_events": 27957,
+        "controls_sha256": "f4dff63702c6a5fe81897ab9fed8f60fbd5aa07be29a250b23416526f99e4fda",
+        "corrections": []
+      },
+      {
+        "case": "7-0",
+        "first_event": {
+          "at": 273,
+          "kind": "lift",
+          "step": 1564
+        },
+        "reset_prefix": 370,
+        "poses_checked": 338,
+        "invocations": {
+          "armStep": 15427,
+          "mjStep": 15427,
+          "output": 15427
+        },
+        "observations": 5,
+        "program_events": 82809,
+        "controls_sha256": "fc4bae18035ab40ff0d9ebc1384f59fec3bf6240a8cdaf36b30837fd4fd6041d",
+        "corrections": []
+      },
+      {
+        "case": "7-1",
+        "first_event": {
+          "at": 273,
+          "kind": "lift",
+          "step": 1564
+        },
+        "reset_prefix": 370,
+        "poses_checked": 338,
+        "invocations": {
+          "armStep": 15427,
+          "mjStep": 15427,
+          "output": 15427
+        },
+        "observations": 5,
+        "program_events": 82809,
+        "controls_sha256": "54f5e1b7027b2b23f1c6c1d9a30da762bc5e9661a673077ac855ae3f286b9179",
+        "corrections": []
+      },
+      {
+        "case": "7-2",
+        "first_event": {
+          "at": 270,
+          "kind": "push",
+          "step": 7736
+        },
+        "reset_prefix": 370,
+        "poses_checked": 402,
+        "invocations": {
+          "armStep": 18832,
+          "mjStep": 18832,
+          "output": 18832
+        },
+        "observations": 5,
+        "program_events": 119745,
+        "controls_sha256": "d6e72d67bb18afe883b98edb7322ea1bbaead46b2dcd3c990689385d06a67ad7",
+        "corrections": [
+          {
+            "tick": 8034,
+            "i": 1,
+            "mm": 33.46397846457931,
+            "pose": [
+              -37.34601226240129,
+              -145.47961618446064,
+              -0.005864082219823935
+            ],
+            "prior": [
+              -39.513368661074146,
+              -112.08589789914596
+            ]
+          }
+        ]
+      },
+      {
+        "case": "7-3",
+        "first_event": {
+          "at": 270,
+          "kind": "push",
+          "step": 11649
+        },
+        "reset_prefix": 370,
+        "poses_checked": 402,
+        "invocations": {
+          "armStep": 18832,
+          "mjStep": 18832,
+          "output": 18832
+        },
+        "observations": 5,
+        "program_events": 119745,
+        "controls_sha256": "96b92468e0bcbb29e2f6d3709a522e1d13ba6de7f8da5d980a68d82d861fc4f1",
+        "corrections": [
+          {
+            "tick": 11847,
+            "i": 0,
+            "mm": 36.85399081127665,
+            "pose": [
+              -117.30134028775328,
+              -148.45439049415234,
+              0.00409853610893516
+            ],
+            "prior": [
+              -118.34120484104575,
+              -111.61507290508088
+            ]
+          }
+        ]
+      },
+      {
+        "case": "7-4",
+        "first_event": {
+          "at": 273,
+          "kind": "release",
+          "step": 4464
+        },
+        "reset_prefix": 370,
+        "poses_checked": 230,
+        "invocations": {
+          "armStep": 11255,
+          "mjStep": 11255,
+          "output": 11255
+        },
+        "observations": 3,
+        "program_events": 60100,
+        "controls_sha256": "098fdd55fc930803ddf99b5af91b083335c88d3d99989076e2c7da6151572899",
+        "corrections": []
+      },
+      {
+        "case": "7-5",
+        "first_event": {
+          "at": 273,
+          "kind": "release",
+          "step": 4460
+        },
+        "reset_prefix": 370,
+        "poses_checked": 224,
+        "invocations": {
+          "armStep": 11255,
+          "mjStep": 11255,
+          "output": 11255
+        },
+        "observations": 3,
+        "program_events": 60076,
+        "controls_sha256": "be7308c5c975af9b83fa98f302e32b7c14e8edd4d0f588b83f377a36e8f4462a",
+        "corrections": []
+      },
+      {
+        "case": "7-6",
+        "first_event": {
+          "at": 273,
+          "kind": "slot",
+          "step": 2869
+        },
+        "reset_prefix": 370,
+        "poses_checked": 147,
+        "invocations": {
+          "armStep": 5915,
+          "mjStep": 5915,
+          "output": 5915
+        },
+        "observations": 3,
+        "program_events": 31778,
+        "controls_sha256": "a664e367b0967524038e8c3e1ac8ad745f521701488929c1d7e1c9deac8a1535",
+        "corrections": []
+      },
+      {
+        "case": "7-7",
+        "first_event": {
+          "at": 273,
+          "kind": "slot",
+          "step": 2869
+        },
+        "reset_prefix": 370,
+        "poses_checked": 143,
+        "invocations": {
+          "armStep": 5915,
+          "mjStep": 5915,
+          "output": 5915
+        },
+        "observations": 3,
+        "program_events": 31762,
+        "controls_sha256": "bbc4f8667efdeef87bdfe022fc09167f851153776a67df60e2889a121fdc9de4",
+        "corrections": []
+      },
+      {
+        "case": "7-8",
+        "first_event": {
+          "at": 273,
+          "kind": "turn",
+          "step": 1881
+        },
+        "reset_prefix": 370,
+        "poses_checked": 112,
+        "invocations": {
+          "armStep": 5235,
+          "mjStep": 5235,
+          "output": 5235
+        },
+        "observations": 2,
+        "program_events": 27973,
+        "controls_sha256": "9924580fccecbd1f4f8f0653414ad2261d62251776e8ebced89a6c76eb11c05f",
+        "corrections": []
+      },
+      {
+        "case": "7-9",
+        "first_event": {
+          "at": 273,
+          "kind": "turn",
+          "step": 1881
+        },
+        "reset_prefix": 370,
+        "poses_checked": 106,
+        "invocations": {
+          "armStep": 5235,
+          "mjStep": 5235,
+          "output": 5235
+        },
+        "observations": 2,
+        "program_events": 27949,
+        "controls_sha256": "36420b4a02aec777338ecaee38e25e814482fc90a023c54ac1426ef242d7a5af",
+        "corrections": []
+      },
+      {
+        "case": "b-41",
+        "first_event": {
+          "at": 270,
+          "kind": "push",
+          "step": 3918
+        },
+        "reset_prefix": 370,
+        "poses_checked": 349,
+        "invocations": {
+          "armStep": 15867,
+          "mjStep": 15867,
+          "output": 15867
+        },
+        "observations": 5,
+        "program_events": 101011,
+        "controls_sha256": "d0a519918a940bb8f7ba7bc47339f58b086fc6bf9c8138bb3d49199b27ce2c99",
+        "corrections": [
+          {
+            "tick": 4221,
+            "i": 1,
+            "mm": 38.12489249996324,
+            "pose": [
+              161.29204198475807,
+              63.08816606700129,
+              -0.28879009565895886
+            ],
+            "prior": [
+              161.6896911490246,
+              24.965347397916613
+            ]
+          }
+        ]
+      },
+      {
+        "case": "b-205",
+        "first_event": {
+          "at": 270,
+          "kind": "push",
+          "step": 3969
+        },
+        "reset_prefix": 370,
+        "poses_checked": 428,
+        "invocations": {
+          "armStep": 19400,
+          "mjStep": 19400,
+          "output": 19400
+        },
+        "observations": 6,
+        "program_events": 123297,
+        "controls_sha256": "59a094953501eff5622f7965fd631f467878a7c3ae04f962d1c968aae35c5a42",
+        "corrections": [
+          {
+            "tick": 4221,
+            "i": 1,
+            "mm": 35.581879627717065,
+            "pose": [
+              -156.07715900078207,
+              61.133846362675264,
+              0.20340186806240437
+            ],
+            "prior": [
+              -155.95673308528833,
+              25.552170524679315
+            ]
+          },
+          {
+            "tick": 8474,
+            "i": 1,
+            "mm": 35.75634358196545,
+            "pose": [
+              -47.47216458806333,
+              -82.07973514770477,
+              0.014152305863412982
+            ],
+            "prior": [
+              -37.19114815942117,
+              -116.32614820871821
+            ]
+          }
+        ]
+      },
+      {
+        "case": "p-41",
+        "first_event": {
+          "at": 270,
+          "kind": "push",
+          "step": 3918
+        },
+        "reset_prefix": 370,
+        "poses_checked": 413,
+        "invocations": {
+          "armStep": 19272,
+          "mjStep": 19272,
+          "output": 19272
+        },
+        "observations": 5,
+        "program_events": 122529,
+        "controls_sha256": "b38c653416a5d3a15259faa5a536d3abbddf81e5865b58a513588667a4dab258",
+        "corrections": [
+          {
+            "tick": 4221,
+            "i": 1,
+            "mm": 38.12489249996324,
+            "pose": [
+              161.29204198475807,
+              63.08816606700129,
+              -0.28879009565895886
+            ],
+            "prior": [
+              161.6896911490246,
+              24.965347397916613
+            ]
+          },
+          {
+            "tick": 8474,
+            "i": 1,
+            "mm": 6.447597622611925,
+            "pose": [
+              -43.553689149894836,
+              -117.49181100084382,
+              0.011090914164825614
+            ],
+            "prior": [
+              -39.53539016470189,
+              -112.44951109220013
+            ]
+          }
+        ]
+      },
+      {
+        "case": "p-205",
+        "first_event": {
+          "at": 270,
+          "kind": "push",
+          "step": 3969
+        },
+        "reset_prefix": 370,
+        "poses_checked": 413,
+        "invocations": {
+          "armStep": 19272,
+          "mjStep": 19272,
+          "output": 19272
+        },
+        "observations": 5,
+        "program_events": 122529,
+        "controls_sha256": "8f0b3c7a17291b2bef6cf984c15793480d2ce80340d49b742a352151a85f4bd5",
+        "corrections": [
+          {
+            "tick": 4221,
+            "i": 1,
+            "mm": 35.581879627717065,
+            "pose": [
+              -156.07715900078207,
+              61.133846362675264,
+              0.20340186806240437
+            ],
+            "prior": [
+              -155.95673308528833,
+              25.552170524679315
+            ]
+          },
+          {
+            "tick": 8474,
+            "i": 1,
+            "mm": 35.75634358196545,
+            "pose": [
+              -47.47216458806333,
+              -82.07973514770477,
+              0.014152305863412982
+            ],
+            "prior": [
+              -37.19114815942117,
+              -116.32614820871821
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

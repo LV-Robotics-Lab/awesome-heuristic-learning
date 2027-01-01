@@ -1,0 +1,436 @@
+{
+  "browser": "159.0.8154.113",
+  "rows": [
+    {
+      "cue": "push",
+      "locale": "zh",
+      "r": {
+        "id": "1-672",
+        "arena": "3898",
+        "model": "4221",
+        "line": "270",
+        "images": "2",
+        "queue": "323",
+        "done": "false",
+        "fix": "0",
+        "shown": "270",
+        "name": "4,993 B",
+        "focused": "",
+        "time": "7.796 s",
+        "top": "接近时推移 · E",
+        "detail": "0.004, 0.070 N · 0 / 55",
+        "entry": "tick › disturb",
+        "active": "运行",
+        "mode": "arena",
+        "width": 1150,
+        "scroll": 1150
+      },
+      "links": []
+    },
+    {
+      "cue": "photo-3",
+      "locale": "en",
+      "r": {
+        "id": "1-672",
+        "arena": "4221",
+        "model": "4221",
+        "line": "159",
+        "images": "3",
+        "queue": "0",
+        "done": "false",
+        "fix": "0",
+        "shown": "159",
+        "name": "4,993 B",
+        "focused": "",
+        "time": "8.442 s",
+        "top": "Received · Overhead",
+        "detail": "RGB 3 · 384² · 8.442 s",
+        "entry": "tick › Policy.step › Policy.view › shot",
+        "active": "Run",
+        "mode": "vision",
+        "width": 1280,
+        "scroll": 1280
+      },
+      "links": []
+    },
+    {
+      "cue": "repair",
+      "locale": "en",
+      "r": {
+        "id": "1-672",
+        "arena": "4221",
+        "model": "4221",
+        "line": "267",
+        "images": "3",
+        "queue": "0",
+        "done": "false",
+        "fix": "1",
+        "shown": "267",
+        "name": "4,993 B",
+        "focused": "E",
+        "time": "8.442 s",
+        "top": "Correct model · E",
+        "detail": "35.50 > 3 mm · correct",
+        "entry": "tick › Policy.step › brain › put",
+        "active": "Run",
+        "mode": "vision",
+        "width": 1440,
+        "scroll": 1440
+      },
+      "links": [
+        [
+          "8.442 s ↗",
+          "repair"
+        ]
+      ]
+    },
+    {
+      "cue": "repair-2",
+      "locale": "zh",
+      "r": {
+        "id": "1-672",
+        "arena": "8474",
+        "model": "8474",
+        "line": "267",
+        "images": "4",
+        "queue": "0",
+        "done": "false",
+        "fix": "2",
+        "shown": "267",
+        "name": "4,993 B",
+        "focused": "E",
+        "time": "16.948 s",
+        "top": "修正预演 · E",
+        "detail": "600.62 > 3 mm · 修正",
+        "entry": "tick › Policy.step › brain › put",
+        "active": "运行",
+        "mode": "vision",
+        "width": 390,
+        "scroll": 390
+      },
+      "links": [
+        [
+          "8.442 s ↗",
+          "repair"
+        ],
+        [
+          "16.948 s ↗",
+          "repair-2"
+        ]
+      ]
+    },
+    {
+      "cue": "check-4-E",
+      "r": {
+        "id": "b-41",
+        "arena": "8474",
+        "model": "8474",
+        "line": "266",
+        "images": "4",
+        "queue": "0",
+        "done": "false",
+        "fix": "1",
+        "shown": "266",
+        "name": "4,986 B",
+        "focused": "E",
+        "time": "16.948 s",
+        "top": "Check centre · E",
+        "detail": "6.45 ≤ 12 mm · keep",
+        "entry": "tick › Policy.step › Python  ·  tick › Policy.step › brain",
+        "active": "Run",
+        "mode": "vision",
+        "width": 1400,
+        "scroll": 1400
+      }
+    },
+    {
+      "cue": "regrasp",
+      "r": {
+        "id": "b-205",
+        "arena": "12287",
+        "model": "15692",
+        "line": "111",
+        "images": "5",
+        "queue": "0",
+        "done": "false",
+        "fix": "2",
+        "shown": "111",
+        "name": "4,986 B",
+        "focused": "",
+        "time": "24.574 s",
+        "top": "Predict · E",
+        "detail": "Move · Batch 5 · 3405 steps ahead",
+        "entry": "tick › Policy.step › Python  ·  tick › Policy.step › brain › Arm.step › Arm.play",
+        "active": "Run",
+        "mode": "model",
+        "width": 1400,
+        "scroll": 1400
+      }
+    },
+    {
+      "cue": "check-4-E",
+      "r": {
+        "id": "p-41",
+        "arena": "8474",
+        "model": "8474",
+        "line": "266",
+        "images": "4",
+        "queue": "0",
+        "done": "false",
+        "fix": "1",
+        "shown": "266",
+        "name": "4,993 B",
+        "focused": "E",
+        "time": "16.948 s",
+        "top": "核对中心 · E",
+        "detail": "6.45 > 3 mm · 修正",
+        "entry": "tick › Policy.step › Python  ·  tick › Policy.step › brain",
+        "active": "运行",
+        "mode": "vision",
+        "width": 1400,
+        "scroll": 1400
+      }
+    },
+    {
+      "cue": "regrasp",
+      "r": {
+        "id": "p-205",
+        "arena": "12287",
+        "model": "15692",
+        "line": "111",
+        "images": "5",
+        "queue": "0",
+        "done": "false",
+        "fix": "2",
+        "shown": "111",
+        "name": "4,993 B",
+        "focused": "",
+        "time": "24.574 s",
+        "top": "Predict · E",
+        "detail": "Move · Batch 5 · 3405 steps ahead",
+        "entry": "tick › Policy.step › Python  ·  tick › Policy.step › brain › Arm.step › Arm.play",
+        "active": "Run",
+        "mode": "model",
+        "width": 1400,
+        "scroll": 1400
+      }
+    },
+    {
+      "id": "b-41",
+      "locale": "en",
+      "source": "06245dbc773420ded03f04761114eca76107df94d341e433fb54a64536e74f16",
+      "end": {
+        "id": "b-41",
+        "arena": "15867",
+        "model": "15867",
+        "line": "275",
+        "images": "5",
+        "queue": "0",
+        "done": "true",
+        "fix": "1",
+        "shown": "275",
+        "name": "4,986 B",
+        "focused": "",
+        "time": "31.734 s",
+        "top": "This run · letter pose",
+        "detail": "Push 38.01 mm · Error 6.021 mm · 31.734 s",
+        "entry": "disturb → … → judge",
+        "active": "Replay",
+        "mode": "fail",
+        "width": 1320,
+        "scroll": 1320
+      },
+      "fixes": [
+        [
+          "8.442 s ↗",
+          "repair"
+        ]
+      ],
+      "records": [
+        [
+          "fail",
+          "31.734 s"
+        ],
+        [
+          "fail",
+          "31.734 s"
+        ],
+        [
+          "fail",
+          "31.734 s"
+        ]
+      ]
+    },
+    {
+      "id": "p-41",
+      "locale": "en",
+      "source": "5a465859f468bdb448902e16832cff28ee3662dffb514396b3d0ffb65683a2b7",
+      "end": {
+        "id": "p-41",
+        "arena": "19272",
+        "model": "19272",
+        "line": "275",
+        "images": "5",
+        "queue": "0",
+        "done": "true",
+        "fix": "2",
+        "shown": "275",
+        "name": "4,993 B",
+        "focused": "",
+        "time": "38.544 s",
+        "top": "This run · Pass",
+        "detail": "Push 38.01 mm · Error 0.807 mm · 38.544 s",
+        "entry": "disturb → … → judge",
+        "active": "Replay",
+        "mode": "pass",
+        "width": 1320,
+        "scroll": 1320
+      },
+      "fixes": [
+        [
+          "8.442 s ↗",
+          "repair"
+        ],
+        [
+          "16.948 s ↗",
+          "repair-2"
+        ]
+      ],
+      "records": [
+        [
+          "pass",
+          "38.544 s"
+        ],
+        [
+          "pass",
+          "38.544 s"
+        ],
+        [
+          "pass",
+          "38.544 s"
+        ]
+      ]
+    },
+    {
+      "id": "b-205",
+      "locale": "zh",
+      "source": "06245dbc773420ded03f04761114eca76107df94d341e433fb54a64536e74f16",
+      "end": {
+        "id": "b-205",
+        "arena": "19400",
+        "model": "19400",
+        "line": "275",
+        "images": "6",
+        "queue": "0",
+        "done": "true",
+        "fix": "2",
+        "shown": "275",
+        "name": "4,986 B",
+        "focused": "",
+        "time": "38.800 s",
+        "top": "本局 · 超时",
+        "detail": "推移 35.52 mm · 38.800 s",
+        "entry": "disturb → … → measure",
+        "active": "再来一次",
+        "mode": "fail",
+        "width": 320,
+        "scroll": 320
+      },
+      "fixes": [
+        [
+          "8.442 s ↗",
+          "repair"
+        ],
+        [
+          "16.948 s ↗",
+          "repair-2"
+        ]
+      ],
+      "records": [
+        [
+          "fail",
+          "38.800 s"
+        ],
+        [
+          "fail",
+          "38.800 s"
+        ],
+        [
+          "fail",
+          "38.800 s"
+        ]
+      ]
+    },
+    {
+      "id": "p-205",
+      "locale": "zh",
+      "source": "5a465859f468bdb448902e16832cff28ee3662dffb514396b3d0ffb65683a2b7",
+      "end": {
+        "id": "p-205",
+        "arena": "19272",
+        "model": "19272",
+        "line": "275",
+        "images": "5",
+        "queue": "0",
+        "done": "true",
+        "fix": "2",
+        "shown": "275",
+        "name": "4,993 B",
+        "focused": "",
+        "time": "38.544 s",
+        "top": "本局 · 通过",
+        "detail": "推移 35.52 mm · 偏差 0.79 mm · 38.544 s",
+        "entry": "disturb → … → judge",
+        "active": "再来一次",
+        "mode": "pass",
+        "width": 320,
+        "scroll": 320
+      },
+      "fixes": [
+        [
+          "8.442 s ↗",
+          "repair"
+        ],
+        [
+          "16.948 s ↗",
+          "repair-2"
+        ]
+      ],
+      "records": [
+        [
+          "pass",
+          "38.544 s"
+        ],
+        [
+          "pass",
+          "38.544 s"
+        ],
+        [
+          "pass",
+          "38.544 s"
+        ]
+      ]
+    }
+  ],
+  "requests": [
+    "/lab/hlr6/pilot-outcomes.js",
+    "/lab/hlr6/pilot-outcomes.js"
+  ],
+  "network": [
+    "/lab/hlr6/p.zip",
+    "/lab/hlr6/p.zip",
+    "/lab/hlr6/p.zip",
+    "/lab/hlr6/p.zip",
+    "/lab/hlr6/r6b.zip",
+    "/lab/hlr6/r6b.zip",
+    "/lab/hlr6/p.zip",
+    "/lab/hlr6/p.zip",
+    "/lab/hlr6/r6b.zip",
+    "/lab/hlr6/p.zip",
+    "/lab/hlr6/p.zip",
+    "/lab/hlr6/r6b.zip",
+    "/lab/hlr6/p.zip",
+    "/lab/hlr6/p.zip"
+  ],
+  "errors": []
+}

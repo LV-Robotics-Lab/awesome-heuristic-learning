@@ -1,0 +1,702 @@
+{
+  "1-672": {
+    "seed": 1842486875,
+    "extra": false,
+    "live": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 19272,
+        "push_step": 3898,
+        "push_mm": 35.44,
+        "requests": [
+          0,
+          408,
+          4221,
+          8474,
+          12287
+        ],
+        "phase": "e59db63d3672e37a94ae5746dc3ac03a66f442eed78a433936815a1ea2f570e1",
+        "command": "1c901b675855dd0369d4f12402ceca997e6689b6347035422227055e1ccc96a6"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 19272,
+        "push_step": 3898,
+        "push_mm": 35.44,
+        "requests": [
+          0,
+          408,
+          4221,
+          8474,
+          12287
+        ],
+        "phase": "e59db63d3672e37a94ae5746dc3ac03a66f442eed78a433936815a1ea2f570e1",
+        "command": "d6a2145aa626875c7d4a2283acfc6cb6836f4a478e3b8e32d2571f121b837d8e"
+      }
+    },
+    "skip-3": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 3898,
+        "push_mm": 35.44,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "cb5034e740bd9c77408d3b3cf83f612b5f44d6f12491dc01f573a6b3e1ec31cf",
+        "command": "70e5a29b3f4d2bd9d4364d9f1623d8907dbb8b68dfc23a61435ec4eda52a9f1d"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 3898,
+        "push_mm": 35.44,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "cb5034e740bd9c77408d3b3cf83f612b5f44d6f12491dc01f573a6b3e1ec31cf",
+        "command": "f333a29747b975dd7dc58fa200be41b3e04c15cc1078fb1bdf3a28eea3c4a906"
+      }
+    },
+    "stale": {
+      "native": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 3898,
+        "push_mm": 35.44,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "43be77278e765bce7d298f5f4d08f3402e2b406c2d98916413f2113055b474e8",
+        "command": "7c87f2e197b0d6fe0fd29c488a9520a246d7175af9fc5a8e2d9e18e9584f37d7"
+      },
+      "chrome": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 3898,
+        "push_mm": 35.44,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "43be77278e765bce7d298f5f4d08f3402e2b406c2d98916413f2113055b474e8",
+        "command": "970b861a5036bb8f93a9b7023e7afea799fdd6d7e585408a9024e4fd292fb3a5"
+      }
+    },
+    "flip": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 15867,
+        "push_step": 3898,
+        "push_mm": 35.44,
+        "requests": [
+          0,
+          408,
+          4221,
+          8474,
+          12287
+        ],
+        "phase": "100885ab819330caf9618c4c8e8a8e93e67cca9a88a18d2ec08b82f577f03ea8",
+        "command": "564df8d525daa6f871d31acb826fdeb33bb7957fd247dbfc7ac011efa9a2b775"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 15867,
+        "push_step": 3898,
+        "push_mm": 35.44,
+        "requests": [
+          0,
+          408,
+          4221,
+          8474,
+          12287
+        ],
+        "phase": "100885ab819330caf9618c4c8e8a8e93e67cca9a88a18d2ec08b82f577f03ea8",
+        "command": "70c1d9306b278f79c4fd425f4b3cc4cc5da51e72b42187279be3011889b6e4a2"
+      }
+    }
+  },
+  "1-2": {
+    "seed": 1117325632,
+    "extra": false,
+    "live": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 11664,
+        "push_mm": 38.93,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "command": "ca1c1a58dd013cddd9758ff4e2478d3b7b412d6b91f76033b26a0a4c0b63d893"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 11664,
+        "push_mm": 38.93,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "command": "666a0ba4c71f4bc5f4a51b812a1791ded8e94d56fdd0e914e3a4382277de5a6c"
+      }
+    },
+    "skip-5": {
+      "native": {
+        "passed": false,
+        "reason": "missing two-finger lift",
+        "steps": 18832,
+        "push_step": 11664,
+        "push_mm": 38.93,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "582156ff4a73f859b22db20fae0d7432f1f008c4043a2118c014ea833cb7fb2d",
+        "command": "7ac9db63353a0f9548602fffde2f2d1acd0369d4e72852d71cddc659dcff5122"
+      },
+      "chrome": {
+        "passed": false,
+        "reason": "missing two-finger lift",
+        "steps": 18832,
+        "push_step": 11664,
+        "push_mm": 38.93,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "582156ff4a73f859b22db20fae0d7432f1f008c4043a2118c014ea833cb7fb2d",
+        "command": "8e0fe567423277f28188de55db4954f00c067fade1cddd1da4f8daf37231bf53"
+      }
+    },
+    "stale": {
+      "native": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 11664,
+        "push_mm": 38.93,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "f1f71fcb7fad6463bbeb04f90d1e62fbbad3a16f9fc4da8bd1b0745408c166a6",
+        "command": "1b78de9f9dc7a74f0abec5ced35aa5fcc6bc09c19cc664487fc8c97c3752db16"
+      },
+      "chrome": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 11664,
+        "push_mm": 38.93,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "f1f71fcb7fad6463bbeb04f90d1e62fbbad3a16f9fc4da8bd1b0745408c166a6",
+        "command": "14c8e46e80b1647aaa92d880b00a1b5c86a24de79d70309663c2f2a4b9131ba0"
+      }
+    },
+    "flip": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 11664,
+        "push_mm": 38.93,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "command": "7005facc360e42efe1a01322eac5e332a989dfc8342b28f8cca62a3c214f89bf"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 11664,
+        "push_mm": 38.93,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "command": "ce7d910ed7573edb72674b747ee2bd50a7ce84a1f7370329414112b4e9781124"
+      }
+    }
+  },
+  "1-3": {
+    "seed": 1745331958,
+    "extra": true,
+    "live": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 15867,
+        "push_step": 7729,
+        "push_mm": 31.16,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          12287
+        ],
+        "phase": "5b4abc62fdf17dba6b4f2b51f8d295fc9e728084df80fed59fa995fb48ddcb30",
+        "command": "ed5a6721b640c9031b5da8a3808528bf1c39b21d37fa0da99244672ccf9fbfb8"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 15867,
+        "push_step": 7729,
+        "push_mm": 31.16,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          12287
+        ],
+        "phase": "5b4abc62fdf17dba6b4f2b51f8d295fc9e728084df80fed59fa995fb48ddcb30",
+        "command": "f22ee40e0927d89f940b9b336780102c2324649d4c48a9865c39c86800c7a4ec"
+      }
+    },
+    "skip-4": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 7729,
+        "push_mm": 31.16,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "582156ff4a73f859b22db20fae0d7432f1f008c4043a2118c014ea833cb7fb2d",
+        "command": "3ce9b71110fe3f856037888a3c3b83a8fb0d898bd256fd9dbb3426dc03ef2ff1"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 7729,
+        "push_mm": 31.16,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "582156ff4a73f859b22db20fae0d7432f1f008c4043a2118c014ea833cb7fb2d",
+        "command": "bcb885cc06588ca6be61a62f45f5435c0546a97519760e898f327e8c5e4748aa"
+      }
+    },
+    "stale": {
+      "native": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 7729,
+        "push_mm": 31.16,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "e8edac240cd22dd163116590871b1aeb1405fbbc6a50ad8679960120b2c75e4b",
+        "command": "5b38717d2fd2b59db11d03b479bfd98e38f1a81b1b8d9d60b47951d78a023cee"
+      },
+      "chrome": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 7729,
+        "push_mm": 31.16,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "e8edac240cd22dd163116590871b1aeb1405fbbc6a50ad8679960120b2c75e4b",
+        "command": "9736cfa4cb4d1a65bb215ccc9b736dcd3f232372fbc1a09ee85a55b5629f5616"
+      }
+    },
+    "flip": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 15867,
+        "push_step": 7729,
+        "push_mm": 31.16,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          12287
+        ],
+        "phase": "5b4abc62fdf17dba6b4f2b51f8d295fc9e728084df80fed59fa995fb48ddcb30",
+        "command": "b93fdb141d32fc810c507b07acc0fb21717e6634736070a925eff809a625b571"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 15867,
+        "push_step": 7729,
+        "push_mm": 31.16,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          12287
+        ],
+        "phase": "5b4abc62fdf17dba6b4f2b51f8d295fc9e728084df80fed59fa995fb48ddcb30",
+        "command": "ff25b933bac31d9d848a2855f7c02ddf9629cdb5e2e1569bc1a32d91a1dc9459"
+      }
+    }
+  },
+  "7-2": {
+    "seed": 2058727364,
+    "extra": false,
+    "live": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 7736,
+        "push_mm": 32.88,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "cb5034e740bd9c77408d3b3cf83f612b5f44d6f12491dc01f573a6b3e1ec31cf",
+        "command": "9565c1608aae2902048c5a9c99a83bca95f48189207418c20b295f5764ca37bd"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 7736,
+        "push_mm": 32.88,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "cb5034e740bd9c77408d3b3cf83f612b5f44d6f12491dc01f573a6b3e1ec31cf",
+        "command": "d6e72d67bb18afe883b98edb7322ea1bbaead46b2dcd3c990689385d06a67ad7"
+      }
+    },
+    "skip-4": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 7736,
+        "push_mm": 32.88,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "cb5034e740bd9c77408d3b3cf83f612b5f44d6f12491dc01f573a6b3e1ec31cf",
+        "command": "f86c054b650d095260a0d492c4b137b4a8f5620aa67061ed59f4da1087a622ee"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 7736,
+        "push_mm": 32.88,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "cb5034e740bd9c77408d3b3cf83f612b5f44d6f12491dc01f573a6b3e1ec31cf",
+        "command": "10488e147a7117cb498716263f98e36b41ad7294de513f8e661dff50c9211253"
+      }
+    },
+    "stale": {
+      "native": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 7736,
+        "push_mm": 32.88,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "ad9b333e2bca8a0b70d34f09ec8b8d4a28cc6a346f74b35e011d11f74b5d4792",
+        "command": "470aa758f1b1565e191510ffe6bb08cad03c948fd49e8bd1f96128af01367fcc"
+      },
+      "chrome": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 7736,
+        "push_mm": 32.88,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "ad9b333e2bca8a0b70d34f09ec8b8d4a28cc6a346f74b35e011d11f74b5d4792",
+        "command": "f4b1f0178dbe17e079a61e1fb1c778f7229caf5636d178fb0b2f8432c534f667"
+      }
+    },
+    "flip": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 7736,
+        "push_mm": 32.88,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "cb5034e740bd9c77408d3b3cf83f612b5f44d6f12491dc01f573a6b3e1ec31cf",
+        "command": "fb46c7ddf8381a83ca736900096894d32206b3769ab6ae1a04e5de87fa599864"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 7736,
+        "push_mm": 32.88,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "cb5034e740bd9c77408d3b3cf83f612b5f44d6f12491dc01f573a6b3e1ec31cf",
+        "command": "a2b4567f2c6dfe1e193183b54b05a883d47ac0fdd127369955cbab3d19c8f345"
+      }
+    }
+  },
+  "7-3": {
+    "seed": 1440860178,
+    "extra": true,
+    "live": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 11649,
+        "push_mm": 36.27,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "command": "f2e666150560b083efa1b4bcad46ba10c28287d7169e8e44d9917efd2e5c100b"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 11649,
+        "push_mm": 36.27,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "command": "96b92468e0bcbb29e2f6d3709a522e1d13ba6de7f8da5d980a68d82d861fc4f1"
+      }
+    },
+    "skip-5": {
+      "native": {
+        "passed": false,
+        "reason": "missing two-finger lift",
+        "steps": 18832,
+        "push_step": 11649,
+        "push_mm": 36.27,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "582156ff4a73f859b22db20fae0d7432f1f008c4043a2118c014ea833cb7fb2d",
+        "command": "1f4f770aacc5355573b9ae80e3aa303df60d6e9003772f26759c549245f724c3"
+      },
+      "chrome": {
+        "passed": false,
+        "reason": "missing two-finger lift",
+        "steps": 18832,
+        "push_step": 11649,
+        "push_mm": 36.27,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "582156ff4a73f859b22db20fae0d7432f1f008c4043a2118c014ea833cb7fb2d",
+        "command": "9dde3c4608b589a7284463ef8785d7beff12d5990450c4b5297cf557a9a1005e"
+      }
+    },
+    "stale": {
+      "native": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 11649,
+        "push_mm": 36.27,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "23dbcaaa829a2e1f71aa972869dc99027356aaf6fed24cef695cf1a1bd9d1f24",
+        "command": "6cb31188ddb51c8188ecf821329c86d1dec2c7616502070a3751bbb9b1e1092e"
+      },
+      "chrome": {
+        "passed": false,
+        "reason": "timeout",
+        "steps": 19400,
+        "push_step": 11649,
+        "push_mm": 36.27,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "23dbcaaa829a2e1f71aa972869dc99027356aaf6fed24cef695cf1a1bd9d1f24",
+        "command": "3b02ae0b44f6952db7404efc987a042fb9130c85fcdc79beb2662bc936cd87f6"
+      }
+    },
+    "flip": {
+      "native": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 11649,
+        "push_mm": 36.27,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "command": "b3f84667685fe1923452b427417c945ec09673ad393a3da771b3e95609ff0654"
+      },
+      "chrome": {
+        "passed": true,
+        "reason": null,
+        "steps": 18832,
+        "push_step": 11649,
+        "push_mm": 36.27,
+        "requests": [
+          0,
+          408,
+          4221,
+          8034,
+          11847
+        ],
+        "phase": "7f353dbce7fb136f8f4a765091f22ba891ee2c9a25327e7597e52c8401389971",
+        "command": "c64345096af757d5b7c349715b9c73a324236e83b56efadadee6cc15e6d21ad5"
+      }
+    }
+  }
+}

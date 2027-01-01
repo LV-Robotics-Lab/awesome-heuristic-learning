@@ -1,0 +1,56 @@
+{
+  "version": "159.0.8154.113",
+  "method": "R05_02",
+  "source": "439c94b1b1b794add5d1607d347da0983bfa5d5f",
+  "train": 504,
+  "test": 500,
+  "fitLabels": "training split only",
+  "channels": [
+    1200,
+    1669
+  ],
+  "weights": 470,
+  "penalty": 0.0007166994331689984,
+  "intercept": 52.895020393085886,
+  "matches": 500,
+  "correct": 479,
+  "predictionsOneBasedSha256": "2393d041ddae4dd85059a75a1909f307c4e831306a34e9bdd8f1e24586df5b6b",
+  "firstScan": {
+    "truth": 0,
+    "predicted": 0,
+    "estimated": 34.79071395018915,
+    "operations": 57,
+    "termsMatched": 470,
+    "groups": 47
+  },
+  "absoluteDifferences": {
+    "penalty": 1.0842021724855044e-18,
+    "intercept": 1.7919887795869727e-11,
+    "maxCoefficient": 5.839577710275989e-10,
+    "maxEstimateInPercentagePoints": 5.3930193644191604e-12,
+    "centeredSumVsDirectFirstScan": 4.263256414560601e-14
+  },
+  "wrongTestRowsOneBased": [
+    18,
+    49,
+    87,
+    143,
+    144,
+    149,
+    155,
+    160,
+    220,
+    223,
+    255,
+    256,
+    262,
+    268,
+    301,
+    370,
+    436,
+    439,
+    447,
+    476,
+    477
+  ]
+}

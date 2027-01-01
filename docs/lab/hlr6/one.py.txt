@@ -1,0 +1,17 @@
+from eval.shifted import *
+i,s,x=map(int,sys.argv[1:])
+t=env.TASKS[i]
+b=benchmark
+r=b.trial
+def f(a):
+ w=b.start
+ def j(*a):
+  global p
+  m,d,p=w(*a)
+  p.connect(m,d)
+  return m,d,p
+ b.start=j
+ try:return r(a)
+ finally:p.close()
+b.trial=f
+print(run((t,s,5))if x else f((t,s,'JEPA')))

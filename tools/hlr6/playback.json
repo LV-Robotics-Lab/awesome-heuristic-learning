@@ -1,0 +1,167 @@
+{
+  "chrome": "159.0.8154.113",
+  "speed": "1",
+  "updates": 2410,
+  "mismatch": 0,
+  "backward": 0,
+  "blocked": 56,
+  "events": [
+    {
+      "line": 159,
+      "updates": 5,
+      "example": {
+        "ms": 86,
+        "arena": 0,
+        "predicted": 0,
+        "input": 1,
+        "n": 159,
+        "shown": 159,
+        "mode": "vision",
+        "title": "已收到 · 全景俯拍",
+        "clock": 0,
+        "fix": 0
+      }
+    },
+    {
+      "line": 238,
+      "updates": 1,
+      "example": {
+        "ms": 444,
+        "arena": 0,
+        "predicted": 0,
+        "input": 1,
+        "n": 238,
+        "shown": 238,
+        "mode": "vision",
+        "title": "类别 0 · 字母",
+        "clock": 0,
+        "fix": 0
+      }
+    },
+    {
+      "line": 260,
+      "updates": 43,
+      "example": {
+        "ms": 1754,
+        "arena": 0,
+        "predicted": 154,
+        "input": 1,
+        "n": 260,
+        "shown": 260,
+        "mode": "model",
+        "title": "预演 · J",
+        "clock": 0,
+        "fix": 0
+      }
+    },
+    {
+      "line": 263,
+      "updates": 2,
+      "example": {
+        "ms": 1797,
+        "arena": 0,
+        "predicted": 408,
+        "input": 1,
+        "n": 263,
+        "shown": 263,
+        "mode": "model",
+        "title": "发送指令包 1",
+        "clock": 0,
+        "fix": 0
+      }
+    },
+    {
+      "line": 267,
+      "updates": 2,
+      "example": {
+        "ms": 13409,
+        "arena": 4221,
+        "predicted": 4221,
+        "input": 3,
+        "n": 267,
+        "shown": 267,
+        "mode": "vision",
+        "title": "修正预演 · E",
+        "clock": 8.442,
+        "fix": 1
+      }
+    },
+    {
+      "line": 113,
+      "updates": 1,
+      "example": {
+        "ms": 14242,
+        "arena": 4221,
+        "predicted": 4661,
+        "input": 3,
+        "n": 113,
+        "shown": 113,
+        "mode": "model",
+        "title": "重新接近 · E",
+        "clock": 8.442,
+        "fix": 1
+      }
+    },
+    {
+      "line": 270,
+      "updates": 1,
+      "example": {
+        "ms": 10912,
+        "arena": 3898,
+        "predicted": 4221,
+        "input": 2,
+        "n": 270,
+        "shown": 270,
+        "mode": "arena",
+        "title": "接近时推移 · E",
+        "clock": 7.796,
+        "fix": 0
+      }
+    },
+    {
+      "line": 272,
+      "updates": 2332,
+      "example": {
+        "ms": 1922,
+        "arena": 1,
+        "predicted": 408,
+        "input": 1,
+        "n": 272,
+        "shown": 272,
+        "mode": "arena",
+        "title": "接近 · J",
+        "clock": 0.002,
+        "fix": 0
+      }
+    },
+    {
+      "line": 275,
+      "updates": 1,
+      "example": {
+        "ms": 48957,
+        "arena": 19272,
+        "predicted": 19272,
+        "input": 5,
+        "n": 275,
+        "shown": 275,
+        "mode": "pass",
+        "title": "本局 · 通过",
+        "clock": 38.544,
+        "fix": 2
+      }
+    }
+  ],
+  "end": {
+    "ms": 48957,
+    "arena": 19272,
+    "predicted": 19272,
+    "input": 5,
+    "n": 275,
+    "shown": 275,
+    "mode": "pass",
+    "title": "本局 · 通过",
+    "clock": 38.544,
+    "fix": 2
+  },
+  "errors": []
+}
