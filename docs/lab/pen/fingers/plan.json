@@ -1,0 +1,605 @@
+{
+  "commit": "719dc26bd6745db11ee4ee2d72cabc9f905c57b9",
+  "first": 845230,
+  "splits": "TABCDE",
+  "size": 128,
+  "groups": {
+    "00s": {
+      "pen": 0,
+      "hand": 0,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "01s": {
+      "pen": 0,
+      "hand": 1,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "01t": {
+      "pen": 0,
+      "hand": 1,
+      "mode": "t",
+      "script": "365b-hand1.py"
+    },
+    "02s": {
+      "pen": 0,
+      "hand": 2,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "02t": {
+      "pen": 0,
+      "hand": 2,
+      "mode": "t",
+      "script": "365b-hand2.py"
+    },
+    "02a": {
+      "pen": 0,
+      "hand": 2,
+      "mode": "a",
+      "script": "365b-hand2.py"
+    },
+    "02g": {
+      "pen": 0,
+      "hand": 2,
+      "mode": "g",
+      "script": "generalized/365b-hand2.py"
+    },
+    "03s": {
+      "pen": 0,
+      "hand": 3,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "04s": {
+      "pen": 0,
+      "hand": 4,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "04t": {
+      "pen": 0,
+      "hand": 4,
+      "mode": "t",
+      "script": "365b-hand4.py"
+    },
+    "04g": {
+      "pen": 0,
+      "hand": 4,
+      "mode": "g",
+      "script": "generalized/365b-hand4.py"
+    },
+    "04m": {
+      "pen": 0,
+      "hand": 4,
+      "mode": "m",
+      "script": "meta-official/365b-hand4.py"
+    },
+    "05s": {
+      "pen": 0,
+      "hand": 5,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "05t": {
+      "pen": 0,
+      "hand": 5,
+      "mode": "t",
+      "script": "365b-hand5.py"
+    },
+    "05a": {
+      "pen": 0,
+      "hand": 5,
+      "mode": "a",
+      "script": "365b-hand5.py"
+    },
+    "05g": {
+      "pen": 0,
+      "hand": 5,
+      "mode": "g",
+      "script": "generalized/365b-hand5.py"
+    },
+    "05m": {
+      "pen": 0,
+      "hand": 5,
+      "mode": "m",
+      "script": "meta-generalized/365b-hand5.py"
+    },
+    "10s": {
+      "pen": 1,
+      "hand": 0,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "11s": {
+      "pen": 1,
+      "hand": 1,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "11t": {
+      "pen": 1,
+      "hand": 1,
+      "mode": "t",
+      "script": "365b-thick-base-hand1.py"
+    },
+    "11g": {
+      "pen": 1,
+      "hand": 1,
+      "mode": "g",
+      "script": "generalized/365b-thick-base-hand1.py"
+    },
+    "12s": {
+      "pen": 1,
+      "hand": 2,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "12t": {
+      "pen": 1,
+      "hand": 2,
+      "mode": "t",
+      "script": "365b-thick-base-hand2.py"
+    },
+    "12a": {
+      "pen": 1,
+      "hand": 2,
+      "mode": "a",
+      "script": "365b-thick-base-hand2.py"
+    },
+    "12g": {
+      "pen": 1,
+      "hand": 2,
+      "mode": "g",
+      "script": "generalized/365b-thick-base-hand2.py"
+    },
+    "13s": {
+      "pen": 1,
+      "hand": 3,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "14s": {
+      "pen": 1,
+      "hand": 4,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "14t": {
+      "pen": 1,
+      "hand": 4,
+      "mode": "t",
+      "script": "365b-thick-base-hand4.py"
+    },
+    "14g": {
+      "pen": 1,
+      "hand": 4,
+      "mode": "g",
+      "script": "generalized/365b-thick-base-hand4.py"
+    },
+    "14m": {
+      "pen": 1,
+      "hand": 4,
+      "mode": "m",
+      "script": "meta-official/365b-thick-base-hand4.py"
+    },
+    "15s": {
+      "pen": 1,
+      "hand": 5,
+      "mode": "s",
+      "script": "365b.py"
+    },
+    "15t": {
+      "pen": 1,
+      "hand": 5,
+      "mode": "t",
+      "script": "365b-thick-base-hand5.py"
+    },
+    "15a": {
+      "pen": 1,
+      "hand": 5,
+      "mode": "a",
+      "script": "365b-thick-base-hand5.py"
+    },
+    "15g": {
+      "pen": 1,
+      "hand": 5,
+      "mode": "g",
+      "script": "generalized/365b-thick-base-hand5.py"
+    },
+    "20s": {
+      "pen": 2,
+      "hand": 0,
+      "mode": "s",
+      "script": "365b-thick.py"
+    },
+    "21s": {
+      "pen": 2,
+      "hand": 1,
+      "mode": "s",
+      "script": "365b-thick.py"
+    },
+    "21t": {
+      "pen": 2,
+      "hand": 1,
+      "mode": "t",
+      "script": "365b-thick-adj-hand1.py"
+    },
+    "21g": {
+      "pen": 2,
+      "hand": 1,
+      "mode": "g",
+      "script": "generalized/365b-thick-adj-hand1.py"
+    },
+    "22s": {
+      "pen": 2,
+      "hand": 2,
+      "mode": "s",
+      "script": "365b-thick.py"
+    },
+    "22t": {
+      "pen": 2,
+      "hand": 2,
+      "mode": "t",
+      "script": "365b-thick-adj-hand2.py"
+    },
+    "22g": {
+      "pen": 2,
+      "hand": 2,
+      "mode": "g",
+      "script": "generalized/365b-thick-adj-hand2.py"
+    },
+    "23s": {
+      "pen": 2,
+      "hand": 3,
+      "mode": "s",
+      "script": "365b-thick.py"
+    },
+    "24s": {
+      "pen": 2,
+      "hand": 4,
+      "mode": "s",
+      "script": "365b-thick.py"
+    },
+    "24t": {
+      "pen": 2,
+      "hand": 4,
+      "mode": "t",
+      "script": "365b-thick-adj-hand4.py"
+    },
+    "24g": {
+      "pen": 2,
+      "hand": 4,
+      "mode": "g",
+      "script": "generalized/365b-thick-adj-hand4.py"
+    },
+    "25s": {
+      "pen": 2,
+      "hand": 5,
+      "mode": "s",
+      "script": "365b-thick.py"
+    },
+    "25t": {
+      "pen": 2,
+      "hand": 5,
+      "mode": "t",
+      "script": "365b-thick-adj-hand5.py"
+    },
+    "25a": {
+      "pen": 2,
+      "hand": 5,
+      "mode": "a",
+      "script": "365b-thick-adj-hand5.py"
+    },
+    "25g": {
+      "pen": 2,
+      "hand": 5,
+      "mode": "g",
+      "script": "generalized/365b-thick-adj-hand5.py"
+    }
+  },
+  "scripts": {
+    "365b.py": {
+      "hash": "03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b",
+      "bytes": 365
+    },
+    "365b-hand1.py": {
+      "hash": "dbf46f60b4aea7e16062745c43c4b0287218a778466e8b0b9ca81da3f25473e1",
+      "bytes": 5194
+    },
+    "365b-hand2.py": {
+      "hash": "6c10b0009f0f41bbbd3e309ef74e59a0e146e3246e7a57dcfa0039c72241f79e",
+      "bytes": 3724
+    },
+    "generalized/365b-hand2.py": {
+      "hash": "47ba71fb0f57966fd95b51e7e3c121838b534088e42ba0373ce378c81c814104",
+      "bytes": 3167
+    },
+    "365b-hand4.py": {
+      "hash": "fd59e705ea7f3084f4332c0e9e629ac7d0fd75e698a112854e0d87fb0f594a9c",
+      "bytes": 4131
+    },
+    "generalized/365b-hand4.py": {
+      "hash": "15b96d070318a0a07986b847e7e31012ef8faf9db20f3d9b56b8bdc83eb25d91",
+      "bytes": 3192
+    },
+    "meta-official/365b-hand4.py": {
+      "hash": "24ea2b45ecf5160979b7aa94162189dba8feb529cd9f18fca0c459593d838cfe",
+      "bytes": 4130
+    },
+    "365b-hand5.py": {
+      "hash": "10eb502d5a967b584b28829143925e3e27529bc383826be266e9ae03244447bb",
+      "bytes": 3621
+    },
+    "generalized/365b-hand5.py": {
+      "hash": "f850893856ca17e393e7a0568e894b29e28518a82c81b3c5a7a26e67b6f4bb84",
+      "bytes": 3171
+    },
+    "meta-generalized/365b-hand5.py": {
+      "hash": "b09c83b912df745e1700902297c92f3390e8b98664c2e749493bf2c6a9cc3426",
+      "bytes": 3243
+    },
+    "365b-thick-base-hand1.py": {
+      "hash": "a8563765f4465f5cfddb13a3f91673ae524d8c49ba02b0617a1c808e761ad60d",
+      "bytes": 4283
+    },
+    "generalized/365b-thick-base-hand1.py": {
+      "hash": "aedd557580d08e4df7bcce9c2864817665411e106c8680748d23f1a420adc1aa",
+      "bytes": 3670
+    },
+    "365b-thick-base-hand2.py": {
+      "hash": "aa0375917f3a17231c8cea8d215f709b344b568948c092c45dccc00e328c5a94",
+      "bytes": 3672
+    },
+    "generalized/365b-thick-base-hand2.py": {
+      "hash": "7a7e933e4fd1e68429618f64c6f418576fe85e2e7c223683d00b3931e4dd1373",
+      "bytes": 3318
+    },
+    "365b-thick-base-hand4.py": {
+      "hash": "c1731e21736f347fd001050dc046d1a16b55e2b7ecb6681101eb57929e8b104e",
+      "bytes": 3990
+    },
+    "generalized/365b-thick-base-hand4.py": {
+      "hash": "010506351c4813cd6e20302cb671d8618b3110f72f7e6c94cef77315db5f688e",
+      "bytes": 3262
+    },
+    "meta-official/365b-thick-base-hand4.py": {
+      "hash": "c362f89ac06834bfd396f09362780b0e1320a211cadf52e1ba25cee001f79b3f",
+      "bytes": 3989
+    },
+    "365b-thick-base-hand5.py": {
+      "hash": "1a7ff86d5eaad1d07d7aba48de066a695c5f050d5ce6a86fec23623f0a30db85",
+      "bytes": 3614
+    },
+    "generalized/365b-thick-base-hand5.py": {
+      "hash": "fae5843d231b40f8f6f2de3797099879019fe745317ab93363e25c98afd9887e",
+      "bytes": 3264
+    },
+    "365b-thick.py": {
+      "hash": "856e02999b8ace66e52a9cb970f21fcc03d5f7cbc7e811b0c8d4696e3ff6c19e",
+      "bytes": 365
+    },
+    "365b-thick-adj-hand1.py": {
+      "hash": "5ad975a74f2d7d1f8dcc21f64ffce0e22df037f4c0ba9bf1fdbc45987f0e7cf5",
+      "bytes": 4371
+    },
+    "generalized/365b-thick-adj-hand1.py": {
+      "hash": "0367e66041f0f71472889fc2338f8d0015865eb438251a17fff0402c3859d498",
+      "bytes": 3768
+    },
+    "365b-thick-adj-hand2.py": {
+      "hash": "1be9429138285b93ce28ac892278bbdedc3f8e63034ef2ff97baaca42d2a4c87",
+      "bytes": 3524
+    },
+    "generalized/365b-thick-adj-hand2.py": {
+      "hash": "39b430c7982fb1010f3dc23c8535460148a78cc9a5bb68f1759b0a714849110b",
+      "bytes": 3168
+    },
+    "365b-thick-adj-hand4.py": {
+      "hash": "3e34cbb40f47f8db5e08d78f9660c3ec544823e47330143e4cd29ae09107b087",
+      "bytes": 4022
+    },
+    "generalized/365b-thick-adj-hand4.py": {
+      "hash": "220bcab67db384c5d2d8d99269b486ff2bdd5432a02f53b45b0dfcd4fe2d95d9",
+      "bytes": 3153
+    },
+    "365b-thick-adj-hand5.py": {
+      "hash": "49794ab86ebb5de6112d534fb9e02855f0c689b3488063f4cde64d514214d7cb",
+      "bytes": 3947
+    },
+    "generalized/365b-thick-adj-hand5.py": {
+      "hash": "37ca7ed7bdf82afdf21e526641a48d53ec419378ada90e364118982867da9369",
+      "bytes": 3876
+    }
+  },
+  "factors": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0142722295054798,
+      0.8716369658144332,
+      0.8518078498515189,
+      1.0073089261350414,
+      1.0040777378182917,
+      1.0630265536393264,
+      0.8572436993036813,
+      0.9027920652499537,
+      1.0823169265534098,
+      0.9683423239051656,
+      0.9723006837237885,
+      1.0781921263402152,
+      0.9861349279794688,
+      1.0145194197062293,
+      1.0314618353777347,
+      1.0010334883853718,
+      1.0888058376966674,
+      1.0475838259011374,
+      0.922811974254964,
+      1.0288896676123316,
+      1.0038711501651327,
+      0.9482933311837861
+    ],
+    [
+      0.9810999073821878,
+      0.9587108715653587,
+      0.987921927431587,
+      1.1492695719735313,
+      1.0924146035021582,
+      1.0284041430608044,
+      0.8914111262068958,
+      0.9877556261825782,
+      0.9111981943673618,
+      1.0741375579258639,
+      1.0479813350715905,
+      1.0989542324443515,
+      1.1467047384963949,
+      0.9814425826899508,
+      1.1214026956628207,
+      1.0535915279097363,
+      0.9358397587333347,
+      0.9338095240338075,
+      0.9512658547329489,
+      1.0204790399228871,
+      0.9888142368992638,
+      1.0794815170895153
+    ],
+    [
+      0.9268356205715331,
+      1.1436909411713412,
+      1.1448718836650897,
+      0.9291809334721294,
+      0.9950375954623676,
+      1.1309522672653738,
+      1.1237280622326593,
+      1.026658300840046,
+      0.9225909892918384,
+      0.907006429986179,
+      0.8850682672698076,
+      0.8754469009226119,
+      1.0496526196935567,
+      1.0833347894222516,
+      0.9267203834836626,
+      0.993999785875547,
+      1.0967029957706624,
+      1.0811744276596242,
+      1.0117363425079107,
+      1.008176565413693,
+      1.0784767704542626,
+      1.1246849655364597
+    ],
+    [
+      1.0958128829813905,
+      1.1375298889709675,
+      0.9955659261399173,
+      0.9599042030349302,
+      0.9714519728766075,
+      1.0794635472014042,
+      0.9170017672757619,
+      1.0276520885061682,
+      0.8742244170312486,
+      1.0706573161701949,
+      0.8941683879787156,
+      0.968879210872727,
+      0.9895067949365794,
+      0.9270810373219205,
+      1.0747928257658033,
+      0.8985049379340644,
+      0.991956770624571,
+      1.0704884797123493,
+      1.0279542053761654,
+      0.8898325674928893,
+      1.0639126287956508,
+      1.0640260852674595
+    ],
+    [
+      1.043857206137646,
+      0.867538389841197,
+      0.9923251254031523,
+      1.0176191346179868,
+      1.0675867404930675,
+      0.9104392805118854,
+      1.0968801509500516,
+      0.8665741252970668,
+      0.9283001953329579,
+      0.9024895779237022,
+      1.067612555284136,
+      1.0001102038942438,
+      0.8523218361912596,
+      0.9384710493850764,
+      1.0873299112133163,
+      1.148071576380003,
+      0.8576778796707675,
+      0.9057115760083936,
+      1.1096016149964147,
+      0.9898284055793133,
+      0.9921117054907963,
+      1.1355762617161862
+    ]
+  ],
+  "names": [
+    "index_finger_roll1",
+    "index_finger_yaw",
+    "index_finger_roll2",
+    "index_finger_roll3",
+    "little_finger_pitch",
+    "little_finger_roll1",
+    "little_finger_yaw",
+    "little_finger_roll2",
+    "little_finger_roll3",
+    "middle_finger_roll1",
+    "middle_finger_yaw",
+    "middle_finger_roll2",
+    "middle_finger_roll3",
+    "ring_finger_roll1",
+    "ring_finger_yaw",
+    "ring_finger_roll2",
+    "ring_finger_roll3",
+    "thumb_pitch",
+    "thumb_roll",
+    "thumb_yaw1",
+    "thumb_yaw2",
+    "thumb_yaw3"
+  ],
+  "models": [
+    [
+      "c8e7f83c2552225a2f46370e9b04e6d736e67bd8f725d709502a6dcf58fbcc7b",
+      "a8133d814476ae61077e68b329b4eed66ff50b6eaed421b4c4b4bb22832c593c",
+      "69548d6325cd1202d55f19a15183cbde425672b8d6f370542e9906deedcf77e5",
+      "413ae065746d37e9c897ab6c139ded8c3d17f4a101eb416f39d2ded34d8a956f",
+      "96276043465b2f1c285e44dcad2771f327c4aac116c0738eaa6877fc811e05e0",
+      "5b27835d2eeefcadf395fdbdb44a10fab9baf11b7633ede4bd586cf40779307b"
+    ],
+    [
+      "657a00f4db177a3d11e7fb018092adaff9178178b89d9cef39cfd38e98e75083",
+      "4941bd1619b3543940fa683dca043537c31e8ce8990edc771e60f06a1652b0b0",
+      "b3d2d9b2dde145d61c46f4018653193dfa8e9b6ff9696f8445367f3bfd655d7b",
+      "c936f13a834813909ddc99130ff6a75ad22f674cf22e90a14cbc4418bc9fc664",
+      "5692d240bce99d72e06140d42f743507ad20d8c5d4914729e8e33f4e4ff633a4",
+      "95c8ace0763203a3bac0a5c51b481c5853a542fe684a0e5dc4f69d6d43953494"
+    ]
+  ],
+  "releaseHash": "81ab75c984303fb20ecd6dbc6e73c504a0be3e394a26a5311a4393e77024b597"
+}

@@ -119,6 +119,10 @@ export function observe(data, drop) {
 }
 
 export async function load({zh,signal,options,accelerate=true}) {
+  if(options?.grip?.startsWith('fingers')){
+    const extension=await import('./fingers/index.js?v=length1');
+    return extension.load({zh,signal,options,accelerate});
+  }
   if(/^(catch995|settle|look)/.test(options?.grip)){
     const extension=await import('./stages/index.js');
     return extension.load({zh,signal,options,accelerate});

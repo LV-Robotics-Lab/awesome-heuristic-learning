@@ -1,0 +1,117 @@
+"""Collect interpreter events from the immutable, reviewed pen programs."""
+import json
+import math
+import sys
+import types
+
+monitor = sys.monitoring
+tool = monitor.PROFILER_ID
+event = monitor.events
+monitor.use_tool_id(tool, 'Dex5-S finger lengths')
+watch = None
+
+
+def observe_line(code, line):
+    if watch is None or code is not fn.__code__:
+        return
+    if not watch['lines'] or watch['lines'][-1] != line:
+        watch['lines'].append(line)
+
+
+def observe_call(code, ip, callee, arg0):
+    if watch is None:
+        return
+    name = getattr(callee, '__name__', None)
+    if code.co_name == '<module>':
+        if name == '_build':
+            watch['builds'] += 1
+        return
+    if code.co_name == '_build':
+        if callee is ord:
+            watch['unpacked'] += 1
+        return
+    if callee is int:
+        watch['indexes'].append(float(arg0))
+    if code is fn.__code__:
+        number = sys._getframe(1).f_lineno
+        # CPython can omit LINE for a lambda wholly on its definition
+        # line. A CALL event carries that same source location.
+        observe_line(code, number)
+        calls = watch['calls'].setdefault(number, {})
+        name = 'dict.get' if name == 'get' else name
+        if name:
+            calls[name] = calls.get(name, 0)+1
+
+
+def observe_return(code, ip, result):
+    if watch is None or code is not fn.__code__:
+        return
+    loc = sys._getframe(1).f_locals
+    for name in ('base','q','b','r','e2','hb','sub','off','_hb','_fi','_bh'):
+        if name in loc:
+            watch['values'][name] = loc[name]
+
+
+monitor.register_callback(tool,event.CALL,observe_call)
+monitor.register_callback(tool,event.LINE,observe_line)
+monitor.register_callback(tool,event.PY_RETURN,observe_return)
+
+
+def install(name, text):
+    global watch, module, fn
+    module = {'__name__': 'finger_policy'}
+    code = compile(text, name, 'exec')
+    build = {'unpacked': 0, 'builds': 0}
+    for c in code.co_consts:
+        if isinstance(c,types.CodeType) and c.co_name == '_build':
+            monitor.set_local_events(tool,c,event.CALL)
+    monitor.set_local_events(tool,code,event.CALL)
+    watch = build
+    try:
+        exec(code,module)
+    finally:
+        watch = None
+    fn = module['play']
+    monitor.set_local_events(tool,fn.__code__,event.CALL|event.LINE|event.PY_RETURN)
+    packed = module.get('_SRC') or next(s for s in fn.__code__.co_consts if type(s) is str and len(s)==176)
+    assert len(packed)==176
+    assert (build['builds'],build['unpacked']) == ((1,176) if '_SRC' in module else (0,0))
+    return json.dumps(dict(build,packed=packed,phaseCount=len(module.get('_FINE_PHASE',{})),
+                           holds=module.get('_BUCKET_HOLD')), ensure_ascii=False)
+
+
+def disable_fine():
+    offsets = module['_FINE_PHASE']
+    count = len(offsets)
+    assert count > 0
+    offsets.clear()
+    return count
+
+
+def run(sample):
+    global watch
+    eye = json.loads(sample)
+    assert len(eye)==6 and all(math.isfinite(x) for x in eye)
+    audit = {'lines':[], 'calls':{}, 'indexes':[], 'values':{}}
+    watch = audit
+    try:
+        start, loop = fn(eye)
+    finally:
+        watch = None
+    assert not start and len(loop)%8 == 0 and len(loop)>0 and all(len(row)==22 for row in loop)
+    idx = audit.pop('indexes')[-len(loop):]
+    assert len(idx) == len(loop)
+    v = audit['values']
+    poses = [(int(x)+v.get('b',0))%8 for x in idx]
+    if 'sub' in v:
+        slot, phase = v['sub'], v['b']
+        v['coarse'] = module['_PHASE'].get(slot,0)
+        v['fineHit'] = v.get('_fi') in module.get('_FINE_PHASE',{})
+        assert all(module['_POSES'][slot][int(x)%8] == row for x,row in zip(idx,loop))
+        audit['scales'] = [module['_GAIN'],module['_BUCKET_GAIN'].get(phase,[1]*5),module['_SCALE'][phase],
+                           module['_SUB_GAIN'].get(slot,[1]*5),module['_SUB_SCALE'].get(slot,1)]
+    # Serialize each row once per pose. Preserve the order selected by play.
+    distinct = [loop[poses.index(p)] for p in range(8)]
+    assert all(row==distinct[p] for p,row in zip(poses,loop))
+    return json.dumps(dict(audit,chosen=poses,targets=distinct,hold=len(loop)//8),
+                      separators=(',',':'),allow_nan=False)

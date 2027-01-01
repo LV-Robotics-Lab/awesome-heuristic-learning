@@ -729,6 +729,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The controller uses full simulation state, geometry and previews. Both v1 and v2 are round-six menus. The three pairs were selected after evaluation. Contact trajectories can differ. Three complete trajectory hashes matched, and the largest turn difference was 0.00491.',
       '控制器使用完整仿真状态、几何参数和预演。v1 和 v2 都是第六轮的菜单。三组开局由作者在评测后选出。接触轨迹会有数值差异。3 局的完整轨迹哈希一致，圈数差不超过 0.00491。'),
     'pen/rulf/README.md','pen/rulf/results.json');
+  if(id==='pen'&&grip?.startsWith('fingers'))return row(t('Dex5-S · Six hand shapes','Dex5-S · 六种手型'),
+    t('The 11 tuned programs passed 1,370/1,408 development drops in our native run. The author reports 584/1,408 on the first new set. Try 44 combinations and five controls that turn off fine phase corrections.',
+      '我们用原生 MuJoCo 复测了 11 个适配程序，在调优集通过 1,370/1,408 次。作者在第一组新开局记录了 584/1,408 次通过。可切换 44 种配置，还有 5 个只关掉精细相位修正的对照。'),
+    t('Each run uses one noisy observation. On release 845230 all 49 command sequences matched native Python. Three runs with hand 4 had different outcomes. Sharing the same friction exponential resolved all three on this release.',
+      '只在松笔时观测一次，读数带噪声。开局 845230 中，49 组动作序列与原生 Python 全部相同，手型 4 有三组结果不同。让两端使用同一个摩擦指数函数后，这个开局的三处差异都消失了。'),
+    'pen/fingers/README.md','pen/fingers/example.csv');
   if(id==='pen'&&grip?.startsWith('reach'))return row(t('Paired releases · 365 B and 1,000 B','同一开局 · 365 B 与 1,000 B'),
     t('In the author’s paired data the 16 mm result rose from 899 to 963 of 1,024. At 17.6 mm it rose from 434 to 489 of 512. These diameters were used in tuning or selection. The two new diameters, 14.4 and 19.2 mm, scored 377 → 372 and 290 → 427 of 512. Only the first two models run here.',
       '作者同开局数据中，16 毫米通过数从 899 增至 963，共 1,024 局。17.6 毫米从 434 增至 489，共 512 局。这两种笔径用于调优或筛选。未见过的 14.4 与 19.2 毫米各 512 局，分别为 377→372 和 290→427。此页可运行前两种模型。'),
@@ -825,6 +831,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('In the single flip, rotation starts before takeoff and ends after landing. In the double and triple, both the pelvis and torso must complete the target rotation in the air. These are simulator tests.',
       '单周的动作从蹬地时开始，落地后结束。双周和三周要求骨盆与躯干都在腾空期间转满目标角度。这里测试的是仿真。'),
     'g1flip/README.md','g1flip/browser.csv');
+  if(id==='dyno-g1')return row(t('G1 · Four Dyno programs on 20 starts each','G1 · 四个 Dyno 程序各测 20 个开局'),
+    t('Chrome and native MuJoCo agreed on the result and stopping step in all 80 runs. Sonnet, Opus and Fable finished 20/20 each, averaging 47.89, 34.72 and 24.02 m. Haiku fell in 20/20 and averaged 1.02 m.',
+      'Chrome 与原生 MuJoCo 的 80 次结果和终止步数一致。Sonnet、Opus、Fable 各完赛 20/20，平均前进 47.89、34.72、24.02 米。Haiku 20 次均跌倒，平均前进 1.02 米。'),
+    t('Across 617,889 physics steps the largest difference in a pelvis coordinate was 1.33 × 10⁻¹⁰ m. Each agent had one development session. The simulated ankles and two waist joints allow more torque than specified for hardware.',
+      '617,889 个物理步中，骨盆单轴坐标最大差为 1.33 × 10⁻¹⁰ 米。每个智能体各有一轮开发机会。仿真里的踝关节和两个腰部关节的扭矩上限高于真机标称值。'),
+    'dyno/README.md','dyno/results.csv');
   if(id==='g1-996')return row(t('G1 · 12 directions and 8 push times','G1 · 12 个方向与 8 个时机'),
     t('In our scene, the posted function recovered in 96/96 trials at 30 N, 96/96 at 40 N and 93/96 at 60 N. We applied each force at the pelvis for 100 ms. The author reported 61/96 at 60 N in a separate setup.',
       '在本站场景中，每次对骨盆施力 100 毫秒。公开函数在 30、40、60 牛下分别恢复 96/96、96/96、93/96 次。原作者在另一套设置下报告 60 牛恢复 61/96 次。'),

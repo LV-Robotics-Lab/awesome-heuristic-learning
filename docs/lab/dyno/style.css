@@ -1,0 +1,34 @@
+.stage-head .g1-race,.stage-head .g1-raceSeed{
+  font:500 13px/1.2 var(--sans,system-ui);color:#edf1ed;background:#2a2e2b;
+  min-width:0;min-height:31px;border:1px solid #4c554f;border-radius:6px;padding:5px 7px;cursor:pointer
+}
+.stage-head:has(.g1-race){gap:7px;padding-inline:11px}
+.stage-head:has(.g1-race) strong{display:none}
+.dyno-probes{background:#14201ee0;padding:9px 10px;border:1px solid #98bbae54;border-radius:8px;font-size:11px}
+.dyno-height{color:#d2eee6;font-weight:600}
+.dyno-knees{display:grid;grid-template-columns:auto 5ch 5ch;gap:2px 8px;text-align:right}
+.dyno-knees span:nth-child(3n+1){text-align:left}
+.dyno-knees span{color:#b3c8c4}
+.dyno-knees b{font-weight:400}
+.dyno-knees b:nth-child(8),.dyno-knees b:nth-child(9){color:#ffaf82}
+.stage:has(.dyno-probes):has(.lab-loading,.failure) .dyno-probes{display:none}
+@container stage (max-width:455px){
+  .stage-head:has(.g1-race) :is(.g1-race,.g1-raceSeed,.g1-skill){padding:3px 1px;font-size:11.5px}
+  .stage-head:has(.g1-race) .elapsed{font-size:11px}
+  .dyno-probes{font-size:10px;gap:2px;padding:6px 7px}
+  .dyno-knees{gap:1px 5px}
+}
+@container stage (max-width:365px){
+  .stage-head:has(.g1-race){gap:4px;padding-inline:6px}
+  .stage-head:has(.g1-race) .g1-skill{flex:1 1 76px}
+  .stage-head:has(.g1-race) .g1-race{flex:1 1 80px}
+  .stage-head:has(.g1-race) .g1-raceSeed{flex:1 1 70px}
+  .stage:has(.dyno-probes) .measure{font-size:11px}
+}
+@container stage (max-width:455px){
+  .stage .stage-head:has(.g1-race){
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.14fr) minmax(0,1fr) max-content;
+    gap:4px;padding-inline:6px
+  }
+  .stage .stage-head:has(.g1-race) select{width:100%;min-width:0;max-width:100%;padding-inline:1px}
+}

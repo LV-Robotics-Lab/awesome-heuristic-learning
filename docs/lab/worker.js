@@ -3,7 +3,7 @@ import {Runner} from './runner.js?v=traffic1';
 
 let runner, task, mj, renderState, renderModel;
 async function loadPhysics(id){
-  const table=id==='dex5s-pair'||id==='codetrack'||id==='zero-nn-g1'||id==='g1flip'||id==='kori-locomotion'||id==='dex-keypoints'||id==='cyberdex'||tables[id]?.physics==='mj42';
+  const table=id==='dyno-g1'||id==='dex5s-pair'||id==='codetrack'||id==='zero-nn-g1'||id==='g1flip'||id==='kori-locomotion'||id==='dex-keypoints'||id==='cyberdex'||tables[id]?.physics==='mj42';
   const [{default:init},r]=await Promise.all([
     table?import('./vendor/mj42/init.js'):import('./vendor/mujoco.js'),
     fetch(new URL(table?'./vendor/mj42/mujoco.bin':'./vendor/mujoco.bin',import.meta.url))
@@ -21,7 +21,7 @@ function geometries(model,id){
     if(!type||model.geom_group[i]===3)continue;
     if(id==='cyberdex'&&type===7&&model.geom_group[i]!==1)continue;
     if(id==='wuji'&&model.geom_group[i]===2)continue;
-    if((id==='g1walk'||id==='g1-996')&&(type!==7||model.geom_group[i]!==2))continue;
+    if((id==='g1walk'||id==='g1-996'||id==='dyno-g1')&&(type!==7||model.geom_group[i]!==2))continue;
     const mesh=model.geom_dataid[i];
     const name=model.geomName?model.geomName(i):mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,i)||'';
     let material=model.geom_matid[i],color=material<0?model.geom_rgba.slice(i*4,i*4+4):model.mat_rgba.slice(material*4,material*4+4);
@@ -61,7 +61,7 @@ function frame(extra={}){
 async function start({id,zh,seed,fixed,options}){
   const pool=id==='envpool'||options?.scene==='trot';
   const sensor=id==='jepa999'&&options?.fixture==='probe';
-  const mod=await import('./'+(id==='sharpa-walk'?'sharpa/walk':id==='sharpa-lift'?'sharpa':id==='myo-reach'?'myo-hand':id==='dex5s-pair'?'baoding':id==='zero-nn-g1'?'g1recover':id==='kori-load'?'pen/load':id==='cbwbt'?'x2':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v='+(id==='cbwbt'?'x291':id==='myo-reach'?'armm2':id==='jepa-jiufeng'?'swap1':id==='jepa1827'?'look1':id==='golf-robot'?'panda1':id==='pen'?'paired1':id==='myjepa'?'workcell1':id==='jepa-copula'?'push2':id==='jepa4plus1'?'pz3':'traffic1'));
+  const mod=await import('./'+(id==='sharpa-walk'?'sharpa/walk':id==='sharpa-lift'?'sharpa':id==='myo-reach'?'myo-hand':id==='dex5s-pair'?'baoding':id==='zero-nn-g1'?'g1recover':id==='kori-load'?'pen/load':id==='cbwbt'?'x2':id==='dyno-g1'?'dyno':options?.scene==='drone'?'drone':sensor?'cheng':pool?'envpool':id==='kori-locomotion'?'korimove':tables[id]?.dir||id)+'/index.js?v='+(id==='cbwbt'?'x291':id==='myo-reach'?'armm2':id==='jepa-jiufeng'?'swap1':id==='jepa1827'?'look1':id==='golf-robot'?'panda1':id==='pen'?'length1':id==='myjepa'?'workcell1':id==='jepa-copula'?'push2':id==='jepa4plus1'?'pz3':'traffic1'));
   mj=id==='myo-reach'||id==='elf3'||id==='r1'||(id==='jepa-copula'&&options?.task==='shuffle')||id==='kori-load'||id==='cbwbt'||options?.scene==='drone'||sensor||(tables[id]&&!tables[id].physics)||id==='wuji'||id==='dexcuber'||id==='sharpa-walk'||id==='sharpa-lift'||id==='agendex'||id==='pen'||id==='ball'||id==='g1walk'||id==='g1-996'||(pool&&options?.scene!=='cheetah')?null:await loadPhysics(id);
   task=await mod.load({mj,zh,seed,signal:new AbortController().signal,id,options});
   if(task.mj)mj=task.mj;

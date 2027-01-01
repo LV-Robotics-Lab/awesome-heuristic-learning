@@ -19,6 +19,7 @@ import {paintPair,illuminate as orbitLighting} from './baoding/paint.js';
 import {paintWuji,wujiLighting} from './wuji/paint.js';
 import * as T from './vendor/three.module.min.js';
 import {paintLink,poolSurface,axles} from './envpool/stage.js?v=gym11';
+import {lane} from './dyno/lane.js';
 import {floor as walkFloor} from './g1walk/floor.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const vec=(a)=>new T.Vector3(...a);
@@ -78,7 +79,7 @@ function shapeOf(o,meshes,id,scene){
     mat.metalness=.05;mat.roughness=.68;
     obj.castShadow=!!o.body&&o.body!=='world'&&!o.body.startsWith('goal');obj.receiveShadow=true;
   }
-  if(id==='g1walk'||id==='g1-996'){
+  if(id==='g1walk'||id==='g1-996'||id==='dyno-g1'){
     mat.color.set(o.color[0]<.4?0x262b34:0xe3e8f0);
     mat.roughness=o.color[0]<.4?.48:.34;
     mat.metalness=o.color[0]<.4?.16:.20;
@@ -181,8 +182,9 @@ export function studio(view,id,initial){
     orbitLighting(scene,renderer);
   }else if(id==='wuji'){
     wujiLighting(scene,renderer);
-  }else if(id==='g1walk'||id==='g1-996'){
+  }else if(id==='g1walk'||id==='g1-996'||id==='dyno-g1'){
     followFloor=walkFloor(scene,renderer);
+    if(id==='dyno-g1')lane(scene,renderer);
   }else{
   scene.add(new T.HemisphereLight(0xf3f4ff,0xababaf,1.45));
   for(const [xyz,col,intensity] of [
