@@ -2,7 +2,7 @@ import {x2Menu} from '../x2/menu.js?v=x291';
 import {droneMenu} from '../drone/menu.js';
 import {motionMenu,motionHead,swimPolicies} from '../korimove/menu.js?v=pp1';
 import {humanoidMenu} from './card/menu.js';
-import {walkerMenu} from './mass/menu.js';
+import {walkerMenu} from './mass/menu.js?v=walkcpg1';
 import {START,configs} from './simulation.js?v=paths';
 
 // Keep the original #ant and #envpool links. Both routes select the same tab.

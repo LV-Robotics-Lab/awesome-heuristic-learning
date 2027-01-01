@@ -257,9 +257,10 @@
 - **[Panda 与 Allegro · 拾笔书写](https://github.com/zysilm/heuristic-learning-lab/tree/5933bddd1261942bdd7af36b4813228f6747e1be/projects/panda_allegro_handwriting)** – 机械手从桌上拾起笔，照着灰度图书写一行文字。它需要留下可辨认的字迹，并在结束时提笔。 <sub>Ziyang Song · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hl-lab-handwriting) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hl-lab-handwriting)
 - **[SAGE-PhyRUA](https://arxiv.org/abs/2612.43622)** – 机器人用夹爪按住旋钮时，光功率读数可能暂时升高。智能体于是修改代码，让机器人松开夹爪后再测一次。 <sub>Wei Xiao et al. · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-sage-phyrua)
 - **[传感器偏移后修复 Microduck 步态](https://github.com/joeldushouyu/microduck-heuristic-repair-test/tree/ad958ba62356bf3d98886f8129f7e361fb1317e3)** – 仿真中的小鸭站得很稳，惯性传感器却报出前倾 4°、侧倾 3°。行走程序试图纠正这次误报，结果向后摔倒。 <sub>joeldushouyu · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#microduck-repair) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-microduck-repair)
-- **[用足底触地时机调整 Walker2d 步频](https://github.com/travisergodic/mojoco-heuristic-learning/tree/adcd17a3662230efa7108d950cb9a1beccc01262)** – 两个振荡器交替驱动双腿。控制器估计脚掌何时落地，再重置步态相位，并按前进速度调整下一步。 <sub>travisergodic · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-walker2d-cpg)
+- **[用一个步态时钟控制 Walker2d 的双腿](https://github.com/travisergodic/mojoco-heuristic-learning/tree/adcd17a3662230efa7108d950cb9a1beccc01262)** – 同一个时钟让双腿相差半个周期。走路版在着地时微调时钟。跑步版根据脚掌高度调整髋部目标角，根据速度调整步频。 <sub>travisergodic · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&control=walker&policy=cpg-run&seed=1000#envpool) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-walker2d-cpg)
 - **[机械臂的三个视图](https://x.com/jollymoo/status/2139080224310788279)** – Ye Fan 将机械臂实物、仿真重建和启发式学习实验并排展示。智能体还模拟了电机指令。 <sub>Ye Fan · 2027</sub>
 - **[244 字节的机器鸭舞步](https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/boogie.py)** – 如果失去平衡感，机器鸭还能跳完整支舞吗？作者在仿真中测试了 400 只机器鸭。开启反馈时 369 只完成，关闭陀螺仪和重力方向信号后没有一只完成。 <sub>Itay Kadosh · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-microduck-boogie)
+- **[ReflexForge · 无人机吊运货物](https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/src/sim/environments.ts#L180-L193)** – 无人机制动时，吊在绳下的货箱会向前荡。JavaScript 控制器要让两者都穿过移动闸门，再让货箱平稳落入目标区。作者报告，经过四代搜索，八次仿真中有四次送达。 <sub>zxem · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-reflex-forge)
 
 转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。
 
@@ -444,7 +445,7 @@
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 78 项相关资料</b></summary>
+<summary><b>浏览 79 项相关资料</b></summary>
 
 **机器人控制**
 
@@ -475,6 +476,7 @@
 - [机器人代码 · 策略、地图与约束](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#huang-control-code) <sub>Wenlong Huang</sub>
 - [CARD 火箭抢位](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-rocket-chairs) <sub>oceans</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&control=chairs&seed=74#envpool)
 - [CARD 自动泊车](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-parking) <sub>oceans</sub>
+- [十一项灵巧操作测试](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#dex11) <sub>hsz0403</sub>
 
 **识别**
 
@@ -503,7 +505,7 @@
 - [启椟 Durn · 中英文输入法](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#durn) <sub>haxitag</sub>
 - [Code Vision Bench · 逐视频编程](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#code-vision) <sub>Hokin Deng</sub>
 - [CARD 手绘人物关节点估计](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-animated-drawings) <sub>oceans</sub>
-- [HL_ECG · PTB-XL 开发集结果](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hl-ecg) <sub>ryanguo13</sub>
+- [HL_ECG · PTB-XL 测试结果](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hl-ecg) <sub>ryanguo13</sub>
 - [ClimateX · 预测专家给出的置信等级](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#climate-o3) <sub>Romain Lacombe, Kerrie Wu and Eddie Dilworth</sub>
 - [CARD 单图三维重建](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-xyzoo) <sub>oceans</sub>
 

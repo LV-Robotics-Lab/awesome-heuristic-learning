@@ -21,6 +21,7 @@ export async function load({mj,zh,signal,options}){
   if(options?.scene==='backflip')return (await import('../hopper/index.js')).load({zh,signal,options});
   const t=(en,cn)=>zh?cn:en;
   if(options?.scene==='humanoid'&&options.rule)return (await import('./card/index.js')).load({signal,t,mode:options.rule,trial:options.trial});
+  if(options?.scene==='walker'&&options.rule?.startsWith('cpg-'))return (await import('./cpg/index.js')).load({signal,t,method:options.rule});
   if(options?.scene==='walker'&&options.rule)return (await import('./mass/index.js')).load({signal,t,method:options.rule});
   const key=Object.hasOwn(models,options?.scene)?options.scene:'double';
   async function file(name){

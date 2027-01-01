@@ -1973,36 +1973,41 @@
     "id": "hl-ecg",
     "category": "recognition",
     "name": [
-      "HL_ECG · PTB-XL development results",
-      "HL_ECG · PTB-XL 开发集结果"
+      "HL_ECG · PTB-XL test results",
+      "HL_ECG · PTB-XL 测试结果"
     ],
     "author": "ryanguo13",
     "year": 2027,
-    "size": "41,676 B",
+    "size": "115,082 B",
     "summary": [
-      "Five families of programs compete on a public ECG classification benchmark. The selected F3 candidate scored 0.91901 macro AUROC on development fold 9. Test fold 10 was sealed at this release.",
-      "作者在公开心电图分类基准上比较五类程序。选出的 F3 在第 9 折开发集上的宏平均 AUROC 为 0.91901。此版本仍封存第 10 折测试集。"
+      "A program extracts 1,895 features from each ten-second, twelve-lead ECG. The authors report a macro AUROC of 0.92177 across five classes on 2,155 recordings from the held-out tenth fold.",
+      "程序对每段十秒的十二导联心电信号提取 1,895 个特征。作者在留出的第十折 2,155 条记录上报告五类宏平均 AUROC 为 0.92177。"
     ],
     "detail": [
-      "The report averages five class scores over 2,146 development examples. The baseline scored 0.89554 on the same split. The declared size includes 18,346 bytes of inference code, 23,162 bytes of fitted weights and 168 bytes of thresholds. These are research benchmark results. Clinical performance remains untested.",
-      "作者对 2,146 条开发样本的五类分数取宏平均。同一划分的基线为 0.89554。作者报告的大小包含 18,346 字节推理代码、23,162 字节拟合权重和 168 字节阈值。这些研究数据无法说明临床表现。"
+      "The team fitted a ridge model and calibration on folds 1–8, selected the full T program on development data and froze it before the final test. The twelve-lead neural baseline scored 0.92828 on the same records.",
+      "团队在第 1 至 8 折上拟合岭回归模型并校准，在开发集上选定完整版 T，封存后进行终测。十二导联神经网络基线在同一批记录上为 0.92828。"
     ],
     "links": {
-      "Project": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/README.md#L7-L25",
-      "Protocol": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/README.md#L27-L34",
-      "Development metrics": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/arena/F3/metrics.json#L2-L34",
-      "Baseline metrics": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/arena/seed_v0/metrics.json#L2-L34",
-      "Byte count": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/arena/F3/metrics.json#L184-L189",
-      "Test split": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/harness/README.md#L42-L53"
+      "Project": "https://github.com/ryanguo13/HL_ECG/blob/060ce8ecd2773456647e3aacaceed9b336886df6/README.md#L1-L18",
+      "Protocol": "https://github.com/ryanguo13/HL_ECG/blob/060ce8ecd2773456647e3aacaceed9b336886df6/arena/phase5.md",
+      "Selection": "https://github.com/ryanguo13/HL_ECG/blob/060ce8ecd2773456647e3aacaceed9b336886df6/policies/selected/freeze.md",
+      "Results": "https://github.com/ryanguo13/HL_ECG/blob/060ce8ecd2773456647e3aacaceed9b336886df6/results/reports/phase5.md#L1-L25",
+      "Test metrics": "https://github.com/ryanguo13/HL_ECG/blob/060ce8ecd2773456647e3aacaceed9b336886df6/results/benchmarks/phase5.json",
+      "F3 development": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/arena/F3/metrics.json#L2-L34",
+      "Initial baseline": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/arena/seed_v0/metrics.json#L2-L34"
     },
     "scope": {
       "kind": "reference",
-      "source": "https://github.com/ryanguo13/HL_ECG/blob/5804f543cf0307c5451a55c92d14b4c8a612bab3/README.md#L1-L9",
+      "source": "https://github.com/ryanguo13/HL_ECG/blob/060ce8ecd2773456647e3aacaceed9b336886df6/README.md#L1-L9",
       "why": [
-        "The project cites Weng’s work and reports a comparison on development data. The held-out score remains unknown.",
-        "项目直接引用翁家翌的文章，报告开发集上的比较。独立测试分数尚未公布。"
+        "The project cites Weng’s work and separates its program from a combination that also uses neural predictions.",
+        "项目引用翁家翌的工作，分别报告纯程序与加入神经网络预测后的结果。"
       ]
-    }
+    },
+    "note": [
+      "A separate combination averaged T and the neural baseline to reach 0.93172. The 115,082-byte figure covers the deployed T program. These figures describe a research benchmark.",
+      "另一种方案将 T 和神经网络基线的概率取平均，得分 0.93172。115,082 字节指完整版 T 的部署文件。上述数字仅反映研究基准上的表现。"
+    ]
   },
   {
     "id": "xiangqi-hl",
@@ -2512,5 +2517,41 @@
       ]
     },
     "size": "163,327 B"
+  },
+  {
+    "id": "dex11",
+    "category": "control",
+    "year": 2027,
+    "author": "hsz0403",
+    "name": [
+      "Dexterous manipulation across eleven tasks",
+      "十一项灵巧操作测试"
+    ],
+    "summary": [
+      "A millimeter and a degree can change a fingertip’s aim. With exact simulator state, a program unlocked a tablet in all 100 trials. With a fixed pose error, it managed 12. With new noise at each step, it managed 18.",
+      "一毫米和一度的偏差就可能让指尖按错键。使用精确的仿真状态时，程序在 100 次试验中全部解锁平板。加入固定的位姿偏差后只成功 12 次，每步重新加噪后成功 18 次。"
+    ],
+    "detail": [
+      "A coding agent had up to an hour per task to find a controller without demonstrations. The authors froze one program for each of six single-arm and five bimanual tasks. Each program ran on 100 new starts, paired across all four conditions. Ten tasks retained perfect scores under both forms of sensor error.",
+      "每个任务给编程智能体至多一小时，在没有示范的条件下寻找控制器。作者为六项单臂与五项双臂任务各固定一个程序，每项使用相同的 100 个新开局比较四种条件。其余十项任务在两种传感误差下仍然满分。"
+    ],
+    "note": [
+      "The authors count 1,100 successes out of 1,100 nominal starts and 1,099 with randomized dynamics. The starts span a narrow range, and two bimanual tasks passed with one active hand. Public reports and tables document the tests. The controller scripts are unavailable.",
+      "作者报告标准条件下成功 1,100/1,100，动力学随机化后为 1,099/1,100。初始状态变化范围有限，两项双臂任务仅用一只手也能通过。公开材料包含报告和表格，尚缺控制程序。"
+    ],
+    "links": {
+      "Project": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/reports/dex11_overview.md",
+      "Results": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/tables/dex11_frontier.csv",
+      "Protocol": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/reports/dex11_overview.md#L29-L33",
+      "Tasks": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/tables/dex11_main_results.csv"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/hsz0403/adaptive-program-distillation/blob/9acc1b9cd2637b1f82b331f40e3d62eb88bcbd4b/reports/dex11_overview.md#L1-L12",
+      "why": [
+        "The authors study heuristic learning with precise simulator observations. Public measurements allow comparisons across perturbations.",
+        "作者明确研究精确仿真观测下的启发式学习，公开了多种扰动条件的对比数据。"
+      ]
+    }
   }
 ]

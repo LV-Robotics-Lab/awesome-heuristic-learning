@@ -1256,6 +1256,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('In Chrome, all 16,062 decisions across 18 runs matched the published browser worker exactly on all 17 motor commands, body poses and rewards. Use seed 74 with a side push. Score falls on step 344 and Balance reaches 1,000.',
       'Chrome 中 18 局共 16,062 个决策，17 路电机、各部位姿态和奖励逐步与原作者网页程序完全一致。选种子 74 并开启侧推，得分版第 344 步跌倒，抗扰版走满 1,000 步。'),
     'card-humanoid/README.md','card-humanoid/verification.json');
+  if(pool?.walkerCPG)return row('Walker2d-v5 · MuJoCo 4.2.0',
+    t('On the 50 held-out starts, Run, Walk and Reset reached 1,000 steps every time. Their mean returns rounded to 5,908.58, 2,375.53 and 5,470.62 in the author’s logs, native Python and Chrome.',
+      '50 个留出开局中，跑步、走路和触地版均达到 1,000 步。原作者日志、原生 Python 和 Chrome 的三组平均回报均为 5,908.58、2,375.53 和 5,470.62，保留两位小数。'),
+    t('With identical observations the five non-planning policies matched all 1,475,844 native action values. Closed-loop trajectories can diverge. Compare shows each score separately.',
+      '给定相同观测，五组不带在线规划的策略与原生程序的 1,475,844 个动作分量全部一致。闭环轨迹可能分叉。点击对比可查看各自得分。'),
+    'walker2d-cpg/README.md','walker2d-cpg/trials.csv');
   if(pool?.mass)return row('Walker2d-v5 · MuJoCo 3.6.0',
     t('In Chrome the adaptive controller reached step 1,000 on 87/96 starts. The base gait finished 48, the threshold controller 46 and the fixed-gain ablation 48. On the 48 heavier starts, adaptive finished 43 and the base gait 7.',
       'Chrome 中自适应控制器有 87/96 局达到 1,000 步，基础步态为 48 局，阈值法 46 局，固定增益 48 局。在 48 个增重起点上，自适应完成 43 次，基础步态 7 次。'),

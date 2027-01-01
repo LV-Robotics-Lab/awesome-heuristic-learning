@@ -8194,7 +8194,8 @@
       "PiPER handover": "https://github.com/Darkness-hy/ultra-lavira-code/blob/9edb48b25b66c9b1fc8c7d198fdfd3eb4bc88b3d/ultra_lavira_piper/tools/handover.py",
       "Marvin Pro": "https://github.com/Darkness-hy/ultra-lavira-code/blob/f85bc3e2b69ccb5b6a9617813c292f76fae86248/ultra_lavira_marvin/runtime/skills_manip.py",
       "Recovery": "https://github.com/Darkness-hy/ultra-lavira-code/blob/f85bc3e2b69ccb5b6a9617813c292f76fae86248/ultra_lavira_marvin/runtime/recovery_policy.py",
-      "License": "https://github.com/Darkness-hy/ultra-lavira-code/blob/ebb6a6e76be060b5dbccfde507083554f8e8fa59/LICENSE"
+      "License": "https://github.com/Darkness-hy/ultra-lavira-code/blob/ebb6a6e76be060b5dbccfde507083554f8e8fa59/LICENSE",
+      "Bilibili": "https://www.bilibili.com/video/BV15r2UzaEUs/"
     },
     "detail": [
       "The X thread shows 100 demonstrations on six robots and reports about 58 KB of Python on average. In a separate evaluation on two PiPER arms, the authors report 50 successes in 60 attempts. Standing a bottle upright and placing pens in a holder each went 10/10. The tube task went 6/10. A vision-language model still interprets the scene.",
@@ -12544,7 +12545,8 @@
       "Two posts": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/data/Z00/double.csv",
       "Scoring": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/sim/bench.py#L209-L222",
       "中文": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/notes/zh.md#L11-L25",
-      "Video": "https://github.com/Gelmezon/hl-driving/releases/tag/hl06"
+      "Video": "https://github.com/Gelmezon/hl-driving/releases/tag/hl06",
+      "Author’s summary": "https://x.com/DavidZhaoTrue10/status/2139025772849328362"
     },
     "scope": {
       "kind": "named",
@@ -13075,20 +13077,20 @@
     "year": 2027,
     "author": "travisergodic",
     "name": [
-      "Using foot contact to time Walker2d’s stride",
-      "用足底触地时机调整 Walker2d 步频"
+      "Walking and running in Walker2d with a single gait clock",
+      "用一个步态时钟控制 Walker2d 的双腿"
     ],
     "summary": [
-      "A pair of alternating oscillators moves the legs. The controller estimates when a foot touches down, resets the clock and adjusts the next stride to the walker’s speed.",
-      "两个振荡器交替驱动双腿。控制器估计脚掌何时落地，再重置步态相位，并按前进速度调整下一步。"
+      "One clock keeps the legs half a cycle apart. In the walking gait, touchdown nudges the clock. The running gait uses foot height to adjust the hip and speed to adjust the rhythm.",
+      "同一个时钟让双腿相差半个周期。走路版在着地时微调时钟。跑步版根据脚掌高度调整髋部目标角，根据速度调整步频。"
     ],
     "detail": [
       "On 50 held-out starts in Gymnasium Walker2d-v5, the logged mean return rises from 1,955.12 for the basic oscillator to 5,908.58 with feedback. Testing candidate actions online brings it to 6,125.40.",
       "在 Gymnasium Walker2d-v5 的 50 个留出开局中，作者日志里的平均回报从基础振荡器的 1,955.12 提高到带反馈的 5,908.58。加入在线候选动作试算后达到 6,125.40。"
     ],
     "note": [
-      "Each episode lasts at most 1,000 steps. All three variants stayed upright in those runs. This benchmark uses a fixed body mass.",
-      "每次最长运行 1,000 步。上述三个版本在这些开局中均未摔倒，实验中的躯干质量固定。"
+      "All three reached 1,000 steps in the published trials. The browser also runs a slower walking gait, a touchdown controller and a discarded state machine that fell on 28 of 50 starts.",
+      "作者试验中上述三组均走满 1,000 步。浏览器还可运行较慢的走路版、触地修正版和作者放弃的状态机对照。状态机在原试验 50 局中有 28 局跌倒。"
     ],
     "links": {
       "Project": "https://github.com/travisergodic/mojoco-heuristic-learning/tree/adcd17a3662230efa7108d950cb9a1beccc01262",
@@ -13096,7 +13098,8 @@
       "Oscillator": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/hl_walker/policies/cpg.py",
       "Planner": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/hl_walker/policies/mpc.py",
       "Results": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/results/summary.csv",
-      "Trials": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/results/trials.jsonl"
+      "Trials": "https://github.com/travisergodic/mojoco-heuristic-learning/blob/adcd17a3662230efa7108d950cb9a1beccc01262/results/trials.jsonl",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/walker2d-cpg"
     },
     "scope": {
       "kind": "named",
@@ -13431,7 +13434,8 @@
       "X": "https://x.com/Itay_Kadosh/status/2139099251330138126",
       "Author notes": "https://x.com/Itay_Kadosh/status/2139099283286524369",
       "Author results": "https://x.com/Itay_Kadosh/status/2139099289343099168",
-      "Prior work": "https://x.com/Itay_Kadosh/status/2139099294015594524"
+      "Prior work": "https://x.com/Itay_Kadosh/status/2139099294015594524",
+      "Challenge reply": "https://x.com/Itay_Kadosh/status/2139109670329704660"
     },
     "scope": {
       "kind": "named",
@@ -13477,6 +13481,46 @@
       "why": [
         "The author calls this heuristic learning and records how agents changed the evaluation code after measuring errors.",
         "作者将方法称为启发式学习，并记录了智能体如何根据评估误差修改函数。"
+      ]
+    }
+  },
+  {
+    "id": "reflex-forge",
+    "category": "control",
+    "year": 2027,
+    "author": "zxem",
+    "name": [
+      "ReflexForge · Tethered cargo drone",
+      "ReflexForge · 无人机吊运货物"
+    ],
+    "summary": [
+      "Braking the drone swings the crate forward. A JavaScript controller has to steer both through moving gates, then settle the load inside the landing zone. The author reports four successful deliveries in eight simulations after four generations.",
+      "无人机制动时，吊在绳下的货箱会向前荡。JavaScript 控制器要让两者都穿过移动闸门，再让货箱平稳落入目标区。作者报告，经过四代搜索，八次仿真中有四次送达。"
+    ],
+    "detail": [
+      "The simulator measures the cargo’s speed, the rope angle and how fast it swings. Failed flights supply collision and trajectory information to the coding agent. The agent proposes revised programs and a local search adjusts their numerical gains across eight seeds.",
+      "仿真器检查货箱的速度、吊绳角度和摆动角速度。智能体读取失败飞行的碰撞信息与轨迹，改写候选程序。随后本地搜索在八个种子上调整控制参数。"
+    ],
+    "note": [
+      "Both the initial script and a single model response scored zero deliveries. The same eight seeds guide tuning and supply the reported score. The release contains the simulator, the search procedure and the initial script. It omits the fourth-generation controller.",
+      "初始脚本和一次生成的程序都未能送达。调参与报告结果使用相同的八个种子。仓库公开了仿真器、搜索流程和初始脚本，尚缺第四代控制器。"
+    ],
+    "links": {
+      "Project": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/README.md#L1-L19",
+      "Code": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/src/sim/environments.ts#L180-L193",
+      "Method": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/server.js#L508-L610",
+      "Search": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/src/sim/sandboxWorker.ts#L175-L246",
+      "Scoring": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/src/sim/environments.ts#L400-L430",
+      "Results": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/PROJECT.md#L131-L138",
+      "License": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/LICENSE",
+      "Demo": "https://reflexforge.cloud.run/"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/README.md#L1-L7",
+      "why": [
+        "The author cites Weng and calls this heuristic learning. The workflow feeds observations from failed deliveries back into code generation.",
+        "作者引用翁家翌的工作，明确称其为启发式学习。失败送货时的观测会反馈给程序生成环节。"
       ]
     }
   }

@@ -215,6 +215,7 @@ VARIANTS = {
     'card-rocket-chairs': {'demo': 'envpool', 'query': 'control=chairs&seed=74'},
     'card-humanoid': {'demo': 'envpool', 'query': 'control=humanoid&policy=card-balance&condition=side&seed=74'},
     'novak-pa': {'demo': 'novak-jepa', 'query': 'foam=pa&seed=100'},
+    'walker2d-cpg': {'demo': 'envpool', 'query': 'control=walker&policy=cpg-run&seed=1000'},
     'walker2d-mass': {'demo': 'envpool', 'query': 'control=walker&policy=mass&seed=6136582372'},
     'hl-playground': {'demo': 'drive', 'query': 'traffic=line'},
     'luoject-lander': {'demo': 'classic', 'query': 'env=lunar&policy=luoject&start=10999'},

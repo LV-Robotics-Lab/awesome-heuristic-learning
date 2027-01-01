@@ -1,0 +1,185 @@
+.stage-head:has(.cpg-start) .pool-scene select {width:110px}
+.stage-head:has(.cpg-start) .walker-method select {width:109px}
+.stage-head:has(.cpg-start) .walker-method optgroup {color:#171917;background:#fff}
+.stage .stage-head .cpg-start {position:static;min-width:0;flex:none}
+.stage-head .cpg-start select {font-size:12px;padding-right:21px}
+.cpg-gauges,.cpg-motors,.cpg-actions,:is(.cpg-report,.cpg-study) {position:absolute;color:#e1e9e7;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
+.cpg-gauges,.cpg-motors {top:63px;pointer-events:none;border-radius:8px;padding:7px 11px;background:#101b1de0}
+.cpg-gauges {left:16px;line-height:1.55}
+.cpg-gauges>div:first-child {font:13px/1.5 var(--mono)}
+.cpg-gauges>div:first-child output {font-size:17px;color:#effdfb}
+.cpg-gauges>div+div {display:flex;gap:8px;justify-content:space-between}
+.cpg-gauges>div+div output {color:#a7e3d6;font-family:var(--mono)}
+.cpg-motors {right:16px;font-size:11px}
+.cpg-motors>div {display:grid;grid-template-columns:auto 37px 37px;gap:8px;align-items:center;line-height:1.55}
+.cpg-motors>div>*:first-child {color:#c8d7d3}
+.cpg-motors :is(b,output) {text-align:center}
+.cpg-motors b+b {color:#ff9965}
+.cpg-motors output {color:#b0c7c5}
+.cpg-motors .cpg-down {color:#aeffcf}
+.cpg-motors i {height:6px;border-radius:3px;background:linear-gradient(to right,#4d5858 48%,#acbfbc 48% 52%,#4d5858 52%);display:block;position:relative}
+.cpg-motors i::after {content:"";position:absolute;top:0;left:50%;width:var(--strength,0%);height:100%;border-radius:2px;background:#ebf5f4}
+.cpg-motors i+i::after {background:#ff864f}
+.cpg-motors i.cpg-neg::after {left:auto;right:50%}
+.cpg-actions {display:flex;gap:6px;bottom:65px;right:64px}
+.cpg-plan,.cpg-actions button,:is(.cpg-report,.cpg-study) header button {font-size:12px;background:#242927ed;color:#e9ede9;border:1px solid #52625c;border-radius:7px;padding:7px 11px}
+.stage .cpg-plan {position:absolute;left:16px;bottom:65px;color:#cdf8ee}
+.cpg-plan:hover,.cpg-actions button:hover,:is(.cpg-report,.cpg-study) header button:hover {background:#46504c}
+:is(.cpg-report,.cpg-study) {background:#151d1bf7;border:1px solid #51615c;box-shadow:0 4px 16px #0003;z-index:3;inset:58px 12px 57px;border-radius:10px;overflow:auto;padding:12px 16px;overscroll-behavior:contain}
+:is(.cpg-report,.cpg-study)[hidden] {display:none}
+:is(.cpg-report,.cpg-study) header {display:flex;justify-content:space-between;align-items:center;gap:8px}
+:is(.cpg-report,.cpg-study) header strong {font-size:14px;font-weight:550}
+:is(.cpg-report,.cpg-study) header button {font-size:19px;line-height:1;width:28px;height:28px;padding:0}
+:is(.cpg-report,.cpg-study) p {font-size:12px;line-height:1.5;margin:6px 0;color:#c6d4cf}
+:is(.cpg-report,.cpg-study) [data-status] {color:#ade9d9}
+:is(.cpg-report,.cpg-study) table {width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;text-align:right;margin:6px 0}
+:is(.cpg-report,.cpg-study) :is(th,td) {padding:4px 5px;border-bottom:1px solid #3b4945;font-weight:400;white-space:nowrap}
+:is(.cpg-report,.cpg-study) th {font-family:var(--sans,system-ui);color:#c4d0ca}
+:is(.cpg-report,.cpg-study) th:first-child {text-align:left}
+:is(.cpg-report,.cpg-study) td span,:is(.cpg-report,.cpg-study) small {color:#fbc79e}
+:is(.cpg-report,.cpg-study) [aria-current="true"] {background:#2b413a}
+:is(.cpg-report,.cpg-study) button[data-run] {color:#eff6f3;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#849a92}
+.cpg-source {display:block;position:sticky;top:0;background:#1c1f1df9;padding:6px 0;margin-bottom:5px;z-index:1}
+.cpg-source select {font:12px var(--mono);color:#edf5f1;background:#29332f;max-width:100%;padding:6px;border:1px solid #55635d;border-radius:5px}
+@container stage (max-width:545px) {
+  .stage:has(.cpg-start) .home {right:9px;bottom:61px}
+  .stage-head:has(.cpg-start) .elapsed {display:none}
+  .stage-head:has(.cpg-start) .walker-method {margin-left:auto}
+  .stage-head:has(.cpg-start) .pool-scene select {width:96px}
+  .stage .cpg-plan {left:10px;bottom:61px}
+  .cpg-actions {bottom:61px;right:54px}
+  .cpg-motors {right:9px}
+  .cpg-gauges {left:9px}
+}
+@container stage (max-width:400px) {
+  .stage .stage-head:has(.cpg-start) {gap:4px;padding-inline:7px}
+  .stage-head:has(.cpg-start) .pool-scene select {width:86px;padding-right:15px}
+  .stage-head:has(.cpg-start) .walker-method select {width:98px}
+  .stage-head:has(.cpg-start) .walker-method,.stage .stage-head .cpg-start {padding-inline:5px;font-size:11.5px}
+  .stage-head .cpg-start select {font-size:11.5px}
+  .cpg-gauges,.cpg-motors {font-size:10px;padding:5px 7px;top:58px}
+  .cpg-motors>div {grid-template-columns:auto 29px 29px;gap:6px}
+  .cpg-gauges>div:first-child output {font-size:14px}
+  .cpg-actions {gap:4px;right:49px}
+  .stage:has(.cpg-start) .home {bottom:61px;width:28px;height:28px}
+  .cpg-plan,.cpg-actions button {font-size:11px;padding:6px}
+  :is(.cpg-report,.cpg-study) {inset:53px 4px;padding:7px}
+  :is(.cpg-report,.cpg-study) :is(th,td) {padding:4px 2px}
+  :is(.cpg-report,.cpg-study) table,:is(.cpg-report,.cpg-study) p,:is(.cpg-report,.cpg-study) button[data-run] {font-size:11px}
+}
+@container stage (max-width:322px) {
+  .stage-head:has(.cpg-start) .walker-method select {width:94px}
+  .stage:has(.cpg-start) :is(.pool-finish,.cpg-plan) {font-size:10px;padding:6px 5px;left:6px}
+  .cpg-actions button {font-size:10px;padding:6px 5px}
+  :is(.cpg-report,.cpg-study) table,:is(.cpg-report,.cpg-study) button[data-run] {font-size:10px}
+}
+.cpg-futures {position:absolute;top:161px;left:16px;padding:5px 7px 7px;color:#e6efec;background:#101b1de0;border-radius:8px;width:151px;cursor:default;line-height:1.1}
+.cpg-futures strong {font-size:11px;font-weight:500}
+.cpg-futures>div {display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:4px}
+.cpg-futures [data-forecast] {color:#edf6f2;padding:0;border-radius:4px;border:1px solid transparent;background:#292f30;display:grid;justify-items:center;min-width:0;padding-bottom:2px}
+.cpg-futures [data-forecast] span {font:10px/1.15 var(--mono);font-variant-numeric:tabular-nums}
+.cpg-futures [data-forecast].cpg-fell {color:#ff9b84}
+.cpg-futures [data-forecast].cpg-selected {border-color:#91e4ca;background:#184b3c;color:#c0ffe3}
+.cpg-futures [data-forecast].cpg-current {border-color:#ff8b59}
+.stage .cpg-futures svg {height:22px !important;width:100% !important;stroke-width:2.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+@container stage (max-width:545px) {
+  .cpg-futures {left:9px;top:158px;width:120px}
+  .stage .cpg-futures svg {height:21px !important}
+}
+@container stage (max-width:400px) {
+  .cpg-futures {top:134px;width:100px;padding:3px 4px 4px}
+  .cpg-futures strong {font-size:10px}
+  .cpg-futures>div {gap:2px;margin-top:2px}
+  .stage .cpg-futures svg {height:20px !important}
+  .cpg-futures [data-forecast] span {font-size:9px}
+}
+@container stage (max-width:322px) {
+  .cpg-futures {top:130px;width:89px}
+  .stage .cpg-futures svg {height:19px !important}
+}
+.cpg-futures [data-forecast]:enabled:hover,.cpg-futures [data-forecast]:focus-visible {border-color:#f4eee2;background:#45554d}
+.cpg-study {display:grid;grid-template-rows:auto minmax(132px,1fr) auto auto;gap:10px}
+.cpg-study [data-choice] {font-size:14px;color:#d9fff0;background:#294239;padding:5px 8px;border-radius:5px;max-width:55%}
+.cpg-study [data-score] {margin-left:auto;color:#aeebd8;font:14px var(--mono)}
+.cpg-columns {display:grid;grid-template-columns:minmax(100px,1fr) auto;gap:14px;align-items:center}
+.cpg-columns>div {text-align:center;min-height:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.stage .cpg-columns svg {display:block;width:100% !important;height:calc(100% - 24px) !important;max-width:none;max-height:none}
+.cpg-columns output {display:flex;flex-wrap:wrap;justify-content:center;column-gap:1em;color:#afc6bf;font:11px/1.3 var(--mono)}
+.cpg-columns [data-travel] span {white-space:nowrap}
+.cpg-study .cpg-columns table {width:auto;margin:0}
+.cpg-study header {border:0}
+.cpg-study .cpg-columns td:nth-child(3) {color:#9cd6c8}
+.cpg-study .cpg-columns td.cpg-limited {color:#ffb981}
+.cpg-study .cpg-columns tr:nth-child(n+4) th {color:#ff9c71}
+.cpg-scrub {display:flex;align-items:center;gap:7px}
+.cpg-scrub input {flex:1;min-width:0;accent-color:#f86437}
+.cpg-scrub output {font:12px var(--mono)}
+.cpg-scrub button {background:#303b37;border:1px solid #51615a;border-radius:4px;font:20px/1.1 var(--mono);color:#e7fffa;padding:2px 7px}
+.cpg-scrub button:disabled {opacity:.45}
+.cpg-study .cpg-source-note {font-size:12px;color:#d2dedb;border-top:1px solid #414d48;padding-top:8px}
+.cpg-study .cpg-source-note code {display:block;font:12px/1.4 var(--mono);color:#ffba93;overflow-wrap:anywhere;padding-top:2px}
+@container stage (max-width:545px) {
+  .cpg-study {padding:8px;gap:6px;inset:53px 5px}
+  .cpg-columns {gap:7px}
+  .cpg-columns output {font-size:10px}
+  .cpg-study .cpg-columns :is(th,td) {font-size:11px;padding:3px}
+  .cpg-study .cpg-source-note,.cpg-study .cpg-source-note code,.cpg-scrub output {font-size:11px}
+}
+@container stage (max-width:400px) {
+  .cpg-study {gap:4px;grid-template-rows:auto minmax(114px,1fr) auto auto}
+  .cpg-study [data-choice],.cpg-study [data-score] {font-size:12px}
+  .cpg-study .cpg-source-note {font-size:10px;padding-top:4px}
+  .cpg-study .cpg-source-note code {font-size:10px}
+  .cpg-study .cpg-columns :is(th,td) {font-size:10px;padding:2px}
+  .cpg-columns {gap:3px;grid-template-columns:minmax(76px,1fr) auto}
+}
+@container stage (max-width:322px) {
+  .cpg-study .cpg-columns :is(th,td) {font-size:9px;padding:2px 1px}
+  .cpg-study {padding-inline:4px}
+}
+@media (min-width:821px) and (max-height:850px) {
+  .stage .cpg-futures {top:147px;width:171px;padding:4px 6px}
+  .stage .cpg-futures>div {grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px}
+  .stage .cpg-futures svg {height:19px !important}
+  .stage .cpg-futures [data-forecast] {padding-bottom:1px}
+  .stage .cpg-study {inset:54px 8px 55px;padding:7px 10px;gap:6px;grid-template-rows:auto minmax(114px,1fr) auto auto}
+  .stage .cpg-study .cpg-columns :is(th,td) {font-size:11px;padding:2px 3px}
+  .stage .cpg-study .cpg-source-note {font-size:11px;padding-top:4px}
+  .stage .cpg-study .cpg-source-note code {font-size:11px}
+  @container stage (max-width:430px) {
+    .stage .cpg-futures {width:139px;left:7px}
+    .stage .cpg-study .cpg-columns :is(th,td) {font-size:10px;padding:2px}
+  }
+}
+.cpg-report a[data-drift] {color:#aff0d8;text-decoration:underline;text-underline-offset:3px}
+.stage .cpg-drift {grid-template-rows:auto minmax(75px,1fr) auto auto;gap:7px}
+.cpg-drift select {background:#253934;color:#d9fff0;padding:4px 6px;border-radius:5px;font-size:13px;min-width:0}
+.cpg-drift header [data-close] {margin-left:auto}
+.cpg-drift header button:disabled {opacity:.4}
+.cpg-drift .cpg-pair {display:flex;align-items:stretch;gap:8px;min-height:0}
+.cpg-pair>div {display:grid;grid-template-rows:auto minmax(36px,1fr) auto;justify-items:center;width:50%;background:#24312e;border-radius:6px;padding:4px}
+.cpg-pair>div+div {background:#26383a}
+.cpg-pair b {font-weight:500}
+.cpg-pair output {font:11px/1.3 var(--mono);color:#b9d7cd}
+.stage .cpg-pair svg {height:100% !important;width:100% !important;max-width:none;max-height:none;display:block}
+.stage .cpg-drift table,.stage .cpg-drift p {margin:0}
+.cpg-drift td:last-child {color:#ffb991}
+@container stage (max-width:440px) {
+  .stage .cpg-drift {gap:5px}
+  .stage .cpg-drift :is(th,td) {font-size:10px;padding:3px 1px}
+  .cpg-drift select {font-size:11.5px}
+  .cpg-pair b,.cpg-pair output {font-size:10px}
+}
+@media (min-width:821px) and (max-height:850px) {
+  .stage .cpg-drift {gap:4px}
+  .stage .cpg-drift :is(th,td) {font-size:11px;padding:3px 2px}
+  .stage .cpg-drift p {font-size:11px}
+}
+
+.cpg-drift .cpg-precise {display:none;color:inherit}
+.cpg-drift .cpg-compact {color:inherit}
+@container stage (min-width:590px) {
+  .cpg-drift .cpg-compact {display:none}
+  .cpg-drift .cpg-precise {display:inline}
+}
+.stage .cpg-pair svg,.stage .cpg-columns svg {overflow:hidden}

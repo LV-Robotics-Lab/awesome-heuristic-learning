@@ -257,9 +257,10 @@ A curated list of experiments in replacing neural networks with code.
 - **[Panda + Allegro · Handwriting](https://github.com/zysilm/heuristic-learning-lab/tree/5933bddd1261942bdd7af36b4813228f6747e1be/projects/panda_allegro_handwriting)** – The robot picks a pen up from a desk and copies a line of text from a grayscale image. It has to leave a legible mark and lift the pen at the end. <sub>Ziyang Song · 2027</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hl-lab-handwriting) · [Media & sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-hl-lab-handwriting)
 - **[SAGE-PhyRUA](https://arxiv.org/abs/2612.43622)** – A robot turning an optical mount can improve the power reading simply by leaning on the knob. The agent changed its code to check the reading again after the gripper let go. <sub>Wei Xiao et al. · 2026</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-sage-phyrua)
 - **[Repairing Microduck after a sensor shift](https://github.com/joeldushouyu/microduck-heuristic-repair-test/tree/ad958ba62356bf3d98886f8129f7e361fb1317e3)** – An IMU reports a forward lean of 4° and a sideways tilt of 3° while the simulated duck stands level. The walking program tries to correct the tilt and falls backward. <sub>joeldushouyu · 2027</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#microduck-repair) · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-microduck-repair)
-- **[Using foot contact to time Walker2d’s stride](https://github.com/travisergodic/mojoco-heuristic-learning/tree/adcd17a3662230efa7108d950cb9a1beccc01262)** – A pair of alternating oscillators moves the legs. The controller estimates when a foot touches down, resets the clock and adjusts the next stride to the walker’s speed. <sub>travisergodic · 2027</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-walker2d-cpg)
+- **[Walking and running in Walker2d with a single gait clock](https://github.com/travisergodic/mojoco-heuristic-learning/tree/adcd17a3662230efa7108d950cb9a1beccc01262)** – One clock keeps the legs half a cycle apart. In the walking gait, touchdown nudges the clock. The running gait uses foot height to adjust the hip and speed to adjust the rhythm. <sub>travisergodic · 2027</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=walker&policy=cpg-run&seed=1000#envpool) · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-walker2d-cpg)
 - **[A robot arm in three views](https://x.com/jollymoo/status/2139080224310788279)** – Ye Fan places a physical arm, a simulated reconstruction and a heuristic learning experiment side by side. The agent also models motor commands. <sub>Ye Fan · 2027</sub>
 - **[A 244-byte dance for Microduck](https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/boogie.py)** – Can a robot keep dancing if it loses its sense of balance? On 400 simulated Microducks, the author reports 369 full dances with feedback. None finished with the gyro and gravity signals muted. <sub>Itay Kadosh · 2027</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-microduck-boogie)
+- **[ReflexForge · Tethered cargo drone](https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/src/sim/environments.ts#L180-L193)** – Braking the drone swings the crate forward. A JavaScript controller has to steer both through moving gates, then settle the load inside the landing zone. The author reports four successful deliveries in eight simulations after four generations. <sub>zxem · 2027</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-reflex-forge)
 
 The pen, Revo3 and Wuji controllers run in MuJoCo. Byte counts include controller code and encoded weights. In the [interactive demos](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?view=guide#pen), choose **Explain** to inspect inputs and variables or select a single line to see its value.
 
@@ -444,7 +445,7 @@ The [weight-space index](https://lv-robotics-lab.github.io/awesome-heuristic-lea
 These examples cover compressed networks, alternative scoring rules and other approaches. Each entry links to its sources and any available original media.
 
 <details>
-<summary><b>Browse 78 related sources</b></summary>
+<summary><b>Browse 79 related sources</b></summary>
 
 **Robot control**
 
@@ -475,6 +476,7 @@ These examples cover compressed networks, alternative scoring rules and other ap
 - [Robot code · Policies, maps and constraints](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#huang-control-code) <sub>Wenlong Huang</sub>
 - [CARD Rocket Chairs](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#card-rocket-chairs) <sub>oceans</sub> · [Run](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?control=chairs&seed=74#envpool)
 - [CARD Parking](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#card-parking) <sub>oceans</sub>
+- [Dexterous manipulation across eleven tasks](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#dex11) <sub>hsz0403</sub>
 
 **Recognition**
 
@@ -503,7 +505,7 @@ These examples cover compressed networks, alternative scoring rules and other ap
 - [Durn · Bilingual input method](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#durn) <sub>haxitag</sub>
 - [Code Vision Bench](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#code-vision) <sub>Hokin Deng</sub>
 - [CARD Animated Drawings](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#card-animated-drawings) <sub>oceans</sub>
-- [HL_ECG · PTB-XL development results](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hl-ecg) <sub>ryanguo13</sub>
+- [HL_ECG · PTB-XL test results](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hl-ecg) <sub>ryanguo13</sub>
 - [ClimateX · Predicting expert confidence](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#climate-o3) <sub>Romain Lacombe, Kerrie Wu and Eddie Dilworth</sub>
 - [CARD XYZoo](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#card-xyzoo) <sub>oceans</sub>
 

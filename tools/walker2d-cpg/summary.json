@@ -1,0 +1,370 @@
+{
+  "commit": "adcd17a3662230efa7108d950cb9a1beccc01262",
+  "seeds": [
+    1000,
+    1049
+  ],
+  "native": {
+    "python": "3.13.18",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "web": {
+    "chrome": "159.0.8154.113",
+    "python": "3.14.2",
+    "numpy": "2.4.6"
+  },
+  "controllers": {
+    "cpg_warpfb": {
+      "trial": 53,
+      "published": {
+        "meanReturn": 5908.58,
+        "falls": 0,
+        "meanSpeed": 4.912
+      },
+      "native": {
+        "meanReturn": 5908.584360695379,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 4.912380027147489
+      },
+      "chrome": {
+        "meanReturn": 5908.584349462817,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 4.912380015919577
+      },
+      "traceStops": 1282374,
+      "linesVisited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "linesAvailable": 19,
+      "maxResetError": 8.673617379884035e-19,
+      "sameFallFlag": 50,
+      "sameSteps": 50,
+      "publishedRoundedNative": 49,
+      "publishedRoundedChrome": 48,
+      "maxReturnGap": 0.00039158765230240533,
+      "sameCommandStreams": 0,
+      "sameStateStreams": 0,
+      "sameActionStateStreams": 0,
+      "probesOnOffMatched": 50,
+      "sameInputComponents": 300000,
+      "sameInputDifferences": 0,
+      "sameInputMaxError": 0
+    },
+    "cpg_warpfb@walk": {
+      "trial": 54,
+      "published": {
+        "meanReturn": 2375.53,
+        "falls": 0,
+        "meanSpeed": 1.378
+      },
+      "native": {
+        "meanReturn": 2375.531680929016,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 1.3783780435204347
+      },
+      "chrome": {
+        "meanReturn": 2375.531680603441,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 1.3783780431948434
+      },
+      "traceStops": 1313235,
+      "linesVisited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "linesAvailable": 19,
+      "maxResetError": 8.673617379884035e-19,
+      "sameFallFlag": 50,
+      "sameSteps": 50,
+      "publishedRoundedNative": 50,
+      "publishedRoundedChrome": 50,
+      "maxReturnGap": 3.4891959330707323e-06,
+      "sameCommandStreams": 0,
+      "sameStateStreams": 0,
+      "sameActionStateStreams": 0,
+      "probesOnOffMatched": 50,
+      "sameInputComponents": 300000,
+      "sameInputDifferences": 0,
+      "sameInputMaxError": 0
+    },
+    "cpg_reset": {
+      "trial": 55,
+      "published": {
+        "meanReturn": 5470.62,
+        "falls": 0,
+        "meanSpeed": 4.475
+      },
+      "native": {
+        "meanReturn": 5470.6189842670265,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 4.4745304122353655
+      },
+      "chrome": {
+        "meanReturn": 5470.619051241301,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 4.474530479272166
+      },
+      "traceStops": 1102100,
+      "linesVisited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "linesAvailable": 16,
+      "maxResetError": 8.673617379884035e-19,
+      "sameFallFlag": 50,
+      "sameSteps": 50,
+      "publishedRoundedNative": 49,
+      "publishedRoundedChrome": 50,
+      "maxReturnGap": 0.0009286662534577772,
+      "sameCommandStreams": 0,
+      "sameStateStreams": 0,
+      "sameActionStateStreams": 0,
+      "probesOnOffMatched": 50,
+      "sameInputComponents": 300000,
+      "sameInputDifferences": 0,
+      "sameInputMaxError": 0
+    },
+    "cpg": {
+      "trial": 56,
+      "published": {
+        "meanReturn": 1955.12,
+        "falls": 0,
+        "meanSpeed": 0.959
+      },
+      "native": {
+        "meanReturn": 1962.645583471359,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 0.9666710681343438
+      },
+      "chrome": {
+        "meanReturn": 1986.7522489596122,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 0.9908076403475237
+      },
+      "traceStops": 1000050,
+      "linesVisited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "linesAvailable": 14,
+      "maxResetError": 8.673617379884035e-19,
+      "sameFallFlag": 50,
+      "sameSteps": 50,
+      "publishedRoundedNative": 0,
+      "publishedRoundedChrome": 0,
+      "maxReturnGap": 219.35744778107937,
+      "sameCommandStreams": 0,
+      "sameStateStreams": 0,
+      "sameActionStateStreams": 0,
+      "probesOnOffMatched": 50,
+      "sameInputComponents": 300000,
+      "sameInputDifferences": 0,
+      "sameInputMaxError": 0
+    },
+    "fsm": {
+      "trial": 57,
+      "published": {
+        "meanReturn": 3220.82,
+        "falls": 28,
+        "meanSpeed": 2.496
+      },
+      "native": {
+        "meanReturn": 3220.819782259627,
+        "falls": 28,
+        "steps": 45974,
+        "meanSpeed": 2.4961602725933894
+      },
+      "chrome": {
+        "meanReturn": 3221.04047231754,
+        "falls": 28,
+        "steps": 45974,
+        "meanSpeed": 2.4963806590353523
+      },
+      "traceStops": 737057,
+      "linesVisited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "linesAvailable": 16,
+      "maxResetError": 8.673617379884035e-19,
+      "sameFallFlag": 50,
+      "sameSteps": 50,
+      "publishedRoundedNative": 45,
+      "publishedRoundedChrome": 47,
+      "maxReturnGap": 11.12535365127951,
+      "sameCommandStreams": 0,
+      "sameStateStreams": 0,
+      "sameActionStateStreams": 0,
+      "probesOnOffMatched": 50,
+      "sameInputComponents": 275844,
+      "sameInputDifferences": 0,
+      "sameInputMaxError": 0
+    },
+    "mpc": {
+      "trial": 65,
+      "published": {
+        "meanReturn": 6125.4,
+        "falls": 0,
+        "meanSpeed": 5.129
+      },
+      "native": {
+        "meanReturn": 6123.878428410831,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 5.127600380572295
+      },
+      "chrome": {
+        "meanReturn": 6123.16494064573,
+        "falls": 0,
+        "steps": 50000,
+        "meanSpeed": 5.126889472453429
+      },
+      "traceStops": 2783813,
+      "linesVisited": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "linesAvailable": 30,
+      "maxResetError": 8.673617379884035e-19,
+      "sameFallFlag": 50,
+      "sameSteps": 50,
+      "publishedRoundedNative": 3,
+      "publishedRoundedChrome": 2,
+      "maxReturnGap": 42.74059670605402,
+      "sameCommandStreams": 0,
+      "sameStateStreams": 0,
+      "sameActionStateStreams": 0,
+      "probesOnOffMatched": 2,
+      "sameInputComponents": 12000,
+      "sameInputDifferences": 0,
+      "sameInputMaxError": 0,
+      "probedSeeds": [
+        1000,
+        1008
+      ],
+      "inspection": {
+        "trials": 600000,
+        "fallen": 9224,
+        "adjustments": 25410918,
+        "previewSteps": 64154913,
+        "maxScoreError": 0,
+        "forcedSteps": 2516,
+        "poseError": 4.440892098500626e-16
+      }
+    }
+  },
+  "csvSHA256": "d532012f6bd04146a8b453603ca750e7d56d1a4df5c0cb08d2a0e25791e23a57"
+}

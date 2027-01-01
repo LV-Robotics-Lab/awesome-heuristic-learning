@@ -1,4 +1,5 @@
 import {cases} from './cases.js';
+import {gaitOptions,gaitMenu} from '../cpg/menu.js';
 
 const file='https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/mujoco/gym/heuristic.py#L807-L906';
 const options={mass:'adaptive','mass-raw':'raw','mass-threshold':'threshold','mass-fixed':'fixed'};
@@ -14,7 +15,9 @@ export function walkerMenu(selector,search,t,svg,base){
   const select='<label class="pool-policy walker-method"><select aria-label="'+t('Controller','控制器')+'">'+
     '<option value="base">EnvPool</option><optgroup label="'+t('Mass switch','质量突变')+'">'+
     list.map(([k,m])=>'<option value="'+k+'"'+(m===method?' selected':'')+'>'+names[m]+'</option>').join('')+
-    '</optgroup></select>'+svg('down')+'</label>';
+    '</optgroup>'+gaitOptions(policy,t)+'</select>'+svg('down')+'</label>';
+  const gait=gaitMenu(selector,select,search,t,svg);
+  if(gait)return gait;
   if(!method)return {...base,head:selector+select+base.head.slice(selector.length)};
   if(!document.querySelector('link[data-walker-mass]')){
     const css=document.createElement('link');
