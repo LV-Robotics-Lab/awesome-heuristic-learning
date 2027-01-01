@@ -70,6 +70,8 @@ def build(args):
             sp.run([os.environ.get('CXX','c++'),*([] if variant=='plain' else marked),*flags,
                     '-o',str(exe)],check=True,env=env)
             print(exe,flush=True)
+        sp.run([os.environ.get('CXX','c++'),*flags[:-1],str(HERE/'paired.cpp'),
+                '-o',str(work/'paired')],check=True,env=env)
     if args.sdk:
         sdk=args.sdk.resolve()
         assert '4.0.23' in sp.check_output([sdk/'em++','--version'],text=True,env=env)

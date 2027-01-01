@@ -34,6 +34,26 @@ In [results.csv](results.csv), outcome codes 1, 2 and 3 mean finish, crash and t
 
 We checked the first 30 state fields on every tick with and without trace hooks within each runtime. Native outputs were byte-identical and the two Chrome builds agreed exactly. Cross-runtime trajectories can diverge. The Chrome check covered 675,061 race ticks and 20,995,400 trace events. It verified motor order and magnitude, allocation sweeps, state updates, gate decisions and 15,475 forecasts covering 1,150,707 internal steps.
 
+## Why identical finish rates hid two crashes
+
+The first difference on official 43010 was microscopic. On tick 12 the two platforms calculated slightly different observations from the same state. The largest difference in any observation component over the 240 runs was below 0.000001. In separate closed-loop runs those errors accumulated. The positions on this course first differed by more than 1 mm at tick 1,088. Near the end, equal clock times could put the aircraft 4.39 m apart.
+
+We ran two controls.
+
+1. **Give each component the same inputs.** [Paired results](paired.csv) record the sensor readings computed from the same browser pose, the commands from the same observation history, and the next state from the same pose and commands. We also applied the native judge at each browser step. All 675,061 gate and collision decisions agreed under this control. Positions, attitudes, angular rates and motor speeds agreed wherever compared. The largest one-step velocity difference was 0.000003815 m/s per component. Eight ticks had a command difference above 0.01 on the −1 to 1 scale. The columns ending in `changes` count ticks with a difference, `first` is the first such tick or zero, `peak` is the largest absolute component difference and `over01` counts ticks above 0.01. A terminal rejected state only exposes the proposed position.
+2. **Let each aircraft fly independently, changing only the math functions.** We relinked the same native object file against selected single-precision functions from Emscripten's musl. The system control also reproduced the original native executable byte for byte. Each [row](trig.csv) records the first differing tick or zero when the exported states matched throughout.
+
+| Native functions replaced | Runs with all ticks identical to Chrome | Different tick counts | Different outcomes |
+|---|---:|---:|---:|
+| System default | 0/240 | 92 | 2 |
+| atan2f and atanf | 0/240 | 92 | 1 |
+| asinf | 0/240 | 94 | 1 |
+| Both inverse trigonometric groups | 51/240 | 37 | 0 |
+| sinf and cosf | 0/240 | 92 | 0 |
+| All groups | 240/240 | 0 | 0 |
+
+With all groups aligned we obtained a byte-for-byte match for **30 exported fields at every one of the 675,061 ticks**. This covers the clock, race counters, airframe state, rotor responses and course parameters on the tested builds. Other versions of the compiler or math library may behave differently. Matching the simulator does not establish flight performance on hardware.
+
 ## Rebuild and verify
 
 Use a C++17 compiler, Python 3, Emscripten 4.0.23, Node.js, Playwright and Chrome. The recorded builds used Apple clang 21 and Chrome 159.0.8154.113. The build script disables fused multiply-add contraction and Eigen vectorization and uses the upstream Eigen headers. It writes both a plain test binary and a build with probes. The original source and license texts accompany the browser module.
@@ -50,4 +70,12 @@ With the preview still running, use a second terminal in the gallery root.
 ```sh
 HP_BROWSER=chrome node tools/flight-lab/verify.mjs http://127.0.0.1:4198/ /tmp/race-build /tmp/results.csv
 HP_BROWSER=chrome node tools/flight-lab/ui.mjs http://127.0.0.1:4198/
+HP_BROWSER=chrome node tools/flight-lab/paired.mjs http://127.0.0.1:4198/ /tmp/race-build /tmp/paired.csv
+```
+
+For the additional math comparison on Apple silicon the diagnostic links the SDK's math sources locally.
+
+```sh
+python3 -B tools/flight-lab/trig.py /tmp/hl-flight /tmp/race-build --sdk /path/to/emscripten
+HP_BROWSER=chrome node tools/flight-lab/paired.mjs http://127.0.0.1:4198/ /tmp/race-build /tmp/paired.csv /tmp/trig.csv
 ```

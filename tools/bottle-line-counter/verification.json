@@ -1,0 +1,183 @@
+{
+  "commit": "4781743f2be7cd49b927f7ad9b965cf567054e7e",
+  "sha256": {
+    "bare": "a0c8a41b777647756e496054ff432e61fcc795132f5cb74d54fdf22b5e8da192",
+    "observed": "522e02ab3a6b1d268c5a933243741b63db4b95c7d2621a165f47b3ac00512a3e",
+    "rgb": "c3290d37fedcbd344d7211295deb8bf66fa6545b1e670350573144cafdc8d283",
+    "core": "cc351a7b23176f7702d2d6350278c98c034d315b590fb05cc3f986521ab2a15f",
+    "rules": "3aca264b18d6ba2131de3a7cfaf9f7858eaccce98a104e57b7830d056ef28813"
+  },
+  "browser": "159.0.8154.113",
+  "conditions": [
+    {
+      "mode": "original",
+      "frames": 104,
+      "boxes": 300,
+      "steps": 1956,
+      "total": 4,
+      "events": [
+        {
+          "id": 1,
+          "at_ms": 7893,
+          "confirmed_ms": 8000,
+          "y": 584
+        },
+        {
+          "id": 2,
+          "at_ms": 10119,
+          "confirmed_ms": 10200,
+          "y": 584
+        },
+        {
+          "id": 3,
+          "at_ms": 12340,
+          "confirmed_ms": 12400,
+          "y": 584
+        },
+        {
+          "id": 4,
+          "at_ms": 14526,
+          "confirmed_ms": 14600,
+          "y": 584
+        }
+      ],
+      "matches": 212,
+      "sha256": "cf766c93a09d3085f7b7c1ac7c01ee9ac3c433486999c05caedd0a5758cb37db"
+    },
+    {
+      "mode": "exposure_70pct",
+      "frames": 104,
+      "boxes": 262,
+      "steps": 1766,
+      "total": 4,
+      "events": [
+        {
+          "id": 1,
+          "at_ms": 7893,
+          "confirmed_ms": 8000,
+          "y": 584
+        },
+        {
+          "id": 2,
+          "at_ms": 10119,
+          "confirmed_ms": 10200,
+          "y": 584
+        },
+        {
+          "id": 3,
+          "at_ms": 12340,
+          "confirmed_ms": 12400,
+          "y": 584
+        },
+        {
+          "id": 4,
+          "at_ms": 14540,
+          "confirmed_ms": 14600,
+          "y": 584
+        }
+      ],
+      "matches": 212,
+      "sha256": "a356969bcb696b17ac34b0b7281d637a9bc72c054c31d141a2e8e5aa0e1d588e"
+    },
+    {
+      "mode": "grayscale",
+      "frames": 104,
+      "boxes": 169,
+      "steps": 1365,
+      "total": 0,
+      "events": [],
+      "matches": 208,
+      "sha256": "4ec9b8539c18d848cacf90f71219859c2c11569b7927c453453978ee3b18c5bc"
+    },
+    {
+      "mode": "red_blue_swap",
+      "frames": 104,
+      "boxes": 169,
+      "steps": 1365,
+      "total": 0,
+      "events": [],
+      "matches": 208,
+      "sha256": "d2fd813ce077a6d19c8085175978af6f71ed263b03df0a583e2914ef6c56b1f4"
+    },
+    {
+      "mode": "down_8px",
+      "frames": 104,
+      "boxes": 214,
+      "steps": 1526,
+      "total": 4,
+      "events": [
+        {
+          "id": 1,
+          "at_ms": 7893,
+          "confirmed_ms": 8000,
+          "y": 584
+        },
+        {
+          "id": 2,
+          "at_ms": 10119,
+          "confirmed_ms": 10200,
+          "y": 584
+        },
+        {
+          "id": 3,
+          "at_ms": 12340,
+          "confirmed_ms": 12400,
+          "y": 584
+        },
+        {
+          "id": 4,
+          "at_ms": 14526,
+          "confirmed_ms": 14600,
+          "y": 584
+        }
+      ],
+      "matches": 212,
+      "sha256": "e90a7fdce9dea74dedcfc8ee68a3f3d4414c14edd04bc96234b5ff216c00a4b4"
+    },
+    {
+      "mode": "down_16px",
+      "frames": 104,
+      "boxes": 20,
+      "steps": 620,
+      "total": 0,
+      "events": [],
+      "matches": 208,
+      "sha256": "19996dd8c92542dcee709373fc865b2ca9ac9fcab1fbf34a24434964fde33fc2"
+    },
+    {
+      "mode": "blur_x_11px",
+      "frames": 104,
+      "boxes": 277,
+      "steps": 1841,
+      "total": 4,
+      "events": [
+        {
+          "id": 1,
+          "at_ms": 7875,
+          "confirmed_ms": 8000,
+          "y": 584
+        },
+        {
+          "id": 2,
+          "at_ms": 10107,
+          "confirmed_ms": 10200,
+          "y": 584
+        },
+        {
+          "id": 3,
+          "at_ms": 12326,
+          "confirmed_ms": 12400,
+          "y": 584
+        },
+        {
+          "id": 4,
+          "at_ms": 14526,
+          "confirmed_ms": 14600,
+          "y": 584
+        }
+      ],
+      "matches": 212,
+      "sha256": "f4741ef22657509838bc9f817ec32b59ecf2a5872250c6191a9e4c8602aaea22"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+/* The source pixels, box centers and the sampling overlay share one canvas. */
+.bench.bottle-counter{--stage:clamp(358px,29vw,440px)}
+.bottle-counter [hidden]{display:none!important}
+.bottle-counter :is(button,a,select,input):focus-visible{outline:2px solid #ff885e;outline-offset:2px}
+.bottle-counter .stage-head{padding:0 16px;gap:10px}
+.bottle-counter .bc-camera,.bc-files{font:13px var(--sans,system-ui);background:#282e29;color:#f3f4f1;border:1px solid #4d584f;border-radius:6px;height:32px;padding:0 6px;max-width:45%;min-width:0}
+.bottle-counter .image-picker{min-width:0;max-width:45%}
+.bc-exhibit{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;row-gap:10px;padding:12px 16px;background:#161a18}
+.bc-score,.bc-score div,.bc-card,.bc-summary,.bc-source>div{display:flex;align-items:center}
+.bc-score{gap:20px;color:#bac4bc;font-size:13px}
+.bc-score div{gap:7px;white-space:nowrap}
+.bc-score b{font:600 21px var(--mono);color:#ffd793}
+.bc-score .bc-count{color:#88e9bd}
+.bc-taps,.bc-rules,.bc-jump,.bc-end{font-size:12px;white-space:nowrap}
+.bc-score .bc-taps,.bc-jump,.bc-end{color:#e3eae5;border:1px solid #46534c;border-radius:6px;background:#232a26;padding:5px 8px}
+.bc-score .bc-taps{margin-left:auto}
+.bc-score .bc-taps[aria-pressed=true]{background:#414c45;color:#fff;border-color:#94b3a2}
+.bc-shot{min-height:0;position:relative;display:grid;place-items:center}
+.bc-frame{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:contain}
+.bc-wait{position:absolute;inset:0;background:rgb(15 20 17/.86);display:flex;align-items:center;justify-content:center;font-size:14px;gap:10px}
+.bc-wait button{color:#ff956a;font-weight:600}
+.bc-summary{height:64px;justify-content:center}
+.bc-cards{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.bc-card{align-items:center;text-align:left;gap:9px;padding:6px 8px;background:#242925;color:#ffdf9f;border:1px solid #433d30;border-radius:7px;overflow:hidden;min-width:0}
+.bc-card.bc-done{color:#97eec6;background:#1b3029;border-color:#335f4b}
+.bc-card canvas{display:block;height:50px;width:auto;border-radius:3px}
+.bc-card b,.bc-card output{display:block;font:600 14px var(--mono);white-space:nowrap}
+.bc-card output{font-size:12px;font-weight:400;margin-top:3px;color:#d7ddd8}
+.bc-empty{font-size:13px;color:#c8ceca}
+.bottle-counter .measure{gap:8px;white-space:nowrap;padding-inline:14px}
+.bc-at{font:12px var(--mono);font-variant-numeric:tabular-nums}
+.bc-prev,.bc-next{font-size:21px;padding:4px}
+.bc-frame-control input{min-width:24px;flex:1;margin:0 4px;accent-color:#ff7146;cursor:pointer}
+.bottle-counter .editor-head{padding-inline:15px}
+.bc-rules{color:#c3d2ca;border-bottom:1px solid #758379}
+.bc-body,.bc-trace,.bc-source{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.bottle-counter .exec-view{min-width:0;overflow:hidden}
+.bottle-counter .bc-code{position:relative;min-height:0;flex:1;padding-block:3px}
+.bottle-counter .bc-code .listing{margin:0}
+.bench.bottle-counter .bc-code .listing .statement{padding-block:3px;line-height:1.4}
+.bottle-counter .listing b{width:39px;font-size:.92em}
+.bottle-counter .bc-code .listing>div:is(:nth-child(2),:nth-child(4),:nth-child(n+6)) code{padding-left:1.2em}
+.bottle-counter .bc-code .listing>div:nth-child(8) code{padding-left:2.4em}
+.bc-guide,.bc-source pre,.bc-detail{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.bc-guide{padding:14px 18px;font-size:14px;line-height:1.55;color:#cbd4ce}
+.bc-guide p{margin:5px 0 18px}
+.bc-guide .bc-lead{color:#edf4ed}
+.bc-guide code,.bc-source pre{font:var(--code-size)/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#f6eee1}
+.bc-source>div{justify-content:space-between;padding:10px 16px;font-size:13px;border-bottom:1px solid var(--border)}
+.bc-source a{color:#ff916c}
+.bc-source pre{margin:0;padding:13px 17px}
+.bc-detail{border-top:1px solid #435347;flex:none;padding:10px 15px;color:#dcdfdc;background:#222c27;max-height:112px;font-size:13px;line-height:1.45}
+.bottle-counter .watch{padding:0 16px;gap:11px}
+.bc-src{font:12px var(--mono);white-space:nowrap}
+.bottle-counter .watch .bc-amount{white-space:normal;overflow-wrap:anywhere}
+.bc-note small{display:block;font-size:12px;color:#606860;margin-top:3px}
+.bc-note small a{text-decoration:underline;text-underline-offset:3px}
+@container stage (max-width:589px){
+  .bc-cards{gap:5px}.bc-card{padding:4px;gap:5px}
+  .bc-card canvas{height:43px}.bc-card b{font-size:13px}.bc-card output{font-size:11px}
+  .bc-exhibit{padding-inline:10px;row-gap:6px}
+  .bc-score{gap:14px}.bc-summary{height:55px}
+  .bottle-counter .measure{padding-inline:9px;gap:5px}
+  .bc-jump,.bc-end{padding:5px;font-size:11px}
+}
+@container stage (max-width:450px){
+  .bottle-counter .stage-head{padding-inline:9px;gap:5px}
+  .bottle-counter .stage-head :is(.image-picker,.bc-camera){font-size:11px;padding:0 3px}
+  .bc-exhibit{padding:9px;row-gap:5px}
+  .bc-score{font-size:11px;gap:10px}.bc-score b{font-size:17px}.bc-score div{gap:4px}
+  .bc-score .bc-taps{font-size:11px;padding:4px}
+  .bc-card{padding:3px;gap:3px;flex-direction:column;text-align:center}
+  .bc-card canvas{width:auto;height:34px}.bc-card b,.bc-card output{font-size:10px}
+  .bc-card output{margin-top:1px}
+  .bc-summary{height:74px}
+  .bc-at{font-size:10px}.bc-frame-control input{margin-inline:0}
+  .bc-prev,.bc-next{padding:2px}
+}
+@container stage (max-width:340px){
+  .bottle-counter .stage-head .elapsed{display:none}
+  .bottle-counter .stage-head :is(.image-picker,.bc-camera){max-width:50%}
+  .bc-score{gap:7px;letter-spacing:-.025em}
+  .bc-score .bc-taps{font-size:10px}
+  .bc-frame-control .bc-jump{font-size:10px}
+}
+@container editor (max-width:446px){
+  .bottle-counter .editor-head{gap:5px;padding:0 8px}
+  .bottle-counter .editor-head :is(svg,strong){display:none}
+  .bottle-counter .version button{font-size:12px;padding:5px 7px}
+  .bottle-counter .bc-rules{font-size:11px}
+}
+@container editor (max-width:334px){
+  .bottle-counter .version button{font-size:11px;padding:4px}
+}
+@media(max-width:820px){
+  .bench.bottle-counter{--stage:clamp(258px,calc(37.5vw + 131px),399px)}
+  .bench.bottle-counter .editor{grid-template-rows:48px 365px 46px}
+  .bench.bottle-counter.expanded .stage{height:calc(var(--stage) + 100px)}
+}
+@media(min-width:821px){
+  .bench.bottle-counter.expanded{--stage:calc(100dvh - 168px)}
+}

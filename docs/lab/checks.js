@@ -37,8 +37,8 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
   if(id==='flight-lab')return row('QuadRace · Xijie Huang · C++ · 100 Hz',
     t('Across 120 paired simulations Compact finished 120/120 in both Chrome and native C++. Perf finished 118/120 on both platforms. Two outcomes changed. On dev seed 620005 only Chrome finished. On the generated slalom with seed 910008 only native C++ finished.',
       '同一批 120 个开局，Compact 在 Chrome 和原生 C++ 中均完赛 120/120。Perf 两端都是 118/120，但有两局结局相反。开发集 620005 只有 Chrome 完赛，生成的蛇形赛道 910008 只有原生版完赛。'),
-    t('Both C++ controllers receive 20 values, including two gates. We ran 72 public scenarios and 48 generated ones, separate from the author’s blind test and from Chen Feng’s drone. The browser executed 675,061 physical steps. Forecasts run inside Perf and do not advance the aircraft.',
-      '两个 C++ 飞控都能读到 20 个值，其中包含两道门的信息。复测包含 72 个公开场景和 48 个生成场景，独立于作者盲测和冯宸的另一套飞控。浏览器共推进 675,061 个物理步，Perf 的内部预演不推进飞机。'),
+    t('Both C++ controllers receive 20 values, including two gates. We ran 72 public scenarios and 48 generated ones, separate from the author’s blind test and from Chen Feng’s drone. When we linked the native build with the same single-precision trigonometry as WebAssembly, 30 fields matched byte for byte on all 675,061 steps.',
+      '两个 C++ 飞控都能读到 20 个值，其中包含两道门的信息。复测包含 72 个公开场景和 48 个生成场景，独立于作者盲测和冯宸的另一套飞控。原生版换用与 WebAssembly 相同的单精度三角函数后，675,061 步的 30 个导出字段逐字节一致。'),
     'flight-lab/README.md','flight-lab/results.csv');
   if(id==='q4flight')return row('Q4 · ZHT1235456 · MuJoCo 4.2.0',
     t('Native MuJoCo and Chrome each cleared 64/64 perturbed starts. In a separate 100-lap run each crossed 1,600 gates and completed 10,100 rolls without a contact. The smallest sampled gap was 2.929 mm in that run.',
@@ -635,6 +635,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Mug placements 20000 and 20001 in MuJoCo with the shared policy. Mug positions differed by up to 9.57 mm and 0.75 mm respectively. The paper’s ten-task Isaac Sim benchmark uses a separate protocol.',
       '仅核对共享策略下 MuJoCo 的 20000、20001 两个杯子位置。杯子位置最大偏差分别为 9.57 mm 和 0.75 mm。论文的十项 Isaac Sim 基准另有评测协议。'),
     'agendex/README.md','agendex/comparison.json');
+  if(id==='bottle-line-counter')return row(t('Bottle counting · Fixed camera','瓶子计数 · 固定机位'),
+    t('Otake counted all four crossings in one recording. It includes development frames. The last seven labeled test images contain one crossing. The detector found seven of nine bottles and added one false alarm.',
+      'Otake 在同一段实拍里数对了四次过线。整段包含开发帧，最后七张标注测试图只有一次过线。九个瓶子检测到七个，另有一次误检。'),
+    t('The browser runs the C detector on 104 RGB frames. On all seven camera settings, every box, track ID and crossing matched the released logs. Grayscale, swapped colors and a 16 px downward shift each missed all four.',
+      '浏览器用 C 程序处理 104 帧 RGB 图像。七种输入下，每个检测框、跟踪编号和过线事件均与原记录一致。灰度、红蓝互换和下移 16 像素各漏掉四次。'),
+    'bottle-line-counter/README.md','bottle-line-counter/verification.json',t('Per-condition checks','分项结果'));
   if(id==='imagenet')return row(t('ImageNet · 6.3','ImageNet · 6.3'),
     t('Author 6.3: ImageNet Top‑1 32,997/50,000 (65.99%), Top‑5 41,948/50,000 (83.90%). ImageNetV2 Top‑1 5,212/10,000 (52.12%), Top‑5 7,143/10,000 (71.43%).',
       '作者 6.3：ImageNet Top‑1 32,997/50,000（65.99%）、Top‑5 41,948/50,000（83.90%）；ImageNetV2 Top‑1 5,212/10,000（52.12%）、Top‑5 7,143/10,000（71.43%）。'),

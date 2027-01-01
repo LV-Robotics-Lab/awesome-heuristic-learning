@@ -1,0 +1,68 @@
+[
+  {
+    "start": 0,
+    "count": 4,
+    "name": "rgb-000.bin",
+    "hash": "39b8eaf6ee05e9ec918b6861bfc6f57785c024e12f153833422b5bdf0ddb4a52"
+  },
+  {
+    "start": 4,
+    "count": 10,
+    "name": "rgb-004.bin",
+    "hash": "fa93e7b8dadd207a30d399c3d195ce9495550cceaf5e9d0405f8d9679a730bea"
+  },
+  {
+    "start": 14,
+    "count": 10,
+    "name": "rgb-014.bin",
+    "hash": "f1a7c0bdcaa477e538fc81b062470801e86001cd4f3c402df45304b380669b09"
+  },
+  {
+    "start": 24,
+    "count": 10,
+    "name": "rgb-024.bin",
+    "hash": "574d1d3100bb20c4734a1fd8c89ff2e94e2bd007cc137ec0e482bdc8b61b2479"
+  },
+  {
+    "start": 34,
+    "count": 10,
+    "name": "rgb-034.bin",
+    "hash": "399ba4854fd4479cab72350fe2b4c9fba884910854359884f2321f6eed5444c1"
+  },
+  {
+    "start": 44,
+    "count": 10,
+    "name": "rgb-044.bin",
+    "hash": "8312cf14fe675f8c7fddbd5adb0abd57be86cbee9869e5484b63fd57b5c66039"
+  },
+  {
+    "start": 54,
+    "count": 10,
+    "name": "rgb-054.bin",
+    "hash": "d6f1a5254b7228835dab2fefb60e7b5160646d9fc344eb9cf3f2c03db98a3d53"
+  },
+  {
+    "start": 64,
+    "count": 10,
+    "name": "rgb-064.bin",
+    "hash": "7d54132d86c20f1f278d62c10ffc7b035c0d4d2f4124e10a5f26c90de3a2988f"
+  },
+  {
+    "start": 74,
+    "count": 10,
+    "name": "rgb-074.bin",
+    "hash": "7fa77ae97b8d5728d7489c884d262648b1ee028afab631d1fc7cbcb9c2c683e9"
+  },
+  {
+    "start": 84,
+    "count": 10,
+    "name": "rgb-084.bin",
+    "hash": "81fa8a1666ed2a83a8eaeb621c1fc9fb02c057f07000fbd44e355f8df3abb1fe"
+  },
+  {
+    "start": 94,
+    "count": 10,
+    "name": "rgb-094.bin",
+    "hash": "0c0f208f7ef6be573fcc819f1a2387d5ded33d0a8af4eb5c9917eb3354b18f9e"
+  }
+]
