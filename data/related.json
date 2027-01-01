@@ -1669,40 +1669,6 @@
     "size": "853 B"
   },
   {
-    "id": "latent-space-programming",
-    "category": "control",
-    "name": [
-      "Latent Space Programming",
-      "潜空间编程"
-    ],
-    "author": "Shantanu Jaiswal, Anurag Bagchi, Martial Hebert and Deepak Pathak",
-    "year": 2026,
-    "summary": [
-      "An LLM writes code to steer a frozen neural policy during inference. It runs the code, checks the outcome and revises the edits to the model’s internal states.",
-      "大语言模型编写程序，在神经策略推理时修改其中间状态。程序执行后，模型检查结果、调整修改方式，底层策略的权重保持冻结。"
-    ],
-    "detail": [
-      "In paired simulations, GR00T N1.6 put a cup away and closed the drawer in 22/400 trials on its own and 57/400 with the program. It chose the target plate in 32/200 and 54/200 trials respectively. On one held-out LIBERO-90 task, π0.5 opened the top drawer in 1/44 trials unaided and 32/44 with steering.",
-      "在同开局的配对仿真中，GR00T N1.6 把杯子放进抽屉并关好的次数从 22/400 增至 57/400，放到目标盘子的次数从 32/200 增至 54/200。在 LIBERO-90 的一个留出任务中，π0.5 打开上层抽屉的次数从 1/44 增至 32/44。"
-    ],
-    "links": {
-      "Project": "https://latent-space-programming.github.io/",
-      "Robot tasks": "https://latent-space-programming.github.io/#policy",
-      "Program revisions": "https://latent-space-programming.github.io/#title-summary",
-      "X": "https://x.com/deepakpathak/status/2138320054005686614",
-      "Author’s explanation": "https://x.com/deepakpathak/status/2138320055805092166",
-      "Comparison with HL": "https://x.com/yifansu312/status/2138826311749730327"
-    },
-    "scope": {
-      "kind": "reference",
-      "source": "https://latent-space-programming.github.io/#policy",
-      "why": [
-        "The program edits activations during generation. The trained neural policy still produces the robot actions and the reported trials took place in simulation.",
-        "程序在生成过程中修改激活值。机器人动作仍由训练过的神经策略产生，上述试验均在仿真中进行。"
-      ]
-    }
-  },
-  {
     "id": "physical-rsi",
     "name": [
       "PhysicalRSI",

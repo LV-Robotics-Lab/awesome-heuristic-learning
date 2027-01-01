@@ -329,6 +329,7 @@ Our [JavaScript implementations](tools/compact/README.md) reproduced all ten sco
 - **[heuristic-lm · Predicting short stories](https://github.com/BeIanChang/heuristic-lm/tree/9b8a073705b91299a6db7bd9b7dc5a75b46698bb)** – On 15,194 TinyStories validation stories, the program used 0.79906 bits per byte to predict the full text, versus 0.82171 for compressed TinyStories-1M. Excluding the first word and end marker reversed the ranking. <sub>Ian Zhang (BeIanChang) · 2027</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-heuristic-lm)
 - **[KornTTS](https://github.com/UllrAI/KornTTS/tree/6f3217368231e75e9b2296aa9af7b3b788a7da4b)** – C rules handle pronunciation, phrasing and waveform synthesis. Three voices share a small neural model for timing, pitch and spectral detail. <sub>Visoar · UllrAI · 2026</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-korntts)
 - **[Tiny Shakespeare CLM](https://github.com/levy-street/tiny-shakespeare-clm)** – A coding agent revised the rules that predict each character of a play. Across 463 versions, the author reports a drop from 4.7744 to 2.3100 bits per character on the training text. <sub>Jeremy Baron · 2026</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-tiny-shakespeare-clm)
+- **[Latent Space Programming (LSP)](https://latent-space-programming.github.io/)** – A coding agent writes programs that edit the intermediate states of frozen generative models, using feedback to improve the result. In contrast to a standalone heuristic controller, the learned model still supplies the generative prior. <sub>Shantanu Jaiswal, Anurag Bagchi, Martial Hebert and Deepak Pathak · 2026</sub> · [Sources](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#notes-latent-space-programming)
 
 ## Dynamics and control
 
@@ -413,7 +414,7 @@ The [weight-space index](https://lv-robotics-lab.github.io/awesome-heuristic-lea
 These examples cover compressed networks, alternative scoring rules and other approaches. Each entry links to its sources and any available original media.
 
 <details>
-<summary><b>Browse 76 related sources</b></summary>
+<summary><b>Browse 75 related sources</b></summary>
 
 **Robot control**
 
@@ -432,7 +433,6 @@ These examples cover compressed networks, alternative scoring rules and other ap
 - [CARD on LIBERO](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#card-libero) <sub>oceans</sub>
 - [CARD Humanoid](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#card-humanoid) <sub>oceans</sub>
 - [CARD InHand](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#card-inhand) <sub>oceans</sub>
-- [Latent Space Programming](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#latent-space-programming) <sub>Shantanu Jaiswal, Anurag Bagchi, Martial Hebert and Deepak Pathak</sub>
 - [PhysicalRSI](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#physical-rsi) <sub>MMLab & PhysicalRSI contributors</sub>
 - [HuGo · Whole-body policy code](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#hugo) <sub>Seoyeon Choi et al.</sub>
 - [Explicit Intelligence · Statecharts for robots](https://lv-robotics-lab.github.io/awesome-heuristic-learning/#explicit-intelligence) <sub>Jianfei Guo et al.</sub>

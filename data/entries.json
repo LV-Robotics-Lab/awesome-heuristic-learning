@@ -12194,5 +12194,48 @@
         "作者引用翁家翌的两篇文章，在修改软件和反复测量前先约定验证方案。"
       ]
     }
+  },
+  {
+    "id": "latent-space-programming",
+    "category": "generation",
+    "name": [
+      "Latent Space Programming (LSP)",
+      "潜空间编程（LSP）"
+    ],
+    "author": "Shantanu Jaiswal, Anurag Bagchi, Martial Hebert and Deepak Pathak",
+    "year": 2026,
+    "summary": [
+      "A coding agent writes programs that edit the intermediate states of frozen generative models, using feedback to improve the result. In contrast to a standalone heuristic controller, the learned model still supplies the generative prior.",
+      "编程智能体编写程序，干预冻结生成模型的中间状态，并根据反馈改进结果。与独立的启发式控制器不同，这里仍由学习得到的模型提供生成先验。"
+    ],
+    "detail": [
+      "In 3D virtual staining, Astra explored programs on 10 training fields and selected each program on six other training fields. Both were frozen for evaluation on 100 held-out iPSC fields: the nucleus mask mAP was 0.611 for CELL-Diff3D, 0.676 with an external program and 0.707 with the latent program at the same inference budget. The unchanged nucleus program also improved SI-SSIM on membranes, ER and mitochondria.",
+      "在三维虚拟染色任务中，Astra 在 10 个训练视野上探索程序，并用另外 6 个训练视野选择程序。两种程序冻结后在 100 个留出的 iPSC 视野上测试；相同推理预算下，CELL-Diff3D 细胞核掩膜 mAP 为 0.611，外部程序为 0.676，潜空间程序为 0.707。未经改动的细胞核程序还提高了细胞膜、内质网和线粒体的 SI-SSIM。"
+    ],
+    "note": [
+      "Robot-policy steering is reported in simulation: GR00T N1.6 cup pickup 22 to 57 successes in 400 matched trials, target plate 32 to 54 in 200 trials and π0.5 top drawer 1 to 32 in 44 trials on one held-out LIBERO-90 task. The packing-order example also changes the inspection-stop specification. Edited robot videos are not verified action-labelled trajectories. This is an author project report with prerecorded examples; no full paper or runnable implementation was verified.",
+      "机器人策略干预的结果来自仿真：GR00T N1.6 的杯子拾取任务在 400 对试验中成功数从 22 增至 57，目标盘选择任务从 32/200 增至 54/200；π0.5 在一个留出的 LIBERO-90 上层抽屉任务中从 1/44 增至 32/44。装箱顺序示例还改变了检查停止条件。编辑后的机器人视频并非经验证的动作标注轨迹。这是作者的项目报告与预录示例，尚未核实完整论文或可运行实现。"
+    ],
+    "links": {
+      "Project": "https://latent-space-programming.github.io/",
+      "Robot tasks": "https://latent-space-programming.github.io/#policy",
+      "Program revisions": "https://latent-space-programming.github.io/#title-summary",
+      "X": "https://x.com/deepakpathak/status/2138320054005686614",
+      "Author’s explanation": "https://x.com/deepakpathak/status/2138320055805092166",
+      "Comparison with HL": "https://x.com/yifansu312/status/2138826311749730327",
+      "Method": "https://latent-space-programming.github.io/#where-the-code-runs",
+      "Evaluation": "https://latent-space-programming.github.io/#microscopy",
+      "Results": "https://latent-space-programming.github.io/#fixed-staining-program",
+      "Examples": "https://latent-space-programming.github.io/#robot-data",
+      "Protocol": "https://latent-space-programming.github.io/#image-protocol"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://latent-space-programming.github.io/#microscopy",
+      "why": [
+        "Reusable code selected from development feedback and held fixed on test fields is the heuristic-learning overlap. Per-instance edits alone do not establish reusable learning, and the frozen neural backbone remains essential.",
+        "基于开发反馈选出的可复用程序在测试视野中保持不变，这才是与启发式学习的交集。仅对单个样本改写程序并不能证明学到了可复用经验，冻结神经网络仍是必要组件。"
+      ]
+    }
   }
 ]

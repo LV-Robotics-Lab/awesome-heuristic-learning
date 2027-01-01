@@ -329,6 +329,7 @@
 - **[heuristic-lm · 短篇故事预测](https://github.com/BeIanChang/heuristic-lm/tree/9b8a073705b91299a6db7bd9b7dc5a75b46698bb)** – 在 15,194 篇 TinyStories 验证故事中，预测全文时程序平均每字节使用 0.79906 比特，压缩版 TinyStories-1M 使用 0.82171 比特。去掉首词和结束标记的损失后，排名反转。 <sub>Ian Zhang (BeIanChang) · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-heuristic-lm)
 - **[KornTTS 中英混读](https://github.com/UllrAI/KornTTS/tree/6f3217368231e75e9b2296aa9af7b3b788a7da4b)** – C 规则处理发音、分句和波形合成。三种声线共用一个小型神经网络，预测时长、音高和频谱细节。 <sub>Visoar · UllrAI · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-korntts)
 - **[Tiny Shakespeare 字符语言模型](https://github.com/levy-street/tiny-shakespeare-clm)** – 编程智能体反复修改预测剧本下一字符的规则。作者在训练文本上评估了 463 版，平均每个字符从 4.7744 比特降至 2.3100 比特。 <sub>Jeremy Baron · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-tiny-shakespeare-clm)
+- **[潜空间编程（LSP）](https://latent-space-programming.github.io/)** – 编程智能体编写程序，干预冻结生成模型的中间状态，并根据反馈改进结果。与独立的启发式控制器不同，这里仍由学习得到的模型提供生成先验。 <sub>Shantanu Jaiswal, Anurag Bagchi, Martial Hebert and Deepak Pathak · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-latent-space-programming)
 
 ## 动力学与控制
 
@@ -413,7 +414,7 @@
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 76 项相关资料</b></summary>
+<summary><b>浏览 75 项相关资料</b></summary>
 
 **机器人控制**
 
@@ -432,7 +433,6 @@
 - [CARD 的 LIBERO 控制器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-libero) <sub>oceans</sub>
 - [CARD 人形行走](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-humanoid) <sub>oceans</sub>
 - [CARD 掌中操控](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-inhand) <sub>oceans</sub>
-- [潜空间编程](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#latent-space-programming) <sub>Shantanu Jaiswal, Anurag Bagchi, Martial Hebert and Deepak Pathak</sub>
 - [PhysicalRSI 具身技能迭代](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#physical-rsi) <sub>MMLab & PhysicalRSI contributors</sub>
 - [HuGo · 全身控制策略编程](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hugo) <sub>Seoyeon Choi et al.</sub>
 - [Explicit Intelligence · 机器人状态图](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#explicit-intelligence) <sub>Jianfei Guo et al.</sub>
