@@ -38,6 +38,10 @@ function value(ev,t){
 }
 
 export async function load({zh=false,signal=new AbortController().signal,seed=0,options={}}={}){
+  if(options.rule==='booster'){
+    const {booster}=await import('./booster/index.js');
+    return booster({zh,signal,seed,options});
+  }
   if(isCross(options.rule)){
     const {cross}=await import('./cross/index.js');
     return cross({zh,signal,seed,options});

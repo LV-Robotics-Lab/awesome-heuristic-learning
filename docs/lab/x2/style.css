@@ -93,3 +93,23 @@
   .stage .stage-head:has(.x2-scene) .elapsed{font-size:10.5px}
   .stage .stage-head:has(.x2-level){grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) 62px}
 }
+
+.x2-bend,.x2-reference{
+  position:absolute;top:36px;left:12px;white-space:pre;text-align:left;
+  color:#dbe0de;font:500 11px/1.45 var(--mono);text-shadow:0 1px 2px #111;
+}
+.x2-reference{left:auto;right:12px;text-align:right;color:#a0dfff}
+.x2-bend span{display:block}
+.x2-bend .lit{color:#ffbe88}
+.stage .grasp-jump.x2-jump{
+  left:50%;bottom:59px;transform:translateX(-50%);white-space:nowrap;
+  border:1px solid #77898585;border-radius:7px;padding:6px 8px;
+  color:#ffcfaa;background:#252e2de3;font:500 11px/1.15 Geist,system-ui,sans-serif;
+}
+.stage:has(.x2-jump) .x2-progress{bottom:46px}
+.stage:has(.x2-jump) .x2-impact{top:43px;bottom:auto;font-size:11px}
+@container stage (max-width:385px){
+  .x2-bend,.x2-reference{font-size:10px}
+  .stage .grasp-jump.x2-jump{bottom:57px;font-size:10px}
+  .stage:has(.x2-jump) .x2-progress{bottom:42px}
+}

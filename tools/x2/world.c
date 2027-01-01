@@ -1,10 +1,15 @@
-// Bind only the model fields and operations used by the pinned X2 package.
+// Bind only the model fields and operations used by the pinned X2 and T2 packages.
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
 #include <mujoco/mujoco.h>
 #include "engine/engine_thread.h"
 #include "trace.h"
+
+#ifndef ROBOT_BODIES
+#define ROBOT_BODIES 35
+#define ROBOT_GEOMS 34
+#endif
 
 #define SHOW(symbol) __attribute__((export_name(#symbol)))
 
@@ -27,7 +32,7 @@ void controller_clock(struct timespec *t) {
 // An ordered table of distinct (caller, callee) edges. Each parent is itself
 // a complete path, so repeated calls from two contexts remain distinguishable.
 typedef struct { int parent, func, count; } Path;
-static Path table[96];
+static Path table[192];
 static int paths, parent;
 int enter_kernel(int id) {
   int i;
@@ -59,8 +64,8 @@ SHOW(capacity) int capacity(void) { return sizeof(buffer); }
 SHOW(version) int version(void) { return mj_version(); }
 SHOW(load) mjModel *load_model(int size) {
   mjModel *m = mj_loadModelBuffer(buffer, size);
-  if (!m || m->nq != 38 || m->nv != 37 || m->nu != 31 || m->nbody != 35 ||
-      m->ngeom != 34 || m->opt.timestep != .005 || mj_isSparse(m)) __builtin_trap();
+  if (!m || m->nq != 38 || m->nv != 37 || m->nu != 31 || m->nbody != ROBOT_BODIES ||
+      m->ngeom != ROBOT_GEOMS || m->opt.timestep != .005 || mj_isSparse(m)) __builtin_trap();
   return m;
 }
 SHOW(copyModel) mjModel *clone_model(mjModel *m) { return mj_copyModel(NULL, m); }
@@ -92,6 +97,15 @@ SHOW(modelFields) int model_fields(mjModel *m, int to_c) {
   FIELD(m->actuator_gainprm, mjNGAIN*m->nu);
   FIELD(m->actuator_biasprm, mjNBIAS*m->nu);
   FIELD(m->actuator_forcerange, 2*m->nu);
+#ifdef VARIABLE_GROUND
+  FIELD(m->dof_frictionloss, m->nv);
+  FIELD(m->geom_quat, 4*m->ngeom);
+  FIELD(m->geom_pos, 3*m->ngeom);
+  for (int i=0; i<m->ngeom; ++i) {
+    if (to_c) m->geom_sameframe[i] = (mjtByte) *b++;
+    else *b++ = m->geom_sameframe[i];
+  }
+#endif
   return b-buffer;
 }
 
@@ -102,9 +116,9 @@ SHOW(dataFields) int data_fields(mjData *d, int to_c) {
   FIELD(d->ctrl, 31);
   FIELD(d->qacc_warmstart, 37);
   if (to_c) return b-buffer;
-  FIELD(d->xpos, 3*35);
-  FIELD(d->xquat, 4*35);
-  FIELD(d->geom_xpos, 3*34);
+  FIELD(d->xpos, 3*ROBOT_BODIES);
+  FIELD(d->xquat, 4*ROBOT_BODIES);
+  FIELD(d->geom_xpos, 3*ROBOT_GEOMS);
   FIELD(d->actuator_force, 31);
   for (int i = 0; i < mjNWARNING; ++i) *b++ = d->warning[i].number;
   *b++ = d->time;
@@ -113,7 +127,7 @@ SHOW(dataFields) int data_fields(mjData *d, int to_c) {
 }
 
 SHOW(bodyVelocity) void body_velocity(mjModel *m, mjData *d) {
-  for (int i = 0; i < 35; i++)
+  for (int i = 0; i < ROBOT_BODIES; i++)
     mj_objectVelocity(m, d, mjOBJ_XBODY, i, buffer + 6*i, 0);
 }
 SHOW(quatMatrix) void quat_matrix(void) { mju_quat2Mat(buffer + 4, buffer); }
@@ -125,6 +139,6 @@ SHOW(differentiate) void differentiate(mjModel *m, double dt) {
 SHOW(draw) void draw(mjModel *m, mjData *d) {
   mju_copy(d->qpos, buffer, 38);
   mj_kinematics(m, d);
-  mju_copy(buffer, d->xpos, 3*35);
-  mju_copy(buffer + 3*35, d->xmat, 9*35);
+  mju_copy(buffer, d->xpos, 3*ROBOT_BODIES);
+  mju_copy(buffer + 3*ROBOT_BODIES, d->xmat, 9*ROBOT_BODIES);
 }

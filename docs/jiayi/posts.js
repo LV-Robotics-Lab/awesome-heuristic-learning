@@ -213,7 +213,9 @@ window.postLinks = {
   },
   "jepa4993": {
     "X": "https://x.com/lysBenLiu/status/2138623051461972416",
-    "Challenge criteria": "https://x.com/Trinkle23897/status/2138333168549929306"
+    "Challenge criteria": "https://x.com/Trinkle23897/status/2138333168549929306",
+    "Code": "https://github.com/Liu123215/HL-R6-RGB/tree/d3e2489bffaf289616c29b7260aa4a4a4428a871",
+    "Author update": "https://x.com/lysBenLiu/status/2138955744355750107"
   },
   "jepa-jiufeng": {
     "Code": "https://github.com/CoreSheep/code-to-jepa-without-nn",

@@ -16,8 +16,8 @@ async function unpack(file,spec,signal){
   return exact(r.body.pipeThrough(new DecompressionStream('gzip')),spec.size,spec.sha);
 }
 
-async function program(signal){
-  const blob=await unpack('code.bin',assets.code,signal);
+async function program(signal,assets,root){
+  const blob=await unpack(root+'code.bin',assets.code,signal);
   const files={};
   let offset=0;
   for(const [name,{size,sha}] of Object.entries(assets.items)){
@@ -28,8 +28,8 @@ async function program(signal){
   return files;
 }
 
-async function visual(signal){
-  const bytes=await unpack('shell.bin',assets.shell,signal);
+async function visual(signal,assets,root){
+  const bytes=await unpack(root+'shell.bin',assets.shell,signal);
   let offset=0;
   const meshes={};
   const shapes=assets.shell.shapes.map(([i,n,m,...color],mesh)=>{
@@ -42,14 +42,16 @@ async function visual(signal){
   return {shapes,meshes};
 }
 
-export async function bundle(signal,shell=true){
+export async function bundle(signal,shell=true,modelSpec=null){
+  const {manifest=assets,mapping=kernel,root=''}=modelSpec||{};
   const [core,files,art]=await Promise.all([
-    unpack('tracker.bin',kernel,signal).then(WebAssembly.compile),program(signal),shell?visual(signal):null
+    unpack(root+'tracker.bin',mapping,signal).then(WebAssembly.compile),
+    program(signal,manifest,root),shell?visual(signal,manifest,root):null
   ]);
-  return {core,files,art};
+  return {core,files,art,bodies:manifest.bodies||35,mapping};
 }
 
-export function reactor({core,files},py){
+export function reactor({core,files,bodies=35,mapping=kernel},py){
   // Full search is clock-free. The optional live budget advances only while
   // Python is active; pausing or stepping the interface does not spend it.
   let wall=false,previous=0,begin=0;
@@ -89,12 +91,12 @@ export function reactor({core,files},py){
     if(!toC)write(start,base,n*8);
   }
   const draw=(q,pos,rot,i)=>{
-    const b=new Float64Array(e.memory.buffer,base,12*35);
+    const b=new Float64Array(e.memory.buffer,base,12*bodies);
     b.set(q.subarray(38*i,38*i+38));
     e.draw(model,view);
-    pos.set(b.subarray(0,3*35),3*35*i);rot.set(b.subarray(3*35),9*35*i);
+    pos.set(b.subarray(0,3*bodies),3*bodies*i);rot.set(b.subarray(3*bodies),9*bodies*i);
   };
-  const renderState={qpos:new Float64Array(76),xpos:new Float64Array(2*3*35),xmat:new Float64Array(2*9*35),time:NaN};
+  const renderState={qpos:new Float64Array(76),xpos:new Float64Array(2*3*bodies),xmat:new Float64Array(2*9*bodies),time:NaN};
   const mj={renderState,mj_fwdPosition(_m,d){for(let i=0;i<2;i++)draw(d.qpos,d.xpos,d.xmat,i)}};
   return {
     mj,used,begin(live){wall=live;previous=0;begin=performance.now()},
@@ -110,12 +112,25 @@ export function reactor({core,files},py){
       fields(m,a,n,push){exchange(e.modelFields,m,a,n,push)},
       state(d,a,n,push){exchange(e.dataFields,d,a,n,push)},
       op:e.execute,
-      velocities(m,d,a){e.bodyVelocity(m,d);write(a,base,35*6*8)},
+      velocities(m,d,a){e.bodyVelocity(m,d);write(a,base,bodies*6*8)},
       quatMatrix(out,q){ptr=base;read(q,32);e.quatMatrix();write(out,base+32,72)},
       mulQuat(out,q,r){ptr=base;read(q,32);read(r,32);e.mulQuat();write(out,base+64,32)},
       difference(m,dv,dt,q,r){
         ptr=base;read(q,38*8);ptr=base+38*8;read(r,38*8);
         e.differentiate(m,dt);write(dv,base+76*8,37*8);
+      },
+      matrixQuat(out,r){ptr=base;read(r,72);e.matrixQuat();write(out,base+72,32)},
+      lag(){return e.lag()},
+      planStatus(){return e.planStatus()},
+      drive(m,d,a,b,work,filter,drives,rows,sent,q,v,p,r,l,out,tick,k,n,h,deadline){
+        e.clearTrace();ptr=base;
+        const storage=read(work,700*1024),f=read(filter,8000*8),motors=read(drives,3*31*8);
+        const fixed=e.fixed(),y=read(out,31*8);
+        new Uint32Array(e.memory.buffer,fixed,7).set([m,d,a,b,storage,f,motors]);
+        const stopped=e.drive(fixed,read(rows,k*72*8),read(sent,n*31*8),read(q,h*38*8),read(v,h*37*8),
+          read(p,h*42*8),read(r,h*56*8),read(l,h*42*8),y,tick,k,n,h,deadline);
+        write(work,storage,700*1024);write(filter,f,8000*8);write(out,y,31*8);
+        return stopped;
       },
       linearize(m,d,a,b){
         ptr=base;
@@ -146,7 +161,7 @@ export function reactor({core,files},py){
       const paths=[],calls=[];
       for(let i=1;i<=count;i++){
         const parent=table[i*3];
-        const name=kernel.functions[table[i*3+1]];
+        const name=mapping.functions[table[i*3+1]];
         paths[i]=(parent?paths[parent]+' › ':'')+name;
         calls.push({path:paths[i],n:table[i*3+2]});
       }

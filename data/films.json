@@ -3318,12 +3318,13 @@
   ],
   "jepa4993": [
     {
-      "kind": "x",
+      "kind": "video",
+      "url": "https://raw.githubusercontent.com/Liu123215/HL-R6-RGB/d3e2489bffaf289616c29b7260aa4a4a4428a871/demo/Ben-HL-RGB-Replay.mp4",
+      "source": "https://github.com/Liu123215/HL-R6-RGB/blob/d3e2489bffaf289616c29b7260aa4a4a4428a871/README.md#L3-L5",
       "label": [
-        "Five manipulation tasks",
-        "五项操作演示"
-      ],
-      "source": "https://x.com/lysBenLiu/status/2138623051461972416"
+        "Ben Liu’s simulation · HL-R6-RGB",
+        "Ben Liu 原版仿真 · HL-R6-RGB"
+      ]
     }
   ],
   "skydio": [

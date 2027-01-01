@@ -37,7 +37,7 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=paired1';
+import {attachChecks} from './checks.js?v=t2ded';
 import {g1Family} from './g1flip/controls.js?v=ride1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
@@ -48,13 +48,13 @@ import {settings as railOptions,controls as railControls} from './motion/control
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {settings as greenOptions,controls as greenControls} from './green-j/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=stack1';
-import {sceneMenu} from './envpool/controls.js?v=paired1';
+import {sceneMenu} from './envpool/controls.js?v=t2ded';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
 import {annotations} from './inspect.js?v=drag1';
 import {jointDrag,dragMenu,dragNote} from './pen/drag.js';
-import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=paired1';
+import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=t2ded';
 import {reachControls} from './pen/reach/menu.js?v=reach22';
 import {stageControls} from './pen/stages/menu.js';
 import {rehearsalControls} from './pen/rehearsal/menu.js';
@@ -428,7 +428,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='q4flight')for(const k of ['q4Mode','q4Seed','q4At','q4Cam'])url.searchParams.delete(k);
     if(active==='skydio')url.searchParams.delete('height');
     if(active==='promptpo')for(const p of ['control','round','seed','trig'])url.searchParams.delete(p);
-    if(active==='cbwbt')for(const p of ['clip','condition','budget','level','seed'])url.searchParams.delete(p);
+    if(active==='cbwbt')for(const p of ['clip','condition','budget','level','seed','trackFrame'])url.searchParams.delete(p);
     if(active==='envpool'||active==='ant'||active==='backflip'||active==='kori-locomotion')for(const p of ['control','seed','episode','policy'])url.searchParams.delete(p);
     if(active==='domino')url.searchParams.delete('domino');
     if(active==='loopback')for(const k of ['bench','controller','stress','seed'])url.searchParams.delete(k);
@@ -680,6 +680,7 @@ function choose(id,scroll=false,restore=null){
     (id==='ball'?ballMenu(tr,svg):'')+
     (hand?.overlay||'')+
     (fingers||wave||id==='r1'||id==='agendex'||family?.flip||family?.recover||family?.track||family?.pulse||family?.elf&&options.number||tabletop?.finish||sensor||loadStudy||id==='pen'||hand||pool&&pool.scene!=='ant'&&!pool.staged?'<button class="pool-finish">'+tr('Run to end','运行到结束')+'</button>':'')+
+    (pool?.booster&&['hardware','push'].includes(pool.trial)?'<button class="grasp-jump x2-jump">'+tr('Jump to push','跳到推扰')+'</button>':'')+
     (pool?.scene==='drone'?'<button class="grasp-jump">'+tr('Gate 2','查看 2 号门')+'</button>':'')+
     (pool?.scene==='kori-quad'?'<button class="grasp-jump">'+tr('Go to fault','跳到干扰')+'</button>':'')+
     (fingers?'<div class="sw-sample"><button data-action="checkpoint">'+(options.gait==='F3'&&options.setting==='81'?tr('Find dip','查低支撑'):tr('To 5 s','至 5 秒'))+'</button><button class="sw-ms" data-action="sample">+10 ms</button></div>':'')+
@@ -1039,6 +1040,7 @@ function choose(id,scroll=false,restore=null){
   function loaded(){
     loading.remove();ready=true;en();listing();
     const params=new URL(location.href).searchParams;
+    if(pool?.trackFrame!=null)playing=false;
     if(id==='tanks'&&params.has('sample'))task.seek(Number(params.get('sample')));
     if(id==='cifar100'&&params.has('rule'))task.seek(Number(params.get('rule')));
     if(id==='go'&&params.has('move'))task.seek(params.get('move')==='end'?'end':Number(params.get('move')));
@@ -1072,8 +1074,8 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       if(id==='green-j'){options.input=await table.request(loading,signal);if(!alive)return}
-      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave?import('./sharpa/stage.js?v=walk011'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
-      worker=new Worker(new URL('./worker.js?v=paired1',import.meta.url),{type:'module'});
+      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave?import('./sharpa/stage.js?v=walk011'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js?v=t2ded'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=panda1');
+      worker=new Worker(new URL('./worker.js?v=t2ded',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -1110,7 +1112,7 @@ function choose(id,scroll=false,restore=null){
           if(s.finished||s.checkpoint)buttons();
         }catch(e){error(e)}
       };
-      worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip,jointDrag:drag}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round,level:pool.level}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
+      worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip,jointDrag:drag}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round,level:pool.level,trackFrame:pool.trackFrame}:options,seed:Number(q('.seed select')?.value)||undefined,fixed:fixedTick});
     }else{
       const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'pair1':id==='mnist'?'fold1':id==='drive'?'line1':'traffic1'));
       if(ticket!==session)return;
@@ -1323,7 +1325,7 @@ function choose(id,scroll=false,restore=null){
   if(pool){
     const picker=q('.pool-scene select'),seeds=q('.seed select');
     if(pool.scene==='reach')slider.value='0.25';
-    if(pool.scene==='kori-quad'||pool.scene==='drone')q('.grasp-jump').onclick=()=>{
+    if(pool.scene==='kori-quad'||pool.scene==='drone'||q('.x2-jump'))q('.grasp-jump').onclick=()=>{
       if(!ready||finishing)return;
       playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
     };
@@ -1348,12 +1350,14 @@ function choose(id,scroll=false,restore=null){
       const url=new URL(location.href),next=control==='x2'?'cbwbt':motion?'kori-locomotion':control==='backflip'?'backflip':['ant','gait'].includes(control)?'ant':'envpool';
       url.hash=next;
       if(id==='cbwbt'||next==='cbwbt'){
+        url.searchParams.delete('trackFrame');
         for(const el of bench.querySelectorAll('select[data-x2]')){
           if(next==='cbwbt')url.searchParams.set(el.dataset.x2,el.value);
           else url.searchParams.delete(el.dataset.x2);
         }
         if(next!==id)url.searchParams.delete('seed');
-        if(next!=='cbwbt'||['dance','squat_and_reach'].includes(url.searchParams.get('clip')))url.searchParams.delete('level');
+        if(next==='cbwbt'&&url.searchParams.get('clip')==='booster'&&search.get('clip')!=='booster')url.searchParams.set('condition','hardware');
+        if(next!=='cbwbt'||['dance','squat_and_reach','booster'].includes(url.searchParams.get('clip')))url.searchParams.delete('level');
       }
       if(control==='x2'||control==='ant'||control==='double'||control==='backflip')url.searchParams.delete('control');
       else url.searchParams.set('control',control);

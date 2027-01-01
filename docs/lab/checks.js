@@ -46,6 +46,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('We chose the starts at 10, 30 and 100 cm, a 10 ms step and a 12 s horizon. The author posted one demonstration without a trial protocol. The 236 bytes cover the controller only.',
       '本站设置 10、30、100 厘米三种起飞高度，步长 10 毫秒，时长 12 秒。作者公开了演示，未给测试协议。236 字节只计控制片段。'),
     'skydio','skydio/verified.json');
+  if(id==='cbwbt'&&pool?.booster)return row('Booster T2 · MuJoCo 3.11.0',
+    t('The dedicated T2 controller completed all 18 simulations in both Chrome and native Python. Six conditions and three seeds cover 9,000 decisions. With the clock off, the plain and traced browser states matched exactly.',
+      'T2 专用控制器在 Chrome 和原生 Python 各完成 18 局。六种工况、三个种子共 9,000 次决策。关闭计时后，浏览器开关逐行跟踪的状态记录完全相同。'),
+    t('On identical sensor and command histories, 261,000 targets differed by 0.00690 rad RMS and up to 0.811 rad. Final root positions differed by up to 46.73 mm. This 10 s example runs in simulation. Live timing depends on your device.',
+      '同一批读数和指令历史下，26.1 万个关节目标的均方根差为 0.00690 弧度，最大差 0.811 弧度。闭环终点躯干位置最大相差 46.73 毫米。10 秒样例是仿真，计时结果受设备影响。'),
+    'x2/booster/README.md','x2/booster/results.csv');
   if(id==='cbwbt'&&pool?.cross)return row('CBWBT · MuJoCo 3.11.0',
     t('Six robot models track two squats and a turn. Across two tuning rules, three conditions and three seeds, both Chrome and native Python completed all 108 simulations with the clock off. The traced and plain browser runs matched over 54,000 control cycles.',
       '六种机型跟踪两次下蹲和转身。两种调参方式、三种条件、三个种子，关闭计时后 Chrome 和原生 Python 均完成 108 局。浏览器开关跟踪时的 54,000 个决策周期记录完全相同。'),

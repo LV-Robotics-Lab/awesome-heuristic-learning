@@ -219,6 +219,7 @@ VARIANTS = {
     'pen30019': {'demo': 'pen', 'query': 'grip=whole&seed=11937687497'},
     'pen-reach': {'demo': 'pen', 'query': 'grip=reach&seed=88000000'},
     'richard': {'demo': 'jepa-copula', 'query': 'task=disturb&revision=richard&push=2&layout=20007'},
+    'cbwbt-t2': {'demo': 'cbwbt', 'query': 'clip=booster&condition=hardware&seed=0'},
     'cbwbt-cross': {'demo': 'cbwbt', 'query': 'clip=unitree_g1&condition=hardware&seed=0'},
     'policy-golf': {'demo': 'pixel', 'query': 'pushPolicy=360'},
     'pusht2032': {'demo': 'pixel', 'query': 'pushPolicy=2032'},

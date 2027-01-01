@@ -72,12 +72,21 @@ function ground(scene,bodies,anchors){
     scene.add(item);return item;
   }
   const shadows=[blob(.94,.92),blob(.44,.29),blob(.44,.29)];
-  return (positions,j)=>{
+  const n=vec(0,0,1);
+  return (positions,j,info)=>{
+    const [w,x,y,z]=j?[1,0,0,0]:info.slope||[1,0,0,0];
+    const [cx,cy]=j?[0,0]:info.origin||[0,0];
+    floor.quaternion.set(x,y,z,w);
+    n.set(0,0,1).applyQuaternion(floor.quaternion);
+    const height=(px,py)=>-((px-cx)*n.x+(py-cy)*n.y)/n.z;
+    floor.position.z=height(0,0)-.009;
     anchors.forEach((id,k)=>{
       const at=(id+bodies*j)*3;
       const m=shadows[k];
-      m.position.set(positions[at],positions[at+1],-.004);
-      m.material.opacity=k ? .8*Math.max(.05,1-positions[at+2]*4) : .26;
+      const px=positions[at],py=positions[at+1],pz=height(px,py);
+      m.quaternion.copy(floor.quaternion);
+      m.position.set(px,py,pz-.004);
+      m.material.opacity=k ? .8*Math.max(.05,1-(positions[at+2]-pz)*4) : .26;
     });
   };
 }
@@ -93,11 +102,25 @@ function interfaceBox(view,t){
   const goal=add('span','goal',t('Target','参考动作'));
   const toggle=add('button','align',t('Overlay','重叠对比'));
   toggle.type='button';
+  const bend=add('span','bend',''),target=add('span','reference','');
+  const degree=x=>x==null?'–':(x*180/Math.PI).toFixed(1)+'°';
+  const seen=()=>document.createElement('span');
+  const actual=seen(),motor=seen(),plan=seen();
+  bend.append(actual,motor,plan);
   const progress=add('span','progress','');
   const spike=add('b','impact',t('Push · 0.5 m/s','推扰 · 0.5 米/秒'));
   spike.hidden=true;
   view.append(box);
-  return {box,toggle,refresh({step,result,hit,k,issued,sim,shove,loss,dropped,active,clip},pair){
+  return {box,toggle,refresh({step,result,hit,k,issued,sim,shove,loss,dropped,active,clip,leftKnee,requested,key},pair){
+    if(leftKnee){
+      actual.textContent=t('L knee ','左膝 ')+degree(leftKnee[0]);
+      motor.textContent=t('Motor ','电机 ')+degree(leftKnee[1]);
+      plan.textContent=t('Plan ','规划 ')+degree(requested);
+      target.textContent=t('L knee ','左膝 ')+degree(leftKnee[2]);
+      actual.classList.toggle('lit',key==='E190');
+      motor.classList.toggle('lit',key==='E182'||key==='E188');
+      plan.classList.toggle('lit',key==='C82');
+    }
     toggle.textContent=pair?t('Overlay','重叠对比'):t('Side by side','并排对比');
     toggle.setAttribute('aria-pressed',String(!pair));
     box.classList.toggle('paired',pair);
@@ -139,7 +162,7 @@ export function studio(view,id,initial){
   light(0xfff1dd,2.4,2,-3,4.4);
   light(0xb0d9fe,2.7,-2,2.5,3.1);
   light(0xffe4d0,.6,2,2,.8);
-  const linear=['unitree_h1','t2'].includes(initial.camera.clip);
+  const linear=['unitree_h1','t2','booster'].includes(initial.camera.clip);
   const mats={},actual=robot(initial.shapes,initial.meshes,0,mats,bodies,linear);
   const reference=robot(initial.shapes,initial.meshes,1,mats,bodies,linear);
   scene.add(actual.root,reference.root);
@@ -161,7 +184,7 @@ export function studio(view,id,initial){
       renderer.setViewport(left,0,width,h);renderer.setScissor(left,0,width,h);
       renderer.clear();
       actual.root.visible=!pair||!i;reference.root.visible=!pair||!!i;
-      shade(frame.pos,i);
+      shade(frame.pos,i,frame.x2);
       if(arrow){
         const {shove,k,hit}=frame.x2;
         arrow.visible=!i&&!!shove&&k-hit<25;
@@ -169,7 +192,8 @@ export function studio(view,id,initial){
           const theta=shove.angle*Math.PI/180;
           const dir=vec(Math.cos(theta),Math.sin(theta),0);
           const n=shadows[0]*3;
-          arrow.position.fromArray(frame.pos,n).addScaledVector(dir,-.59);
+          const front=dir.dot(camera.position.clone().sub(controls.target))>0;
+          arrow.position.fromArray(frame.pos,n).addScaledVector(dir,front ? .17:-.59);
           arrow.setDirection(dir);
         }
       }

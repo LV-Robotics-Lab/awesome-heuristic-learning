@@ -4872,29 +4872,39 @@
     "id": "jepa4993",
     "category": "control",
     "name": [
-      "Five tasks from RGB · 4,993 B packed",
-      "纯 RGB 五任务 · 打包 4,993 字节"
+      "HL-R6-RGB · Five tasks, 4,993 B packed",
+      "HL-R6-RGB · 五项任务，打包 4,993 字节"
     ],
-    "author": "@lysBenLiu",
+    "author": "Ben Liu (@lysBenLiu)",
     "year": 2026,
     "summary": [
-      "The author reports 7,000 passes in 7,000 simulated trials across five tasks, including disturbances and 1,000 fresh seeds. Only the post and video are available.",
-      "作者报告五项仿真任务合计通过 7,000/7,000，包含扰动和 1,000 个新种子。目前公开材料只有原帖和视频。"
+      "Two PiPER arms use calibrated RGB images and a separate MuJoCo model to predict motion. Ben Liu reports 6,000 passes across five tasks and another 1,000 on fresh seeds.",
+      "两台 PiPER 机械臂用标定后的 RGB 图像和独立 MuJoCo 模型预测运动。作者报告五项任务通过 6,000 次，又用新种子通过 1,000 次。"
     ],
     "links": {
       "X": "https://x.com/lysBenLiu/status/2138623051461972416",
-      "Challenge criteria": "https://x.com/Trinkle23897/status/2138333168549929306"
+      "Challenge criteria": "https://x.com/Trinkle23897/status/2138333168549929306",
+      "Code": "https://github.com/Liu123215/HL-R6-RGB/tree/d3e2489bffaf289616c29b7260aa4a4a4428a871",
+      "Author update": "https://x.com/lysBenLiu/status/2138955744355750107",
+      "Policy": "https://github.com/Liu123215/HL-R6-RGB/blob/d3e2489bffaf289616c29b7260aa4a4a4428a871/source/camera.py#L140-L171",
+      "Planner": "https://github.com/Liu123215/HL-R6-RGB/blob/d3e2489bffaf289616c29b7260aa4a4a4428a871/source/camera.py#L235-L269",
+      "Scores": "https://github.com/Liu123215/HL-R6-RGB/blob/d3e2489bffaf289616c29b7260aa4a4a4428a871/README.md#L7-L23",
+      "Records": "https://github.com/Liu123215/HL-R6-RGB/tree/d3e2489bffaf289616c29b7260aa4a4a4428a871/results",
+      "Fresh cases": "https://github.com/Liu123215/HL-R6-RGB/tree/d3e2489bffaf289616c29b7260aa4a4a4428a871/independent",
+      "RGB protocol": "https://github.com/Liu123215/HL-R6-RGB/blob/d3e2489bffaf289616c29b7260aa4a4a4428a871/evaluate.py#L25-L65",
+      "Evaluation": "https://github.com/Liu123215/HL-R6-RGB/blob/d3e2489bffaf289616c29b7260aa4a4a4428a871/sim/eval.py#L185-L239",
+      "License": "https://github.com/Liu123215/HL-R6-RGB/blob/d3e2489bffaf289616c29b7260aa4a4a4428a871/NOTICE.md"
     },
     "detail": [
-      "The 4,993 bytes include the runner after packing. The raw program is 9,658 bytes. The post gives no breakdown by task or seed, so the overall score stands separately from Weng’s nine retests.",
-      "4,993 字节包含打包后的运行器，原始程序为 9,658 字节。帖子没有分任务成绩或逐局记录，这一合计值与翁家翌复测的九份程序分开列出。"
+      "The planner knows the scene geometry, task templates and home pose. It requests five images during each letter trial. For the markers, earbud and cube it takes all views before moving. Each task has 600 standard starts and 600 starts with 5 mm offsets, plus 100 new starts per condition. The loader, archive and entry script occupy 4,993 B. The unpacked version uses 9,658 B, with simulator and judge counted separately. The extra 1,000 runs came from Dot under Liu’s setup.",
+      "规划器预先掌握场景几何、任务模板和初始姿态。两项字母任务每局分次取图 5 张。双笔、耳机和魔方任务都在动作前拍完。每项任务包含 600 个标准开局和 600 个偏移 5 毫米的开局，两种条件各另抽 100 个新开局。加载器、压缩包和入口共 4,993 字节，解包后为 9,658 字节。模拟器和评测器另计。额外 1,000 局由 Dot 在作者的环境中执行。"
     ],
     "scope": {
       "kind": "named",
       "source": "https://x.com/lysBenLiu/status/2138623051461972416",
       "why": [
-        "The author describes the RGB controller as an HL submission made with Astra 6.3. Public evidence covers the demonstration.",
-        "作者称其为用 Astra 6.3 完成的启发式学习提交，公开证据限于演示。"
+        "Liu describes an HL reproduction of the earlier JEPA tasks. A coding agent revised the grasp and recovery code after inspecting failed simulations.",
+        "作者明确采用启发式学习复现早期 JEPA 任务。编程智能体查看仿真失败记录后修改了抓取和恢复逻辑。"
       ]
     },
     "topic": "solved-jepa"
@@ -7982,13 +7992,16 @@
       "Planner": "https://github.com/fxxie2/cbwbt_blog/blob/c9f1f516afe6f3689a7bcc1bd84315aacfdc99d6/code/controllers/x2/plan.c",
       "X": "https://x.com/xie_fengze32905/status/2138193552928821454",
       "Later X2 program": "https://github.com/fxxie2/cbwbt_blog/tree/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code/controllers/x2",
-      "Later X2 trials": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/README.md#L18-L26",
-      "Six draws": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/numbers/data.json#L3-L957",
-      "SuperMimic counts": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/numbers/data.json#L2155-L2342"
+      "Later X2 trials": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/README.md#L18-L26",
+      "Six draws": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/numbers/data.json#L3-L957",
+      "SuperMimic counts": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/numbers/data.json#L2155-L2342",
+      "Technical report": "https://fxxie2.github.io/cbwbt_blog/report.pdf",
+      "Floor correction": "https://github.com/fxxie2/cbwbt_blog/commit/e06bac6858cb4d1ea85493dde2ccdaa74bdf7711",
+      "Test conditions": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/page.html#L159-L165"
     },
     "detail": [
-      "Coding agents changed the program after simulated trials. The controller uses two small tables computed from the robot model for flips and handstands. The project also compares a learned controller and tests impacts during motion.",
-      "编程智能体根据仿真试验修改控制程序。空翻和倒立用到两张由机器人模型算出的小表。项目还与学习策略对比，并在运动中测试突然撞击。"
+      "Coding agents changed the program after simulated trials. The controller uses two small tables computed from the robot model for flips and handstands. The project also compares a learned controller and tests impacts during motion. After correcting the simulated floor, the authors report that the X2 program finished 222 of 282 LAFAN1 trials in the harder test. SuperMimic finished 274.",
+      "编程智能体根据仿真试验修改控制程序。空翻和倒立用到两张由机器人模型算出的小表。项目还与学习策略对比，并在运动中测试突然撞击。修正仿真地面后，作者报告 X2 程序在更难的 LAFAN1 测试中完成了 282 次中的 222 次，SuperMimic 完成了 274 次。"
     ],
     "scope": {
       "kind": "named",
@@ -8006,7 +8019,7 @@
       "One program for fourteen humanoids",
       "同一套程序跟踪十四种人形机器人"
     ],
-    "author": "Fengze Xie, Yuyang Wang, Yisong Yue",
+    "author": "Fengze Xie, Yuyang Wang, Lizhi Yang, Yisong Yue",
     "year": 2026,
     "summary": [
       "The same feedback controller finished 833 of 840 simulated trials with constants scaled to the robot and 834 with fixed X2 settings.",
@@ -8020,7 +8033,9 @@
       "BONES-SEED": "https://x.com/www1162506/status/2138621008018042984",
       "MimicNow comparison": "https://x.com/wangyenjen/status/2138627123590078530",
       "Transfer limits": "https://github.com/fxxie2/cbwbt_blog/blob/064905b23bf6bed5b646fec45d0df22d769df7ab/code_cross/README.md#limits",
-      "Baseline": "https://github.com/wangyenjen/MimicNow/blob/6ca65f6157b7d014d845c875b8c8599a97e77614/README.md#L58-L68"
+      "Baseline": "https://github.com/wangyenjen/MimicNow/blob/6ca65f6157b7d014d845c875b8c8599a97e77614/README.md#L58-L68",
+      "Technical report": "https://fxxie2.github.io/cbwbt_blog/report.pdf",
+      "Authors": "https://github.com/fxxie2/cbwbt_blog/blob/1ea3412d004e88407d7dc9efed5748ae3e58a94d/page_cross.html#L25-L30"
     },
     "detail": [
       "Two parameter settings each finished 237/240 on four later robots. The authors describe shared corrections after an earlier fast run. Here you can try six published clips. In a separate simulation test, Yen-Jen Wang reports 99.04% success in the authors’ environment and 96.94% in MimicNow over 129,514 BONES-SEED motions on G1. The trained MimicNow baseline reached 100%.",
@@ -11241,8 +11256,8 @@
       "这套专为加速进化 T2 编写的控制器在 282 次 LAFAN1 仿真试验中完成 268 次。加入指令延迟、电机减力等扰动后完成 247 次。"
     ],
     "detail": [
-      "At 50 Hz the controller combines noisy joint and torso measurements with up to a second of upcoming reference motion. The plan covers 0.32 seconds in normal stance and extends to 0.40 seconds in low poses. It finished 42 of 48 cartwheels but only 3 of 42 backflips in the standard simulation. The authors have yet to run it on a physical T2.",
-      "控制器以 50 赫兹读取带噪声的关节和躯干传感器数据，并参考未来最多一秒的目标动作。常规姿态下向前规划 0.32 秒，低姿态时延长至 0.40 秒。标准仿真中，侧手翻 48 次完成 42 次，后空翻 42 次只完成 3 次。作者尚未在 T2 实机上运行这套程序。"
+      "At 50 Hz the controller combines noisy joint and torso measurements with up to a second of upcoming reference motion. The plan covers 0.32 seconds in normal stance and extends to 0.40 seconds in low poses. It finished 42 of 48 cartwheels but only 3 of 42 backflips in the standard simulation. The live example runs a separate 10-second motion in simulation. Follow a knee command from the planner to the motor, then check the bend after contact.",
+      "控制器以 50 赫兹读取带噪声的关节和躯干传感器数据，并参考未来最多一秒的目标动作。常规姿态下向前规划 0.32 秒，低姿态时延长至 0.40 秒。标准仿真中，侧手翻 48 次完成 42 次，后空翻 42 次只完成 3 次。网页运行单独的 10 秒仿真样例，能逐步对照左膝的规划值、电机设定值和实际角度。"
     ],
     "links": {
       "Code": "https://github.com/fxxie2/cbwbt_blog/tree/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/controllers/t2",
@@ -11256,7 +11271,9 @@
       "Example": "https://github.com/fxxie2/cbwbt_blog/tree/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/examples",
       "Comparison": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/cbwbt/compare.py#L16-L35",
       "License": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/LICENSE",
-      "Model license": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/assets/LICENSE"
+      "Model license": "https://github.com/fxxie2/cbwbt_blog/blob/2f02b5846564d38eb3c8d71ca83a524c323ab2f4/code_t2/assets/LICENSE",
+      "Technical report": "https://fxxie2.github.io/cbwbt_blog/report.pdf",
+      "Browser checks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/x2/booster"
     },
     "scope": {
       "kind": "named",

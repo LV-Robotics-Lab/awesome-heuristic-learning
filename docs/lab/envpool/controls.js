@@ -1,4 +1,4 @@
-import {x2Menu} from '../x2/menu.js';
+import {x2Menu} from '../x2/menu.js?v=t2ded';
 import {droneMenu} from '../drone/menu.js';
 import {motionMenu,motionHead,swimPolicies} from '../korimove/menu.js?v=pp1';
 import {START,configs} from './simulation.js?v=paths';
