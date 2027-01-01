@@ -3157,6 +3157,71 @@
     ]
   },
   {
+    "id": "narcissus",
+    "category": "control",
+    "name": [
+      "Narcissus",
+      "Narcissus 双臂拼图"
+    ],
+    "author": "Jin Cao et al.",
+    "year": 2026,
+    "summary": [
+      "Two YAM arms turn scattered mahjong tiles green side up to fill a mosaic. Failed grasps in simulation lead to new control rules, and real logs help calibrate the simulator.",
+      "两只 YAM 机械臂把散落的麻将牌翻到绿色面朝上，拼成图案。仿真抓取失败催生了新控制规则，真机日志则用于校准模拟器。"
+    ],
+    "detail": [
+      "The authors report that five rules took a simulated NVIDIA Eye mosaic from 51 to 120 of 120 tiles. After physical calibration on Cat, the frozen RGB controller filled 35/35 cells on Cat and 99/99 across five unseen patterns with no manual resets. The 134 cells span six layouts, each run once. The project page and paper describe the procedure. The linked repository announces a future code release.",
+      "作者报告，加入五条规则后，仿真中的 NVIDIA 眼睛图案从完成 51 块提升至 120/120。用猫图案完成真机校准后，固定的 RGB 控制器填满猫图案的 35/35 格和五个新图案的 99/99 格，无需人工复位。134 格分属六幅图案，每幅只跑一次。项目页和论文给出流程，所链接仓库称代码待发布。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.26114",
+      "Project": "https://jin-cao-tma.github.io/narcissus/",
+      "Real robot": "https://jin-cao-tma.github.io/narcissus/#real",
+      "Agent revisions": "https://jin-cao-tma.github.io/narcissus/#eye",
+      "Release status": "https://github.com/robota-ai/robota/blob/ad2f097fadf39ae9c083cf819ff02ea53b850b02/narcissus/README.md",
+      "X": "https://x.com/xjincaox/status/2133591801164402803",
+      "Real transfer": "https://x.com/xjincaox/status/2133591803135729966"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://jin-cao-tma.github.io/narcissus/#sim2real-alignment",
+      "why": [
+        "A coding agent tested the controller in simulation, inspected failures and revised its rules. Physical logs then guided calibration before the transfer test.",
+        "编程智能体在仿真中测试控制器，检查失败并修改规则。随后用真机日志校准，再测试迁移效果。"
+      ]
+    }
+  },
+  {
+    "id": "pipette-rack",
+    "category": "control",
+    "name": [
+      "Two pipettes, five holes",
+      "两支移液管与五孔架"
+    ],
+    "author": "Jianibieke Adalibieke",
+    "year": 2026,
+    "summary": [
+      "Two arms must seat both pipettes without tipping the rack. A blue tube that catches the rim shows where simulation missed a real failure.",
+      "双臂要把两支移液管都插进架子，还得避免把架子推倒。蓝管卡在孔沿，暴露了仿真漏掉的失败情形。"
+    ],
+    "detail": [
+      "The author reports 19/20 in Isaac Sim and 0/2 on the first hardware trials. A coding agent used physical failure logs to revise wrist-camera checks and reserve two retries for recovery. After an intermediate 1/4, the author reports 50 consecutive successes with the program frozen. An automatic reset varied the rack pose between trials. The public video shows selected runs and a sped-up sequence. The program and individual trial records are unavailable there.",
+      "作者报告 Isaac Sim 通过 19/20，初次真机试验为 0/2。编程智能体根据真机失败日志修改腕部相机检查，并预留两次重试用于恢复。中间版本通过 1/4，作者称最终程序固定后连续成功 50 次。自动复位程序在试验之间改变架子位姿。公开视频展示了部分试验和加速片段，未附控制程序或逐局记录。"
+    ],
+    "links": {
+      "X": "https://x.com/Janebek_EE/status/2138664138725351654",
+      "Prior work": "https://jin-cao-tma.github.io/narcissus/"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/Janebek_EE/status/2138664138725351654",
+      "why": [
+        "The author explicitly calls this heuristic learning and shows the changes made after a missed insertion and a toppled rack.",
+        "作者明确称其为启发式学习，并展示了插孔失败和架子翻倒后的程序修改。"
+      ]
+    }
+  },
+  {
     "id": "cruzr-pin",
     "category": "control",
     "name": [
@@ -3761,6 +3826,40 @@
     "size": "497 B JS · 487 B Python"
   },
   {
+    "id": "cola-rsi",
+    "category": "recognition",
+    "name": [
+      "Heuristic Learning on CoLA",
+      "CoLA 语法可接受性判断"
+    ],
+    "author": "Lidang",
+    "year": 2026,
+    "summary": [
+      "Can an English sentence be grammatical even when its words rarely appear together? The classifier combines word patterns, shallow statistical models and agreement rules.",
+      "词语搭配罕见的英文句子也可能符合语法。这个分类器把词序模式、浅层统计模型和主谓一致规则结合起来判断句子是否可接受。"
+    ],
+    "detail": [
+      "The agents use n-gram counts, logistic regression and a support vector classifier. An agreement rule changes eight decisions in version 12. Its public predictions give 790/1,043 correct on GLUE CoLA validation and a Matthews correlation of 0.39468. Version 13 scores 0.38686 on the same split. The higher 0.47583 is an internal cross-validation result on training data. The hidden test set was not evaluated.",
+      "智能体采用 n 元语法计数、逻辑回归和支持向量分类器。主谓一致规则改变了第 12 版的 8 项判决。其公开预测在 GLUE CoLA 验证集上答对 790/1,043，马修斯相关系数为 0.39468。第 13 版在同一验证集上为 0.38686，更高的 0.47583 来自训练集内部交叉验证。未评测隐藏测试集。"
+    ],
+    "links": {
+      "Code": "https://github.com/lidangzzz/RSI-heuristic-learning/tree/9add9a5cf1f96ff299c3809cac04a539cd7b04a7",
+      "Agreement rule": "https://github.com/lidangzzz/RSI-heuristic-learning/blob/9add9a5cf1f96ff299c3809cac04a539cd7b04a7/src/cola_hl/external_v12_agreement.py",
+      "v12 predictions": "https://github.com/lidangzzz/RSI-heuristic-learning/blob/9add9a5cf1f96ff299c3809cac04a539cd7b04a7/reproduced/official_base_v12_predictions.tsv",
+      "v13 predictions": "https://github.com/lidangzzz/RSI-heuristic-learning/blob/9add9a5cf1f96ff299c3809cac04a539cd7b04a7/reproduced/official_base_v13_predictions.tsv",
+      "X": "https://x.com/lidangzzz/status/2138648355697730042",
+      "English post": "https://x.com/lidangzzz/status/2138641931211043205"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/lidangzzz/RSI-heuristic-learning/blob/9add9a5cf1f96ff299c3809cac04a539cd7b04a7/README.md",
+      "why": [
+        "The author describes agents that designed, trained and revised the non-neural classifier. The final program makes predictions without an LLM.",
+        "作者说明了智能体如何设计、训练和迭代非神经网络分类器。最终程序预测时不调用大语言模型。"
+      ]
+    }
+  },
+  {
     "id": "x-replies",
     "category": "recognition",
     "name": [
@@ -4317,6 +4416,40 @@
       "source": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/README.md#what-changed-during-development"
     },
     "size": "1,593 B",
+    "topic": "solved-jepa"
+  },
+  {
+    "id": "green-j",
+    "category": "control",
+    "name": [
+      "When J turns green",
+      "把 J 涂成绿色"
+    ],
+    "author": "SatoriYoukai",
+    "year": 2026,
+    "summary": [
+      "Six programs gave the robot identical commands when J was blue or red. Paint J green and only the two that recognize strokes still place it correctly.",
+      "J 是蓝色或红色时，六份程序发出的指令完全相同。把 J 涂绿后，六份里只有两份按笔画认字的程序还能摆对。"
+    ],
+    "links": {
+      "Code": "https://github.com/SatoriYoukai/heuristic-learning-studies/tree/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/green-j/edits",
+      "Study": "https://github.com/SatoriYoukai/heuristic-learning-studies/blob/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/green-j/README.md",
+      "Trial data": "https://github.com/SatoriYoukai/heuristic-learning-studies/blob/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/green-j/trials.csv",
+      "YQ baseline": "https://github.com/jiayaoqijia/jepa-rgb/blob/4133fbb22bf748aa8a85bb4fb6faa271e5bf0c44/compact.py",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/green-j"
+    },
+    "detail": [
+      "Compare 301 with 302 on layout 84. The first matches stroke patterns. The second looks for J only among blue and red regions. Try both on the same camera view. Across three palettes, nine programs and twelve independently selected starts, Chrome and native MuJoCo agreed on all 324 outcomes. Each passed 216 trials. The study published command hashes and outcomes but omitted the original starts.",
+      "选开局 84，对比 301 和 302。前者匹配笔画，后者只在蓝色和红色区域里找 J。可以让两份程序看同一幅图。三套配色、九份程序和另选的十二个开局共 324 局，Chrome 与原生 MuJoCo 成败全部一致，各通过 216 局。原研究公开了指令摘要和结果，未附原始开局。"
+    ],
+    "scope": {
+      "kind": "benchmark",
+      "source": "https://github.com/SatoriYoukai/heuristic-learning-studies/blob/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/green-j/README.md",
+      "why": [
+        "The study tests eight single edits to YQ’s controller. Swapping the paint exposes how each program recognizes a letter.",
+        "研究比较 YQ 控制器的八个单次改写版本，换色实验揭示各版如何识别字母。"
+      ]
+    },
     "topic": "solved-jepa"
   },
   {
@@ -9313,7 +9446,8 @@
     "links": {
       "X": "https://x.com/chenru_duan/status/2138813105027285353",
       "Earlier study": "https://www.nature.com/articles/s43588-022-00384-0",
-      "Author’s reference": "https://x.com/chenru_duan/status/2138813514454380823"
+      "Author’s reference": "https://x.com/chenru_duan/status/2138813514454380823",
+      "Weng’s question": "https://x.com/Trinkle23897/status/2138824366423257484"
     },
     "scope": {
       "kind": "named",

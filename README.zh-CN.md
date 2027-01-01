@@ -96,6 +96,8 @@
 - **[五项 MuJoCo 操作任务](https://github.com/YasinOlin/five-demos-mujoco)** – 夹爪撞上耳机盒盖后，新策略先把耳机往外拨，再抓取。两个版本都可以重跑触发失败的初始条件。 <sub>YasinOlin · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#fivedemos) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-fivedemos)
 - **[SO-101 桌面真机操作](https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/tree/f6b09f1932af9f056fcb77642997f609bcb102b6)** – 早期版本让真机在两个槽位间连续往返换位 30 次，全部成功。另一次套双环测试通过 31/36 轮。这两组成绩都来自开源整理之前。 <sub>XuyangZz · sharp richard · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-so101)
 - **[夹爪为什么抓空](https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/policy.py)** – SO-101 用俯视图抓白色打印件。第一次把位置对准后仍然抓空，才发现仿真模型把两个凸耳之间的空隙填平了。 <sub>AidenNovak · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#novak101) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-novak101)
+- **[Narcissus 双臂拼图](https://arxiv.org/abs/2612.26114)** – 两只 YAM 机械臂把散落的麻将牌翻到绿色面朝上，拼成图案。仿真抓取失败催生了新控制规则，真机日志则用于校准模拟器。 <sub>Jin Cao et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-narcissus)
+- **[两支移液管与五孔架](https://x.com/Janebek_EE/status/2138664138725351654)** – 双臂要把两支移液管都插进架子，还得避免把架子推倒。蓝管卡在孔沿，暴露了仿真漏掉的失败情形。 <sub>Jianibieke Adalibieke · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pipette-rack)
 - **[CRUZR S2 飞轮装配](https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/tree/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/policy)** – 人形机器人结合深度图和 CAD 几何抓取金属飞轮，套入阶梯销，再次抓取并移出。 <sub>HelaXu · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-cruzr-pin)
 - **[双 SO-101 机械臂转二阶魔方](https://hzyjerry.github.io/writing/robotics-at-home/)** – 两台机械臂借助四路相机检查每次转动。方块落歪后，下一步可以是推正方块或换个观察角度。 <sub>Jerry He · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jerry-cube)
 - **[闭环机器人软件的学习与迁移](https://arxiv.org/abs/2609.19906)** – 编程智能体依据示范和仿真结果改进 RoboCasa 策略，把通过验证的程序留给后续新任务参考。 <sub>Kuroki et al. · 2026</sub>
@@ -111,6 +113,7 @@
 - **[咖啡滤杯摆放](https://github.com/Bonjour-CodeDev/HeuristicLearning-Coffee/tree/b0cf0d5142722216179b2a955be241d83fafb7ab)** – 一张俯视图和起始关节、夹爪读数决定全部 477 步指令。滤杯能稳定落进右侧孔位吗？ <sub>Bonjour-CodeDev · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-coffee)
 - **[Solved JEPA · 2,265 字节](https://github.com/brian-muen/2265)** – 一套 RGB 策略在五项重建任务中自行判断任务，不读取任务 ID。 <sub>brian · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#jepa2265) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jepa2265)
 - **[JEPA RGB](https://github.com/jiayaoqijia/jepa-rgb)** – 同一套策略从 RGB 图像判断任务并控制双臂。第三次观察能发现放好后又被推走的字母。 <sub>YQ · jiayaoqijia · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#jepa1593) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jepa1593)
+- **[把 J 涂成绿色](https://github.com/SatoriYoukai/heuristic-learning-studies/tree/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/green-j/edits)** – J 是蓝色或红色时，六份程序发出的指令完全相同。把 J 涂绿后，六份里只有两份按笔画认字的程序还能摆对。 <sub>SatoriYoukai · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#green-j) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-green-j)
 - **[动态 JEPA · 三帧预测](https://github.com/jiayaoqijia/jepa-rgb/blob/985953a4f1f403c8e893fa203302fc8a11a592f0/motion/compact.py)** – 双臂按目标照片摆好四个字母。整行该往左还是往右挪，要从滑块过去的三张照片预测。 <sub>YQ · jiayaoqijia · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#motion) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-motion)
 - **[双臂与三路相机](https://github.com/geraldpeng6/robot-homework)** – 双臂按需从三台相机取图。把指尖涂成白色，看看哪份程序会抓错位置。 <sub>geraldpeng6 · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#jepa1827) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-jepa1827)
 - **[TwinTable · 跨过盒盖](https://github.com/cxroop/twintable-hl/blob/c27230c32d5e919816d3cc27ae8facdeca816f7d/policy.py)** – 耳机入盒前先撞上了打开的盒盖。夹爪要再抬高多少才够？ <sub>cxroop · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-twintable)
@@ -226,6 +229,7 @@
 - **[系外行星 · 凌星候选筛选](https://github.com/Joshwong1908/exoplanet-150b/blob/bd4047df8f05680f8ffcb91a223dd6e67dc85fbe/models/exo_champ.py)** – 恒星变暗是行星凌星，还是误报？141 字节程序比较亮度谷的形状，以及奇数次和偶数次事件的差异。 <sub>Joshwong1908 · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#exoplanet) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-exoplanet)
 - **[HL-ImageNet](https://github.com/xisen-w/hl-imagenet)** – 附加规则在训练集上改对了 579 张、改错了 6 张。在 2,000 张验证图片上，改对了 167 张，却改错了 194 张。 <sub>Xisen Wang · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hlimage) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hlimage)
 - **[micro-langid 语种识别](https://github.com/krisgale34/micro-langid)** – 程序统计 20 种语言的文本模式命中次数。改动一个字母，就能看到哪些语言多得一票。 <sub>@heydengai · krisgale34 · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#langid) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-langid)
+- **[CoLA 语法可接受性判断](https://github.com/lidangzzz/RSI-heuristic-learning/tree/9add9a5cf1f96ff299c3809cac04a539cd7b04a7)** – 词语搭配罕见的英文句子也可能符合语法。这个分类器把词序模式、浅层统计模型和主谓一致规则结合起来判断句子是否可接受。 <sub>Lidang · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-cola-rsi)
 - **[X 回复分类](https://github.com/hetaoBackend/x-ai-reply-bench/blob/6e8b958ac6a1a797d4fd94183643763f437f57e6/detector/detector.py)** – 智能体反复修改规则，最终用 4,961 字节的 Python 预测三个语言模型对 X 回复的投票结果。 <sub>RonnyHe · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-x-replies)
 - **[记忆系统何时应该交回判断](https://www.nowledge-labs.ai/blog/what-can-intelligence-compile-away)** – 短程序可以自行判断，也可以交给原系统。识别宿主注入上下文时，在 300 条消息中接手 153 条，接手部分零错误。 <sub>Wey Gu · Nowledge Labs · 2026</sub> · [原帖](https://x.com/wey_gu/status/2138239527605223517)
 - **[英语语音口令识别](https://x.com/LotusDecoder/status/2137430865584238683)** – 一秒录音得到十二个分数，选出十种口令、静音或其他词。可以听答对的录音，也可以听错例。 <sub>LotusDecoder · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#commands) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-commands)
@@ -323,7 +327,7 @@
 - **[ARC-HL · 网格变换](https://github.com/carpenter-h/ARC-HL/tree/8c55b6d9893664e87e9f2d6275b53bc49cfa2b36)** – 先在示例网格上测试短程序，选择最吻合的一条处理题目输入。ARC-AGI-1 训练集 400 题的 416 个输出全部匹配。 <sub>carpenter-h · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-arc-hl)
 - **[数织与斜转魔方求解](https://github.com/PzMNo1/puzzle-hl-bench/blob/53dc5dbae18045d68ba6f05b977d295cf58954e1/solvers/nonogram_v2.py)** – 行列线索约束黑格的位置，独立程序检查答案。搜索节点用完前，求解器能完成多少张方格图？ <sub>PzMNo1 · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-puzzle-hl-bench)
 - **[QM9 · 分子能量预测](https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets/tree/154224e38471b3be09fceb6b63e524ed10da985d)** – 程序从分子几何结构提取特征，用线性拟合预测能量。编程智能体在三类模型中各搜索了 40 轮。 <sub>Junyi Gong · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-qm9-u0)
-- **[选择密度泛函](https://x.com/chenru_duan/status/2138813105027285353)** – 对给定配合物，选哪一种密度泛函？经过五轮实验，原分布上的误差下降，换一批实验配合物后误差反而上升。 <sub>Chenru Duan · 2027</sub> · [Earlier study](https://www.nature.com/articles/s43588-022-00384-0) · [Author’s reference](https://x.com/chenru_duan/status/2138813514454380823)
+- **[选择密度泛函](https://x.com/chenru_duan/status/2138813105027285353)** – 对给定配合物，选哪一种密度泛函？经过五轮实验，原分布上的误差下降，换一批实验配合物后误差反而上升。 <sub>Chenru Duan · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-functional-choice)
 
 ## 策略评测
 
@@ -343,7 +347,7 @@
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 50 项相关资料</b></summary>
+<summary><b>浏览 55 项相关资料</b></summary>
 
 **机器人控制**
 
@@ -359,6 +363,9 @@
 - [工业装配仿真](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#galaxy-four) <sub>Galaxy Gao</sub>
 - [OpenETA-RL · 运行时编写机器人代码](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#openeta-rl) <sub>OpenMOSS</sub>
 - [JX1 · 用 Sarvam Indus 搜索步态](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#jx1-gait) <sub>Srijito Ghosh</sub>
+- [CARD 的 LIBERO 控制器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-libero) <sub>oceans</sub>
+- [CARD 人形行走](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-humanoid) <sub>oceans</sub>
+- [CARD 掌中操控](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-inhand) <sub>oceans</sub>
 
 **识别**
 
@@ -386,6 +393,7 @@
 - [ifElse learning · 智能家居](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ifelse) <sub>loredunk</sub>
 - [启椟 Durn · 中英文输入法](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#durn) <sub>haxitag</sub>
 - [Code Vision Bench · 逐视频编程](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#code-vision) <sub>Hokin Deng</sub>
+- [CARD 手绘人物关节点估计](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-animated-drawings) <sub>oceans</sub>
 
 **生成**
 
@@ -397,6 +405,7 @@
 - [用代码建模的角色](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#codedavatar) <sub>青龍聖者</sub>
 - [270 字节画猫](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cat270) <sub>Jeet Dhandha</sub>
 - [一比特 Lily](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pocket-lily) <sub>@lyang36</sub>
+- [CARD 草图续画](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-quickdraw) <sub>oceans</sub>
 
 **学习算法**
 

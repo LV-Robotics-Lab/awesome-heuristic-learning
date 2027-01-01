@@ -789,6 +789,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('We continued the same loop to 20 s and measured 5.75509 turns. The author reports 5.74. The source does not specify how turns were counted.',
       '把同一循环延长到 20 秒，我们测得 5.75509 圈，作者报告 5.74 圈。公开脚本没有给出圈数的计算方法。'),
     'ball/README.md','ball/native.py',t('Native test','原生核验'));
+  if(id==='green-j')return row('Green J · MuJoCo 4.2.0',
+    t('Nine programs face three palettes on twelve YQ layouts. The simulator changes only paint. The head and wrist images come from each live scene.',
+      '9 份程序分别在 12 个 YQ 布局和 3 套配色下运行。仿真只更换涂色，头部与腕部图像来自实时场景。'),
+    t('On independent starts, Chrome and native agreed on all 324 decisions, including 216 passes. Only 28 runs matched in length. The study released 324 records without the original starts.',
+      '原研究发布了 324 条记录，未附原始开局。这里另选开局，Chrome 与原生 324 局成败一致，各通过 216 局。仅 28 局步数相同。'),
+    'green-j/README.md','green-j/verification.json');
   if(id==='jepa2265'||id==='jepa1593')return row('Brian × JEPA RGB',
     t('Both programs ran on the same 17 starts across five tasks. Chrome matched all 34 published verdicts and per-camera image counts, including four starts where the programs disagreed.',
       '两份程序分别运行同一组 17 个起点，覆盖五类任务。Chrome 的 34 次结果和各相机取帧数均符合公开记录，含两个程序结果不同的四个起点。'),

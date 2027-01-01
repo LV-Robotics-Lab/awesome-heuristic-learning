@@ -1,0 +1,129 @@
+{
+  "chrome": "159.0.8154.113",
+  "passes": [
+    {
+      "url": "?revision=301&layout=84&paint=EPJA",
+      "pass": true,
+      "steps": 11964,
+      "frames": [
+        3,
+        2,
+        2
+      ],
+      "shifts": 0
+    },
+    {
+      "url": "?revision=302&layout=84&paint=EPJA",
+      "pass": false,
+      "steps": 28663,
+      "frames": [
+        3,
+        6,
+        4
+      ],
+      "shifts": 0
+    },
+    {
+      "url": "?revision=302&layout=6&paint=PEJA",
+      "pass": true,
+      "steps": 14205,
+      "frames": [
+        3,
+        3,
+        2
+      ],
+      "shifts": 2
+    }
+  ],
+  "sizes": [
+    {
+      "lang": "en",
+      "width": 1420,
+      "overlap": false,
+      "overflow": 0
+    },
+    {
+      "lang": "zh",
+      "width": 1024,
+      "overlap": false,
+      "overflow": 0
+    },
+    {
+      "lang": "zh",
+      "width": 820,
+      "overlap": false,
+      "overflow": 0
+    },
+    {
+      "lang": "zh",
+      "width": 390,
+      "overlap": false,
+      "overflow": 0
+    },
+    {
+      "lang": "zh",
+      "width": 320,
+      "overlap": false,
+      "overflow": 0
+    }
+  ],
+  "picker": {
+    "rejected": true,
+    "loaded": "306.py",
+    "bundled": true
+  },
+  "first": {
+    "countsBGRY": [
+      337,
+      206,
+      417,
+      329
+    ],
+    "assignment301": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "assignment302": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "costs301": [
+      [
+        252.8999346064417,
+        71.47173698393212,
+        275.8439481794993,
+        238.3221889043896
+      ],
+      [
+        179.59196706113514,
+        262.9597974976099,
+        74.30044903587992,
+        148.40947984616736
+      ],
+      [
+        62.908378846742835,
+        136.68086478486208,
+        166.39677018535798,
+        184.00003064882713
+      ],
+      [
+        214.668922233379,
+        246.5234124433281,
+        200.64317992904066,
+        73.5192263975147
+      ]
+    ],
+    "centroid301": [
+      -44.29827393124589,
+      88.54936656534873
+    ],
+    "centroid302": [
+      46.82450503958658,
+      71.21479612078389
+    ]
+  }
+}

@@ -7,6 +7,7 @@ const programs={
   fivedemos:{label:['Five Demos','五次示范'],dir:'fivedemos',physics:'mj42'},
   motion:{...rgb,label:['Motion JEPA','动态 JEPA'],dir:'motion'},
   jepa2265:rgb,
+  'green-j':{...rgb,label:['Satori · JEPA','Satori · JEPA'],dir:'green-j'},
   jepa1827:{label:['geraldpeng6 · RGB','geraldpeng6 · RGB'],dir:'gerald',physics:'mj42',runtime:'python',finish:true},
   jepa1593:{...rgb,alias:'jepa2265'},
   evojepa:{label:['zirui · 2,867 B','zirui · 2,867 B'],dir:'evojepa',physics:'mj42',runtime:'python',finish:true},
@@ -49,4 +50,4 @@ const programs={
 };
 export const tables=Object.freeze(Object.assign(Object.create(null),programs));
 export const visibleTables=Object.keys(programs).filter(id=>!tables[id].alias);
-export const tableParams=['task','rule','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue','servo','golfPy','arm','sight','roster'];
+export const tableParams=['paint','task','rule','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue','servo','golfPy','arm','sight','roster'];

@@ -3479,5 +3479,25 @@
         "积木特征点跟踪"
       ]
     }
+  ],
+  "pipette-rack": [
+    {
+      "kind": "x",
+      "source": "https://x.com/Janebek_EE/status/2138664138725351654",
+      "label": [
+        "A missed insertion, a toppled rack and both arms trying again",
+        "插孔偏移、架子翻倒与双臂重试"
+      ]
+    }
+  ],
+  "narcissus": [
+    {
+      "kind": "x",
+      "source": "https://x.com/xjincaox/status/2133591803135729966",
+      "label": [
+        "Mosaics on a physical YAM workstation",
+        "YAM 双臂真机拼图"
+      ]
+    }
   ]
 }

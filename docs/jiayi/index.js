@@ -452,6 +452,9 @@ function discussion(){
          '翁家翌在两条回复里谈到另一次实验。这里运行 Hugging Face 的公开程序，可以看多个 Python 模块为同一条消息提出不同回答。')]
     ]],
     [t('Related discussions','延伸讨论'),[
+      ['functional-choice',t('Which density functional fits this complex?','怎样给配合物挑选密度泛函？'),['X','Weng’s question'],false,
+       t('Duan reports that after five rounds the rule beat a neural recommender on the familiar split, then lost on experimental structures. Weng asks which published results a coding agent could tackle next.',
+         'Duan 报告，经过五轮迭代，规则在原分布上胜过神经网络推荐器，换成实验测得的结构后落后。翁家翌据此提问，还有哪些论文里的任务可以交给编程智能体？')],
       ['vercel-racing',t('Vercel Racing Club · Writing a driver','Vercel Racing Club · 编写赛车程序'),['Discussion','Weng’s post'],false,
        t('JZ links to a racing experiment. Eight models write Rust drivers, run test races and use telemetry to improve when to brake or overtake. You can race the resulting drivers on Vercel’s site.',
          'JZ 提到一项赛车实验。八个模型各自编写 Rust 驾驶程序，试跑后用遥测记录改进刹车和超车时机。在 Vercel 的网站上可以和这些程序同场比赛。')],
@@ -503,6 +506,7 @@ function discussion(){
             link(t('Hardware setup','真机设置'),urls['Hardware trials'])]:
           id==='elf3'?pair(...keys,original,t('Hardware footage','真机录像')):
           keys[1]==='Weng’s post'?pair(...keys,t('Reply','回复'),t('Weng’s post','翁家翌原帖')):
+          id==='functional-choice'?pair(...keys,t('Duan’s experiment','Duan 的实验'),t('Weng’s question','翁家翌的提问')):
           id==='skydio'?pair(...keys,original,t('Weng’s pen spinner','翁家翌的转笔程序')):
           id==='jepa4993'?pair(...keys,t('Liu’s reply','Liu 的回复'),t('Weng’s criteria','翁家翌的评测条件')):
           id==='penscript'?pair(...keys,original,t('Weng’s reply','翁家翌回复')):

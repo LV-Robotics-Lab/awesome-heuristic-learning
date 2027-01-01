@@ -1,0 +1,19 @@
+{
+  "repo": "SatoriYoukai/heuristic-learning-studies",
+  "sha": "a7840d81a6b70946462dbfd37bf03eb76f6cdbc7",
+  "files": {
+    "edits/301.py": "8f0225d38459bedbcd3d88f5a078408352f11bf7b7d6e3236fcb1a202ad8d84d",
+    "edits/302.py": "fcac0d342402f8fa86ba7ecb150b7201d4cdf1079677fa7046262724c9df11c5",
+    "edits/303.py": "a0ab7d9a22e060c479380e3412d27882e3ee2009eafaf8d12f8d9bf7487ed23c",
+    "edits/304.py": "d20fa9a61a37ea536a655c86dfe65a7e3a010890d7751796f4ce4252587e30a1",
+    "edits/305.py": "2a576d5fe56a9824995e08eed8c53845e91dce5b82327d6f59df99f38ab4d59c",
+    "edits/306.py": "3930aadaae7ce878f343b40cefb87349bed3b3a467eaee9ea1f2a7410fe2daa8",
+    "edits/307.py": "1569e584ebbd49ad1d1237526626202faf8980e8e07f9446165cd95b8aee8c67",
+    "edits/308.py": "fe9b700db110adef52a88a9e870d18ee9501ede3ab1198df7d979ff59b3ccb64",
+    "edits/LICENSE": "29c72e5f131b7988971e572019e3e047468b202d4c3e0608457d00070d809131",
+    "trials.csv": "8a020999a50aef34eef454cc47a8fe75380aa293b164bfc1258c5f5a30124085",
+    "recount.py": "e12f2d15126364f79efa5fd21d7fc5a6bb6f3505f150e42774ecfa0ccc2a9c22",
+    "README.md": "39eef105c8accd95bf5822bdc7c7e18a371836a19884471783d5ccbfdbe18e11"
+  },
+  "baseline": "dda25febf82a5268db50dfce63e8400ccc6c4543075b3d0483989eca0dba9c21"
+}

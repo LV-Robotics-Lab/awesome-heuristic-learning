@@ -1478,5 +1478,174 @@
         "Ghosh 说明灵感来自翁家翌并提到搜索过程，尚不清楚搜索依据何种反馈比较候选步态。"
       ]
     }
+  },
+  {
+    "id": "card-libero",
+    "category": "control",
+    "name": [
+      "CARD on LIBERO",
+      "CARD 的 LIBERO 控制器"
+    ],
+    "author": "oceans",
+    "year": 2026,
+    "summary": [
+      "At the first step the front camera adjusts the waypoints for the instruction. The arm then follows a smooth path using its measured pose.",
+      "第一步，程序根据指令选择路点，再用前置相机修正位置。随后机械臂依靠实测位姿沿平滑路径运动。"
+    ],
+    "detail": [
+      "The wrist image arrives at the Python interface but goes unused. Timing determines when the gripper opens. The demo lists 40 tasks with 50 starts each and reports 97.10% on its native benchmark. The browser runs the built-in policy in JavaScript and edited code in Python.",
+      "Python 接口接收腕部图像，但程序未使用。夹爪按时序开合。演示列出 40 个任务，每个有 50 个开局，原生基准报告成功率 97.10%。浏览器内置策略以 JavaScript 执行，修改后的代码以 Python 执行。"
+    ],
+    "links": {
+      "Code": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/libero/policy.py",
+      "Author demo": "https://card.fayo.ai/libero/",
+      "Task list": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/libero/sim/tasks.json",
+      "Benchmark display": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/libero/assets/main.js",
+      "X": "https://x.com/haohaihong1/status/2138746512645750923"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/haohaihong1/status/2138746512645750923",
+      "why": [
+        "The author links these demos in a challenge to Weng. The published policy shows how it uses the image and the measured pose. Its development process remains undocumented.",
+        "作者在向翁家翌征题时链接了这组演示。公开策略显示图像和实测位姿如何参与控制，尚未说明策略的开发过程。"
+      ]
+    },
+    "size": "2,964 B"
+  },
+  {
+    "id": "card-humanoid",
+    "category": "control",
+    "name": [
+      "CARD Humanoid",
+      "CARD 人形行走"
+    ],
+    "author": "oceans",
+    "year": 2026,
+    "summary": [
+      "The controller with the higher normal reward is easier to knock over. The balance variant reads two more observation values and keeps moving after stronger pushes.",
+      "常规奖励更高的控制器更容易被推倒。平衡版多读两个观测值，受更大推力后仍能继续行走。"
+    ],
+    "detail": [
+      "On Gymnasium Humanoid-v5, the author reports mean rewards of 9,182.44 and 9,027.05 across 1,280 episodes per variant. A separate test applies one 95 N push for 90 ms to the torso. With matched seeds, times and directions, the 992-byte policy completes 166/1,024 episodes without falling. The 991-byte version completes 1,011/1,024. Each episode lasts up to 1,000 steps.",
+      "在 Gymnasium Humanoid-v5 中，作者给出的两版平均奖励分别为 9,182.44 和 9,027.05，每版 1,280 局。单独的扰动测试对躯干施加一次 95 N 推力，持续 90 毫秒。匹配种子、时刻和方向后，992 字节版不摔倒并走满 1,000 步的有 166/1,024 局，991 字节版有 1,011/1,024 局。"
+    ],
+    "links": {
+      "Code": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/humanoid/policy.py",
+      "Author demo": "https://card.fayo.ai/humanoid/",
+      "Balance": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/humanoid/balance.py",
+      "Push results": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/humanoid/assets/main.js",
+      "X": "https://x.com/haohaihong1/status/2138746512645750923"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/haohaihong1/status/2138746512645750923",
+      "why": [
+        "Both programs expose the gains applied to left and right joint signals. The published comparison leaves open how the author chose them.",
+        "两版程序都公开了如何用增益处理左右关节信号。现有对照没有说明作者如何确定这些增益。"
+      ]
+    },
+    "size": "992 B / 991 B"
+  },
+  {
+    "id": "card-quickdraw",
+    "category": "generation",
+    "name": [
+      "CARD QuickDraw",
+      "CARD 草图续画"
+    ],
+    "author": "oceans",
+    "year": 2026,
+    "summary": [
+      "The program reads the strokes drawn so far and proposes lines to finish a cat, a face or a bicycle.",
+      "程序读取已经画好的笔画，补上余下的线条，完成猫、人脸或自行车。"
+    ],
+    "detail": [
+      "The author starts from 2,500 sketches per category, retaining 25%, 50% or 75% of each sketch by stroke length. A separate classifier assigns the intended category to 80.06% of the 22,500 completions. Abstentions count as misses. The score measures whether a machine recognizes the object.",
+      "作者为每一类选取 2,500 张草图，按笔画长度分别保留 25%、50% 和 75%。独立分类器在 22,500 次补画中认对类别的比例为 80.06%，拒识也计为错误。该指标衡量机器能否辨认出物体。"
+    ],
+    "links": {
+      "Code": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/quickdraw/policy.js",
+      "Author demo": "https://card.fayo.ai/quickdraw/",
+      "Evaluation": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/quickdraw/assets/main.js",
+      "X": "https://x.com/haohaihong1/status/2138746512645750923"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/haohaihong1/status/2138746512645750923",
+      "why": [
+        "The demo publishes a geometric completion program and describes the separate recognizer. How the completion rules were developed is unspecified.",
+        "演示公开了几何补画程序，说明了独立识别器的用途，尚未交代补画规则的开发方法。"
+      ]
+    },
+    "size": "4,096 B"
+  },
+  {
+    "id": "card-animated-drawings",
+    "category": "recognition",
+    "name": [
+      "CARD Animated Drawings",
+      "CARD 手绘人物关节点估计"
+    ],
+    "author": "oceans",
+    "year": 2026,
+    "summary": [
+      "From one drawing, the program locates 13 body joints and separates the character from the background. The demo uses those predictions to move the drawing.",
+      "程序从单张手绘图中定位 13 个人体关节点，并把人物从背景中分离。演示利用这些预测驱动人物运动。"
+    ],
+    "detail": [
+      "On 1,024 held-out drawings, the author reports 79.53% of joints within 10% of the longer side of the figure box. Foreground masks reach 75.98% mean intersection over union. The 8,192 bytes cover the image analysis script. The demo supplies the animation separately.",
+      "作者在 1,024 张留出手绘图上报告，79.53% 的关节点误差不超过人物框长边的 10%，前景掩码平均交并比为 75.98%。8,192 字节指图像分析脚本，演示另行提供动画。"
+    ],
+    "links": {
+      "Code": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/animated-drawings/card.js",
+      "Author demo": "https://card.fayo.ai/animated-drawings/",
+      "Evaluation": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/animated-drawings/assets/main.js",
+      "Motion credits": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/animated-drawings/licenses/NOTICE.txt",
+      "X": "https://x.com/haohaihong1/status/2138746512645750923"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/haohaihong1/status/2138746512645750923",
+      "why": [
+        "The author provides an executable script and numerical results. The available page leaves the design and revision process open.",
+        "作者给出了可执行脚本和数值成绩，现有页面尚未说明设计和迭代过程。"
+      ]
+    },
+    "size": "8,192 B"
+  },
+  {
+    "id": "card-inhand",
+    "category": "control",
+    "name": [
+      "CARD InHand",
+      "CARD 掌中操控"
+    ],
+    "author": "oceans",
+    "year": 2026,
+    "summary": [
+      "A simulated hand adjusts its fingers to known object shapes. Tap the hand to disturb the grasp, or the object to switch shapes.",
+      "仿真手根据已知的物体外形调整手指姿态。点手可以扰动抓握，点物体可以换一个形状。"
+    ],
+    "detail": [
+      "The controller receives the object geometry and reads the clock and selected position and velocity values. The simulation updates every millisecond and cycles through 12 objects. A tap on the hand applies a 140-step disturbance. The demo gives no success rate.",
+      "控制器直接获得物体几何，并读取时钟、部分位置和速度值。仿真每毫秒更新一次，依次展示 12 个物体。点击手部会施加持续 140 步的扰动。演示未给出成功率。"
+    ],
+    "links": {
+      "Code": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/inhand/policy.js",
+      "Author demo": "https://card.fayo.ai/",
+      "Simulation": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/inhand/motion.js",
+      "Objects": "https://github.com/oceanhao/card/blob/05f2c48645414e1b64509d19d5993e33662a9d34/inhand/show.js",
+      "X": "https://x.com/haohaihong1/status/2138746512645750923"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://x.com/haohaihong1/status/2138746512645750923",
+      "why": [
+        "The public demo exposes both the control function and the physics loop. No revision history or scored trial protocol accompanies the example.",
+        "公开演示展示了控制函数和物理循环。该示例尚未给出策略迭代记录或计分试验方案。"
+      ]
+    },
+    "size": "853 B"
   }
 ]

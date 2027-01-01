@@ -313,6 +313,11 @@ window.postLinks = {
     "Author reply": "https://x.com/manifrold/status/2138023239444308110",
     "Weng’s post": "https://x.com/Trinkle23897/status/2137820380375261663"
   },
+  "functional-choice": {
+    "X": "https://x.com/chenru_duan/status/2138813105027285353",
+    "Author’s reference": "https://x.com/chenru_duan/status/2138813514454380823",
+    "Weng’s question": "https://x.com/Trinkle23897/status/2138824366423257484"
+  },
   "life": {
     "Code": "https://github.com/Open-SSI/life.zip",
     "Context": "https://x.com/yibo_02/status/2137397696864342398",

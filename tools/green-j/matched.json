@@ -1,0 +1,317 @@
+{
+  "chrome": "159.0.8154.113",
+  "paint": "EPJA",
+  "cases": 18,
+  "commands": 409725,
+  "frames": 221,
+  "exact": 0,
+  "maxAbsolute": 1.1102230246251565e-15,
+  "results": [
+    {
+      "layout": 84,
+      "edit": "yq",
+      "commands": 28651,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "0c5b52c4a736ecd6861845ffdd4e2cc704d5c8c4e735b9c6d3cb760024e6dbe0",
+      "native": "425a4fa5b6f702d24ab90115b05dca104e97c61efe54f4380c8faf61a3bd22ac",
+      "browser": "909d3df1f1bb7d59600bea1390006a14411a0ada9c9cb18f306d14bd161d8b8b",
+      "unequal": 55063,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        1005,
+        8
+      ]
+    },
+    {
+      "layout": 84,
+      "edit": "301",
+      "commands": 11959,
+      "frames": 7,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "1a5f76804e0af5bf48c8798a1b3f0657337341e4d659d974291786750beddd7a",
+      "native": "8bef3f499fd59b21591f634ac59f681b931f48a03693745f78a1d74e54b54f2a",
+      "browser": "c471e1c176dd140b9ca36cc057b3efb0a0513d53fe92074b5a00b1458e69c099",
+      "unequal": 22800,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        1115,
+        1
+      ]
+    },
+    {
+      "layout": 84,
+      "edit": "302",
+      "commands": 28651,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "0c5b52c4a736ecd6861845ffdd4e2cc704d5c8c4e735b9c6d3cb760024e6dbe0",
+      "native": "425a4fa5b6f702d24ab90115b05dca104e97c61efe54f4380c8faf61a3bd22ac",
+      "browser": "909d3df1f1bb7d59600bea1390006a14411a0ada9c9cb18f306d14bd161d8b8b",
+      "unequal": 55063,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        1005,
+        8
+      ]
+    },
+    {
+      "layout": 84,
+      "edit": "303",
+      "commands": 28651,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "0c5b52c4a736ecd6861845ffdd4e2cc704d5c8c4e735b9c6d3cb760024e6dbe0",
+      "native": "425a4fa5b6f702d24ab90115b05dca104e97c61efe54f4380c8faf61a3bd22ac",
+      "browser": "909d3df1f1bb7d59600bea1390006a14411a0ada9c9cb18f306d14bd161d8b8b",
+      "unequal": 55063,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        1005,
+        8
+      ]
+    },
+    {
+      "layout": 84,
+      "edit": "304",
+      "commands": 19356,
+      "frames": 9,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "a859d3162ac0aaa97e48851cc275fe73510cbd4a5b8151bdd334b055ac909d93",
+      "native": "ecf830c4270864d943fa1ebc671801ff0a0c5d63b3f35668f346aa82664c824b",
+      "browser": "33cd4e026425d6c4f7f30969d909ffb6ff29770fb650cae9f1dd8196bca4fa63",
+      "unequal": 44708,
+      "maxAbsolute": 1.1102230246251565e-15,
+      "at": [
+        17025,
+        8
+      ]
+    },
+    {
+      "layout": 84,
+      "edit": "305",
+      "commands": 28651,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "0c5b52c4a736ecd6861845ffdd4e2cc704d5c8c4e735b9c6d3cb760024e6dbe0",
+      "native": "425a4fa5b6f702d24ab90115b05dca104e97c61efe54f4380c8faf61a3bd22ac",
+      "browser": "909d3df1f1bb7d59600bea1390006a14411a0ada9c9cb18f306d14bd161d8b8b",
+      "unequal": 55063,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        1005,
+        8
+      ]
+    },
+    {
+      "layout": 84,
+      "edit": "306",
+      "commands": 11959,
+      "frames": 7,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "1a5f76804e0af5bf48c8798a1b3f0657337341e4d659d974291786750beddd7a",
+      "native": "8bef3f499fd59b21591f634ac59f681b931f48a03693745f78a1d74e54b54f2a",
+      "browser": "c471e1c176dd140b9ca36cc057b3efb0a0513d53fe92074b5a00b1458e69c099",
+      "unequal": 22800,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        1115,
+        1
+      ]
+    },
+    {
+      "layout": 84,
+      "edit": "307",
+      "commands": 28651,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "0c5b52c4a736ecd6861845ffdd4e2cc704d5c8c4e735b9c6d3cb760024e6dbe0",
+      "native": "425a4fa5b6f702d24ab90115b05dca104e97c61efe54f4380c8faf61a3bd22ac",
+      "browser": "909d3df1f1bb7d59600bea1390006a14411a0ada9c9cb18f306d14bd161d8b8b",
+      "unequal": 55063,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        1005,
+        8
+      ]
+    },
+    {
+      "layout": 84,
+      "edit": "308",
+      "commands": 12428,
+      "frames": 20,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "0a3c7c060bd5d6ca1022d8f18715f3dabe7ce20cc2f311be1a18a37e006a38b3",
+      "native": "831f520fe01f88eaedae5ae72fddce98e7827bdb211fcbb7054bac4db3b2ca37",
+      "browser": "5d522e9ae47b2f6c04b9806aed627f486df9706e13eddd0aee002cd020849850",
+      "unequal": 22785,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        5230,
+        8
+      ]
+    },
+    {
+      "layout": 6,
+      "edit": "yq",
+      "commands": 28455,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "f001901953342ca42279e22106263a25ad80095e50ee6184e61584871252ae84",
+      "native": "b6cf36516e82ed2e262789523249428e162290eb27f7038cb330f12984709212",
+      "browser": "f9ad0bc7c6587c84274252ce6dae1ec06d20bdb240774dabebb8f0941cf0999d",
+      "unequal": 61883,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        12444,
+        9
+      ]
+    },
+    {
+      "layout": 6,
+      "edit": "301",
+      "commands": 14201,
+      "frames": 8,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "030cedbd19ab4895ba420fd67b53e3cca1b0a67d24dbc0f1f2bf3dc7c3615c64",
+      "native": "da21371db132e83db1bc2b21a3bdb4ab5cc6fc511b06ee6cc1cd8709468104e8",
+      "browser": "a68ddf8600002bab9b0f9de081202ef6e12c0a2de83f088751792d6f48eba063",
+      "unequal": 27077,
+      "maxAbsolute": 6.661338147750939e-16,
+      "at": [
+        3566,
+        9
+      ]
+    },
+    {
+      "layout": 6,
+      "edit": "302",
+      "commands": 28455,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "f001901953342ca42279e22106263a25ad80095e50ee6184e61584871252ae84",
+      "native": "b6cf36516e82ed2e262789523249428e162290eb27f7038cb330f12984709212",
+      "browser": "f9ad0bc7c6587c84274252ce6dae1ec06d20bdb240774dabebb8f0941cf0999d",
+      "unequal": 61883,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        12444,
+        9
+      ]
+    },
+    {
+      "layout": 6,
+      "edit": "303",
+      "commands": 28455,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "f001901953342ca42279e22106263a25ad80095e50ee6184e61584871252ae84",
+      "native": "b6cf36516e82ed2e262789523249428e162290eb27f7038cb330f12984709212",
+      "browser": "f9ad0bc7c6587c84274252ce6dae1ec06d20bdb240774dabebb8f0941cf0999d",
+      "unequal": 61883,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        12444,
+        9
+      ]
+    },
+    {
+      "layout": 6,
+      "edit": "304",
+      "commands": 22950,
+      "frames": 10,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "2dc63bd4575c1f2adc5d6f5f0b155268c42bdb30158b7ca09574600964c24e56",
+      "native": "5032da3c492fb196442407e58a158601ee392265156984e3d361fabd973e8dcf",
+      "browser": "b5b6079a7d4706d857a180a145b845c951206e322a06572b263c5faa9e75d54a",
+      "unequal": 48346,
+      "maxAbsolute": 1.1102230246251565e-15,
+      "at": [
+        12887,
+        2
+      ]
+    },
+    {
+      "layout": 6,
+      "edit": "305",
+      "commands": 28455,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "f001901953342ca42279e22106263a25ad80095e50ee6184e61584871252ae84",
+      "native": "b6cf36516e82ed2e262789523249428e162290eb27f7038cb330f12984709212",
+      "browser": "f9ad0bc7c6587c84274252ce6dae1ec06d20bdb240774dabebb8f0941cf0999d",
+      "unequal": 61883,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        12444,
+        9
+      ]
+    },
+    {
+      "layout": 6,
+      "edit": "306",
+      "commands": 14201,
+      "frames": 8,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "030cedbd19ab4895ba420fd67b53e3cca1b0a67d24dbc0f1f2bf3dc7c3615c64",
+      "native": "da21371db132e83db1bc2b21a3bdb4ab5cc6fc511b06ee6cc1cd8709468104e8",
+      "browser": "a68ddf8600002bab9b0f9de081202ef6e12c0a2de83f088751792d6f48eba063",
+      "unequal": 27077,
+      "maxAbsolute": 6.661338147750939e-16,
+      "at": [
+        3566,
+        9
+      ]
+    },
+    {
+      "layout": 6,
+      "edit": "307",
+      "commands": 28455,
+      "frames": 13,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "f001901953342ca42279e22106263a25ad80095e50ee6184e61584871252ae84",
+      "native": "b6cf36516e82ed2e262789523249428e162290eb27f7038cb330f12984709212",
+      "browser": "f9ad0bc7c6587c84274252ce6dae1ec06d20bdb240774dabebb8f0941cf0999d",
+      "unequal": 61883,
+      "maxAbsolute": 8.881784197001252e-16,
+      "at": [
+        12444,
+        9
+      ]
+    },
+    {
+      "layout": 6,
+      "edit": "308",
+      "commands": 17141,
+      "frames": 22,
+      "equalCalls": true,
+      "equalRGB": true,
+      "rgb": "6c07e63f66c8d09a6afd89d188417d88d3b58e0690d9124f268e80e4ea7c07f9",
+      "native": "4bef3c676a160cc820db328b672b8988ebd2f729e6ef8e465af51537b5e872bd",
+      "browser": "56d8f2e7e17d9d94b605d4122259f239d09ab87ce0d33ad8abe1af5fb2802a16",
+      "unequal": 37343,
+      "maxAbsolute": 6.661338147750939e-16,
+      "at": [
+        13426,
+        2
+      ]
+    }
+  ]
+}

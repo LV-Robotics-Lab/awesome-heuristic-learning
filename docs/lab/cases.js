@@ -42,6 +42,7 @@ window.labCases = {
   mmpga:['Home robot','公寓整理','york1to · MMPGA','500 Hz','mmpga'],
   motion:['Tabletop','桌面操作','Motion JEPA · PiPER','1,951 B','physics'],
   jepa2265:['PiPER','PiPER','Brian · RGB','2,265 B','physics'],
+  'green-j':['Green J','绿 J','Satori · PiPER','4,063 B','physics'],
   jepa1827:['PiPER','双臂操作','geraldpeng6 · RGB','1,827 B','physics'],
   jepa1593:['PiPER','PiPER','JEPA RGB','1,593 B','physics'],
   'jepa-jiufeng':['PiPER','PiPER','Trinkle · INTACT','3,767 B','physics'],
