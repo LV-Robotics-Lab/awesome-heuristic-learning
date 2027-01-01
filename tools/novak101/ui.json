@@ -1,0 +1,188 @@
+{
+  "chrome": "159.0.8154.113",
+  "sources": "local",
+  "cases": [
+    {
+      "label": "pictures",
+      "nvLayout": "300",
+      "nvGeometry": "v2",
+      "nvProgram": "v2",
+      "nvBits": "0",
+      "nvTime": "0.3000000000000002",
+      "nvHeight": "-0.003329152290740149",
+      "nvPeak": "0",
+      "nvTick": "0",
+      "nvLine": "50",
+      "nvVerdict": ""
+    },
+    {
+      "label": "morphology",
+      "nvLayout": "300",
+      "nvGeometry": "v2",
+      "nvProgram": "v2",
+      "nvBits": "0",
+      "nvTime": "0.3000000000000002",
+      "nvHeight": "-0.003329152290740149",
+      "nvPeak": "0",
+      "nvTick": "0",
+      "nvLine": "29",
+      "nvVerdict": ""
+    },
+    {
+      "label": "inner",
+      "nvLayout": "300",
+      "nvGeometry": "v2",
+      "nvProgram": "v2",
+      "nvBits": "3",
+      "nvTime": "7.659999999999378",
+      "nvHeight": "0.03926130906260532",
+      "nvPeak": "0.04419699886822836",
+      "nvTick": "368",
+      "nvLine": "74",
+      "nvVerdict": ""
+    },
+    {
+      "label": "raised",
+      "nvLayout": "300",
+      "nvGeometry": "v2",
+      "nvProgram": "v2",
+      "nvBits": "3",
+      "nvTime": "9.359999999999795",
+      "nvHeight": "31.849869430404894",
+      "nvPeak": "31.849869430404894",
+      "nvTick": "453",
+      "nvLine": "74",
+      "nvVerdict": ""
+    },
+    {
+      "label": "block",
+      "nvLayout": "300",
+      "nvGeometry": "v1",
+      "nvProgram": "v1",
+      "nvBits": "3",
+      "nvTime": "7.539999999999392",
+      "nvHeight": "0.060426049211250506",
+      "nvPeak": "0.060426049211250506",
+      "nvTick": "362",
+      "nvLine": "74",
+      "nvVerdict": ""
+    },
+    {
+      "label": "gap",
+      "nvLayout": "300",
+      "nvGeometry": "v2",
+      "nvProgram": "v1",
+      "nvBits": "0",
+      "nvTime": "7.539999999999392",
+      "nvHeight": "-0.003329152290718984",
+      "nvPeak": "0",
+      "nvTick": "362",
+      "nvLine": "74",
+      "nvVerdict": ""
+    },
+    {
+      "label": "miss",
+      "nvLayout": "300",
+      "nvGeometry": "v2",
+      "nvProgram": "v1",
+      "nvBits": "0",
+      "nvTime": "9.759999999999929",
+      "nvHeight": "-0.003329152290779855",
+      "nvPeak": "0",
+      "nvTick": "473",
+      "nvLine": "74",
+      "nvVerdict": ""
+    },
+    {
+      "label": "failed",
+      "nvLayout": "300",
+      "nvGeometry": "v2",
+      "nvProgram": "v1",
+      "nvBits": "0",
+      "nvTime": "23.439999999997887",
+      "nvHeight": "-0.0033291522906850456",
+      "nvPeak": "0",
+      "nvTick": "1157",
+      "nvLine": "109",
+      "nvVerdict": "false"
+    },
+    {
+      "label": "placed",
+      "nvLayout": "300",
+      "nvGeometry": "v2",
+      "nvProgram": "v2",
+      "nvBits": "4",
+      "nvTime": "21.679999999998863",
+      "nvHeight": "2.9966708477092796",
+      "nvPeak": "50.68317831418854",
+      "nvTick": "1069",
+      "nvLine": "109",
+      "nvVerdict": "true"
+    },
+    {
+      "label": "low-lift",
+      "nvLayout": "302r",
+      "nvGeometry": "v2",
+      "nvProgram": "v1",
+      "nvBits": "4",
+      "nvTime": "22.959999999998153",
+      "nvHeight": "2.9966708477092787",
+      "nvPeak": "33.077154597225956",
+      "nvTick": "1133",
+      "nvLine": "109",
+      "nvVerdict": "false"
+    },
+    {
+      "label": "reverse",
+      "nvLayout": "302r",
+      "nvGeometry": "v2",
+      "nvProgram": "v2",
+      "nvBits": "0",
+      "nvTime": "0.3000000000000002",
+      "nvHeight": "-0.003329152290717577",
+      "nvPeak": "0",
+      "nvTick": "0",
+      "nvLine": "52",
+      "nvVerdict": ""
+    }
+  ],
+  "sizes": {
+    "overview": {
+      "width": 1263.796875,
+      "height": 726,
+      "viewport": 1420,
+      "overflow": []
+    },
+    "narrow-score": {
+      "width": 327.59375,
+      "height": 1054,
+      "viewport": 360,
+      "overflow": []
+    },
+    "narrow-axes": {
+      "width": 341.25,
+      "height": 1054,
+      "viewport": 375,
+      "overflow": []
+    },
+    "narrow-arm": {
+      "width": 354.890625,
+      "height": 1054,
+      "viewport": 390,
+      "overflow": []
+    },
+    "narrow-vision": {
+      "width": 327.59375,
+      "height": 1054,
+      "viewport": 360,
+      "overflow": []
+    },
+    "narrow-contact": {
+      "width": 341.25,
+      "height": 1054,
+      "viewport": 375,
+      "overflow": []
+    }
+  },
+  "external": []
+}

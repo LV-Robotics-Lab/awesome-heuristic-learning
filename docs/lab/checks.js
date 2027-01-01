@@ -166,12 +166,24 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The same seeds can produce different trajectories. With only 0.15 mm of clearance per side, native passed 26/33 attempts and Chrome passed 33/37. A failed first swap can stop the group. Hardware results are separate.',
       '同一种子也可能走出不同轨迹。将单侧间隙缩至 0.15 毫米后，原生通过 26/33 次，Chrome 通过 33/37 次。首轮失败可能提前终止一组，两端尝试数因而不同。真机报告另列。'),
     'so101/README.md','so101/checks.json',t('Paired runs','逐组对照'));
+  if(id==='novak101')return row(t('SO-101 · The missing gap','SO-101 · 碰撞体里的空槽'),
+    t('Native Python and Chrome agree on 180/180 verdicts. With the initial policy, a solid proxy passed 40/40 unrotated trials. Replacing that proxy with two lugs gave 0/40. The final policy passed all 45 two-lug trials, including five half-turns.',
+      '原生 Python 与 Chrome 的 180 局判定一致。初版策略在单块模型上通过 40/40 个正向开局，换成双耳后通过 0/40。末版策略在双耳上通过 45/45 局，含 5 个反向开局。'),
+    t('Each run starts from two native RGB images. Both releases and two crossed tests run the actual grasp and placement in MuJoCo. The largest part coordinate difference was 0.039 mm or less. Both hardware attempts reported before the final update failed.',
+      '每局读取两幅原生 RGB 图。两版原程序和两个交叉组合都在 MuJoCo 中实际抓放。零件坐标分量的最大差异小于 0.039 毫米。作者在最后修改前报告的两次真机尝试均失败。'),
+    'novak101/README.md','novak101/checks.json',t('180 runs','180 局对照'));
   if(id==='ruhl')return row(t('RUHL · Synthetic conveyor regression','RUHL · 传送带合成输入回归测试'),
     t('Native Python and Chrome passed 16 parameterized tests with identical RGB inputs and 785 issued joint commands in the same order. The largest tool-center coordinate difference was below 0.000082 mm.',
       '本机 Python 与 Chrome 都通过了 16 个参数化用例。RGB 输入完全一致，785 条关节指令的顺序相同，工具中心坐标的最大差异小于 0.000082 mm。'),
     t('The author’s tests control the images and some aperture readings. These checks cover perception, timing and commanded poses. They do not simulate grasp forces or reproduce an Isaac Sim success rate.',
       '原用例生成画面并指定部分夹具开口反馈。这里核对视觉、时序和指令位姿，没有模拟抓取力，也未复测 Isaac Sim 成功率。'),
     'ruhl/README.md','ruhl/checks.json',t('Per-test differences','逐用例差异'));
+  if(id==='hl879')return row(t('Jason Wen · HL879 · Point clouds','Jason Wen · HL879 · 点云'),
+    t('HL879 passed 71,970 of 72,000 native trials. We matched the published failures in all 40 groups. Unrounded action digests differed in every group. The environment checks gripper geometry. The arm meshes only illustrate motion.',
+      '原生 HL879 在 72,000 局中通过 71,970 局。40 组的失败编号和原因均与作者记录相同，未舍入动作日志的摘要均不同。环境检查夹爪几何条件，机械臂外观只用来展示运动。'),
+    t('Across five programs and 8,308 browser checks, verdicts, camera reads and gripper choices matched Python. The largest numeric action difference was below 2 × 10⁻¹³. Among these checks are 7,500 trials with a common seed set and ±0.4 mm of extra height noise.',
+      '五版程序共核对 8,308 局，和 Python 的成败、观测次数、夹爪选择一致。动作参数最大差异小于 2 × 10⁻¹³。其中 7,500 局使用共同种子并给高度叠加 ±0.4 毫米噪声。'),
+    'hl879/README.md','hl879/cells.csv',t('Per-condition results','各条件结果'));
   if(id==='retry')return row('EXP-002 · Marc Puig · MuJoCo 4.2',
     t('Five rules share 100 starts under two visibility conditions. The first pick delivered 42 blocks. All five rules delivered the other 58 on retry. The judge requires all eight corners to stay inside the bin for 500 ticks.',
       '5 条规则共用 100 个开局，每局测试两种可见性。首次送达 42 个方块，5 条规则都在重试时送达余下的 58 个。八个角必须在箱内连续停留 500 拍才能达标。'),
@@ -782,10 +794,10 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
 
   if(id==='jepa-jiufeng'&&task==='jepa'&&['fixed','side','reset_only','reset'].includes(revision))
     return row(t('INTACT · 384 letter layouts','INTACT · 384 个换位布局'),
-      t('The author measured 89 successes with fixed assignments, 46 when choosing by position alone, 156 when retracting alone and 378 when combining the two changes. Each version ran on the same 384 starts.',
-        '作者在同一组 384 个开局上测试四版。固定分工通过 89 次，只按抓点分工通过 46 次，只增加撤臂通过 156 次，两项合用通过 378 次。'),
-      t('The policy reads one archived RGB image. MuJoCo recomputes every movement and checks the final placement five times. On 01-PAJE only the combined version passed in Chrome.',
-        '策略读取一张原始开局图。MuJoCo 重新计算每次运动，最后连续检查五次。在 Chrome 复算的 01-PAJE 开局，只有两项合用才通过。'),
+      t('Native MuJoCo and Chrome matched all 1,536 published outcomes. On the same 384 starts, fixed assignments passed 89, choosing by position alone passed 46, retraction alone passed 156 and both changes passed 378.',
+        '原生 MuJoCo 和 Chrome 均与作者的 1,536 局判定一致。同样的 384 个开局，固定分工通过 89 次，只按抓点分工通过 46 次，只增加撤臂通过 156 次，两项合用通过 378 次。'),
+      t('The policy reads one archived RGB image. MuJoCo recomputes every movement and checks the final placement five times. Across the four versions, 1,327 command traces matched after rounding and 209 differed.',
+        '策略读取一张原始开局图。MuJoCo 重新计算每次运动，最后连续检查五次。量化后的指令摘要有 1,327 局吻合，209 局存在差异。'),
       'jepalive/arms/README.md','jepalive/arms/trials.csv');
   if(id==='jepa-jiufeng')return row('PiPER · Trinkle × INTACT',
     t('Chrome matched native MuJoCo on the outcome and duration of all 15 runs, including 12 published starts and three extra pairings. Fourteen runs also matched every Python line visit and camera timestamp.',

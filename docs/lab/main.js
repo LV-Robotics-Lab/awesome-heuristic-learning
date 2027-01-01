@@ -35,13 +35,13 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {handControls} from './wuji/controls.js?v=armm2';
-import {attachChecks} from './checks.js?v=handoff1';
+import {attachChecks} from './checks.js?v=anu2';
 import {g1Family} from './g1flip/controls.js?v=gw1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=handoff1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=handoff1';
+import {tables,visibleTables,tableParams} from './tables.js?v=anu2';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=stack1';
@@ -461,13 +461,13 @@ function choose(id,scroll=false,restore=null){
     if(expanded&&!custom)panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
-  if(gauges||classicGolf||['domino','skydio','promptpo','baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','ruhl','word-switch','pushjepa','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
+  if(gauges||classicGolf||['domino','skydio','promptpo','baxter','walk977','go2','o1','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','ftlc','inkmatch','emnist','pybot','pixel','hlimage','imagenet','flow','ocr','maskless','codefield','rps','billiards','so101','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','boneseed','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
     const walk=id==='go2'&&new URLSearchParams(location.search).get('walk');
     const zou4=walk==='gerald',hits=walk==='hits';
-    import('./'+(gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='g1-dishes'?'dishes':id)+'/index.js?v='+(classicGolf?'rgbg1':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
+    import('./'+(gauges?'classic/gauges':classicGolf?'classic-golf':hits?'go2/hits':zou4?'go2/gerald':id==='g1-dishes'?'dishes':id)+'/index.js?v='+(classicGolf?'rgbg1':id==='hl879'?'anu2':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='pixel'?'golf1':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -542,7 +542,9 @@ function choose(id,scroll=false,restore=null){
           }
         }
         if(id==='so101')panel.querySelector('.so-title')?.replaceWith(tablePicker(id));
+        if(id==='novak101')panel.querySelector('.nv-title')?.replaceWith(tablePicker(id));
         if(id==='ruhl')panel.querySelector('.rh-title')?.replaceWith(tablePicker(id));
+        if(id==='hl879')panel.querySelector('.anu-title')?.replaceWith(tablePicker(id));
         if(id==='retry')panel.querySelector('.rp-title')?.replaceWith(tablePicker(id));
         if(id==='pushjepa')panel.querySelector('.pj-title')?.replaceWith(tablePicker(id));
         if(id==='word-switch')panel.querySelector('.ws-title')?.replaceWith(tablePicker(id));

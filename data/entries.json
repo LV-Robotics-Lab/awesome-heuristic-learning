@@ -709,6 +709,48 @@
     }
   },
   {
+    "id": "s10piper",
+    "category": "control",
+    "name": [
+      "S10 + PiPER · Moving the arm and base together",
+      "S10 + PiPER · 轮足与机械臂协同"
+    ],
+    "author": "Yutian Zhang and collaborators",
+    "year": 2026,
+    "summary": [
+      "The S10 rolls, side-steps and climbs with a robot arm on its back. A program uses joint readings and a body gyroscope to coordinate the wheels, legs and arm.",
+      "S10 背着机械臂前进、横移、爬坡。程序读取关节状态和机身陀螺仪，协调四个轮子、四条腿与机械臂。"
+    ],
+    "links": {
+      "Code": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper",
+      "X": "https://x.com/StuYt1111/status/2138682794179981569",
+      "Challenge reply": "https://x.com/RunhanH/status/2138781631284494794",
+      "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
+      "Video": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/docs/figures/paired.mp4",
+      "Policy": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/s10/motion.py",
+      "Arm": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/s10/arm.py",
+      "Training": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/docs/training.md",
+      "Tasks": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/configs/curriculum.json",
+      "Agent trace": "https://huggingface.co/datasets/HL-locomotion/heuristic-learning-agent-trace/tree/e414a7de3d441749064aa7d978854da85be83fee"
+    },
+    "detail": [
+      "The agent edits the motion rules. A search compares simulated trials, adjusting the timing of leg lifts and wheel speeds on stairs. Twelve MuJoCo lessons cover turning, ramps, three steps in each direction and reaching. In the moving reach test the arm tracks a point without a payload.",
+      "智能体修改动作规则，搜索程序通过仿真测试调整上台阶时抬腿的时机和轮速。12 项 MuJoCo 任务包括转向、斜坡、上下三级台阶和末端跟踪。边走边伸臂时跟踪的是一个目标点，手上没有负载。"
+    ],
+    "note": [
+      "The authors report a successful first hardware run. The video aligns a simulation trace with hardware footage by motion phase. It cannot establish the commands sent at every tick or a success rate over ten frozen trials.",
+      "作者报告首次上机成功。视频按动作阶段对齐了仿真程序的变量和真机画面。由此无法核对实机每拍的指令，也无法推得冻结策略连续十次的成功率。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/28fbd5e117419906d35743f1d8ffe5d4e6b76558/README.md",
+      "why": [
+        "The authors describe Heuristic Learning and release both the search procedure and the motion policy.",
+        "作者明确采用启发式学习，公开了搜索过程和运动控制策略。"
+      ]
+    }
+  },
+  {
     "id": "jethexa",
     "category": "control",
     "name": [
@@ -727,8 +769,9 @@
       "Evaluation": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/PROTOCOL.md",
       "Gazebo": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/evidence/holdout/summary.json",
       "Hardware trials": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/evidence/hardware/trials.csv",
-      "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
-      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/jethexa"
+      "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/jethexa",
+      "X": "https://x.com/Mhqing24665/status/2138666568511082513"
     },
     "detail": [
       "Both versions passed the three development starts in Gazebo. The lowest 100 ms mean speed rose from −8.50 to +33.97 mm/s. All ten held-out simulations passed. The program emits 18 position targets every 20 ms from the clock alone. All 108,180 target values in ten hardware logs match the source. Distance and intervention were unverified and there was no recording of the trials, so the hardware success rate is unknown.",
@@ -2902,7 +2945,8 @@
       "Report": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/REPORT.md",
       "First trial": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/real_zeroshot.jsonl",
       "Revision": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/real_iter1.jsonl",
-      "Holdout": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/holdout_iter2.jsonl"
+      "Holdout": "https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/holdout_iter2.jsonl",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/novak101"
     },
     "detail": [
       "The first two hardware attempts failed, first with glare and an orientation ambiguity, then with a grasp inside the slot. After correcting the geometry the author reports 45/45 in simulation. The linked holdout contains 20 of those simulations. A physical retest is still needed.",
@@ -2915,7 +2959,11 @@
         "The SO-101 study documents how physical failures led to changes in vision, collision geometry and grasp selection.",
         "这项 SO-101 实验记录了实机失败如何促使作者修改视觉、碰撞几何和抓取点。"
       ]
-    }
+    },
+    "note": [
+      "Keep the first policy fixed. Replacing the solid block with two tabs changes the result from 40/40 to 0/40 on forward starts. The revised grasp passes all 40. Chrome matched native MuJoCo on all 180 simulation outcomes, including reversed parts.",
+      "保持初版策略，把实心碰撞体换成两个凸耳，正向 40 局从全过变成全失败。改抓内侧凸耳后恢复到 40/40。包含反向开局在内，Chrome 和原生 MuJoCo 共 180 局仿真判定一致。"
+    ]
   },
   {
     "id": "cruzr-pin",
@@ -3364,17 +3412,17 @@
     "id": "locomotion-challenge",
     "category": "discovery",
     "name": [
-      "Real-robot locomotion challenge",
-      "真机运动控制挑战"
+      "Real-world manipulation and locomotion",
+      "真机操作与运动控制挑战"
     ],
     "author": "Jiayi Weng",
     "year": 2026,
     "summary": [
-      "How well does a gait transfer from simulation? Weng asks teams to report the first hardware success rate and how often real trials led them to change the code.",
-      "仿真里跑通的步态，第一次上真机能成功多少次？翁家翌邀请团队公开零样本迁移成功率，以及根据真机反馈改过几次策略。"
+      "How much of the world does a simulator need to capture for a robot to grasp an object or climb a step? Jiayi Weng asks for the first hardware success rate and the number of revisions prompted by real trials. He welcomes failed transfers too.",
+      "仿真要还原哪些细节，机器人才能抓住物体、迈上台阶？翁家翌邀请大家公开首次上机的成功率、根据真机反馈修改策略的次数，也欢迎分享仿真成功而真机失败的案例。"
     ],
     "links": {
-      "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
+      "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
       "Simulation question": "https://x.com/mike_chong_zh/status/2138392118817444317",
       "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261",
       "On hardware safeguards": "https://x.com/Trinkle23897/status/2138423369695723567",
@@ -3384,19 +3432,19 @@
       "Day 0 simulation": "https://x.com/patricklee90/status/2138607458885173559"
     },
     "detail": [
-      "A public coding model may iterate entirely in simulation. Show a failure, the edit it prompted and the measured change. Disclose the full control stack, including SDK and environment calls. State estimation, motor control and PD loops are allowed. A neural walking controller hidden behind an API is ruled out. Use the same policy on hardware, allowing interface changes and sensor calibration. Patrick Lee reports 10/10 on normal ground, 10/10 on slippery ground and 1/10 after a sideways push. The simulated robot stayed upright but veered off course.",
-      "可用公开大模型全程在仿真中改程序。展示一次失败、智能体据此做出的修改和改后的实测变化。运动逻辑要逐层公开，包括环境与 SDK 内部。允许状态估计、底层电机控制和 PD，禁用包括原厂接口和硬编码权重在内的神经网络运动策略。真机运行同一策略，可适配接口、标定传感器。Patrick Lee 报告的第一轮 MuJoCo 测试中，普通地面和滑地各通过 10/10，侧推仅通过 1/10。机器人没摔倒，却偏离了路线。"
+      "The revised challenge covers manipulation as well as locomotion. Use a public coding model. Show what failed, what the model changed in response and how the outcome changed. The entire search can run in simulation. Identify which physical details mattered on hardware. Disclose every layer of the policy, including motion logic in the SDK and simulator. The rules exclude neural controllers, including a vendor’s built-in walking network. State estimation, PD and low-level motor control are allowed.",
+      "新版把操作也纳入了挑战。使用公开大模型，展示哪次试验失败、模型据此改了哪段程序、效果如何。整个搜索可以在仿真中进行。上机后说明哪些物理细节影响了结果。逐层公开策略，包括 SDK 和环境里的运动逻辑。禁用神经网络控制器，包括原厂接口里的步行网络。允许状态估计、PD 和底层电机控制。"
     ],
     "note": [
-      "Define success before testing and freeze the policy. The default is at least 90% success over ten or more consecutive independent hardware trials with randomized starts. Special tasks can set a suitable criterion in advance. Publish the commit, setup, evaluation code and every trial, including failures. Show the submitted policy running unassisted on hardware. Report the initial transfer rate separately from later revisions.",
-      "先定义成功，再冻结策略。通常需随机初始化，连续做至少 10 次独立真机试验，成功率不低于 90%。特殊任务可事先另定合理标准。公开提交版本、仿真环境、运行配置、评测代码和含失败的全部记录，用视频等证据核对真机确由提交的策略自主控制。首次迁移成功率与真机反馈后的改动分开报告。"
+      "Freeze the policy and define success in advance. The usual target is at least 90% across ten or more consecutive independent hardware trials with randomized starts. Special tasks may set a suitable test in advance. Publish the commit, simulator, setup, evaluation code and all trials, including failures. Show the same policy running autonomously on video, with only interface and calibration changes. Report first transfer separately from later updates.",
+      "事先定义成功并冻结策略。默认要求随机初始化，连续做至少 10 次独立真机试验，成功率不低于 90%。特殊任务可事先另定合理标准。公开代码版本、仿真环境、运行配置、评测代码与含失败的完整记录。视频要能证明真机由同一策略自主控制，仅适配接口、标定传感器。分别报告零样本迁移结果和依据真机反馈作出的修改。"
     ],
     "scope": {
       "kind": "benchmark",
-      "source": "https://x.com/Trinkle23897/status/2138391328027443515",
+      "source": "https://x.com/Trinkle23897/status/2138731170716414161",
       "why": [
-        "These are the challenge rules. A simulation score alone cannot establish performance on a physical robot.",
-        "这里列的是挑战规则。单凭仿真得分无法判断真机表现。"
+        "The earlier invitation focused on locomotion. These criteria also apply to manipulation. A simulation score tells us how a particular model behaved. The hardware trials test transfer.",
+        "早期征集以运动控制为主，新版也邀请操作任务参加。仿真成绩描述模型里的结果，迁移表现要看真机记录。"
       ]
     }
   },
@@ -4387,7 +4435,8 @@
       "Evaluation": "https://github.com/anu-teams/HL879/blob/d742a987f79183792566332c5af82c930cd83063/HL879.zip",
       "Report": "https://github.com/anu-teams/HL879/blob/d742a987f79183792566332c5af82c930cd83063/README.md",
       "Hardware plans": "https://x.com/JW17582/status/2138647469462622625",
-      "Video": "https://github.com/anu-teams/HL879/releases/tag/v2"
+      "Video": "https://github.com/anu-teams/HL879/releases/tag/v2",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/hl879"
     },
     "detail": [
       "The first four tasks are letters, a cube turn, marker insertion and closing the case over one earbud. The fifth chains three tasks. Disturbance recovery happens inside the letter task. The author reports 71,970 passes in 72,000 runs across 40 groups. Some height-noise settings reuse the same starts. The simulator evaluates geometric grasps. The video reconstructs arm motion separately.",
@@ -4402,7 +4451,11 @@
       ]
     },
     "size": "879 B",
-    "topic": "solved-jepa"
+    "topic": "solved-jepa",
+    "note": [
+      "Watch the ninth paired sequence. After the letters move, HL879 leaves one in the wrong place. N5 passes on the same start. Both programs run in Python. The simulator checks geometric grasp conditions and the display reconstructs how the arms reach the commands.",
+      "对比配对组的第 9 号连做开局。字母移位后，HL879 最终有一个位置出错，切到 N5 则通过。两版都运行 Python 原程序。仿真按夹爪几何判定，画面按实际指令呈现手臂动作。"
+    ]
   },
   {
     "id": "code2jepa",
@@ -4830,8 +4883,8 @@
       "五项任务的 4,430 B 版本通过了全部 88 次有记录的试验，另有 12 次记录不全。另一组实验固定字母朝向，在同样的 384 个换位布局上，按字母固定分工的 4,805 B 版通过 89 个。只改成按抓点选臂通过 46 个，只加撤臂动作通过 156 个。两者结合的 4,810 B 版通过 378 个。"
     ],
     "note": [
-      "Task ID supplied; narrow randomized poses, known disturbance schedule, independent simulation. No 99% reliability or hardware claim.",
-      "提供任务 ID；有限的随机位姿、已知扰动时程、独立仿真。不支持 99% 可靠性或真机结论。"
+      "The four versions receive the task ID and one RGB frame. Native MuJoCo and Chrome each matched all 1,536 published verdicts. Small trajectory differences remain. The timing of disturbances in the separate five-task experiment is known in advance.",
+      "四版都接收任务编号和一张开局图。原生 MuJoCo 和 Chrome 均与作者的 1,536 个判定逐一吻合，轨迹存在数值差异。另一组五任务实验的扰动时刻已知。"
     ],
     "links": {
       "Code": "https://github.com/ZhiyaoWen999/intact-zero-5kb",
@@ -7149,7 +7202,7 @@
       "Report": "https://jiahuilei.com/blog/heuristic-mimic/",
       "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
       "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
-      "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
+      "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
       "Hardware video": "https://x.com/JiahuiLei1998/status/2138449133363200409"
     },
     "detail": [

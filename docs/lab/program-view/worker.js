@@ -5,6 +5,7 @@ const ctrl=new AbortController();
 async function handle({type,id,seq,payload,count,untilCycle}){
   if(type==='boot'){
     const module=id==='swiftvo'?await import('../swiftvo/engine.js'):
+      id==='hl879'?await import('../hl879/engine.js?v=anu2'):
       id==='retry'?await import('../retry/engine.js?v=retry1'):
       id==='domino'?await import('../domino/engine.js?v=dom1'):
       id==='inkmatch'?await import('../inkmatch/engine.js?v=inkmatch1'):
@@ -16,6 +17,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='baxter'?await import('../baxter/engine.js'):
       id==='g1nav'?await import('../g1nav/engine.js'):
       id==='boneseed'?await import('../boneseed/engine.js'):
+      id==='novak101'?await import('../novak101/engine.js?v=novak1'):
       id==='so101'?await import('../so101/engine.js'):
       id==='ruhl'?await import('../ruhl/engine.js'):
       id==='word-switch'?await import('../word-switch/engine.js'):
@@ -28,7 +30,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='wake-score'?await import('../wake-score/engine.js'):
       id==='lambda-star'?await import('../lambda-star/engine.js'):
       id==='nlp-rules'?await import('../nlp-rules/engine.js'):await import('../table-grid/engine.js');
-    driver=id==='promptpo'?await module.init(ctrl.signal,payload):await module.init(ctrl.signal);
+    driver=id==='promptpo'||id==='novak101'?await module.init(ctrl.signal,payload):await module.init(ctrl.signal);
     postMessage({type:'ready',info:driver.info});
     return;
   }

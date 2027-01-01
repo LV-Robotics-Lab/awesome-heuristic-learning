@@ -8,7 +8,7 @@ The letters start in the order **PAJE** on the table. The program always picks *
 
 The [experiment](https://github.com/ZhiyaoWen999/intact-zero-5kb/blob/0df5431e7e44b763e40d9a66d12c296a73e6da48/ARMS_PROTOCOL.md) uses 16 sets of four starting slots. Each slot has up to 12 mm of jitter on each horizontal axis. All 24 permutations use the same slots within a set. The letters keep their original orientations. Every version sees the same 384 layouts. Byte counts cover the full five-task Python files.
 
-| Pick by | After release | Policy | Bytes | Author’s passes out of 384 |
+| Pick by | After release | Policy | Bytes | Passes per runtime out of 384 |
 | --- | --- | --- | ---: | ---: |
 | Letter | Hover | `fixed` | 4,805 | 89 |
 | Grasp position | Hover | `side` | 4,821 | 46 |
@@ -26,7 +26,9 @@ The spatial rule assigns a positive estimated x coordinate to the right hand. Re
 
 ## Local comparison
 
-On [01-PAJE](trials.csv), the published, native and Chrome verdicts matched for each of the four policies. Only the combined change passed. The largest final error was 1.55 mm. Each browser run matched its native counterpart on all 16,912 command values after quantization to 10⁻⁷. The 384-layout scores above come from the author's records.
+The author, native MuJoCo and Chrome agreed on all five checks in [all 1,536 runs](trials.csv). On 01-PAJE only the combined change passed. The largest final error for that run was 1.55 mm.
+
+For 1,327 runs the browser and native runtimes produced the same digest over 16,912 command values quantized to 10⁻⁷. The other 209 runs had different digests. The largest absolute differences in the measured errors across runs were 4.87 mm and 5.08°. The pass counts agree even where the trajectories diverge.
 
 The CSV keeps the upstream, native and browser measurements separate. Four-position fields are ordered J, E, P, A. A check bit represents all four letters together. Targets are hashed as signed little-endian 32-bit integers before actuator clipping. The local model built on macOS has SHA-256 `a1cc537930e0976adea3a1f1de5ef600790403a33725016edf6b13fca550ac81`. Its XML differs from the locked Linux build. The checker verifies the other locked source files, first frames, initial states and all four policy identities. Small changes in contact arithmetic can affect final positions.
 
@@ -38,13 +40,13 @@ With Python 3.12, NumPy 2.6.0, SciPy 1.18.1 and MuJoCo 3.4.0 installed, prepare 
 git clone https://github.com/ZhiyaoWen999/intact-zero-5kb.git /tmp/intact
 git -C /tmp/intact checkout 0df5431e7e44b763e40d9a66d12c296a73e6da48
 (cd /tmp/intact && python -m zipfile -e piper.zip . && python build.py jepa)
-python tools/jepalive/arms/native.py /tmp/intact /tmp/arms --layout 01-PAJE
-node tools/jepalive/arms/browser.mjs http://127.0.0.1:4293/ /tmp/arms/browser.jsonl 384 '' 01-PAJE
-python tools/jepalive/arms/compare.py /tmp/intact /tmp/arms /tmp/paired.csv --layout 01-PAJE
+python tools/jepalive/arms/native.py /tmp/intact /tmp/arms
+node tools/jepalive/arms/browser.mjs http://127.0.0.1:4293/ /tmp/arms/browser.jsonl
+python tools/jepalive/arms/compare.py /tmp/intact /tmp/arms /tmp/paired.csv
 ```
 
-Remove `--layout 01-PAJE` and the last three arguments of the Node command for the full 1,536 trials per runtime. Both runners resume by layout and policy within the same environment. Use a new output directory after any code or dependency change. The published outcomes enter the comparison only after both runners have finished.
+For a short check, append `--layout 01-PAJE` to both Python runner commands and `384 '' 01-PAJE` to the Node command. Both runners resume by layout and policy within the same environment. Use a new output directory after any code or dependency change. The published outcomes enter the comparison only after both runners have finished.
 
 ## 中文说明
 
-PAJE 是起始排列，双臂始终依次抓取 J、E、P、A。先保持悬停，只切换选臂规则，再改成松手回位，对照同一开局。位置规则只决定用哪只手，撤臂决定上一只手会停在哪里。初始图像来自作者保存的仿真相机，策略只看一次。之后的运动、碰撞和五次终局检查都由浏览器重新计算。表中是作者在固定朝向下的 384 组结果。逐项数据保留了各环境的独立判定。
+PAJE 是起始排列，双臂始终依次抓取 J、E、P、A。先保持悬停，只切换选臂规则，再改成松手回位，对照同一开局。位置规则只决定用哪只手，撤臂决定上一只手会停在哪里。初始图像来自作者保存的仿真相机，策略只看一次。之后的运动、碰撞和五次终局检查都由浏览器重新计算。四版各跑同一组 384 个固定朝向的开局。1,536 局的五次判定均与作者、原生 MuJoCo 和 Chrome 三方记录吻合。按 10⁻⁷ 量化，1,327 局的指令摘要一致，209 局不同。位置误差最大相差 4.87 毫米，角度误差最大相差 5.08°。

@@ -30,10 +30,17 @@ window.postLinks = {
     "X": "https://x.com/hayashiruu/status/2138532996290662698",
     "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852"
   },
+  "s10piper": {
+    "Code": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper",
+    "X": "https://x.com/StuYt1111/status/2138682794179981569",
+    "Challenge reply": "https://x.com/RunhanH/status/2138781631284494794",
+    "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161"
+  },
   "jethexa": {
     "Code": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/policy.py",
     "Hardware trials": "https://github.com/haiqingma989-cell/JetHexa-HL/blob/166a07ab60b2ce587ebdfb74ff2a7c3b2a24ee3a/evidence/hardware/trials.csv",
-    "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515"
+    "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
+    "X": "https://x.com/Mhqing24665/status/2138666568511082513"
   },
   "mnist": {
     "154 B": "https://x.com/MilesCranmer/status/2137236204248764563",
@@ -128,7 +135,7 @@ window.postLinks = {
     "Original post": "https://x.com/hackthecycle/status/2138411241450492192"
   },
   "locomotion-challenge": {
-    "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
+    "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
     "Simulation question": "https://x.com/mike_chong_zh/status/2138392118817444317",
     "Weng’s reply": "https://x.com/Trinkle23897/status/2138392604522025261",
     "On hardware safeguards": "https://x.com/Trinkle23897/status/2138423369695723567",
@@ -275,7 +282,7 @@ window.postLinks = {
     "Hardware trials": "https://github.com/JiahuiLei/Heuristic-Mimic/blob/c419088d525d664a3a7426128deb498cd56528f8/README.md#L62",
     "X": "https://x.com/JiahuiLei1998/status/2138340814963290158",
     "Challenge reply": "https://x.com/JiahuiLei1998/status/2138442816787497203",
-    "Challenge": "https://x.com/Trinkle23897/status/2138391328027443515",
+    "Challenge": "https://x.com/Trinkle23897/status/2138731170716414161",
     "Hardware video": "https://x.com/JiahuiLei1998/status/2138449133363200409"
   },
   "elf3": {

@@ -34,7 +34,9 @@ const programs={
   'one-miss':{label:['Panda · Throw','Panda · 投球'],dir:'throw',physics:'mj42',custom:true,finish:true},
   'make-it-miss':{label:['Misakago · Five','Misakago · 五项'],dir:'missfive',physics:'mj42',runtime:'python',custom:true,finish:true},
   so101:{label:['SO-101 · Two tasks','SO-101 · 两项任务'],dir:'so101',custom:true},
+  novak101:{label:['SO-101 · Printed part','SO-101 · 打印件'],dir:'novak101',custom:true},
   ruhl:{label:['RUHL · Conveyor','RUHL · 传送带'],dir:'ruhl',custom:true},
+  hl879:{label:['HL879 · Point cloud','HL879 · 点云'],dir:'hl879',runtime:'python',custom:true,finish:true},
   retry:{label:['Pick and retry · EXP-002','抓取重试 · EXP-002'],dir:'retry',physics:'mj42',runtime:'python',custom:true,finish:true},
   pushjepa:{label:['Runze Lv · Push JEPA','Runze Lv · 推字'],dir:'pushjepa',physics:'mj315',runtime:'python',custom:true,finish:true},
   'word-switch':{label:['Angrycain · Spell','Angrycain · 改词'],dir:'word-switch',physics:'mj42',custom:true,finish:true},
@@ -47,4 +49,4 @@ const programs={
 };
 export const tables=Object.freeze(Object.assign(Object.create(null),programs));
 export const visibleTables=Object.keys(programs).filter(id=>!tables[id].alias);
-export const tableParams=['task','rule','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue','servo','golfPy','arm','sight'];
+export const tableParams=['task','rule','revision','layout','shift','offset','fixture','draw','push','seed','depth','mix','pose','actor','pair','cue','servo','golfPy','arm','sight','roster'];

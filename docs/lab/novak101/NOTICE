@@ -1,0 +1,20 @@
+SO-101 model and workpiece
+==========================
+
+TheRobotStudio SO-ARM100 / SO-101 and Hugging Face LeRobot.
+Model and tabletop simulation by AidenNovak, via
+https://github.com/AidenNovak/so101-hl-sim2real/tree/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/model
+and https://github.com/AidenNovak/so101-hl-sim2real/tree/e0b8abfb97cac32814b76272ed99e280f450586d/model
+
+Apache License 2.0, reproduced in LICENSE for the model assets.
+so101_new_calib_camera.xml is unchanged. Its original Onshape reference is preserved.
+The compiled binary model contains the original triangle meshes, including the
+rotation-pitch part, and simulation constants. The browser version uses lossless
+compression and per-layout patches, and strips desk texture bytes before packing.
+Initial RGB inputs are rendered by running the original simulator. The interactive
+inspection camera, materials and contact overlays are gallery additions.
+
+This model notice does not apply to the upstream Python programs. Those programs,
+calibration and the separate source texture are retrieved with integrity checks
+from the upstream revisions or selected by the reader locally. No hardware driver
+is requested. See tools/novak101 for source digests, version details and checks.
