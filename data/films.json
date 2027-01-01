@@ -3549,5 +3549,36 @@
         "三路相机同步观察"
       ]
     }
+  ],
+  "nanoheuristic": [
+    {
+      "kind": "x",
+      "source": "https://x.com/JinWeiyang18434/status/2138771790138892291",
+      "label": [
+        "Trained models in orange, Python programs in blue",
+        "橙色为训练模型，蓝色为 Python 程序"
+      ]
+    }
+  ],
+  "robodojo-gen12": [
+    {
+      "kind": "x",
+      "source": "https://x.com/tonyzhu/status/2138844659518709783",
+      "label": [
+        "RoboDojo simulation · original demonstration",
+        "RoboDojo 仿真原片"
+      ]
+    }
+  ],
+  "g1bike": [
+    {
+      "kind": "video",
+      "url": "https://storage.googleapis.com/bycrux-gallery-public/research/thinking-faster/videos/test-plain/solid-bolted-1.mp4",
+      "source": "https://by-crux.github.io/thinking-faster/videos.html",
+      "label": [
+        "Bolted e-bike · 12.00 s",
+        "骑手固定 · 电动车 12.00 秒"
+      ]
+    }
   ]
 }

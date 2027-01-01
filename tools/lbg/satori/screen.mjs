@@ -52,6 +52,15 @@ try{
     assert.ok(s.hud.includes(c.score.toFixed(2)),s.hud);
   }
   console.log('Start 72050',cases.length,'controllers');
+  await mode.selectOption('20');
+  await seed.selectOption('72615');
+  assert.match(await q('.blurb').first().innerText(),/16,650,617/);
+  await click('.lt-split');assert.equal((await data()).split,'42');
+  await click('.lt-rule');assert.equal((await data()).rule,'119');
+  await click('.lt-finish');
+  const late=await data();
+  assert.equal(late.b,'landed');assert.equal(late.a,'impact');
+  await snap('last-tree');
   await mode.selectOption('21');
   assert.equal(await seed.locator('option').count(),Object.keys(choices).length);
   for(const [id,path] of Object.entries(choices)){

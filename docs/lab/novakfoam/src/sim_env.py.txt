@@ -1,0 +1,365 @@
+# [INPUT] sim_world、policy、calib_sim.json、MuJoCo 3.15.0
+# [OUTPUT] 严格纯视觉盲测留出集评估（JSONL 遥测与三视角 H.264 录像）
+# [POS] JEPA 字母重排仿真闭环评测器
+# [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
+"""Strict vision-only MuJoCo evaluator for the shared JEPA rearrangement policy.
+
+Policy receives ONLY rendered top_cam BGR frames + 6-axis joint angles + calib_sim.json.
+Evaluator independently checks both vision-based criteria AND MuJoCo ground-truth poses
+(uprightness R[2,2] > 0.98, true XY/yaw error, steady-state settle over >= 1.0 s).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import subprocess
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+import cv2
+import mujoco as mj
+import numpy as np
+
+import policy
+import sim_world
+
+OUT_DIR = Path(__file__).resolve().parent
+VIDEOS_DIR = OUT_DIR / "videos"
+CTRL_HZ = 50
+MAX_RAD_S = 2.0  # Smooth joint velocity limit matching real STS3215 (~210-260 ticks/s)
+
+
+def sample_scrambled_poses(seed: int) -> Dict[str, Tuple[float, float, float]]:
+    """Sample collision-free randomized 4-letter layouts inside the golden workspace.
+
+    Every seed guarantees:
+      - Random non-identity slot permutation (never already J E P A)
+      - Random XY perturbation + random large rotations (including 180-deg flips & tilts)
+      - >= 18 mm OBB clearance between all pairs
+      - Every letter inside the golden reach envelope (R <= 218 mm)
+    """
+    rng = np.random.default_rng(seed)
+    base_slots = [
+        (148.0, 126.0),
+        (148.0, 52.0),
+        (148.0, -28.0),
+        (148.0, -118.0),
+    ]
+    for _ in range(500):
+        perm = list(rng.permutation(policy.LETTERS))
+        if tuple(perm) == policy.LETTERS:
+            continue
+        poses: Dict[str, Tuple[float, float, float]] = {}
+        ok = True
+        for lbl, (bx, by) in zip(perm, base_slots):
+            placed = False
+            for _ in range(40):
+                x = bx + float(rng.uniform(-16.0, 16.0))
+                y = by + float(rng.uniform(-14.0, 14.0))
+                # Full 360-deg variety of orientations: arbitrary angles, inverted, sideways
+                yaw = policy.wrap_deg(float(rng.uniform(-180.0, 180.0)))
+                if hypot_r := math.hypot(x, y):
+                    if hypot_r < 118.0 or hypot_r > 220.0:
+                        continue
+                cs = policy._obb_corners(x, y, lbl, yaw, pad=0.0)
+                if cs[:, 0].min() < 104.0 or cs[:, 0].max() > 265.0 or abs(cs[:, 1]).max() > 190.0:
+                    continue
+                if any(policy._obb_overlap((x, y, yaw), lbl, op, ol, margin=11.0) for ol, op in poses.items()):
+                    continue
+                poses[lbl] = (round(x, 1), round(y, 1), round(yaw, 1))
+                placed = True
+                break
+            if not placed:
+                ok = False
+                break
+        if ok:
+            return poses
+    raise RuntimeError(f"Failed to sample non-overlapping poses for seed {seed}")
+
+
+def _gt_letter_poses(m: mj.MjModel, d: mj.MjData) -> Dict[str, dict]:
+    """Evaluator-only ground truth (NEVER passed to policy.py!)."""
+    out = {}
+    for lbl in policy.LETTERS:
+        bid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, f"letter_{lbl}")
+        pos = d.xpos[bid] * 1000.0
+        rmat = d.xmat[bid].reshape(3, 3)
+        yaw_deg = math.degrees(math.atan2(rmat[1, 0], rmat[0, 0]))
+        out[lbl] = {
+            "x": float(pos[0]), "y": float(pos[1]), "z": float(pos[2]),
+            "yaw": float(policy.wrap_deg(yaw_deg)),
+            "upright": float(rmat[2, 2]),
+        }
+    return out
+
+
+class TriVideoWriter:
+    def __init__(self, path: Path, fps: int = 25):
+        self.path = path
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.writer = cv2.VideoWriter(
+            str(path), cv2.VideoWriter_fourcc(*"avc1"), float(fps), (1280, 720)
+        )
+        if not self.writer.isOpened():
+            raise OSError(f"Failed to open H.264 VideoWriter for {path}")
+
+    def write(self, top_bgr, front_bgr, side_bgr, label: str = ""):
+        # Compose clean 1280x720 3-view mosaic: TOP big left (854x480) + FRONT/SIDE right + banner
+        canvas = np.zeros((720, 1280, 3), dtype=np.uint8)
+        top_r = cv2.resize(top_bgr, (854, 480))
+        front_r = cv2.resize(front_bgr, (426, 240))
+        side_r = cv2.resize(side_bgr, (426, 240))
+        canvas[120:600, 0:854] = top_r
+        canvas[120:360, 854:1280] = front_r
+        canvas[360:600, 854:1280] = side_r
+        cv2.putText(canvas, "TOP (Policy Input)", (14, 146), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 230, 120), 2)
+        cv2.putText(canvas, "FRONT", (868, 146), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (255, 220, 0), 2)
+        cv2.putText(canvas, "SIDE", (868, 386), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (255, 220, 0), 2)
+        if label:
+            cv2.putText(canvas, label, (18, 66), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (245, 245, 245), 2)
+        self.writer.write(canvas)
+
+    def close(self):
+        self.writer.release()
+
+
+def run_episode(
+    seed: int,
+    calib: dict,
+    video_path: Optional[Path] = None,
+    max_moves: int = 100,
+) -> dict:
+    rng = np.random.default_rng(seed + 9999)
+    init_poses = sample_scrambled_poses(seed)
+    # Lightweight Sim2Real Domain Randomization (physics, Z height, actuator droop/backlash, vision/calib)
+    fric = float(rng.uniform(0.70, 1.30))          # +-30% friction
+    dens = float(rng.uniform(196.0, 364.0))        # +-30% mass/density
+    lgain = float(rng.uniform(0.86, 1.14))         # brightness drift
+    board_z_mm = float(rng.uniform(-2.0, 2.0))     # +-2 mm mat surface height error
+    cam_jx = float(rng.uniform(-2.5, 2.5))         # +-2.5 mm hand-eye projection noise
+    cam_jy = float(rng.uniform(-2.5, 2.5))
+    # Joint gravity droop / gear backlash bias (+-0.8 deg pan/wrist, +-0.6 deg shoulder/elbow)
+    q_bias = np.array([
+        rng.uniform(-math.radians(0.8), math.radians(0.8)),
+        rng.uniform(-math.radians(0.6), math.radians(0.6)),
+        rng.uniform(-math.radians(0.6), math.radians(0.6)),
+        rng.uniform(-math.radians(0.8), math.radians(0.8)),
+        rng.uniform(-math.radians(1.0), math.radians(1.0)),
+    ], dtype=float)
+    # Subtle RGB white-balance gain & localized glare/shadow patch parameters
+    wb_bgr = rng.uniform(0.93, 1.07, size=(1, 1, 3)).astype(np.float32)
+    glare_cx = int(rng.integers(240, 1040))
+    glare_cy = int(rng.integers(140, 580))
+    glare_amp = float(rng.uniform(-16.0, 22.0))
+    glare_sig = float(rng.uniform(90.0, 180.0))
+    yy, xx = np.mgrid[0:720, 0:1280].astype(np.float32)
+    glare_map = (glare_amp * np.exp(-((xx - glare_cx) ** 2 + (yy - glare_cy) ** 2) / (2.0 * glare_sig ** 2)))[:, :, None]
+
+    m = sim_world.build_model(
+        init_poses,
+        friction_scale=fric,
+        density=dens,
+        light_gain=lgain,
+        board_z_mm=board_z_mm,
+        cam_xy_jitter_mm=(cam_jx, cam_jy),
+    )
+    d = mj.MjData(m)
+    park_q = np.array(calib["park_q_rad"], dtype=float)
+    d.qpos[:6] = park_q
+    d.ctrl[:6] = park_q
+    for _ in range(200):
+        mj.mj_step(m, d)
+
+    ren_top = mj.Renderer(m, height=720, width=1280)
+    ren_sub = mj.Renderer(m, height=360, width=640) if video_path else None
+    writer = TriVideoWriter(video_path, fps=25) if video_path else None
+    substeps = max(1, int(round(1.0 / (CTRL_HZ * m.opt.timestep))))
+
+    def render_top() -> np.ndarray:
+        ren_top.update_scene(d, camera="top_cam")
+        bgr = cv2.cvtColor(ren_top.render(), cv2.COLOR_RGB2BGR).astype(np.float32)
+        bgr = np.clip(bgr * wb_bgr + glare_map, 0.0, 255.0).astype(np.uint8)
+        return bgr
+
+    def record_frame(banner: str):
+        if writer is None:
+            return
+        top_bgr = render_top()
+        ren_sub.update_scene(d, camera="front_cam")
+        front_bgr = cv2.cvtColor(ren_sub.render(), cv2.COLOR_RGB2BGR)
+        ren_sub.update_scene(d, camera="side_cam")
+        side_bgr = cv2.cvtColor(ren_sub.render(), cv2.COLOR_RGB2BGR)
+        writer.write(top_bgr, front_bgr, side_bgr, banner)
+
+    def _apply_ctrl(q_cmd: np.ndarray, is_park: bool = False):
+        qc = q_cmd.copy()
+        if not is_park:
+            qc[:5] = np.clip(qc[:5] + q_bias, policy.LO[:5], policy.HI[:5])
+        d.ctrl[:6] = qc
+
+    def move_to_q(q_target: np.ndarray, hold_sec: float, stage: str, move_idx: int):
+        is_park = stage.endswith(":park")
+        q_start = d.ctrl[:6].copy()
+        max_dq = float(np.max(np.abs(q_target - q_start)))
+        dur = max(0.35, max_dq / MAX_RAD_S)
+        if stage.endswith(":grip_close") or stage.endswith(":grip_open"):
+            dur = max(dur, 0.40)
+        steps = max(2, int(round(dur * CTRL_HZ)))
+        for i in range(1, steps + 1):
+            u = i / steps
+            s = u * u * (3.0 - 2.0 * u)
+            _apply_ctrl(q_start + (q_target - q_start) * s, is_park=is_park)
+            for _ in range(substeps):
+                mj.mj_step(m, d)
+            if writer and i % 2 == 0:
+                record_frame(f"Sim Seed {seed} | Move {move_idx} | {stage}")
+        hsteps = max(1, int(round(hold_sec * CTRL_HZ)))
+        for i in range(hsteps):
+            _apply_ctrl(q_target, is_park=is_park)
+            for _ in range(substeps):
+                mj.mj_step(m, d)
+            if writer and i % 2 == 0:
+                record_frame(f"Sim Seed {seed} | Move {move_idx} | {stage}")
+
+    moves_log = []
+    session = policy.PolicySession(calib)
+    record_frame(f"Sim Seed {seed} | Initial Scrambled")
+    for move_idx in range(1, max_moves + 1):
+        # STRICT VISION-ONLY OBSERVATION
+        obs_bgr = render_top()
+        detected = policy.detect_letters(obs_bgr, calib)
+        plan = session.next_move(detected)
+        if plan is None:
+            break
+        wps = policy.move_waypoints(plan, session._effective_calib())
+        for stage, q_tgt, hsec in wps:
+            move_to_q(q_tgt, hsec, f"{plan.label}:{'STAGE' if plan.is_staging else 'GOAL'}:{stage}", move_idx)
+        after_det = policy.detect_letters(render_top(), calib)
+        b_lbl, a_lbl = detected.get(plan.label), after_det.get(plan.label)
+        d_mv = math.hypot(a_lbl["x"] - b_lbl["x"], a_lbl["y"] - b_lbl["y"]) if (b_lbl and a_lbl) else 0.0
+        moved_mm = session.observe_after_move(plan, detected, after_det, holding_ok=(d_mv >= 5.0))
+        moves_log.append({
+            "move": move_idx, "label": plan.label, "staging": plan.is_staging,
+            "grasp_idx": plan.grasp_idx, "moved_mm": round(moved_mm, 1),
+            "src": [round(v, 1) for v in plan.src_pose],
+            "dst": [round(v, 1) for v in plan.dst_pose],
+        })
+
+    # Steady-state 1.0 s settle verification
+    obs_t0 = render_top()
+    det_t0 = policy.detect_letters(obs_t0, calib)
+    gt_t0 = _gt_letter_poses(m, d)
+    settle_steps = int(round(float(calib["success_criteria"]["settle_sec"]) * CTRL_HZ))
+    for i in range(settle_steps):
+        for _ in range(substeps):
+            mj.mj_step(m, d)
+        if writer and i % 2 == 0:
+            record_frame(f"Sim Seed {seed} | Settling 1.0s")
+    obs_t1 = render_top()
+    det_t1 = policy.detect_letters(obs_t1, calib)
+    gt_t1 = _gt_letter_poses(m, d)
+
+    # Evaluate vision & ground-truth independently
+    vis_eval = policy.evaluate_detections(det_t1, calib)
+    gt_eval = policy.evaluate_detections(gt_t1, calib)
+    upright_ok = all(gt_t1[k]["upright"] > 0.98 and abs(gt_t1[k]["z"] - board_z_mm) < 4.5 for k in policy.LETTERS)
+    max_drift_mm = max(
+        (math.hypot(gt_t1[k]["x"] - gt_t0[k]["x"], gt_t1[k]["y"] - gt_t0[k]["y"]) for k in policy.LETTERS),
+        default=99.0,
+    )
+    max_drift_deg = max(
+        (abs(policy.wrap_deg(gt_t1[k]["yaw"] - gt_t0[k]["yaw"])) for k in policy.LETTERS),
+        default=99.0,
+    )
+    settle_ok = (max_drift_mm < 1.5) and (max_drift_deg < 1.5)
+    passed = bool(vis_eval["pass"] and gt_eval["pass"] and upright_ok and settle_ok)
+
+    if writer:
+        for _ in range(25):
+            record_frame(f"Sim Seed {seed} | {'PASS' if passed else 'FAIL'} | gt_pos<={gt_eval['max_pos_err_mm']}mm yaw<={gt_eval['max_yaw_err_deg']}deg")
+        writer.close()
+
+    ren_top.close()
+    if ren_sub:
+        ren_sub.close()
+
+    return {
+        "seed": seed,
+        "pass": passed,
+        "moves": len(moves_log),
+        "vision_pass": vis_eval["pass"],
+        "gt_pass": gt_eval["pass"],
+        "upright_ok": upright_ok,
+        "settle_ok": settle_ok,
+        "gt_max_pos_err_mm": gt_eval["max_pos_err_mm"],
+        "gt_max_yaw_err_deg": gt_eval["max_yaw_err_deg"],
+        "vis_max_pos_err_mm": vis_eval["max_pos_err_mm"],
+        "vis_max_yaw_err_deg": vis_eval["max_yaw_err_deg"],
+        "max_drift_mm": round(max_drift_mm, 3),
+        "dr": {
+            "friction_scale": round(fric, 3),
+            "density": round(dens, 1),
+            "board_z_mm": round(board_z_mm, 2),
+            "cam_xy_jitter_mm": [round(cam_jx, 2), round(cam_jy, 2)],
+            "q_bias_deg": [round(math.degrees(x), 2) for x in q_bias],
+            "light_gain": round(lgain, 3),
+        },
+        "init_poses": init_poses,
+        "gt_letters": gt_eval["letters"],
+        "moves_log": moves_log,
+    }
+
+
+def _parse_seeds(spec: str) -> List[int]:
+    if ".." in spec:
+        a, b = spec.split("..")
+        return list(range(int(a), int(b) + 1))
+    return [int(x) for x in spec.split(",")]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seeds", default="100..119", help="Seed range a..b or comma list")
+    ap.add_argument("--calib", default=str(OUT_DIR / "calib_sim.json"))
+    ap.add_argument("--out", default=str(OUT_DIR / "holdout.jsonl"))
+    ap.add_argument("--save-videos", type=int, default=3, help="Save video for first N seeds (plus any failure)")
+    args = ap.parse_args()
+
+    calib = json.loads(Path(args.calib).read_text())
+    pol_sha = hashlib.sha256((OUT_DIR / "policy.py").read_bytes()).hexdigest()
+    seeds = _parse_seeds(args.seeds)
+    out_path = Path(args.out)
+
+    passed = 0
+    results = []
+    with out_path.open("w") as f:
+        for idx, seed in enumerate(seeds):
+            vpath = VIDEOS_DIR / f"sim_seed_{seed}.mp4" if idx < args.save_videos else None
+            res = run_episode(seed, calib, video_path=vpath)
+            res["policy_sha256"] = pol_sha
+            if not res["pass"] and vpath is None and args.save_videos > 0:
+                # Save failure video when video saving is enabled
+                res = run_episode(seed, calib, video_path=VIDEOS_DIR / f"sim_fail_seed_{seed}.mp4")
+                res["policy_sha256"] = pol_sha
+            f.write(json.dumps(res) + "\n")
+            f.flush()
+            results.append(res)
+            if res["pass"]:
+                passed += 1
+            print(
+                f"[Sim seed={seed:3d}] {'PASS' if res['pass'] else 'FAIL'} | moves={res['moves']} "
+                f"gt_pos={res['gt_max_pos_err_mm']:5.2f}mm gt_yaw={res['gt_max_yaw_err_deg']:5.2f}deg "
+                f"vis_pos={res['vis_max_pos_err_mm']:5.2f}mm upright={res['upright_ok']}"
+            )
+
+    print(
+        f"\nHoldout Summary: {passed}/{len(seeds)} ({100.0 * passed / len(seeds):.1f}%) | "
+        f"policy.py SHA-256={pol_sha[:16]}... | log={out_path}"
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -178,6 +178,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('156/160 phase schedules matched. Live commands differ. On the author’s recorded inputs all 1,519 recomputed components matched between these two runs.',
       '阶段时刻 156/160 一致，闭环连续指令存在差异。另用作者记录的同一组输入，两端重算的 1,519 个动作分量逐值相同。'),
     'libero67/README.md','libero67/pairs.csv',t('Paired runs','逐局对照'));
+  if(id==='novak-jepa')return row(t('SO-101 · Four foam letters','SO-101 · 四个泡棉字母'),
+    t('The published simulation and our native run passed 17/20. Chrome passed 16/20 with a live WebGL camera. Verdicts differed on seeds 101, 103 and 116. The separate hardware log contains two trials, one successful.',
+      '公开仿真和原生复测均通过 17/20。Chrome 实时取景通过 16/20，种子 101、103、116 判定不同。另有两次真机记录，一次通过。'),
+    t('With identical photographs and OpenCV 4.11, Python and Chrome matched all 331 decisions and 2,808 six-axis targets to within 9 × 10⁻¹⁶ rad. The original native check used OpenCV 5.1. Full simulations can also differ in rendering and contacts.',
+      '相同照片和 OpenCV 4.11 下，两端 331 次决策一致，2,808 组六轴目标的最大角差小于 9 × 10⁻¹⁶ 弧度。复核作者记录时用的是 OpenCV 5.1。完整仿真还会受渲染与接触计算影响。'),
+    'novakfoam/README.md','../docs/lab/novakfoam/pairs.json',t('20 paired runs','20 局对照'));
   if(id==='novak101')return row(t('SO-101 · The missing gap','SO-101 · 碰撞体里的空槽'),
     t('Native Python and Chrome agree on 180/180 verdicts. With the initial policy, a solid proxy passed 40/40 unrotated trials. Replacing that proxy with two lugs gave 0/40. The final policy passed all 45 two-lug trials, including five half-turns.',
       '原生 Python 与 Chrome 的 180 局判定一致。初版策略在单块模型上通过 40/40 个正向开局，换成双耳后通过 0/40。末版策略在双耳上通过 45/45 局，含 5 个反向开局。'),
@@ -1005,8 +1011,8 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
   if(id==='classic'&&revision==='timing')return row('LunarLander · 1,024 × 21',
     t('The WebAssembly simulation and Gymnasium agreed on the landing outcome, step count and return for all 21,504 flights. The contact rule lands 567 times. A height gain of 0.35 lands 928 times, with 927 returns of at least 200.',
       '21,504 局中，WebAssembly 和 Gymnasium 的着陆判定、步数与得分一致。触地版着陆 567 次，高度系数改为 0.35 后着陆 928 次，其中 927 局累计得分达到 200。'),
-    t('On start 72050 we replayed every possible sequence from step 117. All 1,681 failed. The engines first disagree at step 51 with the new gain. Both sides use the same launch and random draws.',
-      '开局 72050 从第 117 步起尝试全部物理动作，1,681 条终局路径全部失败。改高度系数后，两侧在第 51 步就选了不同的动作。双方初始冲量和随机数序列一致。'),
+    t('On 72050, all 1,681 sequences from step 117 fail. Across the panel, choosing a fixed setting with hindsight covers 745 starts. Switching among the same 16 settings raises that ceiling to 764. The gain change lies outside those settings.',
+      '开局 72050 从第 117 步起尝试全部物理动作，1,681 条路径都失败。已知结局后，每局选最佳固定组合能覆盖 745 个开局。每步可在 16 种组合之间切换，上限升至 764。改高度系数超出了这 16 种组合。'),
     'lbg/satori/README.md','lbg/satori/verification.json');
   if(id==='classic'&&revision==='koriwalker')return row('BipedalWalker · Kori · Box2D',
     t('On 80 terrains the landing controller finished 77 times, the fixed landing rule 72 times and the Gymnasium heuristic 6 times. Chrome and native Python agreed on all 297,074 actions, observations and rewards.',

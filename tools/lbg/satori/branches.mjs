@@ -1,5 +1,6 @@
 // Independent enumeration of the permitted actions from each contact state.
 // This is an offline oracle. It uses future states to find witnesses.
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync,appendFileSync,existsSync} from 'node:fs';
 import {loadBox} from '../../../docs/lab/classic/box/physics.js';
@@ -67,7 +68,19 @@ function sample(seed){
   }
   return {seed,steps,leaves:limit,found:null,status:'open'};
 }
+// Optional canonical fingerprint, in depth-first order. Forks contribute
+// the 4-bit set of actions and the decision time (uint16 little-endian).
+// Terminals use 16 + the landing bit and the final step count.
+function fingerprint(){
+  const hash=createHash('sha256'),block=Buffer.allocUnsafe(3*32768);
+  let used=0;
+  return {put(tag,t){
+    block[used++]=tag;block[used++]=t&255;block[used++]=t>>>8;
+    if(used===block.length){hash.update(block);used=0}
+  },digest(){return hash.update(block.subarray(0,used)).digest('hex')}};
+}
 function search(seed){
+  const sign=process.env.SIGN==='1'?fingerprint():null;
   const env=ship(kernel,streamAt(stream,seed),15);
   const rng=env.rng,draws=Float64Array.from({length:2000},()=>rng.random());
   let n=0;
@@ -82,6 +95,7 @@ function search(seed){
         e.step(single(actions));steps++;continue;
       }
       nodes++;
+      sign?.put(actions,e.steps);
       if(audit)tree.branches[prefix]=[e.steps,[0,1,2,3].filter(u=>actions&(1<<u)).join('')];
       // The kernel has returned. All mutable Box2D data, including the
       // allocator and contact lists, live in the instance's linear memory.
@@ -101,6 +115,7 @@ function search(seed){
         if(found)return;
         prefix=prefix.slice(0,-1);
         if(leaves>=limit&&remaining)return;
+        if(!remaining)break;
         image.set(snapshot.subarray(0,image.length));
         if(!complete)last.set(snapshot.subarray(image.length));
         n=clock;
@@ -109,6 +124,7 @@ function search(seed){
     }
     assert.equal(n,2*e.steps);
     leaves++;
+    sign?.put(e.outcome==='landed'?17:16,e.steps);
     if(leaves%250000===0)console.log(seed,leaves,nodes,maxDepth,steps,prefix);
     if(audit)tree.terminals[prefix]=[e.steps,+(e.outcome==='landed'),e.score];
     if(e.outcome==='landed')found={prefix,ticks:e.steps,score:e.score};
@@ -116,7 +132,7 @@ function search(seed){
   walk(env,0);
   assert.ok(complete||tail.equals(originalTail));
   if(audit&&!found&&leaves<limit)appendFileSync(audit,JSON.stringify(tree)+'\n');
-  return {seed,leaves,nodes,steps,maxDepth,found,status:found?'rescued':leaves<limit?'exhausted':'open'};
+  return {seed,leaves,nodes,steps,maxDepth,found,...(sign?{tree_sha256:sign.digest()}:{}),status:found?'rescued':leaves<limit?'exhausted':'open'};
 }
 const prior=existsSync(target)?readFileSync(target,'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l).seed):[];
 let j=0;

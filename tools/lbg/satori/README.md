@@ -1,6 +1,6 @@
 # LunarLander · When is a correction too late?
 
-[Compare two descents](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=lunar&policy=timing&start=72050&edit=20#classic) · [Review a rescue found offline](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=lunar&policy=timing&start=72500&edit=21#classic) · [中文对照](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&env=lunar&policy=timing&start=72050&edit=20#classic)
+[Compare two descents](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=lunar&policy=timing&start=72050&edit=20#classic) · [A launch beyond the four switches](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=lunar&policy=timing&start=72615&edit=20#classic) · [Review a rescue found offline](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=lunar&policy=timing&start=72500&edit=21#classic) · [中文对照](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&env=lunar&policy=timing&start=72050&edit=20#classic)
 
 In [a discussion about program feedback](https://github.com/Trinkle23897/beating-neural-nets/issues/12#issuecomment-8268523314), Jiayi Weng asks how a learning system should use the feedback it receives. [SatoriYoukai’s study](https://github.com/SatoriYoukai/heuristic-learning-studies/tree/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/selected/menu) examines that question on Weng’s [published flight controller](https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/heuristic_learning/hl_benchmark/policies/lunar_lander.py). Could a perfect choice among the proposed edits save a bad descent?
 
@@ -32,10 +32,18 @@ Reversing the first one-leg correction brought the body closer to vertical one f
 
 - **Fixed settings.** The four bits enable a two-foot shutdown, a one-foot steering rule, reduced turning near the pad and more lift near the pad. An observer allowed to select the best fixed combination separately for each launch could cover **745** starts. The remaining **279** defeated all 16 combinations.
 - **Switching mid-flight.** The [original evidence](https://github.com/SatoriYoukai/heuristic-learning-studies/blob/a7840d81a6b70946462dbfd37bf03eb76f6cdbc7/selected/menu/evidence.md) establishes 12 additional successes and 176 impossible starts, leaving 91 open. That gives a lower bound of 757 and an upper bound of 848.
-- **Our bounded search.** On the 279 starts we found 19 successful paths and exhausted 259 failure trees. The latter include all 176 listed in the study. We verified the 19 witnesses and all 45,089 terminal histories using the study’s own Gymnasium code. That puts the attainable count at **764–765** under this rule. The bounded search leaves start **72615** unresolved. These counts include the 745 fixed successes and describe a hypothetical chooser with hindsight. The gain change and versions 16–20 fall outside its menu.
+- **Exhaustive result on these starts.** The [complete search](bound.json) adds 19 rescues to the 745 fixed successes. The other 260 starts have no landing path through the four switches. That gives **764 of 1,024** with perfect hindsight, under the terminal +100 test. The chooser may change settings at every eligible step. It knows how choices will turn out. An online policy would have to make those choices from its observations. The gain change and versions 16–20 fall outside this set.
 - **Unrestricted actions after contact.** For 72050 we also checked all 1,681 terminal paths from step 117 in the study’s unrestricted experiment. Their lengths were 5 (813), 6 (836) and 7 (32). No path starts with another terminal path. The counts cover all branches because 813 × 16 + 836 × 4 + 32 = 4⁷.
 
 The [search](branches.mjs) branches only on distinct engine commands at the current state. It restores the Wasm memory and the index into the launch’s random draws at each fork. Every physics step uses two draws, including coasting. Sampling can find a success but cannot certify failure. The [native check](verify.py) independently traverses each small tree using the upstream controller, verifies that the histories cover all available choices and compares steps, terminal rewards and returns. The [tree file](trees.jsonl.gz) stores the action prefixes at disagreements, their allowed commands, and the terminal results.
+
+### Why 72615 matters
+
+On [start 72615](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?env=lunar&policy=timing&start=72615&edit=20#classic), the four switches first become eligible at step 119. The alternative gain changes the command at step 42 and lands after 284 steps. Even an ideal sequence of switch settings can no longer help once the flight reaches step 119.
+
+The 259 smaller negative trees contain 45,089 terminal paths. We checked them and the 19 successful paths using the study’s own checker. The last tree alone has 16,650,617 leaves. Two traversals, one in [native Gymnasium](native-72615.json) and one in [Wasm](wasm-72615.json), agreed on every branching mask and terminal outcome as recorded by the traversal digest. Each simulation took 39,203,298 physics steps with shared prefixes. The native search calls the original Python rule with all 16 settings at every step. The Wasm search computes their set of possible commands directly.
+
+The digest records a descending depth-first traversal. Each fork emits the bit mask of distinct commands, then two little-endian bytes of elapsed steps. Leaves use 16 for failure or 17 for a landing followed by the same step count field. It does not compare floating-point states. For a separate check with a fresh world, the first leaf and every 16,384th leaf were replayed from reset through the original code. All 1,017 matched the action prefix, duration, termination and cumulative return exactly.
 
 ## Reproduce the comparisons
 
@@ -69,3 +77,19 @@ node tools/preview.mjs 4198
 ```
 
 From another terminal with Playwright and Chrome available, run `node tools/lbg/satori/screen.mjs http://127.0.0.1:4198/`. An optional second argument saves screenshots.
+
+## Reproduce the largest tree
+
+Use the same shell variables and panel as above. Set `box2d` to the pybox2d source checkout used for the native build. Use the pinned source and compiler settings on both builds. The native search uses a temporary single-world allocator. It copies and restores the process-local physics world at each fork along with the Python contacts, random state and previous shaping reward. Keep this separate build on the Python path only for `branch_walk.py`. The fresh-reset check uses the ordinary build again.
+
+```sh
+echo 72615 > "$work/one.txt"
+SIGN=1 ORDER=reverse node "$here/branches.mjs" "$work/panel.csv" "$work/last.jsonl" 20000000 "$work/one.txt"
+python "$here/branch_build.py" "$box2d" "$work/fork"
+PYTHONPATH="$work/fork/library" python "$here/branch_walk.py" "$study/repro" "$policies" 72615 "$work/native.json"
+python "$here/recheck.py" "$study/repro" "$policies" "$work/native.json" "$work/last.jsonl"
+python "$here/bound.py" "$work/panel.csv" "$work/verified.json" "$work/native.json" "$work/last.jsonl" "$work/bound.json"
+cmp "$here/bound.json" "$work/bound.json"
+```
+
+The published summaries and sampled paths can also be checked without rebuilding the large tree. Use `native-72615.json` and `wasm-72615.json` as the last two inputs of `recheck.py`.

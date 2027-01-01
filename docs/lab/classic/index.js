@@ -3,7 +3,7 @@ import {special,walkerMenu} from '../koriwalker/menu.js?v=rgbg1';
 import {nested} from '../calls.js';
 import {environment,simulate,height} from './dynamics.js?v=torque';
 import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=pair1';
-import {timingPanel} from './box/timing-panel.js';
+import {timingPanel} from './box/timing-panel.js?v=bound1';
 import {pairStep} from './box/timing.js';
 import {tick} from './policy.js?v=torque';
 import {planner} from './planner.js';

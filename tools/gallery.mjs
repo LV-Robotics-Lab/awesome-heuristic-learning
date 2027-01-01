@@ -16,6 +16,7 @@ const choices=[
   ['?control=ant&round=5&seed=52&trig=arm64#promptpo','744.57'],['?control=cheetah&round=1&seed=1#promptpo','744.57'],
   ['#mmpga','149'],['?way=1#mmpga','149'],['#motion','240'],['?layout=2&pair=1&revision=constant#motion','240'],['?layout=g11&revision=forward#motion','240'],
   ['?cue=retry#libero-67kb','160/160'],
+  ['?cue=fit#novak-jepa','2,808'],['?seed=101&cue=split#novak-jepa','331'],
   ['#s10piper','39,200'],['?lesson=ascent&version=initial#s10piper','39,200'],
   ['#o1','246,993'],['?course=gap22#o1','246,993'],['?o1Plan=reverse#o1','246,993'],
   ['#walk977','1,040'],['?walker=go1&shove=0.5&seconds=20#walk977','15.814'],

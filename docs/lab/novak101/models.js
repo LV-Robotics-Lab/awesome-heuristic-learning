@@ -5,7 +5,7 @@ import {asset,manifest} from './sources.js';
 
 const pixels=2*540*960*3;
 
-function bridge(base,plan,extra){
+export function bridge(base,plan,extra){
   const result=new Uint8Array(plan.size);
   let i=0;
   for(const [at,n] of plan.ops){
@@ -16,7 +16,7 @@ function bridge(base,plan,extra){
   if(i!==result.length)throw Error('Incomplete single-box model');
   return result;
 }
-function patch(target,bytes){
+export function patch(target,bytes){
   const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   for(let i=0;i<bytes.length;){
     const at=v.getUint32(i,true),n=v.getUint32(i+4,true);
@@ -24,7 +24,7 @@ function patch(target,bytes){
     target.set(bytes.subarray(i+8,i+8+n),at);i+=8+n;
   }
 }
-function shape(m,props){
+export function shape(m,props){
   const parts=[],proxies=[],names=props.bodies;
   for(let i=0;i<m.ngeom;i++){
     const g=props.geoms[i],type=m.geom_type[i],proxy=g.name.startsWith('wp_');
@@ -46,7 +46,7 @@ function shape(m,props){
   }
   return {names,meshes,parts,proxies};
 }
-function buffer(proxy,fn,kind='f64'){
+export function buffer(proxy,fn,kind='f64'){
   const b=proxy.getBuffer(kind);
   try{return fn(b.data)}finally{b.release()}
 }

@@ -18,6 +18,7 @@ async function handle({type,id,seq,payload,count,untilCycle}){
       id==='g1nav'?await import('../g1nav/engine.js'):
       id==='boneseed'?await import('../boneseed/engine.js'):
       id==='libero-67kb'?await import('../libero67/engine.js?v=l671'):
+      id==='novak-jepa'?await import('../novakfoam/engine.js?v=foam1'):
       id==='novak101'?await import('../novak101/engine.js?v=novak1'):
       id==='so101'?await import('../so101/engine.js'):
       id==='ruhl'?await import('../ruhl/engine.js'):

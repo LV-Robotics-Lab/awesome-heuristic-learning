@@ -1,0 +1,821 @@
+# [INPUT] 俯视 RGB 图像、六轴关节角、平面与运动学标定字典 calib
+# [OUTPUT] 零神经网络纯视觉 JEPA 字母检测、碰撞感知死锁规划与共享 6-DOF 抓放轨迹
+# [POS] 仿真、真机与开源仓库完全一致的共享启发式策略 policy.py
+# [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
+"""Zero-NN, pure-Python/NumPy/OpenCV Heuristic Learning policy for JEPA rearrangement.
+
+Strict observation firewall:
+  - Inputs: top-down BGR image (1280x720), 6-axis joint angles (rad), static calib dict.
+  - Zero neural networks, zero learned weights, zero privileged ground-truth state.
+  - Runs identically in MuJoCo simulation (sim_env.py) and on the real SO-ARM101 (real_env.py).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from math import atan2, cos, degrees, hypot, pi, radians, sin
+from typing import Dict, List, Optional, Tuple
+
+import cv2
+import numpy as np
+
+import control
+
+# SO-101 joint soft limits (rad), matching robot_profile.json & MJCF
+LO = np.array([-1.92, -1.745, -1.69, -1.658, -2.744, -0.175], dtype=float)
+HI = np.array([1.92, 1.745, 1.69, 1.658, 2.841, 1.745], dtype=float)
+
+LETTERS = ("J", "E", "P", "A")
+# Approximate outer upright bounding sizes (height_x_mm, width_y_mm) for OBB clearance
+LETTER_OBB_MM: Dict[str, Tuple[float, float]] = {
+    "J": (96.0, 54.0),
+    "E": (86.0, 56.0),
+    "P": (94.0, 67.0),
+    "A": (90.0, 83.0),
+}
+
+# Orthographic working ROI: 1 px = 1 mm, x in [40, 340], y in [-220, +220] -> 440x300
+ORTHO_W, ORTHO_H = 440, 300
+ORTHO_X_MAX, ORTHO_Y_MAX = 340.0, 220.0
+H_MM_TO_ORTHO = np.array(
+    [[0.0, -1.0, ORTHO_Y_MAX], [-1.0, 0.0, ORTHO_X_MAX], [0.0, 0.0, 1.0]], dtype=float
+)
+TMPL_SZ = 140
+
+
+def wrap_deg(deg: float) -> float:
+    return (deg + 180.0) % 360.0 - 180.0
+
+
+def wrap_rad(rad: float) -> float:
+    return (rad + pi) % (2.0 * pi) - pi
+
+
+def _seg_box(p0: Tuple[float, float], p1: Tuple[float, float], width: float):
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    return (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]), 0.5 * hypot(dx, dy), 0.5 * width, degrees(atan2(dy, dx)))
+
+
+def _raw_boxes(lbl: str):
+    if lbl == "J":
+        return [
+            _seg_box((47.0, -10.0), (-22.0, -10.0), 19.0),
+            _seg_box((-19.0, -10.0), (-39.0, -1.0), 18.0),
+            _seg_box((-39.0, -2.0), (-37.0, 18.0), 17.5),
+            _seg_box((-37.0, 15.0), (-25.0, 26.0), 16.5),
+        ]
+    if lbl == "E":
+        return [
+            _seg_box((-41.5, 18.0), (41.5, 18.0), 18.5),
+            _seg_box((33.5, 18.0), (33.5, -26.5), 16.5),
+            _seg_box((0.0, 18.0), (0.0, -20.5), 15.5),
+            _seg_box((-33.5, 18.0), (-33.5, -26.5), 16.5),
+        ]
+    if lbl == "P":
+        return [
+            _seg_box((-46.0, 23.5), (46.0, 23.5), 20.0),
+            _seg_box((36.5, 23.5), (36.5, -6.5), 18.0),
+            _seg_box((-9.5, 23.5), (-9.5, -6.5), 18.0),
+            _seg_box((36.5, -3.5), (23.0, -22.5), 18.0),
+            _seg_box((25.0, -22.5), (2.5, -22.5), 18.0),
+            _seg_box((4.5, -22.5), (-9.5, -3.5), 18.0),
+        ]
+    if lbl == "A":
+        return [
+            _seg_box((-42.5, 31.5), (42.5, 8.5), 18.0),
+            _seg_box((-42.5, -31.5), (42.5, -8.5), 18.0),
+            _seg_box((35.0, 13.0), (35.0, -13.0), 17.0),
+            _seg_box((-13.5, 23.0), (-13.5, -23.0), 15.5),
+        ]
+    raise ValueError(lbl)
+
+
+def _build_templates():
+    """Pre-render centroid-aligned 1 mm/px binary templates + centroid shifts (raw -> CoM)."""
+    tmpls: Dict[str, np.ndarray] = {}
+    shifts: Dict[str, Tuple[float, float]] = {}
+    c0 = TMPL_SZ // 2
+    for lbl in LETTERS:
+        img = np.zeros((TMPL_SZ, TMPL_SZ), dtype=np.uint8)
+        for cx, cy, hx, hy, yaw in _raw_boxes(lbl):
+            th = radians(yaw)
+            ux, uy, vx, vy = cos(th), sin(th), -sin(th), cos(th)
+            pts = [
+                [c0 - (cy + sx * hx * uy + sy * hy * vy), c0 - (cx + sx * hx * ux + sy * hy * vx)]
+                for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+            ]
+            cv2.fillConvexPoly(img, np.array(pts, dtype=np.int32), 255)
+        ys, xs = np.where(img > 0)
+        ox, oy = float(c0 - ys.mean()), float(c0 - xs.mean())
+        shifts[lbl] = (ox, oy)
+        m0 = np.float32([[1.0, 0.0, c0 - xs.mean()], [0.0, 1.0, c0 - ys.mean()]])
+        tmpls[lbl] = (cv2.warpAffine(img, m0, (TMPL_SZ, TMPL_SZ), flags=cv2.INTER_NEAREST) > 127)
+    return tmpls, shifts
+
+
+_TEMPLATES, _SHIFTS = _build_templates()
+
+# Unobstructed straight-stroke grasp candidates in RAW letter frame:
+#   (raw_x_up_mm, raw_y_left_mm, local_jaw_yaw_deg, stroke_width_mm)
+# Note: in control.py, yaw=0 clamps along X (horizontal bar); yaw=90 clamps along Y (vertical stem).
+_RAW_GRASPS: Dict[str, List[Tuple[float, float, float, float]]] = {
+    "J": [
+        (14.0, -10.0, 90.0, 19.0),   # upper-mid vertical stem (near CoM, wide open both sides)
+        (30.0, -10.0, 90.0, 19.0),   # upper vertical stem (backup)
+    ],
+    "E": [
+        (33.5, -10.0, 0.0, 16.5),    # top prong (dead-center of real 85mm E)
+        (-33.5, -10.0, 0.0, 16.5),   # bottom prong (dead-center)
+        (0.0, -6.0, 0.0, 15.5),      # middle prong (between both bays)
+    ],
+    "P": [
+        (-30.0, 23.5, 90.0, 20.0),   # lower straight stem (100% open both sides)
+        (2.0, 23.5, 90.0, 20.0),     # mid straight spine (near CoM, open outside + big D-hole inside)
+        (36.5, 6.0, 0.0, 18.0),      # top horizontal bar (backup)
+    ],
+    "A": [
+        (-31.0, 28.0, 75.0, 18.0),   # lower-left leg (open outside + V-notch inside)
+        (-31.0, -28.0, -75.0, 18.0), # lower-right leg (open outside + V-notch inside)
+    ],
+}
+
+
+def _match_orientation(lbl: str, obs_mask: np.ndarray) -> Tuple[float, float]:
+    """Coarse-to-fine 360-degree binary IoU template alignment (zero 180-deg ambiguity)."""
+    tmpl = _TEMPLATES[lbl].astype(np.uint8) * 255
+    o = obs_mask > 0
+    best_iou, best_ang = -1.0, 0.0
+    for ang in range(0, 360, 5):
+        rot = cv2.warpAffine(
+            tmpl, cv2.getRotationMatrix2D((TMPL_SZ * 0.5, TMPL_SZ * 0.5), ang, 1.0),
+            (TMPL_SZ, TMPL_SZ), flags=cv2.INTER_NEAREST
+        ) > 127
+        iou = float((rot & o).sum()) / max(1.0, float((rot | o).sum()))
+        if iou > best_iou:
+            best_iou, best_ang = iou, float(ang)
+    for d in np.arange(-4.5, 4.6, 0.5):
+        ang = (best_ang + float(d)) % 360.0
+        rot = cv2.warpAffine(
+            tmpl, cv2.getRotationMatrix2D((TMPL_SZ * 0.5, TMPL_SZ * 0.5), ang, 1.0),
+            (TMPL_SZ, TMPL_SZ), flags=cv2.INTER_NEAREST
+        ) > 127
+        iou = float((rot & o).sum()) / max(1.0, float((rot | o).sum()))
+        if iou > best_iou:
+            best_iou, best_ang = iou, ang
+    return wrap_deg(best_ang), best_iou
+
+
+def detect_letters(bgr: np.ndarray, calib: dict) -> Dict[str, dict]:
+    """Detect J, E, P, A solely from top-down RGB image + static uv_to_mm homography."""
+    h_board = np.array(calib["uv_to_mm"], dtype=float)
+    ortho = cv2.warpPerspective(bgr, H_MM_TO_ORTHO @ h_board, (ORTHO_W, ORTHO_H))
+    hsv = cv2.cvtColor(ortho, cv2.COLOR_BGR2HSV)
+    h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+
+    # Mask strictly inside white foam mat & mask only the rear-parked gripper tip rectangle (X < 94, |Y| < 40)
+    roi = np.ones((ORTHO_H, ORTHO_W), dtype=bool)
+    roi[:8, :] = False
+    roi[int(ORTHO_X_MAX - 72.0):, :] = False
+    roi[:, :8] = False
+    roi[:, -8:] = False
+    tip_r0 = int(ORTHO_X_MAX - 95.0)
+    tip_c0 = int(ORTHO_Y_MAX - 40.0)
+    tip_c1 = int(ORTHO_Y_MAX + 40.0)
+    roi[tip_r0:, tip_c0:tip_c1] = False
+
+    color_masks = {
+        "blue": roi & (h >= 82) & (h <= 135) & (s >= 45) & (v >= 80),
+        "yellow": roi & (h >= 15) & (h <= 44) & (s >= 55) & (v >= 95),
+        "coral": roi & ((h <= 14) | (h >= 165)) & (s >= 45) & (v >= 95),
+    }
+
+    def _extract_blob(sub_u8: np.ndarray) -> dict:
+        cnts, hier = cv2.findContours(sub_u8, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+        hole_area = 0.0
+        holes = 0
+        if hier is not None:
+            for idx, hr in enumerate(hier[0]):
+                if hr[3] != -1:
+                    ha = float(cv2.contourArea(cnts[idx]))
+                    if ha >= 120.0:
+                        holes += 1
+                        hole_area += ha
+        ys, xs = np.where(sub_u8 > 0)
+        cy_px, cx_px = float(ys.mean()), float(xs.mean())
+        x_mm, y_mm = ORTHO_X_MAX - cy_px, ORTHO_Y_MAX - cx_px
+        obs = np.zeros((TMPL_SZ, TMPL_SZ), dtype=np.uint8)
+        dy, dx = int(round(TMPL_SZ // 2 - cy_px)), int(round(TMPL_SZ // 2 - cx_px))
+        ny, nx = ys + dy, xs + dx
+        ok = (ny >= 0) & (ny < TMPL_SZ) & (nx >= 0) & (nx < TMPL_SZ)
+        obs[ny[ok], nx[ok]] = 255
+        return {
+            "x": x_mm, "y": y_mm, "area": int(len(ys)), "holes": holes, "hole_area": hole_area, "obs": obs
+        }
+
+    blobs: Dict[str, List[dict]] = {"blue": [], "yellow": [], "coral": []}
+    k3 = np.ones((3, 3), dtype=np.uint8)
+    for cname, mask in color_masks.items():
+        m = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_OPEN, k3)
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, k3)
+        num, lmap, stats, _ = cv2.connectedComponentsWithStats(m)
+        max_area = 9200 if cname == "coral" else 7500
+        for i in range(1, num):
+            area = int(stats[i, cv2.CC_STAT_AREA])
+            if area < 900 or area > max_area:
+                continue
+            sub = (lmap == i).astype(np.uint8) * 255
+            # If coral E & P touch at a corner/edge (merged area > 4900 mm^2), split cleanly via erosion + Voronoi!
+            if cname == "coral" and area > 4900:
+                sub01 = (lmap == i).astype(np.uint8)
+                split_ok = False
+                for r in range(2, 13):
+                    ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+                    er = cv2.erode(sub01, ker)
+                    n2, lm2, st2, _ = cv2.connectedComponentsWithStats(er)
+                    big = sorted(
+                        [(int(st2[j, cv2.CC_STAT_AREA]), j) for j in range(1, n2) if st2[j, cv2.CC_STAT_AREA] >= 300],
+                        reverse=True,
+                    )
+                    if len(big) >= 2:
+                        d0 = cv2.distanceTransform((lm2 != big[0][1]).astype(np.uint8), cv2.DIST_L2, 3)
+                        d1 = cv2.distanceTransform((lm2 != big[1][1]).astype(np.uint8), cv2.DIST_L2, 3)
+                        m0 = ((sub01 > 0) & (d0 <= d1)).astype(np.uint8) * 255
+                        m1 = ((sub01 > 0) & (d1 < d0)).astype(np.uint8) * 255
+                        if int((m0 > 0).sum()) >= 900 and int((m1 > 0).sum()) >= 900:
+                            blobs[cname].append(_extract_blob(m0))
+                            blobs[cname].append(_extract_blob(m1))
+                            split_ok = True
+                            break
+                if split_ok:
+                    continue
+            blobs[cname].append(_extract_blob(sub))
+
+    out: Dict[str, dict] = {}
+    if blobs["blue"]:
+        b = max(blobs["blue"], key=lambda d: d["area"])
+        yaw, iou = _match_orientation("J", b["obs"])
+        out["J"] = {"x": b["x"], "y": b["y"], "yaw": yaw, "area": b["area"], "iou": round(iou, 3)}
+    if blobs["yellow"]:
+        b = max(blobs["yellow"], key=lambda d: d["area"])
+        yaw, iou = _match_orientation("A", b["obs"])
+        out["A"] = {"x": b["x"], "y": b["y"], "yaw": yaw, "area": b["area"], "iou": round(iou, 3)}
+    if blobs["coral"]:
+        corals = sorted(blobs["coral"], key=lambda d: d["area"], reverse=True)[:2]
+        if len(corals) == 1:
+            b = corals[0]
+            yp, ioup = _match_orientation("P", b["obs"])
+            ye, ioue = _match_orientation("E", b["obs"])
+            sp = ioup + (0.25 if b["holes"] >= 1 else 0.0)
+            se = ioue + (0.25 if b["holes"] == 0 else 0.0)
+            if sp >= se:
+                out["P"] = {"x": b["x"], "y": b["y"], "yaw": yp, "area": b["area"], "iou": round(ioup, 3)}
+            else:
+                out["E"] = {"x": b["x"], "y": b["y"], "yaw": ye, "area": b["area"], "iou": round(ioue, 3)}
+        else:
+            # Jointly assign (P, E) by template IoU + D-hole evidence (immune to single-frame hole noise!)
+            b0, b1 = corals[0], corals[1]
+            y0p, i0p = _match_orientation("P", b0["obs"])
+            y0e, i0e = _match_orientation("E", b0["obs"])
+            y1p, i1p = _match_orientation("P", b1["obs"])
+            y1e, i1e = _match_orientation("E", b1["obs"])
+            score_0p_1e = i0p + i1e + 0.30 * (b0["holes"] > 0) - 0.30 * (b1["holes"] > 0)
+            score_0e_1p = i0e + i1p + 0.30 * (b1["holes"] > 0) - 0.30 * (b0["holes"] > 0)
+            if score_0p_1e >= score_0e_1p:
+                out["P"] = {"x": b0["x"], "y": b0["y"], "yaw": y0p, "area": b0["area"], "iou": round(i0p, 3)}
+                out["E"] = {"x": b1["x"], "y": b1["y"], "yaw": y1e, "area": b1["area"], "iou": round(i1e, 3)}
+            else:
+                out["E"] = {"x": b0["x"], "y": b0["y"], "yaw": y0e, "area": b0["area"], "iou": round(i0e, 3)}
+                out["P"] = {"x": b1["x"], "y": b1["y"], "yaw": y1p, "area": b1["area"], "iou": round(i1p, 3)}
+    return out
+
+
+# ---------------- Kinematics & OBB Collision Helpers ----------------
+
+def _ik_fixed_yaw(
+    x: float,
+    y: float,
+    z: float,
+    width_mm: float,
+    slack_mm: float,
+    yaw_rad: float,
+    close_gap: Optional[float] = None,
+    roll_offset_rad: float = 0.0,
+) -> Optional[np.ndarray]:
+    """Compute IK for one exact jaw world yaw (no +/-pi flip), applying static ID5 zero offset."""
+    p = control.target(x, y, z, width_mm, slack_mm, yaw_rad)
+    q6 = control.opening(width_mm + close_gap) if close_gap is not None else p[4]
+    q6 = float(np.clip(q6, LO[5], HI[5]))
+    try:
+        q5 = control.ik(p[0], p[1], p[2], p[3])
+    except ValueError:
+        return None
+    q = np.r_[q5, q6]
+    q[4] += roll_offset_rad
+    return q if np.all((LO <= q) & (q <= HI)) else None
+
+
+def _select_coupled_yaws(
+    px: float, py: float, dx: float, dy: float,
+    pick_yaw: float, delta_yaw: float, width_mm: float, calib: dict
+) -> Optional[Tuple[float, float, List[np.ndarray]]]:
+    """Choose a SINGLE k*pi jaw branch valid across all 8 pick->place waypoints (zero 180-deg flip!)."""
+    gz = float(calib["grasp_z_mm"])
+    pz = float(calib["place_z_mm"])
+    lz = float(calib["lift_z_mm"])
+    slack = float(calib["approach_slack_mm"])
+    cgap = float(calib["close_gap_mm"])
+    roff = float(calib.get("wrist_roll_offset_rad", 0.0))
+
+    best = None
+    best_cost = 1e9
+    # Try both short and long delta_yaw wraps (delta, delta +/- 2*pi) with k*pi pick symmetry
+    for k in (-2, -1, 0, 1, 2):
+        y_pick = pick_yaw + k * pi
+        for turn in (0.0, 2.0 * pi, -2.0 * pi):
+            y_place = y_pick + wrap_rad(delta_yaw) + turn
+            qs = [
+                _ik_fixed_yaw(px, py, lz, width_mm, slack, y_pick, roll_offset_rad=roff),
+                _ik_fixed_yaw(px, py, gz, width_mm, slack, y_pick, roll_offset_rad=roff),
+                _ik_fixed_yaw(px, py, gz, width_mm, 0.0, y_pick, close_gap=cgap, roll_offset_rad=roff),
+                _ik_fixed_yaw(px, py, lz, width_mm, 0.0, y_pick, close_gap=cgap, roll_offset_rad=roff),
+                _ik_fixed_yaw(dx, dy, lz, width_mm, 0.0, y_place, close_gap=cgap, roll_offset_rad=roff),
+                _ik_fixed_yaw(dx, dy, pz, width_mm, 0.0, y_place, close_gap=cgap, roll_offset_rad=roff),
+                _ik_fixed_yaw(dx, dy, pz, width_mm, slack, y_place, roll_offset_rad=roff),
+                _ik_fixed_yaw(dx, dy, lz, width_mm, slack, y_place, roll_offset_rad=roff),
+            ]
+            if any(q is None for q in qs):
+                continue
+            # Prefer smallest wrist_roll travel and farthest margin from q5 limits
+            cost = abs(qs[4][4] - qs[3][4]) + 0.3 * max(abs(qs[0][4]), abs(qs[5][4]))
+            if cost < best_cost:
+                best_cost = cost
+                best = (y_pick, y_place, qs)
+    return best
+
+
+def _obb_corners(x: float, y: float, lbl: str, yaw_deg: float, pad: float = 0.0) -> np.ndarray:
+    h, w = LETTER_OBB_MM[lbl]
+    th = radians(yaw_deg)
+    ux, uy, vx, vy = cos(th), sin(th), -sin(th), cos(th)
+    hx, hy = 0.5 * h + pad, 0.5 * w + pad
+    return np.array([
+        [x + hx * ux + hy * vx, y + hx * uy + hy * vy],
+        [x + hx * ux - hy * vx, y + hx * uy - hy * vy],
+        [x - hx * ux - hy * vx, y - hx * uy - hy * vy],
+        [x - hx * ux + hy * vx, y - hx * uy + hy * vy],
+    ], dtype=float)
+
+
+def _obb_overlap(p1, lbl1: str, p2, lbl2: str, margin: float = 12.0) -> bool:
+    c1 = _obb_corners(p1[0], p1[1], lbl1, p1[2], margin * 0.5)
+    c2 = _obb_corners(p2[0], p2[1], lbl2, p2[2], margin * 0.5)
+    for poly in (c1, c2):
+        for i in range(4):
+            edge = poly[(i + 1) % 4] - poly[i]
+            ax = np.array([-edge[1], edge[0]])
+            pa, pb = c1 @ ax, c2 @ ax
+            if pa.max() < pb.min() or pb.max() < pa.min():
+                return False
+    return True
+
+
+def _grasp_world(lbl: str, pose_xy_yaw, cand_idx: int) -> Tuple[float, float, float, float]:
+    """Map local stroke grasp candidate to world (gx, gy, jaw_yaw_rad, width_mm)."""
+    x, y, yaw_deg = pose_xy_yaw
+    rx, ry, gyaw_deg, width = _RAW_GRASPS[lbl][cand_idx]
+    ox, oy = _SHIFTS[lbl]
+    lx, ly = rx - ox, ry - oy
+    th = radians(yaw_deg)
+    wx = x + lx * cos(th) - ly * sin(th)
+    wy = y + lx * sin(th) + ly * cos(th)
+    return wx, wy, wrap_rad(radians(yaw_deg + gyaw_deg)), width
+
+
+@dataclass
+class MovePlan:
+    label: str
+    src_pose: Tuple[float, float, float]
+    dst_pose: Tuple[float, float, float]
+    grasp_idx: int
+    pick_xy: Tuple[float, float]
+    pick_yaw: float
+    place_xy: Tuple[float, float]
+    place_yaw: float
+    stroke_width: float
+    is_staging: bool
+
+
+def _pick_valid_grasp(
+    lbl: str, src_pose, dst_pose, calib: dict, skip_indices: Optional[set] = None
+) -> Optional[MovePlan]:
+    """Select best IK-valid stroke grasp candidate preserving exact yaw coupling pick->place."""
+    bx, by = calib.get("xy_bias_mm", [0.0, 0.0])
+    delta_yaw = radians(wrap_deg(dst_pose[2] - src_pose[2]))
+
+    best: Optional[Tuple[float, MovePlan]] = None
+    for idx in range(len(_RAW_GRASPS[lbl])):
+        if skip_indices and idx in skip_indices:
+            continue
+        px, py, pyaw, w = _grasp_world(lbl, src_pose, idx)
+        dx, dy, _, _ = _grasp_world(lbl, dst_pose, idx)
+        # Stay strictly outside base interference zone (R >= 106 mm)
+        if hypot(px + bx, py + by) < 106.0 or hypot(dx + bx, dy + by) < 106.0:
+            continue
+        res = _select_coupled_yaws(px + bx, py + by, dx + bx, dy + by, pyaw, delta_yaw, w, calib)
+        if res is None:
+            continue
+        y_pick, y_place, _ = res
+        score = max(hypot(px, py), hypot(dx, dy)) + 5.0 * idx
+        plan = MovePlan(
+            label=lbl, src_pose=src_pose, dst_pose=dst_pose, grasp_idx=idx,
+            pick_xy=(px + bx, py + by), pick_yaw=y_pick,
+            place_xy=(dx + bx, dy + by), place_yaw=y_place,
+            stroke_width=w, is_staging=False,
+        )
+        if best is None or score < best[0]:
+            best = (score, plan)
+    return None if best is None else best[1]
+
+
+def _in_board_and_clear_of_arm(cs: np.ndarray) -> bool:
+    """True iff all 4 OBB corners lie strictly inside the white foam mat & clear of rear-parked arm."""
+    if cs[:, 0].min() < 90.0 or cs[:, 0].max() > 282.0 or abs(cs[:, 1]).max() > 198.0:
+        return False
+    # Rear-parked arm tip only occupies x < 102 mm around center |y| < 48 mm
+    if np.any((cs[:, 0] < 102.0) & (np.abs(cs[:, 1]) < 48.0)):
+        return False
+    return True
+
+
+def _find_staging_pose(
+    lbl: str,
+    src_pose,
+    others: Dict[str, Tuple[float, float, float]],
+    goals: Dict[str, Tuple[float, float, float]],
+    unplaced_set: set,
+    calib: dict,
+) -> Optional[MovePlan]:
+    """Find a strictly collision-free, IK-valid staging pose well inside golden reach margin."""
+    candidates: List[Tuple[float, float, float]] = []
+    for x in (226.0, 232.0, 238.0):
+        for y in (-45.0, -22.0, 0.0, 22.0, 45.0):
+            if hypot(x, y) > 243.0:
+                continue
+            for yaw in (-90.0, 90.0):
+                candidates.append((x, y, yaw))
+    for x in (118.0, 134.0, 150.0, 166.0):
+        for y in (-166.0, -154.0, 154.0, 166.0):
+            if hypot(x, y) > 235.0:
+                continue
+            for yaw in (0.0, 180.0, -25.0, 25.0):
+                candidates.append((x, y, yaw))
+
+    best_plan = None
+    best_score = (0, -1.0)  # Require unblocked >= 1!
+    for cand in candidates:
+        if hypot(cand[0] - src_pose[0], cand[1] - src_pose[1]) < 28.0:
+            continue
+        cs = _obb_corners(cand[0], cand[1], lbl, cand[2], pad=0.0)
+        if not _in_board_and_clear_of_arm(cs):
+            continue
+        if any(_obb_overlap(cand, lbl, op, ol, margin=6.0) for ol, op in others.items()):
+            continue
+        # Count how many unplaced other letters' goal slots become completely FREE (matching Pass 1's 6mm!)
+        unblocked = 0
+        for ol in unplaced_set:
+            if ol == lbl or ol not in others:
+                continue
+            rem = {k: v for k, v in others.items() if k != ol}
+            rem[lbl] = cand
+            if not any(_obb_overlap(goals[ol], ol, rp, rl, margin=6.0) for rl, rp in rem.items()):
+                unblocked += 1
+        if unblocked == 0:
+            continue
+        min_d = min((hypot(cand[0] - op[0], cand[1] - op[1]) for op in others.values()), default=200.0)
+        score = (unblocked, min_d)
+        if score <= best_score:
+            continue
+        plan = _pick_valid_grasp(lbl, src_pose, cand, calib)
+        if plan is None:
+            continue
+        # Guarantee the staged letter can return to its own goal later (never trap in a dead-end!)
+        if _pick_valid_grasp(lbl, cand, goals[lbl], calib) is None:
+            continue
+        plan.is_staging = True
+        best_score = score
+        best_plan = plan
+    return best_plan
+
+
+def plan_next_move(
+    detected: Dict[str, dict],
+    calib: dict,
+    recent_moves: Optional[List[str]] = None,
+    failed_grasps: Optional[Dict[str, set]] = None,
+    place_bias: Optional[Dict[str, Tuple[float, float, float]]] = None,
+    pos_tol_mm: float = 11.0,
+    yaw_tol_deg: float = 8.5,
+) -> Optional[MovePlan]:
+    """Select the next strictly collision-free letter move from pure vision detections.
+
+    Includes:
+      1. Round-robin anti-starvation (deprioritize a letter moved twice consecutively without
+         converging so other unplaced/deadlocked letters are served first before returning).
+      2. Vision-driven grasp-candidate switching via ``failed_grasps`` when a stroke failed
+         to displace the target letter.
+      3. Pure-vision closed-loop placement compensation via ``place_bias`` to cancel static
+         gravity droop / calibration bias in 1 micro-adjustment.
+    """
+    goals = {k: tuple(float(v) for v in calib["goal_poses_mm_deg"][k]) for k in LETTERS}
+    cur = {k: (detected[k]["x"], detected[k]["y"], detected[k]["yaw"]) for k in detected}
+    fmap = failed_grasps or {}
+    bmap = place_bias or {}
+
+    def _biased_goal(lbl: str) -> Tuple[float, float, float]:
+        gx, gy, gyaw = goals[lbl]
+        bx, by, byaw = bmap.get(lbl, (0.0, 0.0, 0.0))
+        return (gx + bx, gy + by, wrap_deg(gyaw + byaw))
+
+    deprioritized = None
+    if recent_moves and len(recent_moves) >= 2 and recent_moves[-1] == recent_moves[-2]:
+        deprioritized = recent_moves[-1]
+
+    # Internal tighter thresholds give built-in margin over formal pass criteria (15 mm / 12 deg)
+    unplaced = []
+    for lbl in LETTERS:
+        if lbl not in cur:
+            continue
+        gx, gy, gyaw = goals[lbl]
+        cx, cy, cyaw = cur[lbl]
+        perr = hypot(cx - gx, cy - gy)
+        yerr = abs(wrap_deg(cyaw - gyaw))
+        if perr > pos_tol_mm or yerr > yaw_tol_deg:
+            is_far = (perr > 25.0) or (yerr > 25.0)
+            prio = (0 if lbl == deprioritized else 1, 1 if is_far else 0, perr + 0.8 * yerr)
+            unplaced.append((prio, lbl))
+    if not unplaced:
+        return None
+
+    unplaced.sort(reverse=True)
+
+    def _try_direct_or_seam(lbl: str) -> Optional[MovePlan]:
+        others = {k: v for k, v in cur.items() if k != lbl}
+        # Tight 1.5mm margin vs already-placed neighbors (prevents false blocks when neighbor is +/-8deg), 4mm vs unplaced
+        if any(
+            _obb_overlap(goals[lbl], lbl, op, ol, margin=(4.0 if ol in unplaced_set else 1.5))
+            for ol, op in others.items()
+        ):
+            return None
+        skip = fmap.get(lbl)
+        tgt = _biased_goal(lbl)
+        plan = _pick_valid_grasp(lbl, cur[lbl], tgt, calib, skip_indices=skip)
+        if plan is None and tgt != goals[lbl]:
+            plan = _pick_valid_grasp(lbl, cur[lbl], goals[lbl], calib, skip_indices=skip)
+        if plan is not None:
+            return plan
+        # Wrist-roll seam fallback (prefer unfailed strokes before falling back to skipped stroke!)
+        for step_deg in (45.0, -45.0, 60.0, -60.0, 75.0, -75.0, 90.0, -90.0, 110.0, -110.0):
+            for base_xy in (
+                goals[lbl][:2],
+                (goals[lbl][0] + 15.0, goals[lbl][1]),
+                (goals[lbl][0] - 12.0, goals[lbl][1]),
+                (goals[lbl][0], goals[lbl][1] + 15.0),
+                (goals[lbl][0], goals[lbl][1] - 15.0),
+                cur[lbl][:2],
+                (215.0, 0.0),
+                (215.0, 45.0),
+                (215.0, -45.0),
+            ):
+                mid_pose = (base_xy[0], base_xy[1], wrap_deg(cur[lbl][2] + step_deg))
+                cs = _obb_corners(mid_pose[0], mid_pose[1], lbl, mid_pose[2], pad=0.0)
+                if not _in_board_and_clear_of_arm(cs):
+                    continue
+                if any(_obb_overlap(mid_pose, lbl, op, ol, margin=3.0) for ol, op in others.items()):
+                    continue
+                plan = _pick_valid_grasp(lbl, cur[lbl], mid_pose, calib, skip_indices=skip)
+                if plan is not None and _pick_valid_grasp(lbl, mid_pose, goals[lbl], calib) is not None:
+                    plan.is_staging = True
+                    return plan
+        if skip:
+            return _pick_valid_grasp(lbl, cur[lbl], tgt, calib)
+        return None
+
+    unplaced_set = {lbl for _, lbl in unplaced}
+
+    # Pass 1: Non-deprioritized unplaced letters whose goal slot is currently free
+    for _, lbl in unplaced:
+        if lbl == deprioritized:
+            continue
+        plan = _try_direct_or_seam(lbl)
+        if plan is not None:
+            return plan
+
+    # Pass 2: Deadlock cycle — stage a letter currently blocking another unplaced letter's goal!
+    stage_order = [l for l in ("J", "E", "P", "A") if l != deprioritized] + (
+        [deprioritized] if deprioritized else []
+    )
+    for lbl in stage_order:
+        if lbl not in unplaced_set:
+            continue
+        blocks_someone = any(
+            ol != lbl and _obb_overlap(goals[ol], ol, cur[lbl], lbl, margin=5.0)
+            for ol in unplaced_set
+        )
+        if not blocks_someone:
+            continue
+        others = {k: v for k, v in cur.items() if k != lbl}
+        plan = _find_staging_pose(lbl, cur[lbl], others, goals, unplaced_set, calib)
+        if plan is not None:
+            return plan
+
+    # Pass 1b: Return to deprioritized letter if no other letter can move or un-deadlock
+    if deprioritized is not None and deprioritized in unplaced_set:
+        plan = _try_direct_or_seam(deprioritized)
+        if plan is not None:
+            return plan
+
+    # Pass 2b: Single letter stuck at wrist-roll seam -> stage away with a turn (avoid oscillating same staged letter!)
+    p2b_order = [lbl for _, lbl in unplaced if lbl != deprioritized] + (
+        [deprioritized] if deprioritized in unplaced_set else []
+    )
+    for lbl in p2b_order:
+        others = {k: v for k, v in cur.items() if k != lbl}
+        skip = fmap.get(lbl)
+        for cand in [
+            (226.0, -35.0, -90.0), (226.0, 35.0, -90.0), (226.0, 0.0, -90.0),
+            (226.0, -35.0, 90.0), (226.0, 35.0, 90.0), (226.0, 0.0, 90.0),
+            (156.0, 154.0, 0.0), (156.0, -154.0, 0.0),
+            (136.0, 158.0, 0.0), (136.0, -158.0, 0.0),
+        ]:
+            if hypot(cand[0] - cur[lbl][0], cand[1] - cur[lbl][1]) < 28.0:
+                continue
+            if any(_obb_overlap(cand, lbl, op, ol, margin=4.0) for ol, op in others.items()):
+                continue
+            plan = _pick_valid_grasp(lbl, cur[lbl], cand, calib, skip_indices=skip)
+            if plan is not None and _pick_valid_grasp(lbl, cand, goals[lbl], calib) is not None:
+                plan.is_staging = True
+                return plan
+    return None
+
+
+class PolicySession:
+    """Stateful pure-vision closed-loop controller shared identically by Sim and Real."""
+
+    Z_RETRY_CYCLE = (0.0, 1.8, -1.5, 3.0)
+
+    def __init__(self, calib: dict, pos_tol_mm: float = 11.0, yaw_tol_deg: float = 8.5):
+        self.calib = calib
+        self.pos_tol_mm = float(pos_tol_mm)
+        self.yaw_tol_deg = float(yaw_tol_deg)
+        self.recent_moves: List[str] = []
+        self.failed_grasps: Dict[str, set] = {}
+        self.place_bias: Dict[str, Tuple[float, float, float]] = {}
+        self.z_retry_idx: int = 0
+
+    def _effective_calib(self) -> dict:
+        dz = self.Z_RETRY_CYCLE[self.z_retry_idx % len(self.Z_RETRY_CYCLE)]
+        if dz == 0.0:
+            return self.calib
+        c = dict(self.calib)
+        c["grasp_z_mm"] = float(self.calib["grasp_z_mm"]) + dz
+        return c
+
+    def next_move(self, detected: Dict[str, dict]) -> Optional[MovePlan]:
+        eff = self._effective_calib()
+        plan = plan_next_move(
+            detected,
+            eff,
+            recent_moves=self.recent_moves,
+            failed_grasps=self.failed_grasps,
+            place_bias=self.place_bias,
+            pos_tol_mm=self.pos_tol_mm,
+            yaw_tol_deg=self.yaw_tol_deg,
+        )
+        if plan is not None:
+            self.recent_moves.append(plan.label)
+        return plan
+
+    def observe_after_move(
+        self,
+        plan: MovePlan,
+        before_det: Dict[str, dict],
+        after_det: Dict[str, dict],
+        holding_ok: bool = True,
+    ) -> float:
+        """Update pure-vision grasp-switch, adaptive Z-retry & integral placement bias."""
+        lbl = plan.label
+        if lbl not in before_det or lbl not in after_det:
+            return 0.0
+        b, a = before_det[lbl], after_det[lbl]
+        moved_mm = hypot(a["x"] - b["x"], a["y"] - b["y"])
+        planned_dist = hypot(plan.dst_pose[0] - plan.src_pose[0], plan.dst_pose[1] - plan.src_pose[1])
+        slipped = (planned_dist > 25.0 and moved_mm < 10.0) or (not holding_ok and moved_mm < 5.0)
+        if slipped:
+            s = self.failed_grasps.setdefault(lbl, set())
+            s.add(plan.grasp_idx)
+            # If all stroke candidates missed/slipped, cycle grasp_z offset to adapt to Z drift!
+            if len(s) >= len(_RAW_GRASPS[lbl]):
+                s.clear()
+                self.z_retry_idx = (self.z_retry_idx + 1) % len(self.Z_RETRY_CYCLE)
+            return moved_mm
+        self.failed_grasps.pop(lbl, None)
+        # Closed-loop proportional-integral compensation for systematic placement offset (droop/calib)
+        if not plan.is_staging:
+            gx, gy, gyaw = self.calib["goal_poses_mm_deg"][lbl]
+            ex, ey = a["x"] - gx, a["y"] - gy
+            eyaw = wrap_deg(a["yaw"] - gyaw)
+            if hypot(ex, ey) < 40.0 and abs(eyaw) < 30.0:
+                ox, oy, oyaw = self.place_bias.get(lbl, (0.0, 0.0, 0.0))
+                nx = float(np.clip(ox - 0.65 * ex, -18.0, 18.0))
+                ny = float(np.clip(oy - 0.65 * ey, -18.0, 18.0))
+                nyaw = float(np.clip(oyaw - 0.55 * eyaw, -15.0, 15.0))
+                self.place_bias[lbl] = (nx, ny, nyaw)
+        return moved_mm
+
+
+def move_waypoints(plan: MovePlan, calib: dict) -> List[Tuple[str, np.ndarray, float]]:
+    """Build exact 6-DOF joint waypoints (stage_name, q_rad, hold_sec) for a MovePlan.
+
+    Maintains continuous clamping torque (q6 at close_gap) across close, lift, transfer,
+    and place until explicit release. Same function drives both Sim and Real!
+    """
+    gz = float(calib["grasp_z_mm"])
+    pz = float(calib["place_z_mm"])
+    lz = float(calib["lift_z_mm"])
+    slack = float(calib["approach_slack_mm"])
+    cgap = float(calib["close_gap_mm"])
+    roff = float(calib.get("wrist_roll_offset_rad", 0.0))
+    park_q = np.array(calib["park_q_rad"], dtype=float)
+
+    px, py = plan.pick_xy
+    dx, dy = plan.place_xy
+    w = plan.stroke_width
+
+    q_above_pick = _ik_fixed_yaw(px, py, lz, w, slack, plan.pick_yaw, roll_offset_rad=roff)
+    q_pick_open = _ik_fixed_yaw(px, py, gz, w, slack, plan.pick_yaw, roll_offset_rad=roff)
+    q_pick_close = _ik_fixed_yaw(px, py, gz, w, 0.0, plan.pick_yaw, close_gap=cgap, roll_offset_rad=roff)
+    q_lift = _ik_fixed_yaw(px, py, lz, w, 0.0, plan.pick_yaw, close_gap=cgap, roll_offset_rad=roff)
+    q_above_place = _ik_fixed_yaw(dx, dy, lz, w, 0.0, plan.place_yaw, close_gap=cgap, roll_offset_rad=roff)
+    q_place_hold = _ik_fixed_yaw(dx, dy, pz, w, 0.0, plan.place_yaw, close_gap=cgap, roll_offset_rad=roff)
+    q_place_open = _ik_fixed_yaw(dx, dy, pz, w, slack, plan.place_yaw, roll_offset_rad=roff)
+    q_retreat = _ik_fixed_yaw(dx, dy, lz, w, slack, plan.place_yaw, roll_offset_rad=roff)
+
+    if any(q is None for q in (q_above_pick, q_pick_open, q_pick_close, q_lift, q_above_place, q_place_hold, q_place_open, q_retreat)):
+        raise RuntimeError(f"Unreachable waypoint in plan {plan}")
+
+    return [
+        ("approach_above", q_above_pick, 0.08),
+        ("descend_pick", q_pick_open, 0.12),
+        ("grip_close", q_pick_close, 0.45),
+        ("lift", q_lift, 0.10),
+        ("transfer", q_above_place, 0.10),
+        ("descend_place", q_place_hold, 0.25),
+        ("grip_open", q_place_open, 0.25),
+        ("retreat", q_retreat, 0.08),
+        ("park", park_q, 0.20),
+    ]
+
+
+def evaluate_detections(detected: Dict[str, dict], calib: dict) -> dict:
+    """Apply the pre-committed automated pass criteria to vision detections."""
+    goals = calib["goal_poses_mm_deg"]
+    crit = calib["success_criteria"]
+    max_pos = float(crit["max_pos_err_mm"])
+    max_yaw = float(crit["max_yaw_err_deg"])
+
+    per_letter = {}
+    all_present = True
+    worst_pos, worst_yaw = 0.0, 0.0
+    for lbl in LETTERS:
+        if lbl not in detected:
+            all_present = False
+            per_letter[lbl] = {"present": False, "pass": False}
+            continue
+        d = detected[lbl]
+        gx, gy, gyaw = goals[lbl]
+        perr = hypot(d["x"] - gx, d["y"] - gy)
+        yerr = abs(wrap_deg(d["yaw"] - gyaw))
+        ok = (perr <= max_pos) and (yerr <= max_yaw)
+        worst_pos = max(worst_pos, perr)
+        worst_yaw = max(worst_yaw, yerr)
+        per_letter[lbl] = {
+            "present": True,
+            "x": round(d["x"], 2), "y": round(d["y"], 2), "yaw": round(d["yaw"], 2),
+            "pos_err_mm": round(perr, 2), "yaw_err_deg": round(yerr, 2),
+            "iou": d.get("iou", 0.0), "pass": ok,
+        }
+
+    order_ok = False
+    if all_present:
+        ys = [detected[k]["y"] for k in LETTERS]
+        order_ok = ys[0] > ys[1] > ys[2] > ys[3]
+
+    passed = all_present and order_ok and all(per_letter[k]["pass"] for k in LETTERS)
+    return {
+        "pass": passed,
+        "all_present": all_present,
+        "order_ok": order_ok,
+        "max_pos_err_mm": round(worst_pos, 2),
+        "max_yaw_err_deg": round(worst_yaw, 2),
+        "letters": per_letter,
+    }

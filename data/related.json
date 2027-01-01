@@ -1715,5 +1715,179 @@
         "该项目研究可执行技能的迭代。RoboDojo 系统同时使用在线模型、冻结记忆和神经控制器，整体得分无法单独衡量代码技能。"
       ]
     }
+  },
+  {
+    "id": "meshdynamics-core",
+    "category": "dynamics",
+    "name": [
+      "MeshDynamicsLab Core",
+      "MeshDynamicsLab 非线性有限元求解器"
+    ],
+    "author": "Zhengxuan Yuan",
+    "year": 2026,
+    "summary": [
+      "On 12 synthetic meshes, this adaptive finite element solver ran 3.30 times as fast as a conventional Newton solver at the median. All three methods passed the numerical checks in every trial.",
+      "在十二个合成网格上，这个自适应有限元求解器相比常规牛顿法的中位加速比为 3.30 倍。三种方法在每次试验中均通过数值检查。"
+    ],
+    "detail": [
+      "Each method ran three times per mesh in fresh processes on an Apple M2. The adaptive solver beat Newton on all twelve meshes and PyAMG on ten, with a median speedup of 2.10 over PyAMG. The timer includes solver setup and iteration. Mesh generation, preflight and independent checks fall outside this measurement.",
+      "每种方法在 Apple M2 上对每个网格各启动三个独立进程。自适应求解器在十二个网格上均快于牛顿法，在十个网格上快于 PyAMG，相对 PyAMG 的中位加速比为 2.10 倍。计时包括求解器初始化和迭代，另行处理的网格生成、预检和独立核验不计入。"
+    ],
+    "links": {
+      "Code": "https://github.com/Kevoyuan/MeshDynamicsLab-Core/tree/5e614f337588702cd698c4db53d935953f581859",
+      "Method": "https://github.com/Kevoyuan/MeshDynamicsLab-Core/blob/5e614f337588702cd698c4db53d935953f581859/README.md#L3",
+      "Benchmark": "https://github.com/Kevoyuan/MeshDynamicsLab-Core/blob/5e614f337588702cd698c4db53d935953f581859/docs/PUBLIC_MULTIMESH_BENCHMARK.md#L3-L24",
+      "Runner": "https://github.com/Kevoyuan/MeshDynamicsLab-Core/blob/5e614f337588702cd698c4db53d935953f581859/scripts/benchmark_multimesh.py",
+      "Tests": "https://github.com/Kevoyuan/MeshDynamicsLab-Core/tree/5e614f337588702cd698c4db53d935953f581859/fixtures/public-multimesh-v09",
+      "Trials": "https://github.com/Kevoyuan/MeshDynamicsLab-Core/blob/5e614f337588702cd698c4db53d935953f581859/fixtures/public-multimesh-v09/trials.json",
+      "License": "https://github.com/Kevoyuan/MeshDynamicsLab-Core/blob/5e614f337588702cd698c4db53d935953f581859/LICENSE"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/Kevoyuan/MeshDynamicsLab-Core/blob/5e614f337588702cd698c4db53d935953f581859/README.md#L3",
+      "why": [
+        "Yuan credits offline heuristic learning for algorithm discovery. The released runtime uses NumPy and SciPy. The source does not establish a connection to Weng’s challenge.",
+        "作者称离线启发式学习参与了算法发现。发布的求解器使用 NumPy 和 SciPy。公开材料未说明与翁家翌挑战的关系。"
+      ]
+    }
+  },
+  {
+    "id": "hugo",
+    "category": "control",
+    "name": [
+      "HuGo · Whole-body policy code",
+      "HuGo · 全身控制策略编程"
+    ],
+    "author": "Seoyeon Choi et al.",
+    "year": 2026,
+    "summary": [
+      "HuGo revises high-level code using rollout trajectories and selected video frames. On a physical G1, the best of three simulated policies per task pressed a button in 14 of 15 trials and lifted a box in 10 of 15.",
+      "HuGo 依据执行轨迹和视频关键帧修改高层策略代码。两项任务各选三个仿真策略在 G1 真机上测试，最佳策略按按钮成功 14/15 次，抬箱成功 10/15 次。"
+    ],
+    "detail": [
+      "The team tried five tasks in simulation and two on hardware. Motion capture supplied state to the G1. One button policy transferred at only 20% success. After four rounds of code changes using hardware feedback, the final candidate passed 9 of 10 trials.",
+      "研究覆盖五项仿真任务，其中两项在真机验证。真机用动作捕捉获取状态。有一份按按钮策略迁移后的成功率仅 20%。根据真机反馈修改四轮代码后，最终候选成功 9/10 次。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2609.30594",
+      "Project": "https://iconlab.negarmehr.com/HuGo/",
+      "Feedback": "https://arxiv.org/html/2609.30594v2#S4.SS2",
+      "Hardware": "https://arxiv.org/html/2609.30594v2#S6.SS2",
+      "Refinement": "https://arxiv.org/html/2609.30594v2#S6.SS3",
+      "Project files": "https://github.com/labicon/HuGo/tree/7a2a6e4952d428bfebc7f11a1f100991adf495a7"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://arxiv.org/html/2609.30594v2#S6.SS1",
+      "why": [
+        "The high-level program changes, while a pretrained whole-body policy handles low-level control. The public project repository contains the website and examples.",
+        "高层程序可以修改，底层控制由冻结的预训练全身策略执行。项目公开仓库包含网站和演示。"
+      ]
+    }
+  },
+  {
+    "id": "explicit-intelligence",
+    "category": "control",
+    "name": [
+      "Explicit Intelligence · Statecharts for robots",
+      "Explicit Intelligence · 机器人状态图"
+    ],
+    "author": "Jianfei Guo et al.",
+    "year": 2026,
+    "summary": [
+      "A coding agent refines a robot’s statechart in a digital twin. On a real shelf, the authors report a cycle of 15 seconds per pick and place, equivalent to 240 per hour. The 19-step table-setting example runs in simulation.",
+      "编程智能体在数字孪生环境中修改机器人的状态图。作者在真实货架上测得一次取放用时 15 秒，相当于每小时 240 次。另一个包含 19 个子任务的摆桌示例在仿真中运行。"
+    ],
+    "detail": [
+      "The same program plans for 21 shelf and basket combinations. A wrist camera updates the target pose during approach. A visual monitor flags deviations, and the statechart chooses a recovery branch. Across 111 requests, the median planning time for a full trip was 0.4 seconds.",
+      "同一程序处理 21 种货架通道与目标篮的组合。接近物体时，腕部相机更新目标姿态。视觉监视器报告偏差，由状态图选择恢复分支。111 次请求中，整段运动的规划耗时中位数为 0.4 秒。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.26639",
+      "Method": "https://arxiv.org/html/2612.26639v1#S4",
+      "Planning": "https://arxiv.org/html/2612.26639v1#S5.SS1",
+      "Recovery": "https://arxiv.org/html/2612.26639v1#S5.SS2",
+      "Transfer": "https://arxiv.org/html/2612.26639v1#S5.SS3"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://arxiv.org/html/2612.26639v1#S4.SS3",
+      "why": [
+        "People guide the coding agent with examples or instructions. It composes existing skills and tests changes in the twin. Planning and execution on the robot use the compiled program.",
+        "人通过示例或指令指导编程智能体。智能体组合已有技能，在数字孪生环境中测试修改。真机使用编译后的程序进行规划和执行。"
+      ]
+    }
+  },
+  {
+    "id": "seek",
+    "name": [
+      "SEEK · Robot programs across attempts",
+      "SEEK · 跨回合改进机器人程序"
+    ],
+    "category": "control",
+    "author": "Zeyang Guan et al.",
+    "year": 2026,
+    "summary": [
+      "SEEK records what each action changed and uses that evidence to revise its procedures. On the same 420 RoboDojo test episodes, SEEK solved 314 and direct control with the same model solved 181.",
+      "SEEK 记录每次动作带来的变化，据此修订执行程序。在同一批 420 局 RoboDojo 测试中，SEEK 成功 314 局，同一模型直接控制时成功 181 局。"
+    ],
+    "detail": [
+      "After five attempts per task, the system starts each test from the same saved knowledge. It can still call GPT-6.2 Astra and edit code during a test. The authors weight the five task categories equally, giving 76.2% versus 44.6% success and 13.9 versus 58.9 model requests per episode.",
+      "每个任务尝试五轮后，系统保存所得知识，每局测试都从该版本开始。测试期间仍可请求 GPT-6.2 Astra 并修改程序。作者给五个任务类别相同权重，计算出的成功率为 76.2% 对 44.6%，每局平均模型请求数为 13.9 对 58.9。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2611.33915",
+      "Project": "https://zeyangguan.github.io/SEEK-Agentic-Robot-Manipulation/",
+      "Code": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/tree/a327789e0d72dc45cdbde19fdd6a52fa9d3e48e4",
+      "Policy updates": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/a327789e0d72dc45cdbde19fdd6a52fa9d3e48e4/README.md#L75-L105",
+      "Test protocol": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/a327789e0d72dc45cdbde19fdd6a52fa9d3e48e4/evaluation/k5-frozen-seed2/README.md#L7-L24",
+      "SEEK episodes": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/a327789e0d72dc45cdbde19fdd6a52fa9d3e48e4/evaluation/k5-frozen-seed2/episodes.csv",
+      "Direct episodes": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/a327789e0d72dc45cdbde19fdd6a52fa9d3e48e4/evaluation/astra-direct-seed2/episodes.csv",
+      "Aggregation": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/a327789e0d72dc45cdbde19fdd6a52fa9d3e48e4/evaluation/k5-frozen-seed2/results.json#L8-L14",
+      "Baseline note": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/a327789e0d72dc45cdbde19fdd6a52fa9d3e48e4/evaluation/astra-direct-seed2/README.md#L27-L29"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation/blob/a327789e0d72dc45cdbde19fdd6a52fa9d3e48e4/evaluation/k5-frozen-seed2/README.md#L10-L13",
+      "why": [
+        "The simulator tests program updates with a fixed model. Revisions made during one evaluation episode expire at the end of that episode.",
+        "仿真测试允许固定模型在执行时更新程序。测试局内做出的修改在该局结束后即丢弃。"
+      ]
+    }
+  },
+  {
+    "id": "encore",
+    "name": [
+      "ENCORE · Demonstrations for policy code",
+      "ENCORE · 依据示范编写控制程序"
+    ],
+    "category": "control",
+    "author": "Yifan Kang et al.",
+    "year": 2026,
+    "summary": [
+      "A coding agent reads demonstrations, tests a policy and freezes the program. On 3,000 LIBERO-PRO test episodes per condition it scored 2,889 successes with three demonstrations, 2,791 with one and 2,846 with none.",
+      "编程智能体阅读示范、测试策略并冻结程序。LIBERO-PRO 每个条件各测 3,000 局，三次示范成功 2,889 局，一次示范 2,791 局，无示范 2,846 局。"
+    ],
+    "detail": [
+      "On a physical dual-arm WidowX AI robot, five demonstrations per task informed two programs. A separate human judge recorded 9 of 10 successful cube handovers and 9 of 10 cup inversions. Some programs can query a vision-language model during execution.",
+      "在双臂 WidowX AI 真机上，两项任务各用五次示范。未参与程序开发的评审判定，双臂交接方块和翻转杯子均成功 9/10 次。部分程序会在执行时查询视觉语言模型。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2609.37359",
+      "Code": "https://github.com/YIFANK/encore/tree/054702f50bd9fbda089e0d6680a17418d5e49dc2",
+      "Evaluation": "https://github.com/YIFANK/encore/blob/054702f50bd9fbda089e0d6680a17418d5e49dc2/reproduce/README.md",
+      "Programs": "https://github.com/YIFANK/encore/tree/054702f50bd9fbda089e0d6680a17418d5e49dc2/reproduce/sealed/libero_pro_clean",
+      "Results": "https://github.com/YIFANK/encore/blob/054702f50bd9fbda089e0d6680a17418d5e49dc2/reproduce/sealed/MANIFEST.tsv",
+      "Example": "https://github.com/YIFANK/encore/blob/054702f50bd9fbda089e0d6680a17418d5e49dc2/reproduce/sealed/libero_pro_clean/goal_open_middle_drawer_pos_k3/program.py",
+      "Hardware protocol": "https://github.com/YIFANK/encore/blob/054702f50bd9fbda089e0d6680a17418d5e49dc2/autoresearch/RIG_PROTOCOL.md"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/YIFANK/encore/blob/054702f50bd9fbda089e0d6680a17418d5e49dc2/reproduce/README.md#L37-L43",
+      "why": [
+        "The agent refines code before evaluation. The public release provides simulation programs and test records. The hardware outcomes come from the paper.",
+        "智能体在评测前改进代码。公开仓库提供仿真程序和评测记录，真机成绩来自论文。"
+      ]
+    }
   }
 ]

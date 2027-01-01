@@ -1,0 +1,363 @@
+# [INPUT] SO-101 MJCF 模型、白板/桌面纹理、J/E/P/A 参数化多箱几何与位姿
+# [OUTPUT] 忠实空心结构 MuJoCo 3.15.0 数字孪生与三视角相机渲染器
+# [POS] JEPA 字母重排 Sim2Real 仿真世界构建器
+# [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
+"""Faithful MuJoCo 3.15.0 digital twin of the SO-ARM101 JEPA foam-letter tabletop.
+
+Every letter (J, E, P, A) is constructed from exact multi-box stroke collision geoms
+preserving all physical cavities (P enclosed D-hole, A triangular hole, E two open bays,
+J curved hook). No hollow geometry is ever approximated as a solid bounding block.
+
+Coordinate frame:
+  - Origin at SO-101 shoulder_pan axis on board surface (z = 0 in Sim; z = 24 mm on Real).
+  - +X forward (away from arm, UP in top_cam), +Y left (LEFT in top_cam), +Z up.
+"""
+
+from __future__ import annotations
+
+from math import atan2, degrees, hypot, radians
+from pathlib import Path
+from typing import Dict, List, Tuple
+from xml.etree import ElementTree as ET
+
+import mujoco as mj
+import numpy as np
+
+OUT_DIR = Path(__file__).resolve().parent
+MODEL_DIR = OUT_DIR / "model"
+
+LETTER_THICKNESS_MM = 9.0
+TOP_CAP_MM = 1.4
+BOARD_SIZE_MM = (420.0, 560.0)
+BOARD_CENTER_MM = (210.0, 0.0)
+
+# Tuned under MuJoCo lighting to match real Xiaomi 14 HSV bands:
+#   J (blue H≈106), E/P (coral H≈3), A (yellow H≈23)
+LETTER_COLORS = {
+    "J": "0.28 0.56 0.90 1",
+    "E": "0.94 0.32 0.30 1",
+    "P": "0.94 0.32 0.30 1",
+    "A": "0.96 0.82 0.18 1",
+}
+FOAM_WHITE = "0.94 0.94 0.92 1"
+ARM_WHITE = "0.92 0.92 0.90 1"
+DARK_SERVO = "0.14 0.15 0.17 1"
+
+
+def seg_box(
+    p0: Tuple[float, float], p1: Tuple[float, float], width_mm: float
+) -> Tuple[float, float, float, float, float]:
+    """Return (cx_up, cy_left, hx, hy, yaw_deg) for a stroke box connecting p0->p1 in mm."""
+    dx = p1[0] - p0[0]
+    dy = p1[1] - p0[1]
+    length = hypot(dx, dy)
+    return (
+        0.5 * (p0[0] + p1[0]),
+        0.5 * (p0[1] + p1[1]),
+        0.5 * length,
+        0.5 * width_mm,
+        degrees(atan2(dy, dx)),
+    )
+
+
+def raw_letter_boxes(label: str) -> List[Tuple[float, float, float, float, float]]:
+    """Measured physical stroke boxes (cx_up, cy_left, hx, hy, yaw_deg) for J, E, P, A."""
+    if label == "J":
+        return [
+            seg_box((47.0, -10.0), (-22.0, -10.0), 19.0),
+            seg_box((-19.0, -10.0), (-39.0, -1.0), 18.0),
+            seg_box((-39.0, -2.0), (-37.0, 18.0), 17.5),
+            seg_box((-37.0, 15.0), (-25.0, 26.0), 16.5),
+        ]
+    if label == "E":
+        return [
+            seg_box((-41.5, 18.0), (41.5, 18.0), 18.5),
+            seg_box((33.5, 18.0), (33.5, -26.5), 16.5),
+            seg_box((0.0, 18.0), (0.0, -20.5), 15.5),
+            seg_box((-33.5, 18.0), (-33.5, -26.5), 16.5),
+        ]
+    if label == "P":
+        return [
+            seg_box((-46.0, 23.5), (46.0, 23.5), 20.0),
+            seg_box((36.5, 23.5), (36.5, -6.5), 18.0),
+            seg_box((-9.5, 23.5), (-9.5, -6.5), 18.0),
+            seg_box((36.5, -3.5), (23.0, -22.5), 18.0),
+            seg_box((25.0, -22.5), (2.5, -22.5), 18.0),
+            seg_box((4.5, -22.5), (-9.5, -3.5), 18.0),
+        ]
+    if label == "A":
+        return [
+            seg_box((-42.5, 31.5), (42.5, 8.5), 18.0),
+            seg_box((-42.5, -31.5), (42.5, -8.5), 18.0),
+            seg_box((35.0, 13.0), (35.0, -13.0), 17.0),
+            seg_box((-13.5, 23.0), (-13.5, -23.0), 15.5),
+        ]
+    raise ValueError(f"Unknown letter label: {label!r}")
+
+
+def letter_centroid_shift(label: str) -> Tuple[float, float]:
+    """Compute area-weighted 2D centroid (cx, cy mm) of the union mask of raw_letter_boxes."""
+    import cv2
+
+    sz = 140
+    c0 = sz // 2
+    img = np.zeros((sz, sz), dtype=np.uint8)
+    for cx, cy, hx, hy, yaw in raw_letter_boxes(label):
+        th = radians(yaw)
+        ux, uy = np.cos(th), np.sin(th)
+        vx, vy = -np.sin(th), np.cos(th)
+        pts = []
+        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            x = cx + sx * hx * ux + sy * hy * vx
+            y = cy + sx * hx * uy + sy * hy * vy
+            pts.append([c0 - y, c0 - x])
+        cv2.fillConvexPoly(img, np.array(pts, dtype=np.int32), 255)
+    ys, xs = np.where(img > 0)
+    return float(c0 - ys.mean()), float(c0 - xs.mean())
+
+
+def centered_letter_boxes(label: str) -> List[Tuple[float, float, float, float, float]]:
+    """Stroke boxes shifted so the letter body origin coincides with its 2D mask centroid."""
+    ox, oy = letter_centroid_shift(label)
+    return [(cx - ox, cy - oy, hx, hy, yaw) for (cx, cy, hx, hy, yaw) in raw_letter_boxes(label)]
+
+
+def _vec(vals) -> str:
+    return " ".join(f"{float(x):.9g}" for x in vals)
+
+
+def _mm(vals) -> str:
+    return _vec(np.asarray(vals, dtype=float) / 1000.0)
+
+
+def build_model(
+    letter_poses: Dict[str, Tuple[float, float, float]],
+    friction_scale: float = 1.0,
+    density: float = 280.0,
+    light_gain: float = 1.0,
+    board_z_mm: float = 0.0,
+    cam_xy_jitter_mm: Tuple[float, float] = (0.0, 0.0),
+) -> mj.MjModel:
+    """Compile MuJoCo 3.15.0 model with SO-101 arm, matte-white tiled board, and 4 foam letters.
+
+    ``letter_poses`` maps each label in {"J","E","P","A"} to ``(x_mm, y_mm, yaw_deg)``.
+    """
+    arm_tree = ET.parse(MODEL_DIR / "so101_new_calib_camera.xml")
+    arm_root = arm_tree.getroot()
+
+    # Match real white 3D-printed arm + black STS3215 servos
+    for mat in arm_root.findall("./asset/material"):
+        name = mat.get("name", "")
+        if "sts3215" in name or "wrist_camera_so101" in name:
+            mat.set("rgba", DARK_SERVO)
+        else:
+            mat.set("rgba", ARM_WHITE)
+
+    # Fix mesh paths relative to MODEL_DIR
+    compiler = arm_root.find("compiler")
+    if compiler is None:
+        compiler = ET.SubElement(arm_root, "compiler")
+    compiler.set("meshdir", str((MODEL_DIR / "assets").resolve()))
+    compiler.set("angle", "radian")
+
+    # Simulation accuracy & contact stability
+    opt = arm_root.find("option")
+    if opt is None:
+        opt = ET.SubElement(arm_root, "option")
+    opt.set("timestep", "0.002")
+    opt.set("iterations", "80")
+    opt.set("cone", "elliptic")
+    opt.set("impratio", "10")
+
+    vis = arm_root.find("visual")
+    if vis is None:
+        vis = ET.SubElement(arm_root, "visual")
+    glob = vis.find("global")
+    if glob is None:
+        glob = ET.SubElement(vis, "global")
+    glob.set("offwidth", "1280")
+    glob.set("offheight", "720")
+
+    # Add desk + seamless white EPE pearl-cotton foam mat texture
+    asset = arm_root.find("asset")
+    ET.SubElement(
+        asset,
+        "texture",
+        name="tex_board",
+        type="2d",
+        file=str((OUT_DIR / "foam_mat_tex.png").resolve()),
+    )
+    ET.SubElement(
+        asset,
+        "material",
+        name="mat_board",
+        texture="tex_board",
+        texrepeat="2 2",
+        specular="0.04",
+        shininess="0.04",
+        reflectance="0.0",
+    )
+    ET.SubElement(
+        asset,
+        "texture",
+        name="tex_desk",
+        type="2d",
+        file=str((OUT_DIR / "desk_tex.png").resolve()),
+    )
+    ET.SubElement(
+        asset,
+        "material",
+        name="mat_desk",
+        texture="tex_desk",
+        specular="0.25",
+        shininess="0.2",
+        reflectance="0.05",
+    )
+
+    world = arm_root.find("worldbody")
+    # Lighting (calibrated so HSV saturation matches real Xiaomi 14 frames)
+    d_val = np.clip(0.58 * light_gain, 0.40, 0.85)
+    a_val = np.clip(0.32 * light_gain, 0.20, 0.50)
+    ET.SubElement(
+        world,
+        "light",
+        pos="0.20 0.0 0.90",
+        dir="0 0 -1",
+        diffuse=_vec((d_val, d_val, d_val)),
+        ambient=_vec((a_val, a_val, a_val)),
+        specular="0.06 0.06 0.06",
+        castshadow="false",
+    )
+
+    # Dark outer desk + white 2x2 matte tile board at z = 0
+    ET.SubElement(
+        world,
+        "geom",
+        name="desk_floor",
+        type="box",
+        pos="0.20 0.0 -0.025",
+        size="0.60 0.65 0.020",
+        material="mat_desk",
+        friction="0.8 0.005 0.0002",
+    )
+    ET.SubElement(
+        world,
+        "geom",
+        name="white_board",
+        type="box",
+        pos=_mm((BOARD_CENTER_MM[0], BOARD_CENTER_MM[1], -5.0 + board_z_mm)),
+        size=_mm((BOARD_SIZE_MM[0] * 0.5, BOARD_SIZE_MM[1] * 0.5, 5.0)),
+        material="mat_board",
+        friction=f"{0.92 * friction_scale:.3f} 0.008 0.0004",
+        condim="4",
+        solref="0.006 1",
+        solimp="0.90 0.99 0.0015",
+    )
+
+    # SO-101 base origin at shoulder_pan axis on board surface (matches control.py)
+    base_body = world.find("body")
+    if base_body is not None:
+        base_body.set("pos", "-0.0388353 0 0.0024")
+    for act in arm_root.findall("actuator/position"):
+        act.set(
+            "forcerange",
+            "-0.45 0.45" if act.get("name") == "gripper" else "-2.94 2.94",
+        )
+
+    # Add 3 cameras matching the physical tri-cam rig (top, front, side)
+    # top_cam: looking straight down from (200+jx, jy, 480) mm, +X up, +Y left, fovy=45 deg
+    ET.SubElement(
+        world,
+        "camera",
+        name="top_cam",
+        pos=_mm((200.0 + cam_xy_jitter_mm[0], cam_xy_jitter_mm[1], 480.0)),
+        xyaxes="0 -1 0 1 0 0",
+        fovy="45",
+    )
+    # front_cam: low-angle view from +X looking toward the arm
+    ET.SubElement(
+        world,
+        "camera",
+        name="front_cam",
+        pos="0.460 0.000 0.075",
+        xyaxes="0 1 0 -0.15 0 0.988",
+        fovy="50",
+    )
+    # side_cam: oblique view from right (-Y) looking across the board
+    ET.SubElement(
+        world,
+        "camera",
+        name="side_cam",
+        pos="0.180 -0.440 0.280",
+        xyaxes="1 0 0 0 0.55 0.835",
+        fovy="50",
+    )
+
+    # Add the 4 hollow multi-box foam letters
+    mu_slide = 0.95 * friction_scale
+    for lbl in ("J", "E", "P", "A"):
+        x_mm, y_mm, yaw_deg = letter_poses[lbl]
+        th = radians(yaw_deg)
+        quat = _vec((np.cos(0.5 * th), 0.0, 0.0, np.sin(0.5 * th)))
+        body = ET.SubElement(
+            world,
+            "body",
+            name=f"letter_{lbl}",
+            pos=_mm((x_mm, y_mm, board_z_mm)),
+            quat=quat,
+        )
+        ET.SubElement(body, "freejoint", name=f"joint_{lbl}")
+        col = LETTER_COLORS[lbl]
+        for k, (cx, cy, hx, hy, byaw) in enumerate(centered_letter_boxes(lbl)):
+            bth = radians(byaw)
+            bquat = _vec((np.cos(0.5 * bth), 0.0, 0.0, np.sin(0.5 * bth)))
+            # Solid white foam core (collision + visual side walls)
+            ET.SubElement(
+                body,
+                "geom",
+                name=f"{lbl}_core_{k}",
+                type="box",
+                pos=_mm((cx, cy, LETTER_THICKNESS_MM * 0.5)),
+                size=_mm((hx, hy, LETTER_THICKNESS_MM * 0.5)),
+                quat=bquat,
+                rgba=FOAM_WHITE,
+                density=f"{density:.1f}",
+                friction=f"{mu_slide:.3f} 0.008 0.0005",
+                condim="4",
+                solref="0.004 1",
+                solimp="0.90 0.99 0.001",
+            )
+            # Thin colored top laminate (visual-only, 0.15 mm proud -> zero z-fighting)
+            ET.SubElement(
+                body,
+                "geom",
+                name=f"{lbl}_top_{k}",
+                type="box",
+                pos=_mm((cx, cy, LETTER_THICKNESS_MM - TOP_CAP_MM * 0.5 + 0.15)),
+                size=_mm((hx, hy, TOP_CAP_MM * 0.5)),
+                quat=bquat,
+                rgba=col,
+                contype="0",
+                conaffinity="0",
+                mass="0",
+            )
+
+    xml_str = ET.tostring(arm_root, encoding="unicode")
+    return mj.MjModel.from_xml_string(xml_str)
+
+
+def sim_top_uv_to_mm(width: int = 1280, height: int = 720, plane_z_mm: float = 9.15) -> np.ndarray:
+    """Exact pinhole homography for top_cam at (200, 0, 480) mm, fovy=45 deg."""
+    dist_mm = 480.0 - plane_z_mm
+    half_h_mm = dist_mm * np.tan(np.radians(22.5))
+    mm_per_px = (2.0 * half_h_mm) / height
+    # col u -> y_mm = (width/2 - u) * mm_per_px
+    # row v -> x_mm = 200.0 + (height/2 - v) * mm_per_px
+    return np.array(
+        [
+            [0.0, -mm_per_px, 200.0 + 0.5 * height * mm_per_px],
+            [-mm_per_px, 0.0, 0.5 * width * mm_per_px],
+            [0.0, 0.0, 1.0],
+        ],
+        dtype=float,
+    )

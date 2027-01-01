@@ -98,7 +98,7 @@
 - **[夹爪为什么抓空](https://github.com/AidenNovak/so101-hl-sim2real/blob/e78c4e461834bb0305a49c4979a15d0ef8cb75e5/policy.py)** – SO-101 用俯视图抓白色打印件。第一次把位置对准后仍然抓空，才发现仿真模型把两个凸耳之间的空隙填平了。 <sub>AidenNovak · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#novak101) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-novak101)
 - **[Microduck 行走测试](https://github.com/DesertsP/microduck_hl/blob/6e85f2313d3be7b1d92a9786ed7000d03fadfe3c/policies/night01_main/controller.c)** – 一个 C 控制器在 MuJoCo 中通过全部 3,072 次短程直行。长距离与反复起停暴露出九次跌倒。两种原版配置在相同七项测试中均未跌倒。 <sub>DesertsP · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-microduck-hl)
 - **[双臂开吸头盒](https://github.com/caoandong/bimanual_hl/tree/5ef2e551013834c5b08f0bb1a9411218558f9f1c)** – 一只机械臂固定吸头盒，另一只打开卡扣。初版在 100 次仿真中全过，换到真机却失败了。直到第 14 次才首次完整开盖。 <sub>Antonio Cao · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-bimanual-hl)
-- **[SO-101 摆出 JEPA](https://github.com/AidenNovak/open-heuristic-lab/tree/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement)** – SO-ARM101 借助俯视相机摆放四个泡棉字母。两次有记录的真机试验中一次通过，另一次在第 16 步前找不到 E。 <sub>Aiden Novak · 2027</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-novak-jepa)
+- **[SO-101 摆出 JEPA](https://github.com/AidenNovak/open-heuristic-lab/tree/9ce2ef81f6fa6ebe1620b91a92fb8a2b37896b8d/03-heuristic-learning-experiments/exp2-jepa-rearrangement)** – SO-ARM101 借助俯视相机摆放四个泡棉字母。两次有记录的真机试验中一次通过，另一次在第 16 步前找不到 E。 <sub>Aiden Novak · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#novak-jepa) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-novak-jepa)
 - **[Narcissus 双臂拼图](https://arxiv.org/abs/2612.26114)** – 两只 YAM 机械臂把散落的麻将牌翻到绿色面朝上，拼成图案。仿真抓取失败催生了新控制规则，真机日志则用于校准模拟器。 <sub>Jin Cao et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-narcissus)
 - **[两支移液管与五孔架](https://x.com/Janebek_EE/status/2138664138725351654)** – 双臂要把两支移液管都插进架子，还得避免把架子推倒。蓝管卡在孔沿，暴露了仿真漏掉的失败情形。 <sub>Jianibieke Adalibieke · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pipette-rack)
 - **[CRUZR S2 飞轮装配](https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/tree/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/policy)** – 人形机器人结合深度图和 CAD 几何抓取金属飞轮，套入阶梯销，再次抓取并移出。 <sub>HelaXu · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-cruzr-pin)
@@ -215,6 +215,10 @@
 - **[Code-Only-as-Policy](https://arxiv.org/abs/2610.12369)** – 用代码记录物体和自身关节状态，让不同双臂任务共用抓取和重试程序。 <sub>Kairui Hu et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-coap)
 - **[Dex5-S 手部重定向](https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/dex5s/solution.py)** – 用 358 字节的程序把 21 个合成手部关键点映射为 22 个关节角，看看机械手的指尖离目标还有多远。 <sub>zirui · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#dex-keypoints) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-dex-keypoints)
 - **[每个关节一个字节](https://github.com/zirui/evocode/blob/40d7a94ca043237208373d194be26032eb807c36/revo3/controller.py)** – 91 字节的 Revo3 程序把每个关节的基础角度和振荡相位编进同一个字节。 <sub>zirui · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&ballPolicy=91#ball) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-revo91)
+- **[WorldShell-HL 灵巧手控制](https://github.com/reshuibuduo/WorldShell/tree/84e979996317d51e7f25bbca2b3d0a7e99834964)** – 短指令结合触觉、腕部受力、关节读数和间歇更新的 RGB-D 观测。四项 Shadow Hand 仿真任务共二十个留出开局，作者报告通过九次，单函数策略通过三次。 <sub>Haoxin Yu · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-worldshell-hl)
+- **[RoboDojo Gen12 双臂控制](https://github.com/tonyzhu163/robodojo-gen12/tree/6e1e727686de335488409954824ec5d83c110eda)** – 一份 Python 策略控制两台仿真 ARX X5 机械臂，完成十二种任务。49,884 字节版在 240 个练习布局各跑两次，共通过 355/480 局。 <sub>Tony Zhu · 2027</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-robodojo-gen12)
+- **[Pen Spin Lab · 七个手势还是八个](https://github.com/conanmathnotes/pen-spin-lab/tree/191941b9ecc132bc718a45fd7312597b56931762)** – 在 128 次仿真落笔中，翁家翌的八手势循环有 109 次通过一分钟测试。十秒后用第七手势代替第八手势，通过数升至 112 次。把测试延长到一小时，原版表现更好。 <sub>Conan’s Math Notes · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pen-phase)
+- **[Thinking Faster · G1 骑车绕桩](https://github.com/By-Crux/thinking-faster/tree/3bc51c4efff2cfc3bd25a9d521d69f2e19c63fdc/code)** – Claude Opus 5.5 为仿真 G1 编写了九个 20 Hz 骑行控制器。练习范围内的 126 次测试中，程序完赛 122 次，PPO 完赛 95 次。这 27 次差距全部来自自由坐姿电动车。 <sub>Sam Padilla (By Crux) · 2026</sub> · [论文](https://arxiv.org/abs/2612.06920) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1bike)
 
 转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。
 
@@ -254,6 +258,8 @@
 - **[表格结构识别](https://github.com/Saidgurbuz/table-extract-hl)** – 给一张裁好的表格图，程序无需识别文字，就能判断边界在哪、哪些单元格该合并。 <sub>@saidgurbuz · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#table-grid) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-table-grid)
 - **[用代码识别印刷文字](https://github.com/YesianRohn/ocr-without-neural-nets/tree/5629076e619c3a6cf2fdf10a5c69f6dfa63984b2)** – 程序尝试把一行印刷文字切成不同的片段。一个字的匹配得分，能改变下一个字从哪里开始。 <sub>Xingsong Ye et al. · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ocr) · [论文](https://arxiv.org/abs/2612.47867) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-ocr)
 - **[EvoCode · 文本和数字](https://github.com/zirui/evocode)** – 短程序在运行时还需要多少数据？用四项实验比较短语投票、字符计数和近邻分类。 <sub>zirui · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-evo-bench)
+- **[中文评论情感判断](https://github.com/Blairly007/heuristic-sentiment-zh/tree/ff18cba2ac385da68b6020f4844de269d6f954de)** – 在 ChnSentiCorp 的 1,200 条测试评论中，手写规则答对 888 条。加入根据训练集计数学习的 9,997 项权重后，答对 1,060 条。 <sub>Blairly007 · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-sentiment-zh)
+- **[公式图像转 LaTeX](https://github.com/PoTsui99/latex-ocr-without-neural-nets/tree/a88956b9c952e0230d0249df3af72a6cc0e5ac80)** – 公式识别器用 50,355 个合成样本拟合字形分类器，再根据排版几何重建 LaTeX。作者在 IM2LATEX-100K 的 10,284 条测试公式上报告 BLEU 为 75.95。 <sub>Po Tsui · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-latex-ocr)
 
 | MNIST 来源 | 作者 | 语言 | 测试准确率 |
 | --- | --- | --- | ---: |
@@ -285,6 +291,7 @@
 - **[HL-Code](https://gist.github.com/yitianlian/6025e9b20f884d1d9cb5fa85ba52a996/c0cd5dd63b169d966749def19e061bf74f723082)** – 程序从一组输入输出推断类型，用匹配的规则生成 Python 函数。 <sub>Chengxing Xie et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hl-code)
 - **[997 字节积木轮廓](https://x.com/NanXue7/status/2138161444134793262)** – 用一小段程序描绘 NeRF Synthetic 积木场景的轮廓。 <sub>@NanXue7 · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-boundary997)
 - **[gshl · 三维场景压缩](https://github.com/firede/gshl/tree/ae953aa4287968d3c6288a10567682e74c8f74f9)** – Rust 编解码器接收已经训练好的三维高斯场景，压缩后供浏览器查看。 <sub>firede · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-gshl)
+- **[993 字节的普通话语音合成](https://github.com/Riverotime/tts-993b-zh/tree/817235e6baf164be45260621b0aa202611e2f7cb)** – 一份 993 字节的 NumPy 程序把编码后的普通话音节与声调合成为语音。作者用识别器转写 22 个留出句子，报告的字错误率为 17.46%。 <sub>Riverotime · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-tts993)
 
 ## 动力学与控制
 
@@ -335,6 +342,7 @@
 - **[数织与斜转魔方求解](https://github.com/PzMNo1/puzzle-hl-bench/blob/53dc5dbae18045d68ba6f05b977d295cf58954e1/solvers/nonogram_v2.py)** – 行列线索约束黑格的位置，独立程序检查答案。搜索节点用完前，求解器能完成多少张方格图？ <sub>PzMNo1 · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-puzzle-hl-bench)
 - **[QM9 · 分子能量预测](https://github.com/JGong-CatenaryGong/beating-schnet-without-neural-nets/tree/154224e38471b3be09fceb6b63e524ed10da985d)** – 程序从分子几何结构提取特征，用线性拟合预测能量。编程智能体在三类模型中各搜索了 40 轮。 <sub>Junyi Gong · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-qm9-u0)
 - **[选择密度泛函](https://x.com/chenru_duan/status/2138813105027285353)** – 对给定配合物，选哪一种密度泛函？经过五轮实验，原分布上的误差下降，换一批实验配合物后误差反而上升。 <sub>Chenru Duan · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-functional-choice)
+- **[HLRun 代码策略训练平台](https://github.com/qqiu7186-cpu/hlrun/tree/d914d909233a49e5cb3a643c032b111882c07cce)** – 编程智能体修改倒立摆和四机排程仿真的策略。在十个留出开局中，倒立摆平均回报从 9.3 升至 500。 <sub>HLRun Contributors · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-hlrun)
 
 ## 策略评测
 
@@ -348,13 +356,15 @@
 - **[转笔手势平滑测试](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation/blob/479f07dd26135512b36d214618437d9bec7c2b5a/REPORT.md)** – 给每个执行器人为施加 1.0 N·m 上限后，四帧平滑将 64 次新落笔中的通过数从 9 次提高到 57 次。 <sub>Christopher Bryan · 2026</sub> · [代码](https://github.com/Chrisbryan17/pen-spin-robustness-evaluation) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-pen-smoothing)
 - **[猫还是大象？](https://github.com/ChannelMinusOne/cat-or-elephant)** – 当纹理与轮廓矛盾时，翁家翌的 ImageNet 程序相信哪一个？在 1,200 张冲突图上，它选了 648 次纹理，114 次轮廓。 <sub>ChannelMinusOne · 2026</sub> · [评测器](https://github.com/ChannelMinusOne/cat-or-elephant/blob/37ca8a4dde55249c9981d7dbb22888268814576a/look.py) · [图片](https://github.com/rgeirhos/texture-vs-shape)
 - **[RoboNemesis](https://arxiv.org/abs/2612.35259)** – 主动测试器针对冻结机器人程序的隐含假设生成反例；490 个在固定测试中全通过的程序里，366 个被找到经独立求解器验证的反例。 <sub>Yu et al. · 2026</sub> · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-robonemesis)
+- **[NanoHeuristic 十六项测评](https://x.com/JinWeiyang18434/status/2138771790138892291)** – 十六项任务在分布偏移下，最终版 Python 程序平均得分 80.73，神经网络基线为 44.64。其中九项是机器人仿真。 <sub>Weiyang Jin · 2026</sub> · [代码](https://github.com/WayneJin0918/NanoHeuristic/tree/95bf67b341e582202ed31037bb4d1394f5be91dc) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-nanoheuristic)
+- **[化学预测中的启发式学习](https://github.com/zzhenglab/heuristic-learning/tree/30308c3124abd3174bb283cf327f8b20d842b2df)** – 编程智能体根据预测误差修改 Python 规则。在九项化学预测基准上，作者报告的平均相对测试损失为 0.7082，增强版为 0.6430。数值越低越好。 <sub>zzhenglab · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-chemistry-hl)
 
 ## 相关资料
 
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 57 项相关资料</b></summary>
+<summary><b>浏览 62 项相关资料</b></summary>
 
 **机器人控制**
 
@@ -375,6 +385,10 @@
 - [CARD 掌中操控](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-inhand) <sub>oceans</sub>
 - [潜空间编程](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#latent-space-programming) <sub>Shantanu Jaiswal, Anurag Bagchi, Martial Hebert and Deepak Pathak</sub>
 - [PhysicalRSI 具身技能迭代](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#physical-rsi) <sub>MMLab & PhysicalRSI contributors</sub>
+- [HuGo · 全身控制策略编程](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#hugo) <sub>Seoyeon Choi et al.</sub>
+- [Explicit Intelligence · 机器人状态图](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#explicit-intelligence) <sub>Jianfei Guo et al.</sub>
+- [SEEK · 跨回合改进机器人程序](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#seek) <sub>Zeyang Guan et al.</sub>
+- [ENCORE · 依据示范编写控制程序](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#encore) <sub>Yifan Kang et al.</sub>
 
 **识别**
 
@@ -415,6 +429,10 @@
 - [270 字节画猫](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#cat270) <sub>Jeet Dhandha</sub>
 - [一比特 Lily](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#pocket-lily) <sub>@lyang36</sub>
 - [CARD 草图续画](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-quickdraw) <sub>oceans</sub>
+
+**动力学与控制**
+
+- [MeshDynamicsLab 非线性有限元求解器](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#meshdynamics-core) <sub>Zhengxuan Yuan</sub>
 
 **学习算法**
 

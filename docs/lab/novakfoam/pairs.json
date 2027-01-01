@@ -1,0 +1,1099 @@
+{
+  "browser": [
+    "3.14.2",
+    "2.4.6",
+    "4.11.0"
+  ],
+  "native": [
+    "3.12.15",
+    "2.2.6",
+    "5.1.0"
+  ],
+  "aligned": "4.11.0",
+  "rows": [
+    {
+      "seed": 100,
+      "native": {
+        "pass": true,
+        "moves": 7,
+        "mm": 8.24,
+        "deg": 3.91,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 7,
+        "mm": 8.31,
+        "deg": 3.03,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 23380,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 100,
+        "frames": 17,
+        "identical": 0,
+        "detected": 17,
+        "matched": 8,
+        "steps": 7,
+        "max_mm": 0.09080919182559731,
+        "max_deg": 1,
+        "first": null,
+        "unique": 9,
+        "decisions": 8,
+        "paths": 63,
+        "max_rad": 0.011176166067711435
+      },
+      "aligned": {
+        "seed": 100,
+        "same": true,
+        "paths": 63,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 101,
+      "native": {
+        "pass": true,
+        "moves": 6,
+        "mm": 6.36,
+        "deg": 4.31,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": false,
+        "moves": 12,
+        "mm": 217.89,
+        "deg": 93.81,
+        "vision": false,
+        "gt": false,
+        "flat": true,
+        "settled": true
+      },
+      "first": [
+        5,
+        [
+          "J",
+          0,
+          false
+        ],
+        [
+          "E",
+          0,
+          false
+        ]
+      ],
+      "steps": 38590,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 101,
+        "frames": 15,
+        "identical": 0,
+        "detected": 15,
+        "matched": 7,
+        "steps": 6,
+        "max_mm": 0.023031908643359928,
+        "max_deg": 1,
+        "first": null,
+        "unique": 8,
+        "decisions": 7,
+        "paths": 54,
+        "max_rad": 0.017147885985094757
+      },
+      "aligned": {
+        "seed": 101,
+        "same": true,
+        "paths": 54,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 102,
+      "native": {
+        "pass": false,
+        "moves": 100,
+        "mm": 169.87,
+        "deg": 177.89,
+        "vision": false,
+        "gt": false,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": false,
+        "moves": 12,
+        "mm": 216.03,
+        "deg": 106.82,
+        "vision": false,
+        "gt": false,
+        "flat": true,
+        "settled": true
+      },
+      "first": [
+        3,
+        [
+          "J",
+          0,
+          true
+        ],
+        [
+          "E",
+          1,
+          false
+        ]
+      ],
+      "steps": 39100,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 102,
+        "frames": 202,
+        "identical": 0,
+        "detected": 202,
+        "matched": 100,
+        "steps": 100,
+        "max_mm": 0.07928118101586966,
+        "max_deg": 1.5,
+        "first": null,
+        "unique": 102,
+        "decisions": 100,
+        "paths": 900,
+        "max_rad": 0.010801377491810538
+      },
+      "aligned": {
+        "seed": 102,
+        "same": true,
+        "paths": 900,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 103,
+      "native": {
+        "pass": false,
+        "moves": 5,
+        "mm": 276.71,
+        "deg": 126.36,
+        "vision": false,
+        "gt": false,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 17,
+        "mm": 13.44,
+        "deg": 8.71,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": [
+        3,
+        [
+          "J",
+          0,
+          true
+        ],
+        [
+          "E",
+          1,
+          false
+        ]
+      ],
+      "steps": 53650,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 103,
+        "frames": 13,
+        "identical": 0,
+        "detected": 13,
+        "matched": 6,
+        "steps": 5,
+        "max_mm": 0.015244766250923818,
+        "max_deg": 1.5,
+        "first": null,
+        "unique": 7,
+        "decisions": 6,
+        "paths": 45,
+        "max_rad": 0.010836148165223491
+      },
+      "aligned": {
+        "seed": 103,
+        "same": true,
+        "paths": 45,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 104,
+      "native": {
+        "pass": true,
+        "moves": 5,
+        "mm": 10.4,
+        "deg": 4.13,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 5,
+        "mm": 10.4,
+        "deg": 2.88,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 17200,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 104,
+        "frames": 13,
+        "identical": 0,
+        "detected": 13,
+        "matched": 6,
+        "steps": 5,
+        "max_mm": 0.03606418590907832,
+        "max_deg": 1,
+        "first": null,
+        "unique": 7,
+        "decisions": 6,
+        "paths": 45,
+        "max_rad": 0.008454769466951007
+      },
+      "aligned": {
+        "seed": 104,
+        "same": true,
+        "paths": 45,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 105,
+      "native": {
+        "pass": true,
+        "moves": 7,
+        "mm": 8.46,
+        "deg": 5.16,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 7,
+        "mm": 8.45,
+        "deg": 3.49,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": [
+        7,
+        [
+          "P",
+          1,
+          false
+        ],
+        [
+          "P",
+          2,
+          false
+        ]
+      ],
+      "steps": 21270,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 105,
+        "frames": 17,
+        "identical": 0,
+        "detected": 17,
+        "matched": 8,
+        "steps": 7,
+        "max_mm": 0.09113922188950924,
+        "max_deg": 1,
+        "first": null,
+        "unique": 9,
+        "decisions": 8,
+        "paths": 63,
+        "max_rad": 0.023123743728030277
+      },
+      "aligned": {
+        "seed": 105,
+        "same": true,
+        "paths": 63,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 106,
+      "native": {
+        "pass": true,
+        "moves": 5,
+        "mm": 10.03,
+        "deg": 4.05,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 5,
+        "mm": 10.18,
+        "deg": 4.05,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 17110,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 106,
+        "frames": 13,
+        "identical": 0,
+        "detected": 13,
+        "matched": 6,
+        "steps": 5,
+        "max_mm": 0.031272652803418725,
+        "max_deg": 0.5,
+        "first": null,
+        "unique": 7,
+        "decisions": 6,
+        "paths": 45,
+        "max_rad": 0.0083955594832118
+      },
+      "aligned": {
+        "seed": 106,
+        "same": true,
+        "paths": 45,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 107,
+      "native": {
+        "pass": true,
+        "moves": 9,
+        "mm": 8.08,
+        "deg": 0.95,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 9,
+        "mm": 8.02,
+        "deg": 0.85,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 29190,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 107,
+        "frames": 21,
+        "identical": 0,
+        "detected": 21,
+        "matched": 10,
+        "steps": 9,
+        "max_mm": 0.04254145456811447,
+        "max_deg": 1,
+        "first": null,
+        "unique": 11,
+        "decisions": 10,
+        "paths": 81,
+        "max_rad": 0.00014226865281874446
+      },
+      "aligned": {
+        "seed": 107,
+        "same": true,
+        "paths": 81,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 108,
+      "native": {
+        "pass": true,
+        "moves": 7,
+        "mm": 6.13,
+        "deg": 0.31,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 7,
+        "mm": 6.13,
+        "deg": 0.26,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 23480,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 108,
+        "frames": 17,
+        "identical": 0,
+        "detected": 17,
+        "matched": 8,
+        "steps": 7,
+        "max_mm": 0.11571980630235233,
+        "max_deg": 0.5,
+        "first": null,
+        "unique": 9,
+        "decisions": 8,
+        "paths": 63,
+        "max_rad": 0.01141022907955258
+      },
+      "aligned": {
+        "seed": 108,
+        "same": true,
+        "paths": 63,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 109,
+      "native": {
+        "pass": true,
+        "moves": 16,
+        "mm": 5.98,
+        "deg": 3.67,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 17,
+        "mm": 6.04,
+        "deg": 7.67,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": [
+        10,
+        [
+          "E",
+          1,
+          true
+        ],
+        [
+          "J",
+          0,
+          false
+        ]
+      ],
+      "steps": 56220,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 109,
+        "frames": 35,
+        "identical": 0,
+        "detected": 35,
+        "matched": 17,
+        "steps": 16,
+        "max_mm": 0.06547265278100244,
+        "max_deg": 2.5,
+        "first": null,
+        "unique": 18,
+        "decisions": 17,
+        "paths": 144,
+        "max_rad": 0.03181990684146574
+      },
+      "aligned": {
+        "seed": 109,
+        "same": true,
+        "paths": 144,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 110,
+      "native": {
+        "pass": true,
+        "moves": 10,
+        "mm": 13.81,
+        "deg": 4.39,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 12,
+        "mm": 13.55,
+        "deg": 4.68,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": [
+        2,
+        [
+          "P",
+          0,
+          true
+        ],
+        [
+          "J",
+          0,
+          true
+        ]
+      ],
+      "steps": 37320,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 110,
+        "frames": 23,
+        "identical": 0,
+        "detected": 23,
+        "matched": 11,
+        "steps": 10,
+        "max_mm": 0.024075388365172097,
+        "max_deg": 1,
+        "first": null,
+        "unique": 12,
+        "decisions": 11,
+        "paths": 90,
+        "max_rad": 0.02176761729957244
+      },
+      "aligned": {
+        "seed": 110,
+        "same": true,
+        "paths": 90,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 111,
+      "native": {
+        "pass": true,
+        "moves": 7,
+        "mm": 12.48,
+        "deg": 3.64,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 7,
+        "mm": 12.58,
+        "deg": 4.77,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 22500,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 111,
+        "frames": 17,
+        "identical": 0,
+        "detected": 17,
+        "matched": 8,
+        "steps": 7,
+        "max_mm": 0.031835037284924636,
+        "max_deg": 1,
+        "first": null,
+        "unique": 9,
+        "decisions": 8,
+        "paths": 63,
+        "max_rad": 0.02205217463986453
+      },
+      "aligned": {
+        "seed": 111,
+        "same": true,
+        "paths": 63,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 112,
+      "native": {
+        "pass": true,
+        "moves": 7,
+        "mm": 9.73,
+        "deg": 0.52,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 7,
+        "mm": 9.86,
+        "deg": 0.59,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 22940,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 112,
+        "frames": 17,
+        "identical": 0,
+        "detected": 17,
+        "matched": 8,
+        "steps": 7,
+        "max_mm": 0.058355139196695695,
+        "max_deg": 2,
+        "first": null,
+        "unique": 9,
+        "decisions": 8,
+        "paths": 63,
+        "max_rad": 0.02557922576737104
+      },
+      "aligned": {
+        "seed": 112,
+        "same": true,
+        "paths": 63,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 113,
+      "native": {
+        "pass": true,
+        "moves": 7,
+        "mm": 6.36,
+        "deg": 5.0,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 7,
+        "mm": 6.37,
+        "deg": 8.47,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 21180,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 113,
+        "frames": 17,
+        "identical": 0,
+        "detected": 17,
+        "matched": 8,
+        "steps": 7,
+        "max_mm": 0.14317054727115153,
+        "max_deg": 0.5,
+        "first": null,
+        "unique": 9,
+        "decisions": 8,
+        "paths": 63,
+        "max_rad": 0.010982655638149819
+      },
+      "aligned": {
+        "seed": 113,
+        "same": true,
+        "paths": 63,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 114,
+      "native": {
+        "pass": true,
+        "moves": 5,
+        "mm": 6.09,
+        "deg": 1.9,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 5,
+        "mm": 6.08,
+        "deg": 2.2,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 15720,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 114,
+        "frames": 13,
+        "identical": 0,
+        "detected": 13,
+        "matched": 6,
+        "steps": 5,
+        "max_mm": 0.06247438926413068,
+        "max_deg": 1.5,
+        "first": null,
+        "unique": 7,
+        "decisions": 6,
+        "paths": 45,
+        "max_rad": 0.02029310398974382
+      },
+      "aligned": {
+        "seed": 114,
+        "same": true,
+        "paths": 45,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 115,
+      "native": {
+        "pass": true,
+        "moves": 13,
+        "mm": 11.41,
+        "deg": 7.67,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 8,
+        "mm": 7.69,
+        "deg": 10.38,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": [
+        7,
+        [
+          "P",
+          1,
+          false
+        ],
+        [
+          "P",
+          2,
+          false
+        ]
+      ],
+      "steps": 25140,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 115,
+        "frames": 29,
+        "identical": 0,
+        "detected": 29,
+        "matched": 14,
+        "steps": 13,
+        "max_mm": 0.10209753544979026,
+        "max_deg": 2.5,
+        "first": null,
+        "unique": 15,
+        "decisions": 14,
+        "paths": 117,
+        "max_rad": 0.05779063260579287
+      },
+      "aligned": {
+        "seed": 115,
+        "same": true,
+        "paths": 117,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 116,
+      "native": {
+        "pass": true,
+        "moves": 60,
+        "mm": 4.59,
+        "deg": 1.17,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": false,
+        "moves": 100,
+        "mm": 288.71,
+        "deg": 89.1,
+        "vision": false,
+        "gt": false,
+        "flat": true,
+        "settled": true
+      },
+      "first": [
+        24,
+        [
+          "J",
+          0,
+          true
+        ],
+        [
+          "P",
+          2,
+          true
+        ]
+      ],
+      "steps": 350740,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 116,
+        "frames": 123,
+        "identical": 0,
+        "detected": 123,
+        "matched": 57,
+        "steps": 60,
+        "max_mm": 0.14040913989613896,
+        "max_deg": 2,
+        "first": [
+          2,
+          [
+            "E",
+            1,
+            false
+          ],
+          [
+            "P",
+            1,
+            true
+          ]
+        ],
+        "unique": 62,
+        "decisions": 61,
+        "paths": 540,
+        "max_rad": null
+      },
+      "aligned": {
+        "seed": 116,
+        "same": true,
+        "paths": 540,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 117,
+      "native": {
+        "pass": true,
+        "moves": 8,
+        "mm": 6.7,
+        "deg": 0.71,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 10,
+        "mm": 6.76,
+        "deg": 0.76,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": [
+        1,
+        [
+          "J",
+          0,
+          true
+        ],
+        [
+          "A",
+          1,
+          true
+        ]
+      ],
+      "steps": 31210,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 117,
+        "frames": 19,
+        "identical": 0,
+        "detected": 19,
+        "matched": 7,
+        "steps": 8,
+        "max_mm": 0.061054386876476616,
+        "max_deg": 1,
+        "first": [
+          1,
+          [
+            "J",
+            0,
+            true
+          ],
+          [
+            "A",
+            1,
+            true
+          ]
+        ],
+        "unique": 10,
+        "decisions": 9,
+        "paths": 72,
+        "max_rad": null
+      },
+      "aligned": {
+        "seed": 117,
+        "same": true,
+        "paths": 72,
+        "max_rad": 4.440892098500626e-16
+      }
+    },
+    {
+      "seed": 118,
+      "native": {
+        "pass": false,
+        "moves": 22,
+        "mm": 155.08,
+        "deg": 56.81,
+        "vision": false,
+        "gt": false,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": false,
+        "moves": 100,
+        "mm": 183.24,
+        "deg": 19.78,
+        "vision": false,
+        "gt": false,
+        "flat": false,
+        "settled": true
+      },
+      "first": [
+        3,
+        [
+          "J",
+          0,
+          false
+        ],
+        [
+          "E",
+          1,
+          true
+        ]
+      ],
+      "steps": 324510,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 118,
+        "frames": 47,
+        "identical": 0,
+        "detected": 47,
+        "matched": 23,
+        "steps": 22,
+        "max_mm": 0.04408693312727813,
+        "max_deg": 180,
+        "first": null,
+        "unique": 24,
+        "decisions": 23,
+        "paths": 198,
+        "max_rad": 0.02770994067921495
+      },
+      "aligned": {
+        "seed": 118,
+        "same": true,
+        "paths": 198,
+        "max_rad": 8.881784197001252e-16
+      }
+    },
+    {
+      "seed": 119,
+      "native": {
+        "pass": true,
+        "moves": 6,
+        "mm": 10.6,
+        "deg": 1.21,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "browser": {
+        "pass": true,
+        "moves": 6,
+        "mm": 10.67,
+        "deg": 1.26,
+        "vision": true,
+        "gt": true,
+        "flat": true,
+        "settled": true
+      },
+      "first": null,
+      "steps": 19580,
+      "samples": 4,
+      "fixedImages": {
+        "seed": 119,
+        "frames": 15,
+        "identical": 0,
+        "detected": 15,
+        "matched": 7,
+        "steps": 6,
+        "max_mm": 0.04702592772713158,
+        "max_deg": 1.5,
+        "first": null,
+        "unique": 8,
+        "decisions": 7,
+        "paths": 54,
+        "max_rad": 0.03723854492318995
+      },
+      "aligned": {
+        "seed": 119,
+        "same": true,
+        "paths": 54,
+        "max_rad": 4.440892098500626e-16
+      }
+    }
+  ]
+}

@@ -113,8 +113,15 @@ export function timingPanel({panel,start,viewport,t,params,seekTo,configure}){
         caption=panel.closest('.bench')?.parentElement.querySelector('.blurb');
         basic=caption?.textContent;
       }
-      if(caption)caption.textContent=offline?t('B uses hindsight. Every fixed combination fails on these starts. The digits in the trace choose among available actions when the rules disagree.', 'B 使用终局信息。这些开局的固定组合全都失败。只有在规则给出不同动作时，才读取代码里下一位数字来选择。'):t('A uses the published contact rule. B changes one decision rule or a set of coefficients. Try start 72050 and select First split to compare the engines before they fire.',
+      if(caption)caption.textContent=offline?t('With hindsight, switching among 16 settings saves 19 extra flights and brings the ceiling to 764 of 1,024. Each digit chooses an engine command where the settings disagree.', '已知结局后，逐步切换 16 种组合能多救 19 局，上限为 764/1,024。代码里的每个数字对应一次规则分歧时所选的发动机指令。'):t('A uses the published contact rule. B changes one decision rule or a set of coefficients. Try start 72050 and select First split to compare the engines before they fire.',
         'A 使用原触地规则，B 改动规则或参数。在开局 72050 点「首次分歧」，对照点火前两侧选了什么。');
+      if(caption&&start.value==='72615'&&!offline){
+        caption.textContent=variant===20?t(
+          'None of the 16,650,617 paths through the four rule switches lands here. B changes the height gain and fires differently at step 42, before the first rule triggers at 119.',
+          '四个开关能走出的 16,650,617 条路径全都失败。B 改高度系数后，第 42 步就换了发动机指令。A 要到第 119 步才首次触发规则。'
+        ):t('Even with hindsight all 16,650,617 paths through the four switches fail on this launch. Try Gain 0.35 to change the descent earlier.',
+          '在这个开局，四个开关的 16,650,617 条路径都无法着陆。试试高度系数 0.35，让飞船提前改变下降过程。');
+      }
       return {...timingGuide(variant,t,offline?choices[start.value]:null),reference:study};
     },
     render(e){
