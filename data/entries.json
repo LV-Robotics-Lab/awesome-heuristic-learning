@@ -10530,33 +10530,40 @@
     "author": "Run-Ze Fan",
     "year": 2026,
     "summary": [
-      "Four coding agents built separate retrievers. On 6,980 MS MARCO development queries, the best scored 0.370 MRR@10 against 0.352 for BGE-base. Across 13 BEIR collections, BGE-base led 0.550 to 0.464 on mean nDCG@10.",
-      "四个编程智能体分别实现检索程序。在 MS MARCO 的 6,980 个开发集查询上，最好的程序 MRR@10 达 0.370，BGE-base 为 0.352。换到 BEIR 的 13 个语料集，平均 nDCG@10 则由 BGE-base 以 0.550 比 0.464 领先。"
+      "Four coding agents built separate search programs. On 6,980 MS MARCO development queries, program C scored 0.370 MRR@10. BERT Large scored 0.369 after reranking the top 1,000 BM25 results. The paired interval for the difference includes zero.",
+      "四个编程智能体分别构建了检索程序。在 MS MARCO 的 6,980 条开发集查询上，程序 C 的 MRR@10 为 0.370，BERT Large 重排 BM25 前 1,000 个候选后为 0.369。两者差值的配对区间包含零。"
     ],
     "detail": [
-      "Program C learns which terms can stand in for a missing query word and examines 20,000 candidate passages. Its fitted model occupies 2.13 GB and the passage index 6.3 GB. Excluding 51 queries also seen in training leaves its MRR@10 at 0.370. The original BERT reranking scores come from a 2019 paper.",
-      "程序 C 学习哪些词可替代缺失的查询词，细查 20,000 个候选段落。拟合后的模型占 2.13 GB，段落索引占 6.3 GB。排除训练中见过的 51 条查询，MRR@10 仍为 0.370。原版 BERT 重排分数来自 2019 年论文。"
+      "C learns which terms can stand in for missing query words. It searches the full collection, then examines 20,000 candidates. Recomputing both scores from the published ranks gives a difference of 0.00071. The authors report a paired interval from −0.00712 to 0.00866.",
+      "程序 C 学习哪些词可替代缺失的查询词，检索全库后再细查 20,000 个候选。我们根据公开的逐查询排名复算，分差为 0.00071，作者报告的配对区间为 −0.00712 至 0.00866。"
     ],
     "links": {
-      "Code": "https://github.com/RZFan525/beating-bert-without-neural-network/tree/1cdd76ca076911a0eba52650afbaaed353c698e2",
-      "Program C": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/programs/C/README.md",
+      "Code": "https://github.com/RZFan525/beating-bert-without-neural-network/tree/07cb8a73065d99420b0c3061444d75f7a6569dd5",
+      "Program C": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/07cb8a73065d99420b0c3061444d75f7a6569dd5/programs/C/README.md",
       "Article": "https://rzfan525.github.io/beating-bert-without-neural-network/",
-      "Setup": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/experiment/README.md",
-      "Results": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/results/scores.csv",
-      "Per-query results": "https://github.com/RZFan525/beating-bert-without-neural-network/tree/1cdd76ca076911a0eba52650afbaaed353c698e2/results/per-query",
-      "Paired scores": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/results/paired.csv",
-      "Verification": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/verify.py",
-      "License": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/LICENSE",
-      "BERT paper": "https://arxiv.org/abs/1901.04085"
+      "Setup": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/07cb8a73065d99420b0c3061444d75f7a6569dd5/experiment/README.md",
+      "Results": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/07cb8a73065d99420b0c3061444d75f7a6569dd5/results/scores.csv",
+      "Per-query results": "https://github.com/RZFan525/beating-bert-without-neural-network/tree/07cb8a73065d99420b0c3061444d75f7a6569dd5/results/per-query",
+      "Paired scores": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/07cb8a73065d99420b0c3061444d75f7a6569dd5/results/paired.csv#L904-L906",
+      "Verification": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/07cb8a73065d99420b0c3061444d75f7a6569dd5/verify.py",
+      "License": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/07cb8a73065d99420b0c3061444d75f7a6569dd5/LICENSE",
+      "BERT paper": "https://arxiv.org/abs/1901.04085",
+      "BERT comparison": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/07cb8a73065d99420b0c3061444d75f7a6569dd5/baselines/README.md#L38-L44",
+      "X": "https://x.com/Vfrz525_/status/2139117043651633623",
+      "中文原帖": "https://x.com/Vfrz525_/status/2139115986825404727"
     },
     "scope": {
       "kind": "named",
-      "source": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/1cdd76ca076911a0eba52650afbaaed353c698e2/README.md#L86-L90",
+      "source": "https://x.com/Vfrz525_/status/2139117043651633623",
       "why": [
-        "Fan credits Weng’s experiments. Each coding agent builds a retrieval program that can fit statistics to labeled training queries.",
-        "作者明确致谢翁家翌的实验。各编程智能体构建的程序可用带标注的训练查询拟合统计量。"
+        "Fan credits Weng’s experiments and describes a coding agent using heuristic learning for retrieval. Each search program can fit statistics to labeled queries.",
+        "作者明确致谢翁家翌，介绍编程智能体如何用启发式学习解决检索任务。各程序可通过带标注查询拟合统计量。"
       ]
-    }
+    },
+    "note": [
+      "The fitted model takes 2.13 GB and the passage index 6.3 GB. Removing 51 queries also seen in training leaves both systems at 0.370 to three decimals. On the same MS MARCO split BGE-base scored 0.352. Across 13 BEIR collections, BGE-base led C by 0.550 to 0.464 in mean nDCG@10.",
+      "拟合后的模型占 2.13 GB，段落索引占 6.3 GB。移除训练中出现过的 51 条查询后，两者保留三位小数均为 0.370。BGE-base 在同一 MS MARCO 划分上为 0.352。在 13 个 BEIR 语料集中，BGE-base 的平均 nDCG@10 以 0.550 领先程序 C 的 0.464。"
+    ]
   },
   {
     "id": "deja-si",
@@ -13502,8 +13509,8 @@
       "仿真器检查货箱的速度、吊绳角度和摆动角速度。智能体读取失败飞行的碰撞信息与轨迹，改写候选程序。随后本地搜索在八个种子上调整控制参数。"
     ],
     "note": [
-      "Both the initial script and a single model response scored zero deliveries. The same eight seeds guide tuning and supply the reported score. The release contains the simulator, the search procedure and the initial script. It omits the fourth-generation controller.",
-      "初始脚本和一次生成的程序都未能送达。调参与报告结果使用相同的八个种子。仓库公开了仿真器、搜索流程和初始脚本，尚缺第四代控制器。"
+      "The initial controller delivers 0/8 here. The author reports 4/8 for generation four, whose program is missing from the release. In the same simulator, our controller improves from 3/8 to 8/8 after tuning three constants. It delivers 29/32 on fresh starts with the constants fixed.",
+      "作者的初版程序送达 0/8，报告第四代为 4/8，公开版本缺少第四代程序。在原仿真器里，我们另写的控制器只改三个参数，从 3/8 提升到 8/8。冻结参数后在新开局中送达 29/32。"
     ],
     "links": {
       "Project": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/README.md#L1-L19",
@@ -13513,7 +13520,8 @@
       "Scoring": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/src/sim/environments.ts#L400-L430",
       "Results": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/PROJECT.md#L131-L138",
       "License": "https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/LICENSE",
-      "Demo": "https://reflexforge.cloud.run/"
+      "Demo": "https://reflexforge.cloud.run/",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/reflex-forge"
     },
     "scope": {
       "kind": "named",

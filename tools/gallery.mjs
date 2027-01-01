@@ -13,6 +13,7 @@ const choices=[
   ['?airTask=tracking&navCue=missing#flight-lab','95.01%'],['?airTask=depth&navMap=rooms#flight-lab','15.52%'],
   ['#flight-lab','118/120'],['?flight=compact&course=stress&airSeed=43010#flight-lab','120/120'],
   ['?flight=perf&course=dev&airSeed=620005#flight-lab','620005'],['?course=slalom_loop&airSeed=910008#flight-lab','910008'],
+  ['#reflex-forge','29/32'],['?rfSeed=404&rfPolicy=gen0#reflex-forge','51,930'],
   ['#q4flight','1,600'],['?q4Mode=zero#q4flight','64/64'],['?q4Mode=tight#q4flight','94'],
   ['#ocr','1,073'],
   ['?grip=fingers-05t&seed=845230#pen','1,370'],['?grip=fingers-05m&seed=845742#pen','584'],

@@ -1,0 +1,294 @@
+{
+  "source": "bd16f80ac0af9e481e76219068283aaf3c201b87",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.113",
+  "hashes": {
+    "lab-final": "4a36dd4e42957a6ff4115cc5aa6ce0b9aede6040b4d9eb50e14bf9740c3d154f",
+    "lab-start": "0d1a7a97e8fe0166acf5065ca6446c8e11702a2a80235da6fe043f6a3f8e045f",
+    "gen0": "8c74d615a636aa9109ca990b276327bfbc57b5b24c391ed6737c1826662c7ce2"
+  },
+  "resultsSHA256": "09b2f276421c994cd68eb80e604eb7e4c8da8905e821c72a0f43e6551aa17b41",
+  "runs": [
+    {
+      "group": "development",
+      "policy": "lab-final",
+      "n": 8,
+      "passed": 8,
+      "avgScore": 91.3,
+      "failures": {}
+    },
+    {
+      "group": "development",
+      "policy": "lab-start",
+      "n": 8,
+      "passed": 3,
+      "avgScore": 72.5,
+      "failures": {
+        "hard_delivery": 5
+      }
+    },
+    {
+      "group": "development",
+      "policy": "gen0",
+      "n": 8,
+      "passed": 0,
+      "avgScore": 11,
+      "failures": {
+        "drone_wall_hit": 8
+      }
+    },
+    {
+      "group": "unseen",
+      "policy": "lab-final",
+      "n": 32,
+      "passed": 29,
+      "avgScore": 87,
+      "failures": {
+        "cargo_wall_whip": 1,
+        "hard_delivery": 2
+      }
+    },
+    {
+      "group": "unseen",
+      "policy": "lab-start",
+      "n": 32,
+      "passed": 9,
+      "avgScore": 71.3,
+      "failures": {
+        "hard_delivery": 23
+      }
+    },
+    {
+      "group": "unseen",
+      "policy": "gen0",
+      "n": 32,
+      "passed": 0,
+      "avgScore": 11.1,
+      "failures": {
+        "drone_wall_hit": 32
+      }
+    },
+    {
+      "group": "still",
+      "policy": "lab-final",
+      "n": 8,
+      "passed": 8,
+      "avgScore": 91.6,
+      "failures": {}
+    },
+    {
+      "group": "still",
+      "policy": "lab-start",
+      "n": 8,
+      "passed": 3,
+      "avgScore": 73.9,
+      "failures": {
+        "hard_delivery": 5
+      }
+    },
+    {
+      "group": "still",
+      "policy": "gen0",
+      "n": 8,
+      "passed": 0,
+      "avgScore": 11,
+      "failures": {
+        "drone_wall_hit": 8
+      }
+    },
+    {
+      "group": "floor",
+      "policy": "lab-final",
+      "n": 8,
+      "passed": 2,
+      "avgScore": 46.4,
+      "failures": {
+        "drone_gate_hit": 5,
+        "cargo_wall_whip": 1
+      }
+    },
+    {
+      "group": "floor",
+      "policy": "lab-start",
+      "n": 8,
+      "passed": 0,
+      "avgScore": 46.8,
+      "failures": {
+        "drone_gate_hit": 5,
+        "hard_delivery": 3
+      }
+    },
+    {
+      "group": "floor",
+      "policy": "gen0",
+      "n": 8,
+      "passed": 0,
+      "avgScore": 11,
+      "failures": {
+        "drone_wall_hit": 8
+      }
+    },
+    {
+      "group": "ceiling",
+      "policy": "lab-final",
+      "n": 8,
+      "passed": 8,
+      "avgScore": 91.1,
+      "failures": {}
+    },
+    {
+      "group": "ceiling",
+      "policy": "lab-start",
+      "n": 8,
+      "passed": 2,
+      "avgScore": 69.6,
+      "failures": {
+        "hard_delivery": 6
+      }
+    },
+    {
+      "group": "ceiling",
+      "policy": "gen0",
+      "n": 8,
+      "passed": 0,
+      "avgScore": 11,
+      "failures": {
+        "drone_wall_hit": 8
+      }
+    }
+  ],
+  "nRuns": 192,
+  "nFrames": 51930,
+  "nEvents": 6459368,
+  "nColumns": 35,
+  "maxima": {
+    "step": 0,
+    "x": 1.1368683772161603e-13,
+    "y": 0,
+    "vx": 8.881784197001252e-16,
+    "vy": 0,
+    "angle": 5.551115123125783e-17,
+    "fuel": 0,
+    "cargoX": 2.2737367544323206e-13,
+    "cargoY": 5.684341886080802e-14,
+    "cargoVx": 1.7763568394002505e-15,
+    "cargoVy": 1.7763568394002505e-15,
+    "ropeAngle": 5.551115123125783e-16,
+    "ropeOmega": 2.7755575615628914e-17,
+    "windX": 0,
+    "fx": 0,
+    "fy": 0,
+    "ray0": 0,
+    "ray1": 0,
+    "ray2": 0,
+    "ray3": 0,
+    "ray4": 0,
+    "ray5": 0,
+    "ray6": 0,
+    "ray7": 0,
+    "gapY1": 0,
+    "gapY2": 0,
+    "cargoRay0": 0,
+    "cargoRay1": 0,
+    "cargoRay2": 0,
+    "cargoRay3": 0,
+    "cargoRay4": 0,
+    "cargoRay5": 0,
+    "cargoRay6": 0,
+    "cargoRay7": 0,
+    "score": 0
+  },
+  "calls": {
+    "93": 830880,
+    "103": 811002,
+    "143": 103860,
+    "144": 103860,
+    "322": 51814,
+    "323": 51814,
+    "324": 51814,
+    "325": 51814,
+    "326": 51814,
+    "336": 51930,
+    "337": 51930,
+    "339": 51930,
+    "344": 51930,
+    "349": 51930,
+    "355": 51930,
+    "357": 51930,
+    "358": 51930,
+    "360": 51930,
+    "361": 51930,
+    "362": 51930,
+    "363": 51930,
+    "364": 51930,
+    "374": 103860,
+    "375": 103860,
+    "376": 103860,
+    "377": 103860,
+    "380": 51930,
+    "382": 51930,
+    "383": 51930,
+    "384": 51930,
+    "385": 51930,
+    "388": 51930,
+    "391": 51930,
+    "392": 51930,
+    "393": 51930,
+    "396": 51930,
+    "401": 116,
+    "402": 116,
+    "409": 72,
+    "420": 72,
+    "424": 44,
+    "431": 44,
+    "435": 51814,
+    "438": 51814,
+    "451": 51814,
+    "467": 63418,
+    "468": 63418,
+    "473": 64,
+    "477": 63354,
+    "478": 63352,
+    "484": 2,
+    "491": 206966,
+    "492": 206966,
+    "500": 10,
+    "504": 206956,
+    "505": 206956,
+    "520": 51738,
+    "529": 51738,
+    "1073": 51930,
+    "1074": 51930,
+    "1075": 51930,
+    "-1": 51930,
+    "-2": 49882,
+    "-13": 199528,
+    "-14": 49882,
+    "-15": 49882,
+    "-16": 49882,
+    "-17": 70991,
+    "-18": 70991,
+    "-19": 42550,
+    "-20": 42550,
+    "-22": 42550,
+    "-24": 61005,
+    "-25": 61005,
+    "-26": 19577,
+    "-27": 19577,
+    "-28": 19577,
+    "-33": 49882,
+    "-34": 49882,
+    "-35": 49882,
+    "-36": 49882,
+    "-37": 49882,
+    "-38": 49882,
+    "-29": 14343,
+    "-30": 14343,
+    "-21": 4655,
+    "-3": 2048,
+    "-4": 2048,
+    "-5": 2048,
+    "-6": 2048,
+    "-7": 2048
+  }
+}
