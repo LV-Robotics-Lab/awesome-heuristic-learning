@@ -3,8 +3,8 @@ import {runtime} from '../jepa2265/source.js';
 import {fixed} from '../jepa2265/simulation.js';
 
 const hash={
-  'bridge.py':'ed34dfe14760b80d24baa6d47e7a64c3a424d55ac98b0862e0b0ab59232892bd',
-  'score.py':'ac84c419891306749ba2c244297ca17cd513aca3d5f363551a7ddb70f63dde7b'
+  'bridge.py':'de15023b4b0a681786b54586a00e92ec35882a66467aa37c982159712f0f79d2',
+  'score.py':'a5ddaac100e2fdfee1df6a448c90fcd5c73e9f8c7040860c3e656db9e9023d34'
 };
 
 export async function engine(files,status=()=>{}){

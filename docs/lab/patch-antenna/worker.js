@@ -1,4 +1,4 @@
-import {engine} from './engine.js';
+import {engine} from './engine.js?v=antenna2';
 
 let runner;
 onmessage=async({data:{op,files,index,version,ticket}})=>{

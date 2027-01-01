@@ -194,7 +194,7 @@ export function mount(ctx){
     put(message,t('Opening the local worker…','启动本地线程…'));
     controls();
     try{
-      worker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('worker.js?v=antenna2',import.meta.url),{type:'module'});
       worker.onmessage=e=>{try{accept(e)}catch(err){fail(err)}};
       worker.onerror=e=>fail(e.message||t('Worker unavailable','无法启动工作线程'));
       worker.postMessage({op:'init',files:localFiles});
