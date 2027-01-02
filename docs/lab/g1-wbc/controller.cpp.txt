@@ -1,0 +1,472 @@
+// Command admission, five-frame observation history and joint target shaping.
+#include "code_as_wbc/controller.hpp"
+#include "code_as_wbc/phase_math.hpp"
+#include "code_as_wbc/ankle_coordinates.hpp"
+#include "constants.hpp"
+#include "code_as_wbc/damped.hpp"
+#include <algorithm>
+#include <cmath>
+
+namespace code_as_wbc {
+namespace {
+constexpr std::array<unsigned, 17> widths{3, 3, 3, 29, 29, 15, 2, 1, 14, 14, 1, 2, 2, 7, 4, 7, 8};
+constexpr std::array<float, 14> arm_nominal{.3F, .28F,  0.F, .97F, .15F,  0.F, 0.F,
+                                            .3F, -.28F, 0.F, .97F, -.15F, 0.F, 0.F};
+using Vec = std::array<float, 3>;
+using Mat = std::array<float, 9>;
+constexpr Mat identity{1.F, 0.F, 0.F, 0.F, 1.F, 0.F, 0.F, 0.F, 1.F};
+template <std::size_t N>
+bool finite(const std::array<float, N>& x) noexcept {
+  for (float v : x)
+    if (!std::isfinite(v)) return false;
+  return true;
+}
+float norm(const Vec& x) noexcept { return std::sqrt((x[0] * x[0] + x[1] * x[1]) + x[2] * x[2]); }
+Mat multiply(const Mat& a, const Mat& b) noexcept {
+  Mat c{};
+  for (unsigned i = 0; i < 3; ++i)
+    for (unsigned j = 0; j < 3; ++j)
+      c[3 * i + j] = (a[3 * i] * b[j] + a[3 * i + 1] * b[3 + j]) + a[3 * i + 2] * b[6 + j];
+  return c;
+}
+Vec rotate(const Mat& a, const Vec& b) noexcept {
+  Vec c{};
+  for (unsigned i = 0; i < 3; ++i) c[i] = (a[3 * i] * b[0] + a[3 * i + 1] * b[1]) + a[3 * i + 2] * b[2];
+  return c;
+}
+Mat rpy(float roll, float pitch, float yaw) noexcept {
+  const auto r = math::legacy_phase_sincos(roll), p = math::legacy_phase_sincos(pitch),
+             y = math::legacy_phase_sincos(yaw);
+  const float sr = r[0], cr = r[1], sp = p[0], cp = p[1], sy = y[0], cy = y[1];
+  return {cy * cp,
+          cy * sp * sr - sy * cr,
+          cy * sp * cr + sy * sr,
+          sy * cp,
+          sy * sp * sr + cy * cr,
+          sy * sp * cr - cy * sr,
+          -sp,
+          cp * sr,
+          cp * cr};
+}
+float wrap(float x) noexcept {
+  const auto trig = math::legacy_phase_sincos(x);
+  return std::atan2(trig[0], trig[1]);
+}
+void feet(const Input& in, std::array<Vec, 2>& pos, std::array<Mat, 2>& rot) noexcept {
+  pos = {};
+  rot = {identity, identity};
+  for (unsigned side = 0; side < 2; ++side)
+    for (unsigned j = 0; j < 6; ++j) {
+      const unsigned k = side * 6 + j;
+      const Vec origin{policy::origins[k * 3], policy::origins[k * 3 + 1], policy::origins[k * 3 + 2]};
+      const auto delta = rotate(rot[side], origin);
+      for (unsigned i = 0; i < 3; ++i) pos[side][i] += delta[i];
+      const float x = policy::axes[k * 3], y = policy::axes[k * 3 + 1], z = policy::axes[k * 3 + 2];
+      const Mat skew{0.F, -z, y, z, 0.F, -x, -y, x, 0.F};
+      const Mat square = multiply(skew, skew);
+      const auto trig = math::legacy_phase_sincos(in.q[k]);
+      Mat joint{}, fixed{};
+      for (unsigned i = 0; i < 9; ++i) {
+        joint[i] = (identity[i] + trig[0] * skew[i]) + (1.F - trig[1]) * square[i];
+        fixed[i] = policy::rotations[k * 9 + i];
+      }
+      rot[side] = multiply(multiply(rot[side], fixed), joint);
+    }
+}
+void features(const Input& in, const std::array<Vec, 2>& pos, const std::array<Mat, 2>& rot,
+              std::array<float, 2>& span, std::array<float, 2>& yaw) noexcept {
+  const auto& g = in.gravity;
+  const float roll = std::atan2(-g[1], -g[2]);
+  const float pitch = std::atan2(g[0], std::sqrt(g[1] * g[1] + g[2] * g[2]));
+  const auto imu = rpy(roll, pitch, in.imu_yaw);
+  const Vec delta{pos[1][0] - pos[0][0], pos[1][1] - pos[0][1], pos[1][2] - pos[0][2]};
+  const auto world = rotate(imu, delta);
+  span = {world[0], world[1]};
+  for (unsigned side = 0; side < 2; ++side) {
+    const auto foot = multiply(imu, rot[side]);
+    yaw[side] = std::atan2(foot[3], foot[0]);
+  }
+}
+
+struct Measurement {
+  float height{};
+  bool valid{};
+  std::array<float, 8> observation{};
+  std::array<float, 3> torso_rpy{};
+};
+void columns(const Mat& rotation, float* output) noexcept {
+  for (unsigned j = 0; j < 2; ++j)
+    for (unsigned i = 0; i < 3; ++i) output[3 * j + i] = rotation[3 * i + j] - static_cast<float>(i == j);
+}
+Measurement measure(const Input& in, const std::array<Vec, 2>& positions,
+                    const std::array<Mat, 2>& rotations) noexcept {
+  Vec g = in.gravity;
+  const float scale = std::max(norm(g), .5F);
+  for (float& v : g) v /= scale;
+  const auto rotation =
+      rpy(std::atan2(-g[1], -g[2]), std::atan2(g[0], std::sqrt(g[1] * g[1] + g[2] * g[2])), 0.F);
+  std::array<float, 2> height{};
+  float level = 1.F;
+  for (unsigned side = 0; side < 2; ++side) {
+    Vec sole{};
+    for (unsigned i = 0; i < 3; ++i) sole[i] = positions[side][i] - .035F * rotations[side][3 * i + 2];
+    height[side] = -rotate(rotation, sole)[2];
+    level = std::min(level, multiply(rotation, rotations[side])[8]);
+  }
+  Measurement result;
+  result.height = (height[0] + height[1]) * .5F;
+  result.valid = std::abs(height[0] - height[1]) <= .015F && level >= .9781476007338057F;
+  const auto waist =
+      multiply(multiply(rpy(0.F, 0.F, in.q[12]), rpy(in.q[13], 0.F, 0.F)), rpy(0.F, in.q[14], 0.F));
+  result.observation[0] = (result.height - .75F) / .15F;
+  const auto torso = multiply(rotation, waist);
+  columns(torso, result.observation.data() + 1);
+  result.torso_rpy = {std::atan2(torso[7], torso[8]), std::asin(std::clamp(-torso[6], -1.F, 1.F)),
+                      std::atan2(torso[3], torso[0])};
+  result.observation[7] = static_cast<float>(result.valid);
+  return result;
+}
+void encode(const std::array<float, 4>& pose, float* output) noexcept {
+  output[0] = (pose[0] - .75F) / .15F;
+  columns(rpy(pose[1], pose[2], pose[3]), output + 1);
+}
+float envelope_interp(float x, const std::array<float, policy::envelope_knots>& xs,
+                      const std::array<float, policy::envelope_knots>& ys) noexcept {
+  const double xd =
+      std::clamp(static_cast<double>(x), static_cast<double>(xs.front()), static_cast<double>(xs.back()));
+  std::size_t i = 0;
+  while (i + 1 < xs.size() && static_cast<double>(xs[i]) < xd) ++i;
+  const std::size_t seg = i == 0 ? 0 : std::min(i - 1, xs.size() - 2);
+  const double x0 = static_cast<double>(xs[seg]), x1 = static_cast<double>(xs[seg + 1]);
+  const double y0 = static_cast<double>(ys[seg]), y1 = static_cast<double>(ys[seg + 1]);
+  const double w = (xd - x0) / (x1 - x0);
+  return static_cast<float>(y0 + w * (y1 - y0));
+}
+float envelope_min_height(float roll, float pitch, float yaw) noexcept {
+  const auto& eh = policy::envelope_heights;
+  const auto& ep = policy::envelope_pitch_lower;
+  const auto& er = policy::envelope_roll_max;
+  const auto& ey = policy::envelope_yaw_max;
+  double hp = eh.back(), hr = eh.back(), hy = eh.back();
+  const double ar = std::abs(static_cast<double>(roll)), ay = std::abs(static_cast<double>(yaw)),
+               pd = static_cast<double>(pitch);
+  const double eps = 1e-6;
+  for (std::size_t k = eh.size() - 1; k-- > 0;) {
+    const double h0 = eh[k], h1 = eh[k + 1], p0 = ep[k], p1 = ep[k + 1], r0 = er[k], r1 = er[k + 1],
+                 y0 = ey[k], y1 = ey[k + 1];
+    if (p0 > p1) {
+      const double frac = std::clamp((p0 - pd) / (p0 - p1), 0., 1.);
+      if (pd >= p1 - eps) hp = h0 + (h1 - h0) * frac;
+    } else if (pd >= p1 - eps) {
+      hp = h0;
+    }
+    if (r1 > r0) {
+      const double frac = std::clamp((ar - r0) / (r1 - r0), 0., 1.);
+      if (ar <= r1 + eps) hr = h0 + (h1 - h0) * frac;
+    } else if (ar <= r1 + eps) {
+      hr = h0;
+    }
+    if (y1 > y0) {
+      const double frac = std::clamp((ay - y0) / (y1 - y0), 0., 1.);
+      if (ay <= y1 + eps) hy = h0 + (h1 - h0) * frac;
+    } else if (ay <= y1 + eps) {
+      hy = h0;
+    }
+  }
+  return static_cast<float>(std::max(std::max(hp, hr), hy));
+}
+}  // namespace
+
+double Controller::model_mass() const noexcept { return actor_.model_mass(); }
+bool Controller::renew_ready(double height, bool valid) const noexcept {
+  const auto& s = state_.support;
+  // A raised foot violates the two-foot start predicate. During single
+  // support retain a tighter absolute height floor and a time budget.
+  const bool height_ok = valid ? height >= .710 && height <= .785 : height >= .720 && height <= .780;
+  return state_.ready && state_.velocity_latched && s.grounded && !s.probing && !s.inhibited &&
+         !s.blend_left && height_ok && state_.outside_height < 10 && !actor_.in_rescue();
+}
+const BodyReference& Controller::nominal() noexcept { return policy::nominal; }
+const BodyReference& Controller::effort() noexcept { return policy::effort; }
+const BodyReference& Controller::stiffness() noexcept { return policy::stiffness; }
+const BodyReference& Controller::damping() noexcept { return policy::damping; }
+const BodyReference& Controller::lower() noexcept { return policy::lower; }
+const BodyReference& Controller::upper() noexcept { return policy::upper; }
+bool Controller::reset(const BodyReference& raw) noexcept {
+  const auto q = AnkleCoordinates::policy(raw);
+  if (!finite(q)) return false;
+  state_ = State{};
+  state_.last_target = q;
+  state_.ready = true;
+  actor_.reset();
+  for (unsigned i = 0; i < 15; ++i) {
+    float lower = policy::lower[i], upper = policy::upper[i];
+    if constexpr (AnkleCoordinates::millidegrees != 0) {
+      lower -= AnkleCoordinates::offset(i);
+      upper -= AnkleCoordinates::offset(i);
+    }
+    state_.last_action[i] = (std::clamp(q[i], lower, upper) - policy::nominal[i]) / policy::action_scale[i];
+  }
+  return true;
+}
+bool Controller::motion_ready(const Input& raw) const noexcept {
+  auto in = raw;
+  in.q = AnkleCoordinates::policy(raw.q);
+  if (!state_.ready || !finite(in.q) || !finite(in.gravity) || !finite(in.angular) || !finite(in.pose))
+    return false;
+  // The published shaper keeps a nonzero request latched across direction
+  // changes. Only a fresh start after zero must satisfy standing admission.
+  if (state_.support.blend_left || state_.support.inhibited) return false;
+  if (!state_.support.grounded) return false;
+  if (!state_.velocity_latched && state_.support.weight_fraction < .86) return false;
+  if (state_.velocity_latched) return true;
+  std::array<Vec, 2> positions{};
+  std::array<Mat, 2> rotations{};
+  feet(in, positions, rotations);
+  const auto m = measure(in, positions, rotations);
+  return m.valid && state_.rest >= policy::rest_ticks && norm(in.angular) <= policy::rest_angular_rad_s[0] &&
+         std::abs(in.pose[0] - .75F) <= policy::window_m[0] &&
+         std::abs(state_.pose_reference[0] - .75F) <= policy::window_m[0] &&
+         std::abs(m.height - .75F) <= policy::window_m[0];
+}
+bool Controller::step(const Input& raw_input, Output& out) noexcept {
+  auto in = raw_input;
+  in.q = AnkleCoordinates::policy(raw_input.q);
+  if (!state_.ready || !finite(in.command) || !finite(in.pose) || !finite(in.angular) ||
+      !finite(in.gravity) || !finite(in.q) || !finite(in.dq) || !finite(in.upper) ||
+      !finite(in.upper_velocity) || !std::isfinite(in.imu_yaw) || in.delay > 2)
+    return false;
+  // Velocity bounds are applied before shaping. No extra ramp/EMA is
+  // applied outside this published command shaper.
+  constexpr Vec bounds{.4F, .25F, .5F};
+  for (unsigned i = 0; i < 3; ++i)
+    if (std::abs(in.command[i]) > bounds[i]) return false;
+  for (unsigned i = 0; i < 4; ++i)
+    if (in.pose[i] < policy::pose_lower[i] - 1e-6F || in.pose[i] > policy::pose_upper[i] + 1e-6F)
+      return false;
+  {
+    const float p_lo = envelope_interp(in.pose[0], policy::envelope_heights, policy::envelope_pitch_lower);
+    const float r_cap = envelope_interp(in.pose[0], policy::envelope_heights, policy::envelope_roll_max);
+    const float y_cap = envelope_interp(in.pose[0], policy::envelope_heights, policy::envelope_yaw_max);
+    if (in.pose[2] < p_lo - 1e-4F || std::abs(in.pose[1]) > r_cap + 1e-4F ||
+        std::abs(in.pose[3]) > y_cap + 1e-4F)
+      return false;
+  }
+  State next = state_;
+  std::array<Vec, 2> positions{};
+  std::array<Mat, 2> rotations{};
+  feet(in, positions, rotations);
+  const auto measured = measure(in, positions, rotations);
+  next.outside_height = std::abs(measured.height - .75F) <= .02F ? 0 : std::min(10U, next.outside_height + 1);
+  equipped::correct(next.heading, in.angular, in.gravity, in.imu_yaw,
+                    next.support.grounded && !next.velocity_latched && !actor_.in_rescue());
+  if (!update_support(next, in)) return false;
+  if (!state_.support.grounded && !state_.support.probing && next.support.grounded)
+    damped::start(next.support, next.last_action);
+  // Keep unfiltered telemetry for the handover guard. Only the inverse
+  // dynamics observation gets a Nyquist zero on waist roll velocity.
+  if (next.support.protected_drive && next.support.grounded) {
+    const float raw_roll = in.dq[13];
+    if (next.heading.roll_valid) in.dq[13] = .5F * (raw_roll + next.heading.previous_roll_rate);
+    next.heading.previous_roll_rate = raw_roll;
+    next.heading.roll_valid = true;
+  } else
+    next.heading.roll_valid = false;
+  const bool guarding = !next.support.grounded;
+  if (guarding) {
+    next.velocity_latched = false;
+    next.command = {};
+    next.last_command = {};
+    next.intent = 1.F;
+    next.pose_reference = {.75F, 0.F, 0.F, 0.F};
+    next.pose_speed = {};
+    next.pose_goal = next.pose_reference;
+    if (state_.support.grounded || (state_.support.probing && !next.support.probing) || !next.steps) {
+      // A queued swing must not survive re-entry into the support check.
+      for (auto& saved : next.fifo)
+        for (unsigned i = 0; i < 15; ++i) saved[i] = (next.last_target[i] - policy::nominal[i]) / .25F;
+    }
+  }
+  if (next.support.blend_left) next.rest = 0;
+  const bool ready = !guarding && measured.valid && next.rest >= policy::rest_ticks &&
+                     norm(in.angular) <= policy::rest_angular_rad_s[0] &&
+                     std::abs(in.pose[0] - .75F) <= policy::window_m[0] &&
+                     std::abs(next.pose_reference[0] - .75F) <= policy::window_m[0] &&
+                     std::abs(measured.height - .75F) <= policy::window_m[0];
+  bool nonzero = false;
+  for (float v : in.command) nonzero = nonzero || std::abs(v) > 1e-8F;
+  next.velocity_latched = nonzero && (next.velocity_latched || ready);
+  if (!state_.velocity_latched && next.support.weight_fraction < .86) next.velocity_latched = false;
+  const Vec goal = next.velocity_latched ? in.command : Vec{};
+  const unsigned velocity_receipt = nonzero && !next.velocity_latched ? 1 : 0;
+  const bool motion =
+      next.velocity_latched || norm(next.command) > policy::moving_threshold[0] || next.intent < 1.F;
+  const bool accept_height = !motion || std::abs(in.pose[0] - .75F) <= policy::window_m[0];
+  const unsigned height_receipt = guarding ? (in.pose != next.pose_goal ? 2 : 0) : (accept_height ? 0 : 2);
+  if (!guarding)
+    for (unsigned i = 0; i < 4; ++i)
+      if (i || accept_height) next.pose_goal[i] = in.pose[i];
+  std::array<float, 4> pose_target = next.pose_goal;
+  {
+    const float h_floor =
+        envelope_min_height(next.pose_reference[1], next.pose_reference[2], next.pose_reference[3]);
+    const float p_lo =
+        envelope_interp(next.pose_reference[0], policy::envelope_heights, policy::envelope_pitch_lower);
+    const float r_cap =
+        envelope_interp(next.pose_reference[0], policy::envelope_heights, policy::envelope_roll_max);
+    const float y_cap =
+        envelope_interp(next.pose_reference[0], policy::envelope_heights, policy::envelope_yaw_max);
+    pose_target = {std::max(next.pose_goal[0], h_floor), std::clamp(next.pose_goal[1], -r_cap, r_cap),
+                   std::max(next.pose_goal[2], p_lo), std::clamp(next.pose_goal[3], -y_cap, y_cap)};
+  }
+  for (unsigned i = 0; i < 4; ++i) {
+    const float error = pose_target[i] - next.pose_reference[i], size = std::abs(error);
+    const float desired = static_cast<float>((error > 0.F) - (error < 0.F)) *
+                          std::min(std::min(policy::rate[i], policy::gain[0] * size),
+                                   std::sqrt(2.F * policy::acceleration[i] * size));
+    const float bound = policy::acceleration[i] * .02F;
+    next.pose_speed[i] += std::clamp(desired - next.pose_speed[i], -bound, bound);
+    next.pose_reference[i] += next.pose_speed[i] * .02F;
+    if (std::abs(pose_target[i] - next.pose_reference[i]) <= policy::snap[i] &&
+        std::abs(next.pose_speed[i]) <= 2.F * policy::gain[0] * policy::snap[i]) {
+      next.pose_reference[i] = pose_target[i];
+      next.pose_speed[i] = 0.F;
+    }
+  }
+  const bool at_rest =
+      next.pose_speed[0] == 0.F && std::abs(next.pose_goal[0] - next.pose_reference[0]) <= policy::snap[0];
+  next.rest = at_rest ? std::min(next.rest + 1, 1000000U) : 0;
+  for (unsigned i = 0; i < 3; ++i) {
+    const bool accelerating =
+        std::abs(goal[i]) > std::abs(next.command[i]) && goal[i] * next.command[i] >= 0.F;
+    const float rate =
+        (accelerating ? policy::velocity_rate_accelerate[i] : policy::velocity_rate_decelerate[i]) * .02F;
+    next.command[i] += std::clamp(goal[i] - next.command[i], -rate, rate);
+  }
+  const bool stopping = norm(goal) < policy::moving_threshold[0];
+  next.intent +=
+      std::clamp(static_cast<float>(stopping) - next.intent, -policy::intent_step[0], policy::intent_step[0]);
+  const bool previous_moving = norm(next.last_command) > .02F, moving = norm(next.command) > .02F,
+             stopped = !moving;
+  std::array<float, 2> span{}, foot_yaw{};
+  features(in, positions, rotations, span, foot_yaw);
+  // Gait clock: a forward walk restarts the clock at .5, the left foot first, when the
+  // left ankle stands ahead of the right one (span is right minus left in the IMU world frame).
+  const auto heading = math::legacy_phase_sincos(in.imu_yaw);
+  const float lead = -(heading[1] * span[0] + heading[0] * span[1]);
+  const float restart =
+      next.command[0] > policy::clock_forward_mps[0] && lead > policy::clock_stagger_m[0] ? .5F : 0.F;
+  next.phase = previous_moving && next.steps > 1 ? std::fmod(next.phase + .025F, 1.F) : restart;
+  const auto phase = math::legacy_phase_sincos(next.phase * 0x1.921fb6p+2F);
+  if (stopped && !next.stopped) {
+    next.heading_anchor = in.imu_yaw;
+    next.stance_span = span;
+    next.stance_yaw = foot_yaw;
+  }
+  next.stopped = stopped;
+  std::array<float, 144> value{};
+  unsigned at = 0;
+  for (float v : in.angular) value[at++] = v * .2F;
+  for (float v : in.gravity) value[at++] = v;
+  for (float v : next.command) value[at++] = v;
+  for (unsigned i = 0; i < 29; ++i) value[at++] = in.q[i] - policy::nominal[i];
+  for (float v : in.dq) value[at++] = v * .05F;
+  for (float v : next.last_action) value[at++] = v;
+  value[at++] = phase[0] * static_cast<float>(moving);
+  value[at++] = phase[1] * static_cast<float>(moving);
+  value[at++] = wrap(next.heading_anchor - in.imu_yaw) * static_cast<float>(stopped) / .1F;
+  // ABI slot 0 is the legacy upper waist-yaw reference. It is deliberately
+  // excluded from the 14 arm inputs and from all actor-owned targets.
+  for (unsigned i = 0; i < 14; ++i) value[at++] = in.upper[i + 1] - arm_nominal[i];
+  for (unsigned i = 0; i < 14; ++i) value[at++] = in.upper_velocity[i + 1];
+  value[at++] = next.intent;
+  for (unsigned i = 0; i < 2; ++i)
+    value[at++] = (next.stance_span[i] - span[i]) / policy::stance_scale[0] * static_cast<float>(stopped);
+  for (unsigned i = 0; i < 2; ++i)
+    value[at++] =
+        wrap(next.stance_yaw[i] - foot_yaw[i]) / policy::stance_scale[1] * static_cast<float>(stopped);
+  encode(next.pose_reference, value.data() + at);
+  at += 7;
+  for (unsigned i = 0; i < 4; ++i) value[at++] = next.pose_speed[i] / policy::rate[i];
+  encode(next.pose_goal, value.data() + at);
+  at += 7;
+  for (float v : measured.observation) value[at++] = v;
+  if (at != value.size() || !finite(value)) return false;
+  unsigned start = 0, term = 0;
+  for (unsigned width : widths) {
+    auto history = next.histories.begin() + start;
+    if (next.steps == 0) {
+      for (unsigned h = 0; h < 5; ++h) std::copy_n(value.begin() + term, width, history + h * width);
+    } else {
+      std::copy(history + width, history + 5 * width, history);
+      std::copy_n(value.begin() + term, width, history + 4 * width);
+    }
+    start += 5 * width;
+    term += width;
+  }
+  Action raw{}, action{};
+  if (guarding && !next.support.probing) {
+    // Invert the contract EMA. The standard clip, delay, slew and raw
+    // ankle conversion below remain the only path to issued commands.
+    for (unsigned i = 0; i < 15; ++i) {
+      const float wanted = (next.support.hold[i] - policy::nominal[i]) / policy::action_scale[i];
+      raw[i] = next.last_action[i] + std::clamp(wanted - next.last_action[i], -.4F, .4F) / policy::beta[i];
+    }
+  } else if (!state_.support.grounded && !state_.support.probing && next.support.grounded) {
+    // The protected descent skips the usual start-up impulse. A delayed
+    // actuator can otherwise be misclassified as instantaneous on re-entry.
+    if (!actor_.infer_after_transfer(next.histories, raw)) return false;
+  } else if (!actor_.infer(next.histories, raw))
+    return false;
+  if (!guarding || next.support.probing)
+    damped::shape(next.support, next.last_action, raw, actor_.in_rescue(), !stopped);
+  BodyReference desired = policy::nominal, target{};
+  for (unsigned i = 0; i < 15; ++i) {
+    action[i] = (1.F - policy::beta[i]) * next.last_action[i] + policy::beta[i] * raw[i];
+    desired[i] += action[i] * policy::action_scale[i];
+  }
+  for (unsigned i = 15; i < 29; ++i) desired[i] = in.upper[i - 14];
+  for (unsigned i = 0; i < 29; ++i) next.fifo[next.cursor][i] = (desired[i] - policy::nominal[i]) / .25F;
+  const auto& delayed = next.fifo[(next.cursor + 3 - in.delay) % 3];
+  next.cursor = (next.cursor + 1) % 3;
+  for (unsigned i = 0; i < 29; ++i) {
+    float lower = policy::lower[i], upper = policy::upper[i];
+    if constexpr (AnkleCoordinates::millidegrees != 0) {
+      lower -= AnkleCoordinates::offset(i);
+      upper -= AnkleCoordinates::offset(i);
+    }
+    const float clipped = std::clamp(delayed[i] * .25F + policy::nominal[i], lower, upper);
+    next.last_target[i] += std::clamp(clipped - next.last_target[i], -policy::slew[0], policy::slew[0]);
+    target[i] = ((next.last_target[i] - policy::nominal[i]) / .25F) * .25F + policy::nominal[i];
+  }
+  next.last_action = action;
+  next.last_command = next.command;
+  ++next.steps;
+  target = AnkleCoordinates::raw(target);
+  if constexpr (AnkleCoordinates::millidegrees != 0) {
+    // Retain the original raw output envelope, including float roundoff at its
+    // boundary. Keep this final clamp in raw coordinates.
+    for (unsigned i : {4U, 10U}) target[i] = std::clamp(target[i], policy::lower[i], policy::upper[i]);
+  }
+  if (!finite(target)) return false;
+  if (!guarding || next.support.probing) actor_.issued(AnkleCoordinates::policy(target), state_.last_target);
+  if (guarding && !next.support.probing && (state_.support.grounded || state_.support.probing))
+    actor_.reset();
+  out = {target,
+         next.histories,
+         action,
+         next.command,
+         next.intent,
+         raw,
+         next.pose_reference,
+         next.pose_speed,
+         next.pose_goal,
+         velocity_receipt,
+         height_receipt,
+         measured.height,
+         measured.valid,
+         measured.torso_rpy};
+  state_ = next;
+  return true;
+}
+}  // namespace code_as_wbc

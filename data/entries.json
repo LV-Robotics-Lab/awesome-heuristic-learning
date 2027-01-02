@@ -12672,8 +12672,8 @@
       "前一版在同一组 24 次测试中次次撞桩。在路上再加一根桩会怎样？新版 8 次都撞上了第二根。绕过第一根后，程序把 done 置为真。小车继续循迹，此后每一帧都跳过障碍物检测。"
     ],
     "note": [
-      "The model wrote and revised Python between runs. Only the Python driver runs on the rover. The author designed the two-post test after reading the code. In a separate camera test, all 24 drives finished and 11 met the tighter limits.",
-      "语言模型在试跑之间编写和修改 Python，车上只运行这段程序。作者读过代码后才设计双桩测试。另一次实验同时改变相机高度、俯仰和视场，24 次都到达终点，其中 11 次通过更严格的判据。"
+      "In round 7, three revisions per group each tried eight two-post roads. The ordinary group finished 0/24. With an extra model call to interpret the task, the other group finished 24/24. Both groups inherited those edits in later rounds and tied at 81/108 on a harder three-post test. Only Python runs on the rover.",
+      "第 7 轮每组修改出三个驾驶程序，各跑八条双桩路。常规组通过 0/24，改代码前额外调用一次模型解读任务的一组通过 24/24。之后两组均从解读组的上一轮代码出发，在更难的三桩追加测试中均通过 81/108。车上只运行 Python。"
     ],
     "links": {
       "X": "https://x.com/DavidZhaoTrue10/status/2139022665910489558",
@@ -12684,7 +12684,13 @@
       "Scoring": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/sim/bench.py#L209-L222",
       "中文": "https://github.com/Gelmezon/hl-driving/blob/590055a43ead5f24f774746732a616b88932f546/notes/zh.md#L11-L25",
       "Video": "https://github.com/Gelmezon/hl-driving/releases/tag/hl06",
-      "Author’s summary": "https://x.com/DavidZhaoTrue10/status/2139025772849328362"
+      "Author’s summary": "https://x.com/DavidZhaoTrue10/status/2139025772849328362",
+      "Rounds 7–11": "https://github.com/Gelmezon/hl-driving/blob/a3221527030f01614720f0ba94da8bd1d80275fc/system0/README.md",
+      "Three posts": "https://github.com/Gelmezon/hl-driving/blob/a3221527030f01614720f0ba94da8bd1d80275fc/system0/11/summary.csv",
+      "Task prompt": "https://github.com/Gelmezon/hl-driving/blob/a3221527030f01614720f0ba94da8bd1d80275fc/system0/07/prompts/intent.txt",
+      "Follow-up": "https://x.com/DavidZhaoTrue10/status/2139202223485931573",
+      "New videos": "https://github.com/Gelmezon/hl-driving/releases/tag/hl11",
+      "Round 7": "https://github.com/Gelmezon/hl-driving/blob/a3221527030f01614720f0ba94da8bd1d80275fc/system0/07/summary.csv"
     },
     "scope": {
       "kind": "named",
@@ -13705,6 +13711,117 @@
       "why": [
         "The team calls this heuristic learning. A model chose a rule from measured alternatives. Go2 runs the resulting controller without a language model.",
         "作者称之为启发式学习。模型依据不同动作的实测结果选择规则，Go2 运行控制器时无需语言模型。"
+      ]
+    }
+  },
+  {
+    "id": "drone-race-lab",
+    "category": "control",
+    "name": [
+      "Drone Racing Lab · Seeing the gate",
+      "Drone Racing Lab · 鱼眼穿门"
+    ],
+    "author": "heartxuxuxu",
+    "year": 2027,
+    "summary": [
+      "A simulated quadrotor corrects coarse waypoints from coloured markers in a 190° fisheye image. Blank the image and it brakes before the first gate.",
+      "仿真四旋翼利用 190° 鱼眼画面里的四色标记修正粗航点。把图像置黑后，它在第一道门前刹停。"
+    ],
+    "detail": [
+      "The policy uses exact vehicle state, rough waypoints and 20 images per second to plan a trajectory. A separate 500 Hz controller drives the motors. The author reports clearing eight Alpha gates in 7.602 s at the 10 m/s setting and hitting gate four at 12 m/s.",
+      "策略根据精确机体状态、粗航点和每秒 20 帧的图像规划轨迹，独立控制器以 500 Hz 驱动电机。作者报告速度设为 10 m/s 时用 7.602 秒穿过 Alpha 全部八道门，设为 12 m/s 时撞上第四道门。"
+    ],
+    "links": {
+      "Code": "https://github.com/heartxuxuxu/heuristic-learning-drone-racing-lab/blob/c2acbd0d91960fc562a42e9ff39ddfb78eb89bbc/src/vision/policy.js",
+      "Project": "https://github.com/heartxuxuxu/heuristic-learning-drone-racing-lab/blob/c2acbd0d91960fc562a42e9ff39ddfb78eb89bbc/README.md",
+      "Results": "https://github.com/heartxuxuxu/heuristic-learning-drone-racing-lab/blob/c2acbd0d91960fc562a42e9ff39ddfb78eb89bbc/docs/vision.md#L27-L48",
+      "Search": "https://github.com/heartxuxuxu/heuristic-learning-drone-racing-lab/blob/c2acbd0d91960fc562a42e9ff39ddfb78eb89bbc/learning/search.js",
+      "Simulation": "https://github.com/heartxuxuxu/heuristic-learning-drone-racing-lab/blob/c2acbd0d91960fc562a42e9ff39ddfb78eb89bbc/src/sim.js",
+      "Flight revisions": "https://github.com/heartxuxuxu/heuristic-learning-drone-racing-lab/blob/c2acbd0d91960fc562a42e9ff39ddfb78eb89bbc/docs/vision.md#L19-L24"
+    },
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/heartxuxuxu/heuristic-learning-drone-racing-lab/blob/c2acbd0d91960fc562a42e9ff39ddfb78eb89bbc/docs/vision.md#L19-L24",
+      "why": [
+        "The author describes revising the vision policy after crashes. The account leaves open who revised the code. The published search tunes a separate planner with a full map.",
+        "作者记录了撞机后修改视觉策略的过程，未说明由谁改写代码。仓库里的自动搜索针对另一套读取完整地图的规划器。"
+      ]
+    },
+    "note": [
+      "Small depth errors once made the drone roll hard enough to crash. The revised policy filters depth and lateral error separately. At the last gate of an S-bend, it also gives the camera more time to confirm the opening before braking.",
+      "早期版本中，测距抖动会引发过度横滚，甚至坠地。修改后，策略分别过滤深度误差与横向误差，并在 S 弯末门调整刹车判定时机，给相机更多时间确认门的位置。"
+    ]
+  },
+  {
+    "id": "fmnist-hl-reg",
+    "category": "recognition",
+    "name": [
+      "Fashion-MNIST · Learning without batch leakage",
+      "Fashion-MNIST · 排除批次泄漏"
+    ],
+    "author": "zengsihang",
+    "year": 2027,
+    "summary": [
+      "Can a shirt change its predicted label when the pictures next to it change? An agent replaced a three-dimensional Sobel filter with spatial gradients.",
+      "同一件衬衫和不同图片一起分类会影响结果吗？智能体把三维 Sobel 算子换成了仅沿图像空间维度求梯度的算法。"
+    ],
+    "detail": [
+      "The fourth revision mixed neighbouring examples along the batch axis. Round five confines differentiation to height and width. With 60,000 training examples, the authors report 89.87% accuracy over 10,000 clean images and 88.66% under shifts for the scaled regularized program.",
+      "第 4 轮的滤波沿批次维度混入了相邻样本。第 5 轮只沿高和宽求导。在使用 6 万训练样本的正则化程序扩展实验中，作者报告 1 万张测试图像的准确率为 89.87%，平移后为 88.66%。"
+    ],
+    "links": {
+      "Code": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/fmnist_hl_reg/history/round_05.py#L44",
+      "Project": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/README.md",
+      "Previous": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/fmnist_hl_reg/history/round_04.py#L44",
+      "History": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/fmnist_hl_reg/history/eval_log.jsonl",
+      "Results": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/fullscale_fmnist_results.json",
+      "Breakout": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/breakout_hl_unreg/history/eval_log.jsonl",
+      "Regularized Breakout": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/breakout_hl_reg/history/eval_log.jsonl"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/README.md",
+      "why": [
+        "The authors publish successive programs and evaluation logs from isolated coding agents.",
+        "作者公开了独立编程智能体逐轮修改的程序和评测日志。"
+      ]
+    },
+    "note": [
+      "The same study compares two runs of a coding agent learning to play Breakout from pixels, with and without regularization.",
+      "同一研究还比较了编程智能体在有无正则化的条件下，如何根据画面控制打砖块游戏中的挡板。"
+    ]
+  },
+  {
+    "id": "star-ferry",
+    "category": "games",
+    "name": [
+      "Star Ferry · Five rows ahead",
+      "Star Ferry · 向前看五排"
+    ],
+    "author": "ai2x (@ai2x27)",
+    "year": 2027,
+    "summary": [
+      "A Rust pilot looks five rows ahead to collect stars and dodge rocks. On 20,000 shared routes it averaged 156.893 points against a neural pilot’s 156.329.",
+      "Rust 程序向前看五排，收集星星并躲避陨石。在相同的两万条路线上，规则程序平均得 156.893 分，神经网络平均得 156.329 分。"
+    ],
+    "detail": [
+      "A search evaluated 181 programs. The winning rule stores eight one-byte settings. The neural pilot imitated a separate planner. Both pilots used the same two-turn safety check and finished every route. The rule scored higher on 3,008 routes and lower on 2,330. The other 14,662 scores tied.",
+      "搜索评估了 181 个程序。胜出的规则保存八个单字节设置。神经网络模仿另一套规划器。两者使用相同的两步安全检查，均完成全部路线。规则程序在 3,008 条路线上得分更高，在 2,330 条上更低，其余 14,662 条打平。"
+    ],
+    "links": {
+      "Project": "https://rust.ai2x.net/star-ferry-learning",
+      "X": "https://x.com/ai2x27/status/2139174287328399695",
+      "Code": "https://rust.ai2x.net/star-ferry/pilots/study.zip",
+      "Routes": "https://rust.ai2x.net/star-ferry/pilots/routes.csv",
+      "Scores": "https://rust.ai2x.net/star-ferry/pilots/scores.csv",
+      "Training": "https://rust.ai2x.net/star-ferry/pilots/training.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://rust.ai2x.net/star-ferry-learning",
+      "why": [
+        "The author calls the Rust search heuristic learning. It keeps high-scoring programs after games. The description does not document a coding agent rewriting the rules.",
+        "作者将 Rust 程序搜索称为启发式学习。搜索根据游戏得分保留表现好的程序，公开说明未记录编程智能体重写规则的过程。"
       ]
     }
   }

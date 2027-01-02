@@ -47,6 +47,7 @@ const choices=[
   ['#microduck-zero','347,840'],['?duck=push320-251-back-3&duckTick=163#microduck-zero','133/168'],
   ['#microduck-kaiwen','1,836'],['?kwFit=after&kwPose=live22#microduck-kaiwen','414'],
   ['#s10piper','39,200'],['?lesson=ascent&version=initial#s10piper','39,200'],
+  ['?wbcTick=4021#g1-wbc','22,217'],
   ['#pace17','184,455'],['?pacePolicy=17&pacePair=1&paceTick=200&paceOp=140#pace17','253/256'],
   ['#g1-cem-walk','1.46'],['?cemCase=2&cemSide=0#g1-cem-walk','2.16'],
   ['#dyno-g1','617,889'],['?race=opus&raceSeed=119#dyno-g1','34.72'],
@@ -151,6 +152,23 @@ try{
         await air.waitFor();
         assert.equal(await air.getAttribute('data-stream'),url.searchParams.get('airSide')||'pilot');
         assert.equal(await air.getAttribute('data-tick'),url.searchParams.get('flyAt'));
+      }
+      if(url.hash==='#g1-wbc'){
+        await page.locator('.lab-note .blurb').filter({hasText:'22,217'}).waitFor();
+        assert.equal(await page.locator('.g1-skill').inputValue(),'22');
+        const wbc=page.locator('.g1-wbc[data-ready=true]');
+        assert.deepEqual(JSON.parse(await wbc.getAttribute('data-stats')),
+          {ticks:22217,writes:222127,unwritten:46,rescues:605,policyError:0,writeError:0});
+        assert.equal(await wbc.getAttribute('data-tick'),'4021');
+        assert.equal(await wbc.locator('.wbc-clip option').count(),31);
+        await wbc.locator('.reset').click();
+        assert.equal(await wbc.getAttribute('data-line'),'233');
+        assert.equal(await wbc.locator('.wbc-goal').innerText(),'—');
+        await wbc.locator('.step').click();
+        assert.equal(await wbc.getAttribute('data-line'),'234');
+        await wbc.locator('.rv-end').click();
+        assert.equal(await wbc.getAttribute('data-tick'),'22216');
+        assert.equal(await wbc.locator('.wbc-writes').innerText(),'0');
       }
       if(url.hash==='#reflex-forge'){
         const lab=page.locator('.rf[data-rf-playing]');

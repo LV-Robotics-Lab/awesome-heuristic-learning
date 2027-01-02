@@ -64,7 +64,7 @@
 - **[宇树 G1 · 行走与转向](https://github.com/DavidLXu/g1-heuristic-learning)** – 用方向键控制仿真里的 G1。即便按键不变，躯干朝向和实测速度也会改变下一步动作。 <sub>Lixin Xu · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#g1walk) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1walk)
 - **[Go2 走两米后站稳](https://github.com/Angrycain/heuristic-learning-go2/tree/5599d31bf30da8f6bc467f6326dea7eef5cded64)** – 横推让机器狗偏离路线。把定时步态切到位姿反馈，再给位置读数加一个固定误差或持续漂移。 <sub>Angrycain · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#go2) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-go2)
 - **[Go2 · 激光雷达避障](https://github.com/sunyuan1111/go2-hl/tree/c900d51a3d4314f53b402c1e0dc22e63c82f83ac)** – 宇树 Go2 根据激光雷达回波给最多 35 个方向打分。规划器经两轮修改后，真机在最后一次记录中绕过两个障碍，在第三个前停下。 <sub>yyyy (@yyyyyy279103) · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-go2-lidar)
-- **[Code as WBC · G1 行走](https://github.com/mornight-lab/code-as-wbc/tree/42b3141eac8be0b60760e02482e30dc8bb58161f)** – 宇树 G1 每秒根据关节和惯性传感器读数更新 50 次双腿与腰部目标角。在有保护绳的真机记录中，9 段前进指令有 2 段的净位移向后。 <sub>Mornight Lab · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1-wbc)
+- **[Code as WBC · G1 行走](https://github.com/mornight-lab/code-as-wbc/tree/42b3141eac8be0b60760e02482e30dc8bb58161f)** – 宇树 G1 每秒根据关节和惯性传感器读数更新 50 次双腿与腰部目标角。在有保护绳的真机记录中，9 段前进指令有 2 段的净位移向后。 <sub>Mornight Lab · 2026</sub> · [重算目标角](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#g1-wbc) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-g1-wbc)
 - **[Go2 起身、行走与停稳](https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/walk/zou4.py)** – 四足机器人从地面站起来，按目标速度 0.5 米/秒走十秒后站稳。输入是关节角、关节速度、陀螺仪和加速度计。 <sub>geraldpeng6 · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&walk=gerald&test=main&seed=5000000#go2) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-zou4)
 - **[Go2 · 三次侧撞](https://github.com/Chorispora/go2-three-hits/blob/d42639ec3598a6a9fe2bf3f7b8f17d4dc64c63f9/policy.cpp)** – 四足机器人穿越起伏跑道，接受三次摆锤侧撞。感到撞击时，程序短暂改用加速度估计侧移，避免被打滑的脚误导。 <sub>Chorispora · 2026</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&walk=hits&test=course&seed=90031000#go2) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-go2-hits)
 - **[MonoBow · 听音调整运弓](https://github.com/fanchou/MonoBow/blob/0a5773319307a4c73debd2081b6f732fec3de8ec/monobow/learner.py)** – 机器人在仿真中拉响一根小提琴空弦，检查音高、音量与周期性，决定是否换动作重试。 <sub>Fan Chou · 2026</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-monobow)
@@ -265,6 +265,7 @@
 - **[244 字节的机器鸭舞步](https://github.com/Optimax14/heuristic-duck/blob/0559297c9b6017750df6134665d70e9fe6cfd5f9/boogie.py)** – 如果失去平衡感，机器鸭还能跳完整支舞吗？作者在仿真中测试了 400 只机器鸭。开启反馈时 369 只完成，关闭陀螺仪和重力方向信号后没有一只完成。 <sub>Itay Kadosh · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#microduck-boogie) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-microduck-boogie)
 - **[ReflexForge · 无人机吊运货物](https://github.com/zxem/Reflex-Forge/blob/bd16f80ac0af9e481e76219068283aaf3c201b87/src/sim/environments.ts#L180-L193)** – 无人机制动时，吊在绳下的货箱会向前荡。JavaScript 控制器要让两者都穿过移动闸门，再让货箱平稳落入目标区。作者报告，经过四代搜索，八次仿真中有四次送达。 <sub>zxem · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#reflex-forge) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-reflex-forge)
 - **[Rulf Go2 Lab · 两次侧推后的恢复](https://github.com/amingclawdev/rulf-go2-lab/tree/f7e7e3c6615a291b92405c715288e6b2d71164eb)** – 同一个纠偏动作让 Go2 在 A 局走过 45 毫米台阶，却让 B 局失去平衡。到 3.132 秒，控制器可以用过去 32 毫秒的俯仰角速度变化区分两局。 <sub>Ying Zhang · Rulf Go2 Lab · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&walk=rulf#go2) · [论文](https://doi.org/10.5281/zenodo.25872821) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-rulf-go2)
+- **[Drone Racing Lab · 鱼眼穿门](https://github.com/heartxuxuxu/heuristic-learning-drone-racing-lab/blob/c2acbd0d91960fc562a42e9ff39ddfb78eb89bbc/src/vision/policy.js)** – 仿真四旋翼利用 190° 鱼眼画面里的四色标记修正粗航点。把图像置黑后，它在第一道门前刹停。 <sub>heartxuxuxu · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-drone-race-lab)
 
 转笔、Revo3 和 舞肌灵巧手程序均在 MuJoCo 中运行。字节数包括控制代码和编码权重。在[浏览器演示](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&view=guide#pen)里可选择「讲解」查看输入和变量，也可点击单行查看注释和当前值。
 
@@ -319,6 +320,7 @@
 - **[RallyTrace · 羽毛球追踪](https://github.com/simonsysun/rallytrace/tree/93731068f4eec514de50e3e2ad3abd7579f775d0)** – 羽毛球急转时，RallyTrace 会寻找沿新方向出现的明亮拖影。491 行 C++ 检测程序用连续四帧和整段视频估算的背景，离线定位羽毛球。 <sub>simonsysun · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-rallytrace)
 - **[传送带上的瓶子计数](https://github.com/tsuyoshi-otake/bottle-line-counter/blob/4781743f2be7cd49b927f7ad9b965cf567054e7e/firmware/heuristic/core.c)** – 瓶子进入压盖机前，程序用学到的 16 组像素比较找瓶口。出来后，程序改认红色瓶盖。同一段实拍里，四次过线全部数对。 <sub>Tsuyoshi Otake · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#bottle-line-counter) · [媒体及来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-bottle-line-counter)
 - **[EthanolLevel · 选择光谱窗口](https://github.com/troy-writes-code/ethanol-in-7-lines/blob/439c94b1b1b794add5d1607d347da0983bfa5d5f/ridge958.py)** – 隔着瓶身能分清 38% 和 40% 的酒精吗？七行 Python 用连续 470 个光谱读数估计浓度，再从四种标签里选一个。 <sub>fckmusk · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#ethanol-window) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-ethanol-window)
+- **[Fashion-MNIST · 排除批次泄漏](https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/fmnist_hl_reg/history/round_05.py#L44)** – 同一件衬衫和不同图片一起分类会影响结果吗？智能体把三维 Sobel 算子换成了仅沿图像空间维度求梯度的算法。 <sub>zengsihang · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-fmnist-hl-reg)
 
 | MNIST 来源 | 作者 | 语言 | 测试准确率 |
 | --- | --- | --- | ---: |
@@ -394,6 +396,7 @@
 - **[ChessSense · 多看几步的代价](https://github.com/muse0123/ChessSense/tree/eecf819d4433eabb52beb4c183c8f017dcf58e60)** – ChessSense 替换了 Stockfish 12 的局面评估器。只往前看一步再算完吃子时，完整查表版与原神经网络评估器对弈，得分率为 63.8%。双方每步搜索 20,000 个节点时，查表版只拿到 30.7%。 <sub>Alex (@muse_0123) · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#chess-sense) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-chess-sense)
 - **[打破 ALFWorld 中的搜寻死循环](https://github.com/stap1e/HLALFWorld/tree/7c945584a97fe6e1a673719069b1baff92380e82)** – 文字环境中的智能体要找两件物品，却在同一地点反复搜寻。作者发现书桌和抽屉共用一个位置，因而修改了搜寻规则。 <sub>stap1e · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-alfworld-hl)
 - **[Morue · 国际象棋的王何时出动](https://github.com/thibthibaut/morue/blob/e02ab9e170bdb537de63a43836293e1926ab5b24/src/eval.rs)** – 王该躲在兵后，还是主动占据中心？程序根据盘面剩余子力，在两张王的位置表之间插值。作者报告，在 11,694 个留出局面上，静态估值的平均绝对误差由 140.3 降至 139.2 厘兵。 <sub>Thibaut Vercueil · 2027</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#morue) · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-morue)
+- **[Star Ferry · 向前看五排](https://rust.ai2x.net/star-ferry/pilots/study.zip)** – Rust 程序向前看五排，收集星星并躲避陨石。在相同的两万条路线上，规则程序平均得 156.893 分，神经网络平均得 156.329 分。 <sub>ai2x (@ai2x27) · 2027</sub> · [更多来源](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#notes-star-ferry)
 
 ## 权重空间编程
 
@@ -449,7 +452,7 @@
 这些对照案例涉及压缩神经网络、不同的评分规则等。各条目保留出处和可用的原始媒体。
 
 <details>
-<summary><b>浏览 79 项相关资料</b></summary>
+<summary><b>浏览 80 项相关资料</b></summary>
 
 **机器人控制**
 
@@ -481,6 +484,7 @@
 - [CARD 火箭抢位](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-rocket-chairs) <sub>oceans</sub> · [运行](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh&control=chairs&seed=74#envpool)
 - [CARD 自动泊车](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#card-parking) <sub>oceans</sub>
 - [十一项灵巧操作测试](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#dex11) <sub>hsz0403</sub>
+- [Life Formula · 接笔与转笔](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?lang=zh#life-formula) <sub>Bangjie Wu</sub>
 
 **识别**
 

@@ -295,6 +295,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('All five verdict changes involve pedalling. Each run advances in simulation time. A post strike alone does not end the ride.',
       '5 局成败差异都发生在脚踏组。仿真按模拟时间推进，碰杆单独记录，仍可继续骑行。'),
     'g1bike/README.md','g1bike/compare.csv');
+  if(id==='g1-wbc')return row(t('Code as WBC · G1 hardware log','Code as WBC · G1 真机日志'),
+    t('The native controller recomputed 15 leg and waist targets at each of 22,217 ticks. All targets matched the 444.32-second recording. The browser runs the controller on the same recorded inputs.',
+      '原生控制器逐拍重算双腿与腰部的 15 个目标角，全部 22,217 拍都与 444.32 秒的真机日志一致。浏览器使用同一组记录输入运行控制器。'),
+    t('The recording fixes the sensor readings. The tether caught the G1 during the second disturbance, so matching the commands cannot establish unaided recovery.',
+      '传感器读数来自固定日志。第二次受扰时保护绳兜住了 G1，指令一致无法证明它能自行恢复。'),
+    'g1-wbc/README.md','g1-wbc/stats.json',t('Native results','原生复测结果'));
   if(id==='pace17')return row(t('G1 · Pace24 and Pace17 · MuJoCo 3.16.0','G1 · Pace24 与 Pace17 · MuJoCo 3.16.0'),
     t('Eight lanes, four seeds and four conditions per controller. At 1 m/s, Pace24 crossed the line in 127/128 native and 126/128 Chrome runs. Pace17 crossed in 125/128 and 123/128. These lanes differ from the Isaac Lab study.',
       '每版在 8 条赛道上各测 4 个种子和 4 种扰动条件，目标速度为 1 米每秒。Pace24 在原生和 Chrome 分别过线 127/128、126/128 局。Pace17 分别过线 125/128、123/128 局。这里与文章的 Isaac Lab 场地不同。'),

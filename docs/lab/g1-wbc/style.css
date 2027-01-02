@@ -1,0 +1,36 @@
+.g1-wbc{--stage:clamp(450px,35vw,560px)}
+.g1-wbc .rv-main{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.g1-wbc .stage-head .wbc-clip{margin-left:auto;max-width:58%}
+.wbc-world{position:relative;overflow:hidden;min-height:0}
+.wbc-world canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.wbc-world button,.wbc-world output{font:12px/1.5 var(--mono);border-radius:6px;padding:5px 9px;background:#162421e8;color:#fff}
+.wbc-world output{position:absolute;pointer-events:none}
+.wbc-actions{position:absolute;top:10px;right:10px;display:flex;gap:7px}
+.wbc-actions button{display:flex;align-items:center;gap:5px;font-family:inherit}
+.wbc-actions .wbc-ghost[aria-pressed=true]{color:#073b32;background:#90edcf}
+.wbc-actions svg{width:15px;height:15px}
+.wbc-time{left:10px;top:10px}
+.wbc-mode{bottom:10px;left:10px}
+.wbc-dx{bottom:10px;right:10px}
+.wbc-world .warning{background:#a33c19}
+.wbc-strip{display:grid;grid-template-columns:minmax(90px,1fr) auto auto auto;gap:14px;padding:13px var(--rv-inset);align-items:center;color:#b0b9b3;font-size:12px}
+.wbc-strip output{display:block;white-space:nowrap;font:14px/1.6 var(--mono);color:#fafaf8}
+.wbc-strip .wbc-goal{color:#90edcf}
+.g1-wbc .rv-row .statement{align-items:start}
+.g1-wbc .rv-statement{min-width:0;display:flex;flex-direction:column;gap:2px}
+.g1-wbc .rv-statement output{color:#92d5bf;font:12px/1.5 var(--mono);white-space:normal;word-break:break-word}
+.g1-wbc .rv-statement code{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.g1-wbc .ms-read,.g1-wbc .ms-there{color:var(--rv-mint);text-decoration:underline;text-underline-offset:3px}
+.g1-wbc .ms-there{color:#ffc6a7;margin-left:12px}
+.g1-wbc .ms-summary p{margin:6px 0}
+@media(max-width:1050px){
+ .wbc-strip{gap:8px;padding:10px}
+ .wbc-strip output{font-size:12px}
+}
+@media(max-width:520px){
+ .g1-wbc .stage-head select{flex:1;width:0}
+ .wbc-strip{grid-template-columns:1fr 1fr auto}
+ .wbc-strip select{grid-column:1/-1}
+ .wbc-world button,.wbc-world output{font-size:10.5px;padding:4px 6px}
+ .wbc-world .warning~.wbc-dx{display:none}
+}

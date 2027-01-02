@@ -1035,8 +1035,8 @@
     "author": "Otak",
     "year": 2026,
     "summary": [
-      "A camera frame goes in. The detector draws a box around each person it finds. Its weights and detection settings take 4,805 bytes.",
-      "输入一帧画面，检测器给识别到的行人画框。权重和检测设置共占 4,805 字节。"
+      "Tiny Vision draws boxes around people in photos. In v26.4 a learned rule picks the order of extra searches from changes in brightness at 128 locations. The convolutional detector and its weights stay fixed.",
+      "Tiny Vision 给照片中的行人画框。v26.4 根据 128 处的亮度变化选择追加搜索的顺序，沿用 v26.2 的卷积检测器和权重。"
     ],
     "links": {
       "X": "https://x.com/0x7c0x80386/status/2138524575348687235",
@@ -1047,18 +1047,23 @@
       "v26.2 benchmark": "https://github.com/tsuyoshi-otake/tiny-vision/blob/cbef269feb16aa9bfeb82e45b769aab4817f48f0/README.md#L40-L67",
       "v26.2 scores": "https://github.com/tsuyoshi-otake/tiny-vision/blob/cbef269feb16aa9bfeb82e45b769aab4817f48f0/results/coco26.2.json",
       "v26 payload": "https://github.com/tsuyoshi-otake/tiny-vision/blob/cbef269feb16aa9bfeb82e45b769aab4817f48f0/release/vision-5k-v26.bin",
-      "v26.2 JS": "https://github.com/tsuyoshi-otake/tiny-vision/blob/cbef269feb16aa9bfeb82e45b769aab4817f48f0/release/tiny-vision-5k-v26.2.js"
+      "v26.2 JS": "https://github.com/tsuyoshi-otake/tiny-vision/blob/cbef269feb16aa9bfeb82e45b769aab4817f48f0/release/tiny-vision-5k-v26.2.js",
+      "Code": "https://github.com/tsuyoshi-otake/tiny-vision/blob/b6de4853cf02075d356d630356d2f0fa7b99db57/release/tiny-vision-5k-v26.4.js",
+      "Project": "https://github.com/tsuyoshi-otake/tiny-vision/blob/b6de4853cf02075d356d630356d2f0fa7b99db57/README.md#L7-L17",
+      "Weights": "https://github.com/tsuyoshi-otake/tiny-vision/blob/b6de4853cf02075d356d630356d2f0fa7b99db57/release/vision-5k-v26.bin",
+      "Method": "https://github.com/tsuyoshi-otake/tiny-vision/blob/b6de4853cf02075d356d630356d2f0fa7b99db57/README.md#L374-L397",
+      "Search order": "https://github.com/tsuyoshi-otake/tiny-vision/blob/b6de4853cf02075d356d630356d2f0fa7b99db57/README.md#L206-L208"
     },
     "detail": [
-      "Version 25.3 stores a compressed convolutional detector and its settings in the small payload. The separate JavaScript file is 184,250 bytes. The author reports a detection F1 of 59.24% on a fixed set of 200 COCO validation images.",
-      "25.3 版把卷积检测器与检测设置压缩存储，另有 184,250 字节的 JavaScript 文件。作者在固定的 200 张 COCO 验证图像上报告检测 F1 为 59.24%。"
+      "The author calls this search optimization heuristic learning. The rule sits in the 218,906-byte JavaScript file, outside the 5,000-byte model. The author reports identical detections to v26.2 on 540 COCO images. Across 18 photos, mean processing time in Chromium fell from 833 to 593 ms with several optimizations combined.",
+      "作者把搜索顺序的优化称为启发式学习。规则在 218,906 字节的 JavaScript 文件里，另计于 5,000 字节模型之外。作者报告在 540 张 COCO 图片上的检测结果与 v26.2 完全一致。多项优化共同作用下，Chromium 在 18 张照片上的平均处理时间从 833 毫秒缩短到 593 毫秒。"
     ],
     "scope": {
       "kind": "reference",
-      "source": "https://github.com/tsuyoshi-otake/tiny-vision/blob/6fa43a462548e676fe1b19919e0d2a261ae5d3b0/README.md",
+      "source": "https://github.com/tsuyoshi-otake/tiny-vision/blob/b6de4853cf02075d356d630356d2f0fa7b99db57/README.md#L7-L17",
       "why": [
-        "The byte limit covers the learned weights and configuration. The viewer runs a convolutional network.",
-        "字节限制只包括训练所得的权重和配置，网页推理仍运行卷积网络。"
+        "The author applies heuristic learning to search order while keeping the v26.2 neural network and its weights fixed.",
+        "作者将启发式学习用于决定搜索顺序，保持 v26.2 神经网络和权重不变。"
       ]
     },
     "note": [
@@ -2532,12 +2537,12 @@
       "一毫米和一度的偏差就可能让指尖按错键。使用精确的仿真状态时，程序在 100 次试验中全部解锁平板。加入固定的位姿偏差后只成功 12 次，每步重新加噪后成功 18 次。"
     ],
     "detail": [
-      "A coding agent had up to an hour per task, without demonstrations. The first eleven programs scored 1,100/1,100 from nominal starts and 1,099/1,100 with randomized dynamics. A second independent search scored 1,000 and 998. Its camera kept the logo in view but missed the benchmark’s required camera position.",
-      "编程智能体每项最多用一小时，无需示范。首轮的 11 个程序在标准条件下成功 1,100/1,100 次，动力学随机化后为 1,099/1,100。第二轮独立搜索分别成功 1,000 和 998 次。新的拍照程序能让标志留在画面中，但相机未到达评分要求的位置。"
+      "A coding agent had up to an hour per task, without demonstrations. The first eleven programs scored 1,100/1,100 from nominal starts and 1,099/1,100 with randomized dynamics. A second independent search scored 1,000 and 998. Its camera kept the logo in view but missed the benchmark’s required camera position. Initial poses vary little, and two bimanual tasks passed with one active hand.",
+      "编程智能体每项最多用一小时，无需示范。首轮的 11 个程序在标准条件下成功 1,100/1,100 次，动力学随机化后为 1,099/1,100。第二轮独立搜索分别成功 1,000 和 998 次。新的拍照程序能让标志留在画面中，但相机未到达评分要求的位置。开局变化范围有限，两项双臂任务仅用一只手也能通过。"
     ],
     "note": [
-      "The second tablet program improved to 28/100 with fixed bias and 46/100 with fresh noise. The programs read simulator state. Starts span a narrow range, and two bimanual tasks passed with one active hand. The reports include data tables but omit the controller scripts.",
-      "第二轮平板解锁程序在固定偏差下提升到 28/100，每步加噪时为 46/100。程序读取仿真状态，开局变化范围有限，两项双臂任务仅用一只手也能通过。公开材料包含报告与表格，尚缺控制程序。"
+      "The second tablet program reached 28/100 with fixed bias and 46/100 with fresh noise. In the microwave task, a 35 mm push after the last pose update cut single-update success to 10/80. Continued tracking scored 80/80, though 13 trials had deep contacts and 13 failed the doorway check. The reports provide tables and omit the controller scripts.",
+      "第二轮平板解锁程序在固定偏差下成功 28/100 次，每步加噪时为 46/100。微波炉任务中，若在唯一一次补看后将食物推移 35 毫米，单次更新策略只成功 10/80 次。持续跟踪策略按官方标准成功 80/80 次，但仍有 13 次深度接触和 13 次未通过门口检查。公开材料有报告和表格，缺少控制程序。"
     ],
     "links": {
       "Project": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/reports/dex11_overview.md",
@@ -2548,7 +2553,10 @@
       "Tablet": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/tables/dex11_tablet_rediscovery.csv",
       "Camera geometry": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/reports/dex11_photography.md",
       "Hanoi revisions": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/reports/dex11_hanoi.md",
-      "Hanoi layouts": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/tables/dex11_layout_groups.csv"
+      "Hanoi layouts": "https://github.com/hsz0403/adaptive-program-distillation/blob/406b72d7b61f4053af30f6eeb2633914022c3fbb/tables/dex11_layout_groups.csv",
+      "Task overview": "https://github.com/hsz0403/adaptive-program-distillation/blob/cfaf31ed5cac4048f988ba9210b6b0ca20035a87/reports/dex11_overview.md",
+      "Microwave": "https://github.com/hsz0403/adaptive-program-distillation/blob/cfaf31ed5cac4048f988ba9210b6b0ca20035a87/reports/dex11_microwave.md",
+      "Microwave data": "https://github.com/hsz0403/adaptive-program-distillation/blob/cfaf31ed5cac4048f988ba9210b6b0ca20035a87/tables/dex11_microwave_effects.csv"
     },
     "scope": {
       "kind": "reference",
@@ -2556,6 +2564,39 @@
       "why": [
         "The authors study heuristic learning with precise simulator observations. Public measurements allow comparisons across perturbations.",
         "作者明确研究精确仿真观测下的启发式学习，公开了多种扰动条件的对比数据。"
+      ]
+    }
+  },
+  {
+    "id": "life-formula",
+    "category": "control",
+    "name": [
+      "Life Formula · Catching and spinning a pen",
+      "Life Formula · 接笔与转笔"
+    ],
+    "author": "Bangjie Wu",
+    "year": 2027,
+    "summary": [
+      "Wu’s first two papers study sustained pen spinning in simulation. Life Formula v3 adds a catch and a handoff to the spin controller.",
+      "吴邦杰的前两篇论文研究仿真中如何持续转笔。Life Formula v3 进一步要求先接住笔、调整朝向，再交给转笔控制器。"
+    ],
+    "detail": [
+      "Paper 1 reports 11 of 12 trials reaching 100 cycles on a simulated Unitree Dex5-S. Paper 2 breaks the 594 parameters into 198 for phase and 396 for feedback and tests faster spins. In v3, the robot caught 45 of 48 catchable throws. In a separate test starting from 42 simulated post-catch states, only 4.8–7.1% reached ten turns.",
+      "第一篇报告仿真宇树 Dex5-S 在 12 次试验中有 11 次完成 100 个周期。第二篇将 594 个参数分为相位项 198 个和反馈项 396 个，并测试更快的转速。v3 中，机器人在 48 次可接抛掷中接住了 45 次。另一次测试从 42 个仿真接笔后的状态出发，只有 4.8% 至 7.1% 完成了至少十圈。"
+    ],
+    "links": {
+      "Project": "https://james130012.github.io/life-formula-v3/",
+      "Paper 1": "https://doi.org/10.5281/zenodo.25821750",
+      "Paper 2": "https://doi.org/10.5281/zenodo.25823858",
+      "Paper 3": "https://github.com/james130012/life-formula-v3/blob/736453f88c908163af153eb267b19d7c81e3981a/Unified_Spectral_Closed_Form_Neural_Law_v3.0.pdf",
+      "Metrics": "https://github.com/james130012/life-formula-v3/blob/736453f88c908163af153eb267b19d7c81e3981a/metrics_cn202710000180.json"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/james130012/life-formula-v3/blob/736453f88c908163af153eb267b19d7c81e3981a/Unified_Spectral_Closed_Form_Neural_Law_v3.0.pdf",
+      "why": [
+        "The papers describe feedback control and parameter fitting. The public materials do not document a coding agent revising and retesting the policy from trial results. The v3 site provides an illustrative game and omits the full controller.",
+        "论文介绍了反馈控制与参数拟合。公开材料未记录编程智能体根据试验结果修改策略并复测的过程。v3 网站提供了示意小游戏，未公开完整控制器。"
       ]
     }
   }
