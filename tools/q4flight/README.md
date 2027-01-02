@@ -13,6 +13,7 @@
 - Open `#q4flight`. Select gate 1 to integrate to its scheduled time. While paused, choose **No trim** or **94 mm**. Each change restarts the physical model, applies the selected perturbation and runs to the requested millisecond or the first contact. The controller settles a separate aircraft for two laps to obtain each flying start. A matched seed keeps the same additive perturbation. Changing the coefficients also changes the settled state.
 - Open `?q4At=2687&q4Cam=slot#q4flight`. Gate 2 is tilted −67.5°. The center crosses its plane at 2.640625 s. Rotor 3 comes closest to the bottom rail later, at 2.687 s. The gate view projects along the normal. The magnifier projects the actual closest points and the two collision shapes onto a plane containing their separation. The scale bar spans 5 mm. Overlap in the gate view alone cannot establish contact.
 - Choose **Step line** for a single measured statement. **+1 ms** completes the current control cycle. **Calls** lets you revisit each of the four MuJoCo integrations with its own pose, including fractional times. While running, the trace lists the final displayed cycle and highlights an executed branch or measurement. Repeated queries are counted between stops. Backward seeks restart and integrate again. Use **Explain** to open the matching source line or the calibration script.
+- Select **M1** through **M4** to revisit a motor write. **Request** is the pilot’s command. The motor model accounts for lag before line 103 queues a signed thrust for each rotor. Line 105 applies all four thrusts and advances the pose by 0.25 ms. At the end of each 1 ms cycle, **Step 4/4** shows the last substep and **Mean** averages the four applied forces for each motor over time.
 - **Refit** reruns the original four calibration trials. Click a trial to test its unrounded coefficients in MuJoCo. **Tuned** uses the rounded coefficients selected by the author. The trial ranking depends on which clearance measure you use.
 
 打开 `#q4flight` 后点 **1**，积分至第一道门的计划时刻。暂停时切换 **无补偿** 或 **94 mm**，会从所选起点重新积分，若撞框则停在首次接触。原程序先让另一架仿真飞机飞两圈，得到稳定的飞行初态。相同种子使用同一组扰动，修改系数也会改变预飞终态。
@@ -20,6 +21,8 @@
 打开 `?lang=zh&q4At=2687&q4Cam=slot#q4flight`，可观察倾斜 −67.5° 的第二道门。质心在 2.640625 秒穿过门框中面，第三个桨盘在 2.687 秒才最接近下沿。正视图沿门法线投影，单凭画面重叠无法判定碰撞。点击间距可看最近点与碰撞体在分离方向上的投影，标尺长 5 毫米。
 
 **逐行**停在实际执行过的语句。**+1 ms** 完成本拍，**调用**可单看四次物理积分及对应姿态。连续运行显示该帧最后一拍，突出实际走到的分支或测距语句。重复调用按停顿之间的次数计数。回退时从起点重算。**讲解**可定位原文或校正脚本。**重拟合**重新执行四轮试飞，点选一轮可在 MuJoCo 试其未舍入系数。**校正**选项使用作者最终舍入值。
+
+点击 **M1** 至 **M4** 查看该桨最近一次写入。**指令**来自飞控。电机模型计入转速滞后，第 103 行逐桨写入本子步的带符号推力。第 105 行同时施加四路推力，位姿推进 0.25 毫秒。每拍结束后，**子步 4/4** 显示最后一次施力，**均值**为每台电机在本拍四个子步内的平均推力。
 
 ## Results / 结果
 
@@ -99,11 +102,16 @@ nice -n 12 node "$T/node.mjs" source state/wasm.json wasm --nominal
 nice -n 12 node "$T/check.mjs" http://127.0.0.1:4306/ state/chrome.json
 node "$T/compare.mjs" source state results
 nice -n 12 node "$T/ui.mjs" http://127.0.0.1:4306/ results/ui-checks.json
+nice -n 12 node "$T/motor-ui.mjs" http://127.0.0.1:4306/ results/motors.json
 ```
 
 The browser tests use a new headless profile and one worker. The default source is public HTTPS. Set `Q4_CHECKOUT="$WORK/source"` to serve the matching local files during a test. The hash checks stay enabled. `--quick` on the Node and browser calculation scripts is for small checks only. The full comparison rejects partial results. `Q4_SCREEN` optionally saves interface images.
 
 浏览器使用临时无头进程和单一工作线程。默认通过公开 HTTPS 读取原文，测试可指定 `Q4_CHECKOUT="$WORK/source"` 读取本地同版本文件，仍核验摘要。计算脚本的 `--quick` 仅用于小样，汇总脚本拒绝不完整结果。`Q4_SCREEN` 可选存放界面截图。
+
+The [motor check](motors.json) compares the display with one complete control cycle from each of the nine flights. At `?q4At=2687#q4flight`, select **M3**. Its command is 1.87463 N. The fourth substep queues 0.82388 N while the third substep’s 0.80770 N is still visible. Step through the next integration to see the pose change. In the 94 mm circuit, contact at 1,088.75 ms ends the cycle after three substeps. The display keeps the last applied values.
+
+[旋翼核对](motors.json)逐项比对九个飞行任务各一拍的执行记录与界面读数。打开 `?lang=zh&q4At=2687#q4flight`，点 **M3**。飞控指令为 1.87463 牛，第四个子步写入的待施力为 0.82388 牛，第三个子步的施力仍为 0.80770 牛。逐行走到下一次积分即可看到位姿变化。环线的 94 毫米开口在 1,088.75 毫秒发生接触，该拍只完成三个子步，面板保留最后一次施力。
 
 ## Source and terms / 来源与许可
 

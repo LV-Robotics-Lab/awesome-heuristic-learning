@@ -1,6 +1,6 @@
 import {tracePanel} from '../trace-panel.js?v=survey4';
 import {tag} from '../program-view/view.js?v=survey4';
-import {guide,lines,reading} from './guide.js?v=acro1';
+import {guide,lines,reading} from './guide.js?v=motor1';
 import {showPlan} from './acro-plan.js';
 import {acroDefs,acroText,acroValue} from './acro-guide.js';
 import {repo,sha} from './pins.js?v=acro1';
@@ -24,6 +24,11 @@ export function editor({panel,tr:t,pretty,signal},sources,inspect,pause){
     note:t('Each row is a real stop in this 1 ms cycle. Choose a visit to see the physical substep and the values it used. × counts calls between stops. During continuous flight only the last displayed cycle is listed.',
       '每行都是当前 1 毫秒内的实际执行步骤。点选一次调用可以查看相应物理子步和变量。× 统计两次停顿之间的调用次数。连续飞行时只列出本帧最后一拍。')});
   let mode='trace',cursor=-1,choice=0,payload=null,pin=-1;
+  const resizing=new ResizeObserver(()=>{
+    if(mode==='trace'&&!calls.expanded&&pin>=0)reveal(ui[payload?.ops[pin]?.line]?.row,scroller);
+  });
+  resizing.observe(scroller);
+  signal.addEventListener('abort',()=>resizing.disconnect(),{once:true});
   const selected=()=>defs[Math.max(0,choice)];
   const pathOrder=['circuit.ts','airframe.ts','mujoco.ts','course.ts','ring-check.ts','flight.ts','gate.ts',
     'controller.ts','slot.ts','slit.ts','audit.mjs','tune-circuit.mjs','verify-circuit.mjs','verify-mujoco.mjs'];

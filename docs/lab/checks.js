@@ -853,11 +853,11 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
       '控制器使用完整仿真状态、几何参数和预演。v1 和 v2 都是第六轮的菜单。三组开局由作者在评测后选出。接触轨迹会有数值差异。3 局的完整轨迹哈希一致，圈数差不超过 0.00491。'),
     'pen/rulf/README.md','pen/rulf/results.json');
   if(id==='pen'&&grip?.startsWith('fingers'))return row(t('Dex5-S · Six hand shapes','Dex5-S · 六种手型'),
-    t('The 11 tuned programs passed 1,370/1,408 development drops in our native run. The author reports 584/1,408 on the first new set. Try 44 combinations and five controls that turn off fine phase corrections.',
-      '我们用原生 MuJoCo 复测了 11 个适配程序，在调优集通过 1,370/1,408 次。作者在第一组新开局记录了 584/1,408 次通过。可切换 44 种配置，还有 5 个只关掉精细相位修正的对照。'),
-    t('Each run uses one noisy observation. On release 845230 all 49 command sequences matched native Python. Three runs with hand 4 had different outcomes. Sharing the same friction exponential resolved all three on this release.',
-      '只在松笔时观测一次，读数带噪声。开局 845230 中，49 组动作序列与原生 Python 全部相同，手型 4 有三组结果不同。让两端使用同一个摩擦指数函数后，这个开局的三处差异都消失了。'),
-    'pen/fingers/README.md','pen/fingers/example.csv');
+    t('Across 11 hand and pen settings, tuned programs passed 1,370/1,408 practice drops in native MuJoCo and 1,141 in Chrome. On the first new set they passed 584 and 573. For a timing test, try H5 with the 16 mm pen on seed 845755.',
+      '在 11 组手型与笔的组合下，适配程序在 1,408 个调优开局中，原生 MuJoCo 通过 1,370 次，Chrome 通过 1,141 次。换第一组新开局后，分别为 584 和 573。可用 H5、16 mm 笔和种子 845755 对比动作快慢。'),
+    t('Each controller observes the pen once. All 37,632 paired runs matched on commands and first contact. Later contacts can diverge. The pass verdict changed in 1,927 pairs. Passing requires 10 net turns and a full minute off the floor.',
+      '每局只观测一次。37,632 组配对测试的控制指令和首次接触时刻全部一致，后续碰撞可能分叉，1,927 组成败不同。通过要求接住笔、净转满十圈且一分钟内不落地。'),
+    'pen/fingers/README.md','pen/fingers/summary.csv');
   if(id==='pen'&&grip?.startsWith('reach'))return row(t('Paired releases · 365 B and 1,000 B','同一开局 · 365 B 与 1,000 B'),
     t('In the author’s paired data the 16 mm result rose from 899 to 963 of 1,024. At 17.6 mm it rose from 434 to 489 of 512. These diameters were used in tuning or selection. The two new diameters, 14.4 and 19.2 mm, scored 377 → 372 and 290 → 427 of 512. Only the first two models run here.',
       '作者同开局数据中，16 毫米通过数从 899 增至 963，共 1,024 局。17.6 毫米从 434 增至 489，共 512 局。这两种笔径用于调优或筛选。未见过的 14.4 与 19.2 毫米各 512 局，分别为 377→372 和 290→427。此页可运行前两种模型。'),

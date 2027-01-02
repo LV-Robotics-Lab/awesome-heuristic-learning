@@ -1,7 +1,8 @@
 import {mountFrame,tag} from '../program-view/view.js?v=survey4';
 import {drawLens} from './lens.js';
-import {editor} from './editor.js?v=acro1';
-import {createScene} from './scene.js?v=acro1';
+import {editor} from './editor.js?v=motor1';
+import {motorPanel,motorState} from './motors.js?v=motor1';
+import {createScene} from './scene.js?v=motor1';
 import {extraModes,shortMode,pick,landmark,optionFor,controls as panelControls,slowPhase} from './acro-view.js';
 import {through} from './acro.js';
 import {repo,sha} from './pins.js?v=acro1';
@@ -16,7 +17,7 @@ function layout(t,menu,svg){
     ['tight',t('Tuned · 94 mm','校正 · 94 mm')]])+'</optgroup>'+extraModes(t);
   const views=options([['follow',t('Follow','跟随')],['slot',t('Gate axis','正对门框')],['ring',t('Whole track','俯瞰环线')]]);
   return {
-    id:'q4',style:new URL('./style.css?v=acro1',import.meta.url),link:'https://github.com/'+repo+'/tree/'+sha,
+    id:'q4',style:new URL('./style.css?v=motor1',import.meta.url),link:'https://github.com/'+repo+'/tree/'+sha,
     top:menu+'<select class="q4-mode" aria-label="'+t('Flight maneuver or circuit','飞行动作或环形赛道')+'">'+mode+'</select>'+
       '<select class="q4-seed" aria-label="'+t('Initial perturbation','初始扰动')+'"><option value="">'+t('Nominal','标称')+'</option>'+
       Array.from({length:64},(_,i)=>'<option value="'+i+'">'+t('Seed ','种子 ')+i+'</option>').join('')+'</select>'+
@@ -28,8 +29,8 @@ function layout(t,menu,svg){
       '<button class="q4-home" title="'+t('Center the camera','恢复机位')+'">'+svg('target')+'</button></div>'+
       '<div class="q4-bottom"><span class="q4-status"></span><button class="q4-gap" aria-pressed="false"></button></div></div>'+
       '<div class="q4-gates">'+Array.from({length:16},(_,i)=>'<button data-gate="'+i+'">'+(i+1)+'</button>').join('')+'</div>'+
-      '<div class="q4-motors"><div class="q4-names"><b>'+t('Motors · N','旋翼 · 牛')+'</b><small>'+t('Request','指令')+'</small><small class="q4-applied">'+t('Mean','均值')+'</small></div>'+
-      [1,2,3,4].map(i=>'<div data-motor="'+i+'"><b>M'+i+'</b><span></span><output></output><i></i></div>').join('')+'</div>'+
+      '<div class="q4-motors"><div class="q4-names"><b>'+t('Motors · N','旋翼 · 牛')+'</b><small class="q4-request"></small><small class="q4-input"></small><small class="q4-applied"></small></div>'+
+      [1,2,3,4].map(i=>'<div data-motor="'+i+'"><button disabled>M'+i+'</button><span></span><span class="q4-control"></span><output></output><i></i></div>').join('')+'</div>'+
       '<div class="q4-lens" hidden><canvas></canvas><div><b></b><span></span><small></small></div><button class="q4-back">'+t('Motors','旋翼')+'</button></div>'+
       '<div class="q4-actions"><button class="q4-min">'+t('G2 · 2.687 s','门 2 · 2.687 秒')+'</button>'+
       '<button class="q4-fit">'+t('Refit','重拟合')+'</button><button class="q4-slow" aria-pressed="true">'+t('Slow at gates','过门慢放')+'</button></div>'+
@@ -49,7 +50,7 @@ export function mount(args){
   const mode=$('.q4-mode'),seed=$('.q4-seed'),camera=$('.q4-cam select'),hull=$('.q4-hull'),home=$('.q4-home');
   const tight=$('.q4-min'),fit=$('.q4-fit'),slow=$('.q4-slow'),report=$('.q4-report'),gateKeys=all('[data-gate]');
   const gap=$('.q4-gap'),lens=$('.q4-lens'),motors=$('.q4-motors');
-  const meters=all('[data-motor]').map(n=>({n,a:n.querySelector('span'),b:n.querySelector('output')}));
+  const paintMotors=motorPanel(motors,t,jumpMotor);
   const more=document.createElement('button');more.textContent='+1 ms';more.className='q4-tick';step.after(more);
   const controls=[play,step,reset,prev,end,more,seek,rate,mode,seed,camera,hull,home,tight,fit,slow,...gateKeys];
   const params=new URLSearchParams(location.search);
@@ -169,7 +170,10 @@ export function mount(args){
     text($('.rv-count'),format(ms/1000,contact||frame.live?5:3)+' / '+shape.duration/1000+' s');
     seek.value=Math.round(ms);
     const hasPair=!!record?.segment;
-    const showLens=hasPair&&((contact&&!manualLens)||useLens&&(manualLens||!!near||!!verdict));
+    const power=motorState(trace,viewIndex);
+    // Return to the force display when a selected write was under the automatic lens.
+    const writing=manual&&(power.rotor>=0||event?.key==='m105')&&!manualLens;
+    const showLens=!writing&&hasPair&&((contact&&!manualLens)||useLens&&(manualLens||!!near||!!verdict));
     const act=shape.acro?exercises.draw(shape,state,ms,contact,verdict,valid,frame,record,showLens,trace.ops[0]?.value?.[0]):null;
     text($('.q4-door'),act?act.door:t('Gate ','门 ')+String(i+1).padStart(2,'0')+' · '+g.tilt+'°');
     text($('.q4-roll'),act?act.angle:format(frame.turns,2)+t(' rolls',' 圈')+' · '+format(Math.hypot(...frame.v))+' m/s');
@@ -197,27 +201,9 @@ export function mount(args){
       if(record!==lensRecord)drawLens($('.q4-lens canvas'),shape,record);
     }
     lensRecord=showLens?record:null;
-    let cmd=trace.tick>1?trace.states[0].request.slice():Array(4).fill(null);
-    let activeMotor=-1;
-    for(let j=0;j<=viewIndex;j++){
-      const {key,value:v}=trace.ops[j];
-      if(key==='c98')cmd[v[0]]=v[v[0]+1];
-      if(key==='a112'||key==='p58')cmd=v.slice();
-    }
-    if(event){
-      const {key,value:v}=event,n=Number(key.slice(1));
-      if(key[0]==='m'&&n>=96&&n<=103)activeMotor=v[1];
-      if(['a104','a105','a106','c95','c96','c97','c98','m91'].includes(key))activeMotor=v[0];
-    }
-    text($('.q4-applied'),frame.live?t('Applied','施力'):state.k||event?t('Mean','均值'):t('Initial','初值'));
-    meters.forEach(({n,a,b},i)=>{
-      text(a,format(cmd[i]));text(b,format(frame.force[i]));
-      n.classList.toggle('q4-selected',i===activeMotor);
-      n.classList.toggle('q4-reverse',frame.force[i]<0);
-      n.style.setProperty('--force',Math.abs(frame.force[i])/6.8*50+'%');
-    });
+    paintMotors(power);
     const path=state.path.filter((_,idx)=>idx!==state.path.length-1||ms+1e-6>=state.k);
-    world.draw({frame,gate:i,passed:valid.length,record:near,collision:contact,path});
+    world.draw({frame,gate:i,passed:valid.length,record:near,collision:contact,path,rotor:power.rotor});
     code.draw(state,viewIndex,manual,shape.plan);
     refresh();
   }
@@ -239,6 +225,16 @@ export function mount(args){
     worker.postMessage({id,...data});refresh();
   }
   function inspect(i){halt();viewIndex=i;draw(true)}
+  function jumpMotor(i){
+    if(!ready||queued||work&&!playing)return;
+    halt();code.live();
+    const tick=state.trace.tick;
+    // Continuous playback may already be computing a later tick.
+    if(work)send({op:'seek',ms:tick},()=>{
+      if(state.trace.tick===tick&&state.trace.ops[i]?.key==='m103')inspect(i);
+    });
+    else inspect(i);
+  }
   worker.onmessage=({data:d})=>{
     if(signal.aborted)return;
     try{

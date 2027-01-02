@@ -26,6 +26,7 @@ const choices=[
   ['?q4Mode=slit&q4At=2193&q4Cam=slot#q4flight','3,392/3,392'],['?q4Mode=slit-tight&q4At=5313&q4Cam=slot#q4flight','2.180'],
   ['#ocr','1,073'],
   ['?grip=fingers-05t&seed=845230#pen','1,370'],['?grip=fingers-05m&seed=845742#pen','584'],
+  ['?grip=fingers-05g&seed=845755#pen','37,632'],['?grip=fingers-05t&seed=845437#pen','1,927'],
   ['?grip=seven&seed=1034312#pen','1034281'],['?grip=seven-hour&seed=1034312#pen','350.775'],
   ['?grip=noesis&seed=10075554#pen','1,056'],['?grip=noesis-wide&seed=1845266#pen','1845536'],
   ['?grip=whole&seed=11937687497#pen','2,048'],['?grip=whole-base&seed=11937687497#pen','2,048'],

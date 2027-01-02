@@ -35,7 +35,7 @@ export function fingerControls(search,t,svg){
   const {pair,mode,seed,split,grip}=cfg;
   if(!document.querySelector('link[data-finger-lengths]')){
     const link=document.createElement('link');
-    link.rel='stylesheet';link.dataset.fingerLengths='';link.href=new URL('./style.css',import.meta.url);
+    link.rel='stylesheet';link.dataset.fingerLengths='';link.href=new URL('./style.css?v=drops2',import.meta.url);
     document.head.append(link);
   }
   const option=(k,title,value)=>'<option value="'+k+'"'+(k===value?' selected':'')+'>'+title+'</option>';
@@ -89,6 +89,17 @@ export function fingerControls(search,t,svg){
     evidence.href='https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/fingers';
     evidence.target='_blank';evidence.rel='noopener noreferrer';
     set(evidence,t('Same releases ↗','同种子对照 ↗'));
+    const box=q('#run-checks');
+    q('.check-toggle').addEventListener('click',async()=>{
+      if(box.hidden||box.querySelector('.pf-records'))return;
+      const {records}=await import('./records.js?v=drops2');
+      if(!box.isConnected||box.querySelector('.pf-records'))return;
+      const stage=q('.stage');
+      records(box,cfg,tag,t,(...args)=>{
+        stage.scrollIntoView({block:'start'});
+        change(...args);
+      });
+    });
     const context=mode==='s'?(pair[1]==='3'?t('Hand 3 has only a 365 B baseline. Pick Hand 5 to try its fitted alternatives.',
        '手型 3 只提供 365 字节基线。切换到手型 5 可试多种适配程序。'):
        t('The same eight poses drive every hand. The + grip adjusts their angles for the thicker pen.',

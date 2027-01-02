@@ -99,10 +99,17 @@ export function vehicle(spec){
     const ins=new T.InstancedMesh(group[0].geometry,group[0].material,group.length);
     group.forEach((m,i)=>{ins.setMatrixAt(i,m.matrix);body.remove(m)});body.add(ins);
   }
-  body.add(cage);
-  return {body,update(f,on){
+  // The amber trace cursor follows a real motor hub in body coordinates.
+  // Its radius stays inside the disc and contributes no collision geometry.
+  const cursor=new T.Mesh(new T.TorusGeometry(radius-.003,.0024,6,48),
+    new T.MeshBasicMaterial({color:0xffc265,transparent:true,depthWrite:false,depthTest:false}));
+  cursor.rotation.x=Math.PI/2;cursor.renderOrder=9;cursor.visible=false;
+  body.add(cage,cursor);
+  return {body,update(f,on,rotor=-1){
     body.position.fromArray(f.p);body.quaternion.fromArray(f.q);
     rotors.forEach((r,i)=>{r.rotation.y=f.phase[i];wheels[i].visible=Math.abs(f.speed[i])>50});
+    cursor.visible=rotor>=0;
+    if(cursor.visible)cursor.position.copy(rotors[rotor].position);
     cage.visible=on;
   }};
 }

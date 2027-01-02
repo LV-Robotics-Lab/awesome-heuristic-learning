@@ -23,13 +23,35 @@ On T, [our native evaluation](practice.csv) matched the author's record on all 2
 
 The pass rule requires a touch, no floor strike for 60 s and at least ten net turns. The evaluator accumulates signed cross products of consecutive horizontal pen-axis projections, takes the absolute value and divides by 2π. A reversal can cancel earlier progress. The program writes targets every 20 ms and MuJoCo advances four times at 5 ms, updating velocity-dependent friction before each step. A floor strike ends the run early.
 
+### Does a more detailed timing table help?
+
+Each cell shows **native passes / Chrome passes**. Both runtimes receive the same releases. The three rows use the same eleven settings.
+
+| Program | T, 1,408 drops | A, 1,408 drops | D + E, 2,816 drops |
+| --- | ---: | ---: | ---: |
+| Tuned | 1,370 / 1,141 | 584 / 573 | 1,139 / 1,131 |
+| No fine corrections, same hold | 756 / 714 | 575 / 562 | 1,134 / 1,130 |
+| Coarse, revised hold on five settings | 695 / 658 | 657 / 635 | 1,287 / 1,276 |
+
+The [paired comparisons](effects.csv) separate two changes. On T the fine corrections changed 664 loops. In native MuJoCo they rescued 617 drops and lost three. On A they changed only 64 loops, rescuing 14 and losing five. The large gain on familiar releases barely carried over.
+
+On D and E, revising the hold with the fine corrections off changed 1,280 loops. That gained 308 passes and lost 155 in native MuJoCo. Chrome gained 307 and lost 161. Some starting phases shift when the hold changes because the policy divides the offset by the new duration.
+
+**Try release 845755 on H5 with the 16 mm pen.** The same eight poses run in the same order. With [120 ms per pose](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=fingers-05a&seed=845755#pen), the first switch comes after 20 ms. The pen makes 12.42 net turns but hits the floor at 24.510 s. With [140 ms](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=fingers-05g&seed=845755#pen), the first switch comes after 40 ms. The hand keeps the pen for 60 s and Chrome counts 26.46 net turns. Open **Verification** to choose another release and run its program.
+
+### Where the simulators disagree
+
+[All 37,632 pairs](trials.csv.gz) matched on the motor sequence, hold and first contact. Both passed 12,445 times. Both failed 23,260 times. Native alone passed 1,157 times and Chrome alone passed 770. Floor times differed in 3,091 pairs, counting a floor strike in only one run as a difference. The [summary](summary.csv) groups outcomes by program and release set. Neither the 49 configurations nor the 768 releases represent a random sample of real hands.
+
+On [release 845437](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=fingers-05t&seed=845437#pen) native MuJoCo counted 30.8331 net turns and Chrome counted 10.6578 before a floor strike at 21.200 s. This is the largest gap in the paired runs.
+
 [Release 845230](example.csv) checks the implementation on one start across all 49 combinations. Every hold, command sequence and first contact matched. Native Python passed 31 cases and Chrome passed 28. On 04t, 04g and 04m, the same commands gave 13.1310 net turns natively while the pen struck the floor in Chrome at 44.960 s with 9.8135 turns. These are three variants of the same hand on the same release. The counts describe that one start only.
 
 In a [separate diagnostic](common.csv), we changed the native friction exponential to the browser implementation. Each runtime used its own velocities. The commands, contact times, floor times, results and net turns rounded to four places matched across all 49 cases. The native columns of that file refer to this diagnostic. The standard CPU results above use NumPy.
 
 ## What runs in the browser
 
-The gallery fetches the selected Python script at the pinned revision and checks its SHA-256 before execution in Pyodide. The [input file](../../../docs/lab/pen/fingers/drops.bin) holds only the 13 doubles per start, with no trajectories or scores. The model digest is checked after patching body offsets. [The monitor](../../../docs/lab/pen/fingers/observe.py.txt) records Python events in `play(e)`. The trace then follows actual control writes, friction updates, physics steps and score checks. The controller does not reread the pen during the loop.
+The gallery fetches the selected Python script at the pinned revision and checks its SHA-256 before execution in Pyodide. The [input file](../../../docs/lab/pen/fingers/drops.bin) holds only the 13 doubles per start, with no trajectories or scores. The model digest is checked after patching body offsets. [The monitor](../../../docs/lab/pen/fingers/observe.py.txt) records Python events in `play(e)`. The trace then follows actual control writes, friction updates, physics steps and score checks. The controller does not reread the pen during the loop. Opening **Verification** loads a separate table of measured outcomes for one hand and pen. The page keeps those records outside the controller and the physics worker.
 
 ## Reproduce
 
@@ -55,4 +77,7 @@ python "$tool/reference.py" /tmp/pen-spin /tmp/fp-cpu
 python "$tool/practice.py" /tmp/pen-spin /tmp/fp-cpu --out /tmp/fp-practice.csv
 node "$tool/browser.mjs" "$site" /tmp/pen-spin /tmp/fp-chrome
 python "$tool/compare.py" /tmp/fp-cpu /tmp/fp-chrome --out /tmp/fp-results
+python "$tool/records.py" /tmp/fp-results/trials.csv.gz --out /tmp/fp-records --effects /tmp/effects.csv
+python "$tool/decay.py" /tmp/pen-spin /tmp/fp-decay-all --full
+python "$tool/compare.py" /tmp/fp-decay-all /tmp/fp-chrome --out /tmp/fp-check-decay-all
 ```

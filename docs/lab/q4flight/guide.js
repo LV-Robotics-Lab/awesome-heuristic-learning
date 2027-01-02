@@ -30,7 +30,7 @@ const statements=[
  ['shaft','m96','Speed at substep start','子步初始转速'],['shaft','m97','Speed after lag','滞后后转速'],
  ['shaft','m98','Midpoint speed','中点转速'],['shaft','m99','Signed thrust at midpoint','中点实际推力'],
  ['shaft','m100','Save shaft state','保存转速'],['shaft','m101','Advance blade phase','更新桨叶相位'],
- ['shaft','m102','Accumulate mean force','累加平均推力'],['shaft','m103','Apply force to MuJoCo','写入物理引擎'],
+ ['shaft','m102','Accumulate mean force','累加平均推力'],['shaft','m103','Queue this motor’s force','写入本桨待施推力'],
  ['physics','m105','Integrate by 0.25 ms','积分 0.25 毫秒'],
  ['gap','m110','Nearest physical gate','空间最近的门'],['gap','m112','Measure this gate?','是否测距'],
  ['gap','m116','Measure the floor?','是否测量离地间距'],['gap','m118','Update collision poses','更新碰撞体位姿'],
@@ -68,10 +68,10 @@ export function guide(t){
       '电机变速和反转都需要时间。根据上一拍的桨速和 13 毫秒时间常数计算限幅指令。下方分别显示指令与实际施力。'),
     init:t('An independent aircraft first settles over two laps in the internal model. Initial perturbations are added before the first MuJoCo step. The controller never resets the pose at a gate.',
       '先用独立飞行器在内置模型中预飞两圈。首次进入 MuJoCo 时叠加初始扰动。过门时保持动力学状态连续。'),
-    shaft:t('Each control interval contains four physical substeps. For every motor the controller updates shaft speed and blade phase. The midpoint speed sets the actual signed force in that substep.',
-      '每个控制周期含四个物理子步。逐台更新电机转速和叶片相位，按中点转速计算本子步的有符号推力。'),
-    physics:t('MuJoCo advances the free body with RK4, gravity and drag. This is the point at which the flight pose changes. Subsequent checks use the new position.',
-      'MuJoCo 以 RK4 推进自由机体，计入重力与阻力。飞行位姿在这一步改变，后续检测读取新位置。'),
+    shaft:t('Motor lag turns the request into a signed thrust at the midpoint of each 0.25 ms substep. Line 103 writes one motor at a time to d.ctrl. A dash in the queue means that motor is still waiting. Select M1 to M4 to inspect its latest write.',
+      '电机有响应滞后，程序用每个 0.25 毫秒子步的中点桨速计算带方向的推力。第 103 行逐桨写入 d.ctrl，待施力栏中的横线表示本子步还没有写到那台电机。点击 M1 至 M4 可回到该桨最近一次写入。'),
+    physics:t('MuJoCo applies the four queued thrusts together and advances the pose by 0.25 ms. The bars update here. After all four substeps, Step 4/4 shows the final thrusts and Mean shows their average over the full millisecond.',
+      'MuJoCo 同时施加四路已写入的推力，位姿推进 0.25 毫秒，推力条随之更新。整拍结束后，“子步 4/4”显示最后一次施力，“均值”显示各桨在这 1 毫秒内的平均推力。'),
     gap:t('Only nearby gate distances need explicit queries. The controller measures the box and four complete rotor discs against the six solids of that gate. Each distance row groups the actual queries in one substep. Contact detection still includes every gate.',
       '只对近门主动测距。机身盒与四个完整桨盘分别对照每门的六个实体。测距行汇总本子步的实际调用。接触检测仍覆盖全部门框。'),
     contact:t('A negative distance bound alone cannot prove contact. The collision branch reads the first MuJoCo contact, records both bodies and stops at the actual substep.',
@@ -100,7 +100,7 @@ export function reading(e,t){
   if(k==='m116')return v[0]?t('yes','测量'):t('skip','跳过');
   if(k==='m85')return t('Started','已启动');
   if(k==='m118'||k==='m84'||k==='m81')return number(v[0]*1000)+' ms';
-  if(k[0]==='m'&&Number(k.slice(1))>=96&&Number(k.slice(1))<=103)return (v[0]+1)+'/4 · M'+(v[1]+1)+' · '+number(v[2],5);
+  if(k[0]==='m'&&Number(k.slice(1))>=96&&Number(k.slice(1))<=103)return (v[0]+1)+'/4 · M'+(v[1]+1)+' · '+number(v[2],5)+(k==='m103'?' N':'');
   if(['c95','c96','c97','a104','a105','a106','m91'].includes(k))return 'M'+(v[0]+1)+' · '+fmt(v.slice(1),5);
   if(k==='c98')return 'M'+(v[0]+1)+' · '+number(v[v[0]+1])+' N';
   if(k==='c83'||k==='c91'||k==='c100'||k==='a112')return fmt(v)+' N';

@@ -9,6 +9,9 @@
 .q4 .rv-main{display:grid;grid-template-rows:minmax(0,1fr) 35px 74px 43px;background:#171f20}
 .q4-sky{position:relative;min-height:0;overflow:hidden;isolation:isolate;background:#2c404a;user-select:none}
 .q4-sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.q4-hub{position:absolute;pointer-events:none;top:0;left:0;color:#191d19;background:#ffca81;border-radius:4px;font:650 11px/17px var(--mono);padding:0 4px;transform:translate(-50%,-36px);box-shadow:0 1px 4px #15191499}
+.q4-hub::after{content:"";position:absolute;background:#ffca81;left:calc(50% - 1px);top:100%;width:2px;height:19px;box-shadow:0 0 1px #332611}
+.q4-hub.q4-below{transform:translate(-50%,19px)}.q4-hub.q4-below::after{top:auto;bottom:100%}
 .q4-sky canvas:active{cursor:grabbing}.q4-sky canvas[data-camera=slot]{cursor:zoom-in}
 .q4-sky::after{position:absolute;content:"";inset:0;pointer-events:none;background:linear-gradient(180deg,#09162094,transparent 26%,transparent 81%,#0e1d2780)}
 .q4 .q4-cam,.q4-bottom,.q4-hud{position:absolute;z-index:1;font:12px/1.4 system-ui,sans-serif;color:#f2fffa}
@@ -29,10 +32,15 @@
 .q4 .q4-gates .q4-next{color:#ffdbb7;border-color:#eea167;background:#654333}
 .q4 .q4-gates .q4-strike{background:#943c25;border-color:#ff8669}
 .q4-motors{display:grid;align-items:center;grid-template-columns:1.24fr repeat(4,1fr);border-top:1px solid #364445;background:#1b2323;gap:6px;padding:2px var(--rv-inset)}
-.q4-motors>div{display:grid;grid-template-rows:repeat(3,17px) 4px;gap:1px;min-width:0;text-align:center;font:12px/1.4 var(--mono);font-variant-numeric:tabular-nums;--bar:var(--q4-tint);border-radius:4px}
-.q4-motors .q4-names{text-align:left;font:12px/1.4 system-ui,sans-serif}
+.q4-motors>div{display:grid;grid-template-rows:17px repeat(3,15px) 4px;min-width:0;text-align:center;font:12px/15px var(--mono);font-variant-numeric:tabular-nums;--bar:var(--q4-tint);border-radius:4px}
+.q4-motors .q4-names{text-align:left;font:12px/15px system-ui,sans-serif;white-space:nowrap}
 .q4-motors b{font-weight:600;color:#fff}.q4-motors small{font-size:12px;color:#b1c3c0}
-.q4-motors .q4-selected{background:#334947}
+.q4 .q4-motors button{border:0;background:transparent;font:600 12px/15px var(--mono);min-height:0;padding:0;border-radius:4px;color:#edf5f2;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.q4 .q4-motors button:disabled{color:#a3b5ad;text-decoration:none;cursor:default}
+.q4-motors .q4-selected{background:#354744}
+.q4 .q4-motors .q4-selected button,.q4-motors .q4-queued .q4-control{color:#ffca83}
+.q4-motors span,.q4-motors output{font-variant-numeric:tabular-nums}
+.q4-motors[data-request=previous] [data-motor]>span:first-of-type,.q4-motors[data-force=prior] output{color:#9dafaa}
 .q4-motors .q4-reverse{--bar:var(--q4-accent)}
 .q4-motors span{color:#c2cfce}.q4-motors output{color:var(--bar);font-weight:500}
 .q4-motors i{position:relative;display:block;background:linear-gradient(to right,#36423f 49%,#9ca8a6 49%,#9ca8a6 51%,#36423f 51%);overflow:hidden}
@@ -104,7 +112,7 @@
  .q4 .tools .speed{margin-left:auto}
  .q4 .stage-head .q4-seed{max-width:70px}
  .q4 .stage-head .pool-scene select{padding-right:18px}
- .q4 .q4-motors>div,.q4-motors small{font-size:10.5px}
+ .q4 .q4-motors>div,.q4-motors small,.q4 .q4-motors button{font-size:10.5px}
  .q4 .q4-cam select{max-width:74px}
  .q4 .q4-hud span{font-size:10px}
  .q4 .q4-motors{grid-template-columns:1.38fr repeat(4,1fr)}
@@ -125,6 +133,7 @@
 .q4 .q4-back{border:1px solid #546861;padding:6px 7px;border-radius:5px;font-size:12px}
 .q4[data-outcome=contact] .q4-lens b{color:#ffb08f}
 .q4 .rv-row .statement output{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.q4 .rv-row.on:is([data-event="m103"],[data-event="m105"]) .statement output{white-space:normal;line-height:1.4;overflow-wrap:normal;text-align:right}
 @media(max-width:525px){
  .q4 .q4-lens{padding-inline:6px;gap:5px;grid-template-columns:minmax(78px,1fr) minmax(115px,1.25fr) auto}
  .q4-lens>div,.q4-lens small,.q4 .q4-back{font-size:10.5px}

@@ -12548,8 +12548,8 @@
       "手指变长或变短后，转笔动作还管用吗？作者模拟五种手型，用程序调整翁家翌八个手势的姿态和节奏。"
     ],
     "detail": [
-      "For 11 hand and pen settings the tuned scripts passed 1,370 of 1,408 practice drops. On 128 new seeds per setting, the total fell to 584 of 1,408. The third hand had no successful drops in any of its three settings and is outside those totals.",
-      "在 11 组手型与用笔配置中，适配脚本在调参用的 1,408 次落笔中通过 1,370 次。每组换用 128 个新种子后，总通过数降至 584 次。第三只手的三种配置均未成功，未计入这 11 组。"
+      "In 11 hand and pen settings, the tuned programs passed 1,370/1,408 practice drops in native MuJoCo and 1,141/1,408 in Chrome. On the next 128 releases per setting the counts fell to 584 and 573. Hand 3 has no tuned script and stays outside these totals.",
+      "在 11 种手型与笔的组合下，适配程序在 1,408 个调优开局中，原生 MuJoCo 通过 1,370 次，Chrome 通过 1,141 次。每组换 128 个新开局后，分别降到 584 次和 573 次。手型 3 没有适配脚本，未计入这两组统计。"
     ],
     "note": [
       "The hand reads the pen once at release. Fine bins of that reading can identify familiar starts. The adapted programs exceed the original 365 bytes. All trials use CPU MuJoCo and change joint spacing while retaining the meshes and masses.",
@@ -12561,7 +12561,8 @@
       "Search loop": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/runtime/meta_loop.py",
       "Trial data": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/data/robustness.json",
       "Timing policy": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/runtime/policies/meta-generalized/365b-hand5.py",
-      "Later tests": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/docs/EXPERIMENTS.md#L524-L575"
+      "Later tests": "https://github.com/penglingwei/pen-spin/blob/719dc26bd6745db11ee4ee2d72cabc9f905c57b9/docs/EXPERIMENTS.md#L524-L575",
+      "Paired runs": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/pen/fingers"
     },
     "scope": {
       "kind": "search",

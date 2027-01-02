@@ -125,6 +125,45 @@ try{
   const finish=await page.evaluate(()=>lastPen.finger.score);
   assert.ok(finish.passed&&finish.steps===12000);
   console.log('T · 05t',finish);
+  async function openRecords(){
+    await click('.check-toggle');
+    await q('.pf-records tbody tr').waitFor({timeout:6000});
+    for(const width of [320,375,430,600,700,1440]){
+      await page.setViewportSize({width,height:930});
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1||
+        [...document.querySelectorAll('.pf-records table,.pf-browse,.pf-records tr')]
+          .some(el=>el.scrollWidth>el.clientWidth+1&&el.clientWidth>0)),false,'paired table '+width);
+      if(process.env.SHOTS&&[320,1440].includes(width))await q('#run-checks').screenshot({path:join(process.env.SHOTS,'pairs-'+width+'.png')});
+    }
+  }
+  await openRecords();
+  assert.equal(await page.locator('.pf-records tbody tr').count(),5);
+  await q('.pf-band').selectOption('1');
+  await q('.pf-seen').selectOption('79');
+  const picked=q('.pf-records tr.picked');
+  assert.match(await picked.innerText(),/30\.83 turns/);
+  assert.match(await picked.innerText(),/Floor 21\.200 s/);
+  await click('.pf-diff');
+  assert.notEqual(await q('.pf-seen').inputValue(),'79');
+  assert.deepEqual(await page.locator('.pf-records tr.picked [data-pass]').evaluateAll(xs=>xs.map(x=>x.dataset.pass).sort()),['0','1']);
+  assert.equal(await q('.pf-seed select').inputValue(),'845230');
+  await q('.pf-band').selectOption('4');
+  await q('.pf-seen').selectOption('13');
+  for(const [mode,steps,held] of [['a',4902,6],['g',12000,7]]){
+    if(mode==='g')await openRecords();
+    await click('.pf-records tr[data-mode='+ mode +'] button');
+    await start('05'+mode,845755);
+    await click('.pool-finish');
+    await page.waitForFunction(()=>lastPen.finger.score);
+    const value=await page.evaluate(()=>lastPen.finger);
+    assert.equal(value.hold,held);
+    assert.equal(value.score.steps,steps);
+    assert.equal(value.score.passed,mode==='g');
+    assert.equal(value.score.turns.toFixed(4),mode==='g'?'26.4591':'12.4189');
+  }
+  await q('.pf-seed select').selectOption('845230');
+  await start('05g',845230);
   await q('.pf-rule select').selectOption('s');
   await start('05s',845230);
   const baseTouch=await touch();

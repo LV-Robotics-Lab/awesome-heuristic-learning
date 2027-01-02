@@ -1,5 +1,5 @@
 import * as T from '../vendor/three.module.min.js';
-import {vehicle} from './vehicle.js';
+import {vehicle} from './vehicle.js?v=motor1';
 import {pitchMode} from './acro-view.js';
 
 const tau=Math.PI*2;
@@ -232,6 +232,20 @@ export function createScene(canvas,shape,signal){
     el.textContent=String(i+1);map.append(el);return el;
   });
   const ghost=vec();
+  const tag=document.createElement('span');
+  tag.className='q4-hub';tag.setAttribute('aria-hidden','true');tag.hidden=true;
+  canvas.after(tag);
+  function labelMotor(camera,w,h,i){
+    const {x,z}=shape.rotors[i];
+    ghost.set(x,shape.disc[2],z).applyMatrix4(model.body.matrixWorld).project(camera);
+    const px=(1+ghost.x)*w/2,py=(1-ghost.y)*h/2;
+    tag.hidden=px<16||px>w-16||py<52||py>h-46||Math.abs(ghost.z)>1;
+    if(tag.hidden)return;
+    tag.textContent='M'+(i+1);
+    tag.style.left=px+'px';
+    tag.style.top=py+'px';
+    tag.classList.toggle('q4-below',py<98);
+  }
   function labelGates(w,h,passed,selected){
     for(const [j,g] of shape.gates.entries()){
       const el=badges[j];
@@ -305,7 +319,7 @@ export function createScene(canvas,shape,signal){
     // A long straight overview can place the camera outside the hangar.
     if(acro)for(const child of stadium.children.slice(-2))child.visible=!wide;
     stadium.visible=!slot;scene.fog=slot||wide?null:mist;
-    model.update(f,show);
+    model.update(f,show,last.rotor);
     shade.visible=acro&&!slot;
     if(shade.visible){
       shade.position.set(pos.x,.008,pos.z);
@@ -326,6 +340,8 @@ export function createScene(canvas,shape,signal){
       point.color.setHex(collision?0xff4d36:0x83fff1);
     }
     ren.render(scene,active);
+    if(!wide&&last.rotor>=0)labelMotor(active,w,h,last.rotor);
+    else tag.hidden=true;
     map.hidden=!wide||acro;
     if(wide&&!acro)labelGates(w,h,passed,i);
   }
