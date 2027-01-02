@@ -50,7 +50,7 @@ export function mount(context){
       if(file&&file.size!==size)throw Error('ZIP size');
       const data=file?await verifiedZip(new Uint8Array(await file.arrayBuffer())):await download(signal,show);
       status.textContent=t('Verified. Preparing the simulation…','核验通过，正在准备仿真…');
-      const [{play},proof]=await Promise.all([import('./play.js'),
+      const [{play},proof]=await Promise.all([import('./play.js?v=line2'),
         fetch(new URL('./pairs.json',import.meta.url),{signal}).then(r=>r.json()).catch(()=>null)]);
       if(signal.aborted)return;
       play(context,style,data,proof);

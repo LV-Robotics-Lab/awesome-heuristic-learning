@@ -1,4 +1,4 @@
-import {view} from '../program-view/view.js?v=anu2';
+import {view} from '../program-view/view.js?v=line2';
 import {notes} from './guide.js';
 import {stage,samples} from './stage.js';
 

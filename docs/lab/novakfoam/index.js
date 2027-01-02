@@ -1,4 +1,4 @@
-import {view,tag} from '../program-view/view.js?v=novak1';
+import {view,tag} from '../program-view/view.js?v=line2';
 import {sources,asset} from './assets.js';
 import {statements,order} from './source-map.js';
 import {guide,describe,f,vec,leg,verdict} from './guide.js';

@@ -7,7 +7,7 @@ const proofs={
   '63-start':['100,987','104,497','115,471'],
   '63-selected':['105,412','83,383','84,416']
 };
-function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task,layout}){
+function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task,layout,race}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
   if(id==='morue')return row('Morue · E0, H1, E2a',
@@ -70,12 +70,33 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('In Chrome, all 560 paired runs matched the published JavaScript over 349,468 physics steps. Both versions passed 558 rounds. In each of the other two rounds the same rocket tipped over at the same tick in both versions.',
       '在 Chrome 中与作者的 JavaScript 逐步对照，560 组共 349,468 个物理步全部相符。两版均通过 558 局，另两局翻倒的火箭编号与时刻也完全一致。'),
     'card-rocket/README.md','card-rocket/verification.json');
-  if(id==='flight-lab'&&(revision==='gust'||revision==null&&new URLSearchParams(location.search).has('airGust')))return row(t('Wind test · 120 starts','侧风实验 · 120 个开局'),
-    t('With +5 m/s for 0.20 s, Compact finished 120/120 with feedback and 0/120 with the recorded commands. Without the pulse both finished 120/120. Feedback first changed a motor command on tick 102.',
-      '额外施加 +5 m/s 的侧风，持续 0.20 秒，Compact 闭环完赛 120/120，固定指令完赛 0/120。不加阵风时两边均完赛 120/120。首次油门修正在第 102 拍。'),
-    t('We repeated the same starts with both pilots at six wind changes. Across 1,440 pairs Chrome and native C++ disagreed on six feedback outcomes. Nine recordings ran out of commands. Those count as incomplete. This is a separate simulation experiment.',
-      '两套飞控在同一批开局上分别试了六种风速变化。1,440 组对照中，Chrome 和原生 C++ 有六组闭环结果不同。九次固定回放用完了指令，均按未完赛计。这是独立的仿真实验。'),
-    'flight-lab/README.md','flight-lab/gust.csv');
+  if(id==='flight-lab'&&race&&race.wind!==''){
+    // Number of finishes on the paired starts in tools/flight-lab/gust.csv.
+    // Each triplet gives Chrome feedback, native feedback and fixed (both).
+    const compact=race.policy==='compact',pilot=compact?'Compact':'Perf';
+    const speed=Number(race.wind);
+    const [web,native,fixed]=({
+      '0': [[118,118,118],[120,120,120]],
+      '2': [[119,119,2],[120,120,4]],
+      '-2':[[119,119,1],[120,119,7]],
+      '5': [[117,115,0],[120,120,0]],
+      '-5':[[111,112,0],[119,119,0]],
+      '10':[[100,100,0],[119,119,0]],
+      '-10':[[96,96,0],[120,120,0]]
+    })[speed][Number(compact)];
+    const wind=(speed>0?'+':'')+speed+' m/s';
+    const title=pilot+' · '+wind+t(' added wind',' 额外侧风');
+    const timing=speed?t('The 0.20 s gust started at 1 s. The first command changed at 1.02 s.',
+      '阵风从 1 秒开始，持续 0.20 秒。闭环在 1.02 秒首次修正油门。'):
+      t('No added gust. Each recording reproduced every state of its own baseline.',
+        '保留原赛道风，不加阵风。两端各自用原指令逐步还原了各自的基准飞行。');
+    return row(title,t(
+      'Across 120 reference starts, feedback finished '+web+'/120 in Chrome and '+native+'/120 in native C++. Repeating the original commands finished '+fixed+'/120 in each. ',
+      '在固定的 120 个开局中，闭环在 Chrome 完赛 '+web+'/120，在原生 C++ 完赛 '+native+'/120。照放原指令两端各完赛 '+fixed+'/120。')+timing,
+      t('Both controllers flew six nonzero wind changes on the same starts. Chrome and native C++ disagreed on six feedback outcomes in 1,440 pairs. Nine recordings ran out of commands and count as incomplete. Custom starts are outside this comparison.',
+        '两套飞控各试了六种非零风速变化。1,440 组对照中，Chrome 和原生 C++ 有六组闭环结果不同。九次固定回放用完指令，均按未完赛计。自定义开局不计入这组统计。'),
+      'flight-lab/README.md','flight-lab/gust.csv');
+  }
   if(id==='flight-lab')return row('QuadRace · Xijie Huang · C++ · 100 Hz',
     t('Across 120 paired simulations Compact finished 120/120 in both Chrome and native C++. Perf finished 118/120 on both platforms. Two outcomes changed. On dev seed 620005 only Chrome finished. On the generated slalom with seed 910008 only native C++ finished.',
       '同一批 120 个开局，Compact 在 Chrome 和原生 C++ 中均完赛 120/120。Perf 两端都是 118/120，但有两局结局相反。开发集 620005 只有 Chrome 完赛，生成的蛇形赛道 910008 只有原生版完赛。'),
@@ -1327,10 +1348,15 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
 
 export function attachChecks(panel,options){
   const {t}=options;
-  const {name,match,limit,method,data,label}=evidence(options);
+  const wind=options.id==='flight-lab'&&panel.querySelector('.ar-wind');
+  const race=wind?{wind:wind.value,policy:panel.querySelector('.ar-pilot').value}:null;
+  const {name,match,limit,method,data,label}=evidence({...options,race});
   const toggle=panel.querySelector('.check-toggle');
   const prior=panel.querySelector('#run-checks');
-  if(prior?.dataset.method===method&&prior.dataset.result===data)return;
+  if(prior?.dataset.method===method&&prior.dataset.result===data){
+    if(!race||prior.querySelector('#check-title').textContent===name)return;
+  }
+  const keepOpen=race&&prior&&!prior.hidden;
   prior?.remove();
   const box=document.createElement('section');
   box.dataset.method=method;box.dataset.result=data;
@@ -1349,6 +1375,7 @@ export function attachChecks(panel,options){
     box.hidden=!value;
     if(value)box.scrollIntoView({block:'nearest'});
   };
+  if(keepOpen){box.hidden=false;toggle.setAttribute('aria-expanded','true')}
   toggle.onclick=()=>open(box.hidden);
   const escape=e=>{if(e.key==='Escape'&&!box.hidden){open(false);toggle.focus({preventScroll:true})}};
   box.onkeydown=toggle.onkeydown=escape;

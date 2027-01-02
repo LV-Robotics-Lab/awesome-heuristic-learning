@@ -1,6 +1,6 @@
 import {mountFrame,tag} from '../program-view/view.js?v=survey4';
 import {sha,families,load} from './core.mjs?v=wind1';
-import {layout,options} from './layout.js?v=wind1';
+import {layout,options} from './layout.js?v=wind2';
 import {Flight} from './tape.js?v=wind1';
 import {failure,status} from './events.js?v=wind1';
 import {editor} from './editor.js?v=wind1';
@@ -41,6 +41,10 @@ export function mount(args){
   let copying=gust.value!==''&&param.get('airSide')==='tape';
   const controls=[gust,twin.tape,twin.pilot,policy,course,custom,seed,drift,run,step,tick,prev,restart,finish,seek,jump,plan,camera,
     home,compare,sense,rate];
+  tag(info,'p','ar-frame-note',t(
+    'Target gate frame · +x forward, +z down. Position is aircraft minus target. Next gate is the following centre minus target. Yaw change compares the two gates.',
+    '以当前目标门为原点，+x 朝前，+z 朝下。位置是机体相对门心的偏移。后一道门是两门中心之差，偏航差也是两门之间的角度。'));
+  info.prepend(info.lastChild);
   const infoRows=[
     [0,3,t('Position','位置'),'m'],[3,3,t('Velocity','速度'),'m/s'],
     [6,3,t('Attitude','姿态'),'rad'],[9,3,t('Body rates','角速度'),'rad/s'],

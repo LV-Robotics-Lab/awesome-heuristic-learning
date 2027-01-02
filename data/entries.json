@@ -8741,7 +8741,11 @@
         "The article describes how feedback during development changed the deployed code and distinguishes public from sealed tests.",
         "原文说明程序如何因试飞反馈而改动，并区分开发测试和封存评测。"
       ]
-    }
+    },
+    "note": [
+      "In Huang’s 48-race test, hovering finished none. After 480 trial episodes a conservative version finished all 48, averaging 70.4 seconds for three laps. At episode 3,216 the faster version finished 44 of 48. Only those finishes enter the 25.08 s average. The 120 gallery starts are a separate test.",
+      "Xijie Huang报告的 48 场随机赛中，悬停初版一场也没飞完。经 480 轮试飞，保守版全部完赛，三圈平均 70.4 秒。第 3,216 轮的提速版完赛 44 场，25.08 秒的均时只计这 44 场。本站另测 120 个开局。"
+    ]
   },
   {
     "id": "frontier-program",
@@ -10840,8 +10844,8 @@
       "四旋翼仿真中每圈 24 秒，连续横滚 101 周，穿过 16 道倾斜窄门。MuJoCo 连续飞行 100 圈，1,600 次穿门均无接触。这段长测报告的最小净空为 2.929 毫米。"
     ],
     "detail": [
-      "Use the same controller to fly a 92 mm body through a straight horizontal slit. At 94 mm the nominal run clears by 0.401 mm. At 93 mm it touches the lower edge at 2.180 s. The eight standalone flights passed all 3,392 perturbed starts in both native MuJoCo and Chrome. The circuit uses a different trajectory and touches at 94 mm. These simulations assume full state feedback, reversible thrust and no wind.",
-      "直线穿横缝时，92 毫米高的机身在 94 毫米开口的标称飞行中只剩 0.401 毫米净空。飞控不变，开口降到 93 毫米，在 2.180 秒触碰下沿。八项独立动作共 3,392 次扰动开局，原生 MuJoCo 与 Chrome 均全部通过。环线用的是另一条轨迹，开口为 94 毫米时会撞框。仿真假设状态完全可见、推力可反向且无风。"
+      "A separate controller flies a 92 mm body straight through a horizontal slit. Only the opening changes between these two runs. At 94 mm the nominal run clears by 0.401 mm. At 93 mm it touches the lower edge at 2.180 s. The eight standalone flights passed all 3,392 perturbed starts in both native MuJoCo and Chrome. The circuit uses a different controller and trajectory and touches at 94 mm. These simulations assume full state feedback, reversible thrust and no wind.",
+      "独立的直线飞控穿横缝时，92 毫米高的机身在 94 毫米开口的标称飞行中只剩 0.401 毫米净空。飞控不变，开口降到 93 毫米，在 2.180 秒触碰下沿。八项独立动作共 3,392 次扰动开局，原生 MuJoCo 与 Chrome 均全部通过。环线用的是另一套飞控和轨迹，开口为 94 毫米时会撞框。仿真假设状态完全可见、推力可反向且无风。"
     ],
     "links": {
       "Project": "https://github.com/ZHT1235456/heuristic-quadcopter/tree/78d38702f68c53f734c1dc8f324e39b186f12b88",

@@ -1,4 +1,4 @@
-import {view,tag} from '../program-view/view.js?v=novak1';
+import {view,tag} from '../program-view/view.js?v=line2';
 import {viewer} from './scene.js';
 import {writing} from './paper.js';
 import {home} from './archive.js';

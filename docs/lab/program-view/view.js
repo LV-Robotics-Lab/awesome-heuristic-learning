@@ -194,7 +194,9 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     for(let j=first;j<=cursor;j++){
       const a=events[j],line=a.pos-1;
       values[line]=a.value;visited[line]=seq;
-      ops.push({line,value:a.value,calls:a.calls,owner:a.owner});
+      // pos indexes the compact viewer. The source can be sparse or span files.
+      const sourceLine=rows[line].dataset.number;
+      ops.push({line,sourceLine,value:a.value,calls:a.calls,owner:a.owner});
     }
     const mark=marks.find(a=>a.i===i);
     for(const {i:k,row,readout} of marks){

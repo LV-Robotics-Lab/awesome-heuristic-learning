@@ -1,4 +1,4 @@
-import {mountFrame,view} from '../program-view/view.js?v=notes1';
+import {mountFrame,view} from '../program-view/view.js?v=line2';
 import {programs,github,receive} from './assets.js';
 import {askMissing} from './request.js';
 import {layout,top} from './layout.js';

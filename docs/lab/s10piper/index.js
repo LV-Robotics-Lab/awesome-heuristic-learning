@@ -1,4 +1,4 @@
-import {view} from '../program-view/view.js?v=s10p1';
+import {view} from '../program-view/view.js?v=line2';
 import {stage} from './stage.js';
 import {listing,deg,fmt,value} from './program.js';
 

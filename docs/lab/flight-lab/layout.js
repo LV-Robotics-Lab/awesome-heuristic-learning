@@ -19,7 +19,7 @@ export function layout(t,pool,svg,sha){
   ]);
   const lead=t('Quadrotor racing in a hangar. Drag to turn the view.','四旋翼在机库中竞速，拖动旋转视角。');
   return {
-    id:'air-race',style:new URL('./style.css?v=wind1',import.meta.url),link:'https://github.com/xinjiu612/hl-flying-robotics/tree/'+sha,
+    id:'air-race',style:new URL('./style.css?v=wind2',import.meta.url),link:'https://github.com/xinjiu612/hl-flying-robotics/tree/'+sha,
     top:pool.selector+policy+course+seed+'<input type="number" min="0" max="999999" inputmode="numeric" class="ar-custom" hidden aria-label="'+
       t('Generated course seed','生成赛道种子')+'">',
     html:`<div class="ar-room">

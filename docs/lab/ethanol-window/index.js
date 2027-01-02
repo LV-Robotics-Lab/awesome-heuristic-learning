@@ -1,4 +1,4 @@
-import {view} from '../program-view/view.js?v=survey4';
+import {view} from '../program-view/view.js?v=line2';
 import {bottle,render} from './scan.js';
 import {levels} from './fit.js';
 

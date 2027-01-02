@@ -1,6 +1,7 @@
 // HP_BROWSER=chrome node tools/flight-lab/gust-ui.mjs http://127.0.0.1:4198/
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({channel:process.env.HP_BROWSER||'chrome',args:['--enable-unsafe-swiftshader','--num-raster-threads=1','--renderer-process-limit=2']});
 try{
@@ -81,6 +82,35 @@ try{
     await click('.ar-plan');await expect({op:1037,tick:102});
     await click('[data-side=tape]');await click('.rv-end');await expect({error:1,status:2});
   }
+  // Keep the evidence panel open while switching pilots and perturbations.
+  // Use the independent per-flight CSV to check every displayed fraction.
+  const [columns,...flights]=readFileSync(new URL('./gust.csv',import.meta.url),'utf8')
+    .trim().split(/\r?\n/).map(line=>line.split(','));
+  const col=name=>columns.indexOf(name);
+  await open(pair);
+  await click('.check-toggle');
+  for(const pilot of ['perf','compact']){
+    await q('.ar-pilot').selectOption(pilot);
+    for(const wind of ['5','-2','0','10','-10','2','-5']){
+      await q('.ar-wind').selectOption(wind);
+      const starts=flights.filter(f=>f[col('policy')]===pilot&&f[col('extra_mps')]===wind);
+      assert.equal(starts.length,120);
+      const total=key=>starts.filter(f=>+f[col(key)]===1).length;
+      assert.equal(total('replay'),total('native_replay'));
+      const evidence=q('#run-checks');
+      assert(await evidence.isVisible());
+      const title=await evidence.locator('#check-title').innerText();
+      assert(title.toLowerCase().startsWith(pilot)&&title.includes(wind+' m/s'),title);
+      const text=await evidence.locator('p').first().textContent();
+      assert.deepEqual(text.match(/\d+\/120/g),['live','native_live','replay'].map(k=>total(k)+'/120'),text);
+    }
+  }
+  await q('.ar-wind').selectOption('');
+  assert.match(await q('#check-title').textContent(),/QuadRace/);
+  await click('.ar-observe');
+  assert.equal(await q('.ar-data code').count(),7);
+  assert.match(await q('.ar-frame-note').textContent(),/aircraft minus target/);
+  console.log('Matched both pilots and all seven wind settings to the 1,680 paired starts.');
   assert.deepEqual(errors,[]);
   console.log('Wind, time, command rows, replay code, reload, outcomes, tape exhaustion and 32 layout cases passed.');
 }finally{await browser.close()}
