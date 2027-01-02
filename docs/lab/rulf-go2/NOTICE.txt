@@ -1,0 +1,7 @@
+Rulf Go2 Lab
+
+Original Rulf Go2 Lab material is distributed under the Apache License, Version 2.0.
+The Unitree Go2 XML model and meshes are distributed under the BSD 3-Clause License.
+Copyright (c) 2016-2024 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")
+All rights reserved.
+See vendor/LICENSE-Unitree.txt for the full conditions and disclaimer.

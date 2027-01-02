@@ -1030,6 +1030,89 @@
     }
   },
   {
+    "id": "go2-lidar",
+    "category": "control",
+    "name": [
+      "Go2 · LiDAR obstacle avoidance",
+      "Go2 · 激光雷达避障"
+    ],
+    "author": "yyyy (@yyyyyy279103)",
+    "year": 2026,
+    "summary": [
+      "A Unitree Go2 scores up to 35 directions from LiDAR returns. After two revisions to the planner, the robot passed two obstacles and stopped at the third in its final recorded trial.",
+      "宇树 Go2 根据激光雷达回波给最多 35 个方向打分。规划器经两轮修改后，真机在最后一次记录中绕过两个障碍，在第三个前停下。"
+    ],
+    "detail": [
+      "The planner steers a diagonal trot. An early stop prompted the team to start turning sooner. After a suspected reflection from a leg, they widened the leg filter and required two consecutive close scans to trigger a stop. The published MuJoCo results show 211 passes in 220 tests, including 12 of 20 five-box slaloms.",
+      "规划器控制对角小跑的方向。第一次提前停车后，团队让机器人更早转向。第二次疑似扫到前腿，于是扩大腿部回波过滤范围，并要求连续两帧测到近障才触发停车。作者公布的 MuJoCo 测试通过 211/220 次，其中五箱绕行通过 12/20 次。"
+    ],
+    "note": [
+      "The flat gait kept its simulation parameters. The avoidance planner changed after hardware trials. The log shows a forward range of 0.424 m when braking began. Final clearance was unmeasured.",
+      "平地步态沿用了仿真参数，避障规划器则根据真机试验做了修改。日志中的 0.424 米是触发停车时机身坐标系下的前向距离，停稳后的实际间距未测量。"
+    ],
+    "links": {
+      "Code": "https://github.com/sunyuan1111/go2-hl/tree/c900d51a3d4314f53b402c1e0dc22e63c82f83ac",
+      "Planner": "https://github.com/sunyuan1111/go2-hl/blob/c900d51a3d4314f53b402c1e0dc22e63c82f83ac/real/avoid_long.hpp",
+      "Gait": "https://github.com/sunyuan1111/go2-hl/blob/c900d51a3d4314f53b402c1e0dc22e63c82f83ac/policy.hpp",
+      "Method": "https://github.com/sunyuan1111/go2-hl/blob/c900d51a3d4314f53b402c1e0dc22e63c82f83ac/docs/ITERATIONS.md",
+      "Hardware": "https://github.com/sunyuan1111/go2-hl/blob/c900d51a3d4314f53b402c1e0dc22e63c82f83ac/docs/TRANSFER.md",
+      "Video": "https://github.com/sunyuan1111/go2-hl/blob/c900d51a3d4314f53b402c1e0dc22e63c82f83ac/media/real_lidar_avoidance.mp4",
+      "Log": "https://github.com/sunyuan1111/go2-hl/blob/c900d51a3d4314f53b402c1e0dc22e63c82f83ac/records/real/real_avoid_live_20261231_182509.jsonl",
+      "Scoring": "https://github.com/sunyuan1111/go2-hl/blob/c900d51a3d4314f53b402c1e0dc22e63c82f83ac/long_eval.py",
+      "Results": "https://github.com/sunyuan1111/go2-hl/blob/c900d51a3d4314f53b402c1e0dc22e63c82f83ac/records/long.json",
+      "X": "https://x.com/yyyyyy279103/status/2138636473536799052"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/sunyuan1111/go2-hl/blob/c900d51a3d4314f53b402c1e0dc22e63c82f83ac/docs/ITERATIONS.md",
+      "why": [
+        "The team documents how Codex revised the simulated scanner and steering rules after missed obstacles and false stops, then tested the changes. The team separately describes two hardware revisions without identifying the model used for them.",
+        "团队记录了 Codex 如何根据漏检和误停修改仿真扫描与转向规则，并重新测试。另有两轮真机修改记录，所用模型未注明。"
+      ]
+    }
+  },
+  {
+    "id": "g1-wbc",
+    "category": "control",
+    "name": [
+      "Code as WBC · G1 walking",
+      "Code as WBC · G1 行走"
+    ],
+    "author": "Mornight Lab",
+    "year": 2026,
+    "summary": [
+      "A Unitree G1 uses joint and IMU readings to update leg and waist targets 50 times a second. In the tethered hardware recording, two of nine forward commands ended with a net backward displacement.",
+      "宇树 G1 每秒根据关节和惯性传感器读数更新 50 次双腿与腰部目标角。在有保护绳的真机记录中，9 段前进指令有 2 段的净位移向后。"
+    ],
+    "detail": [
+      "The controller estimates foot placement with an inverted pendulum model and computes targets for 15 joints. The caller supplies the arm motion. In MuJoCo the team reports 45 strict passes in 48 walking and turning trials. In a separate set of 48 pushes the robot recovered stably 36 times and fell three times.",
+      "控制器用倒立摆模型估算落脚点，计算 15 个关节的目标角。双臂动作由外部给定。团队报告，在 MuJoCo 的 48 次行走与转向试验中，45 次达到严格标准。另 48 次推扰中，36 次稳定恢复，3 次跌倒。"
+    ],
+    "note": [
+      "The tether caught the G1 during the second disturbance. The team reproduced all 22,217 sets of targets from the 444.32-second log. That replay checks numerical agreement. It cannot establish unaided recovery.",
+      "第二次受扰时，保护绳兜住了 G1。团队用 444.32 秒的日志重算了全部 22,217 组目标角，结果一致。这项核验无法证明真机能在无保护时自行恢复。"
+    ],
+    "links": {
+      "Code": "https://github.com/mornight-lab/code-as-wbc/tree/42b3141eac8be0b60760e02482e30dc8bb58161f",
+      "Controller": "https://github.com/mornight-lab/code-as-wbc/blob/42b3141eac8be0b60760e02482e30dc8bb58161f/native/src/balance.cpp#L4143-L4157",
+      "Method": "https://github.com/mornight-lab/code-as-wbc/blob/42b3141eac8be0b60760e02482e30dc8bb58161f/docs/policy.md",
+      "Hardware": "https://github.com/mornight-lab/code-as-wbc/blob/42b3141eac8be0b60760e02482e30dc8bb58161f/reports/hardware.md",
+      "Data": "https://github.com/mornight-lab/code-as-wbc/blob/42b3141eac8be0b60760e02482e30dc8bb58161f/data/README.md",
+      "Replay": "https://github.com/mornight-lab/code-as-wbc/blob/42b3141eac8be0b60760e02482e30dc8bb58161f/src/code_as_wbc/hardware.py",
+      "Results": "https://github.com/mornight-lab/code-as-wbc/blob/42b3141eac8be0b60760e02482e30dc8bb58161f/reports/evaluation.md",
+      "Simulation video": "https://github.com/mornight-lab/code-as-wbc/blob/42b3141eac8be0b60760e02482e30dc8bb58161f/docs/six-directions.mp4",
+      "X": "https://x.com/Alan61485029/status/2138803604438077873"
+    },
+    "scope": {
+      "kind": "unknown",
+      "source": "https://github.com/mornight-lab/code-as-wbc/tree/42b3141eac8be0b60760e02482e30dc8bb58161f",
+      "why": [
+        "The release documents a feedback controller and its evaluations. It leaves open which changes a coding agent made in response to earlier trials and how those changes were retested.",
+        "项目公开了反馈控制器与评测记录，尚未说明编程智能体根据哪些试验结果做了哪些修改，以及如何复测这些改动。"
+      ]
+    }
+  },
+  {
     "id": "zou4",
     "category": "control",
     "name": [

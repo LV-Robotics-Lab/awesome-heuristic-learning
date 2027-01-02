@@ -1,0 +1,890 @@
+{
+  "versions": {
+    "native": {
+      "commit": "f7e7e3c6615a291b92405c715288e6b2d71164eb",
+      "full": true,
+      "mujoco": "3.15.0",
+      "numpy": "2.2.6",
+      "platform": "arm64",
+      "python": "3.12.15"
+    },
+    "browser": {
+      "commit": "f7e7e3c6615a291b92405c715288e6b2d71164eb",
+      "fused": true,
+      "files": {
+        "step-0.bin": "10aa5d15d026782e4ac191810a4db4921ffeb9eb32c8e0a3c70ef14ac83277f3",
+        "step-15.bin": "33d56587a90b742ab2a5b6e4ddc816b69316d08162c25315e095c10208b5b2aa",
+        "step-30.bin": "23f52120fe89c7454e8c219176dc57793eb7ec310cd62eb167c15b4d374258ec",
+        "step-45.bin": "92d52f4b8ee7f821ee19764e31baa4387fe7be1d46f02cb9fb7e6b36180119c0",
+        "program.bin": "abd8b589f60683af2ddf4cf0eab6841c51736f5a5893cc7d4e2d61659b0d2d0e",
+        "starts.bin": "21823eb136c31f342f7993ed46b84707c82578b51cc0b9d54ed0d78bf9331f74",
+        "references.bin": "93c55adff5d6f7ff7ac969dafd12340bbf7a74b1f24a9df27bf380805b0030d5",
+        "bridge.py": "6e8f9c4ed609d3d8c0de22c452bfde7a1c2b5b9299716c0155dcdda29cb6eaed",
+        "observe.py": "a3ff50cc692e572e4207a7105476ca242f9e2b0e6672225a2b8055a02b8e98a2"
+      },
+      "trace": false,
+      "all": true,
+      "scalar": false,
+      "version": "159.0.8154.113"
+    },
+    "trace": {
+      "commit": "f7e7e3c6615a291b92405c715288e6b2d71164eb",
+      "fused": true,
+      "files": {
+        "step-0.bin": "10aa5d15d026782e4ac191810a4db4921ffeb9eb32c8e0a3c70ef14ac83277f3",
+        "step-15.bin": "33d56587a90b742ab2a5b6e4ddc816b69316d08162c25315e095c10208b5b2aa",
+        "step-30.bin": "23f52120fe89c7454e8c219176dc57793eb7ec310cd62eb167c15b4d374258ec",
+        "step-45.bin": "92d52f4b8ee7f821ee19764e31baa4387fe7be1d46f02cb9fb7e6b36180119c0",
+        "program.bin": "abd8b589f60683af2ddf4cf0eab6841c51736f5a5893cc7d4e2d61659b0d2d0e",
+        "starts.bin": "21823eb136c31f342f7993ed46b84707c82578b51cc0b9d54ed0d78bf9331f74",
+        "references.bin": "93c55adff5d6f7ff7ac969dafd12340bbf7a74b1f24a9df27bf380805b0030d5",
+        "bridge.py": "6e8f9c4ed609d3d8c0de22c452bfde7a1c2b5b9299716c0155dcdda29cb6eaed",
+        "observe.py": "a3ff50cc692e572e4207a7105476ca242f9e2b0e6672225a2b8055a02b8e98a2"
+      },
+      "trace": true,
+      "all": false,
+      "scalar": false,
+      "version": "159.0.8154.113"
+    }
+  },
+  "direct_coverage": {
+    "checked": 7701,
+    "total": 7701,
+    "complete": true,
+    "last_job": {
+      "mode": "raw",
+      "row": 2559,
+      "scene": "pair"
+    }
+  },
+  "traced_sample_vs_native": {
+    "runs": 39,
+    "output_changes_excluding_hash": [],
+    "history_sha256_matches": 0
+  },
+  "jobs": {
+    "abc": 21,
+    "round37": 7680
+  },
+  "native_vs_published": {
+    "same": 7700,
+    "different": 0,
+    "no_frozen_reference": 1
+  },
+  "native": {
+    "walks": 7701,
+    "passes": 7047,
+    "steps": 25028250,
+    "targeted_30": {
+      "pairs": 1024,
+      "V20": {
+        "unforced": 1024,
+        "two_pushes": 822,
+        "both": 822
+      },
+      "V29": {
+        "unforced": 1024,
+        "two_pushes": 839,
+        "both": 839
+      },
+      "raw": {
+        "unforced": 1024,
+        "two_pushes": 839,
+        "both": 839
+      }
+    },
+    "balanced": {
+      "pairs": 256,
+      "V20": {
+        "unforced": 255,
+        "two_pushes": 234,
+        "both": 233
+      },
+      "V29": {
+        "unforced": 255,
+        "two_pushes": 234,
+        "both": 233
+      },
+      "raw": {
+        "unforced": 255,
+        "two_pushes": 234,
+        "both": 233
+      }
+    },
+    "balanced_0": {
+      "pairs": 64,
+      "V20": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      },
+      "V29": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      },
+      "raw": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      }
+    },
+    "balanced_15": {
+      "pairs": 64,
+      "V20": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      },
+      "V29": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      },
+      "raw": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      }
+    },
+    "balanced_30": {
+      "pairs": 64,
+      "V20": {
+        "unforced": 64,
+        "two_pushes": 59,
+        "both": 59
+      },
+      "V29": {
+        "unforced": 64,
+        "two_pushes": 59,
+        "both": 59
+      },
+      "raw": {
+        "unforced": 64,
+        "two_pushes": 59,
+        "both": 59
+      }
+    },
+    "balanced_45": {
+      "pairs": 64,
+      "V20": {
+        "unforced": 63,
+        "two_pushes": 47,
+        "both": 46
+      },
+      "V29": {
+        "unforced": 63,
+        "two_pushes": 47,
+        "both": 46
+      },
+      "raw": {
+        "unforced": 63,
+        "two_pushes": 47,
+        "both": 46
+      }
+    }
+  },
+  "browser": {
+    "walks": 7701,
+    "passes": 7047,
+    "steps": 25028250,
+    "targeted_30": {
+      "pairs": 1024,
+      "V20": {
+        "unforced": 1024,
+        "two_pushes": 822,
+        "both": 822
+      },
+      "V29": {
+        "unforced": 1024,
+        "two_pushes": 839,
+        "both": 839
+      },
+      "raw": {
+        "unforced": 1024,
+        "two_pushes": 839,
+        "both": 839
+      }
+    },
+    "balanced": {
+      "pairs": 256,
+      "V20": {
+        "unforced": 255,
+        "two_pushes": 234,
+        "both": 233
+      },
+      "V29": {
+        "unforced": 255,
+        "two_pushes": 234,
+        "both": 233
+      },
+      "raw": {
+        "unforced": 255,
+        "two_pushes": 234,
+        "both": 233
+      }
+    },
+    "balanced_0": {
+      "pairs": 64,
+      "V20": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      },
+      "V29": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      },
+      "raw": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      }
+    },
+    "balanced_15": {
+      "pairs": 64,
+      "V20": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      },
+      "V29": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      },
+      "raw": {
+        "unforced": 64,
+        "two_pushes": 64,
+        "both": 64
+      }
+    },
+    "balanced_30": {
+      "pairs": 64,
+      "V20": {
+        "unforced": 64,
+        "two_pushes": 59,
+        "both": 59
+      },
+      "V29": {
+        "unforced": 64,
+        "two_pushes": 59,
+        "both": 59
+      },
+      "raw": {
+        "unforced": 64,
+        "two_pushes": 59,
+        "both": 59
+      }
+    },
+    "balanced_45": {
+      "pairs": 64,
+      "V20": {
+        "unforced": 63,
+        "two_pushes": 47,
+        "both": 46
+      },
+      "V29": {
+        "unforced": 63,
+        "two_pushes": 47,
+        "both": 46
+      },
+      "raw": {
+        "unforced": 63,
+        "two_pushes": 47,
+        "both": 46
+      }
+    }
+  },
+  "history_sha256_matches": {
+    "abc": 0,
+    "round37": 0
+  },
+  "verdict_changes": 0,
+  "output_changes_excluding_hash": [
+    {
+      "job": {
+        "mode": "V20",
+        "row": 890,
+        "scene": "pair"
+      },
+      "native_browser": {
+        "stop_mm_s": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "job": {
+        "mode": "V29",
+        "row": 890,
+        "scene": "pair"
+      },
+      "native_browser": {
+        "stop_mm_s": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "job": {
+        "mode": "raw",
+        "row": 890,
+        "scene": "pair"
+      },
+      "native_browser": {
+        "stop_mm_s": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "job": {
+        "mode": "V20",
+        "row": 2493,
+        "scene": "pair"
+      },
+      "native_browser": {
+        "forward_mm": [
+          875,
+          876
+        ]
+      }
+    },
+    {
+      "job": {
+        "mode": "V29",
+        "row": 2493,
+        "scene": "pair"
+      },
+      "native_browser": {
+        "forward_mm": [
+          875,
+          876
+        ]
+      }
+    },
+    {
+      "job": {
+        "mode": "raw",
+        "row": 2493,
+        "scene": "pair"
+      },
+      "native_browser": {
+        "forward_mm": [
+          875,
+          876
+        ]
+      }
+    }
+  ],
+  "traced_vs_direct": {
+    "runs": 39,
+    "identical_hashes": 39,
+    "events": 1016817,
+    "steps": 126750,
+    "legs": 253500,
+    "cycles": 63375,
+    "sample_rows": [
+      396,
+      397,
+      2176,
+      2177,
+      2280,
+      2281
+    ],
+    "focused_modes": [
+      "3",
+      "4",
+      "R35",
+      "early",
+      "keep",
+      "later",
+      "wait"
+    ]
+  },
+  "abc": [
+    {
+      "job": {
+        "mode": "keep",
+        "scene": "A"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 521,
+        "cross_mm": 73,
+        "tilt_mrad": 286,
+        "yaw_mrad": 382,
+        "recover_mrad": 264,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          0
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "3",
+        "scene": "A"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 512,
+        "cross_mm": 99,
+        "tilt_mrad": 292,
+        "yaw_mrad": 362,
+        "recover_mrad": 292,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          3
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "4",
+        "scene": "A"
+      },
+      "passed": 1,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 795,
+        "cross_mm": 72,
+        "tilt_mrad": 294,
+        "yaw_mrad": 178,
+        "recover_mrad": 167,
+        "stop_mm_s": 1
+      },
+      "decisions": [
+        [
+          3132,
+          4
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "wait",
+        "scene": "A"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 521,
+        "cross_mm": 73,
+        "tilt_mrad": 286,
+        "yaw_mrad": 382,
+        "recover_mrad": 264,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          5
+        ],
+        [
+          3136,
+          0
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "early",
+        "scene": "A"
+      },
+      "passed": 1,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 795,
+        "cross_mm": 72,
+        "tilt_mrad": 294,
+        "yaw_mrad": 178,
+        "recover_mrad": 167,
+        "stop_mm_s": 1
+      },
+      "decisions": [
+        [
+          3132,
+          4
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "R35",
+        "scene": "A"
+      },
+      "passed": 1,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 795,
+        "cross_mm": 72,
+        "tilt_mrad": 294,
+        "yaw_mrad": 178,
+        "recover_mrad": 167,
+        "stop_mm_s": 1
+      },
+      "decisions": [
+        [
+          3132,
+          4
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "later",
+        "scene": "A"
+      },
+      "passed": 1,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 795,
+        "cross_mm": 72,
+        "tilt_mrad": 294,
+        "yaw_mrad": 178,
+        "recover_mrad": 167,
+        "stop_mm_s": 1
+      },
+      "decisions": [
+        [
+          3132,
+          4
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "keep",
+        "scene": "B"
+      },
+      "passed": 1,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 760,
+        "cross_mm": 82,
+        "tilt_mrad": 293,
+        "yaw_mrad": 184,
+        "recover_mrad": 200,
+        "stop_mm_s": 1
+      },
+      "decisions": [
+        [
+          3132,
+          0
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "3",
+        "scene": "B"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 505,
+        "cross_mm": 85,
+        "tilt_mrad": 291,
+        "yaw_mrad": 323,
+        "recover_mrad": 286,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          3
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "4",
+        "scene": "B"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 505,
+        "cross_mm": 94,
+        "tilt_mrad": 295,
+        "yaw_mrad": 426,
+        "recover_mrad": 287,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          4
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "wait",
+        "scene": "B"
+      },
+      "passed": 1,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 760,
+        "cross_mm": 82,
+        "tilt_mrad": 293,
+        "yaw_mrad": 184,
+        "recover_mrad": 200,
+        "stop_mm_s": 1
+      },
+      "decisions": [
+        [
+          3132,
+          5
+        ],
+        [
+          3136,
+          0
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "early",
+        "scene": "B"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 505,
+        "cross_mm": 94,
+        "tilt_mrad": 295,
+        "yaw_mrad": 426,
+        "recover_mrad": 287,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          4
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "R35",
+        "scene": "B"
+      },
+      "passed": 1,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 760,
+        "cross_mm": 82,
+        "tilt_mrad": 293,
+        "yaw_mrad": 184,
+        "recover_mrad": 200,
+        "stop_mm_s": 1
+      },
+      "decisions": [
+        [
+          3132,
+          0
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "later",
+        "scene": "B"
+      },
+      "passed": 1,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 760,
+        "cross_mm": 82,
+        "tilt_mrad": 293,
+        "yaw_mrad": 184,
+        "recover_mrad": 200,
+        "stop_mm_s": 1
+      },
+      "decisions": [
+        [
+          3468,
+          0
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "keep",
+        "scene": "C"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 467,
+        "cross_mm": 163,
+        "tilt_mrad": 307,
+        "yaw_mrad": 384,
+        "recover_mrad": 288,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          0
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "3",
+        "scene": "C"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 508,
+        "cross_mm": 145,
+        "tilt_mrad": 313,
+        "yaw_mrad": 271,
+        "recover_mrad": 299,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          3
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "4",
+        "scene": "C"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 525,
+        "cross_mm": 121,
+        "tilt_mrad": 309,
+        "yaw_mrad": 254,
+        "recover_mrad": 305,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          4
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "wait",
+        "scene": "C"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 467,
+        "cross_mm": 163,
+        "tilt_mrad": 307,
+        "yaw_mrad": 384,
+        "recover_mrad": 288,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          5
+        ],
+        [
+          3136,
+          0
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "early",
+        "scene": "C"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 525,
+        "cross_mm": 121,
+        "tilt_mrad": 309,
+        "yaw_mrad": 254,
+        "recover_mrad": 305,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          4
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "R35",
+        "scene": "C"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 467,
+        "cross_mm": 163,
+        "tilt_mrad": 307,
+        "yaw_mrad": 384,
+        "recover_mrad": 288,
+        "stop_mm_s": 2
+      },
+      "decisions": [
+        [
+          3132,
+          0
+        ]
+      ]
+    },
+    {
+      "job": {
+        "mode": "later",
+        "scene": "C"
+      },
+      "passed": 0,
+      "metrics": {
+        "fault": 0,
+        "forward_mm": 681,
+        "cross_mm": 96,
+        "tilt_mrad": 318,
+        "yaw_mrad": 250,
+        "recover_mrad": 243,
+        "stop_mm_s": 1
+      },
+      "decisions": [
+        [
+          3464,
+          3
+        ]
+      ]
+    }
+  ],
+  "paired_log": {
+    "name": "walks.jsonl.gz",
+    "sha256": "e73e25d0125bbcff418dd44a53bd98af9ff2717f8e1d12666f70096753394ce5"
+  }
+}

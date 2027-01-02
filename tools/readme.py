@@ -221,6 +221,7 @@ VARIANTS = {
     'luoject-lander': {'demo': 'classic', 'query': 'env=lunar&policy=luoject&start=10999'},
     'lander-timing': {'demo': 'classic', 'query': 'env=lunar&policy=timing&start=72050&edit=20'},
     'rgb-gauges': {'demo': 'classic', 'query': 'env=acro&policy=gauges&gauge=B1_2&start=3088134597945439696'},
+    'rulf-go2': {'demo': 'go2', 'query': 'walk=rulf'},
     'go2-hits': {'demo': 'go2', 'query': 'walk=hits&test=course&seed=90031000'},
     'zou4': {'demo': 'go2', 'query': 'walk=gerald&test=main&seed=5000000'},
     'hl-extensions': {'demo': 'baxter', 'query': 'rack=demo'},

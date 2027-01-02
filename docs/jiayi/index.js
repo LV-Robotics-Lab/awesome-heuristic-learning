@@ -15,7 +15,7 @@ const run=(title,id,args='')=>link(title,back+(args?(zh?'&':'?')+args:'')+'#'+id
 const notes=(title,id)=>link(title,back+'#notes-'+id);
 const docs=gh+'LV-Robotics-Lab/awesome-heuristic-learning/blob/main/tools/lbg/README.md';
 const bench=link(t('Verification protocol','复核方法'),docs);
-const nav={studies:t('Experiments','实验'),grips:t('Pen spinning','转笔'),controls:'MuJoCo',atari:'Atari',vision:'CIFAR-100',discussion:t('Projects on X','X 上的相关项目'),files:t('Source files','文件索引')};
+const nav={studies:t('Experiments','实验'),hardware:t('Robot trials','真机试验'),grips:t('Pen spinning','转笔'),rounds:t('Go rounds','围棋各轮'),controls:'MuJoCo',atari:'Atari',vision:'CIFAR-100',discussion:t('Projects on X','X 上的相关项目'),files:t('Source files','文件索引')};
 const detail=x=>'<span class="detail">'+x+'</span>';
 const p=(s,cl='')=>'<p class="'+cl+'">'+s+'</p>';
 const h=(x,n=2)=>'<h'+n+'>'+x+'</h'+n+'>';
@@ -60,7 +60,7 @@ function studies(){
   ];
   const part2=[
     [src(t('Pen spinning','转笔'),'bnn','unitree/365b.py'),t('Choose a starting phase from a reading at release or use one fixed phase on every drop.','可以在松笔时读取一次笔的状态来选相位，也能给所有初始条件固定同一个相位。'),run(t('Run','运行'),'pen')+' · '+link('48 '+t('phases','相位'),'../essay/#phase-sweep')+' · '+link(t('Grips','握法'),'#grips')],
-    [src(t('Go 6.2','围棋 6.2'),'bnn','go/6.2/start/solution.h')+' · '+src('6.3','bnn','go/6.3/selected/solution.h'),t('Against Pachi 500, the 6.3 final player won 384/512 (75%) in Weng’s tests and 358/512 in a new match with our local Pachi build. The browser can verify both series move by move.','6.3 终版在作者对 Pachi 500 的评测中胜 384/512 局（75%）。与本地编译的 Pachi 重赛，浏览器版胜 358/512 局。两组棋谱均可逐手核对。'),run(t('Play','对弈'),'go63')+' · '+run(t('Self-play','自弈'),'go')+' · '+run(t('Verify','原谱'),'go-check')+' · '+run(t('Rematch','重赛'),'go-check','player=63-selected&rival=rerun&game=1')],
+    [src(t('Go 6.2','围棋 6.2'),'bnn','go/6.2/start/solution.h')+' · '+src('6.3','bnn','go/6.3/selected/solution.h'),t('Against Pachi 500, the 6.3 final player won 384/512 (75%) in Weng’s tests and 358/512 in a new match with our local Pachi build. The browser can verify both series move by move.','6.3 终版在作者对 Pachi 500 的评测中胜 384/512 局（75%）。与本地编译的 Pachi 重赛，浏览器版胜 358/512 局。两组棋谱均可逐手核对。'),link(nav.rounds,'#rounds')+' · '+run(t('Play','对弈'),'go63')+' · '+run(t('Self-play','自弈'),'go')+' · '+run(t('Verify','原谱'),'go-check')+' · '+run(t('Rematch','重赛'),'go-check','player=63-selected&rival=rerun&game=1')],
     [src('CIFAR-100','bnn','cifar100/no-imports/README.md'),t('Follow a photograph through 289 pages of votes. The 1.62 MB rules program classified 7,207 of 10,000 test images correctly.','跟着一张照片看完 289 页投票。1.62 MB 的规则程序把10,000 张测试图中答对 7,207 张。'),run(t('Run','运行'),'cifar100')+' · '+link(t('Results','成绩'),'#vision')],
     [src('ImageNet','bnn','imagenet/evaluate.py'),t('Run 6.3 with its original weights. Reranking gets the terrier right but turns the salamander into a lobster. Switch to the published 6.2 or 6.3 rankings for the same photo.','用原始权重运行 6.3。重排后，梗犬识别对了，火蝾螈却被认成了龙虾。可切换到同一张照片在 6.2 或 6.3 的原始排名。'),run(t('Terrier','梗犬'),'imagenet','photo=54')+' · '+run(t('Salamander','火蝾螈'),'imagenet','photo=28')+' · '+src('Mac · CPU','bnn','prompts/imagenet/6.3/mac.md')+' · '+notes(t('Sources','资料'),'imagenet')],
     [src(t('Transfer tests','跨任务验证'),'bnn','four-cv-tasks/scores.csv'),t('Fashion-MNIST, Omniglot, CamVid and NYU Depth V2 compare features with a convolutional network.','在 Fashion-MNIST、Omniglot、CamVid 和 NYU Depth V2 上与卷积网络比较。'),link(t('Files','文件'),fileRoute('four-cv-tasks/'))],
@@ -109,6 +109,92 @@ function controls(){
     p(t('Two HalfCheetah programs run without an online planner. Chrome matches the actions, rewards and observations for 10,000 steps on the same five starts. The mean returns are 4,785.301 and 14,921.292. Tree MPC scores 11,836.693. It chose the same action as Python on all 5,000 steps. Three of 7,545,000 candidate scores differed by less than 6 × 10⁻¹³.','两套 HalfCheetah 程序都不做在线规划。固定相同的五个起点，浏览器中 10,000 步的动作、奖励和观测与原程序逐值一致。两套程序平均回报分别为 4,785.301 和 14,921.292。树搜索 MPC 的五局平均回报为 11,836.693。浏览器和 Python 在 5,000 步里选出的动作完全相同。7,545,000 个候选分数中有 3 个相差不到 6 × 10⁻¹³。')+' '+run('PD–CPG','envpool','control=cheetah&policy=cpg&seed=101')+' · '+run('Gallop','envpool','control=cheetah&seed=101')+' · '+run('Tree MPC','envpool','control=cheetah&policy=staged&seed=101')+' · '+link(t('Step checks','逐步复核'),docs.replace('/lbg/','/mj36/'))+' · '+src(t('Setup','设置'),'bnn','env/halfcheetah.py')+' · '+src(t('Returns','回报'),'bnn','results/halfcheetah.csv'),'note');
 }
 
+function hardware(){
+  // Keep the hardware claim tied to its original post even if the order in the essay changes.
+  const byPost={
+    '2139027196782244342':["walk","R1 dance","R1 舞蹈","The v0.3 controller finished dance 81 in simulation and failed both real attempts. The later v0.8 clip uses a different version.","v0.3 在仿真中跳完了 81 号舞蹈，两次真机尝试都失败。后续视频使用 v0.8。","r1"],
+    '2138962703473344747':["walk","S10 + PiPER","S10 + PiPER","An operator set speed on a 30° ramp. The robot passed 10/10 both ways. On 20 cm steps it scored 0/10 each way.","操作者给定速度，真机在 30° 坡道上下行各成功 10/10。在 20 厘米台阶上，上下行均为 0/10。","s10piper"],
+    '2138860326074659049':["walk","MicroDuck","MicroDuck","A table distilled from a factory network drives the duck. Fitting the simulator to trial 15 cut yaw error on that same run from 44.6° to 0.3°.","控制表来自厂商网络。用第 15 次真机数据校准仿真器后，同一次回放的偏航误差从 44.6° 降到 0.3°。","microduck-kaiwen"],
+    '2138803604438077873':["walk","G1 walking","G1 行走","The controller estimates where to place each foot, then solves for torques. Two of nine forward commands moved the robot backward.","控制器先估计落脚点，再求关节力矩。9 次前进指令中有 2 次真机后退。","+g1-wbc"],
+    '2138666568511082513':["walk","JetHexa","JetHexa","The open-loop tripod gait completed ten sequences. Mean leftward drift grew from 0.8° in simulation to roughly 9° on the robot.","开环三角步态完成了 10 组动作。平均向左偏航从仿真的 0.8° 增至真机约 9°。","+jethexa"],
+    '2138636473536799052':["walk","Go2 avoidance","Go2 避障","Two rounds of hardware feedback changed how the LiDAR planner turns and stops. The final run cleared two obstacles and stopped at the third.","根据两轮真机反馈，作者调整了激光雷达规划器的转向和停车规则。最后一次绕过两个障碍，在第三个前停下。","+go2-lidar"],
+    '2138238232618054138':["walk","G1 dance","G1 舞蹈","Both feet stay planted for 18.6 seconds. A learned controller handles standing before and after the scripted dance.","18.6 秒舞蹈中双脚始终着地。前后的站立阶段由另一个训练出的控制器负责。","codetrack"],
+    '2138220935148909004':["walk","ELF3","ELF3","The early hardware clip shows a person supporting the robot. The later controller passed 27/48 held-out trials in simulation.","早期视频中有人扶着真机。新版控制器的 27/48 来自仿真留出测试。","elf3"],
+    '2138861594537034179':["arms","SO-101 · P + A","SO-101 · P + A","The robot places one letter on each side. The same ten v9 trials score 9/10 with the new tolerances and 7/10 with the old ones.","机械臂把字母分放两边。同样的 10 次 v9 真机试验按新容差计为 9/10，按旧容差计为 7/10。","novak-jepa"],
+    '2138681036074779055':["arms","OpenETA-RL","OpenETA-RL 画羊","An agent turns supplied strokes into arm motions and checks the sheep drawing visually. No matching simulation score is available.","智能体根据给定笔画生成机械臂动作，用视觉检查白板上的羊。没有同任务仿真成绩。","+openeta-rl"],
+    '2138674915750588894':["arms","Factory work","工厂双臂操作","The video shows a humanoid at a production line. The controller and trial count remain undisclosed.","视频展示人形机器人在生产线上使用双臂。控制算法和测试次数未公开。",""],
+    '2138594916179833179':["arms","LaViRA","LaViRA 抓放","Frozen vision-language models plan and locate objects. The team shows 100 demonstrations on six robots without reporting total attempts.","冻结的视觉语言模型负责规划和定位。团队展示了 6 台机器人上的 100 段演示，未给出总尝试次数。","+lavira-hw"],
+    '2138528279535493449':["arms","OpenArm","OpenArm 双臂交接","The right arm could pick and place on its own. Passing an object from the left arm to the right still failed.","右臂能独立抓放物体，从左臂向右臂交接仍失败。","+openarm-skill"],
+    '2138338345130578117':["arms","Cable ties","双臂操作扎带","The two arms recovered from errors after transfer from simulation. The authors give no success rates for either setting.","仿真策略迁移到真机后，双臂能从操作失误中恢复。两种环境都没有公布成功率。","+shuai-sim2real"],
+    '2138328608167035006':["arms","OpenRUA","OpenRUA 桌面操作","An agent writes ROS 2 code during each task using RGB-D images. Franka completed 23/30 attempts across ten tasks.","智能体读取 RGB-D 图像，在每项任务中现场编写 ROS 2 代码。Franka 在 10 个任务中合计成功 23/30。","https://anon-openrua.github.io/trace-banana-plate-002.html"],
+    '2138217762896187463':["arms","WUJI2 · Apple","舞肌二代抓苹果","The hand grasped an apple using a partial point cloud. The planner and the number of attempts remain unknown.","舞肌二代灵巧手根据局部点云抓起苹果。规划器和总尝试次数未公开。","+wuji-apple"],
+    '2138102343233343809':["arms","NERO grasping","NERO 连续抓取","Each real grasp updates a LinUCB ranker for the next choice. The simulator uses a different policy.","真机用抓取结果更新 LinUCB，给下一次抓取排序。仿真运行的是另一套策略。","nero"],
+    '2138098344660754743':["arms","Cube rotation","手内转方块","A lookup table maps the current and desired orientations to actions and corrections. It occupies most of the 14 MB policy.","用当前姿态和目标姿态查出手势、动作与修正量。查找表占 14 MB 策略的大部分。","+leng-cube"],
+    '2138065188083339317':["arms","Cabinet task","开柜取柠檬","An LLM reads forces while the robot works. In one run it handled both a stuck latch and a dropped lemon.","大模型根据实时力反馈调整动作。在一次操作中，它先后处理了门闩卡住和柠檬掉落。","+cabinet"],
+    '2138000799385137497':["arms","2×2 cube","二阶魔方","Two arms check their grips and turn a layer three times in one take. The clip gives no full-solve rate.","双臂检查抓持状态并连续完成三次转层。视频未报告完整复原魔方的成功率。","+jerry-cube"],
+    '2137955092813005272':["arms","SO-101 insertion","SO-101 插槽","Two cameras locate the slot by its shadow. The arm moved a bar back and forth 30/30 times with 1 mm clearance per side.","两台相机根据阴影定位插槽。每侧只有 1 毫米间隙，机械臂往返搬运成功 30/30。","so101"],
+    '2137844493449642312':["arms","Pen spinning","灵巧手转笔","A policy trained by reinforcement learning in simulation spun a pen both ways on hardware. It uses a separate controller from the 365-byte program.","在仿真中经强化学习训练的策略，在真机上完成双向转笔。它与 365 字节程序使用不同的控制器。",""],
+  };
+  const trials=S.hardware.map(([url,author,line])=>{
+    const [group,en,cn,observation,cnObservation,target]=byPost[url.split('/').at(-1)];
+    const search=[en,cn,author,url,observation,cnObservation,target].join(' ').toLowerCase();
+    return {group,url,author,line,title:t(en,cn),what:t(observation,cnObservation),target,search};
+  });
+  const inspect=id=>{
+    if(!id)return '';
+    if(id.startsWith('https://'))return link(t('Trace','轨迹'),id);
+    if(id.startsWith('+'))return notes(t('Details','详情'),id.slice(1));
+    return run(id==='nero'?t('Related sim','相关仿真'):t('Simulation','仿真'),id,id==='novak-jepa'?'foam=pa':'');
+  };
+  $('#hardware').innerHTML=h(nav.hardware)+
+    p(t('What changed on real hardware? These reports from Jiayi Weng’s essay also include learned controllers and agents that write code during a trial. Select a robot to open its original post. Simulation links run separately in your browser.',
+      '换到真机后发生了什么？翁家翌文中也记录了神经网络控制器和现场编程的智能体。点击机器人名称打开原帖。仿真链接会在浏览器里单独运行。'));
+  chooser('hardware',t('Find a robot or author','搜索机器人或作者'),
+    {all:t('All robots','全部机器人'),walk:t('Locomotion','移动与舞蹈'),arms:t('Manipulation','操作')},
+    [t('Robot and post','机器人与原帖'),t('Hardware observations','真机表现'),t('Explore','更多')],
+    trials,(r,q,m)=>(m==='all'||r.group===m)&&r.search.includes(q),
+    r=>[link(r.title,r.url)+detail(text(r.author)),text(r.what),
+      [inspect(r.target),src(t('Report','原文'),'bnn','beating-neural-nets.en.md#L'+r.line)].filter(Boolean).join(' · ')],8);
+}
+
+function goLinks(v,n,withPlay=false){
+  const other=n===0?1:n-1;
+  const opts='player='+v.replace('.','')+'-selected&goRound='+n;
+  const compare=run('R'+n+' vs R'+other,'go63',opts+'&goCompare='+other+'&goPly=8');
+  return withPlay?compare+' · '+run(t('Play','对弈'),'go63',opts+'&goSide=1&goPly=0'):compare;
+}
+function goRows(){
+  return Object.entries(S.rounds).flatMap(([v,list])=>list.map(([first,code,w],n)=>{
+    const prev=list[n-1];
+    const kind=!prev?'initial':code!==prev[1]?(w!==prev[2]?'both':'code'):(w!==prev[2]?'weights':'same');
+    return {v,n,first,kind,source:'go/'+v+'/rounds/'+String(n).padStart(3,'0')+'.h',weights:w?'go/'+v+'/'+w:''};
+  })).sort((a,b)=>a.n-b.n);
+}
+function goMatch(r,q,mode){
+  if(mode!=='all'&&mode!==r.v&&mode!==r.kind)return false;
+  // R9, 009 and 6.3 R9 all refer to exact rounds.
+  const parts=q.match(/^(?:(6\.[23])\s+)?r?\s*(\d+)$/);
+  if(parts)return (!parts[1]||parts[1]===r.v)&&Number(parts[2])===r.n;
+  return r.v===q||r.source.includes(q)||r.weights.includes(q);
+}
+function rounds(){
+  const all=goRows();
+  const kinds={initial:t('Starter','初版'),code:t('Code only','只改代码'),weights:t('Weights only','只改权重'),
+    both:t('Code and weights','代码与权重都变了'),same:t('Same player','棋手未变')};
+  $('#rounds').innerHTML=h(nav.rounds)+
+    p(t('Weng published the C++ player from every round, including retests. Compare adjacent rounds on the same eight-move opening, or play Black from an empty board.',
+        '翁家翌公开了每一轮的 C++ 棋手，包含重复测试。可以用同样的八手开局比较相邻两轮，也可以从空棋盘执黑对弈。'))+
+    p(t('In 6.2, ','在 6.2 中，')+goLinks('6.2',149)+
+      t(' keeps the code fixed and changes the weights. In 6.3, ',' 只换了权重，代码相同。在 6.3 中，')+goLinks('6.3',10)+
+      t(' changes the code with the same weights.',' 则只换了代码，权重相同。'),'muted');
+  chooser('rounds',t('Find a round, e.g. 6.3 R9','搜索轮次，如 6.3 R9'),
+    {all:t('All rounds','全部轮次'),'6.2':'6.2','6.3':'6.3',...kinds},
+    [t('Round','轮次'),t('Change from previous round','相对上一轮的变化'),t('Original files','原始文件'),t('Go board','棋盘')],
+    all,goMatch,({v,n,first,kind,source,weights})=>[
+      v+' · R'+n,kinds[kind]+(first===n?'':detail(t('First seen in R','首次出现于 R')+first)),
+      src('C++','bnn',source)+(weights?' · '+src(t('Weights','权重'),'bnn',weights):''),goLinks(v,n,true)
+    ],10);
+}
 function fileRoute(q){
   return '?'+new URLSearchParams({...(zh?{lang:'zh'}:{}),file:q})+'#files';
 }
@@ -122,7 +208,7 @@ function chooser(id,label,modes,columns,data,match,row,n=12){
   buttons.innerHTML='<button type="button">← '+t('Previous','上一页')+'</button><span role="status"></span><button type="button">'+t('Next','下一页')+' →</button>';
   container.append(field,buttons,display);
   const [input,select]=field.children,[prev,status,next]=buttons.children;
-  const param=id==='files'?'file':'game';
+  const param={files:'file',rounds:'round',hardware:'robot'}[id]||'game';
   let page=0;
   const refresh=()=>{
     const needle=input.value.trim().toLowerCase();
@@ -145,6 +231,7 @@ function chooser(id,label,modes,columns,data,match,row,n=12){
     if(location.protocol!=='file:')history.replaceState(null,'',u);
     refresh();
   };
+  input.setAttribute('aria-label',label);
   input.value=params.get(param)||'';
   const mode=params.get(param+'Mode');
   if(Object.hasOwn(modes,mode))select.value=mode;
@@ -346,7 +433,11 @@ function files(){
   chooser('files',t('Search '+data.length+' file paths','搜索 '+data.length+' 个文件路径'),{all:t('All files','全部文件'),lbg:'LBG',bnn:'BNN',video:t('Videos','视频'),code:t('Code','代码')},
     [t('Repo','仓库'),t('Source file','源文件')],data,
     ([key,path],q,filter)=>path.toLowerCase().includes(q)&&(filter==='all'||filter===key||filter==='video'&&path.endsWith('.mp4')||filter==='code'&&/\.(py|h|c|cpp|hpp|cc|js|ts|s|sh|ipynb|rs)$/i.test(path)),
-    ([key,path])=>[label[key],src(path,key,path.split('/').map(encodeURIComponent).join('/'))],18);
+    ([key,path])=>{
+      const m=key==='bnn'&&path.match(/^go\/(6\.[23])\/rounds\/(\d{3})\.(?:h|bin(?:\.xz)?)$/);
+      const file=src(path,key,path.split('/').map(encodeURIComponent).join('/'));
+      return [label[key],file+(m?' · '+goLinks(m[1],Number(m[2])):'')];
+    },18);
 }
 function discussion(){
   const section=$('#discussion');
@@ -551,7 +642,9 @@ function discussion(){
 }
 locale();
 studies();
+hardware();
 grips();
+rounds();
 controls();
 searches();
 arcade();

@@ -1,0 +1,15 @@
+export const pinned={
+  "sha": "f7e7e3c6615a291b92405c715288e6b2d71164eb",
+  "unitree": "2014a3d76e30f17ab9447d8a67bd015291f74fa4d71ae30d005f1a32bd693d4b",
+  "files": {
+    "step-0.bin": "10aa5d15d026782e4ac191810a4db4921ffeb9eb32c8e0a3c70ef14ac83277f3",
+    "step-15.bin": "33d56587a90b742ab2a5b6e4ddc816b69316d08162c25315e095c10208b5b2aa",
+    "step-30.bin": "23f52120fe89c7454e8c219176dc57793eb7ec310cd62eb167c15b4d374258ec",
+    "step-45.bin": "92d52f4b8ee7f821ee19764e31baa4387fe7be1d46f02cb9fb7e6b36180119c0",
+    "program.bin": "abd8b589f60683af2ddf4cf0eab6841c51736f5a5893cc7d4e2d61659b0d2d0e",
+    "starts.bin": "21823eb136c31f342f7993ed46b84707c82578b51cc0b9d54ed0d78bf9331f74",
+    "references.bin": "93c55adff5d6f7ff7ac969dafd12340bbf7a74b1f24a9df27bf380805b0030d5",
+    "bridge.py": "6e8f9c4ed609d3d8c0de22c452bfde7a1c2b5b9299716c0155dcdda29cb6eaed",
+    "observe.py": "a3ff50cc692e572e4207a7105476ca242f9e2b0e6672225a2b8055a02b8e98a2"
+  }
+};

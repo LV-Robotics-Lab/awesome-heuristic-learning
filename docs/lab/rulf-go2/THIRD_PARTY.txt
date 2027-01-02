@@ -1,0 +1,15 @@
+# License and asset sources
+
+Rulf Go2 Lab’s original code, documentation, example data and original presentation material in this package are provided under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE). This includes the original portions of the offline player. Third-party materials retain the terms below.
+
+## Unitree Go2
+
+The file [vendor/go2.xml](vendor/go2.xml) is a byte-for-byte copy of the [Go2 model](https://github.com/unitreerobotics/unitree_mujoco/blob/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2/go2.xml) in Unitree Robotics' unitree_mujoco repository. Its SHA-256 is `2014a3d76e30f17ab9447d8a67bd015291f74fa4d71ae30d005f1a32bd693d4b`. The upstream [license at that commit](https://github.com/unitreerobotics/unitree_mujoco/blob/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/LICENSE) is included [verbatim](vendor/LICENSE-Unitree.txt).
+
+The headless simulator strips visual geometry in memory before loading the model, retaining inertial and collision geometry. It adds the floor and step, fixes the timestep and sets the trial's friction. For camera playback, [render/assets](render/assets) contains the 16 original [Go2 meshes](https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/go2/assets) from that same commit. See the [included BSD license](vendor/LICENSE-Unitree.txt), [checksums](render/assets.sha256) and [rebuild instructions](render/README.md). FFmpeg is used separately to encode the footage.
+
+Python, MuJoCo and other third-party packages are installed separately under their respective licenses. The lock list is [requirements.txt](requirements.txt).
+
+## Rulf K0
+
+The separate K0 image fetches [Rulf K0 DP1](https://github.com/amingclawdev/rulf-k0/tree/01c0580b75dfa2b489d8d50b03a528e8e5f8759c) and retains the project's Apache 2.0 license and notice. See the [source verification procedure](k0-runtime/README.md). The lab supplies the Go2 contracts and local installer. No private database is distributed.

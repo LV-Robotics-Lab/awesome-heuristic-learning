@@ -22,9 +22,10 @@ else:
     from lbg.resize_panel import measure as resize_panel
 
 ROOT = Path(__file__).resolve().parents[1]
-BNN = '534a76f5f96d96003623579c8688f964e093af1e'
+BNN = '03d967bee58caa0905c6925443251a72d97fabfd'
+GO = 'fec97ae6f94a085f1cb5a778f6124891bc632cba'
 EVAL = 'e474aa969ba603e232554e2f2ac97b1f5824fb5d'
-LBG = 'b143d3499b4cba9bc3e4866456267320162a6b13'
+LBG = '35bd097e17a71ee3fcb3ec2ec462ae26204d2bbe'
 EP = '3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74'
 LOCAL = ROOT / 'tools/lbg'
 OUT = ROOT / 'docs/jiayi/records.js'
@@ -239,6 +240,56 @@ def early_atari(lbg):
     return games
 
 
+def hardware(bnn):
+    """Keep post IDs, author names and exact article line numbers in source order."""
+    rows=[]
+    for i,line in enumerate(bnn.read('beating-neural-nets.en.md').splitlines(),1):
+        if not line.startswith('| <time '):
+            continue
+        post=re.search(r'\]\((https://x\.com/[A-Za-z_0-9]+/status/(\d+))\)<br><small>([^<]+)</small>',line)
+        assert post and post[1] in line, i
+        rows.append([post[1],post[3],i])
+    assert len(rows)==len({u for u,_,_ in rows})==22
+    return rows
+
+
+def go_rounds(bnn,go):
+    """Match both lineages to the browser players, including repeated evaluations."""
+    catalog=json.loads((ROOT/'docs/lab/go63/rounds/catalog.json').read_text())
+    assert catalog['revision']==GO
+    groups={}
+    for version in ('6.3','6.2'):
+        base='go/'+version+'/'
+        series=catalog['series'][version]
+        rows=bnn.table(base+'lineage.csv')
+        assert len(rows)==len(series['rounds'])==301
+        index=[]
+        code,weights,players={},{},{}
+        for i,r in enumerate(rows):
+            assert int(r['round'])==i and r['source']==f'rounds/{i:03}.h'
+            assert base+r['source'] in bnn.blobs
+            sha,w=r['source_sha256'],r['weights_sha256']
+            # The editor runs the pinned Go release. Check byte identity with that
+            # release even if a later tree retains the same path and CSV row.
+            assert bnn.blobs[base+r['source']]==go.blobs[base+r['source']]
+            player=series['rounds'][i]
+            first=players.setdefault((sha,w),i)
+            assert first==int(r['first_seen'])==player['first']
+            source=code.setdefault(sha,i)
+            assert source==player['source'] and series['modules'][str(source)]['sha']==sha
+            weight=None
+            if w:
+                weight=weights.setdefault(w,i)
+                item=series['tables'][str(weight)]
+                assert item['sha']==w and item['path']==r['weights']
+                assert bnn.blobs[base+r['weights']]==go.blobs[base+r['weights']]
+            assert weight==player['weights'] and bool(w)==bool(r['weights'])
+            assert [int(r[k]) for k in ('pachi','gnu','kata')]==player['wins']
+            index.append([first,source,r['weights']])
+        groups[version]=index
+    return groups
+
+
 def build():
     parser=argparse.ArgumentParser(description=__doc__)
     for k in ['bnn','lbg','ep']:
@@ -252,9 +303,20 @@ def build():
     changed=set(bnn.blobs)^set(evaluated.blobs)
     changed.update(p for p in bnn.blobs if bnn.blobs[p]!=evaluated.blobs.get(p))
     # Keep the study trees current without moving the baseline evidence.
-    assert changed == {
+    releases=set()
+    for version,start in (('6.2',2),('6.3',9)):
+        prefix='go/'+version+'/rounds/'
+        files={p for p in changed if p.startswith(prefix)}
+        assert {prefix+f'{i:03}.h' for i in range(301)} <= files
+        assert {p.removesuffix('.xz') for p in files if '.bin' in p} == {
+            prefix+f'{i:03}.bin' for i in range(start,301)}
+        assert prefix+'README.md' in files and len(files)==603-start
+        releases.update(files)
+    assert changed == releases | {
+        'README.md', 'verify.py', 'go/rounds.py', 'go/6.2/README.md', 'go/6.3/README.md',
+        'go/6.2/lineage.csv', 'go/6.3/lineage.csv',
         'beating-neural-nets.en.md', 'beating-neural-nets.md', 'index.html', 'build.py',
-        'site/comments.js', 'site/comments.css', 'REPRODUCE.md', 'REPRODUCE.zh.md',
+        'site/style.css', 'site/comments.js', 'site/comments.css', 'REPRODUCE.md', 'REPRODUCE.zh.md',
         'unitree/.gitattributes', 'unitree/1000b.csv', 'unitree/1000b.py', 'unitree/README.md',
         'imagenet/evaluate.py', 'imagenet/6.3/model/model.py', 'imagenet/test_evaluate.py',
         'prompts/imagenet/6.3/mac.md', 'env/mujoco_eval.py', 'env/test_mujoco_eval.py'
@@ -266,13 +328,14 @@ def build():
         assert hashlib.sha256(raw).hexdigest() == reach[name], name
     assert 'oid sha256:' + reach['scene.npz'] in git(args.bnn, 'show', BNN + ':unitree/scene.npz')
     assert '{body}' in lbg.read('site/template.html')
-    all_files={'bnn':names(bnn,572),'lbg':names(lbg,128)}
+    all_files={'bnn':names(bnn,1770),'lbg':names(lbg,128)}
     for path in [p for p in all_files['lbg'] if p.endswith('.mp4')]:
         assert any(path.rsplit('/',1)[1] in m.get('file','') for m in
                    json.loads((ROOT/'data/media.json').read_text()).values()) or path.endswith('/montezuma_400_render_seed10001.mp4')
     searches=early_atari(lbg)
     bundle=dict(bnn=BNN,eval=EVAL,lbg=LBG,ep=EP,files=all_files,
-                article=article(bnn),mujoco=controls(bnn,ep),atari=openings(bnn,ep,searches),
+                article=article(bnn),rounds=go_rounds(bnn,Tree(args.bnn,GO)),hardware=hardware(bnn),
+                mujoco=controls(bnn,ep),atari=openings(bnn,ep,searches),
                 searches=searches,resize=resize_panel()[0])
     output='// Generated by tools/coverage.py from pinned source trees.\nwindow.evidence='+json.dumps(bundle,ensure_ascii=False,separators=(',',':'))+';\n'
     if args.check:
@@ -280,7 +343,7 @@ def build():
     else:
         OUT.parent.mkdir(exist_ok=True)
         OUT.write_text(output)
-    print(f'Indexed {sum(map(len, all_files.values()))} paths, 23 section links, 11 control tasks, 114 search summaries and 112 Atari configurations.')
+    print(f'Indexed {sum(map(len, all_files.values()))} paths, 602 Go rounds, 22 robot demonstrations, 23 section links, 11 control tasks, 114 search summaries and 112 Atari configurations.')
 
 
 if __name__=='__main__':

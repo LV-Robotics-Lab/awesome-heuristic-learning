@@ -241,6 +241,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Over 20 seconds with no push or 0.5 m/s pushes, native MuJoCo and Chrome agree on 14 of 14 fall checks. Only Go1 with pushes fell, at 15.814 s. G1 trajectories diverged. Its final X with pushes was 6.543 m in Python and 6.366 m in Chrome.',
       '20 秒无横推和 0.5 m/s 横推两组共 14 例，原生 MuJoCo 和 Chrome 对跌倒的判断全部相同，仅受推的 Go1 在 15.814 秒跌倒。G1 轨迹有分叉，受推时原生和网页终点 X 为 6.543 米和 6.366 米。'),
     'walk977/README.md','walk977/browser.json');
+  if(id==='rulf-go2')return row(t('Go2 · Two pushes','Go2 · 两次侧推'),
+    t('At 3.132 s, the 546 mrad/s cutoff keeps a lift in A and skips it in B. Both pass. A later correction gets C to 681 mm, but its recovery tilt reaches 243 mrad against a limit of 200.',
+      '3.132 秒时，546 毫弧度每秒的阈值让 A 抬腿、B 保持，两者均通过。C 在延后纠偏后走了 681 毫米，恢复倾角却达到 243 毫弧度，超过 200 的上限。'),
+    t('Chrome and native MuJoCo agreed on all 7,701 simulation verdicts. Three runs differed by 1 mm in travel and three by 1 mm/s in stopping speed. All trajectory hashes differed across platforms.',
+      '7,701 次仿真中，Chrome 与原生 MuJoCo 的判定全部一致。三次行程相差 1 毫米，另三次停止速度相差 1 毫米每秒。两个平台的浮点轨迹摘要均有差异。'),
+    'rulf-go2/README.md','rulf-go2/browser.json');
   if(id==='go2-hits')return row(t('Go2 · Three hits','Go2 · 三次侧撞'),
     t('The published C++ policy passed 1,998 of 2,000 simulated trials. Chrome matched the native decision and reason on every seed. The two failures exceeded the tilt limit and missed the finish gate.',
       '原版 C++ 在 2,000 局仿真中通过 1,998 局。Chrome 逐局复现原生判定和原因，两次失败分别是倾角超限和偏出终点。'),
