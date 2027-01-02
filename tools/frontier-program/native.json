@@ -1,0 +1,1304 @@
+{
+  "revision": "878f6039632aff3119e98c9f0a93954716e17e56",
+  "native": "3.12.15",
+  "observer": "8833095d2537c53c09d9197dde2406b0974c275f3bcf2fd0b2321c377dba7eb8",
+  "sources": {
+    "cce02a0a29cf9901f87f7e4579c6bfa38eb8a5f63d5f74d60cb0adb3422f1595": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.5009502127602272,
+          "moves": 1380,
+          "decisions": 332,
+          "digest": "ca398e1171aec2f68ece0277224c5c8b900122be0316a742b345851a8a32ae93"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.4948423118309511,
+          "moves": 6900,
+          "decisions": 1714,
+          "digest": "28ae660fcabbefb9d800a7f0fe0ac532e8b65b15a7b2dbfff08ff6d33e099b46"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.505657790388733,
+          "moves": 6900,
+          "decisions": 1722,
+          "digest": "81c9198cca25230c4c306c111693821fcb1bb39a73ea880d4721984d444e65ed"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.5257097162792437,
+          "moves": 6900,
+          "decisions": 1754,
+          "digest": "ea89d174abb1ff5ad4664bf9490835986c510d9937f956e9c3a50f5a3bca3eba"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.4914605095913893,
+          "moves": 6900,
+          "decisions": 1706,
+          "digest": "647c127839cefc4ef3ffa2aa9942e8ab5659e670e24225a1b0a7399702c624c1"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.5277991245308955,
+          "moves": 6900,
+          "decisions": 1780,
+          "digest": "4913a2c7e3c613e04e84d65547637314ebab543947502776c7205d844166941f"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.5145482509420588,
+          "moves": 6900,
+          "decisions": 1754,
+          "digest": "1453f46baf6f44c22df10041f07583ee8285c93b8f59b3c764bb5650e7befd5d"
+        }
+      ]
+    },
+    "b9d9880c654060b64e0ba08c0f9d0a1b94dc5899487cd06c829c690e5912078a": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.48539925131205536,
+          "moves": 1380,
+          "decisions": 328,
+          "digest": "ffb9006ddc2832f624bf1b65891e52efc6eaa28dd010a1a8e12bacafed4ab0c3"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.4965606613748457,
+          "moves": 6900,
+          "decisions": 1691,
+          "digest": "5d85009ea9cbf98998f26f40f752bd82116e4bc553369b71b7b7648b48d25c94"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.4924765756033035,
+          "moves": 6900,
+          "decisions": 1665,
+          "digest": "e176e1a1722051d07f78b7ee2c28b7cb0e70faa8307126ec29e97f3cef0ff883"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.506337710753373,
+          "moves": 6900,
+          "decisions": 1689,
+          "digest": "daf25da22395e3f1d7f61adfc383f76a4a11a7d9bd89cc79186ca9c259e4d6cc"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.4883575418224205,
+          "moves": 6900,
+          "decisions": 1668,
+          "digest": "8d01ef836d0b319e71a7303c02aeff67657b7fd70cdf0a5b72f6d7aaafab0510"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.5266011069568333,
+          "moves": 6900,
+          "decisions": 1743,
+          "digest": "b926bb263261d53c81f45c0e3a90c44e4af8945595ffe91d8037a65a9f2013a0"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.49946369954233766,
+          "moves": 6900,
+          "decisions": 1684,
+          "digest": "afe2d75374890dd463791a58909535bb5dee0ed638cf233e3c5a18f2af5f9a79"
+        }
+      ]
+    },
+    "7ff7f9bb055602aa7cf5b58e1f84d65172ee7845bc91a30cf6f8b5c75305e73d": {
+      "error": {
+        "message": "only assignments to new local names are allowed",
+        "frames": [
+          [
+            "parse_score",
+            103
+          ]
+        ],
+        "line": 6,
+        "col": 4,
+        "kind": "If"
+      },
+      "checked": [
+        [
+          2,
+          "penalty"
+        ],
+        [
+          3,
+          "gain_adj"
+        ],
+        [
+          4,
+          "size_bonus"
+        ],
+        [
+          5,
+          "route_term"
+        ]
+      ]
+    },
+    "dae6e8e94b3740409ee2b643868db02c7615234127213e959b1dee926d60c351": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.5038730834274541,
+          "moves": 1380,
+          "decisions": 332,
+          "digest": "2f5f598973033fe1c4ae451803990f3ecf6a24a8dad2dfa8f77e95ca93ddd47c"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.4946096304488672,
+          "moves": 6900,
+          "decisions": 1620,
+          "digest": "d1e0519dcfca8ef304c5a8940384805d2be960975d8391c08414d02f7224f51a"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.481812071283232,
+          "moves": 6900,
+          "decisions": 1597,
+          "digest": "d12271c851c52fee2bc0b26f279db9bf5a2616f2c080fed55a7c1b6aa30ceca9"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.5053059548107248,
+          "moves": 6900,
+          "decisions": 1647,
+          "digest": "3484916475b93bb0100dba94e43f02d6315f5415eaf05f301bcf6bb5ea94242e"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.49755181883222094,
+          "moves": 6900,
+          "decisions": 1637,
+          "digest": "fb96e2290d5e45b4be840e7c313c74bf7c2e6c37f8927e3be440ddb646e5dabe"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.49982904553700014,
+          "moves": 6900,
+          "decisions": 1638,
+          "digest": "48f2eeb6a93cf77c33301ef768d99c1eb3d060eb8938da921746c22e58a2b6d1"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.4864794350300038,
+          "moves": 6900,
+          "decisions": 1588,
+          "digest": "2418c0608db6d3950b8803d103c1ef52bf1492aae5708be9b76fce50f95801d0"
+        }
+      ]
+    },
+    "5c4664ae3f40ecb3766a0bb5c33b673e109a1dfbfaca466c9dc8d9462ea08cab": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.4943457182605376,
+          "moves": 1380,
+          "decisions": 337,
+          "digest": "97f57bfc60a2602bd2161c746edd934a39eb48ec526c8a6544b8abb4ba8722dd"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.5057367152609655,
+          "moves": 6900,
+          "decisions": 1756,
+          "digest": "b7f57ef6d2c447fab021d128f9791c8698e491eb2b31fa87555d52fe28624052"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.5093826480908841,
+          "moves": 6900,
+          "decisions": 1748,
+          "digest": "09ab48dcebd4f6c1a5cdcf134da3e55cde464034883ec572a3bcee24b8c50572"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.5063401387240922,
+          "moves": 6900,
+          "decisions": 1713,
+          "digest": "9aa2167ec105343983d070719b9bff838f8bb571a83a6225d0d84fddc16fa7b9"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.48551424075121713,
+          "moves": 6900,
+          "decisions": 1705,
+          "digest": "2ec81d539f4c79a407925ad27ebbf7330ab1ee52e196bb7c36d35f9ffa90f553"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.5095149150064749,
+          "moves": 6900,
+          "decisions": 1747,
+          "digest": "dcf32106a57dda75fe14d57978d415b4a4ee4894e857057f686d405af97f2016"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.5154793570366162,
+          "moves": 6900,
+          "decisions": 1745,
+          "digest": "91ef45a3ec4bc704edd5c6afbec80997c61078c49754cc3d14417545a84f3a45"
+        }
+      ]
+    },
+    "3fca84472fad583530967b4a04f963905d1ff33af31f334685cb115b1b9553e9": {
+      "error": {
+        "message": "use up to 8 assignments and one final return",
+        "frames": [
+          [
+            "parse_score",
+            94
+          ]
+        ],
+        "line": 6,
+        "col": 4,
+        "kind": "If"
+      },
+      "checked": []
+    },
+    "335e628cdfc2033207703cc34f5dc5689bf80e2f64ceb38cba862ba7b2b64a06": {
+      "error": {
+        "message": "unsupported expression on line 7",
+        "frames": [
+          [
+            "parse_score",
+            107
+          ],
+          [
+            "expression",
+            48
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            48
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            64
+          ]
+        ],
+        "line": 7,
+        "col": 36,
+        "kind": "Compare"
+      },
+      "checked": [
+        [
+          2,
+          "a"
+        ],
+        [
+          3,
+          "b"
+        ],
+        [
+          4,
+          "c"
+        ],
+        [
+          5,
+          "d"
+        ],
+        [
+          6,
+          "e"
+        ]
+      ]
+    },
+    "c431969a8ec64f15a2e418dfc6a199ff1828f3dc09f6fbf80b6fec428686b660": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.4232991251621951,
+          "moves": 1380,
+          "decisions": 291,
+          "digest": "ae1b686532ba71308bb37fca40acbf8c9ad9c3e0fe406ab7bf4f2a74484c3378"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.4280513271415536,
+          "moves": 6900,
+          "decisions": 1454,
+          "digest": "6d36b5ff6214356d0d7809cf3c83556572546be8f11d8179cf26efa945861d60"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.4212770988216048,
+          "moves": 6900,
+          "decisions": 1410,
+          "digest": "83df31ca94b7ae30203a87ba2e8a0b0ece833119d2ae1f3591f745790dfe77a3"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.41719545468768376,
+          "moves": 6900,
+          "decisions": 1422,
+          "digest": "bbac17bbc870dc51c722f0baf4407eb5b9ff7be3d318faf6521fcbaae11b46d2"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.42366025607680563,
+          "moves": 6900,
+          "decisions": 1428,
+          "digest": "6a2335aaedcfd5ea514094e44a8486779af92d46bdf407b58e218915fc970782"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.4210815757019885,
+          "moves": 6900,
+          "decisions": 1419,
+          "digest": "2b19d85b3ad038f1f0a90546a4e8cd8478dff7d8231982fc8784422ccdb2c5cd"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.41269758060453926,
+          "moves": 6900,
+          "decisions": 1414,
+          "digest": "46ec71fdd17d0643de63233d42cc878a72bbd5f16e65c7cdd23a3353ae168a44"
+        }
+      ]
+    },
+    "c940788199f3f79a327109c9c53e38aff448ff52f71dde4516384bf0bf41a489": {
+      "error": {
+        "message": "only assignments to new local names are allowed",
+        "frames": [
+          [
+            "parse_score",
+            103
+          ]
+        ],
+        "line": 6,
+        "col": 4,
+        "kind": "If"
+      },
+      "checked": [
+        [
+          2,
+          "penalty"
+        ],
+        [
+          3,
+          "coverage"
+        ],
+        [
+          4,
+          "gain_adj"
+        ],
+        [
+          5,
+          "route_penalty"
+        ]
+      ]
+    },
+    "46aa4264a802ed0caf76f9d8f423200384d3198056c4e81447ea47a640357160": {
+      "error": {
+        "message": "unsupported expression on line 8",
+        "frames": [
+          [
+            "parse_score",
+            109
+          ],
+          [
+            "expression",
+            56
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            44
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            64
+          ]
+        ],
+        "line": 8,
+        "col": 37,
+        "kind": "Constant"
+      },
+      "checked": [
+        [
+          2,
+          "a"
+        ],
+        [
+          3,
+          "b"
+        ],
+        [
+          4,
+          "c"
+        ],
+        [
+          5,
+          "d"
+        ],
+        [
+          6,
+          "e"
+        ],
+        [
+          7,
+          "f"
+        ]
+      ]
+    },
+    "834719bd1892feeed43991af60164c67150d4712d9cd6a3d72f93716fb62c05b": {
+      "error": {
+        "message": "unsupported expression on line 7",
+        "frames": [
+          [
+            "parse_score",
+            109
+          ],
+          [
+            "expression",
+            56
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            44
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            64
+          ]
+        ],
+        "line": 7,
+        "col": 75,
+        "kind": "Constant"
+      },
+      "checked": [
+        [
+          2,
+          "penalty"
+        ],
+        [
+          3,
+          "coverage"
+        ],
+        [
+          4,
+          "path_score"
+        ],
+        [
+          5,
+          "gain_score"
+        ],
+        [
+          6,
+          "base"
+        ]
+      ]
+    },
+    "e046986a95365c447388fe1075e2843cc40a403f6702b888036879c8e9c2440a": {
+      "error": {
+        "message": "unsupported expression on line 8",
+        "frames": [
+          [
+            "parse_score",
+            109
+          ],
+          [
+            "expression",
+            56
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            44
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            64
+          ]
+        ],
+        "line": 8,
+        "col": 37,
+        "kind": "Constant"
+      },
+      "checked": [
+        [
+          2,
+          "r"
+        ],
+        [
+          3,
+          "s"
+        ],
+        [
+          4,
+          "g"
+        ],
+        [
+          5,
+          "t"
+        ],
+        [
+          6,
+          "u"
+        ],
+        [
+          7,
+          "v"
+        ]
+      ]
+    },
+    "4591c1ad3929ebeb15e226dc15353142b8221430c7aaba247a8df5426ee06154": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.4799550972755644,
+          "moves": 1380,
+          "decisions": 321,
+          "digest": "718ac4a67f426d6d2ccb8d2c88c5ff765eaeb96f29f84f0aa51017bb9b5a4649"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.477420364736121,
+          "moves": 6900,
+          "decisions": 1634,
+          "digest": "069d4e4e7aab71e1d114bfabe1c38fb49659d7cfceb89b0a7102e2bd92838f49"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.4798662102919937,
+          "moves": 6900,
+          "decisions": 1625,
+          "digest": "f3a5b69af6b43c60cc9c5009f2308beb5fdf0c20d517f4239ecb7960abb049ce"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.4799393619717902,
+          "moves": 6900,
+          "decisions": 1620,
+          "digest": "555123a49661575c4196da7422fdd19a49d7d816cada43a7494390e8106386a4"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.4639780487771879,
+          "moves": 6900,
+          "decisions": 1617,
+          "digest": "0c02b82bace026942fa047a9234e60a78bd294f5d91a4972685a35cedb2d0a42"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.47345361255069945,
+          "moves": 6900,
+          "decisions": 1630,
+          "digest": "d4401770d67bcf07291f4706d80d113654f343139f4f17a0f7addc0d8a795e48"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.46107584965429316,
+          "moves": 6900,
+          "decisions": 1586,
+          "digest": "651ae5d79972369ef287e03c2aa137a48a9530e9ddd3cbaebd77b11b496902c2"
+        }
+      ]
+    },
+    "d0471329786e28244daf59ed5196f0995cdc51e468ed413291f792271c55d01c": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.4799550972755644,
+          "moves": 1380,
+          "decisions": 321,
+          "digest": "8969410d4f6c6d08c32bcddbe2e4ec068124f9b2fde180226bbeba4d2fd64184"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.477420364736121,
+          "moves": 6900,
+          "decisions": 1634,
+          "digest": "eefb619cc0b22f5fd32c20dadf431d3169af352b7837d7a3c3d776f5d204b473"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.4798662102919937,
+          "moves": 6900,
+          "decisions": 1625,
+          "digest": "ae06bfef705da906e1c233ba81e740b54775f2e4dfc43f08e5fa53512cb23938"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.4799393619717902,
+          "moves": 6900,
+          "decisions": 1620,
+          "digest": "cb1002d0aa78d843cd6e73f38f8cac0f08db8bf26dc2ac6551d1a1407a833adf"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.4639780487771879,
+          "moves": 6900,
+          "decisions": 1617,
+          "digest": "1668bcec44e89767c9c1425aacde7c0857da562313b4ca8329c3f0edea16101f"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.47345361255069945,
+          "moves": 6900,
+          "decisions": 1630,
+          "digest": "dc741455aefb126dba6493ef4e617dac780d127b1bd0912e84efba95ac73b65d"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.46107584965429316,
+          "moves": 6900,
+          "decisions": 1586,
+          "digest": "951d69a8b35b1b1f62e4d3fba42ca6f35e47ffd2c19ba2e638b0e3f09944c18d"
+        }
+      ]
+    },
+    "2fe33cbf44268b6f545a3997da33d1fc7b26efe711079db28dc92a5723b5001b": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.44770955449441674,
+          "moves": 1380,
+          "decisions": 305,
+          "digest": "cb0433de8712942735afbd28b398bbb90696db4599c83bbec859f9f48cdc9191"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.46548293916178823,
+          "moves": 6900,
+          "decisions": 1618,
+          "digest": "23aff601c69383fc3027eef993304a18de5a9fa54d9dc6b5148f4e64eb1c6197"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.461674155947958,
+          "moves": 6900,
+          "decisions": 1586,
+          "digest": "3f43f22e5e1858189256f0a12e3d0d98df13f61588bb8d91152b2bcc87de2b25"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.4526417852505775,
+          "moves": 6900,
+          "decisions": 1566,
+          "digest": "543b8038cfb6a021fed1076572ab5180d25a88dad1fb275340e765a3d6d6a140"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.45671259660639935,
+          "moves": 6900,
+          "decisions": 1586,
+          "digest": "1ea408b2eaeea2a28d98a966402c20e9784e145863b65c2e1864ec35f34bc22c"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.4586713425729015,
+          "moves": 6900,
+          "decisions": 1567,
+          "digest": "09d85c558e8d77ef5247d626a842aea0bce5e34e13fac19050e9278a587ee3e8"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.44330281854738346,
+          "moves": 6900,
+          "decisions": 1544,
+          "digest": "b23f68efb71c1e732776e18eba102d0a31ecbad1a93590132163e96ef793647e"
+        }
+      ]
+    },
+    "6c9833621a12da5bdc12b100987efd2eb76412d7c028158dfcf0bda3b7d573e8": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.47506940210219656,
+          "moves": 1380,
+          "decisions": 314,
+          "digest": "e9c78f3077b6ba1f609975b76d2b50a21c30d96325bb6cf3b386a929b7808e1b"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.46409802683686796,
+          "moves": 6900,
+          "decisions": 1586,
+          "digest": "ddf8c87516bb6f7a20dd93023fd8049ead14d5cc0758d8933919470ffe3c25a9"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.4820237132125965,
+          "moves": 6900,
+          "decisions": 1614,
+          "digest": "18c7ef18414eaf728b2329b7995111d886b17c116f5f3f326421ce4c774cd74b"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.4599561458463887,
+          "moves": 6900,
+          "decisions": 1561,
+          "digest": "00554eb06a68389fce5701c4eb779679558a3a893ee722218fde02bd798bbb66"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.45429906161873335,
+          "moves": 6900,
+          "decisions": 1604,
+          "digest": "dd8da359a83e8e51ac0d4b1e590be4ec5ffd97d85da8f077903d981e112e6c45"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.47479401791425635,
+          "moves": 6900,
+          "decisions": 1624,
+          "digest": "b32a46a4cbbb7fde617128c68d8eca2b32f421e45bc214fe53332450d787a0bc"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.46037876896164065,
+          "moves": 6900,
+          "decisions": 1579,
+          "digest": "55411fd27ed3434aa46522a428dc5ef4741fb3dfe392b85df65b80b9fe3d0fe2"
+        }
+      ]
+    },
+    "f0b096a72026540a90322b18770656cd93d18779ca5711088f1e9599fcc2a331": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.4230537020950254,
+          "moves": 1380,
+          "decisions": 289,
+          "digest": "9a0d7265657e488c00f87c38044fb42f81f2711f5e5a12ab108cbd60ddfb54fe"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.4156113384080257,
+          "moves": 6900,
+          "decisions": 1480,
+          "digest": "1e8086c74b4d2ea6980512adcd3abe44b65d33767c82a5141298eab854076054"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.42100912911497124,
+          "moves": 6900,
+          "decisions": 1479,
+          "digest": "388bf197258d2c47940938547ad2da7e6fcf05541719b4811da73d4d26838d8f"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.41220086291322566,
+          "moves": 6900,
+          "decisions": 1472,
+          "digest": "fa993aec0e1e6d5d6c52ef7218c79eefd2b199e4ccca945189d15959f24cbab3"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.42292563082457235,
+          "moves": 6900,
+          "decisions": 1495,
+          "digest": "9b9cf4d8b5bbe66e1e668b15264003c4a9e48967181031caa3989cc0b06ebd53"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.42012362521983704,
+          "moves": 6900,
+          "decisions": 1475,
+          "digest": "0a6ad55ebff13adf1b75b6dc2748c5edfe3087c6405552889150205b2c417d70"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.4116929309967633,
+          "moves": 6900,
+          "decisions": 1441,
+          "digest": "37039652df298c27a9ee448192622139913ebe5535d2af29856e0f76a73a145e"
+        }
+      ]
+    },
+    "cfe3150a390e025b69d2486896fe37a9a29b94c35fa21d4d50b9c1b6dc8923e0": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.47506940210219656,
+          "moves": 1380,
+          "decisions": 314,
+          "digest": "beb34ca1a58cc7bb0849ccb7ee2b8092f51d34fc361a6654d8ad5744626ba2a0"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.46409802683686796,
+          "moves": 6900,
+          "decisions": 1586,
+          "digest": "cd82fece2961e114d7ca21ee3a781e33a298b685c66889c8785b0c92247eccb9"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.4820237132125965,
+          "moves": 6900,
+          "decisions": 1614,
+          "digest": "0ea3e9de5fc9368cf98637195f9bc055f11ecac0916b367dfdc75687cf8ac1a9"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.4599561458463887,
+          "moves": 6900,
+          "decisions": 1561,
+          "digest": "39a9f9db8f1c5bdbd990d0ffb9af762fa7828ee2a9ed43abd8d819947757fbf6"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.45429906161873335,
+          "moves": 6900,
+          "decisions": 1604,
+          "digest": "90307337ac0aed5a13b0b23931c0ef83cd8901912c198fd36a75ea616fe5db4e"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.47479401791425635,
+          "moves": 6900,
+          "decisions": 1624,
+          "digest": "95640fc83c4777e34911bbcf3d68967876a9edd5c877fd10d8afb8de6dfb4b5c"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.46037876896164065,
+          "moves": 6900,
+          "decisions": 1579,
+          "digest": "f26d7b971b5508e8d5623765ef05fe3d58b16959de5a58f6321376bc8de8d49c"
+        }
+      ]
+    },
+    "9fc0a4a7a5cf1608452987dc6e14abc58d4731ba0770e93941e6c7f0d34d879d": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.5009502127602272,
+          "moves": 1380,
+          "decisions": 332,
+          "digest": "2bf0457cce12a02c23568b5d052b89061a2df627e213db3aba0d9ea74b8d8a62"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.4948423118309511,
+          "moves": 6900,
+          "decisions": 1714,
+          "digest": "28792a9de502357868b91337edd558418a5c56cdcc5a8591d233f085aa0caa89"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.505657790388733,
+          "moves": 6900,
+          "decisions": 1722,
+          "digest": "f5e0f584c481733c15a7fc9d2e85f27d12ca97f533306d73cc1e7257f73ec50f"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.5257097162792437,
+          "moves": 6900,
+          "decisions": 1754,
+          "digest": "4f08e69310f186fe17924d200cf63d35eace2eab179c42b61a3b1c4d57ebed13"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.4914605095913893,
+          "moves": 6900,
+          "decisions": 1706,
+          "digest": "0474318cadd75aa809996c22f71969c1ac30b6aa765f041aa89b440fc52aea5b"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.5277991245308955,
+          "moves": 6900,
+          "decisions": 1780,
+          "digest": "d2de27671ef286e75cf805b257c94ec1ffdf19330e0881df3946d4ef75a2a532"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.5145482509420588,
+          "moves": 6900,
+          "decisions": 1754,
+          "digest": "9db901f79bff0f6139db64aec58180cdacd68d1be70d281d0afae5a3133494fc"
+        }
+      ]
+    },
+    "ae7983b93d91f620e316a91f4b49958513bb9d567450bea39400ddc72bb9a386": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.5009502127602272,
+          "moves": 1380,
+          "decisions": 332,
+          "digest": "e78d7bd0b30b451e306f4d8c910d21531b720c7077476fa6bbed675506b35c25"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.4948423118309511,
+          "moves": 6900,
+          "decisions": 1714,
+          "digest": "a5109fd567d5616d5281900de4b81bfef112057463e2a0a9afdce849a407b399"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.505657790388733,
+          "moves": 6900,
+          "decisions": 1722,
+          "digest": "abe6ebd59b039d86b7088aeb55d07d5c37c9eb0a0d6464d5816168e2247de5e3"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.5257097162792437,
+          "moves": 6900,
+          "decisions": 1754,
+          "digest": "9e9bf13253229b3545b87602348757beeecc26bc3f2a54dfb2e25bbf596c229b"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.4914605095913893,
+          "moves": 6900,
+          "decisions": 1706,
+          "digest": "9127b6f65b871d714457db239f47cf51d5e289167e6e9ff9983e7294a4c059f3"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.5277991245308955,
+          "moves": 6900,
+          "decisions": 1780,
+          "digest": "81f0ca51d054bffa1f981de20ad50ddc4cb36a9c56e4d0043e25f3d2ceba75fb"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.5145482509420588,
+          "moves": 6900,
+          "decisions": 1754,
+          "digest": "3e6fa4cb267429fed571717226de44a6332dcd1b2e4453ae6c061bd2ee512ca5"
+        }
+      ]
+    },
+    "dbb5577b161488eeb490d619ecbe6ba9dc891a49805b57a81607300587e6f76c": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.49182802213561555,
+          "moves": 1380,
+          "decisions": 334,
+          "digest": "ca103cccb5aed89c4e4b650265e1df802dfd5ec2191fc55ca974e08d57fa2a4b"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.5020233668909018,
+          "moves": 6900,
+          "decisions": 1769,
+          "digest": "1a306f0bff612a23082159834fe70df584509d9fc02d07b32de89026598a03bd"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.5006982941397589,
+          "moves": 6900,
+          "decisions": 1738,
+          "digest": "e7019584a2005f6c3f6cadf71483b13c10d066bb8727c5b7e21365cb8ae02766"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.5022778517105286,
+          "moves": 6900,
+          "decisions": 1731,
+          "digest": "b749befabab478f9603953e8c9e798bb41b4bc6d74a84715e222449e32e7676f"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.4966853239638678,
+          "moves": 6900,
+          "decisions": 1722,
+          "digest": "0c776686489a4d00116f7de0945a96d24e3da64c5dfd14a49e62b1d0073053e7"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.5169985614699475,
+          "moves": 6900,
+          "decisions": 1760,
+          "digest": "5c8f2b10397554c2a9878f5ab0d666e8f931974bbbf543e6fb8ea5eab72185c6"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.5046124377520486,
+          "moves": 6900,
+          "decisions": 1735,
+          "digest": "cd4f07425b4ae4d733895126c203cf24913c7e35e0a50d138404aacf81333a8e"
+        }
+      ]
+    },
+    "455ec474f4c56bc836d0d29047fa7999dfcc35d32816e5c24185cfa04761eaa2": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.4729686621592501,
+          "moves": 1380,
+          "decisions": 322,
+          "digest": "d70c8672a0781487eb8c4315abe5321a1a9ae46dfa3e9d48261a9c29d53e74e3"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.47055675975105227,
+          "moves": 6900,
+          "decisions": 1698,
+          "digest": "da785dcea4a939ebf5a185d30188b108837174d861e8496a86ab028d15f0eff6"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.4698335790914052,
+          "moves": 6900,
+          "decisions": 1671,
+          "digest": "9c2bc224fde4d9ae328bc7381d1d72f048dac7c71f0e3715ebcc586c0e97841e"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.4528285426136095,
+          "moves": 6900,
+          "decisions": 1619,
+          "digest": "7bd9958a78cfddc7c1b06d9c8d72797cb216b5f690598cefeea5f970f1fd5df7"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.45394561468430417,
+          "moves": 6900,
+          "decisions": 1636,
+          "digest": "ea8033b6eb446af6e5de6c7643c6aecb50d4649de15f0e174072c327f839ebf2"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.4709774086128917,
+          "moves": 6900,
+          "decisions": 1664,
+          "digest": "3d78d81e0115be45b7d828dcaaa6349e543003bfe0c2a72bb9b9d7b5855e40ae"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.4558423606617821,
+          "moves": 6900,
+          "decisions": 1638,
+          "digest": "ae5d4d8b460dea69890c0d25dae0e84b7d722f2b424bfe7061360a09ab3b17d8"
+        }
+      ]
+    },
+    "21834d2542e10cdd53278bdca6b861d43996e406c294f8545b415c074372df6d": {
+      "panels": [
+        {
+          "start": 0,
+          "count": 12,
+          "reward": 0.45507733511036164,
+          "moves": 1380,
+          "decisions": 320,
+          "digest": "281596cc8036d09dbacdb726b65ae754cd43ca2134ee7e4c77148fae20c21b24"
+        },
+        {
+          "start": 12,
+          "count": 60,
+          "reward": 0.46680038169671845,
+          "moves": 6900,
+          "decisions": 1694,
+          "digest": "2a7d1891b97423dabd828e0185df2a1c24b99828ae711fde78d81ee97bed5862"
+        },
+        {
+          "start": 72,
+          "count": 60,
+          "reward": 0.4643185611952241,
+          "moves": 6900,
+          "decisions": 1662,
+          "digest": "23ba3241415d55d720fd36e4fa48744f0fadc4e6019ed6960896f0b897de488e"
+        },
+        {
+          "start": 132,
+          "count": 60,
+          "reward": 0.4481970681111306,
+          "moves": 6900,
+          "decisions": 1616,
+          "digest": "6d02189053b542cc9b1db62384cc126bcca573f27a8e53b65f532887460f8669"
+        },
+        {
+          "start": 192,
+          "count": 60,
+          "reward": 0.44808157409944793,
+          "moves": 6900,
+          "decisions": 1631,
+          "digest": "3617fe7211e251eb306e6f033d8866e0a5766e0e04e197cd052e51fa5af3fa39"
+        },
+        {
+          "start": 252,
+          "count": 60,
+          "reward": 0.465685701761805,
+          "moves": 6900,
+          "decisions": 1657,
+          "digest": "2f943b5577af4b319c9decfeb10fc9e942b8ea73f25427d3ddd9311611302a2e"
+        },
+        {
+          "start": 312,
+          "count": 60,
+          "reward": 0.45041551050812356,
+          "moves": 6900,
+          "decisions": 1630,
+          "digest": "ce8c75c1e3c01dfd6f31daf6f58a539be332aa4556e957b854e2e90ed794aaab"
+        }
+      ]
+    },
+    "00e51bda75c6f2ce99dd1e9059720c4da06d6a6d36aad1e545251979f1db5354": {
+      "error": {
+        "message": "only assignments to new local names are allowed",
+        "frames": [
+          [
+            "parse_score",
+            103
+          ]
+        ],
+        "line": 4,
+        "col": 4,
+        "kind": "AugAssign"
+      },
+      "checked": [
+        [
+          2,
+          "penalty"
+        ],
+        [
+          3,
+          "heuristic"
+        ]
+      ]
+    }
+  },
+  "episodes": 5952,
+  "rejected": 8
+}

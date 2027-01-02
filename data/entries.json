@@ -8744,6 +8744,43 @@
     }
   },
   {
+    "id": "frontier-program",
+    "category": "control",
+    "name": [
+      "FlightCode-Bench · Which room next?",
+      "FlightCode-Bench · 下一步探索哪里？"
+    ],
+    "author": "InfronAI",
+    "year": 2026,
+    "summary": [
+      "A drone has 115 moves to map a building. Qwen3 and Phi-4 mini revise a function that ranks the edges of the known floor. Compare the revisions with and without access to the first score or error.",
+      "无人机有 115 步探索一栋楼。Qwen3 和 Phi-4 mini 给已知区域的边界打分，决定下一步飞向哪里。看看它们能否利用首轮公开得分或报错改进代码。"
+    ],
+    "detail": [
+      "Only one of 24 pairs across three tasks changed the submitted held-out reward. Qwen3 started from seed 53103. With the first error withheld, its second draft averaged 0.4281 across 60 maps. With the error shown, an unsupported if statement stopped the revision before takeoff. Both arms used public scores to select a submission. Try the eight exploration pairs in the original planar simulator.",
+      "三项任务共 24 组配对，只有一组最终提交的留出得分发生了变化。初稿种子为 53103 的 Qwen3 没有看到首轮报错时，二稿在 60 张地图上平均奖励为 0.4281。看到报错后写的版本使用了不支持的 if 语句，起飞前就被判零分。两组都根据公开得分选择提交版本。可在原作的平面模拟器里对比八组探索实验。"
+    ],
+    "links": {
+      "Study": "https://github.com/InfronAI/FlightBench/blob/878f6039632aff3119e98c9f0a93954716e17e56/docs/v13.md",
+      "Task": "https://github.com/InfronAI/FlightBench/blob/878f6039632aff3119e98c9f0a93954716e17e56/tasks/frontier-program/instruction.md",
+      "Code": "https://github.com/InfronAI/FlightBench/blob/878f6039632aff3119e98c9f0a93954716e17e56/tasks/frontier-program/environment/program.py",
+      "Maps": "https://github.com/InfronAI/FlightBench/blob/878f6039632aff3119e98c9f0a93954716e17e56/tasks/frontier-program/environment/arena.py",
+      "Prompts": "https://github.com/InfronAI/FlightBench/blob/878f6039632aff3119e98c9f0a93954716e17e56/tools/revision_agent.py#L109-L154",
+      "Drafts": "https://github.com/InfronAI/FlightBench/blob/878f6039632aff3119e98c9f0a93954716e17e56/results/v13/generation.json",
+      "Results": "https://github.com/InfronAI/FlightBench/blob/878f6039632aff3119e98c9f0a93954716e17e56/results/v13/replay.json",
+      "License": "https://github.com/InfronAI/FlightBench/blob/878f6039632aff3119e98c9f0a93954716e17e56/LICENSE",
+      "Verification": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/frontier-program"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/InfronAI/FlightBench/blob/878f6039632aff3119e98c9f0a93954716e17e56/docs/v13.md#L13-L23",
+      "why": [
+        "Both models rewrote a frontier-scoring function. One arm saw the public evaluation before revising, while the control saw its own draft with the result withheld. Both used public scores to select a submission.",
+        "两个模型都改写了探索评分函数。实验组先看公开评测再修订，对照组看到原稿但看不到评测结果。两组都根据公开分数选择提交版本。"
+      ]
+    }
+  },
+  {
     "id": "few-shot-image",
     "category": "recognition",
     "name": [

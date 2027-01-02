@@ -1,0 +1,50 @@
+MIT License
+
+Copyright (c) 2026 InfronAI
+Copyright (c) 2026 FlightBench Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Provenance, Third-Party Notices, and Naming Disambiguation
+-------------------------------------------------------------------------------
+
+1. Initial 2D Frontier Prototype (`HarborFrontier_Pilot.zip`):
+   The planar 35x25 indoor frontier-selection proxy (`flightbench/arena.py`,
+   `tasks/frontier-selection`), its three initial indoor layout generators
+   (`rooms`, `halls`, `pillars`), and pilot evaluation splits originate from the
+   `HarborFrontier_Pilot.zip` seed prototype documented in `README.md`.
+
+2. External SITL Upstream Dependencies (Fetched at Build Time Only):
+   The physical verification image (`physics/prepare.sh`) fetches and compiles:
+   - PX4-Autopilot (`v1.11.0-beta1`, commit `746b3124abe9df486c6d88a3d9ec0c438e63654d`)
+     and `sitl_gazebo`, distributed under the BSD 3-Clause License.
+   - Volans (`https://gitee.com/bingobinlw/volans`, commit
+     `583375cdbd72011543844f4196b73e6107a54c16`) vehicle models and ROS 1
+     navigation configurations, subject to its upstream repository license.
+   - GeographicLib `egm96-5` geoid data and ROS Noetic / Gazebo Classic 11
+     system packages, subject to their respective upstream licenses.
+   Upstream repositories and compiled binaries are excluded from source archives.
+
+3. Naming Disambiguation:
+   This repository (a Harbor-based coding-agent policy & heuristic synthesis
+   benchmark with fast deterministic proxies and headless PX4/Gazebo SITL
+   verification) is independent of and unaffiliated with the quadrotor
+   ego-vision spatial planning benchmark "FlightBench" by Yu et al. (2024)
+   (`https://github.com/thu-uav/FlightBench`, arXiv:2406.05687).

@@ -82,6 +82,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Both C++ controllers receive 20 values, including two gates. We ran 72 public scenarios and 48 generated ones, separate from the author’s blind test and from Chen Feng’s drone. When we linked the native build with the same single-precision trigonometry as WebAssembly, 30 fields matched byte for byte on all 675,061 steps.',
       '两个 C++ 飞控都能读到 20 个值，其中包含两道门的信息。复测包含 72 个公开场景和 48 个生成场景，独立于作者盲测和冯宸的另一套飞控。原生版换用与 WebAssembly 相同的单精度三角函数后，675,061 步的 30 个导出字段逐字节一致。'),
     'flight-lab/README.md','flight-lab/results.csv');
+  if(id==='frontier-program')return row(t('FlightCode-Bench · Frontier exploration','FlightCode-Bench · 室内探索'),
+    t('Chrome and native Python matched across 5,952 runs. We checked the map, sensor discoveries, candidate paths, arithmetic, choices and reward. Both engines rejected eight more programs before the first move.',
+      'Chrome 和原生 Python 的 5,952 局逐项一致。核对了地图、扫描发现、候选路线、算式、选择和奖励。另外 8 份程序在两端都没通过起步前的校验。'),
+    t('Sixteen programs including the starter ran on 12 public, 60 held-out and 300 transfer maps each. The authors released the model drafts. Here the original planner runs on a 2D grid and the drone marks its position. The reward measures coverage over 115 moves.',
+      '含起始程序在内的 16 份程序各跑 12 张公开、60 张留出和 300 张迁移地图。草稿由作者公开。原作规划器在二维网格运行，无人机图标标出位置。奖励衡量 115 步中的探索覆盖率。'),
+    'frontier-program/README.md','frontier-program/browser.json',t('Trace hashes','轨迹摘要'));
   if(id==='reflex-forge')return row(t('ReflexForge · 2D cargo drone','ReflexForge · 二维无人机吊运'),
     t('Gen 0 delivered 0/8. Both searches took our Lab draft from 3/8 to 8/8 on the same starts. Search A delivered 29/32 and B delivered 32/32 on new seeds. With an overhead wall A delivered 8/8 and B delivered 5/8. With a floor wall A delivered 2/8 and B delivered 0/8.',
       '原版第 0 代送达 0/8。两版搜索都让同一个 Lab 初稿在开发组从 3/8 提升到 8/8。新种子下，A 和 B 分别送达 29/32、32/32。加悬挂墙后分别为 8/8、5/8，加落地墙后为 2/8、0/8。'),

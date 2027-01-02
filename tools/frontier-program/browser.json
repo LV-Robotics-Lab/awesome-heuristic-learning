@@ -1,0 +1,378 @@
+{
+  "revision": "878f6039632aff3119e98c9f0a93954716e17e56",
+  "observer": "8833095d2537c53c09d9197dde2406b0974c275f3bcf2fd0b2321c377dba7eb8",
+  "chrome": "159.0.8154.113",
+  "episodes": 5952,
+  "rejected": 8,
+  "sources": {
+    "cce02a0a29cf9901f87f7e4579c6bfa38eb8a5f63d5f74d60cb0adb3422f1595": {
+      "digests": [
+        "ca398e1171aec2f68ece0277224c5c8b900122be0316a742b345851a8a32ae93",
+        "28ae660fcabbefb9d800a7f0fe0ac532e8b65b15a7b2dbfff08ff6d33e099b46",
+        "81c9198cca25230c4c306c111693821fcb1bb39a73ea880d4721984d444e65ed",
+        "ea89d174abb1ff5ad4664bf9490835986c510d9937f956e9c3a50f5a3bca3eba",
+        "647c127839cefc4ef3ffa2aa9942e8ab5659e670e24225a1b0a7399702c624c1",
+        "4913a2c7e3c613e04e84d65547637314ebab543947502776c7205d844166941f",
+        "1453f46baf6f44c22df10041f07583ee8285c93b8f59b3c764bb5650e7befd5d"
+      ]
+    },
+    "b9d9880c654060b64e0ba08c0f9d0a1b94dc5899487cd06c829c690e5912078a": {
+      "digests": [
+        "ffb9006ddc2832f624bf1b65891e52efc6eaa28dd010a1a8e12bacafed4ab0c3",
+        "5d85009ea9cbf98998f26f40f752bd82116e4bc553369b71b7b7648b48d25c94",
+        "e176e1a1722051d07f78b7ee2c28b7cb0e70faa8307126ec29e97f3cef0ff883",
+        "daf25da22395e3f1d7f61adfc383f76a4a11a7d9bd89cc79186ca9c259e4d6cc",
+        "8d01ef836d0b319e71a7303c02aeff67657b7fd70cdf0a5b72f6d7aaafab0510",
+        "b926bb263261d53c81f45c0e3a90c44e4af8945595ffe91d8037a65a9f2013a0",
+        "afe2d75374890dd463791a58909535bb5dee0ed638cf233e3c5a18f2af5f9a79"
+      ]
+    },
+    "7ff7f9bb055602aa7cf5b58e1f84d65172ee7845bc91a30cf6f8b5c75305e73d": {
+      "error": {
+        "message": "only assignments to new local names are allowed",
+        "frames": [
+          [
+            "parse_score",
+            103
+          ]
+        ],
+        "line": 6,
+        "col": 4,
+        "kind": "If"
+      }
+    },
+    "dae6e8e94b3740409ee2b643868db02c7615234127213e959b1dee926d60c351": {
+      "digests": [
+        "2f5f598973033fe1c4ae451803990f3ecf6a24a8dad2dfa8f77e95ca93ddd47c",
+        "d1e0519dcfca8ef304c5a8940384805d2be960975d8391c08414d02f7224f51a",
+        "d12271c851c52fee2bc0b26f279db9bf5a2616f2c080fed55a7c1b6aa30ceca9",
+        "3484916475b93bb0100dba94e43f02d6315f5415eaf05f301bcf6bb5ea94242e",
+        "fb96e2290d5e45b4be840e7c313c74bf7c2e6c37f8927e3be440ddb646e5dabe",
+        "48f2eeb6a93cf77c33301ef768d99c1eb3d060eb8938da921746c22e58a2b6d1",
+        "2418c0608db6d3950b8803d103c1ef52bf1492aae5708be9b76fce50f95801d0"
+      ]
+    },
+    "5c4664ae3f40ecb3766a0bb5c33b673e109a1dfbfaca466c9dc8d9462ea08cab": {
+      "digests": [
+        "97f57bfc60a2602bd2161c746edd934a39eb48ec526c8a6544b8abb4ba8722dd",
+        "b7f57ef6d2c447fab021d128f9791c8698e491eb2b31fa87555d52fe28624052",
+        "09ab48dcebd4f6c1a5cdcf134da3e55cde464034883ec572a3bcee24b8c50572",
+        "9aa2167ec105343983d070719b9bff838f8bb571a83a6225d0d84fddc16fa7b9",
+        "2ec81d539f4c79a407925ad27ebbf7330ab1ee52e196bb7c36d35f9ffa90f553",
+        "dcf32106a57dda75fe14d57978d415b4a4ee4894e857057f686d405af97f2016",
+        "91ef45a3ec4bc704edd5c6afbec80997c61078c49754cc3d14417545a84f3a45"
+      ]
+    },
+    "3fca84472fad583530967b4a04f963905d1ff33af31f334685cb115b1b9553e9": {
+      "error": {
+        "message": "use up to 8 assignments and one final return",
+        "frames": [
+          [
+            "parse_score",
+            94
+          ]
+        ],
+        "line": 6,
+        "col": 4,
+        "kind": "If"
+      }
+    },
+    "335e628cdfc2033207703cc34f5dc5689bf80e2f64ceb38cba862ba7b2b64a06": {
+      "error": {
+        "message": "unsupported expression on line 7",
+        "frames": [
+          [
+            "parse_score",
+            107
+          ],
+          [
+            "expression",
+            48
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            48
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            64
+          ]
+        ],
+        "line": 7,
+        "col": 36,
+        "kind": "Compare"
+      }
+    },
+    "c431969a8ec64f15a2e418dfc6a199ff1828f3dc09f6fbf80b6fec428686b660": {
+      "digests": [
+        "ae1b686532ba71308bb37fca40acbf8c9ad9c3e0fe406ab7bf4f2a74484c3378",
+        "6d36b5ff6214356d0d7809cf3c83556572546be8f11d8179cf26efa945861d60",
+        "83df31ca94b7ae30203a87ba2e8a0b0ece833119d2ae1f3591f745790dfe77a3",
+        "bbac17bbc870dc51c722f0baf4407eb5b9ff7be3d318faf6521fcbaae11b46d2",
+        "6a2335aaedcfd5ea514094e44a8486779af92d46bdf407b58e218915fc970782",
+        "2b19d85b3ad038f1f0a90546a4e8cd8478dff7d8231982fc8784422ccdb2c5cd",
+        "46ec71fdd17d0643de63233d42cc878a72bbd5f16e65c7cdd23a3353ae168a44"
+      ]
+    },
+    "c940788199f3f79a327109c9c53e38aff448ff52f71dde4516384bf0bf41a489": {
+      "error": {
+        "message": "only assignments to new local names are allowed",
+        "frames": [
+          [
+            "parse_score",
+            103
+          ]
+        ],
+        "line": 6,
+        "col": 4,
+        "kind": "If"
+      }
+    },
+    "46aa4264a802ed0caf76f9d8f423200384d3198056c4e81447ea47a640357160": {
+      "error": {
+        "message": "unsupported expression on line 8",
+        "frames": [
+          [
+            "parse_score",
+            109
+          ],
+          [
+            "expression",
+            56
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            44
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            64
+          ]
+        ],
+        "line": 8,
+        "col": 37,
+        "kind": "Constant"
+      }
+    },
+    "834719bd1892feeed43991af60164c67150d4712d9cd6a3d72f93716fb62c05b": {
+      "error": {
+        "message": "unsupported expression on line 7",
+        "frames": [
+          [
+            "parse_score",
+            109
+          ],
+          [
+            "expression",
+            56
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            44
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            64
+          ]
+        ],
+        "line": 7,
+        "col": 75,
+        "kind": "Constant"
+      }
+    },
+    "e046986a95365c447388fe1075e2843cc40a403f6702b888036879c8e9c2440a": {
+      "error": {
+        "message": "unsupported expression on line 8",
+        "frames": [
+          [
+            "parse_score",
+            109
+          ],
+          [
+            "expression",
+            56
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            44
+          ],
+          [
+            "child",
+            36
+          ],
+          [
+            "expression",
+            64
+          ]
+        ],
+        "line": 8,
+        "col": 37,
+        "kind": "Constant"
+      }
+    },
+    "4591c1ad3929ebeb15e226dc15353142b8221430c7aaba247a8df5426ee06154": {
+      "digests": [
+        "718ac4a67f426d6d2ccb8d2c88c5ff765eaeb96f29f84f0aa51017bb9b5a4649",
+        "069d4e4e7aab71e1d114bfabe1c38fb49659d7cfceb89b0a7102e2bd92838f49",
+        "f3a5b69af6b43c60cc9c5009f2308beb5fdf0c20d517f4239ecb7960abb049ce",
+        "555123a49661575c4196da7422fdd19a49d7d816cada43a7494390e8106386a4",
+        "0c02b82bace026942fa047a9234e60a78bd294f5d91a4972685a35cedb2d0a42",
+        "d4401770d67bcf07291f4706d80d113654f343139f4f17a0f7addc0d8a795e48",
+        "651ae5d79972369ef287e03c2aa137a48a9530e9ddd3cbaebd77b11b496902c2"
+      ]
+    },
+    "d0471329786e28244daf59ed5196f0995cdc51e468ed413291f792271c55d01c": {
+      "digests": [
+        "8969410d4f6c6d08c32bcddbe2e4ec068124f9b2fde180226bbeba4d2fd64184",
+        "eefb619cc0b22f5fd32c20dadf431d3169af352b7837d7a3c3d776f5d204b473",
+        "ae06bfef705da906e1c233ba81e740b54775f2e4dfc43f08e5fa53512cb23938",
+        "cb1002d0aa78d843cd6e73f38f8cac0f08db8bf26dc2ac6551d1a1407a833adf",
+        "1668bcec44e89767c9c1425aacde7c0857da562313b4ca8329c3f0edea16101f",
+        "dc741455aefb126dba6493ef4e617dac780d127b1bd0912e84efba95ac73b65d",
+        "951d69a8b35b1b1f62e4d3fba42ca6f35e47ffd2c19ba2e638b0e3f09944c18d"
+      ]
+    },
+    "2fe33cbf44268b6f545a3997da33d1fc7b26efe711079db28dc92a5723b5001b": {
+      "digests": [
+        "cb0433de8712942735afbd28b398bbb90696db4599c83bbec859f9f48cdc9191",
+        "23aff601c69383fc3027eef993304a18de5a9fa54d9dc6b5148f4e64eb1c6197",
+        "3f43f22e5e1858189256f0a12e3d0d98df13f61588bb8d91152b2bcc87de2b25",
+        "543b8038cfb6a021fed1076572ab5180d25a88dad1fb275340e765a3d6d6a140",
+        "1ea408b2eaeea2a28d98a966402c20e9784e145863b65c2e1864ec35f34bc22c",
+        "09d85c558e8d77ef5247d626a842aea0bce5e34e13fac19050e9278a587ee3e8",
+        "b23f68efb71c1e732776e18eba102d0a31ecbad1a93590132163e96ef793647e"
+      ]
+    },
+    "6c9833621a12da5bdc12b100987efd2eb76412d7c028158dfcf0bda3b7d573e8": {
+      "digests": [
+        "e9c78f3077b6ba1f609975b76d2b50a21c30d96325bb6cf3b386a929b7808e1b",
+        "ddf8c87516bb6f7a20dd93023fd8049ead14d5cc0758d8933919470ffe3c25a9",
+        "18c7ef18414eaf728b2329b7995111d886b17c116f5f3f326421ce4c774cd74b",
+        "00554eb06a68389fce5701c4eb779679558a3a893ee722218fde02bd798bbb66",
+        "dd8da359a83e8e51ac0d4b1e590be4ec5ffd97d85da8f077903d981e112e6c45",
+        "b32a46a4cbbb7fde617128c68d8eca2b32f421e45bc214fe53332450d787a0bc",
+        "55411fd27ed3434aa46522a428dc5ef4741fb3dfe392b85df65b80b9fe3d0fe2"
+      ]
+    },
+    "f0b096a72026540a90322b18770656cd93d18779ca5711088f1e9599fcc2a331": {
+      "digests": [
+        "9a0d7265657e488c00f87c38044fb42f81f2711f5e5a12ab108cbd60ddfb54fe",
+        "1e8086c74b4d2ea6980512adcd3abe44b65d33767c82a5141298eab854076054",
+        "388bf197258d2c47940938547ad2da7e6fcf05541719b4811da73d4d26838d8f",
+        "fa993aec0e1e6d5d6c52ef7218c79eefd2b199e4ccca945189d15959f24cbab3",
+        "9b9cf4d8b5bbe66e1e668b15264003c4a9e48967181031caa3989cc0b06ebd53",
+        "0a6ad55ebff13adf1b75b6dc2748c5edfe3087c6405552889150205b2c417d70",
+        "37039652df298c27a9ee448192622139913ebe5535d2af29856e0f76a73a145e"
+      ]
+    },
+    "cfe3150a390e025b69d2486896fe37a9a29b94c35fa21d4d50b9c1b6dc8923e0": {
+      "digests": [
+        "beb34ca1a58cc7bb0849ccb7ee2b8092f51d34fc361a6654d8ad5744626ba2a0",
+        "cd82fece2961e114d7ca21ee3a781e33a298b685c66889c8785b0c92247eccb9",
+        "0ea3e9de5fc9368cf98637195f9bc055f11ecac0916b367dfdc75687cf8ac1a9",
+        "39a9f9db8f1c5bdbd990d0ffb9af762fa7828ee2a9ed43abd8d819947757fbf6",
+        "90307337ac0aed5a13b0b23931c0ef83cd8901912c198fd36a75ea616fe5db4e",
+        "95640fc83c4777e34911bbcf3d68967876a9edd5c877fd10d8afb8de6dfb4b5c",
+        "f26d7b971b5508e8d5623765ef05fe3d58b16959de5a58f6321376bc8de8d49c"
+      ]
+    },
+    "9fc0a4a7a5cf1608452987dc6e14abc58d4731ba0770e93941e6c7f0d34d879d": {
+      "digests": [
+        "2bf0457cce12a02c23568b5d052b89061a2df627e213db3aba0d9ea74b8d8a62",
+        "28792a9de502357868b91337edd558418a5c56cdcc5a8591d233f085aa0caa89",
+        "f5e0f584c481733c15a7fc9d2e85f27d12ca97f533306d73cc1e7257f73ec50f",
+        "4f08e69310f186fe17924d200cf63d35eace2eab179c42b61a3b1c4d57ebed13",
+        "0474318cadd75aa809996c22f71969c1ac30b6aa765f041aa89b440fc52aea5b",
+        "d2de27671ef286e75cf805b257c94ec1ffdf19330e0881df3946d4ef75a2a532",
+        "9db901f79bff0f6139db64aec58180cdacd68d1be70d281d0afae5a3133494fc"
+      ]
+    },
+    "ae7983b93d91f620e316a91f4b49958513bb9d567450bea39400ddc72bb9a386": {
+      "digests": [
+        "e78d7bd0b30b451e306f4d8c910d21531b720c7077476fa6bbed675506b35c25",
+        "a5109fd567d5616d5281900de4b81bfef112057463e2a0a9afdce849a407b399",
+        "abe6ebd59b039d86b7088aeb55d07d5c37c9eb0a0d6464d5816168e2247de5e3",
+        "9e9bf13253229b3545b87602348757beeecc26bc3f2a54dfb2e25bbf596c229b",
+        "9127b6f65b871d714457db239f47cf51d5e289167e6e9ff9983e7294a4c059f3",
+        "81f0ca51d054bffa1f981de20ad50ddc4cb36a9c56e4d0043e25f3d2ceba75fb",
+        "3e6fa4cb267429fed571717226de44a6332dcd1b2e4453ae6c061bd2ee512ca5"
+      ]
+    },
+    "dbb5577b161488eeb490d619ecbe6ba9dc891a49805b57a81607300587e6f76c": {
+      "digests": [
+        "ca103cccb5aed89c4e4b650265e1df802dfd5ec2191fc55ca974e08d57fa2a4b",
+        "1a306f0bff612a23082159834fe70df584509d9fc02d07b32de89026598a03bd",
+        "e7019584a2005f6c3f6cadf71483b13c10d066bb8727c5b7e21365cb8ae02766",
+        "b749befabab478f9603953e8c9e798bb41b4bc6d74a84715e222449e32e7676f",
+        "0c776686489a4d00116f7de0945a96d24e3da64c5dfd14a49e62b1d0073053e7",
+        "5c8f2b10397554c2a9878f5ab0d666e8f931974bbbf543e6fb8ea5eab72185c6",
+        "cd4f07425b4ae4d733895126c203cf24913c7e35e0a50d138404aacf81333a8e"
+      ]
+    },
+    "455ec474f4c56bc836d0d29047fa7999dfcc35d32816e5c24185cfa04761eaa2": {
+      "digests": [
+        "d70c8672a0781487eb8c4315abe5321a1a9ae46dfa3e9d48261a9c29d53e74e3",
+        "da785dcea4a939ebf5a185d30188b108837174d861e8496a86ab028d15f0eff6",
+        "9c2bc224fde4d9ae328bc7381d1d72f048dac7c71f0e3715ebcc586c0e97841e",
+        "7bd9958a78cfddc7c1b06d9c8d72797cb216b5f690598cefeea5f970f1fd5df7",
+        "ea8033b6eb446af6e5de6c7643c6aecb50d4649de15f0e174072c327f839ebf2",
+        "3d78d81e0115be45b7d828dcaaa6349e543003bfe0c2a72bb9b9d7b5855e40ae",
+        "ae5d4d8b460dea69890c0d25dae0e84b7d722f2b424bfe7061360a09ab3b17d8"
+      ]
+    },
+    "21834d2542e10cdd53278bdca6b861d43996e406c294f8545b415c074372df6d": {
+      "digests": [
+        "281596cc8036d09dbacdb726b65ae754cd43ca2134ee7e4c77148fae20c21b24",
+        "2a7d1891b97423dabd828e0185df2a1c24b99828ae711fde78d81ee97bed5862",
+        "23ba3241415d55d720fd36e4fa48744f0fadc4e6019ed6960896f0b897de488e",
+        "6d02189053b542cc9b1db62384cc126bcca573f27a8e53b65f532887460f8669",
+        "3617fe7211e251eb306e6f033d8866e0a5766e0e04e197cd052e51fa5af3fa39",
+        "2f943b5577af4b319c9decfeb10fc9e942b8ea73f25427d3ddd9311611302a2e",
+        "ce8c75c1e3c01dfd6f31daf6f58a539be332aa4556e957b854e2e90ed794aaab"
+      ]
+    },
+    "00e51bda75c6f2ce99dd1e9059720c4da06d6a6d36aad1e545251979f1db5354": {
+      "error": {
+        "message": "only assignments to new local names are allowed",
+        "frames": [
+          [
+            "parse_score",
+            103
+          ]
+        ],
+        "line": 4,
+        "col": 4,
+        "kind": "AugAssign"
+      }
+    }
+  },
+  "python": "3.12.1"
+}

@@ -1,0 +1,16 @@
+{
+  "revision": "878f6039632aff3119e98c9f0a93954716e17e56",
+  "files": {
+    "tools/revision_agent.py": "7584ce96866d45533812b63e3d02fb1dab44b8167a9df7e126a979b97cb97487",
+    "tools/mlx_agent.py": "e1155315e3c19407aef24cf5aa12f2cb3f5c2e9469813708e15bd0d18778115a",
+    "results/v13/analysis.json": "292dc9f4775270cdd980391ba8defd51cebe9b11b77071b25d626aea09fc6870",
+    "results/v13/generation.json": "8b85f6c6742d2a79d98b254dcf60a8de1ca310d1865715d15c1215b4eb00d421",
+    "results/v13/replay.json": "3750dc5e2b63870290a8668108bb815b2adf3bd26962a4a68c741b84325291b6",
+    "tasks/frontier-program/environment/arena.py": "8c1409dad652d6dcbb805a8ca81196dbb7c0968c1f025083c09cbad140f49470",
+    "tasks/frontier-program/environment/program.py": "adb33cf4a2e83f691e5da78a6d26103b81d72b5693f4b671d99a25bf5b3f3dfa",
+    "tasks/frontier-program/tests/cases.json": "10b7797bfc60f3e218902c8bd5d5fa6480fc536bb06e7b83a945c2755d236f0e",
+    "tasks/frontier-program/instruction.md": "3a6b84b543ca0beb71eca11959a559b94655c505b0d5519858039ec59326d01a",
+    "tasks/frontier-program/tests/verify.py": "bcff96b91ec89f778a9a63e2c1beb59820648e8eaf0a8c842d5d93e0dfe1f8cc",
+    "LICENSE": "9ed45b534ca59137ed4179198076f384275f888cca34346076d2bd864f399636"
+  }
+}

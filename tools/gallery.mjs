@@ -19,6 +19,8 @@ const choices=[
   ['?flight=perf&course=dev&airSeed=620005#flight-lab','620005'],['?course=slalom_loop&airSeed=910008#flight-lab','910008'],
   ['#reflex-forge','29/32'],['?rfSeed=404&rfPolicy=gen0#reflex-forge','101,532'],
   ['?rfPolicy=lab-swing&rfSeed=505&rfLayout=ceiling&rfCompare=1#reflex-forge','32/32'],
+  ['#frontier-program','5,952'],['?frontierPair=18&frontierStep=1627#frontier-program','5,952'],
+  ['?frontierVersion=feedback&frontierStep=5#frontier-program','5,952'],
   ['#q4flight','1,600'],['?q4Mode=zero#q4flight','64/64'],['?q4Mode=tight#q4flight','94'],
   ['?q4Mode=slit&q4At=2193&q4Cam=slot#q4flight','3,392/3,392'],['?q4Mode=slit-tight&q4At=5313&q4Cam=slot#q4flight','2.180'],
   ['#ocr','1,073'],

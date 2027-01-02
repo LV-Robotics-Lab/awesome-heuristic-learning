@@ -143,6 +143,7 @@ window.labCases = {
   tanks:['Cascaded tanks','级联水箱','Cascaded tanks','80 B weights','tanks'],
   backflip:['Backflip','单腿后空翻','Hopper-v5','223 B','physics'],
   'flight-lab':['QuadRace','四旋翼竞速','Xijie Huang','100 Hz','flight-lab'],
+  'frontier-program':['Frontier flight','室内探索','InfronAI','115 moves','frontier-program'],
   'reflex-forge':['Cargo drone','吊运无人机','zxem · Lab','ReflexForge','reflex-forge'],
   q4flight:['Q4 · Flight','Q4 · 特技飞行','ZHT1235456','1 kHz','q4flight'],
   skydio:['Skydio X2 flips','Skydio X2 连续前翻','Skydio X2','236 B','skydio'],
