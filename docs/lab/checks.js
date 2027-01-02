@@ -329,6 +329,24 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     '同一个 IDA* 求解器每盘最多展开 4,000,000 个节点。分组查表能更准确地估计还需移动多少步的下界。'),
     t('The authors report 52, 87 and 100 solutions on the 100 Korf boards. Their generated set yielded 60, 88 and 98. Building the tables costs extra time and memory.', '作者报告三个版本在 100 道 Korf 题中分别解出 52、87、100 道，在随机生成的 100 道题里解出 60、88、98 道。预先建表需要另外的时间和内存。'),
     'kori-puzzle15/README.md','kori-puzzle15/verified.json');
+  if(id==='kori-falkenauer')return row(t('Can one more box be emptied?', '还能再省一个箱子吗？'),
+    t('All 384 browser layouts passed the original checker. With identical stopping decisions, native C++ matched each box, item and search count. The authors allowed 85 ms of CPU time. The browser uses elapsed time, so counts can vary.',
+      '浏览器算出的 384 组装箱方案都通过原校验器。固定停止时机，原生 C++ 逐箱、逐件及搜索次数均一致。作者按 85 毫秒 CPU 时间计时，浏览器按实际经过时间计时，结果会有波动。'),
+    t('Repair reached the volume bound on 56/64 uniform and 64/64 triplet cases in Chrome. The authors report 54/64 and 64/64.',
+      'Chrome 中修复法在均匀组 56/64 题、三元组 64/64 题达到体积下界。作者记录分别为 54/64 和 64/64。'),
+    'kori-falkenauer/README.md','kori-falkenauer/verified.json');
+  if(id==='kori-sets')return row(t('What makes a cheaper cover?', '怎样降低覆盖成本？'),
+    t('The authors report that screening sets by the cost of each new requirement increased reference hits from 31 to 44 in 66 trials. On 75 cuts, combining parts of solutions reduced the mean gap from 1.319% to 1.219%.',
+      '作者报告，按每项新增覆盖的成本筛选集合，66 次中达到参考值的次数从 31 提升至 44。在 75 次图划分中，组合不同解的局部结果将平均差距从 1.319% 缩小到 1.219%。'),
+    t('Chrome reached 41 → 48 covers at 60 ms and 1.157% → 1.001% on cuts at 70 ms. Given the same stopping points, native C++ matched every choice and objective across all 564 runs.',
+      'Chrome 实测集合覆盖在 60 毫秒内命中 41 → 48 次，最大割在 70 毫秒内差距为 1.157% → 1.001%。固定停止时机，564 次选择顺序及目标值与原生 C++ 一致。'),
+    'kori-sets/README.md','kori-sets/verified.json');
+  if(id==='kori-graphs')return row(t('Which graphs benefit?', '哪些图能从中受益？'),
+    t('The authors report 62 → 71 reference hits on 132 coloring runs. Their 102 clique runs went from 84 to 101 hits. Each comparison uses its own graphs and time budget.',
+      '作者报告 132 次着色的参考值命中数从 62 增至 71，102 次最大团搜索从 84 增至 101。两项实验各用一组测试图和对应时间预算。'),
+    t('All 804 browser solutions passed feasibility checks. At 150 ms the two coloring methods hit 61 and 72 targets. With 180 ms for cliques, the browser hit 85 and 90. Large spectral decompositions took longer here.',
+      '浏览器 804 次运行的解均通过可行性检查。限时 150 毫秒，两种着色法分别命中 61 和 72 次。最大团限时 180 毫秒，分别命中 85 和 90 次。浏览器分解大矩阵耗时较长。'),
+    'kori-graphs/README.md','kori-graphs/verified.json');
   if(id==='kori-bandit')return row(t('When is it worth trying an arm again?', '什么时候该回头再试？'),
     t('Four C++ policies face six changing reward schedules across 128 seeds. With a shared stream of random draws, the browser and native C++ agreed on all 61,440,000 choices and rewards. The author’s scores use a separate stream.',
     '4 种 C++ 策略、6 组变化的奖励概率，每组 128 个种子。用相同随机数驱动奖励时，浏览器与原生 C++ 的 61,440,000 次选择及奖励完全一致。作者的原始成绩另列。'),
@@ -477,6 +495,18 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('With both sensors and a 0.9 m/s request, native Python and Chrome passed 78/78 starts. Arrival times matched on 76. Chrome ran 67,663 ticks and 270,652 physical steps. Enabling the trace preserved every recorded state and command. The author’s V12 benchmark uses different courses.',
       '双传感器、期望速度 0.9 米每秒时，原生 Python 和 Chrome 均通过 78/78 个开局，76 局用时一致。Chrome 运行了 67,663 拍、270,652 个物理步。开关追踪，记录的状态与指令逐项一致。作者的 V12 榜单使用另外的场地。'),
     'g1nav/README.md','g1nav/trials.csv');
+  if(id==='olympics')return row(t('Did the faster runner finish?', '跑得更快，还能跑完吗？'),
+    t('Across 32 held-out starts, A436 finished 32 and C321 finished 30. The browser reproduced both C321 failures, leaving the lane and a knee hitting the track. Finish times differed by up to 37 ms for A436 and 60 ms for C321.',
+      '在 32 个保留开局上，A436 全部完赛，C321 完赛 30 次。浏览器复现了 C321 的两次失败，分别是跑出赛道和膝盖触地。完赛时间最大偏差分别为 37 和 60 毫秒。'),
+    t('The default start comes from development. Across all 66 runs, native Python evaluated on the same observations matched 1,520,996 joint targets within 2.23 × 10⁻¹⁶ rad.',
+      '默认开局取自开发集。共 66 次跑步，原生 Python 读取相同观测，1,520,996 个目标角与浏览器的差距均低于 2.23 × 10⁻¹⁶ 弧度。'),
+    'olympics/README.md','olympics/verified.json');
+  if(id==='code-general-tracking')return row(t('G1 · Three squats in eight seconds','G1 · 八秒深蹲三次'),
+    t('Across 400 steps, tracing preserved every pose, velocity and motor target in Chrome. The largest error on any pelvis axis was 1.06 mm in Chrome and 1.34 mm with the author’s native build.',
+      '在 Chrome 中开关跟踪，400 步的位姿、速度和目标角完全一致。骨盆单轴最大误差在 Chrome 中为 1.06 毫米，按作者给定配置原生编译为 1.34 毫米。'),
+    t('The feet start at the contact threshold. The largest command difference was 0.0965 rad, falling below 0.000006 rad with strict native floating point. This is the built-in C world. In our extra side test, the peak reached 27.87 mm and the final error fell to 1.75 mm.',
+      '起步时脚底恰在接触阈值上。最大指令差为 0.0965 弧度，原生端改用严格浮点编译后低于 0.000006 弧度。使用作者内置 C 环境，另加侧向扰动后，峰值达到 27.87 毫米，结束时降至 1.75 毫米。'),
+    'code-general-tracking/README.md','code-general-tracking/verified.json');
   if(id==='boneseed')return row(t('G1 · 6 seconds of motion tracking','G1 · 6 秒参考动作跟踪'),
     t('Chrome completed 300 control ticks and 1,200 MuJoCo steps. All 228,900 inputs and 8,700 motor targets matched native Python and C to within 10⁻⁹. Joint RMS error against the reference was 0.01689 rad. The largest pelvis height error was 50.50 mm.',
       'Chrome 完成了 300 次控制和 1,200 个 MuJoCo 物理步。全部 228,900 个输入与 8,700 个电机目标同原生 Python 和 C 的最大差小于 10⁻⁹。对参考动作的关节角均方根误差为 0.01689 弧度，骨盆最大高度差为 50.50 毫米。'),

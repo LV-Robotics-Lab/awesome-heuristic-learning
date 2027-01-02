@@ -1367,7 +1367,11 @@
         "The sprint study connects a knee strike to a revised transition between gaits and tests both controllers on the same starts.",
         "短跑实验从膝盖触地追溯到步态切换，并用相同开局测试两套程序。"
       ]
-    }
+    },
+    "note": [
+      "Choose either runner on the same start. The first example is a development case. The 32 comparison starts appear separately. The browser runs the 25 m event in MuJoCo.",
+      "在相同起点切换两个版本。默认展示一组开发开局，32 组对照开局单独列出。浏览器在 MuJoCo 里运行 25 米短跑项目。"
+    ]
   },
   {
     "id": "walk977",
@@ -3244,16 +3248,16 @@
     "author": "Jingbo Wang",
     "year": 2026,
     "summary": [
-      "An AI-written motion tracker for Unitree G1 estimates body state and optimizes a plan online, without a neural policy.",
-      "AI 编写的 G1 动作跟踪器估计躯干状态并在线优化控制计划，执行不依赖神经策略。"
+      "How can G1 follow three squats with 2 kg more in its torso than its controller expects? Watch the controller compare plans every 20 ms.",
+      "躯干比预期重 2 千克，G1 如何连续完成三次深蹲？观察控制器如何每 20 毫秒比较一次动作计划。"
     ],
     "detail": [
-      "The controller reads joints, IMU, its previous command and a 0.9 s reference preview, with a Riccati preview and a 0.4 s iLQR rollout. It runs every 20 ms; reported compute is 5–7 ms on one core. The authors report 169, 163 and 162 of 194 ten-second LAFAN1 motion windows kept, versus 159 for SONIC. These are three sensitivity cases (changed cost weight or evaluator), not identical repeated trials.",
-      "控制器读取关节、IMU、上次指令及 0.9 秒参考动作，通过 Riccati 预览和 0.4 秒 iLQR 预测完成在线优化。每 20 ms 更新，作者报告单核计算耗时 5–7 ms。194 段十秒 LAFAN1 动作窗口中，三种设置分别通过 169、163、162 段，SONIC 为 159 段；三种设置改变代价权重或评测器，不是相同设置的重复试验。"
+      "The example runs in the authors’ C simulator. The tracker reads joint and inertial sensors, its last command and 0.9 s of reference motion. It estimates pelvis motion and tests a correction over the next 0.4 s. A separate gallery test adds 0.15 m/s of lateral velocity at 2.50 s.",
+      "示例在作者的 C 仿真环境中运行。控制器读取关节、惯性传感器、上次指令和未来 0.9 秒的参考动作，估计骨盆运动，在 0.4 秒的预测窗口内检验修正方案。网页另提供一次扰动实验，在 2.50 秒将侧向速度增加 0.15 米/秒。"
     ],
     "note": [
-      "Perfect sensors, reference-matched initial pose and velocity, no push disturbances or real-robot test. The 194 windows come from 24 named recordings; without the 30 scheduled fall/get-up windows, code retains 148–152 of 164 versus SONIC 153. Tracking a get-up reference is not push recovery. Source is publicly viewable but all rights are reserved until a license is selected.",
-      "理想传感器，初始姿态和速度与参考匹配，未测外力扰动及真机。194 个窗口来自 24 段有名源记录；排除 30 个预设摔倒爬起窗口后，代码通过 148–152/164，SONIC 为 153/164。跟踪爬起参考动作不等于从突发扰动中恢复。源码可公开阅读，但选定许可证之前保留所有权利。"
+      "In a separate MuJoCo study, the authors report 169, 163 and 162 passes out of 194 LAFAN1 windows across three sensitivity settings, against 159 for SONIC. Excluding 30 fall and get-up windows gives 148–152/164 versus 153/164. The study used perfect sensors and matched initial conditions. The gallery fetches the tracker directly from the authors.",
+      "作者另在 MuJoCo 中评测 194 段 LAFAN1 动作。三种权重或评测设置分别通过 169、163 和 162 段，SONIC 通过 159 段。排除 30 段摔倒和爬起动作后，分别为 148–152/164 和 153/164。该评测使用理想传感器及匹配的初始条件。网页直接从作者仓库读取控制器。"
     ],
     "links": {
       "Code": "https://github.com/wangjingbo1219/Code-General-Tracking",
@@ -7301,6 +7305,43 @@
     }
   },
   {
+    "id": "hl-ecg-templates",
+    "category": "recognition",
+    "year": 2026,
+    "name": [
+      "HL-ECG · Beat templates",
+      "HL-ECG · 心拍模板"
+    ],
+    "author": "Weihao Zhang",
+    "summary": [
+      "A program turns a 12-lead ECG into beat templates and other features. Two stages of ridge regression score 76 labels.",
+      "程序把十二导联心电信号转换成心拍模板等特征，用两阶段岭回归为 76 个标签评分。"
+    ],
+    "links": {
+      "Code": "https://github.com/ZeroDevi1/HL-ECG/blob/688f9e9ab75b9aec89d4e4be58913091971911d2/scripts/hl_features.py",
+      "Solver": "https://github.com/ZeroDevi1/HL-ECG/blob/688f9e9ab75b9aec89d4e4be58913091971911d2/scripts/hl_solver.py",
+      "Iterations": "https://github.com/ZeroDevi1/HL-ECG/blob/688f9e9ab75b9aec89d4e4be58913091971911d2/results/hl_dev_iterations_v2.json",
+      "Tests": "https://github.com/ZeroDevi1/HL-ECG/blob/688f9e9ab75b9aec89d4e4be58913091971911d2/results/final_fold10_report.json",
+      "Report": "https://github.com/ZeroDevi1/HL-ECG/blob/688f9e9ab75b9aec89d4e4be58913091971911d2/README.md#L15"
+    },
+    "detail": [
+      "The author fitted on PTB-XL folds 1–8, made feature changes using fold 9 and reported results on fold 10. The standard 12-lead configuration reached a reported AUROC of 0.9250 across 71 statements.",
+      "作者用 PTB-XL 的第 1–8 折拟合，第 9 折反馈指导特征修改，在第 10 折评测。标准十二导联配置在 71 个标签上的 AUROC 报告值为 0.9250。"
+    ],
+    "note": [
+      "The other five outputs describe label groups. These are research benchmark measurements. The fitted weights occupy space alongside the feature code.",
+      "另五个输出对应标签组。结果来自研究基准，拟合的权重也占用代码以外的空间。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/ZeroDevi1/HL-ECG/blob/688f9e9ab75b9aec89d4e4be58913091971911d2/README.md#L15",
+      "why": [
+        "The author documents successive feature designs and their development scores before applying the final readout to fold 10.",
+        "作者记录了各轮特征设计和开发集分数，随后用最终方案评测第 10 折。"
+      ]
+    }
+  },
+  {
     "id": "medical-series-hl",
     "category": "recognition",
     "name": [
@@ -9033,6 +9074,70 @@
       "why": [
         "The search and repair code uses execution evidence. A pretrained model proposes the edits and perception APIs remain in the loop.",
         "搜索和修复代码使用执行反馈。预训练模型提出改动，运行时还会调用感知接口。"
+      ]
+    }
+  },
+  {
+    "id": "npaka-curling",
+    "category": "control",
+    "year": 2027,
+    "author": "Hidekazu Furukawa",
+    "name": [
+      "Robot curling",
+      "机器人冰壶"
+    ],
+    "summary": [
+      "A robot arm sends a stone toward a target. After six rounds of edits by Codex, the author reports an increase from 11% to 93% on matched validation trials.",
+      "机械臂把冰壶推向靶心。作者展示了 Codex 六轮修改前后的同开局对比，验证成功率从 11% 提高到 93%。"
+    ],
+    "detail": [
+      "On 500 unused starting conditions the reported success rate was 94.2%. The video shows a simulation. The post gives no source code, scoring radius or trial log.",
+      "作者另报 500 个未使用开局上成功率为 94.2%。视频展示仿真结果，原帖未给出控制代码、得分半径或逐次记录。"
+    ],
+    "links": {
+      "X": "https://x.com/npaka123/status/2139417829137076387"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/npaka123/status/2139417829137076387",
+      "why": [
+        "The author describes Codex improving the control program through heuristic learning and compares the two versions on matched starts.",
+        "作者称 Codex 通过启发式学习改进控制程序，展示了相同起点的改前改后结果。"
+      ]
+    }
+  },
+  {
+    "id": "hl-gymtorax",
+    "category": "control",
+    "year": 2027,
+    "name": [
+      "Gym-TORAX · Scoring a controller",
+      "Gym-TORAX · 控制器的评估"
+    ],
+    "author": "travisergodic",
+    "summary": [
+      "A coding agent studied failed simulation traces and revised a controller. The reported ranking depends on how the evaluator rewards a successful run.",
+      "编程智能体检查仿真失败轨迹，迭代修改控制器。怎样给成功回合计分，会影响方法的排名。"
+    ],
+    "links": {
+      "Study": "https://github.com/travisergodic/torax-heuristic-learning/blob/b4150e5c702c6a35d6e65636d8fa795905bcab02/docs/iteration_notes.md",
+      "Scores": "https://github.com/travisergodic/torax-heuristic-learning/blob/b4150e5c702c6a35d6e65636d8fa795905bcab02/results/summary.md",
+      "Report": "https://github.com/travisergodic/torax-heuristic-learning/blob/b4150e5c702c6a35d6e65636d8fa795905bcab02/README.md#L1-L9"
+    },
+    "detail": [
+      "The authors report a benchmark return of 5.37 and an audited score of 3.918 for Tier A. Tier B scored 5.13 and 4.938 with a larger action space. The two measures rank the versions differently.",
+      "作者报告 Tier A 基准回报为 5.37，审计分数为 3.918。动作空间更大的 Tier B 两项分别为 5.13 和 4.938。两套标准给出不同的排序。"
+    ],
+    "note": [
+      "These are deterministic simulations. Tier A shares the baselines’ action space. Before freezing Tier B the authors used six variants to screen for failed episodes.",
+      "数据来自确定性仿真。Tier A 与基线使用相同的动作空间。Tier B 冻结前，作者用六个变体筛查是否出现回合失败。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/travisergodic/torax-heuristic-learning/blob/b4150e5c702c6a35d6e65636d8fa795905bcab02/README.md#L1-L9",
+      "why": [
+        "The authors explicitly describe a feedback loop from simulations to revised programs and document the rejected changes.",
+        "作者明确描述了根据仿真反馈改写程序的过程，并记录了未采纳的改动。"
       ]
     }
   },
@@ -12806,6 +12911,119 @@
     }
   },
   {
+    "id": "kori-falkenauer",
+    "category": "algorithms",
+    "name": [
+      "Bin packing · Emptying a box",
+      "装箱 · 少用一只箱子"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "A half-empty box can be hard to remove. Choose which other boxes to unpack so every piece fits back into fewer boxes.",
+      "要省掉一只半空的箱子，还得拆开哪些箱子，才能把所有物品重新放下？"
+    ],
+    "detail": [
+      "The program starts with the same decreasing-size packing in each trial. On uniform instances it redistributes pieces across boxes. On triplet instances it looks for the combinations that will be hardest to complete.",
+      "每次先按尺寸降序安排物品。面对均匀样本，程序跨箱重排。碰到三元组样本，它优先确定最难配齐的组合。"
+    ],
+    "note": [
+      "The study reports how often the solution reaches a lower bound based on the total volume. The search stops after an attempt, so actual time can exceed the target.",
+      "论文记录达到总体积下界的次数。搜索在一次尝试结束时检查时间，实际耗时可能超过目标。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/packing/pack.cpp",
+      "Repair": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/packing/repair.hpp",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/supplement/packing.csv",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/packing/USAGE.md",
+      "Study": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/supplement/README.md#L66"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/supplement/README.md#L66",
+      "why": [
+        "Paired tests compare the initial placement, repeated matching and a repair rule on held-out instances.",
+        "作者在留出题上对照初始装箱、重复配对和拆箱修复。"
+      ]
+    }
+  },
+  {
+    "id": "kori-sets",
+    "category": "algorithms",
+    "name": [
+      "Weighted set cover and Max-Cut",
+      "加权集合覆盖与最大割"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "Which group of offers covers every requirement at the lowest cost? Where should a graph be split to separate the greatest weight of edges?",
+      "怎样以最低总价满足所有要求？把一张图分成两侧，怎样让跨边权重最大？"
+    ],
+    "detail": [
+      "For set cover, the program rules out sets that are too expensive for the number of new requirements they cover. For Max-Cut, it finds where two partitions disagree and chooses a side for each connected piece.",
+      "集合覆盖按新满足的需求数计算单价，先筛掉过贵的候选。最大割从两个方案的差异中找出连通分量，分别决定如何组合。"
+    ],
+    "note": [
+      "The authors tested four methods per task. The two experiments use different benchmarks and time limits. The viewer recomputes each solution from its instance and seed.",
+      "作者在每个任务上分别测试四种方法。两个任务的基准和时间限制不同。网页根据所选实例和种子重新求解。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/cover.cpp",
+      "Max-Cut": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/cut.cpp",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/USAGE.md",
+      "Cover trials": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/cover.csv",
+      "Cut trials": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/cut.csv",
+      "Study": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L100-L101"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L100-L101",
+      "why": [
+        "The authors compare changes to the selection and recombination rules at a fixed budget per task.",
+        "作者在每项任务固定的时间预算内，比较选择和重组规则修改前后的结果。"
+      ]
+    }
+  },
+  {
+    "id": "kori-graphs",
+    "category": "algorithms",
+    "name": [
+      "Graph coloring & maximum clique",
+      "图着色与最大团"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "Can a chessboard pattern help assign colors? Can a first pass over a graph narrow the search for a large group of mutual neighbors?",
+      "能用棋盘的规律来分配颜色吗？寻找互相连接的一组顶点时，能否先筛掉一些候选？"
+    ],
+    "detail": [
+      "The authors compare a general coloring search with a version that exploits symmetry on queen graphs. A separate experiment screens candidate vertices before searching for a clique. The two tasks have different test graphs.",
+      "着色实验比较通用搜索与利用皇后图对称性的方法。最大团实验先筛选候选顶点再搜索。两项任务各有一组测试图。"
+    ],
+    "note": [
+      "The authors use three seeds per coloring graph and three relabelings per clique graph. A hit means the objective matches the reference for that graph. The time budget makes results sensitive to hardware.",
+      "每张着色图使用三个种子，每张最大团图使用三组重编号。命中表示达到该图的参考值。限时搜索会受硬件影响。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/color.cpp",
+      "Clique": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/search.cpp",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/USAGE.md",
+      "Color": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/color.csv",
+      "Search": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/clique.csv",
+      "Study": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L98"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L98",
+      "why": [
+        "The authors evaluate changes to the search rule against the same budgets, then isolate the contribution of a family of graphs.",
+        "作者在同一时间预算下比较对搜索规则的修改，并单独统计一类图的贡献。"
+      ]
+    }
+  },
+  {
     "id": "kori-mapf",
     "category": "algorithms",
     "name": [
@@ -15002,6 +15220,118 @@
       "why": [
         "Kori tests a repair for a known failure of two published classifiers. It uses only the received pixels to estimate an integer shift.",
         "Kori 针对两个公开分类器遇到平移就容易出错的问题测试了一种修正方法，只根据收到的像素估算整数位移。"
+      ]
+    }
+  },
+  {
+    "id": "robust-mnist",
+    "category": "recognition",
+    "year": 2027,
+    "name": [
+      "Robust MNIST · Damaged digits",
+      "Robust MNIST · 受损数字"
+    ],
+    "author": "Kamer Ali Yuksel",
+    "summary": [
+      "A horizontal line can turn one digit into another. A coding agent studied failed predictions and revised the image repair rules before fitting a kernel classifier.",
+      "一条横线就可能让数字变样。编程智能体检查错例，调整图像修复规则，随后拟合核分类器。"
+    ],
+    "links": {
+      "Code": "https://github.com/kayuksel/robust-mnist/blob/f6a203509d9b4d7872dda1ebbca9a87a0b82fbb6/program2027v2.py",
+      "Fit": "https://github.com/kayuksel/robust-mnist/blob/f6a203509d9b4d7872dda1ebbca9a87a0b82fbb6/fit_v2.py",
+      "Test": "https://github.com/kayuksel/robust-mnist/blob/f6a203509d9b4d7872dda1ebbca9a87a0b82fbb6/results/rmb2027v2__test.json",
+      "Exam": "https://github.com/kayuksel/robust-mnist/blob/f6a203509d9b4d7872dda1ebbca9a87a0b82fbb6/results/rmb2027v2__exam.json",
+      "Frozen": "https://github.com/kayuksel/robust-mnist/blob/f6a203509d9b4d7872dda1ebbca9a87a0b82fbb6/FROZEN.txt",
+      "Report": "https://github.com/kayuksel/robust-mnist/blob/f6a203509d9b4d7872dda1ebbca9a87a0b82fbb6/README.md#L3-L15"
+    },
+    "detail": [
+      "The program extracts stroke orientations from several views. When two closely ranked digits belong to a confusable group it blends in a specialist. The author reports 99.55% accuracy on clean MNIST and 98.22% averaged over the 15 MNIST-C corruptions.",
+      "程序从多个视图提取笔画方向。最靠前的两个候选容易混淆时，它会引入专门区分这组数字的模型。作者报告干净 MNIST 准确率为 99.55%，MNIST-C 的 15 种干扰平均为 98.22%。"
+    ],
+    "note": [
+      "The three fitted banks count toward the model size. The author describes how the development corruptions informed the repair rules and reports a separate exam.",
+      "三组拟合参数都占用存储。作者说明了开发集干扰类型如何影响修复规则，另报一组独立考题。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/kayuksel/robust-mnist/blob/f6a203509d9b4d7872dda1ebbca9a87a0b82fbb6/README.md#L3-L15",
+      "why": [
+        "The development log links errors on changed images to edits of the decision program. Its fitted parameters come from kernel ridge regression.",
+        "开发记录将图像受损后的错例与程序修改关联起来。模型参数来自核岭回归。"
+      ]
+    }
+  },
+  {
+    "id": "hl-hsi",
+    "category": "recognition",
+    "year": 2027,
+    "name": [
+      "HL-HSI · Hyperspectral maps",
+      "HL-HSI · 高光谱分类图"
+    ],
+    "author": "echi-Zhang",
+    "summary": [
+      "Given five labeled pixels per class, infer the remaining labels from the spectra and shapes of nearby regions.",
+      "每类只标注五个像素，根据光谱和邻近区域形状推断其余像素的类别。"
+    ],
+    "links": {
+      "Code": "https://github.com/echi-Zhang/HL-HSI/blob/71366d094a7e876324e170f312fbbe9f1b40d607/solution.py",
+      "Protocol": "https://github.com/echi-Zhang/HL-HSI/blob/71366d094a7e876324e170f312fbbe9f1b40d607/README.md#L140",
+      "Scores": "https://github.com/echi-Zhang/HL-HSI/blob/71366d094a7e876324e170f312fbbe9f1b40d607/README.md#L63-L75",
+      "Splits": "https://github.com/echi-Zhang/HL-HSI/blob/71366d094a7e876324e170f312fbbe9f1b40d607/splits_5shot.zip",
+      "Report": "https://github.com/echi-Zhang/HL-HSI/blob/71366d094a7e876324e170f312fbbe9f1b40d607/README.md#L14-L20"
+    },
+    "detail": [
+      "The program fits two kernel ridge predictors and propagates their scores over graphs of image regions. Across ten splits the authors report 77.57% mean overall accuracy on Indian Pines and 95.51% on Salinas.",
+      "程序拟合两个核岭预测器，在按图像区域构造的图上传播分数。作者报告十次划分的平均总体准确率，Indian Pines 为 77.57%，Salinas 为 95.51%。"
+    ],
+    "note": [
+      "The full unlabeled scene is available during fitting. Each scene and split has its own fitted parameters. Performance on an entirely new scene is a separate question.",
+      "拟合时可读取整幅无标签场景，每个场景的每次划分都单独拟合参数。这组数字不能衡量迁移到全新场景的表现。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/echi-Zhang/HL-HSI/blob/71366d094a7e876324e170f312fbbe9f1b40d607/README.md#L14-L20",
+      "why": [
+        "The authors describe heuristic learning in the design of the spectral and spatial rules. They also publish the fitting and label propagation steps.",
+        "作者将光谱和空间规则的设计归入启发式学习，公开了拟合和标签传播步骤。"
+      ]
+    }
+  },
+  {
+    "id": "hl-webxtract",
+    "category": "recognition",
+    "year": 2026,
+    "name": [
+      "HL-WebXtract · Finding the article",
+      "HL-WebXtract · 正文提取"
+    ],
+    "author": "lyra-one",
+    "summary": [
+      "Which parts of a page belong in the article? Over 37 generations the author revised rules that score document structure and link density, remove boilerplate and extract Markdown.",
+      "网页的哪些内容属于正文？作者经过 37 代迭代，调整页面结构评分、链接密度和去除模板内容的规则，提取 Markdown。"
+    ],
+    "links": {
+      "Code": "https://github.com/lyra-one/hl-webxtract/blob/ca08c97d28159acc0e7edece7bfacc7008bb3fe8/src/hl_extract.mjs",
+      "Benchmark": "https://github.com/lyra-one/hl-webxtract/blob/ca08c97d28159acc0e7edece7bfacc7008bb3fe8/benchmarks/run_benchmarks.mjs",
+      "Examples": "https://github.com/lyra-one/hl-webxtract/blob/ca08c97d28159acc0e7edece7bfacc7008bb3fe8/benchmarks/clipbench20_manifest.json",
+      "Report": "https://github.com/lyra-one/hl-webxtract/blob/ca08c97d28159acc0e7edece7bfacc7008bb3fe8/README.md#L30",
+      "Contribution": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/pull/1"
+    },
+    "detail": [
+      "On 511 held-out WCXB pages the authors report a body F1 of 0.8488 and article detection accuracy of 66.5%. On the separate 20-page ClipBench set they report a body F1 of 0.9727.",
+      "作者在 WCXB 的 511 个保留页面上报告正文 F1 为 0.8488，文章检测准确率为 66.5%。另在 ClipBench 的 20 个样例上报告正文 F1 为 0.9727。"
+    ],
+    "note": [
+      "The 12.65 KB figure measures the compressed parser, extractor and Markdown converter. The extension and test harness are separate.",
+      "12.65 KB 统计的是解析器、提取器及 Markdown 转换器的压缩大小。浏览器扩展和评测框架另计。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/pull/1",
+      "why": [
+        "The author describes 37 rounds of code changes against deterministic text extraction and regression tests.",
+        "作者说明了 37 代代码迭代如何利用确定性的正文提取和回归测试。"
       ]
     }
   },

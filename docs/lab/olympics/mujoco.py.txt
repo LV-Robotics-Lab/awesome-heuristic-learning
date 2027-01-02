@@ -1,0 +1,71 @@
+"""Bindings for the sprint event's MuJoCo calls in a Pyodide worker.
+
+The G1 and track are compiled once. Both lanes use the same surface friction
+and independent MjData. Every integration and contact query runs in MuJoCo.
+"""
+import json
+from types import SimpleNamespace
+import numpy as np
+from olympic_dynamics import execute, set_friction, layout
+
+meta = json.loads(layout)
+names = meta["names"]
+ids = {k: {name: i for i, name in enumerate(v) if name} for k, v in names.items()}
+mjtObj = SimpleNamespace(**{"mjOBJ_" + k.upper(): k for k in names})
+mjtObj.mjOBJ_CAMERA = "camera"
+
+def mj_name2id(model, kind, key):
+    return ids[kind].get(key, -1)
+
+def mj_id2name(model, kind, index):
+    return names[kind][index] or None
+
+class Model:
+    def __init__(self, lane, friction):
+        self.lane = lane
+        for k in ("nu","nq","nv","nbody","ngeom","nsite","nsensordata"):
+            setattr(self, k, meta[k])
+        for k in ("body_rootid","body_mass","geom_bodyid","actuator_trnid","key_ctrl",
+                  "jnt_qposadr","jnt_dofadr","actuator_ctrllimited","actuator_ctrlrange"):
+            setattr(self, k, np.asarray(meta[k]))
+        self.opt = SimpleNamespace(gravity=np.asarray(meta["gravity"]), timestep=meta["dt"])
+        self._bodies = [SimpleNamespace(name=s, id=i) for i,s in enumerate(names["body"])]
+        set_friction(lane, friction)
+
+    def body(self, x):
+        return self._bodies[ids["body"][x] if type(x) is str else x]
+
+class Track:
+    def __init__(self, lane, friction):
+        self.option = SimpleNamespace(timestep=meta["dt"])
+        self.lane, self.friction = lane, friction
+
+    def compile(self):
+        assert self.option.timestep == meta["dt"]
+        return Model(self.lane, self.friction)
+
+class MjData:
+    def __init__(self, model):
+        self.buf = np.zeros(meta["size"])
+        self.xfrc_applied = np.zeros((model.nbody,6))
+        self.ncon = 0
+        self.time = 0.
+        self.contact = []
+        for k,(i,j,shape) in meta["slots"].items():
+            setattr(self,k,self.buf[i:j].reshape(shape))
+
+    def sync(self, model, op):
+        execute(model.lane, op, self.buf)
+        self.time = float(self.clock[0])
+        self.ncon = int(self.clock[1])
+        self.contact = [SimpleNamespace(geom1=int(c[0]),geom2=int(c[1]),dist=c[2],pos=c[3:])
+                        for c in self.contacts[:self.ncon]]
+
+def mj_resetData(model, data):
+    data.sync(model, 'reset')
+
+def mj_forward(model, data):
+    data.sync(model, 'forward')
+
+def mj_step(model, data):
+    data.sync(model, 'step')

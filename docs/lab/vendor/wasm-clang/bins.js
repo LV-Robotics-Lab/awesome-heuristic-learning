@@ -1,0 +1,18 @@
+export const bins={
+  "clang": [
+    31214472,
+    "2a466f0e990329d3230b869d04fc20803eae96a7feb3a3f6c93e25a77b8aed1d"
+  ],
+  "lld": [
+    19490094,
+    "36419ed202011765222098d7701218378b67f634d50f0a4625059ae2c9860f48"
+  ],
+  "memfs": [
+    345442,
+    "2c72ee42bd9430029dda8c6bafc9f37143f6fe88d5f1ea950a70259ab748bcfe"
+  ],
+  "sysroot.tar": [
+    1617920,
+    "d854da519119398f2898fb8ea956d0f7bfc200a219332231dedb13e76392db50"
+  ]
+};

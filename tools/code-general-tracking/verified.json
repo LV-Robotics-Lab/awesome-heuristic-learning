@@ -1,0 +1,157 @@
+{
+  "source": "https://github.com/wangjingbo1219/Code-General-Tracking/tree/5fdd59a48c83a88990546993fa0f2bfb24b299e2",
+  "backend": "159.0.8154.113",
+  "durationSeconds": 8,
+  "dtSeconds": 0.02,
+  "steps": 400,
+  "worldSubsteps": 4000,
+  "addedMassKg": 2,
+  "controlValuesPerRun": 11600,
+  "unchangedWithTrace": true,
+  "example": {
+    "extraLateralVelocity": 0,
+    "chrome": {
+      "firstFootHeight": -5.377642775528102e-17,
+      "worstAxisMm": 1.0613064231212999,
+      "endAxisMm": 0.1892376819309094,
+      "smallestPelvisHeight": 0.6974591156914658,
+      "shortUpdates": 2,
+      "delayCount": 0,
+      "stops": 5200,
+      "calls": {
+        "Tracker.act": 400,
+        "Tracker._simulate": 800,
+        "Tracker._row": 445,
+        "Tracker._knot": 442,
+        "Tracker._cost": 800,
+        "Body.step": 400,
+        "Body.roll": 1200,
+        "riccati": 9242,
+        "g1_roll": 1200
+      }
+    },
+    "native": {
+      "firstFootHeight": 5.724587470723463e-17,
+      "worstAxisMm": 1.337900746624765,
+      "endAxisMm": 0.1896765318019078,
+      "smallestPelvisHeight": 0.6974600821022656,
+      "shortUpdates": 2,
+      "delayCount": 0,
+      "stops": 5200,
+      "calls": {
+        "Tracker.act": 400,
+        "Tracker._simulate": 800,
+        "Tracker._row": 445,
+        "Tracker._knot": 442,
+        "Tracker._cost": 800,
+        "Body.step": 400,
+        "Body.roll": 1200,
+        "riccati": 9242
+      }
+    },
+    "strict": {
+      "firstFootHeight": -5.377642775528102e-17,
+      "worstAxisMm": 1.0613078535952614,
+      "endAxisMm": 0.1892405090226923,
+      "smallestPelvisHeight": 0.6974591073637044,
+      "shortUpdates": 2,
+      "delayCount": 0,
+      "stops": 5200,
+      "calls": {
+        "Tracker.act": 400,
+        "Tracker._simulate": 800,
+        "Tracker._row": 445,
+        "Tracker._knot": 442,
+        "Tracker._cost": 800,
+        "Body.step": 400,
+        "Body.roll": 1200,
+        "riccati": 9242
+      }
+    },
+    "vsNative": {
+      "pose": 0.004983935556496122,
+      "velocity": 0.11651363052469049,
+      "targetRad": 0.09647820253375791,
+      "targetStep": 8
+    },
+    "vsStrict": {
+      "pose": 0.0000010246183391544785,
+      "velocity": 0.00003711427305272061,
+      "targetRad": 0.000005683630436070786,
+      "targetStep": 13
+    }
+  },
+  "lateral": {
+    "extraLateralVelocity": 0.15,
+    "chrome": {
+      "firstFootHeight": -5.377642775528102e-17,
+      "worstAxisMm": 27.866479668031555,
+      "endAxisMm": 1.751604095365864,
+      "smallestPelvisHeight": 0.6974591156914658,
+      "shortUpdates": 27,
+      "delayCount": 0,
+      "stops": 5200,
+      "calls": {
+        "Tracker.act": 400,
+        "Tracker._simulate": 800,
+        "Tracker._row": 445,
+        "Tracker._knot": 442,
+        "Tracker._cost": 800,
+        "Body.step": 400,
+        "Body.roll": 1200,
+        "riccati": 9242,
+        "g1_roll": 1200
+      }
+    },
+    "native": {
+      "firstFootHeight": 5.724587470723463e-17,
+      "worstAxisMm": 27.868623149698493,
+      "endAxisMm": 1.7505093034869923,
+      "smallestPelvisHeight": 0.6974600821022656,
+      "shortUpdates": 28,
+      "delayCount": 0,
+      "stops": 5200,
+      "calls": {
+        "Tracker.act": 400,
+        "Tracker._simulate": 800,
+        "Tracker._row": 445,
+        "Tracker._knot": 442,
+        "Tracker._cost": 800,
+        "Body.step": 400,
+        "Body.roll": 1200,
+        "riccati": 9242
+      }
+    },
+    "strict": {
+      "firstFootHeight": -5.377642775528102e-17,
+      "worstAxisMm": 27.86655273307995,
+      "endAxisMm": 1.7485219338387916,
+      "smallestPelvisHeight": 0.6974591073637044,
+      "shortUpdates": 25,
+      "delayCount": 0,
+      "stops": 5200,
+      "calls": {
+        "Tracker.act": 400,
+        "Tracker._simulate": 800,
+        "Tracker._row": 445,
+        "Tracker._knot": 442,
+        "Tracker._cost": 800,
+        "Body.step": 400,
+        "Body.roll": 1200,
+        "riccati": 9242
+      }
+    },
+    "vsNative": {
+      "pose": 0.01144134336000119,
+      "velocity": 0.5074911265986806,
+      "targetRad": 0.09647820253375791,
+      "targetStep": 8
+    },
+    "vsStrict": {
+      "pose": 0.008472885100603072,
+      "velocity": 0.941445143960135,
+      "targetRad": 0.08297777666265521,
+      "targetStep": 193
+    }
+  }
+}

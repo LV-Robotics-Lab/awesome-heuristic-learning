@@ -127,6 +127,16 @@
         ref.unshift([local('','kori-routes','routeTask=cvrp'),['Dispatch the trucks →','派出车队 →'],'run']);
       if(window.labCases['kori-routes']&&e.id==='tsp')
         ref.unshift([local('','kori-routes','routeTask=tsp&routeCase=a280'),['Plan a tour →','规划行程 →'],'run']);
+      if(window.labCases['kori-sets']&&e.id==='cover')
+        ref.unshift([local('','kori-sets','setTask=cover&setCase=scp42&setMode=5&setSeed=431'),['Cover the requirements →','覆盖所有要求 →'],'run']);
+      if(window.labCases['kori-sets']&&e.id==='cut')
+        ref.unshift([local('','kori-sets','setTask=cut&setCase=G22&setMode=4&setSeed=401'),['Split the graph →','试试图划分 →'],'run']);
+      if(window.labCases['kori-falkenauer']&&e.id==='packing')
+        ref.unshift([local('','kori-falkenauer'),['Pack the boxes →','试试装箱 →'],'run']);
+      if(window.labCases['kori-graphs']&&e.id==='color')
+        ref.unshift([local('','kori-graphs','kgTask=color&kgGraph=queen12_12&kgMode=6'),['Color a graph →','给图着色 →'],'run']);
+      if(window.labCases['kori-graphs']&&e.id==='clique')
+        ref.unshift([local('','kori-graphs','kgTask=clique&kgGraph=brock200_1&kgMode=3'),['Find a clique →','寻找最大团 →'],'run']);
       if(window.labCases['kori-shop']&&e.id==='shop')
         ref.unshift([local('','kori-shop'),['Schedule the shop →','安排工序 →'],'run']);
       if(window.labCases['kori-blocks']&&e.id==='blocks')

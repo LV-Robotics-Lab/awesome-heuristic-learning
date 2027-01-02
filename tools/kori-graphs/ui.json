@@ -1,0 +1,44 @@
+{
+  "chrome": "159.0.8154.113",
+  "layouts": 64,
+  "queen": {
+    "stops": 1369,
+    "decisions": 325,
+    "updates": 434,
+    "files": {
+      "color.cpp": 862,
+      "board.hpp": 290,
+      "orbit.hpp": 217
+    }
+  },
+  "clique": {
+    "stops": 810,
+    "decisions": 107,
+    "updates": 151,
+    "files": {
+      "search.cpp": 684,
+      "band.hpp": 126
+    }
+  },
+  "autoplay": true,
+  "roundTrip": true,
+  "widths": [
+    320,
+    350,
+    360,
+    390,
+    405,
+    460,
+    540,
+    620,
+    768,
+    820,
+    821,
+    920,
+    1080,
+    1091,
+    1365,
+    1680
+  ],
+  "scope": "Live gallery in English and Chinese. All seven modes on queen12_12 and brock200_1. Complete selected decision traces in color mode 6 and clique mode 3, calls, source, explanation, keyboard controls, school1, cross-task queen graph, automatic playback and navigation."
+}

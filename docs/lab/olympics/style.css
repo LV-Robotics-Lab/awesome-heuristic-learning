@@ -1,0 +1,55 @@
+.olympics .rv-main{container-type:inline-size;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+.olympics .stage-head select{min-width:0;max-width:64%;overflow:hidden;text-overflow:ellipsis}
+.olympics .stage-head .olym-seed{margin-left:auto;max-width:43%;font-variant-numeric:tabular-nums}
+.olym-arena{position:relative;min-height:0;overflow:hidden;background:#c7dce6}
+.olym-venue{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
+.olym-venue:active{cursor:grabbing}
+.olympics .olym-clock,.olympics .olym-view,.olympics .olym-home,.olym-chip{position:absolute;top:10px;border-radius:6px;background:#102533e8;color:#fff;padding:.45em .68em;font-size:13px;line-height:1.25;border:0}
+.olympics .olym-clock{left:10px;font-family:var(--mono,monospace);white-space:pre}
+.olympics .olym-view,.olympics .olym-home{background:#f4fafb;color:#183442;box-shadow:0 2px 4px #15273225;cursor:pointer;height:29px}
+.olympics .olym-view{right:49px;padding-right:2em}
+.olympics .olym-home{right:10px;font-size:21px;width:31px;padding:0}
+.olympics .olym-arena button:hover,.olympics .olym-view:hover{background:#fff;color:#15383e}
+.olympics [data-side="0"]{--tint:#69e4d1;--bar:#29c5b0}
+.olympics [data-side="1"]{--tint:#ffb788;--bar:#ff843f}
+.olympics .olym-chip{transform:translate(-50%,-100%);padding:3px 6px;font:600 11px/1.1 var(--mono,monospace);color:var(--tint);pointer-events:none}
+.olympics .olym-scores{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px 10px 0}
+.olympics .olym-runner{display:grid;grid-template-columns:auto 1fr;align-items:baseline;text-align:left;gap:2px 8px;min-width:0;padding:7px 10px 9px;background:#222824;color:#f2f4f0;border:1px solid #414841;border-radius:7px;overflow:hidden;position:relative;cursor:pointer}
+.olympics .olym-runner[aria-pressed=true]{border-color:var(--bar);background:#24312e}
+.olympics .olym-runner:hover{background:#303b36}
+.olympics .olym-runner::after{content:"";position:absolute;bottom:0;left:0;width:var(--done);height:3px;background:var(--bar)}
+.olympics .olym-runner strong{color:var(--tint);font:600 14px/1.15 var(--mono,monospace)}
+.olympics .olym-runner span,.olympics .olym-runner small{color:#c0c8c3;font-size:12px;white-space:nowrap;text-align:right}
+.olympics .olym-runner output{font:500 15px/1.2 var(--mono,monospace);white-space:nowrap;letter-spacing:-.03em}
+.olympics .olym-runner[data-result=foul] output{color:#ffb38d}
+.olympics .olym-runner[data-result=finish] output{color:#90e5b8}
+.olym-actions{display:flex;align-items:center;gap:7px;font-size:12px;padding:8px 10px;color:#ccd4cf}
+.olym-actions output{font-family:var(--mono,monospace);margin-right:auto;white-space:nowrap}
+.olym-actions label{display:flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer}
+.olym-actions input{accent-color:#ff713e;margin:0}
+.olympics .olym-actions button,.olympics .olym-panel button{background:#252c28;color:#e7eee9;border-radius:5px;border:1px solid #49504d;padding:4px 8px;font-size:12px;line-height:1.3;cursor:pointer}
+.olympics .olym-actions button:hover,.olympics .olym-actions button[aria-expanded=true],.olympics .olym-panel button:hover{background:#39443f;color:#fff}
+.olym-panel:not([hidden]){position:absolute;inset:0;display:flex;flex-direction:column;background:#11201efa;color:#eef6f3;padding:9px 16px;z-index:3}
+.olym-panel header{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:14px}
+.olympics .olym-panel button{font-size:16px;padding:1px 8px}
+.olym-panel p{margin:4px 0;color:#91dbbd;font:12px/1.5 var(--mono,monospace)}
+.olym-panel pre{overflow:auto;flex:1 1 auto;min-height:0;color:#e8eeec;margin:2px 0;padding:0;font:13px/1.65 var(--mono,monospace)}
+.olympics[data-runner="C321"] .rv-row[data-source="A436.py"],.olympics[data-runner="A436"] .rv-row[data-source="C321.py"]{display:none}
+@container(max-width:480px){
+ .olympics .olym-scores{padding:5px 5px 0;gap:4px}
+ .olympics .olym-runner{padding:6px;gap:2px 4px}
+ .olympics .olym-runner output,.olympics .olym-runner strong{font-size:12px}
+ .olympics .olym-runner small,.olympics .olym-runner span{font-size:10px}
+ .olympics .olym-actions{padding:6px;gap:5px;font-size:11px}
+ .olympics .olym-actions button{font-size:11px;padding:3px 5px}
+ .olympics .olym-chip{font-size:10px}
+ .olympics .olym-panel pre{font-size:11px}
+}
+@container(max-width:380px){
+ .olympics .olym-runner{grid-template-columns:auto 1fr}
+ .olympics .olym-runner small{grid-row:1;grid-column:2}
+ .olympics .olym-runner output{grid-column:1/3}
+ .olympics .olym-runner span{display:none}
+ .olympics .olym-actions{font-size:10px;gap:4px}
+ .olympics .olym-clock{font-size:11px}
+}

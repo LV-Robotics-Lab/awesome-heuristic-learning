@@ -1,0 +1,63 @@
+{
+  "program_commit": "bd4a1040b128849f55e93d8064da3abf6da20858",
+  "olympicbench_commit": "1f10033e32ef99e62a90f5f45a544833839161df",
+  "python": "3.12.15",
+  "native_numpy": "2.6.0",
+  "mujoco": "4.1.0",
+  "chromium": "159.0.8154.113",
+  "runs": 66,
+  "intervals": 35372,
+  "physics_steps": 353414,
+  "outputs_checked": 1520996,
+  "max_abs_action_error": 2.220446049250313e-16,
+  "dev": [
+    {
+      "seed": 62055,
+      "split": "dev",
+      "policy": "C321",
+      "native_s": 10.0045,
+      "native_foul": "",
+      "browser_s": 9.9887,
+      "browser_foul": "",
+      "delta_s": -0.0158,
+      "controls": 533,
+      "substeps": 5322,
+      "max_torso_x": 25.9755
+    },
+    {
+      "seed": 62055,
+      "split": "dev",
+      "policy": "A436",
+      "native_s": null,
+      "native_foul": "FALL_DNF",
+      "browser_s": null,
+      "browser_foul": "FALL_DNF",
+      "delta_s": null,
+      "controls": 208,
+      "substeps": 2071,
+      "max_torso_x": 6.8427
+    }
+  ],
+  "locked": {
+    "C321": {
+      "starts": 32,
+      "native_finishes": 30,
+      "browser_finishes": 30,
+      "same_outcome": 32,
+      "shared_finishes": 30,
+      "identical_times": 5,
+      "mean_abs_delta_s": 0.01977,
+      "max_abs_delta_s": 0.06
+    },
+    "A436": {
+      "starts": 32,
+      "native_finishes": 32,
+      "browser_finishes": 32,
+      "same_outcome": 32,
+      "shared_finishes": 32,
+      "identical_times": 22,
+      "mean_abs_delta_s": 0.005709,
+      "max_abs_delta_s": 0.037
+    }
+  }
+}

@@ -1,0 +1,2170 @@
+{
+  "revision": "1eee18e784b768a96a762386da5f245502f4fa72",
+  "pins": {
+    "pack.cpp.txt": "9e7c2cc705f437a3d0ace499e580d257f2ca2b294220c1c992293e5497005e67",
+    "repair.hpp.txt": "6a7ab2be908cf132e03087bb71c9a624da84337a24059ec65eb9efa19f4b947b",
+    "packing.csv": "94b613a3dd7fa61e88ba06fe1632b270bbf353c84f15de732d7836525ebd55ec",
+    "pack.wasm": "3a4bc4140947e9cdc2077b2a1d86b8c0ddb48eec61fb2730ff5e3ef794720567",
+    "instances.json": "ee89631837c9dfd72e09c18f0ded39258a4eaf5b34b9342d7f57a256e90c4fb7"
+  },
+  "browser": "159.0.8154.113",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "files": {
+    "cases.py": "5f82511d97ba1cabbd3a590cdc2284f3b3c292a7777974b75d6999df147e8cba",
+    "check.py": "54aaa84a15d3ccc1af3adcc922bc4ff1c2d1d71b709ae3114e7b509a06945ddf",
+    "SHA256SUMS": "b8864cc2d3dbdf9f7c12a9f7f8bce684176186f0f5749198636b6d94411c145e"
+  },
+  "problems": 128,
+  "timing": "85 ms per search, browser monotonic time vs independent CPU time. For aligned checks, replay each browser cutoff in native code.",
+  "at_volume_bound_out_of_64": {
+    "published": {
+      "U": {
+        "BFD": 5,
+        "pairs": 21,
+        "repair": 54
+      },
+      "T": {
+        "BFD": 0,
+        "pairs": 24,
+        "repair": 64
+      }
+    },
+    "fixed": {
+      "U": {
+        "BFD": 5,
+        "pairs": 21,
+        "repair": 56
+      },
+      "T": {
+        "BFD": 0,
+        "pairs": 29,
+        "repair": 64
+      }
+    },
+    "cpu": {
+      "U": {
+        "BFD": 5,
+        "pairs": 21,
+        "repair": 56
+      },
+      "T": {
+        "BFD": 0,
+        "pairs": 27,
+        "repair": 64
+      }
+    },
+    "browser": {
+      "U": {
+        "BFD": 5,
+        "pairs": 21,
+        "repair": 56
+      },
+      "T": {
+        "BFD": 0,
+        "pairs": 29,
+        "repair": 64
+      }
+    }
+  },
+  "fixed_count_matches_out_of_128": {
+    "BFD": 128,
+    "pairs": 122,
+    "repair": 126
+  },
+  "cpu_count_matches_out_of_128": {
+    "BFD": 128,
+    "pairs": 125,
+    "repair": 126
+  },
+  "browser_count_matches_out_of_128": {
+    "BFD": 128,
+    "pairs": 122,
+    "repair": 126
+  },
+  "matched_ordered_bins_and_attempts": 384,
+  "ordered_sha256": "148077556f262c9d6fbe25c684833b5a8296f651c4f59347842afa2e755b4b72",
+  "validated_displays": {
+    "frames": 16437,
+    "closed": 3022,
+    "pools": 104,
+    "triples": 680,
+    "backtracks": 217
+  },
+  "source_lines": [
+    17,
+    22,
+    33,
+    44,
+    46,
+    48,
+    61,
+    62,
+    66,
+    68,
+    69,
+    71,
+    72,
+    77,
+    78,
+    79,
+    80,
+    85,
+    87,
+    134,
+    138,
+    140,
+    154,
+    158,
+    162
+  ],
+  "rows": [
+    {
+      "name": "u120_04",
+      "positive_deadline_checks": [
+        1,
+        1
+      ],
+      "counts": [
+        50,
+        50,
+        50
+      ],
+      "attempts": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "u120_05",
+      "positive_deadline_checks": [
+        1195,
+        18
+      ],
+      "counts": [
+        49,
+        48,
+        48
+      ],
+      "attempts": [
+        1194,
+        17
+      ]
+    },
+    {
+      "name": "u120_06",
+      "positive_deadline_checks": [
+        7,
+        4
+      ],
+      "counts": [
+        49,
+        48,
+        48
+      ],
+      "attempts": [
+        6,
+        3
+      ]
+    },
+    {
+      "name": "u120_07",
+      "positive_deadline_checks": [
+        14474,
+        63
+      ],
+      "counts": [
+        50,
+        50,
+        49
+      ],
+      "attempts": [
+        14474,
+        62
+      ]
+    },
+    {
+      "name": "u120_08",
+      "positive_deadline_checks": [
+        1107,
+        83
+      ],
+      "counts": [
+        51,
+        50,
+        50
+      ],
+      "attempts": [
+        1106,
+        82
+      ]
+    },
+    {
+      "name": "u120_09",
+      "positive_deadline_checks": [
+        12071,
+        51
+      ],
+      "counts": [
+        47,
+        47,
+        46
+      ],
+      "attempts": [
+        12071,
+        50
+      ]
+    },
+    {
+      "name": "u120_10",
+      "positive_deadline_checks": [
+        1,
+        1
+      ],
+      "counts": [
+        52,
+        52,
+        52
+      ],
+      "attempts": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "u120_11",
+      "positive_deadline_checks": [
+        6,
+        9
+      ],
+      "counts": [
+        50,
+        49,
+        49
+      ],
+      "attempts": [
+        5,
+        8
+      ]
+    },
+    {
+      "name": "u120_12",
+      "positive_deadline_checks": [
+        12621,
+        96
+      ],
+      "counts": [
+        49,
+        49,
+        48
+      ],
+      "attempts": [
+        12621,
+        95
+      ]
+    },
+    {
+      "name": "u120_13",
+      "positive_deadline_checks": [
+        1,
+        1
+      ],
+      "counts": [
+        49,
+        49,
+        49
+      ],
+      "attempts": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "u120_14",
+      "positive_deadline_checks": [
+        1,
+        1
+      ],
+      "counts": [
+        50,
+        50,
+        50
+      ],
+      "attempts": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "u120_15",
+      "positive_deadline_checks": [
+        3,
+        2
+      ],
+      "counts": [
+        49,
+        48,
+        48
+      ],
+      "attempts": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "u120_16",
+      "positive_deadline_checks": [
+        1,
+        1
+      ],
+      "counts": [
+        52,
+        52,
+        52
+      ],
+      "attempts": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "u120_17",
+      "positive_deadline_checks": [
+        15851,
+        65
+      ],
+      "counts": [
+        53,
+        53,
+        52
+      ],
+      "attempts": [
+        15851,
+        64
+      ]
+    },
+    {
+      "name": "u120_18",
+      "positive_deadline_checks": [
+        4,
+        7
+      ],
+      "counts": [
+        50,
+        49,
+        49
+      ],
+      "attempts": [
+        3,
+        6
+      ]
+    },
+    {
+      "name": "u120_19",
+      "positive_deadline_checks": [
+        22,
+        27
+      ],
+      "counts": [
+        50,
+        49,
+        49
+      ],
+      "attempts": [
+        21,
+        26
+      ]
+    },
+    {
+      "name": "u250_04",
+      "positive_deadline_checks": [
+        2,
+        2
+      ],
+      "counts": [
+        102,
+        101,
+        101
+      ],
+      "attempts": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "u250_05",
+      "positive_deadline_checks": [
+        5048,
+        7355
+      ],
+      "counts": [
+        104,
+        103,
+        102
+      ],
+      "attempts": [
+        5048,
+        7355
+      ]
+    },
+    {
+      "name": "u250_06",
+      "positive_deadline_checks": [
+        2,
+        2
+      ],
+      "counts": [
+        103,
+        102,
+        102
+      ],
+      "attempts": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "u250_07",
+      "positive_deadline_checks": [
+        5696,
+        2351
+      ],
+      "counts": [
+        105,
+        104,
+        103
+      ],
+      "attempts": [
+        5696,
+        2350
+      ]
+    },
+    {
+      "name": "u250_08",
+      "positive_deadline_checks": [
+        5253,
+        7213
+      ],
+      "counts": [
+        107,
+        106,
+        106
+      ],
+      "attempts": [
+        5253,
+        7213
+      ]
+    },
+    {
+      "name": "u250_09",
+      "positive_deadline_checks": [
+        5276,
+        20
+      ],
+      "counts": [
+        102,
+        102,
+        101
+      ],
+      "attempts": [
+        5276,
+        19
+      ]
+    },
+    {
+      "name": "u250_10",
+      "positive_deadline_checks": [
+        5252,
+        126
+      ],
+      "counts": [
+        106,
+        106,
+        105
+      ],
+      "attempts": [
+        5252,
+        125
+      ]
+    },
+    {
+      "name": "u250_11",
+      "positive_deadline_checks": [
+        5353,
+        26
+      ],
+      "counts": [
+        103,
+        102,
+        101
+      ],
+      "attempts": [
+        5353,
+        25
+      ]
+    },
+    {
+      "name": "u250_12",
+      "positive_deadline_checks": [
+        6030,
+        7557
+      ],
+      "counts": [
+        107,
+        106,
+        106
+      ],
+      "attempts": [
+        6030,
+        7557
+      ]
+    },
+    {
+      "name": "u250_13",
+      "positive_deadline_checks": [
+        4571,
+        7073
+      ],
+      "counts": [
+        104,
+        104,
+        103
+      ],
+      "attempts": [
+        4571,
+        7073
+      ]
+    },
+    {
+      "name": "u250_14",
+      "positive_deadline_checks": [
+        4687,
+        34
+      ],
+      "counts": [
+        101,
+        101,
+        100
+      ],
+      "attempts": [
+        4687,
+        33
+      ]
+    },
+    {
+      "name": "u250_15",
+      "positive_deadline_checks": [
+        5684,
+        7333
+      ],
+      "counts": [
+        107,
+        107,
+        106
+      ],
+      "attempts": [
+        5684,
+        7333
+      ]
+    },
+    {
+      "name": "u250_16",
+      "positive_deadline_checks": [
+        4640,
+        24
+      ],
+      "counts": [
+        99,
+        98,
+        97
+      ],
+      "attempts": [
+        4640,
+        23
+      ]
+    },
+    {
+      "name": "u250_17",
+      "positive_deadline_checks": [
+        5174,
+        164
+      ],
+      "counts": [
+        101,
+        101,
+        100
+      ],
+      "attempts": [
+        5174,
+        163
+      ]
+    },
+    {
+      "name": "u250_18",
+      "positive_deadline_checks": [
+        18,
+        15
+      ],
+      "counts": [
+        102,
+        100,
+        100
+      ],
+      "attempts": [
+        17,
+        14
+      ]
+    },
+    {
+      "name": "u250_19",
+      "positive_deadline_checks": [
+        2,
+        2
+      ],
+      "counts": [
+        103,
+        102,
+        102
+      ],
+      "attempts": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "u500_04",
+      "positive_deadline_checks": [
+        1967,
+        26
+      ],
+      "counts": [
+        209,
+        207,
+        206
+      ],
+      "attempts": [
+        1967,
+        25
+      ]
+    },
+    {
+      "name": "u500_05",
+      "positive_deadline_checks": [
+        1925,
+        63
+      ],
+      "counts": [
+        207,
+        207,
+        206
+      ],
+      "attempts": [
+        1925,
+        62
+      ]
+    },
+    {
+      "name": "u500_06",
+      "positive_deadline_checks": [
+        2001,
+        4369
+      ],
+      "counts": [
+        210,
+        208,
+        208
+      ],
+      "attempts": [
+        2001,
+        4369
+      ]
+    },
+    {
+      "name": "u500_07",
+      "positive_deadline_checks": [
+        1842,
+        4448
+      ],
+      "counts": [
+        207,
+        207,
+        205
+      ],
+      "attempts": [
+        1842,
+        4448
+      ]
+    },
+    {
+      "name": "u500_08",
+      "positive_deadline_checks": [
+        1636,
+        44
+      ],
+      "counts": [
+        199,
+        197,
+        196
+      ],
+      "attempts": [
+        1636,
+        43
+      ]
+    },
+    {
+      "name": "u500_09",
+      "positive_deadline_checks": [
+        1847,
+        14
+      ],
+      "counts": [
+        204,
+        203,
+        202
+      ],
+      "attempts": [
+        1847,
+        13
+      ]
+    },
+    {
+      "name": "u500_10",
+      "positive_deadline_checks": [
+        100,
+        15
+      ],
+      "counts": [
+        202,
+        200,
+        200
+      ],
+      "attempts": [
+        99,
+        14
+      ]
+    },
+    {
+      "name": "u500_11",
+      "positive_deadline_checks": [
+        7,
+        2
+      ],
+      "counts": [
+        203,
+        200,
+        200
+      ],
+      "attempts": [
+        6,
+        1
+      ]
+    },
+    {
+      "name": "u500_12",
+      "positive_deadline_checks": [
+        1884,
+        2928
+      ],
+      "counts": [
+        202,
+        200,
+        199
+      ],
+      "attempts": [
+        1884,
+        2927
+      ]
+    },
+    {
+      "name": "u500_13",
+      "positive_deadline_checks": [
+        1819,
+        65
+      ],
+      "counts": [
+        198,
+        198,
+        196
+      ],
+      "attempts": [
+        1819,
+        64
+      ]
+    },
+    {
+      "name": "u500_14",
+      "positive_deadline_checks": [
+        1925,
+        18
+      ],
+      "counts": [
+        206,
+        205,
+        204
+      ],
+      "attempts": [
+        1925,
+        17
+      ]
+    },
+    {
+      "name": "u500_15",
+      "positive_deadline_checks": [
+        1996,
+        124
+      ],
+      "counts": [
+        204,
+        202,
+        201
+      ],
+      "attempts": [
+        1996,
+        123
+      ]
+    },
+    {
+      "name": "u500_16",
+      "positive_deadline_checks": [
+        379,
+        8
+      ],
+      "counts": [
+        205,
+        202,
+        202
+      ],
+      "attempts": [
+        378,
+        7
+      ]
+    },
+    {
+      "name": "u500_17",
+      "positive_deadline_checks": [
+        14,
+        7
+      ],
+      "counts": [
+        201,
+        198,
+        198
+      ],
+      "attempts": [
+        13,
+        6
+      ]
+    },
+    {
+      "name": "u500_18",
+      "positive_deadline_checks": [
+        1772,
+        102
+      ],
+      "counts": [
+        205,
+        205,
+        202
+      ],
+      "attempts": [
+        1772,
+        101
+      ]
+    },
+    {
+      "name": "u500_19",
+      "positive_deadline_checks": [
+        1883,
+        116
+      ],
+      "counts": [
+        199,
+        198,
+        196
+      ],
+      "attempts": [
+        1883,
+        115
+      ]
+    },
+    {
+      "name": "u1000_04",
+      "positive_deadline_checks": [
+        665,
+        537
+      ],
+      "counts": [
+        402,
+        399,
+        397
+      ],
+      "attempts": [
+        665,
+        536
+      ]
+    },
+    {
+      "name": "u1000_05",
+      "positive_deadline_checks": [
+        627,
+        41
+      ],
+      "counts": [
+        404,
+        400,
+        399
+      ],
+      "attempts": [
+        627,
+        40
+      ]
+    },
+    {
+      "name": "u1000_06",
+      "positive_deadline_checks": [
+        685,
+        67
+      ],
+      "counts": [
+        399,
+        399,
+        395
+      ],
+      "attempts": [
+        685,
+        66
+      ]
+    },
+    {
+      "name": "u1000_07",
+      "positive_deadline_checks": [
+        659,
+        28
+      ],
+      "counts": [
+        408,
+        405,
+        404
+      ],
+      "attempts": [
+        659,
+        27
+      ]
+    },
+    {
+      "name": "u1000_08",
+      "positive_deadline_checks": [
+        614,
+        10
+      ],
+      "counts": [
+        404,
+        400,
+        399
+      ],
+      "attempts": [
+        614,
+        9
+      ]
+    },
+    {
+      "name": "u1000_09",
+      "positive_deadline_checks": [
+        579,
+        1602
+      ],
+      "counts": [
+        404,
+        403,
+        397
+      ],
+      "attempts": [
+        579,
+        1601
+      ]
+    },
+    {
+      "name": "u1000_10",
+      "positive_deadline_checks": [
+        608,
+        19
+      ],
+      "counts": [
+        404,
+        402,
+        400
+      ],
+      "attempts": [
+        608,
+        18
+      ]
+    },
+    {
+      "name": "u1000_11",
+      "positive_deadline_checks": [
+        672,
+        564
+      ],
+      "counts": [
+        405,
+        402,
+        401
+      ],
+      "attempts": [
+        672,
+        563
+      ]
+    },
+    {
+      "name": "u1000_12",
+      "positive_deadline_checks": [
+        5,
+        3
+      ],
+      "counts": [
+        398,
+        393,
+        393
+      ],
+      "attempts": [
+        4,
+        2
+      ]
+    },
+    {
+      "name": "u1000_13",
+      "positive_deadline_checks": [
+        573,
+        43
+      ],
+      "counts": [
+        401,
+        398,
+        396
+      ],
+      "attempts": [
+        573,
+        42
+      ]
+    },
+    {
+      "name": "u1000_14",
+      "positive_deadline_checks": [
+        678,
+        3114
+      ],
+      "counts": [
+        400,
+        400,
+        395
+      ],
+      "attempts": [
+        678,
+        3114
+      ]
+    },
+    {
+      "name": "u1000_15",
+      "positive_deadline_checks": [
+        578,
+        686
+      ],
+      "counts": [
+        408,
+        408,
+        402
+      ],
+      "attempts": [
+        578,
+        685
+      ]
+    },
+    {
+      "name": "u1000_16",
+      "positive_deadline_checks": [
+        615,
+        32
+      ],
+      "counts": [
+        407,
+        407,
+        404
+      ],
+      "attempts": [
+        615,
+        31
+      ]
+    },
+    {
+      "name": "u1000_17",
+      "positive_deadline_checks": [
+        634,
+        68
+      ],
+      "counts": [
+        409,
+        407,
+        404
+      ],
+      "attempts": [
+        634,
+        67
+      ]
+    },
+    {
+      "name": "u1000_18",
+      "positive_deadline_checks": [
+        557,
+        59
+      ],
+      "counts": [
+        403,
+        403,
+        399
+      ],
+      "attempts": [
+        557,
+        58
+      ]
+    },
+    {
+      "name": "u1000_19",
+      "positive_deadline_checks": [
+        570,
+        84
+      ],
+      "counts": [
+        406,
+        403,
+        400
+      ],
+      "attempts": [
+        570,
+        83
+      ]
+    },
+    {
+      "name": "t60_04",
+      "positive_deadline_checks": [
+        2,
+        1
+      ],
+      "counts": [
+        24,
+        20,
+        20
+      ],
+      "attempts": [
+        1,
+        10
+      ]
+    },
+    {
+      "name": "t60_05",
+      "positive_deadline_checks": [
+        2040,
+        3
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        2039,
+        11
+      ]
+    },
+    {
+      "name": "t60_06",
+      "positive_deadline_checks": [
+        2905,
+        8
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        2904,
+        11
+      ]
+    },
+    {
+      "name": "t60_07",
+      "positive_deadline_checks": [
+        508,
+        4
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        507,
+        11
+      ]
+    },
+    {
+      "name": "t60_08",
+      "positive_deadline_checks": [
+        5534,
+        3
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        5533,
+        11
+      ]
+    },
+    {
+      "name": "t60_09",
+      "positive_deadline_checks": [
+        487,
+        3
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        486,
+        11
+      ]
+    },
+    {
+      "name": "t60_10",
+      "positive_deadline_checks": [
+        76,
+        10
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        75,
+        11
+      ]
+    },
+    {
+      "name": "t60_11",
+      "positive_deadline_checks": [
+        232,
+        3
+      ],
+      "counts": [
+        24,
+        20,
+        20
+      ],
+      "attempts": [
+        231,
+        11
+      ]
+    },
+    {
+      "name": "t60_12",
+      "positive_deadline_checks": [
+        989,
+        3
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        988,
+        11
+      ]
+    },
+    {
+      "name": "t60_13",
+      "positive_deadline_checks": [
+        870,
+        3
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        869,
+        11
+      ]
+    },
+    {
+      "name": "t60_14",
+      "positive_deadline_checks": [
+        1805,
+        3
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        1804,
+        11
+      ]
+    },
+    {
+      "name": "t60_15",
+      "positive_deadline_checks": [
+        2447,
+        3
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        2446,
+        11
+      ]
+    },
+    {
+      "name": "t60_16",
+      "positive_deadline_checks": [
+        90,
+        3
+      ],
+      "counts": [
+        24,
+        20,
+        20
+      ],
+      "attempts": [
+        89,
+        11
+      ]
+    },
+    {
+      "name": "t60_17",
+      "positive_deadline_checks": [
+        16928,
+        3
+      ],
+      "counts": [
+        24,
+        20,
+        20
+      ],
+      "attempts": [
+        16927,
+        11
+      ]
+    },
+    {
+      "name": "t60_18",
+      "positive_deadline_checks": [
+        9706,
+        3
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        9705,
+        11
+      ]
+    },
+    {
+      "name": "t60_19",
+      "positive_deadline_checks": [
+        378,
+        3
+      ],
+      "counts": [
+        23,
+        20,
+        20
+      ],
+      "attempts": [
+        377,
+        11
+      ]
+    },
+    {
+      "name": "t120_04",
+      "positive_deadline_checks": [
+        10056,
+        4
+      ],
+      "counts": [
+        46,
+        41,
+        40
+      ],
+      "attempts": [
+        10056,
+        11
+      ]
+    },
+    {
+      "name": "t120_05",
+      "positive_deadline_checks": [
+        10056,
+        21
+      ],
+      "counts": [
+        46,
+        41,
+        40
+      ],
+      "attempts": [
+        10056,
+        12
+      ]
+    },
+    {
+      "name": "t120_06",
+      "positive_deadline_checks": [
+        2794,
+        6
+      ],
+      "counts": [
+        45,
+        40,
+        40
+      ],
+      "attempts": [
+        2793,
+        11
+      ]
+    },
+    {
+      "name": "t120_07",
+      "positive_deadline_checks": [
+        1293,
+        10
+      ],
+      "counts": [
+        46,
+        40,
+        40
+      ],
+      "attempts": [
+        1292,
+        11
+      ]
+    },
+    {
+      "name": "t120_08",
+      "positive_deadline_checks": [
+        9449,
+        4
+      ],
+      "counts": [
+        46,
+        40,
+        40
+      ],
+      "attempts": [
+        9448,
+        11
+      ]
+    },
+    {
+      "name": "t120_09",
+      "positive_deadline_checks": [
+        428,
+        13
+      ],
+      "counts": [
+        45,
+        40,
+        40
+      ],
+      "attempts": [
+        427,
+        11
+      ]
+    },
+    {
+      "name": "t120_10",
+      "positive_deadline_checks": [
+        10153,
+        8
+      ],
+      "counts": [
+        46,
+        41,
+        40
+      ],
+      "attempts": [
+        10153,
+        11
+      ]
+    },
+    {
+      "name": "t120_11",
+      "positive_deadline_checks": [
+        191,
+        4
+      ],
+      "counts": [
+        46,
+        40,
+        40
+      ],
+      "attempts": [
+        190,
+        11
+      ]
+    },
+    {
+      "name": "t120_12",
+      "positive_deadline_checks": [
+        1820,
+        23
+      ],
+      "counts": [
+        46,
+        40,
+        40
+      ],
+      "attempts": [
+        1819,
+        12
+      ]
+    },
+    {
+      "name": "t120_13",
+      "positive_deadline_checks": [
+        9461,
+        21
+      ],
+      "counts": [
+        46,
+        41,
+        40
+      ],
+      "attempts": [
+        9461,
+        12
+      ]
+    },
+    {
+      "name": "t120_14",
+      "positive_deadline_checks": [
+        9990,
+        8
+      ],
+      "counts": [
+        46,
+        41,
+        40
+      ],
+      "attempts": [
+        9990,
+        11
+      ]
+    },
+    {
+      "name": "t120_15",
+      "positive_deadline_checks": [
+        7920,
+        20
+      ],
+      "counts": [
+        46,
+        40,
+        40
+      ],
+      "attempts": [
+        7919,
+        12
+      ]
+    },
+    {
+      "name": "t120_16",
+      "positive_deadline_checks": [
+        9848,
+        4
+      ],
+      "counts": [
+        46,
+        41,
+        40
+      ],
+      "attempts": [
+        9848,
+        11
+      ]
+    },
+    {
+      "name": "t120_17",
+      "positive_deadline_checks": [
+        9971,
+        24
+      ],
+      "counts": [
+        47,
+        41,
+        40
+      ],
+      "attempts": [
+        9971,
+        12
+      ]
+    },
+    {
+      "name": "t120_18",
+      "positive_deadline_checks": [
+        7462,
+        13
+      ],
+      "counts": [
+        46,
+        40,
+        40
+      ],
+      "attempts": [
+        7461,
+        11
+      ]
+    },
+    {
+      "name": "t120_19",
+      "positive_deadline_checks": [
+        10480,
+        7
+      ],
+      "counts": [
+        46,
+        41,
+        40
+      ],
+      "attempts": [
+        10480,
+        11
+      ]
+    },
+    {
+      "name": "t249_04",
+      "positive_deadline_checks": [
+        3111,
+        7
+      ],
+      "counts": [
+        95,
+        84,
+        83
+      ],
+      "attempts": [
+        3111,
+        11
+      ]
+    },
+    {
+      "name": "t249_05",
+      "positive_deadline_checks": [
+        181,
+        7
+      ],
+      "counts": [
+        95,
+        83,
+        83
+      ],
+      "attempts": [
+        180,
+        11
+      ]
+    },
+    {
+      "name": "t249_06",
+      "positive_deadline_checks": [
+        3091,
+        8
+      ],
+      "counts": [
+        95,
+        84,
+        83
+      ],
+      "attempts": [
+        3091,
+        11
+      ]
+    },
+    {
+      "name": "t249_07",
+      "positive_deadline_checks": [
+        3115,
+        7
+      ],
+      "counts": [
+        96,
+        84,
+        83
+      ],
+      "attempts": [
+        3115,
+        11
+      ]
+    },
+    {
+      "name": "t249_08",
+      "positive_deadline_checks": [
+        3143,
+        12
+      ],
+      "counts": [
+        95,
+        84,
+        83
+      ],
+      "attempts": [
+        3143,
+        11
+      ]
+    },
+    {
+      "name": "t249_09",
+      "positive_deadline_checks": [
+        2275,
+        13
+      ],
+      "counts": [
+        95,
+        83,
+        83
+      ],
+      "attempts": [
+        2274,
+        11
+      ]
+    },
+    {
+      "name": "t249_10",
+      "positive_deadline_checks": [
+        88,
+        14
+      ],
+      "counts": [
+        95,
+        83,
+        83
+      ],
+      "attempts": [
+        87,
+        11
+      ]
+    },
+    {
+      "name": "t249_11",
+      "positive_deadline_checks": [
+        998,
+        7
+      ],
+      "counts": [
+        96,
+        83,
+        83
+      ],
+      "attempts": [
+        997,
+        11
+      ]
+    },
+    {
+      "name": "t249_12",
+      "positive_deadline_checks": [
+        2955,
+        14
+      ],
+      "counts": [
+        94,
+        84,
+        83
+      ],
+      "attempts": [
+        2955,
+        11
+      ]
+    },
+    {
+      "name": "t249_13",
+      "positive_deadline_checks": [
+        3033,
+        8
+      ],
+      "counts": [
+        96,
+        84,
+        83
+      ],
+      "attempts": [
+        3033,
+        11
+      ]
+    },
+    {
+      "name": "t249_14",
+      "positive_deadline_checks": [
+        2826,
+        8
+      ],
+      "counts": [
+        95,
+        84,
+        83
+      ],
+      "attempts": [
+        2826,
+        11
+      ]
+    },
+    {
+      "name": "t249_15",
+      "positive_deadline_checks": [
+        2944,
+        7
+      ],
+      "counts": [
+        95,
+        84,
+        83
+      ],
+      "attempts": [
+        2944,
+        11
+      ]
+    },
+    {
+      "name": "t249_16",
+      "positive_deadline_checks": [
+        2938,
+        9
+      ],
+      "counts": [
+        96,
+        84,
+        83
+      ],
+      "attempts": [
+        2938,
+        11
+      ]
+    },
+    {
+      "name": "t249_17",
+      "positive_deadline_checks": [
+        2867,
+        9
+      ],
+      "counts": [
+        94,
+        84,
+        83
+      ],
+      "attempts": [
+        2867,
+        11
+      ]
+    },
+    {
+      "name": "t249_18",
+      "positive_deadline_checks": [
+        1396,
+        7
+      ],
+      "counts": [
+        94,
+        83,
+        83
+      ],
+      "attempts": [
+        1395,
+        11
+      ]
+    },
+    {
+      "name": "t249_19",
+      "positive_deadline_checks": [
+        3118,
+        58
+      ],
+      "counts": [
+        96,
+        84,
+        83
+      ],
+      "attempts": [
+        3118,
+        14
+      ]
+    },
+    {
+      "name": "t501_04",
+      "positive_deadline_checks": [
+        935,
+        14
+      ],
+      "counts": [
+        191,
+        168,
+        167
+      ],
+      "attempts": [
+        935,
+        11
+      ]
+    },
+    {
+      "name": "t501_05",
+      "positive_deadline_checks": [
+        951,
+        12
+      ],
+      "counts": [
+        190,
+        168,
+        167
+      ],
+      "attempts": [
+        951,
+        11
+      ]
+    },
+    {
+      "name": "t501_06",
+      "positive_deadline_checks": [
+        936,
+        12
+      ],
+      "counts": [
+        190,
+        168,
+        167
+      ],
+      "attempts": [
+        936,
+        11
+      ]
+    },
+    {
+      "name": "t501_07",
+      "positive_deadline_checks": [
+        906,
+        12
+      ],
+      "counts": [
+        189,
+        168,
+        167
+      ],
+      "attempts": [
+        906,
+        11
+      ]
+    },
+    {
+      "name": "t501_08",
+      "positive_deadline_checks": [
+        862,
+        12
+      ],
+      "counts": [
+        191,
+        168,
+        167
+      ],
+      "attempts": [
+        862,
+        11
+      ]
+    },
+    {
+      "name": "t501_09",
+      "positive_deadline_checks": [
+        811,
+        15
+      ],
+      "counts": [
+        190,
+        168,
+        167
+      ],
+      "attempts": [
+        811,
+        11
+      ]
+    },
+    {
+      "name": "t501_10",
+      "positive_deadline_checks": [
+        786,
+        12
+      ],
+      "counts": [
+        190,
+        168,
+        167
+      ],
+      "attempts": [
+        786,
+        11
+      ]
+    },
+    {
+      "name": "t501_11",
+      "positive_deadline_checks": [
+        854,
+        13
+      ],
+      "counts": [
+        190,
+        168,
+        167
+      ],
+      "attempts": [
+        854,
+        11
+      ]
+    },
+    {
+      "name": "t501_12",
+      "positive_deadline_checks": [
+        916,
+        13
+      ],
+      "counts": [
+        190,
+        168,
+        167
+      ],
+      "attempts": [
+        916,
+        11
+      ]
+    },
+    {
+      "name": "t501_13",
+      "positive_deadline_checks": [
+        894,
+        16
+      ],
+      "counts": [
+        190,
+        168,
+        167
+      ],
+      "attempts": [
+        894,
+        11
+      ]
+    },
+    {
+      "name": "t501_14",
+      "positive_deadline_checks": [
+        957,
+        12
+      ],
+      "counts": [
+        189,
+        168,
+        167
+      ],
+      "attempts": [
+        957,
+        11
+      ]
+    },
+    {
+      "name": "t501_15",
+      "positive_deadline_checks": [
+        959,
+        28
+      ],
+      "counts": [
+        190,
+        168,
+        167
+      ],
+      "attempts": [
+        959,
+        12
+      ]
+    },
+    {
+      "name": "t501_16",
+      "positive_deadline_checks": [
+        985,
+        12
+      ],
+      "counts": [
+        189,
+        168,
+        167
+      ],
+      "attempts": [
+        985,
+        11
+      ]
+    },
+    {
+      "name": "t501_17",
+      "positive_deadline_checks": [
+        1006,
+        13
+      ],
+      "counts": [
+        191,
+        168,
+        167
+      ],
+      "attempts": [
+        1006,
+        11
+      ]
+    },
+    {
+      "name": "t501_18",
+      "positive_deadline_checks": [
+        988,
+        12
+      ],
+      "counts": [
+        189,
+        168,
+        167
+      ],
+      "attempts": [
+        988,
+        11
+      ]
+    },
+    {
+      "name": "t501_19",
+      "positive_deadline_checks": [
+        1004,
+        44
+      ],
+      "counts": [
+        191,
+        168,
+        167
+      ],
+      "attempts": [
+        1004,
+        13
+      ]
+    }
+  ]
+}

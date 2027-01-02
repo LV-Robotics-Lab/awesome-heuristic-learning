@@ -1,0 +1,102 @@
+.bench.kori-sets{--stage:clamp(478px,39vw,565px)}
+.kori-sets .stage-head{gap:8px}
+.kori-sets .stage-head select{white-space:nowrap;text-overflow:ellipsis}
+.kori-sets .stage-head .kset-case{margin-left:auto}
+.kset-jump,.kset-data{color:#ffa779;white-space:nowrap;font:500 12px/1.35 system-ui,sans-serif;text-decoration:none}
+.kset-jump{border:1px solid #7c5138;border-radius:6px;padding:6px 9px}
+.kset-data:hover{text-decoration:underline}
+.kset-wrap{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) 32px 34px 28px 79px;background:#171d1a;color:#eef3ee;container-type:inline-size}
+.kset-scene{position:relative;background:#eff3ed}
+.kset-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:pointer}
+.kset-box,.kset-title,.kset-caption{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:0 var(--rv-inset);font-size:12px}
+.kset-box{background:#e5eee8;color:#1d453d;padding-inline:5px}
+.kset-box button{display:grid;place-items:center;width:35px;height:30px;color:#345650}
+.kset-box svg{width:16px;height:16px}
+.kset-box button:not(:disabled):hover{background:#c9dfd6;border-radius:6px}
+.kset-picked,.kset-caption output,.kset-title a{font:var(--rv-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kset-caption{background:#25302a}
+.kset-caption b{flex:1;color:#ffb997;white-space:nowrap;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.kset-caption span{white-space:nowrap}
+.kset-caption output,.kset-title a{color:#a0d8c0}
+.kset-title a{text-decoration:none}
+.kset-title a:hover{text-decoration:underline}
+.kset-methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 var(--rv-inset) 9px}
+.kset-methods button{display:grid;align-content:center;gap:3px;padding:3px 10px;color:#d9e4dd;text-align:left;border:1px solid #39483f;background:#202a24;border-radius:6px;min-width:0}
+.kset-methods button[aria-pressed=true]{color:#edf8ef;background:#26493b;border-color:#94d7b1}
+.kset-methods button:hover{border-color:#afdabf}
+.kset-methods span,.kset-methods output,.kset-methods small{font:500 12px/1.23 system-ui,sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.kset-methods output{font:600 13px/1.25 var(--mono);color:#f7ebdd}
+.kset-methods [data-bound=true] output{color:#9fe6c7}
+.kset-methods small{color:#c0cdc4;font-size:11px}
+.kori-sets .rv-row[data-number="20"] .statement b{min-width:47px;font-size:10px}
+.kori-sets .rv-row .statement .rv-statement{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.kori-sets .rv-row .rv-statement code{min-width:0}
+.kori-sets .rv-row.on .rv-statement code{white-space:pre-wrap!important;overflow:visible;overflow-wrap:anywhere}
+.kset-value{font:11.5px/1.4 var(--mono);color:#9ad8c0;max-width:38%;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-row.on .kset-value{color:#ffb08e}
+@container(max-width:430px){
+ .kset-methods{gap:4px;padding-inline:7px}
+ .kset-methods button{padding-inline:6px}
+ .kset-methods span,.kset-methods output,.kset-caption,.kset-caption output,.kset-title,.kset-title a{font-size:11px}
+ .kset-methods small{font-size:10px}
+ .kset-caption,.kset-title{gap:6px;padding-inline:8px}
+ .kset-jump{padding-inline:5px}
+}
+@container(max-width:345px){
+ .kset-caption,.kset-caption output,.kset-picked,.kset-title,.kset-title a{font-size:10.5px}
+ .kset-methods button{padding-inline:4px}
+}
+@media(max-width:1060px) and (min-width:821px),(max-width:580px){.kset-data{display:none}}
+@media(max-width:530px){
+ .kori-sets .stage-head{gap:4px;padding-inline:7px}
+ .kori-sets .stage-head select{font-size:11.5px;padding-inline:3px}
+ .kset-value{font-size:11px;max-width:35%}
+ .kset-jump{font-size:11px;padding-inline:5px}
+}
+.kset-switch{min-width:0;flex:1;accent-color:#217158}
+.kset-box button{flex:none}
+.kset-caption button{flex:none;padding:3px 6px}
+.kset-caption output{max-width:42%}
+.kset-title span{flex:1}
+.kset-data,.kset-pub{font:var(--rv-mono)}
+.kset-data{display:inline}
+.kset-methods button{padding-inline:6px}
+.kori-sets .rv-main .kset-data{display:inline}
+.kori-sets .stage-head{display:flex}
+.kori-sets .stage-head .logistics-picker{flex:0 1 auto;max-width:34%}
+@media(max-width:1050px) and (min-width:821px),(max-width:485px){
+ .kori-sets .stage-head{padding-inline:6px;gap:4px}
+ .kori-sets .stage-head select{font-size:11px;padding-inline:3px}
+ .kori-sets .stage-head .logistics-picker{min-width:60px}
+}
+@container(max-width:360px){
+ .kset-methods{padding-inline:4px}
+ .kset-methods span,.kset-methods output{font-size:10.5px}
+ .kset-methods small{font-size:9.5px}
+ .kset-methods button{padding-inline:2px}
+ .kset-title .kset-data{display:none!important}
+}
+
+.kset-wrap{grid-template-columns:minmax(0,1fr)}
+.kset-wrap>*{min-width:0}
+.kset-box .kset-switch{width:0;min-width:0;flex:1 1 0;cursor:pointer}
+.kset-box .kset-picked{flex:none}
+@media(max-width:525px),(max-width:990px) and (min-width:821px){
+ .kori-sets .stage-head .logistics-picker{flex:1 1 80px;min-width:44px}
+ .kori-sets .stage-head .kset-task{flex:none;width:80px}
+ .kori-sets .stage-head .kset-seed{flex:none;width:54px}
+ .kori-sets .stage-head .kset-case{flex:none;width:84px}
+ .kori-sets .rv-main .kset-caption b{font-size:10.5px}
+}
+@media(max-width:360px){
+ .kori-sets .stage-head .kset-task{width:73px}
+ .kori-sets .stage-head .kset-seed{width:48px}
+ .kori-sets .stage-head .kset-case{width:78px}
+ .kori-sets .stage-head select{font-size:10.5px;padding-inline:1px}
+}
+
+@container(max-width:360px){
+ .kset-wrap .kset-methods button{padding-inline:2px}
+ .kset-wrap .kset-methods output{font-size:10px}
+ .kset-wrap .kset-methods small{font-size:9.5px}
+}

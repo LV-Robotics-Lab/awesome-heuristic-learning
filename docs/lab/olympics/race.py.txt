@@ -1,0 +1,111 @@
+"""Pair the original policies with separate instances of the upstream event."""
+import json
+import sys
+import numpy as np
+import mujoco
+import A436
+import C321
+from olympics.core.base_event import BaseOlympicEvent
+from olympics.events.sprint_100m.event import Sprint100mEvent
+
+watch = sys.monitoring
+slot = watch.PROFILER_ID
+watch.use_tool_id(slot,'sprint')
+offsets = {}
+calls = {}
+values = {}
+
+def on_call(code, offset, fn, arg):
+    loc = offsets[code].get(offset)
+    if not loc:
+        return
+    group = calls.setdefault(loc, {})
+    name = getattr(fn, '__name__', type(fn).__name__)
+    group[name] = group.get(name,0) + 1
+
+def on_line(code, n):
+    # CPython fires before a line. Read the previous completed assignment.
+    if n in (28, 42, 53, 59):
+        local = sys._getframe(1).f_locals
+        if n == 28:
+            values['blend'] = float(local['blend'])
+        elif n == 42:
+            values['err'] = float(local['err'])
+        elif n == 53:
+            values.setdefault('stance', []).append(float(local['stance']))
+        else:
+            values.setdefault('angle', []).append(float(local['q']))
+
+watch.register_callback(slot,watch.events.CALL,on_call)
+watch.register_callback(slot,watch.events.LINE,on_line)
+for fn, lines in (
+    (A436.SubmittedPolicy.act, {27,28,29,41,47,48,49,50,52,53,56,58,59,60}),
+    (C321.SubmittedPolicy.act, {27,28,29,41,47,48,49,50,52,53,56,58,59,60}),
+    (BaseOlympicEvent.step, {332,345,350,372}),
+    (BaseOlympicEvent._physics_step, {316,320,321}),
+    (Sprint100mEvent.post_substep, {304,315,320,324,329,331,344,345}),
+    (BaseOlympicEvent.finalize, {384}),
+):
+    code = fn.__code__
+    offsets[code] = {i:fn.__name__+':'+str(line) for a,b,line in code.co_lines()
+                     if line in lines for i in range(a,b,2)}
+    watch.set_local_events(slot,code,watch.events.CALL |
+                           (watch.events.LINE if fn.__name__=='act' else 0))
+
+class Sprint(Sprint100mEvent):
+    def __init__(self, lane):
+        super().__init__()
+        self.lane = lane
+
+    def build_spec(self, seed):
+        # Static portions of Sprint100mEvent.build_spec come from track.xml.
+        # Its sole randomized model variable is the two planes' friction.
+        return mujoco.Track(self.lane, self._seed_params(seed)[0])
+
+class Runner:
+    def __init__(self, lane, seed):
+        self.race = Sprint(lane)
+        self.policy = (C321 if lane == 0 else A436).SubmittedPolicy()
+        self.obs, meta = self.race.reset(seed)
+        meta.pop('seed')
+        self.policy.reset(meta)
+        self.result = None
+
+    def status(self):
+        race = self.race
+        pos = self.obs['torso_pos']
+        return dict(t=race.data.time, gun=race.go_time, friction=race.track_friction,
+                    x=float(pos[0]), y=float(pos[1]), z=float(pos[2]),
+                    v=float(self.obs['root_linvel'][0]), max_y=race.max_abs_lane_y,
+                    far=race.max_x_reached, mark=race.sprint_time, done=self.result is not None,
+                    fouls=[f.code for f in race.fouls], why=[f.message for f in race.fouls],
+                    valid=bool(self.result.valid) if self.result else None,
+                    judge=self.result.raw_score if self.result and self.result.valid else None,
+                    integrity=bool(race.guard.report.ok))
+
+    def initial(self):
+        return json.dumps(self.status(), allow_nan=False)
+
+    def advance(self, audit=False):
+        assert self.result is None
+        calls.clear()
+        values.clear()
+        before = self.obs
+        action = self.policy.act(before)
+        self.obs, done, _ = self.race.step(action)
+        if done:
+            self.result = self.race.finalize()
+        tick = dict(status=self.status(), calls=calls, data=values, count=self.policy.n,
+                    fired=bool(before['gun_fired'][0]), pos=float(before['root_pos'][1]),
+                    speed=float(self.policy.speed), vx=float(self.policy.v[0]),
+                    pitch=float(before['root_quat'][2])*2, ctrl=action.tolist())
+        if audit:
+            tick['input'] = np.r_[before['gun_fired'],before['root_quat'],
+                                before['root_angvel'],before['root_pos'],before['root_linvel']].tolist()
+            tick['qpos'] = self.race.data.qpos.tolist()
+        return json.dumps(tick,allow_nan=False)
+
+code = Runner.advance.__code__
+offsets[code] = {i:'advance:'+str(line) for a,b,line in code.co_lines()
+                 if line in (94,95,97) for i in range(a,b,2)}
+watch.set_local_events(slot,code,watch.events.CALL)

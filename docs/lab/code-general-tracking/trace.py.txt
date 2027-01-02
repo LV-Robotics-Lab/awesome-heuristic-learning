@@ -1,0 +1,145 @@
+"""Step the pinned example at its existing for-loop boundary. No policy substitutions."""
+import ast
+import json
+import sys
+import numpy as np
+
+tree = ast.parse(example_text, __file__)
+index = next(i for i, node in enumerate(tree.body) if isinstance(node, ast.For)
+             and node.lineno == 24)
+setup = compile(ast.Module(body=tree.body[:index], type_ignores=[]), __file__, 'exec')
+body = compile(ast.Module(body=tree.body[index].body, type_ignores=[]), __file__, 'exec')
+root = __file__.rsplit('/scripts/', 1)[0] + '/g1_tracker/'
+names = {root + n for n in ('tracker.py', 'estimator.py', 'g1body.py')}
+if not root.startswith('/'):
+    import os
+    names.update(map(os.path.abspath, tuple(names)))
+env = {}
+stack = []
+counts = {}
+events = []
+costs = []
+
+
+def unpack(x):
+    return x.tolist() if isinstance(x, np.ndarray) else float(x)
+
+
+def stop(pos, *values):
+    # Calls are counted since the last stop, in order of first invocation.
+    events.append([pos, stack[-1], list(counts.items()), [unpack(x) for x in values]])
+    counts.clear()
+
+
+def observe_return(name, frame, result):
+    parent = stack[-2] if len(stack) > 1 else ''
+    if name == 'observe':
+        stop(1, result['ref_q'].shape[0], result['gyro'])
+    elif name == 'Tracker._row':
+        j = frame.f_locals['j']
+        if j == 45:
+            stop(2 if k == 0 else 6, frame.f_locals['i'])
+    elif name == 'Tracker._knot':
+        i = frame.f_locals['i']
+        if i == k + 42:
+            stop(3 if k == 0 else 7, i)
+    elif name == 'Tracker._sweep':
+        sw = env['c'].sw
+        stop(4 if k == 0 else 9, len(sw['pol']), sw['i'], sw['low'])
+    elif name in ('Estimator.start', 'Estimator.update'):
+        q, v = result
+        stop(5 if k == 0 else 8, q[:3], v[:3], env['c'].E.delay)
+    elif name == 'Body.step' and parent == 'Tracker.act':
+        stop(10, result[0][2])
+    elif name == 'Tracker._simulate' and parent == 'Tracker._improve':
+        stop(11 if frame.f_locals['lin'] else 14, result.Q.shape[0]-1,
+             result.Q[-1, 2], result.U[0])
+    elif name == 'riccati' and parent == 'Tracker._improve' and frame.f_back.f_locals['i'] == 0:
+        stop(12, env['c'].P['n'], np.linalg.norm(result[1]))
+    elif name == 'Tracker._cost':
+        costs.append(float(result))
+        stop(13 if len(costs) == 1 else 15, result)
+    elif name == 'Tracker._improve':
+        s = frame.f_locals['s']
+        stop(16, env['c'].P['ls'] if costs[0] < costs[1] else 1,
+             env['c'].plan[s][1])
+    elif name == 'Tracker.act':
+        stop(17, result)
+    elif name == 'Body.step' and parent == 'example.py':
+        stop(18, result[0][2])
+
+
+def profile(frame, event, result):
+    if event != 'call' and event != 'return':
+        return
+    code = frame.f_code
+    if code.co_filename in names or code.co_filename == __file__:
+        name = code.co_qualname
+        if name == '<module>':
+            name = 'example.py'
+    elif code.co_qualname == 'Native.__getattr__.<locals>.f':
+        name = frame.f_locals['name']
+    else:
+        return
+    if event == 'call':
+        stack.append(name)
+        if name != 'example.py':
+            path = ' → '.join(stack)
+            counts[path] = counts.get(path, 0) + 1
+    else:
+        if name not in ('_in', '_d') and not name.startswith('g1_'):
+            observe_return(name, frame, result)
+        stack.pop()
+
+
+def poses(q):
+    state = env['world'].state(q)
+    points = np.column_stack((state.xpos, state.xquat))
+    points[0] = [0, 0, 0, 1, 0, 0, 0]
+    return points.ravel().tolist()
+
+
+def record(i):
+    q, u, ref = env['q'], env['u'], env['R'][i]
+    return dict(i=i, ref=ref.tolist(), q=q.tolist(), u=u.tolist(),
+                left=poses(ref), right=poses(q),
+                peak=max((float(x.max()) for x in env['err']), default=0.0))
+
+
+def reset(lateral=0.0):
+    global k, kick
+    k, kick = 0, float(lateral)
+    env.clear()
+    env.update(__name__='__main__', __file__=__file__)
+    old = sys.path.copy()
+    try:
+        exec(setup, env)
+    finally:
+        sys.path[:] = old
+    return json.dumps(dict(initial=record(0), joints=env['world'].joints,
+                           names=env['world'].names, n=env['T']), allow_nan=False)
+
+
+def tick():
+    global k
+    if k >= env['T']:
+        raise StopIteration
+    events.clear()
+    costs.clear()
+    counts.clear()
+    stack.clear()
+    env['k'] = k
+    # A separate, user-selected test. The default path keeps the exact state.
+    added = kick if k == 125 else 0
+    if added:
+        env['v'][1] += added
+    try:
+        sys.setprofile(profile)
+        exec(body, env)
+    finally:
+        sys.setprofile(None)
+    if stack or len(costs) != 2 or events[-1][0] != 18:
+        raise RuntimeError('Unexpected call sequence')
+    k += 1
+    return json.dumps(dict(events=events, frame=record(k), kick=added,
+                           last=k == env['T']), allow_nan=False)

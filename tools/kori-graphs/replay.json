@@ -1,0 +1,103 @@
+{
+  "revision": "1eee18e784b768a96a762386da5f245502f4fa72",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "chrome": "159.0.8154.113",
+  "scope": "Original native source with only the clock replaced and its call count printed. Native LAPACK and libc++ run independently of browser CLAPACK and Emscripten. Compare final objectives, move counts, attempts and clock checks at matched cutoffs. No solution or heuristic parameters are copied from the browser.",
+  "results": {
+    "color": {
+      "0": {
+        "runs": 132,
+        "sameObjective": 132,
+        "sameCounters": 132,
+        "differences": []
+      },
+      "1": {
+        "runs": 132,
+        "sameObjective": 132,
+        "sameCounters": 132,
+        "differences": []
+      },
+      "6": {
+        "runs": 132,
+        "sameObjective": 132,
+        "sameCounters": 132,
+        "differences": []
+      }
+    },
+    "clique": {
+      "0": {
+        "runs": 102,
+        "sameObjective": 102,
+        "sameCounters": 102,
+        "differences": []
+      },
+      "1": {
+        "runs": 102,
+        "sameObjective": 102,
+        "sameCounters": 102,
+        "differences": []
+      },
+      "3": {
+        "runs": 102,
+        "sameObjective": 102,
+        "sameCounters": 99,
+        "differences": [
+          {
+            "name": "keller4",
+            "seed": 137,
+            "native": [
+              11,
+              1123239,
+              43147,
+              41887
+            ],
+            "browser": [
+              11,
+              1125512,
+              43131,
+              41887
+            ]
+          },
+          {
+            "name": "keller4",
+            "seed": 353,
+            "native": [
+              11,
+              1151649,
+              44225,
+              42973
+            ],
+            "browser": [
+              11,
+              1156490,
+              44237,
+              42973
+            ]
+          },
+          {
+            "name": "keller4",
+            "seed": 701,
+            "native": [
+              11,
+              1143780,
+              43916,
+              42650
+            ],
+            "browser": [
+              11,
+              1144289,
+              43956,
+              42650
+            ]
+          }
+        ]
+      },
+      "4": {
+        "runs": 102,
+        "sameObjective": 102,
+        "sameCounters": 102,
+        "differences": []
+      }
+    }
+  }
+}

@@ -41,11 +41,12 @@ export PYTHONPATH="$UP:$UP/shift:$UP/sensor"
 export NUMBA_DISABLE_JIT=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 T=tools/kilobyte-libero
 nice -n 12 "$PY" "$T/native_runs.py" "$UP" "$OUT/native"
+nice -n 12 node "$T/ui.cjs"
 nice -n 12 node "$T/verify.cjs" "$OUT/browser"
 nice -n 12 "$PY" "$T/compare.py" "$UP" "$OUT/native" "$OUT/browser"
 ```
 
-The scripts accept individual case names after their output path, such as `matched-15-990` or `fresh-17-990`. The comparison needs the full set. It checks image hashes before comparing actions and simulator values. The per-tick tolerance columns count steps where every component agrees to within 10⁻⁷. The two additional browser cases ending in `-native` use the locally rendered image. In the CSV, columns prefixed with `ui_` refer to the public demo. The native comparison columns use matched local camera inputs.
+The UI smoke test checks the default program, the recorded calls, by-line pose changes, the decoded byte table, the original source, the alternative policy and a fresh mobile layout. The native and browser batch scripts accept individual case names after their output path, such as `matched-15-990` or `fresh-17-990`. The comparison needs the full set. It checks image hashes before comparing actions and simulator values. The per-tick tolerance columns count steps where every component agrees to within 10⁻⁷. The two additional browser cases ending in `-native` use the locally rendered image. In the CSV, columns prefixed with `ui_` refer to the public demo. The native comparison columns use matched local camera inputs.
 
 ## Rebuild the runtime
 
