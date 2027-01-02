@@ -31,7 +31,8 @@ window.postLinks = {
     "Code": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/pianist_policy.py",
     "X": "https://x.com/hayashiruu/status/2138532996290662698",
     "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852",
-    "Follow-up": "https://x.com/hayashiruu/status/2139261141977276425"
+    "Follow-up": "https://x.com/hayashiruu/status/2139261141977276425",
+    "Browser demo": "https://x.com/hayashiruu/status/2139383698906861640"
   },
   "s10piper": {
     "Code": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper",

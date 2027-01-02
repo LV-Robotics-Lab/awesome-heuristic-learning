@@ -1,0 +1,43 @@
+.kori-racing .rv-main{display:grid;grid-template-rows:minmax(0,1fr) auto auto;container-type:inline-size}
+.kori-racing .stage-head select:first-child{margin-right:auto}
+.kr-scene{position:relative;background:#456f53;min-height:0}
+.kr-scene>canvas{position:absolute;inset:0;width:100%;height:100%}
+.kr-scene div{background:#0c2026eb;color:#fffefa;font:var(--rv-mono);padding:6px 8px;border-radius:6px;position:absolute;white-space:nowrap}
+.kr-scene div:empty{display:none}
+.kr-time{top:9px;right:9px}
+.kr-stat{bottom:9px;right:9px}
+.kr-scan{bottom:6px;left:9px;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;width:145px}
+.kr-scene .kr-scan{padding:4px 7px}
+.kr-scan canvas{display:block;width:100%;height:5px;image-rendering:pixelated}
+.kr-scan:has(output:empty){display:none}
+.kr-trace{position:absolute;left:9px;top:9px;display:flex;gap:5px}
+.kr-trace button{color:white;font:500 12px/1.4 system-ui,sans-serif;background:#0c2026eb;border:1px solid #c6f6e956;border-radius:6px;padding:5px 9px}
+.kr-trace button:hover{border-color:#e6fff3}
+.kr-trace button[aria-pressed=true]{color:#0c2026;background:#b1f0d1}
+
+.kori-racing .kr-map,.kr-modes button{border-radius:7px;background:#283029;border:1px solid #48544c;color:white;padding:6px 10px;font:500 13px/1.3 system-ui,sans-serif}
+.kr-modes,.kr-data{display:flex;align-items:center;gap:10px;padding:9px var(--rv-inset)}
+.kr-data{justify-content:space-between;font:12px/1.4 system-ui,sans-serif;color:#b9c4bf}
+.kr-data output{display:block;color:#f5f6f2;font:500 17px/1.35 var(--mono)}
+.kr-data .kr-hot{color:#ffad82}
+.kr-modes{padding-top:0}
+.kr-modes button{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:1;text-align:left}
+.kr-modes button[aria-pressed=true]{background:#233b33;border-color:#6abe9d;color:#b1f0d1}
+.kr-modes output{font:var(--rv-mono)}
+.kr-modes button:hover,.kori-racing .kr-map:hover{border-color:#fff}
+.kr-modes button:disabled{opacity:.5}
+@container (width < 462px){
+  .kr-data,.kr-modes{padding-inline:9px;gap:5px}
+  .kr-data{font-size:11px}.kr-data output{font-size:14px}
+  .kr-modes button{display:grid;gap:3px;padding:6px 8px;font-size:12px}
+  .kr-scene div{font-size:10px}.kr-scan{width:123px}
+  .kr-trace button{font-size:11px;padding:4px 6px}
+}
+@container (width < 335px){
+  .kr-data{font-size:10px;gap:3px;padding-inline:7px}
+  .kr-data output{font-size:12px}
+}
+@media(max-width:440px){
+  .kori-racing .stage-head{gap:4px;padding-inline:8px}
+  .kori-racing .stage-head select,.kori-racing .kr-map{font-size:11px;padding-inline:3px}
+}

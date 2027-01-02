@@ -1,0 +1,6598 @@
+{
+  "mujoco": "4.1.0",
+  "numpy": "2.5.5",
+  "python": "3.12.15",
+  "host": "Darwin arm64",
+  "node": "v26.15.0",
+  "v8": "14.6.202.34-node.58",
+  "successesOutOf44": {
+    "none": {
+      "author": 44,
+      "native": 43,
+      "wasm": 44,
+      "differentNativeWasm": [
+        10201
+      ],
+      "differentAuthorWasm": []
+    },
+    "late": {
+      "author": 44,
+      "native": 43,
+      "wasm": 44,
+      "differentNativeWasm": [
+        10229
+      ],
+      "differentAuthorWasm": []
+    },
+    "push1": {
+      "author": 38,
+      "native": 36,
+      "wasm": 34,
+      "differentNativeWasm": [
+        10201,
+        10206,
+        10208,
+        10212,
+        10213,
+        10214,
+        10215,
+        10219,
+        10222,
+        10225,
+        10241,
+        10242
+      ],
+      "differentAuthorWasm": [
+        10201,
+        10206,
+        10208,
+        10213,
+        10220,
+        10224,
+        10225,
+        10227,
+        10229,
+        10241
+      ]
+    },
+    "push2": {
+      "author": 9,
+      "native": 7,
+      "wasm": 9,
+      "differentNativeWasm": [
+        10203,
+        10207,
+        10210,
+        10215,
+        10216,
+        10218,
+        10226,
+        10227,
+        10233,
+        10236
+      ],
+      "differentAuthorWasm": [
+        10207,
+        10210,
+        10218,
+        10219,
+        10227,
+        10228
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case": "none",
+      "seed": 10200,
+      "moves": [
+        "U'",
+        "D",
+        "U'"
+      ],
+      "author": {
+        "seed": 10200,
+        "ok": true,
+        "fell": false,
+        "seconds": 62.0,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 10.5,
+        "overlap_mm": 0.6
+      },
+      "native": {
+        "seed": 10200,
+        "ok": true,
+        "fell": false,
+        "seconds": 62.4,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 12.2,
+        "overlap_mm": 0.83
+      },
+      "wasm": {
+        "seed": 10200,
+        "steps": 6214,
+        "seconds": 62.13,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0665203003363644
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10200,
+      "moves": [
+        "U'",
+        "D",
+        "U'"
+      ],
+      "author": {
+        "seed": 10200,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.9,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 11.3,
+        "overlap_mm": 0.76
+      },
+      "native": {
+        "seed": 10200,
+        "ok": true,
+        "fell": false,
+        "seconds": 64.4,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 17.2,
+        "overlap_mm": 0.75
+      },
+      "wasm": {
+        "seed": 10200,
+        "steps": 6397,
+        "seconds": 63.96,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.06327942462209
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10200,
+      "moves": [
+        "U'",
+        "D",
+        "U'"
+      ],
+      "author": {
+        "seed": 10200,
+        "ok": true,
+        "fell": false,
+        "seconds": 62.5,
+        "quarters": 7,
+        "worst_layer": 1.9,
+        "hands_N": 13.5,
+        "overlap_mm": 0.75
+      },
+      "native": {
+        "seed": 10200,
+        "ok": true,
+        "fell": false,
+        "seconds": 62.4,
+        "quarters": 7,
+        "worst_layer": 1.7,
+        "hands_N": 12.5,
+        "overlap_mm": 0.75
+      },
+      "wasm": {
+        "seed": 10200,
+        "steps": 6179,
+        "seconds": 61.78,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0456433789497677
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10200,
+      "moves": [
+        "U'",
+        "D",
+        "U'"
+      ],
+      "author": {
+        "seed": 10200,
+        "ok": false,
+        "fell": true,
+        "seconds": 34.2,
+        "quarters": 7,
+        "worst_layer": 90.2,
+        "hands_N": 10.5,
+        "overlap_mm": 0.71
+      },
+      "native": {
+        "seed": 10200,
+        "ok": false,
+        "fell": true,
+        "seconds": 44.2,
+        "quarters": 7,
+        "worst_layer": 90.2,
+        "hands_N": 12.3,
+        "overlap_mm": 0.78
+      },
+      "wasm": {
+        "seed": 10200,
+        "steps": 2323,
+        "seconds": 23.23,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 89.82276561582627
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10201,
+      "moves": [
+        "R'",
+        "B",
+        "L'"
+      ],
+      "author": {
+        "seed": 10201,
+        "ok": true,
+        "fell": false,
+        "seconds": 64.2,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 18.9,
+        "overlap_mm": 0.72
+      },
+      "native": {
+        "seed": 10201,
+        "ok": false,
+        "fell": true,
+        "seconds": 88.9,
+        "quarters": 7,
+        "worst_layer": 180.0,
+        "hands_N": 168.8,
+        "overlap_mm": 0.95
+      },
+      "wasm": {
+        "seed": 10201,
+        "steps": 6396,
+        "seconds": 63.95,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.066324828568792
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10201,
+      "moves": [
+        "R'",
+        "B",
+        "L'"
+      ],
+      "author": {
+        "seed": 10201,
+        "ok": true,
+        "fell": false,
+        "seconds": 65.7,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 18.8,
+        "overlap_mm": 0.67
+      },
+      "native": {
+        "seed": 10201,
+        "ok": true,
+        "fell": false,
+        "seconds": 65.2,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 16.9,
+        "overlap_mm": 0.78
+      },
+      "wasm": {
+        "seed": 10201,
+        "steps": 6582,
+        "seconds": 65.81,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0395002511221385
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10201,
+      "moves": [
+        "R'",
+        "B",
+        "L'"
+      ],
+      "author": {
+        "seed": 10201,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.7,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 13.7,
+        "overlap_mm": 0.73
+      },
+      "native": {
+        "seed": 10201,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.2,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 11.2,
+        "overlap_mm": 0.71
+      },
+      "wasm": {
+        "seed": 10201,
+        "steps": 8553,
+        "seconds": 85.53,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.9899656988917
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10201,
+      "moves": [
+        "R'",
+        "B",
+        "L'"
+      ],
+      "author": {
+        "seed": 10201,
+        "ok": false,
+        "fell": true,
+        "seconds": 43.0,
+        "quarters": 7,
+        "worst_layer": 89.8,
+        "hands_N": 13.9,
+        "overlap_mm": 0.56
+      },
+      "native": {
+        "seed": 10201,
+        "ok": false,
+        "fell": true,
+        "seconds": 41.3,
+        "quarters": 7,
+        "worst_layer": 90.3,
+        "hands_N": 12.8,
+        "overlap_mm": 0.76
+      },
+      "wasm": {
+        "seed": 10201,
+        "steps": 9424,
+        "seconds": 94.23,
+        "ok": false,
+        "fell": false,
+        "worst_layer": 90.14297176884176
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10202,
+      "moves": [
+        "B",
+        "L",
+        "B'"
+      ],
+      "author": {
+        "seed": 10202,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.1,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 12.5,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10202,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.2,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 12.3,
+        "overlap_mm": 0.82
+      },
+      "wasm": {
+        "seed": 10202,
+        "steps": 4402,
+        "seconds": 44.01,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.057042075174115
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10202,
+      "moves": [
+        "B",
+        "L",
+        "B'"
+      ],
+      "author": {
+        "seed": 10202,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.1,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 18.1,
+        "overlap_mm": 0.69
+      },
+      "native": {
+        "seed": 10202,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.4,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 18.5,
+        "overlap_mm": 0.62
+      },
+      "wasm": {
+        "seed": 10202,
+        "steps": 4511,
+        "seconds": 45.1,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0522340708182654
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10202,
+      "moves": [
+        "B",
+        "L",
+        "B'"
+      ],
+      "author": {
+        "seed": 10202,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.5,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 15.1,
+        "overlap_mm": 0.67
+      },
+      "native": {
+        "seed": 10202,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.2,
+        "quarters": 5,
+        "worst_layer": 1.2,
+        "hands_N": 16.8,
+        "overlap_mm": 0.91
+      },
+      "wasm": {
+        "seed": 10202,
+        "steps": 4430,
+        "seconds": 44.29,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.143740100410131
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10202,
+      "moves": [
+        "B",
+        "L",
+        "B'"
+      ],
+      "author": {
+        "seed": 10202,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.2,
+        "quarters": 5,
+        "worst_layer": 0.9,
+        "hands_N": 18.0,
+        "overlap_mm": 0.85
+      },
+      "native": {
+        "seed": 10202,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.1,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 17.3,
+        "overlap_mm": 0.8
+      },
+      "wasm": {
+        "seed": 10202,
+        "steps": 4403,
+        "seconds": 44.02,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 0.7868104982777258
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10203,
+      "moves": [
+        "U",
+        "L",
+        "R2"
+      ],
+      "author": {
+        "seed": 10203,
+        "ok": true,
+        "fell": false,
+        "seconds": 39.6,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 13.4,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10203,
+        "ok": true,
+        "fell": false,
+        "seconds": 39.6,
+        "quarters": 4,
+        "worst_layer": 1.2,
+        "hands_N": 13.4,
+        "overlap_mm": 0.83
+      },
+      "wasm": {
+        "seed": 10203,
+        "steps": 3960,
+        "seconds": 39.59,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1086213945778178
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10203,
+      "moves": [
+        "U",
+        "L",
+        "R2"
+      ],
+      "author": {
+        "seed": 10203,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.6,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.63
+      },
+      "native": {
+        "seed": 10203,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.6,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 17.1,
+        "overlap_mm": 0.65
+      },
+      "wasm": {
+        "seed": 10203,
+        "steps": 4064,
+        "seconds": 40.63,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0433963550983005
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10203,
+      "moves": [
+        "U",
+        "L",
+        "R2"
+      ],
+      "author": {
+        "seed": 10203,
+        "ok": true,
+        "fell": false,
+        "seconds": 39.2,
+        "quarters": 4,
+        "worst_layer": 1.3,
+        "hands_N": 17.1,
+        "overlap_mm": 0.72
+      },
+      "native": {
+        "seed": 10203,
+        "ok": true,
+        "fell": false,
+        "seconds": 39.0,
+        "quarters": 4,
+        "worst_layer": 1.3,
+        "hands_N": 18.7,
+        "overlap_mm": 0.74
+      },
+      "wasm": {
+        "seed": 10203,
+        "steps": 3930,
+        "seconds": 39.29,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.097219726305263
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10203,
+      "moves": [
+        "U",
+        "L",
+        "R2"
+      ],
+      "author": {
+        "seed": 10203,
+        "ok": true,
+        "fell": false,
+        "seconds": 41.3,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 17.7,
+        "overlap_mm": 0.83
+      },
+      "native": {
+        "seed": 10203,
+        "ok": false,
+        "fell": true,
+        "seconds": 11.4,
+        "quarters": 4,
+        "worst_layer": 179.2,
+        "hands_N": 12.5,
+        "overlap_mm": 0.38
+      },
+      "wasm": {
+        "seed": 10203,
+        "steps": 4130,
+        "seconds": 41.29,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0458196576850964
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10204,
+      "moves": [
+        "F2",
+        "U2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10204,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.7,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 12.3,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10204,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.0,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 11.3,
+        "overlap_mm": 0.73
+      },
+      "wasm": {
+        "seed": 10204,
+        "steps": 5581,
+        "seconds": 55.8,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0653320525203824
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10204,
+      "moves": [
+        "F2",
+        "U2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10204,
+        "ok": true,
+        "fell": false,
+        "seconds": 57.2,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 10.7,
+        "overlap_mm": 0.67
+      },
+      "native": {
+        "seed": 10204,
+        "ok": true,
+        "fell": false,
+        "seconds": 57.1,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 12.3,
+        "overlap_mm": 0.89
+      },
+      "wasm": {
+        "seed": 10204,
+        "steps": 5689,
+        "seconds": 56.88,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0368475084362228
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10204,
+      "moves": [
+        "F2",
+        "U2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10204,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.3,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 13.7,
+        "overlap_mm": 0.63
+      },
+      "native": {
+        "seed": 10204,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.9,
+        "quarters": 7,
+        "worst_layer": 2.0,
+        "hands_N": 11.7,
+        "overlap_mm": 0.79
+      },
+      "wasm": {
+        "seed": 10204,
+        "steps": 5569,
+        "seconds": 55.68,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.458845452160744
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10204,
+      "moves": [
+        "F2",
+        "U2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10204,
+        "ok": false,
+        "fell": true,
+        "seconds": 13.3,
+        "quarters": 7,
+        "worst_layer": 179.8,
+        "hands_N": 17.0,
+        "overlap_mm": 1.04
+      },
+      "native": {
+        "seed": 10204,
+        "ok": false,
+        "fell": true,
+        "seconds": 5.9,
+        "quarters": 7,
+        "worst_layer": 179.8,
+        "hands_N": 16.7,
+        "overlap_mm": 0.89
+      },
+      "wasm": {
+        "seed": 10204,
+        "steps": 799,
+        "seconds": 7.99,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.7418472976382
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10205,
+      "moves": [
+        "R2",
+        "L2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10205,
+        "ok": true,
+        "fell": false,
+        "seconds": 67.4,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 12.7,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10205,
+        "ok": true,
+        "fell": false,
+        "seconds": 67.2,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 15.6,
+        "overlap_mm": 0.91
+      },
+      "wasm": {
+        "seed": 10205,
+        "steps": 6735,
+        "seconds": 67.34,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.020039901058425
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10205,
+      "moves": [
+        "R2",
+        "L2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10205,
+        "ok": true,
+        "fell": false,
+        "seconds": 69.2,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 17.4,
+        "overlap_mm": 0.65
+      },
+      "native": {
+        "seed": 10205,
+        "ok": true,
+        "fell": false,
+        "seconds": 69.2,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 16.6,
+        "overlap_mm": 0.72
+      },
+      "wasm": {
+        "seed": 10205,
+        "steps": 6925,
+        "seconds": 69.24,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0493886306150868
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10205,
+      "moves": [
+        "R2",
+        "L2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10205,
+        "ok": true,
+        "fell": false,
+        "seconds": 67.2,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 14.7,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10205,
+        "ok": true,
+        "fell": false,
+        "seconds": 67.3,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 15.5,
+        "overlap_mm": 0.79
+      },
+      "wasm": {
+        "seed": 10205,
+        "steps": 6687,
+        "seconds": 66.86,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 0.818785696862534
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10205,
+      "moves": [
+        "R2",
+        "L2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10205,
+        "ok": false,
+        "fell": true,
+        "seconds": 3.5,
+        "quarters": 7,
+        "worst_layer": 179.8,
+        "hands_N": 3.6,
+        "overlap_mm": 0.67
+      },
+      "native": {
+        "seed": 10205,
+        "ok": false,
+        "fell": true,
+        "seconds": 3.2,
+        "quarters": 7,
+        "worst_layer": 179.9,
+        "hands_N": 5.9,
+        "overlap_mm": 0.47
+      },
+      "wasm": {
+        "seed": 10205,
+        "steps": 324,
+        "seconds": 3.24,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.9647492562373
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10206,
+      "moves": [
+        "F",
+        "L",
+        "D'"
+      ],
+      "author": {
+        "seed": 10206,
+        "ok": true,
+        "fell": false,
+        "seconds": 48.2,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 12.4,
+        "overlap_mm": 0.68
+      },
+      "native": {
+        "seed": 10206,
+        "ok": true,
+        "fell": false,
+        "seconds": 48.0,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 12.4,
+        "overlap_mm": 0.72
+      },
+      "wasm": {
+        "seed": 10206,
+        "steps": 4791,
+        "seconds": 47.9,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.070997386968111
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10206,
+      "moves": [
+        "F",
+        "L",
+        "D'"
+      ],
+      "author": {
+        "seed": 10206,
+        "ok": true,
+        "fell": false,
+        "seconds": 49.3,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 18.3,
+        "overlap_mm": 0.67
+      },
+      "native": {
+        "seed": 10206,
+        "ok": true,
+        "fell": false,
+        "seconds": 49.1,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.73
+      },
+      "wasm": {
+        "seed": 10206,
+        "steps": 4914,
+        "seconds": 49.13,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0530718112706738
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10206,
+      "moves": [
+        "F",
+        "L",
+        "D'"
+      ],
+      "author": {
+        "seed": 10206,
+        "ok": false,
+        "fell": true,
+        "seconds": 55.0,
+        "quarters": 5,
+        "worst_layer": 90.1,
+        "hands_N": 16.3,
+        "overlap_mm": 0.84
+      },
+      "native": {
+        "seed": 10206,
+        "ok": false,
+        "fell": true,
+        "seconds": 65.5,
+        "quarters": 5,
+        "worst_layer": 90.0,
+        "hands_N": 351.7,
+        "overlap_mm": 1.05
+      },
+      "wasm": {
+        "seed": 10206,
+        "steps": 4789,
+        "seconds": 47.88,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.5373019634133112
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10206,
+      "moves": [
+        "F",
+        "L",
+        "D'"
+      ],
+      "author": {
+        "seed": 10206,
+        "ok": false,
+        "fell": true,
+        "seconds": 21.8,
+        "quarters": 5,
+        "worst_layer": 90.2,
+        "hands_N": 28.4,
+        "overlap_mm": 0.94
+      },
+      "native": {
+        "seed": 10206,
+        "ok": false,
+        "fell": true,
+        "seconds": 22.2,
+        "quarters": 5,
+        "worst_layer": 89.8,
+        "hands_N": 28.3,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10206,
+        "steps": 3804,
+        "seconds": 38.04,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 90.04937831940055
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10207,
+      "moves": [
+        "U",
+        "R2",
+        "U'"
+      ],
+      "author": {
+        "seed": 10207,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.2,
+        "quarters": 6,
+        "worst_layer": 1.0,
+        "hands_N": 15.5,
+        "overlap_mm": 0.79
+      },
+      "native": {
+        "seed": 10207,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.0,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 17.6,
+        "overlap_mm": 0.72
+      },
+      "wasm": {
+        "seed": 10207,
+        "steps": 5099,
+        "seconds": 50.98,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0118697411964916
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10207,
+      "moves": [
+        "U",
+        "R2",
+        "U'"
+      ],
+      "author": {
+        "seed": 10207,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.6,
+        "quarters": 6,
+        "worst_layer": 1.0,
+        "hands_N": 18.6,
+        "overlap_mm": 0.54
+      },
+      "native": {
+        "seed": 10207,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.5,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 18.6,
+        "overlap_mm": 0.61
+      },
+      "wasm": {
+        "seed": 10207,
+        "steps": 5253,
+        "seconds": 52.52,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0607264333914301
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10207,
+      "moves": [
+        "U",
+        "R2",
+        "U'"
+      ],
+      "author": {
+        "seed": 10207,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.1,
+        "quarters": 6,
+        "worst_layer": 1.0,
+        "hands_N": 14.2,
+        "overlap_mm": 0.79
+      },
+      "native": {
+        "seed": 10207,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.0,
+        "quarters": 6,
+        "worst_layer": 1.2,
+        "hands_N": 18.1,
+        "overlap_mm": 0.75
+      },
+      "wasm": {
+        "seed": 10207,
+        "steps": 5117,
+        "seconds": 51.16,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0970316694641635
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10207,
+      "moves": [
+        "U",
+        "R2",
+        "U'"
+      ],
+      "author": {
+        "seed": 10207,
+        "ok": true,
+        "fell": false,
+        "seconds": 50.9,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 15.7,
+        "overlap_mm": 0.62
+      },
+      "native": {
+        "seed": 10207,
+        "ok": true,
+        "fell": false,
+        "seconds": 50.7,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 15.6,
+        "overlap_mm": 0.92
+      },
+      "wasm": {
+        "seed": 10207,
+        "steps": 1978,
+        "seconds": 19.78,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 89.96454678392199
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10208,
+      "moves": [
+        "B",
+        "F2",
+        "D2"
+      ],
+      "author": {
+        "seed": 10208,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.7,
+        "quarters": 5,
+        "worst_layer": 1.2,
+        "hands_N": 15.0,
+        "overlap_mm": 0.76
+      },
+      "native": {
+        "seed": 10208,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.8,
+        "quarters": 5,
+        "worst_layer": 1.2,
+        "hands_N": 17.1,
+        "overlap_mm": 0.83
+      },
+      "wasm": {
+        "seed": 10208,
+        "steps": 4453,
+        "seconds": 44.52,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1287129776484361
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10208,
+      "moves": [
+        "B",
+        "F2",
+        "D2"
+      ],
+      "author": {
+        "seed": 10208,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.9,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 18.6,
+        "overlap_mm": 0.75
+      },
+      "native": {
+        "seed": 10208,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.9,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 18.3,
+        "overlap_mm": 0.84
+      },
+      "wasm": {
+        "seed": 10208,
+        "steps": 4562,
+        "seconds": 45.61,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0825261089722815
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10208,
+      "moves": [
+        "B",
+        "F2",
+        "D2"
+      ],
+      "author": {
+        "seed": 10208,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.7,
+        "quarters": 5,
+        "worst_layer": 0.7,
+        "hands_N": 13.3,
+        "overlap_mm": 0.71
+      },
+      "native": {
+        "seed": 10208,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.5,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 15.1,
+        "overlap_mm": 0.77
+      },
+      "wasm": {
+        "seed": 10208,
+        "steps": 3999,
+        "seconds": 39.99,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 91.10454323756181
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10208,
+      "moves": [
+        "B",
+        "F2",
+        "D2"
+      ],
+      "author": {
+        "seed": 10208,
+        "ok": false,
+        "fell": true,
+        "seconds": 28.3,
+        "quarters": 5,
+        "worst_layer": 180.0,
+        "hands_N": 13.4,
+        "overlap_mm": 1.3
+      },
+      "native": {
+        "seed": 10208,
+        "ok": false,
+        "fell": true,
+        "seconds": 30.6,
+        "quarters": 5,
+        "worst_layer": 179.1,
+        "hands_N": 14.8,
+        "overlap_mm": 2.06
+      },
+      "wasm": {
+        "seed": 10208,
+        "steps": 2943,
+        "seconds": 29.43,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.80378165250175
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10209,
+      "moves": [
+        "B2",
+        "D2",
+        "F"
+      ],
+      "author": {
+        "seed": 10209,
+        "ok": true,
+        "fell": false,
+        "seconds": 39.9,
+        "quarters": 5,
+        "worst_layer": 2.5,
+        "hands_N": 11.4,
+        "overlap_mm": 0.82
+      },
+      "native": {
+        "seed": 10209,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.0,
+        "quarters": 5,
+        "worst_layer": 2.0,
+        "hands_N": 11.7,
+        "overlap_mm": 0.8
+      },
+      "wasm": {
+        "seed": 10209,
+        "steps": 3981,
+        "seconds": 39.8,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.281687382305271
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10209,
+      "moves": [
+        "B2",
+        "D2",
+        "F"
+      ],
+      "author": {
+        "seed": 10209,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.8,
+        "quarters": 5,
+        "worst_layer": 2.0,
+        "hands_N": 10.0,
+        "overlap_mm": 0.62
+      },
+      "native": {
+        "seed": 10209,
+        "ok": true,
+        "fell": false,
+        "seconds": 41.1,
+        "quarters": 5,
+        "worst_layer": 3.3,
+        "hands_N": 11.0,
+        "overlap_mm": 0.67
+      },
+      "wasm": {
+        "seed": 10209,
+        "steps": 4098,
+        "seconds": 40.97,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.3234256269535924
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10209,
+      "moves": [
+        "B2",
+        "D2",
+        "F"
+      ],
+      "author": {
+        "seed": 10209,
+        "ok": true,
+        "fell": false,
+        "seconds": 39.9,
+        "quarters": 5,
+        "worst_layer": 2.0,
+        "hands_N": 17.6,
+        "overlap_mm": 0.88
+      },
+      "native": {
+        "seed": 10209,
+        "ok": true,
+        "fell": false,
+        "seconds": 39.6,
+        "quarters": 5,
+        "worst_layer": 1.8,
+        "hands_N": 12.2,
+        "overlap_mm": 0.89
+      },
+      "wasm": {
+        "seed": 10209,
+        "steps": 3981,
+        "seconds": 39.8,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.2878384250312767
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10209,
+      "moves": [
+        "B2",
+        "D2",
+        "F"
+      ],
+      "author": {
+        "seed": 10209,
+        "ok": false,
+        "fell": true,
+        "seconds": 9.9,
+        "quarters": 5,
+        "worst_layer": 179.9,
+        "hands_N": 11.9,
+        "overlap_mm": 0.78
+      },
+      "native": {
+        "seed": 10209,
+        "ok": false,
+        "fell": true,
+        "seconds": 9.8,
+        "quarters": 5,
+        "worst_layer": 179.8,
+        "hands_N": 11.8,
+        "overlap_mm": 0.83
+      },
+      "wasm": {
+        "seed": 10209,
+        "steps": 966,
+        "seconds": 9.66,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.58274383790638
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10210,
+      "moves": [
+        "B",
+        "R",
+        "F"
+      ],
+      "author": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 27.9,
+        "quarters": 3,
+        "worst_layer": 2.9,
+        "hands_N": 15.2,
+        "overlap_mm": 0.8
+      },
+      "native": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 28.0,
+        "quarters": 3,
+        "worst_layer": 2.2,
+        "hands_N": 16.3,
+        "overlap_mm": 0.65
+      },
+      "wasm": {
+        "seed": 10210,
+        "steps": 2783,
+        "seconds": 27.82,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.6431702316503247
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10210,
+      "moves": [
+        "B",
+        "R",
+        "F"
+      ],
+      "author": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 28.6,
+        "quarters": 3,
+        "worst_layer": 2.7,
+        "hands_N": 16.3,
+        "overlap_mm": 0.85
+      },
+      "native": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 28.5,
+        "quarters": 3,
+        "worst_layer": 3.1,
+        "hands_N": 17.1,
+        "overlap_mm": 0.93
+      },
+      "wasm": {
+        "seed": 10210,
+        "steps": 2856,
+        "seconds": 28.55,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 3.2648547473205625
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10210,
+      "moves": [
+        "B",
+        "R",
+        "F"
+      ],
+      "author": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 27.6,
+        "quarters": 3,
+        "worst_layer": 2.5,
+        "hands_N": 12.6,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 27.7,
+        "quarters": 3,
+        "worst_layer": 2.4,
+        "hands_N": 14.6,
+        "overlap_mm": 0.66
+      },
+      "wasm": {
+        "seed": 10210,
+        "steps": 2800,
+        "seconds": 27.99,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.941698486421045
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10210,
+      "moves": [
+        "B",
+        "R",
+        "F"
+      ],
+      "author": {
+        "seed": 10210,
+        "ok": false,
+        "fell": true,
+        "seconds": 15.0,
+        "quarters": 3,
+        "worst_layer": 90.4,
+        "hands_N": 9.9,
+        "overlap_mm": 0.83
+      },
+      "native": {
+        "seed": 10210,
+        "ok": false,
+        "fell": true,
+        "seconds": 15.1,
+        "quarters": 3,
+        "worst_layer": 90.4,
+        "hands_N": 9.3,
+        "overlap_mm": 0.75
+      },
+      "wasm": {
+        "seed": 10210,
+        "steps": 2782,
+        "seconds": 27.81,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.9389879632737537
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10211,
+      "moves": [
+        "D2",
+        "F",
+        "B"
+      ],
+      "author": {
+        "seed": 10211,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.0,
+        "quarters": 4,
+        "worst_layer": 2.4,
+        "hands_N": 12.0,
+        "overlap_mm": 0.63
+      },
+      "native": {
+        "seed": 10211,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.0,
+        "quarters": 4,
+        "worst_layer": 2.5,
+        "hands_N": 17.9,
+        "overlap_mm": 0.86
+      },
+      "wasm": {
+        "seed": 10211,
+        "steps": 3989,
+        "seconds": 39.88,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.5495544764954103
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10211,
+      "moves": [
+        "D2",
+        "F",
+        "B"
+      ],
+      "author": {
+        "seed": 10211,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.8,
+        "quarters": 4,
+        "worst_layer": 2.3,
+        "hands_N": 11.5,
+        "overlap_mm": 0.62
+      },
+      "native": {
+        "seed": 10211,
+        "ok": true,
+        "fell": false,
+        "seconds": 41.0,
+        "quarters": 4,
+        "worst_layer": 2.6,
+        "hands_N": 12.3,
+        "overlap_mm": 0.87
+      },
+      "wasm": {
+        "seed": 10211,
+        "steps": 4093,
+        "seconds": 40.92,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.7339793471355267
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10211,
+      "moves": [
+        "D2",
+        "F",
+        "B"
+      ],
+      "author": {
+        "seed": 10211,
+        "ok": true,
+        "fell": false,
+        "seconds": 39.9,
+        "quarters": 4,
+        "worst_layer": 2.2,
+        "hands_N": 17.7,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10211,
+        "ok": true,
+        "fell": false,
+        "seconds": 39.9,
+        "quarters": 4,
+        "worst_layer": 2.4,
+        "hands_N": 11.4,
+        "overlap_mm": 0.82
+      },
+      "wasm": {
+        "seed": 10211,
+        "steps": 3991,
+        "seconds": 39.9,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.325144887937751
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10211,
+      "moves": [
+        "D2",
+        "F",
+        "B"
+      ],
+      "author": {
+        "seed": 10211,
+        "ok": false,
+        "fell": true,
+        "seconds": 13.9,
+        "quarters": 4,
+        "worst_layer": 155.5,
+        "hands_N": 13.5,
+        "overlap_mm": 0.69
+      },
+      "native": {
+        "seed": 10211,
+        "ok": false,
+        "fell": true,
+        "seconds": 14.3,
+        "quarters": 4,
+        "worst_layer": 149.7,
+        "hands_N": 13.1,
+        "overlap_mm": 0.69
+      },
+      "wasm": {
+        "seed": 10211,
+        "steps": 1361,
+        "seconds": 13.61,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 167.49063207283268
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10212,
+      "moves": [
+        "F",
+        "R",
+        "L'"
+      ],
+      "author": {
+        "seed": 10212,
+        "ok": true,
+        "fell": false,
+        "seconds": 48.1,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 12.6,
+        "overlap_mm": 0.82
+      },
+      "native": {
+        "seed": 10212,
+        "ok": true,
+        "fell": false,
+        "seconds": 48.1,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 12.1,
+        "overlap_mm": 0.68
+      },
+      "wasm": {
+        "seed": 10212,
+        "steps": 4810,
+        "seconds": 48.09,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0810663419660482
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10212,
+      "moves": [
+        "F",
+        "R",
+        "L'"
+      ],
+      "author": {
+        "seed": 10212,
+        "ok": true,
+        "fell": false,
+        "seconds": 49.0,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 13.2,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10212,
+        "ok": true,
+        "fell": false,
+        "seconds": 49.2,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 17.2,
+        "overlap_mm": 0.79
+      },
+      "wasm": {
+        "seed": 10212,
+        "steps": 4913,
+        "seconds": 49.12,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.076640326454954
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10212,
+      "moves": [
+        "F",
+        "R",
+        "L'"
+      ],
+      "author": {
+        "seed": 10212,
+        "ok": false,
+        "fell": true,
+        "seconds": 20.3,
+        "quarters": 5,
+        "worst_layer": 89.9,
+        "hands_N": 10.3,
+        "overlap_mm": 0.85
+      },
+      "native": {
+        "seed": 10212,
+        "ok": true,
+        "fell": false,
+        "seconds": 47.9,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 16.0,
+        "overlap_mm": 0.74
+      },
+      "wasm": {
+        "seed": 10212,
+        "steps": 1921,
+        "seconds": 19.21,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 139.42612565679923
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10212,
+      "moves": [
+        "F",
+        "R",
+        "L'"
+      ],
+      "author": {
+        "seed": 10212,
+        "ok": false,
+        "fell": true,
+        "seconds": 34.7,
+        "quarters": 5,
+        "worst_layer": 90.4,
+        "hands_N": 11.1,
+        "overlap_mm": 0.68
+      },
+      "native": {
+        "seed": 10212,
+        "ok": false,
+        "fell": true,
+        "seconds": 21.2,
+        "quarters": 5,
+        "worst_layer": 89.9,
+        "hands_N": 18.9,
+        "overlap_mm": 0.86
+      },
+      "wasm": {
+        "seed": 10212,
+        "steps": 2131,
+        "seconds": 21.31,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 89.91955792370982
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10213,
+      "moves": [
+        "F",
+        "U",
+        "L2"
+      ],
+      "author": {
+        "seed": 10213,
+        "ok": true,
+        "fell": false,
+        "seconds": 37.1,
+        "quarters": 4,
+        "worst_layer": 1.2,
+        "hands_N": 12.2,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10213,
+        "ok": true,
+        "fell": false,
+        "seconds": 37.1,
+        "quarters": 4,
+        "worst_layer": 1.2,
+        "hands_N": 15.0,
+        "overlap_mm": 0.75
+      },
+      "wasm": {
+        "seed": 10213,
+        "steps": 3706,
+        "seconds": 37.05,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1506344107925592
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10213,
+      "moves": [
+        "F",
+        "U",
+        "L2"
+      ],
+      "author": {
+        "seed": 10213,
+        "ok": true,
+        "fell": false,
+        "seconds": 37.6,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 18.5,
+        "overlap_mm": 0.9
+      },
+      "native": {
+        "seed": 10213,
+        "ok": true,
+        "fell": false,
+        "seconds": 37.7,
+        "quarters": 4,
+        "worst_layer": 1.2,
+        "hands_N": 18.9,
+        "overlap_mm": 0.86
+      },
+      "wasm": {
+        "seed": 10213,
+        "steps": 3735,
+        "seconds": 37.34,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1105207503445635
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10213,
+      "moves": [
+        "F",
+        "U",
+        "L2"
+      ],
+      "author": {
+        "seed": 10213,
+        "ok": true,
+        "fell": false,
+        "seconds": 36.8,
+        "quarters": 4,
+        "worst_layer": 1.0,
+        "hands_N": 16.9,
+        "overlap_mm": 0.74
+      },
+      "native": {
+        "seed": 10213,
+        "ok": true,
+        "fell": false,
+        "seconds": 36.7,
+        "quarters": 4,
+        "worst_layer": 1.0,
+        "hands_N": 15.7,
+        "overlap_mm": 0.82
+      },
+      "wasm": {
+        "seed": 10213,
+        "steps": 1835,
+        "seconds": 18.35,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.99187081508805
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10213,
+      "moves": [
+        "F",
+        "U",
+        "L2"
+      ],
+      "author": {
+        "seed": 10213,
+        "ok": false,
+        "fell": true,
+        "seconds": 4.6,
+        "quarters": 4,
+        "worst_layer": 180.0,
+        "hands_N": 23.0,
+        "overlap_mm": 1.14
+      },
+      "native": {
+        "seed": 10213,
+        "ok": false,
+        "fell": true,
+        "seconds": 3.7,
+        "quarters": 4,
+        "worst_layer": 179.3,
+        "hands_N": 16.1,
+        "overlap_mm": 0.82
+      },
+      "wasm": {
+        "seed": 10213,
+        "steps": 370,
+        "seconds": 3.7,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.71023560619454
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10214,
+      "moves": [
+        "L'",
+        "B'",
+        "D2"
+      ],
+      "author": {
+        "seed": 10214,
+        "ok": true,
+        "fell": false,
+        "seconds": 75.4,
+        "quarters": 8,
+        "worst_layer": 1.1,
+        "hands_N": 12.8,
+        "overlap_mm": 0.8
+      },
+      "native": {
+        "seed": 10214,
+        "ok": true,
+        "fell": false,
+        "seconds": 75.2,
+        "quarters": 8,
+        "worst_layer": 1.2,
+        "hands_N": 12.4,
+        "overlap_mm": 0.91
+      },
+      "wasm": {
+        "seed": 10214,
+        "steps": 7541,
+        "seconds": 75.4,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1552704774658773
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10214,
+      "moves": [
+        "L'",
+        "B'",
+        "D2"
+      ],
+      "author": {
+        "seed": 10214,
+        "ok": true,
+        "fell": false,
+        "seconds": 77.6,
+        "quarters": 8,
+        "worst_layer": 1.0,
+        "hands_N": 17.1,
+        "overlap_mm": 0.7
+      },
+      "native": {
+        "seed": 10214,
+        "ok": true,
+        "fell": false,
+        "seconds": 77.3,
+        "quarters": 8,
+        "worst_layer": 1.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10214,
+        "steps": 8514,
+        "seconds": 85.13,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0659139075571744
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10214,
+      "moves": [
+        "L'",
+        "B'",
+        "D2"
+      ],
+      "author": {
+        "seed": 10214,
+        "ok": true,
+        "fell": false,
+        "seconds": 75.2,
+        "quarters": 8,
+        "worst_layer": 1.1,
+        "hands_N": 15.9,
+        "overlap_mm": 0.85
+      },
+      "native": {
+        "seed": 10214,
+        "ok": false,
+        "fell": true,
+        "seconds": 45.5,
+        "quarters": 8,
+        "worst_layer": 179.9,
+        "hands_N": 56.1,
+        "overlap_mm": 1.36
+      },
+      "wasm": {
+        "seed": 10214,
+        "steps": 9129,
+        "seconds": 91.28,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.2340950406080307
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10214,
+      "moves": [
+        "L'",
+        "B'",
+        "D2"
+      ],
+      "author": {
+        "seed": 10214,
+        "ok": false,
+        "fell": true,
+        "seconds": 7.6,
+        "quarters": 8,
+        "worst_layer": 179.9,
+        "hands_N": 14.3,
+        "overlap_mm": 0.63
+      },
+      "native": {
+        "seed": 10214,
+        "ok": false,
+        "fell": true,
+        "seconds": 12.3,
+        "quarters": 8,
+        "worst_layer": 179.9,
+        "hands_N": 17.6,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10214,
+        "steps": 767,
+        "seconds": 7.67,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.91795334072773
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10215,
+      "moves": [
+        "F",
+        "D2",
+        "U2"
+      ],
+      "author": {
+        "seed": 10215,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.3,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 17.2,
+        "overlap_mm": 0.78
+      },
+      "native": {
+        "seed": 10215,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.1,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 17.3,
+        "overlap_mm": 0.71
+      },
+      "wasm": {
+        "seed": 10215,
+        "steps": 4471,
+        "seconds": 44.7,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1568112672674635
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10215,
+      "moves": [
+        "F",
+        "D2",
+        "U2"
+      ],
+      "author": {
+        "seed": 10215,
+        "ok": true,
+        "fell": false,
+        "seconds": 46.2,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 16.7,
+        "overlap_mm": 0.56
+      },
+      "native": {
+        "seed": 10215,
+        "ok": true,
+        "fell": false,
+        "seconds": 46.5,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 16.7,
+        "overlap_mm": 0.62
+      },
+      "wasm": {
+        "seed": 10215,
+        "steps": 4650,
+        "seconds": 46.49,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0419240101156069
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10215,
+      "moves": [
+        "F",
+        "D2",
+        "U2"
+      ],
+      "author": {
+        "seed": 10215,
+        "ok": true,
+        "fell": false,
+        "seconds": 61.0,
+        "quarters": 5,
+        "worst_layer": 1.2,
+        "hands_N": 20.7,
+        "overlap_mm": 0.74
+      },
+      "native": {
+        "seed": 10215,
+        "ok": false,
+        "fell": true,
+        "seconds": 27.4,
+        "quarters": 5,
+        "worst_layer": 179.6,
+        "hands_N": 16.6,
+        "overlap_mm": 0.8
+      },
+      "wasm": {
+        "seed": 10215,
+        "steps": 4531,
+        "seconds": 45.3,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1168334009096403
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10215,
+      "moves": [
+        "F",
+        "D2",
+        "U2"
+      ],
+      "author": {
+        "seed": 10215,
+        "ok": false,
+        "fell": true,
+        "seconds": 36.1,
+        "quarters": 5,
+        "worst_layer": 179.5,
+        "hands_N": 22.6,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10215,
+        "ok": true,
+        "fell": false,
+        "seconds": 53.7,
+        "quarters": 5,
+        "worst_layer": 0.6,
+        "hands_N": 17.6,
+        "overlap_mm": 0.73
+      },
+      "wasm": {
+        "seed": 10215,
+        "steps": 2466,
+        "seconds": 24.66,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 128.3478264787139
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10216,
+      "moves": [
+        "D'",
+        "B2",
+        "L"
+      ],
+      "author": {
+        "seed": 10216,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.5,
+        "quarters": 6,
+        "worst_layer": 6.5,
+        "hands_N": 14.6,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10216,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.1,
+        "quarters": 6,
+        "worst_layer": 6.9,
+        "hands_N": 17.6,
+        "overlap_mm": 0.74
+      },
+      "wasm": {
+        "seed": 10216,
+        "steps": 5625,
+        "seconds": 56.24,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 6.925413520666245
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10216,
+      "moves": [
+        "D'",
+        "B2",
+        "L"
+      ],
+      "author": {
+        "seed": 10216,
+        "ok": true,
+        "fell": false,
+        "seconds": 57.8,
+        "quarters": 6,
+        "worst_layer": 5.3,
+        "hands_N": 17.5,
+        "overlap_mm": 0.59
+      },
+      "native": {
+        "seed": 10216,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.0,
+        "quarters": 6,
+        "worst_layer": 5.0,
+        "hands_N": 16.7,
+        "overlap_mm": 0.77
+      },
+      "wasm": {
+        "seed": 10216,
+        "steps": 5776,
+        "seconds": 57.75,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 3.9823776980110073
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10216,
+      "moves": [
+        "D'",
+        "B2",
+        "L"
+      ],
+      "author": {
+        "seed": 10216,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.8,
+        "quarters": 6,
+        "worst_layer": 10.3,
+        "hands_N": 13.6,
+        "overlap_mm": 0.66
+      },
+      "native": {
+        "seed": 10216,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.7,
+        "quarters": 6,
+        "worst_layer": 1.2,
+        "hands_N": 17.8,
+        "overlap_mm": 0.76
+      },
+      "wasm": {
+        "seed": 10216,
+        "steps": 5582,
+        "seconds": 55.81,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 6.175866192043606
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10216,
+      "moves": [
+        "D'",
+        "B2",
+        "L"
+      ],
+      "author": {
+        "seed": 10216,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.5,
+        "quarters": 6,
+        "worst_layer": 4.8,
+        "hands_N": 10.4,
+        "overlap_mm": 0.73
+      },
+      "native": {
+        "seed": 10216,
+        "ok": false,
+        "fell": true,
+        "seconds": 42.4,
+        "quarters": 6,
+        "worst_layer": 90.0,
+        "hands_N": 38.7,
+        "overlap_mm": 1.28
+      },
+      "wasm": {
+        "seed": 10216,
+        "steps": 6358,
+        "seconds": 63.57,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.677364680818797
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10217,
+      "moves": [
+        "L'",
+        "U",
+        "B2"
+      ],
+      "author": {
+        "seed": 10217,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.9,
+        "quarters": 6,
+        "worst_layer": 1.2,
+        "hands_N": 12.4,
+        "overlap_mm": 0.73
+      },
+      "native": {
+        "seed": 10217,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.2,
+        "quarters": 6,
+        "worst_layer": 1.3,
+        "hands_N": 12.5,
+        "overlap_mm": 0.7
+      },
+      "wasm": {
+        "seed": 10217,
+        "steps": 5656,
+        "seconds": 56.55,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.179308217995656
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10217,
+      "moves": [
+        "L'",
+        "U",
+        "B2"
+      ],
+      "author": {
+        "seed": 10217,
+        "ok": true,
+        "fell": false,
+        "seconds": 57.8,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 18.5,
+        "overlap_mm": 0.71
+      },
+      "native": {
+        "seed": 10217,
+        "ok": true,
+        "fell": false,
+        "seconds": 57.9,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 18.7,
+        "overlap_mm": 0.65
+      },
+      "wasm": {
+        "seed": 10217,
+        "steps": 5773,
+        "seconds": 57.72,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.2089410691729885
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10217,
+      "moves": [
+        "L'",
+        "U",
+        "B2"
+      ],
+      "author": {
+        "seed": 10217,
+        "ok": false,
+        "fell": true,
+        "seconds": 7.4,
+        "quarters": 6,
+        "worst_layer": 178.3,
+        "hands_N": 8.3,
+        "overlap_mm": 0.47
+      },
+      "native": {
+        "seed": 10217,
+        "ok": false,
+        "fell": true,
+        "seconds": 7.4,
+        "quarters": 6,
+        "worst_layer": 178.3,
+        "hands_N": 10.4,
+        "overlap_mm": 0.39
+      },
+      "wasm": {
+        "seed": 10217,
+        "steps": 743,
+        "seconds": 7.43,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 178.21079448116578
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10217,
+      "moves": [
+        "L'",
+        "U",
+        "B2"
+      ],
+      "author": {
+        "seed": 10217,
+        "ok": false,
+        "fell": true,
+        "seconds": 7.4,
+        "quarters": 6,
+        "worst_layer": 179.2,
+        "hands_N": 10.3,
+        "overlap_mm": 1.14
+      },
+      "native": {
+        "seed": 10217,
+        "ok": false,
+        "fell": true,
+        "seconds": 7.4,
+        "quarters": 6,
+        "worst_layer": 179.6,
+        "hands_N": 11.2,
+        "overlap_mm": 1.26
+      },
+      "wasm": {
+        "seed": 10217,
+        "steps": 739,
+        "seconds": 7.39,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.55676742672722
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10218,
+      "moves": [
+        "U2",
+        "L",
+        "U2"
+      ],
+      "author": {
+        "seed": 10218,
+        "ok": true,
+        "fell": false,
+        "seconds": 43.8,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 13.0,
+        "overlap_mm": 0.78
+      },
+      "native": {
+        "seed": 10218,
+        "ok": true,
+        "fell": false,
+        "seconds": 43.6,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 11.5,
+        "overlap_mm": 0.64
+      },
+      "wasm": {
+        "seed": 10218,
+        "steps": 4353,
+        "seconds": 43.52,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1204179132425551
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10218,
+      "moves": [
+        "U2",
+        "L",
+        "U2"
+      ],
+      "author": {
+        "seed": 10218,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.8,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.71
+      },
+      "native": {
+        "seed": 10218,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.5,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 17.2,
+        "overlap_mm": 0.66
+      },
+      "wasm": {
+        "seed": 10218,
+        "steps": 4469,
+        "seconds": 44.68,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0845135108709325
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10218,
+      "moves": [
+        "U2",
+        "L",
+        "U2"
+      ],
+      "author": {
+        "seed": 10218,
+        "ok": true,
+        "fell": false,
+        "seconds": 43.5,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 13.5,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10218,
+        "ok": true,
+        "fell": false,
+        "seconds": 43.4,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 12.6,
+        "overlap_mm": 0.65
+      },
+      "wasm": {
+        "seed": 10218,
+        "steps": 4326,
+        "seconds": 43.25,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1000554650742256
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10218,
+      "moves": [
+        "U2",
+        "L",
+        "U2"
+      ],
+      "author": {
+        "seed": 10218,
+        "ok": false,
+        "fell": true,
+        "seconds": 24.1,
+        "quarters": 5,
+        "worst_layer": 179.9,
+        "hands_N": 11.9,
+        "overlap_mm": 0.73
+      },
+      "native": {
+        "seed": 10218,
+        "ok": false,
+        "fell": true,
+        "seconds": 42.4,
+        "quarters": 5,
+        "worst_layer": 179.9,
+        "hands_N": 153.5,
+        "overlap_mm": 0.56
+      },
+      "wasm": {
+        "seed": 10218,
+        "steps": 4392,
+        "seconds": 43.91,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.2479599091361138
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10219,
+      "moves": [
+        "F",
+        "L'",
+        "F2"
+      ],
+      "author": {
+        "seed": 10219,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.6,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 12.0,
+        "overlap_mm": 0.7
+      },
+      "native": {
+        "seed": 10219,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.0,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 13.1,
+        "overlap_mm": 0.9
+      },
+      "wasm": {
+        "seed": 10219,
+        "steps": 5210,
+        "seconds": 52.09,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.145099505260978
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10219,
+      "moves": [
+        "F",
+        "L'",
+        "F2"
+      ],
+      "author": {
+        "seed": 10219,
+        "ok": true,
+        "fell": false,
+        "seconds": 53.5,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 17.3,
+        "overlap_mm": 0.53
+      },
+      "native": {
+        "seed": 10219,
+        "ok": true,
+        "fell": false,
+        "seconds": 53.3,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 17.8,
+        "overlap_mm": 0.64
+      },
+      "wasm": {
+        "seed": 10219,
+        "steps": 6092,
+        "seconds": 60.91,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.075505424268326
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10219,
+      "moves": [
+        "F",
+        "L'",
+        "F2"
+      ],
+      "author": {
+        "seed": 10219,
+        "ok": true,
+        "fell": false,
+        "seconds": 60.4,
+        "quarters": 6,
+        "worst_layer": 1.2,
+        "hands_N": 15.8,
+        "overlap_mm": 0.55
+      },
+      "native": {
+        "seed": 10219,
+        "ok": false,
+        "fell": true,
+        "seconds": 38.2,
+        "quarters": 6,
+        "worst_layer": 179.8,
+        "hands_N": 18.0,
+        "overlap_mm": 0.88
+      },
+      "wasm": {
+        "seed": 10219,
+        "steps": 5212,
+        "seconds": 52.11,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.198261769341178
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10219,
+      "moves": [
+        "F",
+        "L'",
+        "F2"
+      ],
+      "author": {
+        "seed": 10219,
+        "ok": true,
+        "fell": false,
+        "seconds": 60.3,
+        "quarters": 6,
+        "worst_layer": 1.2,
+        "hands_N": 12.1,
+        "overlap_mm": 0.7
+      },
+      "native": {
+        "seed": 10219,
+        "ok": false,
+        "fell": true,
+        "seconds": 19.3,
+        "quarters": 6,
+        "worst_layer": 178.0,
+        "hands_N": 27.7,
+        "overlap_mm": 1.07
+      },
+      "wasm": {
+        "seed": 10219,
+        "steps": 3570,
+        "seconds": 35.7,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.9852307028257
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10220,
+      "moves": [
+        "L'",
+        "D2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10220,
+        "ok": true,
+        "fell": false,
+        "seconds": 72.6,
+        "quarters": 8,
+        "worst_layer": 1.1,
+        "hands_N": 14.9,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10220,
+        "ok": true,
+        "fell": false,
+        "seconds": 72.1,
+        "quarters": 8,
+        "worst_layer": 1.0,
+        "hands_N": 17.0,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10220,
+        "steps": 7240,
+        "seconds": 72.39,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0347083990662664
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10220,
+      "moves": [
+        "L'",
+        "D2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10220,
+        "ok": true,
+        "fell": false,
+        "seconds": 74.7,
+        "quarters": 8,
+        "worst_layer": 1.1,
+        "hands_N": 17.3,
+        "overlap_mm": 0.47
+      },
+      "native": {
+        "seed": 10220,
+        "ok": true,
+        "fell": false,
+        "seconds": 74.6,
+        "quarters": 8,
+        "worst_layer": 1.1,
+        "hands_N": 17.3,
+        "overlap_mm": 0.58
+      },
+      "wasm": {
+        "seed": 10220,
+        "steps": 7443,
+        "seconds": 74.42,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0588492736393507
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10220,
+      "moves": [
+        "L'",
+        "D2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10220,
+        "ok": true,
+        "fell": false,
+        "seconds": 71.8,
+        "quarters": 8,
+        "worst_layer": 1.3,
+        "hands_N": 12.8,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10220,
+        "ok": false,
+        "fell": true,
+        "seconds": 47.8,
+        "quarters": 8,
+        "worst_layer": 90.3,
+        "hands_N": 19.9,
+        "overlap_mm": 0.83
+      },
+      "wasm": {
+        "seed": 10220,
+        "steps": 2688,
+        "seconds": 26.88,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.95737975607554
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10220,
+      "moves": [
+        "L'",
+        "D2",
+        "B'"
+      ],
+      "author": {
+        "seed": 10220,
+        "ok": false,
+        "fell": true,
+        "seconds": 4.0,
+        "quarters": 8,
+        "worst_layer": 179.8,
+        "hands_N": 1.8,
+        "overlap_mm": 0.71
+      },
+      "native": {
+        "seed": 10220,
+        "ok": false,
+        "fell": true,
+        "seconds": 4.0,
+        "quarters": 8,
+        "worst_layer": 179.8,
+        "hands_N": 1.3,
+        "overlap_mm": 0.82
+      },
+      "wasm": {
+        "seed": 10220,
+        "steps": 401,
+        "seconds": 4.01,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.7956571609901
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10221,
+      "moves": [
+        "F2",
+        "B2",
+        "F'"
+      ],
+      "author": {
+        "seed": 10221,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.2,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 13.7,
+        "overlap_mm": 0.66
+      },
+      "native": {
+        "seed": 10221,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.7,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 18.1,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10221,
+        "steps": 6367,
+        "seconds": 63.66,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0194420543781835
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10221,
+      "moves": [
+        "F2",
+        "B2",
+        "F'"
+      ],
+      "author": {
+        "seed": 10221,
+        "ok": true,
+        "fell": false,
+        "seconds": 64.7,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 15.9,
+        "overlap_mm": 0.63
+      },
+      "native": {
+        "seed": 10221,
+        "ok": true,
+        "fell": false,
+        "seconds": 64.9,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 10.5,
+        "overlap_mm": 0.8
+      },
+      "wasm": {
+        "seed": 10221,
+        "steps": 6495,
+        "seconds": 64.94,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0456933354469466
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10221,
+      "moves": [
+        "F2",
+        "B2",
+        "F'"
+      ],
+      "author": {
+        "seed": 10221,
+        "ok": true,
+        "fell": false,
+        "seconds": 71.5,
+        "quarters": 7,
+        "worst_layer": 3.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.6
+      },
+      "native": {
+        "seed": 10221,
+        "ok": true,
+        "fell": false,
+        "seconds": 70.9,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 17.5,
+        "overlap_mm": 0.79
+      },
+      "wasm": {
+        "seed": 10221,
+        "steps": 6386,
+        "seconds": 63.85,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.272057097529764
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10221,
+      "moves": [
+        "F2",
+        "B2",
+        "F'"
+      ],
+      "author": {
+        "seed": 10221,
+        "ok": false,
+        "fell": true,
+        "seconds": 29.3,
+        "quarters": 7,
+        "worst_layer": 90.4,
+        "hands_N": 13.8,
+        "overlap_mm": 0.84
+      },
+      "native": {
+        "seed": 10221,
+        "ok": false,
+        "fell": true,
+        "seconds": 38.6,
+        "quarters": 7,
+        "worst_layer": 149.7,
+        "hands_N": 12.7,
+        "overlap_mm": 0.86
+      },
+      "wasm": {
+        "seed": 10221,
+        "steps": 3738,
+        "seconds": 37.38,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 164.8466017279963
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10222,
+      "moves": [
+        "U2",
+        "L2",
+        "D2"
+      ],
+      "author": {
+        "seed": 10222,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.1,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 15.1,
+        "overlap_mm": 0.8
+      },
+      "native": {
+        "seed": 10222,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.8,
+        "quarters": 6,
+        "worst_layer": 1.2,
+        "hands_N": 16.8,
+        "overlap_mm": 0.49
+      },
+      "wasm": {
+        "seed": 10222,
+        "steps": 5197,
+        "seconds": 51.96,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1837567797321968
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10222,
+      "moves": [
+        "U2",
+        "L2",
+        "D2"
+      ],
+      "author": {
+        "seed": 10222,
+        "ok": true,
+        "fell": false,
+        "seconds": 53.4,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 18.7,
+        "overlap_mm": 0.45
+      },
+      "native": {
+        "seed": 10222,
+        "ok": true,
+        "fell": false,
+        "seconds": 53.2,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.62
+      },
+      "wasm": {
+        "seed": 10222,
+        "steps": 5328,
+        "seconds": 53.27,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1052869891315842
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10222,
+      "moves": [
+        "U2",
+        "L2",
+        "D2"
+      ],
+      "author": {
+        "seed": 10222,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.1,
+        "quarters": 6,
+        "worst_layer": 1.3,
+        "hands_N": 15.8,
+        "overlap_mm": 0.55
+      },
+      "native": {
+        "seed": 10222,
+        "ok": false,
+        "fell": false,
+        "seconds": 52.5,
+        "quarters": 6,
+        "worst_layer": 124.3,
+        "hands_N": 21.7,
+        "overlap_mm": 1.01
+      },
+      "wasm": {
+        "seed": 10222,
+        "steps": 5928,
+        "seconds": 59.27,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1042294221871263
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10222,
+      "moves": [
+        "U2",
+        "L2",
+        "D2"
+      ],
+      "author": {
+        "seed": 10222,
+        "ok": false,
+        "fell": true,
+        "seconds": 45.9,
+        "quarters": 6,
+        "worst_layer": 179.4,
+        "hands_N": 15.9,
+        "overlap_mm": 0.59
+      },
+      "native": {
+        "seed": 10222,
+        "ok": false,
+        "fell": true,
+        "seconds": 46.0,
+        "quarters": 6,
+        "worst_layer": 179.7,
+        "hands_N": 12.0,
+        "overlap_mm": 0.67
+      },
+      "wasm": {
+        "seed": 10222,
+        "steps": 5132,
+        "seconds": 51.32,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 158.64597621020866
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10223,
+      "moves": [
+        "L",
+        "U2",
+        "F"
+      ],
+      "author": {
+        "seed": 10223,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.5,
+        "quarters": 4,
+        "worst_layer": 2.5,
+        "hands_N": 13.6,
+        "overlap_mm": 0.69
+      },
+      "native": {
+        "seed": 10223,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.3,
+        "quarters": 4,
+        "worst_layer": 2.5,
+        "hands_N": 15.5,
+        "overlap_mm": 0.89
+      },
+      "wasm": {
+        "seed": 10223,
+        "steps": 4048,
+        "seconds": 40.47,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.8422891052708055
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10223,
+      "moves": [
+        "L",
+        "U2",
+        "F"
+      ],
+      "author": {
+        "seed": 10223,
+        "ok": true,
+        "fell": false,
+        "seconds": 41.4,
+        "quarters": 4,
+        "worst_layer": 2.7,
+        "hands_N": 17.4,
+        "overlap_mm": 0.84
+      },
+      "native": {
+        "seed": 10223,
+        "ok": true,
+        "fell": false,
+        "seconds": 41.4,
+        "quarters": 4,
+        "worst_layer": 2.6,
+        "hands_N": 17.3,
+        "overlap_mm": 0.69
+      },
+      "wasm": {
+        "seed": 10223,
+        "steps": 4130,
+        "seconds": 41.29,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.613337157991544
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10223,
+      "moves": [
+        "L",
+        "U2",
+        "F"
+      ],
+      "author": {
+        "seed": 10223,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.2,
+        "quarters": 4,
+        "worst_layer": 2.7,
+        "hands_N": 13.5,
+        "overlap_mm": 0.73
+      },
+      "native": {
+        "seed": 10223,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.1,
+        "quarters": 4,
+        "worst_layer": 2.8,
+        "hands_N": 15.1,
+        "overlap_mm": 0.7
+      },
+      "wasm": {
+        "seed": 10223,
+        "steps": 4003,
+        "seconds": 40.02,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.8473999628472244
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10223,
+      "moves": [
+        "L",
+        "U2",
+        "F"
+      ],
+      "author": {
+        "seed": 10223,
+        "ok": false,
+        "fell": true,
+        "seconds": 23.6,
+        "quarters": 4,
+        "worst_layer": 178.0,
+        "hands_N": 13.6,
+        "overlap_mm": 1.13
+      },
+      "native": {
+        "seed": 10223,
+        "ok": false,
+        "fell": true,
+        "seconds": 7.9,
+        "quarters": 4,
+        "worst_layer": 178.5,
+        "hands_N": 13.9,
+        "overlap_mm": 0.49
+      },
+      "wasm": {
+        "seed": 10223,
+        "steps": 2677,
+        "seconds": 26.77,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 175.96306615202903
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10224,
+      "moves": [
+        "B",
+        "U2",
+        "R2"
+      ],
+      "author": {
+        "seed": 10224,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.4,
+        "quarters": 5,
+        "worst_layer": 1.2,
+        "hands_N": 16.9,
+        "overlap_mm": 0.69
+      },
+      "native": {
+        "seed": 10224,
+        "ok": true,
+        "fell": false,
+        "seconds": 43.8,
+        "quarters": 5,
+        "worst_layer": 1.2,
+        "hands_N": 15.6,
+        "overlap_mm": 0.68
+      },
+      "wasm": {
+        "seed": 10224,
+        "steps": 4419,
+        "seconds": 44.18,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1204241785092606
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10224,
+      "moves": [
+        "B",
+        "U2",
+        "R2"
+      ],
+      "author": {
+        "seed": 10224,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.4,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 10.5,
+        "overlap_mm": 0.83
+      },
+      "native": {
+        "seed": 10224,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.3,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 14.1,
+        "overlap_mm": 0.67
+      },
+      "wasm": {
+        "seed": 10224,
+        "steps": 4527,
+        "seconds": 45.26,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.040426834661794
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10224,
+      "moves": [
+        "B",
+        "U2",
+        "R2"
+      ],
+      "author": {
+        "seed": 10224,
+        "ok": true,
+        "fell": false,
+        "seconds": 43.3,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 32.1,
+        "overlap_mm": 0.75
+      },
+      "native": {
+        "seed": 10224,
+        "ok": false,
+        "fell": true,
+        "seconds": 17.5,
+        "quarters": 5,
+        "worst_layer": 179.9,
+        "hands_N": 33.1,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10224,
+        "steps": 7500,
+        "seconds": 75,
+        "ok": false,
+        "fell": false,
+        "worst_layer": 89.98476448686294
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10224,
+      "moves": [
+        "B",
+        "U2",
+        "R2"
+      ],
+      "author": {
+        "seed": 10224,
+        "ok": false,
+        "fell": true,
+        "seconds": 17.3,
+        "quarters": 5,
+        "worst_layer": 180.0,
+        "hands_N": 15.3,
+        "overlap_mm": 1.65
+      },
+      "native": {
+        "seed": 10224,
+        "ok": false,
+        "fell": true,
+        "seconds": 17.3,
+        "quarters": 5,
+        "worst_layer": 179.9,
+        "hands_N": 11.6,
+        "overlap_mm": 0.64
+      },
+      "wasm": {
+        "seed": 10224,
+        "steps": 3971,
+        "seconds": 39.71,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.73023722836282
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10225,
+      "moves": [
+        "R'",
+        "B",
+        "F2"
+      ],
+      "author": {
+        "seed": 10225,
+        "ok": true,
+        "fell": false,
+        "seconds": 59.8,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 15.4,
+        "overlap_mm": 0.69
+      },
+      "native": {
+        "seed": 10225,
+        "ok": true,
+        "fell": false,
+        "seconds": 59.6,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 13.5,
+        "overlap_mm": 0.8
+      },
+      "wasm": {
+        "seed": 10225,
+        "steps": 5957,
+        "seconds": 59.56,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0959640335696719
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10225,
+      "moves": [
+        "R'",
+        "B",
+        "F2"
+      ],
+      "author": {
+        "seed": 10225,
+        "ok": true,
+        "fell": false,
+        "seconds": 61.1,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 17.5,
+        "overlap_mm": 0.62
+      },
+      "native": {
+        "seed": 10225,
+        "ok": true,
+        "fell": false,
+        "seconds": 61.3,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 16.8,
+        "overlap_mm": 0.72
+      },
+      "wasm": {
+        "seed": 10225,
+        "steps": 6102,
+        "seconds": 61.01,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0425108282042883
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10225,
+      "moves": [
+        "R'",
+        "B",
+        "F2"
+      ],
+      "author": {
+        "seed": 10225,
+        "ok": true,
+        "fell": false,
+        "seconds": 59.6,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 13.3,
+        "overlap_mm": 0.73
+      },
+      "native": {
+        "seed": 10225,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.7,
+        "quarters": 6,
+        "worst_layer": 0.9,
+        "hands_N": 13.4,
+        "overlap_mm": 0.61
+      },
+      "wasm": {
+        "seed": 10225,
+        "steps": 5094,
+        "seconds": 50.94,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.71489243238963
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10225,
+      "moves": [
+        "R'",
+        "B",
+        "F2"
+      ],
+      "author": {
+        "seed": 10225,
+        "ok": false,
+        "fell": true,
+        "seconds": 13.2,
+        "quarters": 6,
+        "worst_layer": 180.0,
+        "hands_N": 15.9,
+        "overlap_mm": 0.94
+      },
+      "native": {
+        "seed": 10225,
+        "ok": false,
+        "fell": true,
+        "seconds": 13.6,
+        "quarters": 6,
+        "worst_layer": 180.0,
+        "hands_N": 20.7,
+        "overlap_mm": 1.89
+      },
+      "wasm": {
+        "seed": 10225,
+        "steps": 1317,
+        "seconds": 13.17,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.66693835079252
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10226,
+      "moves": [
+        "U",
+        "R'",
+        "L'"
+      ],
+      "author": {
+        "seed": 10226,
+        "ok": true,
+        "fell": false,
+        "seconds": 62.4,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 13.5,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10226,
+        "ok": true,
+        "fell": false,
+        "seconds": 62.3,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.88
+      },
+      "wasm": {
+        "seed": 10226,
+        "steps": 6200,
+        "seconds": 61.99,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0288722355882562
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10226,
+      "moves": [
+        "U",
+        "R'",
+        "L'"
+      ],
+      "author": {
+        "seed": 10226,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.7,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 10.3,
+        "overlap_mm": 0.56
+      },
+      "native": {
+        "seed": 10226,
+        "ok": true,
+        "fell": false,
+        "seconds": 64.0,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 10.6,
+        "overlap_mm": 0.66
+      },
+      "wasm": {
+        "seed": 10226,
+        "steps": 6367,
+        "seconds": 63.66,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0674214433877838
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10226,
+      "moves": [
+        "U",
+        "R'",
+        "L'"
+      ],
+      "author": {
+        "seed": 10226,
+        "ok": true,
+        "fell": false,
+        "seconds": 62.0,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 15.5,
+        "overlap_mm": 0.7
+      },
+      "native": {
+        "seed": 10226,
+        "ok": true,
+        "fell": false,
+        "seconds": 62.1,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 15.6,
+        "overlap_mm": 0.68
+      },
+      "wasm": {
+        "seed": 10226,
+        "steps": 6194,
+        "seconds": 61.93,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1302586690774863
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10226,
+      "moves": [
+        "U",
+        "R'",
+        "L'"
+      ],
+      "author": {
+        "seed": 10226,
+        "ok": true,
+        "fell": false,
+        "seconds": 61.6,
+        "quarters": 7,
+        "worst_layer": 1.5,
+        "hands_N": 19.2,
+        "overlap_mm": 0.69
+      },
+      "native": {
+        "seed": 10226,
+        "ok": false,
+        "fell": true,
+        "seconds": 14.6,
+        "quarters": 7,
+        "worst_layer": 90.0,
+        "hands_N": 7.0,
+        "overlap_mm": 0.73
+      },
+      "wasm": {
+        "seed": 10226,
+        "steps": 6176,
+        "seconds": 61.75,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0396083385337196
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10227,
+      "moves": [
+        "F'",
+        "U",
+        "D"
+      ],
+      "author": {
+        "seed": 10227,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.4,
+        "quarters": 5,
+        "worst_layer": 2.5,
+        "hands_N": 17.4,
+        "overlap_mm": 0.66
+      },
+      "native": {
+        "seed": 10227,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.2,
+        "quarters": 5,
+        "worst_layer": 2.6,
+        "hands_N": 11.8,
+        "overlap_mm": 0.84
+      },
+      "wasm": {
+        "seed": 10227,
+        "steps": 4439,
+        "seconds": 44.38,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.5480482773850555
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10227,
+      "moves": [
+        "F'",
+        "U",
+        "D"
+      ],
+      "author": {
+        "seed": 10227,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.7,
+        "quarters": 5,
+        "worst_layer": 2.8,
+        "hands_N": 14.3,
+        "overlap_mm": 0.89
+      },
+      "native": {
+        "seed": 10227,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.3,
+        "quarters": 5,
+        "worst_layer": 2.6,
+        "hands_N": 12.8,
+        "overlap_mm": 0.86
+      },
+      "wasm": {
+        "seed": 10227,
+        "steps": 4533,
+        "seconds": 45.32,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.4048199571527373
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10227,
+      "moves": [
+        "F'",
+        "U",
+        "D"
+      ],
+      "author": {
+        "seed": 10227,
+        "ok": false,
+        "fell": true,
+        "seconds": 23.8,
+        "quarters": 5,
+        "worst_layer": 90.4,
+        "hands_N": 27.8,
+        "overlap_mm": 0.75
+      },
+      "native": {
+        "seed": 10227,
+        "ok": true,
+        "fell": false,
+        "seconds": 60.0,
+        "quarters": 5,
+        "worst_layer": 1.7,
+        "hands_N": 19.9,
+        "overlap_mm": 0.79
+      },
+      "wasm": {
+        "seed": 10227,
+        "steps": 4438,
+        "seconds": 44.37,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.566514875755095
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10227,
+      "moves": [
+        "F'",
+        "U",
+        "D"
+      ],
+      "author": {
+        "seed": 10227,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.9,
+        "quarters": 5,
+        "worst_layer": 1.6,
+        "hands_N": 11.9,
+        "overlap_mm": 0.82
+      },
+      "native": {
+        "seed": 10227,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.2,
+        "quarters": 5,
+        "worst_layer": 2.5,
+        "hands_N": 13.5,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10227,
+        "steps": 2940,
+        "seconds": 29.4,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 90.11533476374215
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10228,
+      "moves": [
+        "U2",
+        "B'",
+        "L2"
+      ],
+      "author": {
+        "seed": 10228,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.5,
+        "quarters": 7,
+        "worst_layer": 1.3,
+        "hands_N": 12.9,
+        "overlap_mm": 0.82
+      },
+      "native": {
+        "seed": 10228,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.7,
+        "quarters": 7,
+        "worst_layer": 1.3,
+        "hands_N": 12.9,
+        "overlap_mm": 0.93
+      },
+      "wasm": {
+        "seed": 10228,
+        "steps": 5836,
+        "seconds": 58.35,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.298357576084892
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10228,
+      "moves": [
+        "U2",
+        "B'",
+        "L2"
+      ],
+      "author": {
+        "seed": 10228,
+        "ok": true,
+        "fell": false,
+        "seconds": 60.4,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 16.7,
+        "overlap_mm": 0.5
+      },
+      "native": {
+        "seed": 10228,
+        "ok": true,
+        "fell": false,
+        "seconds": 60.2,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.51
+      },
+      "wasm": {
+        "seed": 10228,
+        "steps": 6020,
+        "seconds": 60.19,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0758492554630017
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10228,
+      "moves": [
+        "U2",
+        "B'",
+        "L2"
+      ],
+      "author": {
+        "seed": 10228,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.6,
+        "quarters": 7,
+        "worst_layer": 2.1,
+        "hands_N": 12.0,
+        "overlap_mm": 0.7
+      },
+      "native": {
+        "seed": 10228,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.8,
+        "quarters": 7,
+        "worst_layer": 1.5,
+        "hands_N": 12.8,
+        "overlap_mm": 0.62
+      },
+      "wasm": {
+        "seed": 10228,
+        "steps": 5868,
+        "seconds": 58.67,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.426486815991203
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10228,
+      "moves": [
+        "U2",
+        "B'",
+        "L2"
+      ],
+      "author": {
+        "seed": 10228,
+        "ok": false,
+        "fell": true,
+        "seconds": 49.6,
+        "quarters": 7,
+        "worst_layer": 144.4,
+        "hands_N": 11.4,
+        "overlap_mm": 1.73
+      },
+      "native": {
+        "seed": 10228,
+        "ok": true,
+        "fell": false,
+        "seconds": 73.3,
+        "quarters": 7,
+        "worst_layer": 1.2,
+        "hands_N": 15.7,
+        "overlap_mm": 0.77
+      },
+      "wasm": {
+        "seed": 10228,
+        "steps": 6545,
+        "seconds": 65.44,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.2242898085648912
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10229,
+      "moves": [
+        "L",
+        "B",
+        "U'"
+      ],
+      "author": {
+        "seed": 10229,
+        "ok": true,
+        "fell": false,
+        "seconds": 53.0,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 15.7,
+        "overlap_mm": 0.69
+      },
+      "native": {
+        "seed": 10229,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.7,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 12.7,
+        "overlap_mm": 0.69
+      },
+      "wasm": {
+        "seed": 10229,
+        "steps": 5300,
+        "seconds": 52.99,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0679194561816274
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10229,
+      "moves": [
+        "L",
+        "B",
+        "U'"
+      ],
+      "author": {
+        "seed": 10229,
+        "ok": true,
+        "fell": false,
+        "seconds": 54.0,
+        "quarters": 5,
+        "worst_layer": 1.0,
+        "hands_N": 18.5,
+        "overlap_mm": 0.75
+      },
+      "native": {
+        "seed": 10229,
+        "ok": false,
+        "fell": false,
+        "seconds": 73.2,
+        "quarters": 5,
+        "worst_layer": 90.1,
+        "hands_N": 19.9,
+        "overlap_mm": 0.88
+      },
+      "wasm": {
+        "seed": 10229,
+        "steps": 5403,
+        "seconds": 54.02,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0396816730199632
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10229,
+      "moves": [
+        "L",
+        "B",
+        "U'"
+      ],
+      "author": {
+        "seed": 10229,
+        "ok": false,
+        "fell": true,
+        "seconds": 38.7,
+        "quarters": 5,
+        "worst_layer": 179.8,
+        "hands_N": 16.4,
+        "overlap_mm": 0.9
+      },
+      "native": {
+        "seed": 10229,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.6,
+        "quarters": 5,
+        "worst_layer": 1.2,
+        "hands_N": 15.9,
+        "overlap_mm": 0.82
+      },
+      "wasm": {
+        "seed": 10229,
+        "steps": 5284,
+        "seconds": 52.83,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1653497910783406
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10229,
+      "moves": [
+        "L",
+        "B",
+        "U'"
+      ],
+      "author": {
+        "seed": 10229,
+        "ok": false,
+        "fell": true,
+        "seconds": 45.9,
+        "quarters": 5,
+        "worst_layer": 89.1,
+        "hands_N": 15.8,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10229,
+        "ok": false,
+        "fell": true,
+        "seconds": 55.0,
+        "quarters": 5,
+        "worst_layer": 90.2,
+        "hands_N": 17.2,
+        "overlap_mm": 0.71
+      },
+      "wasm": {
+        "seed": 10229,
+        "steps": 2669,
+        "seconds": 26.69,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 89.9583711600254
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10230,
+      "moves": [
+        "D",
+        "F'",
+        "B2"
+      ],
+      "author": {
+        "seed": 10230,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.2,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 11.3,
+        "overlap_mm": 0.72
+      },
+      "native": {
+        "seed": 10230,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.4,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 11.8,
+        "overlap_mm": 0.88
+      },
+      "wasm": {
+        "seed": 10230,
+        "steps": 5534,
+        "seconds": 55.33,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1451522689519145
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10230,
+      "moves": [
+        "D",
+        "F'",
+        "B2"
+      ],
+      "author": {
+        "seed": 10230,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.9,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 12.9,
+        "overlap_mm": 0.64
+      },
+      "native": {
+        "seed": 10230,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.9,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 12.1,
+        "overlap_mm": 0.82
+      },
+      "wasm": {
+        "seed": 10230,
+        "steps": 5665,
+        "seconds": 56.64,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0516894199960225
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10230,
+      "moves": [
+        "D",
+        "F'",
+        "B2"
+      ],
+      "author": {
+        "seed": 10230,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.3,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 12.2,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10230,
+        "ok": true,
+        "fell": false,
+        "seconds": 62.8,
+        "quarters": 6,
+        "worst_layer": 2.0,
+        "hands_N": 16.7,
+        "overlap_mm": 0.63
+      },
+      "wasm": {
+        "seed": 10230,
+        "steps": 6303,
+        "seconds": 63.02,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.3462090323032117
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10230,
+      "moves": [
+        "D",
+        "F'",
+        "B2"
+      ],
+      "author": {
+        "seed": 10230,
+        "ok": false,
+        "fell": true,
+        "seconds": 42.1,
+        "quarters": 6,
+        "worst_layer": 178.9,
+        "hands_N": 11.2,
+        "overlap_mm": 0.66
+      },
+      "native": {
+        "seed": 10230,
+        "ok": false,
+        "fell": true,
+        "seconds": 21.6,
+        "quarters": 6,
+        "worst_layer": 179.9,
+        "hands_N": 11.7,
+        "overlap_mm": 0.83
+      },
+      "wasm": {
+        "seed": 10230,
+        "steps": 4231,
+        "seconds": 42.31,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 178.72950385649057
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10231,
+      "moves": [
+        "F2",
+        "D2",
+        "R"
+      ],
+      "author": {
+        "seed": 10231,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.9,
+        "quarters": 5,
+        "worst_layer": 2.4,
+        "hands_N": 15.4,
+        "overlap_mm": 0.5
+      },
+      "native": {
+        "seed": 10231,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.6,
+        "quarters": 5,
+        "worst_layer": 2.6,
+        "hands_N": 16.9,
+        "overlap_mm": 0.62
+      },
+      "wasm": {
+        "seed": 10231,
+        "steps": 4462,
+        "seconds": 44.61,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.4665532336704175
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10231,
+      "moves": [
+        "F2",
+        "D2",
+        "R"
+      ],
+      "author": {
+        "seed": 10231,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.7,
+        "quarters": 5,
+        "worst_layer": 2.6,
+        "hands_N": 18.4,
+        "overlap_mm": 0.65
+      },
+      "native": {
+        "seed": 10231,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.5,
+        "quarters": 5,
+        "worst_layer": 2.6,
+        "hands_N": 17.8,
+        "overlap_mm": 0.61
+      },
+      "wasm": {
+        "seed": 10231,
+        "steps": 4544,
+        "seconds": 45.43,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.4976593316846287
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10231,
+      "moves": [
+        "F2",
+        "D2",
+        "R"
+      ],
+      "author": {
+        "seed": 10231,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.2,
+        "quarters": 5,
+        "worst_layer": 2.5,
+        "hands_N": 15.1,
+        "overlap_mm": 0.72
+      },
+      "native": {
+        "seed": 10231,
+        "ok": true,
+        "fell": false,
+        "seconds": 44.5,
+        "quarters": 5,
+        "worst_layer": 2.3,
+        "hands_N": 16.2,
+        "overlap_mm": 0.64
+      },
+      "wasm": {
+        "seed": 10231,
+        "steps": 4473,
+        "seconds": 44.72,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.9472457580324554
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10231,
+      "moves": [
+        "F2",
+        "D2",
+        "R"
+      ],
+      "author": {
+        "seed": 10231,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.3,
+        "quarters": 5,
+        "worst_layer": 2.6,
+        "hands_N": 15.2,
+        "overlap_mm": 0.53
+      },
+      "native": {
+        "seed": 10231,
+        "ok": true,
+        "fell": false,
+        "seconds": 45.1,
+        "quarters": 5,
+        "worst_layer": 2.6,
+        "hands_N": 15.0,
+        "overlap_mm": 0.65
+      },
+      "wasm": {
+        "seed": 10231,
+        "steps": 4503,
+        "seconds": 45.02,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.7090972847604915
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10232,
+      "moves": [
+        "F2",
+        "B'",
+        "R2"
+      ],
+      "author": {
+        "seed": 10232,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.4,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 15.1,
+        "overlap_mm": 0.64
+      },
+      "native": {
+        "seed": 10232,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.6,
+        "quarters": 7,
+        "worst_layer": 1.2,
+        "hands_N": 17.5,
+        "overlap_mm": 0.77
+      },
+      "wasm": {
+        "seed": 10232,
+        "steps": 6338,
+        "seconds": 63.37,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1145634106740587
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10232,
+      "moves": [
+        "F2",
+        "B'",
+        "R2"
+      ],
+      "author": {
+        "seed": 10232,
+        "ok": true,
+        "fell": false,
+        "seconds": 64.9,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 16.2,
+        "overlap_mm": 0.68
+      },
+      "native": {
+        "seed": 10232,
+        "ok": true,
+        "fell": false,
+        "seconds": 65.0,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 17.7,
+        "overlap_mm": 0.75
+      },
+      "wasm": {
+        "seed": 10232,
+        "steps": 6474,
+        "seconds": 64.73,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0349911415749125
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10232,
+      "moves": [
+        "F2",
+        "B'",
+        "R2"
+      ],
+      "author": {
+        "seed": 10232,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.3,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 15.6,
+        "overlap_mm": 0.74
+      },
+      "native": {
+        "seed": 10232,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.2,
+        "quarters": 7,
+        "worst_layer": 1.2,
+        "hands_N": 17.2,
+        "overlap_mm": 0.71
+      },
+      "wasm": {
+        "seed": 10232,
+        "steps": 6306,
+        "seconds": 63.05,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.2395978468722912
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10232,
+      "moves": [
+        "F2",
+        "B'",
+        "R2"
+      ],
+      "author": {
+        "seed": 10232,
+        "ok": false,
+        "fell": true,
+        "seconds": 24.0,
+        "quarters": 7,
+        "worst_layer": 179.8,
+        "hands_N": 15.2,
+        "overlap_mm": 1.44
+      },
+      "native": {
+        "seed": 10232,
+        "ok": false,
+        "fell": true,
+        "seconds": 56.5,
+        "quarters": 7,
+        "worst_layer": 90.1,
+        "hands_N": 17.8,
+        "overlap_mm": 1.59
+      },
+      "wasm": {
+        "seed": 10232,
+        "steps": 2339,
+        "seconds": 23.39,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 178.84255507823943
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10233,
+      "moves": [
+        "F'",
+        "L",
+        "R'"
+      ],
+      "author": {
+        "seed": 10233,
+        "ok": true,
+        "fell": false,
+        "seconds": 64.3,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 15.7,
+        "overlap_mm": 0.86
+      },
+      "native": {
+        "seed": 10233,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.6,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 13.1,
+        "overlap_mm": 0.76
+      },
+      "wasm": {
+        "seed": 10233,
+        "steps": 6346,
+        "seconds": 63.45,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0667034651843732
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10233,
+      "moves": [
+        "F'",
+        "L",
+        "R'"
+      ],
+      "author": {
+        "seed": 10233,
+        "ok": true,
+        "fell": false,
+        "seconds": 65.2,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 17.3,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10233,
+        "ok": true,
+        "fell": false,
+        "seconds": 65.3,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 17.2,
+        "overlap_mm": 0.69
+      },
+      "wasm": {
+        "seed": 10233,
+        "steps": 6524,
+        "seconds": 65.23,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0457254000852512
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10233,
+      "moves": [
+        "F'",
+        "L",
+        "R'"
+      ],
+      "author": {
+        "seed": 10233,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.6,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 13.7,
+        "overlap_mm": 0.78
+      },
+      "native": {
+        "seed": 10233,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.4,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 13.6,
+        "overlap_mm": 0.7
+      },
+      "wasm": {
+        "seed": 10233,
+        "steps": 6364,
+        "seconds": 63.63,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.1246256752327932
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10233,
+      "moves": [
+        "F'",
+        "L",
+        "R'"
+      ],
+      "author": {
+        "seed": 10233,
+        "ok": true,
+        "fell": false,
+        "seconds": 63.4,
+        "quarters": 7,
+        "worst_layer": 0.8,
+        "hands_N": 14.6,
+        "overlap_mm": 0.8
+      },
+      "native": {
+        "seed": 10233,
+        "ok": false,
+        "fell": true,
+        "seconds": 27.3,
+        "quarters": 7,
+        "worst_layer": 90.3,
+        "hands_N": 8.3,
+        "overlap_mm": 0.73
+      },
+      "wasm": {
+        "seed": 10233,
+        "steps": 6343,
+        "seconds": 63.42,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 0.834615185205525
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10234,
+      "moves": [
+        "D'",
+        "U",
+        "L"
+      ],
+      "author": {
+        "seed": 10234,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.0,
+        "quarters": 5,
+        "worst_layer": 5.8,
+        "hands_N": 15.2,
+        "overlap_mm": 0.69
+      },
+      "native": {
+        "seed": 10234,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.9,
+        "quarters": 5,
+        "worst_layer": 5.9,
+        "hands_N": 17.5,
+        "overlap_mm": 0.76
+      },
+      "wasm": {
+        "seed": 10234,
+        "steps": 5193,
+        "seconds": 51.92,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 5.497930987415178
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10234,
+      "moves": [
+        "D'",
+        "U",
+        "L"
+      ],
+      "author": {
+        "seed": 10234,
+        "ok": true,
+        "fell": false,
+        "seconds": 53.0,
+        "quarters": 5,
+        "worst_layer": 5.4,
+        "hands_N": 17.7,
+        "overlap_mm": 0.79
+      },
+      "native": {
+        "seed": 10234,
+        "ok": true,
+        "fell": false,
+        "seconds": 53.1,
+        "quarters": 5,
+        "worst_layer": 5.7,
+        "hands_N": 19.0,
+        "overlap_mm": 0.76
+      },
+      "wasm": {
+        "seed": 10234,
+        "steps": 5301,
+        "seconds": 53,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 6.160473617329559
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10234,
+      "moves": [
+        "D'",
+        "U",
+        "L"
+      ],
+      "author": {
+        "seed": 10234,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.8,
+        "quarters": 5,
+        "worst_layer": 2.3,
+        "hands_N": 15.7,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10234,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.1,
+        "quarters": 5,
+        "worst_layer": 5.1,
+        "hands_N": 15.0,
+        "overlap_mm": 0.74
+      },
+      "wasm": {
+        "seed": 10234,
+        "steps": 5186,
+        "seconds": 51.85,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 4.111557375351229
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10234,
+      "moves": [
+        "D'",
+        "U",
+        "L"
+      ],
+      "author": {
+        "seed": 10234,
+        "ok": false,
+        "fell": true,
+        "seconds": 7.5,
+        "quarters": 5,
+        "worst_layer": 90.1,
+        "hands_N": 11.1,
+        "overlap_mm": 0.71
+      },
+      "native": {
+        "seed": 10234,
+        "ok": false,
+        "fell": true,
+        "seconds": 7.5,
+        "quarters": 5,
+        "worst_layer": 90.1,
+        "hands_N": 14.6,
+        "overlap_mm": 0.9
+      },
+      "wasm": {
+        "seed": 10234,
+        "steps": 749,
+        "seconds": 7.49,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 90.07799874515621
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10235,
+      "moves": [
+        "R'",
+        "L",
+        "R"
+      ],
+      "author": {
+        "seed": 10235,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.6,
+        "quarters": 5,
+        "worst_layer": 2.4,
+        "hands_N": 17.2,
+        "overlap_mm": 0.64
+      },
+      "native": {
+        "seed": 10235,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.7,
+        "quarters": 5,
+        "worst_layer": 2.4,
+        "hands_N": 12.8,
+        "overlap_mm": 0.91
+      },
+      "wasm": {
+        "seed": 10235,
+        "steps": 5188,
+        "seconds": 51.87,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 2.5246942384602677
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10235,
+      "moves": [
+        "R'",
+        "L",
+        "R"
+      ],
+      "author": {
+        "seed": 10235,
+        "ok": true,
+        "fell": false,
+        "seconds": 52.8,
+        "quarters": 5,
+        "worst_layer": 2.6,
+        "hands_N": 10.5,
+        "overlap_mm": 0.56
+      },
+      "native": {
+        "seed": 10235,
+        "ok": true,
+        "fell": false,
+        "seconds": 53.0,
+        "quarters": 5,
+        "worst_layer": 2.9,
+        "hands_N": 17.6,
+        "overlap_mm": 0.69
+      },
+      "wasm": {
+        "seed": 10235,
+        "steps": 5282,
+        "seconds": 52.81,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 3.030114644872801
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10235,
+      "moves": [
+        "R'",
+        "L",
+        "R"
+      ],
+      "author": {
+        "seed": 10235,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.3,
+        "quarters": 5,
+        "worst_layer": 1.1,
+        "hands_N": 15.2,
+        "overlap_mm": 1.05
+      },
+      "native": {
+        "seed": 10235,
+        "ok": true,
+        "fell": false,
+        "seconds": 51.3,
+        "quarters": 5,
+        "worst_layer": 1.3,
+        "hands_N": 16.8,
+        "overlap_mm": 0.93
+      },
+      "wasm": {
+        "seed": 10235,
+        "steps": 5140,
+        "seconds": 51.39,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.7766846653949906
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10235,
+      "moves": [
+        "R'",
+        "L",
+        "R"
+      ],
+      "author": {
+        "seed": 10235,
+        "ok": false,
+        "fell": true,
+        "seconds": 36.1,
+        "quarters": 5,
+        "worst_layer": 90.0,
+        "hands_N": 105.1,
+        "overlap_mm": 0.89
+      },
+      "native": {
+        "seed": 10235,
+        "ok": false,
+        "fell": true,
+        "seconds": 36.1,
+        "quarters": 5,
+        "worst_layer": 90.0,
+        "hands_N": 105.2,
+        "overlap_mm": 0.86
+      },
+      "wasm": {
+        "seed": 10235,
+        "steps": 3604,
+        "seconds": 36.04,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 89.99570371960121
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10236,
+      "moves": [
+        "B'",
+        "F2",
+        "L"
+      ],
+      "author": {
+        "seed": 10236,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.5,
+        "quarters": 6,
+        "worst_layer": 6.3,
+        "hands_N": 12.6,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10236,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.7,
+        "quarters": 6,
+        "worst_layer": 6.1,
+        "hands_N": 12.9,
+        "overlap_mm": 0.86
+      },
+      "wasm": {
+        "seed": 10236,
+        "steps": 5569,
+        "seconds": 55.68,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 5.289889177793517
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10236,
+      "moves": [
+        "B'",
+        "F2",
+        "L"
+      ],
+      "author": {
+        "seed": 10236,
+        "ok": true,
+        "fell": false,
+        "seconds": 57.2,
+        "quarters": 6,
+        "worst_layer": 3.8,
+        "hands_N": 17.0,
+        "overlap_mm": 0.71
+      },
+      "native": {
+        "seed": 10236,
+        "ok": true,
+        "fell": false,
+        "seconds": 57.1,
+        "quarters": 6,
+        "worst_layer": 5.8,
+        "hands_N": 17.4,
+        "overlap_mm": 0.77
+      },
+      "wasm": {
+        "seed": 10236,
+        "steps": 5710,
+        "seconds": 57.09,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.4486237019133084
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10236,
+      "moves": [
+        "B'",
+        "F2",
+        "L"
+      ],
+      "author": {
+        "seed": 10236,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.1,
+        "quarters": 6,
+        "worst_layer": 13.5,
+        "hands_N": 23.1,
+        "overlap_mm": 0.72
+      },
+      "native": {
+        "seed": 10236,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.2,
+        "quarters": 6,
+        "worst_layer": 11.4,
+        "hands_N": 22.4,
+        "overlap_mm": 0.62
+      },
+      "wasm": {
+        "seed": 10236,
+        "steps": 5524,
+        "seconds": 55.23,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 8.852738573615888
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10236,
+      "moves": [
+        "B'",
+        "F2",
+        "L"
+      ],
+      "author": {
+        "seed": 10236,
+        "ok": false,
+        "fell": true,
+        "seconds": 61.1,
+        "quarters": 6,
+        "worst_layer": 89.0,
+        "hands_N": 128.9,
+        "overlap_mm": 1.01
+      },
+      "native": {
+        "seed": 10236,
+        "ok": true,
+        "fell": false,
+        "seconds": 71.5,
+        "quarters": 6,
+        "worst_layer": 3.1,
+        "hands_N": 181.7,
+        "overlap_mm": 0.96
+      },
+      "wasm": {
+        "seed": 10236,
+        "steps": 6079,
+        "seconds": 60.79,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 89.11138289983941
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10237,
+      "moves": [
+        "F2",
+        "D2",
+        "F'"
+      ],
+      "author": {
+        "seed": 10237,
+        "ok": true,
+        "fell": false,
+        "seconds": 57.1,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 15.8,
+        "overlap_mm": 0.71
+      },
+      "native": {
+        "seed": 10237,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.7,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.6
+      },
+      "wasm": {
+        "seed": 10237,
+        "steps": 5681,
+        "seconds": 56.8,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0342977630948802
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10237,
+      "moves": [
+        "F2",
+        "D2",
+        "F'"
+      ],
+      "author": {
+        "seed": 10237,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.3,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 18.2,
+        "overlap_mm": 0.67
+      },
+      "native": {
+        "seed": 10237,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.5,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 16.7,
+        "overlap_mm": 0.78
+      },
+      "wasm": {
+        "seed": 10237,
+        "steps": 5752,
+        "seconds": 57.51,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0722690749665365
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10237,
+      "moves": [
+        "F2",
+        "D2",
+        "F'"
+      ],
+      "author": {
+        "seed": 10237,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.4,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 16.6,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10237,
+        "ok": true,
+        "fell": false,
+        "seconds": 56.4,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 9.7,
+        "overlap_mm": 0.69
+      },
+      "wasm": {
+        "seed": 10237,
+        "steps": 5631,
+        "seconds": 56.3,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.076554615508094
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10237,
+      "moves": [
+        "F2",
+        "D2",
+        "F'"
+      ],
+      "author": {
+        "seed": 10237,
+        "ok": false,
+        "fell": true,
+        "seconds": 3.4,
+        "quarters": 7,
+        "worst_layer": 179.3,
+        "hands_N": 18.2,
+        "overlap_mm": 0.59
+      },
+      "native": {
+        "seed": 10237,
+        "ok": false,
+        "fell": true,
+        "seconds": 3.4,
+        "quarters": 7,
+        "worst_layer": 179.4,
+        "hands_N": 11.6,
+        "overlap_mm": 1.12
+      },
+      "wasm": {
+        "seed": 10237,
+        "steps": 344,
+        "seconds": 3.44,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.55357548845893
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10238,
+      "moves": [
+        "B2",
+        "F2",
+        "L"
+      ],
+      "author": {
+        "seed": 10238,
+        "ok": true,
+        "fell": false,
+        "seconds": 47.5,
+        "quarters": 5,
+        "worst_layer": 5.4,
+        "hands_N": 17.2,
+        "overlap_mm": 0.77
+      },
+      "native": {
+        "seed": 10238,
+        "ok": true,
+        "fell": false,
+        "seconds": 47.9,
+        "quarters": 5,
+        "worst_layer": 6.2,
+        "hands_N": 17.3,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10238,
+        "steps": 4797,
+        "seconds": 47.96,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 5.889488629821225
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10238,
+      "moves": [
+        "B2",
+        "F2",
+        "L"
+      ],
+      "author": {
+        "seed": 10238,
+        "ok": true,
+        "fell": false,
+        "seconds": 48.8,
+        "quarters": 5,
+        "worst_layer": 5.0,
+        "hands_N": 17.6,
+        "overlap_mm": 0.74
+      },
+      "native": {
+        "seed": 10238,
+        "ok": true,
+        "fell": false,
+        "seconds": 49.2,
+        "quarters": 5,
+        "worst_layer": 5.2,
+        "hands_N": 17.5,
+        "overlap_mm": 0.67
+      },
+      "wasm": {
+        "seed": 10238,
+        "steps": 4910,
+        "seconds": 49.09,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.52065087215674
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10238,
+      "moves": [
+        "B2",
+        "F2",
+        "L"
+      ],
+      "author": {
+        "seed": 10238,
+        "ok": true,
+        "fell": false,
+        "seconds": 55.1,
+        "quarters": 5,
+        "worst_layer": 1.2,
+        "hands_N": 11.3,
+        "overlap_mm": 0.66
+      },
+      "native": {
+        "seed": 10238,
+        "ok": true,
+        "fell": false,
+        "seconds": 47.9,
+        "quarters": 5,
+        "worst_layer": 6.7,
+        "hands_N": 13.6,
+        "overlap_mm": 0.65
+      },
+      "wasm": {
+        "seed": 10238,
+        "steps": 4723,
+        "seconds": 47.22,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 4.2676979150857886
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10238,
+      "moves": [
+        "B2",
+        "F2",
+        "L"
+      ],
+      "author": {
+        "seed": 10238,
+        "ok": false,
+        "fell": true,
+        "seconds": 29.6,
+        "quarters": 5,
+        "worst_layer": 180.0,
+        "hands_N": 9.1,
+        "overlap_mm": 0.7
+      },
+      "native": {
+        "seed": 10238,
+        "ok": false,
+        "fell": true,
+        "seconds": 29.5,
+        "quarters": 5,
+        "worst_layer": 179.9,
+        "hands_N": 17.0,
+        "overlap_mm": 0.73
+      },
+      "wasm": {
+        "seed": 10238,
+        "steps": 2949,
+        "seconds": 29.49,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.97488413655043
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10239,
+      "moves": [
+        "U'",
+        "L",
+        "U'"
+      ],
+      "author": {
+        "seed": 10239,
+        "ok": true,
+        "fell": false,
+        "seconds": 59.3,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 15.6,
+        "overlap_mm": 0.7
+      },
+      "native": {
+        "seed": 10239,
+        "ok": true,
+        "fell": false,
+        "seconds": 59.0,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 13.7,
+        "overlap_mm": 0.76
+      },
+      "wasm": {
+        "seed": 10239,
+        "steps": 5899,
+        "seconds": 58.98,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0148039587811564
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10239,
+      "moves": [
+        "U'",
+        "L",
+        "U'"
+      ],
+      "author": {
+        "seed": 10239,
+        "ok": true,
+        "fell": false,
+        "seconds": 60.9,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 16.9,
+        "overlap_mm": 0.52
+      },
+      "native": {
+        "seed": 10239,
+        "ok": true,
+        "fell": false,
+        "seconds": 60.8,
+        "quarters": 7,
+        "worst_layer": 1.1,
+        "hands_N": 17.9,
+        "overlap_mm": 0.71
+      },
+      "wasm": {
+        "seed": 10239,
+        "steps": 6075,
+        "seconds": 60.74,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0569179372168414
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10239,
+      "moves": [
+        "U'",
+        "L",
+        "U'"
+      ],
+      "author": {
+        "seed": 10239,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.5,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 9.9,
+        "overlap_mm": 0.99
+      },
+      "native": {
+        "seed": 10239,
+        "ok": true,
+        "fell": false,
+        "seconds": 58.4,
+        "quarters": 7,
+        "worst_layer": 1.0,
+        "hands_N": 34.0,
+        "overlap_mm": 0.65
+      },
+      "wasm": {
+        "seed": 10239,
+        "steps": 5843,
+        "seconds": 58.42,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 0.9972654323035535
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10239,
+      "moves": [
+        "U'",
+        "L",
+        "U'"
+      ],
+      "author": {
+        "seed": 10239,
+        "ok": false,
+        "fell": true,
+        "seconds": 32.3,
+        "quarters": 7,
+        "worst_layer": 89.9,
+        "hands_N": 16.4,
+        "overlap_mm": 1.48
+      },
+      "native": {
+        "seed": 10239,
+        "ok": false,
+        "fell": true,
+        "seconds": 33.5,
+        "quarters": 7,
+        "worst_layer": 90.6,
+        "hands_N": 13.8,
+        "overlap_mm": 1.59
+      },
+      "wasm": {
+        "seed": 10239,
+        "steps": 3265,
+        "seconds": 32.65,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 89.90496908416476
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10240,
+      "moves": [
+        "B2",
+        "U",
+        "F'"
+      ],
+      "author": {
+        "seed": 10240,
+        "ok": true,
+        "fell": false,
+        "seconds": 49.1,
+        "quarters": 6,
+        "worst_layer": 1.0,
+        "hands_N": 19.6,
+        "overlap_mm": 0.59
+      },
+      "native": {
+        "seed": 10240,
+        "ok": true,
+        "fell": false,
+        "seconds": 49.0,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 19.9,
+        "overlap_mm": 0.64
+      },
+      "wasm": {
+        "seed": 10240,
+        "steps": 4892,
+        "seconds": 48.91,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0634173282272652
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10240,
+      "moves": [
+        "B2",
+        "U",
+        "F'"
+      ],
+      "author": {
+        "seed": 10240,
+        "ok": true,
+        "fell": false,
+        "seconds": 50.1,
+        "quarters": 6,
+        "worst_layer": 1.0,
+        "hands_N": 20.1,
+        "overlap_mm": 0.57
+      },
+      "native": {
+        "seed": 10240,
+        "ok": true,
+        "fell": false,
+        "seconds": 50.7,
+        "quarters": 6,
+        "worst_layer": 1.1,
+        "hands_N": 18.7,
+        "overlap_mm": 0.63
+      },
+      "wasm": {
+        "seed": 10240,
+        "steps": 5001,
+        "seconds": 50,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.052906281680479
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10240,
+      "moves": [
+        "B2",
+        "U",
+        "F'"
+      ],
+      "author": {
+        "seed": 10240,
+        "ok": true,
+        "fell": false,
+        "seconds": 48.6,
+        "quarters": 6,
+        "worst_layer": 1.0,
+        "hands_N": 9.7,
+        "overlap_mm": 0.76
+      },
+      "native": {
+        "seed": 10240,
+        "ok": true,
+        "fell": false,
+        "seconds": 48.8,
+        "quarters": 6,
+        "worst_layer": 1.0,
+        "hands_N": 10.9,
+        "overlap_mm": 0.7
+      },
+      "wasm": {
+        "seed": 10240,
+        "steps": 4873,
+        "seconds": 48.72,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0179863078836737
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10240,
+      "moves": [
+        "B2",
+        "U",
+        "F'"
+      ],
+      "author": {
+        "seed": 10240,
+        "ok": false,
+        "fell": true,
+        "seconds": 25.7,
+        "quarters": 6,
+        "worst_layer": 89.9,
+        "hands_N": 11.8,
+        "overlap_mm": 0.79
+      },
+      "native": {
+        "seed": 10240,
+        "ok": false,
+        "fell": true,
+        "seconds": 31.3,
+        "quarters": 6,
+        "worst_layer": 90.0,
+        "hands_N": 11.4,
+        "overlap_mm": 0.55
+      },
+      "wasm": {
+        "seed": 10240,
+        "steps": 2414,
+        "seconds": 24.14,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 89.91716730829316
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10241,
+      "moves": [
+        "R2",
+        "U'",
+        "B'"
+      ],
+      "author": {
+        "seed": 10241,
+        "ok": true,
+        "fell": false,
+        "seconds": 72.2,
+        "quarters": 8,
+        "worst_layer": 1.0,
+        "hands_N": 15.0,
+        "overlap_mm": 0.79
+      },
+      "native": {
+        "seed": 10241,
+        "ok": true,
+        "fell": false,
+        "seconds": 72.0,
+        "quarters": 8,
+        "worst_layer": 1.1,
+        "hands_N": 16.9,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10241,
+        "steps": 7205,
+        "seconds": 72.04,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.066491954659079
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10241,
+      "moves": [
+        "R2",
+        "U'",
+        "B'"
+      ],
+      "author": {
+        "seed": 10241,
+        "ok": true,
+        "fell": false,
+        "seconds": 74.1,
+        "quarters": 8,
+        "worst_layer": 1.1,
+        "hands_N": 18.0,
+        "overlap_mm": 0.66
+      },
+      "native": {
+        "seed": 10241,
+        "ok": true,
+        "fell": false,
+        "seconds": 74.0,
+        "quarters": 8,
+        "worst_layer": 1.1,
+        "hands_N": 17.4,
+        "overlap_mm": 0.82
+      },
+      "wasm": {
+        "seed": 10241,
+        "steps": 7367,
+        "seconds": 73.66,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0518247290114946
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10241,
+      "moves": [
+        "R2",
+        "U'",
+        "B'"
+      ],
+      "author": {
+        "seed": 10241,
+        "ok": true,
+        "fell": false,
+        "seconds": 71.9,
+        "quarters": 8,
+        "worst_layer": 2.4,
+        "hands_N": 15.2,
+        "overlap_mm": 0.79
+      },
+      "native": {
+        "seed": 10241,
+        "ok": true,
+        "fell": false,
+        "seconds": 72.0,
+        "quarters": 8,
+        "worst_layer": 1.5,
+        "hands_N": 17.3,
+        "overlap_mm": 0.88
+      },
+      "wasm": {
+        "seed": 10241,
+        "steps": 11100,
+        "seconds": 111,
+        "ok": false,
+        "fell": false,
+        "worst_layer": 179.18278860640172
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10241,
+      "moves": [
+        "R2",
+        "U'",
+        "B'"
+      ],
+      "author": {
+        "seed": 10241,
+        "ok": false,
+        "fell": true,
+        "seconds": 27.8,
+        "quarters": 8,
+        "worst_layer": 90.0,
+        "hands_N": 24.8,
+        "overlap_mm": 0.85
+      },
+      "native": {
+        "seed": 10241,
+        "ok": false,
+        "fell": true,
+        "seconds": 31.6,
+        "quarters": 8,
+        "worst_layer": 92.1,
+        "hands_N": 15.5,
+        "overlap_mm": 2.18
+      },
+      "wasm": {
+        "seed": 10241,
+        "steps": 2839,
+        "seconds": 28.39,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 98.66335740830682
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10242,
+      "moves": [
+        "U",
+        "R2",
+        "U"
+      ],
+      "author": {
+        "seed": 10242,
+        "ok": true,
+        "fell": false,
+        "seconds": 35.7,
+        "quarters": 4,
+        "worst_layer": 5.2,
+        "hands_N": 15.2,
+        "overlap_mm": 0.62
+      },
+      "native": {
+        "seed": 10242,
+        "ok": true,
+        "fell": false,
+        "seconds": 35.6,
+        "quarters": 4,
+        "worst_layer": 5.8,
+        "hands_N": 17.5,
+        "overlap_mm": 0.52
+      },
+      "wasm": {
+        "seed": 10242,
+        "steps": 3593,
+        "seconds": 35.92,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 5.805906606107035
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10242,
+      "moves": [
+        "U",
+        "R2",
+        "U"
+      ],
+      "author": {
+        "seed": 10242,
+        "ok": true,
+        "fell": false,
+        "seconds": 36.6,
+        "quarters": 4,
+        "worst_layer": 3.9,
+        "hands_N": 18.6,
+        "overlap_mm": 0.5
+      },
+      "native": {
+        "seed": 10242,
+        "ok": true,
+        "fell": false,
+        "seconds": 37.1,
+        "quarters": 4,
+        "worst_layer": 5.8,
+        "hands_N": 17.6,
+        "overlap_mm": 0.66
+      },
+      "wasm": {
+        "seed": 10242,
+        "steps": 3650,
+        "seconds": 36.49,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 3.6862682729217675
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10242,
+      "moves": [
+        "U",
+        "R2",
+        "U"
+      ],
+      "author": {
+        "seed": 10242,
+        "ok": false,
+        "fell": false,
+        "seconds": 35.9,
+        "quarters": 4,
+        "worst_layer": 15.4,
+        "hands_N": 13.5,
+        "overlap_mm": 0.67
+      },
+      "native": {
+        "seed": 10242,
+        "ok": true,
+        "fell": false,
+        "seconds": 43.2,
+        "quarters": 4,
+        "worst_layer": 1.2,
+        "hands_N": 16.9,
+        "overlap_mm": 0.86
+      },
+      "wasm": {
+        "seed": 10242,
+        "steps": 3585,
+        "seconds": 35.84,
+        "ok": false,
+        "fell": false,
+        "worst_layer": 22.186272328213043
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10242,
+      "moves": [
+        "U",
+        "R2",
+        "U"
+      ],
+      "author": {
+        "seed": 10242,
+        "ok": false,
+        "fell": true,
+        "seconds": 9.3,
+        "quarters": 4,
+        "worst_layer": 179.8,
+        "hands_N": 12.1,
+        "overlap_mm": 0.54
+      },
+      "native": {
+        "seed": 10242,
+        "ok": false,
+        "fell": true,
+        "seconds": 9.3,
+        "quarters": 4,
+        "worst_layer": 180.0,
+        "hands_N": 11.5,
+        "overlap_mm": 0.57
+      },
+      "wasm": {
+        "seed": 10242,
+        "steps": 2233,
+        "seconds": 22.33,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 176.41558374361173
+      }
+    },
+    {
+      "case": "none",
+      "seed": 10243,
+      "moves": [
+        "L",
+        "D",
+        "F2"
+      ],
+      "author": {
+        "seed": 10243,
+        "ok": true,
+        "fell": false,
+        "seconds": 41.1,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 19.9,
+        "overlap_mm": 0.75
+      },
+      "native": {
+        "seed": 10243,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.8,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 19.4,
+        "overlap_mm": 0.59
+      },
+      "wasm": {
+        "seed": 10243,
+        "steps": 4086,
+        "seconds": 40.85,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0934722232844818
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10243,
+      "moves": [
+        "L",
+        "D",
+        "F2"
+      ],
+      "author": {
+        "seed": 10243,
+        "ok": true,
+        "fell": false,
+        "seconds": 42.2,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 19.3,
+        "overlap_mm": 0.62
+      },
+      "native": {
+        "seed": 10243,
+        "ok": true,
+        "fell": false,
+        "seconds": 41.9,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 17.3,
+        "overlap_mm": 0.74
+      },
+      "wasm": {
+        "seed": 10243,
+        "steps": 4189,
+        "seconds": 41.88,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.0868455047773518
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10243,
+      "moves": [
+        "L",
+        "D",
+        "F2"
+      ],
+      "author": {
+        "seed": 10243,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.7,
+        "quarters": 4,
+        "worst_layer": 1.1,
+        "hands_N": 11.9,
+        "overlap_mm": 0.73
+      },
+      "native": {
+        "seed": 10243,
+        "ok": true,
+        "fell": false,
+        "seconds": 40.8,
+        "quarters": 4,
+        "worst_layer": 1.2,
+        "hands_N": 11.0,
+        "overlap_mm": 0.81
+      },
+      "wasm": {
+        "seed": 10243,
+        "steps": 4091,
+        "seconds": 40.9,
+        "ok": true,
+        "fell": false,
+        "worst_layer": 1.189210659280615
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10243,
+      "moves": [
+        "L",
+        "D",
+        "F2"
+      ],
+      "author": {
+        "seed": 10243,
+        "ok": false,
+        "fell": false,
+        "seconds": 40.8,
+        "quarters": 4,
+        "worst_layer": 89.5,
+        "hands_N": 14.4,
+        "overlap_mm": 1.0
+      },
+      "native": {
+        "seed": 10243,
+        "ok": false,
+        "fell": true,
+        "seconds": 31.0,
+        "quarters": 4,
+        "worst_layer": 179.9,
+        "hands_N": 19.2,
+        "overlap_mm": 1.1
+      },
+      "wasm": {
+        "seed": 10243,
+        "steps": 3124,
+        "seconds": 31.24,
+        "ok": false,
+        "fell": true,
+        "worst_layer": 179.98100153787595
+      }
+    }
+  ]
+}

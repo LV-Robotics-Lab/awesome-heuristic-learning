@@ -2599,5 +2599,36 @@
         "论文介绍了反馈控制与参数拟合。公开材料未记录编程智能体根据试验结果修改策略并复测的过程。v3 网站提供了示意小游戏，未公开完整控制器。"
       ]
     }
+  },
+  {
+    "id": "g1-gaitblend",
+    "name": [
+      "GaitBlend · Unitree G1",
+      "GaitBlend · 宇树 G1"
+    ],
+    "category": "control",
+    "author": "HuoHuoMurphy",
+    "year": 2027,
+    "summary": [
+      "The simulated G1 blends 27 gait clips and adjusts its feet after a pendulum impact. The controller uses a motion bank prepared with a neural policy.",
+      "仿真中的 G1 混合 27 段基础步态，受摆锤冲击后调整落脚。生成基础动作库时用过神经网络策略。"
+    ],
+    "detail": [
+      "At runtime the controller interpolates motions at the current gait phase and adjusts joint targets using foot loads and body error. The author describes the recovery layer as heuristic learning. The initial motion bank required a neural controller offline.",
+      "运行时，控制器在当前步态相位插值，再依据脚底承重和身体误差修正关节目标。作者称防摔层采用启发式学习，基础动作库的离线构建则依赖神经网络控制器。"
+    ],
+    "links": {
+      "Code": "https://github.com/HuoHuoMurphy/Humanoid-GaitBlend-HL/blob/38fb82f080ab5b10817ec12e1d59f93c3bfdf03c/README.md",
+      "Feedback": "https://github.com/HuoHuoMurphy/Humanoid-GaitBlend-HL/blob/38fb82f080ab5b10817ec12e1d59f93c3bfdf03c/Runtime/Control/postprocess.py",
+      "Balance": "https://github.com/HuoHuoMurphy/Humanoid-GaitBlend-HL/blob/38fb82f080ab5b10817ec12e1d59f93c3bfdf03c/Runtime/Control/balance.py"
+    },
+    "scope": {
+      "kind": "reference",
+      "source": "https://github.com/HuoHuoMurphy/Humanoid-GaitBlend-HL/blob/38fb82f080ab5b10817ec12e1d59f93c3bfdf03c/README.md",
+      "why": [
+        "The release documents its neural motion source. The learning logs and evaluation reports linked by the README are absent from this revision.",
+        "原文说明了动作库的神经网络来源。这个版本没有附上说明中提到的学习过程记录和测试报告。"
+      ]
+    }
   }
 ]

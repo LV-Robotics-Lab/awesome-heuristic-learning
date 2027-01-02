@@ -1,0 +1,1234 @@
+{
+  "commit": "1eee18e784b768a96a762386da5f245502f4fa72",
+  "metaworld": "3.1.1",
+  "mujoco": "3.3.0",
+  "browser": "159.0.8154.113",
+  "runs": 896,
+  "nativeMatchesPublished": 704,
+  "outcomeTriplesMatched": 892,
+  "firstMatched": 894,
+  "stepDisagreements": 1787,
+  "decisions": 448000,
+  "maxActionOnNativeInputs": 0,
+  "metrics": [
+    "ever",
+    "final",
+    "last50"
+  ],
+  "differences": [
+    "ever",
+    "first",
+    "final",
+    "last50"
+  ],
+  "results": [
+    {
+      "task": "stick-push",
+      "version": "expert",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        0,
+        0
+      ],
+      "chrome": [
+        32,
+        0,
+        0
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 81,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.23378539976354443,
+      "largestObjectDrift": 0.20404885563882913,
+      "largestCommandDrift": 1.9498670473694801
+    },
+    {
+      "task": "stick-push",
+      "version": "v1",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 6.982325261793719e-7,
+      "largestObjectDrift": 0.0000853234551866736,
+      "largestCommandDrift": 0.00002333201700821519
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "runs": 64,
+      "matchedToPublished": 64,
+      "native": [
+        60,
+        15,
+        15
+      ],
+      "chrome": [
+        59,
+        15,
+        14
+      ],
+      "matched": 62,
+      "firstMatched": 62,
+      "stepDisagreements": 782,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.8580445698469863,
+      "largestObjectDrift": 0.8979460265334428,
+      "largestCommandDrift": 13.481493562459946
+    },
+    {
+      "task": "stick-pull",
+      "version": "v3",
+      "runs": 64,
+      "matchedToPublished": 64,
+      "native": [
+        64,
+        59,
+        59
+      ],
+      "chrome": [
+        64,
+        58,
+        58
+      ],
+      "matched": 63,
+      "firstMatched": 64,
+      "stepDisagreements": 541,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.00573268173665482,
+      "largestObjectDrift": 0.0057667546785614855,
+      "largestCommandDrift": 0.04777473211288452
+    },
+    {
+      "task": "stick-pull",
+      "version": "v5",
+      "runs": 64,
+      "matchedToPublished": 64,
+      "native": [
+        64,
+        64,
+        64
+      ],
+      "chrome": [
+        64,
+        64,
+        64
+      ],
+      "matched": 64,
+      "firstMatched": 64,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.0067999673174661225,
+      "largestObjectDrift": 0.009006713093727864,
+      "largestCommandDrift": 0.3732236623764038
+    },
+    {
+      "task": "box-close",
+      "version": "expert",
+      "runs": 48,
+      "matchedToPublished": 48,
+      "native": [
+        39,
+        24,
+        24
+      ],
+      "chrome": [
+        39,
+        23,
+        23
+      ],
+      "matched": 47,
+      "firstMatched": 48,
+      "stepDisagreements": 362,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.4774910819442542,
+      "largestObjectDrift": 0.4872623218746975,
+      "largestCommandDrift": 2.192845940589905
+    },
+    {
+      "task": "box-close",
+      "version": "v3",
+      "runs": 48,
+      "matchedToPublished": 48,
+      "native": [
+        48,
+        48,
+        48
+      ],
+      "chrome": [
+        48,
+        48,
+        48
+      ],
+      "matched": 48,
+      "firstMatched": 48,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.0003549896014350807,
+      "largestObjectDrift": 0.0000576746687930833,
+      "largestCommandDrift": 0.006368793547153473
+    },
+    {
+      "task": "pick-place-wall",
+      "version": "expert",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        31,
+        31
+      ],
+      "chrome": [
+        32,
+        31,
+        31
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 1,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.003463163035420385,
+      "largestObjectDrift": 0.003477363556598161,
+      "largestCommandDrift": 0.065623939037323
+    },
+    {
+      "task": "pick-place-wall",
+      "version": "v1",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.000496791134788404,
+      "largestObjectDrift": 0.0005881046366205041,
+      "largestCommandDrift": 0.01064735371619463
+    },
+    {
+      "task": "shelf-place",
+      "version": "expert",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        30,
+        12,
+        11
+      ],
+      "chrome": [
+        30,
+        12,
+        11
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 20,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.12310902297846743,
+      "largestObjectDrift": 0.08725522123208317,
+      "largestCommandDrift": 7.8195637464523315
+    },
+    {
+      "task": "shelf-place",
+      "version": "v1",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 1.144860837725489e-13,
+      "largestObjectDrift": 1.1416700027271824e-13,
+      "largestCommandDrift": 1.4551915228366852e-11
+    },
+    {
+      "task": "peg-insert-side",
+      "version": "expert",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        29,
+        19,
+        18
+      ],
+      "chrome": [
+        29,
+        19,
+        18
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.0000012513946846835977,
+      "largestObjectDrift": 3.7410096151483874e-7,
+      "largestCommandDrift": 0.000040084123611450195
+    },
+    {
+      "task": "peg-insert-side",
+      "version": "v2",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 5.903004768574169e-15,
+      "largestObjectDrift": 1.2041730171072386e-15,
+      "largestCommandDrift": 7.66053886991358e-14
+    },
+    {
+      "task": "peg-insert-side",
+      "version": "v1",
+      "runs": 32,
+      "matchedToPublished": 0,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 5.777444906285e-15,
+      "largestObjectDrift": 1.5315948133444608e-15,
+      "largestCommandDrift": 9.259260025373806e-14
+    },
+    {
+      "task": "assembly",
+      "version": "expert",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 6.127828941315634e-14,
+      "largestObjectDrift": 5.820168839295068e-14,
+      "largestCommandDrift": 7.275957614183426e-12
+    },
+    {
+      "task": "assembly",
+      "version": "v2",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 2.5433862265113896e-15,
+      "largestObjectDrift": 2.1501615826494437e-15,
+      "largestCommandDrift": 8.393275224144459e-14
+    },
+    {
+      "task": "assembly",
+      "version": "v1",
+      "runs": 32,
+      "matchedToPublished": 0,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 2.3604073241959394e-15,
+      "largestObjectDrift": 1.1621818734866419e-15,
+      "largestCommandDrift": 8.837375276016246e-14
+    },
+    {
+      "task": "disassemble",
+      "version": "expert",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        31,
+        31
+      ],
+      "chrome": [
+        32,
+        31,
+        31
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 4.578860857646453e-8,
+      "largestObjectDrift": 4.466128626724165e-8,
+      "largestCommandDrift": 1.1175870895385742e-7
+    },
+    {
+      "task": "disassemble",
+      "version": "v3",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 2.617939903175379e-12,
+      "largestObjectDrift": 2.7823256961609335e-12,
+      "largestCommandDrift": 7.888489872171639e-11
+    },
+    {
+      "task": "disassemble",
+      "version": "v2",
+      "runs": 32,
+      "matchedToPublished": 0,
+      "native": [
+        31,
+        31,
+        31
+      ],
+      "chrome": [
+        31,
+        31,
+        31
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 8.827468362778103e-13,
+      "largestObjectDrift": 1.0567101283946005e-12,
+      "largestCommandDrift": 2.148681232938543e-11
+    },
+    {
+      "task": "disassemble",
+      "version": "v1",
+      "runs": 32,
+      "matchedToPublished": 0,
+      "native": [
+        32,
+        31,
+        31
+      ],
+      "chrome": [
+        32,
+        31,
+        31
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 2.8753711694842982e-12,
+      "largestObjectDrift": 3.2646893125214917e-12,
+      "largestCommandDrift": 9.227818422580247e-11
+    },
+    {
+      "task": "peg-depth",
+      "version": "expert",
+      "runs": 32,
+      "matchedToPublished": 0,
+      "native": [
+        29,
+        14,
+        13
+      ],
+      "chrome": [
+        29,
+        14,
+        13
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 0.000001522145329555351,
+      "largestObjectDrift": 0.0000017190719877677112,
+      "largestCommandDrift": 0.00003316998481750488
+    },
+    {
+      "task": "peg-depth",
+      "version": "v2",
+      "runs": 32,
+      "matchedToPublished": 32,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 6.393429215974373e-15,
+      "largestObjectDrift": 2.6391159601052014e-15,
+      "largestCommandDrift": 8.282263763703668e-14
+    },
+    {
+      "task": "peg-depth",
+      "version": "v1",
+      "runs": 32,
+      "matchedToPublished": 0,
+      "native": [
+        32,
+        32,
+        32
+      ],
+      "chrome": [
+        32,
+        32,
+        32
+      ],
+      "matched": 32,
+      "firstMatched": 32,
+      "stepDisagreements": 0,
+      "maxAction": 0,
+      "maxReset": 0,
+      "largestHandDrift": 6.450648960101058e-15,
+      "largestObjectDrift": 1.4752290795525883e-15,
+      "largestCommandDrift": 8.210055899016133e-14
+    }
+  ],
+  "different": [
+    {
+      "task": "stick-push",
+      "version": "expert",
+      "seed": 10005,
+      "native": [
+        1,
+        76,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        76,
+        0,
+        0
+      ],
+      "steps": 2
+    },
+    {
+      "task": "stick-push",
+      "version": "expert",
+      "seed": 10007,
+      "native": [
+        1,
+        77,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        77,
+        0,
+        0
+      ],
+      "steps": 68
+    },
+    {
+      "task": "stick-push",
+      "version": "expert",
+      "seed": 10028,
+      "native": [
+        1,
+        77,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        77,
+        0,
+        0
+      ],
+      "steps": 1
+    },
+    {
+      "task": "stick-push",
+      "version": "expert",
+      "seed": 10030,
+      "native": [
+        1,
+        74,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        74,
+        0,
+        0
+      ],
+      "steps": 3
+    },
+    {
+      "task": "stick-push",
+      "version": "expert",
+      "seed": 10031,
+      "native": [
+        1,
+        76,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        76,
+        0,
+        0
+      ],
+      "steps": 7
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60000,
+      "native": [
+        1,
+        107,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        107,
+        0,
+        0
+      ],
+      "steps": 96
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60005,
+      "native": [
+        1,
+        96,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        96,
+        0,
+        0
+      ],
+      "steps": 7
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60008,
+      "native": [
+        1,
+        122,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        122,
+        0,
+        0
+      ],
+      "steps": 3
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60011,
+      "native": [
+        1,
+        102,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        102,
+        0,
+        0
+      ],
+      "steps": 4
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60015,
+      "native": [
+        1,
+        373,
+        0,
+        0
+      ],
+      "chrome": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "steps": 19
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60018,
+      "native": [
+        1,
+        141,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        141,
+        0,
+        0
+      ],
+      "steps": 25
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60020,
+      "native": [
+        1,
+        94,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        94,
+        0,
+        0
+      ],
+      "steps": 26
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60021,
+      "native": [
+        1,
+        105,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        105,
+        0,
+        0
+      ],
+      "steps": 24
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60023,
+      "native": [
+        1,
+        117,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        117,
+        0,
+        0
+      ],
+      "steps": 16
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60025,
+      "native": [
+        1,
+        125,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        125,
+        0,
+        0
+      ],
+      "steps": 21
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60026,
+      "native": [
+        1,
+        110,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        110,
+        0,
+        0
+      ],
+      "steps": 14
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60027,
+      "native": [
+        1,
+        176,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        176,
+        0,
+        0
+      ],
+      "steps": 77
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60032,
+      "native": [
+        1,
+        176,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        176,
+        0,
+        0
+      ],
+      "steps": 14
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60035,
+      "native": [
+        1,
+        152,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        152,
+        0,
+        0
+      ],
+      "steps": 5
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60038,
+      "native": [
+        1,
+        100,
+        1,
+        1
+      ],
+      "chrome": [
+        1,
+        100,
+        1,
+        0
+      ],
+      "steps": 116
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60040,
+      "native": [
+        1,
+        105,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        105,
+        0,
+        0
+      ],
+      "steps": 122
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60042,
+      "native": [
+        1,
+        104,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        104,
+        0,
+        0
+      ],
+      "steps": 12
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60044,
+      "native": [
+        1,
+        107,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        107,
+        0,
+        0
+      ],
+      "steps": 14
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60047,
+      "native": [
+        1,
+        96,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        96,
+        0,
+        0
+      ],
+      "steps": 30
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60048,
+      "native": [
+        1,
+        108,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        108,
+        0,
+        0
+      ],
+      "steps": 106
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60051,
+      "native": [
+        1,
+        122,
+        1,
+        1
+      ],
+      "chrome": [
+        1,
+        121,
+        1,
+        1
+      ],
+      "steps": 1
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60056,
+      "native": [
+        1,
+        103,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        103,
+        0,
+        0
+      ],
+      "steps": 1
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60059,
+      "native": [
+        1,
+        153,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        153,
+        0,
+        0
+      ],
+      "steps": 29
+    },
+    {
+      "task": "stick-pull",
+      "version": "v3",
+      "seed": 60021,
+      "native": [
+        1,
+        106,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        106,
+        0,
+        0
+      ],
+      "steps": 192
+    },
+    {
+      "task": "stick-pull",
+      "version": "v3",
+      "seed": 60040,
+      "native": [
+        1,
+        105,
+        1,
+        1
+      ],
+      "chrome": [
+        1,
+        105,
+        1,
+        1
+      ],
+      "steps": 2
+    },
+    {
+      "task": "stick-pull",
+      "version": "v3",
+      "seed": 60047,
+      "native": [
+        1,
+        97,
+        1,
+        1
+      ],
+      "chrome": [
+        1,
+        97,
+        0,
+        0
+      ],
+      "steps": 347
+    },
+    {
+      "task": "box-close",
+      "version": "expert",
+      "seed": 30004,
+      "native": [
+        1,
+        118,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        118,
+        0,
+        0
+      ],
+      "steps": 1
+    },
+    {
+      "task": "box-close",
+      "version": "expert",
+      "seed": 30047,
+      "native": [
+        1,
+        110,
+        1,
+        1
+      ],
+      "chrome": [
+        1,
+        110,
+        0,
+        0
+      ],
+      "steps": 361
+    },
+    {
+      "task": "pick-place-wall",
+      "version": "expert",
+      "seed": 10005,
+      "native": [
+        1,
+        118,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        118,
+        0,
+        0
+      ],
+      "steps": 1
+    },
+    {
+      "task": "shelf-place",
+      "version": "expert",
+      "seed": 10008,
+      "native": [
+        1,
+        76,
+        0,
+        0
+      ],
+      "chrome": [
+        1,
+        76,
+        0,
+        0
+      ],
+      "steps": 20
+    }
+  ]
+}

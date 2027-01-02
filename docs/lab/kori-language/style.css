@@ -1,0 +1,45 @@
+.kori-language .stage-head .language-picker{flex:0 1 180px;margin-right:auto}
+.kori-language .stage-head .kl-sample{flex:0 1 105px}
+.kori-language .stage-head .kl-change,.kori-language .kl-compose button{min-width:0;flex:none;border:1px solid #516057;background:#272e2a;color:#eef3f0;font:500 13px/1.3 system-ui;padding:6px 10px;border-radius:7px;cursor:pointer}
+.kori-language .kl-screen{box-sizing:border-box;height:100%;padding:var(--rv-inset);display:grid;align-content:center;grid-template-rows:auto minmax(65px,1fr) 3px minmax(74px,1fr) minmax(32px,auto) auto;gap:clamp(8px,1vw,16px);container-type:inline-size}
+.kori-language .kl-intro,.kori-language .kl-rule{display:flex;align-items:center;justify-content:space-between;color:var(--rv-muted);gap:12px;font:500 13px/1.4 system-ui;min-width:0}
+.kori-language .kl-state{color:var(--rv-mint)}
+.kori-language .kl-count,.kori-language .kl-rule output{white-space:nowrap;font:13px/1.3 var(--mono)}
+.kori-language .kl-passage{min-width:0;align-self:center;max-height:100%;overflow:auto;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font-size:clamp(17px,3.8cqw,26px);line-height:1.34;letter-spacing:-.02em;color:#f2f4ef}
+.kori-language .kl-hit{background:#384f45;box-shadow:inset 0 -2px var(--rv-mint);color:#caffdf}
+.kori-language .kl-later{color:#8f9a94}
+.kori-language .kl-progress{background:#354139;overflow:hidden}
+.kori-language .kl-progress i{display:block;height:100%;background:#ff986b}
+.kori-language .kl-grid{min-height:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-height:130px;align-self:stretch}
+.kori-language .kl-grid button{min-width:0;min-height:0;padding:2px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:6px;border:1px solid #343e38;background:#1a1f1c;color:#9ba59e;font:12px/1.2 var(--mono)}
+.kori-language .kl-grid b{font-weight:500;font-size:14px;color:#8c9a90}
+.kori-language .kl-grid .kl-scored{background:#252e28;color:#c2cdc5}
+.kori-language .kl-grid .kl-scored b{color:#f1f6ed}
+.kori-language .kl-grid .kl-lead{background:#284737;border-color:#639a83}
+.kori-language .kl-grid .kl-next{border-color:#adbdb2}
+.kori-language .kl-grid button[aria-pressed=true],.kori-language .kl-grid button:hover,.kori-language .kl-grid .kl-live{border-color:#ff986b;color:#ffad83}
+.kori-language .kl-rule b{color:#f1f4ef;font-weight:500;flex:none}
+.kori-language .kl-rule code{overflow:auto;white-space:pre;color:var(--rv-mint);flex:1;font:13px/1.5 var(--mono)}
+.kori-language .kl-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #39433e;padding-top:10px;gap:5px}
+.kori-language .kl-foot div{display:grid;gap:4px}
+.kori-language .kl-foot small{font-size:13px;color:#afb9b1}
+.kori-language .kl-foot b{font-weight:500;font-size:clamp(14px,3.25cqw,21px);line-height:1.12}
+.kori-language .kl-yes b{color:#91dfb4}
+.kori-language .kl-no b{color:#ff9d75}
+.kori-language .kl-compose{position:absolute;z-index:2;inset:0;display:grid;align-content:center;gap:13px;padding:22px;background:#151a17}
+.kori-language .kl-compose textarea{box-sizing:border-box;width:100%;resize:none;border:1px solid #56635a;background:#242d26;border-radius:7px;color:inherit;font-family:inherit;line-height:1.4;padding:15px;height:145px;font-size:17px}
+.kori-language .kl-compose small{color:var(--rv-muted)}
+.kori-language .kl-compose div{display:flex;justify-content:flex-end;gap:9px}
+.kori-language .kl-compose button[type=submit]{background:var(--rv-mint);color:#111f18;border-color:var(--rv-mint)}
+@media(prefers-reduced-motion:no-preference){.kori-language .kl-progress i{transition:width 180ms ease-out}}
+@container(max-width:465px){
+  .kori-language .kl-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .kori-language .kl-grid button{flex-direction:row;gap:4px;font-size:11px}
+  .kori-language .kl-grid b{font-size:12px}
+  .kori-language .kl-foot small,.kori-language .kl-rule,.kori-language .kl-intro,.kori-language .kl-count{font-size:12px}
+}
+@media(max-width:460px){
+  .kori-language .stage-head select,.kori-language .stage-head .kl-change{font-size:12px;padding-inline:4px}
+  .kori-language .stage-head .language-picker{flex-basis:160px}
+  .kori-language .stage-head .kl-sample{flex-basis:89px}
+}

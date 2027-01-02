@@ -1,0 +1,300 @@
+{
+  "browser": "159.0.8154.113",
+  "runs": 29,
+  "decisions": 14500,
+  "events": 378542,
+  "callRecords": 123576,
+  "sourceStatements": 383,
+  "rows": [
+    {
+      "task": "stick-push",
+      "version": "expert",
+      "seed": 10000,
+      "events": 12746,
+      "paths": 4,
+      "first": 73,
+      "final": false,
+      "last50": false
+    },
+    {
+      "task": "stick-push",
+      "version": "v1",
+      "seed": 10000,
+      "events": 9723,
+      "paths": 6,
+      "first": 73,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60000,
+      "events": 12517,
+      "paths": 4,
+      "first": 107,
+      "final": false,
+      "last50": false
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60015,
+      "events": 13022,
+      "paths": 4,
+      "first": 0,
+      "final": false,
+      "last50": false
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60038,
+      "events": 11781,
+      "paths": 4,
+      "first": 100,
+      "final": true,
+      "last50": false
+    },
+    {
+      "task": "stick-pull",
+      "version": "expert",
+      "seed": 60051,
+      "events": 11832,
+      "paths": 4,
+      "first": 121,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "stick-pull",
+      "version": "v3",
+      "seed": 60000,
+      "events": 12049,
+      "paths": 6,
+      "first": 107,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "stick-pull",
+      "version": "v3",
+      "seed": 60047,
+      "events": 11952,
+      "paths": 6,
+      "first": 97,
+      "final": false,
+      "last50": false
+    },
+    {
+      "task": "stick-pull",
+      "version": "v5",
+      "seed": 60000,
+      "events": 13681,
+      "paths": 6,
+      "first": 107,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "box-close",
+      "version": "expert",
+      "seed": 30000,
+      "events": 11082,
+      "paths": 4,
+      "first": 0,
+      "final": false,
+      "last50": false
+    },
+    {
+      "task": "box-close",
+      "version": "expert",
+      "seed": 30047,
+      "events": 11135,
+      "paths": 4,
+      "first": 110,
+      "final": false,
+      "last50": false
+    },
+    {
+      "task": "box-close",
+      "version": "v3",
+      "seed": 30000,
+      "events": 11351,
+      "paths": 2,
+      "first": 84,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "pick-place-wall",
+      "version": "expert",
+      "seed": 10000,
+      "events": 12859,
+      "paths": 4,
+      "first": 74,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "pick-place-wall",
+      "version": "v1",
+      "seed": 10000,
+      "events": 12437,
+      "paths": 2,
+      "first": 86,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "shelf-place",
+      "version": "expert",
+      "seed": 10000,
+      "events": 12533,
+      "paths": 4,
+      "first": 104,
+      "final": false,
+      "last50": false
+    },
+    {
+      "task": "shelf-place",
+      "version": "v1",
+      "seed": 10000,
+      "events": 12786,
+      "paths": 2,
+      "first": 107,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "peg-insert-side",
+      "version": "expert",
+      "seed": 10000,
+      "events": 11900,
+      "paths": 4,
+      "first": 123,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "peg-insert-side",
+      "version": "v2",
+      "seed": 10000,
+      "events": 16441,
+      "paths": 4,
+      "first": 61,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "peg-insert-side",
+      "version": "v1",
+      "seed": 10000,
+      "events": 15878,
+      "paths": 4,
+      "first": 79,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "assembly",
+      "version": "expert",
+      "seed": 10000,
+      "events": 11592,
+      "paths": 4,
+      "first": 89,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "assembly",
+      "version": "v2",
+      "seed": 10000,
+      "events": 15935,
+      "paths": 4,
+      "first": 69,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "assembly",
+      "version": "v1",
+      "seed": 10000,
+      "events": 15378,
+      "paths": 4,
+      "first": 92,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "disassemble",
+      "version": "expert",
+      "seed": 11000,
+      "events": 10973,
+      "paths": 4,
+      "first": 184,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "disassemble",
+      "version": "v3",
+      "seed": 11000,
+      "events": 15520,
+      "paths": 5,
+      "first": 56,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "disassemble",
+      "version": "v2",
+      "seed": 11000,
+      "events": 14018,
+      "paths": 4,
+      "first": 56,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "disassemble",
+      "version": "v1",
+      "seed": 11000,
+      "events": 13520,
+      "paths": 4,
+      "first": 65,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "peg-depth",
+      "version": "expert",
+      "seed": 60000,
+      "events": 11580,
+      "paths": 4,
+      "first": 81,
+      "final": false,
+      "last50": false
+    },
+    {
+      "task": "peg-depth",
+      "version": "v2",
+      "seed": 60000,
+      "events": 16437,
+      "paths": 4,
+      "first": 55,
+      "final": true,
+      "last50": true
+    },
+    {
+      "task": "peg-depth",
+      "version": "v1",
+      "seed": 60000,
+      "events": 15884,
+      "paths": 4,
+      "first": 73,
+      "final": true,
+      "last50": true
+    }
+  ]
+}

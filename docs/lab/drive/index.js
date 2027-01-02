@@ -1,4 +1,4 @@
-import {driveMenu} from './menu.js';
+import {driveMenu} from './menu.js?v=adaptive1';
 import {kernels} from './car.js';
 import {average,experiment,scripts,settings,split,tracks} from './engine.js';
 import {arena} from './arena.js';

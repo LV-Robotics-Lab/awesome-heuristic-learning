@@ -1,0 +1,4775 @@
+{
+  "sha": "435fe2b2fc5c284e90f62dccabe41d811b5f784a",
+  "pins": {
+    "sim_arena.py": "98d813dba5429838f6660119195c100ab888e3168934911dc2e8ec0bb5c9741a",
+    "policies/policy_frozen.py": "1254f5079d1ae4a375c65edde8ad53f17ed4c1b9df25cb102cdc97bf583b91c3",
+    "assets/unitree_go2/arena_scene.xml": "f943cf9120a613d9e43ed821e4e2c10af1bb798f5965c70e997d4d08da642d4b",
+    "assets/unitree_go2/go2.xml": "50adb09a4365293e2acdaf2010ae35a82b0f09fea18ae51806fef91e310ed04a",
+    "results/policy_frozen_holdout.jsonl": "58f051f84d2ec9cb638305edc5cb03fa6cc70ffc5ce78bc9ee7f3fbb65f8c0f1"
+  },
+  "host": "Darwin arm64",
+  "python": "3.12.15",
+  "numpy": "2.6.0",
+  "mujoco": "4.2.0",
+  "chrome": "159.0.8154.113",
+  "pyodide": "314.0.8",
+  "numpyWasm": "2.4.6",
+  "metrics": {
+    "archive": {
+      "passed": 80,
+      "upright": 97
+    },
+    "native": {
+      "passed": 80,
+      "upright": 97
+    },
+    "chrome": {
+      "passed": 80,
+      "upright": 97
+    },
+    "differentNative": [],
+    "differentArchive": [],
+    "sameReportNative": 91,
+    "sameReportArchive": 91,
+    "reportsUnchangedByProbes": 100,
+    "steps": 496403,
+    "nativeSteps": 496410,
+    "pairedSteps": 496402,
+    "policyCalls": 248202,
+    "kicks": 199,
+    "maxBaseDistanceM": 0.140250931939151,
+    "fullTrajectoriesWithin1eMinus8": 39
+  },
+  "legLoss": {
+    "archive": null,
+    "native": {
+      "passed": 2,
+      "upright": 12
+    },
+    "chrome": {
+      "passed": 2,
+      "upright": 12
+    },
+    "differentNative": [],
+    "differentArchive": null,
+    "sameReportNative": 23,
+    "sameReportArchive": null,
+    "reportsUnchangedByProbes": 24,
+    "steps": 82135,
+    "nativeSteps": 82135,
+    "pairedSteps": 82135,
+    "policyCalls": 41072,
+    "kicks": 28,
+    "maxBaseDistanceM": 2.668857814349664e-7,
+    "fullTrajectoriesWithin1eMinus8": 14
+  },
+  "columns": [
+    "pass",
+    "reasons",
+    "path_x_m",
+    "lat_err_m",
+    "final_yaw_err_deg",
+    "fall_time"
+  ],
+  "trials": [
+    {
+      "seed": 1000,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.858,
+        -0.329,
+        7.13,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.858,
+        -0.329,
+        7.13,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.858,
+        -0.329,
+        7.13,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.2582825326699094e-12,
+      "peakU": 2.3849058283786917e-9,
+      "peakBase": 8.175677849276372e-13
+    },
+    {
+      "seed": 1001,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        5.924,
+        -1.602,
+        14.46,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        5.924,
+        -1.602,
+        14.46,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        5.924,
+        -1.602,
+        14.46,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2156,
+      "peakP": 0.0000013039993367325309,
+      "peakU": 0.0009441443852118425,
+      "peakBase": 3.7279922876186406e-7
+    },
+    {
+      "seed": 1002,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.117,
+        0.003,
+        6.68,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.117,
+        0.003,
+        6.68,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.117,
+        0.003,
+        6.68,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4103,
+      "peakP": 3.042581742107586e-10,
+      "peakU": 9.011137436232275e-8,
+      "peakBase": 4.912064910539699e-11
+    },
+    {
+      "seed": 1003,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.525,
+        -0.085,
+        0.57,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.525,
+        -0.085,
+        0.57,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.525,
+        -0.085,
+        0.57,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4601,
+      "peakP": 4.5849102292550015e-11,
+      "peakU": 1.0345178935722288e-8,
+      "peakBase": 9.839006496954174e-12
+    },
+    {
+      "seed": 1004,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.767,
+        -0.129,
+        12.5,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.767,
+        -0.129,
+        12.5,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.767,
+        -0.129,
+        12.5,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.4418245203605693e-12,
+      "peakU": 1.569190111183616e-9,
+      "peakBase": 1.233268777201846e-12
+    },
+    {
+      "seed": 1005,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.421,
+        -0.818,
+        17.39,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.421,
+        -0.818,
+        17.39,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.421,
+        -0.818,
+        17.39,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4293,
+      "peakP": 2.3258950321292104e-11,
+      "peakU": 2.0186430305102476e-8,
+      "peakBase": 6.451300709756262e-12
+    },
+    {
+      "seed": 1006,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.852,
+        -0.256,
+        10,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.852,
+        -0.256,
+        10,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.852,
+        -0.256,
+        10,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4068,
+      "peakP": 2.2066815041910104e-10,
+      "peakU": 6.851055855960908e-8,
+      "peakBase": 2.6766321029002213e-11
+    },
+    {
+      "seed": 1007,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.448,
+        0.325,
+        9.31,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.448,
+        0.325,
+        9.31,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.448,
+        0.325,
+        9.31,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2370,
+      "peakP": 1.5034555822523998e-9,
+      "peakU": 9.240517135911119e-7,
+      "peakBase": 3.600099609944848e-10
+    },
+    {
+      "seed": 1008,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.461,
+        -0.362,
+        2.39,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.461,
+        -0.362,
+        2.39,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.461,
+        -0.362,
+        2.39,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 4.241051954068098e-14,
+      "peakU": 4.8392845286571173e-11,
+      "peakBase": 6.115303531970721e-15
+    },
+    {
+      "seed": 1009,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.323,
+        0.019,
+        3.55,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.323,
+        0.019,
+        3.55,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.323,
+        0.019,
+        3.55,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.6505464489900987e-11,
+      "peakU": 4.2031125246921874e-9,
+      "peakBase": 6.384824289028027e-12
+    },
+    {
+      "seed": 1010,
+      "nativeSteps": 4764,
+      "steps": 4756,
+      "commands": 2378,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "roll_capsize"
+        ],
+        4.244,
+        -0.046,
+        14.4,
+        9.526
+      ],
+      "native": [
+        false,
+        [
+          "roll_capsize"
+        ],
+        4.244,
+        -0.046,
+        14.4,
+        9.526
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize"
+        ],
+        4.243,
+        -0.049,
+        14.34,
+        9.51
+      ],
+      "matchesArchive": false,
+      "matchesNative": false,
+      "firstMismatch": 4220,
+      "peakP": 0.003987056300616798,
+      "peakU": 0.6716114152663399,
+      "peakBase": 0.0010201715319600186
+    },
+    {
+      "seed": 1011,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.234,
+        0.529,
+        12.85,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.234,
+        0.529,
+        12.85,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.234,
+        0.529,
+        12.85,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 6.2867488992424114e-12,
+      "peakU": 4.5453312225163245e-9,
+      "peakBase": 1.887802317969554e-12
+    },
+    {
+      "seed": 1012,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.358,
+        0.501,
+        1.28,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.358,
+        0.501,
+        1.28,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.358,
+        0.501,
+        1.28,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 5.314748641183087e-11,
+      "peakU": 8.213982383153962e-9,
+      "peakBase": 5.030196987989792e-12
+    },
+    {
+      "seed": 1013,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.958,
+        -0.091,
+        5.88,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.958,
+        -0.091,
+        5.88,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.958,
+        -0.091,
+        5.88,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3917,
+      "peakP": 5.7010749676678074e-8,
+      "peakU": 0.000027855026374368208,
+      "peakBase": 4.3284296577114504e-8
+    },
+    {
+      "seed": 1014,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.259,
+        0.109,
+        3.75,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.259,
+        0.109,
+        3.75,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.259,
+        0.109,
+        3.75,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.0815349444092135e-11,
+      "peakU": 6.915719552580413e-9,
+      "peakBase": 5.859093198038558e-12
+    },
+    {
+      "seed": 1015,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift",
+          "lateral_drift"
+        ],
+        2.959,
+        -0.677,
+        59.58,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift",
+          "lateral_drift"
+        ],
+        2.959,
+        -0.677,
+        59.58,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift",
+          "lateral_drift"
+        ],
+        2.959,
+        -0.677,
+        59.58,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3911,
+      "peakP": 6.49058673474201e-9,
+      "peakU": 0.0000017067334283638047,
+      "peakBase": 1.82291638451713e-9
+    },
+    {
+      "seed": 1016,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.572,
+        0.004,
+        0.64,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.572,
+        0.004,
+        0.64,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.572,
+        0.004,
+        0.64,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.0372592501871623e-12,
+      "peakU": 7.09873937410066e-10,
+      "peakBase": 3.3963704198723734e-13
+    },
+    {
+      "seed": 1017,
+      "nativeSteps": 4200,
+      "steps": 4200,
+      "commands": 2100,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        2.978,
+        -0.177,
+        75.8,
+        8.398
+      ],
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        2.978,
+        -0.177,
+        75.8,
+        8.398
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        2.978,
+        -0.177,
+        75.78,
+        8.398
+      ],
+      "matchesArchive": false,
+      "matchesNative": false,
+      "firstMismatch": 2053,
+      "peakP": 0.0008221234427210344,
+      "peakU": 0.6712449027578851,
+      "peakBase": 0.00006815930279310546
+    },
+    {
+      "seed": 1018,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.703,
+        0.101,
+        11.65,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.703,
+        0.101,
+        11.65,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.703,
+        0.101,
+        11.65,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 5.090816657116193e-12,
+      "peakU": 4.4632084694740115e-9,
+      "peakBase": 8.512437329466327e-13
+    },
+    {
+      "seed": 1019,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.711,
+        -0.301,
+        2.97,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.711,
+        -0.301,
+        2.97,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.711,
+        -0.301,
+        2.97,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3445,
+      "peakP": 1.2836443019637045e-10,
+      "peakU": 6.756917336758761e-8,
+      "peakBase": 1.6367651590853708e-11
+    },
+    {
+      "seed": 1020,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.53,
+        0.088,
+        17.27,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.53,
+        0.088,
+        17.27,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.53,
+        0.088,
+        17.27,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2832,
+      "peakP": 7.525939449415375e-7,
+      "peakU": 0.0006373120153195799,
+      "peakBase": 5.597937676737058e-7
+    },
+    {
+      "seed": 1021,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.505,
+        0.259,
+        5.02,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.505,
+        0.259,
+        5.02,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.505,
+        0.259,
+        5.02,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 8.837375276016246e-14,
+      "peakU": 2.9247715360725124e-11,
+      "peakBase": 4.122599096894099e-14
+    },
+    {
+      "seed": 1022,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.345,
+        0.194,
+        3.88,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.345,
+        0.194,
+        3.88,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.345,
+        0.194,
+        3.88,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4620,
+      "peakP": 7.593312245646189e-8,
+      "peakU": 0.00005674602823058095,
+      "peakBase": 2.351135469963818e-8
+    },
+    {
+      "seed": 1023,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "insufficient_distance",
+          "lateral_drift"
+        ],
+        2.573,
+        0.633,
+        14.79,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "insufficient_distance",
+          "lateral_drift"
+        ],
+        2.573,
+        0.633,
+        14.79,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance",
+          "lateral_drift"
+        ],
+        2.573,
+        0.633,
+        14.79,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 1917,
+      "peakP": 0.00013114345003284456,
+      "peakU": 0.0044388374024921795,
+      "peakBase": 0.000004122206359234858
+    },
+    {
+      "seed": 1024,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.158,
+        -0.06,
+        13.51,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.158,
+        -0.06,
+        13.51,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.158,
+        -0.06,
+        13.51,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 5.099254352103344e-13,
+      "peakU": 7.351985686909757e-11,
+      "peakBase": 1.9634997874945664e-13
+    },
+    {
+      "seed": 1025,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.576,
+        -0.001,
+        4.62,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.576,
+        -0.001,
+        4.62,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.576,
+        -0.001,
+        4.62,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3731,
+      "peakP": 4.701972144971478e-10,
+      "peakU": 3.879434748998989e-7,
+      "peakBase": 2.773674353348808e-10
+    },
+    {
+      "seed": 1026,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.739,
+        0.307,
+        13.56,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.739,
+        0.307,
+        13.56,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.739,
+        0.307,
+        13.56,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 4.8627768478581856e-14,
+      "peakU": 2.9690028213735786e-11,
+      "peakBase": 2.1277739981556008e-14
+    },
+    {
+      "seed": 1027,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.877,
+        0.524,
+        4.34,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.877,
+        0.524,
+        4.34,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.877,
+        0.524,
+        4.34,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.6193270602780103e-13,
+      "peakU": 1.3724843483942095e-10,
+      "peakBase": 6.428383058083376e-14
+    },
+    {
+      "seed": 1028,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.271,
+        -0.335,
+        6.63,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.271,
+        -0.335,
+        6.63,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.271,
+        -0.335,
+        6.63,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2873,
+      "peakP": 0.0000016353700522109271,
+      "peakU": 0.0010315872308073182,
+      "peakBase": 0.0000016424640094085699
+    },
+    {
+      "seed": 1029,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.233,
+        0.053,
+        8.93,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.233,
+        0.053,
+        8.93,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.233,
+        0.053,
+        8.93,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 9.230394226733551e-13,
+      "peakU": 6.43111341958047e-10,
+      "peakBase": 1.0535975557558522e-13
+    },
+    {
+      "seed": 1030,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.211,
+        -0.248,
+        4.16,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.211,
+        -0.248,
+        4.16,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.211,
+        -0.248,
+        4.16,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 4.050759727647346e-12,
+      "peakU": 3.818236393726693e-9,
+      "peakBase": 7.311344415721527e-13
+    },
+    {
+      "seed": 1031,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.944,
+        0.142,
+        5.53,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.944,
+        0.142,
+        5.53,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.944,
+        0.142,
+        5.53,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.248423669470867e-12,
+      "peakU": 1.989903353205591e-9,
+      "peakBase": 3.259958607196993e-13
+    },
+    {
+      "seed": 1032,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.197,
+        -0.25,
+        12.92,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.197,
+        -0.25,
+        12.92,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.197,
+        -0.25,
+        12.92,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.017952554529302e-11,
+      "peakU": 4.060332514654874e-9,
+      "peakBase": 3.709808042669304e-12
+    },
+    {
+      "seed": 1033,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.041,
+        -0.128,
+        4.03,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.041,
+        -0.128,
+        4.03,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.041,
+        -0.128,
+        4.03,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2605,
+      "peakP": 8.878053847638512e-11,
+      "peakU": 7.075777830323204e-8,
+      "peakBase": 2.5643972722125056e-11
+    },
+    {
+      "seed": 1034,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.54,
+        -0.024,
+        9.11,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.54,
+        -0.024,
+        9.11,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.54,
+        -0.024,
+        9.11,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3005,
+      "peakP": 1.53493928678472e-9,
+      "peakU": 0.0000013820652764451324,
+      "peakBase": 3.9209321620033284e-10
+    },
+    {
+      "seed": 1035,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.427,
+        -0.324,
+        8.1,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.427,
+        -0.324,
+        8.1,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.427,
+        -0.324,
+        8.1,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.2450930003969916e-12,
+      "peakU": 2.3824096029301245e-9,
+      "peakBase": 8.349355564517415e-13
+    },
+    {
+      "seed": 1036,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.876,
+        -0.283,
+        2,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.876,
+        -0.283,
+        2,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.876,
+        -0.283,
+        2,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 1.401079252616455e-11,
+      "peakU": 3.777065771259913e-9,
+      "peakBase": 3.585816223618031e-12
+    },
+    {
+      "seed": 1037,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.809,
+        0.057,
+        2.35,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.809,
+        0.057,
+        2.35,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.809,
+        0.057,
+        2.35,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2877,
+      "peakP": 1.3029338497005938e-8,
+      "peakU": 0.0000036021597580315756,
+      "peakBase": 3.4979870120396383e-9
+    },
+    {
+      "seed": 1038,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.68,
+        -0.144,
+        12.32,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.68,
+        -0.144,
+        12.32,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.68,
+        -0.144,
+        12.32,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.697042672001771e-12,
+      "peakU": 2.4075701432479946e-9,
+      "peakBase": 8.213628632067532e-13
+    },
+    {
+      "seed": 1039,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.277,
+        -0.215,
+        10.26,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.277,
+        -0.215,
+        10.26,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.361,
+        -0.309,
+        3.72,
+        null
+      ],
+      "matchesArchive": false,
+      "matchesNative": false,
+      "firstMismatch": 1797,
+      "peakP": 0.23861847694458937,
+      "peakU": 48.84297813612909,
+      "peakBase": 0.140250931939151
+    },
+    {
+      "seed": 1040,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.096,
+        0.331,
+        4,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.096,
+        0.331,
+        4,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.096,
+        0.331,
+        4,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2220,
+      "peakP": 0.000004184947801189054,
+      "peakU": 0.0025738299564128653,
+      "peakBase": 0.0000024211343755899172
+    },
+    {
+      "seed": 1041,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.749,
+        0.022,
+        10.62,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.749,
+        0.022,
+        10.62,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.749,
+        0.022,
+        10.62,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.205791105325261e-12,
+      "peakU": 1.1540439714963213e-9,
+      "peakBase": 2.3330483333321466e-12
+    },
+    {
+      "seed": 1042,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.849,
+        0.338,
+        2.95,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.849,
+        0.338,
+        2.95,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.849,
+        0.338,
+        2.95,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3047,
+      "peakP": 8.959511132999864e-9,
+      "peakU": 0.000002110063771709747,
+      "peakBase": 1.1284224549540818e-9
+    },
+    {
+      "seed": 1043,
+      "nativeSteps": 2446,
+      "steps": 2447,
+      "commands": 1224,
+      "pulses": 1,
+      "archive": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        1.926,
+        0.326,
+        34.49,
+        4.89
+      ],
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        1.926,
+        0.326,
+        34.49,
+        4.89
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        1.925,
+        0.327,
+        34.63,
+        4.892
+      ],
+      "matchesArchive": false,
+      "matchesNative": false,
+      "firstMismatch": 2054,
+      "peakP": 0.0158986477904266,
+      "peakU": 10.880977172753022,
+      "peakBase": 0.000979079238714013
+    },
+    {
+      "seed": 1044,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.011,
+        -0.085,
+        10.9,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.011,
+        -0.085,
+        10.9,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.011,
+        -0.085,
+        10.9,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 7.694178627559722e-12,
+      "peakU": 3.632466771819054e-9,
+      "peakBase": 4.912117893203986e-12
+    },
+    {
+      "seed": 1045,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.284,
+        0.298,
+        7.61,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.284,
+        0.298,
+        7.61,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.284,
+        0.298,
+        7.61,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 1655,
+      "peakP": 2.417780229357902e-7,
+      "peakU": 0.00018917854573174964,
+      "peakBase": 5.6934139525534095e-8
+    },
+    {
+      "seed": 1046,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.723,
+        0.097,
+        0.82,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.723,
+        0.097,
+        0.82,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.723,
+        0.097,
+        0.82,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 1.9584334154387761e-13,
+      "peakU": 1.8059420625604616e-10,
+      "peakBase": 2.0067657338240624e-14
+    },
+    {
+      "seed": 1047,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.116,
+        0.074,
+        4.14,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.116,
+        0.074,
+        4.14,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.116,
+        0.068,
+        4.29,
+        null
+      ],
+      "matchesArchive": false,
+      "matchesNative": false,
+      "firstMismatch": 3251,
+      "peakP": 0.027815855900257258,
+      "peakU": 22.92400249259965,
+      "peakBase": 0.006648453132975358
+    },
+    {
+      "seed": 1048,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.133,
+        -0.091,
+        1.75,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.133,
+        -0.091,
+        1.75,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.133,
+        -0.091,
+        1.75,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3499,
+      "peakP": 1.8440045090883928e-7,
+      "peakU": 0.00005845685996064276,
+      "peakBase": 5.2401624192917915e-8
+    },
+    {
+      "seed": 1049,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.079,
+        -0.237,
+        9.69,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.079,
+        -0.237,
+        9.69,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.079,
+        -0.237,
+        9.69,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4461,
+      "peakP": 1.0768719249654168e-11,
+      "peakU": 1.0911875847341435e-8,
+      "peakBase": 6.51097779849802e-12
+    },
+    {
+      "seed": 1050,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.852,
+        1.209,
+        2.14,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.852,
+        1.209,
+        2.14,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.852,
+        1.209,
+        2.14,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3797,
+      "peakP": 4.9930504175677015e-11,
+      "peakU": 4.4756631289999405e-8,
+      "peakBase": 1.5822596250952645e-11
+    },
+    {
+      "seed": 1051,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.752,
+        0.187,
+        0.27,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.752,
+        0.187,
+        0.27,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.752,
+        0.187,
+        0.27,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 1988,
+      "peakP": 2.5276255777306744e-7,
+      "peakU": 0.00022344517672223674,
+      "peakBase": 6.995459921314486e-8
+    },
+    {
+      "seed": 1052,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.69,
+        0.179,
+        11.48,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.69,
+        0.179,
+        11.48,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.69,
+        0.179,
+        11.48,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.893241202173158e-13,
+      "peakU": 3.62993191060923e-10,
+      "peakBase": 7.855024049251711e-14
+    },
+    {
+      "seed": 1053,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.325,
+        -0.164,
+        12,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.325,
+        -0.164,
+        12,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.325,
+        -0.164,
+        12,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2834,
+      "peakP": 0.000003561032597465541,
+      "peakU": 0.0018105395856338191,
+      "peakBase": 7.952828031401972e-7
+    },
+    {
+      "seed": 1054,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.289,
+        -0.485,
+        2.19,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.289,
+        -0.485,
+        2.19,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.289,
+        -0.485,
+        2.19,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4007,
+      "peakP": 2.9125590828016357e-11,
+      "peakU": 1.1229612795204957e-8,
+      "peakBase": 3.2595825418460126e-12
+    },
+    {
+      "seed": 1055,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.305,
+        -0.282,
+        1.73,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.305,
+        -0.282,
+        1.73,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.305,
+        -0.282,
+        1.73,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.523537017713352e-11,
+      "peakU": 3.5498928241395333e-9,
+      "peakBase": 2.140887115211673e-12
+    },
+    {
+      "seed": 1056,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.849,
+        0.18,
+        2.63,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.849,
+        0.18,
+        2.63,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.849,
+        0.18,
+        2.63,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 8.497424985876023e-12,
+      "peakU": 6.122670370700689e-9,
+      "peakBase": 4.5443812107367845e-12
+    },
+    {
+      "seed": 1057,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "insufficient_distance",
+          "lateral_drift"
+        ],
+        3.171,
+        0.642,
+        3.59,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "insufficient_distance",
+          "lateral_drift"
+        ],
+        3.171,
+        0.642,
+        3.59,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance",
+          "lateral_drift"
+        ],
+        3.171,
+        0.642,
+        3.59,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 4.205302772675168e-12,
+      "peakU": 1.9847874455081183e-9,
+      "peakBase": 6.691744466014301e-13
+    },
+    {
+      "seed": 1058,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.26,
+        0.146,
+        0.07,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.26,
+        0.146,
+        0.07,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.26,
+        0.146,
+        0.07,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3173,
+      "peakP": 3.9296583764780735e-9,
+      "peakU": 9.097657063250608e-7,
+      "peakBase": 1.3639314292700462e-9
+    },
+    {
+      "seed": 1059,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.041,
+        0.141,
+        7.33,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.041,
+        0.141,
+        7.33,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.041,
+        0.141,
+        7.33,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4515,
+      "peakP": 6.588729561940454e-11,
+      "peakU": 2.2259458276607802e-8,
+      "peakBase": 1.5099896395623727e-11
+    },
+    {
+      "seed": 1060,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "heading_drift"
+        ],
+        4.788,
+        -0.213,
+        28.09,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "heading_drift"
+        ],
+        4.788,
+        -0.213,
+        28.09,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "heading_drift"
+        ],
+        4.788,
+        -0.213,
+        28.09,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3231,
+      "peakP": 0.0000909585069558648,
+      "peakU": 0.1361008541102153,
+      "peakBase": 0.000024312463009663914
+    },
+    {
+      "seed": 1061,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.651,
+        0.459,
+        7.47,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.651,
+        0.459,
+        7.47,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.651,
+        0.459,
+        7.47,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.2884805989397137e-13,
+      "peakU": 2.823412614816334e-10,
+      "peakBase": 1.6840910446156824e-13
+    },
+    {
+      "seed": 1062,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.721,
+        0.305,
+        2.29,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.721,
+        0.305,
+        2.29,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.721,
+        0.305,
+        2.29,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2736,
+      "peakP": 0.0000018265253833860129,
+      "peakU": 0.0010981264011595826,
+      "peakBase": 3.4047112347723295e-7
+    },
+    {
+      "seed": 1063,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.754,
+        -0.001,
+        8.15,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.754,
+        -0.001,
+        8.15,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.754,
+        -0.001,
+        8.15,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.4498181261378704e-12,
+      "peakU": 1.7114594186296017e-9,
+      "peakBase": 5.369192798524892e-13
+    },
+    {
+      "seed": 1064,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.106,
+        -0.169,
+        1.87,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.106,
+        -0.169,
+        1.87,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.106,
+        -0.169,
+        1.87,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3599,
+      "peakP": 3.4707792195831644e-11,
+      "peakU": 2.9755067743053587e-8,
+      "peakBase": 2.8905257636199274e-11
+    },
+    {
+      "seed": 1065,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.904,
+        0.458,
+        5.01,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.904,
+        0.458,
+        5.01,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.904,
+        0.458,
+        5.01,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2034,
+      "peakP": 0.000008821263466463058,
+      "peakU": 0.004611710936848201,
+      "peakBase": 0.000011584412446077184
+    },
+    {
+      "seed": 1066,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.35,
+        0.335,
+        3.32,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.35,
+        0.335,
+        3.32,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.35,
+        0.335,
+        3.32,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4050,
+      "peakP": 6.747977288057427e-9,
+      "peakU": 0.0000017416621176380431,
+      "peakBase": 1.5701589398268321e-9
+    },
+    {
+      "seed": 1067,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.908,
+        0.116,
+        3.78,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.908,
+        0.116,
+        3.78,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.908,
+        0.116,
+        3.78,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2034,
+      "peakP": 0.00011131577820733263,
+      "peakU": 0.1448633711843154,
+      "peakBase": 0.00006034304236557155
+    },
+    {
+      "seed": 1068,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.571,
+        0.227,
+        4.5,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.571,
+        0.227,
+        4.5,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.573,
+        0.225,
+        4.45,
+        null
+      ],
+      "matchesArchive": false,
+      "matchesNative": false,
+      "firstMismatch": 1811,
+      "peakP": 0.03360358487927906,
+      "peakU": 24.873833000702952,
+      "peakBase": 0.003256914466524051
+    },
+    {
+      "seed": 1069,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        5.4,
+        -0.636,
+        5.46,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        5.4,
+        -0.636,
+        5.46,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        5.4,
+        -0.636,
+        5.46,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4002,
+      "peakP": 3.0318417154617805e-7,
+      "peakU": 0.00019543113444697724,
+      "peakBase": 4.661756004668858e-8
+    },
+    {
+      "seed": 1070,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        3.988,
+        -0.25,
+        3.01,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        3.988,
+        -0.25,
+        3.01,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        3.988,
+        -0.25,
+        3.01,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4398,
+      "peakP": 3.251465763298711e-11,
+      "peakU": 1.736474075642036e-8,
+      "peakBase": 4.291726847113848e-12
+    },
+    {
+      "seed": 1071,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        3.716,
+        -1.01,
+        13.28,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        3.716,
+        -1.01,
+        13.28,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        3.716,
+        -1.01,
+        13.28,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3037,
+      "peakP": 3.35090859504561e-8,
+      "peakU": 0.00002797407478283276,
+      "peakBase": 7.984923760568954e-9
+    },
+    {
+      "seed": 1072,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.08,
+        -0.051,
+        9.16,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.08,
+        -0.051,
+        9.16,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.08,
+        -0.053,
+        9.08,
+        null
+      ],
+      "matchesArchive": false,
+      "matchesNative": false,
+      "firstMismatch": 806,
+      "peakP": 0.025054476795077996,
+      "peakU": 23.5555381205444,
+      "peakBase": 0.0018117067885335299
+    },
+    {
+      "seed": 1073,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.669,
+        -1.578,
+        2.21,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.669,
+        -1.578,
+        2.21,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.669,
+        -1.578,
+        2.21,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 4.2321701698710967e-13,
+      "peakU": 3.49119844145207e-10,
+      "peakBase": 2.1382987684447099e-13
+    },
+    {
+      "seed": 1074,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.99,
+        0.396,
+        1.03,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.99,
+        0.396,
+        1.03,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.99,
+        0.396,
+        1.03,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3991,
+      "peakP": 4.064171221784818e-11,
+      "peakU": 3.041881058152285e-8,
+      "peakBase": 1.4129970312250751e-11
+    },
+    {
+      "seed": 1075,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        3.743,
+        1.163,
+        11.8,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        3.743,
+        1.163,
+        11.8,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        3.743,
+        1.163,
+        11.86,
+        null
+      ],
+      "matchesArchive": false,
+      "matchesNative": false,
+      "firstMismatch": 3224,
+      "peakP": 0.0006966533261736352,
+      "peakU": 0.7707688745768095,
+      "peakBase": 0.00018161337625132787
+    },
+    {
+      "seed": 1076,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.339,
+        -0.561,
+        2.79,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.339,
+        -0.561,
+        2.79,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.339,
+        -0.561,
+        2.79,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3399,
+      "peakP": 2.3815660554760143e-10,
+      "peakU": 2.168567014848577e-7,
+      "peakBase": 3.6923056433250335e-11
+    },
+    {
+      "seed": 1077,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.617,
+        0.298,
+        4.47,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.617,
+        0.298,
+        4.47,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.617,
+        0.298,
+        4.47,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.691958635170355e-12,
+      "peakU": 2.4079547245037247e-9,
+      "peakBase": 1.48998686745024e-12
+    },
+    {
+      "seed": 1078,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        6.329,
+        0.747,
+        14.6,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        6.329,
+        0.747,
+        14.6,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        6.329,
+        0.747,
+        14.6,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.1154189511207733e-12,
+      "peakU": 1.5215704252113937e-9,
+      "peakBase": 1.6965929228549139e-12
+    },
+    {
+      "seed": 1079,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.825,
+        -0.062,
+        2.34,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.825,
+        -0.062,
+        2.34,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.825,
+        -0.062,
+        2.34,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 6.8256511553954624e-12,
+      "peakU": 4.819552756885059e-9,
+      "peakBase": 1.2103400875442838e-12
+    },
+    {
+      "seed": 1080,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.06,
+        0.036,
+        7.03,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.06,
+        0.036,
+        7.03,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.06,
+        0.036,
+        7.03,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 1495,
+      "peakP": 8.690865402893877e-7,
+      "peakU": 0.0008045672986050079,
+      "peakBase": 8.151337348282793e-8
+    },
+    {
+      "seed": 1081,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift",
+          "lateral_drift"
+        ],
+        3.134,
+        -2.03,
+        61.63,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift",
+          "lateral_drift"
+        ],
+        3.134,
+        -2.03,
+        61.63,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift",
+          "lateral_drift"
+        ],
+        3.134,
+        -2.03,
+        61.63,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3897,
+      "peakP": 1.2535250615286486e-9,
+      "peakU": 0.0000011139027211726216,
+      "peakBase": 1.0920628658409737e-10
+    },
+    {
+      "seed": 1082,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.675,
+        0.369,
+        5.97,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.675,
+        0.369,
+        5.97,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.675,
+        0.369,
+        5.97,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 1.2434497875801753e-13,
+      "peakU": 8.103917537027883e-11,
+      "peakBase": 7.640038685961881e-14
+    },
+    {
+      "seed": 1083,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.018,
+        -0.721,
+        5.08,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.018,
+        -0.721,
+        5.08,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        4.018,
+        -0.721,
+        5.08,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.659295089164516e-13,
+      "peakU": 2.0834356462273718e-10,
+      "peakBase": 1.8095157214055403e-13
+    },
+    {
+      "seed": 1084,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "heading_drift",
+          "lateral_drift"
+        ],
+        4.248,
+        0.58,
+        30.68,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "heading_drift",
+          "lateral_drift"
+        ],
+        4.248,
+        0.58,
+        30.68,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "heading_drift",
+          "lateral_drift"
+        ],
+        4.248,
+        0.58,
+        30.68,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2873,
+      "peakP": 1.1374133790376106e-7,
+      "peakU": 0.00004905106103514356,
+      "peakBase": 3.012687975424128e-8
+    },
+    {
+      "seed": 1085,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.425,
+        -0.004,
+        3.77,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.425,
+        -0.004,
+        3.77,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.425,
+        -0.004,
+        3.77,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.9758417952052696e-12,
+      "peakU": 1.8950991886867996e-9,
+      "peakBase": 7.081607122769295e-13
+    },
+    {
+      "seed": 1086,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.97,
+        -0.093,
+        12.58,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.97,
+        -0.093,
+        12.58,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.97,
+        -0.093,
+        12.58,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3437,
+      "peakP": 2.9443159021980136e-9,
+      "peakU": 7.737062546198104e-7,
+      "peakBase": 9.789654249641704e-10
+    },
+    {
+      "seed": 1087,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.695,
+        0.17,
+        10.52,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.695,
+        0.17,
+        10.52,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.695,
+        0.17,
+        10.52,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3451,
+      "peakP": 2.5023405569868373e-10,
+      "peakU": 1.2284792560990354e-7,
+      "peakBase": 5.754409566673245e-11
+    },
+    {
+      "seed": 1088,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        false,
+        [
+          "heading_drift"
+        ],
+        4.203,
+        0.362,
+        29.5,
+        null
+      ],
+      "native": [
+        false,
+        [
+          "heading_drift"
+        ],
+        4.203,
+        0.362,
+        29.5,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "heading_drift"
+        ],
+        4.203,
+        0.362,
+        29.5,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3262,
+      "peakP": 0.000004945004563383648,
+      "peakU": 0.0039502668174118405,
+      "peakBase": 0.0000021881637438330784
+    },
+    {
+      "seed": 1089,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.294,
+        0.275,
+        7.11,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.294,
+        0.275,
+        7.11,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.294,
+        0.275,
+        7.11,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3607,
+      "peakP": 1.1218714845995237e-10,
+      "peakU": 3.3674723454169e-8,
+      "peakBase": 1.92770872215918e-11
+    },
+    {
+      "seed": 1090,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.471,
+        0.297,
+        6.82,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.471,
+        0.297,
+        6.82,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.481,
+        0.276,
+        6.11,
+        null
+      ],
+      "matchesArchive": false,
+      "matchesNative": false,
+      "firstMismatch": 1330,
+      "peakP": 0.04859380713413364,
+      "peakU": 34.76187840398415,
+      "peakBase": 0.02292836457702159
+    },
+    {
+      "seed": 1091,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.303,
+        -0.12,
+        10.86,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.303,
+        -0.12,
+        10.86,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.303,
+        -0.12,
+        10.86,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 4.668487818548783e-12,
+      "peakU": 2.684644950790016e-9,
+      "peakBase": 5.411028845634255e-13
+    },
+    {
+      "seed": 1092,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.469,
+        -0.307,
+        13.27,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.469,
+        -0.307,
+        13.27,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.469,
+        -0.307,
+        13.27,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 1.2234657731369225e-12,
+      "peakU": 5.618989717959266e-10,
+      "peakBase": 3.2050745744361204e-13
+    },
+    {
+      "seed": 1093,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        6.282,
+        0.128,
+        1.58,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        6.282,
+        0.128,
+        1.58,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        6.282,
+        0.128,
+        1.58,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 1642,
+      "peakP": 0.0004464247727193893,
+      "peakU": 0.3435167080775585,
+      "peakBase": 0.00010247074342747082
+    },
+    {
+      "seed": 1094,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.526,
+        0.373,
+        8.78,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.526,
+        0.373,
+        8.78,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.526,
+        0.373,
+        8.78,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3599,
+      "peakP": 6.037437216832586e-11,
+      "peakU": 4.80432671423614e-8,
+      "peakBase": 4.0951482516007784e-11
+    },
+    {
+      "seed": 1095,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.887,
+        0.035,
+        5.07,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.887,
+        0.035,
+        5.07,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.887,
+        0.035,
+        5.07,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 4465,
+      "peakP": 1.628763790506582e-11,
+      "peakU": 1.2813595517968679e-8,
+      "peakBase": 4.708484817125957e-12
+    },
+    {
+      "seed": 1096,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        5.409,
+        -0.14,
+        2.35,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        5.409,
+        -0.14,
+        2.35,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        5.409,
+        -0.14,
+        2.35,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 1206,
+      "peakP": 0.00039386652463324623,
+      "peakU": 0.3256981099198315,
+      "peakBase": 0.00005650448841838914
+    },
+    {
+      "seed": 1097,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        3.77,
+        0.102,
+        11.1,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        3.77,
+        0.102,
+        11.1,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        3.77,
+        0.102,
+        11.1,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 6.082689907316308e-12,
+      "peakU": 1.7096439819397347e-9,
+      "peakBase": 7.676947670568099e-13
+    },
+    {
+      "seed": 1098,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        3.884,
+        -0.247,
+        1.18,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        3.884,
+        -0.247,
+        1.18,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        3.884,
+        -0.247,
+        1.18,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 2636,
+      "peakP": 0.0000057386395200254015,
+      "peakU": 0.004104733546673955,
+      "peakBase": 0.00000177142911573194
+    },
+    {
+      "seed": 1099,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": [
+        true,
+        [],
+        4.881,
+        0.462,
+        13.63,
+        null
+      ],
+      "native": [
+        true,
+        [],
+        4.881,
+        0.462,
+        13.63,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        4.881,
+        0.462,
+        13.63,
+        null
+      ],
+      "matchesArchive": true,
+      "matchesNative": true,
+      "firstMismatch": 3867,
+      "peakP": 2.332838366925216e-10,
+      "peakU": 2.096960134423398e-7,
+      "peakBase": 5.932553217711966e-11
+    },
+    {
+      "seed": 2000,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        2.761,
+        1.237,
+        10.07,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "lateral_drift"
+        ],
+        2.761,
+        1.237,
+        10.07,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 4.594102875898898e-13,
+      "peakU": 4.9404036417399766e-11,
+      "peakBase": 1.6879319122064002e-13
+    },
+    {
+      "seed": 2001,
+      "nativeSteps": 1191,
+      "steps": 1191,
+      "commands": 596,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.627,
+        -0.102,
+        5.9,
+        2.38
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.627,
+        -0.102,
+        5.9,
+        2.38
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.774758283725532e-15,
+      "peakU": 2.5934809855243657e-12,
+      "peakBase": 7.094596191807437e-16
+    },
+    {
+      "seed": 2002,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        true,
+        [],
+        3.644,
+        0.303,
+        3.51,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        3.644,
+        0.303,
+        3.51,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": 4484,
+      "peakP": 0.000001384803457127326,
+      "peakU": 0.00014321714411558162,
+      "peakBase": 4.3398237460901936e-8
+    },
+    {
+      "seed": 2003,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        0.469,
+        0.122,
+        72.79,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        0.469,
+        0.122,
+        72.79,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 4.163558386949262e-12,
+      "peakU": 1.121293280448299e-9,
+      "peakBase": 5.048346630548222e-13
+    },
+    {
+      "seed": 2004,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        true,
+        [],
+        2.818,
+        0.496,
+        4.23,
+        null
+      ],
+      "chrome": [
+        true,
+        [],
+        2.818,
+        0.496,
+        4.23,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": 4480,
+      "peakP": 1.4552828631053671e-7,
+      "peakU": 0.000029748591829914517,
+      "peakBase": 1.8501481852718708e-8
+    },
+    {
+      "seed": 2005,
+      "nativeSteps": 1211,
+      "steps": 1211,
+      "commands": 606,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.674,
+        -0.131,
+        8.61,
+        2.42
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.674,
+        -0.131,
+        8.61,
+        2.42
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 9.614531393253856e-14,
+      "peakU": 7.928502299137108e-11,
+      "peakBase": 9.53358570043298e-15
+    },
+    {
+      "seed": 2006,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift",
+          "lateral_drift"
+        ],
+        0.913,
+        2.074,
+        136.5,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift",
+          "lateral_drift"
+        ],
+        0.913,
+        2.074,
+        136.5,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.0020430585864233e-13,
+      "peakU": 5.867750729748877e-11,
+      "peakBase": 1.1657295499179666e-13
+    },
+    {
+      "seed": 2007,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "heading_drift"
+        ],
+        2.553,
+        0.378,
+        49.46,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "heading_drift"
+        ],
+        2.553,
+        0.378,
+        49.46,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": 3409,
+      "peakP": 4.135144122674461e-7,
+      "peakU": 0.00003863376992541134,
+      "peakBase": 7.487093373511332e-8
+    },
+    {
+      "seed": 2008,
+      "nativeSteps": 1379,
+      "steps": 1379,
+      "commands": 690,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.806,
+        -0.176,
+        8.49,
+        2.756
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.806,
+        -0.176,
+        8.49,
+        2.756
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 3.1530333899354446e-13,
+      "peakU": 2.560796019679401e-11,
+      "peakBase": 4.6199620426139373e-14
+    },
+    {
+      "seed": 2009,
+      "nativeSteps": 1269,
+      "steps": 1269,
+      "commands": 635,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.654,
+        -0.158,
+        4.31,
+        2.536
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.654,
+        -0.158,
+        4.31,
+        2.536
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 1.199040866595169e-14,
+      "peakU": 1.6129320101754274e-12,
+      "peakBase": 2.831068712794149e-15
+    },
+    {
+      "seed": 2010,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "insufficient_distance"
+        ],
+        0.73,
+        -0.383,
+        24.13,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance"
+        ],
+        0.73,
+        -0.383,
+        24.13,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": 3592,
+      "peakP": 8.782445459765142e-8,
+      "peakU": 0.000012756335078911718,
+      "peakBase": 5.838199867693058e-9
+    },
+    {
+      "seed": 2011,
+      "nativeSteps": 4961,
+      "steps": 4961,
+      "commands": 2481,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "heading_drift"
+        ],
+        1.911,
+        0.652,
+        56.45,
+        9.92
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "heading_drift"
+        ],
+        1.911,
+        0.652,
+        56.45,
+        9.92
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": 4205,
+      "peakP": 1.0485717583108567e-7,
+      "peakU": 0.000010643322216452589,
+      "peakBase": 5.3434031822162565e-8
+    },
+    {
+      "seed": 2012,
+      "nativeSteps": 1227,
+      "steps": 1227,
+      "commands": 614,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.527,
+        -0.125,
+        2.67,
+        2.452
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.527,
+        -0.125,
+        2.67,
+        2.452
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 1.9539925233402755e-14,
+      "peakU": 3.232969447708456e-12,
+      "peakBase": 4.301666526553699e-15
+    },
+    {
+      "seed": 2013,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        0.005,
+        0.259,
+        13.11,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        0.005,
+        0.259,
+        13.11,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": 3553,
+      "peakP": 6.454476730866077e-9,
+      "peakU": 5.012589561204095e-7,
+      "peakBase": 7.654738725489427e-10
+    },
+    {
+      "seed": 2014,
+      "nativeSteps": 4575,
+      "steps": 4575,
+      "commands": 2288,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "heading_drift"
+        ],
+        1.907,
+        0.459,
+        48.87,
+        9.148
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "heading_drift"
+        ],
+        1.907,
+        0.459,
+        48.87,
+        9.148
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": 4523,
+      "peakP": 3.2396085813957143e-10,
+      "peakU": 3.674817605769931e-8,
+      "peakBase": 1.3020964829403625e-10
+    },
+    {
+      "seed": 2015,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "heading_drift"
+        ],
+        2.974,
+        0.459,
+        30.62,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "heading_drift"
+        ],
+        2.974,
+        0.459,
+        30.62,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 4.82058837292243e-13,
+      "peakU": 5.7974958167505974e-11,
+      "peakBase": 1.2801194041167667e-13
+    },
+    {
+      "seed": 2016,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "heading_drift",
+          "lateral_drift"
+        ],
+        2.198,
+        0.775,
+        43.26,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "heading_drift",
+          "lateral_drift"
+        ],
+        2.198,
+        0.775,
+        43.26,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": 4114,
+      "peakP": 1.3001147625146814e-7,
+      "peakU": 0.000022811020996549303,
+      "peakBase": 7.125176864687748e-9
+    },
+    {
+      "seed": 2017,
+      "nativeSteps": 1224,
+      "steps": 1224,
+      "commands": 612,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.467,
+        -0.087,
+        1.9,
+        2.446
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.467,
+        -0.087,
+        1.9,
+        2.446
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 2.020605904817785e-14,
+      "peakU": 1.5584866730478097e-11,
+      "peakBase": 4.6830491629627734e-15
+    },
+    {
+      "seed": 2018,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        0.192,
+        -0.349,
+        142.74,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        0.192,
+        -0.349,
+        142.74,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": false,
+      "firstMismatch": 3443,
+      "peakP": 0.0000015772158475924059,
+      "peakU": 0.00017559622977714184,
+      "peakBase": 2.668857814349664e-7
+    },
+    {
+      "seed": 2019,
+      "nativeSteps": 5000,
+      "steps": 5000,
+      "commands": 2500,
+      "pulses": 2,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        -0.284,
+        0.062,
+        73.28,
+        null
+      ],
+      "chrome": [
+        false,
+        [
+          "insufficient_distance",
+          "heading_drift"
+        ],
+        -0.284,
+        0.062,
+        73.28,
+        null
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": 4141,
+      "peakP": 0.0000011533776730354717,
+      "peakU": 0.00009685099001366382,
+      "peakBase": 8.912410221587264e-8
+    },
+    {
+      "seed": 2020,
+      "nativeSteps": 1198,
+      "steps": 1198,
+      "commands": 599,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.475,
+        -0.066,
+        4.6,
+        2.394
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.475,
+        -0.066,
+        4.6,
+        2.394
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 1.7319479184152442e-14,
+      "peakU": 3.0659919048048323e-12,
+      "peakBase": 3.2646445300099094e-15
+    },
+    {
+      "seed": 2021,
+      "nativeSteps": 1369,
+      "steps": 1369,
+      "commands": 685,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.722,
+        -0.16,
+        9.95,
+        2.736
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.722,
+        -0.16,
+        9.95,
+        2.736
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 5.911937606128959e-14,
+      "peakU": 2.6421531629239325e-11,
+      "peakBase": 1.9900283182522044e-14
+    },
+    {
+      "seed": 2022,
+      "nativeSteps": 1257,
+      "steps": 1257,
+      "commands": 629,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.54,
+        -0.114,
+        4.34,
+        2.512
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.54,
+        -0.114,
+        4.34,
+        2.512
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 1.1546319456101628e-14,
+      "peakU": 1.1125322885163769e-11,
+      "peakBase": 2.867870957261796e-15
+    },
+    {
+      "seed": 2023,
+      "nativeSteps": 1274,
+      "steps": 1274,
+      "commands": 637,
+      "pulses": 0,
+      "archive": null,
+      "native": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.584,
+        -0.061,
+        5.8,
+        2.546
+      ],
+      "chrome": [
+        false,
+        [
+          "roll_capsize",
+          "insufficient_distance"
+        ],
+        0.584,
+        -0.061,
+        5.8,
+        2.546
+      ],
+      "matchesArchive": null,
+      "matchesNative": true,
+      "firstMismatch": null,
+      "peakP": 5.773159728050814e-15,
+      "peakU": 7.859046746716558e-12,
+      "peakBase": 2.1622644456667304e-15
+    }
+  ]
+}

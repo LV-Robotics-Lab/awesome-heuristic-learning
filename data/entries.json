@@ -696,7 +696,8 @@
       "X": "https://x.com/hayashiruu/status/2138532996290662698",
       "Blind test": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/README.md#L54-L57",
       "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852",
-      "Follow-up": "https://x.com/hayashiruu/status/2139261141977276425"
+      "Follow-up": "https://x.com/hayashiruu/status/2139261141977276425",
+      "Browser demo": "https://x.com/hayashiruu/status/2139383698906861640"
     },
     "detail": [
       "The author reports 69 of 69 target notes with no false presses on Für Elise. Across all 12 held-out pieces the hands hit 665 of 949 notes (70.1%). Four changes to key stiffness or keyboard position yielded 2,624 of 3,796 (69.1%). These figures measure individual key presses in simulation.",
@@ -1074,6 +1075,49 @@
     }
   },
   {
+    "id": "backer-go2",
+    "name": [
+      "Backer · Go2 on uneven ground",
+      "Backer · Go2 不平地面行走"
+    ],
+    "category": "control",
+    "author": "Box · @Boku7749",
+    "year": 2027,
+    "summary": [
+      "Can a Go2 hold its course across tilted steps and two sudden shoves? The released MuJoCo runs show 97 of 100 robots stayed upright. Only 80 met every goal.",
+      "斜台阶和两次突然推搡下，Go2 能否守住路线？在公开的 100 次 MuJoCo 测试中，97 次没有摔倒，80 次满足全部目标。"
+    ],
+    "detail": [
+      "The controller reads delayed motion and joint measurements alongside current speed and heading commands. It estimates sideways drift from stance legs, then adjusts steering and the pace of the trot. Each ten-second run scores forward travel, balance, heading and lateral drift.",
+      "控制器读取带有延迟的惯性与关节测量值，同时接收当前目标速度和航向。它根据支撑腿估计侧向漂移，再调整转向和小跑步频。每轮十秒，考察前进距离、平衡、航向和侧向偏移。"
+    ],
+    "note": [
+      "The holdout uses seeds 1000–1099. The separate hardware ledger contains predictions. No physical test result is claimed here.",
+      "留出集使用种子 1000 至 1099。仓库另列的硬件记录是预测值，尚未给出对应的真机测试成绩。"
+    ],
+    "size": "11,617 B",
+    "links": {
+      "Project": "https://github.com/bokubokulee-gif/backer-hl-locomotion/blob/435fe2b2fc5c284e90f62dccabe41d811b5f784a/README.md",
+      "Policy": "https://github.com/bokubokulee-gif/backer-hl-locomotion/blob/435fe2b2fc5c284e90f62dccabe41d811b5f784a/policies/policy_frozen.py",
+      "Arena": "https://github.com/bokubokulee-gif/backer-hl-locomotion/blob/435fe2b2fc5c284e90f62dccabe41d811b5f784a/sim_arena.py",
+      "Protocol": "https://github.com/bokubokulee-gif/backer-hl-locomotion/blob/435fe2b2fc5c284e90f62dccabe41d811b5f784a/PROTOCOL.md",
+      "Holdout": "https://github.com/bokubokulee-gif/backer-hl-locomotion/blob/435fe2b2fc5c284e90f62dccabe41d811b5f784a/results/policy_frozen_holdout.jsonl",
+      "Forecast": "https://github.com/bokubokulee-gif/backer-hl-locomotion/blob/435fe2b2fc5c284e90f62dccabe41d811b5f784a/results/prospective_hardware_forecast.json",
+      "Web": "https://bokubokulee-gif.github.io/backer-hl-locomotion/",
+      "X": "https://x.com/Boku7749/status/2139337185371521344",
+      "Holdout post": "https://x.com/Boku7749/status/2139337187422527861",
+      "Hardware plan": "https://x.com/Boku7749/status/2139337191323312274"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/bokubokulee-gif/backer-hl-locomotion/blob/435fe2b2fc5c284e90f62dccabe41d811b5f784a/README.md",
+      "why": [
+        "The authors traced failure modes through several generations of walking code and published the unsuccessful branches and frozen holdout trials.",
+        "作者追踪了几代步行代码的失败原因，公开了未奏效的分支和冻结版本的留出测试记录。"
+      ]
+    }
+  },
+  {
     "id": "g1-wbc",
     "category": "control",
     "name": [
@@ -1111,6 +1155,40 @@
       "why": [
         "The release documents a feedback controller and its evaluations. It leaves open which changes a coding agent made in response to earlier trials and how those changes were retested.",
         "项目公开了反馈控制器与评测记录，尚未说明编程智能体根据哪些试验结果做了哪些修改，以及如何复测这些改动。"
+      ]
+    }
+  },
+  {
+    "id": "ding-g1",
+    "category": "control",
+    "name": [
+      "Unitree G1 · Tracking a sidestep and kick",
+      "Unitree G1 · 跟踪闪身步与踢球动作"
+    ],
+    "author": "Hongyu Ding",
+    "year": 2027,
+    "summary": [
+      "An untethered G1 follows a 19.16-second reference motion. After three fixes on hardware, the 250 Hz Python controller completed all three reported final runs.",
+      "无吊绳的 G1 跟踪一段 19.16 秒的参考动作。经过三项真机修正后，250 Hz Python 控制器完成了作者报告的全部三次终版测试。"
+    ],
+    "detail": [
+      "The controller adjusts its stance to stay upright as the feet slip. The final RL baseline tracked leg angles more closely during the kick, with errors of 0.129–0.136 rad versus 0.178–0.186 rad for the program. The program had lower nine-point position error. Three completed takes on one motion leave the ten-trial locomotion challenge open.",
+      "当地面打滑时，控制器会改变支撑姿态来维持平衡。踢球阶段的腿部角度跟踪误差，终版强化学习基线为 0.129–0.136 弧度，代码策略为 0.178–0.186 弧度。代码策略的九点位置误差更低。三次完成同一段动作仍不足以验证十次独立真机行走挑战。"
+    ],
+    "links": {
+      "X": "https://x.com/hongyu39608/status/2139379371710500968",
+      "Follow-up": "https://x.com/hongyu39608/status/2139379375816728884",
+      "Code": "https://github.com/Darkness-hy/hl-g1-wbc/blob/5327b0c0a971a0cc40e0279ab3590469a31da609/hl_g1_wbc/tracks/track_c_real_inspire/policy_mimic_s0_real_v2.py",
+      "Revisions": "https://github.com/Darkness-hy/hl-g1-wbc/blob/5327b0c0a971a0cc40e0279ab3590469a31da609/evolution/track_c_evolution.jsonl",
+      "Trials": "https://github.com/Darkness-hy/hl-g1-wbc/blob/5327b0c0a971a0cc40e0279ab3590469a31da609/results/real_pk_20270102/summary_metrics.json",
+      "Report": "https://github.com/Darkness-hy/hl-g1-wbc/blob/5327b0c0a971a0cc40e0279ab3590469a31da609/results/real_pk_20270102/report_pk_combo_c2.md"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Darkness-hy/hl-g1-wbc/blob/5327b0c0a971a0cc40e0279ab3590469a31da609/README.md",
+      "why": [
+        "The authors document changes driven by tilt estimates, a missed timing deadline and a drift in foot odometry.",
+        "作者记录了倾角估计误差、控制周期超时和足部里程计漂移分别引发的修正。"
       ]
     }
   },
@@ -3622,7 +3700,8 @@
       "Validation": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/experiments/server_runs/val16_noisy/report.md",
       "Test": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/experiments/server_runs/test20_noisy/report.md",
       "First release": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/tree/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb",
-      "Protocol": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/docs/CHALLENGE_COMPLIANCE.md"
+      "Protocol": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/docs/CHALLENGE_COMPLIANCE.md",
+      "Hardware": "https://x.com/PyromindHS/status/2139347950933565502"
     },
     "detail": [
       "Glare hid the pin on the first hardware attempt. Three revisions changed the camera view, refreshed force readings before release and corrected the table height estimate. The team reports 4/5 complete runs on randomized real layouts. The published trial template has no individual records or frozen commit. Across 36 noisy simulations, 27 reached desk drop-off, 22 passed the task score and 16 passed the stricter 50 µm check.",
@@ -3751,6 +3830,37 @@
       "The racing program reads image pixels. On the highway and roundabout, the yellow car reads its own motion and up to four nearby cars once per second. The JavaScript versions matched the original Python decisions in 116 races and 832 traffic episodes. In 256 held-out starts per task, the highway driver crashed 21 times and the roundabout driver six times.",
       "赛道任务读取图像像素。高速路和环岛上的黄车每秒读取一次自身与最近四辆车的运动状态。三个任务都在本地运行独立的 JavaScript 移植版。116 场赛车和 832 局交通实验中，离散交通动作与赛车控制指令都匹配原版 Python。高速路和环岛各 256 个留出开局仍分别发生了 21 次和 6 次碰撞。"
     ]
+  },
+  {
+    "id": "kori-racing",
+    "category": "control",
+    "name": [
+      "CarRacing · Adaptive speed",
+      "模拟赛车 · 自适应调速"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "Two drivers read a speed gauge and steer from a row of pixels. One aims for a fixed speed. The other looks farther ahead and accelerates on clear straights.",
+      "两个驾驶程序都读取仪表盘和一行道路像素来控制赛车。一个保持固定目标速度，另一个还会观察前方路况，在畅通的直道上加速。"
+    ],
+    "detail": [
+      "With a 1,000-step limit on the same 24 tracks, version 0 finished 17 laps and version 4 finished all 24. Only version 4 ran on 76 additional tracks. It finished 99 of the combined 100.",
+      "限时 1,000 步，在相同的 24 条赛道上，版本 0 完成 17 圈，版本 4 完成全部 24 圈。另外 76 条赛道只评测版本 4，合计 100 条中跑完 99 条。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/racing/driver.py",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/racing/USAGE.md",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/racing/scores.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L70",
+      "why": [
+        "Kori identified a deadline failure in the fixed-speed driver and compared it with a rule that uses visible road length to select a speed.",
+        "Kori 发现定速控制容易超时，随后测试了根据可见道路长度调节目标速度的规则。"
+      ]
+    }
   },
   {
     "id": "zeroweight",
@@ -4210,6 +4320,38 @@
       "source": "https://github.com/krisgale34/micro-langid/blob/306b9e4463ada92012d0cd8b4dd2c09d96bce7ad/train_pack.py"
     },
     "size": "497 B JS · 487 B Python"
+  },
+  {
+    "id": "kori-language",
+    "category": "recognition",
+    "name": [
+      "Language ID · When to stop reading",
+      "语种识别 · 何时停止阅读"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "How much text does a language detector need? This reader checks every ten characters and stops once one language leads by two matches.",
+      "判断语种需要读多少文字？这个程序每读十个字符就检查一次，有一种语言领先两个匹配就提前停止。"
+    ],
+    "detail": [
+      "On 7,000 messages the rule read 26.04 characters on average and got 87.61% right. A randomized fixed length matched to the same reading budget scored 78.61% in expectation. The full messages gave 90.69%. The comparison counts characters read, excluding the cost of rescoring each prefix.",
+      "在 7,000 条文本上，按需读取平均只看 26.04 个字符，准确率为 87.61%。按相同平均预算随机选取固定长度，预期准确率为 78.61%。读取全文为 90.69%。这个对照只计算读了多少字符，未计算反复匹配的开销。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/langid/stop.py",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/langid/USAGE.md",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/langid/summary.csv",
+      "Detector": "https://github.com/krisgale34/micro-langid/blob/306b9e4463ada92012d0cd8b4dd2c09d96bce7ad/langid_micro.py"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L68",
+      "why": [
+        "Kori compares stopping rules that allocate an identical mean reading budget to easy and ambiguous messages.",
+        "作者保持平均阅读预算相同，比较不同的停读策略如何为简单和模糊的消息分配字符。"
+      ]
+    }
   },
   {
     "id": "cola-rsi",
@@ -5667,6 +5809,37 @@
       "why": [
         "The authors compare executable changes to striking, braking and grasp timing on paired starts. The viewer runs the resulting policies with position feedback.",
         "作者在相同开局上对照击打方式、减速与抓握时机的改动。页面运行各版控制器，按位置反馈更新动作。"
+      ]
+    }
+  },
+  {
+    "id": "kori-metaworld",
+    "category": "control",
+    "name": [
+      "Meta-World · Holding a result",
+      "Meta-World · 动作达标后能保持多久"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "A Sawyer arm pushes a cup with a stick. The reference policy meets the success conditions on all 32 starts and loses them by step 500 every time. A braking rule keeps all 32 successful through the final 50 steps.",
+      "Sawyer 机械臂用短棒推杯子。参考策略在 32 次开局中都曾达标，但到第 500 步时全部失去达标状态。增加刹车规则后，32 次都能在最后 50 步持续达标。"
+    ],
+    "detail": [
+      "The arm reads the hand position, gripper opening, object poses and goal. Compare controllers on the same start across eight manipulation tasks and a second set of peg insertions. Each trial runs for 500 actions. Check the first hit, the last action and whether the arm maintains success throughout the last 50 actions.",
+      "机械臂读取手部位置、夹爪开度、物体位姿和目标。可在相同开局下比较八个操作任务和一组额外的侧向插销测试。每次执行 500 步，分别观察首次达标、最后一步达标和最后 50 步是否持续达标。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/tree/1eee18e784b768a96a762386da5f245502f4fa72/extensions/metaworld",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/metaworld/USAGE.md",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/metaworld/scores.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L18",
+      "why": [
+        "Kori tested whether a controller could maintain success after first contact, then compared the revised feedback rules on the same starting states as the scripted policies.",
+        "Kori 以首次达标后的保持情况检验控制器，在与脚本策略相同的初始条件下测试改进后的反馈规则。"
       ]
     }
   },
@@ -8425,7 +8598,8 @@
       "Marvin Pro": "https://github.com/Darkness-hy/ultra-lavira-code/blob/f85bc3e2b69ccb5b6a9617813c292f76fae86248/ultra_lavira_marvin/runtime/skills_manip.py",
       "Recovery": "https://github.com/Darkness-hy/ultra-lavira-code/blob/f85bc3e2b69ccb5b6a9617813c292f76fae86248/ultra_lavira_marvin/runtime/recovery_policy.py",
       "License": "https://github.com/Darkness-hy/ultra-lavira-code/blob/ebb6a6e76be060b5dbccfde507083554f8e8fa59/LICENSE",
-      "Bilibili": "https://www.bilibili.com/video/BV15r2UzaEUs/"
+      "Bilibili": "https://www.bilibili.com/video/BV15r2UzaEUs/",
+      "Marvin": "https://x.com/hongyu39608/status/2139375821341278685"
     },
     "detail": [
       "The X thread shows 100 demonstrations on six robots and reports about 58 KB of Python on average. In a separate evaluation on two PiPER arms, the authors report 50 successes in 60 attempts. Standing a bottle upright and placing pens in a holder each went 10/10. The tube task went 6/10. A vision-language model still interprets the scene.",
@@ -13062,6 +13236,37 @@
       "why": [
         "A coding agent revised the evaluator over five rounds using match scores. Self-play supplied positions for fitting the table.",
         "编程智能体依据对弈得分迭代了五轮局面评估器，并利用自我对弈局面拟合评分表。"
+      ]
+    }
+  },
+  {
+    "id": "rust-hl-chess",
+    "name": [
+      "Chess endgames · Passed pawns",
+      "国际象棋残局 · 通路兵"
+    ],
+    "category": "games",
+    "author": "realwaynesun",
+    "year": 2027,
+    "summary": [
+      "After a knight left a pawn unguarded, the author added endgame rules for promotion races and blockades. The revised engine scored 67.19% against the older neural evaluator and 48.44% against its code-only baseline.",
+      "针对马离开封锁位置后对手兵升变的败局，作者加入升变竞速和封锁规则。新版对旧版神经网络评估器的得分率为 67.19%，对旧版纯代码基线则为 48.44%。"
+    ],
+    "detail": [
+      "The author reports 12 wins, 19 draws and one loss against v4.1 with NNUE enabled. Against v4.1 with NNUE off, v5 scored seven wins, 17 draws and eight losses. Each draw counts as half a point. The stronger result combines evaluator and search changes with disabling NNUE.",
+      "作者报告对开启 NNUE 的 v4.1 取得 12 胜 19 和 1 负。与同样关闭 NNUE 的旧版交手时，成绩为 7 胜 17 和 8 负。和棋计半分，较高的一组成绩同时涉及关掉 NNUE 和修改评估、搜索逻辑。"
+    ],
+    "links": {
+      "Log": "https://github.com/realwaynesun/chess-heuristic-bot/blob/e369ce772e96e4660c85fe4e06884b119f4f8ee4/RESEARCH_LOG.md",
+      "Evaluator": "https://github.com/realwaynesun/chess-heuristic-bot/blob/e369ce772e96e4660c85fe4e06884b119f4f8ee4/src/eval.rs",
+      "Code": "https://github.com/realwaynesun/chess-heuristic-bot/blob/e369ce772e96e4660c85fe4e06884b119f4f8ee4/README.md"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/realwaynesun/chess-heuristic-bot/blob/e369ce772e96e4660c85fe4e06884b119f4f8ee4/RESEARCH_LOG.md",
+      "why": [
+        "The research log connects one lost game to new detectors and reports matched opening tests for the revision and its ablations.",
+        "研究记录把一局败棋与新增的局面识别规则对应起来，并列出了配对开局复测及消融结果。"
       ]
     }
   },

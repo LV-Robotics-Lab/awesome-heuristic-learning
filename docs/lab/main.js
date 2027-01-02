@@ -1,78 +1,24 @@
 import {danceView} from './r1/controls.js';
 import {graspOptions,graspPicker,graspInspect,graspNote} from './agendex/controls.js?v=ten1';
 import {settings as generalOptions,controls as generalControls} from './sharpa-general/controls.js';
-import {driveMenu,clearDrive} from './drive/menu.js';
-import {easonControls} from './pen/eason/menu.js';
-import {smoothControls} from './pen/smooth/menu.js';
-import {swivelControls} from './pen/swivel/menu.js';
+import {driveMenu,clearDrive} from './drive/menu.js?v=adaptive1';
 import {walkOptions,walkControls,walkPick,sourceSize as gaitSize} from './sharpa/walk/controls.js';
-import {settings as hlOptions,controls as hlControls} from './hl3550/controls.js';
-import {settings as gaoOptions,controls as gaoControls} from './gaofive/controls.js';
-import {controls as throwControls,settings as throwOptions} from './throw/controls.js';
-import {controls as colorControls,settings as colorOptions} from './jepa3d/controls.js';
-import {settings as evoOptions,controls as evoControls} from './evojepa/controls.js';
-import {settings as robotOptions,controls as robotControls} from './jepa4948/controls.js';
 import {sensorOptions,sensorControls} from './cheng/controls.js';
-import {codeOptions,controls as contactControls} from './code2jepa/menu.js';
-import {settings as adroitOptions,controls as adroitControls} from './adroit/controls.js';
-import {settings as transportOptions,controls as transportControls} from './transport/controls.js';
-import {settings as neroGolfOptions,controls as neroGolfControls} from './nerogolf/controls.js';
-import {settings as oneOptions,controls as oneControls} from './nerone/controls.js';
-import {settings as neroOptions,controls as neroControls} from './nero/controls.js';
-import {settings as poSettings,controls as poControls} from './pochen-jepa/controls.js';
-import {settings as r6Options,controls as r6Controls} from './hlr6/controls.js';
-import {settings as geraldOptions,controls as geraldControls} from './gerald/controls.js?v=look1';
-import {settings as giOptions,controls as giControls} from './giuliano/controls.js';
-import {settings as pzmOptions,controls as pzmControls} from './jepa4plus1/controls.js';
-import {settings as tinyOptions,controls as tinyControls} from './tiny-hl/controls.js';
-import {settings as smallFiveOptions,controls as smallFiveControls} from './five3887/controls.js';
-import {settings as evOptions,controls as evControls} from './five4564/controls.js';
-import {settings as wangOptions,controls as wangControls} from './camera4999/controls.js';
-import {settings as lihuaOptions,controls as lihuaControls} from './piper3658/controls.js';
-import {settings as moyiOptions,controls as moyiControls} from './moyi/controls.js';
-import {settings as golfArmOptions,controls as golfArmControls} from './fetch/golf/controls.js?v=panda1';
-import {settings as fetchOptions,controls as fetchControls} from './fetch/controls.js';
-import {settings as podsOptions,controls as podsControls} from './pods499/controls.js';
-import {settings as gainOptions,controls as gainControls} from './gain/controls.js';
-import {settings as koriOptions,controls as koriControls} from './kori/controls.js';
-import {settings as missfiveOptions,controls as missfiveControls} from './missfive/controls.js';
-import {settings as lettersOptions,controls as lettersControls} from './letters/controls.js';
-import {settings as yamOptions,controls as yamControls} from './demoparty/controls.js';
-import {settings as hl15Options,controls as hl15Controls} from './hl15/controls.js';
-import {settings as mw15Options,controls as mw15Controls} from './hl15mw/controls.js';
-import {settings as twinOptions,controls as twinControls} from './twintable/controls.js';
-import {settings as myOptions,controls as myControls} from './myjepa/controls.js';
 import {ballSettings,ballMenu,bindTrials,bindOriginal91} from './ball/trials.js';
 import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {settings as c2Options,controls as c2Controls} from './code2control/controls.js?v=c2v2';
-import {handControls,handTarget,bindHandRail} from './wuji/controls.js?v=turn1';
-import {attachChecks} from './checks.js?v=kori5';
-import {g1Family} from './g1flip/controls.js?v=newports1';
+import {attachChecks} from './checks.js?v=wide4';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
-import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=handoff1';
-import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=kori5';
-import {settings as railOptions,controls as railControls} from './motion/controls.js';
-import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
-import {settings as greenOptions,controls as greenControls} from './green-j/controls.js';
-import {copulaOptions,controls as copulaControls} from './copula/menu.js?v=stack1';
-import {sceneMenu} from './envpool/controls.js?v=fly2';
+import {tables,visibleTables,tableParams} from './tables.js?v=wide4';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
 import {annotations} from './inspect.js?v=drag1';
 import {jointDrag,dragMenu,dragNote} from './pen/drag.js';
 import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=newports1';
-import {fingerControls} from './pen/fingers/menu.js?v=drops2';
-import {reachControls} from './pen/reach/menu.js?v=reach22';
-import {stageControls} from './pen/stages/menu.js?v=paired';
-import {rehearsalControls} from './pen/rehearsal/menu.js';
-import {wholeControls} from './pen/ws/menu.js';
-import {pairedControls} from './pen/paired/menu.js';
-import {rulfControls} from './pen/rulf/menu.js';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -138,48 +84,50 @@ function goControls(id,signal){
 }
 const q=s=>host.querySelector(s);
 const tr=(en,cn)=>document.documentElement.lang==='zh-CN'?cn:en;
+// A controls module may import every fixture in its experiment. Load only the
+// selected menu. The directory key comes from tables.js, never the URL.
 const tableMenus={
-  hl3550:[hlOptions,hlControls],
-  jepa3d:[colorOptions,colorControls],
-  gaofive:[gaoOptions,gaoControls],
-  adroit:[adroitOptions,adroitControls],
-  transport:[transportOptions,transportControls],
-  nerogolf:[neroGolfOptions,neroGolfControls],
-  nerone:[oneOptions,oneControls],
-  nero:[neroOptions,neroControls],
-  jepa4plus1:[pzmOptions,pzmControls],
-  giuliano:[giOptions,giControls],
-  'tiny-hl':[tinyOptions,tinyControls],
-  five3887:[smallFiveOptions,smallFiveControls],
-  five4564:[evOptions,evControls],
-  camera4999:[wangOptions,wangControls],
-  piper3658:[lihuaOptions,lihuaControls],
-  moyi:[moyiOptions,moyiControls],
-  'fetch/golf':[golfArmOptions,golfArmControls],
-  fetch:[fetchOptions,fetchControls],
-  pods499:[podsOptions,podsControls],
-  gain:[gainOptions,gainControls],
-  kori:[koriOptions,koriControls],
-  throw:[throwOptions,throwControls],
-  missfive:[missfiveOptions,missfiveControls],
-  letters:[lettersOptions,lettersControls],
-  demoparty:[yamOptions,yamControls],
-  twintable:[twinOptions,twinControls],
-  myjepa:[myOptions,myControls],
-  hl15:[hl15Options,hl15Controls],
-  hl15mw:[mw15Options,mw15Controls],
-  fivedemos:[tableOptions,tableControls],
-  evojepa:[evoOptions,evoControls],
-  jepa4948:[robotOptions,robotControls],
-  code2jepa:[codeOptions,contactControls],
-  copula:[copulaOptions,copulaControls],
-  jepalive:[piperOptions,piperControls],
-  motion:[railOptions,railControls],
-  jepa2265:[pairOptions,pairControls],
-  'green-j':[greenOptions,greenControls],
-  'pochen-jepa':[poSettings,poControls],
-  hlr6:[r6Options,r6Controls],
-  gerald:[geraldOptions,geraldControls],
+  hl3550:()=>import('./hl3550/controls.js'),
+  jepa3d:()=>import('./jepa3d/controls.js'),
+  gaofive:()=>import('./gaofive/controls.js'),
+  adroit:()=>import('./adroit/controls.js'),
+  transport:()=>import('./transport/controls.js'),
+  nerogolf:()=>import('./nerogolf/controls.js'),
+  nerone:()=>import('./nerone/controls.js'),
+  nero:()=>import('./nero/controls.js'),
+  jepa4plus1:()=>import('./jepa4plus1/controls.js'),
+  giuliano:()=>import('./giuliano/controls.js'),
+  'tiny-hl':()=>import('./tiny-hl/controls.js'),
+  five3887:()=>import('./five3887/controls.js'),
+  five4564:()=>import('./five4564/controls.js'),
+  camera4999:()=>import('./camera4999/controls.js'),
+  piper3658:()=>import('./piper3658/controls.js'),
+  moyi:()=>import('./moyi/controls.js'),
+  'fetch/golf':()=>import('./fetch/golf/controls.js?v=panda1'),
+  fetch:()=>import('./fetch/controls.js'),
+  pods499:()=>import('./pods499/controls.js'),
+  gain:()=>import('./gain/controls.js'),
+  kori:()=>import('./kori/controls.js'),
+  throw:()=>import('./throw/controls.js'),
+  missfive:()=>import('./missfive/controls.js'),
+  letters:()=>import('./letters/controls.js'),
+  demoparty:()=>import('./demoparty/controls.js'),
+  twintable:()=>import('./twintable/controls.js'),
+  myjepa:()=>import('./myjepa/controls.js'),
+  hl15:()=>import('./hl15/controls.js'),
+  hl15mw:()=>import('./hl15mw/controls.js'),
+  fivedemos:()=>import('./fivedemos/controls.js?v=layouts'),
+  evojepa:()=>import('./evojepa/controls.js'),
+  jepa4948:()=>import('./jepa4948/controls.js'),
+  code2jepa:()=>import('./code2jepa/menu.js'),
+  copula:()=>import('./copula/menu.js?v=stack1'),
+  jepalive:()=>import('./jepalive/controls.js?v=handoff1'),
+  motion:()=>import('./motion/controls.js'),
+  jepa2265:()=>import('./jepa2265/controls.js'),
+  'green-j':()=>import('./green-j/controls.js'),
+  'pochen-jepa':()=>import('./pochen-jepa/controls.js'),
+  hlr6:()=>import('./hlr6/controls.js'),
+  gerald:()=>import('./gerald/controls.js?v=look1'),
 };
 const sports=['tiny-return','g1-tennis','billiards','air-hockey'];
 function sportPicker(id){
@@ -192,12 +140,13 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['kori-cache','acerola-cube','latex-ocr','hl-lab-parking','tts993','omok-hl','muse-rover','monobow','eight-arms','chess-sense','yang-rod','g1flip','zero-nn-g1','codetrack','g1-996','g1-cem-walk','dyno-g1','g1-snowboard','g1-dishes','g1world','simon-wbt','boneseed','g1nav','pace17','g1-wbc','g1bike','g1trail','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','walk977','kori-load','wuji','dex5s-pair','code2control','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','pure-hl-mnist','kori-digits','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','ethanol-window','hlimage','cifar100','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni','backflip','kori-locomotion','cbwbt','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','sharpa-walk','sharpa-lift','sharpa-general'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['kori-racing','kori-language','backer-go2','kori-cache','acerola-cube','latex-ocr','hl-lab-parking','tts993','omok-hl','muse-rover','monobow','eight-arms','chess-sense','yang-rod','g1flip','zero-nn-g1','codetrack','g1-996','g1-cem-walk','dyno-g1','g1-snowboard','g1-dishes','g1world','simon-wbt','boneseed','g1nav','pace17','g1-wbc','g1bike','g1trail','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','walk977','kori-load','wuji','dex5s-pair','code2control','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','pure-hl-mnist','kori-digits','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','ethanol-window','hlimage','cifar100','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni','backflip','kori-locomotion','cbwbt','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','sharpa-walk','sharpa-lift','sharpa-general'].includes(id));
 function walkingPicker(id){
   const select=document.createElement('select');
   select.className='walking-picker';
   select.setAttribute('aria-label',tr('Walking program','行走程序'));
   select.add(new Option(tr('Go2 · Targets','Go2 · 到点'),'go2'));
+  select.add(new Option(tr('Go2 · Uneven ground','Go2 · 不平地面'),'backer-go2'));
   select.add(new Option(tr('Go2 · LiDAR','Go2 · 激光雷达'),'go2-lidar'));
   select.add(new Option(tr('Go2 · Two pushes','Go2 · 两次侧推'),'rulf'));
   select.add(new Option(tr('Go2 · Three hits','Go2 · 三次侧撞'),'hits'));
@@ -256,6 +205,7 @@ function languagePicker(id){
   select.className='image-picker language-picker';
   select.setAttribute('aria-label',tr('Language experiment','语言实验'));
   select.add(new Option(tr('Language ID','语种识别'),'langid'));
+  select.add(new Option(tr('Early stop','按需识别'),'kori-language'));
   select.add(new Option(tr('English → 中文','英译中'),'nlp-rules'));
   select.value=id;
   select.onchange=()=>{location.hash=select.value};
@@ -458,7 +408,7 @@ let active,close=()=>{},session=0,refreshPlayer=()=>{};
 const recognized=id=>Object.hasOwn(cases,id);
 const fragment=()=>location.hash.slice(1);
 const firstDemo=fragment()||'pen';
-function choose(id,scroll=false,restore=null){
+async function choose(id,scroll=false,restore=null){
   if(!recognized(id))return;
   if(scroll)document.querySelector('#showcase').scrollIntoView({block:'start'});
   if(active===id)return;
@@ -474,6 +424,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='code2control')for(const k of ['c2Skill','c2Seed','c2Policy','c2World'])url.searchParams.delete(k);
     if(active==='dex5s-pair')for(const k of ['orbit','slip'])url.searchParams.delete(k);
     if(active==='wuji')for(const k of ['wuji','wujiSeed','wujiWide'])url.searchParams.delete(k);
+    if(active==='backer-go2')url.searchParams.delete('backerSeed');
     if(active==='go2-lidar')for(const k of ['lidarCourse','lidarSeed'])url.searchParams.delete(k);
     if(active==='five3887'||active==='five4564')for(const k of ['condition','seed'])url.searchParams.delete(k);
     if(active==='r1')url.searchParams.delete('dance');
@@ -483,7 +434,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='agendex')for(const p of ['seed','graspScene'])url.searchParams.delete(p);
     if(active==='g1-tennis')for(const key of ['gtPlay','gtSeed','gtAt','gtOp','gtCam','gtPolicy'])url.searchParams.delete(key);
     if(active==='tiny-return')for(const p of ['match','shot'])url.searchParams.delete(p);
-    if(active==='drive'||active==='hl-lab-parking')clearDrive(url);
+    if(active==='drive'||active==='kori-racing'||active==='hl-lab-parking')clearDrive(url);
     if(active==='air-hockey')for(const p of ['hockey','hockeySeed'])url.searchParams.delete(p);
     if(active==='billiards')for(const p of ['group','seed'])url.searchParams.delete(p);
     if(active==='ball')for(const k of ['duration','thumb','ballPolicy','ballTrial','cardItem'])url.searchParams.delete(k);
@@ -547,6 +498,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='acerola-cube')for(const k of ['turnSeed','turnCase'])url.searchParams.delete(k);
     if(active==='photo-gate')for(const k of ['pet','light'])url.searchParams.delete(k);
     if(active==='monobow')for(const k of ['mbCase','mbTake','mbTick','mbCue'])url.searchParams.delete(k);
+    if(active==='kori-metaworld')for(const k of ['kmTask','kmSeed','kmVersion','kmCue','kmStep'])url.searchParams.delete(k);
     if(active==='nativepilot-so101')for(const k of ['npSeed','npStep','npCue'])url.searchParams.delete(k);
     if(active==='nano-sign')for(const k of ['signIndex'])url.searchParams.delete(k);
     if(active==='kori-digits')for(const k of ['shiftIndex','shiftDir'])url.searchParams.delete(k);
@@ -592,6 +544,7 @@ function choose(id,scroll=false,restore=null){
     if(active==='sketch-4kb')for(const p of ['sketchGroup','sketchIndex','sketchCut','sketchTest'])url.searchParams.delete(p);
     if(active==='penlogic')for(const p of ['penTask','penVersion','penAsk','penChange'])url.searchParams.delete(p);
     if(active==='lambda-star')for(const p of ['lambdaStep','lambdaPolicy'])url.searchParams.delete(p);
+    if(active==='kori-language')url.searchParams.delete('langSample');
     if(active==='nlp-rules')for(const p of ['pairing','grammar','side'])url.searchParams.delete(p);
     if(active==='exoplanet')for(const p of ['star','model'])url.searchParams.delete(p);
     if(active==='evolved-nir')for(const p of ['nir','nirTarget','nirTest','nirChannel'])url.searchParams.delete(p);
@@ -600,11 +553,36 @@ function choose(id,scroll=false,restore=null){
     if(tables[active])for(const key of tableParams)url.searchParams.delete(key);
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
+  const reopen=active===''&&!!panel.querySelector('.bench.expanded');
   close();active=id;
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='kori-cache'?'kori-recommend':id==='acerola-cube'?'ball':id==='latex-ocr'?'ocr':id==='hl-lab-parking'?'drive':id==='tts993'?'tinytts':id==='muse-rover'?'mmpga':id==='eight-arms'||id==='monobow'?'baxter':id==='chess-sense'?'morue':id==='ethanol-window'?'evolved-nir':id==='yang-rod'?'battery53':id==='sharpa-walk'||id==='sharpa-lift'||id==='sharpa-general'?'agendex':id==='go2-lidar'||id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'||id==='microduck-hl'||id==='microduck-repair'||id==='microduck-boogie'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-cem-walk'||id==='dyno-g1'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='simon-wbt'||id==='boneseed'||id==='g1bike'||id==='g1trail'||id==='pace17'||id==='g1-wbc'||id==='g1nav'?'g1walk':['ink396','hog979','pure-hl-mnist','kori-digits','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='code2control'||id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)||id==='omok-hl'?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4'].includes(id)?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni'].includes(id)?'imagenet':id);
+  const tab=id==='kori-cache'?'kori-recommend':id==='acerola-cube'?'ball':id==='latex-ocr'?'ocr':id==='hl-lab-parking'||id==='kori-racing'?'drive':id==='tts993'?'tinytts':id==='muse-rover'?'mmpga':id==='eight-arms'||id==='monobow'?'baxter':id==='chess-sense'?'morue':id==='ethanol-window'?'evolved-nir':id==='yang-rod'?'battery53':id==='sharpa-walk'||id==='sharpa-lift'||id==='sharpa-general'?'agendex':id==='backer-go2'||id==='go2-lidar'||id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'||id==='microduck-hl'||id==='microduck-repair'||id==='microduck-boogie'?'go2':id==='nlp-rules'||id==='kori-language'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-cem-walk'||id==='dyno-g1'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='simon-wbt'||id==='boneseed'||id==='g1bike'||id==='g1trail'||id==='pace17'||id==='g1-wbc'||id==='g1nav'?'g1walk':['ink396','hog979','pure-hl-mnist','kori-digits','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='code2control'||id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)||id==='omok-hl'?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4'].includes(id)?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni'].includes(id)?'imagenet':id;
+  markTab(tab);
+  // Keep the other simulations and their seed tables off this route.
+  const gripChoice=id==='pen'&&new URLSearchParams(location.search).get('grip');
+  const group=tab==='ball'?()=>import('./wuji/controls.js?v=turn1')
+    :tab==='g1walk'?()=>import('./g1flip/controls.js?v=newports1')
+    :tab==='envpool'?()=>import('./envpool/controls.js?v=fly2')
+    :gripChoice&&!['standard','wide','adjusted','drag'].includes(gripChoice)?()=>import('./pen/variants.js')
+    :tableMenus[tables[id]?.dir];
+  let controls;
+  if(group){
+    panel.textContent=tr('Loading experiment…','正在加载实验…');
+    refreshPlayer=()=>{};
+    close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
+    try{
+      controls=await group();
+      if(signal.aborted||ticket!==session)return;
+    }catch(error){
+      if(signal.aborted||ticket!==session)return;
+      panel.textContent=tr('Could not load the controls. Reload to try again.','无法载入操作面板，请刷新重试。');
+      console.error(error);
+      return;
+    }
+  }
+  const {sceneMenu,g1Family,handControls,handTarget,bindHandRail,variant}=controls||{};
   if(moduleName==='chess'){
     panel.textContent=tr('Opening the board…','正在载入棋盘…');
     refreshPlayer=()=>{};
@@ -628,7 +606,7 @@ function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import('./playground/index.js?v=parking').then(({mount})=>{
+    import('./playground/index.js?v=adaptive1').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,signal,svg,tr,pretty});
       attachChecks(panel,{id:'hl-playground',t:tr});
@@ -651,12 +629,11 @@ function choose(id,scroll=false,restore=null){
     history.replaceState(null,'',url);
     const custom=policy==='golf'||policy==='gauges'||policy==='luoject'||policy==='luoject-initial';
     active='';choose(id,false,custom?{expanded,focus:true}:null);
-    if(expanded&&!custom)panel.querySelector('.enlarge')?.click();
   };
   // Interactive tasks that run in response to user input own their controls.
   const chairs=id==='envpool'&&new URLSearchParams(location.search).get('control')==='chairs';
   const cardHand=id==='ball'&&new URLSearchParams(location.search).get('ballPolicy')==='card';
-  if(cardHand||chairs||luoject||gauges||classicGolf||['acerola-cube','muse-rover','hl-lab-parking','hedo','sentiment-zh','pulse-filter','kori-cache','pywake-steering','kori-recommend','kori-grid','kori-mapf','tinytts','tts993','patch-antenna','omok-hl','anonymous-cube','star-ferry','yang-rod','battery53','domino','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','g1-cem-walk','g1bike','g1trail','g1-tennis','baxter','monobow','eight-arms','walk977','go2','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','ethanol-window','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','pure-hl-mnist','kori-digits','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','pybot','pixel','hlimage','imagenet','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni','flow','ocr','latex-ocr','maskless','codefield','rps','billiards','so101','nativepilot-so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','simon-wbt','boneseed','pace17','g1-wbc','g1nav'].includes(id)){
+  if(cardHand||chairs||luoject||gauges||classicGolf||['kori-language','backer-go2','kori-racing','kori-metaworld','acerola-cube','muse-rover','hl-lab-parking','hedo','sentiment-zh','pulse-filter','kori-cache','pywake-steering','kori-recommend','kori-grid','kori-mapf','tinytts','tts993','patch-antenna','omok-hl','anonymous-cube','star-ferry','yang-rod','battery53','domino','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','g1-cem-walk','g1bike','g1trail','g1-tennis','baxter','monobow','eight-arms','walk977','go2','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','ethanol-window','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','pure-hl-mnist','kori-digits','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','pybot','pixel','hlimage','imagenet','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni','flow','ocr','latex-ocr','maskless','codefield','rps','billiards','so101','nativepilot-so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','simon-wbt','boneseed','pace17','g1-wbc','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -696,7 +673,8 @@ function choose(id,scroll=false,restore=null){
         active='';
         choose(id,false,{expanded,focus:true});
       };
-      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,digitPicker,onlinePicker,languagePicker,switchFluid,switchPush,switchClassic,
+      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,digitPicker,onlinePicker,languagePicker,tablePicker,walkingPicker,
+        drivePicker(){return driveMenu(document.createElement('select'),tr,'adaptive')},switchFluid,switchPush,switchClassic,
         onFrame(){
           if(signal.aborted)return;
           if(id==='go2-lidar')panel.querySelector('.lidar-title')?.replaceWith(walkingPicker(id));
@@ -749,13 +727,11 @@ function choose(id,scroll=false,restore=null){
           for(const b of panel.querySelectorAll('[data-hand]'))b.onclick=()=>{
             if(b.dataset.hand===(cardHand?'card':id))return;
             const next=handTarget(b.dataset.hand),url=new URL(location.href);
-            const expanded=!!panel.querySelector('.bench.expanded');
             for(const k of ['line','ballPolicy','cardItem','turnSeed','turnCase'])url.searchParams.delete(k);
             if(b.dataset.hand==='card')url.searchParams.set('ballPolicy','card');
             if(next==='wuji'&&b.dataset.hand!=='pinky')url.searchParams.set('wuji',b.dataset.hand);
             url.hash=next;history.replaceState(null,'',url);
             active='';choose(next,false);
-            if(expanded)panel.querySelector('.enlarge')?.click();
           };
         }
         if(chairs||['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4'].includes(id)){
@@ -775,26 +751,22 @@ function choose(id,scroll=false,restore=null){
             if(control==='flight-nav')url.searchParams.set('airTask','dynamic_lidar');
             else if(!['q4flight','drone-race-lab','skydio','flight-lab','frontier-program','reflex-forge','lsy-safe4','ant','backflip','double','x2'].includes(control))url.searchParams.set('control',control);
             history.replaceState(null,'',url);
-            const expanded=panel.querySelector('.bench').classList.contains('expanded');
             active='';choose(next,false,{playing:true,mode:'trace',selected:-1,
               speed:control==='reach'?'0.25':'1',focus:'.pool-scene select'});
-            if(expanded)panel.querySelector('.enlarge')?.click();
           };
         }
         if(id==='g1-cem-walk'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='simon-wbt'||id==='boneseed'||id==='g1bike'||id==='g1trail'||id==='pace17'||id==='g1-wbc'||id==='g1nav'){
           const family=g1Family(id,new URL(location.href).searchParams,tr);
           panel.querySelector('.cem-title, .snow-title, .simon-title, .bone-title, .gb-title, .gt-title, .nav-title, .pc-title, .wbc-title, .dish-title, .gw-title').outerHTML=family.head;
           family.bind(panel,(url,focus)=>{
-            const expanded=panel.querySelector('.bench').classList.contains('expanded');
             history.replaceState(null,'',url);
             active='';
             choose(url.hash.slice(1),false,{playing:true,mode:'trace',selected:-1,
               speed:url.hash==='#g1flip'?'0.5':'1',focus});
-            if(expanded)panel.querySelector('.enlarge')?.click();
           });
           if(restore?.focus)panel.querySelector('.g1-skill').focus({preventScroll:true});
         }
-        if(id==='go2'||id==='go2-lidar'||id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'||id==='microduck-hl'||id==='microduck-repair'||id==='microduck-boogie'){
+        if(id==='go2'||id==='backer-go2'||id==='go2-lidar'||id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'||id==='microduck-hl'||id==='microduck-repair'||id==='microduck-boogie'){
           panel.querySelector('.go2-title,.lidar-title,.walk977-title,.o1-title,.zg-title,.s10-title,.kw-title,.dz-title,.mhl-title')?.replaceWith(walkingPicker(id));
           if((id==='o1'||id==='go2')&&restore){
             if(restore.expanded)panel.querySelector('.enlarge')?.click();
@@ -878,18 +850,21 @@ function choose(id,scroll=false,restore=null){
   }
   const search=new URL(location.href).searchParams;
   const pool=id==='cbwbt'||id==='kori-locomotion'||id==='envpool'||id==='ant'||id==='backflip'?sceneMenu(id,search,tr,svg):null;
-  const hand=handControls(id,search,tr,svg);
+  const hand=handControls?.(id,search,tr,svg);
   const tabletop=tables[id];
   const sensor=id==='jepa999'&&search.get('fixture')==='probe';
   const general=id==='sharpa-general';
-  const menu=general?[generalOptions,generalControls]:id==='code2control'?[c2Options,c2Controls]:sensor?[sensorOptions,sensorControls]:tableMenus[tabletop?.dir];
+  const menu=general?[generalOptions,generalControls]:id==='code2control'?[c2Options,c2Controls]
+    :sensor?[sensorOptions,sensorControls]
+    :tabletop&&controls?[controls.settings??controls.tableOptions??controls.codeOptions??controls.copulaOptions,controls.controls]
+    :null;
   const loadStudy=id==='kori-load';
-  const family=id==='elf3'?elf3(search,tr,signal):id==='r1'?danceView(search,tr):g1Family(id,search,tr);
+  const family=id==='elf3'?elf3(search,tr,signal):id==='r1'?danceView(search,tr):g1Family?.(id,search,tr);
   const wave=id==='sharpa-lift',fingers=id==='sharpa-walk';
   const options=fingers?walkOptions(search):wave?{wave:search.get('wave')==='201'?'201':'479',graspScene:'wave'}:id==='r1'?family.options:id==='agendex'?graspOptions(search):family?.flip||family?.recover||family?.track||family?.pulse||family?.race||family?.elf?family.options:loadStudy?loadSettings(search):id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?hand.options:menu?menu[0](search,id):id==='ball'?ballSettings(search):undefined;
   const posePolicy=id==='kori-five'&&options?.policy==='gerald';
   const entry=posePolicy?'jepa1827':id==='ball'&&search.get('ballPolicy')==='91'?'revo91':id;
-  const reach=id==='pen'?easonControls(search,tr,svg)??smoothControls(search,tr,svg)??swivelControls(search,tr,svg)??fingerControls(search,tr,svg)??reachControls(search,tr,svg)??rulfControls(search,tr,svg)??rehearsalControls(search,tr,svg)??wholeControls(search,tr,svg)??pairedControls(search,tr,svg,signal)??stageControls(search,tr,svg):null;
+  const reach=variant?.(search,tr,svg,signal);
   const loadUI=loadStudy?loadControls(options,tr,svg):reach;
   const drag=id==='pen'&&!reach?jointDrag(search):undefined;
   const grip=reach?.grip??(drag?'drag':id==='pen'&&['wide','adjusted'].includes(search.get('grip'))?search.get('grip'):'standard');
@@ -1017,12 +992,10 @@ function choose(id,scroll=false,restore=null){
   const toggle=q('.toggle'),step=q('.step'),reset=q('.reset'),status=q('.runstate');
   const table=menu?.[1]({panel,options,t:tr,
     reload(){
-      const expanded=bench.classList.contains('expanded');
       const url=new URL(location.href);
       const key=tabletop?.dir==='jepa2265'?(url.searchParams.get('revision')==='release'?'jepa1593':'jepa2265'):id;
       if(key!==id){url.hash=key;history.replaceState(null,'',url)}
       active='';choose(key);
-      if(expanded)q('.enlarge').click();
     },
     send(action){
       if(!ready||finishing)return;
@@ -1041,9 +1014,7 @@ function choose(id,scroll=false,restore=null){
   function changePen(variant,motion,seed){
     const url=penURL(variant,motion,seed);
     history.replaceState(null,'',url);
-    const expanded=bench.classList.contains('expanded');
     active='';choose(url.hash.slice(1),false,{playing:last?.done?true:playing,mode,selected:-1,speed:slider.value});
-    if(expanded)q('.enlarge').click();
   }
   const paintLoad=loadUI?.mount(q,changePen,()=>{
     if(!ready||finishing)return;
@@ -1053,12 +1024,10 @@ function choose(id,scroll=false,restore=null){
   if(wave)slider.value='0.25';
   if(general)slider.value='0.5';
   family?.bind(panel,(url,focus)=>{
-    const expanded=bench.classList.contains('expanded');
     history.replaceState(null,'',url);
     const key=url.hash.slice(1),same=key===id;
     active='';choose(key,false,{playing:last?.done?true:playing,mode:same?mode:'trace',
       selected:-1,speed:same?slider.value:key==='g1flip'?'0.5':'1',focus});
-    if(expanded)q('.enlarge').click();
   },()=>{
     if(!ready||finishing)return;
     playing=false;finishing=true;en();buttons();clock=0;run('checkpoint');
@@ -1317,8 +1286,8 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       if(id==='green-j'){options.input=await table.request(loading,signal);if(!alive)return}
-      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave||general?import('./sharpa/stage.js?v=ten1'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js?v=x291'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=kori5');
-      worker=new Worker(new URL('./worker.js?v=kori5',import.meta.url),{type:'module'});
+      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave||general?import('./sharpa/stage.js?v=ten1'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js?v=x291'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=wide4');
+      worker=new Worker(new URL('./worker.js?v=wide4',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
@@ -1362,7 +1331,7 @@ function choose(id,scroll=false,restore=null){
       };
       worker.postMessage({action:'start',id:id==='backflip'?'envpool':id,zh,options:id==='pen'?{grip,jointDrag:drag}:pool?{scene:pool.scene,rule:pool.rule,cpg:pool.cpg,staged:pool.staged,trial:pool.trial,round:pool.round,level:pool.level,trackFrame:pool.trackFrame}:options,seed:Number(q('.seed select')?.value)||(pool?.card?0:undefined),fixed:fixedTick});
     }else{
-      const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'longwalk1':id==='mnist'?'fold1':id==='drive'?'parking':'traffic1'));
+      const mod=await import('./'+moduleName+'/index.js?v='+(id==='classic'?'longwalk1':id==='mnist'?'fold1':id==='drive'?'adaptive1':'traffic1'));
       if(ticket!==session)return;
       if(sports.includes(id))panel.querySelector('.stage-head strong').replaceWith(sportPicker(id));
       if(id==='mnist'||id==='ink396'){
@@ -1422,7 +1391,6 @@ function choose(id,scroll=false,restore=null){
       url.hash=target;history.replaceState(null,'',url);
       const expanded=bench.classList.contains('expanded');
       active='';choose(target,false,{playing:last?.done?true:playing,mode,selected:-1,speed:slider.value,expanded:name==='card'&&expanded});
-      if(expanded&&name!=='card')q('.enlarge').click();
     }
     if(hand.bind){
       paintHand=hand.bind(bench,switchHand);
@@ -1451,12 +1419,10 @@ function choose(id,scroll=false,restore=null){
       if(walk)walkPick(url,version,setting);
       if(!cube&&!walk&&!many&&key!=='static')url.searchParams.set('graspScene',key);
       if(!cube&&!walk&&!many&&id==='agendex'&&q('.seed select').value==='20001')url.searchParams.set('seed','20001');
-      const expanded=bench.classList.contains('expanded');
       const target=many?'sharpa-general':walk?'sharpa-walk':cube?'sharpa-lift':'agendex';
       url.hash=target;history.replaceState(null,'',url);
       active='';choose(target,false,{playing:last?.done?!matchMedia('(prefers-reduced-motion: reduce)').matches:playing,
         mode,selected:-1,speed:target===id?slider.value:cube?'0.25':many?'0.5':'1',focus});
-      if(expanded)q('.enlarge').click();
     }
     q('.ag-scene').onchange=event=>graspChange(event.currentTarget.value);
     if(wave){
@@ -1493,9 +1459,7 @@ function choose(id,scroll=false,restore=null){
   if(id==='ball')bindTrials({
     select:q('.duration select'),options,t:tr,note:q('.blurb'),description:notes.ball,
     reload(){
-      const expanded=bench.classList.contains('expanded');
       active='';choose('ball',false,{playing:last?.done?true:playing,mode,selected:-1,speed:slider.value});
-      if(expanded)q('.enlarge').click();
     },
     reset(){
       if(last?.done)playing=true;
@@ -1518,9 +1482,7 @@ function choose(id,scroll=false,restore=null){
       else url.searchParams.set('grip',gripPicker.value);
       url.searchParams.set('seed',options.value);url.hash='pen';
       history.replaceState(null,'',url);
-      const expanded=bench.classList.contains('expanded');
       active='';choose(id,false,{playing:last?.done?true:playing,mode,selected,speed:slider.value});
-      if(expanded)q('.enlarge').click();
     };
     const phase=q('.phase select'),measured=q('.measured'),fixed=q('.fixed');
     const value=new URL(location.href).searchParams.get('phase');
@@ -1649,7 +1611,6 @@ function choose(id,scroll=false,restore=null){
       const expanded=bench.classList.contains('expanded');
       const speed=picker.value==='reach'?'0.25':pool.scene==='reach'?'1':slider.value;
       active='';choose(next,false,{playing:last?.done?true:playing,mode,selected:-1,speed,expanded:control==='chairs'&&expanded});
-      if(expanded&&control!=='chairs')q('.enlarge').click();
     }
     if(id==='cbwbt')for(const el of bench.querySelectorAll('select[data-x2]'))el.onchange=()=>changePool('x2');
     picker.onchange=()=>changePool(picker.value);
@@ -1681,6 +1642,7 @@ function choose(id,scroll=false,restore=null){
     btn.setAttribute('aria-label',btn.title);
   }
   q('.enlarge').onclick=expand;
+  if(reopen)expand();
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&bench.classList.contains('expanded')){e.preventDefault();expand()}
   },{signal});

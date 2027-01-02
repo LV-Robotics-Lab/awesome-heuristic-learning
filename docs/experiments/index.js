@@ -115,6 +115,12 @@
           e.id==='hammer'?['Swing the hammer →','挥锤 →']:['Lift the ball →','搬球 →'],'run']);
       if(window.labCases['kori-digits']&&e.id==='digits')
         ref.unshift([local('','kori-digits','shiftIndex=167&shiftDir=right'),['Center the ink →','居中笔迹 →'],'run']);
+      if(window.labCases['kori-racing']&&e.id==='racing')
+        ref.unshift([local('','kori-racing','raceSeed=957407521&raceMode=4'),['Race the same track →','对比同一赛道 →'],'run']);
+      if(window.labCases['kori-language']&&e.id==='language')
+        ref.unshift([local('','kori-language',''),['Try a message →','试试一段文字 →'],'run']);
+      if(window.labCases['kori-metaworld']&&e.id==='meta')
+        ref.unshift([local('','kori-metaworld','kmTask=stick-push'),['Try Meta-World →','运行 Meta-World →'],'run']);
       if(window.labCases['kori-recommend']&&e.id==='recommend')
         ref.unshift([local('','kori-recommend','recWorld=hidden'),['Try the feed →','试用推荐系统 →'],'run']);
       if(window.labCases['kori-cache']&&e.id==='cache')

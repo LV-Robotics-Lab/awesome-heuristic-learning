@@ -16,6 +16,17 @@ Acerola-OvO's [810-byte Python generator](https://github.com/Acerola-OvO/Heurist
 
 ## Verification
 
+[All 176 closed-loop trials](suite.json) use the same 44 starts for each condition. Each column counts successful three-move sequences. The last column counts starts on which the two local runs disagreed.
+
+| Condition | Published | Native MuJoCo | WebAssembly in Node | Different verdicts |
+| --- | ---: | ---: | ---: | ---: |
+| No push | 44 | 43 | 44 | 1 |
+| 50 ms delay | 44 | 43 | 44 | 1 |
+| 1 N | 38 | 36 | 34 | 12 |
+| 2 N | 9 | 7 | 9 | 10 |
+
+Native and WebAssembly agreed on 152 of 176 verdicts. Equal totals can hide differences. Under 2 N pushes the author and WebAssembly each passed nine trials, but they disagreed on six seeds. Matching commands on shared observations does not guarantee the same contacts when each run advances its own physics.
+
 [Five paired trials and numerical errors](checks.json) compare the pinned author results, native Python with MuJoCo 4.1.0 and NumPy 2.5.5 on macOS arm64, and the browser code running the shared MuJoCo 4.1.0 WebAssembly build under Node. Each closed loop sees only its own physics. The last column gives the largest face error in the WebAssembly run.
 
 | Seed | Condition | Author | Native | WebAssembly | Worst error |

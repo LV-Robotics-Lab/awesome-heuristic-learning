@@ -1,0 +1,72 @@
+.kori-metaworld{--stage:clamp(470px,39vw,570px)}
+.kori-metaworld .stage-head{gap:7px;padding-inline:12px}
+.kori-metaworld .stage-head select{flex:0 1 auto;min-width:0;padding-inline:6px}
+.kori-metaworld .stage-head .table-source{max-width:29%;width:130px}
+.kori-metaworld .stage-head .km-task{width:128px}
+.kori-metaworld .stage-head .km-version{width:84px}
+.kori-metaworld .stage-head .km-seed{width:119px;margin-left:auto}
+.kori-metaworld .rv-main{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.kori-metaworld .listing{display:flex;flex-direction:column}
+.kori-metaworld .listing:has(.ran) .rv-row:not(.ran){display:none}
+.kori-metaworld .rv-row{flex-shrink:0}
+.km-view{position:relative;background:#233744;min-height:0}
+.km-view canvas{position:absolute;inset:0;height:100%;width:100%;touch-action:none;cursor:grab}
+.km-view canvas:active{cursor:grabbing}
+.km-head,.km-badges{position:absolute;left:12px;right:12px;display:flex;align-items:center;gap:6px;pointer-events:none}
+.km-head{top:11px}
+.km-badges{bottom:11px}
+.km-view :is(button,output,span),.kori-metaworld .km-mode{display:flex;align-items:center;justify-content:center;min-width:0;height:28px;color:#fbfffe;border:0;border-radius:6px;background:#172c38e6;font:540 12px/1.3 system-ui,sans-serif;padding-inline:9px}
+.km-view :is(.km-clock,.km-error){font:var(--rv-mono)}
+.km-view .km-error{margin-left:auto}
+.km-view .km-mode,.km-view button{pointer-events:auto;cursor:pointer}
+.km-view .km-home{font:24px/1 system-ui,sans-serif;padding:0 6px}
+.km-view .km-mode{margin-left:auto;padding:2px 5px}
+.km-view .km-key{gap:6px}
+.km-view .km-key:before{content:'';display:block;border:2px solid #9dffcb;border-radius:50%;width:10px;height:10px}
+.kori-metaworld [data-pass=true]{background:#145641;color:#c8f7dd}
+.kori-metaworld [data-pass=false]{background:#60412e;color:#ffe1c8}
+.km-stats{padding:12px 14px;background:#161e1b}
+.km-action{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.km-action>div{display:grid;grid-template-columns:auto 1fr;gap:5px;align-items:baseline;color:#bfcac6;font:var(--rv-mono)}
+.km-action output{color:#f6fbf8;font:550 14px/1.2 var(--mono);text-align:right}
+.km-action i{grid-column:1/-1;position:relative;height:4px;background:#37423e;border-radius:2px}
+.km-action i:after{content:'';position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:#7f9688}
+.km-action b{position:absolute;height:100%;background:#ff996b;border-radius:2px}
+.km-chart{margin:14px 0 10px;border-radius:3px;background:linear-gradient(90deg,#39433e 90%,#526e60 90%)}
+.km-chart canvas{display:block;height:8px;width:100%}
+.km-jumps{display:flex;align-items:center;gap:8px}
+.km-jumps button,.km-jumps label{display:flex;align-items:center;gap:7px;min-height:30px;white-space:nowrap;font:500 12px/1.2 system-ui,sans-serif}
+.km-jumps button{border-radius:6px;background:#27332e;padding:5px 9px;border:1px solid #41574d;color:#ebf5ef}
+.km-jumps button:not(:disabled):hover{border-color:#a7d4bf}
+.km-jumps label{color:#ccdad2;margin-left:auto;cursor:pointer}
+.km-jumps output{font:var(--rv-mono);color:#b5ebd6}
+.km-jumps input{margin:0;accent-color:#ff8c5c}
+@media(max-width:1020px) and (min-width:821px),(max-width:540px){
+  .kori-metaworld .stage-head{gap:4px;padding-inline:7px}
+  .kori-metaworld .stage-head select{padding-inline:2px;font-size:11px}
+  .km-stats{padding:10px}
+  .km-action{gap:9px}
+  .km-action output{font-size:12px}
+  .km-head,.km-badges{left:8px;right:8px;gap:4px}
+  .km-view :is(button,output,span),.kori-metaworld .km-mode{font-size:11px;padding-inline:6px}
+  .km-view .km-home{font-size:22px}
+  .km-jumps{gap:4px}
+  .km-jumps button,.km-jumps label{font-size:11px;gap:4px}
+  .km-jumps button{padding-inline:6px}
+  .kori-metaworld .program-size{font-size:11px}
+}
+@media(max-width:540px){
+  .kori-metaworld{--stage:400px}
+  .kori-metaworld .stage-head .km-version{min-width:58px}
+  .kori-metaworld .stage-head .km-seed{min-width:81px}
+  .kori-metaworld .program-size{display:none}
+}
+@media(max-width:380px){
+  .kori-metaworld .stage-head select{font-size:10px}
+  .kori-metaworld .stage-head .km-seed{min-width:52px}
+  .km-action{gap:6px}
+  .km-action>div{font-size:10px;gap:3px}
+  .km-action output{font-size:11px}
+  .km-jumps button{padding-inline:4px}
+  .km-jumps output{font-size:11px}
+}

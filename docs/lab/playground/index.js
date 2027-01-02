@@ -1,5 +1,5 @@
 import {Pair,courses} from './runtime.js';
-import {controls} from './menu.js?v=parking';
+import {controls} from './menu.js?v=adaptive1';
 import {setup} from './view.js';
 import {scene} from './scene.js';
 import {inspect} from './inspect.js';

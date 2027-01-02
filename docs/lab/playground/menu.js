@@ -1,4 +1,4 @@
-import {driveMenu} from '../drive/menu.js';
+import {driveMenu} from '../drive/menu.js?v=adaptive1';
 import {groups,tracks} from './runtime.js';
 
 const names=['Straight','Sweeper','Hairpin','S-bends','Slalom','Changing radius','Late turn','Two bends',

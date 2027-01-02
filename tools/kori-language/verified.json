@@ -1,0 +1,25 @@
+{
+  "detector": "306b9e4463ada92012d0cd8b4dd2c09d96bce7ad",
+  "stop": "1eee18e784b768a96a762386da5f245502f4fa72",
+  "python": "3.14.2",
+  "panels": {
+    "heldout": {
+      "trials": 2368,
+      "correct": 2116,
+      "full": 2212,
+      "characters": 65298,
+      "shorter": 2081,
+      "meanCharacters": 27.5752,
+      "tripleMismatches": 0
+    },
+    "papluca": {
+      "trials": 7000,
+      "correct": 6133,
+      "full": 6348,
+      "characters": 182313,
+      "shorter": 6106,
+      "meanCharacters": 26.0447,
+      "tripleMismatches": 0
+    }
+  }
+}
