@@ -1,0 +1,278 @@
+#include "nativepilot/so101_sim.hpp"
+
+#include <dlfcn.h>
+#include <mujoco/mujoco.h>
+
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <stdexcept>
+
+#include "nativepilot/autonomy_core.hpp"
+
+namespace np {
+
+namespace {
+
+// Dynamic MuJoCo 4.2.0 loader via dlopen -> zero -lmujoco link flags -> compiles with FTLC in ~40ms!
+struct MjApi {
+  void* lib = nullptr;
+  mjModel* (*loadXML)(const char*, const mjVFS*, char*, int) = nullptr;
+  mjData* (*makeData)(const mjModel*) = nullptr;
+  void (*resetData)(const mjModel*, mjData*) = nullptr;
+  void (*forward)(const mjModel*, mjData*) = nullptr;
+  void (*step)(const mjModel*, mjData*) = nullptr;
+  void (*jacSite)(const mjModel*, const mjData*, mjtNum*, mjtNum*, int) = nullptr;
+  int (*name2id)(const mjModel*, int, const char*) = nullptr;
+  void (*deleteData)(mjData*) = nullptr;
+  void (*deleteModel)(mjModel*) = nullptr;
+
+  MjApi() {
+    const char* candidates[] = {
+        "third_party/mujoco.framework/Versions/A/libmujoco.4.2.0.dylib",
+        "../third_party/mujoco.framework/Versions/A/libmujoco.4.2.0.dylib",
+    };
+    for (const char* p : candidates) {
+      lib = dlopen(p, RTLD_NOW);
+      if (lib) break;
+    }
+    if (!lib) {
+      throw std::runtime_error(std::string("Failed to dlopen MuJoCo 4.2.0: ") + dlerror());
+    }
+    auto sym = [&](auto& fn, const char* name) {
+      fn = reinterpret_cast<std::remove_reference_t<decltype(fn)>>(dlsym(lib, name));
+      if (!fn) throw std::runtime_error(std::string("Missing MuJoCo symbol: ") + name);
+    };
+    sym(loadXML, "mj_loadXML");
+    sym(makeData, "mj_makeData");
+    sym(resetData, "mj_resetData");
+    sym(forward, "mj_forward");
+    sym(step, "mj_step");
+    sym(jacSite, "mj_jacSite");
+    sym(name2id, "mj_name2id");
+    sym(deleteData, "mj_deleteData");
+    sym(deleteModel, "mj_deleteModel");
+  }
+};
+
+struct CachedModel {
+  MjApi api;
+  mjModel* m = nullptr;
+  mjData* d = nullptr;
+  int sid_ee = -1;
+  int bid_cube = -1;
+  int gid_cube = -1;
+
+  CachedModel() {
+    char err[1024] = {};
+    m = api.loadXML("assets/so101/so101_pick_place.xml", nullptr, err, sizeof(err));
+    if (!m) throw std::runtime_error(std::string("mj_loadXML failed: ") + err);
+    d = api.makeData(m);
+    sid_ee = api.name2id(m, mjOBJ_SITE, "gripperframe");
+    bid_cube = api.name2id(m, mjOBJ_BODY, "cube");
+    gid_cube = api.name2id(m, mjOBJ_GEOM, "cube_geom");
+    if (sid_ee < 0 || bid_cube < 0 || gid_cube < 0) {
+      throw std::runtime_error("Missing gripperframe site or cube body/geom in SO-101 scene");
+    }
+  }
+
+  ~CachedModel() {
+    if (d) api.deleteData(d);
+    if (m) api.deleteModel(m);
+  }
+};
+
+CachedModel& get_mj() {
+  static CachedModel cm;
+  return cm;
+}
+
+inline uint32_t lcg(uint32_t& s) {
+  s = s * 1664525u + 1013904223u;
+  return s;
+}
+
+inline float randu(uint32_t& s, float lo, float hi) {
+  float u = static_cast<float>(lcg(s) & 0x00FFFFFFu) / static_cast<float>(0x01000000u);
+  return lo + (hi - lo) * u;
+}
+
+}  // namespace
+
+So101EpisodeReport run_so101_episode(So101PolicyFn policy, int seed, bool domain_rand) {
+  auto& cm = get_mj();
+  mjModel* m = cm.m;
+  mjData* d = cm.d;
+  cm.api.resetData(m, d);
+
+  uint32_t rng = static_cast<uint32_t>(seed * 2654435761u + 101u);
+
+  // Domain randomization (mimics real SO-101 sim-to-real variance)
+  float cube_x = domain_rand ? randu(rng, 0.19f, 0.27f) : 0.23f;
+  float cube_y = domain_rand ? randu(rng, -0.11f, -0.055f) : -0.085f;
+  float tgt_x = domain_rand ? randu(rng, 0.19f, 0.27f) : 0.23f;
+  float tgt_y = domain_rand ? randu(rng, 0.055f, 0.11f) : 0.085f;
+  float mass_kg = domain_rand ? randu(rng, 0.020f, 0.045f) : 0.030f;
+  float fric = domain_rand ? randu(rng, 0.85f, 1.45f) : 1.20f;
+
+  m->body_mass[cm.bid_cube] = mass_kg;
+  m->geom_friction[3 * cm.gid_cube + 0] = fric;
+
+  // Initialize SO-101 arm in safe elevated home pose (open jaw)
+  const double q_home[6] = {0.0, -0.45, 0.65, 1.35, 0.0, 1.15};
+  for (int i = 0; i < 6; ++i) {
+    d->qpos[i] = q_home[i];
+    d->ctrl[i] = q_home[i];
+  }
+  // Place free-body cube resting cleanly on table (top at z=0, cube half-size=0.013)
+  d->qpos[6] = cube_x;
+  d->qpos[7] = cube_y;
+  d->qpos[8] = 0.0132;
+  d->qpos[9] = 1.0;
+  d->qpos[10] = 0.0;
+  d->qpos[11] = 0.0;
+  d->qpos[12] = 0.0;
+  cm.api.forward(m, d);
+
+  // Shared NativePilot SafetyGuard<6> enforcing STS3215 joint limits + slew rate + NaN kill-switch
+  SafetyGuard<6> guard;
+  for (int i = 0; i < 6; ++i) {
+    guard.min_val[i] = static_cast<float>(m->actuator_ctrlrange[2 * i + 0]);
+    guard.max_val[i] = static_cast<float>(m->actuator_ctrlrange[2 * i + 1]);
+    guard.max_rate[i] = (i == 5) ? 6.0f : 3.2f;  // smooth physical STS3215 servo speed
+    guard.prev_dof[i] = static_cast<float>(q_home[i]);
+  }
+  guard.has_prev = true;
+  guard.max_stale_us = 200'000;
+
+  constexpr int SUBSTEPS = 20;          // 20 * 0.001s = 0.02s (50 Hz control loop)
+  constexpr float DT_CTRL = 0.02f;
+  constexpr int MAX_STEPS = 300;        // 6.0s episode
+
+  So101EpisodeReport rep{};
+  rep.seed = seed;
+  rep.cube_mass_g = mass_kg * 1000.0f;
+  rep.cube_friction = fric;
+
+  So101Obs obs{};
+  obs.target_pos[0] = tgt_x;
+  obs.target_pos[1] = tgt_y;
+  obs.target_pos[2] = 0.013f;
+  obs.divider_y = 0.0f;
+  obs.stage = 0;
+  obs.stage_steps = 0;
+
+  // Jacobian scratch buffers (3 x nv where nv = 12)
+  std::vector<mjtNum> jacp(3 * m->nv, 0.0);
+  std::vector<mjtNum> jacr(3 * m->nv, 0.0);
+  float max_obj_z = 0.013f;
+  int settled_steps = 0;
+
+  for (int step = 0; step < MAX_STEPS; ++step) {
+    obs.t_sec = step * DT_CTRL;
+
+    for (int i = 0; i < 6; ++i) {
+      obs.q[i] = static_cast<float>(d->qpos[i]);
+      obs.qd[i] = static_cast<float>(d->qvel[i]);
+    }
+    for (int k = 0; k < 3; ++k) {
+      obs.ee_pos[k] = static_cast<float>(d->site_xpos[3 * cm.sid_ee + k]);
+    }
+    for (int k = 0; k < 9; ++k) {
+      obs.ee_xmat[k] = static_cast<float>(d->site_xmat[9 * cm.sid_ee + k]);
+    }
+
+    cm.api.jacSite(m, d, jacp.data(), jacr.data(), cm.sid_ee);
+    for (int r = 0; r < 3; ++r) {
+      for (int c = 0; c < 5; ++c) {
+        obs.jac_pos[r * 5 + c] = static_cast<float>(jacp[r * m->nv + c]);
+        obs.jac_rot[r * 5 + c] = static_cast<float>(jacr[r * m->nv + c]);
+      }
+    }
+
+    float true_ox = static_cast<float>(d->xpos[3 * cm.bid_cube + 0]);
+    float true_oy = static_cast<float>(d->xpos[3 * cm.bid_cube + 1]);
+    float true_oz = static_cast<float>(d->xpos[3 * cm.bid_cube + 2]);
+    max_obj_z = std::max(max_obj_z, true_oz);
+
+    // Add ±1.5mm camera localization noise when domain_rand is enabled
+    float noise = domain_rand ? 0.0015f : 0.0f;
+    obs.obj_pos[0] = true_ox + (noise > 0.0f ? randu(rng, -noise, noise) : 0.0f);
+    obs.obj_pos[1] = true_oy + (noise > 0.0f ? randu(rng, -noise, noise) : 0.0f);
+    obs.obj_pos[2] = true_oz + (noise > 0.0f ? randu(rng, -noise, noise) : 0.0f);
+
+    // Physical anti-reward-hacking completion check:
+    // 1. Cube was genuinely lifted >= 75mm (well over 35mm divider!)
+    // 2. Cube is resting stably on the table inside target zone (<22mm XY error, <28mm Z, speed <0.05)
+    // 3. Gripper has released and retreated above z >= 75mm
+    float xy_err = std::hypot(true_ox - tgt_x, true_oy - tgt_y);
+    float obj_spd = static_cast<float>(std::hypot(d->qvel[6], d->qvel[7], d->qvel[8]));
+    if (max_obj_z >= 0.075f && xy_err < 0.022f && true_oz < 0.028f &&
+        obj_spd < 0.05f && obs.ee_pos[2] > 0.075f) {
+      settled_steps++;
+      if (settled_steps >= 5) {
+        rep.success = true;
+        rep.lifted = true;
+        rep.max_obj_z_mm = max_obj_z * 1000.0f;
+        rep.final_xy_err_mm = xy_err * 1000.0f;
+        rep.final_z_mm = true_oz * 1000.0f;
+        rep.final_obj_speed = obj_spd;
+        rep.duration_s = obs.t_sec;
+        return rep;
+      }
+    } else {
+      settled_steps = 0;
+    }
+
+    // Call pure-C++ policy + shared SafetyGuard<6>
+    So101Act pact = policy(&obs);
+    ActuatorCommand<6> cmd{};
+    cmd.num_dof = 6;
+    cmd.active = true;
+    for (int i = 0; i < 6; ++i) cmd.dof[i] = pact.q_target[i];
+    auto viol = guard.apply(cmd, DT_CTRL, static_cast<uint64_t>(step + 1) * 20'000ULL);
+    if (viol.nan_or_inf) {
+      rep.failure_reason = "nan_joint_command_blocked_by_safety_guard";
+      return rep;
+    }
+
+    for (int i = 0; i < 6; ++i) d->ctrl[i] = cmd.dof[i];
+    obs.stage = pact.next_stage;
+    obs.stage_steps = pact.next_stage_steps;
+
+    for (int s = 0; s < SUBSTEPS; ++s) {
+      cm.api.step(m, d);
+    }
+    rep.duration_s = (step + 1) * DT_CTRL;
+  }
+
+  float true_ox = static_cast<float>(d->xpos[3 * cm.bid_cube + 0]);
+  float true_oy = static_cast<float>(d->xpos[3 * cm.bid_cube + 1]);
+  float true_oz = static_cast<float>(d->xpos[3 * cm.bid_cube + 2]);
+  float xy_err = std::hypot(true_ox - tgt_x, true_oy - tgt_y);
+  float obj_spd = static_cast<float>(std::hypot(d->qvel[6], d->qvel[7], d->qvel[8]));
+
+  rep.lifted = (max_obj_z >= 0.075f);
+  rep.max_obj_z_mm = max_obj_z * 1000.0f;
+  rep.final_xy_err_mm = xy_err * 1000.0f;
+  rep.final_z_mm = true_oz * 1000.0f;
+  rep.final_obj_speed = obj_spd;
+  rep.timed_out = true;
+
+  if (xy_err < 0.025f && !rep.lifted) {
+    rep.reward_hack_dragged = true;
+    rep.failure_reason = "reward_hack_dragged_without_lifting";
+  } else if (!rep.lifted) {
+    rep.dropped_or_missed = true;
+    rep.failure_reason = "failed_to_grasp_and_lift_cube";
+  } else if (xy_err >= 0.022f) {
+    rep.dropped_or_missed = true;
+    rep.failure_reason = "dropped_or_missed_target_zone";
+  } else {
+    rep.failure_reason = "did_not_retreat_or_settle";
+  }
+  return rep;
+}
+
+}  // namespace np

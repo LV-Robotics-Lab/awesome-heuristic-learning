@@ -1,0 +1,221 @@
+{
+  "source": "https://github.com/saikhamhein/saikhamhein.github.io/blob/cca1e815a575ca38c9c008d794211ac0f78570f6/posts/experiment-07-traffic-signs/index.html",
+  "pageHash": "fbf4bb2e7576347eb32599374aa78e177b43f786fba5e08604fa6a0e19b7c27b",
+  "wasmHash": "f946106fb265dd217c5b48bfbd82f751efb195e46e8933765cc7da7d5c2991ba",
+  "wasmBytes": 110039,
+  "population": "GTSRB photos embedded in the author’s interactive release",
+  "classes": 43,
+  "count": 1000,
+  "correct": 966,
+  "matchedOriginal": 1000,
+  "reconstructedScores": 43000,
+  "labelsSHA256": "3ef16a2ef3f1c60595140af9eaafe90f9d7f73d628dae233f24c5e65888a1eb0",
+  "scoresI32LESHA256": "c79ed6bac0034df36c21ad1e41326a0cab192693b50f480f0460890976fb1dcc",
+  "planesU8SHA256": "084a60f2756a1151377b0e60ff9aa7e3ea75e6aaad87be3c9fbc05b8aa82f293",
+  "wrong": [
+    {
+      "index": 10,
+      "photo": "03250",
+      "truth": 27,
+      "prediction": 23
+    },
+    {
+      "index": 17,
+      "photo": "05057",
+      "truth": 27,
+      "prediction": 19
+    },
+    {
+      "index": 67,
+      "photo": "06090",
+      "truth": 30,
+      "prediction": 20
+    },
+    {
+      "index": 77,
+      "photo": "04456",
+      "truth": 27,
+      "prediction": 25
+    },
+    {
+      "index": 86,
+      "photo": "04116",
+      "truth": 5,
+      "prediction": 2
+    },
+    {
+      "index": 110,
+      "photo": "01270",
+      "truth": 2,
+      "prediction": 1
+    },
+    {
+      "index": 120,
+      "photo": "10477",
+      "truth": 18,
+      "prediction": 1
+    },
+    {
+      "index": 153,
+      "photo": "06177",
+      "truth": 3,
+      "prediction": 5
+    },
+    {
+      "index": 184,
+      "photo": "03841",
+      "truth": 11,
+      "prediction": 30
+    },
+    {
+      "index": 185,
+      "photo": "04868",
+      "truth": 32,
+      "prediction": 6
+    },
+    {
+      "index": 233,
+      "photo": "03595",
+      "truth": 3,
+      "prediction": 5
+    },
+    {
+      "index": 241,
+      "photo": "05667",
+      "truth": 27,
+      "prediction": 19
+    },
+    {
+      "index": 388,
+      "photo": "03490",
+      "truth": 11,
+      "prediction": 30
+    },
+    {
+      "index": 398,
+      "photo": "05036",
+      "truth": 32,
+      "prediction": 6
+    },
+    {
+      "index": 409,
+      "photo": "01489",
+      "truth": 12,
+      "prediction": 13
+    },
+    {
+      "index": 470,
+      "photo": "11200",
+      "truth": 42,
+      "prediction": 6
+    },
+    {
+      "index": 497,
+      "photo": "03501",
+      "truth": 32,
+      "prediction": 1
+    },
+    {
+      "index": 514,
+      "photo": "01475",
+      "truth": 18,
+      "prediction": 20
+    },
+    {
+      "index": 568,
+      "photo": "12339",
+      "truth": 22,
+      "prediction": 28
+    },
+    {
+      "index": 587,
+      "photo": "04906",
+      "truth": 5,
+      "prediction": 2
+    },
+    {
+      "index": 615,
+      "photo": "02803",
+      "truth": 5,
+      "prediction": 2
+    },
+    {
+      "index": 623,
+      "photo": "01573",
+      "truth": 3,
+      "prediction": 5
+    },
+    {
+      "index": 624,
+      "photo": "07097",
+      "truth": 8,
+      "prediction": 34
+    },
+    {
+      "index": 638,
+      "photo": "03039",
+      "truth": 42,
+      "prediction": 6
+    },
+    {
+      "index": 656,
+      "photo": "10124",
+      "truth": 11,
+      "prediction": 30
+    },
+    {
+      "index": 679,
+      "photo": "12518",
+      "truth": 18,
+      "prediction": 25
+    },
+    {
+      "index": 688,
+      "photo": "08938",
+      "truth": 42,
+      "prediction": 6
+    },
+    {
+      "index": 752,
+      "photo": "11619",
+      "truth": 8,
+      "prediction": 5
+    },
+    {
+      "index": 770,
+      "photo": "05932",
+      "truth": 7,
+      "prediction": 5
+    },
+    {
+      "index": 795,
+      "photo": "00247",
+      "truth": 8,
+      "prediction": 5
+    },
+    {
+      "index": 848,
+      "photo": "07329",
+      "truth": 22,
+      "prediction": 20
+    },
+    {
+      "index": 866,
+      "photo": "00475",
+      "truth": 12,
+      "prediction": 3
+    },
+    {
+      "index": 951,
+      "photo": "08284",
+      "truth": 18,
+      "prediction": 11
+    },
+    {
+      "index": 964,
+      "photo": "08585",
+      "truth": 27,
+      "prediction": 25
+    }
+  ]
+}

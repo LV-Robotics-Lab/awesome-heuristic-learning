@@ -1,0 +1,110 @@
+#pragma once
+
+#include <array>
+#include <atomic>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+
+namespace np {
+
+// Lock-free single-producer single-consumer ring buffer for zero-allocation sensor/action telemetry.
+// Shared identically between driving (camera/CAN) and robotics (camera/joint encoders).
+template <typename T, size_t Capacity>
+class SpscRingBuffer {
+  static_assert((Capacity & (Capacity - 1)) == 0 && Capacity >= 2, "Capacity must be power of two >= 2");
+
+ public:
+  bool push(const T& item) {
+    const size_t w = write_.load(std::memory_order_relaxed);
+    const size_t next = (w + 1) & (Capacity - 1);
+    if (next == read_.load(std::memory_order_acquire)) return false;
+    buf_[w] = item;
+    write_.store(next, std::memory_order_release);
+    return true;
+  }
+
+  bool pop(T& out) {
+    const size_t r = read_.load(std::memory_order_relaxed);
+    if (r == write_.load(std::memory_order_acquire)) return false;
+    out = buf_[r];
+    read_.store((r + 1) & (Capacity - 1), std::memory_order_release);
+    return true;
+  }
+
+  bool empty() const {
+    return read_.load(std::memory_order_acquire) == write_.load(std::memory_order_acquire);
+  }
+
+ private:
+  std::array<T, Capacity> buf_{};
+  alignas(64) std::atomic<size_t> write_{0};
+  alignas(64) std::atomic<size_t> read_{0};
+};
+
+// Generic actuator command abstraction:
+// For driving: dof[0]=curvature (1/m), dof[1]=accel (m/s^2), dof[2]=steer_torque [-1,1].
+// For robotics: dof[0..N-1]=joint position/velocity/torque targets.
+template <size_t MaxDof = 16>
+struct ActuatorCommand {
+  uint64_t timestamp_us = 0;
+  uint32_t num_dof = 0;
+  bool active = false;
+  bool emergency_stop = false;
+  std::array<float, MaxDof> dof{};
+};
+
+struct SafetyViolation {
+  bool nan_or_inf = false;
+  bool clamped = false;
+  bool watchdog_expired = false;
+};
+
+template <size_t MaxDof = 16>
+struct SafetyGuard {
+  std::array<float, MaxDof> min_val{};
+  std::array<float, MaxDof> max_val{};
+  std::array<float, MaxDof> max_rate{};  // max delta per second
+  uint64_t max_stale_us = 200'000;       // 200ms watchdog
+  std::array<float, MaxDof> prev_dof{};
+  uint64_t last_valid_us = 0;
+  bool has_prev = false;
+
+  SafetyViolation apply(ActuatorCommand<MaxDof>& cmd, float dt_sec, uint64_t now_us) {
+    SafetyViolation v{};
+    if (last_valid_us > 0 && now_us > last_valid_us + max_stale_us) {
+      v.watchdog_expired = true;
+      cmd.active = false;
+      cmd.emergency_stop = true;
+      cmd.dof.fill(0.0f);
+      return v;
+    }
+
+    for (uint32_t i = 0; i < cmd.num_dof && i < MaxDof; ++i) {
+      if (!std::isfinite(cmd.dof[i])) {
+        v.nan_or_inf = true;
+        cmd.active = false;
+        cmd.emergency_stop = true;
+        cmd.dof.fill(0.0f);
+        return v;
+      }
+      float x = cmd.dof[i];
+      if (has_prev && max_rate[i] > 0.0f && dt_sec > 0.0f) {
+        float max_delta = max_rate[i] * dt_sec;
+        float lo = prev_dof[i] - max_delta;
+        float hi = prev_dof[i] + max_delta;
+        if (x < lo) { x = lo; v.clamped = true; }
+        if (x > hi) { x = hi; v.clamped = true; }
+      }
+      if (x < min_val[i]) { x = min_val[i]; v.clamped = true; }
+      if (x > max_val[i]) { x = max_val[i]; v.clamped = true; }
+      cmd.dof[i] = x;
+      prev_dof[i] = x;
+    }
+    has_prev = true;
+    last_valid_us = now_us;
+    return v;
+  }
+};
+
+}  // namespace np

@@ -1,0 +1,48 @@
+.pywake-steering{--stage:clamp(436px,33vw,502px)}
+.pywake-steering .stage-head{justify-content:space-between}
+.pywake-steering .ws-mode{display:flex;gap:2px;flex-shrink:0;background:#101613;border-radius:7px;padding:3px}
+.pywake-steering .ws-mode button{display:inline-flex;background:transparent;font-size:13px;border:0;color:#bbcac3;border-radius:5px;padding:5px 9px}
+.pywake-steering .ws-mode button[aria-pressed=true]{color:#122a24;background:#a8ddc5}
+.pywake-steering .ws-inner{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) 46px 59px 36px}
+.pywake-steering .ws-sea{position:relative;min-height:0;overflow:hidden}
+.pywake-steering canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.pywake-steering canvas:active{cursor:grabbing}
+.pywake-steering .ws-clock,.pywake-steering .ws-key,.pywake-steering .ws-home{position:absolute;z-index:1;border-radius:6px;background:#051b22bf;color:#def6f5;font:12px/1.45 var(--mono);pointer-events:none}
+.pywake-steering .ws-clock{right:10px;bottom:9px;padding:4px 7px}
+.pywake-steering .ws-key{top:10px;left:11px;padding:6px 9px;display:grid;font-weight:400;line-height:1.5}
+.pywake-steering .ws-key b{font:600 13px/1.4 var(--sans,system-ui);color:#a7eed6}
+.pywake-steering .ws-home{bottom:9px;left:10px;pointer-events:auto;border:1px solid #e4fffc52;width:32px;height:32px;font:21px/1 system-ui}
+.pywake-steering .ws-home:hover{background:#1f5669}
+.pywake-steering .ws-strip{display:flex;align-items:center;padding:0 var(--rv-inset);gap:10px;background:#1c292b}
+.pywake-steering .ws-strip select{font:600 12px/1.3 var(--mono);padding:5px;color:#ffbf95;width:66px;border-color:#5a5750;background:#212a2a}
+.pywake-steering .ws-strip select:disabled{opacity:.9}
+.pywake-steering .ws-read{display:flex;flex:1;justify-content:space-around;align-items:center;font:13px/1.3 var(--mono);color:#e1f1ee;gap:5px}
+.pywake-steering .ws-trials{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;font-size:11px}
+.pywake-steering .ws-trials div{display:flex;flex-direction:column;color:#a9c3c7}
+.pywake-steering .ws-trials b{font-weight:600;color:#fff;font-size:12px}
+.pywake-steering .ws-trials .ws-best b,.pywake-steering .ws-trials .ws-best span{color:#ffb582}
+.pywake-steering .ws-meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:var(--rv-inset);gap:6px;align-content:center}
+.pywake-steering .ws-meters span{display:block;font:500 12px/1.35 var(--sans,system-ui);color:#b0bfb8}
+.pywake-steering .ws-meters output{font:500 clamp(18px,1.5vw,24px)/1.35 var(--mono);color:#e6f1ee}
+.pywake-steering .ws-meters div:last-child output{color:#9be0be}
+.pywake-steering .ws-meters div:last-child output.ws-down{color:#ffa478}
+.pywake-steering .ws-foot{padding:0 var(--rv-inset);display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff17;font-size:12px;gap:5px;color:#b9c6c0}
+.pywake-steering .ws-foot button{font-weight:500;font-size:12px;border:none;background:none;color:#ffab83;padding:5px 0}
+.pywake-steering .ws-foot label{display:flex;align-items:center;gap:6px}
+.pywake-steering .ws-foot input{margin:0;width:14px;height:14px;accent-color:#ff8044}
+.pywake-steering .ws-foot button:disabled{opacity:.45}
+@media(max-width:500px){
+  .pywake-steering .ws-mode button,.pywake-steering .stage-head select{font-size:12px;padding:5px 6px}
+  .pywake-steering .ws-strip{gap:6px;padding:0 7px}
+  .pywake-steering .ws-strip select{width:56px;font-size:11px}
+  .pywake-steering .ws-read{gap:2px;font-size:11px}
+  .pywake-steering .ws-trials{font-size:10px}
+  .pywake-steering .ws-meters span{font-size:11px}
+  .pywake-steering .ws-clock,.pywake-steering .ws-key{font-size:10px}
+}
+@media(max-width:355px){
+  .pywake-steering .ws-mode button{font-size:11px;padding:5px}
+  .pywake-steering .ws-trials{font-size:9px}
+  .pywake-steering .ws-meters span{font-size:10px}
+  .pywake-steering .ws-meters output{font-size:16px}
+}

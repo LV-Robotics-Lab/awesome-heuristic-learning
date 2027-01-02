@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','sentiment-zh','commands','tinytts','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','pulse-filter','flow','battery53','patch-antenna','hedo','tanks','envpool','anonymous-cube','star-ferry','rps'];
+const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','sentiment-zh','commands','tinytts','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','pulse-filter','pywake-steering','flow','battery53','patch-antenna','hedo','tanks','envpool','anonymous-cube','star-ferry','rps'];
 const choices=[
   ['?chess=king&chessAt=last#morue','7,866'],['?chess=dev&chessN=53&chessAt=last#chess-sense','10,000'],
   ['#eight-arms','14,584'],['?eaPlan=proposal&eaArm=2&eaTarget=0&eaAt=6&eaMesh=1&eaView=touch#eight-arms','14,584'],
@@ -26,6 +26,7 @@ const choices=[
   ['#hedo','24 × 24'],['?cloth=sphere#hedo','40 × 40'],
   ['#sentiment-zh','10,525'],
   ['#pulse-filter','507'],['?signal=clean#pulse-filter','5.681'],
+  ['#pywake-steering','192'],['?windSeed=7065#pywake-steering','5,840'],['?windSeed=lillgrund&windView=vane#pywake-steering','7,224'],
   ['#tinytts','13,696'],['#tts993','15,250'],['#hl-lab-parking','5.38'],['?parkRun=80000&parkRound=first#hl-lab-parking','27.2'],
   ['?omokBudget=512#omok-hl','40'],['?wiring=3#anonymous-cube','1,565'],['?sfRoute=997&sfTurn=25#star-ferry','600,000'],['?fashionIndex=12#fmnist-hl-reg','191'],
   ['?lidarCourse=corridor_3box&lidarSeed=813701#go2-lidar','211/220'],
@@ -64,6 +65,8 @@ const choices=[
   ['#acerola-cube','810'],['?turnSeed=10213&turnCase=push2#acerola-cube','810'],
   ['#photo-gate','v06'],['?pet=0&light=night#photo-gate','v06'],
   ['#monobow','A4'],['?mbCase=test05&mbTake=1&mbCue=end#monobow','A4'],
+  ['#nativepilot-so101','NativePilot'],['?npSeed=25&npCue=end#nativepilot-so101','NativePilot'],
+  ['#nano-sign','6,784'],['?signIndex=12#nano-sign','43,000'],
   ['#microduck-hl','4,102'],['?mhCase=r004852&mhTick=241#microduck-hl','4,102'],
   ['#microduck-zero','347,840'],['?duck=push320-251-back-3&duckTick=163#microduck-zero','133/168'],
   ['#microduck-kaiwen','1,836'],['?kwFit=after&kwPose=live22#microduck-kaiwen','414'],

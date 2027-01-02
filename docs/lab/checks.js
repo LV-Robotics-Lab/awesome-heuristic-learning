@@ -296,6 +296,11 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     'photo-gate/README.md','photo-gate/verified.json');
   if(id==='monobow')return row(t('One open string · 196 simulated conditions','单根空弦 · 196 种仿真条件'),t('The first bow stroke passed in 185 conditions. Nine took a second stroke and two needed a third. Chrome and native Python agreed on the number of stable windows and the verdict for all 209 attempts.','185 种情况第一弓通过，9 种需要第二弓，2 种需要第三弓。全部 209 弓中，Chrome 与原生 Python 判断的合格窗口数和通过结果均一致。'),t('The listener evaluates a single A4 tone after each stroke. Try test05 and check which feedback changes the second attempt.','监听器每弓结束后评估一个 A4 单音。试试 test05，观察哪些反馈改变了第二弓。'),
     'monobow/README.md','monobow/checks.json');
+  if(id==='nativepilot-so101')return row(t('NativePilot · SO-101 in MuJoCo','NativePilot · SO-101 仿真'),t('Chrome and native C++ with floating-point contraction disabled passed 49 of 50 randomized starts. Both missed #25. The default Apple Clang -O3 build also failed #27.','Chrome 与关闭浮点运算收缩的原生 C++ 版在 50 个随机开局中均通过 49 个，均未通过第 25 个。Apple Clang 默认 -O3 构建还在第 27 个开局失败。'),
+    t('For the same 5,108 observations, all state transitions matched and the largest joint target difference was below 0.00000024 rad. The policy sees noisy cube coordinates, gripper pose, joints and the position Jacobian.','5,108 组同观测测试的状态转移全部一致，关节目标最大偏差小于 0.00000024 弧度。输入为带噪方块坐标、夹爪位姿、关节读数与位置雅可比矩阵。'),
+    'nativepilot-so101/README.md','nativepilot-so101/checks.json');
+  if(id==='nano-sign')return row(t('Nano Sign Reader · 6,784 B of learned data','Nano Sign Reader · 6,784 B 学习数据'),t('The original program classified 966 of 1,000 demo images correctly. The instrumented copy returned the same labels and all 43,000 integer scores matched a separate computation.','原程序在 1,000 张演示图片中认对 966 张。记录中间值的版本输出完全相同，独立计算的 43,000 个整数类分也全部一致。'),t('The author reports 96.59% on 12,630 test photos. The browser exercise covers the 1,000 examples in the release.','作者报告 12,630 张测试图片上的准确率为 96.59%。浏览器复测覆盖公开的 1,000 张示例图。'),
+    'nano-sign/README.md','nano-sign/verified.json');
   if(id==='microduck-hl')return row('Microduck HL · DesertsP · MuJoCo 4.2.0',
     t('A 50 Hz C controller drives the robot in a 200 Hz simulation. The developer fitted some feedback gains to demonstrations from an ONNX policy.',
       'C 控制器以 50 Hz 驱动机器人，物理仿真频率为 200 Hz。开发者用 ONNX 策略的示范拟合了部分反馈增益。'),
@@ -1421,6 +1426,8 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('On 24 held-out denoising streams the mean absolute error fell from 11.073 to 5.681 with U. The browser and native Python agreed on all 576,000 detector decisions and to within 7 × 10⁻¹³ on 115,920 filtered readings.',
       '在 24 段降噪留出信号中，U 把平均绝对误差从 11.073 降到了 5.681。网页与原生 Python 的 576,000 次检测一致，115,920 次滤波输出误差均小于 7 × 10⁻¹³。'),
     'pulse-filter/README.md','pulse-filter/verified.json');
+  if(id==='pywake-steering')return row(t('5,840 B · Two wind farm controllers','5,840 B · 两组风场对照'),t('Over all 192 holdout3 farms, steering produced 3.16% more energy on average. The gain exceeded 0.001% in 188. On #7065, directly facing the wind won by 0.0011%.','留出集 3 的 192 个风场平均多发电 3.16%，其中 188 个的增益超过 0.001%。在第 7065 号风场，直接迎风多发电 0.0011%。'),t('In 7,224 paired intervals, the browser and native PyWake agreed within 0.000001 MW on total power. The two real layouts each show a simulated two-hour slice.','7,224 个配对时段内，浏览器与原生 PyWake 的总功率差小于 0.000001 兆瓦。两个实地布局各展示两小时仿真。'),
+    'pywake-steering/README.md','pywake-steering/verified.json');
   if(id==='tinytts')return row(t('tinyTTS · Two languages','tinyTTS · 中英文合成'),
     t('The 98,237-byte Python program synthesizes sound at 16 kHz. It reads the text and builds a waveform locally.',
       '98,237 字节的 Python 程序读取文字，在本机生成 16 kHz 波形。'),

@@ -1,0 +1,229 @@
+// Pure white-box C++23 SO-101 6-DOF contact manipulation policy (ZERO neural nets, ZERO force sensors).
+// Compiled by FTLC for Heuristic Learning iteration over real MuJoCo 4.2.0 contact physics.
+//
+// HL Round 1 insight (from MuJoCo contact pocket trace):
+//   SO-101 has an ASYMMETRIC jaw: the fixed finger sits right at `gripperframe`, while
+//   `moving_jaw_so101_v1` opens radially OUTWARD (+radial direction from base).
+//   Therefore, to descend cleanly around a 26mm cube without the fixed jaw bumping the top:
+//   1. Pull `gripperframe` BACK radially by ~18mm (so fixed jaw clears behind cube, open moving jaw
+//      clears in front of cube with q5 = 1.45 rad wide open).
+//   2. Descend to z = 0.015m, then close jaw (q5 = -0.10) while nudging +6mm forward to center pinch.
+//   3. Zero-force-sensor grasp verification: if q5 > 0.02 after close, cube is pinched; if q5 < -0.02
+//      (closed on empty air), reopen & retry cleanly!
+
+#include <algorithm>
+#include <cmath>
+
+#include "nativepilot/so101_sim.hpp"
+
+namespace {
+
+void ik_step_topdown(const So101Obs* o, const float target_xyz[3], float q_out[5],
+                     float max_step_m = 0.032f) {
+  float e[3] = {
+      target_xyz[0] - o->ee_pos[0],
+      target_xyz[1] - o->ee_pos[1],
+      target_xyz[2] - o->ee_pos[2],
+  };
+  float dist = std::hypot(e[0], e[1], e[2]);
+  float step_mag = std::min(dist, max_step_m);
+  float v[3] = {0.0f, 0.0f, 0.0f};
+  if (dist > 1e-5f) {
+    float s = step_mag / dist;
+    v[0] = e[0] * s;
+    v[1] = e[1] * s;
+    v[2] = e[2] * s;
+  }
+
+  float J[3][5];
+  for (int r = 0; r < 3; ++r)
+    for (int c = 0; c < 5; ++c)
+      J[r][c] = o->jac_pos[r * 5 + c];
+
+  constexpr float lam2 = 0.0020f;
+  float M[3][3] = {};
+  for (int i = 0; i < 3; ++i) {
+    for (int j = 0; j < 3; ++j) {
+      float sum = (i == j) ? lam2 : 0.0f;
+      for (int k = 0; k < 5; ++k) sum += J[i][k] * J[j][k];
+      M[i][j] = sum;
+    }
+  }
+
+  float c00 = M[1][1] * M[2][2] - M[1][2] * M[2][1];
+  float c01 = -(M[1][0] * M[2][2] - M[1][2] * M[2][0]);
+  float c02 = M[1][0] * M[2][1] - M[1][1] * M[2][0];
+  float det = M[0][0] * c00 + M[0][1] * c01 + M[0][2] * c02;
+  float inv_det = (std::fabs(det) > 1e-10f) ? (1.0f / det) : 0.0f;
+
+  float invM[3][3];
+  invM[0][0] = c00 * inv_det;
+  invM[0][1] = -(M[0][1] * M[2][2] - M[0][2] * M[2][1]) * inv_det;
+  invM[0][2] = (M[0][1] * M[1][2] - M[0][2] * M[1][1]) * inv_det;
+  invM[1][0] = invM[0][1];
+  invM[1][1] = (M[0][0] * M[2][2] - M[0][2] * M[2][0]) * inv_det;
+  invM[1][2] = -(M[0][0] * M[1][2] - M[0][2] * M[1][0]) * inv_det;
+  invM[2][0] = invM[0][2];
+  invM[2][1] = invM[1][2];
+  invM[2][2] = (M[0][0] * M[1][1] - M[0][1] * M[1][0]) * inv_det;
+
+  float y[3] = {
+      invM[0][0] * v[0] + invM[0][1] * v[1] + invM[0][2] * v[2],
+      invM[1][0] * v[0] + invM[1][1] * v[1] + invM[1][2] * v[2],
+      invM[2][0] * v[0] + invM[2][1] * v[1] + invM[2][2] * v[2],
+  };
+
+  float dq[5] = {};
+  for (int j = 0; j < 5; ++j) {
+    dq[j] = J[0][j] * y[0] + J[1][j] * y[1] + J[2][j] * y[2];
+  }
+
+  // Nullspace: maintain top-down vertical wrist pitch (q1 + q2 + q3 ~ 1.57) and zero wrist_roll
+  float pitch_err = 1.57f - (o->q[1] + o->q[2] + o->q[3]);
+  float q_bias[5] = {0.0f, 0.08f * pitch_err, 0.08f * pitch_err, 0.22f * pitch_err, -0.35f * o->q[4]};
+  float Jb[3] = {};
+  for (int r = 0; r < 3; ++r)
+    for (int c = 0; c < 5; ++c)
+      Jb[r] += J[r][c] * q_bias[c];
+  float invJb[3] = {
+      invM[0][0] * Jb[0] + invM[0][1] * Jb[1] + invM[0][2] * Jb[2],
+      invM[1][0] * Jb[0] + invM[1][1] * Jb[1] + invM[1][2] * Jb[2],
+      invM[2][0] * Jb[0] + invM[2][1] * Jb[1] + invM[2][2] * Jb[2],
+  };
+  for (int j = 0; j < 5; ++j) {
+    float proj = J[0][j] * invJb[0] + J[1][j] * invJb[1] + J[2][j] * invJb[2];
+    dq[j] += (q_bias[j] - proj);
+    q_out[j] = o->q[j] + std::clamp(dq[j], -0.24f, 0.24f);
+  }
+}
+
+inline void radial_unit(float x, float y, float& ux, float& uy) {
+  // Base shoulder pan pivot sits around (0.039, 0.0)
+  float rx = x - 0.039f;
+  float ry = y;
+  float r = std::hypot(rx, ry);
+  ux = (r > 1e-4f) ? (rx / r) : 1.0f;
+  uy = (r > 1e-4f) ? (ry / r) : 0.0f;
+}
+
+}  // namespace
+
+extern "C" So101Act so101_policy(const So101Obs* o) {
+  So101Act act{};
+  act.next_stage = o->stage;
+  act.next_stage_steps = o->stage_steps + 1;
+
+  // Radial unit vector at cube and at target (accounts for SO-101 asymmetric moving jaw!)
+  float rux = 1.0f, ruy = 0.0f;
+  radial_unit(o->obj_pos[0], o->obj_pos[1], rux, ruy);
+  float tux = 1.0f, tuy = 0.0f;
+  radial_unit(o->target_pos[0], o->target_pos[1], tux, tuy);
+
+  // Pull gripperframe back 19mm radially so fixed jaw clears behind cube and open moving jaw clears in front
+  constexpr float JAW_BACK_OFF = 0.019f;
+  // Compliant pinch setpoint (cube sits at q5 ~ 0.10..0.15 rad; -0.04 gives firm grip without instability)
+  constexpr float JAW_PINCH = -0.04f;
+  (void)tux;
+  (void)tuy;
+
+  float goal[3] = {o->ee_pos[0], o->ee_pos[1], o->ee_pos[2]};
+  float jaw_cmd = 1.45f;
+  float max_step = 0.032f;
+
+  auto dist_to = [&](const float g[3]) {
+    return std::hypot(o->ee_pos[0] - g[0], o->ee_pos[1] - g[1], o->ee_pos[2] - g[2]);
+  };
+
+  // Closed-loop visual servoing when holding cube: move ee so ACTUAL cube center lands on target_pos!
+  float hold_dx = o->target_pos[0] - o->obj_pos[0];
+  float hold_dy = o->target_pos[1] - o->obj_pos[1];
+  float hold_xy_err = std::hypot(hold_dx, hold_dy);
+
+  if (o->stage == 0) {
+    // Stage 0: Hover 75mm above asymmetric grasp pocket with jaw wide open
+    goal[0] = o->obj_pos[0] - JAW_BACK_OFF * rux;
+    goal[1] = o->obj_pos[1] - JAW_BACK_OFF * ruy;
+    goal[2] = 0.080f;
+    jaw_cmd = 1.45f;
+    if (dist_to(goal) < 0.010f && o->q[5] > 1.25f && o->stage_steps > 6) {
+      act.next_stage = 1;
+      act.next_stage_steps = 0;
+    }
+  } else if (o->stage == 1) {
+    // Stage 1: Descend straight down into open-jaw pocket (z = 0.015m)
+    goal[0] = o->obj_pos[0] - JAW_BACK_OFF * rux;
+    goal[1] = o->obj_pos[1] - JAW_BACK_OFF * ruy;
+    goal[2] = 0.015f;
+    jaw_cmd = 1.45f;
+    max_step = 0.022f;
+    if (dist_to(goal) < 0.006f || o->stage_steps > 35) {
+      act.next_stage = 2;
+      act.next_stage_steps = 0;
+    }
+  } else if (o->stage == 2) {
+    // Stage 2: Close jaw compliantly while holding z=0.015m; moving jaw sweeps cube onto fixed jaw
+    goal[0] = o->obj_pos[0] - 0.015f * rux;
+    goal[1] = o->obj_pos[1] - 0.015f * ruy;
+    goal[2] = 0.015f;
+    jaw_cmd = JAW_PINCH;
+    max_step = 0.012f;
+    if (o->stage_steps >= 22) {
+      // Zero-force-sensor grasp check: a pinched 26mm cube stops jaw above q5 > 0.02 rad!
+      if (o->q[5] < 0.015f && o->t_sec < 3.5f) {
+        act.next_stage = 0;
+        act.next_stage_steps = 0;
+      } else {
+        act.next_stage = 3;
+        act.next_stage_steps = 0;
+      }
+    }
+  } else if (o->stage == 3) {
+    // Stage 3: Lift straight up to z = 0.105m (clears 35mm divider with >60mm margin!)
+    goal[0] = o->ee_pos[0];
+    goal[1] = o->ee_pos[1];
+    goal[2] = 0.108f;
+    jaw_cmd = JAW_PINCH;
+    max_step = 0.022f;
+    if (o->ee_pos[2] > 0.095f || o->stage_steps > 35) {
+      act.next_stage = 4;
+      act.next_stage_steps = 0;
+    }
+  } else if (o->stage == 4) {
+    // Stage 4: Visual-servo transport so ACTUAL cube aligns above target_pos over divider
+    goal[0] = o->ee_pos[0] + hold_dx;
+    goal[1] = o->ee_pos[1] + hold_dy;
+    goal[2] = 0.108f;
+    jaw_cmd = JAW_PINCH;
+    max_step = 0.024f;
+    // Closed-loop slip recovery: if cube dropped before crossing divider, reopen and re-grasp!
+    if (o->obj_pos[2] < 0.035f && o->stage_steps > 8 && o->t_sec < 3.5f) {
+      act.next_stage = 0;
+      act.next_stage_steps = 0;
+    } else if (hold_xy_err < 0.007f || o->stage_steps > 60) {
+      act.next_stage = 5;
+      act.next_stage_steps = 0;
+    }
+  } else if (o->stage == 5) {
+    // Stage 5: Soft visual-servo descent until cube bottom kisses table (zero crunch!)
+    goal[0] = o->ee_pos[0] + hold_dx;
+    goal[1] = o->ee_pos[1] + hold_dy;
+    goal[2] = o->ee_pos[2] + (0.018f - o->obj_pos[2]);
+    jaw_cmd = JAW_PINCH;
+    max_step = 0.012f;
+    if ((o->obj_pos[2] < 0.023f && hold_xy_err < 0.009f) || o->stage_steps > 45) {
+      act.next_stage = 6;
+      act.next_stage_steps = 0;
+    }
+  } else {
+    // Stage 6: Open jaw cleanly in place for 0.24s, then lift straight up clear of cube (z = 0.105m)
+    goal[0] = o->ee_pos[0];
+    goal[1] = o->ee_pos[1];
+    goal[2] = (o->stage_steps < 12) ? o->ee_pos[2] : 0.105f;
+    jaw_cmd = 1.45f;
+    max_step = 0.025f;
+  }
+
+  ik_step_topdown(o, goal, act.q_target, max_step);
+  act.q_target[5] = jaw_cmd;
+  return act;
+}

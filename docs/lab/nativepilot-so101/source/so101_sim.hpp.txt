@@ -1,0 +1,57 @@
+#pragma once
+
+#include <cstdint>
+#include <string>
+
+extern "C" {
+
+// Observation exposed to SO-101 pure-C++ policy (zero force sensors, mimicking real SO-101 + camera)
+struct So101Obs {
+  float q[6];          // joint angles: pan, lift, elbow, wrist_flex, wrist_roll, gripper (rad)
+  float qd[6];         // joint velocities (rad/s)
+  float ee_pos[3];     // gripperframe 3D position in world frame (m)
+  float ee_xmat[9];    // gripperframe 3x3 rotation matrix (row-major)
+  float jac_pos[15];   // 3x5 position Jacobian of gripperframe wrt joints 0..4 (row-major)
+  float jac_rot[15];   // 3x5 orientation Jacobian of gripperframe wrt joints 0..4 (row-major)
+  float obj_pos[3];    // noisy camera-observed cube 3D position (m)
+  float target_pos[3]; // target placement center (x, y, z) on table (m)
+  float divider_y;     // y-coordinate of 35mm center divider wall (0.0m)
+  float t_sec;         // episode time (s)
+  int32_t stage;       // policy FSM state persisted across steps
+  int32_t stage_steps; // helper counter persisted across steps
+};
+
+struct So101Act {
+  float q_target[6];   // position targets for STS3215 servos (clamped by SafetyGuard<6>)
+  int32_t next_stage;
+  int32_t next_stage_steps;
+};
+
+using So101PolicyFn = So101Act (*)(const So101Obs*);
+
+}  // extern "C"
+
+namespace np {
+
+struct So101EpisodeReport {
+  int seed = 0;
+  bool success = false;
+  bool lifted = false;
+  bool reward_hack_dragged = false;
+  bool dropped_or_missed = false;
+  bool timed_out = false;
+  float max_obj_z_mm = 0.0f;
+  float final_xy_err_mm = 0.0f;
+  float final_z_mm = 0.0f;
+  float final_obj_speed = 0.0f;
+  float cube_mass_g = 30.0f;
+  float cube_friction = 1.2f;
+  float duration_s = 0.0f;
+  std::string failure_reason;
+};
+
+// Runs a real MuJoCo 4.2.0 rigid-body contact episode on the official 6-DOF SO-101 arm.
+// Dynamically loads libmujoco.4.2.0.dylib via dlopen so both clang++ and ftlc compile in ~50 ms!
+So101EpisodeReport run_so101_episode(So101PolicyFn policy, int seed, bool domain_rand = true);
+
+}  // namespace np

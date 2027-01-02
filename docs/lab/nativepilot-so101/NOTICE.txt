@@ -1,0 +1,27 @@
+Third-Party Notices & Attributions
+==================================
+
+NativePilot interacts with or adapts algorithms from the following open-source projects
+(none of their large binary weights, meshes, or frameworks are committed to this repository;
+see scripts/fetch_assets.sh for reproducible download):
+
+1. openpilot — https://github.com/commaai/openpilot
+   License: MIT License (Copyright (c) 2018, Comma.ai, Inc.)
+   Used for: reference perception/control math, camera calibration matrices, and pretrained
+   driving_supercombo.onnx / dmonitoring_model.onnx weights fetched by scripts/fetch_assets.sh.
+
+2. tinygrad — https://github.com/tinygrad/tinygrad
+   License: MIT License
+   Used offline only in tools/export_aot.py to compile ONNX graphs into static .npk bundles.
+
+3. MuJoCo — https://github.com/google-deepmind/mujoco
+   License: Apache License 2.0
+   Dynamically loaded at runtime via dlopen in src/sim/so101_mujoco_sim.cpp.
+
+4. SO-ARM100 / SO-101 — https://github.com/TheRobotStudio/SO-ARM100
+   License: Apache License 2.0
+   Official SO-101 MJCF model and STL meshes fetched by scripts/fetch_assets.sh.
+
+5. SDL3 — https://github.com/libsdl-org/SDL
+   License: zlib License
+   Used for optional real-time HUD display in src/app/replay_hud.cpp.

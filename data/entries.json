@@ -14082,6 +14082,37 @@
     }
   },
   {
+    "id": "nano-sign",
+    "name": [
+      "Nano Sign Reader · Traffic signs",
+      "Nano Sign Reader · 交通标志识别"
+    ],
+    "category": "recognition",
+    "author": "Sai Kham Hein",
+    "year": 2027,
+    "summary": [
+      "A traffic sign classifier combines edge directions with red and blue contrast. Mirrored filters help it distinguish left and right turns.",
+      "交通标志分类器同时看边缘方向和红蓝对比，利用镜像滤波器区分向左和向右转弯。"
+    ],
+    "detail": [
+      "The author reports 12,199 correct predictions on 12,630 GTSRB test photos across 43 classes (96.59%). The 6,784 bytes count learned data only. The interactive release contains 1,000 of those photos and a WebAssembly binary.",
+      "作者报告在 GTSRB 的 43 类、12,630 张测试图中认对 12,199 张（96.59%）。6,784 字节只计学习得到的参数。互动演示公开了其中 1,000 张照片和 WebAssembly 推理程序。"
+    ],
+    "links": {
+      "Demo": "https://saikhamhein.github.io/posts/experiment-07-traffic-signs/",
+      "Runtime": "https://github.com/saikhamhein/saikhamhein.github.io/blob/cca1e815a575ca38c9c008d794211ac0f78570f6/posts/experiment-07-traffic-signs/index.html",
+      "X": "https://x.com/saikhamhein/status/2139286738984198392"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/saikhamhein/status/2139286738984198392",
+      "why": [
+        "The author cites Weng’s Heuristic Learning as inspiration. The demo documents learned filters and inference, leaving the optimization procedure unspecified.",
+        "作者明确提到受翁家翌的启发式学习启发。演示介绍了学得的滤波器和推理过程，未说明具体优化方式。"
+      ]
+    }
+  },
+  {
     "id": "tinyvision-walker",
     "category": "recognition",
     "name": [

@@ -39,6 +39,7 @@ const programs={
   'kori-five':{label:['11M-ACT','11M-ACT'],dir:'kori',physics:'mj42',runtime:'python',finish:true},
   'one-miss':{label:['Panda · Throw','Panda · 投球'],dir:'throw',physics:'mj42',custom:true,finish:true},
   'make-it-miss':{label:['Misakago · Five','Misakago · 五项'],dir:'missfive',physics:'mj42',runtime:'python',custom:true,finish:true},
+  'nativepilot-so101':{label:['SO-101 · NativePilot','SO-101 · NativePilot'],dir:'nativepilot-so101',custom:true},
   so101:{label:['SO-101 · Two tasks','SO-101 · 两项任务'],dir:'so101',custom:true},
   'bimanual-hl':{label:['Metal + PiPER · Lid','Metal + PiPER · 开盖'],dir:'bimanual-hl',custom:true},
   'libero-67kb':{label:['LIBERO · Moving targets','LIBERO · 移动目标'],dir:'libero67',custom:true},
