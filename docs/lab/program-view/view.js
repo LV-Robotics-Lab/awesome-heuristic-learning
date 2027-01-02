@@ -41,6 +41,9 @@ function layout(t,svg,s){
 export function mountFrame({panel,tr,svg},spec){
   css(new URL('./style.css',import.meta.url));css(spec.style);
   panel.innerHTML=layout(tr,svg,spec);
+  // The frame can outlive an asset request, even when the experiment can't start.
+  panel.querySelector('.notes').onclick=()=>window.dispatchEvent(
+    new CustomEvent('notes',{detail:spec.noteId||spec.id}));
 }
 
 export function view({panel,signal,svg,tr:t,pretty,...extras},s){
@@ -316,7 +319,6 @@ export function view({panel,signal,svg,tr:t,pretty,...extras},s){
     if(mode==='raw')return showMode('trace');
     rawChoice.value=bench.dataset.file;showMode('raw');
   };
-  $('.notes').onclick=()=>window.dispatchEvent(new CustomEvent('notes',{detail:s.noteId||s.id}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&intent&&!pend)schedule()},{signal});
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&bench.classList.contains('expanded')&&!e.defaultPrevented)resize.click();

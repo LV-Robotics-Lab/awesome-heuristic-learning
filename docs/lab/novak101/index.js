@@ -1,4 +1,4 @@
-import {mountFrame,view,tag} from '../program-view/view.js?v=novak1';
+import {mountFrame,view,tag} from '../program-view/view.js?v=notes1';
 import {home,inspected,manifest,originals} from './sources.js';
 import {program,describe,label,fmt,verdict} from './guide.js';
 import {sensor,instruments,score} from './inspect.js';

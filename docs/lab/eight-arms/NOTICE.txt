@@ -1,0 +1,66 @@
+Eight Arms in the browser
+
+Use the cuArms benchmark material and its derivatives for non-commercial
+research and evaluation only. The NVIDIA License and the component terms
+below apply independently of the license of the surrounding website.
+
+Eight Arms
+https://github.com/robotlearning1234/eight-arms/tree/519ad928d0720bf5acde4689d128479584b2d08e
+
+The Eight Arms authors release their programs, results and text under the
+Apache License 2.0. See Apache-2.0.txt. The numbered text files in source/
+are unchanged snapshots. source.json lists the original paths in order.
+The gallery ports the environment and scoring loops in cell.mjs and
+reference.mjs, and a deterministic subset of the short planner in
+proposal.mjs. The bridge in tools/eight-arms adds millisecond contact and
+hold checks to the WebAssembly build. The UI adds instrumentation, color,
+camera controls, step inspection and links to the original source. The
+saved command arrays have been repacked without changing the velocities.
+
+RoboBallet
+Copyright 2025 Google LLC
+https://doi.org/10.1126/scirobotics.ads1204
+https://github.com/robotlearning1234/eight-arms/tree/519ad928d0720bf5acde4689d128479584b2d08e/env/roboballet
+
+The environment code is under Apache 2.0. See RoboBallet-LICENSE.txt
+and RoboBallet-README.md. The other RoboBallet materials, including
+targets, workpiece geometry and Panda meshes, are under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+The gallery compiles the MuJoCo models, stores compressed cell deltas,
+reindexes the visual meshes and changes render colors. The WebAssembly
+collision engine evaluates the released collision geometry. No
+endorsement by Google LLC is implied.
+
+cuArms
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+https://github.com/NVlabs/cuarms/tree/6589fad02f128ff5803caa588f22c9693ab17266
+https://github.com/NVlabs/cuarms/blob/6589fad02f128ff5803caa588f22c9693ab17266/THIRD_PARTY_NOTICES.md
+
+See data/LICENSE.txt for the complete NVIDIA License. The cuArms material
+and derivatives included in data/ are distributed under that license.
+They may only be used for non-commercial research or evaluation, subject
+to the terms and exceptions in the license. This applies to the cuArms
+parts of the repacked cell definitions, models and comparison inputs.
+Google's targets and workpiece boxes retain their CC BY 4.0 attribution.
+data/CREDITS.md is the original Eight Arms data notice. It explains
+that the authors state no separate terms for the ten saved trajectories.
+The gallery rearranges their time and angle samples into byte lanes and
+compresses them losslessly. It does not bundle the cuArms solver.
+
+Runtime components
+
+The gallery compiles the MuJoCo 3.3.4 engine and libccd into engine.bin
+using WASI SDK 35 and a local C bridge. The upstream C sources are
+unchanged. The respective notices are included with this directory.
+
+MuJoCo, Apache 2.0, MuJoCo-LICENSE.txt
+https://github.com/google-deepmind/mujoco/tree/3.3.4
+
+libccd, BSD, libccd-LICENSE.txt
+https://github.com/danfis/libccd/tree/7931e764a19ef6b21b443376c699bbc9c6d4fba8
+
+WASI and LLVM runtime notices, WASI-LICENSE.txt
+https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-35
+
+Three.js and OrbitControls, MIT, ../vendor/three-LICENSE.txt
+https://github.com/mrdoob/three.js

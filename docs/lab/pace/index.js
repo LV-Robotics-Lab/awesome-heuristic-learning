@@ -1,4 +1,4 @@
-import {mountFrame,tag} from '../program-view/view.js';
+import {mountFrame,tag} from '../program-view/view.js?v=notes1';
 import {local,osc} from './load.js';
 import {versions,lanes,modes,seeds} from './physics.js';
 import {stage} from './scene.js';

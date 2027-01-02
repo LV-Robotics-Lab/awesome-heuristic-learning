@@ -1,0 +1,11 @@
+scene,method,samples,contacts_ms,peak_ms,solved_native,solved_browser,home,time_s,bins_native,bins_browser,deepest_mm_native,deepest_mm_browser,max_angle_error_rad,max_depth_error_m
+cuarms0,"published cuArms path, RoboBallet mesh audit",12572,41,8695,40,40,True,12.57,4,4,7.29,7.29,0,5.707240235963695e-16
+cuarms1,"published cuArms path, RoboBallet mesh audit",16526,0,,40,40,True,16.53,0,0,-0.0,0,0,0
+cuarms2,"published cuArms path, RoboBallet mesh audit",15562,339,7362,40,40,True,15.56,6,6,11.12,11.12,0,5.360295540768334e-16
+cuarms3,"published cuArms path, RoboBallet mesh audit",13095,46,8078,40,40,True,13.09,3,3,5.01,5.01,0,3.916138247017642e-16
+cuarms4,"published cuArms path, RoboBallet mesh audit",16791,0,,40,40,True,16.79,0,0,-0.0,0,0,0
+cuarms5,"published cuArms path, RoboBallet mesh audit",10778,58,1322,40,40,True,10.78,4,4,6.62,6.62,0,5.525094270986131e-16
+cuarms6,"published cuArms path, RoboBallet mesh audit",15224,537,6698,40,40,True,15.22,8,8,5.2,5.2,0,4.441027623772187e-16
+cuarms7,"published cuArms path, RoboBallet mesh audit",12004,101,8845,40,40,True,12,6,6,6.83,6.83,0,4.440892098500626e-16
+cuarms8,"published cuArms path, RoboBallet mesh audit",11530,45,9188,40,40,True,11.53,3,3,1.33,1.33,0,4.753142324176451e-16
+cuarms9,"published cuArms path, RoboBallet mesh audit",14862,1657,1196,40,40,True,14.86,24,24,13.05,13.05,0,5.672545766444159e-16

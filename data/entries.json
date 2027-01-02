@@ -494,21 +494,20 @@
       "八条机械臂在同一处工位访问四十个目标。每次停稳时都留有空隙，途中也可能相撞。"
     ],
     "links": {
-      "Code": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/planner_short/policy.py",
-      "Project": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/README.md",
-      "Development": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/reproduce/authoring/README.md",
-      "Protocol": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/REPRODUCE.md",
-      "Results": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/results/planner_repeats.jsonl",
-      "Short planner": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/results/planner_short_repeats.jsonl",
-      "Baseline": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/results/cuarms_baseline.jsonl",
+      "Code": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/planner_short/policy.py",
+      "Project": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/README.md",
+      "Development": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/reproduce/authoring/README.md",
+      "Protocol": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/REPRODUCE.md",
+      "Results": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/results/planner_repeats.jsonl",
+      "Short planner": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/results/planner_short_repeats.jsonl",
+      "Baseline": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/results/cuarms_baseline.jsonl",
       "cuArms": "https://github.com/NVlabs/cuarms/tree/6589fad02f128ff5803caa588f22c9693ab17266",
       "X": "https://x.com/CongWangAI/status/2138738569879458233",
       "Timing": "https://x.com/CongWangAI/status/2138738573285429564",
       "Code post": "https://x.com/CongWangAI/status/2138738575143219522",
       "Contacts": "https://x.com/CongWangAI/status/2138738571712565425",
       "Dwell fix": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/planner_short/policy.py#L95-L105",
-      "Updated runs": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/results/planner_short_repeats.jsonl",
-      "Updated comparison": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/README.md#L7-L20"
+      "Browser checks": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/eight-arms"
     },
     "detail": [
       "Both planners reached all 400 targets in every pass. Motion alone averaged 8.29 s for the full planner and 13.27 s for the revised short one. The team measured 13.89 s for cuArms under different constraints. Mesh checks at 1 ms found contacts on eight schedules its sphere model accepted. The 12 layouts used to select versions gave 435 and 424 to 426 hits out of 484.",
@@ -516,12 +515,16 @@
     ],
     "scope": {
       "kind": "loop",
-      "source": "https://github.com/robotlearning1234/eight-arms/blob/6847e08a915e596252cbdf7e296205c918174f3b/reproduce/authoring/README.md",
+      "source": "https://github.com/robotlearning1234/eight-arms/blob/519ad928d0720bf5acde4689d128479584b2d08e/reproduce/authoring/README.md",
       "why": [
         "The initial planner missed contacts between 100 ms steps. GPT-6.3 Astra repaired the program with a finer check and wrote a short variant. Claude later revised both using ablations and timing tests.",
         "初版规划器漏掉了两个 100 毫秒检查点之间的碰撞。GPT-6.3 Astra 根据更细的检查修复程序，并另写短版。Claude 再结合消融和计时试验修改两版。"
       ]
-    }
+    },
+    "note": [
+      "Try sending two arms to the same target, one at a time. Panda 6 has a clear route to T0. Panda 2 can reach the pose, but its first path clips an obstacle. The browser also checks all eight arms moving together from stored commands. The cuArms data is for non-commercial research and evaluation only.",
+      "让第 6 臂和第 2 臂各自尝试目标 T0。第 6 臂的路径畅通。第 2 臂能摆出目标姿态，但第一条路径中途发生接触。浏览器也能用存档指令推进八臂协作，逐步核对碰撞。cuArms 数据仅供非商业研究和评估。"
+    ]
   },
   {
     "id": "myo-reach",
@@ -13536,6 +13539,49 @@
       "why": [
         "The author cites Weng and calls this heuristic learning. The workflow feeds observations from failed deliveries back into code generation.",
         "作者引用翁家翌的工作，明确称其为启发式学习。失败送货时的观测会反馈给程序生成环节。"
+      ]
+    }
+  },
+  {
+    "id": "rulf-go2",
+    "name": [
+      "Rulf Go2 Lab · Recovery after two pushes",
+      "Rulf Go2 Lab · 两次侧推后的恢复"
+    ],
+    "category": "control",
+    "author": "Ying Zhang · Rulf Go2 Lab",
+    "year": 2027,
+    "summary": [
+      "One correction lets Go2 climb a 45 mm step on walk A but ruins walk B. At 3.132 s, the controller can separate them by how much its pitch rate changed over the last 32 ms.",
+      "同一个纠偏动作让 Go2 在 A 局走过 45 毫米台阶，却让 B 局失去平衡。到 3.132 秒，控制器可以用过去 32 毫秒的俯仰角速度变化区分两局。"
+    ],
+    "detail": [
+      "A reads 536 mrad/s and B reads 555. A cutoff of 546 selects the correction only on A. Both walks pass. On C, a later adjustment gets the robot 681 mm down the track. It still fails because its recovery tilt reaches 243 mrad, above the 200 mrad limit.",
+      "A 和 B 的读数分别为 536 和 555 毫弧度每秒。阈值设为 546，只修正 A，两局都通过。C 局稍后再出手能走到 681 毫米，但恢复期倾角达到 243 毫弧度，超过 200 的上限，仍然失败。"
+    ],
+    "note": [
+      "The team kept V29 after the new cutoff tied it at 975 passes in 1,024 fresh trials. A separate archive pairs each start with and without pushes. On a 30 mm step, V20 passed both walks on 822 of 1,024 targeted starts and V29 on 839. All tests use MuJoCo.",
+      "新阈值和 V29 在另一组 1,024 次测试中各通过 975 次，团队保留了 V29。另一份归档在每个开局分别测试无推力和两次侧推。在 30 毫米台阶的 1,024 个专项开局中，V20 两局都通过的有 822 组，V29 有 839 组。测试均为 MuJoCo 仿真。"
+    ],
+    "links": {
+      "Code": "https://github.com/amingclawdev/rulf-go2-lab/tree/f7e7e3c6615a291b92405c715288e6b2d71164eb",
+      "Feedback": "https://github.com/amingclawdev/rulf-go2-lab/blob/f7e7e3c6615a291b92405c715288e6b2d71164eb/feedback/README.md",
+      "Policy": "https://github.com/amingclawdev/rulf-go2-lab/blob/f7e7e3c6615a291b92405c715288e6b2d71164eb/decision.py",
+      "Scoring": "https://github.com/amingclawdev/rulf-go2-lab/blob/f7e7e3c6615a291b92405c715288e6b2d71164eb/engine/runtime35.py#L103-L148",
+      "Workshop": "https://github.com/amingclawdev/rulf-go2-lab/blob/f7e7e3c6615a291b92405c715288e6b2d71164eb/WORKSHOP.md",
+      "Paired trials": "https://github.com/amingclawdev/rulf-go2-lab/blob/f7e7e3c6615a291b92405c715288e6b2d71164eb/archive37/README.md",
+      "Project": "https://rulf.dev/go2/",
+      "Video": "https://github.com/amingclawdev/rulf-go2-lab/releases/download/v4/rulf-go2-en-technical.mp4",
+      "X": "https://x.com/aming_inAI/status/2139146019728249308",
+      "中文原帖": "https://x.com/aming_inAI/status/2139146463221563514",
+      "Paper": "https://doi.org/10.5281/zenodo.25872821"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/amingclawdev/rulf-go2-lab/blob/f7e7e3c6615a291b92405c715288e6b2d71164eb/feedback/README.md",
+      "why": [
+        "The team calls this heuristic learning. A model chose a rule from measured alternatives. Go2 runs the resulting controller without a language model.",
+        "作者称之为启发式学习。模型依据不同动作的实测结果选择规则，Go2 运行控制器时无需语言模型。"
       ]
     }
   }

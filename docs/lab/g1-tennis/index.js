@@ -1,4 +1,4 @@
-import {mountFrame} from '../program-view/view.js';
+import {mountFrame} from '../program-view/view.js?v=notes1';
 import {layout,court} from './court.js';
 import {program,source,fmt,reason} from './program.js';
 import {pins} from './pins.js';

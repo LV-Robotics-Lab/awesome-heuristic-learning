@@ -8,6 +8,8 @@ const base=process.argv[2]||'http://127.0.0.1:4198/';
 const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','rps'];
 const choices=[
   ['?chess=king&chessAt=last#morue','7,866'],['?chess=dev&chessN=53&chessAt=last#chess-sense','10,000'],
+  ['#eight-arms','14,584'],['?eaPlan=proposal&eaArm=2&eaTarget=0&eaAt=6&eaMesh=1&eaView=touch#eight-arms','14,584'],
+  ['?eaCell=cuarms9&eaPlan=cuarms&eaAt=1196&eaArm=1&eaMesh=1&eaView=touch#eight-arms','138,944'],
   ['#baxter','1,468'],['?rack=m0594&bxAt=check#baxter','1,468'],['?rackMM=625&bxAt=straight#baxter','1,468'],
   ['#skydio','3,600'],['?height=30#skydio','236'],['?height=100#skydio','3,600'],
   ['?airTask=dynamic_lidar#flight-lab','276,814'],['?airTask=static_depth#flight-lab','7.570'],
@@ -110,7 +112,8 @@ const choices=[
 ];
 const browser=await chromium.launch({headless:true,channel:process.env.HP_BROWSER||undefined,
   args:['--enable-unsafe-swiftshader']});
-let count=0;
+let count=0,details=0;
+const missed=new Set();
 try{
   const page=await browser.newPage({reducedMotion:'reduce'});
   const errors=[];
@@ -178,6 +181,15 @@ try{
         assert.ok(u.startsWith(prefix)&&existsSync(new URL('../'+u.slice(prefix.length).split('#')[0],import.meta.url)),u);
       await button.press('Escape');
       await box.waitFor({state:'hidden'});
+      const item=await page.evaluate(()=>{
+        const b=document.querySelector('.lab-note button.notes');
+        if(!b||!b.getClientRects().length)return null;
+        b.click();
+        const title=document.querySelector('dialog[open] #dialog-title');
+        return title?.textContent.trim()||false;
+      });
+      if(item===false)missed.add(url.hash);
+      if(item)details++;
       count++;
     }
   }
@@ -316,5 +328,7 @@ try{
   }
   console.log('Checked discussion sources, runnable filters and hardware links in both languages.');
   assert.deepEqual(errors,[]);
+  console.log('Checked',details,'project detail buttons.');
+  assert.deepEqual([...missed],[],'Missing project notes on '+[...missed].join(', '));
   console.log('Verified',count,'routes and widths with one row of',tasks.length,'tasks.');
 }finally{await browser.close()}
