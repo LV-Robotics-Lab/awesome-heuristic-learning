@@ -175,6 +175,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The browser runs the Python controllers with NumPy and a 2D implementation of this scenario. Scoring stops at first contact with the goal. Swapping mass on the same start is a separate local test. Its 1,024 trajectories also matched native VMAS.',
       '浏览器用 NumPy 运行 Python 策略，按此场景的二维物理方程推进。箱子首次接触目标即停止计分。保持开局不变、交换箱重是额外的本地对照，另 1,024 条轨迹也与原生 VMAS 一致。'),
     'transport/README.md','transport/results.csv');
+  if(id==='muse-rover')return row('Muse Rover',
+    t('The browser checks five original Go files, compiles them locally and records the simulated trip. The camera supplies 61 obstacle edges and target cues. The 3D room illustrates the geometry.',
+      '浏览器校验五个原始 Go 文件，在本机编译并记录仿真行程。相机提供 61 列障碍物边缘和目标线索。三维房间用于展示几何关系。'),
+    t('Native and browser runs agreed on success in 1,426 of 1,430 cases. For v62, a +0.05 offset on obstacle rows reduced success from 100/100 to 10/100 on the same starts within ±75°.',
+      '原生程序与浏览器在 1,430 组对照中有 1,426 组成功判定一致。v62 在相同的 ±75° 开局下，障碍物底边读数偏移 +0.05 后，成功数从 100/100 降为 10/100。'),
+    'rover/README.md','rover/results/summary.md');
   if(id==='mmpga')return row(t('MMPGA · Pick and place headphones','MMPGA · 移放耳机'),
     t('The original Python planner uses exact simulator state. This task uses its first two plans, solved offline. A port of its controller drives the complete MuJoCo 4.2 scene in the browser at 500 Hz. The headset touches the jaws through one 30 g box.',
       '原作 Python 规划器读取精确仿真状态。这里使用原生离线求出的前两份计划，浏览器用移植的控制器在原版 MuJoCo 4.2 场景里以 500 Hz 执行。耳机的碰撞体是一只 30 克的盒子。'),

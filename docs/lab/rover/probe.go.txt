@@ -1,0 +1,39 @@
+package policy
+
+// The simulator owns the clock. All probes only append copies to this log.
+type Tick struct {
+    Ops [][]float64
+    Cloud [][3]float64
+    Plan [][2]float64
+    Pred [61]float64
+    Best [4]float64
+}
+var Log []*Tick
+var tick *Tick
+var projections [61]float64
+
+func Begin() {
+    tick = new(Tick)
+    Log = append(Log,tick)
+    for k := range projections { projections[k] = -2 }
+}
+func ReadLine(line int,values ...float64){
+    row := make([]float64,1,len(values)+1)
+    row[0] = float64(line)
+    tick.Ops = append(tick.Ops,append(row,values...))
+}
+func (p *V20) recordCloud() {
+    // Deterministic index sampling. No extra random numbers in the roll-out.
+    const n = 36
+    for i:=0;i<n;i++{
+        a:=p.parts[i*len(p.parts)/n]
+        tick.Cloud=append(tick.Cloud,[3]float64{a.x,a.y,a.w})
+    }
+}
+func (p *V20) recordCurve(){
+    tick.Plan=make([][2]float64,len(p.curve))
+    for i,a:=range p.curve {tick.Plan[i]=[2]float64{a[0],a[1]}}
+}
+func (p *V20) recordPath(){
+    tick.Plan=append([][2]float64{},p.path...)
+}

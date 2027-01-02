@@ -888,35 +888,33 @@
     "id": "muse-rover",
     "category": "control",
     "name": [
-      "Muse Rover · A forward-only turn",
-      "Muse Rover · 只能前进的小车"
+      "Muse Rover · When to yield",
+      "Muse Rover · 何时让行"
     ],
     "author": "nanodo2026",
     "year": 2026,
     "summary": [
-      "A small rover cannot reverse. How often can it set off safely when its starting direction changes?",
-      "小车不能倒车。换个出发朝向，它还有多大机会安全抵达？"
+      "A rover compares 61 observed obstacle edges with its map. Watch what happens when a person stops in its path and the two views disagree.",
+      "小车将 61 列障碍物底边与地图预测对比。行人停在路中时，观测和预测有了差异，小车会怎么做？"
     ],
     "links": {
-      "Code": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/policy/v20.go#L325",
-      "Inputs": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/policy/policy.go#L34",
-      "Project": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/README.md",
-      "Development": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/ITERATION_LOG.md",
-      "Simulation": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/sim/sim.go",
-      "Perturbed": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/results/go-v39-seeds200-perturb75.json",
-      "Uniform": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/results/go-v39-seeds200-uniform.json",
-      "Fresh starts": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/results/go-v39-seeds300-uniform.json"
+      "Code": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/926487d835343f091473aa0fb015751df260526f/policy/v20.go#L1492",
+      "Inputs": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/926487d835343f091473aa0fb015751df260526f/policy/policy.go#L34",
+      "Project": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/926487d835343f091473aa0fb015751df260526f/README.md",
+      "Development": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/926487d835343f091473aa0fb015751df260526f/ITERATION_LOG.md#L500",
+      "Simulation": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/926487d835343f091473aa0fb015751df260526f/sim/sim.go",
+      "v39": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/ITERATION_LOG.md"
     },
     "detail": [
-      "The simulator projects obstacle edges and target cues under ideal segmentation. The Go controller uses a map, a particle filter and steering commands. Version 39 reached 90/100 goals with headings within 75° of the target and 64/100 with uniform headings. Fresh seeds gave 84 and 57. The second round showed no clear gain over version 29. These are simulated point-to-point routes.",
-      "仿真器在理想分割条件下投影障碍边缘和目标线索。Go 控制器用地图、粒子滤波和转向指令导航。第 39 版从朝向目标左右 75° 内出发时成功 90/100，均匀朝向时 64/100。另一批种子分别为 84 和 57，第二轮与第 29 版相比没有明确增益。成绩限于仿真点到点路线。"
+      "In simulation, v62 slows to 4 cm/s near an obstacle so it has time to decide whether to wait. It reached the goal on 15 of 20 starts with a stationary person and 16 of 20 with a crossing person. With no pedestrians, both held-out heading tests reached 100/100. The simulator supplies projected edges, target cues and yaw rate. Turning in place became available at v50.",
+      "仿真中，v62 遇到近处障碍物时减速至每秒 4 厘米，留出时间判断是否停车。行人停留时 20 次中有 15 次抵达，横穿时为 16 次。没有行人时，两种初始朝向的留出测试均为 100/100。仿真器提供投影边缘、目标线索和偏航角速度。从 v50 起允许原地转向。"
     ],
     "scope": {
       "kind": "loop",
-      "source": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/09ad575a7881c5f694a147247c495da39ccfe2a3/ITERATION_LOG.md#round-2-conclusion",
+      "source": "https://github.com/nanodo2026/muse-rover-heuristic-learning/blob/926487d835343f091473aa0fb015751df260526f/ITERATION_LOG.md#L500",
       "why": [
-        "The author reports an LLM revising the driving program in simulation. Trials of localisation pauses, particle counts and competing pose estimates led to version 39. Later changes were discarded after testing.",
-        "作者记录了大模型依据仿真结果迭代行驶程序。第 39 版综合了停车定位、粒子数量和位姿估算的对照结果，后续改动未在测试后保留。"
+        "After the rover failed to stop during a scan, the author tested a wider detection region, a lower detection threshold and a slower approach. Slowing down raised arrivals from 11 to 15 on 20 standing-person trials.",
+        "小车在扫描时未能停车。作者先后测试扩大检测范围、降低判定阈值和减速接近。减速后，行人停留的 20 次测试中抵达次数从 11 增至 15。"
       ]
     }
   },

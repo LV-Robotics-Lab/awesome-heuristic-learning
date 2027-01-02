@@ -1,0 +1,30 @@
+{
+  "rev": "926487d835343f091473aa0fb015751df260526f",
+  "go": "1.27.5",
+  "files": {
+    "policy/policy.go": "b15b8b83b80ded7da3a92e829d41545a62de91e6cf2ad5839eba1a58fe6fdcc2",
+    "policy/v17.go": "1f83bbc3cf087a80096337b8aa547133e184a166a561a227f450c746a1c52db7",
+    "policy/v20.go": "7d3cbbe9b7a4e7dcabe15a68b5861692dffefc397cd344e0945a6570c251d5a1",
+    "policy/hybrid.go": "a80aa8f1a7f588ef15ca8538d5115a996d27a8cd2aa1ac19ce9a3c4bd0fc5c44",
+    "sim/sim.go": "3976ef77a9e4622e487aa51335134c03619ce962a57f00699b082df3fadd663b"
+  },
+  "assets": {
+    "compile": [
+      "9996a7486903c023abc493f58c618fe99cecd6957b1f50b5325cf5229252f45f",
+      10500790
+    ],
+    "link": [
+      "600ba24f785e72885daccfa7e9cc90db32d8c79a0bcc2db62077aec2f53b6bb2",
+      3259862
+    ],
+    "stdlib": [
+      "b94ff1424009d50d279f8cae82cea794c810ffbe133948c4b212d35a1f563205",
+      6549661
+    ]
+  },
+  "local": {
+    "policy/probe.go": "d544a1d24b8f8e3f4b24b56bb8b9cc4ca84b6c068756fe2a48ec08be7914e086",
+    "main/bridge.go": "ad604c42cfe4d281b27ec87ec4d7d61ea597e5becdbf2443aaff8b03d35cdc9d"
+  },
+  "output": "317bd4c65a819e6fc9454c1da3ba56210b8f132ca7a0398a67c80c43030837a0"
+}

@@ -1,0 +1,63 @@
+package main
+
+import (
+  "encoding/json"
+  "fmt"
+  "os"
+  "muse-rover-heuristic/policy"
+  "muse-rover-heuristic/sim"
+)
+
+type Input struct{
+   Seed int64
+   Heading string
+   Revision int
+   Degrade string
+}
+func run(q Input)[]sim.Result{
+   sim.RecordFrames=true
+   sim.Pert=sim.Perturb{ObsNoise:1,SpeedScale:1,IMUBiasScale:1}
+   switch q.Degrade{
+     case "offset":sim.Pert.RowBias=.05
+     case "noise":sim.Pert.ObsNoise=3
+     case "mask":sim.Pert.SegFalseFree=.2
+     case "drop":sim.Pert.ColDrop=.2
+     case "steer":sim.Pert.SteerBiasPWM=8
+     case "other":sim.Pert.SteerBiasPWM=-8
+     case "speed":sim.Pert.SpeedScale=.8
+     case "imu":sim.Pert.IMUBiasScale=5
+     case "combined":sim.Pert=sim.Perturb{ObsNoise:2,RowBias:.03,ColDrop:.1,SegFalseFree:.1,SteerBiasPWM:5,SpeedScale:.9,IMUBiasScale:3}
+   }
+   makePolicy:=func(name string)policy.Policy{
+      switch q.Revision {
+      case 39:return policy.NewV39(name)
+      case 45:return policy.NewV45(name)
+      case 50:return policy.NewV50(name)
+      case 57:return policy.NewV57(name)
+      case 61:return policy.NewV61(name)
+      case 62:return policy.NewV62(name)
+      }
+      panic("Unknown revision")
+   }
+   if q.Heading=="loop" {return sim.RunLoopTrial(makePolicy,q.Seed,4)}
+   if q.Heading=="standing" || q.Heading=="crossing"{
+      sim.EvaluatePerson(makePolicy,1,q.Seed,q.Heading)
+      return []sim.Result{sim.LastResult}
+   }
+   rng:=sim.NewRNG(q.Seed)
+   start,goal,route:=sim.SampleTask(rng,q.Heading)
+   res:=sim.RunEpisode(makePolicy(goal.Name),start,goal,rng)
+   res.Seed=q.Seed
+   res.Route=route
+   return []sim.Result{res}
+}
+
+func main(){
+   var q Input
+   if err:=json.Unmarshal([]byte(os.Args[1]),&q);err!=nil {panic(err)}
+   out:=run(q)
+   b,err:=json.Marshal(out)
+   if err!=nil {panic(err)}
+   fmt.Print(string(b))
+   // TRACE
+}
