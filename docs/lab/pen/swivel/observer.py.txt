@@ -1,0 +1,49 @@
+"""Observe the original play function for one release. No simulator state enters it."""
+import json, sys
+import numpy as np
+
+def load_program(text):
+    global fn
+    env={'__name__':'policy'}
+    exec(compile(text,'policy.py','exec'),env)
+    fn=env['play']
+
+def observe(text,base):
+    eye=json.loads(text)
+    lines=[]
+    events=[]
+    calls=[]
+    def profile(f,kind,x):
+        if kind=='call' and f.f_back.f_code is fn.__code__:
+            calls.append(f.f_code.co_name)
+        elif kind=='c_call' and f.f_code is fn.__code__:
+            calls.append(x.__name__)
+    def trace(f,kind,x):
+        if f.f_code is not fn.__code__:return None
+        if kind=='line':
+            lines.append(f.f_lineno)
+            if base and f.f_lineno==7: emit('table',f,[len(f.f_locals['x'])])
+            elif not base and f.f_lineno==10:emit('pose',f,[f.f_locals[s] for s in 'xyh'])
+            elif not base and f.f_lineno==13:emit('angles',f,[f.f_locals[s] for s in 'dt'])
+            elif f.f_lineno==(21 if base else 19):emit('catch',f,[f.f_locals['i']])
+            elif not base and f.f_lineno==20:emit('table',f,[len(f.f_locals['r'])])
+            elif not base and f.f_lineno==22:emit('pull',f,[f.f_locals['z'],f.f_locals['k']])
+            elif not base and f.f_lineno==29:emit('holds',f,f.f_locals['m'])
+        elif kind=='return':
+            emit('return',f,list(map(len,x)),True)
+        return trace
+    def emit(key,f,values,final=False):
+        events.append([key, lines[-1 if final else -2],list(map(float,values)),calls.copy()])
+        calls.clear()
+    sys.settrace(trace)
+    sys.setprofile(profile)
+    try:
+        intro,loop=fn(eye)
+    finally:
+        sys.setprofile(None)
+        sys.settrace(None)
+    def rows(x):
+        y=np.asarray(x,dtype='<f4')
+        if y.ndim!=2 or y.shape[1]!=22 or not np.isfinite(y).all():raise ValueError('Invalid motion')
+        return y.tolist()
+    return json.dumps([events,rows(intro),rows(loop)],separators=(',',':'),allow_nan=False)

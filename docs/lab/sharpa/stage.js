@@ -51,7 +51,7 @@ export function robot(scene,initial){
   }
   const objects=new Map();
   for(const shape of initial.shapes){
-    const cube=shape.i===initial.cube;
+    const cube=shape.i===initial.cube && shape.type!==7;
     const geo=cube?new T.BoxGeometry(...shape.size.map(s=>2*s)):meshes.get(shape.mesh);
     const color=new T.Color().setRGB(...shape.color.slice(0,3),T.SRGBColorSpace);
     const pad=shape.color[0]<.4;
@@ -119,7 +119,7 @@ export function studio(view,id,initial){
   function guide(s){
     // A ruler is a spectator aid. Its reference height is the initial cube centre.
     if(!close){
-      const point=z=>project(vec(.012,.15,.025+z));
+      const point=z=>project(vec(.012,.15,(initial.originZ??.025)+z));
       const p=point(0),q=point(.2);
       if(Math.abs(p[1]-q[1])>39&&p[0]>width*.59&&q[0]<width-34){
         draw.lineWidth=1;draw.strokeStyle='#b8d4d766';

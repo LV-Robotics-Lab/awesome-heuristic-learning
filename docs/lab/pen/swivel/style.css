@@ -1,0 +1,29 @@
+.stage-head:has(.swivel-pick) .swivel-pick select{width:4.4ch}
+.swivel-compare button[aria-pressed=true]{background:#61371f;color:#ffc69d}
+.stage:has(.swivel-pick) .pen-grip select{max-width:210px}
+.swivel-visited{color:#ffad85;background:#422e20}
+.swivel-tick:not([hidden]){
+  position:absolute;bottom:66px;left:50%;transform:translateX(-50%);
+  display:grid;gap:5px;color:#d6e6db;font:12px/1.2 var(--mono);
+  background:#171a18e6;pointer-events:none;padding:6px 9px;border-radius:8px;text-align:center;
+}
+.swivel-tick progress{width:100%;height:4px;accent-color:#9cdebe;border:none}
+.swivel-tick progress::-webkit-progress-bar{background:#464e4b}
+.swivel-tick progress::-webkit-progress-value{background:#9cdebe}
+.swivel-joint{font:12px/1.5 var(--mono);background:#181a19;padding:10px;color:#addbc8;border-radius:6px}
+.swivel-joint label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.swivel-joint select{font:inherit;color:#eee;background:#272d2b;border:1px solid #555e58;border-radius:5px;padding:4px}
+@container stage (max-width:460px){
+  .stage-head:has(.swivel-pick) strong,.swivel-pick span{display:none}
+  .stage:has(.swivel-pick) .measure{gap:8px;padding-inline:8px;justify-content:space-between}
+  .stage:has(.swivel-pick) .pen-grip select{max-width:170px}
+  .swivel-tick:not([hidden]){left:55%;bottom:61px;font-size:10px}
+}
+@container stage (max-width:460px){
+  .stage:has(.swivel-pick) .stage-head:has(.swivel-pick){
+    display:flex;align-items:center;justify-content:space-between;gap:4px;padding-inline:9px
+  }
+  .stage:has(.swivel-pick) .stage-head .elapsed{
+    position:static;padding:0;margin:0;background:transparent;white-space:nowrap;font-size:11px
+  }
+}

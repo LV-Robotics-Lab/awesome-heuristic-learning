@@ -113,16 +113,17 @@ function hardware(){
   // Keep the hardware claim tied to its original post even if the order in the essay changes.
   const byPost={
     '2139027196782244342':["walk","R1 dance","R1 舞蹈","The v0.3 controller finished dance 81 in simulation and failed both real attempts. The later v0.8 clip uses a different version.","v0.3 在仿真中跳完了 81 号舞蹈，两次真机尝试都失败。后续视频使用 v0.8。","r1"],
-    '2138962703473344747':["walk","S10 + PiPER","S10 + PiPER","An operator set speed on a 30° ramp. The robot passed 10/10 both ways. On 20 cm steps it scored 0/10 each way.","操作者给定速度，真机在 30° 坡道上下行各成功 10/10。在 20 厘米台阶上，上下行均为 0/10。","s10piper"],
+    '2138962703473344747':["walk","S10 + PiPER","S10 + PiPER","With keyboard speed commands, the C++ controller passed 10/10 each way on a 30° ramp and 0/10 each way on 20 cm steps. The team released a Python version.","操作者用键盘给定速度。真机运行 C++ 控制器，在 30° 坡道上下行各成功 10/10，20 厘米台阶上下行均为 0/10。团队公开了 Python 版本。","s10piper"],
     '2138860326074659049':["walk","MicroDuck","MicroDuck","A table distilled from a factory network drives the duck. Fitting the simulator to trial 15 cut yaw error on that same run from 44.6° to 0.3°.","控制表来自厂商网络。用第 15 次真机数据校准仿真器后，同一次回放的偏航误差从 44.6° 降到 0.3°。","microduck-kaiwen"],
-    '2138803604438077873':["walk","G1 walking","G1 行走","The controller estimates where to place each foot, then solves for torques. Two of nine forward commands moved the robot backward.","控制器先估计落脚点，再求关节力矩。9 次前进指令中有 2 次真机后退。","+g1-wbc"],
+    '2138803604438077873':["walk","G1 walking","G1 行走","The controller estimates where to place each foot, then solves for torques. Two of nine forward commands moved the robot backward.","控制器先估计落脚点，再求关节力矩。9 次前进指令中有 2 次真机后退。","g1-wbc"],
     '2138666568511082513':["walk","JetHexa","JetHexa","The open-loop tripod gait completed ten sequences. Mean leftward drift grew from 0.8° in simulation to roughly 9° on the robot.","开环三角步态完成了 10 组动作。平均向左偏航从仿真的 0.8° 增至真机约 9°。","+jethexa"],
-    '2138636473536799052':["walk","Go2 avoidance","Go2 避障","Two rounds of hardware feedback changed how the LiDAR planner turns and stops. The final run cleared two obstacles and stopped at the third.","根据两轮真机反馈，作者调整了激光雷达规划器的转向和停车规则。最后一次绕过两个障碍，在第三个前停下。","+go2-lidar"],
+    '2138636473536799052':["walk","Go2 avoidance","Go2 避障","Two rounds of hardware feedback changed how the LiDAR planner turns and stops. The final run cleared two obstacles and stopped at the third.","根据两轮真机反馈，作者调整了激光雷达规划器的转向和停车规则。最后一次绕过两个障碍，在第三个前停下。","go2-lidar"],
     '2138238232618054138':["walk","G1 dance","G1 舞蹈","Both feet stay planted for 18.6 seconds. A learned controller handles standing before and after the scripted dance.","18.6 秒舞蹈中双脚始终着地。前后的站立阶段由另一个训练出的控制器负责。","codetrack"],
     '2138220935148909004':["walk","ELF3","ELF3","The early hardware clip shows a person supporting the robot. The later controller passed 27/48 held-out trials in simulation.","早期视频中有人扶着真机。新版控制器的 27/48 来自仿真留出测试。","elf3"],
-    '2138861594537034179':["arms","SO-101 · P + A","SO-101 · P + A","The robot places one letter on each side. The same ten v9 trials score 9/10 with the new tolerances and 7/10 with the old ones.","机械臂把字母分放两边。同样的 10 次 v9 真机试验按新容差计为 9/10，按旧容差计为 7/10。","novak-jepa"],
+    '2138861594537034179':["arms","SO-101 · P + A","SO-101 · P + A","P started to the left of A in all ten v9 trials. Only P needed moving in eight. The same runs score 9/10 with the new tolerances and 7/10 with the old ones.","v9 的 10 次真机试验中，P 起初都在 A 左侧，有 8 次只需移动 P。按新容差计为 9/10，按旧容差计为 7/10。","novak-jepa"],
     '2138681036074779055':["arms","OpenETA-RL","OpenETA-RL 画羊","An agent turns supplied strokes into arm motions and checks the sheep drawing visually. No matching simulation score is available.","智能体根据给定笔画生成机械臂动作，用视觉检查白板上的羊。没有同任务仿真成绩。","+openeta-rl"],
     '2138674915750588894':["arms","Factory work","工厂双臂操作","The video shows a humanoid at a production line. The controller and trial count remain undisclosed.","视频展示人形机器人在生产线上使用双臂。控制算法和测试次数未公开。",""],
+    '2138664138725351654':["arms","Bimanual tube insertion","双臂插管","The first policy passed 19/20 in Isaac Sim and 0/2 on hardware. After an agent revised it using real trial logs, the author reports 50/50 with a frozen policy and changing rack poses. The post includes no code or trial logs.","初版在 Isaac Sim 中成功 19/20，真机为 0/2。智能体根据真机日志修改程序后，作者称冻结策略、逐次改变管架位姿，连续成功 50/50。原帖未附代码或逐次记录。","+pipette-rack"],
     '2138594916179833179':["arms","LaViRA","LaViRA 抓放","Frozen vision-language models plan and locate objects. The team shows 100 demonstrations on six robots without reporting total attempts.","冻结的视觉语言模型负责规划和定位。团队展示了 6 台机器人上的 100 段演示，未给出总尝试次数。","+lavira-hw"],
     '2138528279535493449':["arms","OpenArm","OpenArm 双臂交接","The right arm could pick and place on its own. Passing an object from the left arm to the right still failed.","右臂能独立抓放物体，从左臂向右臂交接仍失败。","+openarm-skill"],
     '2138338345130578117':["arms","Cable ties","双臂操作扎带","The two arms recovered from errors after transfer from simulation. The authors give no success rates for either setting.","仿真策略迁移到真机后，双臂能从操作失误中恢复。两种环境都没有公布成功率。","+shuai-sim2real"],
@@ -132,7 +133,7 @@ function hardware(){
     '2138098344660754743':["arms","Cube rotation","手内转方块","A lookup table maps the current and desired orientations to actions and corrections. It occupies most of the 14 MB policy.","用当前姿态和目标姿态查出手势、动作与修正量。查找表占 14 MB 策略的大部分。","+leng-cube"],
     '2138065188083339317':["arms","Cabinet task","开柜取柠檬","An LLM reads forces while the robot works. In one run it handled both a stuck latch and a dropped lemon.","大模型根据实时力反馈调整动作。在一次操作中，它先后处理了门闩卡住和柠檬掉落。","+cabinet"],
     '2138000799385137497':["arms","2×2 cube","二阶魔方","Two arms check their grips and turn a layer three times in one take. The clip gives no full-solve rate.","双臂检查抓持状态并连续完成三次转层。视频未报告完整复原魔方的成功率。","+jerry-cube"],
-    '2137955092813005272':["arms","SO-101 insertion","SO-101 插槽","Two cameras locate the slot by its shadow. The arm moved a bar back and forth 30/30 times with 1 mm clearance per side.","两台相机根据阴影定位插槽。每侧只有 1 毫米间隙，机械臂往返搬运成功 30/30。","so101"],
+    '2137955092813005272':["arms","SO-101 insertion","SO-101 插槽","The early arm demo completed 30/30 round trips with 1 mm clearance per side. On ten random layouts, v1.1 scored 10/10 in sim and 9/10 on hardware. A control page restart interrupted trial 3.","早期演示中插槽每侧留 1 毫米间隙，机械臂完成 30/30 次往返。v1.1 在 10 个随机布局中仿真成功 10/10，真机成功 9/10。控制页面重启中断了第 3 次试验。","so101"],
     '2137844493449642312':["arms","Pen spinning","灵巧手转笔","A policy trained by reinforcement learning in simulation spun a pen both ways on hardware. It uses a separate controller from the 365-byte program.","在仿真中经强化学习训练的策略，在真机上完成双向转笔。它与 365 字节程序使用不同的控制器。",""],
   };
   const trials=S.hardware.map(([url,author,line])=>{
@@ -144,6 +145,7 @@ function hardware(){
     if(!id)return '';
     if(id.startsWith('https://'))return link(t('Trace','轨迹'),id);
     if(id.startsWith('+'))return notes(t('Details','详情'),id.slice(1));
+    if(id==='g1-wbc')return run(t('Replay','回放'),id);
     return run(id==='nero'?t('Related sim','相关仿真'):t('Simulation','仿真'),id,id==='novak-jepa'?'foam=pa':'');
   };
   $('#hardware').innerHTML=h(nav.hardware)+
@@ -154,7 +156,7 @@ function hardware(){
     [t('Robot and post','机器人与原帖'),t('Hardware observations','真机表现'),t('Explore','更多')],
     trials,(r,q,m)=>(m==='all'||r.group===m)&&r.search.includes(q),
     r=>[link(r.title,r.url)+detail(text(r.author)),text(r.what),
-      [inspect(r.target),src(t('Report','原文'),'bnn','beating-neural-nets.en.md#L'+r.line)].filter(Boolean).join(' · ')],8);
+      [inspect(r.target),src(t('Report','原文'),'bnn',t('beating-neural-nets.en.md','beating-neural-nets.md')+'#L'+r.line)].filter(Boolean).join(' · ')],8);
 }
 
 function goLinks(v,n,withPlay=false){
@@ -588,6 +590,8 @@ function discussion(){
           id==='life'?t('Weng on Wu','翁家翌引用 Wu'):t('Weng’s quote','翁家翌引用');
         const refs=id==='locomotion-challenge'?
           [...pair(...keys,t('Revised rules','新版规则'),t('Question about simulation','关于仿真的提问')),
+            link(t('Hardware roundup','真机案例汇总'),urls['Hardware roundup']),
+            link(t('Meta-HL for sim-to-real transfer','用 Meta-HL 研究仿真到真机的差距'),urls['Transfer question']),
             link(t('Weng on simulation','翁家翌谈仿真'),urls['Weng’s reply']),
             ...pair('Hardware question','On hardware safeguards',t('Hardware safeguards','真机保护提问'),t('Weng’s reply','翁家翌回复'))]:
           id==='s10piper'?[...pair(...keys,t('Robot video','实机视频'),t('Huang’s reply','Huang 的回复')),link(t('Current rules','现行规则'),urls.Challenge),link(t('Code','代码'),urls.Code)]:

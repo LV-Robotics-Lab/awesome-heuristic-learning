@@ -800,6 +800,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The author logged 2,145 development trials. The 2,345-byte F3 controller passed numerical checks at all 41 development friction settings.','作者记录了 2,145 次开发试验。2,345 字节的 F3 控制器在 41 个开发摩擦值上都达到了数值门槛。'),
     t('Python and Chrome agreed on 274 passes and 55 failures. F3 met the thresholds on 20 extra draws. Continuous walking needs visual review.','Python 和 Chrome 逐组同判，274 组达标、55 组失败。F3 在另抽的 20 组也达标。仍需目视复核行走是否持续。'),
     'sharpa/walk/README.md','sharpa/walk/comparison.csv');
+  if(id==='sharpa-general')return row(t('Sharpa Wave 01 · Ten objects','Sharpa Wave 01 · 十种物体'),
+    t('Each object has 25 starting poses. On all 250 development trials the hand kept contact after liftoff and raised the object 20 cm. Chrome and native Python reached the threshold at the same millisecond.',
+      '每种物体有 25 个开局。250 个开发开局里，手在物体离桌后持续承托并抬升 20 厘米。Chrome 和原生 Python 在同一毫秒达到高度要求。'),
+    t('This check measures height and support up to the first qualifying step. The author also asks for visual review. Performance on unseen objects is unknown.',
+      '自动检查跟踪高度和承托，达到要求就停。作者还要求目视复核。对未见物体的表现尚不清楚。'),
+    'sharpa-general/README.md','sharpa-general/verification.json');
   if(id==='sharpa-lift')return row('Sharpa Wave 01 · MuJoCo 3.6',
     t('Chrome and Python issued the same 220 commands across two fixed-scene lifts. V479 reached 200.37 mm at 1,080 ms. The hand supported the cube on all 457 samples after liftoff.',
       '在同一固定场景，两次举升合计 220 条指令，Chrome 和原生 Python 逐项相同。V479 在 1,080 毫秒抬升至 200.37 毫米，离桌后的 457 次采样均有手指承托。'),
@@ -930,6 +936,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('A pass requires contact and at least ten net effective turns in 60 s without a drop or warning. Chrome matched Python on all 768 command sequences and verdicts. Live sensor uses a new noise draw.',
       '通过需在 60 秒内接触过笔、净转至少十圈且没有落地或仿真警告。浏览器与原生 Python 的 768 组指令和判定全部一致。实时测量使用新噪声。'),
     'pen/load/README.md','pen/load/results.csv');
+  if(id==='pen'&&grip?.startsWith('swivel'))return row(t('Dex5-S · Horizontal spin','Dex5-S · 水平转笔'),
+    t('On the same 256 releases, the site’s WebAssembly engine recorded 217 horizontal-spin passes for Swivel and 33 for the baseline. The author reported 214 and 36.',
+      '同样的 256 个开局，本站的 WebAssembly 引擎测得 Swivel 通过水平转笔检查 217 次，基线 33 次。作者报告的是 214 次和 36 次。'),
+    t('Each program produces 3,000 sets of 22 joint targets before the catch. All 512 plans matched native Python byte for byte. As contact evolved, WebAssembly outcomes agreed with the author on 235 Swivel trials and 217 baseline trials.',
+      '接笔前，每个程序一次生成 3,000 组目标，每组 22 个关节角。512 份计划与原生 Python 逐字节一致。接触演化后，Swivel 有 235 局与作者结果同判，基线有 217 局同判。'),
+    'pen/swivel/README.md','pen/swivel/checks.json');
   if(id==='pen'&&grip?.startsWith('rulf'))return row(t('Rulf Pen Lab · Full-state control','Rulf Pen Lab · 完整状态控制'),
     t('Round six kept 1,017 earlier wins and rescued three more, reaching 1,020 of 1,024 pairs. Both diameters must pass. The author released three example starts. Chrome and native Python agreed in all 18 tests on verdicts, contacts, drops, interventions and the two-move decision packets.',
       '作者第六轮在 1,024 对开局中保住原有 1,017 对，新增 3 对，共通过 1,020 对。两种笔径都要成功。公开了三组示例开局。Chrome 和原生 Python 的 18 局在成败、首次触笔、落地、干预和组合动作决策包上全部一致。'),

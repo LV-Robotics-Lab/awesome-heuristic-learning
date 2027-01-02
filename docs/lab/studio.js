@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=longwalk1';
+import {tables} from './tables.js?v=twogrips1';
 import {sawyerStage} from './hl15mw/stage.js';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';

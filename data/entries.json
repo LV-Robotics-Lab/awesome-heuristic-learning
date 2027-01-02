@@ -692,7 +692,8 @@
       "Rehearsal": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/rehearsal.py",
       "X": "https://x.com/hayashiruu/status/2138532996290662698",
       "Blind test": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/README.md#L54-L57",
-      "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852"
+      "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852",
+      "Follow-up": "https://x.com/hayashiruu/status/2139261141977276425"
     },
     "detail": [
       "The author reports 69 of 69 target notes with no false presses on Für Elise. Across all 12 held-out pieces the hands hit 665 of 949 notes (70.1%). Four changes to key stiffness or keyboard position yielded 2,624 of 3,796 (69.1%). These figures measure individual key presses in simulation.",
@@ -3566,28 +3567,34 @@
       "CRUZR S2 flywheel assembly",
       "CRUZR S2 飞轮装配"
     ],
-    "author": "HelaXu",
+    "author": "Haoming Xu · Pyromind Dynamics",
     "year": 2026,
     "summary": [
-      "A humanoid uses depth and CAD geometry to pick up a metal flywheel, seat it on a stepped pin, then regrasp and move it.",
-      "人形机器人结合深度图和 CAD 几何抓取金属飞轮，套入阶梯销，再次抓取并移出。"
+      "A humanoid uses depth and CAD geometry to fit a flywheel casting over a stepped pin with less than 1 mm of radial clearance, then lifts it off again.",
+      "人形机器人结合深度图和 CAD 几何，把飞轮铸件套到径向间隙不足 1 毫米的阶梯销上，再把铸件取下。"
     ],
     "links": {
-      "Code": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/tree/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/policy",
-      "Iterations": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/docs/HL_ITERATION_HISTORY.md",
-      "Hardware": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/experiments/sim2real_tracker.json",
-      "Protocol": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/docs/CHALLENGE_COMPLIANCE.md"
+      "X": "https://x.com/PyromindHS/status/2139244783336075591",
+      "Follow-up": "https://x.com/PyromindHS/status/2139244957764579570",
+      "Code": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/tree/05cd97ac77634673080d6328b039ccd1db4db752",
+      "Revisions": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/docs/HL_ITERATION_HISTORY.md",
+      "Transfer": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/experiments/sim2real_tracker.json",
+      "Trial template": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/experiments/real_trials_template.json",
+      "Validation": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/experiments/server_runs/val16_noisy/report.md",
+      "Test": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/experiments/server_runs/test20_noisy/report.md",
+      "First release": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/tree/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb",
+      "Protocol": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/docs/CHALLENGE_COMPLIANCE.md"
     },
     "detail": [
-      "The authors report 36/36 visual surveys and 27/36 full cycles in simulation. The first hardware run lifted the part but missed the final goal. They record three edits after hardware feedback and 4/5 on the onboard build. The tracker gives a total without a frozen commit or individual trial logs. This task tests assembly. Public access to the recorded commit 422bbf2 returned 404 on 1 January 2027.",
-      "作者报告仿真定位通过 36/36 局，装配全流程通过 27/36 局。首次真机尝试抬起了工件，未完成全流程。作者记录了三次基于真机反馈的修改，机载版本通过 4/5 局。该版本只公布了汇总，缺少冻结提交和逐局原始记录。任务是装配。 2027 年 1 月 1 日访问此前核对的公开版本 422bbf2 时，仓库返回 404。"
+      "Glare hid the pin on the first hardware attempt. Three revisions changed the camera view, refreshed force readings before release and corrected the table height estimate. The team reports 4/5 complete runs on randomized real layouts. The published trial template has no individual records or frozen commit. Across 36 noisy simulations, 27 reached desk drop-off, 22 passed the task score and 16 passed the stricter 50 µm check.",
+      "首次真机试验中，金属反光让相机看不清销钉。三轮修改调整了相机视角、松爪前的力传感读数和桌面高度估计。团队报告随机布局下真机全流程成功 4/5，公开的试验模板未填写逐次记录和冻结版本。36 次带深度噪声的仿真中，27 次完成桌面放置，22 次达到任务成功标准，16 次通过更严格的 50 微米检查。"
     ],
     "scope": {
       "kind": "named",
-      "source": "https://github.com/HelaXu/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb/README.md",
+      "source": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/docs/HL_ITERATION_HISTORY.md",
       "why": [
-        "The project documents how perception and motion code changed in response to simulation and hardware trials.",
-        "项目记录了仿真与硬件测试如何促使视觉和动作程序改变。"
+        "The team describes heuristic learning with a human identifying failures and a coding agent revising the geometry and sensing rules after inspecting robot logs.",
+        "团队将开发过程称为启发式学习。人指出失败现象，编程智能体查看机器人日志，修改几何判断和传感规则。"
       ]
     }
   },
@@ -4059,7 +4066,9 @@
       "Hardware question": "https://x.com/mofamulumulu/status/2138402245448532382",
       "R1 response": "https://x.com/JiahuiLei1998/status/2138442816787497203",
       "Day 0 setup": "https://x.com/patricklee90/status/2138493148397473938",
-      "Day 0 simulation": "https://x.com/patricklee90/status/2138607458885173559"
+      "Day 0 simulation": "https://x.com/patricklee90/status/2138607458885173559",
+      "Hardware roundup": "https://x.com/Trinkle23897/status/2139254319799284129",
+      "Transfer question": "https://x.com/Trinkle23897/status/2139256713501188194"
     },
     "detail": [
       "The revised challenge covers manipulation as well as locomotion. Use a public coding model. Show what failed, what the model changed in response and how the outcome changed. The entire search can run in simulation. Identify which physical details mattered on hardware. Disclose every layer of the policy, including motion logic in the SDK and simulator. The rules exclude neural controllers, including a vendor’s built-in walking network. State estimation, PD and low-level motor control are allowed.",
@@ -6932,6 +6941,102 @@
       "why": [
         "Only Setting 1 is included. Agents check overlap scores on validation data as they edit code, then freeze the inference program for testing.",
         "这里只收录设置 1。智能体改写代码时在验证集上检查重叠程度，测试前冻结推理程序。"
+      ]
+    }
+  },
+  {
+    "id": "reclassic",
+    "category": "recognition",
+    "name": [
+      "ReClassic · Image segmentation",
+      "ReClassic 图像分割"
+    ],
+    "author": "Qing Xu and Zhen Chen",
+    "year": 2026,
+    "summary": [
+      "An agent inspects failed masks and decides whether to change the image features, how regions form or where their boundaries fall.",
+      "智能体查看失败的分割掩膜，判断该改图像特征、区域生成方法，还是边界位置。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.50249v1",
+      "Search": "https://arxiv.org/html/2612.50249v1#A2",
+      "Algorithms": "https://arxiv.org/html/2612.50249v1#A1",
+      "Optimization": "https://arxiv.org/html/2612.50249v1#S3.SS3"
+    },
+    "detail": [
+      "The authors test breast ultrasound, cell microscopy and laparoscopic images. During development the language model sees training and validation examples. L-BFGS fits coefficients for the proposed formulas. The final evaluation uses a fixed CPU program on held-out images.",
+      "作者在乳腺超声、细胞显微和腹腔镜图像上评测。开发时语言模型能查看训练及验证样本，L-BFGS 负责拟合公式系数。最终用冻结的 CPU 程序处理留出的测试图像。"
+    ],
+    "scope": {
+      "kind": "loop",
+      "source": "https://arxiv.org/html/2612.50249v1#A2",
+      "why": [
+        "An LLM revises classical image operators using errors and overlap scores. Fitting the numerical coefficients still uses gradients.",
+        "语言模型根据失败样本和掩膜重叠得分改写传统图像算子，数值系数的拟合仍然使用梯度。"
+      ]
+    }
+  },
+  {
+    "id": "medical-hl",
+    "category": "recognition",
+    "name": [
+      "Medical Heuristic Learning",
+      "医疗启发式学习"
+    ],
+    "author": "Wei Xu et al.",
+    "year": 2026,
+    "summary": [
+      "A language model turns statistics and domain knowledge into Python rules for classifying structured records. Misclassified examples guide its next edit.",
+      "语言模型把统计结果和领域知识写成 Python 分类规则，根据误判样本继续修改。"
+    ],
+    "links": {
+      "Paper": "https://arxiv.org/abs/2606.16337",
+      "Code": "https://github.com/MPU-Li-OmicsLab/medical-heuristic-learning/tree/ab7f2913fe3f54d292afa7c16b1f808dc4936ec2",
+      "Example": "https://github.com/MPU-Li-OmicsLab/medical-heuristic-learning/blob/ab7f2913fe3f54d292afa7c16b1f808dc4936ec2/example_out/final_heuristic_model.py",
+      "Continual learning": "https://github.com/MPU-Li-OmicsLab/medical-heuristic-learning/blob/ab7f2913fe3f54d292afa7c16b1f808dc4936ec2/example_continuous_learning.py"
+    },
+    "detail": [
+      "Each version takes a dictionary of features and returns a class label. In the continual learning experiments the agent inherits earlier rules and revises them when fields are added, removed or renamed. The repository includes a complete example function for inspection.",
+      "每版程序输入特征字典，输出类别标签。持续学习实验中，智能体沿用旧规则，在字段增加、删除或改名时修改代码。仓库提供了可供检查的完整示例函数。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/MPU-Li-OmicsLab/medical-heuristic-learning/tree/ab7f2913fe3f54d292afa7c16b1f808dc4936ec2",
+      "why": [
+        "The authors explicitly build on Learning Beyond Gradients. They retain earlier versions and use validation errors to revise executable rules.",
+        "作者明确沿用《Learning Beyond Gradients》的思路，保留历史版本，依据验证误差改写可执行规则。"
+      ]
+    }
+  },
+  {
+    "id": "medical-series-hl",
+    "category": "recognition",
+    "name": [
+      "R23 · Time series classification",
+      "R23 时间序列分类"
+    ],
+    "author": "Zimo Wen and Yifei Shen",
+    "year": 2026,
+    "summary": [
+      "An agent revises an algorithm for classifying time series. For single-channel signals it compares aligned waveforms and how the signal changes across time lags.",
+      "智能体反复修改时间序列分类算法。面对单通道信号，程序会比较对齐的波形和不同时间间隔下的信号变化。"
+    ],
+    "links": {
+      "Code": "https://github.com/nssmd/medical-hl/tree/c14cd36b8bd681809d0f46d0ef6ca259a6ba6e0f",
+      "Classifier": "https://github.com/nssmd/medical-hl/blob/c14cd36b8bd681809d0f46d0ef6ca259a6ba6e0f/hl23/model.py",
+      "Single channel": "https://github.com/nssmd/medical-hl/blob/c14cd36b8bd681809d0f46d0ef6ca259a6ba6e0f/hl23/univariate.py",
+      "Reproduction": "https://github.com/nssmd/medical-hl/blob/c14cd36b8bd681809d0f46d0ef6ca259a6ba6e0f/docs/reproduction.md"
+    },
+    "detail": [
+      "The authors report 82.28% mean accuracy across 18 datasets on the original splits, weighting each dataset equally. Earlier development used aggregate public scores. A separate seven-dataset ECG study reuses recordings across 30 splits per dataset. Fitting the released implementation requires CUDA.",
+      "在 18 个数据集的原始划分上，作者报告等权平均准确率为 82.28%。开发早期看过公开汇总分数。另一个心电图实验对 7 个数据集各做了 30 次划分，心电记录在不同划分间重复使用。公开实现的拟合步骤需要 CUDA。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/nssmd/medical-hl/tree/c14cd36b8bd681809d0f46d0ef6ca259a6ba6e0f",
+      "why": [
+        "The authors call this heuristic learning. The agent edits a learning algorithm offline. Each dataset still supplies training examples to fit that algorithm.",
+        "作者称之为启发式学习。智能体离线改写学习算法，每个数据集仍需提供训练样本供算法拟合。"
       ]
     }
   },
@@ -12692,7 +12797,9 @@
       "Task prompt": "https://github.com/Gelmezon/hl-driving/blob/a3221527030f01614720f0ba94da8bd1d80275fc/system0/07/prompts/intent.txt",
       "Follow-up": "https://x.com/DavidZhaoTrue10/status/2139202223485931573",
       "New videos": "https://github.com/Gelmezon/hl-driving/releases/tag/hl11",
-      "Round 7": "https://github.com/Gelmezon/hl-driving/blob/a3221527030f01614720f0ba94da8bd1d80275fc/system0/07/summary.csv"
+      "Round 7": "https://github.com/Gelmezon/hl-driving/blob/a3221527030f01614720f0ba94da8bd1d80275fc/system0/07/summary.csv",
+      "English post": "https://x.com/DavidZhaoTrue10/status/2139177536256967123",
+      "Code release": "https://x.com/DavidZhaoTrue10/status/2139177265602662752"
     },
     "scope": {
       "kind": "named",

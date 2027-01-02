@@ -22,7 +22,7 @@ else:
     from lbg.resize_panel import measure as resize_panel
 
 ROOT = Path(__file__).resolve().parents[1]
-BNN = '03d967bee58caa0905c6925443251a72d97fabfd'
+BNN = '0382396f64ee981b27e630972c56dfb798e2fc53'
 GO = 'fec97ae6f94a085f1cb5a778f6124891bc632cba'
 EVAL = 'e474aa969ba603e232554e2f2ac97b1f5824fb5d'
 LBG = '35bd097e17a71ee3fcb3ec2ec462ae26204d2bbe'
@@ -243,13 +243,22 @@ def early_atari(lbg):
 def hardware(bnn):
     """Keep post IDs, author names and exact article line numbers in source order."""
     rows=[]
+    zh=bnn.read('beating-neural-nets.md').splitlines()
     for i,line in enumerate(bnn.read('beating-neural-nets.en.md').splitlines(),1):
         if not line.startswith('| <time '):
             continue
-        post=re.search(r'\]\((https://x\.com/[A-Za-z_0-9]+/status/(\d+))\)<br><small>([^<]+)</small>',line)
-        assert post and post[1] in line, i
-        rows.append([post[1],post[3],i])
-    assert len(rows)==len({u for u,_,_ in rows})==22
+        post=re.search(r'\]\((https://x\.com/[A-Za-z_0-9]+/status/(\d+))\)<br><small>(.+?)</small>',line)
+        assert post and post[1] in zh[i-1], i
+        # Some teams list multiple names as links separated by HTML line breaks.
+        author=re.sub(r'\[([^]]+)\]\(https://x\.com/\w+\)', r'\1', post[3]).replace('<br>', ', ')
+        assert author and not any(x in author for x in ('<', '[', 'https://')), (i,author)
+        rows.append([post[1],author,i])
+    ids=[url.rsplit('/',1)[1] for url,_,_ in rows]
+    clips=re.findall(r"'(\d{19})':", bnn.read('site/demos.js'))
+    page=(OUT.parent/'index.js').read_text()
+    reports=re.findall(r"""'(\d{19})':\["(?:arms|walk)",""",page)
+    assert len(ids)==len(set(ids))==23
+    assert sorted(ids)==sorted(clips)==sorted(reports), (ids, clips, reports)
     return rows
 
 
@@ -316,7 +325,7 @@ def build():
         'README.md', 'verify.py', 'go/rounds.py', 'go/6.2/README.md', 'go/6.3/README.md',
         'go/6.2/lineage.csv', 'go/6.3/lineage.csv',
         'beating-neural-nets.en.md', 'beating-neural-nets.md', 'index.html', 'build.py',
-        'site/style.css', 'site/comments.js', 'site/comments.css', 'REPRODUCE.md', 'REPRODUCE.zh.md',
+        'site/style.css', 'site/template.html', 'site/demos.js', 'site/comments.js', 'site/comments.css', 'REPRODUCE.md', 'REPRODUCE.zh.md',
         'unitree/.gitattributes', 'unitree/1000b.csv', 'unitree/1000b.py', 'unitree/README.md',
         'imagenet/evaluate.py', 'imagenet/6.3/model/model.py', 'imagenet/test_evaluate.py',
         'prompts/imagenet/6.3/mac.md', 'env/mujoco_eval.py', 'env/test_mujoco_eval.py'
@@ -328,7 +337,7 @@ def build():
         assert hashlib.sha256(raw).hexdigest() == reach[name], name
     assert 'oid sha256:' + reach['scene.npz'] in git(args.bnn, 'show', BNN + ':unitree/scene.npz')
     assert '{body}' in lbg.read('site/template.html')
-    all_files={'bnn':names(bnn,1770),'lbg':names(lbg,128)}
+    all_files={'bnn':names(bnn,1771),'lbg':names(lbg,128)}
     for path in [p for p in all_files['lbg'] if p.endswith('.mp4')]:
         assert any(path.rsplit('/',1)[1] in m.get('file','') for m in
                    json.loads((ROOT/'data/media.json').read_text()).values()) or path.endswith('/montezuma_400_render_seed10001.mp4')
@@ -343,7 +352,7 @@ def build():
     else:
         OUT.parent.mkdir(exist_ok=True)
         OUT.write_text(output)
-    print(f'Indexed {sum(map(len, all_files.values()))} paths, 602 Go rounds, 22 robot demonstrations, 23 section links, 11 control tasks, 114 search summaries and 112 Atari configurations.')
+    print(f'Indexed {sum(map(len, all_files.values()))} paths, 602 Go rounds, {len(bundle["hardware"])} robot demonstrations, 23 section links, 11 control tasks, 114 search summaries and 112 Atari configurations.')
 
 
 if __name__=='__main__':

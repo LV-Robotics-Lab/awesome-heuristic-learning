@@ -7,7 +7,7 @@ export function graspOptions(search){
 export function graspPicker(options,t){
   const settings=[['static',t('Mug · table','杯子 · 桌面')],['belt',t('Mug · belt','杯子 · 传送带')],
     ['bowl',t('Mug · bowl','杯子 · 碗内')],['wave',t('Cube · hand','方块 · 灵巧手')],
-    ['walk',t('Finger walk','五指行走')]];
+    ['general',t('Ten objects','十种物体')],['walk',t('Finger walk','五指行走')]];
   return '<select class="ag-scene sport-picker" aria-label="'+t('Hand task','手部任务')+'">'+
     settings.map(([key,name])=>'<option value="'+key+'"'+(options.graspScene===key?' selected':'')+'>'+name+'</option>').join('')+
     '</select>';

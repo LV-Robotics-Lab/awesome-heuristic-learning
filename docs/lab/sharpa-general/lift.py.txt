@@ -1,0 +1,194 @@
+"""Fixed MuJoCo dynamics and evaluator for the multi-object lift task (SI units)."""
+
+import mujoco as mj
+import numpy as np
+
+from scene import Case, ROOT, geometry, initial_pose, load_object
+DT = 0.001
+SUBSTEPS = 10
+MAX_STEPS = 15_000
+HEIGHT = 0.200
+WRIST = dict(linear_speed=0.5, angular_speed=3.0, linear_accel=4.0, angular_accel=16.0,
+             force=60.0, torque=4.0, kp=2000.0, kd=100.0, kr=12.0, kw=0.55)
+
+
+def bounded(v, limit):
+    norm = mj.mju_norm(v)
+    return v if norm <= limit else v * (limit / norm)
+
+
+class Wrist:
+    """Slew-limited world twist drives a bounded free-joint wrench."""
+
+    def __init__(self, data):
+        self.pose = data.qpos[:7].copy()
+        self.twist = np.zeros(6)
+        self.rot = np.empty(9)
+        self.error = np.empty(3)
+
+    def apply(self, data, command):
+        p = WRIST
+        v, w = self.twist[:3], self.twist[3:]
+        v += bounded(command[:3] - v, p["linear_accel"] * DT)
+        w += bounded(command[3:6] - w, p["angular_accel"] * DT)
+        xyz, quat = self.pose[:3], self.pose[3:]
+        xyz += DT * v
+        mj.mju_quat2Mat(self.rot, quat)
+        mj.mju_quatIntegrate(quat, self.rot.reshape(3, 3).T @ w, DT)
+        mj.mju_subQuat(self.error, quat, data.qpos[3:7])
+        # MuJoCo free joint: translational effort in world, rotational in body.
+        local_w = data.xmat[1].reshape(3, 3).T @ w
+        force = (data.qfrc_bias[:3] + p["kp"] * (xyz - data.qpos[:3])
+                 + p["kd"] * (v - data.qvel[:3]))
+        torque = (data.qfrc_bias[3:6] + p["kr"] * self.error
+                  + p["kw"] * (local_w - data.qvel[3:6]))
+        data.qfrc_applied[:3] = bounded(force, p["force"])
+        data.qfrc_applied[3:6] = bounded(torque, p["torque"])
+
+
+def contact_rows(model, data):
+    """Each row: geom1, geom2, distance, position, force and torque on geom2."""
+    n = data.ncon
+    rows = np.empty((n, 12))
+    if n:
+        contacts = data.contact
+        rows[:, :2] = contacts.geom
+        rows[:, 2] = contacts.dist
+        rows[:, 3:6] = contacts.pos
+        wrench = np.empty((n, 6))
+        for i in range(n):
+            mj.mj_contactForce(model, data, i, wrench[i])
+        rows[:, 6:] = (wrench.reshape(n, 2, 3) @ contacts.frame.reshape(n, 3, 3)).reshape(n, 6)
+    return rows
+
+
+def support(rows, parts, table):
+    """Sum forces on all object parts. MuJoCo reports force on geom 2."""
+    fz, on_table = 0.0, False
+    for row in rows:
+        a, b = int(row[0]), int(row[1])
+        if (a in parts) == (b in parts):
+            continue
+        if a == table or b == table:
+            on_table = True
+        else:
+            fz += row[8] if b in parts else -row[8]
+    return float(fz), on_table
+
+
+def verdict(height, on_table, fz, steps):
+    if height >= HEIGHT and not on_table and fz > 0:
+        return "review"
+    return "timeout" if steps >= MAX_STEPS else "running"
+
+
+class InvalidAction(ValueError):
+    pass
+
+
+class Lift:
+    def __init__(self, case=Case()):
+        self.model, self.spec = load_object(case.slot)
+        self.case = case
+        m = self.model
+        self.table = m.geom("table").id
+        self.body = m.body("object").id
+        self.parts = frozenset(np.flatnonzero((m.geom_bodyid == self.body) & (m.geom_contype != 0)))
+        self.shapes = geometry(m, self.body)
+        if (m.nu, m.nq, m.nv, m.opt.timestep, m.body("right_hand_C_MC").id) != (22, 36, 34, DT, 1):
+            raise RuntimeError("Unexpected scene layout")
+        if len(self.parts) != self.spec["pieces"] or abs(m.body_mass[self.body] - .1) > 1e-10:
+            raise RuntimeError("Invalid collision geometry or mass")
+        self.reset()
+
+    def reset(self, case=None):
+        if case is not None:
+            if case.slot != self.case.slot:
+                raise ValueError("Create another Lift instance for a different model")
+            self.case = case
+        self.data = mj.MjData(self.model)
+        self.data.qpos[29:] = initial_pose(self.case, self.spec, self.model.body_ipos[self.body])
+        self.wrist = Wrist(self.data)
+        self.steps = 0
+        self.status = "running"
+        self.max_lift = 0.0
+        mj.mj_forward(self.model, self.data)
+        self.z0 = float(self.data.xipos[self.body, 2])
+        self._measure()
+        if not self.on_table or self.data.warning.number.any() or any(
+                self.table not in c[:2] or int(c[0]+c[1]-self.table) not in self.parts
+                for c in self.contacts):
+            raise RuntimeError("Unexpected contacts at reset")
+        return self.observe()
+
+    def _measure(self):
+        d = self.data
+        self.contacts = contact_rows(self.model, d)
+        if not np.isfinite(self.contacts).all():
+            self.status = "simulation_error"
+            raise RuntimeError("Non-finite contact data")
+        self.fz, self.on_table = support(self.contacts, self.parts, self.table)
+        self.height = float(d.xipos[self.body, 2]) - self.z0
+        self.max_lift = max(self.max_lift, self.height)
+        self.status = verdict(self.height, self.on_table, self.fz, self.steps)
+
+    def observe(self):
+        m, d = self.model, self.data
+        velocity = np.empty((m.nbody, 6))
+        for i in range(m.nbody):
+            mj.mj_objectVelocity(m, d, mj.mjtObj.mjOBJ_XBODY, i, velocity[i], 0)
+        obs = {name: getattr(d, name).copy() for name in (
+            "qpos", "qvel", "qacc", "ctrl", "actuator_force", "xpos", "xquat",
+            "xipos", "geom_xpos", "geom_xmat", "qfrc_applied", "qfrc_bias")}
+        obs.update(time=float(d.time), body_velocity=velocity, contacts=self.contacts.copy(),
+                   wrist_pose=self.wrist.pose.copy(), wrist_twist=self.wrist.twist.copy())
+        obs.update(object_body=self.body, object_mesh=self.shapes[0], collision_meshes=self.shapes[1:],
+                   body_mass=m.body_mass.copy(), body_inertia=m.body_inertia.copy(),
+                   body_ipos=m.body_ipos.copy(), body_iquat=m.body_iquat.copy(),
+                   geom_friction=m.geom_friction.copy(), geom_bodyid=m.geom_bodyid.copy())
+        return obs
+
+    def _validate(self, command):
+        try:
+            raw = np.asarray(command)
+            if raw.dtype.kind not in "iuf":
+                raise TypeError("Expected a real numeric dtype")
+            u = raw.astype(float, copy=False)
+        except (TypeError, ValueError, OverflowError) as e:
+            raise InvalidAction("Cannot convert command to a real vector") from e
+        if u.shape != (28,) or not np.isfinite(u).all():
+            raise InvalidAction("Expected 28 finite values")
+        if mj.mju_norm(u[:3]) > WRIST["linear_speed"] or mj.mju_norm(u[3:6]) > WRIST["angular_speed"]:
+            raise InvalidAction("Wrist speed exceeds norm limit")
+        limits = self.model.actuator_ctrlrange
+        if np.any(u[6:] < limits[:, 0]) or np.any(u[6:] > limits[:, 1]):
+            raise InvalidAction("Finger target outside actuator_ctrlrange")
+        return u.copy()
+
+    def step(self, command, record=None):
+        """One decision. record(env) is called at each completed physics step."""
+        if self.status != "running":
+            raise RuntimeError("Episode ended")
+        try:
+            u = self._validate(command)
+        except InvalidAction:
+            self.status = "invalid_action"
+            raise
+        m, d = self.model, self.data
+        d.ctrl[:] = u[6:]
+        for _ in range(SUBSTEPS):
+            self.wrist.apply(d, u)
+            mj.mj_step(m, d)
+            self.steps += 1
+            # mj_step leaves contacts at the pre-integration pose.
+            mj.mj_forward(m, d)
+            if (not np.isfinite(d.time) or abs(d.time - self.steps * DT) > 1e-8 or d.warning.number.any()
+                    or not all(np.isfinite(a).all() for a in (d.qpos, d.qvel, d.qacc))):
+                self.status = "simulation_error"
+                raise RuntimeError(f"Invalid simulation at {self.steps}: {d.warning.number}")
+            self._measure()
+            if record is not None:
+                record(self)
+            if self.status != "running":
+                break
+        return self.observe()

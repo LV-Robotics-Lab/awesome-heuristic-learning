@@ -55,6 +55,7 @@ window.labCases = {
   elf3:['ELF3','ELF3','ELF3','31 DoF','physics'],
   g1flip:['Unitree G1','宇树 G1','Unitree G1','29 DoF','physics'],
   'sharpa-walk':['Grasping','灵巧抓取','Sharpa Wave 01','2,345 B','physics'],
+  'sharpa-general':['Grasping','灵巧抓取','Sharpa Wave 01','2,826 B','physics'],
   'sharpa-lift':['Grasping','灵巧抓取','Sharpa Wave 01','920 B','physics'],
   agendex:['Grasping','灵巧抓取','XHand · xArm7','A077','physics'],
   'muse-rover':['Muse Rover','Muse Rover','nanodo2026','10 Hz','muse-rover'],

@@ -30,7 +30,8 @@ window.postLinks = {
   "dex5s-keys": {
     "Code": "https://github.com/abenoharukas/heuristic-dexhand/blob/6e837972484fa42f2a102599fedc9b19871c5134/src/pianist_policy.py",
     "X": "https://x.com/hayashiruu/status/2138532996290662698",
-    "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852"
+    "Weng’s post": "https://x.com/Trinkle23897/status/2137789994047852852",
+    "Follow-up": "https://x.com/hayashiruu/status/2139261141977276425"
   },
   "s10piper": {
     "Code": "https://github.com/Ytydt-Reuz/heuristic-learning-s10piper",
@@ -149,7 +150,9 @@ window.postLinks = {
     "Hardware question": "https://x.com/mofamulumulu/status/2138402245448532382",
     "R1 response": "https://x.com/JiahuiLei1998/status/2138442816787497203",
     "Day 0 setup": "https://x.com/patricklee90/status/2138493148397473938",
-    "Day 0 simulation": "https://x.com/patricklee90/status/2138607458885173559"
+    "Day 0 simulation": "https://x.com/patricklee90/status/2138607458885173559",
+    "Hardware roundup": "https://x.com/Trinkle23897/status/2139254319799284129",
+    "Transfer question": "https://x.com/Trinkle23897/status/2139256713501188194"
   },
   "langid": {
     "Code": "https://github.com/krisgale34/micro-langid",

@@ -1,0 +1,22 @@
+@import url('../sharpa/style.css');
+.sg-bench .stage{grid-template-columns:minmax(0,1fr)}
+.sg-pickers{display:flex;position:absolute;z-index:1;align-items:center;gap:6px;bottom:16px;left:115px;right:60px;
+  font:12px/1.35 var(--mono);color:#e5efeb;pointer-events:none}
+.sg-pickers select,.sg-angle{font:inherit;color:inherit;padding:6px 8px;border:1px solid #556660;border-radius:6px;
+  background:#17211eed;min-width:0;white-space:nowrap}
+.sg-pickers select{cursor:pointer;pointer-events:auto;appearance:auto}
+.sg-angle:empty{display:none}
+.sg-angle{color:#7ff1c9}
+.sg-bench .stage .pool-finish{line-height:1.35}
+@container stage (max-width:520px){
+  .sg-pickers{left:103px;right:52px;gap:4px;bottom:13px;font-size:11px}
+  .sg-pickers select{padding:6px 4px}
+  .sg-angle{display:none}
+  .sg-bench .stage-head strong{display:none}
+}
+@container stage (max-width:390px){
+  .sg-pickers{left:92px;right:55px;font-size:10.5px}
+  .sg-pickers select{padding:5px 1px;flex:1}
+  .sg-bench .stage .pool-finish{font-size:11px;padding:6px 7px}
+}
+.sg-bench .sw-hud{padding:5px 8px;border-radius:6px;background:#0b1213ce}

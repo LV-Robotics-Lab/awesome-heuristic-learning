@@ -79,6 +79,8 @@ const choices=[
   ['?myoTask=body&myoSeed=15970075#myo-reach','254'],['?myoTask=body&myoPolicy=open#myo-reach','251'],
   ['#myo-reach','252'],['?myoSeed=15970037#myo-reach','56'],['?myoGoal=fixed#myo-reach','252'],
   ['#sharpa-walk','2,145'],['?gait=B0#sharpa-walk','2,145'],
+  ['#sharpa-general','250'],['?sgSlot=D10&sgPose=25#sharpa-general','250'],
+  ['?grip=swivel&seed=1861891138#pen','235'],['?grip=swivel-base&seed=1861891138#pen','235'],
   ['#sharpa-lift','457'],['?wave=201#sharpa-lift','0.184'],
   ['?grip=look-direction&seed=1845240#pen','879'],['?grip=look&seed=1845257#pen','895'],
   ['?grip=catch995&seed=845239#pen','845346'],['?grip=catch995-wide-thick&seed=845346#pen','995'],
@@ -257,12 +259,14 @@ try{
     assert.deepEqual(hardware.sources,[
       'https://x.com/Trinkle23897/status/2138731170716414161',
       'https://x.com/mike_chong_zh/status/2138392118817444317',
+      'https://x.com/Trinkle23897/status/2139254319799284129',
+      'https://x.com/Trinkle23897/status/2139256713501188194',
       'https://x.com/Trinkle23897/status/2138392604522025261',
       'https://x.com/mofamulumulu/status/2138402245448532382',
       'https://x.com/Trinkle23897/status/2138423369695723567'
     ]);
     assert.equal(new Set(items.map(r=>r.id)).size,items.length);
-    const expectedWeng={'locomotion-challenge':3,pybot:2,pen:3,deng:3,life:2,render:2,
+    const expectedWeng={'locomotion-challenge':5,pybot:2,pen:3,deng:3,life:2,render:2,
       r1:0,codetrack:0,elf3:0,penlogic:0,'lambda-star':0,'wukong-hl':0};
     const linked=await page.evaluate(()=>window.postLinks);
     let quotes=0;
@@ -292,7 +296,7 @@ try{
       if(expected)assert.equal(run,new URL(prefix+(lang==='zh'?'&':'?')+expected,base).href);
       else if(run)assert.equal(run,new URL(prefix+'#'+(id==='go'?'go63':id),base).href);
     }
-    assert.equal(quotes,40);
+    assert.equal(quotes,42);
     const checkbox=page.locator('.thread-toggle input');
     for(const width of [1440,820,375,320]){
       await page.setViewportSize({width,height:820});
@@ -318,7 +322,9 @@ try{
     assert.ok(links.includes(lang==='zh'?'#引用':'#citation'));
     assert.ok(exported.body.includes('/main/docs/assets/mark.svg"'));
     assert.equal(await challenge.locator('.notes-run,#player').count(),0);
-    assert.equal(await challenge.locator('.links a[href^="https://x.com/"]').count(),8);
+    assert.equal(await challenge.locator('.links a[href^="https://x.com/"]').count(),10);
+    for(const id of ['2139254319799284129','2139256713501188194'])
+      assert.equal(await challenge.locator('.links a[href$="/'+id+'"]').count(),1);
     assert.equal(await challenge.locator('.links a[href$="/2138607458885173559"]').count(),1);
     assert.ok(await challenge.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await page.goto(new URL((lang==='zh'?'?lang=zh':'')+'#feng-racing',base).href,{waitUntil:'domcontentloaded'});

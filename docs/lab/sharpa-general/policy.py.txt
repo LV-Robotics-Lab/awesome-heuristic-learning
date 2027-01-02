@@ -1,0 +1,67 @@
+"""Oppose a thumb and four fingertips along the short horizontal extent."""
+import numpy as np
+from scipy.spatial.transform import Rotation
+
+PARAMS = [0.98, 50, 0, 154, 0.63, 0.44, 0.4, 1.75, -0.19, 0.31, 0.08, 0.32, 0.28, 0.0, 0.0, 0.84, 0.105]
+
+def limit(x,c):
+    return x*(c/max(c,np.linalg.norm(x)))
+
+def smooth(t):
+    t=min(1.,max(0.,t))
+    return t*t*(3-2*t)
+
+def rotation(q):
+    return Rotation.from_quat(q[[1,2,3,0]])
+
+class Policy:
+    def setup(self,o):
+        b=o['object_body']
+        p=np.vstack([v for _,v,_ in o['collision_meshes']])
+        p=rotation(o['xquat'][b]).apply(p)*1000+1000*o['xpos'][b]
+        center=o['xipos'][b]*1000
+        angles=np.arange(-90,90)*np.pi/180
+        axes=np.stack((np.cos(angles),np.sin(angles)))
+        widths=np.ptp(p[:,:2]@axes,axis=0)
+        j=np.argmin(widths+1.5*angles**2)
+        yaw=angles[j]
+        w=widths[j]
+        h=p[:,2].max()
+        tilt,x,y,z,mcp,pip,dip,opp,abd,bend,side,ip,slope,offset,turn,depth,cap=PARAMS
+        yaw+=turn
+        rz=Rotation.from_rotvec([0,0,yaw])
+        self.rot=(rz*Rotation.from_rotvec([0,tilt,0])).as_rotvec()
+        self.start=o['wrist_pose'][:3].copy()
+        self.target=rz.apply([x+offset*(w-70),y,0])+center
+        self.target[2]=z+max(0,h-55)*depth
+        self.target*=.001
+        self.above=self.target.copy()
+        self.above[2]=max(.34,self.target[2]+.09)
+        a=slope*(w-70)*.01
+        self.open=np.array([opp,-.33,-.16,side,.04]+[.31,0,.23,.16]*3+[0,.31,0,.23,.16])
+        self.grip=np.array([opp,max(-.348,min(.34,abd-.55*a)),bend,side,ip]+[max(.02,min(1.5,mcp-a)),0,pip,dip]*3+[0,max(.02,min(1.5,mcp-a)),0,pip,dip])
+        self.cap=cap
+        self.approach=max(1.0,np.linalg.norm(self.rot)*.58)
+        self.lift=self.target+np.array([0,0,.320])
+
+    def act(self,o):
+        if not hasattr(self,'start'):
+            self.setup(o)
+        t=o['time']+.01
+        s=smooth(t/self.approach)
+        r=t-self.approach
+        c=smooth((r-.62)/.28)
+        xyz=(self.start+(self.above-self.start)*s+(self.target-self.above)*smooth(r/.66)
+             +(self.lift-self.target)*smooth((r-1.)/1.05))
+        q=o['wrist_pose']
+        vel=limit((xyz-q[:3])*100,.497)
+        actual=rotation(q[3:])*Rotation.from_rotvec([-np.pi,0,0])
+        omega=limit((Rotation.from_rotvec(self.rot*s)*actual.inv()).as_rotvec()*100,2.98)
+        fingers=self.open*smooth(t/.48)+(self.grip-self.open)*c
+        if self.cap and r>.62:
+            # Bound commanded flexion lead once closing begins, including
+            # blocked fingers. Only reduce targets within the commanded path.
+            j=[1,2,5,9,13,18]
+            lead=self.cap*np.array([.45,1,1,1,1,1])
+            fingers[j]=np.minimum(fingers[j],np.maximum(self.open[j],o['qpos'][7:29][j]+lead))
+        return np.concatenate((vel,omega,fingers))
